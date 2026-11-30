@@ -11,7 +11,6 @@ import imgKebunRambutan from "@/assets/images/story_t1_kebun_rambutan_1796045542
 import imgBerkasPuluh from "@/assets/images/story_t1_berkas_puluh_1796045544837.jpg";
 import imgKantinKaripap from "@/assets/images/story_t2_kantin_karipap_1796045543896.jpg";
 import imgPizaPecahan from "@/assets/images/story_t3_piza_pecahan_1796045545370.jpg";
-import imgKedaiBukuWang from "@/assets/images/story_t4_kedai_buku_wang_1796045546674.jpg";
 import imgKelasJamBentuk from "@/assets/images/story_t5_kelas_jam_bentuk_1796045547396.jpg";
 import sukuPenyuMascotImg from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
 
@@ -22,7 +21,7 @@ function resolveStoryBanner(content) {
   }
   const combined = `${content?.topic || ""} ${content?.subtopic || ""} ${content?.story_text || ""}`.toLowerCase();
   if (/(wang|beli|guli|ringgit|sen|kedai|harga|duit)/i.test(combined)) {
-    return imgKedaiBukuWang;
+    return imgKantinKaripap;
   }
   if (/(tambah|tolak|makan|kantin|karipap|biskut|jumlah|baki)/i.test(combined)) {
     return imgKantinKaripap;

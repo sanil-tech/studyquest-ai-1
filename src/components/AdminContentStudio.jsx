@@ -589,8 +589,8 @@ export default function AdminContentStudio() {
                     onChange={(e) => setAiYear(e.target.value)}
                     className="w-full bg-[#0B1210] border border-[#243630] rounded-xl px-3 py-2 text-xs text-[#ECF4F0]"
                   >
-                    {yearOptions.map((y) => (
-                      <option key={y} value={y}>
+                    {yearOptions.map((y, i) => (
+                      <option key={`year-${y}-${i}`} value={y}>
                         {y}
                       </option>
                     ))}
@@ -606,8 +606,8 @@ export default function AdminContentStudio() {
                     onChange={(e) => setAiSubject(e.target.value)}
                     className="w-full bg-[#0B1210] border border-[#243630] rounded-xl px-3 py-2 text-xs text-[#ECF4F0]"
                   >
-                    {subjectOptions.map((s) => (
-                      <option key={s} value={s}>
+                    {subjectOptions.map((s, i) => (
+                      <option key={`subj-${s}-${i}`} value={s}>
                         {s}
                       </option>
                     ))}
@@ -621,8 +621,8 @@ export default function AdminContentStudio() {
                     onChange={(e) => setAiTopic(e.target.value)}
                     className="w-full bg-[#0B1210] border border-[#243630] rounded-xl px-3 py-2 text-xs text-[#ECF4F0]"
                   >
-                    {topicOptions.map((t) => (
-                      <option key={t} value={t}>
+                    {topicOptions.map((t, i) => (
+                      <option key={`top-${t}-${i}`} value={t}>
                         {t}
                       </option>
                     ))}
@@ -656,7 +656,7 @@ export default function AdminContentStudio() {
                     className="w-full bg-[#0B1210] border border-[#243630] rounded-xl px-3 py-2 text-xs text-[#ECF4F0]"
                   >
                     {["TP1", "TP2", "TP3", "TP4", "TP5", "TP6"].map((tp) => (
-                      <option key={tp} value={tp}>
+                      <option key={`tp-${tp}`} value={tp}>
                         {tp}
                       </option>
                     ))}
