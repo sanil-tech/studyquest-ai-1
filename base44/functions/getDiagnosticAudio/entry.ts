@@ -1,4 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.40';
+import { extractChildToken, verifyChildSessionToken } from '../../shared/authGuard.ts';
 
 function sanitizeTextForTTS(text: string): string {
   if (!text) return '';
@@ -37,7 +38,18 @@ export default async function(req: Request): Promise<Response> {
     const base44 = createClientFromRequest(req);
     const db = base44.asServiceRole || base44;
 
-    const body = await req.json();
+    const body = await req.json().catch(() => ({}));
+    const authUser = await base44.auth.me().catch(() => null);
+    const childToken = extractChildToken(req, body);
+    const verifiedChild = authUser ? null : await verifyChildSessionToken(childToken);
+
+    if (!authUser && !verifiedChild) {
+      return Response.json(
+        { success: false, error: 'Pengesahan diperlukan untuk menjana audio diagnostik.' },
+        { status: 401 }
+      );
+    }
+
     const { question_id, target_text, module_id } = body;
 
     if (!question_id || !target_text) {

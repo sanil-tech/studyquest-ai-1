@@ -14,18 +14,27 @@ export default function ParentDashboard() {
   const [masteryData, setMasteryData] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  // Fetch children and their overall mastery data in one go
+  // Fetch children linked to parent via backend function (with linked_parent_id fallback)
   useEffect(() => {
     const fetchDashboardData = async () => {
       try {
         setLoading(true);
-        const me = await base44.auth.me();
-        
-        // Mock or actual fetch for children linked to parent
-        const linkedChildren = await base44.entities.User.filter({ parent_id: me.id }).catch(() => [
-          { id: "stu_123", name: "Ahmad" } // Mock fallback for display
-        ]);
-        
+        const me = await base44.auth.me().catch(() => null);
+        if (!me?.id) {
+          setChildren([]);
+          return;
+        }
+
+        let linkedChildren = [];
+        try {
+          const res = await base44.functions.invoke("fetchParentChildren");
+          if (res?.data?.success && Array.isArray(res.data.children)) {
+            linkedChildren = res.data.children;
+          }
+        } catch {
+          linkedChildren = await base44.entities.User.filter({ linked_parent_id: me.id }).catch(() => []);
+        }
+
         setChildren(linkedChildren);
         if (linkedChildren.length > 0) {
           setSelectedChild(linkedChildren[0]);
@@ -56,6 +65,8 @@ export default function ParentDashboard() {
     return <div className="p-8 text-center text-slate-500 animate-pulse font-medium">Memuatkan Papan Pemuka...</div>;
   }
 
+  const getChildLabel = (child) => child?.nickname || child?.full_name || child?.username || "Pelajar";
+
   // Derive weak subjects/topics from mastery data
   const weakMastery = masteryData.filter(m => m.mastery_status === "REMEDIATION_REQUIRED" || (m.max_tp_achieved && m.max_tp_achieved <= 2));
   
@@ -76,7 +87,7 @@ export default function ParentDashboard() {
       <div className="p-4 space-y-6">
         
         {/* Child Switcher Component (Consolidated) */}
-        {children.length > 0 && (
+        {children.length > 0 ? (
           <div className="bg-white rounded-2xl p-4 shadow-sm border border-slate-100">
             <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">Pelajar Semasa</h3>
             <div className="flex gap-3 overflow-x-auto pb-2 scrollbar-hide">
@@ -90,7 +101,7 @@ export default function ParentDashboard() {
                       : "bg-slate-100 text-slate-600 hover:bg-slate-200"
                   }`}
                 >
-                  {child.name}
+                  {getChildLabel(child)}
                 </button>
               ))}
             </div>
@@ -99,7 +110,17 @@ export default function ParentDashboard() {
               onClick={() => enterChildMode(selectedChild?.id)}
               className="mt-4 w-full py-2.5 bg-slate-900 text-white text-sm font-bold rounded-xl flex items-center justify-center gap-2 hover:bg-slate-800"
             >
-              Lihat Skrin {selectedChild?.name} <ChevronRight className="w-4 h-4" />
+              Lihat Skrin {getChildLabel(selectedChild)} <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
+        ) : (
+          <div className="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 text-center space-y-3">
+            <p className="text-sm font-bold text-slate-700">Tiada akaun anak dipautkan lagi.</p>
+            <button
+              onClick={() => navigate("/parent/children")}
+              className="px-4 py-2 bg-indigo-600 text-white text-xs font-bold rounded-xl hover:bg-indigo-700"
+            >
+              Tambah / Pautkan Anak
             </button>
           </div>
         )}
@@ -111,7 +132,7 @@ export default function ParentDashboard() {
             weakMastery.map((weak, idx) => (
               <ParentActionCard 
                 key={idx}
-                childName={selectedChild?.name}
+                childName={getChildLabel(selectedChild)}
                 weakSubtopic={weak.subtopic_id || "Konsep Asas"}
                 tpLevel={weak.max_tp_achieved || 1}
                 remediationHint="Bantu anak anda melengkapkan kuiz ulangkaji yang disediakan di Peta Pengembaraan."

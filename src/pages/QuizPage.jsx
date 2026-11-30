@@ -4,6 +4,7 @@
 import React, { useState, useEffect } from "react";
 import { useParams, useNavigate, useSearchParams, useLocation } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
+import { getChildSessionToken } from "@/lib/childSessionToken";
 import QuizRunner from "@/components/quiz/QuizRunner";
 import { ChevronLeft, Loader2, Compass } from "lucide-react";
 
@@ -90,30 +91,32 @@ export default function QuizPage() {
         setError(null);
 
         const primaryTopicId = topicParam || targetAssessmentId;
-        const attempts = [
+        const rawAttempts = [
           { topic_id: primaryTopicId, ...(versionParam ? { lesson_version_id: versionParam } : {}) },
-          { topic_id: targetAssessmentId },
+          ...(topicParam && topicParam !== targetAssessmentId ? [{ topic_id: targetAssessmentId }] : []),
           { assessment_id: targetAssessmentId },
           { lesson_version_id: targetAssessmentId }
         ];
 
+        const seenKeys = new Set();
+        const attempts = rawAttempts.filter((p) => {
+          const key = JSON.stringify(p);
+          if (seenKeys.has(key)) return false;
+          seenKeys.add(key);
+          return true;
+        });
+
+        const childToken = getChildSessionToken() || undefined;
         let resData = null;
 
         for (const params of attempts) {
           if (!params.topic_id && !params.assessment_id && !params.lesson_version_id) continue;
           try {
-            const res = await base44.functions.invoke("getLearningPackage", params);
-            const extracted = extractQuestions(res?.data);
-
-            console.log("[QUIZ AUDIT]", {
-              pathname: location.pathname,
-              quizId: targetAssessmentId,
-              topicId: primaryTopicId,
-              searchParams: Object.fromEntries(searchParams.entries()),
-              requestPayload: params,
-              response: res?.data,
-              extractedQuestionsCount: extracted.length
+            const res = await base44.functions.invoke("getLearningPackage", {
+              ...params,
+              ...(childToken ? { child_session_token: childToken } : {}),
             });
+            const extracted = extractQuestions(res?.data);
 
             if (res?.data?.success && extracted.length > 0) {
               resData = res.data;

@@ -1,12 +1,17 @@
-import { createClientFromRequest } from 'npm:@base44/sdk@0.8.31';
+import { createClientFromRequest } from 'npm:@base44/sdk@0.8.40';
+import { verifyStudentAccess } from '../../shared/authGuard.ts';
 
 Deno.serve(async (req) => {
-  const resHeaders = {
+  const origin = req.headers.get("origin") || "";
+  const resHeaders: Record<string, string> = {
     "content-type": "application/json",
-    "Access-Control-Allow-Origin": "*",
     "Access-Control-Allow-Methods": "POST, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type, Authorization"
+    "Access-Control-Allow-Headers": "Content-Type, Authorization, X-Child-Session"
   };
+  if (origin) {
+    resHeaders["Access-Control-Allow-Origin"] = origin;
+    resHeaders["Vary"] = "Origin";
+  }
 
   if (req.method === "OPTIONS") {
     return new Response(null, { status: 204, headers: resHeaders });
@@ -16,7 +21,7 @@ Deno.serve(async (req) => {
     const base44 = createClientFromRequest(req);
     const db = base44.asServiceRole || base44;
 
-    const body = await req.json();
+    const body = await req.json().catch(() => ({}));
     const studentId = body?.student_id;
 
     if (!studentId) {
@@ -26,7 +31,12 @@ Deno.serve(async (req) => {
       );
     }
 
-    // Fetch all dashboard data in parallel using Service Role (bypasses RLS)
+    const access = await verifyStudentAccess(req, base44, db, studentId, body);
+    if (!access.authorized && access.errorResponse) {
+      return access.errorResponse;
+    }
+
+    // Fetch all dashboard data in parallel using Service Role (after authorization check)
     const [childUser, progressRes, walletRes, sessionsRes, quizRes, pendingRelsRes, diagnosticSessionRes, diagnosticSkillsRes, skillProfilesRes, learningPathRes] = await Promise.all([
       db.entities.User.get(studentId).catch(() => null),
       db.entities.Progress.filter({ student_id: studentId }).catch(() => []),

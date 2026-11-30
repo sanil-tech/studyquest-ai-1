@@ -1,11 +1,12 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.40';
+import { isAdminOrTeacher } from '../../shared/authGuard.ts';
 
 Deno.serve(async (req) => {
   const resHeaders = {
     "content-type": "application/json",
     "Access-Control-Allow-Origin": "*",
     "Access-Control-Allow-Methods": "POST, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type, Authorization"
+    "Access-Control-Allow-Headers": "Content-Type, Authorization, X-Child-Session"
   };
 
   if (req.method === "OPTIONS") {
@@ -20,11 +21,11 @@ Deno.serve(async (req) => {
     // 1. INPUT PARSING & AUTHENTICATION RESOLUTION
     // ------------------------------------------------------------------
     const body = await req.json().catch(() => ({}));
-    let lessonIdParam = body.lesson_id || body.lessonId;
-    const topicIdParam = body.topic_id || body.topicId;
-    const assessmentIdParam = body.assessment_id || body.assessmentId;
-    const studentIdParam = body.student_id || body.studentId;
-    const lessonVersionIdParam = body.lesson_version_id || body.lessonVersionId;
+    let lessonIdParam = body.lesson_id || body.lessonId || null;
+    const topicIdParam = body.topic_id || body.topicId || null;
+    const assessmentIdParam = body.assessment_id || body.assessmentId || null;
+    const studentIdParam = body.student_id || body.studentId || null;
+    const lessonVersionIdParam = body.lesson_version_id || body.lessonVersionId || null;
     const isPreviewParam = body.preview === true || body.preview === "true";
 
     if (!lessonIdParam && !topicIdParam && !assessmentIdParam && !lessonVersionIdParam) {
@@ -36,14 +37,18 @@ Deno.serve(async (req) => {
 
     // Authenticate optional user token
     const authUser = await base44.auth.me().catch(() => null);
-    const activeStudentId = studentIdParam || authUser?.id || null;
+    const canPreviewDrafts = isAdminOrTeacher(authUser);
+    const activeStudentId = authUser?.id || (canPreviewDrafts ? studentIdParam : null);
 
-    // Direct LessonVersion preview lookup by ID
+    // Direct LessonVersion preview lookup by ID (restricted to admin/teacher for non-published drafts)
     let targetVersionObj: any = null;
     if (lessonVersionIdParam) {
-      targetVersionObj = await db.entities.LessonVersion.get(lessonVersionIdParam).catch(() => null);
-      if (targetVersionObj && targetVersionObj.lesson_id) {
-        lessonIdParam = targetVersionObj.lesson_id;
+      const candidate = await db.entities.LessonVersion.get(lessonVersionIdParam).catch(() => null);
+      if (candidate && (candidate.status === "published" || canPreviewDrafts)) {
+        targetVersionObj = candidate;
+        if (targetVersionObj.lesson_id) {
+          lessonIdParam = targetVersionObj.lesson_id;
+        }
       }
     }
 
@@ -120,8 +125,8 @@ Deno.serve(async (req) => {
         publishedVersion = publishedOnly.sort(
           (a: any, b: any) => (b.version_number || 0) - (a.version_number || 0)
         )[0];
-      } else if (isPreviewParam) {
-        // FALLBACK: Only in explicitly authorized admin preview mode allow draft/generated lessons to load.
+      } else if (isPreviewParam && canPreviewDrafts) {
+        // Admin/teacher preview mode can load latest draft version
         publishedVersion = [...versions].sort(
           (a: any, b: any) =>
             new Date(b.updated_at || b.created_at || 0).getTime() -
@@ -167,7 +172,7 @@ Deno.serve(async (req) => {
       assessments
     ] = await Promise.all([
       subjectId ? db.entities.Subject.get(subjectId).catch(() => null) : null,
-      topic?.learning_standard_id ? db.entities.LearningStandard.get(topic.learning_standard_id).catch(() => null) : null,
+      topic?.learning_standard_id ? db.entities.CurriculumStandard.get(topic.learning_standard_id).catch(() => null) : null,
       // FIX: Fetch ALL content for the version without a status filter.
       // We apply status prioritisation in-memory below, with a fallback to all available content.
       // This ensures draft/generated lessons load while still preferring published rows.
@@ -195,12 +200,12 @@ Deno.serve(async (req) => {
     let questions: any[] = [];
     if (assessmentIds.length > 0) {
       const qByAsm = await db.entities.QuestionBank.filter({ assessment_id: { $in: assessmentIds } }).catch(() => []);
-      const qByVer = await db.entities.QuestionBank.filter({ lesson_version_id: versionId }).catch(() => []);
+      const qByVer = await db.entities.QuestionBank.filter({ lesson_version_id: versionId, status: "published" }).catch(() => []);
       const qMap = new Map();
       [...qByAsm, ...qByVer].forEach((q: any) => { if (q && q.id) qMap.set(q.id, q); });
       questions = Array.from(qMap.values());
     } else {
-      questions = await db.entities.QuestionBank.filter({ lesson_version_id: versionId }).catch(() => []);
+      questions = await db.entities.QuestionBank.filter({ lesson_version_id: versionId, status: "published" }).catch(() => []);
     }
 
     const questionIds = questions.map((q: any) => q.question_id || q.id);
@@ -641,9 +646,6 @@ Deno.serve(async (req) => {
     return Response.json({
       success: true,
       package_type: 'COMPLETE_LEARNING_PACKAGE',
-      lesson_id: lessonId,
-      version_id: versionId,
-      blocks: formattedBlocks,
       curriculum_context: {
         curriculum_name: 'KSSR / KSSM',
         subject_id: subject?.id || '',

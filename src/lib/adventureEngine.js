@@ -97,31 +97,6 @@ const STAGE_MAPPINGS = {
  * @returns {Object} Structured Adventure object with world, mascot, and missions
  */
 export function transformBlocksToMissions(contentBlocks = [], packageData = {}, studentName = "Pengembara") {
-  console.log("[STUDYQUEST DATA FLOW AUDIT]", {
-    step: "2_transformBlocksToMissions_input",
-    studentName,
-    studentNameSource: {
-      passedStudentName: studentName,
-      packageStudentContext: packageData?.student_context
-    },
-    rawContentBlocks: contentBlocks,
-    activitiesSource: {
-      packageActivities: packageData?.activities,
-      packageActivity: packageData?.activity,
-      blockActivities: contentBlocks?.filter(b => String(b.block_type).toUpperCase().includes("ACTIVIT"))
-    },
-    videoPayload: {
-      packageVideoUrl: packageData?.video_url,
-      packageYoutubeUrl: packageData?.youtube_url,
-      videoBlocks: contentBlocks?.filter(b => String(b.block_type).toUpperCase().includes("VIDEO"))
-    },
-    quizAssessmentId: {
-      assessments: packageData?.assessments,
-      primaryAssessmentId: packageData?.assessments?.[0]?.id,
-      quizBlock: contentBlocks?.filter(b => String(b.block_type).toUpperCase().includes("QUIZ"))
-    }
-  });
-
   const subjectDisplay = replaceStudentVariables(packageData?.subject_display || packageData?.subject || "Pembelajaran", studentName);
   const lessonTitle = replaceStudentVariables(packageData?.lesson_title || "Misi Utama", studentName);
   const topicName = replaceStudentVariables(packageData?.topic || lessonTitle, studentName);
@@ -336,11 +311,6 @@ export function transformBlocksToMissions(contentBlocks = [], packageData = {}, 
     totalCoinsAvailable: missions.reduce((sum, m) => sum + (m.reward?.coins || m.coinsReward || 0), 0),
     missions
   };
-
-  console.log("[STUDYQUEST DATA FLOW AUDIT]", {
-    step: "3_transformBlocksToMissions_output",
-    generatedMissions: result.missions
-  });
 
   return result;
 }

@@ -2,6 +2,7 @@ import React, { useState, useRef, useCallback, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { base44 } from "@/api/base44Client";
+import { getChildSessionToken } from "@/lib/childSessionToken";
 import { useStudentData } from "@/hooks/useStudentData";
 import {
   DIAGNOSTIC_MODULES_META,
@@ -280,6 +281,7 @@ export default function DiagnosticAssessment() {
 
       const response = await base44.functions.invoke("runDiagnosticAnalysis", {
         student_id: studentId,
+        child_session_token: getChildSessionToken() || undefined,
         responses: allResponses,
         skill_profiles: skillProfiles,
         learning_path: learningPath,

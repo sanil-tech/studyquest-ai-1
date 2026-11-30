@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import { base44 } from "@/api/base44Client";
+import { getChildSessionToken } from "@/lib/childSessionToken";
 
 /**
  * Loads and plays diagnostic TTS audio.
@@ -25,6 +26,7 @@ export function useDiagnosticAudio(questionId, textToSpeak, autoPlay = false) {
         const res = await base44.functions.invoke("getDiagnosticAudio", {
           question_id: questionId,
           target_text: textToSpeak,
+          child_session_token: getChildSessionToken() || undefined,
         });
         if (!cancelled && res.data?.success && res.data.audio_url) {
           setAudioUrl(res.data.audio_url);

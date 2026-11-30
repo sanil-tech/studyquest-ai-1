@@ -70,9 +70,17 @@ export const bersihkanTeksUntukSuara = (text) => {
     .trim();
 };
 
+const escapeHtml = (raw) =>
+  String(raw)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+
 export const parseMarkdownToHTML = (text) => {
   if (!text) return "";
-  const cleanText = String(text).replace(/\\n/g, "\n");
+  const cleanText = escapeHtml(String(text).replace(/\\n/g, "\n"));
   const lines = cleanText.split("\n");
   let htmlOutput = [];
 
@@ -80,15 +88,15 @@ export const parseMarkdownToHTML = (text) => {
     let trimmed = line.trim();
     if (trimmed === "") return;
     if (trimmed.startsWith("# ")) {
-      htmlOutput.push(`<h1 class="text-base sm:text-lg font-black text-amber-300 my-3">${trimmed.replace("# ", "")}</h1>`);
+      htmlOutput.push(`<h1 class="text-base sm:text-lg font-black text-amber-300 my-3">${trimmed.slice(2)}</h1>`);
       return;
     }
     if (trimmed.startsWith("## ")) {
-      htmlOutput.push(`<h2 class="text-sm sm:text-base font-black text-lime-400 my-2">✨ ${trimmed.replace("## ", "")}</h2>`);
+      htmlOutput.push(`<h2 class="text-sm sm:text-base font-black text-lime-400 my-2">✨ ${trimmed.slice(3)}</h2>`);
       return;
     }
     if (trimmed.startsWith("### ")) {
-      htmlOutput.push(`<h3 class="text-sm font-black text-cyan-300 my-1">${trimmed.replace("### ", "")}</h3>`);
+      htmlOutput.push(`<h3 class="text-sm font-black text-cyan-300 my-1">${trimmed.slice(4)}</h3>`);
       return;
     }
     htmlOutput.push(`<p class="text-xs sm:text-sm text-stone-200 font-bold mb-2">${trimmed}</p>`);

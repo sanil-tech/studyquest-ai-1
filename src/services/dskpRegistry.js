@@ -114,15 +114,19 @@ export function getTaxonomySubtopics(curriculum = "KSSR Semakan", level = "Tahun
  * Returns Standard Pembelajaran (SP) entries
  */
 export function getTaxonomySPs(curriculum = "KSSR Semakan", level = "Tahun 1", subject = "Matematik", domain = "", topic = "", subtopic = "", skCode = "") {
-  // Legacy signature handling (subject, year, topic, skCode)
+  // Legacy signature handling: (subject, year, topic, skCode)
   if (typeof curriculum === "string" && !["KSSR Semakan", "KSSM"].includes(curriculum)) {
-    subject = curriculum;
-    level = level || "Tahun 1";
-    topic = subject;
-    skCode = domain;
-    curriculum = level.startsWith("Tingkatan") ? "KSSM" : "KSSR Semakan";
+    const legacySubject = curriculum;
+    const legacyYear = level || "Tahun 1";
+    const legacyTopic = subject || "";
+    const legacySk = domain || "";
+    curriculum = legacyYear.startsWith("Tingkatan") ? "KSSM" : "KSSR Semakan";
+    level = legacyYear;
+    subject = legacySubject;
     domain = "";
+    topic = legacyTopic;
     subtopic = "";
+    skCode = legacySk;
   }
 
   const entry = officialTaxonomy.find(
@@ -177,16 +181,21 @@ export function getTaxonomySPs(curriculum = "KSSR Semakan", level = "Tahun 1", s
 /**
  * Legacy compatibility helpers
  */
-export function getTaxonomyYears(subject = "Matematik") {
-  return ["Tahun 1", "Tahun 2", "Tahun 3", "Tahun 4", "Tahun 5", "Tahun 6", "Tingkatan 1", "Tingkatan 2", "Tingkatan 3"];
+export function getTaxonomyYears() {
+  return [
+    "Tahun 1", "Tahun 2", "Tahun 3", "Tahun 4", "Tahun 5", "Tahun 6",
+    "Tingkatan 1", "Tingkatan 2", "Tingkatan 3", "Tingkatan 4", "Tingkatan 5"
+  ];
 }
 
 export function getSPEntries(subject = "Matematik", year = "Tahun 1") {
-  return getTaxonomySPs("KSSR Semakan", year, subject);
+  const curriculum = String(year || "").startsWith("Tingkatan") ? "KSSM" : "KSSR Semakan";
+  return getTaxonomySPs(curriculum, year, subject);
 }
 
 export function getTaxonomySKs(subject = "Matematik", year = "Tahun 1", topic = "") {
-  const sps = getTaxonomySPs("KSSR Semakan", year, subject, "", topic);
+  const curriculum = String(year || "").startsWith("Tingkatan") ? "KSSM" : "KSSR Semakan";
+  const sps = getTaxonomySPs(curriculum, year, subject, "", topic);
   const skMap = new Map();
   sps.forEach(sp => {
     if (sp.sk_code && !skMap.has(sp.sk_code)) {

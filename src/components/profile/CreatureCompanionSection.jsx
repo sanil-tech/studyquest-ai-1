@@ -4,6 +4,7 @@
 
 import React, { useState } from "react";
 import { base44 } from "@/api/base44Client";
+import { getChildSessionToken } from "@/lib/childSessionToken";
 import { motion } from "framer-motion";
 import {
   CREATURES, getCreatureById, getCreatureStageProgress,
@@ -31,6 +32,7 @@ export default function CreatureCompanionSection({ user, xp = 0, targetStudentId
         await base44.functions.invoke("updateChildProfile", {
           child_id: targetStudentId,
           selected_creature: newCreatureId,
+          child_session_token: getChildSessionToken() || undefined,
         });
       } else {
         await base44.auth.updateMe({ selected_creature: newCreatureId });

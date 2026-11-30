@@ -18,18 +18,26 @@ export default function TeacherDashboard() {
   const { toast } = useToast();
   const [loading, setLoading] = useState(true);
   const [classInsights, setClassInsights] = useState(null);
-  const [activeClassId, setActiveClassId] = useState("class_4_cemerlang");
+  const [availableClasses, setAvailableClasses] = useState([]);
+  const [activeClassId, setActiveClassId] = useState("");
   const [activeTab, setActiveTab] = useState("ANALYTICS"); // "ANALYTICS" | "OVERVIEW"
 
   const loadTeacherInsights = useCallback(async (classId) => {
     try {
       setLoading(true);
+      const targetId = classId !== undefined ? classId : activeClassId;
       const res = await base44.functions.invoke("getTeacherClassInsights", {
-        class_id: classId || activeClassId,
+        ...(targetId ? { class_id: targetId } : {}),
       });
 
       if (res.data?.success) {
         setClassInsights(res.data);
+        if (Array.isArray(res.data.available_classes)) {
+          setAvailableClasses(res.data.available_classes);
+        }
+        if (!targetId && res.data.class_summary?.class_id) {
+          setActiveClassId(res.data.class_summary.class_id);
+        }
       } else {
         toast({
           title: "Perhatian",
@@ -39,6 +47,11 @@ export default function TeacherDashboard() {
       }
     } catch (err) {
       console.error("TeacherInsights error:", err);
+      toast({
+        title: "Ralat Sambungan",
+        description: "Tidak dapat memuatkan data kelas buat masa ini.",
+        variant: "destructive",
+      });
     } finally {
       setLoading(false);
     }
@@ -47,6 +60,11 @@ export default function TeacherDashboard() {
   useEffect(() => {
     loadTeacherInsights();
   }, [loadTeacherInsights]);
+
+  const handleClassChange = (newClassId) => {
+    setActiveClassId(newClassId);
+    loadTeacherInsights(newClassId);
+  };
 
   if (loading) {
     return (
@@ -73,7 +91,21 @@ export default function TeacherDashboard() {
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 flex-wrap">
+          {availableClasses.length > 1 && (
+            <select
+              value={activeClassId}
+              onChange={(e) => handleClassChange(e.target.value)}
+              className="h-9 px-3 bg-stone-900 border border-stone-800 rounded-xl text-xs font-bold text-stone-200 focus:border-amber-500 outline-none"
+            >
+              {availableClasses.map((cls) => (
+                <option key={cls.id} value={cls.id}>
+                  {cls.class_name} ({cls.subject} {cls.year_level})
+                </option>
+              ))}
+            </select>
+          )}
+
           {/* TAB SWITCHER */}
           <div className="flex bg-stone-900 border border-stone-800 p-1 rounded-xl">
             <button
@@ -97,6 +129,7 @@ export default function TeacherDashboard() {
           <button
             onClick={() => loadTeacherInsights(activeClassId)}
             className="h-9 px-3 border border-stone-800 bg-stone-900 hover:bg-stone-800 text-stone-300 font-bold text-xs rounded-xl flex items-center gap-1.5 shrink-0 transition-all"
+            title="Muat semula data kelas"
           >
             <RefreshCw className="w-3.5 h-3.5" />
           </button>
@@ -105,7 +138,13 @@ export default function TeacherDashboard() {
 
       {/* VIEW RENDERER */}
       {activeTab === "ANALYTICS" ? (
-        <ClassAnalyticsDashboard classId={activeClassId} />
+        <ClassAnalyticsDashboard
+          classId={activeClassId}
+          classInsights={classInsights}
+          availableClasses={availableClasses}
+          onClassChange={handleClassChange}
+          onMissionDispatched={() => loadTeacherInsights(activeClassId)}
+        />
       ) : (
         <div className="space-y-6">
           {/* ═══ 1. SUKU AI TEACHER COACH ═══ */}
@@ -128,11 +167,29 @@ export default function TeacherDashboard() {
           {/* ═══ 4. STUDENT SUPPORT LIST ═══ */}
           <StudentSupportList
             students={classInsights?.students_needing_support || []}
-            onSelectStudent={(student) => {
-              toast({
-                title: `Bimbingan Ditugaskan: ${student.nickname}`,
-                description: `Misi pemulihan peribadi disediakan bagi ${student.nickname}.`,
-              });
+            onSelectStudent={async (student) => {
+              try {
+                const res = await base44.functions.invoke("createAdaptiveLearningMission", {
+                  student_id: student.student_id,
+                  subject: classInsights?.class_summary?.subject || "Matematik",
+                  learning_standard_id: student.weakness || "PENGUKUHAN_ASAS",
+                  form_level: classInsights?.class_summary?.year_level || "Tahun 4",
+                });
+                if (res.data?.success) {
+                  toast({
+                    title: `Bimbingan Ditugaskan: ${student.nickname}`,
+                    description: `Misi pemulihan peribadi telah disediakan untuk ${student.nickname}.`,
+                  });
+                } else {
+                  throw new Error(res.data?.error || "Gagal menugaskan misi.");
+                }
+              } catch (err) {
+                toast({
+                  title: "Gagal Menugaskan Bimbingan",
+                  description: err?.message || "Sila cuba lagi.",
+                  variant: "destructive",
+                });
+              }
             }}
           />
         </div>

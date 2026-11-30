@@ -3,6 +3,11 @@
 // Recommendation Gatekeeper: Cache check -> Entitlement & Quota check -> Rule Engine Fallback -> Token-Optimized Base44 InvokeLLM
 
 import { createClientFromRequest } from "npm:@base44/sdk@0.8.40";
+import {
+  verifyStudentAccess,
+  extractChildToken,
+  verifyChildSessionToken,
+} from "../../shared/authGuard.ts";
 
 const FREE_TIER_MONTHLY_LLM_QUOTA = 5; // Free tier max 5 LLM-generated recommendations per 30 days
 const CACHE_TTL_DAYS = 7; // Cache validity period in days
@@ -22,8 +27,12 @@ export default async function (req: Request): Promise<Response> {
       /* Session fallback */
     }
 
-    if (!studentId && authUser) {
+    if (!studentId && authUser?.id) {
       studentId = authUser.id;
+    }
+    if (!studentId) {
+      const childPayload = await verifyChildSessionToken(extractChildToken(req, body));
+      if (childPayload?.sub) studentId = childPayload.sub;
     }
 
     if (!studentId) {
@@ -31,6 +40,11 @@ export default async function (req: Request): Promise<Response> {
         { success: false, error: "ID pelajar tidak disahkan." },
         { status: 401 }
       );
+    }
+
+    const access = await verifyStudentAccess(req, base44, base44.asServiceRole, studentId, body);
+    if (!access.authorized) {
+      return access.errorResponse!;
     }
 
     const targetSubject = body.subject || body.subject_id || "Umum";

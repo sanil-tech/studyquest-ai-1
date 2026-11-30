@@ -8,6 +8,7 @@ import { Edit3, FileText, Crown, Loader2, LogOut, Brain, Plus, ArrowRight, Spark
   Layers, CheckCircle2, ChevronRight, Target, Grid, Eye
 } from "lucide-react";
 import { useToast } from "@/components/ui/use-toast";
+import { useAuth } from "@/lib/AuthContext";
 
 function ToolCard({ icon: Icon, title, description, to, color, navigate, badge }) {
   return (
@@ -40,6 +41,7 @@ function ToolCard({ icon: Icon, title, description, to, color, navigate, badge }
 export default function AdminDashboard() {
   const navigate = useNavigate();
   const { toast } = useToast();
+  const { user: authUser } = useAuth();
   const [loading, setLoading] = useState(true);
   const [admin, setAdmin] = useState(null);
   
@@ -97,23 +99,10 @@ export default function AdminDashboard() {
   useEffect(() => {
     const fetchProductionMetrics = async () => {
       try {
-        let me = await base44.auth.me().catch(() => null);
+        const me = authUser || (await base44.auth.me().catch(() => null));
         if (!me) {
-          try {
-            const stored = localStorage.getItem("studyquest_user");
-            if (stored) me = JSON.parse(stored);
-          } catch {}
-        }
-
-        if (!me) {
-          me = {
-            id: "admin_prod_2026",
-            email: "admin@studyquest.edu.my",
-            full_name: "Pentadbir StudyQuest (Admin)",
-            role: "admin",
-            app_role: "admin",
-            is_admin: true
-          };
+          navigate("/login", { replace: true });
+          return;
         }
 
         setAdmin(me);

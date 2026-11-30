@@ -1,11 +1,12 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.40';
+import { verifyStudentAccess } from '../../shared/authGuard.ts';
 
 export default async function(req: Request): Promise<Response> {
   try {
     const base44 = createClientFromRequest(req);
     const db = base44.asServiceRole || base44;
 
-    const body = await req.json();
+    const body = await req.json().catch(() => ({}));
     const { student_id, results } = body;
 
     if (!student_id || !results) {
@@ -13,6 +14,11 @@ export default async function(req: Request): Promise<Response> {
         { success: false, error: 'student_id dan results diperlukan.' },
         { status: 400 }
       );
+    }
+
+    const access = await verifyStudentAccess(req, base44, db, student_id, body);
+    if (!access.authorized && access.errorResponse) {
+      return access.errorResponse;
     }
 
     // 1. Create diagnostic session

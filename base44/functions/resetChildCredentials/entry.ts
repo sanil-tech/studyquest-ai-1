@@ -1,14 +1,5 @@
-import { createClientFromRequest } from 'npm:@base44/sdk@0.8.31';
-
-// Helper function to hash PINs matching StudyQuest salt specification
-const hashPin = (pin: string): string => {
-  return btoa(unescape(encodeURIComponent(`SQ_PIN_SALT_${pin}_2026`)));
-};
-
-// Helper function to hash passwords matching StudyQuest salt specification
-const hashPassword = (password: string): string => {
-  return btoa(unescape(encodeURIComponent(`SQ_PWD_SALT_${password}_2026`)));
-};
+import { createClientFromRequest } from 'npm:@base44/sdk@0.8.40';
+import { hashSecretPBKDF2, isParentOfStudent, isAdminUser } from '../../shared/authGuard.ts';
 
 // Helper function to generate a secure random password for password reset requests
 const generatePassword = (): string => {
@@ -77,27 +68,15 @@ Deno.serve(async (req) => {
       );
     }
 
-    // 2. Multi-Strategy Relationship Check (Flexible Authorization)
-    const currentLinkedArray = parent.linked_student_ids || authUser.linked_student_ids || [];
-    const isLinkedInArray = currentLinkedArray.includes(child_id);
-
-    const activeRelationships = await db.entities.ParentChildRelationship.filter({
-      parent_id: parent.id,
-      child_id: child_id,
-    }).catch(() => []);
-
+    // 2. Strict Parent-Child Relationship Authorization Check
     const targetChild = await db.entities.User.get(child_id).catch(() => null);
-    const isChildLinkedProperty = targetChild?.linked_parent_id === parent.id;
-
-    const isAuthorized = 
-      isLinkedInArray || 
-      activeRelationships.length > 0 || 
-      isChildLinkedProperty || 
-      targetChild?.is_child_account;
+    const isAuthorized =
+      Boolean(targetChild) &&
+      (isAdminUser(parent) || (await isParentOfStudent(db, parent, child_id)));
 
     if (!isAuthorized || !targetChild) {
       return Response.json(
-        { success: false, error: 'Anda tidak mempunyai kebenaran untuk menguruskan akaun anak ini.' }, 
+        { success: false, error: 'Anda tidak mempunyai kebenaran untuk menguruskan akaun anak ini.' },
         { status: 403, headers: resHeaders }
       );
     }
@@ -108,39 +87,41 @@ Deno.serve(async (req) => {
     if (action === 'reset_pin' || action === 'enable_pin') {
       if (!new_pin || !/^\d{4,6}$/.test(new_pin)) {
         return Response.json(
-          { success: false, error: 'PIN mestilah mengandungi 4 hingga 6 digit nombor sahaja.' }, 
+          { success: false, error: 'PIN mestilah mengandungi 4 hingga 6 digit nombor sahaja.' },
           { status: 400, headers: resHeaders }
         );
       }
 
+      const hashedPin = await hashSecretPBKDF2(new_pin);
       await db.entities.User.update(child_id, {
-        pin_hash: hashPin(new_pin),
-        child_login_pin: new_pin,
+        pin_hash: hashedPin,
+        child_login_pin: null,
         pin_enabled: true,
         login_method: 'both',
         failed_login_attempts: 0,
         account_locked: false,
       });
 
-      resultPayload = { 
-        success: true, 
+      resultPayload = {
+        success: true,
         pin: new_pin,
-        message: 'PIN murid berjaya dikemaskini dan akaun dibuka kunci.' 
+        message: 'PIN murid berjaya dikemaskini dan akaun dibuka kunci.'
       };
 
     } else if (action === 'reset_password') {
       const generatedPwd = generatePassword();
+      const hashedPassword = await hashSecretPBKDF2(generatedPwd);
 
       await db.entities.User.update(child_id, {
-        password_hash: hashPassword(generatedPwd),
+        password_hash: hashedPassword,
         failed_login_attempts: 0,
         account_locked: false,
       });
 
-      resultPayload = { 
-        success: true, 
+      resultPayload = {
+        success: true,
         password: generatedPwd,
-        message: 'Kata laluan baharu berjaya dijana.' 
+        message: 'Kata laluan baharu berjaya dijana.'
       };
 
     } else if (action === 'disable_pin') {

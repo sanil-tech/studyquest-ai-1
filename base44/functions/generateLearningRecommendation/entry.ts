@@ -3,6 +3,11 @@
 // Converts StudentSkillProfile and QuizAttempt data into personalized learning recommendations using Base44 LLM.
 
 import { createClientFromRequest } from "npm:@base44/sdk@0.8.40";
+import {
+  verifyStudentAccess,
+  extractChildToken,
+  verifyChildSessionToken,
+} from "../../shared/authGuard.ts";
 
 export default async function (req: Request): Promise<Response> {
   try {
@@ -19,8 +24,12 @@ export default async function (req: Request): Promise<Response> {
       /* Session fallback */
     }
 
-    if (!studentId && authUser) {
+    if (!studentId && authUser?.id) {
       studentId = authUser.id;
+    }
+    if (!studentId) {
+      const childPayload = await verifyChildSessionToken(extractChildToken(req, body));
+      if (childPayload?.sub) studentId = childPayload.sub;
     }
 
     if (!studentId) {
@@ -28,6 +37,11 @@ export default async function (req: Request): Promise<Response> {
         { success: false, error: "ID pelajar tidak disahkan." },
         { status: 401 }
       );
+    }
+
+    const access = await verifyStudentAccess(req, base44, base44.asServiceRole, studentId, body);
+    if (!access.authorized) {
+      return access.errorResponse!;
     }
 
     const targetSubject = body.subject || body.subject_id || "Umum";

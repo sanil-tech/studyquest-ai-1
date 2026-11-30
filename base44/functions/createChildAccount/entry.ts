@@ -1,9 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.40';
-
-// Helper function to hash 4-digit PINs
-const hashPin = (pin: string) => {
-  return btoa(unescape(encodeURIComponent(`SQ_PIN_SALT_${pin}_2026`)));
-};
+import { hashSecretPBKDF2 } from '../../shared/authGuard.ts';
 
 // Helper function to generate student codes (e.g. SQ-A1B2C3)
 const generateStudentId = () => {
@@ -114,15 +110,16 @@ export default async function(req: Request): Promise<Response> {
 
     const newStudentId = newStudent.id;
 
-    // 6. Update the User record with all student-specific fields
+    // 6. Update the User record with all student-specific fields (PBKDF2 hashed PIN, no plaintext storage)
+    const hashedPin = await hashSecretPBKDF2(pin);
     await db.entities.User.update(newStudentId, {
       app_role: "student",
       nickname: nickname,
       full_name: fullName,
       username: generatedUsername,
       student_id: studentId,
-      pin_hash: hashPin(pin),
-      child_login_pin: pin,
+      pin_hash: hashedPin,
+      child_login_pin: null,
       pin_enabled: true,
       login_method: "both",
       is_child_account: true,

@@ -106,31 +106,32 @@ export default async function(req: Request): Promise<Response> {
       status: "active",
     }).catch(() => []);
 
-    const studentIds = assignments.map((a: any) => a.student_id);
+    const studentIds = assignments.map((a: any) => a.student_id).filter(Boolean);
 
-    // 4. Batch Query All Student Analytics (No N+1 Queries)
-    const [
-      allUsers,
-      allProfiles,
-      allRecommendations,
-      allAttempts,
-      allAdaptiveQueues
-    ] = await Promise.all([
-      studentIds.length > 0
-        ? base44.asServiceRole.entities.User.filter({ id: studentIds }).catch(() => [])
-        : base44.asServiceRole.entities.User.filter({ app_role: "student" }).catch(() => []),
-      base44.asServiceRole.entities.StudentSkillProfile.filter({}).catch(() => []),
-      base44.asServiceRole.entities.LearningRecommendation.filter({ status: "active" }).catch(() => []),
-      base44.asServiceRole.entities.QuizAttempt.filter({}).catch(() => []),
-      base44.asServiceRole.entities.AdaptiveQuizQueue.filter({}).catch(() => [])
-    ]);
+    // 4. Batch Query Only Scoped Class Analytics (No full-table leakage or unused scans)
+    let allUsers: any[] = [];
+    if (studentIds.length > 0) {
+      allUsers = await base44.asServiceRole.entities.User.filter({ id: studentIds }).catch(() => []);
+    } else if (isAdmin) {
+      allUsers = await base44.asServiceRole.entities.User.filter({ app_role: "student" }).catch(() => []);
+    }
 
-    // Filter profiles & recommendations for assigned class students
     const targetStudentSet = new Set(studentIds.length > 0 ? studentIds : allUsers.map((u: any) => u.id));
+    const scopedStudentIds = Array.from(targetStudentSet);
+
+    const [allProfiles, allRecommendations, allLessonProgress] = scopedStudentIds.length > 0
+      ? await Promise.all([
+          base44.asServiceRole.entities.StudentSkillProfile.filter({}).catch(() => []),
+          base44.asServiceRole.entities.LearningRecommendation.filter({ status: "active" }).catch(() => []),
+          base44.asServiceRole.entities.LessonProgress.filter({}).catch(() => []),
+        ])
+      : [[], [], []];
+
     const classProfiles = allProfiles.filter((p: any) => targetStudentSet.has(p.student_id));
     const classRecommendations = allRecommendations.filter((r: any) => targetStudentSet.has(r.student_id));
+    const classLessonProgress = allLessonProgress.filter((lp: any) => targetStudentSet.has(lp.student_id));
 
-    // 5. Aggregate Class Mastery Average & TP Distribution
+    // 5. Aggregate Class Mastery Average, Completion Rate & TP Distribution
     const tpDist: TPDistribution = { TP1: 0, TP2: 0, TP3: 0, TP4: 0, TP5: 0, TP6: 0 };
     let totalMasterySum = 0;
 
@@ -141,40 +142,43 @@ export default async function(req: Request): Promise<Response> {
       (tpDist as any)[tp] = ((tpDist as any)[tp] || 0) + 1;
     });
 
-    const studentCount = Math.max(1, targetStudentSet.size);
-    const classMasteryAverage = classProfiles.length > 0 ? Math.round(totalMasterySum / classProfiles.length) : 72;
+    const studentCount = targetStudentSet.size;
+    const classMasteryAverage = classProfiles.length > 0 ? Math.round(totalMasterySum / classProfiles.length) : 0;
+    const completedProgressCount = classLessonProgress.filter(
+      (lp: any) => lp.completion_status === "completed" || lp.status === "completed"
+    ).length;
+    const completionRate = classLessonProgress.length > 0
+      ? Math.round((completedProgressCount / classLessonProgress.length) * 100)
+      : 0;
 
     // 6. Identify Common Misconceptions Across Class
-    const misconceptionMap = new Map<string, { concept: string; misconception: string; count: number }>();
+    const misconceptionMap = new Map<string, { concept: string; misconception: string; count: number; student_ids: string[] }>();
     classRecommendations.forEach((r: any) => {
-      const concept = r.subject || r.learning_standard_id || "Pecahan";
-      const key = `${concept}_${r.diagnosis || "Miskonsepsi"}`;
+      const concept = r.learning_standard_id || r.subject || targetClass.subject || "Konsep Utama";
+      const diagnosis = r.diagnosis || "Kesilapan lazim dalam penyelesaian masalah.";
+      const key = `${concept}_${diagnosis}`;
       const existing = misconceptionMap.get(key);
       if (existing) {
         existing.count += 1;
+        if (r.student_id && !existing.student_ids.includes(r.student_id)) {
+          existing.student_ids.push(r.student_id);
+        }
       } else {
         misconceptionMap.set(key, {
-          concept: concept,
-          misconception: r.diagnosis || "Kesilapan lazim dalam penyelesaian masalah.",
+          concept,
+          misconception: diagnosis,
           count: 1,
+          student_ids: r.student_id ? [r.student_id] : [],
         });
       }
     });
 
-    const commonMisconceptions: CommonMisconception[] = Array.from(misconceptionMap.values()).map((m) => ({
+    const commonMisconceptions = Array.from(misconceptionMap.values()).map((m) => ({
       concept: m.concept,
       misconception: m.misconception,
       affected_students_count: m.count,
+      affected_student_ids: m.student_ids,
     }));
-
-    // Fallback sample misconception if empty
-    if (commonMisconceptions.length === 0) {
-      commonMisconceptions.push({
-        concept: "Pecahan & Perpuluhan",
-        misconception: "Murid cenderung mendarab penyebut tanpa menyamakan penyebut terlebih dahulu.",
-        affected_students_count: Math.ceil(studentCount * 0.3),
-      });
-    }
 
     // 7. Extract Students Needing Support
     const studentsNeedingSupport: StudentSupportItem[] = allUsers
@@ -196,9 +200,16 @@ export default async function(req: Request): Promise<Response> {
 
     // 8. Suku AI Teacher Assistant Guidance Persona
     let suggestedAction = "Tugaskan Misi Adaptif Pemulihan untuk murid TP1 - TP3.";
-    let pedagogicalRec = `Suku mengesan purata penguasaan kelas ${targetClass.class_name} ialah ${classMasteryAverage}%. Fokus utama sesi pengajaran seterusnya ialah penyamaan penyebut pecahan.`;
+    let pedagogicalRec =
+      studentCount === 0
+        ? `Belum ada murid yang dipautkan ke kelas ${targetClass.class_name}. Tambah atau tugaskan murid untuk mula memantau penguasaan DSKP secara masa nyata.`
+        : `Suku mengesan purata penguasaan kelas ${targetClass.class_name} ialah ${classMasteryAverage}%. ${
+            commonMisconceptions[0]
+              ? `Fokus utama sesi seterusnya ialah ${commonMisconceptions[0].concept}.`
+              : "Teruskan latihan pengukuhan DSKP mengikut tahap murid."
+          }`;
 
-    if (classMasteryAverage >= 80) {
+    if (studentCount > 0 && classMasteryAverage >= 80) {
       suggestedAction = "Tugaskan Misi Cabaran KBAT untuk mengukuhkan pemikiran aras tinggi.";
       pedagogicalRec = `Syabas Cikgu! Kelas ${targetClass.class_name} mencapai penguasaan cemerlang (${classMasteryAverage}%). Murid sedia untuk modul KBAT DSKP seterusnya! 🌟`;
     }
@@ -209,9 +220,17 @@ export default async function(req: Request): Promise<Response> {
       suggested_action: suggestedAction,
     };
 
+    const availableClasses = teacherClasses.map((c: any) => ({
+      id: c.id,
+      class_name: c.class_name || "Kelas",
+      subject: c.subject || "Matematik",
+      year_level: c.year_level || "Tahun 4",
+    }));
+
     // 9. Return Secure Class Analytics (No correct answer leakage or raw prompts)
     return Response.json({
       success: true,
+      available_classes: availableClasses,
       class_summary: {
         class_id: targetClass.id,
         class_name: targetClass.class_name,
@@ -219,6 +238,7 @@ export default async function(req: Request): Promise<Response> {
         year_level: targetClass.year_level,
         total_students: studentCount,
         class_mastery_average: classMasteryAverage,
+        completion_rate: completionRate,
       },
       tp_distribution: tpDist,
       common_misconceptions: commonMisconceptions,

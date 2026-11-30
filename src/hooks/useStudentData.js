@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
+import { getChildSessionToken } from "@/lib/childSessionToken";
 
 /**
  * Resolves the active student ID from AuthContext (not base44.auth.me()).
@@ -48,6 +49,7 @@ export function useStudentData() {
       setLoading(true);
       const res = await base44.functions.invoke("fetchStudentData", {
         student_id: studentId,
+        child_session_token: getChildSessionToken() || undefined,
       });
 
       const resPayload = res?.data || res;

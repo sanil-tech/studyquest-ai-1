@@ -3,6 +3,11 @@
 // Flow: LearningRecommendation -> StudentSkillProfile -> Adaptive Quiz Generation -> QuestionBank -> AdaptiveQuizQueue
 
 import { createClientFromRequest } from "npm:@base44/sdk@0.8.40";
+import {
+  verifyStudentAccess,
+  extractChildToken,
+  verifyChildSessionToken,
+} from "../../shared/authGuard.ts";
 
 interface CreateAdaptiveMissionInput {
   recommendation_id?: string;
@@ -27,8 +32,12 @@ export default async function(req: Request): Promise<Response> {
       /* session check fallback */
     }
 
-    if (!studentId && authUser) {
+    if (!studentId && authUser?.id) {
       studentId = authUser.id;
+    }
+    if (!studentId) {
+      const childPayload = await verifyChildSessionToken(extractChildToken(req, body));
+      if (childPayload?.sub) studentId = childPayload.sub;
     }
 
     if (!studentId) {
@@ -36,6 +45,11 @@ export default async function(req: Request): Promise<Response> {
         { success: false, error: "Sesi pelajar tidak disahkan." },
         { status: 401 }
       );
+    }
+
+    const access = await verifyStudentAccess(req, base44, base44.asServiceRole, studentId, body);
+    if (!access.authorized) {
+      return access.errorResponse!;
     }
 
     // 2. Resolve Recommendation or Active Context

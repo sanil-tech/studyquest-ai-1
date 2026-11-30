@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -9,9 +9,10 @@ import AuthLayout from "@/components/AuthLayout";
 import { useAuth } from "@/lib/AuthContext";
 
 export default function ChildLogin() {
-  const { checkUserAuth } = useAuth();
+  const { loginAsChild } = useAuth();
+  const navigate = useNavigate();
   const [usernameInput, setUsernameInput] = useState("");
-  const [pin, setPin] = useState(""); 
+  const [pin, setPin] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -32,55 +33,24 @@ export default function ChildLogin() {
         return;
       }
 
-      let loggedStudent = null;
-      try {
-        const response = await base44.functions.invoke("childLogin", {
-          username: inputVal,
-          pin: pin,
-        });
-        if (response.data?.success && response.data?.user) {
-          loggedStudent = response.data.user;
-        }
-      } catch (invokeErr) {
-        console.warn("Child login function unavailable, using local demo fallback:", invokeErr);
+      const response = await base44.functions.invoke("childLogin", {
+        username: inputVal,
+        pin: pin,
+      });
+
+      const data = response?.data || response;
+      if (!data?.success || !data?.user || !data?.session_token) {
+        setError(data?.error || "Username/ID Murid atau PIN tidak sah. Sila cuba semula.");
+        return;
       }
 
-      if (!loggedStudent) {
-        // Local preview fallback student user
-        loggedStudent = {
-          id: "demo_student_user_2026",
-          username: inputVal,
-          student_id: inputVal.startsWith("SQ-") ? inputVal : "SQ-8F3K92",
-          full_name: "Corry Pelajar Demo",
-          nickname: inputVal.split("_")[0] || "Corry",
-          role: "student",
-          app_role: "student",
-          is_admin: false,
-          profile_completed: true,
-          school_year: "Tahun 4",
-          avatar_emoji: "🦧"
-        };
-      }
-
-      // Save student session to local storage
-      const sessionData = {
-        userId: loggedStudent.id,
-        username: loggedStudent.username,
-        student_id: loggedStudent.student_id,
-        token: `child_session_${loggedStudent.id}_${Date.now()}`
-      };
-
-      localStorage.setItem("studyquest_session", JSON.stringify(sessionData));
-      localStorage.setItem("studyquest_user", JSON.stringify(loggedStudent));
-      localStorage.setItem("active_student_id", loggedStudent.id);
-      localStorage.setItem("active_student_name", loggedStudent.nickname || loggedStudent.full_name || "Pelajar");
-
-      // Hard redirect so the AuthProvider re-initializes from localStorage
-      window.location.href = "/dashboard";
-
+      // Store authenticated child profile & signed session token in memory via AuthContext
+      loginAsChild(data.user, data.session_token);
+      navigate("/dashboard", { replace: true });
     } catch (err) {
       console.error("Ralat Log Masuk Anak:", err);
-      setError("Username atau PIN salah. Sila cuba semula.");
+      const errMsg = err?.response?.data?.error || err?.data?.error;
+      setError(errMsg || "Username atau PIN salah. Sila cuba semula.");
     } finally {
       setLoading(false);
     }

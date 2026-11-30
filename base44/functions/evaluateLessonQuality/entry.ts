@@ -3,6 +3,7 @@
 // Evaluates lesson content against the 5-part weighted DSKP quality rubric and enforces 4 publication tiers.
 
 import { createClientFromRequest } from "npm:@base44/sdk@0.8.40";
+import { requireRole } from "../../shared/authGuard.ts";
 
 interface QualityAuditInput {
   lesson_version_id: string;
@@ -42,6 +43,9 @@ const FIVE_PART_QUALITY_SCHEMA = {
 export default async function(req: Request): Promise<Response> {
   try {
     const base44 = createClientFromRequest(req);
+    const { errorResponse } = await requireRole(base44, ["admin", "teacher"]);
+    if (errorResponse) return errorResponse;
+
     const body: QualityAuditInput = await req.json().catch(() => ({}));
 
     if (!body.lesson_version_id) {

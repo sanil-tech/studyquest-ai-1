@@ -6,6 +6,7 @@ import { getActiveStudentId } from "@/lib/rewardSystem";
 import { processReward } from "@/lib/rewardEngine";
 import { personalize, resolveStudentName } from "@/lib/personalize";
 import { useAuth } from "@/lib/AuthContext";
+import { getChildSessionToken } from "@/lib/childSessionToken";
 import {
   Leaf,
   Loader2,
@@ -36,6 +37,12 @@ const WORLD_THEMES = {
   }
 };
 
+const V2_BLOCK_TYPES = new Set([
+  "STORY_HOOK", "LEARNING_OBJECTIVE", "CONCEPT_CPA",
+  "WORKED_EXAMPLE", "INTERACTIVE_PRACTICE", "KNOWLEDGE_CHECK",
+  "KEY_TAKEAWAY", "MISSION_COMPLETE"
+]);
+
 export default function LessonPage() {
   const { subjectId, topicId } = useParams();
   const navigate = useNavigate();
@@ -48,6 +55,7 @@ export default function LessonPage() {
   const [packageData, setPackageData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(null); // captures API-level errors
+  const [retryCount, setRetryCount] = useState(0);
   const [isSpeaking, setIsSpeaking] = useState(false);
   
   // New Mission Studio State
@@ -88,23 +96,30 @@ export default function LessonPage() {
           return;
         }
 
+        setLoadError(null);
         const res = await base44.functions.invoke("getLearningPackage", {
           topic_id: topicId,
           subject_id: subjectId,
           preview: isPreviewMode,
-          lesson_version_id: previewVersionId
+          lesson_version_id: previewVersionId,
+          child_session_token: getChildSessionToken() || undefined,
         });
 
         if (res.data?.success && isMounted) {
           setPackageData(res.data);
         } else if (isMounted) {
-          // Surface the API error so the UI can display a meaningful message
           const errMsg = res.data?.error || "Gagal memuatkan pakej pelajaran.";
           console.warn("[LessonPage] getLearningPackage gagal:", errMsg, res.data?.debug);
           setLoadError({ message: errMsg, debug: res.data?.debug || null });
         }
       } catch (err) {
         console.error("Gagal memuatkan pakej pelajaran:", err);
+        if (isMounted) {
+          setLoadError({
+            message: err?.message || "Ralat rangkaian semasa memuatkan pelajaran. Sila cuba lagi.",
+            debug: null,
+          });
+        }
       } finally {
         if (isMounted) setLoading(false);
       }
@@ -112,7 +127,7 @@ export default function LessonPage() {
 
     loadPackage();
     return () => { isMounted = false; };
-  }, [subjectId, topicId, devSample, isPreviewMode, previewVersionId]);
+  }, [subjectId, topicId, devSample, isPreviewMode, previewVersionId, retryCount]);
 
   // Extract ordered blocks
   const sortedBlocks = useMemo(() => {
@@ -121,12 +136,6 @@ export default function LessonPage() {
   }, [packageData]);
 
   // V2 detection: based on data structure (block_type names), NOT version string.
-  // The backend version field is an object {id, version_number} — never a "2.0" string.
-  const V2_BLOCK_TYPES = new Set([
-    "STORY_HOOK", "LEARNING_OBJECTIVE", "CONCEPT_CPA",
-    "WORKED_EXAMPLE", "INTERACTIVE_PRACTICE", "KNOWLEDGE_CHECK",
-    "KEY_TAKEAWAY", "MISSION_COMPLETE"
-  ]);
   const isV2Lesson = useMemo(() => {
     if (!Array.isArray(packageData?.content_blocks)) return false;
     return packageData.content_blocks.some(b => V2_BLOCK_TYPES.has(b.block_type));
@@ -197,6 +206,30 @@ export default function LessonPage() {
           subjectName: packageData?.curriculum_context?.subject_name || "DSKP",
           reason: "Misi Kembara Selesai"
         }).catch(() => {});
+
+        const lessonId = packageData?.lesson?.id || topicId;
+        const isAllComplete = nextCompleted.length >= sortedBlocks.length && sortedBlocks.length > 0;
+        if (lessonId) {
+          const existingProg = await base44.entities.LessonProgress.filter({
+            student_id: studentId,
+            lesson_id: lessonId,
+          }).catch(() => []);
+          const nowIso = new Date().toISOString();
+          if (existingProg && existingProg.length > 0) {
+            await base44.entities.LessonProgress.update(existingProg[0].id, {
+              completion_status: isAllComplete ? "completed" : "in_progress",
+              ...(isAllComplete ? { completed_at: nowIso } : {}),
+            }).catch(() => {});
+          } else {
+            await base44.entities.LessonProgress.create({
+              student_id: studentId,
+              lesson_id: lessonId,
+              sp_code: currentBlock?.sp_code || packageData?.lesson?.sp_code || "",
+              completion_status: isAllComplete ? "completed" : "in_progress",
+              ...(isAllComplete ? { completed_at: nowIso } : {}),
+            }).catch(() => {});
+          }
+        }
       }
     }
 
@@ -311,7 +344,7 @@ export default function LessonPage() {
           )}
           <div className="flex gap-3">
             <button
-              onClick={() => window.location.reload()}
+              onClick={() => setRetryCount((c) => c + 1)}
               className="flex-1 h-12 bg-blue-500 hover:bg-blue-400 text-white font-black text-sm rounded-2xl transition-all"
             >
               Cuba Semula
@@ -354,6 +387,31 @@ export default function LessonPage() {
                   subjectName: v2LessonData.metadata?.subject || "DSKP",
                   reason: "Misi Kembara v2.0 Selesai"
                 }).catch(() => {});
+
+                const lessonId = v2LessonData.lesson_id || topicId;
+                if (lessonId) {
+                  const existingProg = await base44.entities.LessonProgress.filter({
+                    student_id: studentId,
+                    lesson_id: lessonId,
+                  }).catch(() => []);
+                  const nowIso = new Date().toISOString();
+                  if (existingProg && existingProg.length > 0) {
+                    await base44.entities.LessonProgress.update(existingProg[0].id, {
+                      completion_status: "completed",
+                      score: result?.score ?? existingProg[0].score ?? 100,
+                      completed_at: nowIso,
+                    }).catch(() => {});
+                  } else {
+                    await base44.entities.LessonProgress.create({
+                      student_id: studentId,
+                      lesson_id: lessonId,
+                      sp_code: packageData?.lesson?.sp_code || "",
+                      completion_status: "completed",
+                      score: result?.score ?? 100,
+                      completed_at: nowIso,
+                    }).catch(() => {});
+                  }
+                }
               }
             }
             setShowCelebration(true);

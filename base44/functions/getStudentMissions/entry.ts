@@ -4,23 +4,37 @@
 // Auth-optional: supports child PIN login via student_id in request body.
 
 import { createClientFromRequest } from "npm:@base44/sdk@0.8.40";
+import {
+  verifyStudentAccess,
+  extractChildToken,
+  verifyChildSessionToken,
+} from "../../shared/authGuard.ts";
 
 export default async function(req: Request): Promise<Response> {
   try {
     const base44 = createClientFromRequest(req);
     const body = await req.json().catch(() => ({}));
 
-    // Resolve student_id: prefer body (child PIN), fall back to auth
+    // Resolve student_id: prefer body, fall back to auth or child token
     let studentId = body.student_id;
     if (!studentId) {
       try {
         const me = await base44.auth.me();
-        if (me) studentId = me.id;
-      } catch { /* auth optional */ }
+        if (me?.id) studentId = me.id;
+      } catch { /* fallback to child token */ }
+    }
+    if (!studentId) {
+      const childPayload = await verifyChildSessionToken(extractChildToken(req, body));
+      if (childPayload?.sub) studentId = childPayload.sub;
     }
 
     if (!studentId) {
-      return Response.json({ success: false, error: "student_id diperlukan." }, { status: 400 });
+      return Response.json({ success: false, error: "student_id diperlukan." }, { status: 401 });
+    }
+
+    const access = await verifyStudentAccess(req, base44, base44.asServiceRole, studentId, body);
+    if (!access.authorized) {
+      return access.errorResponse!;
     }
 
     // 1. Fetch only PUBLISHED missions (Student Access Rule)

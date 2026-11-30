@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { useParams, useLocation, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { base44 } from "@/api/base44Client";
+import { getChildSessionToken } from "@/lib/childSessionToken";
 import { useStudentData } from "@/hooks/useStudentData";
 import { DIAGNOSTIC_MODULES_META } from "@/lib/diagnosticQuestionBank";
 import FoundationProfile from "@/components/diagnostic/FoundationProfile";
@@ -62,6 +63,7 @@ export default function DiagnosticResult() {
       try {
         const res = await base44.functions.invoke("fetchChildDashboard", {
           student_id: studentId,
+          child_session_token: getChildSessionToken() || undefined,
         });
 
         if (res.data?.success && res.data.diagnosticSession) {

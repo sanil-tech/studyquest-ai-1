@@ -5,6 +5,7 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
+import { getChildSessionToken } from "@/lib/childSessionToken";
 import {
   Sparkles,
   ArrowRight,
@@ -72,6 +73,7 @@ export default function RecommendationCard({
       setError(null);
 
       const studentId = user?.id;
+      const childToken = getChildSessionToken() || undefined;
       let recData = null;
 
       try {
@@ -80,6 +82,7 @@ export default function RecommendationCard({
           subject,
           learning_standard_id: learningStandardId,
           force_refresh: forceRefresh,
+          ...(childToken ? { child_session_token: childToken } : {}),
         });
 
         if (res.data?.success && res.data?.recommendation) {
@@ -92,6 +95,7 @@ export default function RecommendationCard({
             student_id: studentId,
             subject,
             learning_standard_id: learningStandardId,
+            ...(childToken ? { child_session_token: childToken } : {}),
           });
           if (res2.data?.success && res2.data?.recommendation) {
             recData = res2.data.recommendation;

@@ -2,16 +2,19 @@ import { createClient } from '@base44/sdk';
 import { appParams } from '@/lib/app-params';
 
 const { appId, token, functionsVersion, appBaseUrl } = appParams;
+const configuredApiKey = import.meta.env.VITE_BASE44_API_KEY;
 
-// Create a client with authentication required
-export const base44 = createClient({
-  appId: appId || "6a3f271e41dc4ee0d0d5abdf",
+const clientConfig = {
+  appId: appId || import.meta.env.VITE_BASE44_APP_ID || "",
   token,
   functionsVersion,
   serverUrl: '',
   requiresAuth: false,
   appBaseUrl,
-  headers: {
-    "api_key": "b634df8dc2874d42a26e406c5e258f54"
-  }
-});
+};
+
+if (configuredApiKey) {
+  clientConfig.headers = { api_key: configuredApiKey };
+}
+
+export const base44 = createClient(clientConfig);

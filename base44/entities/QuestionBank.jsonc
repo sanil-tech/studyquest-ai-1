@@ -14,10 +14,6 @@
       "type": "string",
       "description": "ID of the parent Subtopic (optional)"
     },
-    "sp_code": {
-      "type": "string",
-      "description": "DSKP Standard Pembelajaran code (canonical curriculum key used by the content asset pipeline)"
-    },
     "question_id": {
       "type": "string",
       "description": "Unique question identifier within this bank"
@@ -150,32 +146,6 @@
       ],
       "default": "draft",
       "description": "Question lifecycle status"
-    },
-    "review_status": {
-      "type": "string",
-      "enum": [
-        "draft",
-        "under_review",
-        "approved",
-        "rejected",
-        "published",
-        "archived"
-      ],
-      "default": "draft",
-      "description": "Admin review workflow status set by approveContentAsset"
-    },
-    "rejection_reason": {
-      "type": "string",
-      "description": "Reason given by the admin when this question was rejected"
-    },
-    "rejected_by": {
-      "type": "string",
-      "description": "User ID of admin who rejected this question"
-    },
-    "rejected_at": {
-      "type": "string",
-      "format": "date-time",
-      "description": "When this question was rejected"
     },
     "created_source": {
       "type": "string",

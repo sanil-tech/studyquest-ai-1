@@ -1,8 +1,6 @@
 {
-  "type": "object",
   "name": "LessonReview",
   "description": "AI quality review for generated lessons",
-  "properties": {},
   "attributes": [
     {
       "name": "lesson_id",
@@ -40,5 +38,18 @@
       "required": true
     }
   ],
-  "required": []
+  "rls": {
+    "read": {
+      "user_condition": { "role": "admin" }
+    },
+    "create": {
+      "user_condition": { "role": "admin" }
+    },
+    "update": {
+      "user_condition": { "role": "admin" }
+    },
+    "delete": {
+      "user_condition": { "role": "admin" }
+    }
+  }
 }

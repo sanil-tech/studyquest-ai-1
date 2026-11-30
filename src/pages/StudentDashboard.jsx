@@ -24,6 +24,7 @@ import AvatarShop from "@/components/student/AvatarShop";
 import { parseOwnedItems, parseEquippedItems } from "@/lib/avatarSystem";
 import { useViewMode } from "@/lib/ViewModeContext";
 import { useAuth } from "@/lib/AuthContext";
+import { getChildSessionToken } from "@/lib/childSessionToken";
 
 export default function StudentDashboard() {
   const navigate = useNavigate();
@@ -90,10 +91,13 @@ export default function StudentDashboard() {
 
       const targetStudentId = activeChildId || currentUser.id;
 
+      const childToken = getChildSessionToken() || undefined;
+
       // 1. Fetch AI Learning Insights Layer
       try {
         const insightsRes = await base44.functions.invoke("getStudentLearningInsights", {
           student_id: targetStudentId,
+          ...(childToken ? { child_session_token: childToken } : {}),
         });
         if (insightsRes.data?.success) {
           setLearningInsights(insightsRes.data);
@@ -107,6 +111,7 @@ export default function StudentDashboard() {
       try {
         const pkgRes = await base44.functions.invoke("getStudentDashboardPackage", {
           student_id: targetStudentId,
+          ...(childToken ? { child_session_token: childToken } : {}),
         });
 
         if (pkgRes.data?.success) {
@@ -155,6 +160,7 @@ export default function StudentDashboard() {
         try {
           const childRes = await base44.functions.invoke("fetchChildDashboard", {
             student_id: targetStudentId,
+            child_session_token: getChildSessionToken() || undefined,
           });
           if (childRes.data?.success) {
             progress = childRes.data.progress || progress;
@@ -249,6 +255,7 @@ export default function StudentDashboard() {
       if (activeChildId) {
         await base44.functions.invoke("updateChildProfile", {
           child_id: activeChildId,
+          child_session_token: getChildSessionToken() || undefined,
           owned_avatar_items: ownedJson,
         });
       } else {
@@ -279,6 +286,7 @@ export default function StudentDashboard() {
       if (activeChildId) {
         await base44.functions.invoke("updateChildProfile", {
           child_id: activeChildId,
+          child_session_token: getChildSessionToken() || undefined,
           equipped_avatar_items: equippedJson,
         });
       } else {

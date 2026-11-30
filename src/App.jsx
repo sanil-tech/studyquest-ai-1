@@ -17,11 +17,11 @@ import AppLayout from '@/components/layout/AppLayout';
 import { ViewModeProvider } from '@/lib/ViewModeContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 
-// Admin Page Imports
-import AdminDashboard from "@/pages/AdminDashboard";
-import LessonResources from "@/pages/LessonResources";
-import LessonBuilder from "@/pages/LessonBuilder";
-import EditLessonResources from "@/pages/EditLessonResources";
+// Lazy-loaded Admin Page Imports
+const AdminDashboard = React.lazy(() => import("@/pages/AdminDashboard"));
+const LessonResources = React.lazy(() => import("@/pages/LessonResources"));
+const LessonBuilder = React.lazy(() => import("@/pages/LessonBuilder"));
+const EditLessonResources = React.lazy(() => import("@/pages/EditLessonResources"));
 
 // Lazy-loaded public & auth pages
 const Login = React.lazy(() => import('@/pages/Login'));

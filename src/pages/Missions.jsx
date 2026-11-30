@@ -2,6 +2,7 @@ import React, { useState, useEffect, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
 import { getActiveStudentId } from "@/lib/rewardSystem";
+import { getChildSessionToken } from "@/lib/childSessionToken";
 import { Loader2, Lock, CheckCircle2, Circle, Star, Coins, Zap, MapPin, Trophy, ArrowRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
@@ -66,6 +67,7 @@ export default function Missions() {
       const studentId = await getActiveStudentId();
       const res = await base44.functions.invoke("getStudentMissions", {
         student_id: studentId,
+        child_session_token: getChildSessionToken() || undefined,
       });
       if (res.data?.success) {
         setMissions(res.data.missions || []);

@@ -10,23 +10,26 @@ import AuthLayout from "@/components/AuthLayout";
 import GoogleIcon from "@/components/GoogleIcon";
 
 export default function Login() {
-  const { loginAsDemo } = useAuth();
+  const { loginAsDemo, checkUserAuth } = useAuth();
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  const handleDemoLogin = (role = 'admin') => {
+  const isDevMode = import.meta.env.DEV;
+
+  const handleDemoLogin = (role = 'student') => {
+    if (!isDevMode) return;
     try {
       setLoading(true);
-      const user = loginAsDemo(role);
+      loginAsDemo(role);
       if (role === 'admin') {
-        window.location.href = "/admin";
+        navigate("/admin", { replace: true });
       } else if (role === 'parent') {
-        window.location.href = "/parent";
+        navigate("/parent", { replace: true });
       } else {
-        window.location.href = "/dashboard";
+        navigate("/dashboard", { replace: true });
       }
     } catch (err) {
       console.error("Demo login error:", err);
@@ -40,7 +43,7 @@ export default function Login() {
     e.preventDefault();
     setError("");
     setLoading(true);
-    // Clear any stale local student/demo session
+
     localStorage.removeItem('studyquest_session');
     localStorage.removeItem('studyquest_user');
     localStorage.removeItem('active_child_session');
@@ -49,20 +52,23 @@ export default function Login() {
     localStorage.removeItem('active_child');
 
     try {
-      await base44.auth.loginViaEmailPassword(email, password);
+      await base44.auth.loginViaEmailPassword(email.trim(), password);
+      await checkUserAuth();
       const user = await base44.auth.me();
-      const userRole = user?.app_role || user?.role;
-      if (userRole === "parent") {
-        window.location.href = "/parent";
-      } else if (userRole === "admin" || user?.is_admin) {
-        window.location.href = "/admin";
+      const userRole = String(user?.app_role || user?.role || "").toLowerCase();
+
+      if (user?.role === "admin" || user?.app_role === "admin" || user?.is_admin) {
+        navigate("/admin", { replace: true });
+      } else if (userRole === "teacher") {
+        navigate("/teacher", { replace: true });
+      } else if (userRole === "parent") {
+        navigate("/parent", { replace: true });
       } else {
-        window.location.href = "/dashboard";
+        navigate("/dashboard", { replace: true });
       }
     } catch (err) {
-      console.warn("Standard login failed, falling back to local demo login:", err);
-      // Fallback: If standard login endpoint is unauthenticated, allow logging in with provided credentials as demo parent
-      handleDemoLogin(email.includes("admin") ? "admin" : "parent");
+      console.error("Standard login failed:", err);
+      setError("E-mel atau kata laluan tidak sah. Sila semak semula kelayakan anda.");
     } finally {
       setLoading(false);
     }
@@ -72,8 +78,8 @@ export default function Login() {
     try {
       base44.auth.loginWithProvider("google", "/");
     } catch (err) {
-      console.warn("Google login unavailable in preview environment:", err);
-      setError("Log masuk Google tidak tersedia di mod pratinjau. Sila gunakan Log Masuk 1-Klik Demo di bawah.");
+      console.warn("Google login unavailable:", err);
+      setError("Log masuk Google tidak tersedia buat masa ini. Sila gunakan e-mel dan kata laluan.");
     }
   };
 
@@ -91,40 +97,42 @@ export default function Login() {
         </>
       }
     >
-      {/* 🚀 QUICK DEMO LOGIN BUTTONS (PREVIEW ACCESS) */}
-      <div className="mb-6 p-4 rounded-2xl bg-gradient-to-br from-indigo-50 via-blue-50 to-emerald-50 border border-indigo-100 shadow-sm space-y-3">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-1.5 text-xs font-bold text-indigo-950 uppercase tracking-wider">
-            <Sparkles className="w-4 h-4 text-amber-500 fill-amber-400" />
-            <span>Log Masuk Pratinjau 1-Klik</span>
+      {/* Development-only quick preview buttons (never rendered in production builds) */}
+      {isDevMode && (
+        <div className="mb-6 p-4 rounded-2xl bg-gradient-to-br from-indigo-50 via-blue-50 to-emerald-50 border border-indigo-100 shadow-sm space-y-3">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-1.5 text-xs font-bold text-indigo-950 uppercase tracking-wider">
+              <Sparkles className="w-4 h-4 text-amber-500 fill-amber-400" />
+              <span>Mod Pembangunan (Dev Preview)</span>
+            </div>
+            <span className="text-[10px] bg-indigo-100 text-indigo-700 font-semibold px-2 py-0.5 rounded-full">
+              DEV ONLY
+            </span>
           </div>
-          <span className="text-[10px] bg-indigo-100 text-indigo-700 font-semibold px-2 py-0.5 rounded-full">
-            Pratinjau Instant
-          </span>
-        </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
-          <Button
-            type="button"
-            variant="default"
-            onClick={() => handleDemoLogin('admin')}
-            className="w-full h-11 bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-white font-semibold text-xs rounded-xl shadow-sm flex items-center justify-center gap-2"
-          >
-            <ShieldCheck className="w-4 h-4 text-amber-300" />
-            <span>👑 Pentadbir / Admin</span>
-          </Button>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+            <Button
+              type="button"
+              variant="default"
+              onClick={() => handleDemoLogin('admin')}
+              className="w-full h-11 bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-white font-semibold text-xs rounded-xl shadow-sm flex items-center justify-center gap-2"
+            >
+              <ShieldCheck className="w-4 h-4 text-amber-300" />
+              <span>Pentadbir (Dev)</span>
+            </Button>
 
-          <Button
-            type="button"
-            variant="secondary"
-            onClick={() => handleDemoLogin('student')}
-            className="w-full h-11 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs rounded-xl shadow-sm flex items-center justify-center gap-2"
-          >
-            <UserCheck className="w-4 h-4 text-emerald-200" />
-            <span>🚀 Pelajar (Corry)</span>
-          </Button>
+            <Button
+              type="button"
+              variant="secondary"
+              onClick={() => handleDemoLogin('student')}
+              className="w-full h-11 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs rounded-xl shadow-sm flex items-center justify-center gap-2"
+            >
+              <UserCheck className="w-4 h-4 text-emerald-200" />
+              <span>Pelajar (Dev)</span>
+            </Button>
+          </div>
         </div>
-      </div>
+      )}
 
       <Button
         variant="outline"
@@ -163,6 +171,7 @@ export default function Login() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               className="pl-10 h-12 rounded-xl"
+              required
             />
           </div>
         </div>
@@ -183,6 +192,7 @@ export default function Login() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               className="pl-10 h-12 rounded-xl"
+              required
             />
           </div>
         </div>

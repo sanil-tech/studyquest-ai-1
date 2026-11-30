@@ -1,20 +1,21 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.40';
-
-const hashPin = (pin: string) => {
-  return btoa(unescape(encodeURIComponent(`SQ_PIN_SALT_${pin}_2026`)));
-};
-
-const hashPassword = (password: string) => {
-  return btoa(unescape(encodeURIComponent(`SQ_PWD_SALT_${password}_2026`)));
-};
+import {
+  hashSecretPBKDF2,
+  verifySecret,
+  signChildSessionToken,
+} from '../../shared/authGuard.ts';
 
 Deno.serve(async (req) => {
-  const resHeaders = {
+  const origin = req.headers.get("origin") || "";
+  const resHeaders: Record<string, string> = {
     "content-type": "application/json",
-    "Access-Control-Allow-Origin": "*",
     "Access-Control-Allow-Methods": "POST, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type, Authorization"
+    "Access-Control-Allow-Headers": "Content-Type, Authorization, X-Child-Session",
   };
+  if (origin) {
+    resHeaders["Access-Control-Allow-Origin"] = origin;
+    resHeaders["Vary"] = "Origin";
+  }
 
   if (req.method === "OPTIONS") {
     return new Response(null, { status: 204, headers: resHeaders });
@@ -24,103 +25,89 @@ Deno.serve(async (req) => {
     const base44 = createClientFromRequest(req);
     const body = await req.json().catch(() => ({}));
 
-    const rawInput = (body.username || body.student_id || "").trim();
+    const rawInput = String(body.username || body.student_id || "").trim();
     const cleanInput = rawInput.toLowerCase();
-    const pinInput = (body.pin || body.password || "").trim();
+    const pinInput = String(body.pin || body.password || "").trim();
 
     if (!cleanInput) {
       return Response.json(
-        { success: false, error: "Sila masukkan Username, Nama, atau ID Murid." }, 
-        { status: 200, headers: resHeaders }
+        { success: false, error: "Sila masukkan Username atau ID Murid." },
+        { status: 400, headers: resHeaders }
       );
     }
 
-    if (!pinInput) {
+    if (!pinInput || pinInput.length < 4) {
       return Response.json(
-        { success: false, error: "Sila masukkan PIN 4-digit." }, 
-        { status: 200, headers: resHeaders }
+        { success: false, error: "Sila masukkan PIN 4-digit yang sah." },
+        { status: 400, headers: resHeaders }
       );
     }
 
     const db = base44.asServiceRole || base44;
 
-    // 1. Fetch user records using Service Role list query
-    let allUsers: any[] = [];
-    try {
-      allUsers = await db.entities.User.list("-created_date", 1000);
-    } catch {
-      allUsers = await db.entities.User.filter({}).catch(() => []);
-    }
+    // 1. Fetch ONLY student/child accounts — NEVER match parent, teacher, or admin accounts
+    const [students, childAccounts] = await Promise.all([
+      db.entities.User.filter({ app_role: "student" }).catch(() => []),
+      db.entities.User.filter({ is_child_account: true }).catch(() => []),
+    ]);
 
-    let matchedUser: any = null;
-    const basePrefix = cleanInput.includes("_") ? cleanInput.split("_")[0] : cleanInput;
+    const candidateMap = new Map<string, any>();
+    [...(students || []), ...(childAccounts || [])].forEach((u: any) => {
+      if (u?.id && !u.is_admin && u.role !== "admin" && u.app_role !== "admin" && u.app_role !== "parent") {
+        candidateMap.set(u.id, u);
+      }
+    });
+    const studentCandidates = Array.from(candidateMap.values());
 
-    // 2. Multi-field matching across User entity records
-    matchedUser = allUsers.find((u: any) => {
-      const uUsername = (u.username || "").toLowerCase();
-      const uNickname = (u.nickname || "").toLowerCase();
-      const uFullName = (u.full_name || "").toLowerCase();
-      const uStudentId = (u.student_id || "").toLowerCase();
-      const uId = (u.id || "").toLowerCase();
-
-      return (
-        uUsername === cleanInput ||
-        uNickname === cleanInput ||
-        uFullName === cleanInput ||
-        uStudentId === cleanInput ||
-        uId === cleanInput ||
-        (basePrefix && basePrefix.length >= 2 && (uNickname === basePrefix || uUsername.startsWith(`${basePrefix}_`)))
-      );
+    // 2. Exact matching on username or student_id first (strictly scoped to student records)
+    let matchedUser = studentCandidates.find((u: any) => {
+      const uUsername = String(u.username || "").trim().toLowerCase();
+      const uStudentId = String(u.student_id || "").trim().toLowerCase();
+      return uUsername === cleanInput || uStudentId === cleanInput;
     });
 
-    // 3. Fallback search on LinkRequest table if not found in User list directly
+    // Fallback: unique exact nickname match among student accounts only
     if (!matchedUser) {
-      const linkRequests = await db.entities.LinkRequest.list("-created_date", 500).catch(() => []);
-      const matchedLink = linkRequests.find((lr: any) => {
-        const sUsername = (lr.student_username || "").toLowerCase();
-        const sName = (lr.student_name || "").toLowerCase();
-        return sUsername === cleanInput || sName === cleanInput || (basePrefix && sName === basePrefix);
-      });
-
-      if (matchedLink && matchedLink.student_id) {
-        matchedUser = await db.entities.User.get(matchedLink.student_id).catch(() => null);
+      const nicknameMatches = studentCandidates.filter(
+        (u: any) => String(u.nickname || "").trim().toLowerCase() === cleanInput
+      );
+      if (nicknameMatches.length === 1) {
+        matchedUser = nicknameMatches[0];
       }
     }
 
     if (!matchedUser) {
       return Response.json(
-        { success: false, error: `Akaun murid '${rawInput}' tidak ditemui dalam sistem.` },
-        { status: 200, headers: resHeaders }
+        { success: false, error: "Username/ID Murid atau PIN tidak sah." },
+        { status: 401, headers: resHeaders }
       );
     }
 
     const user = matchedUser;
 
-    // Auto-heal missing username/pin on User entity
-    if (!user.username || user.username.toLowerCase() !== cleanInput) {
-      await db.entities.User.update(user.id, { username: cleanInput, child_login_pin: pinInput }).catch(() => null);
-    }
-
-    // Check account lockout status
+    // 3. Check lockout & PIN login status BEFORE verifying credentials
     if (user.account_locked) {
       return Response.json(
         { success: false, error: "Akaun ini telah dikunci sementara. Sila minta ibu bapa anda untuk membuka semula kunci." },
-        { status: 200, headers: resHeaders }
+        { status: 403, headers: resHeaders }
       );
     }
 
-    // 4. Verify PIN or Password across all supported storage formats
-    const hashedPin = hashPin(pinInput);
-    const hashedPassword = hashPassword(pinInput);
+    if (user.pin_enabled === false && !user.password_hash) {
+      return Response.json(
+        { success: false, error: "Log masuk PIN dinyahdayakan untuk akaun ini." },
+        { status: 403, headers: resHeaders }
+      );
+    }
 
-    const isPinMatch = 
-      (user.child_login_pin && String(user.child_login_pin).trim() === pinInput) ||
-      (user.pin_hash && user.pin_hash === hashedPin) ||
-      (user.pin_hash && user.pin_hash === pinInput) ||
-      (user.password_hash && user.password_hash === hashedPassword);
+    // 4. Cryptographically verify PIN or Password (NEVER mutate user record before verification!)
+    const pinCheck = await verifySecret(pinInput, user.pin_hash, user.child_login_pin, "pin");
+    const pwdCheck = pinCheck.valid
+      ? { valid: false, needsUpgrade: false }
+      : await verifySecret(pinInput, user.password_hash, null, "password");
 
-    if (!isPinMatch) {
-      const newFailedAttempts = (user.failed_login_attempts || 0) + 1;
+    if (!pinCheck.valid && !pwdCheck.valid) {
+      const newFailedAttempts = (Number(user.failed_login_attempts) || 0) + 1;
       const shouldLock = newFailedAttempts >= 5;
 
       await db.entities.User.update(user.id, {
@@ -129,26 +116,39 @@ Deno.serve(async (req) => {
       }).catch(() => null);
 
       return Response.json(
-        { 
+        {
           success: false,
-          error: shouldLock 
-            ? "PIN salah. Akaun dikunci kerana terlalu banyak percubaan." 
-            : "PIN 4-digit tidak sah. Sila cuba lagi." 
+          error: shouldLock
+            ? "PIN salah. Akaun dikunci kerana terlalu banyak percubaan."
+            : "Username/ID Murid atau PIN tidak sah.",
         },
-        { status: 200, headers: resHeaders }
+        { status: 401, headers: resHeaders }
       );
     }
 
-    // Reset failed login counter on successful authentication
-    await db.entities.User.update(user.id, {
+    // 5. Reset lockout counters & transparently upgrade legacy PIN hashes to PBKDF2-SHA256
+    const updateFields: Record<string, any> = {
       failed_login_attempts: 0,
       account_locked: false,
       last_login_at: new Date().toISOString(),
-    }).catch(() => null);
+    };
+
+    if (pinCheck.valid && pinCheck.needsUpgrade) {
+      updateFields.pin_hash = await hashSecretPBKDF2(pinInput);
+      updateFields.child_login_pin = null; // Remove plaintext PIN storage
+    } else if (pwdCheck.valid && pwdCheck.needsUpgrade) {
+      updateFields.password_hash = await hashSecretPBKDF2(pinInput);
+    }
+
+    await db.entities.User.update(user.id, updateFields).catch(() => null);
+
+    // 6. Issue HMAC-SHA256 signed child session token
+    const sessionToken = await signChildSessionToken(user.id);
 
     return Response.json(
       {
         success: true,
+        session_token: sessionToken,
         user: {
           id: user.id,
           username: user.username || cleanInput,
@@ -156,19 +156,19 @@ Deno.serve(async (req) => {
           nickname: user.nickname || user.full_name || "Pelajar",
           full_name: user.full_name,
           profile_completed: user.profile_completed !== false,
-          app_role: user.app_role || "student",
+          app_role: "student",
           selected_avatar: user.selected_avatar,
           avatar_emoji: user.avatar_emoji,
-        }
+          education_level: user.education_level || user.school_year || "",
+        },
       },
       { status: 200, headers: resHeaders }
     );
-
   } catch (error: any) {
     console.error("ChildLogin Error:", error);
     return Response.json(
-      { success: false, error: error.message || "Ralat pelayan semasa log masuk." },
-      { status: 200, headers: resHeaders }
+      { success: false, error: "Ralat pelayan semasa log masuk." },
+      { status: 500, headers: resHeaders }
     );
   }
 });

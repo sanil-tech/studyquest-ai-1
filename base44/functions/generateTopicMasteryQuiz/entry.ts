@@ -1,5 +1,6 @@
 import { createClientFromRequest } from "npm:@base44/sdk@0.8.40";
 import { z } from "npm:zod";
+import { requireRole } from "../../shared/authGuard.ts";
 
 const GenerateQuizRequestSchema = z.object({
   topicId: z.string().min(1),
@@ -24,6 +25,9 @@ const GeneratedQuizResponseSchema = z.object({
 export default async function(req: Request): Promise<Response> {
   try {
     const base44 = createClientFromRequest(req);
+    const { errorResponse } = await requireRole(base44, ["admin", "teacher"]);
+    if (errorResponse) return errorResponse;
+
     const body = await req.json().catch(() => ({}));
 
     // 1. Zod Validation for Request Payload

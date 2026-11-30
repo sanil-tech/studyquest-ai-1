@@ -9,15 +9,7 @@
     },
     "lesson_version_id": {
       "type": "string",
-      "description": "Foreign key linking to LessonVersion entity (optional for standalone assets)"
-    },
-    "topic_id": {
-      "type": "string",
-      "description": "ID of the parent Topic (for standalone assets not tied to a lesson version)"
-    },
-    "subtopic_id": {
-      "type": "string",
-      "description": "ID of the parent Subtopic (for standalone assets)"
+      "description": "Foreign key linking to LessonVersion entity"
     },
     "learning_standard_id": {
       "type": "string",
@@ -60,7 +52,20 @@
         "MIND_MAP",
         "AUDIO_TTS",
         "FLASHCARD_DECK",
-        "INTERACTIVE_GAME"
+        "INTERACTIVE_GAME",
+        "STORY_HOOK",
+        "LEARNING_OBJECTIVE",
+        "CONCEPT_CPA",
+        "WORKED_EXAMPLE",
+        "INTERACTIVE_PRACTICE",
+        "KNOWLEDGE_CHECK",
+        "KEY_TAKEAWAY",
+        "MISSION_COMPLETE",
+        "INTRO",
+        "CONCEPT",
+        "PRACTICE",
+        "QUIZ",
+        "REWARD"
       ],
       "description": "Determines how the block is rendered in the UI"
     },
@@ -78,45 +83,27 @@
     },
     "status": {
       "type": "string",
-      "enum": [
-        "draft",
-        "published",
-        "archived"
-      ],
+      "enum": ["draft", "published", "archived"],
       "default": "draft"
-    },
-    "review_status": {
-      "type": "string",
-      "enum": [
-        "draft",
-        "under_review",
-        "approved",
-        "published",
-        "archived"
-      ],
-      "default": "draft"
-    },
-    "created_source": {
-      "type": "string",
-      "enum": [
-        "manual",
-        "ai_generated"
-      ],
-      "default": "manual"
-    },
-    "approved_by": {
-      "type": "string",
-      "description": "User ID of admin who approved this block"
-    },
-    "approved_at": {
-      "type": "string",
-      "format": "date-time",
-      "description": "When this block was approved"
     }
   },
-  "required": [
-    "block_type",
-    "order_number",
-    "payload"
-  ]
+  "required": ["lesson_version_id", "block_type", "order_number", "payload"],
+  "rls": {
+    "read": true,
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
 }

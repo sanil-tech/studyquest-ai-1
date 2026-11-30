@@ -1,8 +1,6 @@
 {
-  "type": "object",
   "name": "Student",
   "description": "Student profile and curriculum mapping",
-  "properties": {},
   "attributes": [
     {
       "name": "name",
@@ -30,5 +28,22 @@
       "required": false
     }
   ],
-  "required": []
+  "rls": {
+    "create": {
+      "user_condition": { "role": "admin" }
+    },
+    "read": {
+      "$or": [
+        { "data.id": "{{user.id}}" },
+        { "data.id": { "$in": "{{user.data.linked_student_ids}}" } },
+        { "user_condition": { "role": "admin" } }
+      ]
+    },
+    "update": {
+      "user_condition": { "role": "admin" }
+    },
+    "delete": {
+      "user_condition": { "role": "admin" }
+    }
+  }
 }

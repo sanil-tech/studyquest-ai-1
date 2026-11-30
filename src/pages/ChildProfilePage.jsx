@@ -1,6 +1,7 @@
 // src/pages/ChildProfilePage.jsx
 import React, { useState, useEffect, useRef } from "react";
 import { base44 } from "@/api/base44Client";
+import { getChildSessionToken } from "@/lib/childSessionToken";
 import { useParams, useNavigate } from "react-router-dom";
 import { 
   ArrowLeft, Key, Sparkles, Check, Loader2 
@@ -173,6 +174,7 @@ export default function ChildProfilePage() {
     try {
       const response = await base44.functions.invoke("updateChildProfile", {
         child_id: targetId,
+        child_session_token: getChildSessionToken() || undefined,
         nickname: formData.nickname,
         full_name: formData.full_name,
         education_level: formData.education_level || formData.school_year,
@@ -214,6 +216,7 @@ export default function ChildProfilePage() {
       const targetId = activeChildId || childUser?.id;
       await base44.functions.invoke("updateChildProfile", {
         child_id: targetId,
+        child_session_token: getChildSessionToken() || undefined,
         selected_avatar: emoji,
       });
 
@@ -230,6 +233,7 @@ export default function ChildProfilePage() {
       const targetId = activeChildId || childUser?.id;
       await base44.functions.invoke("updateChildProfile", {
         child_id: targetId,
+        child_session_token: getChildSessionToken() || undefined,
         profile_picture_url: url,
       });
 

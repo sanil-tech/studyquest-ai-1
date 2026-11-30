@@ -22,7 +22,7 @@ export default function RoleRoute({ allowedRoles }) {
   const isAdmin = user?.role === "admin" || user?.app_role === "admin" || user?.is_admin === true;
 
   // No role set yet — send to RoleSetup unless admin
-  if (!isAdmin && (!role || !["student", "parent"].includes(role))) {
+  if (!isAdmin && (!role || !["student", "parent", "teacher"].includes(role))) {
     return <Navigate to="/role-setup" replace />;
   }
 
@@ -39,7 +39,8 @@ export default function RoleRoute({ allowedRoles }) {
     (role === "parent" && allowedRoles.includes("student") && hasActiveChildSession);
 
   if (!isAllowed) {
-    return <Navigate to={role === "parent" || isAdmin ? "/parent" : "/"} replace />;
+    if (role === "teacher") return <Navigate to="/teacher" replace />;
+    return <Navigate to={role === "parent" || isAdmin ? "/parent" : "/dashboard"} replace />;
   }
 
   return <Outlet />;

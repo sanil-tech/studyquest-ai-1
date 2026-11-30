@@ -3,6 +3,11 @@
 // Single secure function that aggregates student profile, progress, wallet, KSSR skill profiles, and active recommendation.
 
 import { createClientFromRequest } from "npm:@base44/sdk@0.8.40";
+import {
+  verifyStudentAccess,
+  extractChildToken,
+  verifyChildSessionToken,
+} from "../../shared/authGuard.ts";
 
 export default async function (req: Request): Promise<Response> {
   try {
@@ -20,12 +25,21 @@ export default async function (req: Request): Promise<Response> {
         /* session check */
       }
     }
+    if (!studentId) {
+      const childPayload = await verifyChildSessionToken(extractChildToken(req, body));
+      if (childPayload?.sub) studentId = childPayload.sub;
+    }
 
     if (!studentId) {
       return Response.json(
         { success: false, error: "ID Pelajar diperlukan." },
         { status: 401 }
       );
+    }
+
+    const access = await verifyStudentAccess(req, base44, db, studentId, body);
+    if (!access.authorized) {
+      return access.errorResponse!;
     }
 
     // 1. Fetch Student Entities Parallelly

@@ -1,10 +1,10 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.40';
+import { verifyStudentAccess } from '../../shared/authGuard.ts';
 
 export default async function(req) {
   try {
     const base44 = createClientFromRequest(req);
-    // Auth optional — child PIN login has no Base44 token
-    const body = await req.json();
+    const body = await req.json().catch(() => ({}));
     const {
       student_id,
       responses = [],
@@ -18,6 +18,11 @@ export default async function(req) {
 
     if (!student_id) {
       return Response.json({ error: 'student_id is required' }, { status: 400 });
+    }
+
+    const access = await verifyStudentAccess(req, base44, base44.asServiceRole, student_id, body);
+    if (!access.authorized && access.errorResponse) {
+      return access.errorResponse;
     }
 
     const now = new Date().toISOString();

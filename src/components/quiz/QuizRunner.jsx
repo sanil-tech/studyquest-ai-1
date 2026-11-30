@@ -1,6 +1,8 @@
 // src/components/quiz/QuizRunner.jsx
 import React, { useState } from "react";
 import { base44 } from "@/api/base44Client";
+import { getActiveStudentId } from "@/lib/rewardSystem";
+import { getChildSessionToken } from "@/lib/childSessionToken";
 import QuestionCard from "./QuestionCard";
 import QuizResult from "./QuizResult";
 import { Button } from "@/components/ui/button";
@@ -46,7 +48,10 @@ export default function QuizRunner({ assessment, studentName, adaptiveQueueId, o
         };
       });
 
+      const studentId = await getActiveStudentId().catch(() => null);
       const response = await base44.functions.invoke("submitAssessment", {
+        student_id: studentId || undefined,
+        child_session_token: getChildSessionToken() || undefined,
         assessment_id: assessment?.id,
         answers: formattedAnswers,
         duration_seconds: durationSeconds,

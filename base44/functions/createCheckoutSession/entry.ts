@@ -9,24 +9,36 @@ export default async function(req) {
     const base44 = createClientFromRequest(req);
     const db = base44.asServiceRole;
 
+    const authUser = await base44.auth.me().catch(() => null);
+    if (!authUser || !authUser.id || !authUser.email) {
+      return Response.json(
+        { error: 'Sila log masuk terlebih dahulu untuk melanggan Premium.' },
+        { status: 401 }
+      );
+    }
+
     const body = await req.json().catch(() => ({}));
-    const origin = body.origin;
-    const userEmail = body.email;
+    const reqOrigin = req.headers.get('origin') || '';
+    const candidateOrigin = typeof body.origin === 'string' && body.origin.trim() ? body.origin.trim() : reqOrigin;
 
-    if (!origin || !userEmail) {
-      return Response.json({ error: 'Missing origin or email' }, { status: 400 });
+    let safeOrigin = '';
+    try {
+      const parsed = new URL(candidateOrigin);
+      if (parsed.protocol === 'https:' || parsed.hostname === 'localhost' || parsed.hostname === '127.0.0.1') {
+        safeOrigin = parsed.origin;
+      }
+    } catch {
+      safeOrigin = '';
     }
 
-    // Find user by email (do not use auth.me() — app may be public)
-    const users = await db.entities.User.filter({ email: userEmail }).catch(() => []);
-    const user = users?.[0];
-
-    if (!user) {
-      return Response.json({ error: 'Pengguna tidak dijumpai. Sila daftar dahulu.' }, { status: 404 });
+    if (!safeOrigin) {
+      return Response.json({ error: 'URL asal tidak sah.' }, { status: 400 });
     }
+
+    const user = (await db.entities.User.get(authUser.id).catch(() => null)) || authUser;
 
     if (user.subscription_tier === 'premium') {
-      return Response.json({ error: 'Anda sudah punca langganan Premium.' }, { status: 400 });
+      return Response.json({ error: 'Anda sudah melanggan pelan Premium.' }, { status: 400 });
     }
 
     const stripe = new Stripe(secrets.get('STRIPE_SECRET_KEY'));
@@ -34,8 +46,8 @@ export default async function(req) {
     const session = await stripe.checkout.sessions.create({
       mode: 'subscription',
       line_items: [{ price: PRICE_ID, quantity: 1 }],
-      success_url: `${origin}/premium?status=success`,
-      cancel_url: `${origin}/premium?status=cancelled`,
+      success_url: `${safeOrigin}/premium?status=success`,
+      cancel_url: `${safeOrigin}/premium?status=cancelled`,
       metadata: {
         base44_app_id: Deno.env.get('BASE44_APP_ID'),
         user_id: user.id,

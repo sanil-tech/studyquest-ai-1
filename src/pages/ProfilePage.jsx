@@ -17,6 +17,7 @@ import { useStudentData } from "@/hooks/useStudentData";
 import { resolveCssAvatar } from "@/lib/avatarSystem";
 import { useAuth } from "@/lib/AuthContext";
 import { useViewMode } from "@/lib/ViewModeContext";
+import { getChildSessionToken } from "@/lib/childSessionToken";
 
 const FREE_AVATARS = [
   "https://api.dicebear.com/7.x/fun-emoji/svg?seed=Happy&backgroundColor=ffdfbf",
@@ -153,6 +154,7 @@ export default function ProfilePage() {
       if (childId) {
         await base44.functions.invoke("updateChildProfile", {
           child_id: childId,
+          child_session_token: getChildSessionToken() || undefined,
           selected_avatar: emoji,
         });
       } else {
@@ -176,6 +178,7 @@ export default function ProfilePage() {
       if (childId) {
         await base44.functions.invoke("updateChildProfile", {
           child_id: childId,
+          child_session_token: getChildSessionToken() || undefined,
           profile_picture_url: result.file_url,
         });
       } else {
@@ -198,6 +201,7 @@ export default function ProfilePage() {
       if (childId) {
         await base44.functions.invoke("updateChildProfile", {
           child_id: childId,
+          child_session_token: getChildSessionToken() || undefined,
           profile_picture_url: null,
         });
       } else {
@@ -218,6 +222,7 @@ export default function ProfilePage() {
       if (childId) {
         await base44.functions.invoke("updateChildProfile", {
           child_id: childId,
+          child_session_token: getChildSessionToken() || undefined,
           profile_picture_url: url,
         });
       } else {
@@ -248,6 +253,7 @@ export default function ProfilePage() {
 
       const payload = {
         child_id: childId,
+        child_session_token: getChildSessionToken() || undefined,
         nickname: formData.nickname || user?.nickname || "",
         full_name: formData.full_name || user?.full_name || "",
         education_level: formData.education_level || formData.school_year || "",

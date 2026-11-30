@@ -1,13 +1,12 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.40';
+import { verifyStudentAccess, verifySecret } from '../../shared/authGuard.ts';
 
 Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req);
     const db = base44.asServiceRole || base44;
 
-    // Try to authenticate via Base44 auth token (works for parents & regular users)
     const authUser = await base44.auth.me().catch(() => null);
-
     const body = await req.json().catch(() => ({}));
 
     // Normalize child ID input
@@ -18,47 +17,23 @@ Deno.serve(async (req) => {
 
     let requestedId = rawId ? String(rawId).trim() : "";
 
-    // If no child_id provided but user is a student, use their own ID
     if (!requestedId && authUser && authUser.app_role === "student") {
       requestedId = authUser.id;
     }
 
-    // For child PIN-login (no Base44 token), optionally verify PIN
-    if (!authUser && body.verify_pin) {
-      const pinUser = await db.entities.User.get(requestedId).catch(() => null);
-      if (pinUser) {
-        const pinMatch =
-          (pinUser.child_login_pin && String(pinUser.child_login_pin).trim() === String(body.verify_pin)) ||
-          (pinUser.pin_hash && pinUser.pin_hash === btoa(unescape(encodeURIComponent(`SQ_PIN_SALT_${body.verify_pin}_2026`))));
-        if (!pinMatch) {
-          return Response.json(
-            { success: false, error: 'PIN tidak sah. Pengesahan gagal.' },
-            { status: 403 }
-          );
-        }
-      }
-    }
-
     let targetUser: any = null;
 
-    // LOOKUP TIER 1: Primary Key ID
     if (requestedId) {
       targetUser = await db.entities.User.get(requestedId).catch(() => null);
     }
-
-    // LOOKUP TIER 2: student_id Code (e.g., SQ-123456)
     if (!targetUser && requestedId) {
       const matchByCode = await db.entities.User.filter({ student_id: requestedId }).catch(() => []);
       if (matchByCode && matchByCode.length > 0) targetUser = matchByCode[0];
     }
-
-    // LOOKUP TIER 3: Username
     if (!targetUser && requestedId) {
       const matchByUsername = await db.entities.User.filter({ username: requestedId }).catch(() => []);
       if (matchByUsername && matchByUsername.length > 0) targetUser = matchByUsername[0];
     }
-
-    // LOOKUP TIER 4: Fallback for Parent Account Links
     if (!targetUser && authUser && authUser.app_role === "parent") {
       const rels = await db.entities.ParentChildRelationship.filter({
         parent_id: authUser.id,
@@ -76,6 +51,27 @@ Deno.serve(async (req) => {
         { success: false, error: 'Profil murid tidak ditemui di pangkalan data.' },
         { status: 404 }
       );
+    }
+
+    // Strict authorization check: Base44 session (owner/linked parent/admin), signed child token, or explicit PIN verification
+    const access = await verifyStudentAccess(req, base44, db, targetUser.id, body);
+    if (!access.authorized) {
+      let pinAuthorized = false;
+      if (body.verify_pin) {
+        const pinCheck = await verifySecret(
+          String(body.verify_pin),
+          targetUser.pin_hash,
+          targetUser.child_login_pin,
+          "pin"
+        );
+        pinAuthorized = pinCheck.valid;
+      }
+      if (!pinAuthorized) {
+        return access.errorResponse || Response.json(
+          { success: false, error: 'Pengesahan gagal. Akses dinafikan.' },
+          { status: 403 }
+        );
+      }
     }
 
     const actualChildId = targetUser.id;

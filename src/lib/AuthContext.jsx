@@ -2,6 +2,11 @@ import React, { createContext, useState, useContext, useEffect } from 'react';
 import { base44 } from '@/api/base44Client';
 import { appParams } from '@/lib/app-params';
 import { createAxiosClient } from '@base44/sdk/dist/utils/axios-client';
+import {
+  setChildSessionToken,
+  getChildSessionToken,
+  clearChildSessionToken,
+} from '@/lib/childSessionToken';
 
 const AuthContext = createContext();
 
@@ -22,7 +27,7 @@ export const AuthProvider = ({ children }) => {
     try {
       setIsLoadingPublicSettings(true);
       setAuthError(null);
-      
+
       let publicSettings = null;
       if (appParams.appId) {
         try {
@@ -55,13 +60,11 @@ export const AuthProvider = ({ children }) => {
       }
       setAppPublicSettings(publicSettings);
 
-      const hasChildSession = localStorage.getItem('studyquest_session');
-      if (appParams.token || hasChildSession) {
+      if (appParams.token || getChildSessionToken()) {
         await checkUserAuth();
       } else {
-        setIsLoadingAuth(false);
-        setIsAuthenticated(false);
-        setAuthChecked(true);
+        // Attempt server-side session verification via Base44 cookie/session if present
+        await checkUserAuth();
       }
       setIsLoadingPublicSettings(false);
     } catch (error) {
@@ -75,64 +78,42 @@ export const AuthProvider = ({ children }) => {
   const checkUserAuth = async () => {
     try {
       setIsLoadingAuth(true);
-      
-      if (appParams.token) {
-        try {
-          const currentUser = await base44.auth.me();
-          if (currentUser) {
-            setUser(currentUser);
-            setIsAuthenticated(true);
-            setIsLoadingAuth(false);
-            setAuthChecked(true);
-            return;
-          }
-        } catch (meError) {
-          console.warn('base44.auth.me() check failed:', meError);
+
+      // 1. Primary authentication: Always verify against Base44 auth server
+      try {
+        const currentUser = await base44.auth.me();
+        if (currentUser && currentUser.id) {
+          setUser(currentUser);
+          setIsAuthenticated(true);
+          setIsLoadingAuth(false);
+          setAuthChecked(true);
+          return;
         }
+      } catch (meError) {
+        console.warn('base44.auth.me() check failed:', meError);
       }
 
-      const sessionData = localStorage.getItem('studyquest_session');
-      const storedUser = localStorage.getItem('studyquest_user');
-      
-      if (sessionData && storedUser) {
-        try {
-          const session = JSON.parse(sessionData);
-          const parsedUser = JSON.parse(storedUser);
-          
-          // Memanggil entiti secara klien biasa untuk pengesahan ID anak
-          const verifiedUser = await base44.entities.User.get(session.userId).catch(() => null);
-          
-          if (verifiedUser && !verifiedUser.account_locked) {
-            setUser(verifiedUser);
-            setIsAuthenticated(true);
-            setIsLoadingAuth(false);
-            setAuthChecked(true);
-            return;
-          } 
-          
-          if (parsedUser && !parsedUser.account_locked) {
-            setUser(parsedUser);
-            setIsAuthenticated(true);
-            setIsLoadingAuth(false);
-            setAuthChecked(true);
-            return;
-          }
-        } catch (sessionError) {
-          localStorage.removeItem('studyquest_session');
-          localStorage.removeItem('studyquest_user');
-        }
+      // 2. Child PIN session held in memory (verified via signed server token, student role only)
+      const childToken = getChildSessionToken();
+      if (childToken && user && user.id && user.app_role === 'student' && !user.is_admin) {
+        setIsAuthenticated(true);
+        setIsLoadingAuth(false);
+        setAuthChecked(true);
+        return;
       }
 
+      // Never trust arbitrary localStorage objects for admin/parent/teacher sessions
+      setUser(null);
       setIsAuthenticated(false);
-      
       setIsLoadingAuth(false);
       setAuthChecked(true);
     } catch (error) {
       console.error('User auth check failed:', error);
+      setUser(null);
       setIsLoadingAuth(false);
       setIsAuthenticated(false);
       setAuthChecked(true);
-      
+
       if (error.status === 401 || error.status === 403) {
         setAuthError({
           type: 'auth_required',
@@ -142,15 +123,46 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
+  /**
+   * Establishes an authenticated child session in React/JS memory using a server-signed token.
+   */
+  const loginAsChild = (studentUser, sessionToken) => {
+    if (!studentUser?.id || !sessionToken) {
+      throw new Error('Sesi murid yang sah diperlukan.');
+    }
+    const safeStudent = {
+      ...studentUser,
+      role: 'student',
+      app_role: 'student',
+      is_admin: false,
+    };
+    setChildSessionToken(sessionToken);
+    localStorage.setItem('active_student_id', safeStudent.id);
+    localStorage.setItem('active_student_name', safeStudent.nickname || safeStudent.full_name || 'Pelajar');
+
+    setUser(safeStudent);
+    setIsAuthenticated(true);
+    setIsLoadingAuth(false);
+    setAuthChecked(true);
+    return safeStudent;
+  };
+
+  /**
+   * Local development preview helper ONLY — disabled in production builds.
+   */
   const loginAsDemo = (demoRole = 'parent') => {
+    if (!import.meta.env.DEV) {
+      throw new Error('Mod demo hanya tersedia dalam persekitaran pembangunan.');
+    }
+
     let demoUser;
     if (demoRole === 'admin') {
       demoUser = {
         id: "demo_admin_user_2026",
         email: "admin@studyquest.edu.my",
-        full_name: "Pentadbir StudyQuest (Admin)",
+        full_name: "Pentadbir StudyQuest (Demo)",
         nickname: "Admin",
-        role: "parent",
+        role: "admin",
         app_role: "admin",
         is_admin: true,
         profile_completed: true,
@@ -181,16 +193,6 @@ export const AuthProvider = ({ children }) => {
       };
     }
 
-    const sessionData = {
-      userId: demoUser.id,
-      username: demoUser.username || demoUser.email,
-      student_id: demoUser.student_id,
-      token: `demo_session_${demoUser.id}_${Date.now()}`
-    };
-
-    localStorage.setItem("studyquest_session", JSON.stringify(sessionData));
-    localStorage.setItem("studyquest_user", JSON.stringify(demoUser));
-    
     if (demoRole === 'student') {
       localStorage.setItem("active_student_id", demoUser.id);
       localStorage.setItem("active_student_name", demoUser.nickname);
@@ -200,14 +202,13 @@ export const AuthProvider = ({ children }) => {
     setIsAuthenticated(true);
     setIsLoadingAuth(false);
     setAuthChecked(true);
-
     return demoUser;
   };
 
   const logout = (shouldRedirect = true) => {
+    clearChildSessionToken();
     localStorage.removeItem('studyquest_session');
     localStorage.removeItem('studyquest_user');
-    // Clear view-mode state so next login defaults to parent mode
     localStorage.removeItem('studyquest_view_mode');
     localStorage.removeItem('studyquest_selected_child');
     localStorage.removeItem('active_child_session');
@@ -218,17 +219,17 @@ export const AuthProvider = ({ children }) => {
 
     setUser(null);
     setIsAuthenticated(false);
-    
+
     if (shouldRedirect) {
       try {
         base44.auth.logout(window.location.href);
-      } catch (e) {
+      } catch {
         window.location.href = "/login";
       }
     } else {
       try {
         base44.auth.logout();
-      } catch (e) {
+      } catch {
         setUser(null);
       }
     }
@@ -237,15 +238,15 @@ export const AuthProvider = ({ children }) => {
   const navigateToLogin = () => {
     try {
       base44.auth.redirectToLogin(window.location.href);
-    } catch (e) {
+    } catch {
       window.location.href = "/login";
     }
   };
 
   return (
-    <AuthContext.Provider value={{ 
-      user, 
-      isAuthenticated, 
+    <AuthContext.Provider value={{
+      user,
+      isAuthenticated,
       isLoadingAuth,
       isLoadingPublicSettings,
       authError,
@@ -255,6 +256,7 @@ export const AuthProvider = ({ children }) => {
       navigateToLogin,
       checkUserAuth,
       checkAppState,
+      loginAsChild,
       loginAsDemo
     }}>
       {children}

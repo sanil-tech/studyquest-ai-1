@@ -9,21 +9,15 @@
 
 import { createClientFromRequest } from "npm:@base44/sdk@0.8.40";
 import { evaluateLessonCompleteness } from "../../shared/lessonCompletenessEvaluator.ts";
+import { requireRole } from "../../shared/authGuard.ts";
 
 export default async function(req: Request): Promise<Response> {
   try {
     const base44 = createClientFromRequest(req);
 
-    // 1. Authenticate — allow admin or teacher or service role
-    const user = await base44.auth.me().catch(() => null);
-    if (user) {
-      const role = String(user.app_role || user.role || "").toLowerCase();
-      if (role !== "admin" && role !== "teacher" && user.is_admin !== true) {
-        return Response.json({ success: false, error: "Hanya pentadbir/guru dibenarkan." }, { status: 403 });
-      }
-    } else {
-      console.warn("publishLessonVersion: Unauthenticated user or service invocation");
-    }
+    // 1. Strictly authenticate — allow admin or teacher only
+    const { user, errorResponse } = await requireRole(base44, ["admin", "teacher"]);
+    if (errorResponse) return errorResponse;
 
     const body = await req.json().catch(() => ({}));
     const { lesson_version_id } = body;
@@ -61,13 +55,8 @@ export default async function(req: Request): Promise<Response> {
     }
 
     // QUALITY SHIELD CHECK: Enforce Quality Score >= 80 (Good / Excellent tier) for DSKP publishing
-    const qualityScore = typeof lessonVersion.quality_score === "number" ? lessonVersion.quality_score : 0;
-    
-    // Authorization check for force_publish: Only authenticated admin can use force_publish override
-    const isAdminUser = Boolean(user && (String(user.app_role || user.role || "").toLowerCase() === "admin" || user.is_admin === true));
-    const isForcePublishAllowed = Boolean(body.force_publish && isAdminUser);
-
-    if (qualityScore < 80 && !isForcePublishAllowed) {
+    const qualityScore = lessonVersion.quality_score || 0;
+    if (qualityScore > 0 && qualityScore < 80 && !body.force_publish) {
       return Response.json(
         {
           success: false,
@@ -81,7 +70,7 @@ export default async function(req: Request): Promise<Response> {
 
     // PREVIEW APPROVAL SHIELD CHECK: Enforce preview approval (preview_status === APPROVED) before publishing
     const previewStatus = lessonVersion.preview_status || "NOT_VIEWED";
-    if (previewStatus !== "APPROVED" && !isForcePublishAllowed) {
+    if (previewStatus !== "APPROVED" && !body.force_publish) {
       return Response.json(
         {
           success: false,

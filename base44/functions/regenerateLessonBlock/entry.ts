@@ -3,6 +3,7 @@
 // Allows admins/teachers to regenerate only a single rejected content block (e.g. Quiz or Flashcard deck) without re-generating the entire 7-part lesson package.
 
 import { createClientFromRequest } from "npm:@base44/sdk@0.8.40";
+import { requireRole } from "../../shared/authGuard.ts";
 
 interface BlockRegenInput {
   block_id: string;
@@ -12,6 +13,9 @@ interface BlockRegenInput {
 export default async function(req: Request): Promise<Response> {
   try {
     const base44 = createClientFromRequest(req);
+    const { errorResponse } = await requireRole(base44, ["admin", "teacher"]);
+    if (errorResponse) return errorResponse;
+
     const body: BlockRegenInput = await req.json().catch(() => ({}));
 
     if (!body.block_id) {

@@ -4,6 +4,11 @@
 
 import { createClientFromRequest } from "npm:@base44/sdk@0.8.40";
 import { analysePerformance } from "../../shared/masteryEngine.ts";
+import {
+  verifyStudentAccess,
+  extractChildToken,
+  verifyChildSessionToken,
+} from "../../shared/authGuard.ts";
 
 interface AnswerInput {
   question_id: string;
@@ -17,18 +22,25 @@ export default async function(req: Request): Promise<Response> {
     const base44 = createClientFromRequest(req);
     const body = await req.json().catch(() => ({}));
 
-    // 1. Resolve Student Identity
+    // 1. Resolve & Verify Student Identity
     let studentId = body.student_id;
     let authUser: any = null;
 
     try {
       authUser = await base44.auth.me();
     } catch {
-      /* Session check fallback */
+      /* Session check fallback for PIN-authenticated child */
     }
 
-    if (!studentId && authUser) {
+    if (!studentId && authUser?.id) {
       studentId = authUser.id;
+    }
+
+    if (!studentId) {
+      const childPayload = await verifyChildSessionToken(extractChildToken(req, body));
+      if (childPayload?.sub) {
+        studentId = childPayload.sub;
+      }
     }
 
     if (!studentId) {
@@ -38,15 +50,9 @@ export default async function(req: Request): Promise<Response> {
       );
     }
 
-    // Security check: If authUser exists, ensure non-admin cannot submit on behalf of another user
-    if (authUser && authUser.id !== studentId && authUser.role !== "admin") {
-      const linked = authUser.linked_student_ids || [];
-      if (!Array.isArray(linked) || !linked.includes(studentId)) {
-        return Response.json(
-          { success: false, error: "Tidak dibenarkan menghantar ujian bagi pihak pelajar ini." },
-          { status: 403 }
-        );
-      }
+    const access = await verifyStudentAccess(req, base44, base44.asServiceRole, studentId, body);
+    if (!access.authorized) {
+      return access.errorResponse!;
     }
 
     const { assessment_id, answers, duration_seconds } = body;
@@ -118,7 +124,7 @@ export default async function(req: Request): Promise<Response> {
         xp_earned: prev.xp_earned ?? 0,
         coins_earned: prev.coins_earned ?? 0,
         attempt_number: prev.attempt_number ?? 1,
-        reward_settled: reSettled || (prev.reward_settled ?? true),
+        reward_settled: reSettled || prev.reward_settled ?? true,
       });
     }
 
@@ -394,11 +400,14 @@ export default async function(req: Request): Promise<Response> {
       const subjectName = assessment?.title || "Matematik";
       const skillName = assessment?.title || assessment_id;
 
+      const studentRecord = await base44.asServiceRole.entities.User.get(studentId).catch(() => null);
+      const studentLevel = studentRecord?.education_level || studentRecord?.school_year || "Tahun 4";
+
       masteryAnalysis = analysePerformance(
         scorePercentage,
         questionResults,
         previousAttempts,
-        "Tahun 4"
+        studentLevel
       );
 
       // Upsert StudentSkillProfile

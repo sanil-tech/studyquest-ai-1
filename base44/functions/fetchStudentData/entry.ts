@@ -1,4 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.40';
+import { verifyStudentAccess } from '../../shared/authGuard.ts';
 
 export default async function(req: Request): Promise<Response> {
   try {
@@ -15,7 +16,12 @@ export default async function(req: Request): Promise<Response> {
       );
     }
 
-    // Fetch all student data in parallel using Service Role (bypasses RLS)
+    const access = await verifyStudentAccess(req, base44, db, studentId, body);
+    if (!access.authorized && access.errorResponse) {
+      return access.errorResponse;
+    }
+
+    // Fetch all student data in parallel using Service Role (after authorization check)
     const [childUser, progressRes, walletRes, transactionsRes, quizRes, rewardRequestsRes, parentRelsRes] = await Promise.all([
       db.entities.User.get(studentId).catch(() => null),
       db.entities.Progress.filter({ student_id: studentId }).catch(() => []),
