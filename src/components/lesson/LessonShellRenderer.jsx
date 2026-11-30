@@ -1,9 +1,11 @@
 // src/components/lesson/LessonShellRenderer.jsx
 // Pelayar Nota & Pelajaran Murid KSSR (8 blok disusun dalam 5 tahap ringkas)
-// Tema: Botanical Ivory & Deep Forest Emerald — tenang, jelas, dan mesra kanak-kanak Tahun 1
+// Dilengkapi Reka Bentuk Mengikut Umur (Tahun 1–2, Tahun 3–6, Menengah)
+// Tema: Botanical Ivory & Deep Forest Emerald — tenang, jelas, dan mesra kanak-kanak
 
-import React, { useState, useMemo, useCallback } from "react";
+import React, { useState, useMemo, useCallback, useEffect } from "react";
 import { ChevronLeft, ChevronRight, CheckCircle2 } from "lucide-react";
+import { getAgeTier } from "@/lib/ageTierConfig";
 import StoryHookBlock from "./blocks/StoryHookBlock";
 import LearningObjectiveBlock from "./blocks/LearningObjectiveBlock";
 import ConceptCPABlock from "./blocks/ConceptCPABlock";
@@ -85,6 +87,21 @@ export default function LessonShellRenderer({
   const blocks = useMemo(() => lessonShell?.blocks || [], [lessonShell]);
   const meta = lessonShell?.meta || lessonShell?.metadata || {};
   const mascot = meta.mascot || "Suku Penyu";
+  const lessonIdentity = `${meta.sp_code || ""}-${meta.title || meta.topic || ""}`;
+
+  // Tentukan profil reka bentuk mengikut umur murid secara automatik
+  const ageTier = useMemo(() => getAgeTier(meta.grade || "Tahun 1"), [meta.grade]);
+
+  // Set semula kemajuan pratonton apabila bertukar ke modul pelajaran lain
+  useEffect(() => {
+    setCurrentStageIdx(0);
+    setCompletedBlocks(new Set());
+    setTotalXpEarned(0);
+    setTotalCoinsEarned(0);
+    if (typeof window !== "undefined" && window.speechSynthesis) {
+      window.speechSynthesis.cancel();
+    }
+  }, [lessonIdentity]);
 
   const blocksByType = useMemo(() => {
     const map = {};
@@ -190,6 +207,10 @@ export default function LessonShellRenderer({
                   <span className="font-mono text-[#0F5132] font-semibold">SP {meta.sp_code}</span>
                 </>
               )}
+              <span aria-hidden="true">·</span>
+              <span className="text-[#0F5132] font-semibold">
+                {ageTier.label} ({ageTier.ageRange})
+              </span>
             </div>
             <h2 className="text-lg sm:text-xl font-bold text-[#14261D] leading-snug">
               {meta.title || meta.topic || "Nota Pembelajaran KSSR"}
@@ -270,10 +291,11 @@ export default function LessonShellRenderer({
 
           return (
             <BlockComponent
-              key={`${block.block_type}-${block.block_order}`}
+              key={`${lessonIdentity}-${block.block_type}-${block.block_order}`}
               content={content}
               mascot={mascot}
               studentName={studentName}
+              ageTier={ageTier}
               isCompleted={isCompleted}
               onComplete={() => handleCompleteBlock(block)}
               onMistake={onMistake}
