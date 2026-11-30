@@ -1,15 +1,9 @@
-// src/pages/StudentDashboard.jsx
-// 🎮 STUDENT EXPERIENCE — "Jungle Adventure" Theme (Age 7-12)
-// Design language: warm colors, chunky borders, big shadows, playful animations,
-// game-UI elements (badges, meters, quests), large touch targets, encouraging Malay.
-
 import React, { useState, useEffect, useMemo, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
 import {
-  BookOpen, Award,
-  UserCheck, UserX, ShieldAlert, Sparkles, Coins,
-  Moon, Compass, Flame, Star
+  BookOpen, Award, UserCheck, UserX, ShieldAlert, Sparkles, Coins,
+  Moon, Compass, Flame, Star, ShoppingBag, Users, ArrowRight, CheckCircle2
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/components/ui/use-toast";
@@ -56,7 +50,7 @@ export default function StudentDashboard() {
   const handleStartMission = useCallback((mission) => {
     if (!mission?.assessment_id) {
       toast({
-        title: "Alamak!",
+        title: "Misi Belum Sedia",
         description: "Misi adaptif belum sedia untuk dilancarkan.",
         variant: "destructive",
       });
@@ -90,7 +84,6 @@ export default function StudentDashboard() {
       let activeRecommendation = null;
 
       const targetStudentId = activeChildId || currentUser.id;
-
       const childToken = getChildSessionToken() || undefined;
 
       // 1. Fetch AI Learning Insights Layer
@@ -131,7 +124,7 @@ export default function StudentDashboard() {
         console.warn("getStudentDashboardPackage fallback:", err);
       }
 
-      // 2. Fetch Parent Child details or Child Dashboard Fallback if needed
+      // 3. Fetch Parent Child details if parent is viewing in child mode
       if (activeChildId) {
         let matchedChild = null;
         try {
@@ -155,7 +148,7 @@ export default function StudentDashboard() {
         }
       }
 
-      // If pkgSuccess is false or additional child info needed, use fetchChildDashboard
+      // Fallback to fetchChildDashboard if package call failed
       if (!pkgSuccess) {
         try {
           const childRes = await base44.functions.invoke("fetchChildDashboard", {
@@ -199,18 +192,17 @@ export default function StudentDashboard() {
         kssrSummary,
         activeRecommendation,
       });
-
     } catch (err) {
       console.error("Ralat memuat turun data:", err);
       toast({
-        title: "Alamak!",
+        title: "Ralat Muatan",
         description: "Gagal memuat turun data pengembaraan anda.",
-        variant: "destructive"
+        variant: "destructive",
       });
     } finally {
       setLoading(false);
     }
-  }, [toast]);
+  }, [authUser, toast]);
 
   useEffect(() => {
     loadDashboardData();
@@ -221,14 +213,14 @@ export default function StudentDashboard() {
     try {
       if (actionType === "approve") {
         await base44.entities.ParentChildRelationship.update(relationshipId, { status: "active" });
-        toast({ title: "Akaun Berjaya Disambung! 🎉", description: "Akaun anda kini terhubung." });
+        toast({ title: "Akaun Berjaya Disambung", description: "Akaun anda kini terhubung dengan penjaga." });
       } else {
         await base44.entities.ParentChildRelationship.delete(relationshipId);
-        toast({ title: "Permintaan Ditolak", description: "Sambungan dibatalkan." });
+        toast({ title: "Permintaan Ditolak", description: "Sambungan penjaga dibatalkan." });
       }
       await loadDashboardData();
-    } catch (err) {
-      toast({ title: "Gagal memproses", description: "Ralat sistem.", variant: "destructive" });
+    } catch {
+      toast({ title: "Gagal memproses", description: "Ralat sistem. Sila cuba lagi.", variant: "destructive" });
     } finally {
       setActionLoading(false);
     }
@@ -241,7 +233,7 @@ export default function StudentDashboard() {
   const handleBuyItem = async (item) => {
     const currentBalance = dashboardState.wallet?.balance || 0;
     if (currentBalance < item.price) {
-      toast({ title: "Syiling Tak Cukup!", description: "Kumpul lebih banyak syiling dulu!", variant: "destructive" });
+      toast({ title: "Syiling Tidak Mencukupi", description: "Kumpul lebih banyak syiling melalui misi pelajaran.", variant: "destructive" });
       return;
     }
     try {
@@ -252,22 +244,22 @@ export default function StudentDashboard() {
       }
       const newOwned = [...dashboardState.ownedItems, item.id];
       const ownedJson = JSON.stringify(newOwned);
-      if (activeChildId) {
+      if (dashboardState.activeChildId) {
         await base44.functions.invoke("updateChildProfile", {
-          child_id: activeChildId,
+          child_id: dashboardState.activeChildId,
           child_session_token: getChildSessionToken() || undefined,
           owned_avatar_items: ownedJson,
         });
       } else {
         await base44.auth.updateMe({ owned_avatar_items: ownedJson });
       }
-      setDashboardState(prev => ({
+      setDashboardState((prev) => ({
         ...prev,
         wallet: { ...prev.wallet, balance: currentBalance - item.price },
         ownedItems: newOwned,
       }));
-      toast({ title: "Item Dibeli! 🎉", description: `${item.name} ditambah ke koleksi!` });
-    } catch (err) {
+      toast({ title: "Item Dibeli", description: `${item.name} telah ditambah ke koleksi anda.` });
+    } catch {
       toast({ title: "Gagal membeli", description: "Sila cuba lagi.", variant: "destructive" });
     }
   };
@@ -283,21 +275,21 @@ export default function StudentDashboard() {
         newEquipped = { ...current, [item.slot]: item.id };
       }
       const equippedJson = JSON.stringify(newEquipped);
-      if (activeChildId) {
+      if (dashboardState.activeChildId) {
         await base44.functions.invoke("updateChildProfile", {
-          child_id: activeChildId,
+          child_id: dashboardState.activeChildId,
           child_session_token: getChildSessionToken() || undefined,
           equipped_avatar_items: equippedJson,
         });
       } else {
         await base44.auth.updateMe({ equipped_avatar_items: equippedJson });
       }
-      setDashboardState(prev => ({ ...prev, equippedItems: newEquipped }));
+      setDashboardState((prev) => ({ ...prev, equippedItems: newEquipped }));
       toast({
-        title: current[item.slot] === item.id ? "Item Ditanggalkan" : "Item Dipakai! ✨",
+        title: current[item.slot] === item.id ? "Item Ditanggalkan" : "Item Dipakai",
         description: item.name,
       });
-    } catch (err) {
+    } catch {
       toast({ title: "Gagal menyimpan", description: "Sila cuba lagi.", variant: "destructive" });
     }
   };
@@ -316,24 +308,25 @@ export default function StudentDashboard() {
     };
   }, [dashboardState.progress]);
 
-  const { level, xp, nextLevelXp, xpPercentage } = progressCalculations;
+  const { level, xp } = progressCalculations;
 
   const todayMinutes = useMemo(() => {
     const todayStart = moment().startOf("day");
     return dashboardState.sessions
-      .filter(s => s.created_date && moment(s.created_date).isSame(todayStart, "day"))
+      .filter((s) => s.created_date && moment(s.created_date).isSame(todayStart, "day"))
       .reduce((sum, s) => sum + (s.duration_minutes || 0), 0);
   }, [dashboardState.sessions]);
 
   if (loading) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-[60vh]">
-        <motion.div animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 2, ease: "linear" }}>
-          <Sparkles className="w-14 h-14 text-emerald-500" />
-        </motion.div>
-        <p className="mt-4 text-base font-extrabold text-emerald-800 tracking-wide">
-          Membuka Pintu Hutan Maya...
-        </p>
+      <div className="space-y-6 py-2">
+        <div className="h-56 rounded-2xl bg-[#EAEFE7] animate-pulse" />
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          {[1, 2, 3, 4].map((i) => (
+            <div key={i} className="h-24 rounded-2xl bg-white border border-[#DEE3D8] animate-pulse" />
+          ))}
+        </div>
+        <div className="h-40 rounded-2xl bg-white border border-[#DEE3D8] animate-pulse" />
       </div>
     );
   }
@@ -355,278 +348,388 @@ export default function StudentDashboard() {
     activeRecommendation,
   } = dashboardState;
 
+  const kpiItems = [
+    {
+      label: "Tahap Semasa",
+      value: `Tahap ${level}`,
+      sub: "Laluan Akademi",
+      icon: Star,
+      accent: "text-[#D97706] bg-[#FEF6E7]",
+    },
+    {
+      label: "Jumlah XP",
+      value: `${xp.toLocaleString()} XP`,
+      sub: "Mata Pengalaman",
+      icon: Sparkles,
+      accent: "text-[#133E30] bg-[#EAF3EE]",
+    },
+    {
+      label: "Baki Syiling",
+      value: `${(wallet?.balance || 0).toLocaleString()}`,
+      sub: "Ganjaran Terkumpul",
+      icon: Coins,
+      accent: "text-[#B45309] bg-[#FEF3C7]",
+    },
+    {
+      label: "Hari Berturut",
+      value: `${progress?.streak_days || 0} hari`,
+      sub: `Hari ini: ${todayMinutes} min`,
+      icon: Flame,
+      accent: "text-[#0F766E] bg-[#E6F4F1]",
+    },
+  ];
+
   return (
-    <div className="min-h-screen bg-gradient-to-b from-lime-50 via-emerald-50 to-teal-50 font-sans pb-24 text-stone-800 selection:bg-lime-200">
+    <div className="space-y-7 pb-8">
+      {/* 1. FOCAL HERO — Expedition Banner */}
+      <MissionCard
+        user={user}
+        level={level}
+        xp={xp}
+        todayMinutes={todayMinutes}
+        creatureId={creatureId}
+        equippedItems={equippedItems}
+        onStart={() => navigate("/study")}
+      />
 
-      {/* ═══ 1. STICKY STATS BAR — Game-UI pills ═══ */}
-      <div className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b-4 border-emerald-200/60 px-4 py-3 shadow-sm">
-        <div className="max-w-5xl mx-auto flex justify-between items-center gap-2">
-          <div className="flex items-center gap-2">
-            <div className="flex items-center gap-1.5 bg-gradient-to-r from-amber-400 to-orange-400 text-stone-900 font-black px-4 py-2 rounded-2xl border-2 border-amber-300 shadow-md text-sm">
-              <Star className="w-5 h-5 fill-stone-900" />
-              <span>Dahan {level}</span>
+      {/* 2. CLEAN 4-COLUMN KPI METRICS STRIP */}
+      <section aria-label="Ringkasan kemajuan" className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
+        {kpiItems.map((item) => (
+          <div
+            key={item.label}
+            className="bg-white rounded-2xl border border-[#DEE3D8] p-4 sm:p-5 flex items-start justify-between gap-3"
+          >
+            <div className="min-w-0">
+              <p className="text-xs font-medium text-[#60756D] truncate">{item.label}</p>
+              <p className="font-heading text-xl sm:text-2xl font-extrabold text-[#10261F] mt-1 tabular-metric truncate">
+                {item.value}
+              </p>
+              <p className="text-[11px] text-[#788D85] mt-1 truncate tabular-metric">{item.sub}</p>
             </div>
-
+            <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${item.accent}`}>
+              <item.icon className="w-4 h-4" />
+            </div>
           </div>
+        ))}
+      </section>
 
-          <div className="flex items-center gap-2">
-            <div className="flex items-center gap-1.5 font-black text-orange-700 bg-orange-100 px-3 py-2 rounded-2xl border-2 border-orange-200 text-sm">
-              <Flame className="w-5 h-5 text-orange-500 fill-orange-400" />
-              <span>{progress?.streak_days || 0} Hari</span>
+      {/* 3. DIAGNOSTIC 3M CALLOUT */}
+      <AnimatePresence>
+        {!diagnosticSession ? (
+          <motion.section
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, height: 0 }}
+            className="bg-white rounded-2xl border border-[#D4E2DA] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+          >
+            <div className="flex items-start gap-4">
+              <div className="w-11 h-11 rounded-xl bg-[#EAF3EE] text-[#133E30] flex items-center justify-center shrink-0">
+                <Compass className="w-5 h-5" />
+              </div>
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#133E30]">
+                  Ujian Penemuan Asas 3M
+                </p>
+                <h2 className="font-heading text-base sm:text-lg font-bold text-[#10261F] mt-0.5">
+                  Kenal pasti tahap Membaca, Menulis, dan Mengira anda
+                </h2>
+                <p className="text-xs sm:text-sm text-[#5B7068] mt-1">
+                  Penilaian ringkas ini membantu StudyQuest menyusun misi yang paling tepat untuk anda.
+                </p>
+              </div>
             </div>
-            <div className="flex items-center gap-1.5 font-black text-lime-700 bg-lime-100 px-3 py-2 rounded-2xl border-2 border-lime-200 text-sm">
-              <Coins className="w-5 h-5 text-lime-600 fill-lime-500" />
-              <span>{wallet?.balance || 0} Syiling</span>
+            <Button
+              onClick={() => navigate("/diagnostic")}
+              className="bg-[#133E30] hover:bg-[#1B5441] text-white font-semibold rounded-xl px-5 h-11 shrink-0 whitespace-nowrap"
+            >
+              Mula Penilaian
+              <ArrowRight className="w-4 h-4 ml-2" />
+            </Button>
+          </motion.section>
+        ) : (
+          <motion.section
+            initial={{ opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="bg-white rounded-2xl border border-[#DEE3D8] px-5 py-4 flex flex-wrap items-center justify-between gap-4"
+          >
+            <div className="flex items-center gap-3.5">
+              <div className="w-9 h-9 rounded-xl bg-[#EAF3EE] text-[#133E30] flex items-center justify-center shrink-0">
+                <CheckCircle2 className="w-5 h-5" />
+              </div>
+              <div>
+                <p className="font-heading font-bold text-sm text-[#10261F]">
+                  Profil Asas 3M Lengkap
+                </p>
+                <p className="text-xs text-[#5B7068] mt-0.5 tabular-metric">
+                  Membaca Tahap {diagnosticSession.reading_level} · Menulis Tahap {diagnosticSession.writing_level} · Mengira Tahap {diagnosticSession.numeracy_level}
+                </p>
+              </div>
             </div>
-          </div>
+            <button
+              onClick={() => navigate(`/diagnostic/result/${diagnosticSession.id}`)}
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#133E30] hover:text-[#1D5C47] transition-colors whitespace-nowrap"
+            >
+              <span>Lihat Keputusan</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+          </motion.section>
+        )}
+      </AnimatePresence>
+
+      {/* 4. PARENT LINK PENDING REQUESTS */}
+      <AnimatePresence>
+        {pendingRequests.length > 0 && (
+          <motion.section
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, height: 0 }}
+            className="bg-[#FFFBEB] rounded-2xl p-5 border border-[#F5D08A] space-y-3"
+          >
+            <div className="flex items-center gap-2 text-[#92400E] font-semibold text-xs uppercase tracking-wider">
+              <ShieldAlert className="w-4 h-4 text-[#D97706]" />
+              <span>Jemputan Pautan Penjaga</span>
+            </div>
+            <div className="space-y-2.5">
+              {pendingRequests.map((req) => (
+                <div
+                  key={req.id}
+                  className="bg-white rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border border-[#F2DFB6]"
+                >
+                  <div>
+                    <p className="font-semibold text-sm text-[#10261F]">{req.parent_name}</p>
+                    <p className="text-xs text-[#5F736B] mt-0.5">
+                      {req.parent_email} · Memohon untuk memautkan akaun penjaga
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-2 shrink-0">
+                    <Button
+                      onClick={() => handleLinkAction(req.id, "approve")}
+                      disabled={actionLoading}
+                      className="bg-[#133E30] hover:bg-[#1B5441] text-white font-semibold rounded-lg h-9 px-4 text-xs"
+                    >
+                      <UserCheck className="w-3.5 h-3.5 mr-1.5" />
+                      Terima
+                    </Button>
+                    <Button
+                      variant="outline"
+                      onClick={() => handleLinkAction(req.id, "reject")}
+                      disabled={actionLoading}
+                      className="border-[#D5DDD0] text-[#4C6058] font-semibold rounded-lg h-9 px-4 text-xs"
+                    >
+                      <UserX className="w-3.5 h-3.5 mr-1.5" />
+                      Tolak
+                    </Button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </motion.section>
+        )}
+      </AnimatePresence>
+
+      {/* 5. COMPANION GROWTH & QUICK ACTIONS */}
+      <section className="grid lg:grid-cols-12 gap-5 items-stretch">
+        <div className="lg:col-span-8">
+          <AvatarEvolutionCard
+            xp={xp}
+            userName={user?.nickname || "Penjelajah"}
+            creatureId={creatureId}
+            equippedItems={equippedItems}
+          />
         </div>
-      </div>
-
-      <div className="max-w-5xl mx-auto px-4 mt-6 space-y-6">
-
-        {/* ═══ MISSION CARD — Merged hero + daily quest ═══ */}
-        <MissionCard
-          user={user}
-          level={level}
-          xp={xp}
-          todayMinutes={todayMinutes}
-          creatureId={creatureId}
-          equippedItems={equippedItems}
-          onStart={() => navigate("/lessons")}
-        />
-
-        {/* ═══ 4. DIAGNOSTIC BANNER — Quest card ═══ */}
-        <AnimatePresence>
-          {!diagnosticSession ? (
-            <motion.div
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, height: 0 }}
-              className="bg-gradient-to-r from-purple-600 to-indigo-700 rounded-3xl p-5 text-white shadow-lg border-b-4 border-purple-900 flex flex-col sm:flex-row items-center justify-between gap-4"
-            >
-              <div className="flex items-center gap-4 text-center sm:text-left">
-                <div className="text-4xl shrink-0">🐢</div>
-                <div>
-                  <div className="inline-flex items-center gap-1.5 bg-white/20 text-white font-black px-2.5 py-0.5 rounded-full text-[10px] uppercase tracking-wider mb-1">
-                    <Compass className="w-3 h-3" /> Misi Penemuan
-                  </div>
-                  <p className="font-black text-base">Kenal Kemahiran Asas 3M Kamu!</p>
-                  <p className="text-xs text-purple-100 mt-0.5">Membaca · Menulis · Mengira — Suku nak tahu tahap permulaan kamu.</p>
-                </div>
-              </div>
-              <Button
-                onClick={() => navigate("/diagnostic")}
-                className="shrink-0 bg-amber-400 hover:bg-amber-300 text-stone-900 font-black px-6 py-3 rounded-2xl border-b-4 border-amber-600 flex items-center gap-2"
-              >
-                <Sparkles className="w-4 h-4" /> Mula Misi
-              </Button>
-            </motion.div>
-          ) : (
-            <motion.div
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="bg-white rounded-3xl p-4 border-2 border-stone-200 shadow-sm flex flex-wrap items-center justify-between gap-3"
-            >
-              <div className="flex items-center gap-3">
-                <span className="text-2xl">✅</span>
-                <div>
-                  <p className="font-black text-sm text-stone-800">Profil Asas 3M Dah Siap!</p>
-                  <div className="flex items-center gap-3 mt-1 text-xs font-bold text-stone-500">
-                    <span>📖 L{diagnosticSession.reading_level}</span>
-                    <span>✏️ L{diagnosticSession.writing_level}</span>
-                    <span>🔢 L{diagnosticSession.numeracy_level}</span>
-                  </div>
-                </div>
-              </div>
-              <button
-                onClick={() => navigate(`/diagnostic/result/${diagnosticSession.id}`)}
-                className="text-xs font-black text-indigo-600 hover:text-indigo-800 bg-indigo-50 px-4 py-2 rounded-xl border border-indigo-200 active:scale-95 transition-all"
-              >
-                Lihat Keputusan →
-              </button>
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        {/* ═══ 5. PARENT LINK PENDING BANNER ═══ */}
-        <AnimatePresence>
-          {pendingRequests.length > 0 && (
-            <motion.div
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, height: 0 }}
-              className="bg-amber-50 rounded-3xl p-5 border-4 border-amber-200 shadow-sm"
-            >
-              <div className="flex items-center gap-2 text-amber-900 font-black text-sm uppercase mb-3">
-                <ShieldAlert className="w-5 h-5 text-amber-600" /> Jemputan Penjaga
-              </div>
-              <div className="space-y-3">
-                {pendingRequests.map(req => (
-                  <div key={req.id} className="bg-white rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4 border border-amber-200">
-                    <div>
-                      <p className="font-extrabold text-stone-800">{req.parent_name}</p>
-                      <p className="text-xs text-stone-500">{req.parent_email} • Ingin memautkan akaun</p>
-                    </div>
-                    <div className="flex gap-2 w-full sm:w-auto">
-                      <Button
-                        onClick={() => handleLinkAction(req.id, "approve")}
-                        disabled={actionLoading}
-                        className="flex-1 bg-emerald-500 hover:bg-emerald-600 text-white font-black rounded-xl"
-                      >
-                        <UserCheck className="w-4 h-4 mr-1" /> Terima
-                      </Button>
-                      <Button
-                        variant="outline"
-                        onClick={() => handleLinkAction(req.id, "reject")}
-                        disabled={actionLoading}
-                        className="flex-1 border-stone-300 font-bold rounded-xl"
-                      >
-                        <UserX className="w-4 h-4 mr-1" /> Tolak
-                      </Button>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        {/* ═══ 6. AVATAR EVOLUTION — Visual growth journey ═══ */}
-        <AvatarEvolutionCard xp={xp} userName={user?.nickname || "Penjelajah"} creatureId={creatureId} equippedItems={equippedItems} />
-
-        {/* ═══ 6b. AVATAR ACTIONS — Change creature & Shop ═══ */}
-        <div className="grid grid-cols-2 gap-3">
+        <div className="lg:col-span-4 grid grid-cols-2 lg:grid-cols-1 gap-3.5">
           <button
             onClick={() => navigate("/profile")}
-            className="bg-white rounded-2xl p-4 border-2 border-stone-200 shadow-sm flex flex-col items-center gap-1 active:scale-95 transition-all"
+            className="bg-white hover:bg-[#F5F8F4] rounded-2xl p-5 border border-[#DEE3D8] text-left flex flex-col justify-between gap-3 transition-colors group"
           >
-            <span className="text-2xl">🐾</span>
-            <span className="text-xs font-black text-stone-700">Tukar Rakan</span>
+            <div className="w-10 h-10 rounded-xl bg-[#EAF3EE] text-[#133E30] flex items-center justify-center">
+              <Users className="w-5 h-5" />
+            </div>
+            <div>
+              <p className="font-heading font-bold text-sm text-[#10261F] group-hover:text-[#133E30]">
+                Tukar Rakan Belajar
+              </p>
+              <p className="text-xs text-[#60756D] mt-0.5">
+                Pilih maskot haiwan dan profil anda
+              </p>
+            </div>
           </button>
+
           <button
             onClick={() => setShowAvatarShop(true)}
-            className="bg-gradient-to-r from-amber-400 to-orange-400 rounded-2xl p-4 border-2 border-amber-300 shadow-sm flex flex-col items-center gap-1 active:scale-95 transition-all"
+            className="bg-[#FEF9EE] hover:bg-[#FDF2D8] rounded-2xl p-5 border border-[#F2DAA6] text-left flex flex-col justify-between gap-3 transition-colors group"
           >
-            <span className="text-2xl">🛍️</span>
-            <span className="text-xs font-black text-stone-800">Kedai Avatar</span>
+            <div className="w-10 h-10 rounded-xl bg-[#F59E0B] text-[#10261F] flex items-center justify-center">
+              <ShoppingBag className="w-5 h-5" />
+            </div>
+            <div>
+              <p className="font-heading font-bold text-sm text-[#10261F]">
+                Kedai Avatar
+              </p>
+              <p className="text-xs text-[#6D5A2D] mt-0.5 tabular-metric">
+                Baki tersedia: {(wallet?.balance || 0).toLocaleString()} syiling
+              </p>
+            </div>
           </button>
         </div>
+      </section>
 
-        {/* ═══ 7. AI LEARNING COACH LAYER ═══ */}
-        {learningInsights && (
-          <AILearningCoach
-            insights={learningInsights}
-            onStartMission={handleStartMission}
-          />
-        )}
-
-        {/* ═══ 7b. AI RECOMMENDATION ═══ */}
-        <RecommendationCard
-          initialRecommendation={activeRecommendation}
-          user={user}
-          onRefresh={loadDashboardData}
+      {/* 6. AI LEARNING COACH & RECOMMENDATION */}
+      {learningInsights && (
+        <AILearningCoach
+          insights={learningInsights}
+          onStartMission={handleStartMission}
         />
+      )}
 
-        {/* ═══ 7b. RPG-STYLE KSSR / KSSM MASTERY MAP ═══ */}
-        <KSSRMasteryMap
-          skillProfiles={skillProfiles}
-          summary={kssrSummary}
-          onSelectStandard={(standard, subject) => navigate(`/lessons?subject=${encodeURIComponent(subject)}`)}
-        />
+      <RecommendationCard
+        initialRecommendation={activeRecommendation}
+        user={user}
+        onRefresh={loadDashboardData}
+      />
 
-        {/* ═══ 8. ADVENTURE JOURNAL — Recent activity ═══ */}
-        <div className="grid md:grid-cols-2 gap-6">
+      {/* 7. KSSR / KSSM MASTERY MAP */}
+      <KSSRMasteryMap
+        skillProfiles={skillProfiles}
+        summary={kssrSummary}
+        onSelectStandard={(standard, subject) =>
+          navigate(`/study?subject=${encodeURIComponent(subject)}`)
+        }
+      />
 
-          {/* Recent Lessons */}
-          <div className="bg-white rounded-3xl p-6 border-4 border-stone-200 shadow-sm">
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="text-base font-black text-stone-800 flex items-center gap-2">
-                <BookOpen className="w-5 h-5 text-emerald-500" /> Jurnal Pembelajaran
+      {/* 8. RECENT ACTIVITY — Single-Elevation 2-Column Ledger */}
+      <section className="grid md:grid-cols-2 gap-5">
+        {/* Recent Lessons */}
+        <div className="bg-white rounded-2xl border border-[#DEE3D8] p-5 sm:p-6">
+          <div className="flex items-center justify-between pb-4 border-b border-[#EDF1EA]">
+            <div className="flex items-center gap-2.5">
+              <BookOpen className="w-4 h-4 text-[#133E30]" />
+              <h3 className="font-heading text-base font-bold text-[#10261F]">
+                Jurnal Pembelajaran
               </h3>
-              <span className="text-xs font-extrabold text-stone-500 bg-stone-100 px-2.5 py-1 rounded-lg">
-                Hari ini: {todayMinutes} Minit
-              </span>
             </div>
+            <span className="text-xs font-medium text-[#60756D] tabular-metric">
+              Hari ini · {todayMinutes} minit
+            </span>
+          </div>
 
-            <div className="space-y-3">
-              {sessions.length === 0 ? (
-                <div className="text-center py-8 text-stone-400 font-bold text-sm">
-                  Belum ada rekod pembelajaran hari ini. 🌱
-                </div>
-              ) : (
-                sessions.slice(0, 3).map((s) => (
-                  <div key={s.id} className="p-3 bg-stone-50 rounded-2xl flex items-center justify-between border border-stone-100">
-                    <div>
-                      <p className="font-extrabold text-stone-700 text-sm">{s.topic_name || "Meneroka Hutan Ilmu"}</p>
-                      <p className="text-[11px] font-medium text-stone-400">{moment(s.created_date).fromNow()}</p>
-                    </div>
-                    <span className="text-xs font-black text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-lg">
-                      {s.duration_minutes || 0} min
-                    </span>
+          <div className="divide-y divide-[#F0F3EC] mt-1">
+            {sessions.length === 0 ? (
+              <div className="py-10 text-center space-y-3">
+                <p className="text-sm text-[#60756D]">
+                  Belum ada rekod pembelajaran direkodkan hari ini.
+                </p>
+                <button
+                  onClick={() => navigate("/study")}
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#133E30] hover:underline"
+                >
+                  <span>Buka Peta Subjek</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            ) : (
+              sessions.slice(0, 4).map((s) => (
+                <div key={s.id} className="py-3.5 flex items-center justify-between gap-4">
+                  <div className="min-w-0">
+                    <p className="font-semibold text-sm text-[#10261F] truncate">
+                      {s.topic_name || "Sesi Pembelajaran"}
+                    </p>
+                    <p className="text-xs text-[#70857D] mt-0.5">
+                      {s.created_date ? moment(s.created_date).fromNow() : "Baru sahaja"}
+                    </p>
                   </div>
-                ))
-              )}
-            </div>
-          </div>
-
-          {/* Quiz Attempts */}
-          <div className="bg-white rounded-3xl p-6 border-4 border-stone-200 shadow-sm">
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="text-base font-black text-stone-800 flex items-center gap-2">
-                <Award className="w-5 h-5 text-amber-500" /> Ujian Keberanian
-              </h3>
-            </div>
-
-            <div className="space-y-3">
-              {quizzes.length === 0 ? (
-                <div className="text-center py-8 text-stone-400 font-bold text-sm">
-                  Sedia untuk cabaran minda pertama kamu? 🧠
+                  <span className="font-mono text-xs font-semibold text-[#133E30] tabular-metric shrink-0">
+                    {s.duration_minutes || 0} min
+                  </span>
                 </div>
-              ) : (
-                quizzes.slice(0, 3).map((q) => {
-                  const scoreClass = q.score >= 80
-                    ? "text-emerald-700 bg-emerald-100"
-                    : q.score >= 50
-                      ? "text-amber-700 bg-amber-100"
-                      : "text-rose-700 bg-rose-100";
-
-                  return (
-                    <div key={q.id} className="p-3 bg-stone-50 rounded-2xl flex items-center justify-between border border-stone-100">
-                      <div>
-                        <p className="font-extrabold text-stone-700 text-sm">{q.topic_name || "Cabaran Minda"}</p>
-                        <p className="text-[11px] font-medium text-stone-400">{moment(q.created_date).fromNow()}</p>
-                      </div>
-                      <span className={`text-xs font-black px-2.5 py-1 rounded-lg ${scoreClass}`}>
-                        {q.score}%
-                      </span>
-                    </div>
-                  );
-                })
-              )}
-            </div>
+              ))
+            )}
           </div>
-
         </div>
 
-        {/* ═══ 10. END JOURNEY — Prominent kid-friendly exit ═══ */}
-        {activeChildId && (
-          <motion.button
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={handleExitChildMode}
-            className="w-full bg-gradient-to-r from-indigo-500 via-purple-500 to-indigo-600 rounded-3xl p-6 text-white shadow-lg border-b-4 border-indigo-800 flex items-center justify-center gap-3"
-          >
-            <Moon className="w-7 h-7" />
-            <div className="text-center">
-              <p className="text-lg font-black">Tamat Pengembaraan Hari Ini</p>
-              <p className="text-xs font-bold text-indigo-100 mt-0.5">Klik untuk kembali kepada Ibu Bapa 🌙</p>
+        {/* Quiz Attempts */}
+        <div className="bg-white rounded-2xl border border-[#DEE3D8] p-5 sm:p-6">
+          <div className="flex items-center justify-between pb-4 border-b border-[#EDF1EA]">
+            <div className="flex items-center gap-2.5">
+              <Award className="w-4 h-4 text-[#D97706]" />
+              <h3 className="font-heading text-base font-bold text-[#10261F]">
+                Keputusan Kuiz Terkini
+              </h3>
             </div>
-          </motion.button>
-        )}
+            <span className="text-xs font-medium text-[#60756D] tabular-metric">
+              {quizzes.length} rekod
+            </span>
+          </div>
 
-      </div>
+          <div className="divide-y divide-[#F0F3EC] mt-1">
+            {quizzes.length === 0 ? (
+              <div className="py-10 text-center space-y-3">
+                <p className="text-sm text-[#60756D]">
+                  Belum ada kuiz diselesaikan. Mulakan cabaran pertama anda.
+                </p>
+                <button
+                  onClick={() => navigate("/study")}
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#133E30] hover:underline"
+                >
+                  <span>Pilih Topik Kuiz</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            ) : (
+              quizzes.slice(0, 4).map((q) => {
+                const statusMeta =
+                  q.score >= 80
+                    ? { label: "Cemerlang", cls: "text-[#135D43]" }
+                    : q.score >= 50
+                      ? { label: "Memuaskan", cls: "text-[#B45309]" }
+                      : { label: "Ulangkaji", cls: "text-[#B91C1C]" };
+
+                return (
+                  <div key={q.id} className="py-3.5 flex items-center justify-between gap-4">
+                    <div className="min-w-0">
+                      <p className="font-semibold text-sm text-[#10261F] truncate">
+                        {q.topic_name || "Penilaian Topik"}
+                      </p>
+                      <p className="text-xs text-[#70857D] mt-0.5">
+                        {q.created_date ? moment(q.created_date).fromNow() : "Baru sahaja"}
+                      </p>
+                    </div>
+                    <div className="text-right shrink-0">
+                      <p className={`font-mono text-sm font-bold tabular-metric ${statusMeta.cls}`}>
+                        {q.score}%
+                      </p>
+                      <p className="text-[11px] text-[#70857D]">{statusMeta.label}</p>
+                    </div>
+                  </div>
+                );
+              })
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* 9. PARENT-IN-CHILD-MODE EXIT CONTROL */}
+      {activeChildId && (
+        <div className="pt-2">
+          <button
+            onClick={handleExitChildMode}
+            className="w-full rounded-2xl p-5 bg-[#10261F] hover:bg-[#18382E] text-white flex items-center justify-between gap-4 transition-colors"
+          >
+            <div className="flex items-center gap-3.5 text-left">
+              <div className="w-10 h-10 rounded-xl bg-white/10 text-[#FBBF24] flex items-center justify-center shrink-0">
+                <Moon className="w-5 h-5" />
+              </div>
+              <div>
+                <p className="font-heading font-bold text-base">Tamat Sesi Mod Murid</p>
+                <p className="text-xs text-[#C2D4CC] mt-0.5">
+                  Kembali ke papan pemuka Portal Ibu Bapa
+                </p>
+              </div>
+            </div>
+            <ArrowRight className="w-5 h-5 text-[#FBBF24] shrink-0" />
+          </button>
+        </div>
+      )}
 
       {/* Avatar Shop Modal */}
       {showAvatarShop && (

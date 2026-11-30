@@ -5,7 +5,10 @@ import { useAuth } from "@/lib/AuthContext";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { LogIn, Mail, Lock, Loader2, GraduationCap, ShieldCheck, Sparkles, UserCheck } from "lucide-react";
+import {
+  Mail, Lock, Loader2, GraduationCap, ShieldCheck,
+  UserCheck, AlertCircle, ArrowRight
+} from "lucide-react";
 import AuthLayout from "@/components/AuthLayout";
 import GoogleIcon from "@/components/GoogleIcon";
 
@@ -19,14 +22,14 @@ export default function Login() {
 
   const isDevMode = import.meta.env.DEV;
 
-  const handleDemoLogin = (role = 'student') => {
+  const handleDemoLogin = (role = "student") => {
     if (!isDevMode) return;
     try {
       setLoading(true);
       loginAsDemo(role);
-      if (role === 'admin') {
+      if (role === "admin") {
         navigate("/admin", { replace: true });
-      } else if (role === 'parent') {
+      } else if (role === "parent") {
         navigate("/parent", { replace: true });
       } else {
         navigate("/dashboard", { replace: true });
@@ -44,12 +47,12 @@ export default function Login() {
     setError("");
     setLoading(true);
 
-    localStorage.removeItem('studyquest_session');
-    localStorage.removeItem('studyquest_user');
-    localStorage.removeItem('active_child_session');
-    localStorage.removeItem('selected_child_id');
-    localStorage.removeItem('active_student_id');
-    localStorage.removeItem('active_child');
+    localStorage.removeItem("studyquest_session");
+    localStorage.removeItem("studyquest_user");
+    localStorage.removeItem("active_child_session");
+    localStorage.removeItem("selected_child_id");
+    localStorage.removeItem("active_student_id");
+    localStorage.removeItem("active_child");
 
     try {
       await base44.auth.loginViaEmailPassword(email.trim(), password);
@@ -85,84 +88,84 @@ export default function Login() {
 
   return (
     <AuthLayout
-      icon={LogIn}
-      title="Selamat Datang ke StudyQuest"
-      subtitle="Log masuk ke akaun anda untuk mula belajar"
+      title="Selamat kembali"
+      subtitle="Log masuk untuk menyambung pembelajaran atau memantau perkembangan anak anda."
       footer={
         <>
           Belum mempunyai akaun?{" "}
-          <Link to="/register" className="text-primary font-medium hover:underline">
-            Daftar Percuma
+          <Link to="/register" className="text-[#133E30] font-semibold hover:underline">
+            Daftar akaun baharu
           </Link>
         </>
       }
     >
-      {/* Development-only quick preview buttons (never rendered in production builds) */}
+      {/* Development-only quick preview controls (never rendered in production builds) */}
       {isDevMode && (
-        <div className="mb-6 p-4 rounded-2xl bg-gradient-to-br from-indigo-50 via-blue-50 to-emerald-50 border border-indigo-100 shadow-sm space-y-3">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-1.5 text-xs font-bold text-indigo-950 uppercase tracking-wider">
-              <Sparkles className="w-4 h-4 text-amber-500 fill-amber-400" />
-              <span>Mod Pembangunan (Dev Preview)</span>
-            </div>
-            <span className="text-[10px] bg-indigo-100 text-indigo-700 font-semibold px-2 py-0.5 rounded-full">
-              DEV ONLY
-            </span>
+        <div className="mb-6 p-3.5 rounded-xl bg-[#F4F7F2] border border-[#DCE3D6] space-y-2.5">
+          <div className="flex items-center justify-between text-[11px] font-semibold text-[#4B6159]">
+            <span>Akses Pratonton Pembangunan</span>
+            <span className="font-mono text-[10px] text-[#758A82]">DEV</span>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+          <div className="grid grid-cols-2 gap-2">
             <Button
               type="button"
-              variant="default"
-              onClick={() => handleDemoLogin('admin')}
-              className="w-full h-11 bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-white font-semibold text-xs rounded-xl shadow-sm flex items-center justify-center gap-2"
+              variant="outline"
+              onClick={() => handleDemoLogin("admin")}
+              className="w-full h-10 bg-white hover:bg-[#EDF4F0] text-[#10261F] border-[#D5DDD0] font-semibold text-xs rounded-lg"
             >
-              <ShieldCheck className="w-4 h-4 text-amber-300" />
-              <span>Pentadbir (Dev)</span>
+              <ShieldCheck className="w-3.5 h-3.5 mr-1.5 text-[#133E30]" />
+              Pentadbir
             </Button>
 
             <Button
               type="button"
-              variant="secondary"
-              onClick={() => handleDemoLogin('student')}
-              className="w-full h-11 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs rounded-xl shadow-sm flex items-center justify-center gap-2"
+              variant="outline"
+              onClick={() => handleDemoLogin("student")}
+              className="w-full h-10 bg-white hover:bg-[#EDF4F0] text-[#10261F] border-[#D5DDD0] font-semibold text-xs rounded-lg"
             >
-              <UserCheck className="w-4 h-4 text-emerald-200" />
-              <span>Pelajar (Dev)</span>
+              <UserCheck className="w-3.5 h-3.5 mr-1.5 text-[#D97706]" />
+              Pelajar
             </Button>
           </div>
         </div>
       )}
 
       <Button
+        type="button"
         variant="outline"
-        className="w-full h-11 text-sm font-medium mb-4 rounded-xl border-slate-200"
+        className="w-full h-11 text-sm font-semibold mb-5 rounded-xl border-[#D5DDD0] bg-white hover:bg-[#F7F9F5] text-[#10261F]"
         onClick={handleGoogle}
       >
-        <GoogleIcon className="w-5 h-5 mr-2" />
+        <GoogleIcon className="w-4 h-4 mr-2.5" />
         Teruskan dengan Google
       </Button>
 
-      <div className="relative mb-6">
+      <div className="relative mb-5">
         <div className="absolute inset-0 flex items-center">
-          <div className="w-full border-t border-border" />
+          <div className="w-full border-t border-[#E6EBE1]" />
         </div>
-        <div className="relative flex justify-center text-xs uppercase">
-          <span className="bg-card px-3 text-muted-foreground font-semibold">atau e-mel & kata laluan</span>
+        <div className="relative flex justify-center text-xs">
+          <span className="bg-white px-3 text-[#6E827A] font-medium">
+            atau guna e-mel &amp; kata laluan
+          </span>
         </div>
       </div>
 
       {error && (
-        <div className="mb-4 p-3 rounded-xl bg-destructive/10 text-destructive text-xs font-medium border border-destructive/20">
-          ⚠️ {error}
+        <div className="mb-4 p-3 rounded-xl bg-rose-50 text-rose-800 text-xs font-medium border border-rose-200 flex items-start gap-2">
+          <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+          <span>{error}</span>
         </div>
       )}
 
       <form onSubmit={handleSubmit} className="space-y-4">
-        <div className="space-y-2">
-          <Label htmlFor="email">E-mel</Label>
+        <div className="space-y-1.5">
+          <Label htmlFor="email" className="text-xs font-semibold text-[#2E433B]">
+            Alamat E-mel
+          </Label>
           <div className="relative">
-            <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" aria-hidden="true" />
+            <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#7A8F87]" aria-hidden="true" />
             <Input
               id="email"
               type="email"
@@ -170,37 +173,45 @@ export default function Login() {
               placeholder="nama@contoh.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="pl-10 h-12 rounded-xl"
+              className="pl-10 h-11 rounded-xl border-[#D5DDD0] focus-visible:ring-[#133E30]"
               required
             />
           </div>
         </div>
-        <div className="space-y-2">
+
+        <div className="space-y-1.5">
           <div className="flex items-center justify-between">
-            <Label htmlFor="password">Kata Laluan</Label>
-            <Link to="/forgot-password" className="text-xs text-primary hover:underline">
+            <Label htmlFor="password" className="text-xs font-semibold text-[#2E433B]">
+              Kata Laluan
+            </Label>
+            <Link to="/forgot-password" className="text-xs font-medium text-[#133E30] hover:underline">
               Lupa kata laluan?
             </Link>
           </div>
           <div className="relative">
-            <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" aria-hidden="true" />
+            <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#7A8F87]" aria-hidden="true" />
             <Input
               id="password"
               type="password"
               autoComplete="current-password"
-              placeholder="••••••••"
+              placeholder="Masukkan kata laluan"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="pl-10 h-12 rounded-xl"
+              className="pl-10 h-11 rounded-xl border-[#D5DDD0] focus-visible:ring-[#133E30]"
               required
             />
           </div>
         </div>
-        <Button type="submit" className="w-full h-12 font-medium rounded-xl" disabled={loading}>
+
+        <Button
+          type="submit"
+          className="w-full h-11 font-semibold text-sm rounded-xl bg-[#133E30] hover:bg-[#1B5441] text-white"
+          disabled={loading}
+        >
           {loading ? (
             <>
               <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-              Memproses Log Masuk...
+              Mengesahkan akaun...
             </>
           ) : (
             "Log Masuk"
@@ -208,16 +219,26 @@ export default function Login() {
         </Button>
       </form>
 
-      {/* Child Login Link */}
-      <div className="mt-6 pt-6 border-t border-border">
-        <Link to="/child-login" className="block">
-          <Button variant="outline" className="w-full h-12 rounded-xl border-2 border-indigo-200 bg-indigo-50/50 hover:bg-indigo-100/50">
-            <GraduationCap className="w-5 h-5 mr-2 text-indigo-600" />
-            <div className="flex flex-col items-start">
-              <span className="font-semibold text-indigo-950">Log Masuk Murid</span>
-              <span className="text-xs text-indigo-600 font-normal">Gunakan Username / ID Murid & PIN 4-Digit</span>
+      {/* Portal Murid Entry */}
+      <div className="mt-6 pt-5 border-t border-[#E6EBE1]">
+        <Link
+          to="/child-login"
+          className="flex items-center justify-between gap-3 p-3.5 rounded-xl border border-[#D4E3DA] bg-[#F4F9F6] hover:bg-[#EAF3EE] transition-colors group"
+        >
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-9 h-9 rounded-lg bg-[#133E30] text-[#FBBF24] flex items-center justify-center shrink-0">
+              <GraduationCap className="w-4 h-4" />
             </div>
-          </Button>
+            <div className="min-w-0">
+              <p className="text-sm font-semibold text-[#10261F] leading-tight">
+                Log Masuk Murid
+              </p>
+              <p className="text-xs text-[#556B63] mt-0.5 truncate">
+                Gunakan ID Murid &amp; PIN 4-digit
+              </p>
+            </div>
+          </div>
+          <ArrowRight className="w-4 h-4 text-[#133E30] shrink-0 group-hover:translate-x-0.5 transition-transform" />
         </Link>
       </div>
     </AuthLayout>

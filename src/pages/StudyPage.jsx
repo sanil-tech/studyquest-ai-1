@@ -1,78 +1,71 @@
-// src/pages/StudyPage.jsx
 import React, { useState, useEffect, useMemo } from "react";
 import { base44 } from "@/api/base44Client";
-import { useParams, useSearchParams, Link, useNavigate } from "react-router-dom";
+import { useParams, useSearchParams, Link } from "react-router-dom";
 import { matchesEducationLevel, getStudentEducationLevel } from "@/lib/childUtils";
 import { useStudentData } from "@/hooks/useStudentData";
-import { resolveCssAvatar } from "@/lib/avatarSystem";
-import { 
-  ArrowLeft, Compass, TreePine, Sparkles, Play
+import {
+  ArrowLeft, Compass, Play, BookOpen, ArrowRight, Sparkles
 } from "lucide-react";
 import { motion } from "framer-motion";
+import subjectMathArt from "@/assets/images/subject_matematik_art_1796042293773.jpg";
+import subjectScienceArt from "@/assets/images/subject_sains_art_1796042294003.jpg";
+import subjectLanguageArt from "@/assets/images/subject_bahasa_art_1796042295022.jpg";
+import bannerQuestArt from "@/assets/images/banner_student_quest_1796042292451.jpg";
 
 const SUBJECT_WORLDS_CONFIG = {
   science: {
-    worldName: "Discovery Jungle",
+    worldName: "Makmal Rimba",
     mascot: "Bimo Orangutan",
-    emoji: "🦧",
-    color: "from-emerald-500 to-green-700",
-    badgeBg: "bg-emerald-100 text-emerald-800"
+    image: subjectScienceArt,
+    fallbackGradient: "from-[#133E30] to-[#1D5C47]",
   },
   math: {
-    worldName: "Number Island",
+    worldName: "Pulau Nombor",
     mascot: "Suku Penyu",
-    emoji: "🐢",
-    color: "from-blue-500 to-indigo-700",
-    badgeBg: "bg-blue-100 text-blue-800"
+    image: subjectMathArt,
+    fallbackGradient: "from-[#18393D] to-[#23545B]",
   },
   bm: {
-    worldName: "Story Village",
+    worldName: "Desa Cerita",
     mascot: "Lila Enggang",
-    emoji: "🦜",
-    color: "from-amber-500 to-orange-700",
-    badgeBg: "bg-amber-100 text-amber-800"
+    image: subjectLanguageArt,
+    fallbackGradient: "from-[#4A3720] to-[#6E4F27]",
   },
   english: {
-    worldName: "Adventure Bay",
+    worldName: "Teluk Kembara",
     mascot: "Ollie Memerang",
-    emoji: "🦦",
-    color: "from-cyan-500 to-teal-700",
-    badgeBg: "bg-cyan-100 text-cyan-800"
+    image: subjectLanguageArt,
+    fallbackGradient: "from-[#173B42] to-[#215963]",
   },
   history: {
-    worldName: "Time Valley",
-    mascot: "Gajah",
-    emoji: "🐘",
-    color: "from-amber-700 to-stone-800",
-    badgeBg: "bg-amber-100 text-amber-900"
+    worldName: "Lembah Masa",
+    mascot: "Gajah Nusantara",
+    image: bannerQuestArt,
+    fallbackGradient: "from-[#3F3325] to-[#5E4A35]",
   },
   art: {
-    worldName: "Rainbow Garden",
+    worldName: "Taman Warna",
     mascot: "Lumi Rama-Rama",
-    emoji: "🦋",
-    color: "from-pink-500 to-rose-700",
-    badgeBg: "bg-pink-100 text-pink-800"
+    image: bannerQuestArt,
+    fallbackGradient: "from-[#3D2835] to-[#5C3A4E]",
   },
   ict: {
-    worldName: "Tech City",
+    worldName: "Kota Teknologi",
     mascot: "Byte Robot",
-    emoji: "🤖",
-    color: "from-purple-500 to-violet-700",
-    badgeBg: "bg-purple-100 text-purple-800"
+    image: subjectMathArt,
+    fallbackGradient: "from-[#1F2D42] to-[#2D4363]",
   },
   default: {
-    worldName: "Hutan Ilmu",
+    worldName: "Akademi Ilmu",
     mascot: "Otan",
-    emoji: "🦧",
-    color: "from-emerald-600 to-teal-700",
-    badgeBg: "bg-emerald-100 text-emerald-800"
-  }
+    image: bannerQuestArt,
+    fallbackGradient: "from-[#133E30] to-[#1D5C47]",
+  },
 };
 
 export default function StudyPage() {
   const { subjectId } = useParams();
   const [searchParams] = useSearchParams();
-  const navigate = useNavigate();
 
   const querySubject = searchParams.get("subject");
 
@@ -81,6 +74,7 @@ export default function StudyPage() {
   const [selectedSubject, setSelectedSubject] = useState(null);
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [failedImages, setFailedImages] = useState({});
   const { studentUser: hookStudentUser, loading: hookLoading } = useStudentData();
 
   useEffect(() => {
@@ -95,7 +89,6 @@ export default function StudyPage() {
 
         const targetSubjectKey = subjectId || querySubject;
         if (targetSubjectKey) {
-          // Map short subject keys to name patterns for fuzzy matching
           const SUBJECT_KEY_ALIASES = {
             bm: ["bahasa melayu", "bahasa"],
             ict: ["ict", "tmk", "rbt", "teknologi", "rekabentuk"],
@@ -105,10 +98,13 @@ export default function StudyPage() {
             english: ["english", "inggeris"],
             history: ["history", "sejarah"],
           };
-          const aliases = SUBJECT_KEY_ALIASES[targetSubjectKey.toLowerCase()] || [targetSubjectKey.toLowerCase()];
-          const foundSubject = subs.find(s => 
-            s.id === targetSubjectKey || 
-            aliases.some(alias => s.name.toLowerCase().includes(alias))
+          const aliases = SUBJECT_KEY_ALIASES[targetSubjectKey.toLowerCase()] || [
+            targetSubjectKey.toLowerCase(),
+          ];
+          const foundSubject = subs.find(
+            (s) =>
+              s.id === targetSubjectKey ||
+              aliases.some((alias) => s.name.toLowerCase().includes(alias))
           );
 
           if (foundSubject) {
@@ -127,19 +123,13 @@ export default function StudyPage() {
     load();
   }, [subjectId, querySubject, hookStudentUser, hookLoading]);
 
-  // 🔥 STRICT TOPIC FILTERING — Only show topics matching the student's year level
+  // Strict topic filtering matching the student's education year level
   const studentLevel = getStudentEducationLevel(user);
   const hasStudentLevel = Boolean(studentLevel);
 
   const filteredTopics = useMemo(() => {
-    if (!topics || !user) return [];
-    
-    // If student has no education level set, show NOTHING (not all topics)
-    if (!hasStudentLevel) {
-      return [];
-    }
-    
-    return topics.filter(t => matchesEducationLevel(studentLevel, t.form_level));
+    if (!topics || !user || !hasStudentLevel) return [];
+    return topics.filter((t) => matchesEducationLevel(studentLevel, t.form_level));
   }, [topics, user, hasStudentLevel, studentLevel]);
 
   const handleSelectSubject = async (sub) => {
@@ -155,7 +145,8 @@ export default function StudyPage() {
     }
   };
 
-  const studentFirstName = user?.nickname || (user?.full_name ? user.full_name.split(" ")[0] : "Penjelajah");
+  const studentFirstName =
+    user?.nickname || (user?.full_name ? user.full_name.split(" ")[0] : "Penjelajah");
   const studentLevelDisplay = studentLevel || "Tahap Belum Ditetapkan";
 
   const getWorldConfig = (subObj) => {
@@ -171,233 +162,255 @@ export default function StudyPage() {
       ict: ["ict", "tmk", "rbt", "teknologi", "rekabentuk"],
     };
     for (const [wKey, aliases] of Object.entries(THEME_ALIASES)) {
-      if (aliases.some(alias => key.includes(alias))) return SUBJECT_WORLDS_CONFIG[wKey];
+      if (aliases.some((alias) => key.includes(alias))) return SUBJECT_WORLDS_CONFIG[wKey];
     }
     return SUBJECT_WORLDS_CONFIG.default;
   };
 
   if (loading) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-[60vh] bg-[#F4F9F4]">
-        <motion.div animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 2, ease: "linear" }}>
-          <Sparkles className="w-12 h-12 text-emerald-500" />
-        </motion.div>
-        <p className="mt-4 text-sm font-black text-emerald-800 tracking-wide">
-          Otan sedang menyediakan Peta Misi {studentFirstName}...
-        </p>
+      <div className="space-y-6 py-2">
+        <div className="h-32 rounded-2xl bg-[#EAEFE7] animate-pulse" />
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {[1, 2, 3].map((i) => (
+            <div key={i} className="h-72 rounded-2xl bg-white border border-[#DEE3D8] animate-pulse" />
+          ))}
+        </div>
       </div>
     );
   }
 
   // =====================================================================
-  // VIEW 1: SUBJECT WORLDS MAP
+  // VIEW 1: SUBJECT WORLDS CATALOGUE
   // =====================================================================
   if (!selectedSubject) {
     return (
-      <div className="min-h-screen bg-[#F4F9F4] font-sans pb-24 pt-6 text-stone-800">
-        <div className="space-y-8 max-w-5xl mx-auto px-4">
-          <div className="relative bg-gradient-to-r from-emerald-600 via-green-600 to-teal-700 rounded-[2.5rem] p-6 sm:p-8 text-white shadow-xl border-b-8 border-green-800 overflow-hidden flex flex-col sm:flex-row items-center justify-between gap-6">
-            <div className="relative z-10 flex flex-col gap-2 text-center sm:text-left">
-              <div className="inline-flex items-center gap-1.5 bg-lime-400 text-green-950 font-black px-3 py-1 rounded-full text-xs uppercase tracking-wider shadow-sm self-center sm:self-start">
-                <Compass className="w-4 h-4" /> Peta Misi: {studentLevelDisplay}
-              </div>
-              <h1 className="text-3xl sm:text-4xl font-black tracking-tight drop-shadow-md">
-                Sedia untuk teroka, {studentFirstName}?
-              </h1>
-              <p className="text-emerald-100 font-medium text-sm sm:text-base max-w-lg">
-                Pilih Dunia Subjek di bawah untuk memulakan pengembaraan <span className="text-lime-300 font-black">{studentLevelDisplay}</span> anda!
-              </p>
+      <div className="space-y-7 pb-8">
+        {/* Editorial Intro Banner */}
+        <section className="bg-white rounded-2xl border border-[#DEE3D8] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div className="space-y-2 max-w-2xl">
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#133E30]">
+              <Compass className="w-3.5 h-3.5 text-[#D97706]" />
+              <span>Peta Subjek · {studentLevelDisplay}</span>
             </div>
-            
-            {(() => {
-              const cssAvatar = resolveCssAvatar(user?.profile_picture_url) || resolveCssAvatar(user?.avatar_emoji) || resolveCssAvatar(user?.selected_avatar);
-              const realPhoto = user?.profile_picture_url && !cssAvatar ? user.profile_picture_url : null;
-              const fallbackEmoji = user?.selected_avatar || user?.avatar_emoji || "🦧";
-              return (
-                <div className={`w-20 h-20 sm:w-24 sm:h-24 rounded-full p-2 border-4 border-white/40 shadow-inner flex items-center justify-center text-5xl shrink-0 ${
-                  cssAvatar ? `bg-gradient-to-br ${cssAvatar.bg}` : "bg-white/20"
-                }`}>
-                  {cssAvatar ? (
-                    <span className="select-none drop-shadow-md">{cssAvatar.emoji}</span>
-                  ) : realPhoto ? (
-                    <img src={realPhoto} alt="Profile" className="w-full h-full object-cover rounded-full" />
-                  ) : (
-                    <span className="select-none">{fallbackEmoji}</span>
-                  )}
-                </div>
-              );
-            })()}
+            <h1 className="font-heading text-2xl sm:text-3xl font-extrabold tracking-tight text-[#10261F]">
+              Pilih dunia subjek untuk diteroka, {studentFirstName}.
+            </h1>
+            <p className="text-sm text-[#586D65] leading-relaxed">
+              Setiap subjek disusun mengikut bab dan Standard Pembelajaran KSSR/KSSM bagi tahap{" "}
+              <span className="font-semibold text-[#10261F]">{studentLevelDisplay}</span>.
+            </p>
+          </div>
+          {!hasStudentLevel && (
+            <Link
+              to="/profile"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#133E30] hover:bg-[#1B5441] text-white font-semibold text-xs whitespace-nowrap shrink-0 transition-colors"
+            >
+              <Sparkles className="w-3.5 h-3.5 text-[#FBBF24]" />
+              Tetapkan Tahap Tahun
+            </Link>
+          )}
+        </section>
+
+        {/* Subject Cards Grid */}
+        <section>
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="font-heading text-lg font-bold text-[#10261F]">
+              Senarai Subjek Tersedia
+            </h2>
+            <span className="text-xs font-medium text-[#60756D] tabular-metric">
+              {subjects.length} subjek
+            </span>
           </div>
 
-          <div>
-            <h2 className="text-2xl font-black text-stone-800 mb-4 flex items-center gap-2">
-              <TreePine className="w-7 h-7 text-emerald-600" />
-              <span>Dunia Pembelajaran</span>
-            </h2>
-
+          {subjects.length === 0 ? (
+            <div className="bg-white rounded-2xl border border-[#DEE3D8] p-12 text-center space-y-2">
+              <BookOpen className="w-8 h-8 text-[#7C9189] mx-auto" />
+              <p className="font-heading font-bold text-[#10261F]">Tiada subjek ditemui</p>
+              <p className="text-sm text-[#60756D]">
+                Subjek kurikulum akan dipaparkan di sini setelah disediakan oleh pentadbir.
+              </p>
+            </div>
+          ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
               {subjects.map((sub, i) => {
                 const config = getWorldConfig(sub);
+                const isBroken = Boolean(failedImages[sub.id]);
 
                 return (
-                  <motion.div
+                  <motion.button
                     key={sub.id}
-                    initial={{ opacity: 0, y: 20 }}
+                    type="button"
+                    initial={{ opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: i * 0.05 }}
-                    whileHover={{ y: -6 }}
+                    transition={{ delay: i * 0.04, duration: 0.25 }}
                     onClick={() => handleSelectSubject(sub)}
-                    className={`bg-gradient-to-br ${config.color} rounded-3xl p-5 text-white shadow-lg border-b-8 border-black/20 flex flex-col justify-between relative overflow-hidden group cursor-pointer`}
+                    className="group text-left bg-white rounded-2xl border border-[#DEE3D8] hover:border-[#133E30]/50 overflow-hidden transition-all duration-200 flex flex-col focus:outline-none focus-visible:ring-2 focus-visible:ring-[#133E30]"
                   >
-                    <div className="flex justify-between items-start">
-                      <span className="text-4xl filter drop-shadow-md group-hover:scale-125 transition-transform duration-300">
-                        {sub.icon || config.emoji}
-                      </span>
-                      <span className={`text-[11px] font-black uppercase px-2.5 py-1 rounded-full ${config.badgeBg} shadow-sm`}>
-                        {config.worldName}
-                      </span>
-                    </div>
-
-                    <div className="mt-6">
-                      <h3 className="text-xl font-black drop-shadow-sm">{sub.name}</h3>
-                      <p className="text-xs font-bold text-white/90 mt-0.5">
-                        Maskot: {config.mascot}
-                      </p>
-                    </div>
-
-                    <div className="mt-4 pt-3 border-t border-white/20 flex items-center justify-between">
-                      <span className="text-xs font-black uppercase tracking-wider text-white/90">Buka Dunia</span>
-                      <div className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center group-hover:bg-white group-hover:text-stone-900 transition-colors">
-                        <Play className="w-4 h-4 fill-current ml-0.5" />
+                    {/* Editorial Artwork Frame */}
+                    <div className={`relative aspect-[4/3] w-full overflow-hidden bg-gradient-to-br ${config.fallbackGradient}`}>
+                      {!isBroken && (
+                        <img
+                          src={config.image}
+                          alt={`Ilustrasi subjek ${sub.name}`}
+                          onError={() =>
+                            setFailedImages((prev) => ({ ...prev, [sub.id]: true }))
+                          }
+                          className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
+                        />
+                      )}
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#0D211A]/60 via-transparent to-transparent" />
+                      <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-white">
+                        <span className="text-xs font-semibold tracking-wide text-[#F7F8F4]">
+                          {config.worldName}
+                        </span>
                       </div>
                     </div>
-                  </motion.div>
+
+                    {/* Crisp Card Body */}
+                    <div className="p-5 flex-1 flex flex-col justify-between gap-4">
+                      <div>
+                        <h3 className="font-heading text-lg font-bold text-[#10261F] group-hover:text-[#133E30] transition-colors">
+                          {sub.name}
+                        </h3>
+                        <p className="text-xs text-[#60756D] mt-1">
+                          Pembimbing: {config.mascot}
+                        </p>
+                      </div>
+
+                      <div className="pt-3 border-t border-[#EDF1EA] flex items-center justify-between text-xs font-semibold text-[#133E30]">
+                        <span>Lihat Senarai Bab</span>
+                        <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                      </div>
+                    </div>
+                  </motion.button>
                 );
               })}
             </div>
-          </div>
-        </div>
+          )}
+        </section>
       </div>
     );
   }
 
   // =====================================================================
-  // VIEW 2: CHAPTER ROADMAP FOR STUDENT'S FORM/GRADE LEVEL
+  // VIEW 2: CHAPTER ROADMAP FOR STUDENT'S YEAR LEVEL
   // =====================================================================
   const worldConfig = getWorldConfig(selectedSubject);
+  const heroBroken = Boolean(failedImages[selectedSubject.id]);
 
   return (
-    <div className="min-h-screen bg-[#F4F9F4] font-sans pb-24 pt-6 text-stone-800">
-      <div className="space-y-6 max-w-3xl mx-auto px-4">
-        
-        {/* HEADER BAR */}
-        <div className="flex items-center gap-4 bg-white p-4 rounded-3xl border-4 border-stone-200 shadow-sm">
-          <button 
+    <div className="max-w-4xl mx-auto space-y-6 pb-8">
+      {/* Back Button + Subject Header */}
+      <div className="relative rounded-2xl overflow-hidden border border-[#204C3C] bg-[#102E24] text-white">
+        {!heroBroken && (
+          <img
+            src={worldConfig.image}
+            alt={selectedSubject.name}
+            onError={() =>
+              setFailedImages((prev) => ({ ...prev, [selectedSubject.id]: true }))
+            }
+            className="absolute inset-0 w-full h-full object-cover opacity-40"
+          />
+        )}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0C241C] via-[#0C241C]/88 to-[#0C241C]/45" />
+
+        <div className="relative z-10 p-6 sm:p-7 flex flex-col gap-4">
+          <button
+            type="button"
             onClick={() => setSelectedSubject(null)}
-            className="p-3 rounded-2xl bg-stone-100 text-stone-700 hover:bg-stone-200 transition-transform active:scale-95 shrink-0 border-b-2 border-stone-300"
+            className="inline-flex items-center gap-2 text-xs font-semibold text-[#D6E6DE] hover:text-white transition-colors self-start"
           >
-            <ArrowLeft className="w-5 h-5" />
+            <ArrowLeft className="w-4 h-4" />
+            <span>Kembali ke Peta Subjek</span>
           </button>
-          <div className="flex-1 min-w-0">
-            <span className={`text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full ${worldConfig.badgeBg}`}>
-              {worldConfig.worldName} • {studentLevelDisplay}
-            </span>
-            <h1 className="text-xl sm:text-2xl font-black text-stone-900 mt-0.5 flex items-center gap-2 truncate">
-              <span>{selectedSubject.icon || worldConfig.emoji}</span>
-              <span>{selectedSubject.name}</span>
-            </h1>
-          </div>
-        </div>
 
-        {/* MASCOT DIALOGUE BANNER */}
-        <div className="bg-amber-50 rounded-3xl p-4 border-4 border-amber-200 flex items-center gap-4 shadow-sm">
-          <span className="text-4xl filter drop-shadow-sm shrink-0">{worldConfig.emoji}</span>
-          <div>
-            <p className="text-[11px] font-black uppercase tracking-wider text-amber-800">{worldConfig.mascot} kata:</p>
-            <p className="text-xs sm:text-sm font-extrabold text-stone-700 mt-0.5">
-              Hai {studentFirstName}! Berikut adalah senarai bab misi bagi tahap <span className="text-emerald-700 font-black">{studentLevelDisplay}</span> anda.
-            </p>
-          </div>
-        </div>
-
-        {/* TOPIC CHAPTER ROADMAP */}
-        {filteredTopics.length === 0 ? (
-          <div className="text-center py-16 bg-white rounded-3xl border-4 border-stone-200 max-w-md mx-auto shadow-sm p-6">
-            {(() => {
-              const cssAvatar = resolveCssAvatar(user?.profile_picture_url) || resolveCssAvatar(user?.avatar_emoji) || resolveCssAvatar(user?.selected_avatar);
-              const realPhoto = user?.profile_picture_url && !cssAvatar ? user.profile_picture_url : null;
-              const fallbackEmoji = user?.selected_avatar || user?.avatar_emoji || "🦧";
-              if (cssAvatar) return <span className="text-5xl block mb-4">{cssAvatar.emoji}</span>;
-              if (realPhoto) return <img src={realPhoto} alt="Profile" className="w-20 h-20 block mb-4 rounded-full object-cover mx-auto" />;
-              return <span className="text-5xl block mb-4">{fallbackEmoji}</span>;
-            })()}
-            {hasStudentLevel ? (
-              <>
-                <h3 className="font-black text-stone-800 text-lg">Tiada Misi untuk {studentLevelDisplay}</h3>
-                <p className="text-stone-500 text-xs sm:text-sm max-w-xs mx-auto mt-2 font-bold">
-                  Belum ada bab disediakan untuk tahap {studentLevelDisplay} bagi subjek ini.
-                </p>
-              </>
-            ) : (
-              <>
-                <h3 className="font-black text-stone-800 text-lg">Tahap Belum Ditetapkan</h3>
-                <p className="text-stone-500 text-xs sm:text-sm max-w-xs mx-auto mt-2 font-bold">
-                  Sila tetapkan tahap persekolahan dalam profil untuk melihat misi yang sesuai.
-                </p>
-                <Link
-                  to="/profile"
-                  className="inline-flex items-center gap-1.5 mt-4 px-5 py-2.5 bg-emerald-500 hover:bg-emerald-600 text-white font-black text-xs rounded-2xl shadow-md border-b-4 border-emerald-700 transition-all hover:scale-105"
-                >
-                  <Sparkles className="w-3.5 h-3.5" /> Tetapkan Tahap Sekarang
-                </Link>
-              </>
-            )}
-          </div>
-        ) : (
-          <div className="space-y-4 relative">
-            <div className="absolute left-7 top-6 bottom-6 w-1.5 bg-emerald-300/60 rounded-full z-0 hidden sm:block" />
-
-            <div className="flex items-center justify-between px-1 mb-2 relative z-10">
-              <span className="text-xs font-black tracking-wider text-stone-500 uppercase">Misi {studentLevelDisplay}</span>
-              <span className="text-xs bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full font-black border border-emerald-300">
-                {filteredTopics.length} Bab
-              </span>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#FBBF24]">
+                {worldConfig.worldName} · {studentLevelDisplay}
+              </p>
+              <h1 className="font-heading text-2xl sm:text-3xl font-extrabold tracking-tight mt-1">
+                {selectedSubject.name}
+              </h1>
+              <p className="text-sm text-[#D6E6DE] mt-1.5 max-w-xl">
+                Dipandu oleh {worldConfig.mascot}. Pilih bab di bawah untuk memulakan sesi pembelajaran dan kuiz.
+              </p>
             </div>
+            <span className="font-mono text-xs font-semibold text-[#E2EFE8] tabular-metric shrink-0">
+              {filteredTopics.length} bab tersedia
+            </span>
+          </div>
+        </div>
+      </div>
 
-            {filteredTopics.map((topic, i) => (
-              <motion.div
-                key={topic.id}
-                initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }}
-                transition={{ type: "spring", stiffness: 100, delay: i * 0.04 }}
-                className="relative z-10"
+      {/* Topic Chapter Roadmap */}
+      {filteredTopics.length === 0 ? (
+        <div className="bg-white rounded-2xl border border-[#DEE3D8] p-10 text-center max-w-lg mx-auto space-y-3">
+          <BookOpen className="w-9 h-9 text-[#7A9087] mx-auto" />
+          {hasStudentLevel ? (
+            <>
+              <h3 className="font-heading font-bold text-[#10261F] text-lg">
+                Tiada Bab untuk {studentLevelDisplay}
+              </h3>
+              <p className="text-sm text-[#60756D]">
+                Belum ada bab diterbitkan bagi tahap {studentLevelDisplay} untuk subjek ini.
+              </p>
+            </>
+          ) : (
+            <>
+              <h3 className="font-heading font-bold text-[#10261F] text-lg">
+                Tahap Persekolahan Belum Ditetapkan
+              </h3>
+              <p className="text-sm text-[#60756D]">
+                Tetapkan tahap tahun atau tingkatan dalam profil anda supaya bab yang sesuai dapat dipaparkan.
+              </p>
+              <Link
+                to="/profile"
+                className="inline-flex items-center gap-2 mt-2 px-5 py-2.5 bg-[#133E30] hover:bg-[#1B5441] text-white font-semibold text-xs rounded-xl transition-colors"
               >
-                <Link
-                  to={`/study/${selectedSubject.id}/${topic.id}`}
-                  className="flex items-center gap-4 p-4 bg-white rounded-3xl border-4 border-stone-200 hover:border-emerald-400 transition-all group shadow-sm hover:shadow-md relative overflow-hidden"
-                >
-                  <div className="w-12 h-12 rounded-2xl font-black text-base flex items-center justify-center shrink-0 border-b-4 bg-emerald-100 text-emerald-800 border-emerald-400 relative shadow-inner">
-                    {i + 1}
+                <span>Tetapkan Tahap Sekarang</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </>
+          )}
+        </div>
+      ) : (
+        <div className="bg-white rounded-2xl border border-[#DEE3D8] divide-y divide-[#EDF1EA] overflow-hidden">
+          {filteredTopics.map((topic, i) => (
+            <motion.div
+              key={topic.id}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: i * 0.03 }}
+            >
+              <Link
+                to={`/study/${selectedSubject.id}/${topic.id}`}
+                className="flex items-center justify-between gap-4 p-4 sm:p-5 hover:bg-[#F5F8F4] transition-colors group"
+              >
+                <div className="flex items-center gap-4 min-w-0">
+                  <div className="w-10 h-10 rounded-xl bg-[#EDF4F0] text-[#133E30] font-mono text-sm font-bold flex items-center justify-center shrink-0 tabular-metric">
+                    {String(i + 1).padStart(2, "0")}
                   </div>
-
-                  <div className="flex-1 min-w-0">
-                    <h3 className="font-black text-sm sm:text-base text-stone-800 tracking-tight truncate group-hover:text-emerald-700 transition-colors">
+                  <div className="min-w-0">
+                    <h3 className="font-heading font-bold text-sm sm:text-base text-[#10261F] group-hover:text-[#133E30] transition-colors truncate">
                       {topic.name}
                     </h3>
-                    <span className="inline-block text-[10px] font-black bg-stone-100 text-stone-600 px-2.5 py-0.5 rounded-md mt-1 border border-stone-200">
-                      {topic.form_level || studentLevelDisplay}
-                    </span>
+                    <p className="text-xs text-[#647971] mt-0.5">
+                      {topic.form_level || studentLevelDisplay} · {selectedSubject.name}
+                    </p>
                   </div>
+                </div>
 
-                  <div className="px-4 py-2 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-black text-xs shadow-md border-b-4 border-emerald-700 flex items-center gap-1 shrink-0 group-hover:scale-105 transition-transform">
-                    <span>Mula Misi</span>
-                    <Play className="w-3.5 h-3.5 fill-current" />
-                  </div>
-                </Link>
-              </motion.div>
-            ))}
-          </div>
-        )}
-      </div>
+                <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#133E30] group-hover:bg-[#1B5441] text-white font-semibold text-xs shrink-0 whitespace-nowrap transition-colors">
+                  <Play className="w-3 h-3 fill-current" />
+                  <span>Mula Bab</span>
+                </span>
+              </Link>
+            </motion.div>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

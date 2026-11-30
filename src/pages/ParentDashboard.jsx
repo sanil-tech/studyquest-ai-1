@@ -1,20 +1,22 @@
 import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useNavigate } from "react-router-dom";
-import { Users, Award, BookOpen, ChevronRight, Activity } from "lucide-react";
+import {
+  Users, Award, BookOpen, ChevronRight, Activity,
+  AlertCircle, Gift, Lightbulb, ArrowUpRight, UserPlus
+} from "lucide-react";
 import ParentActionCard from "@/components/parent/ParentActionCard";
 import { useViewMode } from "@/lib/ViewModeContext";
 
 export default function ParentDashboard() {
   const navigate = useNavigate();
   const { enterChildMode } = useViewMode();
-  
+
   const [children, setChildren] = useState([]);
   const [selectedChild, setSelectedChild] = useState(null);
   const [masteryData, setMasteryData] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  // Fetch children linked to parent via backend function (with linked_parent_id fallback)
   useEffect(() => {
     const fetchDashboardData = async () => {
       try {
@@ -52,7 +54,9 @@ export default function ParentDashboard() {
     const fetchChildMastery = async () => {
       if (!selectedChild) return;
       try {
-        const mastery = await base44.entities.StudentMastery.filter({ student_id: selectedChild.id }).catch(() => []);
+        const mastery = await base44.entities.StudentMastery.filter({
+          student_id: selectedChild.id,
+        }).catch(() => []);
         setMasteryData(mastery);
       } catch (err) {
         console.error("Failed to load mastery data", err);
@@ -62,124 +66,225 @@ export default function ParentDashboard() {
   }, [selectedChild]);
 
   if (loading) {
-    return <div className="p-8 text-center text-slate-500 animate-pulse font-medium">Memuatkan Papan Pemuka...</div>;
-  }
-
-  const getChildLabel = (child) => child?.nickname || child?.full_name || child?.username || "Pelajar";
-
-  // Derive weak subjects/topics from mastery data
-  const weakMastery = masteryData.filter(m => m.mastery_status === "REMEDIATION_REQUIRED" || (m.max_tp_achieved && m.max_tp_achieved <= 2));
-  
-  return (
-    <div className="w-full max-w-lg mx-auto bg-slate-50 min-h-screen pb-20 font-sans">
-      
-      {/* Mobile-First Header */}
-      <div className="bg-white px-4 pt-8 pb-4 shadow-sm border-b border-slate-100 flex items-center justify-between sticky top-0 z-10">
-        <div>
-          <h1 className="text-xl font-black text-slate-900 tracking-tight">Papan Pemuka</h1>
-          <p className="text-sm font-medium text-slate-500">Pantau perkembangan anak anda</p>
-        </div>
-        <div className="w-10 h-10 bg-indigo-100 rounded-full flex items-center justify-center">
-          <Users className="w-5 h-5 text-indigo-600" />
+    return (
+      <div className="space-y-6 py-2">
+        <div className="h-32 rounded-2xl bg-white border border-[#DEE3D8] animate-pulse" />
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          {[1, 2, 3].map((i) => (
+            <div key={i} className="h-24 rounded-2xl bg-white border border-[#DEE3D8] animate-pulse" />
+          ))}
         </div>
       </div>
+    );
+  }
 
-      <div className="p-4 space-y-6">
-        
-        {/* Child Switcher Component (Consolidated) */}
+  const getChildLabel = (child) =>
+    child?.nickname || child?.full_name || child?.username || "Pelajar";
+
+  const weakMastery = masteryData.filter(
+    (m) =>
+      m.mastery_status === "REMEDIATION_REQUIRED" ||
+      (m.max_tp_achieved && m.max_tp_achieved <= 2)
+  );
+  const masteredCount = masteryData.filter((m) => m.max_tp_achieved >= 5).length;
+
+  const quickLinks = [
+    {
+      title: "Laporan Akademik Terperinci",
+      desc: "Semak pencapaian DSKP dan trend penguasaan mengikut subjek",
+      icon: BookOpen,
+      path: "/parent/report",
+    },
+    {
+      title: "Urus Akaun Anak",
+      desc: "Tambah akaun baharu, tetapkan tahap tahun, atau kemas kini PIN",
+      icon: Users,
+      path: "/parent/children",
+    },
+    {
+      title: "Ganjaran & Kelulusan",
+      desc: "Luluskan tuntutan hadiah dan tetapkan sasaran motivasi",
+      icon: Gift,
+      path: "/parent/rewards",
+    },
+    {
+      title: "Panduan Ibu Bapa",
+      desc: "Tip praktikal menyokong tabiat belajar anak di rumah",
+      icon: Lightbulb,
+      path: "/parent/tips",
+    },
+  ];
+
+  return (
+    <div className="space-y-7 pb-8">
+      {/* 1. HEADER & CHILD SWITCHER */}
+      <section className="bg-white rounded-2xl border border-[#DEE3D8] p-6 sm:p-7 space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#133E30]">
+              Ringkasan Penjaga
+            </p>
+            <h1 className="font-heading text-2xl sm:text-3xl font-extrabold tracking-tight text-[#10261F] mt-1">
+              Pantau perkembangan pembelajaran anak anda.
+            </h1>
+          </div>
+
+          {selectedChild && (
+            <button
+              type="button"
+              onClick={() => enterChildMode(selectedChild.id)}
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#133E30] hover:bg-[#1B5441] text-white font-semibold text-sm transition-colors whitespace-nowrap shrink-0 min-h-[44px]"
+            >
+              <span>Buka Skrin {getChildLabel(selectedChild)}</span>
+              <ArrowUpRight className="w-4 h-4 text-[#FBBF24]" />
+            </button>
+          )}
+        </div>
+
         {children.length > 0 ? (
-          <div className="bg-white rounded-2xl p-4 shadow-sm border border-slate-100">
-            <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">Pelajar Semasa</h3>
-            <div className="flex gap-3 overflow-x-auto pb-2 scrollbar-hide">
-              {children.map(child => (
-                <button 
+          <div className="pt-4 border-t border-[#EDF1EA] flex flex-wrap items-center gap-2">
+            <span className="text-xs font-medium text-[#647971] mr-2">Pelajar aktif:</span>
+            {children.map((child) => {
+              const active = selectedChild?.id === child.id;
+              return (
+                <button
                   key={child.id}
+                  type="button"
                   onClick={() => setSelectedChild(child)}
-                  className={`px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition-colors ${
-                    selectedChild?.id === child.id 
-                      ? "bg-indigo-600 text-white shadow-md" 
-                      : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                  className={`px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors ${
+                    active
+                      ? "bg-[#133E30] text-white"
+                      : "bg-[#F2F5F0] text-[#425850] hover:bg-[#E7EDE4]"
                   }`}
                 >
                   {getChildLabel(child)}
                 </button>
-              ))}
-            </div>
-            
-            <button 
-              onClick={() => enterChildMode(selectedChild?.id)}
-              className="mt-4 w-full py-2.5 bg-slate-900 text-white text-sm font-bold rounded-xl flex items-center justify-center gap-2 hover:bg-slate-800"
-            >
-              Lihat Skrin {getChildLabel(selectedChild)} <ChevronRight className="w-4 h-4" />
-            </button>
+              );
+            })}
           </div>
         ) : (
-          <div className="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 text-center space-y-3">
-            <p className="text-sm font-bold text-slate-700">Tiada akaun anak dipautkan lagi.</p>
+          <div className="pt-4 border-t border-[#EDF1EA] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <p className="text-sm text-[#5C726A]">
+              Tiada akaun anak dipautkan lagi. Pautkan atau cipta profil murid untuk mula memantau prestasi.
+            </p>
             <button
+              type="button"
               onClick={() => navigate("/parent/children")}
-              className="px-4 py-2 bg-indigo-600 text-white text-xs font-bold rounded-xl hover:bg-indigo-700"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#133E30] hover:bg-[#1B5441] text-white text-xs font-semibold whitespace-nowrap shrink-0"
             >
-              Tambah / Pautkan Anak
+              <UserPlus className="w-4 h-4" />
+              <span>Tambah atau Pautkan Anak</span>
             </button>
           </div>
         )}
+      </section>
 
-        {/* Parent Action Card / Bimbingan Ibubapa */}
-        <div className="space-y-3">
-          <h3 className="text-sm font-bold text-slate-800 px-1">Tindakan Disyorkan</h3>
+      {/* 2. 3-COLUMN TABULAR KPI SUMMARY */}
+      <section className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div className="bg-white rounded-2xl border border-[#DEE3D8] p-5 flex items-start justify-between gap-3">
+          <div>
+            <p className="text-xs font-medium text-[#60756D]">Topik Dikuasai (TP5–TP6)</p>
+            <p className="font-heading text-3xl font-extrabold text-[#133E30] mt-1 tabular-metric">
+              {masteredCount}
+            </p>
+            <p className="text-xs text-[#748A82] mt-1">Tahap penguasaan cemerlang</p>
+          </div>
+          <div className="w-10 h-10 rounded-xl bg-[#EAF3EE] text-[#133E30] flex items-center justify-center shrink-0">
+            <Award className="w-5 h-5" />
+          </div>
+        </div>
+
+        <div className="bg-white rounded-2xl border border-[#DEE3D8] p-5 flex items-start justify-between gap-3">
+          <div>
+            <p className="text-xs font-medium text-[#60756D]">Jumlah Rekod Aktiviti</p>
+            <p className="font-heading text-3xl font-extrabold text-[#10261F] mt-1 tabular-metric">
+              {masteryData.length}
+            </p>
+            <p className="text-xs text-[#748A82] mt-1">Standard pembelajaran dinilai</p>
+          </div>
+          <div className="w-10 h-10 rounded-xl bg-[#F2F5F0] text-[#425850] flex items-center justify-center shrink-0">
+            <Activity className="w-5 h-5" />
+          </div>
+        </div>
+
+        <div className="bg-white rounded-2xl border border-[#DEE3D8] p-5 flex items-start justify-between gap-3">
+          <div>
+            <p className="text-xs font-medium text-[#60756D]">Topik Perlu Bimbingan</p>
+            <p className="font-heading text-3xl font-extrabold text-[#B45309] mt-1 tabular-metric">
+              {weakMastery.length}
+            </p>
+            <p className="text-xs text-[#748A82] mt-1">TP1–TP2 atau pemulihan</p>
+          </div>
+          <div className="w-10 h-10 rounded-xl bg-[#FEF4E6] text-[#B45309] flex items-center justify-center shrink-0">
+            <AlertCircle className="w-5 h-5" />
+          </div>
+        </div>
+      </section>
+
+      {/* 3. GUIDANCE & QUICK NAVIGATION */}
+      <section className="grid lg:grid-cols-12 gap-6 items-start">
+        <div className="lg:col-span-7 space-y-3.5">
+          <div className="flex items-center justify-between">
+            <h2 className="font-heading text-base font-bold text-[#10261F]">
+              Tindakan Disyorkan
+            </h2>
+            {selectedChild && (
+              <span className="text-xs font-medium text-[#60756D]">
+                Untuk {getChildLabel(selectedChild)}
+              </span>
+            )}
+          </div>
+
           {weakMastery.length > 0 ? (
             weakMastery.map((weak, idx) => (
-              <ParentActionCard 
-                key={idx}
+              <ParentActionCard
+                key={weak.id || idx}
                 childName={getChildLabel(selectedChild)}
                 weakSubtopic={weak.subtopic_id || "Konsep Asas"}
                 tpLevel={weak.max_tp_achieved || 1}
-                remediationHint="Bantu anak anda melengkapkan kuiz ulangkaji yang disediakan di Peta Pengembaraan."
+                remediationHint="Bantu anak anda melengkapkan kuiz ulangkaji yang disediakan dalam Peta Subjek."
+                onAction={() => navigate("/parent/report")}
               />
             ))
           ) : (
-            <ParentActionCard 
-              childName={selectedChild?.name}
+            <ParentActionCard
+              childName={getChildLabel(selectedChild)}
+              onAction={() => navigate("/parent/report")}
             />
           )}
         </div>
 
-        {/* High-Level Overview Grid */}
-        <div className="grid grid-cols-2 gap-3">
-          <div className="bg-emerald-500 rounded-2xl p-4 text-white shadow-sm relative overflow-hidden">
-            <Award className="w-8 h-8 opacity-20 absolute -right-2 -bottom-2" />
-            <div className="text-2xl font-black">{masteryData.filter(m => m.max_tp_achieved >= 5).length}</div>
-            <div className="text-xs font-bold mt-1 opacity-90">Topik Dikuasai (TP5-6)</div>
-          </div>
-          
-          <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm relative overflow-hidden">
-            <Activity className="w-8 h-8 text-slate-100 absolute -right-2 -bottom-2" />
-            <div className="text-2xl font-black text-slate-800">{masteryData.length}</div>
-            <div className="text-xs font-bold mt-1 text-slate-500">Aktiviti Disiapkan</div>
+        <div className="lg:col-span-5 space-y-3.5">
+          <h2 className="font-heading text-base font-bold text-[#10261F]">
+            Pengurusan Penjaga
+          </h2>
+          <div className="bg-white rounded-2xl border border-[#DEE3D8] divide-y divide-[#EDF1EA] overflow-hidden">
+            {quickLinks.map((item) => (
+              <button
+                key={item.path}
+                type="button"
+                onClick={() => navigate(item.path)}
+                className="w-full flex items-center justify-between gap-3 p-4 hover:bg-[#F5F8F4] transition-colors text-left group"
+              >
+                <div className="flex items-start gap-3.5 min-w-0">
+                  <div className="w-9 h-9 rounded-xl bg-[#EAF3EE] text-[#133E30] flex items-center justify-center shrink-0 mt-0.5">
+                    <item.icon className="w-4 h-4" />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-sm font-semibold text-[#10261F] group-hover:text-[#133E30]">
+                      {item.title}
+                    </p>
+                    <p className="text-xs text-[#647971] mt-0.5 leading-relaxed">
+                      {item.desc}
+                    </p>
+                  </div>
+                </div>
+                <ChevronRight className="w-4 h-4 text-[#7E928A] shrink-0 group-hover:translate-x-0.5 transition-transform" />
+              </button>
+            ))}
           </div>
         </div>
-
-        {/* Deep Dive Navigation */}
-        <div className="bg-white rounded-2xl shadow-sm border border-slate-100 divide-y divide-slate-50">
-          <button onClick={() => navigate('/parent/report')} className="w-full flex items-center justify-between p-4 hover:bg-slate-50 transition-colors">
-            <div className="flex items-center gap-3">
-              <div className="w-8 h-8 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center"><BookOpen className="w-4 h-4" /></div>
-              <div className="text-left"><p className="text-sm font-bold text-slate-800">Laporan Akademik Terperinci</p></div>
-            </div>
-            <ChevronRight className="w-5 h-5 text-slate-400" />
-          </button>
-
-          <button onClick={() => navigate('/parent/billing')} className="w-full flex items-center justify-between p-4 hover:bg-slate-50 transition-colors">
-            <div className="flex items-center gap-3">
-              <div className="w-8 h-8 bg-purple-50 text-purple-600 rounded-lg flex items-center justify-center"><Award className="w-4 h-4" /></div>
-              <div className="text-left"><p className="text-sm font-bold text-slate-800">Urus Ganjaran (Rewards)</p></div>
-            </div>
-            <ChevronRight className="w-5 h-5 text-slate-400" />
-          </button>
-        </div>
-
-      </div>
+      </section>
     </div>
   );
 }
