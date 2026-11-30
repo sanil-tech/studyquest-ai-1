@@ -194,20 +194,51 @@ export default function AdminContentStudio() {
     const meta = activeLesson.meta || activeLesson.metadata || {};
     setIsPublishing(true);
     try {
+      const subjectName = meta.subject || "Matematik";
+      const yearLevel = meta.grade || "Tahun 1";
+      const topicName = meta.topic || "Nombor Bulat hingga 100";
+      const subtopicName = meta.subtopic || "";
+      const lessonTitle = meta.title || subtopicName || topicName || "Pelajaran KSSR";
+      const skCode = meta.sk_code || "1.1";
+      const spCode = meta.sp_code || "1.1.1";
+      const targetTp = meta.tp_level || meta.target_tp || "TP3";
+
       const payload = {
-        version: "2.0",
-        is_curated_kssr: !!activeLesson.is_curated_kssr,
-        curriculum_type: activeLesson.curriculum || "KSSR Semakan",
-        subject: meta.subject || "Matematik",
-        year: meta.grade || "Tahun 1",
-        topic: meta.topic || "Nombor Bulat hingga 100",
-        subtopic: meta.subtopic || "",
-        title: meta.title || meta.topic || "Pelajaran KSSR",
-        sk_code: meta.sk_code || "1.1",
-        sp_code: meta.sp_code || "1.1.1",
-        target_tp: meta.tp_level || meta.target_tp || "TP3",
-        lesson: activeLesson,
-        blocks: activeLesson.blocks || []
+        curriculum: activeLesson.curriculum || "KSSR Semakan",
+        subject: subjectName,
+        year_level: yearLevel,
+        topic: topicName,
+        subtopic: subtopicName,
+        sk_code: skCode,
+        sp_code: spCode,
+        target_tp: targetTp,
+        package: {
+          version: "2.0",
+          subject: subjectName,
+          year_level: yearLevel,
+          grade: yearLevel,
+          topic: topicName,
+          subtopic: subtopicName,
+          title: lessonTitle,
+          sk_code: skCode,
+          sp_code: spCode,
+          quality_score: Number(activeLesson.quality_score) || 98,
+          lesson: {
+            ...activeLesson,
+            title: lessonTitle,
+            metadata: {
+              ...meta,
+              subject: subjectName,
+              grade: yearLevel,
+              topic: topicName,
+              subtopic: subtopicName,
+              sk_code: skCode,
+              sp_code: spCode,
+              curated_kssr: !!activeLesson.is_curated_kssr
+            }
+          },
+          blocks: activeLesson.blocks || []
+        }
       };
 
       const saveRes = await base44.functions.invoke("saveGeneratedLesson", payload);
@@ -231,12 +262,17 @@ export default function AdminContentStudio() {
       setPublishedIds((prev) => ({ ...prev, [key]: true }));
       toast({
         title: "Pelajaran Berjaya Diterbitkan",
-        description: `${meta.title || meta.topic} (${meta.sp_code || "KSSR"}) kini aktif untuk murid.`
+        description: `${lessonTitle} (${spCode || "KSSR"}) kini aktif untuk murid.`
       });
     } catch (err) {
+      const detailedError =
+        err?.response?.data?.error ||
+        err?.data?.error ||
+        err?.message ||
+        "Ralat pelayan semasa menyimpan atau menerbitkan nota.";
       toast({
         title: "Gagal Menerbitkan Pelajaran",
-        description: err?.message || "Ralat pelayan semasa menyimpan atau menerbitkan nota.",
+        description: detailedError,
         variant: "destructive"
       });
     } finally {

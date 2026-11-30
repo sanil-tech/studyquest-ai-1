@@ -60,18 +60,27 @@ export default async function(req: Request): Promise<Response> {
     const body = await req.json().catch(() => ({}));
     const {
       curriculum,
+      curriculum_type,
       subject,
       year_level,
+      year,
       topic,
       subtopic,
       sp_code,
       sk_code,
       target_tp,
       topic_id: providedTopicId,
-      package: pkg
+      package: rawPkg
     } = body;
 
-    if (!pkg || typeof pkg !== "object") {
+    const pkg =
+      rawPkg && typeof rawPkg === "object"
+        ? rawPkg
+        : body && typeof body === "object" && (body.lesson || Array.isArray(body.blocks) || Array.isArray(body.steps))
+          ? body
+          : null;
+
+    if (!pkg) {
       return Response.json(
         { success: false, error: "Pakej pelajaran (package) tidak dibekalkan." },
         { status: 400 }
@@ -80,12 +89,12 @@ export default async function(req: Request): Promise<Response> {
 
     const db = base44.asServiceRole;
     const subjectName = String(subject || pkg.subject || "Matematik").trim();
-    const yearLevel = String(year_level || pkg.year_level || pkg.grade || "Tahun 1").trim();
+    const yearLevel = String(year_level || year || pkg.year_level || pkg.grade || "Tahun 1").trim();
     const topicName = String(topic || pkg.topic || "Pelajaran AI").trim();
-    const skCode = String(sk_code || pkg.sk_code || pkg.lesson?.metadata?.sk_code || "").trim();
-    const spCode = String(sp_code || pkg.sp_code || pkg.lesson?.metadata?.sp_code || "").trim();
+    const skCode = String(sk_code || pkg.sk_code || pkg.lesson?.metadata?.sk_code || pkg.lesson?.meta?.sk_code || "").trim();
+    const spCode = String(sp_code || pkg.sp_code || pkg.lesson?.metadata?.sp_code || pkg.lesson?.meta?.sp_code || "").trim();
     const lessonTitle = String(pkg.title || pkg.lesson?.title || `Pelajaran ${subjectName}: ${topicName}`).trim();
-    const curriculumRaw = String(curriculum || pkg.admin_metadata?.curriculum || "KSSR Semakan").toUpperCase();
+    const curriculumRaw = String(curriculum || curriculum_type || pkg.admin_metadata?.curriculum || "KSSR Semakan").toUpperCase();
     const curriculumType = curriculumRaw.includes("KSSM") ? "KSSM" : "KSSR_SEMAKAN";
     const educationStage = yearLevel.startsWith("Tingkatan") || curriculumType === "KSSM" ? "SECONDARY" : "PRIMARY";
 
@@ -343,7 +352,10 @@ export default async function(req: Request): Promise<Response> {
           cognitive_level: VALID_COGNITIVE_LEVELS.has(cogStr) ? cogStr : "understand",
           created_by: user.id,
           status: "draft",
-          created_source: pkg.is_curated_kssr ? "curated_kssr" : "ai_generated"
+          created_source:
+            pkg.is_curated_kssr || pkg.lesson?.metadata?.curated_kssr || pkg.lesson?.is_curated_kssr
+              ? "manual"
+              : "ai_generated"
         });
 
         for (let oIdx = 0; oIdx < optsArr.length; oIdx++) {
