@@ -1,13 +1,9 @@
 // src/components/lesson/LessonShellRenderer.jsx
-// The deterministic lesson renderer for v2.0 Lesson Shell.
-// Maps 8 fixed block types to 8 focused components.
+// Pelayar Nota & Pelajaran Murid KSSR (8 blok disusun dalam 5 tahap ringkas)
+// Tema: Botanical Ivory & Deep Forest Emerald — tenang, jelas, dan mesra kanak-kanak Tahun 1
 
 import React, { useState, useMemo, useCallback } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { ArrowLeft, Sparkles } from "lucide-react";
-import { Button } from "@/components/ui/button";
-
-// 8 focused block components
+import { ChevronLeft, ChevronRight, CheckCircle2 } from "lucide-react";
 import StoryHookBlock from "./blocks/StoryHookBlock";
 import LearningObjectiveBlock from "./blocks/LearningObjectiveBlock";
 import ConceptCPABlock from "./blocks/ConceptCPABlock";
@@ -17,10 +13,7 @@ import KnowledgeCheckBlock from "./blocks/KnowledgeCheckBlock";
 import KeyTakeawayBlock from "./blocks/KeyTakeawayBlock";
 import MissionCompleteBlock from "./blocks/MissionCompleteBlock";
 
-/**
- * Block type → Component mapping (8 entries, not 40+)
- */
-const BLOCK_COMPONENT_MAP = {
+const BLOCK_COMPONENTS = {
   STORY_HOOK: StoryHookBlock,
   LEARNING_OBJECTIVE: LearningObjectiveBlock,
   CONCEPT_CPA: ConceptCPABlock,
@@ -28,296 +21,290 @@ const BLOCK_COMPONENT_MAP = {
   INTERACTIVE_PRACTICE: InteractivePracticeBlock,
   KNOWLEDGE_CHECK: KnowledgeCheckBlock,
   KEY_TAKEAWAY: KeyTakeawayBlock,
-  MISSION_COMPLETE: MissionCompleteBlock,
+  MISSION_COMPLETE: MissionCompleteBlock
 };
 
-/**
- * Presentation‑layer stage mapping (5 pedagogical stages).
- * Uses block_type identifiers to stay resilient to schema changes.
- */
-const STAGE_MAP = [
+const BLOCK_REWARDS = {
+  STORY_HOOK: { xp: 10, coins: 5 },
+  LEARNING_OBJECTIVE: { xp: 0, coins: 0 },
+  CONCEPT_CPA: { xp: 15, coins: 5 },
+  WORKED_EXAMPLE: { xp: 0, coins: 0 },
+  INTERACTIVE_PRACTICE: { xp: 25, coins: 10 },
+  KNOWLEDGE_CHECK: { xp: 50, coins: 10 },
+  KEY_TAKEAWAY: { xp: 10, coins: 5 },
+  MISSION_COMPLETE: { xp: 0, coins: 0 }
+};
+
+const STAGES = [
   {
-    id: "engagement",
-    name: "Engagement",
-    icon: "📖",
-    blocks: ["STORY_HOOK", "LEARNING_OBJECTIVE"],
+    id: 0,
+    title: "Pengenalan",
+    subtitle: "Kisah & Objektif",
+    blockTypes: ["STORY_HOOK", "LEARNING_OBJECTIVE"]
   },
   {
-    id: "concept",
-    name: "Concept Learning",
-    icon: "📚",
-    blocks: ["CONCEPT_CPA", "WORKED_EXAMPLE"],
+    id: 1,
+    title: "Nota Konsep",
+    subtitle: "CPA & Contoh",
+    blockTypes: ["CONCEPT_CPA", "WORKED_EXAMPLE"]
   },
   {
-    id: "practice",
-    name: "Practice Arena",
-    icon: "🎮",
-    blocks: ["INTERACTIVE_PRACTICE", "KNOWLEDGE_CHECK"],
+    id: 2,
+    title: "Latihan",
+    subtitle: "Aktiviti Interaktif",
+    blockTypes: ["INTERACTIVE_PRACTICE"]
   },
   {
-    id: "memory",
-    name: "Memory Anchor",
-    icon: "🧠",
-    blocks: ["KEY_TAKEAWAY"],
+    id: 3,
+    title: "Rumusan",
+    subtitle: "Nota & Kad Imbas",
+    blockTypes: ["KEY_TAKEAWAY"]
   },
   {
-    id: "completion",
-    name: "Checkpoint",
-    icon: "🏁",
-    blocks: ["MISSION_COMPLETE"],
-  },
+    id: 4,
+    title: "Kuiz PBD",
+    subtitle: "Ujian & Selesai",
+    blockTypes: ["KNOWLEDGE_CHECK", "MISSION_COMPLETE"]
+  }
 ];
 
-/**
- * Block progress labels for the step indicator (kept for backward compatibility).
- */
-const BLOCK_LABELS = [
-  { short: "Cerita", emoji: "📖" },
-  { short: "Objektif", emoji: "🎯" },
-  { short: "Konsep", emoji: "📚" },
-  { short: "Contoh", emoji: "✏️" },
-  { short: "Latihan", emoji: "🎮" },
-  { short: "Ujian", emoji: "📝" },
-  { short: "Rumusan", emoji: "🧠" },
-  { short: "Tamat", emoji: "🏆" },
-];
-
-/**
- * LessonShellRenderer
- * Renders a v2.0 lesson shell as a sequential, step‑by‑step learning experience.
- *
- * @param {object} props
- * @param {object} props.lesson - The v2.0 lesson shell (with filled content)
- * @param {string} props.studentName - Current student name
- * @param {function} props.onLessonComplete - Called when all blocks are completed
- * @param {function} props.onNavigateBack - Called when student wants to go back
- * @param {function} props.onMistake - Called when student makes an error (for AI tutor)
- */
 export default function LessonShellRenderer({
+  lessonShell: lessonShellProp,
   lesson,
-  studentName = "Pengembara",
+  studentName = "Adik",
+  onBlockComplete,
   onLessonComplete,
-  onNavigateBack,
-  onMistake,
+  onMistake
 }) {
-  const [currentBlockIndex, setCurrentBlockIndex] = useState(0);
+  const lessonShell = lessonShellProp || lesson;
+  const [currentStageIdx, setCurrentStageIdx] = useState(0);
   const [completedBlocks, setCompletedBlocks] = useState(new Set());
-  const [earnedXp, setEarnedXp] = useState(0);
-  const [earnedCoins, setEarnedCoins] = useState(0);
-  const [showXpFloat, setShowXpFloat] = useState(false);
+  const [totalXpEarned, setTotalXpEarned] = useState(0);
+  const [totalCoinsEarned, setTotalCoinsEarned] = useState(0);
 
-  const blocks = lesson?.blocks || [];
-  const metadata = lesson?.metadata || {};
+  const blocks = useMemo(() => lessonShell?.blocks || [], [lessonShell]);
+  const meta = lessonShell?.meta || lessonShell?.metadata || {};
+  const mascot = meta.mascot || "Suku Penyu";
 
-  // Mapping from block_type to its index for quick navigation via stage clicks
-  const blockIndexByType = useMemo(() => {
+  const blocksByType = useMemo(() => {
     const map = {};
-    blocks.forEach((b, i) => {
-      if (b?.block_type) map[b.block_type] = i;
+    blocks.forEach((b) => {
+      map[b.block_type] = b;
     });
     return map;
   }, [blocks]);
 
-  // Total possible rewards (kept for reference)
-  const totalPossibleXp = useMemo(() => blocks.reduce((s, b) => s + (b.xp_reward || 0), 0), [blocks]);
-  const totalPossibleCoins = useMemo(() => blocks.reduce((s, b) => s + (b.coin_reward || 0), 0), [blocks]);
+  const currentStage = STAGES[currentStageIdx] || STAGES[0];
+  const progressPercent = Math.round(((currentStageIdx + 1) / STAGES.length) * 100);
 
-  // Block‑level progress percentage for the thin progress bar
-  const progressPercent = useMemo(() => {
-    if (blocks.length === 0) return 0;
-    return Math.round((completedBlocks.size / blocks.length) * 100);
-  }, [completedBlocks, blocks.length]);
+  const stageBlocks = useMemo(() => {
+    return currentStage.blockTypes
+      .map((type) => blocksByType[type])
+      .filter(Boolean);
+  }, [currentStage, blocksByType]);
 
-  // Current block object and its component
-  const currentBlock = blocks[currentBlockIndex];
-  const BlockComponent = BLOCK_COMPONENT_MAP[currentBlock?.block_type];
-  const isCurrentCompleted = completedBlocks.has(currentBlockIndex);
+  const handleCompleteBlock = useCallback(
+    (block) => {
+      if (!block) return;
+      const order = block.block_order;
+      const isAlreadyCompleted = completedBlocks.has(order);
 
-  // Detect the current pedagogical stage using block_type (memo to avoid React warnings)
-  const currentStage = useMemo(() => {
-    return STAGE_MAP.find((stage) =>
-      stage.blocks.includes(currentBlock?.block_type)
-    );
-  }, [currentBlock]);
+      if (!isAlreadyCompleted) {
+        const rewards = BLOCK_REWARDS[block.block_type] || { xp: 0, coins: 0 };
+        setCompletedBlocks((prev) => new Set([...prev, order]));
+        setTotalXpEarned((prev) => prev + rewards.xp);
+        setTotalCoinsEarned((prev) => prev + rewards.coins);
 
-  const stageNumber = currentStage ? STAGE_MAP.findIndex((s) => s.id === currentStage.id) + 1 : 0;
+        if (onBlockComplete) {
+          onBlockComplete({
+            blockOrder: order,
+            blockType: block.block_type,
+            xp: rewards.xp,
+            coins: rewards.coins
+          });
+        }
+      }
 
-  // Build an array describing each stage’s completion state for the top indicator
-  const stageProgress = STAGE_MAP.map((stage) => {
-    const isDone = stage.blocks.every((type) => completedBlocks.has(blockIndexByType[type]));
-    const isCurrent = stage.blocks.includes(currentBlock?.block_type);
-    return { stage, isDone, isCurrent };
-  });
-
-  // ---------------------------------------------------------------------
-  // Block completion handler – unchanged core logic, with optional stage hook
-  // ---------------------------------------------------------------------
-  const handleBlockComplete = useCallback(
-    (blockIndex) => {
-      if (completedBlocks.has(blockIndex)) {
-        if (blockIndex < blocks.length - 1) setCurrentBlockIndex(blockIndex + 1);
+      if (block.block_type === "MISSION_COMPLETE") {
+        if (onLessonComplete) {
+          onLessonComplete({
+            totalXp: totalXpEarned,
+            totalCoins: totalCoinsEarned,
+            completedCount: completedBlocks.size + (isAlreadyCompleted ? 0 : 1),
+            totalBlocks: blocks.length
+          });
+        }
         return;
       }
 
-      const block = blocks[blockIndex];
-      const xpGain = block?.xp_reward || 0;
-      const coinGain = block?.coin_reward || 0;
+      const stageBlockOrders = stageBlocks.map((b) => b.block_order);
+      const updatedCompleted = new Set([...completedBlocks, order]);
+      const allStageDone = stageBlockOrders.every((ord) => updatedCompleted.has(ord));
 
-      setCompletedBlocks((prev) => new Set([...prev, blockIndex]));
-
-      if (xpGain > 0 || coinGain > 0) {
-        setEarnedXp((prev) => prev + xpGain);
-        setEarnedCoins((prev) => prev + coinGain);
-        setShowXpFloat(true);
-        setTimeout(() => setShowXpFloat(false), 1500);
-      }
-
-      // Advance to next block or signal lesson completion
-      if (blockIndex < blocks.length - 1) {
-        setTimeout(() => setCurrentBlockIndex(blockIndex + 1), 300);
-      } else if (onLessonComplete) {
-        onLessonComplete({
-          totalXp: earnedXp + xpGain,
-          totalCoins: earnedCoins + coinGain,
-          completedBlocks: completedBlocks.size + 1,
-          metadata,
-        });
+      if (allStageDone && currentStageIdx < STAGES.length - 1) {
+        setCurrentStageIdx((prev) => prev + 1);
       }
     },
-    [blocks, completedBlocks, earnedXp, earnedCoins, metadata, onLessonComplete]
+    [
+      completedBlocks,
+      currentStageIdx,
+      stageBlocks,
+      blocks.length,
+      onBlockComplete,
+      onLessonComplete,
+      totalXpEarned,
+      totalCoinsEarned
+    ]
   );
 
-  const handleGoBack = useCallback(() => {
-    if (currentBlockIndex > 0) {
-      setCurrentBlockIndex((prev) => prev - 1);
-    } else if (onNavigateBack) {
-      onNavigateBack();
-    }
-  }, [currentBlockIndex, onNavigateBack]);
+  const handlePrevStage = () => {
+    if (currentStageIdx > 0) setCurrentStageIdx((prev) => prev - 1);
+  };
 
-  // Guard: missing lesson data
-  if (!lesson || blocks.length === 0) {
+  const handleNextStage = () => {
+    if (currentStageIdx < STAGES.length - 1) setCurrentStageIdx((prev) => prev + 1);
+  };
+
+  if (blocks.length === 0) {
     return (
-      <div className="p-8 text-center space-y-4">
-        <p className="text-stone-400 font-bold text-sm">Tiada data pelajaran ditemui.</p>
-        <Button onClick={onNavigateBack} variant="outline">Kembali</Button>
+      <div className="p-8 bg-white rounded-2xl border border-[#E2DED2] text-center space-y-2">
+        <p className="text-sm font-semibold text-[#14261D]">Nota pelajaran belum tersedia.</p>
+        <p className="text-xs text-[#5C6F64]">Sila pilih subtopik atau muatkan nota KSSR di Studio Kandungan.</p>
       </div>
     );
   }
 
   return (
-    <div className="max-w-2xl mx-auto space-y-4 px-3 py-4">
-      {/* Top bar – back button and XP/coin counters */}
-      <div className="flex items-center justify-between">
-        <button
-          onClick={handleGoBack}
-          className="flex items-center gap-1.5 text-stone-400 hover:text-white text-xs font-bold transition-colors"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          {currentBlockIndex === 0 ? "Keluar" : "Kembali"}
-        </button>
-        <div className="flex items-center gap-3">
-          <span className="text-[10px] font-black text-amber-400 flex items-center gap-1">
-            <Sparkles className="w-3 h-3" /> {earnedXp} XP
-          </span>
-          <span className="text-[10px] font-black text-yellow-400">🪙 {earnedCoins}</span>
+    <div className="space-y-5 w-full max-w-2xl mx-auto">
+      {/* Header Pelajaran & Bar Kemajuan */}
+      <div className="bg-white border border-[#E2DED2] rounded-2xl p-5 space-y-4">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div className="space-y-1 min-w-0">
+            <div className="flex flex-wrap items-center gap-1.5 text-xs text-[#5C6F64] font-medium">
+              <span>{meta.subject || "Matematik"}</span>
+              <span aria-hidden="true">·</span>
+              <span>{meta.grade || "Tahun 1"}</span>
+              {meta.sp_code && (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <span className="font-mono text-[#0F5132] font-semibold">SP {meta.sp_code}</span>
+                </>
+              )}
+            </div>
+            <h2 className="text-lg sm:text-xl font-bold text-[#14261D] leading-snug">
+              {meta.title || meta.topic || "Nota Pembelajaran KSSR"}
+            </h2>
+          </div>
+
+          <div className="flex items-center gap-3 text-xs font-semibold text-[#4B5F53] tabular-nums shrink-0">
+            <span>+{totalXpEarned} XP</span>
+            <span aria-hidden="true">·</span>
+            <span>+{totalCoinsEarned} Syiling</span>
+          </div>
+        </div>
+
+        {/* Bar kemajuan 5 tahap */}
+        <div className="space-y-2">
+          <div className="flex items-center justify-between text-xs">
+            <span className="font-semibold text-[#14261D]">
+              Tahap {currentStageIdx + 1} daripada {STAGES.length} — {currentStage.title}
+            </span>
+            <span className="font-semibold text-[#0F5132] tabular-nums">{progressPercent}%</span>
+          </div>
+          <div className="h-2 bg-[#ECE8DD] rounded-full overflow-hidden">
+            <div
+              className="h-full bg-[#0F5132] transition-all duration-300 rounded-full"
+              style={{ width: `${progressPercent}%` }}
+            />
+          </div>
+        </div>
+
+        {/* Tab navigasi 5 tahap */}
+        <div className="grid grid-cols-5 gap-1.5 pt-1">
+          {STAGES.map((stage, idx) => {
+            const isActive = idx === currentStageIdx;
+            const stageOrders = stage.blockTypes
+              .map((t) => blocksByType[t]?.block_order)
+              .filter((o) => o !== undefined);
+            const isStageDone =
+              stageOrders.length > 0 && stageOrders.every((ord) => completedBlocks.has(ord));
+
+            return (
+              <button
+                key={stage.id}
+                type="button"
+                onClick={() => setCurrentStageIdx(idx)}
+                className={`py-2 px-1.5 rounded-xl text-center transition-colors border ${
+                  isActive
+                    ? "bg-[#0F5132] border-[#0F5132] text-white"
+                    : isStageDone
+                    ? "bg-[#EBF4EE] border-[#C5E0CE] text-[#0F5132]"
+                    : "bg-[#F7F5EE] border-[#E5E1D6] text-[#5C6F64] hover:border-[#C5C0B2]"
+                }`}
+              >
+                <div className="text-[11px] font-semibold truncate flex items-center justify-center gap-1">
+                  {isStageDone && !isActive && <CheckCircle2 className="w-3 h-3 shrink-0" />}
+                  <span className="truncate">{stage.title}</span>
+                </div>
+              </button>
+            );
+          })}
         </div>
       </div>
 
-      {/* Stage progress indicator – 5 clickable stage buttons */}
-      <div className="flex gap-1 mb-2">
-        {stageProgress.map(({ stage, isDone, isCurrent }) => (
-          <button
-            key={stage.id}
-            onClick={() => {
-              if (isDone || isCurrent) {
-                const targetIdx = blockIndexByType[stage.blocks[0]];
-                if (targetIdx !== undefined) setCurrentBlockIndex(targetIdx);
-              }
-            }}
-            className={`flex-1 py-1.5 rounded-lg text-center transition-all ${
-              isDone
-                ? "bg-emerald-500/20 border border-emerald-500/40"
-                : isCurrent
-                  ? "bg-amber-500/20 border border-amber-500/40 scale-105"
-                  : "bg-stone-800/50 border border-stone-800"
-            }`}
-            title={stage.name}
-          >
-            <span className="text-[10px] block">{stage.icon}</span>
-          </button>
-        ))}
-      </div>
+      {/* Blok Kandungan Aktif */}
+      <div className="space-y-4">
+        {stageBlocks.map((block) => {
+          const BlockComponent = BLOCK_COMPONENTS[block.block_type];
+          if (!BlockComponent) return null;
 
-      {/* Stage header – shows icon, name, and stage number */}
-      {currentStage && (
-        <div className="flex items-center gap-2 mb-4">
-          <span className="text-2xl">{currentStage.icon}</span>
-          <h2 className="text-xl font-bold">{currentStage.name}</h2>
-          <p className="text-sm text-stone-400">Stage {stageNumber} of {STAGE_MAP.length}</p>
-        </div>
-      )}
+          const isCompleted = completedBlocks.has(block.block_order);
+          const content =
+            block.block_type === "MISSION_COMPLETE"
+              ? {
+                  ...block.content,
+                  total_xp: totalXpEarned || block.content?.total_xp || 100,
+                  total_coins: totalCoinsEarned || block.content?.total_coins || 25
+                }
+              : block.content || {};
 
-      {/* Block‑level progress bar (thin) */}
-      <div className="w-full bg-stone-800 rounded-full h-1.5 overflow-hidden mb-2">
-        <div
-          className="h-full bg-gradient-to-r from-amber-500 to-emerald-500 rounded-full transition-all duration-500"
-          style={{ width: `${progressPercent}%` }}
-        />
-      </div>
-
-      {/* Floating XP animation */}
-      <AnimatePresence>
-        {showXpFloat && (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -30 }}
-            className="fixed top-20 right-6 z-50 bg-amber-500 text-stone-950 font-black text-sm px-4 py-2 rounded-xl shadow-2xl"
-          >
-            +{blocks[Math.max(0, currentBlockIndex - 1)]?.xp_reward || 0} XP ⭐
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* Active block renderer */}
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={currentBlockIndex}
-          initial={{ opacity: 0, x: 30 }}
-          animate={{ opacity: 1, x: 0 }}
-          exit={{ opacity: 0, x: -30 }}
-          transition={{ duration: 0.25 }}
-        >
-          {BlockComponent ? (
+          return (
             <BlockComponent
-              content={currentBlock.content}
-              mascot={metadata.mascot}
+              key={`${block.block_type}-${block.block_order}`}
+              content={content}
+              mascot={mascot}
               studentName={studentName}
-              onComplete={() => handleBlockComplete(currentBlockIndex)}
-              isCompleted={isCurrentCompleted}
+              isCompleted={isCompleted}
+              onComplete={() => handleCompleteBlock(block)}
               onMistake={onMistake}
             />
-          ) : (
-            <div className="p-6 bg-stone-900 border-2 border-stone-800 rounded-3xl text-center space-y-3">
-              <p className="text-xs font-bold text-stone-400">
-                Blok tidak dikenali: {currentBlock?.block_type}
-              </p>
-              <Button
-                onClick={() => handleBlockComplete(currentBlockIndex)}
-                className="bg-emerald-500 hover:bg-emerald-400 text-stone-950 font-black rounded-xl"
-              >
-                Teruskan ➡️
-              </Button>
-            </div>
-          )}
-        </motion.div>
-      </AnimatePresence>
+          );
+        })}
+      </div>
 
-      {/* Footer with lesson metadata and block counter */}
-      <div className="pt-2 border-t border-stone-800/50 flex items-center justify-between text-[10px] text-stone-600">
-        <span>{metadata.subject} • {metadata.grade} • {metadata.topic}</span>
-        <span>Blok {currentBlockIndex + 1} / {blocks.length}</span>
+      {/* Kawalan Navigasi Bawah */}
+      <div className="flex items-center justify-between pt-2">
+        <button
+          type="button"
+          onClick={handlePrevStage}
+          disabled={currentStageIdx === 0}
+          className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white border border-[#E2DED2] text-[#3A4D43] text-xs font-semibold hover:bg-[#F3F0E6] disabled:opacity-40 transition-colors"
+        >
+          <ChevronLeft className="w-4 h-4" /> Tahap Sebelumnya
+        </button>
+
+        <span className="text-xs font-medium text-[#5C6F64] tabular-nums">
+          {currentStageIdx + 1} / {STAGES.length}
+        </span>
+
+        <button
+          type="button"
+          onClick={handleNextStage}
+          disabled={currentStageIdx === STAGES.length - 1}
+          className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#0F5132] text-white text-xs font-semibold hover:bg-[#0B3F27] disabled:opacity-40 transition-colors"
+        >
+          Tahap Seterusnya <ChevronRight className="w-4 h-4" />
+        </button>
       </div>
     </div>
   );

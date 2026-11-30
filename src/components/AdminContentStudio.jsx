@@ -1,748 +1,609 @@
 // src/components/AdminContentStudio.jsx
-// Lesson Generation & Publishing Studio (v1.0 / v2.0)
-// DSKP selection, deep AI content generation, interactive block override editor, live student preview, and 1-click publishing dispatcher.
+// Studio Kandungan & Nota KSSR Bersepadu
+// Menggabungkan Pustaka Nota KSSR Rasmi (Matematik Tahun 1 lengkap 8 topik)
+// dan Penjana Draf AI dengan Editor 8 Blok + Pratonton Sebenar Murid + Penerbitan Terus.
 
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { base44 } from "@/api/base44Client";
-import { generateKSSRMissionPackage, getPedagogyContext } from "@/services/aiContentEngine";
-import { generateLesson } from "@/services/aiContentFiller";
-import UniversalLessonPreview from "@/components/admin/UniversalLessonPreview";
-import InteractiveLessonEditor from "@/components/admin/InteractiveLessonEditor";
-import { useToast } from "@/components/ui/use-toast";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
 import {
+  ArrowLeft,
   BookOpen,
-  Loader2,
   Sparkles,
   Eye,
-  CheckCircle2,
-  Zap,
-  Sliders,
   Edit3,
-  Rocket
+  UploadCloud,
+  CheckCircle2,
+  AlertTriangle,
+  Loader2,
+  Search
 } from "lucide-react";
-
+import { base44 } from "@/api/base44Client";
+import { useToast } from "@/components/ui/use-toast";
+import BrandMark from "@/components/BrandMark";
+import InteractiveLessonEditor from "@/components/admin/InteractiveLessonEditor";
+import LessonShellRenderer from "@/components/lesson/LessonShellRenderer";
 import {
-  getTaxonomyCurriculums,
-  getTaxonomyLevels,
+  KSSR_MATEMATIK_TAHUN_1_TOPICS,
+  KSSR_MATEMATIK_TAHUN_1_LESSONS
+} from "@/data/kssr/matematikTahun1";
+import {
+  getTaxonomyYears,
   getTaxonomySubjects,
-  getTaxonomyDomains,
   getTaxonomyTopics,
-  getTaxonomySubtopics,
-  getTaxonomySPs,
-  getTaxonomySKs
+  getTaxonomySPs
 } from "@/services/dskpRegistry";
+import { generateLesson } from "@/services/aiContentFiller";
 
 export default function AdminContentStudio() {
   const navigate = useNavigate();
   const { toast } = useToast();
 
-  // SECTION 1: CURRICULUM SELECTION STATE (7-STEP DSKP FLOW)
-  const [curriculum, setCurriculum] = useState("KSSR Semakan");
-  const [yearLevel, setYearLevel] = useState("Tahun 1");
-  const [subject, setSubject] = useState("Matematik");
-  const [domain, setDomain] = useState("Nombor dan Operasi");
-  const [topic, setTopic] = useState("Nombor Bulat hingga 100");
-  const [subtopic, setSubtopic] = useState("Kuantiti secara intuitif");
-  const [skCode, setSkCode] = useState("1.1");
-  const [spCode, setSpCode] = useState("1.1.1");
-  const [adventureTheme, setAdventureTheme] = useState("Misi Otan Menyelamatkan Dunia Nombor");
-  const [assignedClass, setAssignedClass] = useState("class_4_cemerlang");
+  // Mod utama: 'library' (Pustaka KSSR Tahun 1) atau 'ai' (Jana Draf AI)
+  const [studioMode, setStudioMode] = useState("library");
+  // Paparan ruang kerja kanan: 'editor' atau 'preview'
+  const [workspaceView, setWorkspaceView] = useState("editor");
 
-  // SECTION 2: PEDAGOGY CONFIGURATION STATE
-  const [targetTP, setTargetTP] = useState("TP3");
-  const [misconceptionShield, setMisconceptionShield] = useState(
-    "Keliru antara kuantiti yang lebih banyak dan lebih sedikit"
-  );
-  const [selectedWidget, setSelectedWidget] = useState("base_ten_blocks");
+  // Penapis Pustaka KSSR Matematik Tahun 1
+  const [selectedTopicFilter, setSelectedTopicFilter] = useState("all");
+  const [searchQuery, setSearchQuery] = useState("");
 
-  // SECTION 3: GENERATION, OVERRIDE & PUBLISHING STATE
-  const [generating, setGenerating] = useState(false);
-  const [publishing, setPublishing] = useState(false);
-  const [activePackage, setActivePackage] = useState(null);
-  const [studioMode, setStudioMode] = useState("PREVIEW"); // "EDIT" | "PREVIEW"
-  const [publishStatus, setPublishStatus] = useState("DRAFT"); // "DRAFT" | "PUBLISHED"
-  const [, setPublishedLesson] = useState(null);
-
-  // Cascading Taxonomy Options via Centralized Official DSKP Registry
-  const availableCurriculums = useMemo(() => getTaxonomyCurriculums(), []);
-  const availableLevels = useMemo(() => getTaxonomyLevels(curriculum), [curriculum]);
-  const availableSubjects = useMemo(() => getTaxonomySubjects(curriculum, yearLevel), [curriculum, yearLevel]);
-  const availableDomains = useMemo(() => getTaxonomyDomains(curriculum, yearLevel, subject), [curriculum, yearLevel, subject]);
-  const availableTopics = useMemo(() => getTaxonomyTopics(curriculum, yearLevel, subject, domain), [curriculum, yearLevel, subject, domain]);
-  const availableSubtopics = useMemo(() => getTaxonomySubtopics(curriculum, yearLevel, subject, domain, topic), [curriculum, yearLevel, subject, domain, topic]);
-  const availableSPs = useMemo(() => getTaxonomySPs(curriculum, yearLevel, subject, domain, topic, subtopic), [curriculum, yearLevel, subject, domain, topic, subtopic]);
-  const availableSKs = useMemo(() => getTaxonomySKs(subject, yearLevel, topic), [subject, yearLevel, topic]);
-
-  const currentSPData = useMemo(
-    () => availableSPs.find(sp => sp.sp_code === spCode) || availableSPs[0] || {},
-    [availableSPs, spCode]
+  // Pelajaran aktif yang sedang disunting / dipratonton
+  const [activeLesson, setActiveLesson] = useState(
+    () => JSON.parse(JSON.stringify(KSSR_MATEMATIK_TAHUN_1_LESSONS[0]))
   );
 
-  // Auto-sync Cascading Cascades
-  useEffect(() => {
-    if (availableLevels.length > 0 && !availableLevels.includes(yearLevel)) {
-      setYearLevel(availableLevels[0]);
-    }
-  }, [curriculum, availableLevels, yearLevel]);
+  // Status penerbitan
+  const [isPublishing, setIsPublishing] = useState(false);
+  const [publishedIds, setPublishedIds] = useState({});
+
+  // Penjana AI KSSR/KSSM
+  const [aiYear, setAiYear] = useState("Tahun 1");
+  const [aiSubject, setAiSubject] = useState("Matematik");
+  const [aiTopic, setAiTopic] = useState("");
+  const [aiSpCode, setAiSpCode] = useState("");
+  const [aiTargetTp, setAiTargetTp] = useState("TP3");
+  const [isGenerating, setIsGenerating] = useState(false);
+
+  const curriculumType = useMemo(
+    () => (String(aiYear).startsWith("Tingkatan") ? "KSSM" : "KSSR Semakan"),
+    [aiYear]
+  );
+
+  const yearOptions = useMemo(() => {
+    const kssrYears = getTaxonomyYears("KSSR Semakan");
+    const kssmYears = getTaxonomyYears("KSSM");
+    return [...kssrYears, ...kssmYears];
+  }, []);
+
+  const subjectOptions = useMemo(
+    () => getTaxonomySubjects(curriculumType, aiYear),
+    [curriculumType, aiYear]
+  );
 
   useEffect(() => {
-    if (availableSubjects.length > 0 && !availableSubjects.includes(subject)) {
-      setSubject(availableSubjects[0]);
+    if (subjectOptions.length > 0 && !subjectOptions.includes(aiSubject)) {
+      setAiSubject(subjectOptions[0]);
     }
-  }, [curriculum, yearLevel, availableSubjects, subject]);
+  }, [subjectOptions, aiSubject]);
+
+  const topicOptions = useMemo(
+    () => getTaxonomyTopics(curriculumType, aiYear, aiSubject),
+    [curriculumType, aiYear, aiSubject]
+  );
 
   useEffect(() => {
-    if (availableDomains.length > 0 && !availableDomains.includes(domain)) {
-      setDomain(availableDomains[0]);
+    if (topicOptions.length > 0 && !topicOptions.includes(aiTopic)) {
+      setAiTopic(topicOptions[0]);
     }
-  }, [curriculum, yearLevel, subject, availableDomains, domain]);
+  }, [topicOptions, aiTopic]);
+
+  const spOptions = useMemo(
+    () => getTaxonomySPs(curriculumType, aiYear, aiSubject, "", aiTopic),
+    [curriculumType, aiYear, aiSubject, aiTopic]
+  );
 
   useEffect(() => {
-    if (availableTopics.length > 0 && !availableTopics.includes(topic)) {
-      setTopic(availableTopics[0]);
+    if (spOptions.length > 0 && !spOptions.some((s) => s.sp_code === aiSpCode)) {
+      setAiSpCode(spOptions[0].sp_code);
     }
-  }, [curriculum, yearLevel, subject, domain, availableTopics, topic]);
+  }, [spOptions, aiSpCode]);
 
-  useEffect(() => {
-    if (availableSubtopics.length > 0 && !availableSubtopics.includes(subtopic)) {
-      setSubtopic(availableSubtopics[0]);
-    }
-  }, [curriculum, yearLevel, subject, domain, topic, availableSubtopics, subtopic]);
+  // Senarai nota KSSR Matematik Tahun 1 ditapis
+  const filteredCuratedLessons = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return KSSR_MATEMATIK_TAHUN_1_LESSONS.filter((lesson) => {
+      const matchesTopic =
+        selectedTopicFilter === "all" ||
+        String(lesson.topic_number) === String(selectedTopicFilter);
+      if (!matchesTopic) return false;
+      if (!q) return true;
+      const m = lesson.meta || {};
+      return (
+        String(m.title || "").toLowerCase().includes(q) ||
+        String(m.topic || "").toLowerCase().includes(q) ||
+        String(m.subtopic || "").toLowerCase().includes(q) ||
+        String(m.sp_code || "").toLowerCase().includes(q)
+      );
+    });
+  }, [selectedTopicFilter, searchQuery]);
 
-  useEffect(() => {
-    if (availableSPs.length > 0) {
-      setSpCode(availableSPs[0].sp_code);
-      if (availableSPs[0].sk_code) setSkCode(availableSPs[0].sk_code);
-    }
-  }, [subtopic, availableSPs]);
+  const handleSelectCuratedLesson = (lessonObj) => {
+    setActiveLesson(JSON.parse(JSON.stringify(lessonObj)));
+  };
 
-  // Update Pedagogy Context when selection changes
-  useEffect(() => {
-    const pCtx = getPedagogyContext(subject, yearLevel, topic);
-    if (pCtx) {
-      if (pCtx.common_misconception) setMisconceptionShield(pCtx.common_misconception);
-      if (pCtx.default_widget_type) setSelectedWidget(pCtx.default_widget_type);
-    }
-  }, [subject, yearLevel, topic]);
-
-  // SECTION 3: AI GENERATION HANDLER
-  const handleGeneratePackage = async (version = "v1") => {
-    setGenerating(true);
-    setPublishStatus("DRAFT");
-
+  const handleGenerateAIDraft = async () => {
+    const chosenSp = spOptions.find((s) => s.sp_code === aiSpCode) || spOptions[0];
+    setIsGenerating(true);
     try {
-      if (version === "v2") {
-        const currentSKObj = availableSKs.find(sk => sk.sk_code === skCode) || {};
-        const res = await generateLesson({
-          curriculum,
-          subject,
-          grade: yearLevel,
-          domain,
-          topic,
-          subtopic,
-          sk_code: skCode,
-          sk_title: currentSKObj.title || "",
-          sp_code: spCode,
-          sp_description: currentSPData.title || `Pelajaran SP ${spCode} bagi ${topic}`,
-          adventure_theme: adventureTheme,
-          target_tp: targetTP
-        });
+      const result = await generateLesson({
+        subject: aiSubject,
+        grade: aiYear,
+        topic: aiTopic,
+        sk_code: chosenSp?.sk_code || "1.1",
+        sk_title: chosenSp?.sk_title || aiTopic,
+        sp_code: chosenSp?.sp_code || "1.1.1",
+        sp_description: chosenSp?.title || aiTopic,
+        target_tp: aiTargetTp
+      });
 
-        if (res.success) {
-          setActivePackage({
-            version: "2.0",
-            lesson: res.lesson,
-            admin_metadata: {
-              curriculum,
-              domain,
-              subtopic,
-              adventure_theme: adventureTheme,
-              target_tp: targetTP,
-              misconception_shield: misconceptionShield,
-              widget_focus: selectedWidget
-            }
-          });
-          toast({
-            title: "✨ Shell Pelajaran v2 Dijana!",
-            description: `Berjaya menjana modul ${subject} (${yearLevel}) [${curriculum}] - ${topic} > ${subtopic}.`
-          });
-        } else {
-          console.error("Validation failed:", res.validation?.errors);
-          toast({
-            variant: "destructive",
-            title: "Gagal Menjana Shell",
-            description: res.validation?.errors?.[0] || "Ralat pengesahan struktur AI."
-          });
-        }
-      } else {
-        // Legacy v1.0 Generation
-        const res = await generateKSSRMissionPackage({
-          curriculum,
-          spCode,
-          spDescription: currentSPData.title || `Pelajaran SP ${spCode} bagi ${topic}`,
-          skCode,
-          grade: yearLevel,
-          subject,
-          domain,
-          topic,
-          subtopic,
-          adventureTheme,
-          pbdTarget: targetTP
-        });
-
-        if (res.success) {
-          const pkg = res.missionPackage || res.adventurePackage;
-          if (pkg?.admin_metadata) {
-            pkg.admin_metadata.target_tp = targetTP;
-            pkg.admin_metadata.misconception_shield = misconceptionShield;
-            pkg.admin_metadata.widget_focus = selectedWidget;
+      if (result?.lesson) {
+        const normalized = {
+          ...result.lesson,
+          id: `ai-${Date.now()}`,
+          is_fallback: !!result.is_fallback,
+          meta: {
+            ...(result.lesson.metadata || {}),
+            title: chosenSp?.title || aiTopic,
+            subtopic: chosenSp?.subtopic || chosenSp?.sk_title || aiTopic,
+            tp_level: aiTargetTp
           }
-          setActivePackage(pkg);
-          toast({
-            title: "✨ Pakej Legasi Dijana!",
-            description: `Berjaya menjana modul lama ${subject} (${yearLevel}).`
-          });
-        } else {
-          toast({
-            variant: "destructive",
-            title: "Gagal Menjana Pakej",
-            description: res.validation_errors?.[0] || "Ralat pengesahan skema AI."
-          });
-        }
+        };
+        setActiveLesson(normalized);
+        setWorkspaceView("editor");
+        toast({
+          title: result.is_fallback ? "Templat Draf Dimuatkan (AI Luar Talian)" : "Draf AI Berjaya Dijana",
+          description: result.is_fallback
+            ? "Perkhidmatan AI tidak dapat dihubungi. Sila sunting teks nota secara manual atau pilih dari Pustaka KSSR."
+            : "Sila semak dan sunting kesemua 8 blok sebelum menerbitkan pelajaran."
+        });
       }
     } catch (err) {
-      console.error("Studio Generation Error:", err);
       toast({
-        variant: "destructive",
-        title: "Ralat Sistem AI",
-        description: err.message || "Terdapat ralat semasa menjana pakej pelajaran."
+        title: "Gagal Menjana Draf",
+        description: err?.message || "Sila cuba lagi atau gunakan Pustaka Nota KSSR.",
+        variant: "destructive"
       });
     } finally {
-      setGenerating(false);
+      setIsGenerating(false);
     }
   };
 
-  // INTERACTIVE BLOCK OVERRIDE HANDLERS
-  const handleDialogueOverride = (newDialogue) => {
-    if (!activePackage) return;
-
-    if (activePackage.version === "2.0") {
-      setActivePackage(prev => {
-        const newLesson = JSON.parse(JSON.stringify(prev.lesson));
-        // FIX: Dynamic lookup by block_type or property existence — no hardcoded index
-        const introBlock = newLesson.blocks?.find(b => b.block_type === "INTRO" || b.content?.mascot_dialogue !== undefined);
-        if (introBlock?.content) {
-          introBlock.content.mascot_dialogue = newDialogue;
-        }
-        return { ...prev, lesson: newLesson };
-      });
-    } else {
-      setActivePackage(prev => ({
-        ...prev,
-        student_ui: {
-          ...prev.student_ui,
-          mascot_dialogue: newDialogue
-        }
-      }));
-    }
-  };
-
-  const handleWidgetOverride = (newWidget) => {
-    setSelectedWidget(newWidget);
-    if (!activePackage) return;
-
-    setActivePackage(prev => {
-      // FIX: v2.0 path — update lesson.blocks instead of prev.steps
-      if (prev.version === "2.0" && prev.lesson) {
-        const updatedBlocks = (prev.lesson.blocks || []).map(b => {
-          if (b.block_type === "PRACTICE" || b.content?.widget_type !== undefined) {
-            return {
-              ...b,
-              content: { ...b.content, widget_type: newWidget }
-            };
-          }
-          return b;
-        });
-        return {
-          ...prev,
-          lesson: { ...prev.lesson, blocks: updatedBlocks }
-        };
-      }
-
-      // v1.0 legacy path
-      const updatedSteps = (prev.steps || []).map(st => {
-        if (st.step_type === "PRACTICE") {
-          return {
-            ...st,
-            payload: { ...st.payload, widget_type: newWidget }
-          };
-        }
-        return st;
-      });
-      return { ...prev, steps: updatedSteps };
-    });
-  };
-
-  // PUBLISHING DISPATCHER HANDLER
   const handlePublishLesson = async () => {
-    if (!activePackage) return;
-    setPublishing(true);
+    if (!activeLesson) return;
 
-    try {
-      // STEP 1: Save AI generated lesson package into database records
-      const saveRes = await base44.functions.invoke("saveGeneratedLesson", {
-        curriculum,
-        domain,
-        subtopic,
-        subject,
-        year_level: yearLevel,
-        topic,
-        sp_code: spCode,
-        sk_code: skCode,
-        target_tp: targetTP,
-        package: activePackage
+    if (activeLesson.is_fallback) {
+      toast({
+        title: "Penerbitan Disekat (Templat Luar Talian)",
+        description:
+          "Draf ini dijana tanpa AI aktif. Sila sunting nota dan klik 'Simpan Draf' terlebih dahulu, atau gunakan nota rasmi dari Pustaka KSSR.",
+        variant: "destructive"
       });
+      return;
+    }
 
-      const saveResult = saveRes.data || saveRes;
-      if (!saveResult || !saveResult.success || !saveResult.lesson_version_id) {
-        throw new Error(saveResult?.error || "Gagal menyimpan modul pelajaran ke pangkalan data.");
+    const meta = activeLesson.meta || activeLesson.metadata || {};
+    setIsPublishing(true);
+    try {
+      const payload = {
+        version: "2.0",
+        is_curated_kssr: !!activeLesson.is_curated_kssr,
+        curriculum_type: activeLesson.curriculum || "KSSR Semakan",
+        subject: meta.subject || "Matematik",
+        year: meta.grade || "Tahun 1",
+        topic: meta.topic || "Nombor Bulat hingga 100",
+        subtopic: meta.subtopic || "",
+        title: meta.title || meta.topic || "Pelajaran KSSR",
+        sk_code: meta.sk_code || "1.1",
+        sp_code: meta.sp_code || "1.1.1",
+        target_tp: meta.tp_level || meta.target_tp || "TP3",
+        lesson: activeLesson,
+        blocks: activeLesson.blocks || []
+      };
+
+      const saveRes = await base44.functions.invoke("saveGeneratedLesson", payload);
+      const saveData = saveRes?.data;
+
+      if (!saveData?.success || !saveData?.lesson_version_id) {
+        throw new Error(saveData?.error || "Gagal menyimpan versi pelajaran ke pangkalan data.");
       }
 
-      const { lesson_id, lesson_version_id } = saveResult;
-
-      // STEP 2: Publish the newly created LessonVersion
       const pubRes = await base44.functions.invoke("publishLessonVersion", {
-        lesson_version_id,
-        preview_status: "APPROVED",
+        lesson_version_id: saveData.lesson_version_id,
         force_publish: true
       });
+      const pubData = pubRes?.data;
 
-      const pubResult = pubRes.data || pubRes;
-      if (!pubResult || !pubResult.success) {
-        throw new Error(pubResult?.error || "Gagal menerbitkan versi pelajaran.");
+      if (pubData?.success === false) {
+        throw new Error(pubData?.error || "Gagal menerbitkan versi pelajaran.");
       }
 
-      // STEP 3: Update local UI state on confirmed database publishing
-      setPublishStatus("PUBLISHED");
-      setPublishedLesson({
-        id: lesson_id,
-        version_id: lesson_version_id,
-        status: "PUBLISHED",
-        published_at: new Date().toISOString(),
-        assigned_class: assignedClass,
-        subject,
-        grade: yearLevel,
-        sp_code: spCode,
-        topic,
-        lesson_data: activePackage
-      });
-
+      const key = activeLesson.id || meta.sp_code;
+      setPublishedIds((prev) => ({ ...prev, [key]: true }));
       toast({
-        title: "🚀 Pelajaran Berjaya Diterbitkan!",
-        description: "Pelajaran berjaya diterbitkan dan kini tersedia untuk murid."
+        title: "Pelajaran Berjaya Diterbitkan",
+        description: `${meta.title || meta.topic} (${meta.sp_code || "KSSR"}) kini aktif untuk murid.`
       });
     } catch (err) {
-      console.error("Studio Publishing Error:", err);
-      const errorMsg = err.response?.data?.error || err.data?.error || err.message || "Terdapat ralat semasa menyimpan & menerbitkan modul pelajaran.";
       toast({
-        variant: "destructive",
         title: "Gagal Menerbitkan Pelajaran",
-        description: errorMsg
+        description: err?.message || "Ralat pelayan semasa menyimpan atau menerbitkan nota.",
+        variant: "destructive"
       });
     } finally {
-      setPublishing(false);
+      setIsPublishing(false);
     }
   };
 
-  // Safe Dynamic Content Extraction for Edit View
-  // FIX: Dynamic .find() lookup — no hardcoded block indexes
-  const currentDialogue = useMemo(() => {
-    if (!activePackage) return "";
-    if (activePackage.version === "2.0") {
-      const block = activePackage.lesson?.blocks?.find(b => b.block_type === "INTRO" || b.content?.mascot_dialogue !== undefined);
-      return block?.content?.mascot_dialogue || "";
-    }
-    return activePackage.student_ui?.mascot_dialogue || "";
-  }, [activePackage]);
-
-  const currentQuizQuestions = useMemo(() => {
-    if (!activePackage) return [];
-    if (activePackage.version === "2.0") {
-      const quizBlock = activePackage.lesson?.blocks?.find(b => b.block_type === "QUIZ" || b.content?.questions !== undefined);
-      return quizBlock?.content?.questions || [];
-    }
-    const quizStep = activePackage.steps?.find(st => st.step_type === "QUIZ");
-    return quizStep?.questions || [];
-  }, [activePackage]);
+  const activeMeta = activeLesson?.meta || activeLesson?.metadata || {};
+  const isCurrentPublished = !!publishedIds[activeLesson?.id || activeMeta.sp_code];
 
   return (
-    <div className="min-h-screen bg-stone-950 text-stone-100 p-4 sm:p-8 space-y-8 font-sans">
-      {/* HEADER BAR & PUBLISH ACTION */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-stone-800 pb-6">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-xl">
-            🐢
-          </div>
-          <div>
-            <h1 className="text-xl sm:text-2xl font-black text-white flex items-center gap-2">
-              Studio Penjanaan & Penerbitan Pelajaran <span className="text-xs px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 font-mono">v1.0 KSSR</span>
-            </h1>
-            <p className="text-xs text-stone-400 font-medium">
-              Pusat Rekabentuk, Penyuntingan Teks & Penerbitan Modul Interaktif KSSR & PBD
-            </p>
-          </div>
+    <div className="min-h-screen bg-[#0B1210] text-[#ECF4F0] flex flex-col">
+      {/* Bar Atas 3-Zon (Studio Pentadbir) */}
+      <header className="sticky top-0 z-30 h-16 px-4 sm:px-6 bg-[#0B1210]/95 backdrop-blur border-b border-[#1F2E29] flex items-center justify-between gap-6">
+        <div className="flex items-center gap-4 min-w-0">
+          <button
+            type="button"
+            onClick={() => navigate("/admin")}
+            className="p-2 rounded-lg text-[#9EB5AA] hover:text-white hover:bg-[#16231F] transition-colors shrink-0"
+            aria-label="Kembali ke Papan Pemuka Admin"
+          >
+            <ArrowLeft className="w-4 h-4" />
+          </button>
+          <BrandMark variant="dark" size="sm" />
         </div>
 
-        <div className="flex items-center gap-3">
-          {activePackage && (
-            <Button
-              onClick={handlePublishLesson}
-              disabled={publishStatus === "PUBLISHED" || publishing}
-              className={`h-11 px-5 rounded-2xl font-black text-xs transition-all flex items-center gap-2 ${
-                publishStatus === "PUBLISHED"
-                  ? "bg-emerald-950 text-emerald-300 border border-emerald-500/40"
-                  : "bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-stone-950 shadow-lg border-b-4 border-emerald-700"
-              }`}
-            >
-              {publishing ? (
-                <>
-                  <Loader2 className="w-4 h-4 animate-spin text-stone-950" />
-                  <span>Menyimpan & Menerbitkan...</span>
-                </>
-              ) : publishStatus === "PUBLISHED" ? (
-                <>
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                  <span>Diterbitkan ke Kelas ✓</span>
-                </>
-              ) : (
-                <>
-                  <Rocket className="w-4 h-4 text-stone-950" />
-                  <span>🚀 Terbitkan Pelajaran ke Kelas</span>
-                </>
-              )}
-            </Button>
-          )}
-
+        <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-[#9EB5AA]">
           <button
-            onClick={() => navigate("/admin")}
-            className="px-4 py-2 bg-stone-900 hover:bg-stone-800 border border-stone-800 text-stone-300 rounded-xl text-xs font-bold transition-all"
+            type="button"
+            onClick={() => setStudioMode("library")}
+            className={`whitespace-nowrap shrink-0 transition-colors ${
+              studioMode === "library"
+                ? "text-white font-semibold"
+                : "hover:text-white"
+            }`}
           >
-            Papan Pemuka
+            Pustaka KSSR Tahun 1
+          </button>
+          <button
+            type="button"
+            onClick={() => setStudioMode("ai")}
+            className={`whitespace-nowrap shrink-0 transition-colors ${
+              studioMode === "ai" ? "text-white font-semibold" : "hover:text-white"
+            }`}
+          >
+            Penjana Draf AI
+          </button>
+        </nav>
+
+        <div className="flex items-center gap-3 shrink-0">
+          <button
+            type="button"
+            onClick={handlePublishLesson}
+            disabled={isPublishing || !activeLesson}
+            className="px-4 py-2 rounded-xl bg-[#0F5132] hover:bg-[#146C43] disabled:opacity-50 text-white text-xs font-semibold flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
+          >
+            {isPublishing ? (
+              <Loader2 className="w-4 h-4 animate-spin" />
+            ) : isCurrentPublished ? (
+              <CheckCircle2 className="w-4 h-4" />
+            ) : (
+              <UploadCloud className="w-4 h-4" />
+            )}
+            {isPublishing
+              ? "Menerbitkan..."
+              : isCurrentPublished
+              ? "Telah Diterbitkan"
+              : "Terbit ke Murid"}
           </button>
         </div>
-      </div>
+      </header>
 
-      {/* STUDIO LAYOUT GRID */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        
-        {/* LEFT COLUMN: CONFIGURATOR & TRIGGER */}
-        <div className="lg:col-span-5 space-y-6">
-          
-          {/* SECTION 1: DSKP SELECTION HUB (7-STEP DSKP FLOW) */}
-          <Card className="bg-stone-900/90 border-stone-800 shadow-xl">
-            <CardHeader className="border-b border-stone-800/60 pb-3">
-              <CardTitle className="text-sm font-black text-amber-400 flex items-center justify-between">
-                <span className="flex items-center gap-2">
-                  <BookOpen className="w-4 h-4 text-amber-400" /> 1. Pemilih Kurikulum DSKP (7-Langkah)
-                </span>
-                <span className="text-[10px] bg-amber-500/20 text-amber-300 border border-amber-500/30 px-2 py-0.5 rounded-full font-semibold">
-                  DSKP Rasmi KPM
-                </span>
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="p-4 space-y-3 text-xs font-sans">
-              
-              {/* STEP 1 & STEP 2 */}
-              <div className="grid grid-cols-2 gap-3">
-                <div className="space-y-1">
-                  <label className="text-[10px] font-bold text-amber-300 uppercase flex items-center gap-1">
-                    <span className="w-4 h-4 rounded-full bg-amber-500/20 text-amber-400 text-[9px] flex items-center justify-center font-black">1</span>
-                    Kurikulum
-                  </label>
-                  <select
-                    value={curriculum}
-                    onChange={(e) => setCurriculum(e.target.value)}
-                    className="w-full h-10 px-3 bg-stone-950 border border-stone-800 rounded-xl text-stone-200 font-bold focus:border-amber-500 outline-none"
-                  >
-                    {availableCurriculums.map(c => (
-                      <option key={c} value={c}>{c}</option>
-                    ))}
-                  </select>
-                </div>
+      {/* Kandungan Utama: 2 Lajur (Panel Kiri Pemilihan + Ruang Kerja Kanan Editor/Pratonton) */}
+      <main className="flex-1 max-w-[1400px] w-full mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        {/* PANEL KIRI: Senarai Nota KSSR Tahun 1 / Borang Penjana AI */}
+        <aside className="lg:col-span-4 space-y-4">
+          {/* Penukar Mod Mudah Alih / Panel */}
+          <div className="grid grid-cols-2 gap-1 p-1 bg-[#121C19] border border-[#1F2E29] rounded-xl">
+            <button
+              type="button"
+              onClick={() => setStudioMode("library")}
+              className={`py-2 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors ${
+                studioMode === "library"
+                  ? "bg-[#1D3028] text-white"
+                  : "text-[#8CA398] hover:text-white"
+              }`}
+            >
+              <BookOpen className="w-3.5 h-3.5" /> Pustaka KSSR
+            </button>
+            <button
+              type="button"
+              onClick={() => setStudioMode("ai")}
+              className={`py-2 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors ${
+                studioMode === "ai"
+                  ? "bg-[#1D3028] text-white"
+                  : "text-[#8CA398] hover:text-white"
+              }`}
+            >
+              <Sparkles className="w-3.5 h-3.5" /> Jana Draf AI
+            </button>
+          </div>
 
-                <div className="space-y-1">
-                  <label className="text-[10px] font-bold text-amber-300 uppercase flex items-center gap-1">
-                    <span className="w-4 h-4 rounded-full bg-amber-500/20 text-amber-400 text-[9px] flex items-center justify-center font-black">2</span>
-                    Tahap / Darjah
-                  </label>
-                  <select
-                    value={yearLevel}
-                    onChange={(e) => setYearLevel(e.target.value)}
-                    className="w-full h-10 px-3 bg-stone-950 border border-stone-800 rounded-xl text-stone-200 font-bold focus:border-amber-500 outline-none"
-                  >
-                    {availableLevels.map(lvl => (
-                      <option key={lvl} value={lvl}>{lvl}</option>
-                    ))}
-                  </select>
-                </div>
-              </div>
-
-              {/* STEP 3 & STEP 4 */}
-              <div className="grid grid-cols-2 gap-3">
-                <div className="space-y-1">
-                  <label className="text-[10px] font-bold text-amber-300 uppercase flex items-center gap-1">
-                    <span className="w-4 h-4 rounded-full bg-amber-500/20 text-amber-400 text-[9px] flex items-center justify-center font-black">3</span>
-                    Mata Pelajaran
-                  </label>
-                  <select
-                    value={subject}
-                    onChange={(e) => setSubject(e.target.value)}
-                    className="w-full h-10 px-3 bg-stone-950 border border-stone-800 rounded-xl text-stone-200 font-bold focus:border-amber-500 outline-none"
-                  >
-                    {availableSubjects.map(sub => (
-                      <option key={sub} value={sub}>{sub}</option>
-                    ))}
-                  </select>
-                </div>
-
-                <div className="space-y-1">
-                  <label className="text-[10px] font-bold text-amber-300 uppercase flex items-center gap-1">
-                    <span className="w-4 h-4 rounded-full bg-amber-500/20 text-amber-400 text-[9px] flex items-center justify-center font-black">4</span>
-                    Bidang / Domain
-                  </label>
-                  <select
-                    value={domain}
-                    onChange={(e) => setDomain(e.target.value)}
-                    className="w-full h-10 px-3 bg-stone-950 border border-stone-800 rounded-xl text-stone-200 font-bold focus:border-amber-500 outline-none"
-                  >
-                    {availableDomains.map(d => (
-                      <option key={d} value={d}>{d}</option>
-                    ))}
-                  </select>
-                </div>
-              </div>
-
-              {/* STEP 5: TOPIK UTAMA DSKP */}
+          {studioMode === "library" ? (
+            <div className="bg-[#121C19] border border-[#1F2E29] rounded-2xl p-4 space-y-4">
               <div className="space-y-1">
-                <label className="text-[10px] font-bold text-amber-300 uppercase flex items-center gap-1">
-                  <span className="w-4 h-4 rounded-full bg-amber-500/20 text-amber-400 text-[9px] flex items-center justify-center font-black">5</span>
-                  Topik Utama DSKP
-                </label>
-                <select
-                  value={topic}
-                  onChange={(e) => setTopic(e.target.value)}
-                  className="w-full h-10 px-3 bg-stone-950 border border-stone-800 rounded-xl text-stone-200 font-bold focus:border-amber-500 outline-none"
-                >
-                  {availableTopics.map(t => <option key={t} value={t}>{t}</option>)}
-                </select>
+                <h2 className="text-sm font-bold text-[#F0F7F4]">
+                  Matematik Tahun 1 · KSSR Semakan
+                </h2>
+                <p className="text-xs text-[#8CA398] leading-relaxed">
+                  {KSSR_MATEMATIK_TAHUN_1_LESSONS.length} modul lengkap meliputi kesemua 8 topik DSKP KPM. Pilih satu nota untuk sunting, pratonton atau terbit.
+                </p>
               </div>
 
-              {/* STEP 6: SUBTOPIK DSKP */}
-              <div className="space-y-1">
-                <label className="text-[10px] font-bold text-amber-300 uppercase flex items-center gap-1">
-                  <span className="w-4 h-4 rounded-full bg-amber-500/20 text-amber-400 text-[9px] flex items-center justify-center font-black">6</span>
-                  Subtopik DSKP
-                </label>
-                <select
-                  value={subtopic}
-                  onChange={(e) => setSubtopic(e.target.value)}
-                  className="w-full h-10 px-3 bg-stone-950 border border-stone-800 rounded-xl text-stone-200 font-bold focus:border-amber-500 outline-none"
-                >
-                  {availableSubtopics.map(st => <option key={st} value={st}>{st}</option>)}
-                </select>
-              </div>
+              {/* Carian & Penapis Topik */}
+              <div className="space-y-2.5">
+                <div className="relative">
+                  <Search className="w-4 h-4 text-[#6B8579] absolute left-3 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="text"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder="Cari topik, subtopik atau kod SP..."
+                    className="w-full bg-[#0B1210] border border-[#243630] focus:border-[#34D399] rounded-xl pl-9 pr-3 py-2 text-xs text-[#ECF4F0] placeholder:text-[#5B7268] outline-none"
+                  />
+                </div>
 
-              {/* STEP 7: STANDARD PEMBELAJARAN (SP & SK) */}
-              <div className="space-y-1">
-                <label className="text-[10px] font-bold text-amber-300 uppercase flex items-center gap-1">
-                  <span className="w-4 h-4 rounded-full bg-amber-500/20 text-amber-400 text-[9px] flex items-center justify-center font-black">7</span>
-                  Standard Pembelajaran (SP & SK)
-                </label>
                 <select
-                  value={spCode}
-                  onChange={(e) => setSpCode(e.target.value)}
-                  className="w-full h-10 px-3 bg-stone-950 border border-stone-800 rounded-xl text-stone-200 font-bold focus:border-amber-500 outline-none"
+                  value={selectedTopicFilter}
+                  onChange={(e) => setSelectedTopicFilter(e.target.value)}
+                  className="w-full bg-[#0B1210] border border-[#243630] rounded-xl px-3 py-2 text-xs text-[#ECF4F0] outline-none"
                 >
-                  {availableSPs.map(sp => (
-                    <option key={sp.sp_code} value={sp.sp_code}>
-                      SP {sp.sp_code} ({sp.sk_code ? `SK ${sp.sk_code}` : ""}) - {sp.title}
+                  <option value="all">Semua 8 Topik KSSR Tahun 1</option>
+                  {KSSR_MATEMATIK_TAHUN_1_TOPICS.map((t) => (
+                    <option key={t.number} value={t.number}>
+                      Topik {t.number}: {t.name}
                     </option>
                   ))}
                 </select>
               </div>
 
-              {/* GAMIFICATION THEME SEPARATION (RULE 1) */}
-              <div className="pt-2 border-t border-stone-800/80 space-y-1">
-                <label className="text-[10px] font-bold text-purple-400 uppercase flex items-center gap-1">
-                  <Sparkles className="w-3 h-3 text-purple-400" /> Tema Gamifikasi / Misi Adventure (Diasingkan daripada DSKP)
-                </label>
-                <input
-                  type="text"
-                  value={adventureTheme}
-                  onChange={(e) => setAdventureTheme(e.target.value)}
-                  placeholder="cth. Misi Otan Menyelamatkan Dunia Nombor"
-                  className="w-full h-10 px-3 bg-stone-950 border border-purple-900/50 rounded-xl text-purple-200 font-medium focus:border-purple-500 outline-none text-xs"
-                />
-                <p className="text-[10px] text-stone-500 italic">
-                  Tajuk kurikulum DSKP dan tema gamifikasi disimpan secara berasingan mengikut piawaian.
+              {/* Senarai Modul */}
+              <div className="space-y-2 max-h-[540px] overflow-y-auto pr-1">
+                {filteredCuratedLessons.map((lessonObj) => {
+                  const m = lessonObj.meta;
+                  const isSelected = activeLesson?.id === lessonObj.id;
+                  const isDone = !!publishedIds[lessonObj.id];
+
+                  return (
+                    <button
+                      key={lessonObj.id}
+                      type="button"
+                      onClick={() => handleSelectCuratedLesson(lessonObj)}
+                      className={`w-full p-3.5 rounded-xl border text-left transition-colors space-y-1 ${
+                        isSelected
+                          ? "bg-[#1A2D25] border-[#34D399]/60"
+                          : "bg-[#0E1714] border-[#1F2E29] hover:border-[#2F463D]"
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-2 text-[11px] text-[#8CA398]">
+                        <span>
+                          Topik {lessonObj.topic_number} · SP {m.sp_code}
+                        </span>
+                        {isDone && (
+                          <span className="text-[#34D399] font-semibold">Diterbitkan</span>
+                        )}
+                      </div>
+                      <p className="text-xs font-bold text-[#F0F7F4] leading-snug">
+                        {m.title}
+                      </p>
+                      <p className="text-[11px] text-[#7E968B]">
+                        {m.topic} · {m.tp_level}
+                      </p>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          ) : (
+            <div className="bg-[#121C19] border border-[#1F2E29] rounded-2xl p-5 space-y-4">
+              <div className="space-y-1">
+                <h2 className="text-sm font-bold text-[#F0F7F4]">Penjana Draf Pelajaran AI</h2>
+                <p className="text-xs text-[#8CA398] leading-relaxed">
+                  Pilih Standard Pembelajaran (SP) rasmi DSKP untuk menjana draf 8 blok yang boleh disunting sepenuhnya.
                 </p>
               </div>
 
-              <div className="space-y-1 pt-1">
-                <label className="text-[10px] font-bold text-stone-400 uppercase">Sasaran Kelas</label>
-                <select
-                  value={assignedClass}
-                  onChange={(e) => setAssignedClass(e.target.value)}
-                  className="w-full h-10 px-3 bg-stone-950 border border-stone-800 rounded-xl text-stone-200 font-bold focus:border-amber-500 outline-none"
-                >
-                  <option value="class_4_cemerlang">Kelas 4 Cemerlang</option>
-                  <option value="class_1_pintar">Kelas 1 Pintar</option>
-                  <option value="class_3_bijak">Kelas 3 Bijak</option>
-                </select>
-              </div>
-
-            </CardContent>
-          </Card>
-
-          {/* SECTION 2: PEDAGOGICAL & WIDGET CONFIGURATOR */}
-          <Card className="bg-stone-900/90 border-stone-800 shadow-xl">
-            <CardHeader className="border-b border-stone-800/60 pb-3">
-              <CardTitle className="text-sm font-black text-cyan-400 flex items-center gap-2">
-                <Sliders className="w-4 h-4 text-cyan-400" /> 2. Konfigurasi Pedagogi & Widget
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="p-4 space-y-4 text-xs font-sans">
-              
-              <div className="space-y-1.5">
-                <label className="text-[10px] font-bold text-stone-400 uppercase">Sasaran Tahap Penguasaan (TP1 - TP6)</label>
-                <div className="grid grid-cols-6 gap-1.5">
-                  {["TP1", "TP2", "TP3", "TP4", "TP5", "TP6"].map((tp) => (
-                    <button
-                      key={tp}
-                      onClick={() => setTargetTP(tp)}
-                      className={`h-9 rounded-xl text-xs font-black transition-all ${
-                        targetTP === tp
-                          ? "bg-cyan-500 text-stone-950 shadow-md scale-105"
-                          : "bg-stone-950 text-stone-400 border border-stone-800 hover:text-white"
-                      }`}
-                    >
-                      {tp}
-                    </button>
-                  ))}
+              <div className="space-y-3">
+                <div>
+                  <label className="text-xs font-semibold text-[#9EB5AA] block mb-1">
+                    Tahun / Tingkatan
+                  </label>
+                  <select
+                    value={aiYear}
+                    onChange={(e) => setAiYear(e.target.value)}
+                    className="w-full bg-[#0B1210] border border-[#243630] rounded-xl px-3 py-2 text-xs text-[#ECF4F0]"
+                  >
+                    {yearOptions.map((y) => (
+                      <option key={y} value={y}>
+                        {y}
+                      </option>
+                    ))}
+                  </select>
                 </div>
-              </div>
 
+                <div>
+                  <label className="text-xs font-semibold text-[#9EB5AA] block mb-1">
+                    Mata Pelajaran
+                  </label>
+                  <select
+                    value={aiSubject}
+                    onChange={(e) => setAiSubject(e.target.value)}
+                    className="w-full bg-[#0B1210] border border-[#243630] rounded-xl px-3 py-2 text-xs text-[#ECF4F0]"
+                  >
+                    {subjectOptions.map((s) => (
+                      <option key={s} value={s}>
+                        {s}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="text-xs font-semibold text-[#9EB5AA] block mb-1">Topik</label>
+                  <select
+                    value={aiTopic}
+                    onChange={(e) => setAiTopic(e.target.value)}
+                    className="w-full bg-[#0B1210] border border-[#243630] rounded-xl px-3 py-2 text-xs text-[#ECF4F0]"
+                  >
+                    {topicOptions.map((t) => (
+                      <option key={t} value={t}>
+                        {t}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="text-xs font-semibold text-[#9EB5AA] block mb-1">
+                    Standard Pembelajaran (SP)
+                  </label>
+                  <select
+                    value={aiSpCode}
+                    onChange={(e) => setAiSpCode(e.target.value)}
+                    className="w-full bg-[#0B1210] border border-[#243630] rounded-xl px-3 py-2 text-xs text-[#ECF4F0]"
+                  >
+                    {spOptions.map((sp, i) => (
+                      <option key={`${sp.sp_code}-${i}`} value={sp.sp_code}>
+                        {sp.sp_code} — {sp.title}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="text-xs font-semibold text-[#9EB5AA] block mb-1">
+                    Sasaran Tahap Penguasaan (PBD)
+                  </label>
+                  <select
+                    value={aiTargetTp}
+                    onChange={(e) => setAiTargetTp(e.target.value)}
+                    className="w-full bg-[#0B1210] border border-[#243630] rounded-xl px-3 py-2 text-xs text-[#ECF4F0]"
+                  >
+                    {["TP1", "TP2", "TP3", "TP4", "TP5", "TP6"].map((tp) => (
+                      <option key={tp} value={tp}>
+                        {tp}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={handleGenerateAIDraft}
+                  disabled={isGenerating}
+                  className="w-full h-11 rounded-xl bg-[#0F5132] hover:bg-[#146C43] disabled:opacity-50 text-white text-xs font-semibold flex items-center justify-center gap-2 transition-colors"
+                >
+                  {isGenerating ? (
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                  ) : (
+                    <Sparkles className="w-4 h-4" />
+                  )}
+                  {isGenerating ? "Menjana Draf..." : "Jana Draf Pelajaran KSSR"}
+                </button>
+              </div>
+            </div>
+          )}
+        </aside>
+
+        {/* PANEL KANAN: Editor 8 Blok atau Pratonton Sebenar Murid */}
+        <section className="lg:col-span-8 space-y-4">
+          {/* Bar penukar Editor / Pratonton Murid */}
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="inline-flex items-center gap-1 p-1 bg-[#121C19] border border-[#1F2E29] rounded-xl">
+              <button
+                type="button"
+                onClick={() => setWorkspaceView("editor")}
+                className={`px-3.5 py-2 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors ${
+                  workspaceView === "editor"
+                    ? "bg-[#1D3028] text-white"
+                    : "text-[#8CA398] hover:text-white"
+                }`}
+              >
+                <Edit3 className="w-3.5 h-3.5" /> Sunting Nota & Kuiz
+              </button>
+              <button
+                type="button"
+                onClick={() => setWorkspaceView("preview")}
+                className={`px-3.5 py-2 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors ${
+                  workspaceView === "preview"
+                    ? "bg-[#1D3028] text-white"
+                    : "text-[#8CA398] hover:text-white"
+                }`}
+              >
+                <Eye className="w-3.5 h-3.5" /> Pratonton Paparan Murid
+              </button>
+            </div>
+
+            <div className="text-xs text-[#8CA398] tabular-nums">
+              {activeLesson?.blocks?.length || 0} blok ·{" "}
+              {activeLesson?.is_curated_kssr ? "Pustaka Rasmi KSSR" : "Draf Suntingan"}
+            </div>
+          </div>
+
+          {/* Amaran jika AI jatuh ke mod luar talian */}
+          {activeLesson?.is_fallback && (
+            <div className="p-4 bg-[#2A1D12] border border-[#7C4A1F] rounded-xl flex items-start gap-3 text-xs text-[#F5D3A8]">
+              <AlertTriangle className="w-4 h-4 text-[#F59E0B] shrink-0 mt-0.5" />
               <div className="space-y-1">
-                <label className="text-[10px] font-bold text-stone-400 uppercase">Fokus Widget Interaktif EduGame</label>
-                <select
-                  value={selectedWidget}
-                  onChange={(e) => handleWidgetOverride(e.target.value)}
-                  className="w-full h-10 px-3 bg-stone-950 border border-stone-800 rounded-xl text-stone-200 font-bold focus:border-cyan-500 outline-none"
-                >
-                  <option value="base_ten_blocks">🔢 Blok Base Ten (Matematik CPA)</option>
-                  <option value="drag_and_drop">🎯 Tarik & Lepas (Drag & Drop Category Sorter)</option>
-                  <option value="matching_cards">🎴 Kad Padanan Istilah & Maksud</option>
-                  <option value="quiz_wheel">🎰 Roda Cabaran Soalan Misteri</option>
-                  <option value="money_counter">🪙 Kira Wang Ringgit & Sen (Kewangan)</option>
-                  <option value="clock_face">⏰ Muka Jam Analog & Digital (Masa)</option>
-                  <option value="shape_sorter">📐 Pengelas Bentuk 2D & 3D (Geometri)</option>
-                  <option value="fraction_slicer">🍕 Pemotong Pecahan Pizza (Pecahan)</option>
-                  <option value="sentence_builder">📚 Pembina Ayat Gramatis (Bahasa Melayu)</option>
-                </select>
+                <p className="font-bold text-[#FDE6C4]">
+                  Amaran: Perkhidmatan AI Luar Talian — Ini ialah templat draf asas.
+                </p>
+                <p className="leading-relaxed">
+                  Untuk mengelakkan nota tidak lengkap diterbitkan kepada murid, sila sunting teks & soalan kuiz dahulu kemudian klik "Simpan Draf", atau pilih modul sedia ada daripada Pustaka KSSR Tahun 1.
+                </p>
               </div>
-
-            </CardContent>
-          </Card>
-
-          {/* AI GENERATION TRIGGER BUTTON */}
-          <div className="p-6 bg-gradient-to-r from-amber-950/40 via-stone-900 to-indigo-950/40 rounded-3xl border-2 border-amber-500/30 shadow-2xl space-y-4 text-center">
-            <button
-              onClick={() => handleGeneratePackage("v2")}
-              disabled={generating}
-              className="w-full h-14 bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500 hover:from-emerald-400 hover:to-teal-400 disabled:opacity-50 text-stone-950 font-black text-sm sm:text-base rounded-2xl shadow-xl border-b-4 border-emerald-700 flex items-center justify-center gap-2 transition-all active:scale-[0.99]"
-            >
-              {generating ? (
-                <>
-                  <Loader2 className="w-5 h-5 animate-spin text-stone-950" />
-                  <span>Suku Penyu sedang merangka Pelajaran AI... 🐢</span>
-                </>
-              ) : (
-                <>
-                  <Zap className="w-5 h-5 fill-stone-950" />
-                  <span>⚡ Jana Pelajaran AI Baru (v2.0 Shell)</span>
-                </>
-              )}
-            </button>
-          </div>
-
-        </div>
-
-        {/* RIGHT COLUMN: STUDIO EDITOR & PREVIEW */}
-        <div className="lg:col-span-7 space-y-4">
-          
-          <div className="p-2 bg-stone-900 border border-stone-800 rounded-2xl flex items-center justify-between">
-            <div className="flex bg-stone-950 p-1 rounded-xl border border-stone-800">
-              <button
-                onClick={() => setStudioMode("PREVIEW")}
-                className={`px-4 py-2 rounded-lg text-xs font-black flex items-center gap-1.5 transition-all ${
-                  studioMode === "PREVIEW"
-                    ? "bg-amber-500 text-stone-950 shadow-md"
-                    : "text-stone-400 hover:text-white"
-                }`}
-              >
-                <Eye className="w-3.5 h-3.5" /> 👁️ Pratonton Live Murid
-              </button>
-
-              <button
-                onClick={() => setStudioMode("EDIT")}
-                className={`px-4 py-2 rounded-lg text-xs font-black flex items-center gap-1.5 transition-all ${
-                  studioMode === "EDIT"
-                    ? "bg-indigo-600 text-white shadow-md"
-                    : "text-stone-400 hover:text-white"
-                }`}
-              >
-                <Edit3 className="w-3.5 h-3.5" /> ✏️ Sunting Teks Pelajaran
-              </button>
-            </div>
-
-            {publishStatus === "PUBLISHED" && (
-              <span className="text-[10px] font-black px-3 py-1 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-500/40 flex items-center gap-1">
-                <CheckCircle2 className="w-3 h-3 text-emerald-400" /> AKTIF DITERBITKAN
-              </span>
-            )}
-          </div>
-
-          {/* VIEW A: LIVE STUDENT PREVIEW */}
-          {studioMode === "PREVIEW" && (
-            <div className="space-y-4">
-              {activePackage ? (
-                <UniversalLessonPreview lessonPackage={activePackage} previewMode={true} />
-              ) : (
-                <div className="p-12 bg-stone-900/60 border border-stone-800 rounded-3xl text-center space-y-3">
-                  <Sparkles className="w-10 h-10 text-amber-400 mx-auto" />
-                  <h4 className="text-base font-black text-white">Sedia Untuk Pratinjau</h4>
-                  <p className="text-xs text-stone-400 max-w-md mx-auto">
-                    Klik butang <strong>"⚡ Jana Pelajaran AI"</strong> untuk melihat simulator pengalaman pelajar secara live.
-                  </p>
-                </div>
-              )}
             </div>
           )}
 
-          {/* VIEW B: INTERACTIVE LIVE LESSON EDITOR */}
-          {studioMode === "EDIT" && (
+          {workspaceView === "editor" ? (
             <InteractiveLessonEditor
-              activePackage={activePackage}
-              onUpdatePackage={setActivePackage}
+              lesson={activeLesson}
+              onChange={(updated) => setActiveLesson(updated)}
+              onSave={(saved) => {
+                setActiveLesson({ ...saved, is_fallback: false });
+                toast({
+                  title: "Draf Disimpan",
+                  description: "Perubahan nota, aktiviti dan kuiz telah dikemas kini."
+                });
+              }}
             />
+          ) : (
+            <div className="p-4 sm:p-6 bg-[#F7F5EE] rounded-2xl border border-[#1F2E29]">
+              <LessonShellRenderer
+                key={activeLesson?.id || activeMeta.sp_code}
+                lessonShell={activeLesson}
+                studentName="Aiman"
+                onLessonComplete={() => {
+                  toast({
+                    title: "Pratonton Selesai",
+                    description: "Murid berjaya menamatkan kesemua 5 tahap pelajaran ini."
+                  });
+                }}
+              />
+            </div>
           )}
-
-        </div>
-
-      </div>
+        </section>
+      </main>
     </div>
   );
 }

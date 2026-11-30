@@ -20,6 +20,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import BlockRenderer, { bersihkanTeksUntukSuara } from "@/components/lesson/BlockRenderer";
 import LessonShellRenderer from "@/components/lesson/LessonShellRenderer";
 import { getSampleKSSRLesson } from "@/services/generateKSSRContent";
+import { findCuratedMathYear1Lesson } from "@/data/kssr/matematikTahun1";
 import AITutorPanel from "@/components/tutor/AITutorPanel";
 import { initializeTutorContext } from "@/services/aiTutorService";
 import { logTutorInteraction } from "@/services/database/tutorRepository";
@@ -135,30 +136,61 @@ export default function LessonPage() {
     return [...rawBlocks].sort((a, b) => (a.order_number || 0) - (b.order_number || 0));
   }, [packageData]);
 
+  // Curated KSSR Semakan Matematik Tahun 1 fallback when a Tahun 1 Math topic has no published DB version yet
+  const curatedMathYear1Fallback = useMemo(() => {
+    const subjName = String(packageData?.curriculum_context?.subject_name || "").toLowerCase();
+    const formLevel = String(packageData?.curriculum_context?.form_level || "").toLowerCase();
+    const topicName = packageData?.curriculum_context?.topic_name || "";
+    const isMathYear1 =
+      (subjName.includes("matematik") || String(subjectId || "").toLowerCase().includes("math")) &&
+      (!formLevel || formLevel.includes("tahun 1") || formLevel === "1");
+
+    if (!isMathYear1) return null;
+    return findCuratedMathYear1Lesson({
+      topicName,
+      subtopic: packageData?.lesson?.topic_name || "",
+      spCode: packageData?.lesson?.sp_code || ""
+    });
+  }, [packageData, subjectId]);
+
   // V2 detection: based on data structure (block_type names), NOT version string.
   const isV2Lesson = useMemo(() => {
-    if (!Array.isArray(packageData?.content_blocks)) return false;
-    return packageData.content_blocks.some(b => V2_BLOCK_TYPES.has(b.block_type));
-  }, [packageData]);
+    if (Array.isArray(packageData?.content_blocks) && packageData.content_blocks.some(b => V2_BLOCK_TYPES.has(b.block_type))) {
+      return true;
+    }
+    if ((!packageData?.content_blocks || packageData.content_blocks.length === 0) && curatedMathYear1Fallback) {
+      return true;
+    }
+    return false;
+  }, [packageData, curatedMathYear1Fallback]);
+
   const v2LessonData = useMemo(() => {
-    if (!isV2Lesson || !packageData) return null;
-    // Reconstruct a lesson object compatible with LessonShellRenderer
+    if (!isV2Lesson) return null;
+    if (sortedBlocks.length === 0 && curatedMathYear1Fallback) {
+      return curatedMathYear1Fallback;
+    }
+    if (!packageData) return null;
+    // Reconstruct a lesson object compatible with LessonShellRenderer (preserving block_order!)
     return {
       lesson_id: packageData.lesson?.id,
-      metadata: {
+      meta: {
         subject: packageData.curriculum_context?.subject_name || "",
         grade: packageData.curriculum_context?.form_level || "",
         topic: packageData.curriculum_context?.topic_name || "",
-        mascot: "🐢"
+        title: packageData.lesson?.topic_name || packageData.curriculum_context?.topic_name || "",
+        sp_code: packageData.lesson?.sp_code || "",
+        mascot: "Suku Penyu"
       },
-      blocks: sortedBlocks.map(b => ({
+      blocks: sortedBlocks.map((b, idx) => ({
+        block_order: Number(b.order_number) || idx + 1,
         block_type: b.block_type,
-        content: b.payload || {},
+        title: b.title || b.block_type,
+        content: b.payload || b.content || {},
         xp_reward: b.xp_reward || 50,
         coin_reward: b.coin_reward || 10
       }))
     };
-  }, [isV2Lesson, packageData, sortedBlocks]);
+  }, [isV2Lesson, packageData, sortedBlocks, curatedMathYear1Fallback]);
 
   const totalBlocks = sortedBlocks.length || 1;
   const currentBlock = sortedBlocks[currentBlockIndex] || null;
@@ -367,24 +399,32 @@ export default function LessonPage() {
   // ──────────────────────────────────────────────────────────────
   if (isV2Lesson && v2LessonData?.blocks?.length > 0) {
     return (
-      <div className={`min-h-screen ${worldTheme.bgGradient} font-sans text-stone-100`}>
+      <div className="min-h-screen bg-[#F7F5EE] text-[#14261D] pb-16">
         {isPreviewMode && (
-          <div className="bg-amber-500 text-stone-950 px-4 py-3 font-black text-sm flex items-center justify-center shadow-lg w-full">
-            <span>👁 <strong>MOD PRATONTON ADMIN:</strong> Pelajaran v2.0 belum diterbitkan. Simpanan & XP dinyahaktifkan.</span>
+          <div className="bg-[#FDF6EA] border-b border-[#ECCFA0] text-[#8F5312] px-4 py-2.5 font-semibold text-xs text-center w-full">
+            Mod Pratonton Admin — Pelajaran belum diterbitkan. Simpanan & XP dinyahaktifkan.
           </div>
         )}
-        <LessonShellRenderer
-          lesson={v2LessonData}
-          studentName={studentName}
+        <div className="max-w-3xl mx-auto px-4 pt-5 pb-2">
+          <button
+            type="button"
+            onClick={() => navigate(`/study/${subjectId || ""}`)}
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4B5F53] hover:text-[#0F5132] mb-4 transition-colors"
+          >
+            <ArrowLeft className="w-4 h-4" /> Kembali ke Senarai Topik
+          </button>
+          <LessonShellRenderer
+            lessonShell={v2LessonData}
+            studentName={studentName}
           onLessonComplete={async (result) => {
             if (!isPreviewMode) {
               const studentId = await getActiveStudentId();
               if (studentId) {
                 await processReward(studentId, {
                   activityType: "lesson_complete",
-                  referenceId: `${topicId}_v2_${v2LessonData.lesson_id}`,
-                  referenceName: `Misi ${v2LessonData.metadata?.topic || "KSSR"}`,
-                  subjectName: v2LessonData.metadata?.subject || "DSKP",
+                  referenceId: `${topicId}_v2_${v2LessonData.lesson_id || v2LessonData.id || "kssr"}`,
+                  referenceName: `Misi ${(v2LessonData.meta || v2LessonData.metadata)?.topic || "KSSR"}`,
+                  subjectName: (v2LessonData.meta || v2LessonData.metadata)?.subject || "DSKP",
                   reason: "Misi Kembara v2.0 Selesai"
                 }).catch(() => {});
 
@@ -420,6 +460,7 @@ export default function LessonPage() {
           onNavigateBack={() => navigate(`/study/${subjectId || ''}`)}
           onMistake={handleMistake}
         />
+        </div>
         <AITutorPanel
           context={tutorContext}
           mistakeType={currentMistakeType}

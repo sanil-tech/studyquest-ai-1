@@ -1,20 +1,21 @@
 // src/components/lesson/blocks/MissionCompleteBlock.jsx
-// Block 8: Celebration & reward summary
-// Confetti, XP tally, badge unlock, next-step guidance
+// Blok 8: Tahniah & Ringkasan Ganjaran Pelajaran
 
 import React, { useEffect, useRef } from "react";
-import { Trophy, Star, Coins, Sparkles } from "lucide-react";
+import { Trophy, Star, Coins, Award } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { personalize } from "@/lib/personalize";
 
 export default function MissionCompleteBlock({ content, studentName, onComplete, isCompleted }) {
-  const message = personalize(content.celebration_message || "Tahniah! Misi berjaya diselesaikan!", studentName);
-  const badge = content.badge_name || "Wira Pembelajaran";
+  const message = personalize(
+    content.celebration_message || "Tahniah! Pelajaran hari ini berjaya diselesaikan.",
+    studentName
+  );
+  const badge = content.badge_name || "Wira Pembelajaran KSSR";
   const totalXp = content.total_xp || 100;
   const totalCoins = content.total_coins || 25;
   const confettiFired = useRef(false);
 
-  // Fire confetti on first render
   useEffect(() => {
     if (confettiFired.current) return;
     confettiFired.current = true;
@@ -22,66 +23,54 @@ export default function MissionCompleteBlock({ content, studentName, onComplete,
     const fireConfetti = async () => {
       try {
         const confetti = (await import("canvas-confetti")).default;
-        // First burst
-        confetti({ particleCount: 80, spread: 70, origin: { y: 0.6 } });
-        // Delayed second burst
-        setTimeout(() => {
-          confetti({ particleCount: 50, spread: 100, origin: { y: 0.5 } });
-        }, 400);
+        confetti({ particleCount: 70, spread: 65, origin: { y: 0.6 } });
       } catch {
-        // canvas-confetti not available — no problem
+        // Optional animation
       }
     };
     fireConfetti();
   }, []);
 
   return (
-    <div className="p-6 bg-gradient-to-b from-amber-950/60 via-stone-950 to-stone-900 border-2 border-amber-500/40 rounded-3xl text-center space-y-5 shadow-2xl">
-      {/* Trophy */}
-      <div className="w-20 h-20 rounded-full bg-amber-500/20 border-2 border-amber-400 mx-auto flex items-center justify-center text-4xl animate-bounce">
-        🏆
+    <div className="p-6 sm:p-8 bg-white border border-[#E2DED2] rounded-2xl text-center space-y-5">
+      <div className="w-16 h-16 rounded-2xl bg-[#EEF5F0] border border-[#CCE2D3] mx-auto flex items-center justify-center">
+        <Trophy className="w-8 h-8 text-[#0F5132]" />
       </div>
 
-      {/* Completion header */}
       <div className="space-y-1.5">
-        <span className="text-[10px] font-black text-amber-400 uppercase tracking-widest block">
-          TAHNIAH {studentName}! MISI SELESAI
-        </span>
-        <h3 className="text-lg font-black text-amber-100">
-          Wira Pembelajaran KSSR
+        <p className="text-xs font-bold text-[#0F5132]">
+          Tahniah, {studentName}
+        </p>
+        <h3 className="text-xl font-bold text-[#14261D]">
+          Pelajaran Selesai!
         </h3>
-        <p className="text-xs text-stone-300 max-w-sm mx-auto leading-relaxed">
+        <p className="text-sm text-[#4B5F53] max-w-md mx-auto leading-relaxed">
           {message}
         </p>
       </div>
 
-      {/* Reward summary */}
-      <div className="bg-stone-900 p-4 rounded-2xl border border-stone-800 space-y-3">
-        <div className="flex justify-center gap-6 text-sm font-black">
-          <span className="text-amber-400 flex items-center gap-1.5">
-            <Star className="w-5 h-5 fill-amber-400 text-amber-400" /> +{totalXp} XP
+      <div className="bg-[#FAF8F2] p-4 rounded-xl border border-[#E6E1D3] space-y-3 max-w-md mx-auto">
+        <div className="flex justify-center gap-8 text-sm font-bold tabular-nums">
+          <span className="text-[#9A5518] flex items-center gap-1.5">
+            <Star className="w-4 h-4 fill-[#C26A2D] text-[#C26A2D]" /> +{totalXp} XP
           </span>
-          <span className="text-yellow-400 flex items-center gap-1.5">
-            <Coins className="w-5 h-5 text-yellow-400" /> +{totalCoins} Syiling
+          <span className="text-[#0F5132] flex items-center gap-1.5">
+            <Coins className="w-4 h-4 text-[#0F5132]" /> +{totalCoins} Syiling
           </span>
         </div>
 
-        {/* Badge */}
-        <div className="p-3 bg-amber-950/40 border border-amber-500/30 rounded-xl flex items-center justify-center gap-2">
-          <Sparkles className="w-4 h-4 text-amber-400" />
-          <span className="text-xs font-black text-amber-300">
-            🏅 Lencana Diperolehi: {badge}
-          </span>
+        <div className="pt-2 border-t border-[#E6E1D3] flex items-center justify-center gap-2 text-xs font-semibold text-[#14261D]">
+          <Award className="w-4 h-4 text-[#0F5132]" />
+          <span>Lencana Diperolehi: {badge}</span>
         </div>
       </div>
 
-      {/* Complete button */}
       <Button
+        type="button"
         onClick={onComplete}
-        className="w-full h-14 bg-emerald-500 hover:bg-emerald-400 text-stone-950 font-black text-base rounded-2xl border-b-4 border-emerald-700 active:translate-y-1 transition-all flex items-center justify-center gap-2"
+        className="w-full max-w-md mx-auto h-12 bg-[#0F5132] hover:bg-[#0B3F27] text-white font-semibold text-sm rounded-xl transition-colors"
       >
-        <Trophy className="w-5 h-5" />
-        {isCompleted ? "Misi Selesai ✓" : "Selesai & Kembali! 🎉"}
+        {isCompleted ? "Selesai" : "Tamat & Kembali ke Senarai Topik"}
       </Button>
     </div>
   );

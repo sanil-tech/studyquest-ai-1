@@ -4,7 +4,6 @@
 
 import { base44 } from "../api/base44Client.js";
 import { buildLessonShell, validateLessonShell, getWidgetSeedSchema, SUPPORTED_WIDGETS } from "./lessonShellBuilder.js";
-import { generateDynamicImagePrompt } from "../utils/generateDynamicImagePrompt.js";
 
 /**
  * Builds the AI prompt that fills content for a pre-built lesson shell.
@@ -204,23 +203,12 @@ function mergeContentIntoShell(shell, aiContent) {
     const storyText = aiContent.story_hook.story_text || "";
     const imagePrompt = aiContent.story_hook.image_prompt || aiContent.story_hook.visual_prompt || "";
 
-    const prompt = generateDynamicImagePrompt({
-      subject: shell.metadata?.subject || "Matematik",
-      grade: shell.metadata?.grade || "Tahun 1",
-      topic: shell.metadata?.sp_description || shell.metadata?.topic || "Nombor hingga 100",
-      sceneType: "STORY",
-      visualDescription: imagePrompt,
-      storyText
-    });
-
-    const generatedImageUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=800&height=450&nologo=true&seed=101`;
-
     filled.blocks[0].content.story_text = storyText;
     filled.blocks[0].content.help_continuation = aiContent.story_hook.help_continuation || "";
     filled.blocks[0].content.mascot_dialogue = aiContent.story_hook.mascot_dialogue || "";
     filled.blocks[0].content.tts_script = aiContent.story_hook.tts_script || aiContent.story_hook.mascot_dialogue || "";
     filled.blocks[0].content.image_prompt = imagePrompt;
-    filled.blocks[0].content.image_url = aiContent.story_hook.image_url || generatedImageUrl;
+    filled.blocks[0].content.image_url = aiContent.story_hook.image_url || "";
   }
 
   // Block 2: LEARNING_OBJECTIVE
@@ -499,13 +487,16 @@ export async function generateLesson({
 
   // PHASE 2: AI Content Fill
   let aiContent = await callLLMForContent(shell.metadata);
+  let usedFallback = false;
 
   if (!aiContent) {
-    console.warn("[aiContentFiller] AI content generation offline. Generating fallback content.");
+    console.warn("[aiContentFiller] AI content generation offline. Using editable draft template.");
     aiContent = buildFallbackContent(shell.metadata);
+    usedFallback = true;
   }
 
   const filledShell = mergeContentIntoShell(shell, aiContent);
+  filledShell.is_fallback = usedFallback;
 
   // PHASE 3: Validation
   const validation = validateLessonShell(filledShell);
@@ -517,7 +508,8 @@ export async function generateLesson({
     lesson: filledShell,
     validation,
     prompt_used: prompt,
-    ai_content_received: !!aiContent,
+    ai_content_received: !usedFallback,
+    is_fallback: usedFallback,
     metadata: shell.metadata
   };
 }

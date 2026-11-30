@@ -145,19 +145,28 @@ export default async function(req: Request): Promise<Response> {
       }
     }
 
-    // 3. Create or Reuse Lesson record (strictly schema-compliant with Lesson.jsonc)
+    // 3. Create or Reuse Lesson record per (topic_id + subtopic/sp_code) so subtopics under the same topic never overwrite each other
     step = "LESSON_RECORD";
     let lessonId = "";
     const existingLessons = await db.entities.Lesson.filter({ topic_id: topicId }).catch(() => []);
+    const targetDisplayName = subtopic ? `${topicName} — ${subtopic}` : lessonTitle || topicName;
     if (existingLessons && existingLessons.length > 0) {
-      lessonId = existingLessons[0].id;
+      const exactMatch = existingLessons.find((l: any) => {
+        const sameName = String(l.topic_name || "").toLowerCase() === targetDisplayName.toLowerCase();
+        const sameSp = spCode && String(l.sp_code || "") === String(spCode);
+        return sameSp || sameName;
+      });
+      if (exactMatch) {
+        lessonId = exactMatch.id;
+      }
     }
 
     if (!lessonId) {
       const newLesson = await db.entities.Lesson.create({
         topic_id: topicId,
         subject_name: subjectName,
-        topic_name: topicName,
+        topic_name: targetDisplayName,
+        sp_code: spCode || undefined,
         version: 1,
         content_status: "draft",
         generated_by: user.id
@@ -300,32 +309,41 @@ export default async function(req: Request): Promise<Response> {
         const qData = questionsExtracted[qIdx];
         const questionIdStr = `q_${Date.now()}_${qIdx + 1}`;
         const qText = qData.question || qData.question_text || qData.stem || `Soalan ${qIdx + 1}`;
-        const correctAns = qData.correct_answer || qData.answer || qData.correctAnswer || "A";
+        const optsArr = Array.isArray(qData.options || qData.choices) ? (qData.options || qData.choices) : [];
+        let resolvedCorrectAns = qData.correct_answer || qData.answer || qData.correctAnswer;
+        if (resolvedCorrectAns === undefined || resolvedCorrectAns === null || resolvedCorrectAns === "") {
+          const idxNum = typeof qData.correct_index === "number" ? qData.correct_index : Number(qData.correct_index);
+          if (!Number.isNaN(idxNum) && idxNum >= 0 && idxNum < optsArr.length) {
+            resolvedCorrectAns = String.fromCharCode(65 + idxNum);
+          } else {
+            resolvedCorrectAns = "A";
+          }
+        }
         const explanationStr = qData.explanation || qData.rationale || "";
         const diffStr = String(qData.difficulty || "medium").toLowerCase();
         const cogStr = String(qData.cognitive_level || "understand").toLowerCase();
-        const optsArr = Array.isArray(qData.options || qData.choices) ? (qData.options || qData.choices) : [];
 
         const qbRecord = await db.entities.QuestionBank.create({
           question_id: questionIdStr,
+          assessment_id: assessment.id,
           lesson_id: lessonId,
           topic_id: topicId,
           subject_id: subjectId,
           lesson_version_id: lessonVersionId,
           question: qText,
-          correct_answer: String(correctAns),
+          correct_answer: String(resolvedCorrectAns),
           explanation: explanationStr,
           difficulty: ["easy", "medium", "hard"].includes(diffStr) ? diffStr : "medium",
           quiz_type: "lesson_quiz",
           question_type: "mcq",
           options_json: JSON.stringify(optsArr),
           hint: qData.hint || "",
-          tp_code: String(target_tp || "TP3"),
+          tp_code: String(qData.tp_level || target_tp || "TP3"),
           standard_pembelajaran: spCode,
           cognitive_level: VALID_COGNITIVE_LEVELS.has(cogStr) ? cogStr : "understand",
           created_by: user.id,
           status: "draft",
-          created_source: "ai_generated"
+          created_source: pkg.is_curated_kssr ? "curated_kssr" : "ai_generated"
         });
 
         for (let oIdx = 0; oIdx < optsArr.length; oIdx++) {

@@ -5,7 +5,7 @@ import { getTaxonomySubjects, getTaxonomyYears, getSPEntries } from "@/services/
 import MissionDetailsModal from "@/components/admin/MissionDetailsModal";
 import BrandMark from "@/components/BrandMark";
 import {
-  Edit3, FileText, Crown, Loader2, LogOut, Plus, ArrowRight, Sparkles,
+  FileText, Crown, Loader2, LogOut, ArrowRight, Sparkles,
   Layers, Target, Eye, BookOpen, Scale, Footprints, Lightbulb,
   GraduationCap, Compass, BarChart3
 } from "lucide-react";
@@ -550,24 +550,10 @@ export default function AdminDashboard() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
             <ToolCard
               icon={Sparkles}
-              title="Content Studio AI"
-              description="Jana, semak, dan terbitkan kandungan 9-Langkah KSSR & KSSM secara terus."
+              title="Studio Kandungan & Nota KSSR"
+              description="Urus Pustaka Nota KSSR, jana draf AI, sunting 8 blok, pratonton paparan murid dan terbit secara terus."
               to="/admin/content-studio"
               primary
-              navigate={navigate}
-            />
-            <ToolCard
-              icon={Plus}
-              title="Cipta Sumber Pelajaran"
-              description="Tambah bahan video, nota, infografik, dan soalan kuiz secara manual."
-              to="/admin/lesson-resources"
-              navigate={navigate}
-            />
-            <ToolCard
-              icon={Edit3}
-              title="Kemaskini Pelajaran"
-              description="Sunting atau susun semula pelajaran sedia ada dalam pangkalan data."
-              to="/admin/edit-lesson"
               navigate={navigate}
             />
             <ToolCard

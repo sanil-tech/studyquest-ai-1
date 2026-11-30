@@ -19,9 +19,6 @@ import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 
 // Lazy-loaded Admin Page Imports
 const AdminDashboard = React.lazy(() => import("@/pages/AdminDashboard"));
-const LessonResources = React.lazy(() => import("@/pages/LessonResources"));
-const LessonBuilder = React.lazy(() => import("@/pages/LessonBuilder"));
-const EditLessonResources = React.lazy(() => import("@/pages/EditLessonResources"));
 
 // Lazy-loaded public & auth pages
 const Login = React.lazy(() => import('@/pages/Login'));
@@ -126,9 +123,9 @@ const AuthenticatedApp = () => {
           <Route element={<AdminRoute />}>
             <Route path="/admin" element={<AdminDashboard />} />
             <Route path="/admin/textbooks" element={<TextbookUpload />} />
-            <Route path="/admin/lesson-resources" element={<LessonResources />} />
-            <Route path="/admin/lesson-builder" element={<LessonBuilder />} />
-            <Route path="/admin/edit-lesson" element={<EditLessonResources />} />
+            <Route path="/admin/lesson-resources" element={<Navigate to="/admin/content-studio" replace />} />
+            <Route path="/admin/lesson-builder" element={<Navigate to="/admin/content-studio" replace />} />
+            <Route path="/admin/edit-lesson" element={<Navigate to="/admin/content-studio" replace />} />
             <Route path="/admin/premium-access" element={<AdminPremiumAccess />} />
             <Route path="/admin/content-studio" element={<AdminContentStudio />} />
           </Route>

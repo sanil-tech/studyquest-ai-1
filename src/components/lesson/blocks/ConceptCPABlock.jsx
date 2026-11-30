@@ -1,45 +1,33 @@
 // src/components/lesson/blocks/ConceptCPABlock.jsx
-// Block 3: Core concept teaching using CPA (Concrete → Pictorial → Abstract)
-// Three panels in pedagogically-correct sequence
+// Blok 3: Nota Konsep CPA (Konkrit → Bergambar → Abstrak)
+// Mesra murid Tahun 1 dengan teks jelas, kontras tinggi, dan peralihan bertahap
 
 import React, { useState } from "react";
-import { BookOpen, Eye, Brain } from "lucide-react";
+import { BookOpen, Eye, Brain, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { personalize } from "@/lib/personalize";
 
 const CPA_PHASES = [
   {
     key: "concrete",
+    step: "1",
     label: "Konkrit",
     sublabel: "Objek Sebenar",
-    icon: Eye,
-    emoji: "🧱",
-    color: "amber",
-    borderColor: "border-amber-500/30",
-    bgColor: "bg-amber-950/40",
-    textColor: "text-amber-300"
+    icon: Eye
   },
   {
     key: "pictorial",
+    step: "2",
     label: "Bergambar",
-    sublabel: "Lukisan & Rajah",
-    icon: BookOpen,
-    emoji: "🎨",
-    color: "cyan",
-    borderColor: "border-cyan-500/30",
-    bgColor: "bg-cyan-950/40",
-    textColor: "text-cyan-300"
+    sublabel: "Rajah & Visual",
+    icon: BookOpen
   },
   {
     key: "abstract",
+    step: "3",
     label: "Abstrak",
-    sublabel: "Peraturan & Simbol",
-    icon: Brain,
-    emoji: "🔢",
-    color: "indigo",
-    borderColor: "border-indigo-500/30",
-    bgColor: "bg-indigo-950/40",
-    textColor: "text-indigo-300"
+    sublabel: "Simbol & Petua",
+    icon: Brain
   }
 ];
 
@@ -47,88 +35,91 @@ export default function ConceptCPABlock({ content, studentName, onComplete, isCo
   const [activePhase, setActivePhase] = useState(0);
 
   return (
-    <div className="p-5 bg-stone-900 border-2 border-amber-500/30 rounded-3xl space-y-4 text-left shadow-xl">
-      {/* Header */}
-      <div className="flex items-center justify-between border-b border-stone-800 pb-3">
-        <span className="text-[10px] font-black uppercase text-amber-400 tracking-wider flex items-center gap-1.5">
-          <BookOpen className="w-4 h-4 text-amber-400" /> Pelajari Konsep (CPA)
+    <div className="p-5 sm:p-6 bg-white border border-[#E2DED2] rounded-2xl space-y-5 text-left">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EFECE2] pb-3">
+        <span className="text-xs font-bold text-[#0F5132] flex items-center gap-1.5">
+          <BookOpen className="w-4 h-4" /> Nota Konsep (Pendekatan CPA)
         </span>
-        <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-500/30">
-          Konkrit → Bergambar → Abstrak
+        <span className="text-xs text-[#5C6F64] font-medium">
+          Konkrit · Bergambar · Abstrak
         </span>
       </div>
 
-      {/* Phase tabs */}
-      <div className="flex gap-1.5">
+      {/* Segmented phase selector */}
+      <div className="grid grid-cols-3 gap-2 p-1 bg-[#F4F2EA] rounded-xl">
         {CPA_PHASES.map((phase, idx) => {
           const isActive = activePhase === idx;
           const isDone = idx < activePhase;
           return (
             <button
               key={phase.key}
+              type="button"
               onClick={() => setActivePhase(idx)}
-              className={`flex-1 py-2 px-2 rounded-xl text-[10px] font-black uppercase tracking-wider transition-all border ${
+              className={`py-2.5 px-2 rounded-lg text-center transition-all ${
                 isActive
-                  ? `${phase.bgColor} ${phase.borderColor} ${phase.textColor}`
+                  ? "bg-white text-[#14261D] shadow-sm font-bold"
                   : isDone
-                    ? "bg-emerald-950/40 border-emerald-500/30 text-emerald-400"
-                    : "bg-stone-950 border-stone-800 text-stone-500"
+                  ? "text-[#0F5132] font-semibold hover:bg-white/60"
+                  : "text-[#5C6F64] font-medium hover:text-[#14261D]"
               }`}
             >
-              <span className="block text-sm mb-0.5">{phase.emoji}</span>
-              {isDone ? "✓ " : ""}{phase.label}
+              <div className="text-xs flex items-center justify-center gap-1">
+                {isDone && !isActive && <CheckCircle2 className="w-3.5 h-3.5 text-[#0F5132]" />}
+                <span>{phase.step}. {phase.label}</span>
+              </div>
+              <span className="text-[11px] text-[#6B7E73] block mt-0.5">{phase.sublabel}</span>
             </button>
           );
         })}
       </div>
 
-      {/* Active phase content */}
       {CPA_PHASES.map((phase, idx) => {
         if (idx !== activePhase) return null;
         const phaseContent = content[phase.key] || {};
         const PhaseIcon = phase.icon;
 
         return (
-          <div key={phase.key} className={`p-4 ${phase.bgColor} border ${phase.borderColor} rounded-2xl space-y-3`}>
-            {/* Phase title */}
-            <div className="flex items-center gap-2">
-              <PhaseIcon className={`w-5 h-5 ${phase.textColor}`} />
-              <h4 className={`text-sm font-black ${phase.textColor}`}>
-                {personalize(phaseContent.title || phase.label, studentName)}
-              </h4>
+          <div key={phase.key} className="space-y-4">
+            <div className="p-5 bg-[#FAF8F2] border border-[#E6E1D3] rounded-xl space-y-3">
+              <div className="flex items-center gap-2">
+                <PhaseIcon className="w-4 h-4 text-[#0F5132] shrink-0" />
+                <h4 className="text-base font-bold text-[#14261D]">
+                  {personalize(phaseContent.title || phase.label, studentName)}
+                </h4>
+              </div>
+
+              <p className="text-sm sm:text-[15px] text-[#263A30] leading-relaxed whitespace-pre-line">
+                {personalize(phaseContent.explanation || "", studentName)}
+              </p>
+
+              {phase.key === "abstract" && phaseContent.key_term && (
+                <div className="p-4 bg-[#EEF5F0] border border-[#CCE2D3] rounded-xl space-y-1">
+                  <span className="text-xs font-bold text-[#0F5132] block">
+                    Istilah Penting KSSR
+                  </span>
+                  <p className="text-sm text-[#14261D] leading-relaxed">
+                    <strong>{phaseContent.key_term}</strong> —{" "}
+                    {personalize(phaseContent.key_definition || "", studentName)}
+                  </p>
+                </div>
+              )}
             </div>
 
-            {/* Explanation */}
-            <p className="text-xs sm:text-sm text-stone-200 font-semibold leading-relaxed">
-              {personalize(phaseContent.explanation || "", studentName)}
-            </p>
-
-            {/* Key term (abstract phase only) */}
-            {phase.key === "abstract" && phaseContent.key_term && (
-              <div className="p-3 bg-stone-950/60 rounded-xl border border-stone-800">
-                <span className="text-[10px] font-black text-indigo-400 uppercase block mb-1">📌 Istilah Penting</span>
-                <p className="text-xs text-white font-bold">
-                  <strong className="text-indigo-300">{phaseContent.key_term}</strong>
-                  {" — "}
-                  {personalize(phaseContent.key_definition || "", studentName)}
-                </p>
-              </div>
-            )}
-
-            {/* Navigation within CPA phases */}
             {idx < CPA_PHASES.length - 1 ? (
               <Button
+                type="button"
                 onClick={() => setActivePhase(idx + 1)}
-                className={`w-full h-10 bg-stone-800 hover:bg-stone-700 text-stone-200 font-black text-xs rounded-xl transition-all`}
+                className="w-full h-11 bg-[#1D3B2E] hover:bg-[#142B21] text-white font-semibold text-sm rounded-xl transition-colors"
               >
-                Seterusnya: {CPA_PHASES[idx + 1].emoji} {CPA_PHASES[idx + 1].label} ➡️
+                Seterusnya: {CPA_PHASES[idx + 1].step}. {CPA_PHASES[idx + 1].label}
               </Button>
             ) : (
               <Button
+                type="button"
                 onClick={onComplete}
-                className="w-full h-11 bg-emerald-500 hover:bg-emerald-400 text-stone-950 font-black text-sm rounded-xl border-b-4 border-emerald-700 active:translate-y-1 transition-all"
+                className="w-full h-11 bg-[#0F5132] hover:bg-[#0B3F27] text-white font-semibold text-sm rounded-xl transition-colors"
               >
-                {isCompleted ? "Konsep CPA Difahami ✓" : "Saya Faham Konsep Ini! ➡️"}
+                {isCompleted ? "Nota Konsep Difahami" : "Saya Faham Konsep Ini"}
               </Button>
             )}
           </div>

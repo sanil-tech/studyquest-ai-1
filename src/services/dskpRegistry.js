@@ -206,14 +206,19 @@ export function getTaxonomySKs(subject = "Matematik", year = "Tahun 1", topic = 
   return res.length > 0 ? res : [{ sk_code: "1.1", title: "Standard Kandungan Utama" }];
 }
 
-export function getSPDetail(spCode = "1.1.1") {
+export function getSPDetail(spCode = "1.1.1", context = {}) {
+  const { subject, year, topic, subtopic } = context || {};
+  let firstMatch = null;
   for (const entry of officialTaxonomy) {
+    if (subject && entry.subject !== subject) continue;
+    if (year && entry.level !== year) continue;
     for (const d of entry.domains || []) {
       for (const t of d.topics || []) {
+        if (topic && t.topic_name !== topic) continue;
         for (const st of t.subtopics || []) {
           for (const sp of st.standard_learning || []) {
             if (sp.sp_code === spCode) {
-              return {
+              const candidate = {
                 ...sp,
                 curriculum: entry.curriculum,
                 year: entry.level,
@@ -222,13 +227,17 @@ export function getSPDetail(spCode = "1.1.1") {
                 topic: t.topic_name,
                 subtopic: st.name
               };
+              if (!subtopic || st.name === subtopic) {
+                return candidate;
+              }
+              if (!firstMatch) firstMatch = candidate;
             }
           }
         }
       }
     }
   }
-  return null;
+  return firstMatch;
 }
 
 export default OFFICIAL_TAXONOMY_TREE;

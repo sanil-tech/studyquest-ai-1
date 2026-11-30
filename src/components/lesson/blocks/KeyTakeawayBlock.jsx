@@ -1,6 +1,5 @@
 // src/components/lesson/blocks/KeyTakeawayBlock.jsx
-// Block 7: Consolidation & memory anchoring
-// Summary points + memory tip + built-in flashcard deck
+// Blok 7: Rumusan Penting, Petua Ingatan & Kad Imbas
 
 import React, { useState } from "react";
 import { Brain, RotateCcw } from "lucide-react";
@@ -27,70 +26,74 @@ export default function KeyTakeawayBlock({ content, studentName, onComplete, isC
   };
 
   return (
-    <div className="p-5 bg-stone-900 border-2 border-amber-500/30 rounded-3xl space-y-4 text-left shadow-xl">
-      {/* Header */}
-      <div className="flex items-center justify-between border-b border-stone-800 pb-3">
-        <span className="text-[10px] font-black uppercase text-amber-400 tracking-wider flex items-center gap-1.5">
-          <Brain className="w-4 h-4 text-amber-400" /> Rumusan & Ingatan
+    <div className="p-5 sm:p-6 bg-white border border-[#E2DED2] rounded-2xl space-y-5 text-left">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EFECE2] pb-3">
+        <span className="text-xs font-bold text-[#0F5132] flex items-center gap-1.5">
+          <Brain className="w-4 h-4" /> Rumusan & Kad Imbas
         </span>
-        <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-500/30">
-          3 Perkara Penting
+        <span className="text-xs text-[#5C6F64] font-medium tabular-nums">
+          {points.length} Isi Penting
         </span>
       </div>
 
-      {/* Summary points */}
-      <div className="space-y-2">
+      {/* Isi rumusan */}
+      <div className="space-y-2.5">
         {points.map((pt, idx) => (
-          <div key={idx} className="p-3 bg-stone-950 rounded-2xl border border-stone-800 flex items-start gap-3">
-            <span className="w-6 h-6 rounded-xl bg-amber-500/20 text-amber-300 font-black text-xs flex items-center justify-center shrink-0 border border-amber-500/30">
+          <div
+            key={idx}
+            className="p-3.5 bg-[#FAF8F2] rounded-xl border border-[#E6E1D3] flex items-start gap-3"
+          >
+            <span className="w-6 h-6 rounded-lg bg-[#0F5132] text-white font-bold text-xs flex items-center justify-center shrink-0 tabular-nums">
               {idx + 1}
             </span>
-            <p className="text-xs font-bold text-stone-200 leading-relaxed pt-0.5">{pt}</p>
+            <p className="text-sm font-medium text-[#1E3128] leading-relaxed">{pt}</p>
           </div>
         ))}
       </div>
 
-      {/* Memory tip */}
+      {/* Petua ingatan */}
       {tip && (
-        <div className="p-3.5 bg-amber-950/60 border border-amber-500/40 rounded-2xl flex items-start gap-3">
-          <div className="w-8 h-8 rounded-xl bg-amber-500/20 flex items-center justify-center text-base shrink-0 border border-amber-500/40">
-            💡
-          </div>
-          <div className="space-y-0.5">
-            <span className="text-[10px] font-black text-amber-400 uppercase block">Petua Ingatan:</span>
-            <p className="text-xs font-bold text-amber-100 leading-relaxed">"{tip}"</p>
-          </div>
+        <div className="p-4 bg-[#FDF6EA] border border-[#ECCFA0] rounded-xl space-y-1">
+          <span className="text-xs font-bold text-[#9A5518] block">Petua Ingatan Pantas</span>
+          <p className="text-sm font-semibold text-[#4E2F0E] leading-relaxed">"{tip}"</p>
         </div>
       )}
 
-      {/* Mini flashcard deck */}
+      {/* Kad imbas interaktif */}
       {flashcards.length > 0 && (
-        <div className="space-y-2 pt-1">
-          <span className="text-[10px] font-black uppercase text-stone-500 tracking-wider flex items-center gap-1.5">
-            <RotateCcw className="w-3 h-3" /> Kad Kilat (Tekan untuk Balik)
+        <div className="space-y-2.5 pt-1">
+          <span className="text-xs font-semibold text-[#4B5F53] flex items-center gap-1.5">
+            <RotateCcw className="w-3.5 h-3.5" /> Kad Imbas (Ketik kad untuk lihat maksud)
           </span>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             {flashcards.map((fc, idx) => {
               const isFlipped = flippedCards.has(idx);
               return (
                 <button
                   key={idx}
+                  type="button"
                   onClick={() => toggleCard(idx)}
-                  className={`p-3 rounded-xl border text-left transition-all duration-300 ${
+                  className={`p-4 rounded-xl border text-left transition-colors min-h-[88px] ${
                     isFlipped
-                      ? "bg-emerald-950/40 border-emerald-500/30"
-                      : "bg-stone-950 border-stone-800 hover:border-amber-500/50"
+                      ? "bg-[#EEF5F0] border-[#BBD9C6]"
+                      : "bg-[#FAF8F2] border-[#E4E0D4] hover:border-[#0F5132]"
                   }`}
                 >
                   {isFlipped ? (
                     <div>
-                      <span className="text-[10px] font-black text-emerald-400 uppercase block mb-1">Jawapan</span>
-                      <p className="text-xs font-medium text-emerald-200">{fc.definition}</p>
+                      <span className="text-[11px] font-bold text-[#0F5132] block mb-1">
+                        Maksud / Penerangan
+                      </span>
+                      <p className="text-xs sm:text-sm font-medium text-[#173B28] leading-relaxed">
+                        {fc.definition}
+                      </p>
                     </div>
                   ) : (
                     <div>
-                      <span className="text-[10px] font-black text-stone-500 uppercase block mb-1">Istilah</span>
-                      <p className="text-xs font-black text-amber-300">{fc.term}</p>
+                      <span className="text-[11px] font-semibold text-[#6B7E73] block mb-1">
+                        Istilah · Ketik untuk buka
+                      </span>
+                      <p className="text-sm font-bold text-[#14261D]">{fc.term}</p>
                     </div>
                   )}
                 </button>
@@ -100,12 +103,12 @@ export default function KeyTakeawayBlock({ content, studentName, onComplete, isC
         </div>
       )}
 
-      {/* Continue button */}
       <Button
+        type="button"
         onClick={onComplete}
-        className="w-full h-11 bg-amber-500 hover:bg-amber-400 text-stone-950 font-black text-sm rounded-xl border-b-4 border-amber-700 active:translate-y-1 transition-all"
+        className="w-full h-11 bg-[#0F5132] hover:bg-[#0B3F27] text-white font-semibold text-sm rounded-xl transition-colors"
       >
-        {isCompleted ? "Rumusan Selesai ✓" : "Saya Dah Ingat! ➡️"}
+        {isCompleted ? "Rumusan Selesai" : "Saya Sudah Ingat — Sedia untuk Kuiz"}
       </Button>
     </div>
   );

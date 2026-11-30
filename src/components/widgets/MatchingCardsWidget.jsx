@@ -1,23 +1,42 @@
 // src/components/widgets/MatchingCardsWidget.jsx
-// Interactive Matching Cards EduGame Widget
+// Interactive Matching Cards EduGame Widget (shuffled right column, Botanical Ivory theme)
 
-import React, { useState } from "react";
+import React, { useState, useMemo } from "react";
 import { Button } from "@/components/ui/button";
-import { Gamepad2, RefreshCcw } from "lucide-react";
+import { RefreshCcw, CheckCircle2 } from "lucide-react";
 import confetti from "canvas-confetti";
 
 export default function MatchingCardsWidget({
   payload = {},
-  instruction = "Padankan kad istilah dengan maksud yang betul!",
+  instruction = "Padankan kad sebelah kiri dengan jawapan yang betul di sebelah kanan.",
   onComplete = () => {},
   isCompleted = false,
   onMistake = () => {}
 }) {
-  const pairs = payload.pairs || [
-    { left: "50 sen", right: "Duit syiling bernilai 50 sen" },
-    { left: "RM1", right: "Wang kertas berwarna biru" },
-    { left: "RM5", right: "Wang kertas berwarna hijau" }
-  ];
+  const pairs = useMemo(
+    () =>
+      payload.pairs && payload.pairs.length > 0
+        ? payload.pairs
+        : [
+            { left: "50 sen", right: "Duit syiling emas bernilai 50 sen" },
+            { left: "RM1", right: "Wang kertas berwarna biru" },
+            { left: "RM5", right: "Wang kertas berwarna hijau" }
+          ],
+    [payload.pairs]
+  );
+
+  // Deterministic non-trivial shuffle for the right column so answers never align 1-to-1
+  const rightOrder = useMemo(() => {
+    const indices = pairs.map((_, idx) => idx);
+    if (indices.length <= 1) return indices;
+    const rotated = [...indices.slice(1), indices[0]];
+    if (rotated.length >= 4) {
+      const tmp = rotated[1];
+      rotated[1] = rotated[rotated.length - 1];
+      rotated[rotated.length - 1] = tmp;
+    }
+    return rotated;
+  }, [pairs]);
 
   const [selectedLeftIdx, setSelectedLeftIdx] = useState(null);
   const [matchedIndices, setMatchedIndices] = useState([]);
@@ -29,24 +48,25 @@ export default function MatchingCardsWidget({
     setFeedback(null);
   };
 
-  const handleRightSelect = (rightIdx) => {
+  const handleRightSelect = (originalRightIdx) => {
+    if (matchedIndices.includes(originalRightIdx)) return;
     if (selectedLeftIdx === null) {
-      setFeedback({ type: "warning", message: "Pilih kad di sebelah kiri dahulu!" });
+      setFeedback({ type: "warning", message: "Pilih satu kad di sebelah kiri dahulu." });
       return;
     }
 
-    if (selectedLeftIdx === rightIdx) {
-      const newMatched = [...matchedIndices, rightIdx];
+    if (selectedLeftIdx === originalRightIdx) {
+      const newMatched = [...matchedIndices, originalRightIdx];
       setMatchedIndices(newMatched);
       setSelectedLeftIdx(null);
-      setFeedback({ type: "success", message: "Padanan Tepat! 🎉" });
+      setFeedback({ type: "success", message: "Padanan tepat! Teruskan." });
 
       if (newMatched.length === pairs.length) {
         confetti({ particleCount: 60, spread: 60, origin: { y: 0.6 } });
         onComplete();
       }
     } else {
-      setFeedback({ type: "error", message: "Padanan kurang tepat. Cuba lagi!" });
+      setFeedback({ type: "error", message: "Padanan kurang tepat. Cuba semak semula." });
       onMistake();
       setSelectedLeftIdx(null);
     }
@@ -61,28 +81,22 @@ export default function MatchingCardsWidget({
   const isAllMatched = matchedIndices.length === pairs.length;
 
   return (
-    <div className="p-5 bg-gradient-to-br from-indigo-950/40 via-stone-900 to-purple-950/40 border-2 border-indigo-500/30 rounded-3xl space-y-5 text-left shadow-xl font-sans">
-      {/* HEADER */}
-      <div className="flex items-center justify-between border-b border-indigo-500/20 pb-3">
-        <div className="flex items-center gap-2">
-          <Gamepad2 className="w-5 h-5 text-indigo-400" />
-          <h4 className="text-sm font-black text-indigo-300 uppercase tracking-wider">Permainan Kad Padanan</h4>
-        </div>
-        <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-indigo-950 text-indigo-300 border border-indigo-500/30">
-          {matchedIndices.length} / {pairs.length} Padan
+    <div className="p-5 bg-[#FDFCF8] border border-[#E2DED2] rounded-2xl space-y-4 text-left">
+      <div className="flex items-center justify-between border-b border-[#EAE6DA] pb-3">
+        <h4 className="text-sm font-bold text-[#14261D]">Aktiviti Padanan Kad</h4>
+        <span className="text-xs font-semibold text-[#4B5F53] tabular-nums">
+          {matchedIndices.length} / {pairs.length} padan
         </span>
       </div>
 
-      <p className="text-xs font-bold text-stone-200">
-        📌 {payload.instruction || instruction}
+      <p className="text-sm text-[#3A4D43] font-medium">
+        {payload.instruction || instruction}
       </p>
 
-      {/* TWO COLUMNS OF CARDS */}
-      <div className="grid grid-cols-2 gap-4">
-        {/* LEFT COLUMN */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div className="space-y-2">
-          <span className="text-[10px] font-black text-stone-400 uppercase tracking-wider block">
-            1. Kad Istilah / Soalan:
+          <span className="text-xs font-semibold text-[#5C6F64] block">
+            1. Pilih Kad Kiri
           </span>
           {pairs.map((p, idx) => {
             const isMatched = matchedIndices.includes(idx);
@@ -91,77 +105,86 @@ export default function MatchingCardsWidget({
             return (
               <button
                 key={`L-${idx}`}
+                type="button"
                 onClick={() => handleLeftSelect(idx)}
                 disabled={isMatched}
-                className={`w-full p-3 text-xs font-bold rounded-2xl border-2 transition-all text-left ${
+                className={`w-full min-h-[44px] px-4 py-3 text-sm font-semibold rounded-xl border transition-all text-left flex items-center justify-between ${
                   isMatched
-                    ? "bg-emerald-950/50 border-emerald-500/50 text-emerald-300 opacity-50 cursor-not-allowed"
+                    ? "bg-[#EBF4EE] border-[#BBD9C6] text-[#0F5132] opacity-70 cursor-not-allowed"
                     : isSelected
-                    ? "bg-indigo-600 border-indigo-400 text-white shadow-[0_0_15px_rgba(99,102,241,0.6)] scale-102"
-                    : "bg-stone-950 border-stone-800 text-stone-200 hover:border-indigo-500"
+                    ? "bg-[#0F5132] border-[#0F5132] text-white shadow-sm"
+                    : "bg-white border-[#DDD8CB] text-[#14261D] hover:border-[#0F5132]"
                 }`}
               >
-                {p.left} {isMatched && "✓"}
+                <span>{p.left}</span>
+                {isMatched && <CheckCircle2 className="w-4 h-4 text-[#0F5132] shrink-0" />}
               </button>
             );
           })}
         </div>
 
-        {/* RIGHT COLUMN */}
         <div className="space-y-2">
-          <span className="text-[10px] font-black text-stone-400 uppercase tracking-wider block">
-            2. Kad Maksud / Rakan:
+          <span className="text-xs font-semibold text-[#5C6F64] block">
+            2. Pilih Pasangan Kanan
           </span>
-          {pairs.map((p, idx) => {
-            const isMatched = matchedIndices.includes(idx);
+          {rightOrder.map((origIdx) => {
+            const p = pairs[origIdx];
+            const isMatched = matchedIndices.includes(origIdx);
 
             return (
               <button
-                key={`R-${idx}`}
-                onClick={() => handleRightSelect(idx)}
+                key={`R-${origIdx}`}
+                type="button"
+                onClick={() => handleRightSelect(origIdx)}
                 disabled={isMatched}
-                className={`w-full p-3 text-xs font-bold rounded-2xl border-2 transition-all text-left ${
+                className={`w-full min-h-[44px] px-4 py-3 text-sm font-medium rounded-xl border transition-all text-left flex items-center justify-between ${
                   isMatched
-                    ? "bg-emerald-950/50 border-emerald-500/50 text-emerald-300 opacity-50 cursor-not-allowed"
-                    : "bg-stone-950 border-stone-800 text-stone-200 hover:border-purple-500"
+                    ? "bg-[#EBF4EE] border-[#BBD9C6] text-[#0F5132] opacity-70 cursor-not-allowed"
+                    : "bg-white border-[#DDD8CB] text-[#14261D] hover:border-[#C26A2D]"
                 }`}
               >
-                {p.right} {isMatched && "✓"}
+                <span>{p.right}</span>
+                {isMatched && <CheckCircle2 className="w-4 h-4 text-[#0F5132] shrink-0" />}
               </button>
             );
           })}
         </div>
       </div>
 
-      {/* FEEDBACK & CONTROLS */}
       {feedback && (
-        <div className={`p-3 rounded-xl border text-xs font-bold ${
-          feedback.type === "success" ? "bg-emerald-950/60 border-emerald-500/40 text-emerald-300" :
-          feedback.type === "error" ? "bg-rose-950/60 border-rose-500/40 text-rose-300" :
-          "bg-amber-950/60 border-amber-500/40 text-amber-300"
-        }`}>
+        <div
+          className={`px-4 py-3 rounded-xl border text-xs font-semibold ${
+            feedback.type === "success"
+              ? "bg-[#EBF4EE] border-[#BBD9C6] text-[#0F5132]"
+              : feedback.type === "error"
+              ? "bg-[#FDF2F2] border-[#F5C6C6] text-[#A62C2B]"
+              : "bg-[#FDF6EA] border-[#ECCFA0] text-[#8F5312]"
+          }`}
+        >
           {feedback.message}
         </div>
       )}
 
-      <div className="flex gap-2 pt-2">
+      <div className="flex gap-2.5 pt-2">
         <Button
+          type="button"
           onClick={handleReset}
           variant="outline"
-          className="px-3 bg-stone-950 border-stone-800 text-stone-400 hover:text-white h-12 rounded-xl"
+          className="px-4 h-11 bg-white border-[#DDD8CB] text-[#4B5F53] hover:bg-[#F3F0E6] rounded-xl text-xs font-semibold"
         >
-          <RefreshCcw className="w-4 h-4 mr-1" /> Semula
+          <RefreshCcw className="w-3.5 h-3.5 mr-1.5" /> Mula Semula
         </Button>
 
         <Button
+          type="button"
           onClick={onComplete}
-          className={`flex-1 h-12 rounded-xl font-black text-sm transition-all ${
+          className={`flex-1 h-11 rounded-xl font-semibold text-sm transition-all ${
             isAllMatched || isCompleted
-              ? "bg-emerald-500 hover:bg-emerald-400 text-stone-950 border-b-4 border-emerald-700"
-              : "bg-indigo-600 hover:bg-indigo-500 text-white border-b-4 border-indigo-800"
+              ? "bg-[#0F5132] hover:bg-[#0B3F27] text-white"
+              : "bg-[#1F3A2E] hover:bg-[#162B21] text-white"
           }`}
         >
-          {isAllMatched || isCompleted ? "Kad Padanan Selesai ✓" : "Selesai Padan ➡️"}
+          {isAllMatched || isCompleted ? "Aktiviti Selesai" : "Sahkan & Teruskan"}
         </Button>
       </div>
     </div>

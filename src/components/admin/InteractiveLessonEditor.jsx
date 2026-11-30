@@ -1,689 +1,824 @@
 // src/components/admin/InteractiveLessonEditor.jsx
-import React, { useState } from "react";
-import sukuPenyuMascotImg from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
-import { generateDynamicImagePrompt, getPromptSeed } from "@/utils/generateDynamicImagePrompt";
-import { getStaticFallbackImage } from "@/services/aiImageEngine";
-import StoryHookMedia from "@/components/lesson/StoryHookMedia";
-import { getWidgetComponent } from "@/lib/widgetRegistry";
+// Editor Lengkap 8 Blok KSSR v2.0 — Menyunting semua medan sebenar:
+// STORY_HOOK, LEARNING_OBJECTIVE, CONCEPT_CPA, WORKED_EXAMPLE,
+// INTERACTIVE_PRACTICE, KNOWLEDGE_CHECK (stem + correct_index),
+// KEY_TAKEAWAY (summary_points + memory_tip + flashcards), MISSION_COMPLETE.
+
+import React, { useState, useEffect, useMemo } from "react";
 import {
-  Edit3,
-  Video,
-  Image as ImageIcon,
-  Sparkles,
-  HelpCircle,
   BookOpen,
-  Gamepad2
+  FileText,
+  Gamepad2,
+  HelpCircle,
+  CheckCircle2,
+  Plus,
+  Trash2,
+  PenTool,
+  Save
 } from "lucide-react";
 
-export default function InteractiveLessonEditor({ activePackage, onUpdatePackage }) {
-  const [activeTab, setActiveTab] = useState("ALL"); // "ALL" | "HOOK" | "TEACHING" | "PRACTICE" | "QUIZ"
+const TABS = [
+  { id: "story", label: "1. Kisah & Objektif", icon: BookOpen },
+  { id: "cpa", label: "2. Nota CPA", icon: FileText },
+  { id: "example", label: "3. Contoh", icon: PenTool },
+  { id: "practice", label: "4. Latihan", icon: Gamepad2 },
+  { id: "quiz", label: "5. Kuiz & Rumusan", icon: HelpCircle }
+];
 
-  if (!activePackage) {
+const SUPPORTED_WIDGET_OPTIONS = [
+  { value: "base_ten_blocks", label: "Blok Asas 10 (Puluh & Sa)" },
+  { value: "number_scale", label: "Timbangan Perbandingan Nombor" },
+  { value: "fraction_slicer", label: "Pemotong Pecahan (1/2, 1/4, 3/4)" },
+  { value: "drag_and_drop", label: "Aktiviti Isih Kumpulan (Drag & Drop)" },
+  { value: "matching_cards", label: "Kad Padanan Istilah" },
+  { value: "quiz_wheel", label: "Roda Cabaran Soalan" },
+  { value: "sentence_builder", label: "Pembina Ayat" }
+];
+
+const inputClass =
+  "w-full bg-[#0B1210] border border-[#243630] focus:border-[#34D399] rounded-xl px-3.5 py-2.5 text-sm text-[#ECF4F0] placeholder:text-[#5B7268] outline-none transition-colors";
+const labelClass = "text-xs font-semibold text-[#9EB5AA] block mb-1.5";
+
+function normalizeEditableLesson(raw) {
+  if (!raw) return null;
+  const copy = JSON.parse(JSON.stringify(raw));
+  if (!Array.isArray(copy.blocks)) copy.blocks = [];
+  return copy;
+}
+
+export default function InteractiveLessonEditor({ lesson, onChange, onSave }) {
+  const [activeTab, setActiveTab] = useState("story");
+  const [draft, setDraft] = useState(() => normalizeEditableLesson(lesson));
+  const [savedToast, setSavedToast] = useState(false);
+
+  // Sync when parent loads a different lesson id
+  const incomingId = lesson?.id || lesson?.meta?.sp_code || lesson?.metadata?.sp_code || "";
+  useEffect(() => {
+    setDraft(normalizeEditableLesson(lesson));
+  }, [incomingId, lesson]);
+
+  const commit = (nextDraft) => {
+    setDraft(nextDraft);
+    if (onChange) onChange(nextDraft);
+  };
+
+  const getBlockIndex = (type) => {
+    if (!draft?.blocks) return -1;
+    return draft.blocks.findIndex((b) => b.block_type === type);
+  };
+
+  const getBlockContent = (type) => {
+    const idx = getBlockIndex(type);
+    if (idx === -1) return {};
+    return draft.blocks[idx].content || draft.blocks[idx].payload || {};
+  };
+
+  const updateBlockContent = (type, updater) => {
+    if (!draft) return;
+    const next = JSON.parse(JSON.stringify(draft));
+    let idx = next.blocks.findIndex((b) => b.block_type === type);
+    if (idx === -1) {
+      next.blocks.push({
+        block_order: next.blocks.length + 1,
+        block_type: type,
+        title: type,
+        status: "filled",
+        content: {}
+      });
+      idx = next.blocks.length - 1;
+    }
+    const current = next.blocks[idx].content || next.blocks[idx].payload || {};
+    const updated = typeof updater === "function" ? updater(current) : { ...current, ...updater };
+    next.blocks[idx].content = updated;
+    if (next.blocks[idx].payload) next.blocks[idx].payload = updated;
+    commit(next);
+  };
+
+  const updateMeta = (key, value) => {
+    if (!draft) return;
+    const next = JSON.parse(JSON.stringify(draft));
+    if (!next.meta) next.meta = {};
+    next.meta[key] = value;
+    if (next.metadata) next.metadata[key] = value;
+    commit(next);
+  };
+
+  const storyContent = useMemo(() => getBlockContent("STORY_HOOK"), [draft]);
+  const objContent = useMemo(() => getBlockContent("LEARNING_OBJECTIVE"), [draft]);
+  const cpaContent = useMemo(() => getBlockContent("CONCEPT_CPA"), [draft]);
+  const exampleContent = useMemo(() => getBlockContent("WORKED_EXAMPLE"), [draft]);
+  const practiceContent = useMemo(() => getBlockContent("INTERACTIVE_PRACTICE"), [draft]);
+  const quizContent = useMemo(() => getBlockContent("KNOWLEDGE_CHECK"), [draft]);
+  const takeawayContent = useMemo(() => getBlockContent("KEY_TAKEAWAY"), [draft]);
+  const completeContent = useMemo(() => getBlockContent("MISSION_COMPLETE"), [draft]);
+
+  const handleSaveClick = () => {
+    if (onSave) onSave(draft);
+    setSavedToast(true);
+    setTimeout(() => setSavedToast(false), 2000);
+  };
+
+  if (!draft) {
     return (
-      <div className="p-12 text-center bg-stone-900/60 border border-stone-800 rounded-3xl space-y-3">
-        <Sparkles className="w-10 h-10 text-amber-400 mx-auto" />
-        <h4 className="text-base font-black text-white">Studio Penyuntingan Teks & Media</h4>
-        <p className="text-xs text-stone-400 max-w-md mx-auto">
-          Tiada kandungan untuk disunting. Sila jana pakej pelajaran terlebih dahulu untuk mula menyunting teks, gambar, dan video.
-        </p>
+      <div className="p-8 bg-[#121C19] border border-[#1F2E29] rounded-2xl text-center text-sm text-[#8CA398]">
+        Pilih atau jana satu pelajaran terlebih dahulu untuk mula menyunting.
       </div>
     );
   }
 
-  const isV2 = Boolean(activePackage.version === "2.0" || activePackage.lesson?.blocks);
-
-  // ─────────────────────────────────────────────────────────
-  // HELPER UPDATERS FOR BOTH V1 AND V2 PACKAGES
-  // ─────────────────────────────────────────────────────────
-
-  // 1. Update Briefing / Intro Data
-  const updateBriefingField = (field, value) => {
-    onUpdatePackage((prev) => {
-      const next = JSON.parse(JSON.stringify(prev));
-      if (isV2 && next.lesson?.blocks) {
-        const introBlock = next.lesson.blocks.find(
-          (b) => b.block_type === "INTRO" || b.block_type === "STORY_HOOK" || b.content?.story_hook !== undefined || b.content?.mascot_dialogue !== undefined
-        );
-        if (introBlock?.content) {
-          introBlock.content[field] = value;
-          if (field === "story_hook") introBlock.content.story_text = value;
-        }
-      } else if (Array.isArray(next.steps)) {
-        const briefingStep = next.steps.find((st) => st.step_type === "BRIEFING" || st.stage === "BRIEFING");
-        if (briefingStep) {
-          if (!briefingStep.payload) briefingStep.payload = {};
-          briefingStep.payload[field] = value;
-          if (field === "story_hook") briefingStep.description = value;
-          if (field === "title") briefingStep.title = value;
-        }
-        if (field === "mascot_dialogue") {
-          if (!next.student_ui) next.student_ui = {};
-          next.student_ui.mascot_dialogue = value;
-        }
-      }
-      return next;
-    });
-  };
-
-  // 2. Update Teaching / Concept Summary Data
-  const updateConceptField = (field, value) => {
-    onUpdatePackage((prev) => {
-      const next = JSON.parse(JSON.stringify(prev));
-      if (isV2 && next.lesson?.blocks) {
-        const teachBlock = next.lesson.blocks.find(
-          (b) => b.block_type === "TEACHING" || b.block_type === "CPA_VISUAL" || b.content?.concept_summary !== undefined
-        );
-        if (teachBlock?.content) {
-          teachBlock.content[field] = value;
-        }
-      } else if (Array.isArray(next.steps)) {
-        const teachStep = next.steps.find((st) => st.step_type === "ENGAGEMENT" || st.step_type === "LESSON");
-        if (teachStep?.payload) {
-          teachStep.payload[field] = value;
-        }
-      }
-      return next;
-    });
-  };
-
-  // 3. Update Interactive Practice Data
-  const updatePracticeField = (field, value) => {
-    onUpdatePackage((prev) => {
-      const next = JSON.parse(JSON.stringify(prev));
-      if (isV2 && next.lesson?.blocks) {
-        const practiceBlock = next.lesson.blocks.find(
-          (b) => b.block_type === "PRACTICE" || b.content?.widget_type !== undefined
-        );
-        if (practiceBlock?.content) {
-          practiceBlock.content[field] = value;
-        }
-      } else if (Array.isArray(next.steps)) {
-        const practiceStep = next.steps.find((st) => st.step_type === "PRACTICE");
-        if (practiceStep) {
-          if (!practiceStep.payload) practiceStep.payload = {};
-          practiceStep.payload[field] = value;
-          if (field === "widget_type") practiceStep.widget_type = value;
-        }
-      }
-      return next;
-    });
-  };
-
-  // 4. Update Quiz Question Data
-  const updateQuizQuestion = (qIndex, field, value) => {
-    onUpdatePackage((prev) => {
-      const next = JSON.parse(JSON.stringify(prev));
-      if (isV2 && next.lesson?.blocks) {
-        const quizBlock = next.lesson.blocks.find(
-          (b) => b.block_type === "QUIZ" || b.content?.questions !== undefined
-        );
-        if (quizBlock?.content?.questions?.[qIndex]) {
-          quizBlock.content.questions[qIndex][field] = value;
-        }
-      } else if (Array.isArray(next.steps)) {
-        const quizStep = next.steps.find((st) => st.step_type === "QUIZ");
-        if (quizStep?.questions?.[qIndex]) {
-          quizStep.questions[qIndex][field] = value;
-        } else if (quizStep?.payload?.questions?.[qIndex]) {
-          quizStep.payload.questions[qIndex][field] = value;
-        }
-      }
-      return next;
-    });
-  };
-
-  // 5. Update Quiz Option Data
-  const updateQuizOption = (qIndex, optIndex, value) => {
-    onUpdatePackage((prev) => {
-      const next = JSON.parse(JSON.stringify(prev));
-      const updateOptList = (qObj) => {
-        if (qObj && Array.isArray(qObj.options)) {
-          const newOpts = [...qObj.options];
-          newOpts[optIndex] = value;
-          qObj.options = newOpts;
-        }
-      };
-
-      if (isV2 && next.lesson?.blocks) {
-        const quizBlock = next.lesson.blocks.find(
-          (b) => b.block_type === "QUIZ" || b.content?.questions !== undefined
-        );
-        updateOptList(quizBlock?.content?.questions?.[qIndex]);
-      } else if (Array.isArray(next.steps)) {
-        const quizStep = next.steps.find((st) => st.step_type === "QUIZ");
-        if (quizStep?.questions?.[qIndex]) updateOptList(quizStep.questions[qIndex]);
-        if (quizStep?.payload?.questions?.[qIndex]) updateOptList(quizStep.payload.questions[qIndex]);
-      }
-      return next;
-    });
-  };
-
-  // ─────────────────────────────────────────────────────────
-  // EXTRACT CURRENT DATA FROM PACKAGE
-  // ─────────────────────────────────────────────────────────
-
-  const getBriefingData = () => {
-    if (isV2 && activePackage.lesson?.blocks) {
-      const block = activePackage.lesson.blocks.find(
-        (b) => b.block_type === "INTRO" || b.block_type === "STORY_HOOK" || b.content?.story_hook !== undefined || b.content?.mascot_dialogue !== undefined
-      );
-      const c = block?.content || {};
-      return {
-        title: c.title || activePackage.lesson?.metadata?.topic || "Kisah Misi Kembara",
-        story_hook: c.story_hook || c.story_text || "",
-        help_continuation: c.help_continuation || c.help_guide || "",
-        mascot_dialogue: c.mascot_dialogue || "",
-        image_url: c.image_url || c.visual_url || "",
-        video_url: c.video_url || c.media_url || "",
-        topic: activePackage.lesson?.metadata?.topic || "Matematik"
-      };
-    }
-    const briefingStep = (activePackage.steps || []).find((st) => st.step_type === "BRIEFING" || st.stage === "BRIEFING") || {};
-    const payload = briefingStep.payload || {};
-    return {
-      title: briefingStep.title || payload.title || activePackage.topic || "Kisah Misi Kembara",
-      story_hook: payload.story_hook || briefingStep.description || "",
-      help_continuation: payload.help_continuation || payload.help_guide || "",
-      mascot_dialogue: payload.mascot_dialogue || activePackage.student_ui?.mascot_dialogue || "",
-      image_url: payload.image_url || payload.visual_url || "",
-      video_url: payload.video_url || payload.media_url || activePackage.video_url || "",
-      topic: activePackage.topic || "Matematik"
-    };
-  };
-
-  const getTeachingData = () => {
-    if (isV2 && activePackage.lesson?.blocks) {
-      const block = activePackage.lesson.blocks.find(
-        (b) => b.block_type === "TEACHING" || b.block_type === "CPA_VISUAL" || b.content?.concept_summary !== undefined
-      );
-      const c = block?.content || {};
-      return {
-        concept_summary: c.concept_summary || "",
-        key_points: c.key_points || [],
-        cpa_blocks: c.cpa_blocks || []
-      };
-    }
-    const teachStep = (activePackage.steps || []).find((st) => st.step_type === "ENGAGEMENT" || st.step_type === "LESSON") || {};
-    const payload = teachStep.payload || {};
-    return {
-      concept_summary: payload.concept_summary || "",
-      key_points: payload.key_points || [],
-      cpa_blocks: teachStep.cpa_blocks || payload.cpa_blocks || []
-    };
-  };
-
-  const getPracticeData = () => {
-    if (isV2 && activePackage.lesson?.blocks) {
-      const block = activePackage.lesson.blocks.find(
-        (b) => b.block_type === "PRACTICE" || b.content?.widget_type !== undefined
-      );
-      const c = block?.content || {};
-      return {
-        widget_type: c.widget_type || "base_ten_blocks",
-        instruction: c.instruction || "Bantu Suku Penyu menyelesaikan soalan interaktif di bawah:",
-        targetNumber: c.targetNumber || c.target_number || 35,
-        targetSentence: c.targetSentence || c.target_sentence || "Ahmad membilang epal di kedai Pak Cik Abu"
-      };
-    }
-    const practiceStep = (activePackage.steps || []).find((st) => st.step_type === "PRACTICE") || {};
-    const payload = practiceStep.payload || {};
-    return {
-      widget_type: payload.widget_type || practiceStep.widget_type || "base_ten_blocks",
-      instruction: payload.instruction || "Bantu Suku Penyu menyelesaikan soalan interaktif di bawah:",
-      targetNumber: payload.targetNumber || payload.target_number || 35,
-      targetSentence: payload.targetSentence || payload.target_sentence || "Ahmad membilang epal di kedai Pak Cik Abu"
-    };
-  };
-
-  const getQuizData = () => {
-    if (isV2 && activePackage.lesson?.blocks) {
-      const quizBlock = activePackage.lesson.blocks.find(
-        (b) => b.block_type === "QUIZ" || b.content?.questions !== undefined
-      );
-      return quizBlock?.content?.questions || [];
-    }
-    const quizStep = (activePackage.steps || []).find((st) => st.step_type === "QUIZ") || {};
-    return quizStep.questions || quizStep.payload?.questions || [];
-  };
-
-  const briefing = getBriefingData();
-  const teaching = getTeachingData();
-  const practice = getPracticeData();
-  const questions = getQuizData();
-
-  // Dynamic image prompt logic
-  const fallbackStorySceneImg = getStaticFallbackImage(briefing.topic, briefing.story_hook);
-  const dynamicStoryPrompt = generateDynamicImagePrompt({
-    subject: activePackage.subject || "Matematik",
-    grade: activePackage.grade || "Tahun 1",
-    topic: briefing.topic,
-    sceneType: "STORY",
-    visualDescription: "",
-    storyText: briefing.story_hook || briefing.title
-  });
-  const storySeed = getPromptSeed(dynamicStoryPrompt);
-  const storyBannerUrl = (briefing.image_url && !briefing.image_url.includes("suku_penyu_mascot"))
-    ? briefing.image_url
-    : `https://image.pollinations.ai/prompt/${encodeURIComponent(dynamicStoryPrompt)}?width=800&height=450&nologo=true&seed=${storySeed}`;
-
-  const WidgetComponent = getWidgetComponent(practice.widget_type);
+  const meta = draft.meta || draft.metadata || {};
+  const questions = Array.isArray(quizContent.questions) ? quizContent.questions : [];
+  const solutionSteps = Array.isArray(exampleContent.solution_steps) ? exampleContent.solution_steps : [];
+  const summaryPoints = Array.isArray(takeawayContent.summary_points) ? takeawayContent.summary_points : [];
+  const flashcards = Array.isArray(takeawayContent.flashcards) ? takeawayContent.flashcards : [];
+  const seedData = practiceContent.seed_data || {};
 
   return (
-    <div className="space-y-6 max-w-4xl mx-auto text-left font-sans">
-      {/* NAVIGATION TABS FOR STUDIO EDITOR */}
-      <div className="p-3 bg-stone-900 border border-stone-800 rounded-2xl flex flex-wrap items-center justify-between gap-2 text-xs">
-        <div className="flex items-center gap-1.5 font-black text-amber-400">
-          <Edit3 className="w-4 h-4 text-amber-400" />
-          <span>Pusat Penyuntingan Pelajaran Live</span>
-        </div>
-
-        <div className="flex flex-wrap gap-1 bg-stone-950 p-1 rounded-xl border border-stone-800 text-[11px] font-bold">
-          <button
-            onClick={() => setActiveTab("ALL")}
-            className={`px-3 py-1 rounded-lg transition-all ${
-              activeTab === "ALL" ? "bg-amber-500 text-stone-950 font-black" : "text-stone-400 hover:text-white"
-            }`}
-          >
-            Semua Blok
-          </button>
-          <button
-            onClick={() => setActiveTab("HOOK")}
-            className={`px-3 py-1 rounded-lg transition-all ${
-              activeTab === "HOOK" ? "bg-amber-500 text-stone-950 font-black" : "text-stone-400 hover:text-white"
-            }`}
-          >
-            1. Kisah & Media
-          </button>
-          <button
-            onClick={() => setActiveTab("TEACHING")}
-            className={`px-3 py-1 rounded-lg transition-all ${
-              activeTab === "TEACHING" ? "bg-amber-500 text-stone-950 font-black" : "text-stone-400 hover:text-white"
-            }`}
-          >
-            2. Rumusan & CPA
-          </button>
-          <button
-            onClick={() => setActiveTab("PRACTICE")}
-            className={`px-3 py-1 rounded-lg transition-all ${
-              activeTab === "PRACTICE" ? "bg-amber-500 text-stone-950 font-black" : "text-stone-400 hover:text-white"
-            }`}
-          >
-            3. Widget Interaktif
-          </button>
-          <button
-            onClick={() => setActiveTab("QUIZ")}
-            className={`px-3 py-1 rounded-lg transition-all ${
-              activeTab === "QUIZ" ? "bg-amber-500 text-stone-950 font-black" : "text-stone-400 hover:text-white"
-            }`}
-          >
-            4. Pentaksiran ({questions.length})
-          </button>
-        </div>
-      </div>
-
-      {/* ───────────────────────────────────────────────────────── */}
-      {/* SECTION 1: KISAH MISI & VISUAL MEDIA (VIDEO / GAMBAR)    */}
-      {/* ───────────────────────────────────────────────────────── */}
-      {(activeTab === "ALL" || activeTab === "HOOK") && (
-        <div className="p-5 bg-stone-900 border-2 border-amber-500/40 rounded-3xl space-y-4 shadow-xl">
-          <div className="flex items-center justify-between border-b border-stone-800 pb-2.5">
-            <span className="text-xs font-black text-amber-400 uppercase tracking-wider flex items-center gap-1.5">
-              <Sparkles className="w-4 h-4 text-amber-400" /> 1. Kisah Misi Kembara & Media Visual / Video
-            </span>
-            <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-500/30">
-              Pratonton Live
-            </span>
-          </div>
-
-          {/* LIVE MEDIA & EDITABLE URL CONTROLS */}
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
-            {/* Live Media Frame */}
-            <div className="md:col-span-5 relative w-full h-48 sm:h-56 bg-stone-950 rounded-2xl border border-stone-800 overflow-hidden shadow-md">
-              <StoryHookMedia content={briefing} storyVisual={storyBannerUrl} fallbackSceneImg={fallbackStorySceneImg} />
-              <div className="absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-950/30 to-transparent pointer-events-none" />
-              <div className="absolute bottom-2 left-3 right-3 flex items-center justify-between">
-                <span className="px-2 py-0.5 bg-amber-500/90 text-stone-950 text-[10px] font-black uppercase rounded">
-                  Kisah Misi Suku Penyu
-                </span>
-                <span className="text-xs">🐢✨</span>
-              </div>
-            </div>
-
-            {/* Editable Media Inputs */}
-            <div className="md:col-span-7 space-y-3 bg-stone-950 p-4 rounded-2xl border border-stone-800/80">
-              <span className="text-[11px] font-black text-amber-300 uppercase tracking-wider block">
-                🎬 Tetapan Video & Gambar Media (Firebase / YouTube)
-              </span>
-
-              {/* Video URL Input */}
-              <div className="space-y-1">
-                <label className="text-[10px] font-bold text-stone-400 uppercase flex items-center gap-1">
-                  <Video className="w-3.5 h-3.5 text-emerald-400" /> URL Video Pengajaran / Story Visual (MP4 / YouTube)
-                </label>
-                <input
-                  type="text"
-                  value={briefing.video_url}
-                  onChange={(e) => updateBriefingField("video_url", e.target.value)}
-                  placeholder="https://firebasestorage.googleapis.com/.../video.mp4 atau https://youtube.com/..."
-                  className="w-full h-9 px-3 bg-stone-900 border border-stone-800 rounded-xl text-stone-200 text-xs font-mono focus:border-amber-500 outline-none"
-                />
-                <p className="text-[10px] text-stone-500">
-                  Tampal pautan terus MP4 dari Firebase Storage atau YouTube.
-                </p>
-              </div>
-
-              {/* Image URL Input */}
-              <div className="space-y-1">
-                <label className="text-[10px] font-bold text-stone-400 uppercase flex items-center gap-1">
-                  <ImageIcon className="w-3.5 h-3.5 text-sky-400" /> URL Gambar Visual Kustom (Jika Tiada Video)
-                </label>
-                <input
-                  type="text"
-                  value={briefing.image_url}
-                  onChange={(e) => updateBriefingField("image_url", e.target.value)}
-                  placeholder="https://... / gambar kustom.jpg"
-                  className="w-full h-9 px-3 bg-stone-900 border border-stone-800 rounded-xl text-stone-200 text-xs font-mono focus:border-amber-500 outline-none"
-                />
-              </div>
-            </div>
-          </div>
-
-          {/* EDITABLE STORY HOOK TEXTS */}
-          <div className="space-y-3 bg-stone-950 p-4 rounded-2xl border border-stone-800">
-            {/* Title */}
-            <div className="space-y-1">
-              <label className="text-[10px] font-bold text-amber-400 uppercase block">
-                📌 Tajuk Misi Pembelajaran:
-              </label>
-              <input
-                type="text"
-                value={briefing.title}
-                onChange={(e) => updateBriefingField("title", e.target.value)}
-                className="w-full h-9 px-3 bg-stone-900 border border-stone-800 rounded-xl text-stone-100 font-bold text-xs focus:border-amber-500 outline-none"
-              />
-            </div>
-
-            {/* Story Hook */}
-            <div className="space-y-1">
-              <label className="text-[10px] font-bold text-amber-400 uppercase block">
-                📣 Teks Pengenalan Kisah Misi (Story Hook):
-              </label>
-              <textarea
-                value={briefing.story_hook}
-                onChange={(e) => updateBriefingField("story_hook", e.target.value)}
-                rows={3}
-                className="w-full p-2.5 bg-stone-900 border border-stone-800 rounded-xl text-stone-200 text-xs font-medium focus:border-amber-500 outline-none resize-none leading-relaxed"
-              />
-            </div>
-
-            {/* Help Guide */}
-            <div className="space-y-1">
-              <label className="text-[10px] font-bold text-amber-400 uppercase block">
-                💡 Teks Panduan Membantu Mascot Suku Penyu:
-              </label>
-              <textarea
-                value={briefing.help_continuation}
-                onChange={(e) => updateBriefingField("help_continuation", e.target.value)}
-                rows={2}
-                className="w-full p-2.5 bg-stone-900 border border-stone-800 rounded-xl text-stone-200 text-xs font-medium focus:border-amber-500 outline-none resize-none leading-relaxed"
-              />
-            </div>
-
-            {/* Mascot Dialogue */}
-            <div className="space-y-1 pt-2 border-t border-stone-800/80">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center overflow-hidden shrink-0">
-                  <img src={sukuPenyuMascotImg} alt="Suku Penyu" className="w-full h-full object-cover" />
-                </div>
-                <div className="flex-1 space-y-1">
-                  <label className="text-[10px] font-bold text-amber-400 uppercase block">
-                    🗣️ Dialog Mascot Suku Penyu 🐢 ({`{student_name}`} disokong):
-                  </label>
-                  <textarea
-                    value={briefing.mascot_dialogue}
-                    onChange={(e) => updateBriefingField("mascot_dialogue", e.target.value)}
-                    rows={2}
-                    className="w-full p-2.5 bg-stone-900 border border-stone-800 rounded-xl text-stone-100 font-bold text-xs focus:border-amber-500 outline-none resize-none"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* ───────────────────────────────────────────────────────── */}
-      {/* SECTION 2: BAHAN PEMBELAJARAN CPA & RUMUSAN KONSEP      */}
-      {/* ───────────────────────────────────────────────────────── */}
-      {(activeTab === "ALL" || activeTab === "TEACHING") && (
-        <div className="p-5 bg-stone-900 border border-stone-800 rounded-3xl space-y-4 shadow-xl">
-          <div className="flex items-center justify-between border-b border-stone-800 pb-2.5">
-            <span className="text-xs font-black text-cyan-400 uppercase tracking-wider flex items-center gap-1.5">
-              <BookOpen className="w-4 h-4 text-cyan-400" /> 2. Rumusan Konsep DSKP & Blok Visual CPA
-            </span>
-            <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-cyan-950 text-cyan-300 border border-cyan-500/30">
-              Pengajaran Utama
-            </span>
-          </div>
-
-          <div className="space-y-3 bg-stone-950 p-4 rounded-2xl border border-stone-800">
-            <div className="space-y-1">
-              <label className="text-[10px] font-bold text-cyan-400 uppercase block">
-                📖 Rumusan Konsep DSKP (Penerangan Guru):
-              </label>
-              <textarea
-                value={teaching.concept_summary}
-                onChange={(e) => updateConceptField("concept_summary", e.target.value)}
-                rows={3}
-                className="w-full p-2.5 bg-stone-900 border border-stone-800 rounded-xl text-stone-200 text-xs font-medium focus:border-cyan-500 outline-none resize-none leading-relaxed"
-              />
-            </div>
-
-            {/* CPA Visual Blocks */}
-            {Array.isArray(teaching.cpa_blocks) && teaching.cpa_blocks.length > 0 && (
-              <div className="space-y-2 pt-2 border-t border-stone-800">
-                <span className="text-[10px] font-black text-stone-400 uppercase block">
-                  🖼️ Blok Pembelajaran Visual CPA ({teaching.cpa_blocks.length} blok):
-                </span>
-                <div className="space-y-2">
-                  {teaching.cpa_blocks.map((cpa, cI) => (
-                    <div key={cI} className="p-3 bg-stone-900 rounded-xl border border-stone-800 space-y-1.5">
-                      <div className="flex items-center justify-between">
-                        <span className="text-[9px] font-bold px-2 py-0.5 rounded bg-cyan-950 text-cyan-300 uppercase">
-                          {cpa.block_type || "CPA"}
-                        </span>
-                        <span className="text-[10px] text-stone-500">Blok {cI + 1}</span>
-                      </div>
-                      <input
-                        type="text"
-                        value={cpa.title || ""}
-                        onChange={(e) => {
-                          const newBlocks = [...teaching.cpa_blocks];
-                          newBlocks[cI] = { ...newBlocks[cI], title: e.target.value };
-                          updateConceptField("cpa_blocks", newBlocks);
-                        }}
-                        className="w-full h-8 px-2.5 bg-stone-950 border border-stone-800 rounded-lg text-stone-200 font-bold text-xs focus:border-cyan-500 outline-none"
-                        placeholder="Tajuk Blok Visual..."
-                      />
-                    </div>
-                  ))}
-                </div>
-              </div>
+    <div className="bg-[#121C19] border border-[#1F2E29] rounded-2xl overflow-hidden text-left">
+      {/* Bar atas editor */}
+      <div className="px-5 py-4 border-b border-[#1F2E29] flex flex-wrap items-center justify-between gap-3">
+        <div className="space-y-0.5 min-w-0">
+          <div className="flex items-center gap-2 text-xs text-[#8CA398]">
+            <span>{meta.subject || "Matematik"}</span>
+            <span aria-hidden="true">·</span>
+            <span>{meta.grade || "Tahun 1"}</span>
+            {meta.sp_code && (
+              <>
+                <span aria-hidden="true">·</span>
+                <span className="font-mono text-[#34D399]">SP {meta.sp_code}</span>
+              </>
             )}
           </div>
+          <h3 className="text-base font-bold text-[#F0F7F4] truncate">
+            {meta.title || meta.topic || "Sunting Nota Pelajaran"}
+          </h3>
         </div>
-      )}
 
-      {/* ───────────────────────────────────────────────────────── */}
-      {/* SECTION 3: AKTIVITI WIDGET INTERAKTIF                   */}
-      {/* ───────────────────────────────────────────────────────── */}
-      {(activeTab === "ALL" || activeTab === "PRACTICE") && (
-        <div className="p-5 bg-stone-900 border border-stone-800 rounded-3xl space-y-4 shadow-xl">
-          <div className="flex items-center justify-between border-b border-stone-800 pb-2.5">
-            <span className="text-xs font-black text-emerald-400 uppercase tracking-wider flex items-center gap-1.5">
-              <Gamepad2 className="w-4 h-4 text-emerald-400" /> 3. Aktiviti Interaktif (Widget Simulator)
-            </span>
-            <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-500/30">
-              Kemahiran Praktikal
-            </span>
-          </div>
+        <button
+          type="button"
+          onClick={handleSaveClick}
+          className="px-4 py-2 rounded-xl bg-[#0F5132] hover:bg-[#146C43] text-white text-xs font-semibold flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0"
+        >
+          {savedToast ? <CheckCircle2 className="w-4 h-4" /> : <Save className="w-4 h-4" />}
+          {savedToast ? "Perubahan Disimpan" : "Simpan Draf"}
+        </button>
+      </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {/* Widget Selection & Parameters */}
-            <div className="space-y-3 bg-stone-950 p-4 rounded-2xl border border-stone-800">
-              <div className="space-y-1">
-                <label className="text-[10px] font-bold text-emerald-400 uppercase block">
-                  🎮 Pilih Jenis Widget Interaktif:
-                </label>
-                <select
-                  value={practice.widget_type}
-                  onChange={(e) => updatePracticeField("widget_type", e.target.value)}
-                  className="w-full h-9 px-3 bg-stone-900 border border-stone-800 rounded-xl text-stone-200 text-xs font-bold focus:border-emerald-500 outline-none cursor-pointer"
-                >
-                  <option value="base_ten_blocks">🧱 Blok Asas 10 (Base Ten Blocks)</option>
-                  <option value="fraction_pie">🍕 Pai Pecahan (Fraction Pie)</option>
-                  <option value="number_line">📏 Garis Nombor (Number Line)</option>
-                  <option value="comparison_balance">⚖️ Penimbang Perbandingan (Comparison)</option>
-                  <option value="word_scramble">🔤 Susunan Kata DSKP (Word Scramble)</option>
-                </select>
-              </div>
+      {/* Tab navigasi 5 bahagian */}
+      <div className="px-4 pt-3 pb-2 border-b border-[#1F2E29] flex flex-wrap gap-1.5 bg-[#0E1714]">
+        {TABS.map((tab) => {
+          const Icon = tab.icon;
+          const isActive = activeTab === tab.id;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setActiveTab(tab.id)}
+              className={`px-3.5 py-2 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors whitespace-nowrap ${
+                isActive
+                  ? "bg-[#1A2D25] text-[#ECF4F0] border border-[#2D4A3E]"
+                  : "text-[#8CA398] hover:text-[#ECF4F0] border border-transparent"
+              }`}
+            >
+              <Icon className="w-3.5 h-3.5" />
+              {tab.label}
+            </button>
+          );
+        })}
+      </div>
 
-              <div className="space-y-1">
-                <label className="text-[10px] font-bold text-emerald-400 uppercase block">
-                  🎯 Target Nombor / Kuantiti:
-                </label>
-                <input
-                  type="number"
-                  value={practice.targetNumber}
-                  onChange={(e) => updatePracticeField("targetNumber", parseInt(e.target.value, 10) || 0)}
-                  className="w-full h-9 px-3 bg-stone-900 border border-stone-800 rounded-xl text-stone-200 text-xs font-bold focus:border-emerald-500 outline-none"
-                />
-              </div>
-
-              <div className="space-y-1">
-                <label className="text-[10px] font-bold text-emerald-400 uppercase block">
-                  📝 Ayat / Arahan Sasaran Aktiviti:
-                </label>
+      {/* Kandungan tab aktif */}
+      <div className="p-5 sm:p-6 space-y-6">
+        {/* TAB 1: KISAH & OBJEKTIF */}
+        {activeTab === "story" && (
+          <div className="space-y-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className={labelClass}>Tajuk Pelajaran Murid</label>
                 <input
                   type="text"
-                  value={practice.targetSentence}
-                  onChange={(e) => updatePracticeField("targetSentence", e.target.value)}
-                  className="w-full h-9 px-3 bg-stone-900 border border-stone-800 rounded-xl text-stone-200 text-xs font-bold focus:border-emerald-500 outline-none"
+                  value={meta.title || ""}
+                  onChange={(e) => updateMeta("title", e.target.value)}
+                  className={inputClass}
+                  placeholder="Contoh: Kenali Nilai Tempat Puluh dan Sa"
                 />
+              </div>
+              <div>
+                <label className={labelClass}>Tahap Penguasaan PBD (TP)</label>
+                <select
+                  value={objContent.tp_badge || meta.tp_level || "TP3"}
+                  onChange={(e) => {
+                    updateMeta("tp_level", e.target.value);
+                    updateBlockContent("LEARNING_OBJECTIVE", { tp_badge: e.target.value });
+                  }}
+                  className={inputClass}
+                >
+                  {["TP1", "TP2", "TP3", "TP4", "TP5", "TP6"].map((tp) => (
+                    <option key={tp} value={tp}>
+                      {tp}
+                    </option>
+                  ))}
+                </select>
               </div>
             </div>
 
-            {/* Live Widget Preview Box */}
-            <div className="bg-stone-950 p-4 rounded-2xl border border-stone-800 shadow-inner flex flex-col justify-center">
-              <span className="text-[10px] font-bold text-stone-400 uppercase block mb-2">
-                👁️ Live Simulator Widget Murid:
-              </span>
-              <div className="p-3 bg-stone-900 rounded-xl border border-stone-800">
-                <WidgetComponent
-                  widgetType={practice.widget_type}
-                  targetNumber={practice.targetNumber}
-                  targetSentence={practice.targetSentence}
+            <div>
+              <label className={labelClass}>Objektif Pembelajaran ("Selepas pelajaran ini, saya boleh...")</label>
+              <textarea
+                rows={2}
+                value={objContent.i_can_statement || ""}
+                onChange={(e) =>
+                  updateBlockContent("LEARNING_OBJECTIVE", { i_can_statement: e.target.value })
+                }
+                className={inputClass}
+              />
+            </div>
+
+            <div className="pt-2 border-t border-[#1F2E29] space-y-4">
+              <h4 className="text-xs font-bold text-[#34D399]">Blok 1 · Kisah Permulaan</h4>
+              <div>
+                <label className={labelClass}>Teks Cerita Situasi Harian</label>
+                <textarea
+                  rows={3}
+                  value={storyContent.story_text || ""}
+                  onChange={(e) => updateBlockContent("STORY_HOOK", { story_text: e.target.value })}
+                  className={inputClass}
+                />
+              </div>
+
+              <div>
+                <label className={labelClass}>Cabaran / Panduan Membantu</label>
+                <textarea
+                  rows={2}
+                  value={storyContent.help_continuation || ""}
+                  onChange={(e) =>
+                    updateBlockContent("STORY_HOOK", { help_continuation: e.target.value })
+                  }
+                  className={inputClass}
+                />
+              </div>
+
+              <div>
+                <label className={labelClass}>Dialog Maskot & Skrip Bacaan Suara (gunakan {"{student_name}"} untuk nama murid)</label>
+                <textarea
+                  rows={2}
+                  value={storyContent.mascot_dialogue || ""}
+                  onChange={(e) =>
+                    updateBlockContent("STORY_HOOK", {
+                      mascot_dialogue: e.target.value,
+                      tts_script: e.target.value
+                    })
+                  }
+                  className={inputClass}
                 />
               </div>
             </div>
           </div>
-        </div>
-      )}
+        )}
 
-      {/* ───────────────────────────────────────────────────────── */}
-      {/* SECTION 4: SOALAN PENTAKSIRAN DIAGNOSTIK (QUIZ)         */}
-      {/* ───────────────────────────────────────────────────────── */}
-      {(activeTab === "ALL" || activeTab === "QUIZ") && (
-        <div className="p-5 bg-stone-900 border border-stone-800 rounded-3xl space-y-4 shadow-xl">
-          <div className="flex items-center justify-between border-b border-stone-800 pb-2.5">
-            <span className="text-xs font-black text-rose-400 uppercase tracking-wider flex items-center gap-1.5">
-              <HelpCircle className="w-4 h-4 text-rose-400" /> 4. Pentaksiran Diagnostik PBD (Soalan & Pilihan)
-            </span>
-            <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-rose-950 text-rose-300 border border-rose-500/30">
-              {questions.length} Soalan
-            </span>
-          </div>
-
-          <div className="space-y-4">
-            {questions.map((q, qI) => {
-              const options = Array.isArray(q.options) ? q.options : ["Option 1", "Option 2", "Option 3"];
-              const correctIdx = q.correct_index ?? 0;
-
+        {/* TAB 2: NOTA CPA */}
+        {activeTab === "cpa" && (
+          <div className="space-y-5">
+            {[
+              { key: "concrete", heading: "Fasa 1 · Konkrit (Objek Sebenar)" },
+              { key: "pictorial", heading: "Fasa 2 · Bergambar (Rajah & Visual)" },
+              { key: "abstract", heading: "Fasa 3 · Abstrak (Simbol & Petua)" }
+            ].map((phase) => {
+              const pData = cpaContent[phase.key] || {};
               return (
-                <div key={qI} className="p-4 bg-stone-950 rounded-2xl border border-stone-800 space-y-3">
-                  <div className="flex items-center justify-between border-b border-stone-800/80 pb-2">
-                    <span className="text-xs font-black text-rose-300 flex items-center gap-1">
-                      ❓ Soalan {qI + 1}
-                    </span>
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-500/30">
-                      PBD {q.pbd_level || "TP3"}
-                    </span>
-                  </div>
-
-                  {/* Question Stem */}
-                  <div className="space-y-1">
-                    <label className="text-[10px] font-bold text-stone-400 uppercase block">
-                      Batang Soalan:
-                    </label>
-                    <textarea
-                      value={q.question || q.stem || ""}
-                      onChange={(e) => updateQuizQuestion(qI, "question", e.target.value)}
-                      rows={2}
-                      className="w-full p-2.5 bg-stone-900 border border-stone-800 rounded-xl text-stone-100 font-bold text-xs focus:border-rose-500 outline-none resize-none"
-                    />
-                  </div>
-
-                  {/* Options List */}
-                  <div className="space-y-2">
-                    <label className="text-[10px] font-bold text-stone-400 uppercase block">
-                      Pilihan Jawapan (Tanda bulatan bagi jawapan yang BETUL):
-                    </label>
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                      {options.map((opt, oI) => (
-                        <div
-                          key={oI}
-                          className={`p-2 rounded-xl border flex items-center gap-2 transition-all ${
-                            correctIdx === oI
-                              ? "bg-emerald-950/60 border-emerald-500 text-emerald-200"
-                              : "bg-stone-900 border-stone-800 text-stone-300"
-                          }`}
-                        >
-                          <input
-                            type="radio"
-                            name={`correct_q_${qI}`}
-                            checked={correctIdx === oI}
-                            onChange={() => updateQuizQuestion(qI, "correct_index", oI)}
-                            className="accent-emerald-500 cursor-pointer w-4 h-4"
-                          />
-                          <input
-                            type="text"
-                            value={opt}
-                            onChange={(e) => updateQuizOption(qI, oI, e.target.value)}
-                            className="w-full h-8 px-2 bg-transparent text-xs font-bold outline-none border-b border-stone-700/50 focus:border-emerald-400"
-                          />
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Explanation */}
-                  <div className="space-y-1">
-                    <label className="text-[10px] font-bold text-stone-400 uppercase block">
-                      💡 Penerangan Jawapan (Maklumbalas Suku Penyu):
-                    </label>
+                <div
+                  key={phase.key}
+                  className="p-4 bg-[#0E1714] border border-[#1F2E29] rounded-xl space-y-3"
+                >
+                  <h4 className="text-xs font-bold text-[#34D399]">{phase.heading}</h4>
+                  <div>
+                    <label className={labelClass}>Tajuk Fasa</label>
                     <input
                       type="text"
-                      value={q.explanation || ""}
-                      onChange={(e) => updateQuizQuestion(qI, "explanation", e.target.value)}
-                      className="w-full h-9 px-3 bg-stone-900 border border-stone-800 rounded-xl text-stone-300 text-xs font-medium focus:border-rose-500 outline-none"
+                      value={pData.title || ""}
+                      onChange={(e) =>
+                        updateBlockContent("CONCEPT_CPA", (curr) => ({
+                          ...curr,
+                          [phase.key]: { ...(curr[phase.key] || {}), title: e.target.value }
+                        }))
+                      }
+                      className={inputClass}
                     />
                   </div>
+                  <div>
+                    <label className={labelClass}>Penerangan Nota Murid</label>
+                    <textarea
+                      rows={3}
+                      value={pData.explanation || ""}
+                      onChange={(e) =>
+                        updateBlockContent("CONCEPT_CPA", (curr) => ({
+                          ...curr,
+                          [phase.key]: { ...(curr[phase.key] || {}), explanation: e.target.value }
+                        }))
+                      }
+                      className={inputClass}
+                    />
+                  </div>
+
+                  {phase.key === "abstract" && (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                      <div>
+                        <label className={labelClass}>Istilah Penting KSSR</label>
+                        <input
+                          type="text"
+                          value={pData.key_term || ""}
+                          onChange={(e) =>
+                            updateBlockContent("CONCEPT_CPA", (curr) => ({
+                              ...curr,
+                              abstract: { ...(curr.abstract || {}), key_term: e.target.value }
+                            }))
+                          }
+                          className={inputClass}
+                        />
+                      </div>
+                      <div>
+                        <label className={labelClass}>Definisi Ringkas</label>
+                        <input
+                          type="text"
+                          value={pData.key_definition || ""}
+                          onChange={(e) =>
+                            updateBlockContent("CONCEPT_CPA", (curr) => ({
+                              ...curr,
+                              abstract: { ...(curr.abstract || {}), key_definition: e.target.value }
+                            }))
+                          }
+                          className={inputClass}
+                        />
+                      </div>
+                    </div>
+                  )}
                 </div>
               );
             })}
           </div>
-        </div>
-      )}
+        )}
+
+        {/* TAB 3: CONTOH TERBIMBING */}
+        {activeTab === "example" && (
+          <div className="space-y-4">
+            <div>
+              <label className={labelClass}>Soalan Contoh</label>
+              <textarea
+                rows={2}
+                value={exampleContent.problem_statement || ""}
+                onChange={(e) =>
+                  updateBlockContent("WORKED_EXAMPLE", { problem_statement: e.target.value })
+                }
+                className={inputClass}
+              />
+            </div>
+
+            <div className="space-y-2.5">
+              <div className="flex items-center justify-between">
+                <label className="text-xs font-semibold text-[#9EB5AA]">
+                  Langkah Penyelesaian ({solutionSteps.length})
+                </label>
+                <button
+                  type="button"
+                  onClick={() =>
+                    updateBlockContent("WORKED_EXAMPLE", {
+                      solution_steps: [...solutionSteps, "Langkah baharu..."]
+                    })
+                  }
+                  className="text-xs font-semibold text-[#34D399] hover:text-[#6EE7B7] flex items-center gap-1"
+                >
+                  <Plus className="w-3.5 h-3.5" /> Tambah Langkah
+                </button>
+              </div>
+              {solutionSteps.map((step, idx) => (
+                <div key={idx} className="flex items-start gap-2">
+                  <span className="w-7 h-9 rounded-lg bg-[#1A2D25] text-[#34D399] text-xs font-bold flex items-center justify-center shrink-0 tabular-nums">
+                    {idx + 1}
+                  </span>
+                  <input
+                    type="text"
+                    value={step}
+                    onChange={(e) => {
+                      const nextSteps = [...solutionSteps];
+                      nextSteps[idx] = e.target.value;
+                      updateBlockContent("WORKED_EXAMPLE", { solution_steps: nextSteps });
+                    }}
+                    className={inputClass}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const nextSteps = solutionSteps.filter((_, i) => i !== idx);
+                      updateBlockContent("WORKED_EXAMPLE", { solution_steps: nextSteps });
+                    }}
+                    className="p-2.5 text-[#8CA398] hover:text-[#F87171] rounded-lg"
+                    aria-label="Buang langkah"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </button>
+                </div>
+              ))}
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+              <div>
+                <label className={labelClass}>Kesilapan Lazim Murid</label>
+                <textarea
+                  rows={3}
+                  value={exampleContent.common_mistake || ""}
+                  onChange={(e) =>
+                    updateBlockContent("WORKED_EXAMPLE", { common_mistake: e.target.value })
+                  }
+                  className={inputClass}
+                />
+              </div>
+              <div>
+                <label className={labelClass}>Cara Semakan / Penalaran Betul</label>
+                <textarea
+                  rows={3}
+                  value={exampleContent.correct_reasoning || ""}
+                  onChange={(e) =>
+                    updateBlockContent("WORKED_EXAMPLE", { correct_reasoning: e.target.value })
+                  }
+                  className={inputClass}
+                />
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* TAB 4: LATIHAN INTERAKTIF */}
+        {activeTab === "practice" && (
+          <div className="space-y-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className={labelClass}>Jenis Widget Interaktif</label>
+                <select
+                  value={practiceContent.widget_type || "drag_and_drop"}
+                  onChange={(e) =>
+                    updateBlockContent("INTERACTIVE_PRACTICE", { widget_type: e.target.value })
+                  }
+                  className={inputClass}
+                >
+                  {SUPPORTED_WIDGET_OPTIONS.map((w) => (
+                    <option key={w.value} value={w.value}>
+                      {w.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label className={labelClass}>Arahan Aktiviti Murid</label>
+                <input
+                  type="text"
+                  value={practiceContent.instruction || ""}
+                  onChange={(e) =>
+                    updateBlockContent("INTERACTIVE_PRACTICE", { instruction: e.target.value })
+                  }
+                  className={inputClass}
+                />
+              </div>
+            </div>
+
+            {/* Konfigurasi ringkas mengikut jenis widget */}
+            {practiceContent.widget_type === "base_ten_blocks" && (
+              <div>
+                <label className={labelClass}>Nombor Sasaran (10–99)</label>
+                <input
+                  type="number"
+                  min={1}
+                  max={99}
+                  value={seedData.target_number ?? 34}
+                  onChange={(e) =>
+                    updateBlockContent("INTERACTIVE_PRACTICE", {
+                      seed_data: { ...seedData, target_number: Number(e.target.value) || 10 }
+                    })
+                  }
+                  className={inputClass}
+                />
+              </div>
+            )}
+
+            {practiceContent.widget_type === "fraction_slicer" && (
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <label className={labelClass}>Pecahan Sasaran (KSSR Tahun 1)</label>
+                  <select
+                    value={seedData.target_fraction || "1/4"}
+                    onChange={(e) =>
+                      updateBlockContent("INTERACTIVE_PRACTICE", {
+                        seed_data: { ...seedData, target_fraction: e.target.value }
+                      })
+                    }
+                    className={inputClass}
+                  >
+                    <option value="1/2">1/2 (Satu perdua)</option>
+                    <option value="1/4">1/4 (Satu perempat)</option>
+                    <option value="2/4">2/4 (Dua perempat)</option>
+                    <option value="3/4">3/4 (Tiga perempat)</option>
+                  </select>
+                </div>
+                <div>
+                  <label className={labelClass}>Bentuk</label>
+                  <select
+                    value={seedData.shape_type || "circle"}
+                    onChange={(e) =>
+                      updateBlockContent("INTERACTIVE_PRACTICE", {
+                        seed_data: { ...seedData, shape_type: e.target.value }
+                      })
+                    }
+                    className={inputClass}
+                  >
+                    <option value="circle">Bulatan</option>
+                    <option value="rectangle">Segi Empat Tepat</option>
+                  </select>
+                </div>
+              </div>
+            )}
+
+            {practiceContent.widget_type === "number_scale" && (
+              <div className="grid grid-cols-3 gap-3">
+                <div>
+                  <label className={labelClass}>Nilai Kiri</label>
+                  <input
+                    type="number"
+                    value={seedData.left_val ?? 8}
+                    onChange={(e) =>
+                      updateBlockContent("INTERACTIVE_PRACTICE", {
+                        seed_data: { ...seedData, left_val: Number(e.target.value) || 0 }
+                      })
+                    }
+                    className={inputClass}
+                  />
+                </div>
+                <div>
+                  <label className={labelClass}>Nilai Kanan</label>
+                  <input
+                    type="number"
+                    value={seedData.right_val ?? 5}
+                    onChange={(e) =>
+                      updateBlockContent("INTERACTIVE_PRACTICE", {
+                        seed_data: { ...seedData, right_val: Number(e.target.value) || 0 }
+                      })
+                    }
+                    className={inputClass}
+                  />
+                </div>
+                <div>
+                  <label className={labelClass}>Hubungan Betul</label>
+                  <select
+                    value={seedData.correct_relation || "GREATER_THAN"}
+                    onChange={(e) =>
+                      updateBlockContent("INTERACTIVE_PRACTICE", {
+                        seed_data: { ...seedData, correct_relation: e.target.value }
+                      })
+                    }
+                    className={inputClass}
+                  >
+                    <option value="GREATER_THAN">Lebih Besar (&gt;)</option>
+                    <option value="LESS_THAN">Lebih Kecil (&lt;)</option>
+                    <option value="EQUAL">Sama Dengan (=)</option>
+                  </select>
+                </div>
+              </div>
+            )}
+
+            {!["base_ten_blocks", "fraction_slicer", "number_scale"].includes(
+              practiceContent.widget_type
+            ) && (
+              <div>
+                <label className={labelClass}>Data Konfigurasi Aktiviti (JSON)</label>
+                <textarea
+                  rows={8}
+                  value={JSON.stringify(seedData, null, 2)}
+                  onChange={(e) => {
+                    try {
+                      const parsed = JSON.parse(e.target.value);
+                      updateBlockContent("INTERACTIVE_PRACTICE", { seed_data: parsed });
+                    } catch {
+                      // Ignore incomplete JSON while typing
+                    }
+                  }}
+                  className={`${inputClass} font-mono text-xs`}
+                />
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* TAB 5: KUIZ PBD & RUMUSAN */}
+        {activeTab === "quiz" && (
+          <div className="space-y-6">
+            {/* Bahagian Kuiz */}
+            <div className="space-y-4">
+              <div className="flex items-center justify-between">
+                <h4 className="text-xs font-bold text-[#34D399]">
+                  Blok 6 · Soalan Kuiz PBD ({questions.length} soalan)
+                </h4>
+                <button
+                  type="button"
+                  onClick={() =>
+                    updateBlockContent("KNOWLEDGE_CHECK", {
+                      questions: [
+                        ...questions,
+                        {
+                          stem: "Soalan baharu...",
+                          options: ["Pilihan A", "Pilihan B", "Pilihan C", "Pilihan D"],
+                          correct_index: 0,
+                          explanation: "Penerangan jawapan betul.",
+                          tp_level: meta.tp_level || "TP2"
+                        }
+                      ]
+                    })
+                  }
+                  className="text-xs font-semibold text-[#34D399] hover:text-[#6EE7B7] flex items-center gap-1"
+                >
+                  <Plus className="w-3.5 h-3.5" /> Tambah Soalan
+                </button>
+              </div>
+
+              {questions.map((q, qIdx) => {
+                const opts = Array.isArray(q.options) ? q.options : ["", "", "", ""];
+                const corrIdx = typeof q.correct_index === "number" ? q.correct_index : 0;
+
+                const updateQuestion = (patch) => {
+                  const nextQs = [...questions];
+                  nextQs[qIdx] = { ...nextQs[qIdx], ...patch };
+                  updateBlockContent("KNOWLEDGE_CHECK", { questions: nextQs });
+                };
+
+                return (
+                  <div
+                    key={qIdx}
+                    className="p-4 bg-[#0E1714] border border-[#1F2E29] rounded-xl space-y-3"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs font-bold text-[#ECF4F0]">
+                        Soalan {qIdx + 1}
+                      </span>
+                      <div className="flex items-center gap-2">
+                        <select
+                          value={q.tp_level || "TP2"}
+                          onChange={(e) => updateQuestion({ tp_level: e.target.value })}
+                          className="bg-[#0B1210] border border-[#243630] rounded-lg px-2 py-1 text-xs text-[#9EB5AA]"
+                        >
+                          {["TP1", "TP2", "TP3", "TP4", "TP5", "TP6"].map((tp) => (
+                            <option key={tp} value={tp}>
+                              {tp}
+                            </option>
+                          ))}
+                        </select>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const nextQs = questions.filter((_, i) => i !== qIdx);
+                            updateBlockContent("KNOWLEDGE_CHECK", { questions: nextQs });
+                          }}
+                          className="p-1.5 text-[#8CA398] hover:text-[#F87171]"
+                          aria-label="Padam soalan"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      </div>
+                    </div>
+
+                    <input
+                      type="text"
+                      value={q.stem || q.question || ""}
+                      onChange={(e) => updateQuestion({ stem: e.target.value })}
+                      className={inputClass}
+                      placeholder="Tulis soalan di sini..."
+                    />
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      {opts.map((opt, optIdx) => {
+                        const isCorr = optIdx === corrIdx;
+                        return (
+                          <div key={optIdx} className="flex items-center gap-2">
+                            <button
+                              type="button"
+                              onClick={() => updateQuestion({ correct_index: optIdx })}
+                              className={`w-8 h-9 rounded-lg text-xs font-bold shrink-0 border transition-colors ${
+                                isCorr
+                                  ? "bg-[#0F5132] border-[#34D399] text-white"
+                                  : "bg-[#0B1210] border-[#243630] text-[#8CA398] hover:border-[#34D399]"
+                              }`}
+                              title="Tandakan sebagai jawapan betul"
+                            >
+                              {String.fromCharCode(65 + optIdx)}
+                            </button>
+                            <input
+                              type="text"
+                              value={opt}
+                              onChange={(e) => {
+                                const nextOpts = [...opts];
+                                nextOpts[optIdx] = e.target.value;
+                                updateQuestion({ options: nextOpts });
+                              }}
+                              className={inputClass}
+                            />
+                          </div>
+                        );
+                      })}
+                    </div>
+
+                    <div>
+                      <label className={labelClass}>Penerangan Jawapan Betul</label>
+                      <input
+                        type="text"
+                        value={q.explanation || ""}
+                        onChange={(e) => updateQuestion({ explanation: e.target.value })}
+                        className={inputClass}
+                      />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Bahagian Rumusan & Kad Imbas */}
+            <div className="pt-4 border-t border-[#1F2E29] space-y-4">
+              <h4 className="text-xs font-bold text-[#34D399]">
+                Blok 7 & 8 · Rumusan, Petua Ingatan & Lencana
+              </h4>
+
+              <div className="space-y-2">
+                <label className={labelClass}>Isi Rumusan Utama</label>
+                {summaryPoints.map((pt, idx) => (
+                  <input
+                    key={idx}
+                    type="text"
+                    value={pt}
+                    onChange={(e) => {
+                      const nextPts = [...summaryPoints];
+                      nextPts[idx] = e.target.value;
+                      updateBlockContent("KEY_TAKEAWAY", { summary_points: nextPts });
+                    }}
+                    className={inputClass}
+                  />
+                ))}
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className={labelClass}>Petua Ingatan Pantas</label>
+                  <input
+                    type="text"
+                    value={takeawayContent.memory_tip || ""}
+                    onChange={(e) =>
+                      updateBlockContent("KEY_TAKEAWAY", { memory_tip: e.target.value })
+                    }
+                    className={inputClass}
+                  />
+                </div>
+                <div>
+                  <label className={labelClass}>Nama Lencana Tamat Pelajaran</label>
+                  <input
+                    type="text"
+                    value={completeContent.badge_name || ""}
+                    onChange={(e) =>
+                      updateBlockContent("MISSION_COMPLETE", { badge_name: e.target.value })
+                    }
+                    className={inputClass}
+                  />
+                </div>
+              </div>
+
+              {flashcards.length > 0 && (
+                <div className="space-y-2">
+                  <label className={labelClass}>Kad Imbas ({flashcards.length})</label>
+                  {flashcards.map((fc, idx) => (
+                    <div key={idx} className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                      <input
+                        type="text"
+                        value={fc.term || ""}
+                        onChange={(e) => {
+                          const nextFc = [...flashcards];
+                          nextFc[idx] = { ...nextFc[idx], term: e.target.value };
+                          updateBlockContent("KEY_TAKEAWAY", { flashcards: nextFc });
+                        }}
+                        className={inputClass}
+                        placeholder="Istilah"
+                      />
+                      <input
+                        type="text"
+                        value={fc.definition || ""}
+                        onChange={(e) => {
+                          const nextFc = [...flashcards];
+                          nextFc[idx] = { ...nextFc[idx], definition: e.target.value };
+                          updateBlockContent("KEY_TAKEAWAY", { flashcards: nextFc });
+                        }}
+                        className={inputClass}
+                        placeholder="Maksud"
+                      />
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

@@ -71,7 +71,7 @@ const LessonAuditDashboard = () => {
   }, [loadAuditData]);
 
   const handleRepair = (lesson) => {
-    navigate(`/admin/edit-lesson?lessonId=${encodeURIComponent(lesson.id)}`);
+    navigate(`/admin/content-studio?lessonId=${encodeURIComponent(lesson.id)}`);
   };
 
   const handleArchive = async (lesson) => {
