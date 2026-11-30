@@ -40,7 +40,10 @@ const ALLOWED_MINI_ICONS = new Set([
   "fish",
   "rabbit",
   "pencil_red",
-  "pencil_blue"
+  "pencil_blue",
+  "marble_red",
+  "marble_yellow",
+  "marble_blue"
 ]);
 
 const ALLOWED_MONEY_CODES = new Set([
@@ -303,7 +306,7 @@ function buildMathVisualGuide() {
 KATALOG GAMBARAJAH VISUAL SVG (WAJIB GUNA UNTUK MATEMATIK):
 Setiap objek "visual" / "story_visual" / "heroVisual" MESTI memilih SATU daripada 11 jenis sah di bawah mengikut kesesuaian subtopik (jangan reka jenis baharu!):
 1. "compare_groups": {"type":"compare_groups","topLabel":"Bakul Aina","topCount":8,"topItem":"rambutan","bottomLabel":"Bakul Adam","bottomCount":5,"bottomItem":"rambutan","showPairing":true,"caption":"..."}
-   - topItem/bottomItem SAH SAHAJA: "rambutan","apple","ball_yellow","ball_green","duck","chicken","candy","banana","watermelon","cat","fish","rabbit","pencil_red","pencil_blue" (count 1-10)
+   - topItem/bottomItem SAH SAHAJA: "rambutan","apple","ball_yellow","ball_green","duck","chicken","candy","banana","watermelon","cat","fish","rabbit","pencil_red","pencil_blue","marble_red","marble_yellow","marble_blue" (count 1-10)
 2. "place_value_blocks": {"type":"place_value_blocks","tens":3,"ones":4,"highlight":"tens","showTotal":true,"caption":"34 = 3 Puluh (30) + 4 Sa (4)"}
    - tens: 0-9, ones: 0-9, highlight: "tens" | "ones" | "none"
 3. "number_line_hill": {"type":"number_line_hill","start":20,"target":27,"showArrow":true,"caption":"..."}
@@ -427,6 +430,20 @@ SPESIFIKASI KURIKULUM RASMI (SINGLE SOURCE OF TRUTH — DSKP KPM):
 MANDAT FOKUS SUBTOPIK (KRITIKAL):
 - Keseluruhan 8 blok MESTI menumpukan 100% kepada Subtopik "${focusSubtopic}" dan SP "${sp_code}: ${officialSpText}".
 - JANGAN tulis nota umum tentang keseluruhan topik "${topic}". Contohnya jika subtopik ialah "Tolak Lagi" (SP 2.3.2), SEMUA cerita, visual, contoh, latihan, poster dan 10 soalan kuiz mesti betul-betul melatih kemahiran menolak dalam lingkungan 100 (bentuk lazim / kumpul semula).
+
+KATALOG ILUSTRASI BUKU CERITA KISAH PERMULAAN (WAJIB SELARAS 100%):
+Pilih TEPAT SATU kod "banner_theme" daripada 11 ilustrasi buku cerita Malaysia di bawah yang paling sesuai dengan subtopik "${focusSubtopic}". Watak, latar tempat, dan objek di dalam "story_text" WAJIB SEPADAN 100% dengan ilustrasi yang dipilih (JANGAN reka objek atau tempat yang bercanggah dengan gambar!):
+1. "kebun_rambutan": Aina dan Adam di kebun buah sekolah dengan dua bakul rotan berisi buah rambutan merah.
+2. "bakul_epal": Aina dan Adam menyusun epal merah dan epal hijau di dalam dua bakul rotan di atas meja kayu di halaman sekolah/rumah.
+3. "guli_bakul_bilik": Aina (kiri) dan Adam (kanan) di dalam bilik permainan menyusun guli merah (8 biji) dan guli kuning (5 biji) di dalam dua bakul rotan di atas meja kayu.
+4. "cikgu_bekas_guli": Cikgu Farah bertudung meletakkan satu balang/bekas kaca besar berisi banyak guli berwarna-warni di atas meja kelas bersama Adam dan Aina untuk aktiviti mengira.
+5. "beg_sekolah_pensel": Aina (kiri, beg merah) dan Adam (kanan, beg biru) mengemas beg sekolah di meja belajar dengan susunan 8 batang pensel dan 5 batang pensel.
+6. "kelas_berkas_lidi": Cikgu di dalam kelas menunjukkan ikatan berkas lidi puluh dan batang lidi sa di atas meja bersama murid-murid.
+7. "taman_permainan_bola": Murid-murid di taman permainan sekolah mengira bola kuning dan bola hijau di dalam dua bakul rotan di atas bangku kayu.
+8. "kantin_karipap": Murid-murid di kaunter kantin sekolah melihat dulang karipap dan kuih bersama mak cik kantin.
+9. "dapur_piza_pecahan": Ibu bersama Adam dan Aina di dapur memotong piza bulat kepada bahagian sama besar (pecahan 1/2, 1/4, 2/4, 3/4).
+10. "kedai_buku_wang": Seorang murid perempuan (Alya/Aina) di kaunter kedai buku sekolah membayar menggunakan wang kertas Ringgit Malaysia dan syiling kepada mak cik kedai buku untuk membeli buku dan pensel.
+11. "meja_jam_bentuk": Jam dinding/meja dan bongkah bentuk 3D kayu (kubus, silinder, kon, sfera) tersusun di atas meja bilik darjah.
 ${pedagogyBlock}
 ${ageGuidanceBlock}
 ${mathVisualSection}
@@ -437,7 +454,8 @@ Struktur JSON WAJIB menepati skema tepat berikut:
 {
   "lesson_title": "Tajuk pelajaran mesra murid yang ringkas & menarik (cth: 'Tolak Lagi: Bentuk Lazim Dalam Lingkungan 100')",
   "story_hook": {
-    "story_text": "2-3 ayat kisah harian Malaysia yang konkrit, menyebut watak tempatan dan nombor/objek sebenar yang tepat dengan subtopik '${focusSubtopic}'.",
+    "banner_theme": "WAJIB pilih SATU kod tepat daripada 11 katalog di atas (cth: 'beg_sekolah_pensel', 'bakul_epal', 'cikgu_bekas_guli', 'taman_permainan_bola', 'kantin_karipap', 'dapur_piza_pecahan', 'kedai_buku_wang', 'kelas_berkas_lidi', 'meja_jam_bentuk', 'kebun_rambutan', atau 'guli_bakul_bilik')",
+    "story_text": "2-3 ayat kisah harian Malaysia yang konkrit dan SEPADAN 100% dengan watak, tempat, dan objek dalam ilustrasi 'banner_theme' yang dipilih serta tepat dengan subtopik '${focusSubtopic}'.",
     "help_continuation": "1-2 ayat cabaran hari ini yang mengajak murid membantu watak menggunakan kemahiran SP ${sp_code}.",
     "mascot_dialogue": "1 ayat sapaan mesra daripada ${mascot} menggunakan placeholder {student_name}.",
     "tts_script": "Gabungan bersih story_text dan mascot_dialogue untuk bacaan Suara Guru (Bahasa Melayu semula jadi, TIADA emoji, TIADA simbol pelik)."
@@ -650,6 +668,122 @@ function normalizeWidgetSeedData(widgetType, rawSeed, focusSubtopic) {
   return seed;
 }
 
+function syncVisualWithText(text, visual) {
+  if (!visual || typeof visual !== "object") return visual;
+  const t = String(text || "").toLowerCase();
+  const numbers = t.match(/\d+/g)?.map(Number) || [];
+  
+  let topItem = null;
+  let bottomItem = null;
+
+  if (/guli merah/i.test(t)) {
+    topItem = "marble_red";
+  } else if (/guli kuning/i.test(t)) {
+    topItem = "marble_yellow";
+  } else if (/guli biru/i.test(t)) {
+    topItem = "marble_blue";
+  } else if (/rambutan/i.test(t)) {
+    topItem = "rambutan";
+  } else if (/epal|apple/i.test(t)) {
+    topItem = "apple";
+  } else if (/guli/i.test(t)) {
+    topItem = "marble_red";
+  }
+
+  if (/guli kuning/i.test(t) && topItem === "marble_red") {
+    bottomItem = "marble_yellow";
+  } else if (/guli biru/i.test(t) && topItem === "marble_red") {
+    bottomItem = "marble_blue";
+  } else {
+    bottomItem = topItem;
+  }
+
+  const clone = JSON.parse(JSON.stringify(visual));
+  if (clone.type === "compare_groups") {
+    if (numbers.length >= 2) {
+      clone.topCount = Math.max(1, Math.min(10, numbers[0]));
+      clone.bottomCount = Math.max(1, Math.min(10, numbers[1]));
+    }
+    if (topItem) clone.topItem = topItem;
+    if (bottomItem) clone.bottomItem = bottomItem;
+  } else if (clone.type === "vertical_subtraction") {
+    if (numbers.length >= 2) {
+      clone.top = Math.max(numbers[0], numbers[1]);
+      clone.bottom = Math.min(numbers[0], numbers[1]);
+    }
+  } else if (clone.type === "place_value_blocks") {
+    if (numbers.length >= 1 && numbers[0] >= 10 && numbers[0] <= 99) {
+      clone.tens = Math.floor(numbers[0] / 10);
+      clone.ones = numbers[0] % 10;
+    }
+  }
+  return clone;
+}
+
+function syncStoryToImageParams(storyHook) {
+  if (!storyHook) return { entities: [], attributes: [], setting: "bilik darjah" };
+  const storyOnly = `${storyHook.story_text || ""} ${storyHook.help_continuation || ""}`.toLowerCase();
+  
+  const numbers = storyOnly.match(/\d+/g)?.map(Number) || [];
+  const entities = [];
+  
+  if (/guli/i.test(storyOnly)) entities.push({ entity: "guli", type: "object", count: numbers[0] || 8 });
+  if (/pensel/i.test(storyOnly)) entities.push({ entity: "pensel", type: "stationery", count: numbers[0] || 8 });
+  if (/epal/i.test(storyOnly)) entities.push({ entity: "epal", type: "fruit", count: numbers[0] || 5 });
+  if (/rambutan/i.test(storyOnly)) entities.push({ entity: "rambutan", type: "fruit", count: numbers[0] || 8 });
+  if (/bola/i.test(storyOnly)) entities.push({ entity: "bola", type: "toy", count: numbers[0] || 6 });
+  if (/karipap|kuih/i.test(storyOnly)) entities.push({ entity: "karipap", type: "food", count: numbers[0] || 6 });
+  if (/piza/i.test(storyOnly)) entities.push({ entity: "piza", type: "food", count: 1 });
+  if (/lidi|berkas/i.test(storyOnly)) entities.push({ entity: "lidi", type: "counting_stick", count: numbers[0] || 10 });
+  if (/wang|duit|syiling|ringgit/i.test(storyOnly)) entities.push({ entity: "wang", type: "currency", count: numbers[0] || 2 });
+
+  const attributes = [];
+  if (/merah/i.test(storyOnly)) attributes.push("merah");
+  if (/kuning/i.test(storyOnly)) attributes.push("kuning");
+  if (/biru/i.test(storyOnly)) attributes.push("biru");
+  if (/hijau/i.test(storyOnly)) attributes.push("hijau");
+
+  let setting = "bilik darjah";
+  if (/beg\s+sekolah/i.test(storyOnly)) setting = "meja belajar dengan beg sekolah";
+  else if (/taman|padang|permainan/i.test(storyOnly)) setting = "taman permainan sekolah";
+  else if (/kebun/i.test(storyOnly)) setting = "kebun buah sekolah";
+  else if (/kantin|gerai/i.test(storyOnly)) setting = "kantin sekolah";
+  else if (/kedai\s+buku|kaunter/i.test(storyOnly)) setting = "kedai buku sekolah";
+  else if (/dapur/i.test(storyOnly)) setting = "dapur rumah";
+  else if (/bilik|rumah/i.test(storyOnly)) setting = "bilik tidur / rumah";
+
+  return {
+    entities,
+    attributes,
+    setting,
+    raw_story_length: storyOnly.length,
+    generated_at: new Date().toISOString()
+  };
+}
+
+function runContextValidation(aiContent) {
+  if (!aiContent || !aiContent.story_hook) return aiContent;
+  const storyText = String(aiContent.story_hook.story_text || "").trim();
+  
+  const keywords = [];
+  if (/epal|apple/i.test(storyText)) keywords.push("epal", "buah", "bakul");
+  if (/rambutan/i.test(storyText)) keywords.push("rambutan", "kebun", "bakul");
+  if (/guli/i.test(storyText)) keywords.push("guli", /cikgu|kelas/i.test(storyText) ? "kelas" : "bilik");
+  if (/pensel|beg\s+sekolah/i.test(storyText)) keywords.push("pensel", "beg sekolah");
+  if (/bola|taman/i.test(storyText)) keywords.push("bola", "taman permainan");
+  if (/wang|ringgit|sen|beli|duit/i.test(storyText)) keywords.push("wang", "kedai buku", "syiling");
+  if (/kantin|karipap|makan/i.test(storyText)) keywords.push("kantin", "karipap", "sekolah");
+  if (/piza|pecahan|potong/i.test(storyText)) keywords.push("piza", "pecahan", "dapur");
+  if (/lidi|berkas|puluh/i.test(storyText)) keywords.push("lidi", "puluh", "kelas");
+
+  const imageParams = syncStoryToImageParams(aiContent.story_hook);
+
+  aiContent.story_hook.context_keywords = keywords;
+  aiContent.story_hook.image_generation_params = imageParams;
+  aiContent.story_hook.image_prompt_enriched = `Warm Malaysian children's storybook watercolor illustration depicting setting [${imageParams.setting}] with exact entities [${imageParams.entities.map(e => `${e.count} ${e.entity}`).join(", ")}] and attributes [${imageParams.attributes.join(", ")}]. Story: ${storyText}. High-craft picture book art style, no text in image.`;
+  return aiContent;
+}
+
 /**
  * Merges AI-generated content into a pre-built lesson shell (Pustaka KSSR schema).
  */
@@ -663,20 +797,26 @@ function mergeContentIntoShell(shell, aiContent) {
 
   filled.metadata.title = studentFriendlyTitle;
 
-  // Block 1: STORY_HOOK
+  // Block 1: STORY_HOOK (with Context Validation step)
   if (aiContent.story_hook) {
-    const storyText = String(aiContent.story_hook.story_text || "").trim();
-    const helpContinuation = String(aiContent.story_hook.help_continuation || "").trim();
-    const mascotDialogue = String(aiContent.story_hook.mascot_dialogue || "").trim();
+    const validatedStory = runContextValidation(aiContent);
+    const sh = validatedStory.story_hook;
+    const storyText = String(sh.story_text || "").trim();
+    const helpContinuation = String(sh.help_continuation || "").trim();
+    const mascotDialogue = String(sh.mascot_dialogue || "").trim();
     const ttsScript = cleanSpeechText(
-      aiContent.story_hook.tts_script || `${storyText} ${mascotDialogue}`
+      sh.tts_script || `${storyText} ${mascotDialogue}`
     );
 
     filled.blocks[0].content.story_text = storyText;
     filled.blocks[0].content.help_continuation = helpContinuation;
     filled.blocks[0].content.mascot_dialogue = mascotDialogue;
     filled.blocks[0].content.tts_script = ttsScript;
-    filled.blocks[0].content.image_url = aiContent.story_hook.image_url || "";
+    filled.blocks[0].content.image_url = sh.image_url || "";
+    filled.blocks[0].content.banner_theme = sh.banner_theme || "";
+    filled.blocks[0].content.image_generation_params = sh.image_generation_params || {};
+    filled.blocks[0].content.context_keywords = sh.context_keywords || [];
+    filled.blocks[0].content.image_prompt_enriched = sh.image_prompt_enriched || "";
   }
 
   // Block 2: LEARNING_OBJECTIVE
@@ -695,7 +835,7 @@ function mergeContentIntoShell(shell, aiContent) {
         target.title = String(src.title || target.title || "").trim();
         target.explanation = String(src.explanation || "").trim();
         if (phase === "concrete" || phase === "pictorial") {
-          target.visual = sanitizeVisualObject(src.visual);
+          target.visual = syncVisualWithText(target.explanation, sanitizeVisualObject(src.visual));
         } else if (phase === "abstract") {
           target.key_term = String(src.key_term || "").trim();
           target.key_definition = String(src.key_definition || "").trim();
@@ -706,10 +846,12 @@ function mergeContentIntoShell(shell, aiContent) {
 
   // Block 4: WORKED_EXAMPLE
   if (aiContent.worked_example) {
-    filled.blocks[3].content.problem_statement = String(
-      aiContent.worked_example.problem_statement || ""
-    ).trim();
-    filled.blocks[3].content.visual = sanitizeVisualObject(aiContent.worked_example.visual);
+    const probStmt = String(aiContent.worked_example.problem_statement || "").trim();
+    filled.blocks[3].content.problem_statement = probStmt;
+    filled.blocks[3].content.visual = syncVisualWithText(
+      probStmt,
+      sanitizeVisualObject(aiContent.worked_example.visual)
+    );
     filled.blocks[3].content.solution_steps = Array.isArray(aiContent.worked_example.solution_steps)
       ? aiContent.worked_example.solution_steps.map((s) => String(s || "").trim()).filter(Boolean)
       : [];
@@ -740,9 +882,10 @@ function mergeContentIntoShell(shell, aiContent) {
         const opts = Array.isArray(q.options) ? q.options.map((o) => String(o)) : [];
         const rawIdx = Number(q.correct_index);
         const safeIdx = Number.isFinite(rawIdx) && rawIdx >= 0 && rawIdx < opts.length ? rawIdx : 0;
+        const stemText = String(q.stem || q.question || "").trim();
         return {
-          stem: String(q.stem || q.question || "").trim(),
-          visual: sanitizeVisualObject(q.visual),
+          stem: stemText,
+          visual: syncVisualWithText(stemText, sanitizeVisualObject(q.visual)),
           options: opts,
           correct_index: safeIdx,
           explanation: String(q.explanation || "").trim(),
@@ -871,28 +1014,14 @@ async function callLLMForContent(metadata) {
           provider: "base44-gemini"
         };
       }
-      if (res?.data?.error) {
+      if (res?.data?.error && !lastError) {
         lastError = res.data.error;
       }
     } catch (invokeErr) {
-      lastError = invokeErr?.message || lastError;
-      console.warn("[aiContentFiller] Base44 generateAIContent fallback failed:", invokeErr.message);
-    }
-  }
-
-  // 3. Fallback #2: Base44 Core.generateText
-  if (base44?.integrations?.Core?.generateText) {
-    try {
-      const res = await base44.integrations.Core.generateText({ prompt });
-      if (res?.text) {
-        return {
-          content: parseJsonLoose(res.text),
-          provider: "base44-core"
-        };
+      if (!lastError) {
+        lastError = invokeErr?.message || "Perkhidmatan penjanaan AI tidak dapat dihubungi.";
       }
-    } catch (coreErr) {
-      lastError = coreErr?.message || lastError;
-      console.warn("[aiContentFiller] Core.generateText failed:", coreErr.message);
+      console.warn("[aiContentFiller] Base44 generateAIContent fallback failed:", invokeErr.message);
     }
   }
 

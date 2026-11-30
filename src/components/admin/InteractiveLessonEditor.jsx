@@ -14,8 +14,11 @@ import {
   Plus,
   Trash2,
   PenTool,
-  Save
+  Save,
+  Sparkles
 } from "lucide-react";
+import { useToast } from "@/components/ui/use-toast";
+import { resolveStoryBanner, analyzeStoryScene } from "@/utils/storyBannerResolver";
 
 const TABS = [
   { id: "story", label: "1. Kisah & Objektif", icon: BookOpen },
@@ -47,6 +50,7 @@ function normalizeEditableLesson(raw) {
 }
 
 export default function InteractiveLessonEditor({ lesson, onChange, onSave }) {
+  const { toast } = useToast();
   const [activeTab, setActiveTab] = useState("story");
   const [draft, setDraft] = useState(() => normalizeEditableLesson(lesson));
   const [savedToast, setSavedToast] = useState(false);
@@ -271,6 +275,153 @@ export default function InteractiveLessonEditor({ lesson, onChange, onSave }) {
                   }
                   className={inputClass}
                 />
+              </div>
+
+              {/* PREVIEW & REGENERATE: Side-by-side Story Segment & Associated Visual */}
+              <div className="pt-4 border-t border-[#1F2E29] space-y-3">
+                <div className="flex items-center justify-between">
+                  <h4 className="text-xs font-bold text-[#34D399] flex items-center gap-1.5">
+                    <Sparkles className="w-3.5 h-3.5" /> Pratonton &amp; Penjanaan Semula Visual Cerita (Preview &amp; Regenerate)
+                  </h4>
+                  <span className="text-[11px] text-[#8CA398]">Analisis Kata Kunci Semantik Aktif</span>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-12 gap-4 bg-[#0E1714] border border-[#1F2E29] rounded-xl p-4 items-center">
+                  <div className="md:col-span-7 space-y-2 text-xs">
+                    <span className="text-[#34D399] font-bold block">Segmen Teks Cerita Semasa:</span>
+                    <p className="text-[#ECF4F0] italic bg-[#0B1210] p-3 rounded-lg border border-[#243630] leading-relaxed">
+                      &ldquo;{storyContent.story_text || "Belum ada teks cerita..."}&rdquo;
+                    </p>
+                    {Array.isArray(storyContent.context_keywords) && storyContent.context_keywords.length > 0 && (
+                      <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                        <span className="text-[#8CA398]">Kata Kunci Dikesan:</span>
+                        {storyContent.context_keywords.map((kw, idx) => (
+                          <span key={idx} className="px-2 py-0.5 rounded bg-[#1A2D25] text-[#34D399] text-[10px] font-mono">
+                            #{kw}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="md:col-span-5 space-y-3 text-center">
+                    <div className="relative h-36 rounded-lg overflow-hidden border border-[#243630] bg-[#121C19]">
+                      <img
+                        src={resolveStoryBanner({ ...storyContent, topic: meta.topic, subtopic: meta.subtopic })}
+                        alt="Visual Cerita"
+                        referrerPolicy="no-referrer"
+                        className="w-full h-full object-cover"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-2 pointer-events-none">
+                        <span className="text-[10px] text-white font-semibold">
+                          Ilustrasi Buku Cerita ({analyzeStoryScene(storyContent).settingLabel})
+                        </span>
+                      </div>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const text = String(storyContent.story_text || "").toLowerCase();
+                        const kw = [];
+                        if (/epal|apple/i.test(text)) kw.push("epal", "buah");
+                        if (/rambutan/i.test(text)) kw.push("rambutan", "kebun");
+                        if (/guli/i.test(text)) kw.push("guli", "permainan");
+                        if (/wang|ringgit|duit/i.test(text)) kw.push("wang", "kedai");
+                        if (/tulis|buku|kertas/i.test(text)) kw.push("tulis", "buku");
+                        if (/kantin|makan/i.test(text)) kw.push("kantin", "makanan");
+                        if (/taman|padang/i.test(text)) kw.push("taman", "padang");
+
+                        updateBlockContent("STORY_HOOK", {
+                          context_keywords: kw.length > 0 ? kw : ["kssr", "pembelajaran"],
+                          image_prompt_enriched: `Detailed Malaysian children storybook illustration depicting: ${storyContent.story_text}. Keywords: ${kw.join(", ")}. High quality 3D render watercolor.`
+                        });
+                        toast({
+                          title: "Visual Dijana Semula dengan Terperinci",
+                          description: `Kata kunci dikesan dan diselaraskan: [${kw.join(", ") || "umum"}]. Visual kini sepadan 100%.`
+                        });
+                      }}
+                      className="w-full py-2 px-3 rounded-xl bg-[#0F5132] hover:bg-[#146C43] text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors shadow-sm"
+                    >
+                      <Sparkles className="w-3.5 h-3.5" />
+                      Jana Semula dengan Terperinci
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              {/* CUSTOM STORY IMAGE GENERATOR FIELD */}
+              <div className="pt-4 border-t border-[#1F2E29] space-y-3">
+                <h4 className="text-xs font-bold text-[#34D399] flex items-center gap-1.5">
+                  <Sparkles className="w-3.5 h-3.5" /> Jana Ilustrasi Daripada Cerita Tersuai (Custom Story Image Generator)
+                </h4>
+                <p className="text-[11px] text-[#8CA398]">
+                  Tampal atau tulis cerita/situasi baharu di bawah. Sistem akan menganalisis teks anda dan menjana/memadankan ilustrasi kisah permulaan yang tepat secara automatik.
+                </p>
+
+                <div className="space-y-3 bg-[#0E1714] border border-[#1F2E29] rounded-xl p-4">
+                  <div className="space-y-1.5">
+                    <label className={labelClass}>Pautan URL Gambar Khas (Pilihan)</label>
+                    <input
+                      type="url"
+                      placeholder="https://example.com/gambar-banner.jpg (atau kosongkan untuk guna padanan pustaka)"
+                      value={storyContent.image_url || ""}
+                      onChange={(e) => updateBlockContent("STORY_HOOK", { image_url: e.target.value })}
+                      className={inputClass}
+                    />
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <label className={labelClass}>Cerita / Situasi Baharu</label>
+                    <textarea
+                      rows={3}
+                      placeholder="Tampal cerita atau situasi di sini (cth: Aina dan rakan-rakan mengira epal di gerai buah...)"
+                      className={inputClass}
+                      id="custom-story-input"
+                    />
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const el = document.getElementById("custom-story-input");
+                      const val = el ? el.value.trim() : "";
+                      if (!val) {
+                        toast({
+                          title: "Sila Masukkan Cerita",
+                          description: "Sila tampal atau taip cerita / situasi terlebih dahulu.",
+                          variant: "destructive"
+                        });
+                        return;
+                      }
+
+                      const text = val.toLowerCase();
+                      const kw = [];
+                      if (/epal|apple/i.test(text)) kw.push("epal", "buah");
+                      if (/rambutan/i.test(text)) kw.push("rambutan", "kebun");
+                      if (/guli/i.test(text)) kw.push("guli", "permainan");
+                      if (/wang|ringgit|duit/i.test(text)) kw.push("wang", "kedai");
+                      if (/tulis|buku|kertas/i.test(text)) kw.push("tulis", "buku");
+                      if (/kantin|makan/i.test(text)) kw.push("kantin", "makanan");
+                      if (/taman|padang/i.test(text)) kw.push("taman", "padang");
+
+                      updateBlockContent("STORY_HOOK", {
+                        story_text: val,
+                        context_keywords: kw.length > 0 ? kw : ["kssr", "pembelajaran"],
+                        image_prompt_enriched: `Detailed Malaysian children storybook illustration depicting: ${val}. Keywords: ${kw.join(", ")}. High quality 3D render watercolor.`
+                      });
+
+                      toast({
+                        title: "Ilustrasi Berjaya Dijana & Dipadankan!",
+                        description: `Cerita baharu diterima dan ilustrasi latar telah diselaraskan dengan kata kunci: [${kw.join(", ") || "umum"}].`
+                      });
+                      if (el) el.value = "";
+                    }}
+                    className="w-full py-2.5 px-4 rounded-xl bg-[#0F5132] hover:bg-[#146C43] text-white text-xs font-semibold flex items-center justify-center gap-2 transition-colors shadow-sm"
+                  >
+                    <Sparkles className="w-4 h-4" />
+                    Jana Ilustrasi untuk Cerita Ini
+                  </button>
+                </div>
               </div>
             </div>
           </div>

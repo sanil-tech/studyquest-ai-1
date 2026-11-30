@@ -10,6 +10,30 @@ import React from "react";
 // ============================================================================
 function MiniObjectIcon({ kind = "rambutan", size = 34 }) {
   switch (kind) {
+    case "marble_red":
+      return (
+        <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="15" fill="#EF4444" stroke="#991B1B" strokeWidth="2" />
+          <circle cx="14" cy="14" r="5" fill="#FCA5A5" opacity="0.8" />
+          <ellipse cx="23" cy="24" rx="3" ry="2" fill="#B91C1C" opacity="0.6" />
+        </svg>
+      );
+    case "marble_yellow":
+      return (
+        <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="15" fill="#FACC15" stroke="#A16207" strokeWidth="2" />
+          <circle cx="14" cy="14" r="5" fill="#FEF08A" opacity="0.8" />
+          <ellipse cx="23" cy="24" rx="3" ry="2" fill="#CA8A04" opacity="0.6" />
+        </svg>
+      );
+    case "marble_blue":
+      return (
+        <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="15" fill="#3B82F6" stroke="#1D4ED8" strokeWidth="2" />
+          <circle cx="14" cy="14" r="5" fill="#93C5FD" opacity="0.8" />
+          <ellipse cx="23" cy="24" rx="3" ry="2" fill="#1E40AF" opacity="0.6" />
+        </svg>
+      );
     case "rambutan":
       return (
         <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true">

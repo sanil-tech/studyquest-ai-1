@@ -5,7 +5,7 @@ import express from "express";
 import type { Request, Response } from "express";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { GoogleGenAI, ThinkingLevel } from "@google/genai";
+import { GoogleGenAI } from "@google/genai";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -14,8 +14,9 @@ const PORT = Number(process.env.PORT) || 3000;
 const IS_PROD = process.env.NODE_ENV === "production";
 
 const TTS_MODEL = "gemini-3.8-flash-tts";
+const TTS_FALLBACK_MODEL = "gemini-3.8-flash-lite-tts";
 const DRAFT_MODEL = "gemini-4-hydrogen";
-const DRAFT_FALLBACK_MODEL = "gemini-3.1-flash-lite";
+const MODEL_QUEUE = ["gemini-4-hydrogen", "gemini-3.1-flash-lite", "gemini-3.8-flash"];
 const TTS_CACHE_VERSION = "my-v3";
 const MAX_TEXT_LENGTH = 1200;
 const MAX_CACHE_ENTRIES = 80;
@@ -133,9 +134,10 @@ async function generateTeacherAudioWithRetry(
   let activeVoice = voiceName;
 
   for (let attempt = 0; attempt < 2; attempt++) {
+    const activeTtsModel = attempt === 0 ? TTS_MODEL : TTS_FALLBACK_MODEL;
     try {
       const response = await ai.models.generateContent({
-        model: TTS_MODEL,
+        model: activeTtsModel,
         contents: [
           {
             role: "user",
@@ -367,22 +369,18 @@ async function startServer() {
           ? body.systemInstruction.trim()
           : "Anda ialah Pakar Kurikulum KPM (KSSR Semakan & KSSM Malaysia) dan Pereka Instruksional StudyQuest AI. Sentiasa pulangkan objek JSON yang sah sahaja dalam Bahasa Melayu Malaysia yang tepat, mesra murid, visual-first, dan selaras 100% dengan DSKP rasmi.";
 
-      const modelQueue = [DRAFT_MODEL, DRAFT_FALLBACK_MODEL];
+      const modelQueue = MODEL_QUEUE;
       let lastErr: unknown;
 
       for (let i = 0; i < modelQueue.length; i++) {
         const activeModel = modelQueue[i];
         try {
-          const isPrimary = activeModel === DRAFT_MODEL;
           const response = await ai.models.generateContent({
             model: activeModel,
             contents: body.prompt,
             config: {
               systemInstruction,
               responseMimeType: "application/json",
-              ...(isPrimary
-                ? { thinkingConfig: { thinkingLevel: ThinkingLevel.LOW } }
-                : {}),
             },
           });
 
@@ -423,16 +421,17 @@ async function startServer() {
               : 0;
           const msg = err instanceof Error ? err.message : String(err);
           const retryable =
+            status === 404 ||
             status === 429 ||
             status === 500 ||
             status === 503 ||
             status === 0 ||
-            /503|UNAVAILABLE|high demand|RESOURCE_EXHAUSTED/i.test(msg);
+            /404|429|503|UNAVAILABLE|NOT_FOUND|RESOURCE_EXHAUSTED|quota|limit/i.test(msg);
           if (i < modelQueue.length - 1 && retryable) {
             console.warn(
-              `[/api/generate-lesson-draft] ${activeModel} sementara sibuk (${status || "err"}), beralih ke ${modelQueue[i + 1]}...`
+              `[/api/generate-lesson-draft] ${activeModel} gagal/sibuk (${status || msg}), beralih ke model seterusnya ${modelQueue[i + 1]}...`
             );
-            await new Promise((resolve) => setTimeout(resolve, 400));
+            await new Promise((resolve) => setTimeout(resolve, 300));
             continue;
           }
           throw err;
