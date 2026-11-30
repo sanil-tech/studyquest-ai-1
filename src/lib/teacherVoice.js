@@ -20,6 +20,7 @@ export const TEACHER_VOICES = [
 ];
 
 const VOICE_STORAGE_KEY = "studyquest_teacher_voice_id";
+const CLIENT_CACHE_VERSION = "my-v2";
 const MAX_CLIENT_CACHE = 40;
 
 const audioBytesCache = new Map(); // cacheKey -> { bytes: Uint8Array, mimeType: string }
@@ -359,8 +360,8 @@ function speakWithBrowserFallback(text, voiceId, ageTierId, seq, id) {
     const voices = window.speechSynthesis.getVoices() || [];
     const preferred =
       voices.find((v) => /ms[-_]?MY/i.test(v.lang)) ||
-      voices.find((v) => /^ms/i.test(v.lang)) ||
-      voices.find((v) => /id[-_]?ID/i.test(v.lang)) ||
+      voices.find((v) => /malay|melayu/i.test(v.name) && !/indonesia/i.test(v.name)) ||
+      voices.find((v) => /^ms\b/i.test(v.lang)) ||
       null;
 
     if (preferred) {
@@ -421,7 +422,7 @@ export async function speakAsTeacher({
   stopTeacherVoice();
   const seq = requestSeq;
   const voiceId = state.voiceId;
-  const cacheKey = `${voiceId}|${ageTierId}|${mode}|${preparedText}`;
+  const cacheKey = `${CLIENT_CACHE_VERSION}|${voiceId}|${ageTierId}|${mode}|${preparedText}`;
 
   const cached = audioBytesCache.get(cacheKey);
   if (cached) {

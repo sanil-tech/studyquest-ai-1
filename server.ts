@@ -14,6 +14,7 @@ const PORT = Number(process.env.PORT) || 3000;
 const IS_PROD = process.env.NODE_ENV === "production";
 
 const TTS_MODEL = "gemini-3.8-flash-lite-tts";
+const TTS_CACHE_VERSION = "my-v2";
 const MAX_TEXT_LENGTH = 1200;
 const MAX_CACHE_ENTRIES = 80;
 
@@ -56,14 +57,17 @@ function sanitizeForMalayTeacherSpeech(raw: string): string {
   return String(raw || "")
     .replace(/\bRM\s*(\d+(?:\.\d{1,2})?)/gi, "$1 ringgit")
     .replace(/\b(\d+)\s*sen\b/gi, "$1 sen")
+    .replace(/\b(\d+)\s*cm\b/gi, "$1 sentimeter")
+    .replace(/\b(\d+)\s*kg\b/gi, "$1 kilogram")
+    .replace(/\b(\d+)\s*ml\b/gi, "$1 mililiter")
     .replace(/\bSP\s*(\d+)\.(\d+)\.(\d+)\b/gi, "Standard Pembelajaran $1 titik $2 titik $3")
     .replace(/\bTP([1-6])\b/gi, "Tahap Penguasaan $1")
-    .replace(/\b1\/2\b/g, "satu perdua")
-    .replace(/\b1\/4\b/g, "satu perempat")
-    .replace(/\b2\/4\b/g, "dua perempat")
-    .replace(/\b3\/4\b/g, "tiga perempat")
-    .replace(/\b1\/3\b/g, "satu pertiga")
-    .replace(/\b2\/3\b/g, "dua pertiga")
+    .replace(/\b1\/2\b/g, "satu per dua")
+    .replace(/\b1\/4\b/g, "satu per empat")
+    .replace(/\b2\/4\b/g, "dua per empat")
+    .replace(/\b3\/4\b/g, "tiga per empat")
+    .replace(/\b1\/3\b/g, "satu per tiga")
+    .replace(/\b2\/3\b/g, "dua per tiga")
     .replace(/[−–—]/g, " tolak ")
     .replace(/\s-\s/g, " tolak ")
     .replace(/\+/g, " tambah ")
@@ -84,37 +88,43 @@ function buildTeacherStylePrompt(
   const isFemale = voiceId !== "cikgu_hakim";
   const voiceName = isFemale ? "Kore" : "Charon";
   const persona = isFemale
-    ? "Warm, gentle, natural Malaysian female school teacher"
-    : "Warm, patient, natural Malaysian male school teacher";
+    ? "Native Malaysian Malay female primary school teacher from Kuala Lumpur, Malaysia (warm DidikTV Malaysia cikgu voice)"
+    : "Native Malaysian Malay male primary school teacher from Kuala Lumpur, Malaysia (calm DidikTV Malaysia cikgu voice)";
+
+  const malaysianAccentAnchor =
+    "Speak strictly in authentic Peninsular Malaysian Bahasa Melayu (Kuala Lumpur / Selangor / Johor-Riau Malaysian accent — NEVER Indonesian or Jakarta accent). " +
+    "Use natural Malaysian Malay pronunciation: soften word-final open 'a' to a gentle Malaysian schwa 'e' sound (as in Malaysian speech for 'kita', 'ada', 'dua', 'tiga', 'lima', 'sama', 'cuba', 'siapa', 'semua', 'berapa'), " +
+    "use a soft, unrolled Malaysian 'r' (softening syllable-final 'r' in words like 'besar', 'nombor', 'gambar', 'belajar', 'dengar'), " +
+    "and maintain gentle, melodic Malaysian classroom cadence and warm intonation rather than crisp Indonesian rhythm.";
 
   let ageTone =
-    "speaking natural standard Bahasa Melayu clearly at a calm, unhurried, encouraging pace suitable for 7-year-old Year 1 children, with natural breathing and friendly phrasing";
+    "Speak clearly at a calm, unhurried, friendly pace suitable for 7-year-old Malaysian Year 1 pupils, with natural breathing and encouraging warmth.";
   if (ageTierId === "upper_primary") {
     ageTone =
-      "speaking natural standard Bahasa Melayu warmly, clearly, and engagingly for primary school students";
+      "Speak warmly, clearly, and engagingly at a comfortable classroom pace for Malaysian primary school students.";
   } else if (ageTierId === "secondary") {
     ageTone =
-      "speaking natural standard Bahasa Melayu calmly, clearly, and articulately at a steady conversational pace";
+      "Speak calmly, clearly, and articulately at a steady conversational pace suitable for Malaysian secondary school students.";
   }
 
   let modeNuance = "";
   if (mode === "story") {
     modeNuance =
-      "Use lively yet gentle storytelling expression, pausing naturally at commas and full stops so children enjoy listening.";
+      "Use lively yet gentle Malaysian storytelling expression, pausing naturally at commas and full stops so children enjoy listening.";
   } else if (mode === "quiz") {
     modeNuance =
-      "Read the question clearly with natural questioning inflection and pause briefly between the question and each answer option.";
+      "Read the question clearly with natural Malaysian questioning inflection and pause briefly between the question and each answer choice.";
   } else if (mode === "summary") {
     modeNuance =
-      "Speak reassuringly and clearly, emphasizing key points so students remember them easily.";
+      "Speak reassuringly and clearly, emphasizing key takeaway points so pupils remember them easily.";
   } else {
     modeNuance =
-      "Explain the lesson concept clearly step by step as if guiding a child beside their desk in a Malaysian classroom.";
+      "Explain the lesson concept step by step as if guiding a Malaysian pupil warmly beside their desk.";
   }
 
   return {
     voiceName,
-    style: `${persona} ${ageTone}. ${modeNuance} Sound completely human, natural, and conversational — never robotic.`,
+    style: `${persona}. ${malaysianAccentAnchor} ${ageTone} ${modeNuance} Sound completely human, natural, and genuinely Malaysian.`,
   };
 }
 
@@ -145,6 +155,7 @@ async function generateTeacherAudioWithRetry(
         config: {
           responseModalities: ["AUDIO"],
           speechConfig: {
+            languageCode: "ms-MY",
             voiceConfig: {
               prebuiltVoiceConfig: { voiceName },
             },
@@ -221,7 +232,7 @@ async function startServer() {
           ? body.mode
           : "note";
 
-      const cacheKey = `${voiceId}|${ageTierId}|${mode}|${cleanedText}`;
+      const cacheKey = `${TTS_CACHE_VERSION}|${voiceId}|${ageTierId}|${mode}|${cleanedText}`;
       const cached = ttsCache.get(cacheKey);
       if (cached) {
         res.json({
