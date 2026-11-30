@@ -446,9 +446,26 @@ export default async function(req: Request): Promise<Response> {
           model: "gemini_3_flash",
         });
 
+        let parsedContent: any = aiResponse;
+        if (typeof aiResponse === "string") {
+          let cleaned = aiResponse.trim();
+          if (cleaned.startsWith("```")) {
+            cleaned = cleaned.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "").trim();
+          }
+          try {
+            parsedContent = JSON.parse(cleaned);
+          } catch {
+            const firstBrace = cleaned.indexOf("{");
+            const lastBrace = cleaned.lastIndexOf("}");
+            if (firstBrace !== -1 && lastBrace > firstBrace) {
+              parsedContent = JSON.parse(cleaned.slice(firstBrace, lastBrace + 1));
+            }
+          }
+        }
+
         return Response.json({
           success: true,
-          content: aiResponse,
+          content: parsedContent,
         });
       } catch (llmErr: any) {
         return Response.json({ success: false, error: llmErr?.message || "Ralat penjanaan LLM" }, { status: 500 });

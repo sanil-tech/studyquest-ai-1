@@ -1,23 +1,45 @@
 // src/components/lesson/blocks/StoryHookBlock.jsx
 // Blok 1: Kisah Permulaan & Konteks Harian
-// Memaparkan ilustrasi tepat situasi cerita ATAU gambarajah visual cerita + suara guru semula jadi
+// Memaparkan ilustrasi banner cerita naratif yang diselaraskan dengan teks cerita + suara guru semula jadi
 
 import React from "react";
 import { BookOpen } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { personalize } from "@/lib/personalize";
-import MathVisualDiagram from "../MathVisualDiagram";
 import TeacherVoiceButton from "../TeacherVoiceButton";
-import mathArtImg from "@/assets/images/subject_matematik_art_1796042293773.jpg";
-import bahasaArtImg from "@/assets/images/subject_bahasa_art_1796042295022.jpg";
-import sainsArtImg from "@/assets/images/subject_sains_art_1796042294003.jpg";
+import imgKebunRambutan from "@/assets/images/story_t1_kebun_rambutan_1796045542756.jpg";
+import imgBerkasPuluh from "@/assets/images/story_t1_berkas_puluh_1796045544837.jpg";
+import imgKantinKaripap from "@/assets/images/story_t2_kantin_karipap_1796045543896.jpg";
+import imgPizaPecahan from "@/assets/images/story_t3_piza_pecahan_1796045545370.jpg";
+import imgKedaiBukuWang from "@/assets/images/story_t4_kedai_buku_wang_1796045546674.jpg";
+import imgKelasJamBentuk from "@/assets/images/story_t5_kelas_jam_bentuk_1796045547396.jpg";
 import sukuPenyuMascotImg from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
 
-function resolveFallbackBanner(content) {
+function resolveStoryBanner(content) {
+  const candidateImg = content?.image_url || content?.visual_url || "";
+  if (candidateImg && !candidateImg.startsWith("data:")) {
+    return candidateImg;
+  }
+  const combined = `${content?.topic || ""} ${content?.subtopic || ""} ${content?.story_text || ""}`.toLowerCase();
+  if (/(wang|beli|guli|ringgit|sen|kedai|harga|duit)/i.test(combined)) {
+    return imgKedaiBukuWang;
+  }
+  if (/(tambah|tolak|makan|kantin|karipap|biskut|jumlah|baki)/i.test(combined)) {
+    return imgKantinKaripap;
+  }
+  if (/(pecahan|piza|bahagian|potong|setengah|suku)/i.test(combined)) {
+    return imgPizaPecahan;
+  }
+  if (/(puluh|sa|bilang|ikat|batang|nombor|bundar|tempat)/i.test(combined)) {
+    return imgBerkasPuluh;
+  }
+  if (/(masa|waktu|jam|pukul|hari|bentuk|ruang)/i.test(combined)) {
+    return imgKelasJamBentuk;
+  }
   const subj = String(content?.subject || "").toLowerCase();
   if (subj.includes("sains")) return sainsArtImg;
   if (subj.includes("bahasa") || subj.includes("english")) return bahasaArtImg;
-  return mathArtImg;
+  return imgKebunRambutan;
 }
 
 export default function StoryHookBlock({
@@ -33,14 +55,7 @@ export default function StoryHookBlock({
   const dialogue = personalize(content.mascot_dialogue || "", studentName);
   const mascotName = mascot?.includes("Ejen") ? "Ejen Suku" : "Suku Penyu";
 
-  const candidateImg = content?.image_url || content?.visual_url || "";
-  const hasCustomStoryImage = Boolean(
-    candidateImg &&
-      !candidateImg.includes("pollinations.ai") &&
-      !candidateImg.startsWith("http")
-  );
-  const storyVisual = content?.story_visual || null;
-  const fallbackImg = resolveFallbackBanner(content);
+  const bannerImg = resolveStoryBanner(content);
 
   const bodyTextClass = ageTier?.bodyTextClass || "text-base leading-relaxed";
   const ageTierId = ageTier?.id || "early_primary";
@@ -55,72 +70,29 @@ export default function StoryHookBlock({
 
   return (
     <div className="bg-white border border-[#E2DED2] rounded-2xl overflow-hidden text-left">
-      {/* Visual Pembuka Cerita: Gambar ilustrasi tepat situasi ATAU gambarajah visual cerita */}
-      {hasCustomStoryImage ? (
-        <div className="relative h-56 sm:h-64 bg-[#EEF3EE] overflow-hidden">
-          <img
-            src={candidateImg}
-            alt={content.topic || "Ilustrasi situasi cerita"}
-            className="w-full h-full object-cover"
+      {/* Visual Banner Ilustrasi Cerita Naratif Mengikut Kandungan Cerita */}
+      <div className="relative h-56 sm:h-64 bg-[#EEF3EE] overflow-hidden">
+        <img
+          src={bannerImg}
+          alt={content.topic || "Ilustrasi situasi cerita"}
+          className="w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#10241A]/75 via-[#10241A]/15 to-transparent" />
+        <div className="absolute bottom-3.5 left-5 right-5 flex items-center justify-between gap-3">
+          <span className="text-xs font-semibold text-[#EAF4EE] flex items-center gap-1.5">
+            <BookOpen className="w-3.5 h-3.5" /> Kisah Permulaan
+          </span>
+          <TeacherVoiceButton
+            clipId="story-hook"
+            text={fullNarration}
+            studentName={studentName}
+            ageTierId={ageTierId}
+            mode="story"
+            label="Dengar Cerita"
+            variant="overlay"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#10241A]/75 via-[#10241A]/15 to-transparent" />
-          <div className="absolute bottom-3.5 left-5 right-5 flex items-center justify-between gap-3">
-            <span className="text-xs font-semibold text-[#EAF4EE] flex items-center gap-1.5">
-              <BookOpen className="w-3.5 h-3.5" /> Kisah Permulaan
-            </span>
-            <TeacherVoiceButton
-              clipId="story-hook"
-              text={fullNarration}
-              studentName={studentName}
-              ageTierId={ageTierId}
-              mode="story"
-              label="Dengar Cerita"
-              variant="overlay"
-            />
-          </div>
         </div>
-      ) : storyVisual ? (
-        <div className="bg-[#EEF5F0] border-b border-[#DCE9E0] p-4 sm:p-5 space-y-3">
-          <div className="flex items-center justify-between gap-3">
-            <span className="text-xs font-bold text-[#0F5132] flex items-center gap-1.5">
-              <BookOpen className="w-4 h-4" /> Kisah Permulaan
-            </span>
-            <TeacherVoiceButton
-              clipId="story-hook"
-              text={fullNarration}
-              studentName={studentName}
-              ageTierId={ageTierId}
-              mode="story"
-              label="Dengar Cerita"
-              variant="soft"
-            />
-          </div>
-          <MathVisualDiagram visual={storyVisual} />
-        </div>
-      ) : (
-        <div className="relative h-48 sm:h-56 bg-[#EEF3EE] overflow-hidden">
-          <img
-            src={fallbackImg}
-            alt={content.topic || "Ilustrasi pelajaran"}
-            className="w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#10241A]/75 via-[#10241A]/20 to-transparent" />
-          <div className="absolute bottom-3 left-5 right-5 flex items-center justify-between gap-3">
-            <span className="text-xs font-semibold text-[#EAF4EE] flex items-center gap-1.5">
-              <BookOpen className="w-3.5 h-3.5" /> Kisah Permulaan
-            </span>
-            <TeacherVoiceButton
-              clipId="story-hook"
-              text={fullNarration}
-              studentName={studentName}
-              ageTierId={ageTierId}
-              mode="story"
-              label="Dengar Cerita"
-              variant="overlay"
-            />
-          </div>
-        </div>
-      )}
+      </div>
 
       <div className="p-5 sm:p-6 space-y-4">
         {storyText && (
@@ -150,7 +122,7 @@ export default function StoryHookBlock({
             <div className="space-y-0.5">
               <span className="text-xs font-bold text-[#0F5132] block">{mascotName}</span>
               <p className={`${bodyTextClass} text-[#2D4036] italic`}>
-                "{dialogue}"
+                &ldquo;{dialogue}&rdquo;
               </p>
             </div>
           </div>

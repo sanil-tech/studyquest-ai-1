@@ -13,6 +13,7 @@ import imgKedaiBukuWang from "@/assets/images/story_t4_kedai_buku_wang_179604554
 import imgKelasJamBentuk from "@/assets/images/story_t5_kelas_jam_bentuk_1796045547396.jpg";
 import { MATEMATIK_TAHUN1_EXTRA_QUIZ_BANK } from "./matematikTahun1QuizBank";
 import { MATEMATIK_TAHUN1_POSTERS } from "./matematikTahun1Posters";
+import { getSPDetail } from "@/services/dskpRegistry";
 
 function buildKssrLesson({
   id,
@@ -35,6 +36,20 @@ function buildKssrLesson({
   badgeName,
   celebrationMessage
 }) {
+  // Selaraskan secara automatik dengan Taksonomi Rasmi DSKP (Single Source of Truth)
+  const officialSp = getSPDetail(spCode, {
+    subject: "Matematik",
+    year: "Tahun 1",
+    topic,
+    subtopic
+  });
+  const resolvedTopic = officialSp?.topic || topic;
+  const resolvedSubtopic = officialSp?.subtopic || subtopic;
+  const resolvedSkCode = officialSp?.sk_code || skCode;
+  const resolvedSkTitle = officialSp?.sk_title || skTitle;
+  const resolvedSpCode = officialSp?.sp_code || spCode;
+  const resolvedSpTitle = officialSp?.title || spTitle;
+
   return {
     id,
     schema_version: "2.0",
@@ -45,12 +60,12 @@ function buildKssrLesson({
       subject: "Matematik",
       grade: "Tahun 1",
       age_tier: "early_primary",
-      topic,
-      subtopic,
-      sk_code: skCode,
-      sk_title: skTitle,
-      sp_code: spCode,
-      sp_title: spTitle,
+      topic: resolvedTopic,
+      subtopic: resolvedSubtopic,
+      sk_code: resolvedSkCode,
+      sk_title: resolvedSkTitle,
+      sp_code: resolvedSpCode,
+      sp_title: resolvedSpTitle,
       title,
       mascot: "Suku Penyu",
       tp_level: tpLevel,
@@ -168,7 +183,7 @@ function buildKssrLesson({
 }
 
 export const KSSR_MATEMATIK_TAHUN_1_TOPICS = [
-  { number: 1, name: "Nombor Bulat hingga 100", domain: "Nombor dan Operasi" },
+  { number: 1, name: "Nombor hingga 100", domain: "Nombor dan Operasi" },
   { number: 2, name: "Tambah dan Tolak", domain: "Nombor dan Operasi" },
   { number: 3, name: "Pecahan", domain: "Nombor dan Operasi" },
   { number: 4, name: "Wang", domain: "Nombor dan Operasi" },
@@ -180,17 +195,17 @@ export const KSSR_MATEMATIK_TAHUN_1_TOPICS = [
 
 export const KSSR_MATEMATIK_TAHUN_1_LESSONS = [
   // ===========================================================================
-  // TOPIK 1A: NOMBOR BULAT HINGGA 100 — BANYAK DAN SEDIKIT (SP 1.1.1)
+  // TOPIK 1A: NOMBOR HINGGA 100 — BANYAK DAN SEDIKIT (SP 1.1.1)
   // ===========================================================================
   buildKssrLesson({
     id: "kssr-m1-t1-sp111",
     topicNumber: 1,
-    topic: "Nombor Bulat hingga 100",
+    topic: "Nombor hingga 100",
     subtopic: "Banyak dan Sedikit",
     skCode: "1.1",
     skTitle: "Kuantiti Secara Intuitif",
     spCode: "1.1.1",
-    spTitle: "Menyatakan kuantiti melalui perbandingan",
+    spTitle: "Menyatakan kuantiti secara membandingkan banyak atau sedikit, sama banyak atau tidak sama banyak",
     title: "Banding Kuantiti: Banyak, Sedikit dan Sama Banyak",
     tpLevel: "TP2",
     story: {
@@ -371,12 +386,12 @@ export const KSSR_MATEMATIK_TAHUN_1_LESSONS = [
   buildKssrLesson({
     id: "kssr-m1-t1-sp161",
     topicNumber: 1,
-    topic: "Nombor Bulat hingga 100",
-    subtopic: "Nilai Tempat",
+    topic: "Nombor hingga 100",
+    subtopic: "Kenali Nilai Tempat dan Nilai Digit",
     skCode: "1.6",
     skTitle: "Nilai Tempat",
     spCode: "1.6.1",
-    spTitle: "Menyatakan nilai tempat dan nilai digit bagi sebarang nombor",
+    spTitle: "Menyatakan nilai tempat (puluh dan sa) serta nilai digit bagi sebarang nombor hingga 100",
     title: "Kenali Nilai Tempat Puluh dan Sa (hingga 100)",
     tpLevel: "TP3",
     story: {
@@ -529,10 +544,10 @@ export const KSSR_MATEMATIK_TAHUN_1_LESSONS = [
   buildKssrLesson({
     id: "kssr-m1-t1-sp181",
     topicNumber: 1,
-    topic: "Nombor Bulat hingga 100",
-    subtopic: "Bundarkan Nombor",
+    topic: "Nombor hingga 100",
+    subtopic: "Kenali Bundar",
     skCode: "1.8",
-    skTitle: "Membundarkan Nombor",
+    skTitle: "Pembundaran",
     spCode: "1.8.1",
     spTitle: "Membundarkan nombor bulat kepada puluh terdekat",
     title: "Bundarkan Nombor kepada Puluh Terdekat",
@@ -676,12 +691,12 @@ export const KSSR_MATEMATIK_TAHUN_1_LESSONS = [
     id: "kssr-m1-t2-sp221",
     topicNumber: 2,
     topic: "Tambah dan Tolak",
-    subtopic: "Tambah Mudah",
+    subtopic: "Tambah Cepat",
     skCode: "2.2",
     skTitle: "Tambah dalam Lingkungan 100",
     spCode: "2.2.1",
-    spTitle: "Menambah dalam lingkungan fakta asas",
-    title: "Tambah Pantas dalam Lingkungan Fakta Asas (hingga 18)",
+    spTitle: "Menambah fakta asas dalam lingkungan 18",
+    title: "Tambah Cepat dalam Lingkungan Fakta Asas (hingga 18)",
     tpLevel: "TP2",
     story: {
       imageUrl: imgKantinKaripap,
@@ -807,12 +822,12 @@ export const KSSR_MATEMATIK_TAHUN_1_LESSONS = [
     id: "kssr-m1-t2-sp232",
     topicNumber: 2,
     topic: "Tambah dan Tolak",
-    subtopic: "Tolak Mudah",
+    subtopic: "Tolak Lagi",
     skCode: "2.3",
     skTitle: "Tolak dalam Lingkungan 100",
     spCode: "2.3.2",
-    spTitle: "Menolak dua nombor dalam lingkungan 100",
-    title: "Tolak Dua Nombor dalam Bentuk Lazim (hingga 100)",
+    spTitle: "Menolak dua nombor dengan kumpul semula dalam lingkungan 100",
+    title: "Tolak Lagi: Bentuk Lazim & Mengumpul Semula (hingga 100)",
     tpLevel: "TP3",
     story: {
       imageUrl: imgKedaiBukuWang,
@@ -1539,12 +1554,12 @@ export const KSSR_MATEMATIK_TAHUN_1_LESSONS = [
     id: "kssr-m1-t7-sp711",
     topicNumber: 7,
     topic: "Bentuk",
-    subtopic: "Bentuk 3D & 2D",
+    subtopic: "Bentuk 3D",
     skCode: "7.1",
-    skTitle: "Bentuk Tiga Dimensi (3D) dan Dua Dimensi (2D)",
+    skTitle: "Bentuk Tiga Dimensi",
     spCode: "7.1.1",
-    spTitle: "Menamakan bentuk kuboid, kubus, kon, piramid tapak segi empat sama, silinder dan sfera serta bentuk 2D",
-    title: "Kenali Bentuk 3D (Bongkah) dan Bentuk 2D (Rata)",
+    spTitle: "Menamakan bentuk kubus, kuboid, piramid, silinder, kon dan sfera",
+    title: "Kenali Bentuk 3D (dan Asas Bentuk 2D)",
     tpLevel: "TP2",
     story: {
       imageUrl: imgKelasJamBentuk,

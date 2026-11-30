@@ -1,6 +1,7 @@
 // src/lib/teacherVoice.js
 // Pengurus Audio Suara Guru Sebenar (Gemini Audio Generation via /api/tts + Storan Kekal Base44)
-// Menyokong kawalan penuh Main (Play), Jeda (Pause), Sambung (Resume), dan Ulang (Replay)
+// Menggunakan Gemini Audio (Aoede/Kore/Charon) secara eksklusif — TIADA lagi suara robotik pelayar (speechSynthesis).
+// Menyokong kawalan penuh Main (Play), Jeda (Pause), Sambung (Resume), dan Ulang (Replay).
 
 import { useEffect, useState } from "react";
 import { toast } from "@/components/ui/use-toast";
@@ -54,7 +55,7 @@ let currentClipId = null;
 let currentAudio = null;
 let currentAudioObjectUrl = null;
 let currentAbortController = null;
-let lastPlayRequest = null; // { id, text, studentName, ageTierId, mode }
+let lastPlayRequest = null;
 let requestSeq = 0;
 
 export function normalizeSpeechText(text = "", studentName = "Adik") {
@@ -275,7 +276,6 @@ function startBufferFromOffset(ctx, buffer, offsetSec, seq, id) {
 
   source.onended = () => {
     if (seq !== requestSeq) return;
-    // Hanya tukar kepada idle jika tidak sedang dijeda
     if (state.status === "paused") return;
     currentSourceNode = null;
     currentPausedOffset = 0;
@@ -323,18 +323,8 @@ export function pauseTeacherVoice() {
     try {
       currentAudio.pause();
       setState({ status: "paused" });
-      return;
     } catch {
       // Abaikan ralat pause
-    }
-  }
-
-  if (typeof window !== "undefined" && window.speechSynthesis && window.speechSynthesis.speaking) {
-    try {
-      window.speechSynthesis.pause();
-      setState({ status: "paused" });
-    } catch {
-      stopTeacherVoice();
     }
   }
 }
@@ -351,7 +341,7 @@ export async function resumeTeacherVoice() {
       startBufferFromOffset(ctx, currentAudioBuffer, currentPausedOffset, currentSeq, currentClipId);
       return;
     } catch {
-      // Teruskan ke sandaran
+      // Teruskan ke sandaran elemen <audio>
     }
   }
 
@@ -359,18 +349,8 @@ export async function resumeTeacherVoice() {
     try {
       setState({ status: "playing" });
       await currentAudio.play();
-      return;
     } catch {
       // Abaikan
-    }
-  }
-
-  if (typeof window !== "undefined" && window.speechSynthesis && window.speechSynthesis.paused) {
-    try {
-      window.speechSynthesis.resume();
-      setState({ status: "playing" });
-    } catch {
-      stopTeacherVoice();
     }
   }
 }
@@ -456,14 +436,6 @@ export function stopTeacherVoice() {
     currentAudioObjectUrl = null;
   }
 
-  if (typeof window !== "undefined" && window.speechSynthesis) {
-    try {
-      window.speechSynthesis.cancel();
-    } catch {
-      // Abaikan ralat speechSynthesis
-    }
-  }
-
   if (state.status !== "idle" || state.activeId !== null) {
     setState({ status: "idle", activeId: null });
   }
@@ -524,54 +496,88 @@ async function playAudioBytes(bytes, mimeType, seq, id) {
   await audio.play();
 }
 
-function speakWithBrowserFallback(text, voiceId, ageTierId, seq, id) {
-  if (typeof window === "undefined" || !window.speechSynthesis) {
-    setState({ status: "idle", activeId: null });
-    showVoiceError(
-      "Suara Tidak Disokong",
-      "Pelayar ini tidak menyokong main balik suara automatik."
-    );
-    return;
-  }
+async function requestGeminiAudioFromServer({
+  text,
+  voiceId,
+  ageTierId,
+  mode,
+  signal,
+}) {
+  const endpoints = ["/api/tts", "/api/teacher-voice"];
+  let lastError = null;
 
-  try {
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(text);
-    const voices = window.speechSynthesis.getVoices() || [];
-    const preferred =
-      voices.find((v) => /ms[-_]?MY/i.test(v.lang)) ||
-      voices.find((v) => /malay|melayu/i.test(v.name) && !/indonesia/i.test(v.name)) ||
-      voices.find((v) => /^ms\b/i.test(v.lang)) ||
-      null;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const endpoint = endpoints[attempt % endpoints.length];
+    try {
+      const response = await fetch(endpoint, {
+        method: "POST",
+        credentials: "same-origin",
+        cache: "no-store",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "audio/wav, application/json",
+        },
+        body: JSON.stringify({
+          text,
+          voiceId,
+          ageTierId,
+          mode,
+        }),
+        signal,
+      });
 
-    if (preferred) {
-      utterance.voice = preferred;
-      utterance.lang = preferred.lang;
-    } else {
-      utterance.lang = "ms-MY";
+      const contentType = (response.headers.get("content-type") || "").toLowerCase();
+
+      // Laluan pantas: terima binari WAV terus daripada pelayan Gemini TTS
+      if (response.ok && contentType.includes("audio/")) {
+        const buffer = await response.arrayBuffer();
+        if (buffer.byteLength > 44) {
+          return {
+            bytes: new Uint8Array(buffer),
+            mimeType: contentType.split(";")[0] || "audio/wav",
+          };
+        }
+      }
+
+      // Laluan JSON (serasi ke belakang atau ralat berstruktur)
+      if (contentType.includes("application/json")) {
+        const data = await response.json().catch(() => ({}));
+        if (response.ok && data?.audioBase64) {
+          return {
+            bytes: base64ToUint8Array(data.audioBase64),
+            mimeType: data.mimeType || "audio/wav",
+          };
+        }
+        const err = new Error(
+          data?.error || `Pelayan suara memulangkan ralat (HTTP ${response.status}).`
+        );
+        err.status = response.status;
+        throw err;
+      }
+
+      // Jika bukan audio dan bukan JSON (cth. 502/503/504 atau hos statik 404)
+      const err = new Error(
+        response.status === 404
+          ? "Pelayan suara Gemini (/api/tts) tidak ditemui pada hos ini. Sila terbitkan pelajaran dengan audio kekal Base44 terlebih dahulu."
+          : `Pelayan suara tidak memberi jawapan audio yang sah (HTTP ${response.status}).`
+      );
+      err.status = response.status;
+      err.retryable = response.status >= 500 || response.status === 404;
+      throw err;
+    } catch (err) {
+      if (err?.name === "AbortError") throw err;
+      lastError = err;
+      const shouldRetry =
+        attempt === 0 && (err instanceof TypeError || err?.retryable || err?.status >= 500);
+      if (shouldRetry) {
+        await new Promise((resolve) => setTimeout(resolve, 800));
+        continue;
+      }
+      throw err;
     }
-
-    utterance.rate = ageTierId === "early_primary" ? 0.88 : 0.96;
-    utterance.pitch = voiceId === "cikgu_hakim" ? 0.92 : 1.06;
-
-    utterance.onend = () => {
-      if (seq !== requestSeq) return;
-      setState({ status: "idle", activeId: null });
-    };
-    utterance.onerror = () => {
-      if (seq !== requestSeq) return;
-      setState({ status: "idle", activeId: null });
-    };
-
-    setState({ status: "playing", activeId: id });
-    window.speechSynthesis.speak(utterance);
-  } catch {
-    setState({ status: "idle", activeId: null });
-    showVoiceError(
-      "Suara Guru Tidak Berfungsi",
-      "Sila pastikan audio pelayar diaktifkan dan cuba tekan butang Dengar sekali lagi."
-    );
   }
+
+  throw lastError || new Error("Gagal menghubungi pelayan suara Gemini.");
 }
 
 export async function speakAsTeacher({
@@ -583,19 +589,16 @@ export async function speakAsTeacher({
 } = {}) {
   if (typeof window === "undefined") return;
 
-  // Jika klip yang sama sedang dijeda, sambung semula main balik
   if (state.activeId === id && state.status === "paused") {
     await resumeTeacherVoice();
     return;
   }
 
-  // Jika klip yang sama sedang dimainkan, jedakan
   if (state.activeId === id && state.status === "playing") {
     pauseTeacherVoice();
     return;
   }
 
-  // Jika klip yang sama sedang dimuatkan, hentikan
   if (state.activeId === id && state.status === "loading") {
     stopTeacherVoice();
     return;
@@ -608,7 +611,7 @@ export async function speakAsTeacher({
 
   lastPlayRequest = { id, text, studentName, ageTierId, mode };
 
-  // Buka kunci enjin audio SEGERAK di dalam klik pengguna (sebelum sebarang await)
+  // Buka kunci AudioContext SEGERAK di dalam klik pengguna (sebelum sebarang await)
   ensureUnlockedAudioContext();
 
   stopTeacherVoice();
@@ -653,62 +656,32 @@ export async function speakAsTeacher({
       }
     } catch (err) {
       if (err?.name === "AbortError" || seq !== requestSeq) return;
-      // Teruskan ke janaan masa nyata /api/tts
+      // Teruskan ke janaan masa nyata Gemini Audio (/api/tts)
     }
   }
 
-  // 3. Janaan masa nyata melalui Gemini Audio (/api/tts)
+  // 3. Janaan suara guru sebenar melalui Gemini Audio (/api/tts) — tiada suara robotik pelayar
   try {
-    const response = await fetch("/api/tts", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        text: preparedText,
-        voiceId,
-        ageTierId,
-        mode,
-      }),
+    const { bytes, mimeType } = await requestGeminiAudioFromServer({
+      text: preparedText,
+      voiceId,
+      ageTierId,
+      mode,
       signal: controller.signal,
     });
-
-    const contentType = response.headers.get("content-type") || "";
-    const isJson = contentType.includes("application/json");
-    const data = isJson ? await response.json().catch(() => ({})) : null;
 
     if (seq !== requestSeq) return;
     currentAbortController = null;
 
-    if (response.status === 404 || !isJson) {
-      speakWithBrowserFallback(preparedText, voiceId, ageTierId, seq, id);
-      return;
-    }
-
-    if (!response.ok || !data?.audioBase64) {
-      setState({ status: "idle", activeId: null });
-      showVoiceError(
-        "Suara Guru Tidak Dapat Dijana",
-        data?.error || "Perkhidmatan suara guru mengalami ralat sementara. Sila cuba lagi."
-      );
-      return;
-    }
-
-    const bytes = base64ToUint8Array(data.audioBase64);
-    const mimeType = data.mimeType || "audio/wav";
     rememberCachedAudio(exactHash, { bytes, mimeType });
     await playAudioBytes(bytes, mimeType, seq, id);
   } catch (err) {
     if (err?.name === "AbortError" || seq !== requestSeq) return;
     currentAbortController = null;
-
-    if (err instanceof TypeError) {
-      speakWithBrowserFallback(preparedText, voiceId, ageTierId, seq, id);
-      return;
-    }
-
     setState({ status: "idle", activeId: null });
     showVoiceError(
-      "Main Balik Suara Terganggu",
-      "Sila pastikan bunyi pelayar tidak disenyapkan dan tekan butang Dengar semula."
+      "Suara Guru Gemini Tidak Dapat Dimainkan",
+      err?.message || "Sambungan ke pelayan suara guru terganggu. Sila tekan Dengar sekali lagi."
     );
   }
 }

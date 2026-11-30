@@ -82,7 +82,7 @@ export function getTaxonomyTopics(curriculum = "KSSR Semakan", level = "Tahun 1"
     if (topics.length > 0) return Array.from(new Set(topics));
   }
 
-  return ["Nombor Bulat hingga 100", "Tambah dan Tolak", "Pecahan", "Wang"];
+  return ["Nombor hingga 100", "Tambah dan Tolak", "Pecahan", "Wang"];
 }
 
 /**

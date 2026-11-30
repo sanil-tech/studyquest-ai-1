@@ -1,68 +1,103 @@
 // src/services/lessonShellBuilder.js
 // Phase 1 of the Hybrid Pipeline: Deterministic Shell Assembly
-// Zero AI calls. System-owned lesson structure.
+// Zero AI calls. System-owned 8-block KSSR/KSSM lesson structure aligned with Pustaka KSSR standard.
 
 import { getPedagogyContext } from "./aiContentEngine.js";
 
 /**
+ * Resolves 3-tier age profile matching ageTierConfig.js.
+ * @param {string} grade
+ * @returns {"early_primary" | "upper_primary" | "secondary"}
+ */
+export function resolveAgeTier(grade = "Tahun 1") {
+  const g = String(grade || "Tahun 1").toLowerCase().trim();
+  if (g.includes("tingkatan") || g.includes("form")) {
+    return "secondary";
+  }
+  const numMatch = g.match(/\d+/);
+  const yearNum = numMatch ? parseInt(numMatch[0], 10) : 1;
+  if (yearNum <= 2) return "early_primary";
+  return "upper_primary";
+}
+
+/**
  * Resolves JUNIOR vs SENIOR mode from grade string.
+ * Tahun 1-3 → JUNIOR | Tahun 4-6 & Tingkatan 1-5 → SENIOR
  * @param {string} grade
  * @returns {"JUNIOR" | "SENIOR"}
  */
 function resolveMode(grade = "Tahun 1") {
-  const seniorGrades = ["Tahun 4", "Tahun 5", "Tahun 6"];
-  return seniorGrades.includes(grade) ? "SENIOR" : "JUNIOR";
+  const g = String(grade || "Tahun 1").toLowerCase().trim();
+  if (g.includes("tingkatan") || g.includes("form")) return "SENIOR";
+  const numMatch = g.match(/\d+/);
+  const yearNum = numMatch ? parseInt(numMatch[0], 10) : 1;
+  return yearNum >= 4 ? "SENIOR" : "JUNIOR";
 }
 
 /**
  * Resolves mascot identity based on mode.
- * JUNIOR → Suku Penyu 🐢 | SENIOR → Ejen Suku 🦊
+ * JUNIOR → Suku Penyu | SENIOR → Ejen Suku
  * @param {"JUNIOR" | "SENIOR"} mode
  * @returns {string}
  */
 function resolveMascot(mode) {
-  return mode === "SENIOR" ? "Ejen Suku 🦊" : "Suku Penyu 🐢";
+  return mode === "SENIOR" ? "Ejen Suku" : "Suku Penyu";
 }
 
 /**
  * WIDGET SEED DATA SCHEMAS
- * Defines the expected seed_data shape for each supported widget type.
- * AI must fill values conforming to these shapes.
- * Widgets not listed here fall back to a generic instruction-only schema.
+ * Exact prop shapes consumed by each implemented React widget in src/components/widgets/.
  */
 export const WIDGET_SEED_SCHEMAS = {
   base_ten_blocks: {
-    target_number: "integer (1-999)",
-    hint: "string — optional hint for the student"
+    target_number: "integer (11-99 untuk Tahun 1, atau 100-999 untuk Tahun 2-3)",
+    hint: "string — petunjuk ringkas Bahasa Melayu untuk murid membina Puluh dan Sa"
   },
   number_scale: {
-    left_val: "integer",
-    right_val: "integer",
+    left_val: "integer (contoh: 8)",
+    right_val: "integer (contoh: 5)",
     correct_relation: "LESS_THAN | GREATER_THAN | EQUAL"
   },
   fraction_slicer: {
-    target_fraction: "string e.g. '1/2', '1/4', '3/4'",
+    target_fraction: "string — salah satu daripada '1/2', '1/4', '2/4', '3/4'",
     shape_type: "circle | rectangle"
   },
   sentence_builder: {
-    target_sentence: "string — the correct sentence to build",
-    word_bank: "array of strings (optional extra distractor words)"
+    target_sentence: "string — ayat lengkap yang betul untuk disusun murid",
+    word_bank: ["array perkataan termasuk 1-2 perkataan pengganggu"]
   },
   drag_and_drop: {
-    items: "array of { id: string, label: string, category: string }",
-    targets: "array of { category: string, title: string }"
+    items: [
+      { id: "1", label: "Label item sebenar", category: "kod_kategori_a" },
+      { id: "2", label: "Label item sebenar", category: "kod_kategori_b" }
+    ],
+    targets: [
+      { category: "kod_kategori_a", title: "Tajuk Kumpulan A" },
+      { category: "kod_kategori_b", title: "Tajuk Kumpulan B" }
+    ]
   },
   matching_cards: {
-    pairs: "array of { left: string, right: string }"
+    pairs: [
+      { left: "Soalan / Istilah / Operasi 1", right: "Jawapan / Maksud Tepat 1" },
+      { left: "Soalan / Istilah / Operasi 2", right: "Jawapan / Maksud Tepat 2" },
+      { left: "Soalan / Istilah / Operasi 3", right: "Jawapan / Maksud Tepat 3" },
+      { left: "Soalan / Istilah / Operasi 4", right: "Jawapan / Maksud Tepat 4" }
+    ]
   },
   quiz_wheel: {
-    segments: "array of { label: string, question: string, options: string[], correct_index: number }"
+    questions: [
+      {
+        question: "Soalan cabaran pantas 1 berkaitan subtopik",
+        options: ["Pilihan 1", "Pilihan 2", "Pilihan 3"],
+        correct_index: 0,
+        explanation: "Penerangan ringkas mengapa jawapan ini betul"
+      }
+    ]
   }
 };
 
 /**
  * List of widget types that have real, implemented React components.
- * Lessons should only use these widgets for launch reliability.
  */
 export const SUPPORTED_WIDGETS = [
   "base_ten_blocks",
@@ -75,26 +110,74 @@ export const SUPPORTED_WIDGETS = [
 ];
 
 /**
- * Resolves the best widget type for a given subject/grade/topic.
- * Priority: pedagogyMapping.json → subject default → universal fallback.
- *
- * @param {string} subject
- * @param {string} grade
- * @param {string} topic
- * @returns {string} widget_type string
+ * Resolves the most pedagogically accurate widget type for a specific subtopic / SP.
+ * Subtopic & SP keywords take priority over broad topic defaults so every subtopic
+ * gets an authentic interactive widget (just like Pustaka KSSR).
  */
-function resolveWidgetType(subject, grade, topic) {
-  const pedagogyCtx = getPedagogyContext(subject, grade, topic);
-  const mapped = pedagogyCtx?.default_widget_type;
+export function resolveWidgetType(
+  subject = "Matematik",
+  grade = "Tahun 1",
+  topic = "",
+  subtopic = "",
+  spCode = "",
+  spDescription = ""
+) {
+  const subj = String(subject || "").toLowerCase();
+  const focus = `${subtopic} ${spDescription} ${topic}`.toLowerCase();
 
-  // If pedagogyMapping gives us a supported widget, use it
+  if (subj.includes("bahasa melayu") || subj.includes("english") || subj.includes("bahasa inggeris")) {
+    if (/(kosa kata|antonim|sinonim|padan|peribahasa|simpulan bahasa)/i.test(focus)) {
+      return "matching_cards";
+    }
+    if (/(golongan kata|kata nama|kata kerja|kata adjektif|klasifikasi|kumpul)/i.test(focus)) {
+      return "drag_and_drop";
+    }
+    return "sentence_builder";
+  }
+
+  if (subj.includes("sains")) {
+    if (/(kumpul|kelaskan|ciri|hidup|bukan hidup|magnet|tenggelam|timbul|asid|alkali)/i.test(focus)) {
+      return "drag_and_drop";
+    }
+    return "matching_cards";
+  }
+
+  if (subj.includes("matematik")) {
+    // 1. Pecahan
+    if (/(pecahan|perdua|perempat|setengah|suku|tiga suku|wajar|tak wajar)/i.test(focus)) {
+      return "fraction_slicer";
+    }
+    // 2. Banding kuantiti / lebih banyak / kurang / tertib
+    if (/(banyak atau sedikit|banding|lebih banyak|lebih sedikit|lebih besar|lebih kecil|sama banyak|kuantiti secara intuitif)/i.test(focus)) {
+      return "number_scale";
+    }
+    // 3. Nilai tempat, nilai digit, cerakin, komposisi puluh & sa (Tahun 1-3)
+    if (/(nilai tempat|nilai digit|puluh dan sa|cerakin|kombinasi nombor|kenali nombor|tulis nombor|membilang)/i.test(focus)) {
+      const ageTier = resolveAgeTier(grade);
+      return ageTier === "secondary" ? "matching_cards" : "base_ten_blocks";
+    }
+    // 4. Bundar / Pengelasan / Bentuk / Sukatan / Wang
+    if (/(bundar|bentuk 3d|bentuk 2d|kubus|kuboid|silinder|kon|sfera|piramid|panjang|jisim|isi padu|berat|ringan|syiling|wang kertas|sumber wang|simpanan)/i.test(focus)) {
+      return "drag_and_drop";
+    }
+    // 5. Data / Piktograf / Penyelesaian masalah / Wang harian
+    if (/(piktograf|gundal|data|selesaikan masalah|reka cerita|belanja|tukar wang)/i.test(focus)) {
+      return "quiz_wheel";
+    }
+    // 6. Tambah, Tolak, Darab, Bahagi, Masa, Pola nombor
+    if (/(tambah|tolak|darab|bahagi|masa|waktu|jam|hari|bulan|pola|anggaran|turutan|susun)/i.test(focus)) {
+      return "matching_cards";
+    }
+  }
+
+  const pedagogyCtx = getPedagogyContext(subject, grade, topic || spDescription);
+  const mapped = pedagogyCtx?.default_widget_type;
   if (mapped && SUPPORTED_WIDGETS.includes(mapped)) {
     return mapped;
   }
 
-  // Subject-level defaults for unsupported/missing widget mappings
   const subjectDefaults = {
-    Matematik: "base_ten_blocks",
+    Matematik: "matching_cards",
     Sains: "drag_and_drop",
     "Bahasa Melayu": "sentence_builder",
     English: "sentence_builder"
@@ -133,21 +216,7 @@ const BLOCK_TYPES = [
 ];
 
 /**
- * Builds a complete, empty 8-block lesson shell.
- *
- * This is Phase 1 of the Hybrid Pipeline.
- * Zero AI calls. All structural decisions are deterministic.
- * The returned shell has empty content fields marked for AI fill.
- *
- * @param {object} params
- * @param {string} params.subject - e.g. "Matematik"
- * @param {string} params.grade - e.g. "Tahun 1"
- * @param {string} params.sk_code - e.g. "1.1"
- * @param {string} params.sp_code - e.g. "1.1.1"
- * @param {string} params.sp_description - e.g. "Menyatakan kuantiti secara membandingkan banyak atau sedikit"
- * @param {string} params.topic - e.g. "Nombor hingga 100"
- * @param {string} params.target_tp - e.g. "TP3"
- * @returns {object} Complete lesson shell with empty AI_FILL content fields
+ * Builds a complete, empty 8-block lesson shell aligned with Pustaka KSSR standard.
  */
 export function buildLessonShell({
   subject = "Matematik",
@@ -157,35 +226,49 @@ export function buildLessonShell({
   sp_code = "1.1.1",
   sp_description = "",
   topic = "",
+  subtopic = "",
   target_tp = "TP3"
 }) {
   const mode = resolveMode(grade);
+  const ageTier = resolveAgeTier(grade);
   const mascot = resolveMascot(mode);
-  const widgetType = resolveWidgetType(subject, grade, topic || sp_description);
+  const widgetType = resolveWidgetType(subject, grade, topic, subtopic, sp_code, sp_description);
   const pedagogyCtx = getPedagogyContext(subject, grade, topic || sp_description);
 
-  // Calculate totals for the MISSION_COMPLETE block
   const totalXp = REWARD_SCHEDULE.reduce((sum, r) => sum + r.xp, 0);
   const totalCoins = REWARD_SCHEDULE.reduce((sum, r) => sum + r.coins, 0);
 
-  const lessonId = `lesson_${sp_code.replace(/\./g, "_")}_${Date.now()}`;
+  const slugSub = String(subtopic || "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "_")
+    .replace(/^_|_$/g, "")
+    .slice(0, 24);
+  const lessonId = `lesson_${sp_code.replace(/\./g, "_")}${slugSub ? `_${slugSub}` : ""}_${Date.now()}`;
+  const bankId = `ai-${String(subject).toLowerCase().slice(0, 3)}-${sp_code.replace(/\./g, "")}${slugSub ? `-${slugSub}` : ""}`;
 
   const shell = {
     version: "2.0",
+    schema_version: "2.0",
+    curriculum: String(grade).startsWith("Tingkatan") ? "KSSM" : "KSSR Semakan",
     lesson_id: lessonId,
     metadata: {
       subject,
       grade,
+      age_tier: ageTier,
       sk_code,
       sk_title: sk_title || "",
       sp_code,
+      sp_title: sp_description || topic,
       sp_description: sp_description || topic,
       topic: topic || sp_description,
+      subtopic: subtopic || sk_title || topic,
       target_tp,
+      tp_level: target_tp,
       mode,
       mascot,
       widget_type: widgetType,
-      estimated_duration_minutes: mode === "JUNIOR" ? 20 : 25,
+      recommended_widget: widgetType,
+      estimated_duration_minutes: ageTier === "early_primary" ? 15 : ageTier === "upper_primary" ? 20 : 25,
       pedagogy_context: pedagogyCtx
         ? {
             teaching_strategy: Array.isArray(pedagogyCtx.teaching_strategy)
@@ -208,74 +291,96 @@ export function buildLessonShell({
 
       const block = {
         block_number: blockNumber,
+        block_order: blockNumber,
         block_type: blockType,
+        status: "filled",
         xp_reward: reward.xp,
         coin_reward: reward.coins,
-        content: {} // AI fills this in Phase 2
+        content: {}
       };
 
-      // Pre-populate system-determined fields within content
       switch (blockType) {
         case "STORY_HOOK":
+          block.title = "Kisah Permulaan";
           block.content = {
-            story_text: "",        // AI_FILL
-            mascot_dialogue: "",   // AI_FILL
-            tts_script: ""         // AI_FILL
+            story_text: "",
+            help_continuation: "",
+            mascot_dialogue: "",
+            tts_script: "",
+            image_url: "",
+            subject,
+            grade,
+            topic: topic || sp_description
           };
           break;
 
         case "LEARNING_OBJECTIVE":
+          block.title = "Objektif Pembelajaran";
           block.content = {
-            i_can_statement: "",   // AI_FILL
-            tp_badge: target_tp    // SYSTEM
+            i_can_statement: "",
+            tp_badge: target_tp,
+            sp_code,
+            sp_title: sp_description || topic
           };
           break;
 
         case "CONCEPT_CPA":
+          block.title = "Nota Konsep (CPA)";
           block.content = {
-            concrete: { title: "", explanation: "", visual_prompt: "" },   // AI_FILL
-            pictorial: { title: "", explanation: "", visual_prompt: "" },  // AI_FILL
-            abstract: { title: "", explanation: "", key_term: "", key_definition: "" }  // AI_FILL
+            concrete: { title: "", explanation: "", visual: null },
+            pictorial: { title: "", explanation: "", visual: null },
+            abstract: { title: "", explanation: "", key_term: "", key_definition: "" }
           };
           break;
 
         case "WORKED_EXAMPLE":
+          block.title = "Contoh Langkah demi Langkah";
           block.content = {
-            problem_statement: "",    // AI_FILL
-            solution_steps: [],       // AI_FILL
-            common_mistake: "",       // AI_FILL
-            correct_reasoning: ""     // AI_FILL
+            problem_statement: "",
+            visual: null,
+            solution_steps: [],
+            common_mistake: "",
+            correct_reasoning: ""
           };
           break;
 
         case "INTERACTIVE_PRACTICE":
+          block.title = "Latihan Interaktif";
           block.content = {
-            widget_type: widgetType,  // SYSTEM (from pedagogyMapping)
-            instruction: "",          // AI_FILL
-            seed_data: {}             // AI_FILL (must match WIDGET_SEED_SCHEMAS[widgetType])
+            widget_type: widgetType,
+            instruction: "",
+            seed_data: {}
           };
           break;
 
         case "KNOWLEDGE_CHECK":
+          block.title = "Ujian Penguasaan PBD";
           block.content = {
-            questions: []  // AI_FILL: 3-5 question objects
+            bank_id: bankId,
+            quiz_round_size: 5,
+            questions: []
           };
           break;
 
         case "KEY_TAKEAWAY":
+          block.title = "Rumusan & Kad Imbas";
           block.content = {
-            summary_points: [],  // AI_FILL: exactly 3 strings
-            memory_tip: "",      // AI_FILL
-            flashcards: []       // AI_FILL: 2-3 { term, definition } objects
+            topic_title: subtopic || sp_description || topic,
+            sp_code,
+            poster: null,
+            summary_points: [],
+            memory_tip: "",
+            flashcards: []
           };
           break;
 
         case "MISSION_COMPLETE":
+          block.title = "Tamat Pelajaran";
           block.content = {
-            celebration_message: "",  // AI_FILL
-            badge_name: "",           // AI_FILL
-            total_xp: totalXp,       // SYSTEM: calculated
-            total_coins: totalCoins   // SYSTEM: calculated
+            celebration_message: "",
+            badge_name: "",
+            total_xp: totalXp,
+            total_coins: totalCoins
           };
           break;
 
@@ -292,10 +397,6 @@ export function buildLessonShell({
 
 /**
  * Validates a completed lesson shell (after AI fill) against content constraints.
- * This is NOT JSON Schema validation — it checks semantic quality.
- *
- * @param {object} shell - The lesson shell with AI-filled content
- * @returns {{ valid: boolean, errors: string[], warnings: string[] }}
  */
 export function validateLessonShell(shell) {
   const errors = [];
@@ -315,7 +416,6 @@ export function validateLessonShell(shell) {
     return { valid: false, errors, warnings };
   }
 
-  // Block-level validation
   shell.blocks.forEach((block, idx) => {
     const expectedType = BLOCK_TYPES[idx];
     if (block.block_type !== expectedType) {
@@ -372,12 +472,14 @@ export function validateLessonShell(shell) {
 
       case "KNOWLEDGE_CHECK":
         if (!Array.isArray(c.questions) || c.questions.length < 3) {
-          errors.push(`KNOWLEDGE_CHECK: Mesti ada 3-5 soalan. Ditemui: ${c.questions?.length || 0}`);
+          errors.push(`KNOWLEDGE_CHECK: Mesti ada sekurang-kurangnya 3 soalan (sasaran 10). Ditemui: ${c.questions?.length || 0}`);
+        } else if (c.questions.length < 10) {
+          warnings.push(`KNOWLEDGE_CHECK: Dijana ${c.questions.length} soalan (sasaran bank PBD penuh ialah 10 soalan).`);
         }
         c.questions?.forEach((q, qIdx) => {
           if (!q.stem) errors.push(`KNOWLEDGE_CHECK: Soalan ${qIdx + 1} tiada stem`);
           if (!Array.isArray(q.options) || q.options.length < 3) {
-            errors.push(`KNOWLEDGE_CHECK: Soalan ${qIdx + 1} mesti ada 3+ pilihan`);
+            errors.push(`KNOWLEDGE_CHECK: Soalan ${qIdx + 1} mesti ada 3-4 pilihan`);
           }
           if (q.correct_index === undefined || q.correct_index === null) {
             errors.push(`KNOWLEDGE_CHECK: Soalan ${qIdx + 1} tiada correct_index`);
@@ -387,10 +489,13 @@ export function validateLessonShell(shell) {
 
       case "KEY_TAKEAWAY":
         if (!Array.isArray(c.summary_points) || c.summary_points.length < 3) {
-          errors.push("KEY_TAKEAWAY: Mesti ada tepat 3 summary_points");
+          errors.push("KEY_TAKEAWAY: Mesti ada 3 summary_points");
         }
         if (!Array.isArray(c.flashcards) || c.flashcards.length < 2) {
-          errors.push("KEY_TAKEAWAY: Mesti ada 2+ flashcards");
+          errors.push("KEY_TAKEAWAY: Mesti ada 2-3 flashcards");
+        }
+        if (!c.poster || !c.poster.posterTitle) {
+          warnings.push("KEY_TAKEAWAY: poster rumusan tidak lengkap");
         }
         break;
 
@@ -405,7 +510,6 @@ export function validateLessonShell(shell) {
     }
   });
 
-  // Content quality checks — detect placeholder/generic text
   const BANNED_PATTERNS = [
     /Pilihan A \(Jawapan Tepat\)/i,
     /Pilihan B \(Kurang Tepat\)/i,
@@ -413,7 +517,7 @@ export function validateLessonShell(shell) {
     /Kategori \d/i,
     /Penerangan konsep asas/i,
     /Belajar tajuk ini/i,
-    /\$\{.*?\}/  // Unreplaced template variables
+    /\$\{.*?\}/
   ];
 
   const allText = JSON.stringify(shell.blocks);
@@ -432,10 +536,6 @@ export function validateLessonShell(shell) {
 
 /**
  * Returns the widget seed data schema for a given widget type.
- * Used by AI content filler to know what shape seed_data should be.
- *
- * @param {string} widgetType
- * @returns {object|null}
  */
 export function getWidgetSeedSchema(widgetType) {
   return WIDGET_SEED_SCHEMAS[widgetType] || null;

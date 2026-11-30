@@ -1,35 +1,364 @@
 // src/services/aiContentFiller.js
-// Phase 2 of the Hybrid Pipeline: AI Content Fill
-// Single focused LLM call. AI fills content, never structure.
+// Phase 2 of the Hybrid Pipeline: AI Content Fill (Diselaraskan dengan Standard Pustaka KSSR Rasmi)
+// Menjana draf 8 blok lengkap: Kisah Harian Malaysia + Visual SVG MathVisualDiagram +
+// Nota CPA (Konkrit-Bergambar-Abstrak) + Contoh Terbimbing + Latihan Interaktif tepat subtopik +
+// Bank 10 Soalan PBD Bergambar + Poster Rumusan Bilik Darjah + 3 Kad Imbas Interaktif.
 
 import { base44 } from "../api/base44Client.js";
-import { buildLessonShell, validateLessonShell, getWidgetSeedSchema, SUPPORTED_WIDGETS } from "./lessonShellBuilder.js";
+import {
+  buildLessonShell,
+  validateLessonShell,
+  getWidgetSeedSchema,
+  resolveAgeTier
+} from "./lessonShellBuilder.js";
+
+const ALLOWED_VISUAL_TYPES = new Set([
+  "compare_groups",
+  "place_value_blocks",
+  "number_line_hill",
+  "ten_frame_add",
+  "vertical_subtraction",
+  "fraction_visual",
+  "money_visual",
+  "analog_clock",
+  "measure_visual",
+  "shapes_visual",
+  "pictograph_visual"
+]);
+
+const ALLOWED_MINI_ICONS = new Set([
+  "rambutan",
+  "apple",
+  "ball_yellow",
+  "ball_green",
+  "duck",
+  "chicken",
+  "candy",
+  "banana",
+  "watermelon",
+  "cat",
+  "fish",
+  "rabbit",
+  "pencil_red",
+  "pencil_blue"
+]);
+
+const ALLOWED_MONEY_CODES = new Set([
+  "5sen",
+  "10sen",
+  "20sen",
+  "50sen",
+  "RM1",
+  "RM5",
+  "RM10"
+]);
+
+const ALLOWED_SHAPES = new Set([
+  "kubus",
+  "kuboid",
+  "silinder",
+  "kon",
+  "piramid",
+  "sfera",
+  "segi_empat_sama",
+  "segi_empat_tepat",
+  "segi_tiga",
+  "bulatan"
+]);
+
+const ALLOWED_THEMES = new Set(["emerald", "sky", "amber", "coral", "teal", "plum"]);
 
 /**
- * Builds the AI prompt that fills content for a pre-built lesson shell.
- * The prompt is hyper-focused: AI receives the exact JSON shape it must return,
- * with clear instructions for each field. No structural decisions.
+ * Membersihkan & menormalkan objek `visual` agar 100% selamat dirender oleh MathVisualDiagram.jsx
+ * (tiada rajah rosak, nilai luar julat, atau kod ikon tidak sah).
+ */
+export function sanitizeVisualObject(raw) {
+  if (!raw || typeof raw !== "object" || !ALLOWED_VISUAL_TYPES.has(raw.type)) {
+    return null;
+  }
+
+  const caption = typeof raw.caption === "string" ? raw.caption.trim() : "";
+
+  switch (raw.type) {
+    case "compare_groups": {
+      const topCount = Math.max(1, Math.min(10, Number(raw.topCount) || 5));
+      const bottomCount = Math.max(1, Math.min(10, Number(raw.bottomCount) || 3));
+      const topItem = ALLOWED_MINI_ICONS.has(raw.topItem) ? raw.topItem : "apple";
+      const bottomItem = ALLOWED_MINI_ICONS.has(raw.bottomItem) ? raw.bottomItem : topItem;
+      return {
+        type: "compare_groups",
+        topLabel: String(raw.topLabel || "Kumpulan A"),
+        topCount,
+        topItem,
+        bottomLabel: String(raw.bottomLabel || "Kumpulan B"),
+        bottomCount,
+        bottomItem,
+        showPairing: raw.showPairing !== false,
+        ...(caption ? { caption } : {})
+      };
+    }
+
+    case "place_value_blocks": {
+      const tens = Math.max(0, Math.min(9, Number(raw.tens) || 0));
+      const ones = Math.max(0, Math.min(9, Number(raw.ones) || 0));
+      if (tens === 0 && ones === 0) return null;
+      const highlight = ["tens", "ones", "none"].includes(raw.highlight) ? raw.highlight : "none";
+      return {
+        type: "place_value_blocks",
+        tens,
+        ones,
+        highlight,
+        showTotal: raw.showTotal !== false,
+        ...(caption ? { caption } : {})
+      };
+    }
+
+    case "number_line_hill": {
+      const target = Math.max(1, Math.min(99, Number(raw.target) || 27));
+      const rawStart = Number(raw.start);
+      const start = Number.isFinite(rawStart)
+        ? Math.floor(rawStart / 10) * 10
+        : Math.floor(target / 10) * 10;
+      return {
+        type: "number_line_hill",
+        start: Math.max(0, Math.min(90, start)),
+        target,
+        showArrow: raw.showArrow !== false,
+        ...(caption ? { caption } : {})
+      };
+    }
+
+    case "ten_frame_add": {
+      const a = Math.max(1, Math.min(10, Number(raw.a) || 7));
+      const b = Math.max(1, Math.min(10, Number(raw.b) || 5));
+      return {
+        type: "ten_frame_add",
+        a,
+        b,
+        showAnswer: raw.showAnswer !== false,
+        hideSecond: Boolean(raw.hideSecond),
+        ...(caption ? { caption } : {})
+      };
+    }
+
+    case "vertical_subtraction": {
+      let top = Math.max(2, Math.min(99, Number(raw.top) || 45));
+      let bottom = Math.max(1, Math.min(98, Number(raw.bottom) || 12));
+      if (bottom > top) [top, bottom] = [bottom, top];
+      return {
+        type: "vertical_subtraction",
+        top,
+        bottom,
+        showAnswer: Boolean(raw.showAnswer),
+        ...(caption ? { caption } : {})
+      };
+    }
+
+    case "fraction_visual": {
+      const items = Array.isArray(raw.items)
+        ? raw.items
+            .slice(0, 4)
+            .map((it) => {
+              const denom = [2, 3, 4].includes(Number(it?.denominator)) ? Number(it.denominator) : 4;
+              const numer = Math.max(1, Math.min(denom, Number(it?.numerator) || 1));
+              return {
+                numerator: numer,
+                denominator: denom,
+                unequal: Boolean(it?.unequal),
+                label: String(it?.label || `${numer}/${denom}`)
+              };
+            })
+        : [];
+      if (items.length === 0) return null;
+      return {
+        type: "fraction_visual",
+        items,
+        ...(caption ? { caption } : {})
+      };
+    }
+
+    case "money_visual": {
+      const items = Array.isArray(raw.items)
+        ? raw.items.filter((code) => ALLOWED_MONEY_CODES.has(String(code))).slice(0, 8)
+        : [];
+      if (items.length === 0) return null;
+      return {
+        type: "money_visual",
+        items,
+        ...(caption ? { caption } : {})
+      };
+    }
+
+    case "analog_clock": {
+      const clocks = Array.isArray(raw.clocks) && raw.clocks.length > 0
+        ? raw.clocks.slice(0, 3).map((c) => ({
+            hour: Math.max(1, Math.min(12, Number(c?.hour) || 3)),
+            minute: [0, 15, 30, 45].includes(Number(c?.minute)) ? Number(c.minute) : 0,
+            label: String(c?.label || "")
+          }))
+        : [
+            {
+              hour: Math.max(1, Math.min(12, Number(raw.hour) || 3)),
+              minute: [0, 15, 30, 45].includes(Number(raw.minute)) ? Number(raw.minute) : 0,
+              label: String(raw.label || "")
+            }
+          ];
+      return {
+        type: "analog_clock",
+        clocks,
+        ...(caption ? { caption } : {})
+      };
+    }
+
+    case "measure_visual": {
+      const mode = ["length_clips", "balance_scale", "volume_cups"].includes(raw.mode)
+        ? raw.mode
+        : "length_clips";
+      if (mode === "balance_scale") {
+        return {
+          type: "measure_visual",
+          mode,
+          leftLabel: String(raw.leftLabel || "Objek Berat"),
+          rightLabel: String(raw.rightLabel || "Objek Ringan"),
+          ...(caption ? { caption } : {})
+        };
+      }
+      if (mode === "volume_cups") {
+        return {
+          type: "measure_visual",
+          mode,
+          bottles: Math.max(1, Math.min(3, Number(raw.bottles) || 1)),
+          cups: Math.max(1, Math.min(10, Number(raw.cups) || 5)),
+          ...(caption ? { caption } : {})
+        };
+      }
+      return {
+        type: "measure_visual",
+        mode: "length_clips",
+        labelTop: String(raw.labelTop || "Pensel"),
+        clipsTop: Math.max(1, Math.min(9, Number(raw.clipsTop) || 6)),
+        labelBottom: String(raw.labelBottom || "Pemadam"),
+        clipsBottom: Math.max(0, Math.min(9, Number(raw.clipsBottom) || 0)),
+        ...(caption ? { caption } : {})
+      };
+    }
+
+    case "shapes_visual": {
+      const shapes = Array.isArray(raw.shapes)
+        ? raw.shapes
+            .filter((s) => ALLOWED_SHAPES.has(String(s?.shape)))
+            .slice(0, 6)
+            .map((s) => ({
+              shape: String(s.shape),
+              label: String(s.label || s.shape)
+            }))
+        : [];
+      if (shapes.length === 0) return null;
+      return {
+        type: "shapes_visual",
+        shapes,
+        ...(caption ? { caption } : {})
+      };
+    }
+
+    case "pictograph_visual": {
+      const rows = Array.isArray(raw.rows)
+        ? raw.rows.slice(0, 5).map((r) => ({
+            label: String(r?.label || "Item"),
+            count: Math.max(1, Math.min(10, Number(r?.count) || 3)),
+            icon: ALLOWED_MINI_ICONS.has(r?.icon) ? r.icon : "apple",
+            hideCount: Boolean(r?.hideCount)
+          }))
+        : [];
+      if (rows.length === 0) return null;
+      return {
+        type: "pictograph_visual",
+        title: String(raw.title || "Piktograf"),
+        rows,
+        showTally: Boolean(raw.showTally),
+        legend: String(raw.legend || "1 gambar mewakili 1 murid")
+      };
+    }
+
+    default:
+      return null;
+  }
+}
+
+/**
+ * Membersihkan emoji & simbol pelik daripada skrip suara cikgu (Gemini TTS Cikgu Aisyah / Hakim).
+ */
+function cleanSpeechText(str) {
+  return String(str || "")
+    .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/**
+ * Rujukan katalog 11 gambarajah SVG MathVisualDiagram untuk Matematik.
+ */
+function buildMathVisualGuide() {
+  return `
+KATALOG GAMBARAJAH VISUAL SVG (WAJIB GUNA UNTUK MATEMATIK):
+Setiap objek "visual" / "story_visual" / "heroVisual" MESTI memilih SATU daripada 11 jenis sah di bawah mengikut kesesuaian subtopik (jangan reka jenis baharu!):
+1. "compare_groups": {"type":"compare_groups","topLabel":"Bakul Aina","topCount":8,"topItem":"rambutan","bottomLabel":"Bakul Adam","bottomCount":5,"bottomItem":"rambutan","showPairing":true,"caption":"..."}
+   - topItem/bottomItem SAH SAHAJA: "rambutan","apple","ball_yellow","ball_green","duck","chicken","candy","banana","watermelon","cat","fish","rabbit","pencil_red","pencil_blue" (count 1-10)
+2. "place_value_blocks": {"type":"place_value_blocks","tens":3,"ones":4,"highlight":"tens","showTotal":true,"caption":"34 = 3 Puluh (30) + 4 Sa (4)"}
+   - tens: 0-9, ones: 0-9, highlight: "tens" | "ones" | "none"
+3. "number_line_hill": {"type":"number_line_hill","start":20,"target":27,"showArrow":true,"caption":"..."}
+   - start: gandaan 10 (0..90), target: nombor dalam julat start..start+10
+4. "ten_frame_add": {"type":"ten_frame_add","a":8,"b":6,"showAnswer":true,"caption":"..."}
+   - a: 1-10, b: 1-10 (terbaik untuk tambah fakta asas, kombinasi 10 & Rakan 10)
+5. "vertical_subtraction": {"type":"vertical_subtraction","top":52,"bottom":17,"showAnswer":false,"caption":"..."}
+   - top >= bottom (1..99), showAnswer: true untuk nota/poster, false untuk soalan kuiz!
+6. "fraction_visual": {"type":"fraction_visual","items":[{"numerator":1,"denominator":2,"unequal":false,"label":"1/2 Setengah"}],"caption":"..."}
+   - denominator: 2, 3, atau 4 (1 hingga 4 item)
+7. "money_visual": {"type":"money_visual","items":["50sen","20sen","RM1"],"caption":"..."}
+   - kod SAH SAHAJA: "5sen","10sen","20sen","50sen","RM1","RM5","RM10"
+8. "analog_clock": {"type":"analog_clock","clocks":[{"hour":3,"minute":0,"label":"Pukul 3:00"}],"caption":"..."}
+   - hour: 1-12, minute: 0, 15, 30, atau 45
+9. "measure_visual":
+   - panjang: {"type":"measure_visual","mode":"length_clips","labelTop":"Pensel","clipsTop":6,"labelBottom":"Pemadam","clipsBottom":3,"caption":"..."}
+   - jisim: {"type":"measure_visual","mode":"balance_scale","leftLabel":"Tembikai","rightLabel":"Epal","caption":"Sebelah kiri lebih berat"}
+   - isi padu: {"type":"measure_visual","mode":"volume_cups","bottles":1,"cups":5,"caption":"1 botol = 5 cawan"}
+10. "shapes_visual": {"type":"shapes_visual","shapes":[{"shape":"kubus","label":"Kubus"},{"shape":"silinder","label":"Silinder"}],"caption":"..."}
+    - shape SAH SAHAJA: "kubus","kuboid","silinder","kon","piramid","sfera","segi_empat_sama","segi_empat_tepat","segi_tiga","bulatan"
+11. "pictograph_visual": {"type":"pictograph_visual","title":"Buah Kegemaran","rows":[{"label":"Epal","count":5,"icon":"apple","hideCount":false}],"showTally":false,"legend":"1 gambar mewakili 1 murid"}
+
+PERATURAN VISUAL:
+- Untuk soalan kuiz, JANGAN bocorkan jawapan di dalam "caption" atau set showAnswer:false / hideCount:true apabila soalan meminta murid mengira sendiri!
+- Pastikan nombor/objek dalam "visual" SEPADAN 100% dengan nombor/objek dalam teks cerita, nota, contoh, dan soalan.`;
+}
+
+/**
+ * Membina Master Prompt rasmi StudyQuest AI — diselaraskan 100% dengan standard Pustaka KSSR.
  *
  * @param {object} metadata - shell.metadata
- * @returns {string} The system prompt for the LLM
+ * @returns {string}
  */
-function buildContentFillPrompt(metadata) {
+export function buildContentFillPrompt(metadata) {
   const {
-    subject,
-    grade,
-    sk_code,
-    sk_title,
-    sp_code,
-    sp_description,
-    topic,
-    target_tp,
-    mode,
-    mascot,
-    widget_type,
+    subject = "Matematik",
+    grade = "Tahun 1",
+    age_tier,
+    sk_code = "1.1",
+    sk_title = "",
+    sp_code = "1.1.1",
+    sp_description = "",
+    topic = "",
+    subtopic = "",
+    target_tp = "TP3",
+    mascot = "Suku Penyu",
+    widget_type = "matching_cards",
     pedagogy_context
   } = metadata;
 
-  const focusSubtopic = sp_description || sk_title || topic;
+  const resolvedAgeTier = age_tier || resolveAgeTier(grade);
+  const curriculumName = String(grade).startsWith("Tingkatan") ? "KSSM" : "KSSR Semakan";
+  const isMath = String(subject).toLowerCase().includes("matematik");
+  const focusSubtopic = subtopic || sk_title || topic;
+  const officialSpText = sp_description || focusSubtopic;
 
   const widgetSeedSchema = getWidgetSeedSchema(widget_type);
   const widgetSchemaStr = widgetSeedSchema
@@ -38,430 +367,675 @@ function buildContentFillPrompt(metadata) {
 
   const pedagogyBlock = pedagogy_context
     ? `
-PEDAGOGY CONTEXT (use this to guide your content):
-- Teaching Strategy: ${pedagogy_context.teaching_strategy?.join(", ") || "General"}
-- Real-World Anchor: ${pedagogy_context.real_world_context?.join(", ") || "Daily life situations"}
-- Visual Method: ${pedagogy_context.visual_method?.join(", ") || "Visual diagrams"}
-- Common Misconception to Address: ${pedagogy_context.common_misconception || "None specified"}
-- Suggested Activity: ${pedagogy_context.suggested_activity || "Interactive exercise"}`
+KONTEKS PEDAGOGI DSKP:
+- Strategi Pengajaran: ${pedagogy_context.teaching_strategy?.join(", ") || "CPA & Pembelajaran Aktif"}
+- Konteks Dunia Sebenar Malaysia: ${pedagogy_context.real_world_context?.join(", ") || "Situasi harian murid di sekolah/rumah"}
+- Kaedah Visual: ${pedagogy_context.visual_method?.join(", ") || "Gambarajah konkrit & bergambar"}
+- Kesilapan Lazim Murid (WAJIB DITANGANI): ${pedagogy_context.common_misconception || "Keliru konsep asas subtopik"}
+- Cadangan Aktiviti: ${pedagogy_context.suggested_activity || "Latihan interaktif terbimbing"}`
     : "";
 
-  const languageRules = mode === "JUNIOR"
-    ? `
-CHILD-FRIENDLY LANGUAGE RULES (CRITICAL — ages 7-9):
-- Use short sentences (maximum 8-10 words per sentence)
-- BANNED: Academic terms like "Perwakilan Visual", "Analisis Konsep", "Aplikasi Kehidupan Harian"
-- BANNED: Raw DSKP phrases verbatim — rephrase in simple child language
-- BANNED: Placeholder text like "Pilihan A (Jawapan Tepat)" or "Kategori 1"
-- Use concrete objects children know: biskut, belon, epal, kucing, gula-gula, pensel
-- Mascot ${mascot} speaks warmly, like a fun older friend
-- All quiz options must be REAL, SPECIFIC answers — never generic labels`
+  let ageGuidanceBlock = "";
+  if (resolvedAgeTier === "early_primary") {
+    ageGuidanceBlock = `
+PROFIL UMUR: TAHAP 1 AWAL (${grade}, Umur 7–8 tahun) — WAJIB DIPATUHI:
+- Gunakan Bahasa Melayu Malaysia yang sangat mesra, ceria, sabar dan mudah difahami murid 7 tahun (TIADA slanga Indonesia seperti "kalian/banget/nggak", TIADA istilah akademik kaku).
+- Ayat pendek dan jelas (8–14 patah perkataan setiap ayat).
+- Gunakan konteks harian Malaysia sebenar: kebun rambutan, kantin sekolah (karipap, nasi lemak), kedai buku (pensel, pemadam), pasar malam, piza, duit syiling 50 sen/RM1, nama tempatan (Aina, Adam, Farah, Amir, Siti, Mei Ling, Raju, Cikgu Farah, Pak Cik Samad).
+- Tekankan kata kunci penting dengan huruf besar secara strategik (contoh: PULUH, SA, LEBIH BANYAK, SAMA BESAR) supaya jelas semasa dibaca oleh Suara Guru (Cikgu Aisyah).
+- DILARANG menyalin kod/ayat mentah DSKP dalam teks murid; olah semula menjadi bahasa mesra kanak-kanak.
+- DILARANG menggunakan emoji di dalam "tts_script", "memory_tip", dan teks soalan kuiz supaya bacaan suara cikgu lancar dan semula jadi.`;
+  } else if (resolvedAgeTier === "upper_primary") {
+    ageGuidanceBlock = `
+PROFIL UMUR: TAHAP 2 SEKOLAH RENDAH (${grade}, Umur 9–12 tahun):
+- Gunakan Bahasa Melayu Malaysia yang kemas, mesra, jelas, dan mula memperkenalkan istilah kurikulum yang tepat dengan penerangan visual.
+- Gunakan konteks kehidupan harian Malaysia (koperasi sekolah, sukan tahunan, lawatan sambil belajar, resit kedai).
+- Sertakan 2–3 soalan berbentuk penyelesaian masalah harian & KBAT aras sederhana dalam bank 10 soalan PBD.
+- DILARANG teks placeholder generik atau slanga bukan Malaysia; TIADA emoji dalam "tts_script".`;
+  } else {
+    ageGuidanceBlock = `
+PROFIL UMUR: SEKOLAH MENENGAH (${grade}, KSSM, Umur 13–17 tahun):
+- Gunakan Bahasa Melayu Malaysia akademik yang jelas, tepat, tersusun, dan berfokuskan penaakulan konsep, formula, serta aplikasi dunia sebenar.
+- Dalam fasa CPA: Konkrit = Fenomena/Situasi Nyata, Bergambar = Model/Rajah/Jadual Analisis, Abstrak = Formula/Prinsip/Hukum.
+- Sertakan soalan KBAT (menganalisis, menilai, menyelesaikan masalah bukan rutin) dalam bank 10 soalan PBD.
+- TIADA emoji dalam teks rasmi atau "tts_script".`;
+  }
+
+  const mathVisualSection = isMath
+    ? buildMathVisualGuide()
     : `
-STUDENT LANGUAGE RULES (ages 10-12):
-- Clear, age-appropriate language with proper terminology introduced gradually
-- BANNED: Raw DSKP code references in student-facing text
-- BANNED: Placeholder text — all content must be real and specific
-- Mascot ${mascot} is a clever problem-solving companion
-- Use KBAT (Higher Order Thinking Skills) question stems`;
+VISUAL (SUBJEK BUKAN MATEMATIK):
+- Tetapkan "story_visual": null, "visual": null pada CPA/contoh/kuiz, dan "heroVisual": null pada poster (kecuali jika sesuai menggunakan pictograph_visual atau shapes_visual).`;
 
-  return `You are an expert ${subject} curriculum content writer for Malaysian KSSR primary students (${grade}).
+  return `Anda ialah Pakar Kurikulum KPM (${curriculumName} Malaysia) dan Penulis Modul Pembelajaran Rasmi StudyQuest AI.
 
-YOUR ONLY TASK: Generate lesson content to fill an 8-block lesson shell.
-You do NOT decide the lesson structure — it is already fixed.
-You do NOT choose the widget type — it is already "${widget_type}".
-You do NOT set reward amounts — they are already calculated.
+TUGAS ANDA:
+Menjana modul nota pembelajaran 8 blok berkualiti PUSTAKA KSSR RASMI untuk SATU subtopik & Standard Pembelajaran (SP) tertentu, supaya hasilnya setaraf 100% dengan modul kurasi terbaik StudyQuest AI (ada kisah situasi harian Malaysia, gambarajah visual SVG berwarna, nota CPA 3 fasa, contoh langkah demi langkah, latihan interaktif tepat subtopik, bank 10 soalan PBD bergambar dengan taburan TP, Poster Rumusan Bilik Darjah, dan 3 Kad Imbas Interaktif).
 
-LESSON PARAMETERS & MANDATORY SUBTOPIC FOCUS:
-- Subject: ${subject}
-- Year: ${grade}
-- Main Unit (Topic): ${topic}
-- Standard Kandungan (SK): ${sk_code} ${sk_title ? `- ${sk_title}` : ''}
-- Standard Pembelajaran (SP) [PRIMARY SUBTOPIC THEME]: ${sp_code} — ${sp_description}
-- Target Mastery Level: ${target_tp}
-- Mascot: ${mascot}
-- Widget Type: ${widget_type}
+SPESIFIKASI KURIKULUM RASMI (SINGLE SOURCE OF TRUTH — DSKP KPM):
+- Kurikulum: ${curriculumName}
+- Tahun / Tingkatan: ${grade}
+- Mata Pelajaran: ${subject}
+- Topik Utama: ${topic}
+- Subtopik Rasmi Buku Teks: ${focusSubtopic}
+- Standard Kandungan (SK): ${sk_code}${sk_title ? ` — ${sk_title}` : ""}
+- Standard Pembelajaran (SP): ${sp_code} — ${officialSpText}
+- Sasaran Tahap Penguasaan (PBD): ${target_tp}
+- Maskot Pelajar: ${mascot}
+- Widget Latihan Interaktif (DITETAPKAN SISTEM): ${widget_type}
 
-CRITICAL SUBTOPIC MANDATE:
-The Main Unit "${topic}" is only the top-level unit.
-This micro-lesson MUST be strictly focused on the specific SK/SP subtopic: "${sp_code} - ${sp_description}".
-For example, if Topic is "Nombor hingga 100", but SK/SP is "1.1 - Kuantiti Secara Intuitif (membanding banyak dan sedikit)", ALL lesson elements (story hook, learning objective, CPA concrete/pictorial/abstract, worked example, practice widget activity, and quiz questions) MUST directly teach and test comparing quantities ("banyak" vs "sedikit").
-DO NOT generate generic explanations or generic counting questions about "${topic}" as a whole. Every single block must hone in on "${sp_description}".
-
+MANDAT FOKUS SUBTOPIK (KRITIKAL):
+- Keseluruhan 8 blok MESTI menumpukan 100% kepada Subtopik "${focusSubtopic}" dan SP "${sp_code}: ${officialSpText}".
+- JANGAN tulis nota umum tentang keseluruhan topik "${topic}". Contohnya jika subtopik ialah "Tolak Lagi" (SP 2.3.2), SEMUA cerita, visual, contoh, latihan, poster dan 10 soalan kuiz mesti betul-betul melatih kemahiran menolak dalam lingkungan 100 (bentuk lazim / kumpul semula).
 ${pedagogyBlock}
-${languageRules}
+${ageGuidanceBlock}
+${mathVisualSection}
 
-RETURN VALID JSON ONLY (no markdown code blocks, no extra text).
-The JSON must have exactly this shape:
+PULANGKAN OBJEK JSON YANG SAH SAHAJA (tiada teks pengenalan, tiada blok markdown).
+Struktur JSON WAJIB menepati skema tepat berikut:
 
 {
+  "lesson_title": "Tajuk pelajaran mesra murid yang ringkas & menarik (cth: 'Tolak Lagi: Bentuk Lazim Dalam Lingkungan 100')",
   "story_hook": {
-    "story_text": "A 2-3 sentence story hook narrative introducing ${mascot}'s adventure in '${sp_description}'. Must be a concrete real-world mission (e.g. Suku Penyu helping Pak Cik Abu at a fruit stall with baskets of apples, Kak Siti at a bakery with boxes of donuts, Pak Cik Samad at a stationery shop with pencil boxes, etc.) with specific objects and quantities matching '${sp_description}'.",
-    "help_continuation": "A clear 1-2 sentence suggestive continuation explaining HOW {student_name} can help ${mascot} and WHY learning this subtopic '${sp_description}' is necessary to solve the mission challenge.",
-    "mascot_dialogue": "A warm 1-sentence greeting from ${mascot} to the student. Use {student_name} placeholder.",
-    "tts_script": "Clean version of mascot_dialogue for text-to-speech (no emojis, no special chars)",
-    "image_prompt": "A detailed 3D Pixar style image prompt describing the story scene in story_text with ${mascot} and specific objects/quantities (e.g. '3D Pixar style render of Suku Penyu 🐢 helping Pak Cik Abu in a fruit shop with 3 baskets of 10 red apples each and 5 apples on the table')."
+    "story_text": "2-3 ayat kisah harian Malaysia yang konkrit, menyebut watak tempatan dan nombor/objek sebenar yang tepat dengan subtopik '${focusSubtopic}'.",
+    "help_continuation": "1-2 ayat cabaran hari ini yang mengajak murid membantu watak menggunakan kemahiran SP ${sp_code}.",
+    "mascot_dialogue": "1 ayat sapaan mesra daripada ${mascot} menggunakan placeholder {student_name}.",
+    "tts_script": "Gabungan bersih story_text dan mascot_dialogue untuk bacaan Suara Guru (Bahasa Melayu semula jadi, TIADA emoji, TIADA simbol pelik)."
   },
   "learning_objective": {
-    "i_can_statement": "A child-friendly 'Saya boleh...' statement directly derived from SP '${sp_description}'. Example: 'Saya boleh membandingkan kuantiti banyak dan sedikit.'"
+    "i_can_statement": "1 ayat bermula dengan 'Saya boleh ...' yang tepat menggambarkan SP '${officialSpText}' dalam bahasa mesra ${grade}."
   },
   "concept_cpa": {
     "concrete": {
-      "title": "Short title for Concrete phase (e.g. Objek Sebenar: Membanding Kuantiti)",
-      "explanation": "Explain the subtopic concept '${sp_description}' using REAL physical objects children can touch/see (e.g. comparing piles of biscuits/apples). Minimum 2 sentences.",
-      "visual_prompt": "Image generation prompt: describe a child-friendly illustration comparing physical objects for ${sp_description}"
+      "title": "Tajuk ringkas fasa Konkrit (Objek Sebenar)",
+      "explanation": "2-3 ayat penerangan menggunakan objek fizikal harian yang murid boleh sentuh/lihat untuk memahami '${focusSubtopic}'.",
+      "visual": ${isMath ? "Objek visual MathVisualDiagram fasa konkrit yang sepadan 100% dengan explanation" : "null"}
     },
     "pictorial": {
-      "title": "Short title for Pictorial phase (e.g. Rajah Visual)",
-      "explanation": "Explain using drawings, card groups, or visual representations for ${sp_description}. Minimum 2 sentences.",
-      "visual_prompt": "Image generation prompt for a visual diagram/card comparison for ${sp_description}"
+      "title": "Tajuk ringkas fasa Bergambar (Rajah & Visual)",
+      "explanation": "2-3 ayat penerangan melalui rajah, jadual, atau perwakilan bergambar bagi '${focusSubtopic}'.",
+      "visual": ${isMath ? "Objek visual MathVisualDiagram fasa bergambar yang menunjukkan langkah visual dengan jelas" : "null"}
     },
     "abstract": {
-      "title": "Short title for Abstract phase (e.g. Simbol & Perkataan)",
-      "explanation": "State the rule or concept of ${sp_description} in simple terms. Minimum 2 sentences.",
-      "key_term": "One key vocabulary term for this subtopic",
-      "key_definition": "Child-friendly definition of the key term"
+      "title": "Tajuk ringkas fasa Abstrak (Simbol & Petua)",
+      "explanation": "2-3 ayat menerangkan peraturan, simbol, atau langkah rasmi KSSR bagi '${focusSubtopic}'.",
+      "key_term": "1 istilah kata kunci utama KSSR bagi subtopik ini",
+      "key_definition": "Definisi ringkas mesra murid bagi istilah tersebut."
     }
   },
   "worked_example": {
-    "problem_statement": "A specific, realistic problem specifically testing '${sp_description}'. NOT generic.",
+    "problem_statement": "1 soalan contoh realistik yang khusus menguji '${focusSubtopic}' (bukan generik).",
+    "visual": ${isMath ? "Objek visual MathVisualDiagram bagi soalan contoh ini" : "null"},
     "solution_steps": [
-      "Step 1: ...",
-      "Step 2: ...",
-      "Step 3: ..."
+      "Langkah 1 yang jelas dan spesifik...",
+      "Langkah 2 yang jelas dan spesifik...",
+      "Langkah 3 hingga jawapan akhir yang jelas..."
     ],
-    "common_mistake": "What students commonly get wrong when dealing with '${sp_description}'",
-    "correct_reasoning": "Why the correct approach works"
+    "common_mistake": "Kesilapan lazim yang kerap dilakukan murid Malaysia untuk subtopik ini.",
+    "correct_reasoning": "Cara semakan dan penaakulan betul supaya murid tidak mengulangi kesilapan tersebut."
   },
   "practice": {
-    "instruction": "A 1-sentence instruction for the ${widget_type} activity, specifically guiding the student on '${sp_description}'",
+    "instruction": "1 ayat arahan jelas & mesra murid untuk aktiviti interaktif '${widget_type}' berkaitan '${focusSubtopic}'.",
     "seed_data": ${widgetSchemaStr}
   },
   "quiz": {
     "questions": [
       {
-        "stem": "Question 1 specifically testing '${sp_description}'",
-        "options": ["Correct answer", "Plausible wrong answer 1", "Plausible wrong answer 2"],
+        "stem": "Soalan PBD 1 (Aras TP1 - Mengingat/Asas) khusus bagi '${focusSubtopic}'",
+        "visual": ${isMath ? "Objek visual MathVisualDiagram khusus soalan ini (JANGAN bocor jawapan dalam visual!)" : "null"},
+        "options": ["Pilihan A", "Pilihan B", "Pilihan C", "Pilihan D"],
         "correct_index": 0,
-        "explanation": "Why this is correct — educational reasoning",
-        "misconception_tag": "What misconception the wrong answers test"
-      },
-      {
-        "stem": "Question 2 specifically testing '${sp_description}'",
-        "options": ["...", "...", "..."],
-        "correct_index": 0,
-        "explanation": "...",
-        "misconception_tag": "..."
-      },
-      {
-        "stem": "Question 3 specifically testing '${sp_description}'",
-        "options": ["...", "...", "..."],
-        "correct_index": 0,
-        "explanation": "...",
-        "misconception_tag": "..."
+        "explanation": "Penerangan mesra & tepat mengapa jawapan ini betul.",
+        "tp_level": "TP1",
+        "misconception_tag": "tag_kesilapan_ringkas"
       }
     ]
   },
   "key_takeaway": {
+    "poster": {
+      "theme": "Pilih satu: emerald | sky | amber | coral | teal | plum",
+      "posterTitle": "TAJUK POSTER BESAR RINGKAS (2-5 PERKATAAN HURUF BESAR)",
+      "tagline": "1 ayat slogan visual pendek & menarik gaya poster bilik darjah!",
+      "heroVisual": ${isMath ? "Objek visual MathVisualDiagram utama untuk poster rumusan (showAnswer:true)" : "null"},
+      "posterCards": [
+        { "badge": "LABEL PENDEK 1", "label": "Tajuk Konsep 1", "note": "1 ayat sangat ringkas (maks 10 patah perkataan)." },
+        { "badge": "LABEL PENDEK 2", "label": "Tajuk Konsep 2", "note": "1 ayat sangat ringkas (maks 10 patah perkataan)." },
+        { "badge": "LABEL PENDEK 3", "label": "Tajuk Konsep 3", "note": "1 ayat sangat ringkas (maks 10 patah perkataan)." }
+      ],
+      "flashcardVisuals": [
+        { "symbol": "Simbol/Nombor ringkas kad 1 (cth: '34 = 3P + 4S' atau '1/2')", "accent": "emerald" },
+        { "symbol": "Simbol/Nombor ringkas kad 2", "accent": "amber" },
+        { "symbol": "Simbol/Nombor ringkas kad 3", "accent": "sky" }
+      ]
+    },
     "summary_points": [
-      "Summary point 1 about ${sp_description}",
-      "Summary point 2 about ${sp_description}",
-      "Summary point 3 about ${sp_description}"
+      "Isi rumusan lengkap 1 berkaitan '${focusSubtopic}'.",
+      "Isi rumusan lengkap 2 berkaitan '${focusSubtopic}'.",
+      "Isi rumusan lengkap 3 berkaitan '${focusSubtopic}'."
     ],
-    "memory_tip": "A short, catchy memory tip from ${mascot} for ${sp_description}",
+    "memory_tip": "1 ayat Petua Emas Cikgu yang berima/mudah dihafal oleh murid (TIADA emoji).",
     "flashcards": [
-      { "term": "Key Term 1", "definition": "Definition 1 for ${sp_description}" },
-      { "term": "Key Term 2", "definition": "Definition 2 for ${sp_description}" }
+      { "term": "Istilah / Konsep 1", "definition": "Maksud tepat dan mudah difahami 1." },
+      { "term": "Istilah / Konsep 2", "definition": "Maksud tepat dan mudah difahami 2." },
+      { "term": "Istilah / Konsep 3", "definition": "Maksud tepat dan mudah difahami 3." }
     ]
   },
   "celebration": {
-    "celebration_message": "A personalized congratulation using {student_name} for mastering ${sp_description}",
-    "badge_name": "Name of badge awarded for ${sp_description}"
+    "celebration_message": "Ucapan tahniah hangat menggunakan {student_name} selepas menguasai '${focusSubtopic}'.",
+    "badge_name": "Nama lencana pencapaian menarik (2-4 patah perkataan, cth: 'Jaguh Tolak Pantas')"
   }
 }
 
-CRITICAL RULES:
-1. Every answer, option, and example MUST be specific to "${sp_description}" under "${topic}" — zero generic placeholders.
-2. Quiz questions must test REAL understanding of "${sp_description}", not recognition of "correct" labels.
-3. Worked example must show a COMPLETE step-by-step solution for "${sp_description}".
-4. CPA phases must follow Concrete → Pictorial → Abstract progression with REAL content at each level.
-5. The seed_data for the "${widget_type}" widget must match the schema exactly.
-6. Minimum 3 quiz questions, each with 3 options.`;
+SYARAT KUALITI MANDATORI (SEMAK SEBELUM PULANGKAN JSON):
+1. "quiz.questions" WAJIB mengandungi TEPAT 10 SOALAN PBD yang pelbagai untuk penggiliran ulangkaji murid:
+   - 2 soalan TP1 (asas/mengenal), 3 soalan TP2 (memahami), 3 soalan TP3 (mengaplikasi), 2 soalan TP4 (penyelesaian masalah harian/KBAT).
+   - Setiap soalan WAJIB ada 4 pilihan jawapan yang realistik (distractor berdasarkan kesilapan lazim murid Malaysia).
+   - Pelbagaikan "correct_index" secara seimbang antara 0, 1, 2, dan 3 (JANGAN letak 0 pada semua soalan!).
+   - Semak semula setiap pengiraan matematik supaya 100% tepat tanpa ralat aritmetik!
+2. "key_takeaway.poster" WAJIB lengkap dengan "posterTitle", "tagline", 3 "posterCards", dan 3 "flashcardVisuals" yang sepadan dengan 3 "flashcards".
+3. "practice.seed_data" WAJIB menepati struktur widget "${widget_type}" dengan data sebenar berkaitan "${focusSubtopic}" (minimum 4 item/pasangan untuk drag_and_drop & matching_cards, atau 4 soalan untuk quiz_wheel).
+4. Semua teks dalam Bahasa Melayu Malaysia yang betul (kecuali jika subjek ialah English). TIADA placeholder seperti "Pilihan A (Jawapan Tepat)" atau "Kategori 1".`;
 }
 
 /**
- * Merges AI-generated content into a pre-built lesson shell.
- *
- * @param {object} shell - The empty lesson shell from buildLessonShell()
- * @param {object} aiContent - The AI-generated content object
- * @returns {object} The filled lesson shell
+ * Menormalkan poster rumusan supaya sentiasa selamat dirender oleh SummaryPosterCard & KeyTakeawayBlock.
+ */
+function normalizePoster(rawPoster, fallbackTitle, summaryPoints = []) {
+  if (!rawPoster || typeof rawPoster !== "object") {
+    return {
+      theme: "emerald",
+      posterTitle: String(fallbackTitle || "POSTER RUMUSAN KSSR").toUpperCase().slice(0, 48),
+      tagline: "Lihat gambarajah dan ingat 3 perkara penting hari ini!",
+      heroVisual: null,
+      posterCards: summaryPoints.slice(0, 3).map((pt, i) => ({
+        badge: `ISI ${i + 1}`,
+        label: `Konsep ${i + 1}`,
+        note: pt
+      })),
+      flashcardVisuals: [
+        { symbol: "01", accent: "emerald" },
+        { symbol: "02", accent: "amber" },
+        { symbol: "03", accent: "sky" }
+      ]
+    };
+  }
+
+  const theme = ALLOWED_THEMES.has(rawPoster.theme) ? rawPoster.theme : "emerald";
+  const heroVisual = sanitizeVisualObject(rawPoster.heroVisual);
+  const posterCards = Array.isArray(rawPoster.posterCards) && rawPoster.posterCards.length > 0
+    ? rawPoster.posterCards.slice(0, 3).map((c, idx) => ({
+        badge: String(c?.badge || `ISI ${idx + 1}`).slice(0, 20),
+        label: String(c?.label || `Konsep ${idx + 1}`),
+        note: String(c?.note || summaryPoints[idx] || "")
+      }))
+    : summaryPoints.slice(0, 3).map((pt, i) => ({
+        badge: `ISI ${i + 1}`,
+        label: `Konsep ${i + 1}`,
+        note: pt
+      }));
+
+  const defaultAccents = ["emerald", "amber", "sky", "coral"];
+  const flashcardVisuals = Array.isArray(rawPoster.flashcardVisuals) && rawPoster.flashcardVisuals.length > 0
+    ? rawPoster.flashcardVisuals.map((fv, idx) => ({
+        symbol: String(fv?.symbol || `#${idx + 1}`).slice(0, 14),
+        accent: ALLOWED_THEMES.has(fv?.accent) ? fv.accent : defaultAccents[idx % defaultAccents.length]
+      }))
+    : defaultAccents.slice(0, 3).map((acc, idx) => ({
+        symbol: `#${idx + 1}`,
+        accent: acc
+      }));
+
+  return {
+    theme,
+    posterTitle: String(rawPoster.posterTitle || fallbackTitle || "POSTER RUMUSAN").toUpperCase(),
+    tagline: String(rawPoster.tagline || "Ingat 3 konsep utama di bawah!"),
+    heroVisual,
+    posterCards,
+    flashcardVisuals
+  };
+}
+
+/**
+ * Menormalkan seed_data widget latihan interaktif supaya tidak gagal render.
+ */
+function normalizeWidgetSeedData(widgetType, rawSeed, focusSubtopic) {
+  const seed = rawSeed && typeof rawSeed === "object" ? { ...rawSeed } : {};
+
+  if (widgetType === "quiz_wheel") {
+    // Sokong jika AI tersilap guna `segments` menggantikan `questions`
+    const rawQs = Array.isArray(seed.questions)
+      ? seed.questions
+      : Array.isArray(seed.segments)
+      ? seed.segments
+      : [];
+    const normalizedQs = rawQs
+      .filter((q) => q && (q.question || q.stem) && Array.isArray(q.options) && q.options.length >= 2)
+      .map((q) => {
+        const opts = q.options.map((o) => String(o));
+        const corr = Number(q.correct_index);
+        return {
+          question: String(q.question || q.stem),
+          options: opts,
+          correct_index: Number.isFinite(corr) && corr >= 0 && corr < opts.length ? corr : 0,
+          explanation: String(q.explanation || "Jawapan tepat!")
+        };
+      });
+    return { questions: normalizedQs };
+  }
+
+  if (widgetType === "number_scale") {
+    const leftVal = Number(seed.left_val);
+    const rightVal = Number(seed.right_val);
+    const l = Number.isFinite(leftVal) ? leftVal : 8;
+    const r = Number.isFinite(rightVal) ? rightVal : 5;
+    const relation = l > r ? "GREATER_THAN" : l < r ? "LESS_THAN" : "EQUAL";
+    return { left_val: l, right_val: r, correct_relation: relation };
+  }
+
+  if (widgetType === "base_ten_blocks") {
+    const num = Number(seed.target_number);
+    return {
+      target_number: Number.isFinite(num) && num >= 1 && num <= 999 ? Math.round(num) : 34,
+      hint: String(seed.hint || `Bina nombor ini menggunakan blok Puluh dan Sa bagi ${focusSubtopic}.`)
+    };
+  }
+
+  if (widgetType === "fraction_slicer") {
+    const allowed = ["1/2", "1/4", "2/4", "3/4"];
+    const tf = allowed.includes(String(seed.target_fraction)) ? String(seed.target_fraction) : "1/2";
+    const shape = seed.shape_type === "rectangle" ? "rectangle" : "circle";
+    return { target_fraction: tf, shape_type: shape };
+  }
+
+  return seed;
+}
+
+/**
+ * Merges AI-generated content into a pre-built lesson shell (Pustaka KSSR schema).
  */
 function mergeContentIntoShell(shell, aiContent) {
   const filled = JSON.parse(JSON.stringify(shell));
+  const focusSubtopic = filled.metadata.subtopic || filled.metadata.sp_description || filled.metadata.topic;
+  const studentFriendlyTitle =
+    (typeof aiContent.lesson_title === "string" && aiContent.lesson_title.trim()) ||
+    focusSubtopic ||
+    filled.metadata.sp_description;
+
+  filled.metadata.title = studentFriendlyTitle;
 
   // Block 1: STORY_HOOK
   if (aiContent.story_hook) {
-    const storyText = aiContent.story_hook.story_text || "";
-    const imagePrompt = aiContent.story_hook.image_prompt || aiContent.story_hook.visual_prompt || "";
+    const storyText = String(aiContent.story_hook.story_text || "").trim();
+    const helpContinuation = String(aiContent.story_hook.help_continuation || "").trim();
+    const mascotDialogue = String(aiContent.story_hook.mascot_dialogue || "").trim();
+    const ttsScript = cleanSpeechText(
+      aiContent.story_hook.tts_script || `${storyText} ${mascotDialogue}`
+    );
 
     filled.blocks[0].content.story_text = storyText;
-    filled.blocks[0].content.help_continuation = aiContent.story_hook.help_continuation || "";
-    filled.blocks[0].content.mascot_dialogue = aiContent.story_hook.mascot_dialogue || "";
-    filled.blocks[0].content.tts_script = aiContent.story_hook.tts_script || aiContent.story_hook.mascot_dialogue || "";
-    filled.blocks[0].content.image_prompt = imagePrompt;
+    filled.blocks[0].content.help_continuation = helpContinuation;
+    filled.blocks[0].content.mascot_dialogue = mascotDialogue;
+    filled.blocks[0].content.tts_script = ttsScript;
     filled.blocks[0].content.image_url = aiContent.story_hook.image_url || "";
   }
 
   // Block 2: LEARNING_OBJECTIVE
   if (aiContent.learning_objective) {
-    filled.blocks[1].content.i_can_statement = aiContent.learning_objective.i_can_statement || "";
+    filled.blocks[1].content.i_can_statement = String(
+      aiContent.learning_objective.i_can_statement || ""
+    ).trim();
   }
 
   // Block 3: CONCEPT_CPA
   if (aiContent.concept_cpa) {
     ["concrete", "pictorial", "abstract"].forEach((phase) => {
       if (aiContent.concept_cpa[phase]) {
-        Object.assign(filled.blocks[2].content[phase], aiContent.concept_cpa[phase]);
+        const src = aiContent.concept_cpa[phase];
+        const target = filled.blocks[2].content[phase];
+        target.title = String(src.title || target.title || "").trim();
+        target.explanation = String(src.explanation || "").trim();
+        if (phase === "concrete" || phase === "pictorial") {
+          target.visual = sanitizeVisualObject(src.visual);
+        } else if (phase === "abstract") {
+          target.key_term = String(src.key_term || "").trim();
+          target.key_definition = String(src.key_definition || "").trim();
+        }
       }
     });
   }
 
   // Block 4: WORKED_EXAMPLE
   if (aiContent.worked_example) {
-    filled.blocks[3].content.problem_statement = aiContent.worked_example.problem_statement || "";
-    filled.blocks[3].content.solution_steps = aiContent.worked_example.solution_steps || [];
-    filled.blocks[3].content.common_mistake = aiContent.worked_example.common_mistake || "";
-    filled.blocks[3].content.correct_reasoning = aiContent.worked_example.correct_reasoning || "";
+    filled.blocks[3].content.problem_statement = String(
+      aiContent.worked_example.problem_statement || ""
+    ).trim();
+    filled.blocks[3].content.visual = sanitizeVisualObject(aiContent.worked_example.visual);
+    filled.blocks[3].content.solution_steps = Array.isArray(aiContent.worked_example.solution_steps)
+      ? aiContent.worked_example.solution_steps.map((s) => String(s || "").trim()).filter(Boolean)
+      : [];
+    filled.blocks[3].content.common_mistake = String(
+      aiContent.worked_example.common_mistake || ""
+    ).trim();
+    filled.blocks[3].content.correct_reasoning = String(
+      aiContent.worked_example.correct_reasoning || ""
+    ).trim();
   }
 
   // Block 5: INTERACTIVE_PRACTICE
   if (aiContent.practice) {
-    filled.blocks[4].content.instruction = aiContent.practice.instruction || "";
-    filled.blocks[4].content.seed_data = aiContent.practice.seed_data || {};
+    const wType = filled.blocks[4].content.widget_type;
+    filled.blocks[4].content.instruction = String(aiContent.practice.instruction || "").trim();
+    filled.blocks[4].content.seed_data = normalizeWidgetSeedData(
+      wType,
+      aiContent.practice.seed_data,
+      focusSubtopic
+    );
   }
 
-  // Block 6: KNOWLEDGE_CHECK
-  if (aiContent.quiz?.questions) {
-    filled.blocks[5].content.questions = aiContent.quiz.questions.map((q) => ({
-      stem: q.stem || q.question || "",
-      options: Array.isArray(q.options) ? q.options : [],
-      correct_index: q.correct_index ?? 0,
-      explanation: q.explanation || "",
-      tp_level: shell.metadata.target_tp,
-      misconception_tag: q.misconception_tag || ""
-    }));
+  // Block 6: KNOWLEDGE_CHECK (Bank 10 Soalan PBD Bergambar)
+  if (Array.isArray(aiContent.quiz?.questions)) {
+    filled.blocks[5].content.questions = aiContent.quiz.questions
+      .filter((q) => q && (q.stem || q.question))
+      .map((q) => {
+        const opts = Array.isArray(q.options) ? q.options.map((o) => String(o)) : [];
+        const rawIdx = Number(q.correct_index);
+        const safeIdx = Number.isFinite(rawIdx) && rawIdx >= 0 && rawIdx < opts.length ? rawIdx : 0;
+        return {
+          stem: String(q.stem || q.question || "").trim(),
+          visual: sanitizeVisualObject(q.visual),
+          options: opts,
+          correct_index: safeIdx,
+          explanation: String(q.explanation || "").trim(),
+          tp_level: String(q.tp_level || shell.metadata.target_tp || "TP2"),
+          misconception_tag: String(q.misconception_tag || "").trim()
+        };
+      });
   }
 
-  // Block 7: KEY_TAKEAWAY
+  // Block 7: KEY_TAKEAWAY (Poster Rumusan Bilik Darjah + Kad Imbas Interaktif)
   if (aiContent.key_takeaway) {
-    filled.blocks[6].content.summary_points = aiContent.key_takeaway.summary_points || [];
-    filled.blocks[6].content.memory_tip = aiContent.key_takeaway.memory_tip || "";
-    filled.blocks[6].content.flashcards = aiContent.key_takeaway.flashcards || [];
+    const summaryPoints = Array.isArray(aiContent.key_takeaway.summary_points)
+      ? aiContent.key_takeaway.summary_points.map((p) => String(p || "").trim()).filter(Boolean)
+      : [];
+    const flashcards = Array.isArray(aiContent.key_takeaway.flashcards)
+      ? aiContent.key_takeaway.flashcards
+          .filter((fc) => fc && fc.term)
+          .map((fc) => ({
+            term: String(fc.term || "").trim(),
+            definition: String(fc.definition || "").trim()
+          }))
+      : [];
+
+    filled.blocks[6].content.topic_title = studentFriendlyTitle;
+    filled.blocks[6].content.sp_code = filled.metadata.sp_code;
+    filled.blocks[6].content.summary_points = summaryPoints;
+    filled.blocks[6].content.memory_tip = cleanSpeechText(aiContent.key_takeaway.memory_tip || "");
+    filled.blocks[6].content.flashcards = flashcards;
+    filled.blocks[6].content.poster = normalizePoster(
+      aiContent.key_takeaway.poster,
+      focusSubtopic,
+      summaryPoints
+    );
   }
 
   // Block 8: MISSION_COMPLETE
   if (aiContent.celebration) {
-    filled.blocks[7].content.celebration_message = aiContent.celebration.celebration_message || "";
-    filled.blocks[7].content.badge_name = aiContent.celebration.badge_name || "";
+    filled.blocks[7].content.celebration_message = String(
+      aiContent.celebration.celebration_message || ""
+    ).trim();
+    filled.blocks[7].content.badge_name = String(aiContent.celebration.badge_name || "").trim();
   }
 
   return filled;
 }
 
-/**
- * Calls the LLM to generate content for a lesson shell.
- *
- * @param {object} metadata - shell.metadata
- * @returns {Promise<object|null>} AI-generated content object, or null on failure
- */
-async function callLLMForContent(metadata) {
-  const prompt = buildContentFillPrompt(metadata);
-
-  try {
-    // Try Base44 function invoke
-    let apiSuccess = false;
-    if (base44?.functions?.invoke) {
-      try {
-        const res = await base44.functions.invoke("generateAIContent", {
-          prompt,
-          sp_code: metadata.sp_code,
-          subject: metadata.subject,
-          grade: metadata.grade,
-          topic: metadata.topic,
-          mode: "CONTENT_FILL_V2"
-        });
-
-        if (res?.data?.content) {
-          if (typeof res.data.content === "string") {
-            let cleaned = res.data.content.trim();
-            if (cleaned.startsWith("```")) {
-              cleaned = cleaned.replace(/^```(?:json)?\n?/, "").replace(/\n?```$/, "").trim();
-            }
-            try {
-              return JSON.parse(cleaned);
-            } catch (e) {
-              console.error("[aiContentFiller] Failed to parse res.data.content JSON:", e, cleaned.substring(0, 100));
-              throw e;
-            }
-          }
-          return res.data.content;
-        }
-
-        if (res?.data?.missionPackage) {
-          // Legacy response — try to extract usable content
-          return null;
-        }
-
-        if (res?.data?.success === false || res?.data?.error) {
-          throw new Error(res?.data?.error || "Backend returned success: false");
-        }
-        
-        apiSuccess = true;
-      } catch (invokeErr) {
-        console.warn("[aiContentFiller] Backend invoke failed, falling back to direct Core integration:", invokeErr.message);
-      }
-    }
-
-    if (!apiSuccess && base44?.integrations?.Core?.generateText) {
-      const res = await base44.integrations.Core.generateText({ prompt });
-      if (res?.text) {
-        // Strip markdown code blocks if present
-        let cleaned = res.text.trim();
-        if (cleaned.startsWith("```")) {
-          cleaned = cleaned.replace(/^```(?:json)?\n?/, "").replace(/\n?```$/, "").trim();
-        }
-        return JSON.parse(cleaned);
-      }
-    }
-  } catch (err) {
-    console.warn("[aiContentFiller] LLM call failed:", err.message);
+function parseJsonLoose(raw) {
+  if (!raw) return null;
+  if (typeof raw === "object") return raw;
+  let cleaned = String(raw).trim();
+  if (cleaned.startsWith("```")) {
+    cleaned = cleaned.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "").trim();
   }
-
-  return null;
+  try {
+    return JSON.parse(cleaned);
+  } catch {
+    const first = cleaned.indexOf("{");
+    const last = cleaned.lastIndexOf("}");
+    if (first !== -1 && last > first) {
+      return JSON.parse(cleaned.slice(first, last + 1));
+    }
+    throw new Error("JSON daripada model AI tidak lengkap.");
+  }
 }
 
 /**
- * Generates deterministic fallback content when the AI LLM service is unavailable or offline.
- * Ensures the lesson shell is always fully usable in preview and local dev environments.
- *
- * @param {object} metadata - shell.metadata
- * @returns {object} Fallback aiContent object matching the 8-block contract
+ * Calls the LLM to generate full Pustaka-grade content for a lesson shell.
+ * Priority:
+ *   1. Direct server-side Gemini 4 Hydrogen endpoint (/api/generate-lesson-draft)
+ *   2. Base44 hosted function (generateAIContent, CONTENT_FILL_V2)
+ *   3. Base44 Core.generateText
+ */
+async function callLLMForContent(metadata) {
+  const prompt = buildContentFillPrompt(metadata);
+  let lastError = null;
+
+  // 1. Primary: Express Server Gemini 4 Hydrogen API
+  try {
+    const resp = await fetch("/api/generate-lesson-draft", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        prompt,
+        sp_code: metadata.sp_code,
+        subject: metadata.subject,
+        grade: metadata.grade,
+        topic: metadata.topic,
+        subtopic: metadata.subtopic
+      })
+    });
+
+    if (resp.ok) {
+      const data = await resp.json();
+      if (data?.success && data?.content) {
+        return {
+          content: parseJsonLoose(data.content),
+          provider: data.model || "gemini-4-hydrogen"
+        };
+      }
+    } else {
+      const errJson = await resp.json().catch(() => ({}));
+      lastError = errJson?.error || `HTTP ${resp.status}`;
+      console.warn("[aiContentFiller] /api/generate-lesson-draft failed:", lastError);
+    }
+  } catch (err) {
+    lastError = err?.message || "Pelayan Gemini setempat tidak dapat dihubungi.";
+    console.warn("[aiContentFiller] Local server draft endpoint unavailable:", lastError);
+  }
+
+  // 2. Fallback #1: Base44 backend function invoke
+  if (base44?.functions?.invoke) {
+    try {
+      const res = await base44.functions.invoke("generateAIContent", {
+        prompt,
+        sp_code: metadata.sp_code,
+        subject: metadata.subject,
+        grade: metadata.grade,
+        topic: metadata.topic,
+        subtopic: metadata.subtopic,
+        mode: "CONTENT_FILL_V2"
+      });
+
+      if (res?.data?.content) {
+        return {
+          content: parseJsonLoose(res.data.content),
+          provider: "base44-gemini"
+        };
+      }
+      if (res?.data?.error) {
+        lastError = res.data.error;
+      }
+    } catch (invokeErr) {
+      lastError = invokeErr?.message || lastError;
+      console.warn("[aiContentFiller] Base44 generateAIContent fallback failed:", invokeErr.message);
+    }
+  }
+
+  // 3. Fallback #2: Base44 Core.generateText
+  if (base44?.integrations?.Core?.generateText) {
+    try {
+      const res = await base44.integrations.Core.generateText({ prompt });
+      if (res?.text) {
+        return {
+          content: parseJsonLoose(res.text),
+          provider: "base44-core"
+        };
+      }
+    } catch (coreErr) {
+      lastError = coreErr?.message || lastError;
+      console.warn("[aiContentFiller] Core.generateText failed:", coreErr.message);
+    }
+  }
+
+  return { content: null, provider: null, error: lastError };
+}
+
+/**
+ * Deterministic fallback template ONLY when all AI providers are unreachable.
  */
 function buildFallbackContent(metadata) {
-  const { subject, topic, sk_code, sk_title, sp_code, sp_description, mascot, mode, widget_type } = metadata;
-  const focusSubtopic = sp_description || sk_title || topic || "Pelajaran KSSR";
-  const displayTopic = focusSubtopic;
+  const { topic, subtopic, sk_title, sp_description, mascot, widget_type } = metadata;
+  const focusSubtopic = subtopic || sp_description || sk_title || topic || "Pelajaran KSSR";
 
   return {
+    lesson_title: focusSubtopic,
     story_hook: {
-      story_text: `Hari ini ${mascot} sedang mengembara menerokai subtopik ${displayTopic} dan memerlukan bantuan anda!`,
-      help_continuation: `Untuk membantu ${mascot} menyelesaikan misi ini dengan jayanya, mari kita pelajari dan kuasai kemahiran ${displayTopic} bersama-sama!`,
-      mascot_dialogue: `Hai {student_name}! Bersedia untuk belajar tentang ${displayTopic} hari ini? Jom kita mulakan!`,
-      tts_script: `Hai Kawan! Bersedia untuk belajar tentang ${displayTopic} hari ini? Jom kita mulakan!`
+      story_text: `Hari ini ${mascot} sedang meneroka subtopik ${focusSubtopic} bersama rakan-rakan di sekolah dan memerlukan bantuan anda.`,
+      help_continuation: `Mari kita bantu ${mascot} menguasai kemahiran ${focusSubtopic} langkah demi langkah.`,
+      mascot_dialogue: `Hai {student_name}! Jom kita teroka subtopik ${focusSubtopic} bersama hari ini.`,
+      tts_script: `Hari ini ${mascot} sedang meneroka subtopik ${focusSubtopic}. Hai kawan! Jom kita belajar bersama hari ini.`
     },
     learning_objective: {
-      i_can_statement: `Saya boleh memahami dan menguasai ${displayTopic}.`
+      i_can_statement: `Saya boleh memahami dan menguasai ${focusSubtopic}.`
     },
     concept_cpa: {
       concrete: {
         title: "Peringkat Konkrit (Objek Sebenar)",
-        explanation: `Mari kita gunakan objek sebenar dalam kehidupan harian untuk memahami ${displayTopic} secara tersusun.`,
-        visual_prompt: `Kids illustration showing real physical objects for learning ${displayTopic}, colorful education concept`
+        explanation: `Mari kita gunakan objek sebenar di sekeliling kita untuk memahami ${focusSubtopic} secara jelas.`,
+        visual: null
       },
       pictorial: {
-        title: "Peringkat Bergambar (Visual)",
-        explanation: `Perhatikan rajah dan gambar rajah visual berikut untuk melihat perwakilan ${displayTopic}.`,
-        visual_prompt: `Visual diagram illustration explaining ${displayTopic} step by step`
+        title: "Peringkat Bergambar (Rajah & Visual)",
+        explanation: `Perhatikan susunan dan gambar rajah bagi melihat bagaimana ${focusSubtopic} berfungsi.`,
+        visual: null
       },
       abstract: {
         title: "Peringkat Abstrak (Simbol & Petua)",
-        explanation: `Gunakan simbol, nombor, dan perkataan untuk menulis jawapan bagi ${displayTopic} dengan betul dan kemas.`,
-        key_term: displayTopic,
-        key_definition: `Konsep asas KSSR bagi ${displayTopic}.`
+        explanation: `Gunakan simbol, nombor, dan istilah rasmi KSSR untuk menulis jawapan bagi ${focusSubtopic} dengan tepat.`,
+        key_term: focusSubtopic,
+        key_definition: `Konsep utama yang dipelajari dalam subtopik ${focusSubtopic}.`
       }
     },
     worked_example: {
-      problem_statement: `Selesaikan soalan contoh berikut bagi ${displayTopic}: Nyatakan jawapan yang tepat berdasarkan rajah.`,
+      problem_statement: `Selesaikan soalan contoh berikut bagi ${focusSubtopic}.`,
+      visual: null,
       solution_steps: [
-        `Langkah 1: Baca soalan dan fahami kehendak ${displayTopic}.`,
-        "Langkah 2: Bilang atau bandingkan kuantiti objek secara bersistem.",
-        "Langkah 3: Tuliskan jawapan akhir dengan tepat."
+        `Langkah 1: Baca soalan dan kenal pasti maklumat penting berkaitan ${focusSubtopic}.`,
+        "Langkah 2: Susun maklumat atau kira dengan teliti.",
+        "Langkah 3: Semak dan tulis jawapan akhir dengan tepat."
       ],
-      common_mistake: "Keliru membaca soalan atau tidak menyemak jawapan.",
-      correct_reasoning: "Semak jawapan secara berperingkat untuk memastikan ketepatan."
+      common_mistake: "Tergesa-gesa menjawab tanpa menyemak semula langkah pengiraan.",
+      correct_reasoning: "Semak setiap langkah secara teratur supaya jawapan sentiasa tepat."
     },
     practice: {
-      instruction: `Lengkapkan aktiviti interaktif ${widget_type} berikut berkaitan ${displayTopic}.`,
-      seed_data: {
-        instruction_context: `Aktiviti interaktif bagi ${displayTopic}`,
-        target_val: 10,
-        items: [
-          { id: "1", label: `Kumpulan A (${displayTopic})`, category: "Kumpulan A" },
-          { id: "2", label: `Kumpulan B (${displayTopic})`, category: "Kumpulan B" }
-        ]
-      }
+      instruction: `Lengkapkan aktiviti interaktif bagi ${focusSubtopic} di bawah.`,
+      seed_data:
+        widget_type === "matching_cards"
+          ? {
+              pairs: [
+                { left: `Konsep 1 (${focusSubtopic})`, right: "Maksud 1" },
+                { left: `Konsep 2 (${focusSubtopic})`, right: "Maksud 2" }
+              ]
+            }
+          : {
+              items: [
+                { id: "1", label: `Contoh A (${focusSubtopic})`, category: "kumpulan_a" },
+                { id: "2", label: `Contoh B (${focusSubtopic})`, category: "kumpulan_b" }
+              ],
+              targets: [
+                { category: "kumpulan_a", title: "Kumpulan A" },
+                { category: "kumpulan_b", title: "Kumpulan B" }
+              ]
+            }
     },
     quiz: {
       questions: [
         {
-          stem: `Apakah jawapan yang betul bagi latihan asas ${displayTopic}?`,
-          options: [`Menguasi ${displayTopic}`, `Belum Kuasa A`, `Belum Kuasa B`],
+          stem: `Soalan draf 1 bagi ${focusSubtopic} (sila sunting sebelum terbit).`,
+          visual: null,
+          options: ["Jawapan 1", "Jawapan 2", "Jawapan 3", "Jawapan 4"],
           correct_index: 0,
-          explanation: "Jawapan ini tepat kerana mengikut konsep asas yang telah dipelajari.",
-          misconception_tag: "Kesilapan asas"
+          explanation: "Penerangan jawapan 1.",
+          tp_level: "TP1",
+          misconception_tag: "asas"
         },
         {
-          stem: `Pilih penyataan yang BENAR mengenai ${displayTopic}.`,
-          options: [`Kuantiti sesuai bagi ${displayTopic}`, `Kuantiti tidak sepadan A`, `Kuantiti tidak sepadan B`],
-          correct_index: 0,
-          explanation: "Penyataan ini betul berdasarkan petunjuk dan panduan visual.",
-          misconception_tag: "Pengecaman konsep"
+          stem: `Soalan draf 2 bagi ${focusSubtopic} (sila sunting sebelum terbit).`,
+          visual: null,
+          options: ["Jawapan 1", "Jawapan 2", "Jawapan 3", "Jawapan 4"],
+          correct_index: 1,
+          explanation: "Penerangan jawapan 2.",
+          tp_level: "TP2",
+          misconception_tag: "faham"
         },
         {
-          stem: `Antara berikut, yang manakah mewakili penyelesaian terbaik bagi soalan ${displayTopic}?`,
-          options: [`Mengira dengan berhati-hati`, `Membuat tekaan rambang`, `Abaikan jawapan`],
-          correct_index: 0,
-          explanation: "Langkah ini mematuhi urutan penyelesaian masalah KSSR.",
-          misconception_tag: "Aplikasi penyelesaian masalah"
+          stem: `Soalan draf 3 bagi ${focusSubtopic} (sila sunting sebelum terbit).`,
+          visual: null,
+          options: ["Jawapan 1", "Jawapan 2", "Jawapan 3", "Jawapan 4"],
+          correct_index: 2,
+          explanation: "Penerangan jawapan 3.",
+          tp_level: "TP3",
+          misconception_tag: "aplikasi"
         }
       ]
     },
     key_takeaway: {
+      poster: {
+        theme: "emerald",
+        posterTitle: focusSubtopic.toUpperCase(),
+        tagline: "Ingat 3 konsep utama subtopik ini!",
+        heroVisual: null,
+        posterCards: [
+          { badge: "ISI 1", label: "Kenali Konsep", note: `Fahami maksud asas ${focusSubtopic}.` },
+          { badge: "ISI 2", label: "Langkah Betul", note: "Ikut langkah secara tersusun." },
+          { badge: "ISI 3", label: "Semak Semula", note: "Sentiasa semak jawapan akhir." }
+        ],
+        flashcardVisuals: [
+          { symbol: "01", accent: "emerald" },
+          { symbol: "02", accent: "amber" },
+          { symbol: "03", accent: "sky" }
+        ]
+      },
       summary_points: [
-        `Memahami konsep ${displayTopic} dengan jelas.`,
-        "Menggunakan kaedah pengiraan dan perbandingan yang tersusun.",
-        "Mengaplikasikan kemahiran ini dalam kehidupan harian."
+        `Memahami konsep asas ${focusSubtopic} dengan jelas.`,
+        "Menggunakan langkah yang tersusun untuk menyelesaikan soalan.",
+        "Mengaplikasikan kemahiran ini dalam situasi harian."
       ],
-      memory_tip: `Petua Penyu: Semak dengan cermat, pasti jawapan tepat! 🐢`,
+      memory_tip: "Fahami konsep dahulu, semak langkah satu demi satu, pasti jawapan tepat!",
       flashcards: [
-        { term: displayTopic, definition: `Asas penguasaan subtopik ${displayTopic} mengikut DSKP.` },
-        { term: "Petua Semakan", definition: "Sentiasa semak semula pengiraan anda." }
+        { term: focusSubtopic, definition: `Asas penguasaan subtopik ${focusSubtopic} mengikut DSKP.` },
+        { term: "Langkah Semakan", definition: "Semak semula setiap jawapan sebelum hantar." },
+        { term: "Aplikasi Harian", definition: "Gunakan kemahiran ini dalam kehidupan seharian." }
       ]
     },
     celebration: {
-      celebration_message: `Tahniah {student_name}! Anda telah berjaya menyelesaikan subtopik ${displayTopic}!`,
-      badge_name: `Wira ${displayTopic}`
+      celebration_message: `Tahniah {student_name}! Anda telah berjaya menyelesaikan subtopik ${focusSubtopic}.`,
+      badge_name: `Wira ${focusSubtopic}`
     }
   };
 }
 
 /**
- * Main entry point: Generates a complete, validated lesson.
- *
- * Pipeline:
- *   Phase 1: buildLessonShell() → deterministic structure
- *   Phase 2: callLLMForContent() → AI content fill (with deterministic fallback)
- *   Phase 3: validateLessonShell() → quality gate
- *
- * @param {object} params
- * @param {string} params.subject
- * @param {string} params.grade
- * @param {string} params.sk_code
- * @param {string} params.sk_title
- * @param {string} params.sp_code
- * @param {string} params.sp_description
- * @param {string} params.topic
- * @param {string} params.target_tp
- * @returns {Promise<object>} { success, lesson, validation, prompt_used }
+ * Main entry point: Generates a complete, Pustaka-aligned, validated 8-block lesson.
  */
 export async function generateLesson({
   subject = "Matematik",
@@ -471,9 +1045,10 @@ export async function generateLesson({
   sp_code = "1.1.1",
   sp_description = "",
   topic = "",
+  subtopic = "",
   target_tp = "TP3"
 }) {
-  // PHASE 1: Deterministic Shell Assembly
+  // PHASE 1: Deterministic Shell Assembly (aligned with Pustaka KSSR)
   const shell = buildLessonShell({
     subject,
     grade,
@@ -482,25 +1057,27 @@ export async function generateLesson({
     sp_code,
     sp_description,
     topic,
+    subtopic,
     target_tp
   });
 
-  // PHASE 2: AI Content Fill
-  let aiContent = await callLLMForContent(shell.metadata);
+  // PHASE 2: AI Content Fill via Gemini 4 Hydrogen (/api/generate-lesson-draft)
+  const { content: aiContentRaw, provider, error: llmError } = await callLLMForContent(shell.metadata);
+  let aiContent = aiContentRaw;
   let usedFallback = false;
 
   if (!aiContent) {
-    console.warn("[aiContentFiller] AI content generation offline. Using editable draft template.");
+    console.warn("[aiContentFiller] AI content generation offline. Using editable draft template.", llmError);
     aiContent = buildFallbackContent(shell.metadata);
     usedFallback = true;
   }
 
   const filledShell = mergeContentIntoShell(shell, aiContent);
   filledShell.is_fallback = usedFallback;
+  filledShell.ai_provider = provider || "offline-template";
 
   // PHASE 3: Validation
   const validation = validateLessonShell(filledShell);
-
   const prompt = buildContentFillPrompt(shell.metadata);
 
   return {
@@ -508,6 +1085,8 @@ export async function generateLesson({
     lesson: filledShell,
     validation,
     prompt_used: prompt,
+    ai_provider: provider,
+    ai_error: llmError,
     ai_content_received: !usedFallback,
     is_fallback: usedFallback,
     metadata: shell.metadata
@@ -515,26 +1094,16 @@ export async function generateLesson({
 }
 
 /**
- * Retry-per-field: If specific blocks failed validation, regenerate ONLY those blocks.
- * Saves ~80% token cost vs full regeneration.
- *
- * @param {object} lesson - The filled lesson shell
- * @param {string[]} failedFields - e.g. ["quiz", "worked_example"]
- * @returns {Promise<object>} Updated lesson
+ * Retry-per-field: Regenerates specific blocks if validation failed.
  */
 export async function retryFailedBlocks(lesson, failedFields = []) {
   if (!lesson || failedFields.length === 0) return lesson;
 
-  // Build a targeted prompt for only the failed fields
   const metadata = lesson.metadata;
-  const prompt = buildContentFillPrompt(metadata);
-
-  // For now, retry the full content fill and merge only failed blocks
-  const aiContent = await callLLMForContent(metadata);
+  const { content: aiContent } = await callLLMForContent(metadata);
   if (!aiContent) return lesson;
 
   const updated = JSON.parse(JSON.stringify(lesson));
-
   const fieldToBlockIndex = {
     story_hook: 0,
     learning_objective: 1,
@@ -559,11 +1128,8 @@ export async function retryFailedBlocks(lesson, failedFields = []) {
 }
 
 /**
- * Generates the AI prompt text without calling the LLM.
- * Useful for preview in Admin Content Studio.
- *
- * @param {object} params - Same as generateLesson
- * @returns {string} The prompt text
+ * Generates the exact aligned AI prompt text without calling the LLM.
+ * Used in Admin Content Studio so admin can inspect the exact prompt for any selected subtopic.
  */
 export function previewPrompt(params) {
   const shell = buildLessonShell(params);

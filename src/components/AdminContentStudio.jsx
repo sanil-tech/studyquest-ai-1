@@ -32,7 +32,7 @@ import {
   getTaxonomyTopics,
   getTaxonomySPs
 } from "@/services/dskpRegistry";
-import { generateLesson } from "@/services/aiContentFiller";
+import { generateLesson, previewPrompt } from "@/services/aiContentFiller";
 import {
   fetchExistingPublishedManifest,
   pregenerateAndUploadLessonAudio
@@ -70,6 +70,7 @@ export default function AdminContentStudio() {
   const [aiSpCode, setAiSpCode] = useState("");
   const [aiTargetTp, setAiTargetTp] = useState("TP3");
   const [isGenerating, setIsGenerating] = useState(false);
+  const [showPromptPreview, setShowPromptPreview] = useState(false);
 
   const curriculumType = useMemo(
     () => (String(aiYear).startsWith("Tingkatan") ? "KSSM" : "KSSR Semakan"),
@@ -105,13 +106,17 @@ export default function AdminContentStudio() {
   }, [topicOptions, aiTopic]);
 
   const spOptions = useMemo(
-    () => getTaxonomySPs(curriculumType, aiYear, aiSubject, "", aiTopic),
+    () =>
+      getTaxonomySPs(curriculumType, aiYear, aiSubject, "", aiTopic).map((sp, idx) => ({
+        ...sp,
+        optionKey: `${sp.sp_code}::${sp.subtopic || ""}::${idx}`
+      })),
     [curriculumType, aiYear, aiSubject, aiTopic]
   );
 
   useEffect(() => {
-    if (spOptions.length > 0 && !spOptions.some((s) => s.sp_code === aiSpCode)) {
-      setAiSpCode(spOptions[0].sp_code);
+    if (spOptions.length > 0 && !spOptions.some((s) => s.optionKey === aiSpCode)) {
+      setAiSpCode(spOptions[0].optionKey);
     }
   }, [spOptions, aiSpCode]);
 
@@ -138,14 +143,35 @@ export default function AdminContentStudio() {
     setActiveLesson(JSON.parse(JSON.stringify(lessonObj)));
   };
 
+  const selectedAiSp = useMemo(
+    () => spOptions.find((s) => s.optionKey === aiSpCode) || spOptions[0] || null,
+    [spOptions, aiSpCode]
+  );
+
+  const livePromptPreview = useMemo(() => {
+    if (!showPromptPreview || !selectedAiSp) return "";
+    return previewPrompt({
+      subject: aiSubject,
+      grade: aiYear,
+      topic: aiTopic,
+      subtopic: selectedAiSp.subtopic || "",
+      sk_code: selectedAiSp.sk_code || "1.1",
+      sk_title: selectedAiSp.sk_title || aiTopic,
+      sp_code: selectedAiSp.sp_code || "1.1.1",
+      sp_description: selectedAiSp.title || aiTopic,
+      target_tp: aiTargetTp
+    });
+  }, [showPromptPreview, selectedAiSp, aiSubject, aiYear, aiTopic, aiTargetTp]);
+
   const handleGenerateAIDraft = async () => {
-    const chosenSp = spOptions.find((s) => s.sp_code === aiSpCode) || spOptions[0];
+    const chosenSp = selectedAiSp || spOptions[0];
     setIsGenerating(true);
     try {
       const result = await generateLesson({
         subject: aiSubject,
         grade: aiYear,
         topic: aiTopic,
+        subtopic: chosenSp?.subtopic || "",
         sk_code: chosenSp?.sk_code || "1.1",
         sk_title: chosenSp?.sk_title || aiTopic,
         sp_code: chosenSp?.sp_code || "1.1.1",
@@ -154,24 +180,47 @@ export default function AdminContentStudio() {
       });
 
       if (result?.lesson) {
+        const aiMeta = result.lesson.metadata || {};
+        const resolvedTitle =
+          aiMeta.title ||
+          (chosenSp?.subtopic
+            ? `${chosenSp.subtopic} (${chosenSp.sp_code})`
+            : chosenSp?.title || aiTopic);
+
         const normalized = {
           ...result.lesson,
           id: `ai-${Date.now()}`,
+          curriculum: curriculumType,
           is_fallback: !!result.is_fallback,
           meta: {
-            ...(result.lesson.metadata || {}),
-            title: chosenSp?.title || aiTopic,
+            ...aiMeta,
+            subject: aiSubject,
+            grade: aiYear,
+            age_tier: aiMeta.age_tier || "early_primary",
+            topic: aiTopic,
+            sk_code: chosenSp?.sk_code || "1.1",
+            sk_title: chosenSp?.sk_title || aiTopic,
+            sp_code: chosenSp?.sp_code || "1.1.1",
+            sp_title: chosenSp?.title || aiTopic,
+            title: resolvedTitle,
             subtopic: chosenSp?.subtopic || chosenSp?.sk_title || aiTopic,
-            tp_level: aiTargetTp
+            tp_level: aiTargetTp,
+            target_tp: aiTargetTp
           }
         };
+        const qCount = normalized.blocks?.[5]?.content?.questions?.length || 0;
+        const hasPoster = !!normalized.blocks?.[6]?.content?.poster?.posterTitle;
+
         setActiveLesson(normalized);
-        setWorkspaceView("editor");
+        setWorkspaceView("preview");
         toast({
-          title: result.is_fallback ? "Templat Draf Dimuatkan (AI Luar Talian)" : "Draf AI Berjaya Dijana",
+          title: result.is_fallback
+            ? "Templat Draf Dimuatkan (AI Luar Talian)"
+            : "Draf AI Berjaya Dijana (Standard Pustaka KSSR)",
           description: result.is_fallback
-            ? "Perkhidmatan AI tidak dapat dihubungi. Sila sunting teks nota secara manual atau pilih dari Pustaka KSSR."
-            : "Sila semak dan sunting kesemua 8 blok sebelum menerbitkan pelajaran."
+            ? result.ai_error ||
+              "Perkhidmatan AI tidak dapat dihubungi. Sila sunting teks nota secara manual atau pilih dari Pustaka KSSR."
+            : `${resolvedTitle} · 8 blok lengkap, ${qCount} soalan PBD${hasPoster ? " & Poster Rumusan" : ""} sedia disemak.`
         });
       }
     } catch (err) {
@@ -205,7 +254,7 @@ export default function AdminContentStudio() {
     try {
       const subjectName = meta.subject || "Matematik";
       const yearLevel = meta.grade || "Tahun 1";
-      const topicName = meta.topic || "Nombor Bulat hingga 100";
+      const topicName = meta.topic || "Nombor hingga 100";
       const subtopicName = meta.subtopic || "";
       const lessonTitle = meta.title || subtopicName || topicName || "Pelajaran KSSR";
       const skCode = meta.sk_code || "1.1";
@@ -511,7 +560,7 @@ export default function AdminContentStudio() {
                         )}
                       </div>
                       <p className="text-xs font-bold text-[#F0F7F4] leading-snug">
-                        {m.title}
+                        {m.subtopic || m.title}
                       </p>
                       <p className="text-[11px] text-[#7E968B]">
                         {m.topic} · {m.tp_level}
@@ -582,16 +631,16 @@ export default function AdminContentStudio() {
 
                 <div>
                   <label className="text-xs font-semibold text-[#9EB5AA] block mb-1">
-                    Standard Pembelajaran (SP)
+                    Subtopik &amp; Standard Pembelajaran (SP)
                   </label>
                   <select
                     value={aiSpCode}
                     onChange={(e) => setAiSpCode(e.target.value)}
                     className="w-full bg-[#0B1210] border border-[#243630] rounded-xl px-3 py-2 text-xs text-[#ECF4F0]"
                   >
-                    {spOptions.map((sp, i) => (
-                      <option key={`${sp.sp_code}-${i}`} value={sp.sp_code}>
-                        {sp.sp_code} — {sp.title}
+                    {spOptions.map((sp) => (
+                      <option key={sp.optionKey} value={sp.optionKey}>
+                        {sp.subtopic ? `${sp.subtopic} · ` : ""}SP {sp.sp_code} — {sp.title}
                       </option>
                     ))}
                   </select>
@@ -625,8 +674,28 @@ export default function AdminContentStudio() {
                   ) : (
                     <Sparkles className="w-4 h-4" />
                   )}
-                  {isGenerating ? "Menjana Draf..." : "Jana Draf Pelajaran KSSR"}
+                  {isGenerating
+                    ? "Menjana 8 Blok + Poster + 10 Soalan..."
+                    : "Jana Draf Pelajaran KSSR"}
                 </button>
+
+                <div className="pt-2 border-t border-[#1F2E29] space-y-2">
+                  <p className="text-[11px] text-[#7E968B] leading-relaxed">
+                    Prompt diselaraskan dengan standard Pustaka KSSR: kisah harian Malaysia, rajah SVG berwarna, nota CPA, Poster Rumusan, 3 Kad Imbas &amp; bank 10 soalan PBD.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setShowPromptPreview((prev) => !prev)}
+                    className="text-[11px] font-semibold text-[#34D399] hover:text-[#6EE7B7] transition-colors"
+                  >
+                    {showPromptPreview ? "Sembunyikan Prompt Penjanaan" : "Lihat Prompt Penjanaan"}
+                  </button>
+                  {showPromptPreview && livePromptPreview && (
+                    <pre className="max-h-56 overflow-y-auto p-3 rounded-xl bg-[#0B1210] border border-[#243630] text-[10px] leading-relaxed text-[#B5CCC0] whitespace-pre-wrap font-mono">
+                      {livePromptPreview}
+                    </pre>
+                  )}
+                </div>
               </div>
             </div>
           )}

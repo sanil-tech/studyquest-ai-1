@@ -5,7 +5,7 @@ import express from "express";
 import type { Request, Response } from "express";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { GoogleGenAI } from "@google/genai";
+import { GoogleGenAI, ThinkingLevel } from "@google/genai";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -14,6 +14,8 @@ const PORT = Number(process.env.PORT) || 3000;
 const IS_PROD = process.env.NODE_ENV === "production";
 
 const TTS_MODEL = "gemini-3.8-flash-tts";
+const DRAFT_MODEL = "gemini-4-hydrogen";
+const DRAFT_FALLBACK_MODEL = "gemini-3.1-flash-lite";
 const TTS_CACHE_VERSION = "my-v3";
 const MAX_TEXT_LENGTH = 1200;
 const MAX_CACHE_ENTRIES = 80;
@@ -25,6 +27,7 @@ type SpeechMode = "story" | "note" | "quiz" | "summary";
 interface CachedAudio {
   audioBase64: string;
   mimeType: string;
+  voiceUsed: string;
 }
 
 const ttsCache = new Map<string, CachedAudio>();
@@ -164,7 +167,7 @@ async function generateTeacherAudioWithRetry(
         throw new Error("Tiada data audio dipulangkan oleh model suara.");
       }
 
-      return { audioBase64: base64Audio, mimeType };
+      return { audioBase64: base64Audio, mimeType, voiceUsed: activeVoice };
     } catch (err: unknown) {
       lastError = err;
       const status =
@@ -191,15 +194,16 @@ async function generateTeacherAudioWithRetry(
 
 async function startServer() {
   const app = express();
-  app.use(express.json({ limit: "64kb" }));
+  app.use(express.json({ limit: "256kb" }));
 
   // Health check
   app.get("/api/health", (_req: Request, res: Response) => {
-    res.json({ ok: true, ttsModel: TTS_MODEL });
+    res.json({ ok: true, ttsModel: TTS_MODEL, draftModel: DRAFT_MODEL });
   });
 
-  // Natural Malaysian Teacher Voice TTS Endpoint (Server-side Gemini TTS)
-  app.post("/api/tts", async (req: Request, res: Response) => {
+  // Natural Malaysian Teacher Voice TTS Endpoint (Server-side Gemini Audio Generation)
+  const handleTtsRequest = async (req: Request, res: Response) => {
+    res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate");
     try {
       const body = req.body as {
         text?: unknown;
@@ -232,15 +236,35 @@ async function startServer() {
           ? body.mode
           : "note";
 
+      const wantsBinary = String(req.headers.accept || "").includes("audio/wav");
+
+      const sendAudioPayload = (audio: CachedAudio, cached: boolean) => {
+        res.setHeader("X-TTS-Model", TTS_MODEL);
+        res.setHeader("X-TTS-Voice", audio.voiceUsed || voiceId);
+        res.setHeader("X-TTS-Cache", cached ? "HIT" : "MISS");
+
+        if (wantsBinary) {
+          const wavBuffer = Buffer.from(audio.audioBase64, "base64");
+          res.setHeader("Content-Type", audio.mimeType || "audio/wav");
+          res.setHeader("Content-Length", String(wavBuffer.length));
+          res.status(200).send(wavBuffer);
+          return;
+        }
+
+        res.json({
+          audioBase64: audio.audioBase64,
+          mimeType: audio.mimeType,
+          voiceId,
+          voiceUsed: audio.voiceUsed,
+          model: TTS_MODEL,
+          cached,
+        });
+      };
+
       const cacheKey = `${TTS_CACHE_VERSION}|${voiceId}|${ageTierId}|${mode}|${cleanedText}`;
       const cached = ttsCache.get(cacheKey);
       if (cached) {
-        res.json({
-          audioBase64: cached.audioBase64,
-          mimeType: cached.mimeType,
-          voiceId,
-          cached: true,
-        });
+        sendAudioPayload(cached, true);
         return;
       }
 
@@ -267,13 +291,7 @@ async function startServer() {
         style
       );
       setCacheEntry(cacheKey, audio);
-
-      res.json({
-        audioBase64: audio.audioBase64,
-        mimeType: audio.mimeType,
-        voiceId,
-        cached: false,
-      });
+      sendAudioPayload(audio, false);
     } catch (err: unknown) {
       const status =
         typeof err === "object" && err !== null && "status" in err
@@ -313,6 +331,147 @@ async function startServer() {
       res.status(500).json({
         code: "TTS_FAILED",
         error: "Maaf, suara guru tidak dapat dijana buat masa ini. Sila cuba lagi.",
+      });
+    }
+  };
+
+  app.post("/api/tts", handleTtsRequest);
+  app.post("/api/teacher-voice", handleTtsRequest);
+
+  // Penjana Draf Pelajaran KSSR/KSSM Bersepadu (Server-side Gemini 4 Hydrogen)
+  app.post("/api/generate-lesson-draft", async (req: Request, res: Response) => {
+    res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate");
+    try {
+      const body = req.body as {
+        prompt?: unknown;
+        systemInstruction?: unknown;
+      };
+
+      if (typeof body?.prompt !== "string" || !body.prompt.trim()) {
+        res.status(400).json({ success: false, error: "Prompt penjanaan draf tidak boleh kosong." });
+        return;
+      }
+
+      const ai = getGenAIClient();
+      if (!ai) {
+        res.status(503).json({
+          success: false,
+          code: "MISSING_API_KEY",
+          error: "Kunci Gemini API belum ditetapkan di pelayan. Sila semak panel Settings > Secrets.",
+        });
+        return;
+      }
+
+      const systemInstruction =
+        typeof body.systemInstruction === "string" && body.systemInstruction.trim()
+          ? body.systemInstruction.trim()
+          : "Anda ialah Pakar Kurikulum KPM (KSSR Semakan & KSSM Malaysia) dan Pereka Instruksional StudyQuest AI. Sentiasa pulangkan objek JSON yang sah sahaja dalam Bahasa Melayu Malaysia yang tepat, mesra murid, visual-first, dan selaras 100% dengan DSKP rasmi.";
+
+      const modelQueue = [DRAFT_MODEL, DRAFT_FALLBACK_MODEL];
+      let lastErr: unknown;
+
+      for (let i = 0; i < modelQueue.length; i++) {
+        const activeModel = modelQueue[i];
+        try {
+          const isPrimary = activeModel === DRAFT_MODEL;
+          const response = await ai.models.generateContent({
+            model: activeModel,
+            contents: body.prompt,
+            config: {
+              systemInstruction,
+              responseMimeType: "application/json",
+              ...(isPrimary
+                ? { thinkingConfig: { thinkingLevel: ThinkingLevel.LOW } }
+                : {}),
+            },
+          });
+
+          const rawText = (response.text ?? "").trim();
+          if (!rawText) {
+            throw new Error("Model tidak memulangkan kandungan draf.");
+          }
+
+          let cleaned = rawText;
+          if (cleaned.startsWith("```")) {
+            cleaned = cleaned.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "").trim();
+          }
+
+          let parsed: unknown;
+          try {
+            parsed = JSON.parse(cleaned);
+          } catch {
+            const firstBrace = cleaned.indexOf("{");
+            const lastBrace = cleaned.lastIndexOf("}");
+            if (firstBrace !== -1 && lastBrace > firstBrace) {
+              parsed = JSON.parse(cleaned.slice(firstBrace, lastBrace + 1));
+            } else {
+              throw new Error("Format JSON draf tidak sah.");
+            }
+          }
+
+          res.json({
+            success: true,
+            content: parsed,
+            model: activeModel,
+          });
+          return;
+        } catch (err: unknown) {
+          lastErr = err;
+          const status =
+            typeof err === "object" && err !== null && "status" in err
+              ? Number((err as { status?: number }).status)
+              : 0;
+          const msg = err instanceof Error ? err.message : String(err);
+          const retryable =
+            status === 429 ||
+            status === 500 ||
+            status === 503 ||
+            status === 0 ||
+            /503|UNAVAILABLE|high demand|RESOURCE_EXHAUSTED/i.test(msg);
+          if (i < modelQueue.length - 1 && retryable) {
+            console.warn(
+              `[/api/generate-lesson-draft] ${activeModel} sementara sibuk (${status || "err"}), beralih ke ${modelQueue[i + 1]}...`
+            );
+            await new Promise((resolve) => setTimeout(resolve, 400));
+            continue;
+          }
+          throw err;
+        }
+      }
+      throw lastErr;
+    } catch (err: unknown) {
+      const status =
+        typeof err === "object" && err !== null && "status" in err
+          ? Number((err as { status?: number }).status)
+          : 500;
+      const message =
+        err instanceof Error ? err.message : "Gagal menjana draf pelajaran KSSR.";
+      console.error("[/api/generate-lesson-draft] Error:", message);
+
+      if (
+        status === 403 ||
+        /API_KEY|API key|PERMISSION_DENIED|UNAUTHENTICATED/i.test(message)
+      ) {
+        res.status(status === 403 ? 403 : 400).json({
+          success: false,
+          code: "API_KEY_ERROR",
+          error: "Akses Gemini API ditolak. Sila semak kunci API di panel Settings > Secrets.",
+        });
+        return;
+      }
+
+      if (status === 429) {
+        res.status(429).json({
+          success: false,
+          code: "RATE_LIMITED",
+          error: "Had permintaan penjanaan AI dicapai seketika. Sila cuba lagi sebentar.",
+        });
+        return;
+      }
+
+      res.status(500).json({
+        success: false,
+        error: message,
       });
     }
   });
