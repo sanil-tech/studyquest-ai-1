@@ -1,20 +1,124 @@
 // src/components/lesson/blocks/KnowledgeCheckBlock.jsx
-// Blok 6: Kuiz Penguasaan PBD (Visual Gambarajah Setiap Soalan + Bantuan Suara + Mod Fokus Mengikut Umur)
-// Untuk Tahun 1–2 (umur 7–8 tahun): lalai 1 soalan setiap skrin dengan rajah besar & butang bacaan suara
+// Blok 6: Kuiz Penguasaan PBD
+// Menyokong Bank 10+ Soalan PBD dengan penggiliran soalan baharu & rawak pilihan jawapan
+// pada setiap sesi ulangkaji, gambarajah visual setiap soalan & bacaan Suara Guru.
 
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useCallback, useEffect } from "react";
 import {
   Award,
   CheckCircle2,
   XCircle,
-  Volume2,
   ChevronLeft,
-  ChevronRight
+  ChevronRight,
+  Shuffle,
+  RefreshCcw
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { personalize } from "@/lib/personalize";
-import { speakMalay } from "@/lib/ageTierConfig";
+import { stopTeacherVoice } from "@/lib/teacherVoice";
 import MathVisualDiagram from "../MathVisualDiagram";
+import TeacherVoiceButton from "../TeacherVoiceButton";
+
+function shuffleArray(list) {
+  const arr = [...list];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function readSeenIndices(bankId) {
+  if (!bankId || typeof window === "undefined") return [];
+  try {
+    const raw = window.localStorage.getItem(`studyquest_pbd_seen_${bankId}`);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveSeenIndices(bankId, indices) {
+  if (!bankId || typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(
+      `studyquest_pbd_seen_${bankId}`,
+      JSON.stringify(indices)
+    );
+  } catch {
+    // Ignore storage quota errors
+  }
+}
+
+function shuffleQuestionOptions(q) {
+  const indexed = q.options.map((text, idx) => ({
+    text,
+    isCorrect: idx === q.correctIndex
+  }));
+  const shuffled = shuffleArray(indexed);
+  const newCorrectIndex = Math.max(
+    0,
+    shuffled.findIndex((item) => item.isCorrect)
+  );
+  return {
+    ...q,
+    options: shuffled.map((item) => item.text),
+    correctIndex: newCorrectIndex
+  };
+}
+
+function selectRotatedQuestions({
+  bank,
+  bankId,
+  roundSize,
+  includeAll,
+  avoidIndices = []
+}) {
+  if (bank.length === 0) return [];
+
+  if (includeAll || bank.length <= roundSize) {
+    return shuffleArray(bank).map(shuffleQuestionOptions);
+  }
+
+  const storedSeen = readSeenIndices(bankId);
+  const seenSet = new Set([...storedSeen, ...avoidIndices]);
+
+  let unseen = bank.filter((q) => !seenSet.has(q.origIdx));
+  let seen = bank.filter((q) => seenSet.has(q.origIdx));
+
+  let chosen = [];
+  if (unseen.length >= roundSize) {
+    chosen = shuffleArray(unseen).slice(0, roundSize);
+    const updatedSeen = [...seenSet, ...chosen.map((q) => q.origIdx)];
+    if (updatedSeen.length >= bank.length) {
+      // Semua soalan bank telah dilalui — simpan set terkini sahaja supaya pusingan depan mula segar
+      saveSeenIndices(
+        bankId,
+        chosen.map((q) => q.origIdx)
+      );
+    } else {
+      saveSeenIndices(bankId, updatedSeen);
+    }
+  } else {
+    // Ambil semua soalan belum dilihat + lengkapkan daripada soalan lama secara rawak
+    const needed = roundSize - unseen.length;
+    const avoidImmediate = new Set(avoidIndices);
+    const olderSeen = seen.filter((q) => !avoidImmediate.has(q.origIdx));
+    const fillerPool =
+      olderSeen.length >= needed ? olderSeen : seen;
+    chosen = [
+      ...shuffleArray(unseen),
+      ...shuffleArray(fillerPool).slice(0, needed)
+    ];
+    saveSeenIndices(
+      bankId,
+      chosen.map((q) => q.origIdx)
+    );
+  }
+
+  return shuffleArray(chosen).map(shuffleQuestionOptions);
+}
 
 export default function KnowledgeCheckBlock({
   content,
@@ -24,26 +128,18 @@ export default function KnowledgeCheckBlock({
   isCompleted,
   onMistake
 }) {
-  const [answers, setAnswers] = useState({});
-  const [submitted, setSubmitted] = useState(false);
-  const [singleFocusMode, setSingleFocusMode] = useState(
-    ageTier?.quizSingleFocusDefault ?? true
-  );
-  const [currentQIdx, setCurrentQIdx] = useState(0);
+  const bankId = content.bank_id || "default_pbd";
+  const defaultRoundSize = Number(content.quiz_round_size) || 5;
 
-  const speechRate = ageTier?.speechRate || 0.85;
-  const headingTextClass = ageTier?.headingTextClass || "text-base sm:text-lg font-bold";
-  const optionBtnClass =
-    ageTier?.optionBtnClass || "min-h-[54px] text-base font-semibold px-4 py-3.5";
-  const bodyTextClass = ageTier?.bodyTextClass || "text-sm sm:text-base leading-relaxed";
-
-  const questions = useMemo(() => {
+  const fullBank = useMemo(() => {
     return (content.questions || []).map((q, idx) => ({
-      id: idx,
+      origIdx: idx,
       stem: personalize(q.stem || q.question || `Soalan ${idx + 1}`, studentName),
       options: (q.options || []).map((opt) => personalize(String(opt), studentName)),
       correctIndex:
-        typeof q.correct_index === "number" ? q.correct_index : Number(q.correct_index) || 0,
+        typeof q.correct_index === "number"
+          ? q.correct_index
+          : Number(q.correct_index) || 0,
       explanation: personalize(q.explanation || "", studentName),
       tpLevel: q.tp_level || "",
       misconceptionTag: q.misconception_tag || "",
@@ -51,30 +147,81 @@ export default function KnowledgeCheckBlock({
     }));
   }, [content.questions, studentName]);
 
+  const hasLargeBank = fullBank.length > defaultRoundSize;
+
+  const [includeAllQuestions, setIncludeAllQuestions] = useState(false);
+  const [roundNumber, setRoundNumber] = useState(1);
+  const [questions, setQuestions] = useState(() =>
+    selectRotatedQuestions({
+      bank: fullBank,
+      bankId,
+      roundSize: defaultRoundSize,
+      includeAll: false
+    })
+  );
+  const [answers, setAnswers] = useState({});
+  const [submitted, setSubmitted] = useState(false);
+  const [singleFocusMode, setSingleFocusMode] = useState(
+    ageTier?.quizSingleFocusDefault ?? true
+  );
+  const [currentQIdx, setCurrentQIdx] = useState(0);
+
+  // Segerakkan semula jika modul pelajaran berubah
+  useEffect(() => {
+    setIncludeAllQuestions(false);
+    setRoundNumber(1);
+    setAnswers({});
+    setSubmitted(false);
+    setCurrentQIdx(0);
+    setQuestions(
+      selectRotatedQuestions({
+        bank: fullBank,
+        bankId,
+        roundSize: defaultRoundSize,
+        includeAll: false
+      })
+    );
+  }, [fullBank, bankId, defaultRoundSize]);
+
+  const startFreshRound = useCallback(
+    (nextIncludeAll = includeAllQuestions) => {
+      stopTeacherVoice();
+      const prevIds = questions.map((q) => q.origIdx);
+      const freshSet = selectRotatedQuestions({
+        bank: fullBank,
+        bankId,
+        roundSize: defaultRoundSize,
+        includeAll: nextIncludeAll,
+        avoidIndices: prevIds
+      });
+      setQuestions(freshSet);
+      setAnswers({});
+      setSubmitted(false);
+      setCurrentQIdx(0);
+      setRoundNumber((prev) => prev + 1);
+    },
+    [fullBank, bankId, defaultRoundSize, includeAllQuestions, questions]
+  );
+
+  const handleToggleBankMode = () => {
+    const nextVal = !includeAllQuestions;
+    setIncludeAllQuestions(nextVal);
+    startFreshRound(nextVal);
+  };
+
+  const ageTierId = ageTier?.id || "early_primary";
+  const headingTextClass = ageTier?.headingTextClass || "text-base sm:text-lg font-bold";
+  const optionBtnClass =
+    ageTier?.optionBtnClass || "min-h-[54px] text-base font-semibold px-4 py-3.5";
+  const bodyTextClass = ageTier?.bodyTextClass || "text-sm sm:text-base leading-relaxed";
+
   const handleSelect = (qIdx, optIdx) => {
     if (submitted) return;
     setAnswers((prev) => ({ ...prev, [qIdx]: optIdx }));
   };
 
-  const handleSpeakQuestion = (q, qIdx) => {
-    const optionsSpoken = q.options
-      .map((opt, idx) => `Pilihan ${String.fromCharCode(65 + idx)}, ${opt}`)
-      .join(". ");
-    speakMalay(`Soalan ${qIdx + 1}. ${q.stem}. ${optionsSpoken}`, {
-      studentName,
-      rate: speechRate
-    });
-  };
-
-  const handleSpeakExplanation = (q) => {
-    if (!q.explanation) return;
-    speakMalay(`Penerangan jawapan. ${q.explanation}`, {
-      studentName,
-      rate: speechRate
-    });
-  };
-
   const handleSubmit = () => {
+    stopTeacherVoice();
     setSubmitted(true);
     questions.forEach((q, idx) => {
       if (answers[idx] !== q.correctIndex && onMistake) {
@@ -98,9 +245,9 @@ export default function KnowledgeCheckBlock({
   }, [submitted, answers, questions]);
 
   const answeredCount = Object.keys(answers).length;
-  const allAnswered = answeredCount >= questions.length;
+  const allAnswered = answeredCount >= questions.length && questions.length > 0;
 
-  if (questions.length === 0) {
+  if (fullBank.length === 0) {
     return (
       <div className="p-6 bg-white rounded-2xl border border-[#E2DED2] text-center space-y-3">
         <Award className="w-8 h-8 text-[#0F5132] mx-auto" />
@@ -118,10 +265,14 @@ export default function KnowledgeCheckBlock({
 
   const renderQuestionCard = (q, qIdx) => {
     const selected = answers[qIdx];
+    const optionsSpoken = q.options
+      .map((opt, idx) => `Pilihan ${String.fromCharCode(65 + idx)}: ${opt}`)
+      .join(". ");
+    const questionNarration = `Soalan ${qIdx + 1}. ${q.stem} ${optionsSpoken}.`;
 
     return (
-      <div key={qIdx} className="space-y-4">
-        {/* Bar atas soalan: Nombor, Tahap PBD & Butang Dengar Soalan */}
+      <div key={`${roundNumber}-${q.origIdx}-${qIdx}`} className="space-y-4">
+        {/* Bar atas soalan */}
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 text-xs font-bold text-[#4B5F53]">
             <span>
@@ -135,28 +286,29 @@ export default function KnowledgeCheckBlock({
             )}
           </div>
 
-          <button
-            type="button"
-            onClick={() => handleSpeakQuestion(q, qIdx)}
-            className="px-3 py-1.5 rounded-xl bg-[#EEF5F0] hover:bg-[#DFECE3] border border-[#C6DFCE] text-[#0F5132] text-xs font-bold flex items-center gap-1.5 transition-colors"
-          >
-            <Volume2 className="w-4 h-4" /> Dengar Soalan & Pilihan
-          </button>
+          <TeacherVoiceButton
+            clipId={`quiz-r${roundNumber}-q${q.origIdx}`}
+            text={questionNarration}
+            studentName={studentName}
+            ageTierId={ageTierId}
+            mode="quiz"
+            label="Dengar Soalan & Pilihan"
+          />
         </div>
 
-        {/* Teks soalan jelas dan besar */}
+        {/* Teks soalan */}
         <p className={`${headingTextClass} text-[#14261D] leading-snug`}>
           {qIdx + 1}. {q.stem}
         </p>
 
-        {/* Gambarajah Visual Soalan untuk bantu murid Tahun 1 memahami tanpa bergantung pada bacaan semata-mata */}
+        {/* Gambarajah Visual Soalan */}
         {q.visual && (
           <div className="py-1">
             <MathVisualDiagram visual={q.visual} />
           </div>
         )}
 
-        {/* Pilihan jawapan dengan sasaran sentuhan mesra kanak-kanak */}
+        {/* Pilihan jawapan */}
         <div className="grid grid-cols-1 gap-2.5">
           {q.options.map((opt, optIdx) => {
             const isSelected = selected === optIdx;
@@ -210,18 +362,20 @@ export default function KnowledgeCheckBlock({
           })}
         </div>
 
-        {/* Penerangan jawapan selepas disemak + butang dengar */}
+        {/* Penerangan jawapan */}
         {submitted && q.explanation && (
           <div className="p-4 bg-[#FAF8F2] border border-[#E6E1D3] rounded-xl space-y-2">
             <div className="flex items-center justify-between gap-2">
               <strong className="text-xs font-bold text-[#0F5132]">Penerangan Jawapan</strong>
-              <button
-                type="button"
-                onClick={() => handleSpeakExplanation(q)}
-                className="px-2.5 py-1 rounded-lg bg-white hover:bg-[#EEF5F0] border border-[#DCE5DF] text-[#0F5132] text-[11px] font-bold flex items-center gap-1 transition-colors"
-              >
-                <Volume2 className="w-3.5 h-3.5" /> Dengar
-              </button>
+              <TeacherVoiceButton
+                clipId={`quiz-r${roundNumber}-exp${q.origIdx}`}
+                text={`Penerangan jawapan. ${q.explanation}`}
+                studentName={studentName}
+                ageTierId={ageTierId}
+                mode="note"
+                label="Dengar"
+                variant="compact"
+              />
             </div>
             <p className={`${bodyTextClass} text-[#2D4036]`}>{q.explanation}</p>
           </div>
@@ -234,23 +388,56 @@ export default function KnowledgeCheckBlock({
 
   return (
     <div className="p-5 sm:p-6 bg-white border border-[#E2DED2] rounded-2xl space-y-5 text-left">
-      {/* Header Kuiz + Butang Tukar Mod Fokus (1 Soalan vs Semua) */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EFECE2] pb-3">
-        <span className="text-xs font-bold text-[#0F5132] flex items-center gap-1.5">
-          <Award className="w-4 h-4" /> Ujian Penguasaan PBD
-        </span>
-        <div className="flex items-center gap-3">
-          <span className="text-xs font-medium text-[#5C6F64] tabular-nums">
-            {answeredCount}/{questions.length} Dijawab · +50 XP
+      {/* Header Kuiz + Maklumat Bank Soalan PBD & Kawalan Ulangkaji */}
+      <div className="space-y-2 border-b border-[#EFECE2] pb-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="text-xs font-bold text-[#0F5132] flex items-center gap-1.5">
+            <Award className="w-4 h-4" /> Ujian Penguasaan PBD
           </span>
-          <button
-            type="button"
-            onClick={() => setSingleFocusMode((prev) => !prev)}
-            className="text-xs font-semibold text-[#0F5132] hover:underline"
-          >
-            {singleFocusMode ? "Lihat Semua" : "Mod 1 Soalan"}
-          </button>
+          <div className="flex items-center gap-3 text-xs">
+            <span className="font-medium text-[#5C6F64] tabular-nums">
+              {answeredCount}/{questions.length} Dijawab · +50 XP
+            </span>
+            <button
+              type="button"
+              onClick={() => setSingleFocusMode((prev) => !prev)}
+              className="font-semibold text-[#0F5132] hover:underline"
+            >
+              {singleFocusMode ? "Lihat Semua" : "Mod 1 Soalan"}
+            </button>
+          </div>
         </div>
+
+        {hasLargeBank && (
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs text-[#5C6F64]">
+            <span className="flex items-center gap-1.5">
+              <Shuffle className="w-3.5 h-3.5 text-[#0F5132]" />
+              <span>
+                Bank PBD:{" "}
+                <strong className="text-[#14261D]">{fullBank.length} soalan</strong> · Set
+                Pusingan #{roundNumber} (soalan berubah setiap ulangkaji)
+              </span>
+            </span>
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={handleToggleBankMode}
+                className="font-semibold text-[#0F5132] hover:underline"
+              >
+                {includeAllQuestions
+                  ? `Set Ringkas (${defaultRoundSize} Soalan)`
+                  : `Jawab Semua ${fullBank.length} Soalan`}
+              </button>
+              <button
+                type="button"
+                onClick={() => startFreshRound(includeAllQuestions)}
+                className="font-semibold text-[#9A5518] hover:underline"
+              >
+                Tukar Set Baharu
+              </button>
+            </div>
+          </div>
+        )}
       </div>
 
       {singleFocusMode ? (
@@ -285,7 +472,10 @@ export default function KnowledgeCheckBlock({
                 <button
                   key={idx}
                   type="button"
-                  onClick={() => setCurrentQIdx(idx)}
+                  onClick={() => {
+                    stopTeacherVoice();
+                    setCurrentQIdx(idx);
+                  }}
                   className={`w-10 h-10 rounded-xl border text-sm font-bold tabular-nums transition-colors ${tabStyle}`}
                 >
                   {idx + 1}
@@ -296,14 +486,17 @@ export default function KnowledgeCheckBlock({
 
           {/* Kad soalan aktif */}
           <div className="p-4 sm:p-5 bg-[#FDFCF9] border border-[#EAE5D8] rounded-2xl">
-            {renderQuestionCard(activeQuestion, currentQIdx)}
+            {activeQuestion && renderQuestionCard(activeQuestion, currentQIdx)}
           </div>
 
           {/* Navigasi soalan sebelum / seterusnya */}
           <div className="flex items-center justify-between gap-3">
             <button
               type="button"
-              onClick={() => setCurrentQIdx((prev) => Math.max(0, prev - 1))}
+              onClick={() => {
+                stopTeacherVoice();
+                setCurrentQIdx((prev) => Math.max(0, prev - 1));
+              }}
               disabled={currentQIdx === 0}
               className="px-4 py-2.5 rounded-xl bg-[#F7F5EE] border border-[#E2DED2] text-[#3A4D43] text-xs sm:text-sm font-semibold flex items-center gap-1.5 hover:bg-[#EFECE2] disabled:opacity-40 transition-colors"
             >
@@ -313,9 +506,10 @@ export default function KnowledgeCheckBlock({
             {currentQIdx < questions.length - 1 ? (
               <button
                 type="button"
-                onClick={() =>
-                  setCurrentQIdx((prev) => Math.min(questions.length - 1, prev + 1))
-                }
+                onClick={() => {
+                  stopTeacherVoice();
+                  setCurrentQIdx((prev) => Math.min(questions.length - 1, prev + 1));
+                }}
                 className="px-4 py-2.5 rounded-xl bg-[#1D3B2E] hover:bg-[#142B21] text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-colors"
               >
                 Soalan Seterusnya <ChevronRight className="w-4 h-4" />
@@ -330,9 +524,7 @@ export default function KnowledgeCheckBlock({
                 Semak Jawapan Kuiz
               </Button>
             ) : (
-              <span className="text-xs font-semibold text-[#0F5132]">
-                Soalan Terakhir
-              </span>
+              <span className="text-xs font-semibold text-[#0F5132]">Soalan Terakhir</span>
             )}
           </div>
         </div>
@@ -340,7 +532,7 @@ export default function KnowledgeCheckBlock({
         <div className="space-y-6">
           {questions.map((q, qIdx) => (
             <div
-              key={qIdx}
+              key={`${roundNumber}-${q.origIdx}-${qIdx}`}
               className="p-4 sm:p-5 bg-[#FDFCF9] border border-[#EAE5D8] rounded-2xl"
             >
               {renderQuestionCard(q, qIdx)}
@@ -349,7 +541,7 @@ export default function KnowledgeCheckBlock({
         </div>
       )}
 
-      {/* Bahagian Keputusan & Tindakan Akhir */}
+      {/* Bahagian Keputusan & Butang Ulangkaji Set Soalan Baharu */}
       {submitted ? (
         <div className="space-y-3 pt-2">
           <div
@@ -368,13 +560,26 @@ export default function KnowledgeCheckBlock({
               {questions.length} soalan betul
             </p>
           </div>
-          <Button
-            type="button"
-            onClick={onComplete}
-            className="w-full h-12 bg-[#0F5132] hover:bg-[#0B3F27] text-white font-semibold text-sm sm:text-base rounded-xl transition-colors"
-          >
-            {isCompleted ? "Kuiz Selesai" : "Lihat Keputusan & Ganjaran"}
-          </Button>
+
+          <div className="flex flex-col sm:flex-row gap-2.5">
+            <Button
+              type="button"
+              onClick={() => startFreshRound(includeAllQuestions)}
+              variant="outline"
+              className="sm:flex-1 h-12 bg-white border-[#D6D0C2] text-[#14261D] hover:bg-[#F4F2EA] font-semibold text-sm rounded-xl flex items-center justify-center gap-2"
+            >
+              <RefreshCcw className="w-4 h-4 text-[#0F5132]" />
+              Ulangkaji Set Soalan Baharu
+            </Button>
+
+            <Button
+              type="button"
+              onClick={onComplete}
+              className="sm:flex-1 h-12 bg-[#0F5132] hover:bg-[#0B3F27] text-white font-semibold text-sm sm:text-base rounded-xl transition-colors"
+            >
+              {isCompleted ? "Kuiz Selesai" : "Lihat Keputusan & Ganjaran"}
+            </Button>
+          </div>
         </div>
       ) : (
         !singleFocusMode && (

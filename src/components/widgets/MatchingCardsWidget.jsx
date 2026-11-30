@@ -1,14 +1,22 @@
 // src/components/widgets/MatchingCardsWidget.jsx
-// Interactive Matching Cards EduGame Widget (shuffled right column, Botanical Ivory theme)
+// Papan Padanan Kad Mesra Kanak-kanak (Tema Cerah Botanical Ivory dengan Penanda Berwarna)
 
 import React, { useState, useMemo } from "react";
 import { Button } from "@/components/ui/button";
-import { RefreshCcw, CheckCircle2 } from "lucide-react";
+import { RefreshCcw, CheckCircle2, Sparkles } from "lucide-react";
 import confetti from "canvas-confetti";
+
+const PAIR_ACCENTS = [
+  "bg-[#2B7CB3]",
+  "bg-[#D98218]",
+  "bg-[#0F5132]",
+  "bg-[#C94469]",
+  "bg-[#7B6BD6]"
+];
 
 export default function MatchingCardsWidget({
   payload = {},
-  instruction = "Padankan kad sebelah kiri dengan jawapan yang betul di sebelah kanan.",
+  instruction = "Ketik satu kad di sebelah kiri, kemudian ketik jawapannya di sebelah kanan.",
   onComplete = () => {},
   isCompleted = false,
   onMistake = () => {}
@@ -25,7 +33,6 @@ export default function MatchingCardsWidget({
     [payload.pairs]
   );
 
-  // Deterministic non-trivial shuffle for the right column so answers never align 1-to-1
   const rightOrder = useMemo(() => {
     const indices = pairs.map((_, idx) => idx);
     if (indices.length <= 1) return indices;
@@ -51,7 +58,7 @@ export default function MatchingCardsWidget({
   const handleRightSelect = (originalRightIdx) => {
     if (matchedIndices.includes(originalRightIdx)) return;
     if (selectedLeftIdx === null) {
-      setFeedback({ type: "warning", message: "Pilih satu kad di sebelah kiri dahulu." });
+      setFeedback({ type: "warning", message: "Ketik satu kad di lajur kiri dahulu." });
       return;
     }
 
@@ -59,14 +66,14 @@ export default function MatchingCardsWidget({
       const newMatched = [...matchedIndices, originalRightIdx];
       setMatchedIndices(newMatched);
       setSelectedLeftIdx(null);
-      setFeedback({ type: "success", message: "Padanan tepat! Teruskan." });
+      setFeedback({ type: "success", message: "Padanan tepat! Bagus sekali." });
 
       if (newMatched.length === pairs.length) {
-        confetti({ particleCount: 60, spread: 60, origin: { y: 0.6 } });
+        confetti({ particleCount: 70, spread: 65, origin: { y: 0.6 } });
         onComplete();
       }
     } else {
-      setFeedback({ type: "error", message: "Padanan kurang tepat. Cuba semak semula." });
+      setFeedback({ type: "error", message: "Belum tepat. Cuba semak pasangan lain." });
       onMistake();
       setSelectedLeftIdx(null);
     }
@@ -81,26 +88,33 @@ export default function MatchingCardsWidget({
   const isAllMatched = matchedIndices.length === pairs.length;
 
   return (
-    <div className="p-5 bg-[#FDFCF8] border border-[#E2DED2] rounded-2xl space-y-4 text-left">
-      <div className="flex items-center justify-between border-b border-[#EAE6DA] pb-3">
-        <h4 className="text-sm font-bold text-[#14261D]">Aktiviti Padanan Kad</h4>
-        <span className="text-xs font-semibold text-[#4B5F53] tabular-nums">
-          {matchedIndices.length} / {pairs.length} padan
+    <div className="p-4 sm:p-5 bg-[#FAF8F2] border border-[#E5DFD0] rounded-2xl space-y-4 text-left">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EAE5D8] pb-3">
+        <div>
+          <h4 className="text-sm sm:text-base font-bold text-[#14261D]">
+            Papan Padanan Kad
+          </h4>
+          <p className="text-xs text-[#5C6F64] mt-0.5">
+            {payload.instruction || instruction}
+          </p>
+        </div>
+        <span className="text-xs font-bold text-[#0F5132] tabular-nums">
+          {matchedIndices.length} / {pairs.length} Padan
         </span>
       </div>
 
-      <p className="text-sm text-[#3A4D43] font-medium">
-        {payload.instruction || instruction}
-      </p>
-
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div className="space-y-2">
-          <span className="text-xs font-semibold text-[#5C6F64] block">
-            1. Pilih Kad Kiri
-          </span>
+        <div className="space-y-2.5">
+          <div className="flex items-center gap-2 text-xs font-bold text-[#3A4D43]">
+            <span className="w-5 h-5 rounded-md bg-[#0F5132] text-white flex items-center justify-center text-[11px]">
+              1
+            </span>
+            <span>Pilih Kad Kiri</span>
+          </div>
           {pairs.map((p, idx) => {
             const isMatched = matchedIndices.includes(idx);
             const isSelected = selectedLeftIdx === idx;
+            const dotColor = PAIR_ACCENTS[idx % PAIR_ACCENTS.length];
 
             return (
               <button
@@ -108,25 +122,35 @@ export default function MatchingCardsWidget({
                 type="button"
                 onClick={() => handleLeftSelect(idx)}
                 disabled={isMatched}
-                className={`w-full min-h-[44px] px-4 py-3 text-sm font-semibold rounded-xl border transition-all text-left flex items-center justify-between ${
+                className={`w-full min-h-[52px] px-4 py-3 text-sm sm:text-base font-bold rounded-xl border-2 transition-all text-left flex items-center justify-between gap-2.5 ${
                   isMatched
-                    ? "bg-[#EBF4EE] border-[#BBD9C6] text-[#0F5132] opacity-70 cursor-not-allowed"
+                    ? "bg-[#EBF4EE] border-[#BBD9C6] text-[#0F5132] opacity-80 cursor-not-allowed"
                     : isSelected
-                    ? "bg-[#0F5132] border-[#0F5132] text-white shadow-sm"
+                    ? "bg-[#0F5132] border-[#0F5132] text-white shadow-sm ring-4 ring-[#0F5132]/15"
                     : "bg-white border-[#DDD8CB] text-[#14261D] hover:border-[#0F5132]"
                 }`}
               >
-                <span>{p.left}</span>
+                <span className="flex items-center gap-2.5">
+                  <span
+                    className={`w-3 h-3 rounded-full shrink-0 ${
+                      isSelected ? "bg-white" : dotColor
+                    }`}
+                  />
+                  <span>{p.left}</span>
+                </span>
                 {isMatched && <CheckCircle2 className="w-4 h-4 text-[#0F5132] shrink-0" />}
               </button>
             );
           })}
         </div>
 
-        <div className="space-y-2">
-          <span className="text-xs font-semibold text-[#5C6F64] block">
-            2. Pilih Pasangan Kanan
-          </span>
+        <div className="space-y-2.5">
+          <div className="flex items-center gap-2 text-xs font-bold text-[#3A4D43]">
+            <span className="w-5 h-5 rounded-md bg-[#C27814] text-white flex items-center justify-center text-[11px]">
+              2
+            </span>
+            <span>Pilih Pasangan Kanan</span>
+          </div>
           {rightOrder.map((origIdx) => {
             const p = pairs[origIdx];
             const isMatched = matchedIndices.includes(origIdx);
@@ -137,10 +161,12 @@ export default function MatchingCardsWidget({
                 type="button"
                 onClick={() => handleRightSelect(origIdx)}
                 disabled={isMatched}
-                className={`w-full min-h-[44px] px-4 py-3 text-sm font-medium rounded-xl border transition-all text-left flex items-center justify-between ${
+                className={`w-full min-h-[52px] px-4 py-3 text-sm sm:text-base font-semibold rounded-xl border-2 transition-all text-left flex items-center justify-between gap-2.5 ${
                   isMatched
-                    ? "bg-[#EBF4EE] border-[#BBD9C6] text-[#0F5132] opacity-70 cursor-not-allowed"
-                    : "bg-white border-[#DDD8CB] text-[#14261D] hover:border-[#C26A2D]"
+                    ? "bg-[#EBF4EE] border-[#BBD9C6] text-[#0F5132] opacity-80 cursor-not-allowed"
+                    : selectedLeftIdx !== null
+                    ? "bg-[#FEF8E8] border-[#ECCE8A] text-[#14261D] hover:border-[#C27814]"
+                    : "bg-white border-[#DDD8CB] text-[#14261D] hover:border-[#C27814]"
                 }`}
               >
                 <span>{p.right}</span>
@@ -153,19 +179,20 @@ export default function MatchingCardsWidget({
 
       {feedback && (
         <div
-          className={`px-4 py-3 rounded-xl border text-xs font-semibold ${
+          className={`px-4 py-3 rounded-xl border text-sm font-semibold flex items-center gap-2 ${
             feedback.type === "success"
               ? "bg-[#EBF4EE] border-[#BBD9C6] text-[#0F5132]"
               : feedback.type === "error"
               ? "bg-[#FDF2F2] border-[#F5C6C6] text-[#A62C2B]"
-              : "bg-[#FDF6EA] border-[#ECCFA0] text-[#8F5312]"
+              : "bg-[#FEF7E6] border-[#ECCFA0] text-[#8F5312]"
           }`}
         >
-          {feedback.message}
+          {feedback.type === "success" && <Sparkles className="w-4 h-4 shrink-0" />}
+          <span>{feedback.message}</span>
         </div>
       )}
 
-      <div className="flex gap-2.5 pt-2">
+      <div className="flex gap-2.5 pt-1">
         <Button
           type="button"
           onClick={handleReset}
@@ -178,13 +205,12 @@ export default function MatchingCardsWidget({
         <Button
           type="button"
           onClick={onComplete}
-          className={`flex-1 h-11 rounded-xl font-semibold text-sm transition-all ${
-            isAllMatched || isCompleted
-              ? "bg-[#0F5132] hover:bg-[#0B3F27] text-white"
-              : "bg-[#1F3A2E] hover:bg-[#162B21] text-white"
-          }`}
+          disabled={!isAllMatched && !isCompleted}
+          className="flex-1 h-11 rounded-xl font-semibold text-sm bg-[#0F5132] hover:bg-[#0B3F27] disabled:opacity-45 text-white transition-colors"
         >
-          {isAllMatched || isCompleted ? "Aktiviti Selesai" : "Sahkan & Teruskan"}
+          {isAllMatched || isCompleted
+            ? "Syabas! Semua Kad Dipadankan"
+            : `Padankan Semua (${matchedIndices.length}/${pairs.length})`}
         </Button>
       </div>
     </div>

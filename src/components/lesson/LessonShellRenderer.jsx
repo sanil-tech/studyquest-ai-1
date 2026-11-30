@@ -4,8 +4,9 @@
 // Tema: Botanical Ivory & Deep Forest Emerald — tenang, jelas, dan mesra kanak-kanak
 
 import React, { useState, useMemo, useCallback, useEffect } from "react";
-import { ChevronLeft, ChevronRight, CheckCircle2 } from "lucide-react";
+import { ChevronLeft, ChevronRight, CheckCircle2, Volume2 } from "lucide-react";
 import { getAgeTier } from "@/lib/ageTierConfig";
+import { TEACHER_VOICES, useTeacherVoice, stopTeacherVoice } from "@/lib/teacherVoice";
 import StoryHookBlock from "./blocks/StoryHookBlock";
 import LearningObjectiveBlock from "./blocks/LearningObjectiveBlock";
 import ConceptCPABlock from "./blocks/ConceptCPABlock";
@@ -83,6 +84,7 @@ export default function LessonShellRenderer({
   const [completedBlocks, setCompletedBlocks] = useState(new Set());
   const [totalXpEarned, setTotalXpEarned] = useState(0);
   const [totalCoinsEarned, setTotalCoinsEarned] = useState(0);
+  const { voiceId, setVoiceId } = useTeacherVoice();
 
   const blocks = useMemo(() => lessonShell?.blocks || [], [lessonShell]);
   const meta = lessonShell?.meta || lessonShell?.metadata || {};
@@ -98,10 +100,14 @@ export default function LessonShellRenderer({
     setCompletedBlocks(new Set());
     setTotalXpEarned(0);
     setTotalCoinsEarned(0);
-    if (typeof window !== "undefined" && window.speechSynthesis) {
-      window.speechSynthesis.cancel();
-    }
+    stopTeacherVoice();
   }, [lessonIdentity]);
+
+  // Hentikan audio apabila bertukar tahap atau keluar daripada halaman
+  useEffect(() => {
+    stopTeacherVoice();
+    return () => stopTeacherVoice();
+  }, [currentStageIdx]);
 
   const blocksByType = useMemo(() => {
     const map = {};
@@ -217,10 +223,36 @@ export default function LessonShellRenderer({
             </h2>
           </div>
 
-          <div className="flex items-center gap-3 text-xs font-semibold text-[#4B5F53] tabular-nums shrink-0">
-            <span>+{totalXpEarned} XP</span>
-            <span aria-hidden="true">·</span>
-            <span>+{totalCoinsEarned} Syiling</span>
+          <div className="flex flex-col items-end gap-2 shrink-0">
+            <div className="flex items-center gap-3 text-xs font-semibold text-[#4B5F53] tabular-nums">
+              <span>+{totalXpEarned} XP</span>
+              <span aria-hidden="true">·</span>
+              <span>+{totalCoinsEarned} Syiling</span>
+            </div>
+            <div
+              className="inline-flex items-center gap-1 p-0.5 rounded-lg bg-[#F4F2EA] border border-[#E5E1D6]"
+              role="group"
+              aria-label="Pilih Suara Guru"
+            >
+              <Volume2 className="w-3.5 h-3.5 text-[#0F5132] ml-1.5 mr-0.5 shrink-0" />
+              {TEACHER_VOICES.map((voice) => {
+                const active = voiceId === voice.id;
+                return (
+                  <button
+                    key={voice.id}
+                    type="button"
+                    onClick={() => setVoiceId(voice.id)}
+                    className={`px-2 py-1 rounded-md text-[11px] font-semibold transition-colors ${
+                      active
+                        ? "bg-white text-[#0F5132] shadow-sm"
+                        : "text-[#5C6F64] hover:text-[#14261D]"
+                    }`}
+                  >
+                    {voice.name}
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
 

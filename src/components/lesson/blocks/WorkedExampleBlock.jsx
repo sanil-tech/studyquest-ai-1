@@ -1,12 +1,12 @@
 // src/components/lesson/blocks/WorkedExampleBlock.jsx
-// Blok 4: Contoh Penyelesaian Terbimbing Langkah demi Langkah + Gambarajah Visual & Audio
+// Blok 4: Contoh Penyelesaian Terbimbing Langkah demi Langkah + Gambarajah Visual & Suara Guru
 
 import React, { useState } from "react";
-import { PenTool, AlertTriangle, CheckCircle2, ChevronDown, Volume2 } from "lucide-react";
+import { PenTool, AlertTriangle, CheckCircle2, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { personalize } from "@/lib/personalize";
-import { speakMalay } from "@/lib/ageTierConfig";
 import MathVisualDiagram from "../MathVisualDiagram";
+import TeacherVoiceButton from "../TeacherVoiceButton";
 
 export default function WorkedExampleBlock({
   content,
@@ -26,7 +26,6 @@ export default function WorkedExampleBlock({
 
   const bodyTextClass = ageTier?.bodyTextClass || "text-base leading-relaxed";
   const showAudio = ageTier?.showAudioOnEveryBlock !== false;
-  const speechRate = ageTier?.speechRate || 0.85;
 
   const revealNext = () => {
     if (revealedSteps < steps.length) {
@@ -34,16 +33,11 @@ export default function WorkedExampleBlock({
     }
   };
 
-  const handleSpeakExample = () => {
-    const visibleStepsText = steps
-      .slice(0, revealedSteps)
-      .map((s, idx) => `Langkah ${idx + 1}. ${personalize(s, studentName)}`)
-      .join(". ");
-    speakMalay(`Soalan contoh. ${problem}. ${visibleStepsText}`, {
-      studentName,
-      rate: speechRate
-    });
-  };
+  const visibleStepsText = steps
+    .slice(0, revealedSteps)
+    .map((s, idx) => `Langkah ${idx + 1}. ${personalize(s, studentName)}`)
+    .join(". ");
+  const exampleNarration = `Soalan contoh. ${problem}. ${visibleStepsText}`;
 
   return (
     <div className="p-5 sm:p-6 bg-white border border-[#E2DED2] rounded-2xl space-y-4 text-left">
@@ -56,13 +50,14 @@ export default function WorkedExampleBlock({
             Langkah {Math.min(revealedSteps, steps.length)} / {steps.length}
           </span>
           {showAudio && (
-            <button
-              type="button"
-              onClick={handleSpeakExample}
-              className="px-2.5 py-1.5 rounded-lg bg-[#EEF5F0] hover:bg-[#DFECE3] border border-[#C6DFCE] text-[#0F5132] text-xs font-bold flex items-center gap-1 transition-colors"
-            >
-              <Volume2 className="w-3.5 h-3.5" /> Dengar Contoh
-            </button>
+            <TeacherVoiceButton
+              clipId={`worked-example-${revealedSteps}`}
+              text={exampleNarration}
+              studentName={studentName}
+              ageTierId={ageTier?.id || "early_primary"}
+              mode="note"
+              label="Dengar Contoh"
+            />
           )}
         </div>
       </div>

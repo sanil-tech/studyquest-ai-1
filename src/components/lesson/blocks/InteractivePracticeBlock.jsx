@@ -1,16 +1,28 @@
 // src/components/lesson/blocks/InteractivePracticeBlock.jsx
-// Blok 5: Latihan Interaktif Berpandu (memadankan widgetRegistry)
+// Blok 5: Latihan Interaktif Berpandu (mesra kanak-kanak + bantuan suara guru)
 
 import React from "react";
 import { Gamepad2 } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { getWidgetComponent } from "@/lib/widgetRegistry";
 import { personalize } from "@/lib/personalize";
+import TeacherVoiceButton from "../TeacherVoiceButton";
 
-export default function InteractivePracticeBlock({ content, studentName, onComplete, isCompleted, onMistake }) {
+export default function InteractivePracticeBlock({
+  content,
+  studentName,
+  ageTier,
+  onComplete,
+  isCompleted,
+  onMistake
+}) {
   const widgetType = content.widget_type || "drag_and_drop";
-  const instruction = personalize(content.instruction || "Selesaikan aktiviti interaktif di bawah.", studentName);
+  const instruction = personalize(
+    content.instruction || "Selesaikan aktiviti interaktif di bawah.",
+    studentName
+  );
   const seedData = content.seed_data || {};
+  const bodyTextClass = ageTier?.bodyTextClass || "text-base leading-relaxed";
+  const ageTierId = ageTier?.id || "early_primary";
 
   const WidgetComponent = getWidgetComponent(widgetType);
 
@@ -20,21 +32,33 @@ export default function InteractivePracticeBlock({ content, studentName, onCompl
         <span className="text-xs font-bold text-[#0F5132] flex items-center gap-1.5">
           <Gamepad2 className="w-4 h-4" /> Latihan Interaktif
         </span>
-        <span className="text-xs font-medium text-[#5C6F64] tabular-nums">
-          +25 XP · +10 Syiling
-        </span>
+        <div className="flex items-center gap-3">
+          <span className="text-xs font-medium text-[#5C6F64] tabular-nums">
+            +25 XP · +10 Syiling
+          </span>
+          <TeacherVoiceButton
+            clipId={`practice-instr-${widgetType}`}
+            text={`Latihan interaktif. ${instruction}`}
+            studentName={studentName}
+            ageTierId={ageTierId}
+            mode="note"
+            label="Dengar Arahan"
+          />
+        </div>
       </div>
 
-      <div className="p-3.5 bg-[#FAF8F2] border border-[#E6E1D3] rounded-xl">
-        <p className="text-sm font-semibold text-[#1E3128] leading-relaxed">
+      <div className="p-4 bg-[#F4F8F5] border border-[#D4E6DA] rounded-xl">
+        <p className={`${bodyTextClass} font-semibold text-[#173B28]`}>
           {instruction}
         </p>
       </div>
 
-      <div className="min-h-[200px]">
+      <div className="min-h-[220px]">
         <WidgetComponent
           payload={seedData}
           instruction={instruction}
+          studentName={studentName}
+          ageTier={ageTier}
           onComplete={onComplete}
           isCompleted={isCompleted}
           onMistake={onMistake || (() => {})}
@@ -50,14 +74,15 @@ export default function InteractivePracticeBlock({ content, studentName, onCompl
       </div>
 
       {!isCompleted && (
-        <Button
-          type="button"
-          onClick={onComplete}
-          variant="outline"
-          className="w-full h-10 bg-white border-[#DDD8CB] text-[#5C6F64] font-semibold text-xs rounded-xl hover:bg-[#F3F0E6]"
-        >
-          Teruskan ke Tahap Seterusnya
-        </Button>
+        <div className="pt-1 text-center">
+          <button
+            type="button"
+            onClick={onComplete}
+            className="text-xs font-semibold text-[#6B7E73] hover:text-[#0F5132] transition-colors"
+          >
+            Langkau ke tahap seterusnya
+          </button>
+        </div>
       )}
     </div>
   );

@@ -1,14 +1,16 @@
 // src/lib/ageTierConfig.js
 // Konfigurasi Reka Bentuk Pembelajaran Mengikut Umur (Age-Adaptive Pedagogy)
-// Memastikan nota, saiz teks, visual rajah dan bantuan suara (TTS)
+// Memastikan nota, saiz teks, visual rajah dan bantuan suara guru (Gemini TTS)
 // disesuaikan mengikut tahap perkembangan murid Malaysia (KSSR & KSSM).
+
+import { speakAsTeacher, stopTeacherVoice } from "./teacherVoice";
 
 export const AGE_TIERS = {
   early_primary: {
     id: "early_primary",
     label: "Mod Tahun 1–2",
     ageRange: "Umur 7–8 tahun",
-    description: "Visual besar, gambarajah pada setiap soalan & bantuan bacaan suara.",
+    description: "Visual besar, gambarajah pada setiap soalan & bantuan bacaan suara guru.",
     speechRate: 0.85,
     showAudioOnEveryBlock: true,
     quizSingleFocusDefault: true,
@@ -58,32 +60,19 @@ export function getAgeTier(grade = "Tahun 1") {
 }
 
 /**
- * Baca teks dengan suara Bahasa Melayu (Web Speech API) yang perlahan dan jelas
- * untuk membantu murid Tahun 1–2 yang masih belajar membaca.
+ * Baca teks dengan suara guru Bahasa Melayu yang natural (Gemini TTS melalui /api/tts).
  */
-export function speakMalay(text, { studentName = "Adik", rate = 0.86 } = {}) {
-  if (typeof window === "undefined" || !window.speechSynthesis || !text) return;
-  try {
-    window.speechSynthesis.cancel();
-    const cleaned = String(text)
-      .replace(/\{student_name\}/g, studentName)
-      .replace(/−/g, " tolak ")
-      .replace(/\+/g, " tambah ")
-      .replace(/=/g, " sama dengan ")
-      .replace(/1\/2/g, "satu perdua")
-      .replace(/1\/4/g, "satu perempat")
-      .replace(/2\/4/g, "dua perempat")
-      .replace(/3\/4/g, "tiga perempat")
-      .replace(/[^\p{L}\p{N}\s.,?!-]/gu, " ")
-      .replace(/\s+/g, " ")
-      .trim();
-
-    if (!cleaned) return;
-    const utterance = new SpeechSynthesisUtterance(cleaned);
-    utterance.lang = "ms-MY";
-    utterance.rate = rate;
-    window.speechSynthesis.speak(utterance);
-  } catch {
-    // Graceful no-op if speech synthesis is unavailable
-  }
+export function speakMalay(
+  text,
+  { studentName = "Adik", ageTierId = "early_primary", mode = "note", id = "global" } = {}
+) {
+  return speakAsTeacher({
+    id,
+    text,
+    studentName,
+    ageTierId,
+    mode,
+  });
 }
+
+export { stopTeacherVoice };

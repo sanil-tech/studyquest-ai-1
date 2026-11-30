@@ -1,21 +1,48 @@
 // src/components/widgets/QuizWheelWidget.jsx
-// Interactive Quiz Wheel & Random Challenge EduGame Widget
+// Roda Cabaran Interaktif Berwarna-warni (SVG Roda Sebenar + Suara Guru + Mesra Tahun 1)
 
 import React, { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Gamepad2, CheckCircle2, HelpCircle } from "lucide-react";
+import { CheckCircle2, XCircle, RotateCw, Sparkles } from "lucide-react";
 import confetti from "canvas-confetti";
+import TeacherVoiceButton from "@/components/lesson/TeacherVoiceButton";
+
+const WHEEL_COLORS = [
+  "#2F9E66",
+  "#F5B82E",
+  "#3B93C9",
+  "#E86F51",
+  "#7B6BD6",
+  "#1E8E7E"
+];
+
+function polarToCartesian(cx, cy, r, angleDeg) {
+  const rad = ((angleDeg - 90) * Math.PI) / 180;
+  return {
+    x: cx + r * Math.cos(rad),
+    y: cy + r * Math.sin(rad)
+  };
+}
+
+function buildWedgePath(cx, cy, r, startAngle, endAngle) {
+  const start = polarToCartesian(cx, cy, r, endAngle);
+  const end = polarToCartesian(cx, cy, r, startAngle);
+  const largeArc = endAngle - startAngle <= 180 ? 0 : 1;
+  return `M ${cx} ${cy} L ${start.x} ${start.y} A ${r} ${r} 0 ${largeArc} 0 ${end.x} ${end.y} Z`;
+}
 
 export default function QuizWheelWidget({
   payload = {},
-  instruction = "Pusing Roda Cabaran untuk mendapat soalan misteri!",
+  instruction = "Pusing roda berwarna untuk mendapatkan soalan cabaran!",
+  studentName = "Adik",
+  ageTier,
   onComplete = () => {},
   isCompleted = false,
   onMistake = () => {}
 }) {
   const questionsList = payload.questions || [
     {
-      question: "Apakah nilai warna duit syiling 50 sen Malaysia?",
+      question: "Apakah warna duit syiling 50 sen Malaysia?",
       options: ["Perak", "Emas", "Hijau"],
       correct_index: 1,
       explanation: "Duit syiling 50 sen Malaysia berwarna emas!"
@@ -24,109 +51,219 @@ export default function QuizWheelWidget({
       question: "Berapakah bilangan 10 sen yang sama nilai dengan 50 sen?",
       options: ["3 keping", "5 keping", "10 keping"],
       correct_index: 1,
-      explanation: "5 keping 10 sen bersamaan dengan 50 sen (10 x 5 = 50)!"
+      explanation: "5 keping 10 sen bersamaan dengan 50 sen."
     }
   ];
 
+  const wedgeCount = Math.max(questionsList.length, 4);
+  const wedgeAngle = 360 / wedgeCount;
+
+  const [rotation, setRotation] = useState(0);
   const [spinning, setSpinning] = useState(false);
   const [activeQuestionIdx, setActiveQuestionIdx] = useState(0);
   const [hasSpun, setHasSpun] = useState(false);
   const [selectedOpt, setSelectedOpt] = useState(null);
   const [submitted, setSubmitted] = useState(false);
+  const [solvedSet, setSolvedSet] = useState(new Set());
 
   const handleSpinWheel = () => {
+    if (spinning) return;
     setSpinning(true);
     setSubmitted(false);
     setSelectedOpt(null);
 
-    let count = 0;
-    const interval = setInterval(() => {
-      setActiveQuestionIdx(prev => (prev + 1) % questionsList.length);
-      count++;
-      if (count > 12) {
-        clearInterval(interval);
-        setSpinning(false);
-        setHasSpun(true);
-      }
-    }, 100);
+    // Pilih soalan yang belum dijawab dahulu supaya tidak berulang
+    const unsolvedIndices = questionsList
+      .map((_, i) => i)
+      .filter((i) => !solvedSet.has(i));
+    const pool = unsolvedIndices.length > 0 ? unsolvedIndices : questionsList.map((_, i) => i);
+    const chosenIdx = pool[Math.floor(Math.random() * pool.length)];
+
+    // Putar sekurang-kurangnya 3 pusingan penuh supaya mendarat di baji chosenIdx di bahagian atas
+    const targetCenter = chosenIdx * wedgeAngle + wedgeAngle / 2;
+    const neededMod = (360 - targetCenter + 360) % 360;
+    const currentMod = ((rotation % 360) + 360) % 360;
+    const delta = ((neededMod - currentMod + 360) % 360) + 360 * 3;
+    setRotation((prev) => prev + delta);
+
+    setTimeout(() => {
+      setActiveQuestionIdx(chosenIdx);
+      setSpinning(false);
+      setHasSpun(true);
+    }, 1150);
   };
 
   const currentQ = questionsList[activeQuestionIdx] || questionsList[0];
+  const isAllSolved = solvedSet.size >= questionsList.length;
 
   const handleSubmitAnswer = () => {
     if (selectedOpt === null) return;
     setSubmitted(true);
 
     if (selectedOpt === (currentQ.correct_index ?? 0)) {
-      confetti({ particleCount: 50, spread: 50, origin: { y: 0.6 } });
-      onComplete();
+      const nextSolved = new Set([...solvedSet, activeQuestionIdx]);
+      setSolvedSet(nextSolved);
+      confetti({ particleCount: 60, spread: 60, origin: { y: 0.6 } });
+      if (nextSolved.size >= questionsList.length) {
+        onComplete();
+      }
     } else {
       onMistake();
     }
   };
 
+  const optionsSpoken = (currentQ.options || [])
+    .map((opt, idx) => `Pilihan ${String.fromCharCode(65 + idx)}: ${opt}`)
+    .join(". ");
+
   return (
-    <div className="p-5 bg-gradient-to-br from-purple-950/40 via-stone-900 to-amber-950/40 border-2 border-purple-500/30 rounded-3xl space-y-5 text-left shadow-xl font-sans">
-      {/* HEADER */}
-      <div className="flex items-center justify-between border-b border-purple-500/20 pb-3">
-        <div className="flex items-center gap-2">
-          <Gamepad2 className="w-5 h-5 text-purple-400" />
-          <h4 className="text-sm font-black text-purple-300 uppercase tracking-wider">Roda Cabaran Misteri</h4>
+    <div className="p-4 sm:p-5 bg-[#FAF8F2] border border-[#E5DFD0] rounded-2xl space-y-5 text-left">
+      {/* Header */}
+      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#EAE5D8]">
+        <div>
+          <h4 className="text-sm sm:text-base font-bold text-[#14261D]">
+            Roda Cabaran Matematik
+          </h4>
+          <p className="text-xs text-[#5C6F64] mt-0.5">
+            {payload.instruction || instruction}
+          </p>
         </div>
-        <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-purple-950 text-purple-300 border border-purple-500/30">
-          Soalan {activeQuestionIdx + 1} / {questionsList.length}
+        <span className="text-xs font-bold text-[#0F5132] tabular-nums">
+          {solvedSet.size} / {questionsList.length} Selesai
         </span>
       </div>
 
-      <p className="text-xs font-bold text-stone-200">
-        📌 {payload.instruction || instruction}
-      </p>
+      {/* Kawasan Roda SVG Berwarna */}
+      <div className="p-5 bg-white border border-[#E6E1D3] rounded-2xl flex flex-col items-center gap-4">
+        <div className="relative w-48 h-48 sm:w-52 sm:h-52 flex items-center justify-center">
+          {/* Penunjuk atas */}
+          <div className="absolute -top-2 left-1/2 -translate-x-1/2 z-20">
+            <svg width="26" height="24" viewBox="0 0 26 24" aria-hidden="true">
+              <polygon
+                points="13,22 2,2 24,2"
+                fill="#0F5132"
+                stroke="#FFFFFF"
+                strokeWidth="2.5"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </div>
 
-      {/* WHEEL ANIMATION AREA */}
-      <div className="p-6 bg-stone-950/80 border-2 border-stone-800 rounded-3xl text-center space-y-3 relative overflow-hidden">
-        <div className={`w-20 h-20 rounded-full bg-gradient-to-tr from-amber-500 via-purple-500 to-cyan-500 border-4 border-white shadow-xl mx-auto flex items-center justify-center text-3xl font-black transition-transform duration-300 ${
-          spinning ? "animate-spin scale-110" : ""
-        }`}>
-          🎰
+          {/* Roda berputar */}
+          <svg
+            viewBox="0 0 200 200"
+            className="w-full h-full drop-shadow-md"
+            style={{
+              transform: `rotate(${rotation}deg)`,
+              transition: "transform 1.15s cubic-bezier(0.22, 1, 0.36, 1)"
+            }}
+          >
+            {Array.from({ length: wedgeCount }).map((_, idx) => {
+              const startAngle = idx * wedgeAngle;
+              const endAngle = (idx + 1) * wedgeAngle;
+              const midAngle = startAngle + wedgeAngle / 2;
+              const labelPos = polarToCartesian(100, 100, 62, midAngle);
+              const qNumber = (idx % questionsList.length) + 1;
+              const isSolved = solvedSet.has(idx % questionsList.length);
+
+              return (
+                <g key={idx}>
+                  <path
+                    d={buildWedgePath(100, 100, 94, startAngle, endAngle)}
+                    fill={WHEEL_COLORS[idx % WHEEL_COLORS.length]}
+                    stroke="#FFFFFF"
+                    strokeWidth="3"
+                  />
+                  <text
+                    x={labelPos.x}
+                    y={labelPos.y + 5}
+                    textAnchor="middle"
+                    fill="#FFFFFF"
+                    fontSize="16"
+                    fontWeight="800"
+                  >
+                    {isSolved ? "✓" : `#${qNumber}`}
+                  </text>
+                </g>
+              );
+            })}
+            <circle cx="100" cy="100" r="22" fill="#FFFFFF" stroke="#0F5132" strokeWidth="4" />
+            <circle cx="100" cy="100" r="8" fill="#0F5132" />
+          </svg>
         </div>
 
         <Button
+          type="button"
           onClick={handleSpinWheel}
           disabled={spinning}
-          className="bg-purple-600 hover:bg-purple-500 text-white font-black text-xs h-10 rounded-xl border-b-4 border-purple-800 transition-all"
+          className="h-12 px-6 bg-[#0F5132] hover:bg-[#0B3F27] text-white font-bold text-sm rounded-xl flex items-center gap-2 transition-colors"
         >
-          {spinning ? "Sedang Memusing Roda... 🌀" : "🎰 Pusing Roda Soalan!"}
+          <RotateCw className={`w-4 h-4 ${spinning ? "animate-spin" : ""}`} />
+          {spinning
+            ? "Roda Sedang Berputar..."
+            : hasSpun
+            ? "Pusing Roda Lagi"
+            : "Pusing Roda Cabaran"}
         </Button>
       </div>
 
-      {/* QUESTION & OPTIONS */}
-      {hasSpun && (
-        <div className="p-4 bg-stone-950 rounded-2xl border border-stone-800 space-y-3">
-          <h4 className="text-xs font-black text-amber-300 flex items-center gap-1.5">
-            <HelpCircle className="w-4 h-4 text-amber-400 shrink-0" /> {currentQ.question}
+      {/* Kad Soalan Aktif */}
+      {hasSpun && currentQ && (
+        <div className="p-4 sm:p-5 bg-white border border-[#E6E1D3] rounded-2xl space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="text-xs font-bold text-[#9A5518]">
+              Soalan Cabaran #{activeQuestionIdx + 1}
+            </span>
+            <TeacherVoiceButton
+              clipId={`wheel-q-${activeQuestionIdx}`}
+              text={`${currentQ.question}. ${optionsSpoken}`}
+              studentName={studentName}
+              ageTierId={ageTier?.id || "early_primary"}
+              mode="quiz"
+              label="Dengar Soalan"
+            />
+          </div>
+
+          <h4 className="text-base sm:text-lg font-bold text-[#14261D] leading-snug">
+            {currentQ.question}
           </h4>
 
-          <div className="space-y-2">
-            {currentQ.options.map((opt, oI) => {
+          <div className="grid grid-cols-1 gap-2.5">
+            {(currentQ.options || []).map((opt, oI) => {
               const isSelected = selectedOpt === oI;
               const isCorrect = oI === (currentQ.correct_index ?? 0);
+              const letter = String.fromCharCode(65 + oI);
 
-              let btnStyle = "bg-stone-900 border-stone-800 text-stone-200 hover:border-purple-500";
+              let btnStyle =
+                "bg-[#FAF8F2] border-[#E4E0D4] text-[#1E3128] hover:border-[#0F5132] hover:bg-white";
               if (submitted) {
-                if (isCorrect) btnStyle = "bg-emerald-950 border-emerald-500 text-emerald-300 font-black";
-                else if (isSelected) btnStyle = "bg-rose-950 border-rose-500 text-rose-300";
+                if (isCorrect) {
+                  btnStyle = "bg-[#EBF4EE] border-[#0F5132] text-[#0F5132] font-bold";
+                } else if (isSelected) {
+                  btnStyle = "bg-[#FDF2F2] border-[#C94A4A] text-[#9C2B2B]";
+                }
               } else if (isSelected) {
-                btnStyle = "bg-purple-600 border-purple-400 text-white font-black shadow-md";
+                btnStyle = "bg-[#0F5132] border-[#0F5132] text-white font-bold";
               }
 
               return (
                 <button
                   key={oI}
+                  type="button"
                   onClick={() => !submitted && setSelectedOpt(oI)}
-                  className={`w-full p-3 rounded-xl border text-xs font-bold text-left transition-all flex items-center justify-between ${btnStyle}`}
+                  disabled={submitted}
+                  className={`w-full min-h-[50px] px-4 py-3 rounded-xl border text-sm sm:text-base font-semibold text-left transition-colors flex items-center justify-between gap-3 ${btnStyle}`}
                 >
-                  <span>{opt}</span>
-                  {submitted && isCorrect && <CheckCircle2 className="w-4 h-4 text-emerald-400" />}
+                  <span>
+                    <strong className="mr-2">{letter}.</strong>
+                    {opt}
+                  </span>
+                  {submitted && isCorrect && (
+                    <CheckCircle2 className="w-5 h-5 text-[#0F5132] shrink-0" />
+                  )}
+                  {submitted && isSelected && !isCorrect && (
+                    <XCircle className="w-5 h-5 text-[#C94A4A] shrink-0" />
+                  )}
                 </button>
               );
             })}
@@ -134,32 +271,36 @@ export default function QuizWheelWidget({
 
           {!submitted ? (
             <Button
+              type="button"
               onClick={handleSubmitAnswer}
               disabled={selectedOpt === null}
-              className="w-full bg-amber-500 hover:bg-amber-400 disabled:opacity-50 text-stone-950 font-black text-xs h-10 rounded-xl mt-2"
+              className="w-full h-11 bg-[#0F5132] hover:bg-[#0B3F27] disabled:opacity-45 text-white font-semibold text-sm rounded-xl"
             >
-              Hantar Jawapan
+              Semak Jawapan
             </Button>
           ) : (
-            <div className="p-3 bg-stone-900 rounded-xl border border-stone-800 text-xs space-y-1">
-              <span className="font-bold text-amber-400 block">💡 Penerangan:</span>
-              <p className="text-stone-300">{currentQ.explanation}</p>
+            <div className="p-3.5 bg-[#F4F8F5] border border-[#D4E6DA] rounded-xl text-sm text-[#173B28] space-y-1">
+              <span className="text-xs font-bold text-[#0F5132] flex items-center gap-1.5">
+                <Sparkles className="w-3.5 h-3.5" /> Penerangan
+              </span>
+              <p className="leading-relaxed">{currentQ.explanation}</p>
             </div>
           )}
         </div>
       )}
 
-      {/* FOOTER ACTION */}
-      <Button
-        onClick={onComplete}
-        className={`w-full h-12 rounded-xl font-black text-sm transition-all ${
-          isCompleted || (submitted && selectedOpt === currentQ.correct_index)
-            ? "bg-emerald-500 hover:bg-emerald-400 text-stone-950 border-b-4 border-emerald-700"
-            : "bg-purple-600 hover:bg-purple-500 text-white border-b-4 border-purple-800"
-        }`}
-      >
-        {isCompleted ? "Cabaran Roda Selesai ✓" : "Selesai Misi Roda ➡️"}
-      </Button>
+      {/* Butang selesai apabila sekurang-kurangnya 1 soalan dijawab betul */}
+      {(isAllSolved || isCompleted || (submitted && selectedOpt === (currentQ.correct_index ?? 0))) && (
+        <Button
+          type="button"
+          onClick={onComplete}
+          className="w-full h-12 rounded-xl font-semibold text-sm bg-[#0F5132] hover:bg-[#0B3F27] text-white transition-colors"
+        >
+          {isAllSolved || isCompleted
+            ? "Syabas! Cabaran Roda Selesai"
+            : "Teruskan ke Tahap Seterusnya"}
+        </Button>
+      )}
     </div>
   );
 }

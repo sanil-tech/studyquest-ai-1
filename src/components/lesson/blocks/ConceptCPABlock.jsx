@@ -1,13 +1,13 @@
 // src/components/lesson/blocks/ConceptCPABlock.jsx
 // Blok 3: Nota Konsep CPA (Konkrit → Bergambar → Abstrak)
-// Memaparkan gambarajah visual SVG berwarna + teks besar mesra umur + bantuan bacaan suara
+// Memaparkan gambarajah visual SVG berwarna + teks besar mesra umur + suara guru semula jadi
 
 import React, { useState } from "react";
-import { BookOpen, Eye, Brain, CheckCircle2, Volume2 } from "lucide-react";
+import { BookOpen, Eye, Brain, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { personalize } from "@/lib/personalize";
-import { speakMalay } from "@/lib/ageTierConfig";
 import MathVisualDiagram from "../MathVisualDiagram";
+import TeacherVoiceButton from "../TeacherVoiceButton";
 
 const CPA_PHASES = [
   {
@@ -45,23 +45,6 @@ export default function ConceptCPABlock({
   const bodyTextClass = ageTier?.bodyTextClass || "text-base leading-relaxed";
   const headingTextClass = ageTier?.headingTextClass || "text-base sm:text-lg font-bold";
   const showAudio = ageTier?.showAudioOnEveryBlock !== false;
-  const speechRate = ageTier?.speechRate || 0.85;
-
-  const handleSpeakPhase = (phase, phaseContent) => {
-    const titleText = personalize(phaseContent.title || phase.label, studentName);
-    const explanationText = personalize(phaseContent.explanation || "", studentName);
-    const keyTermText =
-      phase.key === "abstract" && phaseContent.key_term
-        ? `Istilah penting: ${phaseContent.key_term}. ${personalize(
-            phaseContent.key_definition || "",
-            studentName
-          )}`
-        : "";
-    speakMalay(`${titleText}. ${explanationText}. ${keyTermText}`, {
-      studentName,
-      rate: speechRate
-    });
-  };
 
   return (
     <div className="p-5 sm:p-6 bg-white border border-[#E2DED2] rounded-2xl space-y-5 text-left">
@@ -107,24 +90,34 @@ export default function ConceptCPABlock({
         const phaseContent = content[phase.key] || {};
         const PhaseIcon = phase.icon;
 
+        const titleText = personalize(phaseContent.title || phase.label, studentName);
+        const explanationText = personalize(phaseContent.explanation || "", studentName);
+        const keyTermText =
+          phase.key === "abstract" && phaseContent.key_term
+            ? `Istilah penting: ${phaseContent.key_term}. ${personalize(
+                phaseContent.key_definition || "",
+                studentName
+              )}`
+            : "";
+        const narration = `${titleText}. ${explanationText}. ${keyTermText}`;
+
         return (
           <div key={phase.key} className="space-y-4">
             <div className="p-4 sm:p-5 bg-[#FAF8F2] border border-[#E6E1D3] rounded-xl space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <PhaseIcon className="w-4 h-4 text-[#0F5132] shrink-0" />
-                  <h4 className={`${headingTextClass} text-[#14261D]`}>
-                    {personalize(phaseContent.title || phase.label, studentName)}
-                  </h4>
+                  <h4 className={`${headingTextClass} text-[#14261D]`}>{titleText}</h4>
                 </div>
                 {showAudio && (
-                  <button
-                    type="button"
-                    onClick={() => handleSpeakPhase(phase, phaseContent)}
-                    className="px-3 py-1.5 rounded-lg bg-[#EEF5F0] hover:bg-[#DFECE3] border border-[#C6DFCE] text-[#0F5132] text-xs font-bold flex items-center gap-1.5 transition-colors shrink-0"
-                  >
-                    <Volume2 className="w-3.5 h-3.5" /> Dengar Nota
-                  </button>
+                  <TeacherVoiceButton
+                    clipId={`cpa-${phase.key}`}
+                    text={narration}
+                    studentName={studentName}
+                    ageTierId={ageTier?.id || "early_primary"}
+                    mode="note"
+                    label="Dengar Nota"
+                  />
                 )}
               </div>
 
@@ -136,7 +129,7 @@ export default function ConceptCPABlock({
               )}
 
               <p className={`${bodyTextClass} text-[#263A30] whitespace-pre-line`}>
-                {personalize(phaseContent.explanation || "", studentName)}
+                {explanationText}
               </p>
 
               {phase.key === "abstract" && phaseContent.key_term && (

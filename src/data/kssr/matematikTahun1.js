@@ -11,6 +11,8 @@ import imgKantinKaripap from "@/assets/images/story_t2_kantin_karipap_1796045543
 import imgPizaPecahan from "@/assets/images/story_t3_piza_pecahan_1796045545370.jpg";
 import imgKedaiBukuWang from "@/assets/images/story_t4_kedai_buku_wang_1796045546674.jpg";
 import imgKelasJamBentuk from "@/assets/images/story_t5_kelas_jam_bentuk_1796045547396.jpg";
+import { MATEMATIK_TAHUN1_EXTRA_QUIZ_BANK } from "./matematikTahun1QuizBank";
+import { MATEMATIK_TAHUN1_POSTERS } from "./matematikTahun1Posters";
 
 function buildKssrLesson({
   id,
@@ -127,7 +129,12 @@ function buildKssrLesson({
         title: "Ujian Penguasaan PBD",
         status: "filled",
         content: {
-          questions
+          bank_id: id,
+          quiz_round_size: 5,
+          questions: [
+            ...(questions || []),
+            ...(MATEMATIK_TAHUN1_EXTRA_QUIZ_BANK[id] || [])
+          ]
         }
       },
       {
@@ -136,6 +143,9 @@ function buildKssrLesson({
         title: "Rumusan & Kad Imbas",
         status: "filled",
         content: {
+          topic_title: title,
+          sp_code: spCode,
+          poster: MATEMATIK_TAHUN1_POSTERS[id] || null,
           summary_points: takeaway.summaryPoints,
           memory_tip: takeaway.memoryTip,
           flashcards: takeaway.flashcards
@@ -593,10 +603,10 @@ export const KSSR_MATEMATIK_TAHUN_1_LESSONS = [
       seed_data: {
         instruction: "Letakkan nombor ke dalam kumpulan bundar yang betul!",
         items: [
-          { id: "b1", label: "23 (→ 20)", category: "bawah" },
-          { id: "b2", label: "27 (→ 30)", category: "atas" },
-          { id: "b3", label: "42 (→ 40)", category: "bawah" },
-          { id: "b4", label: "48 (→ 50)", category: "atas" }
+          { id: "b1", label: "23", hint: "→ 20", category: "bawah" },
+          { id: "b2", label: "27", hint: "→ 30", category: "atas" },
+          { id: "b3", label: "42", hint: "→ 40", category: "bawah" },
+          { id: "b4", label: "48", hint: "→ 50", category: "atas" }
         ],
         targets: [
           { category: "bawah", title: "Bundar ke Bawah (Sa 0–4)" },

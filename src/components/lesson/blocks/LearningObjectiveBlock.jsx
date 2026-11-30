@@ -2,10 +2,10 @@
 // Blok 2: Objektif Pembelajaran ("Saya Boleh") & Tahap Penguasaan PBD
 
 import React from "react";
-import { Target, Volume2 } from "lucide-react";
+import { Target } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { personalize } from "@/lib/personalize";
-import { speakMalay } from "@/lib/ageTierConfig";
+import TeacherVoiceButton from "../TeacherVoiceButton";
 
 const TP_LABELS = {
   TP1: "Tahap 1 — Mengingat",
@@ -29,14 +29,9 @@ export default function LearningObjectiveBlock({
   const bodyTextClass = ageTier?.bodyTextClass || "text-base leading-relaxed";
   const showAudio = ageTier?.showAudioOnEveryBlock !== false;
 
-  const handleSpeak = () => {
-    speakMalay(
-      `Objektif pembelajaran hari ini. Selepas pelajaran ini, saya boleh: ${
-        statement || "Menguasai kemahiran yang dipelajari dalam topik ini."
-      }`,
-      { studentName, rate: ageTier?.speechRate || 0.85 }
-    );
-  };
+  const narration = `Objektif pembelajaran hari ini. Selepas pelajaran ini, saya boleh: ${
+    statement || "Menguasai kemahiran yang dipelajari dalam topik ini."
+  }`;
 
   return (
     <div className="p-5 sm:p-6 bg-white border border-[#E2DED2] rounded-2xl space-y-4 text-left">
@@ -50,13 +45,14 @@ export default function LearningObjectiveBlock({
             {content.sp_code ? ` · SP ${content.sp_code}` : ""}
           </span>
           {showAudio && (
-            <button
-              type="button"
-              onClick={handleSpeak}
-              className="px-2.5 py-1.5 rounded-lg bg-[#EEF5F0] hover:bg-[#DFECE3] border border-[#C6DFCE] text-[#0F5132] text-xs font-semibold flex items-center gap-1 transition-colors"
-            >
-              <Volume2 className="w-3.5 h-3.5" /> Dengar
-            </button>
+            <TeacherVoiceButton
+              clipId="learning-objective"
+              text={narration}
+              studentName={studentName}
+              ageTierId={ageTier?.id || "early_primary"}
+              mode="note"
+              label="Dengar"
+            />
           )}
         </div>
       </div>

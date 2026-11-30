@@ -1,13 +1,16 @@
+// src/components/widgets/NumberScaleWidget.jsx
+// Timbangan Nombor Mesra Kanak-kanak (Neraca Kayu SVG + Blok Visual + Tema Cerah)
+
 import React, { useState, useEffect } from "react";
 import { CheckCircle2, RotateCcw, Scale } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import confetti from "canvas-confetti";
 
-export default function NumberScaleWidget({ 
-  leftVal = 42, 
-  rightVal = 68,
-  correctRelation = "LESS_THAN", 
-  onComplete, 
+export default function NumberScaleWidget({
+  leftVal = 8,
+  rightVal = 5,
+  correctRelation = "GREATER_THAN",
+  onComplete,
   isCompleted,
   onMistake
 }) {
@@ -18,8 +21,8 @@ export default function NumberScaleWidget({
 
   useEffect(() => {
     let angle = 0;
-    if (leftVal > rightVal) angle = -12;
-    else if (rightVal > leftVal) angle = 12;
+    if (leftVal > rightVal) angle = -10;
+    else if (rightVal > leftVal) angle = 10;
     setTiltAngle(angle);
 
     if (isCompleted) {
@@ -47,137 +50,186 @@ export default function NumberScaleWidget({
     if (selectedRelation === correctRelation) {
       setIsCorrect(true);
       setShowFeedback(true);
-      confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 } });
+      confetti({ particleCount: 90, spread: 75, origin: { y: 0.6 } });
       if (onComplete && !isCompleted) {
         onComplete();
       }
     } else {
       setShowFeedback(true);
-      setTimeout(() => setShowFeedback(false), 3000);
+      setTimeout(() => setShowFeedback(false), 3200);
       if (onMistake) {
-        onMistake('UNKNOWN_MISTAKE');
+        onMistake("SCALE_COMPARISON");
       }
     }
   };
 
   const getLabel = (rel) => {
-    if (rel === "GREATER_THAN") return "Lebih Besar ( > )";
-    if (rel === "LESS_THAN") return "Lebih Kecil ( < )";
-    return "Sama Dengan ( = )";
+    if (rel === "GREATER_THAN") return "Lebih Banyak ( > )";
+    if (rel === "LESS_THAN") return "Lebih Sedikit ( < )";
+    return "Sama Banyak ( = )";
+  };
+
+  const renderTrayDots = (count, fillColor) => {
+    const capped = Math.min(Math.max(Number(count) || 0, 0), 12);
+    return Array.from({ length: capped }).map((_, idx) => {
+      const col = idx % 4;
+      const row = Math.floor(idx / 4);
+      return (
+        <circle
+          key={idx}
+          cx={-18 + col * 12}
+          cy={-10 - row * 11}
+          r="4.5"
+          fill={fillColor}
+          stroke="#FFFFFF"
+          strokeWidth="1.2"
+        />
+      );
+    });
   };
 
   return (
-    <div className="p-6 bg-stone-900 border-2 border-stone-800 rounded-3xl space-y-8">
-      <div className="text-center space-y-2">
-        <h3 className="text-xl font-black text-amber-300 flex items-center justify-center gap-2">
-          <Scale className="w-5 h-5 text-amber-400" /> Timbangan Nombor
-        </h3>
-        <p className="text-sm font-bold text-stone-300">
-          Pilih hubungan yang betul antara kedua-dua nombor ini.
-        </p>
-      </div>
-
-      {/* CSS Animation Balance Scale */}
-      <div className="relative w-full max-w-sm mx-auto h-48 sm:h-56 mt-4 flex flex-col items-center justify-end overflow-visible">
-        
-        {/* Beam and Trays container */}
-        <div 
-          className="absolute top-10 w-[85%] h-2 bg-stone-500 rounded-full flex justify-between origin-center transition-transform duration-1000 ease-out z-10 border-b-2 border-stone-600 shadow-xl"
-          style={{ transform: `rotate(${tiltAngle}deg)` }}
-        >
-          {/* Left Tray Hanger */}
-          <div className="relative -left-6 top-1">
-            <div className="absolute w-0.5 h-16 sm:h-20 bg-stone-600 left-1/2 origin-top" style={{ transform: `translateX(-50%) rotate(${-tiltAngle}deg)` }}>
-              {/* Left Tray Plate */}
-              <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 translate-y-full w-20 sm:w-24 h-4 bg-amber-600 rounded-b-xl border-t border-amber-400 flex items-end justify-center pb-5 z-20 shadow-lg">
-                <div className="absolute bottom-3 bg-amber-950 border-2 border-amber-500 rounded-xl w-14 sm:w-16 h-10 sm:h-12 flex items-center justify-center shadow-inner shadow-amber-900/50">
-                  <span className="text-lg sm:text-xl font-black text-amber-300">{leftVal}</span>
-                </div>
-              </div>
-            </div>
-          </div>
-          
-          {/* Right Tray Hanger */}
-          <div className="relative -right-6 top-1">
-             <div className="absolute w-0.5 h-16 sm:h-20 bg-stone-600 left-1/2 origin-top" style={{ transform: `translateX(-50%) rotate(${-tiltAngle}deg)` }}>
-               {/* Right Tray Plate */}
-               <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 translate-y-full w-20 sm:w-24 h-4 bg-amber-600 rounded-b-xl border-t border-amber-400 flex items-end justify-center pb-5 z-20 shadow-lg">
-                 <div className="absolute bottom-3 bg-amber-950 border-2 border-amber-500 rounded-xl w-14 sm:w-16 h-10 sm:h-12 flex items-center justify-center shadow-inner shadow-amber-900/50">
-                   <span className="text-lg sm:text-xl font-black text-amber-300">{rightVal}</span>
-                 </div>
-               </div>
-             </div>
-          </div>
-          
-          {/* Center Pivot Pin on Beam */}
-          <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-3 h-3 bg-stone-300 rounded-full shadow-sm z-30" />
-        </div>
-
-        {/* Center Pillar */}
-        <div className="w-4 h-36 bg-gradient-to-b from-stone-600 to-stone-800 rounded-t-full border-x-2 border-stone-500 z-0 relative shadow-2xl">
-          <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 translate-y-full w-32 h-6 bg-stone-700 rounded-t-2xl border-t-4 border-stone-500" />
+    <div className="p-4 sm:p-5 bg-[#FAF8F2] border border-[#E5DFD0] rounded-2xl space-y-5 text-left">
+      <div className="flex items-center justify-between border-b border-[#EAE5D8] pb-3">
+        <div>
+          <h3 className="text-sm sm:text-base font-bold text-[#14261D] flex items-center gap-2">
+            <Scale className="w-4 h-4 text-[#0F5132]" /> Neraca Timbangan Nombor
+          </h3>
+          <p className="text-xs text-[#5C6F64] mt-0.5">
+            Lihat sisi neraca yang lebih berat (turun ke bawah), kemudian pilih jawapan yang betul.
+          </p>
         </div>
       </div>
 
-      {/* Sentence Builder Format Display */}
-      <div className="text-center p-4 bg-stone-950/80 border border-stone-800 rounded-2xl flex flex-wrap items-center justify-center gap-3 mt-8">
-        <span className="text-2xl font-black text-amber-300">{leftVal}</span>
-        <span className="px-4 py-2 bg-stone-800 border-2 border-stone-600 border-dashed rounded-xl text-sm font-bold text-stone-300 min-w-[150px]">
-          {selectedRelation ? getLabel(selectedRelation) : "________________"}
+      {/* Neraca Kayu & Loyang SVG Cerah */}
+      <div className="bg-white border border-[#E6E1D3] rounded-2xl p-4 flex justify-center">
+        <svg viewBox="0 0 360 190" className="w-full max-w-[340px] h-auto" aria-label={`Timbangan ${leftVal} dan ${rightVal}`}>
+          {/* Tapak & Tiang Kayu */}
+          <rect x="115" y="162" width="130" height="16" rx="8" fill="#B8763C" stroke="#855122" strokeWidth="2" />
+          <rect x="172" y="54" width="16" height="110" rx="6" fill="#C98A4E" stroke="#855122" strokeWidth="2" />
+          <circle cx="180" cy="54" r="10" fill="#0F5132" stroke="#FFFFFF" strokeWidth="2.5" />
+
+          {/* Palang Berputar */}
+          <g
+            style={{
+              transform: `rotate(${tiltAngle}deg)`,
+              transformOrigin: "180px 54px",
+              transition: "transform 0.9s cubic-bezier(0.22, 1, 0.36, 1)"
+            }}
+          >
+            <rect x="52" y="49" width="256" height="10" rx="5" fill="#0F5132" />
+
+            {/* Dulang Kiri */}
+            <g transform="translate(76, 54)">
+              <g
+                style={{
+                  transform: `rotate(${-tiltAngle}deg)`,
+                  transformOrigin: "0px 0px",
+                  transition: "transform 0.9s cubic-bezier(0.22, 1, 0.36, 1)"
+                }}
+              >
+                <line x1="0" y1="0" x2="-24" y2="56" stroke="#8A6E4B" strokeWidth="2" />
+                <line x1="0" y1="0" x2="24" y2="56" stroke="#8A6E4B" strokeWidth="2" />
+                <g transform="translate(0, 56)">
+                  {renderTrayDots(leftVal, "#E05A47")}
+                  <path d="M -38 0 L 38 0 L 30 14 Q 0 20 -30 14 Z" fill="#F2B84B" stroke="#B57B1C" strokeWidth="2" />
+                  <rect x="-24" y="20" width="48" height="28" rx="8" fill="#EEF5F0" stroke="#0F5132" strokeWidth="2" />
+                  <text x="0" y="39" textAnchor="middle" fill="#0F5132" fontSize="17" fontWeight="800">
+                    {leftVal}
+                  </text>
+                </g>
+              </g>
+            </g>
+
+            {/* Dulang Kanan */}
+            <g transform="translate(284, 54)">
+              <g
+                style={{
+                  transform: `rotate(${-tiltAngle}deg)`,
+                  transformOrigin: "0px 0px",
+                  transition: "transform 0.9s cubic-bezier(0.22, 1, 0.36, 1)"
+                }}
+              >
+                <line x1="0" y1="0" x2="-24" y2="56" stroke="#8A6E4B" strokeWidth="2" />
+                <line x1="0" y1="0" x2="24" y2="56" stroke="#8A6E4B" strokeWidth="2" />
+                <g transform="translate(0, 56)">
+                  {renderTrayDots(rightVal, "#2E86C1")}
+                  <path d="M -38 0 L 38 0 L 30 14 Q 0 20 -30 14 Z" fill="#F2B84B" stroke="#B57B1C" strokeWidth="2" />
+                  <rect x="-24" y="20" width="48" height="28" rx="8" fill="#EEF7FD" stroke="#2B7CB3" strokeWidth="2" />
+                  <text x="0" y="39" textAnchor="middle" fill="#175580" fontSize="17" fontWeight="800">
+                    {rightVal}
+                  </text>
+                </g>
+              </g>
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      {/* Ayat Perbandingan */}
+      <div className="p-4 bg-white border border-[#E6E1D3] rounded-2xl flex flex-wrap items-center justify-center gap-3">
+        <span className="text-2xl font-extrabold text-[#0F5132] tabular-nums">{leftVal}</span>
+        <span className="px-4 py-2 bg-[#FAF8F2] border-2 border-dashed border-[#C7C1B2] rounded-xl text-sm font-bold text-[#3A4D43] min-w-[165px] text-center">
+          {selectedRelation ? getLabel(selectedRelation) : "Pilih jawapan..."}
         </span>
-        <span className="text-2xl font-black text-amber-300">{rightVal}</span>
+        <span className="text-2xl font-extrabold text-[#175580] tabular-nums">{rightVal}</span>
       </div>
 
-      {/* Choice Buttons */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        {["GREATER_THAN", "EQUAL", "LESS_THAN"].map(rel => (
+      {/* Butang Pilihan */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+        {["GREATER_THAN", "EQUAL", "LESS_THAN"].map((rel) => (
           <button
             key={rel}
+            type="button"
             disabled={isCorrect}
             onClick={() => handleSelect(rel)}
-            className={`
-              p-3 rounded-xl border-2 font-black text-sm transition-all transform active:scale-95
-              ${selectedRelation === rel 
-                ? "bg-amber-500 border-amber-400 text-stone-950 shadow-[0_0_15px_rgba(245,158,11,0.4)]" 
-                : "bg-stone-800 border-stone-700 text-stone-300 hover:bg-stone-700 hover:border-stone-500"}
-              ${isCorrect && selectedRelation !== rel ? "opacity-30" : ""}
-            `}
+            className={`min-h-[50px] px-3 py-3 rounded-xl border-2 font-bold text-sm transition-all ${
+              selectedRelation === rel
+                ? "bg-[#0F5132] border-[#0F5132] text-white shadow-sm"
+                : "bg-white border-[#DDD8CB] text-[#1E3128] hover:border-[#0F5132] hover:bg-[#F4F8F5]"
+            } ${isCorrect && selectedRelation !== rel ? "opacity-40" : ""}`}
           >
             {getLabel(rel)}
           </button>
         ))}
       </div>
 
-      <div className="flex flex-col items-center gap-4 pt-4 border-t border-stone-800">
-        <div className="flex w-full justify-between sm:justify-center px-2">
-           {!isCorrect && selectedRelation && (
-              <button 
-                onClick={handleReset}
-                className="h-10 px-4 text-xs font-black text-rose-400 hover:text-rose-300 flex items-center gap-1.5 bg-rose-950/30 rounded-xl border border-rose-500/20 mr-auto sm:mr-4"
-              >
-                <RotateCcw className="w-4 h-4" /> Tukar Jawapan
-              </button>
-           )}
-           
-           {!isCorrect ? (
-             <Button 
-               onClick={handleCheck}
-               disabled={!selectedRelation}
-               className="w-full sm:w-auto px-8 h-12 bg-emerald-500 hover:bg-emerald-400 text-stone-950 font-black text-sm rounded-xl border-b-4 border-emerald-700 active:translate-y-1 transition-all disabled:opacity-50 ml-auto sm:ml-0"
-             >
-               Semak Jawapan
-             </Button>
-           ) : (
-             <div className="px-6 py-3 bg-emerald-950/80 border border-emerald-500/50 rounded-xl flex items-center gap-2 mx-auto">
-               <CheckCircle2 className="w-5 h-5 text-emerald-400" />
-               <span className="text-emerald-300 font-black text-sm">Tepat! Pemahaman yang hebat.</span>
-             </div>
-           )}
+      {/* Kawalan Semak */}
+      <div className="flex flex-col items-center gap-3 pt-1">
+        <div className="flex w-full items-center justify-center gap-2.5">
+          {!isCorrect && selectedRelation && (
+            <Button
+              type="button"
+              onClick={handleReset}
+              variant="outline"
+              className="h-11 px-4 bg-white border-[#DDD8CB] text-[#5C6F64] hover:bg-[#F3F0E6] rounded-xl text-xs font-semibold"
+            >
+              <RotateCcw className="w-3.5 h-3.5 mr-1.5" /> Tukar
+            </Button>
+          )}
+
+          {!isCorrect ? (
+            <Button
+              type="button"
+              onClick={handleCheck}
+              disabled={!selectedRelation}
+              className="flex-1 sm:flex-none sm:px-8 h-11 bg-[#0F5132] hover:bg-[#0B3F27] disabled:opacity-45 text-white font-semibold text-sm rounded-xl"
+            >
+              Semak Jawapan
+            </Button>
+          ) : (
+            <div className="w-full px-5 py-3 bg-[#EBF4EE] border border-[#BBD9C6] rounded-xl flex items-center justify-center gap-2">
+              <CheckCircle2 className="w-5 h-5 text-[#0F5132]" />
+              <span className="text-[#0F5132] font-bold text-sm">
+                Syabas! Perbandingan kamu tepat.
+              </span>
+            </div>
+          )}
         </div>
 
         {showFeedback && !isCorrect && (
-          <p className="text-rose-400 font-bold text-sm animate-pulse text-center">
-            Perhatikan timbangan! Nombor yang mana lebih berat/besar?
+          <p className="text-[#A62C2B] font-semibold text-sm text-center">
+            Lihat neraca di atas: dulang yang turun ke bawah ialah nombor yang lebih banyak!
           </p>
         )}
       </div>

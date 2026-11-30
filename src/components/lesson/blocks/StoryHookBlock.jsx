@@ -1,13 +1,13 @@
 // src/components/lesson/blocks/StoryHookBlock.jsx
 // Blok 1: Kisah Permulaan & Konteks Harian
-// Memaparkan ilustrasi tepat situasi cerita ATAU gambarajah visual cerita + bantuan suara Bahasa Melayu
+// Memaparkan ilustrasi tepat situasi cerita ATAU gambarajah visual cerita + suara guru semula jadi
 
 import React from "react";
-import { Volume2, BookOpen } from "lucide-react";
+import { BookOpen } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { personalize } from "@/lib/personalize";
-import { speakMalay } from "@/lib/ageTierConfig";
 import MathVisualDiagram from "../MathVisualDiagram";
+import TeacherVoiceButton from "../TeacherVoiceButton";
 import mathArtImg from "@/assets/images/subject_matematik_art_1796042293773.jpg";
 import bahasaArtImg from "@/assets/images/subject_bahasa_art_1796042295022.jpg";
 import sainsArtImg from "@/assets/images/subject_sains_art_1796042294003.jpg";
@@ -43,19 +43,15 @@ export default function StoryHookBlock({
   const fallbackImg = resolveFallbackBanner(content);
 
   const bodyTextClass = ageTier?.bodyTextClass || "text-base leading-relaxed";
-  const speechRate = ageTier?.speechRate || 0.85;
+  const ageTierId = ageTier?.id || "early_primary";
 
-  const handleSpeak = () => {
-    const fullNarration = [
-      storyText,
-      challengeText ? `Cabaran hari ini: ${challengeText}` : "",
-      content.tts_script || dialogue
-    ]
-      .filter(Boolean)
-      .join(". ");
-
-    speakMalay(fullNarration, { studentName, rate: speechRate });
-  };
+  const fullNarration = [
+    storyText,
+    challengeText ? `Cabaran hari ini: ${challengeText}` : "",
+    content.tts_script || dialogue
+  ]
+    .filter(Boolean)
+    .join(". ");
 
   return (
     <div className="bg-white border border-[#E2DED2] rounded-2xl overflow-hidden text-left">
@@ -72,13 +68,15 @@ export default function StoryHookBlock({
             <span className="text-xs font-semibold text-[#EAF4EE] flex items-center gap-1.5">
               <BookOpen className="w-3.5 h-3.5" /> Kisah Permulaan
             </span>
-            <button
-              type="button"
-              onClick={handleSpeak}
-              className="px-3.5 py-2 rounded-xl bg-white/95 hover:bg-white text-[#14261D] text-xs font-bold flex items-center gap-1.5 transition-colors shadow-sm"
-            >
-              <Volume2 className="w-4 h-4 text-[#0F5132]" /> Dengar Cerita
-            </button>
+            <TeacherVoiceButton
+              clipId="story-hook"
+              text={fullNarration}
+              studentName={studentName}
+              ageTierId={ageTierId}
+              mode="story"
+              label="Dengar Cerita"
+              variant="overlay"
+            />
           </div>
         </div>
       ) : storyVisual ? (
@@ -87,13 +85,15 @@ export default function StoryHookBlock({
             <span className="text-xs font-bold text-[#0F5132] flex items-center gap-1.5">
               <BookOpen className="w-4 h-4" /> Kisah Permulaan
             </span>
-            <button
-              type="button"
-              onClick={handleSpeak}
-              className="px-3.5 py-2 rounded-xl bg-white hover:bg-[#FAF8F2] border border-[#C6DFCE] text-[#14261D] text-xs font-bold flex items-center gap-1.5 transition-colors"
-            >
-              <Volume2 className="w-4 h-4 text-[#0F5132]" /> Dengar Cerita
-            </button>
+            <TeacherVoiceButton
+              clipId="story-hook"
+              text={fullNarration}
+              studentName={studentName}
+              ageTierId={ageTierId}
+              mode="story"
+              label="Dengar Cerita"
+              variant="soft"
+            />
           </div>
           <MathVisualDiagram visual={storyVisual} />
         </div>
@@ -109,13 +109,15 @@ export default function StoryHookBlock({
             <span className="text-xs font-semibold text-[#EAF4EE] flex items-center gap-1.5">
               <BookOpen className="w-3.5 h-3.5" /> Kisah Permulaan
             </span>
-            <button
-              type="button"
-              onClick={handleSpeak}
-              className="px-3.5 py-2 rounded-xl bg-white/95 hover:bg-white text-[#14261D] text-xs font-bold flex items-center gap-1.5 transition-colors shadow-sm"
-            >
-              <Volume2 className="w-4 h-4 text-[#0F5132]" /> Dengar Cerita
-            </button>
+            <TeacherVoiceButton
+              clipId="story-hook"
+              text={fullNarration}
+              studentName={studentName}
+              ageTierId={ageTierId}
+              mode="story"
+              label="Dengar Cerita"
+              variant="overlay"
+            />
           </div>
         </div>
       )}

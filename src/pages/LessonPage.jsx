@@ -24,6 +24,7 @@ import { findCuratedMathYear1Lesson } from "@/data/kssr/matematikTahun1";
 import AITutorPanel from "@/components/tutor/AITutorPanel";
 import { initializeTutorContext } from "@/services/aiTutorService";
 import { logTutorInteraction } from "@/services/database/tutorRepository";
+import { speakAsTeacher, stopTeacherVoice } from "@/lib/teacherVoice";
 
 // WORLD THEMES
 const WORLD_THEMES = {
@@ -307,21 +308,25 @@ export default function LessonPage() {
     }
   };
 
-  const handleSpeech = (text) => {
-    if (!("speechSynthesis" in window)) return;
+  const handleSpeech = async (text) => {
     if (isSpeaking) {
-      window.speechSynthesis.cancel();
+      stopTeacherVoice();
       setIsSpeaking(false);
       return;
     }
     const cleanText = bersihkanTeksUntukSuara(personalize(text, studentName, currentUser));
-    const utterance = new SpeechSynthesisUtterance(cleanText);
-    utterance.lang = "ms-MY";
-    utterance.rate = 0.9;
-    utterance.onstart = () => setIsSpeaking(true);
-    utterance.onend = () => setIsSpeaking(false);
-    utterance.onerror = () => setIsSpeaking(false);
-    window.speechSynthesis.speak(utterance);
+    setIsSpeaking(true);
+    try {
+      await speakAsTeacher({
+        id: `lesson-page-card-${currentBlockIndex}`,
+        text: cleanText,
+        studentName,
+        ageTierId: "early_primary",
+        mode: "note",
+      });
+    } finally {
+      setIsSpeaking(false);
+    }
   };
 
   const renderStars = () => {
