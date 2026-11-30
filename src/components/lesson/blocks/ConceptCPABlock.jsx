@@ -116,7 +116,7 @@ export default function ConceptCPABlock({
                     studentName={studentName}
                     ageTierId={ageTier?.id || "early_primary"}
                     mode="note"
-                    label="Dengar Nota"
+                    label="Dengar Nota Ini"
                   />
                 )}
               </div>

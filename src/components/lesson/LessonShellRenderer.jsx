@@ -6,7 +6,13 @@
 import React, { useState, useMemo, useCallback, useEffect } from "react";
 import { ChevronLeft, ChevronRight, CheckCircle2, Volume2 } from "lucide-react";
 import { getAgeTier } from "@/lib/ageTierConfig";
-import { TEACHER_VOICES, useTeacherVoice, stopTeacherVoice } from "@/lib/teacherVoice";
+import {
+  TEACHER_VOICES,
+  useTeacherVoice,
+  stopTeacherVoice,
+  registerPreGeneratedAudioManifest
+} from "@/lib/teacherVoice";
+import { collectManifestFromBlocks } from "@/lib/lessonAudioPublisher";
 import StoryHookBlock from "./blocks/StoryHookBlock";
 import LearningObjectiveBlock from "./blocks/LearningObjectiveBlock";
 import ConceptCPABlock from "./blocks/ConceptCPABlock";
@@ -93,6 +99,15 @@ export default function LessonShellRenderer({
 
   // Tentukan profil reka bentuk mengikut umur murid secara automatik
   const ageTier = useMemo(() => getAgeTier(meta.grade || "Tahun 1"), [meta.grade]);
+
+  // Daftarkan fail audio kekal (Base44) daripada blok pelajaran supaya main balik murid serta-merta
+  useEffect(() => {
+    const mergedManifest = {
+      ...(lessonShell?.audio_manifest || {}),
+      ...collectManifestFromBlocks(blocks)
+    };
+    registerPreGeneratedAudioManifest(mergedManifest);
+  }, [lessonShell, blocks]);
 
   // Set semula kemajuan pratonton apabila bertukar ke modul pelajaran lain
   useEffect(() => {

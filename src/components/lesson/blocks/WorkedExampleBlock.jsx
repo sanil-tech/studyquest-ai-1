@@ -33,11 +33,10 @@ export default function WorkedExampleBlock({
     }
   };
 
-  const visibleStepsText = steps
-    .slice(0, revealedSteps)
+  const allStepsText = steps
     .map((s, idx) => `Langkah ${idx + 1}. ${personalize(s, studentName)}`)
     .join(". ");
-  const exampleNarration = `Soalan contoh. ${problem}. ${visibleStepsText}`;
+  const exampleNarration = `Soalan contoh. ${problem}. ${allStepsText}`;
 
   return (
     <div className="p-5 sm:p-6 bg-white border border-[#E2DED2] rounded-2xl space-y-4 text-left">
@@ -51,7 +50,7 @@ export default function WorkedExampleBlock({
           </span>
           {showAudio && (
             <TeacherVoiceButton
-              clipId={`worked-example-${revealedSteps}`}
+              clipId="worked-example-full"
               text={exampleNarration}
               studentName={studentName}
               ageTierId={ageTier?.id || "early_primary"}

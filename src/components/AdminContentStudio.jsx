@@ -33,6 +33,11 @@ import {
   getTaxonomySPs
 } from "@/services/dskpRegistry";
 import { generateLesson } from "@/services/aiContentFiller";
+import {
+  fetchExistingPublishedManifest,
+  pregenerateAndUploadLessonAudio
+} from "@/lib/lessonAudioPublisher";
+import { registerPreGeneratedAudioManifest } from "@/lib/teacherVoice";
 
 export default function AdminContentStudio() {
   const navigate = useNavigate();
@@ -52,8 +57,10 @@ export default function AdminContentStudio() {
     () => JSON.parse(JSON.stringify(KSSR_MATEMATIK_TAHUN_1_LESSONS[0]))
   );
 
-  // Status penerbitan
+  // Status penerbitan & pra-janaan audio kekal Base44
   const [isPublishing, setIsPublishing] = useState(false);
+  const [publishProgress, setPublishProgress] = useState(null);
+  const [publishVoiceScope, setPublishVoiceScope] = useState("cikgu_aisyah"); // "cikgu_aisyah" | "both"
   const [publishedIds, setPublishedIds] = useState({});
 
   // Penjana AI KSSR/KSSM
@@ -193,6 +200,8 @@ export default function AdminContentStudio() {
 
     const meta = activeLesson.meta || activeLesson.metadata || {};
     setIsPublishing(true);
+    setPublishProgress({ completed: 0, total: 0, reused: 0, generated: 0, label: "Menyemak audio sedia ada..." });
+
     try {
       const subjectName = meta.subject || "Matematik";
       const yearLevel = meta.grade || "Tahun 1";
@@ -203,8 +212,36 @@ export default function AdminContentStudio() {
       const spCode = meta.sp_code || "1.1.1";
       const targetTp = meta.tp_level || meta.target_tp || "TP3";
 
+      // 1. Dapatkan manifest audio terdahulu dari Base44 supaya nota yang tidak berubah
+      //    mengguna semula fail audio kekal sedia ada (tiada janaan berganda).
+      const existingPublishedManifest = await fetchExistingPublishedManifest(base44, spCode);
+
+      // 2. Pra-jana & muat naik HANYA klip suara yang baharu atau teksnya telah disunting ke storan kekal Base44
+      const targetVoices =
+        publishVoiceScope === "both" ? ["cikgu_aisyah", "cikgu_hakim"] : ["cikgu_aisyah"];
+
+      const { enrichedLesson, stats } = await pregenerateAndUploadLessonAudio({
+        base44,
+        lesson: activeLesson,
+        voices: targetVoices,
+        existingManifest: existingPublishedManifest,
+        onProgress: (prog) => setPublishProgress(prog)
+      });
+
+      // Kemas kini draf semasa & daftar manifest kekal supaya pratonton terus guna audio storan
+      setActiveLesson(enrichedLesson);
+      registerPreGeneratedAudioManifest(enrichedLesson.audio_manifest || {});
+
+      setPublishProgress({
+        completed: stats.total,
+        total: stats.total,
+        reused: stats.reused,
+        generated: stats.generated,
+        label: "Menyimpan & menerbitkan ke pangkalan data Base44..."
+      });
+
       const payload = {
-        curriculum: activeLesson.curriculum || "KSSR Semakan",
+        curriculum: enrichedLesson.curriculum || "KSSR Semakan",
         subject: subjectName,
         year_level: yearLevel,
         topic: topicName,
@@ -222,9 +259,9 @@ export default function AdminContentStudio() {
           title: lessonTitle,
           sk_code: skCode,
           sp_code: spCode,
-          quality_score: Number(activeLesson.quality_score) || 98,
+          quality_score: Number(enrichedLesson.quality_score) || 98,
           lesson: {
-            ...activeLesson,
+            ...enrichedLesson,
             title: lessonTitle,
             metadata: {
               ...meta,
@@ -234,10 +271,10 @@ export default function AdminContentStudio() {
               subtopic: subtopicName,
               sk_code: skCode,
               sp_code: spCode,
-              curated_kssr: !!activeLesson.is_curated_kssr
+              curated_kssr: !!enrichedLesson.is_curated_kssr
             }
           },
-          blocks: activeLesson.blocks || []
+          blocks: enrichedLesson.blocks || []
         }
       };
 
@@ -258,11 +295,18 @@ export default function AdminContentStudio() {
         throw new Error(pubData?.error || "Gagal menerbitkan versi pelajaran.");
       }
 
-      const key = activeLesson.id || meta.sp_code;
+      const key = enrichedLesson.id || meta.sp_code;
       setPublishedIds((prev) => ({ ...prev, [key]: true }));
+
+      const audioNote = stats.ttsUnavailable
+        ? "Nota diterbitkan tanpa pra-janaan audio (pelayan suara tidak aktif pada hos ini)."
+        : stats.synced > 0
+        ? `${stats.synced} klip audio kekal Base44 sedia (${stats.generated} baharu, ${stats.reused} diguna semula).`
+        : "Nota kini aktif untuk murid.";
+
       toast({
         title: "Pelajaran Berjaya Diterbitkan",
-        description: `${lessonTitle} (${spCode || "KSSR"}) kini aktif untuk murid.`
+        description: `${lessonTitle} (${spCode || "KSSR"}) — ${audioNote}`
       });
     } catch (err) {
       const detailedError =
@@ -277,6 +321,7 @@ export default function AdminContentStudio() {
       });
     } finally {
       setIsPublishing(false);
+      setPublishProgress(null);
     }
   };
 
@@ -322,7 +367,18 @@ export default function AdminContentStudio() {
           </button>
         </nav>
 
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex items-center gap-2.5 shrink-0">
+          <select
+            value={publishVoiceScope}
+            onChange={(e) => setPublishVoiceScope(e.target.value)}
+            disabled={isPublishing}
+            aria-label="Pilihan pra-jana suara kekal semasa penerbitan"
+            className="hidden sm:block bg-[#121C19] border border-[#243630] rounded-xl px-2.5 py-2 text-xs text-[#D5E6DD] outline-none disabled:opacity-50"
+          >
+            <option value="cikgu_aisyah">Audio Kekal: Cikgu Aisyah</option>
+            <option value="both">Audio Kekal: Aisyah + Hakim</option>
+          </select>
+
           <button
             type="button"
             onClick={handlePublishLesson}
@@ -337,13 +393,28 @@ export default function AdminContentStudio() {
               <UploadCloud className="w-4 h-4" />
             )}
             {isPublishing
-              ? "Menerbitkan..."
+              ? publishProgress?.total > 0
+                ? `Audio ${publishProgress.completed}/${publishProgress.total}...`
+                : "Menerbitkan..."
               : isCurrentPublished
-              ? "Telah Diterbitkan"
+              ? "Kemas Kini Terbitan"
               : "Terbit ke Murid"}
           </button>
         </div>
       </header>
+
+      {isPublishing && publishProgress && (
+        <div className="bg-[#12241C] border-b border-[#224133] px-4 sm:px-6 py-2.5">
+          <div className="max-w-[1400px] mx-auto flex flex-wrap items-center justify-between gap-2 text-xs text-[#C9E6D6]">
+            <span className="font-medium truncate">{publishProgress.label}</span>
+            {publishProgress.total > 0 && (
+              <span className="tabular-nums text-[#8BC9A8]">
+                {publishProgress.completed}/{publishProgress.total} klip · {publishProgress.generated} baharu · {publishProgress.reused} diguna semula
+              </span>
+            )}
+          </div>
+        </div>
+      )}
 
       {/* Kandungan Utama: 2 Lajur (Panel Kiri Pemilihan + Ruang Kerja Kanan Editor/Pratonton) */}
       <main className="flex-1 max-w-[1400px] w-full mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">

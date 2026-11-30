@@ -268,7 +268,7 @@ export default function KnowledgeCheckBlock({
     const optionsSpoken = q.options
       .map((opt, idx) => `Pilihan ${String.fromCharCode(65 + idx)}: ${opt}`)
       .join(". ");
-    const questionNarration = `Soalan ${qIdx + 1}. ${q.stem} ${optionsSpoken}.`;
+    const questionNarration = `${q.stem} ${optionsSpoken}.`;
 
     return (
       <div key={`${roundNumber}-${q.origIdx}-${qIdx}`} className="space-y-4">

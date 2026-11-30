@@ -1,8 +1,8 @@
 // src/components/lesson/TeacherVoiceButton.jsx
-// Butang audio suara guru semula jadi dengan status sedia / memuatkan / sedang membaca
+// Pemain audio suara guru semula jadi dengan kawalan penuh: Main (Play), Jeda (Pause) & Ulang (Replay)
 
 import React from "react";
-import { Volume2, Loader2, Square } from "lucide-react";
+import { Volume2, Loader2, Play, Pause, RotateCcw } from "lucide-react";
 import { useTeacherVoice } from "@/lib/teacherVoice";
 
 export default function TeacherVoiceButton({
@@ -11,65 +11,104 @@ export default function TeacherVoiceButton({
   studentName = "Adik",
   ageTierId = "early_primary",
   mode = "note",
-  label = "Dengar",
+  label = "Dengar Nota Ini",
   variant = "soft", // "soft" | "overlay" | "compact"
   className = "",
 }) {
-  const { status, activeId, speak } = useTeacherVoice();
+  const { status, activeId, speak, pause, resume, replay } = useTeacherVoice();
 
   const isThisClip = activeId === clipId;
   const isLoading = isThisClip && status === "loading";
   const isPlaying = isThisClip && status === "playing";
+  const isPaused = isThisClip && status === "paused";
+  const isActive = isPlaying || isPaused;
 
-  const handleClick = () => {
-    speak({
-      id: clipId,
-      text,
-      studentName,
-      ageTierId,
-      mode,
-    });
+  const clipParams = {
+    id: clipId,
+    text,
+    studentName,
+    ageTierId,
+    mode,
   };
 
-  let styleClass =
-    "px-3 py-1.5 rounded-xl bg-[#EEF5F0] hover:bg-[#DFECE3] border border-[#C6DFCE] text-[#0F5132] text-xs font-bold";
+  const handlePrimaryClick = () => {
+    if (isPlaying) {
+      pause();
+    } else if (isPaused) {
+      resume();
+    } else {
+      speak(clipParams);
+    }
+  };
 
-  if (variant === "overlay") {
-    styleClass = isPlaying
-      ? "px-3.5 py-2 rounded-xl bg-[#0F5132] text-white text-xs font-bold shadow-sm"
-      : "px-3.5 py-2 rounded-xl bg-white/95 hover:bg-white text-[#14261D] text-xs font-bold shadow-sm";
-  } else if (variant === "compact") {
-    styleClass = isPlaying
-      ? "px-2.5 py-1 rounded-lg bg-[#0F5132] border border-[#0F5132] text-white text-[11px] font-bold"
-      : "px-2.5 py-1 rounded-lg bg-white hover:bg-[#EEF5F0] border border-[#DCE5DF] text-[#0F5132] text-[11px] font-bold";
-  } else if (isPlaying) {
-    styleClass =
-      "px-3 py-1.5 rounded-xl bg-[#0F5132] border border-[#0F5132] text-white text-xs font-bold";
-  }
+  const handleReplayClick = (e) => {
+    e.stopPropagation();
+    replay(clipParams);
+  };
+
+  const sizeClass =
+    variant === "compact"
+      ? "px-2.5 py-1 rounded-lg text-[11px]"
+      : variant === "overlay"
+      ? "px-3.5 py-2 rounded-xl text-xs shadow-sm"
+      : "px-3 py-1.5 rounded-xl text-xs";
+
+  const primaryToneClass = isActive
+    ? "bg-[#0F5132] border border-[#0F5132] text-white hover:bg-[#0B3F27]"
+    : variant === "overlay"
+    ? "bg-white/95 hover:bg-white border border-white/80 text-[#14261D]"
+    : variant === "compact"
+    ? "bg-white hover:bg-[#EEF5F0] border border-[#DCE5DF] text-[#0F5132]"
+    : "bg-[#EEF5F0] hover:bg-[#DFECE3] border border-[#C6DFCE] text-[#0F5132]";
+
+  const replayToneClass =
+    variant === "overlay"
+      ? "bg-white/95 hover:bg-white border border-white/80 text-[#0F5132] shadow-sm"
+      : "bg-white hover:bg-[#EEF5F0] border border-[#C6DFCE] text-[#0F5132]";
 
   return (
-    <button
-      type="button"
-      onClick={handleClick}
-      aria-busy={isLoading}
-      className={`inline-flex items-center gap-1.5 transition-colors shrink-0 ${styleClass} ${className}`}
-    >
-      {isLoading ? (
-        <>
-          <Loader2 className="w-3.5 h-3.5 animate-spin" />
-          <span>Menyediakan suara...</span>
-        </>
-      ) : isPlaying ? (
-        <>
-          <Square className="w-3 h-3 fill-current" />
-          <span>Berhenti</span>
-        </>
-      ) : (
-        <>
-          <Volume2 className="w-3.5 h-3.5" />
-          <span>{label}</span>
-        </>
+    <div className={`inline-flex items-center gap-1.5 shrink-0 ${className}`}>
+      <button
+        type="button"
+        onClick={handlePrimaryClick}
+        aria-busy={isLoading}
+        className={`inline-flex items-center gap-1.5 font-bold transition-colors whitespace-nowrap ${sizeClass} ${primaryToneClass}`}
+      >
+        {isLoading ? (
+          <>
+            <Loader2 className="w-3.5 h-3.5 animate-spin" />
+            <span>Menyediakan suara...</span>
+          </>
+        ) : isPlaying ? (
+          <>
+            <Pause className="w-3.5 h-3.5 fill-current" />
+            <span>Jeda</span>
+          </>
+        ) : isPaused ? (
+          <>
+            <Play className="w-3.5 h-3.5 fill-current" />
+            <span>Main</span>
+          </>
+        ) : (
+          <>
+            <Volume2 className="w-3.5 h-3.5" />
+            <span>{label}</span>
+          </>
+        )}
+      </button>
+
+      {isActive && (
+        <button
+          type="button"
+          onClick={handleReplayClick}
+          title="Ulang bacaan dari awal"
+          aria-label="Ulang bacaan dari awal"
+          className={`inline-flex items-center gap-1 font-bold transition-colors whitespace-nowrap ${sizeClass} ${replayToneClass}`}
+        >
+          <RotateCcw className="w-3.5 h-3.5" />
+          <span>Ulang</span>
+        </button>
       )}
-    </button>
+    </div>
   );
 }

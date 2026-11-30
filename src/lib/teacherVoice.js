@@ -1,29 +1,30 @@
 // src/lib/teacherVoice.js
-// Pengurus Audio Suara Guru Sebenar (Gemini TTS melalui /api/tts + Web Audio API unlock)
-// Menyokong Cikgu Aisyah / Cikgu Hakim, cache audio pantas, penyahkodan WAV tahan pelayar,
-// dan sandaran suara pelayar jika hos statik tidak menjalankan pelayan /api/tts.
+// Pengurus Audio Suara Guru Sebenar (Gemini Audio Generation via /api/tts + Storan Kekal Base44)
+// Menyokong kawalan penuh Main (Play), Jeda (Pause), Sambung (Resume), dan Ulang (Replay)
 
 import { useEffect, useState } from "react";
 import { toast } from "@/components/ui/use-toast";
+
+export const AUDIO_ACCENT_VERSION = "my-v3";
 
 export const TEACHER_VOICES = [
   {
     id: "cikgu_aisyah",
     name: "Cikgu Aisyah",
-    subtitle: "Suara guru perempuan · lembut & mesra",
+    subtitle: "Suara guru perempuan · penyayang, ceria & sabar",
   },
   {
     id: "cikgu_hakim",
     name: "Cikgu Hakim",
-    subtitle: "Suara guru lelaki · tenang & jelas",
+    subtitle: "Suara guru lelaki · tenang, mesra & jelas",
   },
 ];
 
 const VOICE_STORAGE_KEY = "studyquest_teacher_voice_id";
-const CLIENT_CACHE_VERSION = "my-v2";
-const MAX_CLIENT_CACHE = 40;
+const MAX_CLIENT_CACHE = 50;
 
-const audioBytesCache = new Map(); // cacheKey -> { bytes: Uint8Array, mimeType: string }
+const audioBytesCache = new Map(); // hash -> { bytes: Uint8Array, mimeType: string }
+const preGeneratedManifest = new Map(); // hash -> { url: string, voiceId?: string, mode?: string }
 const listeners = new Set();
 
 function loadSavedVoiceId() {
@@ -37,17 +38,76 @@ function loadSavedVoiceId() {
 }
 
 let state = {
-  status: "idle", // "idle" | "loading" | "playing"
+  status: "idle", // "idle" | "loading" | "playing" | "paused"
   activeId: null,
   voiceId: loadSavedVoiceId(),
 };
 
 let sharedAudioCtx = null;
 let currentSourceNode = null;
+let currentAudioBuffer = null;
+let currentStartedAt = 0;
+let currentPausedOffset = 0;
+let currentSeq = 0;
+let currentClipId = null;
+
 let currentAudio = null;
 let currentAudioObjectUrl = null;
 let currentAbortController = null;
+let lastPlayRequest = null; // { id, text, studentName, ageTierId, mode }
 let requestSeq = 0;
+
+export function normalizeSpeechText(text = "", studentName = "Adik") {
+  return String(text || "")
+    .replace(/\{student_name\}/g, studentName || "Adik")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+export function computeClipHash({
+  text = "",
+  voiceId = "cikgu_aisyah",
+  ageTierId = "early_primary",
+  mode = "note",
+} = {}) {
+  const normalizedVoice = voiceId === "cikgu_hakim" ? "cikgu_hakim" : "cikgu_aisyah";
+  const normalizedTier =
+    ageTierId === "upper_primary" || ageTierId === "secondary"
+      ? ageTierId
+      : "early_primary";
+  const normalizedMode =
+    mode === "story" || mode === "quiz" || mode === "summary" ? mode : "note";
+  const normalizedText = normalizeSpeechText(text, "Adik");
+
+  const input = `${AUDIO_ACCENT_VERSION}|${normalizedVoice}|${normalizedTier}|${normalizedMode}|${normalizedText}`;
+
+  let h1 = 0x811c9dc5;
+  let h2 = 0x9e3779b9;
+  for (let i = 0; i < input.length; i++) {
+    const ch = input.charCodeAt(i);
+    h1 ^= ch;
+    h1 = Math.imul(h1, 0x01000193);
+    h2 ^= ch + i;
+    h2 = Math.imul(h2, 0x85ebca6b);
+  }
+  const hex1 = (h1 >>> 0).toString(16).padStart(8, "0");
+  const hex2 = (h2 >>> 0).toString(16).padStart(8, "0");
+  return `${AUDIO_ACCENT_VERSION}_${normalizedVoice}_${hex1}${hex2}`;
+}
+
+export function registerPreGeneratedAudioManifest(manifestObj) {
+  if (!manifestObj || typeof manifestObj !== "object") return;
+  Object.entries(manifestObj).forEach(([hash, entry]) => {
+    const url = typeof entry === "string" ? entry : entry?.url;
+    if (hash && typeof url === "string" && /^https?:\/\//i.test(url)) {
+      preGeneratedManifest.set(hash, {
+        url,
+        voiceId: typeof entry === "object" ? entry.voiceId : undefined,
+        mode: typeof entry === "object" ? entry.mode : undefined,
+      });
+    }
+  });
+}
 
 function emit() {
   const snapshot = { ...state };
@@ -83,7 +143,7 @@ function rememberCachedAudio(key, entry) {
   audioBytesCache.set(key, entry);
 }
 
-function base64ToUint8Array(base64) {
+export function base64ToUint8Array(base64) {
   const binary = window.atob(base64);
   const bytes = new Uint8Array(binary.length);
   for (let i = 0; i < binary.length; i++) {
@@ -92,10 +152,6 @@ function base64ToUint8Array(base64) {
   return bytes;
 }
 
-/**
- * Membuka kunci AudioContext secara segerak sewaktu klik pengguna
- * supaya pelayar/iframe tidak menyekat main balik audio selepas panggilan fetch() tidak segerak.
- */
 function ensureUnlockedAudioContext() {
   if (typeof window === "undefined") return null;
   const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -108,7 +164,6 @@ function ensureUnlockedAudioContext() {
     if (sharedAudioCtx.state === "suspended") {
       sharedAudioCtx.resume().catch(() => {});
     }
-    // Mainkan 1 sampel senyap secara segerak untuk mengesahkan gerak isyarat pengguna (iOS/Safari/iframe)
     const silentBuffer = sharedAudioCtx.createBuffer(1, 1, 22050);
     const silentSource = sharedAudioCtx.createBufferSource();
     silentSource.buffer = silentBuffer;
@@ -120,10 +175,6 @@ function ensureUnlockedAudioContext() {
   }
 }
 
-/**
- * Penyahkod PCM WAV (16-bit) secara langsung sebagai sandaran jika decodeAudioData
- * menolak header RIFF tertentu (contoh: chunk tambahan atau kadar sampel 24kHz pada pelayar lama).
- */
 function parsePcmWavToAudioBuffer(ctx, uint8) {
   const view = new DataView(uint8.buffer, uint8.byteOffset, uint8.byteLength);
   if (uint8.byteLength < 44) return null;
@@ -194,6 +245,47 @@ async function decodeBytesToAudioBuffer(ctx, uint8) {
   }
 }
 
+function stopActiveSourceNodeOnly() {
+  if (currentSourceNode) {
+    try {
+      currentSourceNode.onended = null;
+      currentSourceNode.stop();
+      currentSourceNode.disconnect();
+    } catch {
+      // Abaikan jika sumber telah berhenti
+    }
+    currentSourceNode = null;
+  }
+}
+
+function startBufferFromOffset(ctx, buffer, offsetSec, seq, id) {
+  stopActiveSourceNodeOnly();
+  const safeOffset = Math.max(0, Math.min(offsetSec, Math.max(0, buffer.duration - 0.05)));
+
+  const source = ctx.createBufferSource();
+  source.buffer = buffer;
+  source.connect(ctx.destination);
+
+  currentSourceNode = source;
+  currentAudioBuffer = buffer;
+  currentSeq = seq;
+  currentClipId = id;
+  currentStartedAt = ctx.currentTime - safeOffset;
+  currentPausedOffset = safeOffset;
+
+  source.onended = () => {
+    if (seq !== requestSeq) return;
+    // Hanya tukar kepada idle jika tidak sedang dijeda
+    if (state.status === "paused") return;
+    currentSourceNode = null;
+    currentPausedOffset = 0;
+    setState({ status: "idle", activeId: null });
+  };
+
+  setState({ status: "playing", activeId: id });
+  source.start(0, safeOffset);
+}
+
 export function getTeacherVoiceState() {
   return { ...state };
 }
@@ -216,6 +308,116 @@ export function setTeacherVoiceId(voiceId) {
   setState({ voiceId: normalized });
 }
 
+export function pauseTeacherVoice() {
+  if (state.status !== "playing") return;
+
+  if (sharedAudioCtx && currentSourceNode && currentAudioBuffer) {
+    const elapsed = Math.max(0, sharedAudioCtx.currentTime - currentStartedAt);
+    currentPausedOffset = Math.min(elapsed, currentAudioBuffer.duration);
+    stopActiveSourceNodeOnly();
+    setState({ status: "paused" });
+    return;
+  }
+
+  if (currentAudio) {
+    try {
+      currentAudio.pause();
+      setState({ status: "paused" });
+      return;
+    } catch {
+      // Abaikan ralat pause
+    }
+  }
+
+  if (typeof window !== "undefined" && window.speechSynthesis && window.speechSynthesis.speaking) {
+    try {
+      window.speechSynthesis.pause();
+      setState({ status: "paused" });
+    } catch {
+      stopTeacherVoice();
+    }
+  }
+}
+
+export async function resumeTeacherVoice() {
+  if (state.status !== "paused") return;
+
+  const ctx = sharedAudioCtx || ensureUnlockedAudioContext();
+  if (ctx && currentAudioBuffer && currentClipId) {
+    try {
+      if (ctx.state === "suspended") {
+        await ctx.resume();
+      }
+      startBufferFromOffset(ctx, currentAudioBuffer, currentPausedOffset, currentSeq, currentClipId);
+      return;
+    } catch {
+      // Teruskan ke sandaran
+    }
+  }
+
+  if (currentAudio) {
+    try {
+      setState({ status: "playing" });
+      await currentAudio.play();
+      return;
+    } catch {
+      // Abaikan
+    }
+  }
+
+  if (typeof window !== "undefined" && window.speechSynthesis && window.speechSynthesis.paused) {
+    try {
+      window.speechSynthesis.resume();
+      setState({ status: "playing" });
+    } catch {
+      stopTeacherVoice();
+    }
+  }
+}
+
+export async function replayTeacherVoice(params) {
+  const target = params || lastPlayRequest;
+  if (!target) return;
+
+  const ctx = sharedAudioCtx || ensureUnlockedAudioContext();
+  if (
+    ctx &&
+    currentAudioBuffer &&
+    currentClipId &&
+    (!params || params.id === currentClipId) &&
+    (state.status === "playing" || state.status === "paused")
+  ) {
+    try {
+      if (ctx.state === "suspended") {
+        await ctx.resume();
+      }
+      startBufferFromOffset(ctx, currentAudioBuffer, 0, currentSeq, currentClipId);
+      return;
+    } catch {
+      // Jatuh semula ke speakAsTeacher
+    }
+  }
+
+  if (
+    currentAudio &&
+    currentClipId &&
+    (!params || params.id === currentClipId) &&
+    (state.status === "playing" || state.status === "paused")
+  ) {
+    try {
+      currentAudio.currentTime = 0;
+      setState({ status: "playing", activeId: currentClipId });
+      await currentAudio.play();
+      return;
+    } catch {
+      // Jatuh semula ke speakAsTeacher
+    }
+  }
+
+  stopTeacherVoice();
+  await speakAsTeacher(target);
+}
+
 export function stopTeacherVoice() {
   requestSeq += 1;
 
@@ -228,16 +430,10 @@ export function stopTeacherVoice() {
     currentAbortController = null;
   }
 
-  if (currentSourceNode) {
-    try {
-      currentSourceNode.onended = null;
-      currentSourceNode.stop();
-      currentSourceNode.disconnect();
-    } catch {
-      // Abaikan jika sumber telah berhenti
-    }
-    currentSourceNode = null;
-  }
+  stopActiveSourceNodeOnly();
+  currentAudioBuffer = null;
+  currentPausedOffset = 0;
+  currentClipId = null;
 
   if (currentAudio) {
     try {
@@ -276,7 +472,6 @@ export function stopTeacherVoice() {
 async function playAudioBytes(bytes, mimeType, seq, id) {
   if (seq !== requestSeq) return;
 
-  // Laluan Utama: Web Audio API yang telah dibuka kunci (kebal terhadap sekatan autoplay selepas fetch)
   const ctx = sharedAudioCtx || ensureUnlockedAudioContext();
   if (ctx) {
     try {
@@ -287,19 +482,7 @@ async function playAudioBytes(bytes, mimeType, seq, id) {
       if (seq !== requestSeq) return;
 
       if (audioBuffer) {
-        const source = ctx.createBufferSource();
-        source.buffer = audioBuffer;
-        source.connect(ctx.destination);
-        currentSourceNode = source;
-
-        source.onended = () => {
-          if (seq !== requestSeq) return;
-          currentSourceNode = null;
-          setState({ status: "idle", activeId: null });
-        };
-
-        setState({ status: "playing", activeId: id });
-        source.start(0);
+        startBufferFromOffset(ctx, audioBuffer, 0, seq, id);
         return;
       }
     } catch {
@@ -307,7 +490,6 @@ async function playAudioBytes(bytes, mimeType, seq, id) {
     }
   }
 
-  // Laluan Sandaran: Elemen HTMLAudioElement
   if (seq !== requestSeq) return;
   const blob = new Blob([bytes], { type: mimeType || "audio/wav" });
   const objectUrl = URL.createObjectURL(blob);
@@ -316,6 +498,7 @@ async function playAudioBytes(bytes, mimeType, seq, id) {
   const audio = new Audio(objectUrl);
   audio.preload = "auto";
   currentAudio = audio;
+  currentClipId = id;
 
   audio.onended = () => {
     if (seq !== requestSeq) return;
@@ -341,9 +524,6 @@ async function playAudioBytes(bytes, mimeType, seq, id) {
   await audio.play();
 }
 
-/**
- * Sandaran suara pelayar (hanya digunakan jika hos statik tidak mempunyai pelayan /api/tts).
- */
 function speakWithBrowserFallback(text, voiceId, ageTierId, seq, id) {
   if (typeof window === "undefined" || !window.speechSynthesis) {
     setState({ status: "idle", activeId: null });
@@ -403,18 +583,30 @@ export async function speakAsTeacher({
 } = {}) {
   if (typeof window === "undefined") return;
 
-  // Ketik semula butang yang sama akan menghentikan bacaan
-  if (state.activeId === id && (state.status === "loading" || state.status === "playing")) {
+  // Jika klip yang sama sedang dijeda, sambung semula main balik
+  if (state.activeId === id && state.status === "paused") {
+    await resumeTeacherVoice();
+    return;
+  }
+
+  // Jika klip yang sama sedang dimainkan, jedakan
+  if (state.activeId === id && state.status === "playing") {
+    pauseTeacherVoice();
+    return;
+  }
+
+  // Jika klip yang sama sedang dimuatkan, hentikan
+  if (state.activeId === id && state.status === "loading") {
     stopTeacherVoice();
     return;
   }
 
-  const preparedText = String(text || "")
-    .replace(/\{student_name\}/g, studentName || "Adik")
-    .replace(/\s+/g, " ")
-    .trim();
+  const preparedText = normalizeSpeechText(text, studentName);
+  const canonicalText = normalizeSpeechText(text, "Adik");
 
   if (!preparedText) return;
+
+  lastPlayRequest = { id, text, studentName, ageTierId, mode };
 
   // Buka kunci enjin audio SEGERAK di dalam klik pengguna (sebelum sebarang await)
   ensureUnlockedAudioContext();
@@ -422,15 +614,19 @@ export async function speakAsTeacher({
   stopTeacherVoice();
   const seq = requestSeq;
   const voiceId = state.voiceId;
-  const cacheKey = `${CLIENT_CACHE_VERSION}|${voiceId}|${ageTierId}|${mode}|${preparedText}`;
 
-  const cached = audioBytesCache.get(cacheKey);
+  const exactHash = computeClipHash({ text: preparedText, voiceId, ageTierId, mode });
+  const canonicalHash = computeClipHash({ text: canonicalText, voiceId, ageTierId, mode });
+
+  // 1. Semak cache memori pelayar dahulu (serta-merta)
+  const cached = audioBytesCache.get(exactHash) || audioBytesCache.get(canonicalHash);
   if (cached) {
     try {
       await playAudioBytes(cached.bytes, cached.mimeType, seq, id);
       return;
     } catch {
-      audioBytesCache.delete(cacheKey);
+      audioBytesCache.delete(exactHash);
+      audioBytesCache.delete(canonicalHash);
     }
   }
 
@@ -438,6 +634,30 @@ export async function speakAsTeacher({
   currentAbortController = controller;
   setState({ status: "loading", activeId: id });
 
+  // 2. Semak fail audio kekal (pra-jana Base44) yang sepadan dengan cincangan teks terkini
+  const permanentEntry =
+    preGeneratedManifest.get(exactHash) || preGeneratedManifest.get(canonicalHash);
+
+  if (permanentEntry?.url) {
+    try {
+      const fileRes = await fetch(permanentEntry.url, { signal: controller.signal });
+      if (fileRes.ok) {
+        const buffer = await fileRes.arrayBuffer();
+        if (seq !== requestSeq) return;
+        currentAbortController = null;
+        const bytes = new Uint8Array(buffer);
+        const mimeType = fileRes.headers.get("content-type") || "audio/wav";
+        rememberCachedAudio(canonicalHash, { bytes, mimeType });
+        await playAudioBytes(bytes, mimeType, seq, id);
+        return;
+      }
+    } catch (err) {
+      if (err?.name === "AbortError" || seq !== requestSeq) return;
+      // Teruskan ke janaan masa nyata /api/tts
+    }
+  }
+
+  // 3. Janaan masa nyata melalui Gemini Audio (/api/tts)
   try {
     const response = await fetch("/api/tts", {
       method: "POST",
@@ -458,7 +678,6 @@ export async function speakAsTeacher({
     if (seq !== requestSeq) return;
     currentAbortController = null;
 
-    // Jika aplikasi dijalankan di hos statik tanpa endpoint /api/tts (404 / HTML SPA)
     if (response.status === 404 || !isJson) {
       speakWithBrowserFallback(preparedText, voiceId, ageTierId, seq, id);
       return;
@@ -475,13 +694,12 @@ export async function speakAsTeacher({
 
     const bytes = base64ToUint8Array(data.audioBase64);
     const mimeType = data.mimeType || "audio/wav";
-    rememberCachedAudio(cacheKey, { bytes, mimeType });
+    rememberCachedAudio(exactHash, { bytes, mimeType });
     await playAudioBytes(bytes, mimeType, seq, id);
   } catch (err) {
     if (err?.name === "AbortError" || seq !== requestSeq) return;
     currentAbortController = null;
 
-    // Jika pelayan tempatan tidak dapat dicapai, cuba sandaran suara pelayar
     if (err instanceof TypeError) {
       speakWithBrowserFallback(preparedText, voiceId, ageTierId, seq, id);
       return;
@@ -505,6 +723,9 @@ export function useTeacherVoice() {
   return {
     ...voiceState,
     speak: speakAsTeacher,
+    pause: pauseTeacherVoice,
+    resume: resumeTeacherVoice,
+    replay: replayTeacherVoice,
     stop: stopTeacherVoice,
     setVoiceId: setTeacherVoiceId,
   };

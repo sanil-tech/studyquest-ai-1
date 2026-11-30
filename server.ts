@@ -13,8 +13,8 @@ const __dirname = path.dirname(__filename);
 const PORT = Number(process.env.PORT) || 3000;
 const IS_PROD = process.env.NODE_ENV === "production";
 
-const TTS_MODEL = "gemini-3.8-flash-lite-tts";
-const TTS_CACHE_VERSION = "my-v2";
+const TTS_MODEL = "gemini-3.8-flash-tts";
+const TTS_CACHE_VERSION = "my-v3";
 const MAX_TEXT_LENGTH = 1200;
 const MAX_CACHE_ENTRIES = 80;
 
@@ -84,47 +84,38 @@ function buildTeacherStylePrompt(
   voiceId: VoiceId,
   ageTierId: AgeTierId,
   mode: SpeechMode
-): { voiceName: string; style: string } {
+): { voiceName: string; fallbackVoiceName: string; style: string } {
   const isFemale = voiceId !== "cikgu_hakim";
-  const voiceName = isFemale ? "Kore" : "Charon";
-  const persona = isFemale
-    ? "Native Malaysian Malay female primary school teacher from Kuala Lumpur, Malaysia (warm DidikTV Malaysia cikgu voice)"
-    : "Native Malaysian Malay male primary school teacher from Kuala Lumpur, Malaysia (calm DidikTV Malaysia cikgu voice)";
+  const voiceName = isFemale ? "Aoede" : "Charon";
+  const fallbackVoiceName = isFemale ? "Kore" : "Charon";
 
-  const malaysianAccentAnchor =
-    "Speak strictly in authentic Peninsular Malaysian Bahasa Melayu (Kuala Lumpur / Selangor / Johor-Riau Malaysian accent — NEVER Indonesian or Jakarta accent). " +
-    "Use natural Malaysian Malay pronunciation: soften word-final open 'a' to a gentle Malaysian schwa 'e' sound (as in Malaysian speech for 'kita', 'ada', 'dua', 'tiga', 'lima', 'sama', 'cuba', 'siapa', 'semua', 'berapa'), " +
-    "use a soft, unrolled Malaysian 'r' (softening syllable-final 'r' in words like 'besar', 'nombor', 'gambar', 'belajar', 'dengar'), " +
-    "and maintain gentle, melodic Malaysian classroom cadence and warm intonation rather than crisp Indonesian rhythm.";
+  const teacherRole = isFemale
+    ? "Bertindak sebagai seorang guru wanita sekolah rendah di Malaysia yang sangat penyayang, ceria, dan sabar."
+    : "Bertindak sebagai seorang guru lelaki sekolah rendah di Malaysia yang sangat penyayang, ceria, tenang, dan sabar.";
 
-  let ageTone =
-    "Speak clearly at a calm, unhurried, friendly pace suitable for 7-year-old Malaysian Year 1 pupils, with natural breathing and encouraging warmth.";
+  let ageGuidance =
+    "Baca teks ini dalam Bahasa Melayu dengan intonasi semula jadi rakyat Malaysia, tempo sederhana-perlahan, dan tekankan kata kunci penting seperti PULUH dan SA untuk murid berumur 7 tahun.";
   if (ageTierId === "upper_primary") {
-    ageTone =
-      "Speak warmly, clearly, and engagingly at a comfortable classroom pace for Malaysian primary school students.";
+    ageGuidance =
+      "Baca teks ini dalam Bahasa Melayu dengan intonasi semula jadi rakyat Malaysia, tempo sederhana dan jelas, serta tekankan kata kunci penting untuk murid sekolah rendah.";
   } else if (ageTierId === "secondary") {
-    ageTone =
-      "Speak calmly, clearly, and articulately at a steady conversational pace suitable for Malaysian secondary school students.";
+    ageGuidance =
+      "Baca teks ini dalam Bahasa Melayu dengan intonasi semula jadi rakyat Malaysia yang tenang, jelas, dan mudah difahami untuk pelajar sekolah menengah.";
   }
 
   let modeNuance = "";
   if (mode === "story") {
-    modeNuance =
-      "Use lively yet gentle Malaysian storytelling expression, pausing naturally at commas and full stops so children enjoy listening.";
+    modeNuance = "Gunakan nada bercerita yang mesra dan hidup supaya kanak-kanak seronok mendengar.";
   } else if (mode === "quiz") {
-    modeNuance =
-      "Read the question clearly with natural Malaysian questioning inflection and pause briefly between the question and each answer choice.";
+    modeNuance = "Baca soalan dan setiap pilihan jawapan dengan jelas berserta jeda ringkas antara pilihan.";
   } else if (mode === "summary") {
-    modeNuance =
-      "Speak reassuringly and clearly, emphasizing key takeaway points so pupils remember them easily.";
-  } else {
-    modeNuance =
-      "Explain the lesson concept step by step as if guiding a Malaysian pupil warmly beside their desk.";
+    modeNuance = "Baca isi rumusan dan petua dengan nada memberi semangat supaya murid mudah mengingatinya.";
   }
 
   return {
     voiceName,
-    style: `${persona}. ${malaysianAccentAnchor} ${ageTone} ${modeNuance} Sound completely human, natural, and genuinely Malaysian.`,
+    fallbackVoiceName,
+    style: [teacherRole, ageGuidance, modeNuance].filter(Boolean).join(" "),
   };
 }
 
@@ -132,9 +123,12 @@ async function generateTeacherAudioWithRetry(
   ai: GoogleGenAI,
   text: string,
   voiceName: string,
+  fallbackVoiceName: string,
   style: string
 ): Promise<CachedAudio> {
   let lastError: unknown;
+  let activeVoice = voiceName;
+
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
       const response = await ai.models.generateContent({
@@ -155,9 +149,8 @@ async function generateTeacherAudioWithRetry(
         config: {
           responseModalities: ["AUDIO"],
           speechConfig: {
-            languageCode: "ms-MY",
             voiceConfig: {
-              prebuiltVoiceConfig: { voiceName },
+              prebuiltVoiceConfig: { voiceName: activeVoice },
             },
           },
         },
@@ -178,6 +171,13 @@ async function generateTeacherAudioWithRetry(
         typeof err === "object" && err !== null && "status" in err
           ? Number((err as { status?: number }).status)
           : 0;
+
+      // Jika nama suara Aoede ditolak (400), cuba semula serta-merta dengan Kore
+      if (attempt === 0 && status === 400 && activeVoice !== fallbackVoiceName) {
+        activeVoice = fallbackVoiceName;
+        continue;
+      }
+
       const retryable = status === 429 || status === 500 || status === 503 || status === 0;
       if (attempt === 0 && retryable) {
         await new Promise((resolve) => setTimeout(resolve, 650));
@@ -254,8 +254,18 @@ async function startServer() {
         return;
       }
 
-      const { voiceName, style } = buildTeacherStylePrompt(voiceId, ageTierId, mode);
-      const audio = await generateTeacherAudioWithRetry(ai, cleanedText, voiceName, style);
+      const { voiceName, fallbackVoiceName, style } = buildTeacherStylePrompt(
+        voiceId,
+        ageTierId,
+        mode
+      );
+      const audio = await generateTeacherAudioWithRetry(
+        ai,
+        cleanedText,
+        voiceName,
+        fallbackVoiceName,
+        style
+      );
       setCacheEntry(cacheKey, audio);
 
       res.json({
