@@ -50,6 +50,120 @@ function normalizeEditableLesson(raw) {
   return copy;
 }
 
+function hasMatchingSeedSchema(widgetType, seedData) {
+  if (!seedData || typeof seedData !== "object") return false;
+  switch (widgetType) {
+    case "base_ten_blocks":
+      return typeof seedData.target_number === "number";
+    case "number_scale":
+      return typeof seedData.left_val === "number" && typeof seedData.right_val === "number";
+    case "fraction_slicer":
+      return typeof seedData.target_fraction === "string";
+    case "matching_cards":
+      return Array.isArray(seedData.pairs) && seedData.pairs.length > 0;
+    case "drag_and_drop":
+      return Array.isArray(seedData.items) && Array.isArray(seedData.targets);
+    case "quiz_wheel":
+      return Array.isArray(seedData.questions) && seedData.questions.length > 0;
+    case "sentence_builder":
+      return typeof seedData.target_sentence === "string" && seedData.target_sentence.trim().length > 0;
+    default:
+      return false;
+  }
+}
+
+function buildEditorWidgetTemplate(widgetType, subtopicTitle = "Subtopik Ini") {
+  const title = subtopicTitle || "Subtopik Ini";
+  switch (widgetType) {
+    case "base_ten_blocks":
+      return {
+        instruction: "Tekan butang + atau - pada Rumah Puluh dan Rumah Sa untuk membina nombor yang diminta.",
+        seed_data: {
+          target_number: 24,
+          hint: `Tekan butang + atau - untuk membina nombor bagi ${title}.`
+        }
+      };
+    case "number_scale":
+      return {
+        instruction: "Lihat neraca timbangan nombor di bawah, kemudian pilih Lebih Banyak (>), Sama Banyak (=), atau Lebih Sedikit (<).",
+        seed_data: {
+          left_val: 8,
+          right_val: 5,
+          correct_relation: "GREATER_THAN"
+        }
+      };
+    case "fraction_slicer":
+      return {
+        instruction: "Ketik bahagian bentuk di bawah untuk melorek pecahan yang diminta.",
+        seed_data: {
+          target_fraction: "1/2",
+          shape_type: "circle"
+        }
+      };
+    case "matching_cards":
+      return {
+        instruction: "Ketik satu kad di sebelah kiri, kemudian ketik pasangannya yang tepat di sebelah kanan.",
+        seed_data: {
+          pairs: [
+            { left: `Konsep 1 (${title})`, right: "Pasangan 1" },
+            { left: `Konsep 2 (${title})`, right: "Pasangan 2" },
+            { left: `Konsep 3 (${title})`, right: "Pasangan 3" },
+            { left: `Konsep 4 (${title})`, right: "Pasangan 4" }
+          ]
+        }
+      };
+    case "drag_and_drop":
+      return {
+        instruction: "Ketik atau seret setiap kad ke dalam kumpulan yang betul.",
+        seed_data: {
+          items: [
+            { id: "1", label: `Contoh 1 (${title})`, category: "kumpulan_a" },
+            { id: "2", label: `Contoh 2 (${title})`, category: "kumpulan_b" },
+            { id: "3", label: `Contoh 3 (${title})`, category: "kumpulan_a" },
+            { id: "4", label: `Contoh 4 (${title})`, category: "kumpulan_b" }
+          ],
+          targets: [
+            { category: "kumpulan_a", title: "Kumpulan A" },
+            { category: "kumpulan_b", title: "Kumpulan B" }
+          ]
+        }
+      };
+    case "quiz_wheel":
+      return {
+        instruction: "Putar roda cabaran di bawah, kemudian pilih jawapan yang paling tepat!",
+        seed_data: {
+          questions: [
+            {
+              question: `Soalan 1 berkaitan ${title}`,
+              options: ["Pilihan A", "Pilihan B", "Pilihan C"],
+              correct_index: 0,
+              explanation: "Penerangan jawapan yang tepat."
+            },
+            {
+              question: `Soalan 2 berkaitan ${title}`,
+              options: ["Pilihan A", "Pilihan B", "Pilihan C"],
+              correct_index: 1,
+              explanation: "Penerangan jawapan yang tepat."
+            }
+          ]
+        }
+      };
+    case "sentence_builder":
+      return {
+        instruction: "Ketik perkataan mengikut susunan yang betul untuk membina ayat lengkap.",
+        seed_data: {
+          target_sentence: "Saya suka belajar Matematik setiap hari",
+          word_bank: ["Saya", "suka", "belajar", "Matematik", "setiap", "hari", "tidur"]
+        }
+      };
+    default:
+      return {
+        instruction: "Lengkapkan aktiviti interaktif di bawah.",
+        seed_data: {}
+      };
+  }
+}
+
 export default function InteractiveLessonEditor({ lesson, onChange, onSave }) {
   const { toast } = useToast();
   const [activeTab, setActiveTab] = useState("story");
@@ -661,9 +775,41 @@ export default function InteractiveLessonEditor({ lesson, onChange, onSave }) {
                 <label className={labelClass}>Jenis Widget Interaktif</label>
                 <select
                   value={practiceContent.widget_type || "drag_and_drop"}
-                  onChange={(e) =>
-                    updateBlockContent("INTERACTIVE_PRACTICE", { widget_type: e.target.value })
-                  }
+                  onChange={(e) => {
+                    const nextWidget = e.target.value;
+                    const template = buildEditorWidgetTemplate(
+                      nextWidget,
+                      meta.subtopic || meta.title || meta.topic
+                    );
+                    const nextSeed = hasMatchingSeedSchema(nextWidget, seedData)
+                      ? seedData
+                      : template.seed_data;
+
+                    const next = JSON.parse(JSON.stringify(draft));
+                    if (next.meta) next.meta.widget_type = nextWidget;
+                    if (next.metadata) next.metadata.widget_type = nextWidget;
+                    let idx = next.blocks.findIndex((b) => b.block_type === "INTERACTIVE_PRACTICE");
+                    if (idx === -1) {
+                      next.blocks.push({
+                        block_order: next.blocks.length + 1,
+                        block_type: "INTERACTIVE_PRACTICE",
+                        title: "Latihan Interaktif",
+                        status: "filled",
+                        content: {}
+                      });
+                      idx = next.blocks.length - 1;
+                    }
+                    const current = next.blocks[idx].content || next.blocks[idx].payload || {};
+                    const updated = {
+                      ...current,
+                      widget_type: nextWidget,
+                      instruction: template.instruction,
+                      seed_data: nextSeed
+                    };
+                    next.blocks[idx].content = updated;
+                    if (next.blocks[idx].payload) next.blocks[idx].payload = updated;
+                    commit(next);
+                  }}
                   className={inputClass}
                 >
                   {SUPPORTED_WIDGET_OPTIONS.map((w) => (

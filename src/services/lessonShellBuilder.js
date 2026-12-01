@@ -110,11 +110,11 @@ export const SUPPORTED_WIDGETS = [
 ];
 
 /**
- * Resolves the most pedagogically accurate widget type for a specific subtopic / SP.
- * Subtopic & SP keywords take priority over broad topic defaults so every subtopic
- * gets an authentic interactive widget (just like Pustaka KSSR).
+ * Resolves the most pedagogically accurate widget type AND conceptual practice focus
+ * for a specific subtopic / SP. Subtopic & SP concepts take priority over broad
+ * topic defaults so every subtopic gets an exercise aligned with its exact concept.
  */
-export function resolveWidgetType(
+export function resolvePracticeBlueprint(
   subject = "Matematik",
   grade = "Tahun 1",
   topic = "",
@@ -124,56 +124,302 @@ export function resolveWidgetType(
 ) {
   const subj = String(subject || "").toLowerCase();
   const focus = `${subtopic} ${spDescription} ${topic}`.toLowerCase();
+  const subLower = String(subtopic || "").toLowerCase();
+  const ageTier = resolveAgeTier(grade);
 
   if (subj.includes("bahasa melayu") || subj.includes("english") || subj.includes("bahasa inggeris")) {
     if (/(kosa kata|antonim|sinonim|padan|peribahasa|simpulan bahasa)/i.test(focus)) {
-      return "matching_cards";
+      return {
+        widgetType: "matching_cards",
+        conceptFocus: "Padankan perkataan atau frasa dengan maksud, sinonim atau antonim yang tepat.",
+        defaultInstruction: "Ketik satu kad di sebelah kiri, kemudian ketik pasangannya di sebelah kanan."
+      };
     }
     if (/(golongan kata|kata nama|kata kerja|kata adjektif|klasifikasi|kumpul)/i.test(focus)) {
-      return "drag_and_drop";
+      return {
+        widgetType: "drag_and_drop",
+        conceptFocus: "Isih perkataan ke dalam kumpulan golongan kata yang betul.",
+        defaultInstruction: "Ketik atau seret setiap kad perkataan ke dalam kumpulan yang betul."
+      };
     }
-    return "sentence_builder";
+    return {
+      widgetType: "sentence_builder",
+      conceptFocus: "Susun perkataan daripada bank kata untuk membina satu ayat lengkap yang gramatis.",
+      defaultInstruction: "Ketik perkataan mengikut susunan yang betul untuk membina ayat lengkap."
+    };
   }
 
   if (subj.includes("sains")) {
     if (/(kumpul|kelaskan|ciri|hidup|bukan hidup|magnet|tenggelam|timbul|asid|alkali)/i.test(focus)) {
-      return "drag_and_drop";
+      return {
+        widgetType: "drag_and_drop",
+        conceptFocus: "Kelaskan objek atau organisma mengikut ciri sains yang dipelajari.",
+        defaultInstruction: "Ketik atau seret setiap kad ke dalam kumpulan pengelasan yang betul."
+      };
     }
-    return "matching_cards";
+    return {
+      widgetType: "matching_cards",
+      conceptFocus: "Padankan organ, bahagian atau istilah sains dengan fungsi yang betul.",
+      defaultInstruction: "Ketik satu kad di sebelah kiri, kemudian ketik pasangannya di sebelah kanan."
+    };
   }
 
   if (subj.includes("matematik")) {
-    // 1. Pecahan
-    if (/(pecahan|perdua|perempat|setengah|suku|tiga suku|wajar|tak wajar)/i.test(focus)) {
-      return "fraction_slicer";
+    // 1. MASA DAN WAKTU (disemak SEBELUM Pecahan supaya "setengah jam / suku jam" tidak jadi Pemotong Pecahan!)
+    if (/(masa|waktu|\bjam\b|\bhari\b|minggu|bulan)/i.test(focus) && !/pecahan/i.test(focus)) {
+      if (/(selesaikan|menyelesaikan masalah|penyelesaian masalah)/i.test(focus)) {
+        return {
+          widgetType: "quiz_wheel",
+          conceptFocus: "Bina 4 soalan cabaran penyelesaian masalah harian melibatkan masa dan waktu.",
+          defaultInstruction: "Putar roda cabaran di bawah, kemudian jawab semua soalan tentang masa dan waktu!"
+        };
+      }
+      if (/(kenali waktu|pagi|tengah hari|petang|malam)/i.test(focus) && !/jarum|muka jam/i.test(focus)) {
+        return {
+          widgetType: "drag_and_drop",
+          conceptFocus: "Isih aktiviti rutin harian murid ke dalam kumpulan waktu yang sesuai (contoh: Pagi vs Malam atau Pagi vs Petang).",
+          defaultInstruction: "Ketik atau seret setiap aktiviti harian ke dalam kumpulan waktu yang betul."
+        };
+      }
+      if (/(jarum|muka jam|setengah jam|suku jam|sebut dan tulis waktu)/i.test(focus)) {
+        return {
+          widgetType: "matching_cards",
+          conceptFocus: "Padankan kedudukan jarum jam atau waktu pada muka jam dengan sebutannya yang betul (contoh: 'Jarum pendek di 3, jarum panjang di 12' ↔ 'Pukul 3:00', 'Jarum minit di angka 6' ↔ 'Setengah jam').",
+          defaultInstruction: "Padankan kedudukan jarum jam dengan bacaan waktu yang tepat."
+        };
+      }
+      return {
+        widgetType: "matching_cards",
+        conceptFocus: "Padankan urutan hari/bulan atau penukaran unit masa yang betul (contoh: 'Selepas Isnin' ↔ 'Selasa', '1 hari' ↔ '24 jam').",
+        defaultInstruction: "Padankan kad urutan atau penukaran unit masa di sebelah kiri dengan pasangannya di kanan."
+      };
     }
-    // 2. Banding kuantiti / lebih banyak / kurang / tertib
-    if (/(banyak atau sedikit|banding|lebih banyak|lebih sedikit|lebih besar|lebih kecil|sama banyak|kuantiti secara intuitif)/i.test(focus)) {
-      return "number_scale";
+
+    // 2. PANJANG, JISIM & ISI PADU CECAIR (disemak SEBELUM Pecahan supaya "setengah/suku" cecair tidak jadi piza!)
+    if (/(panjang|tinggi|rendah|jauh|dekat|jisim|berat|ringan|isi padu|cecair|penuh|sukat|timbang|ukur)/i.test(focus)) {
+      if (/(selesaikan|menyelesaikan masalah|penyelesaian masalah)/i.test(focus)) {
+        return {
+          widgetType: "quiz_wheel",
+          conceptFocus: "Bina 4 soalan cabaran penyelesaian masalah melibatkan ukuran panjang, jisim atau isi padu cecair.",
+          defaultInstruction: "Putar roda cabaran di bawah untuk menyelesaikan soalan ukuran dan sukatan!"
+        };
+      }
+      if (/(ukur|timbang|sukat|unit bukan piawai|banding)/i.test(focus)) {
+        return {
+          widgetType: "number_scale",
+          conceptFocus: "Bandingkan dua ukuran/timbangan/sukatan unit bukan piawai pada neraca (contoh: 6 klip kertas berbanding 3 klip kertas).",
+          defaultInstruction: "Lihat nilai sukatan pada neraca, kemudian pilih Lebih Banyak (>), Sama Banyak (=), atau Lebih Sedikit (<)."
+        };
+      }
+      return {
+        widgetType: "drag_and_drop",
+        conceptFocus: "Isih objek atau bekas ke dalam kumpulan ukuran/jisim/isi padu yang betul (contoh: Penuh vs Kosong, Berat vs Ringan, atau Panjang vs Pendek).",
+        defaultInstruction: "Ketik atau seret setiap objek ke dalam kumpulan ukuran yang betul."
+      };
     }
-    // 3. Nilai tempat, nilai digit, cerakin, komposisi puluh & sa (Tahun 1-3)
-    if (/(nilai tempat|nilai digit|puluh dan sa|cerakin|kombinasi nombor|kenali nombor|tulis nombor|membilang)/i.test(focus)) {
-      const ageTier = resolveAgeTier(grade);
-      return ageTier === "secondary" ? "matching_cards" : "base_ten_blocks";
+
+    // 3. PECAHAN, PERPULUHAN & PERATUS
+    if (/(pecahan|perdua|perempat|setengah|\bsuku\b|tiga suku|perpuluhan|peratus)/i.test(focus)) {
+      if (ageTier === "early_primary" && !/(tak wajar|nombor bercampur|perpuluhan|peratus|juta)/i.test(focus)) {
+        return {
+          widgetType: "fraction_slicer",
+          conceptFocus: "Tetapkan satu pecahan sasaran yang tepat ('1/2', '1/4', '2/4', atau '3/4') dan shape_type ('circle' atau 'rectangle') untuk dilorekkan oleh murid.",
+          defaultInstruction: "Ketik bahagian bentuk di bawah untuk melorek pecahan yang diminta."
+        };
+      }
+      if (/(tak wajar|nombor bercampur)/i.test(focus)) {
+        return {
+          widgetType: "drag_and_drop",
+          conceptFocus: "Isih nombor pecahan ke dalam kumpulan 'Pecahan Wajar', 'Pecahan Tak Wajar' atau 'Nombor Bercampur'.",
+          defaultInstruction: "Ketik atau seret setiap pecahan ke dalam kumpulan jenis pecahan yang betul."
+        };
+      }
+      return {
+        widgetType: "matching_cards",
+        conceptFocus: "Padankan pecahan, perpuluhan atau peratus dengan nilai setara atau sebutannya yang tepat.",
+        defaultInstruction: "Padankan kad nilai pecahan atau perpuluhan di sebelah kiri dengan nilai setaranya di kanan."
+      };
     }
-    // 4. Bundar / Pengelasan / Bentuk / Sukatan / Wang
-    if (/(bundar|bentuk 3d|bentuk 2d|kubus|kuboid|silinder|kon|sfera|piramid|panjang|jisim|isi padu|berat|ringan|syiling|wang kertas|sumber wang|simpanan)/i.test(focus)) {
-      return "drag_and_drop";
+
+    // 4. DATA & PIKTOGRAF
+    if (/(piktograf|gundal|kumpul data|pengurusan data)/i.test(focus)) {
+      if (/(kumpul data|gundal)/i.test(focus) && !/selesaikan|piktograf/i.test(subLower)) {
+        return {
+          widgetType: "matching_cards",
+          conceptFocus: "Padankan catatan gundal atau kumpulan data dengan jumlah bilangannya yang tepat (contoh: '4 palang tegak + 1 palang melintang' ↔ '5').",
+          defaultInstruction: "Padankan catatan gundal atau data dengan bilangan jumlah yang betul."
+        };
+      }
+      return {
+        widgetType: "quiz_wheel",
+        conceptFocus: "Bina 4 soalan cabaran pantas membaca, mengira dan mentafsir data piktograf atau gundal.",
+        defaultInstruction: "Putar roda cabaran di bawah, kemudian jawab semua soalan berdasarkan data dan piktograf!"
+      };
     }
-    // 5. Data / Piktograf / Penyelesaian masalah / Wang harian
-    if (/(piktograf|gundal|data|selesaikan masalah|reka cerita|belanja|tukar wang)/i.test(focus)) {
-      return "quiz_wheel";
+
+    // 5. BENTUK 3D & 2D
+    if (/(bentuk 3d|bentuk 2d|kubus|kuboid|silinder|\bkon\b|piramid|sfera|segi empat|segi tiga|bulatan|buat corak|bina model)/i.test(focus)) {
+      if (/(selesaikan|menyelesaikan masalah|penyelesaian masalah)/i.test(focus)) {
+        return {
+          widgetType: "quiz_wheel",
+          conceptFocus: "Bina 4 soalan cabaran mengenal pasti ciri atau menyelesaikan masalah melibatkan bentuk 3D dan 2D.",
+          defaultInstruction: "Putar roda cabaran di bawah untuk menjawab soalan tentang bentuk 3D dan 2D!"
+        };
+      }
+      return {
+        widgetType: "drag_and_drop",
+        conceptFocus: "Isih bentuk atau objek harian mengikut kumpulannya (contoh: Bentuk 3D vs Bentuk 2D, atau Permukaan Rata vs Permukaan Melengkung).",
+        defaultInstruction: "Ketik atau seret setiap bentuk atau objek ke dalam kumpulan yang betul."
+      };
     }
-    // 6. Tambah, Tolak, Darab, Bahagi, Masa, Pola nombor
-    if (/(tambah|tolak|darab|bahagi|masa|waktu|jam|hari|bulan|pola|anggaran|turutan|susun)/i.test(focus)) {
-      return "matching_cards";
+
+    // 6. WANG
+    if (/(wang|syiling|ringgit|\bsen\b|belanja|simpanan|sumber wang)/i.test(focus)) {
+      if (/(tukar wang|selesaikan|menyelesaikan masalah|penyelesaian masalah)/i.test(focus)) {
+        return {
+          widgetType: "quiz_wheel",
+          conceptFocus: "Bina 4 soalan cabaran mengira jumlah, menukar wang sama nilai atau menyelesaikan masalah wang.",
+          defaultInstruction: "Putar roda cabaran di bawah dan selesaikan setiap soalan tentang wang!"
+        };
+      }
+      if (/(kenali wang|dapat wang|catat wang|sumber wang|simpanan)/i.test(focus)) {
+        return {
+          widgetType: "drag_and_drop",
+          conceptFocus: "Isih duit syiling dan wang kertas ke dalam tabung yang betul (atau isih Sumber Wang vs Simpanan/Perbelanjaan).",
+          defaultInstruction: "Ketik atau seret setiap kad wang ke dalam kumpulan yang betul."
+        };
+      }
+      return {
+        widgetType: "matching_cards",
+        conceptFocus: "Padankan gabungan duit syiling/wang kertas atau operasi wang dengan jumlah nilai yang betul.",
+        defaultInstruction: "Padankan kad wang atau operasi wang di sebelah kiri dengan nilainya yang tepat di kanan."
+      };
     }
+
+    // 7. KONSEP SIFAR (0)
+    if (/(kenali sifar|konsep sifar|tiada objek)/i.test(focus)) {
+      return {
+        widgetType: "drag_and_drop",
+        conceptFocus: "Isih kad situasi bekas/objek ke dalam dua kumpulan: 'Sifar (0) — Tiada Objek' dan 'Ada Objek (Bukan Sifar)'.",
+        defaultInstruction: "Ketik atau seret setiap kad situasi ke dalam kumpulan 'Sifar (0)' atau 'Ada Objek'."
+      };
+    }
+
+    // 8. MENULIS NOMBOR (ANGKA & PERKATAAN) — contoh: SP 1.3.1 Tulis 0 hingga 10, Tulis 11 hingga 20
+    if (/(tulis\s*0|tulis\s*11|menulis nombor|angka dan perkataan)/i.test(focus)) {
+      return {
+        widgetType: "matching_cards",
+        conceptFocus: /(11 hingga 20|11-20)/i.test(focus)
+          ? "Padankan angka 11 hingga 20 dengan ejaan perkataan Bahasa Melayunya yang tepat (contoh: '12' ↔ 'dua belas', '15' ↔ 'lima belas', '18' ↔ 'lapan belas', '20' ↔ 'dua puluh')."
+          : "Padankan angka 0 hingga 10 dengan ejaan perkataan Bahasa Melayunya yang tepat (contoh: '0' ↔ 'sifar', '4' ↔ 'empat', '7' ↔ 'tujuh', '10' ↔ 'sepuluh').",
+        defaultInstruction: "Padankan kad angka di sebelah kiri dengan ejaan perkataan nombor yang betul di kanan."
+      };
+    }
+
+    // 9. KENALI 1 HINGGA 10 (Membilang objek & nilai 1-10)
+    if (/(kenali 1 hingga 10|menamai nombor hingga 10)/i.test(focus)) {
+      return {
+        widgetType: "matching_cards",
+        conceptFocus: "Padankan kumpulan objek 1 hingga 10 dengan angka dan perkataannya (contoh: '5 biji epal' ↔ '5 (lima)', '8 biji guli' ↔ '8 (lapan)').",
+        defaultInstruction: "Padankan bilangan objek di sebelah kiri dengan nombor yang tepat di sebelah kanan."
+      };
+    }
+
+    // 10. KOMBINASI NOMBOR
+    if (/(kombinasi nombor|kombinasi dua nombor)/i.test(focus)) {
+      return {
+        widgetType: "matching_cards",
+        conceptFocus: "Padankan kombinasi dua nombor dengan nombor jumlah yang dibentuknya (contoh: '3 dan 4' ↔ '7', '5 dan 5' ↔ '10', '2 dan 6' ↔ '8', '0 dan 9' ↔ '9').",
+        defaultInstruction: "Padankan gabungan dua nombor di sebelah kiri dengan jumlah yang betul di sebelah kanan."
+      };
+    }
+
+    // 11. SUSUNAN NOMBOR & POLA NOMBOR
+    if (/(susunan nombor|rangkaian nombor|tertib menaik|tertib menurun|pola nombor|turutan)/i.test(focus)) {
+      return {
+        widgetType: "matching_cards",
+        conceptFocus: "Padankan rangkaian tertib menaik/menurun atau pola nombor dengan nombor yang hilang (contoh: '11, 12, ___, 14' ↔ '13', '20, 18, ___, 14' ↔ '16').",
+        defaultInstruction: "Padankan setiap rangkaian atau pola nombor di kiri dengan nombor pelengkap di kanan."
+      };
+    }
+
+    // 12. BANDING KUANTITI / LEBIH ATAU KURANG
+    if (/(banyak atau sedikit|lebih atau kurang|lebih banyak|lebih sedikit|lebih daripada|kurang daripada|lebih besar|lebih kecil|sama banyak|kuantiti secara intuitif)/i.test(focus)) {
+      return {
+        widgetType: "number_scale",
+        conceptFocus: "Bandingkan dua bilangan nombor atau kuantiti pada neraca timbangan (left_val, right_val, correct_relation).",
+        defaultInstruction: "Lihat neraca timbangan nombor di bawah, kemudian pilih Lebih Banyak (>), Sama Banyak (=), atau Lebih Sedikit (<)."
+      };
+    }
+
+    // 13. BUNDAR NOMBOR
+    if (/(bundar|puluh terdekat)/i.test(focus)) {
+      return {
+        widgetType: "drag_and_drop",
+        conceptFocus: "Isih nombor dua digit ke dalam dua bakul puluh terdekat (contoh: 'Bundar kepada 20' vs 'Bundar kepada 30').",
+        defaultInstruction: "Ketik atau seret setiap nombor ke dalam kumpulan puluh terdekat yang betul."
+      };
+    }
+
+    // 14. ANGGARAN
+    if (/(anggaran)/i.test(focus)) {
+      return {
+        widgetType: "matching_cards",
+        conceptFocus: "Padankan bilangan objek rujukan dengan anggaran kuantiti yang paling munasabah.",
+        defaultInstruction: "Padankan bekas atau situasi di kiri dengan anggaran kuantiti yang munasabah di kanan."
+      };
+    }
+
+    // 15. NILAI TEMPAT PULUH & SA / MEMBENTUK KUMPULAN 10 (11-20 & 21-100)
+    if (
+      /(nilai tempat|nilai digit|puluh dan sa|cerakin|11 hingga 20|21 hingga 100|kumpulan 10)/i.test(focus) &&
+      ageTier !== "secondary" &&
+      !/(1000|10,000|100,000|1,000,000|juta)/i.test(focus)
+    ) {
+      const isTeenRange = /11 hingga 20|kumpulan 10/i.test(focus);
+      return {
+        widgetType: "base_ten_blocks",
+        conceptFocus: isTeenRange
+          ? "Pilih satu nombor sasaran antara 11 hingga 19 (1 Puluh dan Sa) supaya murid membinanya dengan rod Puluh (10) dan kubus Sa (1)."
+          : "Pilih satu nombor sasaran dua digit antara 21 hingga 99 supaya murid membinanya menggunakan rod Puluh (10) dan kubus Sa (1).",
+        defaultInstruction: "Tekan butang + atau - pada Rumah Puluh dan Rumah Sa untuk membina nombor yang diminta."
+      };
+    }
+
+    // 16. PENYELESAIAN MASALAH / REKA CERITA
+    if (/(reka cerita|selesaikan|menyelesaikan masalah|penyelesaian masalah)/i.test(focus)) {
+      return {
+        widgetType: "quiz_wheel",
+        conceptFocus: `Bina 4 soalan cabaran pantas menyelesaikan masalah harian khusus untuk subtopik '${subtopic || topic}'.`,
+        defaultInstruction: "Putar roda cabaran di bawah, kemudian pilih jawapan yang paling tepat!"
+      };
+    }
+
+    // 17. OPERASI ASAS & NOMBOR BESAR (Tambah, Tolak, Darab, Bahagi, Tahun 2-6)
+    if (/(tambah|tolak|darab|bahagi|berulang|berturut|operasi asas|1000|10,000|100,000|1,000,000)/i.test(focus)) {
+      return {
+        widgetType: "matching_cards",
+        conceptFocus: `Padankan soalan, ayat matematik atau nilai nombor berkaitan '${subtopic || topic}' dengan jawapan yang tepat.`,
+        defaultInstruction: "Ketik satu kad di sebelah kiri, kemudian ketik jawapannya yang tepat di sebelah kanan."
+      };
+    }
+
+    // Fallback selamat untuk Matematik (sentiasa guna widget interaktif yang disokong penuh)
+    return {
+      widgetType: "matching_cards",
+      conceptFocus: `Padankan konsep atau contoh berkaitan '${subtopic || topic}' dengan jawapan yang tepat.`,
+      defaultInstruction: "Ketik satu kad di sebelah kiri, kemudian ketik pasangannya di sebelah kanan."
+    };
   }
 
   const pedagogyCtx = getPedagogyContext(subject, grade, topic || spDescription);
   const mapped = pedagogyCtx?.default_widget_type;
   if (mapped && SUPPORTED_WIDGETS.includes(mapped)) {
-    return mapped;
+    return {
+      widgetType: mapped,
+      conceptFocus: pedagogyCtx?.suggested_activity || `Latihan interaktif bagi ${subtopic || topic}.`,
+      defaultInstruction: "Lengkapkan aktiviti interaktif di bawah."
+    };
   }
 
   const subjectDefaults = {
@@ -183,7 +429,22 @@ export function resolveWidgetType(
     English: "sentence_builder"
   };
 
-  return subjectDefaults[subject] || "drag_and_drop";
+  return {
+    widgetType: subjectDefaults[subject] || "drag_and_drop",
+    conceptFocus: `Latihan interaktif mengikut konsep ${subtopic || topic}.`,
+    defaultInstruction: "Lengkapkan aktiviti interaktif di bawah."
+  };
+}
+
+export function resolveWidgetType(
+  subject = "Matematik",
+  grade = "Tahun 1",
+  topic = "",
+  subtopic = "",
+  spCode = "",
+  spDescription = ""
+) {
+  return resolvePracticeBlueprint(subject, grade, topic, subtopic, spCode, spDescription).widgetType;
 }
 
 /**
@@ -232,7 +493,15 @@ export function buildLessonShell({
   const mode = resolveMode(grade);
   const ageTier = resolveAgeTier(grade);
   const mascot = resolveMascot(mode);
-  const widgetType = resolveWidgetType(subject, grade, topic, subtopic, sp_code, sp_description);
+  const practiceBlueprint = resolvePracticeBlueprint(
+    subject,
+    grade,
+    topic,
+    subtopic,
+    sp_code,
+    sp_description
+  );
+  const widgetType = practiceBlueprint.widgetType;
   const pedagogyCtx = getPedagogyContext(subject, grade, topic || sp_description);
 
   const totalXp = REWARD_SCHEDULE.reduce((sum, r) => sum + r.xp, 0);
@@ -268,6 +537,8 @@ export function buildLessonShell({
       mascot,
       widget_type: widgetType,
       recommended_widget: widgetType,
+      practice_focus_hint: practiceBlueprint.conceptFocus,
+      practice_default_instruction: practiceBlueprint.defaultInstruction,
       estimated_duration_minutes: ageTier === "early_primary" ? 15 : ageTier === "upper_primary" ? 20 : 25,
       pedagogy_context: pedagogyCtx
         ? {

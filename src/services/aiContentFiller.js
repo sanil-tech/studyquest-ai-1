@@ -386,6 +386,8 @@ export function buildContentFillPrompt(metadata) {
     target_tp = "TP3",
     mascot = "Suku Penyu",
     widget_type = "matching_cards",
+    practice_focus_hint = "",
+    practice_default_instruction = "",
     pedagogy_context
   } = metadata;
 
@@ -458,6 +460,7 @@ SPESIFIKASI KURIKULUM RASMI (SINGLE SOURCE OF TRUTH — DSKP KPM):
 - Sasaran Tahap Penguasaan (PBD): ${target_tp}
 - Maskot Pelajar: ${mascot}
 - Widget Latihan Interaktif (DITETAPKAN SISTEM): ${widget_type}
+- Fokus Konsep Latihan Subtopik (WAJIB DIPATUHI): ${practice_focus_hint || `Latihan interaktif mengikut konsep ${focusSubtopic}`}
 
 MANDAT FOKUS SUBTOPIK (KRITIKAL):
 - Keseluruhan 8 blok MESTI menumpukan 100% kepada Subtopik "${focusSubtopic}" dan SP "${sp_code}: ${officialSpText}".
@@ -547,7 +550,7 @@ Struktur JSON WAJIB menepati skema tepat berikut:
     "correct_reasoning": "Cara semakan dan penaakulan betul supaya murid tidak mengulangi kesilapan tersebut."
   },
   "practice": {
-    "instruction": "1 ayat arahan jelas & mesra murid yang tepat dengan cara main widget '${widget_type}' berkaitan '${focusSubtopic}' (contoh: jika 'number_scale', minta murid lihat neraca dan pilih '>', '<', atau '='; jika 'base_ten_blocks', minta tekan '+' untuk bina rod Puluh dan kubus Sa; jika 'matching_cards', minta padankan kad soalan dan jawapan; jika 'drag_and_drop', minta seret item ke kumpulan betul; jika 'fraction_slicer', minta klik bahagian pecahan).",
+    "instruction": "${practice_default_instruction || `1 ayat arahan jelas & mesra murid yang tepat dengan cara main widget '${widget_type}' berkaitan '${focusSubtopic}'`} (WAJIB sepadan 100% dengan cara interaksi widget '${widget_type}': jika 'base_ten_blocks', WAJIB guna ayat seperti 'Tekan butang + atau - pada Rumah Puluh dan Rumah Sa...' — JANGAN tulis 'seret' kerana widget ini tiada fungsi seret!; jika 'matching_cards', minta padankan kad kiri dan kanan; jika 'drag_and_drop', minta ketik atau seret kad ke kumpulan betul; jika 'number_scale', minta lihat neraca dan pilih '>', '<', atau '='; jika 'fraction_slicer', minta ketik bahagian bentuk untuk melorek pecahan; jika 'quiz_wheel', minta putar roda cabaran dan pilih jawapan betul).",
     "seed_data": ${widgetSchemaStr}
   },
   "quiz": {
@@ -605,9 +608,10 @@ SYARAT KUALITI MANDATORI (SEMAK SEBELUM PULANGKAN JSON):
    - Pelbagaikan "correct_index" secara seimbang antara 0, 1, 2, dan 3 (JANGAN letak 0 pada semua soalan!).
    - Semak semula setiap pengiraan matematik supaya 100% tepat tanpa ralat aritmetik!
 2. "key_takeaway.poster" WAJIB lengkap dengan "posterTitle", "tagline", 3 "posterCards", dan 3 "flashcardVisuals" yang sepadan dengan 3 "flashcards".
-3. "practice.seed_data" WAJIB menepati struktur widget "${widget_type}" dengan data sebenar berkaitan "${focusSubtopic}":
-   - Untuk "drag_and_drop" & "matching_cards": minimum 4 item/pasangan yang UNIK labelnya (JANGAN ulang label yang sama seperti "Bakul Penuh" dua kali; beri contoh berbeza seperti "Bakul 5 Epal", "Pinggan Kosong (0 Kuih)").
-   - Untuk "quiz_wheel": WAJIB ada TEPAT 4 soalan berbeza di dalam array "questions".
+3. "practice.seed_data" dan "practice.instruction" WAJIB menepati struktur widget "${widget_type}" DAN fokus konsep "${practice_focus_hint || focusSubtopic}":
+   - Untuk "drag_and_drop" & "matching_cards": minimum 4 item/pasangan yang UNIK labelnya dan tepat melatih konsep "${focusSubtopic}" (cth: jika Menulis Nombor 0-10, padankan angka dengan perkataan seperti '0' ↔ 'sifar', '4' ↔ 'empat', '7' ↔ 'tujuh', '10' ↔ 'sepuluh').
+   - Untuk "quiz_wheel": WAJIB ada TEPAT 4 soalan berbeza tentang "${focusSubtopic}" di dalam array "questions" (JANGAN guna soalan topik lain).
+   - Untuk "base_ten_blocks": pastikan target_number berada dalam julat subtopik (11-19 untuk 11 hingga 20; 21-99 untuk 21 hingga 100) dan arahan menyebut butang + / - (BUKAN seret).
 4. Semua teks dalam Bahasa Melayu Malaysia yang betul (kecuali jika subjek ialah English). TIADA placeholder seperti "Pilihan A (Jawapan Tepat)" atau "Kategori 1".`;
 }
 
@@ -675,11 +679,306 @@ function normalizePoster(rawPoster, fallbackTitle, summaryPoints = []) {
   };
 }
 
+const WIDGET_INSTRUCTION_DEFAULTS = {
+  base_ten_blocks:
+    "Tekan butang + atau - pada Rumah Puluh dan Rumah Sa untuk membina nombor yang diminta.",
+  number_scale:
+    "Lihat neraca timbangan nombor di bawah, kemudian pilih Lebih Banyak (>), Sama Banyak (=), atau Lebih Sedikit (<).",
+  fraction_slicer:
+    "Ketik bahagian bentuk di bawah untuk melorek pecahan yang diminta.",
+  matching_cards:
+    "Ketik satu kad di sebelah kiri, kemudian ketik pasangannya yang tepat di sebelah kanan.",
+  drag_and_drop:
+    "Ketik atau seret setiap kad ke dalam kumpulan yang betul.",
+  quiz_wheel:
+    "Putar roda cabaran di bawah, kemudian pilih jawapan yang paling tepat!",
+  sentence_builder:
+    "Ketik perkataan mengikut susunan yang betul untuk membina ayat lengkap."
+};
+
+function buildSubtopicAlignedFallbackSeed(widgetType, focusSubtopic = "", metadata = {}) {
+  const focus = `${focusSubtopic} ${metadata.sp_description || ""} ${metadata.topic || ""}`.toLowerCase();
+
+  switch (widgetType) {
+    case "matching_cards": {
+      if (/(tulis\s*0|0 hingga 10|menulis nombor.*10)/i.test(focus)) {
+        return {
+          pairs: [
+            { left: "0", right: "sifar" },
+            { left: "4", right: "empat" },
+            { left: "7", right: "tujuh" },
+            { left: "10", right: "sepuluh" }
+          ]
+        };
+      }
+      if (/(11 hingga 20|tulis\s*11)/i.test(focus)) {
+        return {
+          pairs: [
+            { left: "11", right: "sebelas" },
+            { left: "14", right: "empat belas" },
+            { left: "17", right: "tujuh belas" },
+            { left: "20", right: "dua puluh" }
+          ]
+        };
+      }
+      if (/(kenali 1 hingga 10)/i.test(focus)) {
+        return {
+          pairs: [
+            { left: "2 biji epal", right: "2 (dua)" },
+            { left: "5 batang pensel", right: "5 (lima)" },
+            { left: "8 biji guli", right: "8 (lapan)" },
+            { left: "10 buah buku", right: "10 (sepuluh)" }
+          ]
+        };
+      }
+      if (/(kombinasi nombor)/i.test(focus)) {
+        return {
+          pairs: [
+            { left: "3 dan 4", right: "7" },
+            { left: "5 dan 5", right: "10" },
+            { left: "2 dan 6", right: "8" },
+            { left: "0 dan 9", right: "9" }
+          ]
+        };
+      }
+      if (/(susunan nombor|pola nombor|tertib)/i.test(focus)) {
+        return {
+          pairs: [
+            { left: "1, 2, ___, 4", right: "3" },
+            { left: "10, 9, ___, 7", right: "8" },
+            { left: "12, 13, ___, 15", right: "14" },
+            { left: "20, 18, ___, 14", right: "16" }
+          ]
+        };
+      }
+      if (/(jarum|muka jam|kenali jam|sebut dan tulis waktu)/i.test(focus)) {
+        return {
+          pairs: [
+            { left: "Jarum pendek di 3, jarum panjang di 12", right: "Pukul 3:00" },
+            { left: "Jarum minit di angka 6", right: "Setengah jam" },
+            { left: "Jarum minit di angka 3", right: "Suku jam" },
+            { left: "Jarum pendek di 8, jarum panjang di 12", right: "Pukul 8:00" }
+          ]
+        };
+      }
+      if (/(nilai wang|syiling|ringgit|abakus)/i.test(focus)) {
+        return {
+          pairs: [
+            { left: "50 sen", right: "Lima keping syiling 10 sen" },
+            { left: "20 sen", right: "Dua keping syiling 10 sen" },
+            { left: "RM1", right: "Dua keping syiling 50 sen" },
+            { left: "RM5", right: "Lima keping wang kertas RM1" }
+          ]
+        };
+      }
+      return {
+        pairs: [
+          { left: `Konsep A (${focusSubtopic})`, right: "Contoh tepat A" },
+          { left: `Konsep B (${focusSubtopic})`, right: "Contoh tepat B" },
+          { left: `Konsep C (${focusSubtopic})`, right: "Contoh tepat C" },
+          { left: `Konsep D (${focusSubtopic})`, right: "Contoh tepat D" }
+        ]
+      };
+    }
+
+    case "drag_and_drop": {
+      if (/(isi padu|cecair)/i.test(focus)) {
+        return {
+          items: [
+            { id: "1", label: "Botol air berisi penuh hingga penutup", category: "penuh" },
+            { id: "2", label: "Gelas diisi susu sehingga aras atas", category: "penuh" },
+            { id: "3", label: "Cawan tiada setitik air", category: "kosong" },
+            { id: "4", label: "Jug minuman yang sudah habis diminum", category: "kosong" }
+          ],
+          targets: [
+            { category: "penuh", title: "Bekas Penuh" },
+            { category: "kosong", title: "Bekas Kosong" }
+          ]
+        };
+      }
+      if (/(kenali sifar|konsep sifar|tiada objek)/i.test(focus) && !/(isi padu|cecair)/i.test(focus)) {
+        return {
+          items: [
+            { id: "1", label: "Bakul kosong (tiada epal)", category: "sifar" },
+            { id: "2", label: "Pinggan kosong (0 kuih)", category: "sifar" },
+            { id: "3", label: "Balang ada 4 biji guli", category: "ada_objek" },
+            { id: "4", label: "Kotak ada 6 batang pensel", category: "ada_objek" }
+          ],
+          targets: [
+            { category: "sifar", title: "Sifar (0) — Tiada Objek" },
+            { category: "ada_objek", title: "Ada Objek (Bukan Sifar)" }
+          ]
+        };
+      }
+      if (/(jisim|berat|ringan)/i.test(focus)) {
+        return {
+          items: [
+            { id: "1", label: "Sebiji buah tembikai", category: "berat" },
+            { id: "2", label: "Sebuah beg sekolah penuh buku", category: "berat" },
+            { id: "3", label: "Sehelai bulu ayam", category: "ringan" },
+            { id: "4", label: "Sebatang pemadam kecil", category: "ringan" }
+          ],
+          targets: [
+            { category: "berat", title: "Objek Berat" },
+            { category: "ringan", title: "Objek Ringan" }
+          ]
+        };
+      }
+      if (/(panjang|tinggi|rendah|jauh|dekat)/i.test(focus)) {
+        return {
+          items: [
+            { id: "1", label: "Pembaris panjang 30 cm", category: "panjang" },
+            { id: "2", label: "Tali skipping", category: "panjang" },
+            { id: "3", label: "Klip kertas", category: "pendek" },
+            { id: "4", label: "Pengasah pensel", category: "pendek" }
+          ],
+          targets: [
+            { category: "panjang", title: "Panjang / Tinggi" },
+            { category: "pendek", title: "Pendek / Rendah" }
+          ]
+        };
+      }
+      return {
+        items: [
+          { id: "1", label: `Situasi 1 (${focusSubtopic})`, category: "kumpulan_a" },
+          { id: "2", label: `Situasi 2 (${focusSubtopic})`, category: "kumpulan_b" },
+          { id: "3", label: `Situasi 3 (${focusSubtopic})`, category: "kumpulan_a" },
+          { id: "4", label: `Situasi 4 (${focusSubtopic})`, category: "kumpulan_b" }
+        ],
+        targets: [
+          { category: "kumpulan_a", title: "Kumpulan A" },
+          { category: "kumpulan_b", title: "Kumpulan B" }
+        ]
+      };
+    }
+
+    case "quiz_wheel":
+      return {
+        questions: [
+          {
+            question: `Soalan 1: Apakah kemahiran utama dalam subtopik ${focusSubtopic}?`,
+            options: [
+              `Mengaplikasikan konsep ${focusSubtopic} dengan tepat`,
+              "Meneka jawapan tanpa mengira",
+              "Mengabaikan arahan soalan"
+            ],
+            correct_index: 0,
+            explanation: `Subtopik ${focusSubtopic} melatih murid memahami dan mengira dengan tepat.`
+          },
+          {
+            question: `Soalan 2: Sebelum menjawab soalan ${focusSubtopic}, apakah langkah terbaik?`,
+            options: [
+              "Baca situasi dengan teliti dan kenal pasti nilai yang diberi",
+              "Pilih jawapan paling panjang",
+              "Langkau langkah semakan"
+            ],
+            correct_index: 0,
+            explanation: "Membaca soalan dengan teliti membantu mengelakkan kesilapan."
+          },
+          {
+            question: `Soalan 3: Selepas selesai menyelesaikan masalah ${focusSubtopic}, kita perlu...`,
+            options: [
+              "Terus menghantar tanpa melihat",
+              "Menyemak semula jawapan langkah demi langkah",
+              "Menukar semua nombor"
+            ],
+            correct_index: 1,
+            explanation: "Semakan langkah demi langkah memastikan jawapan sentiasa betul."
+          }
+        ]
+      };
+
+    case "base_ten_blocks": {
+      const isTeen = /(11 hingga 20|kumpulan 10)/i.test(focus);
+      return {
+        target_number: isTeen ? 14 : 34,
+        hint: `Tekan butang + atau - pada Rumah Puluh dan Rumah Sa untuk membina nombor bagi ${focusSubtopic}.`
+      };
+    }
+
+    case "number_scale":
+      return {
+        left_val: 8,
+        right_val: 5,
+        correct_relation: "GREATER_THAN"
+      };
+
+    case "fraction_slicer":
+      return {
+        target_fraction: "1/2",
+        shape_type: "circle"
+      };
+
+    case "sentence_builder":
+      return {
+        target_sentence: "Saya suka belajar Matematik setiap hari",
+        word_bank: ["Saya", "suka", "belajar", "Matematik", "setiap", "hari", "tidur"]
+      };
+
+    default:
+      return {};
+  }
+}
+
+function sanitizePracticeInstruction(widgetType, rawInstruction, metadata = {}) {
+  const defaultInstr =
+    metadata.practice_default_instruction ||
+    WIDGET_INSTRUCTION_DEFAULTS[widgetType] ||
+    "Lengkapkan aktiviti interaktif di bawah.";
+  const instr = String(rawInstruction || "").trim();
+  if (!instr) return defaultInstr;
+
+  // Jangan benarkan arahan widget lain terbawa ke widget yang berbeza
+  if (
+    widgetType !== "base_ten_blocks" &&
+    /(blok asas|rumah puluh|rumah sa|puluh dan sa)/i.test(instr)
+  ) {
+    return defaultInstr;
+  }
+  if (widgetType === "base_ten_blocks" && /(seret|tarik|drag)/i.test(instr)) {
+    return defaultInstr;
+  }
+  if (
+    widgetType === "number_scale" &&
+    /(seret|tarik|padan|kawasan tengah|roda|pusing|lorek|potong)/i.test(instr)
+  ) {
+    return defaultInstr;
+  }
+  if (
+    widgetType === "quiz_wheel" &&
+    /(seret|tarik|drag|padan|neraca|timbang|lorek|potong)/i.test(instr)
+  ) {
+    return defaultInstr;
+  }
+  if (
+    widgetType === "matching_cards" &&
+    /(seret|tarik|drag|roda|pusing|neraca|timbang|lorek|potong)/i.test(instr)
+  ) {
+    return defaultInstr;
+  }
+  if (
+    widgetType === "drag_and_drop" &&
+    /(roda|pusing|neraca|timbang|lorek|potong)/i.test(instr)
+  ) {
+    return defaultInstr;
+  }
+  if (
+    widgetType === "fraction_slicer" &&
+    /(seret|tarik|drag|roda|pusing|neraca|timbang)/i.test(instr)
+  ) {
+    return defaultInstr;
+  }
+
+  return instr;
+}
+
 /**
- * Menormalkan seed_data widget latihan interaktif supaya tidak gagal render.
+ * Menormalkan seed_data widget latihan interaktif supaya tidak gagal render
+ * dan sentiasa menepati skema widget serta konsep subtopik.
  */
-function normalizeWidgetSeedData(widgetType, rawSeed, focusSubtopic) {
+export function normalizeWidgetSeedData(widgetType, rawSeed, focusSubtopic = "", metadata = {}) {
   const seed = rawSeed && typeof rawSeed === "object" ? { ...rawSeed } : {};
+  const focus = `${focusSubtopic} ${metadata.sp_description || ""} ${metadata.topic || ""}`.toLowerCase();
 
   if (widgetType === "quiz_wheel") {
     // Sokong jika AI tersilap guna `segments` menggantikan `questions`
@@ -700,7 +999,45 @@ function normalizeWidgetSeedData(widgetType, rawSeed, focusSubtopic) {
           explanation: String(q.explanation || "Jawapan tepat!")
         };
       });
-    return { questions: normalizedQs };
+    if (normalizedQs.length > 0) {
+      return { questions: normalizedQs };
+    }
+    return buildSubtopicAlignedFallbackSeed("quiz_wheel", focusSubtopic, metadata);
+  }
+
+  if (widgetType === "matching_cards") {
+    const rawPairs = Array.isArray(seed.pairs) ? seed.pairs : [];
+    const normalizedPairs = rawPairs
+      .filter((p) => p && p.left !== undefined && p.right !== undefined && String(p.left).trim() && String(p.right).trim())
+      .map((p) => ({
+        left: String(p.left).trim(),
+        right: String(p.right).trim()
+      }));
+    if (normalizedPairs.length >= 2) {
+      return { pairs: normalizedPairs };
+    }
+    return buildSubtopicAlignedFallbackSeed("matching_cards", focusSubtopic, metadata);
+  }
+
+  if (widgetType === "drag_and_drop") {
+    const rawItems = Array.isArray(seed.items) ? seed.items : [];
+    const rawTargets = Array.isArray(seed.targets) ? seed.targets : [];
+    const validTargets = rawTargets
+      .filter((t) => t && t.category && t.title)
+      .map((t) => ({ category: String(t.category), title: String(t.title) }));
+    const targetCats = new Set(validTargets.map((t) => t.category));
+    const validItems = rawItems
+      .filter((it) => it && it.label && it.category && targetCats.has(String(it.category)))
+      .map((it, idx) => ({
+        id: String(it.id || idx + 1),
+        label: String(it.label).trim(),
+        category: String(it.category),
+        ...(it.hint ? { hint: String(it.hint) } : {})
+      }));
+    if (validTargets.length >= 2 && validItems.length >= 2) {
+      return { items: validItems, targets: validTargets };
+    }
+    return buildSubtopicAlignedFallbackSeed("drag_and_drop", focusSubtopic, metadata);
   }
 
   if (widgetType === "number_scale") {
@@ -713,10 +1050,20 @@ function normalizeWidgetSeedData(widgetType, rawSeed, focusSubtopic) {
   }
 
   if (widgetType === "base_ten_blocks") {
+    const isTeen = /(11 hingga 20|kumpulan 10)/i.test(focus);
     const num = Number(seed.target_number);
+    let safeNum = Number.isFinite(num) && num >= 10 && num <= 99 ? Math.round(num) : isTeen ? 14 : 34;
+    if (isTeen && (safeNum < 11 || safeNum > 19)) {
+      safeNum = 14;
+    }
+    const rawHint = String(seed.hint || "").trim();
+    const safeHint =
+      !rawHint || /(seret|tarik|drag)/i.test(rawHint)
+        ? `Tekan butang + atau - pada Rumah Puluh dan Rumah Sa untuk membina nombor ${safeNum}.`
+        : rawHint;
     return {
-      target_number: Number.isFinite(num) && num >= 1 && num <= 999 ? Math.round(num) : 34,
-      hint: String(seed.hint || `Bina nombor ini menggunakan blok Puluh dan Sa bagi ${focusSubtopic}.`)
+      target_number: safeNum,
+      hint: safeHint
     };
   }
 
@@ -725,6 +1072,21 @@ function normalizeWidgetSeedData(widgetType, rawSeed, focusSubtopic) {
     const tf = allowed.includes(String(seed.target_fraction)) ? String(seed.target_fraction) : "1/2";
     const shape = seed.shape_type === "rectangle" ? "rectangle" : "circle";
     return { target_fraction: tf, shape_type: shape };
+  }
+
+  if (widgetType === "sentence_builder") {
+    const targetSentence = String(seed.target_sentence || "").trim();
+    if (targetSentence) {
+      const sentenceWords = targetSentence.split(/\s+/).filter(Boolean);
+      const rawBank = Array.isArray(seed.word_bank) && seed.word_bank.length > 0
+        ? seed.word_bank.map((w) => String(w).trim()).filter(Boolean)
+        : sentenceWords;
+      return {
+        target_sentence: targetSentence,
+        word_bank: rawBank
+      };
+    }
+    return buildSubtopicAlignedFallbackSeed("sentence_builder", focusSubtopic, metadata);
   }
 
   return seed;
@@ -1043,25 +1405,16 @@ function mergeContentIntoShell(shell, aiContent) {
   // Block 5: INTERACTIVE_PRACTICE
   if (aiContent.practice) {
     const wType = filled.blocks[4].content.widget_type;
-    let practiceInstr = String(aiContent.practice.instruction || "").trim();
-    if (
-      wType === "number_scale" &&
-      /(seret|tarik|padan|kawasan tengah)/i.test(practiceInstr)
-    ) {
-      practiceInstr =
-        "Lihat neraca timbangan nombor di bawah, kemudian pilih sama ada nilai di sebelah kiri Lebih Banyak (>), Sama Banyak (=), atau Lebih Sedikit (<) daripada nilai di sebelah kanan.";
-    } else if (
-      wType === "quiz_wheel" &&
-      /(seret|tarik|drag)/i.test(practiceInstr)
-    ) {
-      practiceInstr =
-        "Putar roda soalan di bawah, kemudian pilih jawapan yang paling tepat!";
-    }
-    filled.blocks[4].content.instruction = practiceInstr;
+    filled.blocks[4].content.instruction = sanitizePracticeInstruction(
+      wType,
+      aiContent.practice.instruction,
+      filled.metadata
+    );
     filled.blocks[4].content.seed_data = normalizeWidgetSeedData(
       wType,
       aiContent.practice.seed_data,
-      focusSubtopic
+      focusSubtopic,
+      filled.metadata
     );
   }
 
@@ -1267,25 +1620,11 @@ function buildFallbackContent(metadata) {
       correct_reasoning: "Semak setiap langkah secara teratur supaya jawapan sentiasa tepat."
     },
     practice: {
-      instruction: `Lengkapkan aktiviti interaktif bagi ${focusSubtopic} di bawah.`,
-      seed_data:
-        widget_type === "matching_cards"
-          ? {
-              pairs: [
-                { left: `Konsep 1 (${focusSubtopic})`, right: "Maksud 1" },
-                { left: `Konsep 2 (${focusSubtopic})`, right: "Maksud 2" }
-              ]
-            }
-          : {
-              items: [
-                { id: "1", label: `Contoh A (${focusSubtopic})`, category: "kumpulan_a" },
-                { id: "2", label: `Contoh B (${focusSubtopic})`, category: "kumpulan_b" }
-              ],
-              targets: [
-                { category: "kumpulan_a", title: "Kumpulan A" },
-                { category: "kumpulan_b", title: "Kumpulan B" }
-              ]
-            }
+      instruction:
+        metadata.practice_default_instruction ||
+        WIDGET_INSTRUCTION_DEFAULTS[widget_type] ||
+        `Lengkapkan aktiviti interaktif bagi ${focusSubtopic} di bawah.`,
+      seed_data: buildSubtopicAlignedFallbackSeed(widget_type, focusSubtopic, metadata)
     },
     quiz: {
       questions: [

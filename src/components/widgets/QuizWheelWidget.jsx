@@ -40,20 +40,11 @@ export default function QuizWheelWidget({
   isCompleted = false,
   onMistake = () => {}
 }) {
-  const questionsList = payload.questions || [
-    {
-      question: "Apakah warna duit syiling 50 sen Malaysia?",
-      options: ["Perak", "Emas", "Hijau"],
-      correct_index: 1,
-      explanation: "Duit syiling 50 sen Malaysia berwarna emas!"
-    },
-    {
-      question: "Berapakah bilangan 10 sen yang sama nilai dengan 50 sen?",
-      options: ["3 keping", "5 keping", "10 keping"],
-      correct_index: 1,
-      explanation: "5 keping 10 sen bersamaan dengan 50 sen."
-    }
-  ];
+  const questionsList = Array.isArray(payload.questions)
+    ? payload.questions.filter(
+        (q) => q && (q.question || q.stem) && Array.isArray(q.options) && q.options.length >= 2
+      )
+    : [];
 
   const wedgeCount = Math.max(questionsList.length, 4);
   const wedgeAngle = 360 / wedgeCount;
@@ -65,6 +56,28 @@ export default function QuizWheelWidget({
   const [selectedOpt, setSelectedOpt] = useState(null);
   const [submitted, setSubmitted] = useState(false);
   const [solvedSet, setSolvedSet] = useState(new Set());
+
+  if (questionsList.length === 0) {
+    return (
+      <div className="p-5 bg-[#FAF8F2] border border-[#E5DFD0] rounded-2xl space-y-3 text-left">
+        <h4 className="text-sm sm:text-base font-bold text-[#14261D]">
+          Roda Cabaran Matematik
+        </h4>
+        <p className="text-sm text-[#5C6F64]">
+          Soalan Roda Cabaran belum diisi untuk subtopik ini. Sila lengkapkan soalan pada tab Latihan dalam Editor Pelajaran atau jana semula draf.
+        </p>
+        {!isCompleted && (
+          <Button
+            type="button"
+            onClick={onComplete}
+            className="h-10 px-4 rounded-xl font-semibold text-xs bg-[#0F5132] hover:bg-[#0B3F27] text-white"
+          >
+            Teruskan ke Tahap Seterusnya
+          </Button>
+        )}
+      </div>
+    );
+  }
 
   const handleSpinWheel = () => {
     if (spinning) return;
@@ -94,10 +107,11 @@ export default function QuizWheelWidget({
   };
 
   const currentQ = questionsList[activeQuestionIdx] || questionsList[0];
+  const currentQuestionText = currentQ?.question || currentQ?.stem || "";
   const isAllSolved = solvedSet.size >= questionsList.length;
 
   const handleSubmitAnswer = () => {
-    if (selectedOpt === null) return;
+    if (selectedOpt === null || !currentQ) return;
     setSubmitted(true);
 
     if (selectedOpt === (currentQ.correct_index ?? 0)) {
@@ -112,7 +126,7 @@ export default function QuizWheelWidget({
     }
   };
 
-  const optionsSpoken = (currentQ.options || [])
+  const optionsSpoken = (currentQ?.options || [])
     .map((opt, idx) => `Pilihan ${String.fromCharCode(65 + idx)}: ${opt}`)
     .join(". ");
 
@@ -216,7 +230,7 @@ export default function QuizWheelWidget({
             </span>
             <TeacherVoiceButton
               clipId={`wheel-q-${activeQuestionIdx}`}
-              text={`${currentQ.question}. ${optionsSpoken}`}
+              text={`${currentQuestionText}. ${optionsSpoken}`}
               studentName={studentName}
               ageTierId={ageTier?.id || "early_primary"}
               mode="quiz"
@@ -225,7 +239,7 @@ export default function QuizWheelWidget({
           </div>
 
           <h4 className="text-base sm:text-lg font-bold text-[#14261D] leading-snug">
-            {currentQ.question}
+            {currentQuestionText}
           </h4>
 
           <div className="grid grid-cols-1 gap-2.5">
