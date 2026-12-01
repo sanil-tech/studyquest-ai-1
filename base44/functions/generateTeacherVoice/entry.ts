@@ -2,7 +2,7 @@
 // Fungsi Pelayan Base44 untuk menjana suara guru Bahasa Melayu (Cikgu Aisyah / Cikgu Hakim)
 // apabila aplikasi dihoskan secara statik di platform Base44 (di mana /api/tts tidak tersedia).
 
-import { createClientFromRequest } from "npm:@base44/sdk@0.8.40";
+import { createClientFromRequest } from "npm:@base44/sdk@0.8.64";
 
 const MAX_TEXT_LENGTH = 1200;
 
@@ -93,6 +93,16 @@ function sanitizeForMalayTeacherSpeech(raw: string): string {
     .slice(0, MAX_TEXT_LENGTH);
 }
 
+function bytesToBase64(uint8: Uint8Array): string {
+  let binary = "";
+  const chunkSize = 8192;
+  for (let i = 0; i < uint8.length; i += chunkSize) {
+    const chunk = uint8.subarray(i, i + chunkSize);
+    binary += String.fromCharCode(...chunk);
+  }
+  return btoa(binary);
+}
+
 export default async function (req: Request): Promise<Response> {
   try {
     const base44 = createClientFromRequest(req);
@@ -118,87 +128,144 @@ export default async function (req: Request): Promise<Response> {
         ? body.mode
         : "note";
 
+    const isFemale = voiceId !== "cikgu_hakim";
+    const voiceName = isFemale ? "Aoede" : "Charon";
+    const fallbackVoiceName = isFemale ? "Kore" : "Charon";
+    const teacherRole = isFemale
+      ? "Bertindak sebagai seorang guru wanita sekolah rendah di Malaysia yang sangat penyayang, ceria, dan sabar."
+      : "Bertindak sebagai seorang guru lelaki sekolah rendah di Malaysia yang sangat penyayang, ceria, tenang, dan sabar.";
+    const ageGuidance =
+      ageTierId === "early_primary"
+        ? "Baca teks ini dalam Bahasa Melayu dengan intonasi semula jadi rakyat Malaysia, tempo sederhana-perlahan untuk murid berumur 7 tahun."
+        : "Baca teks ini dalam Bahasa Melayu dengan intonasi semula jadi rakyat Malaysia yang jelas.";
+    const modeNuance =
+      mode === "story"
+        ? "Gunakan nada bercerita yang mesra dan hidup."
+        : mode === "quiz"
+        ? "Baca soalan dan pilihan jawapan dengan jelas."
+        : "Baca dengan nada membimbing yang mesra.";
+    const stylePrompt = `${teacherRole} ${ageGuidance} ${MALAY_PRONUNCIATION_RULE} ${modeNuance}`;
+
     // 1. Keutamaan Pertama: Jika GEMINI_API_KEY ditetapkan di Base44 Secrets, jana suara Gemini TTS terus
     const geminiApiKey =
       typeof Deno !== "undefined" ? Deno.env.get("GEMINI_API_KEY") : undefined;
 
     if (geminiApiKey && geminiApiKey.trim()) {
-      const isFemale = voiceId !== "cikgu_hakim";
-      const voiceName = isFemale ? "Aoede" : "Charon";
-      const teacherRole = isFemale
-        ? "Bertindak sebagai seorang guru wanita sekolah rendah di Malaysia yang sangat penyayang, ceria, dan sabar."
-        : "Bertindak sebagai seorang guru lelaki sekolah rendah di Malaysia yang sangat penyayang, ceria, tenang, dan sabar.";
-      const ageGuidance =
-        ageTierId === "early_primary"
-          ? "Baca teks ini dalam Bahasa Melayu dengan intonasi semula jadi rakyat Malaysia, tempo sederhana-perlahan untuk murid berumur 7 tahun."
-          : "Baca teks ini dalam Bahasa Melayu dengan intonasi semula jadi rakyat Malaysia yang jelas.";
-      const modeNuance =
-        mode === "story"
-          ? "Gunakan nada bercerita yang mesra dan hidup."
-          : mode === "quiz"
-          ? "Baca soalan dan pilihan jawapan dengan jelas."
-          : "Baca dengan nada membimbing yang mesra.";
-
       for (const ttsModel of ["gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]) {
-        try {
-          const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${ttsModel}:generateContent?key=${encodeURIComponent(
-            geminiApiKey.trim()
-          )}`;
-          const geminiRes = await fetch(endpoint, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              contents: [
-                {
-                  role: "user",
-                  parts: [
-                    {
-                      text: cleanedText,
-                      speechMetadata: {
-                        style: `${teacherRole} ${ageGuidance} ${MALAY_PRONUNCIATION_RULE} ${modeNuance}`,
+        for (const activeVoice of [voiceName, ...(fallbackVoiceName !== voiceName ? [fallbackVoiceName] : [])]) {
+          try {
+            const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${ttsModel}:generateContent?key=${encodeURIComponent(
+              geminiApiKey.trim()
+            )}`;
+            const geminiRes = await fetch(endpoint, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                contents: [
+                  {
+                    role: "user",
+                    parts: [
+                      {
+                        text: cleanedText,
+                        speechMetadata: {
+                          style: stylePrompt,
+                        },
                       },
+                    ],
+                  },
+                ],
+                generationConfig: {
+                  responseModalities: ["AUDIO"],
+                  speechConfig: {
+                    voiceConfig: {
+                      prebuiltVoiceConfig: { voiceName: activeVoice },
                     },
-                  ],
-                },
-              ],
-              generationConfig: {
-                responseModalities: ["AUDIO"],
-                speechConfig: {
-                  voiceConfig: {
-                    prebuiltVoiceConfig: { voiceName },
                   },
                 },
-              },
-            }),
-          });
+              }),
+            });
 
-          if (geminiRes.ok) {
-            const payload = await geminiRes.json();
-            const part = payload?.candidates?.[0]?.content?.parts?.[0];
-            const audioBase64 = part?.inlineData?.data;
-            const mimeType = part?.inlineData?.mimeType || "audio/wav";
-            if (audioBase64) {
-              return Response.json({
-                success: true,
-                audioBase64,
-                mimeType,
-                voiceId,
-                provider: `base44-${ttsModel}`,
-              });
+            if (geminiRes.ok) {
+              const payload = await geminiRes.json();
+              const part = payload?.candidates?.[0]?.content?.parts?.[0];
+              const audioBase64 = part?.inlineData?.data;
+              const mimeType = part?.inlineData?.mimeType || "audio/wav";
+              if (audioBase64) {
+                return Response.json({
+                  success: true,
+                  audioBase64,
+                  mimeType,
+                  voiceId,
+                  voiceUsed: activeVoice,
+                  provider: `base44-${ttsModel}`,
+                });
+              }
             }
+          } catch (geminiErr) {
+            console.warn(`[generateTeacherVoice] ${ttsModel} (${activeVoice}) error:`, geminiErr);
           }
-        } catch (geminiErr) {
-          console.warn(`[generateTeacherVoice] ${ttsModel} error:`, geminiErr);
         }
       }
     }
 
-    // 2. Keutamaan Kedua: Gunakan Base44 Core.GenerateSpeech terbina dalam
+    // 2. Keutamaan Kedua: Gunakan Token Integrasi Base44 AI Gateway (Gemini TTS Aoede / Charon / Kore tanpa perlu kunci API berasingan)
+    const gateway = (base44 as any)?.asServiceRole?.aiGateway;
+    if (gateway?.connection) {
+      try {
+        const { baseURL, token, headers: gwHeaders } = gateway.connection();
+        const gatewayBase = String(baseURL || "").replace(/\/+$/, "");
+        if (gatewayBase && token) {
+          for (const gwModel of ["google/gemini-3.8-flash-tts", "google/gemini-3.8-flash-lite-tts"]) {
+            for (const activeVoice of [voiceName, ...(fallbackVoiceName !== voiceName ? [fallbackVoiceName] : [])]) {
+              try {
+                const gwRes = await fetch(`${gatewayBase}/audio/speech`, {
+                  method: "POST",
+                  headers: {
+                    ...(gwHeaders || {}),
+                    Authorization: `Bearer ${token}`,
+                    "Content-Type": "application/json",
+                  },
+                  body: JSON.stringify({
+                    model: gwModel,
+                    input: cleanedText,
+                    voice: activeVoice,
+                    instructions: stylePrompt,
+                    response_format: "wav",
+                  }),
+                });
+
+                if (gwRes.ok) {
+                  const buf = new Uint8Array(await gwRes.arrayBuffer());
+                  if (buf.byteLength > 44) {
+                    return Response.json({
+                      success: true,
+                      audioBase64: bytesToBase64(buf),
+                      mimeType: gwRes.headers.get("content-type") || "audio/wav",
+                      voiceId,
+                      voiceUsed: activeVoice,
+                      provider: "base44-ai-gateway-gemini",
+                    });
+                  }
+                }
+              } catch (gwErr) {
+                console.warn(`[generateTeacherVoice] AI Gateway ${gwModel} (${activeVoice}) error:`, gwErr);
+              }
+            }
+          }
+        }
+      } catch (gwConnErr) {
+        console.warn("[generateTeacherVoice] AI Gateway connection unavailable:", gwConnErr);
+      }
+    }
+
+    // 3. Keutamaan Ketiga: Gunakan Base44 Core.GenerateSpeech terbina dalam
+    // Nota: Core.GenerateSpeech hanya menyokong suara pratetap Base44 ('honey' = perempuan lembut, 'river' = lelaki/neutral tenang), bukan nama suara Gemini.
     const speechClient = base44?.asServiceRole?.integrations?.Core || base44?.integrations?.Core;
     if (speechClient?.GenerateSpeech) {
+      const coreVoice = isFemale ? "honey" : "river";
       const ttsResult = await speechClient.GenerateSpeech({
         text: cleanedText,
-        voice: voiceId === "cikgu_hakim" ? "onyx" : "honey",
+        voice: coreVoice,
         language_code: "ms",
       });
 
@@ -208,6 +275,7 @@ export default async function (req: Request): Promise<Response> {
           success: true,
           audioUrl,
           voiceId,
+          voiceUsed: coreVoice,
           provider: "base44-core-speech",
         });
       }
