@@ -7,6 +7,7 @@ import sukuPenyuMascotImg from "@/assets/images/suku_penyu_mascot_1785919182374.
 import { personalize, replaceStudentVariables } from "@/lib/personalize";
 import { generateDynamicImagePrompt, getPromptSeed } from "@/utils/generateDynamicImagePrompt";
 import { getStaticFallbackImage } from "@/services/aiImageEngine";
+import { formatMalaySpeechText } from "@/lib/malaySpeechFormatter";
 import StoryHookMedia from "@/components/lesson/StoryHookMedia";
 import {
   Tv,
@@ -63,11 +64,10 @@ export const sanitizeStudentText = (text) => {
 export const bersihkanTeksUntukSuara = (text) => {
   if (!text) return "";
   const cleaned = sanitizeStudentText(text);
-  return String(cleaned)
+  const withoutMarkdown = String(cleaned)
     .replace(/\\n/g, "\n")
-    .replace(/[#*>\-_`🔸]/g, "")
-    .replace(/\s+/g, " ")
-    .trim();
+    .replace(/[#*_`🔸]/g, " ");
+  return formatMalaySpeechText(withoutMarkdown);
 };
 
 const escapeHtml = (raw) =>

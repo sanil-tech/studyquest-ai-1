@@ -419,21 +419,21 @@ PROFIL UMUR: TAHAP 1 AWAL (${grade}, Umur 7–8 tahun) — WAJIB DIPATUHI:
 - Gunakan konteks harian Malaysia sebenar: kebun rambutan, kantin sekolah (karipap, nasi lemak), kedai buku (pensel, pemadam), pasar malam, piza, duit syiling 50 sen/RM1, nama tempatan (Aina, Adam, Farah, Amir, Siti, Mei Ling, Raju, Cikgu Farah, Pak Cik Samad).
 - Tekankan kata kunci penting dengan huruf besar secara strategik (contoh: PULUH, SA, LEBIH BANYAK, SAMA BESAR) supaya jelas semasa dibaca oleh Suara Guru (Cikgu Aisyah).
 - DILARANG menyalin kod/ayat mentah DSKP dalam teks murid; olah semula menjadi bahasa mesra kanak-kanak.
-- DILARANG menggunakan emoji di dalam "tts_script", "memory_tip", dan teks soalan kuiz supaya bacaan suara cikgu lancar dan semula jadi.`;
+- DILARANG menggunakan emoji di dalam "tts_script", "memory_tip", dan teks soalan kuiz supaya bacaan suara cikgu lancar dan semula jadi. Dalam "tts_script", tulis angka 0 sebagai "sifar" (atau "kosong" jika merujuk bekas/keadaan kosong).`;
   } else if (resolvedAgeTier === "upper_primary") {
     ageGuidanceBlock = `
 PROFIL UMUR: TAHAP 2 SEKOLAH RENDAH (${grade}, Umur 9–12 tahun):
 - Gunakan Bahasa Melayu Malaysia yang kemas, mesra, jelas, dan mula memperkenalkan istilah kurikulum yang tepat dengan penerangan visual.
 - Gunakan konteks kehidupan harian Malaysia (koperasi sekolah, sukan tahunan, lawatan sambil belajar, resit kedai).
 - Sertakan 2–3 soalan berbentuk penyelesaian masalah harian & KBAT aras sederhana dalam bank 10 soalan PBD.
-- DILARANG teks placeholder generik atau slanga bukan Malaysia; TIADA emoji dalam "tts_script".`;
+- DILARANG teks placeholder generik atau slanga bukan Malaysia; TIADA emoji dalam "tts_script", dan tulis angka 0 sebagai "sifar" (atau "kosong" mengikut konteks).`;
   } else {
     ageGuidanceBlock = `
 PROFIL UMUR: SEKOLAH MENENGAH (${grade}, KSSM, Umur 13–17 tahun):
 - Gunakan Bahasa Melayu Malaysia akademik yang jelas, tepat, tersusun, dan berfokuskan penaakulan konsep, formula, serta aplikasi dunia sebenar.
 - Dalam fasa CPA: Konkrit = Fenomena/Situasi Nyata, Bergambar = Model/Rajah/Jadual Analisis, Abstrak = Formula/Prinsip/Hukum.
 - Sertakan soalan KBAT (menganalisis, menilai, menyelesaikan masalah bukan rutin) dalam bank 10 soalan PBD.
-- TIADA emoji dalam teks rasmi atau "tts_script".`;
+- TIADA emoji dalam teks rasmi atau "tts_script"; tulis angka 0 dalam "tts_script" sebagai "sifar" (atau "kosong" mengikut konteks).`;
   }
 
   const mathVisualSection = isMath
@@ -490,7 +490,7 @@ Struktur JSON WAJIB menepati skema tepat berikut:
     "story_text": "2-3 ayat kisah harian Malaysia yang konkrit dan SEPADAN 100% dengan watak, tempat, dan objek dalam ilustrasi 'banner_theme' yang dipilih serta tepat dengan subtopik '${focusSubtopic}'. Jika sesuai untuk mengira/membanding (seperti guli_bakul_bilik, beg_sekolah_pensel, bakul_epal), nyatakan bilangan objek yang tepat secara jelas.",
     "help_continuation": "1-2 ayat cabaran hari ini yang mengajak murid membantu watak menggunakan kemahiran SP ${sp_code}.",
     "mascot_dialogue": "1 ayat sapaan mesra daripada ${mascot} menggunakan placeholder {student_name}.",
-    "tts_script": "Gabungan bersih story_text dan mascot_dialogue untuk bacaan Suara Guru (Bahasa Melayu semula jadi, TIADA emoji, TIADA simbol pelik).",
+    "tts_script": "Gabungan bersih story_text dan mascot_dialogue untuk bacaan Suara Guru (Bahasa Melayu semula jadi, tulis angka 0 sebagai 'sifar' atau 'kosong' mengikut konteks, TIADA emoji, TIADA simbol pelik).",
     "image_prompt_schema": {
       "characters": [
         { "name": "Nama watak", "role": "student | teacher | parent | vendor", "age_group": "child_7_9 | preteen_10_12 | teen_13_17 | adult", "appearance": "Penerangan rupa Bahasa Inggeris untuk pelukis", "position": "left | center | right" }

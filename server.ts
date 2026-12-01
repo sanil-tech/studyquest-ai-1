@@ -6,6 +6,10 @@ import type { Request, Response } from "express";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { GoogleGenAI } from "@google/genai";
+import {
+  formatMalaySpeechText,
+  MALAY_TEACHER_PRONUNCIATION_RULE,
+} from "./src/lib/malaySpeechFormatter.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -17,7 +21,7 @@ const TTS_MODEL = "gemini-3.8-flash-tts";
 const TTS_FALLBACK_MODEL = "gemini-3.8-flash-lite-tts";
 const DRAFT_MODEL = "gemini-4-hydrogen";
 const MODEL_QUEUE = ["gemini-4-hydrogen", "gemini-3.1-flash-lite", "gemini-3.8-flash"];
-const TTS_CACHE_VERSION = "my-v3";
+const TTS_CACHE_VERSION = "my-v4";
 const MAX_TEXT_LENGTH = 1200;
 const MAX_CACHE_ENTRIES = 80;
 
@@ -58,30 +62,7 @@ function getGenAIClient(): GoogleGenAI | null {
 }
 
 function sanitizeForMalayTeacherSpeech(raw: string): string {
-  return String(raw || "")
-    .replace(/\bRM\s*(\d+(?:\.\d{1,2})?)/gi, "$1 ringgit")
-    .replace(/\b(\d+)\s*sen\b/gi, "$1 sen")
-    .replace(/\b(\d+)\s*cm\b/gi, "$1 sentimeter")
-    .replace(/\b(\d+)\s*kg\b/gi, "$1 kilogram")
-    .replace(/\b(\d+)\s*ml\b/gi, "$1 mililiter")
-    .replace(/\bSP\s*(\d+)\.(\d+)\.(\d+)\b/gi, "Standard Pembelajaran $1 titik $2 titik $3")
-    .replace(/\bTP([1-6])\b/gi, "Tahap Penguasaan $1")
-    .replace(/\b1\/2\b/g, "satu per dua")
-    .replace(/\b1\/4\b/g, "satu per empat")
-    .replace(/\b2\/4\b/g, "dua per empat")
-    .replace(/\b3\/4\b/g, "tiga per empat")
-    .replace(/\b1\/3\b/g, "satu per tiga")
-    .replace(/\b2\/3\b/g, "dua per tiga")
-    .replace(/[−–—]/g, " tolak ")
-    .replace(/\s-\s/g, " tolak ")
-    .replace(/\+/g, " tambah ")
-    .replace(/×/g, " darab ")
-    .replace(/÷/g, " bahagi ")
-    .replace(/=/g, " sama dengan ")
-    .replace(/[^\p{L}\p{N}\s.,?!:;'"()-]/gu, " ")
-    .replace(/\s+/g, " ")
-    .trim()
-    .slice(0, MAX_TEXT_LENGTH);
+  return formatMalaySpeechText(raw, { maxLength: MAX_TEXT_LENGTH });
 }
 
 function buildTeacherStylePrompt(
@@ -119,7 +100,9 @@ function buildTeacherStylePrompt(
   return {
     voiceName,
     fallbackVoiceName,
-    style: [teacherRole, ageGuidance, modeNuance].filter(Boolean).join(" "),
+    style: [teacherRole, ageGuidance, MALAY_TEACHER_PRONUNCIATION_RULE, modeNuance]
+      .filter(Boolean)
+      .join(" "),
   };
 }
 

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Volume2, AlertCircle } from 'lucide-react';
 import { EngagementBlock } from '../types/engagement';
+import { formatMalaySpeechText } from '../lib/malaySpeechFormatter';
 
 interface StudentLessonHookProps {
   block: EngagementBlock;
@@ -16,11 +17,9 @@ export default function StudentLessonHook({ block }: StudentLessonHookProps) {
   const playTTS = () => {
     // Placeholder for actual TTS implementation
     if ('speechSynthesis' in window) {
-      const utterance = new SpeechSynthesisUtterance(block.text_content);
+      const utterance = new SpeechSynthesisUtterance(formatMalaySpeechText(block.text_content));
       utterance.lang = 'ms-MY';
       window.speechSynthesis.speak(utterance);
-    } else {
-      alert("Text-to-Speech tidak disokong pada peranti ini.");
     }
   };
 

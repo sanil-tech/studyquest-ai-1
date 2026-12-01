@@ -2,6 +2,7 @@
 import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Volume2, HelpCircle } from "lucide-react";
+import { formatMalaySpeechText } from "@/lib/malaySpeechFormatter";
 
 const branchColors = [
   { bg: "bg-rose-50", border: "border-rose-200", text: "text-rose-700", dot: "bg-rose-400", hover: "hover:bg-rose-100/70" },
@@ -56,7 +57,10 @@ export default function MindMap({ mindMap, lang = "ms" }) {
       window.speechSynthesis.cancel(); // Hentikan sebutan lama jika bertindih
       if (!textToSpeak) return;
 
-      const utterance = new SpeechSynthesisUtterance(textToSpeak);
+      const prepared = lang === "en" ? textToSpeak : formatMalaySpeechText(textToSpeak);
+      if (!prepared) return;
+
+      const utterance = new SpeechSynthesisUtterance(prepared);
       const suaraTerbaik = dapatkanSuaraTerbaik(lang);
 
       if (suaraTerbaik) {

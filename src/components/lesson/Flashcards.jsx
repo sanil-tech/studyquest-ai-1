@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 // 🌟 PASTIKAN 'Sparkles' ADA DI DALAM SENARAI IMPORT INI:
 import { ChevronLeft, ChevronRight, HelpCircle, Sparkles, CheckCircle2, RotateCcw, Volume2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { formatMalaySpeechText } from "@/lib/malaySpeechFormatter";
 
 export default function Flashcards({ flashcards = [], lang = "ms" }) {
   const [current, setCurrent] = useState(0);
@@ -58,7 +59,8 @@ export default function Flashcards({ flashcards = [], lang = "ms" }) {
   const cleanText = (text) => {
     if (!text) return "";
     const emojiRegex = /[\u{1F300}-\u{1F9FF}\u{2700}-\u{27BF}\u{1F600}-\u{1F64F}\u{1F680}-\u{1F6FF}\u{2600}-\u{26FF}\u{1F1E6}-\u{1F1FF}]/gu;
-    return text.replace(emojiRegex, "").trim();
+    const stripped = text.replace(emojiRegex, "").trim();
+    return lang === "en" ? stripped : formatMalaySpeechText(stripped);
   };
 
   const sebutTeks = (textToSpeak) => {

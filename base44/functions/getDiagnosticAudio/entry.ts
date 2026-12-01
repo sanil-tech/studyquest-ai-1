@@ -4,6 +4,9 @@ import { extractChildToken, verifyChildSessionToken } from '../../shared/authGua
 function sanitizeTextForTTS(text: string): string {
   if (!text) return '';
   return text
+    .replace(/\b(sifar|kosong|tiada)\s*\(\s*0\s*\)/gi, '$1')
+    .replace(/(?<!\d)(?<!\d\.)(?<!\d,)(?<!:)(?<!\/)0(?=[A-Za-z])/g, 'sifar ')
+    .replace(/(?<!\d)(?<!\d\.)(?<!\d,)(?<!:)(?<!\/)0(?!\d)(?!\.\d)(?!,\d)(?!\/\d)/g, 'sifar')
     .replace(/[^\p{L}\p{N}\s.,?!'()-]/gu, ' ')
     .replace(/\s+/g, ' ')
     .trim();

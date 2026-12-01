@@ -21,6 +21,7 @@ import LessonShellRenderer from "@/components/lesson/LessonShellRenderer";
 import Flashcards from "@/components/lesson/Flashcards";
 import confetti from "canvas-confetti";
 import { sanitizeStudentText } from "@/lib/sanitizeStudentText";
+import { formatMalaySpeechText } from "@/lib/malaySpeechFormatter";
 
 /**
  * StoryScene Component (Step 1: Briefing)
@@ -36,7 +37,7 @@ function StoryScene({ data, mascotName = "Suku Penyu 🐢", studentName = "Kawan
   const speakDialogue = (text) => {
     if (!window.speechSynthesis) return;
     window.speechSynthesis.cancel();
-    const utt = new SpeechSynthesisUtterance(text);
+    const utt = new SpeechSynthesisUtterance(formatMalaySpeechText(text));
     utt.lang = "ms-MY";
     utt.rate = 0.9;
     window.speechSynthesis.speak(utt);

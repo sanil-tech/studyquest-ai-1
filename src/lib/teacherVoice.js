@@ -6,8 +6,9 @@
 import { useEffect, useState } from "react";
 import { toast } from "@/components/ui/use-toast";
 import { base44 } from "@/api/base44Client";
+import { formatMalaySpeechText } from "./malaySpeechFormatter";
 
-export const AUDIO_ACCENT_VERSION = "my-v3";
+export const AUDIO_ACCENT_VERSION = "my-v4";
 
 export const TEACHER_VOICES = [
   {
@@ -682,15 +683,7 @@ function speakWithBrowserSpeechFallback({ text, voiceId, ageTierId, seq, id }) {
 
   try {
     window.speechSynthesis.cancel();
-    const cleaned = String(text || "")
-      .replace(/\bRM\s*(\d+(?:\.\d{1,2})?)/gi, "$1 ringgit")
-      .replace(/\b1\/2\b/g, "satu per dua")
-      .replace(/\b1\/4\b/g, "satu per empat")
-      .replace(/\b2\/4\b/g, "dua per empat")
-      .replace(/\b3\/4\b/g, "tiga per empat")
-      .replace(/[−–—]/g, " tolak ")
-      .replace(/\+/g, " tambah ")
-      .replace(/=/g, " sama dengan ");
+    const cleaned = formatMalaySpeechText(text);
 
     const utterance = new SpeechSynthesisUtterance(cleaned);
     utterance.lang = "ms-MY";
