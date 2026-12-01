@@ -183,9 +183,100 @@ function MiniObjectIcon({ kind = "rambutan", size = 34 }) {
 }
 
 // ============================================================================
-// 1. RAJAH PERBANDINGAN DUA KUMPULAN (Padanan Satu-dengan-Satu)
+// 1. RAJAH PERBANDINGAN DUA KUMPULAN (Padanan Satu-dengan-Satu & Bekas Konteks)
 // ============================================================================
-function CompareGroupsDiagram({ visual }) {
+function detectContainerKind(text = "") {
+  const t = String(text || "").toLowerCase();
+  if (/\bbakul\b/i.test(t)) return "bakul";
+  if (/\b(bekas|balang)\b/i.test(t)) return "bekas";
+  if (/\b(kotak|beg)\b/i.test(t)) return "kotak";
+  if (/\b(pinggan|dulang)\b/i.test(t)) return "pinggan";
+  return "default";
+}
+
+function MiniContainerBadgeSVG({ containerKind = "bakul", empty = false }) {
+  if (containerKind === "bakul") {
+    return (
+      <svg width="34" height="26" viewBox="0 0 38 28" aria-hidden="true" className="shrink-0">
+        <path d="M5 12 L33 12 L29 25 L9 25 Z" fill="#E8C284" stroke="#9A6324" strokeWidth="1.8" strokeLinejoin="round" />
+        <ellipse cx="19" cy="12" rx="14" ry="3.8" fill={empty ? "#FFFDF7" : "#F3D9A4"} stroke="#9A6324" strokeWidth="1.6" strokeDasharray={empty ? "2.5 2" : undefined} />
+        <path d="M10 12 Q19 2 28 12" fill="none" stroke="#9A6324" strokeWidth="1.8" />
+        <line x1="14" y1="15" x2="15" y2="24" stroke="#B67C35" strokeWidth="1.2" />
+        <line x1="19" y1="15" x2="19" y2="24" stroke="#B67C35" strokeWidth="1.2" />
+        <line x1="24" y1="15" x2="23" y2="24" stroke="#B67C35" strokeWidth="1.2" />
+      </svg>
+    );
+  }
+  if (containerKind === "bekas") {
+    return (
+      <svg width="30" height="28" viewBox="0 0 32 30" aria-hidden="true" className="shrink-0">
+        <rect x="6" y="7" width="20" height="20" rx="5" fill={empty ? "#F8FAFC" : "#E0F2FE"} stroke="#0369A1" strokeWidth="1.8" />
+        <rect x="9" y="4" width="14" height="4" rx="1.5" fill="#7DD3FC" stroke="#0369A1" strokeWidth="1.4" />
+        <line x1="10" y1="12" x2="10" y2="22" stroke="#FFFFFF" strokeWidth="1.8" strokeLinecap="round" />
+      </svg>
+    );
+  }
+  if (containerKind === "kotak") {
+    return (
+      <svg width="32" height="26" viewBox="0 0 34 28" aria-hidden="true" className="shrink-0">
+        <rect x="4" y="9" width="26" height="16" rx="3" fill="#FDE68A" stroke="#B45309" strokeWidth="1.7" />
+        <path d="M4 9 L10 4 L24 4 L30 9" fill="#FEF3C7" stroke="#B45309" strokeWidth="1.6" strokeLinejoin="round" />
+      </svg>
+    );
+  }
+  if (containerKind === "pinggan") {
+    return (
+      <svg width="34" height="24" viewBox="0 0 38 24" aria-hidden="true" className="shrink-0">
+        <ellipse cx="19" cy="14" rx="16" ry="7" fill="#F8FAFC" stroke="#64748B" strokeWidth="1.7" />
+        <ellipse cx="19" cy="14" rx="10" ry="4" fill="#E2E8F0" />
+      </svg>
+    );
+  }
+  return null;
+}
+
+function EmptyContainerIllustration({ containerKind = "default" }) {
+  if (containerKind === "bakul") {
+    return (
+      <div className="py-2.5 px-3 rounded-xl border border-dashed border-[#D6B88D] bg-[#FFFBF2] flex items-center justify-center gap-3">
+        <svg width="52" height="38" viewBox="0 0 56 40" aria-hidden="true" className="shrink-0">
+          <path d="M8 16 L48 16 L42 36 L14 36 Z" fill="#E8C284" stroke="#9A6324" strokeWidth="2" strokeLinejoin="round" />
+          <ellipse cx="28" cy="16" rx="20" ry="5" fill="#FFFDF7" stroke="#9A6324" strokeWidth="1.8" strokeDasharray="3 2" />
+          <path d="M14 16 Q28 3 42 16" fill="none" stroke="#9A6324" strokeWidth="2.2" />
+          <line x1="19" y1="20" x2="21" y2="34" stroke="#B67C35" strokeWidth="1.4" />
+          <line x1="28" y1="20" x2="28" y2="35" stroke="#B67C35" strokeWidth="1.4" />
+          <line x1="37" y1="20" x2="35" y2="34" stroke="#B67C35" strokeWidth="1.4" />
+        </svg>
+        <div className="text-left">
+          <span className="text-xs font-extrabold text-[#7C4A15] block">Bakul Kosong (0)</span>
+          <span className="text-[11px] font-medium text-[#8C6D46]">Tiada objek di dalam bakul ini</span>
+        </div>
+      </div>
+    );
+  }
+  if (containerKind === "bekas") {
+    return (
+      <div className="py-2.5 px-3 rounded-xl border border-dashed border-[#93C5FD] bg-[#F4FAFD] flex items-center justify-center gap-3">
+        <svg width="40" height="38" viewBox="0 0 42 40" aria-hidden="true" className="shrink-0">
+          <rect x="7" y="9" width="28" height="27" rx="6" fill="#FFFFFF" stroke="#0284C7" strokeWidth="2" strokeDasharray="3 2" />
+          <rect x="11" y="4" width="20" height="5" rx="2" fill="#BAE6FD" stroke="#0284C7" strokeWidth="1.6" />
+          <line x1="13" y1="15" x2="13" y2="30" stroke="#BAE6FD" strokeWidth="2" strokeLinecap="round" />
+        </svg>
+        <div className="text-left">
+          <span className="text-xs font-extrabold text-[#0369A1] block">Bekas Kosong (0)</span>
+          <span className="text-[11px] font-medium text-[#476B80]">Tiada objek di dalam bekas ini</span>
+        </div>
+      </div>
+    );
+  }
+  return (
+    <div className="h-[52px] rounded-xl border border-dashed border-[#CBD5E1] bg-[#F8FAFC] flex items-center justify-center text-xs font-semibold text-[#64748B]">
+      Kosong (0) — Tiada objek
+    </div>
+  );
+}
+
+function CompareGroupsDiagram({ visual, contextText = "" }) {
   const {
     topLabel = "Kumpulan A",
     topItem = "rambutan",
@@ -205,36 +296,60 @@ function CompareGroupsDiagram({ visual }) {
   const maxCount = Math.max(topCount, bottomCount, 1);
   const pairCount = Math.min(topCount, bottomCount);
 
+  const sharedContext = `${caption} ${contextText}`;
+  const topContainer = detectContainerKind(`${topLabel} ${sharedContext}`);
+  const bottomContainer = detectContainerKind(`${bottomLabel} ${sharedContext}`);
+
+  const containerShellStyle = (kind) => {
+    if (kind === "bakul") return "bg-[#FEF9EF] border-[#E7CFA2]";
+    if (kind === "bekas") return "bg-[#F3FAFE] border-[#BDE0F4]";
+    if (kind === "kotak") return "bg-[#FAF6F0] border-[#DECBB0]";
+    if (kind === "pinggan") return "bg-[#F8FAFC] border-[#D8E1EB]";
+    return "bg-[#F9FAF8] border-[#E3E9E4]";
+  };
+
+  const relationText =
+    topCount > bottomCount
+      ? bottomCount === 0
+        ? `${topCount} > 0 · Penuh berbanding Kosong (Sifar)`
+        : `${topCount} > ${bottomCount} · Lebih Banyak (Baki ${topCount - bottomCount})`
+      : topCount < bottomCount
+      ? topCount === 0
+        ? `0 < ${bottomCount} · Kosong (Sifar) berbanding Penuh`
+        : `${topCount} < ${bottomCount} · Lebih Sedikit (Kurang ${bottomCount - topCount})`
+      : `${topCount} = ${bottomCount} · Sama Banyak`;
+
   return (
-    <div className="bg-white border border-[#DCE5DF] rounded-2xl p-4 space-y-3">
+    <div className="bg-white border border-[#DCE5DF] rounded-2xl p-4 space-y-3 shadow-xs">
       {/* Baris Atas */}
-      <div className="space-y-1.5">
-        <div className="flex items-center justify-between text-xs font-bold text-[#14261D]">
-          <span>{topLabel}</span>
-          <span className="px-2 py-0.5 rounded-md bg-[#EEF5F0] text-[#0F5132] tabular-nums">
+      <div className={`p-3 rounded-xl border space-y-2 ${containerShellStyle(topContainer)}`}>
+        <div className="flex items-center justify-between gap-2 text-xs font-bold text-[#14261D]">
+          <div className="flex items-center gap-2 min-w-0">
+            <MiniContainerBadgeSVG containerKind={topContainer} empty={topCount === 0} />
+            <span className="truncate">{topLabel}</span>
+          </div>
+          <span className="px-2.5 py-0.5 rounded-lg bg-[#E6F4EC] border border-[#BBD9C6] text-[#0F5132] tabular-nums shrink-0">
             {topCount}
           </span>
         </div>
         {topCount === 0 ? (
-          <div className="h-[46px] rounded-xl border border-dashed border-[#CBD5E1] bg-[#F8FAFC] flex items-center justify-center text-xs font-semibold text-[#64748B]">
-            Kosong (0) — Tiada objek
-          </div>
+          <EmptyContainerIllustration containerKind={topContainer} />
         ) : (
-          <div className="grid gap-1.5 items-center" style={{ gridTemplateColumns: `repeat(${maxCount}, minmax(0, 1fr))` }}>
+          <div className="grid gap-1.5 items-center pt-0.5" style={{ gridTemplateColumns: `repeat(${maxCount}, minmax(0, 1fr))` }}>
             {Array.from({ length: maxCount }).map((_, idx) => (
               <div key={`t-${idx}`} className="flex flex-col items-center">
                 {idx < topCount ? (
                   <div
-                    className={`p-1 rounded-lg ${
-                      showPairing && idx >= pairCount
-                        ? "bg-[#FEF3C7] ring-2 ring-[#F59E0B]"
-                        : "bg-[#F9FAF9]"
+                    className={`p-1 rounded-xl transition-transform ${
+                      !visual.singleGroup && showPairing && idx >= pairCount
+                        ? "bg-[#FEF3C7] ring-2 ring-[#F59E0B] shadow-xs"
+                        : "bg-white/90 border border-black/5 shadow-2xs"
                     }`}
                   >
-                    <MiniObjectIcon kind={topItem} size={30} />
+                    <MiniObjectIcon kind={topItem} size={32} />
                   </div>
                 ) : (
-                  <div className="w-[34px] h-[34px]" />
+                  <div className="w-[36px] h-[36px]" />
                 )}
               </div>
             ))}
@@ -244,13 +359,13 @@ function CompareGroupsDiagram({ visual }) {
 
       {/* Garisan Padanan 1-dengan-1 (hanya dipaparkan jika kedua-dua kumpulan mempunyai objek) */}
       {!visual.singleGroup && showPairing && pairCount > 0 && (
-        <div className="grid gap-1.5 items-center py-0.5" style={{ gridTemplateColumns: `repeat(${maxCount}, minmax(0, 1fr))` }}>
+        <div className="grid gap-1.5 items-center px-3" style={{ gridTemplateColumns: `repeat(${maxCount}, minmax(0, 1fr))` }}>
           {Array.from({ length: maxCount }).map((_, idx) => (
             <div key={`p-${idx}`} className="flex justify-center">
               {idx < pairCount ? (
                 <div className="h-5 border-l-2 border-dashed border-[#0F5132]/60" />
               ) : (
-                <span className="text-[10px] font-bold text-[#B45309]">Baki</span>
+                <span className="text-[10px] font-extrabold text-[#B45309]">Baki</span>
               )}
             </div>
           ))}
@@ -259,38 +374,48 @@ function CompareGroupsDiagram({ visual }) {
 
       {/* Baris Bawah */}
       {!visual.singleGroup && (
-        <div className="space-y-1.5">
+        <div className={`p-3 rounded-xl border space-y-2 ${containerShellStyle(bottomContainer)}`}>
           {bottomCount === 0 ? (
-            <div className="h-[46px] rounded-xl border border-dashed border-[#CBD5E1] bg-[#F8FAFC] flex items-center justify-center text-xs font-semibold text-[#64748B]">
-              Kosong (0) — Tiada objek
-            </div>
+            <EmptyContainerIllustration containerKind={bottomContainer} />
           ) : (
             <div className="grid gap-1.5 items-center" style={{ gridTemplateColumns: `repeat(${maxCount}, minmax(0, 1fr))` }}>
               {Array.from({ length: maxCount }).map((_, idx) => (
                 <div key={`b-${idx}`} className="flex flex-col items-center">
                   {idx < bottomCount ? (
                     <div
-                      className={`p-1 rounded-lg ${
+                      className={`p-1 rounded-xl transition-transform ${
                         showPairing && idx >= pairCount
-                          ? "bg-[#FEF3C7] ring-2 ring-[#F59E0B]"
-                          : "bg-[#F9FAF9]"
+                          ? "bg-[#FEF3C7] ring-2 ring-[#F59E0B] shadow-xs"
+                          : "bg-white/90 border border-black/5 shadow-2xs"
                       }`}
                     >
-                      <MiniObjectIcon kind={bottomItem} size={30} />
+                      <MiniObjectIcon kind={bottomItem} size={32} />
                     </div>
                   ) : (
-                    <div className="w-[34px] h-[34px]" />
+                    <div className="w-[36px] h-[36px]" />
                   )}
                 </div>
               ))}
             </div>
           )}
-          <div className="flex items-center justify-between text-xs font-bold text-[#14261D]">
-            <span>{bottomLabel}</span>
-            <span className="px-2 py-0.5 rounded-md bg-[#FDF6EA] text-[#9A5518] tabular-nums">
+          <div className="flex items-center justify-between gap-2 text-xs font-bold text-[#14261D]">
+            <div className="flex items-center gap-2 min-w-0">
+              <MiniContainerBadgeSVG containerKind={bottomContainer} empty={bottomCount === 0} />
+              <span className="truncate">{bottomLabel}</span>
+            </div>
+            <span className="px-2.5 py-0.5 rounded-lg bg-[#FDF6EA] border border-[#ECCFA0] text-[#9A5518] tabular-nums shrink-0">
               {bottomCount}
             </span>
           </div>
+        </div>
+      )}
+
+      {/* Ringkasan Perbandingan Visual + Kapsyen */}
+      {!visual.singleGroup && showPairing && (
+        <div className="flex items-center justify-center">
+          <span className="text-[11px] font-bold text-[#0F5132] bg-[#F2F8F4] border border-[#D4E6DA] px-3 py-1 rounded-lg tabular-nums">
+            {relationText}
+          </span>
         </div>
       )}
 
@@ -1123,12 +1248,12 @@ function PictographDiagram({ visual }) {
 // ============================================================================
 // KOMPONEN UTAMA PENYAMPAI GAMBARAJAH
 // ============================================================================
-export default function MathVisualDiagram({ visual }) {
+export default function MathVisualDiagram({ visual, contextText = "" }) {
   if (!visual || !visual.type) return null;
 
   switch (visual.type) {
     case "compare_groups":
-      return <CompareGroupsDiagram visual={visual} />;
+      return <CompareGroupsDiagram visual={visual} contextText={contextText} />;
     case "place_value_blocks":
       return <PlaceValueDiagram visual={visual} />;
     case "number_line_hill":

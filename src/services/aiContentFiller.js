@@ -1187,11 +1187,15 @@ function syncVisualWithText(text, visual) {
       clone.topCount = 0;
     }
 
-    if (detectedTopItem && (!clone.topItem || !ALLOWED_MINI_ICONS.has(clone.topItem))) {
+    if (detectedTopItem) {
       clone.topItem = detectedTopItem;
+    } else if (!clone.topItem || !ALLOWED_MINI_ICONS.has(clone.topItem)) {
+      clone.topItem = "apple";
     }
-    if (detectedBottomItem && (!clone.bottomItem || !ALLOWED_MINI_ICONS.has(clone.bottomItem))) {
+    if (detectedBottomItem) {
       clone.bottomItem = detectedBottomItem;
+    } else if (!clone.bottomItem || !ALLOWED_MINI_ICONS.has(clone.bottomItem)) {
+      clone.bottomItem = clone.topItem;
     }
     if (
       /(tambah|jumlah|\+|ayat\s+matematik)/i.test(combinedLower) &&
@@ -1374,7 +1378,10 @@ function mergeContentIntoShell(shell, aiContent) {
         target.title = String(src.title || target.title || "").trim();
         target.explanation = String(src.explanation || "").trim();
         if (phase === "concrete" || phase === "pictorial") {
-          target.visual = syncVisualWithText(target.explanation, sanitizeVisualObject(src.visual));
+          target.visual = syncVisualWithText(
+            `${target.title} ${target.explanation}`,
+            sanitizeVisualObject(src.visual)
+          );
         } else if (phase === "abstract") {
           target.key_term = String(src.key_term || "").trim();
           target.key_definition = String(src.key_definition || "").trim();

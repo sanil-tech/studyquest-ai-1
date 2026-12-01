@@ -167,6 +167,13 @@ export default async function(req: Request): Promise<Response> {
       });
       if (exactMatch) {
         lessonId = exactMatch.id;
+        if ((spCode && exactMatch.sp_code !== spCode) || (targetDisplayName && exactMatch.topic_name !== targetDisplayName)) {
+          await db.entities.Lesson.update(lessonId, {
+            topic_name: targetDisplayName,
+            ...(spCode ? { sp_code: spCode } : {}),
+            subject_name: subjectName
+          }).catch(() => {});
+        }
       }
     }
 

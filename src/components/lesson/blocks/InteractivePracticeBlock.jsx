@@ -6,6 +6,10 @@ import { Gamepad2 } from "lucide-react";
 import { getWidgetComponent } from "@/lib/widgetRegistry";
 import { personalize } from "@/lib/personalize";
 import TeacherVoiceButton from "../TeacherVoiceButton";
+import VisualDiagnosticsOverlay from "../VisualDiagnosticsOverlay";
+import CustomBlockImageFrame from "../CustomBlockImageFrame";
+import { extractInteractivePracticeDiagnostics } from "@/utils/visualDiagnosticsExtractor";
+import { useBlockVisualActions } from "../useBlockVisualActions";
 
 export default function InteractivePracticeBlock({
   content,
@@ -13,8 +17,16 @@ export default function InteractivePracticeBlock({
   ageTier,
   onComplete,
   isCompleted,
-  onMistake
+  onMistake,
+  onUpdateContent,
+  showVisualDiagnostics = false,
+  lessonMeta = {}
 }) {
+  const { generatingKey, notices, regenerate, reset } = useBlockVisualActions({
+    lessonMeta,
+    onUpdateContent
+  });
+
   const widgetType = content.widget_type || "drag_and_drop";
   const instruction = personalize(
     content.instruction || "Selesaikan aktiviti interaktif di bawah.",
@@ -25,6 +37,9 @@ export default function InteractivePracticeBlock({
   const ageTierId = ageTier?.id || "early_primary";
 
   const WidgetComponent = getWidgetComponent(widgetType);
+  const diagnostics = showVisualDiagnostics
+    ? extractInteractivePracticeDiagnostics(content, lessonMeta)
+    : null;
 
   return (
     <div className="p-5 sm:p-6 bg-white border border-[#E2DED2] rounded-2xl space-y-4 text-left">
@@ -47,13 +62,22 @@ export default function InteractivePracticeBlock({
         </div>
       </div>
 
+      {content.custom_image_url && (
+        <CustomBlockImageFrame
+          imageUrl={content.custom_image_url}
+          visualStyleId={content.visual_style}
+          alt={instruction || "Ilustrasi latihan interaktif"}
+          compact
+        />
+      )}
+
       <div className="p-4 bg-[#F4F8F5] border border-[#D4E6DA] rounded-xl">
         <p className={`${bodyTextClass} font-semibold text-[#173B28]`}>
           {instruction}
         </p>
       </div>
 
-      <div className="min-h-[220px]">
+      <div className="min-h-[220px] relative space-y-2">
         <WidgetComponent
           payload={seedData}
           instruction={instruction}
@@ -71,6 +95,46 @@ export default function InteractivePracticeBlock({
           correctRelation={seedData.correct_relation}
           wordBank={seedData.word_bank}
         />
+        {showVisualDiagnostics && (
+          <VisualDiagnosticsOverlay
+            variant="diagram"
+            diagnostics={diagnostics}
+            lessonMeta={lessonMeta}
+            isGenerating={generatingKey === "interactive_practice"}
+            generationNotice={notices.interactive_practice}
+            onRegenerateImage={({ visualStyleId, customInstruction, prompt }) =>
+              regenerate({
+                targetKey: "interactive_practice",
+                cardType: "INTERACTIVE_PRACTICE",
+                cardLabel: diagnostics?.cardLabel,
+                diagnostics,
+                sourceText: content.instruction || "",
+                visualStyleId,
+                customInstruction,
+                prompt,
+                applyPatch: (prev, res) => ({
+                  ...prev,
+                  custom_image_url: res.url,
+                  visual_style: res.visualStyleId,
+                  custom_style_note: customInstruction,
+                  image_prompt_enriched: res.prompt
+                })
+              })
+            }
+            onResetImage={() =>
+              reset({
+                targetKey: "interactive_practice",
+                clearPatch: (prev) => ({
+                  ...prev,
+                  custom_image_url: "",
+                  visual_style: "watercolor_storybook",
+                  custom_style_note: "",
+                  image_prompt_enriched: ""
+                })
+              })
+            }
+          />
+        )}
       </div>
 
       {!isCompleted && (

@@ -7,16 +7,27 @@ import { Button } from "@/components/ui/button";
 import { personalize } from "@/lib/personalize";
 import MathVisualDiagram from "../MathVisualDiagram";
 import TeacherVoiceButton from "../TeacherVoiceButton";
+import VisualDiagnosticsOverlay from "../VisualDiagnosticsOverlay";
+import CustomBlockImageFrame from "../CustomBlockImageFrame";
+import { extractWorkedExampleDiagnostics } from "@/utils/visualDiagnosticsExtractor";
+import { useBlockVisualActions } from "../useBlockVisualActions";
 
 export default function WorkedExampleBlock({
   content,
   studentName,
   ageTier,
   onComplete,
-  isCompleted
+  isCompleted,
+  onUpdateContent,
+  showVisualDiagnostics = false,
+  lessonMeta = {}
 }) {
   const [revealedSteps, setRevealedSteps] = useState(1);
   const [showMistake, setShowMistake] = useState(false);
+  const { generatingKey, notices, regenerate, reset } = useBlockVisualActions({
+    lessonMeta,
+    onUpdateContent
+  });
 
   const problem = personalize(content.problem_statement || "", studentName);
   const steps = content.solution_steps || [];
@@ -37,6 +48,51 @@ export default function WorkedExampleBlock({
     .map((s, idx) => `Langkah ${idx + 1}. ${personalize(s, studentName)}`)
     .join(". ");
   const exampleNarration = `Soalan contoh. ${problem}. ${allStepsText}`;
+
+  const diagnostics = showVisualDiagnostics
+    ? extractWorkedExampleDiagnostics(content, lessonMeta)
+    : null;
+
+  const renderDiagnosticsOverlay = (variant) => (
+    <VisualDiagnosticsOverlay
+      variant={variant}
+      diagnostics={diagnostics}
+      lessonMeta={lessonMeta}
+      isGenerating={generatingKey === "worked_example"}
+      generationNotice={notices.worked_example}
+      onRegenerateImage={({ visualStyleId, customInstruction, prompt }) =>
+        regenerate({
+          targetKey: "worked_example",
+          cardType: "WORKED_EXAMPLE",
+          cardLabel: diagnostics?.cardLabel,
+          diagnostics,
+          sourceText: `${content.problem_statement || ""} ${(content.solution_steps || []).join(" ")}`,
+          visualStyleId,
+          customInstruction,
+          prompt,
+          applyPatch: (prev, res) => ({
+            ...prev,
+            custom_image_url: res.url,
+            visual_style: res.visualStyleId,
+            custom_style_note: customInstruction,
+            image_prompt_enriched: res.prompt
+          })
+        })
+      }
+      onResetImage={() =>
+        reset({
+          targetKey: "worked_example",
+          clearPatch: (prev) => ({
+            ...prev,
+            custom_image_url: "",
+            visual_style: "watercolor_storybook",
+            custom_style_note: "",
+            image_prompt_enriched: ""
+          })
+        })
+      }
+    />
+  );
 
   return (
     <div className="p-5 sm:p-6 bg-white border border-[#E2DED2] rounded-2xl space-y-4 text-left">
@@ -67,8 +123,23 @@ export default function WorkedExampleBlock({
         <p className={`${bodyTextClass} font-bold text-[#14261D]`}>{problem}</p>
       </div>
 
-      {/* Gambarajah visual sokongan contoh */}
-      {content.visual && <MathVisualDiagram visual={content.visual} />}
+      {/* Gambarajah visual sokongan contoh atau ilustrasi AI tersuai */}
+      {(content.custom_image_url || content.visual) && (
+        <div className="relative">
+          {content.custom_image_url ? (
+            <CustomBlockImageFrame
+              imageUrl={content.custom_image_url}
+              visualStyleId={content.visual_style}
+              alt={problem || "Ilustrasi contoh terbimbing"}
+            />
+          ) : (
+            <MathVisualDiagram visual={content.visual} contextText={problem} />
+          )}
+          {showVisualDiagnostics && renderDiagnosticsOverlay("diagram")}
+        </div>
+      )}
+
+      {showVisualDiagnostics && !content.custom_image_url && !content.visual && renderDiagnosticsOverlay("card")}
 
       {/* Langkah penyelesaian bertahap */}
       <div className="space-y-2.5">

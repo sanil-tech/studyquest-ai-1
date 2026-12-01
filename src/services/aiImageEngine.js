@@ -1,5 +1,9 @@
-import { base44 } from '@/api/base44Client';
-import { generateDynamicImagePrompt } from '@/utils/generateDynamicImagePrompt';
+import { base44 } from "@/api/base44Client";
+import {
+  generateDynamicImagePrompt,
+  buildStyledBlockImagePrompt
+} from "@/utils/generateDynamicImagePrompt";
+import { extractStoryImagePromptSchema } from "@/utils/storyImagePromptSchema";
 
 /**
  * Static fallback asset mapper by topic domain and story scene context
@@ -44,12 +48,90 @@ export function getStaticFallbackImage(topic = "", storyText = "") {
   return "https://images.unsplash.com/photo-1509062522246-3755977927d7?w=800&auto=format&fit=crop&q=80";
 }
 
+async function invokeImageGenerationPipeline({
+  prompt,
+  subject = "Matematik",
+  topic = "Nombor hingga 100",
+  structuredSchema = null,
+  visualStyleId = "watercolor_storybook",
+  blockType = "STORY_HOOK",
+  aspectRatio = "16:9",
+  sourceText = "",
+  cardLabel = "",
+  customInstruction = ""
+}) {
+  let serverErrorMessage = "";
+
+  // 1. Cuba titik akhir pelayan StudyQuest (/api/generate-block-image) terlebih dahulu
+  try {
+    const res = await fetch("/api/generate-block-image", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        prompt,
+        subject,
+        topic,
+        visualStyleId,
+        blockType,
+        aspectRatio,
+        sourceText,
+        cardLabel,
+        customInstruction
+      })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.ok && data?.url) {
+      return { url: data.url, model: data.model || "", isFallback: false };
+    }
+    if (data?.error) {
+      serverErrorMessage = data.error;
+    }
+  } catch (err) {
+    console.warn("/api/generate-block-image unavailable:", err);
+  }
+
+  // 2. Cuba integrasi base44 Core GenerateImage (jika disambungkan)
+  try {
+    const generateFn =
+      base44?.integrations?.Core?.GenerateImage || base44?.integrations?.Core?.generateImage;
+    if (generateFn) {
+      const res = await generateFn({
+        prompt,
+        ...(structuredSchema ? { image_prompt_schema: structuredSchema } : {})
+      });
+      if (res?.url || res?.image_url) {
+        return { url: res.url || res.image_url, isFallback: false };
+      }
+    }
+  } catch (err) {
+    console.warn("base44.integrations.Core.GenerateImage failed:", err);
+  }
+
+  // 3. Cuba fungsi backend base44 generateAIImage (jika disambungkan)
+  try {
+    if (base44?.functions?.invoke) {
+      const res = await base44.functions.invoke("generateAIImage", {
+        prompt,
+        subject,
+        topic,
+        visual_style: visualStyleId,
+        block_type: blockType,
+        ...(structuredSchema ? { image_prompt_schema: structuredSchema } : {})
+      });
+      if (res?.data?.url || res?.data?.image_url) {
+        return { url: res.data.url || res.data.image_url, isFallback: false };
+      }
+    }
+  } catch (err) {
+    console.warn("base44.functions.invoke('generateAIImage') failed:", err);
+  }
+
+  return { url: "", error: serverErrorMessage };
+}
+
 /**
  * Dynamic AI Image Generation Service for StudyQuest Scenes
- * Dual fallback chain: base44 Core integration -> base44 backend function -> Static fallback asset
  */
-import { extractStoryImagePromptSchema } from "@/utils/storyImagePromptSchema";
-
 export async function generateSceneImage({
   subject = "Matematik",
   grade = "Tahun 1",
@@ -57,7 +139,9 @@ export async function generateSceneImage({
   sceneType = "STORY",
   visualDescription = "",
   storyHook = null,
-  imagePromptSchema = null
+  imagePromptSchema = null,
+  visualStyleId = "watercolor_storybook",
+  customInstruction = ""
 }) {
   const structuredSchema =
     imagePromptSchema ||
@@ -72,45 +156,97 @@ export async function generateSceneImage({
     sceneType,
     visualDescription,
     storyHook,
-    imagePromptSchema: structuredSchema
+    imagePromptSchema: structuredSchema,
+    visualStyleId,
+    customInstruction
   });
 
-  // 1. Try base44 Core GenerateImage / generateImage integration
-  try {
-    const generateFn =
-      base44?.integrations?.Core?.GenerateImage || base44?.integrations?.Core?.generateImage;
-    if (generateFn) {
-      const res = await generateFn({
-        prompt,
-        ...(structuredSchema ? { image_prompt_schema: structuredSchema } : {})
-      });
-      if (res?.url || res?.image_url) {
-        return res.url || res.image_url;
-      }
-    }
-  } catch (err) {
-    console.warn("base44.integrations.Core.generateImage failed:", err);
-  }
+  const generated = await invokeImageGenerationPipeline({
+    prompt,
+    subject,
+    topic,
+    structuredSchema,
+    visualStyleId,
+    blockType: "STORY_HOOK"
+  });
 
-  // 2. Try base44 function generateAIImage
-  try {
-    if (base44?.functions?.invoke) {
-      const res = await base44.functions.invoke("generateAIImage", {
-        prompt,
-        subject,
-        topic,
-        ...(structuredSchema ? { image_prompt_schema: structuredSchema } : {})
-      });
-      if (res?.data?.url || res?.data?.image_url) {
-        return res.data.url || res.data.image_url;
-      }
-    }
-  } catch (err) {
-    console.warn("base44.functions.invoke('generateAIImage') failed:", err);
-  }
+  if (generated?.url) return generated.url;
 
-  // 3. Fallback to topic-aligned static asset
   return getStaticFallbackImage(topic, storyHook?.story_text || visualDescription);
+}
+
+/**
+ * Penjanaan semula imej AI khusus untuk mana-mana blok atau kad dalam Visual Diagnostics,
+ * dengan sokongan gaya visual pilihan + arahan gaya tambahan.
+ * Tidak memaparkan foto stok rawak jika pelayan AI gagal — ralat jelas dipulangkan kepada pengguna.
+ */
+export async function generateBlockCustomImage({
+  cardType = "STORY_HOOK",
+  cardLabel = "",
+  diagnostics = null,
+  sourceText = "",
+  visualStyleId = "watercolor_storybook",
+  customInstruction = "",
+  promptOverride = "",
+  storyHook = null,
+  metadata = {}
+}) {
+  const subject = metadata?.subject || "Matematik";
+  const topic = metadata?.subtopic || metadata?.topic || "Konsep Pembelajaran KSSR";
+
+  const structuredSchema =
+    cardType === "STORY_HOOK" && storyHook
+      ? storyHook?.image_prompt_schema ||
+        extractStoryImagePromptSchema(storyHook, {
+          subject,
+          grade: metadata?.grade || "Tahun 1",
+          topic,
+          sceneType: "STORY"
+        })
+      : null;
+
+  const prompt =
+    (promptOverride && promptOverride.trim()) ||
+    buildStyledBlockImagePrompt({
+      cardType,
+      cardLabel,
+      diagnostics,
+      sourceText,
+      visualStyleId,
+      customInstruction,
+      storyHook,
+      metadata
+    });
+
+  const aspectRatio =
+    cardType === "MISSION_COMPLETE" || cardType === "KEY_TAKEAWAY_FLASHCARD" ? "4:3" : "16:9";
+
+  const generated = await invokeImageGenerationPipeline({
+    prompt,
+    subject,
+    topic,
+    structuredSchema,
+    visualStyleId,
+    blockType: cardType,
+    aspectRatio,
+    sourceText,
+    cardLabel,
+    customInstruction
+  });
+
+  if (generated?.url) {
+    return {
+      url: generated.url,
+      prompt,
+      visualStyleId,
+      isFallback: false
+    };
+  }
+
+  throw new Error(
+    generated?.error ||
+      "Penjana imej AI belum tersedia. Pastikan sambungan pelayan dan kunci API imej aktif."
+  );
 }
 
 export default generateSceneImage;

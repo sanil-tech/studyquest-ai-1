@@ -14,6 +14,11 @@ import { Button } from "@/components/ui/button";
 import { personalize } from "@/lib/personalize";
 import SummaryPosterCard from "../SummaryPosterCard";
 import TeacherVoiceButton from "../TeacherVoiceButton";
+import VisualDiagnosticsOverlay from "../VisualDiagnosticsOverlay";
+import FlashcardVisual from "../FlashcardVisual";
+import CustomBlockImageFrame from "../CustomBlockImageFrame";
+import { extractFlashcardDiagnostics } from "@/utils/visualDiagnosticsExtractor";
+import { useBlockVisualActions } from "../useBlockVisualActions";
 
 const CARD_ACCENTS = {
   emerald: {
@@ -61,8 +66,16 @@ export default function KeyTakeawayBlock({
   studentName,
   ageTier,
   onComplete,
-  isCompleted
+  isCompleted,
+  onUpdateContent,
+  showVisualDiagnostics = false,
+  lessonMeta = {}
 }) {
+  const { generatingKey, notices, regenerate, reset } = useBlockVisualActions({
+    lessonMeta,
+    onUpdateContent
+  });
+
   const points = (content.summary_points || []).map((p) => personalize(p, studentName));
   const tip = personalize(content.memory_tip || "", studentName);
   const poster = content.poster || null;
@@ -74,7 +87,11 @@ export default function KeyTakeawayBlock({
     symbol: flashcardVisuals[idx]?.symbol || `#${idx + 1}`,
     accent:
       flashcardVisuals[idx]?.accent ||
-      DEFAULT_ACCENT_ORDER[idx % DEFAULT_ACCENT_ORDER.length]
+      DEFAULT_ACCENT_ORDER[idx % DEFAULT_ACCENT_ORDER.length],
+    custom_image_url: fc.custom_image_url || "",
+    visual_style: fc.visual_style || "watercolor_storybook",
+    custom_style_note: fc.custom_style_note || "",
+    image_prompt_enriched: fc.image_prompt_enriched || ""
   }));
 
   const [flippedCards, setFlippedCards] = useState(new Set());
@@ -163,8 +180,27 @@ export default function KeyTakeawayBlock({
           </div>
         </div>
 
-        {/* Isi utama kad */}
-        <div className="my-3 space-y-1.5">
+        {/* Ilustrasi Visual Mesra Kanak-kanak + Isi Utama Kad */}
+        <div className="my-3 space-y-2.5">
+          {fc.custom_image_url ? (
+            <CustomBlockImageFrame
+              imageUrl={fc.custom_image_url}
+              visualStyleId={fc.visual_style}
+              alt={fc.term || `Kad Imbas ${idx + 1}`}
+              compact={!large}
+            />
+          ) : (
+            <div className="rounded-xl overflow-hidden">
+              <FlashcardVisual
+                symbol={fc.symbol}
+                term={fc.term}
+                definition={fc.definition}
+                accent={fc.accent}
+                compact={isFlipped && !large}
+              />
+            </div>
+          )}
+
           {isFlipped ? (
             <>
               <p className="text-xs font-bold text-[#5C6F64]">{fc.term}</p>
@@ -209,6 +245,64 @@ export default function KeyTakeawayBlock({
             </button>
           )}
         </div>
+
+        {showVisualDiagnostics && (() => {
+          const fcDiagnostics = extractFlashcardDiagnostics(fc, idx);
+          const fcTargetKey = `flashcard_${idx}`;
+          return (
+            <VisualDiagnosticsOverlay
+              variant="card"
+              className="mt-3"
+              diagnostics={fcDiagnostics}
+              lessonMeta={lessonMeta}
+              isGenerating={generatingKey === fcTargetKey}
+              generationNotice={notices[fcTargetKey]}
+              onRegenerateImage={({ visualStyleId, customInstruction, prompt }) =>
+                regenerate({
+                  targetKey: fcTargetKey,
+                  cardType: "KEY_TAKEAWAY_FLASHCARD",
+                  cardLabel: fcDiagnostics?.cardLabel,
+                  diagnostics: fcDiagnostics,
+                  sourceText: `${fc.term || ""} ${fc.definition || ""}`,
+                  visualStyleId,
+                  customInstruction,
+                  prompt,
+                  applyPatch: (prev, res) => {
+                    const nextCards = [...(prev.flashcards || [])];
+                    if (nextCards[idx]) {
+                      nextCards[idx] = {
+                        ...nextCards[idx],
+                        custom_image_url: res.url,
+                        visual_style: res.visualStyleId,
+                        custom_style_note: customInstruction,
+                        image_prompt_enriched: res.prompt
+                      };
+                    }
+                    return { ...prev, flashcards: nextCards };
+                  }
+                })
+              }
+              onResetImage={() =>
+                reset({
+                  targetKey: fcTargetKey,
+                  clearPatch: (prev) => {
+                    const nextCards = [...(prev.flashcards || [])];
+                    if (nextCards[idx]) {
+                      nextCards[idx] = {
+                        ...nextCards[idx],
+                        custom_image_url: "",
+                        visual_style: "watercolor_storybook",
+                        custom_style_note: "",
+                        image_prompt_enriched: ""
+                      };
+                    }
+                    return { ...prev, flashcards: nextCards };
+                  }
+                })
+              }
+            />
+          );
+        })()}
       </div>
     );
   };
@@ -225,6 +319,47 @@ export default function KeyTakeawayBlock({
         studentName={studentName}
         ageTier={ageTier}
         narration={summaryNarration}
+        showVisualDiagnostics={showVisualDiagnostics}
+        lessonMeta={lessonMeta}
+        isGeneratingPoster={generatingKey === "poster"}
+        posterNotice={notices.poster}
+        onRegeneratePosterImage={({ visualStyleId, customInstruction, prompt, diagnostics }) =>
+          regenerate({
+            targetKey: "poster",
+            cardType: "KEY_TAKEAWAY_POSTER",
+            cardLabel: diagnostics?.cardLabel,
+            diagnostics,
+            sourceText: `${poster?.posterTitle || content.topic_title || ""} ${points.join(" ")} ${tip}`,
+            visualStyleId,
+            customInstruction,
+            prompt,
+            applyPatch: (prev, res) => ({
+              ...prev,
+              poster: {
+                ...(prev.poster || {}),
+                custom_image_url: res.url,
+                visual_style: res.visualStyleId,
+                custom_style_note: customInstruction,
+                image_prompt_enriched: res.prompt
+              }
+            })
+          })
+        }
+        onResetPosterImage={() =>
+          reset({
+            targetKey: "poster",
+            clearPatch: (prev) => ({
+              ...prev,
+              poster: {
+                ...(prev.poster || {}),
+                custom_image_url: "",
+                visual_style: "watercolor_storybook",
+                custom_style_note: "",
+                image_prompt_enriched: ""
+              }
+            })
+          })
+        }
       />
 
       {/* 2. Dek Kad Imbas Interaktif */}

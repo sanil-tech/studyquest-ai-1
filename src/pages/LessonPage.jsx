@@ -52,6 +52,7 @@ export default function LessonPage() {
   const searchParams = new URLSearchParams(location.search);
   const isPreviewMode = searchParams.get("preview") === "true";
   const previewVersionId = searchParams.get("lesson_version_id") || searchParams.get("versionId");
+  const lessonIdParam = searchParams.get("lessonId") || searchParams.get("lesson_id") || null;
   const devSample = searchParams.get("devSample");
 
   const [packageData, setPackageData] = useState(null);
@@ -70,7 +71,10 @@ export default function LessonPage() {
   const [tutorVisible, setTutorVisible] = useState(false);
   const [currentMistakeType, setCurrentMistakeType] = useState(null);
 
-  const storageKey = useMemo(() => `studyquest_completed_blocks_${topicId || subjectId || 'default'}`, [topicId, subjectId]);
+  const storageKey = useMemo(
+    () => `studyquest_completed_blocks_${lessonIdParam || topicId || subjectId || 'default'}`,
+    [lessonIdParam, topicId, subjectId]
+  );
 
   const [completedBlockIds, setCompletedBlockIds] = useState(() => {
     try {
@@ -100,6 +104,7 @@ export default function LessonPage() {
 
         setLoadError(null);
         const res = await base44.functions.invoke("getLearningPackage", {
+          lesson_id: lessonIdParam || undefined,
           topic_id: topicId,
           subject_id: subjectId,
           preview: isPreviewMode,
@@ -129,7 +134,7 @@ export default function LessonPage() {
 
     loadPackage();
     return () => { isMounted = false; };
-  }, [subjectId, topicId, devSample, isPreviewMode, previewVersionId, retryCount]);
+  }, [subjectId, topicId, lessonIdParam, devSample, isPreviewMode, previewVersionId, retryCount]);
 
   // Extract ordered blocks
   const sortedBlocks = useMemo(() => {
@@ -174,12 +179,21 @@ export default function LessonPage() {
     // Reconstruct a lesson object compatible with LessonShellRenderer (preserving block_order!)
     return {
       lesson_id: packageData.lesson?.id,
+      audio_manifest: packageData.lesson?.audio_manifest || {},
       meta: {
         subject: packageData.curriculum_context?.subject_name || "",
-        grade: packageData.curriculum_context?.form_level || "",
+        grade: packageData.lesson?.year_level || packageData.curriculum_context?.form_level || "Tahun 1",
         topic: packageData.curriculum_context?.topic_name || "",
-        title: packageData.lesson?.topic_name || packageData.curriculum_context?.topic_name || "",
-        sp_code: packageData.lesson?.sp_code || "",
+        title:
+          packageData.lesson?.topic_name ||
+          packageData.lesson?.title ||
+          packageData.curriculum_context?.topic_name ||
+          "",
+        sp_code:
+          packageData.lesson?.sp_code ||
+          packageData.curriculum_context?.learning_standard_code ||
+          "",
+        sk_code: packageData.lesson?.sk_code || "",
         mascot: "Suku Penyu"
       },
       blocks: sortedBlocks.map((b, idx) => ({
@@ -403,6 +417,11 @@ export default function LessonPage() {
   // isV2Lesson & v2LessonData are computed via useMemo above.
   // ──────────────────────────────────────────────────────────────
   if (isV2Lesson && v2LessonData?.blocks?.length > 0) {
+    const siblingLessons = Array.isArray(packageData?.sibling_lessons)
+      ? packageData.sibling_lessons
+      : [];
+    const activeLessonId = packageData?.lesson?.id || lessonIdParam;
+
     return (
       <div className="min-h-screen bg-[#F7F5EE] text-[#14261D] pb-16">
         {isPreviewMode && (
@@ -411,16 +430,49 @@ export default function LessonPage() {
           </div>
         )}
         <div className="max-w-3xl mx-auto px-4 pt-5 pb-2">
-          <button
-            type="button"
-            onClick={() => navigate(`/study/${subjectId || ""}`)}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4B5F53] hover:text-[#0F5132] mb-4 transition-colors"
-          >
-            <ArrowLeft className="w-4 h-4" /> Kembali ke Senarai Topik
-          </button>
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <button
+              type="button"
+              onClick={() => navigate(`/study/${subjectId || ""}`)}
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4B5F53] hover:text-[#0F5132] transition-colors"
+            >
+              <ArrowLeft className="w-4 h-4" /> Kembali ke Senarai Topik
+            </button>
+
+            {siblingLessons.length > 1 && (
+              <div className="flex flex-wrap items-center gap-1.5">
+                {siblingLessons.map((sib, idx) => {
+                  const isCurrent = sib.id === activeLessonId;
+                  const label = sib.sp_code ? `SP ${sib.sp_code}` : `Subtopik ${idx + 1}`;
+                  return (
+                    <button
+                      key={sib.id}
+                      type="button"
+                      onClick={() =>
+                        navigate(
+                          `/study/${subjectId || ""}/${topicId || ""}?lessonId=${sib.id}${
+                            isPreviewMode ? "&preview=true" : ""
+                          }`
+                        )
+                      }
+                      className={`px-2.5 py-1 rounded-lg border text-[11px] font-semibold transition-colors ${
+                        isCurrent
+                          ? "bg-[#0F5132] border-[#0F5132] text-white"
+                          : "bg-white border-[#DCD7C8] text-[#4B5F53] hover:border-[#0F5132] hover:text-[#0F5132]"
+                      }`}
+                      title={sib.title || label}
+                    >
+                      {label}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </div>
           <LessonShellRenderer
             lessonShell={v2LessonData}
             studentName={studentName}
+            enableVisualDiagnostics={isPreviewMode}
           onLessonComplete={async (result) => {
             if (!isPreviewMode) {
               const studentId = await getActiveStudentId();
@@ -472,6 +524,50 @@ export default function LessonPage() {
           isVisible={tutorVisible}
           onClose={() => setTutorVisible(false)}
         />
+        <AnimatePresence>
+          {showCelebration && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="fixed inset-0 z-50 bg-[#0B1F16]/75 backdrop-blur-sm flex items-center justify-center p-4"
+            >
+              <motion.div
+                initial={{ scale: 0.9, y: 20 }}
+                animate={{ scale: 1, y: 0 }}
+                className="bg-white border border-[#D8D3C4] rounded-3xl p-7 max-w-md w-full text-center space-y-5 shadow-2xl"
+              >
+                <div className="w-16 h-16 rounded-2xl bg-[#EBF5EE] border border-[#C5E0CE] mx-auto flex items-center justify-center">
+                  <Trophy className="w-8 h-8 text-[#0F5132]" />
+                </div>
+                <div className="space-y-1.5">
+                  <h2 className="text-2xl font-extrabold text-[#14261D]">
+                    Tahniah, {studentName}!
+                  </h2>
+                  <p className="text-sm text-[#4B5F53]">
+                    Semua nota dan aktiviti untuk pelajaran ini berjaya diselesaikan.
+                  </p>
+                </div>
+                <div className="flex gap-3 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => setShowCelebration(false)}
+                    className="flex-1 h-11 rounded-xl border border-[#D8D3C4] bg-[#F7F5EE] hover:bg-[#EDE9DC] text-[#3A4D43] text-xs font-semibold transition-colors"
+                  >
+                    Semak Nota Semula
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => navigate(`/study/${subjectId || ""}`)}
+                    className="flex-1 h-11 rounded-xl bg-[#0F5132] hover:bg-[#0B3F27] text-white text-xs font-semibold transition-colors"
+                  >
+                    Kembali ke Senarai Topik
+                  </button>
+                </div>
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     );
   }

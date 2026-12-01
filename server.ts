@@ -5,7 +5,7 @@ import express from "express";
 import type { Request, Response } from "express";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { GoogleGenAI } from "@google/genai";
+import { GoogleGenAI, Type } from "@google/genai";
 import {
   formatMalaySpeechText,
   MALAY_TEACHER_PRONUNCIATION_RULE,
@@ -20,7 +20,12 @@ const IS_PROD = process.env.NODE_ENV === "production";
 const TTS_MODEL = "gemini-3.8-flash-tts";
 const TTS_FALLBACK_MODEL = "gemini-3.8-flash-lite-tts";
 const DRAFT_MODEL = "gemini-4-hydrogen";
-const MODEL_QUEUE = ["gemini-4-hydrogen", "gemini-3.1-flash-lite", "gemini-3.8-flash"];
+const MODEL_RETRY_ATTEMPTS = [
+  { model: "gemini-4-hydrogen", delayMs: 0 },
+  { model: "gemini-3.1-flash-lite", delayMs: 500 },
+  { model: "gemini-4-hydrogen", delayMs: 1400 },
+  { model: "gemini-3.1-flash-lite", delayMs: 2200 },
+];
 const TTS_CACHE_VERSION = "my-v4";
 const MAX_TEXT_LENGTH = 1200;
 const MAX_CACHE_ENTRIES = 80;
@@ -352,11 +357,13 @@ async function startServer() {
           ? body.systemInstruction.trim()
           : "Anda ialah Pakar Kurikulum KPM (KSSR Semakan & KSSM Malaysia) dan Pereka Instruksional StudyQuest AI. Sentiasa pulangkan objek JSON yang sah sahaja dalam Bahasa Melayu Malaysia yang tepat, mesra murid, visual-first, dan selaras 100% dengan DSKP rasmi.";
 
-      const modelQueue = MODEL_QUEUE;
       let lastErr: unknown;
 
-      for (let i = 0; i < modelQueue.length; i++) {
-        const activeModel = modelQueue[i];
+      for (let i = 0; i < MODEL_RETRY_ATTEMPTS.length; i++) {
+        const { model: activeModel, delayMs } = MODEL_RETRY_ATTEMPTS[i];
+        if (delayMs > 0) {
+          await new Promise((resolve) => setTimeout(resolve, delayMs));
+        }
         try {
           const response = await ai.models.generateContent({
             model: activeModel,
@@ -409,12 +416,11 @@ async function startServer() {
             status === 500 ||
             status === 503 ||
             status === 0 ||
-            /404|429|503|UNAVAILABLE|NOT_FOUND|RESOURCE_EXHAUSTED|quota|limit/i.test(msg);
-          if (i < modelQueue.length - 1 && retryable) {
+            /404|429|503|UNAVAILABLE|NOT_FOUND|RESOURCE_EXHAUSTED|high demand|quota|limit/i.test(msg);
+          if (i < MODEL_RETRY_ATTEMPTS.length - 1 && retryable) {
             console.warn(
-              `[/api/generate-lesson-draft] ${activeModel} gagal/sibuk (${status || msg}), beralih ke model seterusnya ${modelQueue[i + 1]}...`
+              `[/api/generate-lesson-draft] ${activeModel} gagal/sibuk (${status || msg}), cuba semula (${i + 2}/${MODEL_RETRY_ATTEMPTS.length})...`
             );
-            await new Promise((resolve) => setTimeout(resolve, 300));
             continue;
           }
           throw err;
@@ -442,11 +448,227 @@ async function startServer() {
         return;
       }
 
-      if (status === 429) {
+      if (status === 429 || /429|RESOURCE_EXHAUSTED|quota/i.test(message)) {
         res.status(429).json({
           success: false,
           code: "RATE_LIMITED",
-          error: "Had permintaan penjanaan AI dicapai seketika. Sila cuba lagi sebentar.",
+          error: "Had kuota atau kadar permintaan Gemini dicapai seketika (429). Sila tunggu sebentar dan cuba lagi.",
+        });
+        return;
+      }
+
+      if (status === 503 || /503|UNAVAILABLE|high demand/i.test(message)) {
+        res.status(503).json({
+          success: false,
+          code: "MODEL_OVERLOADED",
+          error: "Pelayan model Gemini sedang sibuk sementara akibat trafik tinggi (503, bukan isu habis token). Sila cuba jana semula sebentar lagi.",
+        });
+        return;
+      }
+
+      res.status(500).json({
+        success: false,
+        error: message,
+      });
+    }
+  });
+
+  // Penjana Ilustrasi SVG Tersuai Mengikut Gaya Visual & Konsep Blok (Server-side Gemini 4 Hydrogen)
+  const STYLE_SVG_DIRECTIVES: Record<string, string> = {
+    "3d_clay_pixar":
+      "Gaya 3D Animasi / Clay: gunakan <radialGradient> berbilang hentian, kilauan cahaya lembut (specular highlight ellipse putih separa lutsinar), sudut sangat bulat, dan bayang lembut <filter id='clayShadow'><feDropShadow dx='0' dy='6' stdDeviation='5' flood-opacity='0.18'/></filter> supaya setiap objek, guli, buah, dan lencana nombor kelihatan timbul seperti tanah liat 3D mesra kanak-kanak.",
+    watercolor_storybook:
+      "Gaya Cat Air Buku Cerita: latar krim hangat (#FFFDF7), sapuan warna organik lembut (opacity 0.25-0.45), garisan luar dakwat lembut (#2D4036 stroke-width='2.2' stroke-linecap='round'), dan suasana buku cerita sekolah rendah Malaysia yang mesra.",
+    flat_vector_textbook:
+      "Gaya Vektor Buku Teks KSSR: reka bentuk vektor rata moden yang kemas, susunan grid simetri yang jelas, warna ceria berbeza kontras tinggi, dan label nombor/simbol yang sangat tajam untuk buku teks Matematik sekolah rendah.",
+    crayon_pastel:
+      "Gaya Krayon & Pensel Warna: latar kertas bertekstur hangat (#FFFBF2), warna pastel ceria dengan garisan lakaran tangan yang mesra (stroke-linecap='round', aksen coretan krayon lembut), dan ilustrasi comel mesra murid Tahun 1.",
+    papercraft_collage:
+      "Gaya Kraf Kertas Berlapis: bentuk potongan kertas berlapis dengan kesan kedalaman bayang kertas (<feDropShadow dx='2' dy='4' stdDeviation='3' flood-opacity='0.2'/>), tepi potongan bersih, dan susunan kolaj diorama bilik darjah yang berwarna-warni."
+  };
+
+  function sanitizeGeneratedSvg(rawSvg: string, width: number, height: number): string | null {
+    if (!rawSvg || typeof rawSvg !== "string") return null;
+    const match = rawSvg.match(/<svg[\s\S]*<\/svg>/i);
+    if (!match) return null;
+
+    let svg = match[0]
+      .replace(/<script[\s\S]*?<\/script>/gi, "")
+      .replace(/<foreignObject[\s\S]*?<\/foreignObject>/gi, "")
+      .replace(/\son[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, "")
+      .replace(/(?:xlink:)?href\s*=\s*(?:"\s*(?:javascript:|https?:|\/\/)[^"]*"|'\s*(?:javascript:|https?:|\/\/)[^']*')/gi, "");
+
+    if (!/xmlns\s*=/i.test(svg)) {
+      svg = svg.replace(/<svg\b/i, '<svg xmlns="http://www.w3.org/2000/svg"');
+    }
+    if (!/viewBox\s*=/i.test(svg)) {
+      svg = svg.replace(/<svg\b/i, `<svg viewBox="0 0 ${width} ${height}"`);
+    }
+    return svg.trim();
+  }
+
+  app.post("/api/generate-block-image", async (req: Request, res: Response) => {
+    res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate");
+    try {
+      const body = req.body as {
+        prompt?: unknown;
+        subject?: unknown;
+        topic?: unknown;
+        visualStyleId?: unknown;
+        blockType?: unknown;
+        aspectRatio?: unknown;
+        sourceText?: unknown;
+        cardLabel?: unknown;
+        customInstruction?: unknown;
+      };
+
+      const prompt = typeof body?.prompt === "string" ? body.prompt.trim() : "";
+      const sourceText = typeof body?.sourceText === "string" ? body.sourceText.trim() : "";
+      if (!prompt && !sourceText) {
+        res.status(400).json({ success: false, error: "Prompt atau teks kad tidak boleh kosong." });
+        return;
+      }
+
+      const ai = getGenAIClient();
+      if (!ai) {
+        res.status(503).json({
+          success: false,
+          code: "MISSING_API_KEY",
+          error: "Kunci Gemini API belum ditetapkan di pelayan. Sila semak panel Settings > Secrets.",
+        });
+        return;
+      }
+
+      const styleId = typeof body?.visualStyleId === "string" ? body.visualStyleId : "watercolor_storybook";
+      const styleDirective = STYLE_SVG_DIRECTIVES[styleId] || STYLE_SVG_DIRECTIVES.watercolor_storybook;
+      const aspectRatio = body?.aspectRatio === "4:3" ? "4:3" : "16:9";
+      const width = aspectRatio === "4:3" ? 480 : 640;
+      const height = 360;
+
+      const svgSystemInstruction =
+        "Anda ialah Ilustrator Pendidikan KSSR Malaysia & Pereka Grafik SVG Pakar. Hasilkan satu ilustrasi SVG yang kaya, cantik, berwarna-warni, tepat secara matematik/kurikulum, dan sangat mesra kanak-kanak. Pulangkan JSON sah sahaja mengikut skema.";
+
+      const userPrompt = [
+        `Hasilkan ilustrasi SVG untuk kad pembelajaran '${typeof body?.cardLabel === "string" && body.cardLabel ? body.cardLabel : typeof body?.blockType === "string" ? body.blockType : "Blok Pelajaran"}'.`,
+        `Subjek: ${typeof body?.subject === "string" ? body.subject : "Matematik"}. Topik: ${typeof body?.topic === "string" ? body.topic : "Konsep KSSR"}.`,
+        sourceText ? `TEKS/NOTA SEBENAR KAD YANG MESTI DIGAMBARKAN: "${sourceText}"` : "",
+        typeof body?.customInstruction === "string" && body.customInstruction.trim()
+          ? `ARAHAN KHUSUS PENGGUNA: "${body.customInstruction.trim()}"`
+          : "",
+        prompt ? `Konteks & Elemen Visual: ${prompt}` : "",
+        `GAYA VISUAL PILIHAN: ${styleDirective}`,
+        `SPESIFIKASI TEKNIKAL SVG WAJIB:`,
+        `- Gunakan viewBox="0 0 ${width} ${height}" dan width="100%" height="100%".`,
+        `- Semua elemen mestilah berada kemas dalam kawasan selamat x: 24..${width - 24}, y: 24..${height - 24} supaya tiada apa-apa terpotong.`,
+        `- Jangan guna <script>, <foreignObject>, atau pautan imej luar.`,
+        `- Gambarkan kuantiti, objek (cth: guli berkilat, epal, blok, bakul), nombor, dan simbol perbandingan (<, >, =) yang TEPAT dengan teks nota sebenar kad — JANGAN lukis benda yang menyimpang daripada maksud teks!`,
+        `- Gunakan font sans-serif yang besar dan mudah dibaca untuk nombor/simbol/label ringkas Bahasa Melayu jika relevan.`
+      ]
+        .filter(Boolean)
+        .join("\n");
+
+      let lastErr: unknown;
+      for (let i = 0; i < MODEL_RETRY_ATTEMPTS.length; i++) {
+        const { model: activeModel, delayMs } = MODEL_RETRY_ATTEMPTS[i];
+        if (delayMs > 0) {
+          await new Promise((resolve) => setTimeout(resolve, delayMs));
+        }
+        try {
+          const response = await ai.models.generateContent({
+            model: activeModel,
+            contents: userPrompt,
+            config: {
+              systemInstruction: svgSystemInstruction,
+              responseMimeType: "application/json",
+              responseSchema: {
+                type: Type.OBJECT,
+                properties: {
+                  svg: {
+                    type: Type.STRING,
+                    description: "Kod SVG lengkap bermula dengan <svg dan berakhir dengan </svg>."
+                  },
+                  summary: {
+                    type: Type.STRING,
+                    description: "Ringkasan ringkas elemen yang dilukis dalam Bahasa Melayu."
+                  }
+                },
+                required: ["svg"]
+              }
+            }
+          });
+
+          const rawText = (response.text ?? "").trim();
+          const parsed = JSON.parse(rawText) as { svg?: string; summary?: string };
+          const cleanSvg = sanitizeGeneratedSvg(parsed?.svg || "", width, height);
+          if (!cleanSvg) {
+            throw new Error("Ilustrasi SVG yang dijana tidak lengkap.");
+          }
+
+          const dataUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(cleanSvg)}`;
+          res.json({
+            success: true,
+            url: dataUrl,
+            model: activeModel,
+            format: "svg",
+            summary: parsed?.summary || ""
+          });
+          return;
+        } catch (err: unknown) {
+          lastErr = err;
+          const status =
+            typeof err === "object" && err !== null && "status" in err
+              ? Number((err as { status?: number }).status)
+              : 0;
+          const msg = err instanceof Error ? err.message : String(err);
+          const retryable =
+            status === 404 ||
+            status === 429 ||
+            status === 500 ||
+            status === 503 ||
+            status === 0 ||
+            /404|429|503|UNAVAILABLE|NOT_FOUND|RESOURCE_EXHAUSTED|high demand|quota|limit/i.test(msg);
+          if (i < MODEL_RETRY_ATTEMPTS.length - 1 && retryable) {
+            continue;
+          }
+          throw err;
+        }
+      }
+      throw lastErr;
+    } catch (err: unknown) {
+      const status =
+        typeof err === "object" && err !== null && "status" in err
+          ? Number((err as { status?: number }).status)
+          : 500;
+      const message =
+        err instanceof Error ? err.message : "Gagal menjana ilustrasi blok.";
+      console.error("[/api/generate-block-image] Error:", message);
+
+      if (
+        status === 403 ||
+        /API_KEY|API key|PERMISSION_DENIED|UNAUTHENTICATED/i.test(message)
+      ) {
+        res.status(status === 403 ? 403 : 400).json({
+          success: false,
+          code: "API_KEY_ERROR",
+          error: "Akses Gemini API ditolak. Sila semak kunci API di panel Settings > Secrets.",
+        });
+        return;
+      }
+
+      if (status === 429 || /429|RESOURCE_EXHAUSTED|quota/i.test(message)) {
+        res.status(429).json({
+          success: false,
+          code: "RATE_LIMITED",
+          error: "Had kuota atau kadar permintaan Gemini dicapai seketika (429). Sila tunggu sebentar dan cuba lagi.",
+        });
+        return;
+      }
+
+      if (status === 503 || /503|UNAVAILABLE|high demand/i.test(message)) {
+        res.status(503).json({
+          success: false,
+          code: "MODEL_OVERLOADED",
+          error: "Pelayan model Gemini sedang sibuk sementara akibat trafik tinggi (503, bukan isu habis token). Sila cuba jana semula sebentar lagi.",
         });
         return;
       }

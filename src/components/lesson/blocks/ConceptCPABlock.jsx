@@ -8,6 +8,11 @@ import { Button } from "@/components/ui/button";
 import { personalize } from "@/lib/personalize";
 import MathVisualDiagram from "../MathVisualDiagram";
 import TeacherVoiceButton from "../TeacherVoiceButton";
+import VisualDiagnosticsOverlay from "../VisualDiagnosticsOverlay";
+import FlashcardVisual from "../FlashcardVisual";
+import CustomBlockImageFrame from "../CustomBlockImageFrame";
+import { extractCpaPhaseDiagnostics } from "@/utils/visualDiagnosticsExtractor";
+import { useBlockVisualActions } from "../useBlockVisualActions";
 
 const CPA_PHASES = [
   {
@@ -38,9 +43,16 @@ export default function ConceptCPABlock({
   studentName,
   ageTier,
   onComplete,
-  isCompleted
+  isCompleted,
+  onUpdateContent,
+  showVisualDiagnostics = false,
+  lessonMeta = {}
 }) {
   const [activePhase, setActivePhase] = useState(0);
+  const { generatingKey, notices, regenerate, reset } = useBlockVisualActions({
+    lessonMeta,
+    onUpdateContent
+  });
 
   const bodyTextClass = ageTier?.bodyTextClass || "text-base leading-relaxed";
   const headingTextClass = ageTier?.headingTextClass || "text-base sm:text-lg font-bold";
@@ -100,6 +112,57 @@ export default function ConceptCPABlock({
               )}`
             : "";
         const narration = `${titleText}. ${explanationText}. ${keyTermText}`;
+        const phaseTargetKey = `cpa_${phase.key}`;
+        const diagnostics = showVisualDiagnostics
+          ? extractCpaPhaseDiagnostics(phase.key, phaseContent, lessonMeta)
+          : null;
+
+        const renderPhaseOverlay = (variant) => (
+          <VisualDiagnosticsOverlay
+            variant={variant}
+            diagnostics={diagnostics}
+            lessonMeta={lessonMeta}
+            isGenerating={generatingKey === phaseTargetKey}
+            generationNotice={notices[phaseTargetKey]}
+            onRegenerateImage={({ visualStyleId, customInstruction, prompt }) =>
+              regenerate({
+                targetKey: phaseTargetKey,
+                cardType: diagnostics?.cardType,
+                cardLabel: diagnostics?.cardLabel,
+                diagnostics,
+                sourceText: `${titleText} ${explanationText} ${phaseContent.key_term || ""} ${phaseContent.key_definition || ""}`,
+                visualStyleId,
+                customInstruction,
+                prompt,
+                applyPatch: (prev, res) => ({
+                  ...prev,
+                  [phase.key]: {
+                    ...(prev[phase.key] || {}),
+                    custom_image_url: res.url,
+                    visual_style: res.visualStyleId,
+                    custom_style_note: customInstruction,
+                    image_prompt_enriched: res.prompt
+                  }
+                })
+              })
+            }
+            onResetImage={() =>
+              reset({
+                targetKey: phaseTargetKey,
+                clearPatch: (prev) => ({
+                  ...prev,
+                  [phase.key]: {
+                    ...(prev[phase.key] || {}),
+                    custom_image_url: "",
+                    visual_style: "watercolor_storybook",
+                    custom_style_note: "",
+                    image_prompt_enriched: ""
+                  }
+                })
+              })
+            }
+          />
+        );
 
         return (
           <div key={phase.key} className="space-y-4">
@@ -121,10 +184,31 @@ export default function ConceptCPABlock({
                 )}
               </div>
 
-              {/* Gambarajah Visual Berwarna untuk fasa Konkrit & Bergambar */}
-              {phaseContent.visual && (
-                <div className="pt-0.5">
-                  <MathVisualDiagram visual={phaseContent.visual} />
+              {/* Gambarajah Visual Berwarna atau Ilustrasi AI Tersuai untuk fasa Konkrit, Bergambar & Abstrak */}
+              {(phaseContent.custom_image_url || phaseContent.visual || phase.key === "abstract") && (
+                <div className="pt-0.5 relative">
+                  {phaseContent.custom_image_url ? (
+                    <CustomBlockImageFrame
+                      imageUrl={phaseContent.custom_image_url}
+                      visualStyleId={phaseContent.visual_style}
+                      alt={titleText}
+                    />
+                  ) : phaseContent.visual ? (
+                    <MathVisualDiagram
+                      visual={phaseContent.visual}
+                      contextText={`${titleText} ${explanationText}`}
+                    />
+                  ) : (
+                    <div className="p-3 bg-white border border-[#DCE5DF] rounded-xl">
+                      <FlashcardVisual
+                        symbol={phaseContent.key_term || ""}
+                        term={titleText}
+                        definition={`${explanationText} ${phaseContent.key_definition || ""}`}
+                        accent="emerald"
+                      />
+                    </div>
+                  )}
+                  {showVisualDiagnostics && renderPhaseOverlay("diagram")}
                 </div>
               )}
 
@@ -143,6 +227,12 @@ export default function ConceptCPABlock({
                   </p>
                 </div>
               )}
+
+              {showVisualDiagnostics &&
+                !phaseContent.custom_image_url &&
+                !phaseContent.visual &&
+                phase.key !== "abstract" &&
+                renderPhaseOverlay("card")}
             </div>
 
             {idx < CPA_PHASES.length - 1 ? (

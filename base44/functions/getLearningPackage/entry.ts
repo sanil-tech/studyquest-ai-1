@@ -66,11 +66,24 @@ Deno.serve(async (req) => {
     }
 
     let lesson: any = null;
+    let topicLessons: any[] = [];
     if (lessonIdToFetch) {
       lesson = await db.entities.Lesson.get(lessonIdToFetch).catch(() => null);
+      if (lesson?.topic_id) {
+        topicLessons = await db.entities.Lesson.filter({ topic_id: lesson.topic_id }).catch(() => []);
+      }
     } else if (topicIdParam) {
-      const lessons = await db.entities.Lesson.filter({ topic_id: topicIdParam }).catch(() => []);
-      lesson = lessons && lessons.length > 0 ? lessons[0] : null;
+      topicLessons = await db.entities.Lesson.filter({ topic_id: topicIdParam }).catch(() => []);
+      const publishedLessons = (topicLessons || []).filter(
+        (l: any) => l.content_status === "published" || Boolean(l.published_version_id)
+      );
+      if (publishedLessons.length > 0) {
+        lesson = publishedLessons[0];
+      } else if (isPreviewParam && canPreviewDrafts) {
+        lesson = topicLessons && topicLessons.length > 0 ? topicLessons[0] : null;
+      } else {
+        lesson = topicLessons && topicLessons.length > 0 ? topicLessons[0] : null;
+      }
     }
 
     if (!lesson && !targetVersionObj) {
@@ -652,15 +665,26 @@ Deno.serve(async (req) => {
         subject_name: subject?.name || lesson.subject_name || '',
         topic_id: topic?.id || lesson.topic_id || '',
         topic_name: topic?.name || lesson.topic_name || '',
-        form_level: topic?.form_level || studentUser?.education_level || 'Tahun 1',
-        learning_standard_code: learningStandard?.code || '',
+        form_level: publishedVersion.year_level || topic?.form_level || studentUser?.education_level || 'Tahun 1',
+        learning_standard_code: learningStandard?.code || lesson.sp_code || publishedVersion.sp_code || '',
         learning_standard_description: learningStandard?.description || ''
       },
       lesson: {
         id: lessonId,
-        title: lesson.title || topic?.name || 'Pelajaran',
+        title: lesson.topic_name || lesson.title || topic?.name || 'Pelajaran',
+        topic_name: lesson.topic_name || topic?.name || '',
+        sp_code: lesson.sp_code || publishedVersion.sp_code || '',
+        sk_code: publishedVersion.sk_code || '',
+        year_level: publishedVersion.year_level || topic?.form_level || '',
         status: publishedVersion.status || 'draft'
       },
+      sibling_lessons: (topicLessons || [])
+        .filter((l: any) => l.content_status === "published" || Boolean(l.published_version_id))
+        .map((l: any) => ({
+          id: l.id,
+          title: l.topic_name || l.title || '',
+          sp_code: l.sp_code || ''
+        })),
       version: {
         id: versionId,
         version_number: publishedVersion.version_number || 1,

@@ -4,7 +4,7 @@
 // Tema: Botanical Ivory & Deep Forest Emerald — tenang, jelas, dan mesra kanak-kanak
 
 import React, { useState, useMemo, useCallback, useEffect } from "react";
-import { ChevronLeft, ChevronRight, CheckCircle2, Volume2 } from "lucide-react";
+import { ChevronLeft, ChevronRight, CheckCircle2, Volume2, ScanSearch } from "lucide-react";
 import { getAgeTier } from "@/lib/ageTierConfig";
 import {
   TEACHER_VOICES,
@@ -83,14 +83,67 @@ export default function LessonShellRenderer({
   studentName = "Adik",
   onBlockComplete,
   onLessonComplete,
-  onMistake
+  onMistake,
+  onUpdateLesson,
+  enableVisualDiagnostics = false,
+  visualDiagnostics,
+  onToggleVisualDiagnostics
 }) {
-  const lessonShell = lessonShellProp || lesson;
+  const incomingLesson = lessonShellProp || lesson;
+  const [localLesson, setLocalLesson] = useState(incomingLesson);
   const [currentStageIdx, setCurrentStageIdx] = useState(0);
   const [completedBlocks, setCompletedBlocks] = useState(new Set());
   const [totalXpEarned, setTotalXpEarned] = useState(0);
   const [totalCoinsEarned, setTotalCoinsEarned] = useState(0);
+  const [internalDiagnostics, setInternalDiagnostics] = useState(false);
   const { voiceId, setVoiceId } = useTeacherVoice();
+
+  useEffect(() => {
+    setLocalLesson(incomingLesson);
+  }, [incomingLesson]);
+
+  const lessonShell = localLesson;
+
+  const isDiagnosticsControlled = typeof visualDiagnostics === "boolean";
+  const showVisualDiagnostics = enableVisualDiagnostics
+    ? isDiagnosticsControlled
+      ? visualDiagnostics
+      : internalDiagnostics
+    : false;
+
+  const handleToggleDiagnostics = () => {
+    if (!enableVisualDiagnostics) return;
+    if (onToggleVisualDiagnostics) {
+      onToggleVisualDiagnostics(!showVisualDiagnostics);
+    } else {
+      setInternalDiagnostics((prev) => !prev);
+    }
+  };
+
+  const handleUpdateBlockContent = useCallback(
+    (blockType, blockOrder, updater) => {
+      setLocalLesson((prevLesson) => {
+        if (!prevLesson) return prevLesson;
+        const prevBlocks = Array.isArray(prevLesson.blocks) ? prevLesson.blocks : [];
+        const nextBlocks = prevBlocks.map((b) => {
+          if (b.block_type === blockType && b.block_order === blockOrder) {
+            const nextContent =
+              typeof updater === "function"
+                ? updater(b.content || {})
+                : { ...(b.content || {}), ...updater };
+            return { ...b, content: nextContent };
+          }
+          return b;
+        });
+        const nextLesson = { ...prevLesson, blocks: nextBlocks };
+        if (onUpdateLesson) {
+          onUpdateLesson(nextLesson);
+        }
+        return nextLesson;
+      });
+    },
+    [onUpdateLesson]
+  );
 
   const blocks = useMemo(() => lessonShell?.blocks || [], [lessonShell]);
   const meta = lessonShell?.meta || lessonShell?.metadata || {};
@@ -244,29 +297,47 @@ export default function LessonShellRenderer({
               <span aria-hidden="true">·</span>
               <span>+{totalCoinsEarned} Syiling</span>
             </div>
-            <div
-              className="inline-flex items-center gap-1 p-0.5 rounded-lg bg-[#F4F2EA] border border-[#E5E1D6]"
-              role="group"
-              aria-label="Pilih Suara Guru"
-            >
-              <Volume2 className="w-3.5 h-3.5 text-[#0F5132] ml-1.5 mr-0.5 shrink-0" />
-              {TEACHER_VOICES.map((voice) => {
-                const active = voiceId === voice.id;
-                return (
-                  <button
-                    key={voice.id}
-                    type="button"
-                    onClick={() => setVoiceId(voice.id)}
-                    className={`px-2 py-1 rounded-md text-[11px] font-semibold transition-colors ${
-                      active
-                        ? "bg-white text-[#0F5132] shadow-sm"
-                        : "text-[#5C6F64] hover:text-[#14261D]"
-                    }`}
-                  >
-                    {voice.name}
-                  </button>
-                );
-              })}
+            <div className="flex flex-wrap items-center justify-end gap-2">
+              {enableVisualDiagnostics && (
+                <button
+                  type="button"
+                  onClick={handleToggleDiagnostics}
+                  aria-pressed={showVisualDiagnostics}
+                  className={`px-2.5 py-1 rounded-lg border text-[11px] font-semibold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors ${
+                    showVisualDiagnostics
+                      ? "bg-[#0B1210] border-[#0F5132] text-[#34D399]"
+                      : "bg-[#F4F2EA] border-[#D8D3C4] text-[#3A4D43] hover:border-[#0F5132] hover:text-[#0F5132]"
+                  }`}
+                >
+                  <ScanSearch className="w-3.5 h-3.5 shrink-0" />
+                  <span>Visual Diagnostics</span>
+                </button>
+              )}
+
+              <div
+                className="inline-flex items-center gap-1 p-0.5 rounded-lg bg-[#F4F2EA] border border-[#E5E1D6]"
+                role="group"
+                aria-label="Pilih Suara Guru"
+              >
+                <Volume2 className="w-3.5 h-3.5 text-[#0F5132] ml-1.5 mr-0.5 shrink-0" />
+                {TEACHER_VOICES.map((voice) => {
+                  const active = voiceId === voice.id;
+                  return (
+                    <button
+                      key={voice.id}
+                      type="button"
+                      onClick={() => setVoiceId(voice.id)}
+                      className={`px-2 py-1 rounded-md text-[11px] font-semibold transition-colors ${
+                        active
+                          ? "bg-white text-[#0F5132] shadow-sm"
+                          : "text-[#5C6F64] hover:text-[#14261D]"
+                      }`}
+                    >
+                      {voice.name}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           </div>
         </div>
@@ -346,6 +417,11 @@ export default function LessonShellRenderer({
               isCompleted={isCompleted}
               onComplete={() => handleCompleteBlock(block)}
               onMistake={onMistake}
+              onUpdateContent={(updater) =>
+                handleUpdateBlockContent(block.block_type, block.block_order, updater)
+              }
+              showVisualDiagnostics={showVisualDiagnostics}
+              lessonMeta={meta}
             />
           );
         })}

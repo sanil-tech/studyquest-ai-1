@@ -368,11 +368,11 @@ export default function AdminContentStudio() {
     });
   };
 
-  // Kemas kini cache sesi apabila admin menyunting draf AI
+  // Kemas kini cache sesi apabila admin menyunting draf AI atau modul kurasi
   const handleActiveLessonChange = (updated) => {
     setActiveLesson(updated);
     const key = updated?.subtopic_key || selectedSubtopic?.key;
-    if (key && !updated?.is_curated_kssr) {
+    if (key) {
       setGeneratedBySubtopic((prev) => ({
         ...prev,
         [key]: updated
@@ -1339,6 +1339,8 @@ export default function AdminContentStudio() {
                     key={activeLesson?.id || activeMeta.sp_code}
                     lessonShell={activeLesson}
                     studentName="Aiman"
+                    enableVisualDiagnostics={true}
+                    onUpdateLesson={handleActiveLessonChange}
                     onLessonComplete={() => {
                       toast({
                         title: "Pratonton Selesai",

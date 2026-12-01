@@ -18,6 +18,10 @@
       "type": "string",
       "description": "Denormalized topic name for quick display"
     },
+    "sp_code": {
+      "type": "string",
+      "description": "DSKP Standard Pembelajaran code for subtopic matching"
+    },
     "video_url": {
       "type": "string",
       "description": "YouTube video URL for the lesson intro"

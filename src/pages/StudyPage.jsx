@@ -71,6 +71,7 @@ export default function StudyPage() {
 
   const [subjects, setSubjects] = useState([]);
   const [topics, setTopics] = useState([]);
+  const [publishedLessons, setPublishedLessons] = useState([]);
   const [selectedSubject, setSelectedSubject] = useState(null);
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -109,8 +110,12 @@ export default function StudyPage() {
 
           if (foundSubject) {
             setSelectedSubject(foundSubject);
-            const topicList = await base44.entities.Topic.filter({ subject_id: foundSubject.id });
+            const [topicList, lessonList] = await Promise.all([
+              base44.entities.Topic.filter({ subject_id: foundSubject.id }).catch(() => []),
+              base44.entities.Lesson.filter({ content_status: "published" }).catch(() => []),
+            ]);
             setTopics(topicList || []);
+            setPublishedLessons(lessonList || []);
           }
         }
       } catch (err) {
@@ -132,12 +137,36 @@ export default function StudyPage() {
     return topics.filter((t) => matchesEducationLevel(studentLevel, t.form_level));
   }, [topics, user, hasStudentLevel, studentLevel]);
 
+  const publishedLessonsByTopic = useMemo(() => {
+    const map = {};
+    (publishedLessons || []).forEach((les) => {
+      if (!les?.topic_id) return;
+      if (les.content_status !== "published" && !les.published_version_id) return;
+      if (!map[les.topic_id]) map[les.topic_id] = [];
+      map[les.topic_id].push(les);
+    });
+    Object.keys(map).forEach((tid) => {
+      map[tid].sort((a, b) =>
+        String(a.sp_code || a.topic_name || "").localeCompare(
+          String(b.sp_code || b.topic_name || ""),
+          undefined,
+          { numeric: true }
+        )
+      );
+    });
+    return map;
+  }, [publishedLessons]);
+
   const handleSelectSubject = async (sub) => {
     setSelectedSubject(sub);
     setLoading(true);
     try {
-      const topicList = await base44.entities.Topic.filter({ subject_id: sub.id });
+      const [topicList, lessonList] = await Promise.all([
+        base44.entities.Topic.filter({ subject_id: sub.id }).catch(() => []),
+        base44.entities.Lesson.filter({ content_status: "published" }).catch(() => []),
+      ]);
       setTopics(topicList || []);
+      setPublishedLessons(lessonList || []);
     } catch (e) {
       console.error(e);
     } finally {
@@ -377,38 +406,111 @@ export default function StudyPage() {
         </div>
       ) : (
         <div className="bg-white rounded-2xl border border-[#DEE3D8] divide-y divide-[#EDF1EA] overflow-hidden">
-          {filteredTopics.map((topic, i) => (
-            <motion.div
-              key={topic.id}
-              initial={{ opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.03 }}
-            >
-              <Link
-                to={`/study/${selectedSubject.id}/${topic.id}`}
-                className="flex items-center justify-between gap-4 p-4 sm:p-5 hover:bg-[#F5F8F4] transition-colors group"
-              >
-                <div className="flex items-center gap-4 min-w-0">
-                  <div className="w-10 h-10 rounded-xl bg-[#EDF4F0] text-[#133E30] font-mono text-sm font-bold flex items-center justify-center shrink-0 tabular-metric">
-                    {String(i + 1).padStart(2, "0")}
-                  </div>
-                  <div className="min-w-0">
-                    <h3 className="font-heading font-bold text-sm sm:text-base text-[#10261F] group-hover:text-[#133E30] transition-colors truncate">
-                      {topic.name}
-                    </h3>
-                    <p className="text-xs text-[#647971] mt-0.5">
-                      {topic.form_level || studentLevelDisplay} · {selectedSubject.name}
-                    </p>
-                  </div>
-                </div>
+          {filteredTopics.map((topic, i) => {
+            const topicLessons = publishedLessonsByTopic[topic.id] || [];
+            const singleLesson = topicLessons.length === 1 ? topicLessons[0] : null;
+            const hasMultipleSubtopics = topicLessons.length > 1;
 
-                <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#133E30] group-hover:bg-[#1B5441] text-white font-semibold text-xs shrink-0 whitespace-nowrap transition-colors">
-                  <Play className="w-3 h-3 fill-current" />
-                  <span>Mula Bab</span>
-                </span>
-              </Link>
-            </motion.div>
-          ))}
+            if (hasMultipleSubtopics) {
+              return (
+                <motion.div
+                  key={topic.id}
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: i * 0.03 }}
+                  className="p-4 sm:p-5 space-y-3"
+                >
+                  <div className="flex items-center justify-between gap-4">
+                    <div className="flex items-center gap-4 min-w-0">
+                      <div className="w-10 h-10 rounded-xl bg-[#EDF4F0] text-[#133E30] font-mono text-sm font-bold flex items-center justify-center shrink-0 tabular-metric">
+                        {String(i + 1).padStart(2, "0")}
+                      </div>
+                      <div className="min-w-0">
+                        <h3 className="font-heading font-bold text-sm sm:text-base text-[#10261F] truncate">
+                          {topic.name}
+                        </h3>
+                        <p className="text-xs text-[#647971] mt-0.5">
+                          {topic.form_level || studentLevelDisplay} · {selectedSubject.name} ·{" "}
+                          <span className="font-semibold text-[#133E30]">
+                            {topicLessons.length} subtopik diterbitkan
+                          </span>
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="pl-0 sm:pl-14 space-y-2">
+                    {topicLessons.map((les, idx) => {
+                      const rawTitle = String(les.topic_name || les.title || `Subtopik ${idx + 1}`);
+                      const cleanTitle = rawTitle.startsWith(`${topic.name} — `)
+                        ? rawTitle.slice(topic.name.length + 3)
+                        : rawTitle;
+                      return (
+                        <Link
+                          key={les.id}
+                          to={`/study/${selectedSubject.id}/${topic.id}?lessonId=${les.id}`}
+                          className="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-[#F7F9F5] hover:bg-[#EDF4F0] border border-[#E2E9DE] transition-colors group"
+                        >
+                          <div className="min-w-0">
+                            <p className="text-xs sm:text-sm font-semibold text-[#10261F] group-hover:text-[#133E30] truncate">
+                              {cleanTitle}
+                            </p>
+                            {les.sp_code && (
+                              <p className="text-[11px] font-mono text-[#4B6359] mt-0.5">
+                                SP {les.sp_code}
+                              </p>
+                            )}
+                          </div>
+                          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#133E30] group-hover:bg-[#1B5441] text-white font-semibold text-xs shrink-0 whitespace-nowrap transition-colors">
+                            <Play className="w-3 h-3 fill-current" />
+                            <span>Mula Nota</span>
+                          </span>
+                        </Link>
+                      );
+                    })}
+                  </div>
+                </motion.div>
+              );
+            }
+
+            const targetUrl = singleLesson
+              ? `/study/${selectedSubject.id}/${topic.id}?lessonId=${singleLesson.id}`
+              : `/study/${selectedSubject.id}/${topic.id}`;
+
+            return (
+              <motion.div
+                key={topic.id}
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: i * 0.03 }}
+              >
+                <Link
+                  to={targetUrl}
+                  className="flex items-center justify-between gap-4 p-4 sm:p-5 hover:bg-[#F5F8F4] transition-colors group"
+                >
+                  <div className="flex items-center gap-4 min-w-0">
+                    <div className="w-10 h-10 rounded-xl bg-[#EDF4F0] text-[#133E30] font-mono text-sm font-bold flex items-center justify-center shrink-0 tabular-metric">
+                      {String(i + 1).padStart(2, "0")}
+                    </div>
+                    <div className="min-w-0">
+                      <h3 className="font-heading font-bold text-sm sm:text-base text-[#10261F] group-hover:text-[#133E30] transition-colors truncate">
+                        {topic.name}
+                      </h3>
+                      <p className="text-xs text-[#647971] mt-0.5">
+                        {topic.form_level || studentLevelDisplay} · {selectedSubject.name}
+                        {singleLesson?.sp_code ? ` · SP ${singleLesson.sp_code}` : ""}
+                      </p>
+                    </div>
+                  </div>
+
+                  <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#133E30] group-hover:bg-[#1B5441] text-white font-semibold text-xs shrink-0 whitespace-nowrap transition-colors">
+                    <Play className="w-3 h-3 fill-current" />
+                    <span>Mula Bab</span>
+                  </span>
+                </Link>
+              </motion.div>
+            );
+          })}
         </div>
       )}
     </div>

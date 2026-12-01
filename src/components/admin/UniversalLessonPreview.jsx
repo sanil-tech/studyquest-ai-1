@@ -13,12 +13,15 @@ import {
   Code,
   Eye,
   CheckCircle2,
-  Sparkles
+  Sparkles,
+  ScanSearch
 } from "lucide-react";
 import { getWidgetComponent } from "@/lib/widgetRegistry";
 import BlockRenderer from "@/components/lesson/BlockRenderer";
 import LessonShellRenderer from "@/components/lesson/LessonShellRenderer";
 import Flashcards from "@/components/lesson/Flashcards";
+import VisualDiagnosticsOverlay from "@/components/lesson/VisualDiagnosticsOverlay";
+import { extractLegacySceneDiagnostics } from "@/utils/visualDiagnosticsExtractor";
 import confetti from "canvas-confetti";
 import { sanitizeStudentText } from "@/lib/sanitizeStudentText";
 import { formatMalaySpeechText } from "@/lib/malaySpeechFormatter";
@@ -411,6 +414,7 @@ function RewardScene({ data, lessonPackage, onReviewSubtopic, devView = false })
 export default function UniversalLessonPreview({ lessonPackage, previewMode = true }) {
   const [deviceFrame, setDeviceFrame] = useState("mobile"); // "mobile" | "tablet"
   const [devView, setDevView] = useState(false);
+  const [visualDiagnostics, setVisualDiagnostics] = useState(false);
   const [sceneIndex, setSceneIndex] = useState(0);
 
   const stepsList = useMemo(() => {
@@ -488,10 +492,25 @@ export default function UniversalLessonPreview({ lessonPackage, previewMode = tr
             </button>
           </div>
 
+          {/* Visual Diagnostics Toggle */}
+          <button
+            type="button"
+            onClick={() => setVisualDiagnostics((prev) => !prev)}
+            aria-pressed={visualDiagnostics}
+            className={`px-3 py-1.5 rounded-xl border text-[10px] font-bold flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-all ${
+              visualDiagnostics
+                ? "bg-[#0F5132] text-[#A7F3D0] border-[#34D399]"
+                : "bg-stone-950 text-stone-300 border-stone-800 hover:text-white"
+            }`}
+          >
+            <ScanSearch className="w-3.5 h-3.5 shrink-0" />
+            <span>Visual Diagnostics</span>
+          </button>
+
           {/* Dev View Toggle */}
           <button
             onClick={() => setDevView(!devView)}
-            className={`px-3 py-1.5 rounded-xl border text-[10px] font-bold flex items-center gap-1 transition-all ${
+            className={`px-3 py-1.5 rounded-xl border text-[10px] font-bold flex items-center gap-1 whitespace-nowrap shrink-0 transition-all ${
               devView ? "bg-indigo-600 text-white border-indigo-400" : "bg-stone-950 text-stone-400 border-stone-800 hover:text-white"
             }`}
           >
@@ -542,6 +561,9 @@ export default function UniversalLessonPreview({ lessonPackage, previewMode = tr
             <LessonShellRenderer 
               lesson={lessonPackage.lesson || lessonPackage} 
               studentName="Murid Contoh" 
+              enableVisualDiagnostics={true}
+              visualDiagnostics={visualDiagnostics}
+              onToggleVisualDiagnostics={setVisualDiagnostics}
               onLessonComplete={() => {
                 confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
               }}
@@ -579,7 +601,7 @@ export default function UniversalLessonPreview({ lessonPackage, previewMode = tr
           </div>
 
           {/* MAIN SCENE CONTENT AREA */}
-          <div className="p-5 flex-1 overflow-y-auto bg-stone-950">
+          <div className="p-5 flex-1 overflow-y-auto bg-stone-950 space-y-4">
             {stepType === "BRIEFING" && <StoryScene data={currentScene} devView={devView} />}
             {(stepType === "ENGAGEMENT" || stepType === "LESSON") && <TeachingScene data={currentScene} devView={devView} />}
             {stepType === "PRACTICE" && <ActivityScene data={currentScene} devView={devView} />}
@@ -599,6 +621,13 @@ export default function UniversalLessonPreview({ lessonPackage, previewMode = tr
             {/* Fallback for other step types */}
             {!["BRIEFING", "ENGAGEMENT", "LESSON", "PRACTICE", "FLASHCARDS", "QUIZ", "REWARD"].includes(stepType) && (
               <BlockRenderer block={currentScene} studentName="Pelajar Cemerlang" />
+            )}
+
+            {visualDiagnostics && (
+              <VisualDiagnosticsOverlay
+                variant="card"
+                diagnostics={extractLegacySceneDiagnostics(stepType, currentScene, lessonPackage)}
+              />
             )}
           </div>
 

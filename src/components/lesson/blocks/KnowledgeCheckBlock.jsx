@@ -18,6 +18,10 @@ import { personalize } from "@/lib/personalize";
 import { stopTeacherVoice } from "@/lib/teacherVoice";
 import MathVisualDiagram from "../MathVisualDiagram";
 import TeacherVoiceButton from "../TeacherVoiceButton";
+import VisualDiagnosticsOverlay from "../VisualDiagnosticsOverlay";
+import CustomBlockImageFrame from "../CustomBlockImageFrame";
+import { extractKnowledgeCheckQuestionDiagnostics } from "@/utils/visualDiagnosticsExtractor";
+import { useBlockVisualActions } from "../useBlockVisualActions";
 
 function shuffleArray(list) {
   const arr = [...list];
@@ -126,8 +130,16 @@ export default function KnowledgeCheckBlock({
   ageTier,
   onComplete,
   isCompleted,
-  onMistake
+  onMistake,
+  onUpdateContent,
+  showVisualDiagnostics = false,
+  lessonMeta = {}
 }) {
+  const { generatingKey, notices, regenerate, reset } = useBlockVisualActions({
+    lessonMeta,
+    onUpdateContent
+  });
+
   const bankId = content.bank_id || "default_pbd";
   const defaultRoundSize = Number(content.quiz_round_size) || 5;
 
@@ -143,7 +155,11 @@ export default function KnowledgeCheckBlock({
       explanation: personalize(q.explanation || "", studentName),
       tpLevel: q.tp_level || "",
       misconceptionTag: q.misconception_tag || "",
-      visual: q.visual || null
+      visual: q.visual || null,
+      custom_image_url: q.custom_image_url || "",
+      visual_style: q.visual_style || "watercolor_storybook",
+      custom_style_note: q.custom_style_note || "",
+      image_prompt_enriched: q.image_prompt_enriched || ""
     }));
   }, [content.questions, studentName]);
 
@@ -166,7 +182,8 @@ export default function KnowledgeCheckBlock({
   );
   const [currentQIdx, setCurrentQIdx] = useState(0);
 
-  // Segerakkan semula jika modul pelajaran berubah
+  // Segerakkan semula jika modul pelajaran atau bank soalan berubah
+  const bankSignature = `${bankId}::${defaultRoundSize}::${fullBank.length}`;
   useEffect(() => {
     setIncludeAllQuestions(false);
     setRoundNumber(1);
@@ -181,7 +198,25 @@ export default function KnowledgeCheckBlock({
         includeAll: false
       })
     );
-  }, [fullBank, bankId, defaultRoundSize]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [bankSignature]);
+
+  // Kemas kini imej tersuai soalan tanpa menetapkan semula pusingan atau soalan aktif
+  useEffect(() => {
+    setQuestions((prev) =>
+      prev.map((q) => {
+        const latest = fullBank.find((b) => b.origIdx === q.origIdx);
+        if (!latest) return q;
+        return {
+          ...q,
+          custom_image_url: latest.custom_image_url,
+          visual_style: latest.visual_style,
+          custom_style_note: latest.custom_style_note,
+          image_prompt_enriched: latest.image_prompt_enriched
+        };
+      })
+    );
+  }, [fullBank]);
 
   const startFreshRound = useCallback(
     (nextIncludeAll = includeAllQuestions) => {
@@ -301,12 +336,87 @@ export default function KnowledgeCheckBlock({
           {qIdx + 1}. {q.stem}
         </p>
 
-        {/* Gambarajah Visual Soalan */}
-        {q.visual && (
-          <div className="py-1">
-            <MathVisualDiagram visual={q.visual} />
-          </div>
-        )}
+        {/* Gambarajah Visual Soalan atau Ilustrasi AI Tersuai */}
+        {(() => {
+          const qDiagnostics = showVisualDiagnostics
+            ? extractKnowledgeCheckQuestionDiagnostics(q, qIdx)
+            : null;
+          const qTargetKey = `question_${q.origIdx}`;
+
+          const renderQOverlay = (variant) => (
+            <VisualDiagnosticsOverlay
+              variant={variant}
+              diagnostics={qDiagnostics}
+              lessonMeta={lessonMeta}
+              isGenerating={generatingKey === qTargetKey}
+              generationNotice={notices[qTargetKey]}
+              onRegenerateImage={({ visualStyleId, customInstruction, prompt }) =>
+                regenerate({
+                  targetKey: qTargetKey,
+                  cardType: "KNOWLEDGE_CHECK_QUESTION",
+                  cardLabel: qDiagnostics?.cardLabel,
+                  diagnostics: qDiagnostics,
+                  sourceText: `${q.stem || ""} ${(q.options || []).join(" ")}`,
+                  visualStyleId,
+                  customInstruction,
+                  prompt,
+                  applyPatch: (prev, res) => {
+                    const nextQuestions = [...(prev.questions || [])];
+                    if (nextQuestions[q.origIdx]) {
+                      nextQuestions[q.origIdx] = {
+                        ...nextQuestions[q.origIdx],
+                        custom_image_url: res.url,
+                        visual_style: res.visualStyleId,
+                        custom_style_note: customInstruction,
+                        image_prompt_enriched: res.prompt
+                      };
+                    }
+                    return { ...prev, questions: nextQuestions };
+                  }
+                })
+              }
+              onResetImage={() =>
+                reset({
+                  targetKey: qTargetKey,
+                  clearPatch: (prev) => {
+                    const nextQuestions = [...(prev.questions || [])];
+                    if (nextQuestions[q.origIdx]) {
+                      nextQuestions[q.origIdx] = {
+                        ...nextQuestions[q.origIdx],
+                        custom_image_url: "",
+                        visual_style: "watercolor_storybook",
+                        custom_style_note: "",
+                        image_prompt_enriched: ""
+                      };
+                    }
+                    return { ...prev, questions: nextQuestions };
+                  }
+                })
+              }
+            />
+          );
+
+          return (
+            <>
+              {(q.custom_image_url || q.visual) && (
+                <div className="py-1 relative">
+                  {q.custom_image_url ? (
+                    <CustomBlockImageFrame
+                      imageUrl={q.custom_image_url}
+                      visualStyleId={q.visual_style}
+                      alt={q.stem || `Ilustrasi soalan ${qIdx + 1}`}
+                      compact
+                    />
+                  ) : (
+                    <MathVisualDiagram visual={q.visual} contextText={q.stem} />
+                  )}
+                  {showVisualDiagnostics && renderQOverlay("diagram")}
+                </div>
+              )}
+              {showVisualDiagnostics && !q.custom_image_url && !q.visual && renderQOverlay("card")}
+            </>
+          );
+        })()}
 
         {/* Pilihan jawapan */}
         <div className="grid grid-cols-1 gap-2.5">

@@ -5,8 +5,25 @@ import React, { useEffect, useRef } from "react";
 import { Trophy, Star, Coins, Award } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { personalize } from "@/lib/personalize";
+import VisualDiagnosticsOverlay from "../VisualDiagnosticsOverlay";
+import CustomBlockImageFrame from "../CustomBlockImageFrame";
+import { extractMissionCompleteDiagnostics } from "@/utils/visualDiagnosticsExtractor";
+import { useBlockVisualActions } from "../useBlockVisualActions";
 
-export default function MissionCompleteBlock({ content, studentName, onComplete, isCompleted }) {
+export default function MissionCompleteBlock({
+  content,
+  studentName,
+  onComplete,
+  isCompleted,
+  onUpdateContent,
+  showVisualDiagnostics = false,
+  lessonMeta = {}
+}) {
+  const { generatingKey, notices, regenerate, reset } = useBlockVisualActions({
+    lessonMeta,
+    onUpdateContent
+  });
+
   const message = personalize(
     content.celebration_message || "Tahniah! Pelajaran hari ini berjaya diselesaikan.",
     studentName
@@ -31,11 +48,24 @@ export default function MissionCompleteBlock({ content, studentName, onComplete,
     fireConfetti();
   }, []);
 
+  const diagnostics = showVisualDiagnostics
+    ? extractMissionCompleteDiagnostics(content, lessonMeta)
+    : null;
+
   return (
     <div className="p-6 sm:p-8 bg-white border border-[#E2DED2] rounded-2xl text-center space-y-5">
-      <div className="w-16 h-16 rounded-2xl bg-[#EEF5F0] border border-[#CCE2D3] mx-auto flex items-center justify-center">
-        <Trophy className="w-8 h-8 text-[#0F5132]" />
-      </div>
+      {content.custom_image_url ? (
+        <CustomBlockImageFrame
+          imageUrl={content.custom_image_url}
+          visualStyleId={content.visual_style}
+          alt={badge}
+          className="max-w-md mx-auto text-left"
+        />
+      ) : (
+        <div className="w-16 h-16 rounded-2xl bg-[#EEF5F0] border border-[#CCE2D3] mx-auto flex items-center justify-center">
+          <Trophy className="w-8 h-8 text-[#0F5132]" />
+        </div>
+      )}
 
       <div className="space-y-1.5">
         <p className="text-xs font-bold text-[#0F5132]">
@@ -64,6 +94,48 @@ export default function MissionCompleteBlock({ content, studentName, onComplete,
           <span>Lencana Diperolehi: {badge}</span>
         </div>
       </div>
+
+      {showVisualDiagnostics && (
+        <VisualDiagnosticsOverlay
+          variant="card"
+          className="max-w-md mx-auto"
+          diagnostics={diagnostics}
+          lessonMeta={lessonMeta}
+          isGenerating={generatingKey === "mission_complete"}
+          generationNotice={notices.mission_complete}
+          onRegenerateImage={({ visualStyleId, customInstruction, prompt }) =>
+            regenerate({
+              targetKey: "mission_complete",
+              cardType: "MISSION_COMPLETE",
+              cardLabel: diagnostics?.cardLabel,
+              diagnostics,
+              sourceText: `${content.celebration_message || ""} ${badge}`,
+              visualStyleId,
+              customInstruction,
+              prompt,
+              applyPatch: (prev, res) => ({
+                ...prev,
+                custom_image_url: res.url,
+                visual_style: res.visualStyleId,
+                custom_style_note: customInstruction,
+                image_prompt_enriched: res.prompt
+              })
+            })
+          }
+          onResetImage={() =>
+            reset({
+              targetKey: "mission_complete",
+              clearPatch: (prev) => ({
+                ...prev,
+                custom_image_url: "",
+                visual_style: "watercolor_storybook",
+                custom_style_note: "",
+                image_prompt_enriched: ""
+              })
+            })
+          }
+        />
+      )}
 
       <Button
         type="button"

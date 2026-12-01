@@ -6,6 +6,9 @@ import React from "react";
 import { Sparkles, Bookmark } from "lucide-react";
 import MathVisualDiagram from "./MathVisualDiagram";
 import TeacherVoiceButton from "./TeacherVoiceButton";
+import VisualDiagnosticsOverlay from "./VisualDiagnosticsOverlay";
+import CustomBlockImageFrame from "./CustomBlockImageFrame";
+import { extractKeyTakeawayPosterDiagnostics } from "@/utils/visualDiagnosticsExtractor";
 
 const POSTER_THEMES = {
   emerald: {
@@ -90,7 +93,13 @@ export default function SummaryPosterCard({
   spCode = "",
   studentName = "Adik",
   ageTier,
-  narration = ""
+  narration = "",
+  showVisualDiagnostics = false,
+  lessonMeta = {},
+  onRegeneratePosterImage = null,
+  onResetPosterImage = null,
+  isGeneratingPoster = false,
+  posterNotice = null
 }) {
   const theme = POSTER_THEMES[poster?.theme] || POSTER_THEMES.emerald;
   const posterTitle = poster?.posterTitle || topicTitle || "POSTER RUMUSAN KSSR";
@@ -107,6 +116,25 @@ export default function SummaryPosterCard({
         }));
 
   const bodyTextClass = ageTier?.bodyTextClass || "text-sm sm:text-base leading-relaxed";
+  const posterDiagnostics = showVisualDiagnostics
+    ? extractKeyTakeawayPosterDiagnostics(poster, points, memoryTip, topicTitle, spCode)
+    : null;
+
+  const renderPosterOverlay = (variant) => (
+    <VisualDiagnosticsOverlay
+      variant={variant}
+      diagnostics={posterDiagnostics}
+      lessonMeta={lessonMeta}
+      isGenerating={isGeneratingPoster}
+      generationNotice={posterNotice}
+      onRegenerateImage={
+        onRegeneratePosterImage
+          ? (payload) => onRegeneratePosterImage({ ...payload, diagnostics: posterDiagnostics })
+          : null
+      }
+      onResetImage={onResetPosterImage}
+    />
+  );
 
   return (
     <div
@@ -158,10 +186,19 @@ export default function SummaryPosterCard({
 
         {/* Badan Poster: Visual Utama + 3 Kad Konsep + Petua Emas */}
         <div className="p-4 sm:p-5 space-y-4">
-          {/* Visualisasi Utama Poster */}
-          {heroVisual && (
-            <div className="bg-white rounded-2xl border border-[#E6E1D3] p-2.5 sm:p-3 shadow-xs">
-              <MathVisualDiagram visual={heroVisual} />
+          {/* Visualisasi Utama Poster atau Ilustrasi AI Tersuai */}
+          {(poster?.custom_image_url || heroVisual) && (
+            <div className="bg-white rounded-2xl border border-[#E6E1D3] p-2.5 sm:p-3 shadow-xs relative">
+              {poster?.custom_image_url ? (
+                <CustomBlockImageFrame
+                  imageUrl={poster.custom_image_url}
+                  visualStyleId={poster.visual_style}
+                  alt={posterTitle}
+                />
+              ) : (
+                <MathVisualDiagram visual={heroVisual} contextText={`${posterTitle} ${tagline}`} />
+              )}
+              {showVisualDiagnostics && renderPosterOverlay("diagram")}
             </div>
           )}
 
@@ -230,6 +267,7 @@ export default function SummaryPosterCard({
               </div>
             </div>
           )}
+          {showVisualDiagnostics && !poster?.custom_image_url && !heroVisual && renderPosterOverlay("card")}
         </div>
       </div>
     </div>

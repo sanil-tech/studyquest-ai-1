@@ -10,6 +10,9 @@ import { personalize } from "@/lib/personalize";
 import TeacherVoiceButton from "../TeacherVoiceButton";
 import { resolveStoryBanner, analyzeStoryScene } from "@/utils/storyBannerResolver";
 import sukuPenyuMascotImg from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
+import VisualDiagnosticsOverlay from "../VisualDiagnosticsOverlay";
+import { extractStoryHookDiagnostics } from "@/utils/visualDiagnosticsExtractor";
+import { useBlockVisualActions } from "../useBlockVisualActions";
 
 export default function StoryHookBlock({
   content,
@@ -17,8 +20,16 @@ export default function StoryHookBlock({
   studentName,
   ageTier,
   onComplete,
-  isCompleted
+  isCompleted,
+  onUpdateContent,
+  showVisualDiagnostics = false,
+  lessonMeta = {}
 }) {
+  const { generatingKey, notices, regenerate, reset } = useBlockVisualActions({
+    lessonMeta,
+    onUpdateContent
+  });
+
   const storyText = personalize(content.story_text || "", studentName);
   const challengeText = personalize(content.help_continuation || "", studentName);
   const dialogue = personalize(content.mascot_dialogue || "", studentName);
@@ -37,6 +48,10 @@ export default function StoryHookBlock({
   ]
     .filter(Boolean)
     .join(". ");
+
+  const diagnostics = showVisualDiagnostics
+    ? extractStoryHookDiagnostics(content, lessonMeta)
+    : null;
 
   return (
     <div className="bg-white border border-[#E2DED2] rounded-2xl overflow-hidden text-left">
@@ -85,6 +100,50 @@ export default function StoryHookBlock({
           />
         </div>
       </div>
+
+      {showVisualDiagnostics && (
+        <VisualDiagnosticsOverlay
+          variant="banner"
+          diagnostics={diagnostics}
+          lessonMeta={lessonMeta}
+          storyHook={content}
+          isGenerating={generatingKey === "story_hook"}
+          generationNotice={notices.story_hook}
+          onRegenerateImage={({ visualStyleId, customInstruction, prompt }) =>
+            regenerate({
+              targetKey: "story_hook",
+              cardType: "STORY_HOOK",
+              cardLabel: diagnostics?.cardLabel,
+              diagnostics,
+              sourceText: `${content.story_text || ""} ${content.help_continuation || ""}`,
+              visualStyleId,
+              customInstruction,
+              prompt,
+              storyHook: content,
+              applyPatch: (prev, res) => ({
+                ...prev,
+                image_url: res.url,
+                visual_style: res.visualStyleId,
+                custom_style_note: customInstruction,
+                image_prompt_enriched: res.prompt
+              })
+            })
+          }
+          onResetImage={() =>
+            reset({
+              targetKey: "story_hook",
+              clearPatch: (prev) => ({
+                ...prev,
+                image_url: "",
+                visual_url: "",
+                visual_style: "watercolor_storybook",
+                custom_style_note: "",
+                image_prompt_enriched: ""
+              })
+            })
+          }
+        />
+      )}
 
       <div className="p-5 sm:p-6 space-y-4">
         {storyText && (
