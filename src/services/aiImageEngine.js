@@ -48,19 +48,42 @@ export function getStaticFallbackImage(topic = "", storyText = "") {
  * Dynamic AI Image Generation Service for StudyQuest Scenes
  * Dual fallback chain: base44 Core integration -> base44 backend function -> Static fallback asset
  */
+import { extractStoryImagePromptSchema } from "@/utils/storyImagePromptSchema";
+
 export async function generateSceneImage({
   subject = "Matematik",
   grade = "Tahun 1",
   topic = "Nombor hingga 100",
   sceneType = "STORY",
-  visualDescription = ""
+  visualDescription = "",
+  storyHook = null,
+  imagePromptSchema = null
 }) {
-  const prompt = generateDynamicImagePrompt({ subject, grade, topic, sceneType, visualDescription });
+  const structuredSchema =
+    imagePromptSchema ||
+    (storyHook
+      ? extractStoryImagePromptSchema(storyHook, { subject, grade, topic, sceneType })
+      : null);
 
-  // 1. Try base44 Core generateImage integration
+  const prompt = generateDynamicImagePrompt({
+    subject,
+    grade,
+    topic,
+    sceneType,
+    visualDescription,
+    storyHook,
+    imagePromptSchema: structuredSchema
+  });
+
+  // 1. Try base44 Core GenerateImage / generateImage integration
   try {
-    if (base44?.integrations?.Core?.generateImage) {
-      const res = await base44.integrations.Core.generateImage({ prompt });
+    const generateFn =
+      base44?.integrations?.Core?.GenerateImage || base44?.integrations?.Core?.generateImage;
+    if (generateFn) {
+      const res = await generateFn({
+        prompt,
+        ...(structuredSchema ? { image_prompt_schema: structuredSchema } : {})
+      });
       if (res?.url || res?.image_url) {
         return res.url || res.image_url;
       }
@@ -72,7 +95,12 @@ export async function generateSceneImage({
   // 2. Try base44 function generateAIImage
   try {
     if (base44?.functions?.invoke) {
-      const res = await base44.functions.invoke("generateAIImage", { prompt, subject, topic });
+      const res = await base44.functions.invoke("generateAIImage", {
+        prompt,
+        subject,
+        topic,
+        ...(structuredSchema ? { image_prompt_schema: structuredSchema } : {})
+      });
       if (res?.data?.url || res?.data?.image_url) {
         return res.data.url || res.data.image_url;
       }
@@ -82,7 +110,7 @@ export async function generateSceneImage({
   }
 
   // 3. Fallback to topic-aligned static asset
-  return getStaticFallbackImage(topic);
+  return getStaticFallbackImage(topic, storyHook?.story_text || visualDescription);
 }
 
 export default generateSceneImage;

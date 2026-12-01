@@ -5,6 +5,7 @@
 
 import { useEffect, useState } from "react";
 import { toast } from "@/components/ui/use-toast";
+import { base44 } from "@/api/base44Client";
 
 export const AUDIO_ACCENT_VERSION = "my-v3";
 
@@ -57,6 +58,9 @@ let currentAudioObjectUrl = null;
 let currentAbortController = null;
 let lastPlayRequest = null;
 let requestSeq = 0;
+let usingBrowserSpeech = false;
+let localTtsServerUnavailable = false;
+let base44TtsUnavailable = false;
 
 export function normalizeSpeechText(text = "", studentName = "Adik") {
   return String(text || "")
@@ -311,6 +315,16 @@ export function setTeacherVoiceId(voiceId) {
 export function pauseTeacherVoice() {
   if (state.status !== "playing") return;
 
+  if (usingBrowserSpeech && typeof window !== "undefined" && "speechSynthesis" in window) {
+    try {
+      window.speechSynthesis.pause();
+      setState({ status: "paused" });
+      return;
+    } catch {
+      // Abaikan ralat pause
+    }
+  }
+
   if (sharedAudioCtx && currentSourceNode && currentAudioBuffer) {
     const elapsed = Math.max(0, sharedAudioCtx.currentTime - currentStartedAt);
     currentPausedOffset = Math.min(elapsed, currentAudioBuffer.duration);
@@ -331,6 +345,16 @@ export function pauseTeacherVoice() {
 
 export async function resumeTeacherVoice() {
   if (state.status !== "paused") return;
+
+  if (usingBrowserSpeech && typeof window !== "undefined" && "speechSynthesis" in window) {
+    try {
+      window.speechSynthesis.resume();
+      setState({ status: "playing" });
+      return;
+    } catch {
+      // Abaikan ralat resume
+    }
+  }
 
   const ctx = sharedAudioCtx || ensureUnlockedAudioContext();
   if (ctx && currentAudioBuffer && currentClipId) {
@@ -400,6 +424,15 @@ export async function replayTeacherVoice(params) {
 
 export function stopTeacherVoice() {
   requestSeq += 1;
+  usingBrowserSpeech = false;
+
+  if (typeof window !== "undefined" && "speechSynthesis" in window) {
+    try {
+      window.speechSynthesis.cancel();
+    } catch {
+      // Abaikan
+    }
+  }
 
   if (currentAbortController) {
     try {
@@ -503,6 +536,12 @@ async function requestGeminiAudioFromServer({
   mode,
   signal,
 }) {
+  if (localTtsServerUnavailable) {
+    const err = new Error("Pelayan TTS tempatan tidak tersedia pada hos statik.");
+    err.isHostUnsupported = true;
+    throw err;
+  }
+
   const endpoints = ["/api/tts", "/api/teacher-voice"];
   let lastError = null;
 
@@ -552,20 +591,32 @@ async function requestGeminiAudioFromServer({
           data?.error || `Pelayan suara memulangkan ralat (HTTP ${response.status}).`
         );
         err.status = response.status;
+        if (response.status === 404 || response.status === 405) {
+          localTtsServerUnavailable = true;
+          err.isHostUnsupported = true;
+        }
         throw err;
       }
 
-      // Jika bukan audio dan bukan JSON (cth. 502/503/504 atau hos statik 404)
+      // Jika hos statik Base44 / CDN memulangkan 404 atau 405 Method Not Allowed
+      if (response.status === 404 || response.status === 405) {
+        localTtsServerUnavailable = true;
+        const err = new Error(
+          `Pelayan suara /api/tts tidak aktif pada hos ini (HTTP ${response.status}).`
+        );
+        err.status = response.status;
+        err.isHostUnsupported = true;
+        throw err;
+      }
+
       const err = new Error(
-        response.status === 404
-          ? "Pelayan suara Gemini (/api/tts) tidak ditemui pada hos ini. Sila terbitkan pelajaran dengan audio kekal Base44 terlebih dahulu."
-          : `Pelayan suara tidak memberi jawapan audio yang sah (HTTP ${response.status}).`
+        `Pelayan suara tidak memberi jawapan audio yang sah (HTTP ${response.status}).`
       );
       err.status = response.status;
-      err.retryable = response.status >= 500 || response.status === 404;
+      err.retryable = response.status >= 500;
       throw err;
     } catch (err) {
-      if (err?.name === "AbortError") throw err;
+      if (err?.name === "AbortError" || err?.isHostUnsupported) throw err;
       lastError = err;
       const shouldRetry =
         attempt === 0 && (err instanceof TypeError || err?.retryable || err?.status >= 500);
@@ -578,6 +629,107 @@ async function requestGeminiAudioFromServer({
   }
 
   throw lastError || new Error("Gagal menghubungi pelayan suara Gemini.");
+}
+
+async function requestBase44TeacherVoice({
+  text,
+  voiceId,
+  ageTierId,
+  mode,
+  signal,
+}) {
+  if (base44TtsUnavailable || !base44?.functions?.invoke) return null;
+
+  try {
+    const res = await base44.functions.invoke("generateTeacherVoice", {
+      text,
+      voiceId,
+      ageTierId,
+      mode,
+    });
+    const payload = res?.data;
+    if (payload?.audioBase64) {
+      return {
+        bytes: base64ToUint8Array(payload.audioBase64),
+        mimeType: payload.mimeType || "audio/wav",
+      };
+    }
+    const audioUrl = payload?.audioUrl || payload?.url;
+    if (audioUrl && typeof audioUrl === "string") {
+      const fileRes = await fetch(audioUrl, { signal });
+      if (fileRes.ok) {
+        const buffer = await fileRes.arrayBuffer();
+        return {
+          bytes: new Uint8Array(buffer),
+          mimeType: fileRes.headers.get("content-type") || "audio/mpeg",
+        };
+      }
+    }
+    return null;
+  } catch (err) {
+    const status = err?.status || err?.response?.status;
+    if (status === 404 || status === 405) {
+      base44TtsUnavailable = true;
+    }
+    return null;
+  }
+}
+
+function speakWithBrowserSpeechFallback({ text, voiceId, ageTierId, seq, id }) {
+  if (typeof window === "undefined" || !("speechSynthesis" in window)) {
+    return false;
+  }
+
+  try {
+    window.speechSynthesis.cancel();
+    const cleaned = String(text || "")
+      .replace(/\bRM\s*(\d+(?:\.\d{1,2})?)/gi, "$1 ringgit")
+      .replace(/\b1\/2\b/g, "satu per dua")
+      .replace(/\b1\/4\b/g, "satu per empat")
+      .replace(/\b2\/4\b/g, "dua per empat")
+      .replace(/\b3\/4\b/g, "tiga per empat")
+      .replace(/[−–—]/g, " tolak ")
+      .replace(/\+/g, " tambah ")
+      .replace(/=/g, " sama dengan ");
+
+    const utterance = new SpeechSynthesisUtterance(cleaned);
+    utterance.lang = "ms-MY";
+    utterance.rate = ageTierId === "early_primary" ? 0.9 : 0.96;
+    utterance.pitch = voiceId === "cikgu_hakim" ? 0.92 : 1.05;
+
+    const voices = window.speechSynthesis.getVoices() || [];
+    const malayVoice =
+      voices.find((v) => v.lang?.toLowerCase().startsWith("ms")) ||
+      voices.find((v) => v.lang?.toLowerCase().startsWith("id")) ||
+      voices.find((v) => /malay|melayu|indonesia/i.test(v.name || ""));
+    if (malayVoice) {
+      utterance.voice = malayVoice;
+    }
+
+    usingBrowserSpeech = true;
+    currentClipId = id;
+    setState({ status: "playing", activeId: id });
+
+    utterance.onend = () => {
+      if (seq !== requestSeq) return;
+      usingBrowserSpeech = false;
+      currentClipId = null;
+      setState({ status: "idle", activeId: null });
+    };
+
+    utterance.onerror = () => {
+      if (seq !== requestSeq) return;
+      usingBrowserSpeech = false;
+      currentClipId = null;
+      setState({ status: "idle", activeId: null });
+    };
+
+    window.speechSynthesis.speak(utterance);
+    return true;
+  } catch {
+    usingBrowserSpeech = false;
+    return false;
+  }
 }
 
 export async function speakAsTeacher({
@@ -660,24 +812,71 @@ export async function speakAsTeacher({
     }
   }
 
-  // 3. Janaan suara guru sebenar melalui Gemini Audio (/api/tts) — tiada suara robotik pelayar
+  // 3. Janaan suara guru sebenar melalui pelayan /api/tts -> fungsi Base44 -> suara pelayar
   try {
-    const { bytes, mimeType } = await requestGeminiAudioFromServer({
-      text: preparedText,
-      voiceId,
-      ageTierId,
-      mode,
-      signal: controller.signal,
-    });
+    let audioResult = null;
+    try {
+      audioResult = await requestGeminiAudioFromServer({
+        text: preparedText,
+        voiceId,
+        ageTierId,
+        mode,
+        signal: controller.signal,
+      });
+    } catch (serverErr) {
+      if (serverErr?.name === "AbortError" || seq !== requestSeq) return;
+      // Pada hos statik Base44 (HTTP 405 / 404), teruskan ke fungsi pelayan Base44
+      audioResult = await requestBase44TeacherVoice({
+        text: preparedText,
+        voiceId,
+        ageTierId,
+        mode,
+        signal: controller.signal,
+      });
+
+      if (!audioResult && !serverErr?.isHostUnsupported) {
+        throw serverErr;
+      }
+    }
 
     if (seq !== requestSeq) return;
     currentAbortController = null;
 
-    rememberCachedAudio(exactHash, { bytes, mimeType });
-    await playAudioBytes(bytes, mimeType, seq, id);
+    if (audioResult?.bytes) {
+      rememberCachedAudio(exactHash, audioResult);
+      await playAudioBytes(audioResult.bytes, audioResult.mimeType, seq, id);
+      return;
+    }
+
+    // 4. Sandaran terakhir jika hos statik Base44 belum mempunyai fungsi audio yang diterbitkan:
+    // Gunakan suara terbina dalam pelayar Bahasa Melayu tanpa ralat 405
+    const fallbackStarted = speakWithBrowserSpeechFallback({
+      text: preparedText,
+      voiceId,
+      ageTierId,
+      seq,
+      id,
+    });
+    if (fallbackStarted) return;
+
+    setState({ status: "idle", activeId: null });
+    showVoiceError(
+      "Audio Suara Guru Tidak Tersedia",
+      "Sila terbitkan pelajaran bersama audio kekal atau gunakan pelayar yang menyokong suara."
+    );
   } catch (err) {
     if (err?.name === "AbortError" || seq !== requestSeq) return;
     currentAbortController = null;
+
+    const fallbackStarted = speakWithBrowserSpeechFallback({
+      text: preparedText,
+      voiceId,
+      ageTierId,
+      seq,
+      id,
+    });
+    if (fallbackStarted) return;
+
     setState({ status: "idle", activeId: null });
     showVoiceError(
       "Suara Guru Gemini Tidak Dapat Dimainkan",

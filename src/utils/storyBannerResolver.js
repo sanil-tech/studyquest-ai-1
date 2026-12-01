@@ -69,7 +69,20 @@ export function resolveStoryBanner(content) {
 
   // 1b. Cerita Guli (di dalam Kelas bersama Cikgu / Bekas Besar vs di dalam Bakul di Bilik / Rumah)
   if (/\bguli\b/i.test(storyOnly)) {
-    if (/(cikgu|kelas|bilik\s+darjah|bekas\s+besar|waktu\s+rehat|sekolah)/i.test(storyOnly)) {
+    const storyTextLower = stripMascotNames(content?.story_text || "");
+    if (
+      rawTheme === "guli_bakul_bilik" ||
+      (/(di\s+dalam\s+bilik|bilik\s+mereka|bilik\s+permainan|di\s+rumah)/i.test(storyTextLower) &&
+        !/\bcikgu\b/i.test(storyTextLower))
+    ) {
+      return imgGuliBakulBilik;
+    }
+    if (
+      rawTheme === "cikgu_bekas_guli" ||
+      /(cikgu|kelas|bilik\s+darjah|bekas\s+besar|balang\s+besar|waktu\s+rehat|sekolah)/i.test(
+        storyTextLower
+      )
+    ) {
       return imgCikguBekasGuli;
     }
     return imgGuliBakulBilik;
@@ -174,7 +187,7 @@ export function analyzeStoryScene(content) {
   let setting = "classroom";
   let settingLabel = "Aktiviti di Dalam Kelas";
 
-  if (/(bilik\s+mereka|bilik\s+tidur|mengemas\s+barang\s+permainan|di\s+rumah|ruang\s+tamu)/i.test(combined)) {
+  if (/(di\s+dalam\s+bilik|bilik\s+mereka|bilik\s+tidur|bilik\s+permainan|mengemas\s+barang\s+permainan|di\s+rumah|ruang\s+tamu)/i.test(combined)) {
     setting = "bedroom";
     settingLabel = "Bilik Permainan di Rumah";
   } else if (/(dapur|piza|pizza|potong\s+kek)/i.test(combined)) {
@@ -211,6 +224,15 @@ export function analyzeStoryScene(content) {
   } else if (/\bpensel\b/i.test(combined)) {
     objectType = "pencil";
     objectLabel = "Pensel";
+  } else if (/\blidi\b/i.test(combined)) {
+    objectType = "lidi";
+    objectLabel = "Ikat Lidi";
+  } else if (/\bbuku\b/i.test(combined)) {
+    objectType = "book";
+    objectLabel = "Buku";
+  } else if (/gula-gula/i.test(combined)) {
+    objectType = "candy";
+    objectLabel = "Gula-gula";
   }
 
   const candidateStudents = ["Aina", "Adam", "Amir", "Siti", "Farah", "Raju", "Mei Ling", "Ali", "Sara", "Haziq"];
@@ -220,16 +242,58 @@ export function analyzeStoryScene(content) {
     .filter(Boolean);
 
   const groups = [];
-  const groupRegex =
-    /(\d+)\s*(?:biji|batang|buah|ekor|keping|helai|ikat|berkas|bungkus|kotak)?\s*(guli|rambutan|epal|pisang|karipap|kuih|biskut|gula-gula|pensel|buku|bola|itik|ayam|ikan|arnab|kucing|lidi)?\s*(merah|kuning|biru|hijau|ungu|oren)?/i;
+  const itemWords =
+    "guli|rambutan|epal|pisang|karipap|kuih|biskut|gula-gula|pensel|buku|bola|itik|ayam|ikan|arnab|kucing|lidi";
+  const groupRegex = new RegExp(
+    `(\\d+)\\s*(?:biji|batang|buah|ekor|keping|helai|ikat|berkas|bungkus|kotak)?\\s*(${itemWords})\\s*(merah|kuning|biru|hijau|ungu|oren)?`,
+    "i"
+  );
+  const emptyRegex = new RegExp(
+    `(?:tiada|kosong|sifar)\\s*(?:biji|batang|buah|ekor|keping|helai)?\\s*(${itemWords})|(?:bakul|bekas|kotak|pinggan|dulang)(?:\\s+[a-z]+){0,3}\\s+(?:kosong|tiada\\s+isi)`,
+    "i"
+  );
 
   for (const clause of clauses) {
-    const m = clause.match(groupRegex);
-    if (m) {
-      const count = Math.max(1, Math.min(99, Number(m[1]) || 1));
-      const rawColor = (m[3] || "").toLowerCase();
-      const colorInfo = COLOR_MAP[rawColor] || null;
+    const matches = [...clause.matchAll(new RegExp(groupRegex.source, "gi"))];
+    if (matches.length > 0) {
+      for (const m of matches) {
+        const count = Math.max(0, Math.min(99, Number(m[1])));
+        const rawColor = (m[3] || "").toLowerCase();
+        const colorInfo = COLOR_MAP[rawColor] || null;
 
+        let ownerName = "";
+        for (const st of candidateStudents) {
+          if (new RegExp(`\\b${st}\\b`, "i").test(clause)) {
+            ownerName = st;
+            break;
+          }
+        }
+
+        const index = groups.length;
+        const defaultColors = [COLOR_MAP.merah, COLOR_MAP.kuning, COLOR_MAP.biru, COLOR_MAP.hijau];
+        const resolvedColor = colorInfo || defaultColors[index % defaultColors.length];
+        const labelOwner = ownerName && matches.length === 1 ? ownerName : `Kumpulan ${index + 1}`;
+
+        groups.push({
+          owner: labelOwner,
+          count,
+          colorCode: resolvedColor.code,
+          colorHex: resolvedColor.hex,
+          colorLight: resolvedColor.light,
+          colorLabel: colorInfo ? colorInfo.label : "",
+          summaryBadge:
+            count === 0
+              ? `0 ${objectLabel}${colorInfo ? ` ${colorInfo.label}` : ""} (Kosong)`
+              : `${count} ${objectLabel}${colorInfo ? ` ${colorInfo.label}` : ""}`
+        });
+      }
+      continue;
+    }
+
+    const emptyMatch = clause.match(emptyRegex);
+    if (emptyMatch) {
+      const rawColor = "";
+      const colorInfo = COLOR_MAP[rawColor] || null;
       let ownerName = "";
       for (const st of candidateStudents) {
         if (new RegExp(`\\b${st}\\b`, "i").test(clause)) {
@@ -237,20 +301,19 @@ export function analyzeStoryScene(content) {
           break;
         }
       }
-
       const index = groups.length;
       const defaultColors = [COLOR_MAP.merah, COLOR_MAP.kuning, COLOR_MAP.biru, COLOR_MAP.hijau];
-      const resolvedColor = colorInfo || defaultColors[index % defaultColors.length];
+      const resolvedColor = defaultColors[index % defaultColors.length];
       const labelOwner = ownerName || `Kumpulan ${index + 1}`;
 
       groups.push({
         owner: labelOwner,
-        count,
+        count: 0,
         colorCode: resolvedColor.code,
         colorHex: resolvedColor.hex,
         colorLight: resolvedColor.light,
-        colorLabel: colorInfo ? colorInfo.label : "",
-        summaryBadge: `${count} ${objectLabel}${colorInfo ? ` ${colorInfo.label}` : ""}`
+        colorLabel: "",
+        summaryBadge: `0 ${objectLabel} (Kosong)`
       });
     }
   }

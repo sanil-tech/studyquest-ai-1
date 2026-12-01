@@ -188,14 +188,19 @@ function MiniObjectIcon({ kind = "rambutan", size = 34 }) {
 function CompareGroupsDiagram({ visual }) {
   const {
     topLabel = "Kumpulan A",
-    topCount = 8,
     topItem = "rambutan",
     bottomLabel = "Kumpulan B",
-    bottomCount = 5,
     bottomItem = "rambutan",
     showPairing = true,
     caption = ""
   } = visual;
+
+  const topCount = Number.isFinite(Number(visual.topCount))
+    ? Math.max(0, Math.min(10, Math.round(Number(visual.topCount))))
+    : 0;
+  const bottomCount = Number.isFinite(Number(visual.bottomCount))
+    ? Math.max(0, Math.min(10, Math.round(Number(visual.bottomCount))))
+    : 0;
 
   const maxCount = Math.max(topCount, bottomCount, 1);
   const pairCount = Math.min(topCount, bottomCount);
@@ -210,29 +215,35 @@ function CompareGroupsDiagram({ visual }) {
             {topCount}
           </span>
         </div>
-        <div className="grid gap-1.5 items-center" style={{ gridTemplateColumns: `repeat(${maxCount}, minmax(0, 1fr))` }}>
-          {Array.from({ length: maxCount }).map((_, idx) => (
-            <div key={`t-${idx}`} className="flex flex-col items-center">
-              {idx < topCount ? (
-                <div
-                  className={`p-1 rounded-lg ${
-                    showPairing && idx >= pairCount
-                      ? "bg-[#FEF3C7] ring-2 ring-[#F59E0B]"
-                      : "bg-[#F9FAF9]"
-                  }`}
-                >
-                  <MiniObjectIcon kind={topItem} size={30} />
-                </div>
-              ) : (
-                <div className="w-[34px] h-[34px]" />
-              )}
-            </div>
-          ))}
-        </div>
+        {topCount === 0 ? (
+          <div className="h-[46px] rounded-xl border border-dashed border-[#CBD5E1] bg-[#F8FAFC] flex items-center justify-center text-xs font-semibold text-[#64748B]">
+            Kosong (0) — Tiada objek
+          </div>
+        ) : (
+          <div className="grid gap-1.5 items-center" style={{ gridTemplateColumns: `repeat(${maxCount}, minmax(0, 1fr))` }}>
+            {Array.from({ length: maxCount }).map((_, idx) => (
+              <div key={`t-${idx}`} className="flex flex-col items-center">
+                {idx < topCount ? (
+                  <div
+                    className={`p-1 rounded-lg ${
+                      showPairing && idx >= pairCount
+                        ? "bg-[#FEF3C7] ring-2 ring-[#F59E0B]"
+                        : "bg-[#F9FAF9]"
+                    }`}
+                  >
+                    <MiniObjectIcon kind={topItem} size={30} />
+                  </div>
+                ) : (
+                  <div className="w-[34px] h-[34px]" />
+                )}
+              </div>
+            ))}
+          </div>
+        )}
       </div>
 
-      {/* Garisan Padanan 1-dengan-1 */}
-      {showPairing && (
+      {/* Garisan Padanan 1-dengan-1 (hanya dipaparkan jika kedua-dua kumpulan mempunyai objek) */}
+      {!visual.singleGroup && showPairing && pairCount > 0 && (
         <div className="grid gap-1.5 items-center py-0.5" style={{ gridTemplateColumns: `repeat(${maxCount}, minmax(0, 1fr))` }}>
           {Array.from({ length: maxCount }).map((_, idx) => (
             <div key={`p-${idx}`} className="flex justify-center">
@@ -247,33 +258,41 @@ function CompareGroupsDiagram({ visual }) {
       )}
 
       {/* Baris Bawah */}
-      <div className="space-y-1.5">
-        <div className="grid gap-1.5 items-center" style={{ gridTemplateColumns: `repeat(${maxCount}, minmax(0, 1fr))` }}>
-          {Array.from({ length: maxCount }).map((_, idx) => (
-            <div key={`b-${idx}`} className="flex flex-col items-center">
-              {idx < bottomCount ? (
-                <div
-                  className={`p-1 rounded-lg ${
-                    showPairing && idx >= pairCount
-                      ? "bg-[#FEF3C7] ring-2 ring-[#F59E0B]"
-                      : "bg-[#F9FAF9]"
-                  }`}
-                >
-                  <MiniObjectIcon kind={bottomItem} size={30} />
-                </div>
-              ) : (
-                <div className="w-[34px] h-[34px]" />
-              )}
+      {!visual.singleGroup && (
+        <div className="space-y-1.5">
+          {bottomCount === 0 ? (
+            <div className="h-[46px] rounded-xl border border-dashed border-[#CBD5E1] bg-[#F8FAFC] flex items-center justify-center text-xs font-semibold text-[#64748B]">
+              Kosong (0) — Tiada objek
             </div>
-          ))}
+          ) : (
+            <div className="grid gap-1.5 items-center" style={{ gridTemplateColumns: `repeat(${maxCount}, minmax(0, 1fr))` }}>
+              {Array.from({ length: maxCount }).map((_, idx) => (
+                <div key={`b-${idx}`} className="flex flex-col items-center">
+                  {idx < bottomCount ? (
+                    <div
+                      className={`p-1 rounded-lg ${
+                        showPairing && idx >= pairCount
+                          ? "bg-[#FEF3C7] ring-2 ring-[#F59E0B]"
+                          : "bg-[#F9FAF9]"
+                      }`}
+                    >
+                      <MiniObjectIcon kind={bottomItem} size={30} />
+                    </div>
+                  ) : (
+                    <div className="w-[34px] h-[34px]" />
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
+          <div className="flex items-center justify-between text-xs font-bold text-[#14261D]">
+            <span>{bottomLabel}</span>
+            <span className="px-2 py-0.5 rounded-md bg-[#FDF6EA] text-[#9A5518] tabular-nums">
+              {bottomCount}
+            </span>
+          </div>
         </div>
-        <div className="flex items-center justify-between text-xs font-bold text-[#14261D]">
-          <span>{bottomLabel}</span>
-          <span className="px-2 py-0.5 rounded-md bg-[#FDF6EA] text-[#9A5518] tabular-nums">
-            {bottomCount}
-          </span>
-        </div>
-      </div>
+      )}
 
       {caption && (
         <p className="text-xs font-semibold text-[#0F5132] bg-[#EEF5F0] px-3 py-2 rounded-xl text-center">
@@ -304,16 +323,20 @@ function PlaceValueDiagram({ visual }) {
         >
           <div className="text-xs font-bold text-[#1D4ED8]">Rumah PULUH (10)</div>
           <div className="flex flex-wrap justify-center gap-2 min-h-[82px] items-end py-1">
-            {Array.from({ length: tens }).map((_, i) => (
-              <div key={`rod-${i}`} className="flex flex-col gap-[2px]">
-                {Array.from({ length: 10 }).map((__, j) => (
-                  <div
-                    key={`c-${i}-${j}`}
-                    className="w-3.5 h-2 rounded-[2px] bg-[#2563EB] border border-[#1E40AF]/40"
-                  />
-                ))}
-              </div>
-            ))}
+            {tens === 0 ? (
+              <span className="text-xs text-[#64748B] italic self-center">Tiada blok (0)</span>
+            ) : (
+              Array.from({ length: tens }).map((_, i) => (
+                <div key={`rod-${i}`} className="flex flex-col gap-[2px]">
+                  {Array.from({ length: 10 }).map((__, j) => (
+                    <div
+                      key={`c-${i}-${j}`}
+                      className="w-3.5 h-2 rounded-[2px] bg-[#2563EB] border border-[#1E40AF]/40"
+                    />
+                  ))}
+                </div>
+              ))
+            )}
           </div>
           <div className="text-sm font-bold text-[#1E3A8A] tabular-nums">
             {tens} Puluh {showTotal ? `= ${tens * 10}` : ""}
@@ -533,12 +556,12 @@ function VerticalSubtractionDiagram({ visual }) {
 
         {/* Top number */}
         <div />
-        <div className="text-2xl font-bold text-[#14261D] py-1">{topT}</div>
+        <div className="text-2xl font-bold text-[#14261D] py-1">{topT > 0 ? topT : ""}</div>
         <div className="text-2xl font-bold text-[#14261D] py-1">{topO}</div>
 
         {/* Minus row */}
         <div className="text-2xl font-bold text-[#DC2626] py-1">−</div>
-        <div className="text-2xl font-bold text-[#14261D] py-1">{botT || ""}</div>
+        <div className="text-2xl font-bold text-[#14261D] py-1">{botT > 0 ? botT : ""}</div>
         <div className="text-2xl font-bold text-[#14261D] py-1">{botO}</div>
 
         {/* Divider */}
@@ -547,7 +570,7 @@ function VerticalSubtractionDiagram({ visual }) {
         {/* Answer */}
         <div />
         <div className="text-2xl font-bold text-[#0F5132] bg-[#EEF5F0] rounded-lg py-1">
-          {showAnswer ? diffT : "?"}
+          {showAnswer ? (diffT > 0 ? diffT : "") : topT > 0 || botT > 0 ? "?" : ""}
         </div>
         <div className="text-2xl font-bold text-[#0F5132] bg-[#EEF5F0] rounded-lg py-1">
           {showAnswer ? diffO : "?"}
@@ -829,8 +852,8 @@ function MeasureVisualDiagram({ visual }) {
   }
 
   if (mode === "volume_cups") {
-    const bottles = visual.bottles || 1;
-    const cups = visual.cups || 5;
+    const bottles = Number.isFinite(Number(visual.bottles)) ? Number(visual.bottles) : 1;
+    const cups = Number.isFinite(Number(visual.cups)) ? Number(visual.cups) : 5;
     return (
       <div className="bg-white border border-[#DCE5DF] rounded-2xl p-4 space-y-3">
         <div className="flex flex-wrap items-center justify-center gap-4">
@@ -845,12 +868,16 @@ function MeasureVisualDiagram({ visual }) {
           </div>
           <span className="text-xl font-bold text-[#0F5132]">=</span>
           <div className="flex flex-wrap items-end gap-1.5 max-w-[240px]">
-            {Array.from({ length: cups }).map((_, i) => (
-              <svg key={i} width="32" height="40" viewBox="0 0 32 40" aria-hidden="true">
-                <polygon points="4,8 28,8 24,36 8,36" fill="#E0F2FE" stroke="#0369A1" strokeWidth="2" />
-                <polygon points="6,16 26,16 24,35 8,35" fill="#38BDF8" />
-              </svg>
-            ))}
+            {cups === 0 ? (
+              <span className="text-xs font-semibold text-[#64748B] italic">0 cawan (Kosong)</span>
+            ) : (
+              Array.from({ length: cups }).map((_, i) => (
+                <svg key={i} width="32" height="40" viewBox="0 0 32 40" aria-hidden="true">
+                  <polygon points="4,8 28,8 24,36 8,36" fill="#E0F2FE" stroke="#0369A1" strokeWidth="2" />
+                  <polygon points="6,16 26,16 24,35 8,35" fill="#38BDF8" />
+                </svg>
+              ))
+            )}
           </div>
         </div>
         {caption && (
@@ -863,9 +890,9 @@ function MeasureVisualDiagram({ visual }) {
   }
 
   // Default: length_clips
-  const clipsTop = visual.clipsTop || 5;
+  const clipsTop = Number.isFinite(Number(visual.clipsTop)) ? Number(visual.clipsTop) : 5;
   const labelTop = visual.labelTop || "Pensel";
-  const clipsBottom = visual.clipsBottom || 0;
+  const clipsBottom = Number.isFinite(Number(visual.clipsBottom)) ? Number(visual.clipsBottom) : 0;
   const labelBottom = visual.labelBottom || "Pemadam";
 
   return (
@@ -1068,7 +1095,9 @@ function PictographDiagram({ visual }) {
           <div key={idx} className="px-4 py-2.5 flex items-center gap-3">
             <span className="w-20 text-xs font-bold text-[#14261D] shrink-0">{row.label}</span>
             <div className="flex-1 flex flex-wrap items-center gap-1">
-              {showTally ? (
+              {row.count === 0 ? (
+                <span className="text-xs italic text-[#64748B]">Tiada (0)</span>
+              ) : showTally ? (
                 <TallyBundle count={row.count} />
               ) : (
                 Array.from({ length: row.count }).map((_, i) => (

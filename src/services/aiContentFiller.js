@@ -11,6 +11,10 @@ import {
   getWidgetSeedSchema,
   resolveAgeTier
 } from "./lessonShellBuilder.js";
+import {
+  extractStoryImagePromptSchema,
+  compileImagePromptFromSchema
+} from "../utils/storyImagePromptSchema.js";
 
 const ALLOWED_VISUAL_TYPES = new Set([
   "compare_groups",
@@ -71,6 +75,13 @@ const ALLOWED_SHAPES = new Set([
 
 const ALLOWED_THEMES = new Set(["emerald", "sky", "amber", "coral", "teal", "plum"]);
 
+function parseClampedInt(val, min, max, fallback) {
+  if (val === null || val === undefined || val === "") return fallback;
+  const num = Number(val);
+  if (!Number.isFinite(num)) return fallback;
+  return Math.max(min, Math.min(max, Math.round(num)));
+}
+
 /**
  * Membersihkan & menormalkan objek `visual` agar 100% selamat dirender oleh MathVisualDiagram.jsx
  * (tiada rajah rosak, nilai luar julat, atau kod ikon tidak sah).
@@ -84,8 +95,12 @@ export function sanitizeVisualObject(raw) {
 
   switch (raw.type) {
     case "compare_groups": {
-      const topCount = Math.max(1, Math.min(10, Number(raw.topCount) || 5));
-      const bottomCount = Math.max(1, Math.min(10, Number(raw.bottomCount) || 3));
+      const topCount = parseClampedInt(raw.topCount, 0, 10, 5);
+      const hasBottom =
+        (raw.bottomCount !== undefined && raw.bottomCount !== null && raw.bottomCount !== "") ||
+        (typeof raw.bottomLabel === "string" && raw.bottomLabel.trim() !== "");
+      const singleGroup = Boolean(raw.singleGroup) || !hasBottom;
+      const bottomCount = singleGroup ? 0 : parseClampedInt(raw.bottomCount, 0, 10, 3);
       const topItem = ALLOWED_MINI_ICONS.has(raw.topItem) ? raw.topItem : "apple";
       const bottomItem = ALLOWED_MINI_ICONS.has(raw.bottomItem) ? raw.bottomItem : topItem;
       return {
@@ -93,18 +108,29 @@ export function sanitizeVisualObject(raw) {
         topLabel: String(raw.topLabel || "Kumpulan A"),
         topCount,
         topItem,
-        bottomLabel: String(raw.bottomLabel || "Kumpulan B"),
+        bottomLabel: singleGroup ? "" : String(raw.bottomLabel || "Kumpulan B"),
         bottomCount,
         bottomItem,
-        showPairing: raw.showPairing !== false,
+        singleGroup,
+        showPairing: singleGroup ? false : raw.showPairing !== false,
         ...(caption ? { caption } : {})
       };
     }
 
     case "place_value_blocks": {
-      const tens = Math.max(0, Math.min(9, Number(raw.tens) || 0));
-      const ones = Math.max(0, Math.min(9, Number(raw.ones) || 0));
-      if (tens === 0 && ones === 0) return null;
+      const hasTens =
+        raw.tens !== null &&
+        raw.tens !== undefined &&
+        raw.tens !== "" &&
+        Number.isFinite(Number(raw.tens));
+      const hasOnes =
+        raw.ones !== null &&
+        raw.ones !== undefined &&
+        raw.ones !== "" &&
+        Number.isFinite(Number(raw.ones));
+      if (!hasTens && !hasOnes) return null;
+      const tens = parseClampedInt(raw.tens, 0, 9, 0);
+      const ones = parseClampedInt(raw.ones, 0, 9, 0);
       const highlight = ["tens", "ones", "none"].includes(raw.highlight) ? raw.highlight : "none";
       return {
         type: "place_value_blocks",
@@ -117,7 +143,7 @@ export function sanitizeVisualObject(raw) {
     }
 
     case "number_line_hill": {
-      const target = Math.max(1, Math.min(99, Number(raw.target) || 27));
+      const target = parseClampedInt(raw.target, 0, 99, 27);
       const rawStart = Number(raw.start);
       const start = Number.isFinite(rawStart)
         ? Math.floor(rawStart / 10) * 10
@@ -132,8 +158,8 @@ export function sanitizeVisualObject(raw) {
     }
 
     case "ten_frame_add": {
-      const a = Math.max(1, Math.min(10, Number(raw.a) || 7));
-      const b = Math.max(1, Math.min(10, Number(raw.b) || 5));
+      const a = parseClampedInt(raw.a, 0, 10, 7);
+      const b = parseClampedInt(raw.b, 0, 10, 5);
       return {
         type: "ten_frame_add",
         a,
@@ -145,8 +171,8 @@ export function sanitizeVisualObject(raw) {
     }
 
     case "vertical_subtraction": {
-      let top = Math.max(2, Math.min(99, Number(raw.top) || 45));
-      let bottom = Math.max(1, Math.min(98, Number(raw.bottom) || 12));
+      let top = parseClampedInt(raw.top, 0, 99, 45);
+      let bottom = parseClampedInt(raw.bottom, 0, 99, 12);
       if (bottom > top) [top, bottom] = [bottom, top];
       return {
         type: "vertical_subtraction",
@@ -163,7 +189,7 @@ export function sanitizeVisualObject(raw) {
             .slice(0, 4)
             .map((it) => {
               const denom = [2, 3, 4].includes(Number(it?.denominator)) ? Number(it.denominator) : 4;
-              const numer = Math.max(1, Math.min(denom, Number(it?.numerator) || 1));
+              const numer = parseClampedInt(it?.numerator, 0, denom, 1);
               return {
                 numerator: numer,
                 denominator: denom,
@@ -195,13 +221,13 @@ export function sanitizeVisualObject(raw) {
     case "analog_clock": {
       const clocks = Array.isArray(raw.clocks) && raw.clocks.length > 0
         ? raw.clocks.slice(0, 3).map((c) => ({
-            hour: Math.max(1, Math.min(12, Number(c?.hour) || 3)),
+            hour: parseClampedInt(c?.hour, 1, 12, 3),
             minute: [0, 15, 30, 45].includes(Number(c?.minute)) ? Number(c.minute) : 0,
             label: String(c?.label || "")
           }))
         : [
             {
-              hour: Math.max(1, Math.min(12, Number(raw.hour) || 3)),
+              hour: parseClampedInt(raw.hour, 1, 12, 3),
               minute: [0, 15, 30, 45].includes(Number(raw.minute)) ? Number(raw.minute) : 0,
               label: String(raw.label || "")
             }
@@ -230,8 +256,8 @@ export function sanitizeVisualObject(raw) {
         return {
           type: "measure_visual",
           mode,
-          bottles: Math.max(1, Math.min(3, Number(raw.bottles) || 1)),
-          cups: Math.max(1, Math.min(10, Number(raw.cups) || 5)),
+          bottles: parseClampedInt(raw.bottles, 1, 3, 1),
+          cups: parseClampedInt(raw.cups, 0, 10, 5),
           ...(caption ? { caption } : {})
         };
       }
@@ -239,9 +265,9 @@ export function sanitizeVisualObject(raw) {
         type: "measure_visual",
         mode: "length_clips",
         labelTop: String(raw.labelTop || "Pensel"),
-        clipsTop: Math.max(1, Math.min(9, Number(raw.clipsTop) || 6)),
+        clipsTop: parseClampedInt(raw.clipsTop, 1, 9, 6),
         labelBottom: String(raw.labelBottom || "Pemadam"),
-        clipsBottom: Math.max(0, Math.min(9, Number(raw.clipsBottom) || 0)),
+        clipsBottom: parseClampedInt(raw.clipsBottom, 0, 9, 0),
         ...(caption ? { caption } : {})
       };
     }
@@ -268,7 +294,7 @@ export function sanitizeVisualObject(raw) {
       const rows = Array.isArray(raw.rows)
         ? raw.rows.slice(0, 5).map((r) => ({
             label: String(r?.label || "Item"),
-            count: Math.max(1, Math.min(10, Number(r?.count) || 3)),
+            count: parseClampedInt(r?.count, 0, 10, 3),
             icon: ALLOWED_MINI_ICONS.has(r?.icon) ? r.icon : "apple",
             hideCount: Boolean(r?.hideCount)
           }))
@@ -306,15 +332,15 @@ function buildMathVisualGuide() {
 KATALOG GAMBARAJAH VISUAL SVG (WAJIB GUNA UNTUK MATEMATIK):
 Setiap objek "visual" / "story_visual" / "heroVisual" MESTI memilih SATU daripada 11 jenis sah di bawah mengikut kesesuaian subtopik (jangan reka jenis baharu!):
 1. "compare_groups": {"type":"compare_groups","topLabel":"Bakul Aina","topCount":8,"topItem":"rambutan","bottomLabel":"Bakul Adam","bottomCount":5,"bottomItem":"rambutan","showPairing":true,"caption":"..."}
-   - topItem/bottomItem SAH SAHAJA: "rambutan","apple","ball_yellow","ball_green","duck","chicken","candy","banana","watermelon","cat","fish","rabbit","pencil_red","pencil_blue","marble_red","marble_yellow","marble_blue" (count 1-10)
+   - topItem/bottomItem SAH SAHAJA: "rambutan","apple","ball_yellow","ball_green","duck","chicken","candy","banana","watermelon","cat","fish","rabbit","pencil_red","pencil_blue","marble_red","marble_yellow","marble_blue" (count 0-10; GUNA 0 jika kumpulan atau bakul itu kosong/sifar!)
 2. "place_value_blocks": {"type":"place_value_blocks","tens":3,"ones":4,"highlight":"tens","showTotal":true,"caption":"34 = 3 Puluh (30) + 4 Sa (4)"}
    - tens: 0-9, ones: 0-9, highlight: "tens" | "ones" | "none"
 3. "number_line_hill": {"type":"number_line_hill","start":20,"target":27,"showArrow":true,"caption":"..."}
-   - start: gandaan 10 (0..90), target: nombor dalam julat start..start+10
+   - start: gandaan 10 (0..90), target: nombor dalam julat start..start+10 (0..99)
 4. "ten_frame_add": {"type":"ten_frame_add","a":8,"b":6,"showAnswer":true,"caption":"..."}
-   - a: 1-10, b: 1-10 (terbaik untuk tambah fakta asas, kombinasi 10 & Rakan 10)
+   - a: 0-10, b: 0-10 (terbaik untuk tambah fakta asas, tambah dengan sifar, kombinasi 10 & Rakan 10)
 5. "vertical_subtraction": {"type":"vertical_subtraction","top":52,"bottom":17,"showAnswer":false,"caption":"..."}
-   - top >= bottom (1..99), showAnswer: true untuk nota/poster, false untuk soalan kuiz!
+   - top >= bottom (0..99), showAnswer: true untuk nota/poster, false untuk soalan kuiz!
 6. "fraction_visual": {"type":"fraction_visual","items":[{"numerator":1,"denominator":2,"unequal":false,"label":"1/2 Setengah"}],"caption":"..."}
    - denominator: 2, 3, atau 4 (1 hingga 4 item)
 7. "money_visual": {"type":"money_visual","items":["50sen","20sen","RM1"],"caption":"..."}
@@ -328,10 +354,16 @@ Setiap objek "visual" / "story_visual" / "heroVisual" MESTI memilih SATU daripad
 10. "shapes_visual": {"type":"shapes_visual","shapes":[{"shape":"kubus","label":"Kubus"},{"shape":"silinder","label":"Silinder"}],"caption":"..."}
     - shape SAH SAHAJA: "kubus","kuboid","silinder","kon","piramid","sfera","segi_empat_sama","segi_empat_tepat","segi_tiga","bulatan"
 11. "pictograph_visual": {"type":"pictograph_visual","title":"Buah Kegemaran","rows":[{"label":"Epal","count":5,"icon":"apple","hideCount":false}],"showTally":false,"legend":"1 gambar mewakili 1 murid"}
+    - count: 0-10
 
 PERATURAN VISUAL:
+- PENTING UNTUK KONSEP SIFAR / KOSONG (0): Jika teks atau kapsyen menyebut "0", "sifar", "kosong", atau "tiada", nilai count (seperti topCount, bottomCount, b, atau row.count) MESTI tepat 0 (bukan 1, bukan 3).
+- JANGAN guna "shapes_visual" sebagai pemegang simbol operasi (+, -, =) atau nombor (contohnya jangan letak label "+" di bawah bentuk segi tiga). "shapes_visual" HANYA untuk subtopik Bentuk 3D & 2D; untuk soalan simbol operasi, guna "ten_frame_add" atau "visual": null.
+- Untuk "compare_groups", tetapkan "showPairing": true HANYA apabila membandingkan lebih/kurang/beza. Jika mengumpul atau menambah dua kumpulan ("5 dan 2", "4 + 4"), tetapkan "showPairing": false supaya tidak muncul label "Baki".
 - Untuk soalan kuiz, JANGAN bocorkan jawapan di dalam "caption" atau set showAnswer:false / hideCount:true apabila soalan meminta murid mengira sendiri!
-- Pastikan nombor/objek dalam "visual" SEPADAN 100% dengan nombor/objek dalam teks cerita, nota, contoh, dan soalan.`;
+- Untuk soalan kuiz yang guna 'vertical_subtraction', tanya pengiraan baki atau langkah kumpul semula (JANGAN tanya "Pilih bentuk lazim yang betul" jika rajah sudah memaparkan lajur Puluh dan Sa).
+- Untuk soalan kuiz Tahun 1 yang guna 'compare_groups', JANGAN guna pilihan "Semua di atas" jika rajah hanya memaparkan satu pasangan nombor sahaja.
+- Pastikan kuantiti, bilangan objek, label kumpulan ("topLabel"/"bottomLabel"), dan kapsyen dalam "visual" SEPADAN 100% dengan nombor/objek dalam teks cerita, nota, contoh, dan soalan.`;
 }
 
 /**
@@ -455,10 +487,32 @@ Struktur JSON WAJIB menepati skema tepat berikut:
   "lesson_title": "Tajuk pelajaran mesra murid yang ringkas & menarik (cth: 'Tolak Lagi: Bentuk Lazim Dalam Lingkungan 100')",
   "story_hook": {
     "banner_theme": "WAJIB pilih SATU kod tepat daripada 11 katalog di atas (cth: 'beg_sekolah_pensel', 'bakul_epal', 'cikgu_bekas_guli', 'taman_permainan_bola', 'kantin_karipap', 'dapur_piza_pecahan', 'kedai_buku_wang', 'kelas_berkas_lidi', 'meja_jam_bentuk', 'kebun_rambutan', atau 'guli_bakul_bilik')",
-    "story_text": "2-3 ayat kisah harian Malaysia yang konkrit dan SEPADAN 100% dengan watak, tempat, dan objek dalam ilustrasi 'banner_theme' yang dipilih serta tepat dengan subtopik '${focusSubtopic}'.",
+    "story_text": "2-3 ayat kisah harian Malaysia yang konkrit dan SEPADAN 100% dengan watak, tempat, dan objek dalam ilustrasi 'banner_theme' yang dipilih serta tepat dengan subtopik '${focusSubtopic}'. Jika sesuai untuk mengira/membanding (seperti guli_bakul_bilik, beg_sekolah_pensel, bakul_epal), nyatakan bilangan objek yang tepat secara jelas.",
     "help_continuation": "1-2 ayat cabaran hari ini yang mengajak murid membantu watak menggunakan kemahiran SP ${sp_code}.",
     "mascot_dialogue": "1 ayat sapaan mesra daripada ${mascot} menggunakan placeholder {student_name}.",
-    "tts_script": "Gabungan bersih story_text dan mascot_dialogue untuk bacaan Suara Guru (Bahasa Melayu semula jadi, TIADA emoji, TIADA simbol pelik)."
+    "tts_script": "Gabungan bersih story_text dan mascot_dialogue untuk bacaan Suara Guru (Bahasa Melayu semula jadi, TIADA emoji, TIADA simbol pelik).",
+    "image_prompt_schema": {
+      "characters": [
+        { "name": "Nama watak", "role": "student | teacher | parent | vendor", "age_group": "child_7_9 | preteen_10_12 | teen_13_17 | adult", "appearance": "Penerangan rupa Bahasa Inggeris untuk pelukis", "position": "left | center | right" }
+      ],
+      "objects": [
+        { "item": "nama_objek", "count": 8, "color": "merah", "container": "woven rattan basket", "owner": "Aina", "visual_arrangement": "Exactly 8 glossy red objects clearly countable inside Aina's basket on the left" }
+      ],
+      "action": {
+        "primary_verb": "counting | sorting | packing | comparing | sharing | slicing | paying | measuring",
+        "description_en": "Short English visual action description matching story_text",
+        "description_ms": "Penerangan ringkas aksi dalam Bahasa Melayu",
+        "interaction_focus": "Specific visual focus of characters interacting with the objects"
+      },
+      "environment": {
+        "setting_id": "bedroom_study | classroom | school_orchard | school_playground | school_canteen | school_bookshop | home_kitchen",
+        "setting_name": "English visual description of the Malaysian setting",
+        "location_ms": "Nama tempat dalam Bahasa Melayu",
+        "props": ["prop 1", "prop 2"],
+        "lighting": "warm natural daylight",
+        "mood": "cheerful and educational"
+      }
+    }
   },
   "learning_objective": {
     "i_can_statement": "1 ayat bermula dengan 'Saya boleh ...' yang tepat menggambarkan SP '${officialSpText}' dalam bahasa mesra ${grade}."
@@ -493,7 +547,7 @@ Struktur JSON WAJIB menepati skema tepat berikut:
     "correct_reasoning": "Cara semakan dan penaakulan betul supaya murid tidak mengulangi kesilapan tersebut."
   },
   "practice": {
-    "instruction": "1 ayat arahan jelas & mesra murid untuk aktiviti interaktif '${widget_type}' berkaitan '${focusSubtopic}'.",
+    "instruction": "1 ayat arahan jelas & mesra murid yang tepat dengan cara main widget '${widget_type}' berkaitan '${focusSubtopic}' (contoh: jika 'number_scale', minta murid lihat neraca dan pilih '>', '<', atau '='; jika 'base_ten_blocks', minta tekan '+' untuk bina rod Puluh dan kubus Sa; jika 'matching_cards', minta padankan kad soalan dan jawapan; jika 'drag_and_drop', minta seret item ke kumpulan betul; jika 'fraction_slicer', minta klik bahagian pecahan).",
     "seed_data": ${widgetSchemaStr}
   },
   "quiz": {
@@ -551,7 +605,9 @@ SYARAT KUALITI MANDATORI (SEMAK SEBELUM PULANGKAN JSON):
    - Pelbagaikan "correct_index" secara seimbang antara 0, 1, 2, dan 3 (JANGAN letak 0 pada semua soalan!).
    - Semak semula setiap pengiraan matematik supaya 100% tepat tanpa ralat aritmetik!
 2. "key_takeaway.poster" WAJIB lengkap dengan "posterTitle", "tagline", 3 "posterCards", dan 3 "flashcardVisuals" yang sepadan dengan 3 "flashcards".
-3. "practice.seed_data" WAJIB menepati struktur widget "${widget_type}" dengan data sebenar berkaitan "${focusSubtopic}" (minimum 4 item/pasangan untuk drag_and_drop & matching_cards, atau 4 soalan untuk quiz_wheel).
+3. "practice.seed_data" WAJIB menepati struktur widget "${widget_type}" dengan data sebenar berkaitan "${focusSubtopic}":
+   - Untuk "drag_and_drop" & "matching_cards": minimum 4 item/pasangan yang UNIK labelnya (JANGAN ulang label yang sama seperti "Bakul Penuh" dua kali; beri contoh berbeza seperti "Bakul 5 Epal", "Pinggan Kosong (0 Kuih)").
+   - Untuk "quiz_wheel": WAJIB ada TEPAT 4 soalan berbeza di dalam array "questions".
 4. Semua teks dalam Bahasa Melayu Malaysia yang betul (kecuali jika subjek ialah English). TIADA placeholder seperti "Pilihan A (Jawapan Tepat)" atau "Kategori 1".`;
 }
 
@@ -579,7 +635,13 @@ function normalizePoster(rawPoster, fallbackTitle, summaryPoints = []) {
   }
 
   const theme = ALLOWED_THEMES.has(rawPoster.theme) ? rawPoster.theme : "emerald";
-  const heroVisual = sanitizeVisualObject(rawPoster.heroVisual);
+  const rawHeroVisual = sanitizeVisualObject(rawPoster.heroVisual);
+  const heroVisual = rawHeroVisual
+    ? syncVisualWithText(
+        `${rawPoster.posterTitle || ""} ${rawPoster.tagline || ""} ${rawHeroVisual.caption || ""}`,
+        rawHeroVisual
+      )
+    : null;
   const posterCards = Array.isArray(rawPoster.posterCards) && rawPoster.posterCards.length > 0
     ? rawPoster.posterCards.slice(0, 3).map((c, idx) => ({
         badge: String(c?.badge || `ISI ${idx + 1}`).slice(0, 20),
@@ -670,98 +732,209 @@ function normalizeWidgetSeedData(widgetType, rawSeed, focusSubtopic) {
 
 function syncVisualWithText(text, visual) {
   if (!visual || typeof visual !== "object") return visual;
-  const t = String(text || "").toLowerCase();
-  const numbers = t.match(/\d+/g)?.map(Number) || [];
-  
-  let topItem = null;
-  let bottomItem = null;
-
-  if (/guli merah/i.test(t)) {
-    topItem = "marble_red";
-  } else if (/guli kuning/i.test(t)) {
-    topItem = "marble_yellow";
-  } else if (/guli biru/i.test(t)) {
-    topItem = "marble_blue";
-  } else if (/rambutan/i.test(t)) {
-    topItem = "rambutan";
-  } else if (/epal|apple/i.test(t)) {
-    topItem = "apple";
-  } else if (/guli/i.test(t)) {
-    topItem = "marble_red";
-  }
-
-  if (/guli kuning/i.test(t) && topItem === "marble_red") {
-    bottomItem = "marble_yellow";
-  } else if (/guli biru/i.test(t) && topItem === "marble_red") {
-    bottomItem = "marble_blue";
-  } else {
-    bottomItem = topItem;
-  }
-
+  const rawText = String(text || "");
   const clone = JSON.parse(JSON.stringify(visual));
+  const combinedSource = `${rawText} ${clone.caption || ""}`.trim();
+  const t = rawText.toLowerCase();
+  const combinedLower = combinedSource.toLowerCase();
+
+  let detectedTopItem = null;
+  let detectedBottomItem = null;
+
+  if (/guli merah/i.test(combinedLower)) {
+    detectedTopItem = "marble_red";
+  } else if (/guli kuning/i.test(combinedLower)) {
+    detectedTopItem = "marble_yellow";
+  } else if (/guli biru/i.test(combinedLower)) {
+    detectedTopItem = "marble_blue";
+  } else if (/rambutan/i.test(combinedLower)) {
+    detectedTopItem = "rambutan";
+  } else if (/epal|apple/i.test(combinedLower)) {
+    detectedTopItem = "apple";
+  } else if (/pisang/i.test(combinedLower)) {
+    detectedTopItem = "banana";
+  } else if (/tembikai/i.test(combinedLower)) {
+    detectedTopItem = "watermelon";
+  } else if (/gula-gula/i.test(combinedLower)) {
+    detectedTopItem = "candy";
+  } else if (/pensel/i.test(combinedLower)) {
+    detectedTopItem = "pencil_red";
+  } else if (/bola/i.test(combinedLower)) {
+    detectedTopItem = "ball_yellow";
+  } else if (/itik/i.test(combinedLower)) {
+    detectedTopItem = "duck";
+  } else if (/ayam/i.test(combinedLower)) {
+    detectedTopItem = "chicken";
+  } else if (/kucing/i.test(combinedLower)) {
+    detectedTopItem = "cat";
+  } else if (/ikan/i.test(combinedLower)) {
+    detectedTopItem = "fish";
+  } else if (/arnab/i.test(combinedLower)) {
+    detectedTopItem = "rabbit";
+  } else if (/guli/i.test(combinedLower)) {
+    detectedTopItem = "marble_red";
+  }
+
+  if (/guli kuning/i.test(combinedLower) && detectedTopItem === "marble_red") {
+    detectedBottomItem = "marble_yellow";
+  } else if (/guli biru/i.test(combinedLower) && detectedTopItem === "marble_red") {
+    detectedBottomItem = "marble_blue";
+  } else if (/bola hijau/i.test(combinedLower) && detectedTopItem === "ball_yellow") {
+    detectedBottomItem = "ball_green";
+  } else if (/pensel biru/i.test(combinedLower) && detectedTopItem === "pencil_red") {
+    detectedBottomItem = "pencil_blue";
+  } else {
+    detectedBottomItem = detectedTopItem;
+  }
+
   if (clone.type === "compare_groups") {
-    if (numbers.length >= 2) {
-      clone.topCount = Math.max(1, Math.min(10, numbers[0]));
-      clone.bottomCount = Math.max(1, Math.min(10, numbers[1]));
+    const isArithmeticOrMulti = /(tambah|tolak|beza|jumlah|hilang)/i.test(t);
+    const captionLower = String(clone.caption || "").toLowerCase();
+    const captionPair = captionLower.match(
+      /(\d+)\s*[a-z\s-]{0,20}\b(?:berbanding|dengan|dan|vs)\b\s*(\d+)/i
+    );
+
+    const cleanedForCount = t
+      .replace(/\b\d+\s+(?:bakul|kumpulan|pinggan|kotak|beg|bekas|fasa|langkah|soalan|tahun|orang)\b/gi, " ")
+      .replace(/\btahun\s+\d+\b/gi, " ");
+    const numbers = cleanedForCount.match(/\d+/g)?.map(Number) || [];
+
+    if (!isArithmeticOrMulti && captionPair) {
+      clone.topCount = parseClampedInt(captionPair[1], 0, 10, clone.topCount);
+      clone.bottomCount = parseClampedInt(captionPair[2], 0, 10, clone.bottomCount);
+    } else if (!isArithmeticOrMulti && numbers.length === 2) {
+      clone.topCount = parseClampedInt(numbers[0], 0, 10, clone.topCount);
+      clone.bottomCount = parseClampedInt(numbers[1], 0, 10, clone.bottomCount);
     }
-    if (topItem) clone.topItem = topItem;
-    if (bottomItem) clone.bottomItem = bottomItem;
+
+    // Semak jika label atau kapsyen menyatakan kumpulan/bakul kosong atau sifar
+    if (
+      /\b(?:kosong|sifar|tiada)\b/i.test(String(clone.bottomLabel || "")) &&
+      /\b(?:0|sifar|kosong|tiada)\b/i.test(combinedLower) &&
+      clone.bottomCount !== 0 &&
+      !captionPair
+    ) {
+      clone.bottomCount = 0;
+    }
+    if (
+      /\b(?:kosong|sifar|tiada)\b/i.test(String(clone.topLabel || "")) &&
+      /\b(?:0|sifar|kosong|tiada)\b/i.test(combinedLower) &&
+      clone.topCount !== 0 &&
+      !captionPair
+    ) {
+      clone.topCount = 0;
+    }
+
+    if (detectedTopItem && (!clone.topItem || !ALLOWED_MINI_ICONS.has(clone.topItem))) {
+      clone.topItem = detectedTopItem;
+    }
+    if (detectedBottomItem && (!clone.bottomItem || !ALLOWED_MINI_ICONS.has(clone.bottomItem))) {
+      clone.bottomItem = detectedBottomItem;
+    }
+    if (
+      /(tambah|jumlah|\+|ayat\s+matematik)/i.test(combinedLower) &&
+      !/(beza|lebih\s+banyak|lebih\s+sedikit|kurang|berbanding|banding)/i.test(combinedLower)
+    ) {
+      clone.showPairing = false;
+    }
+    if (
+      (/\bgundal\b/i.test(String(clone.bottomLabel || "")) ||
+        /\bgundal\b/i.test(String(clone.topLabel || ""))) &&
+      (clone.bottomCount === 0 || clone.topCount === 0) &&
+      !/\b(?:sifar|kosong|tiada)\b/i.test(combinedLower)
+    ) {
+      const tallyCount = Math.max(1, Math.min(10, Math.max(clone.topCount, clone.bottomCount)));
+      return {
+        type: "pictograph_visual",
+        title: "Jadual Gundal",
+        rows: [
+          {
+            label: clone.topLabel && !/gundal/i.test(clone.topLabel) ? clone.topLabel : "Objek",
+            count: tallyCount,
+            icon: clone.topItem || "apple",
+            hideCount: false
+          }
+        ],
+        showTally: true,
+        legend: "4 palang tegak + 1 palang melintang = 5"
+      };
+    }
+  } else if (clone.type === "shapes_visual") {
+    const isShapeContext = /(bentuk|segi|bulat|kubus|kuboid|silinder|kon|piramid|sfera|bucu|sisi|permukaan)/i.test(
+      combinedLower
+    );
+    const hasOnlySymbolLabels =
+      Array.isArray(clone.shapes) &&
+      clone.shapes.length > 0 &&
+      clone.shapes.every((s) => /^[+\-=×÷x?]+$/i.test(String(s?.label || "").trim()));
+    if (!isShapeContext && hasOnlySymbolLabels) {
+      return null;
+    }
+  } else if (clone.type === "ten_frame_add") {
+    const addMatch = t.match(/(\d{1,2})\s*(?:\+|tambah)\s*(\d{1,2})/i);
+    if (addMatch) {
+      const a = Number(addMatch[1]);
+      const b = Number(addMatch[2]);
+      if (a >= 0 && a <= 10 && b >= 0 && b <= 10) {
+        clone.a = a;
+        clone.b = b;
+      }
+    }
   } else if (clone.type === "vertical_subtraction") {
-    if (numbers.length >= 2) {
-      clone.top = Math.max(numbers[0], numbers[1]);
-      clone.bottom = Math.min(numbers[0], numbers[1]);
+    // Hanya selaraskan jika teks mengandungi ungkapan tolak eksplisit (cth: "52 - 17" atau "52 tolak 17")
+    const subMatch = t.match(/(\d{1,2})\s*(?:-|−|tolak)\s*(\d{1,2})/);
+    if (subMatch) {
+      const a = Number(subMatch[1]);
+      const b = Number(subMatch[2]);
+      if (a >= b && a >= 1 && a <= 99 && b >= 0) {
+        clone.top = a;
+        clone.bottom = b;
+      }
     }
   } else if (clone.type === "place_value_blocks") {
-    if (numbers.length >= 1 && numbers[0] >= 10 && numbers[0] <= 99) {
-      clone.tens = Math.floor(numbers[0] / 10);
-      clone.ones = numbers[0] % 10;
+    // Elak tertipu oleh nombor konseptual "10" (cth: "ikatan 10 batang lidi", "10 sa")
+    const cleanedForPlaceValue = t
+      .replace(/(?:ikatan|kumpulan|berkas|tukar(?:kan)?|jadi)\s*10\b/gi, " ")
+      .replace(/\b10\s*(?:batang|lidi|sa|puluh|biji|blok)\b/gi, " ");
+    const pvNumbers = (cleanedForPlaceValue.match(/\d+/g)?.map(Number) || []).filter(
+      (n) => n >= 11 && n <= 99
+    );
+    if (pvNumbers.length === 1 && clone.tens === 0 && clone.ones === 0) {
+      clone.tens = Math.floor(pvNumbers[0] / 10);
+      clone.ones = pvNumbers[0] % 10;
     }
   }
   return clone;
 }
 
-function syncStoryToImageParams(storyHook) {
-  if (!storyHook) return { entities: [], attributes: [], setting: "bilik darjah" };
-  const storyOnly = `${storyHook.story_text || ""} ${storyHook.help_continuation || ""}`.toLowerCase();
-  
-  const numbers = storyOnly.match(/\d+/g)?.map(Number) || [];
-  const entities = [];
-  
-  if (/guli/i.test(storyOnly)) entities.push({ entity: "guli", type: "object", count: numbers[0] || 8 });
-  if (/pensel/i.test(storyOnly)) entities.push({ entity: "pensel", type: "stationery", count: numbers[0] || 8 });
-  if (/epal/i.test(storyOnly)) entities.push({ entity: "epal", type: "fruit", count: numbers[0] || 5 });
-  if (/rambutan/i.test(storyOnly)) entities.push({ entity: "rambutan", type: "fruit", count: numbers[0] || 8 });
-  if (/bola/i.test(storyOnly)) entities.push({ entity: "bola", type: "toy", count: numbers[0] || 6 });
-  if (/karipap|kuih/i.test(storyOnly)) entities.push({ entity: "karipap", type: "food", count: numbers[0] || 6 });
-  if (/piza/i.test(storyOnly)) entities.push({ entity: "piza", type: "food", count: 1 });
-  if (/lidi|berkas/i.test(storyOnly)) entities.push({ entity: "lidi", type: "counting_stick", count: numbers[0] || 10 });
-  if (/wang|duit|syiling|ringgit/i.test(storyOnly)) entities.push({ entity: "wang", type: "currency", count: numbers[0] || 2 });
-
-  const attributes = [];
-  if (/merah/i.test(storyOnly)) attributes.push("merah");
-  if (/kuning/i.test(storyOnly)) attributes.push("kuning");
-  if (/biru/i.test(storyOnly)) attributes.push("biru");
-  if (/hijau/i.test(storyOnly)) attributes.push("hijau");
-
-  let setting = "bilik darjah";
-  if (/beg\s+sekolah/i.test(storyOnly)) setting = "meja belajar dengan beg sekolah";
-  else if (/taman|padang|permainan/i.test(storyOnly)) setting = "taman permainan sekolah";
-  else if (/kebun/i.test(storyOnly)) setting = "kebun buah sekolah";
-  else if (/kantin|gerai/i.test(storyOnly)) setting = "kantin sekolah";
-  else if (/kedai\s+buku|kaunter/i.test(storyOnly)) setting = "kedai buku sekolah";
-  else if (/dapur/i.test(storyOnly)) setting = "dapur rumah";
-  else if (/bilik|rumah/i.test(storyOnly)) setting = "bilik tidur / rumah";
+function syncStoryToImageParams(storyHook, metadata = {}) {
+  const structuredSchema = extractStoryImagePromptSchema(storyHook || {}, metadata);
+  const entities = (structuredSchema.objects || []).map((obj) => ({
+    entity: obj.item,
+    type: "object",
+    count: obj.count,
+    color: obj.color || "",
+    container: obj.container || "",
+    owner: obj.owner || ""
+  }));
+  const attributes = Array.from(
+    new Set((structuredSchema.objects || []).map((o) => o.color).filter(Boolean))
+  );
 
   return {
+    schema_version: structuredSchema.schema_version,
+    characters: structuredSchema.characters,
+    objects: structuredSchema.objects,
+    action: structuredSchema.action,
+    environment: structuredSchema.environment,
     entities,
     attributes,
-    setting,
-    raw_story_length: storyOnly.length,
+    setting: structuredSchema.environment?.location_ms || "bilik darjah",
     generated_at: new Date().toISOString()
   };
 }
 
-function runContextValidation(aiContent) {
+function runContextValidation(aiContent, metadata = {}) {
   if (!aiContent || !aiContent.story_hook) return aiContent;
   const storyText = String(aiContent.story_hook.story_text || "").trim();
   
@@ -776,11 +949,14 @@ function runContextValidation(aiContent) {
   if (/piza|pecahan|potong/i.test(storyText)) keywords.push("piza", "pecahan", "dapur");
   if (/lidi|berkas|puluh/i.test(storyText)) keywords.push("lidi", "puluh", "kelas");
 
-  const imageParams = syncStoryToImageParams(aiContent.story_hook);
+  const structuredSchema = extractStoryImagePromptSchema(aiContent.story_hook, metadata);
+  const imageParams = syncStoryToImageParams(aiContent.story_hook, metadata);
 
   aiContent.story_hook.context_keywords = keywords;
+  aiContent.story_hook.image_prompt_schema = structuredSchema;
   aiContent.story_hook.image_generation_params = imageParams;
-  aiContent.story_hook.image_prompt_enriched = `Warm Malaysian children's storybook watercolor illustration depicting setting [${imageParams.setting}] with exact entities [${imageParams.entities.map(e => `${e.count} ${e.entity}`).join(", ")}] and attributes [${imageParams.attributes.join(", ")}]. Story: ${storyText}. High-craft picture book art style, no text in image.`;
+  aiContent.story_hook.image_prompt_enriched =
+    structuredSchema.compiled_prompt || compileImagePromptFromSchema(structuredSchema);
   return aiContent;
 }
 
@@ -799,7 +975,7 @@ function mergeContentIntoShell(shell, aiContent) {
 
   // Block 1: STORY_HOOK (with Context Validation step)
   if (aiContent.story_hook) {
-    const validatedStory = runContextValidation(aiContent);
+    const validatedStory = runContextValidation(aiContent, filled.metadata);
     const sh = validatedStory.story_hook;
     const storyText = String(sh.story_text || "").trim();
     const helpContinuation = String(sh.help_continuation || "").trim();
@@ -814,6 +990,7 @@ function mergeContentIntoShell(shell, aiContent) {
     filled.blocks[0].content.tts_script = ttsScript;
     filled.blocks[0].content.image_url = sh.image_url || "";
     filled.blocks[0].content.banner_theme = sh.banner_theme || "";
+    filled.blocks[0].content.image_prompt_schema = sh.image_prompt_schema || {};
     filled.blocks[0].content.image_generation_params = sh.image_generation_params || {};
     filled.blocks[0].content.context_keywords = sh.context_keywords || [];
     filled.blocks[0].content.image_prompt_enriched = sh.image_prompt_enriched || "";
@@ -866,7 +1043,21 @@ function mergeContentIntoShell(shell, aiContent) {
   // Block 5: INTERACTIVE_PRACTICE
   if (aiContent.practice) {
     const wType = filled.blocks[4].content.widget_type;
-    filled.blocks[4].content.instruction = String(aiContent.practice.instruction || "").trim();
+    let practiceInstr = String(aiContent.practice.instruction || "").trim();
+    if (
+      wType === "number_scale" &&
+      /(seret|tarik|padan|kawasan tengah)/i.test(practiceInstr)
+    ) {
+      practiceInstr =
+        "Lihat neraca timbangan nombor di bawah, kemudian pilih sama ada nilai di sebelah kiri Lebih Banyak (>), Sama Banyak (=), atau Lebih Sedikit (<) daripada nilai di sebelah kanan.";
+    } else if (
+      wType === "quiz_wheel" &&
+      /(seret|tarik|drag)/i.test(practiceInstr)
+    ) {
+      practiceInstr =
+        "Putar roda soalan di bawah, kemudian pilih jawapan yang paling tepat!";
+    }
+    filled.blocks[4].content.instruction = practiceInstr;
     filled.blocks[4].content.seed_data = normalizeWidgetSeedData(
       wType,
       aiContent.practice.seed_data,

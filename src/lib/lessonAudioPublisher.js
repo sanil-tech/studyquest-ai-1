@@ -238,32 +238,69 @@ export function extractLessonAudioClips(lesson) {
  * Menjana satu klip audio melalui /api/tts lalu memuat naiknya secara kekal ke storan Base44.
  */
 async function generateAndUploadSingleClip({ base44, clip, voiceId, hash }) {
+  const normalizedText = normalizeSpeechText(clip.text, "Adik");
+  let bytes = null;
+  let mimeType = "audio/wav";
+
   const ttsRes = await fetch("/api/tts", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
-      text: normalizeSpeechText(clip.text, "Adik"),
+      text: normalizedText,
       voiceId,
       ageTierId: clip.ageTierId,
       mode: clip.mode,
     }),
-  });
+  }).catch(() => null);
 
-  const contentType = ttsRes.headers.get("content-type") || "";
-  if (ttsRes.status === 404 || !contentType.includes("application/json")) {
-    const err = new Error("TTS_SERVER_UNAVAILABLE");
-    err.code = "TTS_SERVER_UNAVAILABLE";
-    throw err;
+  const contentType = ttsRes ? ttsRes.headers.get("content-type") || "" : "";
+
+  if (ttsRes && ttsRes.ok && contentType.includes("application/json")) {
+    const data = await ttsRes.json().catch(() => ({}));
+    if (data?.audioBase64) {
+      bytes = base64ToUint8Array(data.audioBase64);
+      mimeType = data.mimeType || "audio/wav";
+    }
+  } else if (
+    (!ttsRes || ttsRes.status === 404 || ttsRes.status === 405 || !contentType.includes("application/json")) &&
+    base44?.functions?.invoke
+  ) {
+    try {
+      const fnRes = await base44.functions.invoke("generateTeacherVoice", {
+        text: normalizedText,
+        voiceId,
+        ageTierId: clip.ageTierId,
+        mode: clip.mode,
+      });
+      const fnData = fnRes?.data;
+      if (fnData?.audioBase64) {
+        bytes = base64ToUint8Array(fnData.audioBase64);
+        mimeType = fnData.mimeType || "audio/wav";
+      } else if (fnData?.audioUrl) {
+        const audioFetch = await fetch(fnData.audioUrl);
+        if (audioFetch.ok) {
+          const buf = await audioFetch.arrayBuffer();
+          bytes = new Uint8Array(buf);
+          mimeType = audioFetch.headers.get("content-type") || "audio/mpeg";
+        }
+      }
+    } catch {
+      // Jatuh ke ralat TTS_SERVER_UNAVAILABLE di bawah
+    }
   }
 
-  const data = await ttsRes.json().catch(() => ({}));
-  if (!ttsRes.ok || !data?.audioBase64) {
-    throw new Error(data?.error || `Gagal menjana audio (${clip.label}).`);
+  if (!bytes) {
+    if (!ttsRes || ttsRes.status === 404 || ttsRes.status === 405 || !contentType.includes("application/json")) {
+      const err = new Error("TTS_SERVER_UNAVAILABLE");
+      err.code = "TTS_SERVER_UNAVAILABLE";
+      throw err;
+    }
+    const errData = await ttsRes.json().catch(() => ({}));
+    throw new Error(errData?.error || `Gagal menjana audio (${clip.label}).`);
   }
 
-  const bytes = base64ToUint8Array(data.audioBase64);
-  const mimeType = data.mimeType || "audio/wav";
-  const file = new File([bytes], `studyquest_${hash}.wav`, { type: mimeType });
+  const ext = mimeType.includes("mpeg") || mimeType.includes("mp3") ? "mp3" : "wav";
+  const file = new File([bytes], `studyquest_${hash}.${ext}`, { type: mimeType });
 
   const uploadRes = await base44.integrations.Core.UploadFile({ file });
   const fileUrl = uploadRes?.file_url || uploadRes?.url;

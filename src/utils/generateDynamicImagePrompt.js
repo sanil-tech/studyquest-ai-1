@@ -4,6 +4,12 @@
  * matching subject, topic, and specific story mission context.
  */
 
+import {
+  extractStoryImagePromptSchema,
+  validateStoryImagePromptSchema,
+  compileImagePromptFromSchema
+} from "@/utils/storyImagePromptSchema";
+
 export function getPromptSeed(str = "") {
   let hash = 0;
   for (let i = 0; i < str.length; i++) {
@@ -19,13 +25,27 @@ export function generateDynamicImagePrompt({
   topic = "Nombor hingga 100",
   sceneType = "STORY",
   visualDescription = "",
-  storyText = ""
+  storyText = "",
+  storyHook = null,
+  imagePromptSchema = null
 }) {
+  // Jika skema berstruktur disediakan atau ada teks cerita penuh, bina prompt tepat
+  // daripada 4 dimensi terpisah: characters, objects, action, dan environment.
+  if (imagePromptSchema) {
+    const { sanitized } = validateStoryImagePromptSchema(imagePromptSchema);
+    if (sanitized?.compiled_prompt) return sanitized.compiled_prompt;
+  }
+
+  if (storyHook || (storyText && storyText.trim().length > 10)) {
+    const hookInput = storyHook || { story_text: storyText, help_continuation: visualDescription };
+    const schemaObj = extractStoryImagePromptSchema(hookInput, { subject, grade, topic, sceneType });
+    const compiled = compileImagePromptFromSchema(schemaObj);
+    if (compiled) return compiled;
+  }
+
   const fullContextText = `${storyText} ${visualDescription} ${topic}`.toLowerCase();
-  
   let specificSceneDesc = "";
 
-  // 1. Check for specific story scene elements in storyText, topic, or visualDescription
   if (fullContextText.includes("roti") || fullContextText.includes("donut") || fullContextText.includes("donat") || fullContextText.includes("talam") || fullContextText.includes("kak siti") || fullContextText.includes("bakery")) {
     specificSceneDesc = "in a warm cozy bakery shop helping Kak Siti. Showing two serving trays on a wooden counter, one tray full of delicious chocolate donuts and another tray with only a few strawberry donuts";
   } else if (fullContextText.includes("epal") || fullContextText.includes("buah") || fullContextText.includes("bakul") || fullContextText.includes("pak cik abu") || fullContextText.includes("kedai buah")) {
@@ -60,12 +80,8 @@ export function generateDynamicImagePrompt({
     specificSceneDesc = `participating in a fun learning adventure about ${topic} in a colorful Malaysian primary school setting`;
   }
 
-  const rawPrompt = `3D Pixar animation digital render of Suku Penyu, a cute friendly green sea turtle mascot character wearing a blue school jacket, ${specificSceneDesc}. Bright vivid colors, warm volumetric lighting, educational children book illustration style, 8k resolution, high detail, child friendly 3D render.`;
-
-  // Clean prompt for URL safety
-  const cleanPrompt = rawPrompt.replace(/[^\x00-\x7F]/g, "").replace(/[\{\}\[\]\<\>]/g, "").trim();
-
-  return cleanPrompt;
+  const rawPrompt = `Warm Malaysian children's storybook watercolor illustration of ${specificSceneDesc}. Bright vivid colors, warm lighting, picture book art style, high detail, no text in image.`;
+  return rawPrompt.replace(/[^\x20-\x7E]/g, "").replace(/[\{\}\[\]\<\>]/g, "").trim();
 }
 
 export default generateDynamicImagePrompt;

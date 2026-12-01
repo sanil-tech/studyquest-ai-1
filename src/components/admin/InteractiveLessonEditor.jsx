@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { useToast } from "@/components/ui/use-toast";
 import { resolveStoryBanner, analyzeStoryScene } from "@/utils/storyBannerResolver";
+import { extractStoryImagePromptSchema } from "@/utils/storyImagePromptSchema";
 
 const TABS = [
   { id: "story", label: "1. Kisah & Objektif", icon: BookOpen },
@@ -286,68 +287,119 @@ export default function InteractiveLessonEditor({ lesson, onChange, onSave }) {
                   <span className="text-[11px] text-[#8CA398]">Analisis Kata Kunci Semantik Aktif</span>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-12 gap-4 bg-[#0E1714] border border-[#1F2E29] rounded-xl p-4 items-center">
-                  <div className="md:col-span-7 space-y-2 text-xs">
-                    <span className="text-[#34D399] font-bold block">Segmen Teks Cerita Semasa:</span>
-                    <p className="text-[#ECF4F0] italic bg-[#0B1210] p-3 rounded-lg border border-[#243630] leading-relaxed">
-                      &ldquo;{storyContent.story_text || "Belum ada teks cerita..."}&rdquo;
-                    </p>
-                    {Array.isArray(storyContent.context_keywords) && storyContent.context_keywords.length > 0 && (
-                      <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                        <span className="text-[#8CA398]">Kata Kunci Dikesan:</span>
-                        {storyContent.context_keywords.map((kw, idx) => (
-                          <span key={idx} className="px-2 py-0.5 rounded bg-[#1A2D25] text-[#34D399] text-[10px] font-mono">
-                            #{kw}
-                          </span>
-                        ))}
-                      </div>
-                    )}
-                  </div>
+                {(() => {
+                  const activeSchema =
+                    storyContent.image_prompt_schema?.characters &&
+                    storyContent.image_prompt_schema?.environment
+                      ? storyContent.image_prompt_schema
+                      : extractStoryImagePromptSchema(storyContent, meta);
 
-                  <div className="md:col-span-5 space-y-3 text-center">
-                    <div className="relative h-36 rounded-lg overflow-hidden border border-[#243630] bg-[#121C19]">
-                      <img
-                        src={resolveStoryBanner({ ...storyContent, topic: meta.topic, subtopic: meta.subtopic })}
-                        alt="Visual Cerita"
-                        referrerPolicy="no-referrer"
-                        className="w-full h-full object-cover"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-2 pointer-events-none">
-                        <span className="text-[10px] text-white font-semibold">
-                          Ilustrasi Buku Cerita ({analyzeStoryScene(storyContent).settingLabel})
-                        </span>
+                  return (
+                    <div className="grid grid-cols-1 md:grid-cols-12 gap-4 bg-[#0E1714] border border-[#1F2E29] rounded-xl p-4 items-start">
+                      <div className="md:col-span-7 space-y-2.5 text-xs">
+                        <span className="text-[#34D399] font-bold block">Segmen Teks Cerita Semasa:</span>
+                        <p className="text-[#ECF4F0] italic bg-[#0B1210] p-3 rounded-lg border border-[#243630] leading-relaxed">
+                          &ldquo;{storyContent.story_text || "Belum ada teks cerita..."}&rdquo;
+                        </p>
+
+                        {/* Skema JSON Berstruktur: Characters, Objects, Action, Environment */}
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                          <div className="bg-[#0B1210] border border-[#243630] rounded-lg p-2.5 space-y-1">
+                            <span className="text-[10px] font-bold text-[#34D399] uppercase tracking-wider block">
+                              Characters (Watak)
+                            </span>
+                            <p className="text-[11px] text-[#DCE8E2]">
+                              {activeSchema.characters.map((c) => `${c.name} (${c.position})`).join(", ")}
+                            </p>
+                          </div>
+                          <div className="bg-[#0B1210] border border-[#243630] rounded-lg p-2.5 space-y-1">
+                            <span className="text-[10px] font-bold text-[#34D399] uppercase tracking-wider block">
+                              Objects (Objek &amp; Bilangan)
+                            </span>
+                            <p className="text-[11px] text-[#DCE8E2]">
+                              {activeSchema.objects
+                                .map((o) =>
+                                  `${o.count !== null ? `${o.count} ` : ""}${o.item}${o.color ? ` ${o.color}` : ""}${o.owner ? ` (${o.owner})` : ""}`
+                                )
+                                .join(" · ")}
+                            </p>
+                          </div>
+                          <div className="bg-[#0B1210] border border-[#243630] rounded-lg p-2.5 space-y-1">
+                            <span className="text-[10px] font-bold text-[#34D399] uppercase tracking-wider block">
+                              Action (Aksi)
+                            </span>
+                            <p className="text-[11px] text-[#DCE8E2]">
+                              {activeSchema.action?.primary_verb}: {activeSchema.action?.description_ms}
+                            </p>
+                          </div>
+                          <div className="bg-[#0B1210] border border-[#243630] rounded-lg p-2.5 space-y-1">
+                            <span className="text-[10px] font-bold text-[#34D399] uppercase tracking-wider block">
+                              Environment (Persekitaran)
+                            </span>
+                            <p className="text-[11px] text-[#DCE8E2]">
+                              {activeSchema.environment?.location_ms}
+                            </p>
+                          </div>
+                        </div>
+
+                        {Array.isArray(storyContent.context_keywords) && storyContent.context_keywords.length > 0 && (
+                          <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                            <span className="text-[#8CA398]">Kata Kunci Dikesan:</span>
+                            {storyContent.context_keywords.map((kw, idx) => (
+                              <span key={idx} className="px-2 py-0.5 rounded bg-[#1A2D25] text-[#34D399] text-[10px] font-mono">
+                                #{kw}
+                              </span>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+
+                      <div className="md:col-span-5 space-y-3 text-center">
+                        <div className="relative h-36 rounded-lg overflow-hidden border border-[#243630] bg-[#121C19]">
+                          <img
+                            src={resolveStoryBanner({ ...storyContent, topic: meta.topic, subtopic: meta.subtopic })}
+                            alt="Visual Cerita"
+                            referrerPolicy="no-referrer"
+                            className="w-full h-full object-cover"
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-2 pointer-events-none">
+                            <span className="text-[10px] text-white font-semibold">
+                              Ilustrasi Buku Cerita ({analyzeStoryScene(storyContent).settingLabel})
+                            </span>
+                          </div>
+                        </div>
+
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const schema = extractStoryImagePromptSchema(storyContent, meta);
+                            const kw = Array.from(
+                              new Set([
+                                ...schema.objects.map((o) => o.item),
+                                schema.environment?.setting_id,
+                                schema.action?.primary_verb
+                              ].filter(Boolean))
+                            );
+
+                            updateBlockContent("STORY_HOOK", {
+                              context_keywords: kw.length > 0 ? kw : ["kssr", "pembelajaran"],
+                              image_prompt_schema: schema,
+                              image_prompt_enriched: schema.compiled_prompt
+                            });
+                            toast({
+                              title: "Skema Visual Dijana Semula dengan Terperinci",
+                              description: `Watak (${schema.characters.length}), Objek (${schema.objects.length}), Aksi (${schema.action.primary_verb}) & Persekitaran (${schema.environment.setting_id}) diselaraskan.`
+                            });
+                          }}
+                          className="w-full py-2 px-3 rounded-xl bg-[#0F5132] hover:bg-[#146C43] text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors shadow-sm"
+                        >
+                          <Sparkles className="w-3.5 h-3.5" />
+                          Jana Semula dengan Terperinci
+                        </button>
                       </div>
                     </div>
-
-                    <button
-                      type="button"
-                      onClick={() => {
-                        const text = String(storyContent.story_text || "").toLowerCase();
-                        const kw = [];
-                        if (/epal|apple/i.test(text)) kw.push("epal", "buah");
-                        if (/rambutan/i.test(text)) kw.push("rambutan", "kebun");
-                        if (/guli/i.test(text)) kw.push("guli", "permainan");
-                        if (/wang|ringgit|duit/i.test(text)) kw.push("wang", "kedai");
-                        if (/tulis|buku|kertas/i.test(text)) kw.push("tulis", "buku");
-                        if (/kantin|makan/i.test(text)) kw.push("kantin", "makanan");
-                        if (/taman|padang/i.test(text)) kw.push("taman", "padang");
-
-                        updateBlockContent("STORY_HOOK", {
-                          context_keywords: kw.length > 0 ? kw : ["kssr", "pembelajaran"],
-                          image_prompt_enriched: `Detailed Malaysian children storybook illustration depicting: ${storyContent.story_text}. Keywords: ${kw.join(", ")}. High quality 3D render watercolor.`
-                        });
-                        toast({
-                          title: "Visual Dijana Semula dengan Terperinci",
-                          description: `Kata kunci dikesan dan diselaraskan: [${kw.join(", ") || "umum"}]. Visual kini sepadan 100%.`
-                        });
-                      }}
-                      className="w-full py-2 px-3 rounded-xl bg-[#0F5132] hover:bg-[#146C43] text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors shadow-sm"
-                    >
-                      <Sparkles className="w-3.5 h-3.5" />
-                      Jana Semula dengan Terperinci
-                    </button>
-                  </div>
-                </div>
+                  );
+                })()}
               </div>
 
               {/* CUSTOM STORY IMAGE GENERATOR FIELD */}
@@ -356,7 +408,7 @@ export default function InteractiveLessonEditor({ lesson, onChange, onSave }) {
                   <Sparkles className="w-3.5 h-3.5" /> Jana Ilustrasi Daripada Cerita Tersuai (Custom Story Image Generator)
                 </h4>
                 <p className="text-[11px] text-[#8CA398]">
-                  Tampal atau tulis cerita/situasi baharu di bawah. Sistem akan menganalisis teks anda dan menjana/memadankan ilustrasi kisah permulaan yang tepat secara automatik.
+                  Tampal atau tulis cerita/situasi baharu di bawah. Sistem akan mengekstrak skema JSON (watak, objek, aksi, persekitaran) dan memadankan ilustrasi kisah permulaan yang tepat secara automatik.
                 </p>
 
                 <div className="space-y-3 bg-[#0E1714] border border-[#1F2E29] rounded-xl p-4">
@@ -394,25 +446,28 @@ export default function InteractiveLessonEditor({ lesson, onChange, onSave }) {
                         return;
                       }
 
-                      const text = val.toLowerCase();
-                      const kw = [];
-                      if (/epal|apple/i.test(text)) kw.push("epal", "buah");
-                      if (/rambutan/i.test(text)) kw.push("rambutan", "kebun");
-                      if (/guli/i.test(text)) kw.push("guli", "permainan");
-                      if (/wang|ringgit|duit/i.test(text)) kw.push("wang", "kedai");
-                      if (/tulis|buku|kertas/i.test(text)) kw.push("tulis", "buku");
-                      if (/kantin|makan/i.test(text)) kw.push("kantin", "makanan");
-                      if (/taman|padang/i.test(text)) kw.push("taman", "padang");
+                      const schema = extractStoryImagePromptSchema(
+                        { ...storyContent, story_text: val },
+                        meta
+                      );
+                      const kw = Array.from(
+                        new Set([
+                          ...schema.objects.map((o) => o.item),
+                          schema.environment?.setting_id,
+                          schema.action?.primary_verb
+                        ].filter(Boolean))
+                      );
 
                       updateBlockContent("STORY_HOOK", {
                         story_text: val,
                         context_keywords: kw.length > 0 ? kw : ["kssr", "pembelajaran"],
-                        image_prompt_enriched: `Detailed Malaysian children storybook illustration depicting: ${val}. Keywords: ${kw.join(", ")}. High quality 3D render watercolor.`
+                        image_prompt_schema: schema,
+                        image_prompt_enriched: schema.compiled_prompt
                       });
 
                       toast({
-                        title: "Ilustrasi Berjaya Dijana & Dipadankan!",
-                        description: `Cerita baharu diterima dan ilustrasi latar telah diselaraskan dengan kata kunci: [${kw.join(", ") || "umum"}].`
+                        title: "Ilustrasi & Skema Visual Berjaya Dijana!",
+                        description: `Diekstrak: ${schema.characters.length} watak, ${schema.objects.length} objek, aksi '${schema.action.primary_verb}' di '${schema.environment.location_ms}'.`
                       });
                       if (el) el.value = "";
                     }}
