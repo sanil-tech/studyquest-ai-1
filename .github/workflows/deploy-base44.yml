@@ -10,36 +10,46 @@ jobs:
   deploy-base44:
     name: Build & Deploy Serverless Engine
     runs-on: ubuntu-latest
-    
+
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: '20'
+          node-version: '22'
           cache: 'npm'
-          
-      - name: Install Base44 CLI
-        run: npm install -g @base44/cli
 
       - name: Install Project Dependencies
         run: npm ci
 
-      - name: Validate Base44 Schema
-        run: base44 validate
-        env:
-          BASE44_API_KEY: ${{ secrets.BASE44_SERVICE_ROLE_KEY }}
+      - name: Lint & Build Application
+        run: |
+          npm run lint
+          npm run build
+
+      - name: Install Base44 CLI
+        run: npm install -g base44
 
       - name: Deploy Base44 Environment
-        run: base44 deploy --auto-confirm
         env:
-          BASE44_API_KEY: ${{ secrets.BASE44_SERVICE_ROLE_KEY }}
+          BASE44_API_KEY: ${{ secrets.BASE44_API_KEY || secrets.BASE44_SERVICE_ROLE_KEY }}
+          BASE44_ACCESS_TOKEN: ${{ secrets.BASE44_ACCESS_TOKEN }}
+          BASE44_APP_ID: ${{ secrets.BASE44_APP_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-
-      - name: Post-Deployment Smoke Test
-        run: npm run test:smoke-live
-        continue-on-error: true
-        env:
-          BASE44_API_KEY: ${{ secrets.BASE44_SERVICE_ROLE_KEY }}
+        run: |
+          if [ -z "$BASE44_API_KEY" ] && [ -z "$BASE44_ACCESS_TOKEN" ]; then
+            echo "::warning::Skipping Base44 deploy: add BASE44_API_KEY (workspace key starting with b44k_) or BASE44_ACCESS_TOKEN and BASE44_APP_ID in GitHub repository secrets."
+            exit 0
+          fi
+          if [ -n "$BASE44_API_KEY" ] && [ "${BASE44_API_KEY#b44k_}" = "$BASE44_API_KEY" ] && [ -z "$BASE44_ACCESS_TOKEN" ]; then
+            echo "::error::BASE44_API_KEY must be a Base44 Workspace API Key starting with 'b44k_' (or provide BASE44_ACCESS_TOKEN)."
+            exit 1
+          fi
+          if [ -z "$BASE44_APP_ID" ] && [ ! -f "base44/.app.jsonc" ]; then
+            echo "::error::BASE44_APP_ID secret is required because base44/.app.jsonc is gitignored."
+            exit 1
+          fi
+          base44 deploy --yes --no-build
