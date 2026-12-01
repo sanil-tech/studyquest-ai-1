@@ -53,6 +53,7 @@ export default function ManualContentPanel({ lessonVersionId, onSaveComplete }) 
   const [rawContent, setRawContent] = useState("");
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [errorMsg, setErrorMsg] = useState("");
 
   const typeInfo = MANUAL_TYPES.find((t) => t.key === selectedType);
 
@@ -60,6 +61,7 @@ export default function ManualContentPanel({ lessonVersionId, onSaveComplete }) 
     if (!rawContent.trim()) return;
     setSaving(true);
     setSaved(false);
+    setErrorMsg("");
     try {
       const lv = await base44.entities.LessonVersion.get(lessonVersionId);
       const lessonId = lv.lesson_id;
@@ -126,7 +128,7 @@ export default function ManualContentPanel({ lessonVersionId, onSaveComplete }) 
       setTimeout(() => setSaved(false), 2500);
       onSaveComplete?.();
     } catch (e) {
-      alert("Gagal menyimpan: " + (e.message || "ralat. Semak format JSON."));
+      setErrorMsg("Gagal menyimpan: " + (e.message || "ralat. Semak format JSON."));
     } finally {
       setSaving(false);
     }
@@ -134,22 +136,26 @@ export default function ManualContentPanel({ lessonVersionId, onSaveComplete }) 
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center gap-2 text-sm font-heading font-bold text-primary">
+      <div className="flex items-center gap-2 text-sm font-heading font-bold text-[#133E30]">
         <ClipboardPaste className="w-4 h-4" /> Tampal Kandungan dari AI Luar
       </div>
-      <p className="text-xs text-muted-foreground">
+      <p className="text-xs text-[#586D65]">
         Backup apabila token AI Base44 telah habis. Tampal output dari enjin AI lain (ChatGPT, Gemini, dsb).
-        Semua kandungan disimpan sebagai <strong>draft</strong> — perlu diterbitkan sebelum pelajar nampak.
+        Semua kandungan disimpan sebagai <strong className="text-[#10261F]">draft</strong> — perlu diterbitkan sebelum pelajar nampak.
       </p>
 
       <div className="space-y-2">
-        <Label className="text-xs">Jenis Kandungan</Label>
+        <Label className="text-xs text-[#3C544B] font-semibold">Jenis Kandungan</Label>
         <div className="flex flex-wrap gap-2">
           {MANUAL_TYPES.map((t) => (
             <button
               key={t.key}
               onClick={() => { setSelectedType(t.key); setRawContent(""); }}
-              className={`text-xs px-3 py-1.5 rounded-full border transition-colors ${selectedType === t.key ? "bg-primary text-primary-foreground border-primary" : "bg-background border-border hover:bg-accent"}`}
+              className={`text-xs px-3 py-1.5 rounded-xl border font-semibold transition-colors whitespace-nowrap ${
+                selectedType === t.key
+                  ? "bg-[#133E30] text-white border-[#133E30]"
+                  : "bg-[#F7F8F4] text-[#3C544B] border-[#DEE3D8] hover:bg-[#EFF4F0]"
+              }`}
             >
               {t.label}
             </button>
@@ -158,7 +164,7 @@ export default function ManualContentPanel({ lessonVersionId, onSaveComplete }) 
       </div>
 
       <div className="space-y-2">
-        <Label className="text-xs">
+        <Label className="text-xs text-[#3C544B] font-semibold">
           Kandungan {typeInfo.format === "json" ? "(format JSON)" : "(format Markdown)"}
         </Label>
         <Textarea
@@ -166,14 +172,22 @@ export default function ManualContentPanel({ lessonVersionId, onSaveComplete }) 
           onChange={(e) => setRawContent(e.target.value)}
           placeholder={typeInfo.placeholder}
           rows={10}
-          className="font-mono text-xs"
+          className="font-mono text-xs bg-white border-[#DEE3D8] text-[#10261F] placeholder:text-[#8C9E96]"
         />
       </div>
 
-      <Button onClick={handleSave} disabled={saving || !rawContent.trim()} size="sm">
-        {saving ? <Loader2 className="w-4 h-4 animate-spin mr-1" /> : saved ? <CheckCircle2 className="w-4 h-4 mr-1 text-emerald-500" /> : <ClipboardPaste className="w-4 h-4 mr-1" />}
+      <Button
+        onClick={handleSave}
+        disabled={saving || !rawContent.trim()}
+        size="sm"
+        className="bg-[#133E30] hover:bg-[#1A5240] text-white rounded-xl font-semibold whitespace-nowrap"
+      >
+        {saving ? <Loader2 className="w-4 h-4 animate-spin mr-1" /> : saved ? <CheckCircle2 className="w-4 h-4 mr-1 text-emerald-200" /> : <ClipboardPaste className="w-4 h-4 mr-1" />}
         {saving ? "Menyimpan..." : saved ? "Disimpan sebagai Draft" : "Simpan sebagai Draft"}
       </Button>
+      {errorMsg && (
+        <p className="text-xs font-medium text-rose-700">{errorMsg}</p>
+      )}
     </div>
   );
 }

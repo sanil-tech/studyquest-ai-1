@@ -9,7 +9,7 @@ const safeParse = (str) => {
   try { return JSON.parse(str); } catch { return []; }
 };
 
-const COLORS = ["#6366f1", "#10b981", "#f59e0b", "#ec4899", "#8b5cf6"];
+const COLORS = ["#133E30", "#D97706", "#2E6F56", "#8BB5A2", "#B45309"];
 
 export default function ProgressVisualization({ report }) {
   const growthData = safeParse(report.growth_data);
@@ -26,17 +26,17 @@ export default function ProgressVisualization({ report }) {
   });
 
   return (
-    <div className="bg-white border border-slate-100 rounded-2xl p-4 shadow-sm">
-      <h3 className="text-xs font-black text-slate-700 mb-3 flex items-center gap-1.5">
-        📈 Perjalanan Pertumbuhan
+    <div className="bg-white border border-[#DEE3D8] rounded-2xl p-4 shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
+      <h3 className="font-heading text-sm font-bold text-[#10261F] mb-3">
+        Perjalanan Pertumbuhan
       </h3>
       <ResponsiveContainer width="100%" height={180}>
         <BarChart data={chartData} barGap={2}>
-          <XAxis dataKey="month" tick={{ fontSize: 10, fill: "#94a3b8" }} axisLine={false} tickLine={false} />
-          <YAxis domain={[0, 100]} tick={{ fontSize: 10, fill: "#94a3b8" }} axisLine={false} tickLine={false} />
+          <XAxis dataKey="month" tick={{ fontSize: 10, fill: "#586D65" }} axisLine={false} tickLine={false} />
+          <YAxis domain={[0, 100]} tick={{ fontSize: 10, fill: "#586D65" }} axisLine={false} tickLine={false} />
           <Tooltip
-            contentStyle={{ borderRadius: "12px", border: "1px solid #e2e8f0", fontSize: "11px" }}
-            cursor={{ fill: "#f1f5f9" }}
+            contentStyle={{ borderRadius: "12px", border: "1px solid #DEE3D8", fontSize: "11px" }}
+            cursor={{ fill: "#F7F8F4" }}
           />
           {subjects.length > 1 && <Legend wrapperStyle={{ fontSize: "10px" }} />}
           {subjects.map((sub, i) => (

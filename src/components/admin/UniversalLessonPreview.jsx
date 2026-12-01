@@ -65,41 +65,41 @@ function StoryScene({ data, mascotName = "Suku Penyu 🐢", studentName = "Kawan
   return (
     <div className="space-y-4 text-left font-sans">
       {/* Story Banner with Suku Penyu Visual & Text */}
-      <div className="overflow-hidden bg-stone-900 border border-stone-800 rounded-2xl space-y-3 shadow-lg">
-        <div className="relative w-full h-44 sm:h-52 bg-gradient-to-t from-stone-950 via-stone-900 to-amber-950/40 flex items-center justify-center overflow-hidden">
+      <div className="overflow-hidden bg-white border border-[#DEE3D8] rounded-2xl space-y-3 shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
+        <div className="relative w-full h-44 sm:h-52 bg-[#EDF4F0] flex items-center justify-center overflow-hidden">
           <StoryHookMedia content={payload} storyVisual={storyBannerUrl} fallbackSceneImg={fallbackStorySceneImg} />
-          <div className="absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-950/30 to-transparent pointer-events-none" />
-          <div className="absolute bottom-2 left-3 right-3 flex items-center justify-between">
-            <span className="px-2.5 py-1 bg-amber-500/90 text-stone-950 text-[10px] font-black uppercase rounded-lg shadow">
+          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent pointer-events-none" />
+          <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between">
+            <span className="text-xs font-semibold text-amber-200">
               Kisah Misi Kembara
             </span>
-            <span className="text-xs">🐢✨</span>
+            <span className="text-xs">🐢</span>
           </div>
         </div>
 
         <div className="p-4 space-y-2">
-          <span className="text-[10px] font-black text-amber-400 uppercase tracking-wider block">
-            📣 Pengenalan Misi Kembara
+          <span className="text-xs font-semibold text-[#133E30] block">
+            Pengenalan Misi Kembara
           </span>
-          <h3 className="text-base font-black text-amber-200">
+          <h3 className="text-base font-heading font-bold text-[#10261F]">
             {devView ? (data.title || "Kisah Misi KSSR") : sanitizeStudentText(data.title || "Kisah Misi Kembara")}
           </h3>
-          <p className="text-xs text-stone-300 leading-relaxed font-medium">
+          <p className="text-xs text-[#3C544B] leading-relaxed font-medium">
             {cleanHook}
           </p>
         </div>
       </div>
 
       {/* Suggestive Story Continuation: How to Help Suku Penyu */}
-      <div className="p-3.5 bg-gradient-to-r from-amber-900/40 via-amber-950/60 to-stone-900 rounded-2xl border border-amber-500/40 flex items-start gap-3 shadow-md">
-        <div className="w-8 h-8 rounded-xl bg-amber-500/20 border border-amber-400/50 flex items-center justify-center shrink-0 text-amber-300 font-bold text-sm shadow">
+      <div className="p-3.5 bg-amber-50 rounded-2xl border border-amber-200 flex items-start gap-3">
+        <div className="w-8 h-8 rounded-xl bg-white border border-amber-200 flex items-center justify-center shrink-0 text-amber-700 font-bold text-sm">
           💡
         </div>
         <div className="space-y-0.5 text-left">
-          <span className="text-[10px] font-black uppercase text-amber-400 tracking-wider block">
-            Cara Membantu {mascotName} 🐢
+          <span className="text-xs font-semibold text-amber-800 block">
+            Cara Membantu {mascotName}
           </span>
-          <p className="text-xs sm:text-sm text-stone-200 font-semibold leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#10261F] font-medium leading-relaxed">
             {devView
               ? payload.help_continuation || payload.help_guide || "Mari kita bantu Suku Penyu menyelesaikan cabaran ini dengan menguasai kemahiran subtopik ini bersama-sama!"
               : sanitizeStudentText(
@@ -110,11 +110,12 @@ function StoryScene({ data, mascotName = "Suku Penyu 🐢", studentName = "Kawan
       </div>
 
       {/* Mascot Dialogue Bubble with Profile Picture */}
-      <div className="p-4 bg-stone-900 border border-stone-800 rounded-2xl flex items-start gap-3 shadow-md">
-        <div className="w-12 h-12 rounded-2xl bg-amber-500/20 border-2 border-amber-500/40 flex items-center justify-center shrink-0 overflow-hidden shadow-md">
+      <div className="p-4 bg-[#EDF4F0] border border-[#D4E2DA] rounded-2xl flex items-start gap-3">
+        <div className="w-12 h-12 rounded-2xl bg-white border border-[#D4E2DA] flex items-center justify-center shrink-0 overflow-hidden">
           <img
             src={sukuPenyuMascotImg}
             alt={mascotName}
+            referrerPolicy="no-referrer"
             onError={(e) => {
               e.currentTarget.onerror = null;
               e.currentTarget.src = sukuPenyuMascotImg;
@@ -123,16 +124,16 @@ function StoryScene({ data, mascotName = "Suku Penyu 🐢", studentName = "Kawan
           />
         </div>
         <div className="space-y-2 flex-1">
-          <div className="flex items-center justify-between">
-            <h4 className="text-xs font-black text-amber-400">{mascotName}</h4>
+          <div className="flex items-center justify-between gap-2">
+            <h4 className="text-xs font-bold text-[#133E30]">{mascotName}</h4>
             <button
               onClick={() => speakDialogue(cleanDialogue)}
-              className="px-2.5 py-1 bg-amber-500 hover:bg-amber-400 text-stone-950 rounded-xl text-[10px] font-black flex items-center gap-1 transition-all"
+              className="px-3 py-1.5 bg-[#133E30] hover:bg-[#1A5240] text-white rounded-xl text-xs font-semibold flex items-center gap-1 transition-colors whitespace-nowrap"
             >
               🔊 Dengar Suku
             </button>
           </div>
-          <p className="text-xs text-stone-200 font-bold leading-relaxed">
+          <p className="text-xs text-[#10261F] font-medium leading-relaxed">
             "{cleanDialogue}"
           </p>
         </div>
@@ -153,46 +154,46 @@ function TeachingScene({ data, devView = false }) {
       {/* Visual Learning Blocks */}
       {Array.isArray(cpaBlocks) && cpaBlocks.length > 0 && (
         <div className="space-y-3">
-          <span className="text-[10px] font-black text-cyan-400 uppercase tracking-wider block">
-            {devView ? "🖼️ Pembelajaran CPA (Konkrit-Bergambar-Abstrak)" : "🖼️ Panduan Pembelajaran Visual"}
+          <span className="text-xs font-semibold text-[#133E30] block">
+            {devView ? "Pembelajaran CPA (Konkrit-Bergambar-Abstrak)" : "Panduan Pembelajaran Visual"}
           </span>
           <div className="grid grid-cols-1 gap-2.5">
             {cpaBlocks.map((cpa, idx) => (
-              <div key={idx} className="p-3 bg-stone-900 border border-stone-800 rounded-xl space-y-1">
+              <div key={idx} className="p-3.5 bg-white border border-[#DEE3D8] rounded-xl space-y-1">
                 {devView && (
-                  <span className="text-[9px] font-black px-2 py-0.5 rounded bg-cyan-950 text-cyan-300 border border-cyan-500/30 uppercase">
+                  <span className="text-[11px] font-mono font-semibold text-[#586D65]">
                     {cpa.block_type}
                   </span>
                 )}
-                <h5 className="text-xs font-bold text-white mt-1">
+                <h5 className="text-xs font-bold text-[#10261F] mt-1">
                   {devView ? cpa.title : sanitizeStudentText(cpa.title)}
                 </h5>
                 {cpa.block_type === "VISUAL_STORY" && (
-                  <p className="text-xs text-stone-300">
+                  <p className="text-xs text-[#3C544B]">
                     {devView ? cpa.content?.text : sanitizeStudentText(cpa.content?.text)}
                   </p>
                 )}
                 {cpa.block_type === "COMPARISON_SPLIT" && (
                   <div className="grid grid-cols-2 gap-2 text-xs pt-1">
-                    <div className="p-2 bg-stone-950 rounded border border-stone-800 text-stone-300">
+                    <div className="p-2 bg-[#F7F8F4] rounded-lg border border-[#DEE3D8] text-[#3C544B]">
                       ⬅️ {devView ? cpa.content?.left : sanitizeStudentText(cpa.content?.left)}
                     </div>
-                    <div className="p-2 bg-stone-950 rounded border border-stone-800 text-stone-300">
+                    <div className="p-2 bg-[#F7F8F4] rounded-lg border border-[#DEE3D8] text-[#3C544B]">
                       ➡️ {devView ? cpa.content?.right : sanitizeStudentText(cpa.content?.right)}
                     </div>
                   </div>
                 )}
                 {cpa.block_type === "STEP_BY_STEP" && (
-                  <ol className="list-decimal list-inside text-xs text-stone-300 space-y-1 pt-1 font-medium">
+                  <ol className="list-decimal list-inside text-xs text-[#3C544B] space-y-1 pt-1 font-medium">
                     {Array.isArray(cpa.content?.steps)
                       ? cpa.content.steps.map((st, sI) => <li key={sI}>{devView ? st : sanitizeStudentText(st)}</li>)
                       : <li>{devView ? cpa.content?.text : sanitizeStudentText(cpa.content?.text)}</li>}
                   </ol>
                 )}
                 {cpa.block_type === "MYTH_BUSTER" && (
-                  <div className="text-xs space-y-1 pt-1 font-bold">
-                    <p className="text-rose-400">❌ Mitos: {devView ? cpa.content?.myth : sanitizeStudentText(cpa.content?.myth)}</p>
-                    <p className="text-emerald-400">✅ Fakta: {devView ? cpa.content?.fact : sanitizeStudentText(cpa.content?.fact)}</p>
+                  <div className="text-xs space-y-1 pt-1 font-semibold">
+                    <p className="text-rose-700">❌ Mitos: {devView ? cpa.content?.myth : sanitizeStudentText(cpa.content?.myth)}</p>
+                    <p className="text-[#133E30]">✅ Fakta: {devView ? cpa.content?.fact : sanitizeStudentText(cpa.content?.fact)}</p>
                   </div>
                 )}
               </div>
@@ -203,15 +204,15 @@ function TeachingScene({ data, devView = false }) {
 
       {/* Lesson Concept Breakdown */}
       {payload.concept_summary && (
-        <div className="p-4 bg-stone-900 border border-stone-800 rounded-2xl space-y-2">
-          <span className="text-[10px] font-black text-amber-400 uppercase tracking-wider block">
-            {devView ? "📖 Rumusan Konsep DSKP" : "📖 Rumusan Konsep Pembelajaran"}
+        <div className="p-4 bg-[#EDF4F0] border border-[#D4E2DA] rounded-2xl space-y-2">
+          <span className="text-xs font-semibold text-[#133E30] block">
+            {devView ? "Rumusan Konsep DSKP" : "Rumusan Konsep Pembelajaran"}
           </span>
-          <p className="text-xs text-stone-200 font-bold leading-relaxed">
+          <p className="text-xs text-[#10261F] font-semibold leading-relaxed">
             {devView ? payload.concept_summary : sanitizeStudentText(payload.concept_summary)}
           </p>
           {Array.isArray(payload.key_points) && (
-            <ul className="list-disc list-inside text-xs text-stone-400 space-y-1 pt-1">
+            <ul className="list-disc list-inside text-xs text-[#3C544B] space-y-1 pt-1">
               {payload.key_points.map((kp, kI) => <li key={kI}>{devView ? kp : sanitizeStudentText(kp)}</li>)}
             </ul>
           )}
@@ -231,14 +232,14 @@ function ActivityScene({ data, devView = false }) {
 
   return (
     <div className="space-y-4 text-left font-sans">
-      <div className="p-3 bg-emerald-950/40 border border-emerald-500/30 rounded-xl flex items-center justify-between text-xs">
-        <span className="font-black text-emerald-300">🎮 Aktiviti Interaktif</span>
+      <div className="p-3 bg-[#EDF4F0] border border-[#D4E2DA] rounded-xl flex items-center justify-between text-xs">
+        <span className="font-bold text-[#133E30]">Aktiviti Interaktif</span>
         {devView && (
-          <span className="font-mono text-[10px] text-stone-400 uppercase">Widget: {widgetType}</span>
+          <span className="font-mono text-xs text-[#586D65]">Widget: {widgetType}</span>
         )}
       </div>
 
-      <div className="bg-stone-900 border border-stone-800 rounded-2xl p-4 shadow-inner">
+      <div className="bg-white border border-[#DEE3D8] rounded-2xl p-4 shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
         <WidgetComponent
           widgetType={widgetType}
           data={payload.interactive_data || payload}
@@ -278,15 +279,15 @@ function QuizScene({ data, devView = false }) {
 
   return (
     <div className="space-y-4 text-left font-sans">
-      <div className="p-4 bg-stone-900 border border-stone-800 rounded-2xl space-y-3">
-        <div className="flex items-center justify-between">
-          <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded bg-rose-950 text-rose-300 border border-rose-500/30">
+      <div className="p-4 bg-white border border-[#DEE3D8] rounded-2xl space-y-3 shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
+        <div className="flex items-center justify-between text-xs">
+          <span className="font-semibold text-[#133E30]">
             {devView ? `Pentaksiran PBD (${currentQ.pbd_level || "TP3"})` : "Soalan Latihan"}
           </span>
-          <span className="text-xs font-bold text-stone-400">Soalan 1 daripada {questions.length}</span>
+          <span className="font-semibold text-[#586D65] tabular-metric">Soalan 1 daripada {questions.length}</span>
         </div>
 
-        <h4 className="text-sm font-black text-white leading-relaxed">❓ {cleanQText}</h4>
+        <h4 className="text-sm font-heading font-bold text-[#10261F] leading-relaxed">{cleanQText}</h4>
 
         <div className="space-y-2 pt-1">
           {Array.isArray(currentQ.options) && currentQ.options.map((opt, oI) => {
@@ -294,12 +295,12 @@ function QuizScene({ data, devView = false }) {
             const isCorrect = oI === (currentQ.correct_index ?? 0);
             const cleanOpt = devView ? opt : sanitizeStudentText(opt);
 
-            let btnStyle = "bg-stone-950 border-stone-800 text-stone-200 hover:border-stone-700";
+            let btnStyle = "bg-[#F7F8F4] border-[#DEE3D8] text-[#10261F] hover:border-[#133E30]/50";
             if (submitted) {
-              if (isCorrect) btnStyle = "bg-emerald-950/80 border-emerald-500 text-emerald-200";
-              else if (isSelected) btnStyle = "bg-rose-950/80 border-rose-500 text-rose-200";
+              if (isCorrect) btnStyle = "bg-[#EDF4F0] border-[#133E30] text-[#133E30]";
+              else if (isSelected) btnStyle = "bg-rose-50 border-rose-300 text-rose-800";
             } else if (isSelected) {
-              btnStyle = "bg-amber-500/20 border-amber-500 text-amber-200";
+              btnStyle = "bg-[#EDF4F0] border-[#133E30] text-[#133E30]";
             }
 
             return (
@@ -308,10 +309,10 @@ function QuizScene({ data, devView = false }) {
                 onClick={() => {
                   if (!submitted) setSelectedIdx(oI);
                 }}
-                className={`w-full p-3 rounded-xl border text-xs font-bold text-left transition-all flex items-center justify-between ${btnStyle}`}
+                className={`w-full p-3 rounded-xl border text-xs font-semibold text-left transition-colors flex items-center justify-between ${btnStyle}`}
               >
                 <span>{cleanOpt}</span>
-                {submitted && isCorrect && <CheckCircle2 className="w-4 h-4 text-emerald-400" />}
+                {submitted && isCorrect && <CheckCircle2 className="w-4 h-4 text-[#133E30]" />}
               </button>
             );
           })}
@@ -323,16 +324,16 @@ function QuizScene({ data, devView = false }) {
               if (selectedIdx !== null) setSubmitted(true);
             }}
             disabled={selectedIdx === null}
-            className="w-full h-10 bg-amber-500 hover:bg-amber-400 disabled:opacity-50 text-stone-950 font-black text-xs rounded-xl transition-all mt-2"
+            className="w-full h-10 bg-[#133E30] hover:bg-[#1A5240] disabled:opacity-50 text-white font-semibold text-xs rounded-xl transition-colors mt-2 whitespace-nowrap"
           >
             Hantar Jawapan
           </button>
         )}
 
         {submitted && (
-          <div className="p-3 bg-stone-950 rounded-xl border border-stone-800 text-xs space-y-1">
-            <span className="font-bold text-amber-400 block">💡 Penerangan Jawapan:</span>
-            <p className="text-stone-300">{devView ? currentQ.explanation : sanitizeStudentText(currentQ.explanation)}</p>
+          <div className="p-3 bg-[#F7F8F4] rounded-xl border border-[#DEE3D8] text-xs space-y-1">
+            <span className="font-bold text-[#133E30] block">Penerangan Jawapan:</span>
+            <p className="text-[#3C544B]">{devView ? currentQ.explanation : sanitizeStudentText(currentQ.explanation)}</p>
           </div>
         )}
       </div>
@@ -350,39 +351,39 @@ function RewardScene({ data, lessonPackage, onReviewSubtopic, devView = false })
   const topicTitle = metadata.topic || lessonPackage?.subject || "Tajuk Pembelajaran";
 
   return (
-    <div className="p-6 bg-gradient-to-b from-amber-950/60 to-stone-950 border-2 border-amber-500/40 rounded-3xl text-center space-y-4 shadow-2xl">
-      <div className="w-16 h-16 rounded-full bg-amber-500/20 border-2 border-amber-400 mx-auto flex items-center justify-center text-3xl animate-bounce">
+    <div className="p-6 bg-[#133E30] border border-[#1E5845] text-white rounded-2xl text-center space-y-4">
+      <div className="w-16 h-16 rounded-full bg-amber-500/20 border border-amber-400 mx-auto flex items-center justify-center text-3xl">
         {payload.item_icon || "👑"}
       </div>
       <div>
-        <span className="text-[10px] font-black text-amber-400 uppercase tracking-widest block">
-          TAHNIAH! MISI SELESAI
+        <span className="text-xs font-semibold text-amber-300 block">
+          Tahniah · Misi Selesai
         </span>
-        <h3 className="text-xl font-black text-amber-100">
+        <h3 className="text-xl font-heading font-bold text-white mt-1">
           {devView ? (payload.badge || "Wira KSSR Pembelajaran") : sanitizeStudentText(payload.badge || "Wira Pembelajaran")}
         </h3>
-        <p className="text-xs text-stone-300 mt-1">
+        <p className="text-xs text-[#D6E5DD] mt-1">
           Item Drop: {devView ? payload.item_drop : sanitizeStudentText(payload.item_drop || "Pingat Kembara Kecemerlangan")}
         </p>
       </div>
 
-      {/* PETA KEPUTUSAN PENGEMBARAAN & SUKU REMEDIATION SHIELD */}
-      <div className="p-4 bg-stone-900/90 rounded-2xl border border-amber-500/30 text-left space-y-3">
-        <div className="flex items-center justify-between border-b border-stone-800 pb-2">
-          <span className="text-xs font-black text-amber-300 uppercase tracking-wider">
-            🗺️ Peta Keputusan Pengembaraan
+      {/* PETA KEPUTUSAN PENGEMBARAAN */}
+      <div className="p-4 bg-white text-[#10261F] rounded-2xl border border-[#DEE3D8] text-left space-y-3">
+        <div className="flex items-center justify-between border-b border-[#DEE3D8] pb-2">
+          <span className="text-xs font-bold text-[#10261F]">
+            Peta Keputusan Pengembaraan
           </span>
-          <span className="text-[10px] font-black px-2.5 py-0.5 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-500/40">
-            🌟 Dikuasai / Mastered (100%)
+          <span className="text-xs font-semibold text-[#133E30] tabular-metric">
+            Dikuasai (100%)
           </span>
         </div>
 
-        <div className="p-3 bg-stone-950 rounded-xl border border-stone-800 space-y-1 text-xs">
-          <div className="flex items-center justify-between">
-            <span className="font-bold text-stone-200">Subtopik SP {spCode}: {topicTitle}</span>
-            <span className="font-black text-emerald-400">LULUS ✓</span>
+        <div className="p-3 bg-[#F7F8F4] rounded-xl border border-[#DEE3D8] space-y-1 text-xs">
+          <div className="flex items-center justify-between gap-2">
+            <span className="font-bold text-[#10261F]">Subtopik SP {spCode}: {topicTitle}</span>
+            <span className="font-bold text-[#133E30] shrink-0">LULUS</span>
           </div>
-          <p className="text-[11px] text-stone-400">
+          <p className="text-xs text-[#586D65]">
             Kemahiran bagi {topicTitle} telah dikuasai dengan cemerlang mengikut piawaian PBD.
           </p>
         </div>
@@ -390,18 +391,18 @@ function RewardScene({ data, lessonPackage, onReviewSubtopic, devView = false })
         {onReviewSubtopic && (
           <button
             onClick={onReviewSubtopic}
-            className="w-full py-2 bg-stone-800 hover:bg-stone-700 text-stone-200 font-bold text-xs rounded-xl border border-stone-700 transition-all flex items-center justify-center gap-1.5"
+            className="w-full py-2.5 px-4 bg-[#EDF4F0] hover:bg-[#D4E2DA] text-[#133E30] font-semibold text-xs rounded-xl border border-[#D4E2DA] transition-colors flex items-center justify-center gap-1.5 whitespace-nowrap"
           >
-            🔁 Ulangkaji Subtopik (Semak Infografik)
+            Ulangkaji Subtopik (Semak Infografik)
           </button>
         )}
       </div>
 
-      <div className="flex justify-center gap-4 bg-stone-900 p-3 rounded-2xl border border-stone-800 text-xs font-black">
-        <span className="text-amber-400 flex items-center gap-1">
-          <Star className="w-4 h-4 fill-amber-400" /> +{payload.xp_earned || 100} XP
+      <div className="flex justify-center gap-4 bg-[#0E2E24] p-3 rounded-2xl border border-[#1E5845] text-xs font-bold tabular-metric">
+        <span className="text-amber-300 flex items-center gap-1">
+          <Star className="w-4 h-4 fill-amber-300" /> +{payload.xp_earned || 100} XP
         </span>
-        <span className="text-yellow-400">🪙 +{payload.coins_earned || 25} Syiling</span>
+        <span className="text-[#D6E5DD]">+{payload.coins_earned || 25} Syiling</span>
       </div>
     </div>
   );
@@ -433,10 +434,10 @@ export default function UniversalLessonPreview({ lessonPackage, previewMode = tr
 
   if (!lessonPackage || (!isV2 && stepsList.length === 0)) {
     return (
-      <div className="p-8 text-center bg-stone-950 border border-stone-800 rounded-3xl space-y-3">
-        <Sparkles className="w-8 h-8 text-amber-400 mx-auto" />
-        <h4 className="text-sm font-black text-white">Tiada Kandungan Untuk Dipratonton</h4>
-        <p className="text-xs text-stone-400">Sila jana Pakej Misi AI terlebih dahulu.</p>
+      <div className="p-8 text-center bg-white border border-[#DEE3D8] rounded-2xl space-y-3 shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
+        <Sparkles className="w-8 h-8 text-[#133E30] mx-auto" />
+        <h4 className="text-sm font-heading font-bold text-[#10261F]">Tiada Kandungan Untuk Dipratonton</h4>
+        <p className="text-xs text-[#586D65]">Sila jana Pakej Misi AI terlebih dahulu.</p>
       </div>
     );
   }
@@ -461,31 +462,32 @@ export default function UniversalLessonPreview({ lessonPackage, previewMode = tr
   return (
     <div className="space-y-4 max-w-4xl mx-auto text-left font-sans">
       {/* SIMULATOR TOOLBAR */}
-      <div className="p-3 bg-stone-900 border border-stone-800 rounded-2xl flex flex-wrap items-center justify-between gap-3 text-xs">
+      <div className="p-3 bg-white border border-[#DEE3D8] rounded-2xl flex flex-wrap items-center justify-between gap-3 text-xs shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
         <div className="flex items-center gap-2">
-          <span className="font-black text-amber-400 flex items-center gap-1.5">
-            <Eye className="w-4 h-4" /> Pratinjau Simulator Pelajar
+          <span className="font-heading font-bold text-[#10261F] flex items-center gap-1.5">
+            <Eye className="w-4 h-4 text-[#133E30]" /> Pratinjau Simulator Pelajar
           </span>
-          <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-indigo-950 text-indigo-300 border border-indigo-500/30">
+          <span aria-hidden="true" className="text-[#8C9E96]">·</span>
+          <span className="text-xs font-semibold text-[#586D65]">
             {lessonPackage.subject || lessonPackage.lesson?.metadata?.subject || lessonPackage.admin_metadata?.subject || "Matematik"} ({lessonPackage.grade || lessonPackage.lesson?.metadata?.grade || lessonPackage.admin_metadata?.year || "Tahun 1"})
           </span>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 flex-wrap">
           {/* Device Toggle */}
-          <div className="flex bg-stone-950 border border-stone-800 rounded-xl p-1">
+          <div className="flex bg-[#F7F8F4] border border-[#DEE3D8] rounded-xl p-1">
             <button
               onClick={() => setDeviceFrame("mobile")}
-              className={`p-1.5 rounded-lg text-[10px] font-bold flex items-center gap-1 transition-all ${
-                deviceFrame === "mobile" ? "bg-amber-500 text-stone-950 font-black" : "text-stone-400 hover:text-white"
+              className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1 transition-colors whitespace-nowrap ${
+                deviceFrame === "mobile" ? "bg-[#133E30] text-white" : "text-[#586D65] hover:text-[#10261F]"
               }`}
             >
               <Smartphone className="w-3.5 h-3.5" /> Mobile
             </button>
             <button
               onClick={() => setDeviceFrame("tablet")}
-              className={`p-1.5 rounded-lg text-[10px] font-bold flex items-center gap-1 transition-all ${
-                deviceFrame === "tablet" ? "bg-amber-500 text-stone-950 font-black" : "text-stone-400 hover:text-white"
+              className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1 transition-colors whitespace-nowrap ${
+                deviceFrame === "tablet" ? "bg-[#133E30] text-white" : "text-[#586D65] hover:text-[#10261F]"
               }`}
             >
               <Tablet className="w-3.5 h-3.5" /> Tablet
@@ -497,10 +499,10 @@ export default function UniversalLessonPreview({ lessonPackage, previewMode = tr
             type="button"
             onClick={() => setVisualDiagnostics((prev) => !prev)}
             aria-pressed={visualDiagnostics}
-            className={`px-3 py-1.5 rounded-xl border text-[10px] font-bold flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-all ${
+            className={`px-3 py-1.5 rounded-xl border text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors ${
               visualDiagnostics
-                ? "bg-[#0F5132] text-[#A7F3D0] border-[#34D399]"
-                : "bg-stone-950 text-stone-300 border-stone-800 hover:text-white"
+                ? "bg-[#133E30] text-white border-[#133E30]"
+                : "bg-[#F7F8F4] text-[#3C544B] border-[#DEE3D8] hover:bg-[#EFF4F0]"
             }`}
           >
             <ScanSearch className="w-3.5 h-3.5 shrink-0" />
@@ -510,8 +512,8 @@ export default function UniversalLessonPreview({ lessonPackage, previewMode = tr
           {/* Dev View Toggle */}
           <button
             onClick={() => setDevView(!devView)}
-            className={`px-3 py-1.5 rounded-xl border text-[10px] font-bold flex items-center gap-1 whitespace-nowrap shrink-0 transition-all ${
-              devView ? "bg-indigo-600 text-white border-indigo-400" : "bg-stone-950 text-stone-400 border-stone-800 hover:text-white"
+            className={`px-3 py-1.5 rounded-xl border text-xs font-semibold flex items-center gap-1 whitespace-nowrap shrink-0 transition-colors ${
+              devView ? "bg-[#133E30] text-white border-[#133E30]" : "bg-[#F7F8F4] text-[#3C544B] border-[#DEE3D8] hover:bg-[#EFF4F0]"
             }`}
           >
             <Code className="w-3.5 h-3.5" /> {devView ? "Mod Pembangun" : "Mod Pelajar"}
@@ -520,7 +522,7 @@ export default function UniversalLessonPreview({ lessonPackage, previewMode = tr
           {/* Restart */}
           <button
             onClick={() => setSceneIndex(0)}
-            className="p-1.5 bg-stone-950 border border-stone-800 hover:bg-stone-800 text-stone-300 rounded-xl transition-all"
+            className="p-2 bg-[#F7F8F4] border border-[#DEE3D8] hover:bg-[#EFF4F0] text-[#3C544B] rounded-xl transition-colors"
             title="Mula Semula"
           >
             <RotateCcw className="w-3.5 h-3.5" />
@@ -530,15 +532,15 @@ export default function UniversalLessonPreview({ lessonPackage, previewMode = tr
 
       {/* DEVELOPER DEBUG PANEL (ADMIN METADATA INSPECTOR) */}
       {devView && (
-        <div className="p-3 bg-stone-950 border border-indigo-500/40 rounded-2xl text-[11px] font-mono text-indigo-300 space-y-2">
-          <div className="flex justify-between border-b border-indigo-900/50 pb-1">
-            <span>SCENE TYPE: <strong>{stepType}</strong></span>
-            <span>WIDGET: <strong>{currentScene?.payload?.widget_type || "default"}</strong></span>
-            <span>SCENE INDEX: <strong>{sceneIndex + 1}/{stepsList.length}</strong></span>
+        <div className="p-3 bg-white border border-[#DEE3D8] rounded-2xl text-xs font-mono text-[#3C544B] space-y-2">
+          <div className="flex justify-between border-b border-[#DEE3D8] pb-1.5">
+            <span>SCENE TYPE: <strong className="text-[#10261F]">{stepType}</strong></span>
+            <span>WIDGET: <strong className="text-[#10261F]">{currentScene?.payload?.widget_type || "default"}</strong></span>
+            <span className="tabular-metric">SCENE INDEX: <strong className="text-[#10261F]">{sceneIndex + 1}/{stepsList.length}</strong></span>
           </div>
           {lessonPackage.admin_metadata && (
-            <div className="text-[10px] space-y-0.5 text-stone-400 bg-stone-900/80 p-2 rounded-xl border border-stone-800">
-              <span className="font-bold text-amber-400 block mb-1">🏷️ Admin Metadata (Teacher/Admin Layer Only):</span>
+            <div className="text-xs space-y-0.5 text-[#586D65] bg-[#F7F8F4] p-2.5 rounded-xl border border-[#DEE3D8]">
+              <span className="font-bold text-[#133E30] block mb-1">Admin Metadata (Teacher/Admin Layer Only):</span>
               <div className="grid grid-cols-2 gap-x-2 gap-y-0.5">
                 <span>Subjek: {lessonPackage.admin_metadata.subject}</span>
                 <span>Tahun: {lessonPackage.admin_metadata.year} ({lessonPackage.admin_metadata.grade})</span>
@@ -555,7 +557,7 @@ export default function UniversalLessonPreview({ lessonPackage, previewMode = tr
       {/* SIMULATED DEVICE FRAME CONTAINER */}
       <div className="flex justify-center">
         {(lessonPackage.version === "2.0" || lessonPackage.lesson?.version === "2.0") ? (
-          <div className={`w-full transition-all duration-300 bg-stone-950 border-4 border-stone-800 rounded-[36px] shadow-2xl overflow-hidden overflow-y-auto relative ${
+          <div className={`w-full transition-all duration-300 bg-[#F7F8F4] border-4 border-[#133E30] rounded-[32px] shadow-lg overflow-hidden overflow-y-auto relative ${
             deviceFrame === "mobile" ? "max-w-[400px] h-[720px]" : "max-w-[720px] h-[640px]"
           }`}>
             <LessonShellRenderer 
@@ -570,38 +572,38 @@ export default function UniversalLessonPreview({ lessonPackage, previewMode = tr
             />
           </div>
         ) : (
-          <div className={`w-full transition-all duration-300 bg-stone-950 border-4 border-stone-800 rounded-[36px] shadow-2xl overflow-hidden flex flex-col ${
+          <div className={`w-full transition-all duration-300 bg-[#F7F8F4] border-4 border-[#133E30] rounded-[32px] shadow-lg overflow-hidden flex flex-col ${
             deviceFrame === "mobile" ? "max-w-[400px] min-h-[640px]" : "max-w-[720px] min-h-[580px]"
           }`}>
             {/* SIMULATED TOP BAR */}
-          <div className="p-4 bg-stone-900/90 border-b border-stone-800 flex items-center justify-between shrink-0">
+          <div className="p-4 bg-white border-b border-[#DEE3D8] flex items-center justify-between shrink-0">
             <div className="flex items-center gap-2">
               <span className="text-lg">🌎</span>
-              <span className="text-xs font-black text-white truncate max-w-[140px]">
+              <span className="text-xs font-heading font-bold text-[#10261F] truncate max-w-[140px]">
                 {lessonPackage.student_ui?.world_title || lessonPackage.world?.world_name || `Dunia ${lessonPackage.subject || "StudyQuest"}`}
               </span>
             </div>
 
-            <div className="flex items-center gap-3">
-              <span className="text-xs font-bold text-rose-400 flex items-center gap-1">
-                <Heart className="w-3.5 h-3.5 fill-rose-500" /> 5
+            <div className="flex items-center gap-3 tabular-metric">
+              <span className="text-xs font-bold text-rose-700 flex items-center gap-1">
+                <Heart className="w-3.5 h-3.5 fill-rose-600 text-rose-600" /> 5
               </span>
-              <span className="text-xs font-bold text-amber-400 flex items-center gap-1">
-                <Star className="w-3.5 h-3.5 fill-amber-400" /> +100 XP
+              <span className="text-xs font-bold text-amber-700 flex items-center gap-1">
+                <Star className="w-3.5 h-3.5 fill-amber-500 text-amber-500" /> +100 XP
               </span>
             </div>
           </div>
 
           {/* SIMULATED SCENE PROGRESS BAR */}
-          <div className="w-full bg-stone-900 h-1.5">
+          <div className="w-full bg-[#EAEFE7] h-1.5">
             <div
-              className="bg-amber-400 h-1.5 transition-all duration-300"
+              className="bg-[#133E30] h-1.5 transition-all duration-300"
               style={{ width: `${((sceneIndex + 1) / stepsList.length) * 100}%` }}
             />
           </div>
 
           {/* MAIN SCENE CONTENT AREA */}
-          <div className="p-5 flex-1 overflow-y-auto bg-stone-950 space-y-4">
+          <div className="p-5 flex-1 overflow-y-auto bg-[#F7F8F4] space-y-4">
             {stepType === "BRIEFING" && <StoryScene data={currentScene} devView={devView} />}
             {(stepType === "ENGAGEMENT" || stepType === "LESSON") && <TeachingScene data={currentScene} devView={devView} />}
             {stepType === "PRACTICE" && <ActivityScene data={currentScene} devView={devView} />}
@@ -632,24 +634,24 @@ export default function UniversalLessonPreview({ lessonPackage, previewMode = tr
           </div>
 
           {/* BOTTOM ACTION BAR */}
-          <div className="p-4 bg-stone-900/90 border-t border-stone-800 flex items-center justify-between shrink-0">
+          <div className="p-4 bg-white border-t border-[#DEE3D8] flex items-center justify-between shrink-0">
             <button
               onClick={handlePrev}
               disabled={sceneIndex === 0}
-              className="h-10 px-4 bg-stone-800 hover:bg-stone-700 disabled:opacity-30 text-stone-300 font-bold text-xs rounded-xl flex items-center gap-1 transition-all"
+              className="h-10 px-4 bg-[#F7F8F4] hover:bg-[#EFF4F0] border border-[#DEE3D8] disabled:opacity-40 text-[#3C544B] font-semibold text-xs rounded-xl flex items-center gap-1 transition-colors whitespace-nowrap"
             >
               <ChevronLeft className="w-4 h-4" /> Kembali
             </button>
 
-            <span className="text-[11px] font-bold text-stone-400">
+            <span className="text-xs font-semibold text-[#586D65] tabular-metric">
               {sceneIndex + 1} / {stepsList.length}
             </span>
 
             <button
               onClick={handleNext}
-              className="h-10 px-6 bg-gradient-to-r from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-300 text-stone-950 font-black text-xs rounded-xl shadow-lg border-b-2 border-amber-600 flex items-center gap-1.5 transition-all"
+              className="h-10 px-5 bg-[#133E30] hover:bg-[#1A5240] text-white font-semibold text-xs rounded-xl flex items-center gap-1.5 transition-colors whitespace-nowrap"
             >
-              <span>{sceneIndex < stepsList.length - 1 ? "Teruskan ➡️" : "Selesai 🎉"}</span>
+              <span>{sceneIndex < stepsList.length - 1 ? "Teruskan" : "Selesai"}</span>
             </button>
           </div>
         </div>

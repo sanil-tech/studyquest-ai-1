@@ -31,7 +31,7 @@ const PilotAnalyticsDashboard = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-stone-950 flex items-center justify-center text-amber-400 font-bold">
+      <div className="min-h-screen bg-[#F7F8F4] flex items-center justify-center text-[#133E30] font-semibold">
         Loading Pilot Analytics...
       </div>
     );
@@ -39,22 +39,22 @@ const PilotAnalyticsDashboard = () => {
 
   if (!report) {
     return (
-      <div className="min-h-screen bg-stone-950 flex items-center justify-center text-rose-400 font-bold">
+      <div className="min-h-screen bg-[#F7F8F4] flex items-center justify-center text-rose-700 font-semibold">
         Failed to load report.
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-stone-950 font-sans text-stone-100 p-6 max-w-6xl mx-auto space-y-8">
+    <div className="min-h-screen bg-[#F7F8F4] font-sans text-[#10261F] p-6 max-w-6xl mx-auto space-y-8">
       {/* Header */}
-      <div className="flex items-center justify-between border-b border-stone-800 pb-4">
+      <div className="flex items-center justify-between border-b border-[#DEE3D8] pb-4">
         <div>
-          <h1 className="text-2xl font-black tracking-tight text-white flex items-center gap-2">
-            <Activity className="w-6 h-6 text-amber-400" />
+          <h1 className="text-2xl font-heading font-bold tracking-tight text-[#10261F] flex items-center gap-2">
+            <Activity className="w-6 h-6 text-[#133E30]" />
             Pilot Measurement & Analytics
           </h1>
-          <p className="text-stone-400 text-sm mt-1">
+          <p className="text-[#586D65] text-sm mt-1">
             Real-time telemetry for the first Malaysian student cohort (KSSR Tahun 1 Matematik).
           </p>
         </div>
@@ -66,7 +66,7 @@ const PilotAnalyticsDashboard = () => {
           title="Total Active Students"
           value={report.students}
           icon={Users}
-          colorClass="text-indigo-400"
+          colorClass="text-[#133E30]"
         />
         <LearningMetricCard
           title="Average Mastery Gain"
@@ -74,52 +74,52 @@ const PilotAnalyticsDashboard = () => {
           icon={TrendingUp}
           trend="+15% vs target"
           trendLabel="Diagnostic vs Current"
-          colorClass="text-emerald-400"
+          colorClass="text-[#133E30]"
         />
         <LearningMetricCard
           title="AI Tutor Effectiveness"
           value={report.aiHelpSuccessRate}
           icon={BrainCircuit}
           trendLabel="Mistakes Resolved after Hint"
-          colorClass="text-cyan-400"
+          colorClass="text-[#133E30]"
         />
         <LearningMetricCard
           title="Avg Missions / Student"
           value={report.averageMissions}
           icon={FileBarChart}
-          colorClass="text-amber-400"
+          colorClass="text-amber-600"
         />
       </div>
 
       {/* Detailed Insights */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="bg-stone-900/90 border border-stone-800 rounded-2xl p-6 shadow-xl">
-          <h3 className="text-lg font-black text-white flex items-center gap-2 mb-4">
-            <TrendingUp className="w-5 h-5 text-emerald-400" /> Top Improvement Area
+        <div className="bg-white border border-[#DEE3D8] rounded-2xl p-6 shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
+          <h3 className="text-lg font-heading font-bold text-[#10261F] flex items-center gap-2 mb-4">
+            <TrendingUp className="w-5 h-5 text-[#133E30]" /> Top Improvement Area
           </h3>
-          <p className="text-3xl font-black text-emerald-300">{report.topImprovement}</p>
-          <p className="text-stone-400 text-sm mt-2">
+          <p className="text-3xl font-heading font-bold text-[#133E30]">{report.topImprovement}</p>
+          <p className="text-[#586D65] text-sm mt-2">
             Students are demonstrating high learning velocity in this topic after using the interactive widgets.
           </p>
         </div>
 
-        <div className="bg-stone-900/90 border border-stone-800 rounded-2xl p-6 shadow-xl">
-          <h3 className="text-lg font-black text-white flex items-center gap-2 mb-4">
-            <AlertTriangle className="w-5 h-5 text-rose-400" /> Struggling Topics (SP Codes)
+        <div className="bg-white border border-[#DEE3D8] rounded-2xl p-6 shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
+          <h3 className="text-lg font-heading font-bold text-[#10261F] flex items-center gap-2 mb-4">
+            <AlertTriangle className="w-5 h-5 text-rose-700" /> Struggling Topics (SP Codes)
           </h3>
-          <p className="text-xl font-bold text-rose-300">{report.problemAreas}</p>
-          <p className="text-stone-400 text-sm mt-2">
+          <p className="text-xl font-heading font-bold text-rose-800">{report.problemAreas}</p>
+          <p className="text-[#586D65] text-sm mt-2">
             These SPs have the highest failure rate. Consider reviewing the AI Content Quality for these lessons.
           </p>
         </div>
       </div>
 
       {/* AI Recommendations */}
-      <div className="bg-indigo-950/30 border border-indigo-900 rounded-2xl p-6 shadow-xl">
-        <h3 className="text-lg font-black text-indigo-300 flex items-center gap-2 mb-2">
-          <Lightbulb className="w-5 h-5 text-indigo-400" /> Analytics Engine Synthesis
+      <div className="bg-[#EDF4F0] border border-[#D4E2DA] rounded-2xl p-6">
+        <h3 className="text-lg font-heading font-bold text-[#133E30] flex items-center gap-2 mb-2">
+          <Lightbulb className="w-5 h-5 text-[#133E30]" /> Analytics Engine Synthesis
         </h3>
-        <p className="text-stone-300 text-sm leading-relaxed">
+        <p className="text-[#3C544B] text-sm leading-relaxed">
           {report.recommendations}
         </p>
       </div>

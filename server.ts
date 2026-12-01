@@ -3,6 +3,7 @@
 
 import express from "express";
 import type { Request, Response } from "express";
+import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { GoogleGenAI, Type } from "@google/genai";
@@ -13,6 +14,44 @@ import {
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+
+function isValidHttpUrl(val: string | undefined): val is string {
+  return typeof val === "string" && /^https?:\/\/[^/\s]+/i.test(val.trim());
+}
+
+function loadLocalEnvFiles() {
+  for (const filename of [".env", ".env.local"]) {
+    const filePath = path.resolve(__dirname, filename);
+    if (!fs.existsSync(filePath)) continue;
+    try {
+      const raw = fs.readFileSync(filePath, "utf8");
+      for (const line of raw.split(/\r?\n/)) {
+        const trimmed = line.trim();
+        if (!trimmed || trimmed.startsWith("#")) continue;
+        const eqIdx = trimmed.indexOf("=");
+        if (eqIdx <= 0) continue;
+        const key = trimmed.slice(0, eqIdx).trim();
+        let val = trimmed.slice(eqIdx + 1).trim();
+        if (
+          (val.startsWith('"') && val.endsWith('"')) ||
+          (val.startsWith("'") && val.endsWith("'"))
+        ) {
+          val = val.slice(1, -1);
+        }
+        if (!key) continue;
+        const isUrlKey =
+          key === "BASE44_APP_BASE_URL" || key === "VITE_BASE44_APP_BASE_URL";
+        if (!(key in process.env) || (isUrlKey && isValidHttpUrl(val) && !isValidHttpUrl(process.env[key]))) {
+          process.env[key] = val;
+        }
+      }
+    } catch {
+      // Ignore unreadable local env files
+    }
+  }
+}
+
+loadLocalEnvFiles();
 
 const PORT = Number(process.env.PORT) || 3000;
 const IS_PROD = process.env.NODE_ENV === "production";
@@ -184,11 +223,125 @@ async function generateTeacherAudioWithRetry(
 
 async function startServer() {
   const app = express();
+  const rawTargets = [
+    process.env.BASE44_APP_BASE_URL,
+    process.env.VITE_BASE44_APP_BASE_URL,
+  ];
+  const validTarget = rawTargets.find((candidate) => isValidHttpUrl(candidate));
+  const base44Target = validTarget ? validTarget.trim().replace(/\/+$/, "") : "";
+  const base44AppId = (
+    process.env.BASE44_APP_ID ||
+    process.env.VITE_BASE44_APP_ID ||
+    ""
+  ).trim();
+
+  if (base44Target) {
+    process.env.BASE44_APP_BASE_URL = base44Target;
+    process.env.VITE_BASE44_APP_BASE_URL = base44Target;
+  }
+
+  // Reverse proxy /api/apps/* and /api/app-logs/* to the configured Base44 backend before express.json()
+  // so JSON, auth cookies/tokens, and multipart file uploads pass through intact in both dev and prod.
+  if (base44Target) {
+    const hopByHopResponseHeaders = new Set([
+      "connection",
+      "keep-alive",
+      "proxy-authenticate",
+      "proxy-authorization",
+      "te",
+      "trailers",
+      "transfer-encoding",
+      "upgrade",
+      "content-encoding",
+      "content-length",
+    ]);
+
+    app.use(["/api/apps", "/api/app-logs"], async (req: Request, res: Response) => {
+      try {
+        const targetUrl = `${base44Target}${req.originalUrl}`;
+        const forwardHeaders: Record<string, string> = {};
+        for (const [k, v] of Object.entries(req.headers)) {
+          const lower = k.toLowerCase();
+          if (
+            lower === "host" ||
+            lower === "connection" ||
+            lower === "content-length" ||
+            lower === "accept-encoding"
+          ) {
+            continue;
+          }
+          if (typeof v === "string") {
+            forwardHeaders[k] = v;
+          } else if (Array.isArray(v)) {
+            forwardHeaders[k] = v.join(", ");
+          }
+        }
+        if (base44AppId && !forwardHeaders["x-app-id"] && !forwardHeaders["X-App-Id"]) {
+          forwardHeaders["X-App-Id"] = base44AppId;
+        }
+
+        const hasBody = !["GET", "HEAD"].includes(req.method.toUpperCase());
+        let bodyBuffer: Buffer | undefined;
+        if (hasBody) {
+          const chunks: Buffer[] = [];
+          for await (const chunk of req) {
+            chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
+          }
+          bodyBuffer = Buffer.concat(chunks);
+        }
+
+        const upstream = await fetch(targetUrl, {
+          method: req.method,
+          headers: forwardHeaders,
+          body: hasBody && bodyBuffer ? new Uint8Array(bodyBuffer) : undefined,
+          redirect: "manual",
+        });
+
+        res.status(upstream.status);
+        const setCookies =
+          typeof (upstream.headers as unknown as { getSetCookie?: () => string[] }).getSetCookie ===
+          "function"
+            ? (upstream.headers as unknown as { getSetCookie: () => string[] }).getSetCookie()
+            : [];
+        if (setCookies.length > 0) {
+          res.setHeader("set-cookie", setCookies);
+        }
+
+        upstream.headers.forEach((value, key) => {
+          const lower = key.toLowerCase();
+          if (hopByHopResponseHeaders.has(lower) || lower === "set-cookie") {
+            return;
+          }
+          res.setHeader(key, value);
+        });
+
+        const arrayBuf = await upstream.arrayBuffer();
+        res.send(Buffer.from(arrayBuf));
+      } catch (err: unknown) {
+        const msg = err instanceof Error ? err.message : "Base44 proxy error";
+        console.error("[Base44 Proxy] Error:", msg);
+        if (!res.headersSent) {
+          res.status(502).json({
+            success: false,
+            error: "Gagal menyambung ke pelayan Base44.",
+          });
+        } else {
+          res.end();
+        }
+      }
+    });
+  }
+
   app.use(express.json({ limit: "256kb" }));
 
   // Health check
   app.get("/api/health", (_req: Request, res: Response) => {
-    res.json({ ok: true, ttsModel: TTS_MODEL, draftModel: DRAFT_MODEL });
+    res.json({
+      ok: true,
+      ttsModel: TTS_MODEL,
+      draftModel: DRAFT_MODEL,
+      base44Configured: Boolean(base44Target && base44AppId),
+    });
   });
 
   // Natural Malaysian Teacher Voice TTS Endpoint (Server-side Gemini Audio Generation)
@@ -683,7 +836,10 @@ async function startServer() {
   if (!IS_PROD) {
     const { createServer: createViteServer } = await import("vite");
     const vite = await createViteServer({
-      server: { middlewareMode: true },
+      server: {
+        middlewareMode: true,
+        hmr: false,
+      },
       appType: "spa",
     });
     app.use(vite.middlewares);

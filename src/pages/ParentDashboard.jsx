@@ -3,19 +3,21 @@ import { base44 } from "@/api/base44Client";
 import { useNavigate } from "react-router-dom";
 import {
   Users, Award, BookOpen, ChevronRight, Activity,
-  AlertCircle, Gift, Lightbulb, ArrowUpRight, UserPlus
+  AlertCircle, Gift, Lightbulb, ArrowUpRight, UserPlus, CheckCircle2, Lock
 } from "lucide-react";
 import ParentActionCard from "@/components/parent/ParentActionCard";
+import AddChildModal from "@/components/parent/AddChildModal";
 import { useViewMode } from "@/lib/ViewModeContext";
 
 export default function ParentDashboard() {
   const navigate = useNavigate();
-  const { enterChildMode } = useViewMode();
+  const { enterChildMode, hasParentPin, openParentPinSetup } = useViewMode();
 
   const [children, setChildren] = useState([]);
   const [selectedChild, setSelectedChild] = useState(null);
   const [masteryData, setMasteryData] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [addModalOpen, setAddModalOpen] = useState(false);
 
   useEffect(() => {
     const fetchDashboardData = async () => {
@@ -88,12 +90,16 @@ export default function ParentDashboard() {
   );
   const masteredCount = masteryData.filter((m) => m.max_tp_achieved >= 5).length;
 
+  const childReportPath = selectedChild?.id
+    ? `/parent/children/${selectedChild.id}`
+    : "/parent/children";
+
   const quickLinks = [
     {
-      title: "Laporan Akademik Terperinci",
-      desc: "Semak pencapaian DSKP dan trend penguasaan mengikut subjek",
+      title: "Laporan & Profil Anak",
+      desc: "Semak pencapaian DSKP, kredensial PIN, dan perkembangan mengikut anak",
       icon: BookOpen,
-      path: "/parent/report",
+      path: childReportPath,
     },
     {
       title: "Urus Akaun Anak",
@@ -132,7 +138,7 @@ export default function ParentDashboard() {
           {selectedChild && (
             <button
               type="button"
-              onClick={() => enterChildMode(selectedChild.id)}
+              onClick={() => enterChildMode(selectedChild)}
               className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#133E30] hover:bg-[#1B5441] text-white font-semibold text-sm transition-colors whitespace-nowrap shrink-0 min-h-[44px]"
             >
               <span>Buka Skrin {getChildLabel(selectedChild)}</span>
@@ -165,19 +171,102 @@ export default function ParentDashboard() {
         ) : (
           <div className="pt-4 border-t border-[#EDF1EA] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <p className="text-sm text-[#5C726A]">
-              Tiada akaun anak dipautkan lagi. Pautkan atau cipta profil murid untuk mula memantau prestasi.
+              Tiada akaun anak dipautkan lagi. Cipta profil murid pertama untuk mula memantau prestasi dan pembelajaran.
             </p>
             <button
               type="button"
-              onClick={() => navigate("/parent/children")}
+              onClick={() => setAddModalOpen(true)}
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#133E30] hover:bg-[#1B5441] text-white text-xs font-semibold whitespace-nowrap shrink-0"
             >
               <UserPlus className="w-4 h-4" />
-              <span>Tambah atau Pautkan Anak</span>
+              <span>Tambah Anak Pertama</span>
             </button>
           </div>
         )}
       </section>
+
+      {/* FAMILY ONBOARDING CHECKLIST (visible until PIN and first child are set) */}
+      {(!hasParentPin || children.length === 0) && (
+        <section className="bg-[#EDF4F0] rounded-2xl border border-[#D4E2DA] p-5 sm:p-6 space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h2 className="font-heading text-base font-bold text-[#10261F]">
+                Persediaan Keluarga StudyQuest
+              </h2>
+              <p className="text-xs text-[#3C544B] mt-0.5">
+                Lengkapkan langkah ringkas ini supaya anak boleh belajar dengan selamat di peranti anda.
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <button
+              type="button"
+              onClick={openParentPinSetup}
+              className={`p-4 rounded-xl border text-left transition-colors flex items-start gap-3 ${
+                hasParentPin
+                  ? "bg-white/70 border-[#D4E2DA]"
+                  : "bg-white border-[#133E30] hover:bg-[#F7F8F4]"
+              }`}
+            >
+              <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
+                hasParentPin ? "bg-[#133E30] text-white" : "bg-amber-50 border border-amber-200 text-amber-700"
+              }`}>
+                {hasParentPin ? <CheckCircle2 className="w-4 h-4" /> : <Lock className="w-4 h-4" />}
+              </div>
+              <div>
+                <p className="text-xs font-bold text-[#10261F]">1. Kunci Penjaga (PIN)</p>
+                <p className="text-[11px] text-[#586D65] mt-0.5">
+                  {hasParentPin ? "PIN 4-digit telah aktif." : "Klik untuk tetapkan PIN 4-digit ibu bapa."}
+                </p>
+              </div>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setAddModalOpen(true)}
+              className={`p-4 rounded-xl border text-left transition-colors flex items-start gap-3 ${
+                children.length > 0
+                  ? "bg-white/70 border-[#D4E2DA]"
+                  : "bg-white border-[#133E30] hover:bg-[#F7F8F4]"
+              }`}
+            >
+              <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
+                children.length > 0 ? "bg-[#133E30] text-white" : "bg-amber-50 border border-amber-200 text-amber-700"
+              }`}>
+                {children.length > 0 ? <CheckCircle2 className="w-4 h-4" /> : <UserPlus className="w-4 h-4" />}
+              </div>
+              <div>
+                <p className="text-xs font-bold text-[#10261F]">2. Profil Anak Pertama</p>
+                <p className="text-[11px] text-[#586D65] mt-0.5">
+                  {children.length > 0
+                    ? `${children.length} profil anak telah dicipta.`
+                    : "Klik untuk cipta profil, tahap tahun & PIN anak."}
+                </p>
+              </div>
+            </button>
+
+            <button
+              type="button"
+              disabled={!selectedChild}
+              onClick={() => selectedChild && enterChildMode(selectedChild)}
+              className="p-4 rounded-xl border border-[#DEE3D8] bg-white hover:bg-[#F7F8F4] disabled:opacity-60 text-left transition-colors flex items-start gap-3"
+            >
+              <div className="w-8 h-8 rounded-lg bg-[#EDF4F0] border border-[#D4E2DA] text-[#133E30] flex items-center justify-center shrink-0">
+                <ArrowUpRight className="w-4 h-4" />
+              </div>
+              <div>
+                <p className="text-xs font-bold text-[#10261F]">3. Mula Mod Anak</p>
+                <p className="text-[11px] text-[#586D65] mt-0.5">
+                  {selectedChild
+                    ? `Buka skrin ${getChildLabel(selectedChild)} untuk mula belajar.`
+                    : "Tambah anak dahulu untuk mulakan sesi."}
+                </p>
+              </div>
+            </button>
+          </div>
+        </section>
+      )}
 
       {/* 2. 3-COLUMN TABULAR KPI SUMMARY */}
       <section className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -243,13 +332,13 @@ export default function ParentDashboard() {
                 weakSubtopic={weak.subtopic_id || "Konsep Asas"}
                 tpLevel={weak.max_tp_achieved || 1}
                 remediationHint="Bantu anak anda melengkapkan kuiz ulangkaji yang disediakan dalam Peta Subjek."
-                onAction={() => navigate("/parent/report")}
+                onAction={() => navigate(childReportPath)}
               />
             ))
           ) : (
             <ParentActionCard
               childName={getChildLabel(selectedChild)}
-              onAction={() => navigate("/parent/report")}
+              onAction={() => navigate(childReportPath)}
             />
           )}
         </div>
@@ -285,6 +374,19 @@ export default function ParentDashboard() {
           </div>
         </div>
       </section>
+      <AddChildModal
+        open={addModalOpen}
+        onOpenChange={setAddModalOpen}
+        onChildAdded={(student) => {
+          if (!student?.id) return;
+          setChildren((prev) => {
+            const exists = prev.some((c) => c.id === student.id);
+            const next = exists ? prev : [...prev, student];
+            return next;
+          });
+          setSelectedChild((prev) => prev || student);
+        }}
+      />
     </div>
   );
 }

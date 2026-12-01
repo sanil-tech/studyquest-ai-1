@@ -119,9 +119,9 @@ export default function GameHub() {
 
   if (loading) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-screen bg-[#FAFAF7] space-y-3">
-        <Loader2 className="w-8 h-8 text-emerald-600 animate-spin" />
-        <p className="text-xs font-bold text-stone-500">Menyediakan permainan... 🎮</p>
+      <div className="flex flex-col items-center justify-center min-h-screen bg-[#F7F8F4] space-y-3">
+        <Loader2 className="w-8 h-8 text-[#133E30] animate-spin" />
+        <p className="text-xs font-semibold text-[#586D65]">Menyediakan permainan...</p>
       </div>
     );
   }
@@ -129,30 +129,30 @@ export default function GameHub() {
   // Active game view
   if (activeGame) {
     return (
-      <div className="min-h-screen bg-[#FAFAF7] px-4 py-6">
+      <div className="min-h-screen bg-[#F7F8F4] text-[#10261F] px-4 py-6">
         <div className="max-w-2xl mx-auto space-y-4">
           {/* Header */}
-          <div className="flex items-center justify-between bg-white p-4 rounded-2xl border border-stone-200 shadow-sm">
+          <div className="flex items-center justify-between bg-white px-4 py-3.5 rounded-2xl border border-[#DEE3D8] shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
             <button
               onClick={handleExitGame}
-              className="p-2 rounded-xl bg-stone-100 text-stone-600 hover:bg-stone-200"
+              className="p-2 rounded-xl bg-[#F7F8F4] border border-[#DEE3D8] text-[#133E30] hover:bg-[#EFF4F0] transition-colors"
             >
               <ArrowLeft className="w-4 h-4" />
             </button>
-            <div className="text-center">
-              <span className="text-[10px] font-black text-emerald-600 uppercase tracking-widest">
+            <div className="text-center min-w-0 px-2">
+              <span className="text-[11px] font-semibold text-[#586D65] uppercase tracking-wider block">
                 {GAME_ICONS[activeGame.game_type]} {activeGame.game_type.replace("_", " ")}
               </span>
-              <h1 className="text-sm font-black text-stone-800">{activeGame.game_name}</h1>
+              <h1 className="text-sm font-heading font-bold text-[#10261F] truncate">{activeGame.game_name}</h1>
             </div>
-            <div className="w-8" />
+            <div className="w-9" />
           </div>
 
           {/* Instructions */}
           {!gameResult && (
-            <div className="bg-amber-50 border-2 border-amber-200 rounded-2xl p-3 flex items-start gap-2">
+            <div className="bg-amber-50 border border-amber-200 rounded-2xl p-3.5 flex items-start gap-2.5">
               <span className="text-lg">🐢</span>
-              <p className="text-xs text-stone-700 font-medium pt-0.5">{activeGame.instructions}</p>
+              <p className="text-xs text-[#3C544B] font-medium pt-0.5">{activeGame.instructions}</p>
             </div>
           )}
 
@@ -166,13 +166,13 @@ export default function GameHub() {
               processing={processingReward}
             />
           ) : (
-            <div className="bg-white p-5 rounded-3xl border-2 border-stone-200 shadow-sm">
+            <div className="bg-white p-5 rounded-2xl border border-[#DEE3D8] shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
               <GameRouter game={activeGame} onComplete={handleGameComplete} />
             </div>
           )}
 
           {processingReward && (
-            <div className="flex items-center justify-center gap-2 text-xs text-emerald-600 font-bold">
+            <div className="flex items-center justify-center gap-2 text-xs text-[#133E30] font-semibold">
               <Loader2 className="w-4 h-4 animate-spin" /> Mengira ganjaran anda...
             </div>
           )}
@@ -183,50 +183,50 @@ export default function GameHub() {
 
   // Game selection view
   return (
-    <div className="min-h-screen bg-[#FAFAF7] px-4 py-6">
+    <div className="min-h-screen bg-[#F7F8F4] text-[#10261F] px-4 py-6">
       <div className="max-w-2xl mx-auto space-y-5">
         {/* Header */}
-        <div className="flex items-center justify-between bg-white p-4 rounded-2xl border border-stone-200 shadow-sm">
+        <div className="flex items-center justify-between bg-white px-4 py-3.5 rounded-2xl border border-[#DEE3D8] shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
           <button
             onClick={() => navigate(-1)}
-            className="p-2 rounded-xl bg-stone-100 text-stone-600 hover:bg-stone-200"
+            className="p-2 rounded-xl bg-[#F7F8F4] border border-[#DEE3D8] text-[#133E30] hover:bg-[#EFF4F0] transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
           </button>
-          <div className="text-center">
-            <span className="text-[10px] font-black text-emerald-600 uppercase tracking-widest">
-              🎮 Pusat Permainan
+          <div className="text-center min-w-0 px-2">
+            <span className="text-[11px] font-semibold text-[#586D65] uppercase tracking-wider block">
+              Pusat Permainan
             </span>
-            <h1 className="text-sm font-black text-stone-800">{topic?.name || "Permainan"}</h1>
+            <h1 className="text-sm font-heading font-bold text-[#10261F] truncate">{topic?.name || "Permainan"}</h1>
           </div>
-          <div className="w-8" />
+          <div className="w-9" />
         </div>
 
         {/* Mascot banner */}
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="bg-gradient-to-r from-emerald-500 to-teal-600 rounded-3xl p-4 flex items-center gap-3 text-white shadow-lg"
+          className="bg-[#133E30] rounded-2xl p-4 flex items-center gap-3.5 text-white shadow-sm"
         >
-          <div className="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center text-3xl shrink-0">
+          <div className="w-11 h-11 rounded-xl bg-white/15 flex items-center justify-center text-2xl shrink-0">
             🐢
           </div>
           <div>
-            <p className="text-[10px] font-black uppercase tracking-wider text-emerald-100">Suku Kata:</p>
-            <p className="text-xs font-bold text-white mt-0.5">
-              Bermain sambil belajar, Pengembara Muda! Pilih permainan untuk berlatih. 🌟
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-[#FBBF24]">Suku Penyu</p>
+            <p className="text-xs font-medium text-white/95 mt-0.5">
+              Bermain sambil belajar, Pengembara Muda. Pilih permainan untuk berlatih.
             </p>
           </div>
         </motion.div>
 
         {/* Games grid */}
         {games.length === 0 ? (
-          <div className="text-center py-12 bg-white rounded-2xl border-2 border-dashed border-stone-200">
-            <Gamepad2 className="w-10 h-10 text-stone-300 mx-auto mb-2" />
-            <p className="text-sm font-bold text-stone-500">Permainan akan datang tidak lama lagi!</p>
+          <div className="text-center py-12 bg-white rounded-2xl border border-dashed border-[#DEE3D8]">
+            <Gamepad2 className="w-10 h-10 text-[#586D65] mx-auto mb-2" />
+            <p className="text-sm font-semibold text-[#586D65]">Permainan akan datang tidak lama lagi.</p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             {games.map((game, idx) => {
               const prog = progressMap[game.id];
               const masteryStars =
@@ -238,30 +238,30 @@ export default function GameHub() {
                 <button
                   key={`${game.id || idx}`}
                   onClick={() => { setActiveGame(game); setGameResult(null); }}
-                  className="text-left bg-white p-4 rounded-2xl border-2 border-stone-200 hover:border-emerald-300 hover:shadow-md transition-all active:scale-[0.98] space-y-2"
+                  className="text-left bg-white p-4 rounded-2xl border border-[#DEE3D8] hover:border-[#133E30] hover:shadow-sm transition-all active:scale-[0.99] space-y-2.5"
                 >
                   <div className="flex items-start justify-between">
-                    <span className="text-3xl">{GAME_ICONS[game.game_type] || "🎮"}</span>
+                    <span className="text-2xl">{GAME_ICONS[game.game_type] || "🎮"}</span>
                     {prog && (
                       <div className="flex gap-0.5">
                         {[1, 2, 3].map((s) => (
                           <Star
                             key={s}
-                            className={`w-3.5 h-3.5 ${s <= masteryStars ? "fill-amber-400 text-amber-400" : "text-stone-200"}`}
+                            className={`w-3.5 h-3.5 ${s <= masteryStars ? "fill-amber-400 text-amber-500" : "text-[#DEE3D8]"}`}
                           />
                         ))}
                       </div>
                     )}
                   </div>
-                  <h3 className="text-sm font-black text-stone-800">{game.game_name}</h3>
-                  <p className="text-[11px] text-stone-500 font-medium leading-snug">{game.instructions}</p>
-                  <div className="flex items-center gap-2 pt-1">
-                    <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${DIFFICULTY_COLORS[game.difficulty] || DIFFICULTY_COLORS.easy}`}>
+                  <h3 className="text-sm font-heading font-bold text-[#10261F]">{game.game_name}</h3>
+                  <p className="text-xs text-[#586D65] leading-snug">{game.instructions}</p>
+                  <div className="flex items-center gap-2 pt-1 text-xs">
+                    <span className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-lg border ${DIFFICULTY_COLORS[game.difficulty] || DIFFICULTY_COLORS.easy}`}>
                       {game.difficulty}
                     </span>
                     {prog && (
-                      <span className="text-[10px] font-bold text-stone-400">
-                        Skor: {prog.highest_score}% • {prog.attempts}x
+                      <span className="text-xs font-medium text-[#586D65] tabular-metric">
+                        Skor: {prog.highest_score}% · {prog.attempts}x
                       </span>
                     )}
                   </div>
@@ -275,9 +275,9 @@ export default function GameHub() {
         <Button
           onClick={() => navigate(-1)}
           variant="outline"
-          className="w-full h-11 rounded-xl text-xs font-bold border-stone-300 text-stone-600 hover:bg-stone-100"
+          className="w-full h-11 rounded-xl text-xs font-semibold bg-white border-[#DEE3D8] text-[#133E30] hover:bg-[#EFF4F0] whitespace-nowrap"
         >
-          Kembali ke Pelajaran 📚
+          Kembali ke Pelajaran
         </Button>
       </div>
     </div>
@@ -291,44 +291,44 @@ function GameResultView({ result, game, onPlayAgain, onExit, processing }) {
   const { score, reward } = result;
 
   const feedbackMessage =
-    score >= 80 ? "Hebat Pengembara! Kamu semakin mahir! 🌟" :
-    score >= 50 ? "Bagus! Teruskan berlatih untuk lebih mahir! 💪" :
-    "Cuba lagi! Mari lihat petunjuk Suku. 🐢";
+    score >= 80 ? "Hebat Pengembara. Anda semakin mahir." :
+    score >= 50 ? "Bagus. Teruskan berlatih untuk lebih mahir." :
+    "Cuba lagi. Mari lihat petunjuk Suku.";
 
   return (
     <motion.div
-      initial={{ opacity: 0, scale: 0.95 }}
+      initial={{ opacity: 0, scale: 0.97 }}
       animate={{ opacity: 1, scale: 1 }}
-      className="bg-white p-6 rounded-3xl border-2 border-stone-200 shadow-sm space-y-5 text-center"
+      className="bg-white p-6 rounded-2xl border border-[#DEE3D8] shadow-[0_1px_2px_rgba(16,38,31,0.04)] space-y-5 text-center"
     >
       {/* Score circle */}
       <div className="flex flex-col items-center gap-2">
-        <div className={`w-20 h-20 rounded-full flex items-center justify-center text-2xl font-black border-4 ${
-          score >= 80 ? "bg-emerald-50 border-emerald-400 text-emerald-600" :
-          score >= 50 ? "bg-amber-50 border-amber-400 text-amber-600" :
-          "bg-rose-50 border-rose-400 text-rose-600"
+        <div className={`w-20 h-20 rounded-full flex items-center justify-center text-2xl font-heading font-bold border-4 tabular-metric ${
+          score >= 80 ? "bg-[#EDF4F0] border-[#133E30] text-[#133E30]" :
+          score >= 50 ? "bg-amber-50 border-amber-500 text-amber-700" :
+          "bg-rose-50 border-rose-500 text-rose-700"
         }`}>
           {score}%
         </div>
-        <p className="text-sm font-black text-stone-800">{feedbackMessage}</p>
+        <p className="text-sm font-heading font-bold text-[#10261F]">{feedbackMessage}</p>
       </div>
 
       {/* Rewards */}
       {reward && !processing && (
         <div className="grid grid-cols-2 gap-3">
-          <div className="bg-gradient-to-br from-emerald-50 to-teal-50 border-2 border-emerald-200 rounded-2xl p-3">
+          <div className="bg-[#EDF4F0] border border-[#D4E2DA] rounded-2xl p-3">
             <div className="flex items-center justify-center gap-1">
-              <Sparkles className="w-4 h-4 text-emerald-500" />
-              <span className="text-xl font-black text-emerald-700">+{reward.xp}</span>
+              <Sparkles className="w-4 h-4 text-[#133E30]" />
+              <span className="text-xl font-heading font-bold text-[#133E30] tabular-metric">+{reward.xp}</span>
             </div>
-            <p className="text-[10px] font-bold text-emerald-600 mt-0.5">XP</p>
+            <p className="text-xs font-semibold text-[#3C544B] mt-0.5">XP</p>
           </div>
-          <div className="bg-gradient-to-br from-amber-50 to-orange-50 border-2 border-amber-200 rounded-2xl p-3">
+          <div className="bg-amber-50 border border-amber-200 rounded-2xl p-3">
             <div className="flex items-center justify-center gap-1">
-              <Coins className="w-4 h-4 text-amber-500" />
-              <span className="text-xl font-black text-amber-700">+{reward.coins}</span>
+              <Coins className="w-4 h-4 text-amber-600" />
+              <span className="text-xl font-heading font-bold text-amber-800 tabular-metric">+{reward.coins}</span>
             </div>
-            <p className="text-[10px] font-bold text-amber-600 mt-0.5">Koin</p>
+            <p className="text-xs font-semibold text-amber-700 mt-0.5">Koin</p>
           </div>
         </div>
       )}
@@ -337,42 +337,42 @@ function GameResultView({ result, game, onPlayAgain, onExit, processing }) {
       {reward && !processing && (
         <div className="flex justify-center">
           {reward.isFirstCompletion && (
-            <span className="text-xs font-black bg-purple-100 text-purple-700 px-3 py-1 rounded-full">
-              🎉 Selesai Pertama!
+            <span className="text-xs font-semibold bg-[#EDF4F0] border border-[#D4E2DA] text-[#133E30] px-3 py-1 rounded-lg">
+              Selesai Pertama
             </span>
           )}
           {reward.badgeEarned && (
-            <span className="text-xs font-black bg-amber-100 text-amber-700 px-3 py-1 rounded-full">
+            <span className="text-xs font-semibold bg-amber-50 border border-amber-200 text-amber-800 px-3 py-1 rounded-lg">
               {reward.badgeEarned.icon} {reward.badgeEarned.name}
             </span>
           )}
           {reward.improved && !reward.isFirstCompletion && !reward.badgeEarned && (
-            <span className="text-xs font-black bg-blue-100 text-blue-700 px-3 py-1 rounded-full">
-              📈 Peningkatan!
+            <span className="text-xs font-semibold bg-[#EDF4F0] border border-[#D4E2DA] text-[#133E30] px-3 py-1 rounded-lg">
+              Peningkatan Skor
             </span>
           )}
           {!reward.isFirstCompletion && !reward.improved && !reward.badgeEarned && (
-            <span className="text-xs font-black bg-stone-100 text-stone-500 px-3 py-1 rounded-full">
-              🔄 Latihan Sahaja
+            <span className="text-xs font-semibold bg-[#F7F8F4] border border-[#DEE3D8] text-[#586D65] px-3 py-1 rounded-lg">
+              Latihan Tambahan
             </span>
           )}
         </div>
       )}
 
       {/* Buttons */}
-      <div className="flex gap-2">
+      <div className="flex gap-2.5">
         <Button
           onClick={onPlayAgain}
           variant="outline"
-          className="flex-1 h-11 rounded-xl text-xs font-bold border-stone-300 text-stone-600"
+          className="flex-1 h-11 rounded-xl text-xs font-semibold bg-white border-[#DEE3D8] text-[#133E30] hover:bg-[#EFF4F0] whitespace-nowrap"
         >
-          <RotateCcw className="w-3.5 h-3.5 mr-1" /> Main Lagi
+          <RotateCcw className="w-3.5 h-3.5 mr-1.5" /> Main Lagi
         </Button>
         <Button
           onClick={onExit}
-          className="flex-1 h-11 rounded-xl text-xs font-black bg-emerald-600 hover:bg-emerald-700 text-white"
+          className="flex-1 h-11 rounded-xl text-xs font-semibold bg-[#133E30] hover:bg-[#1A5240] text-white whitespace-nowrap"
         >
-          <CheckCircle2 className="w-3.5 h-3.5 mr-1" /> Selesai
+          <CheckCircle2 className="w-3.5 h-3.5 mr-1.5" /> Selesai
         </Button>
       </div>
     </motion.div>

@@ -22,18 +22,31 @@ import {
 } from "@/components/ui/alert-dialog";
 import { useToast } from "@/components/ui/use-toast";
 import { getChildDisplayName, getStudentEducationLevel, loadChildrenWithStats } from "@/lib/childUtils";
+import { useViewMode } from "@/lib/ViewModeContext";
 import ChildCredentialManager from "@/components/parent/ChildCredentialManager";
 import AddChildModal from "@/components/parent/AddChildModal";
 
 const GRADE_OPTIONS = [
-  "Standard 1", "Standard 2", "Standard 3", "Standard 4", "Standard 5", "Standard 6",
-  "Form 1", "Form 2", "Form 3", "Form 4", "Form 5"
+  "Tahun 1", "Tahun 2", "Tahun 3", "Tahun 4", "Tahun 5", "Tahun 6",
+  "Tingkatan 1", "Tingkatan 2", "Tingkatan 3", "Tingkatan 4", "Tingkatan 5"
 ];
+
+const normalizeGradeLabel = (raw) => {
+  if (!raw) return "Tahun 1";
+  const text = String(raw).trim();
+  if (GRADE_OPTIONS.includes(text)) return text;
+  const stdMatch = text.match(/standard\s*(\d)/i);
+  if (stdMatch) return `Tahun ${stdMatch[1]}`;
+  const formMatch = text.match(/form\s*(\d)/i);
+  if (formMatch) return `Tingkatan ${formMatch[1]}`;
+  return text;
+};
 
 // ================= 1. KAD DETEIL ANAK (DETAILED CHILD CARD) =================
 function DetailedChildCard({ child, onOpenReport, onOpenAiAnalysis, onDataUpdated }) {
   const navigate = useNavigate();
   const { toast } = useToast();
+  const { enterChildMode } = useViewMode();
   
   const [showPin, setShowPin] = useState(false);
   const [isSettingPin, setIsSettingPin] = useState(false);
@@ -44,7 +57,7 @@ function DetailedChildCard({ child, onOpenReport, onOpenAiAnalysis, onDataUpdate
   const [openCredentialsModal, setOpenCredentialsModal] = useState(false);
   
   const displayName = getChildDisplayName(child);
-  const currentGrade = getStudentEducationLevel(child) || "Standard 1";
+  const currentGrade = normalizeGradeLabel(getStudentEducationLevel(child) || "Tahun 1");
 
   const [inputName, setInputName] = useState(child.nickname || displayName);
   const [selectedGrade, setSelectedGrade] = useState(currentGrade);
@@ -187,34 +200,27 @@ function DetailedChildCard({ child, onOpenReport, onOpenAiAnalysis, onDataUpdate
     }
   };
 
-  // 🔥 SWITCH TO CHILD MODE
+  // 🔥 SWITCH TO CHILD MODE (routed through ViewModeContext so Parent Lock engages)
   const handleSwitchToChildMode = () => {
-    localStorage.setItem("active_child_session", child.id);
-    localStorage.setItem("selected_child_id", child.id);
-    localStorage.setItem("active_student_id", child.id);
-    localStorage.setItem("active_student_name", displayName);
-    localStorage.setItem("active_child", JSON.stringify(child));
-
-    toast({ title: "Mod Anak Diaktifkan 🚀", description: `Anda kini melihat portal sebagai ${displayName}.` });
-    navigate("/study");
+    enterChildMode(child);
   };
 
   return (
-    <Card className="p-5 bg-white border border-slate-100 rounded-3xl shadow-sm flex flex-col justify-between space-y-4 relative">
+    <Card className="p-5 bg-white border border-[#DEE3D8] rounded-2xl shadow-[0_1px_2px_rgba(16,38,31,0.04)] flex flex-col justify-between space-y-4 relative">
       
       {/* CARD TOP STATUS BAR */}
-      <div className="flex items-center justify-between border-b border-slate-50 pb-2.5 text-[10px] text-slate-400 font-bold">
-        <span className="flex items-center gap-1 text-indigo-600 bg-indigo-50 px-2.5 py-0.5 rounded-full uppercase text-[9px]">
-          <Clock className="w-3 h-3" /> {lastActiveTime}
+      <div className="flex items-center justify-between border-b border-[#DEE3D8] pb-2.5 text-xs text-[#586D65] font-medium">
+        <span className="flex items-center gap-1.5 text-[#133E30] font-semibold">
+          <Clock className="w-3.5 h-3.5" /> {lastActiveTime}
         </span>
-        <Badge className="bg-slate-100 text-slate-700 font-mono font-bold text-[9px] border-0">
+        <span className="font-mono text-[11px] font-semibold text-[#586D65] tabular-metric">
           ID: {child.student_id || child.id?.substring(0, 8) || "------"}
-        </Badge>
+        </span>
       </div>
 
       {/* CHILD PROFILE HEADER & QUICK EDITS */}
       <div className="flex items-start gap-3">
-        <div className="w-14 h-14 rounded-2xl bg-pink-100 flex items-center justify-center border-2 border-pink-200 text-2xl shrink-0 overflow-hidden shadow-xs">
+        <div className="w-14 h-14 rounded-2xl bg-[#EDF4F0] flex items-center justify-center border border-[#D4E2DA] text-2xl shrink-0 overflow-hidden">
           {child.profile_picture_url ? (
             <img src={child.profile_picture_url} alt={displayName} className="w-full h-full object-cover" />
           ) : (
@@ -224,42 +230,42 @@ function DetailedChildCard({ child, onOpenReport, onOpenAiAnalysis, onDataUpdate
 
         <div className="flex-1 min-w-0 space-y-1.5">
           {/* NAME INLINE EDIT */}
-          <div className="flex items-center justify-between gap-1">
+          <div className="flex items-center justify-between gap-2">
             {isEditingName ? (
-              <div className="flex items-center gap-1 w-full">
+              <div className="flex items-center gap-1.5 w-full">
                 <input 
                   type="text"
                   value={inputName}
                   onChange={(e) => setInputName(e.target.value)}
-                  className="px-2 py-0.5 text-xs border rounded-md font-bold text-slate-700 w-full focus:outline-indigo-500"
+                  className="px-2.5 py-1 text-xs border border-[#DEE3D8] rounded-lg font-semibold text-[#10261F] w-full focus:outline-[#133E30]"
                 />
-                <button onClick={handleSaveName} disabled={updating} className="text-[10px] font-bold text-emerald-600 shrink-0 px-2 py-1 bg-emerald-50 rounded">
+                <button onClick={handleSaveName} disabled={updating} className="text-xs font-semibold text-white shrink-0 px-2.5 py-1 bg-[#133E30] rounded-lg">
                   {updating ? <Loader2 className="w-3 h-3 animate-spin" /> : "Simpan"}
                 </button>
               </div>
             ) : (
               <div className="flex items-center gap-1.5 min-w-0 group cursor-pointer" onClick={() => { setInputName(child.nickname || displayName); setIsEditingName(true); }}>
-                <h3 className="text-base font-black text-slate-800 tracking-tight truncate">
+                <h3 className="text-base font-heading font-bold text-[#10261F] tracking-tight truncate">
                   {displayName}
                 </h3>
-                <Edit3 className="w-3.5 h-3.5 text-slate-400 opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
+                <Edit3 className="w-3.5 h-3.5 text-[#586D65] opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
               </div>
             )}
             
-            <Badge className="bg-indigo-50 text-indigo-700 border-indigo-100 text-[10px] font-black px-2 py-0.5 rounded-lg shrink-0">
+            <Badge className="bg-[#EDF4F0] text-[#133E30] border border-[#D4E2DA] text-[11px] font-semibold px-2 py-0.5 rounded-lg shrink-0 tabular-metric">
               Lv {progressData.level || 1}
             </Badge>
           </div>
 
           {/* EDUCATION LEVEL DROPDOWN SELECTOR */}
           <div className="flex items-center gap-2">
-            <GraduationCap className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+            <GraduationCap className="w-3.5 h-3.5 text-amber-600 shrink-0" />
             {isChangingGrade ? (
               <select
                 disabled={updating}
                 value={selectedGrade}
                 onChange={(e) => handleSaveGrade(e.target.value)}
-                className="text-xs font-bold bg-amber-50 text-amber-900 border border-amber-200 rounded-lg px-2 py-0.5 focus:outline-none"
+                className="text-xs font-semibold bg-amber-50 text-amber-900 border border-amber-200 rounded-lg px-2 py-0.5 focus:outline-none"
               >
                 {GRADE_OPTIONS.map((g) => (
                   <option key={g} value={g}>{g}</option>
@@ -268,22 +274,22 @@ function DetailedChildCard({ child, onOpenReport, onOpenAiAnalysis, onDataUpdate
             ) : (
               <button 
                 onClick={() => setIsChangingGrade(true)}
-                className="inline-flex items-center gap-1 bg-amber-50 hover:bg-amber-100 text-amber-800 text-[11px] font-black px-2 py-0.5 rounded-md border border-amber-200/80 transition-all"
+                className="inline-flex items-center gap-1 bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-semibold px-2 py-0.5 rounded-lg border border-amber-200 transition-colors"
               >
                 <span>{currentGrade}</span>
-                <Edit3 className="w-2.5 h-2.5 text-amber-600" />
+                <Edit3 className="w-2.5 h-2.5 text-amber-700" />
               </button>
             )}
           </div>
 
           {/* USERNAME & LOGIN PIN DISPLAY */}
-          <div className="flex flex-wrap items-center gap-1.5 pt-1">
-            <span className="text-[9px] font-bold text-slate-400 uppercase">User:</span>
-            <span className="text-[10px] font-mono font-black text-indigo-700 bg-indigo-50 px-1.5 py-0.5 rounded border border-indigo-100 truncate max-w-[130px]">
+          <div className="flex flex-wrap items-center gap-1.5 pt-1 text-xs">
+            <span className="text-[#586D65] font-medium">User:</span>
+            <span className="font-mono font-semibold text-[#133E30] truncate max-w-[130px]">
               {child.username || child.nickname || "student"}
             </span>
 
-            <span className="text-slate-200 text-[10px]">•</span>
+            <span className="text-[#DEE3D8]">·</span>
 
             {isSettingPin ? (
               <div className="flex items-center gap-1">
@@ -293,9 +299,9 @@ function DetailedChildCard({ child, onOpenReport, onOpenAiAnalysis, onDataUpdate
                   placeholder="PIN"
                   value={inputPin}
                   onChange={(e) => setInputPin(e.target.value.replace(/\D/g, ""))}
-                  className="w-12 px-1.5 py-0.5 text-center text-xs border rounded-md text-slate-700 font-bold focus:outline-indigo-500 bg-white"
+                  className="w-14 px-2 py-0.5 text-center text-xs border border-[#DEE3D8] rounded-lg text-[#10261F] font-semibold focus:outline-[#133E30] bg-white"
                 />
-                <button onClick={handleSaveNewPin} disabled={updating} className="text-[9px] font-bold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded">
+                <button onClick={handleSaveNewPin} disabled={updating} className="text-[11px] font-semibold text-white bg-[#133E30] px-2 py-0.5 rounded-lg">
                   {updating ? <Loader2 className="w-2.5 h-2.5 animate-spin" /> : "Set"}
                 </button>
               </div>
@@ -308,12 +314,12 @@ function DetailedChildCard({ child, onOpenReport, onOpenAiAnalysis, onDataUpdate
                     setShowPin(!showPin);
                   }
                 }}
-                className="bg-slate-50 text-slate-700 hover:bg-slate-100 border border-slate-200 font-mono font-black text-[9px] px-1.5 py-0.5 rounded-md tracking-wider flex items-center gap-1 shrink-0"
+                className="bg-[#F7F8F4] text-[#3C544B] hover:bg-[#EFF4F0] border border-[#DEE3D8] font-mono font-semibold text-[11px] px-2 py-0.5 rounded-lg tracking-wider flex items-center gap-1 shrink-0"
               >
-                <span>🔑 PIN: {!child.child_login_pin ? "Set" : (showPin ? child.child_login_pin : "••••")}</span>
+                <span>PIN: {!child.child_login_pin ? "Set" : (showPin ? child.child_login_pin : "••••")}</span>
                 {child.child_login_pin ? (
-                  showPin ? <EyeOff className="w-2.5 h-2.5 text-slate-400" /> : <Eye className="w-2.5 h-2.5 text-slate-400" />
-                ) : <Edit3 className="w-2.5 h-2.5 text-amber-500" />}
+                  showPin ? <EyeOff className="w-3 h-3 text-[#586D65]" /> : <Eye className="w-3 h-3 text-[#586D65]" />
+                ) : <Edit3 className="w-2.5 h-2.5 text-amber-600" />}
               </button>
             )}
           </div>
@@ -321,37 +327,37 @@ function DetailedChildCard({ child, onOpenReport, onOpenAiAnalysis, onDataUpdate
       </div>
 
       {/* XP & PROGRESS BAR */}
-      <div className="space-y-1 bg-slate-50 p-3 rounded-2xl border border-slate-100">
-        <div className="flex justify-between items-center text-[10px] font-bold text-slate-500">
-          <span className="flex items-center gap-1 text-purple-600"><Zap className="w-3 h-3 fill-purple-600" /> XP TERKUMPUL</span>
-          <span>{currentXP} XP ({xpPercentage}%)</span>
+      <div className="space-y-1.5 bg-[#F7F8F4] p-3 rounded-xl border border-[#DEE3D8]">
+        <div className="flex justify-between items-center text-xs font-semibold text-[#3C544B]">
+          <span className="flex items-center gap-1 text-[#133E30]"><Zap className="w-3.5 h-3.5 text-[#133E30]" /> XP Terkumpul</span>
+          <span className="tabular-metric">{currentXP} XP ({xpPercentage}%)</span>
         </div>
-        <ProgressBar value={xpPercentage} className="h-2 bg-slate-200 rounded-full" />
+        <ProgressBar value={xpPercentage} className="h-2 bg-[#DEE3D8] rounded-full" />
       </div>
 
       {/* STATS QUICK METRICS */}
-      <div className="grid grid-cols-2 gap-2 text-center">
-        <div className="p-2 bg-emerald-50/60 border border-emerald-100 rounded-xl">
-          <p className="text-[9px] font-bold text-emerald-700 uppercase">Syiling Emas</p>
-          <p className="text-sm font-black text-emerald-900 flex items-center justify-center gap-1 mt-0.5">
-            <Coins className="w-3.5 h-3.5 text-amber-500" /> {currentCoins}
+      <div className="grid grid-cols-2 gap-2.5 text-center">
+        <div className="p-2.5 bg-[#EDF4F0] border border-[#D4E2DA] rounded-xl">
+          <p className="text-[11px] font-semibold text-[#3C544B] uppercase">Syiling Emas</p>
+          <p className="text-sm font-heading font-bold text-[#133E30] flex items-center justify-center gap-1 mt-0.5 tabular-metric">
+            <Coins className="w-3.5 h-3.5 text-amber-600" /> {currentCoins}
           </p>
         </div>
 
-        <div className="p-2 bg-orange-50/60 border border-orange-100 rounded-xl">
-          <p className="text-[9px] font-bold text-orange-700 uppercase">Streak Hari</p>
-          <p className="text-sm font-black text-orange-900 flex items-center justify-center gap-1 mt-0.5">
-            <Flame className="w-3.5 h-3.5 text-orange-500 fill-orange-500" /> {streakDays} Hari
+        <div className="p-2.5 bg-amber-50 border border-amber-200 rounded-xl">
+          <p className="text-[11px] font-semibold text-amber-800 uppercase">Streak Hari</p>
+          <p className="text-sm font-heading font-bold text-amber-900 flex items-center justify-center gap-1 mt-0.5 tabular-metric">
+            <Flame className="w-3.5 h-3.5 text-amber-600" /> {streakDays} Hari
           </p>
         </div>
       </div>
 
       {/* CARD ACTION BUTTONS */}
-      <div className="pt-2 border-t border-slate-100 space-y-2">
+      <div className="pt-2.5 border-t border-[#DEE3D8] space-y-2">
         <div className="grid grid-cols-2 gap-2">
           <Button
             onClick={handleSwitchToChildMode}
-            className="bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold h-9 shadow-xs flex items-center justify-center gap-1"
+            className="bg-[#133E30] hover:bg-[#1A5240] text-white rounded-xl text-xs font-semibold h-9 flex items-center justify-center gap-1.5 whitespace-nowrap"
           >
             <UserCheck className="w-3.5 h-3.5" /> Mod Anak
           </Button>
@@ -359,35 +365,35 @@ function DetailedChildCard({ child, onOpenReport, onOpenAiAnalysis, onDataUpdate
           <Button
             variant="outline"
             onClick={() => navigate(`/parent/child/${child.id}`)}
-            className="border-slate-200 hover:bg-slate-50 text-slate-700 rounded-xl text-xs font-bold h-9 flex items-center justify-center gap-1"
+            className="border-[#DEE3D8] bg-white hover:bg-[#EFF4F0] text-[#133E30] rounded-xl text-xs font-semibold h-9 flex items-center justify-center gap-1.5 whitespace-nowrap"
           >
-            <Edit3 className="w-3.5 h-3.5 text-indigo-600" /> Sunting Profil
+            <Edit3 className="w-3.5 h-3.5" /> Sunting Profil
           </Button>
         </div>
 
-        <div className="flex gap-2">
+        <div className="flex gap-1.5">
           <Button
             variant="ghost"
             onClick={() => setOpenCredentialsModal(true)}
-            className="flex-1 text-[11px] font-bold text-slate-600 hover:bg-slate-100 h-8 rounded-lg"
+            className="flex-1 text-xs font-semibold text-[#3C544B] hover:bg-[#EFF4F0] hover:text-[#133E30] h-8 rounded-lg whitespace-nowrap"
           >
-            <Key className="w-3 h-3 mr-1 text-indigo-600" /> Kredensial & PIN
+            <Key className="w-3.5 h-3.5 mr-1 text-[#133E30]" /> Kredensial & PIN
           </Button>
 
           <Button
             variant="ghost"
-            onClick={() => onOpenReport && onOpenReport(child)}
-            className="flex-1 text-[11px] font-bold text-slate-600 hover:bg-slate-100 h-8 rounded-lg"
+            onClick={() => (onOpenReport ? onOpenReport(child) : navigate(`/parent/child/${child.id}`))}
+            className="flex-1 text-xs font-semibold text-[#3C544B] hover:bg-[#EFF4F0] hover:text-[#133E30] h-8 rounded-lg whitespace-nowrap"
           >
-            <BarChart3 className="w-3 h-3 mr-1 text-emerald-600" /> Laporan
+            <BarChart3 className="w-3.5 h-3.5 mr-1 text-[#133E30]" /> Laporan
           </Button>
 
           <Button
             variant="ghost"
             onClick={() => setConfirmDeleteOpen(true)}
-            className="text-[11px] font-bold text-rose-500 hover:bg-rose-50 h-8 rounded-lg"
+            className="text-xs font-semibold text-rose-600 hover:bg-rose-50 h-8 rounded-lg"
           >
-            <Trash2 className="w-3 h-3" />
+            <Trash2 className="w-3.5 h-3.5" />
           </Button>
         </div>
       </div>
@@ -402,13 +408,13 @@ function DetailedChildCard({ child, onOpenReport, onOpenAiAnalysis, onDataUpdate
 
       {/* DELETE / UNLINK CONFIRMATION DIALOG */}
       <AlertDialog open={confirmDeleteOpen} onOpenChange={setConfirmDeleteOpen}>
-        <AlertDialogContent className="rounded-3xl">
+        <AlertDialogContent className="rounded-2xl border-[#DEE3D8] bg-white">
           <AlertDialogHeader>
-            <AlertDialogTitle className="text-base font-black text-slate-900 flex items-center gap-2">
-              <Trash2 className="w-4 h-4 text-rose-500" /> Urus Akaun Anak
+            <AlertDialogTitle className="text-base font-heading font-bold text-[#10261F] flex items-center gap-2">
+              <Trash2 className="w-4 h-4 text-rose-600" /> Urus Akaun Anak
             </AlertDialogTitle>
-            <AlertDialogDescription className="text-xs text-slate-500 leading-relaxed">
-              Pilih tindakan untuk <strong className="text-slate-700">{displayName}</strong>. Anda boleh memutuskan tautan (anak kekal akaun & data) atau memadamkan secara kekal (semua data hilang).
+            <AlertDialogDescription className="text-xs text-[#586D65] leading-relaxed">
+              Pilih tindakan untuk <strong className="text-[#10261F]">{displayName}</strong>. Anda boleh memutuskan tautan (anak kekal akaun & data) atau memadamkan secara kekal (semua data hilang).
             </AlertDialogDescription>
           </AlertDialogHeader>
           <div className="space-y-2 py-2">
@@ -416,7 +422,7 @@ function DetailedChildCard({ child, onOpenReport, onOpenAiAnalysis, onDataUpdate
               onClick={handleUnlinkChild}
               disabled={updating}
               variant="outline"
-              className="w-full h-11 rounded-xl border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-black justify-start"
+              className="w-full h-11 rounded-xl border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-semibold justify-start"
             >
               {updating ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : <UserMinus className="w-4 h-4 mr-2" />}
               Putus Tautan (Akaun Anak Kekal)
@@ -424,14 +430,14 @@ function DetailedChildCard({ child, onOpenReport, onOpenAiAnalysis, onDataUpdate
             <Button
               onClick={handleDeleteChild}
               disabled={updating}
-              className="w-full h-11 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-black justify-start"
+              className="w-full h-11 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold justify-start"
             >
               {updating ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : <Trash2 className="w-4 h-4 mr-2" />}
               Padam Kekal (Semua Data Dihapus)
             </Button>
           </div>
           <AlertDialogFooter>
-            <AlertDialogCancel className="rounded-xl text-xs font-bold" disabled={updating}>Batal</AlertDialogCancel>
+            <AlertDialogCancel className="rounded-xl text-xs font-semibold border-[#DEE3D8]" disabled={updating}>Batal</AlertDialogCancel>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
@@ -490,26 +496,26 @@ export default function MyChildrenPage() {
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[60vh]">
-        <Loader2 className="w-10 h-10 text-indigo-600 animate-spin" />
-        <p className="mt-3 text-xs font-bold text-slate-500 uppercase tracking-wider">Memuat turun data anak-anak...</p>
+        <Loader2 className="w-9 h-9 text-[#133E30] animate-spin" />
+        <p className="mt-3 text-xs font-semibold text-[#586D65] uppercase tracking-wider">Memuat turun data anak-anak...</p>
       </div>
     );
   }
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6 font-sans text-slate-800">
-      <div className="flex items-center justify-between">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 text-[#10261F]">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2">
-            <Users className="w-6 h-6 text-indigo-600" /> Senarai Anak
+          <h1 className="text-2xl font-heading font-bold text-[#10261F] tracking-tight flex items-center gap-2">
+            <Users className="w-6 h-6 text-[#133E30]" /> Senarai Anak
           </h1>
-          <p className="text-xs text-slate-500 font-medium mt-0.5">
+          <p className="text-xs text-[#586D65] font-medium mt-0.5">
             Urus profil, tukar tahap persekolahan, dan pantau kemajuan pembelajaran.
           </p>
         </div>
         <Button
           onClick={() => setAddModalOpen(true)}
-          className="bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold h-9 flex items-center gap-1.5 shadow-sm"
+          className="bg-[#133E30] hover:bg-[#1A5240] text-white rounded-xl text-xs font-semibold h-10 px-4 flex items-center gap-1.5 whitespace-nowrap"
         >
           <UserPlus className="w-4 h-4" /> Tambah Anak
         </Button>
@@ -522,11 +528,11 @@ export default function MyChildrenPage() {
       />
 
       {children.length === 0 ? (
-        <Card className="p-12 text-center rounded-3xl border-dashed border-2 border-slate-200">
-          <p className="text-sm font-bold text-slate-500">Tiada profil anak dijumpai.</p>
+        <Card className="p-12 text-center rounded-2xl border-dashed border border-[#DEE3D8] bg-white">
+          <p className="text-sm font-semibold text-[#586D65]">Tiada profil anak dijumpai.</p>
         </Card>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {children.map((child) => (
             <DetailedChildCard
               key={child.id}

@@ -31,167 +31,115 @@ export default function PracticeReport({ attempt }) {
   const score = attempt?.score || 0;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 text-[#10261F]">
       {/* Header */}
       <motion.div
-        initial={{ opacity: 0, scale: 0.9 }}
+        initial={{ opacity: 0, scale: 0.96 }}
         animate={{ opacity: 1, scale: 1 }}
-        className="rounded-3xl p-8 text-center bg-gradient-to-br from-emerald-400 to-teal-500 relative overflow-hidden"
+        className="rounded-2xl p-8 text-center bg-[#133E30] border border-[#1E5845] text-white"
       >
-        <div className="relative z-10">
-          <motion.div
-            initial={{ scale: 0 }}
-            animate={{ scale: 1 }}
-            transition={{ delay: 0.2, type: "spring" }}
-            className="text-6xl mb-3"
-          >
-            🌟
-          </motion.div>
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.3 }}
-            className="text-white/80 text-sm font-medium mb-1"
-          >
+        <div className="space-y-1.5">
+          <div className="text-5xl mb-2">🌟</div>
+          <p className="text-[#D6E5DD] text-sm font-medium">
             {attempt?.topic_name}
-          </motion.p>
-          <motion.h1
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4 }}
-            className="text-4xl font-heading font-bold text-white mb-2"
-          >
-            Latihan Selesai!
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.5 }}
-            className="text-white/90 font-medium text-lg"
-          >
+          </p>
+          <h1 className="text-4xl font-heading font-bold text-white">
+            Latihan Selesai
+          </h1>
+          <p className="text-[#FBBF24] font-bold text-lg tabular-metric">
             {score}% Betul
-          </motion.p>
+          </p>
         </div>
       </motion.div>
 
       {/* XP Reward */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.3 }}
-        className="bg-purple-50 rounded-2xl p-4 text-center border border-purple-100 flex items-center justify-center gap-3"
-      >
-        <div className="w-12 h-12 rounded-xl bg-purple-100 flex items-center justify-center">
-          <Zap className="w-6 h-6 text-purple-500" />
+      <div className="bg-[#EDF4F0] rounded-2xl p-4 text-center border border-[#D4E2DA] flex items-center justify-center gap-3">
+        <div className="w-11 h-11 rounded-xl bg-white border border-[#D4E2DA] flex items-center justify-center">
+          <Zap className="w-5 h-5 text-[#133E30]" />
         </div>
         <div className="text-left">
-          <p className="text-2xl font-bold text-purple-700">+{attempt?.xp_earned || 50} XP</p>
-          <p className="text-xs text-purple-500 font-medium">Ganjaran Latihan</p>
+          <p className="text-2xl font-bold text-[#133E30] tabular-metric">+{attempt?.xp_earned || 50} XP</p>
+          <p className="text-xs text-[#3C544B] font-medium">Ganjaran Latihan</p>
         </div>
-      </motion.div>
+      </div>
 
       {/* Summary */}
       {summary && (
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4 }}
-          className="bg-white rounded-2xl p-5 border border-border/50"
-        >
-          <h3 className="font-heading font-semibold mb-2 flex items-center gap-2">
-            <span className="text-lg">🤖</span> Ringkasan Suku
+        <div className="bg-white rounded-2xl p-5 border border-[#DEE3D8] shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
+          <h3 className="font-heading font-bold text-[#10261F] mb-2 flex items-center gap-2">
+            <span>🤖</span> Ringkasan Suku
           </h3>
-          <p className="text-sm text-muted-foreground font-medium leading-relaxed">
+          <p className="text-sm text-[#3C544B] leading-relaxed">
             {summary}
           </p>
-        </motion.div>
+        </div>
       )}
 
       {/* Concepts Understood */}
       {concepts.length > 0 && (
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.5 }}
-          className="bg-emerald-50 rounded-2xl p-5 border border-emerald-100"
-        >
-          <h3 className="font-bold text-emerald-800 mb-3 flex items-center gap-2">
+        <div className="bg-[#EDF4F0] rounded-2xl p-5 border border-[#D4E2DA]">
+          <h3 className="font-bold text-[#133E30] mb-3 flex items-center gap-2">
             <CheckCircle2 className="w-5 h-5" /> Konsep Difahami
           </h3>
           <ul className="space-y-2">
             {concepts.map((c, i) => (
-              <li key={i} className="text-sm text-stone-700 flex items-start gap-2">
-                <span className="text-emerald-500 mt-0.5 font-bold">✓</span>
+              <li key={i} className="text-sm text-[#10261F] flex items-start gap-2">
+                <span className="text-[#133E30] mt-0.5 font-bold">✓</span>
                 <span>{c}</span>
               </li>
             ))}
           </ul>
-        </motion.div>
+        </div>
       )}
 
       {/* Mistakes Made */}
       {mistakes.length > 0 && (
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.6 }}
-          className="bg-amber-50 rounded-2xl p-5 border border-amber-100"
-        >
-          <h3 className="font-bold text-amber-800 mb-3 flex items-center gap-2">
+        <div className="bg-amber-50 rounded-2xl p-5 border border-amber-200">
+          <h3 className="font-bold text-[#B45309] mb-3 flex items-center gap-2">
             <AlertCircle className="w-5 h-5" /> Kesilapan Dibuat
           </h3>
           <ul className="space-y-2">
             {mistakes.map((m, i) => (
-              <li key={i} className="text-sm text-stone-700 flex items-start gap-2">
-                <span className="text-amber-500 mt-0.5 font-bold">⚠</span>
+              <li key={i} className="text-sm text-[#10261F] flex items-start gap-2">
+                <span className="text-[#D97706] mt-0.5 font-bold">!</span>
                 <span>{m}</span>
               </li>
             ))}
           </ul>
-        </motion.div>
+        </div>
       )}
 
       {/* Recommended Revision */}
       {revision.length > 0 && (
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.7 }}
-          className="bg-blue-50 rounded-2xl p-5 border border-blue-100"
-        >
-          <h3 className="font-bold text-blue-800 mb-3 flex items-center gap-2">
+        <div className="bg-white rounded-2xl p-5 border border-[#DEE3D8]">
+          <h3 className="font-bold text-[#133E30] mb-3 flex items-center gap-2">
             <BookOpen className="w-5 h-5" /> Cadangan Ulang Kaji
           </h3>
           <ul className="space-y-2">
             {revision.map((r, i) => (
-              <li key={i} className="text-sm text-stone-700 flex items-start gap-2">
-                <span className="text-blue-500 mt-0.5">📖</span>
+              <li key={i} className="text-sm text-[#3C544B] flex items-start gap-2">
+                <span className="text-[#133E30] mt-0.5">•</span>
                 <span>{r}</span>
               </li>
             ))}
           </ul>
-        </motion.div>
+        </div>
       )}
 
       {/* Actions */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.8 }}
-        className="space-y-3"
-      >
+      <div className="space-y-2.5">
         <Link to="/study" className="block">
-          <Button className="w-full h-12 rounded-xl text-base">
+          <Button className="w-full h-11 rounded-xl text-sm font-semibold bg-[#133E30] hover:bg-[#1A5240] text-white">
             <Sparkles className="w-4 h-4 mr-2" /> Teruskan Misi{" "}
             <ArrowRight className="w-4 h-4 ml-2" />
           </Button>
         </Link>
         <Link to="/dashboard" className="block">
-          <Button variant="outline" className="w-full h-12 rounded-xl">
-            <Home className="w-4 h-4 mr-2" /> Kembali ke Dashboard
+          <Button variant="outline" className="w-full h-11 rounded-xl border-[#DEE3D8] bg-white hover:bg-[#EFF4F0] text-[#133E30] font-semibold">
+            <Home className="w-4 h-4 mr-2" /> Kembali ke Papan Pemuka
           </Button>
         </Link>
-      </motion.div>
+      </div>
     </div>
   );
 }

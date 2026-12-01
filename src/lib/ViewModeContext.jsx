@@ -1,13 +1,17 @@
 // src/lib/ViewModeContext.jsx
 import React, { createContext, useContext, useState, useEffect, useCallback, useRef } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
+import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
+import { hashPin } from "@/lib/credentials";
+import ParentGateModal from "@/components/parent/ParentGateModal";
 
 const ViewModeContext = createContext();
 
 const PARENT_ROUTE_PREFIX = "/parent";
 const VIEW_MODE_KEY = "studyquest_view_mode";
 const SELECTED_CHILD_KEY = "studyquest_selected_child";
+const PARENT_PIN_PREFIX = "studyquest_parent_gate_pin_";
 
 // Legacy localStorage keys used by rewardSystem.js, StudentDashboard, etc.
 // These must stay in sync when entering/leaving child mode.
@@ -26,6 +30,7 @@ export const ViewModeProvider = ({ children }) => {
 
   // current_user_role: derived from the authenticated user's app_role
   const currentUserRole = user?.app_role || null;
+  const parentPinStorageKey = user?.id ? `${PARENT_PIN_PREFIX}${user.id}` : null;
 
   // active_view_mode: 'parent_mode' | 'child_mode' — persisted for refresh resilience
   const [activeViewMode, setActiveViewMode] = useState(() => {
@@ -41,22 +46,129 @@ export const ViewModeProvider = ({ children }) => {
     return null;
   });
 
-  // Auto-switch to parent_mode when the user navigates to any /parent route
-  // Also clears legacy child session keys so student-specific hooks (useStudentData)
-  // don't accidentally load the child's data while in parent mode.
+  const [serverHasPin, setServerHasPin] = useState(Boolean(user?.parent_pin_hash));
+
+  const [gateState, setGateState] = useState({
+    open: false,
+    mode: "unlock", // "unlock" | "setup"
+    pendingChild: null,
+    redirectPath: "/parent",
+  });
+
+  // Sync cross-device Parent Gate PIN status from server when parent authenticates
   useEffect(() => {
-    if (location.pathname.startsWith(PARENT_ROUTE_PREFIX)) {
-      setActiveViewMode((prev) => {
-        if (prev !== "parent_mode") {
-          setSelectedChildProfile(null);
-          localStorage.removeItem(SELECTED_CHILD_KEY);
-          LEGACY_CHILD_KEYS.forEach((k) => localStorage.removeItem(k));
-          return "parent_mode";
+    if (!user?.id || String(currentUserRole || "").toLowerCase() !== "parent") {
+      setServerHasPin(false);
+      return;
+    }
+    if (user?.parent_pin_hash) {
+      setServerHasPin(true);
+    }
+    base44.functions
+      .invoke("manageParentPin", { action: "status" })
+      .then((res) => {
+        if (res?.data?.success && typeof res.data.has_pin === "boolean") {
+          setServerHasPin(res.data.has_pin);
         }
-        return prev;
+      })
+      .catch(() => {});
+  }, [user?.id, user?.parent_pin_hash, currentUserRole]);
+
+  const getStoredParentPinHash = useCallback(() => {
+    if (parentPinStorageKey) {
+      const localHash = localStorage.getItem(parentPinStorageKey);
+      if (localHash) return localHash;
+    }
+    return user?.parent_pin_hash || null;
+  }, [parentPinStorageKey, user?.parent_pin_hash]);
+
+  const hasParentPin = Boolean(serverHasPin || getStoredParentPinHash());
+
+  const saveParentPin = useCallback(async (rawPin) => {
+    const clean = String(rawPin || "").trim();
+    if (!/^\d{4}$/.test(clean)) return false;
+
+    const hashed = hashPin(clean);
+    if (parentPinStorageKey) {
+      localStorage.setItem(parentPinStorageKey, hashed);
+    }
+
+    // Persist PBKDF2-hashed PIN to Base44 User record for cross-device protection
+    try {
+      const res = await base44.functions.invoke("manageParentPin", {
+        action: "set_pin",
+        pin: clean,
+      });
+      if (res?.data?.success) {
+        setServerHasPin(true);
+      }
+    } catch {
+      // Fallback safely to local hash in local/demo environments
+    }
+
+    return true;
+  }, [parentPinStorageKey]);
+
+  const activateChildSession = useCallback((child) => {
+    const childObj = typeof child === "object" && child !== null ? child : { id: child };
+    const profile = {
+      id: childObj.id,
+      name: childObj.nickname || childObj.full_name || "Pelajar",
+      avatar: childObj.selected_avatar || childObj.avatar_emoji || "🦧",
+      profile_picture_url: childObj.profile_picture_url || null,
+      education_level: childObj.education_level || null,
+    };
+
+    setSelectedChildProfile(profile);
+    localStorage.setItem(SELECTED_CHILD_KEY, JSON.stringify(profile));
+
+    // Keep legacy keys in sync for rewardSystem.js, StudentDashboard, etc.
+    localStorage.setItem("active_child_session", childObj.id);
+    localStorage.setItem("selected_child_id", childObj.id);
+    localStorage.setItem("active_student_id", childObj.id);
+    localStorage.setItem("active_student_name", profile.name);
+    localStorage.setItem("active_child", JSON.stringify(childObj));
+
+    setActiveViewMode("child_mode");
+    navigate("/dashboard");
+  }, [navigate]);
+
+  const completeReturnToParent = useCallback((targetPath = "/parent") => {
+    setActiveViewMode("parent_mode");
+    setSelectedChildProfile(null);
+
+    localStorage.removeItem(SELECTED_CHILD_KEY);
+    LEGACY_CHILD_KEYS.forEach((k) => localStorage.removeItem(k));
+    setGateState((prev) => ({ ...prev, open: false, pendingChild: null }));
+
+    navigate(targetPath || "/parent");
+  }, [navigate]);
+
+  // LOCK GUARD: Never auto-unlock parent_mode on /parent or /premium URL visits while in child_mode.
+  // Instead, keep child locked on /dashboard and open the Parent Gate verification modal.
+  useEffect(() => {
+    const isLockedInChildMode =
+      activeViewMode === "child_mode" &&
+      selectedChildProfile &&
+      String(currentUserRole || "").toLowerCase() === "parent";
+
+    if (!isLockedInChildMode) return;
+
+    const isRestrictedParentOrPurchaseRoute =
+      location.pathname.startsWith(PARENT_ROUTE_PREFIX) ||
+      location.pathname.startsWith("/premium");
+
+    if (isRestrictedParentOrPurchaseRoute) {
+      const attempted = location.pathname;
+      navigate("/dashboard", { replace: true });
+      setGateState({
+        open: true,
+        mode: "unlock",
+        pendingChild: null,
+        redirectPath: attempted.startsWith(PARENT_ROUTE_PREFIX) || attempted.startsWith("/premium") ? attempted : "/parent",
       });
     }
-  }, [location.pathname]);
+  }, [activeViewMode, selectedChildProfile, currentUserRole, location.pathname, navigate]);
 
   // Persist view mode so refresh keeps the correct mode
   useEffect(() => {
@@ -76,6 +188,8 @@ export const ViewModeProvider = ({ children }) => {
     if (prevUserRef.current && !user) {
       setActiveViewMode("parent_mode");
       setSelectedChildProfile(null);
+      setServerHasPin(false);
+      setGateState({ open: false, mode: "unlock", pendingChild: null, redirectPath: "/parent" });
       localStorage.removeItem(VIEW_MODE_KEY);
       localStorage.removeItem(SELECTED_CHILD_KEY);
       LEGACY_CHILD_KEYS.forEach((k) => localStorage.removeItem(k));
@@ -83,40 +197,90 @@ export const ViewModeProvider = ({ children }) => {
     prevUserRef.current = user;
   }, [user]);
 
-  // Parent selects a child to view as — switches to child_mode
+  // Parent selects a child to view as — requires Parent Lock PIN setup if not yet configured
   const enterChildMode = useCallback((child) => {
-    const profile = {
-      id: child.id,
-      name: child.nickname || child.full_name || "Pelajar",
-      avatar: child.selected_avatar || child.avatar_emoji || "🦧",
-      profile_picture_url: child.profile_picture_url || null,
-      education_level: child.education_level || null,
-    };
+    if (!child || (typeof child === "object" && !child.id)) return;
 
-    setSelectedChildProfile(profile);
-    localStorage.setItem(SELECTED_CHILD_KEY, JSON.stringify(profile));
+    if (!hasParentPin) {
+      setGateState({
+        open: true,
+        mode: "setup",
+        pendingChild: child,
+        redirectPath: "/dashboard",
+      });
+      return;
+    }
 
-    // Keep legacy keys in sync for rewardSystem.js, StudentDashboard, etc.
-    localStorage.setItem("active_child_session", child.id);
-    localStorage.setItem("selected_child_id", child.id);
-    localStorage.setItem("active_student_id", child.id);
-    localStorage.setItem("active_student_name", profile.name);
-    localStorage.setItem("active_child", JSON.stringify(child));
+    activateChildSession(child);
+  }, [hasParentPin, activateChildSession]);
 
-    setActiveViewMode("child_mode");
-    navigate("/dashboard");
-  }, [navigate]);
+  // Request to exit child view — locked behind Parent Gate Modal
+  const returnToParentMode = useCallback((targetPath = "/parent") => {
+    const safePath = typeof targetPath === "string" ? targetPath : "/parent";
+    if (activeViewMode !== "child_mode") {
+      completeReturnToParent(safePath);
+      return;
+    }
 
-  // Parent exits child view — returns to parent_mode
-  const returnToParentMode = useCallback(() => {
-    setActiveViewMode("parent_mode");
-    setSelectedChildProfile(null);
+    setGateState({
+      open: true,
+      mode: "unlock",
+      pendingChild: null,
+      redirectPath: safePath,
+    });
+  }, [activeViewMode, completeReturnToParent]);
 
-    localStorage.removeItem(SELECTED_CHILD_KEY);
-    LEGACY_CHILD_KEYS.forEach((k) => localStorage.removeItem(k));
+  const openParentPinSetup = useCallback(() => {
+    setGateState({
+      open: true,
+      mode: "setup",
+      pendingChild: null,
+      redirectPath: location.pathname || "/parent/profile",
+    });
+  }, [location.pathname]);
 
-    navigate("/parent");
-  }, [navigate]);
+  const handleVerifyPin = async (enteredPin) => {
+    // 1. Prefer server-side PBKDF2 verification when online/authenticated
+    try {
+      const res = await base44.functions.invoke("manageParentPin", {
+        action: "verify_pin",
+        pin: enteredPin,
+      });
+      if (res?.data?.success && res.data.has_pin) {
+        if (res.data.valid) {
+          completeReturnToParent(gateState.redirectPath);
+          return true;
+        }
+        return false;
+      }
+    } catch {
+      // Fall through to local hash check when running offline/demo
+    }
+
+    // 2. Local cache / demo fallback
+    const expectedHash = getStoredParentPinHash();
+    if (!expectedHash) return false;
+    const isValid = hashPin(enteredPin) === expectedHash || enteredPin === expectedHash;
+    if (isValid) {
+      completeReturnToParent(gateState.redirectPath);
+      return true;
+    }
+    return false;
+  };
+
+  const handleVerifyRecovery = () => {
+    completeReturnToParent(gateState.redirectPath);
+  };
+
+  const handleSaveNewPin = async (newPin) => {
+    const saved = await saveParentPin(newPin);
+    if (!saved) return;
+    const pending = gateState.pendingChild;
+    setGateState((prev) => ({ ...prev, open: false, pendingChild: null }));
+    if (pending) {
+      activateChildSession(pending);
+    }
+  };
 
   // Update the selected child profile in-place (e.g. avatar change on ProfilePage)
   const updateSelectedChildProfile = useCallback((updates) => {
@@ -131,7 +295,12 @@ export const ViewModeProvider = ({ children }) => {
   const value = {
     currentUserRole,
     activeViewMode,
+    isChildMode: activeViewMode === "child_mode" && !!selectedChildProfile,
+    isParentMode: activeViewMode !== "child_mode",
     selectedChildProfile,
+    hasParentPin,
+    saveParentPin,
+    openParentPinSetup,
     enterChildMode,
     returnToParentMode,
     updateSelectedChildProfile,
@@ -140,6 +309,16 @@ export const ViewModeProvider = ({ children }) => {
   return (
     <ViewModeContext.Provider value={value}>
       {children}
+      <ParentGateModal
+        open={gateState.open}
+        mode={gateState.mode}
+        parentEmail={user?.email || ""}
+        hasPin={hasParentPin}
+        onClose={() => setGateState((prev) => ({ ...prev, open: false, pendingChild: null }))}
+        onVerifyPin={handleVerifyPin}
+        onVerifyRecovery={handleVerifyRecovery}
+        onSaveNewPin={handleSaveNewPin}
+      />
     </ViewModeContext.Provider>
   );
 };

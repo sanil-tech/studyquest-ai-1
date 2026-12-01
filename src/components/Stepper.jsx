@@ -14,14 +14,14 @@ export default function Stepper({ steps, current, onStepClick }) {
       {steps.map((step, idx) => {
         const isCompleted = steps.indexOf(current) > idx;
         const isActive = step === current;
-        const circleClasses = `w-8 h-8 flex items-center justify-center rounded-full transition-all text-sm font-bold ${
+        const circleClasses = `w-8 h-8 flex items-center justify-center rounded-full transition-colors text-sm font-bold tabular-metric ${
           isCompleted
-            ? "bg-emerald-500 text-white"
+            ? "bg-[#EDF4F0] text-[#133E30] border border-[#D4E2DA]"
             : isActive
-            ? "bg-cyan-500 text-white ring-2 ring-cyan-300"
-            : "bg-stone-800 text-stone-400"
+            ? "bg-[#133E30] text-white"
+            : "bg-white text-[#586D65] border border-[#DEE3D8]"
         }`;
-        const labelClasses = `text-xs mt-1 ${isActive ? "text-cyan-400 font-black" : "text-stone-500"}`;
+        const labelClasses = `text-xs mt-1 whitespace-nowrap ${isActive ? "text-[#133E30] font-semibold" : "text-[#586D65]"}`;
         return (
           <div key={step} className="flex flex-col items-center cursor-pointer" onClick={() => onStepClick && isCompleted && onStepClick(step)}>
             <div className={circleClasses}>

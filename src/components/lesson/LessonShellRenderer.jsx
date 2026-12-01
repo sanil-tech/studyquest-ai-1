@@ -305,8 +305,8 @@ export default function LessonShellRenderer({
                   aria-pressed={showVisualDiagnostics}
                   className={`px-2.5 py-1 rounded-lg border text-[11px] font-semibold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors ${
                     showVisualDiagnostics
-                      ? "bg-[#0B1210] border-[#0F5132] text-[#34D399]"
-                      : "bg-[#F4F2EA] border-[#D8D3C4] text-[#3A4D43] hover:border-[#0F5132] hover:text-[#0F5132]"
+                      ? "bg-[#133E30] border-[#133E30] text-white"
+                      : "bg-[#F7F8F4] border-[#DEE3D8] text-[#3C544B] hover:border-[#133E30] hover:text-[#133E30]"
                   }`}
                 >
                   <ScanSearch className="w-3.5 h-3.5 shrink-0" />

@@ -36,6 +36,14 @@ export default async function(req) {
     }
 
     const user = (await db.entities.User.get(authUser.id).catch(() => null)) || authUser;
+    const role = String(user.app_role || user.role || '').toLowerCase();
+
+    if (user.is_child_account === true || body.child_mode_active === true || (role !== 'parent' && role !== 'admin' && user.is_admin !== true)) {
+      return Response.json(
+        { error: 'Hanya akaun Ibu Bapa yang sah dibenarkan membuat pembelian langganan.' },
+        { status: 403 }
+      );
+    }
 
     if (user.subscription_tier === 'premium') {
       return Response.json({ error: 'Anda sudah melanggan pelan Premium.' }, { status: 400 });

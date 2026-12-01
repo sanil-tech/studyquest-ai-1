@@ -26,11 +26,22 @@ export default function RoleRoute({ allowedRoles }) {
     return <Navigate to="/role-setup" replace />;
   }
 
+  // Check if parent is currently locked in child_mode
+  const isChildModeLocked =
+    role === "parent" &&
+    localStorage.getItem("studyquest_view_mode") === "child_mode";
+
   // Check if parent has selected an active child profile
   const hasActiveChildSession = Boolean(
     localStorage.getItem("active_child_session") ||
     localStorage.getItem("selected_child_id")
   );
+
+  // Parent-only routes (do not include student) must be blocked while locked in child_mode
+  const isParentOnlyRoute = allowedRoles.includes("parent") && !allowedRoles.includes("student");
+  if (isParentOnlyRoute && isChildModeLocked) {
+    return <Navigate to="/dashboard" replace />;
+  }
 
   // Permit access if role matches OR if parent is operating in active child session mode OR user is admin
   const isAllowed =

@@ -76,32 +76,36 @@ export default function ProfilePhotoSection({ user, avatarMode, setAvatarMode, u
 
   return (
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
-      <Card className="border shadow-lg bg-card">
+      <Card className="border border-[#DEE3D8] rounded-2xl shadow-[0_1px_2px_rgba(16,38,31,0.04)] bg-white">
         <CardHeader className="pb-3">
-          <CardTitle className="font-heading font-bold flex items-center gap-2 text-base md:text-lg">
-            <Sparkles className="w-5 h-5 text-amber-500 animate-pulse" />
+          <CardTitle className="font-heading font-bold flex items-center gap-2 text-base md:text-lg text-[#10261F]">
+            <Sparkles className="w-5 h-5 text-[#133E30]" />
             Pilih Karakter Avatar Anda ({Object.values(AVATAR_THEMES).reduce((acc, curr) => acc + curr.items.length, 0)} Pilihan)
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           
           {/* Toggle Tab Utama (Avatar vs Upload) */}
-          <div className="flex gap-2 p-1 bg-secondary/30 rounded-xl border">
+          <div className="flex gap-2 p-1 bg-[#F7F8F4] rounded-xl border border-[#DEE3D8]">
             <Button
-              variant={avatarMode === "emoji" ? "default" : "ghost"}
+              variant="ghost"
               size="sm"
               onClick={() => setAvatarMode("emoji")}
-              className="flex-1 font-bold text-xs sm:text-sm"
+              className={`flex-1 font-semibold text-xs sm:text-sm rounded-lg whitespace-nowrap ${
+                avatarMode === "emoji" ? "bg-[#133E30] text-white hover:bg-[#1A5240] hover:text-white" : "text-[#3C544B] hover:bg-white"
+              }`}
             >
-              ⚡ Galeri Avatar 2D
+              Galeri Avatar 2D
             </Button>
             <Button
-              variant={avatarMode === "photo" ? "default" : "ghost"}
+              variant="ghost"
               size="sm"
               onClick={() => setAvatarMode("photo")}
-              className="flex-1 font-bold text-xs sm:text-sm"
+              className={`flex-1 font-semibold text-xs sm:text-sm rounded-lg whitespace-nowrap ${
+                avatarMode === "photo" ? "bg-[#133E30] text-white hover:bg-[#1A5240] hover:text-white" : "text-[#3C544B] hover:bg-white"
+              }`}
             >
-              📷 Muat Naik Manual
+              Muat Naik Manual
             </Button>
           </div>
 
@@ -109,14 +113,14 @@ export default function ProfilePhotoSection({ user, avatarMode, setAvatarMode, u
           {avatarMode === "emoji" && (
             <div className="space-y-4">
               {/* Kategori Tab Menu */}
-              <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-1 p-1 bg-muted rounded-xl">
+              <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-1 p-1 bg-[#F7F8F4] border border-[#DEE3D8] rounded-xl">
                 {Object.entries(AVATAR_THEMES).map(([key, theme]) => (
                   <button
                     key={key}
                     type="button"
                     onClick={() => setActiveTab(key)}
-                    className={`flex-1 py-2 px-2 text-[11px] font-bold rounded-lg transition-all whitespace-nowrap ${
-                      activeTab === key ? "bg-card text-foreground border shadow-xs" : "text-muted-foreground hover:text-foreground"
+                    className={`flex-1 py-2 px-2.5 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap ${
+                      activeTab === key ? "bg-white text-[#133E30] border border-[#DEE3D8] shadow-xs" : "text-[#586D65] hover:text-[#10261F]"
                     }`}
                   >
                     {theme.label}
@@ -132,21 +136,21 @@ export default function ProfilePhotoSection({ user, avatarMode, setAvatarMode, u
                     <motion.div
                       key={avatar.id}
                       onClick={() => handleSaveAvatar(`css-avatar:${avatar.id}`)}
-                      className={`relative cursor-pointer border rounded-xl p-2.5 text-center transition-all bg-secondary/10 flex flex-col items-center justify-center ${
-                        isSelected ? "border-primary bg-primary/5 ring-2 ring-primary/20" : "border-border/60 hover:border-border"
+                      className={`relative cursor-pointer border rounded-xl p-2.5 text-center transition-colors bg-[#F7F8F4] flex flex-col items-center justify-center ${
+                        isSelected ? "border-[#133E30] bg-[#EDF4F0] ring-2 ring-[#133E30]/20" : "border-[#DEE3D8] hover:border-[#133E30]/50"
                       }`}
-                      whileHover={{ scale: 1.05 }}
-                      whileTap={{ scale: 0.95 }}
+                      whileHover={{ scale: 1.03 }}
+                      whileTap={{ scale: 0.97 }}
                     >
                       {isSelected && (
-                        <div className="absolute top-1 right-1 bg-primary text-white p-0.5 rounded-full z-10 shadow-xs">
+                        <div className="absolute top-1.5 right-1.5 bg-[#133E30] text-white p-0.5 rounded-full z-10">
                           <Check className="w-2.5 h-2.5 stroke-[3]" />
                         </div>
                       )}
-                      <div className={`w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-gradient-to-br ${avatar.bg} flex items-center justify-center text-2xl sm:text-3xl shadow-md transition-transform group-hover:scale-105`}>
-                        <span className="select-none drop-shadow-md">{avatar.emoji}</span>
+                      <div className={`w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-gradient-to-br ${avatar.bg} flex items-center justify-center text-2xl sm:text-3xl shadow-sm`}>
+                        <span className="select-none">{avatar.emoji}</span>
                       </div>
-                      <p className="text-[9px] font-bold mt-2 truncate w-full text-muted-foreground text-center">{avatar.name}</p>
+                      <p className="text-[11px] font-semibold mt-2 truncate w-full text-[#3C544B] text-center">{avatar.name}</p>
                     </motion.div>
                   );
                 })}
@@ -158,10 +162,10 @@ export default function ProfilePhotoSection({ user, avatarMode, setAvatarMode, u
           {avatarMode === "photo" && (
             <div className="text-center py-6 space-y-4">
               <input ref={fileInputRef} type="file" accept="image/*" onChange={handlePhotoUpload} className="hidden" />
-              <div className="w-20 h-20 rounded-full bg-muted border border-dashed flex items-center justify-center mx-auto shadow-inner">
-                <ImageIcon className="w-6 h-6 text-muted-foreground/60" />
+              <div className="w-20 h-20 rounded-full bg-[#F7F8F4] border border-dashed border-[#DEE3D8] flex items-center justify-center mx-auto">
+                <ImageIcon className="w-6 h-6 text-[#586D65]" />
               </div>
-              <Button onClick={() => fileInputRef.current?.click()} disabled={uploading} className="w-full max-w-xs mx-auto rounded-xl">
+              <Button onClick={() => fileInputRef.current?.click()} disabled={uploading} className="w-full max-w-xs mx-auto rounded-xl bg-[#133E30] hover:bg-[#1A5240] text-white font-semibold">
                 {uploading ? "Mengunggah..." : "Pilih Fail Imej"}
               </Button>
             </div>

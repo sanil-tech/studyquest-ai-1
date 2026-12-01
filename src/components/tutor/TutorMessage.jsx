@@ -5,24 +5,24 @@ const TutorMessage = ({ message, type = 'hint' }) => {
   const isError = type === 'misconception';
   const isEncouragement = type === 'encouragement';
   
-  let bgClass = 'bg-blue-50 border-blue-200 text-blue-900';
-  let iconColor = 'text-blue-500';
+  let bgClass = 'bg-white border-[#DEE3D8] text-[#10261F]';
+  let iconColor = 'text-[#133E30] bg-[#EDF4F0] border-[#D4E2DA]';
   
   if (isError) {
-    bgClass = 'bg-orange-50 border-orange-200 text-orange-900';
-    iconColor = 'text-orange-500';
+    bgClass = 'bg-amber-50 border-amber-200 text-amber-900';
+    iconColor = 'text-amber-700 bg-white border-amber-200';
   } else if (isEncouragement) {
-    bgClass = 'bg-green-50 border-green-200 text-green-900';
-    iconColor = 'text-green-500';
+    bgClass = 'bg-[#EDF4F0] border-[#D4E2DA] text-[#10261F]';
+    iconColor = 'text-[#133E30] bg-white border-[#D4E2DA]';
   }
 
   return (
-    <div className={`flex items-start gap-3 p-4 rounded-xl border-2 ${bgClass} animate-fade-in-up shadow-sm`}>
-      <div className={`p-2 bg-white rounded-full shadow-sm ${iconColor}`}>
-        <Bot size={24} />
+    <div className={`flex items-start gap-3 p-4 rounded-2xl border ${bgClass} animate-fade-in-up shadow-[0_1px_2px_rgba(16,38,31,0.04)]`}>
+      <div className={`p-2 rounded-xl border shrink-0 ${iconColor}`}>
+        <Bot size={22} />
       </div>
       <div className="flex-1">
-        <p className="text-lg font-medium leading-relaxed">{message}</p>
+        <p className="text-base sm:text-lg font-medium leading-relaxed">{message}</p>
       </div>
     </div>
   );

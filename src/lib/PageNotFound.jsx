@@ -1,6 +1,7 @@
 import { useLocation } from 'react-router-dom';
 import { base44 } from '@/api/base44Client';
 import { useQuery } from '@tanstack/react-query';
+import { Lock, Home, AlertCircle } from 'lucide-react';
 
 
 export default function PageNotFound({}) {
@@ -22,26 +23,26 @@ export default function PageNotFound({}) {
 
     if (isAuthPath) {
         return (
-            <div className="min-h-screen flex items-center justify-center p-6 bg-slate-50">
-                <div className="max-w-md w-full text-center space-y-6 bg-white p-8 rounded-2xl border border-slate-200 shadow-md">
-                    <div className="w-16 h-16 bg-indigo-50 text-indigo-600 rounded-full flex items-center justify-center mx-auto text-2xl font-bold">
-                        🔐
+            <div className="min-h-screen flex items-center justify-center p-6 bg-[#F7F8F4] text-[#10261F]">
+                <div className="max-w-md w-full text-center space-y-6 bg-white p-8 rounded-2xl border border-[#DEE3D8] shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
+                    <div className="w-14 h-14 bg-[#EDF4F0] text-[#133E30] border border-[#D4E2DA] rounded-2xl flex items-center justify-center mx-auto">
+                        <Lock className="w-6 h-6" />
                     </div>
                     <div className="space-y-2">
-                        <h2 className="text-xl font-bold text-slate-800">
+                        <h2 className="font-heading text-xl font-bold text-[#10261F]">
                             Log Masuk Pratinjau
                         </h2>
-                        <p className="text-sm text-slate-600 leading-relaxed">
-                            Log masuk Google/OAuth memerlukan sambungan pelayan terus. Dalam persekitaran pratinjau ini, sila gunakan <span className="font-semibold text-indigo-600">Log Masuk 1-Klik Demo</span>.
+                        <p className="text-sm text-[#3C544B] leading-relaxed">
+                            Log masuk Google/OAuth memerlukan sambungan pelayan terus. Dalam persekitaran pratinjau ini, sila gunakan <span className="font-semibold text-[#133E30]">Log Masuk 1-Klik Demo</span>.
                         </p>
                     </div>
 
                     <div className="pt-2">
                         <button 
                             onClick={() => window.location.href = '/login'} 
-                            className="w-full py-3 px-4 text-sm font-bold text-white bg-indigo-600 rounded-xl hover:bg-indigo-700 shadow-sm transition-colors"
+                            className="w-full py-3 px-4 text-sm font-semibold text-white bg-[#133E30] rounded-xl hover:bg-[#1A5240] transition-colors whitespace-nowrap"
                         >
-                            🚀 Buka Portal Log Masuk Demo
+                            Buka Portal Log Masuk Demo
                         </button>
                     </div>
                 </div>
@@ -50,36 +51,34 @@ export default function PageNotFound({}) {
     }
 
     return (
-        <div className="min-h-screen flex items-center justify-center p-6 bg-slate-50">
-            <div className="max-w-md w-full">
+        <div className="min-h-screen flex items-center justify-center p-6 bg-[#F7F8F4] text-[#10261F]">
+            <div className="max-w-md w-full bg-white p-8 rounded-2xl border border-[#DEE3D8] shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
                 <div className="text-center space-y-6">
                     {/* 404 Error Code */}
                     <div className="space-y-2">
-                        <h1 className="text-7xl font-light text-slate-300">404</h1>
-                        <div className="h-0.5 w-16 bg-slate-200 mx-auto"></div>
+                        <h1 className="font-heading text-6xl font-bold text-[#133E30]/25 tabular-metric">404</h1>
+                        <div className="h-px w-16 bg-[#DEE3D8] mx-auto"></div>
                     </div>
                     
                     {/* Main Message */}
-                    <div className="space-y-3">
-                        <h2 className="text-2xl font-medium text-slate-800">
-                            Page Not Found
+                    <div className="space-y-2">
+                        <h2 className="font-heading text-2xl font-bold text-[#10261F]">
+                            Halaman Tidak Ditemui
                         </h2>
-                        <p className="text-slate-600 leading-relaxed">
-                            The page <span className="font-medium text-slate-700">"{pageName}"</span> could not be found in this application.
+                        <p className="text-sm text-[#3C544B] leading-relaxed">
+                            Halaman <span className="font-semibold text-[#10261F]">"{pageName}"</span> tidak ditemui dalam aplikasi ini.
                         </p>
                     </div>
                     
                     {/* Admin Note */}
-                    {isFetched && authData.isAuthenticated && authData.user?.role === 'admin' && (
-                        <div className="mt-8 p-4 bg-slate-100 rounded-lg border border-slate-200">
-                            <div className="flex items-start space-x-3">
-                                <div className="flex-shrink-0 w-5 h-5 rounded-full bg-orange-100 flex items-center justify-center mt-0.5">
-                                    <div className="w-2 h-2 rounded-full bg-orange-400"></div>
-                                </div>
-                                <div className="text-left space-y-1">
-                                    <p className="text-sm font-medium text-slate-700">Admin Note</p>
-                                    <p className="text-sm text-slate-600 leading-relaxed">
-                                        This could mean that the AI hasn't implemented this page yet. Ask it to implement it in the chat.
+                    {isFetched && authData?.isAuthenticated && authData.user?.role === 'admin' && (
+                        <div className="mt-6 p-4 bg-amber-50 rounded-xl border border-amber-200 text-left">
+                            <div className="flex items-start gap-3">
+                                <AlertCircle className="w-4 h-4 text-amber-800 shrink-0 mt-0.5" />
+                                <div className="space-y-1">
+                                    <p className="text-sm font-semibold text-amber-900">Nota Admin</p>
+                                    <p className="text-xs text-amber-800 leading-relaxed">
+                                        Laluan ini belum dipetakan atau tiada halaman yang sepadan buat masa ini.
                                     </p>
                                 </div>
                             </div>
@@ -87,15 +86,13 @@ export default function PageNotFound({}) {
                     )}
                     
                     {/* Action Button */}
-                    <div className="pt-6">
+                    <div className="pt-2">
                         <button 
                             onClick={() => window.location.href = '/'} 
-                            className="inline-flex items-center px-4 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 hover:border-slate-300 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-slate-500"
+                            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-[#133E30] rounded-xl hover:bg-[#1A5240] transition-colors whitespace-nowrap"
                         >
-                            <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
-                            </svg>
-                            Go Home
+                            <Home className="w-4 h-4" />
+                            Kembali ke Utama
                         </button>
                     </div>
                 </div>

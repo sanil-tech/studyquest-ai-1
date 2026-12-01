@@ -55,9 +55,9 @@ export default function AdventureGame({ gameData, onComplete }) {
   return (
     <div className="space-y-5">
       {/* Adventure header */}
-      <div className="bg-gradient-to-r from-indigo-500 to-purple-600 rounded-2xl p-4 text-center">
-        <p className="text-2xl font-black text-white">🗺️ {title}</p>
-        <p className="text-xs font-bold text-indigo-100 mt-0.5">
+      <div className="bg-[#133E30] border border-[#1E5845] rounded-2xl p-4 text-center text-white">
+        <p className="font-heading text-xl sm:text-2xl font-bold text-white">{title}</p>
+        <p className="text-xs font-medium text-[#CFE2D7] mt-0.5 tabular-metric">
           Langkah {currentStep + 1} daripada {steps.length}
         </p>
       </div>
@@ -67,18 +67,18 @@ export default function AdventureGame({ gameData, onComplete }) {
         {steps.map((s, i) => (
           <div key={i} className="flex items-center">
             <div
-              className={`w-8 h-8 rounded-full flex items-center justify-center border-2 text-xs font-black transition-all ${
+              className={`w-8 h-8 rounded-full flex items-center justify-center border text-xs font-bold tabular-metric transition-colors ${
                 i < completedSteps
-                  ? "bg-emerald-500 border-emerald-400 text-white"
+                  ? "bg-[#EDF4F0] border-[#133E30] text-[#133E30]"
                   : i === currentStep
-                  ? "bg-amber-400 border-amber-300 text-stone-900 scale-125 ring-2 ring-amber-200"
-                  : "bg-stone-200 border-stone-300 text-stone-400"
+                  ? "bg-[#133E30] border-[#133E30] text-white"
+                  : "bg-white border-[#DEE3D8] text-[#586D65]"
               }`}
             >
               {i < completedSteps ? <CheckCircle2 className="w-4 h-4" /> : i + 1}
             </div>
             {i < steps.length - 1 && (
-              <div className={`w-4 h-0.5 ${i < completedSteps ? "bg-emerald-400" : "bg-stone-200"}`} />
+              <div className={`w-4 h-0.5 ${i < completedSteps ? "bg-[#133E30]" : "bg-[#DEE3D8]"}`} />
             )}
           </div>
         ))}
@@ -91,36 +91,36 @@ export default function AdventureGame({ gameData, onComplete }) {
           initial={{ opacity: 0, x: 20 }}
           animate={{ opacity: 1, x: 0 }}
           exit={{ opacity: 0, x: -20 }}
-          className="bg-stone-50 rounded-2xl p-5 border-2 border-stone-200"
+          className="bg-white rounded-2xl p-5 border border-[#DEE3D8] shadow-[0_1px_2px_rgba(16,38,31,0.04)]"
         >
           {/* Step narrative */}
           {step.narrative && (
-            <div className="bg-indigo-50 rounded-xl p-3 mb-3 border border-indigo-100 flex items-start gap-2">
-              <MapPin className="w-4 h-4 text-indigo-500 mt-0.5 shrink-0" />
-              <p className="text-xs font-medium text-indigo-700">{step.narrative}</p>
+            <div className="bg-[#EDF4F0] rounded-xl p-3 mb-4 border border-[#D4E2DA] flex items-start gap-2">
+              <MapPin className="w-4 h-4 text-[#133E30] mt-0.5 shrink-0" />
+              <p className="text-xs font-medium text-[#133E30]">{step.narrative}</p>
             </div>
           )}
 
           {/* Question */}
-          <p className="text-sm font-black text-stone-800 text-center mb-4">{step.question || step.prompt}</p>
+          <p className="font-heading text-base font-bold text-[#10261F] text-center mb-4">{step.question || step.prompt}</p>
 
           {/* Options */}
           <div className="grid grid-cols-1 gap-2.5">
             {(step.options || []).map((option, i) => {
               const isSelected = selected === option;
               const isCorrect = option === step.answer;
-              let cls = "bg-white border-stone-200 text-stone-700 hover:border-indigo-300";
+              let cls = "bg-[#F7F8F4] border-[#DEE3D8] text-[#10261F] hover:border-[#133E30] hover:bg-[#EFF4F0]";
               if (showResult) {
-                if (isCorrect) cls = "bg-emerald-100 border-emerald-400 text-emerald-800 font-black";
-                else if (isSelected) cls = "bg-rose-100 border-rose-400 text-rose-700";
-                else cls = "bg-stone-100 border-stone-200 text-stone-400";
+                if (isCorrect) cls = "bg-[#EDF4F0] border-[#133E30] text-[#133E30] font-bold";
+                else if (isSelected) cls = "bg-rose-50 border-rose-300 text-rose-700";
+                else cls = "bg-[#F7F8F4] border-[#DEE3D8] text-[#637870] opacity-60";
               }
               return (
                 <button
                   key={i}
                   onClick={() => handleAnswer(option)}
                   disabled={showResult}
-                  className={`p-3 rounded-xl border-2 text-sm font-bold transition-all active:scale-95 ${cls}`}
+                  className={`p-3.5 rounded-xl border text-sm font-semibold transition-colors ${cls}`}
                 >
                   {option}
                 </button>
@@ -131,11 +131,11 @@ export default function AdventureGame({ gameData, onComplete }) {
           {showResult && (
             <div className="mt-3 flex items-center justify-center gap-1.5">
               {selected === step.answer ? (
-                <span className="text-xs font-black text-emerald-600 flex items-center gap-1">
-                  <CheckCircle2 className="w-4 h-4" /> Hebat! Teruskan misi!
+                <span className="text-xs font-semibold text-[#133E30] flex items-center gap-1">
+                  <CheckCircle2 className="w-4 h-4" /> Hebat! Teruskan misi.
                 </span>
               ) : (
-                <span className="text-xs font-black text-rose-600 flex items-center gap-1">
+                <span className="text-xs font-semibold text-rose-700 flex items-center gap-1">
                   <XCircle className="w-4 h-4" /> Cuba lagi! Jawapan: {step.answer}
                 </span>
               )}
@@ -144,8 +144,8 @@ export default function AdventureGame({ gameData, onComplete }) {
         </motion.div>
       </AnimatePresence>
 
-      <p className="text-center text-xs text-stone-500 font-medium">
-        🌟 Selesaikan setiap langkah untuk menamatkan misi!
+      <p className="text-center text-xs text-[#586D65] font-medium">
+        Selesaikan setiap langkah untuk menamatkan misi.
       </p>
     </div>
   );

@@ -7,10 +7,10 @@ export default function ProfileCompleteRoute() {
   // 1. Semasa sistem sedang menyemak status pengesahan sesi
   if (isLoadingAuth) {
     return (
-      <div className="fixed inset-0 flex items-center justify-center bg-gradient-to-br from-indigo-50 via-white to-pink-50">
+      <div className="fixed inset-0 flex items-center justify-center bg-[#F7F8F4]">
         <div className="text-center">
-          <div className="w-10 h-10 border-4 border-indigo-100 border-t-indigo-600 rounded-full animate-spin mx-auto mb-3" />
-          <p className="text-xs text-slate-400 font-bold tracking-wide uppercase">Memuatkan Sesi...</p>
+          <div className="w-10 h-10 border-4 border-[#D4E2DA] border-t-[#133E30] rounded-full animate-spin mx-auto mb-3" />
+          <p className="text-xs text-[#586D65] font-semibold tracking-wide">Memuatkan sesi...</p>
         </div>
       </div>
     );

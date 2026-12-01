@@ -89,8 +89,8 @@ export default function ParentConnections() {
 
   if (loading) {
     return (
-      <div className="flex items-center gap-2 p-4 text-xs text-slate-400">
-        <Loader2 className="w-4 h-4 animate-spin text-indigo-500" />
+      <div className="flex items-center gap-2 p-4 text-xs text-[#586D65]">
+        <Loader2 className="w-4 h-4 animate-spin text-[#133E30]" />
         Menyemak permintaan pautan akaun...
       </div>
     );
@@ -101,26 +101,24 @@ export default function ParentConnections() {
   return (
     <div className="space-y-3">
       {requests.map((req) => (
-        <Card key={req.id} className="border-slate-100 shadow-sm rounded-2xl overflow-hidden bg-white max-w-xl">
+        <Card key={req.id} className="border-[#DEE3D8] shadow-[0_1px_2px_rgba(16,38,31,0.04)] rounded-2xl overflow-hidden bg-white max-w-xl">
           <CardContent className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            
+
             <div className="space-y-1">
-              {/* 🌟 NAMA DITAMPILKAN SECARA DINAMIK DI SINI */}
-              <h3 className="text-base font-black text-slate-800 tracking-tight leading-snug">
+              <h3 className="text-base font-bold font-heading text-[#10261F] tracking-tight leading-snug">
                 Pautan: {req.parent_display_name}
               </h3>
-              <p className="text-xs text-slate-400 font-medium">
-                Pengesahan sistem diperlukan • Ingin pautkan akaun
+              <p className="text-xs text-[#586D65] font-medium">
+                Pengesahan sistem diperlukan · Ingin pautkan akaun
               </p>
             </div>
 
-            {/* Butang Aksi Mengikut Reka Bentuk image_41a7e3.png */}
             <div className="flex items-center gap-2 shrink-0">
               <Button
                 size="sm"
                 disabled={processingId === req.id}
                 onClick={() => handleAction(req.id, "accept")}
-                className="bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold text-xs h-9 px-4 transition-all"
+                className="bg-[#133E30] hover:bg-[#1A5240] text-white rounded-xl font-semibold text-xs h-9 px-4 transition-colors whitespace-nowrap"
               >
                 {processingId === req.id ? (
                   <Loader2 className="w-3.5 h-3.5 animate-spin mr-1" />
@@ -135,7 +133,7 @@ export default function ParentConnections() {
                 variant="outline"
                 disabled={processingId === req.id}
                 onClick={() => handleAction(req.id, "reject")}
-                className="border-slate-200 text-slate-600 hover:bg-slate-50 rounded-xl font-bold text-xs h-9 px-4 transition-all"
+                className="border-[#DEE3D8] text-[#3C544B] hover:bg-[#EFF4F0] rounded-xl font-semibold text-xs h-9 px-4 transition-colors whitespace-nowrap"
               >
                 <UserX className="w-3.5 h-3.5 mr-1.5" />
                 Tolak

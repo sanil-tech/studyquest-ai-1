@@ -24,17 +24,17 @@ export function OtanHero({ passportData, journeyData, onContinue }) {
   const momentumConfig = {
     RISING: {
       label: "Semakin Meningkat",
-      color: "bg-emerald-500/20 text-emerald-300 border-emerald-500/40",
+      color: "text-[#86EFAC]",
       icon: TrendingUp
     },
     STABLE: {
       label: "Konsisten",
-      color: "bg-sky-500/20 text-sky-300 border-sky-500/40",
+      color: "text-[#CFE2D7]",
       icon: Sparkles
     },
     DECLINING: {
       label: "Perlu Fokus",
-      color: "bg-amber-500/20 text-amber-300 border-amber-500/40",
+      color: "text-[#FBBF24]",
       icon: Compass
     }
   };
@@ -47,68 +47,62 @@ export function OtanHero({ passportData, journeyData, onContinue }) {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4 }}
-      className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-amber-950 via-stone-900 to-amber-900 text-amber-50 p-6 sm:p-8 border-4 border-amber-500/40 shadow-2xl"
+      className="relative overflow-hidden rounded-2xl bg-[#133E30] border border-[#1E5845] text-white p-6 sm:p-8 shadow-[0_1px_2px_rgba(16,38,31,0.06)]"
     >
-      {/* Background Decorative Accents */}
-      <div className="absolute -top-10 -right-10 w-40 h-40 bg-amber-500/10 rounded-full blur-2xl pointer-events-none" />
-      <div className="absolute -bottom-10 -left-10 w-40 h-40 bg-orange-500/10 rounded-full blur-2xl pointer-events-none" />
-
       <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6">
         
         {/* Left Section: Otan Mascot & Speech Bubble */}
         <div className="flex items-start gap-4 sm:gap-5 w-full md:w-auto">
           {/* Otan Mascot Circle */}
           <motion.div
-            animate={{ y: [0, -6, 0] }}
+            animate={{ y: [0, -4, 0] }}
             transition={{ repeat: Infinity, duration: 3, ease: "easeInOut" }}
-            className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-tr from-amber-500 to-amber-300 p-1 shrink-0 shadow-lg border-2 border-amber-200/50 flex items-center justify-center text-3xl sm:text-4xl"
+            className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white/10 border border-white/20 p-1 shrink-0 flex items-center justify-center text-3xl sm:text-4xl"
           >
             🦧
           </motion.div>
 
           {/* Greeting Speech Box */}
           <div className="space-y-2 flex-1">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs font-black uppercase tracking-wider text-amber-400 bg-amber-950/80 px-2.5 py-0.5 rounded-full border border-amber-500/30">
+            <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-[#CFE2D7]">
+              <span className="text-[#FBBF24] font-semibold">
                 Penaung Kembara Otan
               </span>
-              
-              {/* Streak Pill */}
-              <div className="flex items-center gap-1 text-xs font-bold px-2.5 py-0.5 rounded-full bg-orange-500/20 text-orange-300 border border-orange-500/30">
-                <Flame className="w-3.5 h-3.5 fill-orange-400 text-orange-400 animate-pulse" />
-                <span>{streak} Hari Perturut</span>
-              </div>
-
-              {/* Momentum Tag */}
-              <div className={`flex items-center gap-1 text-xs font-bold px-2.5 py-0.5 rounded-full border ${currentMomentum.color}`}>
+              <span aria-hidden="true">·</span>
+              <span className="inline-flex items-center gap-1 text-white font-semibold tabular-metric">
+                <Flame className="w-3.5 h-3.5 text-[#FBBF24]" />
+                {streak} Hari Perturut
+              </span>
+              <span aria-hidden="true">·</span>
+              <span className={`inline-flex items-center gap-1 font-semibold ${currentMomentum.color}`}>
                 <MomentumIcon className="w-3.5 h-3.5" />
-                <span>{currentMomentum.label}</span>
-              </div>
+                {currentMomentum.label}
+              </span>
             </div>
 
-            <h1 className="text-xl sm:text-2xl font-black tracking-tight text-amber-100">
+            <h1 className="font-heading text-xl sm:text-2xl font-bold tracking-tight text-white">
               {student.name ? `Hai, ${student.name}!` : "Selamat Datang!"}
             </h1>
 
-            <p className="text-xs sm:text-sm text-stone-300 leading-relaxed max-w-xl">
+            <p className="text-xs sm:text-sm text-[#D6E5DD] leading-relaxed max-w-xl">
               "{otanGreeting}"
             </p>
           </div>
         </div>
 
         {/* Right Section: Primary Action Button */}
-        <div className="w-full md:w-auto flex flex-col sm:flex-row md:flex-col items-center gap-3 shrink-0">
+        <div className="w-full md:w-auto flex flex-col sm:flex-row md:flex-col items-center gap-2.5 shrink-0">
           <Button
             size="lg"
             onClick={onContinue}
-            className="w-full sm:w-auto h-14 px-8 text-base font-black bg-gradient-to-r from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-300 text-stone-950 shadow-xl rounded-2xl gap-3 border-2 border-amber-200 transition-all transform hover:scale-105 active:scale-95"
+            className="w-full sm:w-auto h-12 px-7 text-sm font-semibold bg-[#F59E0B] hover:bg-[#D97706] text-[#10261F] rounded-xl gap-2.5 transition-colors whitespace-nowrap"
           >
-            <Compass className="w-6 h-6 text-stone-900 animate-spin-slow" />
+            <Compass className="w-5 h-5 text-[#10261F]" />
             Teruskan Kembara
           </Button>
 
-          <div className="flex items-center gap-2 text-[11px] font-bold text-amber-300/80">
-            <Trophy className="w-3.5 h-3.5" />
+          <div className="flex items-center gap-1.5 text-xs font-medium text-[#CFE2D7]">
+            <Trophy className="w-3.5 h-3.5 text-[#FBBF24]" />
             <span>Pangkat: {passportData?.passport?.rankTitle || "Pengembara Muda"}</span>
           </div>
         </div>

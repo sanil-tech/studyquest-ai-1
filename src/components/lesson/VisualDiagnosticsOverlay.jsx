@@ -107,21 +107,21 @@ export default function VisualDiagnosticsOverlay({
       onClick={stopProp}
       onKeyDown={stopProp}
       aria-label={`Visual Diagnostics: ${diagnostics.cardLabel || diagnostics.cardType}`}
-      className={`${containerPlacement} rounded-xl border border-[#2F5947] bg-[#0B1210] text-[#ECF4F0] text-left overflow-hidden ${className}`}
+      className={`${containerPlacement} rounded-xl border border-[#D4E2DA] bg-[#F7F8F4] text-[#10261F] text-left overflow-hidden ${className}`}
     >
       {/* Bar Kepala Tindanan Diagnostik */}
-      <div className="px-3 py-2 bg-[#121E1A] border-b border-[#243630] flex flex-wrap items-center justify-between gap-2">
+      <div className="px-3.5 py-2.5 bg-[#EDF4F0] border-b border-[#D4E2DA] flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2 min-w-0">
-          <ScanSearch className="w-3.5 h-3.5 text-[#34D399] shrink-0" />
-          <span className="text-[11px] font-bold text-[#34D399] tracking-wide whitespace-nowrap shrink-0">
+          <ScanSearch className="w-3.5 h-3.5 text-[#133E30] shrink-0" />
+          <span className="text-xs font-bold text-[#133E30] whitespace-nowrap shrink-0">
             Visual Diagnostics
           </span>
           {diagnostics.cardLabel && (
             <>
-              <span className="text-[#4F6B5E]" aria-hidden="true">
+              <span className="text-[#586D65]" aria-hidden="true">
                 ·
               </span>
-              <span className="text-[11px] font-medium text-[#D1E4DA] truncate">
+              <span className="text-xs font-medium text-[#3C544B] truncate">
                 {diagnostics.cardLabel}
               </span>
             </>
@@ -130,14 +130,14 @@ export default function VisualDiagnosticsOverlay({
 
         <div className="flex items-center gap-2 shrink-0">
           {diagnostics.visualStatus && (
-            <span className="text-[10px] font-mono text-[#9CE3C4] hidden sm:inline">
+            <span className="text-[11px] font-mono text-[#133E30] hidden sm:inline">
               {diagnostics.visualStatus}
             </span>
           )}
           <button
             type="button"
             onClick={() => setCollapsed((prev) => !prev)}
-            className="px-2.5 py-1 rounded-md border border-[#2D473D] bg-[#162620] hover:bg-[#1E332B] text-[10px] font-semibold text-[#E2F5EC] inline-flex items-center gap-1 whitespace-nowrap shrink-0 transition-colors"
+            className="px-2.5 py-1 rounded-lg border border-[#DEE3D8] bg-white hover:bg-[#EFF4F0] text-[11px] font-semibold text-[#133E30] inline-flex items-center gap-1 whitespace-nowrap shrink-0 transition-colors"
             aria-expanded={!collapsed}
           >
             {collapsed ? (
@@ -155,17 +155,17 @@ export default function VisualDiagnosticsOverlay({
 
       {/* Ringkasan Satu Baris apabila diringkaskan */}
       {collapsed ? (
-        <div className="px-3 py-2 bg-[#0B1210] text-[11px] text-[#C8DDD3] font-mono truncate">
+        <div className="px-3.5 py-2 bg-[#F7F8F4] text-[11px] text-[#3C544B] font-mono truncate">
           Kata Kunci: {keywords.length > 0 ? keywords.slice(0, 6).join(" · ") : "Tiada"}
         </div>
       ) : (
-        <div className="p-3.5 bg-[#0B1210] space-y-3 text-xs">
+        <div className="p-3.5 bg-white space-y-3 text-xs">
           {/* 1. Kata Kunci Tepat Diekstrak */}
           <div className="space-y-1">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-[#6EE7B7] block">
+            <span className="text-[11px] font-bold text-[#133E30] block">
               Kata Kunci Diekstrak ({keywords.length})
             </span>
-            <p className="font-mono text-[11px] leading-relaxed text-[#F0FDF4] tabular-nums">
+            <p className="font-mono text-[11px] leading-relaxed text-[#10261F] tabular-nums">
               {keywords.length > 0
                 ? keywords.join(" · ")
                 : "Tiada kata kunci khusus dikesan daripada teks kad ini."}
@@ -174,23 +174,23 @@ export default function VisualDiagnosticsOverlay({
 
           {/* 2. Entiti & Parameter Visual Dikesan */}
           {(entities.length > 0 || visualElements.length > 0) && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5 pt-2.5 border-t border-[#1F2E29]">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5 pt-2.5 border-t border-[#DEE3D8]">
               {entities.map((ent, idx) => (
                 <div key={`ent-${idx}`} className="flex items-baseline gap-1.5 min-w-0">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#9BB3A8] shrink-0">
+                  <span className="text-[11px] font-semibold text-[#586D65] shrink-0">
                     {ent.label}:
                   </span>
-                  <span className="text-[11px] font-medium text-[#F4FAF7] tabular-nums break-words">
+                  <span className="text-[11px] font-medium text-[#10261F] tabular-nums break-words">
                     {ent.value}
                   </span>
                 </div>
               ))}
               {visualElements.map((ve, idx) => (
                 <div key={`vis-${idx}`} className="flex items-baseline gap-1.5 min-w-0">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#FBBF24] shrink-0">
+                  <span className="text-[11px] font-semibold text-[#B45309] shrink-0">
                     {ve.label}:
                   </span>
-                  <span className="text-[11px] font-medium text-[#FEF08A] tabular-nums break-words">
+                  <span className="text-[11px] font-medium text-[#10261F] tabular-nums break-words">
                     {ve.value}
                   </span>
                 </div>
@@ -200,11 +200,11 @@ export default function VisualDiagnosticsOverlay({
 
           {/* 3. Rasional Pilihan Elemen Visual AI */}
           {diagnostics.rationale && (
-            <div className="pt-2.5 border-t border-[#1F2E29] space-y-1">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[#93C5FD] flex items-center gap-1">
-                <Sparkles className="w-3 h-3 shrink-0" /> Sebab Pilihan Elemen Visual AI
+            <div className="pt-2.5 border-t border-[#DEE3D8] space-y-1">
+              <span className="text-[11px] font-bold text-[#133E30] flex items-center gap-1">
+                <Sparkles className="w-3 h-3 shrink-0 text-[#D97706]" /> Sebab Pilihan Elemen Visual AI
               </span>
-              <p className="text-[11px] leading-relaxed text-[#E2ECE7]">
+              <p className="text-[11px] leading-relaxed text-[#3C544B]">
                 {diagnostics.rationale}
               </p>
             </div>
@@ -212,12 +212,12 @@ export default function VisualDiagnosticsOverlay({
 
           {/* 4. Kawalan Gaya Visual & Penjanaan Semula Gambar Khusus Blok */}
           {onRegenerateImage && (
-            <div className="pt-2.5 border-t border-[#1F2E29] space-y-2.5">
+            <div className="pt-2.5 border-t border-[#DEE3D8] space-y-2.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#6EE7B7] flex items-center gap-1.5">
+                <span className="text-[11px] font-bold text-[#133E30] flex items-center gap-1.5">
                   <Palette className="w-3 h-3 shrink-0" /> Penyesuaian Gaya &amp; Jana Semula Gambar Blok
                 </span>
-                <span className="text-[10px] text-[#9BB3A8]">
+                <span className="text-[11px] text-[#586D65]">
                   {activeStylePreset.description}
                 </span>
               </div>
@@ -232,7 +232,7 @@ export default function VisualDiagnosticsOverlay({
                     value={selectedStyleId}
                     onChange={(e) => setSelectedStyleId(e.target.value)}
                     disabled={isGenerating}
-                    className="w-full h-9 px-2.5 rounded-lg bg-[#121E1A] border border-[#2D473D] text-[11px] font-medium text-[#F0FDF4] focus:border-[#34D399] outline-none disabled:opacity-50"
+                    className="w-full h-9 px-2.5 rounded-lg bg-[#F7F8F4] border border-[#DEE3D8] text-[11px] font-medium text-[#10261F] focus:border-[#133E30] outline-none disabled:opacity-50"
                   >
                     {VISUAL_STYLE_PRESETS.map((preset) => (
                       <option key={preset.id} value={preset.id}>
@@ -253,7 +253,7 @@ export default function VisualDiagnosticsOverlay({
                     onChange={(e) => setCustomInstruction(e.target.value)}
                     disabled={isGenerating}
                     placeholder="Arahan gaya tambahan (cth: latar bilik darjah cerah)..."
-                    className="w-full h-9 px-2.5 rounded-lg bg-[#121E1A] border border-[#2D473D] text-[11px] text-[#F0FDF4] placeholder:text-[#789487] focus:border-[#34D399] outline-none disabled:opacity-50"
+                    className="w-full h-9 px-2.5 rounded-lg bg-[#F7F8F4] border border-[#DEE3D8] text-[11px] text-[#10261F] placeholder:text-[#637870] focus:border-[#133E30] outline-none disabled:opacity-50"
                   />
                 </div>
               </div>
@@ -263,7 +263,7 @@ export default function VisualDiagnosticsOverlay({
                   type="button"
                   onClick={handleRegenerateClick}
                   disabled={isGenerating}
-                  className="h-9 px-3.5 rounded-lg bg-[#0F5132] hover:bg-[#146C43] disabled:opacity-50 text-white text-[11px] font-semibold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors"
+                  className="h-9 px-3.5 rounded-lg bg-[#133E30] hover:bg-[#1A5240] disabled:opacity-50 text-white text-[11px] font-semibold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors"
                 >
                   {isGenerating ? (
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -280,7 +280,7 @@ export default function VisualDiagnosticsOverlay({
                     type="button"
                     onClick={handleResetClick}
                     disabled={isGenerating}
-                    className="h-9 px-3 rounded-lg bg-[#162620] hover:bg-[#1F342C] border border-[#2D473D] disabled:opacity-50 text-[#D6EDE2] text-[11px] font-semibold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors"
+                    className="h-9 px-3 rounded-lg bg-white hover:bg-[#EFF4F0] border border-[#DEE3D8] disabled:opacity-50 text-[#133E30] text-[11px] font-semibold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
                     <span>Guna Rajah Asal</span>
@@ -292,10 +292,10 @@ export default function VisualDiagnosticsOverlay({
                 <p
                   className={`text-[11px] leading-snug ${
                     generationNotice.type === "fallback"
-                      ? "text-[#FDE68A]"
+                      ? "text-[#B45309]"
                       : generationNotice.type === "error"
-                      ? "text-[#FCA5A5]"
-                      : "text-[#6EE7B7]"
+                      ? "text-rose-700"
+                      : "text-[#133E30]"
                   }`}
                 >
                   {generationNotice.message}
@@ -306,11 +306,11 @@ export default function VisualDiagnosticsOverlay({
 
           {/* 5. Pratonton Prompt Pra-Jana Imej (Sentiasa Diselaras Dengan Gaya Pilihan) */}
           {(compiledStyledPrompt || diagnostics.promptPreview) && (
-            <div className="pt-2 border-t border-[#1F2E29] space-y-1.5">
+            <div className="pt-2 border-t border-[#DEE3D8] space-y-1.5">
               <button
                 type="button"
                 onClick={() => setShowPrompt((prev) => !prev)}
-                className="text-[11px] font-semibold text-[#34D399] hover:text-[#6EE7B7] inline-flex items-center gap-1 transition-colors"
+                className="text-[11px] font-semibold text-[#133E30] hover:underline inline-flex items-center gap-1 transition-colors"
               >
                 {showPrompt ? (
                   <>
@@ -323,7 +323,7 @@ export default function VisualDiagnosticsOverlay({
                 )}
               </button>
               {showPrompt && (
-                <pre className="p-2.5 rounded-lg bg-[#060B09] border border-[#243630] text-[10px] leading-relaxed text-[#D1E4DA] font-mono whitespace-pre-wrap break-words max-h-40 overflow-y-auto">
+                <pre className="p-2.5 rounded-lg bg-[#F7F8F4] border border-[#DEE3D8] text-[10px] leading-relaxed text-[#3C544B] font-mono whitespace-pre-wrap break-words max-h-40 overflow-y-auto">
                   {compiledStyledPrompt || diagnostics.promptPreview}
                 </pre>
               )}

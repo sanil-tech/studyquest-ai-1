@@ -40,8 +40,8 @@ const SUPPORTED_WIDGET_OPTIONS = [
 ];
 
 const inputClass =
-  "w-full bg-[#0B1210] border border-[#243630] focus:border-[#34D399] rounded-xl px-3.5 py-2.5 text-sm text-[#ECF4F0] placeholder:text-[#5B7268] outline-none transition-colors";
-const labelClass = "text-xs font-semibold text-[#9EB5AA] block mb-1.5";
+  "w-full bg-[#F7F8F4] border border-[#DEE3D8] focus:border-[#133E30] rounded-xl px-3.5 py-2.5 text-sm text-[#10261F] placeholder:text-[#637870] outline-none transition-colors";
+const labelClass = "text-xs font-semibold text-[#3C544B] block mb-1.5";
 
 function normalizeEditableLesson(raw) {
   if (!raw) return null;
@@ -239,7 +239,7 @@ export default function InteractiveLessonEditor({ lesson, onChange, onSave }) {
 
   if (!draft) {
     return (
-      <div className="p-8 bg-[#121C19] border border-[#1F2E29] rounded-2xl text-center text-sm text-[#8CA398]">
+      <div className="p-8 bg-white border border-[#DEE3D8] rounded-2xl text-center text-sm text-[#586D65]">
         Pilih atau jana satu pelajaran terlebih dahulu untuk mula menyunting.
       </div>
     );
@@ -253,22 +253,22 @@ export default function InteractiveLessonEditor({ lesson, onChange, onSave }) {
   const seedData = practiceContent.seed_data || {};
 
   return (
-    <div className="bg-[#121C19] border border-[#1F2E29] rounded-2xl overflow-hidden text-left">
+    <div className="bg-white border border-[#DEE3D8] rounded-2xl overflow-hidden text-left shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
       {/* Bar atas editor */}
-      <div className="px-5 py-4 border-b border-[#1F2E29] flex flex-wrap items-center justify-between gap-3">
+      <div className="px-5 py-4 border-b border-[#DEE3D8] flex flex-wrap items-center justify-between gap-3">
         <div className="space-y-0.5 min-w-0">
-          <div className="flex items-center gap-2 text-xs text-[#8CA398]">
+          <div className="flex items-center gap-2 text-xs text-[#586D65]">
             <span>{meta.subject || "Matematik"}</span>
             <span aria-hidden="true">·</span>
             <span>{meta.grade || "Tahun 1"}</span>
             {meta.sp_code && (
               <>
                 <span aria-hidden="true">·</span>
-                <span className="font-mono text-[#34D399]">SP {meta.sp_code}</span>
+                <span className="font-mono font-semibold text-[#133E30]">SP {meta.sp_code}</span>
               </>
             )}
           </div>
-          <h3 className="text-base font-bold text-[#F0F7F4] truncate">
+          <h3 className="font-heading text-base font-bold text-[#10261F] truncate">
             {meta.title || meta.topic || "Sunting Nota Pelajaran"}
           </h3>
         </div>
@@ -276,7 +276,7 @@ export default function InteractiveLessonEditor({ lesson, onChange, onSave }) {
         <button
           type="button"
           onClick={handleSaveClick}
-          className="px-4 py-2 rounded-xl bg-[#0F5132] hover:bg-[#146C43] text-white text-xs font-semibold flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0"
+          className="px-4 py-2 rounded-xl bg-[#133E30] hover:bg-[#1A5240] text-white text-xs font-semibold flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0"
         >
           {savedToast ? <CheckCircle2 className="w-4 h-4" /> : <Save className="w-4 h-4" />}
           {savedToast ? "Perubahan Disimpan" : "Simpan Draf"}
@@ -284,7 +284,7 @@ export default function InteractiveLessonEditor({ lesson, onChange, onSave }) {
       </div>
 
       {/* Tab navigasi 5 bahagian */}
-      <div className="px-4 pt-3 pb-2 border-b border-[#1F2E29] flex flex-wrap gap-1.5 bg-[#0E1714]">
+      <div className="px-4 pt-3 pb-2 border-b border-[#DEE3D8] flex flex-wrap gap-1.5 bg-[#F7F8F4]">
         {TABS.map((tab) => {
           const Icon = tab.icon;
           const isActive = activeTab === tab.id;
@@ -295,8 +295,8 @@ export default function InteractiveLessonEditor({ lesson, onChange, onSave }) {
               onClick={() => setActiveTab(tab.id)}
               className={`px-3.5 py-2 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors whitespace-nowrap ${
                 isActive
-                  ? "bg-[#1A2D25] text-[#ECF4F0] border border-[#2D4A3E]"
-                  : "text-[#8CA398] hover:text-[#ECF4F0] border border-transparent"
+                  ? "bg-[#133E30] text-white"
+                  : "text-[#586D65] hover:text-[#10261F] hover:bg-white"
               }`}
             >
               <Icon className="w-3.5 h-3.5" />
@@ -353,8 +353,8 @@ export default function InteractiveLessonEditor({ lesson, onChange, onSave }) {
               />
             </div>
 
-            <div className="pt-2 border-t border-[#1F2E29] space-y-4">
-              <h4 className="text-xs font-bold text-[#34D399]">Blok 1 · Kisah Permulaan</h4>
+            <div className="pt-2 border-t border-[#DEE3D8] space-y-4">
+              <h4 className="text-xs font-bold text-[#133E30]">Blok 1 · Kisah Permulaan</h4>
               <div>
                 <label className={labelClass}>Teks Cerita Situasi Harian</label>
                 <textarea
@@ -393,12 +393,12 @@ export default function InteractiveLessonEditor({ lesson, onChange, onSave }) {
               </div>
 
               {/* PREVIEW & REGENERATE: Side-by-side Story Segment & Associated Visual */}
-              <div className="pt-4 border-t border-[#1F2E29] space-y-3">
+              <div className="pt-4 border-t border-[#DEE3D8] space-y-3">
                 <div className="flex items-center justify-between">
-                  <h4 className="text-xs font-bold text-[#34D399] flex items-center gap-1.5">
-                    <Sparkles className="w-3.5 h-3.5" /> Pratonton &amp; Penjanaan Semula Visual Cerita (Preview &amp; Regenerate)
+                  <h4 className="text-xs font-bold text-[#133E30] flex items-center gap-1.5">
+                    <Sparkles className="w-3.5 h-3.5 text-[#D97706]" /> Pratonton &amp; Penjanaan Semula Visual Cerita
                   </h4>
-                  <span className="text-[11px] text-[#8CA398]">Analisis Kata Kunci Semantik Aktif</span>
+                  <span className="text-[11px] text-[#586D65]">Analisis Kata Kunci Semantik Aktif</span>
                 </div>
 
                 {(() => {
@@ -409,28 +409,28 @@ export default function InteractiveLessonEditor({ lesson, onChange, onSave }) {
                       : extractStoryImagePromptSchema(storyContent, meta);
 
                   return (
-                    <div className="grid grid-cols-1 md:grid-cols-12 gap-4 bg-[#0E1714] border border-[#1F2E29] rounded-xl p-4 items-start">
+                    <div className="grid grid-cols-1 md:grid-cols-12 gap-4 bg-[#F7F8F4] border border-[#DEE3D8] rounded-xl p-4 items-start">
                       <div className="md:col-span-7 space-y-2.5 text-xs">
-                        <span className="text-[#34D399] font-bold block">Segmen Teks Cerita Semasa:</span>
-                        <p className="text-[#ECF4F0] italic bg-[#0B1210] p-3 rounded-lg border border-[#243630] leading-relaxed">
+                        <span className="text-[#133E30] font-bold block">Segmen Teks Cerita Semasa:</span>
+                        <p className="text-[#10261F] italic bg-white p-3 rounded-lg border border-[#DEE3D8] leading-relaxed">
                           &ldquo;{storyContent.story_text || "Belum ada teks cerita..."}&rdquo;
                         </p>
 
                         {/* Skema JSON Berstruktur: Characters, Objects, Action, Environment */}
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
-                          <div className="bg-[#0B1210] border border-[#243630] rounded-lg p-2.5 space-y-1">
-                            <span className="text-[10px] font-bold text-[#34D399] uppercase tracking-wider block">
+                          <div className="bg-white border border-[#DEE3D8] rounded-lg p-2.5 space-y-1">
+                            <span className="text-[10px] font-bold text-[#133E30] uppercase tracking-wider block">
                               Characters (Watak)
                             </span>
-                            <p className="text-[11px] text-[#DCE8E2]">
+                            <p className="text-[11px] text-[#3C544B]">
                               {activeSchema.characters.map((c) => `${c.name} (${c.position})`).join(", ")}
                             </p>
                           </div>
-                          <div className="bg-[#0B1210] border border-[#243630] rounded-lg p-2.5 space-y-1">
-                            <span className="text-[10px] font-bold text-[#34D399] uppercase tracking-wider block">
+                          <div className="bg-white border border-[#DEE3D8] rounded-lg p-2.5 space-y-1">
+                            <span className="text-[10px] font-bold text-[#133E30] uppercase tracking-wider block">
                               Objects (Objek &amp; Bilangan)
                             </span>
-                            <p className="text-[11px] text-[#DCE8E2]">
+                            <p className="text-[11px] text-[#3C544B]">
                               {activeSchema.objects
                                 .map((o) =>
                                   `${o.count !== null ? `${o.count} ` : ""}${o.item}${o.color ? ` ${o.color}` : ""}${o.owner ? ` (${o.owner})` : ""}`
@@ -438,19 +438,19 @@ export default function InteractiveLessonEditor({ lesson, onChange, onSave }) {
                                 .join(" · ")}
                             </p>
                           </div>
-                          <div className="bg-[#0B1210] border border-[#243630] rounded-lg p-2.5 space-y-1">
-                            <span className="text-[10px] font-bold text-[#34D399] uppercase tracking-wider block">
+                          <div className="bg-white border border-[#DEE3D8] rounded-lg p-2.5 space-y-1">
+                            <span className="text-[10px] font-bold text-[#133E30] uppercase tracking-wider block">
                               Action (Aksi)
                             </span>
-                            <p className="text-[11px] text-[#DCE8E2]">
+                            <p className="text-[11px] text-[#3C544B]">
                               {activeSchema.action?.primary_verb}: {activeSchema.action?.description_ms}
                             </p>
                           </div>
-                          <div className="bg-[#0B1210] border border-[#243630] rounded-lg p-2.5 space-y-1">
-                            <span className="text-[10px] font-bold text-[#34D399] uppercase tracking-wider block">
+                          <div className="bg-white border border-[#DEE3D8] rounded-lg p-2.5 space-y-1">
+                            <span className="text-[10px] font-bold text-[#133E30] uppercase tracking-wider block">
                               Environment (Persekitaran)
                             </span>
-                            <p className="text-[11px] text-[#DCE8E2]">
+                            <p className="text-[11px] text-[#3C544B]">
                               {activeSchema.environment?.location_ms}
                             </p>
                           </div>
@@ -458,9 +458,9 @@ export default function InteractiveLessonEditor({ lesson, onChange, onSave }) {
 
                         {Array.isArray(storyContent.context_keywords) && storyContent.context_keywords.length > 0 && (
                           <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                            <span className="text-[#8CA398]">Kata Kunci Dikesan:</span>
+                            <span className="text-[#586D65]">Kata Kunci Dikesan:</span>
                             {storyContent.context_keywords.map((kw, idx) => (
-                              <span key={idx} className="px-2 py-0.5 rounded bg-[#1A2D25] text-[#34D399] text-[10px] font-mono">
+                              <span key={idx} className="text-[#133E30] text-[11px] font-mono font-semibold">
                                 #{kw}
                               </span>
                             ))}
@@ -469,7 +469,7 @@ export default function InteractiveLessonEditor({ lesson, onChange, onSave }) {
                       </div>
 
                       <div className="md:col-span-5 space-y-3 text-center">
-                        <div className="relative h-36 rounded-lg overflow-hidden border border-[#243630] bg-[#121C19]">
+                        <div className="relative h-36 rounded-lg overflow-hidden border border-[#DEE3D8] bg-white">
                           <img
                             src={resolveStoryBanner({ ...storyContent, topic: meta.topic, subtopic: meta.subtopic })}
                             alt="Visual Cerita"
@@ -505,9 +505,9 @@ export default function InteractiveLessonEditor({ lesson, onChange, onSave }) {
                               description: `Watak (${schema.characters.length}), Objek (${schema.objects.length}), Aksi (${schema.action.primary_verb}) & Persekitaran (${schema.environment.setting_id}) diselaraskan.`
                             });
                           }}
-                          className="w-full py-2 px-3 rounded-xl bg-[#0F5132] hover:bg-[#146C43] text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors shadow-sm"
+                          className="w-full py-2 px-3 rounded-xl bg-[#133E30] hover:bg-[#1A5240] text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors shadow-sm"
                         >
-                          <Sparkles className="w-3.5 h-3.5" />
+                          <Sparkles className="w-3.5 h-3.5 text-[#FBBF24]" />
                           Jana Semula dengan Terperinci
                         </button>
                       </div>
@@ -517,15 +517,15 @@ export default function InteractiveLessonEditor({ lesson, onChange, onSave }) {
               </div>
 
               {/* CUSTOM STORY IMAGE GENERATOR FIELD */}
-              <div className="pt-4 border-t border-[#1F2E29] space-y-3">
-                <h4 className="text-xs font-bold text-[#34D399] flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5" /> Jana Ilustrasi Daripada Cerita Tersuai (Custom Story Image Generator)
+              <div className="pt-4 border-t border-[#DEE3D8] space-y-3">
+                <h4 className="text-xs font-bold text-[#133E30] flex items-center gap-1.5">
+                  <Sparkles className="w-3.5 h-3.5 text-[#D97706]" /> Jana Ilustrasi Daripada Cerita Tersuai
                 </h4>
-                <p className="text-[11px] text-[#8CA398]">
+                <p className="text-[11px] text-[#586D65]">
                   Tampal atau tulis cerita/situasi baharu di bawah. Sistem akan mengekstrak skema JSON (watak, objek, aksi, persekitaran) dan memadankan ilustrasi kisah permulaan yang tepat secara automatik.
                 </p>
 
-                <div className="space-y-3 bg-[#0E1714] border border-[#1F2E29] rounded-xl p-4">
+                <div className="space-y-3 bg-[#F7F8F4] border border-[#DEE3D8] rounded-xl p-4">
                   <div className="space-y-1.5">
                     <label className={labelClass}>Pautan URL Gambar Khas (Pilihan)</label>
                     <input
@@ -585,9 +585,9 @@ export default function InteractiveLessonEditor({ lesson, onChange, onSave }) {
                       });
                       if (el) el.value = "";
                     }}
-                    className="w-full py-2.5 px-4 rounded-xl bg-[#0F5132] hover:bg-[#146C43] text-white text-xs font-semibold flex items-center justify-center gap-2 transition-colors shadow-sm"
+                    className="w-full py-2.5 px-4 rounded-xl bg-[#133E30] hover:bg-[#1A5240] text-white text-xs font-semibold flex items-center justify-center gap-2 transition-colors shadow-sm"
                   >
-                    <Sparkles className="w-4 h-4" />
+                    <Sparkles className="w-4 h-4 text-[#FBBF24]" />
                     Jana Ilustrasi untuk Cerita Ini
                   </button>
                 </div>
@@ -608,9 +608,9 @@ export default function InteractiveLessonEditor({ lesson, onChange, onSave }) {
               return (
                 <div
                   key={phase.key}
-                  className="p-4 bg-[#0E1714] border border-[#1F2E29] rounded-xl space-y-3"
+                  className="p-4 bg-[#F7F8F4] border border-[#DEE3D8] rounded-xl space-y-3"
                 >
-                  <h4 className="text-xs font-bold text-[#34D399]">{phase.heading}</h4>
+                  <h4 className="text-xs font-bold text-[#133E30]">{phase.heading}</h4>
                   <div>
                     <label className={labelClass}>Tajuk Fasa</label>
                     <input
@@ -695,7 +695,7 @@ export default function InteractiveLessonEditor({ lesson, onChange, onSave }) {
 
             <div className="space-y-2.5">
               <div className="flex items-center justify-between">
-                <label className="text-xs font-semibold text-[#9EB5AA]">
+                <label className="text-xs font-semibold text-[#3C544B]">
                   Langkah Penyelesaian ({solutionSteps.length})
                 </label>
                 <button
@@ -705,14 +705,14 @@ export default function InteractiveLessonEditor({ lesson, onChange, onSave }) {
                       solution_steps: [...solutionSteps, "Langkah baharu..."]
                     })
                   }
-                  className="text-xs font-semibold text-[#34D399] hover:text-[#6EE7B7] flex items-center gap-1"
+                  className="text-xs font-semibold text-[#133E30] hover:text-[#1A5240] flex items-center gap-1"
                 >
                   <Plus className="w-3.5 h-3.5" /> Tambah Langkah
                 </button>
               </div>
               {solutionSteps.map((step, idx) => (
                 <div key={idx} className="flex items-start gap-2">
-                  <span className="w-7 h-9 rounded-lg bg-[#1A2D25] text-[#34D399] text-xs font-bold flex items-center justify-center shrink-0 tabular-nums">
+                  <span className="w-7 h-9 rounded-lg bg-[#EDF4F0] text-[#133E30] text-xs font-bold flex items-center justify-center shrink-0 tabular-nums">
                     {idx + 1}
                   </span>
                   <input
@@ -731,7 +731,7 @@ export default function InteractiveLessonEditor({ lesson, onChange, onSave }) {
                       const nextSteps = solutionSteps.filter((_, i) => i !== idx);
                       updateBlockContent("WORKED_EXAMPLE", { solution_steps: nextSteps });
                     }}
-                    className="p-2.5 text-[#8CA398] hover:text-[#F87171] rounded-lg"
+                    className="p-2.5 text-[#586D65] hover:text-rose-600 rounded-lg"
                     aria-label="Buang langkah"
                   >
                     <Trash2 className="w-4 h-4" />
@@ -964,7 +964,7 @@ export default function InteractiveLessonEditor({ lesson, onChange, onSave }) {
             {/* Bahagian Kuiz */}
             <div className="space-y-4">
               <div className="flex items-center justify-between">
-                <h4 className="text-xs font-bold text-[#34D399]">
+                <h4 className="text-xs font-bold text-[#133E30]">
                   Blok 6 · Soalan Kuiz PBD ({questions.length} soalan)
                 </h4>
                 <button
@@ -983,7 +983,7 @@ export default function InteractiveLessonEditor({ lesson, onChange, onSave }) {
                       ]
                     })
                   }
-                  className="text-xs font-semibold text-[#34D399] hover:text-[#6EE7B7] flex items-center gap-1"
+                  className="text-xs font-semibold text-[#133E30] hover:text-[#1A5240] flex items-center gap-1"
                 >
                   <Plus className="w-3.5 h-3.5" /> Tambah Soalan
                 </button>
@@ -1002,17 +1002,17 @@ export default function InteractiveLessonEditor({ lesson, onChange, onSave }) {
                 return (
                   <div
                     key={qIdx}
-                    className="p-4 bg-[#0E1714] border border-[#1F2E29] rounded-xl space-y-3"
+                    className="p-4 bg-[#F7F8F4] border border-[#DEE3D8] rounded-xl space-y-3"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-bold text-[#ECF4F0]">
+                      <span className="text-xs font-bold text-[#10261F]">
                         Soalan {qIdx + 1}
                       </span>
                       <div className="flex items-center gap-2">
                         <select
                           value={q.tp_level || "TP2"}
                           onChange={(e) => updateQuestion({ tp_level: e.target.value })}
-                          className="bg-[#0B1210] border border-[#243630] rounded-lg px-2 py-1 text-xs text-[#9EB5AA]"
+                          className="bg-white border border-[#DEE3D8] rounded-lg px-2 py-1 text-xs text-[#3C544B]"
                         >
                           {["TP1", "TP2", "TP3", "TP4", "TP5", "TP6"].map((tp) => (
                             <option key={tp} value={tp}>
@@ -1026,7 +1026,7 @@ export default function InteractiveLessonEditor({ lesson, onChange, onSave }) {
                             const nextQs = questions.filter((_, i) => i !== qIdx);
                             updateBlockContent("KNOWLEDGE_CHECK", { questions: nextQs });
                           }}
-                          className="p-1.5 text-[#8CA398] hover:text-[#F87171]"
+                          className="p-1.5 text-[#586D65] hover:text-rose-600"
                           aria-label="Padam soalan"
                         >
                           <Trash2 className="w-4 h-4" />
@@ -1052,8 +1052,8 @@ export default function InteractiveLessonEditor({ lesson, onChange, onSave }) {
                               onClick={() => updateQuestion({ correct_index: optIdx })}
                               className={`w-8 h-9 rounded-lg text-xs font-bold shrink-0 border transition-colors ${
                                 isCorr
-                                  ? "bg-[#0F5132] border-[#34D399] text-white"
-                                  : "bg-[#0B1210] border-[#243630] text-[#8CA398] hover:border-[#34D399]"
+                                  ? "bg-[#133E30] border-[#133E30] text-white"
+                                  : "bg-white border-[#DEE3D8] text-[#586D65] hover:border-[#133E30]"
                               }`}
                               title="Tandakan sebagai jawapan betul"
                             >
@@ -1089,9 +1089,9 @@ export default function InteractiveLessonEditor({ lesson, onChange, onSave }) {
             </div>
 
             {/* Bahagian Rumusan & Kad Imbas */}
-            <div className="pt-4 border-t border-[#1F2E29] space-y-4">
-              <h4 className="text-xs font-bold text-[#34D399]">
-                Blok 7 & 8 · Rumusan, Petua Ingatan & Lencana
+            <div className="pt-4 border-t border-[#DEE3D8] space-y-4">
+              <h4 className="text-xs font-bold text-[#133E30]">
+                Blok 7 &amp; 8 · Rumusan, Petua Ingatan &amp; Lencana
               </h4>
 
               <div className="space-y-2">

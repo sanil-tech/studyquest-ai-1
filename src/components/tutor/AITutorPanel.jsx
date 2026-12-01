@@ -42,15 +42,19 @@ const AITutorPanel = ({ context, mistakeType, isVisible, onClose }) => {
   if (!isVisible) return null;
 
   return (
-    <div className="fixed right-4 bottom-24 w-80 max-w-[calc(100vw-2rem)] bg-white rounded-2xl shadow-2xl border border-gray-200 overflow-hidden flex flex-col z-50">
-      <div className="bg-gradient-to-r from-blue-500 to-indigo-600 p-4 flex justify-between items-center text-white">
-        <h3 className="font-bold text-lg">AI Tutor Suku</h3>
-        <button onClick={onClose} className="p-1 hover:bg-white/20 rounded-full transition-colors">
-          <X size={20} />
+    <div className="fixed right-4 bottom-24 w-80 max-w-[calc(100vw-2rem)] bg-white rounded-2xl shadow-lg border border-[#DEE3D8] overflow-hidden flex flex-col z-50 text-[#10261F]">
+      <div className="bg-[#133E30] border-b border-[#1E5845] px-4 py-3.5 flex justify-between items-center text-white">
+        <h3 className="font-heading font-bold text-base">AI Tutor Suku</h3>
+        <button
+          onClick={onClose}
+          className="p-1.5 hover:bg-white/15 rounded-lg transition-colors"
+          aria-label="Tutup panel tutor"
+        >
+          <X size={18} />
         </button>
       </div>
       
-      <div className="p-4 flex-1 overflow-y-auto flex flex-col gap-3 max-h-96">
+      <div className="p-4 flex-1 overflow-y-auto flex flex-col gap-3 max-h-96 bg-white">
         {messages.map(msg => (
           <TutorMessage key={msg.id} message={msg.text} type={msg.type} />
         ))}
@@ -63,7 +67,7 @@ const AITutorPanel = ({ context, mistakeType, isVisible, onClose }) => {
         )}
       </div>
 
-      <div className="p-4 bg-gray-50 border-t border-gray-100 flex justify-center">
+      <div className="p-4 bg-[#F7F8F4] border-t border-[#DEE3D8] flex justify-center">
         <HintButton onClick={requestHint} hintsRemaining={3 - hintLevel} />
       </div>
     </div>

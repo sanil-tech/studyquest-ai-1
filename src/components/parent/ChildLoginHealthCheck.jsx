@@ -32,37 +32,37 @@ export default function ChildLoginHealthCheck({ open, onOpenChange }) {
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-lg rounded-3xl bg-white p-6 shadow-xl max-h-[85vh] overflow-y-auto">
+      <DialogContent className="sm:max-w-lg rounded-2xl bg-white border border-[#DEE3D8] p-6 shadow-xl max-h-[85vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle className="text-lg font-black text-slate-800 flex items-center gap-2">
-            <Activity className="w-5 h-5 text-indigo-600" /> Diagnostik Log Masuk Murid
+          <DialogTitle className="font-heading text-lg font-bold text-[#10261F] flex items-center gap-2">
+            <Activity className="w-5 h-5 text-[#133E30]" /> Diagnostik Log Masuk Murid
           </DialogTitle>
-          <DialogDescription className="text-xs text-slate-500">
+          <DialogDescription className="text-xs text-[#586D65]">
             Uji status pangkalan data dan pengesahan PIN untuk mana-mana akaun murid secara nyata.
           </DialogDescription>
         </DialogHeader>
 
         <form onSubmit={handleRunDiagnostic} className="space-y-3 mt-2">
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="text-[10px] font-bold text-slate-500 uppercase">Username / ID</label>
+              <label className="block text-xs font-semibold text-[#3C544B] mb-1">Username / ID</label>
               <Input
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="corry_1204"
-                className="h-10 text-xs font-bold rounded-xl border-slate-200"
+                className="h-10 text-xs font-semibold rounded-xl bg-[#F7F8F4] border-[#DEE3D8] text-[#10261F] focus:border-[#133E30]"
               />
             </div>
             <div>
-              <label className="text-[10px] font-bold text-slate-500 uppercase">PIN Ujian</label>
+              <label className="block text-xs font-semibold text-[#3C544B] mb-1">PIN Ujian</label>
               <Input
                 type="password"
                 maxLength={4}
                 value={testPin}
                 onChange={(e) => setTestPin(e.target.value)}
                 placeholder="1234"
-                className="h-10 text-xs font-bold rounded-xl border-slate-200 text-center tracking-widest"
+                className="h-10 text-xs font-semibold rounded-xl bg-[#F7F8F4] border-[#DEE3D8] text-[#10261F] text-center tracking-widest focus:border-[#133E30]"
               />
             </div>
           </div>
@@ -70,7 +70,7 @@ export default function ChildLoginHealthCheck({ open, onOpenChange }) {
           <Button
             type="submit"
             disabled={loading}
-            className="w-full bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold text-xs h-10 shadow-sm"
+            className="w-full bg-[#133E30] hover:bg-[#1A5240] text-white rounded-xl font-semibold text-xs h-10 whitespace-nowrap"
           >
             {loading ? <Loader2 className="w-4 h-4 animate-spin mr-1.5" /> : <Search className="w-4 h-4 mr-1.5" />}
             Jalankan Ujian Diagnostik
@@ -78,41 +78,41 @@ export default function ChildLoginHealthCheck({ open, onOpenChange }) {
         </form>
 
         {report && (
-          <div className="mt-4 space-y-3 pt-3 border-t border-slate-100">
+          <div className="mt-4 space-y-3 pt-3 border-t border-[#DEE3D8]">
             {report.found ? (
-              <div className="bg-emerald-50 border border-emerald-200 p-3.5 rounded-2xl space-y-2 text-xs">
-                <div className="flex items-center gap-2 text-emerald-800 font-extrabold text-sm">
-                  <CheckCircle2 className="w-5 h-5 text-emerald-600" /> Akaun Ditemui!
+              <div className="bg-[#EDF4F0] border border-[#D4E2DA] p-3.5 rounded-2xl space-y-2 text-xs">
+                <div className="flex items-center gap-2 text-[#133E30] font-bold text-sm">
+                  <CheckCircle2 className="w-5 h-5 text-[#133E30]" /> Akaun Ditemui
                 </div>
-                <div className="grid grid-cols-2 gap-1 text-[11px] text-emerald-900 font-medium pt-1">
+                <div className="grid grid-cols-2 gap-1 text-xs text-[#10261F] font-medium pt-1">
                   <span>Nama: <strong>{report.user.nickname}</strong></span>
                   <span>Username: <strong>{report.user.username}</strong></span>
-                  <span>ID Murid: <strong>{report.user.student_id}</strong></span>
+                  <span>ID Murid: <strong className="font-mono">{report.user.student_id}</strong></span>
                   <span>Peranan: <strong>{report.user.app_role}</strong></span>
                 </div>
               </div>
             ) : (
-              <div className="bg-rose-50 border border-rose-200 p-3.5 rounded-2xl flex items-center gap-2 text-rose-800 font-bold text-xs">
-                <XCircle className="w-5 h-5 text-rose-600 shrink-0" />
+              <div className="bg-rose-50 border border-rose-200 p-3.5 rounded-2xl flex items-center gap-2 text-rose-800 font-semibold text-xs">
+                <XCircle className="w-5 h-5 text-rose-700 shrink-0" />
                 {report.error || "Akaun tidak ditemui di dalam pangkalan data."}
               </div>
             )}
 
             {report.pin_verification && (
-              <div className={`p-3 rounded-2xl border text-xs font-bold flex items-center justify-between ${
-                report.pin_verification.is_valid ? "bg-indigo-50 border-indigo-200 text-indigo-900" : "bg-amber-50 border-amber-200 text-amber-900"
+              <div className={`p-3 rounded-2xl border text-xs font-semibold flex items-center justify-between ${
+                report.pin_verification.is_valid ? "bg-[#EDF4F0] border-[#D4E2DA] text-[#10261F]" : "bg-amber-50 border-amber-200 text-amber-900"
               }`}>
                 <span>Padanan PIN ({report.pin_verification.test_pin}):</span>
-                <span className="uppercase tracking-wide px-2 py-0.5 rounded bg-white font-mono shadow-xs">
-                  {report.pin_verification.is_valid ? "✅ SAH" : "❌ SALAH"}
+                <span className="font-mono font-bold">
+                  {report.pin_verification.is_valid ? "SAH" : "SALAH"}
                 </span>
               </div>
             )}
 
             {/* Diagnostic Log Output */}
             {report.logs && (
-              <div className="bg-slate-900 text-emerald-400 p-3 rounded-2xl font-mono text-[10px] space-y-1 max-h-40 overflow-y-auto">
-                <p className="text-slate-400 font-bold border-b border-slate-800 pb-1">-- LOG DIAGNOSTIK PELAYAN --</p>
+              <div className="bg-[#10261F] text-[#D6E5DD] border border-[#1E5845] p-3 rounded-2xl font-mono text-xs space-y-1 max-h-40 overflow-y-auto">
+                <p className="text-[#8BB5A2] font-semibold border-b border-[#1E5845] pb-1">Log Diagnostik Pelayan</p>
                 {report.logs.map((log, idx) => (
                   <p key={idx}>{log}</p>
                 ))}

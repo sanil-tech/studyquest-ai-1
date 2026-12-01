@@ -30,36 +30,37 @@ const LessonGenerationQueue = ({ onGenerateComplete }) => {
   };
 
   return (
-    <div className="bg-stone-900 border border-stone-800 rounded-3xl p-6">
-      <h3 className="text-lg font-black text-white flex items-center gap-2 mb-6">
-        <Bot className="w-5 h-5 text-indigo-400" /> AI Generation Queue
+    <div className="bg-white border border-[#DEE3D8] rounded-2xl p-6 shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
+      <h3 className="text-lg font-heading font-bold text-[#10261F] flex items-center gap-2 mb-6">
+        <Bot className="w-5 h-5 text-[#133E30]" /> AI Generation Queue
       </h3>
 
       <div className="space-y-3">
         {missingSps.length === 0 ? (
-          <p className="text-stone-500 text-sm">No missing SPs detected. Curriculum fully covered.</p>
+          <p className="text-[#586D65] text-sm">No missing SPs detected. Curriculum fully covered.</p>
         ) : (
           missingSps.map(sp => (
-            <div key={sp.sp_code} className="bg-stone-950 border border-stone-800 rounded-xl p-4 flex justify-between items-center">
+            <div key={sp.sp_code} className="bg-[#F7F8F4] border border-[#DEE3D8] rounded-xl p-4 flex justify-between items-center gap-4">
               <div>
-                <div className="flex items-center gap-2 mb-1">
-                  <span className="text-[10px] uppercase font-bold tracking-wider text-rose-500 bg-rose-500/10 px-2 py-0.5 rounded">
-                    MISSING: {sp.sp_code}
+                <div className="flex items-center gap-2 mb-1 text-xs">
+                  <span className="font-semibold text-rose-700">
+                    Missing: {sp.sp_code}
                   </span>
-                  <span className="text-[10px] text-stone-500 font-bold">{sp.subject} - {sp.year}</span>
+                  <span aria-hidden="true" className="text-[#8C9E96]">·</span>
+                  <span className="text-[#586D65] font-medium">{sp.subject} - {sp.year}</span>
                 </div>
-                <div className="text-sm font-bold text-stone-200">{sp.topic}</div>
+                <div className="text-sm font-bold text-[#10261F]">{sp.topic}</div>
               </div>
               
               <button
                 onClick={() => handleGenerate(sp.sp_code)}
                 disabled={generatingCode !== null}
-                className={`px-4 py-2 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 ${
+                className={`px-4 py-2 rounded-xl text-xs font-semibold transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
                   generatingCode === sp.sp_code
-                    ? 'bg-indigo-600 text-white cursor-wait'
+                    ? 'bg-[#133E30]/80 text-white cursor-wait'
                     : generatingCode !== null
-                    ? 'bg-stone-800 text-stone-500 cursor-not-allowed'
-                    : 'bg-indigo-600 hover:bg-indigo-500 text-white shadow-[0_0_15px_rgba(79,70,229,0.3)]'
+                    ? 'bg-[#EAEFE7] text-[#637870] cursor-not-allowed'
+                    : 'bg-[#133E30] hover:bg-[#1A5240] text-white'
                 }`}
               >
                 {generatingCode === sp.sp_code ? (

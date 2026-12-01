@@ -84,14 +84,14 @@ export default function TopicMasteryPlayer({ studentId, topic, onBack }) {
     }
   };
 
-  if (loading) return <div className="text-center p-8 text-cyan-400 font-bold animate-pulse">Menyiapkan Kuiz Diagnostik...</div>;
-  if (!questions || questions.length === 0) return <div className="text-center p-8 text-stone-400">Tiada soalan ditemui untuk topik ini.</div>;
+  if (loading) return <div className="text-center p-8 text-[#133E30] font-semibold">Menyiapkan Kuiz Diagnostik...</div>;
+  if (!questions || questions.length === 0) return <div className="text-center p-8 text-[#586D65]">Tiada soalan ditemui untuk topik ini.</div>;
 
   if (result) {
     return (
-      <RemediationView 
-        result={result} 
-        topic={topic} 
+      <RemediationView
+        result={result}
+        topic={topic}
         onClose={onBack}
         questions={questions}
       />
@@ -107,81 +107,79 @@ export default function TopicMasteryPlayer({ studentId, topic, onBack }) {
   const hasSelected = selectedAnswers[currentQ.id] !== undefined;
 
   return (
-    <div className="w-full max-w-3xl mx-auto p-4 sm:p-6">
+    <div className="w-full max-w-3xl mx-auto p-4 sm:p-6 font-body">
       <div className="mb-6 flex justify-between items-center">
-        <button onClick={onBack} className="text-stone-400 hover:text-white transition-colors text-sm font-medium">
+        <button onClick={onBack} className="text-[#3C544B] hover:text-[#10261F] transition-colors text-sm font-semibold whitespace-nowrap">
           ← Kembali
         </button>
         <div className="flex gap-2">
           {questions.map((_, i) => (
-            <div 
-              key={i} 
-              className={`h-2 w-8 rounded-full transition-all duration-300 ${
-                i === currentIdx ? 'bg-cyan-500 shadow-[0_0_10px_rgba(6,182,212,0.5)]' : 
-                selectedAnswers[questions[i].id] !== undefined ? 'bg-cyan-900' : 'bg-stone-800'
-              }`} 
+            <div
+              key={i}
+              className={`h-2 w-8 rounded-full transition-colors duration-300 ${
+                i === currentIdx ? 'bg-[#133E30]' :
+                selectedAnswers[questions[i].id] !== undefined ? 'bg-[#D4E2DA]' : 'bg-[#EAEFE7]'
+              }`}
             />
           ))}
         </div>
       </div>
 
-      <div className="bg-stone-900 border border-stone-800 rounded-3xl p-6 sm:p-10 shadow-2xl relative overflow-hidden">
-        {/* Ambient glow */}
-        <div className="absolute -top-32 -right-32 w-64 h-64 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
-
-        <div className="flex items-center gap-3 mb-6">
-          <span className="px-3 py-1 bg-stone-800/80 text-cyan-400 text-xs font-black uppercase rounded-full border border-stone-700/50 flex items-center gap-2">
-            <Brain className="w-3 h-3" /> TP {currentQ.tp_level}
+      <div className="bg-white border border-[#DEE3D8] rounded-2xl p-6 sm:p-10 shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
+        <div className="flex items-center gap-2 mb-5 text-xs font-semibold text-[#586D65] tabular-metric">
+          <span className="text-[#133E30] flex items-center gap-1.5">
+            <Brain className="w-3.5 h-3.5" /> TP {currentQ.tp_level}
           </span>
-          <span className="text-sm font-bold text-stone-500">
+          <span aria-hidden="true">·</span>
+          <span>
             Soalan {currentIdx + 1} daripada {questions.length}
           </span>
         </div>
 
-        <h2 className="text-xl sm:text-2xl font-bold text-white mb-8 leading-snug">
+        <h2 className="font-heading text-xl sm:text-2xl font-bold text-[#10261F] mb-7 leading-snug">
           {currentQ.question_text}
         </h2>
 
-        <div className="space-y-4">
+        <div className="space-y-3">
           {options.map((opt, idx) => {
             const isSelected = selectedAnswers[currentQ.id] === idx;
             return (
               <button
                 key={idx}
                 onClick={() => handleSelectOption(idx)}
-                className={`w-full text-left p-4 rounded-xl border-2 transition-all duration-200 flex items-center gap-4 ${
-                  isSelected 
-                    ? "bg-cyan-950/50 border-cyan-500 text-white shadow-[0_0_15px_rgba(6,182,212,0.15)]" 
-                    : "bg-stone-800/50 border-stone-700/50 text-stone-300 hover:bg-stone-800 hover:border-stone-600"
+                className={`w-full text-left p-4 rounded-xl border transition-colors flex items-center gap-4 ${
+                  isSelected
+                    ? "bg-[#EDF4F0] border-[#133E30] text-[#10261F]"
+                    : "bg-[#F7F8F4] border-[#DEE3D8] text-[#10261F] hover:bg-[#EFF4F0]"
                 }`}
               >
-                <div className={`flex-shrink-0 w-8 h-8 rounded-full border-2 flex items-center justify-center font-bold text-sm transition-colors ${
-                  isSelected ? "bg-cyan-500 border-cyan-400 text-stone-950" : "border-stone-600 text-stone-400"
+                <div className={`flex-shrink-0 w-8 h-8 rounded-lg border flex items-center justify-center font-bold text-sm transition-colors ${
+                  isSelected ? "bg-[#133E30] border-[#133E30] text-white" : "bg-white border-[#DEE3D8] text-[#586D65]"
                 }`}>
                   {String.fromCharCode(65 + idx)}
                 </div>
-                <span className="font-medium text-base">{opt}</span>
+                <span className="font-medium text-sm sm:text-base">{opt}</span>
               </button>
             );
           })}
         </div>
 
-        <div className="mt-10 flex justify-end">
+        <div className="mt-8 flex justify-end">
           {currentIdx < questions.length - 1 ? (
-            <button 
+            <button
               onClick={handleNext}
               disabled={!hasSelected}
-              className="flex items-center gap-2 px-8 py-3 bg-white hover:bg-stone-200 text-stone-950 font-black rounded-xl transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+              className="flex items-center gap-2 px-6 py-3 bg-[#133E30] hover:bg-[#1A5240] text-white font-semibold text-sm rounded-xl transition-colors disabled:opacity-40 disabled:cursor-not-allowed whitespace-nowrap"
             >
-              Seterusnya <ChevronRight className="w-5 h-5" />
+              Seterusnya <ChevronRight className="w-4 h-4" />
             </button>
           ) : (
-            <button 
+            <button
               onClick={handleSubmit}
               disabled={!hasSelected || submitting}
-              className="flex items-center gap-2 px-8 py-3 bg-cyan-500 hover:bg-cyan-400 text-stone-950 font-black rounded-xl transition-all disabled:opacity-30 shadow-[0_0_20px_rgba(6,182,212,0.3)]"
+              className="flex items-center gap-2 px-6 py-3 bg-[#133E30] hover:bg-[#1A5240] text-white font-semibold text-sm rounded-xl transition-colors disabled:opacity-40 whitespace-nowrap"
             >
-              {submitting ? "Memproses..." : "Hantar Jawapan"} <Target className="w-5 h-5" />
+              {submitting ? "Memproses..." : "Hantar Jawapan"} <Target className="w-4 h-4" />
             </button>
           )}
         </div>

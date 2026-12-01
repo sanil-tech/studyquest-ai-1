@@ -202,21 +202,21 @@ export default function QuizPage() {
 
   if (loading) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-screen bg-stone-950 text-white p-4">
-        <Loader2 className="w-10 h-10 text-amber-400 animate-spin" />
-        <p className="mt-3 font-black text-stone-300 text-xs">Membuka Soalan Ujian...</p>
+      <div className="flex flex-col items-center justify-center min-h-screen bg-[#F7F8F4] text-[#10261F] p-4">
+        <Loader2 className="w-9 h-9 text-[#133E30] animate-spin" />
+        <p className="mt-3 font-semibold text-[#586D65] text-xs">Membuka Soalan Ujian...</p>
       </div>
     );
   }
 
   if (error || !activeAssessment || !questions.length) {
     return (
-      <div className="min-h-screen bg-stone-950 text-white p-6 flex flex-col items-center justify-center text-center">
-        <div className="p-6 bg-stone-900 border border-stone-800 rounded-3xl max-w-sm space-y-4">
-          <p className="text-xs font-bold text-rose-300">{error || "Ujian tidak ditemui."}</p>
+      <div className="min-h-screen bg-[#F7F8F4] text-[#10261F] p-6 flex flex-col items-center justify-center text-center">
+        <div className="p-6 bg-white border border-[#DEE3D8] rounded-2xl max-w-sm space-y-4 shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
+          <p className="text-xs font-semibold text-rose-700">{error || "Ujian tidak ditemui."}</p>
           <button
             onClick={() => navigate(-1)}
-            className="w-full py-2.5 bg-stone-800 hover:bg-stone-700 text-stone-200 text-xs font-black rounded-xl border border-stone-700"
+            className="w-full py-2.5 bg-[#133E30] hover:bg-[#1A5240] text-white text-xs font-semibold rounded-xl transition-colors"
           >
             Kembali
           </button>
@@ -226,24 +226,25 @@ export default function QuizPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-amber-950/40 via-stone-950 to-stone-950 text-stone-100 px-4 py-6 pb-24">
+    <div className="min-h-screen bg-[#F7F8F4] text-[#10261F] px-4 py-6 pb-24">
       <div className="max-w-2xl mx-auto space-y-6">
 
         {/* TOP HUD HEADER */}
-        <div className="bg-stone-900/90 border-2 border-stone-700/80 rounded-3xl p-4 shadow-xl flex items-center justify-between backdrop-blur-md">
+        <div className="bg-white border border-[#DEE3D8] rounded-2xl p-4 shadow-[0_1px_2px_rgba(16,38,31,0.04)] flex items-center justify-between">
           <div className="flex items-center gap-3">
             <button
               onClick={() => navigate(-1)}
-              className="p-2.5 bg-stone-800 hover:bg-stone-700 text-stone-300 rounded-2xl border border-stone-600 transition-all active:scale-95"
+              className="p-2 bg-[#F7F8F4] hover:bg-[#EFF4F0] text-[#3C544B] rounded-xl border border-[#DEE3D8] transition-colors"
+              aria-label="Kembali"
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
             <div>
-              <span className="text-[10px] font-black uppercase tracking-widest text-amber-400 px-2.5 py-0.5 rounded-full bg-amber-400/10 border border-amber-400/20">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#B45309]">
                 {isAdaptive ? "Suku AI Tutor" : (packageData?.curriculum_context?.subject_name || "Ujian Minda")}
-              </span>
-              <h1 className="text-sm sm:text-base font-black text-white mt-1 flex items-center gap-1.5">
-                <Compass className="w-4 h-4 text-amber-400" /> {activeAssessment.title || "Penilaian Minda"}
+              </p>
+              <h1 className="font-heading text-sm sm:text-base font-bold text-[#10261F] mt-0.5 flex items-center gap-1.5">
+                <Compass className="w-4 h-4 text-[#133E30]" /> {activeAssessment.title || "Penilaian Minda"}
               </h1>
             </div>
           </div>
@@ -251,14 +252,14 @@ export default function QuizPage() {
 
         {/* ADAPTIVE AI PERSONAL BANNER */}
         {isAdaptive && (
-          <div className="p-4 bg-gradient-to-r from-purple-950/80 via-indigo-950 to-stone-900 border-2 border-purple-500/40 rounded-3xl shadow-xl flex items-start gap-3">
-            <div className="text-3xl shrink-0">🧠</div>
+          <div className="p-4 bg-[#133E30] text-white border border-[#1A5240] rounded-2xl shadow-[0_2px_8px_rgba(19,62,48,0.12)] flex items-start gap-3">
+            <div className="text-2xl shrink-0">🧠</div>
             <div className="space-y-0.5">
-              <span className="px-2.5 py-0.5 bg-purple-500/20 text-purple-300 text-[10px] font-black uppercase tracking-wider rounded-full border border-purple-500/30">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#FBBF24]">
                 Misi AI Personal
-              </span>
-              <p className="text-xs sm:text-sm font-bold text-purple-100 leading-relaxed">
-                "Suku menyediakan latihan khas berdasarkan kesilapan kamu sebelum ini."
+              </p>
+              <p className="text-xs sm:text-sm font-medium text-[#ECF4F0] leading-relaxed">
+                &ldquo;Suku menyediakan latihan khas berdasarkan kesilapan kamu sebelum ini.&rdquo;
               </p>
             </div>
           </div>

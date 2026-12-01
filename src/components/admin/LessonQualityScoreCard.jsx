@@ -27,20 +27,20 @@ const LessonQualityScoreCard = ({ lesson, onScoreComplete }) => {
   if (!lesson) return null;
 
   return (
-    <div className="bg-stone-900 border border-stone-800 rounded-3xl p-6 h-full flex flex-col">
+    <div className="bg-white border border-[#DEE3D8] rounded-2xl p-6 h-full flex flex-col shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
       <div className="mb-6">
-        <h3 className="text-lg font-black text-white flex items-center gap-2">
-          <ClipboardCheck className="w-5 h-5 text-emerald-400" /> Quality Scorecard
+        <h3 className="text-lg font-heading font-bold text-[#10261F] flex items-center gap-2">
+          <ClipboardCheck className="w-5 h-5 text-[#133E30]" /> Quality Scorecard
         </h3>
-        <p className="text-sm text-stone-400 mt-1">Evaluating: <span className="font-mono text-stone-300">{lesson.id}</span></p>
+        <p className="text-sm text-[#586D65] mt-1">Evaluating: <span className="font-mono text-[#10261F] tabular-metric">{lesson.id}</span></p>
       </div>
 
       <div className="flex-1 overflow-y-auto space-y-4 pr-2">
         {metrics.map(m => (
-          <div key={m.id} className="bg-stone-950 p-3 rounded-xl border border-stone-800">
+          <div key={m.id} className="bg-[#F7F8F4] p-3.5 rounded-xl border border-[#DEE3D8]">
             <div className="flex justify-between items-center mb-2">
-              <label className="text-sm font-bold text-stone-200">{m.label}</label>
-              <span className="text-xs text-stone-500 font-mono">wt: {m.weight}</span>
+              <label className="text-sm font-semibold text-[#10261F]">{m.label}</label>
+              <span className="text-xs text-[#586D65] font-mono tabular-metric">wt: {m.weight}</span>
             </div>
             <div className="flex items-center gap-4">
               <input 
@@ -48,19 +48,19 @@ const LessonQualityScoreCard = ({ lesson, onScoreComplete }) => {
                 min="0" max="100" 
                 value={scores[m.id]} 
                 onChange={(e) => handleScoreChange(m.id, e.target.value)}
-                className="flex-1 accent-emerald-500"
+                className="flex-1 accent-[#133E30]"
               />
-              <span className="text-lg font-black w-12 text-right text-emerald-400">{scores[m.id]}</span>
+              <span className="text-lg font-heading font-bold w-12 text-right text-[#133E30] tabular-metric">{scores[m.id]}</span>
             </div>
           </div>
         ))}
       </div>
 
-      <div className="mt-6 pt-6 border-t border-stone-800 shrink-0">
+      <div className="mt-6 pt-6 border-t border-[#DEE3D8] shrink-0">
         <button
           onClick={handleSubmit}
           disabled={isScoring}
-          className="w-full bg-emerald-600 hover:bg-emerald-500 text-white py-3 rounded-xl font-bold flex items-center justify-center gap-2 transition-colors disabled:opacity-50"
+          className="w-full bg-[#133E30] hover:bg-[#1A5240] text-white py-3 px-4 rounded-xl font-semibold flex items-center justify-center gap-2 transition-colors disabled:opacity-50 whitespace-nowrap"
         >
           {isScoring ? <Loader2 className="w-5 h-5 animate-spin" /> : "Submit Final Score"}
         </button>

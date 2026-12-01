@@ -10,8 +10,8 @@ export default function GrowthReportCard({ report }) {
     : null;
 
   return (
-    <InsightCard icon={TrendingUp} title="Laporan Pertumbuhan" badge={generatedDate} accentColor="bg-emerald-100 text-emerald-600">
-      <p className="text-xs text-slate-600 leading-relaxed font-medium">
+    <InsightCard icon={TrendingUp} title="Laporan Pertumbuhan" badge={generatedDate} accentColor="bg-[#EDF4F0] text-[#133E30]">
+      <p className="text-xs text-[#3C544B] leading-relaxed font-medium">
         {report.learning_summary || "Laporan sedang disediakan..."}
       </p>
     </InsightCard>

@@ -118,10 +118,10 @@ export default function QuizRunner({ assessment, studentName, adaptiveQueueId, o
 
   if (status === "submitting") {
     return (
-      <div className="p-12 text-center bg-stone-900/90 rounded-3xl border-2 border-stone-800 shadow-2xl space-y-4">
-        <Loader2 className="w-10 h-10 text-amber-400 animate-spin mx-auto" />
-        <h3 className="text-base font-black text-white">Menilai Jawapan Anda...</h3>
-        <p className="text-xs font-bold text-stone-400">
+      <div className="p-12 text-center bg-white rounded-2xl border border-[#DEE3D8] shadow-[0_1px_2px_rgba(16,38,31,0.04)] space-y-4 text-[#10261F]">
+        <Loader2 className="w-10 h-10 text-[#133E30] animate-spin mx-auto" />
+        <h3 className="font-heading text-base font-bold text-[#10261F]">Menilai Jawapan Anda...</h3>
+        <p className="text-xs text-[#586D65]">
           Sistem sedang memproses markah dan ganjaran secara selamat di pelayan.
         </p>
       </div>
@@ -130,21 +130,21 @@ export default function QuizRunner({ assessment, studentName, adaptiveQueueId, o
 
   if (status === "error") {
     return (
-      <div className="p-8 text-center bg-stone-900/90 rounded-3xl border-2 border-rose-500/50 shadow-2xl space-y-4">
-        <AlertCircle className="w-10 h-10 text-rose-400 mx-auto" />
-        <h3 className="text-base font-black text-rose-200">Ralat Penghantaran</h3>
-        <p className="text-xs font-bold text-stone-400">{errorMessage}</p>
+      <div className="p-8 text-center bg-white rounded-2xl border border-rose-200 shadow-[0_1px_2px_rgba(16,38,31,0.04)] space-y-4 text-[#10261F]">
+        <AlertCircle className="w-10 h-10 text-rose-700 mx-auto" />
+        <h3 className="font-heading text-base font-bold text-rose-800">Ralat Penghantaran</h3>
+        <p className="text-xs text-[#586D65]">{errorMessage}</p>
         <div className="flex gap-3 justify-center pt-2">
           <Button
             onClick={handleSubmitAssessment}
-            className="bg-amber-400 hover:bg-amber-300 text-stone-950 font-black text-xs px-5 py-2.5 rounded-xl border-b-4 border-amber-600"
+            className="bg-[#133E30] hover:bg-[#1A5240] text-white font-semibold text-xs px-5 py-2.5 rounded-xl whitespace-nowrap"
           >
             Cuba Hantar Lagi
           </Button>
           <Button
             onClick={() => setStatus("answering")}
             variant="outline"
-            className="border-stone-700 bg-stone-800 text-stone-300 font-black text-xs px-5 py-2.5 rounded-xl"
+            className="border-[#DEE3D8] bg-white hover:bg-[#EFF4F0] text-[#133E30] font-semibold text-xs px-5 py-2.5 rounded-xl whitespace-nowrap"
           >
             Semak Jawapan
           </Button>
@@ -155,7 +155,7 @@ export default function QuizRunner({ assessment, studentName, adaptiveQueueId, o
 
   if (!currentQuestion) {
     return (
-      <div className="p-8 text-center bg-stone-900/80 rounded-3xl border border-stone-800 text-stone-400 font-bold text-xs">
+      <div className="p-8 text-center bg-white rounded-2xl border border-[#DEE3D8] text-[#586D65] font-medium text-xs">
         Soalan tidak dijumpai.
       </div>
     );
@@ -164,11 +164,11 @@ export default function QuizRunner({ assessment, studentName, adaptiveQueueId, o
   const isLastQuestion = currentIndex + 1 >= questions.length;
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-5 text-[#10261F]">
       {/* Progress Header Indicator */}
-      <div className="flex items-center justify-between text-xs font-black text-stone-400 px-1">
+      <div className="flex items-center justify-between text-xs font-semibold text-[#586D65] px-1 tabular-metric">
         <span>Soalan {currentIndex + 1} daripada {questions.length}</span>
-        <span className="text-amber-400 font-bold">
+        <span className="text-[#133E30]">
           {Object.keys(selectedAnswers).length} / {questions.length} Dijawab
         </span>
       </div>
@@ -187,7 +187,7 @@ export default function QuizRunner({ assessment, studentName, adaptiveQueueId, o
           <Button
             onClick={() => setCurrentIndex((prev) => prev - 1)}
             variant="outline"
-            className="h-13 px-5 border-stone-700 bg-stone-800 hover:bg-stone-700 text-stone-300 font-black text-xs rounded-2xl"
+            className="h-11 px-5 border-[#DEE3D8] bg-white hover:bg-[#EFF4F0] text-[#133E30] font-semibold text-xs rounded-xl whitespace-nowrap"
           >
             Sebelumnya
           </Button>
@@ -196,12 +196,12 @@ export default function QuizRunner({ assessment, studentName, adaptiveQueueId, o
         <Button
           onClick={handleNextQuestion}
           disabled={!currentSelectedOption}
-          className="flex-1 h-13 bg-amber-400 hover:bg-amber-300 disabled:opacity-40 text-stone-950 font-black text-xs rounded-2xl border-b-4 border-amber-600 active:translate-y-0.5 transition-all flex items-center justify-center gap-2"
+          className="flex-1 h-11 bg-[#133E30] hover:bg-[#1A5240] disabled:opacity-40 text-white font-semibold text-xs sm:text-sm rounded-xl transition-colors flex items-center justify-center gap-2 whitespace-nowrap"
         >
           {isLastQuestion ? (
-            <>Hantar & Lihat Keputusan <Check className="w-4 h-4" /></>
+            <><span>Hantar & Lihat Keputusan</span><Check className="w-4 h-4" /></>
           ) : (
-            <>Soalan Seterusnya <ArrowRight className="w-4 h-4" /></>
+            <><span>Soalan Seterusnya</span><ArrowRight className="w-4 h-4" /></>
           )}
         </Button>
       </div>

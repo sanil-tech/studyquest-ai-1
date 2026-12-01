@@ -2,7 +2,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { base44 } from "@/api/base44Client";
 import { 
-  LogOut, Trophy, Coins, Check, Sparkles, Lock, Loader2 
+  LogOut, Trophy, Coins, Check, Sparkles, Lock, Loader2, X
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -14,30 +14,17 @@ import ProfileForm from "@/components/profile/ProfileForm";
 import StudentIdSection from "@/components/profile/StudentIdSection";
 import CreatureCompanionSection from "@/components/profile/CreatureCompanionSection";
 import { useStudentData } from "@/hooks/useStudentData";
-import { resolveCssAvatar } from "@/lib/avatarSystem";
+import { CSS_AVATAR_PRESETS, resolveCssAvatar } from "@/lib/avatarSystem";
 import { useAuth } from "@/lib/AuthContext";
 import { useViewMode } from "@/lib/ViewModeContext";
 import { getChildSessionToken } from "@/lib/childSessionToken";
 
-const FREE_AVATARS = [
-  "https://api.dicebear.com/7.x/fun-emoji/svg?seed=Happy&backgroundColor=ffdfbf",
-  "https://api.dicebear.com/7.x/fun-emoji/svg?seed=Wink&backgroundColor=b6e3f4",
-  "https://api.dicebear.com/7.x/bottts/svg?seed=Robot1&backgroundColor=c0aede",
-  "https://api.dicebear.com/7.x/bottts/svg?seed=Cody&backgroundColor=ffdfbf",
-  "https://api.dicebear.com/7.x/adventurer/svg?seed=Felix&backgroundColor=ffdfbf",
-  "https://api.dicebear.com/7.x/adventurer/svg?seed=Mia&backgroundColor=b6e3f4",
-  "https://api.dicebear.com/7.x/micah/svg?seed=Alex&backgroundColor=ffdfbf",
-  "https://api.dicebear.com/7.x/notionists/svg?seed=Luna&backgroundColor=ffdfbf"
-];
-
-const PREMIUM_AVATARS = [
-  { id: "prem1", url: "https://api.dicebear.com/7.x/pixel-art/svg?seed=King&backgroundColor=ffd700", cost: 100, label: "Raja Pixel" },
-  { id: "prem2", url: "https://api.dicebear.com/7.x/pixel-art/svg?seed=Queen&backgroundColor=ff69b4", cost: 100, label: "Ratu Pixel" },
-  { id: "prem3", url: "https://api.dicebear.com/7.x/lorelei/svg?seed=Magic&backgroundColor=87ceeb", cost: 250, label: "Magik Ais" },
-  { id: "prem4", url: "https://api.dicebear.com/7.x/lorelei/svg?seed=Fire&backgroundColor=ff7f50", cost: 250, label: "Wira Api" },
-  { id: "prem5", url: "https://api.dicebear.com/7.x/shapes/svg?seed=Pro&backgroundColor=98fb98", cost: 500, label: "Pro Master" },
-  { id: "prem6", url: "https://api.dicebear.com/7.x/rings/svg?seed=Legend&backgroundColor=dda0dd", cost: 1000, label: "Legend" },
-];
+const FREE_CSS_AVATARS = CSS_AVATAR_PRESETS.slice(0, 12);
+const LOCKED_CSS_AVATARS = CSS_AVATAR_PRESETS.slice(12, 18).map((item, i) => ({
+  ...item,
+  cost: (i + 1) * 100,
+  label: ["Siber", "Angkasa", "Mistik", "Rubah", "Naga", "Lagenda"][i] || "Eksklusif",
+}));
 
 export default function ProfilePage() {
   const navigate = useNavigate();
@@ -72,7 +59,7 @@ export default function ProfilePage() {
   const fileInputRef = useRef(null);
   const { data, loading: hookLoading, studentUser, studentId: hookStudentId } = useStudentData();
   const { checkUserAuth } = useAuth();
-  const { selectedChildProfile, updateSelectedChildProfile } = useViewMode();
+  const { selectedChildProfile, updateSelectedChildProfile, isChildMode, returnToParentMode } = useViewMode();
 
   // Helper: refresh header avatar after any avatar change
   const syncHeaderAvatar = (updatedFields) => {
@@ -251,12 +238,14 @@ export default function ProfilePage() {
     try {
       const childId = user?.id || targetStudentId;
 
+      const resolvedGrade = formData.school_year || formData.education_level || "";
       const payload = {
         child_id: childId,
         child_session_token: getChildSessionToken() || undefined,
         nickname: formData.nickname || user?.nickname || "",
         full_name: formData.full_name || user?.full_name || "",
-        education_level: formData.education_level || formData.school_year || "",
+        education_level: resolvedGrade,
+        school_year: resolvedGrade,
         school_name: formData.school_name || "",
         gender: formData.gender || "",
         date_of_birth: formData.date_of_birth || "",
@@ -308,9 +297,9 @@ export default function ProfilePage() {
 
   if (loading) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-[60vh]">
-        <Loader2 className="w-10 h-10 text-orange-500 animate-spin" />
-        <p className="mt-3 text-xs font-bold text-stone-500 uppercase tracking-wider">Memuat turun profil...</p>
+      <div className="flex flex-col items-center justify-center min-h-[60vh] bg-[#F7F8F4]">
+        <Loader2 className="w-10 h-10 text-[#133E30] animate-spin" />
+        <p className="mt-3 text-xs font-semibold text-[#586D65]">Memuat turun profil...</p>
       </div>
     );
   }
@@ -318,13 +307,14 @@ export default function ProfilePage() {
   const isStudent = user?.app_role === "student" || Boolean(targetStudentId);
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8 font-sans text-stone-800">
+    <div className="min-h-screen bg-[#F7F8F4] text-[#10261F]">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       
       {/* HEADER KAD PROFIL */}
       <motion.div 
         initial={{ opacity: 0, y: 15 }} 
         animate={{ opacity: 1, y: 0 }} 
-        className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-orange-500 via-amber-500 to-orange-600 p-6 md:p-10 text-white shadow-xl"
+        className="relative overflow-hidden rounded-2xl bg-[#133E30] border border-[#1E5845] p-6 md:p-8 text-white shadow-[0_1px_2px_rgba(16,38,31,0.06)]"
       >
         <div className="relative flex flex-col md:flex-row items-center justify-between gap-6 z-10">
           <div className="flex flex-col md:flex-row items-center gap-6 text-center md:text-left">
@@ -334,46 +324,56 @@ export default function ProfilePage() {
                 const realPhoto = user?.profile_picture_url && !cssAvatar ? user.profile_picture_url : null;
                 const fallbackEmoji = user?.selected_avatar || user?.avatar_emoji || "🦧";
                 return (
-                  <div className={`w-28 h-28 rounded-full flex items-center justify-center overflow-hidden border-4 border-white/30 shadow-xl ${
-                    cssAvatar ? `bg-gradient-to-br ${cssAvatar.bg}` : "bg-white/20 backdrop-blur-md"
+                  <div className={`w-24 h-24 rounded-full flex items-center justify-center overflow-hidden border-2 border-white/25 ${
+                    cssAvatar ? `bg-gradient-to-br ${cssAvatar.bg}` : "bg-white/10"
                   }`}>
                     {cssAvatar ? (
-                      <span className="text-5xl select-none drop-shadow-md">{cssAvatar.emoji}</span>
+                      <span className="text-4xl select-none">{cssAvatar.emoji}</span>
                     ) : realPhoto ? (
                       <img src={realPhoto} alt="Profile" className="w-full h-full object-cover" />
                     ) : (
-                      <span className="text-5xl select-none">{fallbackEmoji}</span>
+                      <span className="text-4xl select-none">{fallbackEmoji}</span>
                     )}
                   </div>
                 );
               })()}
             </div>
-            <div className="space-y-1.5">
-              <div className="flex items-center justify-center md:justify-start gap-2">
-                <h1 className="text-2xl md:text-3xl font-bold tracking-tight">
-                  {user?.nickname || user?.full_name || "Pelajar"}
-                </h1>
+            <div className="space-y-1">
+              <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 text-xs font-medium text-[#CFE2D7]">
+                <span>{formData.education_level ? `Tahap: ${formData.education_level}` : "Penjelajah StudyQuest"}</span>
                 {targetStudentId && (
-                  <span className="bg-amber-100 text-amber-900 font-extrabold text-[10px] px-2.5 py-0.5 rounded-full uppercase tracking-wider">
-                    Mod Anak
-                  </span>
+                  <>
+                    <span aria-hidden="true">·</span>
+                    <span className="text-[#FBBF24] font-semibold">Mod Anak</span>
+                  </>
                 )}
               </div>
-              <p className="text-orange-50 font-medium text-sm">
-                {formData.education_level ? `Tahap: ${formData.education_level}` : "Penjelajah StudyQuest"}
-              </p>
+              <h1 className="font-heading text-2xl md:text-3xl font-bold tracking-tight text-white">
+                {user?.nickname || user?.full_name || "Pelajar"}
+              </h1>
             </div>
           </div>
           
-          <div className="flex flex-wrap items-center justify-center gap-3 bg-white/10 p-2 rounded-2xl backdrop-blur-md border border-white/20">
+          <div className="flex flex-wrap items-center justify-center gap-2.5">
             {isStudent && (
               <Button 
                 variant="ghost" 
                 size="sm" 
                 onClick={() => setShowAvatar(!showAvatar)} 
-                className="text-white hover:bg-white/20 hover:text-white rounded-xl text-xs h-9 px-4 font-bold"
+                className="text-white bg-white/10 hover:bg-white/20 hover:text-white border border-white/20 rounded-xl text-xs h-10 px-4 font-semibold whitespace-nowrap shrink-0"
               >
                 {showAvatar ? "Tutup Tetapan" : "Tukar Avatar/Gambar"}
+              </Button>
+            )}
+            {editing && (
+              <Button
+                variant="ghost"
+                size="sm"
+                disabled={saving}
+                onClick={() => setEditing(false)}
+                className="text-white bg-white/10 hover:bg-white/20 rounded-xl text-xs h-10 px-3 font-semibold whitespace-nowrap shrink-0"
+              >
+                <X className="w-3.5 h-3.5 mr-1" /> Batal
               </Button>
             )}
             <Button 
@@ -381,8 +381,8 @@ export default function ProfilePage() {
               variant={editing ? "secondary" : "default"} 
               disabled={saving} 
               onClick={() => editing ? handleSaveProfile() : setEditing(true)} 
-              className={`text-xs h-9 px-4 font-bold rounded-xl transition-all shadow-sm ${
-                editing ? "bg-emerald-500 hover:bg-emerald-600 text-white" : "bg-white text-orange-600 hover:bg-orange-50"
+              className={`text-xs h-10 px-4 font-semibold rounded-xl transition-colors whitespace-nowrap shrink-0 ${
+                editing ? "bg-[#F59E0B] hover:bg-[#D97706] text-[#10261F]" : "bg-white text-[#133E30] hover:bg-[#EFF4F0]"
               }`}
             >
               {saving ? "Menyimpan..." : editing ? "Simpan Profil" : "Kemaskini"}
@@ -397,40 +397,50 @@ export default function ProfilePage() {
         <div className="lg:col-span-1 space-y-6">
           {isStudent && (
             <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="grid grid-cols-3 gap-3">
-              <Card className="border-orange-100 shadow-sm">
+              <Card className="bg-white border border-[#DEE3D8] rounded-2xl shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
                 <CardContent className="p-4 text-center">
-                  <p className="text-xl font-bold">{totalQuizzes}</p>
-                  <p className="text-[10px] text-slate-500 uppercase font-bold">Kuiz</p>
+                  <p className="text-xl font-bold text-[#10261F] tabular-metric">{totalQuizzes}</p>
+                  <p className="text-xs text-[#586D65] font-medium mt-0.5">Kuiz</p>
                 </CardContent>
               </Card>
-              <Card className="border-orange-100 shadow-sm">
+              <Card className="bg-white border border-[#DEE3D8] rounded-2xl shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
                 <CardContent className="p-4 text-center">
-                  <p className="text-xl font-bold">Lv {progress?.level || 1}</p>
-                  <p className="text-[10px] text-slate-500 uppercase font-bold">Tahap</p>
+                  <p className="text-xl font-bold text-[#133E30] tabular-metric">Lv {progress?.level || 1}</p>
+                  <p className="text-xs text-[#586D65] font-medium mt-0.5">Tahap</p>
                 </CardContent>
               </Card>
-              <Card className="border-orange-100 shadow-sm">
+              <Card className="bg-white border border-[#DEE3D8] rounded-2xl shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
                 <CardContent className="p-4 text-center">
-                  <p className="text-xl font-bold text-amber-500">{wallet?.balance || 0}</p>
-                  <p className="text-[10px] text-slate-500 uppercase font-bold">Syiling</p>
+                  <p className="text-xl font-bold text-[#B45309] tabular-metric">{wallet?.balance || 0}</p>
+                  <p className="text-xs text-[#586D65] font-medium mt-0.5">Syiling</p>
                 </CardContent>
               </Card>
             </motion.div>
           )}
 
           {isStudent && (
-            <div className="bg-white rounded-2xl shadow-sm border border-orange-100 overflow-hidden">
+            <div className="bg-white rounded-2xl shadow-[0_1px_2px_rgba(16,38,31,0.04)] border border-[#DEE3D8] overflow-hidden">
               <StudentIdSection user={user} />
             </div>
           )}
 
-          <Button 
-            variant="outline" 
-            onClick={handleLogout} 
-            className="w-full rounded-2xl h-12 text-red-500 border-red-200 bg-red-50 hover:bg-red-100 font-bold"
-          >
-            <LogOut className="w-4 h-4 mr-2" /> Log Keluar Akaun
-          </Button>
+          {isChildMode ? (
+            <Button 
+              variant="outline" 
+              onClick={() => returnToParentMode("/parent")} 
+              className="w-full rounded-xl h-11 text-[#133E30] border-[#D4E2DA] bg-[#EDF4F0] hover:bg-[#DDECE4] font-semibold whitespace-nowrap"
+            >
+              <Lock className="w-4 h-4 mr-2" /> Kunci &amp; Kembali ke Mod Ibu Bapa
+            </Button>
+          ) : (
+            <Button 
+              variant="outline" 
+              onClick={handleLogout} 
+              className="w-full rounded-xl h-11 text-rose-700 border-rose-200 bg-rose-50 hover:bg-rose-100 font-semibold whitespace-nowrap"
+            >
+              <LogOut className="w-4 h-4 mr-2" /> Log Keluar Akaun
+            </Button>
+          )}
         </div>
 
         {/* BAHAGIAN KANAN */}
@@ -442,9 +452,9 @@ export default function ProfilePage() {
                 initial={{ opacity: 0, height: 0 }} 
                 animate={{ opacity: 1, height: "auto" }} 
                 exit={{ opacity: 0, height: 0 }} 
-                className="overflow-hidden bg-white rounded-2xl border border-orange-100 shadow-sm"
+                className="overflow-hidden bg-white rounded-2xl border border-[#DEE3D8] shadow-[0_1px_2px_rgba(16,38,31,0.04)]"
               >
-                <div className="p-1 border-b-2 border-orange-50">
+                <div className="p-1 border-b border-[#DEE3D8]">
                   <ProfilePhotoSection
                     user={user} 
                     avatarMode={avatarMode} 
@@ -460,30 +470,31 @@ export default function ProfilePage() {
                   />
                 </div>
 
-                <div className="p-6 bg-slate-50/50">
+                <div className="p-6 bg-[#F7F8F4]">
                   <div className="flex items-center gap-2 mb-4">
-                    <Sparkles className="w-5 h-5 text-blue-500" />
-                    <h3 className="text-sm font-bold text-slate-700">Koleksi Avatar Percuma</h3>
+                    <Sparkles className="w-5 h-5 text-[#133E30]" />
+                    <h3 className="text-sm font-bold text-[#10261F]">Koleksi Avatar Percuma</h3>
                   </div>
                   
                   <div className="grid grid-cols-4 sm:grid-cols-6 gap-4">
-                    {FREE_AVATARS.map((url, idx) => {
-                      const isSelected = user?.profile_picture_url === url;
+                    {FREE_CSS_AVATARS.map((preset) => {
+                      const cssValue = `css-avatar:${preset.id}`;
+                      const isSelected = user?.profile_picture_url === cssValue;
                       return (
                         <button
-                          key={idx}
-                          onClick={() => handleSelectPresetAvatar(url)}
+                          key={preset.id}
+                          onClick={() => handleSelectPresetAvatar(cssValue)}
                           disabled={uploading}
-                          className={`relative aspect-square rounded-2xl border-4 transition-all overflow-hidden ${
+                          className={`relative aspect-square rounded-2xl border-2 transition-all overflow-hidden bg-gradient-to-br ${preset.bg} flex items-center justify-center text-2xl ${
                             isSelected 
-                              ? "border-blue-500 shadow-md scale-105" 
-                              : "border-transparent hover:border-blue-200 hover:scale-105 hover:shadow-sm"
+                              ? "border-[#133E30] ring-2 ring-[#133E30]/20 scale-105" 
+                              : "border-[#DEE3D8] hover:border-[#133E30]/50 hover:scale-105"
                           }`}
                         >
-                          <img src={url} alt={`Avatar Percuma ${idx}`} className="w-full h-full object-cover bg-white" />
+                          <span>{preset.emoji}</span>
                           {isSelected && (
-                            <div className="absolute inset-0 bg-blue-500/20 flex items-center justify-center">
-                              <Check className="w-6 h-6 text-blue-600 drop-shadow-md" />
+                            <div className="absolute top-1 right-1 bg-white rounded-full p-0.5">
+                              <Check className="w-3.5 h-3.5 text-[#133E30]" />
                             </div>
                           )}
                         </button>
@@ -492,43 +503,40 @@ export default function ProfilePage() {
                   </div>
                 </div>
 
-                <div className="p-6 bg-amber-50/50 border-t border-amber-100">
+                <div className="p-6 bg-amber-50/60 border-t border-[#DEE3D8]">
                   <div className="flex items-center justify-between mb-4">
                     <div className="flex items-center gap-2">
-                      <Trophy className="w-5 h-5 text-amber-500" />
-                      <h3 className="text-sm font-bold text-amber-700">Avatar Premium (Akan Datang)</h3>
+                      <Trophy className="w-5 h-5 text-[#B45309]" />
+                      <h3 className="text-sm font-bold text-[#92400E]">Avatar Eksklusif (Akan Datang)</h3>
                     </div>
-                    <div className="flex items-center gap-1 bg-amber-100 px-3 py-1 rounded-full">
-                      <Coins className="w-4 h-4 text-amber-600" />
-                      <span className="text-sm font-bold text-amber-700">{wallet?.balance || 0}</span>
+                    <div className="flex items-center gap-1.5 text-sm font-bold text-[#B45309] tabular-metric">
+                      <Coins className="w-4 h-4 text-[#D97706]" />
+                      <span>{wallet?.balance || 0}</span>
                     </div>
                   </div>
                   
-                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
-                    {PREMIUM_AVATARS.map((avatar) => {
-                      return (
-                        <button
-                          key={avatar.id}
-                          onClick={handlePurchaseAvatar}
-                          className="relative flex flex-col items-center p-2 rounded-2xl border-4 border-transparent bg-white hover:border-amber-200 hover:scale-105 hover:shadow-sm transition-all overflow-hidden"
-                        >
-                          <div className="relative w-full aspect-square rounded-xl overflow-hidden mb-2">
-                            <img src={avatar.url} alt={avatar.label} className="w-full h-full object-cover bg-white" />
-                            <div className="absolute inset-0 bg-slate-900/30 flex items-center justify-center backdrop-blur-[1px]">
-                              <Lock className="w-6 h-6 text-white" />
-                            </div>
+                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
+                    {LOCKED_CSS_AVATARS.map((avatar) => (
+                      <button
+                        key={avatar.id}
+                        onClick={handlePurchaseAvatar}
+                        className="relative flex flex-col items-center p-2.5 rounded-2xl border border-[#DEE3D8] bg-white hover:border-[#D97706] transition-all overflow-hidden"
+                      >
+                        <div className={`relative w-full aspect-square rounded-xl overflow-hidden mb-2 bg-gradient-to-br ${avatar.bg} flex items-center justify-center text-2xl`}>
+                          <span>{avatar.emoji}</span>
+                          <div className="absolute inset-0 bg-[#10261F]/45 flex items-center justify-center">
+                            <Lock className="w-5 h-5 text-white" />
                           </div>
-                          
-                          <div className="text-center w-full">
-                            <p className="text-xs font-bold text-slate-700 truncate">{avatar.label}</p>
-                            <div className="flex items-center justify-center gap-1 mt-1 text-xs font-bold text-slate-500">
-                              <Coins className="w-3 h-3" />
-                              {avatar.cost}
-                            </div>
+                        </div>
+                        <div className="text-center w-full">
+                          <p className="text-xs font-bold text-[#10261F] truncate">{avatar.label}</p>
+                          <div className="flex items-center justify-center gap-1 mt-0.5 text-xs font-semibold text-[#586D65] tabular-metric">
+                            <Coins className="w-3 h-3 text-[#D97706]" />
+                            {avatar.cost}
                           </div>
-                        </button>
-                      );
-                    })}
+                        </div>
+                      </button>
+                    ))}
                   </div>
                 </div>
 
@@ -545,7 +553,7 @@ export default function ProfilePage() {
             />
           )}
 
-          <Card className="border-orange-100 shadow-sm rounded-2xl overflow-hidden bg-white">
+          <Card className="border border-[#DEE3D8] shadow-[0_1px_2px_rgba(16,38,31,0.04)] rounded-2xl overflow-hidden bg-white">
             <CardContent className="p-6 md:p-8">
               <ProfileForm 
                 user={user} 
@@ -559,6 +567,7 @@ export default function ProfilePage() {
 
         </div>
       </div>
+    </div>
     </div>
   );
 }

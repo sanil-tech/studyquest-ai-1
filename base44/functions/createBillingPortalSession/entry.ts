@@ -42,6 +42,15 @@ export default async function(req: Request): Promise<Response> {
 
     const userRecord = await db.entities.User.get(authUser.id).catch(() => null);
     const user = userRecord || authUser;
+    const role = String(user.app_role || user.role || '').toLowerCase();
+
+    if (user.is_child_account === true || body.child_mode_active === true || (role !== 'parent' && role !== 'admin' && user.is_admin !== true)) {
+      return Response.json(
+        { error: 'Hanya akaun Ibu Bapa yang sah dibenarkan mengakses portal bil.' },
+        { status: 403 }
+      );
+    }
+
     const userEmail = String(user.email || authUser.email).trim().toLowerCase();
 
     if (user.subscription_tier !== 'premium') {

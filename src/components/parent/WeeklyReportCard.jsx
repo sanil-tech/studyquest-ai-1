@@ -3,25 +3,26 @@ import { Calendar, Clock } from 'lucide-react';
 
 export default function WeeklyReportCard({ summaryText, timeString, totalMissions }) {
   return (
-    <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 mt-4">
-      <h3 className="text-gray-800 font-bold flex items-center gap-2 mb-4">
-        <Calendar className="text-indigo-500" size={18} />
+    <div className="bg-white rounded-2xl shadow-[0_1px_2px_rgba(16,38,31,0.04)] border border-[#DEE3D8] p-5 mt-4">
+      <h3 className="font-heading text-[#10261F] font-bold flex items-center gap-2 mb-3">
+        <Calendar className="text-[#133E30]" size={18} />
         Laporan Mingguan
       </h3>
       
-      <p className="text-gray-600 text-sm mb-4 leading-relaxed">
+      <p className="text-[#3C544B] text-sm mb-4 leading-relaxed">
         {summaryText}
       </p>
 
-      <div className="flex gap-4">
-        <div className="flex items-center gap-1.5 text-xs font-bold text-gray-500 bg-gray-50 px-3 py-1.5 rounded-lg border border-gray-100">
-          <TargetIcon size={14} className="text-indigo-400" />
+      <div className="flex items-center gap-3 text-xs font-semibold text-[#586D65] tabular-metric">
+        <span className="inline-flex items-center gap-1.5 text-[#133E30]">
+          <TargetIcon size={14} className="text-[#133E30]" />
           {totalMissions} Misi
-        </div>
-        <div className="flex items-center gap-1.5 text-xs font-bold text-gray-500 bg-gray-50 px-3 py-1.5 rounded-lg border border-gray-100">
-          <Clock size={14} className="text-purple-400" />
+        </span>
+        <span aria-hidden="true">·</span>
+        <span className="inline-flex items-center gap-1.5">
+          <Clock size={14} className="text-[#586D65]" />
           {timeString}
-        </div>
+        </span>
       </div>
     </div>
   );

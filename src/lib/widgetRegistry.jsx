@@ -15,23 +15,22 @@ export function GenericWidgetFallback({ widgetType = "unknown", data = {} }) {
   console.warn(`[WidgetRegistry] Unknown content renderer / widget: [${widgetType}]`);
 
   return (
-    <div className="p-5 bg-stone-900 border-2 border-dashed border-amber-500/40 rounded-2xl text-left space-y-3 shadow-lg">
-      <div className="flex items-center justify-between">
-        <span className="text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">
-          ✨ Aktiviti Pembelajaran Baharu Dikesan
-        </span>
-        <span className="text-[10px] font-mono text-stone-400">Type: {widgetType}</span>
+    <div className="p-5 bg-white border border-[#DEE3D8] rounded-2xl text-left space-y-3 shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
+      <div className="flex flex-wrap items-center gap-2 text-xs text-[#586D65]">
+        <span className="font-semibold text-[#133E30]">Aktiviti Pembelajaran Baharu</span>
+        <span aria-hidden="true">·</span>
+        <span className="font-mono text-[#586D65]">Jenis: {widgetType}</span>
       </div>
-      <h4 className="text-sm font-black text-white">
-        Aktiviti Interaktif ({widgetType.replace(/_/g, " ").toUpperCase()})
+      <h4 className="font-heading text-sm font-bold text-[#10261F]">
+        Aktiviti Interaktif ({widgetType.replace(/_/g, " ")})
       </h4>
-      <p className="text-xs text-stone-300">
+      <p className="text-xs text-[#3C544B]">
         Aktiviti ini sedang berjalan menggunakan mod pemaparan generik StudyQuest.
       </p>
       {data && Object.keys(data).length > 0 && (
-        <div className="p-3 bg-stone-950 rounded-xl border border-stone-800 text-[11px] font-mono text-stone-400 space-y-1">
-          <span className="font-bold text-amber-400 block">Konfigurasi Data Aktiviti:</span>
-          <pre className="overflow-x-auto text-[10px]">{JSON.stringify(data, null, 2)}</pre>
+        <div className="p-3 bg-[#F7F8F4] rounded-xl border border-[#DEE3D8] text-[11px] font-mono text-[#3C544B] space-y-1">
+          <span className="font-semibold text-[#133E30] block">Konfigurasi Data Aktiviti</span>
+          <pre className="overflow-x-auto text-[10px] text-[#586D65]">{JSON.stringify(data, null, 2)}</pre>
         </div>
       )}
     </div>

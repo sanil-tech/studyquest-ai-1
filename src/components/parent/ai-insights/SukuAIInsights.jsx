@@ -75,21 +75,21 @@ export default function SukuAIInsights({ childId }) {
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center py-8 space-y-2">
-        <Loader2 className="w-6 h-6 text-indigo-500 animate-spin" />
-        <p className="text-[10px] text-slate-400 font-bold">Memuatkan insight AI...</p>
+        <Loader2 className="w-6 h-6 text-[#133E30] animate-spin" />
+        <p className="text-xs text-[#586D65] font-medium">Memuatkan insight AI...</p>
       </div>
     );
   }
 
   if (!report) {
     return (
-      <div className="bg-gradient-to-br from-indigo-50 to-purple-50 rounded-2xl p-6 text-center space-y-3 border border-indigo-100">
-        <div className="text-3xl">🐢✨</div>
-        <p className="text-xs text-slate-600 font-medium">
+      <div className="bg-[#EDF4F0] rounded-2xl p-6 text-center space-y-3 border border-[#D4E2DA]">
+        <div className="text-3xl">🐢</div>
+        <p className="text-xs text-[#3C544B] font-medium leading-relaxed">
           Laporan AI belum dijana untuk anak ini. Klik butang di bawah untuk memulakan analisis pembelajaran.
         </p>
-        <Button onClick={handleRefresh} disabled={generating} className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-xl h-9">
-          {generating ? <><Loader2 className="w-3.5 h-3.5 mr-1 animate-spin" /> Menjana...</> : <><Sparkles className="w-3.5 h-3.5 mr-1" /> Jana Laporan AI</>}
+        <Button onClick={handleRefresh} disabled={generating} className="bg-[#133E30] hover:bg-[#1A5240] text-white font-semibold text-xs rounded-xl h-9 px-4 whitespace-nowrap">
+          {generating ? <><Loader2 className="w-3.5 h-3.5 mr-1.5 animate-spin" /> Menjana...</> : <><Sparkles className="w-3.5 h-3.5 mr-1.5" /> Jana Laporan AI</>}
         </Button>
       </div>
     );
@@ -98,21 +98,21 @@ export default function SukuAIInsights({ childId }) {
   return (
     <div className="space-y-3">
       {/* Header */}
-      <div className="flex items-center justify-between bg-gradient-to-r from-indigo-600 to-purple-600 rounded-2xl p-3 shadow-sm">
-        <div className="flex items-center gap-2">
-          <div className="text-xl">🐢</div>
-          <div>
-            <h2 className="text-xs font-black text-white">Suku AI Learning Insights</h2>
-            <p className="text-[9px] text-indigo-100 font-medium">Analisis pembelajaran diberkuasa AI</p>
+      <div className="flex items-center justify-between gap-3 bg-[#133E30] border border-[#1E5845] rounded-2xl p-3.5 shadow-[0_1px_2px_rgba(16,38,31,0.06)]">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <div className="text-xl shrink-0">🐢</div>
+          <div className="min-w-0">
+            <h2 className="font-heading text-sm font-bold text-white truncate">Suku AI Learning Insights</h2>
+            <p className="text-xs text-[#D6E5DD] font-medium truncate">Analisis pembelajaran diberkuasa AI</p>
           </div>
         </div>
         <Button
           onClick={handleRefresh}
           disabled={generating}
           variant="outline"
-          className="h-8 text-[10px] font-bold rounded-xl bg-white/10 border-white/20 text-white hover:bg-white/20"
+          className="h-8 px-3 text-xs font-semibold rounded-xl bg-white/10 border-white/20 text-white hover:bg-white/20 whitespace-nowrap shrink-0"
         >
-          {generating ? <Loader2 className="w-3 h-3 mr-1 animate-spin" /> : <RefreshCw className="w-3 h-3 mr-1" />}
+          {generating ? <Loader2 className="w-3.5 h-3.5 mr-1.5 animate-spin" /> : <RefreshCw className="w-3.5 h-3.5 mr-1.5" />}
           {generating ? "Menjana..." : "Segar"}
         </Button>
       </div>

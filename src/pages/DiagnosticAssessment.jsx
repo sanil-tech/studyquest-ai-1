@@ -320,19 +320,19 @@ export default function DiagnosticAssessment() {
 
   if (phase === "saving") {
     return (
-      <div className="min-h-screen bg-gradient-to-b from-emerald-900 via-green-900 to-stone-950 flex items-center justify-center">
+      <div className="min-h-screen bg-[#F7F8F4] flex items-center justify-center">
         <div className="text-center space-y-4">
           {saving ? (
             <>
-              <Loader2 className="w-12 h-12 text-amber-400 animate-spin mx-auto" />
-              <p className="text-sm font-black text-emerald-200">
+              <Loader2 className="w-10 h-10 text-[#133E30] animate-spin mx-auto" />
+              <p className="text-sm font-semibold text-[#3C544B]">
                 Suku sedang menyimpan keputusan kamu...
               </p>
             </>
           ) : (
             <>
-              <PartyPopper className="w-16 h-16 text-amber-400 mx-auto" />
-              <p className="text-lg font-black text-white">Misi Selesai! 🎉</p>
+              <PartyPopper className="w-14 h-14 text-[#D97706] mx-auto" />
+              <p className="font-heading text-lg font-bold text-[#10261F]">Misi Selesai!</p>
             </>
           )}
         </div>
@@ -340,20 +340,19 @@ export default function DiagnosticAssessment() {
     );
   }
 
-  const moduleGradient = currentModule.id === "membaca"
-    ? "from-emerald-500 to-green-500"
-    : currentModule.id === "menulis"
-    ? "from-blue-500 to-indigo-500"
-    : "from-amber-500 to-orange-500";
+  const moduleAccentBar = currentModule.id === "mengira"
+    ? "bg-[#D97706]"
+    : "bg-[#133E30]";
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-emerald-900 via-green-900 to-stone-950 font-body text-stone-100 pb-24">
+    <div className="min-h-screen bg-[#F7F8F4] font-body text-[#10261F] pb-24">
       <div className="max-w-2xl mx-auto px-4 py-6 space-y-5">
         {/* Top Bar */}
         <div className="flex items-center justify-between">
           <button
             onClick={() => navigate("/dashboard")}
-            className="p-2.5 bg-stone-800 hover:bg-stone-700 text-stone-300 rounded-2xl transition-all border border-stone-600 active:scale-95"
+            className="p-2.5 bg-white hover:bg-[#EFF4F0] text-[#3C544B] rounded-xl transition-colors border border-[#DEE3D8]"
+            aria-label="Tutup diagnostik"
           >
             <X className="w-5 h-5" />
           </button>
@@ -361,23 +360,23 @@ export default function DiagnosticAssessment() {
             {DIAGNOSTIC_MODULES_META.map((mod, i) => (
               <div
                 key={mod.id}
-                className={`h-2.5 rounded-full transition-all ${
-                  i === moduleIndex ? "bg-amber-400 w-10" : i < moduleIndex ? "bg-emerald-500 w-6" : "bg-stone-700 w-4"
+                className={`h-2 rounded-full transition-all ${
+                  i === moduleIndex ? "bg-[#133E30] w-10" : i < moduleIndex ? "bg-emerald-600 w-6" : "bg-[#DEE3D8] w-4"
                 }`}
               />
             ))}
           </div>
-          <span className="text-xs font-black text-stone-400">
+          <span className="text-xs font-bold text-[#586D65] tabular-metric">
             {moduleIndex + 1}/{DIAGNOSTIC_MODULES_META.length}
           </span>
         </div>
 
         {/* Suku Mascot */}
-        <div className="flex items-center gap-3 bg-stone-900/60 border-2 border-stone-700 rounded-3xl p-3">
-          <div className="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-2xl shrink-0">
+        <div className="flex items-center gap-3 bg-white border border-[#DEE3D8] rounded-2xl p-3.5 shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
+          <div className="w-11 h-11 rounded-xl bg-[#EDF4F0] border border-[#D4E2DA] flex items-center justify-center text-2xl shrink-0">
             🐢
           </div>
-          <p className="text-xs sm:text-sm font-bold text-emerald-200 leading-snug">
+          <p className="text-xs sm:text-sm font-semibold text-[#10261F] leading-snug">
             {phase === "module_intro" && `Mari kita mulakan Modul ${currentModule.title}! Suku akan bantu kamu.`}
             {phase === "questioning" && currentLayer === "screening" && `Saringan Kemahiran! Jawab soalan dengan tenang ya.`}
             {phase === "investigation_intro" && `Suku jumpa beberapa kemahiran yang perlu diterokai! Mari siasat bersama!`}
@@ -394,31 +393,31 @@ export default function DiagnosticAssessment() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
-              className="bg-stone-900/80 rounded-3xl p-6 border-2 border-stone-700 shadow-xl text-center space-y-4"
+              className="bg-white rounded-2xl p-6 border border-[#DEE3D8] shadow-[0_1px_2px_rgba(16,38,31,0.04)] text-center space-y-4"
             >
-              <div className="text-6xl">{currentModule.icon}</div>
+              <div className="text-5xl">{currentModule.icon}</div>
               <div>
-                <h2 className="text-xl font-black text-white">{currentModule.title}</h2>
-                <p className="text-sm text-stone-400 mt-1">{currentModule.subtitle}</p>
+                <h2 className="font-heading text-xl font-bold text-[#10261F]">{currentModule.title}</h2>
+                <p className="text-sm text-[#586D65] mt-1">{currentModule.subtitle}</p>
               </div>
-              <div className="bg-stone-800/60 rounded-2xl p-4 space-y-2">
-                <p className="text-xs font-black text-stone-400 uppercase tracking-wider">Kemahiran yang akan diterokai:</p>
+              <div className="bg-[#F7F8F4] border border-[#DEE3D8] rounded-xl p-4 space-y-2">
+                <p className="text-xs font-bold text-[#586D65] uppercase tracking-wider">Kemahiran yang akan diterokai:</p>
                 {currentModule.skills.map((skill) => (
-                  <div key={skill} className="flex items-center gap-2 text-left">
-                    <span className="text-sm">{currentModule.skillDisplayNames[skill]}</span>
+                  <div key={skill} className="flex items-center gap-2 text-left text-sm text-[#10261F]">
+                    <span>{currentModule.skillDisplayNames[skill]}</span>
                   </div>
                 ))}
               </div>
-              <div className="bg-amber-500/10 border border-amber-500/30 rounded-2xl p-3">
-                <p className="text-[11px] text-amber-200 font-bold">
-                  🧠 Suku akan mulakan dengan Saringan ringkas, kemudian beri soalan khas jika perlu!
+              <div className="bg-amber-50 border border-amber-200 rounded-xl p-3">
+                <p className="text-xs text-[#92400E] font-medium">
+                  Suku akan mulakan dengan Saringan ringkas, kemudian beri soalan khas jika perlu!
                 </p>
               </div>
               <button
                 onClick={startModule}
-                className={`w-full py-3.5 bg-gradient-to-r ${moduleGradient} text-stone-950 font-black text-base rounded-2xl border-b-4 border-black/30 active:translate-y-1 transition-all`}
+                className="w-full py-3.5 bg-[#133E30] hover:bg-[#1A5240] text-white font-semibold text-sm rounded-xl transition-colors"
               >
-                Mula Modul {currentModule.title}! 🚀
+                Mula Modul {currentModule.title}!
               </button>
             </motion.div>
           )}
@@ -427,32 +426,32 @@ export default function DiagnosticAssessment() {
           {phase === "investigation_intro" && (
             <motion.div
               key={`inv-${moduleIndex}`}
-              initial={{ opacity: 0, scale: 0.9 }}
+              initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.9 }}
-              className="bg-stone-900/80 rounded-3xl p-6 border-2 border-amber-500/40 shadow-xl text-center space-y-4"
+              exit={{ opacity: 0, scale: 0.96 }}
+              className="bg-white rounded-2xl p-6 border border-[#DEE3D8] shadow-[0_1px_2px_rgba(16,38,31,0.04)] text-center space-y-4"
             >
               <motion.div
-                initial={{ scale: 0 }}
+                initial={{ scale: 0.8 }}
                 animate={{ scale: 1 }}
-                transition={{ delay: 0.2, type: "spring", stiffness: 200 }}
+                transition={{ delay: 0.15, type: "spring", stiffness: 200 }}
               >
-                <div className="w-16 h-16 mx-auto rounded-full bg-amber-500/20 border-2 border-amber-400/40 flex items-center justify-center">
-                  <Search className="w-8 h-8 text-amber-400" />
+                <div className="w-14 h-14 mx-auto rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center">
+                  <Search className="w-7 h-7 text-[#D97706]" />
                 </div>
               </motion.div>
               <div>
-                <h2 className="text-lg font-black text-white">Siasatan Kemahiran</h2>
-                <p className="text-sm text-stone-400 mt-1">
+                <h2 className="font-heading text-lg font-bold text-[#10261F]">Siasatan Kemahiran</h2>
+                <p className="text-sm text-[#586D65] mt-1">
                   Suku jumpa {weakSkillCount} kemahiran yang perlu diterokai lebih mendalam.
                   Mari buat beberapa soalan khusus!
                 </p>
               </div>
               <button
                 onClick={startInvestigation}
-                className={`w-full py-3.5 bg-gradient-to-r ${moduleGradient} text-stone-950 font-black text-base rounded-2xl border-b-4 border-black/30 active:translate-y-1 transition-all flex items-center justify-center gap-2`}
+                className="w-full py-3.5 bg-[#133E30] hover:bg-[#1A5240] text-white font-semibold text-sm rounded-xl transition-colors flex items-center justify-center gap-2"
               >
-                <Brain className="w-5 h-5" />
+                <Brain className="w-4 h-4 text-[#FBBF24]" />
                 Mula Siasatan!
               </button>
             </motion.div>
@@ -465,20 +464,20 @@ export default function DiagnosticAssessment() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="bg-stone-900/80 rounded-3xl p-5 border-2 border-stone-700 shadow-xl"
+              className="bg-white rounded-2xl p-5 border border-[#DEE3D8] shadow-[0_1px_2px_rgba(16,38,31,0.04)]"
             >
               <div className="mb-4 text-center">
-                <span className="text-[10px] font-black text-stone-500 uppercase tracking-widest">
+                <span className="text-[11px] font-semibold text-[#586D65] uppercase tracking-wider">
                   {currentModule.icon} {currentModule.title} · {currentLayer === "screening" ? "Saringan" : "Siasatan"}
                 </span>
-                <p className="text-sm font-bold text-stone-300 mt-0.5">
+                <p className="text-sm font-bold text-[#10261F] mt-0.5 tabular-metric">
                   Soalan {questionIndex + 1} / {currentQuestions.length}
                 </p>
               </div>
               {/* Progress bar */}
-              <div className="h-1.5 bg-stone-800 rounded-full mb-4 overflow-hidden">
+              <div className="h-2 bg-[#E5EBE3] rounded-full mb-4 overflow-hidden">
                 <motion.div
-                  className={`h-full bg-gradient-to-r ${moduleGradient}`}
+                  className={`h-full ${moduleAccentBar}`}
                   initial={{ width: 0 }}
                   animate={{ width: `${((questionIndex + 1) / currentQuestions.length) * 100}%` }}
                 />
@@ -500,25 +499,25 @@ export default function DiagnosticAssessment() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
-              className="bg-stone-900/80 rounded-3xl p-6 border-2 border-stone-700 shadow-xl space-y-5"
+              className="bg-white rounded-2xl p-6 border border-[#DEE3D8] shadow-[0_1px_2px_rgba(16,38,31,0.04)] space-y-5"
             >
               <div className="text-center space-y-2">
-                <Trophy className="w-14 h-14 text-amber-400 mx-auto" />
-                <h2 className="text-xl font-black text-white">Modul {currentModule.title} Selesai!</h2>
+                <Trophy className="w-12 h-12 text-[#D97706] mx-auto" />
+                <h2 className="font-heading text-xl font-bold text-[#10261F]">Modul {currentModule.title} Selesai!</h2>
               </div>
 
-              <div className={`bg-gradient-to-br ${moduleGradient} rounded-2xl p-5 text-center border-2 ${currentModule.borderColor}`}>
+              <div className="bg-[#133E30] rounded-2xl p-5 text-center text-white">
                 <div className="text-3xl mb-1">{getMasteryEmoji(lastModuleResult.mastery)}</div>
-                <p className="text-xs font-bold text-white/80 uppercase tracking-wider">Tahap {currentModule.title}</p>
-                <p className="text-3xl font-black text-white mt-1">{lastModuleResult.level}/{currentModule.levelMax}</p>
-                <p className="text-sm font-bold text-white/90 mt-1">{getMasteryLabel(lastModuleResult.mastery)}</p>
-                <p className="text-xs text-white/60 mt-1">Skor: {lastModuleResult.score}%</p>
+                <p className="text-xs font-semibold text-[#A7C4B7] uppercase tracking-wider">Tahap {currentModule.title}</p>
+                <p className="text-3xl font-extrabold text-white mt-1 tabular-metric">{lastModuleResult.level}/{currentModule.levelMax}</p>
+                <p className="text-sm font-semibold text-[#FBBF24] mt-1">{getMasteryLabel(lastModuleResult.mastery)}</p>
+                <p className="text-xs text-white/75 mt-1 tabular-metric">Skor: {lastModuleResult.score}%</p>
               </div>
 
               {weakSkillCount > 0 && (
-                <div className="bg-amber-500/10 border border-amber-500/30 rounded-2xl p-3 flex items-center gap-2">
-                  <Search className="w-4 h-4 text-amber-400 shrink-0" />
-                  <p className="text-[11px] text-amber-200 font-bold">
+                <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 flex items-center gap-2.5">
+                  <Search className="w-4 h-4 text-[#D97706] shrink-0" />
+                  <p className="text-xs text-[#92400E] font-medium">
                     Suku beri {weakSkillCount} soalan siasatan untuk kenal pasti kemahiran kamu dengan lebih tepat!
                   </p>
                 </div>
@@ -526,16 +525,16 @@ export default function DiagnosticAssessment() {
 
               <button
                 onClick={handleNextModule}
-                className="w-full py-3.5 bg-amber-500 hover:bg-amber-400 text-stone-950 font-black text-base rounded-2xl border-b-4 border-amber-700 active:translate-y-1 transition-all flex items-center justify-center gap-2"
+                className="w-full py-3.5 bg-[#133E30] hover:bg-[#1A5240] text-white font-semibold text-sm rounded-xl transition-colors flex items-center justify-center gap-2"
               >
                 {moduleIndex + 1 < DIAGNOSTIC_MODULES_META.length ? (
                   <>
                     Teruskan ke Modul {DIAGNOSTIC_MODULES_META[moduleIndex + 1].title}
-                    <ChevronRight className="w-5 h-5" />
+                    <ChevronRight className="w-4 h-4" />
                   </>
                 ) : (
                   <>
-                    <Trophy className="w-5 h-5" />
+                    <Trophy className="w-4 h-4 text-[#FBBF24]" />
                     Lihat Keputusan Saya!
                   </>
                 )}

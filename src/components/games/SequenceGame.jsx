@@ -62,32 +62,30 @@ export default function SequenceGame({ gameData, onComplete }) {
   };
 
   if (correctOrder.length === 0) {
-    return <div className="text-center py-8 text-stone-500 text-sm">Data urutan tidak dijumpai.</div>;
+    return <div className="text-center py-8 text-[#586D65] text-sm">Data urutan tidak dijumpai.</div>;
   }
 
   const remaining = shuffled.filter((s) => !arranged.find((a) => a.originalIdx === s.originalIdx));
 
   return (
     <div className="space-y-5">
-      {/* Progress */}
       <div className="flex items-center gap-2">
-        <div className="flex-1 h-3 bg-stone-200 rounded-full overflow-hidden">
+        <div className="flex-1 h-2.5 bg-[#EAEFE7] rounded-full overflow-hidden">
           <div
-            className="h-full bg-emerald-500 rounded-full transition-all duration-500"
+            className="h-full bg-[#133E30] rounded-full transition-all duration-500"
             style={{ width: `${(arranged.length / correctOrder.length) * 100}%` }}
           />
         </div>
-        <span className="text-xs font-black text-emerald-700">{arranged.length}/{correctOrder.length}</span>
+        <span className="text-xs font-bold text-[#133E30] tabular-metric">{arranged.length}/{correctOrder.length}</span>
       </div>
 
-      {/* Arranged sequence */}
-      <div className="bg-stone-50 rounded-2xl p-4 border-2 border-dashed border-stone-300 min-h-[80px]">
-        <p className="text-xs font-bold text-stone-500 mb-2 text-center">
-          {order === "ascending" ? "📈 Susun dari kecil ke besar" : "📉 Susun dari besar ke kecil"}
+      <div className="bg-[#F7F8F4] rounded-2xl p-4 border border-dashed border-[#D4E2DA] min-h-[80px]">
+        <p className="text-xs font-semibold text-[#586D65] mb-2 text-center">
+          {order === "ascending" ? "Susun dari kecil ke besar" : "Susun dari besar ke kecil"}
         </p>
         <div className="flex flex-wrap gap-2 justify-center items-center min-h-[50px]">
           {arranged.length === 0 ? (
-            <span className="text-xs text-stone-400">Ketik item di bawah untuk susun...</span>
+            <span className="text-xs text-[#637870]">Ketik item di bawah untuk susun...</span>
           ) : (
             arranged.map((item, idx) => (
               <motion.div
@@ -96,18 +94,17 @@ export default function SequenceGame({ gameData, onComplete }) {
                 animate={{ scale: 1, opacity: 1 }}
                 className="flex items-center gap-2"
               >
-                <span className="text-xs font-black text-emerald-500">{idx + 1}.</span>
-                <span className="px-3 py-2 bg-emerald-100 border-2 border-emerald-300 rounded-xl text-sm font-black text-emerald-800 flex items-center gap-1">
+                <span className="text-xs font-bold text-[#133E30] tabular-metric">{idx + 1}.</span>
+                <span className="px-3 py-1.5 bg-[#EDF4F0] border border-[#D4E2DA] rounded-xl text-sm font-bold text-[#133E30] flex items-center gap-1">
                   <CheckCircle2 className="w-3.5 h-3.5" /> {item.value}
                 </span>
-                {idx < arranged.length - 1 && <span className="text-stone-300">→</span>}
+                {idx < arranged.length - 1 && <span className="text-[#637870]">→</span>}
               </motion.div>
             ))
           )}
         </div>
       </div>
 
-      {/* Available items */}
       <div className="flex flex-wrap gap-2 justify-center min-h-[50px]">
         <AnimatePresence>
           {remaining.map((item) => (
@@ -117,10 +114,10 @@ export default function SequenceGame({ gameData, onComplete }) {
               animate={{ scale: 1 }}
               exit={{ scale: 0 }}
               onClick={() => handleClick(item)}
-              className={`px-4 py-2.5 rounded-xl border-2 text-sm font-black transition-all active:scale-95 ${
+              className={`px-4 py-2 rounded-xl border text-sm font-bold transition-colors ${
                 wrongIdx === item.originalIdx
-                  ? "bg-rose-100 border-rose-400 text-rose-700 animate-pulse"
-                  : "bg-white border-stone-200 text-stone-700 hover:border-emerald-300 hover:scale-105"
+                  ? "bg-rose-50 border-rose-300 text-rose-800"
+                  : "bg-white border-[#DEE3D8] text-[#10261F] hover:bg-[#EFF4F0] hover:border-[#133E30]/40"
               }`}
             >
               {item.value}
@@ -129,8 +126,8 @@ export default function SequenceGame({ gameData, onComplete }) {
         </AnimatePresence>
       </div>
 
-      <p className="text-center text-xs text-stone-500 font-medium">
-        👆 Ketik item mengikut urutan {order === "ascending" ? "menaik" : "menurun"}!
+      <p className="text-center text-xs text-[#586D65] font-medium">
+        Ketik item mengikut urutan {order === "ascending" ? "menaik" : "menurun"}.
       </p>
     </div>
   );

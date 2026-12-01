@@ -7,7 +7,7 @@ import BrandMark from "@/components/BrandMark";
 import {
   FileText, Crown, Loader2, LogOut, ArrowRight, Sparkles,
   Layers, Target, Eye, BookOpen, Scale, Footprints, Lightbulb,
-  GraduationCap, Compass, BarChart3
+  GraduationCap, Compass
 } from "lucide-react";
 import { useToast } from "@/components/ui/use-toast";
 import { useAuth } from "@/lib/AuthContext";
@@ -19,26 +19,32 @@ function ToolCard({ icon: Icon, title, description, to, navigate, primary = fals
       onClick={() => navigate(to)}
       className={`group text-left p-5 rounded-2xl border transition-colors w-full flex items-start gap-4 ${
         primary
-          ? "bg-[#152B23] border-[#2A5948] hover:border-[#34D399]/70"
-          : "bg-[#121C19] border-[#1F2E29] hover:border-[#2F4A40]"
+          ? "bg-[#133E30] border-[#1A5240] text-white hover:bg-[#164737]"
+          : "bg-white border-[#DEE3D8] hover:border-[#B6C8BC] shadow-[0_1px_2px_rgba(16,38,31,0.04)]"
       }`}
     >
       <div
         className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
           primary
             ? "bg-[#F59E0B] text-[#10261F]"
-            : "bg-[#1A2924] text-[#34D399] border border-[#263C34]"
+            : "bg-[#EAF3EE] text-[#133E30] border border-[#CFE0D7]"
         }`}
       >
         <Icon className="w-5 h-5" />
       </div>
       <div className="flex-1 min-w-0">
-        <h3 className="font-heading text-sm font-bold text-[#F4F7F4] group-hover:text-white">
+        <h3 className={`font-heading text-sm font-bold ${primary ? "text-white" : "text-[#10261F]"}`}>
           {title}
         </h3>
-        <p className="text-xs text-[#8FA89F] mt-1 leading-relaxed">{description}</p>
+        <p className={`text-xs mt-1 leading-relaxed ${primary ? "text-[#CDE0D8]" : "text-[#586D65]"}`}>
+          {description}
+        </p>
       </div>
-      <ArrowRight className="w-4 h-4 text-[#6B847B] group-hover:text-[#F59E0B] group-hover:translate-x-0.5 transition-all shrink-0 mt-1" />
+      <ArrowRight
+        className={`w-4 h-4 group-hover:translate-x-0.5 transition-all shrink-0 mt-1 ${
+          primary ? "text-[#FBBF24]" : "text-[#7A8F87] group-hover:text-[#133E30]"
+        }`}
+      />
     </button>
   );
 }
@@ -264,8 +270,8 @@ export default function AdminDashboard() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#0B1210] text-[#E8F0EC]">
-        <Loader2 className="w-7 h-7 text-[#34D399] animate-spin" />
+      <div className="min-h-screen flex items-center justify-center bg-[#F7F8F4] text-[#10261F]">
+        <Loader2 className="w-7 h-7 text-[#133E30] animate-spin" />
       </div>
     );
   }
@@ -316,32 +322,54 @@ export default function AdminDashboard() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#0B1210] text-[#EFF4F0] font-body pb-16">
-      {/* Studio Top Bar */}
-      <header className="bg-[#101916]/95 border-b border-[#1F2E29] backdrop-blur-md sticky top-0 z-30">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-4 min-w-0">
-            <BrandMark variant="dark" subtitle="Studio Pentadbir Kurikulum" />
+    <div className="min-h-screen bg-[#F7F8F4] text-[#10261F] font-body pb-16">
+      {/* Unified 3-Zone Top Bar */}
+      <header className="bg-white/95 border-b border-[#DEE3D8] backdrop-blur-md sticky top-0 z-30">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-6">
+          <div className="flex items-center gap-3 shrink-0">
+            <BrandMark variant="light" subtitle="Studio Pentadbir" />
           </div>
 
-          <div className="flex items-center gap-3 shrink-0">
+          <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-[#586D65]">
+            <button
+              type="button"
+              onClick={() => navigate("/admin/content-studio")}
+              className="hover:text-[#10261F] hover:underline underline-offset-8 decoration-[#133E30] transition-colors whitespace-nowrap shrink-0"
+            >
+              Studio Kandungan
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate("/admin/textbooks")}
+              className="hover:text-[#10261F] hover:underline underline-offset-8 decoration-[#133E30] transition-colors whitespace-nowrap shrink-0"
+            >
+              Buku Teks
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate("/admin/premium-access")}
+              className="hover:text-[#10261F] hover:underline underline-offset-8 decoration-[#133E30] transition-colors whitespace-nowrap shrink-0"
+            >
+              Akses Premium
+            </button>
             <button
               type="button"
               onClick={() => navigate("/teacher")}
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold text-[#A7BDB5] hover:text-white hover:bg-[#182520] transition-colors whitespace-nowrap"
+              className="hover:text-[#10261F] hover:underline underline-offset-8 decoration-[#133E30] transition-colors whitespace-nowrap shrink-0"
             >
-              <BarChart3 className="w-3.5 h-3.5" />
-              <span>Portal Guru</span>
+              Portal Guru
             </button>
+          </nav>
 
-            <span className="hidden md:inline text-xs text-[#7F988F] max-w-[160px] truncate">
+          <div className="flex items-center gap-3 shrink-0">
+            <span className="hidden lg:inline text-xs text-[#637870] max-w-[160px] truncate">
               {admin?.full_name || admin?.email || "Pentadbir"}
             </span>
 
             <button
               type="button"
               onClick={handleLogout}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold text-[#A7BDB5] hover:text-rose-300 hover:bg-[#1B2622] transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-[#586D65] hover:text-rose-700 hover:bg-rose-50 transition-colors whitespace-nowrap"
             >
               <LogOut className="w-4 h-4" />
               <span>Log Keluar</span>
@@ -351,17 +379,17 @@ export default function AdminDashboard() {
       </header>
 
       <main className="max-w-6xl mx-auto px-4 sm:px-6 py-7 space-y-7 text-left">
-        {/* 1. HERO WORKSPACE PANEL */}
-        <section className="rounded-2xl bg-[#121E1A] border border-[#243931] p-6 sm:p-8 space-y-6">
+        {/* 1. HERO WORKSPACE PANEL (Signature Deep Forest Emerald) */}
+        <section className="rounded-2xl bg-[#133E30] border border-[#1E5442] text-white p-6 sm:p-8 space-y-6 shadow-[0_1px_2px_rgba(16,38,31,0.08)]">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="space-y-2 max-w-2xl">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#34D399]">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#FBBF24]">
                 Enjin Penulisan Misi DSKP · 9-Langkah &amp; 4-CPA
               </p>
               <h1 className="font-heading text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
                 Studio Kandungan Kurikulum StudyQuest
               </h1>
-              <p className="text-sm text-[#9DB4AC] leading-relaxed">
+              <p className="text-sm text-[#D1E3DC] leading-relaxed">
                 Jana, semak, dan terbitkan modul pembelajaran KSSR &amp; KSSM mengikut Kod Standard Pembelajaran (SP), mod pedagogi Dual-Engine, dan struktur 4 blok CPA.
               </p>
             </div>
@@ -378,24 +406,24 @@ export default function AdminDashboard() {
           </div>
 
           {/* SP Coverage Progress Bar */}
-          <div className="pt-5 border-t border-[#1F312A] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="pt-5 border-t border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
-              <span className="inline-flex items-center gap-1.5 text-[#9DB4AC] font-medium">
-                <Target className="w-4 h-4 text-[#F59E0B]" />
+              <span className="inline-flex items-center gap-1.5 text-[#D1E3DC] font-medium">
+                <Target className="w-4 h-4 text-[#FBBF24]" />
                 Liputan Taksonomi DSKP
               </span>
               <span className="font-mono font-bold text-white tabular-metric">
                 {stats.lessonsCount} / {totalTaxonomySPs} SP ({spCoveragePct}%)
               </span>
-              <span className="text-[#4F685F]">·</span>
-              <span className="text-[#9DB4AC] tabular-metric">
+              <span className="text-white/40">·</span>
+              <span className="text-[#CDE0D8] tabular-metric">
                 {stats.topicsCount} topik · {stats.usersCount} pengguna
               </span>
             </div>
 
-            <div className="w-full sm:w-56 bg-[#0B1210] rounded-full h-2 overflow-hidden border border-[#1F312A]">
+            <div className="w-full sm:w-56 bg-[#0C2920] rounded-full h-2 overflow-hidden border border-white/10">
               <div
-                className="bg-[#34D399] h-full rounded-full transition-all duration-700"
+                className="bg-[#F59E0B] h-full rounded-full transition-all duration-700"
                 style={{ width: `${spCoveragePct}%` }}
               />
             </div>
@@ -407,78 +435,78 @@ export default function AdminDashboard() {
           <button
             type="button"
             onClick={() => handleOpenDrillDownModal("JUNIOR")}
-            className="text-left p-5 bg-[#121C19] border border-[#1F2E29] hover:border-[#34D399]/60 rounded-2xl space-y-3 transition-colors group"
+            className="text-left p-5 bg-white border border-[#DEE3D8] hover:border-[#133E30]/50 rounded-2xl space-y-3 transition-colors group shadow-[0_1px_2px_rgba(16,38,31,0.04)]"
           >
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-[#163028] text-[#34D399] flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-[#EAF3EE] border border-[#CFE0D7] text-[#133E30] flex items-center justify-center shrink-0">
                   <Compass className="w-5 h-5" />
                 </div>
                 <div>
-                  <h2 className="font-heading text-base font-bold text-white">
+                  <h2 className="font-heading text-base font-bold text-[#10261F]">
                     Mod Enjin Junior
                   </h2>
-                  <p className="text-xs text-[#8FA89F]">Prasekolah hingga Tahun 3 · Suku Penyu</p>
+                  <p className="text-xs text-[#586D65]">Prasekolah hingga Tahun 3 · Suku Penyu</p>
                 </div>
               </div>
-              <span className="font-mono text-lg font-bold text-[#34D399] tabular-metric">
+              <span className="font-mono text-lg font-bold text-[#133E30] tabular-metric">
                 {stats.juniorCount}
               </span>
             </div>
 
-            <p className="text-xs text-[#9DB4AC] leading-relaxed">
+            <p className="text-xs text-[#586D65] leading-relaxed">
               Pedagogi Konkrit–Pictorial–Abstrak (CPA) dengan penceritaan visual dan bimbingan berperingkat.
             </p>
 
-            <div className="pt-3 border-t border-[#1C2A25] flex items-center justify-between text-xs font-semibold text-[#C8DBD3]">
+            <div className="pt-3 border-t border-[#E6EBE1] flex items-center justify-between text-xs font-semibold text-[#133E30]">
               <span>Lihat senarai misi Junior</span>
-              <Eye className="w-3.5 h-3.5 text-[#34D399] group-hover:translate-x-0.5 transition-transform" />
+              <Eye className="w-3.5 h-3.5 text-[#133E30] group-hover:translate-x-0.5 transition-transform" />
             </div>
           </button>
 
           <button
             type="button"
             onClick={() => handleOpenDrillDownModal("SENIOR")}
-            className="text-left p-5 bg-[#121C19] border border-[#1F2E29] hover:border-[#F59E0B]/60 rounded-2xl space-y-3 transition-colors group"
+            className="text-left p-5 bg-white border border-[#DEE3D8] hover:border-[#D97706]/60 rounded-2xl space-y-3 transition-colors group shadow-[0_1px_2px_rgba(16,38,31,0.04)]"
           >
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-[#2B2313] text-[#F59E0B] flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200 text-[#B45309] flex items-center justify-center shrink-0">
                   <GraduationCap className="w-5 h-5" />
                 </div>
                 <div>
-                  <h2 className="font-heading text-base font-bold text-white">
+                  <h2 className="font-heading text-base font-bold text-[#10261F]">
                     Mod Enjin Senior
                   </h2>
-                  <p className="text-xs text-[#8FA89F]">Tahun 4 hingga Menengah · Ejen Suku</p>
+                  <p className="text-xs text-[#586D65]">Tahun 4 hingga Menengah · Ejen Suku</p>
                 </div>
               </div>
-              <span className="font-mono text-lg font-bold text-[#F59E0B] tabular-metric">
+              <span className="font-mono text-lg font-bold text-[#B45309] tabular-metric">
                 {stats.seniorCount}
               </span>
             </div>
 
-            <p className="text-xs text-[#9DB4AC] leading-relaxed">
+            <p className="text-xs text-[#586D65] leading-relaxed">
               Pemikiran abstrak, penyelesaian masalah KBAT, dan kuiz formatif berpandukan PBD TP1–TP6.
             </p>
 
-            <div className="pt-3 border-t border-[#1C2A25] flex items-center justify-between text-xs font-semibold text-[#C8DBD3]">
+            <div className="pt-3 border-t border-[#E6EBE1] flex items-center justify-between text-xs font-semibold text-[#B45309]">
               <span>Lihat senarai misi Senior</span>
-              <Eye className="w-3.5 h-3.5 text-[#F59E0B] group-hover:translate-x-0.5 transition-transform" />
+              <Eye className="w-3.5 h-3.5 text-[#B45309] group-hover:translate-x-0.5 transition-transform" />
             </div>
           </button>
         </section>
 
         {/* 3. MICRO CPA BLOCK DISTRIBUTION */}
-        <section className="p-6 bg-[#121C19] border border-[#1F2E29] rounded-2xl space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#1D2B26]">
+        <section className="p-6 bg-white border border-[#DEE3D8] rounded-2xl space-y-4 shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#E6EBE1]">
             <div className="flex items-center gap-2.5">
-              <Layers className="w-4 h-4 text-[#34D399]" />
-              <h2 className="font-heading text-base font-bold text-white">
+              <Layers className="w-4 h-4 text-[#133E30]" />
+              <h2 className="font-heading text-base font-bold text-[#10261F]">
                 Taburan 4-Blok Micro CPA
               </h2>
             </div>
-            <span className="text-xs text-[#8FA89F]">Fasa Engagement</span>
+            <span className="text-xs text-[#586D65]">Fasa Engagement</span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
@@ -487,19 +515,19 @@ export default function AdminDashboard() {
                 key={cpa.type}
                 type="button"
                 onClick={() => handleOpenDrillDownModal(`CPA_${cpa.type}`)}
-                className="text-left p-4 bg-[#0D1512] border border-[#1E2D27] hover:border-[#34D399]/60 rounded-xl space-y-2.5 transition-colors group"
+                className="text-left p-4 bg-[#F7F8F4] border border-[#DEE3D8] hover:border-[#133E30]/50 hover:bg-[#EFF4F0] rounded-xl space-y-2.5 transition-colors group"
               >
                 <div className="flex items-center justify-between">
-                  <cpa.icon className="w-4 h-4 text-[#34D399]" />
-                  <span className="font-mono text-base font-bold text-white tabular-metric">
+                  <cpa.icon className="w-4 h-4 text-[#133E30]" />
+                  <span className="font-mono text-base font-bold text-[#10261F] tabular-metric">
                     {cpa.count}
                   </span>
                 </div>
                 <div>
-                  <p className="text-xs font-bold text-[#EFF4F0] group-hover:text-[#34D399] transition-colors">
+                  <p className="text-xs font-bold text-[#10261F] group-hover:text-[#133E30] transition-colors">
                     {cpa.label}
                   </p>
-                  <p className="text-[11px] text-[#849E95] mt-0.5 leading-relaxed">
+                  <p className="text-[11px] text-[#586D65] mt-0.5 leading-relaxed">
                     {cpa.desc}
                   </p>
                 </div>
@@ -509,12 +537,12 @@ export default function AdminDashboard() {
         </section>
 
         {/* 4. 9-STEP MACRO JOURNEY COMPLETENESS */}
-        <section className="p-6 bg-[#121C19] border border-[#1F2E29] rounded-2xl space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#1D2B26]">
-            <h2 className="font-heading text-base font-bold text-white">
+        <section className="p-6 bg-white border border-[#DEE3D8] rounded-2xl space-y-4 shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#E6EBE1]">
+            <h2 className="font-heading text-base font-bold text-[#10261F]">
               Kelengkapan Aliran 9-Langkah Pelajaran
             </h2>
-            <span className="text-xs text-[#8FA89F] tabular-metric">
+            <span className="text-xs text-[#586D65] tabular-metric">
               Audit merentas {stats.lessonsCount} modul
             </span>
           </div>
@@ -525,15 +553,15 @@ export default function AdminDashboard() {
               return (
                 <div
                   key={s.num}
-                  className="p-3 bg-[#0D1512] border border-[#1E2D27] rounded-xl text-center space-y-1.5"
+                  className="p-3 bg-[#F7F8F4] border border-[#DEE3D8] rounded-xl text-center space-y-1.5"
                 >
-                  <span className="font-mono text-[10px] text-[#7D978E] block tabular-metric">
+                  <span className="font-mono text-[10px] text-[#637870] block tabular-metric">
                     0{s.num}
                   </span>
-                  <span className="text-[11px] font-semibold text-[#E8F0EC] block truncate">
+                  <span className="text-[11px] font-semibold text-[#10261F] block truncate">
                     {s.label}
                   </span>
-                  <span className="font-mono text-xs font-bold text-[#34D399] block tabular-metric">
+                  <span className="font-mono text-xs font-bold text-[#133E30] block tabular-metric">
                     {pct}%
                   </span>
                 </div>
@@ -544,7 +572,7 @@ export default function AdminDashboard() {
 
         {/* 5. MANAGEMENT TOOLS */}
         <section className="space-y-3.5">
-          <h2 className="font-heading text-base font-bold text-[#E8F0EC]">
+          <h2 className="font-heading text-base font-bold text-[#10261F]">
             Alat Pengurusan Kurikulum
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">

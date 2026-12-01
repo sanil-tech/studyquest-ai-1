@@ -53,14 +53,14 @@ export default function ParentMissionLauncher({ studentId, weaknesses = [], onMi
   };
 
   return (
-    <div className="p-5 bg-gradient-to-br from-cyan-950/40 via-stone-900 to-amber-950/40 border border-cyan-500/30 rounded-3xl space-y-3 text-left shadow-xl">
-      <div className="flex items-center gap-2">
-        <span className="text-2xl">🐢</span>
+    <div className="p-5 bg-[#EDF4F0] border border-[#D4E2DA] rounded-2xl space-y-3 text-left shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
+      <div className="flex items-center gap-3">
+        <span className="text-2xl shrink-0">🐢</span>
         <div>
-          <h3 className="text-xs font-black text-cyan-300 uppercase tracking-wider">
+          <h3 className="font-heading text-sm font-bold text-[#10261F]">
             Tugaskan Misi Latihan Tambahan
           </h3>
-          <p className="text-[11px] text-stone-300 font-bold">
+          <p className="text-xs text-[#3C544B] font-medium">
             Suku mengesyorkan: "{targetWeakness.skill} memerlukan bimbingan tambahan"
           </p>
         </div>
@@ -69,14 +69,14 @@ export default function ParentMissionLauncher({ studentId, weaknesses = [], onMi
       <Button
         onClick={handleAssignMission}
         disabled={loading}
-        className="w-full h-11 bg-cyan-500 hover:bg-cyan-400 text-stone-950 font-black text-xs rounded-xl border-b-4 border-cyan-700 active:translate-y-0.5 transition-all flex items-center justify-center gap-2"
+        className="w-full h-10 bg-[#133E30] hover:bg-[#1A5240] text-white font-semibold text-xs rounded-xl transition-colors flex items-center justify-center gap-2 whitespace-nowrap"
       >
         {loading ? (
           <Loader2 className="w-4 h-4 animate-spin" />
         ) : (
           <>
-            <Zap className="w-4 h-4" />
-            <span>Tugaskan Misi Latihan Adaptif ({targetWeakness.skill})</span>
+            <Zap className="w-4 h-4 text-amber-300 shrink-0" />
+            <span className="truncate">Tugaskan Misi Latihan Adaptif ({targetWeakness.skill})</span>
           </>
         )}
       </Button>

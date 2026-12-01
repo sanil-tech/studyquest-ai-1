@@ -14,12 +14,12 @@ const BatchGenerationRunner = ({ onBatchUpdate }) => {
 
   const getStatusStyle = (status) => {
     switch (status) {
-      case 'RESOURCE_LIBRARY': return { color: 'text-emerald-400', bg: 'bg-emerald-500/10', icon: <Save className="w-4 h-4" /> };
-      case 'APPROVED': return { color: 'text-indigo-400', bg: 'bg-indigo-500/10', icon: <CheckCircle2 className="w-4 h-4" /> };
-      case 'QUALITY_CHECK': return { color: 'text-amber-400', bg: 'bg-amber-500/10', icon: <Clock className="w-4 h-4" /> };
-      case 'GENERATING': return { color: 'text-blue-400', bg: 'bg-blue-500/10', icon: <Loader2 className="w-4 h-4 animate-spin" /> };
-      case 'REJECTED': return { color: 'text-rose-400', bg: 'bg-rose-500/10', icon: <AlertCircle className="w-4 h-4" /> };
-      default: return { color: 'text-stone-500', bg: 'bg-stone-900', icon: <FileText className="w-4 h-4" /> }; // MISSING
+      case 'RESOURCE_LIBRARY': return { color: 'text-[#133E30]', icon: <Save className="w-4 h-4" /> };
+      case 'APPROVED': return { color: 'text-[#133E30]', icon: <CheckCircle2 className="w-4 h-4" /> };
+      case 'QUALITY_CHECK': return { color: 'text-amber-800', icon: <Clock className="w-4 h-4" /> };
+      case 'GENERATING': return { color: 'text-amber-800', icon: <Loader2 className="w-4 h-4 animate-spin" /> };
+      case 'REJECTED': return { color: 'text-rose-700', icon: <AlertCircle className="w-4 h-4" /> };
+      default: return { color: 'text-[#637870]', icon: <FileText className="w-4 h-4" /> };
     }
   };
 
@@ -51,24 +51,26 @@ const BatchGenerationRunner = ({ onBatchUpdate }) => {
 
   if (!config) return null;
 
+  const isAllDone = batchItems.every(i => i.status === 'RESOURCE_LIBRARY' || i.status === 'REJECTED');
+
   return (
-    <div className="bg-stone-900 border border-stone-800 rounded-3xl p-6">
-      <div className="flex justify-between items-center mb-6">
+    <div className="bg-white border border-[#DEE3D8] rounded-2xl p-6 shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
+      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-6">
         <div>
-          <h3 className="text-lg font-black text-white flex items-center gap-2">
-            <PlayCircle className="w-5 h-5 text-emerald-400" /> Batch Runner
+          <h3 className="text-lg font-heading font-bold text-[#10261F] flex items-center gap-2">
+            <PlayCircle className="w-5 h-5 text-[#133E30]" /> Batch Runner
           </h3>
-          <p className="text-sm text-stone-400">Executing {config.batch_id} ({config.subject} {config.year})</p>
+          <p className="text-sm text-[#586D65]">Executing {config.batch_id} ({config.subject} {config.year})</p>
         </div>
         <button
           onClick={handleRunBatch}
-          disabled={isRunning || batchItems.every(i => i.status === 'RESOURCE_LIBRARY' || i.status === 'REJECTED')}
-          className={`px-6 py-2.5 rounded-xl font-bold flex items-center gap-2 transition-all ${
+          disabled={isRunning || isAllDone}
+          className={`px-5 py-2.5 rounded-xl font-semibold flex items-center gap-2 transition-colors whitespace-nowrap shrink-0 ${
             isRunning 
-              ? 'bg-emerald-600/50 text-white cursor-wait' 
-              : batchItems.every(i => i.status === 'RESOURCE_LIBRARY' || i.status === 'REJECTED')
-                ? 'bg-stone-800 text-stone-500 cursor-not-allowed'
-                : 'bg-emerald-600 hover:bg-emerald-500 text-white shadow-[0_0_20px_rgba(16,185,129,0.3)]'
+              ? 'bg-[#133E30]/70 text-white cursor-wait' 
+              : isAllDone
+                ? 'bg-[#EAEFE7] text-[#637870] cursor-not-allowed'
+                : 'bg-[#133E30] hover:bg-[#1A5240] text-white'
           }`}
         >
           {isRunning ? <><Loader2 className="w-4 h-4 animate-spin" /> Processing...</> : <><PlayCircle className="w-4 h-4" /> Start Pipeline</>}
@@ -79,22 +81,25 @@ const BatchGenerationRunner = ({ onBatchUpdate }) => {
         {batchItems.map(item => {
           const style = getStatusStyle(item.status);
           return (
-            <div key={item.sp_code} className="bg-stone-950 border border-stone-800 rounded-xl p-4 flex justify-between items-center transition-colors hover:border-stone-700">
+            <div key={item.sp_code} className="bg-[#F7F8F4] border border-[#DEE3D8] rounded-xl p-4 flex justify-between items-center gap-4 transition-colors hover:border-[#C2CCC0]">
               <div>
-                <div className="flex items-center gap-2 mb-1">
-                  <span className="text-[10px] uppercase font-bold text-stone-400 bg-stone-900 px-2 py-0.5 rounded border border-stone-800">
+                <div className="flex items-center gap-2 mb-1 text-xs text-[#586D65] tabular-metric">
+                  <span className="font-semibold text-[#133E30]">
                     SP {item.sp_code}
                   </span>
                   {item.lesson_id && (
-                    <span className="text-[10px] text-stone-500 font-mono">{item.lesson_id}</span>
+                    <>
+                      <span aria-hidden="true">·</span>
+                      <span className="font-mono text-[#637870]">{item.lesson_id}</span>
+                    </>
                   )}
                 </div>
-                <div className="text-sm font-bold text-stone-200">{item.topic}</div>
+                <div className="text-sm font-semibold text-[#10261F]">{item.topic}</div>
               </div>
               
-              <div className={`flex items-center gap-2 px-3 py-1.5 rounded-lg border border-transparent ${style.bg} ${style.color}`}>
+              <div className={`flex items-center gap-1.5 text-xs font-semibold whitespace-nowrap ${style.color}`}>
                 {style.icon}
-                <span className="text-xs font-bold uppercase tracking-wider">{item.status.replace('_', ' ')}</span>
+                <span>{item.status.replace('_', ' ')}</span>
               </div>
             </div>
           );

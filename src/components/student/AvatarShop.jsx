@@ -53,27 +53,26 @@ export default function AvatarShop({
 
   return (
     <Dialog open onOpenChange={onClose}>
-      <DialogContent className="max-w-lg">
+      <DialogContent className="max-w-lg bg-white border-[#DEE3D8]">
         <DialogHeader>
-          <DialogTitle className="flex items-center justify-between text-lg font-black text-stone-800">
-            <span>🛍️ Kedai Avatar</span>
-            <span className="flex items-center gap-1.5 bg-amber-100 text-amber-700 px-3 py-1.5 rounded-full text-sm font-black">
-              <Coins className="w-4 h-4" />
+          <DialogTitle className="flex items-center justify-between text-lg font-bold font-heading text-[#10261F]">
+            <span>Kedai Avatar</span>
+            <span className="flex items-center gap-1.5 bg-amber-50 border border-amber-200 text-amber-800 px-3 py-1 rounded-xl text-xs font-bold tabular-metric">
+              <Coins className="w-3.5 h-3.5" />
               {walletBalance} Syiling
             </span>
           </DialogTitle>
         </DialogHeader>
 
-        {/* Slot Tabs */}
-        <div className="flex gap-2 mb-3">
+        <div className="flex gap-2 mb-3 p-1 bg-[#F7F8F4] rounded-xl border border-[#DEE3D8]">
           {SLOTS.map((slot) => (
             <button
               key={slot}
               onClick={() => setActiveSlot(slot)}
-              className={`flex-1 py-2.5 rounded-xl font-black text-sm transition-all ${
+              className={`flex-1 py-2 rounded-lg font-semibold text-xs transition-colors whitespace-nowrap ${
                 activeSlot === slot
-                  ? "bg-emerald-500 text-white shadow-md"
-                  : "bg-stone-100 text-stone-500"
+                  ? "bg-[#133E30] text-white"
+                  : "text-[#586D65] hover:text-[#10261F]"
               }`}
             >
               {SLOT_LABELS[slot]}
@@ -81,7 +80,6 @@ export default function AvatarShop({
           ))}
         </div>
 
-        {/* Items Grid */}
         <div className="grid grid-cols-3 gap-3 max-h-[380px] overflow-y-auto pr-1">
           {itemsBySlot[activeSlot].map((item) => {
             const owned = ownedItems.includes(item.id);
@@ -91,20 +89,20 @@ export default function AvatarShop({
             return (
               <motion.div
                 key={item.id}
-                whileHover={{ scale: 1.03 }}
-                className={`p-3 rounded-2xl border-2 text-center transition-all ${
+                whileHover={{ scale: 1.02 }}
+                className={`p-3 rounded-2xl border text-center transition-colors ${
                   equipped
-                    ? "border-emerald-400 bg-emerald-50"
+                    ? "border-[#133E30] bg-[#EDF4F0]"
                     : owned
-                      ? "border-blue-200 bg-blue-50"
-                      : "border-stone-200 bg-white"
+                      ? "border-[#D4E2DA] bg-[#F7F8F4]"
+                      : "border-[#DEE3D8] bg-white"
                 }`}
               >
                 <div className="text-4xl mb-1.5">{item.emoji}</div>
-                <p className="text-xs font-black text-stone-800 leading-tight">
+                <p className="text-xs font-bold text-[#10261F] leading-tight">
                   {item.name}
                 </p>
-                <p className="text-[9px] text-stone-400 mb-2 leading-tight">
+                <p className="text-[11px] text-[#586D65] mb-2 leading-tight">
                   {item.description}
                 </p>
 
@@ -113,7 +111,7 @@ export default function AvatarShop({
                     onClick={() => handleEquip(item)}
                     disabled={busy === item.id}
                     size="sm"
-                    className="w-full bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-black"
+                    className="w-full bg-[#133E30] hover:bg-[#1A5240] text-white text-xs font-semibold rounded-xl whitespace-nowrap"
                   >
                     <Check className="w-3 h-3 mr-1" /> Dipakai
                   </Button>
@@ -122,7 +120,8 @@ export default function AvatarShop({
                     onClick={() => handleEquip(item)}
                     disabled={busy === item.id}
                     size="sm"
-                    className="w-full bg-blue-500 hover:bg-blue-600 text-white text-xs font-black"
+                    variant="outline"
+                    className="w-full bg-white hover:bg-[#EFF4F0] border-[#DEE3D8] text-[#133E30] text-xs font-semibold rounded-xl whitespace-nowrap"
                   >
                     {busy === item.id ? "..." : "Pakai"}
                   </Button>
@@ -131,10 +130,10 @@ export default function AvatarShop({
                     onClick={() => handleBuy(item)}
                     disabled={!canAfford || busy === item.id}
                     size="sm"
-                    className={`w-full text-xs font-black ${
+                    className={`w-full text-xs font-semibold rounded-xl tabular-metric whitespace-nowrap ${
                       canAfford
-                        ? "bg-amber-400 hover:bg-amber-300 text-stone-900"
-                        : "bg-stone-200 text-stone-400"
+                        ? "bg-amber-500 hover:bg-amber-400 text-[#10261F]"
+                        : "bg-[#EAEFE7] text-[#637870]"
                     }`}
                   >
                     {busy === item.id ? (
@@ -155,9 +154,8 @@ export default function AvatarShop({
           })}
         </div>
 
-        {/* Footer hint */}
-        <p className="text-[10px] text-center text-stone-400 font-bold mt-2">
-          Beli item guna Syiling Emas, lepas tu pakai pada avatar kamu! 💚
+        <p className="text-xs text-center text-[#586D65] font-medium mt-2">
+          Beli item guna Syiling Emas, kemudian pakai pada avatar kamu.
         </p>
       </DialogContent>
     </Dialog>

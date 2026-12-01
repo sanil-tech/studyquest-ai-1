@@ -4,7 +4,7 @@ import { base44 } from "@/api/base44Client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Mail, ArrowLeft, Loader2 } from "lucide-react";
+import { Mail, ArrowLeft, Loader2, CheckCircle2 } from "lucide-react";
 import AuthLayout from "@/components/AuthLayout";
 
 export default function ForgotPassword() {
@@ -16,9 +16,9 @@ export default function ForgotPassword() {
     e.preventDefault();
     setLoading(true);
     try {
-      await base44.auth.resetPasswordRequest(email);
+      await base44.auth.resetPasswordRequest(email.trim());
     } catch {
-      // Always show success regardless
+      // Sentiasa paparkan mesej pengesahan yang selamat
     } finally {
       setLoading(false);
       setSent(true);
@@ -27,46 +27,61 @@ export default function ForgotPassword() {
 
   return (
     <AuthLayout
-      icon={Mail}
-      title="Reset password"
-      subtitle="We'll send you a link to reset it"
+      title="Tetapkan semula kata laluan"
+      subtitle="Masukkan alamat e-mel anda untuk menerima pautan tetapan semula kata laluan."
       footer={
-        <Link to="/login" className="text-primary font-medium hover:underline">
-          <ArrowLeft className="w-3 h-3 inline mr-1" />Back to log in
+        <Link
+          to="/login"
+          className="inline-flex items-center text-sm font-semibold text-[#133E30] hover:underline"
+        >
+          <ArrowLeft className="w-4 h-4 mr-1.5" />
+          Kembali ke Log Masuk
         </Link>
       }
     >
       {sent ? (
-        <p className="text-sm text-foreground text-center">
-          If an account exists with that email, you'll receive a password reset link shortly.
-        </p>
+        <div className="p-4 rounded-xl bg-[#EDF4F0] border border-[#D4E2DA] text-center space-y-2">
+          <CheckCircle2 className="w-8 h-8 text-[#133E30] mx-auto" />
+          <p className="text-sm font-semibold text-[#10261F]">
+            Pautan telah dihantar
+          </p>
+          <p className="text-xs text-[#3C544B] leading-relaxed">
+            Jika akaun wujud dengan e-mel tersebut, anda akan menerima pautan tetapan semula kata laluan sebentar lagi.
+          </p>
+        </div>
       ) : (
         <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="space-y-2">
-            <Label htmlFor="email">Email address</Label>
+          <div className="space-y-1.5">
+            <Label htmlFor="email" className="text-xs font-semibold text-[#2E433B]">
+              Alamat E-mel
+            </Label>
             <div className="relative">
-              <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" aria-hidden="true" />
+              <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#7A8F87]" aria-hidden="true" />
               <Input
                 id="email"
                 type="email"
                 autoComplete="email"
                 autoFocus
-                placeholder="you@example.com"
+                placeholder="nama@contoh.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="pl-10 h-12"
+                className="pl-10 h-11 rounded-xl border-[#D5DDD0] focus-visible:ring-[#133E30]"
                 required
               />
             </div>
           </div>
-          <Button type="submit" className="w-full h-12 font-medium" disabled={loading}>
+          <Button
+            type="submit"
+            className="w-full h-11 font-semibold text-sm rounded-xl bg-[#133E30] hover:bg-[#1B5441] text-white"
+            disabled={loading}
+          >
             {loading ? (
               <>
                 <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                Sending...
+                Menghantar pautan...
               </>
             ) : (
-              "Send reset link"
+              "Hantar Pautan Tetapan Semula"
             )}
           </Button>
         </form>

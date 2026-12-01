@@ -46,8 +46,8 @@ export default function RoleSetup() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-primary" />
+      <div className="min-h-screen bg-[#F7F8F4] flex items-center justify-center">
+        <Loader2 className="w-8 h-8 animate-spin text-[#133E30]" />
       </div>
     );
   }
@@ -63,75 +63,73 @@ export default function RoleSetup() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-pink-50 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-[#F7F8F4] text-[#10261F] flex items-center justify-center p-4">
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
-        className="w-full max-w-md"
+        className="w-full max-w-md bg-white border border-[#DEE3D8] rounded-2xl p-6 sm:p-8 shadow-[0_1px_2px_rgba(16,38,31,0.04)]"
       >
-        <div className="text-center space-y-8">
+        <div className="text-center space-y-6">
           {error && (
-            <div className="p-3 rounded-lg bg-destructive/10 text-destructive text-sm">{error}</div>
+            <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-sm font-medium">{error}</div>
           )}
           <div>
-            <h1 className="text-3xl font-heading font-bold text-foreground">Welcome to StudyQuest! 🎉</h1>
-            <p className="text-muted-foreground mt-2">Choose your role to get started.</p>
+            <h1 className="text-2xl font-heading font-bold text-[#10261F]">Selamat Datang ke StudyQuest</h1>
+            <p className="text-sm text-[#586D65] mt-1.5">Pilih peranan anda untuk bermula.</p>
           </div>
 
-          <div className="space-y-4">
+          <div className="space-y-3">
             <button
               onClick={() => setSelectedRole("parent")}
               disabled={saving}
-              className={`w-full p-4 rounded-2xl border-2 transition-all flex items-start gap-4 text-left ${
+              className={`w-full p-4 rounded-2xl border transition-all flex items-start gap-4 text-left ${
                 selectedRole === "parent"
-                  ? "border-accent bg-accent/5 shadow-lg"
-                  : "border-border hover:border-accent/30 hover:shadow-md"
+                  ? "border-[#133E30] bg-[#EDF4F0] ring-1 ring-[#133E30]"
+                  : "border-[#DEE3D8] bg-white hover:border-[#133E30]/40 hover:bg-[#F7F8F4]"
               }`}
             >
-              <div className="w-12 h-12 rounded-xl bg-pink-100 flex items-center justify-center shrink-0">
-                <Users className="w-6 h-6 text-accent" />
+              <div className="w-11 h-11 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center shrink-0">
+                <Users className="w-5 h-5 text-amber-700" />
               </div>
-              <div className="flex-1">
-                <span className="font-heading font-semibold block">I am a Parent</span>
-                <span className="text-sm text-muted-foreground">Create and manage child accounts for learners under 13</span>
+              <div className="flex-1 min-w-0">
+                <span className="font-heading font-semibold text-[#10261F] block">Ibu Bapa / Penjaga</span>
+                <span className="text-xs text-[#586D65] mt-0.5 block">Urus akaun pembelajaran anak-anak berumur bawah 13 tahun</span>
               </div>
-              {selectedRole === "parent" && <CheckCircle2 className="w-5 h-5 text-primary shrink-0" />}
+              {selectedRole === "parent" && <CheckCircle2 className="w-5 h-5 text-[#133E30] shrink-0 mt-0.5" />}
             </button>
 
             <button
               onClick={() => setSelectedRole("student")}
               disabled={saving}
-              className={`w-full p-4 rounded-2xl border-2 transition-all flex items-start gap-4 text-left ${
+              className={`w-full p-4 rounded-2xl border transition-all flex items-start gap-4 text-left ${
                 selectedRole === "student"
-                  ? "border-primary bg-primary/5 shadow-lg"
-                  : "border-border hover:border-primary/30 hover:shadow-md"
+                  ? "border-[#133E30] bg-[#EDF4F0] ring-1 ring-[#133E30]"
+                  : "border-[#DEE3D8] bg-white hover:border-[#133E30]/40 hover:bg-[#F7F8F4]"
               }`}
             >
-              <div className="w-12 h-12 rounded-xl bg-indigo-100 flex items-center justify-center shrink-0">
-                <GraduationCap className="w-6 h-6 text-primary" />
+              <div className="w-11 h-11 rounded-xl bg-[#EDF4F0] border border-[#D4E2DA] flex items-center justify-center shrink-0">
+                <GraduationCap className="w-5 h-5 text-[#133E30]" />
               </div>
-              <div className="flex-1">
-                <span className="font-heading font-semibold block">I am a Student</span>
-                <span className="text-sm text-muted-foreground">For students aged 13+ who want to manage their own learning</span>
+              <div className="flex-1 min-w-0">
+                <span className="font-heading font-semibold text-[#10261F] block">Pelajar</span>
+                <span className="text-xs text-[#586D65] mt-0.5 block">Untuk pelajar berumur 13 tahun ke atas yang mengurus pembelajaran sendiri</span>
               </div>
-              {selectedRole === "student" && <CheckCircle2 className="w-5 h-5 text-primary shrink-0" />}
+              {selectedRole === "student" && <CheckCircle2 className="w-5 h-5 text-[#133E30] shrink-0 mt-0.5" />}
             </button>
-
-
           </div>
 
           <button
             onClick={handleConfirm}
             disabled={!selectedRole || saving}
-            className="w-full h-12 rounded-xl bg-primary text-white font-semibold disabled:opacity-50 hover:bg-primary/90 transition-colors flex items-center justify-center"
+            className="w-full h-11 rounded-xl bg-[#133E30] hover:bg-[#1A5240] text-white text-sm font-semibold disabled:opacity-50 transition-colors flex items-center justify-center whitespace-nowrap"
           >
             {saving ? (
               <>
                 <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                Setting up...
+                Menyimpan...
               </>
             ) : (
-              "Continue 🚀"
+              "Teruskan"
             )}
           </button>
         </div>

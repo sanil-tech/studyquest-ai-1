@@ -7,7 +7,7 @@ import { TrendingUp, TrendingDown, Minus, BookOpen } from "lucide-react";
 export default function MasteryProgressCard({ masteryOverview = [] }) {
   if (!masteryOverview.length) {
     return (
-      <div className="p-6 bg-stone-900/80 border border-stone-800 rounded-3xl text-center text-stone-400 font-bold text-xs">
+      <div className="p-6 bg-white border border-[#DEE3D8] rounded-2xl text-center text-[#586D65] font-medium text-xs shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
         Belum ada data penguasaan penilaian anak direkodkan.
       </div>
     );
@@ -15,8 +15,8 @@ export default function MasteryProgressCard({ masteryOverview = [] }) {
 
   return (
     <div className="space-y-3 text-left">
-      <h3 className="text-sm font-black text-amber-300 uppercase tracking-wider px-1 flex items-center gap-2">
-        <BookOpen className="w-4 h-4 text-amber-400" /> Ringkasan Penguasaan Subjek & TP
+      <h3 className="font-heading text-sm font-bold text-[#10261F] px-1 flex items-center gap-2">
+        <BookOpen className="w-4 h-4 text-[#133E30]" /> Ringkasan Penguasaan Subjek &amp; TP
       </h3>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -28,46 +28,47 @@ export default function MasteryProgressCard({ masteryOverview = [] }) {
           return (
             <div
               key={idx}
-              className="p-4 bg-stone-900/90 border border-stone-800 rounded-2xl space-y-3 hover:border-amber-500/30 transition-all shadow-md"
+              className="p-4 bg-white border border-[#DEE3D8] rounded-2xl space-y-3 hover:border-[#8BB5A2] transition-colors shadow-[0_1px_2px_rgba(16,38,31,0.04)]"
             >
-              <div className="flex items-center justify-between">
-                <div>
-                  <h4 className="text-sm font-black text-white">{item.subject}</h4>
-                  <p className="text-[11px] font-bold text-stone-400">{item.skill}</p>
+              <div className="flex items-start justify-between gap-2">
+                <div className="min-w-0">
+                  <h4 className="font-heading text-sm font-bold text-[#10261F] truncate">{item.subject}</h4>
+                  <p className="text-xs font-medium text-[#586D65] truncate">{item.skill}</p>
                 </div>
-                <div className="flex items-center gap-1.5">
-                  <span className="px-2.5 py-1 bg-cyan-950 text-cyan-300 border border-cyan-500/30 text-[10px] font-black rounded-lg">
-                    TP{item.tp_level}
-                  </span>
+                <div className="flex items-center gap-1.5 text-xs font-semibold whitespace-nowrap shrink-0">
+                  <span className="text-[#10261F] tabular-metric">TP{item.tp_level}</span>
+                  <span aria-hidden="true" className="text-[#586D65]">·</span>
                   <span
-                    className={`px-2 py-1 text-[10px] font-black rounded-lg border flex items-center gap-1 uppercase ${
+                    className={`inline-flex items-center gap-1 ${
                       isImproving
-                        ? "bg-emerald-950/80 text-emerald-300 border-emerald-500/30"
+                        ? "text-[#133E30]"
                         : isDeclining
-                        ? "bg-rose-950/80 text-rose-300 border-rose-500/30"
-                        : "bg-amber-950/80 text-amber-300 border-amber-500/30"
+                        ? "text-rose-700"
+                        : "text-amber-800"
                     }`}
                   >
                     {isImproving ? (
-                      <><TrendingUp className="w-3 h-3 text-emerald-400" /> Meningkat</>
+                      <><TrendingUp className="w-3.5 h-3.5" /> Meningkat</>
                     ) : isDeclining ? (
-                      <><TrendingDown className="w-3 h-3 text-rose-400" /> Perlu Sokongan</>
+                      <><TrendingDown className="w-3.5 h-3.5" /> Perlu Sokongan</>
                     ) : (
-                      <><Minus className="w-3 h-3 text-amber-400" /> Stabil</>
+                      <><Minus className="w-3.5 h-3.5" /> Stabil</>
                     )}
                   </span>
                 </div>
               </div>
 
               {/* Progress Bar */}
-              <div className="space-y-1">
-                <div className="flex items-center justify-between text-[11px] font-black">
-                  <span className="text-stone-400">Tahap Penguasaan</span>
-                  <span className="text-amber-300">{score}%</span>
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between text-xs font-semibold">
+                  <span className="text-[#586D65]">Tahap Penguasaan</span>
+                  <span className="text-[#10261F] tabular-metric">{score}%</span>
                 </div>
-                <div className="w-full h-2.5 bg-stone-950 rounded-full overflow-hidden border border-stone-800 p-0.5">
+                <div className="w-full h-2 bg-[#EAEFE7] rounded-full overflow-hidden">
                   <div
-                    className="h-full bg-gradient-to-r from-amber-500 to-cyan-400 rounded-full transition-all duration-500"
+                    className={`h-full rounded-full transition-all duration-500 ${
+                      isDeclining ? "bg-amber-600" : "bg-[#133E30]"
+                    }`}
                     style={{ width: `${score}%` }}
                   />
                 </div>

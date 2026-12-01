@@ -165,24 +165,24 @@ export default function DiagnosticVoiceQuestion({ question, questionNumber, tota
           <div
             key={i}
             className={`h-2 rounded-full transition-all duration-300 ${
-              i < questionNumber ? "bg-emerald-500 w-8" : i === questionNumber - 1 ? "bg-amber-400 w-8" : "bg-stone-700 w-4"
+              i < questionNumber ? "bg-[#133E30] w-8" : i === questionNumber - 1 ? "bg-[#F59E0B] w-8" : "bg-[#DEE3D8] w-4"
             }`}
           />
         ))}
       </div>
 
-      <p className="text-center text-xs font-black text-stone-400 uppercase tracking-widest">
-        Soalan {questionNumber} / {totalQuestions} · 🎤 Bacaan Suara
+      <p className="text-center text-xs font-semibold text-[#586D65] tabular-metric">
+        Soalan {questionNumber} / {totalQuestions} · Bacaan Suara
       </p>
 
       {/* Question + display */}
       <div className="text-center space-y-3 py-2">
-        <p className="text-lg font-black text-white">{question.question}</p>
+        <p className="font-heading text-lg font-bold text-[#10261F]">{question.question}</p>
         {question.display && (
           <motion.div
-            initial={{ scale: 0.8 }}
+            initial={{ scale: 0.9 }}
             animate={{ scale: 1 }}
-            className="text-5xl sm:text-6xl font-black text-amber-300 py-6 min-h-[80px] flex items-center justify-center"
+            className="font-heading text-5xl sm:text-6xl font-bold text-[#133E30] py-6 min-h-[80px] flex items-center justify-center bg-[#F7F8F4] border border-[#DEE3D8] rounded-2xl"
           >
             {question.display}
           </motion.div>
@@ -192,14 +192,14 @@ export default function DiagnosticVoiceQuestion({ question, questionNumber, tota
       {/* TTS — auto-plays example, replay button */}
       <div className="flex items-center justify-center">
         {loadingAudio ? (
-          <div className="flex items-center gap-2 text-xs font-bold text-stone-400">
-            <div className="w-4 h-4 border-2 border-stone-500 border-t-stone-300 rounded-full animate-spin" />
+          <div className="flex items-center gap-2 text-xs font-semibold text-[#586D65]">
+            <div className="w-4 h-4 border-2 border-[#D4E2DA] border-t-[#133E30] rounded-full animate-spin" />
             Sediakan suara...
           </div>
         ) : audioUrl ? (
           <button
             onClick={playAudio}
-            className="flex items-center gap-2 bg-blue-500/20 border-2 border-blue-400/40 text-blue-300 font-black px-4 py-2.5 rounded-2xl text-sm active:scale-95 transition-all"
+            className="flex items-center gap-2 bg-[#EDF4F0] border border-[#D4E2DA] hover:bg-[#E1ECE6] text-[#133E30] font-semibold px-4 py-2 rounded-xl text-sm transition-colors whitespace-nowrap"
           >
             <RotateCw className="w-4 h-4" /> Dengar Lagi
           </button>
@@ -211,44 +211,44 @@ export default function DiagnosticVoiceQuestion({ question, questionNumber, tota
         <div className="flex flex-col items-center gap-3">
           {analyzing ? (
             <>
-              <div className="w-24 h-24 rounded-full flex items-center justify-center border-4 bg-purple-500 border-purple-300">
-                <Sparkles className="w-10 h-10 text-white animate-pulse" />
+              <div className="w-20 h-20 rounded-full flex items-center justify-center bg-[#EDF4F0] border border-[#D4E2DA]">
+                <Sparkles className="w-8 h-8 text-[#133E30] animate-pulse" />
               </div>
-              <p className="text-sm font-bold text-purple-300">
-                ✨ Suku sedang analisis bacaan kamu...
+              <p className="text-sm font-semibold text-[#133E30]">
+                Suku sedang menganalisis bacaan kamu...
               </p>
             </>
           ) : (
             <>
               <motion.button
                 onClick={recording ? stopRecording : startRecording}
-                whileTap={{ scale: 0.95 }}
+                whileTap={{ scale: 0.97 }}
                 disabled={transcribing}
-                className={`w-24 h-24 rounded-full flex items-center justify-center border-4 transition-all ${
+                className={`w-20 h-20 rounded-full flex items-center justify-center border-2 transition-colors shadow-sm ${
                   recording
-                    ? "bg-rose-500 border-rose-300 animate-pulse"
+                    ? "bg-rose-600 border-rose-300 animate-pulse"
                     : transcribing
-                      ? "bg-stone-700 border-stone-600"
-                      : "bg-emerald-500 border-emerald-300 hover:bg-emerald-400"
+                      ? "bg-[#EFF4F0] border-[#DEE3D8]"
+                      : "bg-[#133E30] border-[#1E5845] hover:bg-[#1A5240]"
                 }`}
               >
                 {transcribing ? (
-                  <Loader2 className="w-10 h-10 text-white animate-spin" />
+                  <Loader2 className="w-8 h-8 text-[#133E30] animate-spin" />
                 ) : recording ? (
-                  <Square className="w-8 h-8 text-white" />
+                  <Square className="w-7 h-7 text-white" />
                 ) : (
-                  <Mic className="w-10 h-10 text-white" />
+                  <Mic className="w-8 h-8 text-white" />
                 )}
               </motion.button>
-              <p className="text-sm font-bold text-stone-400">
+              <p className="text-sm font-semibold text-[#3C544B] text-center">
                 {transcribing
-                  ? "⏳ Suku sedang semak bacaan kamu..."
+                  ? "Suku sedang menyemak bacaan kamu..."
                   : recording
-                    ? "🎙️ Sila baca sekarang... (Tekan untuk berhenti)"
-                    : "Tekan butang dan baca dengan kuat"}
+                    ? "Sila baca sekarang... (Tekan untuk berhenti)"
+                    : "Tekan butang dan baca dengan jelas"}
               </p>
               {micError && (
-                <p className="text-xs text-amber-400 font-bold text-center max-w-xs">
+                <p className="text-xs text-[#B45309] font-semibold text-center max-w-xs">
                   Tidak dapat akses mikrofon. Gunakan mod manual di bawah.
                 </p>
               )}
@@ -259,21 +259,21 @@ export default function DiagnosticVoiceQuestion({ question, questionNumber, tota
 
       {/* Manual mode */}
       {manualMode && !showResult && (
-        <div className="bg-stone-800/60 rounded-2xl p-4 text-center">
-          <p className="text-sm font-bold text-stone-300 mb-3">Adakah pelajar membaca dengan betul?</p>
-          <p className="text-2xl font-black text-amber-300 mb-4">"{question.display}"</p>
+        <div className="bg-[#F7F8F4] border border-[#DEE3D8] rounded-2xl p-5 text-center">
+          <p className="text-sm font-semibold text-[#3C544B] mb-2">Adakah pelajar membaca dengan betul?</p>
+          <p className="font-heading text-2xl font-bold text-[#133E30] mb-4">"{question.display}"</p>
           <div className="grid grid-cols-2 gap-3">
             <button
               onClick={handleManualYes}
-              className="py-4 bg-emerald-500 text-stone-950 font-black rounded-xl border-b-4 border-emerald-700 active:translate-y-1 transition-all"
+              className="py-3 bg-[#133E30] hover:bg-[#1A5240] text-white font-semibold rounded-xl transition-colors"
             >
-              ✅ Ya, Betul
+              Ya, Betul
             </button>
             <button
               onClick={handleManualNo}
-              className="py-4 bg-rose-500 text-white font-black rounded-xl border-b-4 border-rose-700 active:translate-y-1 transition-all"
+              className="py-3 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-semibold rounded-xl transition-colors"
             >
-              ❌ Belum Tepat
+              Belum Tepat
             </button>
           </div>
         </div>
@@ -288,57 +288,57 @@ export default function DiagnosticVoiceQuestion({ question, questionNumber, tota
             className="space-y-3"
           >
             {transcript && (
-              <div className="bg-stone-800/60 rounded-2xl p-3 text-center">
-                <p className="text-[10px] font-black text-stone-500 uppercase tracking-wider mb-1">Kamu sebut:</p>
-                <p className="text-sm font-bold text-stone-300">"{transcript}"</p>
+              <div className="bg-[#F7F8F4] border border-[#DEE3D8] rounded-xl p-3 text-center">
+                <p className="text-xs font-medium text-[#586D65] mb-1">Kamu sebut:</p>
+                <p className="text-sm font-semibold text-[#10261F]">"{transcript}"</p>
               </div>
             )}
 
             {/* AI Analysis scores */}
-            <div className="grid grid-cols-3 gap-2">
-              <div className="bg-stone-800/60 rounded-xl p-2.5 text-center">
-                <p className="text-[10px] font-bold text-stone-500 uppercase">Sebutan</p>
-                <p className={`text-lg font-black ${aiAnalysis.pronunciation_accuracy >= 70 ? "text-emerald-400" : "text-amber-400"}`}>
+            <div className="grid grid-cols-3 gap-2.5">
+              <div className="bg-[#F7F8F4] border border-[#DEE3D8] rounded-xl p-3 text-center">
+                <p className="text-xs font-medium text-[#586D65]">Sebutan</p>
+                <p className={`text-lg font-bold tabular-metric mt-0.5 ${aiAnalysis.pronunciation_accuracy >= 70 ? "text-[#133E30]" : "text-[#B45309]"}`}>
                   {aiAnalysis.pronunciation_accuracy || 0}%
                 </p>
               </div>
-              <div className="bg-stone-800/60 rounded-xl p-2.5 text-center">
-                <p className="text-[10px] font-bold text-stone-500 uppercase">Kefasihan</p>
-                <p className={`text-lg font-black ${aiAnalysis.fluency_score >= 70 ? "text-emerald-400" : "text-amber-400"}`}>
+              <div className="bg-[#F7F8F4] border border-[#DEE3D8] rounded-xl p-3 text-center">
+                <p className="text-xs font-medium text-[#586D65]">Kefasihan</p>
+                <p className={`text-lg font-bold tabular-metric mt-0.5 ${aiAnalysis.fluency_score >= 70 ? "text-[#133E30]" : "text-[#B45309]"}`}>
                   {aiAnalysis.fluency_score || 0}%
                 </p>
               </div>
-              <div className="bg-stone-800/60 rounded-xl p-2.5 text-center">
-                <p className="text-[10px] font-bold text-stone-500 uppercase">Keyakinan</p>
-                <p className={`text-lg font-black ${aiAnalysis.confidence >= 70 ? "text-emerald-400" : "text-amber-400"}`}>
+              <div className="bg-[#F7F8F4] border border-[#DEE3D8] rounded-xl p-3 text-center">
+                <p className="text-xs font-medium text-[#586D65]">Keyakinan</p>
+                <p className={`text-lg font-bold tabular-metric mt-0.5 ${aiAnalysis.confidence >= 70 ? "text-[#133E30]" : "text-[#B45309]"}`}>
                   {aiAnalysis.confidence || 0}%
                 </p>
               </div>
             </div>
 
             {/* Feedback */}
-            <div className={`p-3 rounded-2xl text-center font-black text-sm ${
+            <div className={`p-3.5 rounded-xl text-center font-semibold text-sm border ${
               isCorrect
-                ? "bg-emerald-900/60 text-emerald-300 border-2 border-emerald-500/40"
-                : "bg-amber-900/60 text-amber-300 border-2 border-amber-500/40"
+                ? "bg-[#EDF4F0] text-[#133E30] border-[#D4E2DA]"
+                : "bg-amber-50 text-[#92400E] border-amber-200"
             }`}>
               {statement}
             </div>
 
             {/* Educational feedback */}
             {aiAnalysis.educational_feedback && (
-              <div className="bg-purple-950/40 border border-purple-500/30 rounded-2xl p-3">
+              <div className="bg-[#F7F8F4] border border-[#DEE3D8] rounded-xl p-3.5">
                 <div className="flex items-center gap-1.5 mb-1">
-                  <Sparkles className="w-3.5 h-3.5 text-purple-400" />
-                  <p className="text-[10px] font-black text-purple-400 uppercase tracking-wider">Maklum Balas Suku</p>
+                  <Sparkles className="w-3.5 h-3.5 text-[#133E30]" />
+                  <p className="text-xs font-semibold text-[#133E30]">Maklum Balas Suku</p>
                 </div>
-                <p className="text-xs text-stone-300 leading-relaxed">{aiAnalysis.educational_feedback}</p>
+                <p className="text-xs text-[#3C544B] leading-relaxed">{aiAnalysis.educational_feedback}</p>
               </div>
             )}
 
             <button
               onClick={handleNext}
-              className="w-full h-13 py-3.5 bg-amber-500 hover:bg-amber-400 text-stone-950 font-black text-base rounded-2xl border-b-4 border-amber-700 active:translate-y-1 transition-all"
+              className="w-full py-3.5 bg-[#133E30] hover:bg-[#1A5240] text-white font-semibold text-base rounded-xl transition-colors"
             >
               Seterusnya →
             </button>

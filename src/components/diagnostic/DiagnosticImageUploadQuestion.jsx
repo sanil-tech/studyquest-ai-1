@@ -96,24 +96,24 @@ export default function DiagnosticImageUploadQuestion({ question, questionNumber
           <div
             key={i}
             className={`h-2 rounded-full transition-all duration-300 ${
-              i < questionNumber ? "bg-emerald-500 w-8" : i === questionNumber - 1 ? "bg-amber-400 w-8" : "bg-stone-700 w-4"
+              i < questionNumber ? "bg-[#133E30] w-8" : i === questionNumber - 1 ? "bg-[#F59E0B] w-8" : "bg-[#DEE3D8] w-4"
             }`}
           />
         ))}
       </div>
 
-      <p className="text-center text-xs font-black text-stone-400 uppercase tracking-widest">
-        Soalan {questionNumber} / {totalQuestions} · 📸 Tulisan Tangan
+      <p className="text-center text-xs font-semibold text-[#586D65] tabular-metric">
+        Soalan {questionNumber} / {totalQuestions} · Tulisan Tangan
       </p>
 
       {/* Question + what to write */}
       <div className="text-center space-y-3 py-2">
-        <p className="text-lg font-black text-white">{question.question}</p>
+        <p className="font-heading text-lg font-bold text-[#10261F]">{question.question}</p>
         {question.display && (
           <motion.div
-            initial={{ scale: 0.8 }}
+            initial={{ scale: 0.9 }}
             animate={{ scale: 1 }}
-            className="text-5xl sm:text-6xl font-black text-blue-300 py-6 min-h-[100px] flex items-center justify-center"
+            className="font-heading text-5xl sm:text-6xl font-bold text-[#133E30] py-6 min-h-[100px] flex items-center justify-center bg-[#F7F8F4] border border-[#DEE3D8] rounded-2xl"
           >
             {question.display}
           </motion.div>
@@ -123,14 +123,14 @@ export default function DiagnosticImageUploadQuestion({ question, questionNumber
       {/* TTS — auto-plays; replay button */}
       <div className="flex items-center justify-center">
         {loadingAudio ? (
-          <div className="flex items-center gap-2 text-xs font-bold text-stone-400">
-            <div className="w-4 h-4 border-2 border-stone-500 border-t-stone-300 rounded-full animate-spin" />
+          <div className="flex items-center gap-2 text-xs font-semibold text-[#586D65]">
+            <div className="w-4 h-4 border-2 border-[#D4E2DA] border-t-[#133E30] rounded-full animate-spin" />
             Sediakan suara...
           </div>
         ) : audioUrl ? (
           <button
             onClick={playAudio}
-            className="flex items-center gap-2 bg-blue-500/20 border-2 border-blue-400/40 text-blue-300 font-black px-4 py-2.5 rounded-2xl text-sm active:scale-95 transition-all"
+            className="flex items-center gap-2 bg-[#EDF4F0] border border-[#D4E2DA] hover:bg-[#E1ECE6] text-[#133E30] font-semibold px-4 py-2 rounded-xl text-sm transition-colors whitespace-nowrap"
           >
             <RotateCw className="w-4 h-4" /> Dengar Lagi
           </button>
@@ -153,50 +153,50 @@ export default function DiagnosticImageUploadQuestion({ question, questionNumber
             <div className="flex flex-col items-center gap-3">
               <motion.button
                 onClick={triggerFileInput}
-                whileTap={{ scale: 0.95 }}
+                whileTap={{ scale: 0.97 }}
                 disabled={uploading}
-                className="w-24 h-24 rounded-full flex items-center justify-center border-4 bg-blue-500 border-blue-300 hover:bg-blue-400 transition-all"
+                className="w-20 h-20 rounded-full flex items-center justify-center bg-[#133E30] hover:bg-[#1A5240] text-white transition-colors shadow-sm"
               >
                 {uploading ? (
-                  <Loader2 className="w-10 h-10 text-white animate-spin" />
+                  <Loader2 className="w-8 h-8 text-white animate-spin" />
                 ) : (
-                  <Camera className="w-10 h-10 text-white" />
+                  <Camera className="w-8 h-8 text-white" />
                 )}
               </motion.button>
-              <p className="text-sm font-bold text-stone-400">
-                {uploading ? "⏳ Sedang memuat naik..." : "📷 Ambil gambar tulisan kamu"}
+              <p className="text-sm font-semibold text-[#3C544B]">
+                {uploading ? "Sedang memuat naik..." : "Ambil gambar tulisan kamu"}
               </p>
             </div>
           ) : analyzing ? (
             <div className="flex flex-col items-center gap-3 py-4">
-              <div className="w-20 h-20 rounded-full flex items-center justify-center border-4 bg-purple-500 border-purple-300">
-                <Sparkles className="w-8 h-8 text-white animate-pulse" />
+              <div className="w-16 h-16 rounded-full flex items-center justify-center bg-[#EDF4F0] border border-[#D4E2DA]">
+                <Sparkles className="w-7 h-7 text-[#133E30] animate-pulse" />
               </div>
-              <p className="text-sm font-bold text-purple-300">
-                ✨ Suku sedang analisis tulisan kamu...
+              <p className="text-sm font-semibold text-[#133E30]">
+                Suku sedang menganalisis tulisan kamu...
               </p>
-              <div className="rounded-2xl overflow-hidden border-2 border-purple-500/40 max-w-xs">
+              <div className="rounded-2xl overflow-hidden border border-[#DEE3D8] max-w-xs">
                 <img src={imageUrl} alt="Tulisan pelajar" className="w-full max-h-40 object-contain bg-white" />
               </div>
             </div>
           ) : (
             <div className="space-y-3">
-              <div className="relative rounded-2xl overflow-hidden border-2 border-emerald-500/40">
+              <div className="relative rounded-2xl overflow-hidden border border-[#D4E2DA]">
                 <img src={imageUrl} alt="Tulisan pelajar" className="w-full max-h-64 object-contain bg-white" />
-                <div className="absolute top-2 right-2 bg-emerald-500 text-white rounded-full p-1.5">
+                <div className="absolute top-2.5 right-2.5 bg-[#133E30] text-white rounded-full p-1.5">
                   <CheckCircle2 className="w-4 h-4" />
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <button
                   onClick={triggerFileInput}
-                  className="py-3 bg-stone-700 text-stone-200 font-bold text-sm rounded-xl border-b-4 border-stone-800 active:translate-y-1 transition-all flex items-center justify-center gap-1.5"
+                  className="py-3 bg-white hover:bg-[#EFF4F0] text-[#133E30] font-semibold text-sm rounded-xl border border-[#DEE3D8] transition-colors flex items-center justify-center gap-1.5 whitespace-nowrap"
                 >
                   <Camera className="w-4 h-4" /> Ambil Semula
                 </button>
                 <button
                   onClick={handleSubmit}
-                  className="py-3 bg-emerald-500 text-stone-950 font-black text-sm rounded-xl border-b-4 border-emerald-700 active:translate-y-1 transition-all flex items-center justify-center gap-1.5"
+                  className="py-3 bg-[#133E30] hover:bg-[#1A5240] text-white font-semibold text-sm rounded-xl transition-colors flex items-center justify-center gap-1.5 whitespace-nowrap"
                 >
                   <CheckCircle2 className="w-4 h-4" /> Hantar
                 </button>
@@ -215,50 +215,50 @@ export default function DiagnosticImageUploadQuestion({ question, questionNumber
             className="space-y-3"
           >
             {/* AI Analysis scores */}
-            <div className="grid grid-cols-3 gap-2">
-              <div className="bg-stone-800/60 rounded-xl p-2.5 text-center">
-                <p className="text-[10px] font-bold text-stone-500 uppercase">Pembentukan</p>
-                <p className={`text-lg font-black ${(aiAnalysis.writing_accuracy || 0) >= 70 ? "text-emerald-400" : "text-amber-400"}`}>
+            <div className="grid grid-cols-3 gap-2.5">
+              <div className="bg-[#F7F8F4] border border-[#DEE3D8] rounded-xl p-3 text-center">
+                <p className="text-xs font-medium text-[#586D65]">Pembentukan</p>
+                <p className={`text-lg font-bold tabular-metric mt-0.5 ${(aiAnalysis.writing_accuracy || 0) >= 70 ? "text-[#133E30]" : "text-[#B45309]"}`}>
                   {aiAnalysis.writing_accuracy || 0}%
                 </p>
               </div>
-              <div className="bg-stone-800/60 rounded-xl p-2.5 text-center">
-                <p className="text-[10px] font-bold text-stone-500 uppercase">Ruang</p>
-                <p className={`text-lg font-black ${(aiAnalysis.spacing || 0) >= 70 ? "text-emerald-400" : "text-amber-400"}`}>
+              <div className="bg-[#F7F8F4] border border-[#DEE3D8] rounded-xl p-3 text-center">
+                <p className="text-xs font-medium text-[#586D65]">Ruang</p>
+                <p className={`text-lg font-bold tabular-metric mt-0.5 ${(aiAnalysis.spacing || 0) >= 70 ? "text-[#133E30]" : "text-[#B45309]"}`}>
                   {aiAnalysis.spacing || 0}%
                 </p>
               </div>
-              <div className="bg-stone-800/60 rounded-xl p-2.5 text-center">
-                <p className="text-[10px] font-bold text-stone-500 uppercase">Penjajaran</p>
-                <p className={`text-lg font-black ${(aiAnalysis.alignment || 0) >= 70 ? "text-emerald-400" : "text-amber-400"}`}>
+              <div className="bg-[#F7F8F4] border border-[#DEE3D8] rounded-xl p-3 text-center">
+                <p className="text-xs font-medium text-[#586D65]">Penjajaran</p>
+                <p className={`text-lg font-bold tabular-metric mt-0.5 ${(aiAnalysis.alignment || 0) >= 70 ? "text-[#133E30]" : "text-[#B45309]"}`}>
                   {aiAnalysis.alignment || 0}%
                 </p>
               </div>
             </div>
 
             {/* Feedback */}
-            <div className={`p-3 rounded-2xl text-center font-black text-sm ${
+            <div className={`p-3.5 rounded-xl text-center font-semibold text-sm border ${
               aiAnalysis.is_correct
-                ? "bg-emerald-900/60 text-emerald-300 border-2 border-emerald-500/40"
-                : "bg-amber-900/60 text-amber-300 border-2 border-amber-500/40"
+                ? "bg-[#EDF4F0] text-[#133E30] border-[#D4E2DA]"
+                : "bg-amber-50 text-[#92400E] border-amber-200"
             }`}>
-              {aiAnalysis.is_correct ? `🎉 ${aiAnalysis.strength}` : `💪 ${aiAnalysis.needs_practice}`}
+              {aiAnalysis.is_correct ? aiAnalysis.strength : aiAnalysis.needs_practice}
             </div>
 
             {/* Educational feedback */}
             {aiAnalysis.educational_feedback && (
-              <div className="bg-purple-950/40 border border-purple-500/30 rounded-2xl p-3">
+              <div className="bg-[#F7F8F4] border border-[#DEE3D8] rounded-xl p-3.5">
                 <div className="flex items-center gap-1.5 mb-1">
-                  <Sparkles className="w-3.5 h-3.5 text-purple-400" />
-                  <p className="text-[10px] font-black text-purple-400 uppercase tracking-wider">Maklum Balas Suku</p>
+                  <Sparkles className="w-3.5 h-3.5 text-[#133E30]" />
+                  <p className="text-xs font-semibold text-[#133E30]">Maklum Balas Suku</p>
                 </div>
-                <p className="text-xs text-stone-300 leading-relaxed">{aiAnalysis.educational_feedback}</p>
+                <p className="text-xs text-[#3C544B] leading-relaxed">{aiAnalysis.educational_feedback}</p>
               </div>
             )}
 
             <button
               onClick={handleNext}
-              className="w-full h-13 py-3.5 bg-amber-500 hover:bg-amber-400 text-stone-950 font-black text-base rounded-2xl border-b-4 border-amber-700 active:translate-y-1 transition-all"
+              className="w-full py-3.5 bg-[#133E30] hover:bg-[#1A5240] text-white font-semibold text-base rounded-xl transition-colors"
             >
               Seterusnya →
             </button>

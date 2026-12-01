@@ -27,8 +27,8 @@ export const TP_LEVELS = {
     title: "TP 2: Tahu & Faham",
     sub: "Kefahaman Terbina",
     badge: "🥈",
-    bg: "bg-orange-100 text-orange-900 border-orange-300",
-    ring: "border-orange-400",
+    bg: "bg-amber-50 text-amber-900 border-amber-200",
+    ring: "border-amber-400",
     desc: "Memahami dan menjelaskan fakta serta konsep.",
   },
   3: {
@@ -51,26 +51,26 @@ export const TP_LEVELS = {
     title: "TP 5: Terpuji",
     sub: "Aplikasi Cemerlang",
     badge: "👑",
-    bg: "bg-cyan-100 text-cyan-900 border-cyan-400",
-    ring: "border-cyan-500",
+    bg: "bg-[#EDF4F0] text-[#133E30] border-[#D4E2DA]",
+    ring: "border-[#133E30]",
     desc: "Mengaplikasikan kemahiran dalam situasi baharu secara tekun.",
   },
   6: {
     title: "TP 6: Exemplari",
     sub: "Pakar & Suri Teladan",
     badge: "🔥",
-    bg: "bg-purple-100 text-purple-900 border-purple-400",
-    ring: "border-purple-500",
+    bg: "bg-amber-50 text-amber-900 border-amber-300",
+    ring: "border-amber-500",
     desc: "Berfikir secara kreatif dan menjadi contoh teladan cemerlang.",
   },
 };
 
 const DEFAULT_SUBJECTS = [
-  { id: "bm", name: "Bahasa Melayu", icon: "📖", color: "from-blue-500 to-indigo-600" },
-  { id: "bi", name: "Bahasa Inggeris", icon: "🔤", color: "from-purple-500 to-pink-600" },
-  { id: "mt", name: "Matematik", icon: "🔢", color: "from-amber-500 to-orange-600" },
-  { id: "sn", name: "Sains", icon: "🔬", color: "from-emerald-500 to-teal-600" },
-  { id: "sj", name: "Sejarah", icon: "🏛️", color: "from-rose-500 to-red-600" },
+  { id: "bm", name: "Bahasa Melayu", icon: "📖" },
+  { id: "bi", name: "Bahasa Inggeris", icon: "🔤" },
+  { id: "mt", name: "Matematik", icon: "🔢" },
+  { id: "sn", name: "Sains", icon: "🔬" },
+  { id: "sj", name: "Sejarah", icon: "🏛️" },
 ];
 
 export default function KSSRMasteryMap({ skillProfiles = [], summary = {}, onSelectStandard }) {
@@ -97,36 +97,34 @@ export default function KSSRMasteryMap({ skillProfiles = [], summary = {}, onSel
     : [selectedSubject];
 
   return (
-    <div className="bg-white rounded-3xl p-6 border-4 border-stone-200 shadow-sm space-y-6">
+    <div className="bg-white rounded-2xl p-6 border border-[#DEE3D8] shadow-[0_1px_2px_rgba(16,38,31,0.04)] space-y-6 font-body">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b-2 border-stone-100">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#DEE3D8]">
         <div className="flex items-center gap-3">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-stone-900 font-black shadow-md shrink-0">
-            <Trophy className="w-6 h-6 text-stone-900" />
+          <div className="w-11 h-11 rounded-xl bg-[#EDF4F0] border border-[#D4E2DA] flex items-center justify-center text-[#133E30] shrink-0">
+            <Trophy className="w-5 h-5" />
           </div>
           <div>
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-black uppercase tracking-wider text-amber-600 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200">
-                Peta Kemahiran KSSR / KSSM
-              </span>
-            </div>
-            <h2 className="text-xl font-black text-stone-800 leading-tight">
+            <span className="text-xs font-semibold text-[#133E30] block">
+              Peta Kemahiran KSSR / KSSM
+            </span>
+            <h2 className="font-heading text-xl font-bold text-[#10261F] leading-tight">
               Peta Penguasaan DSKP Pelajar
             </h2>
           </div>
         </div>
 
-        {/* Global Summary Pill */}
-        <div className="flex items-center gap-2 bg-stone-50 p-2 rounded-2xl border border-stone-200 self-start sm:self-auto">
-          <div className="text-center px-3 py-1 bg-white rounded-xl border border-stone-200 shadow-2xs">
-            <p className="text-[10px] font-bold text-stone-400 uppercase">Purata EWMA</p>
-            <p className="text-base font-black text-emerald-600">
+        <div className="flex items-center gap-4 bg-[#F7F8F4] px-4 py-2.5 rounded-xl border border-[#DEE3D8] self-start sm:self-auto tabular-metric">
+          <div>
+            <p className="text-[11px] font-semibold text-[#586D65]">Purata EWMA</p>
+            <p className="text-base font-bold text-[#133E30]">
               {summary.average_ewma || 0}%
             </p>
           </div>
-          <div className="text-center px-3 py-1 bg-white rounded-xl border border-stone-200 shadow-2xs">
-            <p className="text-[10px] font-bold text-stone-400 uppercase">Kemahiran Ditentu</p>
-            <p className="text-base font-black text-indigo-600">
+          <div className="h-7 w-px bg-[#DEE3D8]" />
+          <div>
+            <p className="text-[11px] font-semibold text-[#586D65]">Kemahiran</p>
+            <p className="text-base font-bold text-[#10261F]">
               {summary.total_skills || skillProfiles.length || 0}
             </p>
           </div>
@@ -134,25 +132,25 @@ export default function KSSRMasteryMap({ skillProfiles = [], summary = {}, onSel
       </div>
 
       {/* Subject Filter Bar */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
+      <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
         <button
           onClick={() => setSelectedSubject("all")}
-          className={`px-4 py-2 rounded-2xl text-xs font-black transition-all whitespace-nowrap border-2 ${
+          className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors whitespace-nowrap border ${
             selectedSubject === "all"
-              ? "bg-stone-900 text-white border-stone-900 shadow-sm"
-              : "bg-stone-50 text-stone-600 border-stone-200 hover:bg-stone-100"
+              ? "bg-[#133E30] text-white border-[#133E30]"
+              : "bg-[#F7F8F4] text-[#3C544B] border-[#DEE3D8] hover:bg-[#EFF4F0]"
           }`}
         >
-          🌟 Semua Subjek ({skillProfiles.length})
+          Semua Subjek ({skillProfiles.length})
         </button>
         {subjectNames.map((subj) => (
           <button
             key={subj}
             onClick={() => setSelectedSubject(subj)}
-            className={`px-4 py-2 rounded-2xl text-xs font-black transition-all whitespace-nowrap border-2 ${
+            className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors whitespace-nowrap border ${
               selectedSubject === subj
-                ? "bg-amber-400 text-stone-900 border-amber-500 shadow-sm"
-                : "bg-stone-50 text-stone-600 border-stone-200 hover:bg-stone-100"
+                ? "bg-[#133E30] text-white border-[#133E30]"
+                : "bg-[#F7F8F4] text-[#3C544B] border-[#DEE3D8] hover:bg-[#EFF4F0]"
             }`}
           >
             {subj} ({groupedProfiles[subj]?.length || 0})
@@ -163,13 +161,13 @@ export default function KSSRMasteryMap({ skillProfiles = [], summary = {}, onSel
       {/* Subject Cards List */}
       <div className="space-y-4">
         {activeSubjects.length === 0 || skillProfiles.length === 0 ? (
-          <div className="text-center py-10 bg-stone-50 rounded-2xl border-2 border-dashed border-stone-200">
-            <BookOpen className="w-10 h-10 text-stone-300 mx-auto mb-2" />
-            <p className="font-extrabold text-stone-600 text-sm">
+          <div className="text-center py-10 bg-[#F7F8F4] rounded-2xl border border-dashed border-[#D4E2DA]">
+            <BookOpen className="w-9 h-9 text-[#637870] mx-auto mb-2" />
+            <p className="font-bold text-[#10261F] text-sm">
               Belum ada rekod penilaian DSKP.
             </p>
-            <p className="text-xs text-stone-400 mt-1">
-              Selesaikan kuiz atau latihan untuk mengemaskini peta penguasaan KSSR anda!
+            <p className="text-xs text-[#586D65] mt-1">
+              Selesaikan kuiz atau latihan untuk mengemaskini peta penguasaan KSSR anda.
             </p>
           </div>
         ) : (
@@ -177,12 +175,10 @@ export default function KSSRMasteryMap({ skillProfiles = [], summary = {}, onSel
             const profiles = groupedProfiles[subjectName] || [];
             const isExpanded = expandedSubject === subjectName || activeSubjects.length === 1;
 
-            // Calculate subject avg
             const subjAvg = profiles.length > 0
               ? Math.round(profiles.reduce((acc, p) => acc + (p.ewma_score ?? p.score ?? 0), 0) / profiles.length)
               : 0;
 
-            // Subject max TP
             const maxTp = profiles.length > 0
               ? Math.max(...profiles.map((p) => p.tp_level || 1))
               : 1;
@@ -192,56 +188,54 @@ export default function KSSRMasteryMap({ skillProfiles = [], summary = {}, onSel
             return (
               <div
                 key={subjectName}
-                className="bg-stone-50 rounded-2xl border-2 border-stone-200 overflow-hidden transition-all"
+                className="bg-[#F7F8F4] rounded-2xl border border-[#DEE3D8] overflow-hidden"
               >
-                {/* Subject Header Banner */}
                 <div
                   onClick={() => setExpandedSubject(isExpanded ? null : subjectName)}
-                  className="p-4 bg-white flex items-center justify-between gap-4 cursor-pointer hover:bg-stone-50/80 transition-colors border-b border-stone-100"
+                  className="p-4 bg-white flex items-center justify-between gap-4 cursor-pointer hover:bg-[#F7F8F4]/70 transition-colors border-b border-[#DEE3D8]"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-amber-100 border border-amber-300 flex items-center justify-center text-lg font-bold shrink-0">
+                    <div className="w-10 h-10 rounded-xl bg-[#EDF4F0] border border-[#D4E2DA] flex items-center justify-center text-lg shrink-0">
                       {subjectName.includes("Matematik") ? "🔢" : subjectName.includes("Sains") ? "🔬" : subjectName.includes("Inggeris") ? "🔤" : "📖"}
                     </div>
                     <div>
-                      <h3 className="font-black text-stone-800 text-base flex items-center gap-2">
-                        {subjectName}
-                        <span className={`text-[10px] font-black px-2 py-0.5 rounded-full border ${tpMeta.bg}`}>
+                      <h3 className="font-heading font-bold text-[#10261F] text-base flex flex-wrap items-center gap-2">
+                        <span>{subjectName}</span>
+                        <span className="text-[#DEE3D8]" aria-hidden="true">·</span>
+                        <span className="text-xs font-semibold text-[#133E30]">
                           {tpMeta.badge} {tpMeta.title}
                         </span>
                       </h3>
-                      <p className="text-xs font-bold text-stone-400 mt-0.5">
+                      <p className="text-xs font-medium text-[#586D65] mt-0.5 tabular-metric">
                         {profiles.length} Standard Pembelajaran DSKP Dinilai
                       </p>
                     </div>
                   </div>
 
                   <div className="flex items-center gap-4">
-                    {/* Subject EWMA Bar */}
                     <div className="hidden sm:block text-right">
-                      <p className="text-xs font-black text-stone-700">{subjAvg}% Skor EWMA</p>
-                      <div className="w-28 h-2.5 bg-stone-200 rounded-full overflow-hidden mt-1">
+                      <p className="text-xs font-bold text-[#10261F] tabular-metric">{subjAvg}% Skor EWMA</p>
+                      <div className="w-28 h-2 bg-[#EAEFE7] rounded-full overflow-hidden mt-1">
                         <div
-                          className="h-full bg-gradient-to-r from-amber-400 to-emerald-500 rounded-full transition-all duration-500"
+                          className="h-full bg-[#133E30] rounded-full transition-all duration-500"
                           style={{ width: `${Math.min(subjAvg, 100)}%` }}
                         />
                       </div>
                     </div>
 
-                    <button className="w-8 h-8 rounded-xl bg-stone-100 flex items-center justify-center text-stone-600 hover:bg-stone-200 transition-colors">
+                    <button className="w-8 h-8 rounded-xl bg-[#F7F8F4] border border-[#DEE3D8] flex items-center justify-center text-[#3C544B] hover:bg-[#EFF4F0] transition-colors">
                       {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                     </button>
                   </div>
                 </div>
 
-                {/* Subject Expanded Skills Grid */}
                 <AnimatePresence>
                   {isExpanded && (
                     <motion.div
                       initial={{ opacity: 0, height: 0 }}
                       animate={{ opacity: 1, height: "auto" }}
                       exit={{ opacity: 0, height: 0 }}
-                      className="p-4 space-y-3"
+                      className="p-4 space-y-2.5"
                     >
                       {profiles.map((profile) => {
                         const score = profile.ewma_score ?? profile.score ?? 50;
@@ -252,39 +246,39 @@ export default function KSSRMasteryMap({ skillProfiles = [], summary = {}, onSel
                         return (
                           <div
                             key={profile.id || standardCode}
-                            className="bg-white rounded-xl p-3.5 border border-stone-200 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:border-amber-300 transition-all"
+                            className="bg-white rounded-xl p-3.5 border border-[#DEE3D8] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                           >
                             <div className="flex items-start gap-3 flex-1 min-w-0">
-                              <div className={`w-9 h-9 rounded-xl flex items-center justify-center text-base font-black shrink-0 border ${tpInfo.bg}`}>
+                              <div className={`w-9 h-9 rounded-xl flex items-center justify-center text-base shrink-0 border ${tpInfo.bg}`}>
                                 {tpInfo.badge}
                               </div>
                               <div className="flex-1 min-w-0">
-                                <div className="flex items-center gap-2 flex-wrap">
-                                  <span className="text-xs font-black text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-md border border-indigo-200 font-mono">
+                                <div className="flex items-center gap-2 flex-wrap text-xs">
+                                  <span className="font-bold text-[#133E30] font-mono">
                                     {standardCode}
                                   </span>
-                                  <span className={`text-[10px] font-black px-2 py-0.5 rounded-md border ${tpInfo.bg}`}>
+                                  <span aria-hidden="true" className="text-[#DEE3D8]">·</span>
+                                  <span className="font-semibold text-[#586D65]">
                                     {tpInfo.title}
                                   </span>
                                 </div>
-                                <p className="text-xs font-extrabold text-stone-700 mt-1 line-clamp-1">
+                                <p className="text-xs font-semibold text-[#10261F] mt-1 line-clamp-1">
                                   {profile.skill_description || profile.skill_name || `Kemahiran ${standardCode}`}
                                 </p>
                               </div>
                             </div>
 
-                            {/* Score & Next Goal Target */}
-                            <div className="flex items-center justify-between sm:justify-end gap-4 border-t sm:border-t-0 pt-2 sm:pt-0 border-stone-100">
+                            <div className="flex items-center justify-between sm:justify-end gap-4 border-t sm:border-t-0 pt-2 sm:pt-0 border-[#DEE3D8]">
                               <div className="text-left sm:text-right">
-                                <span className="text-xs font-black text-stone-800">{score}% EWMA</span>
-                                <div className="w-24 h-2 bg-stone-100 rounded-full overflow-hidden mt-0.5">
+                                <span className="text-xs font-bold text-[#10261F] tabular-metric">{score}% EWMA</span>
+                                <div className="w-24 h-2 bg-[#EAEFE7] rounded-full overflow-hidden mt-0.5">
                                   <div
                                     className={`h-full rounded-full ${
                                       score >= 85
-                                        ? "bg-emerald-500"
+                                        ? "bg-[#133E30]"
                                         : score >= 70
                                         ? "bg-amber-500"
-                                        : "bg-rose-500"
+                                        : "bg-rose-600"
                                     }`}
                                     style={{ width: `${Math.min(score, 100)}%` }}
                                   />
@@ -294,7 +288,7 @@ export default function KSSRMasteryMap({ skillProfiles = [], summary = {}, onSel
                               {onSelectStandard && (
                                 <button
                                   onClick={() => onSelectStandard(standardCode, subjectName)}
-                                  className="text-[11px] font-black text-amber-900 bg-amber-400 hover:bg-amber-300 px-3 py-1.5 rounded-xl border-b-2 border-amber-600 transition-colors shrink-0 flex items-center gap-1"
+                                  className="text-xs font-semibold text-white bg-[#133E30] hover:bg-[#1A5240] px-3 py-1.5 rounded-xl transition-colors shrink-0 flex items-center gap-1 whitespace-nowrap"
                                 >
                                   <Target className="w-3.5 h-3.5" /> Misi
                                 </button>
@@ -313,16 +307,16 @@ export default function KSSRMasteryMap({ skillProfiles = [], summary = {}, onSel
       </div>
 
       {/* KSSR TP Level Guide Legend */}
-      <div className="bg-stone-50 rounded-2xl p-4 border border-stone-200">
-        <p className="text-xs font-black text-stone-700 uppercase tracking-wider mb-2 flex items-center gap-1">
-          <Sparkles className="w-3.5 h-3.5 text-amber-500" /> Panduan Tahap Penguasaan (TP1 - TP6)
+      <div className="bg-[#F7F8F4] rounded-2xl p-4 border border-[#DEE3D8]">
+        <p className="text-xs font-bold text-[#10261F] mb-3 flex items-center gap-1.5">
+          <Sparkles className="w-3.5 h-3.5 text-amber-600" /> Panduan Tahap Penguasaan (TP1 - TP6)
         </p>
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
           {Object.entries(TP_LEVELS).map(([levelNum, meta]) => (
-            <div key={levelNum} className={`p-2 rounded-xl border text-center ${meta.bg}`}>
+            <div key={levelNum} className={`p-2.5 rounded-xl border text-center ${meta.bg}`}>
               <div className="text-base">{meta.badge}</div>
-              <p className="text-[10px] font-black leading-tight mt-1">{meta.title}</p>
-              <p className="text-[9px] font-bold opacity-80 mt-0.5">{meta.sub}</p>
+              <p className="text-[11px] font-bold leading-tight mt-1">{meta.title}</p>
+              <p className="text-[10px] font-medium opacity-80 mt-0.5">{meta.sub}</p>
             </div>
           ))}
         </div>

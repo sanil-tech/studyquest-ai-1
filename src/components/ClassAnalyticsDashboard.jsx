@@ -20,12 +20,12 @@ import {
 } from "lucide-react";
 
 const TP_META = [
-  { tp: "TP1", label: "Tahu", bg: "bg-rose-500", text: "text-rose-400" },
-  { tp: "TP2", label: "Faham", bg: "bg-amber-500", text: "text-amber-400" },
-  { tp: "TP3", label: "Menguasai", bg: "bg-cyan-500", text: "text-cyan-400" },
-  { tp: "TP4", label: "Menguasai dengan Beradab", bg: "bg-emerald-500", text: "text-emerald-400" },
-  { tp: "TP5", label: "Beradab Terpuji", bg: "bg-purple-500", text: "text-purple-400" },
-  { tp: "TP6", label: "Beradab Mithali", bg: "bg-yellow-400", text: "text-yellow-300" }
+  { tp: "TP1", label: "Tahu", bg: "bg-rose-600", text: "text-rose-700" },
+  { tp: "TP2", label: "Faham", bg: "bg-amber-600", text: "text-amber-700" },
+  { tp: "TP3", label: "Menguasai", bg: "bg-amber-500", text: "text-amber-700" },
+  { tp: "TP4", label: "Menguasai dengan Beradab", bg: "bg-emerald-600", text: "text-emerald-700" },
+  { tp: "TP5", label: "Beradab Terpuji", bg: "bg-[#1A5240]", text: "text-[#133E30]" },
+  { tp: "TP6", label: "Beradab Mithali", bg: "bg-[#133E30]", text: "text-[#133E30]" }
 ];
 
 function scoreToTpLabel(score, totalStudents) {
@@ -124,22 +124,19 @@ export default function ClassAnalyticsDashboard({
   };
 
   return (
-    <div className="space-y-8 bg-stone-950 text-stone-100 font-sans">
+    <div className="space-y-6 text-[#10261F]">
       {/* HEADER BAR */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-stone-800 pb-6">
-        <div className="flex items-center gap-3">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-amber-500 to-indigo-600 flex items-center justify-center text-2xl shadow-lg">
-            📊
+      <div className="bg-white border border-[#DEE3D8] rounded-2xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
+        <div className="flex items-center gap-3.5">
+          <div className="w-11 h-11 rounded-xl bg-[#133E30] flex items-center justify-center text-white shrink-0">
+            <BarChart3 className="w-5 h-5" />
           </div>
           <div>
-            <h2 className="text-xl sm:text-2xl font-black text-white flex items-center gap-2 flex-wrap">
-              Papan Analitis & Diagnostik Kelas
-              <span className="text-xs px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">
-                {summary.class_name || "Kelas Semasa"}
-              </span>
+            <h2 className="font-heading text-lg sm:text-xl font-bold text-[#10261F] flex items-center gap-2 flex-wrap">
+              Papan Analitis &amp; Diagnostik Kelas
             </h2>
-            <p className="text-xs text-stone-400">
-              {summary.subject || "Matematik"} • {summary.year_level || "Tahun 4"} — Analisis Tahap Penguasaan DSKP (TP1–TP6) masa nyata
+            <p className="text-xs text-[#586D65] mt-0.5">
+              {summary.class_name || "Kelas Semasa"} · {summary.subject || "Matematik"} · {summary.year_level || "Tahun 4"} · Analisis DSKP (TP1–TP6) masa nyata
             </p>
           </div>
         </div>
@@ -149,7 +146,7 @@ export default function ClassAnalyticsDashboard({
             <select
               value={classId || summary.class_id || ""}
               onChange={(e) => onClassChange(e.target.value)}
-              className="h-10 px-3 bg-stone-900 border border-stone-800 rounded-xl text-xs font-bold text-stone-200 focus:border-amber-500 outline-none"
+              className="h-10 px-3 bg-[#F7F8F4] border border-[#DEE3D8] rounded-xl text-xs font-semibold text-[#10261F] focus:border-[#133E30] outline-none"
             >
               {availableClasses.map((cls) => (
                 <option key={cls.id} value={cls.id}>
@@ -163,87 +160,87 @@ export default function ClassAnalyticsDashboard({
 
       {/* SECTION 1: KEY METRIC SUMMARY CARDS */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <Card className="bg-stone-900/90 border-stone-800 shadow-xl">
+        <Card className="bg-white border-[#DEE3D8] rounded-2xl shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
           <CardContent className="p-4 flex items-center gap-4">
-            <div className="w-12 h-12 rounded-2xl bg-cyan-500/20 border border-cyan-500/40 flex items-center justify-center text-cyan-300 shrink-0">
-              <Users className="w-6 h-6" />
+            <div className="w-11 h-11 rounded-xl bg-[#EDF4F0] border border-[#D4E2DA] flex items-center justify-center text-[#133E30] shrink-0">
+              <Users className="w-5 h-5" />
             </div>
             <div>
-              <span className="text-[10px] font-bold text-stone-400 uppercase tracking-wider block">Jumlah Murid Aktif</span>
-              <h3 className="text-xl font-black text-white">{totalStudents} Murid</h3>
-              <span className="text-[10px] font-semibold text-cyan-400">
+              <span className="text-[11px] font-semibold text-[#586D65] uppercase tracking-wider block">Jumlah Murid Aktif</span>
+              <h3 className="text-xl font-extrabold text-[#10261F] tabular-metric">{totalStudents} Murid</h3>
+              <span className="text-[11px] font-medium text-[#133E30]">
                 {totalStudents > 0 ? "Berdaftar dalam kelas" : "Belum ada murid dipautkan"}
               </span>
             </div>
           </CardContent>
         </Card>
 
-        <Card className="bg-stone-900/90 border-stone-800 shadow-xl">
+        <Card className="bg-white border-[#DEE3D8] rounded-2xl shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
           <CardContent className="p-4 flex items-center gap-4">
-            <div className="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-300 shrink-0">
-              <Award className="w-6 h-6" />
+            <div className="w-11 h-11 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-700 shrink-0">
+              <Award className="w-5 h-5" />
             </div>
             <div>
-              <span className="text-[10px] font-bold text-stone-400 uppercase tracking-wider block">Purata Penguasaan Kelas</span>
-              <h3 className="text-xl font-black text-white">{scoreToTpLabel(avgScore, totalStudents)}</h3>
-              <span className="text-[10px] font-semibold text-emerald-400">Standard PBD KSSR</span>
+              <span className="text-[11px] font-semibold text-[#586D65] uppercase tracking-wider block">Purata Penguasaan Kelas</span>
+              <h3 className="text-xl font-extrabold text-[#10261F] tabular-metric">{scoreToTpLabel(avgScore, totalStudents)}</h3>
+              <span className="text-[11px] font-medium text-emerald-700">Standard PBD KSSR</span>
             </div>
           </CardContent>
         </Card>
 
-        <Card className="bg-stone-900/90 border-stone-800 shadow-xl">
+        <Card className="bg-white border-[#DEE3D8] rounded-2xl shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
           <CardContent className="p-4 flex items-center gap-4">
-            <div className="w-12 h-12 rounded-2xl bg-rose-500/20 border border-rose-500/40 flex items-center justify-center text-rose-300 shrink-0">
-              <AlertCircle className="w-6 h-6" />
+            <div className="w-11 h-11 rounded-xl bg-rose-50 border border-rose-200 flex items-center justify-center text-rose-700 shrink-0">
+              <AlertCircle className="w-5 h-5" />
             </div>
             <div>
-              <span className="text-[10px] font-bold text-stone-400 uppercase tracking-wider block">Isu Miskonsepsi Dikesan</span>
-              <h3 className="text-xl font-black text-white">{misconceptions.length} Isu</h3>
-              <span className="text-[10px] font-semibold text-rose-400">
+              <span className="text-[11px] font-semibold text-[#586D65] uppercase tracking-wider block">Isu Miskonsepsi Dikesan</span>
+              <h3 className="text-xl font-extrabold text-[#10261F] tabular-metric">{misconceptions.length} Isu</h3>
+              <span className="text-[11px] font-medium text-rose-700">
                 {supportStudents.length} murid perlukan bimbingan
               </span>
             </div>
           </CardContent>
         </Card>
 
-        <Card className="bg-stone-900/90 border-stone-800 shadow-xl">
+        <Card className="bg-white border-[#DEE3D8] rounded-2xl shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
           <CardContent className="p-4 flex items-center gap-4">
-            <div className="w-12 h-12 rounded-2xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-300 shrink-0">
-              <CheckCircle2 className="w-6 h-6" />
+            <div className="w-11 h-11 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-[#B45309] shrink-0">
+              <CheckCircle2 className="w-5 h-5" />
             </div>
             <div>
-              <span className="text-[10px] font-bold text-stone-400 uppercase tracking-wider block">Kadar Penyelesaian Modul</span>
-              <h3 className="text-xl font-black text-white">{completionRate}%</h3>
-              <span className="text-[10px] font-semibold text-amber-400">Berdasarkan rekod sebenar</span>
+              <span className="text-[11px] font-semibold text-[#586D65] uppercase tracking-wider block">Kadar Penyelesaian Modul</span>
+              <h3 className="text-xl font-extrabold text-[#10261F] tabular-metric">{completionRate}%</h3>
+              <span className="text-[11px] font-medium text-[#B45309]">Berdasarkan rekod sebenar</span>
             </div>
           </CardContent>
         </Card>
       </div>
 
       {/* SECTION 2: TP LEVEL DISTRIBUTION (TP1 – TP6) */}
-      <Card className="bg-stone-900/90 border-stone-800 shadow-xl">
-        <CardHeader className="border-b border-stone-800/60 pb-3">
-          <CardTitle className="text-sm font-black text-amber-400 flex items-center gap-2">
-            <BarChart3 className="w-4 h-4 text-amber-400" /> Taburan Tahap Penguasaan DSKP (TP1 hingga TP6)
+      <Card className="bg-white border-[#DEE3D8] rounded-2xl shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
+        <CardHeader className="border-b border-[#DEE3D8] pb-3">
+          <CardTitle className="text-sm font-bold text-[#10261F] flex items-center gap-2">
+            <BarChart3 className="w-4 h-4 text-[#133E30]" /> Taburan Tahap Penguasaan DSKP (TP1 hingga TP6)
           </CardTitle>
         </CardHeader>
         <CardContent className="p-5 space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-6 gap-3">
             {tpDistribution.map((item) => (
-              <div key={item.tp} className="p-3 bg-stone-950 rounded-2xl border border-stone-800 space-y-2 text-center">
+              <div key={item.tp} className="p-3 bg-[#F7F8F4] rounded-xl border border-[#DEE3D8] space-y-2 text-center">
                 <div className="flex items-center justify-between">
-                  <span className={`text-xs font-black ${item.text}`}>{item.tp}</span>
-                  <span className="text-[10px] font-bold text-stone-400">{item.count} Rekod</span>
+                  <span className={`text-xs font-extrabold ${item.text}`}>{item.tp}</span>
+                  <span className="text-[11px] font-semibold text-[#586D65] tabular-metric">{item.count} Rekod</span>
                 </div>
 
-                <div className="w-full bg-stone-900 h-2 rounded-full overflow-hidden">
+                <div className="w-full bg-[#E5EBE3] h-2 rounded-full overflow-hidden">
                   <div
                     className={`h-full ${item.bg} transition-all duration-500`}
                     style={{ width: `${item.count > 0 ? Math.max(item.percentage, 8) : 0}%` }}
                   />
                 </div>
 
-                <span className="text-[9px] font-bold text-stone-400 block truncate" title={item.label}>
+                <span className="text-[11px] font-medium text-[#586D65] block truncate tabular-metric" title={item.label}>
                   {item.label} ({item.percentage}%)
                 </span>
               </div>
@@ -253,21 +250,21 @@ export default function ClassAnalyticsDashboard({
       </Card>
 
       {/* SECTION 3: MISCONCEPTION HEATMAP & REAL REMEDIATION DISPATCH */}
-      <Card className="bg-stone-900/90 border-stone-800 shadow-xl">
-        <CardHeader className="border-b border-stone-800/60 pb-3">
-          <CardTitle className="text-sm font-black text-rose-400 flex items-center gap-2">
-            <ShieldAlert className="w-4 h-4 text-rose-400" /> Peta Miskonsepsi & Tindakan Pemulihan Adaptif
+      <Card className="bg-white border-[#DEE3D8] rounded-2xl shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
+        <CardHeader className="border-b border-[#DEE3D8] pb-3">
+          <CardTitle className="text-sm font-bold text-[#10261F] flex items-center gap-2">
+            <ShieldAlert className="w-4 h-4 text-rose-700" /> Peta Miskonsepsi &amp; Tindakan Pemulihan Adaptif
           </CardTitle>
         </CardHeader>
         <CardContent className="p-5 space-y-4">
           {misconceptions.length === 0 ? (
-            <div className="p-6 rounded-2xl bg-stone-950 border border-stone-800 text-center space-y-2">
-              <p className="text-sm font-bold text-stone-300">
+            <div className="p-6 rounded-2xl bg-[#F7F8F4] border border-[#DEE3D8] text-center space-y-2">
+              <p className="text-sm font-bold text-[#10261F]">
                 {totalStudents === 0
                   ? "Belum ada murid yang dipautkan ke kelas ini."
                   : "Tiada miskonsepsi kritikal dikesan buat masa ini!"}
               </p>
-              <p className="text-xs text-stone-500">
+              <p className="text-xs text-[#586D65]">
                 {totalStudents === 0
                   ? "Apabila murid menyelesaikan pelajaran dan penilaian, miskonsepsi lazim akan dipaparkan secara automatik di sini."
                   : "Murid berada pada landasan penguasaan yang baik. Anda masih boleh menugaskan misi cabaran di tab Gambaran Keseluruhan."}
@@ -284,46 +281,46 @@ export default function ClassAnalyticsDashboard({
                 return (
                   <div
                     key={itemKey}
-                    className="p-5 bg-gradient-to-br from-rose-950/40 via-stone-950 to-stone-900 border-2 border-rose-500/30 rounded-3xl space-y-4 shadow-lg text-left"
+                    className="p-5 bg-[#F7F8F4] border border-[#DEE3D8] rounded-2xl space-y-4 text-left"
                   >
-                    <div className="flex items-center justify-between border-b border-rose-500/20 pb-3">
-                      <span className="text-[10px] font-black uppercase text-rose-400 tracking-wider flex items-center gap-1">
-                        <Flame className="w-3.5 h-3.5 text-rose-400" /> {item.concept}
+                    <div className="flex items-center justify-between border-b border-[#DEE3D8] pb-3 gap-2">
+                      <span className="text-xs font-bold uppercase text-rose-700 tracking-wider flex items-center gap-1.5">
+                        <Flame className="w-3.5 h-3.5 text-rose-600" /> {item.concept}
                       </span>
-                      <span className="px-2.5 py-0.5 text-[10px] font-black uppercase rounded-full bg-rose-950 text-rose-300 border border-rose-500/40">
+                      <span className="text-xs font-semibold text-[#586D65] tabular-metric shrink-0">
                         {affectedCount} Murid {pct > 0 ? `(${pct}%)` : ""}
                       </span>
                     </div>
 
                     <div className="space-y-1">
-                      <p className="text-xs text-rose-200/90 leading-relaxed font-semibold">
-                        💡 Diagnosis: "{item.misconception}"
+                      <p className="text-xs text-[#3C544B] leading-relaxed font-medium">
+                        Diagnosis: &ldquo;{item.misconception}&rdquo;
                       </p>
                     </div>
 
                     <Button
                       onClick={() => handleDispatchRemediation(item, itemKey)}
                       disabled={dispatchingKey === itemKey || isDispatched}
-                      className={`w-full h-12 rounded-2xl font-black text-xs transition-all flex items-center justify-center gap-2 ${
+                      className={`w-full h-11 rounded-xl font-semibold text-xs transition-colors flex items-center justify-center gap-2 ${
                         isDispatched
-                          ? "bg-emerald-950 text-emerald-400 border border-emerald-500/40"
-                          : "bg-gradient-to-r from-rose-500 to-amber-500 hover:from-rose-400 hover:to-amber-400 text-stone-950 border-b-4 border-rose-700 active:scale-[0.99]"
+                          ? "bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-50"
+                          : "bg-[#133E30] hover:bg-[#1A5240] text-white"
                       }`}
                     >
                       {dispatchingKey === itemKey ? (
                         <>
-                          <RefreshCw className="w-4 h-4 animate-spin text-stone-950" />
+                          <RefreshCw className="w-4 h-4 animate-spin" />
                           <span>Menugaskan Misi Adaptif...</span>
                         </>
                       ) : isDispatched ? (
                         <>
-                          <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                          <span>Misi Pemulihan Dihantar ✓</span>
+                          <CheckCircle2 className="w-4 h-4 text-emerald-700" />
+                          <span>Misi Pemulihan Dihantar</span>
                         </>
                       ) : (
                         <>
-                          <Send className="w-4 h-4 text-stone-950" />
-                          <span>⚡ Hantar Misi Pemulihan ({affectedCount} Murid)</span>
+                          <Send className="w-4 h-4" />
+                          <span>Hantar Misi Pemulihan ({affectedCount} Murid)</span>
                         </>
                       )}
                     </Button>

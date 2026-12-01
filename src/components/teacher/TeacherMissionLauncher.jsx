@@ -40,17 +40,17 @@ export default function TeacherMissionLauncher({ classId, className = "4 Cemerla
   };
 
   return (
-    <div className="p-6 bg-gradient-to-br from-indigo-950/40 via-stone-900 to-cyan-950/40 border border-indigo-500/30 rounded-3xl space-y-4 text-left shadow-xl">
-      <div className="flex items-center gap-3">
-        <div className="w-12 h-12 rounded-2xl bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 flex items-center justify-center text-2xl shrink-0">
-          🎓
+    <div className="p-6 bg-white border border-[#DEE3D8] rounded-2xl space-y-4 text-left shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
+      <div className="flex items-center gap-3.5">
+        <div className="w-11 h-11 rounded-xl bg-[#EDF4F0] text-[#133E30] border border-[#D4E2DA] flex items-center justify-center shrink-0">
+          <Zap className="w-5 h-5" />
         </div>
         <div className="space-y-0.5">
-          <h3 className="text-sm font-black text-indigo-300 uppercase tracking-wider">
+          <h3 className="text-xs font-bold text-[#133E30] uppercase tracking-wider">
             Tugaskan Misi Pemulihan Adaptif Kelas
           </h3>
-          <p className="text-xs text-stone-300 font-medium">
-            Sasaran Tajuk Terjejas: <strong className="text-amber-300">{targetTopic}</strong>
+          <p className="text-xs text-[#586D65]">
+            Sasaran Tajuk Terjejas: <strong className="text-[#10261F]">{targetTopic}</strong>
           </p>
         </div>
       </div>
@@ -58,13 +58,13 @@ export default function TeacherMissionLauncher({ classId, className = "4 Cemerla
       <Button
         onClick={handleAssignClassMission}
         disabled={loading}
-        className="w-full h-12 bg-indigo-500 hover:bg-indigo-400 text-stone-950 font-black text-xs rounded-xl border-b-4 border-indigo-700 active:translate-y-0.5 transition-all flex items-center justify-center gap-2"
+        className="w-full h-11 bg-[#133E30] hover:bg-[#1A5240] text-white font-semibold text-xs rounded-xl transition-colors flex items-center justify-center gap-2"
       >
         {loading ? (
           <Loader2 className="w-4 h-4 animate-spin" />
         ) : (
           <>
-            <Zap className="w-4 h-4" />
+            <Zap className="w-4 h-4 text-[#FBBF24]" />
             <span>Hantar Misi Pemulihan Kepada Murid {className} ({targetTopic})</span>
           </>
         )}

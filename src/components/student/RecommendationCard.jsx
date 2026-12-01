@@ -23,15 +23,15 @@ import { motion } from "framer-motion";
 
 const TYPE_STYLES = {
   remediation: {
-    bg: "bg-rose-500/20 text-rose-200 border-rose-400/40",
+    color: "text-rose-200",
     label: "Pemulihan Asas",
   },
   reinforcement: {
-    bg: "bg-amber-500/20 text-amber-200 border-amber-400/40",
+    color: "text-amber-300",
     label: "Pengukuhan",
   },
   challenge: {
-    bg: "bg-emerald-500/20 text-emerald-200 border-emerald-400/40",
+    color: "text-[#D6E5DD]",
     label: "Cabaran KBAT",
   },
 };
@@ -56,7 +56,6 @@ export default function RecommendationCard({
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState(null);
 
-  // Sync state if initial prop changes
   useEffect(() => {
     if (initialRecommendation) {
       setRecommendation(initialRecommendation);
@@ -138,7 +137,6 @@ export default function RecommendationCard({
       if (recData) {
         setRecommendation(recData);
       } else {
-        // Default recommendation payload if none found
         setRecommendation({
           subject: subject || "Matematik",
           learning_standard_id: learningStandardId || "DSKP",
@@ -169,26 +167,25 @@ export default function RecommendationCard({
     if (onRefresh) onRefresh();
   };
 
-  // Loading Skeleton
   if (loading) {
     return (
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
-        className="relative bg-gradient-to-br from-violet-600 via-purple-600 to-indigo-700 rounded-[2rem] p-6 text-white shadow-xl border-b-8 border-purple-900 overflow-hidden"
+        className="bg-[#133E30] border border-[#1E5845] rounded-2xl p-6 text-white shadow-sm font-body"
       >
         <div className="flex items-center gap-4">
-          <div className="w-14 h-14 rounded-2xl bg-white/20 flex items-center justify-center shrink-0">
-            <Loader2 className="w-7 h-7 animate-spin text-purple-100" />
+          <div className="w-12 h-12 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+            <Loader2 className="w-6 h-6 animate-spin text-amber-300" />
           </div>
           <div>
             <div className="flex items-center gap-2 mb-1">
               <Lightbulb className="w-4 h-4 text-amber-300" />
-              <span className="text-xs font-black uppercase tracking-wider text-purple-200">
+              <span className="text-xs font-semibold text-amber-300">
                 Tutor Maya StudyQuest
               </span>
             </div>
-            <p className="text-sm font-bold text-purple-100">
+            <p className="text-sm font-medium text-[#D6E5DD]">
               Otan sedang menganalisis peta penguasaan KSSR anda...
             </p>
           </div>
@@ -199,13 +196,13 @@ export default function RecommendationCard({
 
   if (error || !recommendation) {
     return (
-      <div className="bg-purple-900/40 rounded-3xl p-5 border-2 border-purple-400/30 text-purple-100 text-center">
-        <p className="text-xs font-bold text-purple-200 mb-2">
+      <div className="bg-white rounded-2xl p-5 border border-[#DEE3D8] text-center font-body">
+        <p className="text-xs font-semibold text-[#3C544B] mb-3">
           {error || "Tiada cadangan aktif."}
         </p>
         <button
           onClick={() => fetchRecommendation(false)}
-          className="text-xs font-black bg-amber-400 text-stone-900 px-4 py-2 rounded-xl border-b-2 border-amber-600"
+          className="text-xs font-semibold bg-[#133E30] hover:bg-[#1A5240] text-white px-4 py-2 rounded-xl transition-colors"
         >
           Muat Semula Cadangan
         </button>
@@ -221,40 +218,34 @@ export default function RecommendationCard({
     <motion.div
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      className="relative bg-gradient-to-br from-violet-600 via-purple-600 to-indigo-700 rounded-[2rem] p-6 text-white shadow-xl border-b-8 border-purple-900 overflow-hidden"
+      className="bg-[#133E30] border border-[#1E5845] rounded-2xl p-6 text-white shadow-sm font-body"
     >
-      {/* Background Ambient Blur */}
-      <div className="absolute -top-12 -right-12 w-40 h-40 bg-white/10 rounded-full blur-2xl pointer-events-none" />
-      <div className="absolute -bottom-8 -left-8 w-32 h-32 bg-amber-400/20 rounded-full blur-2xl pointer-events-none" />
-
-      <div className="relative z-10 space-y-4">
+      <div className="space-y-4">
         {/* Header Bar */}
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-amber-400 flex items-center justify-center shadow-md shrink-0">
-              <Lightbulb className="w-5 h-5 text-stone-900" />
+            <div className="w-10 h-10 rounded-xl bg-amber-400 flex items-center justify-center shrink-0">
+              <Lightbulb className="w-5 h-5 text-[#10261F]" />
             </div>
             <div>
-              <span className="text-xs font-black uppercase tracking-wider text-purple-200 flex items-center gap-1">
-                <Sparkles className="w-3.5 h-3.5 text-amber-300" /> Cadangan Pembelajaran AI
+              <span className="text-xs font-bold text-amber-300 flex items-center gap-1">
+                <Sparkles className="w-3.5 h-3.5" /> Cadangan Pembelajaran AI
               </span>
-              <p className="text-[11px] text-purple-300 font-bold">
-                Tutor Maya StudyQuest • Disesuaikan Mengikut DSKP
+              <p className="text-xs text-[#D6E5DD] font-medium">
+                Tutor Maya StudyQuest · Disesuaikan Mengikut DSKP
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
-            <span
-              className={`text-[10px] font-black px-2.5 py-1 rounded-full border ${typeStyle.bg}`}
-            >
+          <div className="flex items-center gap-2.5 shrink-0">
+            <span className={`text-xs font-semibold ${typeStyle.color} whitespace-nowrap`}>
               {typeStyle.label}
             </span>
             <button
               onClick={handleManualRefresh}
               disabled={refreshing}
               title="Jana Semula Cadangan"
-              className="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-purple-200 transition-all border border-white/10"
+              className="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors border border-white/15"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? "animate-spin" : ""}`} />
             </button>
@@ -262,27 +253,27 @@ export default function RecommendationCard({
         </div>
 
         {/* Diagnosis & Gap Box */}
-        <div className="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/20 space-y-2">
-          <div className="flex items-center justify-between">
-            <p className="text-xs font-bold text-amber-300 uppercase tracking-wide">
-              {recommendation.subject || "Subjek"} • Standard {recommendation.learning_standard_id || "DSKP"}
+        <div className="bg-white/10 rounded-xl p-4 border border-white/15 space-y-2">
+          <div className="flex items-center justify-between text-xs">
+            <p className="font-semibold text-amber-300">
+              {recommendation.subject || "Subjek"} · Standard {recommendation.learning_standard_id || "DSKP"}
             </p>
             {recommendation.tp_level && (
-              <span className="text-[10px] font-black bg-amber-400/30 text-amber-200 px-2 py-0.5 rounded-md border border-amber-400/40">
+              <span className="font-bold text-amber-200 tabular-metric">
                 TP {recommendation.tp_level} ({recommendation.mastery_score ?? 60}%)
               </span>
             )}
           </div>
 
-          <p className="text-sm font-extrabold text-white leading-relaxed">
+          <p className="text-sm font-semibold text-white leading-relaxed">
             {recommendation.diagnosis || "Diagnosis kecerdasan pembelajaran."}
           </p>
 
           {recommendation.recommended_action && (
-            <div className="pt-2 border-t border-white/10 flex items-start gap-2">
-              <CheckCircle2 className="w-4 h-4 text-emerald-300 shrink-0 mt-0.5" />
-              <p className="text-xs text-purple-100 font-medium">
-                <span className="font-extrabold text-amber-200">Langkah Disyorkan:</span>{" "}
+            <div className="pt-2 border-t border-white/15 flex items-start gap-2">
+              <CheckCircle2 className="w-4 h-4 text-amber-300 shrink-0 mt-0.5" />
+              <p className="text-xs text-[#EDF4F0] font-medium">
+                <span className="font-bold text-amber-200">Langkah Disyorkan:</span>{" "}
                 {recommendation.recommended_action}
               </p>
             </div>
@@ -297,14 +288,14 @@ export default function RecommendationCard({
               return (
                 <div
                   key={idx}
-                  className="bg-purple-950/40 p-2.5 rounded-xl border border-white/10 flex items-center gap-2"
+                  className="bg-white/10 p-2.5 rounded-xl border border-white/15 flex items-center gap-2"
                 >
                   <IconComponent className="w-4 h-4 text-amber-300 shrink-0" />
                   <div className="min-w-0 flex-1">
-                    <p className="text-[10px] font-black text-purple-200 uppercase truncate">
+                    <p className="text-[11px] font-bold text-white truncate">
                       {block.type?.replace("_", " ")}
                     </p>
-                    <p className="text-[9px] text-purple-300 truncate">{block.reason}</p>
+                    <p className="text-[10px] text-[#D6E5DD] truncate">{block.reason}</p>
                   </div>
                 </div>
               );
@@ -314,19 +305,19 @@ export default function RecommendationCard({
 
         {/* Motivation Message */}
         {recommendation.motivation_message && (
-          <p className="text-xs italic text-amber-200 font-medium text-center bg-white/5 py-2 px-3 rounded-xl border border-white/10">
+          <p className="text-xs italic text-[#D6E5DD] font-medium text-center bg-white/5 py-2 px-3 rounded-xl border border-white/10">
             "{recommendation.motivation_message}"
           </p>
         )}
 
         {/* Action Button */}
         <motion.button
-          whileHover={{ scale: 1.02 }}
-          whileTap={{ scale: 0.98 }}
+          whileHover={{ scale: 1.01 }}
+          whileTap={{ scale: 0.99 }}
           onClick={() => navigate(`/lessons`)}
-          className="w-full bg-amber-400 hover:bg-amber-300 text-stone-900 font-black text-sm px-6 py-3.5 rounded-2xl shadow-lg border-b-4 border-amber-600 flex items-center justify-center gap-2 transition-colors"
+          className="w-full bg-amber-500 hover:bg-amber-400 text-[#10261F] font-bold text-sm px-6 py-3 rounded-xl flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
         >
-          <GraduationCap className="w-5 h-5" />
+          <GraduationCap className="w-4 h-4" />
           Mula Misi Dicadang
           <ArrowRight className="w-4 h-4" />
         </motion.button>

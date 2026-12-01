@@ -94,49 +94,49 @@ const LessonAuditDashboard = () => {
   if (!metrics) return null;
 
   return (
-    <div className="min-h-screen bg-stone-950 p-4 md:p-8 font-sans">
+    <div className="min-h-screen bg-[#F7F8F4] text-[#10261F] p-4 md:p-8 font-sans">
       <div className="max-w-7xl mx-auto space-y-6">
         {/* Header */}
         <div>
-          <h1 className="text-3xl font-black text-white flex items-center gap-3">
-            <ShieldCheck className="w-8 h-8 text-emerald-500" /> Lesson Library Audit
+          <h1 className="text-3xl font-heading font-bold text-[#10261F] flex items-center gap-3">
+            <ShieldCheck className="w-8 h-8 text-[#133E30]" /> Lesson Library Audit
           </h1>
-          <p className="text-stone-400 mt-1">Pre-pilot validation of content completeness and DSKP alignment.</p>
+          <p className="text-[#586D65] mt-1">Pre-pilot validation of content completeness and DSKP alignment.</p>
         </div>
 
         {/* KPIs */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          <div className="bg-stone-900 border border-stone-800 p-4 rounded-2xl">
-            <BookOpen className="w-5 h-5 text-indigo-400 mb-2" />
-            <div className="text-2xl font-black text-white">{metrics.totalLessons}</div>
-            <div className="text-[10px] uppercase text-stone-500 font-bold mt-1">Total Lessons</div>
+          <div className="bg-white border border-[#DEE3D8] p-4 rounded-2xl shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
+            <BookOpen className="w-5 h-5 text-[#133E30] mb-2" />
+            <div className="text-2xl font-heading font-bold text-[#10261F] tabular-metric">{metrics.totalLessons}</div>
+            <div className="text-xs text-[#586D65] font-semibold mt-1">Total Lessons</div>
           </div>
-          <div className="bg-emerald-950/20 border border-emerald-900/50 p-4 rounded-2xl">
-            <ShieldCheck className="w-5 h-5 text-emerald-400 mb-2" />
-            <div className="text-2xl font-black text-emerald-400">{metrics.healthyCount}</div>
-            <div className="text-[10px] uppercase text-emerald-500/70 font-bold mt-1">Healthy</div>
+          <div className="bg-[#EDF4F0] border border-[#D4E2DA] p-4 rounded-2xl">
+            <ShieldCheck className="w-5 h-5 text-[#133E30] mb-2" />
+            <div className="text-2xl font-heading font-bold text-[#133E30] tabular-metric">{metrics.healthyCount}</div>
+            <div className="text-xs text-[#3C544B] font-semibold mt-1">Healthy</div>
           </div>
-          <div className="bg-rose-950/20 border border-rose-900/50 p-4 rounded-2xl">
-            <AlertTriangle className="w-5 h-5 text-rose-400 mb-2" />
-            <div className="text-2xl font-black text-rose-400">{metrics.repairCount}</div>
-            <div className="text-[10px] uppercase text-rose-500/70 font-bold mt-1">Needs Repair</div>
+          <div className="bg-rose-50 border border-rose-200 p-4 rounded-2xl">
+            <AlertTriangle className="w-5 h-5 text-rose-700 mb-2" />
+            <div className="text-2xl font-heading font-bold text-rose-900 tabular-metric">{metrics.repairCount}</div>
+            <div className="text-xs text-rose-800 font-semibold mt-1">Needs Repair</div>
           </div>
-          <div className="bg-stone-900 border border-stone-800 p-4 rounded-2xl">
-            <Zap className="w-5 h-5 text-amber-400 mb-2" />
-            <div className="text-2xl font-black text-white">{metrics.overallHealthScore}</div>
-            <div className="text-[10px] uppercase text-stone-500 font-bold mt-1">Avg Health Score</div>
+          <div className="bg-white border border-[#DEE3D8] p-4 rounded-2xl shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
+            <Zap className="w-5 h-5 text-amber-600 mb-2" />
+            <div className="text-2xl font-heading font-bold text-[#10261F] tabular-metric">{metrics.overallHealthScore}</div>
+            <div className="text-xs text-[#586D65] font-semibold mt-1">Avg Health Score</div>
           </div>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Left Column */}
           <div className="lg:col-span-2 space-y-6">
-            <div className="bg-stone-900 border border-stone-800 rounded-3xl p-6">
-              <h3 className="text-lg font-black text-white mb-6 flex items-center gap-2">
-                <BookOpen className="w-5 h-5 text-indigo-400" /> Lesson Inventory
+            <div className="bg-white border border-[#DEE3D8] rounded-2xl p-6 shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
+              <h3 className="text-lg font-heading font-bold text-[#10261F] mb-6 flex items-center gap-2">
+                <BookOpen className="w-5 h-5 text-[#133E30]" /> Lesson Inventory
               </h3>
               {lessons.length === 0 ? (
-                <p className="text-xs font-bold text-stone-500">
+                <p className="text-xs font-semibold text-[#586D65]">
                   Tiada rekod pelajaran dijumpai di pangkalan data lagi.
                 </p>
               ) : (

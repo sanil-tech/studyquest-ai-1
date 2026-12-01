@@ -9,37 +9,37 @@ import { Button } from "@/components/ui/button";
 
 const STATUS_STYLES = {
   completed: {
-    border: "border-emerald-400 bg-emerald-50",
-    icon: <CheckCircle2 className="w-6 h-6 text-emerald-500" />,
-    badge: "bg-emerald-500 text-white",
-    badgeText: "Selesai!",
-    ring: "ring-2 ring-emerald-300",
+    border: "border-[#D4E2DA] bg-[#EDF4F0]",
+    icon: <CheckCircle2 className="w-6 h-6 text-emerald-700" />,
+    badge: "text-emerald-700",
+    badgeText: "Selesai",
+    ring: "",
   },
   mastered: {
-    border: "border-amber-400 bg-amber-50",
-    icon: <Trophy className="w-6 h-6 text-amber-500" />,
-    badge: "bg-amber-500 text-white",
-    badgeText: "Mahir!",
-    ring: "ring-2 ring-amber-300",
+    border: "border-amber-200 bg-amber-50",
+    icon: <Trophy className="w-6 h-6 text-[#D97706]" />,
+    badge: "text-[#B45309]",
+    badgeText: "Mahir",
+    ring: "",
   },
   in_progress: {
-    border: "border-blue-400 bg-blue-50",
-    icon: <Circle className="w-6 h-6 text-blue-400 fill-blue-200" />,
-    badge: "bg-blue-500 text-white",
+    border: "border-[#133E30]/35 bg-white",
+    icon: <Circle className="w-6 h-6 text-[#133E30]" />,
+    badge: "text-[#133E30]",
     badgeText: "Sedang Berjalan",
     ring: "",
   },
   available: {
-    border: "border-violet-300 bg-white",
-    icon: <Star className="w-6 h-6 text-violet-500" />,
-    badge: "bg-violet-500 text-white",
+    border: "border-[#DEE3D8] bg-white",
+    icon: <Star className="w-6 h-6 text-[#D97706]" />,
+    badge: "text-[#133E30]",
     badgeText: "Tersedia",
     ring: "",
   },
   locked: {
-    border: "border-stone-200 bg-stone-50",
-    icon: <Lock className="w-6 h-6 text-stone-400" />,
-    badge: "bg-stone-300 text-stone-600",
+    border: "border-[#DEE3D8] bg-[#F7F8F4]",
+    icon: <Lock className="w-6 h-6 text-[#637870]" />,
+    badge: "text-[#637870]",
     badgeText: "Terkunci",
     ring: "",
   },
@@ -93,17 +93,17 @@ export default function Missions() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-violet-50 to-white">
-        <Loader2 className="w-10 h-10 text-violet-500 animate-spin" />
+      <div className="min-h-screen flex items-center justify-center bg-[#F7F8F4]">
+        <Loader2 className="w-9 h-9 text-[#133E30] animate-spin" />
       </div>
     );
   }
 
   if (error) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-stone-50 p-6 text-center">
-        <p className="text-stone-500 text-sm mb-4">{error}</p>
-        <Button onClick={loadMissions} variant="outline">Cuba Semula</Button>
+      <div className="min-h-screen flex flex-col items-center justify-center bg-[#F7F8F4] p-6 text-center">
+        <p className="text-[#586D65] text-sm mb-4">{error}</p>
+        <Button onClick={loadMissions} variant="outline" className="border-[#DEE3D8] text-[#133E30] rounded-xl">Cuba Semula</Button>
       </div>
     );
   }
@@ -112,40 +112,42 @@ export default function Missions() {
   const inProgressCount = missions.filter((m) => m.progress.status === "in_progress").length;
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-violet-50 via-white to-emerald-50 pb-20">
+    <div className="min-h-screen bg-[#F7F8F4] pb-20">
       {/* Hero Header */}
-      <div className="bg-gradient-to-br from-violet-600 to-purple-700 text-white px-4 pt-8 pb-10 rounded-b-3xl shadow-lg">
+      <div className="bg-[#133E30] text-white px-5 pt-7 pb-8 rounded-2xl shadow-[0_2px_8px_rgba(19,62,48,0.14)]">
         <div className="max-w-3xl mx-auto">
-          <div className="flex items-center gap-2 mb-2">
-            <MapPin className="w-5 h-5 text-violet-200" />
-            <span className="text-xs font-bold uppercase tracking-widest text-violet-200">Peta Pengembaraan</span>
+          <div className="flex items-center gap-2 mb-1.5">
+            <MapPin className="w-4 h-4 text-[#FBBF24]" />
+            <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#FBBF24]">Peta Pengembaraan</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-black mb-2">Misi Pembelajaran 🗺️</h1>
-          <p className="text-sm text-violet-100 mb-4">Lalui setiap misi untuk menjadi Juara Ilmu!</p>
-          <div className="flex gap-3">
-            <div className="bg-white/20 backdrop-blur-sm rounded-xl px-3 py-2 flex items-center gap-1.5">
-              <Trophy className="w-4 h-4 text-amber-300" />
-              <span className="text-xs font-bold">{completedCount} Selesai</span>
-            </div>
-            <div className="bg-white/20 backdrop-blur-sm rounded-xl px-3 py-2 flex items-center gap-1.5">
-              <Circle className="w-4 h-4 text-blue-200 fill-blue-200" />
-              <span className="text-xs font-bold">{inProgressCount} Berjalan</span>
-            </div>
-            <div className="bg-white/20 backdrop-blur-sm rounded-xl px-3 py-2 flex items-center gap-1.5">
-              <Zap className="w-4 h-4 text-yellow-300" />
-              <span className="text-xs font-bold">{missions.length} Jumlah</span>
-            </div>
+          <h1 className="font-heading text-2xl sm:text-3xl font-extrabold mb-1.5">Misi Pembelajaran</h1>
+          <p className="text-sm text-[#D7E6DF] mb-4">Lalui setiap misi untuk menjadi Juara Ilmu!</p>
+          <div className="flex flex-wrap items-center gap-4 text-xs font-semibold text-[#ECF4F0] tabular-metric">
+            <span className="inline-flex items-center gap-1.5">
+              <Trophy className="w-4 h-4 text-[#FBBF24]" />
+              {completedCount} Selesai
+            </span>
+            <span aria-hidden="true" className="text-white/35">·</span>
+            <span className="inline-flex items-center gap-1.5">
+              <Circle className="w-3.5 h-3.5 text-[#34D399]" />
+              {inProgressCount} Berjalan
+            </span>
+            <span aria-hidden="true" className="text-white/35">·</span>
+            <span className="inline-flex items-center gap-1.5">
+              <Zap className="w-4 h-4 text-[#FBBF24]" />
+              {missions.length} Jumlah Misi
+            </span>
           </div>
         </div>
       </div>
 
       {/* Mission Path */}
-      <div className="max-w-3xl mx-auto px-4 py-6 space-y-4">
+      <div className="max-w-3xl mx-auto py-6 space-y-4">
         {missions.length === 0 ? (
-          <div className="text-center py-12">
+          <div className="text-center py-12 bg-white border border-[#DEE3D8] rounded-2xl">
             <div className="text-5xl mb-3">🗺️</div>
-            <p className="text-sm font-bold text-stone-500">Misi pembelajaran akan datang tidak lama lagi!</p>
-            <p className="text-xs text-stone-400 mt-1">Nantikan pengembaraan pembelajaran yang menarik.</p>
+            <p className="text-sm font-bold text-[#10261F]">Misi pembelajaran akan datang tidak lama lagi!</p>
+            <p className="text-xs text-[#586D65] mt-1">Nantikan pengembaraan pembelajaran yang menarik.</p>
           </div>
         ) : (
           missions.map((mission, idx) => {
@@ -163,46 +165,47 @@ export default function Missions() {
               >
                 {/* Connector line to previous mission */}
                 {idx > 0 && (
-                  <div className="absolute -top-4 left-8 w-1 h-4 bg-violet-200 rounded-full" />
+                  <div className="absolute -top-4 left-8 w-0.5 h-4 bg-[#D4E2DA]" />
                 )}
 
-                <div className={`rounded-2xl border-2 ${style.border} shadow-sm overflow-hidden transition-all`}>
+                <div className={`rounded-2xl border ${style.border} shadow-[0_1px_2px_rgba(16,38,31,0.04)] overflow-hidden transition-colors`}>
                   {/* Mission Card Header */}
                   <button
                     onClick={() => !isLocked && setExpandedMissionId(isExpanded ? null : mission.id)}
                     disabled={isLocked}
-                    className={`w-full text-left p-4 flex items-center gap-3 ${isLocked ? "cursor-not-allowed" : "hover:bg-black/[0.02]"}`}
+                    className={`w-full text-left p-4 flex items-center gap-3.5 ${isLocked ? "cursor-not-allowed opacity-75" : "hover:bg-[#EFF4F0]/40"}`}
                   >
-                    <div className="text-3xl shrink-0 w-14 h-14 rounded-xl bg-white shadow-inner flex items-center justify-center border border-black/5">
+                    <div className="text-2xl shrink-0 w-12 h-12 rounded-xl bg-[#F7F8F4] flex items-center justify-center border border-[#DEE3D8]">
                       {isLocked ? "🔒" : mission.icon}
                     </div>
                     <div className="flex-1 min-w-0">
-                      <div className="flex items-center gap-2 mb-1">
-                        <span className="text-[10px] font-black uppercase tracking-wider text-stone-400">
+                      <div className="flex items-center gap-1.5 mb-0.5 text-[11px] font-semibold">
+                        <span className="uppercase tracking-wider text-[#586D65]">
                           Misi {idx + 1}
                         </span>
-                        <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${style.badge}`}>
+                        <span aria-hidden="true" className="text-[#586D65]">·</span>
+                        <span className={style.badge}>
                           {style.badgeText}
                         </span>
                       </div>
-                      <h3 className="text-sm font-black text-stone-800 truncate">{mission.name}</h3>
+                      <h3 className="font-heading text-sm sm:text-base font-bold text-[#10261F] truncate">{mission.name}</h3>
                       {mission.completion_percentage > 0 && mission.progress.status !== "completed" && (
                         <div className="mt-1.5 flex items-center gap-2">
-                          <div className="flex-1 h-1.5 bg-stone-200 rounded-full overflow-hidden">
-                            <div className="h-full bg-violet-500 rounded-full transition-all" style={{ width: `${mission.completion_percentage}%` }} />
+                          <div className="flex-1 h-1.5 bg-[#E5EBE3] rounded-full overflow-hidden">
+                            <div className="h-full bg-[#133E30] rounded-full transition-all" style={{ width: `${mission.completion_percentage}%` }} />
                           </div>
-                          <span className="text-[10px] font-bold text-stone-500">{mission.completion_percentage}%</span>
+                          <span className="text-[11px] font-semibold text-[#586D65] tabular-metric">{mission.completion_percentage}%</span>
                         </div>
                       )}
                     </div>
-                    <div className="flex flex-col items-end gap-1 shrink-0">
-                      <div className="flex items-center gap-1 text-amber-500">
+                    <div className="flex flex-col items-end gap-1 shrink-0 tabular-metric">
+                      <div className="flex items-center gap-1 text-[#B45309]">
                         <Zap className="w-3.5 h-3.5" />
-                        <span className="text-xs font-black">{mission.reward_xp}</span>
+                        <span className="text-xs font-bold">{mission.reward_xp}</span>
                       </div>
-                      <div className="flex items-center gap-1 text-orange-500">
+                      <div className="flex items-center gap-1 text-[#133E30]">
                         <Coins className="w-3.5 h-3.5" />
-                        <span className="text-xs font-black">{mission.reward_coin}</span>
+                        <span className="text-xs font-bold">{mission.reward_coin}</span>
                       </div>
                     </div>
                   </button>
@@ -214,14 +217,14 @@ export default function Missions() {
                         initial={{ height: 0, opacity: 0 }}
                         animate={{ height: "auto", opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
-                        className="border-t border-stone-200 bg-stone-50/50"
+                        className="border-t border-[#DEE3D8] bg-[#F7F8F4]"
                       >
                         {mission.description && (
-                          <p className="px-4 pt-3 text-xs text-stone-500 leading-relaxed">{mission.description}</p>
+                          <p className="px-4 pt-3 text-xs text-[#586D65] leading-relaxed">{mission.description}</p>
                         )}
                         <div className="p-4 space-y-2">
                           {mission.steps.length === 0 ? (
-                            <p className="text-xs text-stone-400 text-center py-2">Langkah misi akan datang tidak lama lagi.</p>
+                            <p className="text-xs text-[#586D65] text-center py-2">Langkah misi akan datang tidak lama lagi.</p>
                           ) : (
                             mission.steps.map((step, sIdx) => {
                               const isStepComplete = mission.progress.steps_completed.includes(step.order);
@@ -230,37 +233,37 @@ export default function Missions() {
                                 <button
                                   key={sIdx}
                                   onClick={() => step.reference_route && handleStepClick(mission, step)}
-                                  className={`w-full text-left flex items-center gap-3 p-3 rounded-xl border transition-all ${
+                                  className={`w-full text-left flex items-center gap-3 p-3 rounded-xl border transition-colors ${
                                     isStepComplete
-                                      ? "bg-emerald-50 border-emerald-200"
+                                      ? "bg-[#EDF4F0] border-[#D4E2DA]"
                                       : isCurrentStep
-                                      ? "bg-blue-50 border-blue-300 ring-1 ring-blue-200"
-                                      : "bg-white border-stone-200 hover:border-violet-300"
+                                      ? "bg-white border-[#133E30]"
+                                      : "bg-white border-[#DEE3D8] hover:border-[#133E30]/40"
                                   } ${step.reference_route ? "cursor-pointer" : "cursor-default"}`}
                                 >
-                                  <div className="text-xl shrink-0 w-9 h-9 rounded-lg bg-white shadow-sm flex items-center justify-center border border-stone-200">
+                                  <div className="text-lg shrink-0 w-9 h-9 rounded-lg bg-[#F7F8F4] flex items-center justify-center border border-[#DEE3D8]">
                                     {STEP_ICONS[step.step_type] || "📌"}
                                   </div>
                                   <div className="flex-1 min-w-0">
-                                    <p className={`text-xs font-bold ${isStepComplete ? "text-emerald-700 line-through opacity-60" : "text-stone-700"}`}>
+                                    <p className={`text-xs font-bold ${isStepComplete ? "text-emerald-800 line-through opacity-70" : "text-[#10261F]"}`}>
                                       {step.reference_name || `Langkah ${step.order + 1}`}
                                     </p>
-                                    <div className="flex items-center gap-2 mt-0.5">
-                                      <span className="text-[10px] text-stone-400 capitalize">{step.step_type}</span>
-                                      {step.is_bonus && <span className="text-[10px] text-amber-500 font-bold">BONUS</span>}
+                                    <div className="flex items-center gap-2 mt-0.5 text-[11px]">
+                                      <span className="text-[#586D65] capitalize">{step.step_type}</span>
+                                      {step.is_bonus && <span className="text-[#B45309] font-bold">· BONUS</span>}
                                       {step.xp_reward > 0 && (
-                                        <span className="text-[10px] text-amber-500 font-bold flex items-center gap-0.5">
-                                          <Zap className="w-2.5 h-2.5" /> {step.xp_reward}
+                                        <span className="text-[#B45309] font-semibold flex items-center gap-0.5 tabular-metric">
+                                          · <Zap className="w-3 h-3" /> {step.xp_reward}
                                         </span>
                                       )}
                                     </div>
                                   </div>
                                   {isStepComplete ? (
-                                    <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0" />
+                                    <CheckCircle2 className="w-5 h-5 text-emerald-700 shrink-0" />
                                   ) : step.reference_route ? (
-                                    <ArrowRight className="w-4 h-4 text-stone-300 shrink-0" />
+                                    <ArrowRight className="w-4 h-4 text-[#586D65] shrink-0" />
                                   ) : (
-                                    <Circle className="w-4 h-4 text-stone-200 shrink-0" />
+                                    <Circle className="w-4 h-4 text-[#DEE3D8] shrink-0" />
                                   )}
                                 </button>
                               );

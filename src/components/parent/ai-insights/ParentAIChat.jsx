@@ -46,12 +46,12 @@ Jawab dalam Bahasa Melayu dengan ringkas, mesra dan praktikal. Beri cadangan yan
   };
 
   return (
-    <div className="bg-white border border-slate-100 rounded-2xl p-4 shadow-sm space-y-3">
-      <div className="flex items-center gap-2">
-        <div className="p-1.5 rounded-lg bg-purple-100 text-purple-600">
+    <div className="bg-white border border-[#DEE3D8] rounded-2xl p-4 shadow-[0_1px_2px_rgba(16,38,31,0.04)] space-y-3">
+      <div className="flex items-center gap-2.5">
+        <div className="p-1.5 rounded-lg bg-[#EDF4F0] text-[#133E30]">
           <MessageCircle className="w-4 h-4" />
         </div>
-        <h3 className="text-xs font-black text-slate-700">Tanya Suku AI 🐢</h3>
+        <h3 className="font-heading text-sm font-bold text-[#10261F]">Tanya Suku AI</h3>
       </div>
 
       {!answer && !loading && (
@@ -59,8 +59,9 @@ Jawab dalam Bahasa Melayu dengan ringkas, mesra dan praktikal. Beri cadangan yan
           {SUGGESTED_QUESTIONS.map((q, i) => (
             <button
               key={i}
+              type="button"
               onClick={() => handleAsk(q)}
-              className="text-[10px] bg-purple-50 text-purple-600 px-2.5 py-1.5 rounded-full font-bold border border-purple-100 hover:bg-purple-100 transition-colors"
+              className="text-xs bg-[#F7F8F4] text-[#133E30] px-3 py-1.5 rounded-xl font-semibold border border-[#DEE3D8] hover:bg-[#EDF4F0] transition-colors text-left"
             >
               {q}
             </button>
@@ -75,21 +76,21 @@ Jawab dalam Bahasa Melayu dengan ringkas, mesra dan praktikal. Beri cadangan yan
           onChange={(e) => setQuestion(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && handleAsk()}
           placeholder="Tulis soalan anda..."
-          className="flex-1 px-3 py-2 text-xs rounded-xl border border-slate-200 focus:border-purple-400 focus:outline-none focus:ring-1 focus:ring-purple-200"
+          className="flex-1 px-3 py-2 text-xs rounded-xl bg-[#F7F8F4] text-[#10261F] placeholder:text-[#637870] border border-[#DEE3D8] focus:border-[#133E30] focus:outline-none focus:ring-1 focus:ring-[#133E30]/20"
         />
         <Button
           onClick={() => handleAsk()}
           disabled={loading || !question.trim()}
           size="icon"
-          className="h-9 w-9 bg-purple-600 hover:bg-purple-700 rounded-xl shrink-0"
+          className="h-9 w-9 bg-[#133E30] hover:bg-[#1A5240] text-white rounded-xl shrink-0"
         >
           {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
         </Button>
       </div>
 
       {answer && (
-        <div className="bg-purple-50 rounded-xl p-3 border border-purple-100">
-          <p className="text-xs text-slate-700 font-medium leading-relaxed">{answer}</p>
+        <div className="bg-[#EDF4F0] rounded-xl p-3 border border-[#D4E2DA]">
+          <p className="text-xs text-[#10261F] font-medium leading-relaxed">{answer}</p>
         </div>
       )}
     </div>

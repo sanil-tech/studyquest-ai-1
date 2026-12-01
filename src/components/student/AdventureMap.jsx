@@ -4,60 +4,55 @@ import worldMap from '../../data/worldMap.json';
 
 const AdventureMap = ({ currentWorldId, masteryProfile }) => {
   return (
-    <div className="bg-stone-900/90 border border-stone-800 rounded-3xl p-6 shadow-2xl relative overflow-hidden">
-      {/* Background decoration */}
-      <div className="absolute top-0 right-0 p-8 opacity-10 pointer-events-none">
-        <Map className="w-64 h-64 text-amber-500" />
-      </div>
-
-      <h2 className="text-xl font-black text-white flex items-center gap-2 mb-6 relative z-10">
-        <Map className="w-6 h-6 text-emerald-400" />
+    <div className="bg-white border border-[#DEE3D8] rounded-2xl p-6 shadow-[0_1px_2px_rgba(16,38,31,0.04)] font-body">
+      <h2 className="font-heading text-xl font-bold text-[#10261F] flex items-center gap-2 mb-5">
+        <Map className="w-5 h-5 text-[#133E30]" />
         Peta Pengembaraan
       </h2>
 
-      <div className="flex flex-col gap-4 relative z-10">
+      <div className="flex flex-col gap-3">
         {worldMap.map((world, index) => {
           const isUnlocked = world.world_id <= currentWorldId;
           const isCurrent = world.world_id === currentWorldId;
           const isCompleted = world.world_id < currentWorldId;
 
           return (
-            <div 
+            <div
               key={world.world_id}
-              className={`p-4 rounded-2xl border transition-all flex items-center justify-between ${
-                isCurrent 
-                  ? "bg-emerald-900/30 border-emerald-500/50 ring-2 ring-emerald-500/30" 
+              className={`p-4 rounded-xl border transition-colors flex items-center justify-between gap-4 ${
+                isCurrent
+                  ? "bg-[#EDF4F0] border-[#133E30]"
                   : isCompleted
-                  ? "bg-stone-800/50 border-stone-700"
-                  : "bg-stone-950/80 border-stone-800 opacity-60"
+                  ? "bg-[#F7F8F4] border-[#DEE3D8]"
+                  : "bg-[#F7F8F4] border-[#DEE3D8] opacity-70"
               }`}
             >
               <div className="flex items-center gap-4">
-                <div className={`w-12 h-12 rounded-xl flex items-center justify-center font-black text-xl shadow-inner ${
-                  isCurrent ? "bg-emerald-500 text-white shadow-emerald-500/50" : 
-                  isCompleted ? "bg-stone-700 text-stone-300" : 
-                  "bg-stone-900 text-stone-600"
+                <div className={`w-11 h-11 rounded-xl flex items-center justify-center font-bold text-lg tabular-metric ${
+                  isCurrent ? "bg-[#133E30] text-white" :
+                  isCompleted ? "bg-white border border-[#D4E2DA] text-[#133E30]" :
+                  "bg-white border border-[#DEE3D8] text-[#637870]"
                 }`}>
                   {index + 1}
                 </div>
                 <div>
-                  <h3 className={`font-black text-lg ${isUnlocked ? 'text-stone-100' : 'text-stone-500'}`}>
+                  <h3 className={`font-bold text-base ${isUnlocked ? 'text-[#10261F]' : 'text-[#637870]'}`}>
                     {world.name}
                   </h3>
-                  <p className="text-xs text-stone-400 mt-0.5">{world.description}</p>
+                  <p className="text-xs text-[#586D65] mt-0.5">{world.description}</p>
                 </div>
               </div>
 
-              <div>
+              <div className="shrink-0">
                 {isCompleted ? (
-                  <CheckCircle2 className="w-6 h-6 text-emerald-500" />
+                  <CheckCircle2 className="w-5 h-5 text-[#133E30]" />
                 ) : isCurrent ? (
-                  <div className="text-xs font-black text-emerald-400 bg-emerald-950 px-3 py-1 rounded-full animate-pulse">
-                    DI SINI
-                  </div>
+                  <span className="text-xs font-bold text-[#133E30] bg-white px-3 py-1 rounded-lg border border-[#D4E2DA] whitespace-nowrap">
+                    Lokasi Semasa
+                  </span>
                 ) : (
-                  <div className="flex items-center gap-1.5 text-[10px] font-bold text-stone-500 bg-stone-900 px-3 py-1.5 rounded-full">
-                    <Lock className="w-3 h-3" />
+                  <div className="flex items-center gap-1.5 text-xs font-medium text-[#586D65] whitespace-nowrap">
+                    <Lock className="w-3.5 h-3.5" />
                     Perlu {world.unlock_requirement.threshold}% {world.unlock_requirement.topic}
                   </div>
                 )}

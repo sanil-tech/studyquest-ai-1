@@ -135,54 +135,55 @@ export default function LinkChildModal({ onClose, onLinked }) {
       <motion.div
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
-        className="bg-white rounded-2xl p-6 w-full max-w-lg max-h-[90vh] overflow-y-auto"
+        className="bg-white border border-[#DEE3D8] rounded-2xl p-6 w-full max-w-lg max-h-[90vh] overflow-y-auto shadow-xl"
       >
         <div className="flex items-center justify-between mb-6">
-          <h2 className="text-xl font-heading font-bold">Add Child</h2>
+          <h2 className="text-xl font-heading font-bold text-[#10261F]">Add Child</h2>
           <button
+            type="button"
             onClick={onClose}
-            className="p-2 hover:bg-muted rounded-full"
+            className="p-2 text-[#586D65] hover:bg-[#EFF4F0] hover:text-[#133E30] rounded-full transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         <Tabs value={selectedMethod} onValueChange={setSelectedMethod}>
-          <TabsList className="grid w-full grid-cols-3 mb-6">
-            <TabsTrigger value="student_id" className="flex items-center gap-2">
-              <IdCard className="w-4 h-4" />
+          <TabsList className="grid w-full grid-cols-3 mb-6 bg-[#EAEFE7] p-1 rounded-xl">
+            <TabsTrigger value="student_id" className="flex items-center gap-2 rounded-lg whitespace-nowrap data-[state=active]:bg-white data-[state=active]:text-[#133E30]">
+              <IdCard className="w-4 h-4 shrink-0" />
               <span className="hidden sm:inline">Student ID</span>
             </TabsTrigger>
-            <TabsTrigger value="link_code" className="flex items-center gap-2">
-              <KeyRound className="w-4 h-4" />
+            <TabsTrigger value="link_code" className="flex items-center gap-2 rounded-lg whitespace-nowrap data-[state=active]:bg-white data-[state=active]:text-[#133E30]">
+              <KeyRound className="w-4 h-4 shrink-0" />
               <span className="hidden sm:inline">Link Code</span>
             </TabsTrigger>
-            <TabsTrigger value="email" className="flex items-center gap-2">
-              <Mail className="w-4 h-4" />
+            <TabsTrigger value="email" className="flex items-center gap-2 rounded-lg whitespace-nowrap data-[state=active]:bg-white data-[state=active]:text-[#133E30]">
+              <Mail className="w-4 h-4 shrink-0" />
               <span className="hidden sm:inline">Email</span>
             </TabsTrigger>
           </TabsList>
 
           <TabsContent value="student_id" className="space-y-4">
-            <div className="bg-primary/5 rounded-lg p-4 mb-4">
-              <p className="text-sm text-muted-foreground">
+            <div className="bg-[#EDF4F0] border border-[#D4E2DA] rounded-xl p-4 mb-4">
+              <p className="text-sm text-[#3C544B]">
                 Enter your child's unique StudyQuest Student ID. They can find it in their Profile page.
               </p>
             </div>
             <div className="space-y-2">
-              <Label htmlFor="studentId">Student ID</Label>
+              <Label htmlFor="studentId" className="text-[#3C544B] font-semibold">Student ID</Label>
               <Input
                 id="studentId"
                 value={studentId}
                 onChange={(e) => setStudentId(e.target.value.toUpperCase())}
                 placeholder="SQ-XXXXXX"
-                className="font-mono uppercase"
+                className="font-mono uppercase bg-[#F7F8F4] border-[#DEE3D8] text-[#10261F] rounded-xl focus:border-[#133E30]"
               />
             </div>
             <Button
               onClick={handleLinkByStudentId}
               disabled={linking}
-              className="w-full"
+              className="w-full bg-[#133E30] hover:bg-[#1A5240] text-white rounded-xl font-semibold whitespace-nowrap"
             >
               {linking ? (
                 <>
@@ -196,26 +197,26 @@ export default function LinkChildModal({ onClose, onLinked }) {
           </TabsContent>
 
           <TabsContent value="link_code" className="space-y-4">
-            <div className="bg-primary/5 rounded-lg p-4 mb-4">
-              <p className="text-sm text-muted-foreground">
+            <div className="bg-[#EDF4F0] border border-[#D4E2DA] rounded-xl p-4 mb-4">
+              <p className="text-sm text-[#3C544B]">
                 Enter the 8-character Parent Link Code from your child's Profile. Valid for 24 hours.
               </p>
             </div>
             <div className="space-y-2">
-              <Label htmlFor="linkCode">Parent Link Code</Label>
+              <Label htmlFor="linkCode" className="text-[#3C544B] font-semibold">Parent Link Code</Label>
               <Input
                 id="linkCode"
                 value={linkCode}
                 onChange={(e) => setLinkCode(e.target.value.toUpperCase())}
                 placeholder="XXXXXXXX"
-                className="font-mono uppercase"
+                className="font-mono uppercase bg-[#F7F8F4] border-[#DEE3D8] text-[#10261F] rounded-xl focus:border-[#133E30]"
                 maxLength={8}
               />
             </div>
             <Button
               onClick={handleLinkByCode}
               disabled={linking}
-              className="w-full"
+              className="w-full bg-[#133E30] hover:bg-[#1A5240] text-white rounded-xl font-semibold whitespace-nowrap"
             >
               {linking ? (
                 <>
@@ -229,25 +230,26 @@ export default function LinkChildModal({ onClose, onLinked }) {
           </TabsContent>
 
           <TabsContent value="email" className="space-y-4">
-            <div className="bg-primary/5 rounded-lg p-4 mb-4">
-              <p className="text-sm text-muted-foreground">
+            <div className="bg-[#EDF4F0] border border-[#D4E2DA] rounded-xl p-4 mb-4">
+              <p className="text-sm text-[#3C544B]">
                 Send a link request to your child's email address. They'll need to approve it.
               </p>
             </div>
             <div className="space-y-2">
-              <Label htmlFor="childEmail">Child's Email</Label>
+              <Label htmlFor="childEmail" className="text-[#3C544B] font-semibold">Child's Email</Label>
               <Input
                 id="childEmail"
                 type="email"
                 value={childEmail}
                 onChange={(e) => setChildEmail(e.target.value)}
                 placeholder="child@example.com"
+                className="bg-[#F7F8F4] border-[#DEE3D8] text-[#10261F] rounded-xl focus:border-[#133E30]"
               />
             </div>
             <Button
               onClick={handleLinkByEmail}
               disabled={linking}
-              className="w-full"
+              className="w-full bg-[#133E30] hover:bg-[#1A5240] text-white rounded-xl font-semibold whitespace-nowrap"
             >
               {linking ? (
                 <>
@@ -261,8 +263,8 @@ export default function LinkChildModal({ onClose, onLinked }) {
           </TabsContent>
         </Tabs>
 
-        <div className="mt-6 pt-4 border-t">
-          <p className="text-xs text-muted-foreground text-center">
+        <div className="mt-6 pt-4 border-t border-[#DEE3D8]">
+          <p className="text-xs text-[#586D65] text-center">
             Need help? Ask your child to share their Student ID or Link Code from their Profile page.
           </p>
         </div>

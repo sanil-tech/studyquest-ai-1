@@ -101,16 +101,16 @@ export default function CompletenessDashboard({ completeness }) {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between">
-        <h3 className="text-base font-heading font-bold">Dashboard Kesempurnaan</h3>
-        <div className="flex items-center gap-2">
-          <div className="text-2xl font-black text-primary">{pct}%</div>
-          <div className="w-32 h-2 bg-muted rounded-full overflow-hidden">
+      <div className="flex items-center justify-between gap-4">
+        <h3 className="text-base font-heading font-bold text-[#10261F]">Dashboard Kesempurnaan</h3>
+        <div className="flex items-center gap-3">
+          <div className="text-2xl font-heading font-bold text-[#133E30] tabular-metric">{pct}%</div>
+          <div className="w-32 h-2 bg-[#EAEFE7] rounded-full overflow-hidden">
             <div
               className="h-full transition-all rounded-full"
               style={{
                 width: `${pct}%`,
-                background: pct === 100 ? "#22c55e" : pct >= 60 ? "#eab308" : "#ef4444",
+                background: pct === 100 ? "#133E30" : pct >= 60 ? "#D97706" : "#BE123C",
               }}
             />
           </div>
@@ -122,21 +122,21 @@ export default function CompletenessDashboard({ completeness }) {
           return (
             <div
               key={item.key}
-              className={`flex items-center gap-3 p-3 rounded-lg border ${
-                item.met ? "bg-emerald-50 border-emerald-200" : "bg-amber-50 border-amber-200"
+              className={`flex items-center gap-3 p-3 rounded-xl border ${
+                item.met ? "bg-[#EDF4F0] border-[#D4E2DA]" : "bg-amber-50 border-amber-200"
               }`}
             >
-              <div className={`p-2 rounded-lg ${item.met ? "bg-emerald-100" : "bg-amber-100"}`}>
-                <Icon className={`w-4 h-4 ${item.met ? "text-emerald-600" : "text-amber-600"}`} />
+              <div className={`p-2 rounded-lg ${item.met ? "bg-white border border-[#D4E2DA]" : "bg-white border border-amber-200"}`}>
+                <Icon className={`w-4 h-4 ${item.met ? "text-[#133E30]" : "text-amber-700"}`} />
               </div>
-              <div className="flex-1">
-                <div className="text-sm font-semibold">{item.label}</div>
-                <div className="text-xs text-muted-foreground">{item.count}</div>
+              <div className="flex-1 min-w-0">
+                <div className="text-sm font-semibold text-[#10261F]">{item.label}</div>
+                <div className="text-xs text-[#586D65] tabular-metric">{item.count}</div>
               </div>
               {item.met ? (
-                <CheckCircle2 className="w-5 h-5 text-emerald-500" />
+                <CheckCircle2 className="w-5 h-5 text-[#133E30] shrink-0" />
               ) : (
-                <AlertCircle className="w-5 h-5 text-amber-500" />
+                <AlertCircle className="w-5 h-5 text-amber-700 shrink-0" />
               )}
             </div>
           );

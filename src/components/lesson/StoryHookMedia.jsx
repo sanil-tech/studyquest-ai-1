@@ -68,7 +68,7 @@ export default function StoryHookMedia({
   // Render HTML5 Video player for Firebase Storage or MP4/WebM video
   if (activeVideoUrl && !ytId) {
     return (
-      <div className="relative w-full h-full bg-stone-950 flex items-center justify-center overflow-hidden">
+      <div className="relative w-full h-full bg-[#10261F] flex items-center justify-center overflow-hidden">
         <video
           src={activeVideoUrl}
           controls

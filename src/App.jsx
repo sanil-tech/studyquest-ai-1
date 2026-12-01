@@ -35,7 +35,6 @@ const PremiumPage = React.lazy(() => import('@/pages/PremiumPage'));
 
 // Lazy-loaded Student & Learning Pages
 const StudentDashboard = React.lazy(() => import('@/pages/StudentDashboard'));
-const AdventureHome = React.lazy(() => import('@/pages/AdventureHome'));
 const StudyPage = React.lazy(() => import('@/pages/StudyPage'));
 const LessonPage = React.lazy(() => import('@/pages/LessonPage'));
 const AdventurePreviewPage = React.lazy(() => import('@/pages/AdventurePreviewPage'));
@@ -47,8 +46,6 @@ const GameHub = React.lazy(() => import('@/pages/GameHub'));
 const DiagnosticIntro = React.lazy(() => import('@/pages/DiagnosticIntro'));
 const DiagnosticAssessment = React.lazy(() => import('@/pages/DiagnosticAssessment'));
 const DiagnosticResult = React.lazy(() => import('@/pages/DiagnosticResult'));
-const StudentOnboarding = React.lazy(() => import('@/pages/StudentOnboarding'));
-const StudentHome = React.lazy(() => import('@/pages/StudentHome'));
 
 // Lazy-loaded Parent Pages
 const ParentDashboard = React.lazy(() => import('@/pages/ParentDashboard'));
@@ -79,12 +76,12 @@ const AdminContentStudio = React.lazy(() => import('@/pages/AdminContentStudio')
 // LOADING SPINNER
 // ============================================================================
 const LoadingSpinner = ({ message = "Otan sedang bersiap..." }) => (
-  <div className="fixed inset-0 flex items-center justify-center bg-[#FAFAF7] z-50">
-    <div className="text-center flex flex-col items-center">
-      <div className="text-5xl animate-bounce mb-3 shadow-sm rounded-full bg-white/50 w-20 h-20 flex items-center justify-center border border-emerald-100">
+  <div className="fixed inset-0 flex items-center justify-center bg-[#F7F8F4] text-[#10261F] z-50">
+    <div className="text-center flex flex-col items-center gap-3">
+      <div className="text-4xl rounded-2xl bg-[#EDF4F0] w-16 h-16 flex items-center justify-center border border-[#D4E2DA] shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
         🦧
       </div>
-      <p className="text-xs font-bold text-emerald-700/60 uppercase tracking-widest animate-pulse">
+      <p className="text-sm font-medium text-[#3C544B]">
         {message}
       </p>
     </div>
@@ -128,6 +125,7 @@ const AuthenticatedApp = () => {
             <Route path="/admin/edit-lesson" element={<Navigate to="/admin/content-studio" replace />} />
             <Route path="/admin/premium-access" element={<AdminPremiumAccess />} />
             <Route path="/admin/content-studio" element={<AdminContentStudio />} />
+            <Route path="/adventure-sandbox" element={<AdventurePreviewPage />} />
           </Route>
 
           {/* Shared layout routes */}
@@ -141,19 +139,20 @@ const AuthenticatedApp = () => {
             <Route element={<ProfileCompleteRoute />}>
               <Route element={<RoleRoute allowedRoles={["student", "parent"]} />}>
                 <Route path="/dashboard" element={<StudentDashboard />} />
-                <Route path="/adventure-home" element={<AdventureHome />} />
-                <Route path="/adventure" element={<AdventureHome />} />
-                
-                {/* Standard Study Routes */}
+
+                {/* Canonical Study Routes */}
                 <Route path="/study" element={<StudyPage />} />
                 <Route path="/study/:subjectId" element={<StudyPage />} />
                 <Route path="/study/:subjectId/:topicId" element={<LessonPage />} />
 
-                {/* Lesson Route Aliases */}
-                <Route path="/lessons" element={<StudyPage />} />
+                {/* Legacy Route Redirects / Aliases */}
+                <Route path="/lessons" element={<Navigate to="/study" replace />} />
                 <Route path="/lessons/:subjectId" element={<StudyPage />} />
                 <Route path="/lesson/:subjectId/:topicId" element={<LessonPage />} />
-                <Route path="/adventure-sandbox" element={<AdventurePreviewPage />} />
+                <Route path="/home" element={<Navigate to="/dashboard" replace />} />
+                <Route path="/adventure" element={<Navigate to="/dashboard" replace />} />
+                <Route path="/adventure-home" element={<Navigate to="/dashboard" replace />} />
+                <Route path="/onboarding" element={<Navigate to="/diagnostic" replace />} />
 
                 <Route path="/quiz/:quizId" element={<QuizPage />} />
                 <Route path="/quiz-result/:attemptId" element={<QuizResult />} />
@@ -170,10 +169,6 @@ const AuthenticatedApp = () => {
                 <Route path="/diagnostic" element={<DiagnosticIntro />} />
                 <Route path="/diagnostic/assessment" element={<DiagnosticAssessment />} />
                 <Route path="/diagnostic/result/:sessionId" element={<DiagnosticResult />} />
-                
-                {/* V2 Integrated Intelligence Routes */}
-                <Route path="/onboarding" element={<StudentOnboarding />} />
-                <Route path="/home" element={<StudentHome />} />
               </Route>
             </Route>
 

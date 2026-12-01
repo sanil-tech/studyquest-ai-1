@@ -68,14 +68,14 @@ export default function TimeChallengeGame({ gameData, onComplete }) {
   };
 
   if (questions.length === 0) {
-    return <div className="text-center py-8 text-stone-500 text-sm">Data soalan tidak dijumpai.</div>;
+    return <div className="text-center py-8 text-[#586D65] text-sm">Data soalan tidak dijumpai.</div>;
   }
 
   if (finished) {
     return (
       <div className="text-center py-8 space-y-3">
-        <Loader2 className="w-8 h-8 text-emerald-600 animate-spin mx-auto" />
-        <p className="text-sm font-bold text-stone-600">Mengira skor...</p>
+        <Loader2 className="w-8 h-8 text-[#133E30] animate-spin mx-auto" />
+        <p className="text-sm font-semibold text-[#3C544B]">Mengira skor...</p>
       </div>
     );
   }
@@ -84,52 +84,49 @@ export default function TimeChallengeGame({ gameData, onComplete }) {
 
   return (
     <div className="space-y-4">
-      {/* Timer + Progress */}
       <div className="flex items-center justify-between">
-        <span className="text-xs font-black text-stone-600">
+        <span className="text-xs font-semibold text-[#3C544B] tabular-metric">
           Soalan {currentQ + 1}/{questions.length}
         </span>
-        <div className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full font-black text-xs ${
-          timeLeft <= 10 ? "bg-rose-100 text-rose-700 animate-pulse" : "bg-emerald-100 text-emerald-700"
+        <div className={`flex items-center gap-1.5 px-3 py-1 rounded-xl border font-bold text-xs tabular-metric ${
+          timeLeft <= 10 ? "bg-rose-50 border-rose-200 text-rose-800" : "bg-[#EDF4F0] border-[#D4E2DA] text-[#133E30]"
         }`}>
           <Clock className="w-3.5 h-3.5" /> {timeLeft}s
         </div>
       </div>
 
-      {/* Progress bar */}
-      <div className="h-2 bg-stone-200 rounded-full overflow-hidden">
+      <div className="h-2 bg-[#EAEFE7] rounded-full overflow-hidden">
         <div
-          className="h-full bg-emerald-500 rounded-full transition-all"
+          className="h-full bg-[#133E30] rounded-full transition-all"
           style={{ width: `${((currentQ) / questions.length) * 100}%` }}
         />
       </div>
 
-      {/* Question */}
       <AnimatePresence mode="wait">
         <motion.div
           key={currentQ}
           initial={{ opacity: 0, x: 20 }}
           animate={{ opacity: 1, x: 0 }}
           exit={{ opacity: 0, x: -20 }}
-          className="bg-stone-50 rounded-2xl p-5 border-2 border-stone-200"
+          className="bg-[#F7F8F4] rounded-2xl p-5 border border-[#DEE3D8]"
         >
-          <p className="text-base font-black text-stone-800 text-center mb-4">{q.question}</p>
+          <p className="text-base font-bold font-heading text-[#10261F] text-center mb-4">{q.question}</p>
           <div className="grid grid-cols-2 gap-2.5">
             {(q.options || []).map((option, i) => {
               const isSelected = selected === option;
               const isCorrect = option === q.answer;
-              let cls = "bg-white border-stone-200 text-stone-700 hover:border-emerald-300";
+              let cls = "bg-white border-[#DEE3D8] text-[#10261F] hover:bg-[#EFF4F0] hover:border-[#133E30]/40";
               if (showResult) {
-                if (isCorrect) cls = "bg-emerald-100 border-emerald-400 text-emerald-800 font-black";
-                else if (isSelected) cls = "bg-rose-100 border-rose-400 text-rose-700";
-                else cls = "bg-stone-100 border-stone-200 text-stone-400";
+                if (isCorrect) cls = "bg-[#EDF4F0] border-[#133E30] text-[#133E30] font-bold";
+                else if (isSelected) cls = "bg-rose-50 border-rose-300 text-rose-800";
+                else cls = "bg-[#F7F8F4] border-[#DEE3D8] text-[#637870]";
               }
               return (
                 <button
                   key={i}
                   onClick={() => handleAnswer(option)}
                   disabled={showResult}
-                  className={`p-3 rounded-xl border-2 text-sm font-bold transition-all active:scale-95 ${cls}`}
+                  className={`p-3 rounded-xl border text-sm font-semibold transition-colors ${cls}`}
                 >
                   {option}
                 </button>
@@ -139,11 +136,11 @@ export default function TimeChallengeGame({ gameData, onComplete }) {
           {showResult && (
             <div className="mt-3 flex items-center justify-center gap-1.5">
               {selected === q.answer ? (
-                <span className="text-xs font-black text-emerald-600 flex items-center gap-1">
+                <span className="text-xs font-bold text-[#133E30] flex items-center gap-1">
                   <CheckCircle2 className="w-4 h-4" /> Betul!
                 </span>
               ) : (
-                <span className="text-xs font-black text-rose-600 flex items-center gap-1">
+                <span className="text-xs font-bold text-rose-700 flex items-center gap-1">
                   <XCircle className="w-4 h-4" /> Cuba lagi!
                 </span>
               )}
@@ -152,8 +149,8 @@ export default function TimeChallengeGame({ gameData, onComplete }) {
         </motion.div>
       </AnimatePresence>
 
-      <p className="text-center text-xs text-stone-500 font-medium">
-        🎯 Ketepatan lebih penting daripada kelajuan!
+      <p className="text-center text-xs text-[#586D65] font-medium">
+        Ketepatan lebih penting daripada kelajuan.
       </p>
     </div>
   );

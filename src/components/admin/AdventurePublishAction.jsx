@@ -24,19 +24,19 @@ export function AdventurePublishAction({
   loading = false
 }) {
   return (
-    <div className="p-4 border-2 rounded-xl bg-card text-card-foreground flex flex-col sm:flex-row items-center justify-between gap-3 shadow-sm">
+    <div className="p-4 border border-[#DEE3D8] rounded-2xl bg-white text-[#10261F] flex flex-col sm:flex-row items-center justify-between gap-3 shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
       <div className="flex items-center gap-2 text-xs">
-        <span className="font-bold text-muted-foreground uppercase">Status Kembara:</span>
+        <span className="font-semibold text-[#586D65]">Status Kembara:</span>
         <span
-          className={`px-2.5 py-0.5 rounded-full font-black text-xs uppercase tracking-wider ${
+          className={`font-semibold text-xs ${
             status === "published"
-              ? "bg-emerald-500 text-white"
+              ? "text-[#133E30]"
               : status === "approved"
-              ? "bg-indigo-600 text-white"
-              : "bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-500/30"
+              ? "text-[#133E30]"
+              : "text-amber-800"
           }`}
         >
-          {status === "published" ? "🚀 Diterbitkan" : status === "approved" ? "✓ Diluluskan" : "📝 Draf AI"}
+          {status === "published" ? "Diterbitkan" : status === "approved" ? "Diluluskan" : "Draf AI"}
         </span>
       </div>
 
@@ -47,9 +47,9 @@ export function AdventurePublishAction({
           variant="outline"
           onClick={onSaveDraft}
           disabled={loading}
-          className="flex-1 sm:flex-initial gap-1.5"
+          className="flex-1 sm:flex-initial gap-1.5 bg-white hover:bg-[#EFF4F0] border-[#DEE3D8] text-[#133E30] rounded-xl font-semibold whitespace-nowrap shrink-0"
         >
-          {loading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5 text-stone-500" />}
+          {loading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5 text-[#586D65]" />}
           Simpan Draf
         </Button>
 
@@ -59,7 +59,7 @@ export function AdventurePublishAction({
           variant="outline"
           onClick={onApprove}
           disabled={loading || !isValid || status === "published"}
-          className="flex-1 sm:flex-initial gap-1.5 text-indigo-600 border-indigo-200 hover:bg-indigo-50 dark:text-indigo-400"
+          className="flex-1 sm:flex-initial gap-1.5 bg-[#EDF4F0] hover:bg-[#E1ECE6] border-[#D4E2DA] text-[#133E30] rounded-xl font-semibold whitespace-nowrap shrink-0"
         >
           {loading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <CheckCircle className="w-3.5 h-3.5" />}
           Luluskan Kembara
@@ -70,7 +70,7 @@ export function AdventurePublishAction({
           size="sm"
           onClick={onPublish}
           disabled={loading || !isValid}
-          className="flex-1 sm:flex-initial gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white shadow-md"
+          className="flex-1 sm:flex-initial gap-1.5 bg-[#133E30] hover:bg-[#1A5240] text-white rounded-xl font-semibold whitespace-nowrap shrink-0"
         >
           {loading ? (
             <Loader2 className="w-3.5 h-3.5 animate-spin" />

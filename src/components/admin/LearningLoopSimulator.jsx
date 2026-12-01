@@ -30,24 +30,24 @@ const LearningLoopSimulator = () => {
   };
 
   return (
-    <div className="min-h-screen bg-stone-950 p-4 md:p-8 font-sans">
+    <div className="min-h-screen bg-[#F7F8F4] text-[#10261F] p-4 md:p-8 font-sans">
       <div className="max-w-7xl mx-auto space-y-6">
         
         {/* Header */}
         <div>
-          <h1 className="text-3xl font-black text-white flex items-center gap-3">
-            <Network className="w-8 h-8 text-indigo-500" /> Learning Loop Validation
+          <h1 className="text-3xl font-heading font-bold text-[#10261F] flex items-center gap-3">
+            <Network className="w-8 h-8 text-[#133E30]" /> Learning Loop Validation
           </h1>
-          <p className="text-stone-400 mt-1">End-to-end mathematical proof of the AI engine pipeline.</p>
+          <p className="text-[#586D65] mt-1">End-to-end mathematical proof of the AI engine pipeline.</p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           
           {/* Left Column: Controls */}
           <div className="space-y-6">
-            <div className="bg-stone-900 border border-stone-800 rounded-3xl p-6">
-              <h3 className="text-lg font-black text-white mb-6 flex items-center gap-2">
-                <User className="w-5 h-5 text-emerald-400" /> Select Virtual Learner
+            <div className="bg-white border border-[#DEE3D8] rounded-2xl p-6 shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
+              <h3 className="text-lg font-heading font-bold text-[#10261F] mb-6 flex items-center gap-2">
+                <User className="w-5 h-5 text-[#133E30]" /> Select Virtual Learner
               </h3>
               
               <div className="space-y-3 mb-6">
@@ -55,14 +55,14 @@ const LearningLoopSimulator = () => {
                   <button
                     key={p.id}
                     onClick={() => setSelectedProfileId(p.id)}
-                    className={`w-full text-left p-4 rounded-xl border transition-all ${
+                    className={`w-full text-left p-4 rounded-xl border transition-colors ${
                       selectedProfileId === p.id 
-                        ? 'bg-indigo-950/40 border-indigo-500 shadow-[0_0_15px_rgba(99,102,241,0.2)]' 
-                        : 'bg-stone-950 border-stone-800 hover:border-stone-700'
+                        ? 'bg-[#EDF4F0] border-[#133E30] text-[#10261F]' 
+                        : 'bg-[#F7F8F4] border-[#DEE3D8] hover:border-[#C2CBC0]'
                     }`}
                   >
-                    <div className="font-bold text-white mb-1">{p.name}</div>
-                    <div className="text-xs text-stone-400 leading-relaxed">{p.description}</div>
+                    <div className="font-bold text-[#10261F] mb-1">{p.name}</div>
+                    <div className="text-xs text-[#586D65] leading-relaxed">{p.description}</div>
                   </button>
                 ))}
               </div>
@@ -70,7 +70,7 @@ const LearningLoopSimulator = () => {
               <button
                 onClick={handleRunSimulation}
                 disabled={isSimulating}
-                className="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 rounded-xl transition-all disabled:opacity-50 flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(16,185,129,0.3)]"
+                className="w-full bg-[#133E30] hover:bg-[#1A5240] text-white font-semibold py-3 px-4 rounded-xl transition-colors disabled:opacity-50 flex items-center justify-center gap-2 whitespace-nowrap"
               >
                 {isSimulating ? <Loader2 className="w-5 h-5 animate-spin" /> : <PlayCircle className="w-5 h-5" />}
                 {isSimulating ? "Simulating Pipeline..." : "Run E2E Validation"}
@@ -81,26 +81,26 @@ const LearningLoopSimulator = () => {
           {/* Right Column: Report */}
           <div className="lg:col-span-2">
             {isSimulating ? (
-              <div className="bg-stone-900 border border-stone-800 rounded-3xl p-6 h-full min-h-[400px] flex flex-col items-center justify-center">
-                <div className="relative">
-                  <div className="absolute inset-0 border-4 border-indigo-500/20 rounded-full animate-ping" />
-                  <Network className="w-12 h-12 text-indigo-500 animate-pulse relative z-10" />
-                </div>
-                <p className="mt-6 text-stone-400 text-sm font-medium">Pushing virtual student through AI pipeline...</p>
-                <div className="mt-4 flex gap-2 text-[10px] text-stone-500 font-mono">
-                  <span className="animate-pulse delay-75">Recommendation</span> →
-                  <span className="animate-pulse delay-150">Content</span> →
-                  <span className="animate-pulse delay-300">Assessment</span> →
-                  <span className="animate-pulse delay-500">Mastery</span>
+              <div className="bg-white border border-[#DEE3D8] rounded-2xl p-6 h-full min-h-[400px] flex flex-col items-center justify-center shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
+                <Loader2 className="w-8 h-8 text-[#133E30] animate-spin" />
+                <p className="mt-6 text-[#3C544B] text-sm font-medium">Pushing virtual student through AI pipeline...</p>
+                <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs text-[#586D65] font-mono">
+                  <span>Recommendation</span>
+                  <span aria-hidden="true">→</span>
+                  <span>Content</span>
+                  <span aria-hidden="true">→</span>
+                  <span>Assessment</span>
+                  <span aria-hidden="true">→</span>
+                  <span>Mastery</span>
                 </div>
               </div>
             ) : result ? (
               <LearningFlowReport result={result} />
             ) : (
-              <div className="bg-stone-900 border border-stone-800 rounded-3xl p-6 h-full min-h-[400px] flex flex-col items-center justify-center text-center">
-                <Network className="w-12 h-12 text-stone-700 mb-4" />
-                <h3 className="text-stone-300 font-bold mb-2">Awaiting Simulation</h3>
-                <p className="text-stone-500 text-sm max-w-sm">Select a virtual learner profile and run the simulation to validate the engine cascade.</p>
+              <div className="bg-white border border-[#DEE3D8] rounded-2xl p-6 h-full min-h-[400px] flex flex-col items-center justify-center text-center shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
+                <Network className="w-12 h-12 text-[#8C9E96] mb-4" />
+                <h3 className="text-[#10261F] font-heading font-bold mb-2">Awaiting Simulation</h3>
+                <p className="text-[#586D65] text-sm max-w-sm">Select a virtual learner profile and run the simulation to validate the engine cascade.</p>
               </div>
             )}
           </div>

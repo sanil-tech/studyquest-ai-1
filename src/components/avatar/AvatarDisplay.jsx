@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import {
   getCreatureById,
@@ -9,25 +9,43 @@ import {
 } from "@/lib/avatarSystem";
 
 const SIZE_MAP = {
-  sm: { container: "w-12 h-12 rounded-xl", radius: "rounded-xl", emoji: "text-2xl", itemSize: "text-xs", glow: "blur-md", sparkle: "text-[6px]", sparkles: 3 },
-  md: { container: "w-16 h-16 rounded-2xl", radius: "rounded-2xl", emoji: "text-3xl", itemSize: "text-sm", glow: "blur-lg", sparkle: "text-[8px]", sparkles: 4 },
-  lg: { container: "w-20 h-20 rounded-full", radius: "rounded-full", emoji: "text-4xl", itemSize: "text-base", glow: "blur-lg", sparkle: "text-[10px]", sparkles: 5 },
-  xl: { container: "w-32 h-32 rounded-3xl", radius: "rounded-3xl", emoji: "text-7xl", itemSize: "text-2xl", glow: "blur-xl", sparkle: "text-sm", sparkles: 6 },
-};
-
-// Subject-themed glow colors for the magical aura
-const GLOW_COLORS = {
-  mat: "rgba(99, 102, 241, 0.5)",
-  lex: "rgba(236, 72, 153, 0.5)",
-  atom: "rgba(16, 185, 129, 0.5)",
-  krono: "rgba(245, 158, 11, 0.5)",
-  atlas: "rgba(59, 130, 246, 0.5)",
-  sastera: "rgba(139, 92, 246, 0.5)",
+  sm: {
+    container: "w-12 h-12 rounded-xl",
+    radius: "rounded-xl",
+    emoji: "text-2xl",
+    itemSize: "text-xs",
+    crest: "w-5 h-5 text-[10px]",
+    glow: "blur-md",
+  },
+  md: {
+    container: "w-16 h-16 rounded-2xl",
+    radius: "rounded-2xl",
+    emoji: "text-3xl",
+    itemSize: "text-sm",
+    crest: "w-6 h-6 text-xs",
+    glow: "blur-lg",
+  },
+  lg: {
+    container: "w-20 h-20 rounded-2xl",
+    radius: "rounded-2xl",
+    emoji: "text-4xl",
+    itemSize: "text-base",
+    crest: "w-7 h-7 text-xs",
+    glow: "blur-lg",
+  },
+  xl: {
+    container: "w-32 h-32 rounded-3xl",
+    radius: "rounded-3xl",
+    emoji: "text-6xl",
+    itemSize: "text-2xl",
+    crest: "w-9 h-9 text-base",
+    glow: "blur-xl",
+  },
 };
 
 export default function AvatarDisplay({
   xp = 0,
-  creatureId = "otan",
+  creatureId = "mat",
   equippedItems = {},
   size = "md",
   showStage = false,
@@ -39,145 +57,145 @@ export default function AvatarDisplay({
   const stage = getCreatureStage(creatureId, xp);
   const sizes = SIZE_MAP[size] || SIZE_MAP.md;
   const { animate, transition } = getAnimationProps(stage.animation);
-  const glowColor = GLOW_COLORS[creature.id] || GLOW_COLORS.mat;
+  const [imgError, setImgError] = useState(false);
 
-  // Stages 4+ use the illustrated magical creature image; stages 1-3 use emoji (egg/hatchling/baby)
-  const useImage = stage.stage >= 4 && creature.imageUrl;
-  // Magic intensity scales with stage level (1-10): higher = stronger glow, more sparkles
+  useEffect(() => {
+    setImgError(false);
+  }, [creature.id, creature.imageUrl]);
+
+  const glowColor = creature.glowRgba || "rgba(19, 62, 48, 0.4)";
+  const goldGlow = "rgba(245, 158, 11, 0.45)";
+
+  // Evolution visual intensity scales with stage (1-10)
   const magicIntensity = stage.stage / 10;
-  const glowOpacity = 0.3 + magicIntensity * 0.5;
-  const glowScale = 1 + magicIntensity * 0.5;
-  const sparkleCount = Math.round(sizes.sparkles * (0.5 + magicIntensity));
-  const showEnergyRing = useImage || stage.stage >= 4;
+  const glowOpacity = 0.28 + magicIntensity * 0.45;
+  const showEnergyRing = stage.stage >= 4;
+  const showEmbers = stage.stage >= 6 && size !== "sm";
+  const showImage = Boolean(creature.imageUrl && !imgError);
 
   const containerClass = fill
     ? `w-full h-full flex items-center justify-center shrink-0 ${className}`
     : variant === "plain"
       ? `${sizes.container} flex items-center justify-center shrink-0 ${className}`
-      : `${sizes.container} bg-gradient-to-br ${creature.bgGradient} ${creature.borderColor} border-4 flex items-center justify-center shadow-lg shrink-0 ${className}`;
+      : `${sizes.container} bg-gradient-to-br ${creature.bgGradient} border border-[#D4E2DA] flex items-center justify-center shadow-sm shrink-0 ${className}`;
 
-  const equippedList = Object.values(equippedItems)
+  const equippedList = Object.values(equippedItems || {})
     .map((id) => getItemById(id))
     .filter(Boolean);
-
-  // Orbit radius for sparkles based on size
-  const orbitRadius = size === "xl" ? 56 : size === "lg" ? 38 : size === "md" ? 30 : 22;
 
   return (
     <div className="flex flex-col items-center">
       <div className={`relative ${containerClass} overflow-visible`}>
-        {/* Magical glow aura — pulsing energy behind the creature, intensifies with level */}
+        {/* Botanical / Gold aura behind portrait */}
         <motion.div
-          className={`absolute inset-0 ${sizes.radius} ${sizes.glow} pointer-events-none`}
-          style={{ background: `radial-gradient(circle, ${glowColor} 0%, transparent 70%)` }}
-          animate={{ scale: [glowScale, glowScale * 1.2, glowScale], opacity: [glowOpacity, glowOpacity * 1.3, glowOpacity] }}
-          transition={{ repeat: Infinity, duration: 2.5, ease: "easeInOut" }}
+          className={`absolute inset-[-4px] ${sizes.radius} ${sizes.glow} pointer-events-none`}
+          style={{
+            background:
+              stage.stage >= 7
+                ? `radial-gradient(circle, ${goldGlow} 0%, ${glowColor} 50%, transparent 75%)`
+                : `radial-gradient(circle, ${glowColor} 0%, transparent 72%)`,
+          }}
+          animate={{ scale: [0.98, 1.12, 0.98], opacity: [glowOpacity, glowOpacity * 1.25, glowOpacity] }}
+          transition={{ repeat: Infinity, duration: 2.8, ease: "easeInOut" }}
         />
 
-        {/* Rotating magical energy ring — appears at stage 4+ */}
+        {/* Rotating RPG energy ring unlocked at Stage 4+ */}
         {showEnergyRing && size !== "sm" && (
           <motion.div
-            className={`absolute inset-[-4px] ${sizes.radius} pointer-events-none`}
+            className={`absolute inset-[-3px] ${sizes.radius} pointer-events-none`}
             style={{
-              background: `conic-gradient(from 0deg, transparent, ${glowColor}, transparent, ${glowColor}, transparent)`,
-              opacity: 0.2 + magicIntensity * 0.3,
+              background: `conic-gradient(from 0deg, transparent, ${stage.stage >= 7 ? goldGlow : glowColor}, transparent, ${glowColor}, transparent)`,
+              opacity: 0.35 + magicIntensity * 0.35,
             }}
             animate={{ rotate: 360 }}
-            transition={{ repeat: Infinity, duration: 8 - magicIntensity * 3, ease: "linear" }}
+            transition={{ repeat: Infinity, duration: Math.max(4, 9 - magicIntensity * 4), ease: "linear" }}
           />
         )}
 
-        {/* Creature image or emoji */}
-        {useImage ? (
-          <motion.img
-            src={creature.imageUrl}
-            alt={stage.name}
-            className={`w-full h-full object-cover relative z-[1] ${fill ? "" : sizes.radius}`}
-            animate={animate}
-            transition={transition}
-          />
-        ) : (
-          <motion.span
-            className={`${sizes.emoji} select-none relative z-[1]`}
-            style={{ filter: `drop-shadow(0 0 ${4 + magicIntensity * 8}px ${glowColor})` }}
-            animate={animate}
-            transition={transition}
-          >
-            {stage.emoji}
-          </motion.span>
-        )}
-
-        {/* Orbiting sparkle particles — count increases with level */}
+        {/* Portrait frame */}
         <motion.div
-          className="absolute inset-0 z-[2] pointer-events-none"
-          animate={{ rotate: 360 }}
-          transition={{ repeat: Infinity, duration: 8, ease: "linear" }}
+          className={`relative z-[1] w-full h-full ${fill ? "" : sizes.radius} overflow-hidden border ${
+            stage.stage >= 7
+              ? "border-[#F59E0B] ring-2 ring-[#F59E0B]/30"
+              : stage.stage >= 4
+                ? "border-[#133E30]/50 ring-1 ring-[#133E30]/20"
+                : "border-[#D4E2DA]"
+          } bg-gradient-to-br ${creature.bgGradient} flex items-center justify-center`}
+          animate={animate}
+          transition={transition}
         >
-          {Array.from({ length: sparkleCount }).map((_, i) => {
-            const angle = (360 / sparkleCount) * i;
-            return (
-              <motion.span
-                key={i}
-                className={`absolute ${sizes.sparkle}`}
-                style={{
-                  top: "50%",
-                  left: "50%",
-                  transform: `rotate(${angle}deg) translateY(-${orbitRadius}px)`,
-                }}
-                animate={{ scale: [0.5, 1, 0.5], opacity: [0.2, 1, 0.2] }}
-                transition={{ repeat: Infinity, duration: 1.5, delay: i * 0.3, ease: "easeInOut" }}
-              >
-                ✨
-              </motion.span>
-            );
-          })}
+          {showImage ? (
+            <img
+              src={creature.imageUrl}
+              alt={`${creature.name} — ${stage.name}`}
+              referrerPolicy="no-referrer"
+              onError={() => setImgError(true)}
+              className={`w-full h-full object-cover ${
+                stage.stage <= 2 ? "brightness-[0.98] saturate-[0.92]" : ""
+              }`}
+            />
+          ) : (
+            <span className={`${sizes.emoji} select-none`}>{creature.emoji}</span>
+          )}
         </motion.div>
 
-        {/* Rising ember particles — appear at higher stages */}
-        {stage.stage >= 6 && size !== "sm" && (
+        {/* Rising gold ember particles — unlocked at Stage 6+ */}
+        {showEmbers && (
           <div className="absolute inset-0 z-[2] pointer-events-none overflow-hidden">
-            {Array.from({ length: Math.round(stage.stage / 3) }).map((_, i) => (
+            {Array.from({ length: Math.min(4, Math.round(stage.stage / 2)) }).map((_, i) => (
               <motion.span
                 key={`ember-${i}`}
-                className="absolute text-[6px]"
+                className="absolute text-[7px] text-[#F59E0B]"
                 style={{
-                  bottom: "10%",
-                  left: `${20 + i * 15}%`,
-                  color: glowColor,
+                  bottom: "8%",
+                  left: `${18 + i * 20}%`,
                 }}
                 animate={{
-                  y: [0, -40],
-                  opacity: [0, 1, 0],
-                  scale: [0.5, 1, 0.3],
+                  y: [0, -34],
+                  opacity: [0, 0.95, 0],
+                  scale: [0.6, 1, 0.4],
                 }}
                 transition={{
                   repeat: Infinity,
-                  duration: 2 + i * 0.5,
-                  delay: i * 0.7,
+                  duration: 2.2 + i * 0.45,
+                  delay: i * 0.6,
                   ease: "easeOut",
                 }}
               >
-                ●
+                ◆
               </motion.span>
             ))}
           </div>
         )}
 
-        {/* Equipped items overlay */}
+        {/* Evolution stage crest badge */}
+        <div
+          title={`Tahap ${stage.stage}: ${stage.name}`}
+          className={`absolute -bottom-1.5 -left-1.5 z-[6] ${sizes.crest} rounded-lg bg-white border border-[#DEE3D8] shadow-sm flex items-center justify-center select-none`}
+        >
+          <span>{stage.emoji}</span>
+        </div>
+
+        {/* Equipped RPG gear overlays */}
         {equippedList.map((item) => (
           <span
             key={item.id}
-            className={`absolute ${sizes.itemSize} z-10 drop-shadow-md select-none`}
+            className={`absolute ${sizes.itemSize} z-10 drop-shadow-md select-none pointer-events-none`}
             style={getItemPosition(item.slot)}
           >
             {item.emoji}
           </span>
         ))}
       </div>
+
       {showStage && (
-        <div className="text-center mt-1.5">
-          <p className={`text-[10px] font-black ${creature.textColor}`}>{stage.name}</p>
-          <p className="text-[8px] text-slate-400 leading-tight">{stage.description}</p>
+        <div className="text-center mt-2">
+          <p className="font-heading text-xs font-bold text-[#10261F]">
+            {creature.name} · {stage.name}
+          </p>
+          <p className="text-[11px] text-[#586D65] leading-snug max-w-[200px] mt-0.5">
+            {stage.description}
+          </p>
         </div>
       )}
     </div>

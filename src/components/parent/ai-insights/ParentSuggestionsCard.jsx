@@ -15,20 +15,20 @@ export default function ParentSuggestionsCard({ report }) {
   if (!activities.length) return null;
 
   return (
-    <InsightCard icon={Lightbulb} title="Aktiviti di Rumah" accentColor="bg-teal-100 text-teal-600">
+    <InsightCard icon={Lightbulb} title="Aktiviti di Rumah" accentColor="bg-[#EDF4F0] text-[#133E30]">
       <div className="space-y-2">
         {activities.map((act, i) => (
-          <div key={i} className="bg-teal-50/60 rounded-xl p-2.5 border border-teal-100/50">
-            <div className="flex items-center justify-between mb-1">
-              <p className="text-xs font-bold text-slate-700">{act.name}</p>
+          <div key={i} className="bg-[#F7F8F4] rounded-xl p-3 border border-[#DEE3D8]">
+            <div className="flex items-center justify-between gap-2 mb-1">
+              <p className="text-xs font-bold text-[#10261F]">{act.name}</p>
               {act.duration && (
-                <span className="text-[9px] font-black text-teal-600 bg-teal-100 px-1.5 py-0.5 rounded-full">
-                  ⏱ {act.duration}
+                <span className="text-xs font-semibold text-[#133E30] whitespace-nowrap shrink-0 tabular-metric">
+                  {act.duration}
                 </span>
               )}
             </div>
             {act.purpose && (
-              <p className="text-[10px] text-slate-500 font-medium">{act.purpose}</p>
+              <p className="text-xs text-[#586D65] font-medium leading-relaxed">{act.purpose}</p>
             )}
           </div>
         ))}

@@ -13,15 +13,15 @@ export default function QuestionCard({
   const { question_text, question_image_url, options = [], correct_answer } = question;
 
   return (
-    <div className="bg-stone-900/90 rounded-3xl p-6 border-2 border-stone-800 shadow-xl space-y-5">
+    <div className="bg-white rounded-2xl p-6 border border-[#DEE3D8] shadow-[0_1px_2px_rgba(16,38,31,0.04)] space-y-5">
       {/* Question Text */}
-      <h2 className="text-sm sm:text-base font-black text-stone-100 leading-relaxed">
+      <h2 className="font-heading text-base sm:text-lg font-bold text-[#10261F] leading-relaxed">
         {question_text}
       </h2>
 
       {/* Optional Illustration Image */}
       {question_image_url && (
-        <div className="rounded-2xl overflow-hidden border border-stone-700 max-h-56 mx-auto">
+        <div className="rounded-xl overflow-hidden border border-[#DEE3D8] max-h-56 mx-auto bg-[#F7F8F4]">
           <img
             src={question_image_url}
             alt="Soalan"

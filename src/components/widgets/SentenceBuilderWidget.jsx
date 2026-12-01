@@ -84,10 +84,10 @@ export default function SentenceBuilderWidget({
   };
 
   return (
-    <div className="p-6 bg-stone-900 border-2 border-stone-800 rounded-3xl space-y-6">
-      <div className="text-center space-y-2">
-        <h3 className="text-xl font-black text-emerald-300">Bina Ayat</h3>
-        <p className="text-sm font-bold text-stone-300">
+    <div className="p-6 bg-white border border-[#DEE3D8] rounded-2xl space-y-6 shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
+      <div className="text-center space-y-1.5">
+        <h3 className="font-heading text-xl font-bold text-[#133E30]">Bina Ayat</h3>
+        <p className="text-sm font-medium text-[#3C544B]">
           Susun perkataan di bawah untuk membentuk ayat yang betul.
         </p>
       </div>
@@ -95,11 +95,11 @@ export default function SentenceBuilderWidget({
       {/* Ayat Anda (Selected Words) */}
       <div className="space-y-2">
         <div className="flex items-center justify-between">
-          <span className="text-xs font-black uppercase text-stone-400 tracking-wider">Ayat Anda</span>
+          <span className="text-xs font-semibold text-[#586D65]">Ayat Anda</span>
           {selectedWords.length > 0 && !isCorrect && (
             <button 
               onClick={handleReset}
-              className="text-[10px] font-black text-rose-400 hover:text-rose-300 flex items-center gap-1 bg-rose-950/30 px-2 py-1 rounded-lg border border-rose-500/20"
+              className="text-xs font-semibold text-rose-700 hover:text-rose-800 flex items-center gap-1 bg-rose-50 px-2.5 py-1 rounded-lg border border-rose-200 transition-colors"
             >
               <RotateCcw className="w-3 h-3" /> Padam Semua
             </button>
@@ -107,12 +107,12 @@ export default function SentenceBuilderWidget({
         </div>
         
         <div className={`
-          min-h-[80px] p-4 rounded-2xl border-2 flex flex-wrap content-start gap-2 transition-all
-          ${isCorrect ? 'bg-emerald-950/40 border-emerald-500/50' : 
-            showFeedback ? 'bg-rose-950/20 border-rose-500/50' : 'bg-stone-950/50 border-stone-700/50'}
+          min-h-[80px] p-4 rounded-xl border flex flex-wrap content-start gap-2 transition-colors
+          ${isCorrect ? 'bg-[#EDF4F0] border-[#133E30]' : 
+            showFeedback ? 'bg-rose-50 border-rose-300' : 'bg-[#F7F8F4] border-[#DEE3D8]'}
         `}>
           {selectedWords.length === 0 && (
-             <span className="text-sm font-bold text-stone-500 my-auto mx-auto italic">
+             <span className="text-sm font-medium text-[#586D65] my-auto mx-auto">
                Klik perkataan di bawah untuk menyusun ayat...
              </span>
           )}
@@ -122,8 +122,8 @@ export default function SentenceBuilderWidget({
               onClick={() => handleDeselectWord(w)}
               disabled={isCorrect}
               className={`
-                px-4 py-2 rounded-xl text-sm font-black shadow-sm transform transition-all active:scale-95
-                ${isCorrect ? 'bg-emerald-600 text-white cursor-default border-emerald-500' : 'bg-stone-800 hover:bg-stone-700 text-stone-100 border-stone-600 border'}
+                px-3.5 py-2 rounded-xl text-sm font-semibold transition-colors
+                ${isCorrect ? 'bg-[#133E30] text-white cursor-default border border-[#133E30]' : 'bg-white hover:bg-[#EFF4F0] text-[#10261F] border border-[#DEE3D8] shadow-xs'}
               `}
             >
               {w.word}
@@ -131,27 +131,27 @@ export default function SentenceBuilderWidget({
           ))}
         </div>
         {showFeedback && !isCorrect && (
-          <p className="text-rose-400 font-bold text-xs pl-2">Cuba lagi! Susun perkataan mengikut urutan yang betul.</p>
+          <p className="text-rose-700 font-semibold text-xs pl-1">Cuba lagi! Susun perkataan mengikut urutan yang betul.</p>
         )}
       </div>
 
       {/* Pilihan Perkataan (Word Pool) */}
       {!isCorrect && (
         <div className="space-y-2">
-          <span className="text-xs font-black uppercase text-stone-400 tracking-wider">Pilihan Perkataan</span>
-          <div className="p-4 bg-indigo-950/20 border border-indigo-500/20 rounded-2xl flex flex-wrap gap-2 min-h-[80px] content-start">
+          <span className="text-xs font-semibold text-[#586D65]">Pilihan Perkataan</span>
+          <div className="p-4 bg-[#EFF4F0] border border-[#D4E2DA] rounded-xl flex flex-wrap gap-2 min-h-[80px] content-start">
             {availableWords.map((w) => (
               <button
                 key={w.id}
                 onClick={() => handleSelectWord(w)}
-                className="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-sm font-black shadow-sm transform transition-all active:scale-95 border border-indigo-400/50"
+                className="px-3.5 py-2 bg-[#133E30] hover:bg-[#1A5240] text-white rounded-xl text-sm font-semibold transition-colors"
               >
                 {w.word}
               </button>
             ))}
             {availableWords.length === 0 && selectedWords.length > 0 && (
-              <span className="text-sm font-bold text-indigo-400/50 my-auto mx-auto italic">
-                Semua perkataan telah dipilih...
+              <span className="text-sm font-medium text-[#586D65] my-auto mx-auto">
+                Semua perkataan telah dipilih.
               </span>
             )}
           </div>
@@ -159,19 +159,19 @@ export default function SentenceBuilderWidget({
       )}
 
       {/* Action Area */}
-      <div className="flex flex-col items-center gap-4 pt-4 border-t border-stone-800">
+      <div className="flex flex-col items-center gap-4 pt-4 border-t border-[#DEE3D8]">
         {!isCorrect ? (
           <Button 
             onClick={handleCheck}
             disabled={selectedWords.length === 0}
-            className="w-full sm:w-auto px-8 h-12 bg-emerald-500 hover:bg-emerald-400 text-stone-950 font-black text-sm rounded-xl border-b-4 border-emerald-700 active:translate-y-1 transition-all disabled:opacity-50"
+            className="w-full sm:w-auto px-8 h-11 bg-[#133E30] hover:bg-[#1A5240] text-white font-semibold text-sm rounded-xl transition-colors disabled:opacity-50"
           >
             Semak Jawapan
           </Button>
         ) : (
-          <div className="px-6 py-3 bg-emerald-950/80 border border-emerald-500/50 rounded-xl flex items-center gap-2">
-            <CheckCircle2 className="w-5 h-5 text-emerald-400" />
-            <span className="text-emerald-300 font-black text-sm">Tahniah! Ayat berjaya dibina.</span>
+          <div className="px-5 py-3 bg-[#EDF4F0] border border-[#D4E2DA] rounded-xl flex items-center gap-2">
+            <CheckCircle2 className="w-5 h-5 text-[#133E30]" />
+            <span className="text-[#133E30] font-semibold text-sm">Tahniah! Ayat berjaya dibina.</span>
           </div>
         )}
       </div>

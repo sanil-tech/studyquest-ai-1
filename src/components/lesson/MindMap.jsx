@@ -5,10 +5,10 @@ import { Volume2, HelpCircle } from "lucide-react";
 import { formatMalaySpeechText } from "@/lib/malaySpeechFormatter";
 
 const branchColors = [
-  { bg: "bg-rose-50", border: "border-rose-200", text: "text-rose-700", dot: "bg-rose-400", hover: "hover:bg-rose-100/70" },
-  { bg: "bg-blue-50", border: "border-blue-200", text: "text-blue-700", dot: "bg-blue-400", hover: "hover:bg-blue-100/70" },
-  { bg: "bg-amber-50", border: "border-amber-200", text: "text-amber-700", dot: "bg-amber-400", hover: "hover:bg-amber-100/70" },
-  { bg: "bg-emerald-50", border: "border-emerald-200", text: "text-emerald-700", dot: "bg-emerald-400", hover: "hover:bg-emerald-100/70" },
+  { bg: "bg-[#EDF4F0]", border: "border-[#D4E2DA]", text: "text-[#133E30]", dot: "bg-[#133E30]", hover: "hover:bg-[#E1EDE6]" },
+  { bg: "bg-amber-50", border: "border-amber-200", text: "text-[#B45309]", dot: "bg-[#D97706]", hover: "hover:bg-amber-100/70" },
+  { bg: "bg-[#F7F8F4]", border: "border-[#DEE3D8]", text: "text-[#10261F]", dot: "bg-[#3C544B]", hover: "hover:bg-[#EFF4F0]" },
+  { bg: "bg-rose-50", border: "border-rose-200", text: "text-rose-800", dot: "bg-rose-600", hover: "hover:bg-rose-100/60" },
 ];
 
 export default function MindMap({ mindMap, lang = "ms" }) {
@@ -91,61 +91,59 @@ export default function MindMap({ mindMap, lang = "ms" }) {
   const { central_topic, branches = [] } = mindMap;
 
   return (
-    <div className="bg-gradient-to-br from-sky-50 to-indigo-50 rounded-2xl p-5 border border-sky-100 space-y-4">
+    <div className="bg-white rounded-2xl p-5 border border-[#DEE3D8] space-y-4 text-[#10261F]">
       
       {/* HEADER BAR */}
-      <div className="flex items-center justify-between border-b border-indigo-100/50 pb-2">
+      <div className="flex items-center justify-between border-b border-[#DEE3D8] pb-3">
         <div className="flex items-center gap-2">
-          <span className="text-xl">🧠</span>
-          <h3 className="font-heading font-bold text-indigo-800 text-sm sm:text-base">Gambarajah Minda (Mind Map)</h3>
+          <span className="text-lg">🧠</span>
+          <h3 className="font-heading font-bold text-[#10261F] text-sm sm:text-base">Gambarajah Minda</h3>
         </div>
       </div>
 
       {/* CENTRAL TOPIC BLOCK */}
       <div className="flex flex-col items-center justify-center pt-2">
-        <motion.div
-          initial={{ scale: 0.8, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
+        <button
+          type="button"
           onClick={() => sebutTeks(central_topic)}
-          className="px-6 py-3 bg-gradient-to-br from-indigo-500 to-purple-500 text-white rounded-2xl font-black text-center shadow-lg cursor-pointer flex items-center gap-2 hover:from-indigo-600 hover:to-purple-600 active:scale-95 transition-all select-none group"
+          className="px-6 py-3 bg-[#133E30] hover:bg-[#1A5240] text-white rounded-xl font-bold text-center cursor-pointer flex items-center gap-2 transition-colors select-none group"
         >
           <span>{central_topic}</span>
-          <Volume2 className="w-4 h-4 text-indigo-200 group-hover:text-white group-hover:scale-110 transition-transform shrink-0" />
-        </motion.div>
+          <Volume2 className="w-4 h-4 text-[#D6E5DD] group-hover:text-white transition-colors shrink-0" />
+        </button>
         
         {/* Tali Penghubung Akar Visual */}
-        <div className="w-px h-5 bg-indigo-200 mt-2" />
+        <div className="w-px h-5 bg-[#DEE3D8] mt-2" />
       </div>
 
       {/* GRID DAHAN MINDA INTERAKTIF */}
-      <div className="grid grid-cols-2 gap-3 mt-1 select-none">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-1 select-none">
         {branches.map((branch, i) => {
           const color = branchColors[i % branchColors.length];
           return (
             <motion.div
               key={i}
-              initial={{ opacity: 0, y: 10 }}
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.1 }}
+              transition={{ delay: i * 0.08 }}
               onClick={() => sebutDahan(branch.label, branch.children)}
-              className={`${color.bg} ${color.border} ${color.hover} border-2 rounded-2xl p-3 cursor-pointer shadow-sm active:scale-98 transition-all flex flex-col justify-between group relative`}
+              className={`${color.bg} ${color.border} ${color.hover} border rounded-xl p-3.5 cursor-pointer transition-colors flex flex-col justify-between group relative`}
             >
               <div>
-                {/* Pembesar Suara Dahan Mini */}
-                <div className="absolute top-2 right-2 opacity-40 group-hover:opacity-100 text-stone-500 transition-opacity">
+                <div className="absolute top-2.5 right-2.5 opacity-60 group-hover:opacity-100 transition-opacity">
                   <Volume2 className={`w-3.5 h-3.5 ${color.text}`} />
                 </div>
 
-                <div className="flex items-center gap-1.5 mb-2 pr-4">
-                  <span className={`w-2.5 h-2.5 rounded-full ${color.dot} shrink-0`} />
-                  <p className={`font-black text-xs sm:text-sm leading-tight ${color.text}`}>{branch.label}</p>
+                <div className="flex items-center gap-2 mb-2 pr-5">
+                  <span className={`w-2 h-2 rounded-full ${color.dot} shrink-0`} />
+                  <p className={`font-bold text-xs sm:text-sm leading-tight ${color.text}`}>{branch.label}</p>
                 </div>
                 
                 {branch.children && branch.children.length > 0 && (
                   <ul className="space-y-1">
                     {branch.children.map((child, ci) => (
-                      <li key={ci} className="text-[11px] text-stone-600 font-medium flex items-start gap-1 leading-snug">
-                        <span className={`${color.text} font-black`}>•</span>
+                      <li key={ci} className="text-xs text-[#3C544B] flex items-start gap-1.5 leading-snug">
+                        <span className={`${color.text} font-bold`}>•</span>
                         <span>{child}</span>
                       </li>
                     ))}
@@ -158,8 +156,9 @@ export default function MindMap({ mindMap, lang = "ms" }) {
       </div>
 
       {/* INFO FOOTER BANNER */}
-      <p className="text-center text-[10px] font-bold text-indigo-700/60 flex items-center justify-center gap-1 bg-indigo-500/5 py-1.5 rounded-xl border border-dashed border-indigo-400/20">
-        <HelpCircle className="w-3 h-3"/> Ketik pada tajuk pusat atau kotak dahan untuk Otan bacakan isinya! 🇲🇾
+      <p className="text-center text-xs text-[#586D65] flex items-center justify-center gap-1.5 pt-1">
+        <HelpCircle className="w-3.5 h-3.5 text-[#133E30]" />
+        <span>Ketik pada tajuk pusat atau kotak dahan untuk mendengarnya dibacakan.</span>
       </p>
     </div>
   );

@@ -32,10 +32,10 @@ const WORLD_THEMES = {
     name: "Hutan Ilmu",
     mascotName: "Suku Penyu",
     emoji: "🐢",
-    bgGradient: "bg-gradient-to-b from-indigo-950 via-blue-950 to-slate-950",
-    cardBg: "bg-slate-900/90 border-blue-500/40 text-blue-100",
-    accentColor: "bg-blue-500 hover:bg-blue-400 text-slate-950",
-    badgeBg: "bg-blue-500/20 text-blue-300 border-blue-500/30"
+    bgGradient: "bg-[#F7F8F4]",
+    cardBg: "bg-white border-[#DEE3D8] text-[#10261F]",
+    accentColor: "bg-[#133E30] hover:bg-[#1A5240] text-white",
+    badgeBg: "bg-[#EDF4F0] text-[#133E30] border-[#D4E2DA]"
   }
 };
 
@@ -344,7 +344,6 @@ export default function LessonPage() {
   };
 
   const renderStars = () => {
-    // Determine milestone thresholds (3 stars)
     const progress = (currentBlockIndex) / totalBlocks;
     const stars = [false, false, false];
     if (progress >= 0.33 || currentBlockIndex > 0) stars[0] = true;
@@ -355,9 +354,9 @@ export default function LessonPage() {
     return (
       <div className="flex gap-1.5">
         {stars.map((filled, i) => (
-          <Star 
-            key={i} 
-            className={`w-8 h-8 sm:w-10 sm:h-10 transition-colors duration-500 ${filled ? "fill-amber-400 text-amber-500" : "fill-stone-800 text-stone-700"}`} 
+          <Star
+            key={i}
+            className={`w-7 h-7 sm:w-8 sm:h-8 transition-colors duration-300 ${filled ? "fill-amber-400 text-amber-500" : "fill-[#EFF4F0] text-[#DEE3D8]"}`}
           />
         ))}
       </div>
@@ -366,9 +365,9 @@ export default function LessonPage() {
 
   if (loading) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-screen bg-slate-950 text-white">
-        <Loader2 className="w-14 h-14 text-blue-400 animate-spin" />
-        <p className="mt-6 font-black text-blue-200 text-lg">Membuka Studio Misi...</p>
+      <div className="flex flex-col items-center justify-center min-h-screen bg-[#F7F8F4] text-[#10261F]">
+        <Loader2 className="w-10 h-10 text-[#133E30] animate-spin" />
+        <p className="mt-4 font-heading font-semibold text-[#586D65] text-sm">Membuka Studio Pelajaran...</p>
       </div>
     );
   }
@@ -380,15 +379,15 @@ export default function LessonPage() {
   // ──────────────────────────────────────────────────────────────
   if (loadError) {
     return (
-      <div className={`min-h-screen ${worldTheme.bgGradient} font-sans text-stone-100 flex flex-col items-center justify-center p-6`}>
-        <div className="max-w-md w-full bg-stone-900 border-2 border-rose-500/40 rounded-3xl p-8 text-center space-y-5">
-          <div className="text-5xl">🚧</div>
-          <h2 className="text-xl font-black text-rose-300">Kandungan Tidak Dapat Dimuatkan</h2>
-          <p className="text-sm text-stone-400 font-semibold">{loadError.message}</p>
+      <div className="min-h-screen bg-[#F7F8F4] text-[#10261F] flex flex-col items-center justify-center p-6">
+        <div className="max-w-md w-full bg-white border border-rose-200 rounded-2xl p-8 text-center space-y-5 shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
+          <div className="text-4xl">🚧</div>
+          <h2 className="text-xl font-heading font-bold text-rose-700">Kandungan Tidak Dapat Dimuatkan</h2>
+          <p className="text-sm text-[#586D65]">{loadError.message}</p>
           {loadError.debug && (
             <details className="text-left">
-              <summary className="text-xs text-stone-600 cursor-pointer">Debug info</summary>
-              <pre className="text-[10px] text-stone-600 mt-2 overflow-auto max-h-40">
+              <summary className="text-xs text-[#586D65] cursor-pointer">Maklumat diagnostik</summary>
+              <pre className="text-[10px] text-[#586D65] mt-2 overflow-auto max-h-40 bg-[#F7F8F4] p-2 rounded-lg">
                 {JSON.stringify(loadError.debug, null, 2)}
               </pre>
             </details>
@@ -396,13 +395,13 @@ export default function LessonPage() {
           <div className="flex gap-3">
             <button
               onClick={() => setRetryCount((c) => c + 1)}
-              className="flex-1 h-12 bg-blue-500 hover:bg-blue-400 text-white font-black text-sm rounded-2xl transition-all"
+              className="flex-1 h-11 bg-[#133E30] hover:bg-[#1A5240] text-white font-semibold text-sm rounded-xl transition-colors"
             >
               Cuba Semula
             </button>
             <button
               onClick={() => navigate(`/study/${subjectId || ''}`)}
-              className="flex-1 h-12 bg-stone-800 hover:bg-stone-700 text-stone-300 font-black text-sm rounded-2xl border border-stone-700 transition-all"
+              className="flex-1 h-11 bg-white hover:bg-[#EFF4F0] text-[#133E30] font-semibold text-sm rounded-xl border border-[#DEE3D8] transition-colors"
             >
               Kembali
             </button>
@@ -423,9 +422,9 @@ export default function LessonPage() {
     const activeLessonId = packageData?.lesson?.id || lessonIdParam;
 
     return (
-      <div className="min-h-screen bg-[#F7F5EE] text-[#14261D] pb-16">
+      <div className="min-h-screen bg-[#F7F8F4] text-[#10261F] pb-16">
         {isPreviewMode && (
-          <div className="bg-[#FDF6EA] border-b border-[#ECCFA0] text-[#8F5312] px-4 py-2.5 font-semibold text-xs text-center w-full">
+          <div className="bg-amber-50 border-b border-amber-200 text-amber-800 px-4 py-2.5 font-semibold text-xs text-center w-full">
             Mod Pratonton Admin — Pelajaran belum diterbitkan. Simpanan & XP dinyahaktifkan.
           </div>
         )}
@@ -434,7 +433,7 @@ export default function LessonPage() {
             <button
               type="button"
               onClick={() => navigate(`/study/${subjectId || ""}`)}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4B5F53] hover:text-[#0F5132] transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#586D65] hover:text-[#133E30] transition-colors whitespace-nowrap"
             >
               <ArrowLeft className="w-4 h-4" /> Kembali ke Senarai Topik
             </button>
@@ -455,10 +454,10 @@ export default function LessonPage() {
                           }`
                         )
                       }
-                      className={`px-2.5 py-1 rounded-lg border text-[11px] font-semibold transition-colors ${
+                      className={`px-2.5 py-1 rounded-lg border text-xs font-semibold transition-colors whitespace-nowrap ${
                         isCurrent
-                          ? "bg-[#0F5132] border-[#0F5132] text-white"
-                          : "bg-white border-[#DCD7C8] text-[#4B5F53] hover:border-[#0F5132] hover:text-[#0F5132]"
+                          ? "bg-[#133E30] border-[#133E30] text-white"
+                          : "bg-white border-[#DEE3D8] text-[#586D65] hover:border-[#133E30] hover:text-[#133E30]"
                       }`}
                       title={sib.title || label}
                     >
@@ -530,21 +529,21 @@ export default function LessonPage() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 z-50 bg-[#0B1F16]/75 backdrop-blur-sm flex items-center justify-center p-4"
+              className="fixed inset-0 z-50 bg-[#10261F]/60 backdrop-blur-sm flex items-center justify-center p-4"
             >
               <motion.div
-                initial={{ scale: 0.9, y: 20 }}
+                initial={{ scale: 0.94, y: 16 }}
                 animate={{ scale: 1, y: 0 }}
-                className="bg-white border border-[#D8D3C4] rounded-3xl p-7 max-w-md w-full text-center space-y-5 shadow-2xl"
+                className="bg-white border border-[#DEE3D8] rounded-2xl p-7 max-w-md w-full text-center space-y-5 shadow-xl"
               >
-                <div className="w-16 h-16 rounded-2xl bg-[#EBF5EE] border border-[#C5E0CE] mx-auto flex items-center justify-center">
-                  <Trophy className="w-8 h-8 text-[#0F5132]" />
+                <div className="w-16 h-16 rounded-2xl bg-[#EDF4F0] border border-[#D4E2DA] mx-auto flex items-center justify-center">
+                  <Trophy className="w-8 h-8 text-[#133E30]" />
                 </div>
                 <div className="space-y-1.5">
-                  <h2 className="text-2xl font-extrabold text-[#14261D]">
+                  <h2 className="text-2xl font-heading font-bold text-[#10261F]">
                     Tahniah, {studentName}!
                   </h2>
-                  <p className="text-sm text-[#4B5F53]">
+                  <p className="text-sm text-[#586D65]">
                     Semua nota dan aktiviti untuk pelajaran ini berjaya diselesaikan.
                   </p>
                 </div>
@@ -552,14 +551,14 @@ export default function LessonPage() {
                   <button
                     type="button"
                     onClick={() => setShowCelebration(false)}
-                    className="flex-1 h-11 rounded-xl border border-[#D8D3C4] bg-[#F7F5EE] hover:bg-[#EDE9DC] text-[#3A4D43] text-xs font-semibold transition-colors"
+                    className="flex-1 h-11 rounded-xl border border-[#DEE3D8] bg-white hover:bg-[#EFF4F0] text-[#133E30] text-xs font-semibold transition-colors whitespace-nowrap"
                   >
                     Semak Nota Semula
                   </button>
                   <button
                     type="button"
                     onClick={() => navigate(`/study/${subjectId || ""}`)}
-                    className="flex-1 h-11 rounded-xl bg-[#0F5132] hover:bg-[#0B3F27] text-white text-xs font-semibold transition-colors"
+                    className="flex-1 h-11 rounded-xl bg-[#133E30] hover:bg-[#1A5240] text-white text-xs font-semibold transition-colors whitespace-nowrap"
                   >
                     Kembali ke Senarai Topik
                   </button>
@@ -573,22 +572,22 @@ export default function LessonPage() {
   }
 
   return (
-    <div className={`min-h-screen ${worldTheme.bgGradient} font-sans text-stone-100 pb-8 px-2 sm:px-4 flex flex-col`}>
+    <div className={`min-h-screen ${worldTheme.bgGradient} text-[#10261F] pb-10 px-3 sm:px-4 flex flex-col`}>
       
       {isPreviewMode && (
-        <div className="bg-amber-500 text-stone-950 px-4 py-3 font-black text-sm flex items-center justify-center shadow-lg w-full">
-          <span>👁 <strong>MOD PRATONTON ADMIN:</strong> Pelajaran belum diterbitkan. Simpanan & XP dinyahaktifkan.</span>
+        <div className="bg-amber-50 border-b border-amber-200 text-amber-800 px-4 py-2.5 font-semibold text-xs flex items-center justify-center w-full">
+          <span>MOD PRATONTON ADMIN: Pelajaran belum diterbitkan. Simpanan & XP dinyahaktifkan.</span>
         </div>
       )}
 
-      {/* GAMIFIED HUD */}
-      <div className="max-w-3xl w-full mx-auto mt-6 bg-stone-900/90 border-4 border-stone-800 rounded-[2rem] p-4 sm:p-6 shadow-2xl flex items-center justify-between backdrop-blur-xl relative z-10">
+      {/* LESSON HUD */}
+      <div className="max-w-3xl w-full mx-auto mt-5 bg-white border border-[#DEE3D8] rounded-2xl p-4 sm:p-5 shadow-[0_1px_2px_rgba(16,38,31,0.04)] flex items-center justify-between relative z-10">
         <button
           onClick={() => navigate(`/study/${subjectId || ''}`)}
-          className="bg-stone-800 hover:bg-red-500 hover:text-white text-stone-300 font-black px-4 py-3 rounded-2xl flex items-center gap-2 transition-all min-h-[48px]"
+          className="bg-[#F7F8F4] hover:bg-[#EFF4F0] border border-[#DEE3D8] text-[#133E30] font-semibold px-3.5 py-2.5 rounded-xl flex items-center gap-2 transition-colors text-sm whitespace-nowrap"
         >
-          <ArrowLeft className="w-6 h-6" />
-          <span className="hidden sm:inline text-lg">Keluar</span>
+          <ArrowLeft className="w-4 h-4" />
+          <span className="hidden sm:inline">Keluar</span>
         </button>
 
         <div className="flex-1 flex justify-center">
@@ -596,16 +595,16 @@ export default function LessonPage() {
         </div>
 
         <div className="relative">
-          <div className="bg-gradient-to-b from-amber-300 to-amber-500 px-4 py-3 rounded-2xl text-amber-950 font-black text-lg shadow-xl shadow-amber-500/20 border-b-4 border-amber-600 flex items-center gap-2 min-h-[48px]">
-            <Leaf className="w-6 h-6 fill-amber-950" /> {progressState.xp_earned} XP
+          <div className="bg-amber-50 border border-amber-200 px-3.5 py-2 rounded-xl text-amber-800 font-heading font-bold text-sm flex items-center gap-1.5 tabular-metric whitespace-nowrap">
+            <Leaf className="w-4 h-4 text-[#133E30]" /> {progressState.xp_earned} XP
           </div>
           <AnimatePresence>
             {floatingXp && (
               <motion.div
-                initial={{ opacity: 0, y: 0, scale: 0.5 }}
-                animate={{ opacity: 1, y: -40, scale: 1.2 }}
-                exit={{ opacity: 0, y: -60 }}
-                className="absolute top-0 right-0 font-black text-amber-300 text-2xl drop-shadow-md z-50 pointer-events-none"
+                initial={{ opacity: 0, y: 0, scale: 0.7 }}
+                animate={{ opacity: 1, y: -36, scale: 1.1 }}
+                exit={{ opacity: 0, y: -50 }}
+                className="absolute top-0 right-0 font-heading font-bold text-amber-600 text-lg z-50 pointer-events-none tabular-metric"
               >
                 +50
               </motion.div>
@@ -615,31 +614,31 @@ export default function LessonPage() {
       </div>
 
       {/* GLOBAL AUDIO BUTTON */}
-      <div className="max-w-3xl w-full mx-auto mt-6 flex justify-end px-2">
+      <div className="max-w-3xl w-full mx-auto mt-4 flex justify-end">
         <button
           onClick={() => handleSpeech(currentBlock?.payload?.text || currentBlock?.title || "Sila selesaikan cabaran ini.")}
-          className={`flex items-center gap-3 px-6 py-3 rounded-[2rem] font-black text-lg border-b-4 active:border-b-0 active:translate-y-1 transition-all min-h-[48px] ${
-            isSpeaking 
-              ? "bg-blue-500 border-blue-700 text-white shadow-blue-500/50" 
-              : "bg-stone-800 border-stone-900 text-blue-300 hover:bg-stone-700 hover:text-white"
+          className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-sm border transition-colors whitespace-nowrap ${
+            isSpeaking
+              ? "bg-[#133E30] border-[#133E30] text-white"
+              : "bg-white border-[#DEE3D8] text-[#133E30] hover:bg-[#EFF4F0]"
           }`}
         >
-          <Volume2 className={`w-7 h-7 ${isSpeaking ? "animate-pulse" : ""}`} />
+          <Volume2 className={`w-4 h-4 ${isSpeaking ? "animate-pulse" : ""}`} />
           {isSpeaking ? "Membaca..." : "Baca Teks"}
         </button>
       </div>
 
       {/* CARD CONTENT RENDERER */}
-      <div className="max-w-3xl w-full mx-auto mt-6 flex-1 relative flex flex-col">
+      <div className="max-w-3xl w-full mx-auto mt-4 flex-1 relative flex flex-col">
         <AnimatePresence mode="wait">
           {currentBlock ? (
             <motion.div
               key={currentBlock.id || currentBlockIndex}
-              initial={{ opacity: 0, x: 50 }}
+              initial={{ opacity: 0, x: 30 }}
               animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -50 }}
-              transition={{ duration: 0.3, ease: "easeOut" }}
-              className="bg-white text-stone-900 rounded-[2.5rem] p-6 sm:p-10 shadow-2xl border-b-8 border-stone-200 flex-1 flex flex-col"
+              exit={{ opacity: 0, x: -30 }}
+              transition={{ duration: 0.25, ease: "easeOut" }}
+              className="bg-white text-[#10261F] rounded-2xl p-6 sm:p-8 shadow-[0_1px_2px_rgba(16,38,31,0.04)] border border-[#DEE3D8] flex-1 flex flex-col"
             >
               <div className="flex-1">
                 <BlockRenderer
@@ -656,33 +655,31 @@ export default function LessonPage() {
           ) : (
             // EMPTY STATE: lesson loaded but no content blocks exist
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              className="bg-stone-900/80 border-2 border-stone-800 rounded-[2.5rem] p-8 sm:p-12 text-center space-y-5 flex-1 flex flex-col items-center justify-center"
+              className="bg-white border border-[#DEE3D8] rounded-2xl p-8 sm:p-10 text-center space-y-5 flex-1 flex flex-col items-center justify-center shadow-[0_1px_2px_rgba(16,38,31,0.04)]"
             >
-              <div className="text-6xl">🚧</div>
-              <h3 className="text-xl font-black text-stone-200">
+              <div className="text-5xl">🚧</div>
+              <h3 className="text-xl font-heading font-bold text-[#10261F]">
                 Kandungan Pembelajaran Belum Tersedia
               </h3>
-              <p className="text-sm text-stone-400 max-w-sm">
+              <p className="text-sm text-[#586D65] max-w-sm">
                 Pelajaran ini belum mempunyai blok kandungan yang boleh dipaparkan.
                 Sila hubungi pentadbir untuk menerbitkan kandungan.
               </p>
-              <div className="p-4 bg-stone-950 rounded-2xl border border-stone-800 text-left w-full max-w-sm space-y-1">
-                <p className="text-xs text-stone-500 font-bold">
-                  📚 {packageData?.curriculum_context?.subject_name || "Subjek"} &nbsp;|&nbsp;
-                  🏫 {packageData?.curriculum_context?.form_level || "Tahun"} &nbsp;|&nbsp;
-                  📖 {packageData?.lesson?.title || "Pelajaran"}
+              <div className="p-4 bg-[#F7F8F4] rounded-xl border border-[#DEE3D8] text-left w-full max-w-sm space-y-1">
+                <p className="text-xs text-[#3C544B] font-semibold">
+                  {packageData?.curriculum_context?.subject_name || "Subjek"} · {packageData?.curriculum_context?.form_level || "Tahun"} · {packageData?.lesson?.title || "Pelajaran"}
                 </p>
-                <p className="text-[10px] text-stone-600">
+                <p className="text-xs text-[#586D65]">
                   Blok kandungan dijumpai: {sortedBlocks.length}
                 </p>
               </div>
               <button
                 onClick={() => navigate(`/study/${subjectId || ''}`)}
-                className="h-12 px-8 bg-blue-500 hover:bg-blue-400 text-white font-black text-sm rounded-2xl transition-all"
+                className="h-11 px-6 bg-[#133E30] hover:bg-[#1A5240] text-white font-semibold text-sm rounded-xl transition-colors whitespace-nowrap"
               >
-                ← Kembali ke Peta Pembelajaran
+                Kembali ke Peta Pembelajaran
               </button>
             </motion.div>
           )}
@@ -697,20 +694,20 @@ export default function LessonPage() {
       </div>
 
       {/* BOTTOM ACTION BAR */}
-      <div className="max-w-3xl w-full mx-auto mt-8 flex justify-center">
+      <div className="max-w-3xl w-full mx-auto mt-6 flex justify-center">
         <button
           onClick={handleNextCard}
           disabled={!isCurrentBlockCompleted && currentBlock?.block_type !== 'TEXT_MARKDOWN'}
-          className={`w-full max-w-sm py-5 rounded-[2rem] font-black text-2xl flex items-center justify-center gap-3 transition-all min-h-[64px] border-b-8 active:border-b-0 active:translate-y-2 ${
+          className={`w-full max-w-sm h-12 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 transition-colors whitespace-nowrap ${
             isCurrentBlockCompleted || currentBlock?.block_type === 'TEXT_MARKDOWN'
-              ? "bg-gradient-to-r from-lime-400 to-emerald-500 hover:from-emerald-400 hover:to-emerald-600 border-emerald-700 text-stone-950 shadow-xl shadow-emerald-500/30"
-              : "bg-stone-800 text-stone-500 border-stone-900 opacity-50 cursor-not-allowed"
+              ? "bg-[#133E30] hover:bg-[#1A5240] text-white"
+              : "bg-[#EFF4F0] text-[#586D65] border border-[#DEE3D8] cursor-not-allowed"
           }`}
         >
           {currentBlockIndex < totalBlocks - 1 ? (
-            <>Seterusnya ➡️</>
+            <>Seterusnya</>
           ) : (
-            <>Selesaikan Misi <Trophy className="w-8 h-8 fill-stone-950" /></>
+            <>Selesaikan Misi <Trophy className="w-4 h-4 text-[#FBBF24]" /></>
           )}
         </button>
       </div>
@@ -718,50 +715,43 @@ export default function LessonPage() {
       {/* VICTORY CELEBRATION MODAL */}
       <AnimatePresence>
         {showCelebration && (
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4"
+            className="fixed inset-0 z-50 bg-[#10261F]/60 backdrop-blur-sm flex items-center justify-center p-4"
           >
-            <motion.div 
-              initial={{ scale: 0.8, y: 50 }}
+            <motion.div
+              initial={{ scale: 0.94, y: 16 }}
               animate={{ scale: 1, y: 0 }}
-              transition={{ type: "spring", bounce: 0.6 }}
-              className="bg-white border-8 border-amber-400 rounded-[3rem] p-8 sm:p-12 max-w-lg w-full text-center space-y-8 shadow-2xl relative overflow-hidden"
+              className="bg-white border border-[#DEE3D8] rounded-2xl p-8 max-w-md w-full text-center space-y-6 shadow-xl"
             >
-              <div className="absolute -top-10 -left-10 w-40 h-40 bg-amber-200 rounded-full mix-blend-multiply filter blur-2xl opacity-70 animate-blob" />
-              <div className="absolute -top-10 -right-10 w-40 h-40 bg-pink-200 rounded-full mix-blend-multiply filter blur-2xl opacity-70 animate-blob animation-delay-2000" />
-              <div className="absolute -bottom-10 left-20 w-40 h-40 bg-emerald-200 rounded-full mix-blend-multiply filter blur-2xl opacity-70 animate-blob animation-delay-4000" />
-              
-              <div className="relative z-10 space-y-6">
-                <div className="flex justify-center gap-2">
-                  <Star className="w-16 h-16 fill-amber-400 text-amber-500 animate-bounce" style={{ animationDelay: "0ms" }} />
-                  <Star className="w-20 h-20 fill-amber-400 text-amber-500 animate-bounce" style={{ animationDelay: "150ms" }} />
-                  <Star className="w-16 h-16 fill-amber-400 text-amber-500 animate-bounce" style={{ animationDelay: "300ms" }} />
-                </div>
-
-                <div>
-                  <h2 className="text-4xl sm:text-5xl font-black text-slate-800 drop-shadow-sm leading-tight">
-                    Tahniah<br/>{studentName}!
-                  </h2>
-                  <p className="text-xl text-slate-600 font-bold mt-4">
-                    Misi diselesaikan dengan cemerlang!
-                  </p>
-                </div>
-
-                <div className="flex items-center justify-center gap-4 bg-slate-100 rounded-3xl p-6 border-4 border-slate-200">
-                  <div className="flex items-center gap-2 text-amber-500 font-black text-2xl">
-                    <Leaf className="w-10 h-10 fill-amber-500" /> +{progressState.xp_earned} XP
-                  </div>
-                </div>
-
-                <button
-                  onClick={() => navigate(`/study/${subjectId || ''}`)}
-                  className="w-full h-20 bg-blue-500 hover:bg-blue-400 text-white font-black text-2xl rounded-[2rem] border-b-8 border-blue-700 active:border-b-0 active:translate-y-2 transition-all shadow-xl"
-                >
-                  Kembali Ke Peta
-                </button>
+              <div className="flex justify-center gap-2">
+                <Star className="w-10 h-10 fill-amber-400 text-amber-500" />
+                <Star className="w-12 h-12 fill-amber-400 text-amber-500" />
+                <Star className="w-10 h-10 fill-amber-400 text-amber-500" />
               </div>
+
+              <div>
+                <h2 className="text-2xl sm:text-3xl font-heading font-bold text-[#10261F] leading-tight">
+                  Tahniah, {studentName}!
+                </h2>
+                <p className="text-sm text-[#586D65] mt-2">
+                  Misi diselesaikan dengan cemerlang.
+                </p>
+              </div>
+
+              <div className="flex items-center justify-center gap-3 bg-[#EDF4F0] rounded-xl p-4 border border-[#D4E2DA]">
+                <div className="flex items-center gap-2 text-[#133E30] font-heading font-bold text-xl tabular-metric">
+                  <Leaf className="w-5 h-5 text-[#133E30]" /> +{progressState.xp_earned} XP
+                </div>
+              </div>
+
+              <button
+                onClick={() => navigate(`/study/${subjectId || ''}`)}
+                className="w-full h-11 bg-[#133E30] hover:bg-[#1A5240] text-white font-semibold text-sm rounded-xl transition-colors whitespace-nowrap"
+              >
+                Kembali ke Peta Pembelajaran
+              </button>
             </motion.div>
           </motion.div>
         )}

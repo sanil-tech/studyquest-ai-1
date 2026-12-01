@@ -12,52 +12,52 @@ const PilotFeedbackDashboard = () => {
   if (!metrics) return null;
 
   return (
-    <div className="bg-stone-950 p-6 rounded-3xl border border-stone-800">
+    <div className="bg-white p-6 rounded-2xl border border-[#DEE3D8] shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
       <div className="mb-8">
-        <h2 className="text-2xl font-black text-white flex items-center gap-2">
-          <MessageSquare className="w-6 h-6 text-emerald-400" />
+        <h2 className="text-2xl font-heading font-bold text-[#10261F] flex items-center gap-2">
+          <MessageSquare className="w-6 h-6 text-[#133E30]" />
           Pilot Feedback & Trust Metrics
         </h2>
-        <p className="text-stone-400 text-sm mt-1">
+        <p className="text-[#586D65] text-sm mt-1">
           Monitoring parent satisfaction and student enjoyment during the 30-day MVP.
         </p>
       </div>
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-        <div className="p-4 rounded-2xl border border-blue-500/30 bg-blue-500/10">
-          <Users className="w-5 h-5 text-blue-400 mb-2 opacity-80" />
-          <div className="text-2xl font-black text-white">{metrics.familyCount}</div>
-          <div className="text-[10px] font-bold uppercase tracking-wider text-blue-400 mt-1">Keluarga Berdaftar</div>
+        <div className="p-4 rounded-2xl border border-[#DEE3D8] bg-[#F7F8F4]">
+          <Users className="w-5 h-5 text-[#133E30] mb-2" />
+          <div className="text-2xl font-heading font-bold text-[#10261F] tabular-metric">{metrics.familyCount}</div>
+          <div className="text-xs font-semibold text-[#586D65] mt-1">Keluarga Berdaftar</div>
         </div>
         
-        <div className="p-4 rounded-2xl border border-indigo-500/30 bg-indigo-500/10">
-          <Users className="w-5 h-5 text-indigo-400 mb-2 opacity-80" />
-          <div className="text-2xl font-black text-white">{metrics.activeStudents}</div>
-          <div className="text-[10px] font-bold uppercase tracking-wider text-indigo-400 mt-1">Pelajar Aktif</div>
+        <div className="p-4 rounded-2xl border border-[#D4E2DA] bg-[#EDF4F0]">
+          <Users className="w-5 h-5 text-[#133E30] mb-2" />
+          <div className="text-2xl font-heading font-bold text-[#133E30] tabular-metric">{metrics.activeStudents}</div>
+          <div className="text-xs font-semibold text-[#3C544B] mt-1">Pelajar Aktif</div>
         </div>
 
-        <div className="p-4 rounded-2xl border border-pink-500/30 bg-pink-500/10">
-          <Heart className="w-5 h-5 text-pink-400 mb-2 opacity-80" />
-          <div className="text-2xl font-black text-white">{metrics.parentSatisfactionScore}/5</div>
-          <div className="text-[10px] font-bold uppercase tracking-wider text-pink-400 mt-1">Kepuasan Ibu Bapa</div>
+        <div className="p-4 rounded-2xl border border-amber-200 bg-amber-50">
+          <Heart className="w-5 h-5 text-amber-700 mb-2" />
+          <div className="text-2xl font-heading font-bold text-amber-900 tabular-metric">{metrics.parentSatisfactionScore}/5</div>
+          <div className="text-xs font-semibold text-amber-800 mt-1">Kepuasan Ibu Bapa</div>
         </div>
 
-        <div className="p-4 rounded-2xl border border-amber-500/30 bg-amber-500/10">
-          <Smile className="w-5 h-5 text-amber-400 mb-2 opacity-80" />
-          <div className="text-2xl font-black text-white">{metrics.studentEnjoymentScore}%</div>
-          <div className="text-[10px] font-bold uppercase tracking-wider text-amber-400 mt-1">Skor Keseronokan</div>
+        <div className="p-4 rounded-2xl border border-[#D4E2DA] bg-[#EDF4F0]">
+          <Smile className="w-5 h-5 text-[#133E30] mb-2" />
+          <div className="text-2xl font-heading font-bold text-[#133E30] tabular-metric">{metrics.studentEnjoymentScore}%</div>
+          <div className="text-xs font-semibold text-[#3C544B] mt-1">Skor Keseronokan</div>
         </div>
       </div>
 
       {metrics.commonComplaints.length > 0 && (
-        <div className="bg-stone-900 border border-stone-800 rounded-2xl p-5">
-          <h3 className="text-sm font-bold text-white flex items-center gap-2 mb-4">
-            <AlertTriangle className="w-4 h-4 text-amber-500" /> Isu Berbangkit (Ibu Bapa)
+        <div className="bg-[#F7F8F4] border border-[#DEE3D8] rounded-2xl p-5">
+          <h3 className="text-sm font-heading font-bold text-[#10261F] flex items-center gap-2 mb-4">
+            <AlertTriangle className="w-4 h-4 text-amber-600" /> Isu Berbangkit (Ibu Bapa)
           </h3>
           <ul className="space-y-2">
             {metrics.commonComplaints.map((complaint, idx) => (
-              <li key={idx} className="text-xs text-stone-400 flex items-start gap-2">
-                <span className="text-stone-600">•</span> {complaint}
+              <li key={idx} className="text-xs text-[#3C544B] flex items-start gap-2">
+                <span className="text-[#8C9E96]">·</span> {complaint}
               </li>
             ))}
           </ul>

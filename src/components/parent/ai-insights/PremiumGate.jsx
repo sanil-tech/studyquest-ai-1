@@ -14,28 +14,28 @@ const FEATURES = [
 
 export default function PremiumGate() {
   return (
-    <div className="bg-gradient-to-br from-indigo-600 to-purple-700 rounded-2xl p-5 text-white text-center space-y-4 shadow-lg">
+    <div className="bg-[#133E30] border border-[#1E5845] rounded-2xl p-6 text-white text-center space-y-4 shadow-[0_1px_2px_rgba(16,38,31,0.08)]">
       <div className="flex justify-center">
-        <div className="bg-white/20 p-3 rounded-2xl backdrop-blur-sm">
+        <div className="bg-white/10 p-3 rounded-2xl">
           <Crown className="w-6 h-6 text-amber-300" />
         </div>
       </div>
       <div>
-        <h3 className="text-sm font-black flex items-center justify-center gap-1.5">
-          🐢 Suku AI Learning Insights
+        <h3 className="font-heading text-base font-bold text-white flex items-center justify-center gap-1.5">
+          Suku AI Learning Insights
         </h3>
-        <p className="text-[11px] text-indigo-100 mt-1 leading-relaxed">
+        <p className="text-xs text-[#D6E5DD] mt-1 leading-relaxed">
           Buka analisis pembelajaran diberkuasa AI — fahami kekuatan, kelemahan dan corak pembelajaran anak anda.
         </p>
       </div>
-      <div className="bg-white/10 rounded-xl p-3 space-y-1.5 text-left">
+      <div className="bg-white/10 border border-white/10 rounded-xl p-3.5 space-y-2 text-left">
         {FEATURES.map((f, i) => (
-          <p key={i} className="text-[10px] font-bold flex items-center gap-1.5 text-indigo-50">
-            <f.icon className="w-3 h-3 text-amber-300 shrink-0" /> {f.text}
+          <p key={i} className="text-xs font-semibold flex items-center gap-2 text-[#EDF4F0]">
+            <f.icon className="w-3.5 h-3.5 text-amber-300 shrink-0" /> {f.text}
           </p>
         ))}
       </div>
-      <Button className="w-full bg-amber-400 hover:bg-amber-300 text-stone-900 font-black text-xs h-10 rounded-xl shadow-md">
+      <Button className="w-full bg-amber-500 hover:bg-amber-400 text-[#10261F] font-semibold text-xs h-10 rounded-xl whitespace-nowrap">
         <Crown className="w-3.5 h-3.5 mr-1.5" /> Naik Taraf ke Premium
       </Button>
     </div>

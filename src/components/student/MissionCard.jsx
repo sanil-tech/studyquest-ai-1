@@ -1,6 +1,8 @@
 import React, { useState } from "react";
 import { Play, Clock, ArrowRight, Compass, CheckCircle2 } from "lucide-react";
 import bannerQuestArt from "@/assets/images/banner_student_quest_1796042292451.jpg";
+import AvatarDisplay from "@/components/avatar/AvatarDisplay";
+import { getCreatureById } from "@/lib/avatarSystem";
 
 export default function MissionCard({
   mission,
@@ -9,6 +11,8 @@ export default function MissionCard({
   level = 1,
   xp = 0,
   todayMinutes = 0,
+  creatureId = "mat",
+  equippedItems = {},
   onStart,
 }) {
   const [imgFailed, setImgFailed] = useState(false);
@@ -21,6 +25,7 @@ export default function MissionCard({
           <img
             src={bannerQuestArt}
             alt="Peta ekspedisi StudyQuest"
+            referrerPolicy="no-referrer"
             onError={() => setImgFailed(true)}
             className="absolute inset-0 w-full h-full object-cover object-right opacity-45"
           />
@@ -80,6 +85,7 @@ export default function MissionCard({
   const xpProgress = Math.min(100, Math.round((xp / nextLevelXp) * 100));
   const dailyGoalMinutes = 20;
   const dailyProgress = Math.min(100, Math.round((todayMinutes / dailyGoalMinutes) * 100));
+  const creature = getCreatureById(creatureId);
 
   return (
     <section className="relative rounded-2xl overflow-hidden border border-[#204C3C] bg-[#102E24] text-white">
@@ -87,6 +93,7 @@ export default function MissionCard({
         <img
           src={bannerQuestArt}
           alt="Ilustrasi akademi hutan hujan StudyQuest"
+          referrerPolicy="no-referrer"
           onError={() => setImgFailed(true)}
           className="absolute inset-0 w-full h-full object-cover object-right"
         />
@@ -136,7 +143,25 @@ export default function MissionCard({
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3 shrink-0">
+        <div className="flex flex-wrap items-center gap-4 shrink-0">
+          <div className="hidden sm:flex items-center gap-3 bg-[#0C241C]/80 border border-white/15 rounded-2xl px-3.5 py-2.5 backdrop-blur-sm">
+            <AvatarDisplay
+              xp={xp}
+              creatureId={creatureId}
+              equippedItems={equippedItems}
+              size="sm"
+              variant="plain"
+            />
+            <div className="text-left min-w-0">
+              <p className="text-xs font-heading font-bold text-white truncate">
+                {creature.name}
+              </p>
+              <p className="text-[11px] text-[#C5D8CE] truncate">
+                {creature.rpgClass}
+              </p>
+            </div>
+          </div>
+
           <button
             onClick={onStart}
             className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#F59E0B] hover:bg-[#D97706] text-[#10261F] font-bold text-sm transition-colors whitespace-nowrap shrink-0 min-h-[44px]"

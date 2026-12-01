@@ -42,8 +42,8 @@ export function MissionStage({
 
   if (!mission) {
     return (
-      <div className="p-8 text-center bg-stone-900 rounded-3xl border border-stone-800 text-stone-300">
-        Pilih mission daripada Peta Kembara untuk memulakan!
+      <div className="p-8 text-center bg-white rounded-2xl border border-[#DEE3D8] text-[#586D65]">
+        Pilih misi daripada Peta Kembara untuk memulakan.
       </div>
     );
   }
@@ -76,22 +76,23 @@ export function MissionStage({
   };
 
   return (
-    <div className="w-full space-y-6">
+    <div className="w-full space-y-6 text-[#10261F]">
       {/* Stage Header Navigation */}
-      <div className="flex items-center justify-between bg-stone-900/90 border border-stone-800 p-4 rounded-2xl">
+      <div className="flex items-center justify-between bg-white border border-[#DEE3D8] px-4 py-3 rounded-2xl shadow-[0_1px_2px_rgba(16,38,31,0.04)] gap-4">
         <button
           onClick={onBackToMap}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-stone-800 hover:bg-stone-700 text-stone-200 text-xs font-black rounded-xl transition-all"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#F7F8F4] hover:bg-[#EFF4F0] text-[#133E30] text-xs font-semibold rounded-xl border border-[#DEE3D8] transition-colors whitespace-nowrap shrink-0"
         >
           <ArrowLeft className="w-4 h-4" />
-          Peta Kembara
+          <span>Peta Kembara</span>
         </button>
 
-        <div className="flex items-center gap-2">
-          <span className="text-[10px] font-black uppercase tracking-wider px-2.5 py-1 bg-amber-500/20 text-amber-300 rounded-full border border-amber-500/30">
-            {mission.icon || "🌟"} {stageName}
+        <div className="flex items-center gap-2 text-xs min-w-0">
+          <span className="font-semibold text-[#B45309] whitespace-nowrap">
+            {stageName}
           </span>
-          <span className="text-xs font-bold text-stone-300 hidden sm:inline">
+          <span className="text-[#586D65] hidden sm:inline" aria-hidden="true">·</span>
+          <span className="font-medium text-[#3C544B] hidden sm:inline truncate">
             {replaceStudentVariables(mission.title || "", studentName)}
           </span>
         </div>
@@ -106,34 +107,34 @@ export function MissionStage({
       />
 
       {/* Main Content Area */}
-      <div className="bg-stone-950/80 border border-stone-800 rounded-3xl p-4 sm:p-6 shadow-2xl relative min-h-[400px]">
+      <div className="bg-white border border-[#DEE3D8] rounded-2xl p-4 sm:p-6 shadow-[0_1px_2px_rgba(16,38,31,0.04)] relative min-h-[400px]">
         {isChallenge ? (
           /* Boss Challenge Quiz View */
           <div className="space-y-6">
-            <div className="border-b border-stone-800 pb-4 flex items-center justify-between">
+            <div className="border-b border-[#DEE3D8] pb-4 flex items-center justify-between gap-4">
               <div>
-                <span className="text-xs font-black text-amber-400 uppercase tracking-wider block">
-                  👑 Misi Kejuaraan Boss
+                <span className="text-xs font-semibold text-[#B45309] block">
+                  Misi Kejuaraan Boss
                 </span>
-                <h2 className="text-lg font-black text-stone-100">
+                <h2 className="font-heading text-lg font-bold text-[#10261F]">
                   {replaceStudentVariables(mission.title || "", studentName)}
                 </h2>
               </div>
-              <span className="text-xs font-bold bg-amber-500/20 text-amber-300 px-3 py-1 rounded-full border border-amber-500/30">
+              <span className="text-xs font-semibold text-[#133E30] tabular-metric shrink-0">
                 +{mission.reward?.xp || 150} XP
               </span>
             </div>
 
             {quizComponent || (
-              <div className="p-6 bg-stone-900 rounded-2xl text-center space-y-4">
-                <p className="text-sm font-bold text-stone-300">
-                  Misi Kejuaraan sedia ditewaskan! Selesaikan soalan quiz untuk memperoleh badge kejuaraan.
+              <div className="p-6 bg-[#F7F8F4] border border-[#DEE3D8] rounded-xl text-center space-y-4">
+                <p className="text-sm font-medium text-[#3C544B]">
+                  Misi Kejuaraan sedia ditewaskan. Selesaikan soalan kuiz untuk memperoleh lencana kejuaraan.
                 </p>
                 <button
                   onClick={handleStageSuccess}
-                  className="px-6 py-3 bg-amber-500 hover:bg-amber-400 text-stone-950 font-black rounded-xl shadow-lg transition-all"
+                  className="px-6 py-3 bg-[#133E30] hover:bg-[#1A5240] text-white font-semibold text-sm rounded-xl transition-colors whitespace-nowrap"
                 >
-                  Selesaikan Cabaran Boss 👑
+                  Selesaikan Cabaran Boss
                 </button>
               </div>
             )}
@@ -159,17 +160,17 @@ export function MissionStage({
             ))}
 
             {/* Action Footer Button */}
-            <div className="pt-6 border-t border-stone-800/80 flex flex-col sm:flex-row items-center justify-between gap-4">
-              <span className="text-xs font-medium text-stone-400">
-                Ketik selesai setelah membaca atau menyiapkan latihan ini.
+            <div className="pt-6 border-t border-[#DEE3D8] flex flex-col sm:flex-row items-center justify-between gap-4">
+              <span className="text-xs font-medium text-[#586D65]">
+                Tekan selesai setelah membaca atau menyiapkan latihan ini.
               </span>
 
               <button
                 onClick={handleStageSuccess}
-                className="w-full sm:w-auto px-6 py-3.5 bg-gradient-to-r from-emerald-500 to-emerald-400 hover:from-emerald-400 hover:to-emerald-300 text-stone-950 font-black text-sm rounded-2xl shadow-lg shadow-emerald-500/20 border-b-4 border-emerald-700 active:translate-y-0.5 transition-all flex items-center justify-center gap-2"
+                className="w-full sm:w-auto px-6 py-3 bg-[#133E30] hover:bg-[#1A5240] text-white font-semibold text-sm rounded-xl transition-colors flex items-center justify-center gap-2 whitespace-nowrap"
               >
-                <CheckCircle className="w-5 h-5 stroke-[2.5]" />
-                Selesai Misi Ini!
+                <CheckCircle className="w-4 h-4" />
+                <span>Selesai Misi Ini</span>
               </button>
             </div>
           </div>

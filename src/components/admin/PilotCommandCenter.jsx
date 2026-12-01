@@ -17,50 +17,48 @@ const PilotCommandCenter = () => {
   if (!metrics) return null;
 
   return (
-    <div className="min-h-screen bg-stone-950 p-4 md:p-8 font-sans">
+    <div className="min-h-screen bg-[#F7F8F4] text-[#10261F] p-4 md:p-8 font-sans">
       <div className="max-w-7xl mx-auto space-y-6">
         
         {/* Header */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
           <div>
-            <h1 className="text-3xl font-black text-white flex items-center gap-3">
-              <Rocket className="w-8 h-8 text-indigo-500" /> Pilot Command Center
+            <h1 className="text-3xl font-heading font-bold text-[#10261F] flex items-center gap-3">
+              <Rocket className="w-8 h-8 text-[#133E30]" /> Pilot Command Center
             </h1>
-            <p className="text-stone-400 mt-1">Real-time operations for Malaysian family MVP pilot.</p>
+            <p className="text-[#586D65] mt-1">Real-time operations for Malaysian family MVP pilot.</p>
           </div>
-          <div className="bg-emerald-500/10 border border-emerald-500/30 px-4 py-2 rounded-xl">
-            <span className="text-emerald-400 font-bold text-sm flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" /> Live Telemetry
-            </span>
-          </div>
+          <span className="text-[#133E30] font-semibold text-sm">
+            Live Telemetry Active
+          </span>
         </div>
 
         {/* KPIs */}
         <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
-          <div className="bg-stone-900 border border-stone-800 p-4 rounded-2xl">
-            <Users className="w-5 h-5 text-indigo-400 mb-2" />
-            <div className="text-2xl font-black text-white">{metrics.totalFamilies}</div>
-            <div className="text-[10px] uppercase text-stone-500 font-bold mt-1">Families</div>
+          <div className="bg-white border border-[#DEE3D8] p-4 rounded-2xl shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
+            <Users className="w-5 h-5 text-[#133E30] mb-2" />
+            <div className="text-2xl font-heading font-bold text-[#10261F] tabular-metric">{metrics.totalFamilies}</div>
+            <div className="text-xs text-[#586D65] font-semibold mt-1">Families</div>
           </div>
-          <div className="bg-stone-900 border border-stone-800 p-4 rounded-2xl">
-            <Target className="w-5 h-5 text-emerald-400 mb-2" />
-            <div className="text-2xl font-black text-white">{metrics.activeToday}</div>
-            <div className="text-[10px] uppercase text-stone-500 font-bold mt-1">DAU</div>
+          <div className="bg-white border border-[#DEE3D8] p-4 rounded-2xl shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
+            <Target className="w-5 h-5 text-[#133E30] mb-2" />
+            <div className="text-2xl font-heading font-bold text-[#10261F] tabular-metric">{metrics.activeToday}</div>
+            <div className="text-xs text-[#586D65] font-semibold mt-1">DAU</div>
           </div>
-          <div className="bg-stone-900 border border-stone-800 p-4 rounded-2xl">
-            <TrendingUp className="w-5 h-5 text-amber-400 mb-2" />
-            <div className="text-2xl font-black text-white">{metrics.averageStreak}</div>
-            <div className="text-[10px] uppercase text-stone-500 font-bold mt-1">Avg Streak (Days)</div>
+          <div className="bg-white border border-[#DEE3D8] p-4 rounded-2xl shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
+            <TrendingUp className="w-5 h-5 text-amber-600 mb-2" />
+            <div className="text-2xl font-heading font-bold text-[#10261F] tabular-metric">{metrics.averageStreak}</div>
+            <div className="text-xs text-[#586D65] font-semibold mt-1">Avg Streak (Days)</div>
           </div>
-          <div className="bg-stone-900 border border-stone-800 p-4 rounded-2xl">
-            <TrendingUp className="w-5 h-5 text-emerald-400 mb-2" />
-            <div className="text-2xl font-black text-white">+{metrics.averageMasteryGain}%</div>
-            <div className="text-[10px] uppercase text-stone-500 font-bold mt-1">Avg Mastery Gain</div>
+          <div className="bg-white border border-[#DEE3D8] p-4 rounded-2xl shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
+            <TrendingUp className="w-5 h-5 text-[#133E30] mb-2" />
+            <div className="text-2xl font-heading font-bold text-[#10261F] tabular-metric">+{metrics.averageMasteryGain}%</div>
+            <div className="text-xs text-[#586D65] font-semibold mt-1">Avg Mastery Gain</div>
           </div>
-          <div className="bg-stone-900 border border-stone-800 p-4 rounded-2xl">
-            <AlertTriangle className="w-5 h-5 text-pink-400 mb-2" />
-            <div className="text-2xl font-black text-white">{metrics.parentSatisfaction}/5</div>
-            <div className="text-[10px] uppercase text-stone-500 font-bold mt-1">Satisfaction</div>
+          <div className="bg-white border border-[#DEE3D8] p-4 rounded-2xl shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
+            <AlertTriangle className="w-5 h-5 text-amber-600 mb-2" />
+            <div className="text-2xl font-heading font-bold text-[#10261F] tabular-metric">{metrics.parentSatisfaction}/5</div>
+            <div className="text-xs text-[#586D65] font-semibold mt-1">Satisfaction</div>
           </div>
         </div>
 
@@ -69,8 +67,8 @@ const PilotCommandCenter = () => {
           
           {/* Left Column: Health */}
           <div className="lg:col-span-2 space-y-6">
-            <div className="bg-stone-900 border border-stone-800 rounded-3xl p-6">
-              <h3 className="text-lg font-black text-white mb-6">Student Health Monitoring</h3>
+            <div className="bg-white border border-[#DEE3D8] rounded-2xl p-6 shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
+              <h3 className="text-lg font-heading font-bold text-[#10261F] mb-6">Student Health Monitoring</h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
                 {students.map(student => (
                   <StudentHealthCard key={student.id} student={student} />

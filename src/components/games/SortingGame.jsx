@@ -80,22 +80,22 @@ export default function SortingGame({ gameData, onComplete }) {
     <div className="space-y-4">
       {/* Progress */}
       <div className="flex items-center gap-2">
-        <div className="flex-1 h-3 bg-stone-200 rounded-full overflow-hidden">
+        <div className="flex-1 h-2.5 bg-[#EFF4F0] rounded-full overflow-hidden border border-[#DEE3D8]">
           <div
-            className="h-full bg-emerald-500 rounded-full transition-all duration-500"
+            className="h-full bg-[#133E30] rounded-full transition-all duration-500"
             style={{ width: `${(Object.keys(placed).length / items.length) * 100}%` }}
           />
         </div>
-        <span className="text-xs font-black text-emerald-700">
+        <span className="text-xs font-bold text-[#133E30] tabular-metric">
           {Object.keys(placed).length}/{items.length}
         </span>
       </div>
 
       {/* Item pool */}
-      <div className="bg-stone-50 rounded-2xl p-4 border-2 border-dashed border-stone-300">
-        <p className="text-xs font-bold text-stone-500 mb-2 text-center">📦 Item untuk disusun:</p>
+      <div className="bg-[#F7F8F4] rounded-2xl p-4 border border-dashed border-[#D4E2DA]">
+        <p className="text-xs font-semibold text-[#586D65] mb-2 text-center">Item untuk disusun:</p>
         {remainingItems.length === 0 ? (
-          <p className="text-center text-xs text-emerald-600 font-bold py-2">Semua item telah disusun! ✨</p>
+          <p className="text-center text-xs text-[#133E30] font-semibold py-2">Semua item telah disusun.</p>
         ) : (
           <div className="flex flex-wrap gap-2 justify-center">
             {remainingItems.map((it) => {
@@ -105,12 +105,12 @@ export default function SortingGame({ gameData, onComplete }) {
                 <button
                   key={it.idx}
                   onClick={() => setSelectedItem(it)}
-                  className={`px-4 py-2.5 rounded-xl border-2 text-sm font-black transition-all active:scale-95 ${
+                  className={`px-4 py-2 rounded-xl border text-sm font-semibold transition-colors ${
                     isWrong
-                      ? "bg-rose-100 border-rose-400 text-rose-700 animate-pulse"
+                      ? "bg-rose-50 border-rose-300 text-rose-700 animate-pulse"
                       : isSelected
-                      ? "bg-amber-400 border-amber-500 text-stone-900 scale-110 shadow-lg"
-                      : "bg-white border-stone-200 text-stone-700 hover:border-amber-300"
+                      ? "bg-[#133E30] border-[#133E30] text-white shadow-sm"
+                      : "bg-white border-[#DEE3D8] text-[#10261F] hover:border-[#133E30]/50"
                   }`}
                 >
                   {it.value}
@@ -130,17 +130,17 @@ export default function SortingGame({ gameData, onComplete }) {
               key={cat}
               onClick={() => handleCategoryClick(cat)}
               disabled={!selectedItem}
-              className={`p-4 rounded-2xl border-2 min-h-[100px] flex flex-col items-center justify-center gap-2 transition-all ${
+              className={`p-4 rounded-2xl border min-h-[100px] flex flex-col items-center justify-center gap-2 transition-colors ${
                 selectedItem
-                  ? "bg-amber-50 border-amber-300 hover:bg-amber-100 cursor-pointer active:scale-95"
-                  : "bg-stone-100 border-stone-200 cursor-not-allowed"
+                  ? "bg-amber-50 border-amber-300 hover:bg-amber-100 cursor-pointer"
+                  : "bg-white border-[#DEE3D8] cursor-not-allowed"
               }`}
             >
-              <span className="text-xs font-black text-stone-700 text-center">{cat}</span>
+              <span className="text-xs font-bold text-[#10261F] text-center">{cat}</span>
               {itemsInCat.length > 0 && (
                 <div className="flex flex-wrap gap-1 justify-center mt-1">
                   {itemsInCat.map((it) => (
-                    <span key={it.idx} className="text-xs bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-md font-bold flex items-center gap-0.5">
+                    <span key={it.idx} className="text-xs bg-[#EDF4F0] text-[#133E30] border border-[#D4E2DA] px-2 py-0.5 rounded-md font-semibold flex items-center gap-1">
                       <CheckCircle2 className="w-3 h-3" /> {it.value}
                     </span>
                   ))}
@@ -151,10 +151,10 @@ export default function SortingGame({ gameData, onComplete }) {
         })}
       </div>
 
-      <p className="text-center text-xs text-stone-500 font-medium">
+      <p className="text-center text-xs text-[#586D65] font-medium">
         {selectedItem
-          ? `👆 Ketik kategori yang betul untuk "${selectedItem.value}"`
-          : "👆 Ketik item untuk dipilih, kemudian pilih kategori!"}
+          ? `Ketik kategori yang betul untuk "${selectedItem.value}"`
+          : "Ketik item untuk dipilih, kemudian pilih kategori."}
       </p>
     </div>
   );

@@ -15,14 +15,14 @@ export default function RecommendedMissionCard({ report }) {
   if (!recommendations.length) return null;
 
   return (
-    <InsightCard icon={Target} title="Misi Disyorkan" accentColor="bg-blue-100 text-blue-600">
-      <div className="space-y-2.5">
+    <InsightCard icon={Target} title="Misi Disyorkan" accentColor="bg-[#EDF4F0] text-[#133E30]">
+      <div className="space-y-2">
         {recommendations.map((rec, i) => (
-          <div key={i} className="bg-blue-50/60 rounded-xl p-2.5 border border-blue-100/50">
-            <p className="text-xs font-bold text-slate-700 mb-0.5">{rec.action}</p>
+          <div key={i} className="bg-[#EDF4F0] rounded-xl p-3 border border-[#D4E2DA]">
+            <p className="text-xs font-bold text-[#10261F] mb-0.5">{rec.action}</p>
             {rec.mission && (
-              <p className="text-[10px] font-medium text-blue-600 flex items-center gap-1">
-                🎯 Misi: {rec.mission}
+              <p className="text-xs font-medium text-[#133E30] flex items-center gap-1">
+                Misi: {rec.mission}
               </p>
             )}
           </div>

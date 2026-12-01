@@ -21,23 +21,24 @@ export default function InteractiveActivity({ activity, studentName = "Pengembar
     : "Selesaikan cabaran interaktif ini untuk menguji kefahaman anda!";
 
   return (
-    <div className="space-y-4 text-left">
-      <div className="p-5 sm:p-6 bg-stone-900/95 border-2 border-stone-800 rounded-3xl shadow-xl space-y-4">
+    <div className="space-y-4 text-left text-[#10261F]">
+      <div className="p-5 sm:p-6 bg-white border border-[#DEE3D8] rounded-2xl shadow-[0_1px_2px_rgba(16,38,31,0.04)] space-y-4">
         {/* Game Header */}
-        <div className="flex items-center justify-between border-b border-stone-800 pb-3">
-          <h3 className="text-base font-black text-amber-300 flex items-center gap-2">
-            <Gamepad2 className="w-5 h-5 text-cyan-400" /> {personalize(title, studentName)}
+        <div className="flex items-center justify-between border-b border-[#DEE3D8] pb-3 gap-3">
+          <h3 className="font-heading text-base font-bold text-[#10261F] flex items-center gap-2">
+            <Gamepad2 className="w-5 h-5 text-[#133E30]" />
+            <span>{personalize(title, studentName)}</span>
           </h3>
-          <span className="px-3 py-1 bg-cyan-950 text-cyan-300 text-[10px] font-black uppercase rounded-full border border-cyan-500/30">
+          <span className="text-xs font-semibold text-[#586D65] whitespace-nowrap">
             {type.replace(/_/g, " ")}
           </span>
         </div>
 
         {/* Instructions */}
         {cleanInstructions && (
-          <div className="p-4 bg-cyan-950/30 border border-cyan-500/20 rounded-2xl">
-            <p className="text-xs sm:text-sm text-cyan-200 font-bold leading-relaxed">
-              💡 {cleanInstructions}
+          <div className="p-3.5 bg-[#EDF4F0] border border-[#D4E2DA] rounded-xl">
+            <p className="text-xs sm:text-sm text-[#133E30] font-medium leading-relaxed">
+              {cleanInstructions}
             </p>
           </div>
         )}
@@ -66,9 +67,9 @@ export default function InteractiveActivity({ activity, studentName = "Pengembar
           <div className="pt-2 text-center">
             <Button
               onClick={onComplete}
-              className="w-full h-13 bg-emerald-500 hover:bg-emerald-400 text-stone-950 font-black text-sm rounded-2xl border-b-4 border-emerald-700 active:translate-y-0.5 transition-all"
+              className="w-full h-11 bg-[#133E30] hover:bg-[#1A5240] text-white font-semibold text-sm rounded-xl transition-colors whitespace-nowrap"
             >
-              {isCompleted ? "Aktiviti Selesai ✓" : "Selesai Aktiviti & Ambil +15 XP 🎮"}
+              {isCompleted ? "Aktiviti Selesai" : "Selesai Aktiviti (+15 XP)"}
             </Button>
           </div>
         )}
@@ -81,26 +82,26 @@ function ResultBar({ correct, total, onReset, onComplete, isCompleted }) {
   const isPerfect = correct === total;
 
   return (
-    <div className="p-4 bg-stone-950 border border-stone-800 rounded-2xl space-y-3 text-center mt-4">
+    <div className="p-4 bg-[#EDF4F0] border border-[#D4E2DA] rounded-xl space-y-3 text-center mt-4">
       <div className="flex items-center justify-center gap-2">
-        <Sparkles className="w-5 h-5 text-amber-400" />
-        <span className="text-sm font-black text-amber-200">
-          Markah: {correct} / {total} {isPerfect ? "🎉 Cemerlang!" : "💪 Teruskan Usaha!"}
+        <Sparkles className="w-4 h-4 text-[#D97706]" />
+        <span className="text-sm font-bold text-[#10261F] tabular-metric">
+          Markah: {correct} / {total} · {isPerfect ? "Cemerlang" : "Teruskan Usaha"}
         </span>
       </div>
       <div className="flex gap-2">
         <Button
           onClick={onReset}
           variant="outline"
-          className="flex-1 border-stone-700 bg-stone-800 text-stone-300 font-black text-xs rounded-xl h-11"
+          className="flex-1 border-[#DEE3D8] bg-white hover:bg-[#EFF4F0] text-[#133E30] font-semibold text-xs rounded-xl h-10 whitespace-nowrap"
         >
-          <RefreshCw className="w-4 h-4 mr-1.5" /> Cuba Lagi
+          <RefreshCw className="w-3.5 h-3.5 mr-1.5" /> Cuba Lagi
         </Button>
         <Button
           onClick={onComplete}
-          className="flex-1 bg-emerald-500 hover:bg-emerald-400 text-stone-950 font-black text-xs rounded-xl h-11 border-b-4 border-emerald-700 active:translate-y-0.5 transition-all"
+          className="flex-1 bg-[#133E30] hover:bg-[#1A5240] text-white font-semibold text-xs rounded-xl h-10 transition-colors whitespace-nowrap"
         >
-          {isCompleted ? "Aktiviti Selesai ✓" : "Teruskan Kembara 🚀"}
+          {isCompleted ? "Aktiviti Selesai" : "Teruskan Kembara"}
         </Button>
       </div>
     </div>
@@ -136,8 +137,8 @@ function MatchingActivity({ items, studentName, onComplete, isCompleted }) {
   return (
     <div className="space-y-3 pt-2">
       {formattedItems.map((item, idx) => (
-        <div key={idx} className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 p-3 bg-stone-950/80 border border-stone-800 rounded-2xl">
-          <div className="flex-1 p-3 bg-stone-900 rounded-xl border border-stone-800 text-xs sm:text-sm font-bold text-amber-200">
+        <div key={idx} className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 p-3 bg-[#F7F8F4] border border-[#DEE3D8] rounded-xl">
+          <div className="flex-1 p-3 bg-white rounded-lg border border-[#DEE3D8] text-xs sm:text-sm font-semibold text-[#10261F]">
             {personalize(item.left, studentName)}
           </div>
           <select
@@ -146,7 +147,7 @@ function MatchingActivity({ items, studentName, onComplete, isCompleted }) {
               if (!checked) setMatches((prev) => ({ ...prev, [idx]: e.target.value }));
             }}
             disabled={checked}
-            className="flex-1 p-3 rounded-xl border border-cyan-500/30 bg-stone-900 text-stone-100 font-bold text-xs sm:text-sm focus:ring-2 focus:ring-cyan-500 outline-none"
+            className="flex-1 p-3 rounded-lg border border-[#DEE3D8] bg-white text-[#10261F] font-medium text-xs sm:text-sm focus:ring-2 focus:ring-[#133E30] outline-none"
           >
             <option value="">— Pilih Padanan —</option>
             {rightOptions.map((opt, optIdx) => (
@@ -156,11 +157,11 @@ function MatchingActivity({ items, studentName, onComplete, isCompleted }) {
             ))}
           </select>
           {checked && (
-            <div className="flex items-center justify-center p-2">
+            <div className="flex items-center justify-center p-1.5">
               {isCorrect(idx) ? (
-                <CheckCircle2 className="w-6 h-6 text-emerald-400 shrink-0" />
+                <CheckCircle2 className="w-5 h-5 text-[#133E30] shrink-0" />
               ) : (
-                <X className="w-6 h-6 text-rose-400 shrink-0" />
+                <X className="w-5 h-5 text-rose-700 shrink-0" />
               )}
             </div>
           )}
@@ -174,9 +175,9 @@ function MatchingActivity({ items, studentName, onComplete, isCompleted }) {
             if (onComplete) onComplete();
           }}
           disabled={Object.keys(matches).length !== formattedItems.length}
-          className="w-full h-12 mt-2 bg-cyan-500 hover:bg-cyan-400 disabled:opacity-40 text-stone-950 font-black text-xs sm:text-sm rounded-2xl border-b-4 border-cyan-700 active:translate-y-0.5 transition-all"
+          className="w-full h-11 mt-2 bg-[#133E30] hover:bg-[#1A5240] disabled:opacity-40 text-white font-semibold text-xs sm:text-sm rounded-xl transition-colors whitespace-nowrap"
         >
-          Semak Padanan! ✅
+          Semak Padanan
         </Button>
       ) : (
         <ResultBar
@@ -217,8 +218,8 @@ function SortingActivity({ items, studentName, onComplete, isCompleted }) {
       {items.map((item, idx) => {
         const text = typeof item === "object" ? item.text || item.label || item.item : String(item);
         return (
-          <div key={idx} className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 p-3 bg-stone-950/80 border border-stone-800 rounded-2xl">
-            <div className="flex-1 p-3 bg-stone-900 rounded-xl border border-stone-800 text-xs sm:text-sm font-bold text-amber-200">
+          <div key={idx} className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 p-3 bg-[#F7F8F4] border border-[#DEE3D8] rounded-xl">
+            <div className="flex-1 p-3 bg-white rounded-lg border border-[#DEE3D8] text-xs sm:text-sm font-semibold text-[#10261F]">
               {personalize(text, studentName)}
             </div>
             <select
@@ -227,7 +228,7 @@ function SortingActivity({ items, studentName, onComplete, isCompleted }) {
                 if (!checked) setPlacements((prev) => ({ ...prev, [idx]: e.target.value }));
               }}
               disabled={checked}
-              className="flex-1 p-3 rounded-xl border border-cyan-500/30 bg-stone-900 text-stone-100 font-bold text-xs sm:text-sm outline-none"
+              className="flex-1 p-3 rounded-lg border border-[#DEE3D8] bg-white text-[#10261F] font-medium text-xs sm:text-sm focus:ring-2 focus:ring-[#133E30] outline-none"
             >
               <option value="">— Pilih Kategori —</option>
               {categories.map((cat, cIdx) => (
@@ -237,11 +238,11 @@ function SortingActivity({ items, studentName, onComplete, isCompleted }) {
               ))}
             </select>
             {checked && (
-              <div className="flex items-center justify-center p-2">
+              <div className="flex items-center justify-center p-1.5">
                 {isCorrect(idx) ? (
-                  <CheckCircle2 className="w-6 h-6 text-emerald-400 shrink-0" />
+                  <CheckCircle2 className="w-5 h-5 text-[#133E30] shrink-0" />
                 ) : (
-                  <X className="w-6 h-6 text-rose-400 shrink-0" />
+                  <X className="w-5 h-5 text-rose-700 shrink-0" />
                 )}
               </div>
             )}
@@ -256,9 +257,9 @@ function SortingActivity({ items, studentName, onComplete, isCompleted }) {
             if (onComplete) onComplete();
           }}
           disabled={Object.keys(placements).length !== items.length}
-          className="w-full h-12 mt-2 bg-cyan-500 hover:bg-cyan-400 disabled:opacity-40 text-stone-950 font-black text-xs sm:text-sm rounded-2xl border-b-4 border-cyan-700 active:translate-y-0.5 transition-all"
+          className="w-full h-11 mt-2 bg-[#133E30] hover:bg-[#1A5240] disabled:opacity-40 text-white font-semibold text-xs sm:text-sm rounded-xl transition-colors whitespace-nowrap"
         >
-          Semak Isihan! ✅
+          Semak Isihan
         </Button>
       ) : (
         <ResultBar
@@ -293,8 +294,8 @@ function FillBlankActivity({ items, studentName, onComplete, isCompleted }) {
   return (
     <div className="space-y-3 pt-2">
       {items.map((item, idx) => (
-        <div key={idx} className="p-3 bg-stone-950/80 border border-stone-800 rounded-2xl space-y-2">
-          <p className="text-xs sm:text-sm text-amber-200 font-bold">
+        <div key={idx} className="p-3.5 bg-[#F7F8F4] border border-[#DEE3D8] rounded-xl space-y-2">
+          <p className="text-xs sm:text-sm text-[#10261F] font-semibold">
             {personalize(item.sentence || item.question || item.prompt || "Ayat latihan", studentName)}
           </p>
           <div className="flex items-center gap-2">
@@ -303,18 +304,18 @@ function FillBlankActivity({ items, studentName, onComplete, isCompleted }) {
               onChange={(e) => setAnswers((prev) => ({ ...prev, [idx]: e.target.value }))}
               disabled={checked}
               placeholder="Taip jawapan..."
-              className="bg-stone-900 border-stone-800 text-white rounded-xl text-xs sm:text-sm font-bold"
+              className="bg-white border-[#DEE3D8] text-[#10261F] rounded-lg text-xs sm:text-sm font-medium"
             />
             {checked && (
               isCorrect(idx) ? (
-                <CheckCircle2 className="w-6 h-6 text-emerald-400 shrink-0" />
+                <CheckCircle2 className="w-5 h-5 text-[#133E30] shrink-0" />
               ) : (
-                <X className="w-6 h-6 text-rose-400 shrink-0" />
+                <X className="w-5 h-5 text-rose-700 shrink-0" />
               )
             )}
           </div>
           {checked && !isCorrect(idx) && (
-            <p className="text-xs font-bold text-emerald-400 mt-1">
+            <p className="text-xs font-semibold text-[#133E30] mt-1">
               Jawapan betul: {item.answer || item.correct}
             </p>
           )}
@@ -328,9 +329,9 @@ function FillBlankActivity({ items, studentName, onComplete, isCompleted }) {
             if (onComplete) onComplete();
           }}
           disabled={Object.keys(answers).length !== items.length}
-          className="w-full h-12 mt-2 bg-cyan-500 hover:bg-cyan-400 disabled:opacity-40 text-stone-950 font-black text-xs sm:text-sm rounded-2xl border-b-4 border-cyan-700 active:translate-y-0.5 transition-all"
+          className="w-full h-11 mt-2 bg-[#133E30] hover:bg-[#1A5240] disabled:opacity-40 text-white font-semibold text-xs sm:text-sm rounded-xl transition-colors whitespace-nowrap"
         >
-          Semak Jawapan! ✅
+          Semak Jawapan
         </Button>
       ) : (
         <ResultBar
@@ -361,8 +362,8 @@ function TrueFalseActivity({ items, studentName, onComplete, isCompleted }) {
   return (
     <div className="space-y-3 pt-2">
       {items.map((item, idx) => (
-        <div key={idx} className="p-3 bg-stone-950/80 border border-stone-800 rounded-2xl space-y-2">
-          <p className="text-xs sm:text-sm text-amber-200 font-bold">
+        <div key={idx} className="p-3.5 bg-[#F7F8F4] border border-[#DEE3D8] rounded-xl space-y-2.5">
+          <p className="text-xs sm:text-sm text-[#10261F] font-semibold">
             {personalize(item.statement || item.question || item.text || "Kenyataan", studentName)}
           </p>
           <div className="flex gap-2">
@@ -372,15 +373,15 @@ function TrueFalseActivity({ items, studentName, onComplete, isCompleted }) {
                 if (!checked) setAnswers((prev) => ({ ...prev, [idx]: true }));
               }}
               disabled={checked}
-              className={`flex-1 p-2.5 rounded-xl text-xs sm:text-sm font-black border-2 transition-all ${
+              className={`flex-1 p-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition-colors ${
                 answers[idx] === true
                   ? checked
-                    ? isCorrect(idx) ? "border-emerald-500 bg-emerald-950/80 text-emerald-200" : "border-rose-500 bg-rose-950/80 text-rose-200"
-                    : "border-cyan-500 bg-cyan-950/80 text-cyan-200"
-                  : "border-stone-800 bg-stone-900 text-stone-400 hover:text-stone-200"
+                    ? isCorrect(idx) ? "border-[#133E30] bg-[#EDF4F0] text-[#133E30]" : "border-rose-300 bg-rose-50 text-rose-700"
+                    : "border-[#133E30] bg-[#133E30] text-white"
+                  : "border-[#DEE3D8] bg-white text-[#586D65] hover:text-[#10261F] hover:bg-[#EFF4F0]"
               }`}
             >
-              ✅ Betul
+              Betul
             </button>
             <button
               type="button"
@@ -388,15 +389,15 @@ function TrueFalseActivity({ items, studentName, onComplete, isCompleted }) {
                 if (!checked) setAnswers((prev) => ({ ...prev, [idx]: false }));
               }}
               disabled={checked}
-              className={`flex-1 p-2.5 rounded-xl text-xs sm:text-sm font-black border-2 transition-all ${
+              className={`flex-1 p-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition-colors ${
                 answers[idx] === false
                   ? checked
-                    ? isCorrect(idx) ? "border-emerald-500 bg-emerald-950/80 text-emerald-200" : "border-rose-500 bg-rose-950/80 text-rose-200"
-                    : "border-cyan-500 bg-cyan-950/80 text-cyan-200"
-                  : "border-stone-800 bg-stone-900 text-stone-400 hover:text-stone-200"
+                    ? isCorrect(idx) ? "border-[#133E30] bg-[#EDF4F0] text-[#133E30]" : "border-rose-300 bg-rose-50 text-rose-700"
+                    : "border-[#133E30] bg-[#133E30] text-white"
+                  : "border-[#DEE3D8] bg-white text-[#586D65] hover:text-[#10261F] hover:bg-[#EFF4F0]"
               }`}
             >
-              ❌ Salah
+              Salah
             </button>
           </div>
         </div>
@@ -409,9 +410,9 @@ function TrueFalseActivity({ items, studentName, onComplete, isCompleted }) {
             if (onComplete) onComplete();
           }}
           disabled={Object.keys(answers).length !== items.length}
-          className="w-full h-12 mt-2 bg-cyan-500 hover:bg-cyan-400 disabled:opacity-40 text-stone-950 font-black text-xs sm:text-sm rounded-2xl border-b-4 border-cyan-700 active:translate-y-0.5 transition-all"
+          className="w-full h-11 mt-2 bg-[#133E30] hover:bg-[#1A5240] disabled:opacity-40 text-white font-semibold text-xs sm:text-sm rounded-xl transition-colors whitespace-nowrap"
         >
-          Semak Jawapan! ✅
+          Semak Jawapan
         </Button>
       ) : (
         <ResultBar

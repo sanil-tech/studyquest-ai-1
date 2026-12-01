@@ -51,39 +51,37 @@ export function AdventureMap({
   };
 
   return (
-    <div className="w-full space-y-6 text-stone-100 max-w-2xl mx-auto">
+    <div className="w-full space-y-6 text-[#10261F] max-w-2xl mx-auto">
       {/* 1. WORLD DISPLAY HEADER */}
       <motion.div
-        initial={{ opacity: 0, y: -15 }}
+        initial={{ opacity: 0, y: -12 }}
         animate={{ opacity: 1, y: 0 }}
-        className="relative overflow-hidden bg-gradient-to-br from-indigo-950 via-stone-900 to-amber-950 border-2 border-amber-500/40 rounded-3xl p-5 sm:p-6 shadow-2xl"
+        className="bg-[#133E30] border border-[#1E5845] rounded-2xl p-5 sm:p-6 shadow-sm text-white"
       >
-        <div className="absolute top-0 right-0 -mt-8 -mr-8 w-40 h-40 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
-
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative z-10">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
-            <div className="inline-flex items-center gap-2 px-3 py-1 bg-amber-500/20 rounded-full border border-amber-500/40 text-amber-300 text-xs font-black uppercase tracking-wider">
-              <Compass className="w-4 h-4 text-amber-400" />
-              🌎 {worldName}
+            <div className="flex items-center gap-2 text-xs font-semibold text-[#FBBF24]">
+              <Compass className="w-4 h-4 text-[#FBBF24]" />
+              <span>{worldName}</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-black text-amber-100 tracking-tight">
+            <h1 className="font-heading text-2xl sm:text-3xl font-bold text-white tracking-tight">
               {adventureTitle}
             </h1>
           </div>
 
           {/* XP & Progress Meter */}
-          <div className="flex items-center gap-3 bg-stone-900/90 p-3 rounded-2xl border border-amber-500/30 shrink-0">
+          <div className="flex items-center gap-3 bg-white/10 p-3 rounded-xl border border-white/15 shrink-0">
             <div className="text-center px-1">
-              <span className="text-[10px] font-bold text-stone-400 uppercase tracking-wider block">
+              <span className="text-[11px] font-medium text-[#D6E5DD] block">
                 Kemajuan Kembara
               </span>
-              <span className="text-lg font-black text-amber-400">
+              <span className="text-lg font-bold text-[#FBBF24] tabular-metric">
                 {percent}%
               </span>
             </div>
-            <div className="w-24 bg-stone-800 rounded-full h-3.5 border border-stone-700 overflow-hidden">
+            <div className="w-24 bg-[#0D2C22] rounded-full h-2.5 overflow-hidden">
               <div
-                className="bg-gradient-to-r from-amber-500 to-emerald-400 h-full transition-all duration-500 rounded-full"
+                className="bg-[#F59E0B] h-full transition-all duration-500 rounded-full"
                 style={{ width: `${percent}%` }}
               />
             </div>
@@ -94,19 +92,19 @@ export function AdventureMap({
       {/* 4. UNLOCK EXPERIENCE CELEBRATION CALLOUT */}
       {hasNewlyUnlocked && (
         <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
+          initial={{ opacity: 0, scale: 0.98 }}
           animate={{ opacity: 1, scale: 1 }}
-          className="bg-gradient-to-r from-amber-950 via-stone-900 to-orange-950 border-2 border-amber-500/50 rounded-2xl p-4 shadow-xl flex items-center gap-3"
+          className="bg-[#EDF4F0] border border-[#D4E2DA] rounded-2xl p-4 flex items-center gap-3"
         >
-          <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 p-0.5 flex items-center justify-center text-2xl shrink-0 border border-amber-200 shadow-md">
+          <div className="w-11 h-11 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-2xl shrink-0">
             🦧
           </div>
           <div className="flex-1 min-w-0">
-            <span className="text-[10px] font-black uppercase tracking-wider text-amber-400 flex items-center gap-1">
-              <Sparkles className="w-3.5 h-3.5 text-amber-300" /> 🎉 Misi Baru Dibuka!
+            <span className="text-xs font-semibold text-[#B45309] flex items-center gap-1">
+              <Sparkles className="w-3.5 h-3.5" /> Misi Baru Dibuka
             </span>
-            <p className="text-xs sm:text-sm font-bold text-amber-100 truncate">
-              Otan: "Pengembara! Cabaran baru menanti kamu!"
+            <p className="text-xs sm:text-sm font-semibold text-[#10261F] truncate">
+              Otan: &ldquo;Pengembara! Cabaran baru menanti kamu!&rdquo;
             </p>
           </div>
         </motion.div>
@@ -115,69 +113,68 @@ export function AdventureMap({
       {/* 3. CURRENT MISSION HIGHLIGHT CARD */}
       {activeMission && (
         <motion.div
-          initial={{ opacity: 0, y: 15 }}
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          className="bg-gradient-to-br from-amber-950/80 via-stone-900 to-amber-900/60 border-2 border-amber-500/60 rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4 relative overflow-hidden"
+          className="bg-white border border-[#DEE3D8] rounded-2xl p-5 sm:p-6 shadow-[0_1px_2px_rgba(16,38,31,0.04)] space-y-4"
         >
-          <div className="flex items-center justify-between">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-amber-500/20 text-amber-300 text-xs font-black rounded-full border border-amber-500/40 uppercase tracking-wider">
-              <Flame className="w-4 h-4 text-orange-400 animate-pulse" /> 🔥 Misi Aktif
+          <div className="flex items-center justify-between text-xs">
+            <span className="inline-flex items-center gap-1.5 font-semibold text-[#B45309]">
+              <Flame className="w-4 h-4 text-[#D97706]" />
+              Misi Aktif
             </span>
-            <span className="text-xs font-bold text-amber-400 bg-stone-900 px-2.5 py-1 rounded-full border border-stone-800">
+            <span className="font-medium text-[#586D65]">
               {activeMission.stage}
             </span>
           </div>
 
           <div className="space-y-1">
-            <h2 className="text-xl sm:text-2xl font-black text-amber-100 flex items-center gap-2">
+            <h2 className="font-heading text-xl sm:text-2xl font-bold text-[#10261F] flex items-center gap-2">
               <span>{getNodeIcon(activeMission.stage, activeMission.icon)}</span>
-              {replaceStudentVariables(activeMission.title, studentName)}
+              <span>{replaceStudentVariables(activeMission.title, studentName)}</span>
             </h2>
-            <p className="text-xs sm:text-sm text-stone-300 font-medium leading-relaxed">
+            <p className="text-sm text-[#3C544B] leading-relaxed">
               {replaceStudentVariables(activeMission.description, studentName)}
             </p>
           </div>
 
           {/* Reward Preview */}
-          <div className="flex items-center gap-3 pt-1">
-            <span className="text-[10px] font-bold text-stone-400 uppercase tracking-wider">
-              Ganjaran:
-            </span>
-            <span className="inline-flex items-center gap-1 bg-stone-900 px-3 py-1 rounded-xl border border-stone-800 text-xs font-bold text-amber-400">
-              <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+          <div className="flex items-center gap-3 text-xs text-[#586D65] pt-1">
+            <span className="font-medium">Ganjaran:</span>
+            <span className="inline-flex items-center gap-1 font-semibold text-[#B45309] tabular-metric">
+              <Star className="w-3.5 h-3.5 fill-[#F59E0B] text-[#F59E0B]" />
               +{activeMission.reward?.xp || activeMission.xpReward || 50} XP
             </span>
-            <span className="inline-flex items-center gap-1 bg-stone-900 px-3 py-1 rounded-xl border border-stone-800 text-xs font-bold text-amber-300">
-              🪙 +{activeMission.reward?.coins || activeMission.coinsReward || 15}
+            <span aria-hidden="true">·</span>
+            <span className="inline-flex items-center gap-1 font-semibold text-[#133E30] tabular-metric">
+              +{activeMission.reward?.coins || activeMission.coinsReward || 15} Syiling
             </span>
           </div>
 
           {/* Start Mission Button */}
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
+          <button
             onClick={() => onSelectMission && onSelectMission(activeMission)}
-            className="w-full py-4 bg-gradient-to-r from-amber-500 via-amber-400 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-stone-950 font-black text-base rounded-2xl shadow-xl shadow-amber-500/20 border-b-4 border-amber-700 transition-all flex items-center justify-center gap-2 cursor-pointer mt-2"
+            className="w-full py-3.5 px-5 bg-[#133E30] hover:bg-[#1A5240] text-white font-semibold text-sm sm:text-base rounded-xl transition-colors flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
           >
-            <Play className="w-5 h-5 fill-stone-950" />
-            Mulakan Misi
-          </motion.button>
+            <Play className="w-4 h-4 fill-white" />
+            <span>Mulakan Misi</span>
+          </button>
         </motion.div>
       )}
 
       {/* 2. QUEST PATH JOURNEY NODES */}
-      <div className="bg-stone-950/80 border border-stone-800 rounded-3xl p-5 sm:p-8 space-y-6">
+      <div className="bg-white border border-[#DEE3D8] rounded-2xl p-5 sm:p-6 shadow-[0_1px_2px_rgba(16,38,31,0.04)] space-y-6">
         <div className="text-center space-y-1">
-          <h3 className="text-base sm:text-lg font-black text-amber-300 uppercase tracking-wider flex items-center justify-center gap-2">
-            <Trophy className="w-5 h-5 text-amber-400" /> Peta Laluan Kembara
+          <h3 className="font-heading text-base sm:text-lg font-bold text-[#10261F] flex items-center justify-center gap-2">
+            <Trophy className="w-5 h-5 text-[#D97706]" />
+            <span>Peta Laluan Kembara</span>
           </h3>
-          <p className="text-xs text-stone-400 font-medium">
-            Selesaikan misi mengikut urutan untuk membuka cabaran Boss!
+          <p className="text-xs text-[#586D65]">
+            Selesaikan misi mengikut urutan untuk membuka cabaran Boss.
           </p>
         </div>
 
         {/* Connected Journey Path List */}
-        <div className="relative flex flex-col items-center py-4 space-y-3">
+        <div className="relative flex flex-col items-center py-2 space-y-2">
           {missions.map((mission, index) => {
             const isCompleted = mission.completed || mission.status === "completed";
             const isUnlocked = mission.unlocked || mission.status === "active";
@@ -187,45 +184,45 @@ export function AdventureMap({
             return (
               <React.Fragment key={mission.id}>
                 {/* Mission Node Component */}
-                <motion.div
-                  whileHover={isUnlocked ? { scale: 1.04 } : {}}
-                  whileTap={isUnlocked ? { scale: 0.96 } : {}}
+                <button
+                  type="button"
+                  disabled={!isUnlocked}
                   onClick={() => {
                     if (isUnlocked && onSelectMission) {
                       onSelectMission(mission);
                     }
                   }}
-                  className={`relative w-full max-w-md p-4 rounded-2xl border-2 transition-all flex items-center justify-between gap-4 cursor-pointer ${
+                  className={`w-full max-w-md p-4 rounded-xl border text-left transition-colors flex items-center justify-between gap-4 ${
                     isActive
-                      ? "bg-amber-950/60 border-amber-500 shadow-xl ring-2 ring-amber-500/40"
+                      ? "bg-[#EDF4F0] border-[#133E30] ring-1 ring-[#133E30]"
                       : isCompleted
-                      ? "bg-emerald-950/30 border-emerald-500/50 hover:border-emerald-400"
+                      ? "bg-[#F7F8F4] border-[#D4E2DA] hover:bg-[#EDF4F0]"
                       : isUnlocked
-                      ? "bg-stone-900 border-indigo-500/40 hover:border-indigo-400"
-                      : "bg-stone-900/40 border-stone-800 opacity-50 cursor-not-allowed"
+                      ? "bg-white border-[#DEE3D8] hover:border-[#133E30]/40 hover:bg-[#F7F8F4]"
+                      : "bg-[#F7F8F4] border-[#DEE3D8] opacity-60 cursor-not-allowed"
                   }`}
                 >
                   {/* Node Avatar & Title */}
-                  <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-3 min-w-0">
                     <div
-                      className={`w-12 h-12 rounded-2xl flex items-center justify-center text-2xl font-black shrink-0 border-2 shadow-md ${
+                      className={`w-11 h-11 rounded-xl flex items-center justify-center text-xl font-bold shrink-0 border ${
                         isCompleted
-                          ? "bg-emerald-500 text-stone-950 border-emerald-300"
+                          ? "bg-[#133E30] text-white border-[#133E30]"
                           : isActive
-                          ? "bg-amber-500 text-stone-950 border-amber-200 animate-pulse"
+                          ? "bg-amber-50 text-[#B45309] border-amber-300"
                           : isUnlocked
-                          ? "bg-indigo-600 text-white border-indigo-400"
-                          : "bg-stone-800 text-stone-500 border-stone-700"
+                          ? "bg-[#EDF4F0] text-[#133E30] border-[#D4E2DA]"
+                          : "bg-white text-[#637870] border-[#DEE3D8]"
                       }`}
                     >
                       {getNodeIcon(mission.stage, mission.icon)}
                     </div>
 
-                    <div className="space-y-0.5">
-                      <span className="text-[10px] font-black uppercase tracking-wider text-amber-400 block">
-                        {mission.stage === "CHALLENGE" ? "🏰 Boss Quest" : `Misi ${index + 1}`}
+                    <div className="space-y-0.5 min-w-0">
+                      <span className="text-[11px] font-semibold text-[#586D65] block">
+                        {mission.stage === "CHALLENGE" ? "Cabaran Boss" : `Misi ${index + 1}`}
                       </span>
-                      <h4 className="text-sm font-black text-stone-100">
+                      <h4 className="text-sm font-bold text-[#10261F] truncate">
                         {replaceStudentVariables(mission.title, studentName)}
                       </h4>
                     </div>
@@ -234,28 +231,28 @@ export function AdventureMap({
                   {/* Status Indicator */}
                   <div className="shrink-0 flex items-center">
                     {isCompleted ? (
-                      <span className="w-9 h-9 rounded-full bg-emerald-500/20 border border-emerald-500/50 text-emerald-400 flex items-center justify-center font-black text-base shadow-sm">
-                        ✓
+                      <span className="text-xs font-semibold text-[#133E30]">
+                        Selesai
                       </span>
                     ) : isActive ? (
-                      <span className="w-9 h-9 rounded-full bg-amber-500/20 border border-amber-500/60 text-amber-300 flex items-center justify-center font-black text-base shadow-sm">
-                        🔥
+                      <span className="text-xs font-semibold text-[#B45309]">
+                        Aktif
                       </span>
                     ) : isUnlocked ? (
-                      <span className="w-9 h-9 rounded-full bg-indigo-500/20 border border-indigo-500/50 text-indigo-300 flex items-center justify-center font-black text-xs uppercase font-bold">
+                      <span className="text-xs font-semibold text-[#133E30]">
                         Mula
                       </span>
                     ) : (
-                      <span className="w-9 h-9 rounded-full bg-stone-800 border border-stone-700 text-stone-500 flex items-center justify-center">
-                        <Lock className="w-4 h-4" />
+                      <span className="w-8 h-8 rounded-lg bg-white border border-[#DEE3D8] text-[#637870] flex items-center justify-center">
+                        <Lock className="w-3.5 h-3.5" />
                       </span>
                     )}
                   </div>
-                </motion.div>
+                </button>
 
                 {/* Vertical Path Connection Line */}
                 {!isLast && (
-                  <div className="w-1 h-8 bg-gradient-to-b from-amber-500/50 to-indigo-500/50 rounded-full my-1" />
+                  <div className="w-px h-5 bg-[#DEE3D8]" />
                 )}
               </React.Fragment>
             );

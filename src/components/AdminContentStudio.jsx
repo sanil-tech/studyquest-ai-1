@@ -684,29 +684,29 @@ export default function AdminContentStudio() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0B1210] text-[#ECF4F0] flex flex-col">
+    <div className="min-h-screen bg-[#F7F8F4] text-[#10261F] flex flex-col">
       {/* Bar Atas Studio Pentadbir */}
-      <header className="sticky top-0 z-30 h-16 px-4 sm:px-6 bg-[#0B1210]/95 backdrop-blur border-b border-[#1F2E29] flex items-center justify-between gap-6">
-        <div className="flex items-center gap-4 min-w-0">
+      <header className="sticky top-0 z-30 h-16 px-4 sm:px-6 bg-white/95 backdrop-blur border-b border-[#DEE3D8] flex items-center justify-between gap-4">
+        <div className="flex items-center gap-3 min-w-0">
           <button
             type="button"
             onClick={() => navigate("/admin")}
-            className="p-2 rounded-lg text-[#9EB5AA] hover:text-white hover:bg-[#16231F] transition-colors shrink-0"
+            className="p-2 rounded-lg text-[#586D65] hover:text-[#10261F] hover:bg-[#EFF4F0] transition-colors shrink-0"
             aria-label="Kembali ke Papan Pemuka Admin"
           >
             <ArrowLeft className="w-4 h-4" />
           </button>
-          <BrandMark variant="dark" size="sm" />
+          <BrandMark variant="light" size="sm" />
         </div>
 
-        <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-[#9EB5AA]">
+        <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-[#586D65]">
           <button
             type="button"
             onClick={() => setStudioMode("library")}
             className={`whitespace-nowrap shrink-0 transition-colors ${
               studioMode === "library"
-                ? "text-white font-semibold underline underline-offset-8 decoration-[#34D399]"
-                : "hover:text-white"
+                ? "text-[#133E30] font-semibold underline underline-offset-8 decoration-[#133E30]"
+                : "hover:text-[#10261F]"
             }`}
           >
             Pustaka KSSR Matematik
@@ -716,8 +716,8 @@ export default function AdminContentStudio() {
             onClick={() => setStudioMode("ai")}
             className={`whitespace-nowrap shrink-0 transition-colors ${
               studioMode === "ai"
-                ? "text-white font-semibold underline underline-offset-8 decoration-[#34D399]"
-                : "hover:text-white"
+                ? "text-[#133E30] font-semibold underline underline-offset-8 decoration-[#133E30]"
+                : "hover:text-[#10261F]"
             }`}
           >
             Penjana Subjek Lain
@@ -730,7 +730,7 @@ export default function AdminContentStudio() {
             onChange={(e) => setPublishVoiceScope(e.target.value)}
             disabled={isPublishing}
             aria-label="Pilihan pra-jana suara kekal semasa penerbitan"
-            className="hidden sm:block bg-[#121C19] border border-[#243630] rounded-xl px-2.5 py-2 text-xs text-[#D5E6DD] outline-none disabled:opacity-50"
+            className="hidden sm:block bg-[#F7F8F4] border border-[#DEE3D8] rounded-xl px-2.5 py-2 text-xs font-medium text-[#10261F] outline-none disabled:opacity-50"
           >
             <option value="cikgu_aisyah">Audio Kekal: Cikgu Aisyah</option>
             <option value="both">Audio Kekal: Aisyah + Hakim</option>
@@ -740,7 +740,7 @@ export default function AdminContentStudio() {
             type="button"
             onClick={handlePublishLesson}
             disabled={isPublishing || !activeLesson}
-            className="px-4 py-2 rounded-xl bg-[#0F5132] hover:bg-[#146C43] disabled:opacity-45 text-white text-xs font-semibold flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
+            className="px-4 py-2 rounded-xl bg-[#133E30] hover:bg-[#1A5240] disabled:opacity-45 text-white text-xs font-semibold flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
           >
             {isPublishing ? (
               <Loader2 className="w-4 h-4 animate-spin" />
@@ -761,11 +761,11 @@ export default function AdminContentStudio() {
       </header>
 
       {isPublishing && publishProgress && (
-        <div className="bg-[#12241C] border-b border-[#224133] px-4 sm:px-6 py-2.5">
-          <div className="max-w-[1400px] mx-auto flex flex-wrap items-center justify-between gap-2 text-xs text-[#C9E6D6]">
-            <span className="font-medium truncate">{publishProgress.label}</span>
+        <div className="bg-[#EDF4F0] border-b border-[#D4E2DA] px-4 sm:px-6 py-2.5">
+          <div className="max-w-[1400px] mx-auto flex flex-wrap items-center justify-between gap-2 text-xs text-[#133E30]">
+            <span className="font-semibold truncate">{publishProgress.label}</span>
             {publishProgress.total > 0 && (
-              <span className="tabular-nums text-[#8BC9A8]">
+              <span className="tabular-nums text-[#3C544B]">
                 {publishProgress.completed}/{publishProgress.total} klip · {publishProgress.generated} baharu · {publishProgress.reused} diguna semula
               </span>
             )}
@@ -774,10 +774,10 @@ export default function AdminContentStudio() {
       )}
 
       {batchProgress && (
-        <div className="bg-[#12241C] border-b border-[#224133] px-4 sm:px-6 py-2.5">
-          <div className="max-w-[1400px] mx-auto flex flex-wrap items-center justify-between gap-3 text-xs text-[#C9E6D6]">
-            <span className="font-medium flex items-center gap-2">
-              <Loader2 className="w-3.5 h-3.5 animate-spin text-[#34D399]" />
+        <div className="bg-[#EDF4F0] border-b border-[#D4E2DA] px-4 sm:px-6 py-2.5">
+          <div className="max-w-[1400px] mx-auto flex flex-wrap items-center justify-between gap-3 text-xs text-[#133E30]">
+            <span className="font-semibold flex items-center gap-2">
+              <Loader2 className="w-3.5 h-3.5 animate-spin text-[#133E30]" />
               Menjana AI Topik {batchProgress.topicNumber}: {batchProgress.currentName} ({batchProgress.current}/{batchProgress.total})
             </span>
             <button
@@ -785,7 +785,7 @@ export default function AdminContentStudio() {
               onClick={() => {
                 batchAbortRef.current = true;
               }}
-              className="px-2.5 py-1 rounded-lg bg-[#243630] hover:bg-[#2F463D] text-white font-semibold flex items-center gap-1"
+              className="px-2.5 py-1 rounded-lg bg-white border border-[#DEE3D8] hover:bg-[#EFF4F0] text-[#10261F] font-semibold flex items-center gap-1"
             >
               <Square className="w-3 h-3" /> Hentikan
             </button>
@@ -798,14 +798,14 @@ export default function AdminContentStudio() {
         {/* PANEL KIRI: Pustaka Subtopik Matematik KSSR / Penjana Subjek Lain */}
         <aside className="lg:col-span-4 space-y-4">
           {/* Penukar Mod */}
-          <div className="grid grid-cols-2 gap-1 p-1 bg-[#121C19] border border-[#1F2E29] rounded-xl">
+          <div className="grid grid-cols-2 gap-1 p-1 bg-[#EFF4F0] border border-[#DEE3D8] rounded-xl">
             <button
               type="button"
               onClick={() => setStudioMode("library")}
-              className={`py-2 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors ${
+              className={`py-2 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap ${
                 studioMode === "library"
-                  ? "bg-[#1D3028] text-white"
-                  : "text-[#8CA398] hover:text-white"
+                  ? "bg-[#133E30] text-white"
+                  : "text-[#586D65] hover:text-[#10261F]"
               }`}
             >
               <BookOpen className="w-3.5 h-3.5" /> Pustaka KSSR
@@ -813,10 +813,10 @@ export default function AdminContentStudio() {
             <button
               type="button"
               onClick={() => setStudioMode("ai")}
-              className={`py-2 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors ${
+              className={`py-2 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap ${
                 studioMode === "ai"
-                  ? "bg-[#1D3028] text-white"
-                  : "text-[#8CA398] hover:text-white"
+                  ? "bg-[#133E30] text-white"
+                  : "text-[#586D65] hover:text-[#10261F]"
               }`}
             >
               <Sparkles className="w-3.5 h-3.5" /> Subjek Lain
@@ -824,17 +824,17 @@ export default function AdminContentStudio() {
           </div>
 
           {studioMode === "library" ? (
-            <div className="bg-[#121C19] border border-[#1F2E29] rounded-2xl p-4 space-y-4">
+            <div className="bg-white border border-[#DEE3D8] rounded-2xl p-4 space-y-4 shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between gap-2">
-                  <h2 className="text-sm font-bold text-[#F0F7F4]">
+                  <h2 className="font-heading text-sm font-bold text-[#10261F]">
                     Pustaka KSSR · Matematik
                   </h2>
                   <select
                     value={libraryYear}
                     onChange={(e) => handleSelectLibraryYear(e.target.value)}
                     aria-label="Pilih Tahun KSSR Matematik"
-                    className="bg-[#0B1210] border border-[#243630] rounded-lg px-2.5 py-1 text-xs font-semibold text-[#ECF4F0] outline-none"
+                    className="bg-[#F7F8F4] border border-[#DEE3D8] rounded-lg px-2.5 py-1 text-xs font-semibold text-[#10261F] outline-none"
                   >
                     {KSSR_MATH_YEARS.map((yr) => (
                       <option key={yr} value={yr}>
@@ -844,7 +844,7 @@ export default function AdminContentStudio() {
                   </select>
                 </div>
 
-                <p className="text-xs text-[#8CA398] tabular-nums leading-relaxed">
+                <p className="text-xs text-[#586D65] tabular-nums leading-relaxed">
                   {coverageStats.totalSubtopics} subtopik rasmi ·{" "}
                   {coverageStats.curatedCount + coverageStats.aiReadyCount} sedia ada ·{" "}
                   {coverageStats.missingCount} belum dijana
@@ -854,17 +854,17 @@ export default function AdminContentStudio() {
               {/* Carian & Penapis Status Subtopik */}
               <div className="space-y-2.5">
                 <div className="relative">
-                  <Search className="w-4 h-4 text-[#6B8579] absolute left-3 top-1/2 -translate-y-1/2" />
+                  <Search className="w-4 h-4 text-[#586D65] absolute left-3 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Cari topik, subtopik atau kod SP..."
-                    className="w-full bg-[#0B1210] border border-[#243630] focus:border-[#34D399] rounded-xl pl-9 pr-3 py-2 text-xs text-[#ECF4F0] placeholder:text-[#5B7268] outline-none"
+                    className="w-full bg-[#F7F8F4] border border-[#DEE3D8] focus:border-[#133E30] rounded-xl pl-9 pr-3 py-2 text-xs text-[#10261F] placeholder:text-[#637870] outline-none"
                   />
                 </div>
 
-                <div className="grid grid-cols-3 gap-1 p-1 bg-[#0B1210] border border-[#1F2E29] rounded-xl">
+                <div className="grid grid-cols-3 gap-1 p-1 bg-[#EFF4F0] border border-[#DEE3D8] rounded-xl">
                   {[
                     { id: "all", label: "Semua" },
                     { id: "ready", label: "Sedia Ada" },
@@ -874,10 +874,10 @@ export default function AdminContentStudio() {
                       key={tab.id}
                       type="button"
                       onClick={() => setLibraryStatusFilter(tab.id)}
-                      className={`py-1.5 px-2 rounded-lg text-[11px] font-semibold transition-colors ${
+                      className={`py-1.5 px-2 rounded-lg text-[11px] font-semibold transition-colors whitespace-nowrap ${
                         libraryStatusFilter === tab.id
-                          ? "bg-[#1D3028] text-white"
-                          : "text-[#8CA398] hover:text-white"
+                          ? "bg-[#133E30] text-white"
+                          : "text-[#586D65] hover:text-[#10261F]"
                       }`}
                     >
                       {tab.label}
@@ -889,7 +889,7 @@ export default function AdminContentStudio() {
               {/* Senarai Topik -> Subtopik Matematik */}
               <div className="space-y-2 max-h-[580px] overflow-y-auto pr-1">
                 {filteredTopics.length === 0 ? (
-                  <p className="text-xs text-[#7E968B] py-6 text-center">
+                  <p className="text-xs text-[#586D65] py-6 text-center">
                     Tiada subtopik sepadan dengan penapis ini.
                   </p>
                 ) : (
@@ -903,32 +903,32 @@ export default function AdminContentStudio() {
                     return (
                       <div
                         key={`topic-${topic.topic_number}-${topic.topic_name}`}
-                        className="border border-[#1F2E29] rounded-xl bg-[#0E1714] overflow-hidden"
+                        className="border border-[#DEE3D8] rounded-xl bg-[#F7F8F4] overflow-hidden"
                       >
                         {/* Kepala Topik */}
                         <button
                           type="button"
                           onClick={() => toggleTopicExpand(topic.topic_number)}
-                          className="w-full px-3.5 py-3 flex items-center justify-between gap-2 text-left hover:bg-[#13201B] transition-colors"
+                          className="w-full px-3.5 py-3 flex items-center justify-between gap-2 text-left hover:bg-[#EFF4F0] transition-colors"
                         >
                           <div className="min-w-0">
-                            <div className="text-xs font-bold text-[#F0F7F4] truncate">
+                            <div className="text-xs font-bold text-[#10261F] truncate">
                               {topic.topic_number}. {topic.topic_name}
                             </div>
-                            <div className="text-[11px] text-[#8CA398] tabular-nums mt-0.5">
+                            <div className="text-[11px] text-[#586D65] tabular-nums mt-0.5">
                               {readyInTopic}/{topic.subtopics.length} subtopik sedia
                             </div>
                           </div>
                           {expanded ? (
-                            <ChevronDown className="w-4 h-4 text-[#8CA398] shrink-0" />
+                            <ChevronDown className="w-4 h-4 text-[#586D65] shrink-0" />
                           ) : (
-                            <ChevronRight className="w-4 h-4 text-[#8CA398] shrink-0" />
+                            <ChevronRight className="w-4 h-4 text-[#586D65] shrink-0" />
                           )}
                         </button>
 
                         {/* Senarai Subtopik di bawah Topik */}
                         {expanded && (
-                          <div className="border-t border-[#1F2E29] divide-y divide-[#1A2823]">
+                          <div className="border-t border-[#DEE3D8] divide-y divide-[#E7ECE4] bg-white">
                             {topic.subtopics.map((st) => {
                               const isSelected = selectedSubtopic?.key === st.key;
                               const hasGenerated = !!generatedBySubtopic[st.key];
@@ -949,8 +949,8 @@ export default function AdminContentStudio() {
                                   key={st.key}
                                   className={`px-3.5 py-2.5 flex items-center justify-between gap-2 transition-colors ${
                                     isSelected
-                                      ? "bg-[#1A2D25]"
-                                      : "hover:bg-[#13201B]"
+                                      ? "bg-[#EDF4F0]"
+                                      : "hover:bg-[#F7F8F4]"
                                   }`}
                                 >
                                   <button
@@ -960,18 +960,18 @@ export default function AdminContentStudio() {
                                   >
                                     <p
                                       className={`text-xs font-semibold leading-snug truncate ${
-                                        isSelected ? "text-white" : "text-[#DCE9E2]"
+                                        isSelected ? "text-[#133E30]" : "text-[#10261F]"
                                       }`}
                                     >
                                       {st.order}. {st.subtopic_name}
                                     </p>
-                                    <p className="text-[11px] text-[#8CA398] tabular-nums truncate">
+                                    <p className="text-[11px] text-[#586D65] tabular-nums truncate">
                                       SP {st.sp_code} ·{" "}
                                       <span
                                         className={
                                           isPublished || hasGenerated || hasCurated
-                                            ? "text-[#6EE7B7]"
-                                            : "text-[#9EB5AA]"
+                                            ? "text-emerald-700 font-semibold"
+                                            : "text-[#586D65]"
                                         }
                                       >
                                         {statusText}
@@ -984,13 +984,13 @@ export default function AdminContentStudio() {
                                       type="button"
                                       disabled={!!generatingKey}
                                       onClick={() => handleGenerateForSubtopic(st)}
-                                      className="px-2.5 py-1.5 rounded-lg bg-[#0F5132] hover:bg-[#146C43] disabled:opacity-45 text-white text-[11px] font-semibold flex items-center gap-1 shrink-0 transition-colors"
+                                      className="px-2.5 py-1.5 rounded-lg bg-[#133E30] hover:bg-[#1A5240] disabled:opacity-45 text-white text-[11px] font-semibold flex items-center gap-1 shrink-0 transition-colors whitespace-nowrap"
                                       title={`Jana kandungan AI untuk ${st.subtopic_name}`}
                                     >
                                       {isBusy ? (
                                         <Loader2 className="w-3 h-3 animate-spin" />
                                       ) : (
-                                        <Sparkles className="w-3 h-3" />
+                                        <Sparkles className="w-3 h-3 text-[#FBBF24]" />
                                       )}
                                       <span>{isBusy ? "Jana..." : "Jana AI"}</span>
                                     </button>
@@ -1001,14 +1001,14 @@ export default function AdminContentStudio() {
 
                             {/* Butang Jana Pukal untuk Topik Ini */}
                             {missingInTopic > 0 && (
-                              <div className="p-2.5 bg-[#0B1210]">
+                              <div className="p-2.5 bg-[#F7F8F4]">
                                 <button
                                   type="button"
                                   disabled={!!generatingKey || !!batchProgress}
                                   onClick={() => handleBatchGenerateTopic(topic)}
-                                  className="w-full py-2 px-3 rounded-lg border border-[#243630] hover:border-[#34D399]/60 bg-[#121C19] hover:bg-[#162520] disabled:opacity-45 text-[#BCE3CF] text-[11px] font-semibold flex items-center justify-center gap-1.5 transition-colors"
+                                  className="w-full py-2 px-3 rounded-lg border border-[#DEE3D8] hover:border-[#133E30]/40 bg-white hover:bg-[#EFF4F0] disabled:opacity-45 text-[#133E30] text-[11px] font-semibold flex items-center justify-center gap-1.5 transition-colors"
                                 >
-                                  <Sparkles className="w-3.5 h-3.5 text-[#34D399]" />
+                                  <Sparkles className="w-3.5 h-3.5 text-[#D97706]" />
                                   Jana Semua Subtopik Kosong ({missingInTopic})
                                 </button>
                               </div>
@@ -1022,25 +1022,25 @@ export default function AdminContentStudio() {
               </div>
             </div>
           ) : (
-            <div className="bg-[#121C19] border border-[#1F2E29] rounded-2xl p-5 space-y-4">
+            <div className="bg-white border border-[#DEE3D8] rounded-2xl p-5 space-y-4 shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
               <div className="space-y-1">
-                <h2 className="text-sm font-bold text-[#F0F7F4]">
+                <h2 className="font-heading text-sm font-bold text-[#10261F]">
                   Penjana Subjek &amp; Tingkatan Lain
                 </h2>
-                <p className="text-xs text-[#8CA398] leading-relaxed">
+                <p className="text-xs text-[#586D65] leading-relaxed">
                   Gunakan panel ini untuk Sains, Bahasa Melayu, English atau Matematik KSSM (Tingkatan 1–5).
                 </p>
               </div>
 
               <div className="space-y-3">
                 <div>
-                  <label className="text-xs font-semibold text-[#9EB5AA] block mb-1">
+                  <label className="text-xs font-semibold text-[#3C544B] block mb-1">
                     Tahun / Tingkatan
                   </label>
                   <select
                     value={aiYear}
                     onChange={(e) => setAiYear(e.target.value)}
-                    className="w-full bg-[#0B1210] border border-[#243630] rounded-xl px-3 py-2 text-xs text-[#ECF4F0]"
+                    className="w-full bg-[#F7F8F4] border border-[#DEE3D8] rounded-xl px-3 py-2 text-xs text-[#10261F]"
                   >
                     {yearOptions.map((y, i) => (
                       <option key={`year-${y}-${i}`} value={y}>
@@ -1051,13 +1051,13 @@ export default function AdminContentStudio() {
                 </div>
 
                 <div>
-                  <label className="text-xs font-semibold text-[#9EB5AA] block mb-1">
+                  <label className="text-xs font-semibold text-[#3C544B] block mb-1">
                     Mata Pelajaran
                   </label>
                   <select
                     value={aiSubject}
                     onChange={(e) => setAiSubject(e.target.value)}
-                    className="w-full bg-[#0B1210] border border-[#243630] rounded-xl px-3 py-2 text-xs text-[#ECF4F0]"
+                    className="w-full bg-[#F7F8F4] border border-[#DEE3D8] rounded-xl px-3 py-2 text-xs text-[#10261F]"
                   >
                     {subjectOptions.map((s, i) => (
                       <option key={`subj-${s}-${i}`} value={s}>
@@ -1068,11 +1068,11 @@ export default function AdminContentStudio() {
                 </div>
 
                 <div>
-                  <label className="text-xs font-semibold text-[#9EB5AA] block mb-1">Topik</label>
+                  <label className="text-xs font-semibold text-[#3C544B] block mb-1">Topik</label>
                   <select
                     value={aiTopic}
                     onChange={(e) => setAiTopic(e.target.value)}
-                    className="w-full bg-[#0B1210] border border-[#243630] rounded-xl px-3 py-2 text-xs text-[#ECF4F0]"
+                    className="w-full bg-[#F7F8F4] border border-[#DEE3D8] rounded-xl px-3 py-2 text-xs text-[#10261F]"
                   >
                     {topicOptions.map((t, i) => (
                       <option key={`top-${t}-${i}`} value={t}>
@@ -1083,13 +1083,13 @@ export default function AdminContentStudio() {
                 </div>
 
                 <div>
-                  <label className="text-xs font-semibold text-[#9EB5AA] block mb-1">
+                  <label className="text-xs font-semibold text-[#3C544B] block mb-1">
                     Subtopik &amp; Standard Pembelajaran (SP)
                   </label>
                   <select
                     value={aiSpCode}
                     onChange={(e) => setAiSpCode(e.target.value)}
-                    className="w-full bg-[#0B1210] border border-[#243630] rounded-xl px-3 py-2 text-xs text-[#ECF4F0]"
+                    className="w-full bg-[#F7F8F4] border border-[#DEE3D8] rounded-xl px-3 py-2 text-xs text-[#10261F]"
                   >
                     {spOptions.map((sp) => (
                       <option key={sp.optionKey} value={sp.optionKey}>
@@ -1100,13 +1100,13 @@ export default function AdminContentStudio() {
                 </div>
 
                 <div>
-                  <label className="text-xs font-semibold text-[#9EB5AA] block mb-1">
+                  <label className="text-xs font-semibold text-[#3C544B] block mb-1">
                     Sasaran Tahap Penguasaan (PBD)
                   </label>
                   <select
                     value={aiTargetTp}
                     onChange={(e) => setAiTargetTp(e.target.value)}
-                    className="w-full bg-[#0B1210] border border-[#243630] rounded-xl px-3 py-2 text-xs text-[#ECF4F0]"
+                    className="w-full bg-[#F7F8F4] border border-[#DEE3D8] rounded-xl px-3 py-2 text-xs text-[#10261F]"
                   >
                     {["TP1", "TP2", "TP3", "TP4", "TP5", "TP6"].map((tp) => (
                       <option key={`tp-${tp}`} value={tp}>
@@ -1120,28 +1120,28 @@ export default function AdminContentStudio() {
                   type="button"
                   onClick={handleGenerateAIDraft}
                   disabled={isGenerating}
-                  className="w-full h-11 rounded-xl bg-[#0F5132] hover:bg-[#146C43] disabled:opacity-50 text-white text-xs font-semibold flex items-center justify-center gap-2 transition-colors"
+                  className="w-full h-11 rounded-xl bg-[#133E30] hover:bg-[#1A5240] disabled:opacity-50 text-white text-xs font-semibold flex items-center justify-center gap-2 transition-colors"
                 >
                   {isGenerating ? (
                     <Loader2 className="w-4 h-4 animate-spin" />
                   ) : (
-                    <Sparkles className="w-4 h-4" />
+                    <Sparkles className="w-4 h-4 text-[#FBBF24]" />
                   )}
                   {isGenerating
                     ? "Menjana 8 Blok + Poster + 10 Soalan..."
                     : "Jana Draf Pelajaran AI"}
                 </button>
 
-                <div className="pt-2 border-t border-[#1F2E29] space-y-2">
+                <div className="pt-2 border-t border-[#DEE3D8] space-y-2">
                   <button
                     type="button"
                     onClick={() => setShowPromptPreview((prev) => !prev)}
-                    className="text-[11px] font-semibold text-[#34D399] hover:text-[#6EE7B7] transition-colors"
+                    className="text-[11px] font-semibold text-[#133E30] hover:text-[#1A5240] transition-colors"
                   >
                     {showPromptPreview ? "Sembunyikan Prompt Penjanaan" : "Lihat Prompt Penjanaan"}
                   </button>
                   {showPromptPreview && livePromptPreview && (
-                    <pre className="max-h-56 overflow-y-auto p-3 rounded-xl bg-[#0B1210] border border-[#243630] text-[10px] leading-relaxed text-[#B5CCC0] whitespace-pre-wrap font-mono">
+                    <pre className="max-h-56 overflow-y-auto p-3 rounded-xl bg-[#F7F8F4] border border-[#DEE3D8] text-[10px] leading-relaxed text-[#3C544B] whitespace-pre-wrap font-mono">
                       {livePromptPreview}
                     </pre>
                   )}
@@ -1154,16 +1154,16 @@ export default function AdminContentStudio() {
         {/* PANEL KANAN: Editor / Pratonton / Persediaan Jana Subtopik Matematik */}
         <section className="lg:col-span-8 space-y-4">
           {!activeLesson && studioMode === "library" && selectedSubtopic ? (
-            <div className="bg-[#121C19] border border-[#1F2E29] rounded-2xl p-6 sm:p-8 space-y-6">
-              <div className="space-y-2 border-b border-[#1F2E29] pb-5">
-                <p className="text-xs font-semibold text-[#8CA398] tabular-nums">
+            <div className="bg-white border border-[#DEE3D8] rounded-2xl p-6 sm:p-8 space-y-6 shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
+              <div className="space-y-2 border-b border-[#DEE3D8] pb-5">
+                <p className="text-xs font-semibold text-[#586D65] tabular-nums">
                   {selectedSubtopic.year} · Topik {selectedSubtopic.topic_number}:{" "}
                   {selectedSubtopic.topic_name} · SP {selectedSubtopic.sp_code}
                 </p>
-                <h2 className="text-xl sm:text-2xl font-bold text-white leading-snug">
+                <h2 className="font-heading text-xl sm:text-2xl font-bold text-[#10261F] leading-snug">
                   {selectedSubtopic.subtopic_name}
                 </h2>
-                <p className="text-sm text-[#B5CCC0] leading-relaxed">
+                <p className="text-sm text-[#3C544B] leading-relaxed">
                   Subtopik ini belum mempunyai modul kandungan. Jana kandungan penuh 8 blok dengan AI
                   berpandukan spesifikasi DSKP di bawah, kemudian semak dan terbit ke murid.
                 </p>
@@ -1171,30 +1171,30 @@ export default function AdminContentStudio() {
 
               {/* Maklumat Spesifikasi DSKP Subtopik */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
-                <div className="p-4 rounded-xl bg-[#0B1210] border border-[#1F2E29] space-y-1">
-                  <span className="text-xs font-semibold text-[#8CA398] block">
+                <div className="p-4 rounded-xl bg-[#F7F8F4] border border-[#DEE3D8] space-y-1">
+                  <span className="text-xs font-semibold text-[#586D65] block">
                     Standard Kandungan (SK {selectedSubtopic.sk_code})
                   </span>
-                  <p className="text-sm font-medium text-[#ECF4F0]">
+                  <p className="text-sm font-medium text-[#10261F]">
                     {selectedSubtopic.sk_title}
                   </p>
                 </div>
 
-                <div className="p-4 rounded-xl bg-[#0B1210] border border-[#1F2E29] space-y-1">
-                  <span className="text-xs font-semibold text-[#8CA398] block">
+                <div className="p-4 rounded-xl bg-[#F7F8F4] border border-[#DEE3D8] space-y-1">
+                  <span className="text-xs font-semibold text-[#586D65] block">
                     Widget Latihan Interaktif
                   </span>
-                  <p className="text-sm font-medium text-[#ECF4F0]">
+                  <p className="text-sm font-medium text-[#10261F]">
                     {WIDGET_LABELS[selectedSubtopic.recommended_widget] ||
                       selectedSubtopic.recommended_widget}
                   </p>
                 </div>
 
-                <div className="sm:col-span-2 p-4 rounded-xl bg-[#0B1210] border border-[#1F2E29] space-y-1">
-                  <span className="text-xs font-semibold text-[#8CA398] block">
+                <div className="sm:col-span-2 p-4 rounded-xl bg-[#F7F8F4] border border-[#DEE3D8] space-y-1">
+                  <span className="text-xs font-semibold text-[#586D65] block">
                     Standard Pembelajaran (SP {selectedSubtopic.sp_code})
                   </span>
-                  <p className="text-sm text-[#DCE9E2] leading-relaxed">
+                  <p className="text-sm text-[#3C544B] leading-relaxed">
                     {selectedSubtopic.sp_description}
                   </p>
                 </div>
@@ -1203,13 +1203,13 @@ export default function AdminContentStudio() {
               {/* Kawalan Penjanaan AI */}
               <div className="flex flex-col sm:flex-row sm:items-end gap-4 pt-2">
                 <div className="sm:w-48">
-                  <label className="text-xs font-semibold text-[#9EB5AA] block mb-1.5">
+                  <label className="text-xs font-semibold text-[#3C544B] block mb-1.5">
                     Sasaran Tahap Penguasaan
                   </label>
                   <select
                     value={libraryTargetTp}
                     onChange={(e) => setLibraryTargetTp(e.target.value)}
-                    className="w-full h-11 bg-[#0B1210] border border-[#243630] rounded-xl px-3 text-xs font-semibold text-[#ECF4F0] outline-none"
+                    className="w-full h-11 bg-[#F7F8F4] border border-[#DEE3D8] rounded-xl px-3 text-xs font-semibold text-[#10261F] outline-none"
                   >
                     {["TP1", "TP2", "TP3", "TP4", "TP5", "TP6"].map((tp) => (
                       <option key={tp} value={tp}>
@@ -1223,12 +1223,12 @@ export default function AdminContentStudio() {
                   type="button"
                   disabled={!!generatingKey}
                   onClick={() => handleGenerateForSubtopic(selectedSubtopic, libraryTargetTp)}
-                  className="flex-1 h-11 px-5 rounded-xl bg-[#0F5132] hover:bg-[#146C43] disabled:opacity-50 text-white text-sm font-semibold flex items-center justify-center gap-2 transition-colors"
+                  className="flex-1 h-11 px-5 rounded-xl bg-[#133E30] hover:bg-[#1A5240] disabled:opacity-50 text-white text-sm font-semibold flex items-center justify-center gap-2 transition-colors"
                 >
                   {generatingKey === selectedSubtopic.key ? (
                     <Loader2 className="w-4 h-4 animate-spin" />
                   ) : (
-                    <Sparkles className="w-4 h-4" />
+                    <Sparkles className="w-4 h-4 text-[#FBBF24]" />
                   )}
                   {generatingKey === selectedSubtopic.key
                     ? "Menjana 8 Blok + Gambarajah + 10 Soalan PBD..."
@@ -1236,16 +1236,16 @@ export default function AdminContentStudio() {
                 </button>
               </div>
 
-              <div className="pt-2 border-t border-[#1F2E29] space-y-2">
+              <div className="pt-2 border-t border-[#DEE3D8] space-y-2">
                 <button
                   type="button"
                   onClick={() => setShowLibraryPrompt((prev) => !prev)}
-                  className="text-xs font-semibold text-[#34D399] hover:text-[#6EE7B7] transition-colors"
+                  className="text-xs font-semibold text-[#133E30] hover:text-[#1A5240] transition-colors"
                 >
                   {showLibraryPrompt ? "Sembunyikan Prompt Penjanaan" : "Lihat Prompt Penjanaan"}
                 </button>
                 {showLibraryPrompt && libraryPromptPreview && (
-                  <pre className="max-h-64 overflow-y-auto p-3.5 rounded-xl bg-[#0B1210] border border-[#243630] text-[11px] leading-relaxed text-[#B5CCC0] whitespace-pre-wrap font-mono">
+                  <pre className="max-h-64 overflow-y-auto p-3.5 rounded-xl bg-[#F7F8F4] border border-[#DEE3D8] text-[11px] leading-relaxed text-[#3C544B] whitespace-pre-wrap font-mono">
                     {libraryPromptPreview}
                   </pre>
                 )}
@@ -1255,14 +1255,14 @@ export default function AdminContentStudio() {
             <>
               {/* Bar Penukar Editor / Pratonton + Butang Jana Semula AI */}
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="inline-flex items-center gap-1 p-1 bg-[#121C19] border border-[#1F2E29] rounded-xl">
+                <div className="inline-flex items-center gap-1 p-1 bg-[#EFF4F0] border border-[#DEE3D8] rounded-xl">
                   <button
                     type="button"
                     onClick={() => setWorkspaceView("editor")}
-                    className={`px-3.5 py-2 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors ${
+                    className={`px-3.5 py-2 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors whitespace-nowrap ${
                       workspaceView === "editor"
-                        ? "bg-[#1D3028] text-white"
-                        : "text-[#8CA398] hover:text-white"
+                        ? "bg-[#133E30] text-white"
+                        : "text-[#586D65] hover:text-[#10261F]"
                     }`}
                   >
                     <Edit3 className="w-3.5 h-3.5" /> Sunting Nota &amp; Kuiz
@@ -1270,17 +1270,17 @@ export default function AdminContentStudio() {
                   <button
                     type="button"
                     onClick={() => setWorkspaceView("preview")}
-                    className={`px-3.5 py-2 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors ${
+                    className={`px-3.5 py-2 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors whitespace-nowrap ${
                       workspaceView === "preview"
-                        ? "bg-[#1D3028] text-white"
-                        : "text-[#8CA398] hover:text-white"
+                        ? "bg-[#133E30] text-white"
+                        : "text-[#586D65] hover:text-[#10261F]"
                     }`}
                   >
                     <Eye className="w-3.5 h-3.5" /> Pratonton Paparan Murid
                   </button>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-3 text-xs text-[#8CA398] tabular-nums">
+                <div className="flex flex-wrap items-center gap-3 text-xs text-[#586D65] tabular-nums">
                   <span>
                     {activeMeta.subtopic || activeMeta.title} · SP {activeMeta.sp_code} ·{" "}
                     {activeLesson?.blocks?.length || 0} blok ·{" "}
@@ -1292,12 +1292,12 @@ export default function AdminContentStudio() {
                       type="button"
                       disabled={!!generatingKey}
                       onClick={() => handleGenerateForSubtopic(selectedSubtopic, libraryTargetTp)}
-                      className="px-3 py-1.5 rounded-lg bg-[#121C19] border border-[#243630] hover:border-[#34D399]/60 text-[#BCE3CF] text-xs font-semibold flex items-center gap-1.5 transition-colors disabled:opacity-45"
+                      className="px-3 py-1.5 rounded-lg bg-white border border-[#DEE3D8] hover:bg-[#EFF4F0] text-[#133E30] text-xs font-semibold flex items-center gap-1.5 transition-colors disabled:opacity-45 whitespace-nowrap"
                     >
                       {generatingKey === selectedSubtopic.key ? (
                         <Loader2 className="w-3.5 h-3.5 animate-spin" />
                       ) : (
-                        <RefreshCw className="w-3.5 h-3.5 text-[#34D399]" />
+                        <RefreshCw className="w-3.5 h-3.5 text-[#133E30]" />
                       )}
                       {generatingKey === selectedSubtopic.key ? "Menjana..." : "Jana Variasi AI"}
                     </button>
@@ -1307,10 +1307,10 @@ export default function AdminContentStudio() {
 
               {/* Amaran jika AI jatuh ke mod luar talian */}
               {activeLesson?.is_fallback && (
-                <div className="p-4 bg-[#2A1D12] border border-[#7C4A1F] rounded-xl flex items-start gap-3 text-xs text-[#F5D3A8]">
-                  <AlertTriangle className="w-4 h-4 text-[#F59E0B] shrink-0 mt-0.5" />
+                <div className="p-4 bg-amber-50 border border-amber-200 rounded-xl flex items-start gap-3 text-xs text-amber-900">
+                  <AlertTriangle className="w-4 h-4 text-[#D97706] shrink-0 mt-0.5" />
                   <div className="space-y-1">
-                    <p className="font-bold text-[#FDE6C4]">
+                    <p className="font-bold text-amber-950">
                       Amaran: Perkhidmatan AI Luar Talian — Ini ialah templat draf asas.
                     </p>
                     <p className="leading-relaxed">
@@ -1334,7 +1334,7 @@ export default function AdminContentStudio() {
                   }}
                 />
               ) : (
-                <div className="p-4 sm:p-6 bg-[#F7F5EE] rounded-2xl border border-[#1F2E29]">
+                <div className="p-4 sm:p-6 bg-[#F7F8F4] rounded-2xl border border-[#DEE3D8]">
                   <LessonShellRenderer
                     key={activeLesson?.id || activeMeta.sp_code}
                     lessonShell={activeLesson}

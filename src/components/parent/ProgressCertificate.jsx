@@ -13,28 +13,22 @@ const ProgressCertificate = ({ studentId, topicName }) => {
   if (!cert || !cert.earned) return null;
 
   return (
-    <div className="bg-gradient-to-br from-amber-500 to-orange-600 rounded-3xl p-1 shadow-2xl overflow-hidden relative group">
-      <div className="bg-stone-950/90 backdrop-blur-xl rounded-[22px] p-8 text-center relative h-full flex flex-col items-center justify-center">
-        
-        {/* Animated Background Rays */}
-        <div className="absolute inset-0 opacity-20 group-hover:opacity-40 transition-opacity duration-700">
-          <div className="absolute inset-[-100%] animate-[spin_20s_linear_infinite]" 
-               style={{ background: 'conic-gradient(from 0deg, transparent 0 45deg, rgba(251, 191, 36, 0.5) 45deg 90deg, transparent 90deg 135deg, rgba(251, 191, 36, 0.5) 135deg 180deg, transparent 180deg 225deg, rgba(251, 191, 36, 0.5) 225deg 270deg, transparent 270deg 315deg, rgba(251, 191, 36, 0.5) 315deg 360deg)' }} 
-          />
+    <div className="bg-[#133E30] border border-[#1E5845] rounded-2xl p-2 shadow-[0_1px_2px_rgba(16,38,31,0.08)]">
+      <div className="border border-amber-300/30 rounded-xl p-8 text-center flex flex-col items-center justify-center">
+        <div className="w-14 h-14 rounded-2xl bg-white/10 flex items-center justify-center mb-4">
+          <Award className="w-8 h-8 text-amber-300" />
         </div>
-
-        <Award className="w-16 h-16 text-amber-400 mb-4 relative z-10 drop-shadow-[0_0_15px_rgba(251,191,36,0.5)]" />
         
-        <h3 className="text-sm font-black text-amber-500 uppercase tracking-widest mb-1 relative z-10">
+        <h3 className="text-xs font-semibold text-amber-300 uppercase tracking-wider mb-1">
           {cert.title}
         </h3>
         
-        <p className="text-xl sm:text-2xl font-bold text-white leading-tight mb-4 relative z-10">
+        <p className="font-heading text-xl sm:text-2xl font-bold text-white leading-tight mb-4">
           {cert.message}
         </p>
         
-        <div className="mt-auto relative z-10 border-t border-stone-800 pt-4 w-full">
-          <p className="text-[10px] text-stone-500 font-mono uppercase tracking-widest">
+        <div className="mt-2 border-t border-white/15 pt-4 w-full">
+          <p className="text-xs text-[#D6E5DD] font-mono tabular-metric">
             Disahkan pada {cert.date}
           </p>
         </div>

@@ -47,11 +47,11 @@ export default function RewardApprovalCard({ requests = [], onRefresh }) {
 
   if (pendingRequests.length === 0) {
     return (
-      <div className="p-5 bg-stone-900/80 border border-stone-800 rounded-3xl text-center space-y-2 text-left">
-        <h3 className="text-xs font-black text-amber-300 uppercase tracking-wider flex items-center gap-2">
-          <Gift className="w-4 h-4 text-amber-400" /> Kelulusan Ganjaran Anak
+      <div className="p-5 bg-white border border-[#DEE3D8] rounded-2xl space-y-2 text-left shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
+        <h3 className="font-heading text-sm font-bold text-[#10261F] flex items-center gap-2">
+          <Gift className="w-4 h-4 text-[#133E30]" /> Kelulusan Ganjaran Anak
         </h3>
-        <p className="text-xs font-bold text-stone-400 text-center py-2">
+        <p className="text-xs font-medium text-[#586D65] text-center py-2">
           Tiada permohonan tebus ganjaran menunggu pengesahan.
         </p>
       </div>
@@ -59,42 +59,45 @@ export default function RewardApprovalCard({ requests = [], onRefresh }) {
   }
 
   return (
-    <div className="p-6 bg-stone-900/90 border border-stone-800 rounded-3xl space-y-3 text-left shadow-xl">
-      <div className="flex items-center justify-between">
-        <h3 className="text-xs font-black text-amber-300 uppercase tracking-wider flex items-center gap-2">
-          <Gift className="w-4 h-4 text-amber-400" /> Permohonan Ganjaran Anak ({pendingRequests.length})
+    <div className="p-6 bg-white border border-[#DEE3D8] rounded-2xl space-y-3 text-left shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
+      <div className="flex items-center justify-between gap-2">
+        <h3 className="font-heading text-sm font-bold text-[#10261F] flex items-center gap-2">
+          <Gift className="w-4 h-4 text-[#133E30]" /> Permohonan Ganjaran Anak
         </h3>
+        <span className="text-xs font-semibold text-amber-800 tabular-metric whitespace-nowrap">
+          {pendingRequests.length} Menunggu
+        </span>
       </div>
 
       <div className="space-y-2.5">
         {pendingRequests.map((req) => (
           <div
             key={req.id}
-            className="p-4 bg-stone-950/90 border border-amber-500/30 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3"
+            className="p-4 bg-[#F7F8F4] border border-[#DEE3D8] rounded-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3"
           >
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0 border border-amber-500/30">
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center shrink-0 border border-amber-200">
                 <Gift className="w-5 h-5" />
               </div>
-              <div className="space-y-0.5">
-                <h4 className="text-xs sm:text-sm font-black text-white">
+              <div className="space-y-0.5 min-w-0">
+                <h4 className="font-heading text-sm font-bold text-[#10261F] truncate">
                   {req.reward_title || req.reward_type || "Tebus Ganjaran Avatar"}
                 </h4>
-                <div className="flex items-center gap-2 text-[11px] font-bold text-stone-400">
-                  <span className="flex items-center gap-1 text-amber-300">
-                    <Coins className="w-3.5 h-3.5 text-amber-400" /> {req.cost_coins || req.coins_requested || 50} Syiling
+                <div className="flex items-center gap-2 text-xs font-medium text-[#586D65]">
+                  <span className="flex items-center gap-1 text-amber-800 font-semibold tabular-metric">
+                    <Coins className="w-3.5 h-3.5 text-amber-600" /> {req.cost_coins || req.coins_requested || 50} Syiling
                   </span>
-                  <span>•</span>
-                  <span>{req.student_name || "Anak"}</span>
+                  <span aria-hidden="true">·</span>
+                  <span className="truncate">{req.student_name || "Anak"}</span>
                 </div>
               </div>
             </div>
 
-            <div className="flex items-center gap-2 w-full sm:w-auto">
+            <div className="flex items-center gap-2 w-full sm:w-auto shrink-0">
               <Button
                 onClick={() => handleDecision(req.id, "approve")}
                 disabled={loadingId === req.id}
-                className="flex-1 sm:flex-initial h-9 px-4 bg-emerald-500 hover:bg-emerald-400 text-stone-950 font-black text-xs rounded-xl border-b-2 border-emerald-700 active:translate-y-0.5 transition-all flex items-center justify-center gap-1"
+                className="flex-1 sm:flex-initial h-9 px-4 bg-[#133E30] hover:bg-[#1A5240] text-white font-semibold text-xs rounded-xl transition-colors flex items-center justify-center gap-1 whitespace-nowrap"
               >
                 {loadingId === req.id ? (
                   <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -109,7 +112,7 @@ export default function RewardApprovalCard({ requests = [], onRefresh }) {
                 onClick={() => handleDecision(req.id, "reject")}
                 disabled={loadingId === req.id}
                 variant="outline"
-                className="flex-1 sm:flex-initial h-9 px-3 border-stone-700 bg-stone-800 hover:bg-stone-700 text-rose-300 font-bold text-xs rounded-xl flex items-center justify-center gap-1"
+                className="flex-1 sm:flex-initial h-9 px-3 border-[#DEE3D8] bg-white hover:bg-rose-50 text-rose-700 font-semibold text-xs rounded-xl flex items-center justify-center gap-1 whitespace-nowrap"
               >
                 <X className="w-3.5 h-3.5" /> Tolak
               </Button>

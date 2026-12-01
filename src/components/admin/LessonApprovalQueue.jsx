@@ -30,36 +30,34 @@ const LessonApprovalQueue = ({ onApproveComplete, triggerRefresh }) => {
   };
 
   return (
-    <div className="bg-stone-900 border border-stone-800 rounded-3xl p-6">
-      <h3 className="text-lg font-black text-white flex items-center gap-2 mb-6">
-        <CheckSquare className="w-5 h-5 text-emerald-400" /> QA Approval Queue
+    <div className="bg-white border border-[#DEE3D8] rounded-2xl p-6 shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
+      <h3 className="text-lg font-heading font-bold text-[#10261F] flex items-center gap-2 mb-6">
+        <CheckSquare className="w-5 h-5 text-[#133E30]" /> QA Approval Queue
       </h3>
 
       <div className="space-y-3">
         {approvalQueue.length === 0 ? (
-          <p className="text-stone-500 text-sm">No generated lessons pending review.</p>
+          <p className="text-[#586D65] text-sm">No generated lessons pending review.</p>
         ) : (
           approvalQueue.map(lesson => (
-            <div key={lesson.id} className="bg-stone-950 border border-stone-800 rounded-xl p-4">
-              <div className="flex justify-between items-start mb-3">
+            <div key={lesson.id} className="bg-[#F7F8F4] border border-[#DEE3D8] rounded-xl p-4">
+              <div className="flex justify-between items-start gap-4 mb-3">
                 <div>
-                  <div className="flex items-center gap-2 mb-1">
-                    <span className="text-[10px] uppercase font-bold tracking-wider text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded">
-                      SP: {lesson.sp_code}
+                  <div className="flex items-center gap-2 mb-1 text-xs">
+                    <span className="font-semibold text-[#133E30]">
+                      SP {lesson.sp_code}
                     </span>
-                    <span className="text-[10px] text-stone-500 font-mono">{lesson.id}</span>
+                    <span aria-hidden="true" className="text-[#8C9E96]">·</span>
+                    <span className="text-[#586D65] font-mono tabular-metric">{lesson.id}</span>
                   </div>
-                  <div className="text-sm font-bold text-stone-200">{lesson.title}</div>
+                  <div className="text-sm font-bold text-[#10261F]">{lesson.title}</div>
                 </div>
-                <div className="text-right">
-                  <div className="text-xs font-bold text-stone-400">Quality Scores</div>
-                  <div className="flex gap-2 mt-1">
-                    <span className="text-[10px] bg-stone-900 px-1.5 py-0.5 rounded text-stone-300 border border-stone-800">
-                      Align: {lesson.scores.alignment}
-                    </span>
-                    <span className="text-[10px] bg-stone-900 px-1.5 py-0.5 rounded text-stone-300 border border-stone-800">
-                      Ped: {lesson.scores.pedagogy}
-                    </span>
+                <div className="text-right shrink-0">
+                  <div className="text-xs font-semibold text-[#586D65]">Quality Scores</div>
+                  <div className="flex items-center justify-end gap-2 mt-1 text-xs text-[#3C544B] tabular-metric">
+                    <span>Align: {lesson.scores.alignment}</span>
+                    <span aria-hidden="true" className="text-[#8C9E96]">·</span>
+                    <span>Ped: {lesson.scores.pedagogy}</span>
                   </div>
                 </div>
               </div>
@@ -67,12 +65,12 @@ const LessonApprovalQueue = ({ onApproveComplete, triggerRefresh }) => {
               <button
                 onClick={() => handleApprove(lesson.id)}
                 disabled={approvingId !== null}
-                className={`w-full py-2 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-2 ${
+                className={`w-full py-2.5 px-4 rounded-xl text-xs font-semibold transition-colors flex items-center justify-center gap-2 whitespace-nowrap ${
                   approvingId === lesson.id
-                    ? 'bg-emerald-600/50 text-white cursor-wait'
+                    ? 'bg-[#133E30]/80 text-white cursor-wait'
                     : approvingId !== null
-                    ? 'bg-stone-800 text-stone-500 cursor-not-allowed'
-                    : 'bg-emerald-600 hover:bg-emerald-500 text-white shadow-[0_0_15px_rgba(16,185,129,0.2)]'
+                    ? 'bg-[#EAEFE7] text-[#637870] cursor-not-allowed'
+                    : 'bg-[#133E30] hover:bg-[#1A5240] text-white'
                 }`}
               >
                 {approvingId === lesson.id ? (

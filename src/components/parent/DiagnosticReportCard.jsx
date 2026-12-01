@@ -8,17 +8,17 @@ import {
 import { Card } from "@/components/ui/card";
 
 const MASTERY_LABELS = {
-  needs_foundation: { label: "Asas", cls: "bg-rose-50 text-rose-600 border-rose-200" },
-  developing: { label: "Berkembang", cls: "bg-amber-50 text-amber-600 border-amber-200" },
-  good: { label: "Baik", cls: "bg-blue-50 text-blue-600 border-blue-200" },
-  strong: { label: "Cemerlang", cls: "bg-emerald-50 text-emerald-600 border-emerald-200" },
-  not_assessed: { label: "Belum Dinilai", cls: "bg-slate-50 text-slate-400 border-slate-200" },
+  needs_foundation: { label: "Asas", cls: "text-rose-700" },
+  developing: { label: "Berkembang", cls: "text-amber-800" },
+  good: { label: "Baik", cls: "text-[#133E30]" },
+  strong: { label: "Cemerlang", cls: "text-[#133E30]" },
+  not_assessed: { label: "Belum Dinilai", cls: "text-[#586D65]" },
 };
 
 const MODULE_META = [
-  { key: "reading", label: "Membaca", icon: BookOpen, color: "text-blue-500", bg: "bg-blue-50" },
-  { key: "writing", label: "Menulis", icon: PencilLine, color: "text-purple-500", bg: "bg-purple-50" },
-  { key: "numeracy", label: "Mengira", icon: Calculator, color: "text-emerald-500", bg: "bg-emerald-50" },
+  { key: "reading", label: "Membaca", icon: BookOpen, color: "text-[#133E30]", bg: "bg-[#EDF4F0] border-[#D4E2DA]" },
+  { key: "writing", label: "Menulis", icon: PencilLine, color: "text-amber-800", bg: "bg-amber-50 border-amber-200" },
+  { key: "numeracy", label: "Mengira", icon: Calculator, color: "text-[#10261F]", bg: "bg-[#F7F8F4] border-[#DEE3D8]" },
 ];
 
 export default function DiagnosticReportCard({ childId, childName }) {
@@ -60,22 +60,22 @@ export default function DiagnosticReportCard({ childId, childName }) {
 
   if (loading) {
     return (
-      <Card className="p-4 bg-white border border-slate-200 rounded-xl shadow-sm flex items-center justify-center min-h-[100px]">
-        <Loader2 className="w-5 h-5 text-slate-400 animate-spin" />
+      <Card className="p-4 bg-white border border-[#DEE3D8] rounded-2xl shadow-[0_1px_2px_rgba(16,38,31,0.04)] flex items-center justify-center min-h-[100px]">
+        <Loader2 className="w-5 h-5 text-[#133E30] animate-spin" />
       </Card>
     );
   }
 
   if (!session) {
     return (
-      <Card className="p-4 bg-white border border-slate-200 rounded-xl shadow-sm">
+      <Card className="p-4 bg-white border border-[#DEE3D8] rounded-2xl shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center shrink-0">
-            <AlertCircle className="w-5 h-5 text-slate-400" />
+          <div className="w-10 h-10 rounded-xl bg-[#F7F8F4] border border-[#DEE3D8] flex items-center justify-center shrink-0">
+            <AlertCircle className="w-5 h-5 text-[#586D65]" />
           </div>
           <div>
-            <p className="text-sm font-bold text-slate-700">Belum Ada Diagnostik</p>
-            <p className="text-xs text-slate-400 mt-0.5">
+            <p className="font-heading text-sm font-bold text-[#10261F]">Belum Ada Diagnostik</p>
+            <p className="text-xs text-[#586D65] mt-0.5">
               {childName || "Anak anda"} belum mengambil ujian diagnostik 3M.
             </p>
           </div>
@@ -89,16 +89,16 @@ export default function DiagnosticReportCard({ childId, childName }) {
   const weaknesses = analysis?.weaknesses || [];
 
   return (
-    <Card className="p-5 bg-white border border-slate-200 rounded-xl shadow-sm space-y-4">
+    <Card className="p-5 bg-white border border-[#DEE3D8] rounded-2xl shadow-[0_1px_2px_rgba(16,38,31,0.04)] space-y-4">
       {/* Header */}
       <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-lg bg-indigo-50 flex items-center justify-center">
-            <Target className="w-4 h-4 text-indigo-500" />
+        <div className="flex items-center gap-2.5">
+          <div className="w-8 h-8 rounded-xl bg-[#EDF4F0] flex items-center justify-center">
+            <Target className="w-4 h-4 text-[#133E30]" />
           </div>
           <div>
-            <h3 className="text-sm font-bold text-slate-800">Laporan Diagnostik 3M</h3>
-            <p className="text-[11px] text-slate-400">
+            <h3 className="font-heading text-sm font-bold text-[#10261F]">Laporan Diagnostik 3M</h3>
+            <p className="text-xs text-[#586D65] tabular-metric">
               {childName || "Anak"} · Skor: {session.total_score || 0}%
             </p>
           </div>
@@ -115,11 +115,11 @@ export default function DiagnosticReportCard({ childId, childName }) {
           const Icon = mod.icon;
 
           return (
-            <div key={mod.key} className={`${mod.bg} border border-slate-100 p-3 rounded-lg text-center`}>
+            <div key={mod.key} className={`${mod.bg} border p-3 rounded-xl text-center`}>
               <Icon className={`w-4 h-4 ${mod.color} mx-auto mb-1.5`} />
-              <p className="text-[10px] font-semibold text-slate-400 uppercase">{mod.label}</p>
-              <p className="text-lg font-bold text-slate-700">Tahap {level}</p>
-              <span className={`inline-block text-[9px] font-bold px-1.5 py-0.5 rounded-full border mt-1 ${mastery.cls}`}>
+              <p className="text-xs font-medium text-[#586D65]">{mod.label}</p>
+              <p className="font-heading text-base font-bold text-[#10261F] tabular-metric">Tahap {level}</p>
+              <span className={`inline-block text-xs font-semibold mt-0.5 ${mastery.cls}`}>
                 {mastery.label}
               </span>
             </div>
@@ -129,16 +129,16 @@ export default function DiagnosticReportCard({ childId, childName }) {
 
       {/* AI Analysis — Strengths */}
       {strengths.length > 0 && (
-        <div className="bg-emerald-50/50 border border-emerald-100 rounded-lg p-3 space-y-2">
+        <div className="bg-[#EDF4F0] border border-[#D4E2DA] rounded-xl p-3 space-y-2">
           <div className="flex items-center gap-1.5">
-            <Sparkles className="w-4 h-4 text-emerald-500" />
-            <h4 className="text-xs font-bold text-emerald-700">Kekuatan</h4>
+            <Sparkles className="w-4 h-4 text-[#133E30]" />
+            <h4 className="text-xs font-bold text-[#133E30]">Kekuatan</h4>
           </div>
           <div className="space-y-1.5">
             {strengths.slice(0, 3).map((s, i) => (
-              <div key={i} className="text-xs text-slate-600">
-                <span className="font-semibold text-slate-700">{s.skill}:</span>{" "}
-                <span className="text-slate-500">{s.description}</span>
+              <div key={i} className="text-xs text-[#3C544B]">
+                <span className="font-semibold text-[#10261F]">{s.skill}:</span>{" "}
+                <span>{s.description}</span>
               </div>
             ))}
           </div>
@@ -147,16 +147,16 @@ export default function DiagnosticReportCard({ childId, childName }) {
 
       {/* AI Analysis — Areas to Develop */}
       {weaknesses.length > 0 && (
-        <div className="bg-amber-50/50 border border-amber-100 rounded-lg p-3 space-y-2">
+        <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 space-y-2">
           <div className="flex items-center gap-1.5">
-            <Target className="w-4 h-4 text-amber-500" />
-            <h4 className="text-xs font-bold text-amber-700">Fokus Latihan</h4>
+            <Target className="w-4 h-4 text-amber-800" />
+            <h4 className="text-xs font-bold text-amber-900">Fokus Latihan</h4>
           </div>
           <div className="space-y-1.5">
             {weaknesses.slice(0, 3).map((w, i) => (
-              <div key={i} className="text-xs text-slate-600">
-                <span className="font-semibold text-slate-700">{w.skill}:</span>{" "}
-                <span className="text-slate-500">{w.description}</span>
+              <div key={i} className="text-xs text-[#3C544B]">
+                <span className="font-semibold text-[#10261F]">{w.skill}:</span>{" "}
+                <span>{w.description}</span>
               </div>
             ))}
           </div>
@@ -165,19 +165,20 @@ export default function DiagnosticReportCard({ childId, childName }) {
 
       {/* Parent Insight */}
       {analysis?.parent_insight && (
-        <div className="bg-gradient-to-br from-purple-50 to-indigo-50 border border-purple-200 rounded-lg p-3">
-          <div className="flex items-center gap-1.5 mb-1.5">
-            <Heart className="w-4 h-4 text-purple-500" />
-            <h4 className="text-xs font-bold text-purple-700">Mesej untuk Ibu Bapa</h4>
+        <div className="bg-[#F7F8F4] border border-[#DEE3D8] rounded-xl p-3">
+          <div className="flex items-center gap-1.5 mb-1">
+            <Heart className="w-4 h-4 text-[#133E30]" />
+            <h4 className="text-xs font-bold text-[#133E30]">Mesej untuk Ibu Bapa</h4>
           </div>
-          <p className="text-xs text-slate-600 leading-relaxed">{analysis.parent_insight}</p>
+          <p className="text-xs text-[#3C544B] leading-relaxed">{analysis.parent_insight}</p>
         </div>
       )}
 
       {/* View Full Report */}
       <button
+        type="button"
         onClick={() => navigate(`/diagnostic/result/${session.id}`)}
-        className="w-full flex items-center justify-center gap-1 text-sm font-semibold text-indigo-600 hover:text-indigo-700 py-1.5"
+        className="w-full flex items-center justify-center gap-1 text-sm font-semibold text-[#133E30] hover:text-[#1A5240] py-1.5 whitespace-nowrap"
       >
         Lihat Laporan Penuh <ChevronRight className="w-4 h-4" />
       </button>

@@ -16,44 +16,45 @@ const LessonVersionManager = () => {
 
   const getStatusStyle = (status) => {
     switch (status) {
-      case 'APPROVED': return "bg-emerald-500/10 text-emerald-400 border-emerald-500/20";
-      case 'TESTING': return "bg-indigo-500/10 text-indigo-400 border-indigo-500/20";
-      case 'DRAFT': return "bg-stone-800 text-stone-300 border-stone-700";
-      case 'ARCHIVED': return "bg-rose-500/10 text-rose-400 border-rose-500/20";
-      default: return "";
+      case 'APPROVED': return "text-[#133E30]";
+      case 'TESTING': return "text-amber-800";
+      case 'DRAFT': return "text-[#586D65]";
+      case 'ARCHIVED': return "text-rose-700";
+      default: return "text-[#586D65]";
     }
   };
 
   return (
-    <div className="bg-stone-900 border border-stone-800 rounded-3xl p-6">
-      <h3 className="text-lg font-black text-white flex items-center gap-2 mb-6">
-        <GitCommit className="w-5 h-5 text-emerald-400" /> Lesson Version Control
+    <div className="bg-white border border-[#DEE3D8] rounded-2xl p-6 shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
+      <h3 className="text-lg font-heading font-bold text-[#10261F] flex items-center gap-2 mb-6">
+        <GitCommit className="w-5 h-5 text-[#133E30]" /> Lesson Version Control
       </h3>
 
       <div className="space-y-4">
         {versions.map(v => (
-          <div key={v.id} className="bg-stone-950 border border-stone-800 rounded-xl p-4">
-            <div className="flex justify-between items-start mb-3">
-              <div className="flex items-center gap-2">
-                <span className="text-sm font-bold text-white">{v.id}</span>
-                <span className="text-[10px] font-mono text-stone-500 bg-stone-900 px-1.5 py-0.5 rounded">{v.version}</span>
+          <div key={v.id} className="bg-[#F7F8F4] border border-[#DEE3D8] rounded-xl p-4">
+            <div className="flex justify-between items-start gap-3 mb-2">
+              <div className="flex items-center gap-2 text-sm">
+                <span className="font-bold text-[#10261F] tabular-metric">{v.id}</span>
+                <span aria-hidden="true" className="text-[#8C9E96]">·</span>
+                <span className="text-xs font-mono text-[#586D65] tabular-metric">{v.version}</span>
               </div>
-              <span className={`text-[10px] uppercase font-bold px-2 py-1 rounded border ${getStatusStyle(v.status)}`}>
+              <span className={`text-xs font-semibold ${getStatusStyle(v.status)}`}>
                 {v.status}
               </span>
             </div>
             
-            <p className="text-xs text-stone-400 mb-4">{v.changes}</p>
+            <p className="text-xs text-[#3C544B] mb-4">{v.changes}</p>
             
-            <div className="flex justify-between items-center pt-3 border-t border-stone-800">
-              <div className="text-[10px] text-stone-500">
-                {v.generated_date} {v.approved_by && `• App by: ${v.approved_by}`}
+            <div className="flex justify-between items-center pt-3 border-t border-[#DEE3D8]">
+              <div className="text-xs text-[#586D65] tabular-metric">
+                {v.generated_date} {v.approved_by && `· App by: ${v.approved_by}`}
               </div>
-              <div className="flex gap-2">
+              <div className="flex gap-1.5">
                 {v.status !== 'APPROVED' && (
                   <button 
                     onClick={() => handleStatusChange(v.id, 'APPROVED')}
-                    className="p-1.5 hover:bg-emerald-500/20 text-emerald-500 rounded transition-colors" title="Approve"
+                    className="p-1.5 hover:bg-[#EDF4F0] text-[#133E30] rounded-lg transition-colors" title="Approve"
                   >
                     <Check className="w-4 h-4" />
                   </button>
@@ -61,7 +62,7 @@ const LessonVersionManager = () => {
                 {v.status === 'DRAFT' && (
                   <button 
                     onClick={() => handleStatusChange(v.id, 'TESTING')}
-                    className="p-1.5 hover:bg-indigo-500/20 text-indigo-400 rounded transition-colors" title="Send to Testing"
+                    className="p-1.5 hover:bg-amber-50 text-amber-800 rounded-lg transition-colors" title="Send to Testing"
                   >
                     <Clock className="w-4 h-4" />
                   </button>
@@ -69,7 +70,7 @@ const LessonVersionManager = () => {
                 {v.status !== 'ARCHIVED' && (
                   <button 
                     onClick={() => handleStatusChange(v.id, 'ARCHIVED')}
-                    className="p-1.5 hover:bg-rose-500/20 text-rose-500 rounded transition-colors" title="Archive"
+                    className="p-1.5 hover:bg-rose-50 text-rose-700 rounded-lg transition-colors" title="Archive"
                   >
                     <Archive className="w-4 h-4" />
                   </button>

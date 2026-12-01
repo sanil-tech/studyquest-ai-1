@@ -96,7 +96,7 @@ export function LessonAdventure({
   };
 
   return (
-    <div className="w-full space-y-6 min-h-[600px] text-stone-100">
+    <div className="w-full space-y-6 min-h-[600px] text-[#10261F]">
       <AnimatePresence mode="wait">
         {viewState === "intro" ? (
           <motion.div
@@ -126,9 +126,10 @@ export function LessonAdventure({
             <div className="flex items-center justify-between">
               <button
                 onClick={() => setViewState("intro")}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-stone-900 hover:bg-stone-800 text-amber-300 text-xs font-black rounded-xl border border-stone-800 transition-all active:scale-95"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white hover:bg-[#EFF4F0] text-[#133E30] text-xs font-semibold rounded-xl border border-[#DEE3D8] transition-colors whitespace-nowrap"
               >
-                <Info className="w-4 h-4 text-amber-400" /> Info Kembara & Otan
+                <Info className="w-4 h-4 text-[#133E30]" />
+                <span>Info Kembara & Otan</span>
               </button>
             </div>
 

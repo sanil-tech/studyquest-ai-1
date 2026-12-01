@@ -22,7 +22,7 @@ export default function QuizResult() {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-20">
-        <div className="w-8 h-8 border-4 border-primary/20 border-t-primary rounded-full animate-spin" />
+        <div className="w-8 h-8 border-4 border-[#D4E2DA] border-t-[#133E30] rounded-full animate-spin" />
       </div>
     );
   }
@@ -30,7 +30,7 @@ export default function QuizResult() {
   if (!attempt) {
     return (
       <div className="flex items-center justify-center py-20">
-        <p className="text-sm text-muted-foreground">
+        <p className="text-sm text-[#586D65] font-medium">
           Keputusan kuiz tidak ditemui.
         </p>
       </div>

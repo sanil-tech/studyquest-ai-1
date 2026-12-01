@@ -141,6 +141,6 @@
     @apply font-semibold text-primary;
   }
   .lesson-content blockquote {
-    @apply border-l-2 border-primary pl-4 italic my-4 text-muted-foreground;
+    @apply bg-[#EDF4F0] border border-[#D4E2DA] rounded-xl px-4 py-3 italic my-4 text-[#3C544B];
   }
 }

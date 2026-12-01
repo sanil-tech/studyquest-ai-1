@@ -11,18 +11,18 @@ const PilotActivityFeed = () => {
 
   const getTypeStyle = (type) => {
     switch (type) {
-      case 'learning': return { icon: <BookOpen className="w-4 h-4" />, color: "text-emerald-400 bg-emerald-500/10 border-emerald-500/30" };
-      case 'struggle': return { icon: <AlertTriangle className="w-4 h-4" />, color: "text-amber-400 bg-amber-500/10 border-amber-500/30" };
-      case 'feedback': return { icon: <MessageSquare className="w-4 h-4" />, color: "text-blue-400 bg-blue-500/10 border-blue-500/30" };
-      case 'admin': return { icon: <Shield className="w-4 h-4" />, color: "text-indigo-400 bg-indigo-500/10 border-indigo-500/30" };
-      default: return { icon: <Activity className="w-4 h-4" />, color: "text-stone-400 bg-stone-800 border-stone-700" };
+      case 'learning': return { icon: <BookOpen className="w-4 h-4" />, color: "text-[#133E30] bg-[#EDF4F0] border-[#D4E2DA]" };
+      case 'struggle': return { icon: <AlertTriangle className="w-4 h-4" />, color: "text-amber-800 bg-amber-50 border-amber-200" };
+      case 'feedback': return { icon: <MessageSquare className="w-4 h-4" />, color: "text-[#133E30] bg-[#F7F8F4] border-[#DEE3D8]" };
+      case 'admin': return { icon: <Shield className="w-4 h-4" />, color: "text-[#133E30] bg-[#EDF4F0] border-[#D4E2DA]" };
+      default: return { icon: <Activity className="w-4 h-4" />, color: "text-[#586D65] bg-[#F7F8F4] border-[#DEE3D8]" };
     }
   };
 
   return (
-    <div className="bg-stone-900 border border-stone-800 rounded-3xl p-6">
-      <h3 className="text-lg font-black text-white flex items-center gap-2 mb-6">
-        <Activity className="w-5 h-5 text-emerald-400" /> Activity Feed
+    <div className="bg-white border border-[#DEE3D8] rounded-2xl p-6 shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
+      <h3 className="text-lg font-heading font-bold text-[#10261F] flex items-center gap-2 mb-6">
+        <Activity className="w-5 h-5 text-[#133E30]" /> Activity Feed
       </h3>
 
       <div className="space-y-4">
@@ -34,12 +34,11 @@ const PilotActivityFeed = () => {
                 <div className={`w-8 h-8 rounded-full flex items-center justify-center border ${style.color}`}>
                   {style.icon}
                 </div>
-                {/* Connector line for feed */}
-                <div className="absolute top-8 bottom-[-16px] left-1/2 w-px bg-stone-800 -translate-x-1/2 last:hidden"></div>
+                <div className="absolute top-8 bottom-[-16px] left-1/2 w-px bg-[#DEE3D8] -translate-x-1/2 last:hidden"></div>
               </div>
               <div className="pt-1 pb-2">
-                <p className="text-sm text-stone-300 font-medium">{event.text}</p>
-                <p className="text-[10px] text-stone-500 mt-1 uppercase tracking-wider">{event.time}</p>
+                <p className="text-sm text-[#10261F] font-medium">{event.text}</p>
+                <p className="text-xs text-[#586D65] mt-1 tabular-metric">{event.time}</p>
               </div>
             </div>
           );

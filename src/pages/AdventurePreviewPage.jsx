@@ -122,22 +122,22 @@ export default function AdventurePreviewPage() {
   };
 
   return (
-    <div className="min-h-screen bg-stone-950 text-stone-100 p-4 sm:p-8 space-y-6">
+    <div className="min-h-screen bg-[#F7F8F4] text-[#10261F] p-4 sm:p-8 space-y-6">
       {/* Top Header Controls */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-stone-900 border border-stone-800 p-4 rounded-3xl">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white border border-[#DEE3D8] p-4 rounded-2xl shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
         <div className="flex items-center gap-3">
           <Link
             to="/dashboard"
-            className="p-2 bg-stone-800 hover:bg-stone-700 text-stone-300 rounded-xl transition-all"
+            className="p-2 bg-[#F7F8F4] hover:bg-[#EFF4F0] text-[#3C544B] border border-[#DEE3D8] rounded-xl transition-colors"
           >
             <ArrowLeft className="w-5 h-5" />
           </Link>
           <div>
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-black uppercase tracking-wider border border-amber-500/30">
-              <Sparkles className="w-3 h-3 text-amber-400" />
+            <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#B45309]">
+              <Sparkles className="w-3.5 h-3.5 text-[#D97706]" />
               Sandbox Pratinjau Kembara
-            </div>
-            <h1 className="text-lg font-black text-stone-100">
+            </p>
+            <h1 className="font-heading text-lg font-bold text-[#10261F]">
               StudyQuest Learning Adventure Sandbox
             </h1>
           </div>
@@ -147,10 +147,10 @@ export default function AdventurePreviewPage() {
         <div className="flex items-center gap-2">
           <button
             onClick={() => setShowDebug(!showDebug)}
-            className={`px-3 py-2 text-xs font-black rounded-xl border flex items-center gap-1.5 transition-all ${
+            className={`px-3 py-2 text-xs font-semibold rounded-xl border flex items-center gap-1.5 transition-colors whitespace-nowrap ${
               showDebug
-                ? "bg-amber-500/20 text-amber-300 border-amber-500/40"
-                : "bg-stone-800 text-stone-400 border-stone-700 hover:text-stone-200"
+                ? "bg-[#133E30] text-white border-[#133E30]"
+                : "bg-white text-[#3C544B] border-[#DEE3D8] hover:bg-[#EFF4F0]"
             }`}
           >
             <Bug className="w-4 h-4" />
@@ -161,7 +161,7 @@ export default function AdventurePreviewPage() {
               setCompletedBlockIds([]);
               setQuizCompleted(false);
             }}
-            className="px-3 py-2 bg-stone-800 hover:bg-stone-700 text-stone-300 text-xs font-black rounded-xl border border-stone-700 flex items-center gap-1.5 transition-all"
+            className="px-3 py-2 bg-white hover:bg-[#EFF4F0] text-[#3C544B] text-xs font-semibold rounded-xl border border-[#DEE3D8] flex items-center gap-1.5 transition-colors whitespace-nowrap"
           >
             <RefreshCw className="w-4 h-4" />
             Reset Progress
@@ -171,32 +171,32 @@ export default function AdventurePreviewPage() {
 
       {/* Debug Inspector Panel */}
       {showDebug && (
-        <div className="bg-stone-900/90 border border-amber-500/30 rounded-3xl p-4 sm:p-6 space-y-4">
-          <div className="flex items-center justify-between border-b border-stone-800 pb-3">
-            <h2 className="text-sm font-black text-amber-300 uppercase tracking-wider flex items-center gap-2">
-              <Layers className="w-4 h-4 text-amber-400" /> Contract Debug Inspector
+        <div className="bg-white border border-[#DEE3D8] rounded-2xl p-4 sm:p-6 space-y-4 shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
+          <div className="flex items-center justify-between border-b border-[#DEE3D8] pb-3">
+            <h2 className="text-sm font-bold text-[#10261F] uppercase tracking-wider flex items-center gap-2">
+              <Layers className="w-4 h-4 text-[#133E30]" /> Contract Debug Inspector
             </h2>
-            <span className="text-xs font-bold text-stone-400">
+            <span className="text-xs font-medium text-[#586D65]">
               {packageData === MOCK_MATH_PACKAGE ? "Data Modul Simulasi (Math Y1)" : "Data Live Backend"}
             </span>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-            <div className="bg-stone-950 p-3 rounded-2xl border border-stone-800">
-              <span className="text-stone-500 font-bold block">Raw Blocks Count</span>
-              <span className="text-lg font-black text-stone-100">{contentBlocks.length}</span>
+            <div className="bg-[#F7F8F4] p-3 rounded-xl border border-[#DEE3D8]">
+              <span className="text-[#586D65] font-semibold block">Raw Blocks Count</span>
+              <span className="text-lg font-extrabold text-[#10261F] tabular-metric">{contentBlocks.length}</span>
             </div>
-            <div className="bg-stone-950 p-3 rounded-2xl border border-stone-800">
-              <span className="text-stone-500 font-bold block">Missions Generated</span>
-              <span className="text-lg font-black text-amber-400">{transformedAdventure.missions.length}</span>
+            <div className="bg-[#F7F8F4] p-3 rounded-xl border border-[#DEE3D8]">
+              <span className="text-[#586D65] font-semibold block">Missions Generated</span>
+              <span className="text-lg font-extrabold text-[#B45309] tabular-metric">{transformedAdventure.missions.length}</span>
             </div>
-            <div className="bg-stone-950 p-3 rounded-2xl border border-stone-800">
-              <span className="text-stone-500 font-bold block">Completed Blocks</span>
-              <span className="text-lg font-black text-emerald-400">{completedBlockIds.length}</span>
+            <div className="bg-[#F7F8F4] p-3 rounded-xl border border-[#DEE3D8]">
+              <span className="text-[#586D65] font-semibold block">Completed Blocks</span>
+              <span className="text-lg font-extrabold text-emerald-700 tabular-metric">{completedBlockIds.length}</span>
             </div>
-            <div className="bg-stone-950 p-3 rounded-2xl border border-stone-800">
-              <span className="text-stone-500 font-bold block">Progress Mastered</span>
-              <span className="text-lg font-black text-indigo-400">{progressStats.percent}%</span>
+            <div className="bg-[#F7F8F4] p-3 rounded-xl border border-[#DEE3D8]">
+              <span className="text-[#586D65] font-semibold block">Progress Mastered</span>
+              <span className="text-lg font-extrabold text-[#133E30] tabular-metric">{progressStats.percent}%</span>
             </div>
           </div>
 
@@ -207,12 +207,12 @@ export default function AdventurePreviewPage() {
               placeholder="Masukkan Topic ID (cth: topic-math-1)"
               value={topicId}
               onChange={(e) => setTopicId(e.target.value)}
-              className="w-full sm:w-64 px-3 py-2 bg-stone-950 border border-stone-800 rounded-xl text-xs font-mono text-amber-200 focus:outline-none focus:border-amber-500"
+              className="w-full sm:w-64 px-3 py-2 bg-[#F7F8F4] border border-[#DEE3D8] rounded-xl text-xs font-mono text-[#10261F] focus:outline-none focus:border-[#133E30]"
             />
             <button
               onClick={fetchLivePackage}
               disabled={loading}
-              className="w-full sm:w-auto px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-black rounded-xl transition-all"
+              className="w-full sm:w-auto px-4 py-2 bg-[#133E30] hover:bg-[#1A5240] text-white text-xs font-semibold rounded-xl transition-colors"
             >
               {loading ? "Memuatkan..." : "Muat Live Backend"}
             </button>
@@ -231,16 +231,16 @@ export default function AdventurePreviewPage() {
           onCompleteBlock={handleCompleteBlock}
           studentName="Pengembara Muda"
           quizComponent={
-            <div className="p-6 bg-stone-900 rounded-2xl text-center space-y-4">
-              <h3 className="text-base font-black text-amber-300">
+            <div className="p-6 bg-white border border-[#DEE3D8] rounded-2xl text-center space-y-4">
+              <h3 className="text-base font-bold text-[#10261F]">
                 👑 Quiz Boss Challenge Sandbox
               </h3>
-              <p className="text-xs text-stone-300">
+              <p className="text-xs text-[#586D65]">
                 {packageData.quiz?.[0]?.question || "Berapakah 50 + 50?"}
               </p>
               <button
                 onClick={() => setQuizCompleted(true)}
-                className="px-6 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-stone-950 font-black text-xs rounded-xl transition-all"
+                className="px-6 py-2.5 bg-[#133E30] hover:bg-[#1A5240] text-white font-semibold text-xs rounded-xl transition-colors"
               >
                 Mark Quiz Completed (100%)
               </button>

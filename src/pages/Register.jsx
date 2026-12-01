@@ -1,10 +1,13 @@
 import React, { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { UserPlus, Mail, Lock, Loader2, Users, GraduationCap, CheckCircle2 } from "lucide-react";
+import {
+  UserPlus, Mail, Lock, Loader2, Users, GraduationCap,
+  CheckCircle2, AlertCircle
+} from "lucide-react";
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
 import AuthLayout from "@/components/AuthLayout";
 import GoogleIcon from "@/components/GoogleIcon";
@@ -12,7 +15,6 @@ import { toast } from "@/components/ui/use-toast";
 import { motion } from "framer-motion";
 
 export default function Register() {
-  const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -25,15 +27,15 @@ export default function Register() {
     e.preventDefault();
     setError("");
     if (password !== confirmPassword) {
-      setError("Passwords do not match");
+      setError("Kata laluan tidak sepadan. Sila semak semula.");
       return;
     }
     setLoading(true);
     try {
-      await base44.auth.register({ email, password });
+      await base44.auth.register({ email: email.trim(), password });
       setStep("otp");
     } catch (err) {
-      setError(err.message || "Registration failed");
+      setError(err.message || "Pendaftaran gagal. Sila cuba lagi.");
     } finally {
       setLoading(false);
     }
@@ -43,13 +45,13 @@ export default function Register() {
     setError("");
     setLoading(true);
     try {
-      const result = await base44.auth.verifyOtp({ email, otpCode });
+      const result = await base44.auth.verifyOtp({ email: email.trim(), otpCode });
       if (result?.access_token) {
         base44.auth.setToken(result.access_token);
       }
       setStep("role");
     } catch (err) {
-      setError(err.message || "Invalid verification code");
+      setError(err.message || "Kod pengesahan tidak sah.");
     } finally {
       setLoading(false);
     }
@@ -58,41 +60,83 @@ export default function Register() {
   const handleResend = async () => {
     setError("");
     try {
-      await base44.auth.resendOtp(email);
-      toast({ title: "Code sent", description: "Check your email for the new code." });
+      await base44.auth.resendOtp(email.trim());
+      toast({ title: "Kod baharu dihantar", description: "Sila semak peti masuk e-mel anda." });
     } catch (err) {
-      setError(err.message || "Failed to resend code");
+      setError(err.message || "Gagal menghantar semula kod.");
     }
   };
 
   const handleGoogle = () => {
-    base44.auth.loginWithProvider("google", "/");
+    try {
+      base44.auth.loginWithProvider("google", "/");
+    } catch (err) {
+      setError("Log masuk Google tidak tersedia buat masa ini.");
+    }
   };
+
+  async function handleRoleSelect(role) {
+    setLoading(true);
+    setError("");
+    try {
+      const u = await base44.auth.me();
+      await base44.auth.updateMe({ app_role: role, role });
+
+      if (role === "student") {
+        const wallets = await base44.entities.Wallet.filter({ student_id: u.id });
+        if (wallets.length === 0) {
+          await base44.entities.Wallet.create({ student_id: u.id, balance: 0 });
+        }
+        const progress = await base44.entities.Progress.filter({ student_id: u.id });
+        if (progress.length === 0) {
+          await base44.entities.Progress.create({
+            student_id: u.id,
+            total_xp: 0,
+            level: 1,
+            streak_days: 0,
+            total_study_time: 0,
+          });
+        }
+      } else if (role === "parent") {
+        await base44.auth.updateMe({ linked_student_ids: [] });
+      }
+
+      window.location.href = "/complete-profile";
+    } catch (err) {
+      setError(err.message || "Gagal menyimpan peranan.");
+      setLoading(false);
+    }
+  }
 
   // --- Step: Role selection ---
   if (step === "role") {
     return (
-      <AuthLayout 
-        icon={UserPlus} 
-        title="Choose your role" 
-        subtitle="Select the option that best describes you"
+      <AuthLayout
+        icon={UserPlus}
+        title="Pilih Peranan Anda"
+        subtitle="Pilih peranan yang paling sesuai untuk menyediakan akaun StudyQuest anda."
       >
         {error && (
-          <div className="mb-4 p-3 rounded-lg bg-destructive/10 text-destructive text-sm">{error}</div>
+          <div className="mb-4 p-3 rounded-xl bg-rose-50 text-rose-800 text-xs font-medium border border-rose-200 flex items-start gap-2">
+            <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+            <span>{error}</span>
+          </div>
         )}
-        <div className="space-y-4 mb-6">
+        <div className="space-y-3 mb-2">
           <RoleOption
             icon={Users}
-            title="I am a Parent"
-            description="Create and manage child accounts for learners under 13"
+            title="Saya Ibu Bapa / Penjaga"
+            description="Cipta dan urus profil pembelajaran anak-anak dengan kawalan PIN penjaga"
             color="accent"
+            disabled={loading}
             onClick={() => handleRoleSelect("parent")}
           />
           <RoleOption
             icon={GraduationCap}
-            title="I am a Student"
-            description="For students aged 13+ who want to manage their own learning"
+            title="Saya Pelajar (13+ Tahun)"
+            description="Untuk pelajar sekolah menengah yang mengurus pembelajaran sendiri"
             color="primary"
+            disabled={loading}
             onClick={() => handleRoleSelect("student")}
           />
         </div>
@@ -105,12 +149,13 @@ export default function Register() {
     return (
       <AuthLayout
         icon={Mail}
-        title="Verify your email"
-        subtitle={`We sent a code to ${email}`}
+        title="Sahkan E-mel Anda"
+        subtitle={`Kami telah menghantar kod pengesahan 6-digit ke ${email}`}
       >
         {error && (
-          <div className="mb-4 p-3 rounded-lg bg-destructive/10 text-destructive text-sm">
-            {error}
+          <div className="mb-4 p-3 rounded-xl bg-rose-50 text-rose-800 text-xs font-medium border border-rose-200 flex items-start gap-2">
+            <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+            <span>{error}</span>
           </div>
         )}
         <div className="flex justify-center mb-6">
@@ -132,23 +177,23 @@ export default function Register() {
           </InputOTP>
         </div>
         <Button
-          className="w-full h-12 font-medium"
+          className="w-full h-11 font-semibold text-sm rounded-xl bg-[#133E30] hover:bg-[#1B5441] text-white"
           onClick={handleVerify}
           disabled={loading || otpCode.length < 6}
         >
           {loading ? (
             <>
               <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-              Verifying...
+              Mengesahkan...
             </>
           ) : (
-            "Verify"
+            "Sahkan E-mel"
           )}
         </Button>
-        <p className="text-center text-sm text-muted-foreground mt-4">
-          Didn't receive the code?{" "}
-          <button onClick={handleResend} className="text-primary font-medium hover:underline">
-            Resend
+        <p className="text-center text-xs text-[#556B63] mt-4">
+          Tidak menerima kod?{" "}
+          <button type="button" onClick={handleResend} className="text-[#133E30] font-semibold hover:underline">
+            Hantar Semula
           </button>
         </p>
       </AuthLayout>
@@ -159,161 +204,143 @@ export default function Register() {
   return (
     <AuthLayout
       icon={UserPlus}
-      title="Create your account"
-      subtitle="Sign up to get started"
+      title="Daftar Akaun StudyQuest"
+      subtitle="Cipta akaun keluarga atau pelajar untuk mula belajar."
       footer={
         <>
-          Already have an account?{" "}
-          <Link to="/login" className="text-primary font-medium hover:underline">
-            Log in
+          Sudah mempunyai akaun?{" "}
+          <Link to="/login" className="text-[#133E30] font-semibold hover:underline">
+            Log Masuk
           </Link>
         </>
       }
     >
       <Button
+        type="button"
         variant="outline"
-        className="w-full h-12 text-sm font-medium mb-6"
+        className="w-full h-11 text-sm font-semibold mb-5 rounded-xl border-[#D5DDD0] bg-white hover:bg-[#F7F9F5] text-[#10261F]"
         onClick={handleGoogle}
       >
-        <GoogleIcon className="w-5 h-5 mr-2" />
-        Continue with Google
+        <GoogleIcon className="w-4 h-4 mr-2.5" />
+        Teruskan dengan Google
       </Button>
 
-      <div className="relative mb-6">
+      <div className="relative mb-5">
         <div className="absolute inset-0 flex items-center">
-          <div className="w-full border-t border-border" />
+          <div className="w-full border-t border-[#E6EBE1]" />
         </div>
-        <div className="relative flex justify-center text-xs uppercase">
-          <span className="bg-card px-3 text-muted-foreground">or</span>
+        <div className="relative flex justify-center text-xs">
+          <span className="bg-white px-3 text-[#6E827A] font-medium">
+            atau daftar guna e-mel
+          </span>
         </div>
       </div>
 
       {error && (
-        <div className="mb-4 p-3 rounded-lg bg-destructive/10 text-destructive text-sm">
-          {error}
+        <div className="mb-4 p-3 rounded-xl bg-rose-50 text-rose-800 text-xs font-medium border border-rose-200 flex items-start gap-2">
+          <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+          <span>{error}</span>
         </div>
       )}
 
       <form onSubmit={handleSubmit} className="space-y-4">
-        <div className="space-y-2">
-          <Label htmlFor="email">Email</Label>
+        <div className="space-y-1.5">
+          <Label htmlFor="email" className="text-xs font-semibold text-[#2E433B]">
+            Alamat E-mel
+          </Label>
           <div className="relative">
-            <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" aria-hidden="true" />
+            <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#7A8F87]" aria-hidden="true" />
             <Input
               id="email"
               type="email"
               autoComplete="email"
               autoFocus
-              placeholder="you@example.com"
+              placeholder="nama@contoh.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="pl-10 h-12"
+              className="pl-10 h-11 rounded-xl border-[#D5DDD0] focus-visible:ring-[#133E30]"
               required
             />
           </div>
         </div>
-        <div className="space-y-2">
-          <Label htmlFor="password">Password</Label>
+        <div className="space-y-1.5">
+          <Label htmlFor="password" className="text-xs font-semibold text-[#2E433B]">
+            Kata Laluan
+          </Label>
           <div className="relative">
-            <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" aria-hidden="true" />
+            <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#7A8F87]" aria-hidden="true" />
             <Input
               id="password"
               type="password"
               autoComplete="new-password"
-              placeholder="••••••••"
+              placeholder="Minimum 8 aksara"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="pl-10 h-12"
+              className="pl-10 h-11 rounded-xl border-[#D5DDD0] focus-visible:ring-[#133E30]"
               required
             />
           </div>
         </div>
-        <div className="space-y-2">
-          <Label htmlFor="confirm">Confirm Password</Label>
+        <div className="space-y-1.5">
+          <Label htmlFor="confirm" className="text-xs font-semibold text-[#2E433B]">
+            Sahkan Kata Laluan
+          </Label>
           <div className="relative">
-            <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" aria-hidden="true" />
+            <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#7A8F87]" aria-hidden="true" />
             <Input
               id="confirm"
               type="password"
               autoComplete="new-password"
-              placeholder="••••••••"
+              placeholder="Taip semula kata laluan"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
-              className="pl-10 h-12"
+              className="pl-10 h-11 rounded-xl border-[#D5DDD0] focus-visible:ring-[#133E30]"
               required
             />
           </div>
         </div>
-        <Button type="submit" className="w-full h-12 font-medium" disabled={loading}>
+        <Button
+          type="submit"
+          className="w-full h-11 font-semibold text-sm rounded-xl bg-[#133E30] hover:bg-[#1B5441] text-white"
+          disabled={loading}
+        >
           {loading ? (
             <>
               <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-              Creating account...
+              Mendaftar akaun...
             </>
           ) : (
-            "Continue"
+            "Teruskan"
           )}
         </Button>
       </form>
     </AuthLayout>
   );
-
-  async function handleRoleSelect(role) {
-    setLoading(true);
-    setError("");
-    try {
-      const u = await base44.auth.me();
-      await base44.auth.updateMe({ app_role: role, role: role });
-
-      // Create wallet and progress for students
-      if (role === "student") {
-        const wallets = await base44.entities.Wallet.filter({ student_id: u.id });
-        if (wallets.length === 0) {
-          await base44.entities.Wallet.create({ student_id: u.id, balance: 0 });
-        }
-        const progress = await base44.entities.Progress.filter({ student_id: u.id });
-        if (progress.length === 0) {
-          await base44.entities.Progress.create({ 
-            student_id: u.id, 
-            total_xp: 0, 
-            level: 1, 
-            streak_days: 0, 
-            total_study_time: 0 
-          });
-        }
-      }
-
-      // Redirect to profile completion
-      window.location.href = "/complete-profile";
-    } catch (err) {
-      setError(err.message || "Failed to save role");
-      setLoading(false);
-    }
-  }
 }
 
-function RoleOption({ icon: Icon, title, description, color, onClick }) {
-  const colorClasses = {
-    primary: "bg-indigo-100 text-primary border-primary",
-    accent: "bg-pink-100 text-accent border-accent",
-    emerald: "bg-emerald-100 text-emerald-600 border-emerald-600",
-  };
+function RoleOption({ icon: Icon, title, description, color, onClick, disabled }) {
+  const iconClass =
+    color === "accent"
+      ? "bg-amber-50 border border-amber-200 text-amber-700"
+      : "bg-[#EDF4F0] border border-[#D4E2DA] text-[#133E30]";
 
   return (
     <motion.button
-      whileHover={{ scale: 1.02 }}
-      whileTap={{ scale: 0.98 }}
+      type="button"
+      whileHover={{ scale: 1.01 }}
+      whileTap={{ scale: 0.99 }}
+      disabled={disabled}
       onClick={onClick}
-      className={`w-full p-4 rounded-2xl border-2 ${colorClasses[color]} transition-all flex items-start gap-4 text-left hover:shadow-md`}
+      className="w-full p-4 rounded-2xl border border-[#DEE3D8] bg-white hover:border-[#133E30] hover:bg-[#EDF4F0]/50 transition-all flex items-start gap-4 text-left group disabled:opacity-50"
     >
-      <div className={`w-12 h-12 rounded-xl ${colorClasses[color]} flex items-center justify-center shrink-0`}>
-        <Icon className="w-6 h-6" />
+      <div className={`w-11 h-11 rounded-xl ${iconClass} flex items-center justify-center shrink-0`}>
+        <Icon className="w-5 h-5" />
       </div>
-      <div className="flex-1">
-        <h3 className="font-heading font-semibold text-foreground">{title}</h3>
-        <p className="text-sm text-muted-foreground mt-1">{description}</p>
+      <div className="flex-1 min-w-0">
+        <h3 className="font-heading font-semibold text-[#10261F]">{title}</h3>
+        <p className="text-xs text-[#586D65] mt-1">{description}</p>
       </div>
-      <CheckCircle2 className="w-5 h-5 text-primary opacity-0 hover:opacity-100 transition-opacity" />
+      <CheckCircle2 className="w-5 h-5 text-[#133E30] opacity-0 group-hover:opacity-100 transition-opacity shrink-0 mt-0.5" />
     </motion.button>
   );
 }

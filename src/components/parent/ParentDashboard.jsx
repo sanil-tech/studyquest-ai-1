@@ -28,7 +28,7 @@ export default function ParentDashboard({ studentId = 'stu_demo' }) {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center p-12 text-indigo-400 font-bold">
+      <div className="flex items-center justify-center p-12 text-[#133E30] font-semibold">
         Memuatkan Maklumat Anak Anda...
       </div>
     );
@@ -36,19 +36,19 @@ export default function ParentDashboard({ studentId = 'stu_demo' }) {
 
   if (!dashboardData) {
     return (
-      <div className="p-8 text-center text-gray-500">
+      <div className="p-8 text-center text-[#586D65]">
         Tiada data ditemui.
       </div>
     );
   }
 
   return (
-    <div className="max-w-md mx-auto bg-[#F8FAFC] min-h-screen p-4 pb-20 font-sans">
+    <div className="max-w-md mx-auto bg-[#F7F8F4] min-h-screen p-4 pb-20">
       
       {/* Header */}
       <div className="mb-6 pt-4 px-2">
-        <h1 className="text-2xl font-black text-gray-900 tracking-tight">Pantauan Ibu Bapa</h1>
-        <p className="text-sm text-gray-500 mt-1">Laporan Kecerdasan Buatan (AI) mingguan.</p>
+        <h1 className="font-heading text-2xl font-bold text-[#10261F] tracking-tight">Pantauan Ibu Bapa</h1>
+        <p className="text-sm text-[#586D65] mt-1">Laporan Kecerdasan Buatan (AI) mingguan.</p>
       </div>
 
       {/* 1. Core Metrics */}

@@ -1,51 +1,48 @@
 // src/components/profile/CreatureStoryModal.jsx
-// An illustrated storybook that teaches children about the Rakan Makhluk system.
-// Covers: 6 subject mascots, XP mechanics, 10 evolution levels, and creature selection.
+// Illustrated storybook introducing the 6 RPG guardian companions, XP mechanics, and 10 evolution levels.
 
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { CREATURES, getCreatureById } from "@/lib/avatarSystem";
-import {
-  Dialog, DialogContent,
-} from "@/components/ui/dialog";
+import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { BookOpen, ChevronLeft, ChevronRight, Heart, Zap } from "lucide-react";
 
 const STORY_PAGES = [
   {
     icon: "🌳",
-    bgGradient: "from-emerald-50 to-teal-50",
+    bgGradient: "from-[#F7F8F4] to-[#EDF4F0]",
     title: "Hutan Ilmu yang Ajaib",
-    text: "Di Hutan Ilmu yang ajaib, enam penjaga bijak hidup. Setiap penjaga mewakili satu subjek sekolah. Mereka menunggu seorang penjelajah muda untuk menjadi rakan mereka...",
+    text: "Di Hutan Ilmu, enam penjaga RPG hidup menjaga khazanah ilmu. Setiap penjaga mewakili satu bidang dan mencari seorang penjelajah muda untuk bersama mereka.",
     type: "allBabies",
   },
   {
     icon: "⭐",
-    bgGradient: "from-amber-50 to-yellow-50",
+    bgGradient: "from-[#F7F8F4] to-[#FEF6E7]",
     title: "Kuasa Ajaib Bernama XP",
-    text: "Setiap kali kamu belajar, jawab kuiz, dan siapkan misi, kamu mengumpul kuasa ajaib bernama XP! XP ini memberi tenaga kepada rakan makhluk kamu untuk membesar!",
+    text: "Setiap kali anda belajar, menjawab kuiz, dan mengekalkan streak harian, anda mengumpul XP yang meningkatkan atribut INT, DEX, VIT, dan WIS penjaga anda.",
     type: "xp",
   },
   {
     icon: "🥚",
-    bgGradient: "from-indigo-50 to-blue-50",
+    bgGradient: "from-[#F7F8F4] to-[#EDF4F0]",
     title: "10 Tahap Evolusi",
-    text: "Setiap rakan makhluk mempunyai 10 tahap pertumbuhan! Bermula dari telur kecil, menjadi bayi, dewasa, dan akhirnya Raja Penjaga! Lihat perjalanan Numerix...",
+    text: "Setiap penjaga berkembang melalui 10 tahap pertumbuhan — daripada Telur Misteri dan Perantis Rimba hingga ke gelaran Raja Penjaga!",
     type: "evolution",
     evolutionCreatureId: "mat",
   },
   {
-    icon: "🔄",
-    bgGradient: "from-purple-50 to-violet-50",
-    title: "Setiap Subjek Ada Penjaga",
-    text: "Matematik ada Numerix 🦉, English ada Lexis 🦊, Sains ada Sparky 🐭, Sejarah ada Shelldon 🐢, Geografi ada Skyler 🦅, dan Bahasa Melayu ada Rimau 🐯!",
+    icon: "🛡️",
+    bgGradient: "from-[#F7F8F4] to-[#EDF4F0]",
+    title: "Setiap Subjek Ada Penjaga RPG",
+    text: "Numerix menjaga Matematik, Lexis menjaga Bahasa Inggeris, Sparky menjaga Sains, Shelldon menjaga Sejarah, Skyler menjaga Geografi, dan Rimau menjaga Bahasa Melayu.",
     type: "allCreatures",
   },
   {
     icon: "🤝",
-    bgGradient: "from-pink-50 to-rose-50",
-    title: "Pilih Rakan Kamu Hari Ini!",
-    text: "Sekarang giliran kamu! Pilih rakan makhluk yang paling kamu suka. Dia akan menemani kamu dalam setiap pengembaraan belajar, dan membesar bersama kamu melalui 10 tahap!",
+    bgGradient: "from-[#F7F8F4] to-[#FEF6E7]",
+    title: "Pilih Penjaga Anda Hari Ini",
+    text: "Pilih rakan penjaga yang paling sesuai dengan gaya anda. Dia akan membesar dan menyokong perjalanan pembelajaran anda melalui 10 tahap!",
     type: "choose",
   },
 ];
@@ -53,13 +50,25 @@ const STORY_PAGES = [
 function StoryIllustration({ page }) {
   if (page.type === "allBabies") {
     return (
-      <div className="grid grid-cols-3 gap-2">
+      <div className="grid grid-cols-3 gap-2.5">
         {CREATURES.map((c) => (
           <div key={c.id} className="text-center">
-            <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${c.bgGradient} border-2 ${c.borderColor} flex items-center justify-center text-3xl shadow-sm`}>
-              {c.stages[0].emoji}
+            <div className={`w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br ${c.bgGradient} border ${c.borderColor} overflow-hidden relative flex items-center justify-center shadow-sm`}>
+              {c.imageUrl ? (
+                <img
+                  src={c.imageUrl}
+                  alt={c.name}
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <span className="text-2xl">{c.emoji}</span>
+              )}
+              <span className="absolute bottom-0.5 right-0.5 text-xs bg-white/90 rounded px-0.5 leading-none">
+                {c.stages[0].emoji}
+              </span>
             </div>
-            <p className={`text-[9px] font-black mt-1 ${c.textColor}`}>{c.name}</p>
+            <p className="text-xs font-heading font-bold mt-1 text-[#10261F]">{c.name}</p>
           </div>
         ))}
       </div>
@@ -70,13 +79,13 @@ function StoryIllustration({ page }) {
     return (
       <div className="flex flex-col items-center gap-2">
         <motion.div
-          animate={{ y: [0, -8, 0], rotate: [0, 5, -5, 0] }}
-          transition={{ repeat: Infinity, duration: 2 }}
-          className="w-16 h-16 rounded-2xl bg-amber-100 border-2 border-amber-300 flex items-center justify-center shadow"
+          animate={{ y: [0, -6, 0], rotate: [0, 4, -4, 0] }}
+          transition={{ repeat: Infinity, duration: 2.2 }}
+          className="w-16 h-16 rounded-2xl bg-[#FEF6E7] border border-[#F5D08A] flex items-center justify-center shadow-sm"
         >
-          <Zap className="w-8 h-8 text-amber-500 fill-amber-400" />
+          <Zap className="w-8 h-8 text-[#D97706] fill-[#F59E0B]" />
         </motion.div>
-        <p className="text-xs font-black text-amber-600">XP = Tenaga Membesar!</p>
+        <p className="text-xs font-semibold text-[#92400E]">XP = Tenaga Evolusi &amp; Atribut RPG</p>
       </div>
     );
   }
@@ -85,23 +94,21 @@ function StoryIllustration({ page }) {
     const creature = getCreatureById(page.evolutionCreatureId);
     return (
       <div className="w-full">
-        <div className="flex items-center justify-between gap-0.5 overflow-x-auto pb-1">
-          {creature.stages.map((stage, i) => (
-            <React.Fragment key={i}>
-              <div className="flex flex-col items-center gap-0.5 shrink-0">
-                <div className={`w-8 h-8 rounded-lg bg-gradient-to-br ${creature.bgGradient} border ${creature.borderColor} flex items-center justify-center text-base`}>
-                  {stage.emoji}
-                </div>
-                <span className="text-[7px] font-black text-slate-400">{stage.stage}</span>
-              </div>
-              {i < creature.stages.length - 1 && (
-                <ChevronRight className="w-3 h-3 text-slate-300 shrink-0" />
-              )}
-            </React.Fragment>
+        <div className="grid grid-cols-5 gap-1.5">
+          {creature.stages.map((stage) => (
+            <div
+              key={stage.stage}
+              className="flex flex-col items-center gap-0.5 rounded-xl bg-white border border-[#DEE3D8] p-1.5"
+            >
+              <span className="text-base leading-none">{stage.emoji}</span>
+              <span className="text-[10px] font-semibold text-[#133E30] tabular-metric">
+                T{stage.stage}
+              </span>
+            </div>
           ))}
         </div>
-        <p className="text-center text-[10px] font-bold text-slate-400 mt-2">
-          Dari telur ke Raja! 10 tahap pertumbuhan.
+        <p className="text-center text-xs font-medium text-[#586D65] mt-2.5">
+          10 tahap evolusi dari Telur Misteri ke Raja Penjaga.
         </p>
       </div>
     );
@@ -109,14 +116,23 @@ function StoryIllustration({ page }) {
 
   if (page.type === "allCreatures" || page.type === "choose") {
     return (
-      <div className="grid grid-cols-3 gap-3">
+      <div className="grid grid-cols-3 gap-2.5">
         {CREATURES.map((c) => (
           <div key={c.id} className="text-center">
-            <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${c.bgGradient} border-2 ${c.borderColor} flex items-center justify-center text-3xl shadow-sm`}>
-              {c.emoji}
+            <div className={`w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br ${c.bgGradient} border ${c.borderColor} overflow-hidden flex items-center justify-center shadow-sm`}>
+              {c.imageUrl ? (
+                <img
+                  src={c.imageUrl}
+                  alt={c.name}
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <span className="text-2xl">{c.emoji}</span>
+              )}
             </div>
-            <p className={`text-[9px] font-black mt-1 ${c.textColor}`}>{c.name}</p>
-            <p className="text-[7px] text-slate-400">{c.subjectIcon} {c.subject}</p>
+            <p className="text-xs font-heading font-bold mt-1 text-[#10261F]">{c.name}</p>
+            <p className="text-[11px] text-[#586D65] truncate">{c.rpgClass}</p>
           </div>
         ))}
       </div>
@@ -149,16 +165,15 @@ export default function CreatureStoryModal({ open, onClose }) {
 
   return (
     <Dialog open={open} onOpenChange={(v) => { if (!v) handleReset(); onClose(); }}>
-      <DialogContent className="max-w-lg p-0 overflow-hidden rounded-3xl">
-        {/* Story Page */}
+      <DialogContent className="max-w-lg p-0 overflow-hidden rounded-2xl border-[#DEE3D8] bg-white">
         <div className={`relative bg-gradient-to-b ${current.bgGradient} min-h-[460px] flex flex-col`}>
-          {/* Page indicator dots */}
+          {/* Page indicator bars */}
           <div className="flex justify-center gap-1.5 pt-4">
             {STORY_PAGES.map((_, i) => (
               <div
                 key={i}
                 className={`h-1.5 rounded-full transition-all ${
-                  i === page ? "w-6 bg-emerald-500" : "w-1.5 bg-slate-300"
+                  i === page ? "w-6 bg-[#133E30]" : "w-1.5 bg-[#DEE3D8]"
                 }`}
               />
             ))}
@@ -167,34 +182,30 @@ export default function CreatureStoryModal({ open, onClose }) {
           <AnimatePresence mode="wait">
             <motion.div
               key={page}
-              initial={{ opacity: 0, x: 30 }}
+              initial={{ opacity: 0, x: 24 }}
               animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -30 }}
-              transition={{ duration: 0.3 }}
+              exit={{ opacity: 0, x: -24 }}
+              transition={{ duration: 0.25 }}
               className="flex-1 flex flex-col items-center justify-center px-6 py-4 text-center"
             >
-              {/* Page Icon */}
               <motion.div
-                initial={{ scale: 0, rotate: -20 }}
-                animate={{ scale: 1, rotate: 0 }}
-                transition={{ delay: 0.1, type: "spring" }}
-                className="text-5xl mb-3"
+                initial={{ scale: 0.8 }}
+                animate={{ scale: 1 }}
+                transition={{ delay: 0.08, type: "spring" }}
+                className="text-4xl mb-3"
               >
                 {current.icon}
               </motion.div>
 
-              {/* Title */}
-              <h2 className="text-lg font-black text-slate-800 mb-3 flex items-center gap-2">
-                <BookOpen className="w-4 h-4 text-emerald-500" />
+              <h2 className="font-heading text-lg font-bold text-[#10261F] mb-2 flex items-center gap-2">
+                <BookOpen className="w-4 h-4 text-[#133E30]" />
                 {current.title}
               </h2>
 
-              {/* Story Text */}
-              <p className="text-sm text-slate-600 leading-relaxed max-w-xs mb-4">
+              <p className="text-sm text-[#3C544B] leading-relaxed max-w-sm mb-5">
                 {current.text}
               </p>
 
-              {/* Illustration Area */}
               <div className="w-full flex justify-center">
                 <StoryIllustration page={current} />
               </div>
@@ -208,23 +219,23 @@ export default function CreatureStoryModal({ open, onClose }) {
               size="sm"
               onClick={handlePrev}
               disabled={page === 0}
-              className="text-slate-500 hover:bg-white/50 rounded-xl text-xs font-bold h-9 disabled:opacity-30"
+              className="text-[#586D65] hover:bg-white rounded-xl text-xs font-semibold h-9 disabled:opacity-30 whitespace-nowrap"
             >
               <ChevronLeft className="w-4 h-4 mr-1" /> Undur
             </Button>
 
-            <span className="text-[10px] font-bold text-slate-400">
+            <span className="text-xs font-semibold text-[#586D65] tabular-metric">
               {page + 1} / {STORY_PAGES.length}
             </span>
 
             <Button
               size="sm"
               onClick={handleNext}
-              className="bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl text-xs font-black h-9 px-5"
+              className="bg-[#133E30] hover:bg-[#1A5240] text-white rounded-xl text-xs font-semibold h-9 px-5 whitespace-nowrap"
             >
               {isLastPage ? (
                 <>
-                  <Heart className="w-4 h-4 mr-1" /> Selesai!
+                  <Heart className="w-4 h-4 mr-1" /> Selesai
                 </>
               ) : (
                 <>

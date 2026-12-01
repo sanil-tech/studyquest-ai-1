@@ -44,14 +44,23 @@ export default async function(req: Request): Promise<Response> {
     const parentId = parent.id || authUser.id;
     const parentEmail = parent.email || authUser.email || "parent@studyquest.com";
     const parentName = parent.full_name || parent.nickname || authUser.full_name || "Ibu Bapa";
+    const parentRole = String(parent.app_role || parent.role || authUser.app_role || authUser.role || "").toLowerCase();
+
+    if (parent.is_child_account === true || (parentRole !== "parent" && parentRole !== "admin" && parent.is_admin !== true)) {
+      return Response.json(
+        { success: false, error: 'Hanya akaun ibu bapa atau pentadbir dibenarkan mencipta profil anak.' },
+        { status: 403, headers: resHeaders }
+      );
+    }
 
     // 2. Parse request payload
     const body = await req.json().catch(() => ({}));
     const nickname = (body.nickname || body.fullName || "Anak").trim();
     const fullName = (body.fullName || nickname).trim();
     const pin = (body.pin || "").trim();
-    const educationLevel = (body.grade || body.education_level || "Standard 1").trim();
+    const educationLevel = (body.grade || body.education_level || "Tahun 1").trim();
     const selectedAvatar = body.selectedAvatar || body.selected_avatar || "🦖";
+    const selectedCreature = (body.selectedCreature || body.selected_creature || "mat").trim();
 
     if (!nickname || !pin) {
       return Response.json(
@@ -127,9 +136,14 @@ export default async function(req: Request): Promise<Response> {
       linked_parent_id: parentId,
       selected_avatar: selectedAvatar,
       avatar_emoji: selectedAvatar,
-      date_of_birth: body.dateOfBirth || undefined,
+      selected_creature: selectedCreature,
+      date_of_birth: body.dateOfBirth || body.date_of_birth || undefined,
       gender: body.gender || undefined,
-      school_name: body.school || undefined,
+      school_name: body.school_name || body.school || undefined,
+      class_name: body.class_name || undefined,
+      state: body.state || parent.state || undefined,
+      district: body.district || parent.district || undefined,
+      country: body.country || parent.country || "Malaysia",
       education_level: educationLevel,
       school_year: educationLevel,
       preferred_language: body.language || "ms",
@@ -151,6 +165,7 @@ export default async function(req: Request): Promise<Response> {
         nickname: nickname,
         education_level: educationLevel,
         selected_avatar: selectedAvatar,
+        selected_creature: selectedCreature,
         username: generatedUsername,
         student_id: studentId
       }
@@ -210,7 +225,8 @@ export default async function(req: Request): Promise<Response> {
         student_id: studentId,
         child_login_pin: pin,
         education_level: educationLevel,
-        selected_avatar: selectedAvatar
+        selected_avatar: selectedAvatar,
+        selected_creature: selectedCreature
       }
     }, { status: 200, headers: resHeaders });
 

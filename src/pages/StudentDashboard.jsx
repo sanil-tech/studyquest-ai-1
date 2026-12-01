@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
 import {
   BookOpen, Award, UserCheck, UserX, ShieldAlert, Sparkles, Coins,
-  Moon, Compass, Flame, Star, ShoppingBag, Users, ArrowRight, CheckCircle2
+  Lock, Compass, Flame, Star, ShoppingBag, Users, ArrowRight, CheckCircle2
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/components/ui/use-toast";
@@ -138,11 +138,13 @@ export default function StudentDashboard() {
 
         if (matchedChild) {
           studentUser = {
+            ...studentUser,
+            ...matchedChild,
             id: matchedChild.id,
-            nickname: matchedChild.nickname || matchedChild.full_name || "Penjelajah",
-            full_name: matchedChild.full_name || matchedChild.nickname,
-            username: matchedChild.username,
-            selected_avatar: matchedChild.selected_avatar || "🦧",
+            nickname: matchedChild.nickname || matchedChild.full_name || studentUser.nickname || "Penjelajah",
+            full_name: matchedChild.full_name || matchedChild.nickname || studentUser.full_name,
+            username: matchedChild.username || studentUser.username,
+            selected_avatar: matchedChild.selected_avatar || matchedChild.avatar_emoji || studentUser.selected_avatar || "🦧",
             app_role: "student",
           };
         }
@@ -532,9 +534,15 @@ export default function StudentDashboard() {
         <div className="lg:col-span-8">
           <AvatarEvolutionCard
             xp={xp}
+            level={level}
+            streakDays={progress?.streak_days || 0}
+            quizzes={quizzes}
+            sessions={sessions}
+            kssrSummary={kssrSummary}
             userName={user?.nickname || "Penjelajah"}
             creatureId={creatureId}
             equippedItems={equippedItems}
+            onOpenShop={() => setShowAvatarShop(true)}
           />
         </div>
         <div className="lg:col-span-4 grid grid-cols-2 lg:grid-cols-1 gap-3.5">
@@ -717,12 +725,12 @@ export default function StudentDashboard() {
           >
             <div className="flex items-center gap-3.5 text-left">
               <div className="w-10 h-10 rounded-xl bg-white/10 text-[#FBBF24] flex items-center justify-center shrink-0">
-                <Moon className="w-5 h-5" />
+                <Lock className="w-5 h-5" />
               </div>
               <div>
                 <p className="font-heading font-bold text-base">Tamat Sesi Mod Murid</p>
                 <p className="text-xs text-[#C2D4CC] mt-0.5">
-                  Kembali ke papan pemuka Portal Ibu Bapa
+                  Memerlukan PIN Penjaga untuk kembali ke Portal Ibu Bapa
                 </p>
               </div>
             </div>

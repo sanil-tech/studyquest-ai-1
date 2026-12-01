@@ -101,10 +101,10 @@ export default function DiagnosticResult() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gradient-to-b from-emerald-900 via-green-900 to-stone-950 flex items-center justify-center">
+      <div className="min-h-screen bg-[#F7F8F4] flex items-center justify-center">
         <div className="text-center space-y-3">
-          <Loader2 className="w-10 h-10 text-amber-400 animate-spin mx-auto" />
-          <p className="text-sm font-bold text-emerald-200">Memuatkan keputusan...</p>
+          <Loader2 className="w-10 h-10 text-[#133E30] animate-spin mx-auto" />
+          <p className="text-sm font-semibold text-[#586D65]">Memuatkan keputusan...</p>
         </div>
       </div>
     );
@@ -112,11 +112,11 @@ export default function DiagnosticResult() {
 
   if (!session) {
     return (
-      <div className="min-h-screen bg-gradient-to-b from-emerald-900 via-green-900 to-stone-950 flex items-center justify-center px-4">
+      <div className="min-h-screen bg-[#F7F8F4] flex items-center justify-center px-4">
         <div className="text-center space-y-4">
-          <AlertCircle className="w-12 h-12 text-amber-400 mx-auto" />
-          <p className="text-sm font-bold text-stone-300">Keputusan diagnostik tidak dijumpai.</p>
-          <Button onClick={() => navigate("/diagnostic")} className="bg-amber-500 hover:bg-amber-400 text-stone-950 font-black rounded-xl">
+          <AlertCircle className="w-12 h-12 text-[#D97706] mx-auto" />
+          <p className="text-sm font-semibold text-[#586D65]">Keputusan diagnostik tidak dijumpai.</p>
+          <Button onClick={() => navigate("/diagnostic")} className="bg-[#133E30] hover:bg-[#1A5240] text-white font-semibold rounded-xl">
             Ambil Diagnostik
           </Button>
         </div>
@@ -137,7 +137,7 @@ export default function DiagnosticResult() {
   const recommendedGames = safeParse(learningPath?.recommended_games);
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-emerald-900 via-green-900 to-stone-950 font-body text-stone-100 pb-20">
+    <div className="min-h-screen bg-[#F7F8F4] font-body text-[#10261F] pb-20">
       <div className="max-w-2xl mx-auto px-4 py-6 space-y-6">
         {/* Header */}
         <motion.div
@@ -153,8 +153,8 @@ export default function DiagnosticResult() {
           >
             🎉
           </motion.div>
-          <h1 className="text-2xl font-black text-white">Misi Penemuan Selesai!</h1>
-          <p className="text-sm text-stone-400">Suku dah kenal siapa kamu. Inilah profil asas kamu!</p>
+          <h1 className="font-heading text-2xl font-extrabold text-[#10261F]">Misi Penemuan Selesai!</h1>
+          <p className="text-sm text-[#586D65]">Suku dah kenal siapa kamu. Inilah profil asas kamu!</p>
         </motion.div>
 
         {/* Foundation Profile */}
@@ -166,28 +166,28 @@ export default function DiagnosticResult() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.15 }}
-            className="bg-stone-900/80 border-2 border-stone-700 rounded-2xl p-4 space-y-3"
+            className="bg-white border border-[#DEE3D8] rounded-2xl p-5 space-y-3 shadow-[0_1px_2px_rgba(16,38,31,0.04)]"
           >
             <div className="flex items-center gap-2">
-              <MapIcon className="w-5 h-5 text-blue-400" />
-              <h3 className="text-sm font-black text-blue-300">Laluan Pembelajaran</h3>
+              <MapIcon className="w-5 h-5 text-[#133E30]" />
+              <h3 className="text-sm font-bold text-[#10261F]">Laluan Pembelajaran</h3>
             </div>
-            <p className="text-xs text-stone-300 leading-relaxed">{learningPath.overall_recommendation}</p>
+            <p className="text-xs text-[#3C544B] leading-relaxed">{learningPath.overall_recommendation}</p>
 
             {/* Recommended Topics */}
             {recommendedTopics.length > 0 && (
               <div className="space-y-2 mt-3">
-                <p className="text-[11px] font-black text-stone-400 uppercase tracking-wider">Topik Cadangan:</p>
+                <p className="text-[11px] font-bold text-[#586D65] uppercase tracking-wider">Topik Cadangan:</p>
                 {recommendedTopics.slice(0, 5).map((topic, i) => (
-                  <div key={i} className="flex items-start gap-2 bg-stone-800/40 rounded-xl p-2.5">
-                    <span className={`text-[10px] font-black px-1.5 py-0.5 rounded-full shrink-0 ${
-                      topic.priority === "high" ? "bg-rose-500/20 text-rose-400" : "bg-amber-500/20 text-amber-400"
+                  <div key={i} className="flex items-start gap-2.5 bg-[#F7F8F4] border border-[#DEE3D8] rounded-xl p-3">
+                    <span className={`text-[11px] font-bold shrink-0 ${
+                      topic.priority === "high" ? "text-rose-700" : "text-[#B45309]"
                     }`}>
                       {topic.priority === "high" ? "Utama" : "Sederhana"}
                     </span>
                     <div>
-                      <p className="text-xs font-bold text-stone-200">{topic.subject} → {topic.topic}</p>
-                      <p className="text-[11px] text-stone-400">{topic.reason}</p>
+                      <p className="text-xs font-bold text-[#10261F]">{topic.subject} → {topic.topic}</p>
+                      <p className="text-[11px] text-[#586D65]">{topic.reason}</p>
                     </div>
                   </div>
                 ))}
@@ -197,15 +197,15 @@ export default function DiagnosticResult() {
             {/* Recommended Games */}
             {recommendedGames.length > 0 && (
               <div className="space-y-2 mt-3">
-                <p className="text-[11px] font-black text-stone-400 uppercase tracking-wider flex items-center gap-1">
-                  <Gamepad2 className="w-3 h-3" /> Permainan Cadangan:
+                <p className="text-[11px] font-bold text-[#586D65] uppercase tracking-wider flex items-center gap-1">
+                  <Gamepad2 className="w-3.5 h-3.5" /> Permainan Cadangan:
                 </p>
                 {recommendedGames.slice(0, 3).map((game, i) => (
-                  <div key={i} className="flex items-start gap-2 bg-stone-800/40 rounded-xl p-2.5">
-                    <Gamepad2 className="w-3.5 h-3.5 text-purple-400 shrink-0 mt-0.5" />
+                  <div key={i} className="flex items-start gap-2.5 bg-[#F7F8F4] border border-[#DEE3D8] rounded-xl p-3">
+                    <Gamepad2 className="w-4 h-4 text-[#133E30] shrink-0 mt-0.5" />
                     <div>
-                      <p className="text-xs font-bold text-stone-200 capitalize">{game.game_type.replace(/_/g, " ")}</p>
-                      <p className="text-[11px] text-stone-400">{game.reason}</p>
+                      <p className="text-xs font-bold text-[#10261F] capitalize">{game.game_type.replace(/_/g, " ")}</p>
+                      <p className="text-[11px] text-[#586D65]">{game.reason}</p>
                     </div>
                   </div>
                 ))}
@@ -224,46 +224,46 @@ export default function DiagnosticResult() {
           >
             {/* Multimodal Foundation Profiles */}
             {(analysis.reading_profile || analysis.writing_profile || analysis.numeracy_profile) && (
-              <div className="bg-stone-900/80 border-2 border-purple-500/30 rounded-2xl p-4 space-y-3">
+              <div className="bg-white border border-[#DEE3D8] rounded-2xl p-5 space-y-3 shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
                 <div className="flex items-center gap-2">
-                  <Sparkles className="w-5 h-5 text-purple-400" />
-                  <h3 className="text-sm font-black text-purple-300">Profil Asas Multimodal AI</h3>
+                  <Sparkles className="w-5 h-5 text-[#D97706]" />
+                  <h3 className="text-sm font-bold text-[#10261F]">Profil Asas Multimodal AI</h3>
                 </div>
                 <div className="grid grid-cols-1 gap-3">
                   {analysis.reading_profile && (
-                    <div className="bg-emerald-950/40 border border-emerald-500/20 rounded-xl p-3">
+                    <div className="bg-[#EDF4F0] border border-[#D4E2DA] rounded-xl p-3.5">
                       <div className="flex items-center justify-between mb-1">
-                        <p className="text-xs font-black text-emerald-300">📖 Membaca</p>
-                        <span className="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full">
+                        <p className="text-xs font-bold text-[#133E30]">📖 Membaca</p>
+                        <span className="text-xs font-semibold text-[#133E30]">
                           {analysis.reading_profile.level}
                         </span>
                       </div>
-                      <p className="text-[11px] text-emerald-200/80">✓ {analysis.reading_profile.strength}</p>
-                      <p className="text-[11px] text-amber-200/80">→ {analysis.reading_profile.needs}</p>
+                      <p className="text-xs text-[#10261F]">✓ {analysis.reading_profile.strength}</p>
+                      <p className="text-xs text-[#586D65] mt-0.5">→ {analysis.reading_profile.needs}</p>
                     </div>
                   )}
                   {analysis.writing_profile && (
-                    <div className="bg-blue-950/40 border border-blue-500/20 rounded-xl p-3">
+                    <div className="bg-[#F7F8F4] border border-[#DEE3D8] rounded-xl p-3.5">
                       <div className="flex items-center justify-between mb-1">
-                        <p className="text-xs font-black text-blue-300">✏️ Menulis</p>
-                        <span className="text-[10px] font-bold text-blue-400 bg-blue-500/10 px-2 py-0.5 rounded-full">
+                        <p className="text-xs font-bold text-[#10261F]">✏️ Menulis</p>
+                        <span className="text-xs font-semibold text-[#133E30]">
                           {analysis.writing_profile.level}
                         </span>
                       </div>
-                      <p className="text-[11px] text-blue-200/80">✓ {analysis.writing_profile.strength}</p>
-                      <p className="text-[11px] text-amber-200/80">→ {analysis.writing_profile.needs}</p>
+                      <p className="text-xs text-[#10261F]">✓ {analysis.writing_profile.strength}</p>
+                      <p className="text-xs text-[#586D65] mt-0.5">→ {analysis.writing_profile.needs}</p>
                     </div>
                   )}
                   {analysis.numeracy_profile && (
-                    <div className="bg-amber-950/40 border border-amber-500/20 rounded-xl p-3">
+                    <div className="bg-amber-50 border border-amber-200 rounded-xl p-3.5">
                       <div className="flex items-center justify-between mb-1">
-                        <p className="text-xs font-black text-amber-300">🔢 Mengira</p>
-                        <span className="text-[10px] font-bold text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded-full">
+                        <p className="text-xs font-bold text-[#B45309]">🔢 Mengira</p>
+                        <span className="text-xs font-semibold text-[#B45309]">
                           {analysis.numeracy_profile.level}
                         </span>
                       </div>
-                      <p className="text-[11px] text-amber-200/80">✓ {analysis.numeracy_profile.strength}</p>
-                      <p className="text-[11px] text-amber-200/80">→ {analysis.numeracy_profile.needs}</p>
+                      <p className="text-xs text-[#10261F]">✓ {analysis.numeracy_profile.strength}</p>
+                      <p className="text-xs text-[#586D65] mt-0.5">→ {analysis.numeracy_profile.needs}</p>
                     </div>
                   )}
                 </div>
@@ -271,18 +271,18 @@ export default function DiagnosticResult() {
             )}
             {/* Strengths */}
             {strengths.length > 0 && (
-              <div className="bg-emerald-950/60 border-2 border-emerald-500/30 rounded-2xl p-4 space-y-3">
+              <div className="bg-white border border-[#DEE3D8] rounded-2xl p-5 space-y-3 shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
                 <div className="flex items-center gap-2">
-                  <Sparkles className="w-5 h-5 text-emerald-400" />
-                  <h3 className="text-sm font-black text-emerald-300">Kekuatan Kamu</h3>
+                  <Sparkles className="w-5 h-5 text-emerald-700" />
+                  <h3 className="text-sm font-bold text-[#10261F]">Kekuatan Kamu</h3>
                 </div>
                 <div className="space-y-2">
                   {strengths.map((s, i) => (
                     <div key={i} className="flex items-start gap-2">
-                      <CheckCircle className="w-4 h-4 text-emerald-400 mt-0.5 shrink-0" />
+                      <CheckCircle className="w-4 h-4 text-emerald-700 mt-0.5 shrink-0" />
                       <div>
-                        <p className="text-xs font-bold text-stone-200">{s.skill}</p>
-                        <p className="text-[11px] text-stone-400">{s.description}</p>
+                        <p className="text-xs font-bold text-[#10261F]">{s.skill}</p>
+                        <p className="text-xs text-[#586D65]">{s.description}</p>
                       </div>
                     </div>
                   ))}
@@ -292,18 +292,18 @@ export default function DiagnosticResult() {
 
             {/* Areas to Develop */}
             {weaknesses.length > 0 && (
-              <div className="bg-amber-950/60 border-2 border-amber-500/30 rounded-2xl p-4 space-y-3">
+              <div className="bg-white border border-[#DEE3D8] rounded-2xl p-5 space-y-3 shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
                 <div className="flex items-center gap-2">
-                  <Target className="w-5 h-5 text-amber-400" />
-                  <h3 className="text-sm font-black text-amber-300">Fokus Latihan</h3>
+                  <Target className="w-5 h-5 text-[#D97706]" />
+                  <h3 className="text-sm font-bold text-[#10261F]">Fokus Latihan</h3>
                 </div>
                 <div className="space-y-2">
                   {weaknesses.map((w, i) => (
                     <div key={i} className="flex items-start gap-2">
-                      <Lightbulb className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
+                      <Lightbulb className="w-4 h-4 text-[#D97706] mt-0.5 shrink-0" />
                       <div>
-                        <p className="text-xs font-bold text-stone-200">{w.skill}</p>
-                        <p className="text-[11px] text-stone-400">{w.description}</p>
+                        <p className="text-xs font-bold text-[#10261F]">{w.skill}</p>
+                        <p className="text-xs text-[#586D65]">{w.description}</p>
                       </div>
                     </div>
                   ))}
@@ -313,28 +313,28 @@ export default function DiagnosticResult() {
 
             {/* Recommended Starting Point */}
             {analysis.recommended_starting_point && (
-              <div className="bg-stone-900/80 border-2 border-stone-700 rounded-2xl p-4">
+              <div className="bg-white border border-[#DEE3D8] rounded-2xl p-5 shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
                 <div className="flex items-center gap-2 mb-2">
-                  <Rocket className="w-5 h-5 text-blue-400" />
-                  <h3 className="text-sm font-black text-blue-300">Titik Permulaan Cadangan</h3>
+                  <Rocket className="w-5 h-5 text-[#133E30]" />
+                  <h3 className="text-sm font-bold text-[#10261F]">Titik Permulaan Cadangan</h3>
                 </div>
-                <p className="text-xs text-stone-300 leading-relaxed">{analysis.recommended_starting_point}</p>
+                <p className="text-xs text-[#3C544B] leading-relaxed">{analysis.recommended_starting_point}</p>
               </div>
             )}
 
             {/* Recommended Activities */}
             {activities.length > 0 && (
-              <div className="bg-stone-900/80 border-2 border-stone-700 rounded-2xl p-4 space-y-2">
+              <div className="bg-white border border-[#DEE3D8] rounded-2xl p-5 space-y-2 shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
                 <div className="flex items-center gap-2 mb-1">
-                  <Target className="w-5 h-5 text-emerald-400" />
-                  <h3 className="text-sm font-black text-emerald-300">Aktiviti Cadangan</h3>
+                  <Target className="w-5 h-5 text-[#133E30]" />
+                  <h3 className="text-sm font-bold text-[#10261F]">Aktiviti Cadangan</h3>
                 </div>
                 {activities.map((a, i) => (
-                  <div key={i} className="flex items-start gap-2 bg-stone-800/40 rounded-xl p-2.5">
-                    <span className="text-xs font-black text-stone-500 shrink-0">{i + 1}.</span>
+                  <div key={i} className="flex items-start gap-2 bg-[#F7F8F4] border border-[#DEE3D8] rounded-xl p-3">
+                    <span className="text-xs font-bold text-[#133E30] shrink-0 tabular-metric">{i + 1}.</span>
                     <div>
-                      <p className="text-xs font-bold text-stone-200">{a.activity}</p>
-                      <p className="text-[11px] text-stone-400">{a.purpose}</p>
+                      <p className="text-xs font-bold text-[#10261F]">{a.activity}</p>
+                      <p className="text-xs text-[#586D65]">{a.purpose}</p>
                     </div>
                   </div>
                 ))}
@@ -343,18 +343,18 @@ export default function DiagnosticResult() {
 
             {/* Parent Insight */}
             {analysis.parent_insight && (
-              <div className="bg-gradient-to-br from-purple-950/60 to-indigo-950/60 border-2 border-purple-500/30 rounded-2xl p-4">
+              <div className="bg-[#133E30] text-white border border-[#1A5240] rounded-2xl p-5 shadow-[0_2px_8px_rgba(19,62,48,0.12)]">
                 <div className="flex items-center gap-2 mb-2">
-                  <Heart className="w-5 h-5 text-purple-400" />
-                  <h3 className="text-sm font-black text-purple-300">Mesej untuk Ibu Bapa</h3>
+                  <Heart className="w-5 h-5 text-[#FBBF24]" />
+                  <h3 className="text-sm font-bold text-white">Mesej untuk Ibu Bapa</h3>
                 </div>
-                <p className="text-xs text-stone-300 leading-relaxed">{analysis.parent_insight}</p>
+                <p className="text-xs text-[#E4EFEA] leading-relaxed">{analysis.parent_insight}</p>
               </div>
             )}
           </motion.div>
         ) : (
-          <div className="bg-stone-900/80 border-2 border-stone-700 rounded-2xl p-4 text-center">
-            <p className="text-xs text-stone-400">Analisis AI sedang diproses. Sila semak semula nanti.</p>
+          <div className="bg-white border border-[#DEE3D8] rounded-2xl p-4 text-center">
+            <p className="text-xs text-[#586D65]">Analisis AI sedang diproses. Sila semak semula nanti.</p>
           </div>
         )}
 
@@ -367,12 +367,12 @@ export default function DiagnosticResult() {
         >
           <button
             onClick={() => navigate("/dashboard")}
-            className="w-full h-14 bg-amber-500 hover:bg-amber-400 text-stone-950 font-black text-base rounded-2xl border-b-4 border-amber-700 active:translate-y-1 transition-all flex items-center justify-center gap-2"
+            className="w-full h-12 bg-[#133E30] hover:bg-[#1A5240] text-white font-semibold text-sm rounded-xl transition-colors flex items-center justify-center gap-2"
           >
-            <Rocket className="w-5 h-5" />
+            <Rocket className="w-4 h-4 text-[#FBBF24]" />
             Teroka Sekarang!
           </button>
-          <p className="text-center text-xs text-stone-500">
+          <p className="text-center text-xs text-[#586D65]">
             Suku akan bantu kamu memulakan perjalanan belajar yang sesuai! 🐢
           </p>
         </motion.div>

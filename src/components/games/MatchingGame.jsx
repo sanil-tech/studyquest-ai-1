@@ -84,14 +84,14 @@ export default function MatchingGame({ gameData, onComplete }) {
     <div className="space-y-4">
       {/* Progress bar */}
       <div className="flex items-center gap-2">
-        <div className="flex-1 h-3 bg-stone-200 rounded-full overflow-hidden">
+        <div className="flex-1 h-2.5 bg-[#EFF4F0] rounded-full overflow-hidden border border-[#DEE3D8]">
           <div
-            className="h-full bg-emerald-500 rounded-full transition-all duration-500"
+            className="h-full bg-[#133E30] rounded-full transition-all duration-500"
             style={{ width: `${(matchedKeys.length / pairs.length) * 100}%` }}
           />
         </div>
-        <span className="text-xs font-black text-emerald-700">
-          {matchedKeys.length}/{pairs.length} ✨
+        <span className="text-xs font-bold text-[#133E30] tabular-metric">
+          {matchedKeys.length}/{pairs.length}
         </span>
       </div>
 
@@ -108,17 +108,17 @@ export default function MatchingGame({ gameData, onComplete }) {
                 key={`L-${item.key}`}
                 onClick={() => handleLeftClick(item.key)}
                 disabled={isMatched}
-                className={`w-full p-4 rounded-2xl border-2 text-sm font-black transition-all active:scale-95 min-h-[60px] flex items-center justify-center ${
+                className={`w-full p-4 rounded-xl border-2 text-sm font-semibold transition-colors min-h-[60px] flex items-center justify-center ${
                   isMatched
-                    ? "bg-emerald-100 border-emerald-300 text-emerald-400 opacity-50"
+                    ? "bg-[#EDF4F0] border-[#D4E2DA] text-[#133E30] opacity-60"
                     : isWrong
-                    ? "bg-rose-100 border-rose-400 text-rose-700 animate-pulse"
+                    ? "bg-rose-50 border-rose-300 text-rose-700 animate-pulse"
                     : isSelected
-                    ? "bg-amber-400 border-amber-500 text-stone-900 scale-105 shadow-lg"
-                    : "bg-white border-stone-200 text-stone-700 hover:border-amber-300"
+                    ? "bg-[#133E30] border-[#133E30] text-white shadow-sm"
+                    : "bg-white border-[#DEE3D8] text-[#10261F] hover:border-[#133E30]/50 hover:bg-[#F7F8F4]"
                 }`}
               >
-                {isMatched && <CheckCircle2 className="w-4 h-4 mr-1" />}
+                {isMatched && <CheckCircle2 className="w-4 h-4 mr-1.5" />}
                 {item.text}
               </button>
             );
@@ -135,17 +135,17 @@ export default function MatchingGame({ gameData, onComplete }) {
                 key={`R-${item.key}`}
                 onClick={() => handleRightClick(item.key)}
                 disabled={isMatched || selectedLeft === null}
-                className={`w-full p-4 rounded-2xl border-2 text-sm font-black transition-all active:scale-95 min-h-[60px] flex items-center justify-center ${
+                className={`w-full p-4 rounded-xl border-2 text-sm font-semibold transition-colors min-h-[60px] flex items-center justify-center ${
                   isMatched
-                    ? "bg-emerald-100 border-emerald-300 text-emerald-400 opacity-50"
+                    ? "bg-[#EDF4F0] border-[#D4E2DA] text-[#133E30] opacity-60"
                     : isWrong
-                    ? "bg-rose-100 border-rose-400 text-rose-700 animate-pulse"
+                    ? "bg-rose-50 border-rose-300 text-rose-700 animate-pulse"
                     : selectedLeft !== null
-                    ? "bg-white border-amber-300 text-stone-700 hover:bg-amber-50 cursor-pointer"
-                    : "bg-stone-100 border-stone-200 text-stone-400 cursor-not-allowed"
+                    ? "bg-white border-[#F59E0B] text-[#10261F] hover:bg-amber-50 cursor-pointer"
+                    : "bg-[#F7F8F4] border-[#DEE3D8] text-[#637870] cursor-not-allowed"
                 }`}
               >
-                {isMatched && <CheckCircle2 className="w-4 h-4 mr-1" />}
+                {isMatched && <CheckCircle2 className="w-4 h-4 mr-1.5" />}
                 {item.text}
               </button>
             );
@@ -153,10 +153,10 @@ export default function MatchingGame({ gameData, onComplete }) {
         </div>
       </div>
 
-      <p className="text-center text-xs text-stone-500 font-medium">
+      <p className="text-center text-xs text-[#586D65] font-medium">
         {selectedLeft === null
-          ? "👆 Ketik kad di sebelah kiri untuk mula!"
-          : "Sekarang ketik kad yang sepadan di sebelah kanan!"}
+          ? "Ketik kad di sebelah kiri untuk mula."
+          : "Sekarang ketik kad yang sepadan di sebelah kanan."}
       </p>
     </div>
   );

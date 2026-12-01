@@ -40,62 +40,60 @@ export default function QuizResult({
 
   return (
     <motion.div
-      initial={{ opacity: 0, scale: 0.95 }}
+      initial={{ opacity: 0, scale: 0.96 }}
       animate={{ opacity: 1, scale: 1 }}
-      className="bg-stone-900/95 border-2 border-stone-700/80 rounded-3xl p-6 sm:p-8 shadow-2xl text-center space-y-6 max-w-md mx-auto text-left"
+      className="bg-white border border-[#DEE3D8] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6 max-w-md mx-auto text-left text-[#10261F]"
     >
       {/* Badge Trophy / AI Companion */}
-      <div className="w-20 h-20 mx-auto rounded-3xl bg-gradient-to-tr from-amber-500 via-orange-400 to-lime-400 p-0.5 shadow-xl flex items-center justify-center">
-        <div className="w-full h-full bg-stone-950 rounded-[22px] flex items-center justify-center">
-          {isAdaptive ? (
-            <span className="text-4xl">🧠</span>
-          ) : (
-            <Trophy className={`w-10 h-10 ${isPassed ? "text-amber-400 animate-bounce" : "text-stone-500"}`} />
-          )}
-        </div>
+      <div className="w-16 h-16 mx-auto rounded-2xl bg-[#133E30] border border-[#1E5845] flex items-center justify-center">
+        {isAdaptive ? (
+          <span className="text-3xl">🧠</span>
+        ) : (
+          <Trophy className={`w-8 h-8 ${isPassed ? "text-[#FBBF24]" : "text-[#D6E5DD]"}`} />
+        )}
       </div>
 
       {/* A) SCORE & TITLE CARD */}
       <div className="space-y-1 text-center">
-        <h2 className="text-xl font-black text-white">
+        <h2 className="font-heading text-xl font-bold text-[#10261F]">
           {isAdaptive
-            ? "🧠 Misi AI Personal Selesai! 🎉"
+            ? "Misi AI Personal Selesai"
             : isPassed
-            ? "Misi Berjaya! 🎉"
-            : "Teruskan Usaha! 💪"}
+            ? "Misi Berjaya"
+            : "Teruskan Usaha"}
         </h2>
-        <p className="text-xs font-bold text-stone-400 leading-relaxed">
+        <p className="text-xs sm:text-sm text-[#586D65] leading-relaxed">
           {isAdaptive
             ? "Suku menyediakan latihan ini berdasarkan perkara yang kamu perlu kuasai."
             : completionMessage || `Skor Anda: ${correctCount} daripada ${totalQuestions} soalan betul.`}
         </p>
-        <div className="text-3xl font-black text-amber-300 pt-2">
+        <div className="text-4xl font-heading font-bold text-[#133E30] pt-2 tabular-metric">
           {percentage}%
         </div>
       </div>
 
       {/* REWARDS CARD */}
-      <div className="bg-stone-950/80 rounded-2xl p-4 border border-stone-800 grid grid-cols-2 gap-3 text-center">
-        <div className="flex items-center justify-center gap-2 p-2 bg-emerald-500/10 rounded-xl border border-emerald-500/20">
-          <Leaf className="w-5 h-5 text-emerald-400" />
-          <span className="font-black text-sm text-emerald-300">+{xpEarned} XP</span>
+      <div className="bg-[#F7F8F4] rounded-xl p-3.5 border border-[#DEE3D8] grid grid-cols-2 gap-3 text-center">
+        <div className="flex items-center justify-center gap-2 p-2.5 bg-[#EDF4F0] rounded-lg border border-[#D4E2DA]">
+          <Leaf className="w-4 h-4 text-[#133E30]" />
+          <span className="font-bold text-sm text-[#133E30] tabular-metric">+{xpEarned} XP</span>
         </div>
-        <div className="flex items-center justify-center gap-2 p-2 bg-amber-500/10 rounded-xl border border-amber-500/20">
-          <Coins className="w-5 h-5 text-amber-400" />
-          <span className="font-black text-sm text-amber-300">+{coinsEarned} Syiling</span>
+        <div className="flex items-center justify-center gap-2 p-2.5 bg-amber-50 rounded-lg border border-amber-200">
+          <Coins className="w-4 h-4 text-[#D97706]" />
+          <span className="font-bold text-sm text-[#B45309] tabular-metric">+{coinsEarned} Syiling</span>
         </div>
       </div>
 
       {/* B) SUKU AI FEEDBACK CARD (Mistakes & Misconception Analysis) */}
       {wrongFeedback.length > 0 && (
-        <div className="bg-rose-950/30 border border-rose-500/30 rounded-2xl p-4 space-y-3">
-          <div className="flex items-center gap-2">
+        <div className="bg-rose-50 border border-rose-200 rounded-xl p-4 space-y-3">
+          <div className="flex items-center gap-2.5">
             <span className="text-xl">🐢</span>
             <div>
-              <h3 className="text-xs font-black text-rose-300 uppercase tracking-wider">
+              <h3 className="text-xs font-bold text-rose-800">
                 Maklum Balas Suku AI Coach
               </h3>
-              <p className="text-[11px] text-stone-300 font-bold">
+              <p className="text-xs text-rose-700">
                 Suku jumpa beberapa perkara untuk diperbaiki:
               </p>
             </div>
@@ -103,22 +101,22 @@ export default function QuizResult({
 
           <div className="space-y-2.5 max-h-56 overflow-y-auto pr-1">
             {wrongFeedback.map((item, idx) => (
-              <div key={idx} className="p-3 bg-stone-950/80 rounded-xl border border-rose-500/20 text-xs space-y-1.5">
-                <div className="font-black text-rose-300 flex items-center gap-1.5">
-                  <XCircle className="w-3.5 h-3.5 text-rose-400 shrink-0" />
-                  <span>❌ Konsep: {item.concept}</span>
+              <div key={idx} className="p-3 bg-white rounded-xl border border-rose-200 text-xs space-y-1.5">
+                <div className="font-bold text-rose-800 flex items-center gap-1.5">
+                  <XCircle className="w-3.5 h-3.5 text-rose-700 shrink-0" />
+                  <span>Konsep: {item.concept}</span>
                 </div>
-                <p className="text-[11px] text-stone-300 font-medium leading-relaxed">
-                  <strong className="text-stone-400">Apa yang berlaku:</strong> {item.explanation}
+                <p className="text-xs text-[#3C544B] leading-relaxed">
+                  <strong className="text-[#10261F]">Apa yang berlaku:</strong> {item.explanation}
                 </p>
                 {item.misconception_target && (
-                  <p className="text-[11px] text-amber-200/90 font-medium leading-relaxed">
-                    <strong className="text-amber-400">Kesilapan biasa:</strong> {item.misconception_target}
+                  <p className="text-xs text-[#B45309] leading-relaxed">
+                    <strong>Kesilapan biasa:</strong> {item.misconception_target}
                   </p>
                 )}
                 {item.recommendation && (
-                  <p className="text-[11px] text-cyan-300 font-bold leading-relaxed pt-1 border-t border-stone-800">
-                    💡 <strong>Cadangan Suku:</strong> {item.recommendation}
+                  <p className="text-xs text-[#133E30] font-medium leading-relaxed pt-1 border-t border-[#DEE3D8]">
+                    <strong>Cadangan Suku:</strong> {item.recommendation}
                   </p>
                 )}
               </div>
@@ -129,34 +127,35 @@ export default function QuizResult({
 
       {/* C) MASTERY PROGRESS CARD */}
       {masteryUpdate && (
-        <div className="bg-gradient-to-r from-cyan-950/40 via-stone-950 to-amber-950/40 border border-cyan-500/30 rounded-2xl p-4 space-y-2">
+        <div className="bg-[#EDF4F0] border border-[#D4E2DA] rounded-xl p-4 space-y-2">
           <div className="flex items-center justify-between">
-            <h3 className="text-xs font-black text-cyan-300 flex items-center gap-1.5 uppercase tracking-wider">
-              <TrendingUp className="w-4 h-4 text-cyan-400" /> Perkembangan Kamu
+            <h3 className="text-xs font-bold text-[#133E30] flex items-center gap-1.5">
+              <TrendingUp className="w-4 h-4 text-[#133E30]" />
+              <span>Perkembangan Kamu</span>
             </h3>
-            <span className="text-[10px] font-black px-2 py-0.5 bg-cyan-500/10 text-cyan-300 rounded-full border border-cyan-500/20">
+            <span className="text-xs font-semibold text-[#B45309]">
               {masteryUpdate.change}
             </span>
           </div>
 
-          <div className="flex items-center justify-between text-xs font-black text-white pt-1">
-            <span className="text-stone-400">Penguasaan:</span>
-            <span className="text-amber-300">{masteryUpdate.previous_score}% → {masteryUpdate.new_score}%</span>
+          <div className="flex items-center justify-between text-xs font-semibold pt-1">
+            <span className="text-[#586D65]">Penguasaan</span>
+            <span className="text-[#10261F] tabular-metric">{masteryUpdate.previous_score}% → {masteryUpdate.new_score}%</span>
           </div>
 
-          <div className="flex items-center justify-between text-xs font-black text-white">
-            <span className="text-stone-400">Tahap (TP):</span>
-            <span className="text-cyan-300">{masteryUpdate.tp_before} → {masteryUpdate.tp_after}</span>
+          <div className="flex items-center justify-between text-xs font-semibold">
+            <span className="text-[#586D65]">Tahap (TP)</span>
+            <span className="text-[#133E30] tabular-metric">{masteryUpdate.tp_before} → {masteryUpdate.tp_after}</span>
           </div>
         </div>
       )}
 
       {/* DETAILED QUESTION REVIEW TOGGLE */}
       {detailedResults.length > 0 && (
-        <div className="text-left space-y-2 pt-2 border-t border-stone-800">
+        <div className="text-left space-y-2 pt-2 border-t border-[#DEE3D8]">
           <button
             onClick={() => setShowReview(!showReview)}
-            className="w-full py-2 px-3 bg-stone-800/80 hover:bg-stone-800 text-stone-300 text-xs font-black rounded-xl border border-stone-700 flex items-center justify-between transition-all"
+            className="w-full py-2.5 px-3.5 bg-[#F7F8F4] hover:bg-[#EFF4F0] text-[#10261F] text-xs font-semibold rounded-xl border border-[#DEE3D8] flex items-center justify-between transition-colors"
           >
             <span>Semakan Ringkas ({detailedResults.filter(r => r.is_correct).length}/{detailedResults.length} Betul)</span>
             {showReview ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
@@ -169,22 +168,22 @@ export default function QuizResult({
                   key={res.question_id || idx}
                   className={`p-3 rounded-xl border text-xs space-y-1 ${
                     res.is_correct
-                      ? "bg-emerald-950/40 border-emerald-500/30 text-emerald-200"
-                      : "bg-rose-950/40 border-rose-500/30 text-rose-200"
+                      ? "bg-[#EDF4F0] border-[#D4E2DA] text-[#10261F]"
+                      : "bg-rose-50 border-rose-200 text-rose-900"
                   }`}
                 >
-                  <div className="flex items-center justify-between font-black">
+                  <div className="flex items-center justify-between font-bold">
                     <span>Soalan {idx + 1}</span>
                     <span className="flex items-center gap-1">
                       {res.is_correct ? (
-                        <><CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" /> Betul</>
+                        <><CheckCircle2 className="w-3.5 h-3.5 text-[#133E30]" /> Betul</>
                       ) : (
-                        <><XCircle className="w-3.5 h-3.5 text-rose-400" /> Salah</>
+                        <><XCircle className="w-3.5 h-3.5 text-rose-700" /> Salah</>
                       )}
                     </span>
                   </div>
                   {res.explanation && (
-                    <p className="text-[11px] text-stone-300 font-medium pt-1 border-t border-stone-800/60 mt-1">
+                    <p className="text-xs text-[#3C544B] pt-1 border-t border-[#DEE3D8] mt-1">
                       {res.explanation}
                     </p>
                   )}
@@ -199,16 +198,18 @@ export default function QuizResult({
       <div className="space-y-2.5 pt-2">
         <Button
           onClick={onContinue}
-          className="w-full h-12 bg-amber-400 hover:bg-amber-300 text-stone-950 font-black text-xs rounded-xl border-b-4 border-amber-600 active:translate-y-0.5 transition-all flex items-center justify-center gap-2"
+          className="w-full h-11 bg-[#133E30] hover:bg-[#1A5240] text-white font-semibold text-sm rounded-xl transition-colors flex items-center justify-center gap-2 whitespace-nowrap"
         >
-          Teruskan Pengembaraan <ArrowRight className="w-4 h-4" />
+          <span>Teruskan Pengembaraan</span>
+          <ArrowRight className="w-4 h-4" />
         </Button>
         <Button
           onClick={onRetry}
           variant="outline"
-          className="w-full h-11 border-stone-700 bg-stone-800 hover:bg-stone-700 text-stone-300 font-black text-xs rounded-xl flex items-center justify-center gap-2"
+          className="w-full h-11 border-[#DEE3D8] bg-white hover:bg-[#EFF4F0] text-[#133E30] font-semibold text-sm rounded-xl flex items-center justify-center gap-2 whitespace-nowrap"
         >
-          <RotateCcw className="w-4 h-4" /> Cuba Lagi
+          <RotateCcw className="w-4 h-4" />
+          <span>Cuba Lagi</span>
         </Button>
       </div>
     </motion.div>

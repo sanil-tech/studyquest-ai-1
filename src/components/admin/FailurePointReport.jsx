@@ -7,36 +7,36 @@ const FailurePointReport = ({ error, drillRan, isSuccess }) => {
 
   if (isSuccess && !error) {
     return (
-      <div className="bg-emerald-950/20 border border-emerald-900/50 rounded-3xl p-6 mt-6 flex items-center gap-4">
-        <div className="w-12 h-12 bg-emerald-900/50 rounded-full flex items-center justify-center shrink-0">
-          <CheckCircle className="w-6 h-6 text-emerald-500" />
+      <div className="bg-[#EDF4F0] border border-[#D4E2DA] rounded-2xl p-6 mt-6 flex items-center gap-4">
+        <div className="w-11 h-11 bg-white border border-[#D4E2DA] rounded-xl flex items-center justify-center shrink-0">
+          <CheckCircle className="w-5 h-5 text-[#133E30]" />
         </div>
         <div>
-          <h4 className="text-emerald-400 font-bold">Pipeline Verified</h4>
-          <p className="text-sm text-emerald-500/70">All system handoffs completed successfully. No data dropped.</p>
+          <h4 className="text-[#133E30] font-heading font-bold">Pipeline Verified</h4>
+          <p className="text-sm text-[#3C544B]">All system handoffs completed successfully. No data dropped.</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="bg-rose-950/20 border border-rose-900/50 rounded-3xl p-6 mt-6">
+    <div className="bg-rose-50 border border-rose-200 rounded-2xl p-6 mt-6">
       <div className="flex items-start gap-4 mb-4">
-        <div className="w-12 h-12 bg-rose-900/50 rounded-full flex items-center justify-center shrink-0">
-          <ShieldAlert className="w-6 h-6 text-rose-500" />
+        <div className="w-11 h-11 bg-white border border-rose-200 rounded-xl flex items-center justify-center shrink-0">
+          <ShieldAlert className="w-5 h-5 text-rose-700" />
         </div>
         <div>
-          <h4 className="text-rose-400 font-bold text-lg">E2E Pipeline Failure Detected</h4>
-          <p className="text-sm text-rose-300/70 mt-1">The end-to-end validation service caught an unhandled exception during the simulated handoff between services.</p>
+          <h4 className="text-rose-900 font-heading font-bold text-lg">E2E Pipeline Failure Detected</h4>
+          <p className="text-sm text-rose-800 mt-1">The end-to-end validation service caught an unhandled exception during the simulated handoff between services.</p>
         </div>
       </div>
       
-      <div className="bg-stone-950 border border-stone-800 p-4 rounded-xl font-mono text-sm text-rose-300">
-        {"> "}{error}
+      <div className="bg-white border border-rose-200 p-4 rounded-xl font-mono text-sm text-rose-800">
+        {error}
       </div>
 
       <div className="mt-4 flex gap-3">
-        <button className="bg-stone-900 hover:bg-stone-800 text-stone-300 px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 border border-stone-700 transition-colors">
+        <button className="bg-white hover:bg-[#EFF4F0] text-[#133E30] px-4 py-2 rounded-xl text-sm font-semibold flex items-center gap-2 border border-[#DEE3D8] transition-colors whitespace-nowrap">
           <Wrench className="w-4 h-4" /> Create Bug Ticket
         </button>
       </div>

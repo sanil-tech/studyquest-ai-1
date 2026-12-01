@@ -5,7 +5,7 @@ import { useAuth } from "@/lib/AuthContext";
 import { useViewMode } from "@/lib/ViewModeContext";
 import {
   Home, BookOpen, Trophy, Wallet, Bell, Users, Gift, CheckSquare,
-  Menu, X, ChevronLeft, LogOut, UserRound, Moon, User, Crown, Award,
+  Menu, X, ChevronLeft, LogOut, UserRound, Lock, User, Crown, Award,
   Lightbulb, Map, BarChart3, Sparkles, FileBarChart
 } from "lucide-react";
 import BottomNav from "@/components/layout/BottomNav";
@@ -23,9 +23,9 @@ const studentNav = [
 const parentNav = [
   { path: "/parent", icon: Home, label: "Utama" },
   { path: "/parent/children", icon: Users, label: "Anak" },
-  { path: "/parent/report", icon: FileBarChart, label: "Laporan" },
   { path: "/parent/rewards", icon: Gift, label: "Ganjaran" },
   { path: "/parent/approvals", icon: CheckSquare, label: "Kelulusan" },
+  { path: "/parent/tips", icon: Lightbulb, label: "Panduan" },
 ];
 
 const teacherNav = [
@@ -45,8 +45,10 @@ const PAGE_TITLES = [
   { prefix: "/friends", title: "Rakan Belajar" },
   { prefix: "/missions", title: "Misi Harian" },
   { prefix: "/notifications", title: "Notifikasi" },
+  { prefix: "/premium", title: "Pelan Premium" },
   { prefix: "/parent/children", title: "Urus Akaun Anak" },
-  { prefix: "/parent/report", title: "Laporan Akademik" },
+  { prefix: "/parent/child", title: "Profil Anak" },
+  { prefix: "/parent/billing", title: "Pelan & Langganan" },
   { prefix: "/parent/rewards", title: "Ganjaran Anak" },
   { prefix: "/parent/approvals", title: "Kelulusan Ganjaran" },
   { prefix: "/parent/tips", title: "Panduan Ibu Bapa" },
@@ -68,10 +70,11 @@ export default function AppLayout() {
 
   useEffect(() => {
     if (!user) return;
-    base44.entities.Notification.filter({ user_id: user.id, read: false })
+    const targetNotifUserId = (activeViewMode === "child_mode" && selectedChildProfile?.id) ? selectedChildProfile.id : user.id;
+    base44.entities.Notification.filter({ user_id: targetNotifUserId, read: false })
       .then((n) => setUnreadCount(n.length))
       .catch(() => {});
-  }, [user, location]);
+  }, [user, activeViewMode, selectedChildProfile?.id, location]);
 
   const effectiveRole = String(user?.app_role || user?.role || "").toLowerCase();
   const isParent = effectiveRole === "parent";
@@ -84,7 +87,7 @@ export default function AppLayout() {
 
   // Navigation menu: teacher nav on teacher portal, parent nav in parent mode, student nav otherwise
   const nav = (isTeacher || (isAdmin && isTeacherRoute))
-    ? teacherNav
+    ? (isAdmin ? teacherNav : teacherNav.filter((item) => item.path !== "/admin/content-studio"))
     : (isParent && !isChildMode)
       ? parentNav
       : studentNav;
@@ -105,7 +108,9 @@ export default function AppLayout() {
       ? "Portal Guru"
       : isParent
         ? "Portal Ibu Bapa"
-        : "Murid";
+        : isAdmin
+          ? "Pentadbir"
+          : "Murid";
 
   const currentSectionTitle =
     PAGE_TITLES.find((entry) => location.pathname.startsWith(entry.prefix))?.title || "StudyQuest";
@@ -113,14 +118,16 @@ export default function AppLayout() {
   // Route guard: preserve strict parent vs student isolation without blocking teacher/admin routes
   useEffect(() => {
     if (!user) return;
-    const studentPaths = ["/dashboard", "/study", "/quiz", "/wallet", "/rewards", "/lessons", "/lesson", "/leaderboard", "/achievements", "/friends", "/missions"];
-    const parentPaths = ["/parent"];
+    const studentPaths = ["/dashboard", "/study", "/quiz", "/wallet", "/rewards", "/lessons", "/lesson", "/leaderboard", "/achievements", "/friends", "/missions", "/diagnostic"];
+    const parentPaths = ["/parent", "/premium"];
 
     const onStudentPath = studentPaths.some((p) => location.pathname.startsWith(p));
     const onParentPath = parentPaths.some((p) => location.pathname.startsWith(p));
 
     if (isParent && onStudentPath && !isChildMode) {
       navigate("/parent", { replace: true });
+    } else if (isParent && isChildMode && onParentPath) {
+      navigate("/dashboard", { replace: true });
     } else if (!isParent && !isAdmin && onParentPath) {
       navigate(isTeacher ? "/teacher" : "/dashboard", { replace: true });
     }
@@ -171,13 +178,13 @@ export default function AppLayout() {
     if (isChildMode) {
       return (
         <button
-          onClick={returnToParentMode}
+          onClick={() => returnToParentMode("/parent")}
           className={`inline-flex items-center justify-center gap-2 font-semibold text-[#133E30] bg-[#EDF4F0] hover:bg-[#DFECE5] rounded-xl border border-[#C6DDD1] transition-colors whitespace-nowrap shrink-0 ${
             compact ? "px-3 py-1.5 text-xs min-h-[36px]" : "px-4 py-2.5 text-xs w-full min-h-[42px]"
           }`}
         >
-          <Moon className="w-3.5 h-3.5 shrink-0" />
-          <span>{compact ? "Mod Penjaga" : "Kembali ke Mod Ibu Bapa"}</span>
+          <Lock className="w-3.5 h-3.5 shrink-0" />
+          <span>{compact ? "Mod Penjaga" : "Buka Mod Ibu Bapa"}</span>
         </button>
       );
     }
@@ -223,10 +230,10 @@ export default function AppLayout() {
       </nav>
 
       {/* Secondary contextual section */}
-      {!(isTeacher || (isAdmin && isTeacherRoute)) && (
+      {!(isTeacher || (isAdmin && isTeacherRoute)) ? (
         <div className="pt-4 mt-4 border-t border-[#E6EBE1] space-y-1">
           <p className="px-3.5 pb-1 text-[11px] font-semibold uppercase tracking-wider text-[#748A82]">
-            {!isParent || isChildMode ? "Eksplorasi" : "Rujukan"}
+            {!isParent || isChildMode ? "Eksplorasi" : "Akaun & Langganan"}
           </p>
           {(!isParent || isChildMode) ? (
             <>
@@ -257,16 +264,16 @@ export default function AppLayout() {
           ) : (
             <>
               <Link
-                to="/parent/tips"
+                to="/parent/billing"
                 onClick={onNavigate}
                 className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors whitespace-nowrap ${
-                  location.pathname === "/parent/tips"
+                  location.pathname === "/parent/billing"
                     ? "bg-[#EDF4F0] text-[#133E30] font-semibold"
                     : "text-[#536961] hover:bg-[#EFF4F0] hover:text-[#10261F]"
                 }`}
               >
-                <Lightbulb className="w-[18px] h-[18px] shrink-0 text-[#D97706]" />
-                <span>Tips Ibu Bapa</span>
+                <FileBarChart className="w-[18px] h-[18px] shrink-0 text-[#D97706]" />
+                <span>Pelan &amp; Langganan</span>
               </Link>
               <Link
                 to="/parent/profile"
@@ -283,79 +290,53 @@ export default function AppLayout() {
             </>
           )}
         </div>
+      ) : isAdmin && (
+        <div className="pt-4 mt-4 border-t border-[#E6EBE1] space-y-1">
+          <p className="px-3.5 pb-1 text-[11px] font-semibold uppercase tracking-wider text-[#748A82]">
+            Pentadbir
+          </p>
+          <Link
+            to="/admin"
+            onClick={onNavigate}
+            className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-[#536961] hover:bg-[#EFF4F0] hover:text-[#10261F] transition-colors whitespace-nowrap"
+          >
+            <Crown className="w-[18px] h-[18px] shrink-0 text-[#D97706]" />
+            <span>Papan Pentadbir</span>
+          </Link>
+        </div>
       )}
     </>
   );
 
-  // Use cohesive dark studio chrome when inside Teacher Portal
-  const isDarkWorkspace = isTeacherRoute;
-
   return (
-    <div
-      className={`flex h-screen overflow-hidden font-body ${
-        isDarkWorkspace ? "bg-[#0B1210] text-[#F1F5F2]" : "bg-[#F7F8F4] text-[#10261F]"
-      }`}
-    >
+    <div className="flex h-screen overflow-hidden font-body bg-[#F7F8F4] text-[#10261F]">
       {/* DESKTOP SIDEBAR */}
       <aside
-        className={`hidden md:flex flex-col z-20 transition-all duration-200 ease-out border-r ${
-          isDarkWorkspace
-            ? "bg-[#101916] border-[#1F2E29]"
-            : "bg-white border-[#DEE3D8]"
-        } ${isDesktopSidebarOpen ? "w-64" : "w-0 -translate-x-full border-r-0 overflow-hidden"}`}
+        className={`hidden md:flex flex-col z-20 transition-all duration-200 ease-out border-r bg-white border-[#DEE3D8] ${
+          isDesktopSidebarOpen ? "w-64" : "w-0 -translate-x-full border-r-0 overflow-hidden"
+        }`}
       >
         <div className="p-5 flex-1 overflow-y-auto flex flex-col">
           <div className="flex items-center justify-between mb-7">
             <Link to={homePath} className="focus:outline-none">
-              <BrandMark
-                variant={isDarkWorkspace ? "dark" : "light"}
-                subtitle={roleLabel}
-              />
+              <BrandMark variant="light" subtitle={roleLabel} />
             </Link>
           </div>
 
-          {isDarkWorkspace ? (
-            <nav className="space-y-1 flex-1" aria-label="Navigasi guru">
-              {nav.map((item) => {
-                const active = isPathActive(item.path);
-                return (
-                  <Link
-                    key={item.path}
-                    to={item.path}
-                    className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-colors whitespace-nowrap ${
-                      active
-                        ? "bg-[#1A3B2F] text-[#F4F7F4] border border-[#2A5948]"
-                        : "text-[#95ABA3] hover:bg-[#16231F] hover:text-white"
-                    }`}
-                  >
-                    <item.icon className={`w-[18px] h-[18px] shrink-0 ${active ? "text-[#F59E0B]" : "text-[#6D857D]"}`} />
-                    <span>{item.label}</span>
-                  </Link>
-                );
-              })}
-            </nav>
-          ) : (
-            renderSidebarLinks()
-          )}
+          {renderSidebarLinks()}
 
           {/* Sidebar Footer Actions */}
-          <div
-            className={`mt-5 pt-4 border-t space-y-2 ${
-              isDarkWorkspace ? "border-[#1F2E29]" : "border-[#E6EBE1]"
-            }`}
-          >
+          <div className="mt-5 pt-4 border-t border-[#E6EBE1] space-y-2">
             {renderSwitchModeButton()}
-            <button
-              onClick={handleLogout}
-              className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors w-full whitespace-nowrap ${
-                isDarkWorkspace
-                  ? "text-[#9AB0A8] hover:bg-[#1E2B27] hover:text-rose-300"
-                  : "text-[#63766F] hover:bg-rose-50 hover:text-rose-700"
-              }`}
-            >
-              <LogOut className="w-[18px] h-[18px] shrink-0" />
-              <span>Log Keluar</span>
-            </button>
+            {!isChildMode && (
+              <button
+                onClick={handleLogout}
+                className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors w-full whitespace-nowrap text-[#63766F] hover:bg-rose-50 hover:text-rose-700"
+              >
+                <LogOut className="w-[18px] h-[18px] shrink-0" />
+                <span>Log Keluar</span>
+              </button>
+            )}
           </div>
         </div>
       </aside>
@@ -363,7 +344,7 @@ export default function AppLayout() {
       {/* MOBILE SIDEBAR DRAWER */}
       {isMobileMenuOpen && (
         <div
-          className="md:hidden fixed inset-0 bg-[#0B1210]/40 backdrop-blur-[2px] z-[60]"
+          className="md:hidden fixed inset-0 bg-[#10261F]/40 backdrop-blur-[2px] z-[60]"
           onClick={() => setIsMobileMenuOpen(false)}
         />
       )}
@@ -390,39 +371,31 @@ export default function AppLayout() {
 
         <div className="p-4 border-t border-[#E6EBE1] space-y-2">
           {renderSwitchModeButton()}
-          <button
-            onClick={() => {
-              setIsMobileMenuOpen(false);
-              handleLogout();
-            }}
-            className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-[#63766F] hover:bg-rose-50 hover:text-rose-700 transition-colors w-full"
-          >
-            <LogOut className="w-[18px] h-[18px]" />
-            <span>Log Keluar</span>
-          </button>
+          {!isChildMode && (
+            <button
+              onClick={() => {
+                setIsMobileMenuOpen(false);
+                handleLogout();
+              }}
+              className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-[#63766F] hover:bg-rose-50 hover:text-rose-700 transition-colors w-full"
+            >
+              <LogOut className="w-[18px] h-[18px]" />
+              <span>Log Keluar</span>
+            </button>
+          )}
         </div>
       </aside>
 
       {/* MAIN CONTENT VIEWPORT */}
       <div className="flex-1 flex flex-col overflow-hidden relative min-w-0">
-        {/* 3-Zone Top Bar */}
-        <header
-          className={`h-16 px-4 md:px-6 border-b flex items-center justify-between gap-4 z-30 shrink-0 ${
-            isDarkWorkspace
-              ? "bg-[#101916]/95 border-[#1F2E29] backdrop-blur-md"
-              : "bg-white/95 border-[#DEE3D8] backdrop-blur-md"
-          }`}
-        >
+        {/* Unified 3-Zone Top Bar */}
+        <header className="h-16 px-4 md:px-6 border-b flex items-center justify-between gap-4 z-30 shrink-0 bg-white/95 border-[#DEE3D8] backdrop-blur-md">
           {/* Zone 1: Navigation Trigger + Contextual Title */}
           <div className="flex items-center gap-3 min-w-0">
             <button
               onClick={() => setIsDesktopSidebarOpen(!isDesktopSidebarOpen)}
               aria-label={isDesktopSidebarOpen ? "Sembunyikan menu sisi" : "Buka menu sisi"}
-              className={`hidden md:inline-flex items-center justify-center w-9 h-9 rounded-lg border transition-colors shrink-0 ${
-                isDarkWorkspace
-                  ? "border-[#253630] text-[#95ABA3] hover:bg-[#182621] hover:text-white"
-                  : "border-[#DEE3D8] text-[#4C635B] hover:bg-[#F1F5F1] hover:text-[#10261F]"
-              }`}
+              className="hidden md:inline-flex items-center justify-center w-9 h-9 rounded-lg border border-[#DEE3D8] text-[#4C635B] hover:bg-[#F1F5F1] hover:text-[#10261F] transition-colors shrink-0"
             >
               {isDesktopSidebarOpen ? <ChevronLeft className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
@@ -430,11 +403,7 @@ export default function AppLayout() {
             <button
               onClick={() => setIsMobileMenuOpen(true)}
               aria-label="Buka menu navigasi"
-              className={`md:hidden inline-flex items-center justify-center w-9 h-9 -ml-1 rounded-lg transition-colors shrink-0 ${
-                isDarkWorkspace
-                  ? "text-[#95ABA3] hover:bg-[#182621]"
-                  : "text-[#133E30] hover:bg-[#EFF4F0]"
-              }`}
+              className="md:hidden inline-flex items-center justify-center w-9 h-9 -ml-1 rounded-lg text-[#133E30] hover:bg-[#EFF4F0] transition-colors shrink-0"
             >
               <Menu className="w-5 h-5" />
             </button>
@@ -442,22 +411,14 @@ export default function AppLayout() {
             <div className="flex items-center gap-2.5 min-w-0">
               {!isDesktopSidebarOpen && (
                 <div className="hidden md:block shrink-0">
-                  <BrandMark compact variant={isDarkWorkspace ? "dark" : "light"} />
+                  <BrandMark compact variant="light" />
                 </div>
               )}
               <div className="min-w-0">
-                <p
-                  className={`font-heading font-bold text-sm sm:text-base tracking-tight truncate ${
-                    isDarkWorkspace ? "text-[#F4F7F4]" : "text-[#10261F]"
-                  }`}
-                >
+                <p className="font-heading font-bold text-sm sm:text-base tracking-tight truncate text-[#10261F]">
                   {currentSectionTitle}
                 </p>
-                <p
-                  className={`hidden sm:block text-[11px] font-medium truncate ${
-                    isDarkWorkspace ? "text-[#7F988F]" : "text-[#637870]"
-                  }`}
-                >
+                <p className="hidden sm:block text-[11px] font-medium truncate text-[#637870]">
                   StudyQuest · {roleLabel}
                 </p>
               </div>
@@ -487,26 +448,14 @@ export default function AppLayout() {
 
             <Link
               to={isParent && !isChildMode ? "/parent/profile" : "/profile"}
-              className={`flex items-center gap-2.5 pl-1 pr-2 py-1 rounded-xl transition-colors shrink-0 ${
-                isDarkWorkspace
-                  ? "hover:bg-[#172420]"
-                  : "hover:bg-[#F2F5F0]"
-              }`}
+              className="flex items-center gap-2.5 pl-1 pr-2 py-1 rounded-xl transition-colors shrink-0 hover:bg-[#F2F5F0]"
             >
               <RenderAvatar className="w-8 h-8" />
               <div className="hidden md:block text-left min-w-0">
-                <p
-                  className={`text-xs font-semibold leading-tight max-w-[132px] truncate ${
-                    isDarkWorkspace ? "text-[#EFF4F0]" : "text-[#10261F]"
-                  }`}
-                >
+                <p className="text-xs font-semibold leading-tight max-w-[132px] truncate text-[#10261F]">
                   {displayProfileName}
                 </p>
-                <p
-                  className={`text-[11px] leading-tight mt-0.5 ${
-                    isDarkWorkspace ? "text-[#87A097]" : "text-[#627870]"
-                  }`}
-                >
+                <p className="text-[11px] leading-tight mt-0.5 text-[#627870]">
                   {roleLabel}
                 </p>
               </div>
@@ -521,7 +470,7 @@ export default function AppLayout() {
         </main>
       </div>
 
-      {!isTeacherRoute && <BottomNav nav={nav} />}
+      <BottomNav nav={nav} />
     </div>
   );
 }

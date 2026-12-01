@@ -24,55 +24,51 @@ const LoginPage = ({ onLoginSuccess, onNavigateRegister }) => {
   };
 
   return (
-    <div className="min-h-screen bg-stone-950 flex flex-col items-center justify-center p-4 text-stone-100 font-sans relative overflow-hidden">
-      {/* Background Decor */}
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-indigo-500/20 rounded-full blur-[100px] pointer-events-none" />
-      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-emerald-500/10 rounded-full blur-[100px] pointer-events-none" />
-
+    <div className="min-h-screen bg-[#F7F8F4] flex flex-col items-center justify-center p-4 text-[#10261F] relative">
       <div className="w-full max-w-md relative z-10">
         <div className="text-center mb-8">
-          <h1 className="text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-emerald-400 tracking-tight">
+          <h1 className="font-heading text-3xl sm:text-4xl font-bold text-[#133E30] tracking-tight">
             StudyQuest
           </h1>
-          <p className="text-stone-400 mt-2 font-medium">Platform Pembelajaran Pintar Malaysia</p>
+          <p className="text-[#586D65] mt-1.5 text-sm font-medium">Platform Pembelajaran Pintar Malaysia</p>
         </div>
 
-        <div className="bg-stone-900/80 backdrop-blur-xl border border-stone-800 rounded-3xl p-8 shadow-2xl">
-          <h2 className="text-2xl font-bold text-white mb-6">Log Masuk Ibu Bapa</h2>
+        <div className="bg-white border border-[#DEE3D8] rounded-2xl p-6 sm:p-8 shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
+          <h2 className="font-heading text-xl font-bold text-[#10261F] mb-6">Log Masuk Ibu Bapa</h2>
 
           {error && (
-            <div className="mb-6 p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 flex items-center gap-3 text-rose-400 text-sm font-medium">
+            <div className="mb-6 p-4 rounded-xl bg-rose-50 border border-rose-200 flex items-center gap-3 text-rose-700 text-sm font-medium">
               <AlertCircle className="w-5 h-5 shrink-0" />
               {error}
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="space-y-5">
+          <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-xs font-bold text-stone-400 uppercase tracking-wider mb-2">E-mel</label>
+              <label className="block text-xs font-semibold text-[#3C544B] mb-1.5">E-mel</label>
               <div className="relative">
-                <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-stone-500" />
+                <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#586D65]" />
                 <input 
                   type="email"
                   required
                   value={email}
                   onChange={e => setEmail(e.target.value)}
-                  className="w-full bg-stone-950 border border-stone-800 rounded-xl py-3 pl-12 pr-4 text-white focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all"
+                  className="w-full bg-[#F7F8F4] border border-[#DEE3D8] rounded-xl py-2.5 pl-10 pr-4 text-[#10261F] placeholder:text-[#637870] focus:outline-none focus:border-[#133E30] focus:ring-2 focus:ring-[#133E30]/15 transition-colors"
                   placeholder="anda@email.com"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-stone-400 uppercase tracking-wider mb-2">Kata Laluan</label>
+              <label className="block text-xs font-semibold text-[#3C544B] mb-1.5">Kata Laluan</label>
               <div className="relative">
-                <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-stone-500" />
+                <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#586D65]" />
                 <input 
                   type="password"
                   required
                   value={password}
                   onChange={e => setPassword(e.target.value)}
-                  className="w-full bg-stone-950 border border-stone-800 rounded-xl py-3 pl-12 pr-4 text-white focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all"
+                  className="w-full bg-[#F7F8F4] border border-[#DEE3D8] rounded-xl py-2.5 pl-10 pr-4 text-[#10261F] placeholder:text-[#637870] focus:outline-none focus:border-[#133E30] focus:ring-2 focus:ring-[#133E30]/15 transition-colors"
                   placeholder="••••••••"
                 />
               </div>
@@ -81,16 +77,16 @@ const LoginPage = ({ onLoginSuccess, onNavigateRegister }) => {
             <button 
               type="submit"
               disabled={isLoading}
-              className="w-full mt-6 bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-4 rounded-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+              className="w-full mt-4 bg-[#133E30] hover:bg-[#1A5240] text-white font-semibold py-3 rounded-xl transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 whitespace-nowrap"
             >
-              {isLoading ? "Menyemak..." : "Log Masuk"} <LogIn className="w-5 h-5" />
+              {isLoading ? "Menyemak..." : "Log Masuk"} <LogIn className="w-4 h-4" />
             </button>
           </form>
 
-          <div className="mt-8 text-center border-t border-stone-800 pt-6">
-            <p className="text-stone-400 text-sm">
+          <div className="mt-6 text-center border-t border-[#DEE3D8] pt-5">
+            <p className="text-[#586D65] text-sm">
               Belum ada akaun?{' '}
-              <button onClick={onNavigateRegister} className="text-indigo-400 hover:text-indigo-300 font-bold">
+              <button onClick={onNavigateRegister} className="text-[#133E30] hover:text-[#1A5240] font-semibold">
                 Daftar Sekarang
               </button>
             </p>

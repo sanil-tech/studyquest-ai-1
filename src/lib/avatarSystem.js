@@ -1,36 +1,41 @@
-// Avatar Evolution System for StudyQuest — Subject Mascot Companions
-// Each school subject has a mascot creature that evolves through 10 stages based on XP.
-// Students choose a companion that grows alongside their learning journey.
+// Avatar Evolution & Real-Life RPG Companion System for StudyQuest
+// Each school subject has an illustrated RPG guardian companion that grows through 10 stages based on XP
+// and derives real-life RPG attributes (INT, DEX, VIT, WIS) from authentic student study activity.
 
-// === Unified Evolution System ===
-// All creatures share the same 10-level progression: Bayi → Pelajar → Master → Lagenda
-// Same stage names, emojis, and XP thresholds across ALL creatures for consistency.
-// Each level's emoji is visually distinct to show clear upgrade progression.
+import numerixImg from "@/assets/images/rpg_mascot_numerix_owl_1796126330314.jpg";
+import lexisImg from "@/assets/images/rpg_mascot_lexis_fox_1796126329001.jpg";
+import sparkyImg from "@/assets/images/rpg_mascot_sparky_mouse_1796126330030.jpg";
+import shelldonImg from "@/assets/images/rpg_mascot_shelldon_turtle_1796126331012.jpg";
+import skylerImg from "@/assets/images/rpg_mascot_skyler_eagle_1796126330859.jpg";
+import rimauImg from "@/assets/images/rpg_mascot_rimau_tiger_1796126331413.jpg";
+
+// === Unified 10-Stage Evolution System ===
+// Bayi (1-3) → Pelajar (4-6) → Master (7-9) → Lagenda (10)
 
 const STAGE_DEFS = [
   { stage: 1, name: "Telur Misteri", xpRequired: 0, emoji: "🥚", tier: "bayi", animation: "bounce" },
   { stage: 2, name: "Baru Menetas", xpRequired: 120, emoji: "🐣", tier: "bayi", animation: "bounce" },
-  { stage: 3, name: "Anak Comel", xpRequired: 350, emoji: "🐾", tier: "bayi", animation: "wiggle" },
+  { stage: 3, name: "Perantis Rimba", xpRequired: 350, emoji: "🐾", tier: "bayi", animation: "wiggle" },
   { stage: 4, name: "Penjelajah", xpRequired: 700, emoji: "✨", tier: "pelajar", animation: "float" },
   { stage: 5, name: "Pelajar Rajin", xpRequired: 1200, emoji: "📚", tier: "pelajar", animation: "pulse" },
   { stage: 6, name: "Pakar Muda", xpRequired: 2000, emoji: "🌟", tier: "pelajar", animation: "swing" },
   { stage: 7, name: "Sarjana", xpRequired: 3000, emoji: "🔮", tier: "master", animation: "pulse" },
   { stage: 8, name: "Master Ilmu", xpRequired: 4500, emoji: "💫", tier: "master", animation: "wiggle" },
-  { stage: 9, name: "Profesor", xpRequired: 6500, emoji: "🎓", tier: "master", animation: "pulse" },
+  { stage: 9, name: "Profesor Agung", xpRequired: 6500, emoji: "🎓", tier: "master", animation: "pulse" },
   { stage: 10, name: "Raja Penjaga", xpRequired: 9000, emoji: "👑", tier: "lagenda", animation: "pulse" },
 ];
 
 const STAGE_DESCS = [
-  "Telur ajaib {c} menanti di {h}.",
-  "{c} menetas! {t} mula terbentuk.",
-  "{c} mula belajar asas {s}.",
-  "{c} meneroka dunia {s} dengan penuh semangat!",
-  "{c} menguasai asas {s}.",
-  "{c} mahir kemahiran {s} baharu!",
-  "{c} menjadi bijak dan dipercayai.",
-  "{c} mencapai penguasaan tinggi {s}!",
-  "{c} dikenali sebagai sarjana {s} agung.",
-  "{c} menjadi legenda {s} Hutan Ilmu!",
+  "Telur penjaga {c} menyimpan potensi {s} di {h}.",
+  "{c} menetas! {t} mula bersinar dengan tenaga ilmu.",
+  "{c} melangkah sebagai perantis {s} yang berdisiplin.",
+  "{c} meneroka dunia {s} bersama peralatan penjelajah!",
+  "{c} menguasai kemahiran asas {s} dengan mantap.",
+  "{c} membuktikan kepakaran baharu dalam arena {s}!",
+  "{c} diiktiraf sebagai sarjana bijak di Hutan Ilmu.",
+  "{c} mencapai penguasaan tinggi dalam cabang {s}!",
+  "{c} membimbing penjelajah muda dengan hikmah {s}.",
+  "{c} dinobatkan sebagai Raja Penjaga {s} Hutan Ilmu!",
 ];
 
 const buildStages = (creature, subject, habitat, trait) =>
@@ -44,100 +49,154 @@ const buildStages = (creature, subject, habitat, trait) =>
   }));
 
 export const STAGE_TIERS = {
-  bayi: { label: "Bayi", color: "text-slate-500", bg: "bg-slate-50", border: "border-slate-200", ring: "ring-slate-300" },
-  pelajar: { label: "Pelajar", color: "text-blue-600", bg: "bg-blue-50", border: "border-blue-200", ring: "ring-blue-300" },
-  master: { label: "Master", color: "text-purple-600", bg: "bg-purple-50", border: "border-purple-200", ring: "ring-purple-300" },
-  lagenda: { label: "Lagenda", color: "text-amber-600", bg: "bg-amber-50", border: "border-amber-300", ring: "ring-amber-400" },
+  bayi: {
+    label: "Perantis",
+    color: "text-[#4C6058]",
+    bg: "bg-[#F7F8F4]",
+    border: "border-[#DEE3D8]",
+    ring: "ring-[#D4E2DA]",
+  },
+  pelajar: {
+    label: "Penjelajah",
+    color: "text-[#133E30]",
+    bg: "bg-[#EDF4F0]",
+    border: "border-[#BFD7CA]",
+    ring: "ring-[#8BB5A2]",
+  },
+  master: {
+    label: "Sarjana",
+    color: "text-[#0F5132]",
+    bg: "bg-[#E6F4EC]",
+    border: "border-[#99CBB4]",
+    ring: "ring-[#133E30]",
+  },
+  lagenda: {
+    label: "Lagenda",
+    color: "text-[#92400E]",
+    bg: "bg-[#FEF6E7]",
+    border: "border-[#F5D08A]",
+    ring: "ring-[#F59E0B]",
+  },
 };
 
 export const CREATURES = [
   {
     id: "mat",
     name: "Numerix",
-    title: "Penjaga Nombor Ajaib",
+    title: "Penjaga Nombor Arkana",
+    rpgClass: "Sarjana Arkana",
+    primaryStat: "INT",
+    statBonusLabel: "+4 INT (Kebijaksanaan)",
     subject: "Matematik",
     subjectIcon: "📐",
     emoji: "🦉",
-    bgGradient: "from-indigo-100 to-blue-100",
-    borderColor: "border-indigo-300",
-    textColor: "text-indigo-700",
-    imageUrl: "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/8f8d9b0dd_generated_image.png",
-    description: "Burung hantu bijak yang menguasai nombor dan logik. Setiap soal matematik membuatnya semakin bijak!",
-    stages: buildStages("Numerix", "matematik", "sarang pokok nombor", "Mata besar"),
+    accentHex: "#133E30",
+    glowRgba: "rgba(19, 62, 48, 0.42)",
+    bgGradient: "from-[#EDF4F0] to-[#F7F8F4]",
+    borderColor: "border-[#B9D3C5]",
+    textColor: "text-[#133E30]",
+    imageUrl: numerixImg,
+    description: "Burung hantu cendekiawan dengan kompas emas dan jubah zamrud. Setiap latihan nombor mempertajamkan kuasa arkana logiknya.",
+    stages: buildStages("Numerix", "matematik", "menara astrolab", "Bulu zamrud keemasan"),
   },
   {
     id: "lex",
     name: "Lexis",
-    title: "Penjaga Kata Ajaib",
+    title: "Pengembara Kata Rimba",
+    rpgClass: "Pengembara Kata",
+    primaryStat: "DEX",
+    statBonusLabel: "+4 DEX (Ketepatan)",
     subject: "Bahasa Inggeris",
     subjectIcon: "📖",
     emoji: "🦊",
-    bgGradient: "from-pink-100 to-rose-100",
-    borderColor: "border-pink-300",
-    textColor: "text-pink-700",
-    imageUrl: "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/fd809905a_generated_image.png",
-    description: "Rubah yang bijak dan pantas. Menguasai perkataan dan cerita Inggeris dengan setiap pelajaran!",
-    stages: buildStages("Lexis", "bahasa Inggeris", "rak buku lama", "Telinga tajam"),
+    accentHex: "#B45309",
+    glowRgba: "rgba(217, 119, 6, 0.42)",
+    bgGradient: "from-[#FEF6E7] to-[#F7F8F4]",
+    borderColor: "border-[#E9D19B]",
+    textColor: "text-[#92400E]",
+    imageUrl: lexisImg,
+    description: "Rubah lincah berselendang pengembara dengan gulungan kata purba. Kepantasan dan ketepatannya meningkat pada setiap bacaan.",
+    stages: buildStages("Lexis", "bahasa Inggeris", "perpustakaan rimba", "Telinga peka"),
   },
   {
     id: "atom",
     name: "Sparky",
-    title: "Penjaga Sains Ajaib",
+    title: "Alkemis Sains Rimba",
+    rpgClass: "Alkemis Rimba",
+    primaryStat: "INT",
+    statBonusLabel: "+4 INT (Kebijaksanaan)",
     subject: "Sains",
     subjectIcon: "🔬",
     emoji: "🐭",
-    bgGradient: "from-emerald-100 to-teal-100",
-    borderColor: "border-emerald-300",
-    textColor: "text-emerald-700",
-    imageUrl: "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/916bbea18_generated_image.png",
-    description: "Tikus makmal yang sentiasa ingin tahu. Setiap eksperimen menjadikannya saintis yang lebih hebat!",
-    stages: buildStages("Sparky", "sains", "makmal rahsia", "Hidung kecil"),
+    accentHex: "#0F766E",
+    glowRgba: "rgba(15, 118, 110, 0.42)",
+    bgGradient: "from-[#E8F5F3] to-[#F7F8F4]",
+    borderColor: "border-[#B2D8D2]",
+    textColor: "text-[#115E59]",
+    imageUrl: sparkyImg,
+    description: "Tikus makmal bergogel tembaga yang mencipta ramuan cahaya botani. Setiap eksperimen membuka penemuan sains baharu.",
+    stages: buildStages("Sparky", "sains", "makmal botani", "Gogel alkemis"),
   },
   {
     id: "krono",
     name: "Shelldon",
-    title: "Penjaga Masa Ajaib",
+    title: "Penjaga Kronikel Zaman",
+    rpgClass: "Penjaga Masa",
+    primaryStat: "VIT",
+    statBonusLabel: "+4 VIT (Disiplin)",
     subject: "Sejarah",
     subjectIcon: "🏛️",
     emoji: "🐢",
-    bgGradient: "from-amber-100 to-yellow-100",
-    borderColor: "border-amber-300",
-    textColor: "text-amber-700",
-    imageUrl: "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/b94af0be0_generated_image.png",
-    description: "Penyu kuno yang menyimpan memori semua zaman. Setiap fakta sejarah menguatkan cengkerangnya!",
-    stages: buildStages("Shelldon", "sejarah", "runtuhan kuil kuno", "Cengkerang kuat"),
+    accentHex: "#92400E",
+    glowRgba: "rgba(180, 83, 9, 0.4)",
+    bgGradient: "from-[#F5F1E6] to-[#F7F8F4]",
+    borderColor: "border-[#DDD1B3]",
+    textColor: "text-[#78350F]",
+    imageUrl: shelldonImg,
+    description: "Penyu kuno bercengkerang ukiran emas yang memelihara ketekunan masa. Konsistensi belajar harian menguatkan perisainya.",
+    stages: buildStages("Shelldon", "sejarah", "kuil kronikel purba", "Cengkerang berukir emas"),
   },
   {
     id: "atlas",
     name: "Skyler",
-    title: "Penjaga Bumi Ajaib",
+    title: "Peninjau Langit & Peta",
+    rpgClass: "Peninjau Langit",
+    primaryStat: "DEX",
+    statBonusLabel: "+4 DEX (Ketepatan)",
     subject: "Geografi",
     subjectIcon: "🌍",
     emoji: "🦅",
-    bgGradient: "from-blue-100 to-cyan-100",
-    borderColor: "border-blue-300",
-    textColor: "text-blue-700",
-    imageUrl: "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/0d9224b7e_generated_image.png",
-    description: "Helang yang suka meneroka. Setiap tempat baharu di dunia mengembangkan sayapnya lebih luas!",
-    stages: buildStages("Skyler", "geografi", "sarang gunung tinggi", "Sayap lebar"),
+    accentHex: "#1D4ED8",
+    glowRgba: "rgba(37, 99, 235, 0.36)",
+    bgGradient: "from-[#EDF3FA] to-[#F7F8F4]",
+    borderColor: "border-[#BFD2EA]",
+    textColor: "text-[#1E3A8A]",
+    imageUrl: skylerImg,
+    description: "Helang peninjau berperisai kulit dengan kompas langit. Pandangannya yang tajam memetakan seluruh benua ilmu.",
+    stages: buildStages("Skyler", "geografi", "puncak banjaran tinggi", "Sayap perisai langit"),
   },
   {
     id: "sastera",
     name: "Rimau",
-    title: "Penjaga Bahasa Ajaib",
+    title: "Kesatria Bahasa & Sastera",
+    rpgClass: "Kesatria Harimau",
+    primaryStat: "WIS",
+    statBonusLabel: "+4 WIS (Hikmah)",
     subject: "Bahasa Melayu",
     subjectIcon: "🇲🇾",
     emoji: "🐯",
-    bgGradient: "from-violet-100 to-purple-100",
-    borderColor: "border-violet-300",
-    textColor: "text-violet-700",
-    imageUrl: "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/1a4f2c870_generated_image.png",
-    description: "Harimau bangsawan yang menjaga bahasa Melayu. Setiap pantun dan sajak menguatkan roar-nya!",
-    stages: buildStages("Rimau", "bahasa Melayu", "gua sastera kuno", "Belang gagah"),
+    accentHex: "#133E30",
+    glowRgba: "rgba(245, 158, 11, 0.45)",
+    bgGradient: "from-[#EDF4F0] to-[#FEF8EB]",
+    borderColor: "border-[#C5D8CE]",
+    textColor: "text-[#10261F]",
+    imageUrl: rimauImg,
+    description: "Harimau bangsawan berkerongsang songket emas yang memartabatkan warisan bahasa. Setiap karangan dan kuiz menyalakan hikmahnya.",
+    stages: buildStages("Rimau", "bahasa Melayu", "balai sastera emas", "Belang kesatria diraja"),
   },
 ];
 
-// Shop Items — accessories students can buy with Syiling Emas and equip
+// Shop Items — RPG accessories students can buy with Syiling Emas and equip
 export const AVATAR_ITEMS = [
   { id: "hat_grad", slot: "hat", name: "Topi Graduasi", emoji: "🎓", price: 50, description: "Untuk makhluk yang bijak!" },
   { id: "hat_crown", slot: "hat", name: "Mahkota Diraja", emoji: "👑", price: 100, description: "Lambang keagungan!" },
@@ -208,8 +267,8 @@ export const parseEquippedItems = (raw) => {
 // Position for equipped item overlays on the avatar
 export const getItemPosition = (slot) => {
   switch (slot) {
-    case "hat": return { top: "-4px", left: "50%", transform: "translateX(-50%)" };
-    case "glasses": return { top: "28%", left: "50%", transform: "translateX(-50%)" };
+    case "hat": return { top: "-6px", left: "50%", transform: "translateX(-50%)" };
+    case "glasses": return { top: "24%", left: "50%", transform: "translateX(-50%)" };
     case "accessory": return { bottom: "-4px", right: "-4px" };
     default: return { top: "0", right: "0" };
   }
@@ -218,22 +277,114 @@ export const getItemPosition = (slot) => {
 // Framer Motion animation variants
 export const getAnimationProps = (animationName) => {
   const animations = {
-    bounce: { y: [0, -8, 0] },
-    wiggle: { rotate: [-5, 5, -5, 0] },
-    pulse: { scale: [1, 1.05, 1] },
-    float: { y: [0, -6, 0] },
-    swing: { rotate: [0, 8, -8, 0] },
+    bounce: { y: [0, -6, 0] },
+    wiggle: { rotate: [-3, 3, -3, 0] },
+    pulse: { scale: [1, 1.03, 1] },
+    float: { y: [0, -5, 0] },
+    swing: { rotate: [0, 4, -4, 0] },
   };
   const transitions = {
-    bounce: { repeat: Infinity, duration: 1.5, ease: "easeInOut" },
-    wiggle: { repeat: Infinity, duration: 2, ease: "easeInOut" },
-    pulse: { repeat: Infinity, duration: 2, ease: "easeInOut" },
-    float: { repeat: Infinity, duration: 3, ease: "easeInOut" },
-    swing: { repeat: Infinity, duration: 2.5, ease: "easeInOut" },
+    bounce: { repeat: Infinity, duration: 2.2, ease: "easeInOut" },
+    wiggle: { repeat: Infinity, duration: 2.5, ease: "easeInOut" },
+    pulse: { repeat: Infinity, duration: 2.6, ease: "easeInOut" },
+    float: { repeat: Infinity, duration: 3.2, ease: "easeInOut" },
+    swing: { repeat: Infinity, duration: 2.8, ease: "easeInOut" },
   };
   return {
-    animate: animations[animationName] || animations.bounce,
-    transition: transitions[animationName] || transitions.bounce,
+    animate: animations[animationName] || animations.float,
+    transition: transitions[animationName] || transitions.float,
+  };
+};
+
+// === Real-Life RPG Attribute Engine ===
+// Transparently computes INT, DEX, VIT, WIS from authentic study records (XP, quizzes, streak, study minutes, KSSR mastery, and equipped gear).
+export const computeRpgAttributes = ({
+  xp = 0,
+  level = 1,
+  streakDays = 0,
+  quizzes = [],
+  sessions = [],
+  kssrSummary = {},
+  creatureId = "mat",
+  equippedItems = {},
+} = {}) => {
+  const creature = getCreatureById(creatureId);
+  const safeQuizzes = Array.isArray(quizzes) ? quizzes : [];
+  const safeSessions = Array.isArray(sessions) ? sessions : [];
+
+  const avgQuizScore = safeQuizzes.length > 0
+    ? safeQuizzes.reduce((sum, q) => sum + (Number(q?.score) || 0), 0) / safeQuizzes.length
+    : Math.round((Number(kssrSummary?.average_ewma) || 0) * 100);
+
+  const totalMinutes = safeSessions.reduce((sum, s) => sum + (Number(s?.duration_minutes) || 0), 0);
+  const masteredSkills = Number(kssrSummary?.total_skills || kssrSummary?.mastered_count || 0);
+  const equippedCount = Object.values(equippedItems || {}).filter(Boolean).length;
+
+  const intValue = Math.min(
+    99,
+    8 + Math.floor(xp / 120) + Math.max(0, level - 1) * 3 + (creature.primaryStat === "INT" ? 4 : 0) + (equippedItems?.hat ? 3 : 0)
+  );
+  const dexValue = Math.min(
+    99,
+    8 + Math.round(avgQuizScore * 0.45) + Math.min(20, safeQuizzes.length * 2) + (creature.primaryStat === "DEX" ? 4 : 0) + (equippedItems?.glasses ? 3 : 0)
+  );
+  const vitValue = Math.min(
+    99,
+    8 + streakDays * 4 + Math.min(30, Math.floor(totalMinutes / 10)) + Math.min(12, safeSessions.length * 2) + (creature.primaryStat === "VIT" ? 4 : 0) + (equippedItems?.accessory ? 3 : 0)
+  );
+  const wisValue = Math.min(
+    99,
+    8 + Math.max(0, level - 1) * 4 + Math.min(35, masteredSkills * 3) + equippedCount * 3 + (creature.primaryStat === "WIS" ? 4 : 0)
+  );
+
+  const stats = [
+    {
+      code: "INT",
+      label: "Kebijaksanaan",
+      value: intValue,
+      percent: Math.min(100, intValue),
+      sourceHint: `${xp.toLocaleString()} XP · Tahap ${level}`,
+      accent: "#133E30",
+    },
+    {
+      code: "DEX",
+      label: "Ketepatan",
+      value: dexValue,
+      percent: Math.min(100, dexValue),
+      sourceHint: safeQuizzes.length > 0 ? `Purata ${Math.round(avgQuizScore)}%` : "Selesaikan kuiz pertama",
+      accent: "#B45309",
+    },
+    {
+      code: "VIT",
+      label: "Disiplin",
+      value: vitValue,
+      percent: Math.min(100, vitValue),
+      sourceHint: `${streakDays} hari berturut · ${totalMinutes} min`,
+      accent: "#0F766E",
+    },
+    {
+      code: "WIS",
+      label: "Hikmah",
+      value: wisValue,
+      percent: Math.min(100, wisValue),
+      sourceHint: `${masteredSkills} kemahiran · ${equippedCount} kelengkapan`,
+      accent: "#1D4ED8",
+    },
+  ];
+
+  const powerRating = intValue + dexValue + vitValue + wisValue;
+
+  let rankTitle = "Perantis Hutan Ilmu";
+  if (level >= 15 || xp >= 6500) rankTitle = "Lagenda Penjaga Agung";
+  else if (level >= 10 || xp >= 3000) rankTitle = "Sarjana Diraja";
+  else if (level >= 6 || xp >= 1200) rankTitle = "Kesatria Penjelajah";
+  else if (level >= 3 || xp >= 350) rankTitle = "Penjelajah Muda";
+
+  return {
+    stats,
+    powerRating,
+    rankTitle,
+    equippedCount,
   };
 };
 

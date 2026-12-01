@@ -129,11 +129,11 @@ export default function ContentHierarchy({ onSelect }) {
     }
   }, [selected.version]);
 
-  const selectClass = "w-full rounded-lg border border-input bg-background px-3 py-2 text-sm";
+  const selectClass = "w-full rounded-xl border border-[#DEE3D8] bg-white px-3 py-2 text-sm text-[#10261F] focus:outline-none focus:border-[#133E30]";
 
   const stage = (label, value, items, key, displayField = "name") => (
     <div className="flex-1 min-w-[140px]">
-      <Label className="text-xs font-semibold text-muted-foreground mb-1 block">{label}</Label>
+      <Label className="text-xs font-semibold text-[#586D65] mb-1 block">{label}</Label>
       <select
         className={selectClass}
         value={value}
@@ -150,7 +150,7 @@ export default function ContentHierarchy({ onSelect }) {
 
   return (
     <div className="space-y-3">
-      <div className="flex items-center gap-2 text-sm font-heading font-bold text-primary">
+      <div className="flex items-center gap-2 text-sm font-heading font-bold text-[#133E30]">
         <Layers className="w-4 h-4" /> Hierarki Kandungan
       </div>
       <div className="flex flex-wrap gap-3">
@@ -162,30 +162,30 @@ export default function ContentHierarchy({ onSelect }) {
         {stage("Versi", selected.version, versions, "version", "version_number")}
       </div>
       {selected.topic && lessons.length === 0 && (
-        <div className="flex items-center gap-2 p-3 rounded-lg bg-amber-50 border border-amber-200">
-          <p className="text-xs text-amber-700 flex-1">
+        <div className="flex items-center gap-3 p-3 rounded-xl bg-amber-50 border border-amber-200">
+          <p className="text-xs text-amber-900 flex-1">
             Belum ada pelajaran untuk topik ini. Cipta pelajaran baru untuk mula menjana kandungan.
           </p>
-          <Button size="sm" onClick={handleCreateLesson} disabled={!!creating}>
+          <Button size="sm" onClick={handleCreateLesson} disabled={!!creating} className="bg-[#133E30] hover:bg-[#1A5240] text-white rounded-xl font-semibold whitespace-nowrap shrink-0">
             {creating === "lesson" ? <Loader2 className="w-3.5 h-3.5 animate-spin mr-1" /> : <Plus className="w-3.5 h-3.5 mr-1" />}
             Cipta Pelajaran
           </Button>
         </div>
       )}
       {selected.lesson && lessons.length > 0 && versions.length === 0 && (
-        <div className="flex items-center gap-2 p-3 rounded-lg bg-amber-50 border border-amber-200">
-          <p className="text-xs text-amber-700 flex-1">
+        <div className="flex items-center gap-3 p-3 rounded-xl bg-amber-50 border border-amber-200">
+          <p className="text-xs text-amber-900 flex-1">
             Belum ada versi untuk pelajaran ini. Cipta versi draf baru.
           </p>
-          <Button size="sm" onClick={handleCreateVersion} disabled={!!creating}>
+          <Button size="sm" onClick={handleCreateVersion} disabled={!!creating} className="bg-[#133E30] hover:bg-[#1A5240] text-white rounded-xl font-semibold whitespace-nowrap shrink-0">
             {creating === "version" ? <Loader2 className="w-3.5 h-3.5 animate-spin mr-1" /> : <Plus className="w-3.5 h-3.5 mr-1" />}
             Cipta Versi
           </Button>
         </div>
       )}
       {selected.version && (
-        <div className="flex items-center gap-1 text-xs text-emerald-600 font-semibold">
-          <ChevronRight className="w-3 h-3" /> Versi dipilih — kandungan tersedia di bawah
+        <div className="flex items-center gap-1 text-xs text-[#133E30] font-semibold">
+          <ChevronRight className="w-3.5 h-3.5" /> Versi dipilih — kandungan tersedia di bawah
         </div>
       )}
     </div>

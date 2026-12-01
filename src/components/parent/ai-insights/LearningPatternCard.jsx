@@ -15,22 +15,23 @@ export default function LearningPatternCard({ report }) {
   if (!pattern) return null;
 
   return (
-    <InsightCard icon={Brain} title="Corak Pembelajaran" accentColor="bg-purple-100 text-purple-600">
+    <InsightCard icon={Brain} title="Corak Pembelajaran" accentColor="bg-[#EDF4F0] text-[#133E30]">
       <div className="space-y-2">
         {pattern.pattern_type && (
-          <span className="inline-block px-2.5 py-1 bg-purple-50 rounded-full text-[10px] font-black text-purple-700 border border-purple-100">
+          <p className="text-xs font-bold text-[#133E30]">
             {pattern.pattern_type}
-          </span>
+          </p>
         )}
         {pattern.evidence && (
-          <p className="text-xs text-slate-600 font-medium leading-relaxed">{pattern.evidence}</p>
+          <p className="text-xs text-[#3C544B] font-medium leading-relaxed">{pattern.evidence}</p>
         )}
         {pattern.preferred_activities?.length > 0 && (
-          <div className="flex flex-wrap gap-1.5 mt-1">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 pt-1 text-xs text-[#586D65] font-medium">
             {pattern.preferred_activities.map((act, i) => (
-              <span key={i} className="text-[10px] bg-slate-100 px-2 py-0.5 rounded-full text-slate-600 font-bold">
-                ✓ {act}
-              </span>
+              <React.Fragment key={i}>
+                {i > 0 && <span aria-hidden="true">·</span>}
+                <span>✓ {act}</span>
+              </React.Fragment>
             ))}
           </div>
         )}

@@ -15,15 +15,15 @@ const ContentFactoryDashboard = () => {
   };
 
   return (
-    <div className="min-h-screen bg-stone-950 p-4 md:p-8 font-sans">
+    <div className="min-h-screen bg-[#F7F8F4] text-[#10261F] p-4 md:p-8 font-sans">
       <div className="max-w-7xl mx-auto space-y-6">
         
         {/* Header */}
-        <div>
-          <h1 className="text-3xl font-black text-white flex items-center gap-3">
-            <Factory className="w-8 h-8 text-indigo-500" /> Content Factory Pipeline
+        <div className="pb-4 border-b border-[#DEE3D8]">
+          <h1 className="text-3xl font-heading font-bold text-[#10261F] flex items-center gap-3">
+            <Factory className="w-7 h-7 text-[#133E30]" /> Content Factory Pipeline
           </h1>
-          <p className="text-stone-400 mt-1">Automated curriculum generation, quality control, and publishing workflow.</p>
+          <p className="text-[#586D65] mt-1">Automated curriculum generation, quality control, and publishing workflow.</p>
         </div>
 
         {/* Top: Gap Analysis (Updates automatically when queues change) */}

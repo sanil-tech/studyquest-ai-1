@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { Link } from "react-router-dom";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Loader2, Trash2, BookOpen } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -13,6 +13,7 @@ import {
   SelectValue
 } from "@/components/ui/select";
 import { useToast } from "@/components/ui/use-toast";
+import BrandMark from "@/components/BrandMark";
 
 const FORM_LEVELS = [
   "All Levels", "Standard 1", "Standard 2", "Standard 3",
@@ -48,7 +49,7 @@ export default function TextbookUpload() {
       setLessons(les || []);
     } catch (err) {
       toast({
-        title: "Load failed",
+        title: "Gagal memuatkan data",
         description: err.message,
         variant: "destructive"
       });
@@ -63,7 +64,7 @@ export default function TextbookUpload() {
 
   const handleUpload = async () => {
     if (!title || !subjectId) {
-      toast({ title: "Missing fields", variant: "destructive" });
+      toast({ title: "Sila lengkapkan tajuk dan subjek", variant: "destructive" });
       return;
     }
 
@@ -78,7 +79,7 @@ export default function TextbookUpload() {
         parsed = JSON.parse(lessonJson);
       } catch {
         toast({
-          title: "Invalid JSON format",
+          title: "Format JSON tidak sah",
           variant: "destructive"
         });
         return;
@@ -89,14 +90,11 @@ export default function TextbookUpload() {
         subject_id: subjectId,
         subject_name: subject?.name || "",
         form_level: formLevel,
-
-        // SAFE + EXTENSIBLE STRUCTURE
         lesson_json: JSON.stringify(parsed),
-
         created_by: user.id
       });
 
-      toast({ title: "Lesson saved 📚" });
+      toast({ title: "Rujukan berjaya disimpan" });
 
       setTitle("");
       setSubjectId("");
@@ -111,7 +109,7 @@ export default function TextbookUpload() {
 
     } catch (err) {
       toast({
-        title: "Save failed",
+        title: "Gagal menyimpan",
         description: err.message,
         variant: "destructive"
       });
@@ -123,125 +121,161 @@ export default function TextbookUpload() {
   const handleDelete = async (id) => {
     try {
       await base44.entities.Lesson.delete(id);
-
-      // optimistic UI update (FAST UX)
       setLessons(prev => prev.filter(l => l.id !== id));
-
-      toast({ title: "Deleted" });
+      toast({ title: "Rekod dipadam" });
     } catch (err) {
       toast({
-        title: "Delete failed",
+        title: "Gagal memadam",
         description: err.message,
         variant: "destructive"
       });
     }
   };
 
-  if (loading) {
-    return (
-      <div className="p-10 text-center">
-        Loading...
-      </div>
-    );
-  }
-
   return (
-    <div className="max-w-3xl mx-auto p-4 space-y-6">
+    <div className="min-h-screen bg-[#F7F8F4] text-[#10261F] font-body pb-16">
+      <header className="bg-white/95 border-b border-[#DEE3D8] backdrop-blur-md sticky top-0 z-30">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <Link
+              to="/admin"
+              aria-label="Kembali ke Papan Pentadbir"
+              className="p-2 rounded-lg text-[#586D65] hover:text-[#10261F] hover:bg-[#EFF4F0] transition-colors"
+            >
+              <ArrowLeft className="w-4 h-4" />
+            </Link>
+            <BrandMark variant="light" subtitle="Muat Naik Buku Teks" />
+          </div>
 
-      {/* HEADER */}
-      <div className="flex items-center gap-3">
-        <Link to="/">
-          <ArrowLeft />
-        </Link>
-        <h1 className="font-bold text-lg">Lesson Studio</h1>
-      </div>
-
-      {/* FORM */}
-      <div className="bg-white p-5 rounded-xl border space-y-4">
-
-        <div>
-          <Label>Title</Label>
-          <Input value={title} onChange={e => setTitle(e.target.value)} />
-        </div>
-
-        <div>
-          <Label>Subject</Label>
-          <Select value={subjectId} onValueChange={setSubjectId}>
-            <SelectTrigger>
-              <SelectValue placeholder="Select subject" />
-            </SelectTrigger>
-            <SelectContent>
-              {subjects.map(s => (
-                <SelectItem key={s.id} value={s.id}>
-                  {s.name}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
-
-        <div>
-          <Label>Form Level</Label>
-          <Select value={formLevel} onValueChange={setFormLevel}>
-            <SelectTrigger>
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              {FORM_LEVELS.map(l => (
-                <SelectItem key={l} value={l}>{l}</SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
-
-        <div>
-          <Label>Lesson JSON</Label>
-          <textarea
-            className="w-full border p-2 rounded-md h-40 text-xs"
-            value={lessonJson}
-            onChange={e => setLessonJson(e.target.value)}
-          />
-        </div>
-
-        <Button
-          onClick={handleUpload}
-          disabled={uploading}
-          className="w-full"
-        >
-          {uploading ? "Saving..." : "Save Lesson"}
-        </Button>
-      </div>
-
-      {/* LIST */}
-      <div className="space-y-3">
-        {lessons.length === 0 && (
-          <p className="text-sm text-gray-400 text-center">
-            No lessons yet
-          </p>
-        )}
-
-        {lessons.map(l => (
-          <div
-            key={l.id}
-            className="border p-3 rounded-lg flex justify-between items-center"
+          <Link
+            to="/admin/content-studio"
+            className="text-xs font-semibold text-[#133E30] hover:underline whitespace-nowrap"
           >
-            <div>
-              <p className="font-medium">{l.title}</p>
-              <p className="text-xs text-gray-500">
-                {l.subject_name}
-              </p>
+            Buka Studio Kandungan
+          </Link>
+        </div>
+      </header>
+
+      <main className="max-w-4xl mx-auto px-4 sm:px-6 py-7 space-y-6">
+        <div>
+          <h1 className="font-heading text-2xl font-extrabold text-[#10261F]">
+            Import Rujukan Buku Teks
+          </h1>
+          <p className="text-sm text-[#586D65] mt-1">
+            Muat naik kandungan rujukan JSON untuk memperkaya pustaka subjek KSSR &amp; KSSM.
+          </p>
+        </div>
+
+        {loading ? (
+          <div className="flex justify-center py-16">
+            <Loader2 className="w-7 h-7 text-[#133E30] animate-spin" />
+          </div>
+        ) : (
+          <>
+            <div className="bg-white p-6 rounded-2xl border border-[#DEE3D8] shadow-[0_1px_2px_rgba(16,38,31,0.04)] space-y-4">
+              <div className="space-y-1.5">
+                <Label className="text-xs font-semibold text-[#3C544B]">Tajuk Rujukan</Label>
+                <Input
+                  value={title}
+                  onChange={e => setTitle(e.target.value)}
+                  placeholder="Contoh: Matematik Tahun 1 — Nombor Bulat"
+                  className="bg-[#F7F8F4] border-[#DEE3D8] focus:border-[#133E30] rounded-xl"
+                />
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="space-y-1.5">
+                  <Label className="text-xs font-semibold text-[#3C544B]">Subjek</Label>
+                  <Select value={subjectId} onValueChange={setSubjectId}>
+                    <SelectTrigger className="bg-[#F7F8F4] border-[#DEE3D8] rounded-xl">
+                      <SelectValue placeholder="Pilih subjek" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {subjects.map(s => (
+                        <SelectItem key={s.id} value={s.id}>
+                          {s.name}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                <div className="space-y-1.5">
+                  <Label className="text-xs font-semibold text-[#3C544B]">Tahap / Tingkatan</Label>
+                  <Select value={formLevel} onValueChange={setFormLevel}>
+                    <SelectTrigger className="bg-[#F7F8F4] border-[#DEE3D8] rounded-xl">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {FORM_LEVELS.map(l => (
+                        <SelectItem key={l} value={l}>{l}</SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+              </div>
+
+              <div className="space-y-1.5">
+                <Label className="text-xs font-semibold text-[#3C544B]">Kandungan JSON Pelajaran</Label>
+                <textarea
+                  className="w-full bg-[#F7F8F4] border border-[#DEE3D8] focus:border-[#133E30] outline-none p-3 rounded-xl h-44 text-xs font-mono text-[#10261F]"
+                  value={lessonJson}
+                  onChange={e => setLessonJson(e.target.value)}
+                />
+              </div>
+
+              <Button
+                onClick={handleUpload}
+                disabled={uploading}
+                className="w-full h-11 bg-[#133E30] hover:bg-[#1A5240] text-white font-semibold rounded-xl"
+              >
+                {uploading ? "Menyimpan..." : "Simpan Rujukan Pelajaran"}
+              </Button>
             </div>
 
-            <Button
-              onClick={() => handleDelete(l.id)}
-              variant="destructive"
-            >
-              Delete
-            </Button>
-          </div>
-        ))}
-      </div>
+            <div className="bg-white border border-[#DEE3D8] rounded-2xl overflow-hidden shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
+              <div className="px-5 py-4 border-b border-[#E6EBE1] flex items-center justify-between">
+                <h2 className="font-heading text-sm font-bold text-[#10261F] flex items-center gap-2">
+                  <BookOpen className="w-4 h-4 text-[#133E30]" />
+                  Senarai Rekod Pelajaran ({lessons.length})
+                </h2>
+              </div>
 
+              {lessons.length === 0 ? (
+                <p className="text-sm text-[#586D65] py-10 text-center">
+                  Tiada rekod pelajaran buat masa ini.
+                </p>
+              ) : (
+                <div className="divide-y divide-[#E6EBE1]">
+                  {lessons.map(l => (
+                    <div
+                      key={l.id}
+                      className="px-5 py-3.5 flex justify-between items-center gap-4 hover:bg-[#F7F8F4] transition-colors"
+                    >
+                      <div className="min-w-0">
+                        <p className="font-semibold text-sm text-[#10261F] truncate">{l.title || l.topic_name || "Tanpa Tajuk"}</p>
+                        <p className="text-xs text-[#586D65]">
+                          {l.subject_name || "Subjek"} · {l.form_level || l.year_level || "Semua Tahap"}
+                        </p>
+                      </div>
+
+                      <Button
+                        onClick={() => handleDelete(l.id)}
+                        variant="outline"
+                        size="sm"
+                        className="border-rose-200 text-rose-700 hover:bg-rose-50 rounded-xl shrink-0"
+                      >
+                        <Trash2 className="w-3.5 h-3.5 mr-1.5" />
+                        Padam
+                      </Button>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </>
+        )}
+      </main>
     </div>
   );
 }

@@ -26,29 +26,29 @@ const PilotLaunchChecklist = () => {
   const canLaunch = Object.values(readiness).every(item => item.status === 'PASS');
 
   return (
-    <div className="min-h-screen bg-stone-950 p-4 md:p-8 font-sans">
+    <div className="min-h-screen bg-[#F7F8F4] text-[#10261F] p-4 md:p-8 font-sans">
       <div className="max-w-7xl mx-auto space-y-6">
         
         {/* Header */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
           <div>
-            <h1 className="text-3xl font-black text-white flex items-center gap-3">
-              <Rocket className="w-8 h-8 text-amber-500" /> Production Readiness
+            <h1 className="text-3xl font-heading font-bold text-[#10261F] flex items-center gap-3">
+              <Rocket className="w-8 h-8 text-[#133E30]" /> Production Readiness
             </h1>
-            <p className="text-stone-400 mt-1">Final validation layer prior to real-world deployment.</p>
+            <p className="text-[#586D65] mt-1">Final validation layer prior to real-world deployment.</p>
           </div>
           
           <div className="flex gap-4">
             {readinessItems.map(item => (
               <div key={item.key} className="flex flex-col items-center group relative cursor-help">
                 <div className={`w-8 h-8 rounded-full flex items-center justify-center border ${
-                  item.data.status === 'PASS' ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30' : 'bg-amber-500/20 text-amber-400 border-amber-500/30'
+                  item.data.status === 'PASS' ? 'bg-[#EDF4F0] text-[#133E30] border-[#D4E2DA]' : 'bg-amber-50 text-amber-800 border-amber-200'
                 }`}>
                   {React.cloneElement(item.icon, { className: "w-4 h-4" })}
                 </div>
                 {/* Tooltip */}
-                <div className="absolute top-full mt-2 w-48 p-2 bg-stone-900 border border-stone-800 rounded shadow-xl text-xs text-stone-300 opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity z-50">
-                  <div className="font-bold text-white mb-1">{item.label}</div>
+                <div className="absolute top-full mt-2 w-48 p-2.5 bg-white border border-[#DEE3D8] rounded-xl shadow-md text-xs text-[#3C544B] opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity z-50">
+                  <div className="font-bold text-[#10261F] mb-1">{item.label}</div>
                   {item.data.detail}
                 </div>
               </div>
@@ -71,18 +71,18 @@ const PilotLaunchChecklist = () => {
           <div className="space-y-6">
             <LessonPreviewTester />
 
-            <div className="bg-stone-900 border border-stone-800 rounded-3xl p-6">
-              <h3 className="text-lg font-black text-white mb-4">Go / No-Go Decision</h3>
-              <p className="text-sm text-stone-400 mb-6">
+            <div className="bg-white border border-[#DEE3D8] rounded-2xl p-6 shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
+              <h3 className="text-lg font-heading font-bold text-[#10261F] mb-4">Go / No-Go Decision</h3>
+              <p className="text-sm text-[#586D65] mb-6">
                 Pilot launch requires all subsystems to report a PASS state. Warnings must be acknowledged by administration.
               </p>
               
               <button
                 disabled={!canLaunch}
-                className={`w-full py-4 rounded-xl font-black uppercase tracking-wider flex items-center justify-center gap-2 transition-all ${
+                className={`w-full py-3.5 px-4 rounded-xl font-semibold flex items-center justify-center gap-2 transition-colors whitespace-nowrap ${
                   canLaunch
-                    ? 'bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-400 text-white shadow-[0_0_30px_rgba(245,158,11,0.3)] scale-105'
-                    : 'bg-stone-800 text-stone-500 cursor-not-allowed'
+                    ? 'bg-[#133E30] hover:bg-[#1A5240] text-white'
+                    : 'bg-[#EAEFE7] text-[#637870] cursor-not-allowed'
                 }`}
               >
                 <Rocket className="w-5 h-5" />

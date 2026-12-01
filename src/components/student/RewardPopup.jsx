@@ -18,28 +18,28 @@ const RewardPopup = ({ rewards, onClose }) => {
   if (!rewards && !visible) return null;
 
   return (
-    <div className={`fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm transition-opacity duration-300 ${visible ? 'opacity-100' : 'opacity-0'}`}>
-      <div className={`bg-stone-900 border-2 border-amber-500/50 rounded-3xl p-8 max-w-sm w-full text-center shadow-[0_0_50px_rgba(245,158,11,0.2)] transform transition-transform duration-500 ${visible ? 'scale-100 translate-y-0' : 'scale-90 translate-y-10'}`}>
-        
-        <div className="w-20 h-20 bg-amber-500 rounded-full mx-auto flex items-center justify-center mb-6 shadow-lg shadow-amber-500/50 animate-bounce">
-          <Star className="w-10 h-10 text-white fill-white" />
+    <div className={`fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#10261F]/50 backdrop-blur-sm transition-opacity duration-300 ${visible ? 'opacity-100' : 'opacity-0'}`}>
+      <div className={`bg-white border border-[#DEE3D8] rounded-2xl p-8 max-w-sm w-full text-center shadow-xl transform transition-transform duration-500 ${visible ? 'scale-100 translate-y-0' : 'scale-90 translate-y-10'}`}>
+
+        <div className="w-16 h-16 bg-amber-500 rounded-2xl mx-auto flex items-center justify-center mb-5 shadow-sm">
+          <Star className="w-8 h-8 text-white fill-white" />
         </div>
 
-        <h2 className="text-3xl font-black text-white mb-2">Hebat!</h2>
-        <p className="text-stone-400 text-sm font-medium mb-8">Misi berjaya diselesaikan.</p>
+        <h2 className="font-heading text-2xl font-extrabold text-[#10261F] mb-1">Hebat!</h2>
+        <p className="text-[#586D65] text-sm font-medium mb-6">Misi berjaya diselesaikan.</p>
 
-        <div className="grid grid-cols-2 gap-4">
-          <div className="bg-stone-950 rounded-2xl p-4 border border-stone-800 flex flex-col items-center justify-center gap-2">
-            <span className="text-xs font-bold text-stone-500 uppercase">XP Diperoleh</span>
-            <span className="text-2xl font-black text-emerald-400 flex items-center gap-1">
+        <div className="grid grid-cols-2 gap-3">
+          <div className="bg-[#EDF4F0] rounded-xl p-4 border border-[#D4E2DA] flex flex-col items-center justify-center gap-1">
+            <span className="text-xs font-semibold text-[#586D65]">XP Diperoleh</span>
+            <span className="text-2xl font-bold text-[#133E30] flex items-center gap-1 tabular-metric">
               +{rewards?.xp || 0} <ChevronUp className="w-4 h-4" />
             </span>
           </div>
-          
-          <div className="bg-stone-950 rounded-2xl p-4 border border-stone-800 flex flex-col items-center justify-center gap-2">
-            <span className="text-xs font-bold text-stone-500 uppercase">Bintang</span>
-            <span className="text-2xl font-black text-amber-400 flex items-center gap-1">
-              +{rewards?.stars || 0} <Star className="w-4 h-4 fill-amber-400" />
+
+          <div className="bg-amber-50 rounded-xl p-4 border border-amber-200 flex flex-col items-center justify-center gap-1">
+            <span className="text-xs font-semibold text-amber-800">Bintang</span>
+            <span className="text-2xl font-bold text-amber-700 flex items-center gap-1 tabular-metric">
+              +{rewards?.stars || 0} <Star className="w-4 h-4 fill-amber-500 text-amber-500" />
             </span>
           </div>
         </div>

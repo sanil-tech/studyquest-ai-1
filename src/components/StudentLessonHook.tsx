@@ -27,7 +27,7 @@ export default function StudentLessonHook({ block }: StudentLessonHookProps) {
     <div className="w-full max-w-3xl mx-auto flex flex-col gap-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
       
       {/* Media Container or Fallback */}
-      <div className="relative w-full aspect-video bg-amber-50 rounded-3xl overflow-hidden shadow-lg border-4 border-white flex items-center justify-center">
+      <div className="relative w-full aspect-video bg-[#EDF4F0] rounded-2xl overflow-hidden shadow-sm border border-[#D4E2DA] flex items-center justify-center">
         {block.media && !mediaError ? (
           block.media.type === 'VIDEO' ? (
             <video
@@ -43,6 +43,7 @@ export default function StudentLessonHook({ block }: StudentLessonHookProps) {
             <img
               src={block.media.url}
               alt="Media Pembelajaran"
+              referrerPolicy="no-referrer"
               onError={handleMediaError}
               className="w-full h-full object-cover"
             />
@@ -50,11 +51,11 @@ export default function StudentLessonHook({ block }: StudentLessonHookProps) {
         ) : (
           // Fallback Mascot State
           <div className="flex flex-col items-center justify-center p-8 text-center space-y-4">
-            <div className="w-24 h-24 bg-emerald-100 rounded-full flex items-center justify-center text-4xl shadow-inner">
+            <div className="w-24 h-24 bg-white border border-[#D4E2DA] rounded-2xl flex items-center justify-center text-4xl shadow-sm">
               🐢
             </div>
             {mediaError && (
-              <div className="flex items-center gap-2 text-rose-500 text-sm font-bold bg-rose-50 px-3 py-1 rounded-full">
+              <div className="flex items-center gap-2 text-rose-700 text-sm font-semibold bg-rose-50 border border-rose-200 px-3 py-1 rounded-xl">
                 <AlertCircle className="w-4 h-4" /> Media tidak dapat dimuatkan
               </div>
             )}
@@ -63,31 +64,29 @@ export default function StudentLessonHook({ block }: StudentLessonHookProps) {
       </div>
 
       {/* Narrative Overlay */}
-      <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-stone-100 relative -mt-12 mx-4 z-10 flex gap-4 items-start">
-        {/* Mascot Avatar for Narrative */}
-        <div className="w-12 h-12 shrink-0 bg-emerald-50 rounded-2xl flex items-center justify-center text-2xl shadow-sm border-2 border-emerald-100 hidden sm:flex">
+      <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-[0_1px_2px_rgba(16,38,31,0.04)] border border-[#DEE3D8] relative -mt-10 mx-4 z-10 flex gap-4 items-start">
+        <div className="w-12 h-12 shrink-0 bg-[#EDF4F0] rounded-xl flex items-center justify-center text-2xl border border-[#D4E2DA] hidden sm:flex">
           🐢
         </div>
-        
+
         <div className="flex-1 space-y-4">
-          <p className="text-lg sm:text-xl font-medium text-stone-800 leading-relaxed">
+          <p className="text-lg sm:text-xl font-medium text-[#10261F] leading-relaxed">
             {block.text_content}
           </p>
-          
-          {/* TTS Audio Button - Touch target optimized >= 48px */}
+
           <div className="flex justify-end">
             <button
               onClick={playTTS}
-              className="flex items-center gap-2 px-6 py-4 bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold rounded-2xl transition-all active:scale-95 shadow-sm"
+              className="flex items-center gap-2 px-5 py-3 bg-[#EDF4F0] hover:bg-[#D4E2DA] border border-[#D4E2DA] text-[#133E30] font-semibold rounded-xl transition-colors whitespace-nowrap"
               aria-label="Dengar audio teks ini"
             >
-              <Volume2 className="w-6 h-6" /> 
+              <Volume2 className="w-5 h-5" />
               <span className="hidden sm:inline">Dengar Cerita</span>
             </button>
           </div>
         </div>
       </div>
-      
+
     </div>
   );
 }

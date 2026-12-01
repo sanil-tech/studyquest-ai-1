@@ -33,38 +33,38 @@ const AlphaLaunchDashboard = () => {
   const isReady = readiness === 100;
 
   return (
-    <div className="min-h-screen bg-stone-950 p-4 md:p-8 font-sans">
+    <div className="min-h-screen bg-[#F7F8F4] text-[#10261F] p-4 md:p-8 font-sans">
       <div className="max-w-7xl mx-auto space-y-6">
         
         {/* Header */}
-        <div className="flex justify-between items-end mb-8">
+        <div className="flex flex-col sm:flex-row sm:justify-between sm:items-end gap-4 mb-6 pb-4 border-b border-[#DEE3D8]">
           <div>
-            <h1 className="text-3xl font-black text-white flex items-center gap-3">
-              <Rocket className="w-8 h-8 text-indigo-500" /> Alpha Operations Command
+            <h1 className="text-3xl font-heading font-bold text-[#10261F] flex items-center gap-3">
+              <Rocket className="w-7 h-7 text-[#133E30]" /> Alpha Operations Command
             </h1>
-            <p className="text-stone-400 mt-1 font-mono text-xs">{getVersionString()}</p>
+            <p className="text-[#586D65] mt-1 font-mono text-xs tabular-metric">{getVersionString()}</p>
           </div>
           
           <div className="flex items-center gap-4">
             <div className="text-right">
-              <div className="text-[10px] text-stone-500 uppercase tracking-widest font-bold">Launch Readiness</div>
-              <div className={`text-2xl font-black ${isReady ? 'text-emerald-400' : 'text-amber-400'}`}>
+              <div className="text-xs text-[#586D65] font-semibold">Launch Readiness</div>
+              <div className={`text-2xl font-heading font-bold tabular-metric ${isReady ? 'text-[#133E30]' : 'text-amber-800'}`}>
                 {readiness}%
               </div>
             </div>
             {isReady ? (
-              <div className="w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center border border-emerald-500/30">
-                <CheckCircle2 className="w-6 h-6 text-emerald-400" />
+              <div className="w-11 h-11 rounded-xl bg-[#EDF4F0] flex items-center justify-center border border-[#D4E2DA]">
+                <CheckCircle2 className="w-5 h-5 text-[#133E30]" />
               </div>
             ) : (
-              <div className="w-12 h-12 rounded-full bg-amber-500/20 flex items-center justify-center border border-amber-500/30 animate-pulse">
-                <ShieldAlert className="w-6 h-6 text-amber-400" />
+              <div className="w-11 h-11 rounded-xl bg-amber-50 flex items-center justify-center border border-amber-200">
+                <ShieldAlert className="w-5 h-5 text-amber-800" />
               </div>
             )}
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 h-[600px]">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:h-[600px]">
           {/* Left Column: Acceptance */}
           <div className="lg:col-span-1">
             <FounderAcceptanceRunner tests={tests} onUpdate={handleTestUpdate} />

@@ -88,33 +88,33 @@ export const parseMarkdownToHTML = (text) => {
     let trimmed = line.trim();
     if (trimmed === "") return;
     if (trimmed.startsWith("# ")) {
-      htmlOutput.push(`<h1 class="text-base sm:text-lg font-black text-amber-300 my-3">${trimmed.slice(2)}</h1>`);
+      htmlOutput.push(`<h1 class="text-base sm:text-lg font-bold font-heading text-[#133E30] my-3">${trimmed.slice(2)}</h1>`);
       return;
     }
     if (trimmed.startsWith("## ")) {
-      htmlOutput.push(`<h2 class="text-sm sm:text-base font-black text-lime-400 my-2">✨ ${trimmed.slice(3)}</h2>`);
+      htmlOutput.push(`<h2 class="text-sm sm:text-base font-bold font-heading text-[#10261F] my-2">${trimmed.slice(3)}</h2>`);
       return;
     }
     if (trimmed.startsWith("### ")) {
-      htmlOutput.push(`<h3 class="text-sm font-black text-cyan-300 my-1">${trimmed.slice(4)}</h3>`);
+      htmlOutput.push(`<h3 class="text-sm font-semibold text-[#133E30] my-1">${trimmed.slice(4)}</h3>`);
       return;
     }
-    htmlOutput.push(`<p class="text-xs sm:text-sm text-stone-200 font-bold mb-2">${trimmed}</p>`);
+    htmlOutput.push(`<p class="text-xs sm:text-sm text-[#3C544B] font-medium mb-2 leading-relaxed">${trimmed}</p>`);
   });
 
-  return htmlOutput.join("\n").replace(/\*\*(.*?)\*\*/g, '<strong class="font-black text-amber-300">$1</strong>');
+  return htmlOutput.join("\n").replace(/\*\*(.*?)\*\*/g, '<strong class="font-bold text-[#10261F]">$1</strong>');
 };
 
 // Pedagogical Badge Resolution Helper
 const getPedagogicalBadge = (phase, blockType) => {
   const p = (phase || "").toUpperCase();
   const t = (blockType || "").toUpperCase();
-  if (p === "INDUCTION" || t === "INDUCTION") return { label: "🎯 Set Induksi", bg: "bg-cyan-500/10 text-cyan-300 border-cyan-500/30" };
-  if (p === "CONCEPT" || t === "CONCEPT" || t === "TEXT_MARKDOWN" || t === "NOTE") return { label: "📚 Kenali Konsep", bg: "bg-amber-500/10 text-amber-300 border-amber-500/30" };
-  if (p === "WORKED_EXAMPLE" || t === "WORKED_EXAMPLE") return { label: "✏️ Contoh Terbimbing", bg: "bg-indigo-500/10 text-indigo-300 border-indigo-500/30" };
-  if (p === "PBD_ASSESSMENT" || t === "PBD_ASSESSMENT" || t === "QUIZ" || t === "ASSESSMENT") return { label: "📝 Pentaksiran PBD", bg: "bg-rose-500/10 text-rose-300 border-rose-500/30" };
-  if (p === "REFLECTION" || t === "REFLECTION") return { label: "🌱 Refleksi", bg: "bg-emerald-500/10 text-emerald-300 border-emerald-500/30" };
-  return { label: "🎒 Modul Pembelajaran", bg: "bg-stone-500/10 text-stone-300 border-stone-500/30" };
+  if (p === "INDUCTION" || t === "INDUCTION") return { label: "Set Induksi", tone: "text-[#133E30]" };
+  if (p === "CONCEPT" || t === "CONCEPT" || t === "TEXT_MARKDOWN" || t === "NOTE") return { label: "Kenali Konsep", tone: "text-amber-800" };
+  if (p === "WORKED_EXAMPLE" || t === "WORKED_EXAMPLE") return { label: "Contoh Terbimbing", tone: "text-[#133E30]" };
+  if (p === "PBD_ASSESSMENT" || t === "PBD_ASSESSMENT" || t === "QUIZ" || t === "ASSESSMENT") return { label: "Pentaksiran PBD", tone: "text-amber-800" };
+  if (p === "REFLECTION" || t === "REFLECTION") return { label: "Refleksi", tone: "text-[#133E30]" };
+  return { label: "Modul Pembelajaran", tone: "text-[#586D65]" };
 };
 
 // ==========================================
@@ -133,20 +133,20 @@ function YouTubeLesson({ videoUrl, onCompleted, isCompleted, scriptText, searchQ
 
   if (!videoId) {
     return (
-      <div className="p-5 bg-stone-900/90 border-2 border-stone-800 rounded-2xl space-y-4 text-left">
+      <div className="p-5 bg-white border border-[#DEE3D8] rounded-2xl space-y-4 text-left shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
         {scriptText ? (
-          <div className="p-4 bg-amber-950/30 border border-amber-500/30 rounded-xl space-y-2">
-            <span className="text-[10px] font-black text-amber-400 uppercase tracking-wider block flex items-center gap-1.5">
-              📜 Skrip & Taklimat Video
+          <div className="p-4 bg-[#F7F8F4] border border-[#DEE3D8] rounded-xl space-y-2">
+            <span className="text-xs font-semibold text-[#133E30] block">
+              Skrip & Taklimat Video
             </span>
             <div
-              className="text-xs sm:text-sm text-stone-200 leading-relaxed font-semibold space-y-2"
+              className="text-xs sm:text-sm text-[#3C544B] leading-relaxed font-medium space-y-2"
               dangerouslySetInnerHTML={{ __html: parseMarkdownToHTML(personalize(scriptText, studentName)) }}
             />
           </div>
         ) : (
-          <p className="text-amber-200 font-bold text-xs text-center">
-            🎬 Video taklimat belum disediakan.
+          <p className="text-[#586D65] font-semibold text-xs text-center">
+            Video taklimat belum disediakan.
           </p>
         )}
 
@@ -155,17 +155,17 @@ function YouTubeLesson({ videoUrl, onCompleted, isCompleted, scriptText, searchQ
             href={`https://www.youtube.com/results?search_query=${encodeURIComponent(searchQuery)}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 bg-rose-600 hover:bg-rose-500 text-white font-black text-xs rounded-xl transition-all"
+            className="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 bg-white hover:bg-[#EFF4F0] border border-[#DEE3D8] text-[#133E30] font-semibold text-xs rounded-xl transition-colors whitespace-nowrap"
           >
             <ExternalLink className="w-4 h-4" /> Cari Video di YouTube ({searchQuery})
           </a>
         )}
 
         <Button
-          className="w-full bg-emerald-500 hover:bg-emerald-400 text-stone-950 font-black text-xs rounded-xl h-11 border-b-4 border-emerald-700 active:translate-y-1 transition-all flex items-center justify-center gap-1.5"
+          className="w-full bg-[#133E30] hover:bg-[#1A5240] text-white font-semibold text-xs rounded-xl h-11 transition-colors flex items-center justify-center gap-1.5 whitespace-nowrap"
           onClick={onCompleted}
         >
-          {isCompleted ? "Selesai Taklimat Video ✓" : <>Teruskan Misi ➡️</>}
+          {isCompleted ? "Selesai Taklimat Video ✓" : "Teruskan Misi"}
         </Button>
       </div>
     );
@@ -173,7 +173,7 @@ function YouTubeLesson({ videoUrl, onCompleted, isCompleted, scriptText, searchQ
 
   return (
     <div className="space-y-4 w-full text-left">
-      <div className="relative aspect-video w-full rounded-3xl overflow-hidden border-2 border-stone-700 bg-black shadow-2xl">
+      <div className="relative aspect-video w-full rounded-2xl overflow-hidden border border-[#DEE3D8] bg-[#10261F] shadow-sm">
         <iframe
           src={`https://www.youtube.com/embed/${videoId}?rel=0&modestbranding=1&playsinline=1`}
           className="w-full h-full border-0 absolute inset-0"
@@ -184,21 +184,21 @@ function YouTubeLesson({ videoUrl, onCompleted, isCompleted, scriptText, searchQ
       </div>
 
       {scriptText && (
-        <div className="bg-stone-900/80 border border-stone-800 rounded-2xl overflow-hidden">
+        <div className="bg-white border border-[#DEE3D8] rounded-2xl overflow-hidden">
           <button
             type="button"
             onClick={() => setShowScript((prev) => !prev)}
-            className="w-full p-3 bg-stone-800/60 hover:bg-stone-800 text-amber-300 font-black text-xs flex items-center justify-between transition-colors"
+            className="w-full p-3.5 bg-[#F7F8F4] hover:bg-[#EFF4F0] text-[#133E30] font-semibold text-xs flex items-center justify-between transition-colors"
           >
             <span className="flex items-center gap-2">
-              📜 {showScript ? "Sembunyikan Skrip Video" : "Lihat Skrip & Nota Video"}
+              {showScript ? "Sembunyikan Skrip Video" : "Lihat Skrip & Nota Video"}
             </span>
-            <span className="text-stone-400 text-xs">{showScript ? "▲" : "▼"}</span>
+            <span className="text-[#586D65] text-xs">{showScript ? "▲" : "▼"}</span>
           </button>
           {showScript && (
-            <div className="p-4 bg-amber-950/20 border-t border-stone-800 space-y-2">
+            <div className="p-4 bg-white border-t border-[#DEE3D8] space-y-2">
               <div
-                className="text-xs sm:text-sm text-stone-200 leading-relaxed font-semibold space-y-2"
+                className="text-xs sm:text-sm text-[#3C544B] leading-relaxed font-medium space-y-2"
                 dangerouslySetInnerHTML={{ __html: parseMarkdownToHTML(personalize(scriptText, studentName)) }}
               />
             </div>
@@ -207,10 +207,10 @@ function YouTubeLesson({ videoUrl, onCompleted, isCompleted, scriptText, searchQ
       )}
 
       <Button
-        className="w-full bg-emerald-500 hover:bg-emerald-400 text-stone-950 font-black text-xs rounded-xl h-11 border-b-4 border-emerald-700 active:translate-y-1 transition-all flex items-center justify-center gap-1.5"
+        className="w-full bg-[#133E30] hover:bg-[#1A5240] text-white font-semibold text-xs rounded-xl h-11 transition-colors flex items-center justify-center gap-1.5 whitespace-nowrap"
         onClick={onCompleted}
       >
-        {isCompleted ? "Selesai Video ✓" : <>Teruskan Misi ➡️</>}
+        {isCompleted ? "Selesai Video ✓" : "Teruskan Misi"}
       </Button>
     </div>
   );
@@ -311,37 +311,36 @@ function InlineQuizBlock({ questions = [], onCompleted, isCompleted, studentName
 
   if (normalizedQuestions.length === 0) {
     return (
-      <div className="p-6 bg-stone-900/90 rounded-2xl border border-stone-800 text-center space-y-4">
-        <HelpCircle className="w-10 h-10 text-amber-400 mx-auto" />
-        <p className="text-xs font-bold text-stone-200">
+      <div className="p-6 bg-white rounded-2xl border border-[#DEE3D8] text-center space-y-4 shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
+        <HelpCircle className="w-10 h-10 text-[#133E30] mx-auto" />
+        <p className="text-xs font-semibold text-[#3C544B]">
           Ujian bersedia! Klik butang di bawah untuk melengkapkan cabaran kuiz ini.
         </p>
         <Button
           onClick={onCompleted}
-          className="w-full h-12 bg-emerald-500 hover:bg-emerald-400 text-stone-950 font-black text-sm rounded-xl border-b-4 border-emerald-700 flex items-center justify-center gap-1.5"
+          className="w-full h-11 bg-[#133E30] hover:bg-[#1A5240] text-white font-semibold text-sm rounded-xl flex items-center justify-center gap-1.5 whitespace-nowrap"
         >
-          {isCompleted ? "Kuiz Selesai ✓" : <>Teruskan Misi ➡️</>}
+          {isCompleted ? "Kuiz Selesai ✓" : "Teruskan Misi"}
         </Button>
       </div>
     );
   }
 
   return (
-    <div className="space-y-6 text-left">
+    <div className="space-y-5 text-left">
       {normalizedQuestions.map((q, qIdx) => {
         const selectedOpt = userAnswers[qIdx];
-        const isAnswered = selectedOpt !== undefined;
 
         return (
-          <div key={qIdx} className="p-4 sm:p-5 bg-stone-900/90 border border-stone-800 rounded-2xl space-y-3">
-            <p className="text-xs sm:text-sm font-black text-amber-300">
+          <div key={qIdx} className="p-4 sm:p-5 bg-white border border-[#DEE3D8] rounded-2xl space-y-3 shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
+            <p className="text-xs sm:text-sm font-bold text-[#10261F]">
               {qIdx + 1}. {q.question}
             </p>
 
             {(q.visual_a || q.visual_b) && (
-              <div className="flex gap-6 my-3 text-3xl sm:text-4xl justify-center bg-black/40 p-3 rounded-2xl border border-stone-800">
-                {q.visual_a && <div className="text-center"><span className="text-[10px] font-black text-stone-500 uppercase block mb-1">Pilihan A</span>{q.visual_a}</div>}
-                {q.visual_b && <div className="text-center"><span className="text-[10px] font-black text-stone-500 uppercase block mb-1">Pilihan B</span>{q.visual_b}</div>}
+              <div className="flex gap-6 my-3 text-3xl sm:text-4xl justify-center bg-[#F7F8F4] p-3 rounded-xl border border-[#DEE3D8]">
+                {q.visual_a && <div className="text-center"><span className="text-[11px] font-semibold text-[#586D65] block mb-1">Pilihan A</span>{q.visual_a}</div>}
+                {q.visual_b && <div className="text-center"><span className="text-[11px] font-semibold text-[#586D65] block mb-1">Pilihan B</span>{q.visual_b}</div>}
               </div>
             )}
 
@@ -350,34 +349,34 @@ function InlineQuizBlock({ questions = [], onCompleted, isCompleted, studentName
                 const isSelected = selectedOpt === optIdx;
                 const isCorrect = optIdx === q.correctIndex;
 
-                let btnStyle = "bg-stone-800 hover:bg-stone-700 text-stone-200 border-stone-700";
+                let btnStyle = "bg-[#F7F8F4] hover:bg-[#EFF4F0] text-[#10261F] border-[#DEE3D8]";
                 if (submitted) {
                   if (isCorrect) {
-                    btnStyle = "bg-emerald-900/80 border-emerald-500 text-emerald-200 font-bold";
+                    btnStyle = "bg-[#EDF4F0] border-[#133E30] text-[#133E30] font-bold";
                   } else if (isSelected && !isCorrect) {
-                    btnStyle = "bg-rose-900/80 border-rose-500 text-rose-200 font-bold";
+                    btnStyle = "bg-rose-50 border-rose-300 text-rose-800 font-bold";
                   }
                 } else if (isSelected) {
-                  btnStyle = "bg-amber-500 text-stone-950 font-bold border-amber-400";
+                  btnStyle = "bg-[#133E30] text-white font-semibold border-[#133E30]";
                 }
 
                 return (
                   <button
                     key={optIdx}
                     onClick={() => handleSelectOption(qIdx, optIdx)}
-                    className={`w-full text-left p-3 rounded-xl border text-xs sm:text-sm transition-all flex items-center justify-between ${btnStyle}`}
+                    className={`w-full text-left p-3 rounded-xl border text-xs sm:text-sm transition-colors flex items-center justify-between ${btnStyle}`}
                   >
                     <span>{option}</span>
-                    {submitted && isCorrect && <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />}
-                    {submitted && isSelected && !isCorrect && <XCircle className="w-4 h-4 text-rose-400 shrink-0" />}
+                    {submitted && isCorrect && <CheckCircle2 className="w-4 h-4 text-[#133E30] shrink-0" />}
+                    {submitted && isSelected && !isCorrect && <XCircle className="w-4 h-4 text-rose-700 shrink-0" />}
                   </button>
                 );
               })}
             </div>
 
             {submitted && q.explanation && (
-              <div className="p-3 bg-amber-950/40 border border-amber-500/30 rounded-xl text-xs text-amber-200 font-semibold space-y-1">
-                <span className="font-black text-amber-400">💡 Penerangan:</span>
+              <div className="p-3 bg-amber-50 border border-amber-200 rounded-xl text-xs text-amber-900 font-medium space-y-1">
+                <span className="font-bold text-amber-800">Penerangan:</span>
                 <p>{q.explanation}</p>
               </div>
             )}
@@ -386,24 +385,24 @@ function InlineQuizBlock({ questions = [], onCompleted, isCompleted, studentName
       })}
 
       {submitted ? (
-        <div className="p-4 bg-emerald-950/60 border border-emerald-500/40 rounded-2xl text-center space-y-3">
-          <p className="text-sm font-black text-emerald-300">
-            🎉 Tahniah {studentName}! Skor Anda: {calculateScore()}%
+        <div className="p-4 bg-[#EDF4F0] border border-[#D4E2DA] rounded-2xl text-center space-y-3">
+          <p className="text-sm font-bold text-[#133E30] tabular-metric">
+            Tahniah {studentName}! Skor Anda: {calculateScore()}%
           </p>
           <Button
             onClick={onCompleted}
-            className="w-full h-12 bg-emerald-500 hover:bg-emerald-400 text-stone-950 font-black text-sm rounded-xl border-b-4 border-emerald-700 active:translate-y-1 transition-all flex items-center justify-center gap-1.5"
+            className="w-full h-11 bg-[#133E30] hover:bg-[#1A5240] text-white font-semibold text-sm rounded-xl transition-colors flex items-center justify-center gap-1.5 whitespace-nowrap"
           >
-            {isCompleted ? "Kuiz Selesai ✓" : <>Teruskan Misi ➡️</>}
+            {isCompleted ? "Kuiz Selesai ✓" : "Teruskan Misi"}
           </Button>
         </div>
       ) : (
         <Button
           onClick={() => setSubmitted(true)}
           disabled={Object.keys(userAnswers).length < normalizedQuestions.length}
-          className="w-full h-12 bg-amber-500 hover:bg-amber-400 disabled:opacity-50 text-stone-950 font-black text-sm rounded-xl border-b-4 border-amber-600 active:translate-y-1 transition-all"
+          className="w-full h-11 bg-[#133E30] hover:bg-[#1A5240] disabled:opacity-50 text-white font-semibold text-sm rounded-xl transition-colors whitespace-nowrap"
         >
-          Hantar Jawapan Kuiz 🚀
+          Hantar Jawapan Kuiz
         </Button>
       )}
     </div>
@@ -423,27 +422,26 @@ function AudioHookBlock({ payload, studentName, onCompleted, isCompleted }) {
   };
 
   return (
-    <div className="p-5 bg-gradient-to-br from-indigo-950/80 to-purple-950/80 border-2 border-indigo-500/40 rounded-3xl space-y-4 shadow-xl">
+    <div className="p-5 bg-white border border-[#DEE3D8] rounded-2xl space-y-4 shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
       <div className="flex items-start gap-4">
-        <div className="w-14 h-14 rounded-full bg-indigo-500/20 flex items-center justify-center shrink-0 border border-indigo-400/50 shadow-inner">
-          <Volume2 className="w-7 h-7 text-indigo-300" />
+        <div className="w-12 h-12 rounded-xl bg-[#EDF4F0] border border-[#D4E2DA] flex items-center justify-center shrink-0">
+          <Volume2 className="w-6 h-6 text-[#133E30]" />
         </div>
         <div className="flex-1 space-y-2">
-          <h4 className="text-xs font-black uppercase text-indigo-300 tracking-wider">Mesej Suara Misteri</h4>
-          <div className="p-4 bg-stone-950/50 rounded-2xl border border-stone-800 relative">
-            <div className="absolute -left-2 top-4 border-[6px] border-transparent border-r-stone-950/50"></div>
-            <p className="text-sm font-semibold text-stone-200 leading-relaxed italic">
+          <h4 className="text-xs font-bold text-[#133E30]">Mesej Suara Misteri</h4>
+          <div className="p-4 bg-[#F7F8F4] rounded-xl border border-[#DEE3D8]">
+            <p className="text-sm font-medium text-[#10261F] leading-relaxed italic">
               "{personalize(text, studentName)}"
             </p>
           </div>
         </div>
       </div>
       <div className="flex gap-2 pt-2">
-        <Button onClick={handlePlay} className="flex-1 bg-indigo-600 hover:bg-indigo-500 text-white font-bold h-11 rounded-xl">
-          {isPlaying ? <span className="animate-pulse flex items-center gap-2"><Loader2 className="w-4 h-4 animate-spin" /> Sedang Memainkan...</span> : "▶️ Mainkan Audio"}
+        <Button onClick={handlePlay} className="flex-1 bg-white hover:bg-[#EFF4F0] border border-[#DEE3D8] text-[#133E30] font-semibold h-11 rounded-xl whitespace-nowrap">
+          {isPlaying ? <span className="flex items-center gap-2"><Loader2 className="w-4 h-4 animate-spin" /> Sedang Memainkan...</span> : "Mainkan Audio"}
         </Button>
-        <Button onClick={onCompleted} className="flex-1 bg-emerald-500 hover:bg-emerald-400 text-stone-950 font-black h-11 rounded-xl">
-          {isCompleted ? "Selesai ✓" : "Teruskan ➡️"}
+        <Button onClick={onCompleted} className="flex-1 bg-[#133E30] hover:bg-[#1A5240] text-white font-semibold h-11 rounded-xl whitespace-nowrap">
+          {isCompleted ? "Selesai ✓" : "Teruskan"}
         </Button>
       </div>
     </div>
@@ -455,17 +453,17 @@ function AudioHookBlock({ payload, studentName, onCompleted, isCompleted }) {
 // ==========================================
 function ConceptCardBlock({ payload, studentName, onCompleted, isCompleted }) {
   return (
-    <div className="p-6 bg-gradient-to-br from-amber-950/60 to-orange-950/40 border-2 border-amber-500/30 rounded-3xl space-y-4 shadow-xl text-left">
-      <div className="flex items-center gap-3 border-b border-amber-500/20 pb-3">
-        <Sparkles className="w-6 h-6 text-amber-400" />
-        <h4 className="text-sm font-black text-amber-300 uppercase tracking-wider">Kad Fakta Pintar</h4>
+    <div className="p-6 bg-white border border-[#DEE3D8] rounded-2xl space-y-4 shadow-[0_1px_2px_rgba(16,38,31,0.04)] text-left">
+      <div className="flex items-center gap-2.5 border-b border-[#DEE3D8] pb-3">
+        <Sparkles className="w-5 h-5 text-amber-600" />
+        <h4 className="text-sm font-bold font-heading text-[#10261F]">Kad Fakta Pintar</h4>
       </div>
       <div
-        className="text-sm text-stone-200 leading-relaxed font-semibold space-y-3 prose prose-invert max-w-none"
+        className="text-sm text-[#3C544B] leading-relaxed font-medium space-y-3 max-w-none"
         dangerouslySetInnerHTML={{ __html: parseMarkdownToHTML(personalize(payload.markdown || payload.text || "", studentName)) }}
       />
-      <Button onClick={onCompleted} className="w-full mt-4 bg-amber-500 hover:bg-amber-400 text-stone-950 font-black h-12 rounded-xl border-b-4 border-amber-700 active:translate-y-1 transition-all">
-        {isCompleted ? "Faham ✓" : "Saya Faham Konsep Ini ➡️"}
+      <Button onClick={onCompleted} className="w-full mt-4 bg-[#133E30] hover:bg-[#1A5240] text-white font-semibold h-11 rounded-xl transition-colors whitespace-nowrap">
+        {isCompleted ? "Faham ✓" : "Saya Faham Konsep Ini"}
       </Button>
     </div>
   );
@@ -478,11 +476,11 @@ function MatchingGameBlock({ payload, studentName, onCompleted, isCompleted }) {
   const pairs = payload.pairs || [];
   const [selectedLeft, setSelectedLeft] = useState(null);
   const [matchedIds, setMatchedIds] = useState([]);
-  
+
   const handleLeftClick = (idx) => {
     if (!matchedIds.includes(idx)) setSelectedLeft(idx);
   };
-  
+
   const handleRightClick = (idx) => {
     if (selectedLeft === idx) {
       const newMatched = [...matchedIds, idx];
@@ -492,15 +490,15 @@ function MatchingGameBlock({ payload, studentName, onCompleted, isCompleted }) {
         setTimeout(onCompleted, 1000);
       }
     } else {
-      setSelectedLeft(null); // Reset on wrong
+      setSelectedLeft(null);
     }
   };
 
-  if (pairs.length === 0) return <p className="text-stone-400 text-xs">Tiada data padanan.</p>;
+  if (pairs.length === 0) return <p className="text-[#586D65] text-xs">Tiada data padanan.</p>;
 
   return (
-    <div className="p-5 bg-stone-900/90 border border-stone-700 rounded-3xl space-y-4 text-center">
-      <p className="text-xs font-bold text-stone-300 mb-4">Padankan item di sebelah kiri dengan rakan pasangannya di sebelah kanan.</p>
+    <div className="p-5 bg-white border border-[#DEE3D8] rounded-2xl space-y-4 text-center shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
+      <p className="text-xs font-medium text-[#586D65] mb-4">Padankan item di sebelah kiri dengan rakan pasangannya di sebelah kanan.</p>
       <div className="grid grid-cols-2 gap-4">
         <div className="space-y-2">
           {pairs.map((p, idx) => (
@@ -508,7 +506,13 @@ function MatchingGameBlock({ payload, studentName, onCompleted, isCompleted }) {
               key={`L-${idx}`}
               onClick={() => handleLeftClick(idx)}
               disabled={matchedIds.includes(idx)}
-              className={`w-full p-3 text-xs sm:text-sm font-bold rounded-xl border-2 transition-all ${matchedIds.includes(idx) ? "bg-emerald-950/50 border-emerald-500/50 text-emerald-400 opacity-50" : selectedLeft === idx ? "bg-indigo-600 border-indigo-400 text-white shadow-[0_0_15px_rgba(99,102,241,0.5)]" : "bg-stone-800 border-stone-600 text-stone-200 hover:bg-stone-700"}`}
+              className={`w-full p-3 text-xs sm:text-sm font-semibold rounded-xl border transition-colors ${
+                matchedIds.includes(idx)
+                  ? "bg-[#EDF4F0] border-[#D4E2DA] text-[#133E30] opacity-70"
+                  : selectedLeft === idx
+                    ? "bg-[#133E30] border-[#133E30] text-white"
+                    : "bg-[#F7F8F4] border-[#DEE3D8] text-[#10261F] hover:bg-[#EFF4F0]"
+              }`}
             >
               {personalize(p.left || p.question, studentName)}
             </button>
@@ -520,22 +524,26 @@ function MatchingGameBlock({ payload, studentName, onCompleted, isCompleted }) {
               key={`R-${idx}`}
               onClick={() => handleRightClick(idx)}
               disabled={matchedIds.includes(idx)}
-              className={`w-full p-3 text-xs sm:text-sm font-bold rounded-xl border-2 transition-all ${matchedIds.includes(idx) ? "bg-emerald-950/50 border-emerald-500/50 text-emerald-400 opacity-50" : "bg-stone-800 border-stone-600 text-stone-200 hover:bg-stone-700"}`}
+              className={`w-full p-3 text-xs sm:text-sm font-semibold rounded-xl border transition-colors ${
+                matchedIds.includes(idx)
+                  ? "bg-[#EDF4F0] border-[#D4E2DA] text-[#133E30] opacity-70"
+                  : "bg-[#F7F8F4] border-[#DEE3D8] text-[#10261F] hover:bg-[#EFF4F0]"
+              }`}
             >
               {personalize(p.right || p.answer, studentName)}
             </button>
           ))}
         </div>
       </div>
-      
+
       {matchedIds.length === pairs.length && (
-        <div className="mt-4 p-3 bg-emerald-950/60 text-emerald-300 font-black rounded-xl border border-emerald-500/40 animate-pulse">
-          🎉 Tahniah {studentName}! Semua padanan tepat.
+        <div className="mt-4 p-3 bg-[#EDF4F0] text-[#133E30] font-bold rounded-xl border border-[#D4E2DA] text-xs">
+          Tahniah {studentName}! Semua padanan tepat.
         </div>
       )}
-      
-      <Button onClick={onCompleted} className="w-full mt-4 bg-emerald-500 hover:bg-emerald-400 text-stone-950 font-black h-12 rounded-xl">
-        {isCompleted ? "Selesai ✓" : "Langkau / Teruskan ➡️"}
+
+      <Button onClick={onCompleted} className="w-full mt-4 bg-[#133E30] hover:bg-[#1A5240] text-white font-semibold h-11 rounded-xl whitespace-nowrap">
+        {isCompleted ? "Selesai ✓" : "Teruskan"}
       </Button>
     </div>
   );
@@ -555,53 +563,48 @@ function InfographicCardBlock({ payload, studentName, onCompleted, isCompleted, 
   const takeaway = infoData.key_takeaway || payload.concept_summary || "Ingat langkah asas bagi tajuk ini!";
 
   return (
-    <div className="p-5 bg-gradient-to-br from-amber-950/40 via-stone-900 to-indigo-950/40 border-2 border-amber-500/30 rounded-3xl space-y-4 text-left shadow-xl">
-      {/* Header Badge */}
-      <div className="flex items-center justify-between border-b border-amber-500/20 pb-3">
-        <span className="text-[10px] font-black uppercase text-amber-400 tracking-wider flex items-center gap-1.5">
-          <Sparkles className="w-4 h-4 text-amber-400" /> Infografik Visual & Carta Bergambar
+    <div className="p-5 bg-white border border-[#DEE3D8] rounded-2xl space-y-4 text-left shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
+      <div className="flex items-center justify-between border-b border-[#DEE3D8] pb-3">
+        <span className="text-xs font-semibold text-[#133E30] flex items-center gap-1.5">
+          <Sparkles className="w-4 h-4 text-amber-600" /> Infografik Visual & Carta Bergambar
         </span>
-        <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-500/30">
+        <span className="text-xs font-medium text-[#586D65]">
           CPA Bergambar
         </span>
       </div>
 
-      <h4 className="text-sm font-black text-amber-200">{personalize(title, studentName)}</h4>
+      <h4 className="text-base font-bold font-heading text-[#10261F]">{personalize(title, studentName)}</h4>
 
-      {/* Main Image or Graphic Diagram */}
       {imgUrl ? (
-        <div className="p-3 bg-black/50 border border-stone-800 rounded-2xl text-center overflow-hidden">
-          <img src={imgUrl} alt={title} className="max-h-[300px] w-full object-cover rounded-xl border border-stone-700" />
+        <div className="p-2 bg-[#F7F8F4] border border-[#DEE3D8] rounded-xl text-center overflow-hidden">
+          <img src={imgUrl} alt={title} className="max-h-[300px] w-full object-cover rounded-lg" referrerPolicy="no-referrer" />
         </div>
       ) : (
-        <div className="p-4 bg-amber-500/10 border border-amber-500/20 rounded-2xl text-center space-y-1">
-          <span className="text-2xl block">🖼️</span>
-          <p className="text-xs font-bold text-amber-300">Diagram Bergambar & Perwakilan Visual</p>
+        <div className="p-4 bg-[#EDF4F0] border border-[#D4E2DA] rounded-xl text-center space-y-1">
+          <p className="text-xs font-semibold text-[#133E30]">Diagram Bergambar & Perwakilan Visual</p>
         </div>
       )}
 
-      {/* Visual Labels Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
         {labels.map((lb, idx) => (
-          <div key={idx} className="p-3 bg-stone-950 rounded-xl border border-stone-800 space-y-1">
-            <span className="text-xs font-black text-cyan-300 flex items-center gap-1">
-              <span>{lb.icon || "📌"}</span> {personalize(lb.label || `Langkah ${idx + 1}`, studentName)}
+          <div key={idx} className="p-3 bg-[#F7F8F4] rounded-xl border border-[#DEE3D8] space-y-1">
+            <span className="text-xs font-bold text-[#133E30] flex items-center gap-1">
+              <span>{lb.icon || "•"}</span> {personalize(lb.label || `Langkah ${idx + 1}`, studentName)}
             </span>
-            <p className="text-xs text-stone-300 leading-relaxed font-medium">
+            <p className="text-xs text-[#3C544B] leading-relaxed font-medium">
               {personalize(lb.text || lb.description || "", studentName)}
             </p>
           </div>
         ))}
       </div>
 
-      {/* Key Takeaway Callout */}
-      <div className="p-3.5 bg-amber-950/60 border border-amber-500/40 rounded-2xl flex items-start gap-3">
-        <div className="w-8 h-8 rounded-xl bg-amber-500/20 flex items-center justify-center text-base shrink-0 border border-amber-500/40">
+      <div className="p-3.5 bg-amber-50 border border-amber-200 rounded-xl flex items-start gap-3">
+        <div className="w-8 h-8 rounded-lg bg-amber-100 flex items-center justify-center text-base shrink-0 border border-amber-200">
           🐢
         </div>
         <div className="space-y-0.5">
-          <span className="text-[10px] font-black text-amber-400 uppercase block">Pesanan Suku Penyu:</span>
-          <p className="text-xs font-bold text-amber-100 leading-relaxed">
+          <span className="text-xs font-bold text-amber-900 block">Pesanan Suku Penyu</span>
+          <p className="text-xs font-medium text-amber-800 leading-relaxed">
             "{personalize(takeaway, studentName)}"
           </p>
         </div>
@@ -609,9 +612,9 @@ function InfographicCardBlock({ payload, studentName, onCompleted, isCompleted, 
 
       <Button
         onClick={onCompleted}
-        className="w-full mt-2 bg-amber-500 hover:bg-amber-400 text-stone-950 font-black h-12 rounded-xl border-b-4 border-amber-700 active:translate-y-1 transition-all flex items-center justify-center gap-1.5"
+        className="w-full mt-2 bg-[#133E30] hover:bg-[#1A5240] text-white font-semibold h-11 rounded-xl transition-colors flex items-center justify-center gap-1.5 whitespace-nowrap"
       >
-        {isCompleted ? "Infografik Selesai ✓" : <>Teruskan ke Aktiviti ➡️</>}
+        {isCompleted ? "Infografik Selesai ✓" : "Teruskan ke Aktiviti"}
       </Button>
     </div>
   );
@@ -625,30 +628,30 @@ function GuidedPracticeBlock({ payload, studentName, onCompleted, isCompleted })
   const hints = payload.hints || (payload.hint ? [payload.hint] : []);
 
   return (
-    <div className="p-5 bg-stone-900/90 border border-cyan-500/30 rounded-3xl space-y-4 text-left shadow-lg">
+    <div className="p-5 bg-white border border-[#DEE3D8] rounded-2xl space-y-4 text-left shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
       <div className="flex items-center gap-2 mb-2">
-        <Target className="w-5 h-5 text-cyan-400" />
-        <h4 className="text-sm font-black text-cyan-300 uppercase tracking-wider">Latihan Terbimbing</h4>
+        <Target className="w-5 h-5 text-[#133E30]" />
+        <h4 className="text-sm font-bold font-heading text-[#10261F]">Latihan Terbimbing</h4>
       </div>
-      
+
       {payload.markdown && (
         <div
-          className="text-sm text-stone-200 font-semibold space-y-2"
+          className="text-sm text-[#3C544B] font-medium space-y-2"
           dangerouslySetInnerHTML={{ __html: parseMarkdownToHTML(personalize(payload.markdown, studentName)) }}
         />
       )}
 
       {hints.length > 0 && (
         <div className="mt-4">
-          <Button onClick={() => setShowHint(!showHint)} variant="outline" className="text-[10px] font-bold h-8 border-cyan-500/50 text-cyan-400 hover:bg-cyan-950">
-            {showHint ? "Sembunyikan Pembayang" : "💡 Tunjuk Pembayang (Hint)"}
+          <Button onClick={() => setShowHint(!showHint)} variant="outline" className="text-xs font-semibold h-9 border-[#DEE3D8] text-[#133E30] hover:bg-[#EFF4F0] rounded-xl">
+            {showHint ? "Sembunyikan Pembayang" : "Tunjuk Pembayang (Hint)"}
           </Button>
-          
+
           {showHint && (
-            <div className="mt-2 p-3 bg-cyan-950/40 border border-cyan-500/30 rounded-xl space-y-2">
+            <div className="mt-2 p-3 bg-[#EDF4F0] border border-[#D4E2DA] rounded-xl space-y-2">
               {hints.map((hint, idx) => (
-                <p key={idx} className="text-xs font-medium text-cyan-200 flex items-start gap-2">
-                  <span className="font-black text-cyan-500">{idx + 1}.</span> {personalize(hint, studentName)}
+                <p key={idx} className="text-xs font-medium text-[#10261F] flex items-start gap-2">
+                  <span className="font-bold text-[#133E30] tabular-metric">{idx + 1}.</span> {personalize(hint, studentName)}
                 </p>
               ))}
             </div>
@@ -656,8 +659,8 @@ function GuidedPracticeBlock({ payload, studentName, onCompleted, isCompleted })
         </div>
       )}
 
-      <Button onClick={onCompleted} className="w-full mt-4 bg-cyan-500 hover:bg-cyan-400 text-stone-950 font-black h-11 rounded-xl">
-        {isCompleted ? "Latihan Selesai ✓" : "Saya Dah Selesai Cuba ➡️"}
+      <Button onClick={onCompleted} className="w-full mt-4 bg-[#133E30] hover:bg-[#1A5240] text-white font-semibold h-11 rounded-xl whitespace-nowrap">
+        {isCompleted ? "Latihan Selesai ✓" : "Saya Dah Selesai Cuba"}
       </Button>
     </div>
   );
@@ -668,7 +671,7 @@ function GuidedPracticeBlock({ payload, studentName, onCompleted, isCompleted })
 // ==========================================
 function IntroBlock({ payload, studentName, onCompleted, isCompleted }) {
   const storyText = personalize(payload.story_text || payload.story_hook || "", studentName);
-  const dialogue = (payload.suku_dialogue || payload.mascot_dialogue || payload.audio_tts_text || payload.dialogue_template || "Hai Kawan! Saya Suku Penyu 🐢. Jom kita kembara bersama-sama!").replace(/\{student_name\}/g, studentName);
+  const dialogue = (payload.suku_dialogue || payload.mascot_dialogue || payload.audio_tts_text || payload.dialogue_template || "Hai Kawan! Saya Suku Penyu. Jom kita kembara bersama-sama!").replace(/\{student_name\}/g, studentName);
 
   const handleSpeak = () => {
     if (!window.speechSynthesis) return;
@@ -695,49 +698,46 @@ function IntroBlock({ payload, studentName, onCompleted, isCompleted }) {
     : `https://image.pollinations.ai/prompt/${encodeURIComponent(dynamicStoryPrompt)}?width=800&height=450&nologo=true&seed=${storySeed}`;
 
   return (
-    <div className="p-5 bg-gradient-to-br from-amber-950/50 via-stone-900 to-indigo-950/50 border-2 border-amber-500/30 rounded-3xl space-y-4 text-left shadow-xl font-sans">
-      <div className="flex items-center justify-between border-b border-amber-500/20 pb-3">
-        <span className="text-[10px] font-black uppercase text-amber-400 tracking-wider flex items-center gap-1.5">
-          <Sparkles className="w-4 h-4 text-amber-400" /> Misi Kembara Suku
+    <div className="p-5 bg-white border border-[#DEE3D8] rounded-2xl space-y-4 text-left shadow-[0_1px_2px_rgba(16,38,31,0.04)] font-body">
+      <div className="flex items-center justify-between border-b border-[#DEE3D8] pb-3">
+        <span className="text-xs font-semibold text-[#133E30] flex items-center gap-1.5">
+          <Sparkles className="w-4 h-4 text-amber-600" /> Misi Kembara Suku
         </span>
         <button
           onClick={handleSpeak}
-          className="px-3 py-1 bg-amber-500 hover:bg-amber-400 text-stone-950 rounded-xl text-xs font-black flex items-center gap-1.5 transition-all shadow-md"
+          className="px-3 py-1.5 bg-[#EDF4F0] hover:bg-[#D4E2DA] border border-[#D4E2DA] text-[#133E30] rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-colors whitespace-nowrap"
         >
           <Volume2 className="w-3.5 h-3.5" /> Dengar Suku
         </button>
       </div>
 
-      {/* Story Card with Suku Penyu Visual Banner */}
-      <div className="overflow-hidden bg-stone-950/90 rounded-2xl border border-stone-800 space-y-3 shadow-lg">
-        <div className="relative w-full h-44 sm:h-52 bg-gradient-to-t from-stone-950 via-stone-900 to-amber-950/40 flex items-center justify-center overflow-hidden">
+      <div className="overflow-hidden bg-[#F7F8F4] rounded-2xl border border-[#DEE3D8] space-y-3">
+        <div className="relative w-full h-44 sm:h-52 bg-[#133E30] flex items-center justify-center overflow-hidden">
           <StoryHookMedia content={payload} storyVisual={storyBannerUrl} fallbackSceneImg={fallbackStorySceneImg} />
-          <div className="absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-950/30 to-transparent pointer-events-none" />
-          <div className="absolute bottom-2 left-3 right-3 flex items-center justify-between">
-            <span className="px-2.5 py-1 bg-amber-500/90 text-stone-950 text-[10px] font-black uppercase rounded-lg shadow">
+          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent pointer-events-none" />
+          <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between">
+            <span className="px-2.5 py-1 bg-amber-400 text-[#10261F] text-[11px] font-bold rounded-lg">
               Kisah Misi Suku Penyu
             </span>
-            <span className="text-xs">🐢✨</span>
           </div>
         </div>
 
         {storyText && (
-          <p className="text-xs sm:text-sm text-stone-200 font-semibold leading-relaxed px-4 pb-3 pt-1">
+          <p className="text-xs sm:text-sm text-[#10261F] font-medium leading-relaxed px-4 pb-3 pt-1">
             {storyText}
           </p>
         )}
       </div>
 
-      {/* Suggestive Story Continuation: How to Help Suku Penyu */}
-      <div className="p-3.5 bg-gradient-to-r from-amber-900/40 via-amber-950/60 to-stone-900 rounded-2xl border border-amber-500/40 flex items-start gap-3 shadow-md">
-        <div className="w-8 h-8 rounded-xl bg-amber-500/20 border border-amber-400/50 flex items-center justify-center shrink-0 text-amber-300 font-bold text-sm shadow">
+      <div className="p-3.5 bg-amber-50 rounded-xl border border-amber-200 flex items-start gap-3">
+        <div className="w-8 h-8 rounded-lg bg-amber-100 border border-amber-200 flex items-center justify-center shrink-0 text-sm">
           💡
         </div>
         <div className="space-y-0.5 text-left">
-          <span className="text-[10px] font-black uppercase text-amber-400 tracking-wider block">
-            Cara Membantu Suku Penyu 🐢
+          <span className="text-xs font-bold text-amber-900 block">
+            Cara Membantu Suku Penyu
           </span>
-          <p className="text-xs sm:text-sm text-stone-200 font-semibold leading-relaxed">
+          <p className="text-xs sm:text-sm text-amber-800 font-medium leading-relaxed">
             {personalize(
               payload.help_continuation ||
                 payload.help_guide ||
@@ -748,12 +748,12 @@ function IntroBlock({ payload, studentName, onCompleted, isCompleted }) {
         </div>
       </div>
 
-      {/* Mascot dialogue bubble */}
-      <div className="p-4 bg-stone-950/80 rounded-2xl border border-stone-800 flex items-start gap-3 shadow-md">
-        <div className="w-12 h-12 rounded-2xl bg-amber-500/20 border-2 border-amber-500/40 flex items-center justify-center shrink-0 overflow-hidden shadow-md">
+      <div className="p-4 bg-[#EDF4F0] rounded-2xl border border-[#D4E2DA] flex items-start gap-3">
+        <div className="w-12 h-12 rounded-xl bg-white border border-[#D4E2DA] flex items-center justify-center shrink-0 overflow-hidden">
           <img
             src={sukuPenyuMascotImg}
             alt="Suku Penyu"
+            referrerPolicy="no-referrer"
             onError={(e) => {
               e.currentTarget.onerror = null;
               e.currentTarget.src = sukuPenyuMascotImg;
@@ -762,8 +762,8 @@ function IntroBlock({ payload, studentName, onCompleted, isCompleted }) {
           />
         </div>
         <div className="space-y-1 flex-1">
-          <h4 className="text-xs font-black text-amber-400">Suku Penyu 🐢</h4>
-          <p className="text-sm font-bold text-stone-200 leading-relaxed">
+          <h4 className="text-xs font-bold text-[#133E30]">Suku Penyu</h4>
+          <p className="text-sm font-medium text-[#10261F] leading-relaxed">
             "{personalize(dialogue, studentName)}"
           </p>
         </div>
@@ -771,9 +771,9 @@ function IntroBlock({ payload, studentName, onCompleted, isCompleted }) {
 
       <Button
         onClick={onCompleted}
-        className="w-full h-12 bg-amber-500 hover:bg-amber-400 text-stone-950 font-black text-sm rounded-xl border-b-4 border-amber-700 active:translate-y-1 transition-all"
+        className="w-full h-11 bg-[#133E30] hover:bg-[#1A5240] text-white font-semibold text-sm rounded-xl transition-colors whitespace-nowrap"
       >
-        {isCompleted ? "Misi Bermula ✓" : "Jom Mula Kembara! ➡️"}
+        {isCompleted ? "Misi Bermula ✓" : "Jom Mula Kembara!"}
       </Button>
     </div>
   );
@@ -788,32 +788,31 @@ function VisualGuideBlock({ payload, studentName, onCompleted, isCompleted }) {
   const tip = payload.quick_tip || payload.tip || "Ingat nombor yang lebih besar adalah LEBIH BANYAK!";
 
   return (
-    <div className="p-5 bg-stone-900 border-2 border-cyan-500/30 rounded-3xl space-y-4 text-left shadow-xl font-sans">
-      <div className="flex items-center justify-between border-b border-stone-800 pb-3">
-        <span className="text-[10px] font-black uppercase text-cyan-400 tracking-wider flex items-center gap-1.5">
-          <BookOpen className="w-4 h-4 text-cyan-400" /> Panduan Visual
+    <div className="p-5 bg-white border border-[#DEE3D8] rounded-2xl space-y-4 text-left shadow-[0_1px_2px_rgba(16,38,31,0.04)] font-body">
+      <div className="flex items-center justify-between border-b border-[#DEE3D8] pb-3">
+        <span className="text-xs font-semibold text-[#133E30] flex items-center gap-1.5">
+          <BookOpen className="w-4 h-4 text-[#133E30]" /> Panduan Visual
         </span>
-        <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-cyan-950 text-cyan-300 border border-cyan-500/30">
+        <span className="text-xs font-medium text-[#586D65]">
           Konsep Bergambar
         </span>
       </div>
 
-      <h4 className="text-sm font-black text-cyan-200">{personalize(conceptTitle, studentName)}</h4>
+      <h4 className="text-base font-bold font-heading text-[#10261F]">{personalize(conceptTitle, studentName)}</h4>
 
       {description && (
-        <p className="text-xs text-stone-200 font-medium leading-relaxed p-3.5 bg-stone-950 rounded-2xl border border-stone-800">
+        <p className="text-xs sm:text-sm text-[#3C544B] font-medium leading-relaxed p-3.5 bg-[#F7F8F4] rounded-xl border border-[#DEE3D8]">
           {personalize(description, studentName)}
         </p>
       )}
 
-      {/* Petua Suku Tip Box */}
-      <div className="p-3.5 bg-amber-950/60 border border-amber-500/40 rounded-2xl flex items-start gap-3">
-        <div className="w-8 h-8 rounded-xl bg-amber-500/20 flex items-center justify-center text-base shrink-0 border border-amber-500/40">
+      <div className="p-3.5 bg-amber-50 border border-amber-200 rounded-xl flex items-start gap-3">
+        <div className="w-8 h-8 rounded-lg bg-amber-100 flex items-center justify-center text-base shrink-0 border border-amber-200">
           🐢
         </div>
         <div className="space-y-0.5">
-          <span className="text-[10px] font-black text-amber-400 uppercase block">Petua Suku:</span>
-          <p className="text-xs font-bold text-amber-100 leading-relaxed">
+          <span className="text-xs font-bold text-amber-900 block">Petua Suku</span>
+          <p className="text-xs font-medium text-amber-800 leading-relaxed">
             "{personalize(tip, studentName)}"
           </p>
         </div>
@@ -821,9 +820,9 @@ function VisualGuideBlock({ payload, studentName, onCompleted, isCompleted }) {
 
       <Button
         onClick={onCompleted}
-        className="w-full h-12 bg-cyan-500 hover:bg-cyan-400 text-stone-950 font-black text-sm rounded-xl border-b-4 border-cyan-700 active:translate-y-1 transition-all"
+        className="w-full h-11 bg-[#133E30] hover:bg-[#1A5240] text-white font-semibold text-sm rounded-xl transition-colors whitespace-nowrap"
       >
-        {isCompleted ? "Faham ✓" : "Saya Dah Faham! ➡️"}
+        {isCompleted ? "Faham ✓" : "Saya Dah Faham!"}
       </Button>
     </div>
   );
@@ -840,23 +839,23 @@ function ConceptSummaryBlock({ payload, studentName, onCompleted, isCompleted })
   ];
 
   return (
-    <div className="p-5 bg-stone-900 border-2 border-amber-500/30 rounded-3xl space-y-4 text-left shadow-xl font-sans">
-      <div className="flex items-center justify-between border-b border-stone-800 pb-3">
-        <span className="text-[10px] font-black uppercase text-amber-400 tracking-wider flex items-center gap-1.5">
-          <Brain className="w-4 h-4 text-amber-400" /> Nota Peringatan PBD
+    <div className="p-5 bg-white border border-[#DEE3D8] rounded-2xl space-y-4 text-left shadow-[0_1px_2px_rgba(16,38,31,0.04)] font-body">
+      <div className="flex items-center justify-between border-b border-[#DEE3D8] pb-3">
+        <span className="text-xs font-semibold text-[#133E30] flex items-center gap-1.5">
+          <Brain className="w-4 h-4 text-[#133E30]" /> Nota Peringatan PBD
         </span>
-        <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-500/30">
+        <span className="text-xs font-medium text-[#586D65]">
           Ringkasan
         </span>
       </div>
 
       <div className="space-y-2">
         {points.map((pt, idx) => (
-          <div key={idx} className="p-3 bg-stone-950 rounded-2xl border border-stone-800 flex items-start gap-3">
-            <span className="w-6 h-6 rounded-xl bg-amber-500/20 text-amber-300 font-black text-xs flex items-center justify-center shrink-0 border border-amber-500/30">
+          <div key={idx} className="p-3 bg-[#F7F8F4] rounded-xl border border-[#DEE3D8] flex items-start gap-3">
+            <span className="w-6 h-6 rounded-lg bg-[#EDF4F0] text-[#133E30] font-bold text-xs flex items-center justify-center shrink-0 border border-[#D4E2DA] tabular-metric">
               {idx + 1}
             </span>
-            <p className="text-xs font-bold text-stone-200 leading-relaxed pt-0.5">
+            <p className="text-xs sm:text-sm font-medium text-[#10261F] leading-relaxed pt-0.5">
               {personalize(pt, studentName)}
             </p>
           </div>
@@ -865,9 +864,9 @@ function ConceptSummaryBlock({ payload, studentName, onCompleted, isCompleted })
 
       <Button
         onClick={onCompleted}
-        className="w-full h-12 bg-amber-500 hover:bg-amber-400 text-stone-950 font-black text-sm rounded-xl border-b-4 border-amber-700 active:translate-y-1 transition-all"
+        className="w-full h-11 bg-[#133E30] hover:bg-[#1A5240] text-white font-semibold text-sm rounded-xl transition-colors whitespace-nowrap"
       >
-        {isCompleted ? "Nota Selesai ✓" : "Teruskan ke Aktiviti ➡️"}
+        {isCompleted ? "Nota Selesai ✓" : "Teruskan ke Aktiviti"}
       </Button>
     </div>
   );
@@ -904,18 +903,18 @@ function CheckpointQuizBlock({ payload, studentName, onCompleted, isCompleted, o
   };
 
   return (
-    <div className="p-5 bg-stone-900 border-2 border-rose-500/30 rounded-3xl space-y-4 text-left shadow-xl font-sans">
-      <div className="flex items-center justify-between border-b border-stone-800 pb-3">
-        <span className="text-[10px] font-black uppercase text-rose-400 tracking-wider flex items-center gap-1.5">
-          <Award className="w-4 h-4 text-rose-400" /> Ujian Misi Diagnostik
+    <div className="p-5 bg-white border border-[#DEE3D8] rounded-2xl space-y-4 text-left shadow-[0_1px_2px_rgba(16,38,31,0.04)] font-body">
+      <div className="flex items-center justify-between border-b border-[#DEE3D8] pb-3">
+        <span className="text-xs font-semibold text-[#133E30] flex items-center gap-1.5">
+          <Award className="w-4 h-4 text-amber-600" /> Ujian Misi Diagnostik
         </span>
-        <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-rose-950 text-rose-300 border border-rose-500/30">
+        <span className="text-xs font-medium text-[#586D65]">
           Ujian PBD
         </span>
       </div>
 
-      <h4 className="text-sm font-black text-white leading-relaxed">
-        ❓ {personalize(questionText, studentName)}
+      <h4 className="text-sm font-bold text-[#10261F] leading-relaxed">
+        {personalize(questionText, studentName)}
       </h4>
 
       <div className="space-y-2">
@@ -923,22 +922,22 @@ function CheckpointQuizBlock({ payload, studentName, onCompleted, isCompleted, o
           const isSelected = selectedIdx === idx;
           const isCorrect = opt.is_correct || idx === (payload.correct_index ?? 0);
 
-          let style = "bg-stone-950 border-stone-800 text-stone-200 hover:border-amber-500";
+          let style = "bg-[#F7F8F4] border-[#DEE3D8] text-[#10261F] hover:bg-[#EFF4F0]";
           if (submitted) {
-            if (isCorrect) style = "bg-emerald-950 border-emerald-500 text-emerald-300 font-black";
-            else if (isSelected) style = "bg-rose-950 border-rose-500 text-rose-300";
+            if (isCorrect) style = "bg-[#EDF4F0] border-[#133E30] text-[#133E30] font-bold";
+            else if (isSelected) style = "bg-rose-50 border-rose-300 text-rose-800";
           } else if (isSelected) {
-            style = "bg-amber-500/20 border-amber-500 text-amber-200 font-bold";
+            style = "bg-[#133E30] border-[#133E30] text-white font-semibold";
           }
 
           return (
             <button
               key={idx}
               onClick={() => handleSelect(idx)}
-              className={`w-full p-3.5 rounded-2xl border text-xs font-bold text-left transition-all flex items-center justify-between ${style}`}
+              className={`w-full p-3.5 rounded-xl border text-xs sm:text-sm font-medium text-left transition-colors flex items-center justify-between ${style}`}
             >
               <span>{personalize(opt.text || opt.label || String(opt), studentName)}</span>
-              {submitted && isCorrect && <CheckCircle2 className="w-4 h-4 text-emerald-400" />}
+              {submitted && isCorrect && <CheckCircle2 className="w-4 h-4 text-[#133E30] shrink-0" />}
             </button>
           );
         })}
@@ -948,14 +947,14 @@ function CheckpointQuizBlock({ payload, studentName, onCompleted, isCompleted, o
         <Button
           onClick={handleSubmit}
           disabled={selectedIdx === null}
-          className="w-full h-12 bg-rose-500 hover:bg-rose-400 disabled:opacity-50 text-stone-950 font-black text-sm rounded-xl border-b-4 border-rose-700 transition-all"
+          className="w-full h-11 bg-[#133E30] hover:bg-[#1A5240] disabled:opacity-50 text-white font-semibold text-sm rounded-xl transition-colors whitespace-nowrap"
         >
           Hantar Jawapan
         </Button>
       ) : (
-        <div className="p-3 bg-stone-950 rounded-xl border border-stone-800 text-xs space-y-1">
-          <span className="font-bold text-amber-400 block">💡 Penerangan Suku:</span>
-          <p className="text-stone-300 font-medium">
+        <div className="p-3 bg-amber-50 rounded-xl border border-amber-200 text-xs space-y-1">
+          <span className="font-bold text-amber-900 block">Penerangan Suku</span>
+          <p className="text-amber-800 font-medium">
             {options[selectedIdx]?.explanation || payload.explanation || "Jawapan yang dipilih telah disemak oleh Suku!"}
           </p>
         </div>
@@ -971,34 +970,34 @@ function CompleteSummaryBlock({ payload, studentName, onCompleted, isCompleted }
   const summaryMsg = payload.mastery_summary || payload.summary || "Tahniah! Anda telah berjaya menguasai modul pembelajaran ini!";
 
   return (
-    <div className="p-6 bg-gradient-to-b from-amber-950/60 via-stone-950 to-stone-900 border-2 border-amber-500/40 rounded-3xl text-center space-y-4 shadow-2xl font-sans">
-      <div className="w-16 h-16 rounded-full bg-amber-500/20 border-2 border-amber-400 mx-auto flex items-center justify-center text-3xl animate-bounce">
+    <div className="p-6 bg-[#133E30] border border-[#1E5845] rounded-2xl text-center space-y-4 shadow-sm font-body text-white">
+      <div className="w-14 h-14 rounded-2xl bg-white/10 border border-white/20 mx-auto flex items-center justify-center text-2xl">
         🏆
       </div>
       <div className="space-y-1">
-        <span className="text-[10px] font-black text-amber-400 uppercase tracking-widest block">
-          TAHNIAH {studentName}! MISI SELESAI
+        <span className="text-xs font-semibold text-amber-300 block">
+          Tahniah {studentName}, misi selesai
         </span>
-        <h3 className="text-lg font-black text-amber-100">
+        <h3 className="text-lg font-bold font-heading text-white">
           Wira Pembelajaran KSSR
         </h3>
-        <p className="text-xs text-stone-300 max-w-md mx-auto leading-relaxed pt-1">
+        <p className="text-xs text-[#D6E5DD] max-w-md mx-auto leading-relaxed pt-1">
           {personalize(summaryMsg, studentName)}
         </p>
       </div>
 
-      <div className="flex justify-center gap-4 bg-stone-900 p-3 rounded-2xl border border-stone-800 text-xs font-black">
-        <span className="text-amber-400 flex items-center gap-1">
-          <Sparkles className="w-4 h-4 fill-amber-400" /> +100 XP
+      <div className="flex justify-center gap-4 bg-white/10 p-3 rounded-xl border border-white/15 text-xs font-semibold tabular-metric">
+        <span className="text-amber-300 flex items-center gap-1">
+          <Sparkles className="w-4 h-4 fill-amber-300" /> +100 XP
         </span>
-        <span className="text-yellow-400">🪙 +25 Syiling</span>
+        <span className="text-amber-200">+25 Syiling</span>
       </div>
 
       <Button
         onClick={onCompleted}
-        className="w-full h-12 bg-emerald-500 hover:bg-emerald-400 text-stone-950 font-black text-sm rounded-xl border-b-4 border-emerald-700 active:translate-y-1 transition-all"
+        className="w-full h-11 bg-amber-500 hover:bg-amber-400 text-[#10261F] font-bold text-sm rounded-xl transition-colors whitespace-nowrap"
       >
-        {isCompleted ? "Misi Selesai ✓" : "Selesai Misi! ➡️"}
+        {isCompleted ? "Misi Selesai ✓" : "Selesai Misi!"}
       </Button>
     </div>
   );
@@ -1028,11 +1027,11 @@ export default function BlockRenderer({
 
   if (!payload || Object.keys(payload).length === 0) {
     return (
-      <div className="p-6 bg-rose-950/40 border-2 border-rose-500/40 rounded-3xl text-center space-y-3">
-        <XCircle className="w-10 h-10 text-rose-400 mx-auto" />
-        <h3 className="text-rose-300 font-black">Ralat Kandungan Blok</h3>
-        <p className="text-rose-400/80 text-xs">Tiada soalan/kandungan ditemui dalam payload blok ini.</p>
-        <Button onClick={onComplete} className="mt-4 bg-stone-800 hover:bg-stone-700 text-stone-200">Abai & Teruskan</Button>
+      <div className="p-6 bg-rose-50 border border-rose-200 rounded-2xl text-center space-y-3">
+        <XCircle className="w-10 h-10 text-rose-700 mx-auto" />
+        <h3 className="text-rose-900 font-bold">Ralat Kandungan Blok</h3>
+        <p className="text-rose-700 text-xs">Tiada soalan atau kandungan ditemui dalam blok ini.</p>
+        <Button onClick={onComplete} className="mt-4 bg-white hover:bg-[#EFF4F0] border border-[#DEE3D8] text-[#133E30] font-semibold">Abai & Teruskan</Button>
       </div>
     );
   }
@@ -1057,25 +1056,25 @@ export default function BlockRenderer({
 
       return (
         <div className="space-y-4 text-left">
-          <div className="flex items-center justify-between border-b border-stone-800 pb-3">
-            <h3 className="text-base font-black text-rose-300 flex items-center gap-2">
-              <Tv className="w-5 h-5 text-rose-400" /> {blockTitle || payload.video_title || "Video Pembelajaran"}
+          <div className="flex items-center justify-between border-b border-[#DEE3D8] pb-3 gap-3">
+            <h3 className="text-base font-bold font-heading text-[#10261F] flex items-center gap-2">
+              <Tv className="w-5 h-5 text-[#133E30]" /> {blockTitle || payload.video_title || "Video Pembelajaran"}
             </h3>
-            <span className={`px-2.5 py-0.5 text-[10px] font-black uppercase rounded-full border ${badgeInfo.bg}`}>
+            <span className={`text-xs font-semibold whitespace-nowrap shrink-0 ${badgeInfo.tone}`}>
               {badgeInfo.label}
             </span>
           </div>
 
           {!videoId ? (
-            <div className="p-5 bg-rose-950/40 border border-rose-500/40 rounded-2xl text-center space-y-2">
-              <Tv className="w-8 h-8 text-rose-400 mx-auto" />
-              <p className="text-xs font-bold text-rose-300">
+            <div className="p-5 bg-amber-50 border border-amber-200 rounded-2xl text-center space-y-2">
+              <Tv className="w-8 h-8 text-amber-700 mx-auto" />
+              <p className="text-xs font-semibold text-amber-900">
                 Pautan video belum dimasukkan. Sila masukkan pautan YouTube di Langkah 4.
               </p>
             </div>
           ) : (
             <div className="space-y-4">
-              <div className="aspect-video rounded-2xl overflow-hidden border border-stone-800 shadow-xl bg-black">
+              <div className="aspect-video rounded-2xl overflow-hidden border border-[#DEE3D8] shadow-sm bg-[#10261F]">
                 <iframe
                   src={`https://www.youtube.com/embed/${videoId}`}
                   title={payload.video_title || "Video Lesson"}
@@ -1086,19 +1085,19 @@ export default function BlockRenderer({
               </div>
 
               {payload.description && (
-                <div className="p-4 bg-stone-900 border border-stone-800 rounded-xl space-y-2">
-                  <p className="text-sm font-bold text-stone-300">{payload.description}</p>
+                <div className="p-4 bg-[#F7F8F4] border border-[#DEE3D8] rounded-xl space-y-2">
+                  <p className="text-sm font-medium text-[#3C544B]">{payload.description}</p>
                 </div>
               )}
 
               {payload.key_points && Array.isArray(payload.key_points) && payload.key_points.length > 0 && (
-                <div className="p-4 bg-amber-950/20 border border-amber-500/20 rounded-xl space-y-3">
-                  <span className="text-xs font-black text-amber-400 flex items-center gap-2">
-                    <Sparkles className="w-4 h-4" /> Perkara Penting:
+                <div className="p-4 bg-amber-50 border border-amber-200 rounded-xl space-y-3">
+                  <span className="text-xs font-bold text-amber-900 flex items-center gap-2">
+                    <Sparkles className="w-4 h-4 text-amber-700" /> Perkara Penting
                   </span>
                   <ul className="list-disc pl-5 space-y-1">
                     {payload.key_points.map((pt, idx) => (
-                      <li key={idx} className="text-sm font-medium text-stone-200">
+                      <li key={idx} className="text-sm font-medium text-amber-900">
                         {pt}
                       </li>
                     ))}
@@ -1108,9 +1107,9 @@ export default function BlockRenderer({
 
               <Button
                 onClick={onComplete}
-                className="w-full h-11 bg-emerald-500 hover:bg-emerald-400 text-stone-950 font-black text-sm rounded-xl border-b-4 border-emerald-700 active:translate-y-0.5 transition-all flex items-center justify-center gap-2"
+                className="w-full h-11 bg-[#133E30] hover:bg-[#1A5240] text-white font-semibold text-sm rounded-xl transition-colors flex items-center justify-center gap-2 whitespace-nowrap"
               >
-                {isCompleted ? "Video Selesai ✓" : "Selesai Menonton ➡️"}
+                {isCompleted ? "Video Selesai ✓" : "Selesai Menonton"}
               </Button>
             </div>
           )}
@@ -1121,37 +1120,37 @@ export default function BlockRenderer({
     case "INDUCTION":
       return (
         <div className="space-y-4 text-left">
-          <div className="flex items-center justify-between border-b border-stone-800 pb-3">
-            <h3 className="text-base font-black text-cyan-300 flex items-center gap-2">
-              <span className="text-2xl">🐢</span> {blockTitle || "Set Induksi Bersama Suku"}
+          <div className="flex items-center justify-between border-b border-[#DEE3D8] pb-3 gap-3">
+            <h3 className="text-base font-bold font-heading text-[#10261F] flex items-center gap-2">
+              <span className="text-xl">🐢</span> {blockTitle || "Set Induksi Bersama Suku"}
             </h3>
-            <span className={`px-2.5 py-0.5 text-[10px] font-black uppercase rounded-full border ${badgeInfo.bg}`}>
+            <span className={`text-xs font-semibold whitespace-nowrap shrink-0 ${badgeInfo.tone}`}>
               {badgeInfo.label}
             </span>
           </div>
 
-          <div className="p-5 bg-gradient-to-br from-cyan-950/50 via-stone-900 to-stone-950 border-2 border-cyan-500/40 rounded-3xl space-y-3 shadow-xl">
-            <div className="flex items-center gap-3 border-b border-stone-800 pb-3">
-              <div className="w-12 h-12 rounded-2xl bg-cyan-500/20 border border-cyan-400/40 flex items-center justify-center text-3xl shrink-0">
+          <div className="p-5 bg-white border border-[#DEE3D8] rounded-2xl space-y-3 shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
+            <div className="flex items-center gap-3 border-b border-[#DEE3D8] pb-3">
+              <div className="w-11 h-11 rounded-xl bg-[#EDF4F0] border border-[#D4E2DA] flex items-center justify-center text-2xl shrink-0">
                 🐢
               </div>
               <div>
-                <span className="text-[10px] font-black uppercase text-cyan-400 tracking-wider">Misteri & Cabaran Suku</span>
-                <h4 className="text-sm font-black text-white">Suku Perlukan Bantuan Kamu!</h4>
+                <span className="text-xs font-semibold text-[#133E30] block">Misteri & Cabaran Suku</span>
+                <h4 className="text-sm font-bold text-[#10261F]">Suku Perlukan Bantuan Kamu!</h4>
               </div>
             </div>
 
             <div
-              className="text-xs sm:text-sm text-stone-200 leading-relaxed font-bold space-y-2"
+              className="text-xs sm:text-sm text-[#3C544B] leading-relaxed font-medium space-y-2"
               dangerouslySetInnerHTML={{ __html: parseMarkdownToHTML(personalize(payload.markdown || payload.text || "", studentName)) }}
             />
           </div>
 
           <Button
             onClick={onComplete}
-            className="w-full h-14 bg-cyan-500 hover:bg-cyan-400 text-stone-950 font-black text-base rounded-2xl border-b-4 border-cyan-700 active:translate-y-1 transition-all flex items-center justify-center gap-2"
+            className="w-full h-11 bg-[#133E30] hover:bg-[#1A5240] text-white font-semibold text-sm rounded-xl transition-colors flex items-center justify-center gap-2 whitespace-nowrap"
           >
-            {isCompleted ? "Set Induksi Selesai ✓" : <>Bantu Suku & Teruskan Misi ➡️</>}
+            {isCompleted ? "Set Induksi Selesai ✓" : "Bantu Suku & Teruskan Misi"}
           </Button>
         </div>
       );
@@ -1162,29 +1161,29 @@ export default function BlockRenderer({
         const steps = Array.isArray(payload.step_by_step_solution) ? payload.step_by_step_solution : (Array.isArray(payload.steps) ? payload.steps : []);
         return (
           <div className="space-y-4 text-left">
-            <div className="flex items-center justify-between border-b border-stone-800 pb-3">
-              <h3 className="text-base font-black text-indigo-300 flex items-center gap-2">
-                <PenTool className="w-5 h-5 text-indigo-400" /> {blockTitle || "Contoh Terbimbing"}
+            <div className="flex items-center justify-between border-b border-[#DEE3D8] pb-3 gap-3">
+              <h3 className="text-base font-bold font-heading text-[#10261F] flex items-center gap-2">
+                <PenTool className="w-5 h-5 text-[#133E30]" /> {blockTitle || "Contoh Terbimbing"}
               </h3>
-              <span className={`px-2.5 py-0.5 text-[10px] font-black uppercase rounded-full border ${badgeInfo.bg}`}>
+              <span className={`text-xs font-semibold whitespace-nowrap shrink-0 ${badgeInfo.tone}`}>
                 {badgeInfo.label}
               </span>
             </div>
 
-            <div className="p-5 bg-stone-900/90 border border-indigo-500/30 rounded-3xl space-y-4 shadow-xl">
+            <div className="p-5 bg-white border border-[#DEE3D8] rounded-2xl space-y-4 shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
               {payload.problem && (
-                <div className="p-3.5 bg-indigo-950/40 border border-indigo-500/20 rounded-2xl text-xs sm:text-sm font-black text-indigo-200">
-                  📌 Soalan: {personalize(payload.problem, studentName)}
+                <div className="p-3.5 bg-[#EDF4F0] border border-[#D4E2DA] rounded-xl text-xs sm:text-sm font-bold text-[#10261F]">
+                  Soalan: {personalize(payload.problem, studentName)}
                 </div>
               )}
 
               {steps.length > 0 && (
                 <div className="space-y-2">
-                  <span className="text-[10px] font-black uppercase text-indigo-400 tracking-wider">Penyelesaian Langkah demi Langkah</span>
+                  <span className="text-xs font-bold text-[#133E30] block">Penyelesaian Langkah demi Langkah</span>
                   {steps.map((step, idx) => (
-                    <div key={idx} className="p-3 bg-stone-950/80 rounded-xl border border-stone-800 text-xs font-bold text-stone-200 flex items-start gap-2">
-                      <span className="px-2 py-0.5 bg-indigo-500/20 text-indigo-300 text-[10px] font-black rounded-md shrink-0">
-                        Langkah {idx + 1}
+                    <div key={idx} className="p-3 bg-[#F7F8F4] rounded-xl border border-[#DEE3D8] text-xs sm:text-sm font-medium text-[#10261F] flex items-start gap-2.5">
+                      <span className="text-xs font-bold text-[#133E30] shrink-0 tabular-metric">
+                        Langkah {idx + 1}:
                       </span>
                       <span>{personalize(step, studentName)}</span>
                     </div>
@@ -1193,15 +1192,15 @@ export default function BlockRenderer({
               )}
 
               {payload.common_student_mistake && (
-                <div className="p-3 bg-rose-950/40 border border-rose-500/30 rounded-xl text-xs text-rose-200 font-bold space-y-1">
-                  <span className="text-rose-400 font-black">⚠️ Kesilapan Lazim Murid:</span>
+                <div className="p-3 bg-rose-50 border border-rose-200 rounded-xl text-xs text-rose-900 font-medium space-y-1">
+                  <span className="text-rose-800 font-bold block">Kesilapan Lazim Murid</span>
                   <p>{personalize(payload.common_student_mistake, studentName)}</p>
                 </div>
               )}
 
               {payload.correct_reasoning && (
-                <div className="p-3 bg-emerald-950/40 border border-emerald-500/30 rounded-xl text-xs text-emerald-200 font-bold space-y-1">
-                  <span className="text-emerald-400 font-black">✅ Penalaran Betul:</span>
+                <div className="p-3 bg-[#EDF4F0] border border-[#D4E2DA] rounded-xl text-xs text-[#10261F] font-medium space-y-1">
+                  <span className="text-[#133E30] font-bold block">Penalaran Betul</span>
                   <p>{personalize(payload.correct_reasoning, studentName)}</p>
                 </div>
               )}
@@ -1209,9 +1208,9 @@ export default function BlockRenderer({
 
             <Button
               onClick={onComplete}
-              className="w-full h-14 bg-indigo-500 hover:bg-indigo-400 text-stone-950 font-black text-base rounded-2xl border-b-4 border-indigo-700 active:translate-y-1 transition-all flex items-center justify-center gap-2"
+              className="w-full h-11 bg-[#133E30] hover:bg-[#1A5240] text-white font-semibold text-sm rounded-xl transition-colors flex items-center justify-center gap-2 whitespace-nowrap"
             >
-              {isCompleted ? "Contoh Selesai ✓" : <>Teruskan Misi ➡️</>}
+              {isCompleted ? "Contoh Selesai ✓" : "Teruskan Misi"}
             </Button>
           </div>
         );
@@ -1223,19 +1222,19 @@ export default function BlockRenderer({
     case "TEXT":
       return (
         <div className="space-y-4 text-left">
-          <div className="flex items-center justify-between border-b border-stone-800 pb-3">
-            <h3 className="text-base font-black text-amber-300 flex items-center gap-2">
-              <BookOpen className="w-5 h-5 text-amber-400" /> {blockTitle || "Nota Pengembaraan"}
+          <div className="flex items-center justify-between border-b border-[#DEE3D8] pb-3 gap-3">
+            <h3 className="text-base font-bold font-heading text-[#10261F] flex items-center gap-2">
+              <BookOpen className="w-5 h-5 text-[#133E30]" /> {blockTitle || "Nota Pengembaraan"}
             </h3>
-            <div className="flex items-center gap-2">
-              <span className={`px-2.5 py-0.5 text-[10px] font-black uppercase rounded-full border ${badgeInfo.bg}`}>
+            <div className="flex items-center gap-3 shrink-0">
+              <span className={`text-xs font-semibold whitespace-nowrap ${badgeInfo.tone}`}>
                 {badgeInfo.label}
               </span>
               {(payload.markdown || payload.text) && (
                 <Button
                   onClick={() => onSpeak(payload.markdown || payload.text)}
-                  className={`h-8 px-2.5 rounded-xl font-black text-[11px] ${
-                    isSpeaking ? "bg-rose-500 hover:bg-rose-600 text-white" : "bg-amber-400 hover:bg-amber-300 text-stone-950"
+                  className={`h-8 px-3 rounded-xl font-semibold text-xs whitespace-nowrap ${
+                    isSpeaking ? "bg-rose-600 hover:bg-rose-700 text-white" : "bg-[#EDF4F0] hover:bg-[#D4E2DA] border border-[#D4E2DA] text-[#133E30]"
                   }`}
                 >
                   {isSpeaking ? <VolumeX className="w-3.5 h-3.5 mr-1" /> : <Volume2 className="w-3.5 h-3.5 mr-1" />}
@@ -1245,18 +1244,18 @@ export default function BlockRenderer({
             </div>
           </div>
 
-          <div className="max-h-[50vh] overflow-y-auto p-4 bg-black/40 rounded-2xl border border-stone-800 text-xs sm:text-sm leading-relaxed font-bold space-y-3">
+          <div className="max-h-[50vh] overflow-y-auto p-4 bg-white rounded-2xl border border-[#DEE3D8] text-xs sm:text-sm leading-relaxed font-medium space-y-3">
             {payload.image_url && (
-              <img src={payload.image_url} alt="Illustration" className="w-full max-w-md mx-auto rounded-2xl mb-4 border border-stone-700" />
+              <img src={payload.image_url} alt="Illustration" referrerPolicy="no-referrer" className="w-full max-w-md mx-auto rounded-xl mb-4 border border-[#DEE3D8]" />
             )}
             <div dangerouslySetInnerHTML={{ __html: parseMarkdownToHTML(personalize(payload.markdown || payload.text || "", studentName)) }} />
           </div>
 
           <Button
             onClick={onComplete}
-            className="w-full h-14 bg-emerald-500 hover:bg-emerald-400 text-stone-950 font-black text-base rounded-2xl border-b-4 border-emerald-700 active:translate-y-1 transition-all flex items-center justify-center gap-2"
+            className="w-full h-11 bg-[#133E30] hover:bg-[#1A5240] text-white font-semibold text-sm rounded-xl transition-colors flex items-center justify-center gap-2 whitespace-nowrap"
           >
-            {isCompleted ? "Nota Selesai ✓" : <>Teruskan Misi ➡️</>}
+            {isCompleted ? "Nota Selesai ✓" : "Teruskan Misi"}
           </Button>
         </div>
       );
@@ -1265,27 +1264,27 @@ export default function BlockRenderer({
     case "REFLECTION":
       return (
         <div className="space-y-4 text-left">
-          <div className="flex items-center justify-between border-b border-stone-800 pb-3">
-            <h3 className="text-base font-black text-emerald-300 flex items-center gap-2">
-              <Brain className="w-5 h-5 text-emerald-400" /> {blockTitle || "Refleksi Kendiri"}
+          <div className="flex items-center justify-between border-b border-[#DEE3D8] pb-3 gap-3">
+            <h3 className="text-base font-bold font-heading text-[#10261F] flex items-center gap-2">
+              <Brain className="w-5 h-5 text-[#133E30]" /> {blockTitle || "Refleksi Kendiri"}
             </h3>
-            <span className={`px-2.5 py-0.5 text-[10px] font-black uppercase rounded-full border ${badgeInfo.bg}`}>
+            <span className={`text-xs font-semibold whitespace-nowrap shrink-0 ${badgeInfo.tone}`}>
               {badgeInfo.label}
             </span>
           </div>
 
-          <div className="p-5 bg-stone-900/90 rounded-3xl border border-emerald-500/30 text-xs sm:text-sm font-bold space-y-3 shadow-xl">
-            <div className="flex items-center gap-2 text-emerald-300 font-black text-xs uppercase tracking-wider">
-              <span>🌱 Jurnal Refleksi DSKP</span>
+          <div className="p-5 bg-white rounded-2xl border border-[#DEE3D8] text-xs sm:text-sm font-medium space-y-3 shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
+            <div className="flex items-center gap-2 text-[#133E30] font-bold text-xs">
+              <span>Jurnal Refleksi DSKP</span>
             </div>
             <div dangerouslySetInnerHTML={{ __html: parseMarkdownToHTML(personalize(payload.prompt || payload.markdown || payload.text || "Apakah perkara utama yang anda pelajari dalam sesi ini?", studentName)) }} />
           </div>
 
           <Button
             onClick={onComplete}
-            className="w-full h-14 bg-emerald-500 hover:bg-emerald-400 text-stone-950 font-black text-base rounded-2xl border-b-4 border-emerald-700 active:translate-y-1 transition-all flex items-center justify-center gap-2"
+            className="w-full h-11 bg-[#133E30] hover:bg-[#1A5240] text-white font-semibold text-sm rounded-xl transition-colors flex items-center justify-center gap-2 whitespace-nowrap"
           >
-            {isCompleted ? "Refleksi Selesai ✓" : <>Selesai Refleksi! Teruskan Misi ➡️</>}
+            {isCompleted ? "Refleksi Selesai ✓" : "Selesai Refleksi! Teruskan Misi"}
           </Button>
         </div>
       );
@@ -1303,11 +1302,11 @@ export default function BlockRenderer({
 
         return (
           <div className="space-y-4 text-left">
-            <div className="flex items-center justify-between border-b border-stone-800 pb-3">
-              <h3 className="text-base font-black text-rose-300 flex items-center gap-2">
-                <Award className="w-5 h-5 text-rose-400" /> {blockTitle || "Pentaksiran Bilik Darjah (PBD)"}
+            <div className="flex items-center justify-between border-b border-[#DEE3D8] pb-3 gap-3">
+              <h3 className="text-base font-bold font-heading text-[#10261F] flex items-center gap-2">
+                <Award className="w-5 h-5 text-amber-600" /> {blockTitle || "Pentaksiran Bilik Darjah (PBD)"}
               </h3>
-              <span className={`px-2.5 py-0.5 text-[10px] font-black uppercase rounded-full border ${badgeInfo.bg}`}>
+              <span className={`text-xs font-semibold whitespace-nowrap shrink-0 ${badgeInfo.tone}`}>
                 {badgeInfo.label}
               </span>
             </div>
@@ -1344,11 +1343,11 @@ export default function BlockRenderer({
 
         return (
           <div className="space-y-4 text-left">
-            <div className="flex items-center justify-between border-b border-stone-800 pb-3">
-              <h3 className="text-base font-black text-amber-300 flex items-center gap-2">
-                <Tv className="w-5 h-5 text-emerald-400" /> {blockTitle || "Taklimat Video"}
+            <div className="flex items-center justify-between border-b border-[#DEE3D8] pb-3 gap-3">
+              <h3 className="text-base font-bold font-heading text-[#10261F] flex items-center gap-2">
+                <Tv className="w-5 h-5 text-[#133E30]" /> {blockTitle || "Taklimat Video"}
               </h3>
-              <span className={`px-2.5 py-0.5 text-[10px] font-black uppercase rounded-full border ${badgeInfo.bg}`}>
+              <span className={`text-xs font-semibold whitespace-nowrap shrink-0 ${badgeInfo.tone}`}>
                 {badgeInfo.label}
               </span>
             </div>
@@ -1393,27 +1392,27 @@ export default function BlockRenderer({
 
         return (
           <div className="space-y-4 text-left">
-            <div className="flex items-center justify-between border-b border-stone-800 pb-3">
-              <h3 className="text-base font-black text-amber-300 flex items-center gap-2">
-                <Brain className="w-5 h-5 text-purple-400" /> {blockTitle || "Peta Minda Visual"}
+            <div className="flex items-center justify-between border-b border-[#DEE3D8] pb-3 gap-3">
+              <h3 className="text-base font-bold font-heading text-[#10261F] flex items-center gap-2">
+                <Brain className="w-5 h-5 text-[#133E30]" /> {blockTitle || "Peta Minda Visual"}
               </h3>
-              <span className={`px-2.5 py-0.5 text-[10px] font-black uppercase rounded-full border ${badgeInfo.bg}`}>
+              <span className={`text-xs font-semibold whitespace-nowrap shrink-0 ${badgeInfo.tone}`}>
                 {badgeInfo.label}
               </span>
             </div>
             {imgUrl && (
-              <div className="p-3 bg-black/50 border border-stone-800 rounded-2xl overflow-hidden text-center">
-                <img src={imgUrl} alt="Peta Minda Visual" className="max-h-[45vh] mx-auto rounded-xl object-contain" />
+              <div className="p-3 bg-[#F7F8F4] border border-[#DEE3D8] rounded-2xl overflow-hidden text-center">
+                <img src={imgUrl} alt="Peta Minda Visual" referrerPolicy="no-referrer" className="max-h-[45vh] mx-auto rounded-xl object-contain" />
               </div>
             )}
-            <div className="p-4 bg-black/40 rounded-2xl border border-stone-800">
+            <div className="p-4 bg-white rounded-2xl border border-[#DEE3D8]">
               <MindMap mindMap={{ central_topic: centralTopic, branches: branchesList }} />
             </div>
             <Button
               onClick={onComplete}
-              className="w-full h-14 bg-emerald-500 hover:bg-emerald-400 text-stone-950 font-black text-base rounded-2xl border-b-4 border-emerald-700 active:translate-y-1 transition-all flex items-center justify-center gap-1.5"
+              className="w-full h-11 bg-[#133E30] hover:bg-[#1A5240] text-white font-semibold text-sm rounded-xl transition-colors flex items-center justify-center gap-1.5 whitespace-nowrap"
             >
-              {isCompleted ? "Peta Minda Selesai ✓" : <>Teruskan Misi ➡️</>}
+              {isCompleted ? "Peta Minda Selesai ✓" : "Teruskan Misi"}
             </Button>
           </div>
         );
@@ -1432,20 +1431,20 @@ export default function BlockRenderer({
 
         return (
           <div className="space-y-4 text-left">
-            <div className="flex items-center justify-between border-b border-stone-800 pb-3">
-              <h3 className="text-base font-black text-amber-300 flex items-center gap-2">
-                <Sparkles className="w-5 h-5 text-amber-400" /> {blockTitle || "Kad Kilat DBP"}
+            <div className="flex items-center justify-between border-b border-[#DEE3D8] pb-3 gap-3">
+              <h3 className="text-base font-bold font-heading text-[#10261F] flex items-center gap-2">
+                <Sparkles className="w-5 h-5 text-amber-600" /> {blockTitle || "Kad Kilat DBP"}
               </h3>
-              <span className={`px-2.5 py-0.5 text-[10px] font-black uppercase rounded-full border ${badgeInfo.bg}`}>
+              <span className={`text-xs font-semibold whitespace-nowrap shrink-0 ${badgeInfo.tone}`}>
                 {badgeInfo.label}
               </span>
             </div>
             <Flashcards flashcards={cardsList} />
             <Button
               onClick={onComplete}
-              className="w-full h-14 bg-emerald-500 hover:bg-emerald-400 text-stone-950 font-black text-base rounded-2xl border-b-4 border-emerald-700 active:translate-y-1 transition-all flex items-center justify-center gap-1.5"
+              className="w-full h-11 bg-[#133E30] hover:bg-[#1A5240] text-white font-semibold text-sm rounded-xl transition-colors flex items-center justify-center gap-1.5 whitespace-nowrap"
             >
-              {isCompleted ? "Kad Kilat Selesai ✓" : <>Teruskan Misi ➡️</>}
+              {isCompleted ? "Kad Kilat Selesai ✓" : "Teruskan Misi"}
             </Button>
           </div>
         );
@@ -1461,11 +1460,11 @@ export default function BlockRenderer({
       if (payload.questions && Array.isArray(payload.questions)) {
         return (
           <div className="space-y-4 text-left">
-            <div className="flex items-center justify-between border-b border-stone-800 pb-3">
-              <h3 className="text-base font-black text-rose-300 flex items-center gap-2">
-                <Gamepad2 className="w-5 h-5 text-rose-400" /> {blockTitle || "Permainan Interaktif"}
+            <div className="flex items-center justify-between border-b border-[#DEE3D8] pb-3 gap-3">
+              <h3 className="text-base font-bold font-heading text-[#10261F] flex items-center gap-2">
+                <Gamepad2 className="w-5 h-5 text-[#133E30]" /> {blockTitle || "Permainan Interaktif"}
               </h3>
-              <span className={`px-2.5 py-0.5 text-[10px] font-black uppercase rounded-full border ${badgeInfo.bg}`}>
+              <span className={`text-xs font-semibold whitespace-nowrap shrink-0 ${badgeInfo.tone}`}>
                 {badgeInfo.label}
               </span>
             </div>
@@ -1482,11 +1481,11 @@ export default function BlockRenderer({
       if (payload.widget_type === "base_ten_blocks") {
         return (
           <div className="space-y-4 text-left">
-            <div className="flex items-center justify-between border-b border-stone-800 pb-3">
-              <h3 className="text-base font-black text-amber-300 flex items-center gap-2">
-                <Gamepad2 className="w-5 h-5 text-cyan-400" /> {blockTitle || "Aktiviti Interaktif"}
+            <div className="flex items-center justify-between border-b border-[#DEE3D8] pb-3 gap-3">
+              <h3 className="text-base font-bold font-heading text-[#10261F] flex items-center gap-2">
+                <Gamepad2 className="w-5 h-5 text-[#133E30]" /> {blockTitle || "Aktiviti Interaktif"}
               </h3>
-              <span className={`px-2.5 py-0.5 text-[10px] font-black uppercase rounded-full border ${badgeInfo.bg}`}>
+              <span className={`text-xs font-semibold whitespace-nowrap shrink-0 ${badgeInfo.tone}`}>
                 {badgeInfo.label}
               </span>
             </div>
@@ -1503,11 +1502,11 @@ export default function BlockRenderer({
       if (payload.widget_type === "sentence_builder") {
         return (
           <div className="space-y-4 text-left">
-            <div className="flex items-center justify-between border-b border-stone-800 pb-3">
-              <h3 className="text-base font-black text-amber-300 flex items-center gap-2">
-                <Gamepad2 className="w-5 h-5 text-cyan-400" /> {blockTitle || "Bina Ayat"}
+            <div className="flex items-center justify-between border-b border-[#DEE3D8] pb-3 gap-3">
+              <h3 className="text-base font-bold font-heading text-[#10261F] flex items-center gap-2">
+                <Gamepad2 className="w-5 h-5 text-[#133E30]" /> {blockTitle || "Bina Ayat"}
               </h3>
-              <span className={`px-2.5 py-0.5 text-[10px] font-black uppercase rounded-full border ${badgeInfo.bg}`}>
+              <span className={`text-xs font-semibold whitespace-nowrap shrink-0 ${badgeInfo.tone}`}>
                 {badgeInfo.label}
               </span>
             </div>
@@ -1525,11 +1524,11 @@ export default function BlockRenderer({
       if (payload.widget_type === "fraction_slicer") {
         return (
           <div className="space-y-4 text-left">
-            <div className="flex items-center justify-between border-b border-stone-800 pb-3">
-              <h3 className="text-base font-black text-amber-300 flex items-center gap-2">
-                <Gamepad2 className="w-5 h-5 text-cyan-400" /> {blockTitle || "Pecahan Interaktif"}
+            <div className="flex items-center justify-between border-b border-[#DEE3D8] pb-3 gap-3">
+              <h3 className="text-base font-bold font-heading text-[#10261F] flex items-center gap-2">
+                <Gamepad2 className="w-5 h-5 text-[#133E30]" /> {blockTitle || "Pecahan Interaktif"}
               </h3>
-              <span className={`px-2.5 py-0.5 text-[10px] font-black uppercase rounded-full border ${badgeInfo.bg}`}>
+              <span className={`text-xs font-semibold whitespace-nowrap shrink-0 ${badgeInfo.tone}`}>
                 {badgeInfo.label}
               </span>
             </div>
@@ -1547,11 +1546,11 @@ export default function BlockRenderer({
       if (payload.widget_type === "number_scale") {
         return (
           <div className="space-y-4 text-left">
-            <div className="flex items-center justify-between border-b border-stone-800 pb-3">
-              <h3 className="text-base font-black text-amber-300 flex items-center gap-2">
-                <Gamepad2 className="w-5 h-5 text-cyan-400" /> {blockTitle || "Timbangan Nombor"}
+            <div className="flex items-center justify-between border-b border-[#DEE3D8] pb-3 gap-3">
+              <h3 className="text-base font-bold font-heading text-[#10261F] flex items-center gap-2">
+                <Gamepad2 className="w-5 h-5 text-[#133E30]" /> {blockTitle || "Timbangan Nombor"}
               </h3>
-              <span className={`px-2.5 py-0.5 text-[10px] font-black uppercase rounded-full border ${badgeInfo.bg}`}>
+              <span className={`text-xs font-semibold whitespace-nowrap shrink-0 ${badgeInfo.tone}`}>
                 {badgeInfo.label}
               </span>
             </div>
@@ -1605,11 +1604,11 @@ export default function BlockRenderer({
 
       return (
         <div className="space-y-4 text-left">
-          <div className="flex items-center justify-between border-b border-stone-800 pb-3">
-            <h3 className="text-base font-black text-amber-300 flex items-center gap-2">
-              <Gamepad2 className="w-5 h-5 text-cyan-400" /> {blockTitle || "Aktiviti Pembelajaran PBD"}
+          <div className="flex items-center justify-between border-b border-[#DEE3D8] pb-3 gap-3">
+            <h3 className="text-base font-bold font-heading text-[#10261F] flex items-center gap-2">
+              <Gamepad2 className="w-5 h-5 text-[#133E30]" /> {blockTitle || "Aktiviti Pembelajaran PBD"}
             </h3>
-            <span className={`px-2.5 py-0.5 text-[10px] font-black uppercase rounded-full border ${badgeInfo.bg}`}>
+            <span className={`text-xs font-semibold whitespace-nowrap shrink-0 ${badgeInfo.tone}`}>
               {badgeInfo.label}
             </span>
           </div>
@@ -1629,11 +1628,11 @@ export default function BlockRenderer({
     case "IMAGE":
       return (
         <div className="space-y-4 text-left">
-          <div className="flex items-center justify-between border-b border-stone-800 pb-3">
-            <h3 className="text-base font-black text-amber-300 flex items-center gap-2">
-              <Sparkles className="w-5 h-5 text-amber-400" /> {blockTitle || "Infografik Visual"}
+          <div className="flex items-center justify-between border-b border-[#DEE3D8] pb-3 gap-3">
+            <h3 className="text-base font-bold font-heading text-[#10261F] flex items-center gap-2">
+              <Sparkles className="w-5 h-5 text-amber-600" /> {blockTitle || "Infografik Visual"}
             </h3>
-            <span className={`px-2.5 py-0.5 text-[10px] font-black uppercase rounded-full border ${badgeInfo.bg}`}>
+            <span className={`text-xs font-semibold whitespace-nowrap shrink-0 ${badgeInfo.tone}`}>
               {badgeInfo.label}
             </span>
           </div>
@@ -1651,11 +1650,11 @@ export default function BlockRenderer({
     case "AUDIO_HOOK":
       return (
         <div className="space-y-4 text-left">
-          <div className="flex items-center justify-between border-b border-stone-800 pb-3">
-            <h3 className="text-base font-black text-indigo-300 flex items-center gap-2">
-              <Volume2 className="w-5 h-5 text-indigo-400" /> {blockTitle || "Audio Hook"}
+          <div className="flex items-center justify-between border-b border-[#DEE3D8] pb-3 gap-3">
+            <h3 className="text-base font-bold font-heading text-[#10261F] flex items-center gap-2">
+              <Volume2 className="w-5 h-5 text-[#133E30]" /> {blockTitle || "Audio Hook"}
             </h3>
-            <span className={`px-2.5 py-0.5 text-[10px] font-black uppercase rounded-full border ${badgeInfo.bg}`}>
+            <span className={`text-xs font-semibold whitespace-nowrap shrink-0 ${badgeInfo.tone}`}>
               {badgeInfo.label}
             </span>
           </div>
@@ -1666,11 +1665,11 @@ export default function BlockRenderer({
     case "CONCEPT_CARD":
       return (
         <div className="space-y-4 text-left">
-          <div className="flex items-center justify-between border-b border-stone-800 pb-3">
-            <h3 className="text-base font-black text-amber-300 flex items-center gap-2">
-              <Sparkles className="w-5 h-5 text-amber-400" /> {blockTitle || "Kad Konsep"}
+          <div className="flex items-center justify-between border-b border-[#DEE3D8] pb-3 gap-3">
+            <h3 className="text-base font-bold font-heading text-[#10261F] flex items-center gap-2">
+              <Sparkles className="w-5 h-5 text-amber-600" /> {blockTitle || "Kad Konsep"}
             </h3>
-            <span className={`px-2.5 py-0.5 text-[10px] font-black uppercase rounded-full border ${badgeInfo.bg}`}>
+            <span className={`text-xs font-semibold whitespace-nowrap shrink-0 ${badgeInfo.tone}`}>
               {badgeInfo.label}
             </span>
           </div>
@@ -1681,11 +1680,11 @@ export default function BlockRenderer({
     case "MATCHING_GAME":
       return (
         <div className="space-y-4 text-left">
-          <div className="flex items-center justify-between border-b border-stone-800 pb-3">
-            <h3 className="text-base font-black text-emerald-300 flex items-center gap-2">
-              <Gamepad2 className="w-5 h-5 text-emerald-400" /> {blockTitle || "Permainan Padanan"}
+          <div className="flex items-center justify-between border-b border-[#DEE3D8] pb-3 gap-3">
+            <h3 className="text-base font-bold font-heading text-[#10261F] flex items-center gap-2">
+              <Gamepad2 className="w-5 h-5 text-[#133E30]" /> {blockTitle || "Permainan Padanan"}
             </h3>
-            <span className={`px-2.5 py-0.5 text-[10px] font-black uppercase rounded-full border ${badgeInfo.bg}`}>
+            <span className={`text-xs font-semibold whitespace-nowrap shrink-0 ${badgeInfo.tone}`}>
               {badgeInfo.label}
             </span>
           </div>
@@ -1696,11 +1695,11 @@ export default function BlockRenderer({
     case "GUIDED_PRACTICE":
       return (
         <div className="space-y-4 text-left">
-          <div className="flex items-center justify-between border-b border-stone-800 pb-3">
-            <h3 className="text-base font-black text-cyan-300 flex items-center gap-2">
-              <Target className="w-5 h-5 text-cyan-400" /> {blockTitle || "Latihan Terbimbing"}
+          <div className="flex items-center justify-between border-b border-[#DEE3D8] pb-3 gap-3">
+            <h3 className="text-base font-bold font-heading text-[#10261F] flex items-center gap-2">
+              <Target className="w-5 h-5 text-[#133E30]" /> {blockTitle || "Latihan Terbimbing"}
             </h3>
-            <span className={`px-2.5 py-0.5 text-[10px] font-black uppercase rounded-full border ${badgeInfo.bg}`}>
+            <span className={`text-xs font-semibold whitespace-nowrap shrink-0 ${badgeInfo.tone}`}>
               {badgeInfo.label}
             </span>
           </div>
@@ -1768,25 +1767,25 @@ export default function BlockRenderer({
     // DEFAULT FALLBACK (ZERO RAW JSON LEAKS)
     default:
       return (
-        <div className="p-6 bg-stone-900 border-2 border-stone-800 rounded-3xl space-y-4 text-left shadow-xl font-sans">
-          <div className="flex items-center gap-2 border-b border-stone-800 pb-3">
-            <Sparkles className="w-5 h-5 text-amber-400" />
-            <h3 className="text-sm font-black text-amber-300">
+        <div className="p-6 bg-white border border-[#DEE3D8] rounded-2xl space-y-4 text-left shadow-[0_1px_2px_rgba(16,38,31,0.04)] font-body">
+          <div className="flex items-center gap-2 border-b border-[#DEE3D8] pb-3">
+            <Sparkles className="w-5 h-5 text-amber-600" />
+            <h3 className="text-sm font-bold font-heading text-[#10261F]">
               {blockTitle || "Misi Pembelajaran DSKP"}
             </h3>
           </div>
 
-          <div className="p-4 bg-stone-950 rounded-2xl border border-stone-800 space-y-2">
-            <p className="text-xs text-stone-200 font-bold leading-relaxed">
+          <div className="p-4 bg-[#F7F8F4] rounded-xl border border-[#DEE3D8] space-y-2">
+            <p className="text-xs sm:text-sm text-[#3C544B] font-medium leading-relaxed">
               {personalize(payload.description || payload.content || payload.text || payload.markdown || "Teruskan kembara untuk menguasai kemahiran ini!", studentName)}
             </p>
           </div>
 
           <Button
             onClick={onComplete}
-            className="w-full h-12 bg-emerald-500 hover:bg-emerald-400 text-stone-950 font-black text-sm rounded-xl border-b-4 border-emerald-700 active:translate-y-1 transition-all"
+            className="w-full h-11 bg-[#133E30] hover:bg-[#1A5240] text-white font-semibold text-sm rounded-xl transition-colors whitespace-nowrap"
           >
-            {isCompleted ? "Misi Selesai ✓" : "Teruskan Misi ➡️"}
+            {isCompleted ? "Misi Selesai ✓" : "Teruskan Misi"}
           </Button>
         </div>
       );

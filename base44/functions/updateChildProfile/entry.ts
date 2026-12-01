@@ -118,6 +118,9 @@ Deno.serve(async (req) => {
       const avatarVal = body.selected_avatar || body.selectedAvatar;
       updateFields.selected_avatar = avatarVal;
       updateFields.avatar_emoji = avatarVal;
+      if (body.clear_profile_picture === true) {
+        updateFields.profile_picture_url = "";
+      }
     }
     if (body.profile_picture_url !== undefined && body.profile_picture_url !== null) {
       updateFields.profile_picture_url = String(body.profile_picture_url);

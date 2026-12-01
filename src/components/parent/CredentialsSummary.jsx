@@ -58,12 +58,12 @@ export default function CredentialsSummary({ open, onOpenChange, credentials, ch
           <title>${childName || "Child"} - Login Card</title>
           <style>
             body { font-family: Arial, sans-serif; padding: 40px; }
-            .card { border: 2px solid #6366f1; border-radius: 16px; padding: 32px; max-width: 500px; margin: 0 auto; }
+            .card { border: 2px solid #133E30; border-radius: 16px; padding: 32px; max-width: 500px; margin: 0 auto; }
             .header { text-align: center; margin-bottom: 24px; }
-            .title { font-size: 24px; font-weight: bold; color: #6366f1; }
-            .credential { margin: 16px 0; padding: 12px; background: #f3f4f6; border-radius: 8px; }
-            .label { font-size: 12px; color: #6b7280; text-transform: uppercase; }
-            .value { font-size: 18px; font-weight: bold; font-family: monospace; }
+            .title { font-size: 24px; font-weight: bold; color: #133E30; }
+            .credential { margin: 16px 0; padding: 12px; background: #F7F8F4; border-radius: 8px; }
+            .label { font-size: 12px; color: #586D65; text-transform: uppercase; }
+            .value { font-size: 18px; font-weight: bold; font-family: monospace; color: #10261F; }
             .warning { margin-top: 24px; padding: 12px; background: #fef3c7; border-radius: 8px; font-size: 12px; color: #92400e; }
           </style>
         </head>
@@ -81,18 +81,18 @@ export default function CredentialsSummary({ open, onOpenChange, credentials, ch
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-2xl">
+      <DialogContent className="max-w-2xl bg-white border border-[#DEE3D8] rounded-2xl">
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2">
-            <Shield className="w-5 h-5 text-emerald-600" />
+          <DialogTitle className="font-heading flex items-center gap-2 text-[#10261F]">
+            <Shield className="w-5 h-5 text-[#133E30]" />
             Login Credentials Created
           </DialogTitle>
         </DialogHeader>
 
         <div className="space-y-4">
-          <Alert className="bg-amber-50 border-amber-200">
-            <AlertCircle className="w-4 h-4 text-amber-600" />
-            <AlertDescription className="text-sm text-amber-800">
+          <Alert className="bg-amber-50 border-amber-200 rounded-xl">
+            <AlertCircle className="w-4 h-4 text-amber-700" />
+            <AlertDescription className="text-sm text-amber-900">
               <strong>Important:</strong> The password is shown only once. Please save it securely or download the login card.
             </AlertDescription>
           </Alert>
@@ -102,36 +102,36 @@ export default function CredentialsSummary({ open, onOpenChange, credentials, ch
             ref={cardRef}
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="bg-gradient-to-br from-indigo-50 to-purple-50 rounded-2xl border-2 border-primary/30 p-6"
+            className="bg-[#EDF4F0] rounded-2xl border border-[#D4E2DA] p-6"
           >
             <div className="text-center mb-6">
               <div className="flex justify-center mb-3">
-                <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center">
-                  <GraduationCap className="w-6 h-6 text-primary" />
+                <div className="w-12 h-12 rounded-2xl bg-[#133E30] flex items-center justify-center">
+                  <GraduationCap className="w-6 h-6 text-white" />
                 </div>
               </div>
-              <h3 className="text-xl font-bold text-primary">StudyQuest Login Card</h3>
-              <p className="text-sm text-muted-foreground mt-1">{childName || "Child"}</p>
+              <h3 className="font-heading text-xl font-bold text-[#10261F]">StudyQuest Login Card</h3>
+              <p className="text-sm text-[#586D65] mt-1">{childName || "Child"}</p>
             </div>
 
-            <div className="space-y-4">
+            <div className="space-y-3">
               {/* Student ID */}
-              <div className="bg-white rounded-lg p-4 shadow-sm">
+              <div className="bg-white border border-[#DEE3D8] rounded-xl p-4">
                 <div className="flex items-center gap-2 mb-1">
-                  <User className="w-4 h-4 text-muted-foreground" />
-                  <span className="text-xs text-muted-foreground uppercase">Student ID</span>
+                  <User className="w-4 h-4 text-[#586D65]" />
+                  <span className="text-xs font-medium text-[#586D65]">Student ID</span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-2xl font-bold text-primary font-mono">{credentials.student_id}</span>
+                  <span className="text-2xl font-bold text-[#133E30] font-mono tabular-metric">{credentials.student_id}</span>
                   <Button
                     variant="ghost"
                     size="sm"
                     onClick={() => copyToClipboard(credentials.student_id, "student_id")}
                   >
                     {copiedField === "student_id" ? (
-                      <Check className="w-4 h-4 text-emerald-600" />
+                      <Check className="w-4 h-4 text-[#133E30]" />
                     ) : (
-                      <Copy className="w-4 h-4" />
+                      <Copy className="w-4 h-4 text-[#586D65]" />
                     )}
                   </Button>
                 </div>
@@ -139,22 +139,22 @@ export default function CredentialsSummary({ open, onOpenChange, credentials, ch
 
               {/* Username */}
               {credentials.username && (
-                <div className="bg-white rounded-lg p-4 shadow-sm">
+                <div className="bg-white border border-[#DEE3D8] rounded-xl p-4">
                   <div className="flex items-center gap-2 mb-1">
-                    <User className="w-4 h-4 text-muted-foreground" />
-                    <span className="text-xs text-muted-foreground uppercase">Username (Optional)</span>
+                    <User className="w-4 h-4 text-[#586D65]" />
+                    <span className="text-xs font-medium text-[#586D65]">Username (Optional)</span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="text-lg font-semibold font-mono">{credentials.username}</span>
+                    <span className="text-lg font-semibold text-[#10261F] font-mono">{credentials.username}</span>
                     <Button
                       variant="ghost"
                       size="sm"
                       onClick={() => copyToClipboard(credentials.username, "username")}
                     >
                       {copiedField === "username" ? (
-                        <Check className="w-4 h-4 text-emerald-600" />
+                        <Check className="w-4 h-4 text-[#133E30]" />
                       ) : (
-                        <Copy className="w-4 h-4" />
+                        <Copy className="w-4 h-4 text-[#586D65]" />
                       )}
                     </Button>
                   </div>
@@ -162,22 +162,22 @@ export default function CredentialsSummary({ open, onOpenChange, credentials, ch
               )}
 
               {/* Password */}
-              <div className="bg-white rounded-lg p-4 shadow-sm border-2 border-amber-200">
+              <div className="bg-white rounded-xl p-4 border border-amber-200">
                 <div className="flex items-center gap-2 mb-1">
-                  <Key className="w-4 h-4 text-amber-600" />
-                  <span className="text-xs text-amber-600 uppercase">Password (Save This!)</span>
+                  <Key className="w-4 h-4 text-amber-700" />
+                  <span className="text-xs font-semibold text-amber-800">Password (Save This)</span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-lg font-bold text-amber-700 font-mono">{credentials.password}</span>
+                  <span className="text-lg font-bold text-amber-900 font-mono">{credentials.password}</span>
                   <Button
                     variant="ghost"
                     size="sm"
                     onClick={() => copyToClipboard(credentials.password, "password")}
                   >
                     {copiedField === "password" ? (
-                      <Check className="w-4 h-4 text-emerald-600" />
+                      <Check className="w-4 h-4 text-[#133E30]" />
                     ) : (
-                      <Copy className="w-4 h-4" />
+                      <Copy className="w-4 h-4 text-amber-700" />
                     )}
                   </Button>
                 </div>
@@ -185,22 +185,22 @@ export default function CredentialsSummary({ open, onOpenChange, credentials, ch
 
               {/* PIN (if enabled) */}
               {credentials.pin_enabled && credentials.pin && (
-                <div className="bg-white rounded-lg p-4 shadow-sm">
+                <div className="bg-white border border-[#DEE3D8] rounded-xl p-4">
                   <div className="flex items-center gap-2 mb-1">
-                    <Lock className="w-4 h-4 text-muted-foreground" />
-                    <span className="text-xs text-muted-foreground uppercase">PIN Code</span>
+                    <Lock className="w-4 h-4 text-[#586D65]" />
+                    <span className="text-xs font-medium text-[#586D65]">PIN Code</span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="text-xl font-bold font-mono tracking-widest">{credentials.pin}</span>
+                    <span className="text-xl font-bold text-[#10261F] font-mono tracking-widest tabular-metric">{credentials.pin}</span>
                     <Button
                       variant="ghost"
                       size="sm"
                       onClick={() => copyToClipboard(credentials.pin, "pin")}
                     >
                       {copiedField === "pin" ? (
-                        <Check className="w-4 h-4 text-emerald-600" />
+                        <Check className="w-4 h-4 text-[#133E30]" />
                       ) : (
-                        <Copy className="w-4 h-4" />
+                        <Copy className="w-4 h-4 text-[#586D65]" />
                       )}
                     </Button>
                   </div>
@@ -209,20 +209,20 @@ export default function CredentialsSummary({ open, onOpenChange, credentials, ch
             </div>
 
             {/* Warning */}
-            <div className="mt-6 p-3 bg-amber-100 rounded-lg border border-amber-200">
-              <p className="text-xs text-amber-800 text-center">
-                ⚠️ Keep this card safe! Password cannot be viewed again after closing this screen.
+            <div className="mt-5 p-3 bg-amber-50 rounded-xl border border-amber-200">
+              <p className="text-xs text-amber-900 text-center font-medium">
+                Keep this card safe. Password cannot be viewed again after closing this screen.
               </p>
             </div>
           </motion.div>
 
           {/* Action Buttons */}
           <div className="grid grid-cols-2 gap-3">
-            <Button onClick={downloadPDF} className="h-12 rounded-xl">
+            <Button onClick={downloadPDF} className="h-11 rounded-xl bg-[#133E30] hover:bg-[#1A5240] text-white font-semibold whitespace-nowrap">
               <Download className="w-4 h-4 mr-2" />
               Download PDF
             </Button>
-            <Button onClick={printCard} variant="outline" className="h-12 rounded-xl">
+            <Button onClick={printCard} variant="outline" className="h-11 rounded-xl border-[#DEE3D8] text-[#133E30] hover:bg-[#EFF4F0] font-semibold whitespace-nowrap">
               <Printer className="w-4 h-4 mr-2" />
               Print Card
             </Button>
@@ -230,7 +230,7 @@ export default function CredentialsSummary({ open, onOpenChange, credentials, ch
 
           <Button
             onClick={() => onOpenChange(false)}
-            className="w-full h-12 rounded-xl bg-primary"
+            className="w-full h-11 rounded-xl bg-[#133E30] hover:bg-[#1A5240] text-white font-semibold whitespace-nowrap"
           >
             I've Saved the Credentials - Continue
           </Button>

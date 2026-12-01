@@ -67,8 +67,8 @@ export default function TeacherDashboard() {
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center py-28 min-h-[55vh] space-y-3">
-        <Loader2 className="w-7 h-7 text-[#34D399] animate-spin" />
-        <p className="text-xs font-medium text-[#8FA89F]">
+        <Loader2 className="w-7 h-7 text-[#133E30] animate-spin" />
+        <p className="text-xs font-medium text-[#586D65]">
           Menganalisis tahap penguasaan murid kelas...
         </p>
       </div>
@@ -78,15 +78,15 @@ export default function TeacherDashboard() {
   return (
     <div className="space-y-6 text-left">
       {/* Studio Workspace Header */}
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-5 border-b border-[#1F2E29]">
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-5 border-b border-[#DEE3D8]">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#34D399]">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#133E30]">
             Intelijen Bilik Darjah · DSKP &amp; PBD
           </p>
-          <h1 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#F4F7F4] tracking-tight mt-1">
+          <h1 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#10261F] tracking-tight mt-1">
             Papan Analitis Kelas
           </h1>
-          <p className="text-sm text-[#8FA89F] mt-1">
+          <p className="text-sm text-[#586D65] mt-1">
             Pantau penguasaan DSKP, kesan miskonsepsi lazim, dan tugaskan misi pemulihan adaptif.
           </p>
         </div>
@@ -97,7 +97,7 @@ export default function TeacherDashboard() {
               value={activeClassId}
               onChange={(e) => handleClassChange(e.target.value)}
               aria-label="Pilih kelas"
-              className="h-10 px-3.5 bg-[#121C19] border border-[#243630] rounded-xl text-xs font-semibold text-[#E8F0EC] focus:border-[#34D399] outline-none"
+              className="h-10 px-3.5 bg-white border border-[#DEE3D8] rounded-xl text-xs font-semibold text-[#10261F] focus:border-[#133E30] outline-none"
             >
               {availableClasses.map((cls) => (
                 <option key={cls.id} value={cls.id}>
@@ -108,17 +108,17 @@ export default function TeacherDashboard() {
           )}
 
           {/* Segmented View Switcher */}
-          <div className="inline-flex bg-[#121C19] border border-[#243630] p-1 rounded-xl">
+          <div className="inline-flex bg-[#EFF4F0] border border-[#DEE3D8] p-1 rounded-xl">
             <button
               type="button"
               onClick={() => setActiveTab("ANALYTICS")}
               className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap ${
                 activeTab === "ANALYTICS"
-                  ? "bg-[#1B3D30] text-[#F4F7F4] border border-[#2E624F]"
-                  : "text-[#8FA89F] hover:text-white"
+                  ? "bg-[#133E30] text-white"
+                  : "text-[#586D65] hover:text-[#10261F]"
               }`}
             >
-              <BarChart3 className="w-3.5 h-3.5 text-[#F59E0B]" />
+              <BarChart3 className={`w-3.5 h-3.5 ${activeTab === "ANALYTICS" ? "text-[#FBBF24]" : "text-[#D97706]"}`} />
               <span>Diagnostik &amp; Analitis</span>
             </button>
             <button
@@ -126,11 +126,11 @@ export default function TeacherDashboard() {
               onClick={() => setActiveTab("OVERVIEW")}
               className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap ${
                 activeTab === "OVERVIEW"
-                  ? "bg-[#1B3D30] text-[#F4F7F4] border border-[#2E624F]"
-                  : "text-[#8FA89F] hover:text-white"
+                  ? "bg-[#133E30] text-white"
+                  : "text-[#586D65] hover:text-[#10261F]"
               }`}
             >
-              <LayoutDashboard className="w-3.5 h-3.5 text-[#34D399]" />
+              <LayoutDashboard className="w-3.5 h-3.5" />
               <span>Gambaran Keseluruhan</span>
             </button>
           </div>
@@ -139,7 +139,7 @@ export default function TeacherDashboard() {
             type="button"
             onClick={() => loadTeacherInsights(activeClassId)}
             aria-label="Muat semula data kelas"
-            className="h-10 px-3.5 border border-[#243630] bg-[#121C19] hover:bg-[#192823] text-[#C5D8D0] font-semibold text-xs rounded-xl inline-flex items-center gap-1.5 shrink-0 transition-colors"
+            className="h-10 px-3.5 border border-[#DEE3D8] bg-white hover:bg-[#EFF4F0] text-[#133E30] font-semibold text-xs rounded-xl inline-flex items-center gap-1.5 shrink-0 transition-colors whitespace-nowrap"
           >
             <RefreshCw className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Muat Semula</span>

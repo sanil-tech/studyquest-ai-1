@@ -12,7 +12,7 @@ import { CheckCircle2, XCircle, AlertCircle, ShieldCheck } from "lucide-react";
 export function AdventureValidationPanel({ adventurePackage }) {
   if (!adventurePackage) {
     return (
-      <div className="p-4 border rounded-xl text-xs text-muted-foreground bg-muted/30">
+      <div className="p-4 border border-[#DEE3D8] rounded-xl text-xs text-[#586D65] bg-[#F7F8F4]">
         Menunggu data AdventurePackage untuk pengesahan schema...
       </div>
     );
@@ -89,16 +89,14 @@ export function AdventureValidationPanel({ adventurePackage }) {
   const allPassed = checks.every(c => c.passed);
 
   return (
-    <div className="p-4 border-2 rounded-xl bg-card text-card-foreground space-y-3">
-      <div className="flex items-center justify-between pb-2 border-b">
-        <h4 className="font-heading font-bold text-sm flex items-center gap-2">
-          <ShieldCheck className="w-4 h-4 text-primary" /> Audit Pengesahan Schema
+    <div className="p-4 border border-[#DEE3D8] rounded-2xl bg-white text-[#10261F] space-y-3 shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
+      <div className="flex items-center justify-between pb-2.5 border-b border-[#DEE3D8]">
+        <h4 className="font-heading font-bold text-sm text-[#10261F] flex items-center gap-2">
+          <ShieldCheck className="w-4 h-4 text-[#133E30]" /> Audit Pengesahan Schema
         </h4>
         <span
-          className={`text-xs px-2.5 py-0.5 rounded-full font-bold flex items-center gap-1 ${
-            allPassed
-              ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30"
-              : "bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30"
+          className={`text-xs font-semibold flex items-center gap-1 whitespace-nowrap ${
+            allPassed ? "text-[#133E30]" : "text-amber-800"
           }`}
         >
           {allPassed ? (
@@ -117,20 +115,20 @@ export function AdventureValidationPanel({ adventurePackage }) {
         {checks.map(check => (
           <div
             key={check.id}
-            className={`p-2.5 rounded-lg border text-xs space-y-0.5 flex items-start gap-2 ${
+            className={`p-3 rounded-xl border text-xs space-y-0.5 flex items-start gap-2 ${
               check.passed
-                ? "bg-emerald-500/5 border-emerald-500/20"
-                : "bg-red-500/5 border-red-500/20"
+                ? "bg-[#EDF4F0] border-[#D4E2DA]"
+                : "bg-rose-50 border-rose-200"
             }`}
           >
             {check.passed ? (
-              <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
+              <CheckCircle2 className="w-4 h-4 text-[#133E30] shrink-0 mt-0.5" />
             ) : (
-              <XCircle className="w-4 h-4 text-red-500 shrink-0 mt-0.5" />
+              <XCircle className="w-4 h-4 text-rose-700 shrink-0 mt-0.5" />
             )}
             <div>
-              <span className="font-bold block">{check.label}</span>
-              <span className="text-[11px] text-muted-foreground">{check.detail}</span>
+              <span className="font-semibold text-[#10261F] block">{check.label}</span>
+              <span className="text-xs text-[#586D65]">{check.detail}</span>
             </div>
           </div>
         ))}

@@ -26,37 +26,40 @@ export default function ClassicLessonView({
   navigate
 }) {
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 text-[#10261F]">
       {/* DYNAMIC STAGE NAVIGATION BAR */}
-      <div className="bg-stone-900/80 border border-stone-700/60 rounded-2xl p-2 flex items-center justify-around overflow-x-auto gap-1 shadow-md">
+      <div className="bg-white border border-[#DEE3D8] rounded-2xl p-1.5 flex items-center gap-1 overflow-x-auto shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
         <button
           onClick={() => setActiveTab("map")}
-          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-black transition-all ${
-            activeTab === "map" ? "bg-amber-400 text-stone-950 shadow-sm" : "text-stone-300 hover:bg-stone-800"
+          className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+            activeTab === "map" ? "bg-[#133E30] text-white" : "text-[#586D65] hover:bg-[#EFF4F0] hover:text-[#10261F]"
           }`}
         >
-          <MapPin className="w-3.5 h-3.5" /> Peta
+          <MapPin className="w-3.5 h-3.5" />
+          <span>Peta</span>
         </button>
 
         {sortedBlocks.map((block) => (
           <button
             key={block.id}
             onClick={() => setActiveTab(block.id)}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-black transition-all ${
-              activeTab === block.id ? "bg-emerald-400 text-stone-950 shadow-sm" : "text-stone-300 hover:bg-stone-800"
+            className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+              activeTab === block.id ? "bg-[#133E30] text-white" : "text-[#586D65] hover:bg-[#EFF4F0] hover:text-[#10261F]"
             }`}
           >
-            <BookOpen className="w-3.5 h-3.5" /> {block.title || block.block_type}
+            <BookOpen className="w-3.5 h-3.5" />
+            <span>{block.title || block.block_type}</span>
           </button>
         ))}
 
         <button
           onClick={() => setActiveTab("quiz")}
-          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-black transition-all ${
-            activeTab === "quiz" ? "bg-rose-400 text-stone-950 shadow-sm" : "text-stone-300 hover:bg-stone-800"
+          className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+            activeTab === "quiz" ? "bg-[#133E30] text-white" : "text-[#586D65] hover:bg-[#EFF4F0] hover:text-[#10261F]"
           }`}
         >
-          <Trophy className="w-3.5 h-3.5" /> Ujian
+          <Trophy className="w-3.5 h-3.5" />
+          <span>Ujian</span>
         </button>
       </div>
 
@@ -87,7 +90,7 @@ export default function ClassicLessonView({
         {sortedBlocks.map((block) => {
           if (activeTab !== block.id) return null;
           return (
-            <motion.div key={block.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="bg-stone-900/90 rounded-3xl p-6 border-2 border-stone-800 shadow-xl space-y-4">
+            <motion.div key={block.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="bg-white rounded-2xl p-6 border border-[#DEE3D8] shadow-[0_1px_2px_rgba(16,38,31,0.04)] space-y-4">
               <BlockRenderer
                 block={block}
                 studentName={studentName}
@@ -108,23 +111,25 @@ export default function ClassicLessonView({
 
         {/* QUIZ ASSESSMENT STAGE */}
         {activeTab === "quiz" && (
-          <motion.div key="quiz" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="bg-gradient-to-br from-amber-950 to-stone-900 rounded-3xl p-8 border-2 border-amber-500/40 shadow-2xl text-center space-y-4">
-            <Trophy className="w-14 h-14 text-amber-400 mx-auto animate-bounce" />
-            <h3 className="text-xl font-black text-amber-200">⚔️ Ujian Kemahiran Boss</h3>
-            <p className="text-xs text-stone-300 font-bold">Jawab soalan penilaian untuk melengkapkan modul ini!</p>
+          <motion.div key="quiz" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="bg-[#133E30] border border-[#1E5845] rounded-2xl p-8 text-white shadow-sm text-center space-y-4">
+            <div className="w-14 h-14 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center mx-auto">
+              <Trophy className="w-7 h-7 text-[#FBBF24]" />
+            </div>
+            <h3 className="font-heading text-xl font-bold text-white">Ujian Kemahiran Boss</h3>
+            <p className="text-sm text-[#D6E5DD]">Jawab soalan penilaian untuk melengkapkan modul ini.</p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-md mx-auto pt-2">
               <Button
                 onClick={() => navigate(`/quiz/${topicId || primaryAssessment?.id}?topic=${topicId || ''}&limit=10&mode=practice`)}
-                className="bg-amber-400 hover:bg-amber-300 text-stone-950 font-black text-xs py-4 rounded-xl border-b-4 border-amber-600"
+                className="bg-white hover:bg-[#EFF4F0] text-[#133E30] font-semibold text-xs py-3 rounded-xl whitespace-nowrap"
               >
-                ⚡ Latihan (10 Soalan)
+                Latihan (10 Soalan)
               </Button>
               <Button
                 onClick={() => navigate(`/quiz/${topicId || primaryAssessment?.id}?topic=${topicId || ''}&limit=20&mode=mastery`)}
-                className="bg-orange-500 hover:bg-orange-400 text-stone-950 font-black text-xs py-4 rounded-xl border-b-4 border-orange-700"
+                className="bg-[#F59E0B] hover:bg-[#D97706] text-[#10261F] font-semibold text-xs py-3 rounded-xl whitespace-nowrap"
               >
-                ⚔️ Ujian Mahir (20 Soalan)
+                Ujian Mahir (20 Soalan)
               </Button>
             </div>
           </motion.div>
