@@ -22,7 +22,7 @@ function isYearOneZeroLesson(meta, content) {
   return /^(tahun\s+1|1)$/.test(normalize(meta.grade || meta.year_level || content.grade)) &&
     normalize(meta.subject || content.subject) === "matematik" &&
     normalize(meta.sp_code || content.sp_code) === "1.2.1" &&
-    names.some((name) => /^kenali\s+sifar(?:\s*[:–-].*)?$/.test(normalize(name)));
+    names.some((name) => /^(?:nombor\s+hingga\s+100\s*[:–—-]\s*)?kenali\s+sifar(?:\s*[:–—-].*)?$/.test(normalize(name)));
 }
 
 function ZeroBasketDiagram() {
