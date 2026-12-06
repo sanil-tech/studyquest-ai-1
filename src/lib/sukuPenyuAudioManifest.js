@@ -1,5 +1,6 @@
 // Generated from the fixed Kenali Sifar lesson scripts using Base44 Gemini TTS (Leda). No learner data is included.
 export const SUKU_PENYU_AUDIO = Object.freeze({
+  "practice-number": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/48a65d26fb2eca0a396ebaaeae64d754_speech_4699aee6.audio",
   "mission": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/623e5925dcb3951942bda49217d023bc_speech_244c43b7.audio",
   "mission-result": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/628518f4c4bedcdc1b454de3f3020a9e_speech_5ffd4cb3.audio",
   "concept-1": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/eb6dc8debf517675162e2054632d09e6_speech_ce9477b5.audio",

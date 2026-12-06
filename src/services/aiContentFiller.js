@@ -16,6 +16,8 @@ import {
   compileImagePromptFromSchema
 } from "../utils/storyImagePromptSchema.js";
 
+import { getKenaliSifarStoryPrompt, isKenaliSifarStory, KENALI_SIFAR_STORY } from "../lib/kenaliSifarStory.js";
+
 const ALLOWED_VISUAL_TYPES = new Set([
   "compare_groups",
   "place_value_blocks",
@@ -372,7 +374,63 @@ PERATURAN VISUAL:
  * @param {object} metadata - shell.metadata
  * @returns {string}
  */
+/** Dedicated prompt for Year 1 Kenali Sifar. Keep the shared response contract. */
+function buildKenaliSifarContentPrompt(metadata) {
+  const target = /^(TP[1-6])$/.test(String(metadata.target_tp)) ? metadata.target_tp : "TP3";
+  const widgetType = metadata.widget_type || "drag_and_drop";
+  const seedSchema = getWidgetSeedSchema(widgetType);
+  const schema = {
+    lesson_title: "Kenali Sifar",
+    story_hook: {
+      banner_theme: "",
+      story_text: KENALI_SIFAR_STORY.text,
+      help_continuation: KENALI_SIFAR_STORY.question,
+      mascot_dialogue: KENALI_SIFAR_STORY.narration,
+      tts_script: "Bacakan cerita dan sapaan sahaja; jangan beritahu jawapan.",
+    },
+    learning_objective: { i_can_statement: "Saya boleh menerangkan bahawa sifar bermaksud tiada objek." },
+    concept_cpa: {
+      concrete: { title: "Lihat bekas sebenar", explanation: "Minta murid melihat satu bekas berisi dan satu bekas tanpa objek.", visual: null },
+      pictorial: { title: "Lihat rajah", explanation: "Hubungkan gambar bekas berisi dan bekas kosong selepas murid mencuba.", visual: null },
+      abstract: { title: "Kenali simbol", explanation: "Bakul itu masih ada. Tiada epal di dalamnya. Kita tulis 0.", key_term: "Sifar", key_definition: "Tiada objek." },
+    },
+    worked_example: {
+      problem_statement: "Satu contoh berpandu dengan objek harian lain.",
+      visual: null,
+      solution_steps: ["Lihat bekas.", "Semak apa yang ada di dalamnya.", "Hubungkan bilangan objek dengan simbol yang betul."],
+      common_mistake: "Membilang bekas, bukan isi bekas.",
+      correct_reasoning: "Bekas masih ada walaupun tiada objek di dalamnya.",
+    },
+    practice: { instruction: "Arahan pendek khusus untuk widget ini.", seed_data: seedSchema || {} },
+    quiz: { questions: [{ stem: "Soalan yang boleh dijawab daripada teks sahaja.", visual: null, options: ["Pilihan 1", "Pilihan 2", "Pilihan 3", "Pilihan 4"], correct_index: 0, explanation: "Satu ayat maklum balas.", tp_level: "TP1", misconception_tag: "isi_vs_bekas" }] },
+    key_takeaway: {
+      poster: {
+        theme: "emerald", posterTitle: "KENALI SIFAR", tagline: "Tiada objek bermaksud sifar.", heroVisual: null,
+        posterCards: [{ badge: "LABEL", label: "Tajuk ringkas", note: "Penerangan ringkas." }],
+        flashcardVisuals: [{ symbol: "Simbol atau istilah ringkas", accent: "emerald" }],
+      },
+      summary_points: ["Rumusan ringkas."],
+      memory_tip: "Petua ringkas tanpa emoji.",
+      flashcards: [{ term: "Istilah", definition: "Maksud ringkas." }],
+    },
+    celebration: { celebration_message: "Tahniah, {student_name}!", badge_name: "Kenali Sifar" },
+  };
+  return [
+    "KAD ARAHAN: KENALI SIFAR — MATEMATIK TAHUN 1 (KSSR Semakan).",
+    "SK 1.2 Nilai Nombor. Rujukan SP 1.2.1 Menamakan nombor hingga 100; fokus subtopik ini sahaja ialah menerangkan sifar sebagai tiada objek. Sasaran " + target + " ialah panduan kesukaran, bukan keputusan penguasaan murid.",
+    getKenaliSifarStoryPrompt(),
+    "Guna ayat pendek Bahasa Melayu Malaysia, satu tindakan setiap arahan. Jangan masukkan operasi aritmetik atau nilai tempat. Bezakan 'bakul kosong' (keadaan bekas) daripada 'sifar epal' (bilangan isi). Sebelum murid mencuba, jangan beri angka, kapsyen atau narasi yang menjawab soalan. Gunakan 0 dalam penerangan dan 'sifar' dalam audio penerangan.",
+    "Konkrit: gunakan objek sebenar jika ada, atau pemerhatian dua bekas yang ditunjukkan. Bergambar: sambungkan dengan adegan yang sama selepas murid mencuba. Abstrak: kaitkan tiada isi dengan simbol 0. Contoh berpandu guna satu konteks baharu. Betulkan salah faham 'satu bekas bermaksud satu objek'.",
+    "Latihan: widget " + widgetType + ". Gunakan struktur seed_data dalam contoh. Untuk seret dan lepas, sediakan sekurang-kurangnya empat label item unik dengan dua kategori sepadan. Bezakan jenis bekas dan isinya; jangan gunakan nilai tempat.",
+    "Kuiz: hasilkan 10 soalan bank ulangan, bukan semua wajib dimainkan sekali duduk. Pelbagaikan mengenal bekas tanpa isi, memadankan keadaan itu dengan simbol 0, dan menggunakan konsep pada bekas baharu. Setiap soalan mesti cukup maklumat dalam teks, mempunyai empat pilihan unik dan hanya satu jawapan betul; correct_index integer 0 hingga 3. Pelbagaikan kedudukan jawapan dan elakkan soalan yang sama dengan hanya menukar nama. Guna quiz.questions[].visual: null kerana rajah compare_groups memaparkan bilangannya. Jangan berikan jawapan dalam soalan atau audio; penerangan jawapan hanya dalam explanation. Gunakan visual yang sepadan untuk nota atau rumusan jika berguna, bukan pada soalan ini.",
+    "Rumusan: 3 isi pendek, 3 posterCards, 3 flashcardVisuals sepadan dengan 3 flashcards. Bezakan bekas, isi, dan simbol 0. Jangan dakwa murid sudah menguasai TP hanya kerana selesai modul.",
+    "Pulangkan satu objek JSON sah, tanpa Markdown. Contoh struktur di bawah menunjukkan satu entri bagi setiap tatasusunan; isi jumlah sebenar mengikut arahan. Ganti semua teks contoh generik dengan kandungan sebenar. Jangan reka fail, URL gambar atau kod banner.",
+    JSON.stringify(schema, null, 2),
+  ].join("\n\n");
+}
+
 export function buildContentFillPrompt(metadata) {
+  if (isKenaliSifarStory(metadata)) return buildKenaliSifarContentPrompt(metadata);
   const {
     subject = "Matematik",
     grade = "Tahun 1",
@@ -974,9 +1032,18 @@ function mergeContentIntoShell(shell, aiContent) {
   filled.metadata.title = studentFriendlyTitle;
 
   // Block 1: STORY_HOOK (with Context Validation step)
-  if (aiContent.story_hook) {
-    const validatedStory = runContextValidation(aiContent, filled.metadata);
-    const sh = validatedStory.story_hook;
+  const fixedZeroHook = isKenaliSifarStory(filled.metadata);
+  if (fixedZeroHook) filled.metadata.title = "Kenali Sifar";
+  if (aiContent.story_hook || fixedZeroHook) {
+    const validatedStory = fixedZeroHook ? null : runContextValidation(aiContent, filled.metadata);
+    const sh = fixedZeroHook ? {
+      story_text: KENALI_SIFAR_STORY.text,
+      help_continuation: KENALI_SIFAR_STORY.question,
+      mascot_dialogue: KENALI_SIFAR_STORY.narration,
+      tts_script: KENALI_SIFAR_STORY.narration + " " + KENALI_SIFAR_STORY.text,
+      // The approved artwork is supplied by the scoped lesson renderer.
+      context_keywords: ["kenali sifar", "bakul", "epal"],
+    } : validatedStory.story_hook;
     const storyText = String(sh.story_text || "").trim();
     const helpContinuation = String(sh.help_continuation || "").trim();
     const mascotDialogue = String(sh.mascot_dialogue || "").trim();

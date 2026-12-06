@@ -159,6 +159,10 @@ export function base64ToUint8Array(base64) {
   return bytes;
 }
 
+export function unlockSukuPenyuAudio() {
+  ensureUnlockedAudioContext();
+}
+
 function ensureUnlockedAudioContext() {
   if (typeof window === "undefined") return null;
   const AudioCtx = window.AudioContext || window.webkitAudioContext;

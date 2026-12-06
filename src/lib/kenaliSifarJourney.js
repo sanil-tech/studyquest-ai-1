@@ -5,7 +5,7 @@ export const ZERO_PRACTICE = Object.freeze([
   { id: "basket", title: "Bakul di beranda", container: "bakul", item: "epal", count: 0 },
   { id: "plate", title: "Pinggan di meja", container: "pinggan", item: "biskut", count: 3 },
   { id: "box", title: "Kotak alat tulis", container: "kotak", item: "pensel", count: 2 },
-  { id: "bowl", title: "Mangkuk buah", container: "mangkuk", item: "epal", count: 0 },
+  { id: "bowl", title: "Mangkuk buah", container: "mangkuk", item: "epal", count: 0, answerType: "quantity" },
 ]);
 
 export const ZERO_FLASHCARDS = Object.freeze([
