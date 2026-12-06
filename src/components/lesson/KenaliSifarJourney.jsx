@@ -7,7 +7,7 @@ import MathVisualDiagram from "./MathVisualDiagram";
 import { playSukuPenyuClip, stopTeacherVoice, unlockSukuPenyuAudio, useTeacherVoice } from "@/lib/teacherVoice";
 import { playKenaliSifarRetry } from "@/lib/kenaliSifarFeedback";
 import { KENALI_SIFAR_STORY } from "@/lib/kenaliSifarStory";
-import { ZERO_STAGES, ZERO_PRACTICE, ZERO_FLASHCARDS, ZERO_CORE_QUESTIONS, ZERO_OPTIONAL_QUESTIONS, buildZeroReinforcementResult, scoreZeroRound } from "@/lib/kenaliSifarJourney";
+import { ZERO_STAGES, ZERO_PRACTICE, ZERO_FLASHCARDS, ZERO_CORE_QUESTIONS, ZERO_OPTIONAL_QUESTIONS, ZERO_ROUND_GUIDES, buildZeroReinforcementResult, scoreZeroRound } from "@/lib/kenaliSifarJourney";
 import celebrationSound from "@/assets/audio/kenali-sifar-kids-yeah.mp3";
 import storybook from "@/assets/images/kenali-sifar-storybook.webp";
 import sukuPenyu from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
@@ -540,8 +540,8 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
       </>}
 
       {stage === 4 && <>
-        <Guide title={round === "core" ? "Pengukuhan: 3 soalan" : "Latihan pilihan: 7 soalan"} clip={"quiz-guide-" + round} autoSpeak={autoNarration}
-          cue={round === "core" ? "Jawab tiga soalan untuk ingat apa yang kamu belajar. Ini bukan ujian. Selepas itu, kamu boleh tamat atau cuba tujuh soalan lagi." : "Kamu boleh cuba tujuh soalan ini jika mahu. Jawapannya tidak mengubah keputusan tiga soalan tadi."} />
+        <Guide title={round === "core" ? "Pengukuhan: " + questions.length + " soalan" : "Laluan Rahsia: " + questions.length + " soalan bonus"} clip={"quiz-guide-five-" + round} autoSpeak={autoNarration}
+          cue={ZERO_ROUND_GUIDES[round]} />
         {score === undefined && !finished && <section className={card + " space-y-3"}>
           <p className="text-sm font-semibold">Soalan {quizIndex + 1} daripada {questions.length}</p>
           <h3 className="text-lg font-bold">{question.prompt}</h3>
@@ -560,12 +560,12 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
               ? <Button type="button" className={primary} disabled={answers[question.id] === undefined} onClick={() => { stopTeacherVoice(); setQuizIndex(quizIndex + 1); }}>Soalan seterusnya</Button>
               : <Button type="button" className={primary} disabled={answeredScore === null} onClick={submitQuiz}>Hantar jawapan</Button>}
           </div>
-          {round === "practice" && <Button type="button" variant="outline" className={audioControl} onClick={finish}>Tamat tanpa habiskan latihan pilihan</Button>}
+          {round === "practice" && <Button type="button" variant="outline" className={audioControl} onClick={finish}>Tamat tanpa habiskan bonus</Button>}
         </section>}
         {score !== undefined && <section className={card + " space-y-3"}>
-          <h3 className="flex items-center gap-2 text-xl font-bold"><CheckCircle2 className="size-6 text-[#0F5132]" />{round === "core" ? "Pengukuhan selesai" : "Latihan pilihan selesai"}</h3>
+          <h3 className="flex items-center gap-2 text-xl font-bold"><CheckCircle2 className="size-6 text-[#0F5132]" />{round === "core" ? "Pengukuhan selesai" : "Laluan Rahsia selesai"}</h3>
           <p role="status">{score} daripada {questions.length} jawapan betul.</p>
-          <p className="text-sm text-[#405A4D]">{round === "core" ? "Maklum balas latihan sahaja. Tiada penilaian TP." : "Keputusan tiga soalan tadi kekal sama."}</p>
+          <p className="text-sm text-[#405A4D]">{round === "core" ? "Maklum balas latihan sahaja. Tiada penilaian TP." : "Hasil pengukuhan tidak berubah. Syiling dan XP bonus belum diaktifkan."}</p>
           <ol className="space-y-2">{questions.map(q => <li key={q.id} className="rounded-xl bg-[#F4F6F0] p-3">
             <p className="font-semibold">{q.prompt}</p>
             <p>{answers[q.id] === q.correct ? "Betul. " : "Jawapan yang betul: " + q.choices[q.correct] + ". "}{q.feedback}</p>
@@ -573,7 +573,7 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
           <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
             {results.core !== undefined && !finished && <Button type="button" className={primary} onClick={finish}>Tamatkan pengembaraan</Button>}
             {!finished && (round === "core"
-              ? <Button type="button" variant="outline" onClick={() => showRound("practice")}>Cuba 7 soalan (pilihan)</Button>
+              ? <Button type="button" variant="outline" onClick={() => showRound("practice")}>Buka Laluan Rahsia (pilihan)</Button>
               : <Button type="button" variant="outline" onClick={() => showRound("core")}>Lihat semula hasil pengukuhan</Button>)}
           </div>
         </section>}

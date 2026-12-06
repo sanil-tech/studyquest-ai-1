@@ -1,9 +1,13 @@
+import { ZERO_ROUND_SIZE } from "./kenaliSifarJourney.js";
 import { KENALI_SIFAR_STORY } from "./kenaliSifarStory.js";
 
 const clean = v => typeof v === "string" ? v.trim() : "";
 const parse = v => typeof v === "string" ? JSON.parse(v) : v ?? {};
 const legacyVersion = "6b0f58757ce65866b848cf77";
-const ten = 10;
+const ten = 2 * ZERO_ROUND_SIZE;
+// Five direct checks first, then five applications drawn from the same ten-item bank.
+const legacyCore = [0, 1, 2, 3, 5];
+const legacyBonus = [4, 6, 7, 8, 9];
 function pickVisual(q, version, index) {
   const v = q.visual;
   if (version !== legacyVersion || v?.type !== "compare_groups" || v.topCount !== 0 || v.bottomCount !== 0) return v || null;
@@ -63,15 +67,25 @@ export function getPublishedKenaliSifarJourney(shell) {
     if (!summary.length || !flashcards.length || flashcards.some(c=>!c.title||!c.answer)) return null;
     if (!Array.isArray(quiz.questions) || quiz.questions.length !== ten) return null;
     const questions=quiz.questions.map((q,i)=>{
-      const prompt=clean(q.stem || q.question), choices=(q.options||[]).map(clean);
+      let prompt=clean(q.stem || q.question), feedback=clean(q.explanation);
+      const choices=(q.options||[]).map(clean);
+      if (old && i === 8) {
+        prompt = "Jika tiada buah di dalam bakul, adakah bilangan buah lebih daripada sifar?";
+        feedback = "Tidak. Bakul masih ada, tetapi bilangan buah ialah sifar.";
+      }
+      if (old && i === 9) {
+        prompt = "Dua bekas tidak berisi guli. Berapakah bilangan guli di dalam kedua-dua bekas itu?";
+        feedback = "Kita mengira guli, bukan bekas. Tiada guli di dalam kedua-dua bekas: bilangannya sifar.";
+      }
       const correct = Number(q.correct_index);
       if (!prompt || choices.length<2 || choices.some(v=>!v) || String(q.correct_index??"").trim()==="" ||
           !Number.isInteger(correct) || correct<0 || correct>=choices.length) throw new Error("bad quiz bank");
-      return {id:"published-question-"+i,prompt,choices,correct,feedback:clean(q.explanation),
+      return {id:"published-question-"+i,prompt,choices,correct,feedback,
         visual:pickVisual(q,shell.lesson_version_id,i),tag:clean(q.misconception_tag)};
     });
     return {versionId:shell.lesson_version_id,objective:clean(objective.i_can_statement),
       opening:{text:openingText,question:openingQuestion},concepts,practiceCards,summary,flashcards,
-      coreQuestions:questions.slice(0,3),optionalQuestions:questions.slice(3)};
+      coreQuestions: old ? legacyCore.map(i=>questions[i]) : questions.slice(0,ZERO_ROUND_SIZE),
+      optionalQuestions: old ? legacyBonus.map(i=>questions[i]) : questions.slice(ZERO_ROUND_SIZE)};
   } catch { return null; }
 }
