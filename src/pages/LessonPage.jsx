@@ -7,6 +7,7 @@ import { processReward } from "@/lib/rewardEngine";
 import { personalize, resolveStudentName } from "@/lib/personalize";
 import { useAuth } from "@/lib/AuthContext";
 import { getChildSessionToken } from "@/lib/childSessionToken";
+import { isExpectedPublishedVersion } from "@/lib/kenaliSifarStudentRoute";
 import {
   Leaf,
   Loader2,
@@ -53,6 +54,7 @@ export default function LessonPage() {
   const isPreviewMode = searchParams.get("preview") === "true";
   const previewVersionId = searchParams.get("lesson_version_id") || searchParams.get("versionId");
   const devSample = searchParams.get("devSample");
+  const isKenaliSifarRoute = searchParams.get("module") === "kenali-sifar";
 
   const [packageData, setPackageData] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -70,7 +72,7 @@ export default function LessonPage() {
   const [tutorVisible, setTutorVisible] = useState(false);
   const [currentMistakeType, setCurrentMistakeType] = useState(null);
 
-  const storageKey = useMemo(() => `studyquest_completed_blocks_${topicId || subjectId || 'default'}`, [topicId, subjectId]);
+  const storageKey = useMemo(() => `studyquest_completed_blocks_${topicId || subjectId || 'default'}${isKenaliSifarRoute ? `_${previewVersionId || 'kenali-sifar'}` : ''}`, [topicId, subjectId, isKenaliSifarRoute, previewVersionId]);
 
   const [completedBlockIds, setCompletedBlockIds] = useState(() => {
     try {
@@ -92,7 +94,7 @@ export default function LessonPage() {
       try {
         setLoading(true);
 
-        if (devSample) {
+        if (devSample && !isKenaliSifarRoute) {
           const sampleData = getSampleKSSRLesson(devSample);
           if (isMounted) setPackageData(sampleData);
           return;
@@ -108,6 +110,11 @@ export default function LessonPage() {
         });
 
         if (res.data?.success && isMounted) {
+          if (isKenaliSifarRoute && !isExpectedPublishedVersion(res.data, previewVersionId, topicId)) {
+            setPackageData(null);
+            setLoadError({ message: "Versi Kenali Sifar yang diterbitkan tidak dapat dibuka. Sila kembali ke senarai bab dan cuba semula.", debug: null });
+            return;
+          }
           setPackageData(res.data);
         } else if (isMounted) {
           const errMsg = res.data?.error || "Gagal memuatkan pakej pelajaran.";
@@ -129,7 +136,7 @@ export default function LessonPage() {
 
     loadPackage();
     return () => { isMounted = false; };
-  }, [subjectId, topicId, devSample, isPreviewMode, previewVersionId, retryCount]);
+  }, [subjectId, topicId, devSample, isPreviewMode, previewVersionId, isKenaliSifarRoute, retryCount]);
 
   // Extract ordered blocks
   const sortedBlocks = useMemo(() => {
