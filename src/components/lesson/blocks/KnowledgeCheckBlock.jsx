@@ -574,7 +574,7 @@ export default function KnowledgeCheckBlock({
 
             <Button
               type="button"
-              onClick={onComplete}
+              onClick={() => onComplete?.({ score })}
               className="sm:flex-1 h-12 bg-[#0F5132] hover:bg-[#0B3F27] text-white font-semibold text-sm sm:text-base rounded-xl transition-colors"
             >
               {isCompleted ? "Kuiz Selesai" : "Lihat Keputusan & Ganjaran"}
