@@ -38,7 +38,7 @@ Deno.serve(async (req: Request) => {
     if (!lesson || lesson.content_status !== "published" || lesson.published_version_id !== version.id ||
         normalize(lesson.subject_name) !== "matematik" || normalize(version.sp_code) !== "1.2.1" ||
         !["1", "tahun 1"].includes(normalize(version.year_level)) ||
-        !/^(?:nombor hingga 100\s*[---]\s*)?kenali sifar$/.test(normalize(lesson.topic_name))) {
+        !/^(?:nombor hingga 100\s*[\u2013\u2014-]\s*)?kenali sifar$/.test(normalize(lesson.topic_name))) {
       return json({ success: false, error: "Versi Kenali Sifar yang diterbitkan tidak dijumpai." }, 404);
     }
 
