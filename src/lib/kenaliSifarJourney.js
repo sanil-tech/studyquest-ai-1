@@ -30,8 +30,14 @@ export const ZERO_QUIZ = Object.freeze([
   question("make-example", "Suku Penyu mahu satu contoh yang sepadan dengan nombor 0. Pernyataan mana betul?", ["Ada dua buku dalam beg.", "Tiada pemadam dalam bekas.", "Ada satu bola di dalam bakul."], 1, "Tiada pemadam bermaksud bilangan pemadam ialah sifar."),
 ]);
 
-export const ZERO_CORE_QUESTIONS = Object.freeze(ZERO_QUIZ.slice(0, 3));
-export const ZERO_OPTIONAL_QUESTIONS = Object.freeze(ZERO_QUIZ.slice(3));
+export const ZERO_ROUND_SIZE = 5;
+export const ZERO_ROUND_GUIDES = Object.freeze({
+  core: "Jawab lima soalan untuk ingat apa yang kamu belajar. Ini bukan ujian. Selepas itu, kamu boleh tamat atau buka Laluan Rahsia.",
+  practice: "Selamat datang ke Laluan Rahsia! Ada lima soalan bonus. Kamu boleh berhenti bila-bila masa. Hasil pengukuhan kamu tetap sama.",
+});
+
+export const ZERO_CORE_QUESTIONS = Object.freeze(ZERO_QUIZ.slice(0, ZERO_ROUND_SIZE));
+export const ZERO_OPTIONAL_QUESTIONS = Object.freeze(ZERO_QUIZ.slice(ZERO_ROUND_SIZE));
 
 export function buildZeroReinforcementResult(coreCorrect) {
   if (!Number.isInteger(coreCorrect) || coreCorrect < 0 || coreCorrect > ZERO_CORE_QUESTIONS.length) return null;
