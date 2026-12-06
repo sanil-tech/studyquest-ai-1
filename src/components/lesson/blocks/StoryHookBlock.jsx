@@ -3,7 +3,7 @@
 // Memaparkan ilustrasi buku cerita kanak-kanak Malaysia (watercolor storybook) yang menarik minat murid
 // + paparan kiraan objek tepat (jika cerita menyebut bilangan khusus) + suara guru semula jadi.
 
-import React from "react";
+import React, { useState } from "react";
 import { BookOpen } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { personalize } from "@/lib/personalize";
@@ -13,6 +13,29 @@ import sukuPenyuMascotImg from "@/assets/images/suku_penyu_mascot_1785919182374.
 import VisualDiagnosticsOverlay from "../VisualDiagnosticsOverlay";
 import { extractStoryHookDiagnostics } from "@/utils/visualDiagnosticsExtractor";
 import { useBlockVisualActions } from "../useBlockVisualActions";
+
+import kenaliSifarArt from "@/assets/images/kenali-sifar-storybook.webp";
+import { isKenaliSifarStory, KENALI_SIFAR_STORY } from "@/lib/kenaliSifarStory";
+
+function ZeroBasketAnswer() {
+  return (
+    <details className="rounded-xl border border-[#E2DED2] bg-[#F7F8F4] p-4 text-[#1E3128]">
+      <summary className="cursor-pointer w-fit font-semibold text-[#0F5132]">Semak jawapan</summary>
+      <p className="mt-3">Bakul Adam masih ada, tetapi tiada epal di dalamnya. Kita tulis 0.</p>
+      <div className="mt-3 grid grid-cols-2 gap-3 text-center">
+        {KENALI_SIFAR_STORY.objects.map(({ owner, count }) => (
+          <div key={owner} className="rounded-lg border border-[#E2DED2] bg-white p-3">
+            <div className="font-semibold">{owner}</div>
+            <div aria-hidden="true" className="mx-auto my-2 flex min-h-9 max-w-40 flex-wrap items-center justify-center rounded-b-xl border-2 border-[#835222] px-1">
+              {Array.from({ length: count }, (_, i) => <span key={i}>🍎</span>)}
+            </div>
+            <div>{count} biji epal</div>
+          </div>
+        ))}
+      </div>
+    </details>
+  );
+}
 
 export default function StoryHookBlock({
   content,
@@ -30,13 +53,27 @@ export default function StoryHookBlock({
     onUpdateContent
   });
 
-  const storyText = personalize(content.story_text || "", studentName);
-  const challengeText = personalize(content.help_continuation || "", studentName);
-  const dialogue = personalize(content.mascot_dialogue || "", studentName);
+  const useKenaliSifar = isKenaliSifarStory(lessonMeta, content);
+  const storyText = useKenaliSifar
+    ? KENALI_SIFAR_STORY.text
+    : personalize(content.story_text || "", studentName);
+  const challengeText = useKenaliSifar
+    ? KENALI_SIFAR_STORY.question
+    : personalize(content.help_continuation || "", studentName);
+  const dialogue = useKenaliSifar
+    ? personalize(KENALI_SIFAR_STORY.narration, studentName)
+    : personalize(content.mascot_dialogue || "", studentName);
   const mascotName = mascot?.includes("Ejen") ? "Ejen Suku" : "Suku Penyu";
 
-  const bannerImg = resolveStoryBanner(content);
-  const sceneInfo = analyzeStoryScene(content);
+  const bannerImg = useKenaliSifar ? null : resolveStoryBanner(content);
+  const sceneInfo = useKenaliSifar ? null : analyzeStoryScene(content);
+  const seenBadges = new Set();
+  const groups = (sceneInfo?.groups ?? []).filter((group) => {
+    const key = (group.owner + ":" + group.summaryBadge).trim().toLowerCase();
+    if (seenBadges.has(key)) return false;
+    seenBadges.add(key);
+    return true;
+  });
 
   const bodyTextClass = ageTier?.bodyTextClass || "text-base leading-relaxed";
   const ageTierId = ageTier?.id || "early_primary";
@@ -44,7 +81,7 @@ export default function StoryHookBlock({
   const fullNarration = [
     storyText,
     challengeText ? `Cabaran hari ini: ${challengeText}` : "",
-    content.tts_script || dialogue
+    useKenaliSifar ? "" : content.tts_script || dialogue
   ]
     .filter(Boolean)
     .join(". ");
@@ -56,6 +93,13 @@ export default function StoryHookBlock({
   return (
     <div className="bg-white border border-[#E2DED2] rounded-2xl overflow-hidden text-left">
       {/* Ilustrasi Buku Cerita Bergambar (Watercolor Storybook) Mengikut Kandungan Cerita */}
+      {useKenaliSifar ? <img
+        src={kenaliSifarArt}
+        alt={KENALI_SIFAR_STORY.alt}
+        width={1200}
+        height={800}
+        className="block h-auto w-full"
+      /> : (
       <div className="relative h-60 sm:h-72 bg-[#EEF3EE] overflow-hidden">
         <img
           src={bannerImg}
@@ -66,11 +110,11 @@ export default function StoryHookBlock({
         <div className="absolute inset-0 bg-gradient-to-t from-[#10241A]/80 via-[#10241A]/15 to-transparent pointer-events-none" />
 
         {/* Lencana Bilangan Objek Cerita (jika cerita menyebut kuantiti khusus seperti 8 guli merah & 5 guli kuning) */}
-        {sceneInfo.groups.length > 0 && (
+        {groups.length > 0 && (
           <div className="absolute top-3.5 left-4 right-4 flex flex-wrap items-center gap-2 pointer-events-none">
-            {sceneInfo.groups.map((grp, idx) => (
+            {groups.map((grp) => (
               <span
-                key={idx}
+                key={grp.owner + ":" + grp.summaryBadge}
                 className="px-3 py-1 rounded-lg bg-[#10241A]/80 backdrop-blur-sm border border-white/20 text-white text-xs font-bold flex items-center gap-2 shadow-sm"
               >
                 {grp.colorLabel && (
@@ -101,7 +145,15 @@ export default function StoryHookBlock({
         </div>
       </div>
 
-      {showVisualDiagnostics && (
+      )}
+      {useKenaliSifar && (
+        <div className="px-5 pt-4">
+          <TeacherVoiceButton clipId="story-hook-kenali-sifar-illustrated-v1" text={fullNarration} studentName={studentName}
+            ageTierId={ageTierId} mode="story" label="Dengar Cerita" />
+        </div>
+      )}
+
+      {showVisualDiagnostics && !useKenaliSifar && (
         <VisualDiagnosticsOverlay
           variant="banner"
           diagnostics={diagnostics}
@@ -162,6 +214,8 @@ export default function StoryHookBlock({
             </p>
           </div>
         )}
+
+        {useKenaliSifar && <ZeroBasketAnswer />}
 
         {dialogue && (
           <div className="flex items-start gap-3.5 pt-1">

@@ -16,6 +16,12 @@ import {
   compileImagePromptFromSchema
 } from "../utils/storyImagePromptSchema.js";
 
+import {
+  getKenaliSifarStoryPrompt,
+  isKenaliSifarStory,
+  KENALI_SIFAR_STORY,
+} from "../lib/kenaliSifarStory.js";
+
 const ALLOWED_VISUAL_TYPES = new Set([
   "compare_groups",
   "place_value_blocks",
@@ -366,13 +372,81 @@ PERATURAN VISUAL:
 - Pastikan kuantiti, bilangan objek, label kumpulan ("topLabel"/"bottomLabel"), dan kapsyen dalam "visual" SEPADAN 100% dengan nombor/objek dalam teks cerita, nota, contoh, dan soalan.`;
 }
 
+const YEAR_ONE_TEACHER_CHECKS = `
+SEMAKAN GURU MATEMATIK TAHUN 1 — WAJIB SEBELUM MEMULANGKAN JSON:
+1. Rancang satu kemahiran bagi SP ini. Gunakan urutan objek sebenar → rajah yang sepadan → angka/simbol. Satu arahan atau satu idea setiap ayat. Jangan tambah operasi, istilah atau aras yang belum diajar hanya untuk memenuhi label TP.
+2. Untuk setiap adegan, tetapkan fakta dahulu: watak/pemilik, kiri/kanan, nama objek, warna (jika dinyatakan), kuantiti dan bekas. Rujuk fakta yang sama dalam story_text, image_prompt_schema, visual, label, kapsyen, narasi dan penerangan jawapan yang merujuk adegan tersebut. Adegan baharu boleh menggunakan objek lain, tetapi semua bahagiannya mesti sepadan.
+3. Bezakan bekas daripada isi: bekas kosong masih wujud tetapi mengandungi tepat 0 objek sasaran. Dalam image_prompt_schema, rekod objek sasaran dengan count: 0 dan nyatakan bekasnya; jangan gantikan objek dengan nama bekas. Jangan tambah objek sasaran sebagai hiasan, corak, bayang, pantulan atau objek di luar bekas. Tunjukkan objek secara berasingan dan tidak terlindung supaya boleh dikira.
+4. Gunakan rajah MathVisualDiagram untuk maklumat yang menentukan jawapan: bilangan, kumpulan, nilai tempat, masa, pecahan atau warna. Gambar cerita hanya boleh menjadi rujukan bilangan jika ilustrasi khusus itu sudah disahkan untuk adegan tersebut; gambar katalog bukan bukti bilangan. Jika banner katalog tidak sepadan dengan fakta cerita, jangan arahkan murid mengira daripada banner; arahkan kepada rajah yang sepadan. Jika tiada jenis visual yang boleh menunjukkan fakta dengan tepat, guna visual: null dan jadikan soalan boleh dijawab daripada teks.
+5. Jangan tukar nama ikon, objek, warna atau label di tengah penerangan. Petunjuk piktograf mesti menyebut unit sebenar, contohnya “1 gambar epal mewakili 1 biji epal” bagi rajah bilangan epal. Untuk jam analog, pada pukul 1:30 jarum minit di 6 dan jarum jam di antara 1 dan 2. Jika perbezaan warna penting, gunakan juga label atau kedudukan, bukan warna sahaja.
+6. Bina soalan daripada kemahiran yang sudah diajar. Untuk setiap soalan, jawab sendiri daripada teks dan rajah, kemudian sahkan satu dan hanya satu daripada empat pilihan unik itu tepat; correct_index ialah integer 0–3 yang menunjuk pilihan itu. Penerangan mesti menerangkan jawapan yang sama, dengan objek, warna dan kuantiti yang sama. Jangan meneka pilihan A jika tidak pasti; gantikan seluruh soalan. Jangan dedahkan jawapan melalui label, kapsyen, nombor, audio atau sorotan sebelum murid menjawab.
+7. Buat semakan akhir: kira setiap kumpulan, baca teks dan kapsyen bersama, semak perkataan dalam narasi, kira semula jawapan, dan betulkan sebarang perbezaan sebelum output. Jangan tambah medan baharu atau ulasan semakan ke dalam JSON.
+`;
+
 /**
  * Membina Master Prompt rasmi StudyQuest AI — diselaraskan 100% dengan standard Pustaka KSSR.
  *
  * @param {object} metadata - shell.metadata
  * @returns {string}
  */
+/** Dedicated prompt for Year 1 Kenali Sifar. Keep the shared response contract. */
+function buildKenaliSifarContentPrompt(metadata) {
+  const target = /^(TP[1-6])$/.test(String(metadata.target_tp)) ? metadata.target_tp : "TP3";
+  const widgetType = metadata.widget_type || "drag_and_drop";
+  const seedSchema = getWidgetSeedSchema(widgetType);
+  const schema = {
+    lesson_title: "Kenali Sifar",
+    story_hook: {
+      banner_theme: "",
+      story_text: KENALI_SIFAR_STORY.text,
+      help_continuation: KENALI_SIFAR_STORY.question,
+      mascot_dialogue: KENALI_SIFAR_STORY.narration,
+      tts_script: "Bacakan cerita dan sapaan sahaja; jangan beritahu jawapan.",
+    },
+    learning_objective: { i_can_statement: "Saya boleh menerangkan bahawa sifar bermaksud tiada objek." },
+    concept_cpa: {
+      concrete: { title: "Lihat bekas sebenar", explanation: "Minta murid melihat satu bekas berisi dan satu bekas tanpa objek.", visual: null },
+      pictorial: { title: "Lihat rajah", explanation: "Hubungkan gambar bekas berisi dan bekas kosong selepas murid mencuba.", visual: null },
+      abstract: { title: "Kenali simbol", explanation: "Bakul itu masih ada. Tiada epal di dalamnya. Kita tulis 0.", key_term: "Sifar", key_definition: "Tiada objek." },
+    },
+    worked_example: {
+      problem_statement: "Satu contoh berpandu dengan objek harian lain.",
+      visual: null,
+      solution_steps: ["Lihat bekas.", "Semak apa yang ada di dalamnya.", "Hubungkan bilangan objek dengan simbol yang betul."],
+      common_mistake: "Membilang bekas, bukan isi bekas.",
+      correct_reasoning: "Bekas masih ada walaupun tiada objek di dalamnya.",
+    },
+    practice: { instruction: "Arahan pendek khusus untuk widget ini.", seed_data: seedSchema || {} },
+    quiz: { questions: [{ stem: "Soalan yang boleh dijawab daripada teks sahaja.", visual: null, options: ["Pilihan 1", "Pilihan 2", "Pilihan 3", "Pilihan 4"], correct_index: 0, explanation: "Satu ayat maklum balas.", tp_level: "TP1", misconception_tag: "isi_vs_bekas" }] },
+    key_takeaway: {
+      poster: {
+        theme: "emerald", posterTitle: "KENALI SIFAR", tagline: "Tiada objek bermaksud sifar.", heroVisual: null,
+        posterCards: [{ badge: "LABEL", label: "Tajuk ringkas", note: "Penerangan ringkas." }],
+        flashcardVisuals: [{ symbol: "Simbol atau istilah ringkas", accent: "emerald" }],
+      },
+      summary_points: ["Rumusan ringkas."],
+      memory_tip: "Petua ringkas tanpa emoji.",
+      flashcards: [{ term: "Istilah", definition: "Maksud ringkas." }],
+    },
+    celebration: { celebration_message: "Tahniah, {student_name}!", badge_name: "Kenali Sifar" },
+  };
+  return [
+    "KAD ARAHAN: KENALI SIFAR — MATEMATIK TAHUN 1 (KSSR Semakan).",
+    "SK 1.2 Nilai Nombor. Rujukan SP 1.2.1 Menamakan nombor hingga 100; fokus subtopik ini sahaja ialah menerangkan sifar sebagai tiada objek. Sasaran " + target + " ialah panduan kesukaran, bukan keputusan penguasaan murid.",
+    getKenaliSifarStoryPrompt(),
+    "Guna ayat pendek Bahasa Melayu Malaysia, satu tindakan setiap arahan. Jangan masukkan operasi aritmetik atau nilai tempat. Bezakan 'bakul kosong' (keadaan bekas) daripada 'sifar epal' (bilangan isi). Sebelum murid mencuba, jangan beri angka, kapsyen atau narasi yang menjawab soalan. Gunakan 0 dalam penerangan dan 'sifar' dalam audio penerangan.",
+    "Konkrit: gunakan objek sebenar jika ada, atau pemerhatian dua bekas yang ditunjukkan. Bergambar: sambungkan dengan adegan yang sama selepas murid mencuba. Abstrak: kaitkan tiada isi dengan simbol 0. Contoh berpandu guna satu konteks baharu. Betulkan salah faham 'satu bekas bermaksud satu objek'.",
+    "Latihan: widget " + widgetType + ". Gunakan struktur seed_data dalam contoh. Untuk seret dan lepas, sediakan sekurang-kurangnya empat label item unik dengan dua kategori sepadan. Bezakan jenis bekas dan isinya; jangan gunakan nilai tempat.",
+    "Kuiz: hasilkan 10 soalan bank ulangan, bukan semua wajib dimainkan sekali duduk. Pelbagaikan mengenal bekas tanpa isi, memadankan keadaan itu dengan simbol 0, dan menggunakan konsep pada bekas baharu. Setiap soalan mesti cukup maklumat dalam teks, mempunyai empat pilihan unik dan hanya satu jawapan betul; correct_index integer 0 hingga 3. Pelbagaikan kedudukan jawapan dan elakkan soalan yang sama dengan hanya menukar nama. Guna quiz.questions[].visual: null kerana rajah compare_groups memaparkan bilangannya. Jangan berikan jawapan dalam soalan atau audio; penerangan jawapan hanya dalam explanation. Gunakan visual yang sepadan untuk nota atau rumusan jika berguna, bukan pada soalan ini.",
+    "Rumusan: 3 isi pendek, 3 posterCards, 3 flashcardVisuals sepadan dengan 3 flashcards. Bezakan bekas, isi, dan simbol 0. Jangan dakwa murid sudah menguasai TP hanya kerana selesai modul.",
+    "Pulangkan satu objek JSON sah, tanpa Markdown. Contoh struktur di bawah menunjukkan satu entri bagi setiap tatasusunan; isi jumlah sebenar mengikut arahan. Ganti semua teks contoh generik dengan kandungan sebenar. Jangan reka fail, URL gambar atau kod banner.",
+    JSON.stringify(schema, null, 2),
+  ].join("\n\n");
+}
+
 export function buildContentFillPrompt(metadata) {
+  if (isKenaliSifarStory(metadata)) return buildKenaliSifarContentPrompt(metadata);
+
   const {
     subject = "Matematik",
     grade = "Tahun 1",
@@ -396,6 +470,8 @@ export function buildContentFillPrompt(metadata) {
   const isMath = String(subject).toLowerCase().includes("matematik");
   const focusSubtopic = subtopic || sk_title || topic;
   const officialSpText = sp_description || focusSubtopic;
+  const isYearOneMath = isMath && /^tahun\s+1$/i.test(String(grade).trim());
+  const yearOneTeacherChecks = isYearOneMath ? YEAR_ONE_TEACHER_CHECKS : "";
 
   const widgetSeedSchema = getWidgetSeedSchema(widget_type);
   const widgetSchemaStr = widgetSeedSchema
@@ -467,7 +543,7 @@ MANDAT FOKUS SUBTOPIK (KRITIKAL):
 - JANGAN tulis nota umum tentang keseluruhan topik "${topic}". Contohnya jika subtopik ialah "Tolak Lagi" (SP 2.3.2), SEMUA cerita, visual, contoh, latihan, poster dan 10 soalan kuiz mesti betul-betul melatih kemahiran menolak dalam lingkungan 100 (bentuk lazim / kumpul semula).
 
 KATALOG ILUSTRASI BUKU CERITA KISAH PERMULAAN (WAJIB SELARAS 100%):
-Pilih TEPAT SATU kod "banner_theme" daripada 11 ilustrasi buku cerita Malaysia di bawah yang paling sesuai dengan subtopik "${focusSubtopic}". Watak, latar tempat, dan objek di dalam "story_text" WAJIB SEPADAN 100% dengan ilustrasi yang dipilih (JANGAN reka objek atau tempat yang bercanggah dengan gambar!):
+Pilih TEPAT SATU kod "banner_theme" daripada 11 ilustrasi buku cerita Malaysia di bawah yang paling sesuai dengan subtopik "${focusSubtopic}". Watak, latar tempat, dan objek di dalam "story_text" mesti sepadan. Untuk Matematik Tahun 1, angka contoh dalam katalog bukan angka wajib; jika banner tidak menggambarkan kuantiti yang sama, gunakan banner sebagai hiasan sahaja dan jadikan rajah berstruktur rujukan mengira:
 1. "kebun_rambutan": Aina dan Adam di kebun buah sekolah dengan dua bakul rotan berisi buah rambutan merah.
 2. "bakul_epal": Aina dan Adam menyusun epal merah dan epal hijau di dalam dua bakul rotan di atas meja kayu di halaman sekolah/rumah.
 3. "guli_bakul_bilik": Aina (kiri) dan Adam (kanan) di dalam bilik permainan menyusun guli merah (8 biji) dan guli kuning (5 biji) di dalam dua bakul rotan di atas meja kayu.
@@ -482,6 +558,7 @@ Pilih TEPAT SATU kod "banner_theme" daripada 11 ilustrasi buku cerita Malaysia d
 ${pedagogyBlock}
 ${ageGuidanceBlock}
 ${mathVisualSection}
+${yearOneTeacherChecks}
 
 PULANGKAN OBJEK JSON YANG SAH SAHAJA (tiada teks pengenalan, tiada blok markdown).
 Struktur JSON WAJIB menepati skema tepat berikut:
@@ -490,7 +567,7 @@ Struktur JSON WAJIB menepati skema tepat berikut:
   "lesson_title": "Tajuk pelajaran mesra murid yang ringkas & menarik (cth: 'Tolak Lagi: Bentuk Lazim Dalam Lingkungan 100')",
   "story_hook": {
     "banner_theme": "WAJIB pilih SATU kod tepat daripada 11 katalog di atas (cth: 'beg_sekolah_pensel', 'bakul_epal', 'cikgu_bekas_guli', 'taman_permainan_bola', 'kantin_karipap', 'dapur_piza_pecahan', 'kedai_buku_wang', 'kelas_berkas_lidi', 'meja_jam_bentuk', 'kebun_rambutan', atau 'guli_bakul_bilik')",
-    "story_text": "2-3 ayat kisah harian Malaysia yang konkrit dan SEPADAN 100% dengan watak, tempat, dan objek dalam ilustrasi 'banner_theme' yang dipilih serta tepat dengan subtopik '${focusSubtopic}'. Jika sesuai untuk mengira/membanding (seperti guli_bakul_bilik, beg_sekolah_pensel, bakul_epal), nyatakan bilangan objek yang tepat secara jelas.",
+    "story_text": "2-3 ayat kisah harian Malaysia yang konkrit dan SEPADAN 100% dengan watak, tempat, dan objek dalam ilustrasi 'banner_theme' yang dipilih serta tepat dengan subtopik '${focusSubtopic}'. Jika perlu mengira atau membanding, nyatakan bilangan tepat dan gunakan rajah berstruktur sebagai rujukan apabila banner hanya hiasan.",
     "help_continuation": "1-2 ayat cabaran hari ini yang mengajak murid membantu watak menggunakan kemahiran SP ${sp_code}.",
     "mascot_dialogue": "1 ayat sapaan mesra daripada ${mascot} menggunakan placeholder {student_name}.",
     "tts_script": "Gabungan bersih story_text dan mascot_dialogue untuk bacaan Suara Guru (Bahasa Melayu semula jadi, tulis angka 0 sebagai 'sifar' atau 'kosong' mengikut konteks, TIADA emoji, TIADA simbol pelik).",
@@ -1340,8 +1417,25 @@ function mergeContentIntoShell(shell, aiContent) {
   filled.metadata.title = studentFriendlyTitle;
 
   // Block 1: STORY_HOOK (with Context Validation step)
-  if (aiContent.story_hook) {
-    const validatedStory = runContextValidation(aiContent, filled.metadata);
+  const fixedKenaliSifar = isKenaliSifarStory(filled.metadata);
+  if (aiContent.story_hook || fixedKenaliSifar) {
+    const storyInput = fixedKenaliSifar
+      ? { ...aiContent, story_hook: {
+          story_text: KENALI_SIFAR_STORY.text,
+          help_continuation: KENALI_SIFAR_STORY.question,
+          mascot_dialogue: KENALI_SIFAR_STORY.narration,
+          image_prompt_schema: {
+            characters: [
+              { name: "Aina", role: "student", age_group: "child_7_9", appearance: "Baju kurung biru kehijauan", position: "left" },
+              { name: "Adam", role: "student", age_group: "child_7_9", appearance: "Baju kuning", position: "right" },
+            ],
+            objects: KENALI_SIFAR_STORY.objects,
+            action: { primary_verb: "observing", description_ms: "Adam menjenguk ke dalam bakulnya.", description_en: "Adam peers into his basket.", interaction_focus: "Both basket interiors are visible." },
+            environment: { setting_id: "home_kitchen", setting_name: "Beranda rumah", location_ms: "Beranda rumah", props: ["Meja kayu", "Dua bakul anyaman"], lighting: "Cahaya siang", mood: "Ingin tahu" },
+          },
+        } }
+      : aiContent;
+    const validatedStory = runContextValidation(storyInput, filled.metadata);
     const sh = validatedStory.story_hook;
     const storyText = String(sh.story_text || "").trim();
     const helpContinuation = String(sh.help_continuation || "").trim();
