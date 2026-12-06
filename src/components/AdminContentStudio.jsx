@@ -58,6 +58,14 @@ const WIDGET_LABELS = {
 
 export default function AdminContentStudio() {
   const navigate = useNavigate();
+  const [publishedZeroVersion, setPublishedZeroVersion] = useState(null);
+  const refreshPublishedZero = async () => {
+    try {
+      const lesson = await base44.entities.Lesson.get("6b0f56ff80badfbfdf2a8fbf");
+      const version = lesson?.content_status === "published" ? lesson.published_version_id : null;
+      setPublishedZeroVersion(typeof version === "string" ? version : null);
+    } catch { setPublishedZeroVersion(null); }
+  };
   const { toast } = useToast();
 
   // Mod utama: 'library' (Pustaka KSSR mengikut Subtopik Matematik) atau 'ai' (Penjana Semua Subjek/Tingkatan)
@@ -1153,6 +1161,18 @@ export default function AdminContentStudio() {
 
         {/* PANEL KANAN: Editor / Pratonton / Persediaan Jana Subtopik Matematik */}
         <section className="lg:col-span-8 space-y-4">
+          {studioMode === "library" && selectedSubtopic?.year === "Tahun 1" &&
+            selectedSubtopic?.subtopic_name?.trim().toLowerCase() === "kenali sifar" && (
+              <div className="rounded-xl border border-[#DEE3D8] bg-white px-4 py-3">
+                <button type="button" className="text-sm font-semibold text-[#0F5132] underline" onClick={refreshPublishedZero}>
+                  Semak versi Kenali Sifar yang diterbitkan
+                </button>
+                {publishedZeroVersion && <a className="ml-4 text-sm text-[#0F5132] underline" target="_blank" rel="noopener noreferrer"
+                  href={"/study/6a3f275441dc4ee0d0d5abe9/6a67751abb108f8219842e83?lesson_version_id=" + encodeURIComponent(publishedZeroVersion) + "&published_preview=1"}>
+                  Lihat paparan murid (baca sahaja)
+                </a>}
+              </div>
+            )}
           {!activeLesson && studioMode === "library" && selectedSubtopic ? (
             <div className="bg-white border border-[#DEE3D8] rounded-2xl p-6 sm:p-8 space-y-6 shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
               <div className="space-y-2 border-b border-[#DEE3D8] pb-5">
