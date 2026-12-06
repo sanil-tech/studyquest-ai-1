@@ -1,5 +1,5 @@
 // Curated teaching material for the Year 1 Kenali Sifar pilot only.
-export const ZERO_STAGES = Object.freeze(["Misi", "Teroka", "Cuba", "Ingat", "Kuiz"]);
+export const ZERO_STAGES = Object.freeze(["Misi", "Teroka", "Cuba", "Ingat", "Pengukuhan"]);
 
 export const ZERO_PRACTICE = Object.freeze([
   { id: "basket", title: "Bakul di beranda", container: "bakul", item: "epal", count: 0 },
@@ -29,6 +29,21 @@ export const ZERO_QUIZ = Object.freeze([
   question("spot-error", "Irfan tulis 1 kerana nampak satu pinggan kosong. Dia diminta merekod bilangan kuih. Apakah yang betul?", ["0, kerana tiada kuih", "1, kerana ada pinggan", "2, kerana pinggan itu bulat"], 0, "Soalan meminta bilangan kuih, bukan bilangan pinggan."),
   question("make-example", "Suku Penyu mahu satu contoh yang sepadan dengan nombor 0. Pernyataan mana betul?", ["Ada dua buku dalam beg.", "Tiada pemadam dalam bekas.", "Ada satu bola di dalam bakul."], 1, "Tiada pemadam bermaksud bilangan pemadam ialah sifar."),
 ]);
+
+export const ZERO_CORE_QUESTIONS = Object.freeze(ZERO_QUIZ.slice(0, 3));
+export const ZERO_OPTIONAL_QUESTIONS = Object.freeze(ZERO_QUIZ.slice(3));
+
+export function buildZeroReinforcementResult(coreCorrect) {
+  if (!Number.isInteger(coreCorrect) || coreCorrect < 0 || coreCorrect > ZERO_CORE_QUESTIONS.length) return null;
+  return {
+    activityType: "lesson_reinforcement",
+    reinforcement: { correct: coreCorrect, total: ZERO_CORE_QUESTIONS.length },
+    completedCount: 8,
+    totalBlocks: 8,
+    totalXp: 100,
+    totalCoins: 25,
+  };
+}
 
 export function scoreZeroRound(questions, answers) {
   if (!questions.length || !questions.every(q => Number.isInteger(answers[q.id]) && answers[q.id] >= 0 && answers[q.id] < q.choices.length)) return null;
