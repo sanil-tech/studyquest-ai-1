@@ -1,5 +1,7 @@
 {
+  "type": "object",
   "name": "PilotAnalytics",
+  "properties": {},
   "fields": [
     {
       "name": "student_id",
@@ -47,22 +49,5 @@
       "required": true
     }
   ],
-  "rls": {
-    "read": {
-      "$or": [
-        { "data.student_id": "{{user.id}}" },
-        { "data.student_id": { "$in": "{{user.data.linked_student_ids}}" } },
-        { "user_condition": { "role": "admin" } }
-      ]
-    },
-    "create": {
-      "user_condition": { "role": "admin" }
-    },
-    "update": {
-      "user_condition": { "role": "admin" }
-    },
-    "delete": {
-      "user_condition": { "role": "admin" }
-    }
-  }
+  "required": []
 }
