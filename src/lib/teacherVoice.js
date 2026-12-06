@@ -878,6 +878,41 @@ export async function speakAsTeacher({
   }
 }
 
+// Pilihan watak untuk Kenali Sifar. Guna pemain yang sama, tanpa mengubah profil guru.
+export async function playSukuPenyuClip(clip) {
+  if (typeof window === "undefined") return "cancelled";
+  const id = "kenali-sifar-pilot-" + clip;
+  const key = "suku-penyu-v1|" + clip;
+  ensureUnlockedAudioContext();
+  stopTeacherVoice();
+  const seq = requestSeq;
+  setState({ status: "loading", activeId: id });
+
+  try {
+    let entry = audioBytesCache.get(key);
+    if (!entry) {
+      const res = await base44.functions.invoke("generateSukuPenyuVoice", { clip });
+      if (seq !== requestSeq) return "cancelled";
+      if (!res?.data?.audioBase64 || res.data.voiceId !== "suku_penyu") {
+        throw new Error("Audio watak tidak tersedia.");
+      }
+      entry = {
+        bytes: base64ToUint8Array(res.data.audioBase64),
+        mimeType: res.data.mimeType || "audio/wav",
+      };
+      if (entry.bytes.byteLength <= 44) throw new Error("Audio watak kosong.");
+      rememberCachedAudio(key, entry);
+    }
+    await playAudioBytes(entry.bytes, entry.mimeType, seq, id);
+    return seq === requestSeq ? "playing" : "cancelled";
+  } catch {
+    if (seq !== requestSeq) return "cancelled";
+    audioBytesCache.delete(key);
+    stopTeacherVoice();
+    return "unavailable";
+  }
+}
+
 export function useTeacherVoice() {
   const [voiceState, setVoiceState] = useState(() => getTeacherVoiceState());
 

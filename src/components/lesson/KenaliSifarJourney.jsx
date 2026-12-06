@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, CheckCircle2, RotateCcw, Sparkles, Volume2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import TeacherVoiceButton from "./TeacherVoiceButton";
-import { stopTeacherVoice } from "@/lib/teacherVoice";
+import { playSukuPenyuClip, stopTeacherVoice, useTeacherVoice } from "@/lib/teacherVoice";
 import { KENALI_SIFAR_STORY } from "@/lib/kenaliSifarStory";
 import { ZERO_STAGES, ZERO_PRACTICE, ZERO_FLASHCARDS, ZERO_QUIZ, scoreZeroRound } from "@/lib/kenaliSifarJourney";
 import storybook from "@/assets/images/kenali-sifar-storybook.webp";
@@ -84,67 +84,35 @@ function ContainerFigure({ kind, count = 0, item = "epal", label, revealCount = 
   );
 }
 
-function SukuVoice({ text, clip, studentName, label = "Dengar Suku Penyu" }) {
-  const [playing, setPlaying] = useState(false);
-  const [tryTeacher, setTryTeacher] = useState(false);
-  const utteranceRef = useRef(null);
+function SukuVoice({ text, clip, label = "Dengar Suku Penyu" }) {
+  const { status, activeId, pause, resume } = useTeacherVoice();
+  const [unavailable, setUnavailable] = useState(false);
+  const id = "kenali-sifar-pilot-" + clip;
+  const activeStatus = activeId === id ? status : "idle";
 
-  useEffect(() => () => {
-    if (!utteranceRef.current) return;
-    utteranceRef.current.onend = null;
-    utteranceRef.current.onerror = null;
-    utteranceRef.current = null;
-    window.speechSynthesis?.cancel();
-  }, []);
-
-  const play = () => {
-    const synth = window.speechSynthesis;
-    if (playing) {
-      if (utteranceRef.current) {
-        utteranceRef.current.onend = null;
-        utteranceRef.current.onerror = null;
-        utteranceRef.current = null;
-      }
-      synth?.cancel();
-      setPlaying(false);
-      return;
-    }
-    const malayVoices = synth?.getVoices().filter(v => v.localService && /^ms(?:[-_]|$)/i.test(v.lang || "")) || [];
-    const voice = malayVoices.find(v => /^ms[-_]MY$/i.test(v.lang)) || malayVoices[0];
-    if (!synth || !voice || !window.SpeechSynthesisUtterance) {
-      setTryTeacher(true);
-      return;
-    }
-    stopTeacherVoice();
-    const utterance = new window.SpeechSynthesisUtterance(text.replace(/\b0\b/g, "sifar"));
-    utteranceRef.current = utterance;
-    utterance.voice = voice;
-    utterance.lang = voice.lang;
-    utterance.pitch = 1.15;
-    utterance.rate = 0.92;
-    utterance.onend = () => { utteranceRef.current = null; setPlaying(false); };
-    utterance.onerror = (event) => {
-      utteranceRef.current = null;
-      setPlaying(false);
-      if (!["canceled", "interrupted"].includes(event.error)) setTryTeacher(true);
-    };
-    setPlaying(true);
-    synth.speak(utterance);
-  };
-
-  if (tryTeacher) {
-    return <div className="space-y-1 text-sm">
-      <p role="status" className="text-[#405A4D]">Suara watak tidak tersedia pada peranti ini.</p>
-      <TeacherVoiceButton clipId={clip + "-teacher"} text={text} studentName={studentName} mode="story" label="Dengar bacaan guru" />
-    </div>;
+  async function onListen() {
+    if (activeStatus === "playing") return pause();
+    if (activeStatus === "paused") return resume();
+    if (activeStatus === "loading") return;
+    setUnavailable(false);
+    const result = await playSukuPenyuClip(clip);
+    if (result === "unavailable") setUnavailable(true);
   }
 
-  return <Button type="button" variant="outline" onClick={play} className="min-h-10 whitespace-normal border-[#C6DFCE] bg-[#EEF5F0] text-[#0F5132]">
-    <Volume2 className="mr-2 size-4" aria-hidden="true" />{playing ? "Hentikan suara" : label}
-  </Button>;
+  return <div className="flex flex-wrap items-center gap-2">
+    <Button type="button" variant="outline" onClick={onListen}
+      disabled={activeStatus === "loading"} aria-busy={activeStatus === "loading"}>
+      <Volume2 className="mr-1.5 h-4 w-4" aria-hidden="true" />
+      {({ loading: "Menyediakan suara…", playing: "Jeda", paused: "Sambung" })[activeStatus] || label}
+    </Button>
+    {unavailable && <>
+      <span role="status" className="text-sm">Suara Suku Penyu belum dapat dimainkan. Cuba lagi atau dengar bacaan guru.</span>
+      <TeacherVoiceButton clipId={id + "-teacher"} text={text} mode="story" label="Dengar bacaan guru" />
+    </>}
+  </div>;
 }
 
-function Guide({ title, cue, clip, spoken = cue, children, studentName }) {
+function Guide({ title, cue, clip, spoken = cue, children }) {
   return (
     <section className={card + " space-y-3"}>
       <div className="flex flex-wrap items-center gap-3">
@@ -153,7 +121,7 @@ function Guide({ title, cue, clip, spoken = cue, children, studentName }) {
           <div className="text-sm font-semibold text-[#0F5132]">Suku Penyu</div>
           <h3 className="text-xl font-bold">{title}</h3>
         </div>
-        <SukuVoice key={clip} clip={"kenali-sifar-pilot-" + clip} text={spoken} studentName={studentName} />
+        <SukuVoice key={clip} clip={clip} text={spoken} />
       </div>
       <p className="text-base leading-relaxed">{cue}</p>
       {children}
@@ -286,9 +254,9 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
       {stage === 0 && <>
         <img className="block h-auto w-full rounded-2xl" src={storybook} width="1200" height="800"
           alt="Aina dan Adam di beranda, masing-masing dengan bakul. Bakul Adam kelihatan tanpa epal." />
-        <Guide title="Misi di beranda" clip="mission" studentName={studentName}
+        <Guide title="Misi di beranda" clip="mission"
           cue={"Hai, " + studentName + "! " + openingGuide + " " + KENALI_SIFAR_STORY.text}
-          spoken={"Hai, " + studentName + "! " + openingGuide + " " + KENALI_SIFAR_STORY.text + " " + KENALI_SIFAR_STORY.question}>
+          spoken={"Hai, adik! " + openingGuide + " " + KENALI_SIFAR_STORY.text + " " + KENALI_SIFAR_STORY.question}>
           <p className="text-lg font-bold">{KENALI_SIFAR_STORY.question}</p>
           {!checkedOpening && <div className="grid grid-cols-3 gap-2" role="group" aria-label="Pilih bilangan epal Adam">
             {[1, 0, 5].map(value => <Option key={value} label={String(value)} selected={openingAnswer === value} onClick={() => { setOpeningAnswer(value); setClue(false); }} />)}
@@ -298,13 +266,13 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
           {checkedOpening && <div className="space-y-3 rounded-xl bg-[#EEF6EE] p-3">
             <p role="status">{reveal}</p>
             <div className="grid grid-cols-2 gap-2">{KENALI_SIFAR_STORY.objects.map(obj => <ContainerFigure key={obj.owner} kind="bakul" label={obj.owner} count={obj.count} revealCount />)}</div>
-            <SukuVoice clip="kenali-sifar-pilot-mission-result" text={spokenReveal} studentName={studentName} label="Dengar penerangan Suku Penyu" />
+            <SukuVoice clip="mission-result" text={spokenReveal} label="Dengar penerangan Suku Penyu" />
           </div>}
         </Guide>
       </>}
 
       {stage === 1 && <Guide title={["1. Lihat bekas", "2. Lihat rajah", "3. Kenali simbol", "Contoh baharu: Kotak pensel"][concept]}
-        clip={"concept-" + concept} studentName={studentName}
+        clip={"concept-" + concept}
         cue={[
           "Aina dan Adam masing-masing ada satu bakul. Jika ada bekas di rumah, lihat satu bekas berisi dan satu lagi tanpa isi.",
           "Ini rajah bakul yang sama: lima epal untuk Aina dan tiada epal untuk Adam. Bakul Adam masih ada.",
@@ -321,7 +289,7 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
         </>}
       </Guide>}
 
-      {stage === 2 && <Guide title="Cari isi bekas" clip="practice" studentName={studentName} cue="Lihat bekas dalam kad. Ketik Ada isi atau Tiada isi.">
+      {stage === 2 && <Guide title="Cari isi bekas" clip="practice" cue="Lihat bekas dalam kad. Ketik Ada isi atau Tiada isi.">
         <p className="text-sm font-semibold">Kad {practiceIndex + 1} daripada {ZERO_PRACTICE.length}</p>
         <ContainerFigure kind={practice.container} count={practice.count} item={practice.item} label={practice.title} />
         <div className="grid grid-cols-2 gap-2">
@@ -338,7 +306,7 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
       </Guide>}
 
       {stage === 3 && <>
-        <Guide title="Ingat tiga perkara" clip="recap" studentName={studentName}
+        <Guide title="Ingat tiga perkara" clip="recap"
           cue={reveal} spoken={spokenReveal}>
           <ContainerFigure kind="bakul" label="Bakul masih ada" revealCount />
         </Guide>
@@ -377,7 +345,7 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
 
       {stage === 4 && <>
         <Guide title={round === "core" ? "Cabaran akhir" : "Latihan tambahan"} clip={"quiz-guide-" + round}
-          studentName={studentName} cue={round === "core" ? "Jawab tiga soalan, satu demi satu. Semak pilihan kamu, kemudian hantar jawapan." : "Mari cuba dengan bekas dan objek lain. Latihan ini tidak mengubah keputusan kuiz tadi."} />
+          cue={round === "core" ? "Jawab tiga soalan, satu demi satu. Semak pilihan kamu, kemudian hantar jawapan." : "Mari cuba dengan bekas dan objek lain. Latihan ini tidak mengubah keputusan kuiz tadi."} />
         {score === undefined && <section className={card + " space-y-3"}>
           <p className="text-sm font-semibold">Soalan {quizIndex + 1} daripada {questions.length}</p>
           <h3 className="text-lg font-bold">{question.prompt}</h3>
