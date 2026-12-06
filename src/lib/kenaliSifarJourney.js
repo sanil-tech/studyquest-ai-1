@@ -1,0 +1,36 @@
+// Curated teaching material for the Year 1 Kenali Sifar pilot only.
+export const ZERO_STAGES = Object.freeze(["Misi", "Teroka", "Cuba", "Ingat", "Kuiz"]);
+
+export const ZERO_PRACTICE = Object.freeze([
+  { id: "basket", title: "Bakul di beranda", container: "bakul", item: "epal", count: 0 },
+  { id: "plate", title: "Pinggan di meja", container: "pinggan", item: "biskut", count: 3 },
+  { id: "box", title: "Kotak alat tulis", container: "kotak", item: "pensel", count: 2 },
+  { id: "bowl", title: "Mangkuk buah", container: "mangkuk", item: "epal", count: 0 },
+]);
+
+export const ZERO_FLASHCARDS = Object.freeze([
+  { title: "Lihat", prompt: "Berapa biji epal di dalam mangkuk?", visual: "mangkuk", answer: "Tiada epal. Bilangan epal ialah 0." },
+  { title: "Padankan", prompt: "Nombor mana sepadan dengan kotak tanpa pensel?", visual: "kotak", answer: "Nombor 0. Kita sebut sifar." },
+  { title: "Terangkan", prompt: "Aina kata bakul itu sudah tiada kerana kosong. Betulkah?", visual: "bakul", answer: "Tidak. Bakul masih ada. Yang tiada ialah epal." },
+]);
+
+const question = (id, prompt, choices, correct, feedback, picture = null, tag = "isi_vs_bekas") =>
+  Object.freeze({ id, prompt, choices: Object.freeze(choices), correct, feedback, picture, tag });
+
+export const ZERO_QUIZ = Object.freeze([
+  question("identify", "Pinggan manakah yang tiada biskut?", ["Pinggan A", "Pinggan B", "Kedua-duanya"], 1, "Pinggan B masih ada, tetapi tiada biskut di atasnya.", "plates"),
+  question("symbol", "Kotak Rizal tidak berisi pensel. Pilih nombor yang menunjukkan bilangan pensel.", ["0", "1", "2"], 0, "Apabila tiada pensel, bilangan pensel ialah 0.", "box", "simbol_sifar"),
+  question("explain", "Alya nampak mangkuk kosong. Apakah yang masih ada?", ["Buah sahaja", "Buah dan mangkuk", "Mangkuk sahaja"], 2, "Mangkuk masih ada. Yang tiada ialah buah.", "bowl"),
+  question("match-word", "Kad menunjukkan angka 0. Bagaimanakah kita menyebut nombor itu?", ["Satu", "Sifar", "Dua"], 1, "Angka 0 disebut sifar.", null, "simbol_sifar"),
+  question("one-box", "Di atas meja ada satu kotak tanpa pensel. Berapakah bilangan pensel di dalamnya?", ["Satu pensel", "Dua pensel", "Sifar pensel"], 2, "Satu ialah bilangan kotak. Bilangan pensel ialah sifar."),
+  question("register", "Guru mahu merekod bilangan guli dalam beg kosong. Apakah yang ditulis?", ["0", "1", "3"], 0, "Beg itu ada, tetapi bilangan gulinya ialah 0."),
+  question("distinguish", "Yang manakah bukan sifar biskut?", ["Pinggan tanpa biskut", "Pinggan dengan satu biskut", "Kotak tanpa biskut"], 1, "Satu biskut bermaksud ada isi, jadi bilangannya bukan sifar."),
+  question("select-container", "Suku Penyu meminta kamu tunjuk bekas yang mempunyai sifar epal. Bekas mana patut dipilih?", ["Bakul dengan dua epal", "Mangkuk dengan satu epal", "Mangkuk tanpa epal"], 2, "Mangkuk tanpa epal mempunyai sifar epal."),
+  question("spot-error", "Irfan tulis 1 kerana nampak satu pinggan kosong. Dia diminta merekod bilangan kuih. Apakah yang betul?", ["0, kerana tiada kuih", "1, kerana ada pinggan", "2, kerana pinggan itu bulat"], 0, "Soalan meminta bilangan kuih, bukan bilangan pinggan."),
+  question("make-example", "Suku Penyu mahu satu contoh yang sepadan dengan nombor 0. Pernyataan mana betul?", ["Ada dua buku dalam beg.", "Tiada pemadam dalam bekas.", "Ada satu bola di dalam bakul."], 1, "Tiada pemadam bermaksud bilangan pemadam ialah sifar."),
+]);
+
+export function scoreZeroRound(questions, answers) {
+  if (!questions.length || !questions.every(q => Number.isInteger(answers[q.id]) && answers[q.id] >= 0 && answers[q.id] < q.choices.length)) return null;
+  return questions.filter(q => q.correct === answers[q.id]).length;
+}
