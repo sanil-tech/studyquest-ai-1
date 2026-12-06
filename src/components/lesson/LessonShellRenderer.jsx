@@ -15,6 +15,7 @@ import {
 import { collectManifestFromBlocks } from "@/lib/lessonAudioPublisher";
 import StoryHookBlock from "./blocks/StoryHookBlock";
 import KenaliSifarJourney from "./KenaliSifarJourney";
+import {getPublishedKenaliSifarJourney} from "@/lib/kenaliSifarPublishedJourney";
 import { isKenaliSifarStory } from "@/lib/kenaliSifarStory";
 import LearningObjectiveBlock from "./blocks/LearningObjectiveBlock";
 import ConceptCPABlock from "./blocks/ConceptCPABlock";
@@ -225,7 +226,14 @@ export default function LessonShellRenderer({
     );
   }
 
-  if (!preferPublishedContent && isKenaliSifarStory(meta, blocksByType.STORY_HOOK?.content || {})) {
+  if (preferPublishedContent) {
+    const published = getPublishedKenaliSifarJourney(lessonShell);
+    return published
+      ? <KenaliSifarJourney key={published.versionId} published={published}
+          studentName={studentName} onLessonComplete={onLessonComplete} onMistake={onMistake} />
+      : <p role="alert" className="rounded-2xl border bg-white p-4">Kandungan versi terbitan belum serasi dengan Kembara Kenali Sifar. Sila maklumkan kepada guru.</p>;
+  }
+  if (isKenaliSifarStory(meta, blocksByType.STORY_HOOK?.content || {})) {
     return <KenaliSifarJourney key={lessonIdentity}
       studentName={studentName}
       onLessonComplete={onLessonComplete}
