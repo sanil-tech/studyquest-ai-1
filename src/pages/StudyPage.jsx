@@ -134,7 +134,7 @@ export default function StudyPage() {
     return topics.filter((t) => matchesEducationLevel(studentLevel, t.form_level));
   }, [topics, user, hasStudentLevel, studentLevel]);
 
-  const kenaliSifarTopicId = studentLevel === "Tahun 1" &&
+  const kenaliSifarTopicId = hasStudentLevel && matchesEducationLevel(studentLevel, "Tahun 1") &&
     selectedSubject?.name?.trim().toLowerCase() === "matematik"
     ? filteredTopics.find((topic) => topic.name?.trim().toLowerCase() === "nombor hingga 100")?.id
     : null;
