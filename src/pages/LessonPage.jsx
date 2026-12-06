@@ -20,6 +20,8 @@ import confetti from "canvas-confetti";
 import { motion, AnimatePresence } from "framer-motion";
 import BlockRenderer, { bersihkanTeksUntukSuara } from "@/components/lesson/BlockRenderer";
 import LessonShellRenderer from "@/components/lesson/LessonShellRenderer";
+import { KENALI_SIFAR_STORY } from "@/lib/kenaliSifarStory";
+import kenaliSifarStorybook from "@/assets/images/kenali-sifar-storybook.webp";
 import { getSampleKSSRLesson } from "@/services/generateKSSRContent";
 import { findCuratedMathYear1Lesson } from "@/data/kssr/matematikTahun1";
 import AITutorPanel from "@/components/tutor/AITutorPanel";
@@ -174,7 +176,7 @@ export default function LessonPage() {
 
   const v2LessonData = useMemo(() => {
     if (!isV2Lesson) return null;
-    if (sortedBlocks.length === 0 && curatedMathYear1Fallback) {
+    if (!isKenaliSifarRoute && sortedBlocks.length === 0 && curatedMathYear1Fallback) {
       return curatedMathYear1Fallback;
     }
     if (!packageData) return null;
@@ -185,7 +187,7 @@ export default function LessonPage() {
         subject: packageData.curriculum_context?.subject_name || "",
         grade: packageData.curriculum_context?.form_level || "",
         topic: packageData.curriculum_context?.topic_name || "",
-        title: packageData.lesson?.topic_name || packageData.curriculum_context?.topic_name || "",
+        title: isKenaliSifarRoute ? "Kenali Sifar" : packageData.lesson?.topic_name || packageData.curriculum_context?.topic_name || "",
         sp_code: packageData.lesson?.sp_code || "",
         mascot: "Suku Penyu"
       },
@@ -193,12 +195,22 @@ export default function LessonPage() {
         block_order: Number(b.order_number) || idx + 1,
         block_type: b.block_type,
         title: b.title || b.block_type,
-        content: b.payload || b.content || {},
+        content: isKenaliSifarRoute && b.block_type === "STORY_HOOK"
+          ? {
+              ...(b.payload || b.content || {}),
+              story_text: KENALI_SIFAR_STORY.text,
+              help_continuation: KENALI_SIFAR_STORY.question,
+              mascot_dialogue: KENALI_SIFAR_STORY.narration,
+              image_url: kenaliSifarStorybook,
+              image_alt: KENALI_SIFAR_STORY.alt,
+              preserve_story_framing: true,
+            }
+          : b.payload || b.content || {},
         xp_reward: b.xp_reward || 50,
         coin_reward: b.coin_reward || 10
       }))
     };
-  }, [isV2Lesson, packageData, sortedBlocks, curatedMathYear1Fallback]);
+  }, [isV2Lesson, packageData, sortedBlocks, curatedMathYear1Fallback, isKenaliSifarRoute]);
 
   const totalBlocks = sortedBlocks.length || 1;
   const currentBlock = sortedBlocks[currentBlockIndex] || null;
@@ -427,6 +439,7 @@ export default function LessonPage() {
           </button>
           <LessonShellRenderer
             lessonShell={v2LessonData}
+            preferPublishedContent={isKenaliSifarRoute}
             studentName={studentName}
           onLessonComplete={async (result) => {
             if (!isPreviewMode) {
