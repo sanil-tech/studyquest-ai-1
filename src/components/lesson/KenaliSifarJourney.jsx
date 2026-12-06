@@ -93,6 +93,7 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
   const [openingAnswer, setOpeningAnswer] = useState(null);
   const [checkedOpening, setCheckedOpening] = useState(false);
   const [clue, setClue] = useState(false);
+  const [openingCheckedCount, setOpeningCheckedCount] = useState(0);
   const [concept, setConcept] = useState(0);
   const [practiceIndex, setPracticeIndex] = useState(0);
   const [practiceChoice, setPracticeChoice] = useState(null);
@@ -134,7 +135,8 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
   };
   const submitOpening = () => {
     if (openingAnswer === null) return;
-    if (openingAnswer !== 0) {
+    setOpeningCheckedCount(previous => previous + 1);
+    if (openingAnswer !== 0 && openingCheckedCount === 0) {
       setClue(true);
       return;
     }
@@ -143,6 +145,7 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
   };
   const submitQuiz = () => {
     if (answeredScore === null || score !== undefined) return;
+    stopTeacherVoice();
     setResults(prev => ({ ...prev, [round]: answeredScore }));
     const mistake = questions.find(q => answers[q.id] !== q.correct);
     if (mistake && round === "core" && !isAdminPreview) {
@@ -268,6 +271,9 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
         {score === undefined && <section className={card + " space-y-3"}>
           <p className="text-sm font-semibold">Soalan {quizIndex + 1} daripada {questions.length}</p>
           <h3 className="text-lg font-bold">{question.prompt}</h3>
+          <TeacherVoiceButton clipId={"kenali-sifar-pilot-question-" + question.id}
+            text={question.prompt + " Pilihan jawapan: " + question.choices.join(". ").replace(/\b0\b/g, "sifar")}
+            studentName={studentName} label="Dengar soalan" />
           <QuizVisual kind={question.picture} />
           <div className="grid gap-2" role="group" aria-label="Pilihan jawapan">
             {question.choices.map((option, index) =>
@@ -275,9 +281,9 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
                 onClick={() => setAnswers(prev => ({ ...prev, [question.id]: index }))} />)}
           </div>
           <div className="flex flex-wrap gap-2">
-            {quizIndex > 0 && <Button type="button" variant="outline" onClick={() => setQuizIndex(quizIndex - 1)}>Soalan sebelumnya</Button>}
+            {quizIndex > 0 && <Button type="button" variant="outline" onClick={() => { stopTeacherVoice(); setQuizIndex(quizIndex - 1); }}>Soalan sebelumnya</Button>}
             {quizIndex < questions.length - 1
-              ? <Button type="button" className={primary} disabled={answers[question.id] === undefined} onClick={() => setQuizIndex(quizIndex + 1)}>Soalan seterusnya</Button>
+              ? <Button type="button" className={primary} disabled={answers[question.id] === undefined} onClick={() => { stopTeacherVoice(); setQuizIndex(quizIndex + 1); }}>Soalan seterusnya</Button>
               : <Button type="button" className={primary} disabled={answeredScore === null} onClick={submitQuiz}>Hantar jawapan</Button>}
           </div>
         </section>}
