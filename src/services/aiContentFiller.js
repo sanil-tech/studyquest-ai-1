@@ -16,6 +16,12 @@ import {
   compileImagePromptFromSchema
 } from "../utils/storyImagePromptSchema.js";
 
+import {
+  getKenaliSifarStoryPrompt,
+  isKenaliSifarStory,
+  KENALI_SIFAR_STORY,
+} from "../lib/kenaliSifarStory.js";
+
 const ALLOWED_VISUAL_TYPES = new Set([
   "compare_groups",
   "place_value_blocks",
@@ -371,7 +377,7 @@ SEMAKAN GURU MATEMATIK TAHUN 1 — WAJIB SEBELUM MEMULANGKAN JSON:
 1. Rancang satu kemahiran bagi SP ini. Gunakan urutan objek sebenar → rajah yang sepadan → angka/simbol. Satu arahan atau satu idea setiap ayat. Jangan tambah operasi, istilah atau aras yang belum diajar hanya untuk memenuhi label TP.
 2. Untuk setiap adegan, tetapkan fakta dahulu: watak/pemilik, kiri/kanan, nama objek, warna (jika dinyatakan), kuantiti dan bekas. Rujuk fakta yang sama dalam story_text, image_prompt_schema, visual, label, kapsyen, narasi dan penerangan jawapan yang merujuk adegan tersebut. Adegan baharu boleh menggunakan objek lain, tetapi semua bahagiannya mesti sepadan.
 3. Bezakan bekas daripada isi: bekas kosong masih wujud tetapi mengandungi tepat 0 objek sasaran. Dalam image_prompt_schema, rekod objek sasaran dengan count: 0 dan nyatakan bekasnya; jangan gantikan objek dengan nama bekas. Jangan tambah objek sasaran sebagai hiasan, corak, bayang, pantulan atau objek di luar bekas. Tunjukkan objek secara berasingan dan tidak terlindung supaya boleh dikira.
-4. Gunakan rajah MathVisualDiagram untuk maklumat yang menentukan jawapan: bilangan, kumpulan, nilai tempat, masa, pecahan atau warna. Gambar cerita ialah ilustrasi, bukan bukti bilangan. Jika banner katalog tidak sepadan dengan fakta cerita, jangan arahkan murid mengira daripada banner; arahkan kepada rajah yang sepadan. Jika tiada jenis visual yang boleh menunjukkan fakta dengan tepat, guna visual: null dan jadikan soalan boleh dijawab daripada teks.
+4. Gunakan rajah MathVisualDiagram untuk maklumat yang menentukan jawapan: bilangan, kumpulan, nilai tempat, masa, pecahan atau warna. Gambar cerita hanya boleh menjadi rujukan bilangan jika ilustrasi khusus itu sudah disahkan untuk adegan tersebut; gambar katalog bukan bukti bilangan. Jika banner katalog tidak sepadan dengan fakta cerita, jangan arahkan murid mengira daripada banner; arahkan kepada rajah yang sepadan. Jika tiada jenis visual yang boleh menunjukkan fakta dengan tepat, guna visual: null dan jadikan soalan boleh dijawab daripada teks.
 5. Jangan tukar nama ikon, objek, warna atau label di tengah penerangan. Petunjuk piktograf mesti menyebut unit sebenar, contohnya “1 gambar epal mewakili 1 biji epal” bagi rajah bilangan epal. Untuk jam analog, pada pukul 1:30 jarum minit di 6 dan jarum jam di antara 1 dan 2. Jika perbezaan warna penting, gunakan juga label atau kedudukan, bukan warna sahaja.
 6. Bina soalan daripada kemahiran yang sudah diajar. Untuk setiap soalan, jawab sendiri daripada teks dan rajah, kemudian sahkan satu dan hanya satu daripada empat pilihan unik itu tepat; correct_index ialah integer 0–3 yang menunjuk pilihan itu. Penerangan mesti menerangkan jawapan yang sama, dengan objek, warna dan kuantiti yang sama. Jangan meneka pilihan A jika tidak pasti; gantikan seluruh soalan. Jangan dedahkan jawapan melalui label, kapsyen, nombor, audio atau sorotan sebelum murid menjawab.
 7. Buat semakan akhir: kira setiap kumpulan, baca teks dan kapsyen bersama, semak perkataan dalam narasi, kira semula jawapan, dan betulkan sebarang perbezaan sebelum output. Jangan tambah medan baharu atau ulasan semakan ke dalam JSON.
@@ -409,10 +415,7 @@ export function buildContentFillPrompt(metadata) {
   const officialSpText = sp_description || focusSubtopic;
   const isYearOneMath = isMath && /^tahun\s+1$/i.test(String(grade).trim());
   const yearOneTeacherChecks = isYearOneMath ? YEAR_ONE_TEACHER_CHECKS : "";
-  const zeroSceneBrief =
-    isYearOneMath && sp_code === "1.2.1" && /^kenali\s+sifar$/i.test(String(focusSubtopic).trim())
-      ? "ADEGAN WAJIB KENALI SIFAR: Aina di kiri dengan tepat lima biji epal merah di dalam bakul. Adam di kanan dengan sebuah bakul yang masih kelihatan dan langsung tiada epal. Tiada epal di tangan atau di luar bakul. Selaraskan image_prompt_schema (Aina count: 5; Adam objek epal count: 0), tetapi jangan dedahkan bilangan dalam teks pembuka, narasi atau cabaran sebelum murid melihat rajah. Tanya bilangan epal di dalam bakul Adam. Gambar katalog tidak digunakan untuk mengira."
-      : "";
+  const zeroSceneBrief = isKenaliSifarStory(metadata) ? getKenaliSifarStoryPrompt() : "";
 
   const widgetSeedSchema = getWidgetSeedSchema(widget_type);
   const widgetSchemaStr = widgetSeedSchema
@@ -1359,8 +1362,25 @@ function mergeContentIntoShell(shell, aiContent) {
   filled.metadata.title = studentFriendlyTitle;
 
   // Block 1: STORY_HOOK (with Context Validation step)
-  if (aiContent.story_hook) {
-    const validatedStory = runContextValidation(aiContent, filled.metadata);
+  const fixedKenaliSifar = isKenaliSifarStory(filled.metadata);
+  if (aiContent.story_hook || fixedKenaliSifar) {
+    const storyInput = fixedKenaliSifar
+      ? { ...aiContent, story_hook: {
+          story_text: KENALI_SIFAR_STORY.text,
+          help_continuation: KENALI_SIFAR_STORY.question,
+          mascot_dialogue: KENALI_SIFAR_STORY.narration,
+          image_prompt_schema: {
+            characters: [
+              { name: "Aina", role: "student", age_group: "child_7_9", appearance: "Baju kurung biru kehijauan", position: "left" },
+              { name: "Adam", role: "student", age_group: "child_7_9", appearance: "Baju kuning", position: "right" },
+            ],
+            objects: KENALI_SIFAR_STORY.objects,
+            action: { primary_verb: "observing", description_ms: "Adam menjenguk ke dalam bakulnya.", description_en: "Adam peers into his basket.", interaction_focus: "Both basket interiors are visible." },
+            environment: { setting_id: "home_kitchen", setting_name: "Beranda rumah", location_ms: "Beranda rumah", props: ["Meja kayu", "Dua bakul anyaman"], lighting: "Cahaya siang", mood: "Ingin tahu" },
+          },
+        } }
+      : aiContent;
+    const validatedStory = runContextValidation(storyInput, filled.metadata);
     const sh = validatedStory.story_hook;
     const storyText = String(sh.story_text || "").trim();
     const helpContinuation = String(sh.help_continuation || "").trim();
