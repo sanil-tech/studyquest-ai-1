@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import confetti from "canvas-confetti";
 import { ArrowLeft, ArrowRight, CheckCircle2, RotateCcw, Sparkles, Volume2, VolumeX } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import TeacherVoiceButton from "./TeacherVoiceButton";
@@ -6,6 +7,7 @@ import { playSukuPenyuClip, stopTeacherVoice, useTeacherVoice } from "@/lib/teac
 import { playKenaliSifarFeedback } from "@/lib/kenaliSifarFeedback";
 import { KENALI_SIFAR_STORY } from "@/lib/kenaliSifarStory";
 import { ZERO_STAGES, ZERO_PRACTICE, ZERO_FLASHCARDS, ZERO_QUIZ, scoreZeroRound } from "@/lib/kenaliSifarJourney";
+import applauseSound from "@/assets/audio/kenali-sifar-applause.mp3";
 import storybook from "@/assets/images/kenali-sifar-storybook.webp";
 import sukuPenyu from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
 
@@ -156,6 +158,7 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
   const [clue, setClue] = useState(false);
   const [feedbackMuted, setFeedbackMuted] = useState(false);
   const feedbackContext = useRef(null);
+  const applauseRef = useRef(null);
   const openingSolved = useRef(false);
   const practiceSolved = useRef(false);
   const [concept, setConcept] = useState(0);
@@ -194,8 +197,37 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
   }, []);
 
   const signalAnswer = (correct) => {
+    if (correct) {
+      // Same confetti engine and palette as StudyQuest's end-of-lesson celebration.
+      // One short burst is enough for a single correct answer.
+      try {
+        void confetti({
+          particleCount: 85,
+          spread: 88,
+          startVelocity: 36,
+          ticks: 115,
+          scalar: 0.92,
+          origin: { x: 0.5, y: 0.7 },
+          colors: ["#fbbf24", "#f97316", "#ec4899", "#8b5cf6", "#22c55e", "#3b82f6"],
+          disableForReducedMotion: true,
+          zIndex: 80,
+        });
+      } catch {
+        // The written confirmation still appears.
+      }
+    }
     if (feedbackMuted) return;
     stopTeacherVoice();
+    if (correct && applauseRef.current) {
+      try {
+        applauseRef.current.currentTime = 0;
+        applauseRef.current.volume = 0.65;
+        void applauseRef.current.play().catch(() => {});
+        return;
+      } catch {
+        // Keep the previous short Web Audio effect as a fallback.
+      }
+    }
     try {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       if (!AudioCtx) return;
@@ -268,6 +300,7 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
 
   return (
     <div className={"mx-auto w-full max-w-2xl space-y-4 " + ink}>
+      <audio ref={applauseRef} src={applauseSound} preload="auto" aria-hidden="true" />
       <header className={card + " space-y-3"}>
         <p className="text-sm font-semibold text-[#0F5132]">Matematik Tahun 1 · Pengembaraan 5 tahap</p>
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -277,6 +310,10 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
             onClick={() => {
               const next = !feedbackMuted;
               setFeedbackMuted(next);
+              if (next && applauseRef.current) {
+                applauseRef.current.pause();
+                applauseRef.current.currentTime = 0;
+              }
               if (next && feedbackContext.current) {
                 const ctx = feedbackContext.current;
                 feedbackContext.current = null;
