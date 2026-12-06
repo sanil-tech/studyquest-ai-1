@@ -35,6 +35,9 @@ import {
 } from "@/services/dskpRegistry";
 import { generateLesson, previewPrompt } from "@/services/aiContentFiller";
 import { isKenaliSifarStory } from "@/lib/kenaliSifarStory";
+import { findPublishedKenaliSifar, getKenaliSifarPath } from "@/lib/kenaliSifarStudentRoute";
+const ZERO_PUBLISHED_SUBJECT = "6a3f275441dc4ee0d0d5abe9";
+const ZERO_PUBLISHED_TOPIC = "6a67751abb108f8219842e83";
 import { validateKenaliSifarDraft } from "@/lib/kenaliSifarDraftValidation";
 import {
   KSSR_MATH_YEARS,
@@ -99,6 +102,8 @@ export default function AdminContentStudio() {
   const [publishProgress, setPublishProgress] = useState(null);
   const [publishVoiceScope, setPublishVoiceScope] = useState("cikgu_aisyah"); // "cikgu_aisyah" | "both"
   const [publishedIds, setPublishedIds] = useState({});
+  const [publishedZero, setPublishedZero] = useState(null);
+  const [publishedZeroState, setPublishedZeroState] = useState("loading");
 
   // Penjana AI Umum (Semua Subjek & Tingkatan)
   const [aiYear, setAiYear] = useState("Tahun 1");
@@ -131,13 +136,26 @@ export default function AdminContentStudio() {
     [allSubtopicsFlat, selectedSubtopicKey]
   );
 
+  const selectedZero = libraryYear === "Tahun 1" && selectedSubtopic?.subtopic_name?.trim().toLowerCase() === "kenali sifar";
+  useEffect(() => {
+    let active = true;
+    base44.entities.Lesson.filter({topic_id: ZERO_PUBLISHED_TOPIC}).then(rows => {
+      if (!active) return;
+      const lesson = findPublishedKenaliSifar(rows,ZERO_PUBLISHED_TOPIC);
+      setPublishedZero(lesson);
+      setPublishedZeroState(lesson ? "available" : "unavailable");
+    }).catch(() => { if (active) setPublishedZeroState("unavailable"); });
+    return () => {active = false;};
+  }, [publishedIds]);
+
   // Topik & subtopik ditapis untuk panel Pustaka KSSR
   const filteredTopics = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return mathTopics
       .map((topic) => {
         const subtopics = topic.subtopics.filter((st) => {
-          const hasLesson = !!(st.curated_lesson || generatedBySubtopic[st.key]);
+          const isPublishedZero = libraryYear === "Tahun 1" && st.subtopic_name?.trim().toLowerCase() === "kenali sifar" && !!publishedZero;
+          const hasLesson = !!(st.curated_lesson || generatedBySubtopic[st.key] || isPublishedZero);
           if (libraryStatusFilter === "ready" && !hasLesson) return false;
           if (libraryStatusFilter === "missing" && hasLesson) return false;
           if (!q) return true;
@@ -151,7 +169,7 @@ export default function AdminContentStudio() {
         return { ...topic, subtopics };
       })
       .filter((topic) => topic.subtopics.length > 0);
-  }, [mathTopics, generatedBySubtopic, libraryStatusFilter, searchQuery]);
+  }, [mathTopics, generatedBySubtopic, libraryStatusFilter, searchQuery, libraryYear, publishedZero]);
 
   // Apabila menukar tahun Pustaka KSSR, pilih subtopik pertama tahun tersebut secara automatik
   const handleSelectLibraryYear = (nextYear) => {
@@ -952,7 +970,7 @@ export default function AdminContentStudio() {
                               const isSelected = selectedSubtopic?.key === st.key;
                               const hasGenerated = !!generatedBySubtopic[st.key];
                               const hasCurated = !!st.curated_lesson;
-                              const isPublished = !!publishedIds[st.key];
+                              const isPublished = !!publishedIds[st.key] || (libraryYear === "Tahun 1" && st.subtopic_name?.trim().toLowerCase() === "kenali sifar" && !!publishedZero);
                               const isBusy = generatingKey === st.key;
 
                               const statusText = isPublished
@@ -1172,6 +1190,15 @@ export default function AdminContentStudio() {
 
         {/* PANEL KANAN: Editor / Pratonton / Persediaan Jana Subtopik Matematik */}
         <section className="lg:col-span-8 space-y-4">
+          {studioMode === "library" && selectedZero && <div className="rounded-2xl border border-[#1F2E29] bg-[#121C19] p-4 text-sm text-[#DCE9E2]">
+            {publishedZero ? <>
+              <p>Kenali Sifar sudah diterbitkan. Draf kerja tidak mengubah versi yang dilihat oleh murid.</p>
+              <a className="mt-2 inline-flex items-center rounded-xl bg-[#0F5132] px-4 py-2 font-semibold text-white"
+                target="_blank" rel="noopener noreferrer" href={getKenaliSifarPath(ZERO_PUBLISHED_SUBJECT,ZERO_PUBLISHED_TOPIC,publishedZero.published_version_id)+"&published_preview=1"}>
+                Lihat Versi Terbitan
+              </a>
+            </> : <p role="status">{publishedZeroState === "loading" ? "Menyemak versi terbitan…" : "Versi terbitan belum dapat disahkan."}</p>}
+          </div>}
           {!activeLesson && studioMode === "library" && selectedSubtopic ? (
             <div className="bg-[#121C19] border border-[#1F2E29] rounded-2xl p-6 sm:p-8 space-y-6">
               <div className="space-y-2 border-b border-[#1F2E29] pb-5">
@@ -1183,8 +1210,7 @@ export default function AdminContentStudio() {
                   {selectedSubtopic.subtopic_name}
                 </h2>
                 <p className="text-sm text-[#B5CCC0] leading-relaxed">
-                  Subtopik ini belum mempunyai modul kandungan. Jana kandungan penuh 8 blok dengan AI
-                  berpandukan spesifikasi DSKP di bawah, kemudian semak dan terbit ke murid.
+                  {selectedZero && publishedZero ? "Tiada draf dalam sesi ini. Gunakan Lihat Versi Terbitan untuk menyemak nota murid, atau jana satu draf baharu." : "Subtopik ini belum mempunyai modul kandungan dalam sesi ini. Jana draf 8 blok dengan AI untuk semakan."}
                 </p>
               </div>
 
@@ -1295,7 +1321,7 @@ export default function AdminContentStudio() {
                         : "text-[#8CA398] hover:text-white"
                     }`}
                   >
-                    <Eye className="w-3.5 h-3.5" /> Pratonton Paparan Murid
+                    <Eye className="w-3.5 h-3.5" /> {isZeroDraft ? "Pratonton Draf" : "Pratonton Paparan Murid"}
                   </button>
                 </div>
 
