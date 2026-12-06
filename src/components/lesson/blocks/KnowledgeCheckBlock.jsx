@@ -54,6 +54,7 @@ function saveSeenIndices(bankId, indices) {
 function shuffleQuestionOptions(q) {
   const indexed = q.options.map((text, idx) => ({
     text,
+    originalIndex: idx,
     isCorrect: idx === q.correctIndex
   }));
   const shuffled = shuffleArray(indexed);
@@ -64,6 +65,7 @@ function shuffleQuestionOptions(q) {
   return {
     ...q,
     options: shuffled.map((item) => item.text),
+    originalOptionIndices: shuffled.map((item) => item.originalIndex),
     correctIndex: newCorrectIndex
   };
 }
@@ -574,7 +576,13 @@ export default function KnowledgeCheckBlock({
 
             <Button
               type="button"
-              onClick={() => onComplete?.({ score })}
+              onClick={() => onComplete?.({
+                score,
+                answers: questions.map((q, i) => ({
+                  question_index: q.origIdx,
+                  option_index: q.originalOptionIndices[answers[i]],
+                })),
+              })}
               className="sm:flex-1 h-12 bg-[#0F5132] hover:bg-[#0B3F27] text-white font-semibold text-sm sm:text-base rounded-xl transition-colors"
             >
               {isCompleted ? "Kuiz Selesai" : "Lihat Keputusan & Ganjaran"}

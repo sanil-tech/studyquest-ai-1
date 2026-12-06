@@ -1,5 +1,5 @@
 // src/pages/LessonPage.jsx
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useEffect, useMemo, useRef } from "react";
 import { useParams, useNavigate, useLocation } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
 import { getActiveStudentId } from "@/lib/rewardSystem";
@@ -69,6 +69,7 @@ export default function LessonPage() {
   const [floatingXp, setFloatingXp] = useState(false);
   const [showCelebration, setShowCelebration] = useState(false);
   const [progressSaveError, setProgressSaveError] = useState(null);
+  const savingQAScore = useRef(false);
 
   // AI Tutor State
   const [tutorContext, setTutorContext] = useState(null);
@@ -455,26 +456,44 @@ export default function LessonPage() {
                 setProgressSaveError("Jawab dan hantar kuiz dahulu sebelum menamatkan pelajaran.");
                 return;
               }
+              if (savingQAScore.current) return;
+              savingQAScore.current = true;
               try {
-                const studentId = currentUser.id;
                 const lessonId = v2LessonData.lesson_id;
                 if (!lessonId) throw new Error("Lesson ID missing");
-                const existing = await base44.entities.LessonProgress.filter({
-                  student_id: studentId, lesson_id: lessonId,
-                });
-                const data = { completion_status: "completed", score, completed_at: new Date().toISOString() };
-                if (existing?.[0]?.id) {
-                  await base44.entities.LessonProgress.update(existing[0].id, data);
-                } else {
-                  await base44.entities.LessonProgress.create({
-                    student_id: studentId, lesson_id: lessonId, sp_code: "1.2.1", ...data,
+                if (lessonId === "6b151e9049bd8e176fb53bb2") {
+                  const token = getChildSessionToken();
+                  if (!token) {
+                    setProgressSaveError("Sesi PIN tamat. Log masuk semula sebagai murid.");
+                    return;
+                  }
+                  if (!Array.isArray(result?.answers)) throw new Error("Quiz answers missing");
+                  const res = await base44.functions.invoke("saveKenaliSifarProgressQA", {
+                    lesson_id: lessonId, lesson_version_id: packageData.version.id,
+                    child_session_token: token, answers: result.answers,
                   });
+                  if (!res?.data?.success || res.data.score !== score) throw new Error("Verified score mismatch");
+                } else {
+                  const studentId = currentUser.id;
+                  const existing = await base44.entities.LessonProgress.filter({
+                    student_id: studentId, lesson_id: lessonId,
+                  });
+                  const data = { completion_status: "completed", score, completed_at: new Date().toISOString() };
+                  if (existing?.[0]?.id) {
+                    await base44.entities.LessonProgress.update(existing[0].id, data);
+                  } else {
+                    await base44.entities.LessonProgress.create({
+                      student_id: studentId, lesson_id: lessonId, sp_code: "1.2.1", ...data,
+                    });
+                  }
                 }
               } catch {
                 setProgressSaveError("Keputusan belum disimpan. Cuba tekan Tamat sekali lagi. Jika masih gagal, maklumkan kepada guru.");
                 return;
+              } finally {
+                savingQAScore.current = false;
               }
-              await processReward(currentUser.id, {
+              if (v2LessonData.lesson_id !== "6b151e9049bd8e176fb53bb2") await processReward(currentUser.id, {
                 activityType: "lesson_complete",
                 referenceId: `${topicId}_v2_${v2LessonData.lesson_id}`,
                 referenceName: "Misi Kenali Sifar",
