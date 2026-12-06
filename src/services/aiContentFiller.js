@@ -409,6 +409,10 @@ export function buildContentFillPrompt(metadata) {
   const officialSpText = sp_description || focusSubtopic;
   const isYearOneMath = isMath && /^tahun\s+1$/i.test(String(grade).trim());
   const yearOneTeacherChecks = isYearOneMath ? YEAR_ONE_TEACHER_CHECKS : "";
+  const zeroSceneBrief =
+    isYearOneMath && sp_code === "1.2.1" && /^kenali\s+sifar$/i.test(String(focusSubtopic).trim())
+      ? "ADEGAN WAJIB KENALI SIFAR: Aina di kiri dengan tepat lima biji epal merah di dalam bakul. Adam di kanan dengan sebuah bakul yang masih kelihatan dan langsung tiada epal. Tiada epal di tangan atau di luar bakul. Selaraskan image_prompt_schema (Aina count: 5; Adam objek epal count: 0), tetapi jangan dedahkan bilangan dalam teks pembuka, narasi atau cabaran sebelum murid melihat rajah. Tanya bilangan epal di dalam bakul Adam. Gambar katalog tidak digunakan untuk mengira."
+      : "";
 
   const widgetSeedSchema = getWidgetSeedSchema(widget_type);
   const widgetSchemaStr = widgetSeedSchema
@@ -496,6 +500,7 @@ ${pedagogyBlock}
 ${ageGuidanceBlock}
 ${mathVisualSection}
 ${yearOneTeacherChecks}
+${zeroSceneBrief}
 
 PULANGKAN OBJEK JSON YANG SAH SAHAJA (tiada teks pengenalan, tiada blok markdown).
 Struktur JSON WAJIB menepati skema tepat berikut:
