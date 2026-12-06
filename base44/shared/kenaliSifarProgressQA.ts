@@ -55,7 +55,18 @@ export async function persistKenaliSifarQA(db: any, studentId: string, input: an
   if (score === null) return { status: 422 } as const;
   const scope = { student_id: studentId, lesson_id: lesson.id };
   onStage('lookup-progress');
-  const existing = await db.LessonProgress.filter(scope);
+  let existing;
+  try {
+    existing = await db.LessonProgress.filter(scope);
+  } catch (error) {
+    const e = error as { status?: number; response?: { status?: number } };
+    if ((e?.status ?? e?.response?.status) !== 400) throw error;
+    // The legacy attributes schema rejects custom filters. Only after verifying
+    // the exact Test-only lesson and synthetic pupil, probe at most two rows.
+    // Fail closed if the QA table is not empty or owned entirely by this fixture.
+    onStage('lookup-isolated-fixture');
+    existing = await db.LessonProgress.list('-created_date', 2, 0);
+  }
   if (!Array.isArray(existing) || existing.length > 1 || existing.some((row: any) =>
     row.student_id !== studentId || row.lesson_id !== lesson.id || !row.id)) throw new Error('Unexpected progress rows');
   if (existing[0]?.completion_status === 'completed' && existing[0]?.score === score) return { score } as const;

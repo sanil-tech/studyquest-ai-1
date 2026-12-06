@@ -49,3 +49,19 @@ Deno.test('never write for a different student, lesson, stale or draft version',
   assert.deepEqual(await persistKenaliSifarQA(db,QA_STUDENT,body),{status:403});
   assert.equal(row.length,0);
 });
+
+Deno.test('legacy filter fallback writes only for the isolated fixture',async()=>{
+  const {db,row}=fixture();
+  db.LessonProgress.filter=async()=>{throw {status:400};};
+  const fallback = Object.assign(db.LessonProgress,{
+    list: async (sort: string, limit: number) => {
+      assert.equal(sort,'-created_date'); assert.equal(limit,2); return row;
+    }
+  });
+  assert.deepEqual(await persistKenaliSifarQA({...db,LessonProgress:fallback},QA_STUDENT,body),{score:10});
+  assert.deepEqual(await persistKenaliSifarQA({...db,LessonProgress:fallback},QA_STUDENT,body),{score:10});
+  assert.equal(row.length,1);
+  row[0].student_id='different';
+  await assert.rejects(()=>persistKenaliSifarQA({...db,LessonProgress:fallback},QA_STUDENT,body),/Unexpected progress rows/);
+  assert.equal(row.length,1);
+});
