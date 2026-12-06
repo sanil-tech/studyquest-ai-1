@@ -53,7 +53,9 @@ export default function LessonPage() {
   const navigate = useNavigate();
   const location = useLocation();
   const searchParams = new URLSearchParams(location.search);
-  const isPreviewMode = searchParams.get("preview") === "true";
+  const isDraftPreview = searchParams.get("preview") === "true";
+  const isPublishedPreview = searchParams.get("published_preview") === "1";
+  const isPreviewMode = isDraftPreview || isPublishedPreview;
   const previewVersionId = searchParams.get("lesson_version_id") || searchParams.get("versionId");
   const devSample = searchParams.get("devSample");
   const isKenaliSifarRoute = searchParams.get("module") === "kenali-sifar";
@@ -108,7 +110,7 @@ export default function LessonPage() {
         const res = await base44.functions.invoke("getLearningPackage", {
           topic_id: topicId,
           subject_id: subjectId,
-          preview: isPreviewMode,
+          preview: isDraftPreview && !isPublishedPreview,
           lesson_version_id: previewVersionId,
           child_session_token: getChildSessionToken() || undefined,
         });
@@ -140,7 +142,7 @@ export default function LessonPage() {
 
     loadPackage();
     return () => { isMounted = false; };
-  }, [subjectId, topicId, devSample, isPreviewMode, previewVersionId, isKenaliSifarRoute, retryCount]);
+  }, [subjectId, topicId, devSample, isDraftPreview, isPublishedPreview, previewVersionId, isKenaliSifarRoute, retryCount]);
 
   // Extract ordered blocks
   const sortedBlocks = useMemo(() => {
@@ -185,6 +187,7 @@ export default function LessonPage() {
     // Reconstruct a lesson object compatible with LessonShellRenderer (preserving block_order!)
     return {
       lesson_id: packageData.lesson?.id,
+      lesson_version_id: packageData.version?.id,
       meta: {
         subject: packageData.curriculum_context?.subject_name || "",
         grade: packageData.curriculum_context?.form_level || "",
@@ -428,7 +431,7 @@ export default function LessonPage() {
       <div className="min-h-screen bg-[#F7F5EE] text-[#14261D] pb-16">
         {isPreviewMode && (
           <div className="bg-[#FDF6EA] border-b border-[#ECCFA0] text-[#8F5312] px-4 py-2.5 font-semibold text-xs text-center w-full">
-            Mod Pratonton Admin — Pelajaran belum diterbitkan. Simpanan & XP dinyahaktifkan.
+            {isPublishedPreview ? "Versi terbitan · Paparan murid (baca sahaja)" : "Mod Pratonton Admin — Draf. Simpanan & XP dinyahaktifkan."}
           </div>
         )}
         <div className="max-w-3xl mx-auto px-4 pt-5 pb-2">
@@ -525,7 +528,7 @@ export default function LessonPage() {
                   if (existingProg && existingProg.length > 0) {
                     await base44.entities.LessonProgress.update(existingProg[0].id, {
                       completion_status: "completed",
-                      score: result?.score ?? existingProg[0].score ?? 100,
+                      ...(result?.activityType === "lesson_reinforcement" ? {} : { score: result?.score ?? existingProg[0].score ?? 100 }),
                       completed_at: nowIso,
                     }).catch(() => {});
                   } else {
@@ -534,7 +537,7 @@ export default function LessonPage() {
                       lesson_id: lessonId,
                       sp_code: packageData?.lesson?.sp_code || "",
                       completion_status: "completed",
-                      score: result?.score ?? 100,
+                      ...(result?.activityType === "lesson_reinforcement" ? {} : { score: result?.score ?? 100 }),
                       completed_at: nowIso,
                     }).catch(() => {});
                   }
