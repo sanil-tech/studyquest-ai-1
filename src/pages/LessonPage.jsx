@@ -94,7 +94,7 @@ export default function LessonPage() {
       try {
         setLoading(true);
 
-        if (devSample) {
+        if (devSample && !isKenaliSifarRoute) {
           const sampleData = getSampleKSSRLesson(devSample);
           if (isMounted) setPackageData(sampleData);
           return;
