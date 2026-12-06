@@ -94,6 +94,7 @@ export default function LessonShellRenderer({
   const [completedBlocks, setCompletedBlocks] = useState(new Set());
   const [totalXpEarned, setTotalXpEarned] = useState(0);
   const [totalCoinsEarned, setTotalCoinsEarned] = useState(0);
+  const [quizScore, setQuizScore] = useState(null);
   const { voiceId, setVoiceId } = useTeacherVoice();
 
   const blocks = useMemo(() => lessonShell?.blocks || [], [lessonShell]);
@@ -119,6 +120,7 @@ export default function LessonShellRenderer({
     setCompletedBlocks(new Set());
     setTotalXpEarned(0);
     setTotalCoinsEarned(0);
+    setQuizScore(null);
     stopTeacherVoice();
   }, [lessonIdentity]);
 
@@ -146,8 +148,12 @@ export default function LessonShellRenderer({
   }, [currentStage, blocksByType]);
 
   const handleCompleteBlock = useCallback(
-    (block) => {
+    (block, result) => {
       if (!block) return;
+      if (block.block_type === "KNOWLEDGE_CHECK" && Number.isInteger(result?.score) &&
+          result.score >= 0 && result.score <= 100) {
+        setQuizScore(result.score);
+      }
       const order = block.block_order;
       const isAlreadyCompleted = completedBlocks.has(order);
 
@@ -173,7 +179,8 @@ export default function LessonShellRenderer({
             totalXp: totalXpEarned,
             totalCoins: totalCoinsEarned,
             completedCount: completedBlocks.size + (isAlreadyCompleted ? 0 : 1),
-            totalBlocks: blocks.length
+            totalBlocks: blocks.length,
+            score: quizScore
           });
         }
         return;
@@ -194,6 +201,7 @@ export default function LessonShellRenderer({
       blocks.length,
       onBlockComplete,
       onLessonComplete,
+      quizScore,
       totalXpEarned,
       totalCoinsEarned
     ]
@@ -357,7 +365,7 @@ export default function LessonShellRenderer({
               studentName={studentName}
               ageTier={ageTier}
               isCompleted={isCompleted}
-              onComplete={() => handleCompleteBlock(block)}
+              onComplete={(result) => handleCompleteBlock(block, result)}
               onMistake={onMistake}
             />
           );
