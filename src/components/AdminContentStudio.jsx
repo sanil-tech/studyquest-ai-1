@@ -34,6 +34,8 @@ import {
   getTaxonomySPs
 } from "@/services/dskpRegistry";
 import { generateLesson, previewPrompt } from "@/services/aiContentFiller";
+import { isKenaliSifarStory } from "@/lib/kenaliSifarStory";
+import { validateKenaliSifarDraft } from "@/lib/kenaliSifarDraftValidation";
 import {
   KSSR_MATH_YEARS,
   buildSubtopicKey,
@@ -523,6 +525,20 @@ export default function AdminContentStudio() {
   const handlePublishLesson = async () => {
     if (!activeLesson) return;
 
+    const meta = activeLesson.meta || activeLesson.metadata || {};
+    const strictZero = isKenaliSifarStory(meta);
+    if (strictZero) {
+      const gate = validateKenaliSifarDraft(activeLesson);
+      if (!gate.valid) {
+        toast({
+          title: "Penerbitan Kenali Sifar disekat",
+          description: gate.errors.slice(0, 3).join(" "),
+          variant: "destructive",
+        });
+        return;
+      }
+    }
+
     if (activeLesson.is_fallback) {
       toast({
         title: "Penerbitan Disekat (Templat Luar Talian)",
@@ -533,7 +549,6 @@ export default function AdminContentStudio() {
       return;
     }
 
-    const meta = activeLesson.meta || activeLesson.metadata || {};
     setIsPublishing(true);
     setPublishProgress({
       completed: 0,
@@ -553,7 +568,8 @@ export default function AdminContentStudio() {
       const spCode = meta.sp_code || "1.1.1";
       const targetTp = meta.tp_level || meta.target_tp || "TP3";
 
-      const existingPublishedManifest = await fetchExistingPublishedManifest(base44, spCode);
+      // Kenali Sifar shares its SP with siblings. Do not query older audio by SP alone.
+      const existingPublishedManifest = strictZero ? {} : await fetchExistingPublishedManifest(base44, spCode);
       const targetVoices =
         publishVoiceScope === "both" ? ["cikgu_aisyah", "cikgu_hakim"] : ["cikgu_aisyah"];
 
@@ -623,7 +639,7 @@ export default function AdminContentStudio() {
 
       const pubRes = await base44.functions.invoke("publishLessonVersion", {
         lesson_version_id: saveData.lesson_version_id,
-        force_publish: true
+        force_publish: !strictZero
       });
       const pubData = pubRes?.data;
 
@@ -670,6 +686,8 @@ export default function AdminContentStudio() {
   };
 
   const activeMeta = activeLesson?.meta || activeLesson?.metadata || {};
+  const isZeroDraft = isKenaliSifarStory(activeMeta);
+  const zeroValidation = isZeroDraft ? validateKenaliSifarDraft(activeLesson) : null;
   const activePubKey =
     activeLesson?.subtopic_key ||
     (activeMeta.grade && activeMeta.topic && activeMeta.subtopic
@@ -739,7 +757,8 @@ export default function AdminContentStudio() {
           <button
             type="button"
             onClick={handlePublishLesson}
-            disabled={isPublishing || !activeLesson}
+            disabled={isPublishing || !activeLesson || (isZeroDraft && !zeroValidation?.valid)}
+            title={isZeroDraft && !zeroValidation?.valid ? "Draf mesti melepasi tapisan Kenali Sifar." : undefined}
             className="px-4 py-2 rounded-xl bg-[#0F5132] hover:bg-[#146C43] disabled:opacity-45 text-white text-xs font-semibold flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
           >
             {isPublishing ? (
@@ -1314,10 +1333,21 @@ export default function AdminContentStudio() {
                       Amaran: Perkhidmatan AI Luar Talian — Ini ialah templat draf asas.
                     </p>
                     <p className="leading-relaxed">
-                      Untuk mengelakkan nota tidak lengkap diterbitkan kepada murid, sila sunting teks &amp; soalan kuiz dahulu kemudian klik &ldquo;Simpan Draf&rdquo;, atau pilih modul kurasi daripada Pustaka KSSR.
+                      {isZeroDraft
+                        ? "Templat ini tidak boleh diterbitkan. Jana semula sehingga draf Kenali Sifar melepasi tapisan."
+                        : <>Untuk mengelakkan nota tidak lengkap diterbitkan kepada murid, sila sunting teks &amp; soalan kuiz dahulu kemudian klik &ldquo;Simpan Draf&rdquo;, atau pilih modul kurasi daripada Pustaka KSSR.</>}
                     </p>
                   </div>
                 </div>
+              )}
+
+              {isZeroDraft && zeroValidation && !zeroValidation.valid && (
+                <section role="status" className="p-4 rounded-xl bg-[#2A1D12] border border-[#7C4A1F] text-xs text-[#F5D3A8]">
+                  <p className="font-bold">Belum boleh diterbitkan: tapisan Kenali Sifar</p>
+                  <ul className="list-disc pl-4 mt-2 space-y-1">
+                    {zeroValidation.errors.slice(0, 8).map((error, i) => <li key={i}>{error}</li>)}
+                  </ul>
+                </section>
               )}
 
               {workspaceView === "editor" ? (
@@ -1325,11 +1355,12 @@ export default function AdminContentStudio() {
                   lesson={activeLesson}
                   onChange={handleActiveLessonChange}
                   onSave={(saved) => {
-                    const cleaned = { ...saved, is_fallback: false };
+                    // Saving local edits does not prove that a Kenali Sifar template passed validation.
+                    const cleaned = isZeroDraft ? saved : { ...saved, is_fallback: false };
                     handleActiveLessonChange(cleaned);
                     toast({
-                      title: "Draf Disimpan",
-                      description: "Perubahan nota, aktiviti dan kuiz telah dikemas kini."
+                      title: isZeroDraft ? "Draf dikemas kini dalam sesi ini" : "Draf Disimpan",
+                      description: isZeroDraft ? "Draf belum diterbitkan. Menyimpan suntingan tidak mengetepikan tapisan." : "Perubahan nota, aktiviti dan kuiz telah dikemas kini."
                     });
                   }}
                 />
@@ -1339,6 +1370,7 @@ export default function AdminContentStudio() {
                     key={activeLesson?.id || activeMeta.sp_code}
                     lessonShell={activeLesson}
                     studentName="Aiman"
+                    enableVisualDiagnostics={isZeroDraft}
                     onLessonComplete={() => {
                       toast({
                         title: "Pratonton Selesai",

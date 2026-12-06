@@ -11,6 +11,49 @@ import { createClientFromRequest } from "npm:@base44/sdk@0.8.40";
 import { evaluateLessonCompleteness } from "../../shared/lessonCompletenessEvaluator.ts";
 import { requireRole } from "../../shared/authGuard.ts";
 
+const zeroNormalize = (value: unknown) => String(value ?? "").trim().toLowerCase().replace(/\s+/g, " ");
+
+function validStoredZeroBank(blocks: any[], questions: any[]): boolean {
+  // This pilot uses eight interactive blocks, not the general library's video/teacher-guide package.
+  const required = ["STORY_HOOK","LEARNING_OBJECTIVE","CONCEPT_CPA","WORKED_EXAMPLE",
+    "INTERACTIVE_PRACTICE","KNOWLEDGE_CHECK","KEY_TAKEAWAY","MISSION_COMPLETE"];
+  if (!required.every(type => blocks.filter(b => b.block_type === type).length === 1)) return false;
+  const data = (type: string) => {
+    const b = blocks.find(x => x.block_type === type);
+    return b?.payload || b?.content || {};
+  };
+  const story = data("STORY_HOOK");
+  const cpa = data("CONCEPT_CPA");
+  const practice = data("INTERACTIVE_PRACTICE");
+  const flashcards = data("KEY_TAKEAWAY").flashcards;
+  if (zeroNormalize(story.story_text) !== "di beranda rumah, aina dan adam meletakkan bakul masing-masing di atas meja. adam menjenguk ke dalam bakulnya." ||
+    zeroNormalize(story.help_continuation) !== "berapakah bilangan epal di dalam bakul adam?" ||
+    !!zeroNormalize(story.image_url) ||
+    !zeroNormalize(data("LEARNING_OBJECTIVE").i_can_statement) ||
+    !["concrete","pictorial","abstract"].every(phase => zeroNormalize(cpa[phase]?.explanation)) ||
+    !zeroNormalize(data("WORKED_EXAMPLE").problem_statement) ||
+    !zeroNormalize(practice.instruction) || !Array.isArray(practice.seed_data?.items) ||
+    practice.seed_data.items.length < 4 ||
+    !Array.isArray(flashcards) || flashcards.length !== 3) return false;
+  const quizBlocks = blocks.filter(b => b.block_type === "KNOWLEDGE_CHECK");
+  if (quizBlocks.length !== 1 || questions.length !== 10) return false;
+  const quiz = quizBlocks[0].payload || quizBlocks[0].content;
+  const entries = quiz?.questions;
+  if (!Array.isArray(entries) || entries.length !== 10) return false;
+  const stems = new Set<string>();
+  return entries.every(q => {
+    const stem = zeroNormalize(q?.question || q?.question_text || q?.stem);
+    const options = Array.isArray(q?.options) ? q.options.map(zeroNormalize) : [];
+    const answer = q?.correct_index;
+    if (!stem || /^soalan\s*\d+$/.test(stem) || stems.has(stem) ||
+      options.length !== 4 || options.some((o: string) => !o || /^pilihan\s*(?:[a-d]|[1-4])$/.test(o)) ||
+      new Set(options).size !== 4 || !Number.isInteger(answer) || answer < 0 || answer > 3 ||
+      !zeroNormalize(q?.explanation)) return false;
+    stems.add(stem);
+    return true;
+  });
+}
+
 export default async function(req: Request): Promise<Response> {
   try {
     const base44 = createClientFromRequest(req);
@@ -35,8 +78,30 @@ export default async function(req: Request): Promise<Response> {
       return Response.json({ success: false, error: "LessonVersion tidak dijumpai." }, { status: 404 });
     }
 
-    // 3. Validate publishing readiness (mandatory minimum requirements, bypassable via force_publish)
-    if (!publishingReadiness.isReadyToPublish && !body.force_publish) {
+    // The Kenali Sifar pilot cannot use force_publish to bypass validation.
+    let strictZero = false;
+    if (zeroNormalize(lessonVersion.sp_code) === "1.2.1" && /^(?:tahun\s*)?1$/.test(zeroNormalize(lessonVersion.year_level))) {
+      if (!lessonId) return Response.json({ success: false, error: "Rekod pelajaran induk tidak dijumpai." }, { status: 400 });
+      const lesson = await base44.asServiceRole.entities.Lesson.get(lessonId);
+      strictZero = zeroNormalize(lesson?.subject_name) === "matematik" &&
+        /(?:^|[–—-]\s*)kenali sifar(?:\s*\(1\.2\.1\))?$/.test(zeroNormalize(lesson?.topic_name || lesson?.title));
+      if (strictZero) {
+        const [blocks, bank] = await Promise.all([
+          base44.asServiceRole.entities.LessonBlock.filter({ lesson_version_id }),
+          base44.asServiceRole.entities.QuestionBank.filter({ lesson_version_id }),
+        ]);
+        if (!validStoredZeroBank(blocks, bank)) {
+          return Response.json({
+            success: false,
+            error: "Pakej Kenali Sifar belum lulus. Semak lapan blok, cerita yang diluluskan, latihan, tiga kad imbas dan 10 soalan yang sah.",
+          }, { status: 400 });
+        }
+      }
+    }
+    const allowForce = !!body.force_publish && !strictZero;
+
+    // 3. Validate publishing readiness
+    if (!strictZero && !publishingReadiness.isReadyToPublish && !allowForce) {
       return Response.json(
         {
           success: false,
@@ -56,7 +121,7 @@ export default async function(req: Request): Promise<Response> {
 
     // QUALITY SHIELD CHECK: Enforce Quality Score >= 80 (Good / Excellent tier) for DSKP publishing
     const qualityScore = lessonVersion.quality_score || 0;
-    if (qualityScore > 0 && qualityScore < 80 && !body.force_publish) {
+    if (qualityScore > 0 && qualityScore < 80 && !allowForce) {
       return Response.json(
         {
           success: false,
@@ -70,7 +135,7 @@ export default async function(req: Request): Promise<Response> {
 
     // PREVIEW APPROVAL SHIELD CHECK: Enforce preview approval (preview_status === APPROVED) before publishing
     const previewStatus = lessonVersion.preview_status || "NOT_VIEWED";
-    if (previewStatus !== "APPROVED" && !body.force_publish) {
+    if (previewStatus !== "APPROVED" && !allowForce) {
       return Response.json(
         {
           success: false,

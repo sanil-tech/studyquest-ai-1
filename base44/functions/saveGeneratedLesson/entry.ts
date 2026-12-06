@@ -47,6 +47,148 @@ function normalizeBlockType(rawType?: string): string {
   return VALID_BLOCK_TYPES.has(bt) ? bt : "TEXT_MARKDOWN";
 }
 
+
+const IDENTITY_PAGE_SIZE = 200;
+const IDENTITY_MAX_PAGES = 100;
+
+function canonicalName(value: unknown): string {
+  return String(value ?? "").normalize("NFKC").trim().replace(/\s+/g, " ").toLocaleLowerCase("ms");
+}
+
+function canonicalDisplayName(value: unknown): string {
+  return canonicalName(value).replace(/\s*[–—]\s*/g, " — ");
+}
+
+function canonicalYear(value: unknown): string {
+  const match = canonicalName(value).match(/^(tahun|year|y|tingkatan|form|f)\s*([1-6])$/);
+  if (!match) return "";
+  const level = (["tahun", "year", "y"].includes(match[1]) ? "Tahun " : "Tingkatan ") + match[2];
+  return VALID_FORM_LEVELS.has(level) ? level : "";
+}
+
+class IdentityError extends Error {
+  constructor(message: string, readonly status = 409) {
+    super(message);
+  }
+}
+
+async function allIdentityRows(fetchPage: (skip: number) => Promise<any[]>): Promise<any[]> {
+  const rows: any[] = [];
+  const ids = new Set<string>();
+  for (let page = 0; page < IDENTITY_MAX_PAGES; page++) {
+    const batch = await fetchPage(page * IDENTITY_PAGE_SIZE);
+    if (!Array.isArray(batch)) throw new Error("Carian identiti pelajaran tidak memulangkan senarai.");
+    for (const row of batch) {
+      if (!row?.id || ids.has(row.id)) throw new IdentityError("Carian identiti memulangkan rekod bertindih.");
+      ids.add(row.id);
+      rows.push(row);
+    }
+    if (batch.length < IDENTITY_PAGE_SIZE) return rows;
+  }
+  throw new IdentityError("Carian identiti terlalu besar; simpanan disekat untuk elak rekod bertindih.");
+}
+
+async function getIdentityRecord(entity: any, id: string): Promise<any> {
+  try {
+    return await entity.get(id);
+  } catch (error: any) {
+    if (Number(error?.response?.status ?? error?.status ?? error?.statusCode) === 404) return null;
+    throw error;
+  }
+}
+
+async function readTopicYear(topic: any, getLevel: (id: string) => Promise<any>): Promise<string> {
+  const formYear = canonicalYear(topic?.form_level);
+  if (!topic?.level_id) return formYear;
+  const level = await getLevel(topic.level_id);
+  const linkedYear = canonicalYear(level?.name) || canonicalYear(level?.short_label);
+  if ((formYear && linkedYear && formYear !== linkedYear) || !linkedYear) return "";
+  return linkedYear;
+}
+
+function chooseLessonIdentity(
+  rows: any[],
+  { subjectName, topicName, subtopicName, targetDisplayName, subtopicId, spCode }: {
+    subjectName: string; topicName: string; subtopicName: string; targetDisplayName: string; subtopicId: string; spCode: string;
+  }
+): any {
+  const display = canonicalDisplayName(targetDisplayName);
+  const scopedPrefix = canonicalDisplayName(topicName) + " — ";
+  const exact = rows.filter((row) => canonicalDisplayName(row.topic_name) === display);
+  const linked = subtopicId ? rows.filter((row) => row.subtopic_id === subtopicId) : [];
+  const combined = [...new Map([...linked, ...exact].map((row) => [row.id, row])).values()];
+  if (combined.length > 1) {
+    throw new IdentityError("Lebih daripada satu rekod pelajaran sepadan. Semak rekod sebelum menyimpan.");
+  }
+  const matched = combined[0];
+  if (matched) {
+    if ((matched.subject_name && canonicalName(matched.subject_name) !== canonicalName(subjectName)) ||
+        (matched.subtopic_id && matched.subtopic_id !== subtopicId) ||
+        (matched.subtopic_id && !subtopicName) ||
+        (matched.subtopic_id === subtopicId && subtopicId &&
+          canonicalDisplayName(matched.topic_name).startsWith(scopedPrefix) &&
+          canonicalDisplayName(matched.topic_name) !== display)) {
+      throw new IdentityError("Rekod pelajaran sepadan mempunyai identiti subjek atau subtopik bercanggah.");
+    }
+    return matched;
+  }
+
+  // An old, unlinked row sharing the SP but lacking the composite name is
+  // ambiguous. Never attach a new version to it or silently create a duplicate.
+  const ambiguousLegacy = !!subtopicName && rows.some((row) => {
+    if (row.subtopic_id) return false;
+    const name = canonicalDisplayName(row.topic_name);
+    const sameSp = !!spCode && canonicalName(row.sp_code) === canonicalName(spCode);
+    return name === canonicalDisplayName(subtopicName) ||
+      ((!name || sameSp) && !name.startsWith(scopedPrefix));
+  });
+  if (ambiguousLegacy) {
+    throw new IdentityError("Rekod lama tidak mengenal pasti subtopik dengan jelas. Semak rekod sebelum menyimpan.");
+  }
+  return null;
+}
+
+function validateKenaliSifarPackage(pkg: any): void {
+  if (pkg.is_fallback || pkg.lesson?.is_fallback || pkg.lesson?.metadata?.is_fallback || pkg.lesson?.meta?.is_fallback) {
+    throw new IdentityError("Draf luar talian Kenali Sifar tidak boleh disimpan untuk terbitan.", 422);
+  }
+  const blocks = pkg.version === "2.0" || pkg.lesson?.blocks ? pkg.lesson?.blocks || pkg.blocks : null;
+  const quizBlocks = Array.isArray(blocks)
+    ? blocks.filter((block) => ["QUIZ", "KNOWLEDGE_CHECK"].includes(String(block?.block_type || block?.type || "").toUpperCase()))
+    : [];
+  const persistedQuizPayload = quizBlocks[0]?.content || quizBlocks[0]?.payload || quizBlocks[0];
+  const questions = persistedQuizPayload?.questions;
+  const extras = (Array.isArray(pkg.quiz?.questions) && pkg.quiz.questions.length > 0) ||
+    (Array.isArray(pkg.assessments) && pkg.assessments.some((assessment: any) => Array.isArray(assessment?.questions) && assessment.questions.length > 0));
+  if (extras || quizBlocks.length !== 1 || !Array.isArray(questions) || questions.length !== 10) {
+    throw new IdentityError("Kenali Sifar mesti mempunyai tepat 10 soalan dalam satu blok kuiz.", 422);
+  }
+
+  for (let index = 0; index < questions.length; index++) {
+    const question = questions[index];
+    const stem = question?.stem || question?.question_text || question?.question;
+    const values = Array.isArray(question?.options) ? question.options.map((option: any) =>
+      typeof option === "string" ? option : option?.text || option?.option_text,
+    ) : [];
+    const options = values.map((value: unknown) => typeof value === "string" ? canonicalName(value) : "");
+    const answer = question?.correct_index;
+    const explanation = question?.explanation;
+    if (typeof stem !== "string" || !stem.trim() || options.length !== 4 ||
+        options.some((option: string) => !option) || new Set(options).size !== 4 ||
+        !Number.isInteger(answer) || answer < 0 || answer >= options.length ||
+        typeof explanation !== "string" || !explanation.trim()) {
+      throw new IdentityError(`Soalan Kenali Sifar ${index + 1} perlu ada teks, empat pilihan unik, indeks jawapan sah dan penerangan.`, 422);
+    }
+    // The persisted records otherwise prioritize alternate answer aliases.
+    const storedAnswer = question.correct_answer || question.answer || question.correctAnswer;
+    if (storedAnswer !== undefined && storedAnswer !== null && storedAnswer !== "" &&
+        canonicalName(storedAnswer) !== canonicalName(String.fromCharCode(65 + answer)) &&
+        canonicalName(storedAnswer) !== options[answer]) {
+      throw new IdentityError(`Jawapan bagi soalan Kenali Sifar ${index + 1} bercanggah dengan indeks pilihan.`, 422);
+    }
+  }
+}
+
 export default async function(req: Request): Promise<Response> {
   let step = "INITIALIZATION";
   try {
@@ -70,6 +212,7 @@ export default async function(req: Request): Promise<Response> {
       sk_code,
       target_tp,
       topic_id: providedTopicId,
+      subtopic_id: providedSubtopicId,
       package: rawPkg
     } = body;
 
@@ -88,91 +231,120 @@ export default async function(req: Request): Promise<Response> {
     }
 
     const db = base44.asServiceRole;
-    const subjectName = String(subject || pkg.subject || "Matematik").trim();
-    const yearLevel = String(year_level || year || pkg.year_level || pkg.grade || "Tahun 1").trim();
-    const topicName = String(topic || pkg.topic || "Pelajaran AI").trim();
-    const skCode = String(sk_code || pkg.sk_code || pkg.lesson?.metadata?.sk_code || pkg.lesson?.meta?.sk_code || "").trim();
-    const spCode = String(sp_code || pkg.sp_code || pkg.lesson?.metadata?.sp_code || pkg.lesson?.meta?.sp_code || "").trim();
-    const lessonTitle = String(pkg.title || pkg.lesson?.title || `Pelajaran ${subjectName}: ${topicName}`).trim();
+    const metadata = pkg.lesson?.metadata || pkg.lesson?.meta || pkg.metadata || pkg.meta || {};
+    const subjectName = String(subject || pkg.subject || metadata.subject || "").trim();
+    const yearLevel = canonicalYear(year_level || year || pkg.year_level || pkg.grade || metadata.year_level || metadata.grade);
+    const topicName = String(topic || pkg.topic || metadata.topic || "").trim();
+    const subtopicName = String(subtopic || pkg.subtopic || metadata.subtopic || metadata.subtopic_name || "").trim();
+    const skCode = String(sk_code || pkg.sk_code || metadata.sk_code || "").trim();
+    const spCode = String(sp_code || pkg.sp_code || metadata.sp_code || "").trim();
+    const lessonTitle = String(pkg.title || pkg.lesson?.title || subtopicName || topicName).trim();
     const curriculumRaw = String(curriculum || curriculum_type || pkg.admin_metadata?.curriculum || "KSSR Semakan").toUpperCase();
     const curriculumType = curriculumRaw.includes("KSSM") ? "KSSM" : "KSSR_SEMAKAN";
     const educationStage = yearLevel.startsWith("Tingkatan") || curriculumType === "KSSM" ? "SECONDARY" : "PRIMARY";
 
-    // 2. Resolve or create Subject & Topic so Lesson always has a valid required topic_id
+    step = "VALIDATE_LESSON_IDENTITY";
+    if (!subjectName || !yearLevel || !topicName) {
+      throw new IdentityError("Nama subjek, tahun atau tingkatan, dan topik mesti dinyatakan dengan jelas.", 400);
+    }
+    if (yearLevel === "Tahun 1" && canonicalName(subjectName) === "matematik" &&
+        canonicalName(spCode) === "1.2.1" &&
+        /^(?:nombor\s+hingga\s+100\s*[:–—-]\s*)?kenali\s+sifar(?:\s*(?:[:–—-].*|\(1\.2\.1\)))?$/.test(canonicalName(subtopicName))) {
+      step = "VALIDATE_KENALI_SIFAR";
+      validateKenaliSifarPackage(pkg);
+    }
+
     step = "RESOLVE_SUBJECT_AND_TOPIC";
+    const levelById = new Map<string, Promise<any>>();
+    const getLevel = (id: string) => {
+      if (!levelById.has(id)) levelById.set(id, getIdentityRecord(db.entities.Level, id));
+      return levelById.get(id)!;
+    };
+
     let subjectId = "";
-    let topicId = providedTopicId ? String(providedTopicId).trim() : "";
+    let topicId = String(providedTopicId || "").trim();
+    const explicitSubtopicId = String(providedSubtopicId || pkg.subtopic_id || metadata.subtopic_id || "").trim();
+    const explicitSubtopic = explicitSubtopicId
+      ? await getIdentityRecord(db.entities.Subtopic, explicitSubtopicId)
+      : null;
+    if (explicitSubtopicId) {
+      if (!explicitSubtopic?.topic_id || !subtopicName ||
+          canonicalName(explicitSubtopic.title) !== canonicalName(subtopicName) ||
+          (topicId && topicId !== explicitSubtopic.topic_id)) {
+        throw new IdentityError("ID subtopik tidak sepadan dengan nama atau topik pelajaran.");
+      }
+      topicId = explicitSubtopic.topic_id;
+    }
 
     if (topicId) {
-      const existingTopic = await db.entities.Topic.get(topicId).catch(() => null);
-      if (existingTopic) {
-        subjectId = existingTopic.subject_id || "";
-      } else {
-        topicId = "";
+      const existingTopic = await getIdentityRecord(db.entities.Topic, topicId);
+      if (!existingTopic?.subject_id ||
+          canonicalName(existingTopic.name) !== canonicalName(topicName) ||
+          await readTopicYear(existingTopic, getLevel) !== yearLevel) {
+        throw new IdentityError("ID topik tidak sepadan dengan nama atau tahun pelajaran.");
       }
+      const existingSubject = await getIdentityRecord(db.entities.Subject, existingTopic.subject_id);
+      if (!existingSubject || canonicalName(existingSubject.name) !== canonicalName(subjectName)) {
+        throw new IdentityError("ID topik tidak sepadan dengan subjek pelajaran.");
+      }
+      subjectId = existingTopic.subject_id;
     }
 
     if (!subjectId) {
-      const allSubjects = await db.entities.Subject.list().catch(() => []);
-      const normalizedTarget = subjectName.toLowerCase();
-      const matchedSubject = (allSubjects || []).find(
-        (s: any) => String(s?.name || "").trim().toLowerCase() === normalizedTarget
-      );
-
-      if (matchedSubject?.id) {
-        subjectId = matchedSubject.id;
-      } else {
-        const createdSubject = await db.entities.Subject.create({
-          name: subjectName,
-          is_active: true
-        });
+      const allSubjects = await allIdentityRows((skip) => db.entities.Subject.list("id", IDENTITY_PAGE_SIZE, skip));
+      const matches = allSubjects.filter((row) => canonicalName(row.name) === canonicalName(subjectName));
+      if (matches.length > 1) throw new IdentityError("Nama subjek sepadan dengan beberapa rekod.");
+      if (matches.length === 1) subjectId = matches[0].id;
+      else {
+        const createdSubject = await db.entities.Subject.create({ name: subjectName, is_active: true });
         subjectId = createdSubject.id;
       }
     }
 
     if (!topicId) {
-      const candidateTopics = await db.entities.Topic.filter({ subject_id: subjectId }).catch(() => []);
-      const normalizedTopic = topicName.toLowerCase();
-      const matchedTopic = (candidateTopics || []).find((t: any) => {
-        const nameMatch = String(t?.name || "").trim().toLowerCase() === normalizedTopic;
-        const levelMatch = !t.form_level || t.form_level === yearLevel;
-        return nameMatch && levelMatch;
-      });
-
-      if (matchedTopic?.id) {
-        topicId = matchedTopic.id;
-      } else {
-        const topicPayload: Record<string, any> = {
-          name: topicName,
-          subject_id: subjectId
-        };
-        if (VALID_FORM_LEVELS.has(yearLevel)) {
-          topicPayload.form_level = yearLevel;
-        }
-        const createdTopic = await db.entities.Topic.create(topicPayload);
+      const candidateTopics = await allIdentityRows((skip) =>
+        db.entities.Topic.filter({ subject_id: subjectId }, "id", IDENTITY_PAGE_SIZE, skip)
+      );
+      const namedTopics = candidateTopics.filter((row) => canonicalName(row.name) === canonicalName(topicName));
+      const namedYears = await Promise.all(namedTopics.map(async (row) => ({ row, year: await readTopicYear(row, getLevel) })));
+      const exactTopics = namedYears.filter((entry) => entry.year === yearLevel);
+      if (exactTopics.length > 1 || (exactTopics.length === 0 && namedYears.some((entry) => !entry.year))) {
+        throw new IdentityError("Tahun bagi rekod topik lama tidak jelas atau rekodnya bertindih.");
+      }
+      if (exactTopics.length === 1) topicId = exactTopics[0].row.id;
+      else {
+        const createdTopic = await db.entities.Topic.create({
+          name: topicName, subject_id: subjectId, form_level: yearLevel
+        });
         topicId = createdTopic.id;
       }
     }
 
-    // 3. Create or Reuse Lesson record per (topic_id + subtopic/sp_code) so subtopics under the same topic never overwrite each other
+    // Lesson identity is grade + subject + exact topic + exact subtopic.
+    // An SP code can refer to several siblings and is never a positive match.
     step = "LESSON_RECORD";
-    let lessonId = "";
-    const existingLessons = await db.entities.Lesson.filter({ topic_id: topicId }).catch(() => []);
-    const targetDisplayName = subtopic ? `${topicName} — ${subtopic}` : lessonTitle || topicName;
-    if (existingLessons && existingLessons.length > 0) {
-      const exactMatch = existingLessons.find((l: any) => {
-        const sameName = String(l.topic_name || "").toLowerCase() === targetDisplayName.toLowerCase();
-        const sameSp = spCode && String(l.sp_code || "") === String(spCode);
-        return sameSp || sameName;
-      });
-      if (exactMatch) {
-        lessonId = exactMatch.id;
-      }
+    let subtopicId = explicitSubtopicId;
+    if (subtopicName && !subtopicId) {
+      const knownSubtopics = await allIdentityRows((skip) =>
+        db.entities.Subtopic.filter({ topic_id: topicId }, "id", IDENTITY_PAGE_SIZE, skip)
+      );
+      const matches = knownSubtopics.filter((row) => canonicalName(row.title) === canonicalName(subtopicName));
+      if (matches.length > 1) throw new IdentityError("Nama subtopik sepadan dengan beberapa rekod.");
+      if (matches.length === 1) subtopicId = matches[0].id;
     }
 
+    const targetDisplayName = subtopicName ? `${topicName} — ${subtopicName}` : lessonTitle || topicName;
+    const existingLessons = await allIdentityRows((skip) =>
+      db.entities.Lesson.filter({ topic_id: topicId }, "id", IDENTITY_PAGE_SIZE, skip)
+    );
+    const existingLesson = chooseLessonIdentity(existingLessons, {
+      subjectName, topicName, subtopicName, targetDisplayName, subtopicId, spCode
+    });
+    let lessonId = existingLesson?.id || "";
     if (!lessonId) {
       const newLesson = await db.entities.Lesson.create({
         topic_id: topicId,
+        ...(subtopicId ? { subtopic_id: subtopicId } : {}),
         subject_name: subjectName,
         topic_name: targetDisplayName,
         sp_code: spCode || undefined,
@@ -186,7 +358,9 @@ export default async function(req: Request): Promise<Response> {
     // 4. Determine version number & Create LessonVersion record (schema-compliant with LessonVersion.jsonc)
     step = "LESSON_VERSION_RECORD";
     let versionNumber = 1;
-    const existingVersions = await db.entities.LessonVersion.filter({ lesson_id: lessonId }).catch(() => []);
+    const existingVersions = await allIdentityRows((skip) =>
+      db.entities.LessonVersion.filter({ lesson_id: lessonId }, "id", IDENTITY_PAGE_SIZE, skip)
+    );
     if (existingVersions && existingVersions.length > 0) {
       const maxVer = Math.max(...existingVersions.map((v: any) => Number(v.version_number) || 1));
       versionNumber = maxVer + 1;
@@ -397,6 +571,6 @@ export default async function(req: Request): Promise<Response> {
       success: false,
       step_failed: step,
       error: err?.message || "Gagal menyimpan modul pelajaran."
-    }, { status: 500 });
+    }, { status: err instanceof IdentityError ? err.status : 500 });
   }
 }

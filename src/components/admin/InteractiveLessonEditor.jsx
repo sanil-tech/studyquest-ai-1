@@ -20,6 +20,8 @@ import {
 import { useToast } from "@/components/ui/use-toast";
 import { resolveStoryBanner, analyzeStoryScene } from "@/utils/storyBannerResolver";
 import { extractStoryImagePromptSchema } from "@/utils/storyImagePromptSchema";
+import { isKenaliSifarStory, KENALI_SIFAR_STORY } from "@/lib/kenaliSifarStory";
+import zeroStorybook from "@/assets/images/kenali-sifar-storybook.webp";
 
 const TABS = [
   { id: "story", label: "1. Kisah & Objektif", icon: BookOpen },
@@ -132,6 +134,7 @@ export default function InteractiveLessonEditor({ lesson, onChange, onSave }) {
   }
 
   const meta = draft.meta || draft.metadata || {};
+  const lockedZeroStory = isKenaliSifarStory(meta, storyContent);
   const questions = Array.isArray(quizContent.questions) ? quizContent.questions : [];
   const solutionSteps = Array.isArray(exampleContent.solution_steps) ? exampleContent.solution_steps : [];
   const summaryPoints = Array.isArray(takeawayContent.summary_points) ? takeawayContent.summary_points : [];
@@ -245,7 +248,8 @@ export default function InteractiveLessonEditor({ lesson, onChange, onSave }) {
                 <label className={labelClass}>Teks Cerita Situasi Harian</label>
                 <textarea
                   rows={3}
-                  value={storyContent.story_text || ""}
+                  value={lockedZeroStory ? KENALI_SIFAR_STORY.text : storyContent.story_text || ""}
+                  readOnly={lockedZeroStory}
                   onChange={(e) => updateBlockContent("STORY_HOOK", { story_text: e.target.value })}
                   className={inputClass}
                 />
@@ -255,7 +259,8 @@ export default function InteractiveLessonEditor({ lesson, onChange, onSave }) {
                 <label className={labelClass}>Cabaran / Panduan Membantu</label>
                 <textarea
                   rows={2}
-                  value={storyContent.help_continuation || ""}
+                  value={lockedZeroStory ? KENALI_SIFAR_STORY.question : storyContent.help_continuation || ""}
+                  readOnly={lockedZeroStory}
                   onChange={(e) =>
                     updateBlockContent("STORY_HOOK", { help_continuation: e.target.value })
                   }
@@ -267,7 +272,8 @@ export default function InteractiveLessonEditor({ lesson, onChange, onSave }) {
                 <label className={labelClass}>Dialog Maskot & Skrip Bacaan Suara (gunakan {"{student_name}"} untuk nama murid)</label>
                 <textarea
                   rows={2}
-                  value={storyContent.mascot_dialogue || ""}
+                  value={lockedZeroStory ? KENALI_SIFAR_STORY.narration : storyContent.mascot_dialogue || ""}
+                  readOnly={lockedZeroStory}
                   onChange={(e) =>
                     updateBlockContent("STORY_HOOK", {
                       mascot_dialogue: e.target.value,
@@ -278,6 +284,19 @@ export default function InteractiveLessonEditor({ lesson, onChange, onSave }) {
                 />
               </div>
 
+              {lockedZeroStory ? (
+                <section aria-label="Ilustrasi Kenali Sifar diluluskan" className="pt-4 border-t border-[#1F2E29] space-y-3">
+                  <h4 className="text-xs font-bold text-[#34D399]">Ilustrasi diluluskan · Dikunci</h4>
+                  <p className="text-xs text-[#DCE8E2]">Editor dan paparan murid menggunakan ilustrasi yang sama. Penjana AI tidak boleh menggantikan gambar atau cerita pembukaan ini.</p>
+                  <figure className="m-0 overflow-hidden rounded-xl border border-[#243630] bg-[#0E1714]">
+                    <img src={zeroStorybook} width="1200" height="800" className="block w-full h-auto"
+                      alt="Ilustrasi diluluskan: Aina dengan lima epal merah di kiri, dan bakul Adam kosong di kanan." />
+                    <figcaption className="p-3 text-xs text-[#DCE8E2]">
+                      Aina: 5 epal merah · Adam: 0 epal · Beranda rumah
+                    </figcaption>
+                  </figure>
+                </section>
+              ) : <>
               {/* PREVIEW & REGENERATE: Side-by-side Story Segment & Associated Visual */}
               <div className="pt-4 border-t border-[#1F2E29] space-y-3">
                 <div className="flex items-center justify-between">
@@ -478,6 +497,7 @@ export default function InteractiveLessonEditor({ lesson, onChange, onSave }) {
                   </button>
                 </div>
               </div>
+              </>}
             </div>
           </div>
         )}

@@ -17,6 +17,7 @@ import {
 } from "../utils/storyImagePromptSchema.js";
 
 import { getKenaliSifarStoryPrompt, isKenaliSifarStory, KENALI_SIFAR_STORY } from "../lib/kenaliSifarStory.js";
+import { validateKenaliSifarDraft, validateKenaliSifarQuestionBank } from "../lib/kenaliSifarDraftValidation.js";
 
 const ALLOWED_VISUAL_TYPES = new Set([
   "compare_groups",
@@ -422,7 +423,7 @@ function buildKenaliSifarContentPrompt(metadata) {
     "Guna ayat pendek Bahasa Melayu Malaysia, satu tindakan setiap arahan. Jangan masukkan operasi aritmetik atau nilai tempat. Bezakan 'bakul kosong' (keadaan bekas) daripada 'sifar epal' (bilangan isi). Sebelum murid mencuba, jangan beri angka, kapsyen atau narasi yang menjawab soalan. Gunakan 0 dalam penerangan dan 'sifar' dalam audio penerangan.",
     "Konkrit: gunakan objek sebenar jika ada, atau pemerhatian dua bekas yang ditunjukkan. Bergambar: sambungkan dengan adegan yang sama selepas murid mencuba. Abstrak: kaitkan tiada isi dengan simbol 0. Contoh berpandu guna satu konteks baharu. Betulkan salah faham 'satu bekas bermaksud satu objek'.",
     "Latihan: widget " + widgetType + ". Gunakan struktur seed_data dalam contoh. Untuk seret dan lepas, sediakan sekurang-kurangnya empat label item unik dengan dua kategori sepadan. Bezakan jenis bekas dan isinya; jangan gunakan nilai tempat.",
-    "Kuiz: hasilkan 10 soalan bank ulangan, bukan semua wajib dimainkan sekali duduk. Pelbagaikan mengenal bekas tanpa isi, memadankan keadaan itu dengan simbol 0, dan menggunakan konsep pada bekas baharu. Setiap soalan mesti cukup maklumat dalam teks, mempunyai empat pilihan unik dan hanya satu jawapan betul; correct_index integer 0 hingga 3. Pelbagaikan kedudukan jawapan dan elakkan soalan yang sama dengan hanya menukar nama. Guna quiz.questions[].visual: null kerana rajah compare_groups memaparkan bilangannya. Jangan berikan jawapan dalam soalan atau audio; penerangan jawapan hanya dalam explanation. Gunakan visual yang sepadan untuk nota atau rumusan jika berguna, bukan pada soalan ini.",
+    "WAJIB: quiz.questions mesti mengandungi tepat 10 objek soalan yang lengkap; satu entri dalam contoh hanyalah format, bukan jumlah. Sediakan kesemua sepuluh soalan dahulu dalam kuiz, barulah lengkapkan nota dan rumusan. Kekalkan penerangan ringkas untuk ruang output. Kuiz ialah bank ulangan, bukan semua wajib dimainkan sekali duduk. Pelbagaikan mengenal bekas tanpa isi, memadankan keadaan itu dengan simbol 0, dan menggunakan konsep pada bekas baharu. Setiap soalan mesti cukup maklumat dalam teks, mempunyai empat pilihan unik dan hanya satu jawapan betul; correct_index integer 0 hingga 3. Pelbagaikan kedudukan jawapan dan elakkan soalan yang sama dengan hanya menukar nama. Guna quiz.questions[].visual: null kerana rajah compare_groups memaparkan bilangannya. Jangan berikan jawapan dalam soalan atau audio; penerangan jawapan hanya dalam explanation. Gunakan visual yang sepadan untuk nota atau rumusan jika berguna, bukan pada soalan ini.",
     "Rumusan: 3 isi pendek, 3 posterCards, 3 flashcardVisuals sepadan dengan 3 flashcards. Bezakan bekas, isi, dan simbol 0. Jangan dakwa murid sudah menguasai TP hanya kerana selesai modul.",
     "Pulangkan satu objek JSON sah, tanpa Markdown. Contoh struktur di bawah menunjukkan satu entri bagi setiap tatasusunan; isi jumlah sebenar mengikut arahan. Ganti semua teks contoh generik dengan kandungan sebenar. Jangan reka fail, URL gambar atau kod banner.",
     JSON.stringify(schema, null, 2),
@@ -1216,8 +1217,7 @@ function parseJsonLoose(raw) {
  *   2. Base44 hosted function (generateAIContent, CONTENT_FILL_V2)
  *   3. Base44 Core.generateText
  */
-async function callLLMForContent(metadata) {
-  const prompt = buildContentFillPrompt(metadata);
+async function callLLMForContent(metadata, prompt = buildContentFillPrompt(metadata)) {
   let lastError = null;
 
   // 1. Primary: Express Server Gemini 4 Hydrogen API
@@ -1448,6 +1448,11 @@ export async function generateLesson({
     target_tp
   });
 
+  if (isKenaliSifarStory(shell.metadata)) {
+    // Keep invalid provider output out of the editor instead of presenting it as ready.
+    return generateValidatedKenaliSifar(shell);
+  }
+
   // PHASE 2: AI Content Fill via Gemini 4 Hydrogen (/api/generate-lesson-draft)
   const { content: aiContentRaw, provider, error: llmError } = await callLLMForContent(shell.metadata);
   let aiContent = aiContentRaw;
@@ -1481,14 +1486,96 @@ export async function generateLesson({
 }
 
 /**
+ * Scoped retry: use the stricter pilot prompt and validate both raw provider data
+ * and the merged editor shape. Other subjects keep the original pipeline.
+ */
+async function generateValidatedKenaliSifar(shell) {
+  const basePrompt = buildContentFillPrompt(shell.metadata);
+  let prompt = basePrompt;
+  let repairBase = null;
+  let lastErrors = [];
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const generated = await callLLMForContent(shell.metadata, prompt);
+    if (!generated.content) {
+      lastErrors = ["Tiada hasil penjanaan AI diterima. Sila cuba semula apabila penjana tersedia."];
+    } else {
+      const candidate = repairBase
+        ? { ...repairBase, quiz: generated.content.quiz }
+        : generated.content;
+      const rawBank = validateKenaliSifarQuestionBank(candidate.quiz?.questions);
+      if (!rawBank.valid) {
+        // The general merger normalizes indices to zero; reject bad raw answers before it can hide them.
+        lastErrors = rawBank.errors;
+        if (attempt === 0 &&
+            ["learning_objective", "concept_cpa", "worked_example", "practice", "key_takeaway", "celebration"]
+              .every((key) => candidate[key] && typeof candidate[key] === "object")) {
+          repairBase = candidate;
+        }
+      } else {
+        const filledShell = mergeContentIntoShell(shell, candidate);
+        filledShell.is_fallback = false;
+        filledShell.ai_provider = generated.provider;
+        const standard = validateLessonShell(filledShell);
+        const pilot = validateKenaliSifarDraft(filledShell);
+        lastErrors = [...new Set([...pilot.errors, ...standard.errors])];
+        if (lastErrors.length === 0) {
+          return {
+            success: true,
+            lesson: filledShell,
+            validation: { valid: true, errors: [], warnings: standard.warnings },
+            prompt_used: basePrompt,
+            ai_provider: generated.provider,
+            ai_error: null,
+            ai_content_received: true,
+            is_fallback: false,
+            metadata: shell.metadata
+          };
+        }
+      }
+    }
+
+    if (attempt === 0) {
+      const diagnostics = lastErrors.slice(0, 6).join(" ");
+      prompt = repairBase
+        ? buildKenaliSifarQuizRepairPrompt(diagnostics)
+        : basePrompt + "\n\nSEMAKAN PERCUBAAN PERTAMA GAGAL. Jana semula satu objek JSON lengkap dengan semua 8 blok. Utamakan tepat 10 soalan sebenar, berbeza, dengan empat pilihan unik dan indeks jawapan integer 0 hingga 3. Baiki perkara berikut: " + diagnostics;
+    }
+  }
+
+  const error = new Error("Draf Kenali Sifar tidak lulus selepas satu cubaan semula. " +
+    lastErrors.slice(0, 2).join(" "));
+  error.validation = { valid: false, errors: lastErrors, warnings: [] };
+  throw error;
+}
+
+function buildKenaliSifarQuizRepairPrompt(diagnostics) {
+  return [
+    "TUGAS RINGKAS: baiki bank soalan Kenali Sifar sahaja untuk Matematik Tahun 1, SP 1.2.1.",
+    "Pulangkan hanya satu objek JSON berbentuk {\"quiz\":{\"questions\":[...]}}. questions MESTI mengandungi tepat 10 soalan lengkap. Jangan jana semula kisah, nota, latihan, atau rumusan.",
+    "Setiap soalan menggunakan stem, visual (null), options (empat teks berbeza), correct_index (integer 0–3), explanation (satu ayat), tp_level dan misconception_tag.",
+    "Gunakan ayat ringkas Bahasa Melayu Malaysia. Soalan mesti boleh dijawab daripada teks sahaja. Uji 0/sifar sebagai tiada objek di dalam bekas yang masih wujud; bezakan bilangannya daripada bilangan bekas. Pelbagaikan tempat, cara soalan dan kedudukan jawapan; jangan sekadar tukar nama. Jangan guna operasi aritmetik, nilai tempat, gambar atau teks contoh.",
+    "Jika menggunakan adegan asal, Aina ada 5 epal merah di dalam bakul kirinya dan bakul Adam di kanan tiada epal. Jangan kelirukan isi dan bekas.",
+    "Baiki isu penghasilan sebelum ini: " + diagnostics
+  ].join("\n");
+}
+
+/**
  * Retry-per-field: Regenerates specific blocks if validation failed.
  */
 export async function retryFailedBlocks(lesson, failedFields = []) {
   if (!lesson || failedFields.length === 0) return lesson;
 
-  const metadata = lesson.metadata;
-  const { content: aiContent } = await callLLMForContent(metadata);
-  if (!aiContent) return lesson;
+  const metadata = lesson.metadata || lesson.meta;
+  const scopedPilot = isKenaliSifarStory(metadata);
+  let tempFilled;
+  if (scopedPilot) {
+    const regenerated = await generateValidatedKenaliSifar({ ...lesson, metadata });
+    tempFilled = regenerated.lesson;
+  } else {
+    const { content: aiContent } = await callLLMForContent(metadata);
+    if (!aiContent) return lesson;
+    tempFilled = mergeContentIntoShell(lesson, aiContent);
+  }
 
   const updated = JSON.parse(JSON.stringify(lesson));
   const fieldToBlockIndex = {
@@ -1501,8 +1588,6 @@ export async function retryFailedBlocks(lesson, failedFields = []) {
     key_takeaway: 6,
     celebration: 7
   };
-
-  const tempFilled = mergeContentIntoShell(lesson, aiContent);
 
   failedFields.forEach((field) => {
     const idx = fieldToBlockIndex[field];
