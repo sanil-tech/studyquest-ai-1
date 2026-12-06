@@ -3,10 +3,11 @@ import confetti from "canvas-confetti";
 import { ArrowLeft, ArrowRight, CheckCircle2, RotateCcw, Sparkles, Volume2, VolumeX } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import TeacherVoiceButton from "./TeacherVoiceButton";
+import MathVisualDiagram from "./MathVisualDiagram";
 import { playSukuPenyuClip, stopTeacherVoice, unlockSukuPenyuAudio, useTeacherVoice } from "@/lib/teacherVoice";
 import { playKenaliSifarRetry } from "@/lib/kenaliSifarFeedback";
 import { KENALI_SIFAR_STORY } from "@/lib/kenaliSifarStory";
-import { ZERO_STAGES, ZERO_PRACTICE, ZERO_FLASHCARDS, ZERO_QUIZ, scoreZeroRound } from "@/lib/kenaliSifarJourney";
+import { ZERO_STAGES, ZERO_PRACTICE, ZERO_FLASHCARDS, ZERO_CORE_QUESTIONS, ZERO_OPTIONAL_QUESTIONS, buildZeroReinforcementResult, scoreZeroRound } from "@/lib/kenaliSifarJourney";
 import celebrationSound from "@/assets/audio/kenali-sifar-kids-yeah.mp3";
 import storybook from "@/assets/images/kenali-sifar-storybook.webp";
 import sukuPenyu from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
@@ -15,6 +16,7 @@ const card = "rounded-2xl border border-[#DCE5DF] bg-white p-4 sm:p-5";
 const largeButton = "min-h-12 whitespace-normal px-4 py-2 text-base";
 const PRACTICE_ADVANCE_DELAY = 3500;
 const primary = largeButton + " bg-[#0F5132] text-white hover:bg-[#0B3F27]";
+const audioControl = "h-auto min-h-11 max-w-full justify-start whitespace-normal text-left leading-snug";
 const ink = "text-[#14261D]";
 const figures = {
   bakul: {
@@ -54,6 +56,7 @@ function ObjectIcon({ item, x }) {
   if (item === "pensel") {
     return <g transform={"translate(" + x + " 53) rotate(-21)"}><rect x="-4" y="-17" width="8" height="27" rx="2" fill="#2E6CB5" /><path d="M-4 10H4L0 18Z" fill="#A76526" /></g>;
   }
+  if (item === "guli") return <g transform={"translate(" + x + " 53)"}><circle r="9" fill="#57B9A7" stroke="#176453" strokeWidth="2" /><circle cx="-2" cy="-3" r="3" fill="#DDF6EA" /></g>;
   if (item === "biskut") {
     return <g transform={"translate(" + x + " 53)"}><circle r="10" fill="#D49A56" stroke="#885329" strokeWidth="2" /><path d="M-4 -4h2m4 2h2m-4 6h2" stroke="#754628" strokeWidth="2" strokeLinecap="round" /></g>;
   }
@@ -123,10 +126,10 @@ function SukuVoice({ text, clip, label = "Dengar Suku Penyu", autoSpeak = false,
     if (result === "unavailable") setUnavailable(true);
   }
 
-  return <div className="flex flex-wrap items-center gap-2">
-    <Button type="button" variant="outline" onClick={onListen}
+  return <div className="flex min-w-0 max-w-full flex-wrap items-center gap-2">
+    <Button type="button" variant="outline" className={audioControl} onClick={onListen}
       disabled={activeStatus === "loading"} aria-busy={activeStatus === "loading"}>
-      <Volume2 className="mr-1.5 h-4 w-4" aria-hidden="true" />
+      <Volume2 className="mr-1.5 h-4 w-4 shrink-0" aria-hidden="true" />
       {({ loading: "Menyediakan suara…", playing: "Jeda", paused: "Sambung" })[activeStatus] || label}
     </Button>
     {unavailable && <>
@@ -139,11 +142,13 @@ function SukuVoice({ text, clip, label = "Dengar Suku Penyu", autoSpeak = false,
 function Guide({ title, cue, clip, spoken = cue, autoSpeak = false, children }) {
   return (
     <section className={card + " space-y-3"}>
-      <div className="flex flex-wrap items-center gap-3">
-        <img src={sukuPenyu} width="44" height="44" alt="" className="size-11 rounded-xl object-cover" />
-        <div className="min-w-0 flex-1">
-          <div className="text-sm font-semibold text-[#0F5132]">Suku Penyu</div>
-          <h3 className="text-xl font-bold">{title}</h3>
+      <div className="flex flex-col gap-3">
+        <div className="flex min-w-0 items-center gap-3">
+          <img src={sukuPenyu} width="44" height="44" alt="" className="size-11 shrink-0 rounded-xl object-cover" />
+          <div className="min-w-0">
+            <div className="text-sm font-semibold text-[#0F5132]">Suku Penyu</div>
+            <h3 className="break-words text-xl font-bold leading-tight">{title}</h3>
+          </div>
         </div>
         <SukuVoice key={clip} clip={clip} text={spoken} autoSpeak={autoSpeak} />
       </div>
@@ -171,7 +176,7 @@ function QuizVisual({ kind }) {
   return <ContainerFigure kind={kind === "box" ? "kotak" : "mangkuk"} item={kind === "box" ? "pensel" : "buah"} />;
 }
 
-export default function KenaliSifarJourney({ studentName = "Adik", onLessonComplete, onMistake, isAdminPreview = false }) {
+export default function KenaliSifarJourney({ studentName = "Adik", onLessonComplete, onMistake, isAdminPreview = false, published = null }) {
   const [stage, setStage] = useState(0);
   const [furthest, setFurthest] = useState(0);
   const [openingAnswer, setOpeningAnswer] = useState(null);
@@ -201,19 +206,26 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
   const practiceHeadingRef = useRef(null);
   const practiceFocusPending = useRef(false);
   const moved = useRef(false);
-  const firstQuiz = ZERO_QUIZ.slice(0, 3);
-  const questions = round === "core" ? firstQuiz : ZERO_QUIZ.slice(3);
+  const questions = round === "core" ? (published?.coreQuestions || ZERO_CORE_QUESTIONS) : (published?.optionalQuestions || ZERO_OPTIONAL_QUESTIONS);
+  const practiceCards = published?.practiceCards || ZERO_PRACTICE;
+  const flashcards = published?.flashcards || ZERO_FLASHCARDS;
+  const conceptCard = published?.concepts?.[concept];
+  const openingText = published?.opening?.text || KENALI_SIFAR_STORY.text;
+  const openingQuestion = published?.opening?.question || KENALI_SIFAR_STORY.question;
   const question = questions[quizIndex];
   const score = results[round];
   const answeredScore = scoreZeroRound(questions, answers);
-  const practice = ZERO_PRACTICE[practiceIndex];
+  const practice = practiceCards[practiceIndex];
   const quantitativePractice = practice.answerType === "quantity";
   const expectedPracticeAnswer = quantitativePractice ? String(practice.count) : practice.count === 0 ? "empty" : "full";
   const correctPractice = practiceChoice === expectedPracticeAnswer;
   const canContinue = [checkedOpening && !clue, concept === 3, practiceDone, true, false][stage];
 
   useEffect(() => {
-    if (moved.current) headingRef.current?.focus({ preventScroll: true });
+    if (moved.current) {
+      headingRef.current?.focus({ preventScroll: true });
+      headingRef.current?.scrollIntoView({ block: "start", behavior: "instant" });
+    }
     return () => stopTeacherVoice();
   }, [stage]);
 
@@ -229,7 +241,7 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
     const timer = window.setTimeout(() => {
       if (document.hidden) return;
       practiceFocusPending.current = true;
-      if (practiceIndex === ZERO_PRACTICE.length - 1) setPracticeDone(true);
+      if (practiceIndex === practiceCards.length - 1) setPracticeDone(true);
       else {
         practiceSolved.current = false;
         setPracticeChoice(null);
@@ -237,7 +249,7 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
       }
     }, PRACTICE_ADVANCE_DELAY);
     return () => window.clearTimeout(timer);
-  }, [stage, autoPractice, correctPractice, practiceDone, practiceIndex]);
+  }, [stage, autoPractice, correctPractice, practiceDone, practiceIndex, practiceCards.length]);
 
   useEffect(() => () => {
     const ctx = feedbackContext.current;
@@ -332,12 +344,13 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
     }
   };
   const finish = async () => {
-    if (results.core === undefined || finishedRef.current) return;
+    const result = buildZeroReinforcementResult(results.core);
+    if (!result || finishedRef.current) return;
     finishedRef.current = true;
     setFinished(true);
     setFinishError(false);
     try {
-      await onLessonComplete?.({ score: Math.round((results.core / firstQuiz.length) * 100), completedCount: 8, totalBlocks: 8, totalXp: 100, totalCoins: 25 });
+      await onLessonComplete?.(result);
     } catch {
       finishedRef.current = false;
       setFinished(false);
@@ -355,9 +368,9 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
       <audio ref={celebrationRef} src={celebrationSound} preload="auto" aria-hidden="true" />
       <header className={card + " space-y-3"}>
         <p className="text-sm font-semibold text-[#0F5132]">Matematik Tahun 1 · Pengembaraan 5 tahap</p>
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 ref={headingRef} tabIndex={-1} className="text-2xl font-bold outline-none">Kenali Sifar: {ZERO_STAGES[stage]}</h2>
-          <Button type="button" variant="outline" aria-label="Suara Suku Penyu automatik"
+        <h2 ref={headingRef} tabIndex={-1} className="scroll-mt-28 text-2xl font-bold outline-none">Kenali Sifar: {ZERO_STAGES[stage]}</h2>
+        <div className="flex flex-wrap items-center gap-2">
+          <Button type="button" variant="outline" className={audioControl} aria-label="Suara Suku Penyu automatik"
             aria-pressed={autoNarration}
             onClick={() => {
               if (autoNarration) stopTeacherVoice();
@@ -371,7 +384,7 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
             {autoNarration ? "Suara automatik: hidup" : "Mula dengan suara"}
           </Button>
           {(stage === 0 || stage === 2) && <Button type="button" variant="outline"
-            aria-label="Senyapkan bunyi jawapan" aria-pressed={feedbackMuted}
+            className={audioControl} aria-label="Senyapkan bunyi jawapan" aria-pressed={feedbackMuted}
             onClick={() => {
               const next = !feedbackMuted;
               setFeedbackMuted(next);
@@ -405,9 +418,10 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
         <img className="block h-auto w-full rounded-2xl" src={storybook} width="1200" height="800"
           alt="Dua bakul di atas meja. Di kiri, bakul Aina dengan lima epal merah. Di kanan, dasar anyaman bakul Adam kelihatan." />
         <Guide title="Misi di beranda" clip="mission" autoSpeak={autoNarration && !checkedOpening}
-          cue={"Hai, " + studentName + "! " + openingGuide + " " + KENALI_SIFAR_STORY.text}
-          spoken={"Hai, adik! " + openingGuide + " " + KENALI_SIFAR_STORY.text + " " + KENALI_SIFAR_STORY.question}>
-          <p className="text-lg font-bold">{KENALI_SIFAR_STORY.question}</p>
+          cue={"Hai, " + studentName + "! " + openingGuide + " " + openingText}
+          spoken={"Hai, adik! " + openingGuide + " " + openingText + " " + openingQuestion}>
+          {published?.objective && <p className="rounded-xl bg-[#F4F6F0] p-3 text-sm"><strong>Matlamat hari ini:</strong> {published.objective}</p>}
+          <p className="text-lg font-bold">{openingQuestion}</p>
           {!checkedOpening && <div className="grid grid-cols-3 gap-2" role="group" aria-label="Pilih bilangan epal Adam">
             {[1, 0, 5].map(value => <Option key={value} label={String(value)} selected={openingAnswer === value} onClick={() => chooseOpening(value)} />)}
           </div>}
@@ -423,7 +437,17 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
         </Guide>
       </>}
 
-      {stage === 1 && <Guide title={["1. Lihat bekas", "2. Lihat rajah", "3. Kenali simbol", "Contoh baharu: Kotak pensel"][concept]}
+      {stage === 1 && conceptCard && <Guide title={conceptCard.title} clip={"published-" + published.versionId + "-concept-" + concept}
+        autoSpeak={autoNarration} cue={conceptCard.text}>
+        {conceptCard.visual && <MathVisualDiagram visual={conceptCard.visual} />}
+        {concept === 2 && !conceptCard.visual && <div className="rounded-xl bg-[#EEF6EE] p-4 text-center font-bold text-5xl text-[#0F5132]">0</div>}
+        {conceptCard.steps?.length > 0 && <details className="rounded-xl border p-3"><summary className="cursor-pointer font-semibold">Semak contoh</summary>
+          <ol className="ml-5 list-decimal space-y-1 pt-2">{conceptCard.steps.map((step,i)=><li key={i}>{step}</li>)}</ol>
+          {conceptCard.reasoning && <p className="mt-2">{conceptCard.reasoning}</p>}
+        </details>}
+        {concept < 3 && <Button type="button" className={primary} onClick={() => { stopTeacherVoice(); setConcept(concept + 1); }}>Seterusnya</Button>}
+      </Guide>}
+      {stage === 1 && !published && <Guide title={["1. Lihat bekas", "2. Lihat rajah", "3. Kenali simbol", "Contoh baharu: Kotak pensel"][concept]}
         clip={"concept-" + concept} autoSpeak={autoNarration}
         cue={[
           "Aina dan Adam masing-masing ada satu bakul. Jika ada bekas di rumah, lihat satu bekas berisi dan satu lagi tanpa isi.",
@@ -446,17 +470,17 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
       </Guide>}
 
       {stage === 2 && <Guide title={quantitativePractice ? "Pilih nombor" : "Cari isi bekas"} clip={quantitativePractice ? "practice-number" : "practice"} autoSpeak={autoNarration && !practiceDone}
-        cue={quantitativePractice ? "Lihat mangkuk. Berapa biji epal di dalamnya? Ketik satu nombor." : "Lihat bekas dalam kad. Ketik Ada isi atau Tiada isi."}>
+        cue={quantitativePractice ? "Lihat mangkuk. Berapa biji epal di dalamnya? Ketik satu nombor." : "Lihat gambar. Tekan Ada isi atau Tiada isi."}>
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <p ref={practiceHeadingRef} tabIndex={-1} className="text-sm font-semibold">
-            {practiceDone ? "Latihan selesai" : "Kad " + (practiceIndex + 1) + " daripada " + ZERO_PRACTICE.length}
+          <p ref={practiceHeadingRef} tabIndex={-1} className="whitespace-nowrap text-sm font-semibold">
+            {practiceDone ? "Latihan selesai" : "Kad " + (practiceIndex + 1) + " daripada " + practiceCards.length}
           </p>
           {!practiceDone && <Button type="button" variant="outline" aria-pressed={autoPractice}
-            aria-label="Teruskan kad latihan secara automatik" onClick={() => setAutoPractice(prev => !prev)}>
+            className={audioControl} aria-label="Teruskan kad latihan secara automatik" onClick={() => setAutoPractice(prev => !prev)}>
             Auto-maju: {autoPractice ? "hidup" : "mati"}
           </Button>}
         </div>
-        <ContainerFigure kind={practice.container} count={practice.count} item={practice.item} label={practice.title} />
+        {practice.showIllustration === false ? <p className="rounded-xl bg-[#F7F5EE] p-4 text-center font-bold">{practice.title}</p> : <ContainerFigure kind={practice.container} count={practice.count} item={practice.item} label={published ? undefined : practice.title} />}
         {quantitativePractice ? <>
           <div className="grid grid-cols-3 gap-2" role="group" aria-label="Pilih bilangan epal dalam mangkuk">
             {["2", "0", "1"].map(value => <Option key={value} label={value} selected={practiceChoice === value}
@@ -472,23 +496,23 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
         </p>}
         {correctPractice && !practiceDone && <Button type="button" className={primary} onClick={() => {
           practiceFocusPending.current = true;
-          if (practiceIndex === ZERO_PRACTICE.length - 1) setPracticeDone(true);
+          if (practiceIndex === practiceCards.length - 1) setPracticeDone(true);
           else { practiceSolved.current = false; setPracticeIndex(practiceIndex + 1); setPracticeChoice(null); }
-        }}>{practiceIndex === ZERO_PRACTICE.length - 1 ? "Selesai latihan" : "Kad seterusnya"}</Button>}
+        }}>{practiceIndex === practiceCards.length - 1 ? "Selesai latihan" : "Kad seterusnya"}</Button>}
       </Guide>}
 
       {stage === 3 && <>
-        <Guide title="Ingat tiga perkara" clip="recap" autoSpeak={autoNarration}
-          cue={reveal} spoken={spokenReveal}>
+        <Guide title="Ingat tiga perkara" clip={published ? "published-" + published.versionId + "-recap" : "recap"} autoSpeak={autoNarration}
+          cue={published ? published.summary.join(" ") : reveal} spoken={published ? published.summary.join(" ") : spokenReveal}>
           <ContainerFigure kind="bakul" label="Bakul masih ada" revealCount />
         </Guide>
         <section className={card + " space-y-3"}>
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="text-xl font-bold">Kad imbas: {ZERO_FLASHCARDS[flash].title}</h3>
-            <span>Kad {flash + 1} / {ZERO_FLASHCARDS.length}</span>
+            <h3 className="text-xl font-bold">Kad imbas: {flashcards[flash].title}</h3>
+            <span>Kad {flash + 1} / {flashcards.length}</span>
           </div>
           <button type="button" aria-pressed={flipped}
-            aria-label={flipped ? "Jawapan: " + ZERO_FLASHCARDS[flash].answer + " Ketik untuk lihat soalan." : "Gambar " + ZERO_FLASHCARDS[flash].visual + " tanpa " + (flash === 1 ? "pensel" : "epal") + ". " + ZERO_FLASHCARDS[flash].prompt + " Ketik gambar untuk semak jawapan."}
+            aria-label={flipped ? "Jawapan: " + flashcards[flash].answer + " Ketik untuk lihat soalan." : flashcards[flash].prompt + " Ketik kad untuk semak jawapan."}
             onClick={() => setFlipped(prev => !prev)}
             className="block w-full rounded-2xl text-left outline-offset-4 focus-visible:outline-2 focus-visible:outline-[#0F5132]"
             style={{ perspective: "1000px" }}>
@@ -496,35 +520,35 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
               style={{ transformStyle: "preserve-3d", transform: flipped ? "rotateY(180deg)" : "rotateY(0deg)" }}>
               <span aria-hidden={flipped} className="col-start-1 row-start-1 flex flex-col items-center justify-center gap-3 rounded-2xl border border-[#CEDFD2] bg-[#FFFDF6] p-4"
                 style={{ backfaceVisibility: "hidden" }}>
-                <ContainerFigure kind={ZERO_FLASHCARDS[flash].visual} item={flash === 1 ? "pensel" : "epal"} embedded />
-                <span className="text-center text-lg font-bold">{ZERO_FLASHCARDS[flash].prompt}</span>
+                {published ? <strong className="text-xl text-[#0F5132]">{flashcards[flash].symbol}</strong> : <ContainerFigure kind={flashcards[flash].visual} item={flash === 1 ? "pensel" : "epal"} embedded />}
+                <span className="text-center text-lg font-bold">{flashcards[flash].prompt}</span>
                 <span className="inline-flex items-center gap-2 rounded-full bg-[#EAF2E8] px-3 py-2 text-sm font-semibold text-[#0F5132]"><RotateCcw className="size-4" aria-hidden="true" /> Ketik gambar untuk terbalik</span>
               </span>
               <span aria-hidden={!flipped} className="col-start-1 row-start-1 flex flex-col items-center justify-center gap-3 rounded-2xl border border-[#A9CFB7] bg-[#E6F7E9] p-6 text-center"
                 style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}>
                 <Sparkles className="size-7 text-[#0F5132]" aria-hidden="true" />
                 <span className="text-sm font-bold text-[#0F5132]">Jawapan Suku Penyu</span>
-                <span className="text-xl font-bold">{ZERO_FLASHCARDS[flash].answer}</span>
+                <span className="text-xl font-bold">{flashcards[flash].answer}</span>
                 <span className="inline-flex items-center gap-2 text-sm font-semibold text-[#0F5132]"><RotateCcw className="size-4" aria-hidden="true" /> Ketik untuk kembali</span>
               </span>
             </span>
           </button>
-          <div className="flex flex-wrap gap-2">{ZERO_FLASHCARDS.map((entry, index) =>
+          <div className="flex flex-wrap gap-2">{flashcards.map((entry, index) =>
             <Button key={entry.title} type="button" variant="outline" aria-pressed={flash === index} onClick={() => { setFlash(index); setFlipped(false); }}>{entry.title}</Button>
           )}</div>
         </section>
       </>}
 
       {stage === 4 && <>
-        <Guide title={round === "core" ? "Cabaran akhir" : "Latihan tambahan"} clip={"quiz-guide-" + round} autoSpeak={autoNarration}
-          cue={round === "core" ? "Jawab tiga soalan, satu demi satu. Semak pilihan kamu, kemudian hantar jawapan." : "Mari cuba dengan bekas dan objek lain. Latihan ini tidak mengubah keputusan kuiz tadi."} />
-        {score === undefined && <section className={card + " space-y-3"}>
+        <Guide title={round === "core" ? "Pengukuhan: 3 soalan" : "Latihan pilihan: 7 soalan"} clip={"quiz-guide-" + round} autoSpeak={autoNarration}
+          cue={round === "core" ? "Jawab tiga soalan untuk ingat apa yang kamu belajar. Ini bukan ujian. Selepas itu, kamu boleh tamat atau cuba tujuh soalan lagi." : "Kamu boleh cuba tujuh soalan ini jika mahu. Jawapannya tidak mengubah keputusan tiga soalan tadi."} />
+        {score === undefined && !finished && <section className={card + " space-y-3"}>
           <p className="text-sm font-semibold">Soalan {quizIndex + 1} daripada {questions.length}</p>
           <h3 className="text-lg font-bold">{question.prompt}</h3>
           <TeacherVoiceButton clipId={"kenali-sifar-pilot-question-" + question.id}
             text={question.prompt + " Pilihan jawapan: " + question.choices.join(". ").replace(/\b0\b/g, "sifar")}
             studentName={studentName} label="Dengar soalan" />
-          <QuizVisual kind={question.picture} />
+          {published ? (question.visual && <MathVisualDiagram visual={question.visual} />) : <QuizVisual kind={question.picture} />}
           <div className="grid gap-2" role="group" aria-label="Pilihan jawapan">
             {question.choices.map((option, index) =>
               <Option key={option} label={option} selected={answers[question.id] === index}
@@ -536,30 +560,36 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
               ? <Button type="button" className={primary} disabled={answers[question.id] === undefined} onClick={() => { stopTeacherVoice(); setQuizIndex(quizIndex + 1); }}>Soalan seterusnya</Button>
               : <Button type="button" className={primary} disabled={answeredScore === null} onClick={submitQuiz}>Hantar jawapan</Button>}
           </div>
+          {round === "practice" && <Button type="button" variant="outline" className={audioControl} onClick={finish}>Tamat tanpa habiskan latihan pilihan</Button>}
         </section>}
         {score !== undefined && <section className={card + " space-y-3"}>
-          <h3 className="flex items-center gap-2 text-xl font-bold"><CheckCircle2 className="size-6 text-[#0F5132]" />{round === "core" ? "Kuiz dihantar" : "Latihan tambahan dihantar"}</h3>
+          <h3 className="flex items-center gap-2 text-xl font-bold"><CheckCircle2 className="size-6 text-[#0F5132]" />{round === "core" ? "Pengukuhan selesai" : "Latihan pilihan selesai"}</h3>
           <p role="status">{score} daripada {questions.length} jawapan betul.</p>
+          <p className="text-sm text-[#405A4D]">{round === "core" ? "Maklum balas latihan sahaja. Tiada penilaian TP." : "Keputusan tiga soalan tadi kekal sama."}</p>
           <ol className="space-y-2">{questions.map(q => <li key={q.id} className="rounded-xl bg-[#F4F6F0] p-3">
             <p className="font-semibold">{q.prompt}</p>
             <p>{answers[q.id] === q.correct ? "Betul. " : "Jawapan yang betul: " + q.choices[q.correct] + ". "}{q.feedback}</p>
           </li>)}</ol>
-          <div className="flex flex-wrap gap-2">
-            {!finished && (round === "core"
-              ? <Button type="button" variant="outline" onClick={() => showRound("practice")}>Cuba 7 soalan tambahan</Button>
-              : <Button type="button" variant="outline" onClick={() => showRound("core")}>Kembali ke keputusan kuiz</Button>)}
+          <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
             {results.core !== undefined && !finished && <Button type="button" className={primary} onClick={finish}>Tamatkan pengembaraan</Button>}
+            {!finished && (round === "core"
+              ? <Button type="button" variant="outline" onClick={() => showRound("practice")}>Cuba 7 soalan (pilihan)</Button>
+              : <Button type="button" variant="outline" onClick={() => showRound("core")}>Lihat semula hasil pengukuhan</Button>)}
           </div>
-          {finishError && <p role="alert">Belum dapat menamatkan pengembaraan. Cuba lagi.</p>}
-          {finished && <p role="status" className="flex gap-2 text-[#0F5132]"><Sparkles className="size-5" /> Tahniah, {studentName}! Kamu sudah cuba dan menyemak jawapan.</p>}
         </section>}
+        {finishError && <p role="alert">Belum dapat menamatkan pengembaraan. Cuba lagi.</p>}
+        {finished && <p role="status" className={card + " flex gap-2 text-[#0F5132]"}><Sparkles className="size-5 shrink-0" /> Tahniah, {studentName}! Pengembaraan selesai.</p>}
       </>}
 
-      <footer className="flex flex-wrap justify-between gap-2">
-        {stage > 0 && <Button type="button" variant="outline" onClick={() => goTo(stage - 1)}><ArrowLeft className="mr-2 size-4" />Kembali</Button>}
-        {stage < 4 && <Button type="button" className={primary + " ml-auto"} disabled={!canContinue} onClick={advance}>
-          {["Teruskan ke Nota", "Teruskan ke Latihan", "Teruskan ke Kad Imbas", "Mula Kuiz"][stage]}<ArrowRight className="ml-2 size-4" />
-        </Button>}
+      <footer className="space-y-2 pb-3">
+        {stage === 2 && !canContinue && <p id="kenali-practice-next-hint" className="text-sm text-[#405A4D]">Selesaikan semua {practiceCards.length} kad untuk buka Kad Imbas.</p>}
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          {stage < 4 && <Button type="button" className={primary + " w-full sm:order-2 sm:ml-auto sm:w-auto"} disabled={!canContinue}
+            aria-describedby={stage === 2 && !canContinue ? "kenali-practice-next-hint" : undefined} onClick={advance}>
+            {["Teruskan ke Nota", "Teruskan ke Latihan", "Teruskan ke Kad Imbas", "Mula Pengukuhan"][stage]}<ArrowRight className="ml-2 size-4 shrink-0" />
+          </Button>}
+          {stage > 0 && <Button type="button" variant="outline" className="h-auto min-h-11 w-full sm:w-auto" onClick={() => goTo(stage - 1)}><ArrowLeft className="mr-2 size-4" />Kembali</Button>}
+        </div>
       </footer>
     </div>
   );
