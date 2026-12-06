@@ -128,7 +128,7 @@ Deno.serve(async (req: Request) => {
     if (!lesson || lesson.content_status !== "published" || lesson.published_version_id !== vid ||
         !/^(?:tahun\s*)?1$/i.test(String(version.year_level || "").trim()) || String(version.sp_code || "").trim() !== "1.2.1" ||
         String(lesson.subject_name || "").trim().toLowerCase() !== "matematik" ||
-        !/^(?:nombor hingga 100\s*[---]\s*)?kenali sifar$/i.test(String(lesson.topic_name || "").trim())) {
+        !/^(?:nombor hingga 100\s*[\u2013\u2014-]\s*)?kenali sifar$/i.test(String(lesson.topic_name || "").trim())) {
       return Response.json({ error: "Versi audio terbitan tidak dijumpai." }, { status: 404 });
     }
     if (!narration) {
