@@ -1,8 +1,9 @@
 import React, { useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, CheckCircle2, RotateCcw, Sparkles, Volume2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, RotateCcw, Sparkles, Volume2, VolumeX } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import TeacherVoiceButton from "./TeacherVoiceButton";
 import { playSukuPenyuClip, stopTeacherVoice, useTeacherVoice } from "@/lib/teacherVoice";
+import { playKenaliSifarFeedback } from "@/lib/kenaliSifarFeedback";
 import { KENALI_SIFAR_STORY } from "@/lib/kenaliSifarStory";
 import { ZERO_STAGES, ZERO_PRACTICE, ZERO_FLASHCARDS, ZERO_QUIZ, scoreZeroRound } from "@/lib/kenaliSifarJourney";
 import storybook from "@/assets/images/kenali-sifar-storybook.webp";
@@ -153,7 +154,10 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
   const [openingAnswer, setOpeningAnswer] = useState(null);
   const [checkedOpening, setCheckedOpening] = useState(false);
   const [clue, setClue] = useState(false);
-  const [openingCheckedCount, setOpeningCheckedCount] = useState(0);
+  const [feedbackMuted, setFeedbackMuted] = useState(false);
+  const feedbackContext = useRef(null);
+  const openingSolved = useRef(false);
+  const practiceSolved = useRef(false);
   const [concept, setConcept] = useState(0);
   const [practiceIndex, setPracticeIndex] = useState(0);
   const [practiceChoice, setPracticeChoice] = useState(null);
@@ -183,6 +187,26 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
     return () => stopTeacherVoice();
   }, [stage]);
 
+  useEffect(() => () => {
+    const ctx = feedbackContext.current;
+    feedbackContext.current = null;
+    if (ctx) void ctx.close().catch(() => {});
+  }, []);
+
+  const signalAnswer = (correct) => {
+    if (feedbackMuted) return;
+    stopTeacherVoice();
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = feedbackContext.current ??= new AudioCtx();
+      if (ctx.state === "suspended") void ctx.resume().catch(() => {});
+      playKenaliSifarFeedback(ctx, correct);
+    } catch {
+      // Maklum balas teks kekal jika peranti tidak boleh memainkan bunyi.
+    }
+  };
+
   const goTo = (next) => {
     if (next < 0 || next >= ZERO_STAGES.length || next === stage) return;
     moved.current = true;
@@ -193,15 +217,23 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
     setFurthest(prev => Math.max(prev, stage + 1));
     goTo(stage + 1);
   };
-  const submitOpening = () => {
-    if (openingAnswer === null) return;
-    setOpeningCheckedCount(previous => previous + 1);
-    if (openingAnswer !== 0 && openingCheckedCount === 0) {
-      setClue(true);
-      return;
+  const chooseOpening = (value) => {
+    if (openingSolved.current) return;
+    const correct = value === 0;
+    setOpeningAnswer(value);
+    setClue(!correct);
+    if (correct) {
+      openingSolved.current = true;
+      setCheckedOpening(true);
     }
-    setCheckedOpening(true);
-    setClue(false);
+    signalAnswer(correct);
+  };
+  const choosePractice = (value) => {
+    if (practiceSolved.current || practiceDone) return;
+    const correct = value === (practice.count === 0 ? "empty" : "full");
+    if (correct) practiceSolved.current = true;
+    setPracticeChoice(value);
+    signalAnswer(correct);
   };
   const submitQuiz = () => {
     if (answeredScore === null || score !== undefined) return;
@@ -238,7 +270,23 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
     <div className={"mx-auto w-full max-w-2xl space-y-4 " + ink}>
       <header className={card + " space-y-3"}>
         <p className="text-sm font-semibold text-[#0F5132]">Matematik Tahun 1 · Pengembaraan 5 tahap</p>
-        <h2 ref={headingRef} tabIndex={-1} className="text-2xl font-bold outline-none">Kenali Sifar: {ZERO_STAGES[stage]}</h2>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 ref={headingRef} tabIndex={-1} className="text-2xl font-bold outline-none">Kenali Sifar: {ZERO_STAGES[stage]}</h2>
+          {(stage === 0 || stage === 2) && <Button type="button" variant="outline"
+            aria-label="Senyapkan bunyi jawapan" aria-pressed={feedbackMuted}
+            onClick={() => {
+              const next = !feedbackMuted;
+              setFeedbackMuted(next);
+              if (next && feedbackContext.current) {
+                const ctx = feedbackContext.current;
+                feedbackContext.current = null;
+                void ctx.close().catch(() => {});
+              }
+            }}>
+            {feedbackMuted ? <VolumeX aria-hidden="true" /> : <Volume2 aria-hidden="true" />}
+            {feedbackMuted ? "Bunyi jawapan: mati" : "Bunyi jawapan: hidup"}
+          </Button>}
+        </div>
         {isAdminPreview && <p className="text-sm text-[#405A4D]">Perintis Kenali Sifar · Kad panduan dan bank soalan ditetapkan untuk pratonton ini.</p>}
         <nav aria-label="Tahap pengembaraan" className="flex flex-wrap gap-2">
           {ZERO_STAGES.map((label, index) =>
@@ -259,12 +307,14 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
           spoken={"Hai, adik! " + openingGuide + " " + KENALI_SIFAR_STORY.text + " " + KENALI_SIFAR_STORY.question}>
           <p className="text-lg font-bold">{KENALI_SIFAR_STORY.question}</p>
           {!checkedOpening && <div className="grid grid-cols-3 gap-2" role="group" aria-label="Pilih bilangan epal Adam">
-            {[1, 0, 5].map(value => <Option key={value} label={String(value)} selected={openingAnswer === value} onClick={() => { setOpeningAnswer(value); setClue(false); }} />)}
+            {[1, 0, 5].map(value => <Option key={value} label={String(value)} selected={openingAnswer === value} onClick={() => chooseOpening(value)} />)}
           </div>}
-          {!checkedOpening && <Button type="button" className={primary} disabled={openingAnswer === null} onClick={submitOpening}>Semak jawapan</Button>}
-          {clue && <p role="status" className="rounded-xl bg-[#FFF1D8] p-3">Cuba lagi. Tengok isi <strong>bakul Adam</strong>, bukan bakul Aina atau bilangan bakul.</p>}
+          {clue && <p role="status" className="rounded-xl bg-[#FFF1D8] p-3">Cuba lagi. Lihat bakul Adam di sebelah kanan. Ada epal di dalamnya?</p>}
           {checkedOpening && <div className="space-y-3 rounded-xl bg-[#EEF6EE] p-3">
-            <p role="status">{reveal}</p>
+            <p role="status" className="flex items-start gap-2">
+              <Sparkles aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-[#85520C] motion-safe:animate-[bounce_0.55s_ease-out_1]" />
+              <span><strong>Betul!</strong> {reveal}</span>
+            </p>
             <div className="grid grid-cols-2 gap-2">{KENALI_SIFAR_STORY.objects.map(obj => <ContainerFigure key={obj.owner} kind="bakul" label={obj.owner} count={obj.count} revealCount />)}</div>
             <SukuVoice clip="mission-result" text={spokenReveal} label="Dengar penerangan Suku Penyu" />
           </div>}
@@ -293,15 +343,16 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
         <p className="text-sm font-semibold">Kad {practiceIndex + 1} daripada {ZERO_PRACTICE.length}</p>
         <ContainerFigure kind={practice.container} count={practice.count} item={practice.item} label={practice.title} />
         <div className="grid grid-cols-2 gap-2">
-          <Option label="Ada isi" selected={practiceChoice === "full"} disabled={practiceDone} onClick={() => setPracticeChoice("full")} />
-          <Option label="Tiada isi" selected={practiceChoice === "empty"} disabled={practiceDone} onClick={() => setPracticeChoice("empty")} />
+          <Option label="Ada isi" selected={practiceChoice === "full"} disabled={practiceDone || correctPractice} onClick={() => choosePractice("full")} />
+          <Option label="Tiada isi" selected={practiceChoice === "empty"} disabled={practiceDone || correctPractice} onClick={() => choosePractice("empty")} />
         </div>
         {practiceChoice !== null && <p role="status" className={"rounded-xl p-3 " + (correctPractice ? "bg-[#EEF6EE]" : "bg-[#FFF1D8]")}>
+          {correctPractice && <Sparkles aria-hidden="true" className="mr-2 inline h-4 w-4 text-[#85520C] motion-safe:animate-[bounce_0.55s_ease-out_1]" />}
           {correctPractice ? (practice.count === 0 ? "Betul. Bekas masih ada, tetapi bilangannya 0." : "Betul. Ada " + practice.item + " di dalam bekas.") : "Cuba lagi. Perhatikan apa yang ada di dalam bekas."}
         </p>}
         {correctPractice && !practiceDone && <Button type="button" className={primary} onClick={() => {
           if (practiceIndex === ZERO_PRACTICE.length - 1) setPracticeDone(true);
-          else { setPracticeIndex(practiceIndex + 1); setPracticeChoice(null); }
+          else { practiceSolved.current = false; setPracticeIndex(practiceIndex + 1); setPracticeChoice(null); }
         }}>{practiceIndex === ZERO_PRACTICE.length - 1 ? "Selesai latihan" : "Kad seterusnya"}</Button>}
       </Guide>}
 

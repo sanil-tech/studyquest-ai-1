@@ -16,7 +16,9 @@ const scripts: Readonly<Record<string, string>> = Object.freeze({
 
 const style = "Bahasa Melayu Malaysia semula jadi. Suku Penyu ialah watak kartun rekaan dengan suara bernada muda, ceria dan lembut, seperti rakan yang mengajak murid meneroka. Baca pada tempo sederhana, dengan sebutan yang jelas untuk murid Tahun Satu. Berhenti sekejap antara ayat. Sebut 'sifar' dengan jelas. Tanpa muzik atau kesan bunyi.";
 
-type Clip = { audioBase64: string; mimeType: string; voiceId: "suku_penyu" };
+type Clip = { voiceId: "suku_penyu" } & (
+  { audioBase64: string; mimeType: "audio/wav" } | { audioUrl: string; mimeType: "audio/mpeg" }
+);
 type OutputPart = { type?: string; data?: string; mime_type?: string; mimeType?: string };
 type OutputStep = { type?: string; content?: OutputPart[] };
 const cache = new Map<string, Promise<Clip>>();
@@ -51,7 +53,7 @@ async function generateClip(text: string, key: string): Promise<Clip> {
       const response = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {
         method: "POST",
         headers: { "Content-Type": "application/json", "x-goog-api-key": key },
-        signal: AbortSignal.timeout(25_000),
+        signal: AbortSignal.timeout(12_000),
         body: JSON.stringify({
           model,
           store: false,
@@ -62,8 +64,11 @@ async function generateClip(text: string, key: string): Promise<Clip> {
           generation_config: { speech_config: [{ voice: "Leda" }] },
         }),
       });
-      if ([400, 401, 403].includes(response.status)) break;
-      if (!response.ok) continue;
+      if (!response.ok) {
+        console.warn("[SukuPenyu] Gemini status", model, response.status);
+        if ([401, 403].includes(response.status)) break;
+        continue;
+      }
       const output = await response.json();
       const parts: OutputPart[] = (output?.steps || [])
         .filter((step: OutputStep) => step.type === "model_output")
@@ -75,8 +80,9 @@ async function generateClip(text: string, key: string): Promise<Clip> {
           mimeType: "audio/wav", voiceId: "suku_penyu",
         };
       }
+      console.warn("[SukuPenyu] Gemini returned no audio", model);
     } catch {
-      // Jika model pertama tidak tersedia, cuba model Gemini TTS yang kedua.
+      console.warn("[SukuPenyu] Gemini audio request or decoding failed", model);
     }
   }
   throw new Error("Suara watak tidak tersedia.");
@@ -84,22 +90,45 @@ async function generateClip(text: string, key: string): Promise<Clip> {
 
 Deno.serve(async (req: Request) => {
   if (req.method !== "POST") return Response.json({ error: "Kaedah tidak disokong." }, { status: 405 });
-  const user = await createClientFromRequest(req).auth.me().catch(() => null);
+  const base44 = createClientFromRequest(req);
+  const user = await base44.auth.me().catch(() => null);
   if (!user?.id) return Response.json({ error: "Sila log masuk." }, { status: 401 });
   const { clip } = (await req.json().catch(() => null)) ?? {};
   if (typeof clip !== "string" || !Object.hasOwn(scripts, clip)) {
     return Response.json({ error: "Klip tidak dikenali." }, { status: 400 });
   }
-  const key = Deno.env.get("GEMINI_API_KEY")?.trim();
-  if (!key) return Response.json({ error: "Suara watak belum dikonfigurasi." }, { status: 503 });
+  const key = Deno.env.get("GEMINI_APP_KEY")?.trim() || Deno.env.get("GEMINI_API_KEY")?.trim();
+
+  async function generateWithFallback(text: string): Promise<Clip> {
+    if (key) {
+      try {
+        return await generateClip(text, key);
+      } catch {
+        console.warn("[SukuPenyu] Trying Base44 Core speech fallback");
+      }
+    } else {
+      console.warn("[SukuPenyu] Gemini secret unavailable; using Base44 Core speech");
+    }
+    const result = await base44.asServiceRole.integrations.Core.GenerateSpeech({
+      text,
+      voice: "sunny",
+      language_code: "ms",
+    });
+    const audioUrl = result?.url;
+    if (typeof audioUrl !== "string" || !audioUrl.startsWith("https://")) {
+      throw new Error("Suara sandaran tidak tersedia.");
+    }
+    return { voiceId: "suku_penyu", audioUrl, mimeType: "audio/mpeg" };
+  }
 
   const text = scripts[clip];
-  const task = cache.get(text) ?? generateClip(text, key);
+  const task = cache.get(text) ?? generateWithFallback(text);
   cache.set(text, task);
   try {
     return Response.json(await task);
   } catch {
     if (cache.get(text) === task) cache.delete(text);
+    console.warn("[SukuPenyu] Character and fallback speech unavailable");
     return Response.json({ error: "Suara Suku Penyu tidak tersedia buat masa ini." }, { status: 503 });
   }
 });

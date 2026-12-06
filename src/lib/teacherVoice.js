@@ -893,13 +893,18 @@ export async function playSukuPenyuClip(clip) {
     if (!entry) {
       const res = await base44.functions.invoke("generateSukuPenyuVoice", { clip });
       if (seq !== requestSeq) return "cancelled";
-      if (!res?.data?.audioBase64 || res.data.voiceId !== "suku_penyu") {
+      const payload = res?.data;
+      if (payload?.voiceId !== "suku_penyu") throw new Error("Audio watak tidak tersedia.");
+      if (payload.audioBase64) {
+        entry = { bytes: base64ToUint8Array(payload.audioBase64), mimeType: payload.mimeType || "audio/wav" };
+      } else if (typeof payload.audioUrl === "string" && payload.audioUrl.startsWith("https://")) {
+        const response = await fetch(payload.audioUrl, { signal: AbortSignal.timeout(12000) });
+        if (!response.ok || seq !== requestSeq) throw new Error("Audio sandaran tidak tersedia.");
+        entry = { bytes: new Uint8Array(await response.arrayBuffer()), mimeType: "audio/mpeg" };
+      } else {
         throw new Error("Audio watak tidak tersedia.");
       }
-      entry = {
-        bytes: base64ToUint8Array(res.data.audioBase64),
-        mimeType: res.data.mimeType || "audio/wav",
-      };
+      if (seq !== requestSeq) return "cancelled";
       if (entry.bytes.byteLength <= 44) throw new Error("Audio watak kosong.");
       rememberCachedAudio(key, entry);
     }
