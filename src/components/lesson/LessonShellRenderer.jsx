@@ -15,6 +15,7 @@ import {
 import { collectManifestFromBlocks } from "@/lib/lessonAudioPublisher";
 import StoryHookBlock from "./blocks/StoryHookBlock";
 import KenaliSifarJourney from "./KenaliSifarJourney";
+import { getPublishedKenaliSifarJourney } from "@/lib/kenaliSifarPublishedJourney";
 import { isKenaliSifarStory } from "@/lib/kenaliSifarStory";
 import LearningObjectiveBlock from "./blocks/LearningObjectiveBlock";
 import ConceptCPABlock from "./blocks/ConceptCPABlock";
@@ -89,7 +90,8 @@ export default function LessonShellRenderer({
   onUpdateLesson,
   enableVisualDiagnostics = false,
   visualDiagnostics,
-  onToggleVisualDiagnostics
+  onToggleVisualDiagnostics,
+  preferPublishedContent = false
 }) {
   const incomingLesson = lessonShellProp || lesson;
   const [localLesson, setLocalLesson] = useState(incomingLesson);
@@ -267,6 +269,12 @@ export default function LessonShellRenderer({
     );
   }
 
+  if (preferPublishedContent) {
+    const published = getPublishedKenaliSifarJourney(lessonShell);
+    if (!published) return <p role="alert" className="rounded-2xl border bg-white p-4">Kandungan terbitan ini belum serasi dengan Kembara Kenali Sifar. Sila maklumkan kepada guru.</p>;
+    return <KenaliSifarJourney key={published.versionId} published={published}
+      studentName={studentName} onLessonComplete={onLessonComplete} onMistake={onMistake} />;
+  }
   if (isKenaliSifarStory(meta, blocksByType.STORY_HOOK?.content || {})) {
     return <KenaliSifarJourney key={lessonIdentity}
       studentName={studentName}

@@ -19,6 +19,7 @@ import confetti from "canvas-confetti";
 import { motion, AnimatePresence } from "framer-motion";
 import BlockRenderer, { bersihkanTeksUntukSuara } from "@/components/lesson/BlockRenderer";
 import LessonShellRenderer from "@/components/lesson/LessonShellRenderer";
+import { isKenaliSifarStory } from "@/lib/kenaliSifarStory";
 import { getSampleKSSRLesson } from "@/services/generateKSSRContent";
 import { findCuratedMathYear1Lesson } from "@/data/kssr/matematikTahun1";
 import AITutorPanel from "@/components/tutor/AITutorPanel";
@@ -50,7 +51,9 @@ export default function LessonPage() {
   const navigate = useNavigate();
   const location = useLocation();
   const searchParams = new URLSearchParams(location.search);
-  const isPreviewMode = searchParams.get("preview") === "true";
+  const isDraftPreview = searchParams.get("preview") === "true";
+  const isPublishedPreview = searchParams.get("published_preview") === "1";
+  const isPreviewMode = isDraftPreview || isPublishedPreview;
   const previewVersionId = searchParams.get("lesson_version_id") || searchParams.get("versionId");
   const lessonIdParam = searchParams.get("lessonId") || searchParams.get("lesson_id") || null;
   const devSample = searchParams.get("devSample");
@@ -107,7 +110,7 @@ export default function LessonPage() {
           lesson_id: lessonIdParam || undefined,
           topic_id: topicId,
           subject_id: subjectId,
-          preview: isPreviewMode,
+          preview: isDraftPreview && !isPublishedPreview,
           lesson_version_id: previewVersionId,
           child_session_token: getChildSessionToken() || undefined,
         });
@@ -134,7 +137,7 @@ export default function LessonPage() {
 
     loadPackage();
     return () => { isMounted = false; };
-  }, [subjectId, topicId, lessonIdParam, devSample, isPreviewMode, previewVersionId, retryCount]);
+  }, [subjectId, topicId, lessonIdParam, devSample, isPreviewMode, previewVersionId, isDraftPreview, isPublishedPreview, retryCount]);
 
   // Extract ordered blocks
   const sortedBlocks = useMemo(() => {
@@ -179,6 +182,7 @@ export default function LessonPage() {
     // Reconstruct a lesson object compatible with LessonShellRenderer (preserving block_order!)
     return {
       lesson_id: packageData.lesson?.id,
+      lesson_version_id: packageData.version?.id,
       audio_manifest: packageData.lesson?.audio_manifest || {},
       meta: {
         subject: packageData.curriculum_context?.subject_name || "",
@@ -206,6 +210,16 @@ export default function LessonPage() {
       }))
     };
   }, [isV2Lesson, packageData, sortedBlocks, curatedMathYear1Fallback]);
+
+  const isPublishedKenaliSifar = !isDraftPreview &&
+    packageData?.lesson?.status === "published" &&
+    Boolean(v2LessonData?.lesson_version_id) &&
+    (isKenaliSifarStory(v2LessonData?.meta, {}) || (
+      packageData?.lesson?.id === "6b0f56ff80badfbfdf2a8fbf" &&
+      packageData?.curriculum_context?.topic_id === "6a67751abb108f8219842e83" &&
+      /^(?:tahun\s+)?1$/i.test(packageData?.curriculum_context?.form_level || "") &&
+      packageData?.curriculum_context?.subject_name === "Matematik"
+    ));
 
   const totalBlocks = sortedBlocks.length || 1;
   const currentBlock = sortedBlocks[currentBlockIndex] || null;
@@ -470,9 +484,22 @@ export default function LessonPage() {
           </div>
           <LessonShellRenderer
             lessonShell={v2LessonData}
+            preferPublishedContent={isPublishedKenaliSifar}
             studentName={studentName}
             enableVisualDiagnostics={isPreviewMode}
           onLessonComplete={async (result) => {
+            if (isPublishedKenaliSifar && result?.activityType === "lesson_reinforcement") {
+              if (isPreviewMode) return;
+              const childToken = getChildSessionToken();
+              if (!childToken) throw new Error("Masuk sebagai murid dengan PIN untuk menyimpan kemajuan.");
+              const { data } = await base44.functions.invoke("completeKenaliSifarPractice", {
+                child_session_token: childToken,
+                lesson_version_id: v2LessonData.lesson_version_id,
+                mode: "complete",
+              });
+              if (data?.success !== true || data?.completed !== true) throw new Error(data?.error || "Kemajuan belum disimpan.");
+              return;
+            }
             if (!isPreviewMode) {
               const studentId = await getActiveStudentId();
               if (studentId) {
