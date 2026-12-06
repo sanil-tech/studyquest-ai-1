@@ -14,6 +14,8 @@ import {
 } from "@/lib/teacherVoice";
 import { collectManifestFromBlocks } from "@/lib/lessonAudioPublisher";
 import StoryHookBlock from "./blocks/StoryHookBlock";
+import KenaliSifarJourney from "./KenaliSifarJourney";
+import { isKenaliSifarStory } from "@/lib/kenaliSifarStory";
 import LearningObjectiveBlock from "./blocks/LearningObjectiveBlock";
 import ConceptCPABlock from "./blocks/ConceptCPABlock";
 import WorkedExampleBlock from "./blocks/WorkedExampleBlock";
@@ -263,6 +265,15 @@ export default function LessonShellRenderer({
         <p className="text-xs text-[#5C6F64]">Sila pilih subtopik atau muatkan nota KSSR di Studio Kandungan.</p>
       </div>
     );
+  }
+
+  if (isKenaliSifarStory(meta, blocksByType.STORY_HOOK?.content || {})) {
+    return <KenaliSifarJourney key={lessonIdentity}
+      studentName={studentName}
+      onLessonComplete={onLessonComplete}
+      onMistake={onMistake}
+      isAdminPreview={enableVisualDiagnostics}
+    />;
   }
 
   return (
