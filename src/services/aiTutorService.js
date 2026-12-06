@@ -26,7 +26,12 @@ export const initializeTutorContext = async (studentId, spCode) => {
 };
 
 export const generateHint = (context, attemptCount, category = "GENERIC") => {
-  const hintCategory = tutorRules.hints[category] || tutorRules.hints.GENERIC;
+  const generic = {
+    level1: "Baca soalan perlahan-lahan. Apakah yang diminta?",
+    level2: "Perhatikan objek atau gambar yang ditunjukkan.",
+    level3: "Cuba terangkan pilihan kamu dengan satu ayat."
+  };
+  const hintCategory = tutorRules.hints?.[category] || tutorRules.hints?.GENERIC || generic;
   
   if (attemptCount === 1) return hintCategory.level1;
   if (attemptCount === 2) return hintCategory.level2;
@@ -34,8 +39,9 @@ export const generateHint = (context, attemptCount, category = "GENERIC") => {
 };
 
 export const explainConcept = (context, concept, visualObject = "blok LEGO") => {
-  const yearLevel = context.studentProfile.yearLevel;
-  const template = tutorRules.explanations[yearLevel] || tutorRules.explanations["Tahun 1"];
+  const yearLevel = context?.studentProfile?.yearLevel || "Tahun 1";
+  const template = tutorRules.explanations?.[yearLevel] || tutorRules.explanations?.["Tahun 1"] ||
+    "Mari terokai {concept} dengan contoh {visualObject}.";
   
   return template
     .replace('{concept}', concept)
@@ -43,13 +49,18 @@ export const explainConcept = (context, concept, visualObject = "blok LEGO") => 
 };
 
 export const respondToMistake = (mistakeType) => {
-  if (!mistakeType || mistakeType === "UNKNOWN") return null;
-  return tutorRules.misconceptions[mistakeType] || null;
+  const key = typeof mistakeType === "string" ? mistakeType : mistakeType?.misconceptionTag;
+  if (typeof key !== "string" || !key || key === "UNKNOWN") return null;
+  const note = tutorRules.misconceptions?.[key];
+  return typeof note === "string" ? note : null;
 };
 
 export const generateEncouragement = (resultType) => {
   // resultType: SUCCESS, STRUGGLE, MULTIPLE_FAILURES
-  const options = tutorRules.encouragements[resultType] || tutorRules.encouragements.STRUGGLE;
+  const options = tutorRules.encouragements?.[resultType] || tutorRules.encouragements?.STRUGGLE;
+  if (!Array.isArray(options) || !options.length) {
+    return "Tak mengapa. Lihat penerangan jawapan, kemudian cuba lagi.";
+  }
   const randomIndex = Math.floor(Math.random() * options.length);
   return options[randomIndex];
 };
