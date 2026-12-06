@@ -68,6 +68,7 @@ export default function LessonPage() {
   const [currentBlockIndex, setCurrentBlockIndex] = useState(0);
   const [floatingXp, setFloatingXp] = useState(false);
   const [showCelebration, setShowCelebration] = useState(false);
+  const [progressSaveError, setProgressSaveError] = useState(null);
 
   // AI Tutor State
   const [tutorContext, setTutorContext] = useState(null);
@@ -430,6 +431,7 @@ export default function LessonPage() {
           </div>
         )}
         <div className="max-w-3xl mx-auto px-4 pt-5 pb-2">
+          {progressSaveError && <p role="alert" className="mb-3 rounded-lg border border-rose-300 bg-rose-50 p-3 text-sm text-rose-900">{progressSaveError}</p>}
           <button
             type="button"
             onClick={() => navigate(`/study/${subjectId || ""}`)}
@@ -442,6 +444,40 @@ export default function LessonPage() {
             preferPublishedContent={isKenaliSifarRoute}
             studentName={studentName}
           onLessonComplete={async (result) => {
+            if (isKenaliSifarRoute && !isPreviewMode) {
+              setProgressSaveError(null);
+              if (currentUser?.app_role !== "student" || !currentUser?.id) {
+                setProgressSaveError("Log masuk sebagai murid untuk menyimpan keputusan kuiz.");
+                return;
+              }
+              const score = result?.score;
+              if (!Number.isInteger(score) || score < 0 || score > 100) {
+                setProgressSaveError("Jawab dan hantar kuiz dahulu sebelum menamatkan pelajaran.");
+                return;
+              }
+              try {
+                const studentId = currentUser.id;
+                const lessonId = v2LessonData.lesson_id;
+                if (!lessonId) throw new Error("Lesson ID missing");
+                const existing = await base44.entities.LessonProgress.filter({
+                  student_id: studentId, lesson_id: lessonId,
+                });
+                const data = { completion_status: "completed", score, completed_at: new Date().toISOString() };
+                if (existing?.[0]?.id) {
+                  await base44.entities.LessonProgress.update(existing[0].id, data);
+                } else {
+                  await base44.entities.LessonProgress.create({
+                    student_id: studentId, lesson_id: lessonId, sp_code: "1.2.1", ...data,
+                  });
+                }
+              } catch {
+                setProgressSaveError("Keputusan belum disimpan. Cuba tekan Tamat sekali lagi. Jika masih gagal, maklumkan kepada guru.");
+                return;
+              }
+              setShowCelebration(true);
+              confetti({ particleCount: 300, spread: 120, origin: { y: 0.5 } });
+              return;
+            }
             if (!isPreviewMode) {
               const studentId = await getActiveStudentId();
               if (studentId) {
