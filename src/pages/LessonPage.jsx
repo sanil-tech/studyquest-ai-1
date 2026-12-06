@@ -474,6 +474,13 @@ export default function LessonPage() {
                 setProgressSaveError("Keputusan belum disimpan. Cuba tekan Tamat sekali lagi. Jika masih gagal, maklumkan kepada guru.");
                 return;
               }
+              await processReward(currentUser.id, {
+                activityType: "lesson_complete",
+                referenceId: `${topicId}_v2_${v2LessonData.lesson_id}`,
+                referenceName: "Misi Kenali Sifar",
+                subjectName: "Matematik",
+                reason: "Misi Kembara v2.0 Selesai",
+              }).catch(() => {});
               setShowCelebration(true);
               confetti({ particleCount: 300, spread: 120, origin: { y: 0.5 } });
               return;
