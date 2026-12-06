@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, CheckCircle2, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, RotateCcw, Sparkles, Volume2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import TeacherVoiceButton from "./TeacherVoiceButton";
 import { stopTeacherVoice } from "@/lib/teacherVoice";
@@ -13,10 +13,34 @@ const largeButton = "min-h-12 whitespace-normal px-4 py-2 text-base";
 const primary = largeButton + " bg-[#0F5132] text-white hover:bg-[#0B3F27]";
 const ink = "text-[#14261D]";
 const figures = {
-  bakul: "M16 25H144L132 87H29Z",
-  pinggan: "M10 20Q80 0 150 20L140 79Q80 103 20 79Z",
-  kotak: "M19 17H141V88H19Z",
-  mangkuk: "M14 22H146Q137 88 80 94Q23 88 14 22Z",
+  bakul: {
+    shell: "M16 35Q80 66 144 35L133 92Q80 111 27 92Z",
+    rim: "M16 35Q80 5 144 35Q80 66 16 35Z",
+    well: "M26 35Q80 16 134 35Q80 54 26 35Z",
+    detail: "M30 65Q80 87 130 65M31 76Q80 98 129 76M35 87Q80 105 125 87M49 56L53 98M74 61L75 103M99 58L97 102M121 51L117 96",
+    colors: ["#E6AA55", "#FFD58F", "#B76C35", "#794729"],
+  },
+  pinggan: {
+    shell: "M12 43Q14 27 80 22Q146 27 148 43L141 72Q129 91 80 94Q31 91 19 72Z",
+    rim: "M12 43C12 12 148 12 148 43C148 74 12 74 12 43Z",
+    well: "M26 43C29 24 131 24 134 43C131 63 29 63 26 43Z",
+    detail: "M24 73Q80 100 136 73",
+    colors: ["#69BCC2", "#D7F7F1", "#9ADCDD", "#236679"],
+  },
+  kotak: {
+    shell: "M16 34L106 31L143 39L141 94L108 105L18 96Z",
+    rim: "M16 34L106 16L143 39L108 60Z",
+    well: "M27 36L106 25L128 39L107 51Z",
+    detail: "M108 60V104M25 66L101 74M25 85L101 93",
+    colors: ["#8DAFE1", "#CDE2FF", "#B0CBFA", "#305E98"],
+  },
+  mangkuk: {
+    shell: "M15 33C20 80 43 100 80 101C117 100 140 80 145 33Z",
+    rim: "M15 33C15 7 145 7 145 33C145 62 15 62 15 33Z",
+    well: "M27 33C29 19 131 19 133 33C131 49 29 49 27 33Z",
+    detail: "M26 65Q80 93 134 65M37 81Q80 101 123 81",
+    colors: ["#F1A56C", "#FFDCC5", "#FBC79B", "#9A4E37"],
+  },
 };
 const openingGuide = "Hari ini kita belajar cara menyebut bilangan apabila tiada apa-apa di dalam bekas.";
 const reveal = "Bakul Adam masih ada, tetapi tiada epal di dalamnya. Kita tulis 0 dan sebut sifar.";
@@ -32,21 +56,92 @@ function ObjectIcon({ item, x }) {
   return <g transform={"translate(" + x + " 52)"}><path d="M0 -6C-15 -18 -15 12 -1 11C13 16 17 -16 0 -6Z" fill="#D82932" stroke="#942128" strokeWidth="1.4" /><path d="M0 -7Q0 -14 5 -15" stroke="#603819" strokeWidth="2" fill="none" /><path d="M3 -12Q9 -17 12 -12Q8 -8 3 -12" fill="#397849" /></g>;
 }
 
-function ContainerFigure({ kind, count = 0, item = "epal", label, revealCount = false }) {
+function ContainerFigure({ kind, count = 0, item = "epal", label, revealCount = false, embedded = false }) {
   const visualCount = Math.max(0, Math.min(count, 5));
+  const shape = figures[kind] || figures.bakul;
+  const [shell, rim, well, stroke] = shape.colors;
+  const y = kind === "pinggan" ? -10 : -21;
+  const Box = embedded ? "span" : "figure";
+  const Caption = embedded ? "span" : "figcaption";
   return (
-    <figure className="m-0 flex flex-col items-center rounded-xl border border-[#E2DED2] bg-[#FFFBF2] px-2 py-3">
-      {label && <figcaption className="text-center text-sm font-bold text-[#14261D]">{label}</figcaption>}
-      <svg viewBox="0 0 160 100" className="w-full max-w-48" role="img"
+    <Box className="m-0 flex w-full flex-col items-center rounded-2xl border border-[#E2DED2] bg-gradient-to-br from-[#FFF5E7] via-[#FFFBF2] to-[#E6F6ED] px-3 py-3">
+      {label && <Caption className="text-center text-sm font-bold text-[#14261D]">{label}</Caption>}
+      <svg viewBox="0 0 160 118" className="w-full max-w-52" role="img"
         aria-label={visualCount ? kind + " berisi " + visualCount + " " + item : kind + " tanpa " + item}>
-        <path d={figures[kind] || figures.bakul} fill={kind === "pinggan" ? "#DAEFF0" : "#F6DEAF"} stroke="#845C36" strokeWidth="3" strokeLinejoin="round" />
-        {Array.from({ length: visualCount }, (_, index) =>
-          <ObjectIcon key={index} item={item} x={80 + (index - (visualCount - 1) / 2) * 24} />
-        )}
+        <ellipse cx="80" cy="108" rx="56" ry="7" fill="#805744" opacity=".15" />
+        <path d={shape.shell} fill={shell} stroke={stroke} strokeWidth="2.6" strokeLinejoin="round" />
+        <path d={shape.detail} fill="none" stroke={stroke} strokeWidth="1.3" opacity=".40" strokeLinecap="round" />
+        <path d={shape.rim} fill={rim} stroke={stroke} strokeWidth="2.5" strokeLinejoin="round" />
+        <path d={shape.well} fill={well} stroke={stroke} strokeOpacity=".44" strokeWidth="1.4" />
+        {visualCount > 0 && <g transform={"translate(0 " + y + ")"}>
+          {Array.from({ length: visualCount }, (_, index) =>
+            <ObjectIcon key={index} item={item} x={80 + (index - (visualCount - 1) / 2) * 22} />
+          )}
+        </g>}
       </svg>
-      {revealCount && <p className="text-center text-base font-bold">{count} {item === "pensel" ? "batang" : "biji"} {item}</p>}
-    </figure>
+      {revealCount && <span className="text-center text-base font-bold">{count} {item === "pensel" ? "batang" : "biji"} {item}</span>}
+    </Box>
   );
+}
+
+function SukuVoice({ text, clip, studentName, label = "Dengar Suku Penyu" }) {
+  const [playing, setPlaying] = useState(false);
+  const [tryTeacher, setTryTeacher] = useState(false);
+  const utteranceRef = useRef(null);
+
+  useEffect(() => () => {
+    if (!utteranceRef.current) return;
+    utteranceRef.current.onend = null;
+    utteranceRef.current.onerror = null;
+    utteranceRef.current = null;
+    window.speechSynthesis?.cancel();
+  }, []);
+
+  const play = () => {
+    const synth = window.speechSynthesis;
+    if (playing) {
+      if (utteranceRef.current) {
+        utteranceRef.current.onend = null;
+        utteranceRef.current.onerror = null;
+        utteranceRef.current = null;
+      }
+      synth?.cancel();
+      setPlaying(false);
+      return;
+    }
+    const malayVoices = synth?.getVoices().filter(v => v.localService && /^ms(?:[-_]|$)/i.test(v.lang || "")) || [];
+    const voice = malayVoices.find(v => /^ms[-_]MY$/i.test(v.lang)) || malayVoices[0];
+    if (!synth || !voice || !window.SpeechSynthesisUtterance) {
+      setTryTeacher(true);
+      return;
+    }
+    stopTeacherVoice();
+    const utterance = new window.SpeechSynthesisUtterance(text.replace(/\b0\b/g, "sifar"));
+    utteranceRef.current = utterance;
+    utterance.voice = voice;
+    utterance.lang = voice.lang;
+    utterance.pitch = 1.15;
+    utterance.rate = 0.92;
+    utterance.onend = () => { utteranceRef.current = null; setPlaying(false); };
+    utterance.onerror = (event) => {
+      utteranceRef.current = null;
+      setPlaying(false);
+      if (!["canceled", "interrupted"].includes(event.error)) setTryTeacher(true);
+    };
+    setPlaying(true);
+    synth.speak(utterance);
+  };
+
+  if (tryTeacher) {
+    return <div className="space-y-1 text-sm">
+      <p role="status" className="text-[#405A4D]">Suara watak tidak tersedia pada peranti ini.</p>
+      <TeacherVoiceButton clipId={clip + "-teacher"} text={text} studentName={studentName} mode="story" label="Dengar bacaan guru" />
+    </div>;
+  }
+
+  return <Button type="button" variant="outline" onClick={play} className="min-h-10 whitespace-normal border-[#C6DFCE] bg-[#EEF5F0] text-[#0F5132]">
+    <Volume2 className="mr-2 size-4" aria-hidden="true" />{playing ? "Hentikan suara" : label}
+  </Button>;
 }
 
 function Guide({ title, cue, clip, spoken = cue, children, studentName }) {
@@ -58,10 +153,7 @@ function Guide({ title, cue, clip, spoken = cue, children, studentName }) {
           <div className="text-sm font-semibold text-[#0F5132]">Suku Penyu</div>
           <h3 className="text-xl font-bold">{title}</h3>
         </div>
-        <TeacherVoiceButton
-          clipId={"kenali-sifar-pilot-" + clip} text={spoken} studentName={studentName}
-          mode="story" label="Dengar Suku Penyu"
-        />
+        <SukuVoice key={clip} clip={"kenali-sifar-pilot-" + clip} text={spoken} studentName={studentName} />
       </div>
       <p className="text-base leading-relaxed">{cue}</p>
       {children}
@@ -206,7 +298,7 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
           {checkedOpening && <div className="space-y-3 rounded-xl bg-[#EEF6EE] p-3">
             <p role="status">{reveal}</p>
             <div className="grid grid-cols-2 gap-2">{KENALI_SIFAR_STORY.objects.map(obj => <ContainerFigure key={obj.owner} kind="bakul" label={obj.owner} count={obj.count} revealCount />)}</div>
-            <TeacherVoiceButton clipId="kenali-sifar-pilot-mission-result" text={spokenReveal} label="Dengar penerangan" />
+            <SukuVoice clip="kenali-sifar-pilot-mission-result" text={spokenReveal} studentName={studentName} label="Dengar penerangan Suku Penyu" />
           </div>}
         </Guide>
       </>}
@@ -255,10 +347,28 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
             <h3 className="text-xl font-bold">Kad imbas: {ZERO_FLASHCARDS[flash].title}</h3>
             <span>Kad {flash + 1} / {ZERO_FLASHCARDS.length}</span>
           </div>
-          <ContainerFigure kind={ZERO_FLASHCARDS[flash].visual} item={flash === 1 ? "pensel" : "epal"} />
-          <p>{ZERO_FLASHCARDS[flash].prompt}</p>
-          <Button type="button" className={primary} aria-expanded={flipped} onClick={() => setFlipped(!flipped)}>{flipped ? "Tutup jawapan" : "Terbalikkan kad"}</Button>
-          {flipped && <p role="status" className="rounded-xl bg-[#EEF6EE] p-3 font-semibold">{ZERO_FLASHCARDS[flash].answer}</p>}
+          <button type="button" aria-pressed={flipped}
+            aria-label={flipped ? "Jawapan: " + ZERO_FLASHCARDS[flash].answer + " Ketik untuk lihat soalan." : "Gambar " + ZERO_FLASHCARDS[flash].visual + " tanpa " + (flash === 1 ? "pensel" : "epal") + ". " + ZERO_FLASHCARDS[flash].prompt + " Ketik gambar untuk semak jawapan."}
+            onClick={() => setFlipped(prev => !prev)}
+            className="block w-full rounded-2xl text-left outline-offset-4 focus-visible:outline-2 focus-visible:outline-[#0F5132]"
+            style={{ perspective: "1000px" }}>
+            <span className="grid transition-transform duration-500 ease-in-out motion-reduce:transition-none"
+              style={{ transformStyle: "preserve-3d", transform: flipped ? "rotateY(180deg)" : "rotateY(0deg)" }}>
+              <span aria-hidden={flipped} className="col-start-1 row-start-1 flex flex-col items-center justify-center gap-3 rounded-2xl border border-[#CEDFD2] bg-[#FFFDF6] p-4"
+                style={{ backfaceVisibility: "hidden" }}>
+                <ContainerFigure kind={ZERO_FLASHCARDS[flash].visual} item={flash === 1 ? "pensel" : "epal"} embedded />
+                <span className="text-center text-lg font-bold">{ZERO_FLASHCARDS[flash].prompt}</span>
+                <span className="inline-flex items-center gap-2 rounded-full bg-[#EAF2E8] px-3 py-2 text-sm font-semibold text-[#0F5132]"><RotateCcw className="size-4" aria-hidden="true" /> Ketik gambar untuk terbalik</span>
+              </span>
+              <span aria-hidden={!flipped} className="col-start-1 row-start-1 flex flex-col items-center justify-center gap-3 rounded-2xl border border-[#A9CFB7] bg-[#E6F7E9] p-6 text-center"
+                style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}>
+                <Sparkles className="size-7 text-[#0F5132]" aria-hidden="true" />
+                <span className="text-sm font-bold text-[#0F5132]">Jawapan Suku Penyu</span>
+                <span className="text-xl font-bold">{ZERO_FLASHCARDS[flash].answer}</span>
+                <span className="inline-flex items-center gap-2 text-sm font-semibold text-[#0F5132]"><RotateCcw className="size-4" aria-hidden="true" /> Ketik untuk kembali</span>
+              </span>
+            </span>
+          </button>
           <div className="flex flex-wrap gap-2">{ZERO_FLASHCARDS.map((entry, index) =>
             <Button key={entry.title} type="button" variant="outline" aria-pressed={flash === index} onClick={() => { setFlash(index); setFlipped(false); }}>{entry.title}</Button>
           )}</div>
