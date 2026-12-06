@@ -86,7 +86,8 @@ export default function LessonShellRenderer({
   onBlockComplete,
   onLessonComplete,
   onMistake,
-  enableVisualDiagnostics = false
+  enableVisualDiagnostics = false,
+  preferPublishedContent = false
 }) {
   const lessonShell = lessonShellProp || lesson;
   const [currentStageIdx, setCurrentStageIdx] = useState(0);
@@ -215,7 +216,7 @@ export default function LessonShellRenderer({
     );
   }
 
-  if (isKenaliSifarStory(meta, blocksByType.STORY_HOOK?.content || {})) {
+  if (!preferPublishedContent && isKenaliSifarStory(meta, blocksByType.STORY_HOOK?.content || {})) {
     return <KenaliSifarJourney key={lessonIdentity}
       studentName={studentName}
       onLessonComplete={onLessonComplete}
