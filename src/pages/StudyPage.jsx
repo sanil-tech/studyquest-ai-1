@@ -3,6 +3,7 @@ import { base44 } from "@/api/base44Client";
 import { useParams, useSearchParams, Link } from "react-router-dom";
 import { matchesEducationLevel, getStudentEducationLevel } from "@/lib/childUtils";
 import { useStudentData } from "@/hooks/useStudentData";
+import { findPublishedKenaliSifar, getKenaliSifarPath } from "@/lib/kenaliSifarStudentRoute";
 import {
   ArrowLeft, Compass, Play, BookOpen, ArrowRight, Sparkles
 } from "lucide-react";
@@ -71,6 +72,7 @@ export default function StudyPage() {
 
   const [subjects, setSubjects] = useState([]);
   const [topics, setTopics] = useState([]);
+  const [kenaliSifar, setKenaliSifar] = useState(null);
   const [selectedSubject, setSelectedSubject] = useState(null);
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -131,6 +133,27 @@ export default function StudyPage() {
     if (!topics || !user || !hasStudentLevel) return [];
     return topics.filter((t) => matchesEducationLevel(studentLevel, t.form_level));
   }, [topics, user, hasStudentLevel, studentLevel]);
+
+  const kenaliSifarTopicId = studentLevel === "Tahun 1" &&
+    selectedSubject?.name?.trim().toLowerCase() === "matematik"
+    ? filteredTopics.find((topic) => topic.name?.trim().toLowerCase() === "nombor hingga 100")?.id
+    : null;
+
+  useEffect(() => {
+    let current = true;
+    setKenaliSifar(null);
+    if (kenaliSifarTopicId) {
+      base44.entities.Lesson.filter({
+        topic_id: kenaliSifarTopicId,
+        content_status: "published",
+      }).then((lessons) => {
+        if (current) setKenaliSifar(findPublishedKenaliSifar(lessons, kenaliSifarTopicId));
+      }).catch(() => {
+        if (current) setKenaliSifar(null);
+      });
+    }
+    return () => { current = false; };
+  }, [kenaliSifarTopicId]);
 
   const handleSelectSubject = async (sub) => {
     setSelectedSubject(sub);
@@ -407,6 +430,15 @@ export default function StudyPage() {
                   <span>Mula Bab</span>
                 </span>
               </Link>
+              {topic.id === kenaliSifarTopicId && kenaliSifar?.topic_id === topic.id && (
+                <Link
+                  to={getKenaliSifarPath(selectedSubject.id, topic.id, kenaliSifar.published_version_id)}
+                  className="mx-4 mb-4 flex w-fit items-center gap-2 rounded-xl bg-[#EDF4F0] px-4 py-2 text-sm font-semibold text-[#133E30] hover:bg-[#DEEAE3] focus-visible:outline focus-visible:outline-2 sm:mx-5"
+                >
+                  <BookOpen className="h-4 w-4" aria-hidden="true" />
+                  Kenali Sifar
+                </Link>
+              )}
             </motion.div>
           ))}
         </div>
