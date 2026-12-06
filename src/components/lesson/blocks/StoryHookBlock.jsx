@@ -41,17 +41,17 @@ export default function StoryHookBlock({
   return (
     <div className="bg-white border border-[#E2DED2] rounded-2xl overflow-hidden text-left">
       {/* Ilustrasi Buku Cerita Bergambar (Watercolor Storybook) Mengikut Kandungan Cerita */}
-      <div className="relative h-60 sm:h-72 bg-[#EEF3EE] overflow-hidden">
+      <div className={content.preserve_story_framing ? "relative bg-[#EEF3EE]" : "relative h-60 sm:h-72 bg-[#EEF3EE] overflow-hidden"}>
         <img
           src={bannerImg}
-          alt={content.topic || "Ilustrasi situasi cerita"}
+          alt={content.image_alt || content.topic || "Ilustrasi situasi cerita"}
           referrerPolicy="no-referrer"
-          className="w-full h-full object-cover"
+          className={content.preserve_story_framing ? "w-full h-auto block" : "w-full h-full object-cover"}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#10241A]/80 via-[#10241A]/15 to-transparent pointer-events-none" />
 
         {/* Lencana Bilangan Objek Cerita (jika cerita menyebut kuantiti khusus seperti 8 guli merah & 5 guli kuning) */}
-        {sceneInfo.groups.length > 0 && (
+        {!content.preserve_story_framing && sceneInfo.groups.length > 0 && (
           <div className="absolute top-3.5 left-4 right-4 flex flex-wrap items-center gap-2 pointer-events-none">
             {sceneInfo.groups.map((grp, idx) => (
               <span
