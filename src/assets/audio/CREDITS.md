@@ -1,3 +1,3 @@
 # Audio credits
 
-`kenali-sifar-applause.mp3`: excerpt from [Applause II](https://commons.wikimedia.org/wiki/File:Applause_ii.ogg) by thore (PDSounds #405), released into the public domain by the author. The excerpt was shortened, filtered, volume-adjusted, and faded for StudyQuest.
+`kenali-sifar-kids-yeah.mp3` is a short mix of [S12-21 Kids yelling “yeah!”](https://freesound.org/people/craigsmith/sounds/675108/) by craigsmith and [Kids applauding 1](https://freesound.org/people/Sadiquecat/sounds/794335/) by Sadiquecat. Both sources are released under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The excerpts were trimmed, filtered, balanced, and faded for this lesson.

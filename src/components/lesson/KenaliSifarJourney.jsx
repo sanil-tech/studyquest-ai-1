@@ -4,10 +4,10 @@ import { ArrowLeft, ArrowRight, CheckCircle2, RotateCcw, Sparkles, Volume2, Volu
 import { Button } from "@/components/ui/button";
 import TeacherVoiceButton from "./TeacherVoiceButton";
 import { playSukuPenyuClip, stopTeacherVoice, useTeacherVoice } from "@/lib/teacherVoice";
-import { playKenaliSifarFeedback } from "@/lib/kenaliSifarFeedback";
+import { playKenaliSifarRetry } from "@/lib/kenaliSifarFeedback";
 import { KENALI_SIFAR_STORY } from "@/lib/kenaliSifarStory";
 import { ZERO_STAGES, ZERO_PRACTICE, ZERO_FLASHCARDS, ZERO_QUIZ, scoreZeroRound } from "@/lib/kenaliSifarJourney";
-import applauseSound from "@/assets/audio/kenali-sifar-applause.mp3";
+import celebrationSound from "@/assets/audio/kenali-sifar-kids-yeah.mp3";
 import storybook from "@/assets/images/kenali-sifar-storybook.webp";
 import sukuPenyu from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
 
@@ -98,7 +98,7 @@ function SukuVoice({ text, clip, label = "Dengar Suku Penyu" }) {
     if (activeStatus === "paused") return resume();
     if (activeStatus === "loading") return;
     setUnavailable(false);
-    const result = await playSukuPenyuClip(clip);
+    const result = await playSukuPenyuClip(clip, text);
     if (result === "unavailable") setUnavailable(true);
   }
 
@@ -158,7 +158,7 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
   const [clue, setClue] = useState(false);
   const [feedbackMuted, setFeedbackMuted] = useState(false);
   const feedbackContext = useRef(null);
-  const applauseRef = useRef(null);
+  const celebrationRef = useRef(null);
   const openingSolved = useRef(false);
   const practiceSolved = useRef(false);
   const [concept, setConcept] = useState(0);
@@ -218,22 +218,25 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
     }
     if (feedbackMuted) return;
     stopTeacherVoice();
-    if (correct && applauseRef.current) {
-      try {
-        applauseRef.current.currentTime = 0;
-        applauseRef.current.volume = 0.65;
-        void applauseRef.current.play().catch(() => {});
-        return;
-      } catch {
-        // Keep the previous short Web Audio effect as a fallback.
+    if (correct) {
+      const sound = celebrationRef.current;
+      if (sound) {
+        try {
+          sound.currentTime = 0;
+          sound.volume = 0.7;
+          void sound.play().catch(() => {});
+        } catch {
+          // No synthetic percussion fallback; confetti and text are still shown.
+        }
       }
+      return;
     }
     try {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       if (!AudioCtx) return;
       const ctx = feedbackContext.current ??= new AudioCtx();
       if (ctx.state === "suspended") void ctx.resume().catch(() => {});
-      playKenaliSifarFeedback(ctx, correct);
+      playKenaliSifarRetry(ctx);
     } catch {
       // Maklum balas teks kekal jika peranti tidak boleh memainkan bunyi.
     }
@@ -300,7 +303,7 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
 
   return (
     <div className={"mx-auto w-full max-w-2xl space-y-4 " + ink}>
-      <audio ref={applauseRef} src={applauseSound} preload="auto" aria-hidden="true" />
+      <audio ref={celebrationRef} src={celebrationSound} preload="auto" aria-hidden="true" />
       <header className={card + " space-y-3"}>
         <p className="text-sm font-semibold text-[#0F5132]">Matematik Tahun 1 · Pengembaraan 5 tahap</p>
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -310,9 +313,9 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
             onClick={() => {
               const next = !feedbackMuted;
               setFeedbackMuted(next);
-              if (next && applauseRef.current) {
-                applauseRef.current.pause();
-                applauseRef.current.currentTime = 0;
+              if (next && celebrationRef.current) {
+                celebrationRef.current.pause();
+                celebrationRef.current.currentTime = 0;
               }
               if (next && feedbackContext.current) {
                 const ctx = feedbackContext.current;

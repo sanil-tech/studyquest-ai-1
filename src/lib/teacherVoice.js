@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { toast } from "@/components/ui/use-toast";
 import { base44 } from "@/api/base44Client";
 import { formatMalaySpeechText } from "./malaySpeechFormatter";
+import { SUKU_PENYU_AUDIO } from "./sukuPenyuAudioManifest";
 
 export const AUDIO_ACCENT_VERSION = "my-v4";
 
@@ -878,11 +879,25 @@ export async function speakAsTeacher({
   }
 }
 
-// Pilihan watak untuk Kenali Sifar. Guna pemain yang sama, tanpa mengubah profil guru.
-export async function playSukuPenyuClip(clip) {
+// Kenali Sifar only. Main failure and Core fallback are independent, while the
+// teacher voice settings and playback routing remain unchanged.
+async function readSukuPenyuAudio(payload) {
+  if (payload?.audioBase64) {
+    return { bytes: base64ToUint8Array(payload.audioBase64), mimeType: payload.mimeType || "audio/wav" };
+  }
+  const url = payload?.audioUrl || payload?.url || payload?.audio_url;
+  if (typeof url === "string" && url.startsWith("https://")) {
+    const response = await fetch(url, { signal: AbortSignal.timeout(12000) });
+    if (!response.ok) throw new Error("Audio watak tidak tersedia.");
+    return { bytes: new Uint8Array(await response.arrayBuffer()), mimeType: payload.mimeType || "audio/mpeg" };
+  }
+  throw new Error("Audio watak tidak tersedia.");
+}
+
+export async function playSukuPenyuClip(clip, script = "") {
   if (typeof window === "undefined") return "cancelled";
   const id = "kenali-sifar-pilot-" + clip;
-  const key = "suku-penyu-v1|" + clip;
+  const key = "suku-penyu-v2|" + clip;
   ensureUnlockedAudioContext();
   stopTeacherVoice();
   const seq = requestSeq;
@@ -891,23 +906,42 @@ export async function playSukuPenyuClip(clip) {
   try {
     let entry = audioBytesCache.get(key);
     if (!entry) {
-      const res = await base44.functions.invoke("generateSukuPenyuVoice", { clip });
+      const generated = Object.hasOwn(SUKU_PENYU_AUDIO, clip) ? SUKU_PENYU_AUDIO[clip] : null;
+      if (generated) {
+        try {
+          entry = await readSukuPenyuAudio({ audioUrl: generated, mimeType: "audio/wav" });
+          if (entry.bytes.byteLength <= 44) entry = null;
+        } catch {
+          // If the generated audio cannot be loaded, request another render.
+          entry = null;
+        }
+      }
       if (seq !== requestSeq) return "cancelled";
-      const payload = res?.data;
-      if (payload?.voiceId !== "suku_penyu") throw new Error("Audio watak tidak tersedia.");
-      if (payload.audioBase64) {
-        entry = { bytes: base64ToUint8Array(payload.audioBase64), mimeType: payload.mimeType || "audio/wav" };
-      } else if (typeof payload.audioUrl === "string" && payload.audioUrl.startsWith("https://")) {
-        const response = await fetch(payload.audioUrl, { signal: AbortSignal.timeout(12000) });
-        if (!response.ok || seq !== requestSeq) throw new Error("Audio sandaran tidak tersedia.");
-        entry = { bytes: new Uint8Array(await response.arrayBuffer()), mimeType: "audio/mpeg" };
-      } else {
-        throw new Error("Audio watak tidak tersedia.");
+    }
+    if (!entry) {
+      try {
+        const res = await base44.functions.invoke("generateSukuPenyuVoice", { clip });
+        if (seq !== requestSeq) return "cancelled";
+        if (res?.data?.voiceId !== "suku_penyu") throw new Error("Audio watak tidak tersedia.");
+        entry = await readSukuPenyuAudio(res.data);
+        if (entry.bytes.byteLength <= 44) throw new Error("Audio watak kosong.");
+      } catch {
+        if (seq !== requestSeq) return "cancelled";
+        // The pilot scripts are lesson copy, with no student name in the audio request.
+        const text = formatMalaySpeechText(script, { maxLength: 500 });
+        if (!text) throw new Error("Teks Suku Penyu tidak tersedia.");
+        const result = await base44.integrations.Core.GenerateSpeech({
+          text,
+          voice: "sunny",
+          language_code: "ms",
+        });
+        if (seq !== requestSeq) return "cancelled";
+        entry = await readSukuPenyuAudio(result?.data || result);
       }
       if (seq !== requestSeq) return "cancelled";
       if (entry.bytes.byteLength <= 44) throw new Error("Audio watak kosong.");
-      rememberCachedAudio(key, entry);
     }
+    rememberCachedAudio(key, entry);
     await playAudioBytes(entry.bytes, entry.mimeType, seq, id);
     return seq === requestSeq ? "playing" : "cancelled";
   } catch {
