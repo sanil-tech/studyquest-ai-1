@@ -403,7 +403,19 @@ function buildKenaliSifarContentPrompt(metadata) {
       correct_reasoning: "Bekas masih ada walaupun tiada objek di dalamnya.",
     },
     practice: { instruction: "Arahan pendek khusus untuk widget ini.", seed_data: seedSchema || {} },
-    quiz: { questions: [{ stem: "Soalan yang boleh dijawab daripada teks sahaja.", visual: null, options: ["Pilihan 1", "Pilihan 2", "Pilihan 3", "Pilihan 4"], correct_index: 0, explanation: "Satu ayat maklum balas.", tp_level: "TP1", misconception_tag: "isi_vs_bekas" }] },
+    quiz: {
+      questions: [
+        {
+          stem: "Soalan pengukuhan utama 1 yang boleh dijawab daripada teks sahaja.",
+          visual: null,
+          options: ["Pilihan 1", "Pilihan 2", "Pilihan 3", "Pilihan 4"],
+          correct_index: 0,
+          explanation: "Satu ayat maklum balas pendek mesra Tahun 1.",
+          round: "core",
+          misconception_tag: "isi_vs_bekas"
+        }
+      ]
+    },
     key_takeaway: {
       poster: {
         theme: "emerald", posterTitle: "KENALI SIFAR", tagline: "Tiada objek bermaksud sifar.", heroVisual: null,
@@ -414,18 +426,18 @@ function buildKenaliSifarContentPrompt(metadata) {
       memory_tip: "Petua ringkas tanpa emoji.",
       flashcards: [{ term: "Istilah", definition: "Maksud ringkas." }],
     },
-    celebration: { celebration_message: "Tahniah, {student_name}!", badge_name: "Kenali Sifar" },
+    celebration: { celebration_message: "Tahniah, {student_name}! Kamu telah selesai mengulang kaji Kenali Sifar.", badge_name: "Kenali Sifar", total_xp: 0, total_coins: 0 },
   };
   return [
     "KAD ARAHAN: KENALI SIFAR — MATEMATIK TAHUN 1 (KSSR Semakan).",
-    "SK 1.2 Nilai Nombor. Rujukan SP 1.2.1 Menamakan nombor hingga 100; fokus subtopik ini sahaja ialah menerangkan sifar sebagai tiada objek. Sasaran " + target + " ialah panduan kesukaran, bukan keputusan penguasaan murid.",
+    "SK 1.2 Nilai Nombor. Rujukan SP 1.2.1 Menamakan nombor hingga 100; fokus subtopik ini sahaja ialah menerangkan sifar sebagai tiada objek. Ini ialah latihan ingatan, BUKAN penilaian TP. Jangan sebut markah TP, XP atau syiling bonus.",
     getKenaliSifarStoryPrompt(),
-    "Guna ayat pendek Bahasa Melayu Malaysia, satu tindakan setiap arahan. Jangan masukkan operasi aritmetik atau nilai tempat. Bezakan 'bakul kosong' (keadaan bekas) daripada 'sifar epal' (bilangan isi). Sebelum murid mencuba, jangan beri angka, kapsyen atau narasi yang menjawab soalan. Gunakan 0 dalam penerangan dan 'sifar' dalam audio penerangan.",
+    "Guna ayat pendek Bahasa Melayu Malaysia yang sesuai untuk murid Tahun 1, satu tindakan setiap arahan. Jangan masukkan operasi aritmetik atau nilai tempat. Bezakan 'bakul kosong' (keadaan bekas) daripada 'sifar epal' (bilangan isi). Sebelum murid mencuba, jangan beri angka, kapsyen atau narasi yang menjawab soalan. Gunakan 0 dalam penerangan dan 'sifar' dalam audio penerangan.",
     "Konkrit: gunakan objek sebenar jika ada, atau pemerhatian dua bekas yang ditunjukkan. Bergambar: sambungkan dengan adegan yang sama selepas murid mencuba. Abstrak: kaitkan tiada isi dengan simbol 0. Contoh berpandu guna satu konteks baharu. Betulkan salah faham 'satu bekas bermaksud satu objek'.",
     "Latihan: widget " + widgetType + ". Gunakan struktur seed_data dalam contoh. Untuk seret dan lepas, sediakan sekurang-kurangnya empat label item unik dengan dua kategori sepadan. Bezakan jenis bekas dan isinya; jangan gunakan nilai tempat.",
-    "WAJIB: quiz.questions mesti mengandungi tepat 10 objek soalan yang lengkap; satu entri dalam contoh hanyalah format, bukan jumlah. Sediakan kesemua sepuluh soalan dahulu dalam kuiz, barulah lengkapkan nota dan rumusan. Kekalkan penerangan ringkas untuk ruang output. Kuiz ialah bank ulangan, bukan semua wajib dimainkan sekali duduk. Pelbagaikan mengenal bekas tanpa isi, memadankan keadaan itu dengan simbol 0, dan menggunakan konsep pada bekas baharu. Setiap soalan mesti cukup maklumat dalam teks, mempunyai empat pilihan unik dan hanya satu jawapan betul; correct_index integer 0 hingga 3. Pelbagaikan kedudukan jawapan dan elakkan soalan yang sama dengan hanya menukar nama. Guna quiz.questions[].visual: null kerana rajah compare_groups memaparkan bilangannya. Jangan berikan jawapan dalam soalan atau audio; penerangan jawapan hanya dalam explanation. Gunakan visual yang sepadan untuk nota atau rumusan jika berguna, bukan pada soalan ini.",
-    "Rumusan: 3 isi pendek, 3 posterCards, 3 flashcardVisuals sepadan dengan 3 flashcards. Bezakan bekas, isi, dan simbol 0. Jangan dakwa murid sudah menguasai TP hanya kerana selesai modul.",
-    "Pulangkan satu objek JSON sah, tanpa Markdown. Contoh struktur di bawah menunjukkan satu entri bagi setiap tatasusunan; isi jumlah sebenar mengikut arahan. Ganti semua teks contoh generik dengan kandungan sebenar. Jangan reka fail, URL gambar atau kod banner.",
+    "WAJIB: quiz.questions MESTI mengandungi TEPAT 10 objek soalan unik yang sepadan dengan nota: 5 soalan pertama (indeks 0-4, round: \"core\") ialah Pengukuhan Utama, dan 5 soalan berikutnya (indeks 5-9, round: \"practice\") ialah soalan pilihan dalam Laluan Rahsia. Satu entri dalam contoh hanyalah format, BUKAN jumlah! JANGAN berhenti pada 2 atau 3 soalan. Ini latihan ingatan, bukan penilaian TP. Pelbagaikan mengenal bekas tanpa isi, memadankan keadaan itu dengan simbol 0, membezakan bekas dengan isi, dan menggunakan konsep pada bekas baharu. Setiap soalan mesti cukup maklumat dalam teks, mempunyai empat pilihan berbeza (tiada pilihan berulang), satu jawapan betul (correct_index integer 0 hingga 3), dan explanation satu ayat maklum balas pendek Bahasa Melayu sesuai untuk Tahun 1. Pelbagaikan kedudukan jawapan dan elakkan soalan yang sama dengan hanya menukar nama. Guna quiz.questions[].visual: null.",
+    "Rumusan: tepat 3 isi pendek, 3 posterCards, 3 flashcardVisuals sepadan dengan tepat 3 flashcards. Bezakan bekas, isi, dan simbol 0. Jangan dakwa murid sudah menguasai TP atau mendapat XP/syiling bonus.",
+    "Pulangkan satu objek JSON sah, tanpa Markdown. Contoh struktur di bawah menunjukkan satu entri bagi setiap tatasusunan; isi jumlah sebenar (tepat 10 soalan, 3 kad imbas, 3 rumusan) mengikut arahan. Ganti semua teks contoh generik dengan kandungan sebenar. Jangan reka fail, URL gambar atau kod banner.",
     JSON.stringify(schema, null, 2),
   ].join("\n\n");
 }
@@ -1133,22 +1145,23 @@ function mergeContentIntoShell(shell, aiContent) {
     );
   }
 
-  // Block 6: KNOWLEDGE_CHECK (Bank 10 Soalan PBD Bergambar)
+  // Block 6: KNOWLEDGE_CHECK (Bank 10 Soalan Pengukuhan)
   if (Array.isArray(aiContent.quiz?.questions)) {
     filled.blocks[5].content.questions = aiContent.quiz.questions
       .filter((q) => q && (q.stem || q.question))
-      .map((q) => {
+      .map((q, qIdx) => {
         const opts = Array.isArray(q.options) ? q.options.map((o) => String(o)) : [];
         const rawIdx = Number(q.correct_index);
         const safeIdx = Number.isFinite(rawIdx) && rawIdx >= 0 && rawIdx < opts.length ? rawIdx : 0;
         const stemText = String(q.stem || q.question || "").trim();
         return {
           stem: stemText,
-          visual: syncVisualWithText(stemText, sanitizeVisualObject(q.visual)),
+          visual: fixedZeroHook ? null : syncVisualWithText(stemText, sanitizeVisualObject(q.visual)),
           options: opts,
           correct_index: safeIdx,
           explanation: String(q.explanation || "").trim(),
-          tp_level: String(q.tp_level || shell.metadata.target_tp || "TP2"),
+          round: fixedZeroHook ? (qIdx < 5 ? "core" : "practice") : (q.round || undefined),
+          tp_level: fixedZeroHook ? "" : String(q.tp_level || shell.metadata.target_tp || "TP2"),
           misconception_tag: String(q.misconception_tag || "").trim()
         };
       });
@@ -1494,11 +1507,18 @@ async function generateValidatedKenaliSifar(shell) {
   let prompt = basePrompt;
   let repairBase = null;
   let lastErrors = [];
-  for (let attempt = 0; attempt < 2; attempt++) {
+  const trace = { attempts: 0, raw_question_counts: [], repair_used: false, provider: null };
+
+  for (let attempt = 0; attempt < 3; attempt++) {
+    trace.attempts = attempt + 1;
     const generated = await callLLMForContent(shell.metadata, prompt);
+    trace.provider = generated.provider || trace.provider;
     if (!generated.content) {
+      trace.raw_question_counts.push(0);
       lastErrors = ["Tiada hasil penjanaan AI diterima. Sila cuba semula apabila penjana tersedia."];
     } else {
+      const rawQs = generated.content?.quiz?.questions;
+      trace.raw_question_counts.push(Array.isArray(rawQs) ? rawQs.length : 0);
       const candidate = repairBase
         ? { ...repairBase, quiz: generated.content.quiz }
         : generated.content;
@@ -1506,7 +1526,7 @@ async function generateValidatedKenaliSifar(shell) {
       if (!rawBank.valid) {
         // The general merger normalizes indices to zero; reject bad raw answers before it can hide them.
         lastErrors = rawBank.errors;
-        if (attempt === 0 &&
+        if (!repairBase &&
             ["learning_objective", "concept_cpa", "worked_example", "practice", "key_takeaway", "celebration"]
               .every((key) => candidate[key] && typeof candidate[key] === "object")) {
           repairBase = candidate;
@@ -1515,6 +1535,10 @@ async function generateValidatedKenaliSifar(shell) {
         const filledShell = mergeContentIntoShell(shell, candidate);
         filledShell.is_fallback = false;
         filledShell.ai_provider = generated.provider;
+        if (filledShell.blocks?.[7]?.content) {
+          filledShell.blocks[7].content.total_xp = 0;
+          filledShell.blocks[7].content.total_coins = 0;
+        }
         const standard = validateLessonShell(filledShell);
         const pilot = validateKenaliSifarDraft(filledShell);
         lastErrors = [...new Set([...pilot.errors, ...standard.errors])];
@@ -1528,32 +1552,106 @@ async function generateValidatedKenaliSifar(shell) {
             ai_error: null,
             ai_content_received: true,
             is_fallback: false,
+            generation_trace: trace,
             metadata: shell.metadata
           };
         }
       }
     }
 
-    if (attempt === 0) {
+    if (attempt < 2) {
       const diagnostics = lastErrors.slice(0, 6).join(" ");
-      prompt = repairBase
-        ? buildKenaliSifarQuizRepairPrompt(diagnostics)
-        : basePrompt + "\n\nSEMAKAN PERCUBAAN PERTAMA GAGAL. Jana semula satu objek JSON lengkap dengan semua 8 blok. Utamakan tepat 10 soalan sebenar, berbeza, dengan empat pilihan unik dan indeks jawapan integer 0 hingga 3. Baiki perkara berikut: " + diagnostics;
+      if (repairBase) {
+        trace.repair_used = true;
+        prompt = buildKenaliSifarQuizRepairPrompt(diagnostics);
+      } else {
+        prompt =
+          basePrompt +
+          "\n\nSEMAKAN PERCUBAAN SEBELUMNYA GAGAL. Jana semula satu objek JSON lengkap dengan semua 8 blok. Utamakan tepat 10 soalan sebenar (5 pengukuhan utama + 5 Laluan Rahsia), berbeza, dengan empat pilihan unik dan indeks jawapan integer 0 hingga 3. Baiki perkara berikut: " +
+          diagnostics;
+      }
     }
   }
 
-  const error = new Error("Draf Kenali Sifar tidak lulus selepas satu cubaan semula. " +
-    lastErrors.slice(0, 2).join(" "));
+  const error = new Error(
+    "Draf Kenali Sifar tidak lulus selepas cubaan pembaikan (" +
+      trace.attempts +
+      " cubaan; bilangan soalan mentah: " +
+      trace.raw_question_counts.join(" -> ") +
+      "). " +
+      lastErrors.slice(0, 2).join(" ")
+  );
   error.validation = { valid: false, errors: lastErrors, warnings: [] };
+  error.generation_trace = trace;
   throw error;
+}
+
+/**
+ * Regenerates ONLY the 10-question bank for an existing Kenali Sifar draft,
+ * preserving all other 7 valid blocks untouched.
+ */
+export async function regenerateKenaliSifarQuestionBankOnly(lesson, diagnostics = "") {
+  if (!lesson || !Array.isArray(lesson.blocks)) {
+    throw new Error("Draf pelajaran tidak sah.");
+  }
+  const metadata = lesson.metadata || lesson.meta || {};
+  const prompt = buildKenaliSifarQuizRepairPrompt(
+    diagnostics || "Jana tepat 10 soalan unik (5 pengukuhan utama + 5 pilihan Laluan Rahsia)."
+  );
+
+  let lastErrors = [];
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const repairPrompt =
+      attempt === 0
+        ? prompt
+        : buildKenaliSifarQuizRepairPrompt(lastErrors.slice(0, 6).join(" "));
+    const generated = await callLLMForContent(metadata, repairPrompt);
+    const rawQuestions = generated?.content?.quiz?.questions;
+    const check = validateKenaliSifarQuestionBank(rawQuestions);
+    if (check.valid) {
+      const updated = JSON.parse(JSON.stringify(lesson));
+      const quizIdx = updated.blocks.findIndex((b) => b?.block_type === "KNOWLEDGE_CHECK");
+      if (quizIdx === -1) throw new Error("Blok KNOWLEDGE_CHECK tidak dijumpai dalam draf.");
+      const normalizedQuestions = rawQuestions.map((q, idx) => ({
+        stem: String(q.stem || q.question || "").trim(),
+        visual: null,
+        options: q.options.map((o) => String(o).trim()),
+        correct_index: Number(q.correct_index),
+        explanation: String(q.explanation || "").trim(),
+        round: idx < 5 ? "core" : "practice",
+        tp_level: "",
+        misconception_tag: String(q.misconception_tag || "isi_vs_bekas").trim(),
+      }));
+      updated.blocks[quizIdx].content = {
+        ...(updated.blocks[quizIdx].content || {}),
+        questions: normalizedQuestions,
+      };
+      if (updated.blocks[quizIdx].payload) {
+        updated.blocks[quizIdx].payload = updated.blocks[quizIdx].content;
+      }
+      return {
+        success: true,
+        lesson: updated,
+        question_count: normalizedQuestions.length,
+        provider: generated.provider,
+      };
+    }
+    lastErrors = check.errors;
+  }
+
+  const err = new Error(
+    "Gagal menjana semula 10 soalan Kenali Sifar: " + lastErrors.slice(0, 3).join(" ")
+  );
+  err.validation = { valid: false, errors: lastErrors };
+  throw err;
 }
 
 function buildKenaliSifarQuizRepairPrompt(diagnostics) {
   return [
     "TUGAS RINGKAS: baiki bank soalan Kenali Sifar sahaja untuk Matematik Tahun 1, SP 1.2.1.",
-    "Pulangkan hanya satu objek JSON berbentuk {\"quiz\":{\"questions\":[...]}}. questions MESTI mengandungi tepat 10 soalan lengkap. Jangan jana semula kisah, nota, latihan, atau rumusan.",
-    "Setiap soalan menggunakan stem, visual (null), options (empat teks berbeza), correct_index (integer 0–3), explanation (satu ayat), tp_level dan misconception_tag.",
-    "Gunakan ayat ringkas Bahasa Melayu Malaysia. Soalan mesti boleh dijawab daripada teks sahaja. Uji 0/sifar sebagai tiada objek di dalam bekas yang masih wujud; bezakan bilangannya daripada bilangan bekas. Pelbagaikan tempat, cara soalan dan kedudukan jawapan; jangan sekadar tukar nama. Jangan guna operasi aritmetik, nilai tempat, gambar atau teks contoh.",
+    "Pulangkan hanya satu objek JSON berbentuk {\"quiz\":{\"questions\":[...]}}. questions MESTI mengandungi TEPAT 10 soalan lengkap: 5 soalan pertama (round: \"core\") ialah Pengukuhan Utama, dan 5 soalan berikutnya (round: \"practice\") ialah soalan pilihan dalam Laluan Rahsia. Jangan jana semula kisah, nota, latihan, atau rumusan.",
+    "Ini ialah latihan ingatan, BUKAN penilaian TP. Setiap soalan menggunakan stem, visual (null), options (empat teks berbeza), correct_index (integer 0–3), explanation (satu ayat maklum balas pendek Bahasa Melayu sesuai untuk Tahun 1), round (\"core\" atau \"practice\"), dan misconception_tag.",
+    "Gunakan ayat ringkas Bahasa Melayu Malaysia. Soalan mesti boleh dijawab daripada teks sahaja. Uji 0/sifar sebagai tiada objek di dalam bekas yang masih wujud; bezakan bilangannya daripada bilangan bekas. Pelbagaikan tempat, cara soalan dan kedudukan jawapan; jangan sekadar tukar nama. Jangan guna operasi aritmetik, nilai tempat, gambar, tuntutan TP, XP, syiling bonus, atau teks contoh.",
     "Jika menggunakan adegan asal, Aina ada 5 epal merah di dalam bakul kirinya dan bakul Adam di kanan tiada epal. Jangan kelirukan isi dan bekas.",
     "Baiki isu penghasilan sebelum ini: " + diagnostics
   ].join("\n");

@@ -86,6 +86,9 @@ export function validateKenaliSifarDraft(lesson) {
       normalize(story?.help_continuation) !== normalize(KENALI_SIFAR_STORY.question)) {
     errors.push("Kisah dan soalan pembuka mesti sepadan dengan ilustrasi Kenali Sifar yang diluluskan.");
   }
+  if (presentText(story?.image_url)) {
+    errors.push("Ilustrasi Kenali Sifar tidak boleh digantikan dengan URL gambar luar yang bercanggah.");
+  }
   const validateText = (type, label, values) => {
     const block = content(type);
     const fields = values(block);

@@ -28,24 +28,27 @@ function readPractice(item, index) {
     showIllustration: empty || Boolean(countMatch), count: empty ? 0 : Number(countMatch?.[1] || 1),
     item: empty ? emptyItem : (countMatch?.[2]?.toLowerCase() || "objek") };
 }
-export function getPublishedKenaliSifarJourney(shell) {
-  if (!shell?.lesson_version_id || !Array.isArray(shell.blocks)) return null;
+export function getPublishedKenaliSifarJourney(shell, options = {}) {
+  const allowDraft = Boolean(options?.allowDraft);
+  if (!shell || !Array.isArray(shell.blocks)) return null;
+  if (!allowDraft && !shell.lesson_version_id) return null;
+  if (shell.is_fallback === true || shell.ai_provider === "offline-template") return null;
   try {
     const get = type => {
       const found = shell.blocks.filter(b => b.block_type === type);
       if (found.length !== 1) throw new Error("missing or duplicate block " + type);
-      return parse(found[0].content);
+      return parse(found[0].content ?? found[0].payload);
     };
     const story = get("STORY_HOOK"), objective = get("LEARNING_OBJECTIVE");
     const concept = get("CONCEPT_CPA"), example = get("WORKED_EXAMPLE");
     const practice = get("INTERACTIVE_PRACTICE"), recap = get("KEY_TAKEAWAY"), quiz = get("KNOWLEDGE_CHECK");
     get("MISSION_COMPLETE");
-    const old = shell.lesson_version_id === legacyVersion;
+    const versionId = shell.lesson_version_id || "draft-preview";
+    const old = versionId === legacyVersion;
     const openingText = old ? KENALI_SIFAR_STORY.text : clean(story.story_text);
     const openingQuestion = old ? KENALI_SIFAR_STORY.question : clean(story.help_continuation);
-    // This journey is deliberately scoped to the approved Adam/Aina opening and expected answer 0.
-    // A changed story needs revalidation rather than silently using a mismatched answer or asset.
-    if (!old && (openingText !== KENALI_SIFAR_STORY.text || openingQuestion !== KENALI_SIFAR_STORY.question)) return null;
+    // Reject contradictory custom image URLs or altered opening story so approved illustration always matches.
+    if (!old && (clean(story.image_url) || openingText !== KENALI_SIFAR_STORY.text || openingQuestion !== KENALI_SIFAR_STORY.question)) return null;
     const concepts = [concept.concrete, concept.pictorial, concept.abstract].map(c =>
       ({ title:clean(c?.title), text:clean(c?.explanation), visual:c?.visual || null }));
     if (old) {
@@ -64,8 +67,9 @@ export function getPublishedKenaliSifarJourney(shell) {
     const summary = (recap.summary_points||[]).map(clean).filter(Boolean);
     const flashcards = (recap.flashcards||[]).map((c,i)=>({title:clean(c.term),prompt:"Apakah maksud " + clean(c.term) + "?",
        answer:clean(c.definition),symbol:clean(recap.poster?.flashcardVisuals?.[i]?.symbol)||clean(c.term)}));
-    if (!summary.length || !flashcards.length || flashcards.some(c=>!c.title||!c.answer)) return null;
+    if (!summary.length || flashcards.length !== 3 || flashcards.some(c=>!c.title||!c.answer)) return null;
     if (!Array.isArray(quiz.questions) || quiz.questions.length !== ten) return null;
+    const seenStems = new Set();
     const questions=quiz.questions.map((q,i)=>{
       let prompt=clean(q.stem || q.question), feedback=clean(q.explanation);
       const choices=(q.options||[]).map(clean);
@@ -78,12 +82,17 @@ export function getPublishedKenaliSifarJourney(shell) {
         feedback = "Kita mengira guli, bukan bekas. Tiada guli di dalam kedua-dua bekas: bilangannya sifar.";
       }
       const correct = Number(q.correct_index);
-      if (!prompt || choices.length<2 || choices.some(v=>!v) || String(q.correct_index??"").trim()==="" ||
+      const stemKey = prompt.toLowerCase().replace(/\s+/g, " ");
+      const uniqueChoices = new Set(choices.map(v => v.toLowerCase()));
+      if (!prompt || seenStems.has(stemKey) || choices.length<2 || choices.some(v=>!v) ||
+          uniqueChoices.size !== choices.length || !feedback ||
+          String(q.correct_index??"").trim()==="" ||
           !Number.isInteger(correct) || correct<0 || correct>=choices.length) throw new Error("bad quiz bank");
-      return {id:"published-question-"+i,prompt,choices,correct,feedback,
-        visual:pickVisual(q,shell.lesson_version_id,i),tag:clean(q.misconception_tag)};
+      seenStems.add(stemKey);
+      return {id:"published-question-"+i,sourceIndex:i,prompt,choices,correct,feedback,
+        visual:pickVisual(q,versionId,i),tag:clean(q.misconception_tag)};
     });
-    return {versionId:shell.lesson_version_id,objective:clean(objective.i_can_statement),
+    return {versionId,isDraftPreview:allowDraft && !shell.lesson_version_id,objective:clean(objective.i_can_statement),
       opening:{text:openingText,question:openingQuestion},concepts,practiceCards,summary,flashcards,
       coreQuestions: old ? legacyCore.map(i=>questions[i]) : questions.slice(0,ZERO_ROUND_SIZE),
       optionalQuestions: old ? legacyBonus.map(i=>questions[i]) : questions.slice(ZERO_ROUND_SIZE)};

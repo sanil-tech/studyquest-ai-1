@@ -496,13 +496,7 @@ export default function LessonPage() {
               } finally {
                 savingQAScore.current = false;
               }
-              if (v2LessonData.lesson_id !== "6b151e9049bd8e176fb53bb2") await processReward(currentUser.id, {
-                activityType: "lesson_complete",
-                referenceId: `${topicId}_v2_${v2LessonData.lesson_id}`,
-                referenceName: "Misi Kenali Sifar",
-                subjectName: "Matematik",
-                reason: "Misi Kembara v2.0 Selesai",
-              }).catch(() => {});
+              // Latihan ingatan Kenali Sifar tidak mencipta rekod TP, XP, atau syiling bonus.
               setShowCelebration(true);
               confetti({ particleCount: 300, spread: 120, origin: { y: 0.5 } });
               return;

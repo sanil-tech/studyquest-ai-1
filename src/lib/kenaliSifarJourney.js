@@ -39,15 +39,18 @@ export const ZERO_ROUND_GUIDES = Object.freeze({
 export const ZERO_CORE_QUESTIONS = Object.freeze(ZERO_QUIZ.slice(0, ZERO_ROUND_SIZE));
 export const ZERO_OPTIONAL_QUESTIONS = Object.freeze(ZERO_QUIZ.slice(ZERO_ROUND_SIZE));
 
-export function buildZeroReinforcementResult(coreCorrect) {
+export function buildZeroReinforcementResult(coreCorrect, coreAnswers = []) {
   if (!Number.isInteger(coreCorrect) || coreCorrect < 0 || coreCorrect > ZERO_CORE_QUESTIONS.length) return null;
+  const score = Math.round((coreCorrect * 100) / ZERO_CORE_QUESTIONS.length);
   return {
     activityType: "lesson_reinforcement",
+    score,
+    answers: Array.isArray(coreAnswers) ? coreAnswers : [],
     reinforcement: { correct: coreCorrect, total: ZERO_CORE_QUESTIONS.length },
     completedCount: 8,
     totalBlocks: 8,
-    totalXp: 100,
-    totalCoins: 25,
+    totalXp: 0,
+    totalCoins: 0,
   };
 }
 
