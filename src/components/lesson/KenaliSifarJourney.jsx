@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import TeacherVoiceButton from "./TeacherVoiceButton";
 import MathVisualDiagram from "./MathVisualDiagram";
 import { playSukuPenyuClip, stopTeacherVoice, unlockSukuPenyuAudio, useTeacherVoice } from "@/lib/teacherVoice";
-import { playKenaliSifarRetry } from "@/lib/kenaliSifarFeedback";
+
 import { KENALI_SIFAR_STORY } from "@/lib/kenaliSifarStory";
 import { ZERO_STAGES, ZERO_PRACTICE, ZERO_FLASHCARDS, ZERO_CORE_QUESTIONS, ZERO_OPTIONAL_QUESTIONS, ZERO_ROUND_GUIDES, buildZeroReinforcementResult, scoreZeroRound } from "@/lib/kenaliSifarJourney";
 import celebrationSound from "@/assets/audio/kenali-sifar-kids-yeah.mp3";
@@ -91,54 +91,43 @@ function ContainerFigure({ kind, count = 0, item = "epal", label, revealCount = 
   );
 }
 
-function SukuVoice({ text, clip, label = "Dengar Suku Penyu", autoSpeak = false, autoDelay = 0 }) {
-  const { status, activeId, pause, resume } = useTeacherVoice();
-  const [unavailable, setUnavailable] = useState(false);
-  const autoTimerRef = useRef(null);
-  const id = "kenali-sifar-pilot-" + clip;
-  const activeStatus = activeId === id ? status : "idle";
-
+function SukuAuto({ text, clip }) {
   useEffect(() => {
-    if (!autoSpeak) return;
-    let cancelled = false;
-    autoTimerRef.current = window.setTimeout(async () => {
-      autoTimerRef.current = null;
-      if (document.hidden) return;
-      setUnavailable(false);
-      const result = await playSukuPenyuClip(clip, text);
-      if (!cancelled && result === "unavailable") setUnavailable(true);
-    }, autoDelay);
-    return () => {
-      cancelled = true;
-      if (autoTimerRef.current !== null) window.clearTimeout(autoTimerRef.current);
-      autoTimerRef.current = null;
-    };
-  }, [autoSpeak, autoDelay, clip, text]);
-
-  async function onListen() {
-    if (autoTimerRef.current !== null) window.clearTimeout(autoTimerRef.current);
-    autoTimerRef.current = null;
-    if (activeStatus === "playing") return pause();
-    if (activeStatus === "paused") return resume();
-    if (activeStatus === "loading") return;
-    setUnavailable(false);
-    const result = await playSukuPenyuClip(clip, text);
-    if (result === "unavailable") setUnavailable(true);
-  }
-
-  return <div className="flex min-w-0 max-w-full flex-wrap items-center gap-2">
-    <Button type="button" variant="outline" className={audioControl} onClick={onListen}
-      disabled={activeStatus === "loading"} aria-busy={activeStatus === "loading"}>
-      <Volume2 className="mr-1.5 h-4 w-4 shrink-0" aria-hidden="true" />
-      {({ loading: "Menyediakan suara…", playing: "Jeda", paused: "Sambung" })[activeStatus] || label}
-    </Button>
-    {unavailable && <>
-      <span role="status" className="text-sm">Suara Suku Penyu belum dapat dimainkan. Cuba lagi atau dengar bacaan guru.</span>
-      <TeacherVoiceButton clipId={id + "-teacher"} text={text} mode="story" label="Dengar bacaan guru" />
-    </>}
-  </div>;
+    const timer = window.setTimeout(() => {
+      if (!document.hidden) void playSukuPenyuClip(clip, text);
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, [clip, text]);
+  return null;
 }
 
+function playCelebrationBeforeVoice(sound, startVoice) {
+  if (!sound) { startVoice(); return null; }
+  let timer;
+  let settled = false;
+  const cleanup = () => {
+    if (settled) return false;
+    settled = true;
+    window.clearTimeout(timer);
+    sound.removeEventListener("ended", finish);
+    return true;
+  };
+  const finish = () => {
+    if (!cleanup()) return;
+    if (!sound.ended) sound.pause();
+    startVoice();
+  };
+  sound.addEventListener("ended", finish, { once: true });
+  timer = window.setTimeout(finish, 2400);
+  try {
+    sound.currentTime = 0;
+    sound.volume = 0.7;
+    void sound.play().catch(finish);
+  } catch {
+    finish();
+  }
+  return cleanup;
+}
 function Guide({ title, cue, clip, spoken = cue, autoSpeak = false, children }) {
   return (
     <section className={card + " space-y-3"}>
@@ -150,7 +139,7 @@ function Guide({ title, cue, clip, spoken = cue, autoSpeak = false, children }) 
             <h3 className="break-words text-xl font-bold leading-tight">{title}</h3>
           </div>
         </div>
-        <SukuVoice key={clip} clip={clip} text={spoken} autoSpeak={autoSpeak} />
+        {autoSpeak && <SukuAuto key={clip} clip={clip} text={spoken} />}
       </div>
       <p className="text-base leading-relaxed">{cue}</p>
       {children}
@@ -185,7 +174,11 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
   const [feedbackMuted, setFeedbackMuted] = useState(false);
   const [autoNarration, setAutoNarration] = useState(false);
   const [autoPractice, setAutoPractice] = useState(true);
-  const feedbackContext = useRef(null);
+  const feedbackEpoch = useRef(0);
+  const cancelCelebration = useRef(null);
+  const [feedbackPending, setFeedbackPending] = useState(false);
+  const { status: narrationStatus, activeId: narrationId } = useTeacherVoice();
+  const answerSpeaking = narrationId?.startsWith("kenali-sifar-pilot-practice-feedback-") && ["playing", "loading"].includes(narrationStatus);
   const celebrationRef = useRef(null);
   const openingSolved = useRef(false);
   const practiceSolved = useRef(false);
@@ -226,7 +219,11 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
       headingRef.current?.focus({ preventScroll: true });
       headingRef.current?.scrollIntoView({ block: "start", behavior: "instant" });
     }
-    return () => stopTeacherVoice();
+    return () => {
+      feedbackEpoch.current++;
+      cancelCelebration.current?.();
+      stopTeacherVoice();
+    };
   }, [stage]);
 
   useEffect(() => {
@@ -236,7 +233,7 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
   }, [stage, practiceIndex, practiceDone]);
 
   useEffect(() => {
-    if (stage !== 2 || !autoPractice || !correctPractice || practiceDone) return;
+    if (stage !== 2 || !autoPractice || !correctPractice || practiceDone || feedbackPending || answerSpeaking) return;
     // Give the learner time to read the explanation and hear the celebration.
     const timer = window.setTimeout(() => {
       if (document.hidden) return;
@@ -249,15 +246,9 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
       }
     }, PRACTICE_ADVANCE_DELAY);
     return () => window.clearTimeout(timer);
-  }, [stage, autoPractice, correctPractice, practiceDone, practiceIndex, practiceCards.length]);
+  }, [stage, autoPractice, correctPractice, practiceDone, practiceIndex, practiceCards.length, feedbackPending, answerSpeaking]);
 
-  useEffect(() => () => {
-    const ctx = feedbackContext.current;
-    feedbackContext.current = null;
-    if (ctx) void ctx.close().catch(() => {});
-  }, []);
-
-  const signalAnswer = (correct) => {
+  const signalAnswer = (correct, clip, text) => {
     if (correct) {
       // Same confetti engine and palette as StudyQuest's end-of-lesson celebration.
       // One short burst is enough for a single correct answer.
@@ -278,33 +269,30 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
       }
     }
     stopTeacherVoice();
+    cancelCelebration.current?.();
+    celebrationRef.current?.pause();
+    const epoch = ++feedbackEpoch.current;
     if (feedbackMuted) return;
-    if (correct) {
-      const sound = celebrationRef.current;
-      if (sound) {
-        try {
-          sound.currentTime = 0;
-          sound.volume = 0.7;
-          void sound.play().catch(() => {});
-        } catch {
-          // No synthetic percussion fallback; confetti and text are still shown.
-        }
-      }
-      return;
-    }
-    try {
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (!AudioCtx) return;
-      const ctx = feedbackContext.current ??= new AudioCtx();
-      if (ctx.state === "suspended") void ctx.resume().catch(() => {});
-      playKenaliSifarRetry(ctx);
-    } catch {
-      // Maklum balas teks kekal jika peranti tidak boleh memainkan bunyi.
-    }
+    unlockSukuPenyuAudio();
+    setAutoNarration(true);
+    setFeedbackPending(true);
+    const startVoice = () => {
+      if (epoch !== feedbackEpoch.current) return;
+      void playSukuPenyuClip(clip, text).finally(() => {
+        if (epoch === feedbackEpoch.current) setFeedbackPending(false);
+      });
+    };
+    if (correct) cancelCelebration.current = playCelebrationBeforeVoice(celebrationRef.current, startVoice);
+    else startVoice();
   };
 
   const goTo = (next) => {
     if (next < 0 || next >= ZERO_STAGES.length || next === stage) return;
+    feedbackEpoch.current++;
+    cancelCelebration.current?.();
+    celebrationRef.current?.pause();
+    setFeedbackPending(false);
+    stopTeacherVoice();
     moved.current = true;
     setStage(next);
   };
@@ -322,14 +310,16 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
       openingSolved.current = true;
       setCheckedOpening(true);
     }
-    signalAnswer(correct);
+    signalAnswer(correct, correct ? "mission-result" : "mission-retry", correct ? spokenReveal : "Cuba lagi. Lihat bakul Adam di sebelah kanan.");
   };
   const choosePractice = (value) => {
     if (practiceSolved.current || practiceDone) return;
     const correct = value === expectedPracticeAnswer;
     if (correct) practiceSolved.current = true;
     setPracticeChoice(value);
-    signalAnswer(correct);
+    const clip = !correct ? "retry" : practice.count === 0 ? "empty" : "full";
+    const feedback = !correct ? "Cuba lagi. Perhatikan sama ada bekas itu berisi atau kosong." : practice.count === 0 ? "Betul. Bekas masih ada, tetapi tiada isi. Bilangannya sifar." : "Betul. Bekas ini ada isi, jadi bilangannya bukan sifar.";
+    signalAnswer(correct, "practice-feedback-" + clip, feedback);
   };
   const submitQuiz = () => {
     if (answeredScore === null || score !== undefined) return;
@@ -381,37 +371,23 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
         <p className="text-sm font-semibold text-[#0F5132]">Matematik Tahun 1 · Pengembaraan 5 tahap</p>
         <h2 ref={headingRef} tabIndex={-1} className="scroll-mt-28 text-2xl font-bold outline-none">Kenali Sifar: {ZERO_STAGES[stage]}</h2>
         <div className="flex flex-wrap items-center gap-2">
-          <Button type="button" variant="outline" className={audioControl} aria-label="Suara Suku Penyu automatik"
-            aria-pressed={autoNarration}
+          <Button type="button" variant="outline" className={audioControl}
+            aria-label="Senyapkan audio Suku Penyu" aria-pressed={feedbackMuted}
             onClick={() => {
-              if (autoNarration) stopTeacherVoice();
+              if (feedbackMuted) unlockSukuPenyuAudio();
               else {
-                unlockSukuPenyuAudio();
-                if (celebrationRef.current) celebrationRef.current.pause();
+                feedbackEpoch.current++;
+                cancelCelebration.current?.();
+                celebrationRef.current?.pause();
+                setFeedbackPending(false);
+                stopTeacherVoice();
               }
-              setAutoNarration(!autoNarration);
-            }}>
-            {autoNarration ? <Volume2 aria-hidden="true" /> : <VolumeX aria-hidden="true" />}
-            {autoNarration ? "Suara automatik: hidup" : "Mula dengan suara"}
-          </Button>
-          {(stage === 0 || stage === 2) && <Button type="button" variant="outline"
-            className={audioControl} aria-label="Senyapkan bunyi jawapan" aria-pressed={feedbackMuted}
-            onClick={() => {
-              const next = !feedbackMuted;
-              setFeedbackMuted(next);
-              if (next && celebrationRef.current) {
-                celebrationRef.current.pause();
-                celebrationRef.current.currentTime = 0;
-              }
-              if (next && feedbackContext.current) {
-                const ctx = feedbackContext.current;
-                feedbackContext.current = null;
-                void ctx.close().catch(() => {});
-              }
+              setFeedbackMuted(!feedbackMuted);
+              setAutoNarration(feedbackMuted);
             }}>
             {feedbackMuted ? <VolumeX aria-hidden="true" /> : <Volume2 aria-hidden="true" />}
-            {feedbackMuted ? "Bunyi jawapan: mati" : "Bunyi jawapan: hidup"}
-          </Button>}
+            {feedbackMuted ? "Audio: mati" : "Audio: hidup"}
+          </Button>
         </div>
         {isAdminPreview && (
           <p className="text-sm text-[#405A4D]">
@@ -432,7 +408,7 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
       {stage === 0 && <>
         <img className="block h-auto w-full rounded-2xl" src={storybook} width="1200" height="800"
           alt="Dua bakul di atas meja. Di kiri, bakul Aina dengan lima epal merah. Di kanan, dasar anyaman bakul Adam kelihatan." />
-        <Guide title="Misi di beranda" clip="mission" autoSpeak={autoNarration && !checkedOpening}
+        <Guide title="Misi di beranda" clip="mission" autoSpeak={autoNarration && openingAnswer === null}
           cue={"Hai, " + studentName + "! " + openingGuide + " " + openingText}
           spoken={"Hai, adik! " + openingGuide + " " + openingText + " " + openingQuestion}>
           {published?.objective && <p className="rounded-xl bg-[#F4F6F0] p-3 text-sm"><strong>Matlamat hari ini:</strong> {published.objective}</p>}
@@ -447,7 +423,6 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
               <span><strong>Betul!</strong> {reveal}</span>
             </p>
             <div className="grid grid-cols-2 gap-2">{KENALI_SIFAR_STORY.objects.map(obj => <ContainerFigure key={obj.owner} kind="bakul" label={obj.owner} count={obj.count} revealCount />)}</div>
-            <SukuVoice clip="mission-result" text={spokenReveal} autoSpeak={autoNarration} autoDelay={1850} label="Dengar penerangan Suku Penyu" />
           </div>}
         </Guide>
       </>}
@@ -484,7 +459,7 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
         </>}
       </Guide>}
 
-      {stage === 2 && <Guide title={quantitativePractice ? "Pilih nombor" : "Cari isi bekas"} clip={quantitativePractice ? "practice-number" : "practice"} autoSpeak={autoNarration && !practiceDone}
+      {stage === 2 && <Guide title={quantitativePractice ? "Pilih nombor" : "Cari isi bekas"} clip={quantitativePractice ? "practice-number" : "practice"} autoSpeak={autoNarration && !practiceDone && practiceChoice === null}
         cue={quantitativePractice ? "Lihat mangkuk. Berapa biji epal di dalamnya? Ketik satu nombor." : "Lihat gambar. Tekan Ada isi atau Tiada isi."}>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p ref={practiceHeadingRef} tabIndex={-1} className="whitespace-nowrap text-sm font-semibold">
@@ -510,6 +485,11 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
           {correctPractice ? (practice.count === 0 ? "Betul. Bekas masih ada, tetapi bilangannya 0." : "Betul. Ada " + practice.item + " di dalam bekas.") : "Cuba lagi. Perhatikan apa yang ada di dalam bekas."}
         </p>}
         {correctPractice && !practiceDone && <Button type="button" className={primary} onClick={() => {
+          feedbackEpoch.current++;
+          cancelCelebration.current?.();
+          celebrationRef.current?.pause();
+          setFeedbackPending(false);
+          stopTeacherVoice();
           practiceFocusPending.current = true;
           if (practiceIndex === practiceCards.length - 1) setPracticeDone(true);
           else { practiceSolved.current = false; setPracticeIndex(practiceIndex + 1); setPracticeChoice(null); }

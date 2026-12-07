@@ -6,6 +6,11 @@ import { verifyChildSessionToken } from "../../shared/authGuard.ts";
 const scripts: Readonly<Record<string, string>> = Object.freeze({
   mission: "Hai, adik! Hari ini kita belajar cara menyebut bilangan apabila tiada apa-apa di dalam bekas. Di beranda rumah, Aina dan Adam meletakkan bakul masing-masing di atas meja. Adam menjenguk ke dalam bakulnya. Berapakah bilangan epal di dalam bakul Adam?",
   "mission-result": "Bakul Adam masih ada, tetapi tiada epal di dalamnya. Kita tulis angka sifar.",
+  "mission-retry": "Cuba lagi. Lihat bakul Adam di sebelah kanan. Ada epal di dalamnya?",
+  "practice-feedback-empty": "Betul. Bekas masih ada, tetapi tiada isi. Bilangannya sifar.",
+  "practice-feedback-full": "Betul. Bekas ini ada isi, jadi bilangannya bukan sifar.",
+  "practice-feedback-retry": "Cuba lagi. Perhatikan sama ada bekas itu berisi atau kosong.",
+  "practice-number": "Lihat mangkuk. Berapa biji epal di dalamnya? Ketik satu nombor.",
   "concept-0": "Aina dan Adam masing-masing ada satu bakul. Jika ada bekas di rumah, lihat satu bekas berisi dan satu lagi tanpa isi.",
   "concept-1": "Ini rajah bakul yang sama: lima epal untuk Aina dan tiada epal untuk Adam. Bakul Adam masih ada.",
   "concept-2": "Apabila tiada epal di dalam bakul, bilangan epal ialah sifar. Kita sebut sifar.",
