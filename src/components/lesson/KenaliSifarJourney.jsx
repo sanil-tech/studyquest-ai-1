@@ -2,12 +2,11 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import confetti from "canvas-confetti";
 import { ArrowLeft, ArrowRight, CheckCircle2, RotateCcw, Sparkles, Volume2, VolumeX } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import TeacherVoiceButton from "./TeacherVoiceButton";
 import MathVisualDiagram from "./MathVisualDiagram";
 import { getTeacherVoiceState, playSukuPenyuClip, stopTeacherVoice, unlockSukuPenyuAudio, useTeacherVoice } from "@/lib/teacherVoice";
 
 import { KENALI_SIFAR_STORY } from "@/lib/kenaliSifarStory";
-import { ZERO_STAGES, ZERO_PRACTICE, ZERO_FLASHCARDS, ZERO_CORE_QUESTIONS, ZERO_OPTIONAL_QUESTIONS, ZERO_ROUND_GUIDES, ZERO_PENCIL_GUIDE, buildZeroReinforcementResult, getKenaliSifarWorkedGuide, scoreZeroRound, startKenaliSifarWorkedVoice } from "@/lib/kenaliSifarJourney";
+import { ZERO_STAGES, ZERO_PRACTICE, ZERO_FLASHCARDS, ZERO_CORE_QUESTIONS, ZERO_OPTIONAL_QUESTIONS, ZERO_ROUND_GUIDES, ZERO_PENCIL_GUIDE, buildZeroReinforcementResult, getKenaliSifarWorkedGuide, recordZeroFirstAnswer, scoreZeroRound, startKenaliSifarWorkedVoice, zeroQuizVoiceText } from "@/lib/kenaliSifarJourney";
 import celebrationSound from "@/assets/audio/kenali-sifar-kids-yeah.mp3";
 import storybook from "@/assets/images/kenali-sifar-storybook.webp";
 import sukuPenyu from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
@@ -15,6 +14,7 @@ import sukuPenyu from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
 const card = "rounded-2xl border border-[#DCE5DF] bg-white p-4 sm:p-5";
 const largeButton = "min-h-12 whitespace-normal px-4 py-2 text-base";
 const PRACTICE_ADVANCE_DELAY = 3500;
+const QUIZ_FEEDBACK_DELAY = 1800;
 const primary = largeButton + " bg-[#0F5132] text-white hover:bg-[#0B3F27]";
 const audioControl = "h-auto min-h-11 max-w-full justify-start whitespace-normal text-left leading-snug";
 const ink = "text-[#14261D]";
@@ -234,6 +234,9 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
   const [flipped, setFlipped] = useState(false);
   const [round, setRound] = useState("core");
   const [quizIndex, setQuizIndex] = useState(0);
+  const [quizChoice, setQuizChoice] = useState(null);
+  const quizSolved = useRef(false);
+  const quizHeadingRef = useRef(null);
   const [answers, setAnswers] = useState({});
   const [results, setResults] = useState({});
   const [finished, setFinished] = useState(false);
@@ -252,6 +255,10 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
   const openingQuestion = published?.opening?.question || KENALI_SIFAR_STORY.question;
   const question = questions[quizIndex];
   const score = results[round];
+  const quizCorrect = quizChoice === question?.correct;
+  const quizSpeaking = narrationId?.startsWith("kenali-sifar-pilot-quiz-feedback-") && ["loading", "playing"].includes(narrationStatus);
+  const quizVoiceClip = !published ? "quiz-fixed-" + question.id :
+    published.isDraftPreview ? null : "published-" + published.versionId + "-quiz-" + question.sourceIndex;
   const answeredScore = scoreZeroRound(questions, answers);
   const practice = practiceCards[practiceIndex];
   const quantitativePractice = practice.answerType === "quantity";
@@ -380,18 +387,51 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
     const feedback = !correct ? "Cuba lagi. Perhatikan sama ada bekas itu berisi atau kosong." : practice.count === 0 ? "Betul. Bekas masih ada, tetapi tiada isi. Bilangannya sifar." : "Betul. Bekas ini ada isi, jadi bilangannya bukan sifar.";
     signalAnswer(correct, "practice-feedback-" + clip, feedback);
   };
-  const submitQuiz = () => {
-    if (answeredScore === null || score !== undefined) return;
-    stopTeacherVoice();
-    setResults(prev => ({ ...prev, [round]: answeredScore }));
-    const mistake = questions.find(q => answers[q.id] !== q.correct);
-    if (mistake && round === "core" && !isAdminPreview) {
-      onMistake?.({
-        question: mistake.prompt, selectedOption: mistake.choices[answers[mistake.id]],
-        correctOption: mistake.choices[mistake.correct], misconceptionTag: mistake.tag,
-      });
-    }
+  const chooseQuiz = index => {
+    if (quizSolved.current || score !== undefined || finishedRef.current) return;
+    const correct = index === question.correct;
+    if (correct) quizSolved.current = true;
+    setAnswers(prev => recordZeroFirstAnswer(prev, question.id, index));
+    setQuizChoice(index);
+    signalAnswer(correct, correct ? "quiz-feedback-correct" : "quiz-feedback-retry",
+      correct ? "Bagus! Jawapan kamu betul." : "Cuba lagi. Baca soalan sekali lagi. Fikirkan maksud sifar.");
   };
+
+  useEffect(() => {
+    if (stage === 4 && score === undefined) quizHeadingRef.current?.focus({ preventScroll: true });
+  }, [stage, quizIndex, round, score]);
+
+  useEffect(() => {
+    if (stage !== 4 || score !== undefined || !quizCorrect || feedbackPending || quizSpeaking || finished) return;
+    let timer;
+    const advanceAfterCue = () => {
+      window.clearTimeout(timer);
+      if (document.hidden) return;
+      timer = window.setTimeout(() => {
+        if (document.hidden) return;
+        if (quizIndex + 1 < questions.length) {
+          quizSolved.current = false;
+          setQuizChoice(null);
+          setQuizIndex(quizIndex + 1);
+          return;
+        }
+        if (answeredScore === null) return;
+        setResults(prev => ({ ...prev, [round]: answeredScore }));
+        const mistake = questions.find(q => answers[q.id] !== q.correct);
+        if (mistake && round === "core" && !isAdminPreview) onMistake?.({
+          question: mistake.prompt, selectedOption: mistake.choices[answers[mistake.id]],
+          correctOption: mistake.choices[mistake.correct], misconceptionTag: mistake.tag,
+        });
+      }, QUIZ_FEEDBACK_DELAY);
+    };
+    advanceAfterCue();
+    document.addEventListener("visibilitychange", advanceAfterCue);
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener("visibilitychange", advanceAfterCue);
+    };
+  }, [stage, score, quizCorrect, feedbackPending, quizSpeaking, finished, quizIndex,
+    questions, answeredScore, answers, round, isAdminPreview, onMistake]);
   const finish = async () => {
     const coreAnswers = (published?.coreQuestions || ZERO_CORE_QUESTIONS).map((q, idx) => ({
       question_index: Number.isInteger(q.sourceIndex) ? q.sourceIndex : idx,
@@ -419,6 +459,8 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
   };
   const showRound = (next) => {
     stopTeacherVoice();
+    quizSolved.current = false;
+    setQuizChoice(null);
     setRound(next);
     setQuizIndex(0);
   };
@@ -604,31 +646,27 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
       </>}
 
       {stage === 4 && <>
-        <Guide title={round === "core" ? "Pengukuhan: " + questions.length + " soalan" : "Laluan Rahsia: " + questions.length + " soalan bonus"} clip={"quiz-guide-five-" + round} autoSpeak={autoNarration}
+        <Guide title={round === "core" ? "Pengukuhan: " + questions.length + " soalan" : "Laluan Rahsia: " + questions.length + " soalan bonus"}
           cue={ZERO_ROUND_GUIDES[round]} />
         {score === undefined && !finished && <section className={card + " space-y-3"}>
           <p className="text-sm font-semibold">Soalan {quizIndex + 1} daripada {questions.length}</p>
-          <h3 className="text-lg font-bold">{question.prompt}</h3>
-          <TeacherVoiceButton clipId={"kenali-sifar-pilot-question-" + question.id}
-            text={question.prompt + " Pilihan jawapan: " + question.choices.join(". ").replace(/\b0\b/g, "sifar")}
-            studentName={studentName} label="Dengar soalan" />
+          <h3 ref={quizHeadingRef} tabIndex={-1} className="text-lg font-bold">{question.prompt}</h3>
+          {autoNarration && quizChoice === null && quizVoiceClip && <SukuAuto key={quizVoiceClip} clip={quizVoiceClip}
+            text={zeroQuizVoiceText(question.prompt, question.choices)} />}
           {published ? (question.visual && <MathVisualDiagram visual={question.visual} />) : <QuizVisual kind={question.picture} />}
           <div className="grid gap-2" role="group" aria-label="Pilihan jawapan">
             {question.choices.map((option, index) =>
-              <Option key={option} label={option} selected={answers[question.id] === index}
-                onClick={() => setAnswers(prev => ({ ...prev, [question.id]: index }))} />)}
+              <Option key={option} label={option} selected={quizChoice === index} disabled={quizCorrect}
+                onClick={() => chooseQuiz(index)} />)}
           </div>
-          <div className="flex flex-wrap gap-2">
-            {quizIndex > 0 && <Button type="button" variant="outline" onClick={() => { stopTeacherVoice(); setQuizIndex(quizIndex - 1); }}>Soalan sebelumnya</Button>}
-            {quizIndex < questions.length - 1
-              ? <Button type="button" className={primary} disabled={answers[question.id] === undefined} onClick={() => { stopTeacherVoice(); setQuizIndex(quizIndex + 1); }}>Soalan seterusnya</Button>
-              : <Button type="button" className={primary} disabled={answeredScore === null} onClick={submitQuiz}>Hantar jawapan</Button>}
-          </div>
+          {quizChoice !== null && <p role="status" className={"rounded-xl p-3 " + (quizCorrect ? "bg-[#E6F7E9]" : "bg-[#FFF1D8]")}>
+            {quizCorrect ? "Betul! " + question.feedback : "Cuba lagi. Baca soalan sekali lagi. Fikirkan maksud sifar."}
+          </p>}
           {round === "practice" && <Button type="button" variant="outline" className={audioControl} onClick={finish}>Tamat tanpa habiskan bonus</Button>}
         </section>}
         {score !== undefined && <section className={card + " space-y-3"}>
           <h3 className="flex items-center gap-2 text-xl font-bold"><CheckCircle2 className="size-6 text-[#0F5132]" />{round === "core" ? "Pengukuhan selesai" : "Laluan Rahsia selesai"}</h3>
-          <p role="status">{score} daripada {questions.length} jawapan betul.</p>
+          <p role="status">{score} daripada {questions.length} betul pada cubaan pertama.</p>
           <p className="text-sm text-[#405A4D]">{round === "core" ? "Maklum balas latihan sahaja. Tiada penilaian TP." : "Hasil pengukuhan tidak berubah. Syiling dan XP bonus belum diaktifkan."}</p>
           <ol className="space-y-2">{questions.map(q => <li key={q.id} className="rounded-xl bg-[#F4F6F0] p-3">
             <p className="font-semibold">{q.prompt}</p>

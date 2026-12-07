@@ -3,7 +3,7 @@ import vm from "node:vm";
 import test from "node:test";
 import assert from "node:assert/strict";
 
-const source = readFileSync(new URL("../src/components/lesson/KenaliSifarJourney.jsx", import.meta.url), "utf8");
+const source = readFileSync(new URL("../src/components/lesson/KenaliSifarJourney.jsx", import.meta.url), "utf8").replace(/\r\n/g, "\n");
 const server = readFileSync(new URL("../base44/functions/generateSukuPenyuVoice/entry.ts", import.meta.url), "utf8");
 const snippet = source.slice(source.indexOf("function playCelebrationBeforeVoice("), source.indexOf("function Guide("));
 function harness() {
@@ -129,4 +129,46 @@ test("Kenali Sifar fallback audio slows by 18 percent while keeping its pitch", 
   assert.match(voice, /entry\.isFallbackVoice \? \{ \.\.\.playback, rate: SUKU_YEAR_ONE_FALLBACK_RATE \} : playback/);
   assert.ok(server.includes('voiceVariant: "sunny"'));
   assert.ok(server.includes("Cuba lagi. Lihat bekas itu. Ada isi?"));
+});
+
+import { recordZeroFirstAnswer, scoreZeroRound, zeroQuizVoiceText, ZERO_QUIZ } from "../src/lib/kenaliSifarJourney.js";
+
+test("wrong reinforcement answers remain first-attempt scores after a retry", () => {
+  const q = ZERO_QUIZ[0];
+  const first = recordZeroFirstAnswer({}, q.id, 0);
+  const retried = recordZeroFirstAnswer(first, q.id, q.correct);
+  assert.equal(scoreZeroRound([q], retried), 0);
+  assert.strictEqual(first, retried);
+  assert.equal(scoreZeroRound([q], recordZeroFirstAnswer({}, q.id, q.correct)), 1);
+});
+
+test("question narration preserves choice order without giving away a numeral-name answer", () => {
+  const q = ZERO_QUIZ[3];
+  const spoken = zeroQuizVoiceText(q.prompt, q.choices);
+  assert.ok(!spoken.split("Pilihan jawapan.")[0].toLowerCase().includes("sifar"));
+  assert.match(spoken, /Satu\. Sifar\. Dua\.$/);
+  assert.ok(server.includes("Lihat angka dalam soalan. Bagaimanakah kita menyebut nombor ini?"));
+  assert.ok(ZERO_QUIZ.every(q => server.includes('"quiz-fixed-' + q.id + '":')));
+  assert.ok(!source.includes("TeacherVoiceButton"));
+});
+
+test("reinforcement advances only if choice is correct and feedback has finished", () => {
+  const effect = source.slice(source.indexOf('  useEffect(() => {\n    if (stage !== 4 || score !== undefined || !quizCorrect'), source.indexOf('  const finish = async () =>'));
+  const simulate = (overrides = {}) => {
+    assert.ok(effect.length > 100);
+    let timer, moved = 0;
+    const env = { useEffect: fn => fn(), stage:4, score:undefined, quizCorrect:true,
+      feedbackPending:false, quizSpeaking:false, finished:false, quizIndex:0, questions:[{},{},{}],
+      answeredScore:null, answers:{}, round:"core", isAdminPreview:true, onMistake:undefined,
+      quizSolved:{current:true}, setQuizChoice:()=>{}, setQuizIndex:()=>moved++,
+      document:{hidden:false,addEventListener(){},removeEventListener(){}}, QUIZ_FEEDBACK_DELAY:1800,
+      window:{clearTimeout(){timer=undefined;},setTimeout(fn){timer=fn;return fn;}}, ...overrides };
+    vm.runInNewContext(effect, env);
+    timer?.();
+    return moved;
+  };
+  assert.equal(simulate({quizCorrect:false}), 0);
+  assert.equal(simulate({feedbackPending:true}), 0);
+  assert.equal(simulate({quizSpeaking:true}), 0);
+  assert.equal(simulate(), 1);
 });

@@ -23,6 +23,8 @@ const scripts: Readonly<Record<string, string>> = Object.freeze({
   "concept-3": "Lihat dua kotak ini. Kotak manakah yang tidak berisi pensel?",
   practice: "Lihat bekas dalam kad. Ketik Ada isi atau Tiada isi.",
   recap: "Bakul Adam masih ada, tetapi tiada epal di dalamnya. Kita tulis angka sifar.",
+  "quiz-feedback-correct": "Bagus! Jawapan kamu betul.",
+  "quiz-feedback-retry": "Cuba lagi. Baca soalan sekali lagi. Fikirkan maksud sifar.",
   "quiz-guide-five-core": "Jawab lima soalan untuk ingat apa yang kamu belajar. Ini bukan ujian. Selepas itu, kamu boleh tamat atau buka Laluan Rahsia.",
   "quiz-guide-five-practice": "Selamat datang ke Laluan Rahsia! Ada lima soalan bonus. Kamu boleh berhenti bila-bila masa. Hasil pengukuhan kamu tetap sama.",
   "quiz-guide-core": "Jawab tiga soalan, satu demi satu. Semak pilihan kamu, kemudian hantar jawapan.",
@@ -33,6 +35,19 @@ const scripts: Readonly<Record<string, string>> = Object.freeze({
   "published-6b0f58757ce65866b848cf77-concept-2": "Apabila kita membilang objek dan mendapati tiada apa-apa, kita menggunakan simbol nombor sifar. Sifar bermaksud tiada objek yang dikira.",
   "published-6b0f58757ce65866b848cf77-concept-3": "Aina ada tiga biji guli dalam satu bekas. Adam pula ada bekas yang kosong. Berapakah guli yang ada dalam bekas Adam?",
   "published-6b0f58757ce65866b848cf77-recap": "Sifar bermaksud tiada objek. Bekas yang kosong mempunyai nilai sifar. Simbol bagi sifar ditulis sebagai sifar.",
+});
+
+const fixedQuiz: Readonly<Record<string, string>> = Object.freeze({
+  "quiz-fixed-identify": "Pinggan manakah yang tiada biskut? Pilihan jawapan. Pinggan A. Pinggan B. Kedua-duanya.",
+  "quiz-fixed-symbol": "Kotak Rizal tidak berisi pensel. Pilih nombor yang menunjukkan bilangan pensel. Pilihan jawapan. Sifar. Satu. Dua.",
+  "quiz-fixed-explain": "Alya nampak mangkuk kosong. Apakah yang masih ada? Pilihan jawapan. Buah sahaja. Buah dan mangkuk. Mangkuk sahaja.",
+  "quiz-fixed-match-word": "Lihat angka dalam soalan. Bagaimanakah kita menyebut nombor ini? Pilihan jawapan. Satu. Sifar. Dua.",
+  "quiz-fixed-one-box": "Di atas meja ada satu kotak tanpa pensel. Berapakah bilangan pensel di dalamnya? Pilihan jawapan. Satu pensel. Dua pensel. Sifar pensel.",
+  "quiz-fixed-register": "Guru mahu merekod bilangan guli dalam beg kosong. Apakah yang ditulis? Pilihan jawapan. Sifar. Satu. Tiga.",
+  "quiz-fixed-distinguish": "Yang manakah bukan sifar biskut? Pilihan jawapan. Pinggan tanpa biskut. Pinggan dengan satu biskut. Kotak tanpa biskut.",
+  "quiz-fixed-select-container": "Suku Penyu meminta kamu tunjuk bekas yang mempunyai sifar epal. Bekas mana patut dipilih? Pilihan jawapan. Bakul dengan dua epal. Mangkuk dengan satu epal. Mangkuk tanpa epal.",
+  "quiz-fixed-spot-error": "Irfan tulis satu kerana nampak satu pinggan kosong. Dia diminta merekod bilangan kuih. Apakah yang betul? Pilihan jawapan. Sifar, kerana tiada kuih. Satu, kerana ada pinggan. Dua, kerana pinggan itu bulat.",
+  "quiz-fixed-make-example": "Suku Penyu mahu satu contoh yang sepadan dengan nombor sifar. Pernyataan mana betul? Pilihan jawapan. Ada dua buku dalam beg. Tiada pemadam dalam bekas. Ada satu bola di dalam bakul.",
 });
 
 const yearOneFallback: Readonly<Record<string, string>> = Object.freeze({
@@ -139,10 +154,10 @@ Deno.serve(async (req: Request) => {
     }
   }
   if (typeof clip !== "string" || clip.length > 130) return Response.json({ error: "Klip tidak dikenali." }, { status: 400 });
-  let narration = Object.hasOwn(scripts,clip) ? scripts[clip] : "";
-  const match = /^published-([a-z0-9_-]{1,80})-(?:concept-([0-3])|(recap))$/i.exec(clip);
+  let narration = Object.hasOwn(scripts,clip) ? scripts[clip] : Object.hasOwn(fixedQuiz, clip) ? fixedQuiz[clip] : "";
+  const match = /^published-([a-z0-9_-]{1,80})-(?:concept-([0-3])|(recap)|quiz-([0-9]))$/i.exec(clip);
   if (match) {
-    const [,vid,concept,recap] = match;
+    const [,vid,concept,recap,quiz] = match;
     const version = await db.LessonVersion.get(vid).catch(() => null);
     const lesson = version?.status === "published" ? await db.Lesson.get(version.lesson_id).catch(() => null) : null;
     if (!lesson || lesson.content_status !== "published" || lesson.published_version_id !== vid ||
@@ -153,12 +168,32 @@ Deno.serve(async (req: Request) => {
     }
     if (!narration) {
       const index=Number(concept);
-      const type=recap?"KEY_TAKEAWAY":index===3?"WORKED_EXAMPLE":"CONCEPT_CPA";
+      const type=quiz !== undefined ? "KNOWLEDGE_CHECK" : recap ? "KEY_TAKEAWAY" : index===3 ? "WORKED_EXAMPLE" : "CONCEPT_CPA";
       const rows=await db.LessonBlock.filter({lesson_version_id:vid,block_type:type,status:"published"}).catch(()=>[]);
       if (rows.length===1) {
-        const c=rows[0].payload || rows[0].content;
-        const raw=recap?(Array.isArray(c?.summary_points)?c.summary_points.join(" "):""):
-          index===3?c?.problem_statement:c?.[["concrete","pictorial","abstract"][index]]?.explanation;
+        const stored = rows[0].payload ?? rows[0].content;
+        let c = stored;
+        if (typeof stored === "string") {
+          try { c = JSON.parse(stored); } catch { c = null; }
+        }
+        let raw;
+        if (quiz !== undefined) {
+          const row = Array.isArray(c?.questions) && c.questions.length === 10 ? c.questions[Number(quiz)] : null;
+          const stem = typeof (row?.stem || row?.question) === "string" ? (row.stem || row.question).trim() : "";
+          const prompt = vid === "6b0f58757ce65866b848cf77" && quiz === "8" ? "Jika tiada buah di dalam bakul, adakah bilangan buah lebih daripada sifar?" :
+            vid === "6b0f58757ce65866b848cf77" && quiz === "9" ? "Dua bekas tidak berisi guli. Berapakah bilangan guli di dalam kedua-dua bekas itu?" : stem;
+          const options = row?.options;
+          if (prompt && Array.isArray(options) && options.length >= 2 && options.length <= 5 &&
+            options.every(value => typeof value === "string" && value.trim())) {
+            const spokenStem = /(?:menyebut|sebutan|disebut)/i.test(prompt) && /\b(?:angka|nombor)\s+0\b/i.test(prompt)
+              ? "Lihat angka dalam soalan. Bagaimanakah kita menyebut nombor ini?" : prompt;
+            raw = (spokenStem + (/[.!?]$/.test(spokenStem) ? " " : ". ") + "Pilihan jawapan. " +
+              options.map(value => value.trim().replace(/[.!?]$/, "")).join(". ") + ".").replace(/\b0\b/g,"sifar");
+          }
+        } else {
+          raw=recap?(Array.isArray(c?.summary_points)?c.summary_points.join(" "):""):
+            index===3?c?.problem_statement:c?.[["concrete","pictorial","abstract"][index]]?.explanation;
+        }
         narration=typeof raw==="string"?raw.replace(/\{student_name\}/gi,"adik").trim():"";
       }
     }
@@ -190,7 +225,7 @@ Deno.serve(async (req: Request) => {
 
   const text = narration;
   // The worked instructions must match the Leda clips in the rest of the adventure.
-  const strictCharacter = /^worked-(?:guli|pencil)-[1-3]$/.test(clip);
+  const strictCharacter = /^(?:worked-(?:guli|pencil)-[1-3]|quiz-(?:fixed-[a-z-]+|feedback-(?:correct|retry))|published-[a-z0-9_-]+-quiz-[0-9])$/.test(clip);
   const cacheKey = (strictCharacter ? "leda-only|" : "year-one|" + clip + "|") + text;
   const task = cache.get(cacheKey) ?? (strictCharacter
     ? (key ? generateClip(text, key) : Promise.reject(new Error("Suara Suku Penyu tidak tersedia.")))

@@ -918,7 +918,7 @@ async function readSukuPenyuAudio(payload) {
 export async function playSukuPenyuClip(clip, script = "", playback) {
   if (typeof window === "undefined") return "cancelled";
   const id = "kenali-sifar-pilot-" + clip;
-  const strictCharacter = /^worked-(?:guli|pencil)-[1-3]$/.test(clip);
+  const strictCharacter = /^(?:worked-(?:guli|pencil)-[1-3]|quiz-(?:fixed-[a-z-]+|feedback-(?:correct|retry))|published-[a-z0-9_-]+-quiz-[0-9])$/.test(clip);
   const key = (strictCharacter ? "suku-penyu-leda-only|" : "suku-penyu-v2|") + clip;
   ensureUnlockedAudioContext();
   stopTeacherVoice();

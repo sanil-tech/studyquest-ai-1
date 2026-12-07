@@ -54,6 +54,17 @@ export function buildZeroReinforcementResult(coreCorrect, coreAnswers = []) {
   };
 }
 
+export function recordZeroFirstAnswer(answers, questionId, selected) {
+  return Object.hasOwn(answers, questionId) ? answers : { ...answers, [questionId]: selected };
+}
+
+export function zeroQuizVoiceText(prompt, choices) {
+  const stem = /(?:menyebut|sebutan|disebut)/i.test(prompt) && /\b(?:angka|nombor)\s+0\b/i.test(prompt)
+    ? "Lihat angka dalam soalan. Bagaimanakah kita menyebut nombor ini?" : prompt;
+  return (stem + (/[.!?]$/.test(stem) ? " " : ". ") +
+    "Pilihan jawapan. " + choices.map(choice => choice.replace(/[.!?]$/, "")).join(". ") + ".").replace(/\b0\b/g, "sifar");
+}
+
 export function scoreZeroRound(questions, answers) {
   if (!questions.length || !questions.every(q => Number.isInteger(answers[q.id]) && answers[q.id] >= 0 && answers[q.id] < q.choices.length)) return null;
   return questions.filter(q => q.correct === answers[q.id]).length;
