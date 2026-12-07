@@ -203,3 +203,13 @@ test("Reinforcement result carries score and 5 core answers with ZERO XP and ZER
   assert.equal(res.totalXp, 0);
   assert.equal(res.totalCoins, 0);
 });
+
+test("AI practice categories 'isi' and 'berisi' normalize cleanly to non-empty practice cards", () => {
+  const draft = makeValidKenaliSifarDraft(10);
+  draft.blocks[4].content.seed_data.items[0].category = "isi";
+  draft.blocks[4].content.seed_data.items[1].category = "berisi";
+  const journey = getPublishedKenaliSifarJourney(draft, { allowDraft: true });
+  assert.ok(journey, "Expected 'isi'/'berisi' practice categories to be accepted");
+  assert.equal(journey.practiceCards[0].count > 0, true);
+  assert.equal(journey.practiceCards[1].count > 0, true);
+});
