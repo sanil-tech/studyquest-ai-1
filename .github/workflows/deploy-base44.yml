@@ -1,14 +1,28 @@
-name: Deploy to Base44
+name: Verify & Deploy Base44
 
 on:
   push:
     branches:
       - main
       - develop
+  pull_request:
+    branches:
+      - main
+      - develop
+  workflow_dispatch:
+    inputs:
+      confirm_deploy:
+        description: 'Type DEPLOY to publish current main build to Base44'
+        required: true
+        default: ''
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: ${{ github.event_name != 'workflow_dispatch' }}
 
 jobs:
-  deploy-base44:
-    name: Build & Deploy Serverless Engine
+  verify:
+    name: Lint & Build
     runs-on: ubuntu-latest
 
     steps:
@@ -29,6 +43,31 @@ jobs:
           npm run lint
           npm run build
 
+  deploy-base44:
+    name: Manual Deploy to Base44 (main only)
+    needs: verify
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      github.ref == 'refs/heads/main' &&
+      inputs.confirm_deploy == 'DEPLOY'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install Project Dependencies
+        run: npm ci
+
+      - name: Build Application
+        run: npm run build
+
       - name: Install Base44 CLI
         run: npm install -g base44
 
@@ -41,8 +80,8 @@ jobs:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: |
           if [ -z "$BASE44_API_KEY" ] && [ -z "$BASE44_ACCESS_TOKEN" ]; then
-            echo "::warning::Skipping Base44 deploy: add BASE44_API_KEY (workspace key starting with b44k_) or BASE44_ACCESS_TOKEN and BASE44_APP_ID in GitHub repository secrets."
-            exit 0
+            echo "::error::Missing BASE44_API_KEY (workspace key starting with b44k_) or BASE44_ACCESS_TOKEN in GitHub repository secrets."
+            exit 1
           fi
           if [ -n "$BASE44_API_KEY" ] && [ "${BASE44_API_KEY#b44k_}" = "$BASE44_API_KEY" ] && [ -z "$BASE44_ACCESS_TOKEN" ]; then
             echo "::error::BASE44_API_KEY must be a Base44 Workspace API Key starting with 'b44k_' (or provide BASE44_ACCESS_TOKEN)."
