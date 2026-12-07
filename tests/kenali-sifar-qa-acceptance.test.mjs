@@ -213,3 +213,11 @@ test("AI practice categories 'isi' and 'berisi' normalize cleanly to non-empty p
   assert.equal(journey.practiceCards[0].count > 0, true);
   assert.equal(journey.practiceCards[1].count > 0, true);
 });
+
+test("Published LessonPage wrapper with approved kenali-sifar-storybook asset URL is accepted", () => {
+  const published = { ...makeValidKenaliSifarDraft(10), lesson_version_id: "6b16d72ae2a685e88f409b90" };
+  published.blocks[0].content.image_url = "/assets/kenali-sifar-storybook-Cu2fUD38.webp";
+  const journey = getPublishedKenaliSifarJourney(published);
+  assert.ok(journey, "Expected approved kenali-sifar-storybook asset URL to be accepted on published route");
+  assert.equal(journey.versionId, "6b16d72ae2a685e88f409b90");
+});

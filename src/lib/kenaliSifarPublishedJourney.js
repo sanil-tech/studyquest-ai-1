@@ -1,6 +1,13 @@
 import { ZERO_ROUND_SIZE } from "./kenaliSifarJourney.js";
 import { KENALI_SIFAR_STORY } from "./kenaliSifarStory.js";
 
+function isApprovedStorybookImage(value) {
+  const url = typeof value === "string" ? value.trim() : "";
+  if (!url) return true;
+  return /^(?:\/assets\/|data:image\/)/.test(url) && /kenali-sifar-storybook/i.test(url)
+    || /^data:image\/webp;base64,/i.test(url);
+}
+
 const clean = v => typeof v === "string" ? v.trim() : "";
 const parse = v => typeof v === "string" ? JSON.parse(v) : v ?? {};
 const legacyVersion = "6b0f58757ce65866b848cf77";
@@ -65,7 +72,7 @@ export function getPublishedKenaliSifarJourney(shell, options = {}) {
     const openingText = old ? KENALI_SIFAR_STORY.text : clean(story.story_text);
     const openingQuestion = old ? KENALI_SIFAR_STORY.question : clean(story.help_continuation);
     // Reject contradictory custom image URLs or altered opening story so approved illustration always matches.
-    if (!old && (clean(story.image_url) || openingText !== KENALI_SIFAR_STORY.text || openingQuestion !== KENALI_SIFAR_STORY.question)) return null;
+    if (!old && (!isApprovedStorybookImage(story.image_url) || openingText !== KENALI_SIFAR_STORY.text || openingQuestion !== KENALI_SIFAR_STORY.question)) return null;
     const concepts = [concept.concrete, concept.pictorial, concept.abstract].map(c =>
       ({ title:clean(c?.title), text:clean(c?.explanation), visual:c?.visual || null }));
     if (old) {
