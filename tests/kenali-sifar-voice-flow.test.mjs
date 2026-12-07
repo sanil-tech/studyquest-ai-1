@@ -101,7 +101,7 @@ test("one explicit tap starts the mission, while a muted start stays silent", ()
 
 test("worked-example voice rejects the Sunny fallback at client and server", () => {
   const voice = readFileSync(new URL("../src/lib/teacherVoice.js", import.meta.url), "utf8");
-  assert.match(server, /strictCharacter\s*\?\s*\(key \? generateClip\(text, key\)/);
+  assert.match(server, /strictCharacter\s*\?\s*generateCharacter\(text\)/);
   assert.ok(server.includes('voiceVariant: "leda"'));
   assert.ok(server.includes('"leda-only|"'));
   assert.ok(voice.includes('strictCharacter && res.data.voiceVariant !== "leda"'));

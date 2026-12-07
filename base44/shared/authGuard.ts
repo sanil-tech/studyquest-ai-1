@@ -11,7 +11,7 @@ function bytesToHex(bytes: Uint8Array): string {
     .join("");
 }
 
-function hexToBytes(hex: string): Uint8Array {
+function hexToBytes(hex: string) {
   const clean = hex.trim();
   const out = new Uint8Array(clean.length / 2);
   for (let i = 0; i < out.length; i++) {

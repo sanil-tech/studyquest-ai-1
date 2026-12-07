@@ -1,0 +1,67 @@
+
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { stripTypeScriptTypes } from "node:module";
+import test from "node:test";
+
+const entryUrl = new URL("../base44/functions/generateSukuPenyuVoice/entry.ts", import.meta.url);
+const entry = (await readFile(entryUrl, "utf8")).replace(/^import .*;\r?$/gm, "");
+const js = stripTypeScriptTypes(entry);
+const load = new Function("Deno", "createClientFromRequest", "fetch", "console", js);
+
+function fixture({ user = { id: "synthetic-admin" }, gatewayStatus = 200, directStatus = 429 } = {}) {
+  let handler;
+  const calls = [];
+  let sunnyCalls = 0;
+  const wav = Buffer.alloc(46);
+  wav.write("RIFF");
+  wav.write("WAVE", 8);
+  const runtime = { serve: fn => { handler = fn; }, env: { get: key => key === "GEMINI_APP_KEY" ? "mock-secret" : undefined } };
+  const base44 = { auth: { me: async () => user }, asServiceRole: {
+    entities: {},
+    aiGateway: { connection: () => ({ baseURL: "https://voice.test/", token: "mock-gateway" }) },
+    integrations: { Core: { GenerateSpeech: async () => { sunnyCalls++; return { url: "https://voice.test/sunny" }; } } },
+  } };
+  const fakeFetch = async (url, init) => {
+    const body = JSON.parse(init.body);
+    calls.push({ url, body });
+    if (url.includes("generativelanguage.googleapis.com")) return new Response(null, { status: directStatus, headers: { "Retry-After": "60" } });
+    if (gatewayStatus !== 200) return new Response(null, { status: gatewayStatus });
+    return new Response(wav, { headers: { "Content-Type": "audio/wav" } });
+  };
+  load(runtime, () => base44, fakeFetch, { info() {}, warn() {} });
+  const request = (clip, other = {}) => handler(new Request("https://test.invalid/functions/generateSukuPenyuVoice", {
+    method: "POST", body: JSON.stringify({ clip, ...other }),
+  }));
+  return { request, calls, sunnyCalls: () => sunnyCalls };
+}
+
+test("worked guide stays on Leda when direct Gemini hits its request limit", async () => {
+  const f = fixture();
+  const first = await f.request("worked-guli-1", { text: "do not use caller text" });
+  const payload = await first.json();
+  assert.equal(first.status, 200);
+  assert.equal(payload.voiceVariant, "leda");
+  assert.equal(Buffer.from(payload.audioBase64, "base64").toString("ascii", 0, 4), "RIFF");
+  assert.equal(f.calls[1].body.voice, "Leda");
+  assert.equal(f.calls[1].body.input, "Lihat bekas Adam.");
+  assert.equal((await f.request("worked-guli-2")).status, 200);
+  assert.equal(f.calls.filter(x => x.url.includes("generativelanguage")).length, 1);
+  assert.equal((await f.request("worked-guli-2")).status, 200);
+  assert.equal(f.calls.length, 3, "subsequent request uses cached bytes");
+  assert.equal(f.sunnyCalls(), 0);
+});
+
+test("strict guide does not switch to Sunny if both Leda routes are limited", async () => {
+  const f = fixture({ gatewayStatus: 429 });
+  assert.equal((await f.request("worked-guli-3")).status, 503);
+  assert.equal((await f.request("worked-pencil-1")).status, 503);
+  assert.equal(f.calls.length, 2, "both limited routes respect cooldown");
+  assert.equal(f.sunnyCalls(), 0);
+});
+
+test("unauthenticated callers cannot use either voice provider", async () => {
+  const f = fixture({ user: null });
+  assert.equal((await f.request("worked-guli-1")).status, 503);
+  assert.deepEqual(f.calls, []);
+});

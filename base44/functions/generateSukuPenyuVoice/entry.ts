@@ -67,6 +67,26 @@ type Clip = { voiceId: "suku_penyu"; voiceVariant?: "leda" | "sunny" } & (
 type OutputPart = { type?: string; data?: string; mime_type?: string; mimeType?: string };
 type OutputStep = { type?: string; content?: OutputPart[] };
 const cache = new Map<string, Promise<Clip>>();
+const MAX_CACHE_CLIPS = 48;
+const QUOTA_COOLDOWN_MS = 60_000;
+let directQuotaUntil = 0;
+let gatewayQuotaUntil = 0;
+
+function quotaUntil(response: Response): number {
+  const retryAfter = response.headers.get("Retry-After");
+  const seconds = /^\d+$/.test(retryAfter || "") ? Number(retryAfter) * 1000 : 0;
+  const date = retryAfter ? Date.parse(retryAfter) : NaN;
+  return Math.max(Date.now() + QUOTA_COOLDOWN_MS, Date.now() + seconds, Number.isFinite(date) ? date : 0);
+}
+
+function bytesToBase64(bytes: Uint8Array): string {
+  let value = "";
+  for (let i = 0; i < bytes.length; i += 8192) {
+    value += String.fromCharCode(...bytes.subarray(i, i + 8192));
+  }
+  return btoa(value);
+}
+
 
 function wavOutput(data: string, mime: string): string {
   const raw = atob(data);
@@ -111,6 +131,10 @@ async function generateClip(text: string, key: string): Promise<Clip> {
       });
       if (!response.ok) {
         console.warn("[SukuPenyu] Gemini status", model, response.status);
+        if (response.status === 429) {
+          directQuotaUntil = quotaUntil(response);
+          break;
+        }
         if ([401, 403].includes(response.status)) break;
         continue;
       }
@@ -131,6 +155,45 @@ async function generateClip(text: string, key: string): Promise<Clip> {
     }
   }
   throw new Error("Suara watak tidak tersedia.");
+}
+
+type Gateway = {
+  connection?: () => { baseURL?: string; token?: string; headers?: Record<string, string> };
+};
+
+// Use the same server-side gateway already used by generateTeacherVoice, but
+// lock the voice to Leda. No credentials or untrusted text are accepted from clients.
+async function generateGatewayClip(text: string, gateway?: Gateway): Promise<Clip> {
+  const connection = gateway?.connection?.();
+  const base = String(connection?.baseURL || "").replace(/\/+$/, "");
+  const token = connection?.token;
+  if (!base.startsWith("https://") || !token) throw new Error("Laluan audio tidak tersedia.");
+  for (const model of ["google/gemini-3.8-flash-tts", "google/gemini-3.8-flash-lite-tts"]) {
+    const response = await fetch(base + "/audio/speech", {
+      method: "POST",
+      headers: {
+        ...connection?.headers,
+        Authorization: "Bearer " + token,
+        "Content-Type": "application/json",
+      },
+      signal: AbortSignal.timeout(12_000),
+      body: JSON.stringify({ model, input: text, voice: "Leda", instructions: style, response_format: "wav" }),
+    });
+    if (!response.ok) {
+      console.warn("[SukuPenyu] Leda gateway status", model, response.status);
+      if (response.status === 429) {
+        gatewayQuotaUntil = quotaUntil(response);
+        break;
+      }
+      if ([401, 403].includes(response.status)) break;
+      continue;
+    }
+    const bytes = new Uint8Array(await response.arrayBuffer());
+    const audioBase64 = wavOutput(bytesToBase64(bytes), response.headers.get("Content-Type") || "");
+    console.info("[SukuPenyu] Leda audio ready via Base44 gateway");
+    return { audioBase64, mimeType: "audio/wav", voiceId: "suku_penyu", voiceVariant: "leda" };
+  }
+  throw new Error("Laluan audio tidak tersedia.");
 }
 
 Deno.serve(async (req: Request) => {
@@ -201,17 +264,31 @@ Deno.serve(async (req: Request) => {
   if (!narration || narration.length > 700) return Response.json({ error: "Klip tidak dikenali." }, { status: 400 });
   const key = Deno.env.get("GEMINI_APP_KEY")?.trim() || Deno.env.get("GEMINI_API_KEY")?.trim();
 
-  async function generateWithFallback(text: string): Promise<Clip> {
-    if (key) {
+  const service = base44.asServiceRole;
+  const gateway = (service as typeof service & { aiGateway?: Gateway }).aiGateway;
+
+  async function generateCharacter(text: string): Promise<Clip> {
+    if (key && Date.now() >= directQuotaUntil) {
       try {
         return await generateClip(text, key);
       } catch {
-        console.warn("[SukuPenyu] Trying Base44 Core speech fallback");
+        // The managed gateway may still serve the same voice if direct Gemini is unavailable.
       }
-    } else {
-      console.warn("[SukuPenyu] Gemini secret unavailable; using Base44 Core speech");
     }
-    const result = await base44.asServiceRole.integrations.Core.GenerateSpeech({
+    if (gateway && Date.now() >= gatewayQuotaUntil) return await generateGatewayClip(text, gateway);
+    throw new Error("Suara Suku Penyu tidak tersedia.");
+  }
+
+  async function generateWithFallback(text: string): Promise<Clip> {
+    try {
+      return await generateCharacter(text);
+    } catch {
+      console.warn("[SukuPenyu] Leda unavailable; trying optional practice fallback");
+    }
+    const core = service.integrations.Core as typeof service.integrations.Core & {
+      GenerateSpeech: (input: { text: string; voice: string; language_code: string }) => Promise<{ url?: string }>;
+    };
+    const result = await core.GenerateSpeech({
       text: (Object.hasOwn(yearOneFallback, clip) ? yearOneFallback[clip] : text).replace(/\b0\b/g, "sifar"),
       voice: "sunny",
       language_code: "ms",
@@ -228,9 +305,13 @@ Deno.serve(async (req: Request) => {
   const strictCharacter = /^(?:worked-(?:guli|pencil)-[1-3]|quiz-(?:fixed-[a-z-]+|feedback-(?:correct|retry))|published-[a-z0-9_-]+-quiz-[0-9])$/.test(clip);
   const cacheKey = (strictCharacter ? "leda-only|" : "year-one|" + clip + "|") + text;
   const task = cache.get(cacheKey) ?? (strictCharacter
-    ? (key ? generateClip(text, key) : Promise.reject(new Error("Suara Suku Penyu tidak tersedia.")))
+    ? generateCharacter(text)
     : generateWithFallback(text));
   cache.set(cacheKey, task);
+  if (cache.size > MAX_CACHE_CLIPS) {
+    const oldest = cache.keys().next().value;
+    if (oldest !== undefined) cache.delete(oldest);
+  }
   try {
     return Response.json(await task);
   } catch {
