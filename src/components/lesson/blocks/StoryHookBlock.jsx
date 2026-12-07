@@ -3,7 +3,7 @@
 // Memaparkan ilustrasi buku cerita kanak-kanak Malaysia (watercolor storybook) yang menarik minat murid
 // + paparan kiraan objek tepat (jika cerita menyebut bilangan khusus) + suara guru semula jadi.
 
-import React, { useState } from "react";
+import React from "react";
 import { BookOpen } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { personalize } from "@/lib/personalize";
