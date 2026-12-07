@@ -31,7 +31,14 @@ export function sukuManifestEntry(entry, hash, appId) {
   } catch { return false; }
 }
 
-export async function prepareKenaliSifarAudio({ base44, versionId, blocks, onProgress }) {
+export async function prepareKenaliSifarAudio({
+  base44,
+  versionId,
+  blocks,
+  onProgress,
+  clipDelayMs = 0,
+  retryDelaysMs = [],
+}) {
   const story = blocks.find(row => row.block_type === "STORY_HOOK");
   if (!story?.id || story.lesson_version_id !== versionId || story.status !== "draft") {
     throw new Error("Simpan semula draf sebelum menyediakan audio.");
@@ -44,7 +51,8 @@ export async function prepareKenaliSifarAudio({ base44, versionId, blocks, onPro
   const plan = Object.entries(data.plan);
   let done = 0, reused = 0, generated = 0;
   let failure = null;
-  const report = () => onProgress?.({ completed: done, total: plan.length, reused, generated, label: "Menyimpan audio Suku Penyu..." });
+  const report = (label = "Menyimpan audio Suku Penyu...") =>
+    onProgress?.({ completed: done, total: plan.length, reused, generated, label });
   const persist = async () => {
     await base44.entities.LessonBlock.update(story.id, { payload: { ...raw, suku_audio: manifest } });
   };
@@ -57,8 +65,27 @@ export async function prepareKenaliSifarAudio({ base44, versionId, blocks, onPro
         await persist();
         reused++;
       } else {
-        if (generated > 0) await new Promise(resolve => setTimeout(resolve, 4000));
-        const result = await base44.functions.invoke("generateSukuPenyuVoice", { prepare_version_id: versionId, clip });
+        if (generated > 0 && clipDelayMs > 0) {
+          await new Promise(resolve => setTimeout(resolve, clipDelayMs));
+        }
+        let result = null;
+        let lastInvokeErr = null;
+        for (let attempt = 0; attempt <= retryDelaysMs.length; attempt++) {
+          if (attempt > 0) {
+            const waitMs = retryDelaysMs[attempt - 1];
+            report(`Menunggu had kadar suara Leda (${Math.round(waitMs / 1000)}s), menyambung automatik...`);
+            await new Promise(resolve => setTimeout(resolve, waitMs));
+            report();
+          }
+          try {
+            result = await base44.functions.invoke("generateSukuPenyuVoice", { prepare_version_id: versionId, clip });
+            lastInvokeErr = null;
+            break;
+          } catch (invokeErr) {
+            lastInvokeErr = invokeErr;
+          }
+        }
+        if (lastInvokeErr) throw lastInvokeErr;
         const voice = result?.data;
         if (voice?.voiceVariant !== "leda" || voice.hash !== hash || !voice.audioBase64) {
           throw new Error("Klip asal Suku Penyu tidak tersedia.");

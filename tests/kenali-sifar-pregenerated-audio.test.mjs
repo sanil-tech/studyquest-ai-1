@@ -76,3 +76,49 @@ test("admin preparation resumes from saved files; changed text or a foreign medi
   assert.equal(validZeroAudioAsset({...saved[keys[0]],url:`https://base44.app/api/apps/${appId}/files/mp/public/${appId}/clip.wav`},plan[keys[0]],appId),true);
   assert.equal(validZeroAudioAsset({...saved[keys[0]],url:`https://base44.app/api/apps/other-id/files/mp/public/other-id/clip.wav`},plan[keys[0]],appId),false);
 });
+
+test("prepareKenaliSifarAudio auto-retries transient Leda quota error when retryDelaysMs is configured", async () => {
+  const rows = fixture();
+  const plan = await zeroAudioPlan(rows);
+  const [firstKey] = Object.keys(plan);
+  const goal = { [firstKey]: plan[firstKey] };
+  const wav = Buffer.alloc(46);
+  wav.write("RIFF");
+  wav.write("WAVE", 8);
+  let attempts = 0;
+  const labels = [];
+  const base44 = {
+    functions: {
+      invoke: async (_name, { clip }) => {
+        if (!clip) return { data: { plan: goal, previous: {} } };
+        attempts++;
+        if (attempts === 1) throw new Error("Janaan Leda tergendala.");
+        return { data: { audioBase64: wav.toString("base64"), voiceVariant: "leda", hash: goal[clip] } };
+      },
+    },
+    integrations: {
+      Core: {
+        UploadPublicFile: async ({ file }) => ({
+          file_url: `https://base44.app/api/apps/${appId}/files/mp/public/${appId}/${file.name}`,
+        }),
+      },
+    },
+    entities: {
+      LessonBlock: {
+        update: async (_id, { payload }) => { rows[0].payload = structuredClone(payload); },
+        get: async () => structuredClone(rows[0]),
+      },
+    },
+  };
+  const res = await prepareKenaliSifarAudio({
+    base44,
+    versionId: "draft-a",
+    blocks: rows,
+    retryDelaysMs: [10],
+    onProgress: (p) => labels.push(p.label),
+  });
+  assert.equal(res.complete, true);
+  assert.equal(res.saved, 1);
+  assert.equal(attempts, 2);
+  assert.ok(labels.some((l) => l.includes("Menunggu had kadar suara Leda")));
+});

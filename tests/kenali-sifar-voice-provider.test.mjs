@@ -86,3 +86,12 @@ test("a managed transport failure tries the second model with the same Leda voic
   assert.doesNotMatch(f.warnings.join(" "), /mock-gateway|Lihat bekas Adam/);
   assert.equal(f.sunnyCalls(), 0);
 });
+
+test("Year 1 teacher prompt enforces 8-12 word cognitive load, Malaysian vocabulary, CPA diagrams, and non-cloned 10-question distribution", async () => {
+  const promptSrc = await readFile(new URL("../src/services/aiContentFiller.js", import.meta.url), "utf8");
+  assert.match(promptSrc, /8[–-]12 patah perkataan/);
+  assert.match(promptSrc, /keranjang\/apel/);
+  assert.match(promptSrc, /Agihkan correct_index secara seimbang merentasi 0, 1, 2 dan 3/);
+  assert.match(promptSrc, /DILARANG mengulang templat ayat soalan yang sama dengan hanya menukar nama watak/);
+  assert.match(promptSrc, /concept_cpa\.concrete\.visual, concept_cpa\.pictorial\.visual dan worked_example\.visual/);
+});

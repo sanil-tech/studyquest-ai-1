@@ -238,21 +238,108 @@ Deno.serve(async (req: Request) => {
     throw new Error("Suara Suku Penyu tidak tersedia.");
   }
 
+  async function generatePreparedLedaClip(text: string): Promise<Clip> {
+    if (key) {
+      for (const ttsModel of ["gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts", "gemini-2.5-flash-preview-tts"]) {
+        try {
+          const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${ttsModel}:generateContent?key=${encodeURIComponent(key)}`;
+          const res = await fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            signal: AbortSignal.timeout(15_000),
+            body: JSON.stringify({
+              contents: [{
+                role: "user",
+                parts: [{ text, speechMetadata: { style } }],
+              }],
+              generationConfig: {
+                responseModalities: ["AUDIO"],
+                speechConfig: {
+                  voiceConfig: { prebuiltVoiceConfig: { voiceName: "Leda" } },
+                },
+              },
+            }),
+          });
+          if (!res.ok) {
+            console.warn("[SukuPenyu] Prepared generateContent status", ttsModel, res.status);
+            if ([401, 403].includes(res.status)) break;
+            continue;
+          }
+          const payload = await res.json();
+          const part = payload?.candidates?.[0]?.content?.parts?.findLast?.((p: any) => p?.inlineData?.data)
+            || payload?.candidates?.[0]?.content?.parts?.[0];
+          const rawData = part?.inlineData?.data;
+          const rawMime = part?.inlineData?.mimeType || "audio/L16;rate=24000";
+          if (rawData) {
+            return {
+              audioBase64: wavOutput(rawData, rawMime),
+              mimeType: "audio/wav",
+              voiceId: "suku_penyu",
+              voiceVariant: "leda",
+            };
+          }
+        } catch {
+          console.warn("[SukuPenyu] Prepared generateContent failed", ttsModel);
+        }
+      }
+
+      for (const model of ["gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]) {
+        try {
+          const response = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+            signal: AbortSignal.timeout(15_000),
+            body: JSON.stringify({
+              model,
+              store: false,
+              input: [{ type: "user_input", content: [{ type: "text", text,
+                annotations: [{ type: "speech_metadata", style }],
+              }] }],
+              response_format: { type: "audio" },
+              generation_config: { speech_config: [{ voice: "Leda" }] },
+            }),
+          });
+          if (!response.ok) {
+            console.warn("[SukuPenyu] Prepared interactions status", model, response.status);
+            if ([401, 403].includes(response.status)) break;
+            continue;
+          }
+          const output = await response.json();
+          const parts: OutputPart[] = (output?.steps || [])
+            .filter((step: OutputStep) => step.type === "model_output")
+            .flatMap((step: OutputStep) => step.content || []);
+          const audio = parts.findLast((part) => part.type === "audio" && part.data);
+          if (audio?.data) {
+            return {
+              audioBase64: wavOutput(audio.data, audio.mime_type || audio.mimeType || ""),
+              mimeType: "audio/wav", voiceId: "suku_penyu", voiceVariant: "leda",
+            };
+          }
+        } catch {
+          console.warn("[SukuPenyu] Prepared interactions failed", model);
+        }
+      }
+    }
+    if (Date.now() >= gatewayQuotaUntil) return await generateGatewayClip(text, gateway);
+    throw new Error("Suara Suku Penyu tidak tersedia.");
+  }
+
   if (prepare_version_id !== undefined) {
     const auth = await requireRole(base44, ["admin"]);
     if (auth.errorResponse) return auth.errorResponse;
     if (typeof prepare_version_id !== "string" || !/^[a-z0-9_-]{1,80}$/.test(prepare_version_id)) {
       return Response.json({ error: "Versi draf tidak sah." }, { status: 400 });
     }
+    const allowedLessonIds = new Set([ZERO_AUDIO_LESSON_ID, "6b151e9049bd8e176fb53bb2"]);
     const version = await db.LessonVersion.get(prepare_version_id).catch(() => null);
-    if (!version || version.lesson_id !== ZERO_AUDIO_LESSON_ID || !["draft", "under_review"].includes(version.status)) {
+    if (!version || !allowedLessonIds.has(version.lesson_id) || !["draft", "under_review"].includes(version.status)) {
       return Response.json({ error: "Draf Kenali Sifar tidak ditemui." }, { status: 404 });
     }
     const blocks = await db.LessonBlock.filter({ lesson_version_id: prepare_version_id });
     const plan = await zeroAudioPlan(blocks);
     if (!plan) return Response.json({ error: "Skrip draf belum lengkap atau terlalu panjang." }, { status: 422 });
     if (clip === undefined) {
-      const lesson = await db.Lesson.get(ZERO_AUDIO_LESSON_ID).catch(() => null);
+      const lesson = await db.Lesson.get(version.lesson_id).catch(() => null);
       const published = lesson?.published_version_id;
       const previousBlocks = published ? await db.LessonBlock.filter({ lesson_version_id: published }).catch(() => []) : [];
       return Response.json({ plan, previous: readZeroAudioManifest(previousBlocks) });
@@ -263,7 +350,7 @@ Deno.serve(async (req: Request) => {
     const text = zeroVersionScripts(blocks)?.[clip] || (Object.hasOwn(scripts, clip) ? scripts[clip] : "");
     if (!text) return Response.json({ error: "Skrip klip tidak sah." }, { status: 422 });
     const keyForCache = "leda-only|" + text;
-    const task = cache.get(keyForCache) ?? generateCharacter(text);
+    const task = cache.get(keyForCache) ?? generatePreparedLedaClip(text);
     cache.set(keyForCache, task);
     if (cache.size > MAX_CACHE_CLIPS) {
       const oldest = cache.keys().next().value;

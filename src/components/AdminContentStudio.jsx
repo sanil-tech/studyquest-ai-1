@@ -677,7 +677,12 @@ export default function AdminContentStudio() {
         throw new Error("Kandungan draf dalam Base44 telah berubah. Simpan semula sebelum menjana suara.");
       }
       const result = await prepareKenaliSifarAudio({
-        base44, versionId: meta.versionId, blocks: currentRows, onProgress: setZeroAudioProgress,
+        base44,
+        versionId: meta.versionId,
+        blocks: currentRows,
+        onProgress: setZeroAudioProgress,
+        clipDelayMs: 1500,
+        retryDelaysMs: [12000, 24000],
       });
       const hydrated = { ...lesson, blocks: lesson.blocks.map(block =>
         block.block_type === "STORY_HOOK"
