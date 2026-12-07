@@ -907,7 +907,8 @@ async function readSukuPenyuAudio(payload) {
 export async function playSukuPenyuClip(clip, script = "", playback) {
   if (typeof window === "undefined") return "cancelled";
   const id = "kenali-sifar-pilot-" + clip;
-  const key = "suku-penyu-v2|" + clip;
+  const strictCharacter = /^worked-(?:guli|pencil)-[1-3]$/.test(clip);
+  const key = (strictCharacter ? "suku-penyu-leda-only|" : "suku-penyu-v2|") + clip;
   ensureUnlockedAudioContext();
   stopTeacherVoice();
   const seq = requestSeq;
@@ -933,12 +934,14 @@ export async function playSukuPenyuClip(clip, script = "", playback) {
         const childToken = getChildSessionToken();
         const res = await base44.functions.invoke("generateSukuPenyuVoice", { clip, ...(childToken ? { child_session_token: childToken } : {}) });
         if (seq !== requestSeq) return "cancelled";
-        if (res?.data?.voiceId !== "suku_penyu") throw new Error("Audio watak tidak tersedia.");
+        if (res?.data?.voiceId !== "suku_penyu" || (strictCharacter && res.data.voiceVariant !== "leda")) {
+          throw new Error("Audio watak tidak tersedia.");
+        }
         entry = await readSukuPenyuAudio(res.data);
         if (entry.bytes.byteLength <= 44) throw new Error("Audio watak kosong.");
       } catch {
         if (seq !== requestSeq) return "cancelled";
-        if (getChildSessionToken()) throw new Error("Suara murid PIN belum tersedia.");
+        if (strictCharacter || getChildSessionToken()) throw new Error("Suara watak tidak tersedia.");
         // The pilot scripts are lesson copy, with no student name in the audio request.
         const text = formatMalaySpeechText(script, { maxLength: 500 });
         if (!text) throw new Error("Teks Suku Penyu tidak tersedia.");

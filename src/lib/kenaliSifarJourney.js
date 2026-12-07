@@ -79,7 +79,7 @@ export function getKenaliSifarWorkedGuide(card) {
   return { key: null, steps, reasoning: card.reasoning };
 }
 
-export function startKenaliSifarWorkedVoice(guide, play, selectStep) {
+export function startKenaliSifarWorkedVoice(guide, play, selectStep, reportUnavailable = () => {}) {
   let active = true;
   const next = index => {
     if (!active) return;
@@ -87,12 +87,20 @@ export function startKenaliSifarWorkedVoice(guide, play, selectStep) {
       selectStep(null);
       return;
     }
-    const fail = () => { if (active) { active = false; selectStep(null); } };
+    const fail = (unavailable = true) => {
+      if (!active) return;
+      active = false;
+      selectStep(null);
+      if (unavailable) reportUnavailable();
+    };
     void play("worked-" + guide.key + "-" + (index + 1), guide.steps[index], {
       onPlaying: () => { if (active) selectStep(index); },
       onEnded: () => next(index + 1),
-      onError: fail,
-    }).then(status => { if (status === "unavailable" || status === "cancelled") fail(); }, fail);
+      onError: () => fail(),
+    }).then(status => {
+      if (status === "unavailable") fail();
+      else if (status === "cancelled") fail(false);
+    }, () => fail());
   };
   next(0);
   return () => { active = false; };

@@ -98,3 +98,23 @@ test("one explicit tap starts the mission, while a muted start stays silent", ()
   assert.equal((source.match(/>Mula pengembaraan</g) || []).length, 1);
   assert.match(source, /stage === 0 && started &&/);
 });
+
+test("worked-example voice rejects the Sunny fallback at client and server", () => {
+  const voice = readFileSync(new URL("../src/lib/teacherVoice.js", import.meta.url), "utf8");
+  assert.match(server, /strictCharacter\s*\?\s*\(key \? generateClip\(text, key\)/);
+  assert.ok(server.includes('voiceVariant: "leda"'));
+  assert.ok(server.includes('"leda-only|"'));
+  assert.ok(voice.includes('strictCharacter && res.data.voiceVariant !== "leda"'));
+  assert.ok(voice.includes('strictCharacter || getChildSessionToken()'));
+});
+
+test("when the correct voice is unavailable, the three steps stay readable and no other voice is played", async () => {
+  let messages = 0;
+  const ids = [];
+  startKenaliSifarWorkedVoice({ key:"guli", steps:["a","b","c"] }, async id => { ids.push(id); return "unavailable"; },
+    () => {}, () => { messages++; });
+  await Promise.resolve();
+  assert.deepEqual(ids, ["worked-guli-1"]);
+  assert.equal(messages, 1);
+  assert.ok(source.includes("Kamu masih boleh ikut langkah di atas."));
+});

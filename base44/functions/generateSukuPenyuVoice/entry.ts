@@ -37,7 +37,7 @@ const scripts: Readonly<Record<string, string>> = Object.freeze({
 
 const style = "Bahasa Melayu Malaysia semula jadi. Suku Penyu ialah watak kartun rekaan dengan suara bernada muda, ceria dan lembut, seperti rakan yang mengajak murid meneroka. Baca pada tempo sederhana, dengan sebutan yang jelas untuk murid Tahun Satu. Berhenti sekejap antara ayat. Sebut 'sifar' dengan jelas. Tanpa muzik atau kesan bunyi.";
 
-type Clip = { voiceId: "suku_penyu" } & (
+type Clip = { voiceId: "suku_penyu"; voiceVariant?: "leda" } & (
   { audioBase64: string; mimeType: "audio/wav" } | { audioUrl: string; mimeType: "audio/mpeg" }
 );
 type OutputPart = { type?: string; data?: string; mime_type?: string; mimeType?: string };
@@ -98,7 +98,7 @@ async function generateClip(text: string, key: string): Promise<Clip> {
       if (audio?.data) {
         return {
           audioBase64: wavOutput(audio.data, audio.mime_type || audio.mimeType || ""),
-          mimeType: "audio/wav", voiceId: "suku_penyu",
+          mimeType: "audio/wav", voiceId: "suku_penyu", voiceVariant: "leda",
         };
       }
       console.warn("[SukuPenyu] Gemini returned no audio", model);
@@ -180,12 +180,17 @@ Deno.serve(async (req: Request) => {
   }
 
   const text = narration;
-  const task = cache.get(text) ?? generateWithFallback(text);
-  cache.set(text, task);
+  // The worked instructions must match the Leda clips in the rest of the adventure.
+  const strictCharacter = /^worked-(?:guli|pencil)-[1-3]$/.test(clip);
+  const cacheKey = (strictCharacter ? "leda-only|" : "standard|") + text;
+  const task = cache.get(cacheKey) ?? (strictCharacter
+    ? (key ? generateClip(text, key) : Promise.reject(new Error("Suara Suku Penyu tidak tersedia.")))
+    : generateWithFallback(text));
+  cache.set(cacheKey, task);
   try {
     return Response.json(await task);
   } catch {
-    if (cache.get(text) === task) cache.delete(text);
+    if (cache.get(cacheKey) === task) cache.delete(cacheKey);
     console.warn("[SukuPenyu] Character and fallback speech unavailable");
     return Response.json({ error: "Suara Suku Penyu tidak tersedia buat masa ini." }, { status: 503 });
   }

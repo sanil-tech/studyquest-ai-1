@@ -150,9 +150,10 @@ function Guide({ title, cue, clip, spoken = cue, autoSpeak = false, children }) 
 function WorkedGuide({ guide, muted }) {
   const [open, setOpen] = useState(false);
   const [activeStep, setActiveStep] = useState(null);
+  const [voiceUnavailable, setVoiceUnavailable] = useState(false);
   useEffect(() => {
     if (!open || muted || !guide.key) return;
-    const stop = startKenaliSifarWorkedVoice(guide, playSukuPenyuClip, setActiveStep);
+    const stop = startKenaliSifarWorkedVoice(guide, playSukuPenyuClip, setActiveStep, () => setVoiceUnavailable(true));
     return () => {
       stop();
       if (getTeacherVoiceState().activeId?.startsWith("kenali-sifar-pilot-worked-")) stopTeacherVoice();
@@ -162,7 +163,10 @@ function WorkedGuide({ guide, muted }) {
   return (
     <details className="rounded-xl border border-[#DCE5DF] p-3" onToggle={event => {
       const isOpen = event.currentTarget.open;
-      if (!isOpen) setActiveStep(null);
+      if (!isOpen) {
+        setActiveStep(null);
+        setVoiceUnavailable(false);
+      }
       setOpen(isOpen);
     }}>
       <summary className="cursor-pointer font-semibold" onClick={event => {
@@ -178,6 +182,9 @@ function WorkedGuide({ guide, muted }) {
         })}
       </ol>
       {guide.reasoning && <p className="mt-2">{guide.reasoning}</p>}
+      {voiceUnavailable && !muted && <p role="status" className="mt-2 text-sm text-[#405A4D]">
+        Suara Suku belum tersedia. Kamu masih boleh ikut langkah di atas.
+      </p>}
     </details>
   );
 }
