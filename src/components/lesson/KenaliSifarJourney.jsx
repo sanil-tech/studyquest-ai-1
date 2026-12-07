@@ -150,20 +150,27 @@ function Guide({ title, cue, clip, spoken = cue, autoSpeak = false, children }) 
   );
 }
 
-function WorkedGuide({ guide, muted }) {
+function WorkedGuide({ guide, muted, versionId }) {
   const manifest = useContext(SukuSavedAudio);
   const [open, setOpen] = useState(false);
   const [activeStep, setActiveStep] = useState(null);
   const [voiceUnavailable, setVoiceUnavailable] = useState(false);
+  const playableGuide = useMemo(() => {
+    if (!guide) return null;
+    if (guide.key) return guide;
+    if (!versionId || !guide.steps?.length) return null;
+    return { ...guide, clipPrefix: "published-" + versionId + "-worked-step-" };
+  }, [guide, versionId]);
   useEffect(() => {
-    if (!open || muted || !guide.key) return;
-    const stop = startKenaliSifarWorkedVoice(guide, (clip, text, playback) =>
+    if (!open || muted || !playableGuide) return;
+    const stop = startKenaliSifarWorkedVoice(playableGuide, (clip, text, playback) =>
       playSukuPenyuClip(clip, text, playback, manifest), setActiveStep, () => setVoiceUnavailable(true));
     return () => {
       stop();
-      if (getTeacherVoiceState().activeId?.startsWith("kenali-sifar-pilot-worked-")) stopTeacherVoice();
+      if (getTeacherVoiceState().activeId?.startsWith("kenali-sifar-pilot-worked-") ||
+          getTeacherVoiceState().activeId?.includes("-worked-step-")) stopTeacherVoice();
     };
-  }, [open, muted, guide, manifest]);
+  }, [open, muted, playableGuide, manifest]);
 
   return (
     <details className="rounded-xl border border-[#DCE5DF] p-3" onToggle={event => {
@@ -175,8 +182,8 @@ function WorkedGuide({ guide, muted }) {
       setOpen(isOpen);
     }}>
       <summary className="cursor-pointer font-semibold" onClick={event => {
-        if (!muted && guide.key && !event.currentTarget.parentElement.open) unlockSukuPenyuAudio();
-      }}>{guide.key ? "Jom kenal sifar dengan Suku Penyu" : "Panduan langkah demi langkah"}</summary>
+        if (!muted && playableGuide && !event.currentTarget.parentElement.open) unlockSukuPenyuAudio();
+      }}>{playableGuide ? "Jom kenal sifar dengan Suku Penyu" : "Panduan langkah demi langkah"}</summary>
       <ol aria-label="Langkah mengenal sifar" className="ml-5 list-decimal space-y-1 pt-2">
         {guide.steps.map((step, index) => {
           const current = !muted && activeStep === index;
@@ -594,7 +601,7 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
       {stage === 1 && conceptCard && <Guide title={conceptCard.title} clip={"published-" + published.versionId + "-concept-" + concept}
         autoSpeak={autoNarration} cue={conceptCard.text}>
         <PublishedConceptVisual index={concept} conceptCard={conceptCard} />
-        {workedGuide && <WorkedGuide key={published.versionId + "-" + concept} guide={workedGuide} muted={feedbackMuted} />}
+        {workedGuide && <WorkedGuide key={published.versionId + "-" + concept} guide={workedGuide} muted={feedbackMuted} versionId={published.versionId} />}
         {concept < 3 && <Button type="button" className={primary} onClick={() => { stopTeacherVoice(); setConcept(concept + 1); }}>Seterusnya</Button>}
       </Guide>}
       {stage === 1 && !published && <Guide title={["1. Lihat bekas", "2. Lihat rajah", "3. Kenali simbol", "Contoh baharu: Kotak pensel"][concept]}

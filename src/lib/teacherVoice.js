@@ -898,13 +898,30 @@ export async function speakAsTeacher({
 }
 
 // Pupil sessions only read saved Suku audio. A missing clip never triggers speech generation.
+function isTrustedSavedAudioUrl(rawUrl) {
+  if (typeof rawUrl !== "string") return false;
+  try {
+    const url = new URL(rawUrl);
+    if (url.protocol !== "https:") return false;
+    if (url.hostname === "media.base44.com") {
+      return /^\/files\/public\/[a-z0-9]+\//i.test(url.pathname);
+    }
+    if (url.hostname === "base44.app") {
+      return /^\/api\/apps\/[a-z0-9]+\/files\/mp\/public\/[a-z0-9]+\//i.test(url.pathname) ||
+        /^\/files\/public\/[a-z0-9]+\//i.test(url.pathname);
+    }
+    return false;
+  } catch {
+    return false;
+  }
+}
+
 export async function playSukuPenyuClip(clip, _script = "", playback, manifest) {
   if (typeof window === "undefined") return "cancelled";
   const id = "kenali-sifar-pilot-" + clip;
-  const localId = clip.replace(/^published-[a-z0-9_-]+?-(?=(?:concept-[0-3]|recap|quiz-[0-9](?:-feedback)?|flash-[0-2]-(?:front|back))$)/i, "");
+  const localId = clip.replace(/^published-[a-z0-9_-]+?-(?=(?:concept-[0-3]|worked-step-[0-9]+|recap|quiz-[0-9](?:-feedback)?|flash-[0-2]-(?:front|back))$)/i, "");
   const asset = manifest && Object.hasOwn(manifest, localId) ? manifest[localId] : null;
-  const saved = asset?.voice === "leda" && typeof asset.url === "string" &&
-    /^https:\/\/media\.base44\.com\/files\/public\/[a-z0-9]+\//i.test(asset.url) ? asset.url : null;
+  const saved = asset?.voice === "leda" && isTrustedSavedAudioUrl(asset.url) ? asset.url : null;
   const staticAsset = Object.hasOwn(SUKU_PENYU_AUDIO, clip) ? SUKU_PENYU_AUDIO[clip] : null;
   const url = saved || staticAsset;
   ensureUnlockedAudioContext();

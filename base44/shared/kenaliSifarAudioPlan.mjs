@@ -25,14 +25,21 @@ export function zeroVersionScripts(blocks) {
   const concept = get("CONCEPT_CPA");
   const recap = get("KEY_TAKEAWAY");
   const quiz = get("KNOWLEDGE_CHECK");
+  const worked = get("WORKED_EXAMPLE");
   /** @type {Record<string, string>} */
   const parts = {
     "concept-0": clean(concept.concrete?.explanation),
     "concept-1": clean(concept.pictorial?.explanation),
     "concept-2": clean(concept.abstract?.explanation),
-    "concept-3": clean(get("WORKED_EXAMPLE").problem_statement),
+    "concept-3": clean(worked.problem_statement),
     recap: Array.isArray(recap.summary_points) ? recap.summary_points.map(clean).filter(Boolean).join(" ") : "",
   };
+  if (Array.isArray(worked.solution_steps)) {
+    worked.solution_steps.forEach((step, index) => {
+      const spoken = clean(step).replace(/^\s*(?:langkah\s*\d+\s*[.:)-]?|\d+[.)])\s*/i, "").trim();
+      if (spoken) parts["worked-step-" + (index + 1)] = spoken;
+    });
+  }
   if (!Array.isArray(quiz.questions) || quiz.questions.length !== 10 ||
       !Array.isArray(recap.flashcards) || recap.flashcards.length !== 3) return null;
   recap.flashcards.forEach((row, index) => {

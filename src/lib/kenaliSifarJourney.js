@@ -104,7 +104,10 @@ export function startKenaliSifarWorkedVoice(guide, play, selectStep, reportUnava
       selectStep(null);
       if (unavailable) reportUnavailable();
     };
-    void play("worked-" + guide.key + "-" + (index + 1), guide.steps[index], {
+    const clipName = guide.clipPrefix
+      ? guide.clipPrefix + (index + 1)
+      : "worked-" + guide.key + "-" + (index + 1);
+    void play(clipName, guide.steps[index], {
       onPlaying: () => { if (active) selectStep(index); },
       onEnded: () => next(index + 1),
       onError: () => fail(),
