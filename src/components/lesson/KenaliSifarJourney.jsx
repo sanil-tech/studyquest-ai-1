@@ -206,7 +206,9 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
   const practiceHeadingRef = useRef(null);
   const practiceFocusPending = useRef(false);
   const moved = useRef(false);
-  const questions = round === "core" ? (published?.coreQuestions || ZERO_CORE_QUESTIONS) : (published?.optionalQuestions || ZERO_OPTIONAL_QUESTIONS);
+  const coreQuestions = published?.coreQuestions || ZERO_CORE_QUESTIONS;
+  const optionalQuestions = published?.optionalQuestions || ZERO_OPTIONAL_QUESTIONS;
+  const questions = round === "core" ? coreQuestions : optionalQuestions;
   const practiceCards = published?.practiceCards || ZERO_PRACTICE;
   const flashcards = published?.flashcards || ZERO_FLASHCARDS;
   const conceptCard = published?.concepts?.[concept];
