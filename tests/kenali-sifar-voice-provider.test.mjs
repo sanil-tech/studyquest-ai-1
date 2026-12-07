@@ -9,9 +9,10 @@ const entry = (await readFile(entryUrl, "utf8")).replace(/^import .*;\r?$/gm, ""
 const js = stripTypeScriptTypes(entry);
 const load = new Function("Deno", "createClientFromRequest", "fetch", "console", js);
 
-function fixture({ user = { id: "synthetic-admin" }, gatewayStatus = 200, directStatus = 429 } = {}) {
+function fixture({ user = { id: "synthetic-admin" }, gatewayStatus = 200, directStatus = 429, failFirstGateway = false } = {}) {
   let handler;
   const calls = [];
+  const warnings = [];
   let sunnyCalls = 0;
   const wav = Buffer.alloc(46);
   wav.write("RIFF");
@@ -19,21 +20,22 @@ function fixture({ user = { id: "synthetic-admin" }, gatewayStatus = 200, direct
   const runtime = { serve: fn => { handler = fn; }, env: { get: key => key === "GEMINI_APP_KEY" ? "mock-secret" : undefined } };
   const base44 = { auth: { me: async () => user }, asServiceRole: {
     entities: {},
-    aiGateway: { connection: () => ({ baseURL: "https://voice.test/", token: "mock-gateway" }) },
+    aiGateway: { connection: () => ({ baseURL: "https://voice.test/", token: "mock-gateway", headers: { "x-mock-preview-state": "preview" } }) },
     integrations: { Core: { GenerateSpeech: async () => { sunnyCalls++; return { url: "https://voice.test/sunny" }; } } },
   } };
   const fakeFetch = async (url, init) => {
     const body = JSON.parse(init.body);
-    calls.push({ url, body });
+    calls.push({ url, body, headers: init.headers });
     if (url.includes("generativelanguage.googleapis.com")) return new Response(null, { status: directStatus, headers: { "Retry-After": "60" } });
+    if (failFirstGateway && body.model === "google/gemini-3.8-flash-tts") throw new Error("mock transport failure");
     if (gatewayStatus !== 200) return new Response(null, { status: gatewayStatus });
     return new Response(wav, { headers: { "Content-Type": "audio/wav" } });
   };
-  load(runtime, () => base44, fakeFetch, { info() {}, warn() {} });
+  load(runtime, () => base44, fakeFetch, { info() {}, warn(...args) { warnings.push(args.join(" ")); } });
   const request = (clip, other = {}) => handler(new Request("https://test.invalid/functions/generateSukuPenyuVoice", {
     method: "POST", body: JSON.stringify({ clip, ...other }),
   }));
-  return { request, calls, sunnyCalls: () => sunnyCalls };
+  return { request, calls, warnings, sunnyCalls: () => sunnyCalls };
 }
 
 test("worked guide stays on Leda when direct Gemini hits its request limit", async () => {
@@ -70,4 +72,17 @@ test("student sessions cannot trigger live speech generation", async () => {
   const f = fixture({ user: { id: "synthetic-student", app_role: "student" } });
   assert.equal((await f.request("worked-guli-1")).status, 410);
   assert.deepEqual(f.calls, []);
+});
+
+test("a managed transport failure tries the second model with the same Leda voice and preserves preview scope", async () => {
+  const f = fixture({ failFirstGateway: true });
+  const response = await f.request("worked-guli-1");
+  assert.equal(response.status, 200);
+  assert.equal((await response.json()).voiceVariant, "leda");
+  assert.equal(f.calls[2].body.model, "google/gemini-3.8-flash-lite-tts");
+  assert.equal(f.calls[2].body.voice, "Leda");
+  assert.equal(f.calls[2].headers["x-mock-preview-state"], "preview");
+  assert.match(f.warnings.join(" "), /gateway transport failed/);
+  assert.doesNotMatch(f.warnings.join(" "), /mock-gateway|Lihat bekas Adam/);
+  assert.equal(f.sunnyCalls(), 0);
 });

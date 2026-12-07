@@ -1,4 +1,4 @@
-import { createClientFromRequest } from "npm:@base44/sdk@0.8.40";
+import { createClientFromRequest } from "npm:@base44/sdk@0.8.64";
 
 import { ZERO_AUDIO_LESSON_ID, zeroAudioPlan, zeroVersionScripts, readZeroAudioManifest } from "../../shared/kenaliSifarAudioPlan.mjs";
 import { requireRole, verifyChildSessionToken } from "../../shared/authGuard.ts";
@@ -165,21 +165,36 @@ type Gateway = {
 // Use the same server-side gateway already used by generateTeacherVoice, but
 // lock the voice to Leda. No credentials or untrusted text are accepted from clients.
 async function generateGatewayClip(text: string, gateway?: Gateway): Promise<Clip> {
-  const connection = gateway?.connection?.();
+  let connection: ReturnType<NonNullable<Gateway["connection"]>> | undefined;
+  try {
+    connection = gateway?.connection?.();
+  } catch {
+    console.warn("[SukuPenyu] Leda gateway connection unavailable");
+    throw new Error("Laluan audio tidak tersedia.");
+  }
   const base = String(connection?.baseURL || "").replace(/\/+$/, "");
   const token = connection?.token;
-  if (!base.startsWith("https://") || !token) throw new Error("Laluan audio tidak tersedia.");
+  if (!base.startsWith("https://") || !token) {
+    console.warn("[SukuPenyu] Leda gateway configuration unavailable");
+    throw new Error("Laluan audio tidak tersedia.");
+  }
   for (const model of ["google/gemini-3.8-flash-tts", "google/gemini-3.8-flash-lite-tts"]) {
-    const response = await fetch(base + "/audio/speech", {
-      method: "POST",
-      headers: {
-        ...connection?.headers,
-        Authorization: "Bearer " + token,
-        "Content-Type": "application/json",
-      },
-      signal: AbortSignal.timeout(12_000),
-      body: JSON.stringify({ model, input: text, voice: "Leda", instructions: style, response_format: "wav" }),
-    });
+    let response: Response;
+    try {
+      response = await fetch(base + "/audio/speech", {
+        method: "POST",
+        headers: {
+          ...connection?.headers,
+          Authorization: "Bearer " + token,
+          "Content-Type": "application/json",
+        },
+        signal: AbortSignal.timeout(12_000),
+        body: JSON.stringify({ model, input: text, voice: "Leda", instructions: style, response_format: "wav" }),
+      });
+    } catch {
+      console.warn("[SukuPenyu] Leda gateway transport failed", model);
+      continue;
+    }
     if (!response.ok) {
       console.warn("[SukuPenyu] Leda gateway status", model, response.status);
       if (response.status === 429) {
@@ -189,10 +204,14 @@ async function generateGatewayClip(text: string, gateway?: Gateway): Promise<Cli
       if ([401, 403].includes(response.status)) break;
       continue;
     }
-    const bytes = new Uint8Array(await response.arrayBuffer());
-    const audioBase64 = wavOutput(bytesToBase64(bytes), response.headers.get("Content-Type") || "");
-    console.info("[SukuPenyu] Leda audio ready via Base44 gateway");
-    return { audioBase64, mimeType: "audio/wav", voiceId: "suku_penyu", voiceVariant: "leda" };
+    try {
+      const bytes = new Uint8Array(await response.arrayBuffer());
+      const audioBase64 = wavOutput(bytesToBase64(bytes), response.headers.get("Content-Type") || "");
+      console.info("[SukuPenyu] Leda audio ready via Base44 gateway");
+      return { audioBase64, mimeType: "audio/wav", voiceId: "suku_penyu", voiceVariant: "leda" };
+    } catch {
+      console.warn("[SukuPenyu] Leda gateway response was not usable audio", model);
+    }
   }
   throw new Error("Laluan audio tidak tersedia.");
 }
@@ -215,7 +234,7 @@ Deno.serve(async (req: Request) => {
         // The managed gateway may still serve the same voice if direct Gemini is unavailable.
       }
     }
-    if (gateway && Date.now() >= gatewayQuotaUntil) return await generateGatewayClip(text, gateway);
+    if (Date.now() >= gatewayQuotaUntil) return await generateGatewayClip(text, gateway);
     throw new Error("Suara Suku Penyu tidak tersedia.");
   }
 
