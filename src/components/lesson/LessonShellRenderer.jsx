@@ -6,6 +6,8 @@
 import React, { useState, useMemo, useCallback, useEffect } from "react";
 import { ChevronLeft, ChevronRight, CheckCircle2, Volume2, ScanSearch } from "lucide-react";
 import { getAgeTier } from "@/lib/ageTierConfig";
+import { base44 } from "@/api/base44Client";
+import { getChildSessionToken } from "@/lib/childSessionToken";
 import {
   TEACHER_VOICES,
   useTeacherVoice,
@@ -79,6 +81,36 @@ const STAGES = [
     blockTypes: ["KNOWLEDGE_CHECK", "MISSION_COMPLETE"]
   }
 ];
+
+function KenaliSifarSavedStatus({ versionId }) {
+  const token = getChildSessionToken();
+  const [confirmed, setConfirmed] = useState(null);
+
+  useEffect(() => {
+    if (!token || !versionId) return;
+    let current = true;
+    base44.functions.invoke("completeKenaliSifarPractice", {
+      mode: "read",
+      lesson_version_id: versionId,
+      child_session_token: token,
+    }).then(({ data }) => {
+      if (current && data?.success === true && data.completed === true) {
+        setConfirmed({ token, versionId });
+      }
+    }).catch(() => {
+      // No badge until the saved record is confirmed; the lesson remains available.
+    });
+    return () => { current = false; };
+  }, [token, versionId]);
+
+  if (!confirmed || confirmed.token !== token || confirmed.versionId !== versionId) return null;
+  return (
+    <p role="status" className="mx-auto mb-4 flex max-w-2xl items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-950">
+      <CheckCircle2 aria-hidden="true" className="size-5 shrink-0" />
+      Kenali Sifar sudah selesai. Kamu boleh ulang kaji bila-bila masa.
+    </p>
+  );
+}
 
 export default function LessonShellRenderer({
   lessonShell: lessonShellProp,
@@ -272,8 +304,13 @@ export default function LessonShellRenderer({
   if (preferPublishedContent) {
     const published = getPublishedKenaliSifarJourney(lessonShell);
     if (!published) return <p role="alert" className="rounded-2xl border bg-white p-4">Kandungan terbitan ini belum serasi dengan Kembara Kenali Sifar. Sila maklumkan kepada guru.</p>;
-    return <KenaliSifarJourney key={published.versionId} published={published}
-      studentName={studentName} onLessonComplete={onLessonComplete} onMistake={onMistake} />;
+    return (
+      <>
+        {!enableVisualDiagnostics && <KenaliSifarSavedStatus key={published.versionId} versionId={published.versionId} />}
+        <KenaliSifarJourney key={published.versionId} published={published}
+          studentName={studentName} onLessonComplete={onLessonComplete} onMistake={onMistake} />
+      </>
+    );
   }
   if (isKenaliSifarStory(meta, blocksByType.STORY_HOOK?.content || {})) {
     return <KenaliSifarJourney key={lessonIdentity}
