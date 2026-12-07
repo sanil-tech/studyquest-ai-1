@@ -344,8 +344,19 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
     }
   };
   const finish = async () => {
-    const result = buildZeroReinforcementResult(results.core);
+    const coreAnswers = (published?.coreQuestions || ZERO_CORE_QUESTIONS).map((q, idx) => ({
+      question_index: Number.isInteger(q.sourceIndex) ? q.sourceIndex : idx,
+      option_index: answers[q.id],
+    }));
+    const result = buildZeroReinforcementResult(results.core, coreAnswers);
     if (!result || finishedRef.current) return;
+    if (isAdminPreview) {
+      finishedRef.current = true;
+      setFinished(true);
+      setFinishError(false);
+      onLessonComplete?.({ ...result, isAdminPreview: true });
+      return;
+    }
     finishedRef.current = true;
     setFinishError(false);
     try {
@@ -402,7 +413,11 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
             {feedbackMuted ? "Bunyi jawapan: mati" : "Bunyi jawapan: hidup"}
           </Button>}
         </div>
-        {isAdminPreview && <p className="text-sm text-[#405A4D]">Perintis Kenali Sifar · Kad panduan dan bank soalan ditetapkan untuk pratonton ini.</p>}
+        {isAdminPreview && (
+          <p className="text-sm text-[#405A4D]">
+            Pratonton Draf Sebenar (baca sahaja) · Memaparkan teks, {flashcards.length} kad imbas dan {(published?.coreQuestions || ZERO_CORE_QUESTIONS).length + (published?.optionalQuestions || ZERO_OPTIONAL_QUESTIONS).length} soalan daripada draf ini. Tiada kemajuan disimpan.
+          </p>
+        )}
         <nav aria-label="Tahap pengembaraan" className="flex flex-wrap gap-2">
           {ZERO_STAGES.map((label, index) =>
             <button key={label} type="button" aria-current={stage === index ? "step" : undefined}

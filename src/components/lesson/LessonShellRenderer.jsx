@@ -313,7 +313,17 @@ export default function LessonShellRenderer({
     );
   }
   if (isKenaliSifarStory(meta, blocksByType.STORY_HOOK?.content || {})) {
-    return <KenaliSifarJourney key={lessonIdentity}
+    const draftJourney = getPublishedKenaliSifarJourney(lessonShell, { allowDraft: true });
+    if (!draftJourney) {
+      return (
+        <div role="alert" className="rounded-2xl border border-amber-300 bg-amber-50 p-5 text-sm text-amber-950 space-y-2">
+          <p className="font-bold">Pratonton draf Kenali Sifar disekat — draf belum lengkap atau tidak sah.</p>
+          <p>Sistem tidak akan menggantikan draf dengan kad atau soalan contoh tetap. Pastikan draf mempunyai 8 blok lengkap, kisah &amp; ilustrasi yang diluluskan, 3 kad imbas, dan tepat 10 soalan unik sebelum pratonton atau terbit.</p>
+        </div>
+      );
+    }
+    return <KenaliSifarJourney key={draftJourney.versionId || lessonIdentity}
+      published={draftJourney}
       studentName={studentName}
       onLessonComplete={onLessonComplete}
       onMistake={onMistake}

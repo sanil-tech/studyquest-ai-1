@@ -11,6 +11,84 @@ import { createClientFromRequest } from "npm:@base44/sdk@0.8.40";
 import { evaluateLessonCompleteness } from "../../shared/lessonCompletenessEvaluator.ts";
 import { requireRole } from "../../shared/authGuard.ts";
 
+const zeroNormalize = (value: unknown) => String(value ?? "").trim().toLowerCase().replace(/\s+/g, " ");
+
+function validateStoredZeroBank(blocks: any[], questions: any[]): { valid: boolean; errors: string[] } {
+  const errors: string[] = [];
+  // This pilot uses eight interactive blocks, not the general library's video/teacher-guide package.
+  const required = ["STORY_HOOK","LEARNING_OBJECTIVE","CONCEPT_CPA","WORKED_EXAMPLE",
+    "INTERACTIVE_PRACTICE","KNOWLEDGE_CHECK","KEY_TAKEAWAY","MISSION_COMPLETE"];
+  const missingOrDup = required.filter(type => blocks.filter(b => b.block_type === type).length !== 1);
+  if (missingOrDup.length > 0) {
+    errors.push(`Blok tidak lengkap atau bertindih: ${missingOrDup.join(", ")}.`);
+  }
+  const data = (type: string) => {
+    const b = blocks.find(x => x.block_type === type);
+    const raw = b?.payload || b?.content || {};
+    if (typeof raw === "string") {
+      try { return JSON.parse(raw); } catch { return {}; }
+    }
+    return raw;
+  };
+  const story = data("STORY_HOOK");
+  const cpa = data("CONCEPT_CPA");
+  const practice = data("INTERACTIVE_PRACTICE");
+  const flashcards = data("KEY_TAKEAWAY").flashcards;
+  if (zeroNormalize(story.story_text) !== "di beranda rumah, aina dan adam meletakkan bakul masing-masing di atas meja. adam menjenguk ke dalam bakulnya." ||
+    zeroNormalize(story.help_continuation) !== "berapakah bilangan epal di dalam bakul adam?") {
+    errors.push("Kisah atau soalan pembuka bercanggah dengan cerita Kenali Sifar yang diluluskan.");
+  }
+  if (!!zeroNormalize(story.image_url)) {
+    errors.push("Ilustrasi pembuka tidak boleh digantikan dengan URL gambar luar yang bercanggah.");
+  }
+  if (!zeroNormalize(data("LEARNING_OBJECTIVE").i_can_statement)) {
+    errors.push("Objektif pembelajaran kosong.");
+  }
+  if (!["concrete","pictorial","abstract"].every(phase => zeroNormalize(cpa[phase]?.explanation))) {
+    errors.push("Nota CPA tidak lengkap bagi fasa Konkrit, Bergambar atau Abstrak.");
+  }
+  if (!zeroNormalize(data("WORKED_EXAMPLE").problem_statement)) {
+    errors.push("Contoh penyelesaian belum lengkap.");
+  }
+  if (!zeroNormalize(practice.instruction) || !Array.isArray(practice.seed_data?.items) || practice.seed_data.items.length < 4) {
+    errors.push("Latihan interaktif memerlukan sekurang-kurangnya 4 item.");
+  }
+  if (!Array.isArray(flashcards) || flashcards.length !== 3) {
+    errors.push(`Kad imbas mesti tepat 3 kad (ditemui ${Array.isArray(flashcards) ? flashcards.length : 0}).`);
+  }
+  const quizBlocks = blocks.filter(b => b.block_type === "KNOWLEDGE_CHECK");
+  const quiz = data("KNOWLEDGE_CHECK");
+  const entries = quiz?.questions;
+  const blockCount = Array.isArray(entries) ? entries.length : 0;
+  if (quizBlocks.length !== 1 || blockCount !== 10 || questions.length !== 10) {
+    errors.push(`Bank soalan Kenali Sifar mesti mempunyai tepat 10 soalan (ditemui ${blockCount} dalam blok kuiz, ${questions.length} dalam QuestionBank).`);
+  }
+  if (Array.isArray(entries)) {
+    const stems = new Set<string>();
+    entries.forEach((q, idx) => {
+      const stem = zeroNormalize(q?.question || q?.question_text || q?.stem);
+      const options = Array.isArray(q?.options) ? q.options.map(zeroNormalize) : [];
+      const answer = q?.correct_index;
+      if (!stem || /^soalan\s*\d+$/.test(stem)) {
+        errors.push(`Soalan ${idx + 1}: teks soalan kosong atau teks contoh.`);
+      } else if (stems.has(stem)) {
+        errors.push(`Soalan ${idx + 1}: soalan berulang.`);
+      }
+      if (stem) stems.add(stem);
+      if (options.length !== 4 || options.some((o: string) => !o || /^pilihan\s*(?:[a-d]|[1-4])$/.test(o)) || new Set(options).size !== 4) {
+        errors.push(`Soalan ${idx + 1}: mesti mempunyai 4 pilihan berbeza yang sah.`);
+      }
+      if (!Number.isInteger(answer) || answer < 0 || answer > 3) {
+        errors.push(`Soalan ${idx + 1}: indeks jawapan tidak sah.`);
+      }
+      if (!zeroNormalize(q?.explanation)) {
+        errors.push(`Soalan ${idx + 1}: maklum balas pendek diperlukan.`);
+      }
+    });
+  }
+  return { valid: errors.length === 0, errors };
+}
+
 export default async function(req: Request): Promise<Response> {
   try {
     const base44 = createClientFromRequest(req);
@@ -35,8 +113,28 @@ export default async function(req: Request): Promise<Response> {
       return Response.json({ success: false, error: "LessonVersion tidak dijumpai." }, { status: 404 });
     }
 
-    // 3. Validate publishing readiness (mandatory minimum requirements, bypassable via force_publish)
-    if (!publishingReadiness.isReadyToPublish && !body.force_publish) {
+    // The Kenali Sifar pilot cannot use force_publish to bypass validation.
+    const strictZero = lessonId === "6b0f56ff80badfbfdf2a8fbf";
+    if (strictZero) {
+      {
+        const [blocks, bank] = await Promise.all([
+          base44.asServiceRole.entities.LessonBlock.filter({ lesson_version_id }),
+          base44.asServiceRole.entities.QuestionBank.filter({ lesson_version_id }),
+        ]);
+        const zeroCheck = validateStoredZeroBank(blocks, bank);
+        if (!zeroCheck.valid) {
+          return Response.json({
+            success: false,
+            error: "Penerbitan Kenali Sifar disekat: " + zeroCheck.errors.slice(0, 3).join(" "),
+            errors: zeroCheck.errors,
+          }, { status: 400 });
+        }
+      }
+    }
+    const allowForce = !!body.force_publish && !strictZero;
+
+    // 3. Validate publishing readiness
+    if (!strictZero && !publishingReadiness.isReadyToPublish && !allowForce) {
       return Response.json(
         {
           success: false,

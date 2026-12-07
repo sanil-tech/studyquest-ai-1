@@ -463,9 +463,14 @@ export default async function(req: Request): Promise<Response> {
           }
         }
 
+        const rawQuestionCount = Array.isArray(parsedContent?.quiz?.questions)
+          ? parsedContent.quiz.questions.length
+          : 0;
+
         return Response.json({
           success: true,
           content: parsedContent,
+          raw_question_count: rawQuestionCount,
         });
       } catch (llmErr: any) {
         return Response.json({ success: false, error: llmErr?.message || "Ralat penjanaan LLM" }, { status: 500 });

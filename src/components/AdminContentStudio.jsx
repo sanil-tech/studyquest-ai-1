@@ -33,7 +33,13 @@ import {
   getTaxonomyTopics,
   getTaxonomySPs
 } from "@/services/dskpRegistry";
-import { generateLesson, previewPrompt } from "@/services/aiContentFiller";
+import {
+  generateLesson,
+  previewPrompt,
+  regenerateKenaliSifarQuestionBankOnly
+} from "@/services/aiContentFiller";
+import { isKenaliSifarStory } from "@/lib/kenaliSifarStory";
+import { validateKenaliSifarDraft } from "@/lib/kenaliSifarDraftValidation";
 import {
   KSSR_MATH_YEARS,
   buildSubtopicKey,
@@ -525,6 +531,127 @@ export default function AdminContentStudio() {
       });
     } finally {
       setIsGenerating(false);
+    }
+  };
+
+  const isZeroDraft = Boolean(activeLesson && isKenaliSifarStory(activeLesson.metadata || activeLesson.meta || {}, activeLesson.blocks?.find(b => b.block_type === "STORY_HOOK")?.content || {}));
+  const zeroValidation = isZeroDraft ? validateKenaliSifarDraft(activeLesson) : null;
+  const [regeneratingQuizOnly, setRegeneratingQuizOnly] = useState(false);
+  const [savingDraftToDb, setSavingDraftToDb] = useState(false);
+  const [savedDraftMeta, setSavedDraftMeta] = useState(null);
+
+  const handleRegenerateZeroQuizOnly = async () => {
+    if (!activeLesson || regeneratingQuizOnly) return;
+    setRegeneratingQuizOnly(true);
+    try {
+      const diagnostics = (zeroValidation?.errors || []).slice(0, 5).join(" ");
+      const res = await regenerateKenaliSifarQuestionBankOnly(activeLesson, diagnostics);
+      if (res?.lesson) {
+        handleActiveLessonChange(res.lesson);
+        toast({
+          title: "Bank Soalan Dijana Semula (10 Soalan)",
+          description: "7 blok lain yang sah dikekalkan. Tepat 10 soalan baharu (5 utama + 5 Laluan Rahsia) sedia disemak.",
+        });
+      }
+    } catch (err) {
+      toast({
+        title: "Gagal Menjana Semula Bank Soalan",
+        description: err?.message || "Sila cuba lagi.",
+        variant: "destructive",
+      });
+    } finally {
+      setRegeneratingQuizOnly(false);
+    }
+  };
+
+  const handleSaveDraftToBase44 = async (lessonToSave = activeLesson) => {
+    if (!lessonToSave || savingDraftToDb) return;
+    const meta = lessonToSave.meta || lessonToSave.metadata || {};
+    setSavingDraftToDb(true);
+    try {
+      const payload = {
+        curriculum: lessonToSave.curriculum || "KSSR Semakan",
+        subject: meta.subject || "Matematik",
+        year_level: meta.grade || "Tahun 1",
+        topic: meta.topic || "Nombor hingga 100",
+        subtopic: meta.subtopic || "Kenali Sifar",
+        sk_code: meta.sk_code || "1.2",
+        sp_code: meta.sp_code || "1.2.1",
+        target_tp: meta.tp_level || meta.target_tp || "TP1",
+        package: {
+          version: "2.0",
+          subject: meta.subject || "Matematik",
+          year_level: meta.grade || "Tahun 1",
+          grade: meta.grade || "Tahun 1",
+          topic: meta.topic || "Nombor hingga 100",
+          subtopic: meta.subtopic || "Kenali Sifar",
+          title: meta.title || meta.subtopic || "Kenali Sifar",
+          sk_code: meta.sk_code || "1.2",
+          sp_code: meta.sp_code || "1.2.1",
+          quality_score: Number(lessonToSave.quality_score) || 95,
+          lesson: {
+            ...lessonToSave,
+            metadata: { ...meta, subject: meta.subject || "Matematik", grade: meta.grade || "Tahun 1" },
+          },
+          blocks: lessonToSave.blocks || [],
+        },
+      };
+      const saveRes = await base44.functions.invoke("saveGeneratedLesson", payload);
+      const saveData = saveRes?.data;
+      if (!saveData?.success || !saveData?.lesson_version_id) {
+        throw new Error(saveData?.error || "Gagal menyimpan draf ke Base44.");
+      }
+
+      // Re-read persisted blocks & questions directly from Base44 to verify stored counts
+      const [storedBlocks, storedQuestions] = await Promise.all([
+        base44.entities.LessonBlock.filter({ lesson_version_id: saveData.lesson_version_id }).catch(() => []),
+        base44.entities.QuestionBank.filter({ lesson_version_id: saveData.lesson_version_id }).catch(() => []),
+      ]);
+      if ((storedBlocks || []).length !== 8 || (storedQuestions || []).length !== 10) throw new Error("Draf tidak dapat disahkan: perlu 8 blok dan 10 rekod soalan.");
+      const orderedBlocks = [...(storedBlocks || [])].sort((a, b) => (a.order_number || 0) - (b.order_number || 0));
+      const quizBlk = orderedBlocks.find((b) => b.block_type === "KNOWLEDGE_CHECK");
+      const takeawayBlk = orderedBlocks.find((b) => b.block_type === "KEY_TAKEAWAY");
+      const storedFlashcardCount = Array.isArray((takeawayBlk?.payload || takeawayBlk?.content)?.flashcards)
+        ? (takeawayBlk.payload || takeawayBlk.content).flashcards.length
+        : 0;
+      const storedQuizBlockCount = Array.isArray((quizBlk?.payload || quizBlk?.content)?.questions)
+        ? (quizBlk.payload || quizBlk.content).questions.length
+        : 0;
+
+      const reopenedLesson = {
+        ...lessonToSave,
+        lesson_version_id: saveData.lesson_version_id,
+        lesson_id: saveData.lesson_id,
+        blocks: orderedBlocks.map((b, idx) => ({
+          block_order: b.order_number || idx + 1,
+          block_type: b.block_type,
+          title: b.title || b.block_type,
+          status: "filled",
+          content: b.payload || b.content || {},
+        })),
+      };
+      handleActiveLessonChange(reopenedLesson);
+      setSavedDraftMeta({
+        versionId: saveData.lesson_version_id,
+        lessonId: saveData.lesson_id,
+        blocksCount: orderedBlocks.length,
+        flashcardsCount: storedFlashcardCount,
+        quizBlockCount: storedQuizBlockCount,
+        questionBankCount: (storedQuestions || []).length,
+      });
+
+      toast({
+        title: "Draf Disimpan & Disahkan dari Base44",
+        description: `Versi ${saveData.lesson_version_id}: ${orderedBlocks.length} blok, ${storedFlashcardCount} kad imbas, ${storedQuizBlockCount} soalan blok (${(storedQuestions || []).length} rekod QuestionBank).`,
+      });
+    } catch (err) {
+      toast({
+        title: "Gagal Menyimpan Draf ke Base44",
+        description: err?.response?.data?.error || err?.message || "Sila semak draf.",
+        variant: "destructive",
+      });
+    } finally {
+      setSavingDraftToDb(false);
     }
   };
 
@@ -1307,6 +1434,18 @@ export default function AdminContentStudio() {
                     {activeLesson?.is_curated_kssr ? "Modul Kurasi" : "Draf AI"}
                   </span>
 
+                  {isZeroDraft && (
+                    <button
+                      type="button"
+                      disabled={savingDraftToDb || !zeroValidation?.valid}
+                      onClick={() => handleSaveDraftToBase44(activeLesson)}
+                      className="px-3 py-1.5 rounded-lg bg-[#121C19] border border-[#243630] hover:border-[#34D399]/60 text-[#BCE3CF] text-xs font-semibold flex items-center gap-1.5 transition-colors disabled:opacity-45"
+                    >
+                      {savingDraftToDb ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <CheckCircle2 className="w-3.5 h-3.5 text-[#34D399]" />}
+                      {savingDraftToDb ? "Menyimpan Draf..." : "Simpan & Semak Draf Base44"}
+                    </button>
+                  )}
+
                   {studioMode === "library" && selectedSubtopic && (
                     <button
                       type="button"
@@ -1338,6 +1477,37 @@ export default function AdminContentStudio() {
                     </p>
                   </div>
                 </div>
+              )}
+
+              {isZeroDraft && savedDraftMeta && (
+                <section role="status" className="p-3.5 rounded-xl bg-[#0F261D] border border-[#245C45] text-xs text-[#BCE3CF]">
+                  <p className="font-bold text-[#6EE7B7]">
+                    Draf tersimpan di Base44 (Versi {savedDraftMeta.versionId})
+                  </p>
+                  <p className="mt-1">
+                    Disahkan daripada pangkalan data: {savedDraftMeta.blocksCount} blok · {savedDraftMeta.flashcardsCount} kad imbas · {savedDraftMeta.quizBlockCount} soalan blok ({savedDraftMeta.questionBankCount} rekod QuestionBank).
+                  </p>
+                </section>
+              )}
+
+              {isZeroDraft && zeroValidation && !zeroValidation.valid && (
+                <section role="status" className="p-4 rounded-xl bg-[#2A1D12] border border-[#7C4A1F] text-xs text-[#F5D3A8] space-y-2.5">
+                  <p className="font-bold">Belum boleh diterbitkan: tapisan Kenali Sifar</p>
+                  <ul className="list-disc pl-4 space-y-1">
+                    {zeroValidation.errors.slice(0, 8).map((error, i) => <li key={i}>{error}</li>)}
+                  </ul>
+                  {zeroValidation.errors.some((e) => /Bank PBD|Soalan \d+/i.test(e)) && (
+                    <button
+                      type="button"
+                      disabled={regeneratingQuizOnly}
+                      onClick={handleRegenerateZeroQuizOnly}
+                      className="px-3.5 py-2 rounded-lg bg-[#7C4A1F] hover:bg-[#965A26] text-[#FFF3E0] font-semibold inline-flex items-center gap-1.5 transition-colors disabled:opacity-50"
+                    >
+                      {regeneratingQuizOnly ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <RefreshCw className="w-3.5 h-3.5" />}
+                      {regeneratingQuizOnly ? "Menjana semula 10 soalan..." : "Jana Semula Bank Soalan Sahaja (Kekalkan 7 Blok Lain)"}
+                    </button>
+                  )}
+                </section>
               )}
 
               {workspaceView === "editor" ? (
