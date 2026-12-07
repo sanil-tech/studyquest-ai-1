@@ -483,10 +483,20 @@ export function stopTeacherVoice() {
   }
 }
 
+const SUKU_YEAR_ONE_FALLBACK_RATE = 0.82;
+
+function configureVoiceMedia(audio, rate) {
+  audio.defaultPlaybackRate = rate;
+  audio.playbackRate = rate;
+  audio.preservesPitch = true;
+}
+
 async function playAudioBytes(bytes, mimeType, seq, id, playback) {
   if (seq !== requestSeq) return;
 
-  const ctx = sharedAudioCtx || ensureUnlockedAudioContext();
+  const rate = playback?.rate ?? 1;
+  // HTML media can slow speech without lowering its pitch. Keep all normal clips on the usual path.
+  const ctx = rate === 1 ? (sharedAudioCtx || ensureUnlockedAudioContext()) : null;
   if (ctx) {
     try {
       if (ctx.state === "suspended") {
@@ -511,6 +521,7 @@ async function playAudioBytes(bytes, mimeType, seq, id, playback) {
 
   const audio = new Audio(objectUrl);
   audio.preload = "auto";
+  if (rate !== 1) configureVoiceMedia(audio, rate);
   currentAudio = audio;
   currentClipId = id;
 
@@ -938,12 +949,14 @@ export async function playSukuPenyuClip(clip, script = "", playback) {
           throw new Error("Audio watak tidak tersedia.");
         }
         entry = await readSukuPenyuAudio(res.data);
+        // Older Base44 server releases returned Sunny audio as a URL without a variant.
+        entry.isFallbackVoice = res.data.voiceVariant === "sunny" || (!res.data.voiceVariant && !!res.data.audioUrl && !res.data.audioBase64);
         if (entry.bytes.byteLength <= 44) throw new Error("Audio watak kosong.");
       } catch {
         if (seq !== requestSeq) return "cancelled";
         if (strictCharacter || getChildSessionToken()) throw new Error("Suara watak tidak tersedia.");
         // The pilot scripts are lesson copy, with no student name in the audio request.
-        const text = formatMalaySpeechText(script, { maxLength: 500 });
+        const text = formatMalaySpeechText(script.replace(/\b0\b/g, "sifar"), { maxLength: 500 });
         if (!text) throw new Error("Teks Suku Penyu tidak tersedia.");
         const result = await base44.integrations.Core.GenerateSpeech({
           text,
@@ -952,12 +965,14 @@ export async function playSukuPenyuClip(clip, script = "", playback) {
         });
         if (seq !== requestSeq) return "cancelled";
         entry = await readSukuPenyuAudio(result?.data || result);
+        entry.isFallbackVoice = true;
       }
       if (seq !== requestSeq) return "cancelled";
       if (entry.bytes.byteLength <= 44) throw new Error("Audio watak kosong.");
     }
     rememberCachedAudio(key, entry);
-    await playAudioBytes(entry.bytes, entry.mimeType, seq, id, playback);
+    const options = entry.isFallbackVoice ? { ...playback, rate: SUKU_YEAR_ONE_FALLBACK_RATE } : playback;
+    await playAudioBytes(entry.bytes, entry.mimeType, seq, id, options);
     return seq === requestSeq ? "playing" : "cancelled";
   } catch {
     if (seq !== requestSeq) return "cancelled";

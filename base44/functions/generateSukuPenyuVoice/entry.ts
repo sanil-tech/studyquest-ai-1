@@ -35,9 +35,18 @@ const scripts: Readonly<Record<string, string>> = Object.freeze({
   "published-6b0f58757ce65866b848cf77-recap": "Sifar bermaksud tiada objek. Bekas yang kosong mempunyai nilai sifar. Simbol bagi sifar ditulis sebagai sifar.",
 });
 
+const yearOneFallback: Readonly<Record<string, string>> = Object.freeze({
+  "mission-retry": "Cuba lagi. Lihat bakul Adam. Ada epal di dalamnya?",
+  "practice-feedback-empty": "Betul. Bekas itu kosong. Bilangannya sifar.",
+  "practice-feedback-full": "Betul. Bekas itu ada isi. Bilangannya bukan sifar.",
+  "practice-feedback-retry": "Cuba lagi. Lihat bekas itu. Ada isi?",
+  "practice-number": "Lihat mangkuk. Ada berapa biji epal? Pilih satu nombor.",
+  practice: "Lihat bekas itu. Pilih Ada isi atau Tiada isi.",
+});
+
 const style = "Bahasa Melayu Malaysia semula jadi. Suku Penyu ialah watak kartun rekaan dengan suara bernada muda, ceria dan lembut, seperti rakan yang mengajak murid meneroka. Baca pada tempo sederhana, dengan sebutan yang jelas untuk murid Tahun Satu. Berhenti sekejap antara ayat. Sebut 'sifar' dengan jelas. Tanpa muzik atau kesan bunyi.";
 
-type Clip = { voiceId: "suku_penyu"; voiceVariant?: "leda" } & (
+type Clip = { voiceId: "suku_penyu"; voiceVariant?: "leda" | "sunny" } & (
   { audioBase64: string; mimeType: "audio/wav" } | { audioUrl: string; mimeType: "audio/mpeg" }
 );
 type OutputPart = { type?: string; data?: string; mime_type?: string; mimeType?: string };
@@ -168,7 +177,7 @@ Deno.serve(async (req: Request) => {
       console.warn("[SukuPenyu] Gemini secret unavailable; using Base44 Core speech");
     }
     const result = await base44.asServiceRole.integrations.Core.GenerateSpeech({
-      text,
+      text: (Object.hasOwn(yearOneFallback, clip) ? yearOneFallback[clip] : text).replace(/\b0\b/g, "sifar"),
       voice: "sunny",
       language_code: "ms",
     });
@@ -176,13 +185,13 @@ Deno.serve(async (req: Request) => {
     if (typeof audioUrl !== "string" || !audioUrl.startsWith("https://")) {
       throw new Error("Suara sandaran tidak tersedia.");
     }
-    return { voiceId: "suku_penyu", audioUrl, mimeType: "audio/mpeg" };
+    return { voiceId: "suku_penyu", voiceVariant: "sunny", audioUrl, mimeType: "audio/mpeg" };
   }
 
   const text = narration;
   // The worked instructions must match the Leda clips in the rest of the adventure.
   const strictCharacter = /^worked-(?:guli|pencil)-[1-3]$/.test(clip);
-  const cacheKey = (strictCharacter ? "leda-only|" : "standard|") + text;
+  const cacheKey = (strictCharacter ? "leda-only|" : "year-one|" + clip + "|") + text;
   const task = cache.get(cacheKey) ?? (strictCharacter
     ? (key ? generateClip(text, key) : Promise.reject(new Error("Suara Suku Penyu tidak tersedia.")))
     : generateWithFallback(text));

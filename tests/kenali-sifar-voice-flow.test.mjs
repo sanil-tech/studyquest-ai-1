@@ -118,3 +118,15 @@ test("when the correct voice is unavailable, the three steps stay readable and n
   assert.equal(messages, 1);
   assert.ok(source.includes("Kamu masih boleh ikut langkah di atas."));
 });
+
+test("Kenali Sifar fallback audio slows by 18 percent while keeping its pitch", () => {
+  const voice = readFileSync(new URL("../src/lib/teacherVoice.js", import.meta.url), "utf8");
+  const helpers = voice.slice(voice.indexOf("const SUKU_YEAR_ONE_FALLBACK_RATE"), voice.indexOf("async function playAudioBytes"));
+  const configure = vm.runInNewContext(helpers + "\naudio => configureVoiceMedia(audio, SUKU_YEAR_ONE_FALLBACK_RATE)", {});
+  const media = {};
+  configure(media);
+  assert.deepEqual(media, { defaultPlaybackRate: 0.82, playbackRate: 0.82, preservesPitch: true });
+  assert.match(voice, /entry\.isFallbackVoice \? \{ \.\.\.playback, rate: SUKU_YEAR_ONE_FALLBACK_RATE \} : playback/);
+  assert.ok(server.includes('voiceVariant: "sunny"'));
+  assert.ok(server.includes("Cuba lagi. Lihat bekas itu. Ada isi?"));
+});
