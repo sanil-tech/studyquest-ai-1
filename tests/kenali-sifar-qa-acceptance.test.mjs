@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { validateKenaliSifarDraft, validateKenaliSifarQuestionBank } from "../src/lib/kenaliSifarDraftValidation.js";
-import { getPublishedKenaliSifarJourney } from "../src/lib/kenaliSifarPublishedJourney.js";
+import { getPublishedKenaliSifarJourney, normalizeKenaliSifarPracticeSeed } from "../src/lib/kenaliSifarPublishedJourney.js";
 import { buildZeroReinforcementResult } from "../src/lib/kenaliSifarJourney.js";
 import { KENALI_SIFAR_STORY } from "../src/lib/kenaliSifarStory.js";
 
@@ -202,4 +202,24 @@ test("Reinforcement result carries score and 5 core answers with ZERO XP and ZER
   assert.equal(res.answers.length, 5);
   assert.equal(res.totalXp, 0);
   assert.equal(res.totalCoins, 0);
+});
+
+test("stored Kenali Sifar draft with berisi previews without overwriting its data", () => {
+  const draft = makeValidKenaliSifarDraft();
+  draft.lesson_version_id = "stored-draft";
+  const practice = draft.blocks.find(block => block.block_type === "INTERACTIVE_PRACTICE").content;
+  for (const row of [...practice.seed_data.items, ...practice.seed_data.targets]) {
+    if (row.category === "ada_objek") row.category = "berisi";
+  }
+  const canonical = normalizeKenaliSifarPracticeSeed(practice.seed_data);
+  assert.deepEqual(canonical.targets.map(t => t.category), ["sifar", "ada_objek"]);
+  assert.equal(canonical.items[2].category, "ada_objek");
+  assert.equal(practice.seed_data.items[2].category, "berisi");
+  const view = getPublishedKenaliSifarJourney(draft, { allowDraft: true });
+  assert.equal(view.versionId, draft.lesson_version_id);
+  assert.equal(view.practiceCards[2].count, 3);
+  assert.equal(view.flashcards.length, 3);
+  assert.equal(view.coreQuestions.length + view.optionalQuestions.length, 10);
+  practice.seed_data.items[2].category = "tidak_dikenali";
+  assert.equal(getPublishedKenaliSifarJourney(draft, { allowDraft: true }), null);
 });

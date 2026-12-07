@@ -16,6 +16,21 @@ function pickVisual(q, version, index) {
   if (index === 5) return { ...v, singleGroup: true, bottomLabel: "", caption: "" };
   return v;
 }
+// Only the observed equivalent is accepted; unknown categories remain invalid.
+function normalizeKenaliSifarPracticeCategory(value) {
+  return typeof value === "string" && value.trim().toLowerCase() === "berisi" ? "ada_objek" : value;
+}
+
+export function normalizeKenaliSifarPracticeSeed(seed) {
+  if (!seed || typeof seed !== "object" || Array.isArray(seed)) return seed;
+  const normalize = rows => Array.isArray(rows) ? rows.map(row => {
+    if (!row || typeof row !== "object") return row;
+    const category = normalizeKenaliSifarPracticeCategory(row.category);
+    return category === row.category ? row : { ...row, category };
+  }) : rows;
+  return { ...seed, items: normalize(seed.items), targets: normalize(seed.targets) };
+}
+
 function readPractice(item, index) {
   const label = clean(item?.label);
   const empty = item?.category === "sifar";
@@ -62,7 +77,7 @@ export function getPublishedKenaliSifarJourney(shell, options = {}) {
       steps:(example.solution_steps||[]).map(clean).filter(Boolean),
       reasoning:clean(example.correct_reasoning)});
     if (concepts.some(c=>!c.title||!c.text)) return null;
-    const practiceCards = (practice.seed_data?.items || []).map(readPractice);
+    const practiceCards = (normalizeKenaliSifarPracticeSeed(practice.seed_data)?.items || []).map(readPractice);
     if (!practiceCards.length || practiceCards.some(c=>!c)) return null;
     const summary = (recap.summary_points||[]).map(clean).filter(Boolean);
     const flashcards = (recap.flashcards||[]).map((c,i)=>({title:clean(c.term),prompt:"Apakah maksud " + clean(c.term) + "?",
