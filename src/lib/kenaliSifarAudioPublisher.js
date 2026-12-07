@@ -57,6 +57,7 @@ export async function prepareKenaliSifarAudio({ base44, versionId, blocks, onPro
         await persist();
         reused++;
       } else {
+        if (generated > 0) await new Promise(resolve => setTimeout(resolve, 4000));
         const result = await base44.functions.invoke("generateSukuPenyuVoice", { prepare_version_id: versionId, clip });
         const voice = result?.data;
         if (voice?.voiceVariant !== "leda" || voice.hash !== hash || !voice.audioBase64) {

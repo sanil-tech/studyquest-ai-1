@@ -1,6 +1,13 @@
 import { ZERO_ROUND_SIZE } from "./kenaliSifarJourney.js";
 import { KENALI_SIFAR_STORY } from "./kenaliSifarStory.js";
 
+function isApprovedStorybookImage(value) {
+  const url = typeof value === "string" ? value.trim() : "";
+  if (!url) return true;
+  return /^(?:\/assets\/|data:image\/)/.test(url) && /kenali-sifar-storybook/i.test(url)
+    || /^data:image\/webp;base64,/i.test(url);
+}
+
 const clean = v => typeof v === "string" ? v.trim() : "";
 const parse = v => typeof v === "string" ? JSON.parse(v) : v ?? {};
 const legacyVersion = "6b0f58757ce65866b848cf77";
@@ -16,9 +23,11 @@ function pickVisual(q, version, index) {
   if (index === 5) return { ...v, singleGroup: true, bottomLabel: "", caption: "" };
   return v;
 }
-// Only the observed equivalent is accepted; unknown categories remain invalid.
 function normalizeKenaliSifarPracticeCategory(value) {
-  return typeof value === "string" && value.trim().toLowerCase() === "berisi" ? "ada_objek" : value;
+  const key = typeof value === "string" ? value.trim().toLowerCase() : "";
+  if (key === "isi" || key === "berisi" || key === "ada_isi" || key === "ada_objek") return "ada_objek";
+  if (key === "sifar" || key === "kosong" || key === "tiada_objek") return "sifar";
+  return value;
 }
 
 export function normalizeKenaliSifarPracticeSeed(seed) {
@@ -35,13 +44,15 @@ function readPractice(item, index) {
   const label = clean(item?.label);
   const empty = item?.category === "sifar";
   if (!label || (!empty && item?.category !== "ada_objek")) return null;
-  // Draw objects only when their kind and count can safely be read from the published label.
   const countMatch = label.match(/\b([1-5])\s*(?:biji\s+|batang\s+)?(epal|biskut|pensel|guli)\b/i);
+  const genericCount = label.match(/\b([1-5])\b|satu\b|dua\b|tiga\b|empat\b|lima\b/i);
+  const wordCount = { satu: 1, dua: 2, tiga: 3, empat: 4, lima: 5 };
+  const parsedCount = countMatch ? Number(countMatch[1]) : genericCount ? (Number(genericCount[1]) || wordCount[genericCount[0].toLowerCase()] || 2) : 2;
   const kind = /kotak/i.test(label) ? "kotak" : /mangkuk/i.test(label) ? "mangkuk" : /pinggan/i.test(label) ? "pinggan" : "bakul";
-  const emptyItem = /pensel/i.test(label) ? "pensel" : /guli/i.test(label) ? "guli" : "epal";
+  const emptyItem = /pensel/i.test(label) ? "pensel" : /guli/i.test(label) ? "guli" : /biskut/i.test(label) ? "biskut" : "epal";
   return { id: "published-practice-" + index, title: label, container: kind,
-    showIllustration: empty || Boolean(countMatch), count: empty ? 0 : Number(countMatch?.[1] || 1),
-    item: empty ? emptyItem : (countMatch?.[2]?.toLowerCase() || "objek") };
+    showIllustration: true, count: empty ? 0 : parsedCount,
+    item: empty ? emptyItem : (countMatch?.[2]?.toLowerCase() || emptyItem) };
 }
 export function getPublishedKenaliSifarJourney(shell, options = {}) {
   const allowDraft = Boolean(options?.allowDraft);
@@ -63,7 +74,7 @@ export function getPublishedKenaliSifarJourney(shell, options = {}) {
     const openingText = old ? KENALI_SIFAR_STORY.text : clean(story.story_text);
     const openingQuestion = old ? KENALI_SIFAR_STORY.question : clean(story.help_continuation);
     // Reject contradictory custom image URLs or altered opening story so approved illustration always matches.
-    if (!old && (clean(story.image_url) || openingText !== KENALI_SIFAR_STORY.text || openingQuestion !== KENALI_SIFAR_STORY.question)) return null;
+    if (!old && (!isApprovedStorybookImage(story.image_url) || openingText !== KENALI_SIFAR_STORY.text || openingQuestion !== KENALI_SIFAR_STORY.question)) return null;
     const concepts = [concept.concrete, concept.pictorial, concept.abstract].map(c =>
       ({ title:clean(c?.title), text:clean(c?.explanation), visual:c?.visual || null }));
     if (old) {

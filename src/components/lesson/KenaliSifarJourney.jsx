@@ -212,6 +212,47 @@ function QuizVisual({ kind }) {
   return <ContainerFigure kind={kind === "box" ? "kotak" : "mangkuk"} item={kind === "box" ? "pensel" : "buah"} />;
 }
 
+function PublishedConceptVisual({ index, conceptCard }) {
+  if (conceptCard?.visual) return <MathVisualDiagram visual={conceptCard.visual} />;
+  const text = String(conceptCard?.text || "").toLowerCase();
+  if (index === 0) {
+    if (/(kotak|pensel)/.test(text)) {
+      return (
+        <div className="grid grid-cols-2 gap-3">
+          <ContainerFigure kind="kotak" item="pensel" count={2} label="Bekas berisi" />
+          <ContainerFigure kind="kotak" item="pensel" count={0} label="Bekas kosong" />
+        </div>
+      );
+    }
+    return <img className="h-auto w-full rounded-xl" src={storybook} width="1200" height="800" alt={KENALI_SIFAR_STORY.alt} />;
+  }
+  if (index === 1) {
+    return (
+      <div className="grid grid-cols-2 gap-3">
+        {KENALI_SIFAR_STORY.objects.map(obj => (
+          <ContainerFigure key={obj.owner} kind="bakul" label={obj.owner} count={obj.count} revealCount />
+        ))}
+      </div>
+    );
+  }
+  if (index === 2) {
+    return (
+      <div className="rounded-xl bg-[#EEF6EE] p-4 text-center">
+        <strong className="text-5xl leading-none text-[#0F5132]">0</strong>
+        <p className="mt-2 font-semibold">Sifar: tiada objek</p>
+      </div>
+    );
+  }
+  const kind = /kotak/.test(text) ? "kotak" : /pinggan/.test(text) ? "pinggan" : /mangkuk|cawan/.test(text) ? "mangkuk" : "bakul";
+  const item = /pensel/.test(text) ? "pensel" : /guli/.test(text) ? "guli" : /biskut/.test(text) ? "biskut" : "epal";
+  return (
+    <div className="grid grid-cols-2 gap-3">
+      <ContainerFigure kind={kind} item={item} count={2} label="Bekas berisi" />
+      <ContainerFigure kind={kind} item={item} count={0} label="Bekas kosong (0)" />
+    </div>
+  );
+}
+
 export default function KenaliSifarJourney({ studentName = "Adik", onLessonComplete, onMistake, isAdminPreview = false, published = null }) {
   const [stage, setStage] = useState(0);
   const [started, setStarted] = useState(false);
@@ -552,8 +593,7 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
 
       {stage === 1 && conceptCard && <Guide title={conceptCard.title} clip={"published-" + published.versionId + "-concept-" + concept}
         autoSpeak={autoNarration} cue={conceptCard.text}>
-        {conceptCard.visual && <MathVisualDiagram visual={conceptCard.visual} />}
-        {concept === 2 && !conceptCard.visual && <div className="rounded-xl bg-[#EEF6EE] p-4 text-center font-bold text-5xl text-[#0F5132]">0</div>}
+        <PublishedConceptVisual index={concept} conceptCard={conceptCard} />
         {workedGuide && <WorkedGuide key={published.versionId + "-" + concept} guide={workedGuide} muted={feedbackMuted} />}
         {concept < 3 && <Button type="button" className={primary} onClick={() => { stopTeacherVoice(); setConcept(concept + 1); }}>Seterusnya</Button>}
       </Guide>}
