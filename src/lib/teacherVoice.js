@@ -270,7 +270,7 @@ function stopActiveSourceNodeOnly() {
   }
 }
 
-function startBufferFromOffset(ctx, buffer, offsetSec, seq, id) {
+function startBufferFromOffset(ctx, buffer, offsetSec, seq, id, playback) {
   stopActiveSourceNodeOnly();
   const safeOffset = Math.max(0, Math.min(offsetSec, Math.max(0, buffer.duration - 0.05)));
 
@@ -291,10 +291,12 @@ function startBufferFromOffset(ctx, buffer, offsetSec, seq, id) {
     currentSourceNode = null;
     currentPausedOffset = 0;
     setState({ status: "idle", activeId: null });
+    playback?.onEnded?.();
   };
 
   setState({ status: "playing", activeId: id });
   source.start(0, safeOffset);
+  playback?.onPlaying?.();
 }
 
 export function getTeacherVoiceState() {
@@ -481,7 +483,7 @@ export function stopTeacherVoice() {
   }
 }
 
-async function playAudioBytes(bytes, mimeType, seq, id) {
+async function playAudioBytes(bytes, mimeType, seq, id, playback) {
   if (seq !== requestSeq) return;
 
   const ctx = sharedAudioCtx || ensureUnlockedAudioContext();
@@ -494,7 +496,7 @@ async function playAudioBytes(bytes, mimeType, seq, id) {
       if (seq !== requestSeq) return;
 
       if (audioBuffer) {
-        startBufferFromOffset(ctx, audioBuffer, 0, seq, id);
+        startBufferFromOffset(ctx, audioBuffer, 0, seq, id, playback);
         return;
       }
     } catch {
@@ -520,12 +522,14 @@ async function playAudioBytes(bytes, mimeType, seq, id) {
       currentAudioObjectUrl = null;
     }
     setState({ status: "idle", activeId: null });
+    playback?.onEnded?.();
   };
 
   audio.onerror = () => {
     if (seq !== requestSeq) return;
     currentAudio = null;
     setState({ status: "idle", activeId: null });
+    playback?.onError?.();
     showVoiceError(
       "Audio Tidak Dapat Dimainkan",
       "Pelayar ini menyekat main balik audio. Sila pastikan bunyi peranti diaktifkan dan cuba lagi."
@@ -534,6 +538,7 @@ async function playAudioBytes(bytes, mimeType, seq, id) {
 
   setState({ status: "playing", activeId: id });
   await audio.play();
+  if (seq === requestSeq) playback?.onPlaying?.();
 }
 
 async function requestGeminiAudioFromServer({
@@ -899,7 +904,7 @@ async function readSukuPenyuAudio(payload) {
   throw new Error("Audio watak tidak tersedia.");
 }
 
-export async function playSukuPenyuClip(clip, script = "") {
+export async function playSukuPenyuClip(clip, script = "", playback) {
   if (typeof window === "undefined") return "cancelled";
   const id = "kenali-sifar-pilot-" + clip;
   const key = "suku-penyu-v2|" + clip;
@@ -949,7 +954,7 @@ export async function playSukuPenyuClip(clip, script = "") {
       if (entry.bytes.byteLength <= 44) throw new Error("Audio watak kosong.");
     }
     rememberCachedAudio(key, entry);
-    await playAudioBytes(entry.bytes, entry.mimeType, seq, id);
+    await playAudioBytes(entry.bytes, entry.mimeType, seq, id, playback);
     return seq === requestSeq ? "playing" : "cancelled";
   } catch {
     if (seq !== requestSeq) return "cancelled";

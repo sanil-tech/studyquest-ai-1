@@ -41,3 +41,42 @@ test("all fixed feedback clips are allowlisted and obsolete per-card control is 
   assert.ok(!source.includes("Dengar penerangan Suku Penyu"));
   assert.equal((source.match(/aria-label="Senyapkan audio Suku Penyu"/g) || []).length, 1);
 });
+
+import { getKenaliSifarWorkedGuide, startKenaliSifarWorkedVoice } from "../src/lib/kenaliSifarJourney.js";
+
+test("worked guli guide matches the depicted example and keeps other objects unchanged", () => {
+  const card = { text: "Aina ada tiga biji guli. Adam ada bekas yang kosong.", steps: ["Langkah 1: Lihat bekas.", "Langkah 2: Bilang.", "Langkah 3: Jawapannya 0."] };
+  const guide = getKenaliSifarWorkedGuide(card);
+  assert.equal(guide.key, "guli");
+  assert.equal(guide.steps.length, 3);
+  assert.match(guide.steps[2], /0 guli/);
+  const another = getKenaliSifarWorkedGuide({...card, text:"Lihat kotak pensel Amir."});
+  assert.equal(another.key, null);
+  assert.equal(another.steps[0], "Lihat bekas.");
+  assert.ok(!another.steps.some(s => s.includes("guli")));
+});
+
+test("worked guide highlights only playing steps and cancels without starting another clip", async () => {
+  const calls = [], highlighted = [];
+  const guide = { key: "guli", steps: ["a","b","c"] };
+  const play = (clip, text, options) => { calls.push({clip,text,options}); return Promise.resolve("playing"); };
+  const stop = startKenaliSifarWorkedVoice(guide, play, i => highlighted.push(i));
+  assert.deepEqual(highlighted, []);
+  calls[0].options.onPlaying();
+  assert.deepEqual(highlighted, [0]);
+  calls[0].options.onEnded();
+  calls[1].options.onPlaying();
+  assert.deepEqual(highlighted, [0,1]);
+  stop();
+  calls[1].options.onEnded();
+  assert.deepEqual(calls.map(x=>x.clip), ["worked-guli-1","worked-guli-2"]);
+  for (const layout of ["guli","pencil"]) for (const n of [1,2,3]) assert.ok(server.includes('"worked-'+layout+'-'+n+'":'));
+});
+
+test("worked guide stops quietly when audio cannot be played", async () => {
+  const highlighted = [], requests = [];
+  startKenaliSifarWorkedVoice({key:"guli",steps:["a","b","c"]}, async clip => { requests.push(clip); return "unavailable"; }, i => highlighted.push(i));
+  await Promise.resolve();
+  assert.deepEqual(requests, ["worked-guli-1"]);
+  assert.deepEqual(highlighted, [null]);
+});

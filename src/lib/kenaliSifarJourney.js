@@ -58,3 +58,42 @@ export function scoreZeroRound(questions, answers) {
   if (!questions.length || !questions.every(q => Number.isInteger(answers[q.id]) && answers[q.id] >= 0 && answers[q.id] < q.choices.length)) return null;
   return questions.filter(q => q.correct === answers[q.id]).length;
 }
+
+const guliGuide = {
+  key: "guli",
+  steps: ["Lihat bekas Adam.", "Ada guli di dalamnya? Tiada.", "Jadi, Adam ada 0 guli. Kita sebut sifar."],
+};
+export const ZERO_PENCIL_GUIDE = {
+  key: "pencil",
+  steps: ["Lihat Kotak B.", "Ada pensel di dalamnya? Tiada.", "Jadi, ada 0 batang pensel dalam Kotak B."],
+};
+
+export function getKenaliSifarWorkedGuide(card) {
+  if (!card?.steps?.length) return null;
+  const cue = card.text || "";
+  const steps = card.steps.map(step => step.replace(/^\s*(?:langkah\s*\d+\s*[.:)-]?|\d+[.)])\s*/i, ""));
+  const evidence = steps.join(" ") + " " + (card.reasoning || "");
+  // Only substitute the reviewed steps when the shown example actually matches.
+  if (/\bguli\b/i.test(cue) && /\badam\b/i.test(cue) && /\bbekas\b/i.test(cue) &&
+    /\b(?:kosong|tiada)\b/i.test(cue) && /\b(?:sifar|0)\b/i.test(evidence)) return guliGuide;
+  return { key: null, steps, reasoning: card.reasoning };
+}
+
+export function startKenaliSifarWorkedVoice(guide, play, selectStep) {
+  let active = true;
+  const next = index => {
+    if (!active) return;
+    if (index === guide.steps.length) {
+      selectStep(null);
+      return;
+    }
+    const fail = () => { if (active) { active = false; selectStep(null); } };
+    void play("worked-" + guide.key + "-" + (index + 1), guide.steps[index], {
+      onPlaying: () => { if (active) selectStep(index); },
+      onEnded: () => next(index + 1),
+      onError: fail,
+    }).then(status => { if (status === "unavailable" || status === "cancelled") fail(); }, fail);
+  };
+  next(0);
+  return () => { active = false; };
+}

@@ -1,13 +1,13 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import confetti from "canvas-confetti";
 import { ArrowLeft, ArrowRight, CheckCircle2, RotateCcw, Sparkles, Volume2, VolumeX } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import TeacherVoiceButton from "./TeacherVoiceButton";
 import MathVisualDiagram from "./MathVisualDiagram";
-import { playSukuPenyuClip, stopTeacherVoice, unlockSukuPenyuAudio, useTeacherVoice } from "@/lib/teacherVoice";
+import { getTeacherVoiceState, playSukuPenyuClip, stopTeacherVoice, unlockSukuPenyuAudio, useTeacherVoice } from "@/lib/teacherVoice";
 
 import { KENALI_SIFAR_STORY } from "@/lib/kenaliSifarStory";
-import { ZERO_STAGES, ZERO_PRACTICE, ZERO_FLASHCARDS, ZERO_CORE_QUESTIONS, ZERO_OPTIONAL_QUESTIONS, ZERO_ROUND_GUIDES, buildZeroReinforcementResult, scoreZeroRound } from "@/lib/kenaliSifarJourney";
+import { ZERO_STAGES, ZERO_PRACTICE, ZERO_FLASHCARDS, ZERO_CORE_QUESTIONS, ZERO_OPTIONAL_QUESTIONS, ZERO_ROUND_GUIDES, ZERO_PENCIL_GUIDE, buildZeroReinforcementResult, getKenaliSifarWorkedGuide, scoreZeroRound, startKenaliSifarWorkedVoice } from "@/lib/kenaliSifarJourney";
 import celebrationSound from "@/assets/audio/kenali-sifar-kids-yeah.mp3";
 import storybook from "@/assets/images/kenali-sifar-storybook.webp";
 import sukuPenyu from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
@@ -147,6 +147,41 @@ function Guide({ title, cue, clip, spoken = cue, autoSpeak = false, children }) 
   );
 }
 
+function WorkedGuide({ guide, muted }) {
+  const [open, setOpen] = useState(false);
+  const [activeStep, setActiveStep] = useState(null);
+  useEffect(() => {
+    if (!open || muted || !guide.key) return;
+    const stop = startKenaliSifarWorkedVoice(guide, playSukuPenyuClip, setActiveStep);
+    return () => {
+      stop();
+      if (getTeacherVoiceState().activeId?.startsWith("kenali-sifar-pilot-worked-")) stopTeacherVoice();
+    };
+  }, [open, muted, guide]);
+
+  return (
+    <details className="rounded-xl border border-[#DCE5DF] p-3" onToggle={event => {
+      const isOpen = event.currentTarget.open;
+      if (!isOpen) setActiveStep(null);
+      setOpen(isOpen);
+    }}>
+      <summary className="cursor-pointer font-semibold" onClick={event => {
+        if (!muted && guide.key && !event.currentTarget.parentElement.open) unlockSukuPenyuAudio();
+      }}>{guide.key ? "Jom kenal sifar dengan Suku Penyu" : "Panduan langkah demi langkah"}</summary>
+      <ol aria-label="Langkah mengenal sifar" className="ml-5 list-decimal space-y-1 pt-2">
+        {guide.steps.map((step, index) => {
+          const current = !muted && activeStep === index;
+          return <li key={index} aria-current={current ? "step" : undefined}
+            className={"rounded-lg px-2 py-1 " + (current ? "bg-[#DCEFE3] font-bold text-[#0F5132]" : "")}>
+            {step}
+          </li>;
+        })}
+      </ol>
+      {guide.reasoning && <p className="mt-2">{guide.reasoning}</p>}
+    </details>
+  );
+}
+
 function Option({ label, selected, onClick, disabled }) {
   return (
     <Button type="button" variant="outline" aria-pressed={selected} disabled={disabled} onClick={onClick}
@@ -203,6 +238,7 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
   const practiceCards = published?.practiceCards || ZERO_PRACTICE;
   const flashcards = published?.flashcards || ZERO_FLASHCARDS;
   const conceptCard = published?.concepts?.[concept];
+  const workedGuide = useMemo(() => getKenaliSifarWorkedGuide(conceptCard), [conceptCard]);
   const openingText = published?.opening?.text || KENALI_SIFAR_STORY.text;
   const openingQuestion = published?.opening?.question || KENALI_SIFAR_STORY.question;
   const question = questions[quizIndex];
@@ -431,10 +467,7 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
         autoSpeak={autoNarration} cue={conceptCard.text}>
         {conceptCard.visual && <MathVisualDiagram visual={conceptCard.visual} />}
         {concept === 2 && !conceptCard.visual && <div className="rounded-xl bg-[#EEF6EE] p-4 text-center font-bold text-5xl text-[#0F5132]">0</div>}
-        {conceptCard.steps?.length > 0 && <details className="rounded-xl border p-3"><summary className="cursor-pointer font-semibold">Semak contoh</summary>
-          <ol className="ml-5 list-decimal space-y-1 pt-2">{conceptCard.steps.map((step,i)=><li key={i}>{step}</li>)}</ol>
-          {conceptCard.reasoning && <p className="mt-2">{conceptCard.reasoning}</p>}
-        </details>}
+        {workedGuide && <WorkedGuide key={published.versionId + "-" + concept} guide={workedGuide} muted={feedbackMuted} />}
         {concept < 3 && <Button type="button" className={primary} onClick={() => { stopTeacherVoice(); setConcept(concept + 1); }}>Seterusnya</Button>}
       </Guide>}
       {stage === 1 && !published && <Guide title={["1. Lihat bekas", "2. Lihat rajah", "3. Kenali simbol", "Contoh baharu: Kotak pensel"][concept]}
@@ -451,7 +484,7 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
         {concept < 3 && <Button type="button" className={primary} onClick={() => { stopTeacherVoice(); setConcept(concept + 1); }}>Seterusnya</Button>}
         {concept === 3 && <>
           <div className="grid grid-cols-2 gap-3"><ContainerFigure kind="kotak" item="pensel" count={4} label="Kotak A" /><ContainerFigure kind="kotak" item="pensel" label="Kotak B" /></div>
-          <details className="rounded-xl border border-[#DCE5DF] p-3"><summary className="cursor-pointer font-semibold">Semak contoh</summary><p className="mt-2">Kotak B masih ada. Tiada pensel di dalamnya, jadi bilangannya 0.</p></details>
+          <WorkedGuide guide={ZERO_PENCIL_GUIDE} muted={feedbackMuted} />
           <details className="rounded-xl border border-[#DCE5DF] p-3">
             <summary className="cursor-pointer font-semibold">Cuba dengan pensel sebenar</summary>
             <p className="mt-2">Masukkan dua pensel ke dalam kotak. Keluarkan kedua-duanya satu demi satu. Berapa batang pensel yang tinggal? Tunjuk kotak itu dan sebut bilangannya.</p>
