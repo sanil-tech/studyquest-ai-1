@@ -315,7 +315,7 @@ export default async function (req: Request): Promise<Response> {
 
     // 2. Parse Input & Validate Request Parameters
     const body = await req.json().catch(() => ({}));
-    const { topic_id, subtopic_id, sp_code, subtopic_id, asset_type, subject_name, year_level, topic_name, subtopic_name, sp_description } = body;
+    const { topic_id, subtopic_id, sp_code, asset_type, subject_name, year_level, topic_name, subtopic_name, sp_description } = body;
 
     if (!topic_id || !subtopic_id || !sp_code || !asset_type) {
       return Response.json(
@@ -366,7 +366,7 @@ export default async function (req: Request): Promise<Response> {
     const existingApproved = await db.entities[targetEntity]
       .filter({
         topic_id,
-        sp_code, subtopic_id,
+        sp_code,
         status: "published",
       })
       .catch(() => []);
@@ -408,7 +408,7 @@ export default async function (req: Request): Promise<Response> {
         topic_id,
         topic: topic_name || topic_id,
         subtopic: subtopic_name || subtopic_id,
-        sp_code, subtopic_id,
+        sp_code,
         sp_description: sp_description || "Standard Pembelajaran",
         learning_standard: sp_description || "Standard Pembelajaran",
       },
@@ -678,7 +678,7 @@ export default async function (req: Request): Promise<Response> {
         lesson_version_id: null,
         topic_id,
         subtopic_id,
-        sp_code, subtopic_id,
+        sp_code,
         block_type: mapping.block_type || "TEXT_MARKDOWN",
         title: aiRes.title || "Aset Kandungan",
         order_number: 0,
@@ -694,7 +694,7 @@ export default async function (req: Request): Promise<Response> {
         lesson_version_id: null,
         topic_id,
         subtopic_id,
-        sp_code, subtopic_id,
+        sp_code,
         content_type: mapping.content_type || "notes",
         title: aiRes.title || "Kandungan Nota/Video",
         content_markdown: aiRes.markdown || "",
@@ -710,7 +710,7 @@ export default async function (req: Request): Promise<Response> {
         lesson_id: null,
         topic_id,
         subtopic_id,
-        sp_code, subtopic_id,
+        sp_code,
         widget_type: aiRes.widget_type || "drag_and_drop",
         activity_type: mapping.content_type || "interactive",
         title: aiRes.title || "Aktiviti Interaktif",
@@ -728,7 +728,7 @@ export default async function (req: Request): Promise<Response> {
         const fc = await db.entities.Flashcard.create({
           lesson_version_id: null,
           topic_id,
-          sp_code, subtopic_id,
+          sp_code,
           front: card.front || card.front_text || aiRes.title,
           back: card.back || card.back_text || "",
           explanation: card.explanation || "",
@@ -802,7 +802,7 @@ export default async function (req: Request): Promise<Response> {
           question_id: qId,
           topic_id,
           subtopic_id,
-          sp_code, subtopic_id,
+          sp_code,
           question: q.question_text || q.question || q.stem || aiRes.title,
           question_type: q.question_type || "mcq",
           correct_answer: correctLabel,
@@ -855,7 +855,7 @@ export default async function (req: Request): Promise<Response> {
         curriculum_tags: {
           topic_id,
           subtopic_id,
-          sp_code, subtopic_id,
+          sp_code,
         },
         has_existing_approved: existingApproved.length > 0,
       },
