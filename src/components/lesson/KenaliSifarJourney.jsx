@@ -202,6 +202,8 @@ function QuizVisual({ kind }) {
 
 export default function KenaliSifarJourney({ studentName = "Adik", onLessonComplete, onMistake, isAdminPreview = false, published = null }) {
   const [stage, setStage] = useState(0);
+  const [started, setStarted] = useState(false);
+  const startedRef = useRef(false);
   const [furthest, setFurthest] = useState(0);
   const [openingAnswer, setOpeningAnswer] = useState(null);
   const [checkedOpening, setCheckedOpening] = useState(false);
@@ -337,8 +339,22 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
     setFurthest(prev => Math.max(prev, stage + 1));
     goTo(stage + 1);
   };
+  const speakOpening = () => {
+    void playSukuPenyuClip("mission", "Hai, adik! " + openingGuide + " " + openingText + " " + openingQuestion);
+  };
+  const startJourney = () => {
+    if (startedRef.current) return;
+    startedRef.current = true;
+    if (!feedbackMuted) {
+      unlockSukuPenyuAudio();
+      speakOpening();
+      setAutoNarration(true);
+    }
+    setStarted(true);
+    headingRef.current?.focus({ preventScroll: true });
+  };
   const chooseOpening = (value) => {
-    if (openingSolved.current) return;
+    if (!startedRef.current || openingSolved.current) return;
     const correct = value === 0;
     setOpeningAnswer(value);
     setClue(!correct);
@@ -410,8 +426,10 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
           <Button type="button" variant="outline" className={audioControl}
             aria-label="Senyapkan audio Suku Penyu" aria-pressed={feedbackMuted}
             onClick={() => {
-              if (feedbackMuted) unlockSukuPenyuAudio();
-              else {
+              if (feedbackMuted) {
+                unlockSukuPenyuAudio();
+                if (started && stage === 0 && openingAnswer === null) speakOpening();
+              } else {
                 feedbackEpoch.current++;
                 cancelCelebration.current?.();
                 celebrationRef.current?.pause();
@@ -419,7 +437,7 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
                 stopTeacherVoice();
               }
               setFeedbackMuted(!feedbackMuted);
-              setAutoNarration(feedbackMuted);
+              setAutoNarration(started && feedbackMuted);
             }}>
             {feedbackMuted ? <VolumeX aria-hidden="true" /> : <Volume2 aria-hidden="true" />}
             {feedbackMuted ? "Audio: mati" : "Audio: hidup"}
@@ -441,12 +459,23 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
         </nav>
       </header>
 
-      {stage === 0 && <>
+      {stage === 0 && !started && <section aria-labelledby="kenali-sifar-welcome" className={card + " space-y-4"}>
+        <div className="flex items-center gap-3">
+          <img src={sukuPenyu} width="64" height="64" alt="" className="size-16 shrink-0 rounded-2xl object-cover" />
+          <div>
+            <p className="text-sm font-semibold text-[#0F5132]">Suku Penyu</p>
+            <h3 id="kenali-sifar-welcome" className="text-xl font-bold">Sedia untuk misi pertama?</h3>
+          </div>
+        </div>
+        <p>Jom ikut Suku Penyu ke beranda dan kenali maksud sifar.</p>
+        <Button type="button" className={primary} onClick={startJourney}>Mula pengembaraan</Button>
+      </section>}
+
+      {stage === 0 && started && <>
         <img className="block h-auto w-full rounded-2xl" src={storybook} width="1200" height="800"
           alt="Dua bakul di atas meja. Di kiri, bakul Aina dengan lima epal merah. Di kanan, dasar anyaman bakul Adam kelihatan." />
-        <Guide title="Misi di beranda" clip="mission" autoSpeak={autoNarration && openingAnswer === null}
-          cue={"Hai, " + studentName + "! " + openingGuide + " " + openingText}
-          spoken={"Hai, adik! " + openingGuide + " " + openingText + " " + openingQuestion}>
+        <Guide title="Misi di beranda"
+          cue={"Hai, " + studentName + "! " + openingGuide + " " + openingText}>
           {published?.objective && <p className="rounded-xl bg-[#F4F6F0] p-3 text-sm"><strong>Matlamat hari ini:</strong> {published.objective}</p>}
           <p className="text-lg font-bold">{openingQuestion}</p>
           {!checkedOpening && <div className="grid grid-cols-3 gap-2" role="group" aria-label="Pilih bilangan epal Adam">
@@ -612,7 +641,7 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
       <footer className="space-y-2 pb-3">
         {stage === 2 && !canContinue && <p id="kenali-practice-next-hint" className="text-sm text-[#405A4D]">Selesaikan semua {practiceCards.length} kad untuk buka Kad Imbas.</p>}
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-          {stage < 4 && <Button type="button" className={primary + " w-full sm:order-2 sm:ml-auto sm:w-auto"} disabled={!canContinue}
+          {started && stage < 4 && <Button type="button" className={primary + " w-full sm:order-2 sm:ml-auto sm:w-auto"} disabled={!canContinue}
             aria-describedby={stage === 2 && !canContinue ? "kenali-practice-next-hint" : undefined} onClick={advance}>
             {["Teruskan ke Nota", "Teruskan ke Latihan", "Teruskan ke Kad Imbas", "Mula Pengukuhan"][stage]}<ArrowRight className="ml-2 size-4 shrink-0" />
           </Button>}

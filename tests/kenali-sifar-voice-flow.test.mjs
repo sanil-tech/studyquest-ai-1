@@ -80,3 +80,21 @@ test("worked guide stops quietly when audio cannot be played", async () => {
   assert.deepEqual(requests, ["worked-guli-1"]);
   assert.deepEqual(highlighted, [null]);
 });
+
+test("one explicit tap starts the mission, while a muted start stays silent", () => {
+  const body = source.slice(source.indexOf("  const startJourney ="), source.indexOf("  const chooseOpening ="));
+  const run = muted => {
+    const events = [];
+    const box = { startedRef:{current:false}, feedbackMuted:muted,
+      unlockSukuPenyuAudio:()=>events.push("unlock"), speakOpening:()=>events.push("mission"),
+      setAutoNarration:()=>events.push("auto"), setStarted:()=>events.push("started"),
+      headingRef:{current:{focus:()=>events.push("focus")}} };
+    const start = vm.runInNewContext(body + "\nstartJourney",box);
+    start();start();
+    return events;
+  };
+  assert.deepEqual(run(false), ["unlock","mission","auto","started","focus"]);
+  assert.deepEqual(run(true), ["started","focus"]);
+  assert.equal((source.match(/>Mula pengembaraan</g) || []).length, 1);
+  assert.match(source, /stage === 0 && started &&/);
+});
