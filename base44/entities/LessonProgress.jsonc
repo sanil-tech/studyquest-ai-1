@@ -2,45 +2,34 @@
   "type": "object",
   "name": "LessonProgress",
   "description": "Progress tracking for lesson missions",
-  "properties": {},
-  "attributes": [
-    {
-      "name": "student_id",
-      "type": "string",
-      "required": true
+  "properties": {
+    "student_id": {
+      "type": "string"
     },
-    {
-      "name": "lesson_id",
-      "type": "string",
-      "required": true
+    "lesson_id": {
+      "type": "string"
     },
-    {
-      "name": "sp_code",
-      "type": "string",
-      "required": false
+    "sp_code": {
+      "type": "string"
     },
-    {
-      "name": "completion_status",
-      "type": "string",
-      "required": true
+    "completion_status": {
+      "type": "string"
     },
-    {
-      "name": "score",
-      "type": "number",
-      "required": false
+    "score": {
+      "type": "number"
     },
-    {
-      "name": "time_spent",
-      "type": "number",
-      "required": false
+    "time_spent": {
+      "type": "number"
     },
-    {
-      "name": "completed_at",
-      "type": "string",
-      "required": false
+    "completed_at": {
+      "type": "string"
     }
+  },
+  "required": [
+    "student_id",
+    "lesson_id",
+    "completion_status"
   ],
-  "required": [],
   "rls": {
     "create": {
       "$or": [
