@@ -1,6 +1,7 @@
 import { createClientFromRequest } from "npm:@base44/sdk@0.8.40";
 
-import { verifyChildSessionToken } from "../../shared/authGuard.ts";
+import { ZERO_AUDIO_LESSON_ID, zeroAudioPlan, zeroVersionScripts, readZeroAudioManifest } from "../../shared/kenaliSifarAudioPlan.mjs";
+import { requireRole, verifyChildSessionToken } from "../../shared/authGuard.ts";
 
 // Skrip ujian tetap: tiada nama murid atau teks bebas dihantar kepada penjana.
 const scripts: Readonly<Record<string, string>> = Object.freeze({
@@ -199,9 +200,63 @@ async function generateGatewayClip(text: string, gateway?: Gateway): Promise<Cli
 Deno.serve(async (req: Request) => {
   if (req.method !== "POST") return Response.json({ error: "Kaedah tidak disokong." }, { status: 405 });
   const base44 = createClientFromRequest(req);
-  const { clip, child_session_token } = (await req.json().catch(() => null)) ?? {};
+  const { clip, child_session_token, prepare_version_id } = (await req.json().catch(() => null)) ?? {};
   const user = await base44.auth.me().catch(() => null);
   const db = base44.asServiceRole.entities;
+  const key = Deno.env.get("GEMINI_APP_KEY")?.trim() || Deno.env.get("GEMINI_API_KEY")?.trim();
+  const service = base44.asServiceRole;
+  const gateway = (service as typeof service & { aiGateway?: Gateway }).aiGateway;
+
+  async function generateCharacter(text: string): Promise<Clip> {
+    if (key && Date.now() >= directQuotaUntil) {
+      try {
+        return await generateClip(text, key);
+      } catch {
+        // The managed gateway may still serve the same voice if direct Gemini is unavailable.
+      }
+    }
+    if (gateway && Date.now() >= gatewayQuotaUntil) return await generateGatewayClip(text, gateway);
+    throw new Error("Suara Suku Penyu tidak tersedia.");
+  }
+
+  if (prepare_version_id !== undefined) {
+    const auth = await requireRole(base44, ["admin"]);
+    if (auth.errorResponse) return auth.errorResponse;
+    if (typeof prepare_version_id !== "string" || !/^[a-z0-9_-]{1,80}$/.test(prepare_version_id)) {
+      return Response.json({ error: "Versi draf tidak sah." }, { status: 400 });
+    }
+    const version = await db.LessonVersion.get(prepare_version_id).catch(() => null);
+    if (!version || version.lesson_id !== ZERO_AUDIO_LESSON_ID || !["draft", "under_review"].includes(version.status)) {
+      return Response.json({ error: "Draf Kenali Sifar tidak ditemui." }, { status: 404 });
+    }
+    const blocks = await db.LessonBlock.filter({ lesson_version_id: prepare_version_id });
+    const plan = await zeroAudioPlan(blocks);
+    if (!plan) return Response.json({ error: "Skrip draf belum lengkap atau terlalu panjang." }, { status: 422 });
+    if (clip === undefined) {
+      const lesson = await db.Lesson.get(ZERO_AUDIO_LESSON_ID).catch(() => null);
+      const published = lesson?.published_version_id;
+      const previousBlocks = published ? await db.LessonBlock.filter({ lesson_version_id: published }).catch(() => []) : [];
+      return Response.json({ plan, previous: readZeroAudioManifest(previousBlocks) });
+    }
+    if (typeof clip !== "string" || !Object.hasOwn(plan, clip)) {
+      return Response.json({ error: "Klip draf tidak sah." }, { status: 400 });
+    }
+    const text = zeroVersionScripts(blocks)?.[clip] || (Object.hasOwn(scripts, clip) ? scripts[clip] : "");
+    if (!text) return Response.json({ error: "Skrip klip tidak sah." }, { status: 422 });
+    const keyForCache = "leda-only|" + text;
+    const task = cache.get(keyForCache) ?? generateCharacter(text);
+    cache.set(keyForCache, task);
+    if (cache.size > MAX_CACHE_CLIPS) {
+      const oldest = cache.keys().next().value;
+      if (oldest !== undefined) cache.delete(oldest);
+    }
+    try {
+      return Response.json({ ...await task, hash: plan[clip] });
+    } catch {
+      if (cache.get(keyForCache) === task) cache.delete(keyForCache);
+      return Response.json({ error: "Janaan Leda tergendala. Klip yang sudah disimpan tidak perlu dijana semula." }, { status: 503 });
+    }
+  }
   if (!user?.id || child_session_token) {
     if ((Deno.env.get("CHILD_SESSION_SECRET")?.trim().length ?? 0) < 32) {
       return Response.json({ error: "Suara murid PIN belum tersedia." }, { status: 503 });
@@ -215,6 +270,9 @@ Deno.serve(async (req: Request) => {
         row.account_locked || ["inactive","suspended","disabled"].includes(String(row.status || "").toLowerCase())) {
       return Response.json({ error: "Akses suara tidak tersedia." }, { status: 403 });
     }
+  }
+  if (child_session_token || String(user?.app_role || user?.role || "").toLowerCase() === "student") {
+    return Response.json({ error: "Murid memainkan audio yang telah disediakan oleh guru." }, { status: 410 });
   }
   if (typeof clip !== "string" || clip.length > 130) return Response.json({ error: "Klip tidak dikenali." }, { status: 400 });
   let narration = Object.hasOwn(scripts,clip) ? scripts[clip] : Object.hasOwn(fixedQuiz, clip) ? fixedQuiz[clip] : "";
@@ -262,22 +320,6 @@ Deno.serve(async (req: Request) => {
     }
   }
   if (!narration || narration.length > 700) return Response.json({ error: "Klip tidak dikenali." }, { status: 400 });
-  const key = Deno.env.get("GEMINI_APP_KEY")?.trim() || Deno.env.get("GEMINI_API_KEY")?.trim();
-
-  const service = base44.asServiceRole;
-  const gateway = (service as typeof service & { aiGateway?: Gateway }).aiGateway;
-
-  async function generateCharacter(text: string): Promise<Clip> {
-    if (key && Date.now() >= directQuotaUntil) {
-      try {
-        return await generateClip(text, key);
-      } catch {
-        // The managed gateway may still serve the same voice if direct Gemini is unavailable.
-      }
-    }
-    if (gateway && Date.now() >= gatewayQuotaUntil) return await generateGatewayClip(text, gateway);
-    throw new Error("Suara Suku Penyu tidak tersedia.");
-  }
 
   async function generateWithFallback(text: string): Promise<Clip> {
     try {

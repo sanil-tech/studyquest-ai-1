@@ -203,7 +203,7 @@ export default async function(req: Request): Promise<Response> {
       lesson_id: lessonId,
       version_number: versionNumber,
       status: "draft",
-      review_status: "approved",
+      review_status: lessonId === "6b0f56ff80badfbfdf2a8fbf" ? "draft" : "approved",
       curriculum_type: curriculumType,
       education_stage: educationStage,
       year_level: yearLevel,
@@ -211,9 +211,8 @@ export default async function(req: Request): Promise<Response> {
       sp_code: spCode,
       quality_score: Number(pkg.lesson?.quality_score || pkg.quality_score) || 95,
       content_completion_percentage: 100,
-      preview_status: "APPROVED",
-      previewed_by: user.id,
-      previewed_at: new Date().toISOString(),
+      preview_status: lessonId === "6b0f56ff80badfbfdf2a8fbf" ? "NOT_VIEWED" : "APPROVED",
+      ...(lessonId === "6b0f56ff80badfbfdf2a8fbf" ? {} : { previewed_by: user.id, previewed_at: new Date().toISOString() }),
       created_by: user.id
     });
     const lessonVersionId = lessonVersion.id;
@@ -271,6 +270,8 @@ export default async function(req: Request): Promise<Response> {
         typeof rawContent === "object" && rawContent !== null
           ? rawContent
           : { markdown: String(rawContent || "") };
+
+      if (lessonId === "6b0f56ff80badfbfdf2a8fbf") delete payloadObj.suku_audio;
 
       if ((blockType === "QUIZ" || blockType === "KNOWLEDGE_CHECK") && Array.isArray(payloadObj.questions)) {
         questionsExtracted.push(...payloadObj.questions);

@@ -1,0 +1,76 @@
+
+import assert from "node:assert/strict";
+import test from "node:test";
+import { zeroAudioPlan, zeroVersionScripts, readZeroAudioManifest, validZeroAudioAsset } from "../base44/shared/kenaliSifarAudioPlan.mjs";
+import { prepareKenaliSifarAudio, zeroDraftAudioSignature } from "../src/lib/kenaliSifarAudioPublisher.js";
+
+const appId = "6a3f271e41dc4ee0d0d5abdf";
+function fixture() {
+  return [
+    { block_type:"STORY_HOOK", payload:{story_text:"Cerita."} },
+    { block_type:"CONCEPT_CPA", payload:{concrete:{ explanation:"Satu" }, pictorial:{ explanation:"Dua" }, abstract:{ explanation:"Tiga" }} },
+    { block_type:"WORKED_EXAMPLE",payload:{problem_statement:"Lihat bekas."} },
+    { block_type:"KEY_TAKEAWAY",payload:{summary_points:["Ingat sifar."],flashcards:Array.from({length:3},(_,i)=>({term:"Istilah "+i,definition:"Makna "+i}))} },
+    { block_type:"KNOWLEDGE_CHECK",payload:{questions:Array.from({length:10},(_,i)=>({stem:i===0?"Bagaimanakah kita menyebut angka 0?":"Berapa biji di kotak "+i+"?",options:["2","0","1","3"],explanation:"Tiada isi, jadi bilangannya 0."}))} },
+  ].map((row,i)=>({...row,id:"row"+i,lesson_version_id:"draft-a",status:"draft"}));
+}
+
+test("plan binds saved clips to the actual spoken content, not to a shared SP or question position alone", async () => {
+  const rows=fixture();
+  const before=await zeroAudioPlan(rows);
+  assert.equal(Object.keys(before).length, 43);
+  const scripts=zeroVersionScripts(rows);
+  assert.doesNotMatch(scripts["quiz-0"].split("Pilihan jawapan.")[0],/sifar/i);
+  assert.match(scripts["quiz-0"],/2\. sifar\. 1\. 3\./);
+  assert.match(scripts["quiz-0-feedback"],/bilangannya sifar/);
+  rows[4].payload.questions[3].options[0]="4";
+  const after=await zeroAudioPlan(rows);
+  assert.deepEqual(Object.keys(before).filter(k=>before[k]!==after[k]),["quiz-3"]);
+  assert.equal(await zeroAudioPlan(rows.slice(0,-1)), null);
+});
+
+test("admin preparation resumes from saved files; changed text or a foreign media URL cannot count", async () => {
+  const rows=fixture();
+  const plan=await zeroAudioPlan(rows);
+  const keys=Object.keys(plan);
+  const goal = Object.fromEntries(keys.slice(0,3).map(k=>[k,plan[k]]));
+  const safe=(hash)=>({url:"https://media.base44.com/files/public/"+appId+"/"+hash+".wav", hash, voice:"leda"});
+  rows[0].payload.suku_audio={ [keys[0]]:safe(plan[keys[0]]) };
+  const previous={ [keys[1]]:safe(plan[keys[1]]) };
+  const wav=Buffer.alloc(46);
+  wav.write("RIFF"); wav.write("WAVE",8);
+  let generations=0, writes=0, uploads=0, fail=true;
+  const base44={
+    functions:{invoke:async(_name,{clip})=>{
+      if (!clip) return {data:{plan:goal,previous}};
+      generations++;
+      if (fail) throw Error("provider quota");
+      return {data:{audioBase64:wav.toString("base64"),voiceVariant:"leda",hash:goal[clip]}};
+    }},
+    integrations:{Core:{UploadPublicFile:async({file})=>{
+      uploads++;
+      const hash=file.name.slice(5,-4);
+      return {file_url:safe(hash).url};
+    }}},
+    entities:{LessonBlock:{
+      update:async(_id,{payload})=>{ writes++; rows[0].payload=structuredClone(payload); },
+      get:async()=>structuredClone(rows[0]),
+    }},
+  };
+  const signature=zeroDraftAudioSignature(rows);
+  const first=await prepareKenaliSifarAudio({base44,versionId:"draft-a",blocks:rows});
+  assert.equal(first.saved,2);
+  assert.equal(first.complete,false);
+  assert.equal(writes,1);
+  fail=false;
+  const second=await prepareKenaliSifarAudio({base44,versionId:"draft-a",blocks:structuredClone(rows)});
+  assert.equal(second.complete,true);
+  assert.equal(generations,2);
+  assert.equal(uploads,1);
+  assert.equal(writes,2);
+  assert.equal(zeroDraftAudioSignature(rows),signature);
+  const saved=readZeroAudioManifest(rows);
+  assert.equal(validZeroAudioAsset(saved[keys[0]],plan[keys[0]],appId),true);
+  assert.equal(validZeroAudioAsset({...saved[keys[0]],voice:"sunny"},plan[keys[0]],appId),false);
+  assert.equal(validZeroAudioAsset({...saved[keys[0]],url:"https://media.base44.com/files/public/other-id/a.wav"},plan[keys[0]],appId),false);
+});

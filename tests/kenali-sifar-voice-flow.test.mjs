@@ -99,15 +99,14 @@ test("one explicit tap starts the mission, while a muted start stays silent", ()
   assert.match(source, /stage === 0 && started &&/);
 });
 
-test("worked-example voice rejects the Sunny fallback at client and server", () => {
+test("pupil playback only uses saved Leda or reviewed built-in audio", () => {
   const voice = readFileSync(new URL("../src/lib/teacherVoice.js", import.meta.url), "utf8");
+  const player = voice.slice(voice.indexOf("export async function playSukuPenyuClip"), voice.indexOf("export function useTeacherVoice"));
+  assert.match(player, /asset\?\.voice === "leda"/);
+  assert.match(player, /if \(!url\) return "unavailable"/);
+  assert.doesNotMatch(player, /functions\.invoke|GenerateSpeech|speechSynthesis/);
   assert.match(server, /strictCharacter\s*\?\s*generateCharacter\(text\)/);
-  assert.ok(server.includes('voiceVariant: "leda"'));
-  assert.ok(server.includes('"leda-only|"'));
-  assert.ok(voice.includes('strictCharacter && res.data.voiceVariant !== "leda"'));
-  assert.ok(voice.includes('strictCharacter || getChildSessionToken()'));
 });
-
 test("when the correct voice is unavailable, the three steps stay readable and no other voice is played", async () => {
   let messages = 0;
   const ids = [];
@@ -117,18 +116,6 @@ test("when the correct voice is unavailable, the three steps stay readable and n
   assert.deepEqual(ids, ["worked-guli-1"]);
   assert.equal(messages, 1);
   assert.ok(source.includes("Kamu masih boleh ikut langkah di atas."));
-});
-
-test("Kenali Sifar fallback audio slows by 18 percent while keeping its pitch", () => {
-  const voice = readFileSync(new URL("../src/lib/teacherVoice.js", import.meta.url), "utf8");
-  const helpers = voice.slice(voice.indexOf("const SUKU_YEAR_ONE_FALLBACK_RATE"), voice.indexOf("async function playAudioBytes"));
-  const configure = vm.runInNewContext(helpers + "\naudio => configureVoiceMedia(audio, SUKU_YEAR_ONE_FALLBACK_RATE)", {});
-  const media = {};
-  configure(media);
-  assert.deepEqual(media, { defaultPlaybackRate: 0.82, playbackRate: 0.82, preservesPitch: true });
-  assert.match(voice, /entry\.isFallbackVoice \? \{ \.\.\.playback, rate: SUKU_YEAR_ONE_FALLBACK_RATE \} : playback/);
-  assert.ok(server.includes('voiceVariant: "sunny"'));
-  assert.ok(server.includes("Cuba lagi. Lihat bekas itu. Ada isi?"));
 });
 
 import { recordZeroFirstAnswer, scoreZeroRound, zeroQuizVoiceText, ZERO_QUIZ } from "../src/lib/kenaliSifarJourney.js";

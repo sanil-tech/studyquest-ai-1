@@ -65,3 +65,9 @@ test("unauthenticated callers cannot use either voice provider", async () => {
   assert.equal((await f.request("worked-guli-1")).status, 503);
   assert.deepEqual(f.calls, []);
 });
+
+test("student sessions cannot trigger live speech generation", async () => {
+  const f = fixture({ user: { id: "synthetic-student", app_role: "student" } });
+  assert.equal((await f.request("worked-guli-1")).status, 410);
+  assert.deepEqual(f.calls, []);
+});

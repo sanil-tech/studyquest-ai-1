@@ -8,7 +8,6 @@ import { toast } from "@/components/ui/use-toast";
 import { base44 } from "@/api/base44Client";
 import { formatMalaySpeechText } from "./malaySpeechFormatter";
 import { SUKU_PENYU_AUDIO } from "./sukuPenyuAudioManifest";
-import { getChildSessionToken } from "./childSessionToken";
 
 export const AUDIO_ACCENT_VERSION = "my-v4";
 
@@ -483,8 +482,6 @@ export function stopTeacherVoice() {
   }
 }
 
-const SUKU_YEAR_ONE_FALLBACK_RATE = 0.82;
-
 function configureVoiceMedia(audio, rate) {
   audio.defaultPlaybackRate = rate;
   audio.playbackRate = rate;
@@ -900,79 +897,36 @@ export async function speakAsTeacher({
   }
 }
 
-// Kenali Sifar only. Main failure and Core fallback are independent, while the
-// teacher voice settings and playback routing remain unchanged.
-async function readSukuPenyuAudio(payload) {
-  if (payload?.audioBase64) {
-    return { bytes: base64ToUint8Array(payload.audioBase64), mimeType: payload.mimeType || "audio/wav" };
-  }
-  const url = payload?.audioUrl || payload?.url || payload?.audio_url;
-  if (typeof url === "string" && url.startsWith("https://")) {
-    const response = await fetch(url, { signal: AbortSignal.timeout(12000) });
-    if (!response.ok) throw new Error("Audio watak tidak tersedia.");
-    return { bytes: new Uint8Array(await response.arrayBuffer()), mimeType: payload.mimeType || "audio/mpeg" };
-  }
-  throw new Error("Audio watak tidak tersedia.");
-}
-
-export async function playSukuPenyuClip(clip, script = "", playback) {
+// Pupil sessions only read saved Suku audio. A missing clip never triggers speech generation.
+export async function playSukuPenyuClip(clip, _script = "", playback, manifest) {
   if (typeof window === "undefined") return "cancelled";
   const id = "kenali-sifar-pilot-" + clip;
-  const strictCharacter = /^(?:worked-(?:guli|pencil)-[1-3]|quiz-(?:fixed-[a-z-]+|feedback-(?:correct|retry))|published-[a-z0-9_-]+-quiz-[0-9])$/.test(clip);
-  const key = (strictCharacter ? "suku-penyu-leda-only|" : "suku-penyu-v2|") + clip;
+  const localId = clip.replace(/^published-[a-z0-9_-]+?-(?=(?:concept-[0-3]|recap|quiz-[0-9](?:-feedback)?|flash-[0-2]-(?:front|back))$)/i, "");
+  const asset = manifest && Object.hasOwn(manifest, localId) ? manifest[localId] : null;
+  const saved = asset?.voice === "leda" && typeof asset.url === "string" &&
+    /^https:\/\/media\.base44\.com\/files\/public\/[a-z0-9]+\//i.test(asset.url) ? asset.url : null;
+  const staticAsset = Object.hasOwn(SUKU_PENYU_AUDIO, clip) ? SUKU_PENYU_AUDIO[clip] : null;
+  const url = saved || staticAsset;
   ensureUnlockedAudioContext();
   stopTeacherVoice();
+  if (!url) return "unavailable";
+  const key = "suku-penyu-leda-file|" + url;
   const seq = requestSeq;
+  const controller = new AbortController();
+  currentAbortController = controller;
   setState({ status: "loading", activeId: id });
-
   try {
     let entry = audioBytesCache.get(key);
     if (!entry) {
-      const generated = Object.hasOwn(SUKU_PENYU_AUDIO, clip) ? SUKU_PENYU_AUDIO[clip] : null;
-      if (generated) {
-        try {
-          entry = await readSukuPenyuAudio({ audioUrl: generated, mimeType: "audio/wav" });
-          if (entry.bytes.byteLength <= 44) entry = null;
-        } catch {
-          // If the generated audio cannot be loaded, request another render.
-          entry = null;
-        }
-      }
-      if (seq !== requestSeq) return "cancelled";
+      const response = await fetch(url, { signal: AbortSignal.any([controller.signal, AbortSignal.timeout(12000)]) });
+      if (!response.ok) throw new Error("Klip Suku tidak tersedia.");
+      entry = { bytes: new Uint8Array(await response.arrayBuffer()), mimeType: "audio/wav" };
+      if (entry.bytes.byteLength <= 44) throw new Error("Klip Suku kosong.");
     }
-    if (!entry) {
-      try {
-        const childToken = getChildSessionToken();
-        const res = await base44.functions.invoke("generateSukuPenyuVoice", { clip, ...(childToken ? { child_session_token: childToken } : {}) });
-        if (seq !== requestSeq) return "cancelled";
-        if (res?.data?.voiceId !== "suku_penyu" || (strictCharacter && res.data.voiceVariant !== "leda")) {
-          throw new Error("Audio watak tidak tersedia.");
-        }
-        entry = await readSukuPenyuAudio(res.data);
-        // Older Base44 server releases returned Sunny audio as a URL without a variant.
-        entry.isFallbackVoice = res.data.voiceVariant === "sunny" || (!res.data.voiceVariant && !!res.data.audioUrl && !res.data.audioBase64);
-        if (entry.bytes.byteLength <= 44) throw new Error("Audio watak kosong.");
-      } catch {
-        if (seq !== requestSeq) return "cancelled";
-        if (strictCharacter || getChildSessionToken()) throw new Error("Suara watak tidak tersedia.");
-        // The pilot scripts are lesson copy, with no student name in the audio request.
-        const text = formatMalaySpeechText(script.replace(/\b0\b/g, "sifar"), { maxLength: 500 });
-        if (!text) throw new Error("Teks Suku Penyu tidak tersedia.");
-        const result = await base44.integrations.Core.GenerateSpeech({
-          text,
-          voice: "sunny",
-          language_code: "ms",
-        });
-        if (seq !== requestSeq) return "cancelled";
-        entry = await readSukuPenyuAudio(result?.data || result);
-        entry.isFallbackVoice = true;
-      }
-      if (seq !== requestSeq) return "cancelled";
-      if (entry.bytes.byteLength <= 44) throw new Error("Audio watak kosong.");
-    }
+    if (seq !== requestSeq) return "cancelled";
+    currentAbortController = null;
     rememberCachedAudio(key, entry);
-    const options = entry.isFallbackVoice ? { ...playback, rate: SUKU_YEAR_ONE_FALLBACK_RATE } : playback;
-    await playAudioBytes(entry.bytes, entry.mimeType, seq, id, options);
+    await playAudioBytes(entry.bytes, entry.mimeType, seq, id, playback);
     return seq === requestSeq ? "playing" : "cancelled";
   } catch {
     if (seq !== requestSeq) return "cancelled";

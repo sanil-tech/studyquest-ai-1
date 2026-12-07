@@ -39,6 +39,7 @@ import {
   regenerateKenaliSifarQuestionBankOnly
 } from "@/services/aiContentFiller";
 import { isKenaliSifarStory } from "@/lib/kenaliSifarStory";
+import { prepareKenaliSifarAudio, zeroDraftAudioSignature } from "@/lib/kenaliSifarAudioPublisher";
 import { validateKenaliSifarDraft } from "@/lib/kenaliSifarDraftValidation";
 import {
   KSSR_MATH_YEARS,
@@ -539,6 +540,12 @@ export default function AdminContentStudio() {
   const [regeneratingQuizOnly, setRegeneratingQuizOnly] = useState(false);
   const [savingDraftToDb, setSavingDraftToDb] = useState(false);
   const [savedDraftMeta, setSavedDraftMeta] = useState(null);
+  const [zeroAudioProgress, setZeroAudioProgress] = useState(null);
+  const [preparingZeroAudio, setPreparingZeroAudio] = useState(false);
+  const [openingZeroDraft, setOpeningZeroDraft] = useState(false);
+  const [auditedZeroVersion, setAuditedZeroVersion] = useState(null);
+  const matchingZeroDraft = isZeroDraft && savedDraftMeta?.versionId && activeLesson?.lesson_version_id === savedDraftMeta.versionId &&
+    zeroDraftAudioSignature(activeLesson.blocks) === savedDraftMeta.signature;
 
   const handleRegenerateZeroQuizOnly = async () => {
     if (!activeLesson || regeneratingQuizOnly) return;
@@ -618,7 +625,7 @@ export default function AdminContentStudio() {
         ? (quizBlk.payload || quizBlk.content).questions.length
         : 0;
 
-      const reopenedLesson = {
+      let reopenedLesson = {
         ...lessonToSave,
         lesson_version_id: saveData.lesson_version_id,
         lesson_id: saveData.lesson_id,
@@ -630,15 +637,21 @@ export default function AdminContentStudio() {
           content: b.payload || b.content || {},
         })),
       };
-      handleActiveLessonChange(reopenedLesson);
-      setSavedDraftMeta({
+      const nextMeta = {
         versionId: saveData.lesson_version_id,
         lessonId: saveData.lesson_id,
         blocksCount: orderedBlocks.length,
         flashcardsCount: storedFlashcardCount,
         quizBlockCount: storedQuizBlockCount,
         questionBankCount: (storedQuestions || []).length,
-      });
+        signature: zeroDraftAudioSignature(reopenedLesson.blocks),
+      };
+      handleActiveLessonChange(reopenedLesson);
+      setSavedDraftMeta(nextMeta);
+      if (validateKenaliSifarDraft(reopenedLesson).valid) {
+        const prepared = await runZeroAudioPreparation(nextMeta, reopenedLesson, orderedBlocks);
+        reopenedLesson = prepared || reopenedLesson;
+      }
 
       toast({
         title: "Draf Disimpan & Disahkan dari Base44",
@@ -655,6 +668,89 @@ export default function AdminContentStudio() {
     }
   };
 
+  async function runZeroAudioPreparation(meta, lesson, rows) {
+    setPreparingZeroAudio(true);
+    setZeroAudioProgress(null);
+    try {
+      const currentRows = rows || await base44.entities.LessonBlock.filter({ lesson_version_id: meta.versionId });
+      if (zeroDraftAudioSignature(currentRows) !== meta.signature) {
+        throw new Error("Kandungan draf dalam Base44 telah berubah. Simpan semula sebelum menjana suara.");
+      }
+      const result = await prepareKenaliSifarAudio({
+        base44, versionId: meta.versionId, blocks: currentRows, onProgress: setZeroAudioProgress,
+      });
+      const hydrated = { ...lesson, blocks: lesson.blocks.map(block =>
+        block.block_type === "STORY_HOOK"
+          ? { ...block, content: result.blocks.find(row => row.block_type === "STORY_HOOK")?.payload || block.content }
+          : block) };
+      handleActiveLessonChange(hydrated);
+      setSavedDraftMeta({ ...meta, audio: { saved: result.saved, total: result.total, complete: result.complete, failure: result.failure } });
+      if (!result.complete) {
+        toast({ title: "Draf selamat. Audio belum lengkap.",
+          description: (result.failure || "Sebahagian audio belum tersedia.") + " Pilih Sambung audio Suku untuk meneruskan.",
+          variant: "destructive" });
+      }
+      return hydrated;
+    } catch (error) {
+      setSavedDraftMeta({ ...meta, audio: { complete: false, failure: error?.message || "Audio belum tersedia." } });
+      toast({ title: "Draf selamat. Audio belum lengkap.", description: error?.message, variant: "destructive" });
+      return null;
+    } finally {
+      setPreparingZeroAudio(false);
+      setZeroAudioProgress(null);
+    }
+  }
+
+  async function reopenLatestZeroDraft() {
+    setOpeningZeroDraft(true);
+    try {
+      const [version] = await base44.entities.LessonVersion.filter({
+        lesson_id: "6b0f56ff80badfbfdf2a8fbf", status: "draft",
+      }, "-version_number", 1);
+      if (!version) throw new Error("Belum ada draf Kenali Sifar yang tersimpan.");
+      const [rows, bank] = await Promise.all([
+        base44.entities.LessonBlock.filter({ lesson_version_id: version.id }),
+        base44.entities.QuestionBank.filter({ lesson_version_id: version.id }),
+      ]);
+      const blocks = [...rows].sort((a,b) => a.order_number - b.order_number).map(row => ({
+        block_type: row.block_type, block_order: row.order_number, title: row.title, status: "filled",
+        content: row.payload ?? row.content,
+      }));
+      const metadata = { subject: "Matematik", grade: "Tahun 1", topic: "Nombor hingga 100", subtopic: "Kenali Sifar",
+        title: "Kenali Sifar", sk_code: "1.2", sp_code: "1.2.1" };
+      const lesson = { lesson_id: version.lesson_id, lesson_version_id: version.id, quality_score: version.quality_score,
+        metadata, subtopic_key: selectedSubtopic?.key, blocks };
+      if (!validateKenaliSifarDraft(lesson).valid || bank.length !== 10) throw new Error("Draf ditemui tetapi belum melepasi semakan.");
+      handleActiveLessonChange(lesson);
+      setWorkspaceView("preview");
+      setSavedDraftMeta({
+        versionId: version.id, lessonId: version.lesson_id, signature: zeroDraftAudioSignature(blocks),
+        blocksCount: blocks.length, flashcardsCount: blocks.find(b => b.block_type === "KEY_TAKEAWAY")?.content?.flashcards?.length || 0,
+        quizBlockCount: blocks.find(b => b.block_type === "KNOWLEDGE_CHECK")?.content?.questions?.length || 0, questionBankCount: bank.length,
+        approved: version.preview_status === "APPROVED",
+      });
+      toast({ title: "Draf dibuka daripada Base44", description: "Nota dan pautan audio dimuat semula tanpa penjanaan." });
+    } catch (err) {
+      toast({ title: "Draf belum dapat dibuka", description: err?.message, variant: "destructive" });
+    } finally {
+      setOpeningZeroDraft(false);
+    }
+  }
+
+  async function approveZeroPreview() {
+    if (!matchingZeroDraft || !savedDraftMeta.audio?.complete || auditedZeroVersion !== savedDraftMeta.versionId) return;
+    try {
+      const user = await base44.auth.me();
+      await base44.entities.LessonVersion.update(savedDraftMeta.versionId, {
+        preview_status: "APPROVED", preview_checklist_completed: true, review_status: "approved",
+        previewed_by: user.id, previewed_at: new Date().toISOString(),
+      });
+      setSavedDraftMeta(current => current?.versionId === savedDraftMeta.versionId ? { ...current, approved: true } : current);
+    } catch (error) {
+      toast({ title: "Semakan tidak dapat disimpan", description: error?.message, variant: "destructive" });
+    }
+  }
+
   const handlePublishLesson = async () => {
     if (!activeLesson) return;
 
@@ -665,6 +761,27 @@ export default function AdminContentStudio() {
           "Draf ini dijana tanpa AI aktif. Sila sunting nota dan klik 'Simpan Draf' terlebih dahulu, atau gunakan modul Pustaka KSSR.",
         variant: "destructive"
       });
+      return;
+    }
+
+    if (isZeroDraft) {
+      if (!matchingZeroDraft || !savedDraftMeta.audio?.complete || !savedDraftMeta.approved) {
+        toast({ title: "Audio draf belum lengkap",
+          description: "Lengkapkan audio Suku dan sahkan pratonton draf sebelum menerbitkan.", variant: "destructive" });
+        return;
+      }
+      setIsPublishing(true);
+      try {
+        const res = await base44.functions.invoke("publishLessonVersion", { lesson_version_id: savedDraftMeta.versionId });
+        if (!res?.data?.success) throw new Error(res?.data?.error || "Gagal menerbitkan versi draf yang disemak.");
+        const pubKey = activeLesson.subtopic_key || buildSubtopicKey("Tahun 1", "Nombor hingga 100", "Kenali Sifar");
+        setPublishedIds(prev => ({ ...prev, [pubKey]: true }));
+        toast({ title: "Kenali Sifar diterbitkan", description: "Murid memainkan audio Suku yang disimpan bersama versi ini." });
+      } catch (error) {
+        toast({ title: "Penerbitan disekat", description: error?.response?.data?.error || error?.message, variant: "destructive" });
+      } finally {
+        setIsPublishing(false);
+      }
       return;
     }
 
@@ -874,7 +991,7 @@ export default function AdminContentStudio() {
           <button
             type="button"
             onClick={handlePublishLesson}
-            disabled={isPublishing || !activeLesson}
+            disabled={isPublishing || savingDraftToDb || preparingZeroAudio || !activeLesson || (isZeroDraft && (!matchingZeroDraft || !savedDraftMeta?.audio?.complete || !savedDraftMeta?.approved))}
             className="px-4 py-2 rounded-xl bg-[#133E30] hover:bg-[#1A5240] disabled:opacity-45 text-white text-xs font-semibold flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
           >
             {isPublishing ? (
@@ -1294,6 +1411,11 @@ export default function AdminContentStudio() {
                 <button type="button" className="text-sm font-semibold text-[#0F5132] underline" onClick={refreshPublishedZero}>
                   Semak versi Kenali Sifar yang diterbitkan
                 </button>
+                <button type="button" className="ml-4 text-sm font-semibold text-[#0F5132] underline"
+                  disabled={openingZeroDraft || preparingZeroAudio || savingDraftToDb || (!!activeLesson && !matchingZeroDraft)}
+                  onClick={reopenLatestZeroDraft}>
+                  {openingZeroDraft ? "Membuka draf..." : "Buka semula draf terakhir"}
+                </button>
                 {publishedZeroVersion && <a className="ml-4 text-sm text-[#0F5132] underline" target="_blank" rel="noopener noreferrer"
                   href={"/study/6a3f275441dc4ee0d0d5abe9/6a67751abb108f8219842e83?lesson_version_id=" + encodeURIComponent(publishedZeroVersion) + "&published_preview=1"}>
                   Lihat paparan murid (baca sahaja)
@@ -1437,8 +1559,8 @@ export default function AdminContentStudio() {
                   {isZeroDraft && (
                     <button
                       type="button"
-                      disabled={savingDraftToDb || !zeroValidation?.valid}
-                      onClick={() => handleSaveDraftToBase44(activeLesson)}
+                      disabled={savingDraftToDb || preparingZeroAudio || !zeroValidation?.valid}
+                      onClick={() => matchingZeroDraft ? runZeroAudioPreparation(savedDraftMeta, activeLesson) : handleSaveDraftToBase44(activeLesson)}
                       className="px-3 py-1.5 rounded-lg bg-[#121C19] border border-[#243630] hover:border-[#34D399]/60 text-[#BCE3CF] text-xs font-semibold flex items-center gap-1.5 transition-colors disabled:opacity-45"
                     >
                       {savingDraftToDb ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <CheckCircle2 className="w-3.5 h-3.5 text-[#34D399]" />}
@@ -1479,6 +1601,30 @@ export default function AdminContentStudio() {
                 </div>
               )}
 
+              {isZeroDraft && matchingZeroDraft && (
+                <div className="rounded-xl border border-[#CEDFD2] p-3 text-sm" aria-live="polite">
+                  <p className="font-semibold">Audio asal Suku Penyu</p>
+                  <p>{zeroAudioProgress
+                    ? "Menyimpan " + zeroAudioProgress.completed + "/" + zeroAudioProgress.total + " klip..."
+                    : savedDraftMeta.audio?.complete ? "Audio draf lengkap dan disimpan."
+                    : typeof savedDraftMeta.audio?.saved === "number"
+                      ? savedDraftMeta.audio.saved + "/" + savedDraftMeta.audio.total + " klip disimpan."
+                      : "Audio belum lengkap."}</p>
+                  {savedDraftMeta.audio?.failure && !preparingZeroAudio && <p>{savedDraftMeta.audio.failure}</p>}
+                  {!savedDraftMeta.audio?.complete && <button type="button" disabled={preparingZeroAudio || savingDraftToDb}
+                    onClick={() => runZeroAudioPreparation(savedDraftMeta, activeLesson)}
+                    className="mt-2 rounded-lg bg-[#133E30] px-3 py-2 text-white disabled:opacity-50">
+                    {savedDraftMeta.audio?.failure || savedDraftMeta.audio?.saved ? "Sambung audio Suku" : "Semak / lengkapkan audio Suku"}
+                  </button>}
+                  {savedDraftMeta.audio?.complete && !savedDraftMeta.approved && (
+                    <button type="button" disabled={auditedZeroVersion !== savedDraftMeta.versionId}
+                      onClick={approveZeroPreview}
+                      className="mt-2 rounded-lg bg-[#133E30] px-3 py-2 text-white disabled:opacity-50">
+                      Sahkan penerbitan selepas selesai pratonton
+                    </button>
+                  )}
+                </div>
+              )}
               {isZeroDraft && savedDraftMeta && (
                 <section role="status" className="p-3.5 rounded-xl bg-[#0F261D] border border-[#245C45] text-xs text-[#BCE3CF]">
                   <p className="font-bold text-[#6EE7B7]">
@@ -1532,6 +1678,7 @@ export default function AdminContentStudio() {
                     enableVisualDiagnostics={true}
                     onUpdateLesson={handleActiveLessonChange}
                     onLessonComplete={() => {
+                      if (matchingZeroDraft && savedDraftMeta?.audio?.complete) setAuditedZeroVersion(savedDraftMeta.versionId);
                       toast({
                         title: "Pratonton Selesai",
                         description: "Murid berjaya menamatkan kesemua tahap pelajaran ini."

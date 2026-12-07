@@ -1,0 +1,83 @@
+
+export const ZERO_AUDIO_LESSON_ID = "6b0f56ff80badfbfdf2a8fbf";
+export const ZERO_AUDIO_PROFILE = "suku-leda-ms-my-v1";
+export const ZERO_AUDIO_STATIC = ["mission","mission-result","practice","practice-number"];
+export const ZERO_AUDIO_FIXED = [
+  "mission-retry","practice-feedback-empty","practice-feedback-full","practice-feedback-retry",
+  "worked-guli-1","worked-guli-2","worked-guli-3","worked-pencil-1","worked-pencil-2","worked-pencil-3",
+  "quiz-feedback-correct","quiz-feedback-retry",
+];
+export const ZERO_AUDIO_BLOCK = "STORY_HOOK";
+
+export function audioBlockPayload(block) {
+  try {
+    const raw = block?.payload ?? block?.content;
+    return (typeof raw === "string" ? JSON.parse(raw) : raw) ?? {};
+  } catch { return {}; }
+}
+
+function clean(text) {
+  return typeof text === "string" ? text.replace(/\{student_name\}/gi, "adik").replace(/\s+/g, " ").trim() : "";
+}
+
+export function zeroVersionScripts(blocks) {
+  const get = type => audioBlockPayload(blocks.find(b => b.block_type === type));
+  const concept = get("CONCEPT_CPA");
+  const recap = get("KEY_TAKEAWAY");
+  const quiz = get("KNOWLEDGE_CHECK");
+  /** @type {Record<string, string>} */
+  const parts = {
+    "concept-0": clean(concept.concrete?.explanation),
+    "concept-1": clean(concept.pictorial?.explanation),
+    "concept-2": clean(concept.abstract?.explanation),
+    "concept-3": clean(get("WORKED_EXAMPLE").problem_statement),
+    recap: Array.isArray(recap.summary_points) ? recap.summary_points.map(clean).filter(Boolean).join(" ") : "",
+  };
+  if (!Array.isArray(quiz.questions) || quiz.questions.length !== 10 ||
+      !Array.isArray(recap.flashcards) || recap.flashcards.length !== 3) return null;
+  recap.flashcards.forEach((row, index) => {
+    const term = clean(row?.term), definition = clean(row?.definition);
+    parts["flash-" + index + "-front"] = term ? "Apakah maksud " + term + "?" : "";
+    parts["flash-" + index + "-back"] = definition;
+  });
+  quiz.questions.forEach((q, index) => {
+    const prompt = clean(q?.stem || q?.question);
+    const options = Array.isArray(q?.options) ? q.options.map(clean) : [];
+    const spoken = /(?:menyebut|sebutan|disebut)/i.test(prompt) && /\b(?:angka|nombor)\s+0\b/i.test(prompt)
+      ? "Lihat angka dalam soalan. Bagaimanakah kita menyebut nombor ini?" : prompt;
+    parts["quiz-" + index + "-feedback"] = clean(q?.explanation) ? "Bagus! " + clean(q.explanation) : "";
+    parts["quiz-" + index] = !spoken || options.length < 2 || options.some(v => !v) ? "" :
+      (spoken + (/[.!?]$/.test(spoken) ? " " : ". ") + "Pilihan jawapan. " +
+        options.map(v => v.replace(/[.!?]$/, "")).join(". ") + ".");
+  });
+  for (const [key, value] of Object.entries(parts)) {
+    if (!value || value.length > 700) return null;
+    parts[key] = value.replace(/\b0\b/g, "sifar");
+  }
+  return parts;
+}
+
+export async function zeroAudioPlan(blocks) {
+  const sources = zeroVersionScripts(blocks);
+  if (!sources) return null;
+  // Fixed scripts are immutable within the profile. Bump the profile if the character or fixed copy changes.
+  const inputs = [...ZERO_AUDIO_FIXED.map(id => [id, id]), ...Object.entries(sources)];
+  const entries = await Promise.all(inputs.map(async ([id, script]) => {
+    const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(ZERO_AUDIO_PROFILE + "|" + id + "|" + script));
+    return [id, Array.from(new Uint8Array(bytes), b => b.toString(16).padStart(2,"0")).join("")];
+  }));
+  return Object.fromEntries(entries);
+}
+
+export function validZeroAudioAsset(entry, hash, appId) {
+  if (!hash || entry?.hash !== hash || entry?.voice !== "leda" || typeof entry?.url !== "string") return false;
+  try {
+    const url = new URL(entry.url);
+    return url.protocol === "https:" && url.hostname === "media.base44.com" &&
+      url.pathname.startsWith("/files/public/" + appId + "/");
+  } catch { return false; }
+}
+
+export function readZeroAudioManifest(blocks) {
+  return audioBlockPayload(blocks.find(b => b.block_type === ZERO_AUDIO_BLOCK)).suku_audio ?? {};
+}

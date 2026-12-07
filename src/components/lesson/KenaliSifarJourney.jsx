@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
 import confetti from "canvas-confetti";
 import { ArrowLeft, ArrowRight, CheckCircle2, RotateCcw, Sparkles, Volume2, VolumeX } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -91,13 +91,16 @@ function ContainerFigure({ kind, count = 0, item = "epal", label, revealCount = 
   );
 }
 
+const SukuSavedAudio = createContext(null);
+
 function SukuAuto({ text, clip }) {
+  const manifest = useContext(SukuSavedAudio);
   useEffect(() => {
     const timer = window.setTimeout(() => {
-      if (!document.hidden) void playSukuPenyuClip(clip, text);
+      if (!document.hidden) void playSukuPenyuClip(clip, text, undefined, manifest);
     }, 0);
     return () => window.clearTimeout(timer);
-  }, [clip, text]);
+  }, [clip, text, manifest]);
   return null;
 }
 
@@ -148,17 +151,19 @@ function Guide({ title, cue, clip, spoken = cue, autoSpeak = false, children }) 
 }
 
 function WorkedGuide({ guide, muted }) {
+  const manifest = useContext(SukuSavedAudio);
   const [open, setOpen] = useState(false);
   const [activeStep, setActiveStep] = useState(null);
   const [voiceUnavailable, setVoiceUnavailable] = useState(false);
   useEffect(() => {
     if (!open || muted || !guide.key) return;
-    const stop = startKenaliSifarWorkedVoice(guide, playSukuPenyuClip, setActiveStep, () => setVoiceUnavailable(true));
+    const stop = startKenaliSifarWorkedVoice(guide, (clip, text, playback) =>
+      playSukuPenyuClip(clip, text, playback, manifest), setActiveStep, () => setVoiceUnavailable(true));
     return () => {
       stop();
       if (getTeacherVoiceState().activeId?.startsWith("kenali-sifar-pilot-worked-")) stopTeacherVoice();
     };
-  }, [open, muted, guide]);
+  }, [open, muted, guide, manifest]);
 
   return (
     <details className="rounded-xl border border-[#DCE5DF] p-3" onToggle={event => {
@@ -256,9 +261,10 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
   const question = questions[quizIndex];
   const score = results[round];
   const quizCorrect = quizChoice === question?.correct;
-  const quizSpeaking = narrationId?.startsWith("kenali-sifar-pilot-quiz-feedback-") && ["loading", "playing"].includes(narrationStatus);
+  const quizSpeaking = /(?:-quiz-feedback-|-[0-9]-feedback$)/.test(narrationId || "") && ["loading", "playing"].includes(narrationStatus);
+  const manifest = published?.sukuAudio;
   const quizVoiceClip = !published ? "quiz-fixed-" + question.id :
-    published.isDraftPreview ? null : "published-" + published.versionId + "-quiz-" + question.sourceIndex;
+    "published-" + published.versionId + "-quiz-" + question.sourceIndex;
   const answeredScore = scoreZeroRound(questions, answers);
   const practice = practiceCards[practiceIndex];
   const quantitativePractice = practice.answerType === "quantity";
@@ -330,7 +336,7 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
     setFeedbackPending(true);
     const startVoice = () => {
       if (epoch !== feedbackEpoch.current) return;
-      void playSukuPenyuClip(clip, text).finally(() => {
+      void playSukuPenyuClip(clip, text, undefined, manifest).finally(() => {
         if (epoch === feedbackEpoch.current) setFeedbackPending(false);
       });
     };
@@ -354,7 +360,7 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
     goTo(stage + 1);
   };
   const speakOpening = () => {
-    void playSukuPenyuClip("mission", "Hai, adik! " + openingGuide + " " + openingText + " " + openingQuestion);
+    void playSukuPenyuClip("mission", "Hai, adik! " + openingGuide + " " + openingText + " " + openingQuestion, undefined, manifest);
   };
   const startJourney = () => {
     if (startedRef.current) return;
@@ -393,7 +399,9 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
     if (correct) quizSolved.current = true;
     setAnswers(prev => recordZeroFirstAnswer(prev, question.id, index));
     setQuizChoice(index);
-    signalAnswer(correct, correct ? "quiz-feedback-correct" : "quiz-feedback-retry",
+    const savedFeedback = published && manifest?.["quiz-" + question.sourceIndex + "-feedback"]
+      ? "published-" + published.versionId + "-quiz-" + question.sourceIndex + "-feedback" : "quiz-feedback-correct";
+    signalAnswer(correct, correct ? savedFeedback : "quiz-feedback-retry",
       correct ? "Bagus! Jawapan kamu betul." : "Cuba lagi. Baca soalan sekali lagi. Fikirkan maksud sifar.");
   };
 
@@ -466,6 +474,7 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
   };
 
   return (
+    <SukuSavedAudio.Provider value={manifest}>
     <div className={"mx-auto w-full max-w-2xl space-y-4 " + ink}>
       <audio ref={celebrationRef} src={celebrationSound} preload="auto" aria-hidden="true" />
       <header className={card + " space-y-3"}>
@@ -619,7 +628,13 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
           </div>
           <button type="button" aria-pressed={flipped}
             aria-label={flipped ? "Jawapan: " + flashcards[flash].answer + " Ketik untuk lihat soalan." : flashcards[flash].prompt + " Ketik kad untuk semak jawapan."}
-            onClick={() => setFlipped(prev => !prev)}
+            onClick={() => {
+              if (!feedbackMuted && published) {
+                const side = flipped ? "front" : "back";
+                void playSukuPenyuClip("published-" + published.versionId + "-flash-" + flash + "-" + side, "", undefined, manifest);
+              }
+              setFlipped(!flipped);
+            }}
             className="block w-full rounded-2xl text-left outline-offset-4 focus-visible:outline-2 focus-visible:outline-[#0F5132]"
             style={{ perspective: "1000px" }}>
             <span className="grid transition-transform duration-500 ease-in-out motion-reduce:transition-none"
@@ -694,5 +709,6 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
         </div>
       </footer>
     </div>
+    </SukuSavedAudio.Provider>
   );
 }

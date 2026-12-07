@@ -107,7 +107,7 @@ export function getPublishedKenaliSifarJourney(shell, options = {}) {
       return {id:"published-question-"+i,sourceIndex:i,prompt,choices,correct,feedback,
         visual:pickVisual(q,versionId,i),tag:clean(q.misconception_tag)};
     });
-    return {versionId,isDraftPreview:allowDraft,objective:clean(objective.i_can_statement),
+    return {versionId,isDraftPreview:allowDraft,sukuAudio:story.suku_audio || null,objective:clean(objective.i_can_statement),
       opening:{text:openingText,question:openingQuestion},concepts,practiceCards,summary,flashcards,
       coreQuestions: old ? legacyCore.map(i=>questions[i]) : questions.slice(0,ZERO_ROUND_SIZE),
       optionalQuestions: old ? legacyBonus.map(i=>questions[i]) : questions.slice(ZERO_ROUND_SIZE)};

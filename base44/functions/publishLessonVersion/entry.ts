@@ -9,6 +9,7 @@
 
 import { createClientFromRequest } from "npm:@base44/sdk@0.8.40";
 import { evaluateLessonCompleteness } from "../../shared/lessonCompletenessEvaluator.ts";
+import { zeroAudioPlan, readZeroAudioManifest, validZeroAudioAsset } from "../../shared/kenaliSifarAudioPlan.mjs";
 import { requireRole } from "../../shared/authGuard.ts";
 
 const zeroNormalize = (value: unknown) => String(value ?? "").trim().toLowerCase().replace(/\s+/g, " ");
@@ -129,6 +130,17 @@ export default async function(req: Request): Promise<Response> {
             errors: zeroCheck.errors,
           }, { status: 400 });
         }
+        const audioPlan = await zeroAudioPlan(blocks);
+        const manifest = readZeroAudioManifest(blocks);
+        const appId = Deno.env.get("BASE44_APP_ID") || "6a3f271e41dc4ee0d0d5abdf";
+        const pending = audioPlan ? Object.entries(audioPlan).filter(([clip, hash]) =>
+          !validZeroAudioAsset(manifest[clip], hash, appId)).map(([clip]) => clip) : ["skrip-draf"];
+        if (pending.length) {
+          return Response.json({
+            success: false, error: "Penerbitan disekat: lengkapkan audio asal Suku Penyu untuk versi draf ini.",
+            pending_audio: pending,
+          }, { status: 422 });
+        }
       }
     }
     const allowForce = !!body.force_publish && !strictZero;
@@ -154,7 +166,7 @@ export default async function(req: Request): Promise<Response> {
 
     // QUALITY SHIELD CHECK: Enforce Quality Score >= 80 (Good / Excellent tier) for DSKP publishing
     const qualityScore = lessonVersion.quality_score || 0;
-    if (qualityScore > 0 && qualityScore < 80 && !body.force_publish) {
+    if (qualityScore > 0 && qualityScore < 80 && !allowForce) {
       return Response.json(
         {
           success: false,
@@ -168,7 +180,7 @@ export default async function(req: Request): Promise<Response> {
 
     // PREVIEW APPROVAL SHIELD CHECK: Enforce preview approval (preview_status === APPROVED) before publishing
     const previewStatus = lessonVersion.preview_status || "NOT_VIEWED";
-    if (previewStatus !== "APPROVED" && !body.force_publish) {
+    if (previewStatus !== "APPROVED" && !allowForce) {
       return Response.json(
         {
           success: false,
