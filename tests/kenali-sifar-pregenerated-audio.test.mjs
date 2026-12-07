@@ -73,4 +73,6 @@ test("admin preparation resumes from saved files; changed text or a foreign medi
   assert.equal(validZeroAudioAsset(saved[keys[0]],plan[keys[0]],appId),true);
   assert.equal(validZeroAudioAsset({...saved[keys[0]],voice:"sunny"},plan[keys[0]],appId),false);
   assert.equal(validZeroAudioAsset({...saved[keys[0]],url:"https://media.base44.com/files/public/other-id/a.wav"},plan[keys[0]],appId),false);
+  assert.equal(validZeroAudioAsset({...saved[keys[0]],url:`https://base44.app/api/apps/${appId}/files/mp/public/${appId}/clip.wav`},plan[keys[0]],appId),true);
+  assert.equal(validZeroAudioAsset({...saved[keys[0]],url:`https://base44.app/api/apps/other-id/files/mp/public/other-id/clip.wav`},plan[keys[0]],appId),false);
 });

@@ -19,8 +19,15 @@ export function sukuManifestEntry(entry, hash, appId) {
   if (!entry || entry.voice !== "leda" || entry.hash !== hash || !appId) return false;
   try {
     const url = new URL(entry.url);
-    return url.protocol === "https:" && url.hostname === "media.base44.com" &&
-      url.pathname.startsWith("/files/public/" + appId + "/");
+    if (url.protocol !== "https:") return false;
+    if (url.hostname === "media.base44.com") {
+      return url.pathname.startsWith("/files/public/" + appId + "/");
+    }
+    if (url.hostname === "base44.app") {
+      return url.pathname.startsWith("/api/apps/" + appId + "/files/mp/public/" + appId + "/") ||
+        url.pathname.startsWith("/files/public/" + appId + "/");
+    }
+    return false;
   } catch { return false; }
 }
 
