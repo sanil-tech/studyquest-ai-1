@@ -1,3 +1,4 @@
+import SusunanNomborPreview from "@/components/lesson/SusunanNomborPreview";
 // src/components/AdminContentStudio.jsx
 // Studio Kandungan & Nota KSSR Bersepadu
 // Pustaka KSSR kini disusun mengikut Topik & Subtopik Matematik KSSR Semakan (Tahun 1 - Tahun 6),
@@ -1077,6 +1078,11 @@ export default function AdminContentStudio() {
           </div>
         </div>
       )}
+
+      <details className="mx-auto my-4 w-full max-w-[1400px] px-4 sm:px-6">
+        <summary className="cursor-pointer rounded-xl border border-emerald-200 bg-emerald-50 p-3 font-semibold text-teal-950">Buka draf Susunan Nombor yang disimpan</summary>
+        <div className="mt-3"><SusunanNomborPreview /></div>
+      </details>
 
       {/* Kandungan Utama: 2 Lajur */}
       <main className="flex-1 max-w-[1400px] w-full mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
