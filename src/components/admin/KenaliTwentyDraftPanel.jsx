@@ -5,9 +5,9 @@ import { saveTwentyDraft, reopenTwentyDraft } from "@/lib/kenaliTwentyDraftStora
 import { prepareTwentyDraftAudio } from "@/lib/kenaliTwentyVoicePublisher";
 
 const appId="6a3f271e41dc4ee0d0d5abdf";
-const previewHost="preview-sandbox--6a3f271e41dc4ee0d0d5abdf--b-3bcec5b.base44.app";
+const previewHosts=new Set(["preview-sandbox--6a3f271e41dc4ee0d0d5abdf--b-3bcec5b.base44.app","preview--6a3f271e41dc4ee0d0d5abdf--b-3bcec5b.base44.app"]);
 function testClient() {
-  if (!import.meta.env.DEV || window.location.hostname!==previewHost || appParams.appId&&appParams.appId!==appId) {
+  if (!previewHosts.has(window.location.hostname) || appParams.appId&&appParams.appId!==appId) {
     throw new Error("Buka pratonton cabang Kenali 11 hingga 20 untuk menyimpan dalam Test Data.");
   }
   return createClient({appId,token:appParams.token,functionsVersion:appParams.functionsVersion,
@@ -17,7 +17,7 @@ export default function KenaliTwentyDraftPanel({lesson, onOpen}) {
   const [pending, setPending]=useState(false);
   const [message,setMessage]=useState("");
   const lock=useRef(false);
-  if(!import.meta.env.DEV || window.location.hostname!==previewHost) return null;
+  if(!previewHosts.has(window.location.hostname)) return null;
   async function perform(shouldSave) {
     if(lock.current) return;
     lock.current=true; setPending(true); setMessage("");
