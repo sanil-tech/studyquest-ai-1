@@ -6,7 +6,8 @@
 
 import React, { useState, useMemo, useEffect, useRef } from "react";
 import TulisTwentyJourney from "@/components/lesson/TulisTwentyJourney";
-import { isTulisTwenty, readTulisDraft } from "../../base44/shared/tulisTwenty.mjs";
+import { isTulisTwenty, readTulisDraft, buildTulisDraft } from "../../base44/shared/tulisTwenty.mjs";
+import reviewedWritingPlan from "@/data/tulis-11-20-draf-disemak.json";
 import { useNavigate } from "react-router-dom";
 import {
   ArrowLeft,
@@ -1442,6 +1443,16 @@ export default function AdminContentStudio() {
 
         {/* PANEL KANAN: Editor / Pratonton / Persediaan Jana Subtopik Matematik */}
         <section className="lg:col-span-8 space-y-4">
+          {studioMode==="library" && selectedSubtopic?.year==="Tahun 1" &&
+            selectedSubtopic?.subject==="Matematik" && selectedSubtopic?.topic_name==="Nombor hingga 100" &&
+            selectedSubtopic?.sp_code==="1.3.1" && selectedSubtopic?.subtopic_name==="Tulis 11 hingga 20" && (
+            <button type="button" disabled={!!generatingKey} className="min-h-11 rounded-xl border border-teal-800 bg-white px-3 text-sm font-semibold text-teal-900"
+              onClick={()=>{
+                const reviewed=normalizeGeneratedLesson({lesson:{metadata:{title:"Misi Label Suku Penyu"},blocks:buildTulisDraft(reviewedWritingPlan)}}, selectedSubtopic);
+                handleActiveLessonChange(reviewed);
+                setWorkspaceView("preview");
+              }}>Buka draf Tulis 11 hingga 20 yang disemak</button>
+          )}
           {studioMode === "library" && selectedSubtopic?.year === "Tahun 1" &&
             selectedSubtopic?.subtopic_name?.trim().toLowerCase() === "kenali sifar" && (
               <div className="rounded-xl border border-[#DEE3D8] bg-white px-4 py-3">
