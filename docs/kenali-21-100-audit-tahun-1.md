@@ -19,3 +19,8 @@ Lulus ketepatan matematik dan sesuai untuk semakan guru. Belum sedia diterbitkan
 - Dua paparan 100 menerangkan perubahan jumlah selepas tambah satu, kemudian jumlah kekal sama selepas mengumpulkan sepuluh. Paparan fizikal sebelum/selepas disemak: 9 dulang + 10 benih → 10 dulang + 0 benih.
 - Draf dikurasi tanpa janaan semula; 57 dipindahkan ke teras dan 28 ke pilihan. Prompt dan pengesah menuntut satu nombor 31–98 yang bukan gandaan sepuluh dalam teras. Pilihan 38/83/80 diuji, corak salah merujuk terbalik dan tertinggal benih. Pada pratonton telefon 390 px, pilihan jawapan satu lajur dan tiada limpahan pada kawasan yang diuji.
 - Ulang uji semua 10 soalan hingga “Misi selesai!”. Belum disimpan sebagai LessonVersion atau diterbitkan; audio Leda dan kefahaman murid sebenar belum disahkan.
+
+## Kad imbas: elakkan jawapan terdedah semasa membilang
+- Untuk sebarang kad kiraan StudyQuest, permukaan rajah tidak boleh menjadi butang buka jawapan. Ketik dulang/benih untuk menambah atau membuang tanda ✓ pilihan. Jangan wajibkan tanda pada semua objek sebelum semak.
+- Butang Lihat jawapan berasingan di bawah rajah, selebar kad pada skrin sempit dan sejajar kanan pada ruang lebar. Belakang memaparkan angka dan perkataan; Kira semula mengosongkan tanda dan menyembunyikan jawapan. Tiada mini game ditambah.
+- Ujian di pratonton: telefon 390×844, komputer 1280×800. Menanda dua objek melalui klik dan papan kekunci tidak memusing kad; jawapan belum berada dalam paparan. Hanya Lihat jawapan menunjukkan jawapan dan memindahkan fokus. Kira semula berjaya. Saiz muka kad telefon sama sebelum dan selepas (310×238). Empat kad boleh dilalui hingga Soalan 1 pengukuhan. Ujian automatik, lint dan binaan lulus. Perubahan ini belum diterbitkan.
