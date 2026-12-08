@@ -13,3 +13,10 @@ Gunakan Kenali Sifar sebagai rujukan aliran, bukan kandungan bagi semua subtopik
 ## Kenali 1 hingga 10: Bilang, Sebut, Padan
 Rujukan: Buku Teks Matematik Tahun 1 SK Jilid 1, [m.s.5](https://fliphtml5.com/uctwc/heni/Matematik_Tahun_1_SK_Jilid_1/14/) dan [m.s.6](https://fliphtml5.com/uctwc/heni/Matematik_Tahun_1_SK_Jilid_1/15/).
 Objektif: kira objek satu demi satu, sebut jumlah, padankan angka dan perkataan 1 hingga 10. Perbandingan, >/<, sifar dan operasi dikhususkan kepada subtopik lain. Revisi guru membentuk versi baharu tanpa menulis ganti draf awal. Binaan ini ialah pratonton draf tanpa rekod murid atau penjanaan audio; paparan murid sebenar belum disahkan.
+
+### Kenali 1 hingga 10 — murid belum boleh membilang atau membaca
+- Cerita memperkenalkan Suku dan satu tugasan. Ilustrasi membuka cerita, bukan objek untuk dinilai.
+- Guru tunjuk dahulu: tiga guli, satu ketikan pada satu masa. Murid menyebut nombor yang muncul. Selepas contoh, murid mengikuti guli yang ditanda untuk kumpulan enam dan sepuluh. Nombor terakhir ialah jumlah. Jangan papar jumlah sebelum selesai membilang.
+- Cuba sendiri: tanda guli tanpa paparan angka jawapan, pilih angka, beri petunjuk jika tersalah. Kad imbas menunjukkan objek dahulu, kemudian angka, perkataan dan sebutan pada belah belakang.
+- Pengukuhan: sebut arahan, pilihan yang sesuai, dan penerangan. Untuk padanan sebutan dengan angka, jangan membacakan angka pilihan sehingga jawapan diberi. Apabila menguji nama angka, jangan sebut angka sasaran dalam arahan. Butang seterusnya dikekalkan untuk murid mengulang atau meneliti maklum balas mengikut rentak mereka.
+- Admin menjana Leda mengikut draf dan menyimpan klip; paparan tidak menjana audio. Semak kiraan klip, dengar sebutan satu hingga sepuluh dan uji semua peralihan sebelum menerbitkan.

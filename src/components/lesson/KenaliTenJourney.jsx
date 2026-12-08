@@ -112,7 +112,7 @@ export default function KenaliTenJourney({lesson}) {
     {stage===1&&<>
       <p className="font-bold text-teal-900">Kumpulan {step+1} daripada 3</p>
       <h3 className="text-xl font-extrabold">{example?"Lihat contoh Suku":"Kira bersama Suku"}</h3>
-      <p className="text-lg">{example?"Ketik Kira satu lagi. Ikut Suku sebut nombor.":TEN_COPY.guided}</p>
+      <p className="text-lg">{example?"Ketik Kira satu lagi. Sebut nombor yang muncul.":(enabled&&urls.guided?TEN_COPY.guided:"Ketik guli yang bercahaya. Sebut nombor yang muncul.")}</p>
       {example?<Marbles count={count} marks={marks} showLabels/>:
         <Marbles count={count} marks={marks} onMark={i=>mark(i,true)} ordered showLabels/>}
       {marks.length>0&&<div role="status" className="rounded-2xl bg-teal-50 p-3">
@@ -136,7 +136,7 @@ export default function KenaliTenJourney({lesson}) {
     {stage===3&&flashes[flash]&&<>
       <p className="font-bold text-teal-900">Kad {flash+1} daripada {flashes.length}</p>
       <p className="text-lg">Berapa biji guli? Ketik kad untuk lihat jawapan.</p>
-      <button aria-pressed={flipped} className={outline+" block w-full space-y-2 bg-teal-50 text-left motion-safe:transition-colors"}
+      <button aria-pressed={flipped} aria-label={flipped?"Lihat gambar semula":"Pusing kad untuk lihat jawapan"} className={outline+" block w-full space-y-2 bg-teal-50 text-left motion-safe:transition-colors"}
         onClick={()=>{setFlipped(!flipped);play(flipped?"flash-front":"total-"+flashes[flash].count)}}>
         {flipped?<><span className="block">Jumlah guli</span><span className="block text-3xl">{flashes[flash].count} · {NUMBER_WORDS[flashes[flash].count]}</span><span className="block text-sm">Ketik untuk lihat gambar semula</span></>:
         <span className="grid max-w-md grid-cols-5 gap-2 rounded-xl bg-white p-2" aria-label="Guli pada kad">{Array.from({length:flashes[flash].count},(_,i)=><span key={i} role="img" aria-label="Sebiji guli" className="mx-auto size-7 rounded-full border-2 border-teal-800 bg-teal-400"/>)}</span>}

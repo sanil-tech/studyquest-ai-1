@@ -33,10 +33,13 @@ export function tenAudioScripts(blocks) {
   const rows=get("KNOWLEDGE_CHECK").questions;
   if (!Array.isArray(rows)||rows.length!==10) return null;
   const scripts={...TEN_COPY};
+  const practice=get("INTERACTIVE_PRACTICE").seed_data?.pairs || [];
+  const flash=get("KEY_TAKEAWAY").flashcards || [];
+  const totals=new Set([3,6,10,...flash.map(card=>card.count)]);
   NUMBER_WORDS.slice(1).forEach((word,i)=>{
-    scripts["number-"+(i+1)] = word+".";
-    scripts["total-"+(i+1)] = "Ada "+word+" biji guli. Kita sebut "+word+".";
-    scripts["correct-"+(i+1)] = "Betul. Jawapannya "+word+".";
+    if(i<9) scripts["number-"+(i+1)] = word+".";
+    if(totals.has(i+1)) scripts["total-"+(i+1)] = "Ada "+word+" biji guli. Kita sebut "+word+".";
+    if(practice.some(card=>card.count===i+1)) scripts["correct-"+(i+1)] = "Betul. Jawapannya "+word+".";
   });
   for(const [i,q] of rows.entries()) {
     if(!Array.isArray(q.options)||q.options.length!==4||q.options.some(o=>!NUMBER_WORDS.slice(1).includes(o)&&!/^(10|[1-9])$/.test(o))||

@@ -24,7 +24,7 @@ test("Leda quiz reads options unless reading digits would solve the question",as
   assert.match(strings["question-2"],/lapan/);
   assert.doesNotMatch(strings["question-2"],/A\.|B\.|C\.|D\./);
   assert.match(strings["answer-2"],/lapan/);
-  assert.match(strings["number-10"],/sepuluh/);
+  assert.match(strings["total-10"],/sepuluh/);
   assert.equal(plan["number-1"].length,64);
   assert.equal(await tenAudioPlan(input.blocks),null);
   assert.deepEqual(await tenAudioPlan(lesson.blocks.map(b=>({block_type:b.block_type,payload:JSON.stringify(b.content)}))),plan);
