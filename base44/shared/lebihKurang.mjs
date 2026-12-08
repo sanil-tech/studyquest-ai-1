@@ -37,7 +37,7 @@ export function buildBandingDraft(input){
     block("WORKED_EXAMPLE",{line:{a:46,b:47,min:44,max:50}}),
     block("INTERACTIVE_PRACTICE",{question:bandingQuestion({a:61,b:59,format:"kurang"})}),
     block("KNOWLEDGE_CHECK",{questions:items.map(bandingQuestion),core:5}),
-    block("KEY_TAKEAWAY",{text:"Bandingkan puluh dahulu. Jika sama, bandingkan sa. Sebut lebih daripada atau kurang daripada."}),
+    block("KEY_TAKEAWAY",{text:"Jika satu nombor ialah 100, lihat tempat ratus dahulu. Untuk nombor dua digit, bandingkan puluh; jika sama, bandingkan sa. Sebut lebih daripada atau kurang daripada."}),
     block("MISSION_COMPLETE",{text:"Syabas! Kamu boleh pilih bekalan benih yang sesuai untuk batas kebun."})
   ];
 }
