@@ -2,6 +2,7 @@ import { isTenDraft } from "../../base44/shared/studioSubtopicDraft.mjs";
 import { TEN_AI_SPEC, prepareTenLesson, readTenQuizSpecs } from "../../base44/shared/kenaliTenLearning.mjs";
 import { ZERO_CAPSTONE, ZERO_PRACTICE_R2, ZERO_FLASH_R2, ZERO_SUMMARY, ZERO_MISSION_QUESTION, ZERO_QUESTIONS_R2 } from "../../base44/shared/kenaliSifarLessonReview.mjs";
 import { KENALI_SIFAR_TEROKA } from "../../base44/shared/kenaliSifarTerokaReview.mjs";
+import { prepareZeroQuestionBank } from "../lib/prepareZeroQuestionBank.js";
 import { validateKenaliSifarDraft, validateKenaliSifarQuestionBank } from "../lib/kenaliSifarDraftValidation.js";
 import { normalizeKenaliSifarPracticeSeed } from "../lib/kenaliSifarPublishedJourney.js";
 // src/services/aiContentFiller.js
@@ -1897,7 +1898,6 @@ export async function generateLesson({
 async function generateValidatedKenaliSifar(shell) {
   const basePrompt = buildContentFillPrompt(shell.metadata);
   let prompt = basePrompt;
-  let repairBase = null;
   let lastErrors = [];
   const trace = { attempts: 0, raw_question_counts: [], repair_used: false, provider: null };
 
@@ -1911,20 +1911,15 @@ async function generateValidatedKenaliSifar(shell) {
     } else {
       const rawQs = generated.content?.quiz?.questions;
       trace.raw_question_counts.push(Array.isArray(rawQs) ? rawQs.length : 0);
-      const candidate = repairBase
-        ? { ...repairBase, quiz: generated.content.quiz }
-        : generated.content;
-      const rawBank = validateKenaliSifarQuestionBank(candidate.quiz?.questions);
-      if (!rawBank.valid) {
-        // The general merger normalizes indices to zero; reject bad raw answers before it can hide them.
-        lastErrors = rawBank.errors;
-        if (!repairBase &&
-            ["learning_objective", "concept_cpa", "worked_example", "practice", "key_takeaway", "celebration"]
-              .every((key) => candidate[key] && typeof candidate[key] === "object")) {
-          repairBase = candidate;
-        }
+      const candidate = generated.content;
+      const prepared = prepareZeroQuestionBank(candidate.quiz?.questions);
+      trace.reviewed_questions = prepared.reviewedCount;
+      trace.ai_text_questions = prepared.aiTextCount;
+      const checked = validateKenaliSifarQuestionBank(prepared.questions, {revised:true});
+      if (!checked.valid) {
+        lastErrors = checked.errors;
       } else {
-        const filledShell = mergeContentIntoShell(shell, candidate);
+        const filledShell = mergeContentIntoShell(shell, {...candidate, quiz:{...candidate.quiz,questions:prepared.questions}});
         filledShell.is_fallback = false;
         filledShell.ai_provider = generated.provider;
         if (filledShell.blocks?.[7]?.content) {
@@ -1953,15 +1948,9 @@ async function generateValidatedKenaliSifar(shell) {
 
     if (attempt < 2) {
       const diagnostics = lastErrors.slice(0, 6).join(" ");
-      if (repairBase) {
-        trace.repair_used = true;
-        prompt = buildKenaliSifarQuizRepairPrompt(diagnostics);
-      } else {
-        prompt =
-          basePrompt +
-          "\n\nSEMAKAN PERCUBAAN SEBELUMNYA GAGAL. Jana semula satu objek JSON lengkap dengan semua 8 blok. Utamakan tepat 10 soalan sebenar (5 pengukuhan utama + 5 Laluan Rahsia), berbeza, dengan empat pilihan unik dan indeks jawapan integer 0 hingga 3. Baiki perkara berikut: " +
-          diagnostics;
-      }
+      trace.repair_used = true;
+      prompt = basePrompt +
+        "\n\nSEMAKAN DRAF GAGAL. Jana satu objek JSON lengkap. Lengkapkan blok nota yang berikut: " + diagnostics;
     }
   }
 
@@ -1998,7 +1987,12 @@ export async function regenerateKenaliSifarQuestionBankOnly(lesson, diagnostics 
         ? prompt
         : buildKenaliSifarQuizRepairPrompt(lastErrors.slice(0, 6).join(" "));
     const generated = await callLLMForContent(metadata, repairPrompt);
-    const rawQuestions = generated?.content?.quiz?.questions;
+    if (!generated?.content) {
+      lastErrors = ["Penjana AI tidak memulangkan data."];
+      continue;
+    }
+    const prepared = prepareZeroQuestionBank(generated.content.quiz?.questions);
+    const rawQuestions = prepared.questions;
     const check = validateKenaliSifarQuestionBank(rawQuestions, { revised:true });
     if (check.valid) {
       const updated = JSON.parse(JSON.stringify(lesson));
@@ -2026,6 +2020,8 @@ export async function regenerateKenaliSifarQuestionBankOnly(lesson, diagnostics 
         success: true,
         lesson: updated,
         question_count: normalizedQuestions.length,
+        reviewed_count: prepared.reviewedCount,
+        ai_text_count: prepared.aiTextCount,
         provider: generated.provider,
       };
     }
