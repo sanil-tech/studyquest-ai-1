@@ -143,21 +143,25 @@ test("reinforcement advances only if choice is correct and feedback has finished
   const effect = source.slice(source.indexOf('  useEffect(() => {\n    if (stage !== 4 || score !== undefined || !quizCorrect'), source.indexOf('  const finish = async () =>'));
   const simulate = (overrides = {}) => {
     assert.ok(effect.length > 100);
-    let timer, moved = 0;
+    let timer, moved = 0, result;
     const env = { useEffect: fn => fn(), stage:4, score:undefined, quizCorrect:true,
       feedbackPending:false, quizSpeaking:false, finished:false, quizIndex:0, questions:[{},{},{}],
-      answeredScore:null, answers:{}, round:"core", isAdminPreview:true, onMistake:undefined,
+      answeredScore:null, round:"core",
+      setResults: update => { result = update({}).core; },
       quizSolved:{current:true}, setQuizChoice:()=>{}, setQuizIndex:()=>moved++,
       document:{hidden:false,addEventListener(){},removeEventListener(){}}, QUIZ_FEEDBACK_DELAY:1800,
       window:{clearTimeout(){timer=undefined;},setTimeout(fn){timer=fn;return fn;}}, ...overrides };
     vm.runInNewContext(effect, env);
     timer?.();
-    return moved;
+    return { moved, result };
   };
-  assert.equal(simulate({quizCorrect:false}), 0);
-  assert.equal(simulate({feedbackPending:true}), 0);
-  assert.equal(simulate({quizSpeaking:true}), 0);
-  assert.equal(simulate(), 1);
+  assert.equal(simulate({quizCorrect:false}).moved, 0);
+  assert.equal(simulate({feedbackPending:true}).moved, 0);
+  assert.equal(simulate({quizSpeaking:true}).moved, 0);
+  assert.equal(simulate().moved, 1);
+  // Real pupil finishes after correcting a mistake: retain first-attempt
+  // score and render the result, without relying on a generic tutor callback.
+  assert.equal(simulate({questions:[{},{},{},{},{}],quizIndex:4,answeredScore:4}).result, 4);
 });
 
 test("flashcard tap reveals the answer and plays that stored face at the flip midpoint", () => {
