@@ -674,10 +674,10 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
           <img src={sukuPenyu} width="64" height="64" alt="" className="size-16 shrink-0 rounded-2xl object-cover" />
           <div>
             <p className="text-sm font-semibold text-[#0F5132]">Suku Penyu</p>
-            <h3 id="kenali-sifar-welcome" className="text-xl font-bold">Sedia untuk misi pertama?</h3>
+            <h3 id="kenali-sifar-welcome" className="text-xl font-bold">Jom lihat dua bakul!</h3>
           </div>
         </div>
-        <p>Jom ikut Suku Penyu ke beranda dan kenali maksud sifar.</p>
+        <p>Mari ikut Suku Penyu ke beranda.</p>
         <Button type="button" className={primary} onClick={startJourney}>Mula pengembaraan</Button>
       </section>}
 
@@ -686,9 +686,8 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
           alt="Dua bakul di atas meja. Di kiri, bakul Aina dengan lima epal merah. Di kanan, dasar anyaman bakul Adam kelihatan." />
         <Guide title="Misi di beranda"
           cue={"Hai, " + studentName + "! " + missionGuide + " " + openingText}>
-          {published?.objective && <p className="rounded-xl bg-[#F4F6F0] p-3 text-sm"><strong>Matlamat hari ini:</strong> {published.objective}</p>}
           <p className="text-lg font-bold">{openingQuestion}</p>
-          {!checkedOpening && <div className="grid grid-cols-3 gap-2" role="group" aria-label={openingQuestion}>
+          {!checkedOpening && <div className={"grid gap-2 " + (guidedMission ? "grid-cols-2" : "grid-cols-3")} role="group" aria-label={openingQuestion}>
             {(guidedMission ? [1,0] : [1,0,5]).map(value => <Option key={value} label={guidedMission ? (value ? "Ada epal" : "Tiada epal") : String(value)} selected={openingAnswer === value} onClick={() => chooseOpening(value)} />)}
           </div>}
           {clue && <p role="status" className="rounded-xl bg-[#FFF1D8] p-3">Cuba lagi. Lihat bakul Adam di sebelah kanan. Ada epal di dalamnya?</p>}
@@ -843,6 +842,12 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
           <h3 className="flex items-center gap-2 text-xl font-bold"><CheckCircle2 className="size-6 text-[#0F5132]" />{round === "core" ? "Pengukuhan selesai" : "Laluan Rahsia selesai"}</h3>
           <p role="status">{score} daripada {questions.length} betul pada cubaan pertama.</p>
           <p className="text-sm text-[#405A4D]">{round === "core" ? "Maklum balas latihan sahaja. Tiada penilaian TP." : "Hasil pengukuhan tidak berubah. Syiling dan XP bonus belum diaktifkan."}</p>
+          {round === "core" && published?.objective && (
+            <div className="rounded-xl bg-[#E6F7E9] p-3">
+              <p className="text-sm font-semibold text-[#0F5132]">Semak diri</p>
+              <p>{published.objective}</p>
+            </div>
+          )}
           <ol className="space-y-2">{questions.map(q => <li key={q.id} className="rounded-xl bg-[#F4F6F0] p-3">
             <p className="font-semibold">{q.prompt}</p>
             <p>{answers[q.id] === q.correct ? "Betul. " : "Jawapan yang betul: " + q.choices[q.correct] + ". "}{q.feedback}</p>
