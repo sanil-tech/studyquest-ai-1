@@ -78,6 +78,7 @@ export default function KenaliTwentyJourney({lesson, preview=true}) {
     </>}
     {(stage===1||stage===2)&&current&&<>
       <p className="text-lg">{stage===1?"Ketik guli dalam bingkai. Sebut nombor yang muncul.":"Ketik guli dalam bingkai, satu demi satu."}</p>
+      {stage===1&&<p className="rounded-xl bg-amber-50 p-3 font-semibold">Bekas pertama ada 10 guli. Di bekas kedua, sambung bilang 11, 12 dan seterusnya. Jangan mula semula daripada 1.</p>}
       <Trays groups={current.groups} picked={picked} labels={stage===1} mark={i=>P(v=>markTwenty(v,i,current.number))}/>
       {picked.length===10&&<p role="status" className="font-bold">Sudah ada 10. Sekarang bilang guli di bekas kedua.</p>}
       {picked.length===current.number&&<>
