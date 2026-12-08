@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useId, useRef, useState } from "react";
 import { modelHundred, regroupNinetyNine, makeHundredQuestions } from "../../../base44/shared/kenaliHundred.mjs";
 import storyImage from "@/assets/images/kenali-21-100-bekalan-benih.webp";
 import "./kenaliHundred.css";
@@ -10,13 +10,25 @@ const list=n=>Array.from({length:n},(_,i)=>i);
 function Dulang({counted=false}){
   return <span aria-hidden="true" className={counted?"kh-tray kh-counted":"kh-tray"}>{list(10).map(i=><i key={i}/>)}</span>;
 }
-function Board({trays,loose,interactive=false,trayCount=0,seedCount=0,onTray,onSeed}){
+function Board({trays,loose,interactive=false,trayCount=0,seedCount=0,onTray,onSeed,marks}){
   return <div className="space-y-3 rounded-2xl border border-amber-200 bg-amber-50 p-3">
     <div><p className="mb-1 font-bold text-emerald-950">Dulang penuh</p><div className="kh-trays">
-      {list(trays).map(i=>interactive?<button key={i} type="button" className="kh-piece" aria-label={"Kira dulang "+(i+1)} aria-pressed={i<trayCount} onClick={()=>onTray(i)}><Dulang counted={i<trayCount}/>{i<trayCount?<span className="kh-checked" aria-hidden="true">✓</span>:i===trayCount?<span className="kh-next" aria-hidden="true">→</span>:null}</button>:<Dulang key={i}/>)}
+      {list(trays).map(i=>{
+        if(!interactive)return <Dulang key={i}/>;
+        const checked=marks?marks.has("tray"+i):i<trayCount;
+        return <button key={i} type="button" className="kh-piece" aria-label={(marks?"Tanda dulang ":"Kira dulang ")+(i+1)} aria-pressed={checked} onClick={()=>onTray(i)}>
+          <Dulang counted={checked}/>{checked?<span className="kh-checked" aria-hidden="true">✓</span>:!marks&&i===trayCount?<span className="kh-next" aria-hidden="true">→</span>:null}
+        </button>;
+      })}
     </div>{!interactive&&<span className="sr-only">{trays} dulang. Sepuluh benih setiap dulang.</span>}</div>
     <div className="border-t border-amber-200 pt-2"><p className="mb-1 font-bold text-emerald-950">Benih di luar dulang</p><div className="kh-seeds">
-      {loose?list(loose).map(i=>interactive?<button key={i} type="button" className={i<seedCount?"kh-seed kh-counted":"kh-seed"} aria-label={"Kira benih di luar dulang "+(i+1)} aria-pressed={i<seedCount} onClick={()=>onSeed(i)}><span aria-hidden="true"/>{i<seedCount?<strong className="kh-checked" aria-hidden="true">✓</strong>:trayCount===trays&&i===seedCount?<strong className="kh-next" aria-hidden="true">→</strong>:null}</button>:<span aria-hidden="true" key={i} className="kh-seed"><span/></span>):<p>Tiada.</p>}
+      {loose?list(loose).map(i=>{
+        if(!interactive)return <span aria-hidden="true" key={i} className="kh-seed"><span/></span>;
+        const checked=marks?marks.has("seed"+i):i<seedCount;
+        return <button key={i} type="button" className={checked?"kh-seed kh-counted":"kh-seed"} aria-label={(marks?"Tanda benih ":"Kira benih di luar dulang ")+(i+1)} aria-pressed={checked} onClick={()=>onSeed(i)}>
+          <span aria-hidden="true"/>{checked?<strong className="kh-checked" aria-hidden="true">✓</strong>:!marks&&trayCount===trays&&i===seedCount?<strong className="kh-next" aria-hidden="true">→</strong>:null}
+        </button>;
+      }):<p>Tiada.</p>}
     </div>{!interactive&&loose>0&&<span className="sr-only">{loose} benih di luar dulang.</span>}</div>
   </div>;
 }
@@ -66,20 +78,44 @@ function PickNumber({q,onNext,nextLabel}){
 }
 function Flash({number,onNext,last}){
   const [flipped,F]=useState(false);
+  const [marks,M]=useState(()=>new Set());
+  const answerId=useId();
+  const answerRef=useRef(null), revealRef=useRef(null), retrying=useRef(false);
   const m=modelHundred(number);
-  return <div className="space-y-3">
-    <p>Bilang benih. Sebut nombornya. Kemudian ketik kad untuk semak.</p>
+  useEffect(()=>{
+    if(flipped)answerRef.current?.focus();
+    else if(retrying.current){revealRef.current?.focus();retrying.current=false;}
+  },[flipped]);
+  const mark=(id)=>M(current=>{
+    const next=new Set(current);
+    if(next.has(id))next.delete(id);
+    else next.add(id);
+    return next;
+  });
+  return <div className="kh-flash space-y-3">
+    <div className="space-y-1">
+      <p className="font-bold">{flipped?"Bandingkan dengan nombor yang kamu sebut.":"Bilang dulang penuh, kemudian benih di luar. Sebut nombornya."}</p>
+      <p className="text-sm text-slate-700">{flipped?"Kamu boleh cuba semula atau teruskan.":"Ketik dulang atau benih untuk menanda ✓ jika perlu."}</p>
+    </div>
     <div className="kh-flip" data-flipped={flipped}>
       <div className="kh-flip-inner">
-        <button className="kh-face rounded-2xl border-2 border-emerald-700 text-start focus-visible:outline" type="button" onClick={()=>F(true)} disabled={flipped} aria-hidden={flipped}>
-          <Board {...m}/><span className="block p-3 text-center font-bold text-emerald-900">Ketik kad untuk semak</span></button>
-        <div className="kh-face kh-back rounded-2xl bg-emerald-800 p-4 text-center text-white" aria-hidden={!flipped}>
-          <strong className="text-4xl">{m.number}</strong><p className="text-xl">{m.word}</p>
+        <div className="kh-face" aria-hidden={flipped} inert={flipped?"":undefined}>
+          <Board {...m} interactive marks={marks} onTray={i=>mark("tray"+i)} onSeed={i=>mark("seed"+i)}/>
+        </div>
+        <div id={answerId} className="kh-face kh-back rounded-2xl bg-emerald-800 p-4 text-center text-white" aria-hidden={!flipped}>
+          {flipped&&<div ref={answerRef} tabIndex={-1} className="space-y-2">
+            <span className="inline-block rounded-full bg-emerald-100 px-3 py-1 text-sm font-bold text-emerald-950">Jawapan</span>
+            <strong className="block text-5xl tabular-nums">{m.number}</strong>
+            <p className="text-xl font-bold">{m.word}</p>
+          </div>}
         </div>
       </div>
     </div>
-    <div role="status" className="sr-only">{flipped?m.word:""}</div>
-    {flipped&&<button className={main} onClick={onNext}>{last?"Mula pengukuhan":"Kad seterusnya"}</button>}
+    <div className="kh-flash-actions">
+      {flipped?<><button className={main} type="button" onClick={onNext}>{last?"Mula pengukuhan":"Kad seterusnya"}</button>
+        <button className={soft} type="button" onClick={()=>{retrying.current=true;M(new Set());F(false);}}>Kira semula</button></>:
+        <button ref={revealRef} className={main} type="button" aria-controls={answerId} onClick={()=>F(true)}>Lihat jawapan</button>}
+    </div>
   </div>;
 }
 const independent={...modelHundred(42),instruction:"Bilang dulang penuh, kemudian bilang benih di luar. Pilih angka.",options:["24","40","42"],correctIndex:2,hint:"Kira empat dulang sepuluh-sepuluh. Kemudian kira benih di luar."};
