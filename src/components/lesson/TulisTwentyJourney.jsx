@@ -1,4 +1,5 @@
 import React, { useEffect, useId, useRef, useState } from "react";
+import { Check, Compass, Flag, Layers, PencilLine, Sparkles } from "lucide-react";
 import storyImage from "@/assets/images/tulis-11-20-storybook.webp";
 import { checkWriting } from "../../../base44/shared/tulisTwenty.mjs";
 
@@ -77,6 +78,29 @@ const secondary="min-h-11 rounded-xl border border-teal-800 px-4 py-2 font-semib
 const stages=[0,1,2,2,3,4];
 const titles=["Misi","Teroka","Cuba","Ingat","Pengukuhan"];
 
+const trailIcons=[Flag,Compass,PencilLine,Layers,Sparkles];
+function WritingTrail({stage,done}){
+  return <nav aria-label="Jejak Suku" className="sq-writing-trail">
+    <div className="sq-writing-trail-header">
+      <div><p className="sq-writing-trail-title">Jejak Suku</p><p className="sq-writing-trail-current">{done?"Misi selesai!":"Kamu di sini: "+titles[stage]}</p></div>
+      <span className="sq-writing-trail-count">{stage+1} / {titles.length}</span>
+    </div>
+    <ol className="sq-writing-trail-list">
+      {titles.map((title,i)=>{
+        const completed=done||i<stage;
+        const here=!done&&i===stage;
+        const Icon=completed?Check:trailIcons[i];
+        return <li key={title} aria-current={here?"step":undefined} className="sq-writing-stop" data-status={completed?"done":here?"here":"later"}>
+          <span className="sq-writing-stop-icon"><Icon size={18} aria-hidden="true"/></span>
+          <span className="sq-writing-stop-label">{title}</span>
+          <span className="sr-only">{completed?", selesai":here?", langkah semasa":", belum tiba"}</span>
+        </li>;
+      })}
+    </ol>
+  </nav>;
+}
+
+
 function WritingBox({question,onNext,nextLabel="Seterusnya"}){
   const id=useId();
   const nextRef=useRef(null);
@@ -146,11 +170,7 @@ export default function TulisTwentyJourney({blocks}){
     <h2 tabIndex={-1} ref={heading} className="break-words text-2xl font-extrabold">{step===-1?data(0).title:done?"Pengembaraan selesai":titles[stages[step]]}</h2>
     </header>
     <div className="sq-tulis-body space-y-4 p-4">
-    {step>=0&&<nav aria-label="Jejak Suku" className="rounded-xl border border-teal-200 bg-white p-3">
-      <p className="font-semibold">Jejak Suku · {stages[step]+1} / 5</p>
-      <ol className="mt-2 flex flex-wrap gap-2 text-sm">{titles.map((title,i)=>
-        <li key={title} aria-current={i===stages[step]?"step":undefined} className={i===stages[step]?"rounded-full bg-teal-800 px-3 py-1 font-bold text-white":"rounded-full bg-teal-50 px-3 py-1 text-teal-950"}>{i+1}. {title}</li>)}</ol>
-    </nav>}
+    {step>=0&&<WritingTrail stage={stages[step]} done={done}/>}
     {step===-1&&<div className="sq-tulis-hero">
       <img src={storyImage} alt="Suku Penyu melihat kertas label dan meletakkan hujung pensel padanya." width="1080" height="720" className="sq-tulis-hero-image" />
       <div className="sq-tulis-hero-copy">
