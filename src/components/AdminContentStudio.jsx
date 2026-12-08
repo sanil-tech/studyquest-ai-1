@@ -6,6 +6,7 @@
 
 import React, { useState, useMemo, useEffect, useRef } from "react";
 import TulisTwentyJourney from "@/components/lesson/TulisTwentyJourney";
+import TulisTwentyDraftPanel from "@/components/admin/TulisTwentyDraftPanel";
 import { isTulisTwenty, readTulisDraft, buildTulisDraft } from "../../base44/shared/tulisTwenty.mjs";
 import reviewedWritingPlan from "@/data/tulis-11-20-draf-disemak.json";
 import { useNavigate } from "react-router-dom";
@@ -1709,7 +1710,7 @@ export default function AdminContentStudio() {
                 </section>
               )}
 
-              {isWritingTwenty ? (writingBlocks ? <TulisTwentyJourney key={activeLesson.id} blocks={writingBlocks}/> :
+              {isWritingTwenty ? (writingBlocks ? <><TulisTwentyDraftPanel lesson={activeLesson} onOpen={opened=>setActiveLesson(current=>({...current,...opened}))}/><TulisTwentyJourney key={activeLesson.id} blocks={writingBlocks}/></> :
                 <p role="status">Draf tulisan tidak sepadan dengan pelan yang disemak. Pilih Jana Variasi AI sebelum pratonton.</p>) : workspaceView === "editor" ? (
                 <InteractiveLessonEditor
                   lesson={activeLesson}
