@@ -68,7 +68,8 @@ function PaperMission(){
 
 const primary="min-h-11 rounded-xl bg-teal-800 px-4 py-2 font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";
 const secondary="min-h-11 rounded-xl border border-teal-800 px-4 py-2 font-semibold text-teal-950 focus-visible:outline";
-const titles=["Cerita","Tulis bersama","Cuba sendiri","Cuba di kertas","Kad imbas","Pengukuhan"];
+const stages=[0,1,2,2,3,4];
+const titles=["Misi","Teroka","Cuba","Ingat","Pengukuhan"];
 
 function WritingBox({question,onNext,nextLabel="Seterusnya"}){
   const id=useId();
@@ -114,18 +115,22 @@ export default function TulisTwentyJourney({blocks}){
   return <section aria-label="Pratonton Tulis 11 hingga 20" className="sq-tulis min-w-0 rounded-3xl border border-teal-200 bg-[#f9faf1] text-slate-950">
     <header className="sq-tulis-header space-y-2 rounded-t-3xl bg-teal-950 p-4 text-white">
     <p className="text-sm font-semibold text-teal-100">Tulis 11 hingga 20 · Suku Penyu</p>
-    <h2 tabIndex={-1} ref={heading} className="break-words text-2xl font-extrabold">{step===-1?data(0).title:done?"Pengembaraan selesai":titles[step]}</h2>
-    {step>=0&&<><p className="text-sm text-teal-100">Langkah {step+1} daripada 6</p><div aria-hidden="true" className="grid grid-cols-6 gap-1">{titles.map((label,i)=><span key={label} className={i<=step?"h-1.5 rounded-full bg-amber-300":"h-1.5 rounded-full bg-teal-700"}/>)}</div></>}
+    <h2 tabIndex={-1} ref={heading} className="break-words text-2xl font-extrabold">{step===-1?data(0).title:done?"Pengembaraan selesai":titles[stages[step]]}</h2>
     </header>
     <div className="sq-tulis-body space-y-4 p-4">
-    {step===-1&&next("Mula pengembaraan",()=>go(0))}
+    {step>=0&&<nav aria-label="Jejak Suku" className="rounded-xl border border-teal-200 bg-white p-3">
+      <p className="font-semibold">Jejak Suku · {stages[step]+1} / 5</p>
+      <ol className="mt-2 flex flex-wrap gap-2 text-sm">{titles.map((title,i)=>
+        <li key={title} aria-current={i===stages[step]?"step":undefined} className={i===stages[step]?"rounded-full bg-teal-800 px-3 py-1 font-bold text-white":"rounded-full bg-teal-50 px-3 py-1 text-teal-950"}>{i+1}. {title}</li>)}</ol>
+    </nav>}
+    {step===-1&&<><p className="text-lg">Hai, saya Suku Penyu. Jom tulis label untuk bekas guli!</p>{next("Mula pengembaraan",()=>go(0))}</>}
     {step===0&&<div className="sq-tulis-story">
       <img src={storyImage} alt="Suku Penyu melihat kertas label dan meletakkan hujung pensel padanya." width="1080" height="720" className="h-auto w-full rounded-2xl" />
       <div className="space-y-3"><p className="text-lg font-semibold">“Bekas guli belum berlabel. Tolong Suku tulis jumlah guli dalam angka dan perkataan!”</p>
       {next("Jom tulis label",()=>go(1))}</div>
     </div>}
     {step===1&&<>
-      <p>Lihat cara menulis nombor ini.</p>
+      <h3 className="text-lg font-bold">Tulis bersama Suku</h3><p>Lihat cara menulis nombor ini dalam angka dan perkataan.</p>
       <p className="text-2xl font-bold">{data(2).models[index].number} · {data(2).models[index].word}</p>
       {index===0?<><StrokeModel/><p>Mulakan pada titik jingga. Tulis 1 dahulu, kemudian 3.</p><p>Tulis tiga. Tinggalkan satu ruang. Tulis belas.</p></>:
         <p>{index===1?"Sebelas ditulis sebagai satu perkataan.":"Dua puluh ditulis sebagai dua perkataan, tanpa belas."}</p>}
@@ -133,7 +138,7 @@ export default function TulisTwentyJourney({blocks}){
     </>}
     {step===2&&<WritingBox key={"try"+index} question={data(4).examples[index]} onNext={()=>index===0?go(2,1):go(3)} nextLabel={index===0?"Latihan seterusnya":"Tulis di kertas"}/>}
     {step===3&&<div className="space-y-3">
-      <p>Ini percubaan satu nombor sahaja. Kamu boleh teruskan jika tiada kertas sekarang.</p>
+      <h3 className="text-lg font-bold">Cuba di kertas</h3><p>Tulis satu nombor sahaja. Jika tiada kertas, teruskan ke kad imbas.</p>
       <p>Tulis <strong>{data(3).paper.digit}</strong> pada kertas. Di bawahnya, tulis <strong>{data(3).paper.word}</strong>.</p>
       {!seen?next("Lihat contoh",()=>V(true)):<>
         <div className="rounded-xl bg-teal-50 p-4"><p className="text-3xl font-bold">{data(3).paper.digit}</p><p className="text-xl font-bold">{data(3).paper.word}</p></div>
