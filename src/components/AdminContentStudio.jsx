@@ -6,6 +6,7 @@
 
 import React, { useState, useMemo, useEffect, useRef } from "react";
 import LebihKurangJourney from "@/components/lesson/LebihKurangJourney";
+import reviewedBandingPlan from "@/data/lebih-atau-kurang-pelan-disemak.json";
 import { isLebihKurang, readBandingPlan, buildBandingDraft } from "../../base44/shared/lebihKurang.mjs";
 import { useNavigate } from "react-router-dom";
 import {
@@ -1460,6 +1461,12 @@ export default function AdminContentStudio() {
                 </a>}
               </div>
             )}
+          {studioMode==="library" && selectedSubtopic && isLebihKurang({
+            subject:selectedSubtopic.subject,grade:selectedSubtopic.year,topic:selectedSubtopic.topic_name,subtopic:selectedSubtopic.subtopic_name,sp_code:selectedSubtopic.sp_code
+          }) && <button type="button" disabled={!!generatingKey} className="min-h-11 rounded-xl border border-emerald-800 bg-white px-3 text-sm font-bold text-emerald-950" onClick={()=>{
+            const reviewed=normalizeGeneratedLesson({lesson:{metadata:{title:"Dulang Mana untuk Batas Kebun?"},blocks:buildBandingDraft(reviewedBandingPlan)}},selectedSubtopic);
+            handleActiveLessonChange(reviewed);setWorkspaceView("preview");
+          }}>Buka draf Lebih atau Kurang yang disemak</button>}
           {!activeLesson && studioMode === "library" && selectedSubtopic ? (
             <div className="bg-white border border-[#DEE3D8] rounded-2xl p-6 sm:p-8 space-y-6 shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
               <div className="space-y-2 border-b border-[#DEE3D8] pb-5">
