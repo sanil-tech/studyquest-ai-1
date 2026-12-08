@@ -2,6 +2,7 @@ import React, { useState, useEffect, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
 import { getTaxonomySubjects, getTaxonomyYears, getSPEntries } from "@/services/dskpRegistry";
+import LedaGatewaySamplePanel from "@/components/admin/LedaGatewaySamplePanel";
 import MissionDetailsModal from "@/components/admin/MissionDetailsModal";
 import BrandMark from "@/components/BrandMark";
 import {
@@ -328,6 +329,7 @@ export default function AdminDashboard() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-6">
           <div className="flex items-center gap-3 shrink-0">
             <BrandMark variant="light" subtitle="Studio Pentadbir" />
+            <LedaGatewaySamplePanel />
           </div>
 
           <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-[#586D65]">
