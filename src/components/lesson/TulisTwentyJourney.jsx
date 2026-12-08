@@ -13,8 +13,8 @@ function PaperMission(){
   const [review,setReview]=useState("");
   const missionTitle=useId();
   const steps=[
-    ["Sediakan label","Tulis 11 hingga 15 dahulu, satu angka pada setiap baris. Sambung 16 hingga 20 apabila kamu sedia."],
-    ["Tulis nama nombor","Di sebelah setiap angka, tulis nombor itu dalam perkataan."],
+    ["Sediakan label","Buat label 11 hingga 15 dahulu. Sambung 16 hingga 20 apabila kamu sedia."],
+    ["Tulis nama nombor","Pada setiap label, tulis angka di atas. Tulis nama nombor di bawah."],
     ["Tunjuk hasil kamu","Baca satu nombor kepada ibu bapa atau guru. Minta mereka lihat tulisan kamu."]
   ];
   return <aside aria-labelledby={missionTitle} className="sq-paper overflow-hidden rounded-3xl border border-teal-200 bg-white shadow-sm">
@@ -112,10 +112,10 @@ function WritingBox({question,onNext,nextLabel="Seterusnya"}){
     <p id={id+"cue"} className="sq-note-label w-fit rounded-lg bg-teal-50 px-4 py-2 text-2xl font-bold">{question.cue}</p>
     <label htmlFor={id} className="block font-medium">Jawapan kamu</label>
     <input id={id} aria-describedby={id+"prompt "+id+"cue"} value={draft} onChange={e=>{setDraft(e.target.value);setResult(null);}}
-      inputMode={question.format==="angka"?"numeric":"text"} autoCapitalize="off" autoCorrect="off" autoComplete="off" spellCheck={false}
+      inputMode={question.format==="angka"?"numeric":"text"} enterKeyHint="done" autoCapitalize="off" autoCorrect="off" autoComplete="off" spellCheck={false}
       maxLength={40} readOnly={Boolean(result?.correct)} className="block min-h-12 w-full rounded-xl border border-teal-800 px-3 text-lg focus:outline focus:outline-2"/>
     {!result?.correct&&<button type="submit" className={primary}>Semak jawapan</button>}
-    <p role="status" className="min-h-6 font-medium">{result?.message}</p>
+    <p role="status" aria-atomic="true" className="min-h-6 font-medium">{result?.message}</p>
     {result?.correct&&<button type="button" className={primary} ref={nextRef} onClick={onNext}>{nextLabel}</button>}
   </form>;
 }
@@ -148,7 +148,7 @@ function PaperWritingExample({number}){
         {paperStrokes[digit].map(([d,[x,y]])=><g key={d}><path d={d} fill="none" stroke="#03665a" strokeWidth="3.7" strokeLinecap="round" strokeLinejoin="round" markerEnd={`url(#${mark})`}/><circle cx={x} cy={y} r="3.2" fill="#d97706"/></g>)}
       </g>)}
     </svg>
-    <p>Tulis <strong>{digits[0]}</strong> dahulu, kemudian <strong>{digits[1]}</strong>. Mulakan pada titik jingga dan ikut anak panah.</p>
+    <p>Mulakan pada titik jingga. Tulis <strong>{digits[0]}</strong> dahulu, kemudian <strong>{digits[1]}</strong>. Ikut anak panah.</p>
     <p>{last?<>Tulis <strong>{first}</strong>, tinggalkan satu ruang, kemudian tulis <strong>{last}</strong>.</>:<>Tulis <strong>sebelas</strong> sebagai satu perkataan.</>}</p>
   </figure>;
 }
@@ -175,7 +175,7 @@ export default function TulisTwentyJourney({blocks}){
       <img src={storyImage} alt="Suku Penyu melihat kertas label dan meletakkan hujung pensel padanya." width="1080" height="720" className="sq-tulis-hero-image" />
       <div className="sq-tulis-hero-copy">
         <span className="sq-tulis-tag"><span aria-hidden="true">✦</span> Misi Label Suku</span>
-        <h3 className="sq-tulis-display">Jom, jadi pembuat label!</h3>
+        <h3 className="sq-tulis-display">Jom jadi pembuat label!</h3>
         <p>Hai, saya Suku Penyu! Bekas guli saya belum berlabel. Boleh kamu bantu?</p>
         <p className="sq-tulis-goal">Misi kamu: tulis nombor 11 hingga 20 dalam angka dan perkataan.</p>
         <div className="sq-note-action w-full">{next("Mula pengembaraan",()=>go(0))}</div>
@@ -208,8 +208,8 @@ export default function TulisTwentyJourney({blocks}){
     {step===2&&<WritingBox key={"try"+index} question={data(4).examples[index]} onNext={()=>index===0?go(2,1):go(3)} nextLabel={index===0?"Latihan seterusnya":"Tulis di kertas"}/>}
     {step===3&&<div className="space-y-3">
       <h3 className="text-lg font-bold">Cuba di kertas</h3>
-      <p>Contoh {index+1} / {guidedPaper.length}</p>
-      <p>Tulis <strong>{guidedPaper[index]}</strong> dalam angka. Di bawahnya, tulis nama nombor itu.</p>
+      <p>Latihan {index+1} / {guidedPaper.length}</p>
+      <p>Tulis angka <strong>{guidedPaper[index]}</strong>. Tulis nama nombor di bawah.</p>
       {!seen?next("Saya dah cuba · Lihat contoh",()=>V(true)):<>
         <PaperWritingExample number={guidedPaper[index]}/>
         <p>Bandingkan tulisan kamu. Semak bentuk angka, ejaan dan ruang.</p>
@@ -239,13 +239,13 @@ export default function TulisTwentyJourney({blocks}){
       <div className="space-y-3">
         <span className="sq-tulis-tag">Misi Label Selesai</span>
         <h3 className="sq-tulis-display" role="status">Syabas, pembuat label!</h3>
-        <p>Kamu sudah lengkapkan 5 latihan teras{bonus?" dan 5 soalan pilihan":""}. Terima kasih kerana membantu Suku!</p>
+        <p>Kamu sudah selesaikan 5 latihan{bonus?" dan 5 soalan pilihan":""}. Terima kasih kerana membantu Suku!</p>
         <div className="sq-tulis-reflection" aria-label="Refleksi">
           <p className="font-bold text-teal-950">Cuba sebut:</p><p>{data(1).text}</p>
         </div>
       </div>
     </section><PaperMission/></>:index===5&&!bonus?<div className="space-y-3">
-      <h3 className="font-bold">Lima latihan selesai!</h3><p>Kamu boleh tamat di sini atau cuba lima soalan pilihan.</p>
+      <h3 className="font-bold">Lima latihan selesai!</h3><p>Kamu boleh tamat sekarang atau cuba lima soalan lagi.</p>
       <div className="flex flex-wrap gap-2">{next("Cuba 5 soalan pilihan",()=>B(true))}<button type="button" className={secondary} onClick={()=>D(true)}>Tamat pengembaraan</button></div>
     </div>:q&&<>
       <p>{index<5?"Latihan":"Pilihan"} · Soalan {index%5+1} / 5</p>
