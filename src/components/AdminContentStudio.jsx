@@ -42,7 +42,8 @@ import {
 import PlaceValueMissionPreview from "@/components/lesson/PlaceValueMissionPreview";
 import { isPlaceValueMission, validatePlacePlan } from "../../base44/shared/placeValueMission.mjs";
 
-const REVIEWED_PLACE_PLAN = null;
+// Pelan daripada janaan Studio yang diuji; membuka salinan ini tidak memanggil AI.
+const REVIEWED_PLACE_PLAN = {"guided":32,"pair":85,"ones":49,"zero":70,"tens":24,"mirror":36};
 
 function placeMetadata(st) {
   return {
