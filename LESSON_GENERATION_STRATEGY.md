@@ -59,6 +59,11 @@ Gate 4: Memory (1 blok)     → KEY_TAKEAWAY
 Gate 5: Checkpoint (auto)   → MISSION_COMPLETE
 ```
 
+### 2a. Syarat Teroka — nota AI Matematik Tahun 1 (8 Disember 2026)
+Teroka ialah pengajaran, bukan kuiz. Suku Penyu menerangkan satu idea pada satu masa: sebut apa murid perlu perhatikan, tunjuk contoh lengkap dengan rajah tepat, kemudian terangkan kenapa atau bagaimana. Jika relevan, hubungkan objek → rajah → simbol. Teroka boleh ada demonstrasi berpandu tanpa markah, tetapi tiada ruang jawapan kosong, pilihan jawapan, semakan betul/salah atau syarat menjawab untuk maju. Latihan berjawapan bermula dalam Cuba; pengukuhan selepas penerangan dan latihan. Gunakan Bahasa Melayu Tahun 1; rajah dan teks mesti jelas pada telefon walaupun tanpa audio.
+
+**Semakan sebelum simpan:** Buka pratonton murid dan padankan setiap rajah dengan penerangan. Pastikan contoh memperkenalkan kemahiran yang akan diuji. Jika contoh atau penerangan tidak lengkap, pulangkan draf untuk pembaikan; lulus struktur 8/8 sahaja tidak memadai.
+
 ### 3. Validasi DSKP Pelayan (Server-Authoritative)
 1. Ambil SP code dari request (e.g. "1.1.1")
 2. Cari dalam registry → dapatkan title rasmi DSKP
