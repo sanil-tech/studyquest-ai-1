@@ -2,6 +2,8 @@ import React, {useState} from "react";
 import { Sprout, ArrowRight, Check, MapPin } from "lucide-react";
 import { makePlacePack } from "../../../base44/shared/placeValueMission.mjs";
 
+import storyArt from "@/assets/images/papan-label-kebun.webp";
+
 const button="min-h-12 rounded-xl px-4 py-2 font-bold text-white bg-emerald-800 hover:bg-emerald-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800";
 const tile="min-h-12 rounded-xl border px-4 py-2 font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800";
 const seeds = Array.from({length:10},(_,i)=>i);
@@ -73,7 +75,7 @@ function PlaceFlash({question,next}) {
   </div>;
 }
 
-export default function PlaceValueMissionPreview({ plan, storyArt }) {
+export default function PlaceValueMissionPreview({ plan }) {
   const pack=makePlacePack(plan);
   const [stage,setStage]=useState(0);
   const [tour,setTour]=useState(0);
@@ -101,7 +103,7 @@ export default function PlaceValueMissionPreview({ plan, storyArt }) {
       <ol className="mt-4 flex flex-wrap gap-1.5" aria-label="Langkah misi">{stages.map((s,i)=><li key={s} aria-current={i===stage?"step":undefined} className={"rounded-full px-2 py-1 text-xs font-bold "+(i===stage?"bg-amber-200 text-emerald-950":"bg-emerald-800 text-white")}>{i+1}. {s}</li>)}</ol>
     </header>
     <div className="space-y-5 p-4 sm:p-6">
-      {stage===0&&storyArt&&<img src={storyArt} alt="Suku Penyu menyediakan papan label bekalan benih di kebun." className="aspect-[3/2] max-h-80 w-full rounded-2xl object-cover"/>}
+      {stage===0&&<img src={storyArt} alt="Suku Penyu menunjuk dua label kosong di atas meja kebun." width="1080" height="720" className="mx-auto h-auto w-full max-w-2xl rounded-2xl"/>}
       <p className="flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm font-semibold"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-amber-800" aria-hidden="true"/>{narrate}</p>
       {stage===0&&<button className={button+" inline-flex items-center gap-2"} onClick={go}>Mula misi label <ArrowRight className="h-4 w-4" aria-hidden="true"/></button>}
       {stage===1&&<div className="space-y-3">
