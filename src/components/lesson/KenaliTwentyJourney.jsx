@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { markTwenty } from "../../../base44/shared/kenaliTwentyLearning.mjs";
+import KenaliTwentyStory from "./KenaliTwentyStory";
 
 const nextStyle="min-h-12 rounded-xl bg-teal-800 px-4 py-2 font-bold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-800";
 const optStyle="min-h-12 rounded-xl border border-teal-700 bg-white px-4 py-2 text-lg font-bold text-teal-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";
@@ -66,7 +67,15 @@ export default function KenaliTwentyJourney({lesson, preview=true}) {
     <h2 className="text-2xl font-extrabold">{stage<0?"Jom susun guli!":headings[stage]}</h2>
     {stage>=0&&<p className="text-sm font-semibold text-slate-600">Langkah {stage+1} / 6</p>}
     {stage<0&&<>{button("Mula pengembaraan",()=>go(0))}</>}
-    {stage===0&&<><p className="text-lg">{get("STORY_HOOK").text}</p><p>Suku ada dua bekas guli. Jom bilang semua guli!</p>{button("Bilang dengan Suku",()=>go(1))}</>}
+    {stage===0&&<>
+      <KenaliTwentyStory/>
+      <div className="max-w-3xl space-y-2 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3">
+        <p className="font-bold text-teal-900">Misi Suku Penyu</p>
+        <p className="text-lg">{get("STORY_HOOK").text}</p>
+        <p>Lihat dua bekas di atas meja. Jom bilang semua guli!</p>
+      </div>
+      {button("Bilang dengan Suku",()=>go(1))}
+    </>}
     {(stage===1||stage===2)&&current&&<>
       <p className="text-lg">{stage===1?"Ketik guli dalam bingkai. Sebut nombor yang muncul.":"Ketik guli dalam bingkai, satu demi satu."}</p>
       <Trays groups={current.groups} picked={picked} labels={stage===1} mark={i=>P(v=>markTwenty(v,i,current.number))}/>
