@@ -64,14 +64,23 @@ function PlaceBoard({number,next}) {
     {done&&<button className={button} onClick={next}>Lihat contoh sifar</button>}
   </div>;
 }
-function PlaceFlash({question,next}) {
+function PlaceFlash({question,next,last}) {
   const [shown,setShown]=useState(false);
   return <div className="space-y-3">
-    <p className="font-bold">{question.prompt}</p>
-    <Tiles number={question.number} markedPlace={question.place} labels={false}/>
-    <p className="text-sm text-slate-600">Fikir dahulu. Kemudian tekan Lihat jawapan.</p>
-    <button className={button} onClick={()=>setShown(v=>!v)}>{shown?"Tutup jawapan":"Lihat jawapan"}</button>
-    {shown&&<div className="space-y-3"><p className="rounded-xl bg-emerald-50 p-3" role="status"><strong>{question.answer}</strong>. {question.feedback}</p><button className={button} onClick={next}>Kad seterusnya</button></div>}
+    <button type="button" aria-pressed={shown} onClick={()=>setShown(v=>!v)}
+      className={tile+" block w-full border-emerald-300 bg-white p-4 text-left hover:border-emerald-700"}>
+      <span className="block text-sm text-emerald-800">{shown?"Jawapan":"Soalan"}</span>
+      {shown
+        ? <span className="my-3 block text-xl font-black text-emerald-950">{question.feedback}</span>
+        : <>
+          <span className="my-2 block text-lg">{question.prompt}</span>
+          <span className="flex flex-wrap gap-1.5" aria-label={`Nombor ${question.number}; digit ${question.digit} bergaris`}>
+            {positions(question.number).map((p,i)=><span key={p} className={"min-w-10 rounded-lg bg-emerald-50 px-2 py-1 text-center text-3xl "+(question.place===p?"underline decoration-4 underline-offset-4":"")}>{slots(question.number)[i]}</span>)}
+          </span>
+        </>}
+      <span className="mt-3 block text-sm font-semibold text-emerald-900">{shown?"Ketik kad untuk lihat soalan semula.":"Fikir dahulu. Kemudian ketik kad untuk lihat jawapan."}</span>
+    </button>
+    {shown&&<button type="button" className={button} onClick={next}>{last?"Mula latihan pengukuhan":"Kad seterusnya"}</button>}
   </div>;
 }
 
@@ -87,11 +96,11 @@ export default function PlaceValueMissionPreview({ plan }) {
   if(!pack)return null;
   const go=()=>setStage(i=>i+1);
   const narrate=[
-    "Kita dah tahu satu dulang ada sepuluh benih. Jom pasang label supaya Suku tahu tempat setiap digit.",
+    "Suku mahu melabel benih di kebun. Satu dulang penuh ada sepuluh benih. Boleh kamu bantu Suku susun digit pada label?",
     "Digit ialah angka yang kita guna untuk membentuk nombor. Lihat bagaimana dulang dan benih diwakili oleh digit.",
     "Sekarang giliran kamu menyusun digit pada papan label.",
     "Ingat 10 dulang penuh? Bersama-sama dulang itu berisi 100 benih.",
-    "Sebut jawapan perlahan-lahan sebelum menyemak.",
+    "Lihat digit yang bergaris. Cuba jawab sebelum kamu selak kad.",
     "Lima latihan dahulu. Selepas itu kamu boleh tamat atau pilih lima cabaran bonus."
   ][stage];
   const activeQuestion=pack.questionSets[extra?1:0][question];
@@ -99,7 +108,7 @@ export default function PlaceValueMissionPreview({ plan }) {
     <header className="bg-emerald-950 px-4 py-5 text-white sm:px-7 sm:py-6">
       <p className="mb-1 flex items-center gap-2 text-sm font-bold text-emerald-200"><Sprout className="h-4 w-4" aria-hidden="true"/> Kebun Suku Penyu · Bab 2 · SP 1.6.1</p>
       <h2 className="text-2xl font-black sm:text-4xl">Papan Label Kebun</h2>
-      <p className="mt-2 text-sm text-emerald-100">Saya boleh sebut tempat digit dan nilainya.</p>
+
       <ol className="mt-4 flex flex-wrap gap-1.5" aria-label="Langkah misi">{stages.map((s,i)=><li key={s} aria-current={i===stage?"step":undefined} className={"rounded-full px-2 py-1 text-xs font-bold "+(i===stage?"bg-amber-200 text-emerald-950":"bg-emerald-800 text-white")}>{i+1}. {s}</li>)}</ol>
     </header>
     <div className="space-y-5 p-4 sm:p-6">
@@ -121,9 +130,14 @@ export default function PlaceValueMissionPreview({ plan }) {
         <p>Sepuluh puluh menjadi satu ratus. Digit 1 di tempat ratus bernilai 100. Digit 0 menunjukkan tiada baki puluh dan sa selepas dikumpulkan.</p>
         <button className={button} onClick={go}>Mula kad imbas</button>
       </div>}
-      {stage===4&&<div className="space-y-3"><p className="text-sm font-bold">Kad {flash+1} daripada 4</p><PlaceFlash key={flash} question={pack.flash[flash]} next={()=>flash===3?go():setFlash(v=>v+1)}/></div>}
+      {stage===4&&<div className="space-y-3"><p className="text-sm font-bold">Kad {flash+1} daripada 4</p><PlaceFlash key={flash} question={pack.flash[flash]} last={flash===3} next={()=>flash===3?go():setFlash(v=>v+1)}/></div>}
       {stage===5&&(
-        done?<div role="status" className="rounded-xl bg-emerald-50 p-4"><p className="flex items-center gap-2 text-xl font-black"><Check className="h-5 w-5" aria-hidden="true"/>Misi selesai!</p><p>Label kebun sudah dipasang. Seterusnya, Suku mahu tahu dulang mana yang lebih banyak.</p></div>:
+        done?<div role="status" className="rounded-xl bg-emerald-50 p-4"><p className="flex items-center gap-2 text-xl font-black"><Check className="h-5 w-5" aria-hidden="true"/>Misi selesai!</p><p>Label kebun sudah siap. Terima kasih kerana membantu Suku!</p>
+          <section className="mt-3 rounded-xl border border-emerald-200 bg-white p-3" aria-label="Semak diri">
+            <h3 className="font-bold">Cuba sebut</h3>
+            <p>Saya boleh sebut tempat digit. Saya boleh sebut nilainya.</p>
+          </section>
+          <p className="mt-3 text-sm">Dalam misi seterusnya, Suku mahu tahu dulang mana yang lebih banyak.</p></div>:
         !activeQuestion?<div className="space-y-3"><p className="font-bold">Lima latihan selesai. Mahu cuba lima soalan pilihan?</p><div className="flex flex-wrap gap-2"><button className={button} onClick={()=>{setExtra(true);setQuestion(0);}}>Cuba soalan pilihan</button><button className={tile+" border-emerald-700"} onClick={()=>setDone(true)}>Tamat misi</button></div></div>:
         <div className="space-y-3"><p className="text-sm font-bold">{extra?"Pilihan":"Teras"} · Soalan {question+1} daripada 5</p><Prompt key={`${extra}-${question}`} question={activeQuestion} next={()=>extra&&question===4?setDone(true):setQuestion(i=>i+1)} nextLabel={question===4?(extra?"Tamat misi":"Selesai latihan teras"):"Soalan seterusnya"}/></div>
       )}
