@@ -1,10 +1,11 @@
-import React, { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
+import React, { createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import confetti from "canvas-confetti";
 import { ArrowLeft, ArrowRight, CheckCircle2, RotateCcw, Sparkles, Volume2, VolumeX } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import MathVisualDiagram from "./MathVisualDiagram";
 import PencilBoxActivity from "./PencilBoxActivity";
 import EmptyBowlCheck from "./EmptyBowlCheck";
+import { OpenBoxFront, OpenBoxInterior } from "./OpenBoxArtwork";
 import { isPencilBoxCard } from "@/lib/kenaliSifarPencilBox.mjs";
 import { getTeacherVoiceState, playSukuPenyuClip, stopTeacherVoice, unlockSukuPenyuAudio, useTeacherVoice } from "@/lib/teacherVoice";
 
@@ -36,13 +37,6 @@ const figures = {
     detail: "M24 73Q80 100 136 73",
     colors: ["#69BCC2", "#D7F7F1", "#9ADCDD", "#236679"],
   },
-  kotak: {
-    shell: "M16 34L106 31L143 39L141 94L108 105L18 96Z",
-    rim: "M16 34L106 16L143 39L108 60Z",
-    well: "M27 36L106 25L128 39L107 51Z",
-    detail: "M108 60V104M25 66L101 74M25 85L101 93",
-    colors: ["#8DAFE1", "#CDE2FF", "#B0CBFA", "#305E98"],
-  },
   mangkuk: {
     shell: "M15 33C20 80 43 100 80 101C117 100 140 80 145 33Z",
     rim: "M15 33C15 7 145 7 145 33C145 62 15 62 15 33Z",
@@ -55,11 +49,16 @@ const openingGuide = "Hari ini kita belajar cara menyebut bilangan apabila tiada
 const reveal = "Bakul Adam masih ada, tetapi tiada epal di dalamnya. Kita tulis 0 dan sebut sifar.";
 const spokenReveal = "Bakul Adam masih ada, tetapi tiada epal di dalamnya. Kita tulis angka sifar.";
 
-function ObjectIcon({ item, x }) {
+function ObjectIcon({ item, x, inBox }) {
   if (item === "pensel") {
-    return <g transform={"translate(" + x + " 53) rotate(-21)"}><rect x="-4" y="-17" width="8" height="27" rx="2" fill="#2E6CB5" /><path d="M-4 10H4L0 18Z" fill="#A76526" /></g>;
+    return <g transform={"translate(" + x + " 53) rotate(-21)"}><rect x="-4" y="-17" width="8" height="27" rx="2" fill={inBox ? "#F39A3E" : "#2E6CB5"} /><path d="M-4 10H4L0 18Z" fill="#A76526" /></g>;
   }
-  if (item === "buku") return <g transform={"translate(" + x + " 53)"}><rect x="-10" y="-12" width="20" height="24" rx="3" fill="#64A6D8" stroke="#19456A" strokeWidth="2"/><path d="M-5 -11V11M-1 6H7" stroke="#E7F5FF" strokeWidth="2"/></g>;
+  if (item === "buku") return <g transform={"translate(" + x + " 53)"} strokeLinejoin="round">
+    <path d="M-9 -13H8Q11 -13 11 -10V10H-8Q-12 10 -12 7V-10Q-12 -13 -9 -13Z" fill="#F5B552" stroke="#773917" strokeWidth="1.7" />
+    <path d="M-8 -12V9M-4 -6H6" fill="none" stroke="#9B5224" strokeWidth="1.6" />
+    <path d="M-8 5H11V10H-8Q-12 10 -12 7.5Q-12 5 -8 5Z" fill="#FFFCF0" stroke="#773917" strokeWidth="1.5" />
+    <path d="M-7 7.6H8" fill="none" stroke="#BB976F" strokeWidth="1" />
+  </g>;
   if (item === "pemadam") return <g transform={"translate(" + x + " 53) rotate(-16)"}><rect x="-10" y="-7" width="20" height="14" rx="3" fill="#F2A0B9" stroke="#8A3956" strokeWidth="2"/><path d="M-2 -6V6" stroke="#FFF5F5" strokeWidth="3"/></g>;
   if (item === "guli") return <g transform={"translate(" + x + " 53)"}><circle r="9" fill="#57B9A7" stroke="#176453" strokeWidth="2" /><circle cx="-2" cy="-3" r="3" fill="#DDF6EA" /></g>;
   if (item === "biskut") {
@@ -72,7 +71,8 @@ function ContainerFigure({ kind, count = 0, item = "epal", label, revealCount = 
   const visualCount = Math.max(0, Math.min(count, 5));
   const shape = figures[kind] || figures.bakul;
   const [shell, rim, well, stroke] = shape.colors;
-  const y = kind === "pinggan" ? -10 : -21;
+  const inBox = kind === "kotak";
+  const y = inBox ? -12 : kind === "pinggan" ? -10 : -21;
   const Box = embedded ? "span" : "figure";
   const Caption = embedded ? "span" : "figcaption";
   return (
@@ -80,16 +80,19 @@ function ContainerFigure({ kind, count = 0, item = "epal", label, revealCount = 
       {label && <Caption className="text-center text-sm font-bold text-[#14261D]">{label}</Caption>}
       <svg viewBox="0 0 160 118" className="w-full max-w-52" role="img"
         aria-label={visualCount ? kind + " berisi " + visualCount + " " + item : kind + " tanpa " + item}>
+        {inBox ? <OpenBoxInterior /> : <>
         <ellipse cx="80" cy="108" rx="56" ry="7" fill="#805744" opacity=".15" />
         <path d={shape.shell} fill={shell} stroke={stroke} strokeWidth="2.6" strokeLinejoin="round" />
         <path d={shape.detail} fill="none" stroke={stroke} strokeWidth="1.3" opacity=".40" strokeLinecap="round" />
         <path d={shape.rim} fill={rim} stroke={stroke} strokeWidth="2.5" strokeLinejoin="round" />
         <path d={shape.well} fill={well} stroke={stroke} strokeOpacity=".44" strokeWidth="1.4" />
+        </>}
         {visualCount > 0 && <g transform={"translate(0 " + y + ")"}>
           {Array.from({ length: visualCount }, (_, index) =>
-            <ObjectIcon key={index} item={item} x={80 + (index - (visualCount - 1) / 2) * (spaced ? 25 : 22)} />
+            <ObjectIcon key={index} item={item} inBox={inBox} x={80 + (index - (visualCount - 1) / 2) * (inBox ? (visualCount > 4 ? 21 : 27) : spaced ? 25 : 22)} />
           )}
         </g>}
+        {inBox && <OpenBoxFront />}
       </svg>
       {revealCount && <span className="text-center text-base font-bold">{count} {item === "pensel" ? "batang" : "biji"} {item}</span>}
     </Box>
@@ -336,6 +339,7 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
   const [quizChoice, setQuizChoice] = useState(null);
   const quizSolved = useRef(false);
   const quizHeadingRef = useRef(null);
+  const cardConfetti = useRef(null);
   const [answers, setAnswers] = useState({});
   const [results, setResults] = useState({});
   const [finished, setFinished] = useState(false);
@@ -371,6 +375,11 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
   const expectedPracticeAnswer = quantitativePractice ? String(practice.count) : practice.count === 0 ? "empty" : "full";
   const correctPractice = practiceChoice === expectedPracticeAnswer;
   const canContinue = [checkedOpening && !clue, concept === 3, practiceDone, true, false][stage];
+
+  // Clear the old burst before the next card is painted, including a manual skip.
+  useLayoutEffect(() => () => cardConfetti.current?.reset(), [
+    stage, concept, practiceIndex, practiceDone, flash, round, quizIndex, score, finished,
+  ]);
 
   useEffect(() => {
     if (moved.current) {
@@ -453,11 +462,12 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
       // Same confetti engine and palette as StudyQuest's end-of-lesson celebration.
       // One short burst is enough for a single correct answer.
       try {
-        void confetti({
-          particleCount: 85,
+        cardConfetti.current ??= confetti.create(undefined, { resize: true, disableForReducedMotion: true });
+        void cardConfetti.current({
+          particleCount: 45,
           spread: 88,
           startVelocity: 36,
-          ticks: 115,
+          ticks: 52,
           scalar: 0.92,
           origin: { x: 0.5, y: 0.7 },
           colors: ["#fbbf24", "#f97316", "#ec4899", "#8b5cf6", "#22c55e", "#3b82f6"],
