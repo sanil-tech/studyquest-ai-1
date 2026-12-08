@@ -136,13 +136,13 @@ export default function KenaliHundredJourney({plan}){
       {step<0&&<button className={main} onClick={()=>go(0)}>Mula pengembaraan</button>}
       {step===0&&<div className="kh-story">
         <img src={storyImage} alt="Suku Penyu membawa beg benih ke kebun." className="w-full rounded-2xl" width="1080" height="720"/>
-        <div className="space-y-3"><p className="text-lg font-bold">“Saya bawa benih untuk kebun. Jom bilang bersama!”</p><p>Dalam misi ini, kita akan bilang benih sepuluh-sepuluh, kemudian satu-satu.</p><button className={main} onClick={()=>go(1)}>Jom bilang</button></div>
+        <div className="space-y-3"><p className="text-lg font-bold">“Tolong Suku bilang bekalan ini. Berapa biji benih yang kita ada untuk kebun?”</p><button className={main} onClick={()=>go(1)}>Jom bilang</button></div>
       </div>}
       {step===1&&(index===0?<OneTrayIntro onNext={()=>go(1,1)}/>:<CountAlong key={index} number={index===1?24:36} onNext={()=>index===1?go(1,2):go(2)}/>)}
       {step===2&&<Regroup onNext={()=>go(3)}/>}
       {step===3&&<PickNumber q={independent} onNext={()=>go(4)} nextLabel="Buka kad imbas"/>}
       {step===4&&<><p>Kad {index+1} daripada {flash.length}</p><Flash key={index} number={flash[index]} last={index===flash.length-1} onNext={()=>index===flash.length-1?go(5):go(4,index+1)}/></>}
-      {step===5&&(done?<p role="status">Syabas! Kamu sudah membilang sepuluh-sepuluh, kemudian satu-satu.</p>:index===5&&!optional?
+      {step===5&&(done?<div className="space-y-3"><p role="status">Syabas! Kita sudah tahu berapa banyak benih yang ada untuk kebun.</p><section className="rounded-xl bg-emerald-50 p-3" aria-label="Refleksi"><p className="text-sm font-bold text-emerald-950">Cuba sebut</p><p>Saya boleh membilang sepuluh-sepuluh, kemudian satu-satu.</p></section><p>Seterusnya, Suku perlukan label untuk bekalan benih.</p></div>:index===5&&!optional?
         <div className="space-y-3"><p>Syabas, lima latihan selesai! Kamu boleh tamat atau cuba lima soalan pilihan.</p><div className="flex flex-wrap gap-2"><button className={main} onClick={()=>O(true)}>Cuba 5 soalan pilihan</button><button className={soft} onClick={()=>D(true)}>Tamat pengembaraan</button></div></div>:
         <><p>{index<5?"Latihan":"Pilihan"} · Soalan {index%5+1} daripada 5</p><PickNumber key={index} q={questions[index]} onNext={()=>index===9?D(true):I(index+1)} nextLabel={index===9?"Tamat pengembaraan":index===4?"Selesai lima latihan":"Soalan seterusnya"}/></>)}
       <p className="border-t border-emerald-100 pt-2 text-sm text-slate-700">Pratonton sahaja. Tiada rekod TP, syiling atau XP. Audio Suku belum dijana.</p>
