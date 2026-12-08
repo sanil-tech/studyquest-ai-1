@@ -1,0 +1,16 @@
+# Draf Kenali 11 hingga 20: Satu Kumpulan 10
+Rujukan: [Buku Teks Matematik Tahun 1 SK Jilid 1, Kenali 11 hingga 20](https://fliphtml5.com/uctwc/heni/Matematik_Tahun_1_SK_Jilid_1/26/).
+Ini pratonton draf Admin Studio. Bukan nota untuk diterbitkan, tiada suara, kemajuan, TP atau ganjaran. Cabang Kenali 1 hingga 10 tidak disentuh.
+
+1. Cerita memperkenalkan tugasan menyusun guli. Objektif satu ayat, tanpa tunjuk jawapan.
+2. Bilang bersama: isi satu bekas hingga 10 dahulu. Teruskan 11, 12, 13 dalam bekas kedua; baru papar 13 dan “tiga belas”. Untuk 20, tunjuk dua bekas sama penuh, bukan “sepuluh belas”.
+3. Cuba sendiri: tanda guli sekali setiap satu; murid sebut jumlah sebelum semak.
+4. Kad imbas: objek dahulu; angka dan perkataan selepas ketikan. Kad 11, 13, 19, 20.
+5. Pengukuhan: 5 teras + 5 pilihan; asingkan kira objek, angka kepada perkataan, dan perkataan kepada angka. Soalan salah kekal dengan satu petunjuk.
+
+## Peraturan penjanaan untuk subtopik lanjut
+- Identiti subtopik menggunakan subjek, tahun, topik, nama subtopik dan SP, bukan SP sahaja.
+- Satu pelan kecil AI: {items:[{number:13,skill:"count"}]}. Sahkan jumlah soalan, julat, kekangan, liputan teras dan tiada pendua. Tolak skema asing atau separa sebelum paparan.
+- Sistem menentukan angka, perkataan Bahasa Melayu, susunan guli, jawapan, pengalih dan petunjuk daripada data yang sama. AI tidak mereka jumlah, gambar atau indeks jawapan.
+- Rajah latihan tidak memaparkan jumlah sebelum murid menjawab. Ruang kosong berbingkai putus-putus, bukan guli. Elak simbol operasi, banding dan label nilai tempat pada pengenalan.
+- Semak guru: periksa 11 dan 20, betul/salah satu soalan, jalankan laluan 5+5, dan semak paparan sempit sebelum terbit. Suara dan simpanan draf versi ini ialah langkah berasingan.

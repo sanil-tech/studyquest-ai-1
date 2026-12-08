@@ -1,3 +1,4 @@
+import { isTwenty, readTwentyPlan, buildTwentyDraft, TWENTY_PROMPT } from "../../base44/shared/kenaliTwentyLearning.mjs";
 import { ZERO_CAPSTONE, ZERO_PRACTICE_R2, ZERO_FLASH_R2, ZERO_SUMMARY, ZERO_MISSION_QUESTION, ZERO_QUESTIONS_R2 } from "../../base44/shared/kenaliSifarLessonReview.mjs";
 import { KENALI_SIFAR_TEROKA } from "../../base44/shared/kenaliSifarTerokaReview.mjs";
 import { validateKenaliSifarDraft, validateKenaliSifarQuestionBank } from "../lib/kenaliSifarDraftValidation.js";
@@ -457,6 +458,7 @@ function buildKenaliSifarContentPrompt(metadata) {
 }
 
 export function buildContentFillPrompt(metadata) {
+  if (isTwenty(metadata)) return TWENTY_PROMPT;
   if (isKenaliSifarStory(metadata)) return buildKenaliSifarContentPrompt(metadata);
 
   const {
@@ -1846,6 +1848,13 @@ export async function generateLesson({
   });
 
   if (isKenaliSifarStory(shell.metadata)) return generateValidatedKenaliSifar(shell);
+  if (isTwenty(shell.metadata)) {
+    const {content,provider}=await callLLMForContent(shell.metadata,TWENTY_PROMPT);
+    if(!readTwentyPlan(content)) throw new Error("Pelan Kenali 11 hingga 20 tidak lulus. Draf tidak ditulis; semak aturan 5+5 dan nombor 11–20.");
+    const draft=buildTwentyDraft(content);
+    const lesson={...shell,...draft,metadata:{...shell.metadata,...draft.metadata},ai_provider:provider,is_fallback:false};
+    return {success:true,lesson,validation:{valid:true,errors:[],warnings:[]},prompt_used:TWENTY_PROMPT,ai_provider:provider,ai_content_received:true,is_fallback:false,metadata:lesson.metadata};
+  }
 
   // PHASE 2: AI Content Fill via Gemini 4 Hydrogen (/api/generate-lesson-draft)
   const { content: aiContentRaw, provider, error: llmError } = await callLLMForContent(shell.metadata);
