@@ -44,13 +44,14 @@ export function reviewKenaliSifarTeroka(concept, example) {
   const matches = (reference, worked) =>
     ["concrete","pictorial","abstract"].every(key => clean(concept?.[key]?.explanation) === reference[key]) &&
     clean(example?.problem_statement) === worked;
+  const steps = Array.isArray(example?.solution_steps) ? example.solution_steps.map(clean) : null;
   const alreadyReviewed = matches(Object.fromEntries(
     ["concrete","pictorial","abstract"].map(k => [k,KENALI_SIFAR_TEROKA[k].explanation])
   ),KENALI_SIFAR_TEROKA.example.problem_statement) &&
-    JSON.stringify(example?.solution_steps?.map(clean)) === JSON.stringify(KENALI_SIFAR_TEROKA.example.solution_steps);
+    JSON.stringify(steps) === JSON.stringify(KENALI_SIFAR_TEROKA.example.solution_steps);
   if (!alreadyReviewed && !matches(before, before.worked)) return { concept, example, revision: null };
   if (!alreadyReviewed && (concept?.concrete?.visual || concept?.pictorial?.visual || concept?.abstract?.visual || example?.visual ||
-      JSON.stringify(example?.solution_steps?.map(clean)) !== JSON.stringify([
+      JSON.stringify(steps) !== JSON.stringify([
         "Lihat kotak pensel itu.", "Periksa sama ada terdapat pensel di dalamnya.",
         "Katakan sifar kerana kotak itu tidak mempunyai pensel.",
       ]))) return { concept, example, revision: null };
