@@ -29,11 +29,11 @@ function CompareModels({model,second,onNext}){
  <button className={button} onClick={()=>phase?onNext():P(1)}>{phase?(second?"Lihat garis nombor":"Cuba jika dulang sama banyak"):(second?"Banding benih di luar":"Semak bilangan dulang")}</button></div>;
 }
 function NumberLine({line,onNext}){
- const [pick,P]=useState(null),{a,b,min,max}=line;
- return <div className="lk-section"><p>Ketik nombor yang lebih kecil: 46 atau 47?</p>
- <div className="lk-line" aria-label="Garis nombor 44 hingga 50">{seq(max-min+1).map(i=>{const n=min+i;return n===a||n===b?<button type="button" key={n} aria-pressed={pick===n} onClick={()=>P(n)}>{n}</button>:<span key={n}>{n}</span>;})}</div>
- <p role="status">{pick===null?"":pick===a?"Betul. 46 di sebelah kiri 47. Jadi 46 kurang daripada 47.":"Perhatikan nombor di sebelah kiri."}</p>
- {pick===a&&<button className={button} onClick={onNext}>Cuba sendiri</button>}</div>;
+ const {a,b,min,max}=line, kecil=Math.min(a,b), besar=Math.max(a,b);
+ return <div className="lk-section"><p>Lihat kedudukan {kecil} dan {besar} pada garis nombor.</p>
+ <div className="lk-line" aria-label={"Garis nombor "+min+" hingga "+max}>{seq(max-min+1).map(i=>{const n=min+i;return <span key={n}>{n===a||n===b?<strong>{n}</strong>:n}</span>;})}</div>
+ <p>{kecil} di sebelah kiri {besar}. Jadi {kecil} kurang daripada {besar}.</p>
+ <button className={button} onClick={onNext}>Cuba sendiri</button></div>;
 }
 function Question({q,onNext,next}){
  const [choice,C]=useState(null),ref=useRef(null);
