@@ -2,7 +2,6 @@ import { NUMBER_WORDS, TEN_REVISION } from "./kenaliTenLearning.mjs";
 import { studioBlockContent } from "./studioSubtopicDraft.mjs";
 
 export const TEN_AUDIO_SCOPE = "kenali-ten-leda-v1";
-export const TEN_LABELS = ["Cerita", "Bilang bersama", "Cuba sendiri", "Kad imbas", "Pengukuhan"];
 export const TEN_COPY = {
   mission: "Hai! Saya Suku Penyu. Aina dan Adam sedang bermain guli. Jom kita belajar kira guli dan sebut nombornya.",
   demo: "Lihat contoh saya. Setiap guli dikira sekali. Ketik Kira satu lagi dan ikut sebut.",
@@ -21,6 +20,10 @@ export function tenQuestionPresentation(q) {
   if(match) return {prompt:"Lihat angka ini. Apakah sebutannya?", digit:match[1], readOptions:true};
   if(q.visual) return {prompt:q.visual.layout==="scatter"?"Berapa biji guli di sini? Kira setiap guli sekali.":"Berapa biji guli di sini?", readOptions:true};
   return {prompt:q.stem, readOptions:false};
+}
+// The final object uses an existing total clip that also names the same number.
+export function tenCountClip(number, total) {
+  return (number === total ? "total-" : "number-") + number;
 }
 export function tenCountStep(marks, i, count, ordered) {
   if(!Number.isInteger(i)||i<0||i>=count||marks.includes(i)||(ordered&&i!==marks.length)) return marks;
