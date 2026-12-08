@@ -1,4 +1,4 @@
-import React, { useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PENCIL_IDS } from "@/lib/kenaliSifarPencilBox.mjs";
@@ -6,9 +6,24 @@ import { ZERO_PENCIL_COMPLETE_TEXT } from "../../../base44/shared/kenaliSifarAud
 import usePencilBox from "./usePencilBox";
 import { OpenBoxFront, OpenBoxInterior } from "./OpenBoxArtwork";
 
-export default function PencilBoxActivity({ onEmpty, onReset, reviewed = false }) {
+export default function PencilBoxActivity({ onEmpty, onReset, reviewed = false, showExample = false }) {
   const boardRef = useRef(null), buttonRefs = useRef({}), statusRef = useRef(null);
-  const { remaining, drag, bind, reset } = usePencilBox(onEmpty, boardRef, buttonRefs, statusRef);
+  const { remaining, drag, bind, reset, remove } = usePencilBox(onEmpty, boardRef, buttonRefs, statusRef);
+  const timer = useRef(null);
+  const [demonstrating, setDemonstrating] = useState(false);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+  const demonstrate = () => {
+    if (demonstrating || !remaining.length) return;
+    const [first, second] = remaining;
+    setDemonstrating(true);
+    remove(first, false);
+    if (second === undefined) { setDemonstrating(false); return; }
+    timer.current = window.setTimeout(() => {
+      timer.current = null;
+      remove(second, false);
+      setDemonstrating(false);
+    }, 700);
+  };
   return (
     <div role="group" aria-label="Aktiviti kotak pensel" className="space-y-3 rounded-2xl border border-primary/20 bg-gradient-to-br from-amber-50 to-emerald-50 p-3 text-slate-900 sm:p-4">
       <p className="text-sm font-semibold sm:text-base">{reviewed ? "Boleh juga seret pensel ke luar." : "Sentuh pensel atau seret ke luar kotak, satu demi satu."}</p>
@@ -21,7 +36,7 @@ export default function PencilBoxActivity({ onEmpty, onReset, reviewed = false }
         {PENCIL_IDS.map(id => {
           const inside = remaining.includes(id);
           const held = drag?.id === id;
-          return <button type="button" key={id} {...bind(id)} ref={element => { buttonRefs.current[id] = element; }} disabled={!inside}
+          return <button type="button" key={id} {...bind(id)} ref={element => { buttonRefs.current[id] = element; }} disabled={!inside || demonstrating}
             aria-label={"Keluarkan pensel " + id} aria-hidden={inside ? undefined : true}
             className={"absolute flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 touch-none items-center justify-center rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:h-14 sm:w-14 " +
               (held ? "z-20 cursor-grabbing" : "motion-safe:transition-[left,top] motion-safe:duration-300 " + (inside ? "z-10 cursor-grab hover:bg-primary/10" : "pointer-events-none"))}
@@ -40,7 +55,8 @@ export default function PencilBoxActivity({ onEmpty, onReset, reviewed = false }
         {reviewed && remaining.length === 1 && <span className="block text-sm font-semibold">Keluarkan pensel terakhir.</span>}
         {remaining.length === 0 && <span className="block text-sm font-semibold sm:text-base">{ZERO_PENCIL_COMPLETE_TEXT}</span>}
       </p>
-      {remaining.length < 2 && <Button type="button" variant="outline" className="min-h-11" onClick={() => { onReset?.(); reset(); }}>
+      {showExample && remaining.length > 0 && <Button type="button" variant="outline" className="min-h-11" disabled={demonstrating} onClick={demonstrate}>Tunjukkan contoh</Button>}
+      {remaining.length < 2 && <Button type="button" variant="outline" className="min-h-11" disabled={demonstrating} onClick={() => { onReset?.(); reset(); }}>
         <RotateCcw aria-hidden="true" className="mr-2 size-4" />Cuba lagi
       </Button>}
     </div>

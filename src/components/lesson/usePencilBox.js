@@ -70,5 +70,5 @@ export default function usePencilBox(onEmpty, boardRef, buttonRefs, statusRef) {
     setRemaining(PENCIL_IDS);
   }
 
-  return { remaining, drag, bind, reset };
+  return { remaining, drag, bind, reset, remove };
 }

@@ -65,3 +65,31 @@ test("Teroka narration does not restart when playback state re-renders the lesso
   assert.match(auto,/manifestRef\.current/);
   assert.doesNotMatch(auto,/\[clip, text, manifest\]/);
 });
+
+test("pembaca awal uses canonical v6 material but records 13 targeted voice changes and locks practice until done", async () => {
+  const { makeKenaliSifarAccessibleDraft, mayContinueZeroTeroka, zeroQuizHint } =
+    await import("../base44/shared/kenaliSifarAccessibleReview.mjs");
+  const v6 = shell(structuredClone(archived));
+  const oldPlan = await zeroAudioPlan(v6.blocks);
+  v6.blocks[0].payload.suku_audio = oldPlan;
+  const nextBlocks = makeKenaliSifarAccessibleDraft(v6.blocks.map((b, i) => ({ ...b, order_number: i + 1 })));
+  const v7 = getPublishedKenaliSifarJourney({ lesson_version_id: "v7-fixture", blocks: nextBlocks });
+  const nextPlan = await zeroAudioPlan(nextBlocks);
+  const scripts = zeroVersionScripts(nextBlocks);
+  assert.equal(v7.accessible, true);
+  assert.equal(Object.keys(oldPlan).length, 51);
+  assert.equal(Object.keys(nextPlan).length, 61);
+  assert.deepEqual(Object.keys(nextPlan).filter(key => oldPlan[key] !== nextPlan[key]).sort(),
+    ["concept-3", "quiz-4", "quiz-9", ...Array.from({length:10}, (_, i) => "quiz-" + i + "-hint")].sort());
+  assert.equal(v7.coreQuestions[4].visual.count, 0);
+  assert.equal(v7.optionalQuestions[4].choices[v7.optionalQuestions[4].correct], "Bakul kosong");
+  [...v7.coreQuestions, ...v7.optionalQuestions].forEach((q, i) => {
+    assert.equal(scripts["quiz-" + i + "-hint"], zeroQuizHint(q));
+  });
+  for (const i of [0, 1, 3]) {
+    assert.equal(mayContinueZeroTeroka(i, {}, true), false);
+    assert.equal(mayContinueZeroTeroka(i, { [i]: true }, true), true);
+  }
+  assert.equal(mayContinueZeroTeroka(2, {}, true), true);
+  assert.equal(mayContinueZeroTeroka(0, {}, false), true);
+});

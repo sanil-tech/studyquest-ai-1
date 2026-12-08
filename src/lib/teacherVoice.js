@@ -939,7 +939,7 @@ export async function preloadSukuPenyuClip(clip, manifest) {
 }
 
 export function getSavedSukuPenyuUrl(clip, manifest) {
-  const localId = clip.replace(/^published-[a-z0-9_-]+?-(?=(?:concept-[0-3]|worked-step-[0-9]+|recap|mission-r2|quiz-[0-9](?:-feedback)?|flash-[0-2]-(?:front|back))$)/i, "");
+  const localId = clip.replace(/^published-[a-z0-9_-]+?-(?=(?:concept-[0-3]|worked-step-[0-9]+|recap|mission-r2|quiz-[0-9](?:-feedback|-hint)?|flash-[0-2]-(?:front|back))$)/i, "");
   const asset = manifest && Object.hasOwn(manifest, localId) ? manifest[localId] : null;
   const saved = asset?.voice === "leda" && isTrustedSavedAudioUrl(asset.url) ? asset.url : null;
   return saved;

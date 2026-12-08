@@ -1,5 +1,6 @@
 import { reviewKenaliSifarLesson, ZERO_MISSION_GUIDE, ZERO_MISSION_QUESTION } from "./kenaliSifarLessonReview.mjs";
 
+import { ZERO_ACCESS_REVIEW, ZERO_BOWL_ACTION_TEXT, zeroQuizHint } from "./kenaliSifarAccessibleReview.mjs";
 import { reviewKenaliSifarTeroka } from "./kenaliSifarTerokaReview.mjs";
 
 export const ZERO_AUDIO_LESSON_ID = "6b0f56ff80badfbfdf2a8fbf";
@@ -36,12 +37,13 @@ export function zeroVersionScripts(blocks) {
   const get = type => audioBlockPayload(blocks.find(b => b.block_type === type));
   const { concept, example: worked, revision } = reviewKenaliSifarTeroka(get("CONCEPT_CPA"), get("WORKED_EXAMPLE"));
   const {story,recap,quiz,revised} = reviewKenaliSifarLesson({story:get("STORY_HOOK"),practice:get("INTERACTIVE_PRACTICE"),recap:get("KEY_TAKEAWAY"),quiz:get("KNOWLEDGE_CHECK"),terokaRevision:revision});
+  const accessible = story.zero_access_revision === ZERO_ACCESS_REVIEW;
   /** @type {Record<string, string>} */
   const parts = {
     "concept-0": clean(concept.concrete?.explanation),
     "concept-1": clean(concept.pictorial?.explanation),
     "concept-2": clean(concept.abstract?.explanation),
-    "concept-3": clean(worked.problem_statement),
+    "concept-3": clean(worked.problem_statement) + (accessible ? " " + ZERO_BOWL_ACTION_TEXT : ""),
     recap: Array.isArray(recap.summary_points) ? recap.summary_points.map(clean).filter(Boolean).join(" ") : "",
   };
   if (revision) {
@@ -69,6 +71,7 @@ export function zeroVersionScripts(blocks) {
     const options = Array.isArray(q?.options) ? q.options.map(clean) : [];
     const spoken = /(?:menyebut|sebutan|disebut)/i.test(prompt) && /\b(?:angka|nombor)\s+0\b/i.test(prompt)
       ? "Lihat angka dalam soalan. Bagaimanakah kita menyebut nombor ini?" : prompt;
+    if (accessible) parts["quiz-" + index + "-hint"] = clean(zeroQuizHint(q));
     parts["quiz-" + index + "-feedback"] = clean(q?.explanation) ? "Bagus! " + clean(q.explanation) : "";
     parts["quiz-" + index] = !spoken || options.length < 2 || options.some(v => !v) ? "" :
       (spoken + (/[.!?]$/.test(spoken) ? " " : ". ") + "Pilihan jawapan. " +
