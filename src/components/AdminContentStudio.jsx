@@ -35,9 +35,22 @@ import {
 } from "@/services/dskpRegistry";
 import {
   generateLesson,
+  generatePlaceValueDraft,
   previewPrompt,
   regenerateKenaliSifarQuestionBankOnly
 } from "@/services/aiContentFiller";
+import PlaceValueMissionPreview from "@/components/lesson/PlaceValueMissionPreview";
+import { isPlaceValueMission, validatePlacePlan } from "../../base44/shared/placeValueMission.mjs";
+
+const REVIEWED_PLACE_PLAN = null;
+
+function placeMetadata(st) {
+  return {
+    subject: st?.subject, grade: st?.year, topic: st?.topic_name,
+    subtopic: st?.subtopic_name, sp_code: st?.sp_code
+  };
+}
+
 import { isKenaliSifarStory } from "@/lib/kenaliSifarStory";
 import { inspectKenaliSifarAudio, prepareKenaliSifarAudio, zeroDraftAudioSignature } from "@/lib/kenaliSifarAudioPublisher";
 import { validateKenaliSifarDraft } from "@/lib/kenaliSifarDraftValidation";
@@ -118,6 +131,9 @@ export default function AdminContentStudio() {
 
   // Simpanan draf AI dalam sesi mengikut kunci subtopik
   const [generatedBySubtopic, setGeneratedBySubtopic] = useState({});
+  const [placeDraft, setPlaceDraft] = useState(null);
+  const [placePending, setPlacePending] = useState(false);
+  const [placeError, setPlaceError] = useState("");
   const [selectedSubtopicKey, setSelectedSubtopicKey] = useState(() => {
     const t1 = getKssrMathTopicsWithSubtopics("Tahun 1");
     return t1?.[0]?.subtopics?.[0]?.key || "";
@@ -280,6 +296,23 @@ export default function AdminContentStudio() {
         target_tp: spec.target_tp
       }
     };
+  };
+
+  const selectedPlaceMission = studioMode === "library" && isPlaceValueMission(placeMetadata(selectedSubtopic));
+  const reviewedPlacePlan = validatePlacePlan(REVIEWED_PLACE_PLAN);
+  const showPlaceDraft = selectedPlaceMission && Boolean(placeDraft);
+  const handleGeneratePlaceDraft = async () => {
+    if (placePending) return;
+    setPlacePending(true);
+    setPlaceError("");
+    try {
+      const draft = await generatePlaceValueDraft(placeMetadata(selectedSubtopic));
+      setPlaceDraft(draft.plan);
+    } catch (error) {
+      setPlaceError(error.message || "Penjanaan pelan belum berjaya.");
+    } finally {
+      setPlacePending(false);
+    }
   };
 
   // Jana kandungan AI khusus untuk satu subtopik Pustaka KSSR Matematik
@@ -1024,7 +1057,7 @@ export default function AdminContentStudio() {
           <button
             type="button"
             onClick={handlePublishLesson}
-            disabled={isPublishing || savingDraftToDb || preparingZeroAudio || !activeLesson || (isZeroDraft && (!matchingZeroDraft || !savedDraftMeta?.audio?.complete || !savedDraftMeta?.approved))}
+            disabled={selectedPlaceMission || isPublishing || savingDraftToDb || preparingZeroAudio || !activeLesson || (isZeroDraft && (!matchingZeroDraft || !savedDraftMeta?.audio?.complete || !savedDraftMeta?.approved))}
             className="px-4 py-2 rounded-xl bg-[#133E30] hover:bg-[#1A5240] disabled:opacity-45 text-white text-xs font-semibold flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
           >
             {isPublishing ? (
@@ -1553,6 +1586,25 @@ export default function AdminContentStudio() {
                 )}
               </div>
             </div>
+          ) : selectedPlaceMission ? (
+            <>
+              <section className="rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-emerald-950">
+                <p className="font-bold">Draf rintis · SP 1.6.1</p>
+                <p className="my-2 text-sm">Papan Label Kebun ialah pratonton guru. Tiada penerbitan atau penjanaan audio dalam pratonton ini.</p>
+                <div className="flex flex-wrap gap-2">
+                  <button type="button" onClick={handleGeneratePlaceDraft} disabled={placePending}
+                    className="min-h-11 rounded-xl bg-emerald-800 px-4 py-2 text-sm font-semibold text-white disabled:opacity-60">
+                    {placePending ? "Menjana pelan AI…" : "Jana Nota AI Papan Label Kebun"}
+                  </button>
+                  {reviewedPlacePlan && <button type="button" onClick={() => { setPlaceError(""); setPlaceDraft(reviewedPlacePlan); }}
+                    className="min-h-11 rounded-xl border border-emerald-700 bg-white px-4 py-2 text-sm font-semibold text-emerald-950">
+                    Buka Draf Papan Label Kebun
+                  </button>}
+                </div>
+                {placeError && <p className="mt-2 text-sm text-red-800" role="alert">{placeError}</p>}
+              </section>
+              {showPlaceDraft && <PlaceValueMissionPreview key={JSON.stringify(placeDraft)} plan={placeDraft} />}
+            </>
           ) : activeLesson ? (
             <>
               {/* Bar Penukar Editor / Pratonton + Butang Jana Semula AI */}
