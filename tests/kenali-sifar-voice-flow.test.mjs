@@ -85,7 +85,7 @@ test("one explicit tap starts the mission, while a muted start stays silent", ()
   const body = source.slice(source.indexOf("  const startJourney ="), source.indexOf("  const chooseOpening ="));
   const run = muted => {
     const events = [];
-    const box = { startedRef:{current:false}, feedbackMuted:muted,
+    const box = { startedRef:{current:false}, feedbackMuted:muted, getSavedSukuPenyuUrl:()=>null, ZERO_WELCOME_CLIP:"mission-welcome", manifest:{},
       unlockSukuPenyuAudio:()=>events.push("unlock"), speakOpening:()=>events.push("mission"),
       setAutoNarration:()=>events.push("auto"), setStarted:()=>events.push("started"),
       headingRef:{current:{focus:()=>events.push("focus")}} };

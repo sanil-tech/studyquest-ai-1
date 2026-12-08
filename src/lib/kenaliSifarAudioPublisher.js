@@ -1,7 +1,7 @@
 import { reviewKenaliSifarLesson } from "../../base44/shared/kenaliSifarLessonReview.mjs";
 import { reviewKenaliSifarTeroka } from "../../base44/shared/kenaliSifarTerokaReview.mjs";
 import {
-  audioBlockPayload, readZeroAudioManifest, validZeroAudioAsset, zeroAudioPlan, ZERO_AUDIO_STATIC, ZERO_PENCIL_COMPLETE_CLIP, ZERO_BASKET_REVEAL_CLIP, ZERO_CORE_INTRO_CLIP,
+  audioBlockPayload, readZeroAudioManifest, validZeroAudioAsset, zeroAudioPlan, ZERO_AUDIO_STATIC, ZERO_PENCIL_COMPLETE_CLIP, ZERO_BASKET_REVEAL_CLIP, ZERO_CORE_INTRO_CLIP, ZERO_WELCOME_CLIP,
 } from "../../base44/shared/kenaliSifarAudioPlan.mjs";
 
 const configuredAppId = () => import.meta.env?.VITE_BASE44_APP_ID || "6a3f271e41dc4ee0d0d5abdf";
@@ -29,7 +29,9 @@ function summarizeAudio(blocks, plan, manifest, appId) {
     ["quiz-" + i, "Soalan dan pilihan jawapan"], ["quiz-" + i + "-feedback", "Penerangan jawapan betul"],
   ]));
   const groups = [
-    { title: "Misi", rows: [row("mission", "Kad pembukaan", [[keys.includes("mission-r2") ? "mission-r2" : "mission","Cerita dan soalan"],["mission-result","Jawapan betul"],["mission-retry","Cuba lagi"]])] },
+    { title: "Misi", rows: [
+      ...(keys.includes(ZERO_WELCOME_CLIP) ? [row(ZERO_WELCOME_CLIP, "Sedia untuk misi pertama?", [[ZERO_WELCOME_CLIP, "Sapaan pada butang Mula pengembaraan"]])] : []),
+      row("mission", "Kad pembukaan", [[keys.includes("mission-r2") ? "mission-r2" : "mission","Cerita dan soalan"],["mission-result","Jawapan betul"],["mission-retry","Cuba lagi"]])] },
     { title: "Teroka", rows: [
       ...["Konkrit","Bergambar","Abstrak","Contoh berpandu"].map((label, i) => row("concept-" + i,label,[["concept-" + i,"Bacaan kad"]])),
       ...(keys.includes(ZERO_PENCIL_COMPLETE_CLIP) ? [row(ZERO_PENCIL_COMPLETE_CLIP, "Kotak pensel kosong", [[ZERO_PENCIL_COMPLETE_CLIP,"Penerangan selepas pensel terakhir"]])] : []),

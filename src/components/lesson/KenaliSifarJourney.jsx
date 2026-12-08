@@ -12,7 +12,7 @@ import { getSavedSukuPenyuUrl, getTeacherVoiceState, playSukuPenyuClip, preloadS
 import { KENALI_SIFAR_STORY } from "@/lib/kenaliSifarStory";
 import { ZERO_STAGES, ZERO_PRACTICE, ZERO_FLASHCARDS, ZERO_CORE_QUESTIONS, ZERO_OPTIONAL_QUESTIONS, ZERO_ROUND_GUIDES, ZERO_PENCIL_GUIDE, buildZeroReinforcementResult, getKenaliSifarWorkedGuide, recordZeroFirstAnswer, scoreZeroRound, startKenaliSifarWorkedVoice, zeroQuizVoiceText } from "@/lib/kenaliSifarJourney";
 import celebrationSound from "@/assets/audio/kenali-sifar-kids-yeah.mp3";
-import { ZERO_BASKET_REVEAL_CLIP, ZERO_BASKET_REVEAL_TEXT, ZERO_CORE_INTRO_CLIP, ZERO_CORE_INTRO_TEXT, ZERO_PENCIL_COMPLETE_CLIP } from "../../../base44/shared/kenaliSifarAudioPlan.mjs";
+import { ZERO_BASKET_REVEAL_CLIP, ZERO_BASKET_REVEAL_TEXT, ZERO_CORE_INTRO_CLIP, ZERO_CORE_INTRO_TEXT, ZERO_PENCIL_COMPLETE_CLIP, ZERO_WELCOME_CLIP, ZERO_WELCOME_CUE, ZERO_WELCOME_TITLE } from "../../../base44/shared/kenaliSifarAudioPlan.mjs";
 import storybook from "@/assets/images/kenali-sifar-storybook.webp";
 import sukuPenyu from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
 
@@ -329,6 +329,9 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
   const [stage, setStage] = useState(0);
   const [started, setStarted] = useState(false);
   const startedRef = useRef(false);
+  const [welcomePlaying, setWelcomePlaying] = useState(false);
+  const welcomeControl = useRef(null);
+  useEffect(() => () => welcomeControl.current?.cancel(), []);
   const [furthest, setFurthest] = useState(0);
   const [openingAnswer, setOpeningAnswer] = useState(null);
   const [checkedOpening, setCheckedOpening] = useState(false);
@@ -386,7 +389,11 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
   const quizSpeaking = /(?:-quiz-feedback-|-[0-9]-feedback$)/.test(narrationId || "") && ["loading", "playing"].includes(narrationStatus);
   const manifest = published?.sukuAudio;
   useEffect(() => {
-    if (!started || feedbackMuted || !manifest || document.hidden) return;
+    if (feedbackMuted || !manifest || document.hidden) return;
+    if (!started) {
+      if (stage === 0) void preloadSukuPenyuClip(ZERO_WELCOME_CLIP, manifest);
+      return;
+    }
     if (stage === 0) void preloadSukuPenyuClip("concept-0", manifest);
     if (stage === 1 && concept < 3) void preloadSukuPenyuClip("concept-" + (concept + 1), manifest);
     if (stage === 1 && concept === 0) void preloadSukuPenyuClip(ZERO_PENCIL_COMPLETE_CLIP, manifest);
@@ -586,13 +593,38 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
   const startJourney = () => {
     if (startedRef.current) return;
     startedRef.current = true;
-    if (!feedbackMuted) {
-      unlockSukuPenyuAudio();
-      speakOpening();
-      setAutoNarration(true);
-    }
-    setStarted(true);
-    headingRef.current?.focus({ preventScroll: true });
+    const openMission = (withAudio) => {
+      if (withAudio) {
+        speakOpening();
+        setAutoNarration(true);
+      }
+      setStarted(true);
+      headingRef.current?.focus({ preventScroll: true });
+    };
+    if (feedbackMuted) { openMission(false); return; }
+    unlockSukuPenyuAudio();
+    if (!getSavedSukuPenyuUrl(ZERO_WELCOME_CLIP, manifest)) { openMission(true); return; }
+    setWelcomePlaying(true);
+    if (guidedMission) void preloadSukuPenyuClip("mission-r2", manifest);
+    let active = true;
+    let timer;
+    const cancel = () => {
+      if (!active) return false;
+      active = false;
+      window.clearTimeout(timer);
+      welcomeControl.current = null;
+      return true;
+    };
+    const finishWelcome = (withAudio) => {
+      if (!cancel()) return;
+      setWelcomePlaying(false);
+      openMission(withAudio);
+    };
+    welcomeControl.current = { cancel, finish: finishWelcome };
+    timer = window.setTimeout(() => finishWelcome(true), 12000);
+    const next = () => finishWelcome(true);
+    void playSukuPenyuClip(ZERO_WELCOME_CLIP, "", { onEnded: next, onError: next }, manifest)
+      .then(result => { if (result !== "playing") next(); }, next);
   };
   const chooseOpening = (value) => {
     if (!startedRef.current || openingSolved.current) return;
@@ -715,6 +747,7 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
                 celebrationRef.current?.pause();
                 setFeedbackPending(false);
                 stopTeacherVoice();
+                welcomeControl.current?.finish(false);
               }
               setFeedbackMuted(!feedbackMuted);
               setAutoNarration(started && feedbackMuted);
@@ -744,11 +777,12 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
           <img src={sukuPenyu} width="64" height="64" alt="" className="size-16 shrink-0 rounded-2xl object-cover" />
           <div>
             <p className="text-sm font-semibold text-[#0F5132]">Suku Penyu</p>
-            <h3 id="kenali-sifar-welcome" className="text-xl font-bold">Sedia untuk misi pertama?</h3>
+            <h3 id="kenali-sifar-welcome" className="text-xl font-bold">{ZERO_WELCOME_TITLE}</h3>
           </div>
         </div>
-        <p>Jom ikut Suku Penyu ke beranda dan kenali maksud sifar.</p>
-        <Button type="button" className={primary} onClick={startJourney}>Mula pengembaraan</Button>
+        <p>{ZERO_WELCOME_CUE}</p>
+        <Button type="button" className={primary} onClick={startJourney} disabled={welcomePlaying}>Mula pengembaraan</Button>
+        {welcomePlaying && <p role="status" className="text-sm text-[#405A4D]">Suku Penyu sedang bercerita.</p>}
       </section>}
 
       {stage === 0 && started && <>

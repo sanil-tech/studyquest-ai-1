@@ -36,11 +36,12 @@ test("new bank accepts visual contrast and rejects bad counts or a missing hint"
  assert.equal(result.valid,false);
  assert.equal(result.errors.length,4);
 });
-test("50-slot reviewed audio agrees with visible text and does not resume an obsolete clip",async()=>{
+test("51-slot reviewed audio agrees with visible text and does not resume an obsolete clip",async()=>{
  const input=structuredClone(archived), s=shell(input);
  const plan=await zeroAudioPlan(s.blocks);
  const scripts=zeroVersionScripts(s.blocks);
- assert.equal(Object.keys(plan).length,50);
+ assert.equal(Object.keys(plan).length,51);
+ assert.equal(scripts["mission-welcome"], "Sedia untuk misi pertama? Jom ikut Suku Penyu ke beranda dan kenali maksud sifar.");
  assert.equal(scripts["core-round-intro"], "Jom jawab lima soalan. Ini latihan, bukan ujian.");
  assert.equal(scripts["basket-reveal-answer"], "Tiada epal dalam bakul Adam. Bilangannya sifar.");
  assert.equal(scripts["pencil-box-complete"], "Sifar batang pensel dalam kotak. Kotak masih ada. Tiada pensel di dalamnya. Itulah sifar.");
