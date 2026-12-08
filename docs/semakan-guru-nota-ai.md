@@ -3,7 +3,7 @@
 Gunakan Kenali Sifar sebagai rujukan aliran, bukan kandungan bagi semua subtopik. Nilai setiap nota secara berasingan sebelum keputusan terbit.
 
 1. **Skop:** Padankan satu hasil pembelajaran dengan subtopik buku teks, bukan kod SP sahaja.
-2. **Misi → Teroka → Cuba → Ingat → Pengukuhan:** Cerita mengundang murid belajar. Beri satu tindakan pada satu masa. Dari objek sebenar/simulasi kepada rajah dan simbol.
+2. **Misi → Teroka → Cuba → Ingat → Pengukuhan:** Kekalkan nama, urutan dan peta Jejak Suku merentas topik sebagai identiti pengembaraan. Cerita mengundang murid belajar. Beri satu tindakan pada satu masa; namakan peringkat seterusnya pada butang. Dari objek sebenar/simulasi kepada rajah dan simbol.
 3. **Rajah:** Cam objek tanpa label. Semak jenis, kuantiti dan susunan. Gambar cerita boleh menghiasi pembuka, tetapi rajah pengiraan mesti tepat dan tidak memaparkan jawapan awal.
 4. **Latihan:** Bezakan latihan 5 teras + 5 pilihan daripada TP. Semak setiap stem, pilihan, kunci jawapan dan petunjuk. Selesai hanya selepas murid buat latihan. Syiling dan XP tidak aktif.
 5. **Kad imbas:** Soalan/rajah dahulu, respons selepas ketik; semak rupa hadapan dan jawapan belakang sepadan.
@@ -16,7 +16,7 @@ Objektif: kira objek satu demi satu, sebut jumlah, padankan angka dan perkataan 
 
 ### Kenali 1 hingga 10 — murid belum boleh membilang atau membaca
 - Cerita memperkenalkan Suku dan satu tugasan. Ilustrasi membuka cerita, bukan objek untuk dinilai.
-- Guru tunjuk dahulu: tiga guli, satu ketikan pada satu masa. Murid menyebut nombor yang muncul. Selepas contoh, murid mengikuti guli yang ditanda untuk kumpulan enam dan sepuluh. Nombor terakhir ialah jumlah. Jangan papar jumlah sebelum selesai membilang.
+- Suku tunjuk dahulu: tiga guli, satu ketikan pada satu masa. Tunjukkan angka dan nama nombor serentak dengan sebutan Suku. Beri masa satu sebutan selesai sebelum ketikan berpandu seterusnya; apabila suara dimatikan atau gagal, murid boleh teruskan. Selepas contoh, murid mengikuti guli yang ditanda untuk kumpulan enam dan sepuluh. Nombor terakhir ialah jumlah. Jangan papar jumlah sebelum selesai membilang.
 - Cuba sendiri: tanda guli tanpa paparan angka jawapan, pilih angka, beri petunjuk jika tersalah. Kad imbas menunjukkan objek dahulu, kemudian angka, perkataan dan sebutan pada belah belakang.
 - Pengukuhan: sebut arahan, pilihan yang sesuai, dan penerangan. Untuk padanan sebutan dengan angka, jangan membacakan angka pilihan sehingga jawapan diberi. Apabila menguji nama angka, jangan sebut angka sasaran dalam arahan. Butang seterusnya dikekalkan untuk murid mengulang atau meneliti maklum balas mengikut rentak mereka.
 - Admin menjana Leda mengikut draf dan menyimpan klip; paparan tidak menjana audio. Semak kiraan klip, dengar sebutan satu hingga sepuluh dan uji semua peralihan sebelum menerbitkan.
