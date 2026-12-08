@@ -30,10 +30,11 @@ export default function SukuTrail({ stage, furthest, onGoTo }) {
             const Icon = stops[index];
             const current = stage === index;
             const available = index <= furthest;
+            const Stop = onGoTo ? "button" : "span";
             return (
               <li key={label} className="min-w-0">
-                <button type="button" aria-current={current ? "step" : undefined}
-                  disabled={!available} onClick={() => onGoTo(index)}
+                <Stop aria-current={current ? "step" : undefined}
+                  {...(onGoTo ? { type: "button", disabled: !available, onClick: () => onGoTo(index) } : {role: "img"})}
                   aria-label={`${index + 1}. ${label}${!available ? " (belum dibuka)" : ""}`}
                   className="flex w-full min-w-0 flex-col items-center gap-1 rounded-xl px-0.5 pb-1 pt-0.5 text-[#173B2F] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F5132] enabled:hover:bg-white/70">
                   <span className={"relative grid size-10 shrink-0 place-items-center rounded-full border-2 sm:size-11 " +
@@ -48,7 +49,7 @@ export default function SukuTrail({ stage, furthest, onGoTo }) {
                   </span>
                   <span aria-hidden="true" className={"hidden text-xs font-semibold min-[420px]:block sm:text-sm " + (current ? "underline decoration-2 underline-offset-2" : "")}>{label}</span>
                   <span aria-hidden="true" className={"text-xs font-bold min-[420px]:hidden " + (current ? "underline decoration-2 underline-offset-2" : "")}>{index + 1}</span>
-                </button>
+                </Stop>
               </li>
             );
           })}
