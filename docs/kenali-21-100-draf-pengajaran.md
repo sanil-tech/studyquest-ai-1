@@ -1,6 +1,9 @@
 # Kenali 21 hingga 100 — Draf awal Tahun 1
 Identiti Studio: Matematik / Tahun 1 / Nombor hingga 100 / Kenali 21 hingga 100 / SP 1.2.1. Skop berdasarkan taksonomi dalam repositori. Gunakan identiti penuh, bukan SP sahaja. Draf kandungan untuk semakan; belum dijana atau disimpan sebagai nota melalui Admin Studio.
 
+## Rujukan buku teks dan keputusan reka bentuk
+Buku Teks Matematik Tahun 1 SK Jilid 1, [halaman cetak 21](https://fliphtml5.com/uctwc/heni/Matematik_Tahun_1_SK_Jilid_1/30/), [22](https://fliphtml5.com/uctwc/heni/Matematik_Tahun_1_SK_Jilid_1/31/) dan [23](https://fliphtml5.com/uctwc/heni/Matematik_Tahun_1_SK_Jilid_1/32/). Urutan rujukan: kumpulkan sepuluh, sambung satu-satu, padankan kuantiti dengan nombor dan sebutannya, kemudian fahami sepuluh kumpulan sepuluh bersamaan seratus. Peraturan: gunakan buku untuk skop, urutan dan aras; jangan salin teks soalan, susunan item atau ilustrasi buku. StudyQuest menggunakan benih, dulang dan tema kebun sendiri: 24 / 36 untuk bimbingan, 42 untuk cuba, dan 99 → 100 sebagai demonstrasi interaktif. Istilah nilai tempat formal dan perbandingan kekal di subtopik berikutnya.
+
 ## Hasil pembelajaran
 Murid membilang dan menamakan nombor 21–100 daripada kumpulan 10 dan objek tunggal. Belum meminta perbandingan atau istilah nilai tempat formal; itu pelajaran seterusnya.
 
