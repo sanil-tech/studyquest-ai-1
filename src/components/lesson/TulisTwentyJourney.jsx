@@ -96,44 +96,42 @@ function WritingBox({question,onNext,nextLabel="Seterusnya"}){
   </form>;
 }
 
-function StrokeModel(){
-  const mark=useId();
-  return <svg viewBox="0 0 220 96" role="img" aria-label="Contoh bentuk 1 dan 3, dengan titik mula dan arah tulisan." className="sq-note-object w-full max-w-[220px] rounded-lg bg-white">
-    <defs><marker id={mark} viewBox="0 0 9 9" refX="7" refY="4.5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0L9 4.5L0 9Z" fill="#03665a"/></marker></defs>
-    <path d="M24 80h172" stroke="#a3c9c1" strokeWidth="1" strokeDasharray="4 4"/>
-    <g fill="none" stroke="#03665a" strokeWidth="6" strokeLinecap="round" markerEnd={"url(#"+mark+")"}>
-      <path d="M66 18V72"/><path d="M123 26C148 4 190 22 163 42C157 47 147 47 145 48C185 42 187 76 150 76C136 76 127 71 122 66"/>
-    </g>
-    <circle cx="66" cy="18" r="4" fill="#e69024"/><circle cx="123" cy="26" r="4" fill="#e69024"/>
-  </svg>;
-}
-
 const paperStrokes={
   0:[["M30 16 C7 16 7 65 30 65 C53 65 53 16 30 16",[30,16]]],
   1:[["M30 16 V65",[30,16]]],
   2:[["M14 28 C14 9 51 11 46 31 C43 44 24 54 14 65 H49",[14,28]]],
+  3:[["M13 24 C30 8 58 18 45 32 C41 37 33 39 28 39 C47 37 55 49 45 60 C36 69 22 68 13 59",[13,24]]],
   4:[["M38 16 L12 48 H49",[38,16]],["M39 22 V65",[39,22]]],
+  5:[["M47 16 H16 L14 39 C20 34 32 32 41 37 C56 45 49 65 33 66 C23 67 16 63 12 58",[47,16]]],
+  6:[["M42 17 C25 14 12 26 12 46 C12 60 20 66 32 66 C49 66 54 47 44 39 C35 32 22 36 13 45",[42,17]]],
+  7:[["M12 16 H49 L25 66",[12,16]]],
+  8:[["M30 38 C12 34 11 18 27 16 C45 13 54 29 36 37 C17 46 8 48 14 59 C20 69 42 69 49 59 C56 47 39 40 30 38",[30,38]]],
+  9:[["M47 36 C40 45 24 45 15 37 C6 27 15 15 29 15 C42 15 48 25 48 38 C48 52 42 62 29 66",[47,36]]],
 };
 
 function PaperWritingExample({number}){
   const mark=useId();
   const word=paperWords[number-11];
+  const [first,last]=word.split(" ");
+  const digits=String(number).split("");
   return <figure className="sq-note-object w-full max-w-md space-y-2 rounded-2xl border border-teal-200 bg-white p-3">
     <figcaption className="sq-note-label font-bold text-teal-950">Contoh: {number} · {word}</figcaption>
     <svg viewBox="0 0 140 80" className="sq-note-object block w-full max-w-[220px] rounded-lg bg-teal-50" role="img"
       aria-label={`Bentuk angka ${number}. Titik jingga menunjukkan tempat mula. Anak panah menunjukkan arah.`}>
       <defs><marker id={mark} viewBox="0 0 9 9" refX="7" refY="4.5" markerWidth="3" markerHeight="3" orient="auto"><path d="M0 0L9 4.5L0 9Z" fill="#03665a"/></marker></defs>
       <path d="M6 67H134" stroke="#a3c9c1" strokeDasharray="3 3"/>
-      {String(number).split("").map((digit,i)=><g key={i} transform={`translate(${12+62*i} 0)`}>
+      {digits.map((digit,i)=><g key={i} transform={`translate(${12+62*i} 0)`}>
         {paperStrokes[digit].map(([d,[x,y]])=><g key={d}><path d={d} fill="none" stroke="#03665a" strokeWidth="3.7" strokeLinecap="round" strokeLinejoin="round" markerEnd={`url(#${mark})`}/><circle cx={x} cy={y} r="3.2" fill="#d97706"/></g>)}
       </g>)}
     </svg>
-    <p>{number===11?"Tulis sebelas sebagai satu perkataan.":number===14?"Tulis empat, tinggalkan satu ruang, kemudian tulis belas.":"Tulis dua, tinggalkan satu ruang, kemudian tulis puluh."}</p>
+    <p>Tulis <strong>{digits[0]}</strong> dahulu, kemudian <strong>{digits[1]}</strong>. Mulakan pada titik jingga dan ikut anak panah.</p>
+    <p>{last?<>Tulis <strong>{first}</strong>, tinggalkan satu ruang, kemudian tulis <strong>{last}</strong>.</>:<>Tulis <strong>sebelas</strong> sebagai satu perkataan.</>}</p>
   </figure>;
 }
 
 export default function TulisTwentyJourney({blocks}){
   const [step,S]=useState(-1), [index,I]=useState(0), [seen,V]=useState(false), [bonus,B]=useState(false), [done,D]=useState(false);
+  const [extraExample,setExtraExample]=useState(null);
   const heading=useRef(null), answer=useRef(null);
   const go=(s,i=0)=>{S(s);I(i);V(false);};
   useEffect(()=>{if(step>=0)heading.current?.focus();},[step,index,bonus,done]);
@@ -172,9 +170,19 @@ export default function TulisTwentyJourney({blocks}){
     </div>}
     {step===1&&<>
       <h3 className="text-lg font-bold">Tulis bersama Suku</h3><p>Lihat cara menulis nombor ini dalam angka dan perkataan.</p>
-      <p className="sq-note-label text-2xl font-bold">{data(2).models[index].number} · {data(2).models[index].word}</p>
-      {index===0?<><StrokeModel/><p>Mulakan pada titik jingga. Tulis 1 dahulu, kemudian 3.</p><p>Tulis tiga. Tinggalkan satu ruang. Tulis belas.</p></>:
-        <p>{index===1?"Sebelas ditulis sebagai satu perkataan.":"Dua puluh ditulis sebagai dua perkataan, tanpa belas."}</p>}
+      <PaperWritingExample number={data(2).models[index].number}/>
+      <details className="sq-paper-disclosure rounded-xl border border-teal-200 bg-white">
+        <summary className="sq-paper-summary px-3 font-bold text-teal-950">Lihat semua contoh 11 hingga 20</summary>
+        <div className="space-y-3 border-t border-teal-100 p-3">
+          <p>Pilih nombor untuk lihat cara menulisnya.</p>
+          <div className="grid grid-cols-5 gap-1" role="group" aria-label="Pilih contoh nombor">
+            {paperWords.map((_,i)=><button key={i} type="button" aria-pressed={extraExample===11+i}
+              className={`min-h-11 rounded-lg border px-1 text-lg font-bold ${extraExample===11+i?"border-teal-950 bg-teal-800 text-white":"border-teal-300 bg-teal-50 text-teal-950"}`}
+              onClick={()=>setExtraExample(11+i)}>{11+i}</button>)}
+          </div>
+          {extraExample!==null&&<div aria-live="polite"><PaperWritingExample number={extraExample}/></div>}
+        </div>
+      </details>
       {next(index<2?"Contoh seterusnya":"Cuba sendiri",()=>index<2?go(1,index+1):go(2))}
     </>}
     {step===2&&<WritingBox key={"try"+index} question={data(4).examples[index]} onNext={()=>index===0?go(2,1):go(3)} nextLabel={index===0?"Latihan seterusnya":"Tulis di kertas"}/>}
