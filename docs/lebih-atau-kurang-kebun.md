@@ -9,3 +9,7 @@ AI hanya menjana pasangan unik dan format daripada tiga jenis. Nombor, arah hubu
 
 ## Bukti ujian Studio dan simpanan cabang, 8 Dis 2026
 Studio menjana 10 pasangan. Teras: 7/3, 25/28, 63/59, 15/42, 81/76. Pilihan: 100/94, 12/55, 67/33, 40/19, 92/98. Uji padanan satu-lawan-satu, semak dulang, garis nombor, petunjuk salah dan semua 5+5. Seni dua bakul bertutup dimuat, tidak mendedahkan jumlah. Dalam pratonton saiz telefon, gambar dan kad cerita dimuat tanpa limpahan. Rangkuman memeriksa ratus pada 100 sebelum aturan puluh/sa untuk nombor dua digit. Pelan yang sama dibuka semula selepas muat semula; tiada rekod LessonVersion atau penerbitan.
+
+### Audit kad: misi dan refleksi
+
+Suku membuka misi dengan satu tugasan jelas; arahan ketik dipaparkan hanya apabila aktiviti padanan dibuka. Kad garis nombor tidak menyatakan jawapan sebelum murid memilih. Objektif kurikulum dikekalkan dalam data nota dan ayat “Saya boleh…” dipaparkan sebagai refleksi selepas latihan. Tiada kad tambahan atau perubahan pada pelan AI yang disemak.

@@ -1,5 +1,5 @@
 import React,{useEffect,useMemo,useRef,useState} from "react";
-import {BANDING_TITLE} from "../../../base44/shared/lebihKurang.mjs";
+import {BANDING_MISSION,BANDING_TITLE} from "../../../base44/shared/lebihKurang.mjs";
 import "./lebihKurangJourney.css";
 
 import STORY_ART from "@/assets/images/dua-bakul-suku.webp";
@@ -9,7 +9,7 @@ const seq=n=>Array.from({length:n},(_,i)=>i);
 function Pairing({a,b,onNext}){
  const [marked,M]=useState([0,0]),[show,S]=useState(false);
  const pairs=Math.min(...marked),done=pairs===Math.min(a,b);
- return <div className="lk-section"><p>Padankan satu benih dari Bakul A dengan satu benih dari Bakul B.</p>
+ return <div className="lk-section"><p>Ketik satu benih di setiap bakul untuk membuat satu pasangan.</p>
  <div className="lk-baskets">{[a,b].map((count,side)=><div className="lk-box" key={side}><h3>Bakul {side?"B":"A"}</h3><div className="lk-seeds">{seq(count).map(i=>{
  const selected=i<marked[side],available=!selected&&i===marked[side]&&!done&&marked[side]<=marked[1-side];
  return <button className="lk-seed" data-pair={i<pairs} data-left={show&&i>=pairs} key={i} type="button" disabled={!available} onClick={()=>M(previous=>previous.map((n,s)=>s===side?n+1:n))} aria-label={"Bakul "+(side?"B":"A")+", benih "+(i+1)} aria-pressed={selected}><i aria-hidden="true"/>{i<pairs&&<span aria-hidden="true">✓</span>}</button>;
@@ -30,9 +30,9 @@ function CompareModels({model,second,onNext}){
 }
 function NumberLine({line,onNext}){
  const [pick,P]=useState(null),{a,b,min,max}=line;
- return <div className="lk-section"><p>46 di sebelah kiri 47. Ketik nombor yang kurang antara 46 dengan 47.</p>
+ return <div className="lk-section"><p>Ketik nombor yang lebih kecil: 46 atau 47?</p>
  <div className="lk-line" aria-label="Garis nombor 44 hingga 50">{seq(max-min+1).map(i=>{const n=min+i;return n===a||n===b?<button type="button" key={n} aria-pressed={pick===n} onClick={()=>P(n)}>{n}</button>:<span key={n}>{n}</span>;})}</div>
- <p role="status">{pick===null?"":pick===a?"Betul. 46 kurang daripada 47.":"Perhatikan nombor di sebelah kiri."}</p>
+ <p role="status">{pick===null?"":pick===a?"Betul. 46 di sebelah kiri 47. Jadi 46 kurang daripada 47.":"Perhatikan nombor di sebelah kiri."}</p>
  {pick===a&&<button className={button} onClick={onNext}>Cuba sendiri</button>}</div>;
 }
 function Question({q,onNext,next}){
@@ -47,19 +47,19 @@ function Question({q,onNext,next}){
 }
 export default function LebihKurangJourney({blocks}){
  const [step,S]=useState(-1),[part,P]=useState(0),[index,I]=useState(0),[bonus,B]=useState(false),[done,D]=useState(false),head=useRef(null);
- const [story,objective,concept,worked,practice,quiz,takeaway,end]=useMemo(()=>blocks.map(x=>x.content),[blocks]);
+ const [,objective,concept,worked,practice,quiz,takeaway,end]=useMemo(()=>blocks.map(x=>x.content),[blocks]);
  const q=quiz.questions[index];
  useEffect(()=>{if(step>=0)head.current?.focus();},[step,part,index,bonus,done]);
  return <section className="lk-shell" aria-label="Pratonton Lebih atau Kurang">
  <header className="lk-head"><p>Kebun Suku Penyu · Lebih atau Kurang</p><h2 ref={head} tabIndex={-1}>{done?"Misi selesai!":step<0?BANDING_TITLE:steps[step]}</h2>{step>=0&&<><p>Langkah {step+1} daripada {steps.length}</p><div className="lk-progress" aria-hidden="true">{steps.map((s,i)=><span key={s} data-on={i<=step}/>)}</div></>}</header>
  <div className="lk-body">
  {step<0&&<button className={button} onClick={()=>S(0)}>Mula pengembaraan</button>}
- {step===0&&<div className="lk-story">{STORY_ART&&<img src={STORY_ART} alt="Suku Penyu melihat dua bakul bekalan benih di kebun." width="1080" height="720"/>}<div className="lk-section"><p className="lk-prompt">“Dua bakul sudah sampai. Bakul mana ada lebih banyak benih?”</p><p>{story.text}</p><p>{objective.text}</p><button className={button} onClick={()=>S(1)}>Jom padankan</button></div></div>}
+ {step===0&&<div className="lk-story">{STORY_ART&&<img src={STORY_ART} alt="Suku Penyu melihat dua bakul bekalan benih di kebun." width="1080" height="720"/>}<div className="lk-section"><p className="lk-prompt">“{BANDING_MISSION}”</p><button className={button} onClick={()=>S(1)}>Jom padankan</button></div></div>}
  {step===1&&<Pairing {...concept.pairing} onNext={()=>S(2)}/>}
  {step===2&&<CompareModels key={part} model={part===0?concept.compare:concept.compareOnes} second={part===1} onNext={()=>part===0?P(1):S(3)}/>}
  {step===3&&<NumberLine line={worked.line} onNext={()=>S(4)}/>}
  {step===4&&<Question q={practice.question} next="Mula pengukuhan" onNext={()=>S(5)}/>}
- {step===5&&(done?<div className="lk-section"><p role="status">{end.text}</p><p>{takeaway.text}</p></div>:index===5&&!bonus?<div className="lk-section"><p>Lima latihan selesai. Kamu boleh tamatkan misi atau cuba lima soalan pilihan.</p><div className="lk-actions"><button className={button} onClick={()=>B(true)}>Cuba 5 soalan pilihan</button><button className="lk-option" onClick={()=>D(true)}>Tamat pengembaraan</button></div></div>:<div className="lk-section"><p>{index<5?"Latihan":"Pilihan"} · Soalan {index%5+1} daripada 5</p><Question key={index} q={q} next={index===4?"Selesai lima latihan":index===9?"Tamat pengembaraan":"Soalan seterusnya"} onNext={()=>index===9?D(true):I(index+1)}/></div>)}
+ {step===5&&(done?<div className="lk-section"><p role="status">{end.text}</p><p>{takeaway.text}</p><p>{objective.text}</p></div>:index===5&&!bonus?<div className="lk-section"><p>Lima latihan selesai. Kamu boleh tamatkan misi atau cuba lima soalan pilihan.</p><div className="lk-actions"><button className={button} onClick={()=>B(true)}>Cuba 5 soalan pilihan</button><button className="lk-option" onClick={()=>D(true)}>Tamat pengembaraan</button></div></div>:<div className="lk-section"><p>{index<5?"Latihan":"Pilihan"} · Soalan {index%5+1} daripada 5</p><Question key={index} q={q} next={index===4?"Selesai lima latihan":index===9?"Tamat pengembaraan":"Soalan seterusnya"} onNext={()=>index===9?D(true):I(index+1)}/></div>)}
  <p className="lk-foot">Pratonton sahaja. Tiada TP, syiling atau XP. Audio Suku belum dijana.</p>
  </div></section>;
 }

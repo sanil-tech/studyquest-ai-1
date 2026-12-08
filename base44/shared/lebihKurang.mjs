@@ -26,12 +26,14 @@ export function bandingQuestion({a,b,format},idx=0){
   const hint=Math.max(a,b)<10?"Padankan satu dengan satu. Bakul yang masih ada benih mempunyai lebih banyak.":Math.max(a,b)===100?"Satu ratus sama dengan sepuluh dulang penuh. Bandingkan bilangan dulang dahulu.":tens(a)!==tens(b)?"Bandingkan bilangan dulang penuh dahulu.":"Dulang penuh sama banyak. Bandingkan benih di luar dulang.";
   return {a,b,format,instruction:format==="ayat"?`Lengkapkan ayat: ${a} … ${b}.`:format==="lebih"?"Yang mana lebih banyak?":"Yang mana lebih sedikit?",options,correctIndex:options.indexOf(correct),hint,explanation:`${a} ${relation} ${b}.`};
 }
+export const BANDING_MISSION = "Suku perlukan bantuan kamu! Padankan benih daripada dua bakul, satu dengan satu. Bakul mana ada lebih banyak benih?";
+
 export function buildBandingDraft(input){
   const items=readBandingPlan(input);
   if(!items)throw new Error("Pelan Lebih atau Kurang belum menepati syarat latihan.");
   const block=(block_type,content)=>({block_type,content});
   return [
-    block("STORY_HOOK",{title:BANDING_TITLE,text:"Suku mahu pilih dulang untuk batas kebun. Jom bandingkan bekalan benih.",bandingPlan:{items}}),
+    block("STORY_HOOK",{title:BANDING_TITLE,text:BANDING_MISSION,bandingPlan:{items}}),
     block("LEARNING_OBJECTIVE",{text:"Saya boleh membandingkan dua nombor dan menyebut lebih daripada atau kurang daripada."}),
     block("CONCEPT_CPA",{pairing:{a:4,b:6},compare:{a:29,b:34},compareOnes:{a:53,b:58}}),
     block("WORKED_EXAMPLE",{line:{a:46,b:47,min:44,max:50}}),
