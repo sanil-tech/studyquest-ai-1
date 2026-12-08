@@ -70,10 +70,15 @@ export default function SusunanJourney({lesson}){
         <Exercise q={practice[index]} key={"practice"+index} nextLabel={index===0?"Cuba satu lagi":"Imbas kembali"} onNext={()=>index===0?I(1):go(3)}/>
       </>}
       {stage===3&&<>
-        <p className="text-sm">Kad {index+1} / 2</p>
-        <button type="button" aria-pressed={flipped} onClick={()=>F(x=>!x)} className="block min-h-28 w-full rounded-xl border-2 border-emerald-700 p-4 text-left">
-          <span className="block text-lg font-bold">{flipped?recall[index].back:recall[index].front}</span>
-          <span className="mt-2 block text-sm">{flipped?"Ketik untuk lihat soalan":"Ketik untuk lihat jawapan"}</span>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="text-sm font-bold">Kad imbas</p>
+          <p className="rounded-full bg-emerald-50 px-3 py-1 text-sm font-semibold">Kad {index+1} daripada {recall.length}</p>
+        </div>
+        <button type="button" aria-pressed={flipped} onClick={()=>F(x=>!x)}
+          className={"flex min-h-48 w-full flex-col items-center justify-center gap-3 rounded-2xl border-2 border-b-4 px-4 py-5 text-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-800 motion-safe:transition motion-safe:active:scale-[0.99] "+(flipped?"border-emerald-700 bg-emerald-50 text-[#123f31]":"border-amber-600 bg-amber-50 text-[#422409]")}>
+          <span className={"rounded-full px-3 py-1 text-sm font-bold "+(flipped?"bg-emerald-100":"bg-amber-100")}>{flipped?"Jawapan":"Fikir dahulu"}</span>
+          <span className={flipped?"text-4xl font-black tabular-nums":"text-xl font-black leading-snug sm:text-2xl"}>{flipped?recall[index].back:recall[index].front}</span>
+          <span className="inline-flex items-center gap-1.5 text-sm font-semibold"><span aria-hidden="true" className="text-base">↻</span>{flipped?"Ketik untuk lihat soalan":"Ketik untuk lihat jawapan"}</span>
         </button>
         {flipped&&<button type="button" className={ctl} onClick={()=>index===0?(I(1),F(false)):go(4)}>{index===0?"Kad seterusnya":"Mula pengukuhan"}</button>}
       </>}
