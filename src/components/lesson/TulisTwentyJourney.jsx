@@ -3,6 +3,7 @@ import storyImage from "@/assets/images/tulis-11-20-storybook.webp";
 import { checkWriting } from "../../../base44/shared/tulisTwenty.mjs";
 
 import "./tulisTwentyJourney.css";
+import "./studyquestNoteLayout.css";
 
 const guidedPaper=[11,14,20];
 const paperWords=["sebelas","dua belas","tiga belas","empat belas","lima belas","enam belas","tujuh belas","lapan belas","sembilan belas","dua puluh"];
@@ -84,7 +85,7 @@ function WritingBox({question,onNext,nextLabel="Seterusnya"}){
   useEffect(()=>{if(result?.correct)nextRef.current?.focus();},[result]);
   return <form className="space-y-3" onSubmit={e=>{e.preventDefault();if(!result?.correct)setResult(checkWriting(question,draft));}}>
     <h3 id={id+"prompt"} className="text-lg font-bold">{question.instruction}</h3>
-    <p id={id+"cue"} className="w-fit rounded-lg bg-teal-50 px-4 py-2 text-2xl font-bold">{question.cue}</p>
+    <p id={id+"cue"} className="sq-note-label w-fit rounded-lg bg-teal-50 px-4 py-2 text-2xl font-bold">{question.cue}</p>
     <label htmlFor={id} className="block font-medium">Jawapan kamu</label>
     <input id={id} aria-describedby={id+"prompt "+id+"cue"} value={draft} onChange={e=>{setDraft(e.target.value);setResult(null);}}
       inputMode={question.format==="angka"?"numeric":"text"} autoCapitalize="off" autoCorrect="off" autoComplete="off" spellCheck={false}
@@ -97,7 +98,7 @@ function WritingBox({question,onNext,nextLabel="Seterusnya"}){
 
 function StrokeModel(){
   const mark=useId();
-  return <svg viewBox="0 0 220 96" role="img" aria-label="Contoh bentuk 1 dan 3, dengan titik mula dan arah tulisan." className="w-full max-w-[220px] rounded-lg bg-white">
+  return <svg viewBox="0 0 220 96" role="img" aria-label="Contoh bentuk 1 dan 3, dengan titik mula dan arah tulisan." className="sq-note-object w-full max-w-[220px] rounded-lg bg-white">
     <defs><marker id={mark} viewBox="0 0 9 9" refX="7" refY="4.5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0L9 4.5L0 9Z" fill="#03665a"/></marker></defs>
     <path d="M24 80h172" stroke="#a3c9c1" strokeWidth="1" strokeDasharray="4 4"/>
     <g fill="none" stroke="#03665a" strokeWidth="6" strokeLinecap="round" markerEnd={"url(#"+mark+")"}>
@@ -117,9 +118,9 @@ const paperStrokes={
 function PaperWritingExample({number}){
   const mark=useId();
   const word=paperWords[number-11];
-  return <figure className="max-w-md space-y-2 rounded-2xl border border-teal-200 bg-white p-3">
-    <figcaption className="font-bold text-teal-950">Contoh: {number} · {word}</figcaption>
-    <svg viewBox="0 0 140 80" className="block w-full max-w-[220px] rounded-lg bg-teal-50" role="img"
+  return <figure className="sq-note-object w-full max-w-md space-y-2 rounded-2xl border border-teal-200 bg-white p-3">
+    <figcaption className="sq-note-label font-bold text-teal-950">Contoh: {number} · {word}</figcaption>
+    <svg viewBox="0 0 140 80" className="sq-note-object block w-full max-w-[220px] rounded-lg bg-teal-50" role="img"
       aria-label={`Bentuk angka ${number}. Titik jingga menunjukkan tempat mula. Anak panah menunjukkan arah.`}>
       <defs><marker id={mark} viewBox="0 0 9 9" refX="7" refY="4.5" markerWidth="3" markerHeight="3" orient="auto"><path d="M0 0L9 4.5L0 9Z" fill="#03665a"/></marker></defs>
       <path d="M6 67H134" stroke="#a3c9c1" strokeDasharray="3 3"/>
@@ -159,19 +160,19 @@ export default function TulisTwentyJourney({blocks}){
         <h3 className="sq-tulis-display">Jom, jadi pembuat label!</h3>
         <p>Hai, saya Suku Penyu! Bekas guli saya belum berlabel. Boleh kamu bantu?</p>
         <p className="sq-tulis-goal">Misi kamu: tulis nombor 11 hingga 20 dalam angka dan perkataan.</p>
-        {next("Mula pengembaraan",()=>go(0))}
+        <div className="sq-note-action w-full">{next("Mula pengembaraan",()=>go(0))}</div>
       </div>
     </div>}
     {step===0&&<div className="sq-tulis-mission">
       <span className="sq-tulis-tag">Misi kamu</span>
       <h3 className="text-2xl font-extrabold text-teal-950">Siapkan label bekas guli.</h3>
       <p>Suku mahu setiap label ada dua baris. Tulis angka di atas dan nama nombor di bawah.</p>
-      <div className="sq-tulis-label-pattern"><span>Angka</span><span>Nama nombor</span></div>
-      {next("Jom tulis label",()=>go(1))}
+      <div className="sq-note-label sq-tulis-label-pattern"><span>Angka</span><span>Nama nombor</span></div>
+      <div className="sq-note-action w-full">{next("Jom tulis label",()=>go(1))}</div>
     </div>}
     {step===1&&<>
       <h3 className="text-lg font-bold">Tulis bersama Suku</h3><p>Lihat cara menulis nombor ini dalam angka dan perkataan.</p>
-      <p className="text-2xl font-bold">{data(2).models[index].number} · {data(2).models[index].word}</p>
+      <p className="sq-note-label text-2xl font-bold">{data(2).models[index].number} · {data(2).models[index].word}</p>
       {index===0?<><StrokeModel/><p>Mulakan pada titik jingga. Tulis 1 dahulu, kemudian 3.</p><p>Tulis tiga. Tinggalkan satu ruang. Tulis belas.</p></>:
         <p>{index===1?"Sebelas ditulis sebagai satu perkataan.":"Dua puluh ditulis sebagai dua perkataan, tanpa belas."}</p>}
       {next(index<2?"Contoh seterusnya":"Cuba sendiri",()=>index<2?go(1,index+1):go(2))}
@@ -192,7 +193,7 @@ export default function TulisTwentyJourney({blocks}){
     {card&&<>
       <p>Kad {index+1} / {data(6).cards.length}</p>
       <p>{card.format==="angka"?"Tulis dalam angka.":"Tulis dalam perkataan."} Cuba dahulu, kemudian ketik kad.</p>
-      <div className="sq-tulis-flip" data-revealed={seen}>
+      <div className="sq-note-object sq-tulis-flip" data-revealed={seen}>
         <div className="sq-tulis-flip-inner">
           <button type="button" aria-hidden={seen} tabIndex={seen?-1:0} disabled={seen} onClick={()=>V(true)} className="sq-tulis-face rounded-2xl border-2 border-teal-800 bg-teal-50 p-4 text-center focus-visible:outline focus-visible:outline-offset-2">
             <strong className="block text-3xl">{card.cue}</strong><span>Ketik kad untuk semak</span>
@@ -206,7 +207,7 @@ export default function TulisTwentyJourney({blocks}){
       {seen&&next(index<data(6).cards.length-1?"Kad seterusnya":"Mula pengukuhan",()=>index<data(6).cards.length-1?go(4,index+1):go(5))}
     </>}
     {step===5&&(done?<><section className="sq-tulis-finale" aria-label="Misi Label Selesai">
-      <div className="sq-tulis-seal" aria-hidden="true"><span>★</span></div>
+      <div className="sq-note-object sq-tulis-seal" aria-hidden="true"><span>★</span></div>
       <div className="space-y-3">
         <span className="sq-tulis-tag">Misi Label Selesai</span>
         <h3 className="sq-tulis-display" role="status">Syabas, pembuat label!</h3>
