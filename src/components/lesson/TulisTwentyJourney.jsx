@@ -8,33 +8,61 @@ const paperWords=["sebelas","dua belas","tiga belas","empat belas","lima belas",
 
 function PaperMission(){
   const [review,setReview]=useState("");
-  return <aside className="space-y-3 rounded-2xl border border-amber-300 bg-amber-50 p-4">
-    <p className="text-sm font-bold uppercase tracking-wide text-amber-950">Misi bonus · Pilihan</p>
-    <h3 className="text-xl font-extrabold">Cabaran label di kertas</h3>
-    <ol className="list-decimal space-y-1 pl-5">
-      <li>Tulis angka 11 hingga 20. Tulis satu nombor pada setiap baris.</li>
-      <li>Di sebelah setiap angka, tulis nombor itu dalam perkataan.</li>
-      <li>Bila sudah siap, tunjukkan tulisan kamu kepada ibu bapa atau guru.</li>
-    </ol>
-    <details className="rounded-xl bg-white px-3">
-      <summary className="flex min-h-11 cursor-pointer items-center gap-2 font-semibold"><span aria-hidden="true">▸</span>Lihat contoh jika perlu</summary>
-      <ul className="grid grid-cols-2 gap-2 border-t border-amber-100 py-3 max-[380px]:grid-cols-1">
-        {paperWords.map((word,i)=><li key={word}><strong>{11+i}</strong> · {word}</li>)}
-      </ul>
-    </details>
-    <details className="rounded-xl bg-white px-3">
-      <summary className="flex min-h-11 cursor-pointer items-center gap-2 font-semibold"><span aria-hidden="true">▸</span>Untuk ibu bapa atau guru</summary>
-      <div className="space-y-3 border-t border-amber-100 py-3">
-        <p>Minta anak baca satu nombor. Semak turutan, bentuk angka, ejaan dan jarak. Puji satu perkara yang betul. Jika perlu, pilih satu tulisan untuk anak baiki.</p>
-        <div className="flex flex-wrap gap-2">
-          <button type="button" className={primary} onClick={()=>setReview("checked")}>Sudah saya semak</button>
-          <button type="button" className={secondary} onClick={()=>setReview("again")}>Cuba baiki satu lagi</button>
-        </div>
-        <p role="status">{review==="checked"?"Tahniah, kamu sudah berlatih menulis di kertas!":review==="again"?"Pilih satu nombor untuk ditulis semula. Tunjukkan tulisan baharu kamu.":""}</p>
+  const missionTitle=useId();
+  const steps=[
+    ["Sediakan label","Ambil kertas dan pensel. Tulis 11 hingga 20, satu angka pada setiap baris."],
+    ["Tulis nama nombor","Di sebelah setiap angka, tulis nombor itu dalam perkataan."],
+    ["Tunjuk hasil kamu","Baca satu nombor kepada ibu bapa atau guru. Minta mereka lihat tulisan kamu."]
+  ];
+  return <aside aria-labelledby={missionTitle} className="sq-paper overflow-hidden rounded-3xl border border-teal-200 bg-white shadow-sm">
+    <div className="sq-paper-cover relative isolate overflow-hidden bg-teal-950 p-4 text-white">
+      <div className="min-w-0 space-y-2">
+        <span className="inline-flex items-center gap-2 rounded-full bg-amber-200 px-3 py-1 text-sm font-extrabold text-teal-950"><span aria-hidden="true">✦</span> Misi bonus · Pilihan</span>
+        <h3 id={missionTitle} className="sq-paper-title break-words font-extrabold leading-tight">Bengkel Label Suku Penyu</h3>
+        <p className="text-teal-50">“Jom buat 10 label nombor untuk bengkel kita!”</p>
       </div>
-    </details>
-    <p className="text-sm text-slate-700">Tiada orang dewasa sekarang? Tunjukkan kemudian. Pelajaran kamu sudah selesai.</p>
-    <p className="text-sm text-slate-700">Butang semakan ini untuk pratonton sahaja. Maklum balas tidak disimpan.</p>
+      <svg aria-hidden="true" viewBox="0 0 160 104" className="sq-paper-art">
+        <path d="M16 25h16m-8-8v16m112 46h18m-9-9v18M124 12h10m-5-5v10" stroke="#fcd56f" strokeWidth="2.5" strokeLinecap="round"/>
+        <g transform="rotate(-13 66 58)"><path d="M36 33h49l18 24-18 23H36a5 5 0 0 1-5-5V38a5 5 0 0 1 5-5Z" fill="#78caba" stroke="#0e635a" strokeWidth="2"/><circle cx="90" cy="57" r="3" fill="#0e635a"/></g>
+        <g transform="rotate(9 72 55)"><path d="M44 26h54l18 24-18 24H44a5 5 0 0 1-5-5V31a5 5 0 0 1 5-5Z" fill="#fff1c9" stroke="#f6ca67" strokeWidth="2"/><circle cx="104" cy="50" r="3" fill="#a86d14"/><path d="M51 61h36" stroke="#b68941" strokeWidth="2" strokeDasharray="4 3"/><text x="51" y="50" fill="#134e4a" fontSize="16" fontWeight="800" fontFamily="sans-serif">11–20</text></g>
+        <g transform="rotate(33 116 58)"><path d="M111 24h11v54l-5.5 12-5.5-12Z" fill="#ffca64" stroke="#172b2a" strokeWidth="1.5"/><path d="M111 24h11v9h-11Z" fill="#fb9076"/><path d="M111 77h11l-5.5 13Z" fill="#fff1c9"/><path d="m114 85 2.5 5 2.5-5Z" fill="#134e4a"/></g>
+      </svg>
+    </div>
+    <div className="space-y-3 p-4">
+      <details className="sq-paper-disclosure">
+        <summary className="sq-paper-summary rounded-xl px-4 text-base font-bold">Buka misi bonus</summary>
+        <div className="space-y-3 pt-3">
+          <ol className="sq-paper-steps">
+            {steps.map(([label,instruction],i)=><li key={label} className="sq-paper-step rounded-2xl border border-teal-100 bg-teal-50 p-3">
+              <span aria-hidden="true" className="sq-paper-number">{i+1}</span>
+              <div><h4 className="font-extrabold text-teal-950">{label}</h4><p>{instruction}</p></div>
+            </li>)}
+          </ol>
+          <details className="sq-paper-disclosure rounded-xl border border-amber-200 bg-amber-50">
+            <summary className="sq-paper-summary px-3 font-semibold">Lihat contoh jika perlu</summary>
+            <ul className="sq-paper-examples border-t border-amber-200 p-3">
+              {paperWords.map((word,i)=><li className="flex min-w-0 items-baseline gap-2 rounded-lg bg-white px-2 py-1" key={word}><strong className="w-6 shrink-0 text-teal-900">{11+i}</strong><span>{word}</span></li>)}
+            </ul>
+          </details>
+          <details className="sq-paper-disclosure rounded-xl border border-teal-200 bg-white">
+            <summary className="sq-paper-summary px-3 font-semibold">Untuk ibu bapa atau guru</summary>
+            <div className="space-y-3 border-t border-teal-100 p-3">
+              <p>Minta anak baca satu nombor. Semak turutan, bentuk angka, ejaan dan jarak. Puji satu perkara yang betul. Jika perlu, pilih satu tulisan untuk anak baiki.</p>
+              <div className="flex flex-wrap gap-2">
+                <button type="button" className={primary} onClick={()=>setReview("checked")}>Sudah saya semak</button>
+                <button type="button" className={secondary} onClick={()=>setReview("again")}>Cuba baiki satu lagi</button>
+              </div>
+              <div role="status">
+                {review==="checked"&&<div className="sq-paper-stamp rounded-xl border border-teal-200 bg-teal-50 p-3"><span aria-hidden="true">★</span><div><strong>Tahniah, pembuat label!</strong><p>Kamu sudah berlatih menulis di kertas.</p></div></div>}
+                {review==="again"&&<p className="rounded-xl bg-amber-50 p-3">Pilih satu nombor untuk ditulis semula. Tunjukkan tulisan baharu kamu.</p>}
+              </div>
+              <p className="text-sm text-slate-700">Untuk pratonton sahaja. Maklum balas tidak disimpan.</p>
+            </div>
+          </details>
+        </div>
+      </details>
+      <p className="text-sm text-slate-700">Pelajaran kamu sudah selesai. Kamu boleh buat misi ini sekarang atau kemudian.</p>
+    </div>
   </aside>;
 }
 
