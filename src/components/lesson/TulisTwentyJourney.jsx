@@ -152,11 +152,22 @@ export default function TulisTwentyJourney({blocks}){
       <ol className="mt-2 flex flex-wrap gap-2 text-sm">{titles.map((title,i)=>
         <li key={title} aria-current={i===stages[step]?"step":undefined} className={i===stages[step]?"rounded-full bg-teal-800 px-3 py-1 font-bold text-white":"rounded-full bg-teal-50 px-3 py-1 text-teal-950"}>{i+1}. {title}</li>)}</ol>
     </nav>}
-    {step===-1&&<><p className="text-lg">Hai, saya Suku Penyu. Jom tulis label untuk bekas guli!</p>{next("Mula pengembaraan",()=>go(0))}</>}
-    {step===0&&<div className="sq-tulis-story">
-      <img src={storyImage} alt="Suku Penyu melihat kertas label dan meletakkan hujung pensel padanya." width="1080" height="720" className="h-auto w-full rounded-2xl" />
-      <div className="space-y-3"><p className="text-lg font-semibold">“Bekas guli belum berlabel. Tolong Suku tulis jumlah guli dalam angka dan perkataan!”</p>
-      {next("Jom tulis label",()=>go(1))}</div>
+    {step===-1&&<div className="sq-tulis-hero">
+      <img src={storyImage} alt="Suku Penyu melihat kertas label dan meletakkan hujung pensel padanya." width="1080" height="720" className="sq-tulis-hero-image" />
+      <div className="sq-tulis-hero-copy">
+        <span className="sq-tulis-tag"><span aria-hidden="true">✦</span> Misi Label Suku</span>
+        <h3 className="sq-tulis-display">Jom, jadi pembuat label!</h3>
+        <p>Hai, saya Suku Penyu! Bekas guli saya belum berlabel. Boleh kamu bantu?</p>
+        <p className="sq-tulis-goal">Misi kamu: tulis nombor 11 hingga 20 dalam angka dan perkataan.</p>
+        {next("Mula pengembaraan",()=>go(0))}
+      </div>
+    </div>}
+    {step===0&&<div className="sq-tulis-mission">
+      <span className="sq-tulis-tag">Misi kamu</span>
+      <h3 className="text-2xl font-extrabold text-teal-950">Siapkan label bekas guli.</h3>
+      <p>Suku mahu setiap label ada dua baris. Tulis angka di atas dan nama nombor di bawah.</p>
+      <div className="sq-tulis-label-pattern"><span>Angka</span><span>Nama nombor</span></div>
+      {next("Jom tulis label",()=>go(1))}
     </div>}
     {step===1&&<>
       <h3 className="text-lg font-bold">Tulis bersama Suku</h3><p>Lihat cara menulis nombor ini dalam angka dan perkataan.</p>
@@ -194,7 +205,17 @@ export default function TulisTwentyJourney({blocks}){
       </div>
       {seen&&next(index<data(6).cards.length-1?"Kad seterusnya":"Mula pengukuhan",()=>index<data(6).cards.length-1?go(4,index+1):go(5))}
     </>}
-    {step===5&&(done?<><p role="status">{data(7).text}</p><section className="rounded-xl bg-teal-50 p-3" aria-label="Refleksi"><p className="text-sm font-bold text-teal-950">Cuba sebut</p><p>{data(1).text}</p></section><PaperMission/></>:index===5&&!bonus?<div className="space-y-3">
+    {step===5&&(done?<><section className="sq-tulis-finale" aria-label="Misi Label Selesai">
+      <div className="sq-tulis-seal" aria-hidden="true"><span>★</span></div>
+      <div className="space-y-3">
+        <span className="sq-tulis-tag">Misi Label Selesai</span>
+        <h3 className="sq-tulis-display" role="status">Syabas, pembuat label!</h3>
+        <p>Kamu sudah lengkapkan 5 latihan teras{bonus?" dan 5 soalan pilihan":""}. Terima kasih kerana membantu Suku!</p>
+        <div className="sq-tulis-reflection" aria-label="Refleksi">
+          <p className="font-bold text-teal-950">Cuba sebut:</p><p>{data(1).text}</p>
+        </div>
+      </div>
+    </section><PaperMission/></>:index===5&&!bonus?<div className="space-y-3">
       <h3 className="font-bold">Lima latihan selesai!</h3><p>Kamu boleh tamat di sini atau cuba lima soalan pilihan.</p>
       <div className="flex flex-wrap gap-2">{next("Cuba 5 soalan pilihan",()=>B(true))}<button type="button" className={secondary} onClick={()=>D(true)}>Tamat pengembaraan</button></div>
     </div>:q&&<>

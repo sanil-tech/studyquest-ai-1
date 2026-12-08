@@ -35,3 +35,24 @@
   .sq-paper-steps { grid-template-columns: repeat(3,minmax(0,1fr)); }
   .sq-paper-step { flex-direction: column; }
 }
+
+/* Storybook invitation and mission sticker share the label theme. */
+.sq-tulis-hero { display:grid; overflow:hidden; border:1px solid #9ccbbd; border-radius:1.4rem; background:#fffefa; }
+.sq-tulis-hero-image { display:block; inline-size:100%; block-size:auto; align-self:center; }
+.sq-tulis-hero-copy, .sq-tulis-mission { display:grid; align-content:center; justify-items:start; gap:.75rem; padding:clamp(.85rem,3cqi,1.5rem); min-inline-size:0; }
+.sq-tulis-display { color:#103f37; font-weight:850; font-size:clamp(1.4rem,5cqi,2.15rem); line-height:1.12; overflow-wrap:anywhere; }
+.sq-tulis-tag { display:inline-flex; align-items:center; gap:.35rem; max-inline-size:100%; padding:.25rem .65rem; background:#ffdf92; color:#442b04; border-radius:999px; font-size:.875rem; font-weight:800; }
+.sq-tulis-goal, .sq-tulis-reflection { padding:.7rem .85rem; border:1px solid #bbded1; border-radius:.85rem; background:#f2fbf6; color:#163d31; }
+.sq-tulis-mission { border:1px solid #e4c575; border-radius:1.25rem; background:#fffaf0; }
+.sq-tulis-label-pattern { display:grid; gap:.2rem; padding:.5rem 1rem; border:1px dashed #98702d; border-radius:.7rem; background:#fff; color:#4a3518; }
+.sq-tulis-label-pattern > span + span { border-block-start:1px solid #bdd6cb; padding-block-start:.2rem; }
+.sq-tulis-finale { display:grid; gap:1rem; align-items:start; overflow:hidden; border:1px solid #b5d6be; border-radius:1.35rem; background:radial-gradient(ellipse at 10% 0%, #fff0c2, transparent 62%), #f0faf4; padding:clamp(1rem,3cqi,1.5rem); }
+.sq-tulis-seal { display:grid; place-items:center; inline-size:4rem; aspect-ratio:1; color:#56350c; background:#ffd46f; border:2px dashed #986217; outline:3px solid #fff7da; outline-offset:-6px; border-radius:25% 30% 25% 30%; font-size:2.1rem; transform:rotate(-7deg); }
+@container sq-tulis (min-width: 700px) {
+  .sq-tulis-hero { grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); }
+  .sq-tulis-finale { grid-template-columns:4.5rem minmax(0,1fr); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sq-tulis-seal { animation:tulis-stamp .32s ease-out both; }
+  @keyframes tulis-stamp { from { opacity:.2; transform:rotate(4deg) scale(.86); } }
+}
