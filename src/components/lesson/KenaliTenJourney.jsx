@@ -43,7 +43,7 @@ function NumberCard({count}) {
   return <p className="flex items-baseline gap-3"><strong className="text-4xl text-teal-950">{count}</strong><span className="text-2xl font-bold">{NUMBER_WORDS[count]}</span></p>;
 }
 
-export default function KenaliTenJourney({lesson, isPreview = true}) {
+export default function KenaliTenJourney({lesson, isPreview = true, onCoreComplete}) {
   const data=t=>lesson.blocks.find(b=>b.block_type===t)?.content||{};
   const story=data("STORY_HOOK"), bank=data("KNOWLEDGE_CHECK").questions||[];
   const practiceCards=data("INTERACTIVE_PRACTICE").seed_data?.pairs||[];
@@ -53,6 +53,10 @@ export default function KenaliTenJourney({lesson, isPreview = true}) {
   const [flash,setFlash]=useState(0), [flipped,setFlipped]=useState(false);
   const [part,setPart]=useState(0), [index,setIndex]=useState(0), [choice,setChoice]=useState(null);
   const [result,setResult]=useState(false), [finished,setFinished]=useState(false);
+  const coreAnswers=useRef([]);
+  const saveStateRef=useRef("idle");
+  const [saveState,setSaveState]=useState("idle");
+  const [saveMessage,setSaveMessage]=useState("");
   const [urls,setUrls]=useState({}), [enabled,setEnabled]=useState(true), [last,setLast]=useState(null), [audioError,setAudioError]=useState(false);
   const player=useRef(null), title=useRef(null), quizQuestion=useRef(null);
   const cancelAdvance=useRef(null), playTicket=useRef(0), countHold=useRef(null);
@@ -113,15 +117,28 @@ export default function KenaliTenJourney({lesson, isPreview = true}) {
     setMarks(next);
     if(teaching) play(tenCountClip(next.length,count),false,undefined,true);
   }
-  const nextQuiz=()=>{
-    if(index===4){setResult(true);play(part===0?"bonus":"finish");return}
+  const saveCore = async () => {
+    if (!onCoreComplete || !["idle","error"].includes(saveStateRef.current)) return;
+    saveStateRef.current="saving";setSaveState("saving");setSaveMessage("");
+    try {
+      await onCoreComplete(coreAnswers.current.slice(0,5));
+      saveStateRef.current="saved";setSaveState("saved");
+    } catch (error) {
+      saveStateRef.current="error";setSaveState("error");
+      setSaveMessage(error?.message || "Kemajuan belum disimpan.");
+    }
+  };
+  const nextQuiz=(answer)=>{
+    if(answer!==q.correct_index)return;
+    if(part===0)coreAnswers.current[index]=answer;
+    if(index===4){setResult(true);play(part===0?"bonus":"finish");if(part===0)void saveCore();return}
     setChoice(null);setIndex(index+1);play("question-"+(part*5+index+1));
   };
   const chooseQuiz=i=>{
     setChoice(i);
     if(i!==q.correct_index) {play(q.visual?"practice-retry":"retry");return}
     const canAutoNext=index<4 && Boolean(urls["question-"+(part*5+index+1)]);
-    play("answer-"+(part*5+index),false,canAutoNext ? nextQuiz : undefined);
+    play("answer-"+(part*5+index),false,canAutoNext ? ()=>nextQuiz(i) : undefined);
   };
 
   return <section className={panel+" space-y-4"} aria-label="Pengembaraan Kenali 1 hingga 10">
@@ -199,9 +216,14 @@ export default function KenaliTenJourney({lesson, isPreview = true}) {
       {q.visual&&<Marbles count={q.visual.count} scatter={q.visual.layout==="scatter"}/>}
       <Answers options={q.options} selected={choice} correct={q.correct_index} onSelect={chooseQuiz}/>
       {choice!==null&&<p role="status" className="rounded-xl bg-teal-50 p-3 text-lg">{choice===q.correct_index?"Betul! "+q.explanation:(q.visual?TEN_COPY["practice-retry"]:TEN_COPY.retry)}</p>}
-      {choice===q.correct_index&&<button className={forward} onClick={nextQuiz}>{index===4?"Lihat ringkasan":"Soalan seterusnya"}</button>}
+      {choice===q.correct_index&&<button className={forward} onClick={()=>nextQuiz(choice)}>{index===4?"Lihat ringkasan":"Soalan seterusnya"}</button>}
       {part===1&&<button className={outline} onClick={()=>{setFinished(true);play("finish")}}>Tamat latihan pilihan</button>}
     </>)}
+    {stage===4 && (result || finished || part===1) && saveState!=="idle" &&
+      <div className="flex flex-wrap items-center gap-2 text-sm">
+        <p role="status">{saveState==="saved"?"Kemajuan disimpan.":saveState==="saving"?"Menyimpan kemajuan…":saveMessage}</p>
+        {saveState==="error"&&<button type="button" className={outline} onClick={saveCore}>Cuba simpan lagi</button>}
+      </div>}
     <p className="border-t border-teal-100 pt-3 text-sm text-slate-600">{isPreview ? "Pratonton draf. Kemajuan dan ganjaran tidak disimpan." : "Ini latihan, bukan ujian."} {Object.keys(urls).length===0?"Audio Suku belum disediakan.":""}</p>
   </section>;
 }
