@@ -1,0 +1,17 @@
+.sq-tulis { container: sq-tulis / inline-size; }
+.sq-tulis-story { display: grid; gap: 1rem; align-items: center; }
+.sq-tulis-body form { max-inline-size: 34rem; }
+@container sq-tulis (min-width: 700px) {
+  .sq-tulis-header, .sq-tulis-body { padding: 1.5rem; }
+  .sq-tulis-story { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 1.5rem; }
+}
+.sq-tulis-flip { inline-size: 100%; max-inline-size: 27rem; perspective: 900px; }
+.sq-tulis-flip-inner { display: grid; transform-style: preserve-3d; transition: transform .28s ease; }
+.sq-tulis-flip[data-revealed="true"] .sq-tulis-flip-inner { transform: rotateY(180deg); }
+.sq-tulis-face { display: grid; grid-area: 1 / 1; align-content: center; min-block-size: 8rem; backface-visibility: hidden; }
+.sq-tulis-face[hidden] { display: grid; visibility: hidden; }
+.sq-tulis-back { transform: rotateY(180deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .sq-tulis-flip-inner { transition: none; }
+}
