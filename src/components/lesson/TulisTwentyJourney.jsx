@@ -4,13 +4,14 @@ import { checkWriting } from "../../../base44/shared/tulisTwenty.mjs";
 
 import "./tulisTwentyJourney.css";
 
+const guidedPaper=[11,14,20];
 const paperWords=["sebelas","dua belas","tiga belas","empat belas","lima belas","enam belas","tujuh belas","lapan belas","sembilan belas","dua puluh"];
 
 function PaperMission(){
   const [review,setReview]=useState("");
   const missionTitle=useId();
   const steps=[
-    ["Sediakan label","Ambil kertas dan pensel. Tulis 11 hingga 20, satu angka pada setiap baris."],
+    ["Sediakan label","Tulis 11 hingga 15 dahulu, satu angka pada setiap baris. Sambung 16 hingga 20 apabila kamu sedia."],
     ["Tulis nama nombor","Di sebelah setiap angka, tulis nombor itu dalam perkataan."],
     ["Tunjuk hasil kamu","Baca satu nombor kepada ibu bapa atau guru. Minta mereka lihat tulisan kamu."]
   ];
@@ -40,9 +41,13 @@ function PaperMission(){
           </ol>
           <details className="sq-paper-disclosure rounded-xl border border-amber-200 bg-amber-50">
             <summary className="sq-paper-summary px-3 font-semibold">Lihat contoh jika perlu</summary>
-            <ul className="sq-paper-examples border-t border-amber-200 p-3">
-              {paperWords.map((word,i)=><li className="flex min-w-0 items-baseline gap-2 rounded-lg bg-white px-2 py-1" key={word}><strong className="w-6 shrink-0 text-teal-900">{11+i}</strong><span>{word}</span></li>)}
-            </ul>
+            <div className="space-y-3 border-t border-amber-200 p-3">
+              {[0,5].map(start=><section key={start} aria-label={start===0?"Contoh 11 hingga 15":"Contoh 16 hingga 20"}>
+                <h4 className="mb-2 font-bold">{start===0?"Set 1 · 11–15":"Set 2 · 16–20"}</h4>
+                <ul className="sq-paper-examples">{paperWords.slice(start,start+5).map((word,i)=>
+                  <li className="flex min-w-0 items-baseline gap-2 rounded-lg bg-white px-2 py-1" key={word}><strong className="w-6 shrink-0 text-teal-900">{11+start+i}</strong><span>{word}</span></li>)}</ul>
+              </section>)}
+            </div>
           </details>
           <details className="sq-paper-disclosure rounded-xl border border-teal-200 bg-white">
             <summary className="sq-paper-summary px-3 font-semibold">Untuk ibu bapa atau guru</summary>
@@ -102,6 +107,30 @@ function StrokeModel(){
   </svg>;
 }
 
+const paperStrokes={
+  0:[["M30 16 C7 16 7 65 30 65 C53 65 53 16 30 16",[30,16]]],
+  1:[["M30 16 V65",[30,16]]],
+  2:[["M14 28 C14 9 51 11 46 31 C43 44 24 54 14 65 H49",[14,28]]],
+  4:[["M38 16 L12 48 H49",[38,16]],["M39 22 V65",[39,22]]],
+};
+
+function PaperWritingExample({number}){
+  const mark=useId();
+  const word=paperWords[number-11];
+  return <figure className="max-w-md space-y-2 rounded-2xl border border-teal-200 bg-white p-3">
+    <figcaption className="font-bold text-teal-950">Contoh: {number} · {word}</figcaption>
+    <svg viewBox="0 0 140 80" className="block w-full max-w-[220px] rounded-lg bg-teal-50" role="img"
+      aria-label={`Bentuk angka ${number}. Titik jingga menunjukkan tempat mula. Anak panah menunjukkan arah.`}>
+      <defs><marker id={mark} viewBox="0 0 9 9" refX="7" refY="4.5" markerWidth="3" markerHeight="3" orient="auto"><path d="M0 0L9 4.5L0 9Z" fill="#03665a"/></marker></defs>
+      <path d="M6 67H134" stroke="#a3c9c1" strokeDasharray="3 3"/>
+      {String(number).split("").map((digit,i)=><g key={i} transform={`translate(${12+62*i} 0)`}>
+        {paperStrokes[digit].map(([d,[x,y]])=><g key={d}><path d={d} fill="none" stroke="#03665a" strokeWidth="3.7" strokeLinecap="round" strokeLinejoin="round" markerEnd={`url(#${mark})`}/><circle cx={x} cy={y} r="3.2" fill="#d97706"/></g>)}
+      </g>)}
+    </svg>
+    <p>{number===11?"Tulis sebelas sebagai satu perkataan.":number===14?"Tulis empat, tinggalkan satu ruang, kemudian tulis belas.":"Tulis dua, tinggalkan satu ruang, kemudian tulis puluh."}</p>
+  </figure>;
+}
+
 export default function TulisTwentyJourney({blocks}){
   const [step,S]=useState(-1), [index,I]=useState(0), [seen,V]=useState(false), [bonus,B]=useState(false), [done,D]=useState(false);
   const heading=useRef(null), answer=useRef(null);
@@ -138,14 +167,16 @@ export default function TulisTwentyJourney({blocks}){
     </>}
     {step===2&&<WritingBox key={"try"+index} question={data(4).examples[index]} onNext={()=>index===0?go(2,1):go(3)} nextLabel={index===0?"Latihan seterusnya":"Tulis di kertas"}/>}
     {step===3&&<div className="space-y-3">
-      <h3 className="text-lg font-bold">Cuba di kertas</h3><p>Tulis satu nombor sahaja. Jika tiada kertas, teruskan ke kad imbas.</p>
-      <p>Tulis <strong>{data(3).paper.digit}</strong> pada kertas. Di bawahnya, tulis <strong>{data(3).paper.word}</strong>.</p>
-      {!seen?next("Lihat contoh",()=>V(true)):<>
-        <div className="rounded-xl bg-teal-50 p-4"><p className="text-3xl font-bold">{data(3).paper.digit}</p><p className="text-xl font-bold">{data(3).paper.word}</p></div>
-        <p>Bandingkan dengan tulisan kamu. Lihat susunan dan bentuk angka, ejaan dan ruang antara perkataan.</p>
-        <p>Kalau ada guru atau ibu bapa, tunjuk tulisan kamu dan baca nombor itu.</p>
+      <h3 className="text-lg font-bold">Cuba di kertas</h3>
+      <p>Contoh {index+1} / {guidedPaper.length}</p>
+      <p>Tulis <strong>{guidedPaper[index]}</strong> dalam angka. Di bawahnya, tulis nama nombor itu.</p>
+      {!seen?next("Saya dah cuba · Lihat contoh",()=>V(true)):<>
+        <PaperWritingExample number={guidedPaper[index]}/>
+        <p>Bandingkan tulisan kamu. Semak bentuk angka, ejaan dan ruang.</p>
+        {index+1<guidedPaper.length&&next("Nombor seterusnya",()=>go(3,index+1))}
       </>}
-      <button type="button" className={seen?primary:secondary} onClick={()=>go(4)}>Teruskan ke kad imbas</button>
+      <button type="button" className={seen&&index+1===guidedPaper.length?primary:secondary} onClick={()=>go(4)}>Teruskan ke kad imbas</button>
+      {!seen&&<p className="text-sm text-slate-700">Tiada kertas? Kamu boleh teruskan ke kad imbas.</p>}
     </div>}
     {card&&<>
       <p>Kad {index+1} / {data(6).cards.length}</p>
