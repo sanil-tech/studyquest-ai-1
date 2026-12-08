@@ -51,13 +51,22 @@ function FlashCard({model,picked,onMark,revealed,onReveal}) {
   </div>;
 }
 
-export default function KenaliTwentyJourney({lesson, preview=true}) {
+export default function KenaliTwentyJourney({lesson, preview=true, onCoreComplete}) {
   const get=t=>lesson.blocks.find(b=>b.block_type===t)?.content||{};
   const guide=get("CONCEPT_CPA").examples.filter(m=>m.number===13||m.number===20), practice=get("INTERACTIVE_PRACTICE").examples;
   const bank=get("KNOWLEDGE_CHECK").questions, flash=get("KEY_TAKEAWAY").models;
   const bridge=get("INTERACTIVE_PRACTICE").bridge;
   const [stage,S]=useState(-1), [index,I]=useState(0), [picked,P]=useState([]), [choice,C]=useState(null), [revealed,R]=useState(false), [finished,F]=useState(false);
   const voice=useTwentyVoice(lesson);
+  const coreAnswers=useRef([]), saving=useRef(false);
+  const [saveState,setSaveState]=useState("idle");
+  const saveCore=async()=>{
+    if(!onCoreComplete||saving.current||saveState==="done")return;
+    saving.current=true;setSaveState("saving");
+    try {await onCoreComplete([...coreAnswers.current]);setSaveState("done");}
+    catch {setSaveState("error");}
+    finally {saving.current=false;}
+  };
   const heading=useRef(null);
   useEffect(()=>{if(stage>=0)heading.current?.focus({preventScroll:true})},[stage]);
   const go=(n,i=0,clip)=>{S(n);I(i);P([]);C(null);R(false);voice.play(clip,{hold:clip==="guide"})};
@@ -79,6 +88,7 @@ export default function KenaliTwentyJourney({lesson, preview=true}) {
   const nextQ=()=>{
     C(null);
     if(index===9){finish();return}
+    if(index===4) void saveCore();
     I(index+1);
     voice.play(index===4?"bonus":"question-"+(index+1));
   };
@@ -140,12 +150,16 @@ export default function KenaliTwentyJourney({lesson, preview=true}) {
       {q.visual&&<Trays groups={q.visual} challenge/>}
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">{q.options.map((v,i)=><button key={v} type="button" className={optStyle} disabled={choice===q.correct_index} onClick={()=>{
         C(i);const correct=i===q.correct_index;
+        if(correct&&index<5)coreAnswers.current[index]=i;
         const auto=correct&&index!==4&&index!==9&&!!voice.urls["question-"+(index+1)];
         voice.play((correct?"answer-":"hint-")+index,{next:auto?nextQ:undefined});
       }}>{v}</button>)}</div>
       {choice!==null&&<p role="status">{choice===q.correct_index?twentySayAnswer(q):"Cuba lagi. "+q.hint}</p>}
       {choice===q.correct_index&&button(index===9?"Tamat pengembaraan":index===4?"Lihat ringkasan":"Soalan seterusnya",nextQ)}
     </>)}
+    {!preview&&saveState==="saving"&&<p role="status">Menyimpan kemajuan…</p>}
+    {!preview&&saveState==="done"&&<p role="status">Kemajuan disimpan.</p>}
+    {!preview&&saveState==="error"&&<div><p role="status">Kemajuan belum disimpan.</p>{button("Cuba simpan semula",saveCore)}</div>}
     {preview&&<p className="border-t border-teal-100 pt-3 text-sm text-slate-600">Pratonton draf sahaja. Tiada rekod kemajuan disimpan.</p>}
   </section>;
 }
