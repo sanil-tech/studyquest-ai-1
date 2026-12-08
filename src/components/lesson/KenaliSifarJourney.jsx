@@ -4,14 +4,16 @@ import { ArrowLeft, ArrowRight, CheckCircle2, RotateCcw, Sparkles, Volume2, Volu
 import { Button } from "@/components/ui/button";
 import MathVisualDiagram from "./MathVisualDiagram";
 import PencilBoxActivity from "./PencilBoxActivity";
+import SukuTrail, { ZERO_NEXT_ACTIONS } from "./SukuTrail";
 import EmptyBowlCheck from "./EmptyBowlCheck";
 import { OpenBoxFront, OpenBoxInterior } from "./OpenBoxArtwork";
 import { isPencilBoxCard } from "@/lib/kenaliSifarPencilBox.mjs";
-import { getTeacherVoiceState, playSukuPenyuClip, stopTeacherVoice, unlockSukuPenyuAudio, useTeacherVoice } from "@/lib/teacherVoice";
+import { getSavedSukuPenyuUrl, getTeacherVoiceState, playSukuPenyuClip, preloadSukuPenyuClip, stopTeacherVoice, unlockSukuPenyuAudio, useTeacherVoice } from "@/lib/teacherVoice";
 
 import { KENALI_SIFAR_STORY } from "@/lib/kenaliSifarStory";
 import { ZERO_STAGES, ZERO_PRACTICE, ZERO_FLASHCARDS, ZERO_CORE_QUESTIONS, ZERO_OPTIONAL_QUESTIONS, ZERO_ROUND_GUIDES, ZERO_PENCIL_GUIDE, buildZeroReinforcementResult, getKenaliSifarWorkedGuide, recordZeroFirstAnswer, scoreZeroRound, startKenaliSifarWorkedVoice, zeroQuizVoiceText } from "@/lib/kenaliSifarJourney";
 import celebrationSound from "@/assets/audio/kenali-sifar-kids-yeah.mp3";
+import { ZERO_BASKET_REVEAL_CLIP, ZERO_BASKET_REVEAL_TEXT, ZERO_CORE_INTRO_CLIP, ZERO_CORE_INTRO_TEXT, ZERO_PENCIL_COMPLETE_CLIP, ZERO_WELCOME_CLIP, ZERO_WELCOME_CUE, ZERO_WELCOME_TITLE } from "../../../base44/shared/kenaliSifarAudioPlan.mjs";
 import storybook from "@/assets/images/kenali-sifar-storybook.webp";
 import sukuPenyu from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
 
@@ -103,12 +105,23 @@ const SukuSavedAudio = createContext(null);
 
 function SukuAuto({ text, clip }) {
   const manifest = useContext(SukuSavedAudio);
+  const manifestRef = useRef(manifest);
+  useLayoutEffect(() => { manifestRef.current = manifest; }, [manifest]);
+  const savedUrl = getSavedSukuPenyuUrl(clip, manifest);
   useEffect(() => {
-    const timer = window.setTimeout(() => {
-      if (!document.hidden) void playSukuPenyuClip(clip, text, undefined, manifest);
-    }, 0);
-    return () => window.clearTimeout(timer);
-  }, [clip, text, manifest]);
+    let started = false;
+    const speakWhenVisible = () => {
+      if (started || document.hidden) return;
+      started = true;
+      void playSukuPenyuClip(clip, text, undefined, manifestRef.current);
+    };
+    window.document.addEventListener("visibilitychange", speakWhenVisible);
+    const timer = window.setTimeout(speakWhenVisible, 0);
+    return () => {
+      window.clearTimeout(timer);
+      window.document.removeEventListener("visibilitychange", speakWhenVisible);
+    };
+  }, [clip, text, savedUrl]);
   return null;
 }
 
@@ -237,8 +250,15 @@ function QuizVisual({ kind }) {
   return <ContainerFigure kind={kind === "box" ? "kotak" : "mangkuk"} item={kind === "box" ? "pensel" : "buah"} />;
 }
 
-function ReviewedBasketComparison() {
+function ReviewedBasketComparison({ onReveal }) {
   const [revealed, setRevealed] = useState(false);
+  const revealedRef = useRef(false);
+  const reveal = () => {
+    if (revealedRef.current) return;
+    revealedRef.current = true;
+    setRevealed(true);
+    onReveal?.();
+  };
   return (
     <div className="space-y-3">
       <div className="grid grid-cols-2 gap-3">
@@ -246,8 +266,8 @@ function ReviewedBasketComparison() {
           <ContainerFigure key={obj.owner} kind="bakul" label={obj.owner} count={obj.count} revealCount={revealed} spaced />
         ))}
       </div>
-      {revealed ? <p role="status" className="font-semibold">Tiada epal dalam bakul Adam. Bilangannya sifar.</p> :
-        <Button type="button" variant="outline" className={largeButton} onClick={() => setRevealed(true)}>Lihat bilangan epal</Button>}
+      {revealed ? <p role="status" className="font-semibold">{ZERO_BASKET_REVEAL_TEXT}</p> :
+        <Button type="button" variant="outline" className={largeButton} onClick={reveal}>Lihat bilangan epal</Button>}
     </div>
   );
 }
@@ -310,6 +330,9 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
   const [stage, setStage] = useState(0);
   const [started, setStarted] = useState(false);
   const startedRef = useRef(false);
+  const [welcomePlaying, setWelcomePlaying] = useState(false);
+  const welcomeControl = useRef(null);
+  useEffect(() => () => welcomeControl.current?.cancel(), []);
   const [furthest, setFurthest] = useState(0);
   const [openingAnswer, setOpeningAnswer] = useState(null);
   const [checkedOpening, setCheckedOpening] = useState(false);
@@ -337,6 +360,8 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
   const [round, setRound] = useState("core");
   const [quizIndex, setQuizIndex] = useState(0);
   const [quizChoice, setQuizChoice] = useState(null);
+  const [coreIntroDone, setCoreIntroDone] = useState(false);
+  const coreIntroPlayed = useRef(false);
   const quizSolved = useRef(false);
   const quizHeadingRef = useRef(null);
   const cardConfetti = useRef(null);
@@ -364,11 +389,63 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
   const quizCorrect = quizChoice === question?.correct;
   const quizSpeaking = /(?:-quiz-feedback-|-[0-9]-feedback$)/.test(narrationId || "") && ["loading", "playing"].includes(narrationStatus);
   const manifest = published?.sukuAudio;
+  useEffect(() => {
+    if (feedbackMuted || !manifest || document.hidden) return;
+    if (!started) {
+      if (stage === 0) void preloadSukuPenyuClip(ZERO_WELCOME_CLIP, manifest);
+      return;
+    }
+    if (stage === 0) void preloadSukuPenyuClip("concept-0", manifest);
+    if (stage === 1 && concept < 3) void preloadSukuPenyuClip("concept-" + (concept + 1), manifest);
+    if (stage === 1 && concept === 0) void preloadSukuPenyuClip(ZERO_PENCIL_COMPLETE_CLIP, manifest);
+    if (stage === 1 && concept === 1) void preloadSukuPenyuClip(ZERO_BASKET_REVEAL_CLIP, manifest);
+    if (stage === 3) void preloadSukuPenyuClip(ZERO_CORE_INTRO_CLIP, manifest);
+  }, [started, feedbackMuted, stage, concept, manifest]);
   const savedVersionId = published?.versionId;
   const recapClip = savedVersionId ? "published-" + savedVersionId + "-recap" : "recap";
   const recapSpeech = published ? published.summary.join(" ") : spokenReveal;
   const quizVoiceClip = !published ? "quiz-fixed-" + question.id :
     "published-" + published.versionId + "-quiz-" + question.sourceIndex;
+  const coreIntroUrl = getSavedSukuPenyuUrl(ZERO_CORE_INTRO_CLIP, manifest);
+  const coreIntroPending = stage === 4 && round === "core" && quizIndex === 0 &&
+    quizChoice === null && score === undefined && !finished && !coreIntroDone && Boolean(coreIntroUrl);
+  useEffect(() => {
+    if (!coreIntroPending) return;
+    if (!autoNarration || feedbackMuted || coreIntroPlayed.current) {
+      setCoreIntroDone(true);
+      return;
+    }
+    let active = true;
+    let requested = false;
+    let timeout;
+    const complete = () => {
+      if (!active) return;
+      active = false;
+      window.clearTimeout(timeout);
+      setCoreIntroDone(true);
+    };
+    const playIntro = () => {
+      if (!active || requested || document.hidden) return;
+      requested = true;
+      void preloadSukuPenyuClip("quiz-" + question.sourceIndex, manifest);
+      timeout = window.setTimeout(() => {
+        if (getTeacherVoiceState().activeId === "kenali-sifar-pilot-" + ZERO_CORE_INTRO_CLIP) stopTeacherVoice();
+        complete();
+      }, 18000);
+      void playSukuPenyuClip(ZERO_CORE_INTRO_CLIP, ZERO_CORE_INTRO_TEXT, {
+        onPlaying: () => { if (active) coreIntroPlayed.current = true; },
+        onEnded: complete,
+        onError: complete,
+      }, manifest).then(result => { if (result !== "playing") complete(); }, complete);
+    };
+    document.addEventListener("visibilitychange", playIntro);
+    playIntro();
+    return () => {
+      active = false;
+      window.clearTimeout(timeout);
+      document.removeEventListener("visibilitychange", playIntro);
+    };
+  }, [coreIntroPending, autoNarration, feedbackMuted, manifest, question.sourceIndex]);
   const answeredScore = scoreZeroRound(questions, answers);
   const practice = practiceCards[practiceIndex];
   const quantitativePractice = practice.answerType === "quantity";
@@ -517,13 +594,38 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
   const startJourney = () => {
     if (startedRef.current) return;
     startedRef.current = true;
-    if (!feedbackMuted) {
-      unlockSukuPenyuAudio();
-      speakOpening();
-      setAutoNarration(true);
-    }
-    setStarted(true);
-    headingRef.current?.focus({ preventScroll: true });
+    const openMission = (withAudio) => {
+      if (withAudio) {
+        speakOpening();
+        setAutoNarration(true);
+      }
+      setStarted(true);
+      headingRef.current?.focus({ preventScroll: true });
+    };
+    if (feedbackMuted) { openMission(false); return; }
+    unlockSukuPenyuAudio();
+    if (!getSavedSukuPenyuUrl(ZERO_WELCOME_CLIP, manifest)) { openMission(true); return; }
+    setWelcomePlaying(true);
+    if (guidedMission) void preloadSukuPenyuClip("mission-r2", manifest);
+    let active = true;
+    let timer;
+    const cancel = () => {
+      if (!active) return false;
+      active = false;
+      window.clearTimeout(timer);
+      welcomeControl.current = null;
+      return true;
+    };
+    const finishWelcome = (withAudio) => {
+      if (!cancel()) return;
+      setWelcomePlaying(false);
+      openMission(withAudio);
+    };
+    welcomeControl.current = { cancel, finish: finishWelcome };
+    timer = window.setTimeout(() => finishWelcome(true), 12000);
+    const next = () => finishWelcome(true);
+    void playSukuPenyuClip(ZERO_WELCOME_CLIP, "", { onEnded: next, onError: next }, manifest)
+      .then(result => { if (result !== "playing") next(); }, next);
   };
   const chooseOpening = (value) => {
     if (!startedRef.current || openingSolved.current) return;
@@ -548,6 +650,7 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
   const chooseQuiz = index => {
     if (quizSolved.current || score !== undefined || finishedRef.current) return;
     const correct = index === question.correct;
+    if (coreIntroPending) setCoreIntroDone(true);
     if (correct) quizSolved.current = true;
     setAnswers(prev => recordZeroFirstAnswer(prev, question.id, index));
     setQuizChoice(index);
@@ -629,7 +732,9 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
     <SukuSavedAudio.Provider value={manifest}>
     <div className={"mx-auto w-full max-w-2xl space-y-4 " + ink}>
       <audio ref={celebrationRef} src={celebrationSound} preload="auto" aria-hidden="true" />
-      <header className={card + " space-y-3"}>
+      <header className={card + " space-y-3"}
+        data-preview-audio-status={isAdminPreview ? narrationStatus : undefined}
+        data-preview-audio-clip={isAdminPreview ? narrationId : undefined}>
         <p className="text-sm font-semibold text-[#0F5132]">Matematik Tahun 1 · Pengembaraan 5 tahap</p>
         <h2 ref={headingRef} tabIndex={-1} className="scroll-mt-28 text-2xl font-bold outline-none">Kenali Sifar: {ZERO_STAGES[stage]}</h2>
         <div className="flex flex-wrap items-center gap-2">
@@ -645,6 +750,7 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
                 celebrationRef.current?.pause();
                 setFeedbackPending(false);
                 stopTeacherVoice();
+                welcomeControl.current?.finish(false);
               }
               setFeedbackMuted(!feedbackMuted);
               setAutoNarration(started && feedbackMuted);
@@ -658,15 +764,7 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
             Pratonton Draf Sebenar (baca sahaja) · Memaparkan teks, {flashcards.length} kad imbas dan {(published?.coreQuestions || ZERO_CORE_QUESTIONS).length + (published?.optionalQuestions || ZERO_OPTIONAL_QUESTIONS).length} soalan daripada draf ini. Tiada kemajuan disimpan.
           </p>
         )}
-        <nav aria-label="Tahap pengembaraan" className="flex flex-wrap gap-2">
-          {ZERO_STAGES.map((label, index) =>
-            <button key={label} type="button" aria-current={stage === index ? "step" : undefined}
-              disabled={index > furthest} onClick={() => goTo(index)}
-              className={"rounded-lg border px-3 py-2 text-sm font-semibold disabled:opacity-50 " + (stage === index ? "bg-[#0F5132] text-white" : "bg-[#F4F6F0] text-[#173B2F]")}>
-              {index + 1}. {label}
-            </button>
-          )}
-        </nav>
+        <SukuTrail stage={stage} furthest={furthest} onGoTo={goTo} />
       </header>
 
       {stage === 0 && !started && <section aria-labelledby="kenali-sifar-welcome" className={card + " space-y-4"}>
@@ -674,11 +772,12 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
           <img src={sukuPenyu} width="64" height="64" alt="" className="size-16 shrink-0 rounded-2xl object-cover" />
           <div>
             <p className="text-sm font-semibold text-[#0F5132]">Suku Penyu</p>
-            <h3 id="kenali-sifar-welcome" className="text-xl font-bold">Sedia untuk misi pertama?</h3>
+            <h3 id="kenali-sifar-welcome" className="text-xl font-bold">{ZERO_WELCOME_TITLE}</h3>
           </div>
         </div>
-        <p>Jom ikut Suku Penyu ke beranda dan kenali maksud sifar.</p>
-        <Button type="button" className={primary} onClick={startJourney}>Mula pengembaraan</Button>
+        <p>{ZERO_WELCOME_CUE}</p>
+        <Button type="button" className={primary} onClick={startJourney} disabled={welcomePlaying}>Mula pengembaraan</Button>
+        {welcomePlaying && <p role="status" className="text-sm text-[#405A4D]">Suku Penyu sedang bercerita.</p>}
       </section>}
 
       {stage === 0 && started && <>
@@ -707,14 +806,20 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
         {(reviewedTeroka && concept === 0) || isPencilBoxCard(concept, conceptCard) ? (
           <PencilBoxActivity key={published.versionId + "-concrete-pencils"} reviewed={reviewedTeroka}
             onReset={() => {
-              if (getTeacherVoiceState().activeId === "kenali-sifar-pilot-practice-feedback-empty") stopTeacherVoice();
+              if (["practice-feedback-empty", ZERO_PENCIL_COMPLETE_CLIP].some(key =>
+                getTeacherVoiceState().activeId === "kenali-sifar-pilot-" + key)) stopTeacherVoice();
             }}
             onEmpty={() => {
               if (feedbackMuted) return;
               unlockSukuPenyuAudio();
-              void playSukuPenyuClip("practice-feedback-empty", "", undefined, manifest);
+              const clip = manifest?.[ZERO_PENCIL_COMPLETE_CLIP] ? ZERO_PENCIL_COMPLETE_CLIP : "practice-feedback-empty";
+              void playSukuPenyuClip(clip, "", undefined, manifest);
             }} />
-        ) : reviewedTeroka && concept === 1 ? <ReviewedBasketComparison /> :
+        ) : reviewedTeroka && concept === 1 ? <ReviewedBasketComparison onReveal={() => {
+          if (feedbackMuted || !getSavedSukuPenyuUrl(ZERO_BASKET_REVEAL_CLIP, manifest)) return;
+          unlockSukuPenyuAudio();
+          void playSukuPenyuClip(ZERO_BASKET_REVEAL_CLIP, "", undefined, manifest);
+        }} /> :
           reviewedTeroka && concept === 2 ? <ReviewedZeroSymbol /> :
           reviewedTeroka && concept === 3 ? <EmptyBowlCheck key={published.versionId}
             figure={<ContainerFigure kind="mangkuk" item="guli" count={0} label="Mangkuk" />}
@@ -822,11 +927,11 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
 
       {stage === 4 && <>
         <Guide title={round === "core" ? "Pengukuhan: " + questions.length + " soalan" : "Laluan Rahsia: " + questions.length + " soalan bonus"}
-          cue={ZERO_ROUND_GUIDES[round]} />
+          cue={round === "core" ? ZERO_CORE_INTRO_TEXT : ZERO_ROUND_GUIDES[round]} />
         {score === undefined && !finished && <section className={card + " space-y-3"}>
           <p className="text-sm font-semibold">Soalan {quizIndex + 1} daripada {questions.length}</p>
           <h3 ref={quizHeadingRef} tabIndex={-1} className="text-lg font-bold">{question.prompt}</h3>
-          {autoNarration && quizChoice === null && quizVoiceClip && <SukuAuto key={quizVoiceClip} clip={quizVoiceClip}
+          {autoNarration && !coreIntroPending && quizChoice === null && quizVoiceClip && <SukuAuto key={quizVoiceClip} clip={quizVoiceClip}
             text={zeroQuizVoiceText(question.prompt, question.choices)} />}
           {question.visual?.type === "zero_container" ? <ContainerFigure kind={question.visual.container} count={question.visual.count} item={question.visual.item} spaced /> : published ? (question.visual && <MathVisualDiagram visual={question.visual} />) : <QuizVisual kind={question.picture} />}
           <div className="grid gap-2" role="group" aria-label="Pilihan jawapan">
@@ -863,7 +968,7 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           {started && stage < 4 && <Button type="button" className={primary + " w-full sm:order-2 sm:ml-auto sm:w-auto"} disabled={!canContinue}
             aria-describedby={stage === 2 && !canContinue ? "kenali-practice-next-hint" : undefined} onClick={advance}>
-            {["Teruskan ke Nota", "Teruskan ke Latihan", "Teruskan ke Kad Imbas", "Mula Pengukuhan"][stage]}<ArrowRight className="ml-2 size-4 shrink-0" />
+            {(reviewedTeroka ? ZERO_NEXT_ACTIONS : ["Teruskan ke Nota", "Teruskan ke Latihan", "Teruskan ke Kad Imbas", "Mula Pengukuhan"])[stage]}<ArrowRight className="ml-2 size-4 shrink-0" aria-hidden="true" />
           </Button>}
           {stage > 0 && <Button type="button" variant="outline" className="h-auto min-h-11 w-full sm:w-auto" onClick={() => goTo(stage - 1)}><ArrowLeft className="mr-2 size-4" />Kembali</Button>}
         </div>

@@ -182,6 +182,12 @@ export default function LessonShellRenderer({
   );
 
   const blocks = useMemo(() => lessonShell?.blocks || [], [lessonShell]);
+  // Voice progress re-renders this shell. Keep the journey/manifest stable
+  // so the current narration is not started again on loading/playing updates.
+  const kenaliSifarJourney = useMemo(() =>
+    getPublishedKenaliSifarJourney(lessonShell, { allowDraft: !preferPublishedContent }),
+  [lessonShell, preferPublishedContent]);
+
   const meta = lessonShell?.meta || lessonShell?.metadata || {};
   const mascot = meta.mascot || "Suku Penyu";
   const lessonIdentity = `${meta.sp_code || ""}-${meta.title || meta.topic || ""}`;
@@ -302,7 +308,7 @@ export default function LessonShellRenderer({
   }
 
   if (preferPublishedContent) {
-    const published = getPublishedKenaliSifarJourney(lessonShell);
+    const published = kenaliSifarJourney;
     if (!published) return <p role="alert" className="rounded-2xl border bg-white p-4">Kandungan terbitan ini belum serasi dengan Kembara Kenali Sifar. Sila maklumkan kepada guru.</p>;
     return (
       <>
@@ -313,7 +319,7 @@ export default function LessonShellRenderer({
     );
   }
   if (isKenaliSifarStory(meta, blocksByType.STORY_HOOK?.content || {})) {
-    const draftJourney = getPublishedKenaliSifarJourney(lessonShell, { allowDraft: true });
+    const draftJourney = kenaliSifarJourney;
     if (!draftJourney) {
       return (
         <div role="alert" className="rounded-2xl border border-amber-300 bg-amber-50 p-5 text-sm text-amber-950 space-y-2">

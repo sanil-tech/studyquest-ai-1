@@ -2,6 +2,7 @@ import React, { useRef } from "react";
 import { RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PENCIL_IDS } from "@/lib/kenaliSifarPencilBox.mjs";
+import { ZERO_PENCIL_COMPLETE_TEXT } from "../../../base44/shared/kenaliSifarAudioPlan.mjs";
 import usePencilBox from "./usePencilBox";
 import { OpenBoxFront, OpenBoxInterior } from "./OpenBoxArtwork";
 
@@ -37,7 +38,7 @@ export default function PencilBoxActivity({ onEmpty, onReset, reviewed = false }
       <p ref={statusRef} tabIndex={-1} role="status" aria-live="polite" aria-atomic="true" className="rounded-xl bg-white/80 p-2 text-center text-base font-bold text-emerald-950 sm:text-lg">
         {remaining.length} batang pensel dalam kotak.
         {reviewed && remaining.length === 1 && <span className="block text-sm font-semibold">Keluarkan pensel terakhir.</span>}
-        {remaining.length === 0 && <span className="block text-sm font-semibold sm:text-base">Kotak masih ada. Tiada pensel di dalamnya. Itulah sifar.</span>}
+        {remaining.length === 0 && <span className="block text-sm font-semibold sm:text-base">{ZERO_PENCIL_COMPLETE_TEXT}</span>}
       </p>
       {remaining.length < 2 && <Button type="button" variant="outline" className="min-h-11" onClick={() => { onReset?.(); reset(); }}>
         <RotateCcw aria-hidden="true" className="mr-2 size-4" />Cuba lagi

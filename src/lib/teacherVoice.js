@@ -916,12 +916,39 @@ function isTrustedSavedAudioUrl(rawUrl) {
   }
 }
 
-export async function playSukuPenyuClip(clip, _script = "", playback, manifest) {
-  if (typeof window === "undefined") return "cancelled";
-  const id = "kenali-sifar-pilot-" + clip;
+const sukuPreloads = new Map();
+
+async function fetchStoredSukuAudio(url, signal) {
+  const response = await fetch(url, { signal });
+  if (!response.ok) throw new Error("Klip Suku tidak tersedia.");
+  const entry = { bytes: new Uint8Array(await response.arrayBuffer()), mimeType: "audio/wav" };
+  if (entry.bytes.byteLength <= 44) throw new Error("Klip Suku kosong.");
+  return entry;
+}
+
+export async function preloadSukuPenyuClip(clip, manifest) {
+  const asset = manifest?.[clip];
+  if (typeof window === "undefined" || asset?.voice !== "leda" || !isTrustedSavedAudioUrl(asset.url)) return;
+  const key = "suku-penyu-leda-file|" + asset.url;
+  if (audioBytesCache.has(key) || sukuPreloads.has(key)) return;
+  const job = fetchStoredSukuAudio(asset.url, AbortSignal.timeout(12000));
+  sukuPreloads.set(key, job);
+  try { rememberCachedAudio(key, await job); }
+  catch { /* Playing the active card can retry. */ }
+  finally { sukuPreloads.delete(key); }
+}
+
+export function getSavedSukuPenyuUrl(clip, manifest) {
   const localId = clip.replace(/^published-[a-z0-9_-]+?-(?=(?:concept-[0-3]|worked-step-[0-9]+|recap|mission-r2|quiz-[0-9](?:-feedback)?|flash-[0-2]-(?:front|back))$)/i, "");
   const asset = manifest && Object.hasOwn(manifest, localId) ? manifest[localId] : null;
   const saved = asset?.voice === "leda" && isTrustedSavedAudioUrl(asset.url) ? asset.url : null;
+  return saved;
+}
+
+export async function playSukuPenyuClip(clip, _script = "", playback, manifest) {
+  if (typeof window === "undefined") return "cancelled";
+  const id = "kenali-sifar-pilot-" + clip;
+  const saved = getSavedSukuPenyuUrl(clip, manifest);
   const staticAsset = Object.hasOwn(SUKU_PENYU_AUDIO, clip) ? SUKU_PENYU_AUDIO[clip] : null;
   const url = saved || staticAsset;
   ensureUnlockedAudioContext();
@@ -935,10 +962,10 @@ export async function playSukuPenyuClip(clip, _script = "", playback, manifest) 
   try {
     let entry = audioBytesCache.get(key);
     if (!entry) {
-      const response = await fetch(url, { signal: AbortSignal.any([controller.signal, AbortSignal.timeout(12000)]) });
-      if (!response.ok) throw new Error("Klip Suku tidak tersedia.");
-      entry = { bytes: new Uint8Array(await response.arrayBuffer()), mimeType: "audio/wav" };
-      if (entry.bytes.byteLength <= 44) throw new Error("Klip Suku kosong.");
+      const preload = sukuPreloads.get(key);
+      if (preload) entry = await preload.catch(() => null);
+      if (seq !== requestSeq) return "cancelled";
+      if (!entry) entry = await fetchStoredSukuAudio(url, AbortSignal.any([controller.signal, AbortSignal.timeout(12000)]));
     }
     if (seq !== requestSeq) return "cancelled";
     currentAbortController = null;

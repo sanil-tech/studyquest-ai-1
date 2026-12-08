@@ -36,11 +36,15 @@ test("new bank accepts visual contrast and rejects bad counts or a missing hint"
  assert.equal(result.valid,false);
  assert.equal(result.errors.length,4);
 });
-test("47-slot reviewed audio agrees with visible text and does not resume an obsolete clip",async()=>{
+test("51-slot reviewed audio agrees with visible text and does not resume an obsolete clip",async()=>{
  const input=structuredClone(archived), s=shell(input);
  const plan=await zeroAudioPlan(s.blocks);
  const scripts=zeroVersionScripts(s.blocks);
- assert.equal(Object.keys(plan).length,47);
+ assert.equal(Object.keys(plan).length,51);
+ assert.equal(scripts["mission-welcome"], "Sedia untuk misi pertama? Jom ikut Suku Penyu ke beranda dan kenali maksud sifar.");
+ assert.equal(scripts["core-round-intro"], "Jom jawab lima soalan. Ini latihan, bukan ujian.");
+ assert.equal(scripts["basket-reveal-answer"], "Tiada epal dalam bakul Adam. Bilangannya sifar.");
+ assert.equal(scripts["pencil-box-complete"], "Sifar batang pensel dalam kotak. Kotak masih ada. Tiada pensel di dalamnya. Itulah sifar.");
  assert.match(scripts["mission-r2"],/Ada epal atau tiada epal/);
  assert.match(scripts["quiz-2"],/Berapa buah bakul/);
  assert.match(scripts["flash-1-front"],/Berapa buah kotak/);
@@ -49,4 +53,15 @@ test("47-slot reviewed audio agrees with visible text and does not resume an obs
  assert.equal(journey.sukuAudio["quiz-2"],undefined);
  assert.equal(journey.sukuAudio["mission-r2"].hash,plan["mission-r2"]);
  assert.equal(journey.sukuAudio.recap.hash,plan.recap);
+});
+
+test("Teroka narration does not restart when playback state re-renders the lesson shell", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const shell = await readFile(new URL("../src/components/lesson/LessonShellRenderer.jsx", import.meta.url), "utf8");
+  const journey = await readFile(new URL("../src/components/lesson/KenaliSifarJourney.jsx", import.meta.url), "utf8");
+  assert.match(shell,/const kenaliSifarJourney = useMemo\(\(\) =>\s*getPublishedKenaliSifarJourney/);
+  const auto = journey.split("function SukuAuto")[1].split("function playCelebrationBeforeVoice")[0];
+  assert.match(auto,/\[clip, text, savedUrl\]/);
+  assert.match(auto,/manifestRef\.current/);
+  assert.doesNotMatch(auto,/\[clip, text, manifest\]/);
 });

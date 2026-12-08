@@ -1,6 +1,6 @@
 import { createClientFromRequest } from "npm:@base44/sdk@0.8.64";
 
-import { ZERO_AUDIO_LESSON_ID, zeroAudioPlan, zeroVersionScripts, readZeroAudioManifest } from "../../shared/kenaliSifarAudioPlan.mjs";
+import { ZERO_AUDIO_LESSON_ID, ZERO_WELCOME_CLIP, ZERO_CORE_INTRO_CLIP, ZERO_BASKET_REVEAL_CLIP, ZERO_PENCIL_COMPLETE_CLIP, zeroAudioPlan, zeroVersionScripts, readZeroAudioManifest } from "../../shared/kenaliSifarAudioPlan.mjs";
 import { requireRole, verifyChildSessionToken } from "../../shared/authGuard.ts";
 
 // Skrip ujian tetap: tiada nama murid atau teks bebas dihantar kepada penjana.
@@ -164,7 +164,7 @@ type Gateway = {
 
 // Use the same server-side gateway already used by generateTeacherVoice, but
 // lock the voice to Leda. No credentials or untrusted text are accepted from clients.
-async function generateGatewayClip(text: string, gateway?: Gateway): Promise<Clip> {
+async function generateGatewayClip(text: string, gateway?: Gateway, useCeriaGateway = false): Promise<Clip> {
   let connection: ReturnType<NonNullable<Gateway["connection"]>> | undefined;
   try {
     connection = gateway?.connection?.();
@@ -178,7 +178,7 @@ async function generateGatewayClip(text: string, gateway?: Gateway): Promise<Cli
     console.warn("[SukuPenyu] Leda gateway configuration unavailable");
     throw new Error("Laluan audio tidak tersedia.");
   }
-  for (const model of ["google/gemini-3.8-flash-tts", "google/gemini-3.8-flash-lite-tts"]) {
+  for (const model of useCeriaGateway ? ["gemini_2_5_flash_tts"] : ["google/gemini-3.8-flash-tts", "google/gemini-3.8-flash-lite-tts"]) {
     let response: Response;
     try {
       response = await fetch(base + "/audio/speech", {
@@ -189,7 +189,7 @@ async function generateGatewayClip(text: string, gateway?: Gateway): Promise<Cli
           "Content-Type": "application/json",
         },
         signal: AbortSignal.timeout(12_000),
-        body: JSON.stringify({ model, input: text, voice: "Leda", instructions: style, response_format: "wav" }),
+        body: JSON.stringify({ model, input: text, voice: "Leda", ...(useCeriaGateway ? {} : { instructions: style }), response_format: "wav" }),
       });
     } catch {
       console.warn("[SukuPenyu] Leda gateway transport failed", model);
@@ -349,8 +349,9 @@ Deno.serve(async (req: Request) => {
     }
     const text = zeroVersionScripts(blocks)?.[clip] || (Object.hasOwn(scripts, clip) ? scripts[clip] : "");
     if (!text) return Response.json({ error: "Skrip klip tidak sah." }, { status: 422 });
-    const keyForCache = "leda-only|" + text;
-    const task = cache.get(keyForCache) ?? generatePreparedLedaClip(text);
+    const useCeriaGateway = clip === ZERO_PENCIL_COMPLETE_CLIP || clip === ZERO_BASKET_REVEAL_CLIP || clip === ZERO_CORE_INTRO_CLIP || clip === ZERO_WELCOME_CLIP;
+    const keyForCache = (useCeriaGateway ? "leda-ceria|" : "leda-only|") + text;
+    const task = cache.get(keyForCache) ?? (useCeriaGateway ? generateGatewayClip(text, gateway, true) : generatePreparedLedaClip(text));
     cache.set(keyForCache, task);
     if (cache.size > MAX_CACHE_CLIPS) {
       const oldest = cache.keys().next().value;

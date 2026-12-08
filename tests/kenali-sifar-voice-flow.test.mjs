@@ -85,7 +85,7 @@ test("one explicit tap starts the mission, while a muted start stays silent", ()
   const body = source.slice(source.indexOf("  const startJourney ="), source.indexOf("  const chooseOpening ="));
   const run = muted => {
     const events = [];
-    const box = { startedRef:{current:false}, feedbackMuted:muted,
+    const box = { startedRef:{current:false}, feedbackMuted:muted, getSavedSukuPenyuUrl:()=>null, ZERO_WELCOME_CLIP:"mission-welcome", manifest:{},
       unlockSukuPenyuAudio:()=>events.push("unlock"), speakOpening:()=>events.push("mission"),
       setAutoNarration:()=>events.push("auto"), setStarted:()=>events.push("started"),
       headingRef:{current:{focus:()=>events.push("focus")}} };
@@ -102,7 +102,7 @@ test("one explicit tap starts the mission, while a muted start stays silent", ()
 test("pupil playback only uses saved Leda or reviewed built-in audio", () => {
   const voice = readFileSync(new URL("../src/lib/teacherVoice.js", import.meta.url), "utf8");
   const player = voice.slice(voice.indexOf("export async function playSukuPenyuClip"), voice.indexOf("export function useTeacherVoice"));
-  assert.match(player, /asset\?\.voice === "leda"/);
+  assert.match(voice.split("export function getSavedSukuPenyuUrl")[1].split("export async function playSukuPenyuClip")[0], /asset\?\.voice === "leda"/);
   assert.match(player, /if \(!url\) return "unavailable"/);
   assert.doesNotMatch(player, /functions\.invoke|GenerateSpeech|speechSynthesis/);
   assert.match(server, /strictCharacter\s*\?\s*generateCharacter\(text\)/);

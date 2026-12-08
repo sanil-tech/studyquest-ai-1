@@ -11,6 +11,15 @@ export const ZERO_AUDIO_FIXED = [
   "quiz-feedback-correct","quiz-feedback-retry",
 ];
 export const ZERO_AUDIO_BLOCK = "STORY_HOOK";
+export const ZERO_WELCOME_CLIP = "mission-welcome";
+export const ZERO_WELCOME_TITLE = "Sedia untuk misi pertama?";
+export const ZERO_WELCOME_CUE = "Jom ikut Suku Penyu ke beranda dan kenali maksud sifar.";
+export const ZERO_CORE_INTRO_CLIP = "core-round-intro";
+export const ZERO_CORE_INTRO_TEXT = "Jom jawab lima soalan. Ini latihan, bukan ujian.";
+export const ZERO_BASKET_REVEAL_CLIP = "basket-reveal-answer";
+export const ZERO_BASKET_REVEAL_TEXT = "Tiada epal dalam bakul Adam. Bilangannya sifar.";
+export const ZERO_PENCIL_COMPLETE_CLIP = "pencil-box-complete";
+export const ZERO_PENCIL_COMPLETE_TEXT = "Kotak masih ada. Tiada pensel di dalamnya. Itulah sifar.";
 
 export function audioBlockPayload(block) {
   try {
@@ -35,6 +44,12 @@ export function zeroVersionScripts(blocks) {
     "concept-3": clean(worked.problem_statement),
     recap: Array.isArray(recap.summary_points) ? recap.summary_points.map(clean).filter(Boolean).join(" ") : "",
   };
+  if (revision) {
+    parts[ZERO_PENCIL_COMPLETE_CLIP] = "Sifar batang pensel dalam kotak. " + ZERO_PENCIL_COMPLETE_TEXT;
+    parts[ZERO_BASKET_REVEAL_CLIP] = ZERO_BASKET_REVEAL_TEXT;
+    parts[ZERO_CORE_INTRO_CLIP] = ZERO_CORE_INTRO_TEXT;
+    parts[ZERO_WELCOME_CLIP] = ZERO_WELCOME_TITLE + " " + ZERO_WELCOME_CUE;
+  }
   if (revised) parts["mission-r2"] = clean("Hai, adik! " + ZERO_MISSION_GUIDE + " " + story.story_text + " " + ZERO_MISSION_QUESTION);
   if (Array.isArray(worked.solution_steps)) {
     worked.solution_steps.forEach((step, index) => {
