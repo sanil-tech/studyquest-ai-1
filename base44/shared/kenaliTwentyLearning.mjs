@@ -27,7 +27,7 @@ export function twentyModel(number) {
   return {number,word:NUMBER_NAMES[number-11],groups:number===20?[10,10]:[10,number-10]};
 }
 function countExplanation(m) {
-  return m.number===20 ? "Setiap bekas ada 10 guli. Semuanya ada 20 guli." :
+  return m.number===20 ? "Setiap bekas ada 10 guli. Semuanya ada 20 guli. Kita sebut dua puluh." :
     "Ada 10 guli dalam bekas pertama dan "+m.groups[1]+" guli lagi. Jumlahnya "+m.word+".";
 }
 export function buildTwentyBank(plan) {

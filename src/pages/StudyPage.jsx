@@ -215,6 +215,7 @@ export default function StudyPage() {
   if (!selectedSubject) {
     return (
       <div className="space-y-7 pb-8">
+        {import.meta.env.DEV && <Link className="inline-flex rounded-lg border px-3 py-2" to="/study/qa-matematik/qa-nombor?devSample=kenali-11-20-padan">QA murid: Kenali 11 hingga 20</Link>}
         {/* Editorial Intro Banner */}
         <section className="bg-white rounded-2xl border border-[#DEE3D8] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div className="space-y-2 max-w-2xl">
