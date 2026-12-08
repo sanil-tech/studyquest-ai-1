@@ -78,15 +78,10 @@ function Flash({q,next,label}){
     {shown&&<button type="button" onClick={next} className={button}>{label}</button>}
   </section>;
 }
-function StoryMap(){
-  return <figure className="rounded-2xl bg-emerald-50 p-4 text-emerald-950">
-    <svg viewBox="0 0 480 176" role="img" aria-label="Peta ringkas dari dua batas kebun ke pondok benih" className="block h-auto max-h-44 w-full rounded-xl">
-      <rect width="480" height="176" fill="#D1FAE5"/>
-      <path d="M12 158 C135 147 134 115 257 105 M467 154 C356 161 350 128 257 105 L257 54" fill="none" stroke="#FEF3C7" strokeWidth="25" strokeLinecap="round"/>
-      <path d="M210 58 l46 -34 45 34 Z" fill="#92400E"/><rect x="220" y="58" width="72" height="39" rx="2" fill="#FBBF24"/><rect x="248" y="71" width="18" height="26" fill="#78350F"/>
-      <g fill="#047857"><ellipse cx="68" cy="62" rx="53" ry="31"/><ellipse cx="411" cy="57" rx="53" ry="31"/></g>
-    </svg>
-    <figcaption className="mt-2 text-sm">Peta lakaran laluan kebun. Ilustrasi Suku belum dipasang.</figcaption>
+function StoryIllustration(){
+  return <figure className="overflow-hidden rounded-2xl bg-emerald-50">
+    <img src="https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/9cb36e02db384ab4bf17a37b1e7533e4_pola-nombor-cerita-suku-papan-tanda.png" alt={patternDraft.art.alt} width={1536} height={1024}
+      className="block h-auto w-full" decoding="async"/>
   </figure>;
 }
 export default function PolaNomborDraftPreview(){
@@ -106,7 +101,14 @@ export default function PolaNomborDraftPreview(){
     </header>
     <div className="space-y-4 p-4 sm:p-6">
       <h3 className="text-xl font-black">{lesson.title}</h3>
-      {stage===0&&<><StoryMap/><p>{patternDraft.story}</p><button type="button" className={button} onClick={go}>{lesson.action}</button></>}
+      {stage===0&&<>
+        <StoryIllustration/>
+        <div className="space-y-1"><p className="text-sm font-bold text-emerald-800">Cerita Suku</p><p className="text-base leading-relaxed">{patternDraft.story}</p></div>
+        <div className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-amber-950">
+          <p className="mb-1 text-sm font-bold">Misi kamu</p><p className="font-semibold leading-relaxed">{patternDraft.mission}</p>
+        </div>
+        <button type="button" className={button} onClick={go}>{lesson.action}</button>
+      </>}
       {stage>=1&&stage<=3&&<>
         {stage===1?<RepeatDiagram example={patternDraft.examples.repeat}/>:<StepDiagram values={lesson.visual} delta={lesson.delta}/>}
         <p>{lesson.text}</p>
