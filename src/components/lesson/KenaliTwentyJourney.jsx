@@ -3,7 +3,7 @@ import { markTwenty } from "../../../base44/shared/kenaliTwentyLearning.mjs";
 
 const nextStyle="min-h-12 rounded-xl bg-teal-800 px-4 py-2 font-bold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-800";
 const optStyle="min-h-12 rounded-xl border border-teal-700 bg-white px-4 py-2 text-lg font-bold text-teal-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";
-const headings=["Cerita","Bilang bersama","Cuba sendiri","Kad imbas","Pengukuhan"];
+const headings=["Cerita","Bilang bersama","Cuba sendiri","Padan Bersama","Kad imbas","Pengukuhan"];
 
 function Trays({groups,picked=[],mark,labels=false,challenge=false}) {
   return <div className="grid max-w-2xl gap-3 sm:grid-cols-2" aria-label="Dua bekas guli">
@@ -21,24 +21,25 @@ function Trays({groups,picked=[],mark,labels=false,challenge=false}) {
     </section>)}
   </div>;
 }
-export default function KenaliTwentyJourney({lesson}) {
+export default function KenaliTwentyJourney({lesson, preview=true}) {
   const get=t=>lesson.blocks.find(b=>b.block_type===t)?.content||{};
   const guide=get("CONCEPT_CPA").examples.filter(m=>m.number===13||m.number===20), practice=get("INTERACTIVE_PRACTICE").examples;
   const bank=get("KNOWLEDGE_CHECK").questions, flash=get("KEY_TAKEAWAY").models;
+  const bridge=get("INTERACTIVE_PRACTICE").bridge;
   const [stage,S]=useState(-1), [index,I]=useState(0), [picked,P]=useState([]), [choice,C]=useState(null), [revealed,R]=useState(false), [finished,F]=useState(false);
   const go=(n,i=0)=>{S(n);I(i);P([]);C(null);R(false)};
-  const current=stage===1?guide[index]:stage===2?practice[index]:stage===3?flash[index]:null;
+  const current=stage===1?guide[index]:stage===2?practice[index]:stage===4?flash[index]:null;
   const q=bank[index];
   const name=m=><p className="text-xl font-bold text-teal-950"><strong className="text-3xl">{m.number}</strong> · {m.word}</p>;
   const button=(label,action)=><button type="button" className={nextStyle} onClick={action}>{label}</button>;
-  return <section aria-label="Pratonton Kenali 11 hingga 20" className="space-y-4 rounded-2xl border border-teal-100 bg-white p-4 text-slate-950 sm:p-6">
+  return <section aria-label={preview?"Pratonton Kenali 11 hingga 20":"Kenali 11 hingga 20"} className="space-y-4 rounded-2xl border border-teal-100 bg-white p-4 text-slate-950 sm:p-6">
     <p className="text-sm font-bold uppercase text-teal-800">Kenali 11 hingga 20 · Suku Penyu</p>
     <h2 className="text-2xl font-extrabold">{stage<0?"Jom susun guli!":headings[stage]}</h2>
-    {stage>=0&&<p className="text-sm font-semibold text-slate-600">Langkah {stage+1} / 5</p>}
+    {stage>=0&&<p className="text-sm font-semibold text-slate-600">Langkah {stage+1} / 6</p>}
     {stage<0&&<>{button("Mula pengembaraan",()=>go(0))}</>}
     {stage===0&&<><p className="text-lg">{get("STORY_HOOK").text}</p><p>{get("LEARNING_OBJECTIVE").text}</p>{button("Lihat cara membilang",()=>go(1))}</>}
     {(stage===1||stage===2)&&current&&<>
-      <p className="text-lg">{stage===1?"Ketik guli yang ditanda. Sebut nombornya.":"Ketik setiap guli sekali. Sebut jumlahnya sebelum semak."}</p>
+      <p className="text-lg">{stage===1?"Ketik guli yang berbingkai. Sebut nombor yang muncul.":"Ketik setiap guli sekali. Sebut jumlahnya sebelum semak."}</p>
       <Trays groups={current.groups} picked={picked} labels={stage===1} mark={i=>P(v=>markTwenty(v,i,current.number))}/>
       {picked.length===10&&<p role="status" className="font-bold">Sudah ada 10. Sekarang bilang guli di bekas kedua.</p>}
       {picked.length===current.number&&<>
@@ -48,13 +49,25 @@ export default function KenaliTwentyJourney({lesson}) {
         </>}
       </>}
     </>}
-    {stage===3&&current&&<>
+    {stage===3&&bridge&&<>
+      <h3 className="text-xl font-bold">{index===0?"Lihat contoh":"Giliran kamu"}</h3>
+      {index===0?<><p>Lihat guli dalam kedua-dua bekas. Sebut nama nombornya.</p>
+        <Trays groups={bridge.example.groups} challenge/>{name(bridge.example)}
+        {button("Cuba satu padanan",()=>go(3,1))}</>:
+        <><p>Pilih angka bagi nombor ini.</p><p className="text-2xl font-bold">{bridge.tryWord}</p>
+          <div className="grid grid-cols-3 gap-2">{bridge.tryOptions.map(v=><button key={v} type="button" className={optStyle}
+            disabled={choice===bridge.correct} onClick={()=>C(v)}>{v}</button>)}</div>
+          {choice!==null&&<p role="status">{choice===bridge.correct?"Betul. "+bridge.correct+" disebut "+bridge.tryWord+".":"Cuba lagi. Baca nama nombor itu perlahan-lahan."}</p>}
+          {choice===bridge.correct&&button("Buka kad imbas",()=>go(4))}
+        </>}
+    </>}
+    {stage===4&&current&&<>
       <p>Kad {index+1} / {flash.length}</p>
       <Trays groups={current.groups} challenge/>
       {revealed?name(current):button("Pusing kad untuk lihat jawapan",()=>R(true))}
-      {revealed&&button(index+1<flash.length?"Kad seterusnya":"Mula pengukuhan",()=>index+1<flash.length?go(3,index+1):go(4))}
+      {revealed&&button(index+1<flash.length?"Kad seterusnya":"Mula pengukuhan",()=>index+1<flash.length?go(4,index+1):go(5))}
     </>}
-    {stage===4&&(finished?<p role="status">{get("MISSION_COMPLETE").text}</p>:index===5&&!revealed?<><h3 className="text-lg font-bold">Lima latihan selesai!</h3>
+    {stage===5&&(finished?<p role="status">{get("MISSION_COMPLETE").text}</p>:index===5&&!revealed?<><h3 className="text-lg font-bold">Lima latihan selesai!</h3>
       <div className="flex flex-wrap gap-2">{button("Cuba 5 soalan pilihan",()=>R(true))}{button("Tamat pengembaraan",()=>F(true))}</div></>:q&&<>
       <p>{index<5?"Latihan":"Pilihan"} · Soalan {1+index%5} / 5</p><h3 className="text-xl font-bold">{q.stem}</h3>
       {q.cue&&<p className="text-3xl font-extrabold">{q.cue}</p>}
@@ -63,6 +76,6 @@ export default function KenaliTwentyJourney({lesson}) {
       {choice!==null&&<p role="status">{choice===q.correct_index?"Betul. "+q.explanation:"Cuba lagi. "+q.hint}</p>}
       {choice===q.correct_index&&button(index===9?"Tamat pengembaraan":"Seterusnya",()=>{if(index===9){F(true);return}I(index+1);C(null)})}
     </>)}
-    <p className="border-t border-teal-100 pt-3 text-sm text-slate-600">Pratonton draf sahaja. Tiada audio atau rekod kemajuan disimpan.</p>
+    {preview&&<p className="border-t border-teal-100 pt-3 text-sm text-slate-600">Pratonton draf sahaja. Tiada audio atau rekod kemajuan disimpan.</p>}
   </section>;
 }

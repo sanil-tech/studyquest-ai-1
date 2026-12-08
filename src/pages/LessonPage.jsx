@@ -19,6 +19,8 @@ import confetti from "canvas-confetti";
 import { motion, AnimatePresence } from "framer-motion";
 import BlockRenderer, { bersihkanTeksUntukSuara } from "@/components/lesson/BlockRenderer";
 import LessonShellRenderer from "@/components/lesson/LessonShellRenderer";
+import KenaliTwentyJourney from "@/components/lesson/KenaliTwentyJourney";
+import { twentyPublishedView } from "../../base44/shared/kenaliTwentyLearning.mjs";
 import { isKenaliSifarStory } from "@/lib/kenaliSifarStory";
 import { getSampleKSSRLesson } from "@/services/generateKSSRContent";
 import { findCuratedMathYear1Lesson } from "@/data/kssr/matematikTahun1";
@@ -210,6 +212,8 @@ export default function LessonPage() {
       }))
     };
   }, [isV2Lesson, packageData, sortedBlocks, curatedMathYear1Fallback]);
+
+  const twentyView=useMemo(()=>twentyPublishedView(packageData,sortedBlocks),[packageData,sortedBlocks]);
 
   const isPublishedKenaliSifar = !isDraftPreview &&
     packageData?.lesson?.status === "published" &&
@@ -482,7 +486,8 @@ export default function LessonPage() {
               </div>
             )}
           </div>
-          <LessonShellRenderer
+          {twentyView.kind==="twenty" ? <KenaliTwentyJourney key={v2LessonData.lesson_version_id} lesson={twentyView.lesson} preview={isPreviewMode}/> :
+            twentyView.kind==="blocked" ? <p role="status" className="rounded-xl bg-white p-4">Pelajaran ini belum sedia untuk dipaparkan.</p> : <LessonShellRenderer
             lessonShell={v2LessonData}
             preferPublishedContent={isPublishedKenaliSifar}
             studentName={studentName}
@@ -542,7 +547,7 @@ export default function LessonPage() {
           }}
           onNavigateBack={() => navigate(`/study/${subjectId || ''}`)}
           onMistake={handleMistake}
-        />
+        />}
         </div>
         <AITutorPanel
           context={tutorContext}
