@@ -5,6 +5,8 @@
 // menyunting, mempratonton paparan murid, dan menerbitkan terus ke Base44.
 
 import React, { useState, useMemo, useEffect, useRef } from "react";
+import KenaliHundredJourney from "@/components/lesson/KenaliHundredJourney";
+import { isKenaliHundred, readHundredPlan } from "../../base44/shared/kenaliHundred.mjs";
 import { useNavigate } from "react-router-dom";
 import {
   ArrowLeft,
@@ -324,7 +326,7 @@ export default function AdminContentStudio() {
           description: result.is_fallback
             ? result.ai_error ||
               "Perkhidmatan AI tidak dapat dihubungi. Sila sunting nota secara manual."
-            : `SP ${st.sp_code} · 8 blok lengkap, ${qCount} soalan PBD${
+            : isKenaliHundred(normalized.meta) ? `SP ${st.sp_code} · 8 blok, ${qCount} soalan pengukuhan (5 + 5).` : `SP ${st.sp_code} · 8 blok lengkap, ${qCount} soalan PBD${
                 hasPoster ? " & Poster Rumusan" : ""
               } sedia disemak.`
         });
@@ -785,7 +787,7 @@ export default function AdminContentStudio() {
   }
 
   const handlePublishLesson = async () => {
-    if (!activeLesson) return;
+    if (!activeLesson || isKenaliHundred(activeLesson.meta || activeLesson.metadata)) return;
 
     if (activeLesson.is_fallback) {
       toast({
@@ -955,6 +957,8 @@ export default function AdminContentStudio() {
   };
 
   const activeMeta = activeLesson?.meta || activeLesson?.metadata || {};
+  const isHundred=isKenaliHundred(activeMeta);
+  const hundredPlan=isHundred?activeLesson?.blocks?.[0]?.content?.hundredPlan:null;
   const activePubKey =
     activeLesson?.subtopic_key ||
     (activeMeta.grade && activeMeta.topic && activeMeta.subtopic
@@ -1024,7 +1028,7 @@ export default function AdminContentStudio() {
           <button
             type="button"
             onClick={handlePublishLesson}
-            disabled={isPublishing || savingDraftToDb || preparingZeroAudio || !activeLesson || (isZeroDraft && (!matchingZeroDraft || !savedDraftMeta?.audio?.complete || !savedDraftMeta?.approved))}
+            disabled={isPublishing || savingDraftToDb || preparingZeroAudio || !activeLesson || isHundred || (isZeroDraft && (!matchingZeroDraft || !savedDraftMeta?.audio?.complete || !savedDraftMeta?.approved))}
             className="px-4 py-2 rounded-xl bg-[#133E30] hover:bg-[#1A5240] disabled:opacity-45 text-white text-xs font-semibold flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
           >
             {isPublishing ? (
@@ -1694,7 +1698,9 @@ export default function AdminContentStudio() {
                 </section>
               )}
 
-              {workspaceView === "editor" ? (
+              {isHundred ? (readHundredPlan(hundredPlan)
+                ? <KenaliHundredJourney key={activeLesson.id} plan={hundredPlan}/>
+                : <p role="status">Jana draf Kenali 21 hingga 100 yang sah untuk membuka pratonton.</p>) : workspaceView === "editor" ? (
                 <InteractiveLessonEditor
                   lesson={activeLesson}
                   onChange={handleActiveLessonChange}
