@@ -1,6 +1,6 @@
 export const susunan = Object.freeze({
  title: "Papan Tanda Laluan Kebun", subtopic: "Susunan Nombor", subject: "Matematik", grade:"Tahun 1", topic:"Nombor hingga 100", sk:"1.5", sp:["1.5.1","1.5.2"],
- story:"Suku Penyu mahu menunjukkan jalan ke batas baharu. Papan tanda sudah dibawa ke kebun, tetapi nombornya belum disusun. Ada satu tempat kosong di tepi laluan.",
+ story:"Suku Penyu mahu menunjukkan jalan ke batas baharu. Troli baru sampai dengan papan tanda yang bercampur. Suku mahu letak setiap papan di tempatnya. Satu tempat di tepi laluan masih kosong.",
  mission:"Tolong Suku susun papan tanda dari kecil ke besar. Selepas itu, pilih nombor untuk papan yang hilang.",
  reflection:"Saya boleh membilang menaik dan menurun. Saya boleh mengisi nombor yang hilang.",
  artBrief:"Ilustrasi buku cerita Melayu, Suku Penyu memandang papan tanda kayu di tangannya, di tepi laluan kebun yang bersambung ke batas. Sebuah troli memuatkan papan kosong. Fokus pada arah mata, tangan dan papan, bayang semula jadi, palet kehijauan hangat. Tiada angka atau tulisan pada ilustrasi; nombor tepat dipaparkan sebagai unsur UI berasingan.",

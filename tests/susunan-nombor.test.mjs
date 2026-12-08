@@ -17,7 +17,7 @@ test("jawapan unik, arah sah, jurang tetap, penerangan dan skrip",()=>{
    assert.deepEqual([...q.answer].sort((a,b)=>a-b),[...q.choices].sort((a,b)=>a-b));
    const sign=Math.sign(q.answer[1]-q.answer[0]);
    assert(q.answer.slice(1).every((n,i)=>Math.sign(n-q.answer[i])===sign));
-   assert.equal(sign,q.prompt.includes("menaik")?1:-1);
+   assert.equal(sign,q.prompt.includes("kecil ke besar")?1:-1);
   }else{
    assert(q.sequence.every(n=>Number.isInteger(n)&&n>=0&&n<=100));
    assert(q.sequence.slice(1).every((n,i)=>n-q.sequence[i]===q.delta));
@@ -28,4 +28,16 @@ test("jawapan unik, arah sah, jurang tetap, penerangan dan skrip",()=>{
   assert(q.voice.question&&q.voice.hint&&q.voice.explanation);
   assert.equal(q.voice.explanation,q.explanation);
  }
+});
+
+test("semua lengkung rajah menggunakan sela dan arah sebenar",()=>{
+ for(const [step,up,down] of susunan.stages[2].models){
+  for(const [row,delta] of [[up,step],[down,-step]]){
+   assert.equal(row.length,3);
+   assert(row.every(n=>Number.isInteger(n)&&n>=0&&n<=100));
+   assert(row.slice(1).every((n,i)=>n-row[i]===delta));
+  }
+ }
+ assert.match(susunan.story,/Troli/);
+ assert.match(susunan.mission,/susun/);
 });

@@ -6,7 +6,7 @@ const tile="min-h-12 min-w-12 rounded-xl border-2 border-emerald-700 bg-white px
 const panel="space-y-4 rounded-2xl border border-emerald-200 bg-white p-3 sm:p-5";
 const stages=["Misi","Susun papan","Cari jiran","Lompat sama jauh","Pengukuhan","Pilihan","Pilihan","Refleksi"];
 function GardenScene(){
- return <svg viewBox="0 0 540 236" role="img" aria-label="Suku Penyu memegang papan tanda kosong di tepi laluan Kebun Suku. Suku hendak mengisi ruang kosong antara dua papan tanda di tepi batas." className="w-full rounded-2xl border border-teal-100">
+ return <svg viewBox="0 0 540 236" role="img" aria-label="Suku Penyu memegang papan tanda kosong di tepi laluan Kebun Suku. Di belakangnya, papan tanda dibawa dengan troli. Suku menuju ke ruang kosong di tepi batas." className="w-full rounded-2xl border border-teal-100">
  <rect width="540" height="236" rx="16" fill="#dbf6e6"/>
  <circle cx="454" cy="43" r="25" fill="#ffdc86"/>
  <path d="M0 114Q100 68 207 113T393 104Q470 76 540 108V236H0Z" fill="#9bd57c"/>
@@ -15,6 +15,12 @@ function GardenScene(){
  <ellipse cx="351" cy="174" rx="12" ry="4" fill="#855b42"/><path d="M387 175Q423 194 489 204" fill="none" stroke="#be915f" strokeWidth="3" strokeDasharray="6 12"/>
  {[12,70,120,403,450,500].map((x,i)=><g key={x} transform={`translate(${x} ${i<3?180+i*10:112+(i-3)*8})`}><ellipse cx="16" cy="16" rx="27" ry="10" fill="#7d4c39"/><path d="M16 15V-4M16 3Q7-15 1-8Q3 2 16 3M16 6Q20-8 31-7Q28 3 16 6" fill="#286850" stroke="#286850" strokeWidth="2"/></g>)}
  {[{x:366,y:101,s:.62},{x:464,y:169,s:.9}].map(({x,y,s})=><g key={x} transform={`translate(${x} ${y}) scale(${s})`}><path d="M0 4v60" stroke="#73452c" strokeWidth="6" strokeLinecap="round"/><rect x="-27" width="54" height="29" rx="6" fill="#ffe8bf" stroke="#73452c" strokeWidth="4"/></g>)}
+ <g transform="translate(105 142)" stroke="#534630" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+ <ellipse cx="28" cy="45" rx="39" ry="8" fill="#37664b" opacity=".45" stroke="none"/>
+ <path d="M12 21l9-33 9 3-8 31m9-1 3-33 10 1-3 32" fill="#ffe8bf"/>
+ <path d="M0 11h55l-6 21H7zm55 12h12l10-11" fill="#d88d53"/>
+ <circle cx="14" cy="39" r="7" fill="#604438"/><circle cx="44" cy="39" r="7" fill="#604438"/>
+ </g>
  <g transform="translate(180 62)" stroke="#195845" strokeWidth="3" strokeLinejoin="round">
  <ellipse cx="48" cy="143" rx="66" ry="11" fill="#407958" opacity=".52" stroke="none"/>
  <path d="M-4 108l-13 5 12 6M28 112l-4 21q6 9 22 2l4-10M64 115l3 22q12 8 22-1l-2-17" fill="#74c476"/>
