@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, CheckCircle2, RotateCcw, Sparkles, Volume2, Volu
 import { Button } from "@/components/ui/button";
 import MathVisualDiagram from "./MathVisualDiagram";
 import PencilBoxActivity from "./PencilBoxActivity";
+import SukuTrail, { ZERO_NEXT_ACTIONS } from "./SukuTrail";
 import EmptyBowlCheck from "./EmptyBowlCheck";
 import { OpenBoxFront, OpenBoxInterior } from "./OpenBoxArtwork";
 import { isPencilBoxCard } from "@/lib/kenaliSifarPencilBox.mjs";
@@ -761,15 +762,7 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
             Pratonton Draf Sebenar (baca sahaja) · Memaparkan teks, {flashcards.length} kad imbas dan {(published?.coreQuestions || ZERO_CORE_QUESTIONS).length + (published?.optionalQuestions || ZERO_OPTIONAL_QUESTIONS).length} soalan daripada draf ini. Tiada kemajuan disimpan.
           </p>
         )}
-        <nav aria-label="Tahap pengembaraan" className="flex flex-wrap gap-2">
-          {ZERO_STAGES.map((label, index) =>
-            <button key={label} type="button" aria-current={stage === index ? "step" : undefined}
-              disabled={index > furthest} onClick={() => goTo(index)}
-              className={"rounded-lg border px-3 py-2 text-sm font-semibold disabled:opacity-50 " + (stage === index ? "bg-[#0F5132] text-white" : "bg-[#F4F6F0] text-[#173B2F]")}>
-              {index + 1}. {label}
-            </button>
-          )}
-        </nav>
+        <SukuTrail stage={stage} furthest={furthest} onGoTo={goTo} />
       </header>
 
       {stage === 0 && !started && <section aria-labelledby="kenali-sifar-welcome" className={card + " space-y-4"}>
@@ -973,7 +966,7 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           {started && stage < 4 && <Button type="button" className={primary + " w-full sm:order-2 sm:ml-auto sm:w-auto"} disabled={!canContinue}
             aria-describedby={stage === 2 && !canContinue ? "kenali-practice-next-hint" : undefined} onClick={advance}>
-            {["Teruskan ke Nota", "Teruskan ke Latihan", "Teruskan ke Kad Imbas", "Mula Pengukuhan"][stage]}<ArrowRight className="ml-2 size-4 shrink-0" />
+            {(reviewedTeroka ? ZERO_NEXT_ACTIONS : ["Teruskan ke Nota", "Teruskan ke Latihan", "Teruskan ke Kad Imbas", "Mula Pengukuhan"])[stage]}<ArrowRight className="ml-2 size-4 shrink-0" aria-hidden="true" />
           </Button>}
           {stage > 0 && <Button type="button" variant="outline" className="h-auto min-h-11 w-full sm:w-auto" onClick={() => goTo(stage - 1)}><ArrowLeft className="mr-2 size-4" />Kembali</Button>}
         </div>
