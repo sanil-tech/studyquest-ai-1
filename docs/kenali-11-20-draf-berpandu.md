@@ -36,3 +36,9 @@ Rujuk [panduan bersama dan log penambahbaikan nota AI](panduan-penjanaan-nota-ai
 - Gunakan kata kerja yang sama untuk tindakan yang sama: bilang, sebut, ketik. Dalam soalan pengukuhan, nyatakan sama ada murid memilih jumlah, angka atau perkataan. Kesilapan beri petunjuk tanpa membocorkan jawapan.
 - Kekalkan lima latihan dan lima soalan pilihan. Beritahu murid bahawa mereka boleh tamat selepas lima latihan.
 - Ketepatan jawapan kekal daripada satu model; arahan UI ini dikongsi oleh pratonton dan halaman murid tanpa menukar data tersimpan, versi nota, audio atau penilaian.
+
+## Ujian akhir draf Test Data
+
+- Draf `6b1785feeb9626a5e521f752` dibuka di Admin Studio tanpa penjanaan semula. Adegan Suku, 10 guli di kiri dan 3 di kanan, jelas pada lebar kandungan 327 px; imej dimuat sepenuhnya selepas buka semula.
+- Ujian pelayar melalui seluruh aliran: Cerita → Bilang Bersama (13, 20) → Cuba Sendiri (12, 15, 20) → Padan Bersama (salah dahulu, kemudian betul) → 4 Kad Imbas → 5 soalan teras + 5 soalan pilihan → mesej Syabas. Jawapan kad imbas tidak kelihatan sebelum diketuk; jawapan salah pada pengukuhan memberi petunjuk dan tidak memajukan soalan. Pilihan tamat selepas lima soalan kelihatan.
+- Disimpan semula dan dibuka semula dengan ID sama: 8 blok, 4 kad imbas dan 10 soalan. Lulus semakan draf kandungan; tidak diuji sebagai nota terbit kepada murid. Suara Leda belum dijana atau diuji. Tiada penerbitan, ganjaran atau perubahan pada data live.
