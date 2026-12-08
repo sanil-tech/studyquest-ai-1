@@ -1,8 +1,10 @@
 export const patternDraft = {
   title: "Jejak Papan Tanda",
   curriculum: ["1.9.1", "1.9.2"],
-  story: "Suku mahu hantar benih ke pondok. Dua laluan di kebun ada papan tanda yang hilang. Jom cari coraknya dan pasang semula tanda supaya Suku tahu jalan.",
-  art: { alt: "Suku Penyu menunjuk jalan kebun yang bercabang ke dua batas dan menuju ke pondok benih.", brief: "Lanskap buku cerita asal; Suku menghadap persimpangan dan menunjuk dengan sebelah tangan. Dua laluan yang jelas, papan tanda kayu kosong yang dipancang dalam tanah, pondok benih di belakang. Tiada teks atau nombor; rajah bernombor sebenar dijana berasingan daripada data." },
+  story: "Suku Penyu hendak hantar benih ke pondok. Di simpang kebun, Suku nampak papan tanda jatuh. Dia berhenti kerana tidak tahu jalan mana hendak diikut.",
+  mission: "Jom cari corak pada papan tanda. Isi nombor yang hilang supaya Suku sampai ke pondok.",
+  openingVoice: "Suku Penyu hendak hantar benih ke pondok. Di simpang kebun, Suku nampak papan tanda jatuh. Dia berhenti kerana tidak tahu jalan mana hendak diikut. Jom cari corak pada papan tanda. Isi nombor yang hilang supaya Suku sampai ke pondok.",
+  art: { alt: "Suku Penyu memegang beg benih dan menghulurkan tangan ke arah papan tanda yang jatuh di simpang. Pondok benih kelihatan di hadapan.", brief: "Lanskap buku cerita asal; Suku menghadap persimpangan dan menunjuk dengan sebelah tangan. Dua laluan yang jelas, papan tanda kayu kosong yang dipancang dalam tanah, pondok benih di belakang. Tiada teks atau nombor; rajah bernombor sebenar dijana berasingan daripada data." },
   references: { title: "Matematik Tahun 1 SK Jilid 1", printedPages: "39–42", url: "https://fliphtml5.com/uctwc/heni/Matematik_Tahun_1_SK_Jilid_1/48/" },
   examples: {
     repeat: { group: [{ count: 3, icon: "leaf", noun: "daun" }, { count: 2, icon: "flower", noun: "bunga" }], copies: 3 },
@@ -10,7 +12,7 @@ export const patternDraft = {
   },
   reflection: ["Saya boleh sebut corak nombor.", "Saya boleh isi nombor yang hilang mengikut corak."],
   steps: [
-    {title:"Mula misi", text:"Jom bantu Suku cari corak pada dua laluan.", action:"Mula pengembaraan"},
+    {title:"Papan tanda jatuh!", action:"Mula misi"},
     {title:"Teroka corak berulang", text:"Kira objek dalam setiap petak. Tiga daun, dua bunga. Kumpulan 3, 2 berulang dalam susunan yang sama.", visual:[3,2,3,2,3,2], action:"Lihat corak seterusnya"},
     {title:"Teroka langkah tetap", text:"Nombor tidak berulang di sini. Lihat anak panah: setiap nombor lebih 2 daripada nombor sebelumnya.", visual:[13,15,17,19], delta:2, action:"Lihat langkah turun"},
     {title:"Contoh berpandu", text:"Baca dari kiri ke kanan. Nombor semakin kecil: setiap kali, bilang turun lima.", visual:[34,29,24,19], delta:-5, action:"Baiki papan tanda"},
