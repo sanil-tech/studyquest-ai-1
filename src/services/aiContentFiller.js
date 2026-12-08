@@ -1,3 +1,4 @@
+import { PLACE_PROMPT, isPlaceValueMission, makePlacePack, validatePlacePlan } from "../../base44/shared/placeValueMission.mjs";
 import { ZERO_CAPSTONE, ZERO_PRACTICE_R2, ZERO_FLASH_R2, ZERO_SUMMARY, ZERO_MISSION_QUESTION, ZERO_QUESTIONS_R2 } from "../../base44/shared/kenaliSifarLessonReview.mjs";
 import { KENALI_SIFAR_TEROKA } from "../../base44/shared/kenaliSifarTerokaReview.mjs";
 import { validateKenaliSifarDraft, validateKenaliSifarQuestionBank } from "../lib/kenaliSifarDraftValidation.js";
@@ -1821,6 +1822,19 @@ function buildFallbackContent(metadata) {
 /**
  * Main entry point: Generates a complete, Pustaka-aligned, validated 8-block lesson.
  */
+export async function generatePlaceValueDraft(metadata) {
+  if (!isPlaceValueMission(metadata)) throw new Error("Subtopik ini bukan Papan Label Kebun.");
+  let prompt = PLACE_PROMPT;
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    const result = await callLLMForContent(metadata, prompt);
+    if (!result.content) throw new Error("AI tidak memulangkan pelan. Tiada draf disimpan. Cuba lagi apabila penjana tersedia.");
+    const plan = validatePlacePlan(result.content);
+    if (plan) return { ...makePlacePack(plan), provider: result.provider };
+    prompt = PLACE_PROMPT + "\nPelan tadi tidak sah. Semak semua julat dan pastikan ketujuh-tujuh nombor termasuk nombor terbalik tidak berulang.";
+  }
+  throw new Error("Pelan AI tidak melepasi tapisan. Tiada draf disimpan.");
+}
+
 export async function generateLesson({
   subject = "Matematik",
   grade = "Tahun 1",
