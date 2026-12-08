@@ -1,6 +1,8 @@
 import { createClientFromRequest } from "npm:@base44/sdk@0.8.64";
 
 import { ZERO_AUDIO_LESSON_ID, zeroAudioPlan, zeroVersionScripts, readZeroAudioManifest } from "../../shared/kenaliSifarAudioPlan.mjs";
+import { TEN_AUDIO_SCOPE, tenAudioPlan, tenAudioScripts } from "../../shared/kenaliTenAudio.mjs";
+import { TEN_IDENTITY, TEN_LESSON_NAME } from "../../shared/studioSubtopicDraft.mjs";
 import { requireRole, verifyChildSessionToken } from "../../shared/authGuard.ts";
 
 // Skrip ujian tetap: tiada nama murid atau teks bebas dihantar kepada penjana.
@@ -219,7 +221,7 @@ async function generateGatewayClip(text: string, gateway?: Gateway): Promise<Cli
 Deno.serve(async (req: Request) => {
   if (req.method !== "POST") return Response.json({ error: "Kaedah tidak disokong." }, { status: 405 });
   const base44 = createClientFromRequest(req);
-  const { clip, child_session_token, prepare_version_id } = (await req.json().catch(() => null)) ?? {};
+  const { clip, child_session_token, prepare_version_id, draft_audio_scope } = (await req.json().catch(() => null)) ?? {};
   const user = await base44.auth.me().catch(() => null);
   const db = base44.asServiceRole.entities;
   const key = Deno.env.get("GEMINI_APP_KEY")?.trim() || Deno.env.get("GEMINI_API_KEY")?.trim();
@@ -332,13 +334,18 @@ Deno.serve(async (req: Request) => {
     }
     const allowedLessonIds = new Set([ZERO_AUDIO_LESSON_ID, "6b151e9049bd8e176fb53bb2"]);
     const version = await db.LessonVersion.get(prepare_version_id).catch(() => null);
-    if (!version || !allowedLessonIds.has(version.lesson_id) || !["draft", "under_review"].includes(version.status)) {
-      return Response.json({ error: "Draf Kenali Sifar tidak ditemui." }, { status: 404 });
+    const isTen = draft_audio_scope === TEN_AUDIO_SCOPE;
+    const tenLesson = isTen && version?.lesson_id ? await db.Lesson.get(version.lesson_id).catch(() => null) : null;
+    const validTenLesson = isTen && version?.status === "draft" && version.year_level === TEN_IDENTITY.grade &&
+      tenLesson?.topic_name === TEN_LESSON_NAME && tenLesson?.sp_code === TEN_IDENTITY.sp_code && tenLesson?.subject_name === TEN_IDENTITY.subject;
+    if (!version || (isTen ? !validTenLesson : (!allowedLessonIds.has(version.lesson_id) || !["draft", "under_review"].includes(version.status)))) {
+      return Response.json({ error: isTen ? "Draf Kenali 1 hingga 10 tidak ditemui." : "Draf Kenali Sifar tidak ditemui." }, { status: 404 });
     }
     const blocks = await db.LessonBlock.filter({ lesson_version_id: prepare_version_id });
-    const plan = await zeroAudioPlan(blocks);
+    const plan = isTen ? await tenAudioPlan(blocks) : await zeroAudioPlan(blocks);
     if (!plan) return Response.json({ error: "Skrip draf belum lengkap atau terlalu panjang." }, { status: 422 });
     if (clip === undefined) {
+      if (isTen) return Response.json({ scope: TEN_AUDIO_SCOPE, plan });
       const lesson = await db.Lesson.get(version.lesson_id).catch(() => null);
       const published = lesson?.published_version_id;
       const previousBlocks = published ? await db.LessonBlock.filter({ lesson_version_id: published }).catch(() => []) : [];
@@ -347,10 +354,10 @@ Deno.serve(async (req: Request) => {
     if (typeof clip !== "string" || !Object.hasOwn(plan, clip)) {
       return Response.json({ error: "Klip draf tidak sah." }, { status: 400 });
     }
-    const text = zeroVersionScripts(blocks)?.[clip] || (Object.hasOwn(scripts, clip) ? scripts[clip] : "");
+    const text = isTen ? tenAudioScripts(blocks)?.[clip] : zeroVersionScripts(blocks)?.[clip] || (Object.hasOwn(scripts, clip) ? scripts[clip] : "");
     if (!text) return Response.json({ error: "Skrip klip tidak sah." }, { status: 422 });
     const keyForCache = "leda-only|" + text;
-    const task = cache.get(keyForCache) ?? generatePreparedLedaClip(text);
+    const task = cache.get(keyForCache) ?? (isTen ? generateCharacter(text) : generatePreparedLedaClip(text));
     cache.set(keyForCache, task);
     if (cache.size > MAX_CACHE_CLIPS) {
       const oldest = cache.keys().next().value;

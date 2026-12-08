@@ -4,6 +4,7 @@
 // membolehkan admin memilih mana-mana subtopik matematik terlebih dahulu sebelum menjana kandungan AI 8 blok,
 // menyunting, mempratonton paparan murid, dan menerbitkan terus ke Base44.
 
+import { inspectTenAudio, prepareTenAudio } from "@/lib/kenaliTenAudioPublisher";
 import KenaliTenJourney from "./lesson/KenaliTenJourney";
 import { TEN_REVISION, prepareTenLesson } from "../../base44/shared/kenaliTenLearning.mjs";
 import { TEN_DRAFT_SCOPE, TEN_IDENTITY, TEN_LESSON_NAME, isTenDraft, readStudioDraftVersion, validateTenDraftBlocks } from "../../base44/shared/studioSubtopicDraft.mjs";
@@ -575,6 +576,9 @@ export default function AdminContentStudio() {
     selectedSubtopic?.subtopic_name === TEN_IDENTITY.subtopic && selectedSubtopic?.sp_code === TEN_IDENTITY.sp_code;
   const [tenStoredVersion, setTenStoredVersion] = useState(null);
   const [tenSaving, setTenSaving] = useState(false);
+  const [tenVoice, setTenVoice] = useState(null);
+  const [tenVoiceBusy, setTenVoiceBusy] = useState(false);
+  const [tenVoiceStatus, setTenVoiceStatus] = useState("");
   const activeTenSignature = isTenStudioDraft ? zeroDraftAudioSignature(activeLesson.blocks) : null;
   const tenAlreadySaved = Boolean(activeTenSignature && tenStoredVersion?.signature === activeTenSignature &&
     activeLesson?.lesson_version_id === tenStoredVersion?.versionId);
@@ -621,9 +625,27 @@ export default function AdminContentStudio() {
     const stored = readStudioDraftVersion(version, rows, bank);
     const lesson = {...stored, subtopic_key:selectedSubtopic?.key};
     setTenStoredVersion({versionId:version.id, signature:zeroDraftAudioSignature(stored.blocks)});
+    setTenVoice(await inspectTenAudio(stored.blocks).catch(()=>null));
     handleActiveLessonChange(lesson);
     setWorkspaceView("preview");
     return lesson;
+  }
+
+  async function prepareTenDraftVoice(sampleOnly) {
+    if (!tenAlreadySaved || !isTenReviewed || tenVoiceBusy || tenSaving) return;
+    const versionId = tenStoredVersion.versionId;
+    setTenVoiceBusy(true);
+    setTenVoiceStatus("Menyemak skrip suara Leda…");
+    try {
+      await prepareTenAudio({base44,versionId,sampleOnly,onProgress:()=>setTenVoiceStatus("Menyediakan dan menyimpan suara Leda…")});
+      setTenVoiceStatus(sampleOnly?"Sampel pembukaan telah disimpan. Tekan Mula pengembaraan untuk mendengar.":"Klip yang diperlukan telah disimpan. Uji bacaan dalam pratonton.");
+    } catch (error) {
+      setTenVoiceStatus(error?.response?.data?.error || error?.message || "Suara Leda belum tersedia. Tiada suara lain digunakan.");
+    } finally {
+      try { await loadTenSavedVersion(await base44.entities.LessonVersion.get(versionId)); }
+      catch { setTenVoiceStatus("Buka semula draf untuk menyemak suara yang telah disimpan."); }
+      setTenVoiceBusy(false);
+    }
   }
 
   async function openTenDraft() {
@@ -1523,7 +1545,7 @@ export default function AdminContentStudio() {
           {selectedTen && (
             <div className="rounded-xl border border-[#DEE3D8] bg-white px-4 py-3">
               <button type="button" className="text-sm font-semibold text-[#0F5132] underline disabled:opacity-50"
-                disabled={tenSaving || (isTenStudioDraft && !tenAlreadySaved)}
+                disabled={tenVoiceBusy || tenSaving || (isTenStudioDraft && !tenAlreadySaved)}
                 onClick={openTenDraft}>Buka semula draf Kenali 1 hingga 10</button>
             </div>
           )}
@@ -1781,6 +1803,14 @@ export default function AdminContentStudio() {
               {isTenStudioDraft && tenAlreadySaved && <p role="status" className="rounded-lg bg-[#EEF6EE] p-3">
                 Draf Base44 disahkan: 8 blok dan 10 soalan sepadan. Versi {tenStoredVersion.versionId}. Belum diterbitkan.
               </p>}
+              {isTenReviewed && tenAlreadySaved && tenVoice && <section className="space-y-2 rounded-xl border border-teal-200 bg-white p-3">
+                <h3 className="font-bold text-teal-950">Suara Suku Penyu (Leda)</h3>
+                <p role="status">{tenVoice.saved} / {tenVoice.total} bacaan tersimpan. {tenVoiceStatus}</p>
+                <div className="flex flex-wrap gap-2">
+                  <button type="button" className="min-h-11 rounded-lg border border-teal-700 px-3 text-teal-950 disabled:opacity-50" disabled={tenVoiceBusy || tenVoice.mission} onClick={()=>prepareTenDraftVoice(true)}>Jana satu sampel pembukaan</button>
+                  <button type="button" className="min-h-11 rounded-lg bg-teal-800 px-3 text-white disabled:opacity-50" disabled={tenVoiceBusy || !tenVoice.mission || tenVoice.saved===tenVoice.total} onClick={()=>prepareTenDraftVoice(false)}>Sambung jana klip yang belum ada</button>
+                </div>
+              </section>}
               {isTenReviewed && <p role="status" className="rounded-lg border border-amber-300 bg-amber-50 p-3">
                 Semakan guru diperlukan sebelum terbit: sahkan objektif, semak setiap rajah dan kad, serta cuba kelima-lima soalan teras.
               </p>}

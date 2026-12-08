@@ -10,9 +10,8 @@ export const TEN_COPY = {
   practice: "Kira guli satu demi satu. Kemudian pilih angka yang menunjukkan jumlah guli.",
   retry: "Cuba lagi. Ambil masa dan lihat soalan sekali lagi.",
   "practice-retry": "Cuba lagi. Tunjuk setiap guli semasa membilang.",
-  recap: "Tunjuk satu guli untuk setiap nombor yang disebut. Nombor terakhir ialah jumlah semuanya.",
+  recap: "Tunjuk satu guli untuk setiap nombor yang disebut. Nombor terakhir ialah jumlah semuanya. Berapa biji guli pada kad ini? Ketik kad untuk lihat jawapan.",
   "flash-front": "Berapa biji guli? Ketik kad untuk lihat dan dengar jawapan.",
-  core: "Jom jawab lima soalan. Ini latihan, bukan ujian.",
   bonus: "Syabas! Lima soalan sudah selesai. Kamu boleh tamat atau cuba Laluan Rahsia.",
   finish: "Syabas! Kamu sudah berlatih membilang dan menyebut nombor.",
 };
@@ -44,7 +43,7 @@ export function tenAudioScripts(blocks) {
        !Number.isInteger(q.correct_index)||q.correct_index<0||q.correct_index>3||typeof q.stem!=="string") return null;
     if(!q.visual&&!/^Apakah nama bagi angka (10|[1-9])\?$/.test(q.stem)&&!NUMBER_WORDS.slice(1).some(w=>q.stem==='Pilih angka bagi “'+w+'”.')) return null;
     const {prompt,readOptions}=tenQuestionPresentation(q);
-    scripts["question-"+i]=prompt+(readOptions?" Pilihan jawapan. "+q.options.map((o,j)=>letters[j]+". "+(NUMBER_WORDS[Number(o)]||o)+".").join(" "):" Pilih satu angka yang sepadan.");
+    scripts["question-"+i]=(i===0?"Jom jawab lima soalan. Ini latihan, bukan ujian. ":i===5?"Selamat datang ke Laluan Rahsia. ":"")+prompt+(readOptions?" Pilihan jawapan. "+q.options.map((o,j)=>letters[j]+". "+(NUMBER_WORDS[Number(o)]||o)+".").join(" "):" Pilih satu angka yang sepadan.");
     const answer=q.options[q.correct_index];
     const word=NUMBER_WORDS[Number(answer)]||answer;
     scripts["answer-"+i]=q.visual?"Betul. Ada "+word+" biji guli.": "Betul. Angka itu disebut "+word+".";

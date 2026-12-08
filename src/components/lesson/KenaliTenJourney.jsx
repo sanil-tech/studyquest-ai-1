@@ -85,7 +85,7 @@ export default function KenaliTenJourney({lesson}) {
     setMarks(next);
     if(teaching) play(next.length===count ? "total-"+count : "number-"+next.length);
   }
-  const chooseQuiz = i=>{setChoice(i);play(i===q.correct_index?"answer-"+(part*5+index):"retry")};
+  const chooseQuiz = i=>{setChoice(i);play(i===q.correct_index?"answer-"+(part*5+index):q.visual?"practice-retry":"retry")};
 
   return <section className={panel+" space-y-4"} aria-label="Pengembaraan Kenali 1 hingga 10">
     <audio ref={player} preload="none" onError={()=>setAudioError(true)}/>
@@ -141,7 +141,7 @@ export default function KenaliTenJourney({lesson}) {
         {flipped?<><span className="block">Jumlah guli</span><span className="block text-3xl">{flashes[flash].count} · {NUMBER_WORDS[flashes[flash].count]}</span><span className="block text-sm">Ketik untuk lihat gambar semula</span></>:
         <span className="grid max-w-md grid-cols-5 gap-2 rounded-xl bg-white p-2" aria-label="Guli pada kad">{Array.from({length:flashes[flash].count},(_,i)=><span key={i} role="img" aria-label="Sebiji guli" className="mx-auto size-7 rounded-full border-2 border-teal-800 bg-teal-400"/>)}</span>}
       </button>
-      <button className={forward} onClick={()=>{if(flash===flashes.length-1)go(4,"core");else{setFlash(flash+1);setFlipped(false);play("flash-front")}}}>{flash===flashes.length-1?"Mula latihan":"Kad seterusnya"}</button>
+      <button className={forward} onClick={()=>{if(flash===flashes.length-1)go(4,"question-0");else{setFlash(flash+1);setFlipped(false);play("flash-front")}}}>{flash===flashes.length-1?"Mula latihan":"Kad seterusnya"}</button>
     </>}
     {stage===4&&(finished?<div role="status"><h3 className="text-xl font-bold">Pengembaraan selesai!</h3><p>{TEN_COPY.finish}</p></div>:result?<>
       <h3 className="text-xl font-bold">{part===0?"Lima soalan selesai!":"Laluan Rahsia selesai!"}</h3>
