@@ -1,8 +1,10 @@
 import React, { useEffect, useRef, useState } from "react";
-import { afterTenFeedback } from "@/lib/tenFeedbackAdvance.mjs";
+import { afterTenFeedback, holdTenCountAudio } from "@/lib/tenFeedbackAdvance.mjs";
+import { ZERO_STAGES } from "@/lib/kenaliSifarJourney";
+import SukuTrail from "./SukuTrail";
 import storybook from "@/assets/images/story_guli_bakul_bilik_1796077480061.jpg";
 import { NUMBER_WORDS, TEN_FOCUS, TEN_MISSION_DISPLAY } from "../../../base44/shared/kenaliTenLearning.mjs";
-import { TEN_COPY, TEN_LABELS, tenAudioPlan, tenCountStep, tenQuestionPresentation } from "../../../base44/shared/kenaliTenAudio.mjs";
+import { TEN_COPY, tenAudioPlan, tenCountClip, tenCountStep, tenQuestionPresentation } from "../../../base44/shared/kenaliTenAudio.mjs";
 import { validZeroAudioAsset } from "../../../base44/shared/kenaliSifarAudioPlan.mjs";
 
 const panel = "rounded-3xl border border-emerald-200 bg-white p-4 text-slate-950 sm:p-6";
@@ -11,7 +13,7 @@ const forward = control + " bg-teal-800 text-white hover:bg-teal-900";
 const outline = control + " border border-teal-700 text-teal-950 hover:bg-teal-50";
 const steps = [3, 6, 10];
 
-function Marbles({count, marks=[], onMark, ordered=false, showLabels=false, scatter=false}) {
+function Marbles({count, marks=[], onMark, ordered=false, showLabels=false, scatter=false, speaking=false}) {
   return <div role="group" aria-label="Guli" className="grid max-w-md grid-cols-5 gap-1 rounded-2xl border border-teal-100 bg-teal-50 p-2 sm:gap-2 sm:p-3">
     {Array.from({length:count},(_,i)=>{
       const number=marks.indexOf(i)+1;
@@ -23,7 +25,7 @@ function Marbles({count, marks=[], onMark, ordered=false, showLabels=false, scat
       </span>;
       return onMark ? <button key={i} type="button" style={style} aria-pressed={Boolean(number)}
         aria-label={number ? "Guli sudah dikira" : next ? "Guli seterusnya" : "Guli belum dikira"}
-        aria-disabled={ordered && !next} className={"min-h-12 min-w-0 rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-800 "+(next ? "bg-white ring-2 ring-teal-800" : "")} onClick={()=>onMark(i)}>{ball}</button>
+        aria-disabled={ordered && (!next || speaking)} className={"min-h-12 min-w-0 rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-800 "+(next ? "bg-white ring-2 ring-teal-800" : "")} onClick={()=>onMark(i)}>{ball}</button>
       : <span key={i} style={style} className="flex min-h-12 items-center" role="img" aria-label="Sebiji guli">{ball}</span>;
     })}
   </div>;
@@ -53,7 +55,8 @@ export default function KenaliTenJourney({lesson}) {
   const [result,setResult]=useState(false), [finished,setFinished]=useState(false);
   const [urls,setUrls]=useState({}), [enabled,setEnabled]=useState(true), [last,setLast]=useState(null), [audioError,setAudioError]=useState(false);
   const player=useRef(null), title=useRef(null), quizQuestion=useRef(null);
-  const cancelAdvance=useRef(null), playTicket=useRef(0);
+  const cancelAdvance=useRef(null), playTicket=useRef(0), countHold=useRef(null);
+  const [countSpeaking,setCountSpeaking]=useState(false);
   const count=steps[step], example=step===0, done=marks.length===count;
   const q=bank[part*5+index], qc=q&&tenQuestionPresentation(q);
   const practiceCount=practiceCards[practice]?.count;
@@ -77,10 +80,13 @@ export default function KenaliTenJourney({lesson}) {
   },[stage,part,index,result,finished]);
   useEffect(()=>{
     const audio=player.current;
-    return ()=>{cancelAdvance.current?.();playTicket.current++;audio?.pause()};
+    return ()=>{cancelAdvance.current?.();countHold.current?.();countHold.current=null;playTicket.current++;audio?.pause()};
   },[]);
-  const stopAutoNext=()=>{cancelAdvance.current?.();cancelAdvance.current=null;playTicket.current++};
-  const play=(id, force=false, autoNext)=>{
+  const stopAutoNext=()=>{
+    cancelAdvance.current?.();cancelAdvance.current=null;playTicket.current++;
+    if(countHold.current){countHold.current();countHold.current=null;setCountSpeaking(false)}
+  };
+  const play=(id, force=false, autoNext, holdCount=false)=>{
     stopAutoNext();
     const ticket=playTicket.current;
     setLast(id);setAudioError(false);
@@ -89,6 +95,10 @@ export default function KenaliTenJourney({lesson}) {
     if((!enabled&&!force)||!audio||!urls[id]) return;
     audio.src=urls[id];
     if(autoNext) cancelAdvance.current=afterTenFeedback(audio,autoNext);
+    if(holdCount){
+      countHold.current=holdTenCountAudio(audio,()=>{countHold.current=null;setCountSpeaking(false)});
+      setCountSpeaking(true);
+    }
     audio.play().catch(error=>{
       if(ticket!==playTicket.current) return;
       stopAutoNext();
@@ -97,10 +107,11 @@ export default function KenaliTenJourney({lesson}) {
   };
   const go=(next,clip)=>{setStage(next);play(clip)};
   function mark(i, teaching) {
+    if(teaching && countHold.current) return;
     const next=tenCountStep(marks,i,teaching?count:practiceCount,teaching);
     if(next===marks) return;
     setMarks(next);
-    if(teaching) play(next.length===count ? "total-"+count : "number-"+next.length);
+    if(teaching) play(tenCountClip(next.length,count),false,undefined,true);
   }
   const nextQuiz=()=>{
     if(index===4){setResult(true);play(part===0?"bonus":"finish");return}
@@ -117,16 +128,13 @@ export default function KenaliTenJourney({lesson}) {
     <audio ref={player} preload="none" onError={()=>setAudioError(true)}/>
     <div className="flex flex-wrap items-start justify-between gap-3">
       <div><p className="text-sm font-bold uppercase tracking-wide text-teal-800">Kenali 1 hingga 10 · Suku Penyu</p>
-        <h2 ref={title} tabIndex={-1} className="mt-1 text-2xl font-extrabold leading-tight sm:text-3xl">{stage<0?"Jom kira guli!":TEN_LABELS[stage]}</h2></div>
+        <h2 ref={title} tabIndex={-1} className="mt-1 text-2xl font-extrabold leading-tight sm:text-3xl">{stage<0?"Jom kira guli!":ZERO_STAGES[stage]}</h2></div>
       {Object.keys(urls).length>0&&<div className="flex flex-wrap gap-2" aria-label="Kawalan suara">
-        <button className={outline} type="button" onClick={()=>{if(enabled){stopAutoNext();player.current?.pause()}setEnabled(!enabled);if(!enabled&&last)play(last,true)}}>Suara: {enabled?"hidup":"senyap"}</button>
-        {enabled&&urls[last]&&<button className={outline} type="button" onClick={()=>play(last)}>Dengar lagi</button>}
+        <button className={outline} type="button" onClick={()=>{if(enabled){stopAutoNext();player.current?.pause()}setEnabled(!enabled);if(!enabled&&last)play(last,true,undefined,stage===1&&/^(number|total)-/.test(last))}}>Suara: {enabled?"hidup":"senyap"}</button>
+        {enabled&&urls[last]&&<button className={outline} type="button" onClick={()=>play(last,false,undefined,stage===1&&/^(number|total)-/.test(last))}>Dengar lagi</button>}
       </div>}
     </div>
-    {stage>=0&&<div aria-label={"Langkah "+(stage+1)+" daripada 5"} className="flex items-center gap-2">
-      <span className="text-sm font-semibold text-slate-700">{stage+1} / 5</span>
-      {TEN_LABELS.map((label,i)=><span key={label} aria-hidden="true" className={"h-2 flex-1 rounded-full "+(i<=stage?"bg-teal-700":"bg-teal-100")}/>)}
-    </div>}
+    {stage>=0&&<SukuTrail stage={stage} furthest={stage}/>}
     {audioError&&<p role="status" className="text-sm text-slate-700">Bacaan belum dapat dimainkan. Cuba Dengar lagi atau ikut arahan pada kad.</p>}
     {stage<0&&<><p className="text-lg">Saya Suku Penyu. Kita belajar bersama-sama, satu langkah pada satu masa.</p>
       <button type="button" className={forward} onClick={()=>go(0,"mission")}>Mula pengembaraan</button></>}
@@ -136,7 +144,7 @@ export default function KenaliTenJourney({lesson}) {
         <p className="font-bold text-teal-900">Misi Suku Penyu</p>
         <p className="text-lg">{TEN_MISSION_DISPLAY}</p>
       </div>
-      <button className={forward} onClick={()=>go(1,"demo")}>Lihat cara Suku membilang</button>
+      <button className={forward} onClick={()=>go(1,"demo")}>Ke Teroka: kira bersama Suku</button>
     </>}
     {stage===1&&<>
       <p className="font-bold text-teal-900">Kumpulan {step+1} daripada 3</p>
@@ -144,14 +152,14 @@ export default function KenaliTenJourney({lesson}) {
       <p className="text-lg">{example?"Ketik Kira satu lagi. Sebut nombor yang muncul.":(enabled&&urls.guided?TEN_COPY.guided:"Ketik guli yang bercahaya. Sebut nombor yang muncul.")}</p>
       {example&&<p className="rounded-xl bg-amber-50 p-3 font-semibold">Suku tunjuk: satu guli, satu nombor. Nombor terakhir ialah jumlah semua guli.</p>}
       {example?<Marbles count={count} marks={marks} showLabels/>:
-        <Marbles count={count} marks={marks} onMark={i=>mark(i,true)} ordered showLabels/>}
+        <Marbles count={count} marks={marks} onMark={i=>mark(i,true)} ordered showLabels speaking={countSpeaking}/>}
       {marks.length>0&&<div role="status" className="rounded-2xl bg-teal-50 p-3">
         <p className="font-semibold">{done?"Nombor terakhir menunjukkan jumlah guli.":"Ikut sebut:"}</p><NumberCard count={marks.length}/>
       </div>}
-      {example&&!done&&<button className={forward} onClick={()=>mark(marks.length,true)}>Kira satu lagi</button>}
+      {example&&!done&&<button className={forward} disabled={countSpeaking} onClick={()=>mark(marks.length,true)}>Kira satu lagi</button>}
       {done&&<div className="flex flex-wrap gap-2">
         <button className={outline} onClick={()=>{setMarks([]);play(example?"demo":"guided")}}>Kira semula</button>
-        <button className={forward} onClick={()=>{setMarks([]);if(step===2)go(2,"practice");else{setStep(step+1);play("guided")}}}>{step===2?"Cuba kira sendiri":"Kumpulan seterusnya"}</button>
+        <button className={forward} disabled={countSpeaking} onClick={()=>{setMarks([]);if(step===2)go(2,"practice");else{setStep(step+1);play("guided")}}}>{step===2?"Ke Cuba: kira sendiri":"Kumpulan seterusnya"}</button>
       </div>}
     </>}
     {stage===2&&practiceCards.length>0&&<>
@@ -161,7 +169,7 @@ export default function KenaliTenJourney({lesson}) {
       <Marbles count={practiceCount} marks={marks} onMark={i=>practiceChoice!==practiceCorrect&&mark(i,false)}/>
       <Answers options={practiceOptions} selected={practiceChoice} correct={practiceCorrect} onSelect={i=>{setPracticeChoice(i);play(i===practiceCorrect?"correct-"+practiceCount:"practice-retry")}}/>
       {practiceChoice!==null&&<div role="status" className="rounded-2xl bg-teal-50 p-3">{practiceChoice===practiceCorrect?<><p>Betul! Ini jumlahnya.</p><NumberCard count={practiceCount}/></>:TEN_COPY["practice-retry"]}</div>}
-      {practiceChoice===practiceCorrect&&<button className={forward} onClick={()=>{setMarks([]);if(practice===practiceCards.length-1)go(3,"recap");else{setPractice(practice+1);setPracticeChoice(null);play("practice")}}}>{practice===practiceCards.length-1?"Buka kad imbas":"Kad seterusnya"}</button>}
+      {practiceChoice===practiceCorrect&&<button className={forward} onClick={()=>{setMarks([]);if(practice===practiceCards.length-1)go(3,"recap");else{setPractice(practice+1);setPracticeChoice(null);play("practice")}}}>{practice===practiceCards.length-1?"Ke Ingat: buka kad imbas":"Kad seterusnya"}</button>}
     </>}
     {stage===3&&flashes[flash]&&<>
       <p className="font-bold text-teal-900">Kad {flash+1} daripada {flashes.length}</p>
@@ -176,7 +184,7 @@ export default function KenaliTenJourney({lesson}) {
         {flipped&&<button type="button" className={forward} onClick={()=>{
           setMarks([]);if(flash===flashes.length-1)go(4,"question-0");
           else{setFlash(flash+1);setFlipped(false);play("flash-front")}
-        }}>{flash===flashes.length-1?"Mula latihan":"Kad seterusnya"}</button>}
+        }}>{flash===flashes.length-1?"Ke Pengukuhan: mula latihan":"Kad seterusnya"}</button>}
       </div>
     </>}
     {stage===4&&(finished?<div role="status"><h3 className="text-xl font-bold">Pengembaraan selesai!</h3><p>{TEN_COPY.finish}</p><p>{data("LEARNING_OBJECTIVE").i_can_statement || TEN_FOCUS}</p></div>:result?<>
