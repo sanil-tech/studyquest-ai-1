@@ -142,6 +142,7 @@ export default function KenaliTenJourney({lesson}) {
       <p className="font-bold text-teal-900">Kumpulan {step+1} daripada 3</p>
       <h3 className="text-xl font-extrabold">{example?"Lihat contoh Suku":"Kira bersama Suku"}</h3>
       <p className="text-lg">{example?"Ketik Kira satu lagi. Sebut nombor yang muncul.":(enabled&&urls.guided?TEN_COPY.guided:"Ketik guli yang bercahaya. Sebut nombor yang muncul.")}</p>
+      {example&&<p className="rounded-xl bg-amber-50 p-3 font-semibold">Suku tunjuk: satu guli, satu nombor. Nombor terakhir ialah jumlah semua guli.</p>}
       {example?<Marbles count={count} marks={marks} showLabels/>:
         <Marbles count={count} marks={marks} onMark={i=>mark(i,true)} ordered showLabels/>}
       {marks.length>0&&<div role="status" className="rounded-2xl bg-teal-50 p-3">
