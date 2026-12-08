@@ -11,7 +11,7 @@ export default function LedaGatewaySamplePanel() {
     setStarted(true);
     setMessage("Menjana satu klip ujian...");
     try {
-      const { data } = await base44.functions.invoke("ledaGatewaySample", {});
+      const { data } = await base44.functions.invoke("ledaCeriaSample", {});
       if (!data?.audioBase64) throw new Error(data?.reason || "Tiada audio.");
       const bytes = Uint8Array.from(atob(data.audioBase64), c => c.charCodeAt(0));
       setUrl(URL.createObjectURL(new Blob([bytes], { type: "audio/wav" })));
@@ -24,7 +24,7 @@ export default function LedaGatewaySamplePanel() {
   }
   return <section className="mx-auto max-w-5xl p-4" aria-label="Ujian Gateway Leda">
     <h2>Kenali Sifar · Sampel Leda Gateway</h2>
-    <button type="button" className="p-2 rounded border" disabled={started} onClick={generate}>Jana satu sampel Leda Ceria</button>
+    <button type="button" className="p-2 rounded border" disabled={started} onClick={generate}>Jana klip perbandingan Ceria</button>
     <p role="status">{message}</p>
     {digest && <output aria-label="SHA-256 WAV">{digest}</output>}
     {url && <><audio controls src={url} aria-label="Dengar sampel Leda Gateway"/><a href={downloadUrl || url} download="Kenali-Sifar-Leda-Ceria.wav">Muat turun sampel Leda</a></>}
