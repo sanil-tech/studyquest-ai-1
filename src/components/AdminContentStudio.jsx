@@ -1,4 +1,5 @@
 import KenaliTwentyJourney from "./lesson/KenaliTwentyJourney";
+import KenaliTwentyDraftPanel from "./admin/KenaliTwentyDraftPanel";
 import { isTwenty, readTwentyJourney } from "../../base44/shared/kenaliTwentyLearning.mjs";
 // src/components/AdminContentStudio.jsx
 // Studio Kandungan & Nota KSSR Bersepadu
@@ -1443,6 +1444,13 @@ export default function AdminContentStudio() {
 
         {/* PANEL KANAN: Editor / Pratonton / Persediaan Jana Subtopik Matematik */}
         <section className="lg:col-span-8 space-y-4">
+          {studioMode === "library" && selectedSubtopic?.year === "Tahun 1" &&
+            selectedSubtopic?.subtopic_name === "Kenali 11 hingga 20" &&
+            <KenaliTwentyDraftPanel lesson={twentyJourney} onOpen={opened=>{
+              handleActiveLessonChange({ ...opened, subtopic_key:selectedSubtopic.key });
+              setWorkspaceView("preview");
+            }}/>}
+
           {studioMode === "library" && selectedSubtopic?.year === "Tahun 1" &&
             selectedSubtopic?.subtopic_name?.trim().toLowerCase() === "kenali sifar" && (
               <div className="rounded-xl border border-[#DEE3D8] bg-white px-4 py-3">
