@@ -4,11 +4,12 @@ export const ANGGARAN_META = Object.freeze({
   sk_code:"1.7", sp_code:"1.7.1", status:"qa_only",
 });
 export const ANGGARAN_STORY = Object.freeze({
-  title:"Misi Kit Kraf",
-  mission:"Kelas mahu menyediakan kit kraf. Jom lihat dulang rujukan. Anggarkan bilangan penutup untuk kit kita!",
-  voice:"Kelas mahu menyediakan kit kraf. Jom lihat dulang rujukan. Anggarkan bilangan penutup untuk kit kita!",
+  title:"Kit Kraf",
+  story:"Aina dan Adam mahu mengisi kit kraf kelas. Suku Penyu membawa sebalang penutup botol untuk dikongsi.",
+  mission:"Kira-kira berapa penutup perlu kita sediakan? Jom bandingkan dulang misi dengan dulang rujukan.",
+  voice:"Aina dan Adam mahu mengisi kit kraf kelas. Suku Penyu membawa sebalang penutup botol untuk dikongsi. Kira-kira berapa penutup perlu kita sediakan? Jom bandingkan dulang misi dengan dulang rujukan!",
   object:"penutup botol", anchorCounts:[10,20], target:16,
-  brief:"Ilustrasi buku cerita satu adegan dalam kelas Malaysia. Aina dan Adam di meja kraf bersama Suku Penyu. Tiga dulang cetek sama saiz, dielak perspektif ekstrem: kiri 10 penutup merah, tengah 16 penutup kuning, kanan 20 penutup biru; semua penutup sama diameter, satu lapis, tidak bertindih, kepadatan setanding. Pandangan atas serong lembut untuk menampakkan ketiga-tiganya. Tiada objek berbentuk penutup lain, hiasan tidak mengganggu. Jangan cetak angka atau perkataan di dalam ilustrasi; label rujukan 10 dan 20 ditambah pada UI sahaja. Guru mesti memeriksa kiraan satu demi satu sebelum gambar digunakan.",
+  brief:"Satu adegan buku cerita asal di meja kraf kelas Malaysia, Aina dan Adam memandang Suku Penyu yang menunjukkan kit. Balang bertutup, tiada penutup individu yang boleh dibilang. Jangan letak nombor pada karya. Rajah pembelajaran berasingan: rujukan 10 merah dan 20 biru, misi 16 kuning; semua diameter dan jarak sepadan, tidak bertindih. Bilangan 16 dilabel hanya selepas murid memilih peringkat semak.",
 });
 export const ANGGARAN_OBJECTIVE = "Saya boleh menggunakan kumpulan rujukan untuk membuat anggaran bilangan yang munasabah.";
 export const ANGGARAN_STEPS = Object.freeze([
@@ -59,7 +60,7 @@ export function reviewAnggaranPractice(raw) {
   if(n===11)return "discuss";
   return n>=ANGGARAN_PRACTICE.min&&n<=ANGGARAN_PRACTICE.max?"reasonable":"retry";
 }
-export const ANGGARAN_PROMPT = "Matematik Tahun 1 Kenali Anggaran, SP 1.7.1 sahaja. Gunakan adegan Kit Kraf: 10 merah, 16 kuning, 20 biru, penutup sama saiz. Pendek dalam Bahasa Melayu Malaysia. Banding kumpulan diketahui sebelum sebut lebih kurang; anggaran bukan tekaan, kira tepat atau bundar. Bezakan sedikit/banyak melalui rujukan; tiada jawapan dalam misi atau petunjuk. Untuk latihan terbuka terima sebab/julat munasabah; MCQ tiga pilihan jauh dan tepat satu menjawab soalan. 5 asas + 5 pilihan, maklum balas lembut, tiada TP/ganjaran. Jangan reka media atau jumlah yang bercanggah. Gunakan jumlah sebenar hanya sebagai semakan selepas cubaan.";
+export const ANGGARAN_PROMPT = "Matematik Tahun 1 Kenali Anggaran, SP 1.7.1 sahaja. Gunakan adegan cerita Kit Kraf tanpa jumlah tersurat. Untuk rajah berasingan: 10 merah, 16 kuning, 20 biru, penutup sama saiz. Dedahkan bilangan misi yang tepat selepas semakan sahaja. Pendek dalam Bahasa Melayu Malaysia. Banding kumpulan diketahui sebelum sebut lebih kurang; anggaran bukan tekaan, kira tepat atau bundar. Bezakan sedikit/banyak melalui rujukan; tiada jawapan dalam misi atau petunjuk. Untuk latihan terbuka terima sebab/julat munasabah; MCQ tiga pilihan jauh dan tepat satu menjawab soalan. 5 asas + 5 pilihan, maklum balas lembut, tiada TP/ganjaran. Jangan reka media atau jumlah yang bercanggah. Gunakan jumlah sebenar hanya sebagai semakan selepas cubaan.";
 const audioText=text=>text.replace(/\b(?:60|40|35|30|25|20|17|16|15|10|5|2)\b/g,n=>({"2":"dua","5":"lima","10":"sepuluh","15":"lima belas","16":"enam belas","17":"tujuh belas","20":"dua puluh","25":"dua puluh lima","30":"tiga puluh","35":"tiga puluh lima","40":"empat puluh","60":"enam puluh"})[n]);
 export const ANGGARAN_VOICE = Object.freeze({provider:"Leda",status:"script_only",clips:{
   mission:ANGGARAN_STORY.voice,

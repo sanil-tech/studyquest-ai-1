@@ -26,3 +26,18 @@ test("anggaran terbuka bukan satu angka wajib atau bundar",()=>{
  assert.equal(reviewAnggaranPractice("15.5"),"invalid");
  assert.equal(ANGGARAN_VOICE.status,"script_only");
 });
+
+test("pratonton menunjukkan cerita berilustrasi sebelum rajah dan label tepat hanya selepas semak",async()=>{
+ const {readFile}=await import("node:fs/promises");
+ const view=await readFile(new URL("../src/components/lesson/KenaliAnggaranDraftPreview.jsx",import.meta.url),"utf-8");
+ const art=await readFile(new URL("../src/assets/images/kenali-anggaran-kit-kraf.svg",import.meta.url),"utf-8");
+ assert.match(art,/viewBox="0 0 960 480"/);
+ const opening=view.slice(view.indexOf("{stage===0"),view.indexOf("{stage===2"));
+ assert.match(opening,/Cerita permulaan/);
+ assert.match(opening,/Misi Suku Penyu/);
+ assert.match(opening,/src=\{storyArt\}/);
+ assert.doesNotMatch(opening,/<Trays/);
+ assert.match(view,/label|aria-label/);
+ assert.match(view,/reveal=\{step===3\}/);
+ assert.match(view,/reveal=\{revealed\}/);
+});

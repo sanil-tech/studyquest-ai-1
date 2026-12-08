@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" role="img" aria-label="Suku Penyu bersama Aina dan Adam menyediakan kit kraf di meja kelas">
+  <defs>
+    <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#ffedc3"/><stop offset="1" stop-color="#f9d9a2"/></linearGradient>
+    <linearGradient id="window" x2="0" y2="1"><stop stop-color="#8bd9dc"/><stop offset="1" stop-color="#d1f4d5"/></linearGradient>
+    <linearGradient id="desk" x2="0" y2="1"><stop stop-color="#e9ad66"/><stop offset="1" stop-color="#ba6d3c"/></linearGradient>
+    <linearGradient id="shell" x2="1" y2="1"><stop stop-color="#b5be61"/><stop offset="1" stop-color="#607a4a"/></linearGradient>
+    <pattern id="paper" width="19" height="17" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".7" fill="#673d29" opacity=".17"/><circle cx="12" cy="11" r=".9" fill="#673d29" opacity=".1"/></pattern>
+  </defs>
+  <rect width="960" height="480" fill="url(#wall)"/>
+  <path d="M0 255h960v74H0z" fill="#e9bc84" opacity=".55"/>
+  <path d="M0 259h960" fill="none" stroke="#c99259" stroke-width="7" opacity=".35"/>
+  <rect x="24" y="26" width="251" height="158" rx="13" fill="#c78858"/>
+  <rect x="33" y="35" width="233" height="140" rx="7" fill="url(#window)"/>
+  <path d="M35 152q42-42 93-7t138-20v49H35Z" fill="#7fa574"/>
+  <path d="M36 165q67-27 105 2t124-22v30H35Z" fill="#629163"/>
+  <circle cx="197" cy="70" r="19" fill="#fff1bf"/>
+  <path d="M150 38v135M36 104h228" stroke="#c78858" stroke-width="7"/>
+  <rect x="679" y="33" width="238" height="126" rx="10" fill="#8c583e"/>
+  <rect x="688" y="42" width="220" height="108" rx="5" fill="#54785b"/>
+  <path d="M704 118q44 5 80-15t86-6" fill="none" stroke="#d7e6ae" stroke-width="3" stroke-linecap="round" opacity=".4"/>
+  <path d="M749 70q6-16 21-13-4 14-21 13m0 0q-7-9-15 0 7 7 15 0" fill="#f3d590" opacity=".55"/>
+  <g stroke="#553438" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M168 295q11-71 82-71t103 69" fill="#bf626c"/>
+    <path d="M193 271q39-25 67-20l26 47" fill="#e7928c"/>
+    <path d="M182 269q-18-38-9-94 9-78 79-87 64-7 86 61 13 49-16 109l-31 39z" fill="#bc5670"/>
+    <path d="M181 191q18-10 36-29 17-18 23-42 28 39 71 47l2 34q-5 43-43 51-41 8-72-24z" fill="#df9d73"/>
+    <path d="M217 197h1m57-7h1m-43 27q12 12 24 0" fill="none" stroke-width="6"/>
+    <path d="M284 281q12-32 34-24l47 25q14 10 1 21l-51-12" fill="#e7a47a"/>
+    <path d="M591 292q29-67 76-68 66 1 100 71" fill="#4b889a"/>
+    <path d="M724 273q-24-26-51-22" fill="none" stroke="#94cfbc"/>
+    <path d="M619 159q15-54 73-55 64 0 76 49l-6 57-127 16z" fill="#533b3e"/>
+    <path d="M633 169q48 2 77-31 13 19 44 21l4 38q-3 45-43 58-54 1-75-29-10-19-7-57Z" fill="#cd885f"/>
+    <path d="M654 194h1m56-1h1m-41 27q13 12 24-1" fill="none" stroke-width="6"/>
+    <path d="M650 275q-15-23-35-16l-49 29q-9 14 5 18l56-14" fill="#d5926a"/>
+    <path d="M394 278q-24-39 0-77 29-51 89-41 49 7 65 46 14 33-27 88z" fill="url(#shell)"/>
+    <path d="M403 208l33-21 36 18-4 37-33 19-37-21m37-53 4 36-36 18m36-18 30 19m4-37 35-9m-38 47 36 20" fill="none" stroke="#546242" stroke-width="3"/>
+    <path d="M479 199q-20-20-13-48 6-29 31-43 38-17 66 11 15 16 10 42-4 33-42 37l-12 34-37 2z" fill="#a8ce75"/>
+    <ellipse cx="505" cy="144" rx="4" ry="7" fill="#3d3932" stroke="none"/><ellipse cx="542" cy="139" rx="4" ry="7" fill="#3d3932" stroke="none"/>
+    <path d="M514 161q14 8 25-5" fill="none"/>
+    <path d="M512 222q22-15 33 1l16 14 27-13q19-8 25 3 3 9-12 17l-58 25" fill="#a8ce75"/>
+    <path d="M487 231q10 9 33 2l4 29-26 11-29-16z" fill="#e68d61"/>
+  </g>
+  <path d="M0 306q162-25 480-23 324-2 480 23v174H0z" fill="#8c4e36"/>
+  <path d="M0 313q199-23 480-22 292 0 480 22v120q-187 18-480 17Q205 450 0 433Z" fill="url(#desk)"/>
+  <path d="M0 431q178 16 480 17 286 0 480-17" fill="none" stroke="#754330" stroke-width="5" opacity=".5"/>
+  <g stroke="#694731" stroke-width="4" stroke-linejoin="round">
+    <path d="M286 354l110-31 110 21-104 36z" fill="#fff2d0"/><path d="M300 362l111 27 110-36v-20l-111 33-110-28z" fill="#f6dd9a"/>
+    <path d="M513 336l63-21 56 19-67 25z" fill="#f2d999"/>
+    <path d="M513 336l52 23 67-25v36l-66 25-53-23z" fill="#dd9e63"/>
+    <path d="M520 330l64-22 54 19-65 24z" fill="#f9dca8"/>
+    <path d="M705 296h74l12 65q3 27-43 31-56-1-57-26Z" fill="#d8ede1"/>
+    <path d="M695 326q47 8 88-2l8 37q3 27-43 31-56-1-57-26z" fill="#eeb760"/>
+    <rect x="699" y="285" width="88" height="22" rx="10" fill="#c36258"/>
+    <path d="M708 318q-8 21-5 36" fill="none" stroke="#fff9e7" stroke-width="5" opacity=".85"/>
+    <path d="M241 366l-96 24-17-3 13-11 97-22z" fill="#5f9885"/><path d="M130 386l9-9 4 10z" fill="#493c3b"/>
+    <path d="M119 339l42-26 45 20-44 26z" fill="#b96c78"/>
+    <path d="M83 376l35-17 38 14-32 21z" fill="#eccc87"/>
+  </g>
+  <rect width="960" height="480" fill="url(#paper)" pointer-events="none" opacity=".8"/>
+</svg>
