@@ -1,0 +1,15 @@
+# Audit responsif: Tulis 11 hingga 20
+Skop: draf Misi Label Suku Penyu dalam pratonton Admin Studio Base44, bukan laluan murid live. Lebar ruang pelajaran sebenar diukur pada sekitar 905 px (komputer), 745 px serta 477 px (paparan tablet dengan ruang editor), dan 375 px (telefon). Semakan simulasi pelayar, bukan peranti fizikal atau papan kekunci telefon sebenar. Tiada perubahan pada UI semasa audit.
+
+| Paparan | Pemerhatian | Keutamaan |
+| --- | --- | --- |
+| Komputer, ruang 905 px | Kad luar ~857 px; ilustrasi 768×512 px disusun atas teks dan butang. Banyak tatal untuk beralih. Ruang input hanya 384 px, meninggalkan ruang besar di sebelah kanan. | Hadkan kawasan belajar dan letakkan cerita + ajakan bersebelahan pada ruang lebar; kekalkan ruang jawapan berfokus. |
+| Tablet, ruang 745 / 477 px | Susunan masih satu lajur walaupun ada ruang untuk cerita dan aksi bersebelahan pada 745 px. Contoh menulis, semakan kertas dan input muat tanpa limpahan mendatar. | Dua lajur hanya apabila kandungan benar-benar cukup lebar; satu lajur pada ruang sempit/terbelah. |
+| Telefon, ruang 375 px | Kandungan kad muat, tetapi dokumen Studio lebar 380 px dan ada tatal mendatar kecil; bukan bukti kad itu sendiri melimpah. Cerita dan semakan kertas panjang (kad sekitar 680 px dan 723 px pada keadaan diuji). Butang 44 px; input 48 px, fon 18 px dan mod angka ada. Butang bawah kad perlu dicapai dengan tatal. | Hilangkan limpahan shell pada 320/375/390 px. Ringkaskan satu tindakan utama dan pastikan ruang taip serta butang semak kekal boleh dicapai ketika papan kekunci terbuka. Uji telefon sebenar sebelum status lulus. |
+| Kad imbas, semua saiz | Muka soalan ialah butang sehingga 384 px; selepas ketik ia diganti oleh baris jawapan selebar kad dan butang berikutnya. Ia mendedahkan jawapan dengan betul tetapi muka tidak berkongsi bingkai/saiz dan tidak terasa seperti kad berpusing. | Kedua-dua muka guna bingkai sama, peralihan ringkas, hormati tetapan kurang gerakan, fokus beralih ke jawapan selepas buka. |
+| Semakan kertas | Panduan orang dewasa pilihan dan murid boleh meneruskan tanpa mereka. Butang meneruskan berada selepas beberapa perenggan; padatkan tanpa membuang pilihan. | Kekalkan satu ajakan utama, dan panduan dewasa sebagai bahagian boleh dibuka. |
+
+## Cadangan urutan
+1. Jangan tunggu semua subtopik. Betulkan asas responsif dalam satu contoh (Tulis 11–20): tajuk dan langkah mudah dicam, satu tindakan utama, ruang input/fokus dan kad imbas stabil. Penyelesaian mesti berasaskan lebar kandungan, bukan tiga UI berasingan.
+2. Selepas disahkan, seragamkan sekali gus komponen bersama (bingkai, jarak, hierarki tulisan, butang, kemajuan, keadaan maklum balas). Kandungan cerita dan gaya ilustrasi kekal khusus setiap topik.
+3. Semak dua permukaan secara berasingan: Admin Studio dan paparan murid sebenar/QA. Uji gambar tidak terpotong, tiada tatal mendatar, papan kekunci tidak menutup tindakan, tab/Enter/pembaca skrin, muka kad tidak melonjak, maklum balas betul/salah, tiada bantuan dewasa. Jangan anggap paparan murid live lulus berdasarkan audit Studio.
