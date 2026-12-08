@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import confetti from "canvas-confetti";
-import { ArrowLeft, ArrowRight, CheckCircle2, RotateCcw, Sparkles, Volume2, VolumeX } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, Hand, RotateCcw, Sparkles, Volume2, VolumeX } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import MathVisualDiagram from "./MathVisualDiagram";
 import PencilBoxActivity from "./PencilBoxActivity";
@@ -250,9 +250,36 @@ function QuizVisual({ kind }) {
   return <ContainerFigure kind={kind === "box" ? "kotak" : "mangkuk"} item={kind === "box" ? "pensel" : "buah"} />;
 }
 
-function ReviewedBasketComparison({ onReveal }) {
+const ADAM_BASKET_CUE_START_MS = 2650;
+const ADAM_BASKET_CUE_END_MS = 5250;
+
+function StoryPortrait({ owner }) {
+  // Use the approved opening illustration, spatially cropped just to each face.
+  // Aina is left in teal; Adam is right in yellow. No fruit appears in either crop.
+  const crop = owner === "Aina" ? "232 72 220 220" : "735 100 226 226";
+  return <svg viewBox={crop} aria-hidden="true" focusable="false"
+    className="size-12 shrink-0 overflow-hidden rounded-full border-2 border-white bg-[#F5EEDC] shadow-sm sm:size-14">
+    <image href={storybook} width="1200" height="800" />
+  </svg>;
+}
+
+function ReviewedBasketComparison({ introClip, introText, autoSpeak, muted, onReveal }) {
   const [revealed, setRevealed] = useState(false);
+  const [guided, setGuided] = useState(false);
   const revealedRef = useRef(false);
+  const manifest = useContext(SukuSavedAudio);
+  const { activeId, status } = useTeacherVoice();
+  const hasInstruction = Boolean(getSavedSukuPenyuUrl(introClip, manifest));
+  const introPlaying = !muted && !revealed && activeId === "kenali-sifar-pilot-" + introClip && status === "playing";
+  useEffect(() => {
+    // The approved 7.76 s Leda clip pauses after the pencil sentence at 2.15–2.65 s.
+    // Draw attention to the owner during the next sentence, not to the answer.
+    setGuided(false);
+    if (!introPlaying) return;
+    const start = window.setTimeout(() => setGuided(true), ADAM_BASKET_CUE_START_MS);
+    const finish = window.setTimeout(() => setGuided(false), ADAM_BASKET_CUE_END_MS);
+    return () => { window.clearTimeout(start); window.clearTimeout(finish); };
+  }, [introPlaying]);
   const reveal = () => {
     if (revealedRef.current) return;
     revealedRef.current = true;
@@ -261,13 +288,37 @@ function ReviewedBasketComparison({ onReveal }) {
   };
   return (
     <div className="space-y-3">
-      <div className="grid grid-cols-2 gap-3">
-        {KENALI_SIFAR_STORY.objects.map(obj => (
-          <ContainerFigure key={obj.owner} kind="bakul" label={obj.owner} count={obj.count} revealCount={revealed} spaced />
-        ))}
+      {autoSpeak && !muted && hasInstruction && <SukuAuto clip={introClip} text={introText} />}
+      <div className="grid grid-cols-2 items-stretch gap-2 sm:gap-3">
+        {KENALI_SIFAR_STORY.objects.map(obj => {
+          const target = obj.owner === "Adam";
+          const tile = "flex min-w-0 w-full flex-col items-center justify-start gap-2 rounded-2xl border-2 bg-[#FFFBF2] p-2 text-center sm:p-3";
+          const label = <span className="text-sm font-bold text-[#14261D] sm:text-base">{obj.owner}</span>;
+          const diagram = <ContainerFigure kind="bakul" count={obj.count} revealCount={revealed} spaced embedded />;
+          if (!target) return <div key={obj.owner} className={tile + " border-[#E3D9C1]"}>
+            <StoryPortrait owner={obj.owner} />{label}{diagram}
+          </div>;
+          return <button key={obj.owner} type="button" aria-label="Lihat bilangan epal dalam bakul Adam"
+            aria-disabled={revealed || undefined} data-suku-cue={introPlaying && guided || undefined}
+            onClick={reveal} className={tile +
+              " border-[#408160] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F5132]" +
+              (!revealed ? " cursor-pointer hover:bg-[#EFF7E9]" : "") +
+              (introPlaying && guided ? " ring-4 ring-[#F4BF45] ring-offset-2" : "")}>
+            <StoryPortrait owner={obj.owner} />{label}{diagram}
+            {!revealed && <span className="inline-flex items-center gap-1 rounded-full bg-[#E7F2E4] px-2 py-1 text-xs font-bold text-[#0F5132]">
+              <Hand aria-hidden="true" className="size-3 shrink-0" /> Ketik bakul
+            </span>}
+          </button>;
+        })}
       </div>
-      {revealed ? <p role="status" className="font-semibold">{ZERO_BASKET_REVEAL_TEXT}</p> :
-        <Button type="button" variant="outline" className={largeButton} onClick={reveal}>Lihat bilangan epal</Button>}
+      {revealed && <p role="status" className="rounded-xl bg-[#E7F2E4] p-3 font-semibold text-[#14261D]">{ZERO_BASKET_REVEAL_TEXT}</p>}
+      <Button type="button" variant="outline" className={audioControl} disabled={muted || !hasInstruction}
+        onClick={() => {
+          unlockSukuPenyuAudio();
+          void playSukuPenyuClip(introClip, introText, undefined, manifest);
+        }}>
+        <Volume2 aria-hidden="true" className="size-4" /> Ulang arahan
+      </Button>
     </div>
   );
 }
@@ -800,7 +851,7 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
       </>}
 
       {stage === 1 && conceptCard && <Guide title={conceptCard.title} clip={"published-" + published.versionId + "-concept-" + concept}
-        autoSpeak={autoNarration} cue={conceptCard.text}>
+        autoSpeak={autoNarration && !(reviewedTeroka && concept === 1)} cue={conceptCard.text}>
         {(reviewedTeroka && concept === 0) || isPencilBoxCard(concept, conceptCard) ? (
           <PencilBoxActivity key={published.versionId + "-concrete-pencils"} reviewed={reviewedTeroka}
             onReset={() => {
@@ -813,7 +864,9 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
               const clip = manifest?.[ZERO_PENCIL_COMPLETE_CLIP] ? ZERO_PENCIL_COMPLETE_CLIP : "practice-feedback-empty";
               void playSukuPenyuClip(clip, "", undefined, manifest);
             }} />
-        ) : reviewedTeroka && concept === 1 ? <ReviewedBasketComparison onReveal={() => {
+        ) : reviewedTeroka && concept === 1 ? <ReviewedBasketComparison
+          introClip={"published-" + published.versionId + "-concept-1"} introText={conceptCard.text}
+          autoSpeak={autoNarration} muted={feedbackMuted} onReveal={() => {
           if (feedbackMuted || !getSavedSukuPenyuUrl(ZERO_BASKET_REVEAL_CLIP, manifest)) return;
           unlockSukuPenyuAudio();
           void playSukuPenyuClip(ZERO_BASKET_REVEAL_CLIP, "", undefined, manifest);
