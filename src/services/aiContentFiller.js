@@ -1,3 +1,4 @@
+import { isTulisTwenty, readTulisPlan, buildTulisDraft, TULIS_PROMPT } from "../../base44/shared/tulisTwenty.mjs";
 import { ZERO_CAPSTONE, ZERO_PRACTICE_R2, ZERO_FLASH_R2, ZERO_SUMMARY, ZERO_MISSION_QUESTION, ZERO_QUESTIONS_R2 } from "../../base44/shared/kenaliSifarLessonReview.mjs";
 import { KENALI_SIFAR_TEROKA } from "../../base44/shared/kenaliSifarTerokaReview.mjs";
 import { validateKenaliSifarDraft, validateKenaliSifarQuestionBank } from "../lib/kenaliSifarDraftValidation.js";
@@ -457,6 +458,7 @@ function buildKenaliSifarContentPrompt(metadata) {
 }
 
 export function buildContentFillPrompt(metadata) {
+  if (isTulisTwenty(metadata)) return TULIS_PROMPT;
   if (isKenaliSifarStory(metadata)) return buildKenaliSifarContentPrompt(metadata);
 
   const {
@@ -1846,6 +1848,17 @@ export async function generateLesson({
   });
 
   if (isKenaliSifarStory(shell.metadata)) return generateValidatedKenaliSifar(shell);
+  if (isTulisTwenty(shell.metadata)) {
+    let generated=await callLLMForContent(shell.metadata,TULIS_PROMPT);
+    let plan=readTulisPlan(generated.content);
+    if(generated.content&&!plan){
+      generated=await callLLMForContent(shell.metadata,TULIS_PROMPT+" Semakan terdahulu gagal. Pastikan 10 nombor unik dan ikut kekangan lima item teras.");
+      plan=readTulisPlan(generated.content);
+    }
+    if(!plan)throw new Error(generated.error||"Pelan AI tidak memenuhi syarat Tulis 11 hingga 20. Tiada draf gantian dibuat.");
+    const lesson={...shell,metadata:{...shell.metadata,title:"Misi Label Suku Penyu"},blocks:buildTulisDraft({items:plan}),is_fallback:false,ai_provider:generated.provider};
+    return {success:true,lesson,validation:{valid:true,errors:[]},prompt_used:TULIS_PROMPT,ai_provider:generated.provider,is_fallback:false};
+  }
 
   // PHASE 2: AI Content Fill via Gemini 4 Hydrogen (/api/generate-lesson-draft)
   const { content: aiContentRaw, provider, error: llmError } = await callLLMForContent(shell.metadata);
