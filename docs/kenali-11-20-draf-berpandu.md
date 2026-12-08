@@ -20,7 +20,7 @@ Rujuk [panduan bersama dan log penambahbaikan nota AI](panduan-penjanaan-nota-ai
 - Satu janaan sebenar pertama di Studio diterima tanpa pembaikan manual: 8 blok dan 10 soalan.
 - Pratonton: pintu masuk, sempadan 10, 13, dua kumpulan penuh bagi 20, latihan, empat kad imbas dan semua 5+5. Satu jawapan salah diuji: kekal pada soalan dan petunjuk dipaparkan.
 - 41 ujian automatik lulus. Satu janaan yang lulus bukan jaminan semua variasi akan lulus; jejak kadar lulus janaan pertama pada beberapa subtopik sebelum jadikan aturan ini standard seluruh sistem.
-- Pada ujian awal belum ada simpanan draf, suara, merge atau penerbitan. Selepas ujian ini, versi yang sudah mempunyai Padan Bersama dan arahan baharu disimpan dalam Base44 Test Data (versi `6b1785feeb9626a5e521f752`) dan dibuka semula. Ia belum diterbitkan atau mempunyai audio; ilustrasi pembukaan masih perlu dilengkapkan.
+- Pada ujian awal belum ada simpanan draf, suara, merge atau penerbitan. Selepas ujian ini, versi yang sudah mempunyai Padan Bersama dan arahan baharu disimpan dalam Base44 Test Data (versi `6b1785feeb9626a5e521f752`) dan dibuka semula. Ia belum diterbitkan atau mempunyai audio. Selepas itu pembukaan bergambar ditambah pada paparan bersama tanpa mengubah versi data: watak asal Suku Penyu, dua bekas guli (10 dan 3), tiada jumlah ditulis sebelum membilang. Semakan sebenar Admin Studio membuka semula versi tersebut, memaparkan adegan pada paparan sempit, dan meneruskan ke Bilang Bersama.
 
 ## Revisi Padan Bersama
 - Selepas Cuba Sendiri dan sebelum Kad Imbas. Murid melihat 13 guli (10 dan 3 lagi), kemudian mencuba memadankan “sebelas” dengan 11. Jawapan salah memberi petunjuk; jawapan betul membuka Kad Imbas.
