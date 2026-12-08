@@ -87,6 +87,9 @@ export function readTwentyJourney(blocks) {
   const stable=v=>Array.isArray(v)?v.map(stable):v && typeof v==="object"?Object.fromEntries(Object.keys(v).sort().map(k=>[k,stable(v[k])])):v;
   if(blocks.some((b,i)=>Object.entries(draft.blocks[i].content).some(([k,v])=>
       JSON.stringify(stable(payload(b)[k]))!==JSON.stringify(stable(v)))))return null;
+  if (story.suku_audio && typeof story.suku_audio==="object" && !Array.isArray(story.suku_audio)) {
+    draft.blocks[0].content.suku_audio=story.suku_audio;
+  }
   return draft;
 }
 export function twentyPublishedView(pkg, blocks) {
