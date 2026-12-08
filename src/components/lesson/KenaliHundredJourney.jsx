@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { modelHundred, regroupNinetyNine, makeHundredQuestions } from "../../../base44/shared/kenaliHundred.mjs";
+import storyImage from "@/assets/images/kenali-21-100-bekalan-benih.webp";
 import "./kenaliHundred.css";
 
 const stages=["Cerita","Bilang bersama","Satu lagi jadi seratus","Cuba sendiri","Kad imbas","Pengukuhan"];
@@ -74,7 +75,7 @@ function Flash({number,onNext,last}){
 }
 const independent={...modelHundred(42),instruction:"Bilang dulang penuh, kemudian bilang benih di luar. Pilih angka.",options:["24","40","42"],correctIndex:2,hint:"Kira empat dulang sepuluh-sepuluh. Kemudian kira benih di luar."};
 const flash=[28,53,80,100];
-export default function KenaliHundredJourney({plan,storyImage}){
+export default function KenaliHundredJourney({plan}){
   const [step,S]=useState(-1),[index,I]=useState(0),[optional,O]=useState(false),[done,D]=useState(false);
   const h=useRef(null);
   const questions=makeHundredQuestions(plan);
@@ -89,8 +90,8 @@ export default function KenaliHundredJourney({plan,storyImage}){
     <div className="space-y-3 p-4">
       {step<0&&<button className={main} onClick={()=>go(0)}>Mula pengembaraan</button>}
       {step===0&&<div className="kh-story">
-        {storyImage&&<img src={storyImage} alt="Suku Penyu menyusun benih dalam dulang di kebun." className="w-full rounded-2xl" width="1080" height="720"/>}
-        <div className="space-y-3"><p className="text-lg font-bold">“Jom bantu saya sediakan benih untuk kebun!”</p><p>Setiap dulang penuh ada sepuluh biji benih. Kita akan bilang dulang dahulu, kemudian benih di luar dulang.</p><button className={main} onClick={()=>go(1)}>Jom bilang</button></div>
+        <img src={storyImage} alt="Suku Penyu membawa beg benih ke kebun." className="w-full rounded-2xl" width="1080" height="720"/>
+        <div className="space-y-3"><p className="text-lg font-bold">“Saya bawa benih untuk kebun. Jom bilang bersama!”</p><p>Satu dulang penuh ada sepuluh biji benih. Kita bilang sepuluh-sepuluh, kemudian satu-satu.</p><button className={main} onClick={()=>go(1)}>Jom bilang</button></div>
       </div>}
       {step===1&&<CountAlong key={index} number={index===0?24:36} onNext={()=>index===0?go(1,1):go(2)}/>}
       {step===2&&<Regroup onNext={()=>go(3)}/>}
