@@ -732,7 +732,9 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
     <SukuSavedAudio.Provider value={manifest}>
     <div className={"mx-auto w-full max-w-2xl space-y-4 " + ink}>
       <audio ref={celebrationRef} src={celebrationSound} preload="auto" aria-hidden="true" />
-      <header className={card + " space-y-3"}>
+      <header className={card + " space-y-3"}
+        data-preview-audio-status={isAdminPreview ? narrationStatus : undefined}
+        data-preview-audio-clip={isAdminPreview ? narrationId : undefined}>
         <p className="text-sm font-semibold text-[#0F5132]">Matematik Tahun 1 · Pengembaraan 5 tahap</p>
         <h2 ref={headingRef} tabIndex={-1} className="scroll-mt-28 text-2xl font-bold outline-none">Kenali Sifar: {ZERO_STAGES[stage]}</h2>
         <div className="flex flex-wrap items-center gap-2">
