@@ -166,7 +166,7 @@ type Gateway = {
 
 // Use the same server-side gateway already used by generateTeacherVoice, but
 // lock the voice to Leda. No credentials or untrusted text are accepted from clients.
-async function generateGatewayClip(text: string, gateway?: Gateway): Promise<Clip> {
+async function generateGatewayClip(text: string, gateway?: Gateway, useCeriaGateway = false): Promise<Clip> {
   let connection: ReturnType<NonNullable<Gateway["connection"]>> | undefined;
   try {
     connection = gateway?.connection?.();
@@ -180,7 +180,7 @@ async function generateGatewayClip(text: string, gateway?: Gateway): Promise<Cli
     console.warn("[SukuPenyu] Leda gateway configuration unavailable");
     throw new Error("Laluan audio tidak tersedia.");
   }
-  for (const model of ["google/gemini-3.8-flash-tts", "google/gemini-3.8-flash-lite-tts"]) {
+  for (const model of useCeriaGateway ? ["gemini_2_5_flash_tts"] : ["google/gemini-3.8-flash-tts", "google/gemini-3.8-flash-lite-tts"]) {
     let response: Response;
     try {
       response = await fetch(base + "/audio/speech", {
@@ -191,7 +191,7 @@ async function generateGatewayClip(text: string, gateway?: Gateway): Promise<Cli
           "Content-Type": "application/json",
         },
         signal: AbortSignal.timeout(12_000),
-        body: JSON.stringify({ model, input: text, voice: "Leda", instructions: style, response_format: "wav" }),
+        body: JSON.stringify({ model, input: text, voice: "Leda", ...(useCeriaGateway ? {} : { instructions: style }), response_format: "wav" }),
       });
     } catch {
       console.warn("[SukuPenyu] Leda gateway transport failed", model);
@@ -356,8 +356,10 @@ Deno.serve(async (req: Request) => {
     }
     const text = isTen ? tenAudioScripts(blocks)?.[clip] : zeroVersionScripts(blocks)?.[clip] || (Object.hasOwn(scripts, clip) ? scripts[clip] : "");
     if (!text) return Response.json({ error: "Skrip klip tidak sah." }, { status: 422 });
-    const keyForCache = "leda-only|" + text;
-    const task = cache.get(keyForCache) ?? (isTen ? generateCharacter(text) : generatePreparedLedaClip(text));
+    const keyForCache = (isTen ? "kenali-ten-leda-gateway|" : "leda-only|") + text;
+    const task = cache.get(keyForCache) ?? (isTen
+      ? (Date.now() >= gatewayQuotaUntil ? generateGatewayClip(text, gateway, true) : Promise.reject(new Error("Had kadar suara Suku.")))
+      : generatePreparedLedaClip(text));
     cache.set(keyForCache, task);
     if (cache.size > MAX_CACHE_CLIPS) {
       const oldest = cache.keys().next().value;
