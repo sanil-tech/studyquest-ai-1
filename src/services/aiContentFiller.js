@@ -1,3 +1,4 @@
+import { isLebihKurang, BANDING_PROMPT, BANDING_TITLE, readBandingPlan, buildBandingDraft } from "../../base44/shared/lebihKurang.mjs";
 import { ZERO_CAPSTONE, ZERO_PRACTICE_R2, ZERO_FLASH_R2, ZERO_SUMMARY, ZERO_MISSION_QUESTION, ZERO_QUESTIONS_R2 } from "../../base44/shared/kenaliSifarLessonReview.mjs";
 import { KENALI_SIFAR_TEROKA } from "../../base44/shared/kenaliSifarTerokaReview.mjs";
 import { validateKenaliSifarDraft, validateKenaliSifarQuestionBank } from "../lib/kenaliSifarDraftValidation.js";
@@ -1846,6 +1847,17 @@ export async function generateLesson({
   });
 
   if (isKenaliSifarStory(shell.metadata)) return generateValidatedKenaliSifar(shell);
+  if (isLebihKurang(shell.metadata)) {
+    let generated=await callLLMForContent(shell.metadata,BANDING_PROMPT);
+    let items=readBandingPlan(generated.content);
+    if(generated.content&&!items){
+      generated=await callLLMForContent(shell.metadata,BANDING_PROMPT+" Pelan terdahulu tidak mematuhi syarat. Semak pasangan unik, puluh sama, puluh/sa yang bercanggah dan pasangan 100 dalam lima soalan pilihan.");
+      items=readBandingPlan(generated.content);
+    }
+    if(!items)throw new Error(generated.error||"Pelan AI tidak memenuhi syarat Lebih atau Kurang. Tiada draf gantian dibuat.");
+    const lesson={...shell,metadata:{...shell.metadata,title:BANDING_TITLE},blocks:buildBandingDraft({items}),is_fallback:false,ai_provider:generated.provider};
+    return {success:true,lesson,validation:{valid:true,errors:[]},prompt_used:BANDING_PROMPT,ai_provider:generated.provider,is_fallback:false};
+  }
 
   // PHASE 2: AI Content Fill via Gemini 4 Hydrogen (/api/generate-lesson-draft)
   const { content: aiContentRaw, provider, error: llmError } = await callLLMForContent(shell.metadata);
