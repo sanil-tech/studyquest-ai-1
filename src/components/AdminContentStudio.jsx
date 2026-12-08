@@ -1,3 +1,5 @@
+import KenaliTwentyJourney from "./lesson/KenaliTwentyJourney";
+import { isTwenty } from "../../base44/shared/kenaliTwentyLearning.mjs";
 // src/components/AdminContentStudio.jsx
 // Studio Kandungan & Nota KSSR Bersepadu
 // Pustaka KSSR kini disusun mengikut Topik & Subtopik Matematik KSSR Semakan (Tahun 1 - Tahun 6),
@@ -785,6 +787,7 @@ export default function AdminContentStudio() {
   }
 
   const handlePublishLesson = async () => {
+    if (isTwenty(activeLesson?.meta || activeLesson?.metadata)) return;
     if (!activeLesson) return;
 
     if (activeLesson.is_fallback) {
@@ -955,6 +958,7 @@ export default function AdminContentStudio() {
   };
 
   const activeMeta = activeLesson?.meta || activeLesson?.metadata || {};
+  const isTwentyPreview = isTwenty(activeMeta) && activeLesson?.twenty_reviewed_format === true;
   const activePubKey =
     activeLesson?.subtopic_key ||
     (activeMeta.grade && activeMeta.topic && activeMeta.subtopic
@@ -1024,7 +1028,7 @@ export default function AdminContentStudio() {
           <button
             type="button"
             onClick={handlePublishLesson}
-            disabled={isPublishing || savingDraftToDb || preparingZeroAudio || !activeLesson || (isZeroDraft && (!matchingZeroDraft || !savedDraftMeta?.audio?.complete || !savedDraftMeta?.approved))}
+            disabled={isPublishing || savingDraftToDb || preparingZeroAudio || !activeLesson || isTwenty(activeMeta) || (isZeroDraft && (!matchingZeroDraft || !savedDraftMeta?.audio?.complete || !savedDraftMeta?.approved))}
             className="px-4 py-2 rounded-xl bg-[#133E30] hover:bg-[#1A5240] disabled:opacity-45 text-white text-xs font-semibold flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
           >
             {isPublishing ? (
@@ -1694,7 +1698,7 @@ export default function AdminContentStudio() {
                 </section>
               )}
 
-              {workspaceView === "editor" ? (
+              {isTwentyPreview ? <KenaliTwentyJourney key={JSON.stringify(activeLesson.blocks[5]?.content?.questions)} lesson={activeLesson}/> : workspaceView === "editor" ? (
                 <InteractiveLessonEditor
                   lesson={activeLesson}
                   onChange={handleActiveLessonChange}

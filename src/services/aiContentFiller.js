@@ -1852,7 +1852,7 @@ export async function generateLesson({
     const {content,provider}=await callLLMForContent(shell.metadata,TWENTY_PROMPT);
     if(!readTwentyPlan(content)) throw new Error("Pelan Kenali 11 hingga 20 tidak lulus. Draf tidak ditulis; semak aturan 5+5 dan nombor 11–20.");
     const draft=buildTwentyDraft(content);
-    const lesson={...shell,...draft,metadata:{...shell.metadata,...draft.metadata},ai_provider:provider,is_fallback:false};
+    const lesson={...shell,...draft,twenty_reviewed_format:true,metadata:{...shell.metadata,...draft.metadata},ai_provider:provider,is_fallback:false};
     return {success:true,lesson,validation:{valid:true,errors:[],warnings:[]},prompt_used:TWENTY_PROMPT,ai_provider:provider,ai_content_received:true,is_fallback:false,metadata:lesson.metadata};
   }
 
