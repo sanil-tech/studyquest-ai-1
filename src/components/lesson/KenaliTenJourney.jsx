@@ -41,7 +41,7 @@ function NumberCard({count}) {
   return <p className="flex items-baseline gap-3"><strong className="text-4xl text-teal-950">{count}</strong><span className="text-2xl font-bold">{NUMBER_WORDS[count]}</span></p>;
 }
 
-export default function KenaliTenJourney({lesson}) {
+export default function KenaliTenJourney({lesson, fixtureAudio}) {
   const data=t=>lesson.blocks.find(b=>b.block_type===t)?.content||{};
   const story=data("STORY_HOOK"), bank=data("KNOWLEDGE_CHECK").questions||[];
   const practiceCards=data("INTERACTIVE_PRACTICE").seed_data?.pairs||[];
@@ -62,6 +62,7 @@ export default function KenaliTenJourney({lesson}) {
   practiceOptions.splice(practiceCorrect,0,String(practiceCount));
 
   useEffect(()=>{
+    if(import.meta.env.DEV && fixtureAudio) {setUrls(fixtureAudio);return}
     let active=true;
     const appId=import.meta.env.VITE_BASE44_APP_ID || "6a3f271e41dc4ee0d0d5abdf";
     tenAudioPlan(lesson.blocks).then(plan=>{
@@ -69,7 +70,7 @@ export default function KenaliTenJourney({lesson}) {
         .map(([id])=>[id,story.suku_audio[id].url])));
     }).catch(()=>{if(active)setUrls({})});
     return ()=>{active=false};
-  },[lesson.blocks,story.suku_audio]);
+  },[lesson.blocks,story.suku_audio,fixtureAudio]);
   useEffect(()=>{if(stage>=0)title.current?.focus({preventScroll:true})},[stage]);
   useEffect(()=>{
     if(stage===4 && !result && !finished) quizQuestion.current?.focus({preventScroll:true});
