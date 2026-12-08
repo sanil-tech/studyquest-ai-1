@@ -2,7 +2,7 @@ import React,{useEffect,useMemo,useRef,useState} from "react";
 import {BANDING_TITLE} from "../../../base44/shared/lebihKurang.mjs";
 import "./lebihKurangJourney.css";
 
-const STORY_ART = "";
+import STORY_ART from "@/assets/images/dua-bakul-suku.webp";
 const steps=["Cerita","Padankan benih","Banding puluh dan sa","Garis nombor","Cuba sendiri","Pengukuhan"];
 const button="lk-action";
 const seq=n=>Array.from({length:n},(_,i)=>i);
