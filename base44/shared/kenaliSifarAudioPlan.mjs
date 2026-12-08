@@ -1,3 +1,4 @@
+import { reviewKenaliSifarLesson, ZERO_MISSION_GUIDE, ZERO_MISSION_QUESTION } from "./kenaliSifarLessonReview.mjs";
 
 import { reviewKenaliSifarTeroka } from "./kenaliSifarTerokaReview.mjs";
 
@@ -24,9 +25,8 @@ function clean(text) {
 
 export function zeroVersionScripts(blocks) {
   const get = type => audioBlockPayload(blocks.find(b => b.block_type === type));
-  const { concept, example: worked } = reviewKenaliSifarTeroka(get("CONCEPT_CPA"), get("WORKED_EXAMPLE"));
-  const recap = get("KEY_TAKEAWAY");
-  const quiz = get("KNOWLEDGE_CHECK");
+  const { concept, example: worked, revision } = reviewKenaliSifarTeroka(get("CONCEPT_CPA"), get("WORKED_EXAMPLE"));
+  const {story,recap,quiz,revised} = reviewKenaliSifarLesson({story:get("STORY_HOOK"),practice:get("INTERACTIVE_PRACTICE"),recap:get("KEY_TAKEAWAY"),quiz:get("KNOWLEDGE_CHECK"),terokaRevision:revision});
   /** @type {Record<string, string>} */
   const parts = {
     "concept-0": clean(concept.concrete?.explanation),
@@ -35,6 +35,7 @@ export function zeroVersionScripts(blocks) {
     "concept-3": clean(worked.problem_statement),
     recap: Array.isArray(recap.summary_points) ? recap.summary_points.map(clean).filter(Boolean).join(" ") : "",
   };
+  if (revised) parts["mission-r2"] = clean("Hai, adik! " + ZERO_MISSION_GUIDE + " " + story.story_text + " " + ZERO_MISSION_QUESTION);
   if (Array.isArray(worked.solution_steps)) {
     worked.solution_steps.forEach((step, index) => {
       const spoken = clean(step).replace(/^\s*(?:langkah\s*\d+\s*[.:)-]?|\d+[.)])\s*/i, "").trim();
@@ -45,7 +46,7 @@ export function zeroVersionScripts(blocks) {
       !Array.isArray(recap.flashcards) || recap.flashcards.length !== 3) return null;
   recap.flashcards.forEach((row, index) => {
     const term = clean(row?.term), definition = clean(row?.definition);
-    parts["flash-" + index + "-front"] = term ? "Apakah maksud " + term + "?" : "";
+    parts["flash-" + index + "-front"] = clean(row?.prompt) || (term ? "Apakah maksud " + term + "?" : "");
     parts["flash-" + index + "-back"] = definition;
   });
   quiz.questions.forEach((q, index) => {
