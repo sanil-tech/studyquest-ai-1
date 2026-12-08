@@ -1,7 +1,7 @@
 import { reviewKenaliSifarLesson } from "../../base44/shared/kenaliSifarLessonReview.mjs";
 import { reviewKenaliSifarTeroka } from "../../base44/shared/kenaliSifarTerokaReview.mjs";
 import {
-  audioBlockPayload, readZeroAudioManifest, validZeroAudioAsset, zeroAudioPlan, ZERO_AUDIO_STATIC, ZERO_PENCIL_COMPLETE_CLIP, ZERO_BASKET_REVEAL_CLIP,
+  audioBlockPayload, readZeroAudioManifest, validZeroAudioAsset, zeroAudioPlan, ZERO_AUDIO_STATIC, ZERO_PENCIL_COMPLETE_CLIP, ZERO_BASKET_REVEAL_CLIP, ZERO_CORE_INTRO_CLIP,
 } from "../../base44/shared/kenaliSifarAudioPlan.mjs";
 
 const configuredAppId = () => import.meta.env?.VITE_BASE44_APP_ID || "6a3f271e41dc4ee0d0d5abdf";
@@ -46,7 +46,10 @@ function summarizeAudio(blocks, plan, manifest, appId) {
       row("recap","Kad rumusan",[["recap","Bacaan rumusan"]]),
       ...flashes.map((card,i)=>row("flash-"+i,"Kad imbas "+(i+1)+" · "+(card.term || ""),[["flash-"+i+"-front","Hadapan"],["flash-"+i+"-back","Belakang"]])),
     ] },
-    { title: "Pengukuhan (5 soalan)", rows: quizRows.slice(0,5) },
+    { title: "Pengukuhan (5 soalan)", rows: [
+      ...(keys.includes(ZERO_CORE_INTRO_CLIP) ? [row(ZERO_CORE_INTRO_CLIP, "Arahan pembukaan", [[ZERO_CORE_INTRO_CLIP, "Baca sekali sebelum soalan pertama"]])] : []),
+      ...quizRows.slice(0,5),
+    ] },
     { title: "Laluan Rahsia (5 soalan bonus)", rows: quizRows.slice(5) },
   ];
   const extras = keys.filter(key => !assigned.has(key));

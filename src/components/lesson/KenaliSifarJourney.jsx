@@ -12,7 +12,7 @@ import { getSavedSukuPenyuUrl, getTeacherVoiceState, playSukuPenyuClip, preloadS
 import { KENALI_SIFAR_STORY } from "@/lib/kenaliSifarStory";
 import { ZERO_STAGES, ZERO_PRACTICE, ZERO_FLASHCARDS, ZERO_CORE_QUESTIONS, ZERO_OPTIONAL_QUESTIONS, ZERO_ROUND_GUIDES, ZERO_PENCIL_GUIDE, buildZeroReinforcementResult, getKenaliSifarWorkedGuide, recordZeroFirstAnswer, scoreZeroRound, startKenaliSifarWorkedVoice, zeroQuizVoiceText } from "@/lib/kenaliSifarJourney";
 import celebrationSound from "@/assets/audio/kenali-sifar-kids-yeah.mp3";
-import { ZERO_BASKET_REVEAL_CLIP, ZERO_BASKET_REVEAL_TEXT, ZERO_PENCIL_COMPLETE_CLIP } from "../../../base44/shared/kenaliSifarAudioPlan.mjs";
+import { ZERO_BASKET_REVEAL_CLIP, ZERO_BASKET_REVEAL_TEXT, ZERO_CORE_INTRO_CLIP, ZERO_CORE_INTRO_TEXT, ZERO_PENCIL_COMPLETE_CLIP } from "../../../base44/shared/kenaliSifarAudioPlan.mjs";
 import storybook from "@/assets/images/kenali-sifar-storybook.webp";
 import sukuPenyu from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
 
@@ -356,6 +356,8 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
   const [round, setRound] = useState("core");
   const [quizIndex, setQuizIndex] = useState(0);
   const [quizChoice, setQuizChoice] = useState(null);
+  const [coreIntroDone, setCoreIntroDone] = useState(false);
+  const coreIntroPlayed = useRef(false);
   const quizSolved = useRef(false);
   const quizHeadingRef = useRef(null);
   const cardConfetti = useRef(null);
@@ -389,12 +391,53 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
     if (stage === 1 && concept < 3) void preloadSukuPenyuClip("concept-" + (concept + 1), manifest);
     if (stage === 1 && concept === 0) void preloadSukuPenyuClip(ZERO_PENCIL_COMPLETE_CLIP, manifest);
     if (stage === 1 && concept === 1) void preloadSukuPenyuClip(ZERO_BASKET_REVEAL_CLIP, manifest);
+    if (stage === 3) void preloadSukuPenyuClip(ZERO_CORE_INTRO_CLIP, manifest);
   }, [started, feedbackMuted, stage, concept, manifest]);
   const savedVersionId = published?.versionId;
   const recapClip = savedVersionId ? "published-" + savedVersionId + "-recap" : "recap";
   const recapSpeech = published ? published.summary.join(" ") : spokenReveal;
   const quizVoiceClip = !published ? "quiz-fixed-" + question.id :
     "published-" + published.versionId + "-quiz-" + question.sourceIndex;
+  const coreIntroUrl = getSavedSukuPenyuUrl(ZERO_CORE_INTRO_CLIP, manifest);
+  const coreIntroPending = stage === 4 && round === "core" && quizIndex === 0 &&
+    quizChoice === null && score === undefined && !finished && !coreIntroDone && Boolean(coreIntroUrl);
+  useEffect(() => {
+    if (!coreIntroPending) return;
+    if (!autoNarration || feedbackMuted || coreIntroPlayed.current) {
+      setCoreIntroDone(true);
+      return;
+    }
+    let active = true;
+    let requested = false;
+    let timeout;
+    const complete = () => {
+      if (!active) return;
+      active = false;
+      window.clearTimeout(timeout);
+      setCoreIntroDone(true);
+    };
+    const playIntro = () => {
+      if (!active || requested || document.hidden) return;
+      requested = true;
+      void preloadSukuPenyuClip("quiz-" + question.sourceIndex, manifest);
+      timeout = window.setTimeout(() => {
+        if (getTeacherVoiceState().activeId === "kenali-sifar-pilot-" + ZERO_CORE_INTRO_CLIP) stopTeacherVoice();
+        complete();
+      }, 18000);
+      void playSukuPenyuClip(ZERO_CORE_INTRO_CLIP, ZERO_CORE_INTRO_TEXT, {
+        onPlaying: () => { if (active) coreIntroPlayed.current = true; },
+        onEnded: complete,
+        onError: complete,
+      }, manifest).then(result => { if (result !== "playing") complete(); }, complete);
+    };
+    document.addEventListener("visibilitychange", playIntro);
+    playIntro();
+    return () => {
+      active = false;
+      window.clearTimeout(timeout);
+      document.removeEventListener("visibilitychange", playIntro);
+    };
+  }, [coreIntroPending, autoNarration, feedbackMuted, manifest, question.sourceIndex]);
   const answeredScore = scoreZeroRound(questions, answers);
   const practice = practiceCards[practiceIndex];
   const quantitativePractice = practice.answerType === "quantity";
@@ -574,6 +617,7 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
   const chooseQuiz = index => {
     if (quizSolved.current || score !== undefined || finishedRef.current) return;
     const correct = index === question.correct;
+    if (coreIntroPending) setCoreIntroDone(true);
     if (correct) quizSolved.current = true;
     setAnswers(prev => recordZeroFirstAnswer(prev, question.id, index));
     setQuizChoice(index);
@@ -854,11 +898,11 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
 
       {stage === 4 && <>
         <Guide title={round === "core" ? "Pengukuhan: " + questions.length + " soalan" : "Laluan Rahsia: " + questions.length + " soalan bonus"}
-          cue={ZERO_ROUND_GUIDES[round]} />
+          cue={round === "core" ? ZERO_CORE_INTRO_TEXT : ZERO_ROUND_GUIDES[round]} />
         {score === undefined && !finished && <section className={card + " space-y-3"}>
           <p className="text-sm font-semibold">Soalan {quizIndex + 1} daripada {questions.length}</p>
           <h3 ref={quizHeadingRef} tabIndex={-1} className="text-lg font-bold">{question.prompt}</h3>
-          {autoNarration && quizChoice === null && quizVoiceClip && <SukuAuto key={quizVoiceClip} clip={quizVoiceClip}
+          {autoNarration && !coreIntroPending && quizChoice === null && quizVoiceClip && <SukuAuto key={quizVoiceClip} clip={quizVoiceClip}
             text={zeroQuizVoiceText(question.prompt, question.choices)} />}
           {question.visual?.type === "zero_container" ? <ContainerFigure kind={question.visual.container} count={question.visual.count} item={question.visual.item} spaced /> : published ? (question.visual && <MathVisualDiagram visual={question.visual} />) : <QuizVisual kind={question.picture} />}
           <div className="grid gap-2" role="group" aria-label="Pilihan jawapan">

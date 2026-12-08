@@ -1,6 +1,6 @@
 import { createClientFromRequest } from "npm:@base44/sdk@0.8.64";
 
-import { ZERO_AUDIO_LESSON_ID, ZERO_BASKET_REVEAL_CLIP, ZERO_PENCIL_COMPLETE_CLIP, zeroAudioPlan, zeroVersionScripts, readZeroAudioManifest } from "../../shared/kenaliSifarAudioPlan.mjs";
+import { ZERO_AUDIO_LESSON_ID, ZERO_CORE_INTRO_CLIP, ZERO_BASKET_REVEAL_CLIP, ZERO_PENCIL_COMPLETE_CLIP, zeroAudioPlan, zeroVersionScripts, readZeroAudioManifest } from "../../shared/kenaliSifarAudioPlan.mjs";
 import { requireRole, verifyChildSessionToken } from "../../shared/authGuard.ts";
 
 // Skrip ujian tetap: tiada nama murid atau teks bebas dihantar kepada penjana.
@@ -349,7 +349,7 @@ Deno.serve(async (req: Request) => {
     }
     const text = zeroVersionScripts(blocks)?.[clip] || (Object.hasOwn(scripts, clip) ? scripts[clip] : "");
     if (!text) return Response.json({ error: "Skrip klip tidak sah." }, { status: 422 });
-    const useCeriaGateway = clip === ZERO_PENCIL_COMPLETE_CLIP || clip === ZERO_BASKET_REVEAL_CLIP;
+    const useCeriaGateway = clip === ZERO_PENCIL_COMPLETE_CLIP || clip === ZERO_BASKET_REVEAL_CLIP || clip === ZERO_CORE_INTRO_CLIP;
     const keyForCache = (useCeriaGateway ? "leda-ceria|" : "leda-only|") + text;
     const task = cache.get(keyForCache) ?? (useCeriaGateway ? generateGatewayClip(text, gateway, true) : generatePreparedLedaClip(text));
     cache.set(keyForCache, task);

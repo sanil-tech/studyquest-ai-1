@@ -11,6 +11,8 @@ export const ZERO_AUDIO_FIXED = [
   "quiz-feedback-correct","quiz-feedback-retry",
 ];
 export const ZERO_AUDIO_BLOCK = "STORY_HOOK";
+export const ZERO_CORE_INTRO_CLIP = "core-round-intro";
+export const ZERO_CORE_INTRO_TEXT = "Jom jawab lima soalan. Ini latihan, bukan ujian.";
 export const ZERO_BASKET_REVEAL_CLIP = "basket-reveal-answer";
 export const ZERO_BASKET_REVEAL_TEXT = "Tiada epal dalam bakul Adam. Bilangannya sifar.";
 export const ZERO_PENCIL_COMPLETE_CLIP = "pencil-box-complete";
@@ -42,6 +44,7 @@ export function zeroVersionScripts(blocks) {
   if (revision) {
     parts[ZERO_PENCIL_COMPLETE_CLIP] = "Sifar batang pensel dalam kotak. " + ZERO_PENCIL_COMPLETE_TEXT;
     parts[ZERO_BASKET_REVEAL_CLIP] = ZERO_BASKET_REVEAL_TEXT;
+    parts[ZERO_CORE_INTRO_CLIP] = ZERO_CORE_INTRO_TEXT;
   }
   if (revised) parts["mission-r2"] = clean("Hai, adik! " + ZERO_MISSION_GUIDE + " " + story.story_text + " " + ZERO_MISSION_QUESTION);
   if (Array.isArray(worked.solution_steps)) {
