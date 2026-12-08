@@ -13,11 +13,20 @@ function Dulang({counted=false}){
 function Board({trays,loose,interactive=false,trayCount=0,seedCount=0,onTray,onSeed}){
   return <div className="space-y-3 rounded-2xl border border-amber-200 bg-amber-50 p-3">
     <div><p className="mb-1 font-bold text-emerald-950">Dulang penuh</p><div className="kh-trays">
-      {list(trays).map(i=>interactive?<button key={i} type="button" className="kh-piece" aria-label={"Kira dulang "+(i+1)} aria-pressed={i<trayCount} onClick={()=>onTray(i)}><Dulang counted={i<trayCount}/></button>:<Dulang key={i}/>)}
+      {list(trays).map(i=>interactive?<button key={i} type="button" className="kh-piece" aria-label={"Kira dulang "+(i+1)} aria-pressed={i<trayCount} onClick={()=>onTray(i)}><Dulang counted={i<trayCount}/>{i<trayCount?<span className="kh-checked" aria-hidden="true">✓</span>:i===trayCount?<span className="kh-next" aria-hidden="true">→</span>:null}</button>:<Dulang key={i}/>)}
     </div>{!interactive&&<span className="sr-only">{trays} dulang. Sepuluh benih setiap dulang.</span>}</div>
     <div className="border-t border-amber-200 pt-2"><p className="mb-1 font-bold text-emerald-950">Benih di luar dulang</p><div className="kh-seeds">
-      {loose?list(loose).map(i=>interactive?<button key={i} type="button" className={i<seedCount?"kh-seed kh-counted":"kh-seed"} aria-label={"Kira benih di luar dulang "+(i+1)} aria-pressed={i<seedCount} onClick={()=>onSeed(i)}><span aria-hidden="true"/></button>:<span aria-hidden="true" key={i} className="kh-seed"><span/></span>):<p>Tiada.</p>}
+      {loose?list(loose).map(i=>interactive?<button key={i} type="button" className={i<seedCount?"kh-seed kh-counted":"kh-seed"} aria-label={"Kira benih di luar dulang "+(i+1)} aria-pressed={i<seedCount} onClick={()=>onSeed(i)}><span aria-hidden="true"/>{i<seedCount?<strong className="kh-checked" aria-hidden="true">✓</strong>:trayCount===trays&&i===seedCount?<strong className="kh-next" aria-hidden="true">→</strong>:null}</button>:<span aria-hidden="true" key={i} className="kh-seed"><span/></span>):<p>Tiada.</p>}
     </div>{!interactive&&loose>0&&<span className="sr-only">{loose} benih di luar dulang.</span>}</div>
+  </div>;
+}
+function OneTrayIntro({onNext}){
+  return <div className="space-y-3">
+    <p className="text-lg font-bold">Lihat satu dulang penuh.</p>
+    <div className="kh-model rounded-2xl border border-amber-200 bg-amber-50 p-3" role="img" aria-label="Dua baris benih. Lima di atas dan lima di bawah. Sepuluh benih semuanya."><Dulang/></div>
+    <p>Satu baris ada lima benih. Dua baris ada <strong>sepuluh benih</strong>.</p>
+    <p>Jadi, setiap dulang penuh kita kira sebagai sepuluh.</p>
+    <button className={main} onClick={onNext}>Bilang dulang</button>
   </div>;
 }
 function CountAlong({number,onNext}){
@@ -25,10 +34,10 @@ function CountAlong({number,onNext}){
   const [trays,T]=useState(0),[loose,L]=useState(0),[hint,H]=useState("");
   const total=trays*10+loose, all=trays===m.trays&&loose===m.loose;
   return <div className="space-y-3">
-    <p>{trays<m.trays?"Ketik dulang penuh satu demi satu, dari kiri. Kira sepuluh-sepuluh.":!all?"Sekarang, ketik benih di luar dulang. Kira satu-satu.":"Bagus! Sebut nombor ini bersama Suku."}</p>
-    <Board {...m} interactive trayCount={trays} seedCount={loose} onTray={i=>{if(i===trays){T(i+1);H("");}else if(i>trays)H("Ketik dulang yang belum dikira dari kiri.");}} onSeed={i=>{if(trays!==m.trays){H("Kira semua dulang penuh dahulu.");return;}if(i===loose){L(i+1);H("");}else if(i>loose)H("Ketik benih yang belum dikira dari kiri.");}}/>
+    <p>{trays<m.trays?"Ketik dulang yang bertanda anak panah. Bilang sepuluh-sepuluh.":!all?"Sekarang ketik benih yang bertanda anak panah. Bilang satu-satu.":"Bagus! Cuba sebut nombor ini."}</p>
+    <Board {...m} interactive trayCount={trays} seedCount={loose} onTray={i=>{if(i===trays){T(i+1);H("");}else if(i>trays)H("Ketik dulu dulang yang bertanda anak panah.");}} onSeed={i=>{if(trays!==m.trays){H("Kira semua dulang penuh dahulu.");return;}if(i===loose){L(i+1);H("");}else if(i>loose)H("Ketik dulu benih yang bertanda anak panah.");}}/>
     <div className="rounded-xl bg-emerald-50 p-3" role="status">
-      {total?<><strong className="text-2xl tabular-nums">{total}</strong>{all&&<p className="font-bold">{m.word}</p>}</>:<p>Kiraan belum bermula.</p>}
+      {total?<><strong className="text-2xl tabular-nums">{total}</strong><p className="font-bold">{total===10?"sepuluh":total===20?"dua puluh":total===30?"tiga puluh":modelHundred(total).word}</p></>:<p>Kiraan belum bermula.</p>}
       {hint&&<p>{hint}</p>}
     </div>
     {all&&<button className={main} onClick={onNext}>{number===24?"Cuba 36":"Lihat cara menjadi 100"}</button>}
@@ -39,9 +48,9 @@ function Regroup({onNext}){
   const {before,after}=regroupNinetyNine();
   const diagram=phase===2?after:{trays:before.trays,loose:before.loose+(phase===1?1:0)};
   return <div className="space-y-3">
-    <p>{["Ada sembilan dulang penuh dan sembilan benih di luar. Semuanya 99.","Sekarang ada 10 benih di luar dulang. Masukkan kesemua 10 benih itu ke dalam satu dulang kosong.","Sebiji pun tidak tertinggal di luar. Sepuluh dulang penuh ialah 100. Sebut: seratus."][phase]}</p>
+    <p>{["Ada sembilan dulang penuh dan sembilan benih di luar. Semuanya 99.","Satu benih tadi menjadikan jumlahnya 100. Sekarang masukkan 10 benih di luar ke dalam satu dulang kosong.","Kini ada sepuluh dulang penuh. Jumlah masih 100. Kita hanya pindahkan benih, bukan tambah lagi. Sebut: seratus."][phase]}</p>
     <Board {...diagram}/>
-    <p role="status" className="rounded-xl bg-emerald-50 p-3 font-bold">{phase===0?"99 · sembilan puluh sembilan":phase===1?"10 benih di luar dulang, sedia untuk dikumpulkan.":"100 · seratus"}</p>
+    <p role="status" className="rounded-xl bg-emerald-50 p-3 font-bold">{phase===0?"99 · sembilan puluh sembilan":phase===1?"100 · Sembilan dulang penuh dan 10 benih di luar.":"100 · seratus"}</p>
     <button className={main} onClick={phase===2?onNext:()=>P(phase+1)}>{["Tambah 1 benih","Isi satu dulang baharu","Cuba sendiri"][phase]}</button>
   </div>;
 }
@@ -50,7 +59,7 @@ function PickNumber({q,onNext,nextLabel}){
   const correct=selected===q.correctIndex;
   return <div className="space-y-3">
     <p className="font-semibold">{q.instruction}</p><Board {...q}/>
-    <div className="flex flex-wrap gap-2">{q.options.map((o,i)=><button key={o} type="button" className={selected===i&&correct?main:soft} disabled={correct} onClick={()=>S(i)}>{o}</button>)}</div>
+    <div className="kh-options">{q.options.map((o,i)=><button key={o} type="button" className={selected===i&&correct?main:soft} disabled={correct} onClick={()=>S(i)}>{o}</button>)}</div>
     <p role="status" className="min-h-6">{selected!==null&&(correct?"Betul! "+q.number+" ialah "+q.word+".":q.hint)}</p>
     {correct&&<button className={main} onClick={onNext}>{nextLabel}</button>}
   </div>;
@@ -91,9 +100,9 @@ export default function KenaliHundredJourney({plan}){
       {step<0&&<button className={main} onClick={()=>go(0)}>Mula pengembaraan</button>}
       {step===0&&<div className="kh-story">
         <img src={storyImage} alt="Suku Penyu membawa beg benih ke kebun." className="w-full rounded-2xl" width="1080" height="720"/>
-        <div className="space-y-3"><p className="text-lg font-bold">“Saya bawa benih untuk kebun. Jom bilang bersama!”</p><p>Satu dulang penuh ada sepuluh biji benih. Kita bilang sepuluh-sepuluh, kemudian satu-satu.</p><button className={main} onClick={()=>go(1)}>Jom bilang</button></div>
+        <div className="space-y-3"><p className="text-lg font-bold">“Saya bawa benih untuk kebun. Jom bilang bersama!”</p><p>Dalam misi ini, kita akan bilang benih sepuluh-sepuluh, kemudian satu-satu.</p><button className={main} onClick={()=>go(1)}>Jom bilang</button></div>
       </div>}
-      {step===1&&<CountAlong key={index} number={index===0?24:36} onNext={()=>index===0?go(1,1):go(2)}/>}
+      {step===1&&(index===0?<OneTrayIntro onNext={()=>go(1,1)}/>:<CountAlong key={index} number={index===1?24:36} onNext={()=>index===1?go(1,2):go(2)}/>)}
       {step===2&&<Regroup onNext={()=>go(3)}/>}
       {step===3&&<PickNumber q={independent} onNext={()=>go(4)} nextLabel="Buka kad imbas"/>}
       {step===4&&<><p>Kad {index+1} daripada {flash.length}</p><Flash key={index} number={flash[index]} last={index===flash.length-1} onNext={()=>index===flash.length-1?go(5):go(4,index+1)}/></>}
