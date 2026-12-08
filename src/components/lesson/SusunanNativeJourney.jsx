@@ -58,6 +58,9 @@ export default function SusunanJourney({lesson}){
         <p className="font-bold">{index===0?"Tertib menaik":"Tertib menurun"}</p>
         <p>{explore[index].text}</p><Signs values={explore[index].values} direction={explore[index].direction} marked/>
         <p className="text-sm">Baca nombor dari kiri ke kanan.</p>
+        <p className="rounded-xl bg-emerald-50 p-3 font-semibold">
+          {index===0?"Tertib menaik: nombor disusun dari kecil ke besar.":"Tertib menurun: nombor disusun dari besar ke kecil."}
+        </p>
         {explore[index].neighbours&&<div className="space-y-2 rounded-xl border border-emerald-200 p-3">
           <p className="font-bold">Sebelum dan selepas</p>
           <Signs values={explore[index].neighbours.values} direction="menaik" marked/>
