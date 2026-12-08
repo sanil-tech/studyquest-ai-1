@@ -285,6 +285,9 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
   const [practiceDone, setPracticeDone] = useState(false);
   const [flash, setFlash] = useState(0);
   const [flipped, setFlipped] = useState(false);
+  const flashAudioEpoch = useRef(0);
+  const flashAudioTimer = useRef(null);
+  const flashFace = useRef({ index: 0, side: "front" });
   const [round, setRound] = useState("core");
   const [quizIndex, setQuizIndex] = useState(0);
   const [quizChoice, setQuizChoice] = useState(null);
@@ -311,6 +314,9 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
   const quizCorrect = quizChoice === question?.correct;
   const quizSpeaking = /(?:-quiz-feedback-|-[0-9]-feedback$)/.test(narrationId || "") && ["loading", "playing"].includes(narrationStatus);
   const manifest = published?.sukuAudio;
+  const savedVersionId = published?.versionId;
+  const recapClip = savedVersionId ? "published-" + savedVersionId + "-recap" : "recap";
+  const recapSpeech = published ? published.summary.join(" ") : spokenReveal;
   const quizVoiceClip = !published ? "quiz-fixed-" + question.id :
     "published-" + published.versionId + "-quiz-" + question.sourceIndex;
   const answeredScore = scoreZeroRound(questions, answers);
@@ -331,6 +337,48 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
       stopTeacherVoice();
     };
   }, [stage]);
+
+  useEffect(() => {
+    if (stage !== 3 || feedbackMuted || !autoNarration) return;
+    const turn = ++flashAudioEpoch.current;
+    const intro = window.setTimeout(async () => {
+      if (document.hidden || turn !== flashAudioEpoch.current) return;
+      let followed = false;
+      const speakCurrentFace = () => {
+        if (followed || document.hidden || turn !== flashAudioEpoch.current || !savedVersionId) return;
+        followed = true;
+        const { index, side } = flashFace.current;
+        void playSukuPenyuClip("published-" + savedVersionId + "-flash-" + index + "-" + side, "", undefined, manifest);
+      };
+      const result = await playSukuPenyuClip(recapClip, recapSpeech, { onEnded: speakCurrentFace, onError: speakCurrentFace }, manifest);
+      if (result === "unavailable") speakCurrentFace();
+    }, 0);
+    return () => {
+      flashAudioEpoch.current++;
+      window.clearTimeout(intro);
+      window.clearTimeout(flashAudioTimer.current);
+    };
+  }, [stage, feedbackMuted, autoNarration, recapClip, recapSpeech, savedVersionId, manifest]);
+
+  const showFlashFace = (index, side, afterFlip = false) => {
+    flashFace.current = { index, side };
+    setFlash(index);
+    setFlipped(side === "back");
+    const turn = ++flashAudioEpoch.current;
+    window.clearTimeout(flashAudioTimer.current);
+    if (feedbackMuted || !savedVersionId) return;
+    stopTeacherVoice();
+    unlockSukuPenyuAudio();
+    const speak = () => {
+      if (!document.hidden && turn === flashAudioEpoch.current) {
+        void playSukuPenyuClip("published-" + savedVersionId + "-flash-" + index + "-" + side, "", undefined, manifest);
+      }
+    };
+    // The back face first becomes visible halfway through the 500ms rotation.
+    if (afterFlip && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      flashAudioTimer.current = window.setTimeout(speak, 250);
+    } else speak();
+  };
 
   useEffect(() => {
     if (stage !== 2 || !practiceFocusPending.current) return;
@@ -664,8 +712,7 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
       </Guide>}
 
       {stage === 3 && <>
-        <Guide title="Ingat tiga perkara" clip={published ? "published-" + published.versionId + "-recap" : "recap"} autoSpeak={autoNarration}
-          cue={published ? published.summary.join(" ") : reveal} spoken={published ? published.summary.join(" ") : spokenReveal}>
+        <Guide title="Ingat tiga perkara" cue={published ? recapSpeech : reveal}>
           <ContainerFigure kind="bakul" label="Bakul masih ada" revealCount />
         </Guide>
         <section className={card + " space-y-3"}>
@@ -675,13 +722,7 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
           </div>
           <button type="button" aria-pressed={flipped}
             aria-label={flipped ? "Jawapan: " + flashcards[flash].answer + " Ketik untuk lihat soalan." : flashcards[flash].prompt + " Ketik kad untuk semak jawapan."}
-            onClick={() => {
-              if (!feedbackMuted && published) {
-                const side = flipped ? "front" : "back";
-                void playSukuPenyuClip("published-" + published.versionId + "-flash-" + flash + "-" + side, "", undefined, manifest);
-              }
-              setFlipped(!flipped);
-            }}
+            onClick={() => showFlashFace(flash, flipped ? "front" : "back", true)}
             className="block w-full rounded-2xl text-left outline-offset-4 focus-visible:outline-2 focus-visible:outline-[#0F5132]"
             style={{ perspective: "1000px" }}>
             <span className="grid transition-transform duration-500 ease-in-out motion-reduce:transition-none"
@@ -702,7 +743,7 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
             </span>
           </button>
           <div className="flex flex-wrap gap-2">{flashcards.map((entry, index) =>
-            <Button key={entry.title} type="button" variant="outline" aria-pressed={flash === index} onClick={() => { setFlash(index); setFlipped(false); }}>{entry.title}</Button>
+            <Button key={entry.title} type="button" variant="outline" aria-pressed={flash === index} onClick={() => showFlashFace(index, "front", index === flash && flipped)}>{entry.title}</Button>
           )}</div>
         </section>
       </>}

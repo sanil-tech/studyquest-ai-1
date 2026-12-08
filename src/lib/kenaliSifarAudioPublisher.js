@@ -1,3 +1,63 @@
+import {
+  audioBlockPayload, readZeroAudioManifest, validZeroAudioAsset, zeroAudioPlan, ZERO_AUDIO_STATIC,
+} from "../../base44/shared/kenaliSifarAudioPlan.mjs";
+
+const configuredAppId = () => import.meta.env?.VITE_BASE44_APP_ID || "6a3f271e41dc4ee0d0d5abdf";
+
+function summarizeAudio(blocks, plan, manifest, appId) {
+  if (!plan) return null;
+  const keys = Object.keys(plan);
+  const savedKeys = new Set(keys.filter(id => validZeroAudioAsset(manifest[id], plan[id], appId)));
+  const baked = new Set(ZERO_AUDIO_STATIC);
+  const assigned = new Set();
+  const block = type => audioBlockPayload(blocks.find(row => row.block_type === type));
+  const row = (id, label, entries) => ({
+    id, label, parts: entries.map(([key, part]) => {
+      assigned.add(key);
+      return { key, label: part, status: baked.has(key) ? "built-in" :
+        savedKeys.has(key) ? "saved" : manifest[key] ? "stale" : "missing" };
+    }),
+  });
+  const practice = block("INTERACTIVE_PRACTICE")?.seed_data?.items;
+  const flashes = block("KEY_TAKEAWAY")?.flashcards || [];
+  const quiz = block("KNOWLEDGE_CHECK")?.questions || [];
+  const quizRows = quiz.map((q, i) => row("question-" + i, "Soalan " + (i % 5 + 1) + " · " + (q.stem || q.question || ""), [
+    ["quiz-" + i, "Soalan dan pilihan jawapan"], ["quiz-" + i + "-feedback", "Penerangan jawapan betul"],
+  ]));
+  const groups = [
+    { title: "Misi", rows: [row("mission", "Kad pembukaan", [["mission","Cerita dan soalan"],["mission-result","Jawapan betul"],["mission-retry","Cuba lagi"]])] },
+    { title: "Teroka", rows: [
+      ...["Konkrit","Bergambar","Abstrak","Contoh berpandu"].map((label, i) => row("concept-" + i,label,[["concept-" + i,"Bacaan kad"]])),
+      ...keys.filter(key => /^worked-step-\d+$/.test(key)).map(key => row(key,"Langkah " + key.split("-").pop(),[[key,"Bacaan langkah"]])),
+    ] },
+    { title: "Cuba", rows: [
+      ...(Array.isArray(practice) ? practice : []).map((item,i) => row("practice-" + i, "Kad " + (i+1) + " · " + (item.label || "Latihan"), [
+        ["practice","Arahan bersama"], [/^(sifar|kosong|tiada_objek)$/i.test(String(item.category).trim()) ? "practice-feedback-empty" : "practice-feedback-full","Jawapan betul (dikongsi)"], ["practice-feedback-retry","Cuba lagi (dikongsi)"],
+      ])),
+      row("practice-number","Arahan bilangan (jika digunakan)",[["practice-number","Arahan bersama"]]),
+    ] },
+    { title: "Ingat dan Kad Imbas", rows: [
+      row("recap","Kad rumusan",[["recap","Bacaan rumusan"]]),
+      ...flashes.map((card,i)=>row("flash-"+i,"Kad imbas "+(i+1)+" · "+(card.term || ""),[["flash-"+i+"-front","Hadapan"],["flash-"+i+"-back","Belakang"]])),
+    ] },
+    { title: "Pengukuhan (5 soalan)", rows: quizRows.slice(0,5) },
+    { title: "Laluan Rahsia (5 soalan bonus)", rows: quizRows.slice(5) },
+  ];
+  const extras = keys.filter(key => !assigned.has(key));
+  if (extras.length) groups.push({title:"Maklum balas berkongsi dan klip sedia ada", rows:[
+    row("shared","Klip umum",extras.map(key=>[key,({
+      "worked-guli-1":"Contoh guli: langkah 1","worked-guli-2":"Contoh guli: langkah 2","worked-guli-3":"Contoh guli: langkah 3",
+      "worked-pencil-1":"Contoh pensel: langkah 1","worked-pencil-2":"Contoh pensel: langkah 2","worked-pencil-3":"Contoh pensel: langkah 3",
+      "quiz-feedback-correct":"Jawapan betul umum","quiz-feedback-retry":"Cuba lagi (kuiz)",
+      "practice-feedback-empty":"Bekas kosong","practice-feedback-full":"Bekas berisi","practice-feedback-retry":"Cuba lagi (latihan)",
+    })[key] || key])),
+  ]});
+  return { saved: savedKeys.size, total: keys.length, complete: keys.length > 0 && savedKeys.size === keys.length, groups };
+}
+
+export async function inspectKenaliSifarAudio(blocks, appId = configuredAppId()) {
+  return summarizeAudio(blocks, await zeroAudioPlan(blocks), readZeroAudioManifest(blocks), appId);
+}
 
 function payloadOf(row) {
   const raw = row?.payload ?? row?.content ?? {};
@@ -47,12 +107,12 @@ export async function prepareKenaliSifarAudio({
   const manifest = { ...(raw.suku_audio || {}) };
   const { data } = await base44.functions.invoke("generateSukuPenyuVoice", { prepare_version_id: versionId });
   if (!data?.plan || !Object.keys(data.plan).length) throw new Error("Senarai audio draf tidak tersedia.");
-  const appId = import.meta.env?.VITE_BASE44_APP_ID || "6a3f271e41dc4ee0d0d5abdf";
+  const appId = configuredAppId();
   const plan = Object.entries(data.plan);
   let done = 0, reused = 0, generated = 0;
   let failure = null;
   const report = (label = "Menyimpan audio Suku Penyu...") =>
-    onProgress?.({ completed: done, total: plan.length, reused, generated, label });
+    onProgress?.({ completed: done, total: plan.length, reused, generated, label, coverage: summarizeAudio(blocks, data.plan, manifest, appId) });
   const persist = async () => {
     await base44.entities.LessonBlock.update(story.id, { payload: { ...raw, suku_audio: manifest } });
   };
@@ -116,5 +176,6 @@ export async function prepareKenaliSifarAudio({
   return {
     blocks: blocks.map(block => block.id === story.id ? { ...block, payload: storedPayload } : block),
     saved, total: plan.length, failure, complete: saved === plan.length,
+    coverage: summarizeAudio(blocks, data.plan, durable, appId),
   };
 }

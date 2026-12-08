@@ -39,7 +39,7 @@ import {
   regenerateKenaliSifarQuestionBankOnly
 } from "@/services/aiContentFiller";
 import { isKenaliSifarStory } from "@/lib/kenaliSifarStory";
-import { prepareKenaliSifarAudio, zeroDraftAudioSignature } from "@/lib/kenaliSifarAudioPublisher";
+import { inspectKenaliSifarAudio, prepareKenaliSifarAudio, zeroDraftAudioSignature } from "@/lib/kenaliSifarAudioPublisher";
 import { validateKenaliSifarDraft } from "@/lib/kenaliSifarDraftValidation";
 import {
   KSSR_MATH_YEARS,
@@ -62,6 +62,36 @@ const WIDGET_LABELS = {
   quiz_wheel: "Roda Cabaran Soalan",
   sentence_builder: "Pembina Ayat"
 };
+
+function ZeroAudioCoverage({ coverage }) {
+  if (!coverage?.groups) return null;
+  const labels = { saved: "Tersimpan", "built-in": "Sedia terbina", stale: "Perlu dijana semula", missing: "Belum dijana" };
+  return (
+    <div className="mt-3 space-y-2">
+      <progress aria-label="Klip Leda disimpan" className="block w-full accent-[#133E30]" value={coverage.saved} max={coverage.total} />
+      <p className="text-xs text-[#405A4D]">Klip sedia terbina tidak termasuk dalam kiraan penjanaan.</p>
+      {coverage.groups.map(group => (
+        <details key={group.title} className="rounded-lg border border-[#CEDFD2] p-2">
+          <summary className="cursor-pointer font-medium">{group.title} · {group.rows.filter(row => row.parts.every(part => part.status === "saved" || part.status === "built-in")).length}/{group.rows.length} sedia</summary>
+          <ul className="mt-2 space-y-2">
+            {group.rows.map(row => (
+              <li key={row.id} className="rounded-md bg-[#F7F8F4] p-2">
+                <p className="font-medium">{row.label}</p>
+                <ul className="mt-1 space-y-1 text-xs">
+                  {row.parts.map(part => (
+                    <li key={part.key} className={part.status === "saved" || part.status === "built-in" ? "text-[#0F5132]" : "text-amber-900"}>
+                      {part.label}: {labels[part.status]}
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ul>
+        </details>
+      ))}
+    </div>
+  );
+}
 
 export default function AdminContentStudio() {
   const navigate = useNavigate();
@@ -625,7 +655,7 @@ export default function AdminContentStudio() {
         ? (quizBlk.payload || quizBlk.content).questions.length
         : 0;
 
-      let reopenedLesson = {
+      const reopenedLesson = {
         ...lessonToSave,
         lesson_version_id: saveData.lesson_version_id,
         lesson_id: saveData.lesson_id,
@@ -645,13 +675,10 @@ export default function AdminContentStudio() {
         quizBlockCount: storedQuizBlockCount,
         questionBankCount: (storedQuestions || []).length,
         signature: zeroDraftAudioSignature(reopenedLesson.blocks),
+        audio: await inspectKenaliSifarAudio(orderedBlocks),
       };
       handleActiveLessonChange(reopenedLesson);
       setSavedDraftMeta(nextMeta);
-      if (validateKenaliSifarDraft(reopenedLesson).valid) {
-        const prepared = await runZeroAudioPreparation(nextMeta, reopenedLesson, orderedBlocks);
-        reopenedLesson = prepared || reopenedLesson;
-      }
 
       toast({
         title: "Draf Disimpan & Disahkan dari Base44",
@@ -668,11 +695,11 @@ export default function AdminContentStudio() {
     }
   };
 
-  async function runZeroAudioPreparation(meta, lesson, rows) {
+  async function runZeroAudioPreparation(meta, lesson) {
     setPreparingZeroAudio(true);
     setZeroAudioProgress(null);
     try {
-      const currentRows = rows || await base44.entities.LessonBlock.filter({ lesson_version_id: meta.versionId });
+      const currentRows = await base44.entities.LessonBlock.filter({ lesson_version_id: meta.versionId });
       if (zeroDraftAudioSignature(currentRows) !== meta.signature) {
         throw new Error("Kandungan draf dalam Base44 telah berubah. Simpan semula sebelum menjana suara.");
       }
@@ -689,7 +716,7 @@ export default function AdminContentStudio() {
           ? { ...block, content: result.blocks.find(row => row.block_type === "STORY_HOOK")?.payload || block.content }
           : block) };
       handleActiveLessonChange(hydrated);
-      setSavedDraftMeta({ ...meta, audio: { saved: result.saved, total: result.total, complete: result.complete, failure: result.failure } });
+      setSavedDraftMeta({ ...meta, audio: { ...result.coverage, saved: result.saved, total: result.total, complete: result.complete, failure: result.failure } });
       if (!result.complete) {
         toast({ title: "Draf selamat. Audio belum lengkap.",
           description: (result.failure || "Sebahagian audio belum tersedia.") + " Pilih Sambung audio Suku untuk meneruskan.",
@@ -697,7 +724,7 @@ export default function AdminContentStudio() {
       }
       return hydrated;
     } catch (error) {
-      setSavedDraftMeta({ ...meta, audio: { complete: false, failure: error?.message || "Audio belum tersedia." } });
+      setSavedDraftMeta({ ...meta, audio: { ...meta.audio, complete: false, failure: error?.message || "Audio belum tersedia." } });
       toast({ title: "Draf selamat. Audio belum lengkap.", description: error?.message, variant: "destructive" });
       return null;
     } finally {
@@ -732,6 +759,7 @@ export default function AdminContentStudio() {
         versionId: version.id, lessonId: version.lesson_id, signature: zeroDraftAudioSignature(blocks),
         blocksCount: blocks.length, flashcardsCount: blocks.find(b => b.block_type === "KEY_TAKEAWAY")?.content?.flashcards?.length || 0,
         quizBlockCount: blocks.find(b => b.block_type === "KNOWLEDGE_CHECK")?.content?.questions?.length || 0, questionBankCount: bank.length,
+        audio: await inspectKenaliSifarAudio(rows),
         approved: version.preview_status === "APPROVED",
       });
       toast({ title: "Draf dibuka daripada Base44", description: "Nota dan pautan audio dimuat semula tanpa penjanaan." });
@@ -1606,15 +1634,20 @@ export default function AdminContentStudio() {
                 </div>
               )}
 
+              {isZeroDraft && !matchingZeroDraft && (
+                <p className="rounded-xl border border-[#CEDFD2] p-3 text-sm">
+                  Simpan nota sebagai draf untuk melihat status audio setiap kad. Penjanaan suara dibuat berasingan.
+                </p>
+              )}
               {isZeroDraft && matchingZeroDraft && (
-                <div className="rounded-xl border border-[#CEDFD2] p-3 text-sm" aria-live="polite">
+                <section className="rounded-xl border border-[#CEDFD2] p-3 text-sm" aria-label="Liputan audio draf">
                   <p className="font-semibold">Audio asal Suku Penyu</p>
-                  <p>{zeroAudioProgress
-                    ? "Menyimpan " + zeroAudioProgress.completed + "/" + zeroAudioProgress.total + " klip..."
-                    : savedDraftMeta.audio?.complete ? "Audio draf lengkap dan disimpan."
+                  <p role="status">{zeroAudioProgress?.coverage
+                    ? zeroAudioProgress.coverage.saved + "/" + zeroAudioProgress.total + " klip disimpan · " + zeroAudioProgress.label
                     : typeof savedDraftMeta.audio?.saved === "number"
                       ? savedDraftMeta.audio.saved + "/" + savedDraftMeta.audio.total + " klip disimpan."
-                      : "Audio belum lengkap."}</p>
+                      : "Senarai audio belum tersedia. Semak kelengkapan kandungan draf."}</p>
+                  <ZeroAudioCoverage coverage={zeroAudioProgress?.coverage || savedDraftMeta.audio} />
                   {savedDraftMeta.audio?.failure && !preparingZeroAudio && <p>{savedDraftMeta.audio.failure}</p>}
                   {!savedDraftMeta.audio?.complete && <button type="button" disabled={preparingZeroAudio || savingDraftToDb}
                     onClick={() => runZeroAudioPreparation(savedDraftMeta, activeLesson)}
@@ -1628,7 +1661,7 @@ export default function AdminContentStudio() {
                       Sahkan penerbitan selepas selesai pratonton
                     </button>
                   )}
-                </div>
+                </section>
               )}
               {isZeroDraft && savedDraftMeta && (
                 <section role="status" className="p-3.5 rounded-xl bg-[#0F261D] border border-[#245C45] text-xs text-[#BCE3CF]">

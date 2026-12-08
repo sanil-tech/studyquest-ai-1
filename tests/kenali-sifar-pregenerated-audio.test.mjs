@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { zeroAudioPlan, zeroVersionScripts, readZeroAudioManifest, validZeroAudioAsset } from "../base44/shared/kenaliSifarAudioPlan.mjs";
-import { prepareKenaliSifarAudio, zeroDraftAudioSignature } from "../src/lib/kenaliSifarAudioPublisher.js";
+import { inspectKenaliSifarAudio, prepareKenaliSifarAudio, zeroDraftAudioSignature } from "../src/lib/kenaliSifarAudioPublisher.js";
 
 const appId = "6a3f271e41dc4ee0d0d5abdf";
 function fixture() {
@@ -121,4 +121,30 @@ test("prepareKenaliSifarAudio auto-retries transient Leda quota error when retry
   assert.equal(res.saved, 1);
   assert.equal(attempts, 2);
   assert.ok(labels.some((l) => l.includes("Menunggu had kadar suara Leda")));
+});
+
+test("audio checklist audits each flashcard side and each question narration independently", async () => {
+  const rows=fixture();
+  rows[2].payload.solution_steps=["Langkah 1: Lihat bekas.", "Langkah 2: Kira."];
+  rows.push({block_type:"INTERACTIVE_PRACTICE",payload:{seed_data:{items:[{label:"Bakul kosong",category:"sifar"}]}}});
+  const plan=await zeroAudioPlan(rows);
+  const media=(key,voice="leda")=>({url:"https://media.base44.com/files/public/"+appId+"/"+key+".wav",hash:plan[key],voice});
+  rows[0].payload.suku_audio={"flash-0-front":media("flash-0-front"),"quiz-0":media("quiz-0"),"quiz-0-feedback":media("quiz-0-feedback","honey")};
+  const first=await inspectKenaliSifarAudio(rows, appId);
+  assert.equal(first.saved,2);
+  assert.equal(first.total,45);
+  assert.equal(first.complete,false);
+  const row=(status,id)=>status.groups.flatMap(group=>group.rows).find(r=>r.id===id);
+  assert.deepEqual(row(first,"flash-0").parts.map(p=>p.status),["saved","missing"]);
+  assert.deepEqual(row(first,"question-0").parts.map(p=>p.status),["saved","stale"]);
+  assert.equal(row(first,"worked-step-2").parts[0].status,"missing");
+  assert.equal(row(first,"practice-0").parts[0].status,"built-in");
+  assert.equal(first.groups.find(g=>g.title.startsWith("Pengukuhan")).rows.length,5);
+  assert.equal(first.groups.find(g=>g.title.startsWith("Laluan Rahsia")).rows.length,5);
+  assert.ok(Object.keys(plan).every(key=>first.groups.some(g=>g.rows.some(r=>r.parts.some(p=>p.key===key)))));
+  rows[4].payload.questions[0].options[0]="5";
+  const edited=await inspectKenaliSifarAudio(rows, appId);
+  assert.equal(row(edited,"question-0").parts[0].status,"stale");
+  assert.equal(edited.saved,1);
+  assert.equal(await inspectKenaliSifarAudio(rows.slice(0,4),appId),null);
 });
