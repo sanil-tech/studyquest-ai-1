@@ -27,6 +27,7 @@ function summarizeAudio(blocks, plan, manifest, appId) {
   const quiz = copy.quiz?.questions || [];
   const quizRows = quiz.map((q, i) => row("question-" + i, "Soalan " + (i % 5 + 1) + " · " + (q.stem || q.question || ""), [
     ["quiz-" + i, "Soalan dan pilihan jawapan"], ["quiz-" + i + "-feedback", "Penerangan jawapan betul"],
+    ...(keys.includes("quiz-" + i + "-hint") ? [["quiz-" + i + "-hint", "Petunjuk selepas cubaan salah"]] : []),
   ]));
   const groups = [
     { title: "Misi", rows: [

@@ -1,4 +1,5 @@
 import { reviewedLessonPlaybackManifest, reviewKenaliSifarLesson, readZeroDiagram, ZERO_MISSION_QUESTION, ZERO_MISSION_GUIDE } from "../../base44/shared/kenaliSifarLessonReview.mjs";
+import { ZERO_ACCESS_REVIEW, ZERO_BOWL_ACTION_TEXT } from "../../base44/shared/kenaliSifarAccessibleReview.mjs";
 import { ZERO_ROUND_SIZE } from "./kenaliSifarJourney.js";
 import { KENALI_SIFAR_STORY } from "./kenaliSifarStory.js";
 import { reviewKenaliSifarTeroka, reviewedTerokaPlaybackManifest } from "../../base44/shared/kenaliSifarTerokaReview.mjs";
@@ -75,6 +76,7 @@ export function getPublishedKenaliSifarJourney(shell, options = {}) {
     const {story,objective,practice,recap,quiz,revised,archived} = reviewKenaliSifarLesson({story:storedStory,
       objective:get("LEARNING_OBJECTIVE"),practice:get("INTERACTIVE_PRACTICE"),recap:get("KEY_TAKEAWAY"),quiz:get("KNOWLEDGE_CHECK"),terokaRevision:revision});
     get("MISSION_COMPLETE");
+    const accessible = story.zero_access_revision === ZERO_ACCESS_REVIEW;
     const versionId = shell.lesson_version_id || "draft-preview";
     const old = versionId === legacyVersion;
     const openingText = old ? KENALI_SIFAR_STORY.text : clean(story.story_text);
@@ -90,7 +92,7 @@ export function getPublishedKenaliSifarJourney(shell, options = {}) {
         concepts[2].text = concepts[2].text.slice(0, -sentence.length) + "Sifar bermaksud tiada objek yang dikira.";
       }
     }
-    concepts.push({title:revision ? "Cuba dengan bekas lain" : "Contoh",text:clean(example.problem_statement),visual:example.visual||null,
+    concepts.push({title:revision ? "Cuba dengan bekas lain" : "Contoh",text:clean(example.problem_statement) + (accessible ? " " + ZERO_BOWL_ACTION_TEXT : ""),visual:example.visual||null,
       steps:(example.solution_steps||[]).map(clean).filter(Boolean),
       reasoning:clean(example.correct_reasoning)});
     if (concepts.some(c=>!c.title||!c.text)) return null;
@@ -124,7 +126,7 @@ export function getPublishedKenaliSifarJourney(shell, options = {}) {
       return {id:"published-question-"+i,sourceIndex:i,prompt,choices,correct,feedback,
         visual:pickVisual(q,versionId,i),hint:clean(q.hint),tag:clean(q.misconception_tag)};
     });
-    return {versionId,isDraftPreview:allowDraft,sukuAudio:reviewedLessonPlaybackManifest(reviewedTerokaPlaybackManifest(story.suku_audio || null, revision),archived),terokaRevision:revision,objective:clean(objective.i_can_statement),
+    return {versionId,accessible,isDraftPreview:allowDraft,sukuAudio:reviewedLessonPlaybackManifest(reviewedTerokaPlaybackManifest(story.suku_audio || null, revision),archived),terokaRevision:revision,objective:clean(objective.i_can_statement),
       opening:{text:openingText,question:revised ? ZERO_MISSION_QUESTION : openingQuestion,guided:revised,guide:revised ? ZERO_MISSION_GUIDE : null},concepts,practiceCards,summary,flashcards,
       coreQuestions: old ? legacyCore.map(i=>questions[i]) : questions.slice(0,ZERO_ROUND_SIZE),
       optionalQuestions: old ? legacyBonus.map(i=>questions[i]) : questions.slice(ZERO_ROUND_SIZE)};
