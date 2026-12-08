@@ -48,3 +48,11 @@ test("teaching diagrams match visible groups and signed steps",()=>{
   }
   assert.deepEqual(patternDraft.steps.slice(2,4).map(s=>s.delta),[2,-5]);
 });
+
+test("story and mission are separate, with a matching voice script",()=>{
+  assert.match(patternDraft.story,/papan tanda jatuh/);
+  assert.match(patternDraft.mission,/Isi nombor yang hilang/);
+  assert.ok(patternDraft.openingVoice.includes(patternDraft.story));
+  assert.ok(patternDraft.openingVoice.includes(patternDraft.mission));
+  assert.equal(patternDraft.steps[0].action,"Mula misi");
+});
