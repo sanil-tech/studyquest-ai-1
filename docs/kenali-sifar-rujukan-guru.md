@@ -26,3 +26,9 @@ Teroka sebelum audit: draf Kenali Sifar sedia ada, pengenalan dua gambar statik 
 - Pengukuhan: 5 teras + 5 pilihan. Campurkan rajah tanpa kapsyen jawapan, kenal simbol, kira bekas, kira isi bukan sifar dan contoh pemindahan. Semak setiap pilihan dan petunjuk; tiada TP, syiling atau XP bonus.
 - Kemas kini ini ialah pembaikan pratonton draf rujukan. Nota mentah lama dan live tidak ditulis semula. Admin Studio menggunakan peraturan penjanaan khusus Kenali Sifar bagi draf baharu, bukan prompt universal.
 - Audio Leda: satu slot pembukaan baharu (47 klip untuk r2). Kiraan liputan berdasarkan teks terkini. Jana dan uji klip di Admin selepas teks diluluskan; murid hanya main klip sedia tersimpan. Rajah dan latihan mesti boleh diikuti tanpa audio.
+
+## Semakan rajah: cam bentuk dahulu, kemudian kira
+- Kotak menggunakan bentuk yang sama untuk berisi dan kosong pada semua kad. Sudut dari atas menunjukkan bibir, dinding dalam dan dasar. Jangan jadikan muka atas rata seperti penutup.
+- Beri buku kulit jingga dan tepi halaman cerah yang berbeza daripada kotak biru. Jarakkan setiap objek supaya murid boleh tunjuk dan bilang satu demi satu. Kekalkan bakul anyaman dan epal merah.
+- Konfeti ringkas untuk maklum balas sahaja. Hentikan sebelum beralih ke kad atau soalan baharu; hormati tetapan kurang gerakan.
+- Untuk semakan guru: tunjuk rajah tanpa label pada skrin telefon. Tanya “Ini apa?” diikuti “Apa yang kamu nampak di dalamnya?” Jika murid perlu meneka sama ada kotak terbuka atau tidak, betulkan rajah dahulu.
