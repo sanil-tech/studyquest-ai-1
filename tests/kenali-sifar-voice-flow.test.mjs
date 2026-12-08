@@ -102,7 +102,7 @@ test("one explicit tap starts the mission, while a muted start stays silent", ()
 test("pupil playback only uses saved Leda or reviewed built-in audio", () => {
   const voice = readFileSync(new URL("../src/lib/teacherVoice.js", import.meta.url), "utf8");
   const player = voice.slice(voice.indexOf("export async function playSukuPenyuClip"), voice.indexOf("export function useTeacherVoice"));
-  assert.match(code.split("export function getSavedSukuPenyuUrl")[1].split("export async function playSukuPenyuClip")[0], /asset\?\.voice === "leda"/);
+  assert.match(voice.split("export function getSavedSukuPenyuUrl")[1].split("export async function playSukuPenyuClip")[0], /asset\?\.voice === "leda"/);
   assert.match(player, /if \(!url\) return "unavailable"/);
   assert.doesNotMatch(player, /functions\.invoke|GenerateSpeech|speechSynthesis/);
   assert.match(server, /strictCharacter\s*\?\s*generateCharacter\(text\)/);
