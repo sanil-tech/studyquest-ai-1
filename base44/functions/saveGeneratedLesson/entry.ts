@@ -204,7 +204,10 @@ export default async function(req: Request): Promise<Response> {
       versionNumber = maxVer + 1;
     }
 
-    const requiresReview = studioDraftOnly || lessonId === "6b0f56ff80badfbfdf2a8fbf";
+    const zeroRequiresReview = lessonId === "6b0f56ff80badfbfdf2a8fbf" ||
+      (subjectName === "Matematik" && yearLevel === "Tahun 1" && spCode === "1.2.1" &&
+        targetDisplayName === "Nombor hingga 100 — Kenali Sifar");
+    const requiresReview = studioDraftOnly || zeroRequiresReview;
     const lessonVersion = await db.entities.LessonVersion.create({
       lesson_id: lessonId,
       version_number: versionNumber,
@@ -277,7 +280,7 @@ export default async function(req: Request): Promise<Response> {
           ? rawContent
           : { markdown: String(rawContent || "") };
 
-      if (lessonId === "6b0f56ff80badfbfdf2a8fbf" || studioDraftOnly) delete payloadObj.suku_audio;
+      if (zeroRequiresReview || studioDraftOnly) delete payloadObj.suku_audio;
       if (studioDraftOnly && blockType === "STORY_HOOK") payloadObj.studio_draft_title = lessonTitle.slice(0,180);
 
       if ((blockType === "QUIZ" || blockType === "KNOWLEDGE_CHECK") && Array.isArray(payloadObj.questions)) {

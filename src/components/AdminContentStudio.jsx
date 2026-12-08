@@ -823,8 +823,14 @@ export default function AdminContentStudio() {
   async function reopenLatestZeroDraft() {
     setOpeningZeroDraft(true);
     try {
+      const zeroLessons = await base44.entities.Lesson.filter({
+        topic_name: "Nombor hingga 100 — Kenali Sifar", subject_name: "Matematik", sp_code: "1.2.1",
+      });
+      const zeroLesson = zeroLessons.find(row => row.id === "6b0f56ff80badfbfdf2a8fbf") ||
+        (zeroLessons.length === 1 ? zeroLessons[0] : null);
+      if (!zeroLesson) throw new Error(zeroLessons.length ? "Rekod Kenali Sifar bertindih; draf tidak diubah." : "Belum ada draf Kenali Sifar yang tersimpan.");
       const [version] = await base44.entities.LessonVersion.filter({
-        lesson_id: "6b0f56ff80badfbfdf2a8fbf", status: "draft",
+        lesson_id: zeroLesson.id, status: "draft", year_level: "Tahun 1",
       }, "-version_number", 1);
       if (!version) throw new Error("Belum ada draf Kenali Sifar yang tersimpan.");
       const [rows, bank] = await Promise.all([
@@ -1596,6 +1602,13 @@ export default function AdminContentStudio() {
                 </div>
               </div>
 
+              {import.meta.env.DEV && selectedSubtopic?.subtopic_name === "Kenali Sifar" &&
+                <button type="button" className="rounded-lg border px-3 py-2" onClick={async () => {
+                  const {default: fixture} = await import("./qaZeroFixtureTemporary.js");
+                  if (!validateKenaliSifarDraft(fixture).valid) throw new Error("Salinan ujian tidak sah");
+                  handleActiveLessonChange({...fixture, subtopic_key:selectedSubtopic.key});
+                  setWorkspaceView("preview");
+                }}>Muat salinan Kenali Sifar untuk QA</button>}
               {/* Kawalan Penjanaan AI */}
               <div className="flex flex-col sm:flex-row sm:items-end gap-4 pt-2">
                 <div className="sm:w-48">
