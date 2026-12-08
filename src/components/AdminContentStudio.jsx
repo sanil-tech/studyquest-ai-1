@@ -675,7 +675,7 @@ export default function AdminContentStudio() {
         quizBlockCount: storedQuizBlockCount,
         questionBankCount: (storedQuestions || []).length,
         signature: zeroDraftAudioSignature(reopenedLesson.blocks),
-        audio: await inspectKenaliSifarAudio(orderedBlocks),
+        audio: payload.subtopic === "Kenali Sifar" ? await inspectKenaliSifarAudio(orderedBlocks) : null,
       };
       handleActiveLessonChange(reopenedLesson);
       setSavedDraftMeta(nextMeta);
@@ -730,6 +730,59 @@ export default function AdminContentStudio() {
     } finally {
       setPreparingZeroAudio(false);
       setZeroAudioProgress(null);
+    }
+  }
+
+  const studyDraftTopics = { "Susunan Nombor": "1.5.1", "Pola Nombor": "1.9.1", "Kenali Anggaran": "1.7.1" };
+  const studyDraftSelected = studioMode === "library" && selectedSubtopic?.subject === "Matematik"
+    && selectedSubtopic?.year === "Tahun 1" && selectedSubtopic?.topic_name === "Nombor hingga 100"
+    && !!studyDraftTopics[selectedSubtopic?.subtopic_name]
+    && studyDraftTopics[selectedSubtopic.subtopic_name] === selectedSubtopic.sp_code;
+  const [openingStudyDraft, setOpeningStudyDraft] = useState(false);
+  const studyDraftMeta = activeLesson?.meta || activeLesson?.metadata || {};
+  const studyDraftMatches = studyDraftSelected && activeLesson?.subtopic_key === selectedSubtopic.key
+    && studyDraftMeta.subtopic === selectedSubtopic.subtopic_name && studyDraftMeta.sp_code === selectedSubtopic.sp_code;
+  const studyDraftQuestionCount = activeLesson?.blocks?.find(b => b.block_type === "KNOWLEDGE_CHECK")?.content?.questions?.length;
+  const studyDraftCanSave = studyDraftMatches && !activeLesson.is_fallback && !activeLesson.is_curated_kssr
+    && activeLesson.blocks?.length === 8 && studyDraftQuestionCount === 10;
+  const studyDraftSavedVersion = studyDraftMatches && activeLesson.lesson_version_id === savedDraftMeta?.versionId
+    ? savedDraftMeta?.versionId : null;
+
+  async function reopenStudyDraft() {
+    const spec = selectedSubtopic;
+    if (!studyDraftSelected || openingStudyDraft || savingDraftToDb || generatingKey) return;
+    setOpeningStudyDraft(true);
+    try {
+      const subjects = await base44.entities.Subject.filter({ name: spec.subject });
+      if (subjects.length !== 1) throw new Error("Subjek tidak ditemui atau mempunyai rekod pendua.");
+      const topics = await base44.entities.Topic.filter({ subject_id: subjects[0].id, name: spec.topic_name, form_level: spec.year });
+      if (topics.length !== 1) throw new Error("Topik Tahun 1 tidak ditemui atau mempunyai rekod pendua.");
+      const lessons = await base44.entities.Lesson.filter({ topic_id: topics[0].id, topic_name: spec.topic_name + " — " + spec.subtopic_name, sp_code: spec.sp_code });
+      if (lessons.length !== 1) throw new Error(lessons.length ? "Rekod draf pendua. Tiada draf ditukar." : "Belum ada draf Base44 untuk subtopik ini.");
+      const [version] = await base44.entities.LessonVersion.filter({ lesson_id: lessons[0].id, status: "draft" }, "-version_number", 1);
+      if (!version) throw new Error("Belum ada versi draf. Tiada kandungan diterbitkan dibuka.");
+      const [rows, bank] = await Promise.all([
+        base44.entities.LessonBlock.filter({ lesson_version_id: version.id }),
+        base44.entities.QuestionBank.filter({ lesson_version_id: version.id })
+      ]);
+      const blocks = [...rows].sort((a,b) => a.order_number - b.order_number).map(row => ({
+        block_type: row.block_type, block_order: row.order_number, title: row.title,
+        status: "filled", content: row.payload ?? row.content ?? {}
+      }));
+      const count = blocks.find(b => b.block_type === "KNOWLEDGE_CHECK")?.content?.questions?.length;
+      if (blocks.length !== 8 || bank.length !== 10 || count !== 10) throw new Error("Draf ditemui tetapi struktur simpanan tidak lengkap.");
+      const metadata = { subject: spec.subject, grade: spec.year, title: spec.subtopic_name, topic: spec.topic_name,
+        subtopic: spec.subtopic_name, sk_code: spec.sk_code, sp_code: spec.sp_code, target_tp: spec.target_tp || libraryTargetTp };
+      const reopened = { ...normalizeGeneratedLesson({ lesson: { metadata, blocks } }, spec), lesson_id: lessons[0].id,
+        lesson_version_id: version.id, blocks, quality_score: version.quality_score };
+      handleActiveLessonChange(reopened);
+      setWorkspaceView("preview");
+      setSavedDraftMeta({ versionId: version.id, lessonId: lessons[0].id, blocksCount: 8, questionBankCount: 10 });
+      toast({ title: "Draf dibuka daripada Base44", description: spec.subtopic_name + " · 8 blok · 10 soalan." });
+    } catch (error) {
+      toast({ title: "Draf belum dapat dibuka", description: error?.message, variant: "destructive" });
+    } finally {
+      setOpeningStudyDraft(false);
     }
   }
 
@@ -1455,6 +1508,24 @@ export default function AdminContentStudio() {
                 </a>}
               </div>
             )}
+          {studyDraftSelected && (
+            <div className="rounded-xl border border-[#DEE3D8] bg-white px-4 py-3 space-y-2">
+              <p className="text-sm font-semibold">Draf AI Base44 · {selectedSubtopic.subtopic_name}</p>
+              <div className="flex flex-wrap items-center gap-3">
+                <button type="button" className="text-sm font-semibold text-[#0F5132] underline disabled:opacity-45"
+                  disabled={openingStudyDraft || savingDraftToDb || !!generatingKey}
+                  onClick={reopenStudyDraft}>
+                  {openingStudyDraft ? "Membuka draf..." : "Buka semula draf Base44"}
+                </button>
+                {studyDraftCanSave && <button type="button" className="rounded-md bg-[#133E30] px-3 py-2 text-sm text-white disabled:opacity-45"
+                  disabled={openingStudyDraft || savingDraftToDb || !!generatingKey || !!studyDraftSavedVersion}
+                  onClick={() => handleSaveDraftToBase44(activeLesson)}>
+                  {savingDraftToDb ? "Menyimpan..." : "Simpan & Semak Draf Base44"}
+                </button>}
+              </div>
+              {studyDraftSavedVersion && <p role="status" className="text-xs">Draf tersimpan di Base44 · Versi {studyDraftSavedVersion}</p>}
+            </div>
+          )}
           {!activeLesson && studioMode === "library" && selectedSubtopic ? (
             <div className="bg-white border border-[#DEE3D8] rounded-2xl p-6 sm:p-8 space-y-6 shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
               <div className="space-y-2 border-b border-[#DEE3D8] pb-5">
@@ -1696,6 +1767,7 @@ export default function AdminContentStudio() {
 
               {workspaceView === "editor" ? (
                 <InteractiveLessonEditor
+                  key={activeLesson?.subtopic_key || activeMeta.subtopic || activeMeta.sp_code}
                   lesson={activeLesson}
                   onChange={handleActiveLessonChange}
                   onSave={(saved) => {
