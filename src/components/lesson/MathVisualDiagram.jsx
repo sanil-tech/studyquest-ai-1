@@ -1258,6 +1258,21 @@ export default function MathVisualDiagram({ visual, contextText = "" }) {
       return <PlaceValueDiagram visual={visual} />;
     case "number_line_hill":
       return <NumberLineHillDiagram visual={visual} />;
+    case "pattern_steps": {
+      const values = visual.values;
+      if (!Array.isArray(values) || values.length < 2 || values.length > 5 || !values.every(Number.isInteger)) return null;
+      const step = values[1] - values[0];
+      if (!step || values.some((n,i) => i > 0 && n - values[i - 1] !== step)) return null;
+      return <figure className="space-y-2 rounded-xl bg-amber-50 p-3">
+        <ol aria-label={visual.caption || "Langkah pola nombor"} className="flex flex-wrap items-center gap-1.5">
+          {values.map((n,i) => <li className="inline-flex items-center gap-1.5" key={n}>
+            {i > 0 && <span className="text-center text-sm font-bold text-emerald-950">{step > 0 ? "+" : "−"}{Math.abs(step)} <span aria-hidden="true">→</span></span>}
+            <span className="rounded-lg border border-amber-700 bg-white px-2 py-1 font-extrabold text-amber-950">{n}</span>
+          </li>)}
+        </ol>
+        {visual.caption && <figcaption className="text-sm font-semibold text-amber-950">{visual.caption}</figcaption>}
+      </figure>;
+    }
     case "ten_frame_add":
       return <TenFrameAddDiagram visual={visual} />;
     case "vertical_subtraction":
