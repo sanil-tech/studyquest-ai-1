@@ -10,6 +10,7 @@ import { OpenBoxFront, OpenBoxInterior } from "./OpenBoxArtwork";
 import { isPencilBoxCard } from "@/lib/kenaliSifarPencilBox.mjs";
 import { getSavedSukuPenyuUrl, getTeacherVoiceState, playSukuPenyuClip, preloadSukuPenyuClip, stopTeacherVoice, unlockSukuPenyuAudio, useTeacherVoice } from "@/lib/teacherVoice";
 
+import { mayContinueZeroTeroka, zeroQuizHint } from "../../../base44/shared/kenaliSifarAccessibleReview.mjs";
 import { KENALI_SIFAR_STORY } from "@/lib/kenaliSifarStory";
 import { ZERO_STAGES, ZERO_PRACTICE, ZERO_FLASHCARDS, ZERO_CORE_QUESTIONS, ZERO_OPTIONAL_QUESTIONS, ZERO_ROUND_GUIDES, ZERO_PENCIL_GUIDE, buildZeroReinforcementResult, getKenaliSifarWorkedGuide, recordZeroFirstAnswer, scoreZeroRound, startKenaliSifarWorkedVoice, zeroQuizVoiceText } from "@/lib/kenaliSifarJourney";
 import celebrationSound from "@/assets/audio/kenali-sifar-kids-yeah.mp3";
@@ -400,6 +401,7 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
   const openingSolved = useRef(false);
   const practiceSolved = useRef(false);
   const [concept, setConcept] = useState(0);
+  const [terokaDone, setTerokaDone] = useState({});
   const [practiceIndex, setPracticeIndex] = useState(0);
   const [practiceChoice, setPracticeChoice] = useState(null);
   const [practiceDone, setPracticeDone] = useState(false);
@@ -502,7 +504,10 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
   const quantitativePractice = practice.answerType === "quantity";
   const expectedPracticeAnswer = quantitativePractice ? String(practice.count) : practice.count === 0 ? "empty" : "full";
   const correctPractice = practiceChoice === expectedPracticeAnswer;
-  const canContinue = [checkedOpening && !clue, concept === 3, practiceDone, true, false][stage];
+  const canMovePastConcept = mayContinueZeroTeroka(concept, terokaDone, published?.accessible);
+  const markTeroka = (done = true) => setTerokaDone(previous =>
+    previous[concept] === done ? previous : { ...previous, [concept]: done });
+  const canContinue = [checkedOpening && !clue, concept === 3 && canMovePastConcept, practiceDone, true, false][stage];
 
   // Clear the old burst before the next card is painted, including a manual skip.
   useLayoutEffect(() => () => cardConfetti.current?.reset(), [
@@ -707,8 +712,8 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
     setQuizChoice(index);
     const savedFeedback = published && manifest?.["quiz-" + question.sourceIndex + "-feedback"]
       ? "published-" + published.versionId + "-quiz-" + question.sourceIndex + "-feedback" : "quiz-feedback-correct";
-    signalAnswer(correct, correct ? savedFeedback : "quiz-feedback-retry",
-      correct ? "Bagus! Jawapan kamu betul." : "Cuba lagi. Baca soalan sekali lagi. Fikirkan maksud sifar.");
+    const hint = published?.accessible ? quizVoiceClip + "-hint" : "quiz-feedback-retry";
+    signalAnswer(correct, correct ? savedFeedback : hint, correct ? "Bagus! Jawapan kamu betul." : zeroQuizHint(question));
   };
 
   useEffect(() => {
@@ -853,12 +858,14 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
       {stage === 1 && conceptCard && <Guide title={conceptCard.title} clip={"published-" + published.versionId + "-concept-" + concept}
         autoSpeak={autoNarration && !(reviewedTeroka && concept === 1)} cue={conceptCard.text}>
         {(reviewedTeroka && concept === 0) || isPencilBoxCard(concept, conceptCard) ? (
-          <PencilBoxActivity key={published.versionId + "-concrete-pencils"} reviewed={reviewedTeroka}
+          <PencilBoxActivity key={published.versionId + "-concrete-pencils"} reviewed={reviewedTeroka} showExample={published.accessible}
             onReset={() => {
+              markTeroka(false);
               if (["practice-feedback-empty", ZERO_PENCIL_COMPLETE_CLIP].some(key =>
                 getTeacherVoiceState().activeId === "kenali-sifar-pilot-" + key)) stopTeacherVoice();
             }}
             onEmpty={() => {
+              markTeroka();
               if (feedbackMuted) return;
               unlockSukuPenyuAudio();
               const clip = manifest?.[ZERO_PENCIL_COMPLETE_CLIP] ? ZERO_PENCIL_COMPLETE_CLIP : "practice-feedback-empty";
@@ -867,6 +874,7 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
         ) : reviewedTeroka && concept === 1 ? <ReviewedBasketComparison
           introClip={"published-" + published.versionId + "-concept-1"} introText={conceptCard.text}
           autoSpeak={autoNarration} muted={feedbackMuted} onReveal={() => {
+          markTeroka();
           if (feedbackMuted || !getSavedSukuPenyuUrl(ZERO_BASKET_REVEAL_CLIP, manifest)) return;
           unlockSukuPenyuAudio();
           void playSukuPenyuClip(ZERO_BASKET_REVEAL_CLIP, "", undefined, manifest);
@@ -874,11 +882,11 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
           reviewedTeroka && concept === 2 ? <ReviewedZeroSymbol /> :
           reviewedTeroka && concept === 3 ? <EmptyBowlCheck key={published.versionId}
             figure={<ContainerFigure kind="mangkuk" item="guli" count={0} label="Mangkuk" />}
-            onReveal={() => { if (!feedbackMuted) unlockSukuPenyuAudio(); }}>
+            showExample={published.accessible} onReveal={() => { markTeroka(); if (!feedbackMuted) unlockSukuPenyuAudio(); }}>
             {workedGuide && <WorkedGuide guide={workedGuide} muted={feedbackMuted} versionId={published.versionId} inline />}
           </EmptyBowlCheck> : <PublishedConceptVisual index={concept} conceptCard={conceptCard} />}
         {workedGuide && !reviewedTeroka && <WorkedGuide key={published.versionId + "-" + concept} guide={workedGuide} muted={feedbackMuted} versionId={published.versionId} />}
-        {concept < 3 && <Button type="button" className={primary} onClick={() => { stopTeacherVoice(); setConcept(concept + 1); }}>Seterusnya</Button>}
+        {concept < 3 && <Button type="button" className={primary} disabled={!canMovePastConcept} onClick={() => { if (!canMovePastConcept) return; stopTeacherVoice(); setConcept(concept + 1); }}>Seterusnya</Button>}
       </Guide>}
       {stage === 1 && !published && <Guide title={["1. Lihat bekas", "2. Lihat rajah", "3. Kenali simbol", "Contoh baharu: Kotak pensel"][concept]}
         clip={"concept-" + concept} autoSpeak={autoNarration}
@@ -982,6 +990,14 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
         {score === undefined && !finished && <section className={card + " space-y-3"}>
           <p className="text-sm font-semibold">Soalan {quizIndex + 1} daripada {questions.length}</p>
           <h3 ref={quizHeadingRef} tabIndex={-1} className="text-lg font-bold">{question.prompt}</h3>
+          {published?.accessible && <Button type="button" variant="outline" className={audioControl}
+            disabled={feedbackMuted || coreIntroPending || quizCorrect || !getSavedSukuPenyuUrl(quizVoiceClip, manifest)}
+            onClick={() => {
+              unlockSukuPenyuAudio();
+              void playSukuPenyuClip(quizVoiceClip, zeroQuizVoiceText(question.prompt, question.choices), undefined, manifest);
+            }}>
+            <Volume2 aria-hidden="true" className="size-4" /> Ulang soalan
+          </Button>}
           {autoNarration && !coreIntroPending && quizChoice === null && quizVoiceClip && <SukuAuto key={quizVoiceClip} clip={quizVoiceClip}
             text={zeroQuizVoiceText(question.prompt, question.choices)} />}
           {question.visual?.type === "zero_container" ? <ContainerFigure kind={question.visual.container} count={question.visual.count} item={question.visual.item} spaced /> : published ? (question.visual && <MathVisualDiagram visual={question.visual} />) : <QuizVisual kind={question.picture} />}
@@ -991,7 +1007,7 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
                 onClick={() => chooseQuiz(index)} />)}
           </div>
           {quizChoice !== null && <p role="status" className={"rounded-xl p-3 " + (quizCorrect ? "bg-[#E6F7E9]" : "bg-[#FFF1D8]")}>
-            {quizCorrect ? "Betul! " + question.feedback : (question.hint || "Cuba lagi. Lihat apa yang soalan minta kamu kira.")}
+            {quizCorrect ? (published?.accessible ? "Bagus! " : "Betul! ") + question.feedback : zeroQuizHint(question)}
           </p>}
           {round === "practice" && <Button type="button" variant="outline" className={audioControl} onClick={finish}>Tamat tanpa habiskan bonus</Button>}
         </section>}

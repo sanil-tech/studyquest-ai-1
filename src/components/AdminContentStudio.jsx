@@ -39,6 +39,7 @@ import {
   regenerateKenaliSifarQuestionBankOnly
 } from "@/services/aiContentFiller";
 import { isKenaliSifarStory } from "@/lib/kenaliSifarStory";
+import { makeKenaliSifarAccessibleDraft, ZERO_ACCESS_SOURCE } from "../../base44/shared/kenaliSifarAccessibleReview.mjs";
 import { inspectKenaliSifarAudio, prepareKenaliSifarAudio, zeroDraftAudioSignature } from "@/lib/kenaliSifarAudioPublisher";
 import { validateKenaliSifarDraft } from "@/lib/kenaliSifarDraftValidation";
 import {
@@ -615,6 +616,7 @@ export default function AdminContentStudio() {
         sk_code: meta.sk_code || "1.2",
         sp_code: meta.sp_code || "1.2.1",
         target_tp: meta.tp_level || meta.target_tp || "TP1",
+        ...(lessonToSave.topic_id ? { topic_id: lessonToSave.topic_id } : {}),
         package: {
           version: "2.0",
           subject: meta.subject || "Matematik",
@@ -731,6 +733,28 @@ export default function AdminContentStudio() {
       setPreparingZeroAudio(false);
       setZeroAudioProgress(null);
     }
+  }
+
+  async function prepareZeroAccessibleDraft() {
+    if (savingDraftToDb || openingZeroDraft || preparingZeroAudio) return;
+    setOpeningZeroDraft(true);
+    try {
+      const published = await base44.entities.Lesson.get("6b0f56ff80badfbfdf2a8fbf");
+      if (published?.published_version_id !== ZERO_ACCESS_SOURCE) throw Error("Versi sumber v6 tidak lagi aktif.");
+      const rows = await base44.entities.LessonBlock.filter({ lesson_version_id: ZERO_ACCESS_SOURCE, status: "published" });
+      const latest = await base44.entities.LessonVersion.filter({lesson_id:published.id,status:"draft"}, "-version_number", 1);
+      if (Number(latest[0]?.version_number) > 6) throw Error("Draf lebih baharu sudah ada. Pilih Buka semula draf terakhir.");
+      const metadata = { subject: "Matematik", grade: "Tahun 1", topic: "Nombor hingga 100",
+        subtopic: "Kenali Sifar", title: "Kenali Sifar", sk_code: "1.2", sp_code: "1.2.1" };
+      const lesson = { lesson_id: published.id, topic_id: published.topic_id, metadata,
+        subtopic_key: selectedSubtopic?.key, quality_score: 95, blocks: makeKenaliSifarAccessibleDraft(rows) };
+      const validation = validateKenaliSifarDraft(lesson);
+      if (!validation.valid) throw Error(validation.errors.join(" "));
+      await handleSaveDraftToBase44(lesson);
+      setWorkspaceView("preview");
+    } catch (error) {
+      toast({title:"Draf tidak disediakan",description:error?.message,variant:"destructive"});
+    } finally { setOpeningZeroDraft(false); }
   }
 
   async function reopenLatestZeroDraft() {
@@ -1449,6 +1473,9 @@ export default function AdminContentStudio() {
                   onClick={reopenLatestZeroDraft}>
                   {openingZeroDraft ? "Membuka draf..." : "Buka semula draf terakhir"}
                 </button>
+                {publishedZeroVersion === ZERO_ACCESS_SOURCE && <button type="button" className="ml-4 text-sm font-semibold text-[#0F5132] underline"
+                  disabled={openingZeroDraft || savingDraftToDb || preparingZeroAudio}
+                  onClick={prepareZeroAccessibleDraft}>Sediakan draf pembaca awal daripada v6</button>}
                 {publishedZeroVersion && <a className="ml-4 text-sm text-[#0F5132] underline" target="_blank" rel="noopener noreferrer"
                   href={"/study/6a3f275441dc4ee0d0d5abe9/6a67751abb108f8219842e83?lesson_version_id=" + encodeURIComponent(publishedZeroVersion) + "&published_preview=1"}>
                   Lihat paparan murid (baca sahaja)

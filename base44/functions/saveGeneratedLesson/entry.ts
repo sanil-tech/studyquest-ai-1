@@ -3,6 +3,7 @@
 // (Subject, Topic, Lesson, LessonVersion, LessonBlock, Assessment, QuestionBank, QuestionOption).
 
 import { createClientFromRequest } from "npm:@base44/sdk@0.8.40";
+import { ZERO_ACCESS_SOURCE, ZERO_ACCESS_REVIEW } from "../../shared/kenaliSifarAccessibleReview.mjs";
 import { requireRole } from "../../shared/authGuard.ts";
 
 const VALID_FORM_LEVELS = new Set([
@@ -88,6 +89,17 @@ export default async function(req: Request): Promise<Response> {
     }
 
     const db = base44.asServiceRole;
+    const incomingBlocks = pkg.lesson?.blocks || pkg.blocks;
+    const incomingStory = Array.isArray(incomingBlocks) && incomingBlocks.find((b: any) => b.block_type === "STORY_HOOK");
+    const accessCopy = (incomingStory?.content || incomingStory?.payload)?.zero_access_revision === ZERO_ACCESS_REVIEW;
+    if (accessCopy) {
+      const original = await db.entities.Lesson.get("6b0f56ff80badfbfdf2a8fbf").catch(() => null);
+      if (!original || original.published_version_id !== ZERO_ACCESS_SOURCE ||
+        original.topic_id !== providedTopicId || original.sp_code !== "1.2.1" ||
+        topic !== "Nombor hingga 100" || subtopic !== "Kenali Sifar" || year_level !== "Tahun 1") {
+        return Response.json({success:false,error:"Versi sumber Kenali Sifar tidak sepadan."},{status:409});
+      }
+    }
     const subjectName = String(subject || pkg.subject || "Matematik").trim();
     const yearLevel = String(year_level || year || pkg.year_level || pkg.grade || "Tahun 1").trim();
     const topicName = String(topic || pkg.topic || "Pelajaran AI").trim();
@@ -160,7 +172,7 @@ export default async function(req: Request): Promise<Response> {
     const existingLessons = await db.entities.Lesson.filter({ topic_id: topicId }).catch(() => []);
     const targetDisplayName = subtopic ? `${topicName} — ${subtopic}` : lessonTitle || topicName;
     if (existingLessons && existingLessons.length > 0) {
-      const exactMatch = existingLessons.find((l: any) => {
+      const exactMatch = accessCopy ? existingLessons.find((l: any) => l.id === "6b0f56ff80badfbfdf2a8fbf") : existingLessons.find((l: any) => {
         const sameName = String(l.topic_name || "").toLowerCase() === targetDisplayName.toLowerCase();
         const sameSp = spCode && String(l.sp_code || "") === String(spCode);
         return sameSp || sameName;
@@ -177,6 +189,7 @@ export default async function(req: Request): Promise<Response> {
       }
     }
 
+    if (accessCopy && !lessonId) return Response.json({success:false,error:"Rekod Kenali Sifar asal tidak dijumpai."},{status:409});
     if (!lessonId) {
       const newLesson = await db.entities.Lesson.create({
         topic_id: topicId,
