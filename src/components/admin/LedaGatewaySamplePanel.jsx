@@ -24,9 +24,9 @@ export default function LedaGatewaySamplePanel() {
   }
   return <section className="mx-auto max-w-5xl p-4" aria-label="Ujian Gateway Leda">
     <h2>Kenali Sifar · Sampel Leda Gateway</h2>
-    <button type="button" className="p-2 rounded border" disabled={started} onClick={generate}>Jana satu sampel Gateway</button>
+    <button type="button" className="p-2 rounded border" disabled={started} onClick={generate}>Jana satu sampel Leda Ceria</button>
     <p role="status">{message}</p>
     {digest && <output aria-label="SHA-256 WAV">{digest}</output>}
-    {url && <><audio controls src={url} aria-label="Dengar sampel Leda Gateway"/><a href={downloadUrl || url} download="Kenali-Sifar-Leda-Gateway.wav">Muat turun sampel Leda</a></>}
+    {url && <><audio controls src={url} aria-label="Dengar sampel Leda Gateway"/><a href={downloadUrl || url} download="Kenali-Sifar-Leda-Ceria.wav">Muat turun sampel Leda</a></>}
   </section>;
 }

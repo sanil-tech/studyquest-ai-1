@@ -1,5 +1,5 @@
 import { createClientFromRequest } from "npm:@base44/sdk";
-const script = "Pinggan Sara kosong. Berapa keping biskut di atas pinggan? Pilihan jawapan. Tiga. Sifar. Satu. Dua.";
+const script = "Jom, adik! Tengok pinggan Sara. Pinggan itu kosong. Cuba kira, berapa keping biskut yang ada? Pilihan jawapan. Tiga. Sifar. Satu. Dua.";
 let sample: Promise<{ audioBase64: string; credits: string | null; signedUrl: string | null; sha256: string }> | undefined;
 Deno.serve(async (req: Request) => {
   if (req.method !== "POST") return Response.json({ error: "Method not allowed." }, { status: 405 });
@@ -31,7 +31,7 @@ Deno.serve(async (req: Request) => {
       try {
         const core = base44.asServiceRole.integrations.Core;
         const stored = await core.UploadPrivateFile({
-          file: new File([bytes], "Kenali-Sifar-Leda-Gateway.wav", { type: "audio/wav" }),
+          file: new File([bytes], "Kenali-Sifar-Leda-Ceria.wav", { type: "audio/wav" }),
         });
         if (stored?.file_uri) {
           const signed = await core.CreateFileSignedUrl({ file_uri: stored.file_uri, expires_in: 900 });
