@@ -161,21 +161,21 @@ export default function KenaliTenJourney({lesson}) {
       <Marbles count={practiceCount} marks={marks} onMark={i=>practiceChoice!==practiceCorrect&&mark(i,false)}/>
       <Answers options={practiceOptions} selected={practiceChoice} correct={practiceCorrect} onSelect={i=>{setPracticeChoice(i);play(i===practiceCorrect?"correct-"+practiceCount:"practice-retry")}}/>
       {practiceChoice!==null&&<div role="status" className="rounded-2xl bg-teal-50 p-3">{practiceChoice===practiceCorrect?<><p>Betul! Ini jumlahnya.</p><NumberCard count={practiceCount}/></>:TEN_COPY["practice-retry"]}</div>}
-      {practiceChoice===practiceCorrect&&<button className={forward} onClick={()=>{setMarks([]);if(practice===practiceCards.length-1)go(3);else{setPractice(practice+1);setPracticeChoice(null);play("practice")}}}>{practice===practiceCards.length-1?"Buka kad imbas":"Kad seterusnya"}</button>}
+      {practiceChoice===practiceCorrect&&<button className={forward} onClick={()=>{setMarks([]);if(practice===practiceCards.length-1)go(3,"recap");else{setPractice(practice+1);setPracticeChoice(null);play("practice")}}}>{practice===practiceCards.length-1?"Buka kad imbas":"Kad seterusnya"}</button>}
     </>}
     {stage===3&&flashes[flash]&&<>
       <p className="font-bold text-teal-900">Kad {flash+1} daripada {flashes.length}</p>
-      <p className="text-lg">{flipped?"Jumlah guli":"Berapa biji guli? Ketik guli untuk menandanya. Sebut jumlahnya."}</p>
+      <p className="text-lg">{flipped?"Jumlah guli":TEN_COPY["flash-front"]}</p>
       {flipped?<div role="status" className="rounded-xl bg-teal-50 p-3"><NumberCard count={flashCount}/></div>:
         <Marbles count={flashCount} marks={marks} onMark={i=>setMarks(v=>tenCountStep(v,i,flashCount,false))}/>}
       <div className="flex flex-wrap gap-2">
         <button type="button" aria-pressed={flipped} className={outline} onClick={()=>{
           setFlipped(!flipped);
-          if(flipped)play();else play("total-"+flashCount);
+          if(flipped)play("flash-front");else play("total-"+flashCount);
         }}>{flipped?"Lihat gambar semula":"Semak jumlah"}</button>
         {flipped&&<button type="button" className={forward} onClick={()=>{
           setMarks([]);if(flash===flashes.length-1)go(4,"question-0");
-          else{setFlash(flash+1);setFlipped(false);play()}
+          else{setFlash(flash+1);setFlipped(false);play("flash-front")}
         }}>{flash===flashes.length-1?"Mula latihan":"Kad seterusnya"}</button>}
       </div>
     </>}
