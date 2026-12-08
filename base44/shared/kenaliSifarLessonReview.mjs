@@ -67,4 +67,33 @@ export function reviewedLessonPlaybackManifest(manifest, archived) {
     !Object.hasOwn(REVIEWED_LESSON_AUDIO_HASHES,key) || clip?.hash === REVIEWED_LESSON_AUDIO_HASHES[key]));
 }
 
-const REVIEWED_LESSON_AUDIO_HASHES = {};
+const REVIEWED_LESSON_AUDIO_HASHES = {
+  "recap": "ebdbf2a29a07cbfad172ec3df2822fc7ecee84eda4e628cbcfa8cf5eca7d73f1",
+  "mission-r2": "73f3cea937951e9f65f3a272bb911a2819224407d6291cd595d70d9eb6af3cdf",
+  "flash-0-front": "c5a6940373bdd949f59503fa73a71f6a96dfa21389f8f0535b93fa13c37e7b8f",
+  "flash-0-back": "b93b771bfb941a8aafdbbab378c1c89e4909a5bfbb49154ea6ad5004c0d3048d",
+  "flash-1-front": "5693cc0b7ca19756e730407e2c5a3d8a20e6c6844b71a8fb0498d6de16630690",
+  "flash-1-back": "ff251deffc65f7fcc8553322df48db9ff73d3b7545414242e729f2dc4db40673",
+  "flash-2-front": "7be970e0410ac7dafa624e97287356d68b53dcaa23a934bb3e9e367d4082cb18",
+  "flash-2-back": "f15dea7528a77a96b57c85c558d4eac1bdea9deeb63807044b18bb48a7886f01",
+  "quiz-0-feedback": "93dcfd16d5f944f5c8a8a2f3bc43e0c279c9b60b370f84f7abc60e2e1339b733",
+  "quiz-0": "f5b24ab914858e583fae8c1fe2e78a115cba191d6437b0afa2fea24f72fea20c",
+  "quiz-1-feedback": "5483d4ea115cb21de86b81b71aae564d094fa0fb86815044b970a813f53d35b9",
+  "quiz-1": "2d5918ab989e6ea2c5f517e19df24a30fb7111f0bc6bfa9e0ac9c91ffd81ff07",
+  "quiz-2-feedback": "0fadd84c06005d9660c23938e5472e8ef326935429ac2c363c6b63c5e1531a4a",
+  "quiz-2": "4057d58b25f6a88ed736fb023a6d30a73f6ad5ecf7f1b27486206ad7fe02149f",
+  "quiz-3-feedback": "7bf04441b69cdfa66aaadfa745ae2070a51d8ebe636245393eaf294caa15a9f7",
+  "quiz-3": "8ade560ac9361c1dbb9b2756c6077a353a88adb06b04f985ba2bcfd7281ad21a",
+  "quiz-4-feedback": "09159e7a10b4085e40cd0175b95f33d0fb7245c5e89d8324333310396a883621",
+  "quiz-4": "815981b4160ab10d37ae329bcc49f63664da53911b4346b8d9f7435575822b4c",
+  "quiz-5-feedback": "4cdc1c3885b5a8fce335c8e93d1aed18fa04214c703493e9cf4af3827a7422ce",
+  "quiz-5": "ab96686ca93b6c5e9e8dc5b34e01b1ab91853bde30dbe72b74821af12289649d",
+  "quiz-6-feedback": "34567aded6bafe7424138a5f0f219f8c0196add3d5b3d50c02441f51feabf5a4",
+  "quiz-6": "9ff60d8fbf41d35cc614ec9cf5470250bde86dc66aab93877d0696ba42e714e6",
+  "quiz-7-feedback": "fd49dbec0b8e5645a14036e1f52c97d4d580206d7a96741ee0407ebfad2a602e",
+  "quiz-7": "71a75996ecf98a29ccc150dba7bd338fec3bd8edb887f3ddb726f766c24ece9e",
+  "quiz-8-feedback": "440aef4e4d8357c3cd024613346abb1d7af6abd14545f5e60c1b46a241b21b91",
+  "quiz-8": "91d1ac522a109070ac10af10f0b59a5935eb0f8ae306c994176bbed4558256b5",
+  "quiz-9-feedback": "20c5223af96d51ca29e51a005879b34d8da3537f6e71fd39db8837d15407cfa2",
+  "quiz-9": "314544567115cd53519d7461e5b534a35ec651ba61156c584ea96e1f7d2f8c0e"
+};
