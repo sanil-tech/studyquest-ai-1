@@ -26,3 +26,9 @@ test("5+5 keeps a single correct option; rejects wrong scope or AI answer fields
   assert.equal(questions.length,10);
   questions.forEach(q=>{assert.equal(new Set(q.options).size,3);assert.equal(q.options[q.correctIndex],q.format==="angka"?String(q.number):q.word);});
 });
+test("reviewed draft covers a mixed number outside the twenties in core and diagnoses two errors for 83",()=>{
+  const reviewed=JSON.parse(readFileSync(new URL("../src/data/kenali-21-100-draf-disemak.json",import.meta.url),"utf8"));
+  const q=makeHundredQuestions(reviewed);
+  assert.deepEqual(q.slice(0,5).map(x=>x.number),[25,57,40,100,22]);
+  assert.deepEqual([...q.find(x=>x.number===83).options].sort(),["38","80","83"]);
+});
