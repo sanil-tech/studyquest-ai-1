@@ -158,10 +158,12 @@ function PaperWritingExample({number}){
 export default function TulisTwentyJourney({blocks,sukuAudio}){
   const [step,S]=useState(-1), [index,I]=useState(0), [seen,V]=useState(false), [bonus,B]=useState(false), [done,D]=useState(false);
   const [extraExample,setExtraExample]=useState(null);
+  const [heardInvitation,setHeardInvitation]=useState(false);
   const heading=useRef(null), answer=useRef(null);
   const voice=useTulisVoice(blocks,sukuAudio);
   const go=(s,i=0)=>{
     S(s);I(i);V(false);
+    if(s===0 && heardInvitation && !voice.failed) return;
     voice.play(s===0?"misi":s===1?"model-"+blocks[2].content.models[i].number:s===2?"try-"+i:s===3?"paper-"+guidedPaper[i]:s===4?"flash-"+i:"quiz-"+i);
   };
   const finish=()=>{D(true);voice.play("finish");};
@@ -179,7 +181,7 @@ export default function TulisTwentyJourney({blocks,sukuAudio}){
     <h2 tabIndex={-1} ref={heading} className="break-words text-2xl font-extrabold">{step===-1?data(0).title:done?"Pengembaraan selesai":titles[stages[step]]}</h2>
     {Object.keys(voice.urls).length>0&&<div className="flex flex-wrap gap-2">
       <button type="button" onClick={voice.toggle} className="min-h-11 rounded-xl border border-teal-100 px-3 font-semibold">Suara Suku: {voice.enabled?"hidup":"senyap"}</button>
-      {voice.enabled&&voice.urls[voice.last]&&<button type="button" onClick={voice.replay} className="min-h-11 rounded-xl border border-teal-100 px-3 font-semibold">Dengar lagi</button>}
+      {step>=0&&voice.enabled&&voice.urls[voice.last]&&<button type="button" onClick={voice.replay} className="min-h-11 rounded-xl border border-teal-100 px-3 font-semibold">Dengar lagi</button>}
     </div>}
     </header>
     <div className="sq-tulis-body space-y-4 p-4">
@@ -192,14 +194,25 @@ export default function TulisTwentyJourney({blocks,sukuAudio}){
         <h3 className="sq-tulis-display">Jom jadi pembuat label!</h3>
         <p>Hai, saya Suku Penyu! Bekas guli saya belum berlabel. Boleh kamu bantu?</p>
         <p className="sq-tulis-goal">Misi kamu: tulis nombor 11 hingga 20 dalam angka dan perkataan.</p>
-        <div className="sq-note-action w-full">{next("Mula pengembaraan",()=>go(0))}</div>
+        <div className="sq-note-action flex w-full flex-wrap items-center justify-center gap-2">
+          {voice.enabled&&voice.urls.misi&&<button type="button" className={secondary} onClick={()=>{setHeardInvitation(true);voice.play("misi");}}>Dengar Suku</button>}
+          {next("Mula pengembaraan",()=>go(0))}
+        </div>
       </div>
     </div>}
     {step===0&&<div className="sq-tulis-mission">
       <span className="sq-tulis-tag">Misi kamu</span>
       <h3 className="text-2xl font-extrabold text-teal-950">Siapkan label bekas guli.</h3>
-      <p>Suku mahu setiap label ada dua baris. Tulis angka di atas dan nama nombor di bawah.</p>
-      <div className="sq-note-label sq-tulis-label-pattern"><span>Angka</span><span>Nama nombor</span></div>
+      <figure className="mx-auto w-full max-w-md overflow-hidden rounded-2xl border border-amber-200 bg-white">
+        <img src={storyImage} alt="Suku Penyu menunduk ke arah label dan meletakkan hujung penselnya pada kertas." width="1080" height="720" className="block h-auto w-full" />
+        <figcaption className="px-3 py-2 text-sm font-semibold text-teal-950">Suku sudah sediakan pensel dan kertas label.</figcaption>
+      </figure>
+      <div className="mx-auto w-full max-w-md rounded-2xl border border-amber-200 bg-white p-3 text-left">
+        <p className="mb-1 text-sm font-extrabold text-teal-900">Suku berkata</p>
+        <p>“Bekas guli saya belum berlabel. Boleh kamu bantu?”</p>
+        <p className="mt-2">Tulis angka di atas. Tulis nama nombor di bawah.</p>
+      </div>
+      <div className="sq-note-label sq-tulis-label-pattern" aria-label="Contoh susun atur label: angka di atas, nama nombor di bawah"><span>Angka</span><span>Nama nombor</span></div>
       <div className="sq-note-action w-full">{next("Jom tulis label",()=>go(1))}</div>
     </div>}
     {step===1&&<>
