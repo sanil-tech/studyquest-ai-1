@@ -43,7 +43,7 @@ function NumberCard({count}) {
   return <p className="flex items-baseline gap-3"><strong className="text-4xl text-teal-950">{count}</strong><span className="text-2xl font-bold">{NUMBER_WORDS[count]}</span></p>;
 }
 
-export default function KenaliTenJourney({lesson}) {
+export default function KenaliTenJourney({lesson, isPreview = true}) {
   const data=t=>lesson.blocks.find(b=>b.block_type===t)?.content||{};
   const story=data("STORY_HOOK"), bank=data("KNOWLEDGE_CHECK").questions||[];
   const practiceCards=data("INTERACTIVE_PRACTICE").seed_data?.pairs||[];
@@ -202,7 +202,7 @@ export default function KenaliTenJourney({lesson}) {
       {choice===q.correct_index&&<button className={forward} onClick={nextQuiz}>{index===4?"Lihat ringkasan":"Soalan seterusnya"}</button>}
       {part===1&&<button className={outline} onClick={()=>{setFinished(true);play("finish")}}>Tamat latihan pilihan</button>}
     </>)}
-    <p className="border-t border-teal-100 pt-3 text-sm text-slate-600">Pratonton draf. Kemajuan dan ganjaran tidak disimpan. {Object.keys(urls).length===0?"Audio Suku belum disediakan.":""}</p>
+    <p className="border-t border-teal-100 pt-3 text-sm text-slate-600">{isPreview ? "Pratonton draf. Kemajuan dan ganjaran tidak disimpan." : "Ini latihan, bukan ujian."} {Object.keys(urls).length===0?"Audio Suku belum disediakan.":""}</p>
   </section>;
 }
 
