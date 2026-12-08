@@ -18,3 +18,11 @@ Status: Teroka r1, draf rujukan untuk semakan sebelum terbit. Bukan arahan menja
 
 ## Jejak perubahan
 Teroka sebelum audit: draf Kenali Sifar sedia ada, pengenalan dua gambar statik kemudian kotak interaktif, diikuti rajah bakul, angka 0 bersendirian serta contoh satu-kotak dengan gambar dua kotak. Teroka r1 disimpan sebagai kandungan rujukan dalam `base44/shared/kenaliSifarTerokaReview.mjs`; draf asal kekal sebagai sumber terdahulu. Nota Misi, latihan, kad imbas, bank soalan 5+5 dan rekod murid tidak ditulis semula. Audit draf dan pratonton sebelum peluasan.
+
+## Kenali Sifar r2: audit seluruh perjalanan
+- Misi: jawab “Ada epal” atau “Tiada epal” berpandukan cerita; kenalkan 0 selepas pemerhatian.
+- Cuba: nyatakan jenis bekas, jenis objek, dan bilangan dalam data rajah. Tanpa rajah yang sah, gunakan teks sebenar, bukan gambar pengganti yang diteka daripada label.
+- Ingat: tiga kad imbas bergambar; lihat, fikir, ketik untuk balik dan semak. Bezakan satu bekas, sifar isi, dan bekas yang ada isi.
+- Pengukuhan: 5 teras + 5 pilihan. Campurkan rajah tanpa kapsyen jawapan, kenal simbol, kira bekas, kira isi bukan sifar dan contoh pemindahan. Semak setiap pilihan dan petunjuk; tiada TP, syiling atau XP bonus.
+- Kemas kini ini ialah pembaikan pratonton draf rujukan. Nota mentah lama dan live tidak ditulis semula. Admin Studio menggunakan peraturan penjanaan khusus Kenali Sifar bagi draf baharu, bukan prompt universal.
+- Audio Leda: satu slot pembukaan baharu (47 klip untuk r2). Kiraan liputan berdasarkan teks terkini. Jana dan uji klip di Admin selepas teks diluluskan; murid hanya main klip sedia tersimpan. Rajah dan latihan mesti boleh diikuti tanpa audio.
