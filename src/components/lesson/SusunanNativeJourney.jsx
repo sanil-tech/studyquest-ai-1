@@ -4,12 +4,11 @@ const names=["Misi","Teroka","Cuba","Ingat","Pengukuhan"];
 const get=(lesson,type)=>lesson.blocks.find(b=>b.block_type===type)?.content;
 function Signs({values,direction,step=1,marked=false}){
   const down=direction==="menurun";
-  const shown=down&&marked?[...values].reverse():values;
-  return <ol className="flex max-w-full flex-wrap items-center gap-1.5 rounded-xl bg-amber-50 p-2" aria-label={marked?(down?"Baca dari kanan ke kiri":"Baca dari kiri ke kanan"):"Kad nombor"}>
-    {shown.map((v,i)=><li key={i} className="flex items-center gap-1.5">
+  return <ol className="flex max-w-full items-center gap-1 rounded-xl bg-amber-50 p-2" aria-label={marked?"Baca dari kiri ke kanan":"Kad nombor"}>
+    {values.map((v,i)=><li key={i} className="flex min-w-0 items-center gap-1">
       {i>0&&marked&&<span className="text-center text-xs font-bold text-[#123f31]" aria-label={(down?"Turun ":"Naik ")+step}>
         <span aria-hidden="true" className="block leading-none">{down?"−":"+"}{step}</span>
-        <span aria-hidden="true" className="block text-base leading-none">{down?"←":"→"}</span>
+        <span aria-hidden="true" className="block text-base leading-none">→</span>
       </span>}
       <span className={"inline-flex h-10 min-w-9 items-center justify-center rounded-lg border-2 px-1.5 text-base font-black tabular-nums "+(v===null?"border-dashed border-[#946322] bg-white":"border-[#946322] bg-amber-100 text-amber-950")} aria-label={v===null?"Ruang kosong":String(v)}>{v??"?"}</span>
     </li>)}
@@ -58,7 +57,12 @@ export default function SusunanJourney({lesson}){
       {stage===1&&<>
         <p className="font-bold">{index===0?"Tertib menaik":"Tertib menurun"}</p>
         <p>{explore[index].text}</p><Signs values={explore[index].values} direction={explore[index].direction} marked/>
-        <p className="text-sm">{index===0?"Ikut anak panah ke kanan.":"Ikut anak panah ke kiri."}</p>
+        <p className="text-sm">Baca nombor dari kiri ke kanan.</p>
+        {explore[index].neighbours&&<div className="space-y-2 rounded-xl border border-emerald-200 p-3">
+          <p className="font-bold">Sebelum dan selepas</p>
+          <Signs values={explore[index].neighbours.values} direction="menaik" marked/>
+          <p>{explore[index].neighbours.text}</p>
+        </div>}
         <button type="button" className={ctl} onClick={()=>index===0?I(1):go(2)}>{index===0?"Lihat tertib menurun":"Cuba susun nombor"}</button>
       </>}
       {stage===2&&<>
