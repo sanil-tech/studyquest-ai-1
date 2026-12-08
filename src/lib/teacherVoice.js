@@ -938,12 +938,17 @@ export async function preloadSukuPenyuClip(clip, manifest) {
   finally { sukuPreloads.delete(key); }
 }
 
-export async function playSukuPenyuClip(clip, _script = "", playback, manifest) {
-  if (typeof window === "undefined") return "cancelled";
-  const id = "kenali-sifar-pilot-" + clip;
+export function getSavedSukuPenyuUrl(clip, manifest) {
   const localId = clip.replace(/^published-[a-z0-9_-]+?-(?=(?:concept-[0-3]|worked-step-[0-9]+|recap|mission-r2|quiz-[0-9](?:-feedback)?|flash-[0-2]-(?:front|back))$)/i, "");
   const asset = manifest && Object.hasOwn(manifest, localId) ? manifest[localId] : null;
   const saved = asset?.voice === "leda" && isTrustedSavedAudioUrl(asset.url) ? asset.url : null;
+  return saved;
+}
+
+export async function playSukuPenyuClip(clip, _script = "", playback, manifest) {
+  if (typeof window === "undefined") return "cancelled";
+  const id = "kenali-sifar-pilot-" + clip;
+  const saved = getSavedSukuPenyuUrl(clip, manifest);
   const staticAsset = Object.hasOwn(SUKU_PENYU_AUDIO, clip) ? SUKU_PENYU_AUDIO[clip] : null;
   const url = saved || staticAsset;
   ensureUnlockedAudioContext();

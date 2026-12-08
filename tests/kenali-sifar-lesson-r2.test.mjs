@@ -51,3 +51,14 @@ test("48-slot reviewed audio agrees with visible text and does not resume an obs
  assert.equal(journey.sukuAudio["mission-r2"].hash,plan["mission-r2"]);
  assert.equal(journey.sukuAudio.recap.hash,plan.recap);
 });
+
+test("Teroka narration does not restart when playback state re-renders the lesson shell", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const shell = await readFile(new URL("../src/components/lesson/LessonShellRenderer.jsx", import.meta.url), "utf8");
+  const journey = await readFile(new URL("../src/components/lesson/KenaliSifarJourney.jsx", import.meta.url), "utf8");
+  assert.match(shell,/const kenaliSifarJourney = useMemo\(\(\) =>\s*getPublishedKenaliSifarJourney/);
+  const auto = journey.split("function SukuAuto")[1].split("function playCelebrationBeforeVoice")[0];
+  assert.match(auto,/\[clip, text, savedUrl\]/);
+  assert.match(auto,/manifestRef\.current/);
+  assert.doesNotMatch(auto,/\[clip, text, manifest\]/);
+});

@@ -7,7 +7,7 @@ import PencilBoxActivity from "./PencilBoxActivity";
 import EmptyBowlCheck from "./EmptyBowlCheck";
 import { OpenBoxFront, OpenBoxInterior } from "./OpenBoxArtwork";
 import { isPencilBoxCard } from "@/lib/kenaliSifarPencilBox.mjs";
-import { getTeacherVoiceState, playSukuPenyuClip, preloadSukuPenyuClip, stopTeacherVoice, unlockSukuPenyuAudio, useTeacherVoice } from "@/lib/teacherVoice";
+import { getSavedSukuPenyuUrl, getTeacherVoiceState, playSukuPenyuClip, preloadSukuPenyuClip, stopTeacherVoice, unlockSukuPenyuAudio, useTeacherVoice } from "@/lib/teacherVoice";
 
 import { KENALI_SIFAR_STORY } from "@/lib/kenaliSifarStory";
 import { ZERO_STAGES, ZERO_PRACTICE, ZERO_FLASHCARDS, ZERO_CORE_QUESTIONS, ZERO_OPTIONAL_QUESTIONS, ZERO_ROUND_GUIDES, ZERO_PENCIL_GUIDE, buildZeroReinforcementResult, getKenaliSifarWorkedGuide, recordZeroFirstAnswer, scoreZeroRound, startKenaliSifarWorkedVoice, zeroQuizVoiceText } from "@/lib/kenaliSifarJourney";
@@ -104,12 +104,15 @@ const SukuSavedAudio = createContext(null);
 
 function SukuAuto({ text, clip }) {
   const manifest = useContext(SukuSavedAudio);
+  const manifestRef = useRef(manifest);
+  useLayoutEffect(() => { manifestRef.current = manifest; }, [manifest]);
+  const savedUrl = getSavedSukuPenyuUrl(clip, manifest);
   useEffect(() => {
     let started = false;
     const speakWhenVisible = () => {
       if (started || document.hidden) return;
       started = true;
-      void playSukuPenyuClip(clip, text, undefined, manifest);
+      void playSukuPenyuClip(clip, text, undefined, manifestRef.current);
     };
     window.document.addEventListener("visibilitychange", speakWhenVisible);
     const timer = window.setTimeout(speakWhenVisible, 0);
@@ -117,7 +120,7 @@ function SukuAuto({ text, clip }) {
       window.clearTimeout(timer);
       window.document.removeEventListener("visibilitychange", speakWhenVisible);
     };
-  }, [clip, text, manifest]);
+  }, [clip, text, savedUrl]);
   return null;
 }
 
