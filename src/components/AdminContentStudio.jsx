@@ -4,6 +4,8 @@
 // membolehkan admin memilih mana-mana subtopik matematik terlebih dahulu sebelum menjana kandungan AI 8 blok,
 // menyunting, mempratonton paparan murid, dan menerbitkan terus ke Base44.
 
+import KenaliTenJourney from "./lesson/KenaliTenJourney";
+import { TEN_REVISION, prepareTenLesson } from "../../base44/shared/kenaliTenLearning.mjs";
 import { TEN_DRAFT_SCOPE, TEN_IDENTITY, TEN_LESSON_NAME, isTenDraft, readStudioDraftVersion, validateTenDraftBlocks } from "../../base44/shared/studioSubtopicDraft.mjs";
 import React, { useState, useMemo, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
@@ -568,6 +570,7 @@ export default function AdminContentStudio() {
 
   const isZeroDraft = Boolean(activeLesson && isKenaliSifarStory(activeLesson.metadata || activeLesson.meta || {}, activeLesson.blocks?.find(b => b.block_type === "STORY_HOOK")?.content || {}));
   const isTenStudioDraft = isTenDraft(activeLesson?.metadata || activeLesson?.meta);
+  const isTenReviewed = isTenStudioDraft && activeLesson.blocks?.find(b=>b.block_type==="STORY_HOOK")?.content?.ten_revision===TEN_REVISION;
   const selectedTen = studioMode === "library" && selectedSubtopic?.year === TEN_IDENTITY.grade &&
     selectedSubtopic?.subtopic_name === TEN_IDENTITY.subtopic && selectedSubtopic?.sp_code === TEN_IDENTITY.sp_code;
   const [tenStoredVersion, setTenStoredVersion] = useState(null);
@@ -1658,6 +1661,12 @@ export default function AdminContentStudio() {
                     {activeLesson?.is_curated_kssr ? "Modul Kurasi" : "Draf AI"}
                   </span>
 
+                  {isTenStudioDraft && !isTenReviewed && (
+                    <button type="button" disabled={tenSaving} className="rounded-lg border border-emerald-800 px-3 py-2 font-semibold"
+                      onClick={()=>{handleActiveLessonChange(prepareTenLesson(activeLesson));setWorkspaceView("preview")}}>
+                      Sediakan revisi guru: Bilang, Sebut, Padan
+                    </button>
+                  )}
                   {isTenStudioDraft && (
                     <button type="button" disabled={tenSaving || tenAlreadySaved} onClick={() => saveTenDraft(activeLesson)}
                       className="rounded-lg bg-[#0F5132] px-3 py-2 text-white disabled:opacity-50">
@@ -1772,6 +1781,9 @@ export default function AdminContentStudio() {
               {isTenStudioDraft && tenAlreadySaved && <p role="status" className="rounded-lg bg-[#EEF6EE] p-3">
                 Draf Base44 disahkan: 8 blok dan 10 soalan sepadan. Versi {tenStoredVersion.versionId}. Belum diterbitkan.
               </p>}
+              {isTenReviewed && <p role="status" className="rounded-lg border border-amber-300 bg-amber-50 p-3">
+                Semakan guru diperlukan sebelum terbit: sahkan objektif, semak setiap rajah dan kad, serta cuba kelima-lima soalan teras.
+              </p>}
               {workspaceView === "editor" ? (
                 <InteractiveLessonEditor
                   lesson={activeLesson}
@@ -1788,7 +1800,7 @@ export default function AdminContentStudio() {
                 />
               ) : (
                 <div className="p-4 sm:p-6 bg-[#F7F8F4] rounded-2xl border border-[#DEE3D8]">
-                  <LessonShellRenderer
+                  {isTenReviewed ? <KenaliTenJourney key={activeTenSignature} lesson={activeLesson} /> : <LessonShellRenderer
                     key={activeLesson?.id || activeMeta.sp_code}
                     lessonShell={activeLesson}
                     studentName="Aiman"
@@ -1801,7 +1813,7 @@ export default function AdminContentStudio() {
                         description: "Murid berjaya menamatkan kesemua tahap pelajaran ini."
                       });
                     }}
-                  />
+                  />}
                 </div>
               )}
             </>

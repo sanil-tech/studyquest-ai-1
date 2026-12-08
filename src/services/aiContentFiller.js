@@ -1,3 +1,5 @@
+import { isTenDraft } from "../../base44/shared/studioSubtopicDraft.mjs";
+import { TEN_AI_SPEC, prepareTenLesson, readTenQuizSpecs } from "../../base44/shared/kenaliTenLearning.mjs";
 import { ZERO_CAPSTONE, ZERO_PRACTICE_R2, ZERO_FLASH_R2, ZERO_SUMMARY, ZERO_MISSION_QUESTION, ZERO_QUESTIONS_R2 } from "../../base44/shared/kenaliSifarLessonReview.mjs";
 import { KENALI_SIFAR_TEROKA } from "../../base44/shared/kenaliSifarTerokaReview.mjs";
 import { validateKenaliSifarDraft, validateKenaliSifarQuestionBank } from "../lib/kenaliSifarDraftValidation.js";
@@ -457,6 +459,7 @@ function buildKenaliSifarContentPrompt(metadata) {
 }
 
 export function buildContentFillPrompt(metadata) {
+  if (isTenDraft(metadata)) return TEN_AI_SPEC;
   if (isKenaliSifarStory(metadata)) return buildKenaliSifarContentPrompt(metadata);
 
   const {
@@ -1846,6 +1849,14 @@ export async function generateLesson({
   });
 
   if (isKenaliSifarStory(shell.metadata)) return generateValidatedKenaliSifar(shell);
+  if (isTenDraft(shell.metadata)) {
+    const {content,provider} = await callLLMForContent(shell.metadata);
+    const plan = readTenQuizSpecs(content?.ten_quiz);
+    if (!plan) throw new Error("Pelan AI belum menepati fokus membilang dan struktur 5+5. Tiada draf ditulis.");
+    const lesson = {...prepareTenLesson(shell,plan), ai_provider:provider, is_fallback:false};
+    const validation = validateLessonShell(lesson);
+    return {success:validation.valid,lesson,validation,prompt_used:TEN_AI_SPEC,ai_provider:provider,ai_content_received:true,is_fallback:false,metadata:lesson.metadata};
+  }
 
   // PHASE 2: AI Content Fill via Gemini 4 Hydrogen (/api/generate-lesson-draft)
   const { content: aiContentRaw, provider, error: llmError } = await callLLMForContent(shell.metadata);

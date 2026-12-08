@@ -2,7 +2,7 @@ import { isTenDraft } from "./studioSubtopicDraft.mjs";
 export const TEN_REVISION = "kenali-1-10-bilang-sebut-padan-r1";
 export const NUMBER_WORDS = ["","satu","dua","tiga","empat","lima","enam","tujuh","lapan","sembilan","sepuluh"];
 export const TEN_FOCUS = "Saya boleh membilang 1 hingga 10 dan memadankan jumlah dengan angka serta nama nombor.";
-export const TEN_STORY = "Di beranda rumah, Aina dan Adam bermain guli. Mereka mahu tahu bilangan guli dalam setiap kumpulan.";
+export const TEN_STORY = "Di dalam bilik, Aina dan Adam bermain guli. Mereka mahu tahu bilangan guli dalam setiap kumpulan.";
 const specs = [[3,"count"],[6,"word"],[8,"match"],[1,"match"],[10,"count"],[7,"scatter"],[2,"word"],[4,"match"],[5,"scatter"],[9,"match"]];
 const types=["STORY_HOOK","LEARNING_OBJECTIVE","CONCEPT_CPA","WORKED_EXAMPLE","INTERACTIVE_PRACTICE","KNOWLEDGE_CHECK","KEY_TAKEAWAY","MISSION_COMPLETE"];
 export const TEN_AI_SPEC = `Matematik Tahun 1, Kenali 1 hingga 10. Rujukan buku teks Matematik Tahun 1 SK Jilid 1 m.s.5–6: bilang, sebut, padankan jumlah, angka dan perkataan. BUKAN banding mana lebih banyak, sifar, operasi, atau >/<. Sediakan hanya JSON {"ten_quiz":[{"count":3,"skill":"count"}]}. Tepat 10 entri: setiap bilangan integer 1 hingga 10 muncul tepat sekali. Lima awal round teras menggunakan count, word dan match (sekurang-kurangnya satu setiap jenis), tanpa scatter. Lima akhir round pilihan, dua atau lebih scatter. Skill count = kira guli teratur; word = padankan angka dengan perkataan; match = padankan perkataan dengan angka; scatter = kira guli yang disusun berbeza. Antara lima soalan awal, pastikan ada contoh 1–3, 4–6, dan 7–10. Contoh satu entri di atas hanya format. Rajah, soalan dan jawapan dibina daripada count/skill yang sama, jadi jangan pulangkan gambar, teks atau nombor tambahan.`;
@@ -18,13 +18,15 @@ export function makeTenQuestion({count,skill},i) {
   const order=[count, ...[1,2,3].map(x=>((count+x-1)%10)+1)];
   const shift=(i*3+1)%4, values=[...order.slice(shift),...order.slice(0,shift)];
   const word=NUMBER_WORDS[count], options=values.map(n=>skill==="word"?NUMBER_WORDS[n]:String(n));
-  return {stem:skill==="word"?("Apakah nama bagi angka "+count+"?"):skill==="match"?('Pilih angka bagi “‘'+word+'’”.'):skill==="scatter"?"Kira guli yang berselerak. Berapakah bilangannya?":"Berapa biji guli yang kamu lihat?",
+  const group = String.fromCharCode(65+i);
+  return {stem:skill==="word"?("Apakah nama bagi angka "+count+"?"):skill==="match"?('Pilih angka bagi “'+word+'”.'):skill==="scatter"?"Kira guli berselerak dalam Rajah "+group+". Berapa biji?":"Berapa biji guli dalam Rajah "+group+"?",
     options,correct_index:values.indexOf(count),explanation:"Bilangan ini ialah "+count+", disebut "+word+".",
     hint:skill==="count"||skill==="scatter"?"Tunjuk dan kira setiap guli sekali sahaja.":"Ingat padanan angka dengan nama nombor.",
     visual:["count","scatter"].includes(skill)?{type:"ten_marble_array",object:"guli",count,layout:skill==="scatter"?"scatter":"rows"}:null,round:i<5?"core":"practice",tp_level:""};
 }
 export function prepareTenLesson(lesson, modelSpecs) {
   if (!isTenDraft(lesson?.metadata||lesson?.meta) || !Array.isArray(lesson.blocks) || types.some((t,i)=>lesson.blocks[i]?.block_type!==t)) throw new Error("Pilih draf Kenali 1 hingga 10 yang lengkap.");
+  if (modelSpecs && !readTenQuizSpecs(modelSpecs)) throw new Error("Pelan soalan AI tidak sah.");
   const selected=modelSpecs ?? specs.map(([count,skill])=>({count,skill}));
   const content=[
     {story_text:TEN_STORY,help_continuation:"Mari kira guli satu demi satu.",mascot_dialogue:"Jom kira dan sebut nombor bersama Suku Penyu.",tts_script:TEN_STORY,image_url:"",ten_revision:TEN_REVISION},

@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import storybook from "@/assets/images/story_guli_bakul_bilik_1796077480061.jpg";
 import { NUMBER_WORDS } from "../../../base44/shared/kenaliTenLearning.mjs";
 
 const tabs=["Misi","Teroka","Cuba","Ingat","Pengukuhan"];
@@ -29,21 +30,25 @@ export default function KenaliTenJourney({lesson}) {
   const [practiceChoice,setPracticeChoice]=useState(null), [result,setResult]=useState(false), [finished,setFinished]=useState(false);
   const cards=[concept.concrete,concept.pictorial,concept.abstract], c=cards[conceptIdx], p=data("INTERACTIVE_PRACTICE").seed_data?.pairs||[];
   const q=bank[part*5+index], flashcard=summary.flashcards?.[flash];
+  const countForPractice=p[practice]?.count;
+  const practiceCorrect=practice%3;
+  const practiceOptions=[countForPractice-1,countForPractice+1].map(String);
+  practiceOptions.splice(practiceCorrect,0,String(countForPractice));
   const next=()=>{setUnlocked(u=>Math.max(u,stage+1));setStage(stage+1)};
   if(stage<0)return <section className={box}><h2 className="text-2xl font-bold">Kenali 1 hingga 10</h2><p className="my-3">Suku Penyu mengajak kamu mengira guli.</p><button type="button" className={btn} onClick={()=>setStage(0)}>Mula pengembaraan</button></section>;
   return <section className={box+" space-y-4"}>
     <h2 className="text-2xl font-bold">Kenali 1 hingga 10: {tabs[stage]}</h2>
     <p className="font-semibold text-emerald-900">Suku Penyu</p>
     <nav aria-label="Tahap pengembaraan" className="flex flex-wrap gap-2">{tabs.map((t,i)=><button type="button" key={t} disabled={i>unlocked} className={btn+" disabled:opacity-40"} aria-current={stage===i?"step":undefined} onClick={()=>setStage(i)}>{t}</button>)}</nav>
-    {stage===0&&<><p>{story.story_text}</p><p className="font-semibold">{objective.i_can_statement}</p><button className={btn} onClick={next}>Teroka cara membilang</button></>}
+    {stage===0&&<><img src={storybook} alt="Aina dan Adam bermain guli di dalam bilik." className="max-h-64 w-full rounded-xl object-cover"/><p>{story.story_text}</p><p className="font-semibold">{objective.i_can_statement}</p><button className={btn} onClick={next}>Teroka cara membilang</button></>}
     {stage===1&&<><h3 className="text-lg font-bold">{c.title}</h3><p>{c.explanation}</p>
       <Marbles count={c.count} marks={marks} onMark={i=>setMarks(ids=>ids.includes(i)?ids:[...ids,i])}/>
       <p role="status">{marks.length===c.count?("Jumlah: "+c.count+" · "+NUMBER_WORDS[c.count]+". Nombor terakhir itulah jumlahnya."):("Sudah dikira: "+marks.length)}</p>
       {marks.length===c.count&&<button className={btn} onClick={()=>{if(conceptIdx===2)next();else{setConceptIdx(conceptIdx+1);setMarks([])}}>{conceptIdx===2?"Teruskan ke Cuba":"Cuba kumpulan seterusnya"}</button>}</>}
     {stage===2&&p.length>0&&<><p>Kad {practice+1} daripada {p.length}. Kira guli, kemudian pilih angka.</p>
-      <Marbles count={p[practice].count}/><Options options={[p[practice].count-1,p[practice].count+1,p[practice].count].map(String)} chosen={practiceChoice} locked={practiceChoice===2} onChoose={setPracticeChoice}/>
-      {practiceChoice!==null&&<p role="status">{practiceChoice===2?"Betul. "+p[practice].count+" · "+NUMBER_WORDS[p[practice].count]+".":"Cuba lagi. Tunjuk dan kira setiap guli sekali."}</p>}
-      {practiceChoice===2&&<button className={btn} onClick={()=>{if(practice===p.length-1)next();else{setPractice(practice+1);setPracticeChoice(null)}}}>{practice===p.length-1?"Teruskan ke Ingat":"Kad seterusnya"}</button>}</>}
+      <Marbles count={p[practice].count}/><Options options={practiceOptions} chosen={practiceChoice} locked={practiceChoice===practiceCorrect} onChoose={setPracticeChoice}/>
+      {practiceChoice!==null&&<p role="status">{practiceChoice===practiceCorrect?"Betul. "+p[practice].count+" · "+NUMBER_WORDS[p[practice].count]+".":"Cuba lagi. Tunjuk dan kira setiap guli sekali."}</p>}
+      {practiceChoice===practiceCorrect&&<button className={btn} onClick={()=>{if(practice===p.length-1)next();else{setPractice(practice+1);setPracticeChoice(null)}}}>{practice===p.length-1?"Teruskan ke Ingat":"Kad seterusnya"}</button>}</>}
     {stage===3&&flashcard&&<><p>{summary.memory_tip}</p>
       <div className="grid grid-cols-2 gap-1 sm:grid-cols-5">{NUMBER_WORDS.slice(1).map((w,i)=><span key={w} className="rounded-md bg-emerald-50 p-2">{i+1} · {w}</span>)}</div>
       <p>Kad imbas {flash+1} daripada {summary.flashcards.length}</p>
