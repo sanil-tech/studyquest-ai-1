@@ -44,7 +44,7 @@ export default function KenaliTenJourney({lesson}) {
     {stage===1&&<><h3 className="text-lg font-bold">{c.title}</h3><p>{c.explanation}</p>
       <Marbles count={c.count} marks={marks} onMark={i=>setMarks(ids=>ids.includes(i)?ids:[...ids,i])}/>
       <p role="status">{marks.length===c.count?("Jumlah: "+c.count+" · "+NUMBER_WORDS[c.count]+". Nombor terakhir itulah jumlahnya."):("Sudah dikira: "+marks.length)}</p>
-      {marks.length===c.count&&<button className={btn} onClick={()=>{if(conceptIdx===2)next();else{setConceptIdx(conceptIdx+1);setMarks([])}}>{conceptIdx===2?"Teruskan ke Cuba":"Cuba kumpulan seterusnya"}</button>}</>}
+      {marks.length===c.count&&<button className={btn} onClick={()=>{if(conceptIdx===2)next();else{setConceptIdx(conceptIdx+1);setMarks([])}}}>{conceptIdx===2?"Teruskan ke Cuba":"Cuba kumpulan seterusnya"}</button>}</>}
     {stage===2&&p.length>0&&<><p>Kad {practice+1} daripada {p.length}. Kira guli, kemudian pilih angka.</p>
       <Marbles count={p[practice].count}/><Options options={practiceOptions} chosen={practiceChoice} locked={practiceChoice===practiceCorrect} onChoose={setPracticeChoice}/>
       {practiceChoice!==null&&<p role="status">{practiceChoice===practiceCorrect?"Betul. "+p[practice].count+" · "+NUMBER_WORDS[p[practice].count]+".":"Cuba lagi. Tunjuk dan kira setiap guli sekali."}</p>}
