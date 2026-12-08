@@ -1,3 +1,4 @@
+import "./studyquestNoteLayout.css";
 import React, { createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import confetti from "canvas-confetti";
 import { ArrowLeft, ArrowRight, CheckCircle2, Hand, RotateCcw, Sparkles, Volume2, VolumeX } from "lucide-react";
@@ -79,7 +80,7 @@ function ContainerFigure({ kind, count = 0, item = "epal", label, revealCount = 
   const Box = embedded ? "span" : "figure";
   const Caption = embedded ? "span" : "figcaption";
   return (
-    <Box className="m-0 flex w-full flex-col items-center rounded-2xl border border-[#E2DED2] bg-gradient-to-br from-[#FFF5E7] via-[#FFFBF2] to-[#E6F6ED] px-3 py-3">
+    <Box className="m-0 flex w-full flex-col items-center text-center rounded-2xl border border-[#E2DED2] bg-gradient-to-br from-[#FFF5E7] via-[#FFFBF2] to-[#E6F6ED] px-3 py-3">
       {label && <Caption className="text-center text-sm font-bold text-[#14261D]">{label}</Caption>}
       <svg viewBox="0 0 160 118" className="w-full max-w-52" role="img"
         aria-label={visualCount ? kind + " berisi " + visualCount + " " + item : kind + " tanpa " + item}>
@@ -830,7 +831,7 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
           </div>
         </div>
         <p>{ZERO_WELCOME_CUE}</p>
-        <Button type="button" className={primary} onClick={startJourney} disabled={welcomePlaying}>Mula pengembaraan</Button>
+        <div className="sq-note-action"><Button type="button" className={primary} onClick={startJourney} disabled={welcomePlaying}>Mula pengembaraan</Button></div>
         {welcomePlaying && <p role="status" className="text-sm text-[#405A4D]">Suku Penyu sedang bercerita.</p>}
       </section>}
 

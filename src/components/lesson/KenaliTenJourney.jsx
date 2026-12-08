@@ -1,3 +1,4 @@
+import "./studyquestNoteLayout.css";
 import React, { useEffect, useRef, useState } from "react";
 import { afterTenFeedback, holdTenCountAudio } from "@/lib/tenFeedbackAdvance.mjs";
 import { ZERO_STAGES } from "@/lib/kenaliSifarJourney";
@@ -14,7 +15,7 @@ const outline = control + " border border-teal-700 text-teal-950 hover:bg-teal-5
 const steps = [3, 6, 10];
 
 function Marbles({count, marks=[], onMark, ordered=false, showLabels=false, scatter=false, speaking=false}) {
-  return <div role="group" aria-label="Guli" className="grid max-w-md grid-cols-5 gap-1 rounded-2xl border border-teal-100 bg-teal-50 p-2 sm:gap-2 sm:p-3">
+  return <div role="group" aria-label="Guli" className="sq-note-object grid w-full max-w-md grid-cols-5 gap-1 rounded-2xl border border-teal-100 bg-teal-50 p-2 sm:gap-2 sm:p-3">
     {Array.from({length:count},(_,i)=>{
       const number=marks.indexOf(i)+1;
       const next=ordered && i===marks.length;
@@ -40,7 +41,7 @@ function Answers({options, selected, correct, onSelect}) {
 }
 
 function NumberCard({count}) {
-  return <p className="flex items-baseline gap-3"><strong className="text-4xl text-teal-950">{count}</strong><span className="text-2xl font-bold">{NUMBER_WORDS[count]}</span></p>;
+  return <p className="sq-note-label flex flex-wrap items-baseline justify-center gap-3"><strong className="text-4xl text-teal-950">{count}</strong><span className="text-2xl font-bold">{NUMBER_WORDS[count]}</span></p>;
 }
 
 export default function KenaliTenJourney({lesson, isPreview = true, onCoreComplete}) {
@@ -154,7 +155,7 @@ export default function KenaliTenJourney({lesson, isPreview = true, onCoreComple
     {stage>=0&&<SukuTrail stage={stage} furthest={stage}/>}
     {audioError&&<p role="status" className="text-sm text-slate-700">Bacaan belum dapat dimainkan. Cuba Dengar lagi atau ikut arahan pada kad.</p>}
     {stage<0&&<><p className="text-lg">Saya Suku Penyu. Kita belajar bersama-sama, satu langkah pada satu masa.</p>
-      <button type="button" className={forward} onClick={()=>go(0,"mission")}>Mula pengembaraan</button></>}
+      <div className="sq-note-action"><button type="button" className={forward} onClick={()=>go(0,"mission")}>Mula pengembaraan</button></div></>}
     {stage===0&&<>
       <img src={storybook} alt="Aina dan Adam bermain guli." className="max-h-64 w-full rounded-2xl bg-teal-50 object-contain"/>
       <div className="space-y-1 rounded-xl border border-teal-200 bg-teal-50 p-3">
@@ -212,7 +213,7 @@ export default function KenaliTenJourney({lesson, isPreview = true, onCoreComple
     </>:q&&<>
       <p className="font-bold text-teal-900">{part===0?"Latihan":"Laluan Rahsia"} · Soalan {index+1} / 5</p>
       <h3 ref={quizQuestion} tabIndex={-1} className="text-xl font-extrabold">{qc.prompt}</h3>
-      {qc.digit&&<p className="w-fit rounded-2xl bg-teal-50 px-5 py-2 text-5xl font-black">{qc.digit}</p>}
+      {qc.digit&&<p className="sq-note-label w-fit rounded-2xl bg-teal-50 px-5 py-2 text-5xl font-black">{qc.digit}</p>}
       {q.visual&&<Marbles count={q.visual.count} scatter={q.visual.layout==="scatter"}/>}
       <Answers options={q.options} selected={choice} correct={q.correct_index} onSelect={chooseQuiz}/>
       {choice!==null&&<p role="status" className="rounded-xl bg-teal-50 p-3 text-lg">{choice===q.correct_index?"Betul! "+q.explanation:(q.visual?TEN_COPY["practice-retry"]:TEN_COPY.retry)}</p>}

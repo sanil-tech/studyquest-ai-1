@@ -1,3 +1,4 @@
+import "./studyquestNoteLayout.css";
 import React, { useEffect, useRef, useState } from "react";
 import { markTwenty } from "../../../base44/shared/kenaliTwentyLearning.mjs";
 import KenaliTwentyStory from "./KenaliTwentyStory";
@@ -11,7 +12,7 @@ const optStyle="min-h-12 rounded-xl border border-teal-700 bg-white px-4 py-2 te
 const stageTrail=[0,1,2,2,3,4];
 
 function Trays({groups,picked=[],mark,labels=false,challenge=false,freeMark=false,speaking=false}) {
-  return <div className="grid max-w-2xl gap-3 sm:grid-cols-2" aria-label="Dua bekas guli">
+  return <div className="sq-note-object grid w-full max-w-2xl gap-3 sm:grid-cols-2" aria-label="Dua bekas guli">
     {groups.map((count,g)=><section key={g} aria-label={g===0?"Bekas pertama":"Bekas kedua"} className="min-w-0 rounded-xl border-2 border-teal-200 bg-teal-50 p-2">
       <p className="mb-2 font-semibold">{g===0?(challenge?"Bekas pertama":"Kumpulan 10"):(challenge?"Bekas kedua":"Guli di bekas kedua")}</p>
       <div className="grid grid-cols-5 gap-1">
@@ -32,7 +33,7 @@ function FlashCard({model,picked,onMark,revealed,onReveal}) {
   useEffect(()=>{
     if(revealed) answerRef.current?.focus();
   },[revealed]);
-  return <div className="max-w-2xl [perspective:1000px]">
+  return <div className="sq-note-object w-full max-w-2xl [perspective:1000px]">
     <div className={"relative grid rounded-xl border-2 border-teal-600 [transform-style:preserve-3d] motion-safe:transition-transform motion-safe:duration-500 "+(revealed?"[transform:rotateY(180deg)]":"")}>
       <div className="relative col-start-1 row-start-1 rounded-xl bg-white p-3 [backface-visibility:hidden]" aria-hidden={revealed}>
         {revealed?<Trays groups={model.groups} challenge/>:
@@ -40,7 +41,7 @@ function FlashCard({model,picked,onMark,revealed,onReveal}) {
       </div>
       <div className="col-start-1 row-start-1 flex flex-col items-center justify-center gap-3 rounded-xl bg-teal-50 p-4 text-center [backface-visibility:hidden] [transform:rotateY(180deg)]" aria-hidden={!revealed}>
         {revealed&&<>
-          <p ref={answerRef} tabIndex={-1} className="text-xl font-bold text-teal-950"><strong className="text-3xl">{model.number}</strong> · {model.word}</p>
+          <p ref={answerRef} tabIndex={-1} className="sq-note-label text-xl font-bold text-teal-950"><strong className="text-3xl">{model.number}</strong> · {model.word}</p>
           <p>{twentyTotal(model.number)}</p>
         </>}
       </div>
@@ -102,7 +103,7 @@ export default function KenaliTwentyJourney({lesson, preview=true, onCoreComplet
     </div>}
     {voice.failed&&<p role="status">Bacaan belum dapat dimainkan. Kamu masih boleh ikut arahan pada kad.</p>}
     {stage>=0&&<SukuTrail stage={stageTrail[stage]} furthest={stageTrail[stage]}/>}
-    {stage<0&&<><p className="text-lg">{copy.greeting}</p>{button("Mula pengembaraan",()=>go(0,0,"misi"))}</>}
+    {stage<0&&<><p className="text-lg">{copy.greeting}</p><div className="sq-note-action">{button("Mula pengembaraan",()=>go(0,0,"misi"))}</div></>}
     {stage===0&&<>
       <KenaliTwentyStory/>
       <div className="max-w-3xl space-y-2 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3">
@@ -128,7 +129,7 @@ export default function KenaliTwentyJourney({lesson, preview=true, onCoreComplet
       {index===0?<><p>{copy.bridge}</p><Trays groups={bridge.example.groups} challenge/>
         {name(bridge.example.number,bridge.example.word)}
         {button("Cuba satu padanan",()=>go(3,1,"bridgeTry"))}</>:
-        <><p>Dengar atau baca. Ketik angka yang sepadan.</p><p className="text-2xl font-bold">{bridge.tryWord}</p>
+        <><p>Dengar atau baca. Ketik angka yang sepadan.</p><p className="sq-note-label text-2xl font-bold">{bridge.tryWord}</p>
           <div className="grid grid-cols-3 gap-2">{bridge.tryOptions.map(v=><button key={v} type="button" className={optStyle}
             disabled={choice===bridge.correct} onClick={()=>{C(v);voice.play(v===bridge.correct?"bridgeRight":"bridgeHint")}}>{v}</button>)}</div>
           {choice!==null&&<p role="status">{choice===bridge.correct?copy.bridgeRight:copy.bridgeHint}</p>}
@@ -146,7 +147,7 @@ export default function KenaliTwentyJourney({lesson, preview=true, onCoreComplet
       <p>{copy.bonus}</p>
       <div className="flex flex-wrap gap-2">{button("Cuba 5 soalan pilihan",()=>{R(true);voice.play("question-5")})}{button("Tamat pengembaraan",finish)}</div></>:q&&<>
       <p>{index<5?"Latihan":"Pilihan"} · Soalan {1+index%5} / 5</p><h3 className="text-xl font-bold">{twentyQuizPrompt[q.skill]||q.stem}</h3>
-      {q.cue&&<p className="text-3xl font-extrabold">{q.cue}</p>}
+      {q.cue&&<p className="sq-note-label text-3xl font-extrabold">{q.cue}</p>}
       {q.visual&&<Trays groups={q.visual} challenge/>}
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">{q.options.map((v,i)=><button key={v} type="button" className={optStyle} disabled={choice===q.correct_index} onClick={()=>{
         C(i);const correct=i===q.correct_index;
