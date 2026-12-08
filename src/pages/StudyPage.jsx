@@ -3,8 +3,10 @@ import { base44 } from "@/api/base44Client";
 import { useParams, useSearchParams, Link } from "react-router-dom";
 import { matchesEducationLevel, getStudentEducationLevel } from "@/lib/childUtils";
 import { useStudentData } from "@/hooks/useStudentData";
+import { getChildSessionToken } from "@/lib/childSessionToken";
+import { kenaliSifarPublishedVersion, readKenaliSifarCatalogStatus } from "@/lib/kenaliSifarCatalogStatus.mjs";
 import {
-  ArrowLeft, Compass, Play, BookOpen, ArrowRight, Sparkles
+  ArrowLeft, Compass, Play, BookOpen, ArrowRight, Sparkles, CheckCircle2
 } from "lucide-react";
 import { motion } from "framer-motion";
 import subjectMathArt from "@/assets/images/subject_matematik_art_1796042293773.jpg";
@@ -76,7 +78,8 @@ export default function StudyPage() {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const [failedImages, setFailedImages] = useState({});
-  const { studentUser: hookStudentUser, loading: hookLoading } = useStudentData();
+  const { studentId, studentUser: hookStudentUser, loading: hookLoading } = useStudentData();
+  const [zeroProgress, setZeroProgress] = useState(null);
 
   useEffect(() => {
     const load = async () => {
@@ -156,6 +159,40 @@ export default function StudyPage() {
     });
     return map;
   }, [publishedLessons]);
+
+  const childToken = studentId && !hookLoading ? getChildSessionToken() : null;
+  const zeroVersion = useMemo(() => filteredTopics
+    .flatMap(topic => publishedLessonsByTopic[topic.id] || [])
+    .map(kenaliSifarPublishedVersion).find(Boolean) || null,
+    [filteredTopics, publishedLessonsByTopic]);
+  const progressKey = childToken && zeroVersion ? studentId + ":" + zeroVersion : null;
+  const zeroStatus = progressKey && zeroProgress?.key === progressKey ? zeroProgress.status :
+    progressKey ? "loading" : null;
+
+  useEffect(() => {
+    if (!progressKey) return;
+    let current = true;
+    void readKenaliSifarCatalogStatus((name, body) => base44.functions.invoke(name, body), childToken, zeroVersion)
+      .then(status => { if (current) setZeroProgress({ key: progressKey, status }); });
+    return () => { current = false; };
+  }, [childToken, zeroVersion, progressKey]);
+
+  const noteAction = (lesson, fallback) => {
+    const status = kenaliSifarPublishedVersion(lesson) ? zeroStatus : null;
+    if (status === "completed") {
+      return <span className="flex shrink-0 flex-col items-end gap-1">
+        <span className="inline-flex items-center gap-1 rounded-full bg-[#E0F2E5] px-2 py-1 text-xs font-bold text-[#12472E]">
+          <CheckCircle2 aria-hidden="true" className="size-3.5" /> Selesai
+        </span>
+        <span className="text-xs font-semibold text-[#133E30]">Buka semula</span>
+      </span>;
+    }
+    const label = status === "loading" || status === "unknown" ? "Buka Nota" : fallback;
+    return <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#133E30] px-3 py-1.5 text-xs font-semibold text-white transition-colors group-hover:bg-[#1B5441]">
+      <Play aria-hidden="true" className="size-3 fill-current" />
+      <span>{label}</span>
+    </span>;
+  };
 
   const handleSelectSubject = async (sub) => {
     setSelectedSubject(sub);
@@ -461,10 +498,7 @@ export default function StudyPage() {
                               </p>
                             )}
                           </div>
-                          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#133E30] group-hover:bg-[#1B5441] text-white font-semibold text-xs shrink-0 whitespace-nowrap transition-colors">
-                            <Play className="w-3 h-3 fill-current" />
-                            <span>Mula Nota</span>
-                          </span>
+                          {noteAction(les, "Mula Nota")}
                         </Link>
                       );
                     })}
@@ -503,10 +537,12 @@ export default function StudyPage() {
                     </div>
                   </div>
 
+                  {kenaliSifarPublishedVersion(singleLesson) ? noteAction(singleLesson, "Mula Bab") : (
                   <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#133E30] group-hover:bg-[#1B5441] text-white font-semibold text-xs shrink-0 whitespace-nowrap transition-colors">
                     <Play className="w-3 h-3 fill-current" />
                     <span>Mula Bab</span>
                   </span>
+                  )}
                 </Link>
               </motion.div>
             );
