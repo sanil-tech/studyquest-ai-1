@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, CheckCircle2, RotateCcw, Sparkles, Volume2, Volu
 import { Button } from "@/components/ui/button";
 import MathVisualDiagram from "./MathVisualDiagram";
 import PencilBoxActivity from "./PencilBoxActivity";
+import EmptyBowlCheck from "./EmptyBowlCheck";
 import { isPencilBoxCard } from "@/lib/kenaliSifarPencilBox.mjs";
 import { getTeacherVoiceState, playSukuPenyuClip, stopTeacherVoice, unlockSukuPenyuAudio, useTeacherVoice } from "@/lib/teacherVoice";
 
@@ -65,7 +66,7 @@ function ObjectIcon({ item, x }) {
   return <g transform={"translate(" + x + " 52)"}><path d="M0 -6C-15 -18 -15 12 -1 11C13 16 17 -16 0 -6Z" fill="#D82932" stroke="#942128" strokeWidth="1.4" /><path d="M0 -7Q0 -14 5 -15" stroke="#603819" strokeWidth="2" fill="none" /><path d="M3 -12Q9 -17 12 -12Q8 -8 3 -12" fill="#397849" /></g>;
 }
 
-function ContainerFigure({ kind, count = 0, item = "epal", label, revealCount = false, embedded = false }) {
+function ContainerFigure({ kind, count = 0, item = "epal", label, revealCount = false, embedded = false, spaced = false }) {
   const visualCount = Math.max(0, Math.min(count, 5));
   const shape = figures[kind] || figures.bakul;
   const [shell, rim, well, stroke] = shape.colors;
@@ -84,7 +85,7 @@ function ContainerFigure({ kind, count = 0, item = "epal", label, revealCount = 
         <path d={shape.well} fill={well} stroke={stroke} strokeOpacity=".44" strokeWidth="1.4" />
         {visualCount > 0 && <g transform={"translate(0 " + y + ")"}>
           {Array.from({ length: visualCount }, (_, index) =>
-            <ObjectIcon key={index} item={item} x={80 + (index - (visualCount - 1) / 2) * 22} />
+            <ObjectIcon key={index} item={item} x={80 + (index - (visualCount - 1) / 2) * (spaced ? 25 : 22)} />
           )}
         </g>}
       </svg>
@@ -152,9 +153,9 @@ function Guide({ title, cue, clip, spoken = cue, autoSpeak = false, children }) 
   );
 }
 
-function WorkedGuide({ guide, muted, versionId }) {
+function WorkedGuide({ guide, muted, versionId, inline = false }) {
   const manifest = useContext(SukuSavedAudio);
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(inline);
   const [activeStep, setActiveStep] = useState(null);
   const [voiceUnavailable, setVoiceUnavailable] = useState(false);
   const playableGuide = useMemo(() => {
@@ -174,18 +175,8 @@ function WorkedGuide({ guide, muted, versionId }) {
     };
   }, [open, muted, playableGuide, manifest]);
 
-  return (
-    <details className="rounded-xl border border-[#DCE5DF] p-3" onToggle={event => {
-      const isOpen = event.currentTarget.open;
-      if (!isOpen) {
-        setActiveStep(null);
-        setVoiceUnavailable(false);
-      }
-      setOpen(isOpen);
-    }}>
-      <summary className="cursor-pointer font-semibold" onClick={event => {
-        if (!muted && playableGuide && !event.currentTarget.parentElement.open) unlockSukuPenyuAudio();
-      }}>{playableGuide ? "Jom kenal sifar dengan Suku Penyu" : "Panduan langkah demi langkah"}</summary>
+  const steps = (
+    <>
       <ol aria-label="Langkah mengenal sifar" className="ml-5 list-decimal space-y-1 pt-2">
         {guide.steps.map((step, index) => {
           const current = !muted && activeStep === index;
@@ -199,6 +190,26 @@ function WorkedGuide({ guide, muted, versionId }) {
       {voiceUnavailable && !muted && <p role="status" className="mt-2 text-sm text-[#405A4D]">
         Suara Suku belum tersedia. Kamu masih boleh ikut langkah di atas.
       </p>}
+    </>
+  );
+  if (inline) return <section className="rounded-xl border border-emerald-100 p-3">
+    <h4 className="font-semibold">Jom semak dengan Suku Penyu</h4>
+    {steps}
+  </section>;
+
+  return (
+    <details className="rounded-xl border border-[#DCE5DF] p-3" onToggle={event => {
+      const isOpen = event.currentTarget.open;
+      if (!isOpen) {
+        setActiveStep(null);
+        setVoiceUnavailable(false);
+      }
+      setOpen(isOpen);
+    }}>
+      <summary className="cursor-pointer font-semibold" onClick={event => {
+        if (!muted && playableGuide && !event.currentTarget.parentElement.open) unlockSukuPenyuAudio();
+      }}>{playableGuide ? "Jom kenal sifar dengan Suku Penyu" : "Panduan langkah demi langkah"}</summary>
+      {steps}
     </details>
   );
 }
@@ -219,6 +230,34 @@ function QuizVisual({ kind }) {
   </div>;
   if (!kind) return null;
   return <ContainerFigure kind={kind === "box" ? "kotak" : "mangkuk"} item={kind === "box" ? "pensel" : "buah"} />;
+}
+
+function ReviewedBasketComparison() {
+  const [revealed, setRevealed] = useState(false);
+  return (
+    <div className="space-y-3">
+      <div className="grid grid-cols-2 gap-3">
+        {KENALI_SIFAR_STORY.objects.map(obj => (
+          <ContainerFigure key={obj.owner} kind="bakul" label={obj.owner} count={obj.count} revealCount={revealed} spaced />
+        ))}
+      </div>
+      {revealed ? <p role="status" className="font-semibold">Tiada epal dalam bakul Adam. Bilangannya sifar.</p> :
+        <Button type="button" variant="outline" className={largeButton} onClick={() => setRevealed(true)}>Lihat bilangan epal</Button>}
+    </div>
+  );
+}
+
+function ReviewedZeroSymbol() {
+  return (
+    <div className="grid grid-cols-2 items-center gap-3">
+      <ContainerFigure kind="bakul" item="epal" count={0} label="Bakul Adam" />
+      <div className="rounded-xl bg-emerald-50 p-3 text-center text-emerald-950">
+        <strong className="text-5xl leading-none">0</strong>
+        <p className="mt-2 font-bold">sifar</p>
+        <p className="text-sm">0 biji epal</p>
+      </div>
+    </div>
+  );
 }
 
 function PublishedConceptVisual({ index, conceptCard }) {
@@ -309,6 +348,7 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
   const flashcards = published?.flashcards || ZERO_FLASHCARDS;
   const conceptCard = published?.concepts?.[concept];
   const workedGuide = useMemo(() => getKenaliSifarWorkedGuide(conceptCard), [conceptCard]);
+  const reviewedTeroka = Boolean(published?.terokaRevision);
   const openingText = published?.opening?.text || KENALI_SIFAR_STORY.text;
   const openingQuestion = published?.opening?.question || KENALI_SIFAR_STORY.question;
   const question = questions[quizIndex];
@@ -650,8 +690,8 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
 
       {stage === 1 && conceptCard && <Guide title={conceptCard.title} clip={"published-" + published.versionId + "-concept-" + concept}
         autoSpeak={autoNarration} cue={conceptCard.text}>
-        {isPencilBoxCard(concept, conceptCard) ? (
-          <PencilBoxActivity key={published.versionId + "-concrete-pencils"}
+        {(reviewedTeroka && concept === 0) || isPencilBoxCard(concept, conceptCard) ? (
+          <PencilBoxActivity key={published.versionId + "-concrete-pencils"} reviewed={reviewedTeroka}
             onReset={() => {
               if (getTeacherVoiceState().activeId === "kenali-sifar-pilot-practice-feedback-empty") stopTeacherVoice();
             }}
@@ -660,8 +700,14 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
               unlockSukuPenyuAudio();
               void playSukuPenyuClip("practice-feedback-empty", "", undefined, manifest);
             }} />
-        ) : <PublishedConceptVisual index={concept} conceptCard={conceptCard} />}
-        {workedGuide && <WorkedGuide key={published.versionId + "-" + concept} guide={workedGuide} muted={feedbackMuted} versionId={published.versionId} />}
+        ) : reviewedTeroka && concept === 1 ? <ReviewedBasketComparison /> :
+          reviewedTeroka && concept === 2 ? <ReviewedZeroSymbol /> :
+          reviewedTeroka && concept === 3 ? <EmptyBowlCheck key={published.versionId}
+            figure={<ContainerFigure kind="mangkuk" item="guli" count={0} label="Mangkuk" />}
+            onReveal={() => { if (!feedbackMuted) unlockSukuPenyuAudio(); }}>
+            {workedGuide && <WorkedGuide guide={workedGuide} muted={feedbackMuted} versionId={published.versionId} inline />}
+          </EmptyBowlCheck> : <PublishedConceptVisual index={concept} conceptCard={conceptCard} />}
+        {workedGuide && !reviewedTeroka && <WorkedGuide key={published.versionId + "-" + concept} guide={workedGuide} muted={feedbackMuted} versionId={published.versionId} />}
         {concept < 3 && <Button type="button" className={primary} onClick={() => { stopTeacherVoice(); setConcept(concept + 1); }}>Seterusnya</Button>}
       </Guide>}
       {stage === 1 && !published && <Guide title={["1. Lihat bekas", "2. Lihat rajah", "3. Kenali simbol", "Contoh baharu: Kotak pensel"][concept]}

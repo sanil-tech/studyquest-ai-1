@@ -1,4 +1,6 @@
 
+import { reviewKenaliSifarTeroka } from "./kenaliSifarTerokaReview.mjs";
+
 export const ZERO_AUDIO_LESSON_ID = "6b0f56ff80badfbfdf2a8fbf";
 export const ZERO_AUDIO_PROFILE = "suku-leda-ms-my-v1";
 export const ZERO_AUDIO_STATIC = ["mission","mission-result","practice","practice-number"];
@@ -22,10 +24,9 @@ function clean(text) {
 
 export function zeroVersionScripts(blocks) {
   const get = type => audioBlockPayload(blocks.find(b => b.block_type === type));
-  const concept = get("CONCEPT_CPA");
+  const { concept, example: worked } = reviewKenaliSifarTeroka(get("CONCEPT_CPA"), get("WORKED_EXAMPLE"));
   const recap = get("KEY_TAKEAWAY");
   const quiz = get("KNOWLEDGE_CHECK");
-  const worked = get("WORKED_EXAMPLE");
   /** @type {Record<string, string>} */
   const parts = {
     "concept-0": clean(concept.concrete?.explanation),

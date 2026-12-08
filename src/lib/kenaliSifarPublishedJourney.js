@@ -1,5 +1,6 @@
 import { ZERO_ROUND_SIZE } from "./kenaliSifarJourney.js";
 import { KENALI_SIFAR_STORY } from "./kenaliSifarStory.js";
+import { reviewKenaliSifarTeroka, reviewedTerokaPlaybackManifest } from "../../base44/shared/kenaliSifarTerokaReview.mjs";
 
 function isApprovedStorybookImage(value) {
   const url = typeof value === "string" ? value.trim() : "";
@@ -66,7 +67,7 @@ export function getPublishedKenaliSifarJourney(shell, options = {}) {
       return parse(found[0].content ?? found[0].payload);
     };
     const story = get("STORY_HOOK"), objective = get("LEARNING_OBJECTIVE");
-    const concept = get("CONCEPT_CPA"), example = get("WORKED_EXAMPLE");
+    const { concept, example, revision } = reviewKenaliSifarTeroka(get("CONCEPT_CPA"), get("WORKED_EXAMPLE"));
     const practice = get("INTERACTIVE_PRACTICE"), recap = get("KEY_TAKEAWAY"), quiz = get("KNOWLEDGE_CHECK");
     get("MISSION_COMPLETE");
     const versionId = shell.lesson_version_id || "draft-preview";
@@ -84,7 +85,7 @@ export function getPublishedKenaliSifarJourney(shell, options = {}) {
         concepts[2].text = concepts[2].text.slice(0, -sentence.length) + "Sifar bermaksud tiada objek yang dikira.";
       }
     }
-    concepts.push({title:"Contoh",text:clean(example.problem_statement),visual:example.visual||null,
+    concepts.push({title:revision ? "Cuba dengan bekas lain" : "Contoh",text:clean(example.problem_statement),visual:example.visual||null,
       steps:(example.solution_steps||[]).map(clean).filter(Boolean),
       reasoning:clean(example.correct_reasoning)});
     if (concepts.some(c=>!c.title||!c.text)) return null;
@@ -118,7 +119,7 @@ export function getPublishedKenaliSifarJourney(shell, options = {}) {
       return {id:"published-question-"+i,sourceIndex:i,prompt,choices,correct,feedback,
         visual:pickVisual(q,versionId,i),tag:clean(q.misconception_tag)};
     });
-    return {versionId,isDraftPreview:allowDraft,sukuAudio:story.suku_audio || null,objective:clean(objective.i_can_statement),
+    return {versionId,isDraftPreview:allowDraft,sukuAudio:reviewedTerokaPlaybackManifest(story.suku_audio || null, revision),terokaRevision:revision,objective:clean(objective.i_can_statement),
       opening:{text:openingText,question:openingQuestion},concepts,practiceCards,summary,flashcards,
       coreQuestions: old ? legacyCore.map(i=>questions[i]) : questions.slice(0,ZERO_ROUND_SIZE),
       optionalQuestions: old ? legacyBonus.map(i=>questions[i]) : questions.slice(ZERO_ROUND_SIZE)};

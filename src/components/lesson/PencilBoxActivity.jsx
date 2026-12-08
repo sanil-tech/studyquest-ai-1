@@ -4,12 +4,12 @@ import { Button } from "@/components/ui/button";
 import { PENCIL_IDS } from "@/lib/kenaliSifarPencilBox.mjs";
 import usePencilBox from "./usePencilBox";
 
-export default function PencilBoxActivity({ onEmpty, onReset }) {
+export default function PencilBoxActivity({ onEmpty, onReset, reviewed = false }) {
   const boardRef = useRef(null), buttonRefs = useRef({}), statusRef = useRef(null);
   const { remaining, drag, bind, reset } = usePencilBox(onEmpty, boardRef, buttonRefs, statusRef);
   return (
     <div role="group" aria-label="Aktiviti kotak pensel" className="space-y-3 rounded-2xl border border-primary/20 bg-gradient-to-br from-amber-50 to-emerald-50 p-3 text-slate-900 sm:p-4">
-      <p className="text-sm font-semibold sm:text-base">Sentuh pensel atau seret ke luar kotak, satu demi satu.</p>
+      <p className="text-sm font-semibold sm:text-base">{reviewed ? "Boleh juga seret pensel ke luar." : "Sentuh pensel atau seret ke luar kotak, satu demi satu."}</p>
       <div ref={boardRef} className="relative mx-auto aspect-[240/128] w-full max-w-md select-none">
         <svg viewBox="0 0 240 128" aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full">
           <ellipse cx="80" cy="110" rx="58" ry="6" fill="#805744" opacity=".15" />
@@ -39,6 +39,7 @@ export default function PencilBoxActivity({ onEmpty, onReset }) {
       </div>
       <p ref={statusRef} tabIndex={-1} role="status" aria-live="polite" aria-atomic="true" className="rounded-xl bg-white/80 p-2 text-center text-base font-bold text-emerald-950 sm:text-lg">
         {remaining.length} batang pensel dalam kotak.
+        {reviewed && remaining.length === 1 && <span className="block text-sm font-semibold">Keluarkan pensel terakhir.</span>}
         {remaining.length === 0 && <span className="block text-sm font-semibold sm:text-base">Kotak masih ada. Tiada pensel di dalamnya. Itulah sifar.</span>}
       </p>
       {remaining.length < 2 && <Button type="button" variant="outline" className="min-h-11" onClick={() => { onReset?.(); reset(); }}>
