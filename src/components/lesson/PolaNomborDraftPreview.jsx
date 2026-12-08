@@ -10,6 +10,53 @@ function Signs({values}){
     <li key={i} aria-label={v===null?"Ruang kosong":String(v)} className={slot+" "+(v===null?"border-dashed border-emerald-700 bg-white text-emerald-950":"border-amber-500 bg-amber-100 text-amber-950")}>{v??"?"}</li>
   )}</ol>;
 }
+function RepeatDiagram({example}){
+  return <ol aria-label="Kumpulan yang berulang" className="grid gap-2 sm:grid-cols-3">
+    {Array.from({length:example.copies},(_,i)=><li key={i} className="rounded-xl border-2 border-emerald-600 bg-emerald-50 p-2">
+      <p className="mb-2 text-sm font-bold text-emerald-950">Kumpulan {i+1}</p>
+      <div className="grid grid-cols-2 gap-1">
+        {example.group.map(item=>{
+          const Icon=item.icon==="leaf"?Leaf:Flower2;
+          return <div key={item.icon} className="rounded-lg bg-white px-1 py-2 text-center" aria-label={item.count+" "+item.noun}>
+            <div className={"flex min-h-5 flex-wrap justify-center gap-0.5 "+(item.icon==="leaf"?"text-emerald-800":"text-fuchsia-800")}>
+              {Array.from({length:item.count},(_,j)=><Icon key={j} aria-hidden="true" size={18}/>)}
+            </div>
+            <span className="mt-1 block text-sm font-bold" aria-hidden="true">{item.count} {item.noun}</span>
+          </div>;
+        })}
+      </div>
+    </li>)}
+  </ol>;
+}
+function NumberGroup({example}){
+  return <ol aria-label="Contoh kumpulan tiga nombor" className="flex flex-wrap gap-2">
+    {Array.from({length:example.copies},(_,i)=><li key={i} className="rounded-lg border-2 border-violet-600 bg-violet-50 px-3 py-2 text-lg font-bold text-violet-950">
+      {example.group.join("  ·  ")}
+    </li>)}
+  </ol>;
+}
+function StepDiagram({values,delta}){
+  const step=Math.abs(delta);
+  const label=delta>0?"Naik "+step:"Turun "+step;
+  return <ol aria-label="Laluan nombor, baca dari kiri ke kanan" className="flex items-center justify-start gap-0.5 rounded-xl bg-sky-50 p-2 sm:gap-2 sm:p-3">
+    {values.map((n,i)=><li key={n} className="flex items-center gap-0.5 sm:gap-2">
+      {i>0&&<span aria-label={label} className="min-w-7 text-center text-xs font-bold text-sky-950">
+        <span aria-hidden="true">{delta>0?"+":"−"}{step}</span><span aria-hidden="true" className="block text-base leading-4">→</span>
+      </span>}
+      <span className="rounded-lg border-2 border-sky-700 bg-white px-1.5 py-1 text-lg font-black tabular-nums text-sky-950 sm:px-3">{n}</span>
+    </li>)}
+  </ol>;
+}
+function NumberGrid({values}){
+  const highlighted=new Set(values);
+  return <details className="max-w-sm rounded-xl border border-sky-300 bg-white p-2">
+    <summary className="cursor-pointer rounded-md px-2 py-2 text-sm font-bold text-sky-950">Lihat pada petak 100</summary>
+    <p className="px-1 py-2 text-sm">Cari nombor yang berbingkai tebal.</p>
+    <div className="grid grid-cols-10 gap-px" role="group" aria-label={"Petak 100. Nombor berbingkai: "+values.join(", ")}>
+      {Array.from({length:100},(_,i)=><span key={i} aria-hidden="true" className={"flex aspect-square items-center justify-center rounded-sm text-[0.7rem] tabular-nums sm:text-xs "+(highlighted.has(i+1)?"border-2 border-sky-800 bg-sky-100 font-black text-sky-950":"border border-slate-200 bg-white text-slate-700")}>{i+1}</span>)}
+    </div>
+  </details>;
+}
 function Task({q,next,label}){
   const [answer,setAnswer]=useState(null);
   const correct=answer===q.answer;
@@ -61,8 +108,11 @@ export default function PolaNomborDraftPreview(){
       <h3 className="text-xl font-black">{lesson.title}</h3>
       {stage===0&&<><StoryMap/><p>{patternDraft.story}</p><button type="button" className={button} onClick={go}>{lesson.action}</button></>}
       {stage>=1&&stage<=3&&<>
-        {stage===1&&<ol className="flex flex-wrap gap-2" aria-label="Daun, bunga, daun, bunga, daun, bunga">{lesson.visual.map((v,i)=><li className={slot+" border-emerald-200 text-emerald-950"} key={i}>{v===4?<Leaf aria-hidden="true" size={24}/>:<Flower2 aria-hidden="true" size={24}/>}</li>)}</ol>}
-        <Signs values={lesson.visual}/><p>{lesson.text}</p><button type="button" className={button} onClick={go}>{lesson.action}</button>
+        {stage===1?<RepeatDiagram example={patternDraft.examples.repeat}/>:<StepDiagram values={lesson.visual} delta={lesson.delta}/>}
+        <p>{lesson.text}</p>
+        {stage===1&&<><p className="font-bold">Boleh juga ulang tiga nombor. Sebut: 1, 3, 5. Ulang dari 1.</p><NumberGroup example={patternDraft.examples.repeatThree}/></>}
+        {stage===2&&<NumberGrid values={lesson.visual}/>}
+        <button type="button" className={button} onClick={go}>{lesson.action}</button>
       </>}
       {stage===4&&<><p>{lesson.text}</p><Task key={index} q={getQuestion(lesson.questionIds[index])} next={()=>advance(2)} label={index===0?"Baiki tanda seterusnya":"Imbas kembali"}/></>}
       {stage===5&&<><p>Kad {index+1} daripada 2.</p><Flash key={index} q={getQuestion(lesson.questionIds[index])} next={()=>advance(2)} label={index===0?"Kad seterusnya":"Mula latihan pengukuhan"}/></>}
