@@ -1,0 +1,7 @@
+# Tulis 11 hingga 20 — semakan janaan Studio, 8 Disember 2026
+
+- Admin Studio menjana satu pelan benar untuk SP 1.3.1, tanpa templat offline; penjanaan dihadkan kepada nombor 11–20 dan format respons, bukan mereka jawapan.
+- Susunan janaan yang diuji: 13 angka, 11 perkataan, 20 perkataan, 15 angka, 17 perkataan; soalan pilihan 12 angka, 14 perkataan, 16 angka, 18 perkataan, 19 angka. Salinan pelan yang sama dipelihara dalam `src/data/tulis-11-20-draf-disemak.json`.
+- Semakan pelayar: Suku memandang label dengan hujung pensel menyentuh kertas; imej dimuat penuh. Tiga demonstrasi diikuti dua latihan input. 21 ditolak bagi dua belas, empatbelas memberi petunjuk jarak, EMPAT BELAS diterima. Panduan dewasa boleh dibuka dan ditutup, sambung tetap tersedia. Empat jawapan kad imbas hanya kelihatan selepas ketik; kesemua 5+5 soalan daripada janaan diselesaikan hingga Syabas.
+- Draf kekal pada cabang pratonton. Butang buka draf semakan menggunakan pelan rujukan yang sama tanpa memanggil AI. Ini salinan kandungan dalam cabang, bukan LessonVersion dalam pangkalan data dan bukan nota terbit. Tiada suara, rekod murid, TP atau XP.
+- Kaedah yang dibawa ke subtopik seterusnya: validasi identiti penuh (bukan SP sahaja), janaan struktur sempit, jawapan dibina daripada jadual sah, dan semakan tulisan tangan dibezakan daripada semakan teks digital. Untuk audio kemudian, jangan baca petunjuk angka dengan cara yang membocorkan ejaan jawapan.
