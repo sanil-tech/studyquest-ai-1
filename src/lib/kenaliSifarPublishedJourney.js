@@ -1,3 +1,4 @@
+import { reviewedLessonPlaybackManifest, reviewKenaliSifarLesson, readZeroDiagram, ZERO_MISSION_QUESTION, ZERO_MISSION_GUIDE } from "../../base44/shared/kenaliSifarLessonReview.mjs";
 import { ZERO_ROUND_SIZE } from "./kenaliSifarJourney.js";
 import { KENALI_SIFAR_STORY } from "./kenaliSifarStory.js";
 import { reviewKenaliSifarTeroka, reviewedTerokaPlaybackManifest } from "../../base44/shared/kenaliSifarTerokaReview.mjs";
@@ -17,6 +18,7 @@ const ten = 2 * ZERO_ROUND_SIZE;
 const legacyCore = [0, 1, 2, 3, 5];
 const legacyBonus = [4, 6, 7, 8, 9];
 function pickVisual(q, version, index) {
+  if (q.visual?.type === "zero_container") return readZeroDiagram(q.visual);
   const v = q.visual;
   if (version !== legacyVersion || v?.type !== "compare_groups" || v.topCount !== 0 || v.bottomCount !== 0) return v || null;
   // In the old version the generator inserted a redundant empty group in these two questions.
@@ -45,15 +47,17 @@ function readPractice(item, index) {
   const label = clean(item?.label);
   const empty = item?.category === "sifar";
   if (!label || (!empty && item?.category !== "ada_objek")) return null;
-  const countMatch = label.match(/\b([1-5])\s*(?:biji\s+|batang\s+)?(epal|biskut|pensel|guli)\b/i);
   const genericCount = label.match(/\b([1-5])\b|satu\b|dua\b|tiga\b|empat\b|lima\b/i);
   const wordCount = { satu: 1, dua: 2, tiga: 3, empat: 4, lima: 5 };
-  const parsedCount = countMatch ? Number(countMatch[1]) : genericCount ? (Number(genericCount[1]) || wordCount[genericCount[0].toLowerCase()] || 2) : 2;
+  const parsedCount = genericCount ? (Number(genericCount[1]) || wordCount[genericCount[0].toLowerCase()] || 2) : 2;
   const kind = /kotak/i.test(label) ? "kotak" : /mangkuk/i.test(label) ? "mangkuk" : /pinggan/i.test(label) ? "pinggan" : "bakul";
   const emptyItem = /pensel/i.test(label) ? "pensel" : /guli/i.test(label) ? "guli" : /biskut/i.test(label) ? "biskut" : "epal";
-  return { id: "published-practice-" + index, title: label, container: kind,
-    showIllustration: true, count: empty ? 0 : parsedCount,
-    item: empty ? emptyItem : (countMatch?.[2]?.toLowerCase() || emptyItem) };
+  const visual = readZeroDiagram(item.visual);
+  if (visual && visual.target === "isi" && empty === (visual.count === 0)) {
+    return {id:"published-practice-"+index,title:label,showIllustration:true,...visual};
+  }
+  // Legacy prose without a typed diagram stays text-only; never invent an object.
+  return {id:"published-practice-"+index,title:label,showIllustration:false,container:kind,count:empty?0:parsedCount,item:emptyItem};
 }
 export function getPublishedKenaliSifarJourney(shell, options = {}) {
   const allowDraft = Boolean(options?.allowDraft);
@@ -66,9 +70,10 @@ export function getPublishedKenaliSifarJourney(shell, options = {}) {
       if (found.length !== 1) throw new Error("missing or duplicate block " + type);
       return parse(found[0].content ?? found[0].payload);
     };
-    const story = get("STORY_HOOK"), objective = get("LEARNING_OBJECTIVE");
+    const storedStory = get("STORY_HOOK");
     const { concept, example, revision } = reviewKenaliSifarTeroka(get("CONCEPT_CPA"), get("WORKED_EXAMPLE"));
-    const practice = get("INTERACTIVE_PRACTICE"), recap = get("KEY_TAKEAWAY"), quiz = get("KNOWLEDGE_CHECK");
+    const {story,objective,practice,recap,quiz,revised,archived} = reviewKenaliSifarLesson({story:storedStory,
+      objective:get("LEARNING_OBJECTIVE"),practice:get("INTERACTIVE_PRACTICE"),recap:get("KEY_TAKEAWAY"),quiz:get("KNOWLEDGE_CHECK"),terokaRevision:revision});
     get("MISSION_COMPLETE");
     const versionId = shell.lesson_version_id || "draft-preview";
     const old = versionId === legacyVersion;
@@ -92,7 +97,7 @@ export function getPublishedKenaliSifarJourney(shell, options = {}) {
     const practiceCards = (normalizeKenaliSifarPracticeSeed(practice.seed_data)?.items || []).map(readPractice);
     if (!practiceCards.length || practiceCards.some(c=>!c)) return null;
     const summary = (recap.summary_points||[]).map(clean).filter(Boolean);
-    const flashcards = (recap.flashcards||[]).map((c,i)=>({title:clean(c.term),prompt:"Apakah maksud " + clean(c.term) + "?",
+    const flashcards = (recap.flashcards||[]).map((c,i)=>({title:clean(c.term),prompt:clean(c.prompt) || "Apakah maksud " + clean(c.term) + "?", visual:readZeroDiagram(c.visual),
        answer:clean(c.definition),symbol:clean(recap.poster?.flashcardVisuals?.[i]?.symbol)||clean(c.term)}));
     if (!summary.length || (old ? !flashcards.length : flashcards.length !== 3) || flashcards.some(c=>!c.title||!c.answer)) return null;
     if (!Array.isArray(quiz.questions) || quiz.questions.length !== ten) return null;
@@ -117,10 +122,10 @@ export function getPublishedKenaliSifarJourney(shell, options = {}) {
           !Number.isInteger(correct) || correct<0 || correct>=choices.length) throw new Error("bad quiz bank");
       seenStems.add(stemKey);
       return {id:"published-question-"+i,sourceIndex:i,prompt,choices,correct,feedback,
-        visual:pickVisual(q,versionId,i),tag:clean(q.misconception_tag)};
+        visual:pickVisual(q,versionId,i),hint:clean(q.hint),tag:clean(q.misconception_tag)};
     });
-    return {versionId,isDraftPreview:allowDraft,sukuAudio:reviewedTerokaPlaybackManifest(story.suku_audio || null, revision),terokaRevision:revision,objective:clean(objective.i_can_statement),
-      opening:{text:openingText,question:openingQuestion},concepts,practiceCards,summary,flashcards,
+    return {versionId,isDraftPreview:allowDraft,sukuAudio:reviewedLessonPlaybackManifest(reviewedTerokaPlaybackManifest(story.suku_audio || null, revision),archived),terokaRevision:revision,objective:clean(objective.i_can_statement),
+      opening:{text:openingText,question:revised ? ZERO_MISSION_QUESTION : openingQuestion,guided:revised,guide:revised ? ZERO_MISSION_GUIDE : null},concepts,practiceCards,summary,flashcards,
       coreQuestions: old ? legacyCore.map(i=>questions[i]) : questions.slice(0,ZERO_ROUND_SIZE),
       optionalQuestions: old ? legacyBonus.map(i=>questions[i]) : questions.slice(ZERO_ROUND_SIZE)};
   } catch { return null; }
