@@ -7,8 +7,7 @@
 import React, { useState, useMemo, useEffect, useRef } from "react";
 import TulisTwentyJourney from "@/components/lesson/TulisTwentyJourney";
 import TulisTwentyDraftPanel from "@/components/admin/TulisTwentyDraftPanel";
-import { isTulisTwenty, readTulisDraft, buildTulisDraft } from "../../base44/shared/tulisTwenty.mjs";
-import reviewedWritingPlan from "@/data/tulis-11-20-draf-disemak.json";
+import { isTulisTwenty, readTulisDraft } from "../../base44/shared/tulisTwenty.mjs";
 import { useNavigate } from "react-router-dom";
 import {
   ArrowLeft,
@@ -1447,12 +1446,12 @@ export default function AdminContentStudio() {
           {studioMode==="library" && selectedSubtopic?.year==="Tahun 1" &&
             selectedSubtopic?.subject==="Matematik" && selectedSubtopic?.topic_name==="Nombor hingga 100" &&
             selectedSubtopic?.sp_code==="1.3.1" && selectedSubtopic?.subtopic_name==="Tulis 11 hingga 20" && (
-            <button type="button" disabled={!!generatingKey} className="min-h-11 rounded-xl border border-teal-800 bg-white px-3 text-sm font-semibold text-teal-900"
-              onClick={()=>{
-                const reviewed=normalizeGeneratedLesson({lesson:{metadata:{title:"Misi Label Suku Penyu"},blocks:buildTulisDraft(reviewedWritingPlan)}}, selectedSubtopic);
-                handleActiveLessonChange(reviewed);
-                setWorkspaceView("preview");
-              }}>Buka draf Tulis 11 hingga 20 yang disemak</button>
+            <TulisTwentyDraftPanel lesson={isWritingTwenty ? activeLesson : null} onOpen={opened=>{
+              const reviewed=normalizeGeneratedLesson({lesson:{metadata:{title:"Misi Label Suku Penyu"},blocks:opened.blocks}}, selectedSubtopic);
+              handleActiveLessonChange({...reviewed,...opened});
+              setWorkspaceView("preview");
+            }}/>
+
           )}
           {studioMode === "library" && selectedSubtopic?.year === "Tahun 1" &&
             selectedSubtopic?.subtopic_name?.trim().toLowerCase() === "kenali sifar" && (
@@ -1710,7 +1709,7 @@ export default function AdminContentStudio() {
                 </section>
               )}
 
-              {isWritingTwenty ? (writingBlocks ? <><TulisTwentyDraftPanel lesson={activeLesson} onOpen={opened=>setActiveLesson(current=>({...current,...opened}))}/><TulisTwentyJourney key={activeLesson.id} blocks={writingBlocks} sukuAudio={activeLesson.sukuAudio}/></> :
+              {isWritingTwenty ? (writingBlocks ? <TulisTwentyJourney key={`${activeLesson.id}-${activeLesson.lesson_version_id||"local"}`} blocks={writingBlocks} sukuAudio={activeLesson.sukuAudio}/> :
                 <p role="status">Draf tulisan tidak sepadan dengan pelan yang disemak. Pilih Jana Variasi AI sebelum pratonton.</p>) : workspaceView === "editor" ? (
                 <InteractiveLessonEditor
                   lesson={activeLesson}
