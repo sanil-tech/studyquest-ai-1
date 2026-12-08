@@ -4,12 +4,18 @@ import { ANGGARAN_FLASH, ANGGARAN_OBJECTIVE, ANGGARAN_PRACTICE, ANGGARAN_QUESTIO
 const panel="space-y-3 rounded-2xl border border-teal-200 bg-white p-4";
 const primary="min-h-12 rounded-xl bg-teal-800 px-4 py-2 font-bold text-white focus-visible:outline-2 focus-visible:outline-offset-2";
 const secondary="min-h-12 rounded-xl border border-teal-700 bg-white px-4 py-2 font-bold text-teal-950 focus-visible:outline-2 focus-visible:outline-offset-2";
-function Tray({count,label,color="#B45309",clue}) {
+function Tray({count,label,color="#B45309",clue,object}) {
   return <figure className="m-0 min-w-0 rounded-xl border-2 border-teal-200 bg-teal-50 p-2">
     <figcaption className="text-sm font-bold text-teal-950">{label}</figcaption>
     <svg viewBox="0 0 225 76" className="w-full" role="img" aria-label={clue}>
       <rect x="2" y="2" width="221" height="72" rx="10" fill="#fffbeb" stroke="#92400e" strokeWidth="2"/>
-      {Array.from({length:count},(_,i)=><circle key={i} cx={13+(i%10)*22} cy={15+Math.floor(i/10)*23} r="7" fill={color} stroke="#431407" strokeWidth="1"/>)}
+      {Array.from({length:count},(_,i)=>{
+        const x=13+(i%10)*22, y=15+Math.floor(i/10)*23;
+        if(object==="blok")return <rect key={i} x={x-7} y={y-7} width="14" height="14" rx="1.5" fill={color} stroke="#431407"/>;
+        if(object==="pemadam")return <rect key={i} x={x-8} y={y-5} width="16" height="10" rx="3" fill={color} stroke="#431407"/>;
+        return <g key={i}><circle cx={x} cy={y} r="7" fill={color} stroke="#431407"/>
+          <circle cx={object==="guli"?x-2:x} cy={object==="guli"?y-2:y} r={object==="guli"?2:4.5} fill="none" stroke="white" opacity=".85"/></g>;
+      })}
     </svg>
   </figure>;
 }
@@ -18,9 +24,9 @@ function Trays({anchors,actual,object}) {
   const relative=actual>left?(right&&actual<right?"Lebih banyak daripada rujukan kiri dan kurang daripada rujukan kanan.":"Kelihatan lebih banyak daripada rujukan."):"Kelihatan kurang daripada rujukan.";
   const description=anchors.length===1&&Math.abs(actual-left)<=1?"Kelihatan hampir sama banyak dengan rujukan.":relative;
   return <div className={right?"grid gap-2 sm:grid-cols-3":"grid grid-cols-2 gap-2"}>
-    <Tray count={left} label={"Rujukan: "+left} color="#B91C1C" clue={left+" "+object+" sebagai rujukan."}/>
-    <Tray count={actual} label="Kumpulan misi" clue={description}/>
-    {right&&<Tray count={right} label={"Rujukan: "+right} color="#1D4ED8" clue={right+" "+object+" sebagai rujukan."}/>}
+    <Tray object={object} count={left} label={"Rujukan: "+left} color="#B91C1C" clue={left+" "+object+" sebagai rujukan."}/>
+    <Tray object={object} count={actual} label="Kumpulan misi" clue={description}/>
+    {right&&<Tray object={object} count={right} label={"Rujukan: "+right} color="#1D4ED8" clue={right+" "+object+" sebagai rujukan."}/>}
   </div>;
 }
 
@@ -48,7 +54,10 @@ export default function KenaliAnggaranDraftPreview(){
     {stage===2&&<section className={panel}><p>Langkah {step+1} / {ANGGARAN_STEPS.length}</p><h2 className="text-xl font-bold">{ANGGARAN_STEPS[step].title}</h2>
       <Trays anchors={ANGGARAN_STORY.anchorCounts} actual={ANGGARAN_STORY.target} object={ANGGARAN_STORY.object}/>
       <p role="status">{ANGGARAN_STEPS[step].text}</p>
-      {step===3&&<p className="text-sm">Jika ada penutup yang sama saiz di rumah, asingkan satu kumpulan rujukan. Anggarkan kumpulan lain sebelum membilangnya.</p>}
+      {step===3&&<div className="space-y-1 text-sm">
+        <p>Anggaran dibuat sebelum kita tahu bilangan tepat. Kita bandingkan dengan rujukan, bukan membundarkan nombor yang diberi.</p>
+        <p>Jika ada penutup yang sama saiz di rumah, asingkan satu kumpulan rujukan. Anggarkan kumpulan lain sebelum membilangnya.</p>
+      </div>}
       <button type="button" className={primary} onClick={()=>step===3?S(3):D(step+1)}>{["Bandingkan kumpulan","Sebut anggaran","Semak dengan membilang","Cuba sendiri"][step]}</button></section>}
     {stage===3&&<section className={panel}><h2 className="text-xl font-bold">Cuba sendiri</h2><p>{ANGGARAN_PRACTICE.stem}</p>
       <Trays anchors={ANGGARAN_PRACTICE.anchors} actual={ANGGARAN_PRACTICE.actual} object={ANGGARAN_PRACTICE.object}/>
