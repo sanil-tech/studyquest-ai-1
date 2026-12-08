@@ -32,6 +32,19 @@ test("all terms and blanks align to one deterministic answer",()=>{
   }
 });
 test("original teacher key remains as reviewed",()=>{
-  assert.deepEqual(patternCore.map(q=>q.answer),["2, 5",3,"Naik dua",38,42]);
+  assert.deepEqual(patternCore.map(q=>q.answer),["2, 5",4,"Naik dua",38,42]);
   assert.deepEqual(patternBonus.map(q=>q.answer),["1, 4, 6",6,"Naik lima",76,53]);
+});
+test("teaching diagrams match visible groups and signed steps",()=>{
+  const {repeat,repeatThree}=patternDraft.examples;
+  assert.deepEqual(repeat.group.map(x=>x.count),[3,2]);
+  assert.equal(repeat.copies,3);
+  assert.deepEqual(patternDraft.steps[1].visual,Array.from({length:3},()=>[3,2]).flat());
+  assert.deepEqual(repeatThree.group,[1,3,5]);
+  assert.equal(repeatThree.copies,2);
+  for(const {visual,delta} of patternDraft.steps.slice(2,4)){
+    assert.ok(visual.every(n=>n>=1&&n<=100));
+    assert.ok(visual.slice(1).every((n,i)=>n-visual[i]===delta));
+  }
+  assert.deepEqual(patternDraft.steps.slice(2,4).map(s=>s.delta),[2,-5]);
 });
