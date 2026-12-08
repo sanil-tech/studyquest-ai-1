@@ -11,6 +11,8 @@ import { createClientFromRequest } from "npm:@base44/sdk@0.8.40";
 import { evaluateLessonCompleteness } from "../../shared/lessonCompletenessEvaluator.ts";
 import { zeroAudioPlan, readZeroAudioManifest, validZeroAudioAsset } from "../../shared/kenaliSifarAudioPlan.mjs";
 import { requireRole } from "../../shared/authGuard.ts";
+import { tenAudioPlan } from "../../shared/kenaliTenAudio.mjs";
+import { readStudioDraftVersion, TEN_LESSON_NAME } from "../../shared/studioSubtopicDraft.mjs";
 
 const zeroNormalize = (value: unknown) => String(value ?? "").trim().toLowerCase().replace(/\s+/g, " ");
 
@@ -143,10 +145,32 @@ export default async function(req: Request): Promise<Response> {
         }
       }
     }
-    const allowForce = !!body.force_publish && !strictZero;
+    const parent = !strictZero ? await base44.asServiceRole.entities.Lesson.get(lessonId).catch(() => null) : null;
+    const strictTen = parent?.topic_name === TEN_LESSON_NAME;
+    if (strictTen) {
+      if (parent?.topic_id !== "6a67751abb108f8219842e83" || parent?.subject_name !== "Matematik" ||
+          lessonVersion.year_level !== "Tahun 1" || parent?.sp_code !== "1.2.1" || lessonVersion.sp_code !== "1.2.1") {
+        return Response.json({ success: false, error: "Identiti Kenali 1 hingga 10 tidak sepadan." }, { status: 422 });
+      }
+      const [blocks, bank] = await Promise.all([
+        base44.asServiceRole.entities.LessonBlock.filter({ lesson_version_id, status: "draft" }),
+        base44.asServiceRole.entities.QuestionBank.filter({ lesson_version_id, status: "draft" }),
+      ]);
+      try {
+        readStudioDraftVersion(lessonVersion, blocks, bank);
+        const plan = await tenAudioPlan(blocks);
+        const manifest = readZeroAudioManifest(blocks);
+        const appId = Deno.env.get("BASE44_APP_ID") || "6a3f271e41dc4ee0d0d5abdf";
+        if (!plan || Object.keys(plan).length !== 46 ||
+            Object.entries(plan).some(([clip, hash]) => !validZeroAudioAsset(manifest[clip], hash, appId))) throw new Error("Audio Leda tidak lengkap.");
+      } catch (err) {
+        return Response.json({ success: false, error: err instanceof Error ? err.message : "Draf Kenali 1 hingga 10 belum lengkap." }, { status: 422 });
+      }
+    }
+    const allowForce = !!body.force_publish && !strictZero && !strictTen;
 
     // 3. Validate publishing readiness
-    if (!strictZero && !publishingReadiness.isReadyToPublish && !allowForce) {
+    if (!strictZero && !strictTen && !publishingReadiness.isReadyToPublish && !allowForce) {
       return Response.json(
         {
           success: false,

@@ -19,6 +19,9 @@ import confetti from "canvas-confetti";
 import { motion, AnimatePresence } from "framer-motion";
 import BlockRenderer, { bersihkanTeksUntukSuara } from "@/components/lesson/BlockRenderer";
 import LessonShellRenderer from "@/components/lesson/LessonShellRenderer";
+import KenaliTenJourney from "@/components/lesson/KenaliTenJourney";
+import { TEN_REVISION } from "../../base44/shared/kenaliTenLearning.mjs";
+import { TEN_LESSON_NAME, studioBlockContent } from "../../base44/shared/studioSubtopicDraft.mjs";
 import { isKenaliSifarStory } from "@/lib/kenaliSifarStory";
 import { getSampleKSSRLesson } from "@/services/generateKSSRContent";
 import { findCuratedMathYear1Lesson } from "@/data/kssr/matematikTahun1";
@@ -220,6 +223,14 @@ export default function LessonPage() {
       /^(?:tahun\s+)?1$/i.test(packageData?.curriculum_context?.form_level || "") &&
       packageData?.curriculum_context?.subject_name === "Matematik"
     ));
+
+  const isKenaliTenPackage = packageData?.lesson?.topic_name === TEN_LESSON_NAME &&
+    packageData?.curriculum_context?.subject_name === "Matematik" &&
+    packageData?.curriculum_context?.topic_id === "6a67751abb108f8219842e83" &&
+    packageData?.lesson?.year_level === "Tahun 1" &&
+    packageData?.lesson?.sp_code === "1.2.1" &&
+    (packageData?.lesson?.status === "published" || isDraftPreview) &&
+    studioBlockContent(v2LessonData?.blocks?.find(b => b.block_type === "STORY_HOOK")).ten_revision === TEN_REVISION;
 
   const totalBlocks = sortedBlocks.length || 1;
   const currentBlock = sortedBlocks[currentBlockIndex] || null;
@@ -482,7 +493,9 @@ export default function LessonPage() {
               </div>
             )}
           </div>
-          <LessonShellRenderer
+          {isKenaliTenPackage ? (
+            <KenaliTenJourney key={v2LessonData.lesson_version_id} lesson={v2LessonData} isPreview={isPreviewMode} />
+          ) : <LessonShellRenderer
             lessonShell={v2LessonData}
             preferPublishedContent={isPublishedKenaliSifar}
             studentName={studentName}
@@ -542,7 +555,7 @@ export default function LessonPage() {
           }}
           onNavigateBack={() => navigate(`/study/${subjectId || ''}`)}
           onMistake={handleMistake}
-        />
+        />}
         </div>
         <AITutorPanel
           context={tutorContext}
