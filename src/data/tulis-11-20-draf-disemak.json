@@ -1,0 +1,44 @@
+{
+  "items": [
+    {
+      "number": 13,
+      "format": "angka"
+    },
+    {
+      "number": 11,
+      "format": "perkataan"
+    },
+    {
+      "number": 20,
+      "format": "perkataan"
+    },
+    {
+      "number": 15,
+      "format": "angka"
+    },
+    {
+      "number": 17,
+      "format": "perkataan"
+    },
+    {
+      "number": 12,
+      "format": "angka"
+    },
+    {
+      "number": 14,
+      "format": "perkataan"
+    },
+    {
+      "number": 16,
+      "format": "angka"
+    },
+    {
+      "number": 18,
+      "format": "perkataan"
+    },
+    {
+      "number": 19,
+      "format": "angka"
+    }
+  ]
+}
