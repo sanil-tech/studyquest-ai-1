@@ -14,3 +14,9 @@ Ini pratonton draf Admin Studio. Bukan nota untuk diterbitkan, tiada suara, kema
 - Sistem menentukan angka, perkataan Bahasa Melayu, susunan guli, jawapan, pengalih dan petunjuk daripada data yang sama. AI tidak mereka jumlah, gambar atau indeks jawapan.
 - Rajah latihan tidak memaparkan jumlah sebelum murid menjawab. Ruang kosong berbingkai putus-putus, bukan guli. Elak simbol operasi, banding dan label nilai tempat pada pengenalan.
 - Semak guru: periksa 11 dan 20, betul/salah satu soalan, jalankan laluan 5+5, dan semak paparan sempit sebelum terbit. Suara dan simpanan draf versi ini ialah langkah berasingan.
+
+## Bukti ujian 8 Disember 2026
+- Satu janaan sebenar pertama di Studio diterima tanpa pembaikan manual: 8 blok dan 10 soalan.
+- Pratonton: pintu masuk, sempadan 10, 13, dua kumpulan penuh bagi 20, latihan, empat kad imbas dan semua 5+5. Satu jawapan salah diuji: kekal pada soalan dan petunjuk dipaparkan.
+- 41 ujian automatik lulus. Satu janaan yang lulus bukan jaminan semua variasi akan lulus; jejak kadar lulus janaan pertama pada beberapa subtopik sebelum jadikan aturan ini standard seluruh sistem.
+- Tiada simpanan draf dalam pangkalan data, penjanaan suara, merge atau penerbitan.
