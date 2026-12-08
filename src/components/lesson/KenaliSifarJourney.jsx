@@ -12,7 +12,7 @@ import { getSavedSukuPenyuUrl, getTeacherVoiceState, playSukuPenyuClip, preloadS
 import { KENALI_SIFAR_STORY } from "@/lib/kenaliSifarStory";
 import { ZERO_STAGES, ZERO_PRACTICE, ZERO_FLASHCARDS, ZERO_CORE_QUESTIONS, ZERO_OPTIONAL_QUESTIONS, ZERO_ROUND_GUIDES, ZERO_PENCIL_GUIDE, buildZeroReinforcementResult, getKenaliSifarWorkedGuide, recordZeroFirstAnswer, scoreZeroRound, startKenaliSifarWorkedVoice, zeroQuizVoiceText } from "@/lib/kenaliSifarJourney";
 import celebrationSound from "@/assets/audio/kenali-sifar-kids-yeah.mp3";
-import { ZERO_PENCIL_COMPLETE_CLIP } from "../../../base44/shared/kenaliSifarAudioPlan.mjs";
+import { ZERO_BASKET_REVEAL_CLIP, ZERO_BASKET_REVEAL_TEXT, ZERO_PENCIL_COMPLETE_CLIP } from "../../../base44/shared/kenaliSifarAudioPlan.mjs";
 import storybook from "@/assets/images/kenali-sifar-storybook.webp";
 import sukuPenyu from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
 
@@ -249,8 +249,15 @@ function QuizVisual({ kind }) {
   return <ContainerFigure kind={kind === "box" ? "kotak" : "mangkuk"} item={kind === "box" ? "pensel" : "buah"} />;
 }
 
-function ReviewedBasketComparison() {
+function ReviewedBasketComparison({ onReveal }) {
   const [revealed, setRevealed] = useState(false);
+  const revealedRef = useRef(false);
+  const reveal = () => {
+    if (revealedRef.current) return;
+    revealedRef.current = true;
+    setRevealed(true);
+    onReveal?.();
+  };
   return (
     <div className="space-y-3">
       <div className="grid grid-cols-2 gap-3">
@@ -258,8 +265,8 @@ function ReviewedBasketComparison() {
           <ContainerFigure key={obj.owner} kind="bakul" label={obj.owner} count={obj.count} revealCount={revealed} spaced />
         ))}
       </div>
-      {revealed ? <p role="status" className="font-semibold">Tiada epal dalam bakul Adam. Bilangannya sifar.</p> :
-        <Button type="button" variant="outline" className={largeButton} onClick={() => setRevealed(true)}>Lihat bilangan epal</Button>}
+      {revealed ? <p role="status" className="font-semibold">{ZERO_BASKET_REVEAL_TEXT}</p> :
+        <Button type="button" variant="outline" className={largeButton} onClick={reveal}>Lihat bilangan epal</Button>}
     </div>
   );
 }
@@ -381,6 +388,7 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
     if (stage === 0) void preloadSukuPenyuClip("concept-0", manifest);
     if (stage === 1 && concept < 3) void preloadSukuPenyuClip("concept-" + (concept + 1), manifest);
     if (stage === 1 && concept === 0) void preloadSukuPenyuClip(ZERO_PENCIL_COMPLETE_CLIP, manifest);
+    if (stage === 1 && concept === 1) void preloadSukuPenyuClip(ZERO_BASKET_REVEAL_CLIP, manifest);
   }, [started, feedbackMuted, stage, concept, manifest]);
   const savedVersionId = published?.versionId;
   const recapClip = savedVersionId ? "published-" + savedVersionId + "-recap" : "recap";
@@ -734,7 +742,11 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
               const clip = manifest?.[ZERO_PENCIL_COMPLETE_CLIP] ? ZERO_PENCIL_COMPLETE_CLIP : "practice-feedback-empty";
               void playSukuPenyuClip(clip, "", undefined, manifest);
             }} />
-        ) : reviewedTeroka && concept === 1 ? <ReviewedBasketComparison /> :
+        ) : reviewedTeroka && concept === 1 ? <ReviewedBasketComparison onReveal={() => {
+          if (feedbackMuted || !getSavedSukuPenyuUrl(ZERO_BASKET_REVEAL_CLIP, manifest)) return;
+          unlockSukuPenyuAudio();
+          void playSukuPenyuClip(ZERO_BASKET_REVEAL_CLIP, "", undefined, manifest);
+        }} /> :
           reviewedTeroka && concept === 2 ? <ReviewedZeroSymbol /> :
           reviewedTeroka && concept === 3 ? <EmptyBowlCheck key={published.versionId}
             figure={<ContainerFigure kind="mangkuk" item="guli" count={0} label="Mangkuk" />}

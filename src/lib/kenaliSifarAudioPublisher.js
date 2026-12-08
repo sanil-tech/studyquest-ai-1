@@ -1,7 +1,7 @@
 import { reviewKenaliSifarLesson } from "../../base44/shared/kenaliSifarLessonReview.mjs";
 import { reviewKenaliSifarTeroka } from "../../base44/shared/kenaliSifarTerokaReview.mjs";
 import {
-  audioBlockPayload, readZeroAudioManifest, validZeroAudioAsset, zeroAudioPlan, ZERO_AUDIO_STATIC, ZERO_PENCIL_COMPLETE_CLIP,
+  audioBlockPayload, readZeroAudioManifest, validZeroAudioAsset, zeroAudioPlan, ZERO_AUDIO_STATIC, ZERO_PENCIL_COMPLETE_CLIP, ZERO_BASKET_REVEAL_CLIP,
 } from "../../base44/shared/kenaliSifarAudioPlan.mjs";
 
 const configuredAppId = () => import.meta.env?.VITE_BASE44_APP_ID || "6a3f271e41dc4ee0d0d5abdf";
@@ -33,6 +33,7 @@ function summarizeAudio(blocks, plan, manifest, appId) {
     { title: "Teroka", rows: [
       ...["Konkrit","Bergambar","Abstrak","Contoh berpandu"].map((label, i) => row("concept-" + i,label,[["concept-" + i,"Bacaan kad"]])),
       ...(keys.includes(ZERO_PENCIL_COMPLETE_CLIP) ? [row(ZERO_PENCIL_COMPLETE_CLIP, "Kotak pensel kosong", [[ZERO_PENCIL_COMPLETE_CLIP,"Penerangan selepas pensel terakhir"]])] : []),
+      ...(keys.includes(ZERO_BASKET_REVEAL_CLIP) ? [row(ZERO_BASKET_REVEAL_CLIP, "Bakul Adam kosong", [[ZERO_BASKET_REVEAL_CLIP, "Bacaan selepas Lihat bilangan epal"]])] : []),
       ...keys.filter(key => /^worked-step-\d+$/.test(key)).map(key => row(key,"Langkah " + key.split("-").pop(),[[key,"Bacaan langkah"]])),
     ] },
     { title: "Cuba", rows: [
