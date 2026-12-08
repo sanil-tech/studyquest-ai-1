@@ -27,8 +27,8 @@ test("handler keeps Sifar untouched and saves an independently reopenable unpubl
    update:async(id,data)=>Object.assign(rows.find(row=>row.id===id),structuredClone(data)),
  }]));
  let code=readFileSync(new URL("../base44/functions/saveGeneratedLesson/entry.ts",import.meta.url),"utf8");
- code=code.replace(/^import .*;\r?$/gm,"").replace("export default async function","return async function");
- const handler=new Function("createClientFromRequest","requireRole","TEN_DRAFT_SCOPE","isTenDraft","findExistingStudioLesson","validateTenDraftBlocks",stripTypeScriptTypes(code,{mode:"transform"}))(
+ code=code.replace(/^import .*;\r?$/gm,"");
+ const handler=new Function("createClientFromRequest","requireRole","TEN_DRAFT_SCOPE","isTenDraft","findExistingStudioLesson","validateTenDraftBlocks",stripTypeScriptTypes(code,{mode:"transform"}).replace("export default async function","return async function"))(
   ()=>({asServiceRole:{entities}}),async()=>({user:{id:"test-admin"},errorResponse:null}),TEN_DRAFT_SCOPE,isTenDraft,findExistingStudioLesson,validateTenDraftBlocks);
  const invoke=body=>handler(new Request("https://test.invalid/draft",{method:"POST",body:JSON.stringify(body)}));
  assert.equal((await (await invoke({studio_draft_check:true})).json()).scope,TEN_DRAFT_SCOPE);
