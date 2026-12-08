@@ -23,6 +23,7 @@ test("handler keeps Sifar untouched and saves an independently reopenable unpubl
  const state={Subject:[{id:"subject",name:"Matematik"}],Topic:[{id:"topic",subject_id:"subject",name:TEN_IDENTITY.topic,form_level:"Tahun 1"}],Lesson:[structuredClone(zero)],LessonVersion:[],LessonBlock:[],QuestionBank:[],QuestionOption:[],Assessment:[]};
  const entities=Object.fromEntries(Object.entries(state).map(([k,rows])=>[k,{
    filter:async(q)=>rows.filter(item=>Object.keys(q).every(prop=>item[prop]===q[prop])),
+   list:async()=>rows,
    create:async(data)=>{const row={...structuredClone(data),id:k+"_"+rows.length}; rows.push(row);return row;},
    update:async(id,data)=>Object.assign(rows.find(row=>row.id===id),structuredClone(data)),
  }]));
