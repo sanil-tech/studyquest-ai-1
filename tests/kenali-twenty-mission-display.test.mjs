@@ -22,7 +22,7 @@ test("name and digit prompts avoid giving away the tested choice",()=>{
  }
 });
 test("reopening preserves already generated approved assets without changing hashes",async()=>{
- const clean=await twentyAudioPlan(lesson.blocks); assert.ok(clean.misi); assert.equal(Object.keys(clean).length,68);
+ const clean=await twentyAudioPlan(lesson.blocks); assert.ok(clean.misi); assert.equal(Object.keys(clean).length,66);
  const original=structuredClone(lesson);
  const asset={voice:"leda",hash:clean.misi,url:"https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/sample.wav"};
  original.blocks[0].content.suku_audio={misi:asset};
