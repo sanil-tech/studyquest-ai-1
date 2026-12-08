@@ -1,70 +1,164 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import storybook from "@/assets/images/story_guli_bakul_bilik_1796077480061.jpg";
 import { NUMBER_WORDS } from "../../../base44/shared/kenaliTenLearning.mjs";
+import { TEN_COPY, TEN_LABELS, tenAudioPlan, tenCountStep, tenQuestionPresentation } from "../../../base44/shared/kenaliTenAudio.mjs";
+import { validZeroAudioAsset } from "../../../base44/shared/kenaliSifarAudioPlan.mjs";
 
-const tabs=["Misi","Teroka","Cuba","Ingat","Pengukuhan"];
-const box="rounded-2xl border border-emerald-200 bg-white p-4 sm:p-6";
-const btn="min-h-11 rounded-xl border border-emerald-700 px-4 py-2 font-semibold text-emerald-950 hover:bg-emerald-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800";
-function Marbles({count,scatter=false,marks=[],onMark}) {
-  return <span role="group" aria-label="Rajah guli" className={"grid max-w-md grid-cols-5 gap-2 rounded-2xl bg-emerald-50 p-3 "+(scatter?"pb-7":"")}>
+const panel = "rounded-3xl border border-emerald-200 bg-white p-4 text-slate-950 sm:p-6";
+const control = "min-h-12 rounded-xl px-4 py-2 font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-800 disabled:opacity-50";
+const forward = control + " bg-teal-800 text-white hover:bg-teal-900";
+const outline = control + " border border-teal-700 text-teal-950 hover:bg-teal-50";
+const steps = [3, 6, 10];
+
+function Marbles({count, marks=[], onMark, ordered=false, showLabels=false, scatter=false}) {
+  return <div role="group" aria-label="Guli" className="grid max-w-md grid-cols-5 gap-1 rounded-2xl border border-teal-100 bg-teal-50 p-2 sm:gap-2 sm:p-3">
     {Array.from({length:count},(_,i)=>{
-      const picked=marks.includes(i), style=scatter?{marginTop:(i*13%4)*5}:undefined;
-      const body=<span className={"mx-auto flex size-8 items-center justify-center rounded-full border-2 border-emerald-900 text-sm font-bold "+(picked?"bg-amber-200":"bg-teal-400 shadow-inner shadow-white/80")}>{picked?"✓":null}</span>;
-      return onMark?<button key={i} type="button" style={style} className="min-h-11 min-w-0 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-800" aria-label={"Guli "+(i+1)+(picked?", sudah dikira":"")} aria-pressed={picked} onClick={()=>onMark(i)}>{body}</button>:
-      <span key={i} role="img" aria-label="Satu biji guli" style={style}>{body}</span>;
+      const number=marks.indexOf(i)+1;
+      const next=ordered && i===marks.length;
+      const style=scatter ? {marginTop:(i*13%4)*5} : undefined;
+      const ball=<span className={"mx-auto flex size-8 items-center justify-center rounded-full border-2 text-sm font-extrabold sm:size-10 "+
+        (number ? "border-teal-900 bg-amber-200 text-teal-950" : "border-teal-800 bg-teal-400 shadow-inner shadow-white/80")}>
+        {number ? (showLabels ? number : "✓") : null}
+      </span>;
+      return onMark ? <button key={i} type="button" style={style} aria-pressed={Boolean(number)}
+        aria-label={number ? "Guli sudah dikira" : next ? "Guli seterusnya" : "Guli belum dikira"}
+        aria-disabled={ordered && !next} className={"min-h-12 min-w-0 rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-800 "+(next ? "bg-white ring-2 ring-teal-800" : "")} onClick={()=>onMark(i)}>{ball}</button>
+      : <span key={i} style={style} className="flex min-h-12 items-center" role="img" aria-label="Sebiji guli">{ball}</span>;
     })}
-  </span>;
-}
-function Options({options,chosen,locked,onChoose}) {
-  return <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-    {options.map((v,i)=><button key={v} type="button" className={btn+" "+(chosen===i?"bg-emerald-100":"")} aria-pressed={chosen===i} disabled={locked} onClick={()=>onChoose(i)}>{v}</button>)}
   </div>;
 }
+
+function Answers({options, selected, correct, onSelect}) {
+  return <div className="grid grid-cols-2 gap-2 sm:grid-cols-4" aria-label="Pilihan jawapan">
+    {options.map((option,i)=><button key={option} type="button" aria-pressed={selected===i} disabled={selected===correct}
+      className={outline+" flex min-w-0 items-center justify-center gap-2 "+(selected===i?(i===correct?"bg-emerald-100":"bg-amber-50"):"bg-white")}
+      onClick={()=>onSelect(i)}><span className="text-sm font-medium text-slate-600">{["A","B","C","D"][i]}.</span><span className="text-xl">{option}</span></button>)}
+  </div>;
+}
+
+function NumberCard({count}) {
+  return <p className="flex items-baseline gap-3"><strong className="text-4xl text-teal-950">{count}</strong><span className="text-2xl font-bold">{NUMBER_WORDS[count]}</span></p>;
+}
+
 export default function KenaliTenJourney({lesson}) {
-  const data=(t)=>lesson.blocks.find(b=>b.block_type===t)?.content||{};
-  const story=data("STORY_HOOK"), objective=data("LEARNING_OBJECTIVE"), concept=data("CONCEPT_CPA");
-  const summary=data("KEY_TAKEAWAY"), bank=data("KNOWLEDGE_CHECK").questions||[];
-  const [stage,setStage]=useState(-1), [unlocked,setUnlocked]=useState(0), [conceptIdx,setConceptIdx]=useState(0), [marks,setMarks]=useState([]);
-  const [practice,setPractice]=useState(0), [flash,setFlash]=useState(0), [flipped,setFlipped]=useState(false);
+  const data=t=>lesson.blocks.find(b=>b.block_type===t)?.content||{};
+  const story=data("STORY_HOOK"), bank=data("KNOWLEDGE_CHECK").questions||[];
+  const practiceCards=data("INTERACTIVE_PRACTICE").seed_data?.pairs||[];
+  const flashes=data("KEY_TAKEAWAY").flashcards||[];
+  const [stage,setStage]=useState(-1), [step,setStep]=useState(0), [marks,setMarks]=useState([]);
+  const [practice,setPractice]=useState(0), [practiceChoice,setPracticeChoice]=useState(null);
+  const [flash,setFlash]=useState(0), [flipped,setFlipped]=useState(false);
   const [part,setPart]=useState(0), [index,setIndex]=useState(0), [choice,setChoice]=useState(null);
-  const [practiceChoice,setPracticeChoice]=useState(null), [result,setResult]=useState(false), [finished,setFinished]=useState(false);
-  const cards=[concept.concrete,concept.pictorial,concept.abstract], c=cards[conceptIdx], p=data("INTERACTIVE_PRACTICE").seed_data?.pairs||[];
-  const q=bank[part*5+index], flashcard=summary.flashcards?.[flash];
-  const countForPractice=p[practice]?.count;
+  const [result,setResult]=useState(false), [finished,setFinished]=useState(false);
+  const [urls,setUrls]=useState({}), [enabled,setEnabled]=useState(true), [last,setLast]=useState(null), [audioError,setAudioError]=useState(false);
+  const player=useRef(null), title=useRef(null);
+  const count=steps[step], example=step===0, done=marks.length===count;
+  const q=bank[part*5+index], qc=q&&tenQuestionPresentation(q);
+  const practiceCount=practiceCards[practice]?.count;
   const practiceCorrect=practice%3;
-  const practiceOptions=[countForPractice-1,countForPractice+1].map(String);
-  practiceOptions.splice(practiceCorrect,0,String(countForPractice));
-  const next=()=>{setUnlocked(u=>Math.max(u,stage+1));setStage(stage+1)};
-  if(stage<0)return <section className={box}><h2 className="text-2xl font-bold">Kenali 1 hingga 10</h2><p className="my-3">Suku Penyu mengajak kamu mengira guli.</p><button type="button" className={btn} onClick={()=>setStage(0)}>Mula pengembaraan</button></section>;
-  return <section className={box+" space-y-4"}>
-    <h2 className="text-2xl font-bold">Kenali 1 hingga 10: {tabs[stage]}</h2>
-    <p className="font-semibold text-emerald-900">Suku Penyu</p>
-    <nav aria-label="Tahap pengembaraan" className="flex flex-wrap gap-2">{tabs.map((t,i)=><button type="button" key={t} disabled={i>unlocked} className={btn+" disabled:opacity-40"} aria-current={stage===i?"step":undefined} onClick={()=>setStage(i)}>{t}</button>)}</nav>
-    {stage===0&&<><img src={storybook} alt="Aina dan Adam bermain guli di dalam bilik." className="max-h-64 w-full rounded-xl object-cover"/><p>{story.story_text}</p><p className="font-semibold">{objective.i_can_statement}</p><button className={btn} onClick={next}>Teroka cara membilang</button></>}
-    {stage===1&&<><h3 className="text-lg font-bold">{c.title}</h3><p>{c.explanation}</p>
-      <Marbles count={c.count} marks={marks} onMark={i=>setMarks(ids=>ids.includes(i)?ids:[...ids,i])}/>
-      <p role="status">{marks.length===c.count?("Jumlah: "+c.count+" · "+NUMBER_WORDS[c.count]+". Nombor terakhir itulah jumlahnya."):("Sudah dikira: "+marks.length)}</p>
-      {marks.length===c.count&&<button className={btn} onClick={()=>{if(conceptIdx===2)next();else{setConceptIdx(conceptIdx+1);setMarks([])}}}>{conceptIdx===2?"Teruskan ke Cuba":"Cuba kumpulan seterusnya"}</button>}</>}
-    {stage===2&&p.length>0&&<><p>Kad {practice+1} daripada {p.length}. Kira guli, kemudian pilih angka.</p>
-      <Marbles count={p[practice].count}/><Options options={practiceOptions} chosen={practiceChoice} locked={practiceChoice===practiceCorrect} onChoose={setPracticeChoice}/>
-      {practiceChoice!==null&&<p role="status">{practiceChoice===practiceCorrect?"Betul. "+p[practice].count+" · "+NUMBER_WORDS[p[practice].count]+".":"Cuba lagi. Tunjuk dan kira setiap guli sekali."}</p>}
-      {practiceChoice===practiceCorrect&&<button className={btn} onClick={()=>{if(practice===p.length-1)next();else{setPractice(practice+1);setPracticeChoice(null)}}}>{practice===p.length-1?"Teruskan ke Ingat":"Kad seterusnya"}</button>}</>}
-    {stage===3&&flashcard&&<><p>{summary.memory_tip}</p>
-      <div className="grid grid-cols-2 gap-1 sm:grid-cols-5">{NUMBER_WORDS.slice(1).map((w,i)=><span key={w} className="rounded-md bg-emerald-50 p-2">{i+1} · {w}</span>)}</div>
-      <p>Kad imbas {flash+1} daripada {summary.flashcards.length}</p>
-      <button className={btn+" block w-full text-left"} aria-pressed={flipped} onClick={()=>setFlipped(x=>!x)}>
-        {flipped?<strong>{flashcard.definition}</strong>:<><span>Berapa biji guli? Ketik untuk semak.</span><Marbles count={flashcard.count}/></>}
+  const practiceOptions=[practiceCount-1,practiceCount+1].map(String);
+  practiceOptions.splice(practiceCorrect,0,String(practiceCount));
+
+  useEffect(()=>{
+    let active=true;
+    const appId=import.meta.env.VITE_BASE44_APP_ID || "6a3f271e41dc4ee0d0d5abdf";
+    tenAudioPlan(lesson.blocks).then(plan=>{
+      if(active) setUrls(Object.fromEntries(Object.entries(plan||{}).filter(([id, hash])=>validZeroAudioAsset(story.suku_audio?.[id],hash,appId))
+        .map(([id])=>[id,story.suku_audio[id].url])));
+    }).catch(()=>{if(active)setUrls({})});
+    return ()=>{active=false};
+  },[lesson.blocks,story.suku_audio]);
+  useEffect(()=>{if(stage>=0)title.current?.focus({preventScroll:true})},[stage]);
+  useEffect(()=>{const audio=player.current;return()=>audio?.pause()},[]);
+  const play=(id, force=false)=>{
+    setLast(id);setAudioError(false);
+    const audio=player.current;
+    audio?.pause();
+    if((!enabled&&!force)||!audio||!urls[id]) return;
+    audio.src=urls[id];
+    audio.play().catch(error=>{if(error.name!=="AbortError")setAudioError(true)});
+  };
+  const go=(next,clip)=>{setStage(next);play(clip)};
+  function mark(i, teaching) {
+    const next=tenCountStep(marks,i,teaching?count:practiceCount,teaching);
+    if(next===marks) return;
+    setMarks(next);
+    if(teaching) play(next.length===count ? "total-"+count : "number-"+next.length);
+  }
+  const chooseQuiz = i=>{setChoice(i);play(i===q.correct_index?"answer-"+(part*5+index):"retry")};
+
+  return <section className={panel+" space-y-4"} aria-label="Pengembaraan Kenali 1 hingga 10">
+    <audio ref={player} preload="none" onError={()=>setAudioError(true)}/>
+    <div className="flex flex-wrap items-start justify-between gap-3">
+      <div><p className="text-sm font-bold uppercase tracking-wide text-teal-800">Kenali 1 hingga 10 · Suku Penyu</p>
+        <h2 ref={title} tabIndex={-1} className="mt-1 text-2xl font-extrabold leading-tight sm:text-3xl">{stage<0?"Jom kira guli!":TEN_LABELS[stage]}</h2></div>
+      {Object.keys(urls).length>0&&<div className="flex flex-wrap gap-2" aria-label="Kawalan suara">
+        <button className={outline} type="button" onClick={()=>{if(enabled)player.current?.pause();setEnabled(!enabled);if(!enabled&&last)play(last,true)}}>Suara: {enabled?"hidup":"senyap"}</button>
+        {enabled&&urls[last]&&<button className={outline} type="button" onClick={()=>play(last)}>Dengar lagi</button>}
+      </div>}
+    </div>
+    {stage>=0&&<div aria-label={"Langkah "+(stage+1)+" daripada 5"} className="flex items-center gap-2">
+      <span className="text-sm font-semibold text-slate-700">{stage+1} / 5</span>
+      {TEN_LABELS.map((label,i)=><span key={label} aria-hidden="true" className={"h-2 flex-1 rounded-full "+(i<=stage?"bg-teal-700":"bg-teal-100")}/>)}
+    </div>}
+    {audioError&&<p role="status" className="text-sm text-slate-700">Bacaan belum dapat dimainkan. Cuba Dengar lagi atau ikut arahan pada kad.</p>}
+    {stage<0&&<><p className="text-lg">Saya Suku Penyu. Kita belajar bersama-sama, satu langkah pada satu masa.</p>
+      <button type="button" className={forward} onClick={()=>go(0,"mission")}>Mula pengembaraan</button></>}
+    {stage===0&&<>
+      <img src={storybook} alt="Aina dan Adam bermain guli." className="max-h-64 w-full rounded-2xl bg-teal-50 object-contain"/>
+      <p className="text-lg">{TEN_COPY.mission}</p>
+      <button className={forward} onClick={()=>go(1,"demo")}>Lihat cara Suku membilang</button>
+    </>}
+    {stage===1&&<>
+      <p className="font-bold text-teal-900">Kumpulan {step+1} daripada 3</p>
+      <h3 className="text-xl font-extrabold">{example?"Lihat contoh Suku":"Kira bersama Suku"}</h3>
+      <p className="text-lg">{example?"Ketik Kira satu lagi. Ikut Suku sebut nombor.":TEN_COPY.guided}</p>
+      {example?<Marbles count={count} marks={marks} showLabels/>:
+        <Marbles count={count} marks={marks} onMark={i=>mark(i,true)} ordered showLabels/>}
+      {marks.length>0&&<div role="status" className="rounded-2xl bg-teal-50 p-3">
+        <p className="font-semibold">{done?"Nombor terakhir menunjukkan jumlah guli.":"Ikut sebut:"}</p><NumberCard count={marks.length}/>
+      </div>}
+      {example&&!done&&<button className={forward} onClick={()=>mark(marks.length,true)}>Kira satu lagi</button>}
+      {done&&<div className="flex flex-wrap gap-2">
+        <button className={outline} onClick={()=>{setMarks([]);play(example?"demo":"guided")}}>Kira semula</button>
+        <button className={forward} onClick={()=>{setMarks([]);if(step===2)go(2,"practice");else{setStep(step+1);play("guided")}}}>{step===2?"Cuba kira sendiri":"Kumpulan seterusnya"}</button>
+      </div>}
+    </>}
+    {stage===2&&practiceCards.length>0&&<>
+      <p className="font-bold text-teal-900">Kad {practice+1} daripada {practiceCards.length}</p>
+      <h3 className="text-xl font-extrabold">Berapa biji guli?</h3>
+      <p className="text-lg">Kira guli. Ketik jika mahu tanda guli yang sudah dikira. Kemudian pilih angka.</p>
+      <Marbles count={practiceCount} marks={marks} onMark={i=>practiceChoice!==practiceCorrect&&mark(i,false)}/>
+      <Answers options={practiceOptions} selected={practiceChoice} correct={practiceCorrect} onSelect={i=>{setPracticeChoice(i);play(i===practiceCorrect?"correct-"+practiceCount:"practice-retry")}}/>
+      {practiceChoice!==null&&<div role="status" className="rounded-2xl bg-teal-50 p-3">{practiceChoice===practiceCorrect?<><p>Betul! Ini jumlahnya.</p><NumberCard count={practiceCount}/></>:TEN_COPY["practice-retry"]}</div>}
+      {practiceChoice===practiceCorrect&&<button className={forward} onClick={()=>{setMarks([]);if(practice===practiceCards.length-1)go(3,"recap");else{setPractice(practice+1);setPracticeChoice(null);play("practice")}}}>{practice===practiceCards.length-1?"Buka kad imbas":"Kad seterusnya"}</button>}
+    </>}
+    {stage===3&&flashes[flash]&&<>
+      <p className="font-bold text-teal-900">Kad {flash+1} daripada {flashes.length}</p>
+      <p className="text-lg">Berapa biji guli? Ketik kad untuk lihat jawapan.</p>
+      <button aria-pressed={flipped} className={outline+" block w-full space-y-2 bg-teal-50 text-left motion-safe:transition-colors"}
+        onClick={()=>{setFlipped(!flipped);play(flipped?"flash-front":"total-"+flashes[flash].count)}}>
+        {flipped?<><span className="block">Jumlah guli</span><span className="block text-3xl">{flashes[flash].count} · {NUMBER_WORDS[flashes[flash].count]}</span><span className="block text-sm">Ketik untuk lihat gambar semula</span></>:
+        <span className="grid max-w-md grid-cols-5 gap-2 rounded-xl bg-white p-2" aria-label="Guli pada kad">{Array.from({length:flashes[flash].count},(_,i)=><span key={i} role="img" aria-label="Sebiji guli" className="mx-auto size-7 rounded-full border-2 border-teal-800 bg-teal-400"/>)}</span>}
       </button>
-      <div className="flex flex-wrap gap-2">{summary.flashcards.map((_,i)=><button className={btn} key={i} onClick={()=>{setFlash(i);setFlipped(false)}}>Kad {i+1}</button>)}</div>
-      <button className={btn} onClick={next}>Mula Pengukuhan</button></>}
-    {stage===4 && (finished?<p role="status">Pengembaraan selesai. Tahniah!</p>:result?<><h3>{part===0?"Pengukuhan selesai":"Laluan Rahsia selesai"}</h3>
-      {part===0&&<button className={btn} onClick={()=>{setPart(1);setIndex(0);setChoice(null);setResult(false)}}>Buka Laluan Rahsia (pilihan)</button>}
-      <button className={btn} onClick={()=>setFinished(true)}>Tamat pengembaraan</button></>:q&&<>
-      <p>{part===0?"Soalan pengukuhan":"Laluan Rahsia"} {index+1} daripada 5.</p><h3 className="text-lg font-bold">{q.stem}</h3>
+      <button className={forward} onClick={()=>{if(flash===flashes.length-1)go(4,"core");else{setFlash(flash+1);setFlipped(false);play("flash-front")}}}>{flash===flashes.length-1?"Mula latihan":"Kad seterusnya"}</button>
+    </>}
+    {stage===4&&(finished?<div role="status"><h3 className="text-xl font-bold">Pengembaraan selesai!</h3><p>{TEN_COPY.finish}</p></div>:result?<>
+      <h3 className="text-xl font-bold">{part===0?"Lima soalan selesai!":"Laluan Rahsia selesai!"}</h3>
+      {part===0&&<p>Mahukah kamu cuba lima soalan lagi? Kamu juga boleh tamat sekarang.</p>}
+      <div className="flex flex-wrap gap-2">{part===0&&<button className={outline} onClick={()=>{setPart(1);setIndex(0);setChoice(null);setMarks([]);setResult(false);play("question-5")}}>Cuba Laluan Rahsia</button>}
+        <button className={forward} onClick={()=>{setFinished(true);play("finish")}}>Tamat pengembaraan</button></div>
+    </>:q&&<>
+      <p className="font-bold text-teal-900">{part===0?"Latihan":"Laluan Rahsia"} · Soalan {index+1} / 5</p>
+      <h3 className="text-xl font-extrabold">{qc.prompt}</h3>
+      {qc.digit&&<p className="w-fit rounded-2xl bg-teal-50 px-5 py-2 text-5xl font-black">{qc.digit}</p>}
       {q.visual&&<Marbles count={q.visual.count} scatter={q.visual.layout==="scatter"}/>}
-      <Options options={q.options} chosen={choice} locked={choice===q.correct_index} onChoose={setChoice}/>
-      {choice!==null&&<p role="status">{choice===q.correct_index?"Betul! "+q.explanation:q.hint}</p>}
-      {choice===q.correct_index&&<button className={btn} onClick={()=>{if(index===4)setResult(true);else{setChoice(null);setIndex(index+1)}}}>{index===4?"Selesai":"Soalan seterusnya"}</button>}</>)}
-    <p className="text-sm text-slate-600">Pratonton draf. Tiada rekod kemajuan atau ganjaran disimpan.</p>
+      <Answers options={q.options} selected={choice} correct={q.correct_index} onSelect={chooseQuiz}/>
+      {choice!==null&&<p role="status" className="rounded-xl bg-teal-50 p-3 text-lg">{choice===q.correct_index?"Betul! "+q.explanation:(q.visual?TEN_COPY["practice-retry"]:TEN_COPY.retry)}</p>}
+      {choice===q.correct_index&&<button className={forward} onClick={()=>{if(index===4){setResult(true);play(part===0?"bonus":"finish")}else{setChoice(null);setIndex(index+1);play("question-"+(part*5+index+1))}}}>{index===4?"Lihat ringkasan":"Soalan seterusnya"}</button>}
+      {part===1&&<button className={outline} onClick={()=>{setFinished(true);play("finish")}}>Tamat latihan pilihan</button>}
+    </>)}
+    <p className="border-t border-teal-100 pt-3 text-sm text-slate-600">Pratonton draf. Kemajuan dan ganjaran tidak disimpan. {Object.keys(urls).length===0?"Audio Suku belum disediakan.":""}</p>
   </section>;
 }
+
