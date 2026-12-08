@@ -314,7 +314,7 @@ export default function LessonShellRenderer({
       <>
         {!enableVisualDiagnostics && <KenaliSifarSavedStatus key={published.versionId} versionId={published.versionId} />}
         <KenaliSifarJourney key={published.versionId} published={published}
-          studentName={studentName} onLessonComplete={onLessonComplete} onMistake={onMistake} />
+          studentName={studentName} onLessonComplete={onLessonComplete} />
       </>
     );
   }
@@ -332,7 +332,6 @@ export default function LessonShellRenderer({
       published={draftJourney}
       studentName={studentName}
       onLessonComplete={onLessonComplete}
-      onMistake={onMistake}
       isAdminPreview={enableVisualDiagnostics}
     />;
   }

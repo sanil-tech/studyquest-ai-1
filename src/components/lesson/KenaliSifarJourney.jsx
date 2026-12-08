@@ -326,7 +326,7 @@ function PublishedConceptVisual({ index, conceptCard }) {
   );
 }
 
-export default function KenaliSifarJourney({ studentName = "Adik", onLessonComplete, onMistake, isAdminPreview = false, published = null }) {
+export default function KenaliSifarJourney({ studentName = "Adik", onLessonComplete, isAdminPreview = false, published = null }) {
   const [stage, setStage] = useState(0);
   const [started, setStarted] = useState(false);
   const startedRef = useRef(false);
@@ -680,11 +680,9 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
         }
         if (answeredScore === null) return;
         setResults(prev => ({ ...prev, [round]: answeredScore }));
-        const mistake = questions.find(q => answers[q.id] !== q.correct);
-        if (mistake && round === "core" && !isAdminPreview) onMistake?.({
-          question: mistake.prompt, selectedOption: mistake.choices[answers[mistake.id]],
-          correctOption: mistake.choices[mistake.correct], misconceptionTag: mistake.tag,
-        });
+        // This practice journey already teaches through Suku's hints and review.
+        // Do not open the generic tutor on a first-attempt mistake: its contract
+        // expects a misconception code, not a question payload.
       }, QUIZ_FEEDBACK_DELAY);
     };
     advanceAfterCue();
@@ -694,7 +692,7 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
       document.removeEventListener("visibilitychange", advanceAfterCue);
     };
   }, [stage, score, quizCorrect, feedbackPending, quizSpeaking, finished, quizIndex,
-    questions, answeredScore, answers, round, isAdminPreview, onMistake]);
+    questions.length, answeredScore, round]);
   const finish = async () => {
     const coreAnswers = (published?.coreQuestions || ZERO_CORE_QUESTIONS).map((q, idx) => ({
       question_index: Number.isInteger(q.sourceIndex) ? q.sourceIndex : idx,
