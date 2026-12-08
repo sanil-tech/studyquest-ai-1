@@ -9,6 +9,7 @@ Ini pratonton draf Admin Studio. Bukan nota untuk diterbitkan, tiada suara, kema
 5. Pengukuhan: 5 teras + 5 pilihan; asingkan kira objek, angka kepada perkataan, dan perkataan kepada angka. Soalan salah kekal dengan satu petunjuk.
 
 ## Peraturan penjanaan untuk subtopik lanjut
+Rujuk [panduan bersama dan log penambahbaikan nota AI](panduan-penjanaan-nota-ai.md) sebelum janaan baharu.
 - Identiti subtopik menggunakan subjek, tahun, topik, nama subtopik dan SP, bukan SP sahaja.
 - Satu pelan kecil AI: {items:[{number:13,skill:"count"}]}. Sahkan jumlah soalan, julat, kekangan, liputan teras dan tiada pendua. Tolak skema asing atau separa sebelum paparan.
 - Sistem menentukan angka, perkataan Bahasa Melayu, susunan guli, jawapan, pengalih dan petunjuk daripada data yang sama. AI tidak mereka jumlah, gambar atau indeks jawapan.
@@ -19,7 +20,7 @@ Ini pratonton draf Admin Studio. Bukan nota untuk diterbitkan, tiada suara, kema
 - Satu janaan sebenar pertama di Studio diterima tanpa pembaikan manual: 8 blok dan 10 soalan.
 - Pratonton: pintu masuk, sempadan 10, 13, dua kumpulan penuh bagi 20, latihan, empat kad imbas dan semua 5+5. Satu jawapan salah diuji: kekal pada soalan dan petunjuk dipaparkan.
 - 41 ujian automatik lulus. Satu janaan yang lulus bukan jaminan semua variasi akan lulus; jejak kadar lulus janaan pertama pada beberapa subtopik sebelum jadikan aturan ini standard seluruh sistem.
-- Tiada simpanan draf dalam pangkalan data, penjanaan suara, merge atau penerbitan.
+- Pada ujian awal belum ada simpanan draf, suara, merge atau penerbitan. Selepas ujian ini, versi yang sudah mempunyai Padan Bersama dan arahan baharu disimpan dalam Base44 Test Data (versi `6b1785feeb9626a5e521f752`) dan dibuka semula. Ia belum diterbitkan atau mempunyai audio; ilustrasi pembukaan masih perlu dilengkapkan.
 
 ## Revisi Padan Bersama
 - Selepas Cuba Sendiri dan sebelum Kad Imbas. Murid melihat 13 guli (10 dan 3 lagi), kemudian mencuba memadankan “sebelas” dengan 11. Jawapan salah memberi petunjuk; jawapan betul membuka Kad Imbas.
