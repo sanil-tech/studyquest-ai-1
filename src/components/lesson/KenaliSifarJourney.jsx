@@ -3,6 +3,8 @@ import confetti from "canvas-confetti";
 import { ArrowLeft, ArrowRight, CheckCircle2, RotateCcw, Sparkles, Volume2, VolumeX } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import MathVisualDiagram from "./MathVisualDiagram";
+import PencilBoxActivity from "./PencilBoxActivity";
+import { isPencilBoxCard } from "@/lib/kenaliSifarPencilBox.mjs";
 import { getTeacherVoiceState, playSukuPenyuClip, stopTeacherVoice, unlockSukuPenyuAudio, useTeacherVoice } from "@/lib/teacherVoice";
 
 import { KENALI_SIFAR_STORY } from "@/lib/kenaliSifarStory";
@@ -648,7 +650,17 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
 
       {stage === 1 && conceptCard && <Guide title={conceptCard.title} clip={"published-" + published.versionId + "-concept-" + concept}
         autoSpeak={autoNarration} cue={conceptCard.text}>
-        <PublishedConceptVisual index={concept} conceptCard={conceptCard} />
+        {isPencilBoxCard(concept, conceptCard) ? (
+          <PencilBoxActivity key={published.versionId + "-concrete-pencils"}
+            onReset={() => {
+              if (getTeacherVoiceState().activeId === "kenali-sifar-pilot-practice-feedback-empty") stopTeacherVoice();
+            }}
+            onEmpty={() => {
+              if (feedbackMuted) return;
+              unlockSukuPenyuAudio();
+              void playSukuPenyuClip("practice-feedback-empty", "", undefined, manifest);
+            }} />
+        ) : <PublishedConceptVisual index={concept} conceptCard={conceptCard} />}
         {workedGuide && <WorkedGuide key={published.versionId + "-" + concept} guide={workedGuide} muted={feedbackMuted} versionId={published.versionId} />}
         {concept < 3 && <Button type="button" className={primary} onClick={() => { stopTeacherVoice(); setConcept(concept + 1); }}>Seterusnya</Button>}
       </Guide>}
