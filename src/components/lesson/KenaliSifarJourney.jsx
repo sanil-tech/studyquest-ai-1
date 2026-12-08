@@ -7,7 +7,7 @@ import PencilBoxActivity from "./PencilBoxActivity";
 import EmptyBowlCheck from "./EmptyBowlCheck";
 import { OpenBoxFront, OpenBoxInterior } from "./OpenBoxArtwork";
 import { isPencilBoxCard } from "@/lib/kenaliSifarPencilBox.mjs";
-import { getTeacherVoiceState, playSukuPenyuClip, stopTeacherVoice, unlockSukuPenyuAudio, useTeacherVoice } from "@/lib/teacherVoice";
+import { getTeacherVoiceState, playSukuPenyuClip, preloadSukuPenyuClip, stopTeacherVoice, unlockSukuPenyuAudio, useTeacherVoice } from "@/lib/teacherVoice";
 
 import { KENALI_SIFAR_STORY } from "@/lib/kenaliSifarStory";
 import { ZERO_STAGES, ZERO_PRACTICE, ZERO_FLASHCARDS, ZERO_CORE_QUESTIONS, ZERO_OPTIONAL_QUESTIONS, ZERO_ROUND_GUIDES, ZERO_PENCIL_GUIDE, buildZeroReinforcementResult, getKenaliSifarWorkedGuide, recordZeroFirstAnswer, scoreZeroRound, startKenaliSifarWorkedVoice, zeroQuizVoiceText } from "@/lib/kenaliSifarJourney";
@@ -99,15 +99,25 @@ function ContainerFigure({ kind, count = 0, item = "epal", label, revealCount = 
   );
 }
 
+import { ZERO_PENCIL_COMPLETE_CLIP } from "../../../base44/shared/kenaliSifarAudioPlan.mjs";
+
 const SukuSavedAudio = createContext(null);
 
 function SukuAuto({ text, clip }) {
   const manifest = useContext(SukuSavedAudio);
   useEffect(() => {
-    const timer = window.setTimeout(() => {
-      if (!document.hidden) void playSukuPenyuClip(clip, text, undefined, manifest);
-    }, 0);
-    return () => window.clearTimeout(timer);
+    let started = false;
+    const speakWhenVisible = () => {
+      if (started || document.hidden) return;
+      started = true;
+      void playSukuPenyuClip(clip, text, undefined, manifest);
+    };
+    window.document.addEventListener("visibilitychange", speakWhenVisible);
+    const timer = window.setTimeout(speakWhenVisible, 0);
+    return () => {
+      window.clearTimeout(timer);
+      window.document.removeEventListener("visibilitychange", speakWhenVisible);
+    };
   }, [clip, text, manifest]);
   return null;
 }
@@ -364,6 +374,12 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
   const quizCorrect = quizChoice === question?.correct;
   const quizSpeaking = /(?:-quiz-feedback-|-[0-9]-feedback$)/.test(narrationId || "") && ["loading", "playing"].includes(narrationStatus);
   const manifest = published?.sukuAudio;
+  useEffect(() => {
+    if (!started || feedbackMuted || !manifest || document.hidden) return;
+    if (stage === 0) void preloadSukuPenyuClip("concept-0", manifest);
+    if (stage === 1 && concept < 3) void preloadSukuPenyuClip("concept-" + (concept + 1), manifest);
+    if (stage === 1 && concept === 0) void preloadSukuPenyuClip(ZERO_PENCIL_COMPLETE_CLIP, manifest);
+  }, [started, feedbackMuted, stage, concept, manifest]);
   const savedVersionId = published?.versionId;
   const recapClip = savedVersionId ? "published-" + savedVersionId + "-recap" : "recap";
   const recapSpeech = published ? published.summary.join(" ") : spokenReveal;
@@ -707,12 +723,14 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
         {(reviewedTeroka && concept === 0) || isPencilBoxCard(concept, conceptCard) ? (
           <PencilBoxActivity key={published.versionId + "-concrete-pencils"} reviewed={reviewedTeroka}
             onReset={() => {
-              if (getTeacherVoiceState().activeId === "kenali-sifar-pilot-practice-feedback-empty") stopTeacherVoice();
+              if (["practice-feedback-empty", ZERO_PENCIL_COMPLETE_CLIP].some(key =>
+                getTeacherVoiceState().activeId === "kenali-sifar-pilot-" + key)) stopTeacherVoice();
             }}
             onEmpty={() => {
               if (feedbackMuted) return;
               unlockSukuPenyuAudio();
-              void playSukuPenyuClip("practice-feedback-empty", "", undefined, manifest);
+              const clip = manifest?.[ZERO_PENCIL_COMPLETE_CLIP] ? ZERO_PENCIL_COMPLETE_CLIP : "practice-feedback-empty";
+              void playSukuPenyuClip(clip, "", undefined, manifest);
             }} />
         ) : reviewedTeroka && concept === 1 ? <ReviewedBasketComparison /> :
           reviewedTeroka && concept === 2 ? <ReviewedZeroSymbol /> :

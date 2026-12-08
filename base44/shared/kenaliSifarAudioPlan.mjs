@@ -11,6 +11,8 @@ export const ZERO_AUDIO_FIXED = [
   "quiz-feedback-correct","quiz-feedback-retry",
 ];
 export const ZERO_AUDIO_BLOCK = "STORY_HOOK";
+export const ZERO_PENCIL_COMPLETE_CLIP = "pencil-box-complete";
+export const ZERO_PENCIL_COMPLETE_TEXT = "Kotak masih ada. Tiada pensel di dalamnya. Itulah sifar.";
 
 export function audioBlockPayload(block) {
   try {
@@ -35,6 +37,7 @@ export function zeroVersionScripts(blocks) {
     "concept-3": clean(worked.problem_statement),
     recap: Array.isArray(recap.summary_points) ? recap.summary_points.map(clean).filter(Boolean).join(" ") : "",
   };
+  if (revision) parts[ZERO_PENCIL_COMPLETE_CLIP] = "Sifar batang pensel dalam kotak. " + ZERO_PENCIL_COMPLETE_TEXT;
   if (revised) parts["mission-r2"] = clean("Hai, adik! " + ZERO_MISSION_GUIDE + " " + story.story_text + " " + ZERO_MISSION_QUESTION);
   if (Array.isArray(worked.solution_steps)) {
     worked.solution_steps.forEach((step, index) => {
