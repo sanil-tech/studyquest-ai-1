@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {BANDING_META,isLebihKurang,readBandingPlan,buildBandingDraft,bandingQuestion} from "../base44/shared/lebihKurang.mjs";
-const items=[[5,8,"lebih"],[32,39,"kurang"],[47,52,"ayat"],[62,60,"lebih"],[90,73,"kurang"],[93,100,"ayat"],[0,9,"kurang"],[28,26,"lebih"],[81,79,"ayat"],[64,66,"kurang"]].map(([a,b,format])=>({a,b,format}));
+const items=[[5,8,"lebih"],[32,39,"kurang"],[47,52,"ayat"],[62,60,"lebih"],[92,71,"kurang"],[93,100,"ayat"],[0,9,"kurang"],[28,26,"lebih"],[81,79,"ayat"],[64,66,"kurang"]].map(([a,b,format])=>({a,b,format}));
 test("identity is exact; SP alone never routes another topic here",()=>{assert.equal(isLebihKurang(BANDING_META),true);assert.equal(isLebihKurang({...BANDING_META,subtopic:"Susunan Nombor"}),false);});
 test("ten valid and varied original comparisons, eight blocks, and 5+5",()=>{assert.deepEqual(readBandingPlan({items}),items);const d=buildBandingDraft({items});assert.equal(d.length,8);assert.equal(d[5].content.questions.length,10);assert.equal(d[5].content.core,5);});
 test("rejects equality, swapped duplicates, copied comparisons, malformed format and absent required coverage",()=>{
