@@ -1,9 +1,11 @@
-import React, { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
+import React, { createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import confetti from "canvas-confetti";
 import { ArrowLeft, ArrowRight, CheckCircle2, RotateCcw, Sparkles, Volume2, VolumeX } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import MathVisualDiagram from "./MathVisualDiagram";
 import PencilBoxActivity from "./PencilBoxActivity";
+import EmptyBowlCheck from "./EmptyBowlCheck";
+import { OpenBoxFront, OpenBoxInterior } from "./OpenBoxArtwork";
 import { isPencilBoxCard } from "@/lib/kenaliSifarPencilBox.mjs";
 import { getTeacherVoiceState, playSukuPenyuClip, stopTeacherVoice, unlockSukuPenyuAudio, useTeacherVoice } from "@/lib/teacherVoice";
 
@@ -35,13 +37,6 @@ const figures = {
     detail: "M24 73Q80 100 136 73",
     colors: ["#69BCC2", "#D7F7F1", "#9ADCDD", "#236679"],
   },
-  kotak: {
-    shell: "M16 34L106 31L143 39L141 94L108 105L18 96Z",
-    rim: "M16 34L106 16L143 39L108 60Z",
-    well: "M27 36L106 25L128 39L107 51Z",
-    detail: "M108 60V104M25 66L101 74M25 85L101 93",
-    colors: ["#8DAFE1", "#CDE2FF", "#B0CBFA", "#305E98"],
-  },
   mangkuk: {
     shell: "M15 33C20 80 43 100 80 101C117 100 140 80 145 33Z",
     rim: "M15 33C15 7 145 7 145 33C145 62 15 62 15 33Z",
@@ -54,10 +49,17 @@ const openingGuide = "Hari ini kita belajar cara menyebut bilangan apabila tiada
 const reveal = "Bakul Adam masih ada, tetapi tiada epal di dalamnya. Kita tulis 0 dan sebut sifar.";
 const spokenReveal = "Bakul Adam masih ada, tetapi tiada epal di dalamnya. Kita tulis angka sifar.";
 
-function ObjectIcon({ item, x }) {
+function ObjectIcon({ item, x, inBox }) {
   if (item === "pensel") {
-    return <g transform={"translate(" + x + " 53) rotate(-21)"}><rect x="-4" y="-17" width="8" height="27" rx="2" fill="#2E6CB5" /><path d="M-4 10H4L0 18Z" fill="#A76526" /></g>;
+    return <g transform={"translate(" + x + " 53) rotate(-21)"}><rect x="-4" y="-17" width="8" height="27" rx="2" fill={inBox ? "#F39A3E" : "#2E6CB5"} /><path d="M-4 10H4L0 18Z" fill="#A76526" /></g>;
   }
+  if (item === "buku") return <g transform={"translate(" + x + " 53)"} strokeLinejoin="round">
+    <path d="M-9 -13H8Q11 -13 11 -10V10H-8Q-12 10 -12 7V-10Q-12 -13 -9 -13Z" fill="#F5B552" stroke="#773917" strokeWidth="1.7" />
+    <path d="M-8 -12V9M-4 -6H6" fill="none" stroke="#9B5224" strokeWidth="1.6" />
+    <path d="M-8 5H11V10H-8Q-12 10 -12 7.5Q-12 5 -8 5Z" fill="#FFFCF0" stroke="#773917" strokeWidth="1.5" />
+    <path d="M-7 7.6H8" fill="none" stroke="#BB976F" strokeWidth="1" />
+  </g>;
+  if (item === "pemadam") return <g transform={"translate(" + x + " 53) rotate(-16)"}><rect x="-10" y="-7" width="20" height="14" rx="3" fill="#F2A0B9" stroke="#8A3956" strokeWidth="2"/><path d="M-2 -6V6" stroke="#FFF5F5" strokeWidth="3"/></g>;
   if (item === "guli") return <g transform={"translate(" + x + " 53)"}><circle r="9" fill="#57B9A7" stroke="#176453" strokeWidth="2" /><circle cx="-2" cy="-3" r="3" fill="#DDF6EA" /></g>;
   if (item === "biskut") {
     return <g transform={"translate(" + x + " 53)"}><circle r="10" fill="#D49A56" stroke="#885329" strokeWidth="2" /><path d="M-4 -4h2m4 2h2m-4 6h2" stroke="#754628" strokeWidth="2" strokeLinecap="round" /></g>;
@@ -65,11 +67,12 @@ function ObjectIcon({ item, x }) {
   return <g transform={"translate(" + x + " 52)"}><path d="M0 -6C-15 -18 -15 12 -1 11C13 16 17 -16 0 -6Z" fill="#D82932" stroke="#942128" strokeWidth="1.4" /><path d="M0 -7Q0 -14 5 -15" stroke="#603819" strokeWidth="2" fill="none" /><path d="M3 -12Q9 -17 12 -12Q8 -8 3 -12" fill="#397849" /></g>;
 }
 
-function ContainerFigure({ kind, count = 0, item = "epal", label, revealCount = false, embedded = false }) {
+function ContainerFigure({ kind, count = 0, item = "epal", label, revealCount = false, embedded = false, spaced = false }) {
   const visualCount = Math.max(0, Math.min(count, 5));
   const shape = figures[kind] || figures.bakul;
   const [shell, rim, well, stroke] = shape.colors;
-  const y = kind === "pinggan" ? -10 : -21;
+  const inBox = kind === "kotak";
+  const y = inBox ? -12 : kind === "pinggan" ? -10 : -21;
   const Box = embedded ? "span" : "figure";
   const Caption = embedded ? "span" : "figcaption";
   return (
@@ -77,16 +80,19 @@ function ContainerFigure({ kind, count = 0, item = "epal", label, revealCount = 
       {label && <Caption className="text-center text-sm font-bold text-[#14261D]">{label}</Caption>}
       <svg viewBox="0 0 160 118" className="w-full max-w-52" role="img"
         aria-label={visualCount ? kind + " berisi " + visualCount + " " + item : kind + " tanpa " + item}>
+        {inBox ? <OpenBoxInterior /> : <>
         <ellipse cx="80" cy="108" rx="56" ry="7" fill="#805744" opacity=".15" />
         <path d={shape.shell} fill={shell} stroke={stroke} strokeWidth="2.6" strokeLinejoin="round" />
         <path d={shape.detail} fill="none" stroke={stroke} strokeWidth="1.3" opacity=".40" strokeLinecap="round" />
         <path d={shape.rim} fill={rim} stroke={stroke} strokeWidth="2.5" strokeLinejoin="round" />
         <path d={shape.well} fill={well} stroke={stroke} strokeOpacity=".44" strokeWidth="1.4" />
+        </>}
         {visualCount > 0 && <g transform={"translate(0 " + y + ")"}>
           {Array.from({ length: visualCount }, (_, index) =>
-            <ObjectIcon key={index} item={item} x={80 + (index - (visualCount - 1) / 2) * 22} />
+            <ObjectIcon key={index} item={item} inBox={inBox} x={80 + (index - (visualCount - 1) / 2) * (inBox ? (visualCount > 4 ? 21 : 27) : spaced ? 25 : 22)} />
           )}
         </g>}
+        {inBox && <OpenBoxFront />}
       </svg>
       {revealCount && <span className="text-center text-base font-bold">{count} {item === "pensel" ? "batang" : "biji"} {item}</span>}
     </Box>
@@ -152,9 +158,9 @@ function Guide({ title, cue, clip, spoken = cue, autoSpeak = false, children }) 
   );
 }
 
-function WorkedGuide({ guide, muted, versionId }) {
+function WorkedGuide({ guide, muted, versionId, inline = false }) {
   const manifest = useContext(SukuSavedAudio);
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(inline);
   const [activeStep, setActiveStep] = useState(null);
   const [voiceUnavailable, setVoiceUnavailable] = useState(false);
   const playableGuide = useMemo(() => {
@@ -174,18 +180,8 @@ function WorkedGuide({ guide, muted, versionId }) {
     };
   }, [open, muted, playableGuide, manifest]);
 
-  return (
-    <details className="rounded-xl border border-[#DCE5DF] p-3" onToggle={event => {
-      const isOpen = event.currentTarget.open;
-      if (!isOpen) {
-        setActiveStep(null);
-        setVoiceUnavailable(false);
-      }
-      setOpen(isOpen);
-    }}>
-      <summary className="cursor-pointer font-semibold" onClick={event => {
-        if (!muted && playableGuide && !event.currentTarget.parentElement.open) unlockSukuPenyuAudio();
-      }}>{playableGuide ? "Jom kenal sifar dengan Suku Penyu" : "Panduan langkah demi langkah"}</summary>
+  const steps = (
+    <>
       <ol aria-label="Langkah mengenal sifar" className="ml-5 list-decimal space-y-1 pt-2">
         {guide.steps.map((step, index) => {
           const current = !muted && activeStep === index;
@@ -199,6 +195,26 @@ function WorkedGuide({ guide, muted, versionId }) {
       {voiceUnavailable && !muted && <p role="status" className="mt-2 text-sm text-[#405A4D]">
         Suara Suku belum tersedia. Kamu masih boleh ikut langkah di atas.
       </p>}
+    </>
+  );
+  if (inline) return <section className="rounded-xl border border-emerald-100 p-3">
+    <h4 className="font-semibold">Jom semak dengan Suku Penyu</h4>
+    {steps}
+  </section>;
+
+  return (
+    <details className="rounded-xl border border-[#DCE5DF] p-3" onToggle={event => {
+      const isOpen = event.currentTarget.open;
+      if (!isOpen) {
+        setActiveStep(null);
+        setVoiceUnavailable(false);
+      }
+      setOpen(isOpen);
+    }}>
+      <summary className="cursor-pointer font-semibold" onClick={event => {
+        if (!muted && playableGuide && !event.currentTarget.parentElement.open) unlockSukuPenyuAudio();
+      }}>{playableGuide ? "Jom kenal sifar dengan Suku Penyu" : "Panduan langkah demi langkah"}</summary>
+      {steps}
     </details>
   );
 }
@@ -219,6 +235,34 @@ function QuizVisual({ kind }) {
   </div>;
   if (!kind) return null;
   return <ContainerFigure kind={kind === "box" ? "kotak" : "mangkuk"} item={kind === "box" ? "pensel" : "buah"} />;
+}
+
+function ReviewedBasketComparison() {
+  const [revealed, setRevealed] = useState(false);
+  return (
+    <div className="space-y-3">
+      <div className="grid grid-cols-2 gap-3">
+        {KENALI_SIFAR_STORY.objects.map(obj => (
+          <ContainerFigure key={obj.owner} kind="bakul" label={obj.owner} count={obj.count} revealCount={revealed} spaced />
+        ))}
+      </div>
+      {revealed ? <p role="status" className="font-semibold">Tiada epal dalam bakul Adam. Bilangannya sifar.</p> :
+        <Button type="button" variant="outline" className={largeButton} onClick={() => setRevealed(true)}>Lihat bilangan epal</Button>}
+    </div>
+  );
+}
+
+function ReviewedZeroSymbol() {
+  return (
+    <div className="grid grid-cols-2 items-center gap-3">
+      <ContainerFigure kind="bakul" item="epal" count={0} label="Bakul Adam" />
+      <div className="rounded-xl bg-emerald-50 p-3 text-center text-emerald-950">
+        <strong className="text-5xl leading-none">0</strong>
+        <p className="mt-2 font-bold">sifar</p>
+        <p className="text-sm">0 biji epal</p>
+      </div>
+    </div>
+  );
 }
 
 function PublishedConceptVisual({ index, conceptCard }) {
@@ -295,6 +339,7 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
   const [quizChoice, setQuizChoice] = useState(null);
   const quizSolved = useRef(false);
   const quizHeadingRef = useRef(null);
+  const cardConfetti = useRef(null);
   const [answers, setAnswers] = useState({});
   const [results, setResults] = useState({});
   const [finished, setFinished] = useState(false);
@@ -309,7 +354,10 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
   const flashcards = published?.flashcards || ZERO_FLASHCARDS;
   const conceptCard = published?.concepts?.[concept];
   const workedGuide = useMemo(() => getKenaliSifarWorkedGuide(conceptCard), [conceptCard]);
+  const reviewedTeroka = Boolean(published?.terokaRevision);
   const openingText = published?.opening?.text || KENALI_SIFAR_STORY.text;
+  const guidedMission = Boolean(published?.opening?.guided);
+  const missionGuide = published?.opening?.guide || openingGuide;
   const openingQuestion = published?.opening?.question || KENALI_SIFAR_STORY.question;
   const question = questions[quizIndex];
   const score = results[round];
@@ -327,6 +375,11 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
   const expectedPracticeAnswer = quantitativePractice ? String(practice.count) : practice.count === 0 ? "empty" : "full";
   const correctPractice = practiceChoice === expectedPracticeAnswer;
   const canContinue = [checkedOpening && !clue, concept === 3, practiceDone, true, false][stage];
+
+  // Clear the old burst before the next card is painted, including a manual skip.
+  useLayoutEffect(() => () => cardConfetti.current?.reset(), [
+    stage, concept, practiceIndex, practiceDone, flash, round, quizIndex, score, finished,
+  ]);
 
   useEffect(() => {
     if (moved.current) {
@@ -409,11 +462,12 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
       // Same confetti engine and palette as StudyQuest's end-of-lesson celebration.
       // One short burst is enough for a single correct answer.
       try {
-        void confetti({
-          particleCount: 85,
+        cardConfetti.current ??= confetti.create(undefined, { resize: true, disableForReducedMotion: true });
+        void cardConfetti.current({
+          particleCount: 45,
           spread: 88,
           startVelocity: 36,
-          ticks: 115,
+          ticks: 52,
           scalar: 0.92,
           origin: { x: 0.5, y: 0.7 },
           colors: ["#fbbf24", "#f97316", "#ec4899", "#8b5cf6", "#22c55e", "#3b82f6"],
@@ -458,7 +512,7 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
     goTo(stage + 1);
   };
   const speakOpening = () => {
-    void playSukuPenyuClip("mission", "Hai, adik! " + openingGuide + " " + openingText + " " + openingQuestion, undefined, manifest);
+    void playSukuPenyuClip(guidedMission ? "published-" + savedVersionId + "-mission-r2" : "mission", "Hai, adik! " + missionGuide + " " + openingText + " " + openingQuestion, undefined, manifest);
   };
   const startJourney = () => {
     if (startedRef.current) return;
@@ -631,11 +685,11 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
         <img className="block h-auto w-full rounded-2xl" src={storybook} width="1200" height="800"
           alt="Dua bakul di atas meja. Di kiri, bakul Aina dengan lima epal merah. Di kanan, dasar anyaman bakul Adam kelihatan." />
         <Guide title="Misi di beranda"
-          cue={"Hai, " + studentName + "! " + openingGuide + " " + openingText}>
+          cue={"Hai, " + studentName + "! " + missionGuide + " " + openingText}>
           {published?.objective && <p className="rounded-xl bg-[#F4F6F0] p-3 text-sm"><strong>Matlamat hari ini:</strong> {published.objective}</p>}
           <p className="text-lg font-bold">{openingQuestion}</p>
-          {!checkedOpening && <div className="grid grid-cols-3 gap-2" role="group" aria-label="Pilih bilangan epal Adam">
-            {[1, 0, 5].map(value => <Option key={value} label={String(value)} selected={openingAnswer === value} onClick={() => chooseOpening(value)} />)}
+          {!checkedOpening && <div className="grid grid-cols-3 gap-2" role="group" aria-label={openingQuestion}>
+            {(guidedMission ? [1,0] : [1,0,5]).map(value => <Option key={value} label={guidedMission ? (value ? "Ada epal" : "Tiada epal") : String(value)} selected={openingAnswer === value} onClick={() => chooseOpening(value)} />)}
           </div>}
           {clue && <p role="status" className="rounded-xl bg-[#FFF1D8] p-3">Cuba lagi. Lihat bakul Adam di sebelah kanan. Ada epal di dalamnya?</p>}
           {checkedOpening && <div className="space-y-3 rounded-xl bg-[#EEF6EE] p-3">
@@ -650,8 +704,8 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
 
       {stage === 1 && conceptCard && <Guide title={conceptCard.title} clip={"published-" + published.versionId + "-concept-" + concept}
         autoSpeak={autoNarration} cue={conceptCard.text}>
-        {isPencilBoxCard(concept, conceptCard) ? (
-          <PencilBoxActivity key={published.versionId + "-concrete-pencils"}
+        {(reviewedTeroka && concept === 0) || isPencilBoxCard(concept, conceptCard) ? (
+          <PencilBoxActivity key={published.versionId + "-concrete-pencils"} reviewed={reviewedTeroka}
             onReset={() => {
               if (getTeacherVoiceState().activeId === "kenali-sifar-pilot-practice-feedback-empty") stopTeacherVoice();
             }}
@@ -660,8 +714,14 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
               unlockSukuPenyuAudio();
               void playSukuPenyuClip("practice-feedback-empty", "", undefined, manifest);
             }} />
-        ) : <PublishedConceptVisual index={concept} conceptCard={conceptCard} />}
-        {workedGuide && <WorkedGuide key={published.versionId + "-" + concept} guide={workedGuide} muted={feedbackMuted} versionId={published.versionId} />}
+        ) : reviewedTeroka && concept === 1 ? <ReviewedBasketComparison /> :
+          reviewedTeroka && concept === 2 ? <ReviewedZeroSymbol /> :
+          reviewedTeroka && concept === 3 ? <EmptyBowlCheck key={published.versionId}
+            figure={<ContainerFigure kind="mangkuk" item="guli" count={0} label="Mangkuk" />}
+            onReveal={() => { if (!feedbackMuted) unlockSukuPenyuAudio(); }}>
+            {workedGuide && <WorkedGuide guide={workedGuide} muted={feedbackMuted} versionId={published.versionId} inline />}
+          </EmptyBowlCheck> : <PublishedConceptVisual index={concept} conceptCard={conceptCard} />}
+        {workedGuide && !reviewedTeroka && <WorkedGuide key={published.versionId + "-" + concept} guide={workedGuide} muted={feedbackMuted} versionId={published.versionId} />}
         {concept < 3 && <Button type="button" className={primary} onClick={() => { stopTeacherVoice(); setConcept(concept + 1); }}>Seterusnya</Button>}
       </Guide>}
       {stage === 1 && !published && <Guide title={["1. Lihat bekas", "2. Lihat rajah", "3. Kenali simbol", "Contoh baharu: Kotak pensel"][concept]}
@@ -687,7 +747,7 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
       </Guide>}
 
       {stage === 2 && <Guide title={quantitativePractice ? "Pilih nombor" : "Cari isi bekas"} clip={quantitativePractice ? "practice-number" : "practice"} autoSpeak={autoNarration && !practiceDone && practiceChoice === null}
-        cue={quantitativePractice ? "Lihat mangkuk. Berapa biji epal di dalamnya? Ketik satu nombor." : "Lihat gambar. Tekan Ada isi atau Tiada isi."}>
+        cue={quantitativePractice ? "Lihat mangkuk. Berapa biji epal di dalamnya? Ketik satu nombor." : practice.showIllustration === false ? "Baca kad. Tekan Ada isi atau Tiada isi." : "Lihat gambar. Tekan Ada isi atau Tiada isi."}>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p ref={practiceHeadingRef} tabIndex={-1} className="whitespace-nowrap text-sm font-semibold">
             {practiceDone ? "Latihan selesai" : "Kad " + (practiceIndex + 1) + " daripada " + practiceCards.length}
@@ -709,7 +769,7 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
         </div>}
         {practiceChoice !== null && <p role="status" className={"rounded-xl p-3 " + (correctPractice ? "bg-[#EEF6EE]" : "bg-[#FFF1D8]")}>
           {correctPractice && <Sparkles aria-hidden="true" className="mr-2 inline h-4 w-4 text-[#85520C] motion-safe:animate-[bounce_0.55s_ease-out_1]" />}
-          {correctPractice ? (practice.count === 0 ? "Betul. Bekas masih ada, tetapi bilangannya 0." : "Betul. Ada " + practice.item + " di dalam bekas.") : "Cuba lagi. Perhatikan apa yang ada di dalam bekas."}
+          {correctPractice ? (practice.count === 0 ? (practice.showIllustration === false ? "Betul. Bekas masih ada, tetapi tiada isi." : "Betul. " + practice.container[0].toUpperCase() + practice.container.slice(1) + " masih ada. Tiada " + practice.item + " di dalamnya.") : (practice.showIllustration === false ? "Betul. Ada isi." : "Betul. Bekas ini ada " + practice.item + ".")) : "Cuba lagi. Perhatikan apa yang ada di dalam bekas."}
         </p>}
         {correctPractice && !practiceDone && <Button type="button" className={primary} onClick={() => {
           feedbackEpoch.current++;
@@ -724,7 +784,7 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
       </Guide>}
 
       {stage === 3 && <>
-        <Guide title="Ingat tiga perkara" cue={published ? recapSpeech : reveal}>
+        <Guide title="Ingat: bekas dan isi" cue={published ? recapSpeech : reveal}>
           <ContainerFigure kind="bakul" label="Bakul masih ada" revealCount />
         </Guide>
         <section className={card + " space-y-3"}>
@@ -741,9 +801,9 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
               style={{ transformStyle: "preserve-3d", transform: flipped ? "rotateY(180deg)" : "rotateY(0deg)" }}>
               <span aria-hidden={flipped} className="col-start-1 row-start-1 flex flex-col items-center justify-center gap-3 rounded-2xl border border-[#CEDFD2] bg-[#FFFDF6] p-4"
                 style={{ backfaceVisibility: "hidden" }}>
-                {published ? <strong className="text-xl text-[#0F5132]">{flashcards[flash].symbol}</strong> : <ContainerFigure kind={flashcards[flash].visual} item={flash === 1 ? "pensel" : "epal"} embedded />}
+                {flashcards[flash].visual?.type === "zero_container" ? <ContainerFigure kind={flashcards[flash].visual.container} count={flashcards[flash].visual.count} item={flashcards[flash].visual.item} embedded spaced /> : published ? <strong className="text-xl text-[#0F5132]">{flashcards[flash].symbol}</strong> : <ContainerFigure kind={flashcards[flash].visual} item={flash === 1 ? "pensel" : "epal"} embedded />}
                 <span className="text-center text-lg font-bold">{flashcards[flash].prompt}</span>
-                <span className="inline-flex items-center gap-2 rounded-full bg-[#EAF2E8] px-3 py-2 text-sm font-semibold text-[#0F5132]"><RotateCcw className="size-4" aria-hidden="true" /> Ketik gambar untuk terbalik</span>
+                <span className="inline-flex items-center gap-2 rounded-full bg-[#EAF2E8] px-3 py-2 text-sm font-semibold text-[#0F5132]"><RotateCcw className="size-4" aria-hidden="true" /> Ketik kad untuk lihat jawapan</span>
               </span>
               <span aria-hidden={!flipped} className="col-start-1 row-start-1 flex flex-col items-center justify-center gap-3 rounded-2xl border border-[#A9CFB7] bg-[#E6F7E9] p-6 text-center"
                 style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}>
@@ -768,14 +828,14 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
           <h3 ref={quizHeadingRef} tabIndex={-1} className="text-lg font-bold">{question.prompt}</h3>
           {autoNarration && quizChoice === null && quizVoiceClip && <SukuAuto key={quizVoiceClip} clip={quizVoiceClip}
             text={zeroQuizVoiceText(question.prompt, question.choices)} />}
-          {published ? (question.visual && <MathVisualDiagram visual={question.visual} />) : <QuizVisual kind={question.picture} />}
+          {question.visual?.type === "zero_container" ? <ContainerFigure kind={question.visual.container} count={question.visual.count} item={question.visual.item} spaced /> : published ? (question.visual && <MathVisualDiagram visual={question.visual} />) : <QuizVisual kind={question.picture} />}
           <div className="grid gap-2" role="group" aria-label="Pilihan jawapan">
             {question.choices.map((option, index) =>
               <Option key={option} label={option} selected={quizChoice === index} disabled={quizCorrect}
                 onClick={() => chooseQuiz(index)} />)}
           </div>
           {quizChoice !== null && <p role="status" className={"rounded-xl p-3 " + (quizCorrect ? "bg-[#E6F7E9]" : "bg-[#FFF1D8]")}>
-            {quizCorrect ? "Betul! " + question.feedback : "Cuba lagi. Baca soalan sekali lagi. Fikirkan maksud sifar."}
+            {quizCorrect ? "Betul! " + question.feedback : (question.hint || "Cuba lagi. Lihat apa yang soalan minta kamu kira.")}
           </p>}
           {round === "practice" && <Button type="button" variant="outline" className={audioControl} onClick={finish}>Tamat tanpa habiskan bonus</Button>}
         </section>}

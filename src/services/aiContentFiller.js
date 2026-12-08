@@ -1,3 +1,5 @@
+import { ZERO_CAPSTONE, ZERO_PRACTICE_R2, ZERO_FLASH_R2, ZERO_SUMMARY, ZERO_MISSION_QUESTION, ZERO_QUESTIONS_R2 } from "../../base44/shared/kenaliSifarLessonReview.mjs";
+import { KENALI_SIFAR_TEROKA } from "../../base44/shared/kenaliSifarTerokaReview.mjs";
 import { validateKenaliSifarDraft, validateKenaliSifarQuestionBank } from "../lib/kenaliSifarDraftValidation.js";
 import { normalizeKenaliSifarPracticeSeed } from "../lib/kenaliSifarPublishedJourney.js";
 // src/services/aiContentFiller.js
@@ -423,13 +425,7 @@ function buildKenaliSifarContentPrompt(metadata) {
     quiz: {
       questions: [
         {
-          stem: "Soalan pengukuhan utama 1 yang boleh dijawab daripada teks sahaja.",
-          visual: null,
-          options: ["Pilihan 1", "Pilihan 2", "Pilihan 3", "Pilihan 4"],
-          correct_index: 0,
-          explanation: "Satu ayat maklum balas pendek mesra Tahun 1.",
-          round: "core",
-          misconception_tag: "isi_vs_bekas"
+          ...ZERO_QUESTIONS_R2[0]
         }
       ]
     },
@@ -449,10 +445,11 @@ function buildKenaliSifarContentPrompt(metadata) {
     "KAD ARAHAN: KENALI SIFAR — MATEMATIK TAHUN 1 (KSSR Semakan).",
     "SK 1.2 Nilai Nombor. Rujukan SP 1.2.1 Menamakan nombor hingga 100; fokus subtopik ini sahaja ialah menerangkan sifar sebagai tiada objek. Ini ialah latihan ingatan, BUKAN penilaian TP. Jangan sebut markah TP, XP atau syiling bonus.",
     getKenaliSifarStoryPrompt(),
+    "Untuk paparan Misi: " + ZERO_MISSION_QUESTION + " Nota Teroka, latihan Cuba dan kad imbas menggunakan rangka visual yang disemak guru. Tumpukan pada bank soalan yang membezakan isi dan bekas.",
     "Guna ayat pendek Bahasa Melayu Malaysia yang sesuai untuk murid Tahun 1 (maksimum 1-2 ayat pendek, 8-12 patah perkataan seayat, tiada perkataan Indonesia seperti apel/keranjang/bisa/kalian), satu tindakan setiap arahan. Jangan masukkan operasi aritmetik atau nilai tempat. Bezakan 'bakul kosong' (keadaan bekas) daripada 'sifar epal' (bilangan isi). Sebelum murid mencuba, jangan beri angka, kapsyen atau narasi yang menjawab soalan. Gunakan 0 dalam penerangan dan 'sifar' dalam audio penerangan.",
     "Konkrit: gunakan objek sebenar jika ada, atau pemerhatian dua bekas yang ditunjukkan. Bergambar: sambungkan dengan adegan yang sama selepas murid mencuba. Abstrak: kaitkan tiada isi dengan simbol 0. Contoh berpandu guna satu konteks baharu. Betulkan salah faham 'satu bekas bermaksud satu objek'.",
     "Latihan: widget " + widgetType + ". Gunakan struktur seed_data dalam contoh. Untuk seret dan lepas, sediakan sekurang-kurangnya empat label item unik. Guna hanya kod kategori sifar dan ada_objek yang sama untuk items dan targets. Bezakan jenis bekas dan isinya; jangan gunakan nilai tempat.",
-    "WAJIB: quiz.questions MESTI mengandungi TEPAT 10 objek soalan unik yang sepadan dengan nota: 5 soalan pertama (indeks 0-4, round: \"core\") ialah Pengukuhan Utama, dan 5 soalan berikutnya (indeks 5-9, round: \"practice\") ialah soalan pilihan dalam Laluan Rahsia. Satu entri dalam contoh hanyalah format, BUKAN jumlah! JANGAN berhenti pada 2 atau 3 soalan. Ini latihan ingatan, bukan penilaian TP. Pelbagaikan mengenal bekas tanpa isi, memadankan keadaan itu dengan simbol 0, membezakan bekas dengan isi, dan menggunakan konsep pada bekas baharu. Setiap soalan mesti cukup maklumat dalam teks, mempunyai empat pilihan berbeza (tiada pilihan berulang), satu jawapan betul (correct_index integer 0 hingga 3), dan explanation satu ayat maklum balas pendek Bahasa Melayu sesuai untuk Tahun 1. Pelbagaikan kedudukan jawapan dan elakkan soalan yang sama dengan hanya menukar nama. Guna quiz.questions[].visual: null.",
+    "WAJIB: quiz.questions MESTI mengandungi TEPAT 10 objek soalan unik yang sepadan dengan nota: 5 soalan pertama (indeks 0-4, round: \"core\") ialah Pengukuhan Utama, dan 5 soalan berikutnya (indeks 5-9, round: \"practice\") ialah soalan pilihan dalam Laluan Rahsia. Satu entri dalam contoh hanyalah format, BUKAN jumlah! JANGAN berhenti pada 2 atau 3 soalan. Ini latihan ingatan, bukan penilaian TP. Pelbagaikan mengenal bekas tanpa isi, memadankan keadaan itu dengan simbol 0, membezakan bekas dengan isi, dan menggunakan konsep pada bekas baharu. Setiap soalan mesti cukup maklumat dalam teks, mempunyai empat pilihan berbeza (tiada pilihan berulang), satu jawapan betul (correct_index integer 0 hingga 3), dan explanation satu ayat maklum balas pendek Bahasa Melayu sesuai untuk Tahun 1. Pelbagaikan kedudukan jawapan dan elakkan soalan yang sama dengan hanya menukar nama. Tiga soalan teras WAJIB menggunakan rajah berstruktur: isi sifar, satu bekas kosong, dan isi bukan sifar. Bentuk visual {type:zero_container,container:bakul/kotak/mangkuk/pinggan,item:epal/pensel/guli/biskut/buku/pemadam,count:0..5,target:isi/bekas}. Bagi rajah, beri pilihan jawapan dalam bentuk angka teks. Jawapan bagi target bekas ialah 1, bagi isi ialah count. Untuk soalan teks guna visual:null. Isi hint dengan petunjuk khusus tanpa membocorkan jawapan.",
     "Rumusan: tepat 3 isi pendek, 3 posterCards, 3 flashcardVisuals sepadan dengan tepat 3 flashcards. Bezakan bekas, isi, dan simbol 0. Jangan dakwa murid sudah menguasai TP atau mendapat XP/syiling bonus.",
     "Pulangkan satu objek JSON sah, tanpa Markdown. Contoh struktur di bawah menunjukkan satu entri bagi setiap tatasusunan; isi jumlah sebenar (tepat 10 soalan, 3 kad imbas, 3 rumusan) mengikut arahan. Ganti semua teks contoh generik dengan kandungan sebenar. Jangan reka fail, URL gambar atau kod banner.",
     JSON.stringify(schema, null, 2),
@@ -1545,7 +1542,8 @@ function mergeContentIntoShell(shell, aiContent) {
         const stemText = String(q.stem || q.question || "").trim();
         return {
           stem: stemText,
-          visual: fixedKenaliSifar ? null : syncVisualWithText(stemText, sanitizeVisualObject(q.visual)),
+          visual: fixedKenaliSifar ? (q.visual ?? null) : syncVisualWithText(stemText, sanitizeVisualObject(q.visual)),
+          ...(fixedKenaliSifar ? {hint:String(q.hint || "").trim()} : {}),
           options: opts,
           correct_index: safeIdx,
           explanation: String(q.explanation || "").trim(),
@@ -1590,6 +1588,16 @@ function mergeContentIntoShell(shell, aiContent) {
     filled.blocks[7].content.badge_name = String(aiContent.celebration.badge_name || "").trim();
   }
 
+  if (fixedKenaliSifar) {
+    filled.blocks[0].content.zero_revision = ZERO_CAPSTONE;
+    filled.blocks[1].content.i_can_statement = "Saya boleh kenal angka 0 dan bezakan bekas dengan isinya.";
+    const {example,...concept} = KENALI_SIFAR_TEROKA;
+    Object.assign(filled.blocks[2].content, structuredClone(concept));
+    Object.assign(filled.blocks[3].content, structuredClone(example));
+    Object.assign(filled.blocks[4].content, structuredClone(ZERO_PRACTICE_R2));
+    Object.assign(filled.blocks[6].content, {summary_points:[...ZERO_SUMMARY],flashcards:structuredClone(ZERO_FLASH_R2),
+      memory_tip:"Jika tiada benda yang kita kira, bilangannya sifar."});
+  }
   return filled;
 }
 
@@ -1980,14 +1988,15 @@ export async function regenerateKenaliSifarQuestionBankOnly(lesson, diagnostics 
         : buildKenaliSifarQuizRepairPrompt(lastErrors.slice(0, 6).join(" "));
     const generated = await callLLMForContent(metadata, repairPrompt);
     const rawQuestions = generated?.content?.quiz?.questions;
-    const check = validateKenaliSifarQuestionBank(rawQuestions);
+    const check = validateKenaliSifarQuestionBank(rawQuestions, { revised:true });
     if (check.valid) {
       const updated = JSON.parse(JSON.stringify(lesson));
       const quizIdx = updated.blocks.findIndex((b) => b?.block_type === "KNOWLEDGE_CHECK");
       if (quizIdx === -1) throw new Error("Blok KNOWLEDGE_CHECK tidak dijumpai dalam draf.");
       const normalizedQuestions = rawQuestions.map((q, idx) => ({
         stem: String(q.stem || q.question || "").trim(),
-        visual: null,
+        visual: q.visual ?? null,
+        hint: String(q.hint || "").trim(),
         options: q.options.map((o) => String(o).trim()),
         correct_index: Number(q.correct_index),
         explanation: String(q.explanation || "").trim(),
@@ -2023,8 +2032,8 @@ function buildKenaliSifarQuizRepairPrompt(diagnostics) {
   return [
     "TUGAS RINGKAS: baiki bank soalan Kenali Sifar sahaja untuk Matematik Tahun 1, SP 1.2.1.",
     "Pulangkan hanya satu objek JSON berbentuk {\"quiz\":{\"questions\":[...]}}. questions MESTI mengandungi TEPAT 10 soalan lengkap: 5 soalan pertama (round: \"core\") ialah Pengukuhan Utama, dan 5 soalan berikutnya (round: \"practice\") ialah soalan pilihan dalam Laluan Rahsia. Jangan jana semula kisah, nota, latihan, atau rumusan.",
-    "Ini ialah latihan ingatan, BUKAN penilaian TP. Setiap soalan menggunakan stem, visual (null), options (empat teks berbeza), correct_index (integer 0–3), explanation (satu ayat maklum balas pendek Bahasa Melayu sesuai untuk Tahun 1), round (\"core\" atau \"practice\"), dan misconception_tag.",
-    "Gunakan ayat ringkas Bahasa Melayu Malaysia. Soalan mesti boleh dijawab daripada teks sahaja. Uji 0/sifar sebagai tiada objek di dalam bekas yang masih wujud; bezakan bilangannya daripada bilangan bekas. Pelbagaikan tempat, cara soalan dan kedudukan jawapan; jangan sekadar tukar nama. Jangan guna operasi aritmetik, nilai tempat, gambar, tuntutan TP, XP, syiling bonus, atau teks contoh.",
+    "Ini ialah latihan ingatan, BUKAN penilaian TP. Setiap soalan menggunakan stem, visual (rajah berstruktur atau null), hint (petunjuk), options (empat teks berbeza), correct_index (integer 0–3), explanation (satu ayat maklum balas pendek Bahasa Melayu sesuai untuk Tahun 1), round (\"core\" atau \"practice\"), dan misconception_tag.",
+    "Gunakan ayat ringkas Bahasa Melayu Malaysia. Tiga soalan teras WAJIB menggunakan rajah berstruktur: isi sifar, satu bekas kosong, dan isi bukan sifar. Bentuk visual {type:zero_container,container:bakul/kotak/mangkuk/pinggan,item:epal/pensel/guli/biskut/buku/pemadam,count:0..5,target:isi/bekas}. Bagi rajah, beri pilihan jawapan dalam bentuk angka teks. Jawapan bagi target bekas ialah 1, bagi isi ialah count. Untuk soalan teks guna visual:null. Isi hint dengan petunjuk khusus tanpa membocorkan jawapan. Jangan guna operasi, nilai tempat, gambar bebas, TP, XP atau syiling bonus.",
     "Jika menggunakan adegan asal, Aina ada 5 epal merah di dalam bakul kirinya dan bakul Adam di kanan tiada epal. Jangan kelirukan isi dan bekas.",
     "Baiki isu penghasilan sebelum ini: " + diagnostics
   ].join("\n");

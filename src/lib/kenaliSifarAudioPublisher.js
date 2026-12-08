@@ -1,3 +1,5 @@
+import { reviewKenaliSifarLesson } from "../../base44/shared/kenaliSifarLessonReview.mjs";
+import { reviewKenaliSifarTeroka } from "../../base44/shared/kenaliSifarTerokaReview.mjs";
 import {
   audioBlockPayload, readZeroAudioManifest, validZeroAudioAsset, zeroAudioPlan, ZERO_AUDIO_STATIC,
 } from "../../base44/shared/kenaliSifarAudioPlan.mjs";
@@ -18,14 +20,16 @@ function summarizeAudio(blocks, plan, manifest, appId) {
         savedKeys.has(key) ? "saved" : manifest[key] ? "stale" : "missing" };
     }),
   });
-  const practice = block("INTERACTIVE_PRACTICE")?.seed_data?.items;
-  const flashes = block("KEY_TAKEAWAY")?.flashcards || [];
-  const quiz = block("KNOWLEDGE_CHECK")?.questions || [];
+  const {revision} = reviewKenaliSifarTeroka(block("CONCEPT_CPA"),block("WORKED_EXAMPLE"));
+  const copy = reviewKenaliSifarLesson({story:block("STORY_HOOK"),practice:block("INTERACTIVE_PRACTICE"),recap:block("KEY_TAKEAWAY"),quiz:block("KNOWLEDGE_CHECK"),terokaRevision:revision});
+  const practice = copy.practice?.seed_data?.items;
+  const flashes = copy.recap?.flashcards || [];
+  const quiz = copy.quiz?.questions || [];
   const quizRows = quiz.map((q, i) => row("question-" + i, "Soalan " + (i % 5 + 1) + " · " + (q.stem || q.question || ""), [
     ["quiz-" + i, "Soalan dan pilihan jawapan"], ["quiz-" + i + "-feedback", "Penerangan jawapan betul"],
   ]));
   const groups = [
-    { title: "Misi", rows: [row("mission", "Kad pembukaan", [["mission","Cerita dan soalan"],["mission-result","Jawapan betul"],["mission-retry","Cuba lagi"]])] },
+    { title: "Misi", rows: [row("mission", "Kad pembukaan", [[keys.includes("mission-r2") ? "mission-r2" : "mission","Cerita dan soalan"],["mission-result","Jawapan betul"],["mission-retry","Cuba lagi"]])] },
     { title: "Teroka", rows: [
       ...["Konkrit","Bergambar","Abstrak","Contoh berpandu"].map((label, i) => row("concept-" + i,label,[["concept-" + i,"Bacaan kad"]])),
       ...keys.filter(key => /^worked-step-\d+$/.test(key)).map(key => row(key,"Langkah " + key.split("-").pop(),[[key,"Bacaan langkah"]])),
