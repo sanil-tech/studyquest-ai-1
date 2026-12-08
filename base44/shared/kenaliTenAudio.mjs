@@ -10,8 +10,8 @@ export const TEN_COPY = {
   practice: "Kira guli satu demi satu. Kemudian pilih angka yang menunjukkan jumlah guli.",
   retry: "Cuba lagi. Ambil masa dan lihat soalan sekali lagi.",
   "practice-retry": "Cuba lagi. Tunjuk setiap guli semasa membilang.",
-  recap: "Tunjuk satu guli untuk setiap nombor yang disebut. Nombor terakhir ialah jumlah semuanya. Berapa biji guli pada kad ini? Ketik kad untuk lihat jawapan.",
-  "flash-front": "Berapa biji guli? Ketik kad untuk lihat dan dengar jawapan.",
+  recap: "Tunjuk satu guli untuk setiap nombor yang disebut. Nombor terakhir ialah jumlah semuanya. Berapa biji guli? Ketik guli untuk menanda. Sebut jumlahnya, kemudian tekan Semak jumlah.",
+  "flash-front": "Berapa biji guli? Ketik guli untuk menanda. Sebut jumlahnya, kemudian tekan Semak jumlah.",
   bonus: "Syabas! Lima soalan sudah selesai. Kamu boleh tamat atau cuba Laluan Rahsia.",
   finish: "Syabas! Kamu sudah berlatih membilang dan menyebut nombor.",
 };
