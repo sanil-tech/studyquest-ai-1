@@ -27,6 +27,7 @@ import { useToast } from "@/components/ui/use-toast";
 import BrandMark from "@/components/BrandMark";
 import InteractiveLessonEditor from "@/components/admin/InteractiveLessonEditor";
 import LessonShellRenderer from "@/components/lesson/LessonShellRenderer";
+import KenaliAnggaranDraftPreview from "@/components/lesson/KenaliAnggaranDraftPreview";
 import {
   getTaxonomyYears,
   getTaxonomySubjects,
@@ -968,6 +969,8 @@ export default function AdminContentStudio() {
     return expandedTopics.has(topicNum);
   };
 
+  if (new URLSearchParams(window.location.search).get("draf") === "kenali-anggaran") return <KenaliAnggaranDraftPreview/>;
+
   return (
     <div className="min-h-screen bg-[#F7F8F4] text-[#10261F] flex flex-col">
       {/* Bar Atas Studio Pentadbir */}
@@ -984,6 +987,7 @@ export default function AdminContentStudio() {
           <BrandMark variant="light" size="sm" />
         </div>
 
+        <a href="/admin/content-studio?draf=kenali-anggaran" className="text-sm font-bold text-teal-900 underline">Draf Kenali Anggaran</a>
         <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-[#586D65]">
           <button
             type="button"
