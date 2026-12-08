@@ -2,6 +2,8 @@ import { isTenDraft } from "./studioSubtopicDraft.mjs";
 export const TEN_REVISION = "kenali-1-10-bilang-sebut-padan-r1";
 export const NUMBER_WORDS = ["","satu","dua","tiga","empat","lima","enam","tujuh","lapan","sembilan","sepuluh"];
 export const TEN_FOCUS = "Saya boleh membilang 1 hingga 10 dan memadankan jumlah dengan angka serta nama nombor.";
+// Visible learner mission; independent of persisted content and recorded scripts.
+export const TEN_MISSION_DISPLAY = "Aina dan Adam mahu tahu jumlah guli mereka. Jom kira guli satu demi satu dan sebut jumlahnya!";
 export const TEN_STORY = "Di dalam bilik, Aina dan Adam bermain guli. Mereka mahu tahu bilangan guli dalam setiap kumpulan.";
 const specs = [[3,"count"],[6,"word"],[8,"match"],[1,"match"],[10,"count"],[7,"scatter"],[2,"word"],[4,"match"],[5,"scatter"],[9,"match"]];
 const types=["STORY_HOOK","LEARNING_OBJECTIVE","CONCEPT_CPA","WORKED_EXAMPLE","INTERACTIVE_PRACTICE","KNOWLEDGE_CHECK","KEY_TAKEAWAY","MISSION_COMPLETE"];

@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { afterTenFeedback } from "@/lib/tenFeedbackAdvance.mjs";
 import storybook from "@/assets/images/story_guli_bakul_bilik_1796077480061.jpg";
-import { NUMBER_WORDS } from "../../../base44/shared/kenaliTenLearning.mjs";
+import { NUMBER_WORDS, TEN_FOCUS, TEN_MISSION_DISPLAY } from "../../../base44/shared/kenaliTenLearning.mjs";
 import { TEN_COPY, TEN_LABELS, tenAudioPlan, tenCountStep, tenQuestionPresentation } from "../../../base44/shared/kenaliTenAudio.mjs";
 import { validZeroAudioAsset } from "../../../base44/shared/kenaliSifarAudioPlan.mjs";
 
@@ -57,6 +57,7 @@ export default function KenaliTenJourney({lesson}) {
   const count=steps[step], example=step===0, done=marks.length===count;
   const q=bank[part*5+index], qc=q&&tenQuestionPresentation(q);
   const practiceCount=practiceCards[practice]?.count;
+  const flashCount=flashes[flash]?.count;
   const practiceCorrect=practice%3;
   const practiceOptions=[practiceCount-1,practiceCount+1].map(String);
   practiceOptions.splice(practiceCorrect,0,String(practiceCount));
@@ -131,7 +132,10 @@ export default function KenaliTenJourney({lesson}) {
       <button type="button" className={forward} onClick={()=>go(0,"mission")}>Mula pengembaraan</button></>}
     {stage===0&&<>
       <img src={storybook} alt="Aina dan Adam bermain guli." className="max-h-64 w-full rounded-2xl bg-teal-50 object-contain"/>
-      <p className="text-lg">{TEN_COPY.mission}</p>
+      <div className="space-y-1 rounded-xl border border-teal-200 bg-teal-50 p-3">
+        <p className="font-bold text-teal-900">Misi Suku Penyu</p>
+        <p className="text-lg">{TEN_MISSION_DISPLAY}</p>
+      </div>
       <button className={forward} onClick={()=>go(1,"demo")}>Lihat cara Suku membilang</button>
     </>}
     {stage===1&&<>
@@ -156,19 +160,25 @@ export default function KenaliTenJourney({lesson}) {
       <Marbles count={practiceCount} marks={marks} onMark={i=>practiceChoice!==practiceCorrect&&mark(i,false)}/>
       <Answers options={practiceOptions} selected={practiceChoice} correct={practiceCorrect} onSelect={i=>{setPracticeChoice(i);play(i===practiceCorrect?"correct-"+practiceCount:"practice-retry")}}/>
       {practiceChoice!==null&&<div role="status" className="rounded-2xl bg-teal-50 p-3">{practiceChoice===practiceCorrect?<><p>Betul! Ini jumlahnya.</p><NumberCard count={practiceCount}/></>:TEN_COPY["practice-retry"]}</div>}
-      {practiceChoice===practiceCorrect&&<button className={forward} onClick={()=>{setMarks([]);if(practice===practiceCards.length-1)go(3,"recap");else{setPractice(practice+1);setPracticeChoice(null);play("practice")}}}>{practice===practiceCards.length-1?"Buka kad imbas":"Kad seterusnya"}</button>}
+      {practiceChoice===practiceCorrect&&<button className={forward} onClick={()=>{setMarks([]);if(practice===practiceCards.length-1)go(3);else{setPractice(practice+1);setPracticeChoice(null);play("practice")}}}>{practice===practiceCards.length-1?"Buka kad imbas":"Kad seterusnya"}</button>}
     </>}
     {stage===3&&flashes[flash]&&<>
       <p className="font-bold text-teal-900">Kad {flash+1} daripada {flashes.length}</p>
-      <p className="text-lg">Berapa biji guli? Ketik kad untuk lihat jawapan.</p>
-      <button aria-pressed={flipped} aria-label={flipped?"Lihat gambar semula":"Pusing kad untuk lihat jawapan"} className={outline+" block w-full space-y-2 bg-teal-50 text-left motion-safe:transition-colors"}
-        onClick={()=>{setFlipped(!flipped);play(flipped?"flash-front":"total-"+flashes[flash].count)}}>
-        {flipped?<><span className="block">Jumlah guli</span><span className="block text-3xl">{flashes[flash].count} · {NUMBER_WORDS[flashes[flash].count]}</span><span className="block text-sm">Ketik untuk lihat gambar semula</span></>:
-        <span className="grid max-w-md grid-cols-5 gap-2 rounded-xl bg-white p-2" aria-label="Guli pada kad">{Array.from({length:flashes[flash].count},(_,i)=><span key={i} role="img" aria-label="Sebiji guli" className="mx-auto size-7 rounded-full border-2 border-teal-800 bg-teal-400"/>)}</span>}
-      </button>
-      <button className={forward} onClick={()=>{if(flash===flashes.length-1)go(4,"question-0");else{setFlash(flash+1);setFlipped(false);play("flash-front")}}}>{flash===flashes.length-1?"Mula latihan":"Kad seterusnya"}</button>
+      <p className="text-lg">{flipped?"Jumlah guli":"Berapa biji guli? Ketik guli untuk menandanya. Sebut jumlahnya."}</p>
+      {flipped?<div role="status" className="rounded-xl bg-teal-50 p-3"><NumberCard count={flashCount}/></div>:
+        <Marbles count={flashCount} marks={marks} onMark={i=>setMarks(v=>tenCountStep(v,i,flashCount,false))}/>}
+      <div className="flex flex-wrap gap-2">
+        <button type="button" aria-pressed={flipped} className={outline} onClick={()=>{
+          setFlipped(!flipped);
+          if(flipped)play();else play("total-"+flashCount);
+        }}>{flipped?"Lihat gambar semula":"Semak jumlah"}</button>
+        {flipped&&<button type="button" className={forward} onClick={()=>{
+          setMarks([]);if(flash===flashes.length-1)go(4,"question-0");
+          else{setFlash(flash+1);setFlipped(false);play()}
+        }}>{flash===flashes.length-1?"Mula latihan":"Kad seterusnya"}</button>}
+      </div>
     </>}
-    {stage===4&&(finished?<div role="status"><h3 className="text-xl font-bold">Pengembaraan selesai!</h3><p>{TEN_COPY.finish}</p></div>:result?<>
+    {stage===4&&(finished?<div role="status"><h3 className="text-xl font-bold">Pengembaraan selesai!</h3><p>{TEN_COPY.finish}</p><p>{data("LEARNING_OBJECTIVE").i_can_statement || TEN_FOCUS}</p></div>:result?<>
       <h3 className="text-xl font-bold">{part===0?"Lima soalan selesai!":"Laluan Rahsia selesai!"}</h3>
       {part===0&&<p>Mahukah kamu cuba lima soalan lagi? Kamu juga boleh tamat sekarang.</p>}
       <div className="flex flex-wrap gap-2">{part===0&&<button className={outline} onClick={()=>{setPart(1);setIndex(0);setChoice(null);setMarks([]);setResult(false);play("question-5")}}>Cuba Laluan Rahsia</button>}
