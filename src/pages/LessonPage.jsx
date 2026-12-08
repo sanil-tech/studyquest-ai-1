@@ -494,7 +494,16 @@ export default function LessonPage() {
             )}
           </div>
           {isKenaliTenPackage ? (
-            <KenaliTenJourney key={v2LessonData.lesson_version_id} lesson={v2LessonData} isPreview={isPreviewMode} />
+            <KenaliTenJourney key={v2LessonData.lesson_version_id} lesson={v2LessonData} isPreview={isPreviewMode}
+              onCoreComplete={isPreviewMode ? undefined : async (answers) => {
+                const childToken = getChildSessionToken();
+                if (!childToken) throw new Error("Log masuk melalui Portal Murid untuk menyimpan kemajuan.");
+                const { data } = await base44.functions.invoke("completeKenaliTenPractice", {
+                  child_session_token: childToken, lesson_version_id: v2LessonData.lesson_version_id,
+                  mode: "complete", answers,
+                });
+                if (data?.success !== true || data?.completed !== true) throw new Error("Kemajuan belum disimpan.");
+              }} />
           ) : <LessonShellRenderer
             lessonShell={v2LessonData}
             preferPublishedContent={isPublishedKenaliSifar}
