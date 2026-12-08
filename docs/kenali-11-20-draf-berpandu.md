@@ -20,3 +20,9 @@ Ini pratonton draf Admin Studio. Bukan nota untuk diterbitkan, tiada suara, kema
 - Pratonton: pintu masuk, sempadan 10, 13, dua kumpulan penuh bagi 20, latihan, empat kad imbas dan semua 5+5. Satu jawapan salah diuji: kekal pada soalan dan petunjuk dipaparkan.
 - 41 ujian automatik lulus. Satu janaan yang lulus bukan jaminan semua variasi akan lulus; jejak kadar lulus janaan pertama pada beberapa subtopik sebelum jadikan aturan ini standard seluruh sistem.
 - Tiada simpanan draf dalam pangkalan data, penjanaan suara, merge atau penerbitan.
+
+## Revisi Padan Bersama
+- Selepas Cuba Sendiri dan sebelum Kad Imbas. Murid melihat 13 guli (10 dan 3 lagi), kemudian mencuba memadankan “sebelas” dengan 11. Jawapan salah memberi petunjuk; jawapan betul membuka Kad Imbas.
+- Soalan teras bermula dengan 13 dan berakhir dengan 20. Arahan mengira menyebut kedua-dua bekas. Draf lama diminta jana semula, bukan dipaksa memakai susunan baharu.
+- Studio dan halaman murid menggunakan komponen serta pembaca pakej yang sama. Ujian laluan murid menggunakan profil pembangunan dan paket contoh berformat terbitan. Draf, identiti salah atau rajah/jawapan yang berubah ditolak; tiada ganjaran automatik.
+- Belum ada versi nyata diterbitkan. Sebelum terbit kepada murid, lengkapkan penyimpanan versi yang selamat dan uji sekali pakej yang benar-benar dimuat daripada Base44 dengan akaun murid ujian. Tiada audio dijana dalam revisi ini.

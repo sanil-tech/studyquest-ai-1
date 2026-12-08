@@ -1,5 +1,5 @@
 import KenaliTwentyJourney from "./lesson/KenaliTwentyJourney";
-import { isTwenty } from "../../base44/shared/kenaliTwentyLearning.mjs";
+import { isTwenty, readTwentyJourney } from "../../base44/shared/kenaliTwentyLearning.mjs";
 // src/components/AdminContentStudio.jsx
 // Studio Kandungan & Nota KSSR Bersepadu
 // Pustaka KSSR kini disusun mengikut Topik & Subtopik Matematik KSSR Semakan (Tahun 1 - Tahun 6),
@@ -958,7 +958,8 @@ export default function AdminContentStudio() {
   };
 
   const activeMeta = activeLesson?.meta || activeLesson?.metadata || {};
-  const isTwentyPreview = isTwenty(activeMeta) && activeLesson?.twenty_reviewed_format === true;
+  const isTwentyPreview = isTwenty(activeMeta);
+  const twentyJourney = useMemo(() => isTwentyPreview ? readTwentyJourney(activeLesson?.blocks) : null, [isTwentyPreview, activeLesson?.blocks]);
   const activePubKey =
     activeLesson?.subtopic_key ||
     (activeMeta.grade && activeMeta.topic && activeMeta.subtopic
@@ -1698,7 +1699,7 @@ export default function AdminContentStudio() {
                 </section>
               )}
 
-              {isTwentyPreview ? <KenaliTwentyJourney key={JSON.stringify(activeLesson.blocks[5]?.content?.questions)} lesson={activeLesson}/> : workspaceView === "editor" ? (
+              {isTwentyPreview ? (twentyJourney ? <KenaliTwentyJourney key={JSON.stringify(twentyJourney.blocks[5].content.questions)} lesson={twentyJourney}/> : <p role="status" className="rounded-xl border bg-white p-4">Draf lama belum mempunyai kad Padan Bersama. Pilih Jana Variasi AI untuk membuka versi baharu.</p>) : workspaceView === "editor" ? (
                 <InteractiveLessonEditor
                   lesson={activeLesson}
                   onChange={handleActiveLessonChange}
