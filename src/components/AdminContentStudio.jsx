@@ -27,6 +27,7 @@ import { useToast } from "@/components/ui/use-toast";
 import BrandMark from "@/components/BrandMark";
 import InteractiveLessonEditor from "@/components/admin/InteractiveLessonEditor";
 import LessonShellRenderer from "@/components/lesson/LessonShellRenderer";
+import PolaNomborDraftPreview from "@/components/lesson/PolaNomborDraftPreview";
 import {
   getTaxonomyYears,
   getTaxonomySubjects,
@@ -222,6 +223,7 @@ export default function AdminContentStudio() {
 
   const handleSelectSubtopic = (st) => {
     setSelectedSubtopicKey(st.key);
+    setShowPolaDraft(false);
     setShowLibraryPrompt(false);
     const cachedDraft = generatedBySubtopic[st.key];
     if (cachedDraft) {
@@ -565,6 +567,11 @@ export default function AdminContentStudio() {
     }
   };
 
+  const isPolaPreview = studioMode === "library" &&
+    selectedSubtopic?.subject === "Matematik" && selectedSubtopic?.year === "Tahun 1" &&
+    /^pola nombor$/i.test(selectedSubtopic?.subtopic_name || "") &&
+    /^1\.9\.[12]$/.test(selectedSubtopic?.sp_code || "");
+  const [showPolaDraft, setShowPolaDraft] = useState(false);
   const isZeroDraft = Boolean(activeLesson && isKenaliSifarStory(activeLesson.metadata || activeLesson.meta || {}, activeLesson.blocks?.find(b => b.block_type === "STORY_HOOK")?.content || {}));
   const zeroValidation = isZeroDraft ? validateKenaliSifarDraft(activeLesson) : null;
   const [regeneratingQuizOnly, setRegeneratingQuizOnly] = useState(false);
@@ -1024,7 +1031,7 @@ export default function AdminContentStudio() {
           <button
             type="button"
             onClick={handlePublishLesson}
-            disabled={isPublishing || savingDraftToDb || preparingZeroAudio || !activeLesson || (isZeroDraft && (!matchingZeroDraft || !savedDraftMeta?.audio?.complete || !savedDraftMeta?.approved))}
+            disabled={isPolaPreview || isPublishing || savingDraftToDb || preparingZeroAudio || !activeLesson || (isZeroDraft && (!matchingZeroDraft || !savedDraftMeta?.audio?.complete || !savedDraftMeta?.approved))}
             className="px-4 py-2 rounded-xl bg-[#133E30] hover:bg-[#1A5240] disabled:opacity-45 text-white text-xs font-semibold flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
           >
             {isPublishing ? (
@@ -1455,7 +1462,19 @@ export default function AdminContentStudio() {
                 </a>}
               </div>
             )}
-          {!activeLesson && studioMode === "library" && selectedSubtopic ? (
+          {isPolaPreview ? (
+            <div className="space-y-4">
+              <section className="rounded-2xl border border-emerald-200 bg-emerald-50 p-4">
+                <h2 className="font-bold">Pola Nombor · SP 1.9.1 dan 1.9.2</h2>
+                <p className="my-2 text-sm">Draf pratonton guru. Tidak diterbitkan kepada murid.</p>
+                <button type="button" className="min-h-11 rounded-xl bg-emerald-800 px-4 py-2 font-bold text-white"
+                  onClick={() => setShowPolaDraft(v => !v)}>
+                  {showPolaDraft ? "Tutup Draf Jejak Papan Tanda" : "Buka Draf Jejak Papan Tanda"}
+                </button>
+              </section>
+              {showPolaDraft && <PolaNomborDraftPreview />}
+            </div>
+          ) : !activeLesson && studioMode === "library" && selectedSubtopic ? (
             <div className="bg-white border border-[#DEE3D8] rounded-2xl p-6 sm:p-8 space-y-6 shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
               <div className="space-y-2 border-b border-[#DEE3D8] pb-5">
                 <p className="text-xs font-semibold text-[#586D65] tabular-nums">
