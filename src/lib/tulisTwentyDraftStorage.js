@@ -22,6 +22,7 @@ async function scope(client) {
   return {e,user,t,lesson:lessons[0]};
 }
 
+const cleanPayload = row => { const raw=typeof row.payload==="string"?JSON.parse(row.payload):row.payload; if(row.block_type!=="STORY_HOOK")return raw;const core={...raw};delete core.suku_audio;return core; };
 const markerOf = row => { try { return JSON.parse(row.quality_feedback || "{}"); } catch { return {}; } };
 async function versions(e,lessonId) {
   return e.LessonVersion.filter({lesson_id:lessonId},"-version_number",100);
@@ -35,8 +36,8 @@ async function loadVersion(e,lesson,version) {
   if(marker.revision!==TWENTY_REVISION)return null;
   let blocks;
   try { blocks=buildTulisDraft(marker.plan); } catch { return null; }
-  if (!rows.every((r,i)=>r.block_type===blocks[i].block_type&&equal(r.payload,blocks[i].content)))return null;
-  return {blocks, lesson_id:lesson.id, lesson_version_id:version.id};
+  if (!rows.every((r,i)=>r.block_type===blocks[i].block_type&&equal(cleanPayload(r),blocks[i].content)))return null;
+  return {blocks,sukuAudio:rows[0].payload?.suku_audio??{}, lesson_id:lesson.id, lesson_version_id:version.id};
 }
 
 export async function reopenTulisDraft(client) {
@@ -72,7 +73,7 @@ export async function saveTulisDraft(client, source) {
   const saved=await e.LessonBlock.filter({lesson_version_id:version.id},"order_number",9);
   const map=new Map(saved.map(r=>[r.order_number,r]));
   if (map.size!==saved.length || saved.some(r=>{
-    const p=payload[r.order_number-1]; return !p || r.status!=="draft" || r.block_type!==p.block_type || !equal(r.payload,p.payload);
+    const p=payload[r.order_number-1]; return !p || r.status!=="draft" || r.block_type!==p.block_type || !equal(cleanPayload(r),p.payload);
   })) throw new Error("Versi ini mempunyai blok lain. Tiada blok ditulis ganti.");
   const remaining=payload.filter(p=>!map.has(p.order_number));
   if (remaining.length) await e.LessonBlock.bulkCreate(remaining);

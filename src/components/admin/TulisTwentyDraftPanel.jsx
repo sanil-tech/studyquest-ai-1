@@ -3,6 +3,9 @@ import { createClient } from "@base44/sdk";
 import { appParams } from "@/lib/app-params";
 import { saveTulisDraft, reopenTulisDraft } from "@/lib/tulisTwentyDraftStorage";
 
+import { prepareTulisDraftAudio } from "@/lib/tulisTwentyVoicePublisher";
+import { tulisAudioPlan, tulisAsset } from "../../../base44/shared/tulisTwentyAudio.mjs";
+
 const appId="6a3f271e41dc4ee0d0d5abdf";
 const previewHost="preview-sandbox--6a3f271e41dc4ee0d0d5abdf--b-9effd84.base44.app";
 function testClient() {
@@ -17,6 +20,17 @@ export default function TulisTwentyDraftPanel({lesson, onOpen}) {
   const [message,setMessage]=useState("");
   const lock=useRef(false);
   if(!import.meta.env.DEV || window.location.hostname!==previewHost) return null;
+  async function generate(sampleOnly) {
+    if(lock.current) return;
+    lock.current=true;setPending(true);
+    try {
+      const client=testClient();
+      await reopenTulisDraft(client);
+      await prepareTulisDraftAudio(client,(n,total)=>setMessage(n+" / "+total+" klip Leda tersimpan."),sampleOnly);
+      onOpen(await reopenTulisDraft(client));
+    } catch(error){setMessage(error?.message||"Janaan terganggu. Klip tersimpan boleh disambung.");}
+    finally {lock.current=false;setPending(false);}
+  }
   async function perform(shouldSave) {
     if(lock.current) return;
     lock.current=true; setPending(true); setMessage("");
@@ -24,7 +38,9 @@ export default function TulisTwentyDraftPanel({lesson, onOpen}) {
       const client=testClient();
       const opened=shouldSave?await saveTulisDraft(client,lesson):await reopenTulisDraft(client);
       onOpen(opened);
-      setMessage((shouldSave?"Draf disimpan dan disahkan":"Draf dibuka semula")+" daripada Base44 Test Data. Versi "+opened.lesson_version_id+" · 8 blok · 4 kad imbas · 10 soalan. Audio belum dijana.");
+      const plan=await tulisAudioPlan(opened.blocks);
+      const found=Object.entries(plan||{}).filter(([k,h])=>tulisAsset(opened.sukuAudio?.[k],h)).length;
+      setMessage((shouldSave?"Draf disimpan dan disahkan":"Draf dibuka semula")+" daripada Base44 Test Data. Versi "+opened.lesson_version_id+" · 8 blok · 4 kad imbas · 10 soalan. "+found+" / "+Object.keys(plan||{}).length+" klip Leda tersimpan.");
     } catch(error) {
       setMessage(error?.message || "Draf belum dapat disahkan.");
     } finally { lock.current=false; setPending(false); }
@@ -34,7 +50,9 @@ export default function TulisTwentyDraftPanel({lesson, onOpen}) {
     <div className="flex flex-wrap gap-3">
       <button type="button" className="min-h-10 rounded-lg bg-teal-800 px-3 text-white disabled:opacity-50" onClick={()=>perform(true)} disabled={pending||!lesson}>Simpan draf Tulis 11 hingga 20</button>
       <button type="button" className="min-h-10 rounded-lg border border-teal-800 px-3 disabled:opacity-50" onClick={()=>perform(false)} disabled={pending}>Buka semula draf Tulis 11 hingga 20</button>
+      <button type="button" className="min-h-10 rounded-lg border px-3" onClick={()=>generate(true)} disabled={pending}>Uji satu klip Leda Tulis</button>
+      <button type="button" className="min-h-10 rounded-lg border px-3" onClick={()=>generate(false)} disabled={pending}>Jana dan simpan suara Leda Tulis</button>
     </div>
-    <p role="status">{pending?"Menyemak simpanan…":message}</p>
+    <p role="status">{message|| (pending?"Menyemak simpanan…":"")}</p>
   </section>;
 }

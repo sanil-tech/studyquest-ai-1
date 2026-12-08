@@ -1710,7 +1710,7 @@ export default function AdminContentStudio() {
                 </section>
               )}
 
-              {isWritingTwenty ? (writingBlocks ? <><TulisTwentyDraftPanel lesson={activeLesson} onOpen={opened=>setActiveLesson(current=>({...current,...opened}))}/><TulisTwentyJourney key={activeLesson.id} blocks={writingBlocks}/></> :
+              {isWritingTwenty ? (writingBlocks ? <><TulisTwentyDraftPanel lesson={activeLesson} onOpen={opened=>setActiveLesson(current=>({...current,...opened}))}/><TulisTwentyJourney key={activeLesson.id} blocks={writingBlocks} sukuAudio={activeLesson.sukuAudio}/></> :
                 <p role="status">Draf tulisan tidak sepadan dengan pelan yang disemak. Pilih Jana Variasi AI sebelum pratonton.</p>) : workspaceView === "editor" ? (
                 <InteractiveLessonEditor
                   lesson={activeLesson}
