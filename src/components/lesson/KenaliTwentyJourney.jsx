@@ -1,21 +1,21 @@
 import React, { useEffect, useRef, useState } from "react";
-import { markTwenty } from "../../../base44/shared/kenaliTwentyLearning.mjs";
+import { markTwenty, TWENTY_MISSION_DISPLAY } from "../../../base44/shared/kenaliTwentyLearning.mjs";
 import KenaliTwentyStory from "./KenaliTwentyStory";
 
 const nextStyle="min-h-12 rounded-xl bg-teal-800 px-4 py-2 font-bold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-800";
 const optStyle="min-h-12 rounded-xl border border-teal-700 bg-white px-4 py-2 text-lg font-bold text-teal-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";
 const headings=["Cerita","Bilang bersama","Cuba sendiri","Padan Bersama","Kad imbas","Pengukuhan"];
 
-function Trays({groups,picked=[],mark,labels=false,challenge=false}) {
+function Trays({groups,picked=[],mark,labels=false,challenge=false,freeMark=false}) {
   return <div className="grid max-w-2xl gap-3 sm:grid-cols-2" aria-label="Dua bekas guli">
     {groups.map((count,g)=><section key={g} aria-label={g===0?"Bekas pertama":"Bekas kedua"} className="min-w-0 rounded-xl border-2 border-teal-200 bg-teal-50 p-2">
       <p className="mb-2 font-semibold">{g===0?(challenge?"Bekas pertama":"Kumpulan 10"):(challenge?"Bekas kedua":"Guli di bekas kedua")}</p>
       <div className="grid grid-cols-5 gap-1">
       {Array.from({length:10},(_,i)=>{
-        const id=g*10+i, present=i<count, seen=picked.includes(id), current=id===picked.length;
+        const id=g*10+i, present=i<count, seen=picked.includes(id), current=!freeMark&&id===picked.length;
         const inner=<span className={"mx-auto flex aspect-square w-7 max-w-full items-center justify-center rounded-full border-2 text-xs font-bold "+(seen?"border-teal-800 bg-amber-200":present?"border-teal-800 bg-teal-300":"border-dashed border-slate-300 bg-white")}>{seen?(labels?id+1:"✓"):null}</span>;
         return present&&mark?<button key={id} className={"min-h-11 rounded-md "+(current?"ring-2 ring-teal-800":"")} type="button"
-          aria-label={seen?"Guli sudah dikira":current?"Guli seterusnya":"Guli belum dikira"} aria-disabled={!current} onClick={()=>mark(id)}>{inner}</button>:
+          aria-label={seen?"Guli sudah dikira":current?"Guli seterusnya":"Guli belum dikira"} aria-disabled={freeMark?seen:!current} onClick={()=>mark(id)}>{inner}</button>:
           <span key={id} className="grid min-h-11 place-items-center" aria-hidden={!present} role={present?"img":undefined} aria-label={present?"Sebiji guli":undefined}>{inner}</span>;
       })}
       </div>
@@ -28,7 +28,7 @@ const quizInstructions={
   digit:"Baca perkataan ini. Ketik angka yang sepadan."
 };
 
-function FlashCard({model,revealed,onReveal}) {
+function FlashCard({model,picked,onMark,revealed,onReveal}) {
   const answerRef=useRef(null);
   useEffect(()=>{
     if(revealed) answerRef.current?.focus();
@@ -36,10 +36,8 @@ function FlashCard({model,revealed,onReveal}) {
   return <div className="max-w-2xl [perspective:1000px]">
     <div className={"relative grid rounded-xl border-2 border-teal-600 [transform-style:preserve-3d] motion-safe:transition-transform motion-safe:duration-500 "+(revealed?"[transform:rotateY(180deg)]":"")}>
       <div className="relative col-start-1 row-start-1 rounded-xl bg-white p-3 [backface-visibility:hidden]" aria-hidden={revealed}>
-        <Trays groups={model.groups} challenge/>
-        <p className="mt-3 text-center font-bold text-teal-900">Ketik kad untuk semak</p>
-        {!revealed&&<button type="button" aria-label="Ketik kad untuk semak" onClick={onReveal}
-          className="absolute inset-0 m-0 cursor-pointer rounded-xl focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-teal-800"/>}
+        {revealed?<Trays groups={model.groups} challenge/>:
+          <Trays groups={model.groups} picked={picked} mark={onMark} challenge freeMark/>}
       </div>
       <div className="col-start-1 row-start-1 flex flex-col items-center justify-center gap-3 rounded-xl bg-teal-50 p-4 text-center [backface-visibility:hidden] [transform:rotateY(180deg)]" aria-hidden={!revealed}>
         {revealed&&<>
@@ -48,6 +46,9 @@ function FlashCard({model,revealed,onReveal}) {
         </>}
       </div>
     </div>
+    <button type="button" className={optStyle+" mt-3"} aria-pressed={revealed} onClick={onReveal}>
+      {revealed?"Lihat gambar semula":"Semak jumlah"}
+    </button>
   </div>;
 }
 
@@ -71,8 +72,7 @@ export default function KenaliTwentyJourney({lesson, preview=true}) {
       <KenaliTwentyStory/>
       <div className="max-w-3xl space-y-2 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3">
         <p className="font-bold text-teal-900">Misi Suku Penyu</p>
-        <p className="text-lg">{get("STORY_HOOK").text}</p>
-        <p>Lihat dua bekas di atas meja. Jom bilang semua guli!</p>
+        <p className="text-lg">{TWENTY_MISSION_DISPLAY}</p>
       </div>
       {button("Bilang dengan Suku",()=>go(1))}
     </>}
@@ -102,11 +102,12 @@ export default function KenaliTwentyJourney({lesson, preview=true}) {
     </>}
     {stage===4&&current&&<>
       <p>Kad {index+1} / {flash.length}</p>
-      {!revealed&&<p className="text-lg">Bilang semua guli dalam kedua-dua bekas. Sebut jumlahnya.</p>}
-      <FlashCard key={index} model={current} revealed={revealed} onReveal={()=>R(true)}/>
+      {!revealed&&<p className="text-lg">Ketik guli untuk menandanya. Bilang dalam kedua-dua bekas dan sebut jumlahnya.</p>}
+      <FlashCard key={index} model={current} picked={picked}
+        onMark={id=>P(v=>v.includes(id)?v:[...v,id])} revealed={revealed} onReveal={()=>R(v=>!v)}/>
       {revealed&&button(index+1<flash.length?"Kad seterusnya":"Mula pengukuhan",()=>index+1<flash.length?go(4,index+1):go(5))}
     </>}
-    {stage===5&&(finished?<p role="status">{get("MISSION_COMPLETE").text}</p>:index===5&&!revealed?<><h3 className="text-lg font-bold">Lima latihan selesai!</h3>
+    {stage===5&&(finished?<div role="status"><p>{get("MISSION_COMPLETE").text}</p><p>Cuba ingat: {get("LEARNING_OBJECTIVE").text}</p></div>:index===5&&!revealed?<><h3 className="text-lg font-bold">Lima latihan selesai!</h3>
       <p>Kamu boleh tamat di sini atau cuba lima soalan pilihan.</p>
       <div className="flex flex-wrap gap-2">{button("Cuba 5 soalan pilihan",()=>R(true))}{button("Tamat pengembaraan",()=>F(true))}</div></>:q&&<>
       <p>{index<5?"Latihan":"Pilihan"} · Soalan {1+index%5} / 5</p><h3 className="text-xl font-bold">{quizInstructions[q.skill]||q.stem}</h3>

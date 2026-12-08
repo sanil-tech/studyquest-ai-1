@@ -6,6 +6,8 @@ export const TWENTY_TITLE="Kenali 11 hingga 20: Satu Kumpulan 10";
 export const NUMBER_NAMES=Object.freeze(["sebelas","dua belas","tiga belas","empat belas","lima belas","enam belas","tujuh belas","lapan belas","sembilan belas","dua puluh"]);
 export const TWENTY_SKILLS=Object.freeze(["count","name","digit"]);
 export const TWENTY_GUIDE=Object.freeze([11,13,19,20]);
+// Visible learner mission; independent of the reviewed draft fingerprint.
+export const TWENTY_MISSION_DISPLAY = "Suku Penyu ada dua bekas guli. Jom bilang 10 guli di bekas pertama, kemudian bilang guli di bekas kedua!";
 export const TWENTY_PROMPT=`Matematik KSSR Tahun 1, Kenali 11 hingga 20, SP 1.2.1. Objektif: bina satu kumpulan sepuluh; bilang baki; sebut dan padankan jumlah dengan angka dan perkataan. Tunjukkan 20 sebagai dua kumpulan sepuluh. Ini latihan mengenal bilangan, bukan operasi tambah, perbandingan, atau latihan nilai tempat. Pulangkan satu objek JSON sahaja dengan kunci items: {"items":[{"number":11,"skill":"count"}]}. Contoh menunjukkan bentuk satu entri, bukan panjang sebenar. Sediakan tepat 10 entri dengan semua integer 11–20, satu kali setiap satu. Setiap entri hanya mempunyai number dan skill. Skill: count (kira objek), name (angka kepada perkataan), digit (perkataan kepada angka). Entri 1 wajib 13 dengan skill count dan entri 5 wajib 20 dengan skill count. Lima soalan pertama mesti meliputi ketiga-tiga skill. Lima soalan pilihan bermula pada entri keenam. Jangan jana ayat, warna, rajah, pilihan, jawapan, audio, markah atau ganjaran. Sistem membina semuanya berdasarkan number.`;
 const normalize=v=>String(v??"").normalize("NFKC").toLowerCase().trim().replace(/\s+/g," ");
 export function isTwenty(meta) {
