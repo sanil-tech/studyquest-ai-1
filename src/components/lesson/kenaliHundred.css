@@ -25,3 +25,12 @@
 .kh-model .kh-tray i {width:100%;max-width:1.35rem}
 .kh-options {display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem}
 @container kh (min-width:500px){.kh-options {grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.kh-flash {max-inline-size:35rem}
+.kh-flash .kh-face {grid-area:1 / 1}
+.kh-flash .kh-back {min-block-size:9rem}
+.kh-flash-actions {display:flex;flex-direction:column;gap:.5rem}
+.kh-flash .kh-flip[data-flipped=true] .kh-face:first-child {pointer-events:none}
+@container kh (min-width:500px) {
+  .kh-flash-actions {flex-direction:row;justify-content:flex-end}
+}
