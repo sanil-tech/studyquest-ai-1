@@ -6,13 +6,13 @@ const tile="min-h-12 min-w-12 rounded-xl border-2 border-emerald-700 bg-white px
 const panel="space-y-4 rounded-2xl border border-emerald-200 bg-white p-3 sm:p-5";
 const stages=["Misi","Susun papan","Cari jiran","Lompat sama jauh","Pengukuhan","Pilihan","Pilihan","Refleksi"];
 function GardenScene(){
- return <svg viewBox="0 0 540 236" role="img" aria-label="Suku Penyu memegang papan tanda kosong di tepi laluan Kebun Suku. Di belakangnya ada dua papan kosong dan batas tanaman." className="w-full rounded-2xl border border-teal-100">
+ return <svg viewBox="0 0 540 236" role="img" aria-label="Suku Penyu memegang papan tanda kosong di tepi laluan Kebun Suku. Suku hendak mengisi ruang kosong antara dua papan tanda di tepi batas." className="w-full rounded-2xl border border-teal-100">
  <rect width="540" height="236" rx="16" fill="#dbf6e6"/>
  <circle cx="454" cy="43" r="25" fill="#ffdc86"/>
  <path d="M0 114Q100 68 207 113T393 104Q470 76 540 108V236H0Z" fill="#9bd57c"/>
  <path d="M0 151Q170 114 273 151T540 137V236H0Z" fill="#68ae6d"/>
  <path d="M270 236C356 181 337 147 366 104C363 143 426 159 540 183V236Z" fill="#f9dfac"/>
- <path d="M387 175Q423 194 489 204" fill="none" stroke="#be915f" strokeWidth="3" strokeDasharray="6 12"/>
+ <ellipse cx="351" cy="174" rx="12" ry="4" fill="#855b42"/><path d="M387 175Q423 194 489 204" fill="none" stroke="#be915f" strokeWidth="3" strokeDasharray="6 12"/>
  {[12,70,120,403,450,500].map((x,i)=><g key={x} transform={`translate(${x} ${i<3?180+i*10:112+(i-3)*8})`}><ellipse cx="16" cy="16" rx="27" ry="10" fill="#7d4c39"/><path d="M16 15V-4M16 3Q7-15 1-8Q3 2 16 3M16 6Q20-8 31-7Q28 3 16 6" fill="#286850" stroke="#286850" strokeWidth="2"/></g>)}
  {[{x:366,y:101,s:.62},{x:464,y:169,s:.9}].map(({x,y,s})=><g key={x} transform={`translate(${x} ${y}) scale(${s})`}><path d="M0 4v60" stroke="#73452c" strokeWidth="6" strokeLinecap="round"/><rect x="-27" width="54" height="29" rx="6" fill="#ffe8bf" stroke="#73452c" strokeWidth="4"/></g>)}
  <g transform="translate(180 62)" stroke="#195845" strokeWidth="3" strokeLinejoin="round">
@@ -76,7 +76,7 @@ function Question({q,next,lastLabel}){
  </div>;
 }
 export default function SusunanNomborPreview(){
- const [step,S]=useState(0),[index,I]=useState(0),[model,M]=useState(0);
+ const [step,S]=useState(0),[index,I]=useState(0),[model,M]=useState(0),[practice,R]=useState(false);
  const [n,up,down]=susunan.stages[2].models[model];
  const progress=step<4?step+1:5;
  return <section aria-label="Pratonton Susunan Nombor" className="mx-auto max-w-3xl space-y-4 rounded-2xl border border-teal-200 bg-emerald-50 p-3 text-teal-950 sm:p-7">
@@ -85,10 +85,11 @@ export default function SusunanNomborPreview(){
  <h2 className="text-xl font-bold leading-tight sm:text-3xl">{step===7?"Misi selesai!":step===0?susunan.title:stages[step]}</h2>
  <p className="text-sm text-emerald-100">{step<5?`Langkah ${progress} daripada 5`:step===7?"Draf latihan selesai":"Laluan pilihan"}</p>
  </header>
- {step===0&&<><GardenScene/><div className={panel}><p className="text-sm font-bold">Suku Penyu berkata</p><p className="text-lg font-semibold">{susunan.mission}</p><button type="button" className={action} onClick={()=>S(1)}>Mula pengembaraan</button></div></>}
+ {step===0&&<><GardenScene/><div className={panel}><div><h3 className="font-bold">Cerita permulaan</h3><p>{susunan.story}</p></div><div><h3 className="font-bold">Misi kamu</h3><p className="text-lg font-semibold">“{susunan.mission}”</p></div><button type="button" className={action} onClick={()=>S(1)}>Mula pengembaraan</button></div></>}
  {step===1&&<><div className="grid gap-2 sm:grid-cols-2"><Signs values={[14,15,16]} caption="Menaik: kecil ke besar"/><Signs values={[16,15,14]} tone="gold" caption="Menurun: besar ke kecil"/></div><Question key="demo-1" q={demo[0]} next={()=>S(2)} lastLabel="Cari nombor jiran"/></>}
- {step===2&&<div className={panel}><p className="text-lg">Lihat papan 30 dan dua jirannya.</p><Signs values={[29,30,31]} caption="Nombor jiran bagi 30" pointer={1} labels={["Sebelum","30","Selepas"]}/><p>29 sebelum 30. 31 selepas 30. 30 di antara 29 dengan 31.</p><button type="button" className={action} onClick={()=>S(3)}>Lompat pada laluan</button></div>}
- {step===3&&<><div className={panel}><p>Lihat satu jenis lompatan pada satu masa.</p><div className="grid grid-cols-2 gap-2 sm:grid-cols-4" aria-label="Pilih saiz lompatan">{susunan.stages[2].models.slice(0,4).map(([size],i)=><button type="button" key={size} className={tile} aria-pressed={i===model} style={i===model?{backgroundColor:"#a7f3d0"}:undefined} onClick={()=>M(i)}>{size} petak</button>)}</div><JumpDiagram n={n} up={up} down={down}/></div><Question key="demo-2" q={demo[1]} next={()=>S(4)} lastLabel="Mula pengukuhan"/></>}
+ {step===2&&<div className={panel}><p className="text-lg">Lihat papan 30 dan dua jirannya.</p><Signs values={[29,30,31]} caption="Nombor jiran bagi 30" pointer={1} labels={["Sebelum","Di antara","Selepas"]}/><p>29 sebelum 30. 31 selepas 30. 30 di antara 29 dengan 31.</p><button type="button" className={action} onClick={()=>S(3)}>Lompat pada laluan</button></div>}
+ {step===3&&!practice&&<div className={panel}><p>Lihat satu jenis lompatan pada satu masa.</p><div className="grid grid-cols-2 gap-2 sm:grid-cols-4" aria-label="Pilih saiz lompatan">{susunan.stages[2].models.slice(0,4).map(([size],i)=><button type="button" key={size} className={tile} aria-pressed={i===model} style={i===model?{backgroundColor:"#a7f3d0"}:undefined} onClick={()=>M(i)}>{size} petak</button>)}</div><JumpDiagram n={n} up={up} down={down}/><button type="button" className={action} onClick={()=>R(true)}>Cuba satu lompatan</button></div>}
+ {step===3&&practice&&<Question key="demo-2" q={demo[1]} next={()=>S(4)} lastLabel="Mula pengukuhan"/>}
  {step===4&&<><p className="font-bold">Latihan {index+1} daripada 5</p><Question key={core[index].id} q={core[index]} next={()=>index===4?(I(0),S(5)):I(index+1)}/></>}
  {step===5&&<div className={panel}><p>Lima latihan selesai. Mahu cuba laluan pilihan?</p><div className="flex flex-wrap gap-2"><button type="button" className={action} onClick={()=>S(6)}>Cuba 5 soalan pilihan</button><button type="button" className={tile} onClick={()=>S(7)}>Tamat pengembaraan</button></div></div>}
  {step===6&&<><p className="font-bold">Soalan pilihan {index+1} daripada 5</p>{index===2&&<JumpDiagram n={4} up={susunan.stages[2].models[4][1]} down={susunan.stages[2].models[4][2]}/>}<Question key={bonus[index].id} q={bonus[index]} next={()=>index===4?S(7):I(index+1)}/></>}

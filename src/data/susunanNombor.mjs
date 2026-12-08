@@ -1,6 +1,7 @@
 export const susunan = Object.freeze({
  title: "Papan Tanda Laluan Kebun", subtopic: "Susunan Nombor", subject: "Matematik", grade:"Tahun 1", topic:"Nombor hingga 100", sk:"1.5", sp:["1.5.1","1.5.2"],
- mission:"Suku perlukan bantuan kamu! Susun papan tanda dari nombor kecil ke nombor besar. Kemudian, isi nombor yang hilang.",
+ story:"Suku Penyu mahu menunjukkan jalan ke batas baharu. Papan tanda sudah dibawa ke kebun, tetapi nombornya belum disusun. Ada satu tempat kosong di tepi laluan.",
+ mission:"Tolong Suku susun papan tanda dari kecil ke besar. Selepas itu, pilih nombor untuk papan yang hilang.",
  reflection:"Saya boleh membilang menaik dan menurun. Saya boleh mengisi nombor yang hilang.",
  artBrief:"Ilustrasi buku cerita Melayu, Suku Penyu memandang papan tanda kayu di tangannya, di tepi laluan kebun yang bersambung ke batas. Sebuah troli memuatkan papan kosong. Fokus pada arah mata, tangan dan papan, bayang semula jadi, palet kehijauan hangat. Tiada angka atau tulisan pada ilustrasi; nombor tepat dipaparkan sebagai unsur UI berasingan.",
  ledaDirection:"Bahasa Melayu Malaysia, mesra Tahun 1. Baca satu ayat pada satu masa; sebut setiap nombor dengan jelas dan beri jeda. Jangan baca jawapan ruang kosong. Skrip sahaja, bukan fail audio.",
@@ -29,7 +30,7 @@ const gap = (id,start,delta,gapAt,choices,context) => {
 const sort = (id, choices, ascending) => {
  const direction=ascending?"menaik":"menurun";
  const answer=[...choices].sort((a,b)=>ascending?a-b:b-a);
- const prompt=`Susun secara ${direction}. Ketik setiap nombor mengikut tertib.`;
+ const prompt=`Ketik nombor satu demi satu, dari ${ascending?"kecil ke besar":"besar ke kecil"}.`;
  const hint=ascending?"Pilih nombor paling kecil yang belum dipilih.":"Pilih nombor paling besar yang belum dipilih.";
  const explanation=`Betul. Susunan ${direction}: ${answer.join(", ")}.`;
  return {id,kind:"sort",sp:"1.5.1",answer,prompt,choices,hint,explanation,voice:{question:`${prompt} Kad nombor: ${choices.join(", ")}.`,hint,explanation}};
