@@ -456,7 +456,10 @@ function buildKenaliSifarContentPrompt(metadata) {
   ].join("\n\n");
 }
 
+import { isSusunanScope, buildSusunanPrompt, decodeSusunan, applySusunanPlan } from "@/lib/susunanNativeAI.mjs";
+
 export function buildContentFillPrompt(metadata) {
+  if (isSusunanScope(metadata)) return buildSusunanPrompt();
   if (isKenaliSifarStory(metadata)) return buildKenaliSifarContentPrompt(metadata);
 
   const {
@@ -1846,6 +1849,7 @@ export async function generateLesson({
   });
 
   if (isKenaliSifarStory(shell.metadata)) return generateValidatedKenaliSifar(shell);
+  if (isSusunanScope(shell.metadata)) return generateSusunanWithAI(shell);
 
   // PHASE 2: AI Content Fill via Gemini 4 Hydrogen (/api/generate-lesson-draft)
   const { content: aiContentRaw, provider, error: llmError } = await callLLMForContent(shell.metadata);
@@ -1883,6 +1887,20 @@ export async function generateLesson({
  * Scoped retry: use the stricter pilot prompt and validate both raw provider data
  * and the merged editor shape. Other subjects keep the original pipeline.
  */
+async function generateSusunanWithAI(shell) {
+  const basePrompt = buildSusunanPrompt();
+  for(let retry=0; retry<3; retry++){
+    const prompt=retry?basePrompt+"\nPercubaan sebelum ini ditolak. Kira setiap beza dan pilihan; semak semua 10 soalan, sela 2, 4, 5, 10 di bahagian pilihan, dan JSON tepat.":basePrompt;
+    const result=await callLLMForContent(shell.metadata,prompt);
+    const plan=decodeSusunan(result.content);
+    if(plan) {
+      const lesson={...applySusunanPlan(shell,plan),is_fallback:false,ai_provider:result.provider};
+      return {success:true,lesson,validation:{valid:true,errors:[],warnings:[]},prompt_used:basePrompt,ai_provider:result.provider,ai_content_received:true,is_fallback:false,metadata:shell.metadata};
+    }
+  }
+  throw new Error("Hasil AI Susunan Nombor belum melepasi tapisan cerita, arah, sela dan 5+5. Tiada draf ditulis.");
+}
+
 async function generateValidatedKenaliSifar(shell) {
   const basePrompt = buildContentFillPrompt(shell.metadata);
   let prompt = basePrompt;
