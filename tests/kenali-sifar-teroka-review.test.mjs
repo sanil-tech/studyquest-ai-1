@@ -34,7 +34,7 @@ test("Teroka review is repeatable and does not overwrite custom text, steps or d
   assert.equal(reviewKenaliSifarTeroka(oldConcept,{...oldExample,solution_steps:"invalid"}).revision,null);
 });
 
-test("Teroka review shares its exact spoken text with the 46-clip plan and hides obsolete audio", async () => {
+test("Teroka review shares its exact spoken text with the 47-clip plan and hides obsolete audio", async () => {
   const blocks=blocksFor(oldConcept,oldExample);
   const plan=await zeroAudioPlan(blocks);
   assert.equal(Object.keys(plan).length,46);

@@ -12,6 +12,7 @@ import { getTeacherVoiceState, playSukuPenyuClip, preloadSukuPenyuClip, stopTeac
 import { KENALI_SIFAR_STORY } from "@/lib/kenaliSifarStory";
 import { ZERO_STAGES, ZERO_PRACTICE, ZERO_FLASHCARDS, ZERO_CORE_QUESTIONS, ZERO_OPTIONAL_QUESTIONS, ZERO_ROUND_GUIDES, ZERO_PENCIL_GUIDE, buildZeroReinforcementResult, getKenaliSifarWorkedGuide, recordZeroFirstAnswer, scoreZeroRound, startKenaliSifarWorkedVoice, zeroQuizVoiceText } from "@/lib/kenaliSifarJourney";
 import celebrationSound from "@/assets/audio/kenali-sifar-kids-yeah.mp3";
+import { ZERO_PENCIL_COMPLETE_CLIP } from "../../../base44/shared/kenaliSifarAudioPlan.mjs";
 import storybook from "@/assets/images/kenali-sifar-storybook.webp";
 import sukuPenyu from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
 
@@ -98,8 +99,6 @@ function ContainerFigure({ kind, count = 0, item = "epal", label, revealCount = 
     </Box>
   );
 }
-
-import { ZERO_PENCIL_COMPLETE_CLIP } from "../../../base44/shared/kenaliSifarAudioPlan.mjs";
 
 const SukuSavedAudio = createContext(null);
 
