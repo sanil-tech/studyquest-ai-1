@@ -1602,13 +1602,6 @@ export default function AdminContentStudio() {
                 </div>
               </div>
 
-              {import.meta.env.DEV && selectedSubtopic?.subtopic_name === "Kenali Sifar" &&
-                <button type="button" className="rounded-lg border px-3 py-2" onClick={async () => {
-                  const {default: fixture} = await import("./qaZeroFixtureTemporary.js");
-                  if (!validateKenaliSifarDraft(fixture).valid) throw new Error("Salinan ujian tidak sah");
-                  handleActiveLessonChange({...fixture, subtopic_key:selectedSubtopic.key});
-                  setWorkspaceView("preview");
-                }}>Muat salinan Kenali Sifar untuk QA</button>}
               {/* Kawalan Penjanaan AI */}
               <div className="flex flex-col sm:flex-row sm:items-end gap-4 pt-2">
                 <div className="sm:w-48">
