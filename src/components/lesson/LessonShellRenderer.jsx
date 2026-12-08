@@ -16,6 +16,8 @@ import {
 } from "@/lib/teacherVoice";
 import { collectManifestFromBlocks } from "@/lib/lessonAudioPublisher";
 import StoryHookBlock from "./blocks/StoryHookBlock";
+import SusunanNativeJourney from "./SusunanNativeJourney";
+import { isSusunanScope } from "@/lib/susunanNativeAI.mjs";
 import KenaliSifarJourney from "./KenaliSifarJourney";
 import { getPublishedKenaliSifarJourney } from "@/lib/kenaliSifarPublishedJourney";
 import { isKenaliSifarStory } from "@/lib/kenaliSifarStory";
@@ -301,6 +303,11 @@ export default function LessonShellRenderer({
     );
   }
 
+  if (enableVisualDiagnostics && isSusunanScope(meta)) {
+    return blocksByType.STORY_HOOK?.content?.susunan_revision===1
+      ? <SusunanNativeJourney key={lessonShell.lesson_version_id || lessonIdentity} lesson={lessonShell}/>
+      : <p role="alert" className="rounded-xl border bg-white p-4">Ini draf Susunan Nombor sebelum tapisan baharu. Jana semula melalui Admin Studio.</p>;
+  }
   if (preferPublishedContent) {
     const published = getPublishedKenaliSifarJourney(lessonShell);
     if (!published) return <p role="alert" className="rounded-2xl border bg-white p-4">Kandungan terbitan ini belum serasi dengan Kembara Kenali Sifar. Sila maklumkan kepada guru.</p>;
