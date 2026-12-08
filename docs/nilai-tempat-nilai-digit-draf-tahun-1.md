@@ -33,3 +33,6 @@ AI hanya cadangkan nombor dan lajur sasaran. Jawapan dikira daripada digit × ni
 
 ## Pelaksanaan cabang pratonton
 Daripada Pustaka KSSR Matematik Tahun 1, pilih subtopik penuh dan tekan **Jana Nota AI Papan Label Kebun**. Penjana sebenar hanya memilih enam integer yang sah. Kandungan, rajah, format soalan, jawapan dan 5+5 dikira daripada pelan itu. Pelan tepat boleh disemak di bahagian **Pelan AI untuk semakan** tanpa perlu meneka atau menjana semula. Butang terbit dilumpuhkan pada draf ini; modul kurasi asal kekal. Tiada audio, markah TP, XP, syiling atau simpanan pangkalan data ditambah. Bank dalam jadual ialah contoh, bukan bukti janaan AI.
+
+## Bukti ujian Studio dan simpanan cabang, 8 Dis 2026
+Studio menjana pelan sebenar guided 32, pair 85, ones 49, zero 70, tens 24, mirror 36. Semak empat kad dan 5+5 melalui laluan pratonton, cubaan salah di ruang sa dan pada latihan tempat, sifar di sa, serta tempat dan nilai pada 100. Ilustrasi dua label kosong dimuat pada 1080 px tanpa limpahan dalam ruang pratonton yang diuji. Selepas muat semula, Buka Draf Papan Label Kebun memaparkan JSON yang sama; tiada panggilan AI baharu, tiada rekod LessonVersion atau penerbitan.
