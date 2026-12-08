@@ -5,6 +5,7 @@ import { matchesEducationLevel, getStudentEducationLevel } from "@/lib/childUtil
 import { useStudentData } from "@/hooks/useStudentData";
 import { getChildSessionToken } from "@/lib/childSessionToken";
 import { kenaliSifarPublishedVersion, readKenaliSifarCatalogStatus } from "@/lib/kenaliSifarCatalogStatus.mjs";
+import { kenaliTenPublishedVersion, readKenaliTenCatalogStatus } from "@/lib/kenaliTenCatalogStatus.mjs";
 import {
   ArrowLeft, Compass, Play, BookOpen, ArrowRight, Sparkles, CheckCircle2
 } from "lucide-react";
@@ -177,8 +178,23 @@ export default function StudyPage() {
     return () => { current = false; };
   }, [childToken, zeroVersion, progressKey]);
 
+  const [tenProgress,setTenProgress] = useState(null);
+  const tenVersion = useMemo(() => filteredTopics
+    .flatMap(topic => publishedLessonsByTopic[topic.id] || [])
+    .map(kenaliTenPublishedVersion).find(Boolean) || null,
+    [filteredTopics, publishedLessonsByTopic]);
+  const tenKey = childToken && tenVersion ? studentId + ":" + tenVersion : null;
+  const tenStatus = tenKey && tenProgress?.key === tenKey ? tenProgress.status : tenKey ? "loading" : null;
+  useEffect(() => {
+    if (!tenKey) return;
+    let current = true;
+    void readKenaliTenCatalogStatus((name, body) => base44.functions.invoke(name, body), childToken, tenVersion)
+      .then(status => { if (current) setTenProgress({ key: tenKey, status }); });
+    return () => { current = false; };
+  }, [childToken, tenVersion, tenKey]);
+
   const noteAction = (lesson, fallback) => {
-    const status = kenaliSifarPublishedVersion(lesson) ? zeroStatus : null;
+    const status = kenaliSifarPublishedVersion(lesson) ? zeroStatus : kenaliTenPublishedVersion(lesson) ? tenStatus : null;
     if (status === "completed") {
       return <span className="flex shrink-0 flex-col items-end gap-1">
         <span className="inline-flex items-center gap-1 rounded-full bg-[#E0F2E5] px-2 py-1 text-xs font-bold text-[#12472E]">
