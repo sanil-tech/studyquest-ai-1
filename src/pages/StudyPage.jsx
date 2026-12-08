@@ -5,6 +5,7 @@ import { matchesEducationLevel, getStudentEducationLevel } from "@/lib/childUtil
 import { useStudentData } from "@/hooks/useStudentData";
 import { getChildSessionToken } from "@/lib/childSessionToken";
 import { kenaliSifarPublishedVersion, readKenaliSifarCatalogStatus } from "@/lib/kenaliSifarCatalogStatus.mjs";
+import { kenaliTwentyPublishedVersion, readKenaliTwentyCatalogStatus } from "@/lib/kenaliTwentyCatalogStatus.mjs";
 import { kenaliTenPublishedVersion, readKenaliTenCatalogStatus } from "@/lib/kenaliTenCatalogStatus.mjs";
 import {
   ArrowLeft, Compass, Play, BookOpen, ArrowRight, Sparkles, CheckCircle2
@@ -193,8 +194,20 @@ export default function StudyPage() {
     return () => { current = false; };
   }, [childToken, tenVersion, tenKey]);
 
+  const [twentyProgress,setTwentyProgress] = useState(null);
+  const twentyVersion = useMemo(() => filteredTopics.flatMap(topic => publishedLessonsByTopic[topic.id] || []).map(kenaliTwentyPublishedVersion).find(Boolean)||null,[filteredTopics,publishedLessonsByTopic]);
+  const twentyKey = childToken && twentyVersion ? studentId + ":" + twentyVersion : null;
+  const twentyStatus = twentyKey && twentyProgress?.key === twentyKey ? twentyProgress.status : twentyKey ? "loading" : null;
+  useEffect(() => {
+    if (!twentyKey) return;
+    let current = true;
+    void readKenaliTwentyCatalogStatus((name, body) => base44.functions.invoke(name, body),childToken,twentyVersion)
+      .then(status => { if(current) setTwentyProgress({key:twentyKey,status}); });
+    return () => { current=false; };
+  },[childToken,twentyVersion,twentyKey]);
+
   const noteAction = (lesson, fallback) => {
-    const status = kenaliSifarPublishedVersion(lesson) ? zeroStatus : kenaliTenPublishedVersion(lesson) ? tenStatus : null;
+    const status = kenaliSifarPublishedVersion(lesson) ? zeroStatus : kenaliTenPublishedVersion(lesson) ? tenStatus : kenaliTwentyPublishedVersion(lesson) ? twentyStatus : null;
     if (status === "completed") {
       return <span className="flex shrink-0 flex-col items-end gap-1">
         <span className="inline-flex items-center gap-1 rounded-full bg-[#E0F2E5] px-2 py-1 text-xs font-bold text-[#12472E]">

@@ -11,6 +11,8 @@ import { createClientFromRequest } from "npm:@base44/sdk@0.8.40";
 import { evaluateLessonCompleteness } from "../../shared/lessonCompletenessEvaluator.ts";
 import { zeroAudioPlan, readZeroAudioManifest, validZeroAudioAsset } from "../../shared/kenaliSifarAudioPlan.mjs";
 import { requireRole } from "../../shared/authGuard.ts";
+import { TWENTY_NAME, readTwentyJourney } from "../../shared/kenaliTwentyLearning.mjs";
+import { twentyAudioPlan, twentyAsset } from "../../shared/kenaliTwentyAudio.mjs";
 import { tenAudioPlan } from "../../shared/kenaliTenAudio.mjs";
 import { readStudioDraftVersion, TEN_LESSON_NAME } from "../../shared/studioSubtopicDraft.mjs";
 
@@ -167,10 +169,34 @@ export default async function(req: Request): Promise<Response> {
         return Response.json({ success: false, error: err instanceof Error ? err.message : "Draf Kenali 1 hingga 10 belum lengkap." }, { status: 422 });
       }
     }
-    const allowForce = !!body.force_publish && !strictZero && !strictTen;
+    const strictTwenty = lessonId === "6b1809819764159d77cc0d40" || parent?.topic_name === TWENTY_NAME;
+    if (strictTwenty) {
+      if (lessonId !== "6b1809819764159d77cc0d40" || parent?.topic_name !== TWENTY_NAME || parent?.topic_id !== "6a67751abb108f8219842e83" || parent?.subject_name !== "Matematik" || lessonVersion.year_level !== "Tahun 1" || parent?.sp_code !== "1.2.1" || lessonVersion.sp_code !== "1.2.1" || lessonVersion.status !== "draft") {
+        return Response.json({success:false,error:"Identiti draf Kenali 11 hingga 20 tidak sepadan."},{status:422});
+      }
+      const [blocks, bank] = await Promise.all([
+        base44.asServiceRole.entities.LessonBlock.filter({lesson_version_id,status:"draft"}),
+        base44.asServiceRole.entities.QuestionBank.filter({lesson_version_id,status:"draft"}),
+      ]);
+      blocks.sort((a:any,b:any)=>a.order_number-b.order_number);
+      const lesson = readTwentyJourney(blocks);
+      const questions = lesson?.blocks.find((b:any)=>b.block_type==="KNOWLEDGE_CHECK")?.content?.questions;
+      const plan = lesson ? await twentyAudioPlan(lesson.blocks) : null;
+      const audio = lesson?.blocks[0]?.content?.suku_audio;
+      const stored = new Map(bank.map((q:any)=>[q.question_id,q]));
+      const matches = questions?.every((q:any,i:number)=>{
+        const row:any=stored.get("kenali-twenty-6b1785feeb9626a5e521f752-"+(i+1));
+        if(!row||row.lesson_id!==lessonId||row.question!==q.stem||row.correct_answer!==String.fromCharCode(65+q.correct_index)||row.explanation!==q.explanation)return false;
+        try {return JSON.stringify(JSON.parse(row.options_json))===JSON.stringify(q.options);} catch {return false;}
+      });
+      if (!lesson || blocks.some((b:any,i:number)=>b.order_number!==i+1) || !plan || Object.keys(plan).length!==66 || Object.entries(plan).some(([k,h])=>!twentyAsset(audio?.[k],h)) || bank.length!==10 || stored.size!==10 || questions?.length!==10 || !matches) {
+        return Response.json({success:false,error:"Lapan blok, 10 soalan dan 66 klip Leda mesti sepadan."},{status:422});
+      }
+    }
+    const allowForce = !!body.force_publish && !strictZero && !strictTen && !strictTwenty;
 
     // 3. Validate publishing readiness
-    if (!strictZero && !strictTen && !publishingReadiness.isReadyToPublish && !allowForce) {
+    if (!strictZero && !strictTen && !strictTwenty && !publishingReadiness.isReadyToPublish && !allowForce) {
       return Response.json(
         {
           success: false,

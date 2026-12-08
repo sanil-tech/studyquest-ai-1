@@ -19,6 +19,8 @@ import confetti from "canvas-confetti";
 import { motion, AnimatePresence } from "framer-motion";
 import BlockRenderer, { bersihkanTeksUntukSuara } from "@/components/lesson/BlockRenderer";
 import LessonShellRenderer from "@/components/lesson/LessonShellRenderer";
+import KenaliTwentyJourney from "@/components/lesson/KenaliTwentyJourney";
+import { TWENTY_NAME, twentyPublishedView } from "../../base44/shared/kenaliTwentyLearning.mjs";
 import KenaliTenJourney from "@/components/lesson/KenaliTenJourney";
 import { TEN_REVISION } from "../../base44/shared/kenaliTenLearning.mjs";
 import { TEN_LESSON_NAME, studioBlockContent } from "../../base44/shared/studioSubtopicDraft.mjs";
@@ -232,6 +234,9 @@ export default function LessonPage() {
     (packageData?.lesson?.status === "published" || isDraftPreview) &&
     studioBlockContent(v2LessonData?.blocks?.find(b => b.block_type === "STORY_HOOK")).ten_revision === TEN_REVISION;
 
+  const twentyView = useMemo(() => packageData?.lesson?.id === "6b1809819764159d77cc0d40" &&
+    packageData?.lesson?.topic_name === TWENTY_NAME && packageData?.curriculum_context?.topic_id === "6a67751abb108f8219842e83"
+    ? twentyPublishedView(packageData, sortedBlocks) : {kind:"other"}, [packageData, sortedBlocks]);
   const totalBlocks = sortedBlocks.length || 1;
   const currentBlock = sortedBlocks[currentBlockIndex] || null;
   const isCurrentBlockCompleted = currentBlock && completedBlockIds.includes(currentBlock.id);
@@ -493,7 +498,19 @@ export default function LessonPage() {
               </div>
             )}
           </div>
-          {isKenaliTenPackage ? (
+          {twentyView.kind === "twenty" ? (
+            <KenaliTwentyJourney key={v2LessonData.lesson_version_id} lesson={twentyView.lesson} preview={isPreviewMode}
+              onCoreComplete={isPreviewMode ? undefined : async (answers) => {
+                const childToken = getChildSessionToken();
+                if (!childToken) throw new Error("Log masuk melalui Portal Murid untuk menyimpan kemajuan.");
+                const {data} = await base44.functions.invoke("completeKenaliTwentyPractice", {
+                  child_session_token: childToken, lesson_version_id: v2LessonData.lesson_version_id, mode:"complete", answers,
+                });
+                if (data?.success !== true || data?.completed !== true) throw new Error("Kemajuan belum disimpan.");
+              }} />
+          ) : packageData?.lesson?.id === "6b1809819764159d77cc0d40" ? (
+            <p role="status">Pengembaraan Kenali 11 hingga 20 belum tersedia.</p>
+          ) : isKenaliTenPackage ? (
             <KenaliTenJourney key={v2LessonData.lesson_version_id} lesson={v2LessonData} isPreview={isPreviewMode}
               onCoreComplete={isPreviewMode ? undefined : async (answers) => {
                 const childToken = getChildSessionToken();
