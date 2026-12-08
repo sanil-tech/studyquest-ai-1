@@ -6,3 +6,6 @@ Suku perlu memilih bekalan untuk batas kebun. Ilustrasi cerita tidak digunakan u
 
 ## Syarat penjanaan
 AI hanya menjana pasangan unik dan format daripada tiga jenis. Nombor, arah hubungan, jawapan, petunjuk, bentuk rajah dan penerangan diterbitkan oleh kod daripada data yang divalidasi. Tiada modul gantian jika janaan tidak sah. Jika Leda belum tersedia, teks kekal lengkap; tiada janaan audio masa nyata. Pratonton sahaja dan butang terbit disekat. Jangan sambungkan kemajuan silang bab sebelum semakan pedagogi dan ujian dengan murid.
+
+## Bukti ujian Studio dan simpanan cabang, 8 Dis 2026
+Studio menjana 10 pasangan. Teras: 7/3, 25/28, 63/59, 15/42, 81/76. Pilihan: 100/94, 12/55, 67/33, 40/19, 92/98. Uji padanan satu-lawan-satu, semak dulang, garis nombor, petunjuk salah dan semua 5+5. Seni dua bakul bertutup dimuat, tidak mendedahkan jumlah. Dalam pratonton saiz telefon, gambar dan kad cerita dimuat tanpa limpahan. Rangkuman memeriksa ratus pada 100 sebelum aturan puluh/sa untuk nombor dua digit. Pelan yang sama dibuka semula selepas muat semula; tiada rekod LessonVersion atau penerbitan.
