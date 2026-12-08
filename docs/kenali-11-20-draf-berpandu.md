@@ -26,3 +26,12 @@ Ini pratonton draf Admin Studio. Bukan nota untuk diterbitkan, tiada suara, kema
 - Soalan teras bermula dengan 13 dan berakhir dengan 20. Arahan mengira menyebut kedua-dua bekas. Draf lama diminta jana semula, bukan dipaksa memakai susunan baharu.
 - Studio dan halaman murid menggunakan komponen serta pembaca pakej yang sama. Ujian laluan murid menggunakan profil pembangunan dan paket contoh berformat terbitan. Draf, identiti salah atau rajah/jawapan yang berubah ditolak; tiada ganjaran automatik.
 - Belum ada versi nyata diterbitkan. Sebelum terbit kepada murid, lengkapkan penyimpanan versi yang selamat dan uji sekali pakej yang benar-benar dimuat daripada Base44 dengan akaun murid ujian. Tiada audio dijana dalam revisi ini.
+
+## Peraturan arahan untuk nota lain
+
+- Sebelum interaksi, beritahu apa yang perlu dilihat dan satu tindakan yang benar-benar boleh dilakukan. Jika hanya objek berbingkai boleh diketuk, nyatakan bingkai, bukan “ketik semua”.
+- Paparkan arahan susulan hanya apabila tindakan itu tersedia. Gunakan label butang yang sama dalam arahan.
+- Bezakan demonstrasi (sudah tunjuk jawapan) daripada latihan kendiri (jawapan tersembunyi hingga semak). Dalam kad imbas, boleh ketik di seluruh muka kad; rajah muncul dahulu, angka dan perkataan hanya selepas semak.
+- Gunakan kata kerja yang sama untuk tindakan yang sama: bilang, sebut, ketik. Dalam soalan pengukuhan, nyatakan sama ada murid memilih jumlah, angka atau perkataan. Kesilapan beri petunjuk tanpa membocorkan jawapan.
+- Kekalkan lima latihan dan lima soalan pilihan. Beritahu murid bahawa mereka boleh tamat selepas lima latihan.
+- Ketepatan jawapan kekal daripada satu model; arahan UI ini dikongsi oleh pratonton dan halaman murid tanpa menukar data tersimpan, versi nota, audio atau penilaian.
