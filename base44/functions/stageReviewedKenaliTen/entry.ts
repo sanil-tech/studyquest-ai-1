@@ -23,8 +23,8 @@ Deno.serve(async (req) => {
   const bank=qs.map((q:any,i:number)=>({
     question_id:"kenali-ten-"+source+"-"+(i+1), question:q.stem, options_json:JSON.stringify(q.options),
     correct_answer:String.fromCharCode(65+q.correct_index), explanation:q.explanation, hint:q.hint,
-    difficulty:i<5?"easy":"medium", question_type:"MCQ", status:"draft", standard_pembelajaran:"1.2.1",
-    topic_id:topicId, created_source:"REVIEWED_TEST_DATA",
+    difficulty:i<5?"easy":"medium", question_type:"mcq", status:"draft", standard_pembelajaran:"1.2.1",
+    topic_id:topicId, created_source:"ai_generated",
   }));
   readStudioDraftVersion({id:source,status:"draft"},blocks,bank);
   const plan=await tenAudioPlan(blocks), manifest=readZeroAudioManifest(blocks);
