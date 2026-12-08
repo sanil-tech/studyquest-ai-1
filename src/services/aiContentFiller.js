@@ -1,3 +1,4 @@
+import { isKenaliHundred, HUNDRED_PROMPT, readHundredPlan, buildHundredDraft } from "../../base44/shared/kenaliHundred.mjs";
 import { ZERO_CAPSTONE, ZERO_PRACTICE_R2, ZERO_FLASH_R2, ZERO_SUMMARY, ZERO_MISSION_QUESTION, ZERO_QUESTIONS_R2 } from "../../base44/shared/kenaliSifarLessonReview.mjs";
 import { KENALI_SIFAR_TEROKA } from "../../base44/shared/kenaliSifarTerokaReview.mjs";
 import { validateKenaliSifarDraft, validateKenaliSifarQuestionBank } from "../lib/kenaliSifarDraftValidation.js";
@@ -1846,6 +1847,17 @@ export async function generateLesson({
   });
 
   if (isKenaliSifarStory(shell.metadata)) return generateValidatedKenaliSifar(shell);
+  if (isKenaliHundred(shell.metadata)) {
+    let generated=await callLLMForContent(shell.metadata,HUNDRED_PROMPT);
+    let items=readHundredPlan(generated.content);
+    if(generated.content&&!items){
+      generated=await callLLMForContent(shell.metadata,HUNDRED_PROMPT+" Pelan terdahulu tidak mematuhi syarat. Periksa julat, keunikan dan pembahagian lima soalan teras dan lima soalan pilihan.");
+      items=readHundredPlan(generated.content);
+    }
+    if(!items)throw new Error(generated.error||"Pelan AI tidak memenuhi syarat Kenali 21 hingga 100. Tiada draf gantian dibuat.");
+    const lesson={...shell,metadata:{...shell.metadata,title:"Bekalan Benih Suku Penyu"},blocks:buildHundredDraft({items}),is_fallback:false,ai_provider:generated.provider};
+    return {success:true,lesson,validation:{valid:true,errors:[]},prompt_used:HUNDRED_PROMPT,ai_provider:generated.provider,is_fallback:false};
+  }
 
   // PHASE 2: AI Content Fill via Gemini 4 Hydrogen (/api/generate-lesson-draft)
   const { content: aiContentRaw, provider, error: llmError } = await callLLMForContent(shell.metadata);
