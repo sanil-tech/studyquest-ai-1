@@ -68,7 +68,7 @@ function PaperMission(){
 
 const primary="min-h-11 rounded-xl bg-teal-800 px-4 py-2 font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";
 const secondary="min-h-11 rounded-xl border border-teal-800 px-4 py-2 font-semibold text-teal-950 focus-visible:outline";
-const titles=["Cerita","Tulis bersama","Cuba sendiri","Semak tulisan di kertas","Kad imbas","Pengukuhan"];
+const titles=["Cerita","Tulis bersama","Cuba sendiri","Cuba di kertas","Kad imbas","Pengukuhan"];
 
 function WritingBox({question,onNext,nextLabel="Seterusnya"}){
   const id=useId();
@@ -121,8 +121,8 @@ export default function TulisTwentyJourney({blocks}){
     {step===-1&&next("Mula pengembaraan",()=>go(0))}
     {step===0&&<div className="sq-tulis-story">
       <img src={storyImage} alt="Suku Penyu melihat kertas label dan meletakkan hujung pensel padanya." width="1080" height="720" className="h-auto w-full rounded-2xl" />
-      <div className="space-y-3"><p className="text-lg font-semibold">{data(0).text}</p><p>{data(1).text}</p>
-      {next("Lihat cara menulis",()=>go(1))}</div>
+      <div className="space-y-3"><p className="text-lg font-semibold">“Bekas guli belum berlabel. Tolong Suku tulis jumlah guli dalam angka dan perkataan!”</p>
+      {next("Jom tulis label",()=>go(1))}</div>
     </div>}
     {step===1&&<>
       <p>Lihat cara menulis nombor ini.</p>
@@ -133,6 +133,7 @@ export default function TulisTwentyJourney({blocks}){
     </>}
     {step===2&&<WritingBox key={"try"+index} question={data(4).examples[index]} onNext={()=>index===0?go(2,1):go(3)} nextLabel={index===0?"Latihan seterusnya":"Tulis di kertas"}/>}
     {step===3&&<div className="space-y-3">
+      <p>Ini percubaan satu nombor sahaja. Kamu boleh teruskan jika tiada kertas sekarang.</p>
       <p>Tulis <strong>{data(3).paper.digit}</strong> pada kertas. Di bawahnya, tulis <strong>{data(3).paper.word}</strong>.</p>
       {!seen?next("Lihat contoh",()=>V(true)):<>
         <div className="rounded-xl bg-teal-50 p-4"><p className="text-3xl font-bold">{data(3).paper.digit}</p><p className="text-xl font-bold">{data(3).paper.word}</p></div>
@@ -157,7 +158,7 @@ export default function TulisTwentyJourney({blocks}){
       </div>
       {seen&&next(index<data(6).cards.length-1?"Kad seterusnya":"Mula pengukuhan",()=>index<data(6).cards.length-1?go(4,index+1):go(5))}
     </>}
-    {step===5&&(done?<><p role="status">{data(7).text}</p><PaperMission/></>:index===5&&!bonus?<div className="space-y-3">
+    {step===5&&(done?<><p role="status">{data(7).text}</p><section className="rounded-xl bg-teal-50 p-3" aria-label="Refleksi"><p className="text-sm font-bold text-teal-950">Cuba sebut</p><p>{data(1).text}</p></section><PaperMission/></>:index===5&&!bonus?<div className="space-y-3">
       <h3 className="font-bold">Lima latihan selesai!</h3><p>Kamu boleh tamat di sini atau cuba lima soalan pilihan.</p>
       <div className="flex flex-wrap gap-2">{next("Cuba 5 soalan pilihan",()=>B(true))}<button type="button" className={secondary} onClick={()=>D(true)}>Tamat pengembaraan</button></div>
     </div>:q&&<>
