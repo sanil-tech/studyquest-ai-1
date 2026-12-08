@@ -2093,5 +2093,6 @@ export async function retryFailedBlocks(lesson, failedFields = []) {
  */
 export function previewPrompt(params) {
   const shell = buildLessonShell(params);
+  if (isPlaceValueMission(shell.metadata)) return PLACE_PROMPT;
   return buildContentFillPrompt(shell.metadata);
 }
