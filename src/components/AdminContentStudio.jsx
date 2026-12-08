@@ -6,7 +6,8 @@
 
 import React, { useState, useMemo, useEffect, useRef } from "react";
 import KenaliHundredJourney from "@/components/lesson/KenaliHundredJourney";
-import { isKenaliHundred, readHundredPlan } from "../../base44/shared/kenaliHundred.mjs";
+import { isKenaliHundred, readHundredPlan, buildHundredDraft } from "../../base44/shared/kenaliHundred.mjs";
+import reviewedHundredPlan from "@/data/kenali-21-100-draf-disemak.json";
 import { useNavigate } from "react-router-dom";
 import {
   ArrowLeft,
@@ -1459,6 +1460,13 @@ export default function AdminContentStudio() {
                 </a>}
               </div>
             )}
+          {studioMode==="library" && selectedSubtopic && isKenaliHundred({
+            subject:selectedSubtopic.subject,grade:selectedSubtopic.year,topic:selectedSubtopic.topic_name,subtopic:selectedSubtopic.subtopic_name,sp_code:selectedSubtopic.sp_code
+          })&& <button type="button" disabled={!!generatingKey} className="min-h-11 rounded-xl border border-emerald-800 bg-white px-3 text-sm font-bold text-emerald-950"
+            onClick={()=>{
+              const reviewed=normalizeGeneratedLesson({lesson:{metadata:{title:"Bekalan Benih Suku Penyu"},blocks:buildHundredDraft(reviewedHundredPlan)}},selectedSubtopic);
+              handleActiveLessonChange(reviewed);setWorkspaceView("preview");
+            }}>Buka draf Kenali 21 hingga 100 yang disemak</button>}
           {!activeLesson && studioMode === "library" && selectedSubtopic ? (
             <div className="bg-white border border-[#DEE3D8] rounded-2xl p-6 sm:p-8 space-y-6 shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
               <div className="space-y-2 border-b border-[#DEE3D8] pb-5">
