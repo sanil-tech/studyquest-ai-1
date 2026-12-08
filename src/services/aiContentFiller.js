@@ -2091,5 +2091,6 @@ export async function retryFailedBlocks(lesson, failedFields = []) {
  */
 export function previewPrompt(params) {
   const shell = buildLessonShell(params);
+  if (isLebihKurang(shell.metadata)) return BANDING_PROMPT;
   return buildContentFillPrompt(shell.metadata);
 }
