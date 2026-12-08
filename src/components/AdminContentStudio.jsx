@@ -4,6 +4,7 @@
 // membolehkan admin memilih mana-mana subtopik matematik terlebih dahulu sebelum menjana kandungan AI 8 blok,
 // menyunting, mempratonton paparan murid, dan menerbitkan terus ke Base44.
 
+import { TEN_DRAFT_SCOPE, TEN_IDENTITY, TEN_LESSON_NAME, isTenDraft, readStudioDraftVersion, validateTenDraftBlocks } from "../../base44/shared/studioSubtopicDraft.mjs";
 import React, { useState, useMemo, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import {
@@ -566,6 +567,14 @@ export default function AdminContentStudio() {
   };
 
   const isZeroDraft = Boolean(activeLesson && isKenaliSifarStory(activeLesson.metadata || activeLesson.meta || {}, activeLesson.blocks?.find(b => b.block_type === "STORY_HOOK")?.content || {}));
+  const isTenStudioDraft = isTenDraft(activeLesson?.metadata || activeLesson?.meta);
+  const selectedTen = studioMode === "library" && selectedSubtopic?.year === TEN_IDENTITY.grade &&
+    selectedSubtopic?.subtopic_name === TEN_IDENTITY.subtopic && selectedSubtopic?.sp_code === TEN_IDENTITY.sp_code;
+  const [tenStoredVersion, setTenStoredVersion] = useState(null);
+  const [tenSaving, setTenSaving] = useState(false);
+  const activeTenSignature = isTenStudioDraft ? zeroDraftAudioSignature(activeLesson.blocks) : null;
+  const tenAlreadySaved = Boolean(activeTenSignature && tenStoredVersion?.signature === activeTenSignature &&
+    activeLesson?.lesson_version_id === tenStoredVersion?.versionId);
   const zeroValidation = isZeroDraft ? validateKenaliSifarDraft(activeLesson) : null;
   const [regeneratingQuizOnly, setRegeneratingQuizOnly] = useState(false);
   const [savingDraftToDb, setSavingDraftToDb] = useState(false);
@@ -600,6 +609,59 @@ export default function AdminContentStudio() {
       setRegeneratingQuizOnly(false);
     }
   };
+
+  async function loadTenSavedVersion(version) {
+    const [rows, bank] = await Promise.all([
+      base44.entities.LessonBlock.filter({lesson_version_id: version.id}),
+      base44.entities.QuestionBank.filter({lesson_version_id: version.id}),
+    ]);
+    const stored = readStudioDraftVersion(version, rows, bank);
+    const lesson = {...stored, subtopic_key:selectedSubtopic?.key};
+    setTenStoredVersion({versionId:version.id, signature:zeroDraftAudioSignature(stored.blocks)});
+    handleActiveLessonChange(lesson);
+    setWorkspaceView("preview");
+    return lesson;
+  }
+
+  async function openTenDraft() {
+    if (!selectedTen || tenSaving) return;
+    setTenSaving(true);
+    try {
+      const rows = await base44.entities.Lesson.filter({topic_name:TEN_LESSON_NAME,sp_code:TEN_IDENTITY.sp_code});
+      const lessons = rows.filter(row=>row.subject_name===TEN_IDENTITY.subject);
+      if (lessons.length !== 1) throw new Error(lessons.length ? "Lebih daripada satu rekod sepadan; tiada draf ditukar." : "Tiada draf Kenali 1 hingga 10 tersimpan.");
+      const [version] = await base44.entities.LessonVersion.filter({
+        lesson_id:lessons[0].id,status:"draft",year_level:TEN_IDENTITY.grade,content_completion_percentage:100,
+      },"-version_number",1);
+      if (!version) throw new Error("Belum ada versi draf yang lengkap.");
+      await loadTenSavedVersion(version);
+      toast({title:"Draf Kenali 1 hingga 10 dibuka daripada Base44"});
+    } catch (err) {
+      toast({title:"Draf belum dapat dibuka",description:err?.message,variant:"destructive"});
+    } finally { setTenSaving(false); }
+  }
+
+  async function saveTenDraft(lesson) {
+    if (!isTenStudioDraft || tenSaving || tenAlreadySaved) return;
+    setTenSaving(true);
+    try {
+      if (lesson.is_fallback || !validateTenDraftBlocks(lesson.blocks)) throw new Error("Draf AI mesti ada 8 blok dan 10 soalan lengkap sebelum disimpan.");
+      // A stale backend used to match only SP 1.2.1 and could select Kenali Sifar.
+      const capability = await base44.functions.invoke("saveGeneratedLesson",{studio_draft_check:true});
+      if (capability?.data?.scope !== TEN_DRAFT_SCOPE) throw new Error("Penyimpanan selamat belum tersedia pada binaan ini. Tiada data diubah.");
+      const reply = await base44.functions.invoke("saveGeneratedLesson",{
+        curriculum:"KSSR Semakan",subject:TEN_IDENTITY.subject,year_level:TEN_IDENTITY.grade,topic:TEN_IDENTITY.topic,
+        subtopic:TEN_IDENTITY.subtopic,sk_code:TEN_IDENTITY.sk_code,sp_code:TEN_IDENTITY.sp_code,studio_draft_scope:TEN_DRAFT_SCOPE,
+        package:{version:"2.0", title:lesson.metadata?.title || lesson.meta?.title || TEN_IDENTITY.subtopic, lesson},
+      });
+      if (!reply?.data?.success || !reply.data.lesson_version_id) throw new Error(reply?.data?.error || "Penyimpanan belum disahkan.");
+      const version = await base44.entities.LessonVersion.get(reply.data.lesson_version_id);
+      await loadTenSavedVersion(version);
+      toast({title:"Draf disimpan dan disahkan dari Base44",description:"8 blok dan 10 soalan disahkan. Tiada audio atau penerbitan."});
+    } catch (err) {
+      toast({title:"Draf Kenali 1 hingga 10 belum disahkan",description:err?.response?.data?.error || err?.message,variant:"destructive"});
+    } finally { setTenSaving(false); }
+  }
 
   const handleSaveDraftToBase44 = async (lessonToSave = activeLesson) => {
     if (!lessonToSave || savingDraftToDb) return;
@@ -785,7 +847,7 @@ export default function AdminContentStudio() {
   }
 
   const handlePublishLesson = async () => {
-    if (!activeLesson) return;
+    if (!activeLesson || isTenStudioDraft) return;
 
     if (activeLesson.is_fallback) {
       toast({
@@ -1024,7 +1086,7 @@ export default function AdminContentStudio() {
           <button
             type="button"
             onClick={handlePublishLesson}
-            disabled={isPublishing || savingDraftToDb || preparingZeroAudio || !activeLesson || (isZeroDraft && (!matchingZeroDraft || !savedDraftMeta?.audio?.complete || !savedDraftMeta?.approved))}
+            disabled={isPublishing || savingDraftToDb || preparingZeroAudio || !activeLesson || isTenStudioDraft || (isZeroDraft && (!matchingZeroDraft || !savedDraftMeta?.audio?.complete || !savedDraftMeta?.approved))}
             className="px-4 py-2 rounded-xl bg-[#133E30] hover:bg-[#1A5240] disabled:opacity-45 text-white text-xs font-semibold flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
           >
             {isPublishing ? (
@@ -1455,6 +1517,13 @@ export default function AdminContentStudio() {
                 </a>}
               </div>
             )}
+          {selectedTen && (
+            <div className="rounded-xl border border-[#DEE3D8] bg-white px-4 py-3">
+              <button type="button" className="text-sm font-semibold text-[#0F5132] underline disabled:opacity-50"
+                disabled={tenSaving || (isTenStudioDraft && !tenAlreadySaved)}
+                onClick={openTenDraft}>Buka semula draf Kenali 1 hingga 10</button>
+            </div>
+          )}
           {!activeLesson && studioMode === "library" && selectedSubtopic ? (
             <div className="bg-white border border-[#DEE3D8] rounded-2xl p-6 sm:p-8 space-y-6 shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
               <div className="space-y-2 border-b border-[#DEE3D8] pb-5">
@@ -1589,6 +1658,12 @@ export default function AdminContentStudio() {
                     {activeLesson?.is_curated_kssr ? "Modul Kurasi" : "Draf AI"}
                   </span>
 
+                  {isTenStudioDraft && (
+                    <button type="button" disabled={tenSaving || tenAlreadySaved} onClick={() => saveTenDraft(activeLesson)}
+                      className="rounded-lg bg-[#0F5132] px-3 py-2 text-white disabled:opacity-50">
+                      {tenSaving ? "Menyemak draf..." : tenAlreadySaved ? "Draf disahkan dari Base44" : "Simpan draf Kenali 1 hingga 10 ke Base44"}
+                    </button>
+                  )}
                   {isZeroDraft && (
                     <button
                       type="button"
@@ -1694,11 +1769,15 @@ export default function AdminContentStudio() {
                 </section>
               )}
 
+              {isTenStudioDraft && tenAlreadySaved && <p role="status" className="rounded-lg bg-[#EEF6EE] p-3">
+                Draf Base44 disahkan: 8 blok dan 10 soalan sepadan. Versi {tenStoredVersion.versionId}. Belum diterbitkan.
+              </p>}
               {workspaceView === "editor" ? (
                 <InteractiveLessonEditor
                   lesson={activeLesson}
                   onChange={handleActiveLessonChange}
                   onSave={(saved) => {
+                    if (isTenStudioDraft) { handleActiveLessonChange(saved); void saveTenDraft(saved); return; }
                     const cleaned = { ...saved, is_fallback: false };
                     handleActiveLessonChange(cleaned);
                     toast({

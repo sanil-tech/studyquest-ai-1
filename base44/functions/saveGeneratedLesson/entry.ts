@@ -4,6 +4,7 @@
 
 import { createClientFromRequest } from "npm:@base44/sdk@0.8.40";
 import { requireRole } from "../../shared/authGuard.ts";
+import { TEN_DRAFT_SCOPE, isTenDraft, findExistingStudioLesson, validateTenDraftBlocks } from "../../shared/studioSubtopicDraft.mjs";
 
 const VALID_FORM_LEVELS = new Set([
   "Tahun 1", "Tahun 2", "Tahun 3", "Tahun 4", "Tahun 5", "Tahun 6",
@@ -80,6 +81,9 @@ export default async function(req: Request): Promise<Response> {
           ? body
           : null;
 
+    if (body.studio_draft_check === true) return Response.json({ scope: TEN_DRAFT_SCOPE });
+    const studioDraftOnly = body.studio_draft_scope === TEN_DRAFT_SCOPE;
+    if (body.studio_draft_scope && !studioDraftOnly) return Response.json({ success:false,error:"Skop draf tidak sah." }, {status:400});
     if (!pkg) {
       return Response.json(
         { success: false, error: "Pakej pelajaran (package) tidak dibekalkan." },
@@ -97,6 +101,11 @@ export default async function(req: Request): Promise<Response> {
     const curriculumRaw = String(curriculum || curriculum_type || pkg.admin_metadata?.curriculum || "KSSR Semakan").toUpperCase();
     const curriculumType = curriculumRaw.includes("KSSM") ? "KSSM" : "KSSR_SEMAKAN";
     const educationStage = yearLevel.startsWith("Tingkatan") || curriculumType === "KSSM" ? "SECONDARY" : "PRIMARY";
+
+    if (studioDraftOnly && (!isTenDraft({subject:subjectName, grade:yearLevel, topic:topicName, subtopic, sp_code:spCode}) ||
+      !validateTenDraftBlocks(pkg.lesson?.blocks || pkg.blocks))) {
+      return Response.json({ success:false,error:"Kenali 1 hingga 10 memerlukan identiti tepat, 8 blok dan 10 soalan yang sah." }, {status:422});
+    }
 
     // 2. Resolve or create Subject & Topic so Lesson always has a valid required topic_id
     step = "RESOLVE_SUBJECT_AND_TOPIC";
@@ -160,14 +169,10 @@ export default async function(req: Request): Promise<Response> {
     const existingLessons = await db.entities.Lesson.filter({ topic_id: topicId }).catch(() => []);
     const targetDisplayName = subtopic ? `${topicName} — ${subtopic}` : lessonTitle || topicName;
     if (existingLessons && existingLessons.length > 0) {
-      const exactMatch = existingLessons.find((l: any) => {
-        const sameName = String(l.topic_name || "").toLowerCase() === targetDisplayName.toLowerCase();
-        const sameSp = spCode && String(l.sp_code || "") === String(spCode);
-        return sameSp || sameName;
-      });
+      const exactMatch = findExistingStudioLesson(existingLessons,targetDisplayName,spCode,Boolean(String(subtopic||"").trim()));
       if (exactMatch) {
         lessonId = exactMatch.id;
-        if ((spCode && exactMatch.sp_code !== spCode) || (targetDisplayName && exactMatch.topic_name !== targetDisplayName)) {
+        if (!studioDraftOnly && ((spCode && exactMatch.sp_code !== spCode) || (targetDisplayName && exactMatch.topic_name !== targetDisplayName))) {
           await db.entities.Lesson.update(lessonId, {
             topic_name: targetDisplayName,
             ...(spCode ? { sp_code: spCode } : {}),
@@ -199,20 +204,21 @@ export default async function(req: Request): Promise<Response> {
       versionNumber = maxVer + 1;
     }
 
+    const requiresReview = studioDraftOnly || lessonId === "6b0f56ff80badfbfdf2a8fbf";
     const lessonVersion = await db.entities.LessonVersion.create({
       lesson_id: lessonId,
       version_number: versionNumber,
       status: "draft",
-      review_status: lessonId === "6b0f56ff80badfbfdf2a8fbf" ? "draft" : "approved",
+      review_status: requiresReview ? "draft" : "approved",
       curriculum_type: curriculumType,
       education_stage: educationStage,
       year_level: yearLevel,
       sk_code: skCode,
       sp_code: spCode,
       quality_score: Number(pkg.lesson?.quality_score || pkg.quality_score) || 95,
-      content_completion_percentage: 100,
-      preview_status: lessonId === "6b0f56ff80badfbfdf2a8fbf" ? "NOT_VIEWED" : "APPROVED",
-      ...(lessonId === "6b0f56ff80badfbfdf2a8fbf" ? {} : { previewed_by: user.id, previewed_at: new Date().toISOString() }),
+      content_completion_percentage: studioDraftOnly ? 0 : 100,
+      preview_status: requiresReview ? "NOT_VIEWED" : "APPROVED",
+      ...(requiresReview ? {} : { previewed_by: user.id, previewed_at: new Date().toISOString() }),
       created_by: user.id
     });
     const lessonVersionId = lessonVersion.id;
@@ -271,7 +277,8 @@ export default async function(req: Request): Promise<Response> {
           ? rawContent
           : { markdown: String(rawContent || "") };
 
-      if (lessonId === "6b0f56ff80badfbfdf2a8fbf") delete payloadObj.suku_audio;
+      if (lessonId === "6b0f56ff80badfbfdf2a8fbf" || studioDraftOnly) delete payloadObj.suku_audio;
+      if (studioDraftOnly && blockType === "STORY_HOOK") payloadObj.studio_draft_title = lessonTitle.slice(0,180);
 
       if ((blockType === "QUIZ" || blockType === "KNOWLEDGE_CHECK") && Array.isArray(payloadObj.questions)) {
         questionsExtracted.push(...payloadObj.questions);
@@ -297,10 +304,10 @@ export default async function(req: Request): Promise<Response> {
     step = "ASSESSMENT_RECORDS";
     let assessmentsCreated = 0;
 
-    if (pkg.quiz?.questions && Array.isArray(pkg.quiz.questions)) {
+    if (!studioDraftOnly && pkg.quiz?.questions && Array.isArray(pkg.quiz.questions)) {
       questionsExtracted.push(...pkg.quiz.questions);
     }
-    if (Array.isArray(pkg.assessments)) {
+    if (!studioDraftOnly && Array.isArray(pkg.assessments)) {
       pkg.assessments.forEach((asm: any) => {
         if (Array.isArray(asm.questions)) {
           questionsExtracted.push(...asm.questions);
@@ -389,6 +396,7 @@ export default async function(req: Request): Promise<Response> {
       }
     }
 
+    if (studioDraftOnly) await db.entities.LessonVersion.update(lessonVersionId,{content_completion_percentage:100});
     return Response.json({
       success: true,
       topic_id: topicId,
