@@ -44,29 +44,13 @@ export const ZERO_QUESTIONS_R2 = [
   q(5,"Berapa batang pensel di dalam kotak ini?",["3","0","2","1"],0,"Ada 3 batang pensel di dalam kotak.","Kira setiap pensel, bukan kotaknya.",diagram("kotak","pensel",3)),
   q(6,"Berapa buah mangkuk yang kamu lihat?",["2","0","3","1"],3,"Mangkuk kosong itu masih ada. Bilangan mangkuk ialah 1.","Kira mangkuk sahaja, walaupun tiada guli.",diagram("mangkuk","guli",0,"bekas")),
   q(7,"Berapa keping biskut yang ada di atas pinggan ini?",["1","3","0","2"],2,"Pinggan ini tiada biskut. Bilangannya sifar.","Perhatikan bahagian atas pinggan.",diagram("pinggan","biskut",0)),
-  q(8,"Kotak Mira ada satu buku. Apakah yang bilangannya satu?",["Kotak sahaja","Buku dan kotak, masing-masing satu","Tiada apa-apa","Buku sahaja"],1,"Satu kotak dan satu buku. Kedua-duanya boleh dikira berasingan.","Cari bekasnya dahulu. Kemudian lihat isinya."),
+  q(8,"Ada satu kotak dan satu buku di dalamnya. Ayat manakah yang betul?",["Kotak sahaja","Buku dan kotak, masing-masing satu","Tiada apa-apa","Buku sahaja"],1,"Satu kotak dan satu buku. Kedua-duanya boleh dikira berasingan.","Cari bekasnya dahulu. Kemudian lihat isinya."),
   q(9,"Adam mengeluarkan semua epal dari bakul. Apa yang masih ada di atas meja?",["Epal di dalam bakul","Dua bakul","Tiada bakul","Bakul kosong"],3,"Bakul masih ada. Hanya epal yang dikeluarkan.","Yang dikeluarkan ialah epal, bukan bakul."),
 ];
-const archivedQuiz = [
-  "Dalam cerita tadi, apakah yang ada di dalam bakul Adam?",
-  "Simbol yang manakah menunjukkan tiada objek?",
-  "Jika sebuah kotak tidak berisi apa-apa, berapakah bilangan isinya?",
-  "Antara berikut, yang manakah menunjukkan konsep sifar?",
-  "Apakah maksud sifar?",
-  "Terdapat sebuah beg kosong. Berapa bilangan pen di dalamnya?",
-  "Pilih situasi yang menunjukkan bilangan sifar.",
-  "Bekas yang manakah mewakili simbol 0?",
-  "Jika kamu mengeluarkan semua pensel dari kotak, berapakah bilangan pensel yang tinggal?",
-  "Apakah yang membezakan bekas dengan sifar objek?",
-];
-const same = (rows, expected) => JSON.stringify(rows) === JSON.stringify(expected);
+const zeroSig = ({practice,recap,quiz})=>JSON.stringify([practice?.seed_data?.items?.map(x=>[x.label,x.category,x.visual??null]),recap?.flashcards?.map(x=>[x.term,x.definition,x.visual??null,x.prompt??null]),recap?.summary_points,quiz?.questions?.map(x=>[x.stem,x.options,x.correct_index,x.explanation,x.visual??null,x.hint??null])]);
+const archivedSignature = "[[[\"Tiga buku\",\"ada_objek\",null],[\"Tiada pensel\",\"sifar\",null],[\"Dua pemadam\",\"ada_objek\",null],[\"Bakul kosong\",\"sifar\",null]],[[\"Bekas\",\"Tempat untuk meletakkan objek.\",null,null],[\"Sifar\",\"Keadaan apabila tiada objek di dalam bekas.\",null,null],[\"Simbol 0\",\"Tanda untuk menunjukkan sifar.\",null,null]],[\"Bekas ialah tempat menyimpan objek.\",\"Jika tiada apa-apa di dalam, isinya sifar.\",\"Simbol sifar ditulis sebagai 0.\"],[[\"Dalam cerita tadi, apakah yang ada di dalam bakul Adam?\",[\"Lima epal\",\"Satu epal\",\"Sifar epal\",\"Dua epal\"],2,\"Bakul Adam kosong, jadi bilangannya ialah sifar.\",null,null],[\"Simbol yang manakah menunjukkan tiada objek?\",[\"1\",\"0\",\"2\",\"5\"],1,\"Simbol 0 bermaksud sifar atau tiada objek.\",null,null],[\"Jika sebuah kotak tidak berisi apa-apa, berapakah bilangan isinya?\",[\"Sifar\",\"Satu\",\"Dua\",\"Tiga\"],0,\"Tiada objek di dalam kotak bermaksud sifar.\",null,null],[\"Antara berikut, yang manakah menunjukkan konsep sifar?\",[\"Sebuah bakul ada epal\",\"Sebuah bakul tiada epal\",\"Sebuah bakul ada banyak epal\",\"Sebuah bakul ada lima epal\"],1,\"Bakul yang tiada epal menunjukkan konsep sifar.\",null,null],[\"Apakah maksud sifar?\",[\"Ada satu objek\",\"Ada banyak objek\",\"Ada dua objek\",\"Tiada objek langsung\"],3,\"Sifar bermaksud tiada objek di dalam bekas.\",null,null],[\"Terdapat sebuah beg kosong. Berapa bilangan pen di dalamnya?\",[\"Sifar\",\"Satu\",\"Lima\",\"Tiga\"],0,\"Beg kosong bermaksud sifar pen.\",null,null],[\"Pilih situasi yang menunjukkan bilangan sifar.\",[\"Satu buku di atas meja\",\"Tiada pembaris di dalam bekas\",\"Dua pensel di dalam kotak\",\"Lima guli di dalam mangkuk\"],1,\"Tiada pembaris bermaksud sifar.\",null,null],[\"Bekas yang manakah mewakili simbol 0?\",[\"Bekas yang penuh\",\"Bekas yang ada satu objek\",\"Bekas yang tiada isi\",\"Bekas yang ada lima objek\"],2,\"Simbol 0 digunakan untuk bekas yang tiada isi.\",null,null],[\"Jika kamu mengeluarkan semua pensel dari kotak, berapakah bilangan pensel yang tinggal?\",[\"Sifar\",\"Satu\",\"Dua\",\"Tiga\"],0,\"Apabila semua dikeluarkan, tiada apa yang tinggal, iaitu sifar.\",null,null],[\"Apakah yang membezakan bekas dengan sifar objek?\",[\"Bekas hilang\",\"Tiada perbezaan\",\"Bekas itu masih ada tetapi tiada isi\",\"Bekas itu menjadi sifar\"],2,\"Bekas tetap ada, cuma isinya sifar.\",null,null]]]";
 export function reviewKenaliSifarLesson({story,objective,practice,recap,quiz,terokaRevision}) {
-  const archived = Boolean(terokaRevision) &&
-    same(quiz?.questions?.map(row=>row.stem),archivedQuiz) &&
-    same(quiz?.questions?.map(row=>row.correct_index),[2,1,0,1,3,0,1,2,0,2]) &&
-    quiz.questions.every(row=>!row.visual) &&
-    same(practice?.seed_data?.items?.map(row=>row.label),["Tiga buku","Tiada pensel","Dua pemadam","Bakul kosong"]) &&
-    same(recap?.flashcards?.map(row=>row.term),["Bekas","Sifar","Simbol 0"]);
+  const archived = Boolean(terokaRevision) && zeroSig({practice,recap,quiz}) === archivedSignature;
   const revised = archived || story?.zero_revision === ZERO_CAPSTONE;
   return {
     revised, archived, story,

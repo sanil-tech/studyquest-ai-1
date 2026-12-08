@@ -1,3 +1,4 @@
+import { readZeroDiagram, ZERO_CAPSTONE } from "../../base44/shared/kenaliSifarLessonReview.mjs";
 import { isKenaliSifarStory, KENALI_SIFAR_STORY } from "./kenaliSifarStory.js";
 
 const normalize = (value) => typeof value === "string"
@@ -17,7 +18,7 @@ function presentText(value) {
   return typeof value === "string" && /\p{L}|\p{N}/u.test(value.trim());
 }
 
-export function validateKenaliSifarQuestionBank(questions) {
+export function validateKenaliSifarQuestionBank(questions, { revised = false } = {}) {
   const errors = [];
   if (!Array.isArray(questions)) {
     return { valid: false, errors: ["Bank PBD: 10 soalan lengkap diperlukan (ditemui 0)."] };
@@ -50,13 +51,24 @@ export function validateKenaliSifarQuestionBank(questions) {
       errors.push(prefix + "penerangan jawapan tidak lengkap.");
     }
     if (question?.visual != null) {
-      errors.push(prefix + "visual soalan mesti kosong supaya rajah tidak membocorkan jawapan.");
+      const visual = readZeroDiagram(question.visual);
+      const answer = visual?.target === "bekas" ? 1 : visual?.count;
+      if (!visual || options?.[question.correct_index] !== String(answer)) errors.push(prefix + "rajah tidak sah atau jawapan tidak sepadan dengan rajah.");
     }
+    if (revised && !presentText(question?.hint)) errors.push(prefix + "petunjuk selepas jawapan salah diperlukan.");
     if ([stem, explanation, ...(Array.isArray(options) ? options : [])]
         .some((entry) => typeof entry === "string" && OUT_OF_SCOPE.test(entry))) {
       errors.push(prefix + "melibatkan operasi atau konsep di luar skop Kenali Sifar.");
     }
   });
+  if (revised) {
+    const visuals = questions.slice(0,5).map(q => readZeroDiagram(q?.visual)).filter(Boolean);
+    if (!visuals.some(v => v.target === "bekas" && v.count === 0) ||
+        !visuals.some(v => v.target === "isi" && v.count === 0) ||
+        !visuals.some(v => v.target === "isi" && v.count > 0)) {
+      errors.push("Soalan teras perlu rajah bagi satu bekas kosong, sifar isi dan isi bukan sifar.");
+    }
+  }
   return { valid: errors.length === 0, errors };
 }
 
@@ -126,7 +138,7 @@ export function validateKenaliSifarDraft(lesson) {
       errors.push("Latihan: perlu sekurang-kurangnya empat item berbeza, dengan item dalam setiap kumpulan.");
     }
   }
-  errors.push(...validateKenaliSifarQuestionBank(content("KNOWLEDGE_CHECK")?.questions).errors);
+  errors.push(...validateKenaliSifarQuestionBank(content("KNOWLEDGE_CHECK")?.questions, { revised:story?.zero_revision === ZERO_CAPSTONE }).errors);
   validateText("KEY_TAKEAWAY", "Rumusan", (c) => [
     c?.memory_tip, ...(Array.isArray(c?.summary_points) ? c.summary_points : []),
     ...(Array.isArray(c?.flashcards) ? c.flashcards.flatMap((card) => [card?.term, card?.definition]) : [])
