@@ -8,11 +8,19 @@
 | Langkah | Isi / arahan murid |
 | --- | --- |
 | 1. Cerita | **Misi Label Suku Penyu.** “Kita sudah bilang guli. Sekarang bekas guli perlukan label! Jom tulis jumlahnya dalam angka dan perkataan.” Satu butang **Lihat cara menulis**. |
-| 2. Tulis bersama | “Ini tiga belas. Lihat cara menulisnya.” Tunjukkan bentuk bercetak **13** terlebih dahulu, kemudian **tiga belas**. Suku: “Tulis 1, kemudian 3. Tulis ‘tiga’. Tinggalkan satu ruang. Tulis ‘belas’.” Demonstrasi menampakkan jawapan. |
-| 3. Cuba sendiri | Mula dengan **dua belas**: “Tulis nombor ini dalam angka.” (12). Kemudian **14**: “Tulis nombor ini dalam perkataan.” (empat belas). Sediakan kotak input yang jelas dan **Semak tulisan**; selepas semak, beri maklum balas tanpa mengosongkan respons. |
-| 4. Lihat bentuk khas | **11 → sebelas** (satu perkataan). **19 → sembilan belas**. **20 → dua puluh** (bukan bentuk belas). Satu contoh pada satu masa. Murid menyalin **11** dan **dua puluh** di kertas atau ruang latihan. Jangan dakwa tulisan tangan dinilai jika komponen hanya menyemak input teks. |
+| 2. Tulis bersama | Tunjuk **13 — tiga belas** langkah demi langkah: tulis 1 kemudian 3; tulis “tiga”, tinggalkan satu ruang, tulis “belas”. Sebelum murid cuba sendiri, tunjuk **11 — sebelas** (satu perkataan) dan **20 — dua puluh** (bukan *belas*), satu contoh pada satu masa. |
+| 3. Cuba sendiri | Mula dengan **dua belas**: “Tulis nombor ini dalam angka.” (12). Kemudian **14**: “Tulis nombor ini dalam perkataan.” (empat belas). Sediakan kotak input yang jelas dan **Semak jawapan**; selepas semak, beri maklum balas tanpa mengosongkan respons. |
+| 4. Semak tulisan di kertas | Murid tulis **13** dan **tiga belas** pada label di kertas, kemudian bandingkan dengan contoh selepas memilih **Lihat contoh**. Tawarkan panduan ringkas guru/ibu bapa sekali sahaja. Butang **Teruskan ke kad imbas** boleh digunakan walaupun tiada orang dewasa. |
 | 5. Kad imbas | Empat kad: **11**, **tiga belas**, **19**, **dua puluh**. Arahan ikut muka kad: “Tulis dalam perkataan” atau “Tulis dalam angka”. Murid cuba dahulu, kemudian **ketik kad untuk semak**. Hanya muka belakang tunjuk kedua-dua bentuk. |
 | 6. Pengukuhan | Lima teras dan lima pilihan (jadual di bawah). Murid membina respons, bukan memilih daripada jawapan yang sudah siap. Beritahu pilihan untuk tamat selepas soalan teras kelima. Tiada rekod TP/PBD atau ganjaran bonus. |
+
+### Semakan tulisan tangan: kendiri dahulu, orang dewasa jika ada
+
+1. **Tulis.** Suku: “Tulis 13 pada kertas. Di bawahnya, tulis tiga belas.” Tugasan ini latihan menyalin, bukan kuiz; murid memang diberikan bentuk yang hendak disalin. Selepas menulis, murid tekan **Lihat contoh**. Jangan paparkan kepada murid bahawa aplikasi telah menyemak kertas.
+2. **Bandingkan.** Papar bentuk besar **13** dan **tiga belas** pada dua baris. Suku: “Sama tak dengan contoh? Lihat susunan angka, bentuknya dan ruang antara perkataan.” Jika ada beza, minta murid baiki satu perkara. Tiada tanda lulus automatik untuk tulisan tangan.
+3. **Tunjukkan jika ada orang dewasa.** Arahan Suku: “Kalau ada guru atau ibu bapa, tunjuk tulisan kamu dan baca nombor itu.” Butang kecil **Panduan guru / ibu bapa** buka tip pada skrin yang sama: “Minta anak baca nombornya. Semak susunan dan bentuk angka, serta ejaan dan jarak perkataan. Puji satu perkara yang betul. Jika perlu, pilih satu perkara untuk anak baiki sendiri.”
+4. **Sambung tanpa menunggu.** Selepas contoh dipaparkan, butang **Teruskan ke kad imbas** muncul dengan nota “Tiada orang dewasa sekarang? Kamu boleh sambung dan tunjuk kemudian.” Tiada permintaan untuk akaun orang dewasa, gambar tulisan, notifikasi, tandatangan, markah atau pengesahan palsu. Tiada kewajipan membuat semakan orang dewasa sebelum tamat.
+5. **Semakan digital kekal berasingan.** Dalam Cuba Sendiri dan Pengukuhan, **Semak jawapan** memeriksa angka atau ejaan yang ditaip sahaja. Uji dua laluan: murid membuka panduan dengan orang dewasa, atau meneruskan sendiri tanpa sebarang sekatan. Periksa bahawa kedua-duanya tidak menjana hasil TP/PBD atau status “tulisan disahkan”.
 
 ### Arahan ilustrasi pembukaan
 
@@ -20,7 +28,7 @@ Sambung adegan Kenali 11 hingga 20. Suku di meja yang sama, menunduk memandang *
 
 ## Pengukuhan: sepuluh respons ditulis
 
-Pada setiap soalan tunjuk satu arahan sahaja: **Tulis nombor ini dalam angka** atau **Tulis nombor ini dalam perkataan**. Tunjuk petunjuk selepas cubaan salah; pilihan jawapan tidak dipaparkan. Guna kekunci Enter sebagai alternatif kepada butang **Semak tulisan**; jangan auto-lompat sebelum murid membaca pembetulan.
+Pada setiap soalan tunjuk satu arahan sahaja: **Tulis nombor ini dalam angka** atau **Tulis nombor ini dalam perkataan**. Tunjuk petunjuk selepas cubaan salah; pilihan jawapan tidak dipaparkan. Guna kekunci Enter sebagai alternatif kepada butang **Semak jawapan**; jangan auto-lompat sebelum murid membaca pembetulan.
 
 | # | Laluan | Papar | Murid tulis | Petunjuk selepas salah |
 | --- | --- | --- | --- | --- |
