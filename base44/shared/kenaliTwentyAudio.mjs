@@ -28,7 +28,7 @@ export const twentyQuizPrompt={
  digit:"Dengar atau baca nama nombor. Ketik angka yang sepadan."
 };
 export function twentySayAnswer(q) {
- return "Betul. "+(q.skill==="count"?twentyTotal(q.number):"Angka "+twentyWord(q.number)+" disebut "+twentyWord(q.number)+".");
+ return "Betul. "+(q.skill==="count"?twentyTotal(q.number):"Nombor ini disebut "+twentyWord(q.number)+".");
 }
 export function twentyAudioScripts(blocks){
  const draft=readTwentyJourney(blocks);
