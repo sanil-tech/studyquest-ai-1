@@ -98,3 +98,15 @@ export function twentyPublishedView(pkg, blocks) {
   const lesson=correctIdentity&&verified?readTwentyJourney(blocks):null;
   return lesson?{kind:"twenty",lesson}:{kind:"blocked"};
 }
+
+// Mirrors the getLearningPackage envelope. Called only by the dev preview and tests.
+export function twentySamplePackage() {
+  const draft=buildTwentyDraft(TWENTY_REVIEWED_PLAN);
+  return {
+    success:true,
+    curriculum_context:{subject_name:TWENTY_META.subject,topic_name:TWENTY_META.topic,form_level:TWENTY_META.grade,learning_standard_code:TWENTY_META.sp_code},
+    lesson:{id:"qa-kenali-11-20",topic_name:TWENTY_NAME,year_level:TWENTY_META.grade,sp_code:TWENTY_META.sp_code,status:"published"},
+    version:{id:"qa-kenali-11-20-r2"},
+    content_blocks:draft.blocks.map((b,i)=>({block_type:b.block_type,order_number:i+1,payload:JSON.parse(JSON.stringify(b.content))})),
+  };
+}

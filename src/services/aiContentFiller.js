@@ -1849,7 +1849,8 @@ export async function generateLesson({
 
   if (isKenaliSifarStory(shell.metadata)) return generateValidatedKenaliSifar(shell);
   if (isTwenty(shell.metadata)) {
-    const {content,provider}=await callLLMForContent(shell.metadata,TWENTY_PROMPT);
+    let {content,provider}=await callLLMForContent(shell.metadata,TWENTY_PROMPT);
+    if(content && !readTwentyPlan(content)) ({content,provider}=await callLLMForContent(shell.metadata,TWENTY_PROMPT+" Semak semula supaya 13 ialah soalan pertama dan 20 soalan kelima, kedua-duanya count, sebelum memulangkan JSON."));
     if(!readTwentyPlan(content)) throw new Error("Pelan Kenali 11 hingga 20 tidak lulus. Draf tidak ditulis; semak aturan 5+5 dan nombor 11–20.");
     const draft=buildTwentyDraft(content);
     const lesson={...shell,...draft,twenty_reviewed_format:true,metadata:{...shell.metadata,...draft.metadata},ai_provider:provider,is_fallback:false};

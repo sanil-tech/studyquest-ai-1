@@ -20,7 +20,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import BlockRenderer, { bersihkanTeksUntukSuara } from "@/components/lesson/BlockRenderer";
 import LessonShellRenderer from "@/components/lesson/LessonShellRenderer";
 import KenaliTwentyJourney from "@/components/lesson/KenaliTwentyJourney";
-import { twentyPublishedView } from "../../base44/shared/kenaliTwentyLearning.mjs";
+import { twentyPublishedView, twentySamplePackage } from "../../base44/shared/kenaliTwentyLearning.mjs";
 import { isKenaliSifarStory } from "@/lib/kenaliSifarStory";
 import { getSampleKSSRLesson } from "@/services/generateKSSRContent";
 import { findCuratedMathYear1Lesson } from "@/data/kssr/matematikTahun1";
@@ -55,7 +55,7 @@ export default function LessonPage() {
   const searchParams = new URLSearchParams(location.search);
   const isDraftPreview = searchParams.get("preview") === "true";
   const isPublishedPreview = searchParams.get("published_preview") === "1";
-  const isPreviewMode = isDraftPreview || isPublishedPreview;
+  const isPreviewMode = isDraftPreview || isPublishedPreview || (import.meta.env.DEV && searchParams.get("devSample")==="kenali-11-20-padan");
   const previewVersionId = searchParams.get("lesson_version_id") || searchParams.get("versionId");
   const lessonIdParam = searchParams.get("lessonId") || searchParams.get("lesson_id") || null;
   const devSample = searchParams.get("devSample");
@@ -102,7 +102,7 @@ export default function LessonPage() {
         setLoading(true);
 
         if (devSample) {
-          const sampleData = getSampleKSSRLesson(devSample);
+          const sampleData = import.meta.env.DEV && devSample==="kenali-11-20-padan" ? twentySamplePackage() : getSampleKSSRLesson(devSample);
           if (isMounted) setPackageData(sampleData);
           return;
         }

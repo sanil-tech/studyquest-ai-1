@@ -35,3 +35,21 @@ test("a guli cannot count twice; the next tray continues from eleven",()=>{
  assert.equal(markTwenty(picked,12,13),picked);
  assert.equal(markTwenty(picked,13,13),picked);
 });
+
+test("paket murid mengekalkan Padan Bersama serta 13 dahulu dan 20 kelima", async ()=>{
+ const {twentySamplePackage,twentyPublishedView,readTwentyJourney}=await import("../base44/shared/kenaliTwentyLearning.mjs");
+ const pkg=twentySamplePackage();
+ const read=readTwentyJourney(pkg.content_blocks);
+ const view=twentyPublishedView(pkg,pkg.content_blocks);
+ assert.equal(view.kind,"twenty");
+ assert.deepEqual(view.lesson,read);
+ assert.deepEqual(view.lesson.blocks[4].content.bridge.example.groups,[10,3]);
+ assert.equal(view.lesson.blocks[4].content.bridge.correct,"11");
+ assert.equal(view.lesson.blocks[5].content.questions[0].number,13);
+ assert.equal(view.lesson.blocks[5].content.questions[4].number,20);
+ assert.equal(twentyPublishedView({...pkg,lesson:{...pkg.lesson,status:"draft"}},pkg.content_blocks).kind,"blocked");
+ assert.equal(twentyPublishedView({...pkg,lesson:{...pkg.lesson,topic_name:"Kenali Sifar"}},pkg.content_blocks).kind,"blocked");
+ const broken=structuredClone(pkg.content_blocks);
+ broken[4].payload.bridge.correct="12";
+ assert.equal(twentyPublishedView(pkg,broken).kind,"blocked");
+});
