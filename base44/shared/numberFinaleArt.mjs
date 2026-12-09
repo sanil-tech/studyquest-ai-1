@@ -21,7 +21,7 @@ export const CHAPTER_FINALE_ART=Object.freeze({
   "twenty": [
     "play",
     "Dua bekas guli sudah dikira",
-    "Bekas pertama penuh dengan sepuluh guli. Bekas kedua ada tiga. Semuanya tiga belas.",
+    "Bekas kiri ada dua baris, lima guli pada setiap baris. Bekas kanan ada tiga guli. Semuanya tiga belas.",
     "10 guli dan 3 lagi. Semuanya 13."
   ],
   "writeTwenty": [

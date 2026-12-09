@@ -19,7 +19,7 @@ test("precise solution stays in the illustration, and previously approved illust
  assert.match(chapter,/const endingScene=comparison\?<RambutanMissionOutcome[^>]+>:<BundarMissionOutcome/);
  assert.match(chapter,/if\(index===4\)\{setOffer\(true\);return;/);
 });
-test("Painted results for Tulis 0 hingga 10 and Kombinasi Nombor do not get duplicate overlays",()=>{
+test("Painted results for writing, combination and 11–20 do not get duplicate overlays",()=>{
  const scene=read("src/components/lesson/NumberFinaleScene.jsx");
- assert.match(scene,/!\(art && \["write","combine"\]\.includes\(mission\)\) && <g/);
+ assert.match(scene,/!\(art && \["write","combine","twenty"\]\.includes\(mission\)\) && <g/);
 });
