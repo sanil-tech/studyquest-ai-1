@@ -58,6 +58,7 @@ export const NUMBER_NARRATION_REPAIRS = Object.freeze({
    "misi-akhir-petunjuk":"Cuba lagi. Kira langkah dari dua puluh tujuh ke setiap stesen.",
  },
  compare:{
+   "teroka-3":"Padankan satu pensel merah dengan satu pensel biru. Pensel merah habis dahulu. Masih ada tiga batang pensel biru. Jadi, pensel merah lebih sedikit.",
    "cuba-petunjuk":"Cuba padankan dua kumpulan itu satu dengan satu.",
    "cuba-jawapan":"Betul! Kumpulan tujuh ada tiga buah berbaki. Jadi kumpulan empat lebih sedikit.",
  },
