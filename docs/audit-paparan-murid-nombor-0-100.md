@@ -28,3 +28,11 @@
 - Enam draf cabang dinilai pada kod penanda tahap dan laluan pratonton. Belum disahkan melalui render, akaun murid sebenar atau LessonVersion yang diterbitkan. Dua modul kurasi dinilai di Pratonton Paparan Murid, bukan melalui rekod pelajaran murid berasingan.
 - Pembetulan setakat ini: tiga draf menggunakan komponen SukuTrail yang sama dengan Kenali Sifar, dan label Mula pengembaraan. Draf dan latihan tidak diterbitkan.
 - Gerbang akhir: 15 laluan melalui komponen pengembaraan yang sesuai dan data versi yang disimpan; lalui kelima-lima peringkat, semak fokus, saiz sasaran, sasaran ketik dan limpahan; bandingkan pembukaan, teks/visual dan keadaan latihan/penutup, pada telefon/tablet/komputer. Semak paparan produksi hanya bagi nota yang sudah diterbitkan.
+
+### Susulan: penyelarasan dalam satu cabang semakan
+- Indeks Studio membuka 15 subtopik melalui nama penuh, Tahun 1 dan bab, bukan melalui kod SP yang berkongsi nilai. Empat rekod live ditanda versi terbit dan sebelas lagi ditanda draf mengikut sumber.
+- Kesemua sebelas draf dibuka dan memaparkan lima penanda Jejak Suku dalam pelayar. Lebar panel diperiksa pada 375 px dan 857 px, tanpa limpahan luar panel. Pada enam draf cabang, kad pengajaran/bonus telah dipetakan di bawah peringkat asal dan dua kad Ingat ringkas ditambah jika tiada.
+- Banyak dan Sedikit dan Kenali Bundar: JS laluan sebenar disemak dari Misi → Teroka → Cuba → Ingat → Pengukuhan; jawab lima teras, pastikan lima pilihan ditawarkan, tamat tanpa memilih bonus dan lihat penutup. Bank pengukuhan adaptasi berasingan daripada bank PBD asal.
+- Tiga nota terbit yang sebelum ini menyembunyikan Jejak Suku pada skrin mula dilengkapi penanda itu dalam kod cabang. Klip dan kod simpanan tidak berubah. Ujian kod tetap tidak membuktikan paparan dalam sesi PIN murid atau sambungan rekod produksi ke preview cabang.
+- Pautan rekod terbit mengasingkan pratonton dalam cabang daripada versi live sebagai rujukan. Ujian awal laluan preview dengan Test Data memulangkan 404; audit tidak menandakan semua empat laluan pratonton terbit telah lulus.
+- Ujian lint, 23 ujian automatik dan binaan lulus. Tiada merge ke main, deploy, penerbitan nota, penjanaan audio atau pengubahsuaian rekod murid.
