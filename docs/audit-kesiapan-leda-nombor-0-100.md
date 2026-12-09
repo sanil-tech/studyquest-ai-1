@@ -16,3 +16,8 @@ Sebelum kelompok: ikat setiap paparan terkini kepada versi draf yang stabil; bin
 Panel **Klip Leda · Misi Berjaya** menyimpan penutup asal Leda yang belum ada untuk subtopik yang ditanda disemak. Ia menyemak isi skrip dan storan, tidak menggunakan suara gantian, dan membaca semula rekod selepas proses. Uji satu sebelum menyambung kelompok. Panel ini hanya meliputi penutup dan tidak menulis ke versi nota bila berjalan.
 
 Semakan akhir setiap subtopik: buka semula versi draf yang tepat; ikut sapaan, Misi, Teroka, Cuba, Ingat, lima soalan pengukuhan dan penyelesaian Misi Berjaya; semak audio sepadan dengan setiap tindakan dan tiada kebocoran jawapan; uji telefon, tablet dan komputer; semak laluan kembali ke peta dan pilihan bonus. Catat status setiap satu. Terbit hanya selepas semua lengkap dan uji semula paparan murid sebenar. Jangan anggap ujian kod atau markah semakan sama dengan audio disahkan.
+
+### Hasil ujian dalam Admin Studio
+- 14/14 penutup Misi Berjaya tersimpan dan sepadan. Sampel Banyak dan Sedikit dijana dahulu, kemudian sambungan mengekalkannya dan menjana 13 penutup lain.
+- Muat semula pratonton mengembalikan 14/14. Keempat belas kad penutup dalam pratonton guru menunjukkan kawalan audio yang memadankan skrip semasa. Kesemua 14 aset berjaya diambil dan dibaca sebagai WAV tidak kosong (9.8–15.6 saat). Ini bukan pengesahan dengar penuh atau ujian paparan murid.
+- Lint, binaan dan 153 ujian kod lulus. Tiada penerbitan. Kekal tertahan: semak/padankan/isi klip yang tiada antara sapaan dan pengukuhan, hubungkan keseluruhan audio kepada versi draf yang akan diterbit, dan jalankan laluan murid sebelum dan selepas penerbitan.
