@@ -111,7 +111,7 @@ function WritingTrail({stage,done}){
 }
 
 
-function WritingBox({question,onNext,onFeedback,nextLabel="Seterusnya"}){
+function WritingBox({question,onNext,onFeedback,nextLabel="Seterusnya",saving=false}){
   const id=useId();
   const nextRef=useRef(null);
   const [draft,setDraft]=useState("");
@@ -126,7 +126,7 @@ function WritingBox({question,onNext,onFeedback,nextLabel="Seterusnya"}){
       maxLength={40} readOnly={Boolean(result?.correct)} className="block min-h-12 w-full rounded-xl border border-teal-800 px-3 text-lg focus:outline focus:outline-2"/>
     {!result?.correct&&<button type="submit" className={primary}>Semak jawapan</button>}
     <p role="status" aria-atomic="true" className="min-h-6 font-medium">{result?.message}</p>
-    {result?.correct&&<button type="button" className={primary} ref={nextRef} onClick={onNext}>{nextLabel}</button>}
+    {result?.correct&&<button type="button" className={primary} ref={nextRef} onClick={()=>onNext(value)} disabled={saving}>{nextLabel}</button>}
   </form>;
 }
 
@@ -163,11 +163,12 @@ function PaperWritingExample({number}){
   </figure>;
 }
 
-export default function TulisTwentyJourney({blocks,sukuAudio}){
+export default function TulisTwentyJourney({blocks,sukuAudio,preview=true,onCoreComplete}){
   const [step,S]=useState(-1), [index,I]=useState(0), [seen,V]=useState(false), [bonus,B]=useState(false), [done,D]=useState(false);
   const [extraExample,setExtraExample]=useState(null);
   const [heardInvitation,setHeardInvitation]=useState(false);
-  const heading=useRef(null), answer=useRef(null);
+  const heading=useRef(null), answer=useRef(null), coreAnswers=useRef([]), lock=useRef(false);
+  const [saving,setSaving]=useState(false),[saveError,setSaveError]=useState("");
   const voice=useTulisVoice(blocks,sukuAudio);
   const go=(s,i=0)=>{
     S(s);I(i);V(false);
@@ -175,6 +176,17 @@ export default function TulisTwentyJourney({blocks,sukuAudio}){
     voice.play(s===0?"misi":s===1?"model-"+blocks[2].content.models[i].number:s===2?"try-"+i:s===3?"paper-"+guidedPaper[i]:s===4?"flash-"+i:"quiz-"+i);
   };
   const finish=()=>{D(true);voice.play("finish");};
+  const nextAnswer=async (value)=>{
+    if(lock.current)return;
+    if(index<5)coreAnswers.current[index]=value;
+    if(index===4&&onCoreComplete){
+      lock.current=true;setSaving(true);setSaveError("");
+      try{await onCoreComplete(coreAnswers.current.slice(0,5));}
+      catch(err){setSaveError(err?.message||"Kemajuan belum disimpan. Cuba sekali lagi.");return;}
+      finally{lock.current=false;setSaving(false);}
+    }
+    if(index===9)finish();else{I(index+1);voice.play(index===4?"quiz-bonus":"quiz-"+(index+1));}
+  };
   const feedback=(question,result)=>voice.play(result.correct?"answer-"+question.number:writingFeedback(result));
   useEffect(()=>{if(step>=0)heading.current?.focus();},[step,index,bonus,done]);
   useEffect(()=>{if(step===4&&seen)answer.current?.focus();},[step,seen]);
@@ -182,7 +194,7 @@ export default function TulisTwentyJourney({blocks,sukuAudio}){
   const next=(caption,fn)=> <button type="button" className={primary} onClick={fn}>{caption}</button>;
   const card=step===4?data(6).cards[index]:null;
   const q=step===5?data(5).questions[index]:null;
-  return <section aria-label="Pratonton Tulis 11 hingga 20" className="sq-tulis min-w-0 rounded-3xl border border-teal-200 bg-[#f9faf1] text-slate-950">
+  return <section aria-label={preview?"Pratonton Tulis 11 hingga 20":"Tulis 11 hingga 20"} className="sq-tulis min-w-0 rounded-3xl border border-teal-200 bg-[#f9faf1] text-slate-950">
     <audio ref={voice.player} preload="none" onError={voice.mediaError}/>
     <header className="sq-tulis-header space-y-2 rounded-t-3xl bg-teal-950 p-4 text-white">
     <p className="text-sm font-semibold text-teal-100">Tulis 11 hingga 20 · Suku Penyu</p>
@@ -284,9 +296,10 @@ export default function TulisTwentyJourney({blocks,sukuAudio}){
       <div className="flex flex-wrap gap-2">{next("Cuba 5 soalan pilihan",()=>{B(true);voice.play("quiz-5");})}<button type="button" className={secondary} onClick={finish}>Tamat pengembaraan</button></div>
     </div>:q&&<>
       <p>{index<5?"Latihan":"Pilihan"} · Soalan {index%5+1} / 5</p>
-      <WritingBox key={"quiz"+index} question={q} onFeedback={result=>feedback(q,result)} onNext={()=>{if(index===9)finish();else{I(index+1);voice.play(index===4?"quiz-bonus":"quiz-"+(index+1));}}} nextLabel={index===9?"Tamat pengembaraan":"Soalan seterusnya"}/>
+      {saveError&&<p role="alert">{saveError}</p>}
+      <WritingBox saving={saving} key={"quiz"+index} question={q} onFeedback={result=>feedback(q,result)} onNext={nextAnswer} nextLabel={index===9?"Tamat pengembaraan":"Soalan seterusnya"}/>
     </>)}
     </div>
-    <p className="m-4 border-t border-teal-100 pt-3 text-sm text-slate-600">Pratonton sahaja. Tulisan di kertas tidak dinilai atau disimpan oleh aplikasi.</p>
+    <p className="m-4 border-t border-teal-100 pt-3 text-sm text-slate-600">{preview&&"Pratonton sahaja. "}Tulisan di kertas tidak dinilai atau disimpan oleh aplikasi.</p>
   </section>;
 }
