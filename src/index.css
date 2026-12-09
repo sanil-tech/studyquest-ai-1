@@ -152,6 +152,6 @@
 .sq-choice-row > button { flex:0 1 7.5rem; }
 .sq-choice-row--numbers > button { flex-basis:clamp(3.25rem,22%,4.75rem); text-align:center; }
 .sq-choice-row--models > button { flex-basis:clamp(2.75rem,18%,4rem); }
-.sq-sign-track { display:flex; align-items:flex-start; justify-content:center; gap:clamp(.65rem,3.25cqi,1.5rem); width:100%; max-width:32rem; margin-inline:auto; container-type:inline-size; }
+.sq-sign-track { --sq-sign-gap:clamp(.65rem,3.25vw,1.5rem); display:flex; align-items:flex-start; justify-content:center; gap:var(--sq-sign-gap); width:100%; max-width:32rem; margin-inline:auto; }
 .sq-sign-track > li { position:relative; flex:1 1 0; min-width:0; }
-.sq-sign-arrow { position:absolute; inset-inline-start:100%; top:0; display:grid; min-height:2.75rem; width:clamp(.65rem,3.25cqi,1.5rem); place-items:center; font-size:clamp(.65rem,3.25cqi,1rem); }
+.sq-sign-arrow { position:absolute; inset-inline-start:100%; top:0; display:grid; min-height:2.75rem; width:var(--sq-sign-gap); place-items:center; font-size:clamp(.65rem,3.25vw,1rem); }

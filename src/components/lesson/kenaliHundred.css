@@ -44,8 +44,6 @@
 .kh-pocket i{display:block;width:70%;aspect-ratio:1.1;border:1px solid #704018;border-radius:72% 45% 61% 44%;background:radial-gradient(ellipse at 35% 27%,#f5c77c 0%,#bc7833 47%,#754318 100%);box-shadow:0 1px 1px #6a421f40}
 .kh-row-count{padding:.18rem .38rem;border-radius:.35rem;background:#fff7de;color:#632b13;font-weight:800;white-space:nowrap}
 .kh-model-total{margin-top:.6rem;padding:.5rem;border-radius:.55rem;background:#14543e;color:#fff;text-align:center;font-weight:800}
-.kh-options {display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem}
-@container kh (min-width:500px){.kh-options {grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 .kh-flash {max-inline-size:35rem}
 .kh-flash .kh-face {grid-area:1 / 1}
