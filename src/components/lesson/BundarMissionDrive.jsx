@@ -1,4 +1,3 @@
-import ReviewNarration from "@/components/lesson/ReviewNarration";
 import React, { useEffect, useRef, useState } from "react";
 
 const stationA=20;
@@ -14,7 +13,7 @@ function StationIcon(){
   </svg>;
 }
 
-export default function BundarMissionDrive({ onArrive }) {
+export default function BundarMissionDrive({ onArrive, renderNarration }) {
   const [n,setPosition]=useState(origin);
   const [wrong,setWrong]=useState(false);
   const [driving,setDriving]=useState(false);
@@ -33,7 +32,7 @@ export default function BundarMissionDrive({ onArrive }) {
     timers.current.push(setTimeout(onArrive,path.length*245+190));
   }
   return <section aria-label="Misi terakhir Kenali Bundar" className="mx-auto w-full max-w-xl space-y-4 rounded-2xl border border-emerald-200 bg-white p-3 text-teal-950 sm:p-5">
-    <ReviewNarration slot={driving?null:wrong?"misi-akhir-petunjuk":"misi-akhir"}/>
+    {renderNarration?.(driving?null:wrong?"misi-akhir-petunjuk":"misi-akhir")}
     <div className="text-center">
       <p className="text-sm font-extrabold text-emerald-800">Misi terakhir</p>
       <h3 className="text-xl font-extrabold">Bawa kereta Haris ke stesen.</h3>
