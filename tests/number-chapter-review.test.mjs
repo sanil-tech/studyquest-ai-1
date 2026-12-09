@@ -118,3 +118,9 @@ test("regrouping animates just the newly added seed and keeps a static reduced-m
  assert.match(view,/Jumlah kekal 100 · seratus/);
  assert.match(css,/@media\(prefers-reduced-motion:reduce\)\{\.kh-seed-added>span\{animation:none/);
 });
+
+test("Lebih atau Kurang has a visual Suku invitation before the two-basket mission",()=>{
+ const view=code("../src/components/lesson/LebihKurangJourney.jsx");
+ assert.match(view,/step<0&&[\s\S]*?<SukuWelcome[\s\S]*?Mula pengembaraan[\s\S]*?dua bakul benih/);
+ assert.match(view,/step===0&&<div className="lk-story">[\s\S]*?BANDING_MISSION/);
+});

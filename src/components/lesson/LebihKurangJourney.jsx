@@ -3,6 +3,7 @@ import { PracticeSoundSwitch, useDraftPracticeCelebration } from "@/components/l
 import { RecallReveal } from "@/components/lesson/RecallCard";
 import MissionStoryFrame from "@/components/lesson/MissionStoryFrame";
 import SukuTrail from "./SukuTrail";
+import SukuWelcome from "./SukuWelcome";
 import React,{useEffect,useMemo,useRef,useState} from "react";
 import {BANDING_MISSION,BANDING_TITLE} from "../../../base44/shared/lebihKurang.mjs";
 import "./lebihKurangJourney.css";
@@ -60,7 +61,9 @@ export default function LebihKurangJourney({blocks,onMap}){
  return <section className="lk-shell" aria-label="Pratonton Lebih atau Kurang">
  <header className="lk-head"><p>Kebun Suku Penyu · Lebih atau Kurang</p><h2 ref={head} tabIndex={-1}>{done?"Misi selesai!":step<0?BANDING_TITLE:step===6?"Ingat":steps[step]}</h2></header>
  <div className="lk-body"><SukuTrail stage={phase} furthest={phase} complete={done||step===5&&index>=5}/>
- {step<0&&<button className={button} onClick={()=>S(0)}>Mula pengembaraan</button>}
+ {step<0&&<div className="mt-3"><SukuWelcome action={<button type="button" className={button} onClick={()=>S(0)}>Mula pengembaraan</button>}>
+   Jom ke batas kebun! Suku ada dua bakul benih untuk kita bandingkan.
+ </SukuWelcome></div>}
  {step===0&&<div className="lk-story">{STORY_ART&&<MissionStoryFrame src={STORY_ART} alt="Suku Penyu melihat dua bakul bekalan benih di kebun." width={1080} height={720} />}<div className="lk-section"><p className="lk-prompt">“{BANDING_MISSION}”</p><button className={button} onClick={()=>S(1)}>Jom padankan</button></div></div>}
  {step===1&&<Pairing {...concept.pairing} onNext={()=>S(2)}/>}
  {step===2&&<CompareModels key={part} model={part===0?concept.compare:concept.compareOnes} second={part===1} onNext={()=>part===0?P(1):S(3)}/>}
