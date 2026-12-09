@@ -1,3 +1,4 @@
+import NumberLedaReviewPanel from "@/components/admin/NumberLedaReviewPanel";
 // src/components/AdminContentStudio.jsx
 // Studio Kandungan & Nota KSSR Bersepadu
 // Pustaka KSSR kini disusun mengikut Topik & Subtopik Matematik KSSR Semakan (Tahun 1 - Tahun 6),
@@ -1492,6 +1493,7 @@ export default function AdminContentStudio() {
             <p className="font-bold text-emerald-900">Jejak Suku · Pratonton</p>
             <h2 id="number-map-title" tabIndex={-1} ref={numberMapHeading} className="text-2xl font-extrabold text-emerald-950">Peta pengembaraan</h2>
             <p className="mt-2">Semakan sebelum Leda · Nombor hingga 100</p>
+            <NumberLedaReviewPanel marks={numberReviewMarks}/>
             <p className="mt-2 font-bold" role="status">{reviewCount}/{reviewSubtopics.length} nota ditanda sudah disemak.</p>
             <p className="mt-1 text-sm">Buka setiap nota. Semak ayat yang akan dibaca Suku, arahan, gambar dan aliran murid. Tanda semakan disimpan dalam pelayar ini sahaja. Menanda nota tidak menjana audio atau menerbitkannya.</p>
             {reviewStorageFailed && <p role="alert" className="mt-2 font-semibold">Pelayar tidak dapat menyimpan tanda semakan. Tanda hanya kekal dalam sesi ini.</p>}
