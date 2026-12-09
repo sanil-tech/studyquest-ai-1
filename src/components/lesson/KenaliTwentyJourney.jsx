@@ -4,7 +4,7 @@ import { RecallReveal } from "@/components/lesson/RecallCard";
 import React, { useEffect, useRef, useState } from "react";
 import { markTwenty } from "../../../base44/shared/kenaliTwentyLearning.mjs";
 import KenaliTwentyStory from "./KenaliTwentyStory";
-import sukuPortrait from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
+import SukuWelcome from "./SukuWelcome";
 import SukuTrail from "./SukuTrail";
 import { ZERO_STAGES } from "@/lib/kenaliSifarJourney";
 import { useTwentyVoice } from "./useTwentyVoice";
@@ -84,14 +84,7 @@ export default function KenaliTwentyJourney({lesson, preview=true, onCoreComplet
     </div>}
     {voice.failed&&<p role="status">Bacaan belum dapat dimainkan. Kamu masih boleh ikut arahan pada kad.</p>}
     <SukuTrail stage={stage<0?0:stageTrail[stage]} furthest={stage<0?0:stageTrail[stage]} complete={finished||stage===5&&index>=5}/>
-    {stage<0&&(preview?<div className="grid max-w-3xl grid-cols-[3.5rem_minmax(0,1fr)] items-start gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-3 sm:grid-cols-[4.5rem_minmax(0,1fr)] sm:gap-4 sm:p-4">
-      <img src={sukuPortrait} width="72" height="72" alt="Suku Penyu" className="size-14 rounded-full border-2 border-white bg-emerald-100 object-cover sm:size-[72px]"/>
-      <div className="min-w-0 space-y-1">
-        <p className="text-sm font-bold text-teal-900">Suku Penyu</p>
-        <p className="text-lg leading-relaxed">Jom ke meja guli! Ada dua bekas menanti kita.</p>
-      </div>
-      <div className="col-span-2">{button("Mula pengembaraan",()=>go(0))}</div>
-    </div>:<><p className="text-lg">{copy.greeting}</p>{button("Mula pengembaraan",()=>go(0,0,"misi"))}</>)}
+    {stage<0&&(preview?<SukuWelcome action={button("Mula pengembaraan",()=>go(0))}>Jom ke meja guli! Ada dua bekas menanti kita.</SukuWelcome>:<><p className="text-lg">{copy.greeting}</p>{button("Mula pengembaraan",()=>go(0,0,"misi"))}</>)}
     {stage===0&&<>
       <KenaliTwentyStory/>
       <div className="max-w-3xl space-y-2 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3">

@@ -3,6 +3,7 @@ import { PracticeSoundSwitch, useDraftPracticeCelebration } from "@/components/l
 import { RecallReveal } from "@/components/lesson/RecallCard";
 import MissionStoryFrame from "@/components/lesson/MissionStoryFrame";
 import SukuTrail from "./SukuTrail";
+import SukuWelcome from "./SukuWelcome";
 import React, { useEffect, useRef, useState } from "react";
 import { modelHundred, regroupNinetyNine, makeHundredQuestions } from "../../../base44/shared/kenaliHundred.mjs";
 import storyImage from "@/assets/images/kenali-21-100-bekalan-benih.webp";
@@ -114,7 +115,9 @@ export default function KenaliHundredJourney({plan,onMap}){
       <h2 tabIndex={-1} ref={h} className="text-2xl font-extrabold">{done?"Misi selesai!":step<0?"Bekalan Benih Suku Penyu":stages[step]}</h2>
     </header>
     <div className="space-y-3 p-4"><SukuTrail stage={phase} furthest={phase} complete={done||step===5&&index>=5}/>
-      {step<0&&<button className={main} onClick={()=>go(0)}>Mula pengembaraan</button>}
+      {step<0&&<SukuWelcome action={<button type="button" className={main} onClick={()=>go(0)}>Mula pengembaraan</button>}>
+        Jom ke kebun! Suku dah bawa benih untuk ditanam.
+      </SukuWelcome>}
       {step===0&&<div className="kh-story">
         <MissionStoryFrame src={storyImage} alt="Suku Penyu membawa beg benih ke kebun." width={1080} height={720} />
         <div className="space-y-3"><p className="text-lg font-bold">“Tolong Suku bilang bekalan ini. Berapa biji benih yang kita ada untuk kebun?”</p><button className={main} onClick={()=>go(1)}>Jom bilang</button></div>

@@ -75,7 +75,15 @@ test("four live notes have all eight ordered blocks for read-only review without
 test("Kenali 11 hingga 20 preview shows Suku before Start, without replaying the old opening audio",async()=>{
  const fs=await import("node:fs");
  const view=fs.readFileSync(new URL("../src/components/lesson/KenaliTwentyJourney.jsx",import.meta.url),"utf8");
- assert.match(view,/stage<0&&\(preview\?[\s\S]*?src=\{sukuPortrait\}[^>]*alt="Suku Penyu"[\s\S]*?Jom ke meja guli![\s\S]*?button\("Mula pengembaraan",\(\)=>go\(0\)\)/);
+ assert.match(view,/stage<0&&\(preview\?<SukuWelcome action=\{button\("Mula pengembaraan",\(\)=>go\(0\)\)\}>Jom ke meja guli!/);
  assert.match(view,/copy.greeting[\s\S]*?go\(0,0,"misi"\)/);
  assert.match(view,/stage===0&&<>[\s\S]*?<KenaliTwentyStory\/>[\s\S]*?copy.mission/);
+});
+
+test("Kenali 21 hingga 100 welcomes children with Suku before opening the seed mission",()=>{
+ const shared=code("../src/components/lesson/SukuWelcome.jsx");
+ const hundred=code("../src/components/lesson/KenaliHundredJourney.jsx");
+ assert.match(shared,/src=\{sukuPortrait\}[^>]*alt="Suku Penyu"/);
+ assert.match(hundred,/step<0&&<SukuWelcome[\s\S]*?Mula pengembaraan[\s\S]*?Jom ke kebun!/);
+ assert.match(hundred,/step===0&&<div className="kh-story">[\s\S]*?<MissionStoryFrame/);
 });
