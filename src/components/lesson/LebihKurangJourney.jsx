@@ -44,16 +44,17 @@ function Pairing({a,b,onNext}){
   {done&&<button type="button" className={button} onClick={show?onNext:()=>S(true)}>{show?"Bandingkan bekalan":"Lihat benih tanpa pasangan"}</button>}
  </div>;
 }
-function Quantities({n,highlight,label}){
+function Quantities({n,highlight,label,showTotal=true,showLooseCount=false}){
  const tens=Math.floor(n/10),ones=n%10;
  return <div className="lk-box lk-quantity">
-   <h3>{label}</h3><p className="lk-amount">{n} benih</p>
+   <h3>{label}</h3>{showTotal&&<p className="lk-amount">{n} benih</p>}
    <div className={highlight==="puluh"?"lk-group lk-highlight":"lk-group"}><p>Dulang penuh</p>
      <div className="lk-trays" role="img" aria-label={tens+" dulang, sepuluh benih setiap dulang"}>
        {tens===0?<span>Tiada</span>:seq(tens).map(i=><span className="lk-tray" key={i} aria-hidden="true">{seq(10).map(j=><i key={j}/>)}</span>)}
      </div>
    </div>
    <div className={highlight==="sa"?"lk-group lk-highlight":"lk-group"}><p>Benih di luar dulang</p>
+     {showLooseCount&&<p className="lk-recall-count">{ones} benih</p>}
      <div className="lk-loose" role="img" aria-label={ones+" biji benih di luar dulang"}>
        {ones===0?<span>Tiada</span>:seq(ones).map(i=><i key={i} aria-hidden="true"/>)}
      </div>
@@ -120,7 +121,17 @@ export default function LebihKurangJourney({blocks,onMap}){
  {step===2&&<CompareModels key={part} model={part===0?concept.compare:concept.compareOnes} second={part===1} onNext={()=>part===0?P(1):S(3)}/>}
  {step===3&&<NumberLine line={worked.line} onNext={()=>S(4)}/>}
  {step===4&&<Question q={practice.question} next="Buka kad imbas" onNext={()=>S(6)}/>}
- {step===6&&<RecallReveal prompt="Jika dulang penuh sama banyak, apa yang kita bandingkan seterusnya?" answer="Bandingkan benih di luar dulang. Itulah bilangan sa." revealed={recall} onReveal={()=>setRecall(v=>!v)} onNext={()=>S(5)}/>}
+ {step===6&&<RecallReveal prompt="Jika dulang penuh sama banyak, apa yang kita bandingkan seterusnya?"
+   answer={<>Bandingkan benih di luar dulang. Itulah bilangan sa. <strong>{concept.compareOnes.a%10} benih kurang daripada {concept.compareOnes.b%10} benih.</strong></>}
+   revealed={recall} onReveal={()=>setRecall(v=>!v)} onNext={()=>S(5)}>
+   <figure className="lk-recall-visual" aria-label="Dua bekalan dengan bilangan dulang penuh yang sama">
+    <div className="lk-baskets">
+     <Quantities n={concept.compareOnes.a} label="Bekalan A" showTotal={false} highlight={recall?"sa":undefined} showLooseCount={recall}/>
+     <Quantities n={concept.compareOnes.b} label="Bekalan B" showTotal={false} highlight={recall?"sa":undefined} showLooseCount={recall}/>
+    </div>
+    <figcaption>{recall?"Lihat kumpulan benih yang ditanda.":"Lihat kedua-dua bekalan dahulu."}</figcaption>
+   </figure>
+ </RecallReveal>}
  {step===5&&(done?<SukuMissionSuccess mission="more" onMap={onMap}/>:index===5&&!bonus?<SukuMissionSuccess mission="more" onMap={onMap} onBonus={()=>B(true)}/>:<div className="lk-section"><p className="lk-quiz-count">{index<5?"Latihan utama":"Bonus pilihan"} · Soalan {index%5+1} daripada 5</p><PracticeSoundSwitch celebration={celebration}/><Question key={index} q={q} onCorrect={celebration.reward} next={index===4?"Selesai latihan utama":index===9?"Tamat pengembaraan":"Soalan seterusnya"} onNext={()=>index===9?D(true):I(index+1)}/></div>)}
  </div>
  <p className="lk-foot">Pratonton sahaja. Tiada TP, syiling atau XP. Narasi Suku belum dijana.</p>

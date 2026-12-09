@@ -35,3 +35,13 @@ test("Teroka separates what to touch, what to compare, and what was learned from
  assert.match(jsx,/Kedua-dua bekalan ada \{aTrays\} dulang penuh\. Di luar dulang, A ada \{a%10\} benih dan B ada \{b%10\} benih/);
  assert.match(jsx,/Lihat dua nombor yang ditanda/);
 });
+
+test("Ingat depicts equal tens and reveals only the loose seed counts with the answer",()=>{
+ const jsx=file("src/components/lesson/LebihKurangJourney.jsx");
+ const input=JSON.parse(file("src/data/lebih-atau-kurang-pelan-disemak.json"));
+ const {a,b}=buildBandingDraft(input).find(x=>x.block_type==="CONCEPT_CPA").content.compareOnes;
+ assert.equal(Math.floor(a/10),Math.floor(b/10));
+ assert.deepEqual([a%10,b%10],[3,8]);
+ assert.match(jsx,/lk-recall-visual[\s\S]*?concept.compareOnes.a[\s\S]*?showTotal=\{false\} highlight=\{recall\?"sa":undefined\} showLooseCount=\{recall\}/);
+ assert.match(jsx,/concept.compareOnes.b[^\n]*showLooseCount=\{recall\}/);
+});

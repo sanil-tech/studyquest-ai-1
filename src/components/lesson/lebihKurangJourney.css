@@ -56,3 +56,8 @@
 .lk-foot{margin-top:0}
 @container lk (min-width:650px){.lk-body{gap:1.25rem}.lk-stage{padding:1.1rem}}
 @container lk (max-width:420px){.lk-stage .lk-seeds{grid-template-columns:repeat(auto-fit,minmax(min(100%,44px),1fr))}.lk-stage .lk-seed{min-width:0}}
+
+.lk-recall-visual{min-width:0;display:grid;gap:.55rem}
+.lk-recall-visual figcaption{font-size:.88rem;color:#34594a}
+.lk-recall-visual .lk-highlight{border-color:#1855a6;background:#eef6ff}
+.lk-recall-visual .lk-recall-count{display:inline-block;margin-block:.2rem .3rem;padding:.18rem .4rem;border-radius:.38rem;background:#d9ebff;color:#173a6b;font-weight:800}
