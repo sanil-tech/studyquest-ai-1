@@ -108,3 +108,13 @@ test("only the first full-tray model labels the two five-seed rows and their tot
  assert.match(first,/1 dulang penuh = 10 benih/);
  assert.doesNotMatch(board,/kh-row-count|1 dulang penuh = 10 benih/);
 });
+
+test("regrouping animates just the newly added seed and keeps a static reduced-motion explanation",()=>{
+ const view=code("../src/components/lesson/KenaliHundredJourney.jsx");
+ const css=code("../src/components/lesson/kenaliHundred.css");
+ assert.match(view,/i===highlightSeed\?" kh-new kh-seed-added"/);
+ assert.match(view,/reserveSeedSpace=\{phase===0\}/);
+ assert.match(view,/99 \+ 1 = 100/);
+ assert.match(view,/Jumlah kekal 100 · seratus/);
+ assert.match(css,/@media\(prefers-reduced-motion:reduce\)\{\.kh-seed-added>span\{animation:none/);
+});

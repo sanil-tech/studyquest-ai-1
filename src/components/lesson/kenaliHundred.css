@@ -55,3 +55,14 @@
 @container kh (min-width:500px) {
   .kh-flash-actions {flex-direction:row;justify-content:flex-end}
 }
+
+
+.kh-seed-space{flex:none;border:2px dashed #a77d50;background:#fffaf0}
+.kh-seed-added>span{animation:kh-land-seed .6s cubic-bezier(.25,.65,.38,1) both}
+@keyframes kh-land-seed {
+  0%{opacity:0;transform:translateY(-1.55rem) scale(.78)}
+  20%{opacity:1}
+  76%{opacity:1;transform:translateY(.12rem) scale(1.08,.91)}
+  100%{opacity:1;transform:translateY(0) scale(1)}
+}
+@media(prefers-reduced-motion:reduce){.kh-seed-added>span{animation:none}}
