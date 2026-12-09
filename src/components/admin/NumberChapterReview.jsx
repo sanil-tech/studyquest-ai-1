@@ -1,3 +1,6 @@
+import ReviewNarration,{ReviewNarrationSwitch} from "@/components/lesson/ReviewNarration";
+import {ReviewNarrationContext} from "@/lib/reviewNarrationContext";
+import {findNarration,narrationKeys,readNumberNarration} from "@/lib/reviewedNumberNarration";
 import {base44} from "@/api/base44Client";
 import {readReviewLeda} from "@/lib/reviewedNumberLeda";
 import {ReviewLedaPreviewContext} from "@/lib/reviewLedaPreviewContext";
@@ -70,7 +73,8 @@ function CuratedNumberJourney({kind,lesson,title,onMap,trialClips}){
  const [stage,setStage]=useState(0),[furthest,setFurthest]=useState(0),[sample,setSample]=useState(0),[choice,setChoice]=useState(""),[reveal,setReveal]=useState(false),[index,setIndex]=useState(0),[offer,setOffer]=useState(false),[done,setDone]=useState(false);
  const [roundSolved,setRoundSolved]=useState(false);
  const celebration=useDraftPracticeCelebration(stage===4&&!done?(offer&&kind==="round"?"bundar-mission":!offer?index:null):null);
- const [narration,setNarration]=useState(true);
+ const [waitingAudio,setWaitingAudio]=useState(false);
+ const voice=React.useContext(ReviewNarrationContext);
  const blocks=Object.fromEntries((lesson?.blocks??[]).map(b=>[b.block_type,b.content]));
  const story=blocks.STORY_HOOK;
  if(!story||!blocks.CONCEPT_CPA||!blocks.WORKED_EXAMPLE)return <p role="alert">Modul asal tidak dapat dimuatkan.</p>;
@@ -82,16 +86,17 @@ function CuratedNumberJourney({kind,lesson,title,onMap,trialClips}){
   title:comparison?"Contoh padanan":"Contoh bundar",explanation:example.correct_reasoning||example.problem_statement,visual:example.visual
  }][sample];
  const roundExample=bundarExamples[sample];
- const go=s=>{if(s===stage)return;setStage(s);setFurthest(prev=>Math.max(prev,s));setChoice("");setReveal(false);};
+ const go=s=>{if(s===stage)return;setWaitingAudio(false);setStage(s);setFurthest(prev=>Math.max(prev,s));setChoice("");setReveal(false);};
  const tryStem=comparison?"Bandingkan kumpulan 4 buah dengan kumpulan 7 buah. Kumpulan 4 buah …":"Bundarkan 76 kepada puluh terdekat.";
  const tryAnswer=comparison?"lebih sedikit":"80";
  const choices=comparison?["lebih sedikit","sama banyak","lebih banyak"]:["70","80","76"];
  const flash=comparison?{front:"Lihat dua baris buah. Ada buah yang tidak berpasangan?",back:<>Tiada buah berbaki. Kedua-dua kumpulan <strong>sama banyak</strong>.</>}:{front:"Antara 20 dan 30, ke mana kita bundarkan 25?",back:"30. Apabila jaraknya sama, pilih nombor puluh yang lebih besar."};
+ const slot=done?null:stage===0?"misi":stage===1?(comparison&&sample===3?null:"teroka-"+sample):stage===2?(choice?null:"cuba"):stage===3?(reveal?"ingat-jawapan":"ingat"):offer?(!comparison&&!roundSolved?"misi-akhir":null):(choice?(choice===q.answer?"jawapan-":"petunjuk-"):"soalan-")+index;
  return <section aria-label={"Pratonton "+title} className="mx-auto w-full max-w-2xl min-w-0 space-y-4 text-teal-950">
   <h2 className="break-words text-2xl font-extrabold">{title}</h2>
   <SukuTrail stage={stage} furthest={furthest} complete={done||(comparison?(offer||index>=5):roundSolved)} onGoTo={done||offer||index>=5?undefined:go}/>
-  {trialClips&&<button type="button" className={neutral} aria-pressed={narration} onClick={()=>setNarration(v=>!v)}>Suara Suku: {narration?"hidup":"senyap"}</button>}
-  {done?<SukuMissionSuccess mission={kind} onMap={onMap} scene={endingScene}/>:<>
+  <ReviewNarrationSwitch/><ReviewNarration slot={slot} waiting={waitingAudio}/>
+  {done?<SukuMissionSuccess mission={kind} onMap={onMap} scene={endingScene} clips={trialClips} audioEnabled={!!voice?.enabled}/>:<>
   {stage===0&&<div className={card}>
    {comparison?<MissionStoryFrame src={story.image_url} alt="Aina dan Adam membandingkan buah di kebun." />:<MissionStoryFrame src={bundarStory} width={1536} height={1024} alt="Haris dan Suku Penyu melihat kereta mainan yang berhenti di antara dua stesen kayu." />}
    <h3 className="text-xl font-bold">Misi Suku Penyu</h3><p>{comparison?story.story_text:"Kereta mainan Haris berhenti di nombor 27. Ada satu stesen di kiri dan satu lagi di kanan."}</p><p>{comparison?story.help_continuation:"Bantu Haris cari stesen yang lebih dekat. Suku akan tunjuk cara mengira jaraknya di Teroka."}</p>
@@ -108,13 +113,13 @@ function CuratedNumberJourney({kind,lesson,title,onMap,trialClips}){
   </div>}
   {stage===3&&<RecallReveal prompt={flash.front} answer={flash.back} revealed={reveal} onReveal={()=>setReveal(v=>!v)} onNext={()=>go(4)}>{comparison?<RambutanPairs revealed={reveal}/>:<BundarDistanceGuide start={20} number={25} reveal={reveal}/>}</RecallReveal>}
   {stage===4&&!done&&(!offer||(!comparison&&!roundSolved))&&<PracticeSoundSwitch celebration={celebration}/>}
-  {stage===4&&(offer?(!comparison&&!roundSolved?<BundarMissionDrive onArrive={()=>{if(!trialClips)celebration.reward();setRoundSolved(true);}}/>:<SukuMissionSuccess mission={kind} onMap={onMap} scene={endingScene} clips={trialClips} audioEnabled={!!trialClips&&narration} onBonus={()=>{setIndex(5);setChoice("");setOffer(false);}}/>):<div className={card}><p>{index<5?"Teras":"Pilihan"} · Soalan {index%5+1} daripada 5</p><h3 className="text-xl font-bold">{q.stem}</h3><MobileVisual visual={q.visual}/>
-    <div className="sq-choice-stack" role="group" aria-label="Pilihan jawapan">{q.choices.map(c=><button type="button" className={neutral} key={c} aria-pressed={choice===c} disabled={choice===q.answer} onClick={()=>{if(choice===q.answer)return;setChoice(c);if(c===q.answer)celebration.reward();}}>{c}</button>)}</div>
+  {stage===4&&(offer?(!comparison&&!roundSolved?<BundarMissionDrive onArrive={()=>{if(!trialClips)celebration.reward();setRoundSolved(true);}}/>:<SukuMissionSuccess mission={kind} onMap={onMap} scene={endingScene} clips={trialClips} audioEnabled={!!trialClips&&!!voice?.enabled} onBonus={()=>{setIndex(5);setChoice("");setOffer(false);}}/>):<div className={card}><p>{index<5?"Teras":"Pilihan"} · Soalan {index%5+1} daripada 5</p><h3 className="text-xl font-bold">{q.stem}</h3><MobileVisual visual={q.visual}/>
+    <div className="sq-choice-stack" role="group" aria-label="Pilihan jawapan">{q.choices.map(c=><button type="button" className={neutral} key={c} aria-pressed={choice===c} disabled={choice===q.answer} onClick={()=>{if(choice===q.answer)return;setChoice(c);if(c===q.answer){setWaitingAudio(true);if(!celebration.reward(()=>setWaitingAudio(false)))setWaitingAudio(false);}}}>{c}</button>)}</div>
     {choice&&<p role="status">{choice===q.answer?q.explanation:q.hint}</p>}
-    {choice===q.answer&&<button type="button" className={button} onClick={()=>{if(index===4){setOffer(true);return;} if(index===9){setDone(true);return;}setChoice("");setIndex(i=>i+1);}}>{index===9?"Tamat pengembaraan":index===4?(comparison?"Selesai latihan teras":"Gerakkan kereta Haris"):"Soalan seterusnya"}</button>}
+    {choice===q.answer&&<button type="button" className={button} onClick={()=>{setWaitingAudio(false);if(index===4){setOffer(true);return;} if(index===9){setDone(true);return;}setChoice("");setIndex(i=>i+1);}}>{index===9?"Tamat pengembaraan":index===4?(comparison?"Selesai latihan teras":"Gerakkan kereta Haris"):"Soalan seterusnya"}</button>}
   </div>)}
   </>}
-  <p className="text-sm">{trialClips?"Ujian audio penutup sahaja.":"Pratonton tanpa audio baharu."} Tiada rekod TP, XP atau syiling.</p>
+  <p className="text-sm">{trialClips?"Ujian audio daripada klip Leda tersimpan.":"Pratonton tanpa audio baharu."} Tiada rekod TP, XP atau syiling.</p>
  </section>;
 }
 function PublishedReview({entry,subtopic,onMap,trialEnding,appId}){
@@ -144,8 +149,10 @@ export default function NumberChapterReview({entry,subtopic,legacyLesson,onMap})
  const Branch=branches[entry.id];
  const mission=entry.mission||entry.id;
  const [reviewAudio,setReviewAudio]=useState(null),[trial,setTrial]=useState(false);
+ const [voiceState,setVoiceState]=useState(null),[voiceEnabled,setVoiceEnabled]=useState(true);
  const appId=base44.appId||"6a3f271e41dc4ee0d0d5abdf";
- const canTrial=["ten","round"].includes(mission)&&reviewAudio?.mission===mission;
+ const isMapped=narrationKeys([mission]).length>0;
+ const canTrial=(mission==="ten"||isMapped)&&reviewAudio?.mission===mission;
  const trialEnding=canTrial&&trial?reviewAudio:null;
  useEffect(()=>{
    let current=true;
@@ -156,14 +163,29 @@ export default function NumberChapterReview({entry,subtopic,legacyLesson,onMap})
    }).catch(()=>{});
    return ()=>{current=false;};
  },[appId,mission]);
+ useEffect(()=>{
+   if(!isMapped||!trial)return;
+   let current=true;
+   readNumberNarration(base44).then(rows=>{
+     const urls=Object.fromEntries(narrationKeys([mission]).flatMap(key=>{
+       const record=findNarration(rows,key,appId);
+       return record?[[key.split(":")[1],record.url]]:[];
+     }));
+     if(current)setVoiceState({mission,urls});
+   }).catch(()=>{if(current)setVoiceState({mission,error:true,urls:{}});});
+   return ()=>{current=false;};
+ },[trial,mission,appId,isMapped]);
+ const audioCtx=trial&&isMapped?{urls:voiceState?.mission===mission?voiceState.urls:{},enabled:voiceEnabled,toggle:()=>setVoiceEnabled(v=>!v),ending:trialEnding}:null;
  if(entry.mode!=="published"&&!Branch&&!["batch","curated"].includes(entry.mode))return <p role="alert">Draf tidak ditemui.</p>;
- return <ReviewLedaPreviewContext.Provider value={!trialEnding&&reviewAudio?.mission===mission?reviewAudio:null}><section aria-label={"Semakan bab: "+subtopic} className="sq-lesson-frame max-w-2xl space-y-3">
+ return <ReviewNarrationContext.Provider value={audioCtx}><ReviewLedaPreviewContext.Provider value={!trialEnding&&reviewAudio?.mission===mission?reviewAudio:null}><section aria-label={"Semakan bab: "+subtopic} className="sq-lesson-frame max-w-2xl space-y-3">
   <p className="rounded-xl bg-amber-50 px-3 py-2 text-sm font-semibold text-amber-950">{NUMBER_LABELS[entry.mode]} · bukan penerbitan baharu</p>
-  {canTrial&&<button type="button" className={neutral} aria-pressed={!!trialEnding} onClick={()=>setTrial(v=>!v)}>
-    {trialEnding?"Matikan ujian penutup":"Uji audio penutup melalui aliran murid"}
+  {canTrial&&<button type="button" className={neutral} aria-pressed={!!trialEnding} onClick={()=>{setVoiceEnabled(true);setTrial(v=>!v);}}>
+    {isMapped?(trialEnding?"Matikan ujian audio Leda":"Uji audio Leda melalui aliran murid"):(trialEnding?"Matikan ujian penutup":"Uji audio penutup melalui aliran murid")}
   </button>}
-  {trialEnding&&<p className="text-sm">Ujian baca sahaja. Habiskan latihan dan misi untuk mendengar klip. Nota live tidak berubah.</p>}
+  {trialEnding&&<p className="text-sm">Ujian baca sahaja. Klip yang belum dipautkan kekal senyap. Nota live tidak berubah.</p>}
+  {audioCtx&&voiceState?.mission!==mission&&<p role="status">Memuatkan klip Leda untuk ujian…</p>}
+  {audioCtx&&voiceState?.mission===mission&&voiceState.error&&<p role="alert">Klip Leda tidak dapat dimuatkan.</p>}
   {!trialEnding&&entry.mode!=="published"&&<details className="rounded-xl border border-emerald-100 bg-white p-3"><summary className="min-h-11 cursor-pointer font-bold">Pratonton kad penutup</summary><p className="mb-2 text-sm">Contoh untuk semakan guru. Murid melihatnya selepas latihan teras.</p><SukuMissionSuccess mission={entry.mission||entry.id} scene={entry.id==="compare"?<RambutanMissionOutcome art={rambutanFinishArt}/>:entry.id==="round"?<BundarMissionOutcome art={bundarEndArt}/>:undefined}/></details>}
-  {entry.mode==="batch"?<NumberBatchReview kind={entry.id} onMap={onMap}/>:entry.mode==="curated"?<CuratedNumberJourney key={trial?"trial":"review"} title={subtopic} kind={entry.id} lesson={legacyLesson} onMap={onMap} trialClips={trialEnding?withReviewedMissionEnding({},[trialEnding],mission,appId):null}/>:entry.mode==="published"?<PublishedReview key={trial?"trial":"review"} entry={entry} subtopic={subtopic} onMap={onMap} trialEnding={trialEnding} appId={appId}/>:<Branch onMap={onMap}/>}
- </section></ReviewLedaPreviewContext.Provider>;
+  {entry.mode==="batch"?<NumberBatchReview key={trial?"trial":"review"} kind={entry.id} onMap={onMap}/>:entry.mode==="curated"?<CuratedNumberJourney key={trial?"trial":"review"} title={subtopic} kind={entry.id} lesson={legacyLesson} onMap={onMap} trialClips={trialEnding?withReviewedMissionEnding({},[trialEnding],mission,appId):null}/>:entry.mode==="published"?<PublishedReview key={trial?"trial":"review"} entry={entry} subtopic={subtopic} onMap={onMap} trialEnding={trialEnding} appId={appId}/>:<Branch onMap={onMap}/>}
+ </section></ReviewLedaPreviewContext.Provider></ReviewNarrationContext.Provider>;
 }

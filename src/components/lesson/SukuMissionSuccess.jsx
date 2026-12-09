@@ -1,3 +1,4 @@
+import {ReviewNarrationContext} from "@/lib/reviewNarrationContext";
 import {ReviewLedaPreviewContext} from "@/lib/reviewLedaPreviewContext";
 import React,{useContext,useEffect,useId,useRef,useState} from "react";
 import NumberFinaleScene from "@/components/lesson/NumberFinaleScene";
@@ -11,9 +12,12 @@ export default function SukuMissionSuccess({ mission, onMap, onBonus, clips, aud
   const [blockedClip,setBlockedClip]=useState("");
   const copy=NUMBER_MISSION_SUCCESS[mission];
   const reviewClip=useContext(ReviewLedaPreviewContext);
+  const trial=useContext(ReviewNarrationContext);
   const previewUrl=reviewClip?.mission===mission&&reviewClip?.script===copy?.speech?reviewClip.url:"";
   useEffect(()=>{heading.current?.focus();},[mission]);
-  const clip=savedMissionSuccessUrl(mission,clips);
+  const ending=trial?.ending;
+  const clip=savedMissionSuccessUrl(mission,clips)||(ending?.mission===mission&&ending?.script===copy?.speech?ending.url:"");
+  audioEnabled=trial?trial.enabled:audioEnabled;
   useEffect(()=>{
     const audio=player.current;
     if(!audio||!clip||!audioEnabled||previewUrl||spoke.current===clip)return;

@@ -1,0 +1,26 @@
+import React,{useContext,useEffect,useRef,useState} from "react";
+import {ReviewNarrationContext} from "@/lib/reviewNarrationContext";
+
+const smallButton="min-h-11 rounded-lg border border-teal-700 bg-white px-3 py-1.5 text-sm font-bold text-teal-950";
+export function ReviewNarrationSwitch(){
+ const ctx=useContext(ReviewNarrationContext);
+ return ctx&&<button className={smallButton} type="button" aria-pressed={ctx.enabled} onClick={ctx.toggle}>Suara Suku: {ctx.enabled?"hidup":"senyap"}</button>;
+}
+export default function ReviewNarration({slot,waiting=false}){
+ const ctx=useContext(ReviewNarrationContext);
+ const player=useRef(null);
+ const [failure,setFailure]=useState(null);
+ const url=ctx?.urls?.[slot],enabled=ctx?.enabled;
+ useEffect(()=>{
+   const el=player.current;
+   if(!el||!url||!enabled||waiting)return;
+   let current=true;
+   void el.play().then(()=>{if(current)setFailure(null);},()=>{if(current)setFailure(slot);});
+   return ()=>{current=false;el.pause();};
+ },[url,slot,enabled,waiting]);
+ if(!url||!enabled||waiting)return null;
+ return <>
+   <audio key={slot} ref={player} src={url} preload="auto" aria-hidden="true" data-review-narration={slot} onError={()=>setFailure(slot)}/>
+   {failure===slot&&<button type="button" className={smallButton} onClick={()=>player.current?.play().then(()=>setFailure(null)).catch(()=>setFailure(slot))}>Dengar bacaan Suku</button>}
+ </>;
+}
