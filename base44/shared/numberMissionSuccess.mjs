@@ -1,7 +1,7 @@
 // The closing text is also the exact script for the stored Leda clip.
 const entry=(mission,speech,skill)=>Object.freeze({mission,speech,skill});
 export const NUMBER_MISSION_SUCCESS=Object.freeze({
- compare:entry("Dua bakul buah","Syabas! Kamu padankan rambutan Aina dan Adam. Bakul Aina ada buah berbaki, jadi bakulnya lebih banyak.","Saya boleh tentukan kumpulan yang lebih banyak, lebih sedikit atau sama banyak."),
+ compare:entry("Dua bakul buah","Syabas! Kamu padankan rambutan Aina dan Adam. Aina masih ada tiga rambutan tanpa pasangan. Jadi Aina ada lebih banyak rambutan.","Saya boleh tentukan kumpulan yang lebih banyak, lebih sedikit atau sama banyak."),
  zero:entry("Bakul epal Adam","Syabas! Kamu sudah periksa bakul Adam. Tiada epal di dalamnya. Bilangannya sifar.","Saya boleh kenal angka 0 dan tahu bahawa sifar bermaksud tiada objek."),
  ten:entry("Kira guli Aina dan Adam","Syabas! Terima kasih kerana bantu Aina dan Adam kira guli. Nombor yang disebut terakhir ialah jumlah guli.","Saya boleh membilang dan menyebut nombor 1 hingga 10."),
  write:entry("Jejak angka di papan tanda","Syabas! Papan tanda Suku sudah berlabel. Kini laluan lebih mudah diikuti.","Saya boleh menulis nombor 0 hingga 10 dalam angka dan perkataan."),

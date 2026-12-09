@@ -1,3 +1,4 @@
+import RambutanMissionOutcome from "@/components/lesson/RambutanMissionOutcome";
 import SukuMissionSuccess from "@/components/lesson/SukuMissionSuccess";
 import { PracticeSoundSwitch, useDraftPracticeCelebration } from "@/components/lesson/PracticeCelebration";
 import { RecallReveal, RambutanPairs } from "@/components/lesson/RecallCard";
@@ -28,6 +29,7 @@ const publishedStoryArt = {
   "6b1809819764159d77cc0d40": {src:twentyArt, width:1080, height:720, alt:"Suku Penyu melihat guli dan menunjukkan dua bekas di atas meja."},
   "6b189fbc3d6ad874a6fdb23c": {src:writeTwentyArt, width:1080, height:720, alt:"Suku Penyu memegang pensel sambil melihat kertas label."}
 };
+const rambutanFinishArt='https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/1af154eaabcb3a5a72dd6d86c343a986_banyak-dan-sedikit-penutup.webp';
 const bundarStory='https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/f6ffe2882b6785cb940a296818168b25_kenali-bundar-haris-suku-dua-stesen.png';
 const placePlan={guided:32,pair:85,ones:49,zero:70,tens:24,mirror:36};
 const banding=buildBandingDraft(bandingPlan);
@@ -52,7 +54,7 @@ function CuratedNumberJourney({kind,lesson,title,onMap}){
  if(!story||!blocks.CONCEPT_CPA||!blocks.WORKED_EXAMPLE)return <p role="alert">Modul asal tidak dapat dimuatkan.</p>;
  const concept=blocks.CONCEPT_CPA, example=blocks.WORKED_EXAMPLE;
  const comparison=kind==="compare";
- const endingScene=comparison&&story.image_url ? <img src={story.image_url} alt="Dua bakul buah daripada cerita pembukaan" className="block max-h-32 w-full rounded-xl bg-emerald-50 object-contain" /> : undefined;
+ const endingScene=comparison?<RambutanMissionOutcome art={rambutanFinishArt}/>:undefined;
  const q=practiceQuestions(kind)[index];
  const c=[concept.concrete,concept.pictorial,{...concept.abstract,title:comparison?"Banyak, sedikit atau sama banyak":"Petua puluh terdekat"},{
   title:comparison?"Contoh padanan":"Contoh bundar",explanation:example.correct_reasoning||example.problem_statement,visual:example.visual
