@@ -6,6 +6,7 @@ import SukuTrail from "./SukuTrail";
 import SukuWelcome from "./SukuWelcome";
 import SukuMissionBrief from "./SukuMissionBrief";
 import AnggaranJars from "./AnggaranJars";
+import AnggaranPile from "./AnggaranPile";
 import { useEffect, useRef, useState } from "react";
 import { ANGGARAN_FINAL, ANGGARAN_FLASH, ANGGARAN_PRACTICE, ANGGARAN_QUESTIONS, ANGGARAN_STEPS, ANGGARAN_STORY, reviewAnggaranPractice } from "../../../base44/shared/kenaliAnggaranLearning.mjs";
 
@@ -16,7 +17,7 @@ const primary="min-h-12 w-full rounded-xl bg-[#0D5E4F] px-4 py-2 text-base font-
 const secondary="min-h-12 rounded-xl border-2 border-teal-800 bg-white px-4 py-2 text-base font-bold text-teal-950 hover:bg-teal-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06493D] disabled:opacity-70";
 const colors={red:["#A92631","#FFF2F2","#6C1A2C"],amber:["#A8600D","#FFF7DF","#713E07"],blue:["#225CA9","#EAF3FF","#183B79"]};
 
-function Tray({count,role,caption,tone,clue,object,placement,highlight=false,reveal=false,rows=6}) {
+function Tray({count,role,caption,tone,clue,object,placement,highlight=false,reveal=false,obscure=false,rows=6}) {
   const [fill,bg,ink]=colors[tone];
   const height=16+rows*23;
   return <figure data-tray-role={role} className={"m-0 flex min-w-0 flex-col rounded-xl border-2 p-2 "+placement+(highlight?" ring-2 ring-offset-2 ring-emerald-800":"")} style={{background:bg,borderColor:ink}}>
@@ -26,7 +27,7 @@ function Tray({count,role,caption,tone,clue,object,placement,highlight=false,rev
     <svg viewBox={`0 0 128 ${height}`} className="mx-auto block w-full max-w-44" role="img" aria-label={clue}>
       <rect x="2" y="2" width="124" height={height-4} rx="11" fill="#fffaf0" stroke={ink} strokeWidth="2"/>
       <rect x="7" y="7" width="114" height={height-14} rx="8" fill={bg} stroke={ink} strokeOpacity=".3"/>
-      {Array.from({length:count},(_,i)=>{
+      {obscure?<AnggaranPile count={count} capacity={rows*5} x={12} width={104} bottom={height-12} maxHeight={height-32}/>:Array.from({length:count},(_,i)=>{
         const x=18+(i%5)*23, y=19+Math.floor(i/5)*23;
         return <g key={i} data-est-object={object} aria-hidden="true">
           {object==="blok"?<rect x={x-8} y={y-8} width="16" height="16" rx="2" fill={fill} stroke={ink}/>:object==="pemadam"?<rect x={x-8.5} y={y-5.8} width="17" height="11.6" rx="3" fill={fill} stroke={ink}/>:<>
@@ -48,11 +49,11 @@ function Trays({anchors,actual,object,phase="",reveal=false}) {
   return <div role="group" aria-label={"Bandingkan kumpulan "+object+" sama saiz"} className="space-y-2">
     <p className="text-sm font-bold text-[#345346]">Objek: {object} sama saiz</p>
     <div className={right?"grid grid-cols-12 gap-2 sm:grid-cols-3 sm:gap-3":"grid grid-cols-2 gap-2 sm:gap-3"}>
-      <Tray object={object} count={left} role="Rujukan A" caption={countText(left)} tone="red" clue={countText(left)+" sebagai rujukan."} rows={rows}
+      <Tray object={object} count={left} obscure={!reveal} role="Dulang contoh" caption={countText(left)} tone="red" clue={countText(left)+" sebagai rujukan."} rows={rows}
         highlight={phase==="lihat"} placement={right?"col-span-6 col-start-1 row-start-1 sm:col-span-1":""}/>
-      {right&&<Tray object={object} count={right} role="Rujukan B" caption={countText(right)} tone="blue" clue={countText(right)+" sebagai rujukan."} rows={rows}
+      {right&&<Tray object={object} count={right} obscure={!reveal} role="Dulang contoh" caption={countText(right)} tone="blue" clue={countText(right)+" sebagai rujukan."} rows={rows}
         highlight={phase==="lihat"} placement="col-span-6 col-start-7 row-start-1 sm:col-span-1 sm:col-start-3"/>}
-      <Tray object={object} count={actual} role="Kumpulan misi" caption={reveal?countText(actual)+" tepat":"Belum dibilang"} tone="amber" rows={rows} reveal={reveal}
+      <Tray object={object} count={actual} obscure={!reveal} role="Dulang misi" caption={reveal?countText(actual)+" tepat":"Belum dibilang"} tone="amber" rows={rows} reveal={reveal}
         clue={reveal?countText(actual)+" selepas dibilang.":description}
         highlight={phase==="banding"||phase==="anggar"} placement={right?"col-span-6 col-start-4 row-start-2 sm:col-span-1 sm:col-start-2 sm:row-start-1":""}/>
     </div>

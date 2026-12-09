@@ -1,7 +1,8 @@
 import React from "react";
+import AnggaranPile from "./AnggaranPile";
 
 const jarArt = "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/1cbdfdd2ea4cc338ac6f53859620d7d0_balang-suku-kaca.webp";
-const capPalette = ["#b8352b", "#225b96", "#378261", "#bb770b", "#80497a"];
+
 
 export default function AnggaranJars({ anchors, actual, phase }) {
   const [low, high] = anchors;
@@ -21,16 +22,7 @@ export default function AnggaranJars({ anchors, actual, phase }) {
         </figcaption>
         <svg viewBox="0 0 160 192" role="img" aria-label={name+". "+clue} className="mx-auto block h-auto w-full max-w-36">
           <image href={jarArt} width="160" height="192" aria-hidden="true"/>
-          {Array.from({length:count},(_,i)=>{
-            const x=29+i%5*25.5, y=164-Math.floor(i/5)*23;
-            const fill=capPalette[(i+Math.floor(i/5)*2)%capPalette.length];
-            return <g key={i} transform={`translate(${x} ${y})`} aria-hidden="true" data-bottle-cap="true">
-              <ellipse cy="4" rx="9.5" ry="8" fill="#4d372b" opacity=".26"/>
-              <circle r="9.2" fill={fill} stroke="#573a2c" strokeWidth="1.15"/>
-              <circle r="7.1" stroke="#fff4da" strokeOpacity=".72" strokeWidth="1.2" fill="none"/>
-              <path d="M-4-5q4-3 7-1" fill="none" stroke="white" strokeOpacity=".65" strokeLinecap="round"/>
-            </g>;
-          })}
+          <AnggaranPile count={count} capacity={high} x={21} width={118} bottom={174} maxHeight={103}/>
         </svg>
       </figure>;
     })}

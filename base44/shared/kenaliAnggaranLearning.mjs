@@ -14,13 +14,13 @@ export const ANGGARAN_STORY = Object.freeze({
 });
 export const ANGGARAN_OBJECTIVE = "Saya boleh menggunakan kumpulan rujukan untuk membuat anggaran bilangan yang munasabah.";
 export const ANGGARAN_STEPS = Object.freeze([
-  {id:"lihat", title:"Lihat rujukan", text:"Balang kiri ada 10 penutup. Balang kanan ada 20. Semua penutup sama saiz.",voice:"Balang kiri ada sepuluh penutup. Balang kanan ada dua puluh. Semua penutup sama saiz."},
+  {id:"lihat", title:"Lihat rujukan", text:"Balang kiri ada 10 penutup. Balang kanan ada 20. Semua penutup sama saiz. Lihat banyak mana ruang diisi.",voice:"Balang kiri ada sepuluh penutup. Balang kanan ada dua puluh. Semua penutup sama saiz. Lihat banyak mana ruang diisi."},
   {id:"banding", title:"Bandingkan", text:"Lihat balang Suku di tengah. Ada lebih daripada 10, tetapi kurang daripada 20 penutup.",voice:"Lihat balang Suku di tengah. Ada lebih daripada sepuluh, tetapi kurang daripada dua puluh penutup."},
   {id:"anggar", title:"Sebut anggaran", text:"Saya anggar lebih kurang 15 penutup. Saya belum bilang satu demi satu.",voice:"Saya anggar lebih kurang lima belas penutup. Saya belum bilang satu demi satu."},
   {id:"semak", title:"Semak selepas menganggar", text:"Suku tuang penutup ke dulang untuk membilang. Ada 16 penutup. Anggaran 15 hampir tepat.",voice:"Suku tuang penutup ke dulang untuk membilang. Ada enam belas penutup. Anggaran lima belas hampir tepat."},
 ]);
 export const ANGGARAN_PRACTICE = Object.freeze({
-  stem:"Rujukan ada 10 dan 20 blok. Lihat kumpulan misi. Beri satu anggaran.",
+  stem:"Bandingkan ruang yang diisi oleh blok. Anggarkan bilangan blok dalam dulang misi.",
   aria:"Dua kumpulan rujukan ditunjukkan. Kumpulan misi lebih banyak daripada kumpulan sepuluh dan lebih sedikit daripada kumpulan dua puluh.",
   object:"blok", anchors:[10,20], actual:16, min:12, max:19,
   checklist:"Bandingkan dengan rujukan dahulu. Sebut sebab anggaran kamu, kemudian tekan Bandingkan dengan kiraan.",
@@ -43,7 +43,7 @@ export const ANGGARAN_FLASH = Object.freeze([
 const q=(id,stem,choices,correct,hint,feedback,visual=null)=>Object.freeze({id,stem,choices:Object.freeze(choices),correct,hint,feedback,visual});
 export const ANGGARAN_QUESTIONS=Object.freeze([
   q("lebih","Bandingkan blok dalam kumpulan misi dengan rujukan. Pilih ayat yang munasabah.",
-    ["Kurang daripada 10","Lebih daripada 10","Tepat 10"],1,"Lihat panjang baris dalam dua dulang.","Baris dulang misi lebih panjang. Bilangannya lebih daripada 10.",{object:"blok",anchors:[10],actual:17}),
+    ["Kurang daripada 10","Lebih daripada 10","Tepat 10"],1,"Dulang mana mengisi lebih banyak ruang?","Blok dalam dulang misi mengisi lebih banyak ruang. Bilangannya lebih daripada 10.",{object:"blok",anchors:[10],actual:17}),
   q("kurang","Bandingkan penutup dalam kumpulan misi dengan rujukan 20.",
     ["Kurang daripada 20","Tepat 20","Lebih daripada 20"],0,"Bandingkan ruang yang diisi oleh penutup sama saiz.","Dulang misi mengisi ruang lebih kecil. Bilangannya kurang daripada 20.",{object:"penutup botol",anchors:[20],actual:13}),
   q("hampir","Kumpulan misi nampak hampir sama banyak dengan rujukan 10 pemadam. Pilih anggaran terbaik.",
@@ -69,7 +69,7 @@ export function reviewAnggaranPractice(raw) {
   if(n===11)return "discuss";
   return n>=ANGGARAN_PRACTICE.min&&n<=ANGGARAN_PRACTICE.max?"reasonable":"retry";
 }
-export const ANGGARAN_PROMPT = "Matematik Tahun 1 Kenali Anggaran, SP 1.7.1 sahaja. Gunakan adegan cerita Kit Kraf tanpa jumlah tersurat. Untuk Teroka: gunakan tiga balang sama saiz, dengan 10 dan 20 sebagai rujukan serta 16 penutup dalam balang Suku. Guna dulang hanya ketika membilang untuk semakan. Dedahkan bilangan misi yang tepat selepas semakan sahaja. Pendek dalam Bahasa Melayu Malaysia. Banding kumpulan diketahui sebelum sebut lebih kurang; anggaran bukan tekaan, kira tepat atau bundar. Bezakan sedikit/banyak melalui rujukan; tiada jawapan dalam misi atau petunjuk. Untuk latihan terbuka terima sebab/julat munasabah; MCQ tiga pilihan jauh dan tepat satu menjawab soalan. 5 asas + 5 pilihan, maklum balas lembut, tiada TP/ganjaran. Jangan reka media atau jumlah yang bercanggah. Gunakan jumlah sebenar hanya sebagai semakan selepas cubaan.";
+export const ANGGARAN_PROMPT = "Matematik Tahun 1 Kenali Anggaran, SP 1.7.1 sahaja. Gunakan adegan cerita Kit Kraf tanpa jumlah tersurat. Untuk Teroka: gunakan tiga balang sama saiz, dengan 10 dan 20 sebagai rujukan serta 16 penutup dalam balang Suku. Jangan paparkan objek satu demi satu sebelum murid menganggar. Tunjukkan banyak mana ruang diisi, dengan label bilangan untuk rujukan sahaja. Guna dulang terbuka hanya ketika membilang untuk semakan. Dedahkan bilangan misi yang tepat selepas semakan sahaja. Pendek dalam Bahasa Melayu Malaysia. Banding kumpulan diketahui sebelum sebut lebih kurang; anggaran bukan tekaan, kira tepat atau bundar. Bezakan sedikit/banyak melalui rujukan; tiada jawapan dalam misi atau petunjuk. Untuk latihan terbuka terima sebab/julat munasabah; MCQ tiga pilihan jauh dan tepat satu menjawab soalan. 5 asas + 5 pilihan, maklum balas lembut, tiada TP/ganjaran. Jangan reka media atau jumlah yang bercanggah. Gunakan jumlah sebenar hanya sebagai semakan selepas cubaan.";
 const audioText=text=>text.replace(/\b(?:60|40|35|30|25|20|17|16|15|10|5|2)\b/g,n=>({"2":"dua","5":"lima","10":"sepuluh","15":"lima belas","16":"enam belas","17":"tujuh belas","20":"dua puluh","25":"dua puluh lima","30":"tiga puluh","35":"tiga puluh lima","40":"empat puluh","60":"enam puluh"})[n]);
 export const ANGGARAN_VOICE = Object.freeze({provider:"Leda",status:"script_only",clips:{
   greeting:ANGGARAN_STORY.greeting,
