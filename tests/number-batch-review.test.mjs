@@ -33,3 +33,12 @@ test("Teroka counts each snack once, gates the reveal, and preserves six after m
  [0,1,2,3,4,5].forEach(i=>mark("right",i));
  assert.equal(combineCanReveal(state),true);
 });
+
+test("snacks are directly clickable; no start button disappears before counting",()=>{
+ const card=readFileSync(new URL("../src/components/admin/CombineExploreCard.jsx",import.meta.url),"utf8");
+ assert.doesNotMatch(card,/setActive|>Kira satu demi satu<\/button>/);
+ assert.match(card,/const ready=!state.waitingForMove&&\(side===0\|\|leftDone\)/);
+ assert.match(card,/side===nextSide && [^\n]*Ketik snek di sini/);
+ assert.match(card,/numeral\(marked.length\)/);
+ assert.match(card,/complete && !state.revealed[^\n]*Lihat jumlah/);
+});
