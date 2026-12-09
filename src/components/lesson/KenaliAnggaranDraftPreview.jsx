@@ -27,7 +27,7 @@ function Tray({count,role,caption,tone,clue,object,placement,highlight=false,rev
     <svg viewBox={`0 0 128 ${height}`} className="mx-auto block w-full max-w-44" role="img" aria-label={clue}>
       <rect x="2" y="2" width="124" height={height-4} rx="11" fill="#fffaf0" stroke={ink} strokeWidth="2"/>
       <rect x="7" y="7" width="114" height={height-14} rx="8" fill={bg} stroke={ink} strokeOpacity=".3"/>
-      {obscure?<AnggaranPile count={count} capacity={rows*5} x={12} width={104} bottom={height-12} maxHeight={height-32}/>:Array.from({length:count},(_,i)=>{
+      {obscure?<AnggaranPile object={object} count={count} capacity={rows*5} x={12} width={104} bottom={height-12} maxHeight={height-32}/>:Array.from({length:count},(_,i)=>{
         const x=18+(i%5)*23, y=19+Math.floor(i/5)*23;
         return <g key={i} data-est-object={object} aria-hidden="true">
           {object==="blok"?<rect x={x-8} y={y-8} width="16" height="16" rx="2" fill={fill} stroke={ink}/>:object==="pemadam"?<rect x={x-8.5} y={y-5.8} width="17" height="11.6" rx="3" fill={fill} stroke={ink}/>:<>

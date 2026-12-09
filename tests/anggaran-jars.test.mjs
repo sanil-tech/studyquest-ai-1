@@ -24,6 +24,7 @@ test("matching jars show three comparable heaps without marks for individual cap
   assert.deepEqual(jars.map(j=>j[1]),["low","suku","high"]);
   assert.deepEqual(jars.map(j=>(j[0].match(/data-est-pile/g)||[]).length),[1,1,1]);
   assert.equal((html.match(/balang-suku-kaca\.webp/g)||[]).length,3);
+  assert.equal((html.match(/anggaran-penutup-botol\.webp/g)||[]).length,3);
   assert.match(jars[1][0],/Balang Suku/);
   assert.doesNotMatch(html,/<circle|data-bottle-cap|16 penutup/);
   assert.match(jars[0][0],/10 penutup/);
@@ -35,6 +36,11 @@ test("pile height is comparable between samples, but its marks do not encode one
   const height=renders.map(svg=>Number(svg.match(/V([\d.]+)/)[1]));
   assert.ok(height[0]>height[1]&&height[1]>height[2]);
   assert.deepEqual(renders.map(svg=>[...svg.matchAll(/<path /g)].length),[4,4,4]);
+  assert.deepEqual(renders.map(svg=>[...svg.matchAll(/<image /g)].length),[1,1,1]);
+  for (const object of ["blok","pemadam","guli"]) {
+    const svg=renderToStaticMarkup(React.createElement("svg",null,React.createElement(Pile,{count:16,capacity:20,x:21,width:118,bottom:174,maxHeight:103,object})));
+    assert.ok(svg.includes("anggaran-"+object+".webp"));
+  }
 });
 test("Teroka and the final task only show individual items after the count step; Cuba uses the same rule",()=>{
   const view=read("KenaliAnggaranDraftPreview");
