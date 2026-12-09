@@ -5,6 +5,7 @@ import { matchesEducationLevel, getStudentEducationLevel } from "@/lib/childUtil
 import { useStudentData } from "@/hooks/useStudentData";
 import { getChildSessionToken } from "@/lib/childSessionToken";
 import { kenaliSifarPublishedVersion, readKenaliSifarCatalogStatus } from "@/lib/kenaliSifarCatalogStatus.mjs";
+import { tulisTwentyPublishedVersion, readTulisTwentyCatalogStatus } from "@/lib/tulisTwentyCatalogStatus.mjs";
 import { kenaliTwentyPublishedVersion, readKenaliTwentyCatalogStatus } from "@/lib/kenaliTwentyCatalogStatus.mjs";
 import { kenaliTenPublishedVersion, readKenaliTenCatalogStatus } from "@/lib/kenaliTenCatalogStatus.mjs";
 import {
@@ -206,8 +207,20 @@ export default function StudyPage() {
     return () => { current=false; };
   },[childToken,twentyVersion,twentyKey]);
 
+  const [tulisProgress,setTulisProgress] = useState(null);
+  const tulisVersion = useMemo(() => filteredTopics.flatMap(topic => publishedLessonsByTopic[topic.id] || []).map(kenaliTulisPublishedVersion).find(Boolean)||null,[filteredTopics,publishedLessonsByTopic]);
+  const tulisKey = childToken && tulisVersion ? studentId + ":" + tulisVersion : null;
+  const tulisStatus = tulisKey && tulisProgress?.key === tulisKey ? tulisProgress.status : tulisKey ? "loading" : null;
+  useEffect(() => {
+    if (!tulisKey) return;
+    let current = true;
+    void readKenaliTulisCatalogStatus((name, body) => base44.functions.invoke(name, body),childToken,tulisVersion)
+      .then(status => { if(current) setTulisProgress({key:tulisKey,status}); });
+    return () => { current=false; };
+  },[childToken,tulisVersion,tulisKey]);
+
   const noteAction = (lesson, fallback) => {
-    const status = kenaliSifarPublishedVersion(lesson) ? zeroStatus : kenaliTenPublishedVersion(lesson) ? tenStatus : kenaliTwentyPublishedVersion(lesson) ? twentyStatus : null;
+    const status = kenaliSifarPublishedVersion(lesson) ? zeroStatus : kenaliTenPublishedVersion(lesson) ? tenStatus : kenaliTwentyPublishedVersion(lesson) ? twentyStatus : tulisTwentyPublishedVersion(lesson) ? tulisStatus : null;
     if (status === "completed") {
       return <span className="flex shrink-0 flex-col items-end gap-1">
         <span className="inline-flex items-center gap-1 rounded-full bg-[#E0F2E5] px-2 py-1 text-xs font-bold text-[#12472E]">
