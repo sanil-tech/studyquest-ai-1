@@ -1,3 +1,4 @@
+import { reviewedNumberEnding } from "../../shared/reviewedNumberEnding.mjs";
 import { createClientFromRequest } from "npm:@base44/sdk@0.8.64";
 
 import { ZERO_AUDIO_LESSON_ID, ZERO_WELCOME_CLIP, ZERO_CORE_INTRO_CLIP, ZERO_BASKET_REVEAL_CLIP, ZERO_PENCIL_COMPLETE_CLIP, audioBlockPayload, zeroAudioPlan, zeroVersionScripts, readZeroAudioManifest } from "../../shared/kenaliSifarAudioPlan.mjs";
@@ -220,7 +221,7 @@ async function generateGatewayClip(text: string, gateway?: Gateway, useCeriaGate
 Deno.serve(async (req: Request) => {
   if (req.method !== "POST") return Response.json({ error: "Kaedah tidak disokong." }, { status: 405 });
   const base44 = createClientFromRequest(req);
-  const { clip, child_session_token, prepare_version_id } = (await req.json().catch(() => null)) ?? {};
+  const { clip, child_session_token, prepare_version_id, review_number_ending } = (await req.json().catch(() => null)) ?? {};
   const user = await base44.auth.me().catch(() => null);
   const db = base44.asServiceRole.entities;
   const key = Deno.env.get("GEMINI_APP_KEY")?.trim() || Deno.env.get("GEMINI_API_KEY")?.trim();
@@ -323,6 +324,33 @@ Deno.serve(async (req: Request) => {
     }
     if (Date.now() >= gatewayQuotaUntil) return await generateGatewayClip(text, gateway);
     throw new Error("Suara Suku Penyu tidak tersedia.");
+  }
+
+  if (review_number_ending !== undefined) {
+    if (child_session_token || prepare_version_id !== undefined || clip !== undefined) {
+      return Response.json({ error: "Permintaan audio semakan tidak sah." }, { status: 400 });
+    }
+    const auth = await requireRole(base44, ["admin"]);
+    if (auth.errorResponse) return auth.errorResponse;
+    const text = reviewedNumberEnding(review_number_ending);
+    if (!text) return Response.json({ error: "Penutup belum diluluskan untuk kelompok ini." }, { status: 404 });
+    const keyForCache = "leda-reviewed-ending|" + text;
+    const task = cache.get(keyForCache) ?? generatePreparedLedaClip(text);
+    cache.set(keyForCache, task);
+    if (cache.size > MAX_CACHE_CLIPS) {
+      const oldest = cache.keys().next().value;
+      if (oldest !== undefined) cache.delete(oldest);
+    }
+    try {
+      const audio = await task;
+      if (audio.voiceVariant !== "leda" || !("audioBase64" in audio)) {
+        return Response.json({ error: "Leda asal tidak tersedia." }, { status: 503 });
+      }
+      return Response.json({ ...audio, script: text });
+    } catch {
+      if (cache.get(keyForCache) === task) cache.delete(keyForCache);
+      return Response.json({ error: "Klip Leda tidak dapat dijana. Klip yang sudah disimpan kekal." }, { status: 503 });
+    }
   }
 
   if (prepare_version_id !== undefined) {
