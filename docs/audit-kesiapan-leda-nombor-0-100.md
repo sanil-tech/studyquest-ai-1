@@ -21,3 +21,25 @@ Semakan akhir setiap subtopik: buka semula versi draf yang tepat; ikut sapaan, M
 - 14/14 penutup Misi Berjaya tersimpan dan sepadan. Sampel Banyak dan Sedikit dijana dahulu, kemudian sambungan mengekalkannya dan menjana 13 penutup lain.
 - Muat semula pratonton mengembalikan 14/14. Keempat belas kad penutup dalam pratonton guru menunjukkan kawalan audio yang memadankan skrip semasa. Kesemua 14 aset berjaya diambil dan dibaca sebagai WAV tidak kosong (9.8–15.6 saat). Ini bukan pengesahan dengar penuh atau ujian paparan murid.
 - Lint, binaan dan 153 ujian kod lulus. Tiada penerbitan. Kekal tertahan: semak/padankan/isi klip yang tiada antara sapaan dan pengukuhan, hubungkan keseluruhan audio kepada versi draf yang akan diterbit, dan jalankan laluan murid sebelum dan selepas penerbitan.
+
+## Susulan ujian penutup melalui komponen murid, 9 Disember
+Binaan yang diuji dalam Base44: b35991c05b6287a4ce18478e869c23ada3854e7e. Pemain asal menolak storan hos base44.app walaupun klip tersebut telah berjaya disimpan. Kini URL awam untuk ID aplikasi ini diterima, bersama padanan skrip dan suara Leda. Jika pelayar menghalang auto-main, butang Dengar ucapan Suku muncul; suis senyap kekal dihormati. Pratonton guru mempunyai mod ujian baca sahaja untuk dua contoh, tanpa mengubah rekod LessonVersion.
+
+| Subtopik | Sumber semakan (ID versi jika ada) | Calon versi murid | Leda lama sebelum penutup | Penutup tersimpan | Hasil semasa |
+|---|---|---|---:|---|---|
+| Banyak dan Sedikit | Adaptasi modul | Belum disimpan | Belum diinventori | Ya | Belum diuji di laluan murid |
+| Kenali 1 hingga 10 | Versi beku 6b17fb67591cfd1d95500fdf | Pratonton memori sahaja | 46 | Ya | Pratonton buka; E2E audio penutup belum lengkap |
+| Kenali Sifar | Versi beku 6b17f273a2491551259fb410 | Belum disimpan | 61 | Ya | Belum diuji di laluan murid |
+| Tulis 0 hingga 10 | Test Data | Belum disahkan | Belum diinventori | Ya | Belum diuji di laluan murid |
+| Kombinasi Nombor | Test Data | Belum disahkan | Belum diinventori | Ya | Belum diuji di laluan murid |
+| Kenali 11 hingga 20 | Versi beku 6b1809820c1d087dc462b669 | Belum disimpan | 66 | Ya | Belum diuji di laluan murid |
+| Tulis 11 hingga 20 | Versi beku 6b189fbc0d3fe038c9ef83f2 | Belum disimpan | 51 | Ya | Belum diuji di laluan murid |
+| Kenali 21 hingga 100 | Semakan cabang | Belum disimpan | Belum diinventori | Ya | Belum diuji di laluan murid |
+| Kenali Nilai Tempat dan Nilai Digit | Semakan cabang | Belum disimpan | Belum diinventori | Ya | Belum diuji di laluan murid |
+| Lebih atau Kurang | Semakan cabang | Belum disimpan | Belum diinventori | Ya | Belum diuji di laluan murid |
+| Susunan Nombor | Semakan cabang | Belum disimpan | Belum diinventori | Ya | Belum diuji di laluan murid |
+| Pola Nombor | Semakan cabang | Belum disimpan | Belum diinventori | Ya | Belum diuji di laluan murid |
+| Kenali Anggaran | Semakan cabang | Belum disimpan | Belum diinventori | Ya | Belum diuji di laluan murid |
+| Kenali Bundar | Adaptasi modul | Pratonton memori sahaja | Belum diinventori | Ya | Penutup dimainkan dalam pratonton selepas kelima-lima soalan teras dan kereta tiba di 30. Stesen 20 hanya menunjukkan petunjuk, tiada penutup. |
+
+Bundar: pelayar mengesahkan audio automatik berjalan (1.07 daripada 11.93 saat, readyState 4, tiada ralat). Ini bukan semakan dengar manusia, telefon fizikal atau sesi PIN murid. Lint dan 154 ujian lulus; binaan Base44 disahkan ready. Tiada penerbitan, perubahan data live atau janaan tambahan. Kelebihan proses: guna semula fail WAV yang sedia ada; jangan ulang janakan nota atau klip yang sudah sepadan.
