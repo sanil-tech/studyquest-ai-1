@@ -47,7 +47,11 @@ export function makePlaceQuestion(number, place, kind, slot=0) {
   return {
     number,place,digit,kind,answer:correct,options:distractors,
     prompt:kind==="tempat"?`Apakah tempat bagi ${target}?`:`Berapakah nilai ${target}?`,
-    hint:kind==="tempat"?"Lihat lajur di bawah digit yang bergaris. Pilih nama tempat, bukan angka.":"Lihat digit yang bergaris. Berapa banyak yang diwakilinya?",
+    hint:number===100
+      ?"Lihat tiga tempat dari kanan: sa, puluh, ratus. Perhatikan digit yang bergaris."
+      :kind==="tempat"
+        ?"Mula dari kanan: sa, kemudian puluh. Pilih nama tempat digit yang bergaris."
+        :"Lihat digit yang bergaris. Adakah tempatnya mewakili kumpulan sepuluh atau satu-satu?",
     feedback:`Digit ${digit} di tempat ${place} bernilai ${digit*weight}.`
   };
 }

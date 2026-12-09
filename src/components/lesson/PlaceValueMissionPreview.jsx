@@ -5,7 +5,7 @@ import MissionStoryFrame from "@/components/lesson/MissionStoryFrame";
 import SukuTrail from "./SukuTrail";
 import React, {useState} from "react";
 import { Sprout, ArrowRight, MapPin } from "lucide-react";
-import { makePlacePack } from "../../../base44/shared/placeValueMission.mjs";
+import { makePlacePack, makePlaceQuestion } from "../../../base44/shared/placeValueMission.mjs";
 
 import storyArt from "@/assets/images/papan-label-kebun.webp";
 
@@ -24,16 +24,46 @@ function Tiles({number, markedPlace="", labels=true}) {
     </div>)}
   </div>;
 }
-function Trays({count, outside}) {
-  return <div className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2">
-    <div className="min-w-0 rounded-xl bg-emerald-50 p-3"><p className="mb-2 font-bold text-emerald-950">Dulang penuh · {count}</p>
-      <div className="flex flex-wrap gap-1.5">{Array.from({length:count},(_,i)=><span key={i} className="grid w-12 shrink-0 grid-cols-5 gap-0.5 rounded border border-emerald-400 bg-white p-1" aria-hidden="true">{seeds.map(j=><i key={j} className="aspect-square rounded-full bg-amber-600"/>)}</span>)}</div>
-    </div>
-    <div className="min-w-0 rounded-xl bg-amber-50 p-3"><p className="mb-2 font-bold text-amber-950">Benih di luar · {outside}</p>
-      <div className="flex flex-wrap gap-1.5">{outside?Array.from({length:outside},(_,i)=><span key={i} className="h-3 w-3 rounded-full bg-amber-600" aria-hidden="true"/>):<p className="text-sm">Tiada benih di luar.</p>}</div>
-    </div>
+function SeedGroups({count, tray=false}) {
+  if(!count)return <p className="text-sm">Tiada benih di luar.</p>;
+  return <div className="flex flex-wrap items-center gap-2" role="img"
+    aria-label={tray?count+" dulang penuh, sepuluh benih setiap dulang":count+" benih di luar dulang"}>
+    {Array.from({length:count},(_,i)=>tray
+      ?<span key={i} className="grid w-16 shrink-0 grid-cols-5 gap-0.5 rounded-md border border-[#925b29] bg-[#f8dbac] p-1 shadow-sm" aria-hidden="true">
+        {seeds.map(j=><i key={j} className="aspect-square rounded-[65%_45%] border border-[#73421a] bg-[#aa692e]"/>)}
+      </span>
+      :<span key={i} className="size-4 shrink-0 rounded-[65%_45%] border border-[#73421a] bg-[#aa692e]" aria-hidden="true"/>)}
   </div>;
 }
+
+function PlaceBreakdown({number, focus=""}) {
+  const parts=[
+    {place:"puluh", name:"Puluh", digit:Math.floor(number/10), tone:"border-emerald-300 bg-emerald-50 text-emerald-950"},
+    {place:"sa", name:"Sa", digit:number%10, tone:"border-amber-300 bg-amber-50 text-amber-950"}
+  ];
+  return <div className="space-y-3">
+    <p className="text-lg font-bold">Lihat nombor <span className="text-3xl tabular-nums">{number}</span>.</p>
+    <div className="grid min-w-0 gap-3 sm:grid-cols-2">
+      {parts.map(({place,name,digit,tone})=>{
+        const isTens=place==="puluh";
+        return <section key={place} data-place-model={place} aria-label={"Tempat "+place}
+          className={"min-w-0 space-y-3 rounded-2xl border p-3 sm:p-4 "+tone+(place===focus?" ring-2 ring-current ring-offset-2":"")}>
+          <h3 className="text-lg font-extrabold">Tempat {name.toLowerCase()}</h3>
+          <div className="space-y-2">
+            <p className="font-medium">{isTens?digit+" dulang penuh · 10 benih setiap dulang":digit?digit+" benih di luar dulang":"Tiada benih di luar dulang"}</p>
+            {digit>0&&<SeedGroups count={digit} tray={isTens}/>}
+          </div>
+          <div className="flex flex-wrap gap-2 border-t border-current/30 pt-2">
+            <p className="rounded-lg bg-white/85 px-2 py-1">Digit <strong className="text-xl">{digit}</strong></p>
+            <p className="rounded-lg bg-white/85 px-2 py-1">Nilai <strong className="text-xl">{isTens?digit*10:digit}</strong></p>
+          </div>
+        </section>;
+      })}
+    </div>
+    <p className="rounded-xl bg-white px-3 py-2 text-center text-lg font-extrabold tabular-nums">{number-number%10} + {number%10} = {number}</p>
+  </div>;
+}
+
 function Prompt({question,next,nextLabel="Seterusnya",onCorrect}) {
   const [answer,setAnswer]=useState("");
   const correct=answer===question.answer;
@@ -63,10 +93,10 @@ function PlaceBoard({number,next}) {
   }
   return <div className="space-y-3">
     <p>Nombor pada label: <strong className="font-black">{number}</strong>. Pilih satu digit, kemudian ketik ruang tempatnya.</p>
-    <div className="flex gap-3" aria-label="Label digit">{[1,0].map(i=><button className={tile+" "+(picked===i?"border-emerald-700 bg-emerald-100":"border-amber-300 bg-amber-50")} key={i} aria-pressed={picked===i} disabled={i in placed} onClick={()=>{setPicked(i);setHint("");}}>{digits[i]}</button>)}</div>
-    <div className="grid grid-cols-2 gap-3">{["Puluh","Sa"].map((p,i)=><button key={p} className={tile+" border-emerald-300 bg-emerald-50"} onClick={()=>place(i)} disabled={i in placed}>{p} <span className="ml-2 text-xl">{placed[i]??"□"}</span></button>)}</div>
+    <div className="flex gap-3" aria-label="Label digit">{[1,0].map(i=><button type="button" className={tile+" "+(picked===i?"border-emerald-700 bg-emerald-100":"border-amber-300 bg-amber-50")} key={i} aria-pressed={picked===i} disabled={i in placed} onClick={()=>{setPicked(i);setHint("");}}>{digits[i]}</button>)}</div>
+    <div className="grid grid-cols-2 gap-3">{["Puluh","Sa"].map((p,i)=><button type="button" key={p} className={tile+" border-emerald-300 bg-emerald-50"} onClick={()=>place(i)} disabled={i in placed}>{p} <span className="ml-2 text-xl">{placed[i]??"□"}</span></button>)}</div>
     {hint&&<p role="status">{hint}</p>}
-    {done&&<button className={button} onClick={next}>Lihat contoh sifar</button>}
+    {done&&<button className={button} onClick={next}>Semak nilai digit</button>}
   </div>;
 }
 function PlaceFlash({question,next,last}) {
@@ -91,6 +121,7 @@ export default function PlaceValueMissionPreview({ plan, onMap }) {
   const pack=makePlacePack(plan);
   const [stage,setStage]=useState(0);
   const [tour,setTour]=useState(0);
+  const [edge,setEdge]=useState(0);
   const [placed,setPlaced]=useState(false);
   const [flash,setFlash]=useState(0);
   const [question,setQuestion]=useState(0);
@@ -100,10 +131,10 @@ export default function PlaceValueMissionPreview({ plan, onMap }) {
   if(!pack)return null;
   const go=()=>setStage(i=>[1,3,4,2,5,5][i]);
   const narrate=[
-    "Suku mahu melabel benih di kebun. Satu dulang penuh ada sepuluh benih. Boleh kamu bantu Suku susun digit pada label?",
-    "Digit ialah angka yang kita guna untuk membentuk nombor. Lihat bagaimana dulang dan benih diwakili oleh digit.",
-    "Sekarang giliran kamu menyusun digit pada papan label.",
-    "Ingat 10 dulang penuh? Bersama-sama dulang itu berisi 100 benih.",
+    "Suku mahu tulis nombor pada label benih. Boleh kamu bantu pilih tempat yang betul untuk setiap digit?",
+    "Lihat nombor pada label. Kedudukan setiap digit menentukan nilainya.",
+    "Sekarang kamu pula. Pilih digit dan letakkan di tempat yang betul.",
+    "Mari lihat apa yang berlaku apabila tiada benih di luar atau apabila ada tepat seratus benih.",
     "Lihat digit yang bergaris. Cuba jawab sebelum kamu selak kad.",
     "Lima latihan dahulu. Selepas itu kamu boleh tamat atau pilih lima cabaran bonus."
   ][stage];
@@ -119,20 +150,29 @@ export default function PlaceValueMissionPreview({ plan, onMap }) {
       <p className="flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm font-semibold"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-amber-800" aria-hidden="true"/>{narrate}</p>
       {stage===0&&<button className={button+" inline-flex items-center gap-2"} onClick={go}>Mula pengembaraan <ArrowRight className="h-4 w-4" aria-hidden="true"/></button>}
       {stage===1&&<div className="space-y-3">
-        <Trays count={4} outside={6}/>
-        <Tiles number={46} markedPlace={tour===1?"puluh":tour===2?"sa":""}/>
-        <p role="status">{["Empat dulang penuh mewakili 40 benih. Enam benih di luar mewakili 6.","Digit 4 di tempat puluh. Nilainya 40, bukan 4.","Digit 6 di tempat sa. Nilainya 6. Tempat ialah nama ruang. Nilai ialah bilangannya."][tour]}</p>
-        <button className={button} onClick={()=>tour===2?go():setTour(v=>v+1)}>{["Lihat digit 4","Lihat digit 6","Teroka nombor 100"][tour]}</button>
+        <PlaceBreakdown number={46} focus={tour===1?"puluh":tour===2?"sa":""}/>
+        <p role="status">{[
+          "Empat dulang penuh ada 40 benih. Ada 6 benih di luar. Semuanya 46.",
+          "Digit 4 di tempat puluh. Nilainya 40.",
+          "Digit 6 di tempat sa. Nilainya 6. Puluh dan sa ialah nama tempat, bukan nilai digit."
+        ][tour]}</p>
+        <button type="button" className={button} onClick={()=>tour===2?go():setTour(v=>v+1)}>{["Lihat digit 4","Lihat digit 6","Lihat contoh sifar"][tour]}</button>
       </div>}
-      {stage===2&&(!placed?<PlaceBoard number={pack.guided} next={()=>setPlaced(true)}/>:<div className="space-y-3">
-        <Tiles number={60} markedPlace="sa"/><Trays count={6} outside={0}/><p>Digit 0 di tempat sa bermakna tiada benih di luar dulang. Nilainya 0.</p>
-        <button className={button} onClick={go}>Buka kad imbas</button>
+      {stage===2&&(!placed?<PlaceBoard number={pack.guided} next={()=>setPlaced(true)}/>:
+        <Prompt question={makePlaceQuestion(pack.guided,"puluh","nilai",1)} next={go} nextLabel="Buka kad imbas"/>)}
+      {stage===3&&(edge===0?<div className="space-y-3">
+        <PlaceBreakdown number={60} focus="sa"/>
+        <p>Digit 0 di tempat sa. Tiada benih di luar dulang. Nilai digit 0 ialah 0.</p>
+        <button type="button" className={button} onClick={()=>setEdge(1)}>Lihat nombor 100</button>
+      </div>:<div className="space-y-3">
+        <div className="space-y-2 rounded-2xl border border-emerald-200 bg-emerald-50 p-3">
+          <p className="font-bold">10 dulang penuh membentuk satu kumpulan seratus.</p>
+          <SeedGroups count={10} tray/>
+        </div>
+        <Tiles number={100} markedPlace="ratus"/>
+        <p>Digit 1 di tempat ratus. Nilainya 100. Tiada baki puluh dan sa, jadi kedua-dua tempat itu diisi 0.</p>
+        <button type="button" className={button} onClick={go}>Cuba pasang label</button>
       </div>)}
-      {stage===3&&<div className="space-y-3">
-        <Trays count={10} outside={0}/><Tiles number={100} markedPlace="ratus"/>
-        <p>Sepuluh puluh menjadi satu ratus. Digit 1 di tempat ratus bernilai 100. Digit 0 menunjukkan tiada baki puluh dan sa selepas dikumpulkan.</p>
-        <button className={button} onClick={go}>Cuba pasang label</button>
-      </div>}
       {stage===4&&<div className="space-y-3"><p className="text-sm font-bold">Kad {flash+1} daripada 4</p><PlaceFlash key={flash} question={pack.flash[flash]} last={flash===3} next={()=>flash===3?go():setFlash(v=>v+1)}/></div>}
       {stage===5&&(
         done?<SukuMissionSuccess mission="place" onMap={onMap}/>:
