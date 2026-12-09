@@ -28,3 +28,9 @@
 .lk-seed[data-next=true]{border:2px solid #1855a6;box-shadow:0 0 0 2px #bad8fc;background:#edf5ff}
 .lk-pair-hand{position:absolute;right:2px;bottom:2px;width:.95rem;height:.95rem;color:#153c75;background:#edf5ff}
 .lk-pair-evidence{border:1px solid #c1ddcd;border-radius:.65rem;background:#edf7ef;padding:.6rem .75rem}
+
+
+.lk-body>.lk-pairing{margin-block-start:1rem;row-gap:.9rem}
+.lk-pairing .lk-pair-steps{width:100%;max-width:none}
+.lk-pairing .lk-pair-step{min-block-size:2.75rem}
+@container lk (min-width:650px){.lk-body>.lk-pairing{margin-block-start:1.25rem;row-gap:1rem}}

@@ -18,7 +18,7 @@ function Pairing({a,b,onNext}){
  const [marked,M]=useState([0,0]),[show,S]=useState(false);
  const {pairs,limit,done,next}=bandingPairingState(marked,a,b);
  const baskets=["A","B"];
- return <div className="lk-section">
+ return <div className="lk-section lk-pairing">
   <div className="lk-pair-steps" aria-label="Urutan membuat satu pasangan">
     {baskets.map((label,side)=><React.Fragment key={label}>
       {side===1&&<ArrowRight aria-hidden="true" className="size-4"/>}

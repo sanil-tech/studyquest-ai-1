@@ -29,3 +29,11 @@ test("the next seed has a visible pointer and matched seeds share a pair number"
  assert.match(view,/paired\?<span className="lk-pair-badge"[^>]*>\{i\+1\}/);
  assert.match(view,/Lihat baki benih/);
 });
+
+test("the pairing directions have their own visual spacing below Jejak Suku",()=>{
+ const view=readFileSync(new URL("../src/components/lesson/LebihKurangJourney.jsx",import.meta.url),"utf8");
+ const css=readFileSync(new URL("../src/components/lesson/lebihKurangJourney.css",import.meta.url),"utf8");
+ assert.match(view,/lk-section lk-pairing/);
+ assert.match(css,/\.lk-body>\.lk-pairing\{margin-block-start:1rem;row-gap:\.9rem\}/);
+ assert.match(css,/\.lk-pairing \.lk-pair-steps\{width:100%;max-width:none\}/);
+});
