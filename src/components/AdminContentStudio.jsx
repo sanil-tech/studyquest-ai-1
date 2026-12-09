@@ -810,6 +810,10 @@ export default function AdminContentStudio() {
   }
 
   const handlePublishLesson = async () => {
+    if (selectedSubtopic?.year==="Tahun 1" && selectedSubtopic?.topic_name==="Nombor hingga 100" && getBatchNumberKey(selectedSubtopic?.subtopic_name)) {
+      toast({title:"Draf semakan sahaja",description:"Skrip belum diluluskan. Tiada audio atau penerbitan dibuat."});
+      return;
+    }
     if (!activeLesson) return;
 
     if (activeLesson.is_fallback) {
