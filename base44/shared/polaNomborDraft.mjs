@@ -1,10 +1,10 @@
 export const patternDraft = {
   title: "Jejak Papan Tanda",
   curriculum: ["1.9.1", "1.9.2"],
-  story: "Suku Penyu hendak hantar benih ke pondok. Di simpang kebun, Suku nampak papan tanda jatuh. Dia berhenti kerana tidak tahu jalan mana hendak diikut.",
-  mission: "Jom cari corak pada papan tanda. Isi nombor yang hilang supaya Suku sampai ke pondok.",
-  openingVoice: "Suku Penyu hendak hantar benih ke pondok. Di simpang kebun, Suku nampak papan tanda jatuh. Dia berhenti kerana tidak tahu jalan mana hendak diikut. Jom cari corak pada papan tanda. Isi nombor yang hilang supaya Suku sampai ke pondok.",
-  art: { alt: "Suku Penyu memegang beg benih dan menghulurkan tangan ke arah papan tanda yang jatuh di simpang. Pondok benih kelihatan di hadapan.", brief: "Lanskap buku cerita asal; Suku menghadap persimpangan dan menunjuk dengan sebelah tangan. Dua laluan yang jelas, papan tanda kayu kosong yang dipancang dalam tanah, pondok benih di belakang. Tiada teks atau nombor; rajah bernombor sebenar dijana berasingan daripada data." },
+  story: "Suku Penyu mahu hantar benih ke pondok. Di simpang, papan tanda ke pondok sudah jatuh. Satu nombor pada papan itu hilang.",
+  mission: "Bantu Suku cari pola nombor. Nombor apa patut diisi dalam ruang kosong?",
+  openingVoice: "Suku Penyu mahu hantar benih ke pondok. Di simpang, papan tanda ke pondok sudah jatuh. Satu nombor pada papan itu hilang. Bantu Suku cari pola nombor. Nombor apa patut diisi dalam ruang kosong?",
+  art: { alt: "Suku Penyu membawa beg benih di simpang berhampiran pondok. Papan tanda yang jatuh menunjukkan 22, 24, 26, satu ruang kosong dan 30.", brief: "Pondok beratap merah, simpang, Suku dengan beg kuning dan satu papan tanda kayu. Di awal, papan jatuh dan ruang keempat kosong dalam 22, 24, 26, kosong, 30. Di penutup, papan yang sama dipasang semula dengan 28 di ruang keempat." },
   references: { title: "Matematik Tahun 1 SK Jilid 1", printedPages: "39–42", url: "https://fliphtml5.com/uctwc/heni/Matematik_Tahun_1_SK_Jilid_1/48/" },
   examples: {
     repeat: { group: [{ count: 3, icon: "leaf", noun: "daun" }, { count: 2, icon: "flower", noun: "bunga" }], copies: 3 },
@@ -12,14 +12,14 @@ export const patternDraft = {
   },
   reflection: ["Saya boleh sebut corak nombor.", "Saya boleh isi nombor yang hilang mengikut corak."],
   steps: [
-    {title:"Papan tanda jatuh!", action:"Mula misi"},
-    {title:"Teroka corak berulang", text:"Kira objek dalam setiap petak. Tiga daun, dua bunga. Kumpulan 3, 2 berulang dalam susunan yang sama.", visual:[3,2,3,2,3,2], action:"Lihat corak seterusnya"},
-    {title:"Teroka langkah tetap", text:"Nombor tidak berulang di sini. Lihat anak panah: setiap nombor lebih 2 daripada nombor sebelumnya.", visual:[13,15,17,19], delta:2, action:"Lihat langkah turun"},
+    {title:"Nombor pada papan tanda hilang!", action:"Mula misi"},
+    {title:"Teroka corak berulang", text:"Sebelum baiki papan, lihat corak di kebun. Kira tiga daun, kemudian dua bunga. Kumpulan 3, 2 berulang dalam susunan yang sama.", visual:[3,2,3,2,3,2], action:"Lihat corak seterusnya"},
+    {title:"Teroka langkah tetap", text:"Sekarang lihat papan tanda ke pondok. Dari 22 ke 24, naik dua. Dari 24 ke 26, naik dua lagi. Di sini nombor semakin besar, bukan berulang.", visual:[22,24,26], delta:2, action:"Lihat langkah turun"},
     {title:"Contoh berpandu", text:"Baca dari kiri ke kanan. Nombor semakin kecil: setiap kali, bilang turun lima.", visual:[34,29,24,19], delta:-5, action:"Baiki papan tanda"},
-    {title:"Baiki papan tanda", text:"Ketik tanda yang sesuai untuk ruang kosong. Lihat semula coraknya jika tanda itu tidak muat.", action:"Pilih nombor", questionIds:["guided-repeat","guided-step"]},
+    {title:"Baiki papan tanda", text:"Lihat pola nombor. Ketik satu nombor untuk mengisi ruang kosong.", action:"Pilih nombor", questionIds:["guided-repeat","guided-step"]},
     {title:"Imbas kembali", text:"Cuba sebut corak. Kemudian ketik kad untuk selak. Kamu boleh ketik lagi untuk lihat soalan semula.", action:"Selak kad", questionIds:["flash-repeat","flash-step"]},
     {title:"Latihan pengukuhan", text:"Baiki lima tanda dahulu. Kemudian kamu boleh tamat atau cuba lima soalan pilihan.", action:"Mula latihan pengukuhan"},
-    {title:"Sampai di pondok!", text:"Terima kasih! Papan tanda sudah siap. Cuba sebut dua perkara yang kamu boleh buat sekarang.", action:"Tamat misi"}
+    {title:"Sampai di pondok!", text:"Syabas! Papan tanda sudah dipasang semula. Terima kasih kerana membantu Suku.", action:"Tamat misi"}
   ],
 };
 const entries = [
@@ -51,5 +51,6 @@ export function makePatternQuestion([id,rule,gap,options,hint]) {
     voice:{question:prompt+" "+shown.map(v=>v??"ruang kosong").join(". ")+".", options:options.map((v,i)=>["A","B","C"][i]+". "+v+"."), correct:"Betul. "+explanation, retry:hint}};
 }
 export const patternQuestions = entries.map(makePatternQuestion);
+export const patternMissionRoute = Object.freeze(patternQuestions.find(q=>q.id==="guided-step").shown);
 export const patternCore = patternQuestions.filter(q=>q.id.startsWith("core-"));
 export const patternBonus = patternQuestions.filter(q=>q.id.startsWith("bonus-"));

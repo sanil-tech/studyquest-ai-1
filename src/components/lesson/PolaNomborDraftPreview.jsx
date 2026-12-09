@@ -5,13 +5,13 @@ import MissionStoryFrame from "@/components/lesson/MissionStoryFrame";
 import SukuTrail from "./SukuTrail";
 import React, { useState } from "react";
 import { Leaf, Flower2, Footprints } from "lucide-react";
-import { patternDraft, patternQuestions, patternCore, patternBonus } from "../../../base44/shared/polaNomborDraft.mjs";
+import { patternDraft, patternQuestions, patternCore, patternBonus, patternMissionRoute } from "../../../base44/shared/polaNomborDraft.mjs";
 
 const button="min-h-12 rounded-xl border-2 border-transparent bg-emerald-900 px-4 py-2 font-bold text-white hover:bg-emerald-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-900";
 const slot="inline-flex min-h-12 min-w-12 items-center justify-center rounded-lg border-2 px-2 text-xl font-black tabular-nums";
 const getQuestion=id=>patternQuestions.find(q=>q.id===id);
 function Signs({values}){
-  return <ol className="flex flex-wrap gap-2" aria-label="Papan tanda nombor">{values.map((v,i)=>
+  return <ol className="flex flex-wrap justify-center gap-2" aria-label="Papan tanda nombor">{values.map((v,i)=>
     <li key={i} aria-label={v===null?"Ruang kosong":String(v)} className={slot+" "+(v===null?"border-dashed border-emerald-700 bg-white text-emerald-950":"border-amber-500 bg-amber-100 text-amber-950")}>{v??"?"}</li>
   )}</ol>;
 }
@@ -43,7 +43,7 @@ function NumberGroup({example}){
 function StepDiagram({values,delta}){
   const step=Math.abs(delta);
   const label=delta>0?"Naik "+step:"Turun "+step;
-  return <ol aria-label="Laluan nombor, baca dari kiri ke kanan" className="flex items-center justify-start gap-0.5 rounded-xl bg-sky-50 p-2 sm:gap-2 sm:p-3">
+  return <ol aria-label="Laluan nombor, baca dari kiri ke kanan" className="flex items-center justify-center gap-0.5 rounded-xl bg-sky-50 p-2 sm:gap-2 sm:p-3">
     {values.map((n,i)=><li key={n} className="flex items-center gap-0.5 sm:gap-2">
       {i>0&&<span aria-label={label} className="min-w-7 text-center text-xs font-bold text-sky-950">
         <span aria-hidden="true">{delta>0?"+":"−"}{step}</span><span aria-hidden="true" className="block text-base leading-4">→</span>
@@ -112,7 +112,7 @@ export default function PolaNomborDraftPreview({onMap}){
         <MissionStoryFrame><StoryIllustration/></MissionStoryFrame>
         <div className="space-y-1"><p className="text-sm font-bold text-emerald-800">Cerita Suku</p><p className="text-base leading-relaxed">{patternDraft.story}</p></div>
         <div className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-amber-950">
-          <p className="mb-1 text-sm font-bold">Misi kamu</p><p className="font-semibold leading-relaxed">{patternDraft.mission}</p>
+          <p className="mb-1 text-sm font-bold">Misi kamu</p><p className="mb-3 font-semibold leading-relaxed">{patternDraft.mission}</p><Signs values={patternMissionRoute}/>
         </div>
         <button type="button" className={button} onClick={go}>Mula pengembaraan</button>
       </>}
@@ -123,7 +123,7 @@ export default function PolaNomborDraftPreview({onMap}){
         {stage===2&&<NumberGrid values={lesson.visual}/>}
         <button type="button" className={button} onClick={go}>{lesson.action}</button>
       </>}
-      {stage===4&&<><p>{lesson.text}</p><Task key={index} q={getQuestion(lesson.questionIds[index])} next={()=>advance(2)} label={index===0?"Baiki tanda seterusnya":"Imbas kembali"}/></>}
+      {stage===4&&<><p>{index===1?"Kembali ke papan tanda yang jatuh di simpang.": "Cuba satu pola berulang dahulu."} {lesson.text}</p><Task key={index} q={getQuestion(lesson.questionIds[index])} next={()=>advance(2)} label={index===0?"Baiki tanda seterusnya":"Imbas kembali"}/></>}
       {stage===5&&<><p>Kad {index+1} daripada 2.</p><Flash key={index} q={getQuestion(lesson.questionIds[index])} next={()=>advance(2)} label={index===0?"Kad seterusnya":"Mula latihan pengukuhan"}/></>}
       {stage===6&&(q?<><p>{bonus?"Pilihan":"Teras"} · Soalan {index+1} daripada 5</p><PracticeSoundSwitch celebration={celebration}/><Task key={q.id} q={q} onCorrect={celebration.reward} next={()=>bonus&&index===4?go():setIndex(i=>i+1)} label={index===4?(bonus?"Tamat misi":"Selesai soalan teras"):"Soalan seterusnya"}/></>:
         <SukuMissionSuccess mission="pattern" onMap={onMap} onBonus={()=>{setBonus(true);setIndex(0);}}/>)}
