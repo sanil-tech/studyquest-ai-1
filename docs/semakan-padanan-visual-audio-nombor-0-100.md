@@ -15,7 +15,7 @@ Untuk setiap subtopik, ikut Misi → Teroka → Cuba → Ingat → Pengukuhan �
 | Kenali 1 hingga 10 | Bilangan guli dan rupa guli apabila ditanda | Audit visual penuh belum selesai |
 | Banyak dan Sedikit | Rambutan, pensel merah/biru, baki padanan | Audit visual penuh belum selesai |
 | Tulis 0 hingga 10 | Nama angka, titik mula dan arah jejak | Audit visual penuh belum selesai |
-| Kombinasi Nombor | Snek, dua bekas, jumlah sebelum/selepas berpindah | Rajah bulatan diganti ilustrasi biskut; perlu bukti pratonton |
+| Kombinasi Nombor | Snek, dua bekas, jumlah sebelum/selepas berpindah | Rajah biskut disahkan dalam Teroka, Ingat dan sampel soalan Pengukuhan |
 | Kenali 11 hingga 20 | Kumpulan sepuluh dan kiraan sambungan | Audit visual penuh belum selesai |
 | Tulis 11 hingga 20 | Digit, susunan tulisan dan label papan | Audit visual penuh belum selesai |
 | Kenali 21 hingga 100 | Dulang/benih, 99 + 1, jumlah kekal selepas dipindah | Audit visual penuh belum selesai |
