@@ -4,6 +4,7 @@ import { RecallReveal } from "@/components/lesson/RecallCard";
 import MissionStoryFrame from "@/components/lesson/MissionStoryFrame";
 import missionIllustration from "@/assets/images/susunan-nombor-misi.webp";
 import SukuTrail from "./SukuTrail";
+import NumberNeighborsCard from "./NumberNeighborsCard";
 import React,{useState} from "react";
 import {susunan,demo,core,bonus} from "@/data/susunanNombor.mjs";
 
@@ -67,7 +68,7 @@ export default function SusunanNomborPreview({onMap}){
  <SukuTrail stage={phase} furthest={phase} complete={step>=5&&step<=7}/>
  {step===0&&<><MissionStoryFrame src={missionIllustration} width={1200} height={800} alt="Suku Penyu memegang papan tanda kayu dan melihat ruang kosong di tepi laluan kebun. Di belakangnya ada troli berisi papan tanda."/><div className={panel}><div><h3 className="font-bold">Cerita permulaan</h3><p>{susunan.story}</p></div><div><h3 className="font-bold">Misi kamu</h3><p className="text-lg font-semibold">“{susunan.mission}”</p></div><button type="button" className={action} onClick={()=>S(1)}>Mula pengembaraan</button></div></>}
  {step===1&&<><div className="grid gap-2 sm:grid-cols-2"><Signs values={[14,15,16]} caption="Menaik: kecil ke besar"/><Signs values={[16,15,14]} tone="gold" caption="Menurun: besar ke kecil"/></div><Question key="demo-1" q={demo[0]} next={()=>S(2)} lastLabel="Cari nombor jiran"/></>}
- {step===2&&<div className={panel}><p className="text-lg">Lihat papan 30 dan dua jirannya.</p><Signs values={[29,30,31]} caption="Nombor jiran bagi 30" pointer={1} labels={["Sebelum","Di antara","Selepas"]}/><p>29 sebelum 30. 31 selepas 30. 30 di antara 29 dengan 31.</p><button type="button" className={action} onClick={()=>S(3)}>Lompat pada laluan</button></div>}
+ {step===2&&<NumberNeighborsCard onNext={()=>S(3)}/>}
  {step===3&&!practice&&<div className={panel}><p>Lihat satu jenis lompatan pada satu masa.</p><div className="grid grid-cols-2 gap-2 sm:grid-cols-4" aria-label="Pilih saiz lompatan">{susunan.stages[2].models.slice(0,4).map(([size],i)=><button type="button" key={size} className={tile} aria-pressed={i===model} style={i===model?{backgroundColor:"#a7f3d0"}:undefined} onClick={()=>M(i)}>{size} petak</button>)}</div><JumpDiagram n={n} up={up} down={down}/><button type="button" className={action} onClick={()=>R(true)}>Cuba satu lompatan</button></div>}
  {step===3&&practice&&<Question key="demo-2" q={demo[1]} next={()=>S(8)} lastLabel="Buka kad imbas"/>}
  {step===8&&<RecallReveal prompt="Nombor manakah yang betul-betul sebelum 30?" answer="29 ialah nombor betul-betul sebelum 30." revealed={hint} onReveal={()=>H(v=>!v)} onNext={()=>S(4)}/>}
