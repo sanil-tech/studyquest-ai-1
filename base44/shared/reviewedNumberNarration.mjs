@@ -1,5 +1,6 @@
+import {NUMBER_NARRATION_REPAIRS} from "./reviewedNumberNarrationRepairs.mjs";
 // Scripts from the reviewed number journeys. No free-text requests.
-export const REVIEWED_NARRATION = {
+const ORIGINAL_REVIEWED_NARRATION = {
   "write": {
     "misi": "Papan tanda laluan Suku masih kosong. Jom tulis nombor!",
     "teroka-0": "Mula pada titik jingga. Ikut anak panah hingga bentuknya tertutup.",
@@ -441,6 +442,11 @@ export const REVIEWED_NARRATION = {
     "jawapan-9": "Betul. sembilan puluh dua kurang daripada sembilan puluh lapan."
   }
 };
+export const REVIEWED_NARRATION=Object.freeze(Object.fromEntries(
+ Object.entries(ORIGINAL_REVIEWED_NARRATION).map(([mission,slots])=>[
+   mission,Object.freeze({...NUMBER_NARRATION_REPAIRS[mission],...slots})
+ ])
+));
 export const REVIEW_NARRATION_SCOPE = 'number-0-100-reviewed-narration';
 export function narrationScript(key){
  if(typeof key!=='string'||! /^[a-z]+:[a-zA-Z0-9-]+$/.test(key))return '';

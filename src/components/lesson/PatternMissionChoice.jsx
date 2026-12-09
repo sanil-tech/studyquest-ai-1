@@ -1,3 +1,4 @@
+import ReviewNarration from "@/components/lesson/ReviewNarration";
 import React, { useEffect, useId, useRef, useState } from "react";
 
 export default function PatternMissionChoice({ children, solution, choices, onSolved }) {
@@ -5,6 +6,7 @@ export default function PatternMissionChoice({ children, solution, choices, onSo
   const heading = useRef(null);
   const locked = useRef(false);
   const [wrong, setWrong] = useState(null);
+  const [solving,setSolving]=useState(false);
   useEffect(() => { heading.current?.focus(); }, []);
   function choose(n) {
     if (locked.current) return;
@@ -13,10 +15,12 @@ export default function PatternMissionChoice({ children, solution, choices, onSo
       return;
     }
     locked.current = true;
+    setSolving(true);
     onSolved();
   }
   return (
     <section className="mx-auto w-full max-w-2xl space-y-4 rounded-2xl border border-emerald-200 bg-emerald-50 p-3 sm:p-5" aria-labelledby={title}>
+      {choices.join(",")==="27,29,28"&&<ReviewNarration slot={solving?null:wrong===null?"misi-akhir":"misi-akhir-petunjuk"}/>}
       <div className="space-y-1 text-center">
         <p className="text-sm font-bold text-emerald-900">Misi terakhir</p>
         <h3 ref={heading} id={title} tabIndex={-1} className="text-xl font-extrabold text-teal-950 outline-none sm:text-2xl">Isi nombor pada label kosong.</h3>

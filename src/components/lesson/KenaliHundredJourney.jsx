@@ -90,12 +90,12 @@ function Regroup({onNext}){
     <button type="button" className={main} onClick={phase===2?onNext:()=>P(phase+1)}>{["Tambah 1 biji benih","Isi satu dulang baharu","Cuba sendiri"][phase]}</button>
   </div>;
 }
-function PickNumber({q,onNext,nextLabel,onCorrect,audioIndex}){
+function PickNumber({q,onNext,nextLabel,onCorrect,audioIndex,audioPrefix}){
   const voice=useReviewAnswerAudio();
   const [selected,S]=useState(null);
   const correct=selected===q.correctIndex;
   return <div className="space-y-3">
-    <ReviewNarration slot={reviewQuestionSlot(audioIndex,selected===null?"ask":correct?"correct":"retry")} waiting={voice.waiting}/>
+    <ReviewNarration slot={audioPrefix?audioPrefix+(selected===null?"":correct?"-jawapan":"-petunjuk"):reviewQuestionSlot(audioIndex,selected===null?"ask":correct?"correct":"retry")} waiting={voice.waiting}/>
     <p className="font-semibold">{q.instruction}</p><Board {...q}/>
     <div className="sq-choice-row" role="group" aria-label="Pilihan jawapan">{q.options.map((o,i)=><button key={o} type="button" className={selected===i&&correct?main:soft} disabled={correct} onClick={()=>{if(correct)return;S(i);if(i===q.correctIndex)voice.reward(onCorrect);}}>{o}</button>)}</div>
     <p role="status" className="min-h-6">{selected!==null&&(correct?"Betul! "+q.number+" ialah "+q.word+".":q.hint)}</p>
@@ -116,6 +116,7 @@ function Flash({number,onNext,last}){
     answer={<><strong className="block text-3xl tabular-nums">{m.number} · {m.word}</strong><span>{m.trays} dulang sepuluh, tambah {m.loose} benih di luar.</span></>}
     revealed={revealed} onReveal={()=>{if(revealed)setMarks(new Set());setRevealed(v=>!v);}} onNext={onNext}
     nextLabel={last?"Mula pengukuhan":"Kad seterusnya"} retryLabel="Kira semula">
+    <ReviewNarration slot={revealed?"ingat-"+number:"ingat-hadapan"}/>
     <Board {...m} interactive={!revealed} marks={marks} onTray={i=>mark("tray"+i)} onSeed={i=>mark("seed"+i)}/>
   </RecallReveal>;
 }
@@ -145,7 +146,7 @@ export default function KenaliHundredJourney({plan,onMap}){
       </div>}
       {step===1&&(index===0?<OneTrayIntro onNext={()=>go(1,1)}/>:<CountAlong key={index} number={index===1?24:36} onNext={()=>index===1?go(1,2):go(2)}/>)}
       {step===2&&<Regroup onNext={()=>go(3)}/>}
-      {step===3&&<PickNumber q={independent} onNext={()=>go(4)} nextLabel="Buka kad imbas"/>}
+      {step===3&&<PickNumber audioPrefix="cuba-42" q={independent} onNext={()=>go(4)} nextLabel="Buka kad imbas"/>}
       {step===4&&<><p>Kad {index+1} daripada {flash.length}</p><Flash key={index} number={flash[index]} last={index===flash.length-1} onNext={()=>index===flash.length-1?go(5):go(4,index+1)}/></>}
       {step===5&&(done?<SukuMissionSuccess mission="hundred" onMap={onMap}/>:index===5&&!optional?
         <SukuMissionSuccess mission="hundred" onMap={onMap} onBonus={()=>O(true)}/>:

@@ -71,7 +71,7 @@ export default function SusunanNomborPreview({onMap}){
  <h2 className="text-xl font-bold leading-tight sm:text-3xl">{step===7?"Misi selesai!":step===0?susunan.title:step===8?"Ingat":stages[step]}</h2>
  </header>
  <SukuTrail stage={phase} furthest={phase} complete={step>=5&&step<=7}/>
- <ReviewNarrationSwitch/><ReviewNarration slot={step===0?"misi":step===2?"teroka-1":step===3&&!practice&&model===1?"teroka-2":null}/>
+ <ReviewNarrationSwitch/><ReviewNarration slot={step===0?"misi":step===2?"teroka-1":step===3&&!practice&&model===1?"teroka-2":step===8?(hint?"ingat-jawapan":"ingat"):null}/>
  {step===0&&<><MissionStoryFrame src={missionIllustration} width={1200} height={800} alt="Papan kayu 29 di kiri dan 31 di kanan. Suku Penyu memegang papan tanpa nombor di atas ruang kosong di antara kedua-duanya."/><div className={panel}><div><h3 className="font-bold">Cerita permulaan</h3><p>{susunan.story}</p></div><div><h3 className="font-bold">Misi kamu</h3><p className="text-lg font-semibold">“{susunan.mission}”</p></div><button type="button" className={action} onClick={()=>S(1)}>Mula pengembaraan</button></div></>}
  {step===1&&<><div className="grid gap-2 sm:grid-cols-2"><Signs values={[14,15,16]} caption="Menaik: kecil ke besar"/><Signs values={[16,15,14]} tone="gold" caption="Menurun: besar ke kecil"/></div><Question key="demo-1" audioIndex={0} q={demo[0]} next={()=>S(2)} lastLabel="Cari nombor jiran"/></>}
  {step===2&&<NumberNeighborsCard onNext={()=>S(3)}/>}
