@@ -19,7 +19,7 @@ export const patternDraft = {
     {title:"Baiki papan tanda", text:"Lihat pola nombor. Ketik satu nombor untuk mengisi ruang kosong.", action:"Pilih nombor", questionIds:["guided-repeat","guided-step"]},
     {title:"Imbas kembali", text:"Cuba sebut corak. Kemudian ketik kad untuk selak. Kamu boleh ketik lagi untuk lihat soalan semula.", action:"Selak kad", questionIds:["flash-repeat","flash-step"]},
     {title:"Latihan pengukuhan", text:"Baiki lima tanda dahulu. Kemudian kamu boleh tamat atau cuba lima soalan pilihan.", action:"Mula latihan pengukuhan"},
-    {title:"Sampai di pondok!", text:"Syabas! Papan tanda sudah dipasang semula. Terima kasih kerana membantu Suku.", action:"Tamat misi"}
+    {title:"Papan tanda sudah siap!", text:"Syabas! Papan tanda sudah dipasang semula. Terima kasih kerana membantu Suku.", action:"Tamat misi"}
   ],
 };
 const entries = [

@@ -21,5 +21,5 @@ test("precise solution stays in the illustration, and previously approved illust
 });
 test("Painted solutions including Susunan Nombor do not get duplicate overlays",()=>{
  const scene=read("src/components/lesson/NumberFinaleScene.jsx");
- assert.match(scene,/!\(art && \["write","combine","twenty","writeTwenty","hundred","place","order"\]\.includes\(mission\)\) && <g/);
+ assert.match(scene,/!\(art && \["write","combine","twenty","writeTwenty","hundred","place","order","pattern"\]\.includes\(mission\)\) && <g/);
 });

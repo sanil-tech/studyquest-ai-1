@@ -85,7 +85,7 @@ function Flash({q,next,label}){
 }
 function StoryIllustration(){
   return <figure className="overflow-hidden rounded-2xl bg-emerald-50">
-    <img src="https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/9cb36e02db384ab4bf17a37b1e7533e4_pola-nombor-cerita-suku-papan-tanda.png" alt={patternDraft.art.alt} width={1536} height={1024}
+    <img src="https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/0dc0e2e766b35c80e0e865d7e276fa90_pembukaan-pola-nombor.webp" alt={patternDraft.art.alt} width={1200} height={800}
       className="block h-auto w-full" decoding="async"/>
   </figure>;
 }

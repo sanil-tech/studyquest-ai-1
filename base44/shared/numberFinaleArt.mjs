@@ -57,7 +57,7 @@ export const CHAPTER_FINALE_ART=Object.freeze({
   "pattern": [
     "hut",
     "Jejak menuju pondok benih",
-    "Papan tanda di laluan ke pondok tersusun 22, 24, 26, 28 dan 30. Setiap nombor naik dua. Papan 28 sudah dipasang.",
+    "Suku Penyu menunjukkan papan tanda yang dipasang semula di simpang yang sama. Nombornya ialah 22, 24, 26, 28 dan 30. Nombor 28 mengisi ruang kosong.",
     "22, 24, 26, 28, 30. Naik 2 setiap langkah."
   ],
   "estimate": [
