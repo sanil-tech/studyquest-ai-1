@@ -16,8 +16,8 @@ export default function NumberNeighborsCard({ onNext }) {
     <section aria-labelledby="sq-number-neighbours-heading" className="min-w-0 space-y-4 rounded-2xl border border-emerald-200 bg-white p-3 text-teal-950 sm:p-5">
       <h3 id="sq-number-neighbours-heading" className="text-lg font-extrabold">Jiran nombor 30</h3>
       <div className="rounded-2xl border border-emerald-100 bg-emerald-50 px-2 py-4 sm:px-5">
-        <ol aria-label="Susunan papan nombor" className="mx-auto grid max-w-lg list-none grid-cols-[minmax(0,1fr)_auto_minmax(0,1.3fr)_auto_minmax(0,1fr)] items-start gap-x-1.5 p-0 text-center sm:gap-x-3">
-          <li className="col-start-1 row-start-1 min-w-0 pt-2">
+        <ol aria-label="Susunan papan nombor" className="mx-auto grid max-w-lg list-none grid-cols-[minmax(0,1fr)_1rem_minmax(0,1.3fr)_1rem_minmax(0,1fr)] items-start gap-x-1.5 p-0 text-center sm:gap-x-3">
+          <li className="col-start-1 row-start-1 min-w-0 pt-2" aria-hidden={!before}>
             {before && <><div className={neighborBoard}>29</div><div className="mt-2 text-sm font-semibold">Sebelum</div></>}
           </li>
           <li className="col-start-2 row-start-1 pt-5 text-teal-700" aria-hidden="true">{before && "→"}</li>
@@ -26,7 +26,7 @@ export default function NumberNeighborsCard({ onNext }) {
             <div className="mt-2 text-sm font-bold">{after ? "Di antara" : "Papan utama"}</div>
           </li>
           <li className="col-start-4 row-start-1 pt-5 text-teal-700" aria-hidden="true">{after && "→"}</li>
-          <li className="col-start-5 row-start-1 min-w-0 pt-2">
+          <li className="col-start-5 row-start-1 min-w-0 pt-2" aria-hidden={!after}>
             {after && <><div className={neighborBoard}>31</div><div className="mt-2 text-sm font-semibold">Selepas</div></>}
           </li>
         </ol>
