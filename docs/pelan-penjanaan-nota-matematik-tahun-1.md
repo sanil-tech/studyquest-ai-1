@@ -127,3 +127,6 @@ Tambah dan Tolak selepas asas nombor stabil. Kemudian Pecahan, Wang, Masa dan Wa
 
 ### Ilustrasi Misi
 Setiap subtopik mesti mempunyai satu adegan pembuka yang berkaitan terus dengan tugasan, dengan bingkai responsif dan alt yang bermakna. Misi tidak boleh digantikan oleh rajah matematik atau hiasan kosong. Gambar cerita tidak boleh membocorkan jawapan; gunakan rajah tersendiri dan tepat semasa Teroka atau latihan. Audit bab contoh: [ilustrasi Misi Nombor hingga 100](audit-ilustrasi-misi-nombor-0-100.md).
+
+### Kad Imbas Suku di peringkat Ingat
+Murid fikir dahulu. Jika perlu mengira atau menanda objek, ketikan pada objek bukan tindakan membuka jawapan: letak kawalan Lihat jawapan atau Semak jumlah berasingan. Paparkan jawapan berserta sebab dan buka Pengukuhan selepas jawapan dibuka. Kad ingatan tanpa objek kiraan boleh diselak. Suara Suku, jika tersedia, ikut muka kad dan tindakan murid. [Audit bab contoh](audit-kad-imbas-nombor-0-100.md).
