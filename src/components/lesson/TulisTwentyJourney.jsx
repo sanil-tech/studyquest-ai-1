@@ -11,7 +11,7 @@ import "./studyquestNoteLayout.css";
 const guidedPaper=[11,14,20];
 const paperWords=WRITING_WORDS;
 
-function PaperMission({play}){
+function PaperMission({play,preview}){
   const [review,setReview]=useState("");
   const missionTitle=useId();
   const steps=[
@@ -73,7 +73,7 @@ function PaperMission({play}){
                 {review==="checked"&&<div className="sq-paper-stamp rounded-xl border border-teal-200 bg-teal-50 p-3"><span aria-hidden="true">★</span><div><strong>Tahniah, pembuat label!</strong><p>Kamu sudah berlatih menulis di kertas.</p></div></div>}
                 {review==="again"&&<p className="rounded-xl bg-amber-50 p-3">Pilih satu nombor untuk ditulis semula. Tunjukkan tulisan baharu kamu.</p>}
               </div>
-              <p className="text-sm text-slate-700">Untuk pratonton sahaja. Maklum balas tidak disimpan.</p>
+              <p className="text-sm text-slate-700">{preview&&"Untuk pratonton sahaja. "}Maklum balas ini tidak disimpan.</p>
             </div>
           </details>
         </div>
@@ -291,7 +291,7 @@ export default function TulisTwentyJourney({blocks,sukuAudio,preview=true,onCore
           <p className="font-bold text-teal-950">Cuba sebut:</p><p>{data(1).text}</p>
         </div>
       </div>
-    </section><PaperMission play={voice.play}/></>:index===5&&!bonus?<div className="space-y-3">
+    </section><PaperMission play={voice.play} preview={preview}/></>:index===5&&!bonus?<div className="space-y-3">
       <h3 className="font-bold">Lima latihan selesai!</h3><p>Kamu boleh tamat sekarang atau cuba lima soalan lagi.</p>
       <div className="flex flex-wrap gap-2">{next("Cuba 5 soalan pilihan",()=>{B(true);voice.play("quiz-5");})}<button type="button" className={secondary} onClick={finish}>Tamat pengembaraan</button></div>
     </div>:q&&<>
