@@ -38,7 +38,7 @@ test("refuses an unverified host, or stale voice, before writes",async()=>{
 test("exact title and SP are both required, and Selesaikan is excluded",()=>{
  const {mission,reviewedAudio}=topics[0], [name,sp]=NUMBER_RELEASE[mission];
  const payload={number_release_revision:REVIEWED_NUMBER_REVISION,mission,suku_audio:reviewedAudio};
- assert.ok(readReviewedNumberRelease(payload,{title:"Nombor hingga 100 — "+name,sp,appId}));
+ assert.ok(readReviewedNumberRelease(payload,{title:"Nombor hingga 100 — "+name,sp}));
  assert.equal(readReviewedNumberRelease(payload,{title:name,sp,appId}),null);
  assert.equal(readReviewedNumberRelease({...payload,mission:"solve"},{title:"Nombor hingga 100 — "+name,sp,appId}),null);
 });

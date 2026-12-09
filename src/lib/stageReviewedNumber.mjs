@@ -38,3 +38,25 @@ export async function stageReviewedNumber(base44,candidate,onProgress=()=>{}){
  }
  return results;
 }
+
+// Reopen the saved versions without running the save operation again.
+export async function listReviewedNumberDrafts(base44){
+ const db=base44.entities;
+ const topic=await db.Topic.get(NUMBER_TEST_TOPIC).catch(()=>null);
+ if(topic?.id!==NUMBER_TEST_TOPIC||topic.name!=="Nombor hingga 100"||topic.form_level!=="Tahun 1")return [];
+ const lessons=await db.Lesson.filter({topic_id:topic.id,content_status:"draft"});
+ return (await Promise.all(Object.entries(NUMBER_RELEASE).map(async ([mission,[name,sp]])=>{
+   const title="Nombor hingga 100 — "+name;
+   const matches=lessons.filter(l=>l.topic_name===title&&l.sp_code===sp&&!l.published_version_id);
+   if(matches.length!==1)return null;
+   const [lesson]=matches;
+   const marker=JSON.stringify({revision:REVIEWED_NUMBER_REVISION,mission});
+   const versions=await db.LessonVersion.filter({lesson_id:lesson.id,status:"draft"});
+   const drafts=versions.filter(v=>v.quality_feedback===marker&&!v.published_at);
+   if(drafts.length!==1)return null;
+   const [version]=drafts;
+   const rows=await db.LessonBlock.filter({lesson_version_id:version.id,status:"draft"});
+   if(rows.length!==1||!readReviewedNumberRelease(rows[0].payload,{title,sp}))return null;
+   return {name,topicId:topic.id,subjectId:topic.subject_id||"6a3f275441dc4ee0d0d5abe9",lessonId:lesson.id,versionId:version.id,slots:Object.keys(rows[0].payload.suku_audio).length};
+ }))).filter(Boolean);
+}
