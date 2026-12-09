@@ -1,4 +1,5 @@
 import React,{useEffect,useId,useRef} from "react";
+import NumberFinaleScene from "@/components/lesson/NumberFinaleScene";
 import { Check, Map, Sparkles } from "lucide-react";
 import suku from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
 import { NUMBER_MISSION_SUCCESS, savedMissionSuccessUrl } from "../../../base44/shared/numberMissionSuccess.mjs";
@@ -30,7 +31,7 @@ export default function SukuMissionSuccess({ mission, onMap, onBonus, clips, aud
           <p className="text-sm font-bold text-emerald-900">Suku Penyu</p>
           <p className="text-lg leading-relaxed">{copy.speech}</p>
         </div>
-        {scene}
+        {scene ?? <NumberFinaleScene mission={mission}/>}
         <p className="border-s-4 border-[#86a968] ps-3 text-base leading-relaxed"><span className="block text-sm font-bold text-emerald-900">Cuba sebut</span>{copy.skill}</p>
         {(onMap||onBonus)&&<div className="grid gap-2 pt-1 sm:flex sm:flex-wrap">
           {onMap&&<button type="button" disabled={waiting} onClick={onMap} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-emerald-900 px-4 py-2 font-bold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-900 disabled:opacity-60"><Map className="size-4 shrink-0" aria-hidden="true"/>Kembali ke peta</button>}
