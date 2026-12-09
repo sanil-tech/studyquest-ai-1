@@ -1,3 +1,4 @@
+import { PracticeSoundSwitch, useDraftPracticeCelebration } from "@/components/lesson/PracticeCelebration";
 import { RecallReveal } from "@/components/lesson/RecallCard";
 import MissionStoryFrame from "@/components/lesson/MissionStoryFrame";
 import SukuTrail from "./SukuTrail";
@@ -69,12 +70,12 @@ function Regroup({onNext}){
     <button className={main} onClick={phase===2?onNext:()=>P(phase+1)}>{["Tambah 1 benih","Isi satu dulang baharu","Cuba sendiri"][phase]}</button>
   </div>;
 }
-function PickNumber({q,onNext,nextLabel}){
+function PickNumber({q,onNext,nextLabel,onCorrect}){
   const [selected,S]=useState(null);
   const correct=selected===q.correctIndex;
   return <div className="space-y-3">
     <p className="font-semibold">{q.instruction}</p><Board {...q}/>
-    <div className="kh-options">{q.options.map((o,i)=><button key={o} type="button" className={selected===i&&correct?main:soft} disabled={correct} onClick={()=>S(i)}>{o}</button>)}</div>
+    <div className="kh-options">{q.options.map((o,i)=><button key={o} type="button" className={selected===i&&correct?main:soft} disabled={correct} onClick={()=>{if(correct)return;S(i);if(i===q.correctIndex)onCorrect?.();}}>{o}</button>)}</div>
     <p role="status" className="min-h-6">{selected!==null&&(correct?"Betul! "+q.number+" ialah "+q.word+".":q.hint)}</p>
     {correct&&<button className={main} onClick={onNext}>{nextLabel}</button>}
   </div>;
@@ -100,6 +101,7 @@ const independent={...modelHundred(42),instruction:"Bilang dulang penuh, kemudia
 const flash=[28,53,80,100];
 export default function KenaliHundredJourney({plan}){
   const [step,S]=useState(-1),[index,I]=useState(0),[optional,O]=useState(false),[done,D]=useState(false);
+  const celebration=useDraftPracticeCelebration(step===5&&!done?index:null);
   const h=useRef(null);
   const phase=[0,0,1,1,2,3,4][step+1];
   const questions=makeHundredQuestions(plan);
@@ -122,8 +124,8 @@ export default function KenaliHundredJourney({plan}){
       {step===4&&<><p>Kad {index+1} daripada {flash.length}</p><Flash key={index} number={flash[index]} last={index===flash.length-1} onNext={()=>index===flash.length-1?go(5):go(4,index+1)}/></>}
       {step===5&&(done?<div className="space-y-3"><p role="status">Syabas! Kita sudah tahu berapa banyak benih yang ada untuk kebun.</p><section className="rounded-xl bg-emerald-50 p-3" aria-label="Refleksi"><p className="text-sm font-bold text-emerald-950">Cuba sebut</p><p>Saya boleh membilang sepuluh-sepuluh, kemudian satu-satu.</p></section><p>Seterusnya, Suku perlukan label untuk bekalan benih.</p></div>:index===5&&!optional?
         <div className="space-y-3"><p>Syabas, lima latihan selesai! Kamu boleh tamat atau cuba lima soalan pilihan.</p><div className="flex flex-wrap gap-2"><button className={main} onClick={()=>O(true)}>Cuba 5 soalan pilihan</button><button className={soft} onClick={()=>D(true)}>Tamat pengembaraan</button></div></div>:
-        <><p>{index<5?"Latihan":"Pilihan"} · Soalan {index%5+1} daripada 5</p><PickNumber key={index} q={questions[index]} onNext={()=>index===9?D(true):I(index+1)} nextLabel={index===9?"Tamat pengembaraan":index===4?"Selesai lima latihan":"Soalan seterusnya"}/></>)}
-      <p className="border-t border-emerald-100 pt-2 text-sm text-slate-700">Pratonton sahaja. Tiada rekod TP, syiling atau XP. Audio Suku belum dijana.</p>
+        <><p>{index<5?"Latihan":"Pilihan"} · Soalan {index%5+1} daripada 5</p><PracticeSoundSwitch celebration={celebration}/><PickNumber key={index} q={questions[index]} onCorrect={celebration.reward} onNext={()=>index===9?D(true):I(index+1)} nextLabel={index===9?"Tamat pengembaraan":index===4?"Selesai lima latihan":"Soalan seterusnya"}/></>)}
+      <p className="border-t border-emerald-100 pt-2 text-sm text-slate-700">Pratonton sahaja. Tiada rekod TP, syiling atau XP. Narasi Suku belum dijana.</p>
     </div>
   </section>;
 }

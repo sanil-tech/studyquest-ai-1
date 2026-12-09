@@ -1,3 +1,4 @@
+import { PracticeSoundSwitch, useDraftPracticeCelebration } from "@/components/lesson/PracticeCelebration";
 import { RecallReveal, RambutanPairs } from "@/components/lesson/RecallCard";
 import siftArt from "@/assets/images/kenali-sifar-storybook.webp";
 import tenArt from "@/assets/images/story_guli_bakul_bilik_1796077480061.jpg";
@@ -44,6 +45,7 @@ function MobileVisual({visual}){
 }
 function CuratedNumberJourney({kind,lesson,title}){
  const [stage,setStage]=useState(0),[furthest,setFurthest]=useState(0),[sample,setSample]=useState(0),[choice,setChoice]=useState(""),[reveal,setReveal]=useState(false),[index,setIndex]=useState(0),[offer,setOffer]=useState(false),[done,setDone]=useState(false);
+ const celebration=useDraftPracticeCelebration(stage===4&&!offer&&!done?index:null);
  const blocks=Object.fromEntries((lesson?.blocks??[]).map(b=>[b.block_type,b.content]));
  const story=blocks.STORY_HOOK;
  if(!story||!blocks.CONCEPT_CPA||!blocks.WORKED_EXAMPLE)return <p role="alert">Modul asal tidak dapat dimuatkan.</p>;
@@ -74,8 +76,9 @@ function CuratedNumberJourney({kind,lesson,title}){
    {choice===tryAnswer&&<button type="button" className={button} onClick={()=>go(3)}>Buka kad imbas</button>}
   </div>}
   {stage===3&&<RecallReveal prompt={flash.front} answer={flash.back} revealed={reveal} onReveal={()=>setReveal(v=>!v)} onNext={()=>go(4)}>{comparison&&<RambutanPairs revealed={reveal}/>}</RecallReveal>}
+  {stage===4&&!done&&<PracticeSoundSwitch celebration={celebration}/>}
   {stage===4&&(offer?<div className={card}><p>Lima latihan teras selesai. Kamu boleh tamat atau cuba lima soalan pilihan.</p><div className="flex flex-wrap gap-2"><button type="button" className={button} onClick={()=>{setIndex(5);setChoice("");setOffer(false);}}>Cuba 5 soalan pilihan</button><button type="button" className={neutral} onClick={()=>setDone(true)}>Tamat pengembaraan</button></div></div>:<div className={card}><p>{index<5?"Teras":"Pilihan"} · Soalan {index%5+1} daripada 5</p><h3 className="text-xl font-bold">{q.stem}</h3><MobileVisual visual={q.visual}/>
-    <div className="grid gap-2">{q.choices.map(c=><button type="button" className={neutral} key={c} aria-pressed={choice===c} disabled={choice===q.answer} onClick={()=>setChoice(c)}>{c}</button>)}</div>
+    <div className="grid gap-2">{q.choices.map(c=><button type="button" className={neutral} key={c} aria-pressed={choice===c} disabled={choice===q.answer} onClick={()=>{if(choice===q.answer)return;setChoice(c);if(c===q.answer)celebration.reward();}}>{c}</button>)}</div>
     {choice&&<p role="status">{choice===q.answer?q.explanation:q.hint}</p>}
     {choice===q.answer&&<button type="button" className={button} onClick={()=>{if(index===4){setOffer(true);return;} if(index===9){setDone(true);return;}setChoice("");setIndex(i=>i+1);}}>{index===9?"Tamat pengembaraan":index===4?"Selesai latihan teras":"Soalan seterusnya"}</button>}
   </div>)}

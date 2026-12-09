@@ -1,3 +1,4 @@
+import { PracticeSoundSwitch, useDraftPracticeCelebration } from "@/components/lesson/PracticeCelebration";
 import { RecallReveal } from "@/components/lesson/RecallCard";
 import MissionStoryFrame from "@/components/lesson/MissionStoryFrame";
 import React,{useId,useState} from "react";
@@ -67,13 +68,14 @@ export default function NumberBatchReview({kind}){
  const l=notes[kind];
  const [stage,S]=useState(0),[furthest,setFurthest]=useState(0),[step,P]=useState(0),[sample,N]=useState(null),[left,L]=useState(2);
  const [idx,Q]=useState(0),[response,R]=useState(""),[feedback,F]=useState(null),[revealed,V]=useState(false),[done,D]=useState(false);
+ const celebration=useDraftPracticeCelebration(stage===4&&!done?idx:null);
  const go=s=>{if(s===stage)return;S(s);setFurthest(prev=>Math.max(prev,s));P(0);V(false);F(null);R("");};
  if(!l||!showable)return <p role="alert">Draf perlu disemak; data pembelajaran belum sah.</p>;
  const q=l.items[idx],task=makeNumberTask(kind,q,idx),model=l.explore[step];
- const submit=value=>{const typed=String(value).trim().toLowerCase();F(typed===task.answer?true:false);};
+ const submit=value=>{if(feedback===true)return;const typed=String(value).trim().toLowerCase();const correct=typed===task.answer;F(correct);if(correct)celebration.reward();};
  const advance=()=>{if(idx===9){D(true);return;}Q(idx+1);R("");F(null);};
  return <section aria-label={"Pratonton "+l.name} className="space-y-3 overflow-hidden rounded-3xl border-2 border-teal-200 bg-emerald-50/40 p-3 text-teal-950 sm:p-5">
-  <header><p className="text-sm font-bold">Draf semakan · Skrip belum diluluskan · Tiada audio</p><h2 className="break-words text-2xl font-extrabold">{l.name}</h2></header>
+  <header><p className="text-sm font-bold">Draf semakan · Skrip narasi belum diluluskan</p><h2 className="break-words text-2xl font-extrabold">{l.name}</h2></header>
   <SukuTrail stage={stage} furthest={furthest} complete={done} onGoTo={done?undefined:go}/>
   {done?<div className={card}><h3 className="text-xl font-extrabold">Syabas, misi selesai!</h3><p>{l.finish}</p><p className="mt-2 font-semibold">{l.objective}</p></div>:<>
    {stage===0&&<article className={card+" space-y-3"}><MissionStoryFrame><Story type={kind}/></MissionStoryFrame><h3 className="text-xl font-extrabold">{l.missionTitle}</h3><p>{l.call}</p><button className={button} onClick={()=>go(1)}>Mula pengembaraan</button></article>}
@@ -88,10 +90,10 @@ export default function NumberBatchReview({kind}){
     {kind==="write"?<p className="text-3xl font-extrabold">8</p>:kind==="combine"?<Parts a={2} b={3}/>:<Tens n={45} label="Koleksi benih"/>}
    </RecallReveal>}
    {stage===4&&<article className={card+" space-y-3"}>{idx===5&&response===""&&feedback===null?<button className={secondary} onClick={()=>D(true)}>Tamat selepas 5 latihan</button>:null}
-    <p className="text-sm font-bold">{idx<5?"Teras":"Pilihan"} · {idx%5+1} / 5</p><h3 className="text-xl font-bold">{task.stem}</h3>
+    <PracticeSoundSwitch celebration={celebration}/><p className="text-sm font-bold">{idx<5?"Teras":"Pilihan"} · {idx%5+1} / 5</p><h3 className="text-xl font-bold">{task.stem}</h3>
     {kind==="combine"?<Parts a={q.a} b={q.b}/>:kind==="solve"?<div className="grid gap-2 sm:grid-cols-2"><Tens n={q.n} label="Koleksi A" object={q.object}/>{q.other&&<Tens n={q.other} label="Koleksi B" object={q.object}/>}</div>:<p className="rounded-xl bg-teal-50 p-3 text-2xl font-bold">{task.cue}</p>}
     {task.choices?<div className="grid gap-2">{task.choices.map(opt=><button className={secondary} disabled={feedback===true} key={opt} onClick={()=>submit(opt)}>{opt}</button>)}</div>:<form className="space-y-2" onSubmit={e=>{e.preventDefault();submit(response);}}><label className="block font-semibold">Jawapan kamu<input disabled={feedback===true} autoComplete="off" inputMode={q.format==="angka"?"numeric":"text"} value={response} onChange={e=>R(e.target.value)} className="mt-1 block min-h-11 w-full rounded-xl border border-teal-700 px-3"/></label>{feedback!==true&&<button className={secondary} type="submit">Semak tulisan</button>}</form>}
     {feedback!==null&&<p role="status" className="rounded-xl bg-amber-50 p-3 font-semibold">{feedback?"Betul, jawapannya "+task.answer+".":task.hint}</p>}{feedback===true&&<button className={button} onClick={advance}>{idx===4?"Lihat pilihan seterusnya":idx===9?"Tamat pengembaraan":"Soalan seterusnya"}</button>}</article>}
-  </>}<p className="text-sm">Pratonton draf. Audio dan penerbitan belum diaktifkan.</p>
+  </>}<p className="text-sm">Pratonton draf. Narasi Suku dan penerbitan belum diaktifkan.</p>
  </section>
 }
