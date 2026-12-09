@@ -10,9 +10,9 @@ import { patternDraft, patternQuestions, patternCore, patternBonus, patternMissi
 const button="min-h-12 rounded-xl border-2 border-transparent bg-emerald-900 px-4 py-2 font-bold text-white hover:bg-emerald-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-900";
 const slot="inline-flex min-h-12 min-w-12 items-center justify-center rounded-lg border-2 px-2 text-xl font-black tabular-nums";
 const getQuestion=id=>patternQuestions.find(q=>q.id===id);
-function Signs({values}){
-  return <ol className="flex flex-wrap justify-center gap-2" aria-label="Papan tanda nombor">{values.map((v,i)=>
-    <li key={i} aria-label={v===null?"Ruang kosong":String(v)} className={slot+" "+(v===null?"border-dashed border-emerald-700 bg-white text-emerald-950":"border-amber-500 bg-amber-100 text-amber-950")}>{v??"?"}</li>
+function Signs({values, continuous=false}){
+  return <ol className={continuous?"mx-auto grid w-full max-w-md grid-cols-5 gap-1 sm:gap-2":"flex flex-wrap justify-center gap-2"} aria-label="Papan tanda nombor">{values.map((v,i)=>
+    <li key={i} aria-label={v===null?"Ruang kosong":String(v)} className={(continuous?"flex min-h-11 min-w-0 items-center justify-center rounded-lg border-2 text-lg font-black tabular-nums":slot)+" "+(v===null?"border-dashed border-emerald-700 bg-white text-emerald-950":"border-amber-500 bg-amber-100 text-amber-950")}>{v??"?"}</li>
   )}</ol>;
 }
 function RepeatDiagram({example}){
@@ -66,7 +66,7 @@ function Task({q,next,label,onCorrect}){
   const [answer,setAnswer]=useState(null);
   const correct=answer===q.answer;
   return <section className="space-y-3">
-    <p className="text-lg font-bold">{q.prompt}</p><Signs values={correct?q.terms:q.shown}/>
+    <p className="text-lg font-bold">{q.prompt}</p><Signs values={correct?q.terms:q.shown} continuous={q.id==="guided-step"}/>
     <div className="sq-choice-row" role="group" aria-label="Pilihan jawapan">{q.options.map(v=><button type="button" key={v} onClick={()=>{if(correct)return;setAnswer(v);if(v===q.answer)onCorrect?.();}} disabled={correct} className={button}>{v}</button>)}</div>
     {answer!==null&&<p role="status" className="rounded-xl bg-emerald-50 p-3">{correct?"Betul! "+q.explanation:q.hint}</p>}
     {correct&&<button type="button" className={button} onClick={next}>{label}</button>}
@@ -112,7 +112,7 @@ export default function PolaNomborDraftPreview({onMap}){
         <MissionStoryFrame><StoryIllustration/></MissionStoryFrame>
         <div className="space-y-1"><p className="text-sm font-bold text-emerald-800">Cerita Suku</p><p className="text-base leading-relaxed">{patternDraft.story}</p></div>
         <div className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-amber-950">
-          <p className="mb-1 text-sm font-bold">Misi kamu</p><p className="mb-3 font-semibold leading-relaxed">{patternDraft.mission}</p><Signs values={patternMissionRoute}/>
+          <p className="mb-1 text-sm font-bold">Misi kamu</p><p className="mb-3 font-semibold leading-relaxed">{patternDraft.mission}</p><Signs values={patternMissionRoute} continuous/>
         </div>
         <button type="button" className={button} onClick={go}>Mula pengembaraan</button>
       </>}
