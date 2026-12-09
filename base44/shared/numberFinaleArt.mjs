@@ -34,7 +34,7 @@ export const CHAPTER_FINALE_ART=Object.freeze({
     "market",
     "Bekalan benih sudah dibilang",
     "Tiga dulang penuh, sepuluh benih dalam setiap dulang, dan enam benih di luar. Jumlahnya tiga puluh enam.",
-    "3 dulang penuh dan 6 benih lagi. Jumlahnya 36."
+    "3 dulang, 10 benih setiap dulang. Ada 6 benih lagi di luar. Jumlahnya 36."
   ],
   "place": [
     "market",
