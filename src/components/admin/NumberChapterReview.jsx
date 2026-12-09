@@ -109,7 +109,7 @@ function PublishedReview({entry,subtopic,onMap}){
  return open?<div className="space-y-3">
   <button className={neutral} type="button" onClick={()=>setOpen(false)}>Kembali ke ringkasan {subtopic}</button>
   <p className="text-sm">Pratonton baca sahaja. Kemajuan murid tidak disimpan.</p>
-  {entry.mission==="zero"?<LessonShellRenderer lessonShell={lesson} preferPublishedContent onMap={onMap}/>:
+  {entry.mission==="zero"?<LessonShellRenderer lessonShell={lesson} preferPublishedContent enableVisualDiagnostics onMap={onMap}/>:
    entry.mission==="ten"?<KenaliTenJourney lesson={lesson} isPreview onMap={onMap}/>:
    twenty?<KenaliTwentyJourney lesson={twenty} preview onMap={onMap}/>:
    tulis?<TulisTwentyJourney blocks={tulis.blocks} sukuAudio={tulis.sukuAudio} preview onMap={onMap}/>:

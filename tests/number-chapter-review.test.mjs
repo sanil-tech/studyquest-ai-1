@@ -54,3 +54,20 @@ test("pre-Leda review checklist reloads valid marks without writing Base44 data"
  assert.equal(saveNumberReviewMarks(null,[]),false);
  assert.deepEqual(readNumberReviewMarks(null),[]);
 });
+
+test("four live notes have all eight ordered blocks for read-only review without a branch API lookup",async()=>{
+ const fs=await import("node:fs");
+ const {readTwentyJourney}=await import("../base44/shared/kenaliTwentyLearning.mjs");
+ const {readTulisRows}=await import("../base44/shared/tulisTwentyRelease.mjs");
+ const snapshots=JSON.parse(fs.readFileSync(new URL("../src/data/numberPublishedReviewSnapshots.json",import.meta.url),"utf8"));
+ const entries=Object.values(NUMBER_REVIEW).filter(entry=>entry.mode==="published");
+ assert.equal(entries.length,4);
+ for(const entry of entries){
+  const rows=snapshots[entry.version];
+  assert.deepEqual(rows.map(row=>row.order_number),[1,2,3,4,5,6,7,8]);
+  assert.equal(rows[0].block_type,"STORY_HOOK");
+  assert.equal(rows[5].payload.questions.length,10);
+  if(entry.mission==="twenty")assert.ok(readTwentyJourney(rows));
+  if(entry.mission==="writeTwenty")assert.ok(readTulisRows(rows));
+ }
+});
