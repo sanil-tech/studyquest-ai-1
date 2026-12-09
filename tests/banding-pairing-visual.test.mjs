@@ -27,7 +27,7 @@ test("the next seed has a visible pointer and matched seeds share a pair number"
  assert.match(view,/data-next=\{available\}/);
  assert.match(view,/available\?<Hand/);
  assert.match(view,/paired\?<span className="lk-pair-badge"[^>]*>\{i\+1\}/);
- assert.match(view,/Lihat baki benih/);
+ assert.match(view,/Lihat benih tanpa pasangan/);
 });
 
 test("the pairing directions have their own visual spacing below Jejak Suku",()=>{

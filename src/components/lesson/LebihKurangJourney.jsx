@@ -70,7 +70,7 @@ function CompareModels({model,second,onNext}){
    <div className="lk-baskets"><Quantities n={a} label="Bekalan A" highlight={highlight}/><Quantities n={b} label="Bekalan B" highlight={highlight}/></div>
    {phase===1&&<div className="lk-feedback space-y-1" role="status">
      {second?<p>Kedua-dua bekalan ada {aTrays} dulang penuh. Di luar dulang, A ada {a%10} benih dan B ada {b%10} benih.</p>
-       :<><p>A ada {aTrays} dulang penuh. B ada {bTrays} dulang penuh.</p><p>Walaupun A ada lebih banyak benih di luar dulang, B tetap ada lebih banyak benih semuanya.</p></>}
+       :<><p>A ada {aTrays} dulang penuh. B ada {bTrays} dulang penuh.</p><p>A ada lebih banyak benih di luar dulang, tetapi jumlah benih B lebih besar.</p></>}
      <p className="font-bold">{b} lebih daripada {a}. {a} kurang daripada {b}.</p>
    </div>}
    <button type="button" className={button} onClick={()=>phase?onNext():P(1)}>{phase?(second?"Lihat garis nombor":"Lihat dulang sama banyak"):(second?"Semak benih di luar":"Semak bilangan dulang")}</button>
