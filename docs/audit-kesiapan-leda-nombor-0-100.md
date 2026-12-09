@@ -64,3 +64,12 @@ Tulis 0–10: memilih angka 9 sebelum pembaikan masih memasang audio contoh 0. S
 
 ### Audit klip Susunan Nombor dan Banyak dan Sedikit
 Susunan Nombor: klip lama menyebut 29 dan 31 ketika baru papan 30 dipaparkan. Tiga klip berasingan kini mengikut langkah membuka papan. Lompatan 1, 5 dan 10 mendapat klip sendiri dan 2 mengekalkan klip sepadan; ketujuh-tujuh langkah audio disahkan dimainkan. Banyak dan Sedikit: contoh pensel merah/biru (6 dan 9, baki 3) kini memainkan klip serta petunjuk salah dan respons betul Cuba disahkan. 7 klip Leda baharu disimpan (491/491 slot terpetakan); lint, binaan dan 160 ujian kod lulus. Kombinasi Nombor: uji semula 2+4, alih, 2+3 kad imbas dan sampel kuiz 0+6 dengan biskut yang boleh dibezakan daripada guli. Tiada data live diubah. Audit visual penuh berpandukan semakan-padanan-visual-audio-nombor-0-100.md masih dibuka.
+
+### Ujian audio teras dan bonus seterusnya
+- **Tulis 11–20:** dalam pratonton versi tersimpan, empat kad imbas reka bentuk dikemas kini mengekalkan flip dan audio pada kedua-dua sisi. Laluan teras, Misi Berjaya, dan kelima-lima soalan bonus beserta maklum balas betul telah memainkan klip; laluan maklum balas salah bonus belum diliputi sepenuhnya.
+- **Tulis 0–10:** Misi, Teroka, Cuba, Ingat, lima soalan teras, lima soalan bonus, kedua-dua jenis maklum balas bagi setiap soalan dan ucapan penutup dimainkan. Ini ialah draf Test Data.
+- **Banyak dan Sedikit:** Teroka empat contoh, Cuba (salah/betul), Ingat, teras, bonus dan penutup dimainkan dalam pratonton; petunjuk salah bagi soalan bonus kedua belum diuji. Akhiran fail daripada soalan terdahulu bukan semestinya salah: kod penjanaan mengguna semula URL hanya apabila skrip Leda sama tepat.
+- **Kenali Anggaran:** Misi, Teroka, Cuba, tiga kad imbas, 5+5 soalan dan semua maklum balas betul serta ucapan akhir dimainkan. Ujian pilihan salah merangkumi satu soalan teras dan cabaran akhir, bukan setiap soalan.
+- **Lebih atau Kurang:** sampel Bakul A “ei” yang diluluskan dipautkan kepada arahan selepas padanan; pelayar mengesahkan 3.08 saat hingga tamat dalam pratonton. Tiada perubahan label atau janaan semula pukal.
+
+Ini bukti main balik dalam pratonton, bukan semakan sebutan setiap klip melalui pendengaran, penerbitan atau kelulusan 14/14. Perlu melengkapkan laluan belum diuji dan mengesahkan versi murid yang tersimpan sebelum penerbitan.
