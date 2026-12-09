@@ -1,0 +1,79 @@
+import React,{useState} from "react";
+import NumberBatchReview from "./NumberBatchReview";
+import SukuTrail from "@/components/lesson/SukuTrail";
+import MathVisualDiagram from "@/components/lesson/MathVisualDiagram";
+import KenaliHundredJourney from "@/components/lesson/KenaliHundredJourney";
+import PlaceValueMissionPreview from "@/components/lesson/PlaceValueMissionPreview";
+import LebihKurangJourney from "@/components/lesson/LebihKurangJourney";
+import SusunanNomborPreview from "@/components/lesson/SusunanNomborPreview";
+import PolaNomborDraftPreview from "@/components/lesson/PolaNomborDraftPreview";
+import KenaliAnggaranDraftPreview from "@/components/lesson/KenaliAnggaranDraftPreview";
+import hundredPlan from "@/data/kenali-21-100-draf-disemak.json";
+import bandingPlan from "@/data/lebih-atau-kurang-pelan-disemak.json";
+import { buildBandingDraft } from "../../../base44/shared/lebihKurang.mjs";
+import { NUMBER_LABELS, practiceQuestions, publishedReviewPath } from "@/lib/numberChapterReview.mjs";
+
+const placePlan={guided:32,pair:85,ones:49,zero:70,tens:24,mirror:36};
+const banding=buildBandingDraft(bandingPlan);
+const bandingBlocks=Array.isArray(banding)?banding:banding?.blocks;
+const branches={
+  hundred:()=> <KenaliHundredJourney plan={hundredPlan}/>,
+  place:()=> <PlaceValueMissionPreview plan={placePlan}/>,
+  more:()=> Array.isArray(bandingBlocks)?<LebihKurangJourney blocks={bandingBlocks}/>:<p role="alert">Pelan bandingan belum sah.</p>,
+  order:SusunanNomborPreview, pattern:PolaNomborDraftPreview, estimate:KenaliAnggaranDraftPreview
+};
+const button="min-h-11 max-w-full rounded-xl bg-teal-900 px-4 py-2 text-base font-bold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";
+const neutral="min-h-11 max-w-full rounded-xl border border-teal-700 bg-white px-4 py-2 text-base font-semibold text-teal-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-70";
+const card="min-w-0 space-y-4 break-words rounded-2xl border border-emerald-200 bg-white p-4 sm:p-5";
+function MobileVisual({visual}){
+ return visual?<div className="mx-auto w-full min-w-0 max-w-xl overflow-x-auto"><MathVisualDiagram visual={visual}/></div>:null;
+}
+function CuratedNumberJourney({kind,lesson,title}){
+ const [stage,setStage]=useState(0),[furthest,setFurthest]=useState(0),[sample,setSample]=useState(0),[choice,setChoice]=useState(""),[reveal,setReveal]=useState(false),[index,setIndex]=useState(0),[offer,setOffer]=useState(false),[done,setDone]=useState(false);
+ const blocks=Object.fromEntries((lesson?.blocks??[]).map(b=>[b.block_type,b.content]));
+ const story=blocks.STORY_HOOK;
+ if(!story||!blocks.CONCEPT_CPA||!blocks.WORKED_EXAMPLE)return <p role="alert">Modul asal tidak dapat dimuatkan.</p>;
+ const concept=blocks.CONCEPT_CPA, example=blocks.WORKED_EXAMPLE;
+ const comparison=kind==="compare";
+ const q=practiceQuestions(kind)[index];
+ const c=[concept.concrete,concept.pictorial,{...concept.abstract,title:comparison?"Banyak, sedikit atau sama banyak":"Petua puluh terdekat"},{
+  title:comparison?"Contoh padanan":"Contoh bundar",explanation:example.correct_reasoning||example.problem_statement,visual:example.visual
+ }][sample];
+ const go=s=>{if(s===stage)return;setStage(s);setFurthest(prev=>Math.max(prev,s));setChoice("");setReveal(false);};
+ const tryStem=comparison?"Bandingkan 8 dan 5. Kumpulan 8 …":"Bundarkan 64 kepada puluh terdekat.";
+ const tryAnswer=comparison?"lebih banyak":"60";
+ const choices=comparison?["lebih sedikit","sama banyak","lebih banyak"]:["60","70","64"];
+ const flash=comparison?{front:"Jika semua buah berpasangan tanpa baki, apakah hubungan kedua-dua kumpulan?",back:"Kedua-dua kumpulan sama banyak."}:{front:"Antara 20 dan 30, ke mana kita bundarkan 25?",back:"30. Apabila jaraknya sama, pilih nombor puluh yang lebih besar."};
+ return <section aria-label={"Pratonton "+title} className="mx-auto w-full max-w-2xl min-w-0 space-y-4 text-teal-950">
+  <h2 className="break-words text-2xl font-extrabold">{title}</h2>
+  <SukuTrail stage={stage} furthest={furthest} complete={done} onGoTo={done?undefined:go}/>
+  {done?<div className={card}><h3 className="text-xl font-bold">Syabas, pengembaraan selesai!</h3><p>{comparison?"Kamu sudah membantu membandingkan dua kumpulan.":"Kamu sudah membantu mencari puluh terdekat."}</p><p>{blocks.LEARNING_OBJECTIVE?.i_can_statement}</p></div>:<>
+  {stage===0&&<div className={card}>
+   {story.image_url?<img src={story.image_url} alt="Aina dan Adam membandingkan buah di kebun." className="mx-auto h-auto w-full max-w-lg rounded-xl"/>:<MobileVisual visual={story.story_visual}/>}
+   <h3 className="text-xl font-bold">Misi Suku Penyu</h3><p>{story.story_text}</p><p>{story.help_continuation}</p>
+   <button type="button" className={button} onClick={()=>go(1)}>Mula pengembaraan</button>
+  </div>}
+  {stage===1&&<div className={card}><p className="text-sm font-semibold">Contoh {sample+1} daripada 4</p><h3 className="text-xl font-bold">{c.title}</h3><MobileVisual visual={c.visual}/><p className="whitespace-pre-line">{c.explanation}</p><button type="button" className={button} onClick={()=>sample===3?go(2):setSample(i=>i+1)}>{sample===3?"Cuba sendiri":"Contoh seterusnya"}</button></div>}
+  {stage===2&&<div className={card}><h3 className="text-xl font-bold">Cuba bersama Suku</h3><p>{tryStem}</p><MobileVisual visual={comparison?concept.concrete.visual:{...example.visual,showArrow:false,caption:"Nombor 64 berada di antara 60 dan 70."}}/>
+   <div className="grid gap-2">{choices.map(c=><button type="button" className={neutral} aria-pressed={choice===c} disabled={choice===tryAnswer} key={c} onClick={()=>setChoice(c)}>{c}</button>)}</div>
+   {choice&&<p role="status">{choice===tryAnswer?(comparison?"Betul! Kumpulan 8 ada tiga buah berbaki.":"Betul! 64 lebih dekat dengan 60."):(comparison?"Cuba padankan dua kumpulan itu satu dengan satu.":"Kira jarak dari 64 ke 60 dan ke 70.")}</p>}
+   {choice===tryAnswer&&<button type="button" className={button} onClick={()=>go(3)}>Buka kad imbas</button>}
+  </div>}
+  {stage===3&&<div className={card}><h3 className="text-xl font-bold">Ingat semula</h3><p>{flash.front}</p>{reveal?<><p role="status">{flash.back}</p><button type="button" className={button} onClick={()=>go(4)}>Mula pengukuhan</button></>:<button className={neutral} type="button" onClick={()=>setReveal(true)}>Lihat jawapan</button>}</div>}
+  {stage===4&&(offer?<div className={card}><p>Lima latihan teras selesai. Kamu boleh tamat atau cuba lima soalan pilihan.</p><div className="flex flex-wrap gap-2"><button type="button" className={button} onClick={()=>{setIndex(5);setChoice("");setOffer(false);}}>Cuba 5 soalan pilihan</button><button type="button" className={neutral} onClick={()=>setDone(true)}>Tamat pengembaraan</button></div></div>:<div className={card}><p>{index<5?"Teras":"Pilihan"} · Soalan {index%5+1} daripada 5</p><h3 className="text-xl font-bold">{q.stem}</h3><MobileVisual visual={q.visual}/>
+    <div className="grid gap-2">{q.choices.map(c=><button type="button" className={neutral} key={c} aria-pressed={choice===c} disabled={choice===q.answer} onClick={()=>setChoice(c)}>{c}</button>)}</div>
+    {choice&&<p role="status">{choice===q.answer?q.explanation:q.hint}</p>}
+    {choice===q.answer&&<button type="button" className={button} onClick={()=>{if(index===4){setOffer(true);return;} if(index===9){setDone(true);return;}setChoice("");setIndex(i=>i+1);}}>{index===9?"Tamat pengembaraan":index===4?"Selesai latihan teras":"Soalan seterusnya"}</button>}
+  </div>)}
+  </>}
+  <p className="text-sm">Pratonton tanpa audio baharu. Tiada rekod TP, XP atau syiling.</p>
+ </section>;
+}
+export default function NumberChapterReview({entry,subtopic,legacyLesson}){
+ const Branch=branches[entry.id];
+ if(entry.mode!=="published"&&!Branch&&!["batch","curated"].includes(entry.mode))return <p role="alert">Draf tidak ditemui.</p>;
+ return <section aria-label={"Semakan bab: "+subtopic} className="min-w-0 space-y-3">
+  <p className="rounded-xl bg-amber-50 px-3 py-2 text-sm font-semibold text-amber-950">{NUMBER_LABELS[entry.mode]} · bukan penerbitan baharu</p>
+  {entry.mode==="batch"?<NumberBatchReview kind={entry.id}/>:entry.mode==="curated"?<CuratedNumberJourney title={subtopic} kind={entry.id} lesson={legacyLesson}/>:entry.mode==="published"?<div className={card}><h2 className="text-xl font-bold">{subtopic}</h2><a className={button+" inline-flex items-center"} href={publishedReviewPath(entry)}>Buka paparan murid (baca sahaja)</a></div>:<Branch/>}
+ </section>;
+}
