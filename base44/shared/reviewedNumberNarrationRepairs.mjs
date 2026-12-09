@@ -1,5 +1,19 @@
 // Deliberate gaps identified in the pupil review. Existing script keys stay immutable.
+import {numberWord} from "./numberBatchReview.mjs";
+
 export const NUMBER_NARRATION_REPAIRS = Object.freeze({
+ combine:{
+   "teroka-kira-arahan":"Mula dari bekas kiri. Ketik dan bilang setiap snek. Kemudian bilang snek di bekas kanan.",
+   "teroka-alih-arahan":"Alih satu snek dari bekas kanan ke bekas kiri.",
+   "teroka-alih-siap":"Satu snek sudah berpindah. Mari bilang semula, mula dari bekas kiri.",
+   "teroka-kosong-arahan":"Bekas kiri kosong. Bilangannya sifar. Ketik dan bilang snek di bekas kanan.",
+   ...Object.fromEntries(Array.from({length:6},(_,i)=>["teroka-sebut-"+(i+1),numberWord(i+1)+"."])),
+   "teroka-jumlah-2-4":"Dua dan empat membentuk enam.",
+   "teroka-jumlah-3-3":"Tiga dan tiga membentuk enam. Tiada snek ditambah atau dibuang.",
+   "teroka-jumlah-0-6":"Sifar dan enam membentuk enam.",
+   "teroka-jumlah-5-5":"Lima dan lima membentuk sepuluh.",
+   ...Object.fromEntries(Array.from({length:7},(_,i)=>["cuba-bahagian-"+i,numberWord(i)+" di kiri, "+numberWord(6-i)+" di kanan. Semuanya enam."])),
+ },
  place:{
    "cuba-label-32-siap":"Betul! Tiga di tempat puluh. Dua di tempat sa.",
    "cuba-nilai-32-soalan":"Berapakah nilai digit tiga dalam tiga puluh dua? Pilihan jawapan: tiga, tiga puluh, dua.",

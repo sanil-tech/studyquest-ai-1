@@ -1,4 +1,5 @@
 import React, { useReducer } from "react";
+import ReviewNarration from "@/components/lesson/ReviewNarration";
 import { combineCanReveal, combineExploreReducer, isCombineCounted, startCombineCount } from "@/lib/combineExplore.mjs";
 import { numberWord } from "../../../base44/shared/numberBatchReview.mjs";
 
@@ -6,7 +7,7 @@ const primary = "min-h-11 rounded-xl bg-teal-900 px-4 py-2 font-bold text-white"
 const sideNames = ["Bekas kiri","Bekas kanan"];
 const numeral = n => n + " · " + numberWord(n);
 
-export default function CombineExploreCard({ pair, showMove = false }) {
+export default function CombineExploreCard({ pair, showMove = false, narrate = true }) {
   const [state, dispatch] = useReducer(combineExploreReducer, null, () => startCombineCount(pair, showMove));
   const complete = combineCanReveal(state);
   const leftDone = isCombineCounted(state,0);
@@ -17,6 +18,7 @@ export default function CombineExploreCard({ pair, showMove = false }) {
     : !isCombineCounted(state,1) ? "Sekarang ketik setiap snek di bekas kanan."
     : state.revealed ? "Kedua-dua bekas sudah dikira." : "Kedua-dua bekas sudah dikira. Lihat jumlahnya.";
   return <section className="min-w-0 space-y-3" aria-label="Kira snek dalam dua bekas">
+    {narrate && <ReviewNarration slot={state.audioSlot}/>}
     <p role="status" className="rounded-xl bg-emerald-50 p-3 text-base font-semibold">{instruction}</p>
     <div className="grid grid-cols-2 gap-2">
       {state.pair.map((count,side) => {
@@ -41,7 +43,7 @@ export default function CombineExploreCard({ pair, showMove = false }) {
      : complete && !state.revealed ? <button type="button" className={primary} onClick={()=>dispatch({type:"reveal"})}>Lihat jumlah</button> : null}
     {state.revealed && <div role="status" className="rounded-xl bg-amber-50 p-3">
       <p className="text-xl font-bold">Jumlah: {numeral(total)}</p>
-      <p>{state.moved ? "Kita alih satu snek. Tiada snek ditambah atau dibuang. Semuanya masih enam." : numberWord(state.pair[0])+" dan "+numberWord(state.pair[1])+" membentuk "+numberWord(total)+"."}</p>
+      <p>{numberWord(state.pair[0])+" dan "+numberWord(state.pair[1])+" membentuk "+numberWord(total)+"."+(state.moved?" Tiada snek ditambah atau dibuang.":"")}</p>
     </div>}
   </section>;
 }
