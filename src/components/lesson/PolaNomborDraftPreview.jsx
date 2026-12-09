@@ -18,27 +18,18 @@ function Signs({values, continuous=false}){
   )}</ol>;
 }
 function RepeatDiagram({example}){
-  return <ol aria-label="Kumpulan yang berulang" className="grid gap-2 sm:grid-cols-3">
-    {Array.from({length:example.copies},(_,i)=><li key={i} className="rounded-xl border-2 border-emerald-600 bg-emerald-50 p-2">
-      <p className="mb-2 text-sm font-bold text-emerald-950">Kumpulan {i+1}</p>
-      <div className="grid grid-cols-2 gap-1">
-        {example.group.map(item=>{
-          const Icon=item.icon==="leaf"?Leaf:Flower2;
-          return <div key={item.icon} className="rounded-lg bg-white px-1 py-2 text-center" aria-label={item.count+" "+item.noun}>
-            <div className={"flex min-h-5 flex-wrap justify-center gap-0.5 "+(item.icon==="leaf"?"text-emerald-800":"text-fuchsia-800")}>
-              {Array.from({length:item.count},(_,j)=><Icon key={j} aria-hidden="true" size={18}/>)}
-            </div>
-            <span className="mt-1 block text-sm font-bold" aria-hidden="true">{item.count} {item.noun}</span>
-          </div>;
-        })}
-      </div>
-    </li>)}
-  </ol>;
-}
-function NumberGroup({example}){
-  return <ol aria-label="Contoh kumpulan tiga nombor" className="flex flex-wrap gap-2">
-    {Array.from({length:example.copies},(_,i)=><li key={i} className="rounded-lg border-2 border-violet-600 bg-violet-50 px-3 py-2 text-lg font-bold text-violet-950">
-      {example.group.join("  ·  ")}
+  return <ol aria-label="Dua kumpulan yang sama" className="mx-auto grid w-full max-w-lg grid-cols-2 gap-2 sm:gap-4">
+    {Array.from({length:example.copies},(_,i)=><li key={i} className="min-w-0 space-y-2 rounded-2xl border-2 border-emerald-600 bg-emerald-50 p-2 text-center sm:p-4">
+      <p className="text-sm font-extrabold text-emerald-950">Kumpulan {i+1}</p>
+      {example.group.map(item=>{
+        const Icon=item.icon==="leaf"?Leaf:Flower2;
+        return <div key={item.icon} className="rounded-lg border border-emerald-100 bg-white px-1 py-2">
+          <div aria-hidden="true" className={"flex justify-center gap-1 "+(item.icon==="leaf"?"text-emerald-800":"text-fuchsia-800")}>
+            {Array.from({length:item.count},(_,j)=><Icon key={j} aria-hidden="true" className="size-5 shrink-0 sm:size-6"/>)}
+          </div>
+          <span className="mt-1 block text-sm font-bold">{item.count} {item.noun}</span>
+        </div>;
+      })}
     </li>)}
   </ol>;
 }
@@ -119,7 +110,6 @@ export default function PolaNomborDraftPreview({onMap}){
       {stage>=1&&stage<=3&&<>
         {stage===1?<RepeatDiagram example={patternDraft.examples.repeat}/>:<StepDiagram values={lesson.visual} delta={lesson.delta}/>}
         <p>{lesson.text}</p>
-        {stage===1&&<><p className="font-bold">Boleh juga ulang tiga nombor. Sebut: 1, 3, 5. Ulang dari 1.</p><NumberGroup example={patternDraft.examples.repeatThree}/></>}
         {stage===2&&<NumberGrid values={lesson.visual}/>}
         <button type="button" className={button} onClick={go}>{lesson.action}</button>
       </>}

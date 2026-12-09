@@ -8,13 +8,12 @@ export const patternDraft = {
   art: { alt: "Suku Penyu di kebun dengan lima batas. Label dari kiri ke kanan: 22, 24, 26, satu label kosong dan 30.", brief: "Sambung Susunan Nombor di kebun yang sama: Suku berikat kepala hijau dan troli kayu. Lukis lima batas dan satu label kayu pada setiap batas. Label keempat kosong semasa Misi; tunjuk 28 pada label sama di penutup." },
   references: { title: "Matematik Tahun 1 SK Jilid 1", printedPages: "39–42", url: "https://fliphtml5.com/uctwc/heni/Matematik_Tahun_1_SK_Jilid_1/48/" },
   examples: {
-    repeat: { group: [{ count: 3, icon: "leaf", noun: "daun" }, { count: 2, icon: "flower", noun: "bunga" }], copies: 3 },
-    repeatThree: { group: [1, 3, 5], copies: 2 },
+    repeat: { group: [{ count: 3, icon: "leaf", noun: "daun" }, { count: 2, icon: "flower", noun: "bunga" }], copies: 2 },
   },
   reflection: ["Saya boleh sebut corak nombor.", "Saya boleh isi nombor yang hilang mengikut corak."],
   steps: [
     {title:"Label batas", action:"Jom Teroka"},
-    {title:"Teroka corak berulang", text:"Lihat tiga daun dan dua bunga. Sebut: tiga, dua. Ulang: tiga, dua.", visual:[3,2,3,2,3,2], action:"Lihat corak seterusnya"},
+    {title:"Pola berulang", text:"Lihat. Tiga daun, dua bunga. Di sebelah pun sama: tiga daun, dua bunga. Kumpulan yang sama muncul lagi. Ini pola berulang!", visual:[3,2,3,2], action:"Lihat pola naik dua-dua"},
     {title:"Naik dua-dua", text:"Lihat label batas. Dari 22 ke 24, naik dua. Dari 24 ke 26, naik dua lagi.", visual:[22,24,26], delta:2, action:"Lihat langkah turun"},
     {title:"Turun lima-lima", text:"Mula di 34. Turun lima untuk sampai ke 29. Turun lima lagi.", visual:[34,29,24,19], delta:-5, action:"Lengkapkan label batas"},
     {title:"Lengkapkan label batas", text:"Lihat pola nombor. Ketik satu nombor untuk mengisi ruang kosong.", action:"Pilih nombor", questionIds:["guided-repeat","guided-step"]},
