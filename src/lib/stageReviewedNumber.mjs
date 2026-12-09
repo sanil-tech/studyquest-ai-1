@@ -22,8 +22,10 @@ export async function stageReviewedNumber(base44,candidate,onProgress=()=>{}){
    const lesson=found[0]||await db.Lesson.create({topic_id:topic.id,subject_name:"Matematik",topic_name:title,sp_code:sp,content_status:"draft",version:1});
    const versions=await db.LessonVersion.filter({lesson_id:lesson.id});
    const marker=JSON.stringify({revision:REVIEWED_NUMBER_REVISION,mission});
-   if(versions.length>1||versions.some(x=>x.status!=="draft"||x.published_at||x.quality_feedback!==marker))throw Error("Draf lain dijumpai: "+name);
-   const version=versions[0]||await db.LessonVersion.create({lesson_id:lesson.id,version_number:1,sp_code:sp,sk_code:sp.split(".").slice(0,2).join("."),year_level:"Tahun 1",education_stage:"PRIMARY",curriculum_type:"KSSR_SEMAKAN",status:"draft",review_status:"draft",preview_status:"NOT_VIEWED",quality_feedback:marker});
+   const releaseDrafts=versions.filter(x=>x.quality_feedback===marker);
+   if(releaseDrafts.length>1||versions.some(x=>x.status==="published"||x.published_at)||releaseDrafts.some(x=>x.status!=="draft"))throw Error("Versi tidak selamat dikemas kini: "+name);
+   const nextNumber=1+Math.max(0,...versions.map(x=>Number(x.version_number)||0));
+   const version=releaseDrafts[0]||await db.LessonVersion.create({lesson_id:lesson.id,version_number:nextNumber,sp_code:sp,sk_code:sp.split(".").slice(0,2).join("."),year_level:"Tahun 1",education_stage:"PRIMARY",curriculum_type:"KSSR_SEMAKAN",status:"draft",review_status:"draft",preview_status:"NOT_VIEWED",quality_feedback:marker});
    const read=()=>db.LessonBlock.filter({lesson_version_id:version.id});
    const initial=await read();
    if(!initial.length)await db.LessonBlock.create({lesson_version_id:version.id,order_number:1,block_type:"STORY_HOOK",pedagogical_phase:"INDUCTION",title:name,status:"draft",sp_code:sp,payload});

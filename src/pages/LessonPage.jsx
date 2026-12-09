@@ -251,7 +251,9 @@ export default function LessonPage() {
   const reviewedNumberPayload = sortedBlocks.find(b=>b.block_type==="STORY_HOOK")?.payload;
   const numberRelease = useMemo(()=>{
     const context=packageData?.curriculum_context, lesson=packageData?.lesson;
-    if(![NUMBER_PRODUCTION_TOPIC,NUMBER_TEST_TOPIC].includes(context?.topic_id)||context?.subject_name!=="Matematik"||lesson?.year_level!=="Tahun 1"||
+    const topicAllowed=(context?.topic_id===NUMBER_PRODUCTION_TOPIC&&context.subject_name==="Matematik")||
+      (isDraftPreview&&context?.topic_id===NUMBER_TEST_TOPIC);
+    if(!topicAllowed||lesson?.year_level!=="Tahun 1"||
       (!isDraftPreview&&lesson?.status!=="published"))return null;
     return readReviewedNumberRelease(reviewedNumberPayload,{title:lesson.topic_name,sp:lesson.sp_code});
   },[packageData,isDraftPreview,reviewedNumberPayload]);
