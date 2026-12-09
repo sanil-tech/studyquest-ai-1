@@ -15,7 +15,8 @@ test("Misi and Cuba use the same missing-board sequence without revealing 28", (
   assert.doesNotMatch(component, /<Signs values=\{patternMissionRoute\}/);
   assert.match(component, /useState\(-1\)/);
   assert.match(component, /stage<0&&<SukuWelcome[\s\S]*?Mula pengembaraan[\s\S]*?stage===0&&/);
-  assert.match(patternDraft.story, /Papan tanda sudah siap/);
+  assert.match(patternDraft.story, /papan tanda tadi.*anak sayur.*label belum ada nombor/);
+  assert.equal(patternDraft.openingVoice, patternDraft.story + " " + patternDraft.mission);
   assert.equal(patternDraft.greeting, "Jom ke batas kebun!");
   assert.equal(patternDraft.mission, "Isi nombor yang hilang.");
   assert.equal(guided.prompt, "Ketik nombor yang hilang.");

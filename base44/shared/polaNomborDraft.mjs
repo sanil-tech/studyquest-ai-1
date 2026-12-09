@@ -2,9 +2,9 @@ export const patternDraft = {
   title: "Misi Label Batas Kebun",
   curriculum: ["1.9.1", "1.9.2"],
   greeting: "Jom ke batas kebun!",
-  story: "Papan tanda sudah siap. Di kebun, satu label masih kosong.",
+  story: "Kita ikut papan tanda tadi sampai ke kebun. Wah, anak sayur sudah tumbuh! Eh, satu label belum ada nombor.",
   mission: "Isi nombor yang hilang.",
-  openingVoice: "Papan tanda sudah siap. Di kebun, satu label masih kosong. Isi nombor yang hilang.",
+  openingVoice: "Kita ikut papan tanda tadi sampai ke kebun. Wah, anak sayur sudah tumbuh! Eh, satu label belum ada nombor. Isi nombor yang hilang.",
   art: { alt: "Suku Penyu di kebun dengan lima batas. Label dari kiri ke kanan: 22, 24, 26, satu label kosong dan 30.", brief: "Sambung Susunan Nombor di kebun yang sama: Suku berikat kepala hijau dan troli kayu. Lukis lima batas dan satu label kayu pada setiap batas. Label keempat kosong semasa Misi; tunjuk 28 pada label sama di penutup." },
   references: { title: "Matematik Tahun 1 SK Jilid 1", printedPages: "39–42", url: "https://fliphtml5.com/uctwc/heni/Matematik_Tahun_1_SK_Jilid_1/48/" },
   examples: {
