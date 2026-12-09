@@ -15,3 +15,7 @@
 - Ucapan Suku pendek dan merujuk kepada bukti yang murid sedang lihat, termasuk satu sebab yang bermakna. Jika penutup menunjukkan salah satu contoh pelajaran, jangan sebut seolah-olah hasil itu datang daripada jawapan sebenar murid.
 - Jangan paparkan hasil atau jawapan pada Misi, ketika soalan teras masih berjalan, atau sebagai petunjuk sebelum jawapan. Pratonton cepat untuk guru boleh wujud di Studio, berlabel dan terpisah daripada laluan murid.
 - Lengkapkan dua semakan sebelum terbit: (1) kira objek dan padankan cerita, label serta narasi; (2) semak keterbacaan pada telefon dan arah kembali ke bab asal dengan profil murid ujian. Skrip dan ilustrasi diluluskan dahulu; klip Leda diprajana selepas itu, bukan ketika murid belajar.
+
+### Rujukan siap untuk semakan Studio
+
+Bab Nombor hingga 100 menggunakan 15 adegan penutup gaya buku cerita, masing-masing dengan bukti matematik yang dilukis pada kedudukan sebenar. Kenali Bundar: kereta Haris sudah di stesen 30, 27 ke 20 tujuh langkah dan 27 ke 30 tiga langkah. Uji tanpa pintasan Studio: Misi → Teroka → Cuba → Ingat → lima latihan utama → Misi Berjaya. Semak bahawa gambar penutup tidak terpapar sebelum itu. Bonus tidak menukar status tamat; butang kembali membawa murid ke bab yang sama. Pengesahan dalam Studio tidak sama dengan penerbitan atau ujian akaun murid live.

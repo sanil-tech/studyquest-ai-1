@@ -1,5 +1,8 @@
 import React,{useId} from "react";
 import { CHAPTER_FINALE_ART } from "../../../base44/shared/numberFinaleArt.mjs";
+import { NUMBER_BOOK_ART } from "@/data/numberBookArt.mjs";
+
+const positionForScene = (mission) => mission==="zero" ? "translate(0 151) scale(1 .88)" : ["write","order","pattern"].includes(mission) ? "translate(0 117) scale(1 .92)" : "translate(0 128) scale(1 .94)";
 
 const sets={
  serambi:["#ffeecb","#faffde","#9ab579","#d89b60","#754e38"],
@@ -128,11 +131,14 @@ export default function NumberFinaleScene({mission}){
  const id=useId(), plan=CHAPTER_FINALE_ART[mission];
  if(!plan)return null;
  const [place,title,alt,caption]=plan;
+ const art=NUMBER_BOOK_ART[mission];
  return <figure data-ending-art={mission} className="m-0 min-w-0 overflow-hidden rounded-2xl border border-emerald-200 bg-[#fffdf4]">
-   <svg viewBox="0 0 780 415" role="img" aria-labelledby={id+"t"} aria-describedby={id+"d"} className="block aspect-[780/415] w-full" style={{fontFamily:"inherit"}}>
+   <svg viewBox={art?"0 0 780 520":"0 0 780 415"} role="img" aria-labelledby={id+"t"} aria-describedby={id+"d"} className="block h-auto w-full" style={{fontFamily:"inherit"}}>
     <title id={id+"t"}>{title}</title><desc id={id+"d"}>{alt}</desc>
+    <rect width="780" height={art?520:415} fill={sets[place][3]}/>
     <Background place={place} id={id+"sky"}/>
-    <Content mission={mission}/>
+    {art&&<image data-book-art={mission} href={art} x="0" y="0" width="780" height="520" preserveAspectRatio="xMidYMid slice"/>}
+    <g transform={art?positionForScene(mission):undefined}><Content mission={mission}/></g>
    </svg>
    <figcaption className="px-3 py-2.5 font-bold leading-snug text-emerald-950 sm:px-4">{caption}</figcaption>
  </figure>;
