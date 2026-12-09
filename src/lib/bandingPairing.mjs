@@ -16,5 +16,5 @@ export function bandingPairingAudioSlot(marked,a,b,shown) {
  if(shown)return done&&a===4&&b===6?"teroka-0-jawapan":null;
  if(done)return "pasangan-siap";
  if(next===1)return "pasangan-b";
- return pairs?"pasangan-a":"teroka-0";
+ return pairs?"sampel-bakul-a-ei":"teroka-0";
 }
