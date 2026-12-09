@@ -7,7 +7,7 @@ import SukuWelcome from "./SukuWelcome";
 import SukuMissionBrief from "./SukuMissionBrief";
 import AnggaranJars from "./AnggaranJars";
 import AnggaranPile from "./AnggaranPile";
-import { BOTTLE_CAP_ART } from "@/data/anggaranCapArt.mjs";
+import { BOTTLE_CAP_ART, WOODEN_BLOCK_ART } from "@/data/anggaranCapArt.mjs";
 import { useEffect, useRef, useState } from "react";
 import { ANGGARAN_FINAL, ANGGARAN_FLASH, ANGGARAN_PRACTICE, ANGGARAN_QUESTIONS, ANGGARAN_STEPS, ANGGARAN_STORY, reviewAnggaranPractice } from "../../../base44/shared/kenaliAnggaranLearning.mjs";
 
@@ -31,7 +31,7 @@ function Tray({count,role,caption,tone,clue,object,placement,highlight=false,rev
       {obscure?<AnggaranPile object={object} count={count} capacity={rows*5} x={12} width={104} bottom={height-12} maxHeight={height-32}/>:Array.from({length:count},(_,i)=>{
         const x=18+(i%5)*23, y=19+Math.floor(i/5)*23;
         return <g key={i} data-est-object={object} aria-hidden="true">
-          {object==="penutup botol"?<image href={BOTTLE_CAP_ART} x={x-10} y={y-10} width="20" height="20"/>:object==="blok"?<rect x={x-8} y={y-8} width="16" height="16" rx="2" fill={fill} stroke={ink}/>:object==="pemadam"?<rect x={x-8.5} y={y-5.8} width="17" height="11.6" rx="3" fill={fill} stroke={ink}/>:<>
+          {object==="penutup botol"?<image href={BOTTLE_CAP_ART} x={x-10} y={y-10} width="20" height="20"/>:object==="blok"?<image href={WOODEN_BLOCK_ART} x={x-10.5} y={y-10.5} width="21" height="21"/>:object==="pemadam"?<rect x={x-8.5} y={y-5.8} width="17" height="11.6" rx="3" fill={fill} stroke={ink}/>:<>
             <circle cx={x} cy={y} r="8" fill={fill} stroke={ink}/>
             <circle cx={object==="guli"?x-2.5:x} cy={object==="guli"?y-2.5:y} r={object==="guli"?2:4.8} fill="none" stroke="white" opacity=".9"/>
           </>}
@@ -47,6 +47,10 @@ function Trays({anchors,actual,object,phase="",reveal=false}) {
   const description=!right&&Math.abs(actual-left)<=1?"Kelihatan hampir sama banyak dengan rujukan A.":relative;
   const rows=Math.max(2,Math.ceil(Math.max(actual,...anchors)/5));
   const countText=(n)=>n+" "+object;
+  if(reveal) return <div className="mx-auto w-full max-w-xs">
+    <Tray object={object} count={actual} role="Bilangan sebenar" caption={countText(actual)} tone="amber"
+      clue={countText(actual)+" selepas dibilang."} rows={Math.ceil(actual/5)} reveal/>
+  </div>;
   return <div role="group" aria-label={"Bandingkan kumpulan "+object+" sama saiz"} className="space-y-2">
     <p className="text-sm font-bold text-[#345346]">Objek: {object} sama saiz</p>
     <div className={right?"grid grid-cols-12 gap-2 sm:grid-cols-3 sm:gap-3":"grid grid-cols-2 gap-2 sm:gap-3"}>
@@ -141,9 +145,9 @@ export default function KenaliAnggaranDraftPreview({onMap}){
       <form className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end" onSubmit={check}><label className="grid gap-1 font-bold">Lebih kurang berapa?
         <input inputMode="numeric" autoComplete="off" maxLength={2} value={raw} onChange={e=>{V(e.target.value);M(null);R(false)}} className="min-h-12 rounded-lg border-2 border-teal-700 p-2"/></label>
         <button className={secondary} type="submit">Semak anggaran</button></form>
-      {mark&&<p role="status">{{invalid:"Tulis satu nombor bulat.",retry:"Cuba lagi. Pilih nombor yang lebih daripada 10 dan kurang daripada 20.",discuss:"Kamu gunakan rujukan. Cuba sebut sebabnya. Lihat sama ada kumpulan misi lebih dekat dengan satu dulang.",reasonable:"Anggaran ini munasabah. Cuba sebut sebabnya."}[mark]}</p>}
-      {(mark==="reasonable"||mark==="discuss")&&<button type="button" className={secondary} onClick={()=>R(true)}>Bandingkan dengan kiraan</button>}
-      {revealed&&<><p role="status">{ANGGARAN_PRACTICE.reveal}</p><button type="button" className={primary} onClick={()=>{R(false);S(4)}}>Buka kad imbas</button></>}</section>}
+      {mark&&<p role="status">{{invalid:"Tulis satu nombor bulat.",retry:`Cuba lagi. Pilih nombor antara ${ANGGARAN_PRACTICE.anchors[0]} dan ${ANGGARAN_PRACTICE.anchors[1]}.`,reasonable:"Anggaran ini munasabah. Cuba sebut sebabnya."}[mark]}</p>}
+      {mark==="reasonable"&&!revealed&&<button type="button" className={secondary} onClick={()=>R(true)}>Bandingkan dengan kiraan</button>}
+      {revealed&&<><p role="status"><strong>Anggaran kamu: {Number(raw)} blok.</strong> {ANGGARAN_PRACTICE.reveal}</p><button type="button" className={primary} onClick={()=>{R(false);S(4)}}>Buka kad imbas</button></>}</section>}
     {stage===4&&<RecallReveal title={"Kad "+(card+1)+" daripada 3"} prompt={ANGGARAN_FLASH[card].front}
       answer={ANGGARAN_FLASH[card].back} revealed={revealed} onReveal={()=>R(v=>!v)}
       onNext={()=>{R(false);card===2?S(5):C(card+1)}} nextLabel={card===2?"Mula pengukuhan":"Kad seterusnya"}>
