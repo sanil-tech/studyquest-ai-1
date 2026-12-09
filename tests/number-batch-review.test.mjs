@@ -42,3 +42,28 @@ test("snacks are directly clickable; no start button disappears before counting"
  assert.match(card,/numeral\(marked.length\)/);
  assert.match(card,/complete && !state.revealed[^\n]*Lihat jumlah/);
 });
+
+test("Leda follows valid snack actions and never reveals the total before the reveal",async()=>{
+ const {startCombineCount,combineExploreReducer:next}=await import("../src/lib/combineExplore.mjs");
+ const {narrationScript}=await import("../base44/shared/reviewedNumberNarration.mjs");
+ const script=s=>narrationScript("combine:"+s.audioSlot);
+ for(const {pair,move} of [{pair:[2,4]},{pair:[3,3],move:true},{pair:[0,6]},{pair:[5,5]}]){
+  let s=startCombineCount(pair,move);
+  assert.ok(script(s)); assert.doesNotMatch(script(s),/membentuk|semuanya/i);
+  assert.equal(next(s,{type:"reveal"}),s);
+  if(move){s=next(s,{type:"move"});assert.equal(s.audioSlot,"teroka-alih-siap");assert.doesNotMatch(script(s),/enam|membentuk/i);}
+  for(const [idx,side] of ["left","right"].entries()){
+   for(let id=0;id<pair[idx];id++){
+    s=next(s,{type:"mark",side,id});
+    assert.equal(script(s),numberWord(id+1)+".");
+    assert.equal(next(s,{type:"mark",side,id}),s);
+   }
+  }
+  assert.equal(s.revealed,false);
+  s=next(s,{type:"reveal"});
+  assert.match(script(s),new RegExp("membentuk "+numberWord(pair[0]+pair[1])));
+ }
+ for(let n=0;n<=6;n++){
+  assert.equal(narrationScript("combine:cuba-bahagian-"+n),numberWord(n)+" di kiri, "+numberWord(6-n)+" di kanan. Semuanya enam.");
+ }
+});
