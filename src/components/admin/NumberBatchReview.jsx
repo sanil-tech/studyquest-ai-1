@@ -1,0 +1,95 @@
+import React,{useId,useState} from "react";
+import notes from "@/data/nombor-100-kelompok-disemak.json";
+import {makeNumberTask,numberWord,splitTen,validNumberReview} from "../../../base44/shared/numberBatchReview.mjs";
+
+const stages=["Misi","Teroka","Cuba","Ingat","Pengukuhan"];
+const garden={write:["#e2f3e6","#e7ac52"],combine:["#ffeccc","#62ab86"],solve:["#dff0fa","#db805b"]};
+const button="min-h-11 rounded-xl bg-teal-900 px-4 py-2 font-bold text-white disabled:opacity-60";
+const secondary="min-h-11 rounded-xl border border-teal-700 bg-white px-3 py-2 font-semibold text-teal-950";
+const card="min-w-0 rounded-2xl border border-teal-100 bg-white p-3 sm:p-5";
+const showable=validNumberReview(notes);
+const paperStrokes={
+  0:[["M30 16 C7 16 7 65 30 65 C53 65 53 16 30 16",[30,16]]],
+  1:[["M30 16 V65",[30,16]]],
+  2:[["M14 28 C14 9 51 11 46 31 C43 44 24 54 14 65 H49",[14,28]]],
+  3:[["M13 24 C30 8 58 18 45 32 C41 37 33 39 28 39 C47 37 55 49 45 60 C36 69 22 68 13 59",[13,24]]],
+  4:[["M38 16 L12 48 H49",[38,16]],["M39 22 V65",[39,22]]],
+  5:[["M47 16 H16 L14 39 C20 34 32 32 41 37 C56 45 49 65 33 66 C23 67 16 63 12 58",[47,16]]],
+  6:[["M42 17 C25 14 12 26 12 46 C12 60 20 66 32 66 C49 66 54 47 44 39 C35 32 22 36 13 45",[42,17]]],
+  7:[["M12 16 H49 L25 66",[12,16]]],
+  8:[["M30 38 C12 34 11 18 27 16 C45 13 54 29 36 37 C17 46 8 48 14 59 C20 69 42 69 49 59 C56 47 39 40 30 38",[30,38]]],
+  9:[["M47 36 C40 45 24 45 15 37 C6 27 15 15 29 15 C42 15 48 25 48 38 C48 52 42 62 29 66",[47,36]]],
+};
+function Story({type}){
+  const [sky,accent]=garden[type];
+  return <svg viewBox="0 0 620 275" role="img" aria-label={type==="write"?"Suku melihat papan tanda kosong di laluan.":type==="combine"?"Suku menyediakan bekas bekal di atas meja.":"Suku menyediakan label untuk meja pameran."} className="block aspect-[620/275] w-full">
+    <rect width="620" height="275" fill={sky}/><circle cx="516" cy="52" r="30" fill="#fff1bb"/>
+    <path d="M0 175Q141 77 300 154T620 142V275H0Z" fill="#9dce9d"/><path d="M0 205Q157 151 301 196T620 171V275H0Z" fill="#6eb689"/><path d="M81 275q100-94 249-70 75 11 166 70" fill="#f5e4b8"/>
+    <ellipse cx="235" cy="225" rx="98" ry="19" fill="#0f4632" opacity=".16"/>
+    <path d="M146 192q-18 15-12 25h36l9-18m39-5-4 25h34l12-27" fill="#7ec47d" stroke="#235a51" strokeWidth="5"/>
+    <path d="M131 175q17-89 102-70 35 13 38 58l-14 36H151q-23-6-20-24Z" fill="#377d6a" stroke="#235a51" strokeWidth="5"/>
+    <path d="M160 161l25-31 34 5 26 26-24 29-36 1Z" fill="#93cd78"/><path d="M239 169q19-18 41-11l23 21q-20 17-52 13" fill="#8acf83" stroke="#235a51" strokeWidth="5"/>
+    <path d="M242 143q-10-24 4-37 16-18 39-8 23 8 20 30 0 28-34 28-18 0-29-13Z" fill="#9edb91" stroke="#235a51" strokeWidth="5"/>
+    <ellipse cx="283" cy="118" rx="6" ry="8" fill="#163a32"/><circle cx="285" cy="115" r="2" fill="white"/><path d="M276 137q8 5 15 0" stroke="#235a51" strokeWidth="3" fill="none"/>
+    {type==="write"?<><path d="M372 97v130m91-130v117" stroke="#916943" strokeWidth="12"/><rect x="338" y="81" width="155" height="73" rx="12" fill={accent} stroke="#855f35" strokeWidth="5"/><rect x="354" y="96" width="122" height="41" rx="6" fill="#fff5d6"/><path d="m381 174 53-21 4 7-54 21-11-1Z" fill="#ec9758" stroke="#885340" strokeWidth="2"/></>:<><path d="M357 183v47m166-47v47" stroke="#8a6552" strokeWidth="12"/><rect x="330" y="163" width="222" height="22" rx="9" fill="#e6ae70" stroke="#8a6552" strokeWidth="4"/>{type==="combine"?<><path d="M346 129h81l-10 31h-60Z" fill="#f1ab73" stroke="#945839" strokeWidth="4"/><path d="M450 119h81l-10 40h-60Z" fill={accent} stroke="#366a52" strokeWidth="4"/></>:<><path d="M353 105h101v57H353z" fill={accent} stroke="#8a6552" strokeWidth="4"/><rect x="363" y="113" width="81" height="34" rx="5" fill="#fff5dc"/><path d="m472 124 56 10-5 29-56-10Z" fill="#ffe4a3" stroke="#9d7551" strokeWidth="3"/></>}</>}
+    <path d="M39 227q9-21 21-18m462 42q10-17 20-16" stroke="#3c8965" strokeWidth="5" strokeLinecap="round"/>
+  </svg>;
+}
+function DigitGuide({n}){
+ const id=useId().replaceAll(":","");
+ const ds=String(n).split("");
+ return <figure className="mx-auto w-full max-w-xs rounded-xl bg-amber-50 p-2 text-center">
+  <svg viewBox="0 0 140 80" role="img" aria-label={"Arah menulis angka "+n+" berpandukan titik jingga."} className="mx-auto block h-32 max-w-full">
+   <defs><marker id={id} viewBox="0 0 9 9" refX="7" refY="4.5" markerWidth="3" markerHeight="3" orient="auto"><path d="M0 0L9 4.5L0 9Z" fill="#08665a"/></marker></defs>
+   {ds.map((digit,i)=><g key={i} transform={"translate("+((ds.length===1?38:10)+62*i)+" 0)"}>{(paperStrokes[digit]||[]).map(([d,[x,y]])=><g key={d}><path d={d} fill="none" stroke="#08665a" strokeWidth="3.7" strokeLinecap="round" markerEnd={"url(#"+id+")"}/><circle cx={x} cy={y} r="3" fill="#bd5706"/></g>)}</g>)}
+  </svg><figcaption className="break-words text-lg font-bold">{n} · {numberWord(n)}</figcaption>
+ </figure>
+}
+function Tray({n,label,green=false}){
+ return <div className={"min-w-0 rounded-xl border-2 p-2 "+(green?"border-teal-600 bg-teal-50":"border-amber-600 bg-amber-50")}><p className="font-bold">{label}</p>
+ <div role="img" aria-label={n===0?"Bekas kosong":n+" snek"} className="grid min-h-11 grid-cols-5 gap-1">{Array.from({length:n},(_,i)=><span key={i} aria-hidden="true" className="aspect-square w-full max-w-6 rounded-full border border-amber-900 bg-amber-400"/>)}
+ {!n&&<span aria-hidden="true" className="col-span-5 text-sm">Kosong</span>}</div></div>;
+}
+function Parts({a,b}){
+ return <div className="grid grid-cols-2 gap-2"><Tray n={a} label="Bekas kiri"/><Tray n={b} label="Bekas kanan" green/></div>;
+}
+function Tens({n,label}){
+ const [a,b]=splitTen(n);
+ return <figure className="min-w-0 rounded-xl bg-teal-50 p-3" aria-label={a+" bekas sepuluh dan "+b+" objek tunggal"}>
+ <figcaption className="font-bold">{label}</figcaption><div className="grid grid-cols-5 gap-1 py-2">{Array.from({length:a},(_,i)=><span key={i} className="grid grid-cols-5 gap-px rounded-md border border-teal-700 bg-white p-1" aria-label="Sepuluh objek">{Array.from({length:10},(_,j)=><span key={j} aria-hidden="true" className="aspect-square rounded-full bg-teal-800"/>)}</span>)}</div>
+ <p className="text-sm">Objek di luar bekas</p><div className="flex flex-wrap gap-2 pt-1">{Array.from({length:b},(_,i)=><span key={i} aria-hidden="true" className="size-4 rounded-full border border-amber-900 bg-amber-400"/>)}{!b&&<span>Tiada</span>}</div></figure>;
+}
+export function getBatchNumberKey(name){return Object.keys(notes).find(k=>notes[k].name===name);}
+export default function NumberBatchReview({kind}){
+ const l=notes[kind];
+ const [stage,S]=useState(0),[step,P]=useState(0),[sample,N]=useState(null),[left,L]=useState(2);
+ const [idx,Q]=useState(0),[response,R]=useState(""),[feedback,F]=useState(null),[revealed,V]=useState(false),[done,D]=useState(false);
+ const go=s=>{S(s);P(0);V(false);F(null);R("");};
+ if(!l||!showable)return <p role="alert">Draf perlu disemak; data pembelajaran belum sah.</p>;
+ const q=l.items[idx],task=makeNumberTask(kind,q,idx),model=l.explore[step];
+ const submit=value=>{const typed=String(value).trim().toLowerCase();F(typed===task.answer?true:false);};
+ const advance=()=>{if(idx===9){D(true);return;}Q(idx+1);R("");F(null);};
+ return <section aria-label={"Pratonton "+l.name} className="space-y-3 overflow-hidden rounded-3xl border-2 border-teal-200 bg-emerald-50/40 p-3 text-teal-950 sm:p-5">
+  <header><p className="text-sm font-bold">Draf semakan · Skrip belum diluluskan · Tiada audio</p><h2 className="break-words text-2xl font-extrabold">{l.name}</h2></header>
+  <p className="font-semibold">Jejak Suku · {done?"Misi selesai":stages[stage]+" · "+(stage+1)+" / 5"}</p>
+  <ol aria-label="Peringkat Jejak Suku" className="grid grid-cols-2 gap-1 text-sm sm:grid-cols-5">{stages.map((s,i)=><li key={s} aria-current={i===stage&&!done?"step":undefined} className={"rounded-lg p-2 text-center "+(stage===i&&!done?"bg-teal-900 font-bold text-white":"bg-teal-100")}>{i<stage||done?"✓ ":""}{s}</li>)}</ol>
+  {done?<div className={card}><h3 className="text-xl font-extrabold">Syabas, misi selesai!</h3><p>{l.finish}</p><p className="mt-2 font-semibold">{l.objective}</p></div>:<>
+   {stage===0&&<article className={card+" space-y-3"}><Story type={kind}/><h3 className="text-xl font-extrabold">{l.missionTitle}</h3><p>{l.call}</p><button className={button} onClick={()=>go(1)}>Mula teroka</button></article>}
+   {stage===1&&<article className={card+" space-y-3"}><p>Contoh {step+1} / {l.explore.length}</p><h3 className="text-xl font-bold">{model.title}</h3><p>{model.say}</p>
+    {kind==="write"?<><DigitGuide n={model.numbers[0]}/><details><summary className="min-h-11 cursor-pointer py-2 font-bold">Lihat contoh 0 hingga 10</summary><div className="flex flex-wrap gap-1">{Array.from({length:11},(_,i)=><button key={i} aria-pressed={sample===i} className={secondary} onClick={()=>N(i)}>{i}</button>)}</div>{sample!==null&&<DigitGuide n={sample}/>}</details></>:kind==="combine"?<Parts a={model.numbers[0]} b={model.numbers[1]}/>:<div className="grid gap-2 sm:grid-cols-2">{model.numbers.map((n,i)=><Tens key={n} n={n} label={model.numbers.length===2?(i===0?"Koleksi A":"Koleksi B"):"Koleksi benih"}/>)}</div>}
+    <button className={button} onClick={()=>step+1<l.explore.length?P(step+1):go(2)}>{step+1<l.explore.length?"Contoh seterusnya":"Cuba sendiri"}</button></article>}
+   {stage===2&&<article className={card+" space-y-3"}><h3 className="text-xl font-bold">Cuba bersama Suku</h3><p>{l.try}</p>
+    {kind==="combine"?<><Parts a={left} b={6-left}/><div className="flex flex-wrap gap-2"><button className={secondary} disabled={left===6} onClick={()=>L(left+1)}>Pindah satu ke kiri</button><button className={secondary} disabled={left===0} onClick={()=>L(left-1)}>Pindah satu ke kanan</button></div><p aria-live="polite">{numberWord(left)} dan {numberWord(6-left)}. Semuanya enam.</p></>:kind==="solve"?<Tens n={31} label="Koleksi benih"/>:<DigitGuide n={7}/>}
+    <button className={button} onClick={()=>go(3)}>Teruskan ke Ingat</button></article>}
+   {stage===3&&<article className={card+" space-y-3"}><h3 className="text-xl font-bold">Ingat semula</h3><p>{l.remember}</p>
+    {kind==="write"?<p className="text-3xl font-extrabold">8</p>:kind==="combine"?<Parts a={2} b={3}/>:<Tens n={45} label="Koleksi benih"/>}
+    {!revealed?<button className={secondary} onClick={()=>V(true)}>Lihat jawapan</button>:<p role="status" className="rounded-xl bg-amber-50 p-3 font-bold">{kind==="write"?"8 · lapan":kind==="combine"?"Dua dan tiga ialah lima.":"Empat puluh dan lima ialah empat puluh lima."}</p>}
+    <button className={button} onClick={()=>go(4)}>Mula pengukuhan</button></article>}
+   {stage===4&&<article className={card+" space-y-3"}>{idx===5&&response===""&&feedback===null?<button className={secondary} onClick={()=>D(true)}>Tamat selepas 5 latihan</button>:null}
+    <p className="text-sm font-bold">{idx<5?"Teras":"Pilihan"} · {idx%5+1} / 5</p><h3 className="text-xl font-bold">{task.stem}</h3>
+    {kind==="combine"?<Parts a={q.a} b={q.b}/>:kind==="solve"?<div className="grid gap-2 sm:grid-cols-2"><Tens n={q.n} label="Koleksi A"/>{q.other&&<Tens n={q.other} label="Koleksi B"/>}</div>:<p className="rounded-xl bg-teal-50 p-3 text-2xl font-bold">{task.cue}</p>}
+    {task.choices?<div className="grid gap-2">{task.choices.map(opt=><button className={secondary} disabled={feedback===true} key={opt} onClick={()=>submit(opt)}>{opt}</button>)}</div>:<form className="space-y-2" onSubmit={e=>{e.preventDefault();submit(response);}}><label className="block font-semibold">Jawapan kamu<input disabled={feedback===true} autoComplete="off" inputMode={q.format==="angka"?"numeric":"text"} value={response} onChange={e=>R(e.target.value)} className="mt-1 block min-h-11 w-full rounded-xl border border-teal-700 px-3"/></label>{feedback!==true&&<button className={secondary} type="submit">Semak tulisan</button>}</form>}
+    {feedback!==null&&<p role="status" className="rounded-xl bg-amber-50 p-3 font-semibold">{feedback?"Betul, jawapannya "+task.answer+".":task.hint}</p>}{feedback===true&&<button className={button} onClick={advance}>{idx===4?"Lihat pilihan seterusnya":idx===9?"Tamat pengembaraan":"Soalan seterusnya"}</button>}</article>}
+  </>}<p className="text-sm">Pratonton draf. Audio dan penerbitan belum diaktifkan.</p>
+ </section>
+}
