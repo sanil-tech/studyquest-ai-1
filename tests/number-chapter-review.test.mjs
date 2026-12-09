@@ -97,3 +97,14 @@ test("the seed diagrams keep ten seeds per tray and highlight only the added see
  assert.match(hundred,/highlightTray=\{phase===2\?after.trays-1:-1\}/);
  assert.match(hundred,/Garis jingga: dulang baharu yang diisi/);
 });
+
+test("only the first full-tray model labels the two five-seed rows and their total",()=>{
+ const hundred=code("../src/components/lesson/KenaliHundredJourney.jsx");
+ const first=hundred.slice(hundred.indexOf("function OneTrayIntro"),hundred.indexOf("function CountAlong"));
+ const board=hundred.slice(hundred.indexOf("function Board"),hundred.indexOf("function OneTrayIntro"));
+ assert.match(first,/\[0,1\]\.map/);
+ assert.match(first,/list\(5\)\.map[^\n]*kh-pocket/);
+ assert.match(first,/kh-row-count[^\n]*5 benih/);
+ assert.match(first,/1 dulang penuh = 10 benih/);
+ assert.doesNotMatch(board,/kh-row-count|1 dulang penuh = 10 benih/);
+});

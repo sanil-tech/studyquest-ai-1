@@ -41,9 +41,19 @@ function Board({trays,loose,interactive=false,trayCount=0,seedCount=0,onTray,onS
 function OneTrayIntro({onNext}){
   return <div className="space-y-3">
     <p className="text-lg font-bold">Lihat satu dulang penuh.</p>
-    <div className="kh-model rounded-2xl border border-amber-200 bg-amber-50 p-3" role="img" aria-label="Dua baris benih. Lima di atas dan lima di bawah. Sepuluh benih semuanya."><Dulang/></div>
-    <p>Satu baris ada lima benih. Dua baris ada <strong>sepuluh benih</strong>.</p>
-    <p>Jadi, setiap dulang penuh kita kira sebagai sepuluh.</p>
+    <figure className="kh-model rounded-2xl border border-amber-200 bg-amber-50 p-3" aria-label="Dulang sepuluh ruang. Satu benih dalam setiap ruang.">
+      <div className="kh-model-tray">
+        {[0,1].map(row=><div className="kh-model-row" key={row}>
+          <div className="kh-model-cells" aria-hidden="true">
+            {list(5).map(i=><span className="kh-pocket" key={i}><i/></span>)}
+          </div>
+          <span className="kh-row-count" aria-label={(row===0?"Baris atas: ":"Baris bawah: ")+"lima benih"}>5 benih</span>
+        </div>)}
+      </div>
+      <figcaption className="kh-model-total">1 dulang penuh = 10 benih</figcaption>
+    </figure>
+    <p>Baris atas ada lima ruang. Baris bawah pun ada lima ruang.</p>
+    <p>Setiap ruang diisi satu benih. Jadi, <strong>satu dulang penuh ada sepuluh benih.</strong></p>
     <button className={main} onClick={onNext}>Bilang dulang</button>
   </div>;
 }
