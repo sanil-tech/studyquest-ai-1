@@ -8,6 +8,7 @@ import notes from "@/data/nombor-100-kelompok-disemak.json";
 import {makeNumberTask,numberWord,splitTen,validNumberReview} from "../../../base44/shared/numberBatchReview.mjs";
 
 import CombineExploreCard from "./CombineExploreCard";
+import SnackCracker from "@/components/lesson/SnackCracker";
 import SukuTrail from "@/components/lesson/SukuTrail";
 const writeMissionArt="https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/934db072ca84c0ee25d7ec12a979311f_tulis-0-10-misi-papan-tanda-kosong.png";
 const combineMissionArt="https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/da327d36d3ff1c6c59afc3ba57bdbea3_kombinasi-misi.webp";
@@ -55,8 +56,8 @@ function DigitGuide({n}){
 }
 function Tray({n,label,green=false}){
  return <div className={"min-w-0 rounded-xl border-2 p-2 "+(green?"border-teal-600 bg-teal-50":"border-amber-600 bg-amber-50")}><p className="font-bold">{label}</p>
- <div role="img" aria-label={n===0?"Bekas kosong":n+" snek"} className="grid min-h-11 grid-cols-5 gap-1">{Array.from({length:n},(_,i)=><span key={i} aria-hidden="true" className="aspect-square w-full max-w-6 rounded-full border border-amber-900 bg-amber-400"/>)}
- {!n&&<span aria-hidden="true" className="col-span-5 text-sm">Kosong</span>}</div></div>;
+ <div role="img" aria-label={n===0?"Bekas kosong":n+" snek"} className="flex min-h-11 flex-wrap items-start gap-1">{Array.from({length:n},(_,i)=><SnackCracker key={i} className="size-7 shrink-0 sm:size-8"/>)}
+ {!n&&<span aria-hidden="true" className="text-sm">Kosong</span>}</div></div>;
 }
 function Parts({a,b}){
  return <div className="grid grid-cols-2 gap-2"><Tray n={a} label="Bekas kiri"/><Tray n={b} label="Bekas kanan" green/></div>;

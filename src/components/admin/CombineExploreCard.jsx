@@ -1,5 +1,6 @@
 import React, { useReducer } from "react";
 import ReviewNarration from "@/components/lesson/ReviewNarration";
+import SnackCracker from "@/components/lesson/SnackCracker";
 import { combineCanReveal, combineExploreReducer, isCombineCounted, startCombineCount } from "@/lib/combineExplore.mjs";
 import { numberWord } from "../../../base44/shared/numberBatchReview.mjs";
 
@@ -29,10 +30,10 @@ export default function CombineExploreCard({ pair, showMove = false, narrate = t
           {side===nextSide && <p className="mb-2 text-sm font-bold text-teal-950">Ketik snek di sini</p>}
           <div className="flex flex-wrap gap-1">{Array.from({length:count},(_,i)=>{
             const rank=marked.indexOf(i);
-            return <button type="button" key={i} className={"flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-amber-900 font-bold text-teal-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 "+(rank>=0?"bg-emerald-200":"bg-amber-300")+(ready&&rank<0?" cursor-pointer":"")}
+            return <button type="button" key={i} className={"relative flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-amber-700 font-bold text-teal-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 "+(rank>=0?"bg-emerald-100":"bg-white")+(ready&&rank<0?" cursor-pointer":"")}
              aria-label={sideNames[side]+", snek "+(i+1)+(rank>=0?", sudah dikira sebagai "+numberWord(rank+1):"")}
              aria-pressed={rank>=0} disabled={!ready}
-             onClick={()=>dispatch({type:"mark",side:side===0?"left":"right",id:i})}>{rank>=0?rank+1:<span aria-hidden="true" className="h-5 w-5 rounded-full border border-amber-700 bg-amber-400 shadow-sm"/>}</button>;
+             onClick={()=>dispatch({type:"mark",side:side===0?"left":"right",id:i})}><SnackCracker className="size-8 shrink-0"/>{rank>=0&&<span className="absolute bottom-0 right-0 rounded-tl-md bg-emerald-900 px-1 text-xs leading-4 text-white" aria-hidden="true">{rank+1}</span>}</button>;
           })}</div>
           {count===0 && <p className="py-1">Tiada snek. <strong>{numeral(0)}</strong></p>}
           {marked.length>0 && <p className="pt-2 font-bold" aria-live="polite">{numeral(marked.length)}{!isCombineCounted(state,side)?" dikira":""}</p>}

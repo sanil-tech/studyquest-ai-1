@@ -67,3 +67,14 @@ test("Leda follows valid snack actions and never reveals the total before the re
   assert.equal(narrationScript("combine:cuba-bahagian-"+n),numberWord(n)+" di kiri, "+numberWord(6-n)+" di kanan. Semuanya enam.");
  }
 });
+
+test("Kombinasi keeps the same countable cracker in Teroka, recalled diagrams, and the finale diagram",()=>{
+ const card=readFileSync(new URL("../src/components/admin/CombineExploreCard.jsx",import.meta.url),"utf8");
+ const journey=readFileSync(new URL("../src/components/admin/NumberBatchReview.jsx",import.meta.url),"utf8");
+ const finale=readFileSync(new URL("../src/components/lesson/NumberFinaleScene.jsx",import.meta.url),"utf8");
+ const tray=journey.slice(journey.indexOf("function Tray("),journey.indexOf("function Tens("));
+ assert.match(card,/<SnackCracker[^>]+>.*rank>=0/);
+ assert.match(tray,/length:n[^\n]*<SnackCracker/);
+ assert.doesNotMatch(tray,/rounded-full/);
+ assert.match(finale,/type==="snek"\?[^\n]*<SnackCrackerArt/);
+});
