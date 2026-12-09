@@ -11,3 +11,8 @@ Skop: 14 subtopik pembelajaran yang ditanda disemak dalam Peta Pengembaraan. Sel
 Penjana pra-jana sedia ada memerlukan admin, versi draf/under_review, dan mengehadkan lesson_id kepada aliran Kenali Sifar. Peta semakan bukan penerbit/audio manager. Jangan memperluas penjana dengan teks rawak daripada klien atau menulis kepada rekod terbit.
 
 Sebelum kelompok: ikat setiap paparan terkini kepada versi draf yang stabil; bina senarai klip dengan pemicu (sapaan, cerita/misi, langkah, soalan/pilihan, respons, kad imbas depan/belakang, pengukuhan, resolusi, Misi Berjaya), skrip, profil Leda dan checksum; padan semula dengan klip yang disimpan; kemas kini manifest draf secara berperingkat dan hentikan pada ralat kuota. Semak main balik contoh permulaan, tengah dan penutup setiap versi draf. Tiada audio masa nyata untuk murid, tiada suara ganti, tiada penerbitan.
+
+## Langkah pertama di cabang semakan
+Panel **Klip Leda · Misi Berjaya** menyimpan penutup asal Leda yang belum ada untuk subtopik yang ditanda disemak. Ia menyemak isi skrip dan storan, tidak menggunakan suara gantian, dan membaca semula rekod selepas proses. Uji satu sebelum menyambung kelompok. Panel ini hanya meliputi penutup dan tidak menulis ke versi nota bila berjalan.
+
+Semakan akhir setiap subtopik: buka semula versi draf yang tepat; ikut sapaan, Misi, Teroka, Cuba, Ingat, lima soalan pengukuhan dan penyelesaian Misi Berjaya; semak audio sepadan dengan setiap tindakan dan tiada kebocoran jawapan; uji telefon, tablet dan komputer; semak laluan kembali ke peta dan pilihan bonus. Catat status setiap satu. Terbit hanya selepas semua lengkap dan uji semula paparan murid sebenar. Jangan anggap ujian kod atau markah semakan sama dengan audio disahkan.
