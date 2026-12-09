@@ -1,3 +1,4 @@
+import { RecallReveal } from "@/components/lesson/RecallCard";
 import MissionStoryFrame from "@/components/lesson/MissionStoryFrame";
 import SukuTrail from "./SukuTrail";
 import React,{useEffect,useMemo,useRef,useState} from "react";
@@ -62,7 +63,7 @@ export default function LebihKurangJourney({blocks}){
  {step===2&&<CompareModels key={part} model={part===0?concept.compare:concept.compareOnes} second={part===1} onNext={()=>part===0?P(1):S(3)}/>}
  {step===3&&<NumberLine line={worked.line} onNext={()=>S(4)}/>}
  {step===4&&<Question q={practice.question} next="Buka kad imbas" onNext={()=>S(6)}/>}
- {step===6&&<div className="lk-section"><p>Jika bilangan puluh sama, bahagian mana yang kita bandingkan?</p>{recall?<><p role="status">Bandingkan bilangan sa.</p><button className={button} type="button" onClick={()=>S(5)}>Mula pengukuhan</button></>:<button type="button" className={button} onClick={()=>setRecall(true)}>Lihat jawapan</button>}</div>}
+ {step===6&&<RecallReveal prompt="Jika bilangan puluh sama, bahagian mana yang kita bandingkan?" answer="Bandingkan bilangan sa." revealed={recall} onReveal={()=>setRecall(v=>!v)} onNext={()=>S(5)}/>}
  {step===5&&(done?<div className="lk-section"><p role="status">{end.text}</p><p>{takeaway.text}</p><p>{objective.text}</p></div>:index===5&&!bonus?<div className="lk-section"><p>Lima latihan selesai. Kamu boleh tamatkan misi atau cuba lima soalan pilihan.</p><div className="lk-actions"><button className={button} onClick={()=>B(true)}>Cuba 5 soalan pilihan</button><button className="lk-option" onClick={()=>D(true)}>Tamat pengembaraan</button></div></div>:<div className="lk-section"><p>{index<5?"Latihan":"Pilihan"} · Soalan {index%5+1} daripada 5</p><Question key={index} q={q} next={index===4?"Selesai lima latihan":index===9?"Tamat pengembaraan":"Soalan seterusnya"} onNext={()=>index===9?D(true):I(index+1)}/></div>)}
  <p className="lk-foot">Pratonton sahaja. Tiada TP, syiling atau XP. Audio Suku belum dijana.</p>
  </div></section>;

@@ -1,3 +1,4 @@
+import { RecallReveal } from "@/components/lesson/RecallCard";
 import MissionStoryFrame from "@/components/lesson/MissionStoryFrame";
 import React,{useId,useState} from "react";
 import notes from "@/data/nombor-100-kelompok-disemak.json";
@@ -82,10 +83,10 @@ export default function NumberBatchReview({kind}){
    {stage===2&&<article className={card+" space-y-3"}><h3 className="text-xl font-bold">Cuba bersama Suku</h3><p>{l.try}</p>
     {kind==="combine"?<><Parts a={left} b={6-left}/><div className="flex flex-wrap gap-2"><button className={secondary} disabled={left===6} onClick={()=>L(left+1)}>Pindah satu ke kiri</button><button className={secondary} disabled={left===0} onClick={()=>L(left-1)}>Pindah satu ke kanan</button></div><p aria-live="polite">{numberWord(left)} dan {numberWord(6-left)}. Semuanya enam.</p></>:kind==="solve"?<Tens n={31} label="Koleksi benih"/>:<DigitGuide n={7}/>}
     <button className={button} onClick={()=>go(3)}>Teruskan ke Ingat</button></article>}
-   {stage===3&&<article className={card+" space-y-3"}><h3 className="text-xl font-bold">Ingat semula</h3><p>{l.remember}</p>
+   {stage===3&&<RecallReveal prompt={l.remember} answer={kind==="write"?"8 · lapan":kind==="combine"?"Dua dan tiga ialah lima.":"Empat puluh dan lima ialah empat puluh lima."}
+    revealed={revealed} onReveal={()=>V(v=>!v)} onNext={()=>go(4)}>
     {kind==="write"?<p className="text-3xl font-extrabold">8</p>:kind==="combine"?<Parts a={2} b={3}/>:<Tens n={45} label="Koleksi benih"/>}
-    {!revealed?<button className={secondary} onClick={()=>V(true)}>Lihat jawapan</button>:<p role="status" className="rounded-xl bg-amber-50 p-3 font-bold">{kind==="write"?"8 · lapan":kind==="combine"?"Dua dan tiga ialah lima.":"Empat puluh dan lima ialah empat puluh lima."}</p>}
-    <button className={button} onClick={()=>go(4)}>Mula pengukuhan</button></article>}
+   </RecallReveal>}
    {stage===4&&<article className={card+" space-y-3"}>{idx===5&&response===""&&feedback===null?<button className={secondary} onClick={()=>D(true)}>Tamat selepas 5 latihan</button>:null}
     <p className="text-sm font-bold">{idx<5?"Teras":"Pilihan"} · {idx%5+1} / 5</p><h3 className="text-xl font-bold">{task.stem}</h3>
     {kind==="combine"?<Parts a={q.a} b={q.b}/>:kind==="solve"?<div className="grid gap-2 sm:grid-cols-2"><Tens n={q.n} label="Koleksi A" object={q.object}/>{q.other&&<Tens n={q.other} label="Koleksi B" object={q.object}/>}</div>:<p className="rounded-xl bg-teal-50 p-3 text-2xl font-bold">{task.cue}</p>}

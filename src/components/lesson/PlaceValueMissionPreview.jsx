@@ -1,3 +1,4 @@
+import { RecallCard } from "@/components/lesson/RecallCard";
 import MissionStoryFrame from "@/components/lesson/MissionStoryFrame";
 import SukuTrail from "./SukuTrail";
 import React, {useState} from "react";
@@ -68,22 +69,20 @@ function PlaceBoard({number,next}) {
 }
 function PlaceFlash({question,next,last}) {
   const [shown,setShown]=useState(false);
-  return <div className="space-y-3">
+  return <RecallCard title="Digit dan nilainya">
     <button type="button" aria-pressed={shown} onClick={()=>setShown(v=>!v)}
       className={tile+" block w-full border-emerald-300 bg-white p-4 text-left hover:border-emerald-700"}>
       <span className="block text-sm text-emerald-800">{shown?"Jawapan":"Soalan"}</span>
-      {shown
-        ? <span className="my-3 block text-xl font-black text-emerald-950">{question.feedback}</span>
-        : <>
-          <span className="my-2 block text-lg">{question.prompt}</span>
-          <span className="flex flex-wrap gap-1.5" aria-label={`Nombor ${question.number}; digit ${question.digit} bergaris`}>
-            {positions(question.number).map((p,i)=><span key={p} className={"min-w-10 rounded-lg bg-emerald-50 px-2 py-1 text-center text-3xl "+(question.place===p?"underline decoration-4 underline-offset-4":"")}>{slots(question.number)[i]}</span>)}
-          </span>
-        </>}
+      {shown ? <span className="my-3 block text-xl font-black text-emerald-950">{question.feedback}</span> : <>
+        <span className="my-2 block text-lg">{question.prompt}</span>
+        <span className="flex flex-wrap gap-1.5" aria-label={"Nombor "+question.number+"; digit "+question.digit+" bergaris"}>
+          {positions(question.number).map((p,i)=><span key={p} className={"min-w-10 rounded-lg bg-emerald-50 px-2 py-1 text-center text-3xl "+(question.place===p?"underline decoration-4 underline-offset-4":"")}>{slots(question.number)[i]}</span>)}
+        </span>
+      </>}
       <span className="mt-3 block text-sm font-semibold text-emerald-900">{shown?"Ketik kad untuk lihat soalan semula.":"Fikir dahulu. Kemudian ketik kad untuk lihat jawapan."}</span>
     </button>
-    {shown&&<button type="button" className={button} onClick={next}>{last?"Mula latihan pengukuhan":"Kad seterusnya"}</button>}
-  </div>;
+    {shown&&<button type="button" className={button} onClick={next}>{last?"Mula pengukuhan":"Kad seterusnya"}</button>}
+  </RecallCard>;
 }
 
 export default function PlaceValueMissionPreview({ plan }) {

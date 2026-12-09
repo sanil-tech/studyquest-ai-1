@@ -1,3 +1,4 @@
+import { RecallCard } from "@/components/lesson/RecallCard";
 import MissionStoryFrame from "@/components/lesson/MissionStoryFrame";
 import SukuTrail from "./SukuTrail";
 import React, { useState } from "react";
@@ -71,14 +72,14 @@ function Task({q,next,label}){
 }
 function Flash({q,next,label}){
   const [shown,setShown]=useState(false);
-  return <section className="space-y-3">
+  return <RecallCard title="Cari pola">
     <button type="button" onClick={()=>setShown(v=>!v)} aria-pressed={shown} className="block min-h-32 w-full rounded-xl border-2 border-emerald-700 bg-white p-4 text-left text-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">
       <span className="block font-bold">{shown?q.explanation:q.prompt}</span>
       {!shown&&<span className="my-3 block font-black text-emerald-950">{q.shown.join(" · ")}</span>}
       <span className="mt-3 block text-sm text-emerald-900">{shown?"Ketik kad untuk lihat soalan semula.":"Fikir dahulu. Ketik kad untuk lihat jawapan."}</span>
     </button>
     {shown&&<button type="button" onClick={next} className={button}>{label}</button>}
-  </section>;
+  </RecallCard>;
 }
 function StoryIllustration(){
   return <figure className="overflow-hidden rounded-2xl bg-emerald-50">

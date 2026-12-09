@@ -1,3 +1,4 @@
+import { RecallCard, RecallReveal } from "@/components/lesson/RecallCard";
 import MissionStoryFrame from "@/components/lesson/MissionStoryFrame";
 import React, { createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import confetti from "canvas-confetti";
@@ -408,6 +409,7 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
   const [practiceDone, setPracticeDone] = useState(false);
   const [flash, setFlash] = useState(0);
   const [flipped, setFlipped] = useState(false);
+  const [flashReviewed,setFlashReviewed]=useState(false);
   const flashAudioEpoch = useRef(0);
   const flashAudioTimer = useRef(null);
   const flashFace = useRef({ index: 0, side: "front" });
@@ -508,7 +510,7 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
   const canMovePastConcept = mayContinueZeroTeroka(concept, terokaDone, published?.accessible);
   const markTeroka = (done = true) => setTerokaDone(previous =>
     previous[concept] === done ? previous : { ...previous, [concept]: done });
-  const canContinue = [checkedOpening && !clue, concept === 3 && canMovePastConcept, practiceDone, true, false][stage];
+  const canContinue = [checkedOpening && !clue, concept === 3 && canMovePastConcept, practiceDone, flashReviewed, false][stage];
 
   // Clear the old burst before the next card is painted, including a manual skip.
   useLayoutEffect(() => () => cardConfetti.current?.reset(), [
@@ -553,6 +555,7 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
     flashFace.current = { index, side };
     setFlash(index);
     setFlipped(side === "back");
+    if(side==="back")setFlashReviewed(true);
     const turn = ++flashAudioEpoch.current;
     window.clearTimeout(flashAudioTimer.current);
     if (feedbackMuted || !savedVersionId) return;
@@ -957,7 +960,12 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
             <h3 className="text-xl font-bold">Kad imbas: {flashcards[flash].title}</h3>
             <span>Kad {flash + 1} / {flashcards.length}</span>
           </div>
-          <button type="button" aria-pressed={flipped}
+          {!published||flashcards[flash].visual?.type==="zero_container"?<RecallReveal
+            prompt={flashcards[flash].prompt} answer={flashcards[flash].answer} revealed={flipped}
+            onReveal={()=>showFlashFace(flash, flipped ? "front" : "back", true)}>
+            {flashcards[flash].visual?.type==="zero_container"?<ContainerFigure kind={flashcards[flash].visual.container} count={flashcards[flash].visual.count} item={flashcards[flash].visual.item} spaced/>:
+              <ContainerFigure kind={flashcards[flash].visual} item={flash===1?"pensel":"epal"}/>}
+          </RecallReveal>:<RecallCard title={null}><button type="button" aria-pressed={flipped}
             aria-label={flipped ? "Jawapan: " + flashcards[flash].answer + " Ketik untuk lihat soalan." : flashcards[flash].prompt + " Ketik kad untuk semak jawapan."}
             onClick={() => showFlashFace(flash, flipped ? "front" : "back", true)}
             className="block w-full rounded-2xl text-left outline-offset-4 focus-visible:outline-2 focus-visible:outline-[#0F5132]"
@@ -978,7 +986,7 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
                 <span className="inline-flex items-center gap-2 text-sm font-semibold text-[#0F5132]"><RotateCcw className="size-4" aria-hidden="true" /> Ketik untuk kembali</span>
               </span>
             </span>
-          </button>
+          </button></RecallCard>}
           <div className="flex flex-wrap gap-2">{flashcards.map((entry, index) =>
             <Button key={entry.title} type="button" variant="outline" aria-pressed={flash === index} onClick={() => showFlashFace(index, "front", index === flash && flipped)}>{entry.title}</Button>
           )}</div>
@@ -1034,7 +1042,7 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
       <footer className="space-y-2 pb-3">
         {stage === 2 && !canContinue && <p id="kenali-practice-next-hint" className="text-sm text-[#405A4D]">Selesaikan semua {practiceCards.length} kad untuk buka Kad Imbas.</p>}
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-          {started && stage < 4 && <Button type="button" className={primary + " w-full sm:order-2 sm:ml-auto sm:w-auto"} disabled={!canContinue}
+          {started && stage < 4 && (stage !== 3 || flashReviewed) && <Button type="button" className={primary + " w-full sm:order-2 sm:ml-auto sm:w-auto"} disabled={!canContinue}
             aria-describedby={stage === 2 && !canContinue ? "kenali-practice-next-hint" : undefined} onClick={advance}>
             {(reviewedTeroka ? ZERO_NEXT_ACTIONS : ["Teruskan ke Nota", "Teruskan ke Latihan", "Teruskan ke Kad Imbas", "Mula Pengukuhan"])[stage]}<ArrowRight className="ml-2 size-4 shrink-0" aria-hidden="true" />
           </Button>}

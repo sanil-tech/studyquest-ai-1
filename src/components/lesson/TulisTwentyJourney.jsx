@@ -1,3 +1,4 @@
+import { RecallCard } from "@/components/lesson/RecallCard";
 import MissionStoryFrame from "@/components/lesson/MissionStoryFrame";
 import SukuTrail from "./SukuTrail";
 import React, { useEffect, useId, useRef, useState } from "react";
@@ -245,8 +246,7 @@ export default function TulisTwentyJourney({blocks,sukuAudio,preview=true,onCore
       <button type="button" className={seen&&index+1===guidedPaper.length?primary:secondary} onClick={()=>go(4)}>Teruskan ke kad imbas</button>
       {!seen&&<p className="text-sm text-slate-700">Tiada kertas? Kamu boleh teruskan ke kad imbas.</p>}
     </div>}
-    {card&&<>
-      <p>Kad {index+1} / {data(6).cards.length}</p>
+    {card&&<RecallCard title={"Kad "+(index+1)+" daripada "+data(6).cards.length}>
       <p>{card.format==="angka"?"Tulis dalam angka.":"Tulis dalam perkataan."} Cuba dahulu, kemudian ketik kad.</p>
       <div className="sq-note-object sq-tulis-flip" data-revealed={seen}>
         <div className="sq-tulis-flip-inner">
@@ -260,7 +260,7 @@ export default function TulisTwentyJourney({blocks,sukuAudio,preview=true,onCore
         </div>
       </div>
       {seen&&next(index<data(6).cards.length-1?"Kad seterusnya":"Mula pengukuhan",()=>index<data(6).cards.length-1?go(4,index+1):go(5))}
-    </>}
+    </RecallCard>}
     {step===5&&(done?<><section className="sq-tulis-finale" aria-label="Misi Label Selesai">
       <div className="sq-note-object sq-tulis-seal" aria-hidden="true"><span>★</span></div>
       <div className="space-y-3">

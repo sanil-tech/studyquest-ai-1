@@ -1,3 +1,4 @@
+import { RecallReveal, RambutanPairs } from "@/components/lesson/RecallCard";
 import siftArt from "@/assets/images/kenali-sifar-storybook.webp";
 import tenArt from "@/assets/images/story_guli_bakul_bilik_1796077480061.jpg";
 import twentyArt from "@/assets/images/kenali-11-20-storybook.webp";
@@ -56,7 +57,7 @@ function CuratedNumberJourney({kind,lesson,title}){
  const tryStem=comparison?"Bandingkan kumpulan 4 buah dengan kumpulan 7 buah. Kumpulan 4 buah …":"Bundarkan 76 kepada puluh terdekat.";
  const tryAnswer=comparison?"lebih sedikit":"80";
  const choices=comparison?["lebih sedikit","sama banyak","lebih banyak"]:["70","80","76"];
- const flash=comparison?{front:"Jika semua buah berpasangan tanpa baki, apakah hubungan kedua-dua kumpulan?",back:"Kedua-dua kumpulan sama banyak."}:{front:"Antara 20 dan 30, ke mana kita bundarkan 25?",back:"30. Apabila jaraknya sama, pilih nombor puluh yang lebih besar."};
+ const flash=comparison?{front:"Lihat dua baris buah. Ada buah yang tidak berpasangan?",back:<>Tiada buah berbaki. Kedua-dua kumpulan <strong>sama banyak</strong>.</>}:{front:"Antara 20 dan 30, ke mana kita bundarkan 25?",back:"30. Apabila jaraknya sama, pilih nombor puluh yang lebih besar."};
  return <section aria-label={"Pratonton "+title} className="mx-auto w-full max-w-2xl min-w-0 space-y-4 text-teal-950">
   <h2 className="break-words text-2xl font-extrabold">{title}</h2>
   <SukuTrail stage={stage} furthest={furthest} complete={done} onGoTo={done?undefined:go}/>
@@ -72,7 +73,7 @@ function CuratedNumberJourney({kind,lesson,title}){
    {choice&&<p role="status">{choice===tryAnswer?(comparison?"Betul! Kumpulan 7 ada tiga buah berbaki. Jadi kumpulan 4 lebih sedikit.":"Betul! 76 lebih dekat dengan 80."):(comparison?"Cuba padankan dua kumpulan itu satu dengan satu.":"Kira jarak dari 76 ke 70 dan ke 80.")}</p>}
    {choice===tryAnswer&&<button type="button" className={button} onClick={()=>go(3)}>Buka kad imbas</button>}
   </div>}
-  {stage===3&&<div className={card}><h3 className="text-xl font-bold">Ingat semula</h3><p>{flash.front}</p>{reveal?<><p role="status">{flash.back}</p><button type="button" className={button} onClick={()=>go(4)}>Mula pengukuhan</button></>:<button className={neutral} type="button" onClick={()=>setReveal(true)}>Lihat jawapan</button>}</div>}
+  {stage===3&&<RecallReveal prompt={flash.front} answer={flash.back} revealed={reveal} onReveal={()=>setReveal(v=>!v)} onNext={()=>go(4)}>{comparison&&<RambutanPairs revealed={reveal}/>}</RecallReveal>}
   {stage===4&&(offer?<div className={card}><p>Lima latihan teras selesai. Kamu boleh tamat atau cuba lima soalan pilihan.</p><div className="flex flex-wrap gap-2"><button type="button" className={button} onClick={()=>{setIndex(5);setChoice("");setOffer(false);}}>Cuba 5 soalan pilihan</button><button type="button" className={neutral} onClick={()=>setDone(true)}>Tamat pengembaraan</button></div></div>:<div className={card}><p>{index<5?"Teras":"Pilihan"} · Soalan {index%5+1} daripada 5</p><h3 className="text-xl font-bold">{q.stem}</h3><MobileVisual visual={q.visual}/>
     <div className="grid gap-2">{q.choices.map(c=><button type="button" className={neutral} key={c} aria-pressed={choice===c} disabled={choice===q.answer} onClick={()=>setChoice(c)}>{c}</button>)}</div>
     {choice&&<p role="status">{choice===q.answer?q.explanation:q.hint}</p>}

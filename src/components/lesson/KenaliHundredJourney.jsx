@@ -1,6 +1,7 @@
+import { RecallReveal } from "@/components/lesson/RecallCard";
 import MissionStoryFrame from "@/components/lesson/MissionStoryFrame";
 import SukuTrail from "./SukuTrail";
-import React, { useEffect, useId, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { modelHundred, regroupNinetyNine, makeHundredQuestions } from "../../../base44/shared/kenaliHundred.mjs";
 import storyImage from "@/assets/images/kenali-21-100-bekalan-benih.webp";
 import "./kenaliHundred.css";
@@ -79,46 +80,21 @@ function PickNumber({q,onNext,nextLabel}){
   </div>;
 }
 function Flash({number,onNext,last}){
-  const [flipped,F]=useState(false);
-  const [marks,M]=useState(()=>new Set());
-  const answerId=useId();
-  const answerRef=useRef(null), revealRef=useRef(null), retrying=useRef(false);
+  const [revealed,setRevealed]=useState(false);
+  const [marks,setMarks]=useState(()=>new Set());
   const m=modelHundred(number);
-  useEffect(()=>{
-    if(flipped)answerRef.current?.focus();
-    else if(retrying.current){revealRef.current?.focus();retrying.current=false;}
-  },[flipped]);
-  const mark=(id)=>M(current=>{
+  const mark=(id)=>setMarks(current=>{
     const next=new Set(current);
     if(next.has(id))next.delete(id);
     else next.add(id);
     return next;
   });
-  return <div className="kh-flash space-y-3">
-    <div className="space-y-1">
-      <p className="font-bold">{flipped?"Bandingkan dengan nombor yang kamu sebut.":"Bilang dulang penuh, kemudian benih di luar. Sebut nombornya."}</p>
-      <p className="text-sm text-slate-700">{flipped?"Kamu boleh cuba semula atau teruskan.":"Ketik dulang atau benih untuk menanda ✓ jika perlu."}</p>
-    </div>
-    <div className="kh-flip" data-flipped={flipped}>
-      <div className="kh-flip-inner">
-        <div className="kh-face" aria-hidden={flipped} inert={flipped?"":undefined}>
-          <Board {...m} interactive marks={marks} onTray={i=>mark("tray"+i)} onSeed={i=>mark("seed"+i)}/>
-        </div>
-        <div id={answerId} className="kh-face kh-back rounded-2xl bg-emerald-800 p-4 text-center text-white" aria-hidden={!flipped}>
-          {flipped&&<div ref={answerRef} tabIndex={-1} className="space-y-2">
-            <span className="inline-block rounded-full bg-emerald-100 px-3 py-1 text-sm font-bold text-emerald-950">Jawapan</span>
-            <strong className="block text-5xl tabular-nums">{m.number}</strong>
-            <p className="text-xl font-bold">{m.word}</p>
-          </div>}
-        </div>
-      </div>
-    </div>
-    <div className="kh-flash-actions">
-      {flipped?<><button className={main} type="button" onClick={onNext}>{last?"Mula pengukuhan":"Kad seterusnya"}</button>
-        <button className={soft} type="button" onClick={()=>{retrying.current=true;M(new Set());F(false);}}>Kira semula</button></>:
-        <button ref={revealRef} className={main} type="button" aria-controls={answerId} onClick={()=>F(true)}>Lihat jawapan</button>}
-    </div>
-  </div>;
+  return <RecallReveal prompt="Bilang dulang penuh, kemudian benih di luar. Ketik untuk menanda jika perlu."
+    answer={<><strong className="block text-3xl tabular-nums">{m.number} · {m.word}</strong><span>{m.trays} dulang sepuluh, tambah {m.loose} benih di luar.</span></>}
+    revealed={revealed} onReveal={()=>{if(revealed)setMarks(new Set());setRevealed(v=>!v);}} onNext={onNext}
+    nextLabel={last?"Mula pengukuhan":"Kad seterusnya"} retryLabel="Kira semula">
+    <Board {...m} interactive={!revealed} marks={marks} onTray={i=>mark("tray"+i)} onSeed={i=>mark("seed"+i)}/>
+  </RecallReveal>;
 }
 const independent={...modelHundred(42),instruction:"Bilang dulang penuh, kemudian bilang benih di luar. Pilih angka.",options:["24","40","42"],correctIndex:2,hint:"Kira empat dulang sepuluh-sepuluh. Kemudian kira benih di luar."};
 const flash=[28,53,80,100];

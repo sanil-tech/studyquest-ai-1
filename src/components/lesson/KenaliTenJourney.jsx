@@ -1,3 +1,4 @@
+import { RecallReveal } from "@/components/lesson/RecallCard";
 import MissionStoryFrame from "@/components/lesson/MissionStoryFrame";
 import React, { useEffect, useRef, useState } from "react";
 import { afterTenFeedback, holdTenCountAudio } from "@/lib/tenFeedbackAdvance.mjs";
@@ -189,22 +190,13 @@ export default function KenaliTenJourney({lesson, isPreview = true, onCoreComple
       {practiceChoice!==null&&<div role="status" className="rounded-2xl bg-teal-50 p-3">{practiceChoice===practiceCorrect?<><p>Betul! Ini jumlahnya.</p><NumberCard count={practiceCount}/></>:TEN_COPY["practice-retry"]}</div>}
       {practiceChoice===practiceCorrect&&<button className={forward} onClick={()=>{setMarks([]);if(practice===practiceCards.length-1)go(3,"recap");else{setPractice(practice+1);setPracticeChoice(null);play("practice")}}}>{practice===practiceCards.length-1?"Ke Ingat: buka kad imbas":"Kad seterusnya"}</button>}
     </>}
-    {stage===3&&flashes[flash]&&<>
-      <p className="font-bold text-teal-900">Kad {flash+1} daripada {flashes.length}</p>
-      <p className="text-lg">{flipped?"Jumlah guli":TEN_COPY["flash-front"]}</p>
-      {flipped?<div role="status" className="rounded-xl bg-teal-50 p-3"><NumberCard count={flashCount}/></div>:
-        <Marbles count={flashCount} marks={marks} onMark={i=>setMarks(v=>tenCountStep(v,i,flashCount,false))}/>}
-      <div className="flex flex-wrap gap-2">
-        <button type="button" aria-pressed={flipped} className={outline} onClick={()=>{
-          setFlipped(!flipped);
-          if(flipped)play("flash-front");else play("total-"+flashCount);
-        }}>{flipped?"Lihat gambar semula":"Semak jumlah"}</button>
-        {flipped&&<button type="button" className={forward} onClick={()=>{
-          setMarks([]);if(flash===flashes.length-1)go(4,"question-0");
-          else{setFlash(flash+1);setFlipped(false);play("flash-front")}
-        }}>{flash===flashes.length-1?"Ke Pengukuhan: mula latihan":"Kad seterusnya"}</button>}
-      </div>
-    </>}
+    {stage===3&&flashes[flash]&&<RecallReveal title={"Kad "+(flash+1)+" daripada "+flashes.length}
+      prompt={TEN_COPY["flash-front"]} answer={<NumberCard count={flashCount}/>} revealed={flipped} toggleLabel="Semak jumlah" retryLabel="Lihat gambar semula"
+      onReveal={()=>{setFlipped(!flipped);play(flipped?"flash-front":"total-"+flashCount);}}
+      onNext={()=>{setMarks([]);if(flash===flashes.length-1)go(4,"question-0");else{setFlash(flash+1);setFlipped(false);play("flash-front");}}}
+      nextLabel={flash===flashes.length-1?"Mula pengukuhan":"Kad seterusnya"}>
+      <Marbles count={flashCount} marks={marks} onMark={flipped?undefined:i=>setMarks(v=>tenCountStep(v,i,flashCount,false))}/>
+    </RecallReveal>}
     {stage===4&&(finished?<div role="status"><h3 className="text-xl font-bold">Pengembaraan selesai!</h3><p>{TEN_COPY.finish}</p><p>{data("LEARNING_OBJECTIVE").i_can_statement || TEN_FOCUS}</p></div>:result?<>
       <h3 className="text-xl font-bold">{part===0?"Lima soalan selesai!":"Laluan Rahsia selesai!"}</h3>
       {part===0&&<p>Mahukah kamu cuba lima soalan lagi? Kamu juga boleh tamat sekarang.</p>}

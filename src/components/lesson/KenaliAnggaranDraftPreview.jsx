@@ -1,3 +1,4 @@
+import { RecallReveal } from "@/components/lesson/RecallCard";
 import MissionStoryFrame from "@/components/lesson/MissionStoryFrame";
 import SukuTrail from "./SukuTrail";
 import { useEffect, useRef, useState } from "react";
@@ -101,9 +102,9 @@ export default function KenaliAnggaranDraftPreview(){
       {mark&&<p role="status">{{invalid:"Tulis satu nombor bulat.",retry:"Cuba lagi. Pilih nombor yang lebih daripada 10 dan kurang daripada 20.",discuss:"Kamu gunakan rujukan. Cuba sebut sebabnya. Lihat sama ada kumpulan misi lebih dekat dengan satu dulang.",reasonable:"Anggaran ini munasabah. Cuba sebut sebabnya."}[mark]}</p>}
       {(mark==="reasonable"||mark==="discuss")&&<button type="button" className={secondary} onClick={()=>R(true)}>Bandingkan dengan kiraan</button>}
       {revealed&&<><p role="status">{ANGGARAN_PRACTICE.reveal}</p><button type="button" className={primary} onClick={()=>{R(false);S(4)}}>Buka kad imbas</button></>}</section>}
-    {stage===4&&<section className={panel}><h2 className="text-xl font-bold">Kad imbas {card+1} / 3</h2><p>{ANGGARAN_FLASH[card].front}</p>
-      <button className={secondary} type="button" onClick={()=>R(v=>!v)} aria-expanded={revealed}>{revealed?"Sembunyikan jawapan":"Semak jawapan"}</button>
-      {revealed&&<><p role="status">{ANGGARAN_FLASH[card].back}</p><button className={primary} type="button" onClick={()=>{R(false);card===2?S(5):C(card+1)}}>{card===2?"Mula pengukuhan":"Kad seterusnya"}</button></>}</section>}
+    {stage===4&&<RecallReveal title={"Kad "+(card+1)+" daripada 3"} prompt={ANGGARAN_FLASH[card].front}
+      answer={ANGGARAN_FLASH[card].back} revealed={revealed} onReveal={()=>R(v=>!v)}
+      onNext={()=>{R(false);card===2?S(5):C(card+1)}} nextLabel={card===2?"Mula pengukuhan":"Kad seterusnya"}/>}
     {stage===5&&<section className={panel}><p>{optional?"Soalan pilihan":"Latihan pengukuhan"} {index%5+1} / 5</p><h2 className="text-xl font-bold">{q.stem}</h2>
       {q.visual&&<Trays {...q.visual}/>}
       <div className="grid gap-2">{q.choices.map((o,i)=><button className={secondary} key={o} type="button" aria-pressed={choice===i} disabled={correct} onClick={()=>B(i)}>{o}</button>)}</div>

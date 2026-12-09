@@ -1,3 +1,4 @@
+import { RecallReveal } from "@/components/lesson/RecallCard";
 import React, { useEffect, useRef, useState } from "react";
 import { markTwenty } from "../../../base44/shared/kenaliTwentyLearning.mjs";
 import KenaliTwentyStory from "./KenaliTwentyStory";
@@ -27,29 +28,6 @@ function Trays({groups,picked=[],mark,labels=false,challenge=false,freeMark=fals
   </div>;
 }
 
-function FlashCard({model,picked,onMark,revealed,onReveal}) {
-  const answerRef=useRef(null);
-  useEffect(()=>{
-    if(revealed) answerRef.current?.focus();
-  },[revealed]);
-  return <div className="max-w-2xl [perspective:1000px]">
-    <div className={"relative grid rounded-xl border-2 border-teal-600 [transform-style:preserve-3d] motion-safe:transition-transform motion-safe:duration-500 "+(revealed?"[transform:rotateY(180deg)]":"")}>
-      <div className="relative col-start-1 row-start-1 rounded-xl bg-white p-3 [backface-visibility:hidden]" aria-hidden={revealed}>
-        {revealed?<Trays groups={model.groups} challenge/>:
-          <Trays groups={model.groups} picked={picked} mark={onMark} challenge freeMark/>}
-      </div>
-      <div className="col-start-1 row-start-1 flex flex-col items-center justify-center gap-3 rounded-xl bg-teal-50 p-4 text-center [backface-visibility:hidden] [transform:rotateY(180deg)]" aria-hidden={!revealed}>
-        {revealed&&<>
-          <p ref={answerRef} tabIndex={-1} className="text-xl font-bold text-teal-950"><strong className="text-3xl">{model.number}</strong> · {model.word}</p>
-          <p>{twentyTotal(model.number)}</p>
-        </>}
-      </div>
-    </div>
-    <button type="button" className={optStyle+" mt-3"} aria-pressed={revealed} onClick={onReveal}>
-      {revealed?"Lihat gambar semula":"Semak jumlah"}
-    </button>
-  </div>;
-}
 
 export default function KenaliTwentyJourney({lesson, preview=true, onCoreComplete}) {
   const get=t=>lesson.blocks.find(b=>b.block_type===t)?.content||{};
@@ -135,13 +113,14 @@ export default function KenaliTwentyJourney({lesson, preview=true, onCoreComplet
           {choice===bridge.correct&&button("Ke Ingat: buka kad imbas",()=>go(4,0,"flash"))}
         </>}
     </>}
-    {stage===4&&current&&<>
-      <p>Kad {index+1} / {flash.length}</p>
-      {!revealed&&<p className="text-lg">{copy.flash}</p>}
-      <FlashCard key={index} model={current} picked={picked}
-        onMark={id=>P(v=>v.includes(id)?v:[...v,id])} revealed={revealed} onReveal={()=>{R(!revealed);voice.play(revealed?"flash":"total-"+current.number)}}/>
-      {revealed&&button(index+1<flash.length?"Kad seterusnya":"Ke Pengukuhan: mula latihan",()=>index+1<flash.length?go(4,index+1,"flash"):go(5,0,"question-0"))}
-    </>}
+    {stage===4&&current&&<RecallReveal title={"Kad "+(index+1)+" daripada "+flash.length}
+      prompt={copy.flash} answer={<><p className="text-xl"><strong className="text-3xl">{current.number}</strong> · {current.word}</p><p>{twentyTotal(current.number)}</p></>}
+      revealed={revealed} toggleLabel="Semak jumlah" retryLabel="Lihat gambar semula"
+      onReveal={()=>{R(!revealed);voice.play(revealed?"flash":"total-"+current.number);}}
+      onNext={()=>index+1<flash.length?go(4,index+1,"flash"):go(5,0,"question-0")}
+      nextLabel={index+1<flash.length?"Kad seterusnya":"Mula pengukuhan"}>
+      <Trays groups={current.groups} picked={picked} mark={revealed?undefined:id=>P(v=>v.includes(id)?v:[...v,id])} challenge freeMark/>
+    </RecallReveal>}
     {stage===5&&(finished?<div role="status"><h3 className="text-xl font-bold">Pengembaraan selesai!</h3><p>{copy.finish}</p></div>:index===5&&!revealed?<><h3 className="text-lg font-bold">Lima latihan selesai!</h3>
       <p>{copy.bonus}</p>
       <div className="flex flex-wrap gap-2">{button("Cuba 5 soalan pilihan",()=>{R(true);voice.play("question-5")})}{button("Tamat pengembaraan",finish)}</div></>:q&&<>
