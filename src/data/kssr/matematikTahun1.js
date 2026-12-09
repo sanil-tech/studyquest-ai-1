@@ -212,7 +212,7 @@ export const KSSR_MATEMATIK_TAHUN_1_LESSONS = [
       imageUrl: imgKebunRambutan,
       text: "Di kebun buah sekolah, Aina memetik 8 biji rambutan manakala adiknya Adam memetik 5 biji rambutan. Cikgu meminta mereka membandingkan bakul siapa yang lebih banyak.",
       helpContinuation: "Mari kita bantu Aina dan Adam memadankan rambutan satu-dengan-satu supaya tahu bakul mana lebih banyak.",
-      dialogue: "Hai {student_name}! Tengok dua bakul rambutan ini. Bakul siapa yang kelihatan lebih penuh?"
+      dialogue: "Hai {student_name}! Tengok dua bakul rambutan ini. Padankan buah satu-satu. Bakul mana ada baki?"
     },
     iCanStatement: "Saya boleh membandingkan dua kumpulan objek dan menyatakan banyak, sedikit, atau sama banyak.",
     cpa: {
@@ -228,7 +228,7 @@ export const KSSR_MATEMATIK_TAHUN_1_LESSONS = [
           bottomCount: 5,
           bottomItem: "rambutan",
           showPairing: false,
-          caption: "Cuba lihat dua baris rambutan di atas — baris manakah yang lebih panjang?"
+          caption: "Padankan satu rambutan Aina dengan satu rambutan Adam. Lihat baris yang ada baki."
         }
       },
       pictorial: {
@@ -277,7 +277,7 @@ export const KSSR_MATEMATIK_TAHUN_1_LESSONS = [
     },
     practice: {
       widget_type: "number_scale",
-      instruction: "Bandingkan 8 biji rambutan Aina dan 5 biji rambutan Adam pada timbangan nombor.",
+      instruction: "Padankan buah dalam kedua-dua bakul. Kemudian pilih kumpulan yang lebih banyak.",
       seed_data: {
         left_val: 8,
         right_val: 5,
@@ -557,12 +557,12 @@ export const KSSR_MATEMATIK_TAHUN_1_LESSONS = [
         type: "number_line_hill",
         start: 20,
         target: 27,
-        showArrow: true,
+        showArrow: false,
         caption: "Kereta mainan Haris berhenti di nombor 27. Stesen 20 atau 30 yang lebih dekat?"
       },
       text: "Kereta mainan Haris berhenti di atas bukit nombor 27. Di sebelah kiri ada stesen 20 dan di sebelah kanan ada stesen 30. Stesen manakah yang paling dekat?",
       helpContinuation: "Mari lihat Bukit Nombor untuk melihat sama ada nombor bergolek ke kiri atau ke kanan!",
-      dialogue: "Hei {student_name}! Tengok kedudukan 27 pada bukit ini — hanya 3 langkah sahaja ke 30!"
+      dialogue: "Tengok kedudukan 27. Kira langkah ke 20 dan ke 30."
     },
     iCanStatement: "Saya boleh membundarkan sebarang nombor dua digit hingga 99 kepada puluh terdekat.",
     cpa: {
@@ -579,7 +579,7 @@ export const KSSR_MATEMATIK_TAHUN_1_LESSONS = [
       },
       pictorial: {
         title: "Bandingkan 23 dan 27 pada Bukit Nombor",
-        explanation: "Digit Sa 0, 1, 2, 3, 4 turun ke puluh bawah (contoh: 23 → 20). Digit Sa 5, 6, 7, 8, 9 naik ke puluh atas (contoh: 27 → 30).",
+        explanation: "23 lebih dekat dengan 20. 27 lebih dekat dengan 30. 25 sama jauh daripada kedua-duanya. Untuk nombor di tengah, pilih puluh yang lebih besar.",
         visual: {
           type: "number_line_hill",
           start: 20,
