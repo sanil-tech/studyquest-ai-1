@@ -4,7 +4,8 @@
 // membolehkan admin memilih mana-mana subtopik matematik terlebih dahulu sebelum menjana kandungan AI 8 blok,
 // menyunting, mempratonton paparan murid, dan menerbitkan terus ke Base44.
 
-import NumberBatchReview,{getBatchNumberKey} from "@/components/admin/NumberBatchReview";
+import NumberChapterReview from "@/components/admin/NumberChapterReview";
+import { numberReviewEntry, NUMBER_LABELS } from "@/lib/numberChapterReview.mjs";
 import React, { useState, useMemo, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import {
@@ -111,6 +112,7 @@ export default function AdminContentStudio() {
   const [studioMode, setStudioMode] = useState("library");
   // Paparan ruang kerja kanan: 'editor' atau 'preview'
   const [workspaceView, setWorkspaceView] = useState("editor");
+  const [showOriginalNumberTools, setShowOriginalNumberTools] = useState(false);
 
   // Pustaka KSSR Matematik mengikut Tahun & Subtopik
   const [libraryYear, setLibraryYear] = useState("Tahun 1");
@@ -176,13 +178,14 @@ export default function AdminContentStudio() {
     [allSubtopicsFlat, selectedSubtopicKey]
   );
 
+  const reviewEntry = studioMode === "library" ? numberReviewEntry(selectedSubtopic) : null;
   // Topik & subtopik ditapis untuk panel Pustaka KSSR
   const filteredTopics = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return mathTopics
       .map((topic) => {
         const subtopics = topic.subtopics.filter((st) => {
-          const hasLesson = !!(st.curated_lesson || generatedBySubtopic[st.key]);
+          const hasLesson = !!(st.curated_lesson || generatedBySubtopic[st.key] || numberReviewEntry(st));
           if (libraryStatusFilter === "ready" && !hasLesson) return false;
           if (libraryStatusFilter === "missing" && hasLesson) return false;
           if (!q) return true;
@@ -224,6 +227,7 @@ export default function AdminContentStudio() {
 
   const handleSelectSubtopic = (st) => {
     setSelectedSubtopicKey(st.key);
+    setShowOriginalNumberTools(false);
     setShowLibraryPrompt(false);
     const cachedDraft = generatedBySubtopic[st.key];
     if (cachedDraft) {
@@ -345,7 +349,7 @@ export default function AdminContentStudio() {
   // Jana semua subtopik yang belum ada kandungan dalam satu topik secara berperingkat
   const handleBatchGenerateTopic = async (topic) => {
     const missing = (topic?.subtopics || []).filter(
-      (st) => !st.curated_lesson && !generatedBySubtopic[st.key]
+      (st) => !st.curated_lesson && !generatedBySubtopic[st.key] && !numberReviewEntry(st)
     );
     if (missing.length === 0 || generatingKey || batchProgress) return;
 
@@ -810,7 +814,7 @@ export default function AdminContentStudio() {
   }
 
   const handlePublishLesson = async () => {
-    if (selectedSubtopic?.year==="Tahun 1" && selectedSubtopic?.topic_name==="Nombor hingga 100" && getBatchNumberKey(selectedSubtopic?.subtopic_name)) {
+    if (reviewEntry && reviewEntry.mode !== "published") {
       toast({title:"Draf semakan sahaja",description:"Skrip belum diluluskan. Tiada audio atau penerbitan dibuat."});
       return;
     }
@@ -1210,7 +1214,7 @@ export default function AdminContentStudio() {
                   filteredTopics.map((topic) => {
                     const expanded = isTopicExpanded(topic.topic_number);
                     const readyInTopic = topic.subtopics.filter(
-                      (st) => !!(st.curated_lesson || generatedBySubtopic[st.key])
+                      (st) => !!(st.curated_lesson || generatedBySubtopic[st.key] || numberReviewEntry(st))
                     ).length;
                     const missingInTopic = topic.subtopics.length - readyInTopic;
 
@@ -1245,12 +1249,13 @@ export default function AdminContentStudio() {
                           <div className="border-t border-[#DEE3D8] divide-y divide-[#E7ECE4] bg-white">
                             {topic.subtopics.map((st) => {
                               const isSelected = selectedSubtopic?.key === st.key;
+                              const chapterEntry = numberReviewEntry(st);
                               const hasGenerated = !!generatedBySubtopic[st.key];
                               const hasCurated = !!st.curated_lesson;
                               const isPublished = !!publishedIds[st.key];
                               const isBusy = generatingKey === st.key;
 
-                              const statusText = isPublished
+                              const statusText = chapterEntry ? NUMBER_LABELS[chapterEntry.mode] : isPublished
                                 ? "Diterbitkan"
                                 : hasGenerated
                                 ? "Draf AI Sedia"
@@ -1283,7 +1288,7 @@ export default function AdminContentStudio() {
                                       SP {st.sp_code} ·{" "}
                                       <span
                                         className={
-                                          isPublished || hasGenerated || hasCurated
+                                          chapterEntry || isPublished || hasGenerated || hasCurated
                                             ? "text-emerald-700 font-semibold"
                                             : "text-[#586D65]"
                                         }
@@ -1293,7 +1298,7 @@ export default function AdminContentStudio() {
                                     </p>
                                   </button>
 
-                                  {!hasCurated && !hasGenerated && (
+                                  {!hasCurated && !hasGenerated && !chapterEntry && (
                                     <button
                                       type="button"
                                       disabled={!!generatingKey}
@@ -1467,7 +1472,11 @@ export default function AdminContentStudio() {
 
         {/* PANEL KANAN: Editor / Pratonton / Persediaan Jana Subtopik Matematik */}
         <section className="lg:col-span-8 space-y-4">
-          {getBatchNumberKey(selectedSubtopic?.subtopic_name)&&selectedSubtopic?.topic_name==="Nombor hingga 100"&&selectedSubtopic?.year==="Tahun 1"&&<NumberBatchReview key={selectedSubtopic.subtopic_name} kind={getBatchNumberKey(selectedSubtopic.subtopic_name)}/> }
+          {reviewEntry && <div className="space-y-3">
+            <button type="button" className="min-h-11 rounded-xl border border-teal-700 px-3 text-sm font-semibold text-teal-950" onClick={()=>setShowOriginalNumberTools(v=>!v)}>{showOriginalNumberTools?"Kembali ke paparan semakan":"Buka alat Studio asal"}</button>
+            {!showOriginalNumberTools && <NumberChapterReview key={selectedSubtopic.key} entry={reviewEntry} subtopic={selectedSubtopic.subtopic_name} legacyLesson={selectedSubtopic.curated_lesson} />}
+          </div>}
+          {(!reviewEntry || showOriginalNumberTools) && <>
           {studioMode === "library" && selectedSubtopic?.year === "Tahun 1" &&
             selectedSubtopic?.subtopic_name?.trim().toLowerCase() === "kenali sifar" && (
               <div className="rounded-xl border border-[#DEE3D8] bg-white px-4 py-3">
@@ -1760,6 +1769,7 @@ export default function AdminContentStudio() {
               )}
             </>
           ) : null}
+          </>}
         </section>
       </main>
     </div>
