@@ -52,3 +52,19 @@ test("number neighbors announce only boards revealed at the current step",()=>{
   assert.match(narrationScript("order:lompat-"+n),new RegExp("Lompat "+word+" petak"));
  }
 });
+
+test("seed pairing narrates the active basket and holds the result until reveal",async()=>{
+ const {markBandingSeed,bandingPairingAudioSlot:slot}=await import("../src/lib/bandingPairing.mjs");
+ let m=[0,0];
+ assert.equal(slot(m,4,6,false),"teroka-0");
+ for(let i=0;i<4;i++){
+   assert.equal(markBandingSeed(m,4,6,1,i),m);
+   m=markBandingSeed(m,4,6,0,i);
+   assert.equal(slot(m,4,6,false),"pasangan-b");
+   m=markBandingSeed(m,4,6,1,i);
+   assert.equal(slot(m,4,6,false),i<3?"pasangan-a":"pasangan-siap");
+ }
+ assert.equal(slot(m,4,6,true),"teroka-0-jawapan");
+ assert.equal(slot(m,4,7,true),null);
+ assert.doesNotMatch(narrationScript("more:pasangan-siap"),/dua benih|lebih banyak/);
+});

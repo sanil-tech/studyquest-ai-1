@@ -48,6 +48,11 @@ export const NUMBER_NARRATION_REPAIRS = Object.freeze({
    "ingat-100-ratus-tempat-soalan":"Apakah tempat bagi digit satu dalam seratus?",
    "ingat-100-ratus-tempat-jawapan":"Digit satu di tempat ratus bernilai seratus.",
  },
+ more:{
+   "pasangan-a":"Ketik benih bergaris biru di Bakul A.",
+   "pasangan-b":"Ketik benih bergaris biru di Bakul B.",
+   "pasangan-siap":"Padanan sudah siap. Ketik Lihat benih tanpa pasangan.",
+ },
  pattern:{
    "misi-akhir":"Isi nombor pada label yang kosong. Pilihan satu: dua puluh tujuh. Pilihan dua: dua puluh sembilan. Pilihan tiga: dua puluh lapan.",
    "misi-akhir-petunjuk":"Cuba lagi. Dari dua puluh dua ke dua puluh empat, naik dua. Ikut langkah yang sama.",

@@ -6,7 +6,7 @@ import MissionStoryFrame from "@/components/lesson/MissionStoryFrame";
 import SukuTrail from "./SukuTrail";
 import SukuWelcome from "./SukuWelcome";
 import { ArrowRight, Check, Hand } from "lucide-react";
-import { bandingPairingState, markBandingSeed } from "@/lib/bandingPairing.mjs";
+import { bandingPairingState, markBandingSeed, bandingPairingAudioSlot } from "@/lib/bandingPairing.mjs";
 import React,{useEffect,useMemo,useRef,useState} from "react";
 import {BANDING_MISSION,BANDING_TITLE} from "../../../base44/shared/lebihKurang.mjs";
 import "./lebihKurangJourney.css";
@@ -20,7 +20,7 @@ function Pairing({a,b,onNext}){
  const {pairs,limit,done,next}=bandingPairingState(marked,a,b);
  const baskets=["A","B"];
  return <div className="lk-section lk-pairing">
-  <ReviewNarration slot={show&&b-a===2?"teroka-0-jawapan":show?null:"teroka-0"}/>
+  <ReviewNarration slot={bandingPairingAudioSlot(marked,a,b,show)}/>
   <div className="lk-pair-steps" aria-label="Urutan membuat satu pasangan">
     {baskets.map((label,side)=><React.Fragment key={label}>
       {side===1&&<ArrowRight aria-hidden="true" className="size-4"/>}
