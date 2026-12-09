@@ -38,6 +38,6 @@ test("all reviewed journeys either reuse the Sifar feedback or hook validated an
  }
  for(const f of ["NumberChapterReview","NumberBatchReview"]){
   const s=readFileSync(new URL("../src/components/admin/"+f+".jsx",import.meta.url),"utf8");
-  assert.match(s,/if\(c===q.answer\)celebration.reward\(\)|if\(correct\)celebration.reward\(\)/,f);
+  assert.match(s,/if\((?:c===q.answer|correct)\)\{setWaitingAudio\(true\);if\(!celebration\.reward\(\(\)=>setWaitingAudio\(false\)\)\)/,f);
  }
 });

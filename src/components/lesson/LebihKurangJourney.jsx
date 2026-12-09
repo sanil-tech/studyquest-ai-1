@@ -1,3 +1,4 @@
+import ReviewNarration,{ReviewNarrationSwitch,reviewQuestionSlot,useReviewAnswerAudio} from "@/components/lesson/ReviewNarration";
 import SukuMissionSuccess from "@/components/lesson/SukuMissionSuccess";
 import { PracticeSoundSwitch, useDraftPracticeCelebration } from "@/components/lesson/PracticeCelebration";
 import { RecallReveal } from "@/components/lesson/RecallCard";
@@ -19,6 +20,7 @@ function Pairing({a,b,onNext}){
  const {pairs,limit,done,next}=bandingPairingState(marked,a,b);
  const baskets=["A","B"];
  return <div className="lk-section lk-pairing">
+  <ReviewNarration slot={show&&b-a===2?"teroka-0-jawapan":show?null:"teroka-0"}/>
   <div className="lk-pair-steps" aria-label="Urutan membuat satu pasangan">
     {baskets.map((label,side)=><React.Fragment key={label}>
       {side===1&&<ArrowRight aria-hidden="true" className="size-4"/>}
@@ -66,6 +68,7 @@ function CompareModels({model,second,onNext}){
  const highlight=phase&&second?"sa":"puluh";
  const aTrays=Math.floor(a/10),bTrays=Math.floor(b/10);
  return <div className="lk-section">
+   <ReviewNarration slot={phase===0?(second?"teroka-2":"teroka-1"):a===(second?53:29)&&b===(second?58:34)?(second?"teroka-2-jawapan":"teroka-1-jawapan"):null}/>
    <p className="lk-prompt">{phase===0?"Bandingkan dulang penuh dahulu.":second?"Lihat benih di luar dulang.":"Lihat semula bilangan dulang penuh."}</p>
    <p>Satu dulang penuh ada 10 benih.</p>
    <div className="lk-baskets"><Quantities n={a} label="Bekalan A" highlight={highlight}/><Quantities n={b} label="Bekalan B" highlight={highlight}/></div>
@@ -80,6 +83,7 @@ function CompareModels({model,second,onNext}){
 function NumberLine({line,onNext}){
  const {a,b,min,max}=line, kecil=Math.min(a,b), besar=Math.max(a,b);
  return <div className="lk-section">
+  <ReviewNarration slot={kecil===46&&besar===47?"teroka-3":null}/>
   <p className="lk-prompt">Lihat dua nombor yang ditanda.</p>
   <figure className="lk-number-figure" aria-label={"Garis nombor "+min+" hingga "+max}>
    <div className="lk-line" style={{"--ticks":max-min+1}}>
@@ -91,13 +95,14 @@ function NumberLine({line,onNext}){
   <button type="button" className={button} onClick={onNext}>Cuba sendiri</button>
  </div>;
 }
-function Question({q,onNext,next,onCorrect}){
+function Question({q,onNext,next,onCorrect,audioIndex,practiceAudio}){
+ const voice=useReviewAnswerAudio();
  const [choice,C]=useState(null),ref=useRef(null);
  const right=q.correctIndex===choice;
  useEffect(()=>{if(right)ref.current?.focus();},[right]);
- return <div className="lk-section"><p className="lk-prompt">{q.instruction}</p>
+ return <div className="lk-section"><ReviewNarration waiting={voice.waiting} slot={practiceAudio?(choice===null?"cuba":right?"cuba-jawapan":"cuba-petunjuk"):reviewQuestionSlot(audioIndex,choice===null?"ask":right?"correct":"retry")}/><p className="lk-prompt">{q.instruction}</p>
  <div className="lk-baskets"><Quantities n={q.a} label="Bekalan A"/><Quantities n={q.b} label="Bekalan B"/></div>
- <div className="sq-choice-row" role="group" aria-label="Pilihan jawapan">{q.options.map((val,i)=><button type="button" key={val} className="lk-option" aria-pressed={i===choice} disabled={right} onClick={()=>{if(right)return;C(i);if(i===q.correctIndex)onCorrect?.();}}>{val}</button>)}</div>
+ <div className="sq-choice-row" role="group" aria-label="Pilihan jawapan">{q.options.map((val,i)=><button type="button" key={val} className="lk-option" aria-pressed={i===choice} disabled={right} onClick={()=>{if(right)return;C(i);if(i===q.correctIndex)voice.reward(onCorrect);}}>{val}</button>)}</div>
  {choice!==null&&<p className="lk-feedback" role="status">{right?"Betul! "+q.explanation:q.hint}</p>}
  {right&&<button type="button" ref={ref} className={button} onClick={onNext}>{next}</button>}</div>;
 }
@@ -113,6 +118,7 @@ export default function LebihKurangJourney({blocks,onMap}){
  <header className="lk-head"><p>Kebun Suku Penyu · Lebih atau Kurang</p><h2 ref={head} tabIndex={-1}>{done?"Misi selesai!":step<0?BANDING_TITLE:step===6?"Ingat":steps[step]}</h2></header>
  <div className="lk-body"><SukuTrail stage={phase} furthest={phase} complete={done||step===5&&index>=5}/>
  <div data-lk-stage={phase} className={isEnding?"lk-stage-finish":"lk-stage"}>
+ <ReviewNarrationSwitch/><ReviewNarration slot={step<0?"sapaan":step===0?"misi":step===6?recall?"ingat-jawapan":"ingat":null}/>
  {step<0&&<SukuWelcome action={<button type="button" className={button} onClick={()=>S(0)}>Mula pengembaraan</button>}>
    Jom ke batas kebun! Suku ada dua bakul benih untuk kita bandingkan.
  </SukuWelcome>}
@@ -120,7 +126,7 @@ export default function LebihKurangJourney({blocks,onMap}){
  {step===1&&<Pairing {...concept.pairing} onNext={()=>S(2)}/>}
  {step===2&&<CompareModels key={part} model={part===0?concept.compare:concept.compareOnes} second={part===1} onNext={()=>part===0?P(1):S(3)}/>}
  {step===3&&<NumberLine line={worked.line} onNext={()=>S(4)}/>}
- {step===4&&<Question q={practice.question} next="Buka kad imbas" onNext={()=>S(6)}/>}
+ {step===4&&<Question practiceAudio q={practice.question} next="Buka kad imbas" onNext={()=>S(6)}/>}
  {step===6&&<RecallReveal prompt="Jika dulang penuh sama banyak, apa yang kita bandingkan seterusnya?"
    answer={<>Bandingkan benih di luar dulang. Itulah bilangan sa. <strong>{concept.compareOnes.a%10} benih kurang daripada {concept.compareOnes.b%10} benih.</strong></>}
    revealed={recall} onReveal={()=>setRecall(v=>!v)} onNext={()=>S(5)}>
@@ -132,8 +138,8 @@ export default function LebihKurangJourney({blocks,onMap}){
     <figcaption>{recall?"Lihat kumpulan benih yang ditanda.":"Lihat kedua-dua bekalan dahulu."}</figcaption>
    </figure>
  </RecallReveal>}
- {step===5&&(done?<SukuMissionSuccess mission="more" onMap={onMap}/>:index===5&&!bonus?<SukuMissionSuccess mission="more" onMap={onMap} onBonus={()=>B(true)}/>:<div className="lk-section"><p className="lk-quiz-count">{index<5?"Latihan utama":"Bonus pilihan"} · Soalan {index%5+1} daripada 5</p><PracticeSoundSwitch celebration={celebration}/><Question key={index} q={q} onCorrect={celebration.reward} next={index===4?"Selesai latihan utama":index===9?"Tamat pengembaraan":"Soalan seterusnya"} onNext={()=>index===9?D(true):I(index+1)}/></div>)}
+ {step===5&&(done?<SukuMissionSuccess mission="more" onMap={onMap}/>:index===5&&!bonus?<SukuMissionSuccess mission="more" onMap={onMap} onBonus={()=>B(true)}/>:<div className="lk-section"><p className="lk-quiz-count">{index<5?"Latihan utama":"Bonus pilihan"} · Soalan {index%5+1} daripada 5</p><PracticeSoundSwitch celebration={celebration}/><Question audioIndex={index} key={index} q={q} onCorrect={celebration.reward} next={index===4?"Selesai latihan utama":index===9?"Tamat pengembaraan":"Soalan seterusnya"} onNext={()=>index===9?D(true):I(index+1)}/></div>)}
  </div>
- <p className="lk-foot">Pratonton sahaja. Tiada TP, syiling atau XP. Narasi Suku belum dijana.</p>
+ <p className="lk-foot">Pratonton sahaja. Tiada TP, syiling atau XP.</p>
  </div></section>;
 }

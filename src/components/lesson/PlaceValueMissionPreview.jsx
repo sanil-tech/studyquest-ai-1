@@ -1,3 +1,4 @@
+import ReviewNarration,{ReviewNarrationSwitch,reviewQuestionSlot,useReviewAnswerAudio} from "@/components/lesson/ReviewNarration";
 import SukuMissionSuccess from "@/components/lesson/SukuMissionSuccess";
 import { PracticeSoundSwitch, useDraftPracticeCelebration } from "@/components/lesson/PracticeCelebration";
 import { RecallCard } from "@/components/lesson/RecallCard";
@@ -64,17 +65,19 @@ function PlaceBreakdown({number, focus=""}) {
   </div>;
 }
 
-function Prompt({question,next,nextLabel="Seterusnya",onCorrect}) {
+function Prompt({question,next,nextLabel="Seterusnya",onCorrect,audioIndex}) {
+  const voice=useReviewAnswerAudio();
   const [answer,setAnswer]=useState("");
   const correct=answer===question.answer;
   const askPlace=question.kind==="tempat";
   return <div className="space-y-4">
+    <ReviewNarration slot={reviewQuestionSlot(audioIndex,!answer?"ask":correct?"correct":"retry")} waiting={voice.waiting}/>
     <div className="rounded-2xl bg-emerald-50 p-4">
       <p className="mb-3 text-lg font-extrabold">{question.prompt}</p>
       <Tiles number={question.number} markedPlace={question.place} labels={false}/>
     </div>
     <div className="sq-choice-row" role="group" aria-label={askPlace?"Pilih nama tempat":"Pilih nilai"}>
-      {question.options.map(v=><button key={v} type="button" disabled={correct} onClick={()=>{if(correct)return;setAnswer(v);if(v===question.answer)onCorrect?.();}} className={tile+" "+(answer===v?(correct?"border-emerald-700 bg-emerald-100 text-emerald-950":"border-amber-600 bg-amber-50 text-amber-950"):"border-slate-300 bg-white text-slate-900 hover:bg-slate-50")}>{v}</button>)}
+      {question.options.map(v=><button key={v} type="button" disabled={correct} onClick={()=>{if(correct)return;setAnswer(v);if(v===question.answer)voice.reward(onCorrect);}} className={tile+" "+(answer===v?(correct?"border-emerald-700 bg-emerald-100 text-emerald-950":"border-amber-600 bg-amber-50 text-amber-950"):"border-slate-300 bg-white text-slate-900 hover:bg-slate-50")}>{v}</button>)}
     </div>
     {answer&&<p role="status" className="rounded-xl bg-slate-50 px-3 py-2">{correct?`Betul! ${question.feedback}`:question.hint}</p>}
     {correct&&next&&<button className={button} onClick={next}>{nextLabel}</button>}
@@ -146,6 +149,7 @@ export default function PlaceValueMissionPreview({ plan, onMap }) {
 
     </header>
     <div className="space-y-5 p-4 sm:p-6"><SukuTrail stage={phases[stage]} furthest={phases[stage]} complete={done||stage===5&&(question>=5||extra)}/>
+      <ReviewNarrationSwitch/><ReviewNarration slot={stage===0?"misi":stage===1?["teroka-puluh-sa","teroka-digit-puluh","teroka-digit-sa"][tour]:stage===2&&!placed?"cuba":stage===3?["teroka-sifar","teroka-seratus"][edge]:stage===4&&flash===0?"ingat":null}/>
       {stage===0&&<MissionStoryFrame src={storyArt} alt="Suku Penyu menunjuk benih. Empat dulang penuh di kiri, enam benih di luar di kanan, dan dua label kosong di hadapan." width={1536} height={1024} />}
       <p className="flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm font-semibold"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-amber-800" aria-hidden="true"/>{narrate}</p>
       {stage===0&&<button className={button+" inline-flex items-center gap-2"} onClick={go}>Mula pengembaraan <ArrowRight className="h-4 w-4" aria-hidden="true"/></button>}
@@ -177,7 +181,7 @@ export default function PlaceValueMissionPreview({ plan, onMap }) {
       {stage===5&&(
         done?<SukuMissionSuccess mission="place" onMap={onMap}/>:
         !activeQuestion?<SukuMissionSuccess mission="place" onMap={onMap} onBonus={()=>{setExtra(true);setQuestion(0);}}/>:
-        <div className="space-y-3"><p className="text-sm font-bold">{extra?"Pilihan":"Teras"} · Soalan {question+1} daripada 5</p><PracticeSoundSwitch celebration={celebration}/><Prompt key={`${extra}-${question}`} question={activeQuestion} onCorrect={celebration.reward} next={()=>extra&&question===4?setDone(true):setQuestion(i=>i+1)} nextLabel={question===4?(extra?"Tamat misi":"Selesai latihan teras"):"Soalan seterusnya"}/></div>
+        <div className="space-y-3"><p className="text-sm font-bold">{extra?"Pilihan":"Teras"} · Soalan {question+1} daripada 5</p><PracticeSoundSwitch celebration={celebration}/><Prompt audioIndex={(extra?5:0)+question} key={`${extra}-${question}`} question={activeQuestion} onCorrect={celebration.reward} next={()=>extra&&question===4?setDone(true):setQuestion(i=>i+1)} nextLabel={question===4?(extra?"Tamat misi":"Selesai latihan teras"):"Soalan seterusnya"}/></div>
       )}
       <details className="rounded-xl border border-slate-200 bg-white p-3 text-sm">
         <summary className="cursor-pointer font-bold">Pelan AI untuk semakan</summary>

@@ -24,3 +24,16 @@ export default function ReviewNarration({slot,waiting=false}){
    {failure===slot&&<button type="button" className={smallButton} onClick={()=>player.current?.play().then(()=>setFailure(null)).catch(()=>setFailure(slot))}>Dengar bacaan Suku</button>}
  </>;
 }
+
+export function useReviewAnswerAudio(){
+ const [waiting,setWaiting]=useState(false);
+ function reward(onCorrect){
+   if(!onCorrect)return;
+   setWaiting(true);
+   if(!onCorrect(()=>setWaiting(false)))setWaiting(false);
+ }
+ return {waiting,reward};
+}
+export function reviewQuestionSlot(index,result){
+ return Number.isInteger(index)&&index>=0?(result==="correct"?"jawapan-":result==="retry"?"petunjuk-":"soalan-")+index:null;
+}

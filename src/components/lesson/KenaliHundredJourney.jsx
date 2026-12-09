@@ -1,3 +1,4 @@
+import ReviewNarration,{ReviewNarrationSwitch,reviewQuestionSlot,useReviewAnswerAudio} from "@/components/lesson/ReviewNarration";
 import SukuMissionSuccess from "@/components/lesson/SukuMissionSuccess";
 import { PracticeSoundSwitch, useDraftPracticeCelebration } from "@/components/lesson/PracticeCelebration";
 import { RecallReveal } from "@/components/lesson/RecallCard";
@@ -41,7 +42,7 @@ function Board({trays,loose,interactive=false,trayCount=0,seedCount=0,onTray,onS
 }
 function OneTrayIntro({onNext}){
   return <div className="space-y-3">
-    <p className="text-lg font-bold">Lihat satu dulang penuh.</p>
+    <ReviewNarration slot="teroka-0"/><p className="text-lg font-bold">Lihat satu dulang penuh.</p>
     <figure className="kh-model rounded-2xl border border-amber-200 bg-amber-50 p-3" aria-label="Dulang sepuluh ruang. Satu benih dalam setiap ruang.">
       <div className="kh-model-tray">
         {[0,1].map(row=><div className="kh-model-row" key={row}>
@@ -63,6 +64,7 @@ function CountAlong({number,onNext}){
   const [trays,T]=useState(0),[loose,L]=useState(0),[hint,H]=useState("");
   const total=trays*10+loose, all=trays===m.trays&&loose===m.loose;
   return <div className="space-y-3">
+    <ReviewNarration slot={total?"bilang-"+total:"teroka-dulang"}/>
     <p>{trays<m.trays?"Ketik dulang yang bertanda anak panah. Bilang sepuluh-sepuluh.":!all?"Sekarang ketik benih yang bertanda anak panah. Bilang satu-satu.":"Bagus! Cuba sebut nombor ini."}</p>
     <Board {...m} interactive trayCount={trays} seedCount={loose} onTray={i=>{if(i===trays){T(i+1);H("");}else if(i>trays)H("Ketik dulu dulang yang bertanda anak panah.");}} onSeed={i=>{if(trays!==m.trays){H("Kira semua dulang penuh dahulu.");return;}if(i===loose){L(i+1);H("");}else if(i>loose)H("Ketik dulu benih yang bertanda anak panah.");}}/>
     <div className="rounded-xl bg-emerald-50 p-3" role="status">
@@ -77,6 +79,7 @@ function Regroup({onNext}){
   const {before,after}=regroupNinetyNine();
   const diagram=phase===2?after:{trays:before.trays,loose:before.loose+(phase===1?1:0)};
   return <div className="space-y-3">
+    <ReviewNarration slot={["teroka-99","teroka-tambah","teroka-100"][phase]}/>
     <p>{["Ada sembilan dulang penuh dan sembilan benih di luar. Semuanya 99.","Satu benih tadi menjadikan jumlahnya 100. Sekarang masukkan 10 benih di luar ke dalam satu dulang kosong.","Kini ada sepuluh dulang penuh. Jumlah masih 100. Kita hanya pindahkan benih, bukan tambah lagi. Sebut: seratus."][phase]}</p>
     <Board {...diagram} reserveSeedSpace={phase===0} highlightSeed={phase===1?before.loose:-1} highlightTray={phase===2?after.trays-1:-1}/>
     {phase>0&&<p className="kh-legend"><span aria-hidden="true"/>{phase===1?"Garis biru: benih yang baru ditambah.":"Garis biru: dulang baharu yang diisi."}</p>}
@@ -87,12 +90,14 @@ function Regroup({onNext}){
     <button type="button" className={main} onClick={phase===2?onNext:()=>P(phase+1)}>{["Tambah 1 biji benih","Isi satu dulang baharu","Cuba sendiri"][phase]}</button>
   </div>;
 }
-function PickNumber({q,onNext,nextLabel,onCorrect}){
+function PickNumber({q,onNext,nextLabel,onCorrect,audioIndex}){
+  const voice=useReviewAnswerAudio();
   const [selected,S]=useState(null);
   const correct=selected===q.correctIndex;
   return <div className="space-y-3">
+    <ReviewNarration slot={reviewQuestionSlot(audioIndex,selected===null?"ask":correct?"correct":"retry")} waiting={voice.waiting}/>
     <p className="font-semibold">{q.instruction}</p><Board {...q}/>
-    <div className="sq-choice-row" role="group" aria-label="Pilihan jawapan">{q.options.map((o,i)=><button key={o} type="button" className={selected===i&&correct?main:soft} disabled={correct} onClick={()=>{if(correct)return;S(i);if(i===q.correctIndex)onCorrect?.();}}>{o}</button>)}</div>
+    <div className="sq-choice-row" role="group" aria-label="Pilihan jawapan">{q.options.map((o,i)=><button key={o} type="button" className={selected===i&&correct?main:soft} disabled={correct} onClick={()=>{if(correct)return;S(i);if(i===q.correctIndex)voice.reward(onCorrect);}}>{o}</button>)}</div>
     <p role="status" className="min-h-6">{selected!==null&&(correct?"Betul! "+q.number+" ialah "+q.word+".":q.hint)}</p>
     {correct&&<button className={main} onClick={onNext}>{nextLabel}</button>}
   </div>;
@@ -130,6 +135,7 @@ export default function KenaliHundredJourney({plan,onMap}){
       <h2 tabIndex={-1} ref={h} className="text-2xl font-extrabold">{done?"Misi selesai!":step<0?"Bekalan Benih Suku Penyu":stages[step]}</h2>
     </header>
     <div className="space-y-3 p-4"><SukuTrail stage={phase} furthest={phase} complete={done||step===5&&index>=5}/>
+      <ReviewNarrationSwitch/><ReviewNarration slot={step<0?"sapaan":step===0?"misi":null}/>
       {step<0&&<SukuWelcome action={<button type="button" className={main} onClick={()=>go(0)}>Mula pengembaraan</button>}>
         Jom ke kebun! Suku dah bawa benih untuk ditanam.
       </SukuWelcome>}
@@ -143,8 +149,8 @@ export default function KenaliHundredJourney({plan,onMap}){
       {step===4&&<><p>Kad {index+1} daripada {flash.length}</p><Flash key={index} number={flash[index]} last={index===flash.length-1} onNext={()=>index===flash.length-1?go(5):go(4,index+1)}/></>}
       {step===5&&(done?<SukuMissionSuccess mission="hundred" onMap={onMap}/>:index===5&&!optional?
         <SukuMissionSuccess mission="hundred" onMap={onMap} onBonus={()=>O(true)}/>:
-        <><p>{index<5?"Latihan":"Pilihan"} · Soalan {index%5+1} daripada 5</p><PracticeSoundSwitch celebration={celebration}/><PickNumber key={index} q={questions[index]} onCorrect={celebration.reward} onNext={()=>index===9?D(true):I(index+1)} nextLabel={index===9?"Tamat pengembaraan":index===4?"Selesai lima latihan":"Soalan seterusnya"}/></>)}
-      <p className="border-t border-emerald-100 pt-2 text-sm text-slate-700">Pratonton sahaja. Tiada rekod TP, syiling atau XP. Narasi Suku belum dijana.</p>
+        <><p>{index<5?"Latihan":"Pilihan"} · Soalan {index%5+1} daripada 5</p><PracticeSoundSwitch celebration={celebration}/><PickNumber audioIndex={index} key={index} q={questions[index]} onCorrect={celebration.reward} onNext={()=>index===9?D(true):I(index+1)} nextLabel={index===9?"Tamat pengembaraan":index===4?"Selesai lima latihan":"Soalan seterusnya"}/></>)}
+      <p className="border-t border-emerald-100 pt-2 text-sm text-slate-700">Pratonton sahaja. Tiada rekod TP, syiling atau XP.</p>
     </div>
   </section>;
 }

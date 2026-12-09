@@ -1,3 +1,4 @@
+import ReviewNarration,{ReviewNarrationSwitch,reviewQuestionSlot,useReviewAnswerAudio} from "@/components/lesson/ReviewNarration";
 import SukuMissionSuccess from "@/components/lesson/SukuMissionSuccess";
 import { PracticeSoundSwitch, useDraftPracticeCelebration } from "@/components/lesson/PracticeCelebration";
 import { RecallCard } from "@/components/lesson/RecallCard";
@@ -14,6 +15,7 @@ import { patternDraft, patternQuestions, patternCore, patternBonus } from "../..
 const button="min-h-12 rounded-xl border-2 border-transparent bg-emerald-900 px-4 py-2 font-bold text-white hover:bg-emerald-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-900";
 const slot="inline-flex min-h-12 min-w-12 items-center justify-center rounded-lg border-2 px-2 text-xl font-black tabular-nums";
 const getQuestion=id=>patternQuestions.find(q=>q.id===id);
+const audioQuestionIds=[...patternQuestions.filter(q=>q.id.startsWith("guided-")),...patternCore,...patternBonus].map(q=>q.id);
 const missionQuestion=getQuestion("guided-step");
 function Signs({values, continuous=false}){
   return <ol className={continuous?"mx-auto grid w-full max-w-md grid-cols-5 gap-1 sm:gap-2":"flex flex-wrap justify-center gap-2"} aria-label="Papan tanda nombor">{values.map((v,i)=>
@@ -49,9 +51,11 @@ function NumberGrid({values}){
 function Task({q,next,label,onCorrect}){
   const [answer,setAnswer]=useState(null);
   const correct=answer===q.answer;
+  const voice=useReviewAnswerAudio();
   return <section className="space-y-3">
+    <ReviewNarration slot={reviewQuestionSlot(audioQuestionIds.indexOf(q.id),correct?"correct":answer!==null?"retry":"ask")} waiting={voice.waiting}/>
     <p className="text-lg font-bold">{q.prompt}</p><Signs values={correct?q.terms:q.shown} continuous={q.id==="guided-step"}/>
-    <div className="sq-choice-row" role="group" aria-label="Pilihan jawapan">{q.options.map(v=><button type="button" key={v} onClick={()=>{if(correct)return;setAnswer(v);if(v===q.answer)onCorrect?.();}} disabled={correct} className={button}>{v}</button>)}</div>
+    <div className="sq-choice-row" role="group" aria-label="Pilihan jawapan">{q.options.map(v=><button type="button" key={v} onClick={()=>{if(correct)return;setAnswer(v);if(v===q.answer)voice.reward(onCorrect);}} disabled={correct} className={button}>{v}</button>)}</div>
     {answer!==null&&<p role="status" className="rounded-xl bg-emerald-50 p-3">{correct?"Betul! "+q.explanation:q.hint}</p>}
     {correct&&<button type="button" className={button} onClick={next}>{label}</button>}
   </section>;
@@ -59,6 +63,7 @@ function Task({q,next,label,onCorrect}){
 function Flash({q,next,label}){
   const [shown,setShown]=useState(false);
   if(q.rule.step) return <RecallCard title="Cari pola">
+    <ReviewNarration slot={q.id+(shown?"-belakang":"-hadapan")}/>
     <p className="text-lg font-bold">Naik atau turun berapa langkah?</p>
     <PatternNumberLine values={q.terms} showSteps={shown}/>
     {shown&&<p role="status" className="rounded-xl bg-emerald-50 p-3 font-semibold">{q.explanation}</p>}
@@ -68,6 +73,7 @@ function Flash({q,next,label}){
     </div>
   </RecallCard>;
   return <RecallCard title="Cari pola">
+    <ReviewNarration slot={q.id+(shown?"-belakang":"-hadapan")}/>
     <button type="button" onClick={()=>setShown(v=>!v)} aria-pressed={shown} className="block min-h-32 w-full rounded-xl border-2 border-emerald-700 bg-white p-4 text-left text-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">
       <span className="block font-bold">{shown?q.explanation:q.prompt}</span>
       {!shown&&<span className="my-3 block font-black text-emerald-950">{q.shown.join(" · ")}</span>}
@@ -106,6 +112,7 @@ export default function PolaNomborDraftPreview({onMap}){
       <h2 className="text-3xl font-black">{patternDraft.title}</h2>
     </header>
     <div className="space-y-4 p-4 sm:p-6"><SukuTrail stage={phase} furthest={phase} complete={missionSolved&&(atMissionEnd||bonus||stage===7)}/>
+      <ReviewNarrationSwitch/><ReviewNarration slot={stage<0?"sapaan":stage===0?"misi":stage>=1&&stage<=3?"teroka-"+(stage-1):atMissionEnd&&!missionSolved?"soalan-1":null}/>
       {stage<0&&<SukuWelcome action={<button type="button" className={button} onClick={go}>Mula pengembaraan</button>}>{patternDraft.greeting}</SukuWelcome>}
       {lesson&&!atMissionEnd&&<h3 className="text-xl font-black">{lesson.title}</h3>}
       {stage===0&&<>
@@ -122,7 +129,7 @@ export default function PolaNomborDraftPreview({onMap}){
       {stage===4&&<><Task key={index} q={getQuestion(lesson.questionIds[index])} next={()=>advance(2)} label={index===0?"Lihat label batas":"Imbas kembali"}/></>}
       {stage===5&&<><p>Kad {index+1} daripada 2.</p><Flash key={index} q={getQuestion(lesson.questionIds[index])} next={()=>advance(2)} label={index===0?"Kad seterusnya":"Mula latihan pengukuhan"}/></>}
       {stage===6&&(q?<><p>{bonus?"Pilihan":"Teras"} · Soalan {index+1} daripada 5</p><PracticeSoundSwitch celebration={celebration}/><Task key={q.id} q={q} onCorrect={celebration.reward} next={()=>bonus&&index===4?go():setIndex(i=>i+1)} label={index===4?(bonus?"Tamat misi":"Isi label terakhir"):"Soalan seterusnya"}/></>:
-        atMissionEnd&&!missionSolved?<PatternMissionChoice solution={missionQuestion.answer} choices={[27,29,28]} onSolved={()=>{celebration.reward();setMissionSolved(true);}}>
+        atMissionEnd&&!missionSolved?<PatternMissionChoice solution={missionQuestion.answer} choices={[27,29,28]} onSolved={()=>{if(!celebration.reward(()=>setMissionSolved(true)))setMissionSolved(true);}}>
           <MissionStoryFrame><StoryIllustration highlightBlank/></MissionStoryFrame>
         </PatternMissionChoice>:missionSolved&&<div ref={successHeading} tabIndex={-1} className="outline-none">
           <SukuMissionSuccess mission="pattern" onMap={onMap} onBonus={()=>{setBonus(true);setIndex(0);}}/>

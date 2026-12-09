@@ -1,3 +1,4 @@
+import ReviewNarration,{ReviewNarrationSwitch,reviewQuestionSlot,useReviewAnswerAudio} from "@/components/lesson/ReviewNarration";
 import SukuMissionSuccess from "@/components/lesson/SukuMissionSuccess";
 import { PracticeSoundSwitch, useDraftPracticeCelebration } from "@/components/lesson/PracticeCelebration";
 import { RecallReveal } from "@/components/lesson/RecallCard";
@@ -44,12 +45,14 @@ function JumpDiagram({n,up,down}){
  <p className="text-sm">Atas: menaik ke kanan. Bawah: menurun ke kiri.</p>
  </figure>;
 }
-function Question({q,next,lastLabel,onCorrect}){
+function Question({q,next,lastLabel,onCorrect,audioIndex}){
+ const voice=useReviewAnswerAudio();
  const [chosen,C]=useState([]),[wrong,W]=useState(false);
  const sorted=q.kind==="sort",length=sorted?q.answer.length:1,done=chosen.length===length;
- const pick=n=>{if(done)return;const expected=sorted?q.answer[chosen.length]:q.answer;if(n===expected){C([...chosen,n]);W(false);if(chosen.length+1===length)onCorrect?.();}else W(true);};
+ const pick=n=>{if(done)return;const expected=sorted?q.answer[chosen.length]:q.answer;if(n===expected){C([...chosen,n]);W(false);if(chosen.length+1===length)voice.reward(onCorrect);}else W(true);};
  const values=sorted?Array.from({length},(_,i)=>chosen[i]):q.sequence.map((n,i)=>i===q.gapAt?chosen[0]:n);
  return <div className={panel}>
+ <ReviewNarration slot={reviewQuestionSlot(audioIndex,done?"correct":wrong?"retry":"ask")} waiting={voice.waiting}/>
  <p className="text-xl font-bold leading-snug">{q.prompt}</p>
  <Signs values={values} caption={sorted?"Tanda yang kamu susun":"Cari papan yang hilang"} pointer={done?undefined:sorted?chosen.length:q.gapAt}/>
  <div className="sq-choice-row sq-choice-row--numbers" role="group" aria-label="Pilihan nombor">{q.choices.map(n=><button type="button" className={tile} key={n} disabled={done||chosen.includes(n)} onClick={()=>pick(n)}>{n}</button>)}</div>
@@ -68,16 +71,17 @@ export default function SusunanNomborPreview({onMap}){
  <h2 className="text-xl font-bold leading-tight sm:text-3xl">{step===7?"Misi selesai!":step===0?susunan.title:step===8?"Ingat":stages[step]}</h2>
  </header>
  <SukuTrail stage={phase} furthest={phase} complete={step>=5&&step<=7}/>
+ <ReviewNarrationSwitch/><ReviewNarration slot={step===0?"misi":step===2?"teroka-1":step===3&&!practice&&model===1?"teroka-2":null}/>
  {step===0&&<><MissionStoryFrame src={missionIllustration} width={1200} height={800} alt="Papan kayu 29 di kiri dan 31 di kanan. Suku Penyu memegang papan tanpa nombor di atas ruang kosong di antara kedua-duanya."/><div className={panel}><div><h3 className="font-bold">Cerita permulaan</h3><p>{susunan.story}</p></div><div><h3 className="font-bold">Misi kamu</h3><p className="text-lg font-semibold">“{susunan.mission}”</p></div><button type="button" className={action} onClick={()=>S(1)}>Mula pengembaraan</button></div></>}
- {step===1&&<><div className="grid gap-2 sm:grid-cols-2"><Signs values={[14,15,16]} caption="Menaik: kecil ke besar"/><Signs values={[16,15,14]} tone="gold" caption="Menurun: besar ke kecil"/></div><Question key="demo-1" q={demo[0]} next={()=>S(2)} lastLabel="Cari nombor jiran"/></>}
+ {step===1&&<><div className="grid gap-2 sm:grid-cols-2"><Signs values={[14,15,16]} caption="Menaik: kecil ke besar"/><Signs values={[16,15,14]} tone="gold" caption="Menurun: besar ke kecil"/></div><Question key="demo-1" audioIndex={0} q={demo[0]} next={()=>S(2)} lastLabel="Cari nombor jiran"/></>}
  {step===2&&<NumberNeighborsCard onNext={()=>S(3)}/>}
  {step===3&&!practice&&<div className={panel}><p>Lihat satu jenis lompatan pada satu masa.</p><div className="sq-choice-row" role="group" aria-label="Pilih saiz lompatan">{susunan.stages[2].models.slice(0,4).map(([size],i)=><button type="button" key={size} className={tile} aria-pressed={i===model} style={i===model?{backgroundColor:"#a7f3d0"}:undefined} onClick={()=>M(i)}>{size} petak</button>)}</div><JumpDiagram n={n} up={up} down={down}/><button type="button" className={action} onClick={()=>R(true)}>Cuba satu lompatan</button></div>}
- {step===3&&practice&&<Question key="demo-2" q={demo[1]} next={()=>S(8)} lastLabel="Buka kad imbas"/>}
+ {step===3&&practice&&<Question key="demo-2" audioIndex={1} q={demo[1]} next={()=>S(8)} lastLabel="Buka kad imbas"/>}
  {step===8&&<RecallReveal prompt="Nombor manakah yang betul-betul sebelum 30?" answer="29 betul-betul sebelum 30. Lihat papan di sebelah kiri 30." revealed={hint} onReveal={()=>H(v=>!v)} onNext={()=>S(4)}><NumberNeighborsRecall revealed={hint}/></RecallReveal>}
- {step===4&&<><p className="font-bold">Latihan {index+1} daripada 5</p><PracticeSoundSwitch celebration={celebration}/><Question key={core[index].id} q={core[index]} onCorrect={celebration.reward} next={()=>index===4?(I(0),S(5)):I(index+1)}/></>}
+ {step===4&&<><p className="font-bold">Latihan {index+1} daripada 5</p><PracticeSoundSwitch celebration={celebration}/><Question key={core[index].id} audioIndex={index+2} q={core[index]} onCorrect={celebration.reward} next={()=>index===4?(I(0),S(5)):I(index+1)}/></>}
  {step===5&&<SukuMissionSuccess mission="order" onMap={onMap} onBonus={()=>S(6)}/>}
- {step===6&&<><p className="font-bold">Soalan pilihan {index+1} daripada 5</p>{index===2&&<JumpDiagram n={4} up={susunan.stages[2].models[4][1]} down={susunan.stages[2].models[4][2]}/>}<PracticeSoundSwitch celebration={celebration}/><Question key={bonus[index].id} q={bonus[index]} onCorrect={celebration.reward} next={()=>index===4?S(7):I(index+1)}/></>}
+ {step===6&&<><p className="font-bold">Soalan pilihan {index+1} daripada 5</p>{index===2&&<JumpDiagram n={4} up={susunan.stages[2].models[4][1]} down={susunan.stages[2].models[4][2]}/>}<PracticeSoundSwitch celebration={celebration}/><Question key={bonus[index].id} audioIndex={index+7} q={bonus[index]} onCorrect={celebration.reward} next={()=>index===4?S(7):I(index+1)}/></>}
  {step===7&&<SukuMissionSuccess mission="order" onMap={onMap}/>}
- <p className="text-sm">Pratonton draf · Narasi Suku belum dijana · Tiada TP, XP atau syiling</p>
+ <p className="text-sm">Pratonton draf · Tiada TP, XP atau syiling</p>
  </section>;
 }

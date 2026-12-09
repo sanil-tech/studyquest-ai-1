@@ -1,3 +1,4 @@
+import ReviewNarration,{ReviewNarrationSwitch,useReviewAnswerAudio} from "@/components/lesson/ReviewNarration";
 import SukuMissionSuccess from "@/components/lesson/SukuMissionSuccess";
 import { PracticeSoundSwitch, useDraftPracticeCelebration } from "@/components/lesson/PracticeCelebration";
 import { RecallReveal } from "@/components/lesson/RecallCard";
@@ -78,6 +79,7 @@ function KitKrafFinal({onComplete}) {
   const [counted, setCounted]=useState(false);
   const reasonable=guess===ANGGARAN_FINAL.suggested;
   return <section className={panel} aria-labelledby="kit-kraf-final">
+    <ReviewNarration slot={counted?"final-count":reasonable?"final-feedback":guess!==null?"final-hint":"final-ask"}/>
     <div className="text-center">
       <p className="text-sm font-bold text-emerald-900">Misi terakhir</p>
       <h2 id="kit-kraf-final" className="text-xl font-extrabold">Isi kit kraf</h2>
@@ -113,6 +115,7 @@ export default function KenaliAnggaranDraftPreview({onMap}){
   const q=ANGGARAN_QUESTIONS[index];
   const flash=ANGGARAN_FLASH[card];
   const correct=choice===q.correct;
+  const voice=useReviewAnswerAudio();
   const check=(event)=>{event.preventDefault();M(reviewAnggaranPractice(raw))};
   function moveQuestion(){
     if(index===4||index===9){S(index===4?6:7);return}
@@ -125,6 +128,7 @@ export default function KenaliAnggaranDraftPreview({onMap}){
       <p ref={focus} tabIndex={-1} className="sr-only">Peringkat {phase+1} daripada 5</p>
     </header>
     <SukuTrail stage={phase} furthest={phase} complete={finalDone}/>
+    <ReviewNarrationSwitch/><ReviewNarration waiting={stage===5&&voice.waiting} slot={stage<0?"greeting":stage===0?"mission":stage===2?ANGGARAN_STEPS[step].id:stage===3?(revealed?"practiceReveal":mark?null:"practice"):stage===4?flash.id+(revealed?"-back":"-front"):stage===5?q.id+(choice===null?"-ask":correct?"-feedback":"-hint"):null}/>
     {stage<0&&<SukuWelcome action={<button type="button" className={primary} onClick={()=>S(0)}>Mula pengembaraan</button>}>{ANGGARAN_STORY.greeting}</SukuWelcome>}
     {stage===0&&<section className={panel} aria-label="Misi Kit Kraf">
       <MissionStoryFrame src={storyArt} width={1200} height={800}
@@ -163,12 +167,12 @@ export default function KenaliAnggaranDraftPreview({onMap}){
     </RecallReveal>}
     {stage===5&&<section className={panel}><p>{optional?"Soalan pilihan":"Latihan pengukuhan"} {index%5+1} / 5</p><h2 className="text-xl font-bold">{q.stem}</h2><PracticeSoundSwitch celebration={celebration}/>
       {q.visual&&<Trays {...q.visual}/>}
-      <div className="sq-choice-stack" role="group" aria-label="Pilihan jawapan">{q.choices.map((o,i)=><button className={secondary} key={o} type="button" aria-pressed={choice===i} disabled={correct} onClick={()=>{if(correct)return;B(i);if(i===q.correct)celebration.reward();}}>{o}</button>)}</div>
+      <div className="sq-choice-stack" role="group" aria-label="Pilihan jawapan">{q.choices.map((o,i)=><button className={secondary} key={o} type="button" aria-pressed={choice===i} disabled={correct} onClick={()=>{if(correct)return;B(i);if(i===q.correct)voice.reward(celebration.reward);}}>{o}</button>)}</div>
       {choice!==null&&<p role="status">{correct?q.feedback:q.hint}</p>}
       {correct&&<button type="button" className={primary} onClick={moveQuestion}>{index===4?"Ke misi terakhir":"Teruskan"}</button>}</section>}
-    {stage===6&&!finalDone&&<KitKrafFinal onComplete={()=>{celebration.reward();setFinalDone(true)}}/>}
+    {stage===6&&!finalDone&&<KitKrafFinal onComplete={()=>{if(!celebration.reward(()=>setFinalDone(true)))setFinalDone(true)}}/>}
     {stage===6&&finalDone&&<SukuMissionSuccess mission="estimate" onMap={onMap} onBonus={()=>{O(true);I(5);B(null);S(5)}}/>}
     {stage===7&&finalDone&&<SukuMissionSuccess mission="estimate" onMap={onMap}/>}
-    <footer className="text-xs text-[#345346]">Draf ujian. Skrip Leda belum dirakam/dijana. Tiada rekod murid atau penerbitan.</footer>
+    <footer className="text-xs text-[#345346]">Draf ujian. Tiada rekod murid atau penerbitan.</footer>
   </section>;
 }
