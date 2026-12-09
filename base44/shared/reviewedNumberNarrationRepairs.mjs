@@ -1,5 +1,19 @@
 // Deliberate gaps identified in the pupil review. Existing script keys stay immutable.
 export const NUMBER_NARRATION_REPAIRS = Object.freeze({
+ place:{
+   "cuba-label-32-siap":"Betul! Tiga di tempat puluh. Dua di tempat sa.",
+   "cuba-nilai-32-soalan":"Berapakah nilai digit tiga dalam tiga puluh dua? Pilihan jawapan: tiga, tiga puluh, dua.",
+   "cuba-nilai-32-petunjuk":"Lihat digit yang bergaris. Adakah tempatnya mewakili kumpulan sepuluh atau satu-satu?",
+   "cuba-nilai-32-jawapan":"Digit tiga di tempat puluh bernilai tiga puluh.",
+   "ingat-46-puluh-tempat-soalan":"Lihat digit yang bergaris. Apakah tempat bagi digit empat dalam empat puluh enam? Fikir dahulu, kemudian selak kad.",
+   "ingat-46-puluh-tempat-jawapan":"Digit empat di tempat puluh bernilai empat puluh.",
+   "ingat-32-sa-nilai-soalan":"Berapakah nilai digit dua dalam tiga puluh dua?",
+   "ingat-32-sa-nilai-jawapan":"Digit dua di tempat sa bernilai dua.",
+   "ingat-60-sa-nilai-soalan":"Berapakah nilai digit sifar dalam enam puluh?",
+   "ingat-60-sa-nilai-jawapan":"Digit sifar di tempat sa bernilai sifar.",
+   "ingat-100-ratus-tempat-soalan":"Apakah tempat bagi digit satu dalam seratus?",
+   "ingat-100-ratus-tempat-jawapan":"Digit satu di tempat ratus bernilai seratus.",
+ },
  pattern:{
    "misi-akhir":"Isi nombor pada label yang kosong. Pilihan satu: dua puluh tujuh. Pilihan dua: dua puluh sembilan. Pilihan tiga: dua puluh lapan.",
    "misi-akhir-petunjuk":"Cuba lagi. Dari dua puluh dua ke dua puluh empat, naik dua. Ikut langkah yang sama.",

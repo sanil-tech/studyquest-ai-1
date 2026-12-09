@@ -6,7 +6,7 @@ import MissionStoryFrame from "@/components/lesson/MissionStoryFrame";
 import SukuTrail from "./SukuTrail";
 import React, {useState} from "react";
 import { Sprout, ArrowRight, MapPin } from "lucide-react";
-import { makePlacePack, makePlaceQuestion } from "../../../base44/shared/placeValueMission.mjs";
+import { makePlacePack, makePlaceQuestion, placeReviewFlashSlot } from "../../../base44/shared/placeValueMission.mjs";
 
 const storyArt="https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/8ee8406e5946b7ea85805868eafe9e36_misi-nilai-tempat.webp";
 
@@ -65,13 +65,13 @@ function PlaceBreakdown({number, focus=""}) {
   </div>;
 }
 
-function Prompt({question,next,nextLabel="Seterusnya",onCorrect,audioIndex}) {
+function Prompt({question,next,nextLabel="Seterusnya",onCorrect,audioIndex,audioStem}) {
   const voice=useReviewAnswerAudio();
   const [answer,setAnswer]=useState("");
   const correct=answer===question.answer;
   const askPlace=question.kind==="tempat";
   return <div className="space-y-4">
-    <ReviewNarration slot={reviewQuestionSlot(audioIndex,!answer?"ask":correct?"correct":"retry")} waiting={voice.waiting}/>
+    <ReviewNarration slot={audioStem?audioStem+"-"+(!answer?"soalan":correct?"jawapan":"petunjuk"):reviewQuestionSlot(audioIndex,!answer?"ask":correct?"correct":"retry")} waiting={voice.waiting}/>
     <div className="rounded-2xl bg-emerald-50 p-4">
       <p className="mb-3 text-lg font-extrabold">{question.prompt}</p>
       <Tiles number={question.number} markedPlace={question.place} labels={false}/>
@@ -83,7 +83,7 @@ function Prompt({question,next,nextLabel="Seterusnya",onCorrect,audioIndex}) {
     {correct&&next&&<button className={button} onClick={next}>{nextLabel}</button>}
   </div>;
 }
-function PlaceBoard({number,next}) {
+function PlaceBoard({number,next,renderAudio}) {
   const [picked,setPicked]=useState(null);
   const [placed,setPlaced]=useState({});
   const [hint,setHint]=useState("");
@@ -95,6 +95,7 @@ function PlaceBoard({number,next}) {
     setPlaced(p=>({...p,[i]:digits[i]}));setPicked(null);setHint("Label di tempat yang betul.");
   }
   return <div className="space-y-3">
+    {renderAudio?.(done?"cuba-label-"+number+"-siap":"cuba")}
     <p>Nombor pada label: <strong className="font-black">{number}</strong>. Pilih satu digit, kemudian ketik ruang tempatnya.</p>
     <div className="sq-choice-row sq-choice-row--numbers" role="group" aria-label="Label digit">{[1,0].map(i=><button type="button" className={tile+" "+(picked===i?"border-emerald-700 bg-emerald-100":"border-amber-300 bg-amber-50")} key={i} aria-pressed={picked===i} disabled={i in placed} onClick={()=>{setPicked(i);setHint("");}}>{digits[i]}</button>)}</div>
     <div className="grid grid-cols-2 gap-3">{["Puluh","Sa"].map((p,i)=><button type="button" key={p} className={tile+" border-emerald-300 bg-emerald-50"} onClick={()=>place(i)} disabled={i in placed}>{p} <span className="ml-2 text-xl">{placed[i]??"□"}</span></button>)}</div>
@@ -102,9 +103,10 @@ function PlaceBoard({number,next}) {
     {done&&<button className={button} onClick={next}>Semak nilai digit</button>}
   </div>;
 }
-function PlaceFlash({question,next,last}) {
+function PlaceFlash({question,next,last,renderAudio}) {
   const [shown,setShown]=useState(false);
   return <RecallCard title="Digit dan nilainya">
+    {renderAudio?.(placeReviewFlashSlot(question,shown))}
     <button type="button" aria-pressed={shown} onClick={()=>setShown(v=>!v)}
       className={tile+" block w-full border-emerald-300 bg-white p-4 text-left hover:border-emerald-700"}>
       <span className="block text-sm text-emerald-800">{shown?"Jawapan":"Soalan"}</span>
@@ -149,7 +151,7 @@ export default function PlaceValueMissionPreview({ plan, onMap }) {
 
     </header>
     <div className="space-y-5 p-4 sm:p-6"><SukuTrail stage={phases[stage]} furthest={phases[stage]} complete={done||stage===5&&(question>=5||extra)}/>
-      <ReviewNarrationSwitch/><ReviewNarration slot={stage===0?"misi":stage===1?["teroka-puluh-sa","teroka-digit-puluh","teroka-digit-sa"][tour]:stage===2&&!placed?"cuba":stage===3?["teroka-sifar","teroka-seratus"][edge]:stage===4&&flash===0?"ingat":null}/>
+      <ReviewNarrationSwitch/><ReviewNarration slot={stage===0?"misi":stage===1?["teroka-puluh-sa","teroka-digit-puluh","teroka-digit-sa"][tour]:stage===3?["teroka-sifar","teroka-seratus"][edge]:null}/>
       {stage===0&&<MissionStoryFrame src={storyArt} alt="Suku Penyu menunjuk benih. Empat dulang penuh di kiri, enam benih di luar di kanan, dan dua label kosong di hadapan." width={1536} height={1024} />}
       <p className="flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm font-semibold"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-amber-800" aria-hidden="true"/>{narrate}</p>
       {stage===0&&<button className={button+" inline-flex items-center gap-2"} onClick={go}>Mula pengembaraan <ArrowRight className="h-4 w-4" aria-hidden="true"/></button>}
@@ -162,8 +164,8 @@ export default function PlaceValueMissionPreview({ plan, onMap }) {
         ][tour]}</p>
         <button type="button" className={button} onClick={()=>tour===2?go():setTour(v=>v+1)}>{["Lihat digit 4","Lihat digit 6","Lihat contoh sifar"][tour]}</button>
       </div>}
-      {stage===2&&(!placed?<PlaceBoard number={pack.guided} next={()=>setPlaced(true)}/>:
-        <Prompt question={makePlaceQuestion(pack.guided,"puluh","nilai",1)} next={go} nextLabel="Buka kad imbas"/>)}
+      {stage===2&&(!placed?<PlaceBoard number={pack.guided} renderAudio={slot=><ReviewNarration slot={slot}/>} next={()=>setPlaced(true)}/>:
+        <Prompt audioStem={"cuba-nilai-"+pack.guided} question={makePlaceQuestion(pack.guided,"puluh","nilai",1)} next={go} nextLabel="Buka kad imbas"/>)}
       {stage===3&&(edge===0?<div className="space-y-3">
         <PlaceBreakdown number={60} focus="sa"/>
         <p>Digit 0 di tempat sa. Tiada benih di luar dulang. Nilai digit 0 ialah 0.</p>
@@ -177,7 +179,7 @@ export default function PlaceValueMissionPreview({ plan, onMap }) {
         <p>Digit 1 di tempat ratus. Nilainya 100. Tiada baki puluh dan sa, jadi kedua-dua tempat itu diisi 0.</p>
         <button type="button" className={button} onClick={go}>Cuba pasang label</button>
       </div>)}
-      {stage===4&&<div className="space-y-3"><p className="text-sm font-bold">Kad {flash+1} daripada 4</p><PlaceFlash key={flash} question={pack.flash[flash]} last={flash===3} next={()=>flash===3?go():setFlash(v=>v+1)}/></div>}
+      {stage===4&&<div className="space-y-3"><p className="text-sm font-bold">Kad {flash+1} daripada 4</p><PlaceFlash renderAudio={slot=><ReviewNarration slot={slot}/>} key={flash} question={pack.flash[flash]} last={flash===3} next={()=>flash===3?go():setFlash(v=>v+1)}/></div>}
       {stage===5&&(
         done?<SukuMissionSuccess mission="place" onMap={onMap}/>:
         !activeQuestion?<SukuMissionSuccess mission="place" onMap={onMap} onBonus={()=>{setExtra(true);setQuestion(0);}}/>:

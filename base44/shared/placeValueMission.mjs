@@ -67,3 +67,8 @@ export function makePlacePack(plan) {
   ];
   return {plan:safe,guided,questionSets,flash:[q(46,"puluh","tempat"),q(guided,"sa","nilai"),q(60,"sa","nilai"),q(100,"ratus","tempat")]};
 }
+
+// A different generated plan must not pick up a recording for a different number.
+export function placeReviewFlashSlot(question, shown) {
+  return ["ingat",question.number,question.place,question.kind,shown?"jawapan":"soalan"].join("-");
+}
