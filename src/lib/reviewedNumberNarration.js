@@ -21,7 +21,7 @@ export async function readNumberNarration(base44){
  throw Error("Inventori penuh. Semak klip sebelum menjana semula.");
 }
 const active=new WeakSet();
-export async function prepareNumberNarration({base44,keys,appId,onProgress}){
+export async function prepareNumberNarration({base44,keys,appId,onProgress,shouldStop=()=>false}){
  if(active.has(base44))throw Error("Janaan klip sedang berjalan.");
  active.add(base44);
  try{
@@ -31,6 +31,7 @@ export async function prepareNumberNarration({base44,keys,appId,onProgress}){
   const progress=()=>onProgress?.({rows:[...rows],generated,reused,done,total:unique.length});
   progress();
   for(const key of unique){
+    if(shouldStop())break;
     if(findNarration(rows,key,appId)){done++;progress();continue;}
     const script=narrationScript(key);
     const prior=rows.find(r=>r.scope===REVIEW_NARRATION_SCOPE&&r.script===script&&r.voice==="leda"&&publicMissionAudioUrl(r.url,appId));
@@ -53,7 +54,7 @@ export async function prepareNumberNarration({base44,keys,appId,onProgress}){
     progress();
   }
   const saved=await readNumberNarration(base44);
-  if(unique.some(k=>!findNarration(saved,k,appId)))throw Error("Klip tidak lengkap selepas dibuka semula.");
+  if(!shouldStop()&&unique.some(k=>!findNarration(saved,k,appId)))throw Error("Klip tidak lengkap selepas dibuka semula.");
   return {generated,reused,done,rows:saved};
  }finally{active.delete(base44);}
 }
