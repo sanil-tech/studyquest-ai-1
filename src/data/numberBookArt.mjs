@@ -5,7 +5,7 @@ export const NUMBER_BOOK_ART=Object.freeze({
   "twenty": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/5d047e2b9a00980fcc3394f963375c59_penutup-twenty.webp",
   "writeTwenty": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/771aaa6e1269ed437a49a6a737dd1f62_penutup-writeTwenty.webp",
   "write": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/49378543c44aeba84e02f8395a83d827_penutup-write.webp",
-  "order": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/b76745d398ba369aff4dc097c7d6850d_penutup-order.webp",
+  "order": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/83fdba15822f1c1e888912c179157f0d_penutup-order.webp",
   "pattern": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/d29c6b18c2cc5af6480b560490caa03c_penutup-pattern.webp",
   "more": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/3e362bf0134ea0edf0cf72e9f8e28b15_penutup-more.webp",
   "hundred": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/9d27dd1a8e3065f14ecc9bfcebba1029_penutup-hundred.webp",

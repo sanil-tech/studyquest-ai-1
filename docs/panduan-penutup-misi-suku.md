@@ -10,6 +10,7 @@
 ## Ilustrasi penyelesaian (wajib)
 
 - **Pembukaan bertanya; penutup menunjukkan apa yang sudah diselesaikan.** Rujuk semula cerita asal dan tetapkan watak, objek, pemilik, tempat dan perubahan sebelum melakar. Jangan guna semula gambar pembukaan atau lukis hasil yang tidak berlaku.
+- Kekalkan gaya, rupa Suku, lokasi dan objek utama daripada pembukaan. Guna gambar Misi sebagai rujukan langsung penutup; semak kedua-duanya sebelah menyebelah. Contoh Susunan Nombor: troli dan dua papan tepi kekal, manakala papan 30 dipasang di ruang kosong yang ditunjukkan pada awal.
 - Gambar hasil dan bukti matematik mesti dibaca sebagai satu adegan. Letakkan objek, kuantiti, kedudukan, padanan dan label yang tepat pada tempat yang dimaksudkan dalam cerita. Jika gambar dasar dijana AI, letakkan bukti matematik secara berstruktur di atas ruang yang sesuai; jangan separahkan dalam rajah kedua jika murid perlu meneka hubungannya.
 - Nombor/label dan gaya ayat perlu selaras: contoh Aina ada 8 rambutan, Adam ada 5; lima dijajarkan sebagai pasangan dan tiga buah Aina jelas tiada pasangan. Jangan guna label jumlah yang merujuk hanya kepada sebahagian kumpulan.
 - Ucapan Suku pendek dan merujuk kepada bukti yang murid sedang lihat. Sebut hasil yang membantu cerita jika perlu, tanpa mengulang semua penerangan pada rajah. Sasarkan maksimum 200 aksara untuk nota Nombor hingga 100. Jika penutup menunjukkan salah satu contoh pelajaran, jangan sebut seolah-olah hasil itu datang daripada jawapan sebenar murid.

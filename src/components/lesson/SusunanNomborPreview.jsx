@@ -2,12 +2,13 @@ import SukuMissionSuccess from "@/components/lesson/SukuMissionSuccess";
 import { PracticeSoundSwitch, useDraftPracticeCelebration } from "@/components/lesson/PracticeCelebration";
 import { RecallReveal } from "@/components/lesson/RecallCard";
 import MissionStoryFrame from "@/components/lesson/MissionStoryFrame";
-import missionIllustration from "@/assets/images/susunan-nombor-misi.webp";
 import SukuTrail from "./SukuTrail";
 import NumberNeighborsCard from "./NumberNeighborsCard";
 import NumberNeighborsRecall from "./NumberNeighborsRecall";
 import React,{useState} from "react";
 import {susunan,demo,core,bonus} from "@/data/susunanNombor.mjs";
+
+const missionIllustration = "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/5b8e3bd0fb9afa954ffb5e4675b680f0_pembukaan-susunan-nombor.webp";
 
 const action="min-h-12 rounded-xl bg-teal-900 px-4 py-3 font-bold text-white focus-visible:outline focus-visible:outline-4 focus-visible:outline-amber-500";
 const tile="min-h-12 min-w-12 rounded-xl border-2 border-emerald-700 bg-white px-3 text-xl font-bold text-teal-950 disabled:opacity-50";

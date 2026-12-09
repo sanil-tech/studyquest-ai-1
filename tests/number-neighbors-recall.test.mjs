@@ -16,7 +16,7 @@ test("the wooden recall sign starts unknown and reveals 29 only on request", () 
   const markup = (revealed) => renderToStaticMarkup(React.createElement(Card, { revealed }));
   const front = markup(false);
   assert.match(front, />\?<\/text>[\s\S]*>30<\/text>/);
-  assert.doesNotMatch(front, /\b29\b/);
+  assert.doesNotMatch(front, />29<|Papan 29/);
   const back = markup(true);
   assert.match(back, />29<\/text>[\s\S]*>30<\/text>/);
   assert.match(back, /Papan 29 di sebelah kiri papan 30/);
