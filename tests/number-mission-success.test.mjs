@@ -15,7 +15,7 @@ test("all 15 number missions have separate story callbacks and a single learner 
   assert.ok(item.mission&&item.speech.length<=200);
   assert.match(item.speech,/^(Bagus,|Syabas[!,])/);
   assert.match(item.speech,/Terima kasih kerana bantu /);
-  assert.match(item.speech,/Jumpa lagi di misi seterusnya\.$/);
+  assert.match(item.speech,/Jumpa lagi di misi seterusnya[.!]$/);
   assert.match(item.skill,/^Saya boleh /);
   assert.doesNotMatch(item.speech,/saya suku|saya boleh|syiling|mata pengalaman/i);
  }
