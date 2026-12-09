@@ -5,6 +5,7 @@ import MissionStoryFrame from "@/components/lesson/MissionStoryFrame";
 import missionIllustration from "@/assets/images/susunan-nombor-misi.webp";
 import SukuTrail from "./SukuTrail";
 import NumberNeighborsCard from "./NumberNeighborsCard";
+import NumberNeighborsRecall from "./NumberNeighborsRecall";
 import React,{useState} from "react";
 import {susunan,demo,core,bonus} from "@/data/susunanNombor.mjs";
 
@@ -71,7 +72,7 @@ export default function SusunanNomborPreview({onMap}){
  {step===2&&<NumberNeighborsCard onNext={()=>S(3)}/>}
  {step===3&&!practice&&<div className={panel}><p>Lihat satu jenis lompatan pada satu masa.</p><div className="grid grid-cols-2 gap-2 sm:grid-cols-4" aria-label="Pilih saiz lompatan">{susunan.stages[2].models.slice(0,4).map(([size],i)=><button type="button" key={size} className={tile} aria-pressed={i===model} style={i===model?{backgroundColor:"#a7f3d0"}:undefined} onClick={()=>M(i)}>{size} petak</button>)}</div><JumpDiagram n={n} up={up} down={down}/><button type="button" className={action} onClick={()=>R(true)}>Cuba satu lompatan</button></div>}
  {step===3&&practice&&<Question key="demo-2" q={demo[1]} next={()=>S(8)} lastLabel="Buka kad imbas"/>}
- {step===8&&<RecallReveal prompt="Nombor manakah yang betul-betul sebelum 30?" answer="29 ialah nombor betul-betul sebelum 30." revealed={hint} onReveal={()=>H(v=>!v)} onNext={()=>S(4)}/>}
+ {step===8&&<RecallReveal prompt="Nombor manakah yang betul-betul sebelum 30?" answer="29 betul-betul sebelum 30. Lihat papan di sebelah kiri 30." revealed={hint} onReveal={()=>H(v=>!v)} onNext={()=>S(4)}><NumberNeighborsRecall revealed={hint}/></RecallReveal>}
  {step===4&&<><p className="font-bold">Latihan {index+1} daripada 5</p><PracticeSoundSwitch celebration={celebration}/><Question key={core[index].id} q={core[index]} onCorrect={celebration.reward} next={()=>index===4?(I(0),S(5)):I(index+1)}/></>}
  {step===5&&<SukuMissionSuccess mission="order" onMap={onMap} onBonus={()=>S(6)}/>}
  {step===6&&<><p className="font-bold">Soalan pilihan {index+1} daripada 5</p>{index===2&&<JumpDiagram n={4} up={susunan.stages[2].models[4][1]} down={susunan.stages[2].models[4][2]}/>}<PracticeSoundSwitch celebration={celebration}/><Question key={bonus[index].id} q={bonus[index]} onCorrect={celebration.reward} next={()=>index===4?S(7):I(index+1)}/></>}
