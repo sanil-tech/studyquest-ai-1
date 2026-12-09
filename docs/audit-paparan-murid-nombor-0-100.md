@@ -1,0 +1,30 @@
+# Audit keseragaman paparan murid — Nombor hingga 100
+9 Disember 2026 · 15 subtopik · tiada deploy, penerbitan, perubahan data murid atau penjanaan audio.
+
+**Keputusan: belum seragam merentas 15.** Kenali Sifar menjadi rujukan. Format yang perlu sama: satu Jejak Suku dengan lima peringkat Misi → Teroka → Cuba → Ingat → Pengukuhan, satu penanda peringkat aktif, langkah yang belum dicapai tidak boleh dilangkau, ajakan mula yang jelas, susun atur arahan dan butang yang konsisten, serta status tamat selepas latihan teras. Cerita, objek, rajah, kegiatan dan bilangan kad kekal mengikut subtopik. Penerangan teks dan status audio hendaklah tepat; klip yang belum dijana bukan dianggap lulus.
+
+| Subtopik | Paparan yang diaudit | Keputusan |
+|---|---|---|
+| 1. Banyak dan Sedikit | Pratonton Paparan Murid, cabang pelan | Modul lama memaparkan Pengenalan / Nota Konsep / Latihan / Rumusan / Kuiz PBD, butang Mula Belajar dan pilihan suara guru. Belum setara dengan Jejak Suku. |
+| 2. Kenali 1 hingga 10 | Laluan pelajaran live, sesi admin biasa (bukan akaun murid baharu) | Selepas Mula pengembaraan ada Jejak Suku dan Pengukuhan; pembukaan tidak menunjukkan penanda tahap seperti Sifar sebelum mula. |
+| 3. Kenali Sifar | Laluan pelajaran live | Rujukan: Jejak Suku dan suis Audio sudah ada pada pembukaan. |
+| 4. Tulis 0 hingga 10 | Pratonton draf cabang pelan | Penanda Jejak Suku sebenar dikongsi dengan Sifar; awal Misi → Teroka lulus pada tiga lebar pratonton. Belum live. |
+| 5. Kombinasi Nombor | Pratonton draf cabang pelan | Penanda Jejak Suku sebenar dikongsi; awal Misi → Teroka lulus pada tiga lebar. Belum live. |
+| 6. Kenali 11 hingga 20 | Laluan pelajaran live | Selepas Mula pengembaraan ada Jejak Suku dan Pengukuhan. Pembukaan dan kedudukan navigasi masih berbeza daripada Sifar. |
+| 7. Tulis 11 hingga 20 | Laluan pelajaran live | Selepas Mula pengembaraan ada Jejak Suku dan Pengukuhan. Kad mula tersendiri. |
+| 8. Kenali 21 hingga 100 | Kod cabang draf, KenaliHundredJourney | Enam langkah dipaparkan; jadikan Bilang bersama dan Satu lagi jadi seratus kad dalam Teroka, dan Kad imbas dalam Ingat. |
+| 9. Kenali Nilai Tempat dan Nilai Digit | Kod cabang draf, PlaceValueMissionPreview | Enam langkah, termasuk Kenali 100 dan Kad imbas; masukkan sebagai kad yang sesuai dalam Teroka/Cuba dan Ingat, bukan hentian tambahan. |
+| 10. Lebih atau Kurang | Kod cabang draf, LebihKurangJourney | Enam langkah; padanan, puluh/sa dan garis nombor perlu diletakkan di bawah peringkat yang betul, bukan menggantikan lima hentian. Pastikan ada Ingat. |
+| 11. Susunan Nombor | Kod cabang draf, SusunanNomborPreview | Lapan langkah dan label Pilihan berulang. Pindahkan bonus ke Pengukuhan dan refleksi ke penutup. Semak kad Ingat. |
+| 12. Pola Nombor | Kod cabang draf, PolaNomborDraftPreview | Mengira lapan langkah berdasarkan kad; pisahkan nombor kad daripada nombor peringkat. |
+| 13. Kenali Anggaran | Kod cabang draf, KenaliAnggaranDraftPreview | Enam fasa dan label yang berbeza. Letak kad imbas dalam Ingat, refleksi selepas Pengukuhan. |
+| 14. Kenali Bundar | Pratonton Paparan Murid, cabang pelan | Masih Mula Belajar dan lima label lama termasuk Kuiz PBD. Belum setara dengan Jejak Suku. |
+| 15. Selesaikan | Pratonton draf cabang pelan | Penanda Jejak Suku sebenar dikongsi; awal Misi → Teroka lulus pada tiga lebar. Belum live. |
+
+### Bukti ujian
+- Empat rekod pelajaran subtopik dengan versi terbit disahkan melalui semua rekod Lesson bagi bab ini. Turut terdapat satu rekod bab generik, bukan subtopik ke-16; laluan ini masih menggunakan Nota Konsep dan Kuiz PBD.
+- Browser Chrome pada laluan pelajaran live: lebar CSS 390, 768, 1280, lebar dokumen sama dengan lebar skrin pada skrin buka/mula yang diperiksa. Ini bukan pengesahan semua kad, kuiz atau suis audio pada semua lebar. Sesi itu sesi admin, bukan ujian PIN murid.
+- Test Data, tiga draf baharu: dalam mod Base44 Mobile / Tablet / Desktop, lebar iframe sebenar 359 / 754 / 1236; lebar kad sama dengan scrollWidth 324 / 703 / 781 selepas mengetik Mula pengembaraan dan Jejak Suku menunjukkan Teroka · 2/5.
+- Enam draf cabang dinilai pada kod penanda tahap dan laluan pratonton. Belum disahkan melalui render, akaun murid sebenar atau LessonVersion yang diterbitkan. Dua modul kurasi dinilai di Pratonton Paparan Murid, bukan melalui rekod pelajaran murid berasingan.
+- Pembetulan setakat ini: tiga draf menggunakan komponen SukuTrail yang sama dengan Kenali Sifar, dan label Mula pengembaraan. Draf dan latihan tidak diterbitkan.
+- Gerbang akhir: 15 laluan melalui komponen pengembaraan yang sesuai dan data versi yang disimpan; lalui kelima-lima peringkat, semak fokus, saiz sasaran, sasaran ketik dan limpahan; bandingkan pembukaan, teks/visual dan keadaan latihan/penutup, pada telefon/tablet/komputer. Semak paparan produksi hanya bagi nota yang sudah diterbitkan.
