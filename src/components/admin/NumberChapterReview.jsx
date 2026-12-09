@@ -1,4 +1,5 @@
 import RambutanMissionOutcome from "@/components/lesson/RambutanMissionOutcome";
+import BundarMissionOutcome from "@/components/lesson/BundarMissionOutcome";
 import SukuMissionSuccess from "@/components/lesson/SukuMissionSuccess";
 import { PracticeSoundSwitch, useDraftPracticeCelebration } from "@/components/lesson/PracticeCelebration";
 import { RecallReveal, RambutanPairs } from "@/components/lesson/RecallCard";
@@ -30,6 +31,7 @@ const publishedStoryArt = {
   "6b189fbc3d6ad874a6fdb23c": {src:writeTwentyArt, width:1080, height:720, alt:"Suku Penyu memegang pensel sambil melihat kertas label."}
 };
 const rambutanFinishArt='https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/34a7fd5a077b40a278c462f39be4b7dd_banyak-sedikit-penutup-padanan-meja.webp';
+const bundarEndArt="https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/2b077034bdfecce9b8fb7bff11a3e6f3_kenali-bundar-penutup-haris-stesen-30.webp";
 const bundarStory='https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/f6ffe2882b6785cb940a296818168b25_kenali-bundar-haris-suku-dua-stesen.png';
 const placePlan={guided:32,pair:85,ones:49,zero:70,tens:24,mirror:36};
 const banding=buildBandingDraft(bandingPlan);
@@ -54,7 +56,7 @@ function CuratedNumberJourney({kind,lesson,title,onMap}){
  if(!story||!blocks.CONCEPT_CPA||!blocks.WORKED_EXAMPLE)return <p role="alert">Modul asal tidak dapat dimuatkan.</p>;
  const concept=blocks.CONCEPT_CPA, example=blocks.WORKED_EXAMPLE;
  const comparison=kind==="compare";
- const endingScene=comparison?<RambutanMissionOutcome art={rambutanFinishArt}/>:undefined;
+ const endingScene=comparison?<RambutanMissionOutcome art={rambutanFinishArt}/>:<BundarMissionOutcome art={bundarEndArt}/>;
  const q=practiceQuestions(kind)[index];
  const c=[concept.concrete,concept.pictorial,{...concept.abstract,title:comparison?"Banyak, sedikit atau sama banyak":"Petua puluh terdekat"},{
   title:comparison?"Contoh padanan":"Contoh bundar",explanation:example.correct_reasoning||example.problem_statement,visual:example.visual
@@ -95,7 +97,7 @@ export default function NumberChapterReview({entry,subtopic,legacyLesson,onMap})
  if(entry.mode!=="published"&&!Branch&&!["batch","curated"].includes(entry.mode))return <p role="alert">Draf tidak ditemui.</p>;
  return <section aria-label={"Semakan bab: "+subtopic} className="mx-auto w-full max-w-2xl min-w-0 space-y-3">
   <p className="rounded-xl bg-amber-50 px-3 py-2 text-sm font-semibold text-amber-950">{NUMBER_LABELS[entry.mode]} · bukan penerbitan baharu</p>
-  {entry.mode!=="published"&&<details className="rounded-xl border border-emerald-100 bg-white p-3"><summary className="min-h-11 cursor-pointer font-bold">Pratonton kad penutup</summary><p className="mb-2 text-sm">Contoh untuk semakan guru. Murid melihatnya selepas latihan teras.</p><SukuMissionSuccess mission={entry.mission||entry.id} scene={entry.id==="compare"?<RambutanMissionOutcome art={rambutanFinishArt}/>:undefined}/></details>}
+  {entry.mode!=="published"&&<details className="rounded-xl border border-emerald-100 bg-white p-3"><summary className="min-h-11 cursor-pointer font-bold">Pratonton kad penutup</summary><p className="mb-2 text-sm">Contoh untuk semakan guru. Murid melihatnya selepas latihan teras.</p><SukuMissionSuccess mission={entry.mission||entry.id} scene={entry.id==="compare"?<RambutanMissionOutcome art={rambutanFinishArt}/>:entry.id==="round"?<BundarMissionOutcome art={bundarEndArt}/>:undefined}/></details>}
   {entry.mode==="batch"?<NumberBatchReview kind={entry.id} onMap={onMap}/>:entry.mode==="curated"?<CuratedNumberJourney title={subtopic} kind={entry.id} lesson={legacyLesson} onMap={onMap}/>:entry.mode==="published"?<div className={card}><h2 className="text-xl font-bold">{subtopic}</h2><p className="text-sm font-semibold">Gambar Misi · rujukan versi terbit</p><MissionStoryFrame {...publishedStoryArt[entry.id]} /><div className="flex flex-wrap gap-2">{!new URLSearchParams(window.location.search).get("base44_data_env")?.match(/^(dev|test)$/i)&&<Link className={button+" inline-flex items-center"} to={publishedReviewPath(entry)}>Pratonton kemas kini (baca sahaja)</Link>}<a className={neutral+" inline-flex items-center"} href={"https://studyquest-ai-1.base44.app"+publishedReviewPath(entry)} target="_blank" rel="noopener noreferrer">Versi murid live (rujukan)</a></div><details className="space-y-2"><summary className="min-h-11 cursor-pointer font-bold">Pratonton kad penutup</summary><p className="text-sm">Contoh penutup selepas lima latihan utama. Audio baharu belum dijana.</p><SukuMissionSuccess mission={entry.mission}/></details><p className="text-sm">Versi live belum menerima kemas kini ini.</p></div>:<Branch onMap={onMap}/>}
  </section>;
 }

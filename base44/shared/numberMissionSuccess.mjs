@@ -13,7 +13,7 @@ export const NUMBER_MISSION_SUCCESS=Object.freeze({
  order:entry("Papan tanda laluan kebun","Papan tiga puluh sudah dipasang. Lihat susunannya: dua puluh sembilan, tiga puluh, tiga puluh satu.","Saya boleh menyusun nombor dari kecil ke besar atau dari besar ke kecil."),
  pattern:entry("Jejak pola di kebun","Lihat papan di laluan ke pondok. Nombornya naik dua setiap kali. Papan yang hilang ialah dua puluh lapan.","Saya boleh kenal dan sambung pola nombor."),
  estimate:entry("Kit kraf Suku","Kita anggar lebih kurang lima belas penutup. Selepas membilang, kita dapati ada enam belas. Anggaran tadi hampir.","Saya boleh membuat anggaran berpandukan contoh dan menyemaknya dengan membilang."),
- round:entry("Dua stesen Haris","Syabas! Kamu bantu Haris cari stesen yang lebih dekat. Kereta di nombor dua puluh tujuh lebih dekat dengan stesen tiga puluh.","Saya boleh membundarkan nombor kepada puluh terdekat."),
+ round:entry("Dua stesen Haris","Dari dua puluh tujuh ke stesen dua puluh, tujuh langkah. Ke stesen tiga puluh, hanya tiga langkah. Jadi, kita bundarkan kepada tiga puluh.","Saya boleh membundarkan nombor kepada puluh terdekat."),
  combine:entry("Dua bekas bekal Suku","Bekal Suku sudah tersusun. Dua snek di kiri dan empat di kanan. Semuanya enam.","Saya boleh menunjukkan cara berbeza untuk membentuk jumlah yang sama."),
  solve:entry("Pameran koleksi Suku","Dua dulang penuh ada dua puluh benih. Ada empat lagi di luar. Label koleksi ialah dua puluh empat.","Saya boleh menggunakan nombor untuk menyelesaikan masalah harian.")
 });
