@@ -128,7 +128,7 @@ export default function KenaliAnggaranDraftPreview({onMap}){
       <p ref={focus} tabIndex={-1} className="sr-only">Peringkat {phase+1} daripada 5</p>
     </header>
     <SukuTrail stage={phase} furthest={phase} complete={finalDone}/>
-    <ReviewNarrationSwitch/><ReviewNarration waiting={stage===5&&voice.waiting} slot={stage<0?"greeting":stage===0?"mission":stage===2?ANGGARAN_STEPS[step].id:stage===3?(revealed?"practiceReveal":mark?null:"practice"):stage===4?flash.id+(revealed?"-back":"-front"):stage===5?q.id+(choice===null?"-ask":correct?"-feedback":"-hint"):null}/>
+    <ReviewNarrationSwitch/><ReviewNarration waiting={stage===5&&voice.waiting} slot={stage<0?"greeting":stage===0?"mission":stage===2?ANGGARAN_STEPS[step].id:stage===3?(revealed?"practiceReveal":mark?"practice-"+mark:"practice"):stage===4?flash.id+(revealed?"-back":"-front"):stage===5?q.id+(choice===null?"-ask":correct?"-feedback":"-hint"):null}/>
     {stage<0&&<SukuWelcome action={<button type="button" className={primary} onClick={()=>S(0)}>Mula pengembaraan</button>}>{ANGGARAN_STORY.greeting}</SukuWelcome>}
     {stage===0&&<section className={panel} aria-label="Misi Kit Kraf">
       <MissionStoryFrame src={storyArt} width={1200} height={800}

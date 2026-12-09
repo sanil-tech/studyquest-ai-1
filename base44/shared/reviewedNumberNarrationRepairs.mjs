@@ -2,6 +2,26 @@
 import {numberWord} from "./numberBatchReview.mjs";
 
 export const NUMBER_NARRATION_REPAIRS = Object.freeze({
+ write:{
+   ...Object.fromEntries([
+    "Mula pada titik jingga. Ikut anak panah hingga bulatan lonjong tertutup.",
+    "Mula di atas. Tarik garis lurus ke bawah.",
+    "Lengkung dari atas, turun ke kiri, kemudian tarik garis ke kanan.",
+    "Buat dua lengkung ke kanan, satu di atas dan satu di bawah.",
+    "Tarik garis serong ke kiri dan garis pendek ke kanan. Kemudian tarik garis lurus ke bawah.",
+    "Tarik garis atas ke kiri. Turun sedikit, kemudian lengkung ke kanan dan ke bawah.",
+    "Lengkung dari atas ke bawah. Teruskan hingga gelung bawah tertutup.",
+    "Tarik garis atas ke kanan. Kemudian turun serong ke kiri.",
+    "Ikut anak panah untuk membentuk dua gelung, satu di atas dan satu di bawah.",
+    "Buat gelung di bahagian atas. Kemudian lengkungkan ekornya ke bawah.",
+    "Tulis satu dahulu. Kemudian tulis sifar di sebelah kanannya.",
+   ].map((line,n)=>["teroka-contoh-"+n,"Angka "+numberWord(n)+". "+line])),
+ },
+ estimate:{
+   "practice-invalid":"Tulis satu nombor bulat.",
+   "practice-retry":"Cuba lagi. Pilih nombor antara dua puluh dengan tiga puluh.",
+   "practice-reasonable":"Anggaran ini munasabah. Cuba sebut sebabnya.",
+ },
  combine:{
    "teroka-kira-arahan":"Mula dari bekas kiri. Ketik dan bilang setiap snek. Kemudian bilang snek di bekas kanan.",
    "teroka-alih-arahan":"Alih satu snek dari bekas kanan ke bekas kiri.",
