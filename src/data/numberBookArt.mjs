@@ -11,6 +11,6 @@ export const NUMBER_BOOK_ART=Object.freeze({
   "hundred": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/f502e127ee3a7eb2ca62f3e155d68963_penutup-hundred.webp",
   "place": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/1bddc219c91b88b59426960e65d13542_penutup-place.webp",
   "estimate": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/32ccac1ec1cf0a96552261c801eacaf2_penutup-estimate.webp",
-  "combine": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/e9b51f43ac9a0176efa325ff01b88dcd_penutup-combine.webp",
+  "combine": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/b7a446dfdbd426e1eaf33834d87563be_penutup-combine.webp",
   "solve": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/8fa016a1f32a7c78cd9368e5626f892e_penutup-solve.webp"
 });
