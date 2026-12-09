@@ -104,3 +104,12 @@ Ini bukti main balik dalam pratonton, bukan semakan sebutan setiap klip melalui 
 Admin Studio → Peta pengembaraan → Pautan audio versi calon → Semak dan sediakan pautan calon.
 Disahkan dalam pratonton Test Data: 14/14 subtopik, 733 rujukan klip (224 asal, 495 slot semakan termasuk sampel Bakul A, dan 14 penutup). Ini kiraan rujukan, bukan bilangan fail unik. Empat calon berasaskan versi terbit mengekalkan semua pautan dan hash asal; penutup baharu ditambah pada salinan. Sepuluh subtopik mempunyai senarai audio, tetapi pelajaran semakan belum disimpan sebagai versi yang boleh dibuka murid.
 Senarai ini tidak menjana TTS atau menulis kepada pangkalan data. Sebelum terbit, simpan sebagai versi draf berasingan, imbas perbezaan dan uji dengan akaun murid rekaan dari sapaan hingga penutup (termasuk bonus).
+
+### Sepuluh versi Test Data tersambung ke halaman pelajaran
+
+Admin Studio → Peta pengembaraan → Pautan audio versi calon → Buka semula 10 draf murid. Kesemua sepuluh draf dibuka semula daripada Test Data, dengan 505 rujukan klip Leda tersimpan (termasuk sepuluh penutup). Pautan menggunakan ID versi yang tepat. Tiada TTS baharu. Draf Susunan Nombor, Pola Nombor dan Kenali Anggaran terdahulu dikekalkan; bina versi semakan tambahan tanpa menindihnya.
+
+Semakan sesi pentadbir pada laluan halaman pelajaran (mod pratonton, bukan akaun murid):
+- Banyak dan Sedikit: Misi, 4 contoh Teroka, Cuba, Ingat, 5 soalan teras, pilihan sambung bonus, 5 soalan bonus dan penutup diperiksa. Audio Misi Berjaya benar-benar memainkan fail.
+- Kenali 21–100: Misi, Teroka dan klip bilang 10 dipicu oleh tindakan dan dimainkan.
+- Test suite 166; lint dan binaan dijalankan. Baki ujian: laluan murid sebenar semua versi, simpan kemajuan, dan aliran penerbitan yang terhad kepada rekod disahkan. Jangan force publish atau menukar rekod live sehingga lulus.
