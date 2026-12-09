@@ -5,15 +5,16 @@ export const ANGGARAN_META = Object.freeze({
 });
 export const ANGGARAN_STORY = Object.freeze({
   title:"Kit Kraf",
-  story:"Aina dan Adam mahu mengisi kit kraf kelas. Suku Penyu membawa sebalang penutup botol untuk dikongsi.",
-  mission:"Kira-kira berapa penutup perlu kita sediakan? Jom bandingkan dulang misi dengan dulang rujukan.",
-  voice:"Aina dan Adam mahu mengisi kit kraf kelas. Suku Penyu membawa sebalang penutup botol untuk dikongsi. Kira-kira berapa penutup perlu kita sediakan? Jom bandingkan dulang misi dengan dulang rujukan!",
+  greeting:"Hai, kawan! Jom buat kit kraf. Boleh bantu Suku?",
+  story:"Aina dan Adam mahu buat kraf. Suku bawa sebalang penutup botol. Eh, cukup tak untuk kit kita?",
+  mission:"Jom bantu Suku anggar bilangan penutup botol!",
+  voice:"Aina dan Adam mahu buat kraf. Suku bawa sebalang penutup botol. Eh, cukup tak untuk kit kita? Jom bantu Suku anggar bilangan penutup botol!",
   object:"penutup botol", anchorCounts:[10,20], target:16,
-  brief:"Satu adegan buku cerita asal di meja kraf kelas Malaysia, Aina dan Adam memandang Suku Penyu yang menunjukkan kit. Balang bertutup, tiada penutup individu yang boleh dibilang. Jangan letak nombor pada karya. Rajah pembelajaran berasingan: rujukan 10 merah dan 20 biru, misi 16 kuning; semua diameter dan jarak sepadan, tidak bertindih. Bilangan 16 dilabel hanya selepas murid memilih peringkat semak.",
+  brief:"Gunakan watak dan meja kraf dalam gambar penutup yang sama. Aina dan Adam memandang balang bertutup yang dibawa Suku. Sediakan dulang kosong untuk penutup botol. Jangan paparkan bilangan dalam balang. Jangan letak nombor pada karya. Rajah pembelajaran berasingan: rujukan 10 merah dan 20 biru, misi 16 kuning; semua diameter dan jarak sepadan, tidak bertindih. Bilangan 16 dilabel hanya selepas murid memilih peringkat semak.",
 });
 export const ANGGARAN_OBJECTIVE = "Saya boleh menggunakan kumpulan rujukan untuk membuat anggaran bilangan yang munasabah.";
 export const ANGGARAN_STEPS = Object.freeze([
-  {id:"lihat", title:"Lihat rujukan", text:"Dulang kiri ada 10 penutup. Dulang kanan ada 20 penutup. Saiz penutupnya sama.",voice:"Dulang kiri ada sepuluh penutup. Dulang kanan ada dua puluh penutup. Saiz penutupnya sama."},
+  {id:"lihat", title:"Lihat rujukan", text:"Suku tuang penutup botol ke dulang tengah. Dulang kiri ada 10 penutup. Dulang kanan ada 20. Semua penutup sama saiz.",voice:"Suku tuang penutup botol ke dulang tengah. Dulang kiri ada sepuluh penutup. Dulang kanan ada dua puluh. Semua penutup sama saiz."},
   {id:"banding", title:"Bandingkan", text:"Dulang misi ada lebih daripada 10 tetapi kurang daripada 20 penutup.",voice:"Dulang misi ada lebih daripada sepuluh tetapi kurang daripada dua puluh penutup."},
   {id:"anggar", title:"Sebut anggaran", text:"Saya anggar lebih kurang 15 penutup. Saya belum bilang satu demi satu.",voice:"Saya anggar lebih kurang lima belas penutup. Saya belum bilang satu demi satu."},
   {id:"semak", title:"Semak selepas menganggar", text:"Selepas dibilang, ada 16 penutup. Anggaran 15 hampir dengan bilangan sebenar.",voice:"Selepas dibilang, ada enam belas penutup. Anggaran lima belas hampir dengan bilangan sebenar."},
@@ -25,6 +26,14 @@ export const ANGGARAN_PRACTICE = Object.freeze({
   checklist:"Bandingkan dengan rujukan dahulu. Sebut sebab anggaran kamu, kemudian tekan Bandingkan dengan kiraan.",
   teacher:"12–19 ialah julat latihan bagi rajah ini, bukan petua matematik umum. Murid yang menjelaskan 11 berdasarkan kedudukan di antara rujukan boleh berbincang; jangan beri markah gagal TP. 16 ialah anggaran munasabah juga, walaupun akhirnya sama dengan bilangan sebenar.",
   reveal:"Selepas dibilang, ada 16 blok. Anggaran boleh berbeza. Yang penting ialah alasan dan sejauh mana anggaran menghampiri bilangan sebenar.",
+});
+export const ANGGARAN_FINAL = Object.freeze({
+  prompt:"Lihat dulang tengah. Pilih anggaran yang paling sesuai.",
+  options:Object.freeze([5,15,25]), suggested:15,
+  hint:"Bandingkan dengan dulang kiri dan kanan. Dulang tengah nampak lebih banyak daripada 10, tetapi kurang daripada 20.",
+  feedback:"Lebih kurang 15 sesuai antara pilihan ini. Jom semak.",
+  countPrompt:"Semak dengan membilang",
+  reveal:"Ada 16 penutup botol. Anggaran 15 hampir dengan bilangan sebenar.",
 });
 export const ANGGARAN_FLASH = Object.freeze([
   {id:"tutup",front:"Dulang misi nampak antara dulang 10 dan 20 penutup. Sebut satu anggaran.",back:"Contohnya, lebih kurang 15 penutup. Anggaran lain yang hampir juga boleh diterima jika alasannya munasabah."},
@@ -63,7 +72,12 @@ export function reviewAnggaranPractice(raw) {
 export const ANGGARAN_PROMPT = "Matematik Tahun 1 Kenali Anggaran, SP 1.7.1 sahaja. Gunakan adegan cerita Kit Kraf tanpa jumlah tersurat. Untuk rajah berasingan: 10 merah, 16 kuning, 20 biru, penutup sama saiz. Dedahkan bilangan misi yang tepat selepas semakan sahaja. Pendek dalam Bahasa Melayu Malaysia. Banding kumpulan diketahui sebelum sebut lebih kurang; anggaran bukan tekaan, kira tepat atau bundar. Bezakan sedikit/banyak melalui rujukan; tiada jawapan dalam misi atau petunjuk. Untuk latihan terbuka terima sebab/julat munasabah; MCQ tiga pilihan jauh dan tepat satu menjawab soalan. 5 asas + 5 pilihan, maklum balas lembut, tiada TP/ganjaran. Jangan reka media atau jumlah yang bercanggah. Gunakan jumlah sebenar hanya sebagai semakan selepas cubaan.";
 const audioText=text=>text.replace(/\b(?:60|40|35|30|25|20|17|16|15|10|5|2)\b/g,n=>({"2":"dua","5":"lima","10":"sepuluh","15":"lima belas","16":"enam belas","17":"tujuh belas","20":"dua puluh","25":"dua puluh lima","30":"tiga puluh","35":"tiga puluh lima","40":"empat puluh","60":"enam puluh"})[n]);
 export const ANGGARAN_VOICE = Object.freeze({provider:"Leda",status:"script_only",clips:{
+  greeting:ANGGARAN_STORY.greeting,
   mission:ANGGARAN_STORY.voice,
+  "final-ask":audioText(ANGGARAN_FINAL.prompt+" Lebih kurang lima. Lebih kurang lima belas. Lebih kurang dua puluh lima."),
+  "final-hint":audioText(ANGGARAN_FINAL.hint),
+  "final-feedback":audioText(ANGGARAN_FINAL.feedback),
+  "final-count":audioText(ANGGARAN_FINAL.reveal),
   ...Object.fromEntries(ANGGARAN_STEPS.map(x=>[x.id,x.voice])),
   practice:audioText(ANGGARAN_PRACTICE.stem), practiceReveal:audioText(ANGGARAN_PRACTICE.reveal),
   ...Object.fromEntries(ANGGARAN_FLASH.flatMap(x=>[[x.id+"-front",audioText(x.front)],[x.id+"-back",audioText(x.back)]])),

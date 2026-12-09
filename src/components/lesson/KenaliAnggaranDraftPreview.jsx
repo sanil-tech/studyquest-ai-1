@@ -3,9 +3,11 @@ import { PracticeSoundSwitch, useDraftPracticeCelebration } from "@/components/l
 import { RecallReveal } from "@/components/lesson/RecallCard";
 import MissionStoryFrame from "@/components/lesson/MissionStoryFrame";
 import SukuTrail from "./SukuTrail";
+import SukuWelcome from "./SukuWelcome";
+import SukuMissionBrief from "./SukuMissionBrief";
 import { useEffect, useRef, useState } from "react";
 import storyArt from "@/assets/images/kenali-anggaran-kit-kraf.svg";
-import { ANGGARAN_FLASH, ANGGARAN_PRACTICE, ANGGARAN_QUESTIONS, ANGGARAN_STEPS, ANGGARAN_STORY, reviewAnggaranPractice } from "../../../base44/shared/kenaliAnggaranLearning.mjs";
+import { ANGGARAN_FINAL, ANGGARAN_FLASH, ANGGARAN_PRACTICE, ANGGARAN_QUESTIONS, ANGGARAN_STEPS, ANGGARAN_STORY, reviewAnggaranPractice } from "../../../base44/shared/kenaliAnggaranLearning.mjs";
 
 const panel="space-y-4 rounded-2xl border border-[#C6DED0] bg-white p-4 shadow-sm sm:p-6";
 const primary="min-h-12 w-full rounded-xl bg-[#0D5E4F] px-4 py-2 text-base font-bold text-white hover:bg-[#084C40] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06493D] sm:w-auto";
@@ -55,10 +57,38 @@ function Trays({anchors,actual,object,phase="",reveal=false}) {
   </div>;
 }
 
+function KitKrafFinal({onComplete}) {
+  const [guess, setGuess]=useState(null);
+  const [counted, setCounted]=useState(false);
+  const reasonable=guess===ANGGARAN_FINAL.suggested;
+  return <section className={panel} aria-labelledby="kit-kraf-final">
+    <div className="text-center">
+      <p className="text-sm font-bold text-emerald-900">Misi terakhir</p>
+      <h2 id="kit-kraf-final" className="text-xl font-extrabold">Isi kit kraf</h2>
+    </div>
+    <MissionStoryFrame src={storyArt} width={1200} height={800}
+      alt="Aina, Adam dan Suku melihat balang penutup botol di atas meja kraf." />
+    <p className="font-semibold">{ANGGARAN_FINAL.prompt}</p>
+    <Trays anchors={ANGGARAN_STORY.anchorCounts} actual={ANGGARAN_STORY.target} object={ANGGARAN_STORY.object} reveal={counted}/>
+    {!counted&&<div className="sq-choice-row" role="group" aria-label="Pilih anggaran">
+      {ANGGARAN_FINAL.options.map(n=><button type="button" key={n} className={secondary}
+        disabled={reasonable} aria-pressed={guess===n} onClick={()=>setGuess(n)}>Lebih kurang {n}</button>)}
+    </div>}
+    <p role="status" className="rounded-xl bg-emerald-50 px-3 py-2 font-semibold" hidden={guess===null}>
+      {counted?ANGGARAN_FINAL.reveal:reasonable?ANGGARAN_FINAL.feedback:ANGGARAN_FINAL.hint}
+    </p>
+    <div className="flex justify-center">
+      {reasonable&&!counted&&<button type="button" className={primary} onClick={()=>setCounted(true)}>{ANGGARAN_FINAL.countPrompt}</button>}
+      {counted&&<button type="button" className={primary} onClick={onComplete}>Lihat kit kraf</button>}
+    </div>
+  </section>;
+}
+
 export default function KenaliAnggaranDraftPreview({onMap}){
-  const [stage,S]=useState(0),[step,D]=useState(0),[raw,V]=useState(""),[mark,M]=useState(null),[revealed,R]=useState(false);
+  const [stage,S]=useState(-1),[step,D]=useState(0),[raw,V]=useState(""),[mark,M]=useState(null),[revealed,R]=useState(false);
   const [card,C]=useState(0),[index,I]=useState(0),[choice,B]=useState(null),[optional,O]=useState(false);
-  const celebration=useDraftPracticeCelebration(stage===5?index:null);
+  const [finalDone, setFinalDone]=useState(false);
+  const celebration=useDraftPracticeCelebration(stage===6?"kit-kraf-final":stage===5?index:null);
   const focus=useRef(null);
   const phase=stage<2?0:stage===2?1:stage===3?2:stage===4?3:4;
   useEffect(()=>{if(stage>0)focus.current?.focus()},[stage,step,card,index]);
@@ -75,17 +105,13 @@ export default function KenaliAnggaranDraftPreview({onMap}){
       <h1 className="text-3xl font-extrabold sm:text-4xl">Kenali Anggaran</h1>
       <p ref={focus} tabIndex={-1} className="sr-only">Peringkat {phase+1} daripada 5</p>
     </header>
-    <SukuTrail stage={phase} furthest={phase} complete={stage===6||stage===7||optional}/>
-    {stage===0&&<section className={panel} aria-labelledby="anggaran-mission">
-      <MissionStoryFrame src={storyArt} width={960} height={480}
-        alt="Suku Penyu menunjuk kit kraf di atas meja. Aina dan Adam melihat sebuah balang bertutup." />
-      <p className="text-sm font-bold uppercase tracking-wide text-[#6C3919]">Cerita permulaan</p>
+    <SukuTrail stage={phase} furthest={phase} complete={finalDone}/>
+    {stage<0&&<SukuWelcome action={<button type="button" className={primary} onClick={()=>S(0)}>Mula pengembaraan</button>}>{ANGGARAN_STORY.greeting}</SukuWelcome>}
+    {stage===0&&<section className={panel} aria-label="Misi Kit Kraf">
+      <MissionStoryFrame src={storyArt} width={1200} height={800}
+        alt="Aina, Adam dan Suku di meja kraf. Di atasnya ada balang bertutup dan dulang kosong." />
       <p className="max-w-prose text-lg leading-relaxed">{ANGGARAN_STORY.story}</p>
-      <div className="space-y-2 rounded-xl border border-teal-200 bg-teal-50 p-3">
-        <h2 id="anggaran-mission" className="text-xl font-extrabold">Misi Suku Penyu: {ANGGARAN_STORY.title}</h2>
-        <p className="text-lg">{ANGGARAN_STORY.mission}</p>
-      </div>
-      <button type="button" className={primary} onClick={()=>S(2)}>Mula pengembaraan</button>
+      <SukuMissionBrief actionLabel="Jom Teroka" onStart={()=>S(2)}>{ANGGARAN_STORY.mission}</SukuMissionBrief>
     </section>}
     {stage===2&&<section className={panel}><p className="text-sm font-bold text-teal-900">Panduan Suku · {step+1} / {ANGGARAN_STEPS.length}</p>
       <h2 className="text-2xl font-extrabold">{ANGGARAN_STEPS[step].title}</h2>
@@ -112,9 +138,10 @@ export default function KenaliAnggaranDraftPreview({onMap}){
       {q.visual&&<Trays {...q.visual}/>}
       <div className="sq-choice-stack" role="group" aria-label="Pilihan jawapan">{q.choices.map((o,i)=><button className={secondary} key={o} type="button" aria-pressed={choice===i} disabled={correct} onClick={()=>{if(correct)return;B(i);if(i===q.correct)celebration.reward();}}>{o}</button>)}</div>
       {choice!==null&&<p role="status">{correct?q.feedback:q.hint}</p>}
-      {correct&&<button type="button" className={primary} onClick={moveQuestion}>Teruskan</button>}</section>}
-    {stage===6&&<SukuMissionSuccess mission="estimate" onMap={onMap} onBonus={()=>{O(true);I(5);B(null);S(5)}}/>}
-    {stage===7&&<SukuMissionSuccess mission="estimate" onMap={onMap}/>}
+      {correct&&<button type="button" className={primary} onClick={moveQuestion}>{index===4?"Ke misi terakhir":"Teruskan"}</button>}</section>}
+    {stage===6&&!finalDone&&<KitKrafFinal onComplete={()=>{celebration.reward();setFinalDone(true)}}/>}
+    {stage===6&&finalDone&&<SukuMissionSuccess mission="estimate" onMap={onMap} onBonus={()=>{O(true);I(5);B(null);S(5)}}/>}
+    {stage===7&&finalDone&&<SukuMissionSuccess mission="estimate" onMap={onMap}/>}
     <footer className="text-xs text-[#345346]">Draf ujian. Skrip Leda belum dirakam/dijana. Tiada rekod murid atau penerbitan.</footer>
   </section>;
 }
