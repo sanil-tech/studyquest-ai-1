@@ -1,6 +1,7 @@
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useEffect, useMemo, useRef } from "react";
 import { base44 } from "@/api/base44Client";
 import { useParams, useSearchParams, Link } from "react-router-dom";
+import { matchingMissionMapChapter } from "@/lib/missionMapNavigation.mjs";
 import { matchesEducationLevel, getStudentEducationLevel } from "@/lib/childUtils";
 import { useStudentData } from "@/hooks/useStudentData";
 import { getChildSessionToken } from "@/lib/childSessionToken";
@@ -73,6 +74,9 @@ export default function StudyPage() {
   const [searchParams] = useSearchParams();
 
   const querySubject = searchParams.get("subject");
+  const returnChapter = searchParams.get("bab");
+  const returnMarker = useRef(null);
+  const focusedChapter = useRef(null);
 
   const [subjects, setSubjects] = useState([]);
   const [topics, setTopics] = useState([]);
@@ -274,6 +278,17 @@ export default function StudyPage() {
     }
     return SUBJECT_WORLDS_CONFIG.default;
   };
+
+  const mapChapter = matchingMissionMapChapter(filteredTopics,returnChapter);
+  useEffect(() => {
+    if (!mapChapter) { focusedChapter.current=null; return; }
+    const marker=returnMarker.current;
+    if (!loading && marker && focusedChapter.current!==mapChapter) {
+      focusedChapter.current=mapChapter;
+      marker.focus({preventScroll:true});
+      marker.scrollIntoView({block:"start"});
+    }
+  },[loading,mapChapter]);
 
   if (loading) {
     return (
@@ -494,10 +509,13 @@ export default function StudyPage() {
               return (
                 <motion.div
                   key={topic.id}
+                  ref={topic.id===mapChapter ? returnMarker : undefined}
+                  tabIndex={topic.id===mapChapter ? -1 : undefined}
+                  data-map-chapter={topic.id===mapChapter ? "current" : undefined}
                   initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.03 }}
-                  className="p-4 sm:p-5 space-y-3"
+                  className="scroll-mt-24 p-4 sm:p-5 space-y-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700"
                 >
                   <div className="flex items-center justify-between gap-4">
                     <div className="flex items-center gap-4 min-w-0">
@@ -556,6 +574,10 @@ export default function StudyPage() {
             return (
               <motion.div
                 key={topic.id}
+                className="scroll-mt-24 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700"
+                ref={topic.id===mapChapter ? returnMarker : undefined}
+                tabIndex={topic.id===mapChapter ? -1 : undefined}
+                data-map-chapter={topic.id===mapChapter ? "current" : undefined}
                 initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.03 }}

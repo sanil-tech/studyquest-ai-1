@@ -29,7 +29,7 @@ const publishedStoryArt = {
   "6b1809819764159d77cc0d40": {src:twentyArt, width:1080, height:720, alt:"Suku Penyu melihat guli dan menunjukkan dua bekas di atas meja."},
   "6b189fbc3d6ad874a6fdb23c": {src:writeTwentyArt, width:1080, height:720, alt:"Suku Penyu memegang pensel sambil melihat kertas label."}
 };
-const rambutanFinishArt='https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/1af154eaabcb3a5a72dd6d86c343a986_banyak-dan-sedikit-penutup.webp';
+const rambutanFinishArt='https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/34a7fd5a077b40a278c462f39be4b7dd_banyak-sedikit-penutup-padanan-meja.webp';
 const bundarStory='https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/f6ffe2882b6785cb940a296818168b25_kenali-bundar-haris-suku-dua-stesen.png';
 const placePlan={guided:32,pair:85,ones:49,zero:70,tens:24,mirror:36};
 const banding=buildBandingDraft(bandingPlan);

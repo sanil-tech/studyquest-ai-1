@@ -1,6 +1,7 @@
 // src/pages/LessonPage.jsx
 import React, { useState, useEffect, useMemo } from "react";
 import { useParams, useNavigate, useLocation } from "react-router-dom";
+import { missionMapPath } from "@/lib/missionMapNavigation.mjs";
 import { base44 } from "@/api/base44Client";
 import { getActiveStudentId } from "@/lib/rewardSystem";
 import { processReward } from "@/lib/rewardEngine";
@@ -56,6 +57,7 @@ const V2_BLOCK_TYPES = new Set([
 export default function LessonPage() {
   const { subjectId, topicId } = useParams();
   const navigate = useNavigate();
+  const backToMissionMap = () => navigate(missionMapPath(subjectId,topicId));
   const location = useLocation();
   const searchParams = new URLSearchParams(location.search);
   const isDraftPreview = searchParams.get("preview") === "true";
@@ -503,7 +505,7 @@ export default function LessonPage() {
             )}
           </div>
           {isTulisPackage ? (tulisView ? (
-            <TulisTwentyJourney onMap={()=>navigate(`/study/${subjectId || ""}`)} key={v2LessonData.lesson_version_id} blocks={tulisView.blocks} sukuAudio={tulisView.sukuAudio} preview={isPreviewMode}
+            <TulisTwentyJourney onMap={backToMissionMap} key={v2LessonData.lesson_version_id} blocks={tulisView.blocks} sukuAudio={tulisView.sukuAudio} preview={isPreviewMode}
               onCoreComplete={isPreviewMode ? undefined : async answers => {
                 const childToken=getChildSessionToken();
                 if(!childToken)throw new Error("Log masuk melalui Portal Murid untuk menyimpan kemajuan.");
@@ -511,7 +513,7 @@ export default function LessonPage() {
                 if(!data?.completed)throw new Error("Kemajuan belum disimpan.");
               }}/>
           ) : <p role="status">Pengembaraan Tulis 11 hingga 20 belum tersedia.</p>) : twentyView.kind === "twenty" ? (
-            <KenaliTwentyJourney onMap={()=>navigate(`/study/${subjectId || ""}`)} key={v2LessonData.lesson_version_id} lesson={twentyView.lesson} preview={isPreviewMode}
+            <KenaliTwentyJourney onMap={backToMissionMap} key={v2LessonData.lesson_version_id} lesson={twentyView.lesson} preview={isPreviewMode}
               onCoreComplete={isPreviewMode ? undefined : async (answers) => {
                 const childToken = getChildSessionToken();
                 if (!childToken) throw new Error("Log masuk melalui Portal Murid untuk menyimpan kemajuan.");
@@ -523,7 +525,7 @@ export default function LessonPage() {
           ) : packageData?.lesson?.id === "6b1809819764159d77cc0d40" ? (
             <p role="status">Pengembaraan Kenali 11 hingga 20 belum tersedia.</p>
           ) : isKenaliTenPackage ? (
-            <KenaliTenJourney onMap={()=>navigate(`/study/${subjectId || ""}`)} key={v2LessonData.lesson_version_id} lesson={v2LessonData} isPreview={isPreviewMode}
+            <KenaliTenJourney onMap={backToMissionMap} key={v2LessonData.lesson_version_id} lesson={v2LessonData} isPreview={isPreviewMode}
               onCoreComplete={isPreviewMode ? undefined : async (answers) => {
                 const childToken = getChildSessionToken();
                 if (!childToken) throw new Error("Log masuk melalui Portal Murid untuk menyimpan kemajuan.");
@@ -533,7 +535,7 @@ export default function LessonPage() {
                 });
                 if (data?.success !== true || data?.completed !== true) throw new Error("Kemajuan belum disimpan.");
               }} />
-          ) : <LessonShellRenderer onMap={()=>navigate(`/study/${subjectId || ""}`)}
+          ) : <LessonShellRenderer onMap={backToMissionMap}
             lessonShell={v2LessonData}
             preferPublishedContent={isPublishedKenaliSifar}
             studentName={studentName}
