@@ -1,3 +1,4 @@
+import SukuMissionSuccess from "@/components/lesson/SukuMissionSuccess";
 import { PracticeSoundSwitch, useDraftPracticeCelebration } from "@/components/lesson/PracticeCelebration";
 import { RecallCard } from "@/components/lesson/RecallCard";
 import MissionStoryFrame from "@/components/lesson/MissionStoryFrame";
@@ -86,7 +87,7 @@ function PlaceFlash({question,next,last}) {
   </RecallCard>;
 }
 
-export default function PlaceValueMissionPreview({ plan }) {
+export default function PlaceValueMissionPreview({ plan, onMap }) {
   const pack=makePlacePack(plan);
   const [stage,setStage]=useState(0);
   const [tour,setTour]=useState(0);
@@ -113,7 +114,7 @@ export default function PlaceValueMissionPreview({ plan }) {
       <h2 className="text-2xl font-black sm:text-4xl">Papan Label Kebun</h2>
 
     </header>
-    <div className="space-y-5 p-4 sm:p-6"><SukuTrail stage={phases[stage]} furthest={phases[stage]} complete={done}/>
+    <div className="space-y-5 p-4 sm:p-6"><SukuTrail stage={phases[stage]} furthest={phases[stage]} complete={done||stage===5&&(question>=5||extra)}/>
       {stage===0&&<MissionStoryFrame src={storyArt} alt="Suku Penyu menunjuk dua label kosong di atas meja kebun." width={1080} height={720} />}
       <p className="flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm font-semibold"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-amber-800" aria-hidden="true"/>{narrate}</p>
       {stage===0&&<button className={button+" inline-flex items-center gap-2"} onClick={go}>Mula pengembaraan <ArrowRight className="h-4 w-4" aria-hidden="true"/></button>}
@@ -134,13 +135,8 @@ export default function PlaceValueMissionPreview({ plan }) {
       </div>}
       {stage===4&&<div className="space-y-3"><p className="text-sm font-bold">Kad {flash+1} daripada 4</p><PlaceFlash key={flash} question={pack.flash[flash]} last={flash===3} next={()=>flash===3?go():setFlash(v=>v+1)}/></div>}
       {stage===5&&(
-        done?<div role="status" className="rounded-xl bg-emerald-50 p-4"><p className="flex items-center gap-2 text-xl font-black"><Check className="h-5 w-5" aria-hidden="true"/>Misi selesai!</p><p>Label kebun sudah siap. Terima kasih kerana membantu Suku!</p>
-          <section className="mt-3 rounded-xl border border-emerald-200 bg-white p-3" aria-label="Semak diri">
-            <h3 className="font-bold">Cuba sebut</h3>
-            <p>Saya boleh sebut tempat digit. Saya boleh sebut nilainya.</p>
-          </section>
-          <p className="mt-3 text-sm">Dalam misi seterusnya, Suku mahu tahu dulang mana yang lebih banyak.</p></div>:
-        !activeQuestion?<div className="space-y-3"><p className="font-bold">Lima latihan selesai. Mahu cuba lima soalan pilihan?</p><div className="flex flex-wrap gap-2"><button className={button} onClick={()=>{setExtra(true);setQuestion(0);}}>Cuba soalan pilihan</button><button className={tile+" border-emerald-700"} onClick={()=>setDone(true)}>Tamat misi</button></div></div>:
+        done?<SukuMissionSuccess mission="place" onMap={onMap}/>:
+        !activeQuestion?<SukuMissionSuccess mission="place" onMap={onMap} onBonus={()=>{setExtra(true);setQuestion(0);}}/>:
         <div className="space-y-3"><p className="text-sm font-bold">{extra?"Pilihan":"Teras"} · Soalan {question+1} daripada 5</p><PracticeSoundSwitch celebration={celebration}/><Prompt key={`${extra}-${question}`} question={activeQuestion} onCorrect={celebration.reward} next={()=>extra&&question===4?setDone(true):setQuestion(i=>i+1)} nextLabel={question===4?(extra?"Tamat misi":"Selesai latihan teras"):"Soalan seterusnya"}/></div>
       )}
       <details className="rounded-xl border border-slate-200 bg-white p-3 text-sm">

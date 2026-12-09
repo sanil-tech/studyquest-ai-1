@@ -1474,7 +1474,7 @@ export default function AdminContentStudio() {
         <section className="lg:col-span-8 space-y-4">
           {reviewEntry && <div className="space-y-3">
             <button type="button" className="min-h-11 rounded-xl border border-teal-700 px-3 text-sm font-semibold text-teal-950" onClick={()=>setShowOriginalNumberTools(v=>!v)}>{showOriginalNumberTools?"Kembali ke paparan semakan":"Buka alat Studio asal"}</button>
-            {!showOriginalNumberTools && <NumberChapterReview key={selectedSubtopic.key} entry={reviewEntry} subtopic={selectedSubtopic.subtopic_name} legacyLesson={selectedSubtopic.curated_lesson} />}
+            {!showOriginalNumberTools && <NumberChapterReview key={selectedSubtopic.key} entry={reviewEntry} subtopic={selectedSubtopic.subtopic_name} legacyLesson={selectedSubtopic.curated_lesson} onMap={()=>setSelectedSubtopicKey("")} />}
           </div>}
           {(!reviewEntry || showOriginalNumberTools) && <>
           {studioMode === "library" && selectedSubtopic?.year === "Tahun 1" &&

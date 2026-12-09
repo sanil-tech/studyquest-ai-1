@@ -1,3 +1,4 @@
+import SukuMissionSuccess from "@/components/lesson/SukuMissionSuccess";
 import { usePracticeCelebration } from "@/components/lesson/PracticeCelebration";
 import { RecallReveal } from "@/components/lesson/RecallCard";
 import MissionStoryFrame from "@/components/lesson/MissionStoryFrame";
@@ -46,7 +47,7 @@ function NumberCard({count}) {
   return <p className="flex items-baseline gap-3"><strong className="text-4xl text-teal-950">{count}</strong><span className="text-2xl font-bold">{NUMBER_WORDS[count]}</span></p>;
 }
 
-export default function KenaliTenJourney({lesson, isPreview = true, onCoreComplete}) {
+export default function KenaliTenJourney({lesson, isPreview = true, onCoreComplete,onMap}) {
   const data=t=>lesson.blocks.find(b=>b.block_type===t)?.content||{};
   const story=data("STORY_HOOK"), bank=data("KNOWLEDGE_CHECK").questions||[];
   const practiceCards=data("INTERACTIVE_PRACTICE").seed_data?.pairs||[];
@@ -136,7 +137,7 @@ export default function KenaliTenJourney({lesson, isPreview = true, onCoreComple
     if(answer!==q.correct_index)return;
     celebration.stop();
     if(part===0)coreAnswers.current[index]=answer;
-    if(index===4){setResult(true);play(part===0?"bonus":"finish");if(part===0)void saveCore();return}
+    if(index===4){setResult(true);player.current?.pause();if(part===0)void saveCore();return}
     setChoice(null);setIndex(index+1);play("question-"+(part*5+index+1));
   };
   const chooseQuiz=i=>{
@@ -158,7 +159,7 @@ export default function KenaliTenJourney({lesson, isPreview = true, onCoreComple
         {enabled&&urls[last]&&<button className={outline} type="button" onClick={()=>{celebration.stop();play(last,false,undefined,stage===1&&/^(number|total)-/.test(last));}}>Dengar lagi</button>}
       </div>}
     </div>
-    <SukuTrail stage={Math.max(0,stage)} furthest={Math.max(0,stage)} complete={finished}/>
+    <SukuTrail stage={Math.max(0,stage)} furthest={Math.max(0,stage)} complete={finished||result||part===1}/>
     {audioError&&<p role="status" className="text-sm text-slate-700">Bacaan belum dapat dimainkan. Cuba Dengar lagi atau ikut arahan pada kad.</p>}
     {stage<0&&<><p className="text-lg">Saya Suku Penyu. Kita belajar bersama-sama, satu langkah pada satu masa.</p>
       <button type="button" className={forward} onClick={()=>go(0,"mission")}>Mula pengembaraan</button></>}
@@ -202,12 +203,7 @@ export default function KenaliTenJourney({lesson, isPreview = true, onCoreComple
       nextLabel={flash===flashes.length-1?"Mula pengukuhan":"Kad seterusnya"}>
       <Marbles count={flashCount} marks={marks} onMark={flipped?undefined:i=>setMarks(v=>tenCountStep(v,i,flashCount,false))}/>
     </RecallReveal>}
-    {stage===4&&(finished?<div role="status"><h3 className="text-xl font-bold">Pengembaraan selesai!</h3><p>{TEN_COPY.finish}</p><p>{data("LEARNING_OBJECTIVE").i_can_statement || TEN_FOCUS}</p></div>:result?<>
-      <h3 className="text-xl font-bold">{part===0?"Lima soalan selesai!":"Laluan Rahsia selesai!"}</h3>
-      {part===0&&<p>Mahukah kamu cuba lima soalan lagi? Kamu juga boleh tamat sekarang.</p>}
-      <div className="flex flex-wrap gap-2">{part===0&&<button className={outline} onClick={()=>{setPart(1);setIndex(0);setChoice(null);setMarks([]);setResult(false);play("question-5")}}>Cuba Laluan Rahsia</button>}
-        <button className={forward} onClick={()=>{celebration.stop();setFinished(true);play("finish")}}>Tamat pengembaraan</button></div>
-    </>:q&&<>
+    {stage===4&&(finished||result?<SukuMissionSuccess mission="ten" onMap={onMap} waiting={saveState==="saving"||saveState==="error"} onBonus={!finished&&part===0?()=>{setPart(1);setIndex(0);setChoice(null);setMarks([]);setResult(false);play("question-5")}:undefined} clips={data("STORY_HOOK").suku_audio} audioEnabled={enabled&&!finished&&part===0}/>:q&&<>
       <p className="font-bold text-teal-900">{part===0?"Latihan":"Laluan Rahsia"} · Soalan {index+1} / 5</p>
       <h3 ref={quizQuestion} tabIndex={-1} className="text-xl font-extrabold">{qc.prompt}</h3>
       {qc.digit&&<p className="w-fit rounded-2xl bg-teal-50 px-5 py-2 text-5xl font-black">{qc.digit}</p>}
@@ -215,7 +211,7 @@ export default function KenaliTenJourney({lesson, isPreview = true, onCoreComple
       <Answers options={q.options} selected={choice} correct={q.correct_index} onSelect={chooseQuiz}/>
       {choice!==null&&<p role="status" className="rounded-xl bg-teal-50 p-3 text-lg">{choice===q.correct_index?"Betul! "+q.explanation:(q.visual?TEN_COPY["practice-retry"]:TEN_COPY.retry)}</p>}
       {choice===q.correct_index&&<button className={forward} onClick={()=>nextQuiz(choice)}>{index===4?"Lihat ringkasan":"Soalan seterusnya"}</button>}
-      {part===1&&<button className={outline} onClick={()=>{setFinished(true);play("finish")}}>Tamat latihan pilihan</button>}
+      {part===1&&<button className={outline} onClick={()=>{setFinished(true);player.current?.pause()}}>Tamat latihan pilihan</button>}
     </>)}
     {stage===4 && (result || finished || part===1) && saveState!=="idle" &&
       <div className="flex flex-wrap items-center gap-2 text-sm">

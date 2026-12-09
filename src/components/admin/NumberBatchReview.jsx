@@ -1,3 +1,4 @@
+import SukuMissionSuccess from "@/components/lesson/SukuMissionSuccess";
 import { PracticeSoundSwitch, useDraftPracticeCelebration } from "@/components/lesson/PracticeCelebration";
 import { RecallReveal } from "@/components/lesson/RecallCard";
 import MissionStoryFrame from "@/components/lesson/MissionStoryFrame";
@@ -64,11 +65,11 @@ function Tens({n,label,object="benih"}){
  <p className="text-sm">Objek di luar bekas</p><div className="flex flex-wrap gap-2 pt-1">{Array.from({length:b},(_,i)=><span key={i} aria-hidden="true" className={"w-4 "+shape}/>)}{!b&&<span>Tiada</span>}</div></figure>;
 }
 export function getBatchNumberKey(name){return Object.keys(notes).find(k=>notes[k].name===name);}
-export default function NumberBatchReview({kind}){
+export default function NumberBatchReview({kind,onMap}){
  const l=notes[kind];
  const [stage,S]=useState(0),[furthest,setFurthest]=useState(0),[step,P]=useState(0),[sample,N]=useState(null),[left,L]=useState(2);
- const [idx,Q]=useState(0),[response,R]=useState(""),[feedback,F]=useState(null),[revealed,V]=useState(false),[done,D]=useState(false);
- const celebration=useDraftPracticeCelebration(stage===4&&!done?idx:null);
+ const [idx,Q]=useState(0),[response,R]=useState(""),[feedback,F]=useState(null),[revealed,V]=useState(false),[done,D]=useState(false),[bonus,B]=useState(false);
+ const celebration=useDraftPracticeCelebration(stage===4&&!done&&(idx!==5||bonus)?idx:null);
  const go=s=>{if(s===stage)return;S(s);setFurthest(prev=>Math.max(prev,s));P(0);V(false);F(null);R("");};
  if(!l||!showable)return <p role="alert">Draf perlu disemak; data pembelajaran belum sah.</p>;
  const q=l.items[idx],task=makeNumberTask(kind,q,idx),model=l.explore[step];
@@ -76,8 +77,8 @@ export default function NumberBatchReview({kind}){
  const advance=()=>{if(idx===9){D(true);return;}Q(idx+1);R("");F(null);};
  return <section aria-label={"Pratonton "+l.name} className="space-y-3 overflow-hidden rounded-3xl border-2 border-teal-200 bg-emerald-50/40 p-3 text-teal-950 sm:p-5">
   <header><p className="text-sm font-bold">Draf semakan · Skrip narasi belum diluluskan</p><h2 className="break-words text-2xl font-extrabold">{l.name}</h2></header>
-  <SukuTrail stage={stage} furthest={furthest} complete={done} onGoTo={done?undefined:go}/>
-  {done?<div className={card}><h3 className="text-xl font-extrabold">Syabas, misi selesai!</h3><p>{l.finish}</p><p className="mt-2 font-semibold">{l.objective}</p></div>:<>
+  <SukuTrail stage={stage} furthest={furthest} complete={done||idx>=5} onGoTo={done||idx>=5?undefined:go}/>
+  {done?<SukuMissionSuccess mission={kind} onMap={onMap}/>:<>
    {stage===0&&<article className={card+" space-y-3"}><MissionStoryFrame><Story type={kind}/></MissionStoryFrame><h3 className="text-xl font-extrabold">{l.missionTitle}</h3><p>{l.call}</p><button className={button} onClick={()=>go(1)}>Mula pengembaraan</button></article>}
    {stage===1&&<article className={card+" space-y-3"}><p>Contoh {step+1} / {l.explore.length}</p><h3 className="text-xl font-bold">{model.title}</h3><p>{model.say}</p>
     {kind==="write"?<><DigitGuide n={model.numbers[0]}/><details><summary className="min-h-11 cursor-pointer py-2 font-bold">Lihat contoh 0 hingga 10</summary><div className="flex flex-wrap gap-1">{Array.from({length:11},(_,i)=><button key={i} aria-pressed={sample===i} className={secondary} onClick={()=>N(i)}>{i}</button>)}</div>{sample!==null&&<DigitGuide n={sample}/>}</details></>:kind==="combine"?<><Parts a={model.numbers[0]} b={model.numbers[1]}/>{step===2&&<details className="rounded-xl bg-teal-50 p-2"><summary className="min-h-11 cursor-pointer py-2 font-bold">Cuba satu lagi: hingga sepuluh</summary><Parts a={5} b={5}/><p>Lima dan lima ialah sepuluh.</p></details>}</>:<div className="grid gap-2 sm:grid-cols-2">{model.numbers.map((n,i)=><Tens key={n} n={n} label={model.numbers.length===2?(i===0?"Koleksi A":"Koleksi B"):"Koleksi benih"}/>)}</div>}
@@ -89,11 +90,11 @@ export default function NumberBatchReview({kind}){
     revealed={revealed} onReveal={()=>V(v=>!v)} onNext={()=>go(4)}>
     {kind==="write"?<p className="text-3xl font-extrabold">8</p>:kind==="combine"?<Parts a={2} b={3}/>:<Tens n={45} label="Koleksi benih"/>}
    </RecallReveal>}
-   {stage===4&&<article className={card+" space-y-3"}>{idx===5&&response===""&&feedback===null?<button className={secondary} onClick={()=>D(true)}>Tamat selepas 5 latihan</button>:null}
+   {stage===4&&(idx===5&&!bonus?<SukuMissionSuccess mission={kind} onMap={onMap} onBonus={()=>B(true)}/>:<article className={card+" space-y-3"}>
     <PracticeSoundSwitch celebration={celebration}/><p className="text-sm font-bold">{idx<5?"Teras":"Pilihan"} · {idx%5+1} / 5</p><h3 className="text-xl font-bold">{task.stem}</h3>
     {kind==="combine"?<Parts a={q.a} b={q.b}/>:kind==="solve"?<div className="grid gap-2 sm:grid-cols-2"><Tens n={q.n} label="Koleksi A" object={q.object}/>{q.other&&<Tens n={q.other} label="Koleksi B" object={q.object}/>}</div>:<p className="rounded-xl bg-teal-50 p-3 text-2xl font-bold">{task.cue}</p>}
     {task.choices?<div className="grid gap-2">{task.choices.map(opt=><button className={secondary} disabled={feedback===true} key={opt} onClick={()=>submit(opt)}>{opt}</button>)}</div>:<form className="space-y-2" onSubmit={e=>{e.preventDefault();submit(response);}}><label className="block font-semibold">Jawapan kamu<input disabled={feedback===true} autoComplete="off" inputMode={q.format==="angka"?"numeric":"text"} value={response} onChange={e=>R(e.target.value)} className="mt-1 block min-h-11 w-full rounded-xl border border-teal-700 px-3"/></label>{feedback!==true&&<button className={secondary} type="submit">Semak tulisan</button>}</form>}
-    {feedback!==null&&<p role="status" className="rounded-xl bg-amber-50 p-3 font-semibold">{feedback?"Betul, jawapannya "+task.answer+".":task.hint}</p>}{feedback===true&&<button className={button} onClick={advance}>{idx===4?"Lihat pilihan seterusnya":idx===9?"Tamat pengembaraan":"Soalan seterusnya"}</button>}</article>}
+    {feedback!==null&&<p role="status" className="rounded-xl bg-amber-50 p-3 font-semibold">{feedback?"Betul, jawapannya "+task.answer+".":task.hint}</p>}{feedback===true&&<button className={button} onClick={advance}>{idx===4?"Lihat pilihan seterusnya":idx===9?"Tamat pengembaraan":"Soalan seterusnya"}</button>}</article>)}
   </>}<p className="text-sm">Pratonton draf. Narasi Suku dan penerbitan belum diaktifkan.</p>
  </section>
 }

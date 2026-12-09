@@ -1,3 +1,4 @@
+import SukuMissionSuccess from "@/components/lesson/SukuMissionSuccess";
 import { PracticeSoundSwitch, useDraftPracticeCelebration } from "@/components/lesson/PracticeCelebration";
 import { RecallReveal } from "@/components/lesson/RecallCard";
 import MissionStoryFrame from "@/components/lesson/MissionStoryFrame";
@@ -85,7 +86,7 @@ function Question({q,next,lastLabel,onCorrect}){
  {done&&<button type="button" className={action} onClick={next}>{lastLabel||"Seterusnya"}</button>}
  </div>;
 }
-export default function SusunanNomborPreview(){
+export default function SusunanNomborPreview({onMap}){
  const [step,S]=useState(0),[index,I]=useState(0),[model,M]=useState(0),[practice,R]=useState(false),[hint,H]=useState(false);
  const celebration=useDraftPracticeCelebration(step===4||step===6?step+":"+index:null);
  const [n,up,down]=susunan.stages[2].models[model];
@@ -95,7 +96,7 @@ export default function SusunanNomborPreview(){
  <p className="text-sm font-bold text-emerald-100">Kebun Suku Penyu · Susunan Nombor</p>
  <h2 className="text-xl font-bold leading-tight sm:text-3xl">{step===7?"Misi selesai!":step===0?susunan.title:step===8?"Ingat":stages[step]}</h2>
  </header>
- <SukuTrail stage={phase} furthest={phase} complete={step===7}/>
+ <SukuTrail stage={phase} furthest={phase} complete={step>=5&&step<=7}/>
  {step===0&&<><MissionStoryFrame><GardenScene/></MissionStoryFrame><div className={panel}><div><h3 className="font-bold">Cerita permulaan</h3><p>{susunan.story}</p></div><div><h3 className="font-bold">Misi kamu</h3><p className="text-lg font-semibold">“{susunan.mission}”</p></div><button type="button" className={action} onClick={()=>S(1)}>Mula pengembaraan</button></div></>}
  {step===1&&<><div className="grid gap-2 sm:grid-cols-2"><Signs values={[14,15,16]} caption="Menaik: kecil ke besar"/><Signs values={[16,15,14]} tone="gold" caption="Menurun: besar ke kecil"/></div><Question key="demo-1" q={demo[0]} next={()=>S(2)} lastLabel="Cari nombor jiran"/></>}
  {step===2&&<div className={panel}><p className="text-lg">Lihat papan 30 dan dua jirannya.</p><Signs values={[29,30,31]} caption="Nombor jiran bagi 30" pointer={1} labels={["Sebelum","Di antara","Selepas"]}/><p>29 sebelum 30. 31 selepas 30. 30 di antara 29 dengan 31.</p><button type="button" className={action} onClick={()=>S(3)}>Lompat pada laluan</button></div>}
@@ -103,9 +104,9 @@ export default function SusunanNomborPreview(){
  {step===3&&practice&&<Question key="demo-2" q={demo[1]} next={()=>S(8)} lastLabel="Buka kad imbas"/>}
  {step===8&&<RecallReveal prompt="Nombor manakah yang betul-betul sebelum 30?" answer="29 ialah nombor betul-betul sebelum 30." revealed={hint} onReveal={()=>H(v=>!v)} onNext={()=>S(4)}/>}
  {step===4&&<><p className="font-bold">Latihan {index+1} daripada 5</p><PracticeSoundSwitch celebration={celebration}/><Question key={core[index].id} q={core[index]} onCorrect={celebration.reward} next={()=>index===4?(I(0),S(5)):I(index+1)}/></>}
- {step===5&&<div className={panel}><p>Lima latihan selesai. Mahu cuba laluan pilihan?</p><div className="flex flex-wrap gap-2"><button type="button" className={action} onClick={()=>S(6)}>Cuba 5 soalan pilihan</button><button type="button" className={tile} onClick={()=>S(7)}>Tamat pengembaraan</button></div></div>}
+ {step===5&&<SukuMissionSuccess mission="order" onMap={onMap} onBonus={()=>S(6)}/>}
  {step===6&&<><p className="font-bold">Soalan pilihan {index+1} daripada 5</p>{index===2&&<JumpDiagram n={4} up={susunan.stages[2].models[4][1]} down={susunan.stages[2].models[4][2]}/>}<PracticeSoundSwitch celebration={celebration}/><Question key={bonus[index].id} q={bonus[index]} onCorrect={celebration.reward} next={()=>index===4?S(7):I(index+1)}/></>}
- {step===7&&<p className={`${panel} text-xl font-bold`}>{susunan.reflection}</p>}
+ {step===7&&<SukuMissionSuccess mission="order" onMap={onMap}/>}
  <p className="text-sm">Pratonton draf · Narasi Suku belum dijana · Tiada TP, XP atau syiling</p>
  </section>;
 }

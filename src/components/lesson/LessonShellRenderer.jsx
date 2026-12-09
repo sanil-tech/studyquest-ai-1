@@ -123,6 +123,7 @@ export default function LessonShellRenderer({
   enableVisualDiagnostics = false,
   visualDiagnostics,
   onToggleVisualDiagnostics,
+  onMap,
   preferPublishedContent = false
 }) {
   const incomingLesson = lessonShellProp || lesson;
@@ -314,7 +315,7 @@ export default function LessonShellRenderer({
       <>
         {!enableVisualDiagnostics && <KenaliSifarSavedStatus key={published.versionId} versionId={published.versionId} />}
         <KenaliSifarJourney key={published.versionId} published={published}
-          studentName={studentName} onLessonComplete={onLessonComplete} />
+          studentName={studentName} onLessonComplete={onLessonComplete} onMap={onMap} />
       </>
     );
   }
@@ -332,6 +333,7 @@ export default function LessonShellRenderer({
       published={draftJourney}
       studentName={studentName}
       onLessonComplete={onLessonComplete}
+      onMap={onMap}
       isAdminPreview={enableVisualDiagnostics}
     />;
   }

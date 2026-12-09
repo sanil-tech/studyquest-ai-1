@@ -1,3 +1,4 @@
+import SukuMissionSuccess from "@/components/lesson/SukuMissionSuccess";
 import { usePracticeCelebration } from "@/components/lesson/PracticeCelebration";
 import { RecallCard } from "@/components/lesson/RecallCard";
 import MissionStoryFrame from "@/components/lesson/MissionStoryFrame";
@@ -145,7 +146,7 @@ function PaperWritingExample({number}){
   </figure>;
 }
 
-export default function TulisTwentyJourney({blocks,sukuAudio,preview=true,onCoreComplete}){
+export default function TulisTwentyJourney({blocks,sukuAudio,preview=true,onCoreComplete,onMap}){
   const [step,S]=useState(-1), [index,I]=useState(0), [seen,V]=useState(false), [bonus,B]=useState(false), [done,D]=useState(false);
   const [extraExample,setExtraExample]=useState(null);
   const [heardInvitation,setHeardInvitation]=useState(false);
@@ -158,7 +159,7 @@ export default function TulisTwentyJourney({blocks,sukuAudio,preview=true,onCore
     if(s===0 && heardInvitation && !voice.failed) return;
     voice.play(s===0?"misi":s===1?"model-"+blocks[2].content.models[i].number:s===2?"try-"+i:s===3?"paper-"+guidedPaper[i]:s===4?"flash-"+i:"quiz-"+i);
   };
-  const finish=()=>{celebration.stop();D(true);voice.play("finish");};
+  const finish=()=>{celebration.stop();D(true);voice.stop();};
   const nextAnswer=async (value)=>{
     if(lock.current)return;
     celebration.stop();
@@ -169,7 +170,7 @@ export default function TulisTwentyJourney({blocks,sukuAudio,preview=true,onCore
       catch(err){setSaveError(err?.message||"Kemajuan belum disimpan. Cuba sekali lagi.");return;}
       finally{lock.current=false;setSaving(false);}
     }
-    if(index===9)finish();else{I(index+1);voice.play(index===4?"quiz-bonus":"quiz-"+(index+1));}
+    if(index===9)finish();else{I(index+1);if(index===4)voice.stop();else voice.play("quiz-"+(index+1));}
   };
   const feedback=(question,result)=>voice.play(result.correct?"answer-"+question.number:writingFeedback(result));
   useEffect(()=>{if(step>=0)heading.current?.focus();},[step,index,bonus,done]);
@@ -190,7 +191,7 @@ export default function TulisTwentyJourney({blocks,sukuAudio,preview=true,onCore
     </header>
     <div className="sq-tulis-body space-y-4 p-4">
     {voice.failed&&<p role="status">Suara belum dapat dimainkan. Cuba dengar lagi atau ikut arahan pada kad.</p>}
-    <SukuTrail stage={step<0?0:stages[step]} furthest={step<0?0:stages[step]} complete={done}/>
+    <SukuTrail stage={step<0?0:stages[step]} furthest={step<0?0:stages[step]} complete={done||step===5&&index>=5}/>
     {step===-1&&<div className="sq-tulis-hero">
       <img src={storyImage} alt="Suku Penyu melihat kertas label dan meletakkan hujung pensel padanya." width="1080" height="720" className="sq-tulis-hero-image" />
       <div className="sq-tulis-hero-copy">
@@ -264,20 +265,7 @@ export default function TulisTwentyJourney({blocks,sukuAudio,preview=true,onCore
       </div>
       {seen&&next(index<data(6).cards.length-1?"Kad seterusnya":"Mula pengukuhan",()=>index<data(6).cards.length-1?go(4,index+1):go(5))}
     </RecallCard>}
-    {step===5&&(done?<><section className="sq-tulis-finale" aria-label="Misi Label Selesai">
-      <div className="sq-note-object sq-tulis-seal" aria-hidden="true"><span>★</span></div>
-      <div className="space-y-3">
-        <span className="sq-tulis-tag">Misi Label Selesai</span>
-        <h3 className="sq-tulis-display" role="status">Syabas, pembuat label!</h3>
-        <p>Kamu sudah selesaikan 5 latihan{bonus?" dan 5 soalan pilihan":""}. Terima kasih kerana membantu Suku!</p>
-        <div className="sq-tulis-reflection" aria-label="Refleksi">
-          <p className="font-bold text-teal-950">Cuba sebut:</p><p>{data(1).text}</p>
-        </div>
-      </div>
-    </section><PaperMission play={voice.play}/></>:index===5&&!bonus?<div className="space-y-3">
-      <h3 className="font-bold">Lima latihan selesai!</h3><p>Kamu boleh tamat sekarang atau cuba lima soalan lagi.</p>
-      <div className="flex flex-wrap gap-2">{next("Cuba 5 soalan pilihan",()=>{B(true);voice.play("quiz-5");})}<button type="button" className={secondary} onClick={finish}>Tamat pengembaraan</button></div>
-    </div>:q&&<>
+    {step===5&&(done||index===5&&!bonus?<><SukuMissionSuccess mission="writeTwenty" onMap={onMap} onBonus={!done?()=>{B(true);voice.play("quiz-5")}:undefined} clips={sukuAudio} audioEnabled={voice.enabled&&!done}/><PaperMission play={voice.play}/></>:q&&<>
       <p>{index<5?"Latihan":"Pilihan"} · Soalan {index%5+1} / 5</p>
       {saveError&&<p role="alert">{saveError}</p>}
       <WritingBox saving={saving} key={"quiz"+index} question={q} onFeedback={result=>{if(result.correct){voice.stop();celebration.reward(()=>feedback(q,result));}else feedback(q,result);}} onNext={nextAnswer} nextLabel={index===9?"Tamat pengembaraan":"Soalan seterusnya"}/>

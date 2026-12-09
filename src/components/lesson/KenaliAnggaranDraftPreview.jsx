@@ -1,10 +1,11 @@
+import SukuMissionSuccess from "@/components/lesson/SukuMissionSuccess";
 import { PracticeSoundSwitch, useDraftPracticeCelebration } from "@/components/lesson/PracticeCelebration";
 import { RecallReveal } from "@/components/lesson/RecallCard";
 import MissionStoryFrame from "@/components/lesson/MissionStoryFrame";
 import SukuTrail from "./SukuTrail";
 import { useEffect, useRef, useState } from "react";
 import storyArt from "@/assets/images/kenali-anggaran-kit-kraf.svg";
-import { ANGGARAN_FLASH, ANGGARAN_OBJECTIVE, ANGGARAN_PRACTICE, ANGGARAN_QUESTIONS, ANGGARAN_STEPS, ANGGARAN_STORY, reviewAnggaranPractice } from "../../../base44/shared/kenaliAnggaranLearning.mjs";
+import { ANGGARAN_FLASH, ANGGARAN_PRACTICE, ANGGARAN_QUESTIONS, ANGGARAN_STEPS, ANGGARAN_STORY, reviewAnggaranPractice } from "../../../base44/shared/kenaliAnggaranLearning.mjs";
 
 const panel="space-y-4 rounded-2xl border border-[#C6DED0] bg-white p-4 shadow-sm sm:p-6";
 const primary="min-h-12 w-full rounded-xl bg-[#0D5E4F] px-4 py-2 text-base font-bold text-white hover:bg-[#084C40] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06493D] sm:w-auto";
@@ -54,7 +55,7 @@ function Trays({anchors,actual,object,phase="",reveal=false}) {
   </div>;
 }
 
-export default function KenaliAnggaranDraftPreview(){
+export default function KenaliAnggaranDraftPreview({onMap}){
   const [stage,S]=useState(0),[step,D]=useState(0),[raw,V]=useState(""),[mark,M]=useState(null),[revealed,R]=useState(false);
   const [card,C]=useState(0),[index,I]=useState(0),[choice,B]=useState(null),[optional,O]=useState(false);
   const celebration=useDraftPracticeCelebration(stage===5?index:null);
@@ -74,7 +75,7 @@ export default function KenaliAnggaranDraftPreview(){
       <h1 className="text-3xl font-extrabold sm:text-4xl">Kenali Anggaran</h1>
       <p ref={focus} tabIndex={-1} className="sr-only">Peringkat {phase+1} daripada 5</p>
     </header>
-    <SukuTrail stage={phase} furthest={phase} complete={stage===7}/>
+    <SukuTrail stage={phase} furthest={phase} complete={stage===6||stage===7||optional}/>
     {stage===0&&<section className={panel} aria-labelledby="anggaran-mission">
       <MissionStoryFrame src={storyArt} width={960} height={480}
         alt="Suku Penyu menunjuk kit kraf di atas meja. Aina dan Adam melihat sebuah balang bertutup." />
@@ -112,8 +113,8 @@ export default function KenaliAnggaranDraftPreview(){
       <div className="grid gap-2">{q.choices.map((o,i)=><button className={secondary} key={o} type="button" aria-pressed={choice===i} disabled={correct} onClick={()=>{if(correct)return;B(i);if(i===q.correct)celebration.reward();}}>{o}</button>)}</div>
       {choice!==null&&<p role="status">{correct?q.feedback:q.hint}</p>}
       {correct&&<button type="button" className={primary} onClick={moveQuestion}>Teruskan</button>}</section>}
-    {stage===6&&<section className={panel}><h2 className="text-xl font-bold">Lima soalan selesai</h2><button type="button" className={secondary} onClick={()=>{O(true);I(5);B(null);S(5)}}>Cuba 5 soalan pilihan</button>{" "}<button type="button" className={primary} onClick={()=>S(7)}>Tamat pengembaraan</button></section>}
-    {stage===7&&<section className={panel}><h2 className="text-xl font-bold">Refleksi Suku Penyu</h2><p>{ANGGARAN_OBJECTIVE}</p><p>Sebut satu anggaran dan terangkan rujukan yang kamu gunakan.</p></section>}
+    {stage===6&&<SukuMissionSuccess mission="estimate" onMap={onMap} onBonus={()=>{O(true);I(5);B(null);S(5)}}/>}
+    {stage===7&&<SukuMissionSuccess mission="estimate" onMap={onMap}/>}
     <footer className="text-xs text-[#345346]">Draf ujian. Skrip Leda belum dirakam/dijana. Tiada rekod murid atau penerbitan.</footer>
   </section>;
 }

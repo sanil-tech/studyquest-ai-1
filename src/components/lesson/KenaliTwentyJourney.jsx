@@ -1,3 +1,4 @@
+import SukuMissionSuccess from "@/components/lesson/SukuMissionSuccess";
 import { usePracticeCelebration } from "@/components/lesson/PracticeCelebration";
 import { RecallReveal } from "@/components/lesson/RecallCard";
 import React, { useEffect, useRef, useState } from "react";
@@ -30,7 +31,7 @@ function Trays({groups,picked=[],mark,labels=false,challenge=false,freeMark=fals
 }
 
 
-export default function KenaliTwentyJourney({lesson, preview=true, onCoreComplete}) {
+export default function KenaliTwentyJourney({lesson, preview=true, onCoreComplete,onMap}) {
   const get=t=>lesson.blocks.find(b=>b.block_type===t)?.content||{};
   const guide=get("CONCEPT_CPA").examples.filter(m=>m.number===13||m.number===20), practice=get("INTERACTIVE_PRACTICE").examples;
   const bank=get("KNOWLEDGE_CHECK").questions, flash=get("KEY_TAKEAWAY").models;
@@ -64,13 +65,13 @@ export default function KenaliTwentyJourney({lesson, preview=true, onCoreComplet
     else if(stage===1)voice.play(n===current.number?"total-"+n:"number-"+n,{hold:true});
     else if(n===current.number)voice.play("check");
   };
-  const finish=()=>{celebration.stop();F(true);voice.play("finish")};
+  const finish=()=>{celebration.stop();F(true);voice.stop()};
   const nextQ=()=>{
     celebration.stop();C(null);
     if(index===9){finish();return}
     if(index===4) void saveCore();
     I(index+1);
-    voice.play(index===4?"bonus":"question-"+(index+1));
+    if(index===4)voice.stop();else voice.play("question-"+(index+1));
   };
   return <section aria-label={preview?"Pratonton Kenali 11 hingga 20":"Kenali 11 hingga 20"} className="space-y-4 rounded-2xl border border-teal-100 bg-white p-4 text-slate-950 sm:p-6">
     <audio ref={voice.player} preload="none" onError={voice.mediaError}/>
@@ -81,7 +82,7 @@ export default function KenaliTwentyJourney({lesson, preview=true, onCoreComplet
       {voice.enabled&&voice.urls[voice.last]&&<button type="button" className={optStyle} onClick={()=>{celebration.stop();voice.replay();}}>Dengar lagi</button>}
     </div>}
     {voice.failed&&<p role="status">Bacaan belum dapat dimainkan. Kamu masih boleh ikut arahan pada kad.</p>}
-    <SukuTrail stage={stage<0?0:stageTrail[stage]} furthest={stage<0?0:stageTrail[stage]} complete={finished}/>
+    <SukuTrail stage={stage<0?0:stageTrail[stage]} furthest={stage<0?0:stageTrail[stage]} complete={finished||stage===5&&index>=5}/>
     {stage<0&&<><p className="text-lg">{copy.greeting}</p>{button("Mula pengembaraan",()=>go(0,0,"misi"))}</>}
     {stage===0&&<>
       <KenaliTwentyStory/>
@@ -123,9 +124,7 @@ export default function KenaliTwentyJourney({lesson, preview=true, onCoreComplet
       nextLabel={index+1<flash.length?"Kad seterusnya":"Mula pengukuhan"}>
       <Trays groups={current.groups} picked={picked} mark={revealed?undefined:id=>P(v=>v.includes(id)?v:[...v,id])} challenge freeMark/>
     </RecallReveal>}
-    {stage===5&&(finished?<div role="status"><h3 className="text-xl font-bold">Pengembaraan selesai!</h3><p>{copy.finish}</p></div>:index===5&&!revealed?<><h3 className="text-lg font-bold">Lima latihan selesai!</h3>
-      <p>{copy.bonus}</p>
-      <div className="flex flex-wrap gap-2">{button("Cuba 5 soalan pilihan",()=>{R(true);voice.play("question-5")})}{button("Tamat pengembaraan",finish)}</div></>:q&&<>
+    {stage===5&&(finished||index===5&&!revealed?<SukuMissionSuccess mission="twenty" onMap={onMap} waiting={saveState==="saving"||saveState==="error"} onBonus={!finished?()=>{R(true);voice.play("question-5")}:undefined} clips={get("STORY_HOOK").suku_audio} audioEnabled={voice.enabled&&!finished}/>:q&&<>
       <p>{index<5?"Latihan":"Pilihan"} · Soalan {1+index%5} / 5</p><h3 className="text-xl font-bold">{twentyQuizPrompt[q.skill]||q.stem}</h3>
       {q.cue&&<p className="text-3xl font-extrabold">{q.cue}</p>}
       {q.visual&&<Trays groups={q.visual} challenge/>}

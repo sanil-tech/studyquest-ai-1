@@ -1,3 +1,4 @@
+import SukuMissionSuccess from "@/components/lesson/SukuMissionSuccess";
 import { PracticeSoundSwitch, useDraftPracticeCelebration } from "@/components/lesson/PracticeCelebration";
 import { RecallReveal, RambutanPairs } from "@/components/lesson/RecallCard";
 import siftArt from "@/assets/images/kenali-sifar-storybook.webp";
@@ -43,7 +44,7 @@ const card="min-w-0 space-y-4 break-words rounded-2xl border border-emerald-200 
 function MobileVisual({visual}){
  return visual?<div className="mx-auto w-full min-w-0 max-w-xl overflow-x-auto"><MathVisualDiagram visual={visual}/></div>:null;
 }
-function CuratedNumberJourney({kind,lesson,title}){
+function CuratedNumberJourney({kind,lesson,title,onMap}){
  const [stage,setStage]=useState(0),[furthest,setFurthest]=useState(0),[sample,setSample]=useState(0),[choice,setChoice]=useState(""),[reveal,setReveal]=useState(false),[index,setIndex]=useState(0),[offer,setOffer]=useState(false),[done,setDone]=useState(false);
  const celebration=useDraftPracticeCelebration(stage===4&&!offer&&!done?index:null);
  const blocks=Object.fromEntries((lesson?.blocks??[]).map(b=>[b.block_type,b.content]));
@@ -62,8 +63,8 @@ function CuratedNumberJourney({kind,lesson,title}){
  const flash=comparison?{front:"Lihat dua baris buah. Ada buah yang tidak berpasangan?",back:<>Tiada buah berbaki. Kedua-dua kumpulan <strong>sama banyak</strong>.</>}:{front:"Antara 20 dan 30, ke mana kita bundarkan 25?",back:"30. Apabila jaraknya sama, pilih nombor puluh yang lebih besar."};
  return <section aria-label={"Pratonton "+title} className="mx-auto w-full max-w-2xl min-w-0 space-y-4 text-teal-950">
   <h2 className="break-words text-2xl font-extrabold">{title}</h2>
-  <SukuTrail stage={stage} furthest={furthest} complete={done} onGoTo={done?undefined:go}/>
-  {done?<div className={card}><h3 className="text-xl font-bold">Syabas, pengembaraan selesai!</h3><p>{comparison?"Kamu sudah membantu membandingkan dua kumpulan.":"Kamu sudah membantu mencari puluh terdekat."}</p><p>{blocks.LEARNING_OBJECTIVE?.i_can_statement}</p></div>:<>
+  <SukuTrail stage={stage} furthest={furthest} complete={done||offer||index>=5} onGoTo={done||offer||index>=5?undefined:go}/>
+  {done?<SukuMissionSuccess mission={kind} onMap={onMap}/>:<>
   {stage===0&&<div className={card}>
    {comparison?<MissionStoryFrame src={story.image_url} alt="Aina dan Adam membandingkan buah di kebun." />:<MissionStoryFrame src={bundarStory} width={1536} height={1024} alt="Haris dan Suku Penyu melihat kereta mainan yang berhenti di antara dua stesen kayu." />}
    <h3 className="text-xl font-bold">Misi Suku Penyu</h3><p>{comparison?story.story_text:"Kereta mainan Haris berhenti di nombor 27. Ada satu stesen di kiri dan satu lagi di kanan."}</p><p>{comparison?story.help_continuation:"Bantu Haris cari stesen yang lebih dekat. Suku akan tunjuk cara mengira jaraknya di Teroka."}</p>
@@ -77,7 +78,7 @@ function CuratedNumberJourney({kind,lesson,title}){
   </div>}
   {stage===3&&<RecallReveal prompt={flash.front} answer={flash.back} revealed={reveal} onReveal={()=>setReveal(v=>!v)} onNext={()=>go(4)}>{comparison&&<RambutanPairs revealed={reveal}/>}</RecallReveal>}
   {stage===4&&!done&&<PracticeSoundSwitch celebration={celebration}/>}
-  {stage===4&&(offer?<div className={card}><p>Lima latihan teras selesai. Kamu boleh tamat atau cuba lima soalan pilihan.</p><div className="flex flex-wrap gap-2"><button type="button" className={button} onClick={()=>{setIndex(5);setChoice("");setOffer(false);}}>Cuba 5 soalan pilihan</button><button type="button" className={neutral} onClick={()=>setDone(true)}>Tamat pengembaraan</button></div></div>:<div className={card}><p>{index<5?"Teras":"Pilihan"} · Soalan {index%5+1} daripada 5</p><h3 className="text-xl font-bold">{q.stem}</h3><MobileVisual visual={q.visual}/>
+  {stage===4&&(offer?<SukuMissionSuccess mission={kind} onMap={onMap} scene={comparison&&story.image_url ? <img src={story.image_url} alt="Dua bakul buah daripada cerita pembukaan" className="h-24 w-40 max-w-full rounded-xl object-cover" /> : undefined} onBonus={()=>{setIndex(5);setChoice("");setOffer(false);}}/>:<div className={card}><p>{index<5?"Teras":"Pilihan"} · Soalan {index%5+1} daripada 5</p><h3 className="text-xl font-bold">{q.stem}</h3><MobileVisual visual={q.visual}/>
     <div className="grid gap-2">{q.choices.map(c=><button type="button" className={neutral} key={c} aria-pressed={choice===c} disabled={choice===q.answer} onClick={()=>{if(choice===q.answer)return;setChoice(c);if(c===q.answer)celebration.reward();}}>{c}</button>)}</div>
     {choice&&<p role="status">{choice===q.answer?q.explanation:q.hint}</p>}
     {choice===q.answer&&<button type="button" className={button} onClick={()=>{if(index===4){setOffer(true);return;} if(index===9){setDone(true);return;}setChoice("");setIndex(i=>i+1);}}>{index===9?"Tamat pengembaraan":index===4?"Selesai latihan teras":"Soalan seterusnya"}</button>}
@@ -86,11 +87,11 @@ function CuratedNumberJourney({kind,lesson,title}){
   <p className="text-sm">Pratonton tanpa audio baharu. Tiada rekod TP, XP atau syiling.</p>
  </section>;
 }
-export default function NumberChapterReview({entry,subtopic,legacyLesson}){
+export default function NumberChapterReview({entry,subtopic,legacyLesson,onMap}){
  const Branch=branches[entry.id];
  if(entry.mode!=="published"&&!Branch&&!["batch","curated"].includes(entry.mode))return <p role="alert">Draf tidak ditemui.</p>;
  return <section aria-label={"Semakan bab: "+subtopic} className="mx-auto w-full max-w-2xl min-w-0 space-y-3">
   <p className="rounded-xl bg-amber-50 px-3 py-2 text-sm font-semibold text-amber-950">{NUMBER_LABELS[entry.mode]} · bukan penerbitan baharu</p>
-  {entry.mode==="batch"?<NumberBatchReview kind={entry.id}/>:entry.mode==="curated"?<CuratedNumberJourney title={subtopic} kind={entry.id} lesson={legacyLesson}/>:entry.mode==="published"?<div className={card}><h2 className="text-xl font-bold">{subtopic}</h2><p className="text-sm font-semibold">Gambar Misi · rujukan versi terbit</p><MissionStoryFrame {...publishedStoryArt[entry.id]} /><div className="flex flex-wrap gap-2">{!new URLSearchParams(window.location.search).get("base44_data_env")?.match(/^(dev|test)$/i)&&<Link className={button+" inline-flex items-center"} to={publishedReviewPath(entry)}>Pratonton kemas kini (baca sahaja)</Link>}<a className={neutral+" inline-flex items-center"} href={"https://studyquest-ai-1.base44.app"+publishedReviewPath(entry)} target="_blank" rel="noopener noreferrer">Versi murid live (rujukan)</a></div><p className="text-sm">Versi live belum menerima kemas kini ini.</p></div>:<Branch/>}
+  {entry.mode==="batch"?<NumberBatchReview kind={entry.id} onMap={onMap}/>:entry.mode==="curated"?<CuratedNumberJourney title={subtopic} kind={entry.id} lesson={legacyLesson} onMap={onMap}/>:entry.mode==="published"?<div className={card}><h2 className="text-xl font-bold">{subtopic}</h2><p className="text-sm font-semibold">Gambar Misi · rujukan versi terbit</p><MissionStoryFrame {...publishedStoryArt[entry.id]} /><div className="flex flex-wrap gap-2">{!new URLSearchParams(window.location.search).get("base44_data_env")?.match(/^(dev|test)$/i)&&<Link className={button+" inline-flex items-center"} to={publishedReviewPath(entry)}>Pratonton kemas kini (baca sahaja)</Link>}<a className={neutral+" inline-flex items-center"} href={"https://studyquest-ai-1.base44.app"+publishedReviewPath(entry)} target="_blank" rel="noopener noreferrer">Versi murid live (rujukan)</a></div><p className="text-sm">Versi live belum menerima kemas kini ini.</p></div>:<Branch onMap={onMap}/>}
  </section>;
 }

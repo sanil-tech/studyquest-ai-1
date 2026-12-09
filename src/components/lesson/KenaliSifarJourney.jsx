@@ -1,3 +1,4 @@
+import SukuMissionSuccess from "@/components/lesson/SukuMissionSuccess";
 import { RecallCard, RecallReveal } from "@/components/lesson/RecallCard";
 import MissionStoryFrame from "@/components/lesson/MissionStoryFrame";
 import React, { createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
@@ -380,7 +381,7 @@ function PublishedConceptVisual({ index, conceptCard }) {
   );
 }
 
-export default function KenaliSifarJourney({ studentName = "Adik", onLessonComplete, isAdminPreview = false, published = null }) {
+export default function KenaliSifarJourney({ studentName = "Adik", onLessonComplete, isAdminPreview = false, published = null, onMap }) {
   const [stage, setStage] = useState(0);
   const [started, setStarted] = useState(false);
   const startedRef = useRef(false);
@@ -753,7 +754,7 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
     };
   }, [stage, score, quizCorrect, feedbackPending, quizSpeaking, finished, quizIndex,
     questions.length, answeredScore, round]);
-  const finish = async () => {
+  const finish = async (leave = false) => {
     const coreAnswers = (published?.coreQuestions || ZERO_CORE_QUESTIONS).map((q, idx) => ({
       question_index: Number.isInteger(q.sourceIndex) ? q.sourceIndex : idx,
       option_index: answers[q.id],
@@ -765,6 +766,7 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
       setFinished(true);
       setFinishError(false);
       onLessonComplete?.({ ...result, isAdminPreview: true });
+      if (leave === true) onMap?.();
       return;
     }
     finishedRef.current = true;
@@ -772,6 +774,7 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
     try {
       await onLessonComplete?.(result);
       setFinished(true);
+      if (leave === true) onMap?.();
     } catch {
       finishedRef.current = false;
       setFinished(false);
@@ -822,7 +825,7 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
             Pratonton Draf Sebenar (baca sahaja) · Memaparkan teks, {flashcards.length} kad imbas dan {(published?.coreQuestions || ZERO_CORE_QUESTIONS).length + (published?.optionalQuestions || ZERO_OPTIONAL_QUESTIONS).length} soalan daripada draf ini. Tiada kemajuan disimpan.
           </p>
         )}
-        <SukuTrail stage={stage} furthest={furthest} onGoTo={goTo} />
+        <SukuTrail stage={stage} furthest={furthest} complete={results.core !== undefined} onGoTo={results.core === undefined ? goTo : undefined} />
       </header>
 
       {stage === 0 && !started && <section aria-labelledby="kenali-sifar-welcome" className={card + " space-y-4"}>
@@ -1020,7 +1023,13 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
           </p>}
           {round === "practice" && <Button type="button" variant="outline" className={audioControl} onClick={finish}>Tamat tanpa habiskan bonus</Button>}
         </section>}
-        {score !== undefined && <section className={card + " space-y-3"}>
+        {(finished || score !== undefined) && results.core !== undefined && <SukuMissionSuccess
+          mission="zero" onMap={finished?onMap:onMap?()=>void finish(true):undefined}
+          onBonus={!finished && round === "core" && results.practice === undefined ? ()=>showRound("practice"):undefined}
+          clips={manifest} audioEnabled={!finished && round === "core" && results.practice === undefined && autoNarration && !feedbackMuted}
+        />}
+        {score !== undefined && <details className={card + " space-y-3"}>
+          <summary className="min-h-11 cursor-pointer font-bold">Lihat ringkasan jawapan</summary>
           <h3 className="flex items-center gap-2 text-xl font-bold"><CheckCircle2 className="size-6 text-[#0F5132]" />{round === "core" ? "Pengukuhan selesai" : "Laluan Rahsia selesai"}</h3>
           <p role="status">{score} daripada {questions.length} betul pada cubaan pertama.</p>
           <p className="text-sm text-[#405A4D]">{round === "core" ? "Maklum balas latihan sahaja. Tiada penilaian TP." : "Hasil pengukuhan tidak berubah. Syiling dan XP bonus belum diaktifkan."}</p>
@@ -1029,14 +1038,13 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
             <p>{answers[q.id] === q.correct ? "Betul. " : "Jawapan yang betul: " + q.choices[q.correct] + ". "}{q.feedback}</p>
           </li>)}</ol>
           <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
-            {results.core !== undefined && !finished && <Button type="button" className={primary} onClick={finish}>Tamatkan pengembaraan</Button>}
+            {results.core !== undefined && !finished && !onMap && <Button type="button" className={primary} onClick={finish}>Tamatkan pengembaraan</Button>}
             {!finished && (round === "core"
-              ? <Button type="button" variant="outline" onClick={() => showRound("practice")}>Buka Laluan Rahsia (pilihan)</Button>
+              ? null
               : <Button type="button" variant="outline" onClick={() => showRound("core")}>Lihat semula hasil pengukuhan</Button>)}
           </div>
-        </section>}
+        </details>}
         {finishError && <p role="alert">Belum dapat menamatkan pengembaraan. Cuba lagi.</p>}
-        {finished && <p role="status" className={card + " flex gap-2 text-[#0F5132]"}><Sparkles className="size-5 shrink-0" /> Tahniah, {studentName}! Pengembaraan selesai.</p>}
       </>}
 
       <footer className="space-y-2 pb-3">

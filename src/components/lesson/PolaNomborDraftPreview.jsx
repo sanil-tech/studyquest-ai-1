@@ -1,3 +1,4 @@
+import SukuMissionSuccess from "@/components/lesson/SukuMissionSuccess";
 import { PracticeSoundSwitch, useDraftPracticeCelebration } from "@/components/lesson/PracticeCelebration";
 import { RecallCard } from "@/components/lesson/RecallCard";
 import MissionStoryFrame from "@/components/lesson/MissionStoryFrame";
@@ -88,12 +89,12 @@ function StoryIllustration(){
       className="block h-auto w-full" decoding="async"/>
   </figure>;
 }
-export default function PolaNomborDraftPreview(){
+export default function PolaNomborDraftPreview({onMap}){
   const [stage,setStage]=useState(0);
   const [index,setIndex]=useState(0);
   const [bonus,setBonus]=useState(false);
-  const [run,setRun]=useState(0);
-  const celebration=useDraftPracticeCelebration(stage===6&&index<5?run+":"+bonus+":"+index:null);
+  
+  const celebration=useDraftPracticeCelebration(stage===6&&index<5?bonus+":"+index:null);
   const lesson=patternDraft.steps[stage];
   const go=()=>{setIndex(0);setStage(s=>s+1);};
   const advance=(count)=>index+1<count?setIndex(i=>i+1):go();
@@ -105,7 +106,7 @@ export default function PolaNomborDraftPreview(){
       <p className="flex items-center gap-2 text-sm font-bold text-emerald-200"><Footprints aria-hidden="true" size={18}/> Kebun Suku Penyu · SP 1.9.1 dan 1.9.2</p>
       <h2 className="text-3xl font-black">{patternDraft.title}</h2>
     </header>
-    <div className="space-y-4 p-4 sm:p-6"><SukuTrail stage={phase} furthest={phase} complete={stage===7}/>
+    <div className="space-y-4 p-4 sm:p-6"><SukuTrail stage={phase} furthest={phase} complete={stage===7||stage===6&&(bonus||index>=5)}/>
       <h3 className="text-xl font-black">{lesson.title}</h3>
       {stage===0&&<>
         <MissionStoryFrame><StoryIllustration/></MissionStoryFrame>
@@ -125,8 +126,8 @@ export default function PolaNomborDraftPreview(){
       {stage===4&&<><p>{lesson.text}</p><Task key={index} q={getQuestion(lesson.questionIds[index])} next={()=>advance(2)} label={index===0?"Baiki tanda seterusnya":"Imbas kembali"}/></>}
       {stage===5&&<><p>Kad {index+1} daripada 2.</p><Flash key={index} q={getQuestion(lesson.questionIds[index])} next={()=>advance(2)} label={index===0?"Kad seterusnya":"Mula latihan pengukuhan"}/></>}
       {stage===6&&(q?<><p>{bonus?"Pilihan":"Teras"} · Soalan {index+1} daripada 5</p><PracticeSoundSwitch celebration={celebration}/><Task key={q.id} q={q} onCorrect={celebration.reward} next={()=>bonus&&index===4?go():setIndex(i=>i+1)} label={index===4?(bonus?"Tamat misi":"Selesai soalan teras"):"Soalan seterusnya"}/></>:
-        <div className="space-y-3"><p>Lima soalan teras selesai. Kamu boleh tamat atau cuba lima soalan pilihan.</p><div className="flex flex-wrap gap-2"><button type="button" className={button} onClick={()=>{setBonus(true);setIndex(0);}}>Cuba soalan pilihan</button><button type="button" className={button} onClick={go}>Tamat misi</button></div></div>)}
-      {stage===7&&<><p>{lesson.text}</p><div className="rounded-xl bg-emerald-50 p-4"><p className="mb-1 font-bold">Cuba sebut</p>{patternDraft.reflection.map(text=><p key={text}>{text}</p>)}</div><button type="button" className={button} onClick={()=>{setStage(0);setIndex(0);setBonus(false);setRun(v=>v+1);}}>Ulang pratonton</button></>}
+        <SukuMissionSuccess mission="pattern" onMap={onMap} onBonus={()=>{setBonus(true);setIndex(0);}}/>)}
+      {stage===7&&<SukuMissionSuccess mission="pattern" onMap={onMap}/>}
     </div>
   </article>;
 }

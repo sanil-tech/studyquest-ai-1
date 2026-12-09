@@ -1,0 +1,42 @@
+import React,{useEffect,useId,useRef} from "react";
+import { Check, Map, Sparkles } from "lucide-react";
+import suku from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
+import { NUMBER_MISSION_SUCCESS, savedMissionSuccessUrl } from "../../../base44/shared/numberMissionSuccess.mjs";
+
+export default function SukuMissionSuccess({ mission, onMap, onBonus, clips, audioEnabled=false, waiting=false, scene }) {
+  const id=useId(), heading=useRef(null), spoke=useRef(false), player=useRef(null);
+  const copy=NUMBER_MISSION_SUCCESS[mission];
+  useEffect(()=>{heading.current?.focus();},[mission]);
+  const clip=savedMissionSuccessUrl(mission,clips);
+  useEffect(()=>{
+    const audio=player.current;
+    if(!audio||!clip||!audioEnabled||spoke.current)return;
+    spoke.current=true;
+    void audio.play().catch(()=>{});
+    return ()=>audio.pause();
+  },[audioEnabled,clip]);
+  if(!copy)return null;
+  return <section aria-labelledby={id} data-mission-success={mission} className="min-w-0 overflow-hidden rounded-[1.6rem] border border-emerald-200 bg-gradient-to-br from-[#eaf6df] to-[#fff6db] p-4 text-[#142e22] shadow-sm sm:p-6">
+    {clip&&<audio ref={player} src={clip} preload="none" aria-hidden="true"/>}
+    <div className="grid items-start gap-4 sm:grid-cols-[6.25rem_minmax(0,1fr)]">
+      <div className="relative w-fit">
+        <img src={suku} alt="Suku Penyu" width="96" height="96" className="size-[76px] rounded-full border-4 border-white bg-emerald-100 object-cover shadow-sm sm:size-24"/>
+        <span className="absolute -bottom-1 -right-1 grid size-8 place-items-center rounded-full border-2 border-white bg-emerald-800 text-white"><Check className="size-4" aria-hidden="true"/></span>
+      </div>
+      <div className="min-w-0 space-y-3">
+        <p className="flex items-center gap-2 text-sm font-bold text-emerald-900"><Sparkles className="size-4 shrink-0" aria-hidden="true"/>{copy.mission}</p>
+        <h3 id={id} tabIndex={-1} ref={heading} className="break-words text-2xl font-extrabold leading-tight focus:outline-none sm:text-3xl">Misi berjaya!</h3>
+        <div className="space-y-1 rounded-2xl border border-emerald-100 bg-white/95 p-3 sm:p-4">
+          <p className="text-sm font-bold text-emerald-900">Suku Penyu</p>
+          <p className="text-lg leading-relaxed">{copy.speech}</p>
+        </div>
+        {scene}
+        <p className="border-s-4 border-[#86a968] ps-3 text-base leading-relaxed"><span className="block text-sm font-bold text-emerald-900">Cuba sebut</span>{copy.skill}</p>
+        {(onMap||onBonus)&&<div className="grid gap-2 pt-1 sm:flex sm:flex-wrap">
+          {onMap&&<button type="button" disabled={waiting} onClick={onMap} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-emerald-900 px-4 py-2 font-bold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-900 disabled:opacity-60"><Map className="size-4 shrink-0" aria-hidden="true"/>Kembali ke peta</button>}
+          {onBonus&&<button type="button" disabled={waiting} onClick={onBonus} className="min-h-12 rounded-xl border border-emerald-700 bg-white px-4 py-2 font-bold text-emerald-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-900 disabled:opacity-60">Cuba soalan bonus</button>}
+        </div>}
+      </div>
+    </div>
+  </section>;
+}
