@@ -1,0 +1,45 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {NUMBER_REVIEW,NUMBER_CHAPTER,NUMBER_YEAR,numberReviewEntry,practiceQuestions,publishedReviewPath} from "../src/lib/numberChapterReview.mjs";
+import {readFileSync} from "node:fs";
+const code=p=>readFileSync(new URL(p,import.meta.url),"utf8");
+test("15 chapter reviews route by exact year, chapter and subtopic, not shared SP",()=>{
+ const rows=Object.entries(NUMBER_REVIEW);
+ assert.equal(rows.length,15);
+ for(const [subtopic_name,meta] of rows){
+   const input={year:NUMBER_YEAR,topic_name:NUMBER_CHAPTER,subtopic_name};
+   assert.equal(numberReviewEntry(input),meta);
+   assert.equal(numberReviewEntry({...input,year:"Tahun 2"}),null);
+   assert.equal(numberReviewEntry({...input,topic_name:"Tambah dan Tolak"}),null);
+ }
+ assert.equal(numberReviewEntry({year:NUMBER_YEAR,topic_name:NUMBER_CHAPTER,subtopic_name:"constructor"}),null);
+ assert.deepEqual(Object.fromEntries(["published","batch","branch","curated"].map(mode=>[mode,rows.filter(([,v])=>v.mode===mode).length])),{published:4,batch:3,branch:6,curated:2});
+ for(const [,record] of rows.filter(([,r])=>r.mode==="published")){
+   const u=new URL(publishedReviewPath(record),"https://studyquest.example");
+   assert.equal(u.searchParams.get("lessonId"),record.id);
+   assert.equal(u.searchParams.get("lesson_version_id"),record.version);
+   assert.equal(u.searchParams.get("published_preview"),"1");
+ }
+});
+test("the two curated adaptations have five core and five optional questions with one correct choice",()=>{
+ for (const kind of ["compare","round"]){
+   const questions=practiceQuestions(kind);
+   assert.equal(questions.slice(0,5).length,5); assert.equal(questions.slice(5).length,5);
+   for (const q of questions) {
+     assert.equal(new Set(q.choices).size,3);
+     assert.equal(q.choices.filter(x=>x===q.answer).length,1);
+     if (kind==="compare"){
+       let n=q.visual.topCount-q.visual.bottomCount;if(q.stem.startsWith("Bandingkan kumpulan B"))n=-n;
+       assert.equal(q.answer,n===0?"sama banyak":n>0?"lebih banyak":"lebih sedikit");
+       assert.equal(q.visual.showPairing,false);
+     }else{
+       assert.equal(+q.answer,Math.round(q.visual.target/10)*10);
+       assert.equal(q.visual.showArrow,false);
+     }
+   }
+ }
+});
+test("every reviewed journey uses the shared visual trail",()=>{
+ for(const f of ["KenaliSifarJourney","KenaliTenJourney","KenaliTwentyJourney","TulisTwentyJourney","KenaliHundredJourney","PlaceValueMissionPreview","LebihKurangJourney","SusunanNomborPreview","PolaNomborDraftPreview","KenaliAnggaranDraftPreview"]) assert.match(code("../src/components/lesson/"+f+".jsx"),/<SukuTrail /,f);
+ for(const f of ["NumberChapterReview","NumberBatchReview"])assert.match(code("../src/components/admin/"+f+".jsx"),/<SukuTrail /,f);
+});
