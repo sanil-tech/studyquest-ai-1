@@ -20,6 +20,6 @@ test("the illustration is restricted to Banyak dan Sedikit and shown only after 
  assert.match(chapter,/const endingScene=comparison\?<RambutanMissionOutcome art=\{rambutanFinishArt\}/);
  assert.match(chapter,/rambutanFinishArt=.*banyak-sedikit-penutup-padanan-meja\.webp/);
  assert.match(chapter,/done\?<SukuMissionSuccess[^>]+scene=\{endingScene\}/);
- assert.match(chapter,/offer\?<SukuMissionSuccess[^>]+scene=\{endingScene\}/);
+ assert.match(chapter,/offer\?\(!comparison&&!roundSolved\?<BundarMissionDrive[\s\S]*?<SukuMissionSuccess[^>]+scene=\{endingScene\}/);
  assert.match(chapter,/if\(index===4\)\{setOffer\(true\);return;/);
 });
