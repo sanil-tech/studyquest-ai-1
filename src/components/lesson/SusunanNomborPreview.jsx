@@ -8,7 +8,7 @@ import NumberNeighborsRecall from "./NumberNeighborsRecall";
 import React,{useState} from "react";
 import {susunan,demo,core,bonus} from "@/data/susunanNombor.mjs";
 
-const missionIllustration = "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/5b8e3bd0fb9afa954ffb5e4675b680f0_pembukaan-susunan-nombor.webp";
+const missionIllustration = "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/b413876d5be2fdff233a278f1d168695_pembukaan-susunan-nombor-29-31.webp";
 
 const action="min-h-12 rounded-xl bg-teal-900 px-4 py-3 font-bold text-white focus-visible:outline focus-visible:outline-4 focus-visible:outline-amber-500";
 const tile="min-h-12 min-w-12 rounded-xl border-2 border-emerald-700 bg-white px-3 text-xl font-bold text-teal-950 disabled:opacity-50";
@@ -68,7 +68,7 @@ export default function SusunanNomborPreview({onMap}){
  <h2 className="text-xl font-bold leading-tight sm:text-3xl">{step===7?"Misi selesai!":step===0?susunan.title:step===8?"Ingat":stages[step]}</h2>
  </header>
  <SukuTrail stage={phase} furthest={phase} complete={step>=5&&step<=7}/>
- {step===0&&<><MissionStoryFrame src={missionIllustration} width={1200} height={800} alt="Suku Penyu memegang papan tanda kayu dan melihat ruang kosong di tepi laluan kebun. Di belakangnya ada troli berisi papan tanda."/><div className={panel}><div><h3 className="font-bold">Cerita permulaan</h3><p>{susunan.story}</p></div><div><h3 className="font-bold">Misi kamu</h3><p className="text-lg font-semibold">“{susunan.mission}”</p></div><button type="button" className={action} onClick={()=>S(1)}>Mula pengembaraan</button></div></>}
+ {step===0&&<><MissionStoryFrame src={missionIllustration} width={1200} height={800} alt="Papan kayu 29 di kiri dan 31 di kanan. Suku Penyu memegang papan tanpa nombor di atas ruang kosong di antara kedua-duanya."/><div className={panel}><div><h3 className="font-bold">Cerita permulaan</h3><p>{susunan.story}</p></div><div><h3 className="font-bold">Misi kamu</h3><p className="text-lg font-semibold">“{susunan.mission}”</p></div><button type="button" className={action} onClick={()=>S(1)}>Mula pengembaraan</button></div></>}
  {step===1&&<><div className="grid gap-2 sm:grid-cols-2"><Signs values={[14,15,16]} caption="Menaik: kecil ke besar"/><Signs values={[16,15,14]} tone="gold" caption="Menurun: besar ke kecil"/></div><Question key="demo-1" q={demo[0]} next={()=>S(2)} lastLabel="Cari nombor jiran"/></>}
  {step===2&&<NumberNeighborsCard onNext={()=>S(3)}/>}
  {step===3&&!practice&&<div className={panel}><p>Lihat satu jenis lompatan pada satu masa.</p><div className="grid grid-cols-2 gap-2 sm:grid-cols-4" aria-label="Pilih saiz lompatan">{susunan.stages[2].models.slice(0,4).map(([size],i)=><button type="button" key={size} className={tile} aria-pressed={i===model} style={i===model?{backgroundColor:"#a7f3d0"}:undefined} onClick={()=>M(i)}>{size} petak</button>)}</div><JumpDiagram n={n} up={up} down={down}/><button type="button" className={action} onClick={()=>R(true)}>Cuba satu lompatan</button></div>}

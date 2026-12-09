@@ -1,9 +1,9 @@
 export const susunan = Object.freeze({
  title: "Papan Tanda Laluan Kebun", subtopic: "Susunan Nombor", subject: "Matematik", grade:"Tahun 1", topic:"Nombor hingga 100", sk:"1.5", sp:["1.5.1","1.5.2"],
- story:"Suku Penyu mahu menunjukkan jalan ke batas baharu. Troli baru sampai dengan papan tanda yang bercampur. Suku mahu letak setiap papan di tempatnya. Satu tempat di tepi laluan masih kosong.",
- mission:"Tolong Suku susun papan tanda dari kecil ke besar. Selepas itu, pilih nombor untuk papan yang hilang.",
+ story:"Suku Penyu mahu tunjuk jalan ke batas baharu. Dua papan tanda sudah dipasang. Papan yang Suku pegang belum ada nombor.",
+ mission:"Lihat papan 29 dan 31. Nombor apa patut kita tulis pada papan di tengah?",
  reflection:"Saya boleh membilang menaik dan menurun. Saya boleh mengisi nombor yang hilang.",
- artBrief:"Ilustrasi buku cerita Melayu, Suku Penyu memandang papan tanda kayu di tangannya, di tepi laluan kebun yang bersambung ke batas. Sebuah troli memuatkan papan kosong. Fokus pada arah mata, tangan dan papan, bayang semula jadi, palet kehijauan hangat. Tiada angka atau tulisan pada ilustrasi; nombor tepat dipaparkan sebagai unsur UI berasingan.",
+ artBrief:"Ilustrasi buku cerita 3D di laluan kebun. Kekalkan Suku Penyu, troli, latar dan kedudukan papan seperti gambar penutup. Papan kayu 29 di kiri dan 31 di kanan. Papan yang dipegang Suku tiada nombor, dengan ruang pemasangan masih terbuka. Jangan tunjuk jawapan di pembukaan.",
  ledaDirection:"Bahasa Melayu Malaysia, mesra Tahun 1. Baca satu ayat pada satu masa; sebut setiap nombor dengan jelas dan beri jeda. Jangan baca jawapan ruang kosong. Skrip sahaja, bukan fail audio.",
  stages:[
   {id:"arah",title:"Susun papan tanda",text:"Menaik: mula dengan nombor kecil. Menurun: mula dengan nombor besar.",example:"Menaik: 14, 15, 16. Menurun: 16, 15, 14.",voice:"Lihat papan tanda. Empat belas, lima belas, enam belas. Nombor semakin besar. Sekarang undur: enam belas, lima belas, empat belas."},
