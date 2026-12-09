@@ -50,6 +50,8 @@ export const NUMBER_NARRATION_REPAIRS = Object.freeze({
  },
  more:{
    "pasangan-a":"Ketik benih bergaris biru di Bakul A.",
+   // Pronunciation audition only. The lesson still points to the original.
+   "sampel-bakul-a-ei":"Ketik benih bergaris biru di Bakul ei.",
    "pasangan-b":"Ketik benih bergaris biru di Bakul B.",
    "pasangan-siap":"Padanan sudah siap. Ketik Lihat benih tanpa pasangan.",
  },
