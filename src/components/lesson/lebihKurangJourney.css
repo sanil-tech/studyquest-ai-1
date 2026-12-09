@@ -56,4 +56,3 @@
 .lk-foot{margin-top:0}
 @container lk (min-width:650px){.lk-body{gap:1.25rem}.lk-stage{padding:1.1rem}}
 @container lk (max-width:420px){.lk-stage .lk-seeds{grid-template-columns:repeat(auto-fit,minmax(min(100%,44px),1fr))}.lk-stage .lk-seed{min-width:0}}
-
