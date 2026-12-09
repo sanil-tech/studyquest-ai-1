@@ -4,6 +4,7 @@ import { RecallCard } from "@/components/lesson/RecallCard";
 import MissionStoryFrame from "@/components/lesson/MissionStoryFrame";
 import SukuTrail from "./SukuTrail";
 import SukuWelcome from "./SukuWelcome";
+import SukuMissionBrief from "./SukuMissionBrief";
 import React, { useState } from "react";
 import { Leaf, Flower2, Footprints } from "lucide-react";
 import { patternDraft, patternQuestions, patternCore, patternBonus } from "../../../base44/shared/polaNomborDraft.mjs";
@@ -113,10 +114,7 @@ export default function PolaNomborDraftPreview({onMap}){
       {stage===0&&<>
         <MissionStoryFrame><StoryIllustration/></MissionStoryFrame>
         <div className="space-y-1"><p className="text-base leading-relaxed">{patternDraft.story}</p></div>
-        <div className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-amber-950">
-          <p className="mb-1 text-sm font-bold">Misi kamu</p><p className="font-semibold leading-relaxed">{patternDraft.mission}</p>
-        </div>
-        <button type="button" className={button} onClick={go}>{lesson.action}</button>
+        <SukuMissionBrief actionLabel={lesson.action} onStart={go}>{patternDraft.mission}</SukuMissionBrief>
       </>}
       {stage>=1&&stage<=3&&<>
         {stage===1?<RepeatDiagram example={patternDraft.examples.repeat}/>:<StepDiagram values={lesson.visual} delta={lesson.delta}/>}

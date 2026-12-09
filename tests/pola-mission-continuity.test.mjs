@@ -12,6 +12,7 @@ test("Misi and Cuba use the same missing-board sequence without revealing 28", (
   assert.doesNotMatch(patternDraft.openingVoice + patternDraft.art.alt, /28/);
   assert.match(CHAPTER_FINALE_ART.pattern[3], /22, 24, 26, 28, 30/);
   const component = readFileSync(new URL("../src/components/lesson/PolaNomborDraftPreview.jsx", import.meta.url), "utf8");
+  assert.match(component, /<SukuMissionBrief actionLabel=\{lesson.action\} onStart=\{go\}>\{patternDraft.mission\}/);
   assert.doesNotMatch(component, /<Signs values=\{patternMissionRoute\}/);
   assert.match(component, /useState\(-1\)/);
   assert.match(component, /stage<0&&<SukuWelcome[\s\S]*?Mula pengembaraan[\s\S]*?stage===0&&/);
