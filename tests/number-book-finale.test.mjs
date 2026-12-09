@@ -19,3 +19,7 @@ test("precise solution stays in the illustration, and previously approved illust
  assert.match(chapter,/const endingScene=comparison\?<RambutanMissionOutcome[^>]+>:<BundarMissionOutcome/);
  assert.match(chapter,/if\(index===4\)\{setOffer\(true\);return;/);
 });
+test("Tulis 0 hingga 10 uses its painted finished sign instead of a second overlay",()=>{
+ const scene=read("src/components/lesson/NumberFinaleScene.jsx");
+ assert.match(scene,/!\(art && mission==="write"\) && <g/);
+});
