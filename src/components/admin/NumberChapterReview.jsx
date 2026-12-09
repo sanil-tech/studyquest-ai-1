@@ -1,5 +1,6 @@
 import RambutanMissionOutcome from "@/components/lesson/RambutanMissionOutcome";
 import BundarMissionOutcome from "@/components/lesson/BundarMissionOutcome";
+import BundarDistanceGuide from "@/components/lesson/BundarDistanceGuide";
 import SukuMissionSuccess from "@/components/lesson/SukuMissionSuccess";
 import { PracticeSoundSwitch, useDraftPracticeCelebration } from "@/components/lesson/PracticeCelebration";
 import { RecallReveal, RambutanPairs } from "@/components/lesson/RecallCard";
@@ -39,6 +40,12 @@ const publishedStoryArt = {
 const rambutanFinishArt='https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/34a7fd5a077b40a278c462f39be4b7dd_banyak-sedikit-penutup-padanan-meja.webp';
 const bundarEndArt="https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/2b077034bdfecce9b8fb7bff11a3e6f3_kenali-bundar-penutup-haris-stesen-30.webp";
 const bundarStory='https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/f6ffe2882b6785cb940a296818168b25_kenali-bundar-haris-suku-dua-stesen.png';
+const bundarExamples=[
+  {start:20,number:27,title:"Stesen mana lebih dekat?"},
+  {start:20,number:23,title:"Cuba lihat arah yang satu lagi"},
+  {start:20,number:25,title:"Bagaimana kalau sama jauh?"},
+  {start:60,number:64,title:"Uji dengan nombor lain"},
+];
 const placePlan={guided:32,pair:85,ones:49,zero:70,tens:24,mirror:36};
 const banding=buildBandingDraft(bandingPlan);
 const bandingBlocks=Array.isArray(banding)?banding:banding?.blocks;
@@ -67,6 +74,7 @@ function CuratedNumberJourney({kind,lesson,title,onMap}){
  const c=[concept.concrete,concept.pictorial,{...concept.abstract,title:comparison?"Banyak, sedikit atau sama banyak":"Petua puluh terdekat"},{
   title:comparison?"Contoh padanan":"Contoh bundar",explanation:example.correct_reasoning||example.problem_statement,visual:example.visual
  }][sample];
+ const roundExample=bundarExamples[sample];
  const go=s=>{if(s===stage)return;setStage(s);setFurthest(prev=>Math.max(prev,s));setChoice("");setReveal(false);};
  const tryStem=comparison?"Bandingkan kumpulan 4 buah dengan kumpulan 7 buah. Kumpulan 4 buah …":"Bundarkan 76 kepada puluh terdekat.";
  const tryAnswer=comparison?"lebih sedikit":"80";
@@ -81,13 +89,16 @@ function CuratedNumberJourney({kind,lesson,title,onMap}){
    <h3 className="text-xl font-bold">Misi Suku Penyu</h3><p>{comparison?story.story_text:"Kereta mainan Haris berhenti di nombor 27. Ada satu stesen di kiri dan satu lagi di kanan."}</p><p>{comparison?story.help_continuation:"Bantu Haris cari stesen yang lebih dekat. Suku akan tunjuk cara mengira jaraknya di Teroka."}</p>
    <button type="button" className={button} onClick={()=>go(1)}>Mula pengembaraan</button>
   </div>}
-  {stage===1&&<div className={card}><p className="text-sm font-semibold">Contoh {sample+1} daripada 4</p><h3 className="text-xl font-bold">{c.title}</h3>{!comparison&&sample===0&&<p>Stesen 20 di kiri dan stesen 30 di kanan. Mula di 27.</p>}<MobileVisual visual={c.visual}/><p className="whitespace-pre-line">{c.explanation}</p><button type="button" className={button} onClick={()=>sample===3?go(2):setSample(i=>i+1)}>{sample===3?"Cuba sendiri":"Contoh seterusnya"}</button></div>}
-  {stage===2&&<div className={card}><h3 className="text-xl font-bold">Cuba bersama Suku</h3><p>{tryStem}</p><MobileVisual visual={comparison?{type:"compare_groups",topLabel:"Kumpulan A",topCount:4,topItem:"rambutan",bottomLabel:"Kumpulan B",bottomCount:7,bottomItem:"rambutan",showPairing:false}:{type:"number_line_hill",start:70,target:76,showArrow:false}}/>
+  {stage===1&&<div className={card}><p className="text-sm font-semibold">Contoh {sample+1} daripada 4</p>
+   <h3 className="text-xl font-bold">{comparison?c.title:roundExample.title}</h3>
+   {comparison?<><MobileVisual visual={c.visual}/><p className="whitespace-pre-line">{c.explanation}</p></>:<BundarDistanceGuide {...roundExample} reveal/>}
+   <button type="button" className={button} onClick={()=>sample===3?go(2):setSample(i=>i+1)}>{sample===3?"Cuba sendiri":"Contoh seterusnya"}</button></div>}
+  {stage===2&&<div className={card}><h3 className="text-xl font-bold">Cuba bersama Suku</h3><p>{tryStem}</p>{comparison?<MobileVisual visual={{type:"compare_groups",topLabel:"Kumpulan A",topCount:4,topItem:"rambutan",bottomLabel:"Kumpulan B",bottomCount:7,bottomItem:"rambutan",showPairing:false}}/>:<BundarDistanceGuide start={70} number={76} reveal={choice===tryAnswer}/>}
    <div className="sq-choice-stack" role="group" aria-label="Pilihan jawapan">{choices.map(c=><button type="button" className={neutral} aria-pressed={choice===c} disabled={choice===tryAnswer} key={c} onClick={()=>setChoice(c)}>{c}</button>)}</div>
    {choice&&<p role="status">{choice===tryAnswer?(comparison?"Betul! Kumpulan 7 ada tiga buah berbaki. Jadi kumpulan 4 lebih sedikit.":"Betul! 76 lebih dekat dengan 80."):(comparison?"Cuba padankan dua kumpulan itu satu dengan satu.":"Kira jarak dari 76 ke 70 dan ke 80.")}</p>}
    {choice===tryAnswer&&<button type="button" className={button} onClick={()=>go(3)}>Buka kad imbas</button>}
   </div>}
-  {stage===3&&<RecallReveal prompt={flash.front} answer={flash.back} revealed={reveal} onReveal={()=>setReveal(v=>!v)} onNext={()=>go(4)}>{comparison&&<RambutanPairs revealed={reveal}/>}</RecallReveal>}
+  {stage===3&&<RecallReveal prompt={flash.front} answer={flash.back} revealed={reveal} onReveal={()=>setReveal(v=>!v)} onNext={()=>go(4)}>{comparison?<RambutanPairs revealed={reveal}/>:<BundarDistanceGuide start={20} number={25} reveal={reveal}/>}</RecallReveal>}
   {stage===4&&!done&&<PracticeSoundSwitch celebration={celebration}/>}
   {stage===4&&(offer?<SukuMissionSuccess mission={kind} onMap={onMap} scene={endingScene} onBonus={()=>{setIndex(5);setChoice("");setOffer(false);}}/>:<div className={card}><p>{index<5?"Teras":"Pilihan"} · Soalan {index%5+1} daripada 5</p><h3 className="text-xl font-bold">{q.stem}</h3><MobileVisual visual={q.visual}/>
     <div className="sq-choice-stack" role="group" aria-label="Pilihan jawapan">{q.choices.map(c=><button type="button" className={neutral} key={c} aria-pressed={choice===c} disabled={choice===q.answer} onClick={()=>{if(choice===q.answer)return;setChoice(c);if(c===q.answer)celebration.reward();}}>{c}</button>)}</div>
