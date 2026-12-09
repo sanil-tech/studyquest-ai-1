@@ -10,10 +10,10 @@ test("return to the same subject and chapter, gracefully falling back to its map
  assert.equal(matchingMissionMapChapter([{id:"first"}],"first"),"first");
  assert.equal(matchingMissionMapChapter([{id:"first"}],"hidden"),null);
 });
-test("the four lesson viewers share the return path, while the studio keeps its separate preview map",()=>{
+test("the lesson viewers share the return path, while the studio keeps its separate preview map",()=>{
  const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
  const lessons=read("src/pages/LessonPage.jsx");
- assert.equal((lessons.match(/onMap=\{backToMissionMap\}/g)||[]).length,4);
+ assert.equal((lessons.match(/onMap=\{backToMissionMap\}/g)||[]).length,5);
  assert.match(read("src/pages/StudyPage.jsx"),/marker.focus\(\{preventScroll:true\}\)/);
  assert.match(read("src/components/AdminContentStudio.jsx"),/onMap=\{\(\)=>setShowNumberMap\(true\)\}/);
 });
