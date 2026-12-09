@@ -1,0 +1,25 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {narrationScript,REVIEWED_NARRATION,REVIEW_NARRATION_SCOPE} from "../base44/shared/reviewedNumberNarration.mjs";
+import {narrationKeys,findNarration,prepareNumberNarration} from "../src/lib/reviewedNumberNarration.js";
+const appId="studyquest";
+test("reviewed narration has safe slots; excludes final assessment and prevents arbitrary speech",()=>{
+ const keys=narrationKeys(Object.keys(REVIEWED_NARRATION));
+ assert.equal(Object.keys(REVIEWED_NARRATION).length,10);
+ assert.ok(keys.length>=350);
+ assert.equal(keys.length,new Set(keys).size);
+ for(const key of keys)assert.match(narrationScript(key),/^(?!.*(?:undefined|\[object Object\]))[\s\S]{3,600}$/);
+ for(const key of ["solve:misi","constructor:name","place:constructor","say whatever",[]])assert.equal(narrationScript(key),"");
+ assert.equal(narrationKeys(Object.keys(REVIEWED_NARRATION),true).length,14);
+});
+test("an original saved clip with the same wording can be reused without a provider call",async()=>{
+ const keys=["write:soalan-1","write:soalan-3"];
+ const mission=keys[0];
+ assert.equal(narrationScript(keys[0]),narrationScript(keys[1]));
+ const url="https://base44.app/api/apps/"+appId+"/files/mp/public/"+appId+"/old.wav";
+ const rows=[{scope:REVIEW_NARRATION_SCOPE,mission,script:narrationScript(mission),voice:"leda",url}];
+ const base44={entities:{ReviewLedaClip:{filter:async()=>[...rows],create:async row=>{rows.push(row);return row;}}},functions:{invoke:()=>assert.fail("No provider call for stored text")}};
+ const out=await prepareNumberNarration({base44,keys,appId});
+ assert.equal(out.generated,0);assert.equal(out.reused,1);
+ assert.equal(findNarration(out.rows,keys[1],appId).url,url);
+});
