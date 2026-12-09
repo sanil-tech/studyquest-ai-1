@@ -1,10 +1,10 @@
 export const patternDraft = {
-  title: "Jejak Papan Tanda",
+  title: "Misi Label Batas Kebun",
   curriculum: ["1.9.1", "1.9.2"],
-  story: "Suku Penyu mahu hantar benih ke pondok. Di simpang, papan tanda ke pondok sudah jatuh. Satu nombor pada papan itu hilang.",
-  mission: "Bantu Suku cari pola nombor. Nombor apa patut diisi dalam ruang kosong?",
-  openingVoice: "Suku Penyu mahu hantar benih ke pondok. Di simpang, papan tanda ke pondok sudah jatuh. Satu nombor pada papan itu hilang. Bantu Suku cari pola nombor. Nombor apa patut diisi dalam ruang kosong?",
-  art: { alt: "Suku Penyu membawa beg benih di simpang berhampiran pondok. Papan tanda yang jatuh menunjukkan 22, 24, 26, satu ruang kosong dan 30.", brief: "Pondok beratap merah, simpang, Suku dengan beg kuning dan satu papan tanda kayu. Di awal, papan jatuh dan ruang keempat kosong dalam 22, 24, 26, kosong, 30. Di penutup, papan yang sama dipasang semula dengan 28 di ruang keempat." },
+  story: "Selepas menyusun papan tanda, Suku Penyu tiba di batas kebun. Setiap batas ada label kayu. Satu label masih kosong.",
+  mission: "Lihat pola nombor pada label batas. Nombor apa patut kita tulis pada label yang kosong?",
+  openingVoice: "Selepas menyusun papan tanda, Suku Penyu tiba di batas kebun. Setiap batas ada label kayu. Satu label masih kosong. Lihat pola nombor pada label batas. Nombor apa patut kita tulis pada label yang kosong?",
+  art: { alt: "Suku Penyu di kebun dengan lima batas. Label dari kiri ke kanan: 22, 24, 26, satu label kosong dan 30.", brief: "Sambung Susunan Nombor di kebun yang sama: Suku berikat kepala hijau dan troli kayu. Lukis lima batas dan satu label kayu pada setiap batas. Label keempat kosong semasa Misi; tunjuk 28 pada label sama di penutup." },
   references: { title: "Matematik Tahun 1 SK Jilid 1", printedPages: "39–42", url: "https://fliphtml5.com/uctwc/heni/Matematik_Tahun_1_SK_Jilid_1/48/" },
   examples: {
     repeat: { group: [{ count: 3, icon: "leaf", noun: "daun" }, { count: 2, icon: "flower", noun: "bunga" }], copies: 3 },
@@ -12,14 +12,14 @@ export const patternDraft = {
   },
   reflection: ["Saya boleh sebut corak nombor.", "Saya boleh isi nombor yang hilang mengikut corak."],
   steps: [
-    {title:"Nombor pada papan tanda hilang!", action:"Mula misi"},
-    {title:"Teroka corak berulang", text:"Sebelum baiki papan, lihat corak di kebun. Kira tiga daun, kemudian dua bunga. Kumpulan 3, 2 berulang dalam susunan yang sama.", visual:[3,2,3,2,3,2], action:"Lihat corak seterusnya"},
-    {title:"Teroka langkah tetap", text:"Sekarang lihat papan tanda ke pondok. Dari 22 ke 24, naik dua. Dari 24 ke 26, naik dua lagi. Di sini nombor semakin besar, bukan berulang.", visual:[22,24,26], delta:2, action:"Lihat langkah turun"},
-    {title:"Contoh berpandu", text:"Baca dari kiri ke kanan. Nombor semakin kecil: setiap kali, bilang turun lima.", visual:[34,29,24,19], delta:-5, action:"Baiki papan tanda"},
-    {title:"Baiki papan tanda", text:"Lihat pola nombor. Ketik satu nombor untuk mengisi ruang kosong.", action:"Pilih nombor", questionIds:["guided-repeat","guided-step"]},
+    {title:"Label batas belum lengkap!", action:"Mula misi"},
+    {title:"Teroka corak berulang", text:"Sebelum isi label batas, lihat corak di kebun. Kira tiga daun, kemudian dua bunga. Kumpulan 3, 2 berulang dalam susunan yang sama.", visual:[3,2,3,2,3,2], action:"Lihat corak seterusnya"},
+    {title:"Teroka langkah tetap", text:"Sekarang lihat nombor pada label batas. Dari 22 ke 24, naik dua. Dari 24 ke 26, naik dua lagi. Di sini nombor semakin besar, bukan berulang.", visual:[22,24,26], delta:2, action:"Lihat langkah turun"},
+    {title:"Contoh berpandu", text:"Baca dari kiri ke kanan. Nombor semakin kecil: setiap kali, bilang turun lima.", visual:[34,29,24,19], delta:-5, action:"Lengkapkan label batas"},
+    {title:"Lengkapkan label batas", text:"Lihat pola nombor. Ketik satu nombor untuk mengisi ruang kosong.", action:"Pilih nombor", questionIds:["guided-repeat","guided-step"]},
     {title:"Imbas kembali", text:"Cuba sebut corak. Kemudian ketik kad untuk selak. Kamu boleh ketik lagi untuk lihat soalan semula.", action:"Selak kad", questionIds:["flash-repeat","flash-step"]},
-    {title:"Latihan pengukuhan", text:"Baiki lima tanda dahulu. Kemudian kamu boleh tamat atau cuba lima soalan pilihan.", action:"Mula latihan pengukuhan"},
-    {title:"Papan tanda sudah siap!", text:"Syabas! Papan tanda sudah dipasang semula. Terima kasih kerana membantu Suku.", action:"Tamat misi"}
+    {title:"Latihan pengukuhan", text:"Jawab lima soalan dahulu. Kemudian kamu boleh tamat atau cuba lima soalan pilihan.", action:"Mula latihan pengukuhan"},
+    {title:"Label batas sudah lengkap!", text:"Syabas! Semua batas sudah ada nombor. Terima kasih kerana membantu Suku.", action:"Tamat misi"}
   ],
 };
 const entries = [

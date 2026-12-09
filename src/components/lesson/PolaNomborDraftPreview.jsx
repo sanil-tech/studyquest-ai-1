@@ -5,7 +5,7 @@ import MissionStoryFrame from "@/components/lesson/MissionStoryFrame";
 import SukuTrail from "./SukuTrail";
 import React, { useState } from "react";
 import { Leaf, Flower2, Footprints } from "lucide-react";
-import { patternDraft, patternQuestions, patternCore, patternBonus, patternMissionRoute } from "../../../base44/shared/polaNomborDraft.mjs";
+import { patternDraft, patternQuestions, patternCore, patternBonus } from "../../../base44/shared/polaNomborDraft.mjs";
 
 const button="min-h-12 rounded-xl border-2 border-transparent bg-emerald-900 px-4 py-2 font-bold text-white hover:bg-emerald-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-900";
 const slot="inline-flex min-h-12 min-w-12 items-center justify-center rounded-lg border-2 px-2 text-xl font-black tabular-nums";
@@ -85,7 +85,7 @@ function Flash({q,next,label}){
 }
 function StoryIllustration(){
   return <figure className="overflow-hidden rounded-2xl bg-emerald-50">
-    <img src="https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/0dc0e2e766b35c80e0e865d7e276fa90_pembukaan-pola-nombor.webp" alt={patternDraft.art.alt} width={1200} height={800}
+    <img src="https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/69d9dee715b8aa7e664e9122ad6dbef7_pembukaan-pola-batas.webp" alt={patternDraft.art.alt} width={1200} height={800}
       className="block h-auto w-full" decoding="async"/>
   </figure>;
 }
@@ -101,7 +101,7 @@ export default function PolaNomborDraftPreview({onMap}){
   const bank=bonus?patternBonus:patternCore;
   const q=bank[index];
   const phase=[0,1,1,1,2,3,4,4][stage];
-  return <article className="sq-lesson-frame overflow-hidden rounded-3xl border border-emerald-200 bg-white text-slate-900" aria-label="Pratonton Jejak Papan Tanda">
+  return <article className="sq-lesson-frame overflow-hidden rounded-3xl border border-emerald-200 bg-white text-slate-900" aria-label="Pratonton Pola Nombor: Misi Label Batas Kebun">
     <header className="bg-emerald-950 px-4 py-5 text-white sm:px-6">
       <p className="flex items-center gap-2 text-sm font-bold text-emerald-200"><Footprints aria-hidden="true" size={18}/> Kebun Suku Penyu · SP 1.9.1 dan 1.9.2</p>
       <h2 className="text-3xl font-black">{patternDraft.title}</h2>
@@ -112,7 +112,7 @@ export default function PolaNomborDraftPreview({onMap}){
         <MissionStoryFrame><StoryIllustration/></MissionStoryFrame>
         <div className="space-y-1"><p className="text-sm font-bold text-emerald-800">Cerita Suku</p><p className="text-base leading-relaxed">{patternDraft.story}</p></div>
         <div className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-amber-950">
-          <p className="mb-1 text-sm font-bold">Misi kamu</p><p className="mb-3 font-semibold leading-relaxed">{patternDraft.mission}</p><Signs values={patternMissionRoute} continuous/>
+          <p className="mb-1 text-sm font-bold">Misi kamu</p><p className="font-semibold leading-relaxed">{patternDraft.mission}</p>
         </div>
         <button type="button" className={button} onClick={go}>Mula pengembaraan</button>
       </>}
@@ -123,7 +123,7 @@ export default function PolaNomborDraftPreview({onMap}){
         {stage===2&&<NumberGrid values={lesson.visual}/>}
         <button type="button" className={button} onClick={go}>{lesson.action}</button>
       </>}
-      {stage===4&&<><p>{index===1?"Kembali ke papan tanda yang jatuh di simpang.": "Cuba satu pola berulang dahulu."} {lesson.text}</p><Task key={index} q={getQuestion(lesson.questionIds[index])} next={()=>advance(2)} label={index===0?"Baiki tanda seterusnya":"Imbas kembali"}/></>}
+      {stage===4&&<><p>{index===1?"Lihat semula label batas di kebun.": "Cuba satu pola berulang dahulu."} {lesson.text}</p><Task key={index} q={getQuestion(lesson.questionIds[index])} next={()=>advance(2)} label={index===0?"Lihat label batas":"Imbas kembali"}/></>}
       {stage===5&&<><p>Kad {index+1} daripada 2.</p><Flash key={index} q={getQuestion(lesson.questionIds[index])} next={()=>advance(2)} label={index===0?"Kad seterusnya":"Mula latihan pengukuhan"}/></>}
       {stage===6&&(q?<><p>{bonus?"Pilihan":"Teras"} · Soalan {index+1} daripada 5</p><PracticeSoundSwitch celebration={celebration}/><Task key={q.id} q={q} onCorrect={celebration.reward} next={()=>bonus&&index===4?go():setIndex(i=>i+1)} label={index===4?(bonus?"Tamat misi":"Selesai soalan teras"):"Soalan seterusnya"}/></>:
         <SukuMissionSuccess mission="pattern" onMap={onMap} onBonus={()=>{setBonus(true);setIndex(0);}}/>)}
