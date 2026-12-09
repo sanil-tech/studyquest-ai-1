@@ -1,6 +1,6 @@
 import React,{useEffect,useId,useRef} from "react";
 import NumberFinaleScene from "@/components/lesson/NumberFinaleScene";
-import { Check, Map, Sparkles } from "lucide-react";
+import { BookOpen, Check, Map, Sparkles } from "lucide-react";
 import suku from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
 import { NUMBER_MISSION_SUCCESS, savedMissionSuccessUrl } from "../../../base44/shared/numberMissionSuccess.mjs";
 
@@ -17,9 +17,9 @@ export default function SukuMissionSuccess({ mission, onMap, onBonus, clips, aud
     return ()=>audio.pause();
   },[audioEnabled,clip]);
   if(!copy)return null;
-  return <section aria-labelledby={id} data-mission-success={mission} className="min-w-0 overflow-hidden rounded-[1.6rem] border border-emerald-200 bg-gradient-to-br from-[#eaf6df] to-[#fff6db] p-4 text-[#142e22] shadow-sm sm:p-6">
+  return <section aria-labelledby={id} data-mission-success={mission} className="min-w-0 space-y-4 text-[#142e22]">
     {clip&&<audio ref={player} src={clip} preload="none" aria-hidden="true"/>}
-    <div className="grid items-start gap-4 sm:grid-cols-[6.25rem_minmax(0,1fr)]">
+    <div data-mission-hero className="grid min-w-0 items-start gap-4 overflow-hidden rounded-[1.6rem] border border-emerald-200 bg-gradient-to-br from-[#eaf6df] to-[#fff6db] p-4 shadow-sm sm:grid-cols-[6.25rem_minmax(0,1fr)] sm:p-6">
       <div className="relative w-fit">
         <img src={suku} alt="Suku Penyu" width="96" height="96" className="size-[76px] rounded-full border-4 border-white bg-emerald-100 object-cover shadow-sm sm:size-24"/>
         <span className="absolute -bottom-1 -right-1 grid size-8 place-items-center rounded-full border-2 border-white bg-emerald-800 text-white"><Check className="size-4" aria-hidden="true"/></span>
@@ -32,12 +32,15 @@ export default function SukuMissionSuccess({ mission, onMap, onBonus, clips, aud
           <p className="text-lg leading-relaxed">{copy.speech}</p>
         </div>
         {scene ?? <NumberFinaleScene mission={mission}/>}
-        <p className="border-s-4 border-[#86a968] ps-3 text-base leading-relaxed"><span className="block text-sm font-bold text-emerald-900">Cuba sebut</span>{copy.skill}</p>
-        {(onMap||onBonus)&&<div className="grid gap-2 pt-1 sm:flex sm:flex-wrap">
-          {onMap&&<button type="button" disabled={waiting} onClick={onMap} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-emerald-900 px-4 py-2 font-bold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-900 disabled:opacity-60"><Map className="size-4 shrink-0" aria-hidden="true"/>Kembali ke peta</button>}
-          {onBonus&&<button type="button" disabled={waiting} onClick={onBonus} className="min-h-12 rounded-xl border border-emerald-700 bg-white px-4 py-2 font-bold text-emerald-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-900 disabled:opacity-60">Cuba soalan bonus</button>}
-        </div>}
       </div>
     </div>
+    <aside data-mission-recap aria-labelledby={id+"-recap"} className="min-w-0 rounded-2xl border border-teal-200 bg-[#f4faf8] px-4 py-3 sm:px-5">
+      <h4 id={id+"-recap"} className="mb-1 flex items-center gap-2 text-base font-extrabold text-teal-950"><BookOpen className="size-5 shrink-0" aria-hidden="true"/>Saya belajar</h4>
+      <p className="break-words text-base leading-relaxed text-[#183b32]">{copy.recap}</p>
+    </aside>
+    {(onMap||onBonus)&&<div className="grid gap-2 sm:flex sm:flex-wrap">
+          {onMap&&<button type="button" disabled={waiting} onClick={onMap} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-emerald-900 px-4 py-2 font-bold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-900 disabled:opacity-60"><Map className="size-4 shrink-0" aria-hidden="true"/>Kembali ke peta</button>}
+          {onBonus&&<button type="button" disabled={waiting} onClick={onBonus} className="min-h-12 rounded-xl border border-emerald-700 bg-white px-4 py-2 font-bold text-emerald-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-900 disabled:opacity-60">Cuba soalan bonus</button>}
+    </div>}
   </section>;
 }

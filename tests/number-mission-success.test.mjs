@@ -17,6 +17,8 @@ test("all 15 number missions have separate story callbacks and a single learner 
   assert.match(item.speech,/Terima kasih kerana bantu /);
   assert.match(item.speech,/Jumpa lagi di misi seterusnya[.!]$/);
   assert.match(item.skill,/^Saya boleh /);
+  assert.ok(item.recap && item.recap.length <= 115);
+  assert.doesNotMatch(item.recap,/saya boleh|cuba sebut|\?/i);
   assert.doesNotMatch(item.speech,/saya suku|saya boleh|syiling|mata pengalaman/i);
  }
 });
@@ -49,4 +51,13 @@ test("four published viewers and eight draft renderers use the same finish card,
   assert.match(source,/onMap=/);
   assert.match(source,/onBonus=/);
  }
+});
+
+test("all 15 recap statements are distinct and visually separate from the celebration",()=>{
+ const source=read("src/components/lesson/SukuMissionSuccess.jsx");
+ assert.equal(new Set(Object.values(NUMBER_MISSION_SUCCESS).map(c=>c.recap)).size,15);
+ assert.match(NUMBER_MISSION_SUCCESS.place.recap,/4.*puluh.*40.*6.*sa.*6/);
+ assert.match(NUMBER_MISSION_SUCCESS.combine.recap,/2 dan 4.*6.*3 dan 3/);
+ assert.match(source,/data-mission-hero[\s\S]*?<\/div>\s*<\/div>\s*<aside data-mission-recap[\s\S]*?Saya belajar[\s\S]*?copy.recap[\s\S]*?<\/aside>[\s\S]*?Kembali ke peta/);
+ assert.doesNotMatch(source,/Cuba sebut|copy.skill/);
 });
