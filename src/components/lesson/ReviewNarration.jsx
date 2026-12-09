@@ -16,12 +16,13 @@ export default function ReviewNarration({slot,waiting=false}){
    if(!el||!url||!enabled||waiting)return;
    let current=true;
    void el.play().then(()=>{if(current)setFailure(null);},()=>{if(current)setFailure(slot);});
-   return ()=>{current=false;el.pause();};
+   const late=window.setTimeout(()=>{if(current&&el.currentTime===0&&(el.readyState<2||el.paused))setFailure(slot);},4000);
+   return ()=>{current=false;window.clearTimeout(late);el.pause();};
  },[url,slot,enabled,waiting]);
  if(!url||!enabled||waiting)return null;
  return <>
-   <audio key={slot} ref={player} src={url} preload="auto" aria-hidden="true" data-review-narration={slot} onError={()=>setFailure(slot)}/>
-   {failure===slot&&<button type="button" className={smallButton} onClick={()=>player.current?.play().then(()=>setFailure(null)).catch(()=>setFailure(slot))}>Dengar bacaan Suku</button>}
+   <audio key={slot} ref={player} src={url} preload="auto" aria-hidden="true" data-review-narration={slot} onPlaying={()=>setFailure(null)} onError={()=>setFailure(slot)}/>
+   {failure===slot&&<button type="button" className={smallButton} onClick={()=>{const el=player.current;if(!el)return;if(el.readyState<2)el.load();void el.play().then(()=>setFailure(null)).catch(()=>setFailure(slot));}}>Dengar bacaan Suku</button>}
  </>;
 }
 

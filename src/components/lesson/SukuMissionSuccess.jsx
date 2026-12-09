@@ -23,16 +23,18 @@ export default function SukuMissionSuccess({ mission, onMap, onBonus, clips, aud
     if(!audio||!clip||!audioEnabled||previewUrl||spoke.current===clip)return;
     let active=true;
     void audio.play().then(()=>{if(active)spoke.current=clip;}).catch(()=>{if(active)setBlockedClip(clip);});
-    return ()=>{active=false;audio.pause();};
+    const late=window.setTimeout(()=>{if(active&&audio.currentTime===0&&(audio.readyState<2||audio.paused))setBlockedClip(clip);},4000);
+    return ()=>{active=false;window.clearTimeout(late);audio.pause();};
   },[audioEnabled,clip,previewUrl]);
   function retryAudio(){
     const audio=player.current;
     if(!audio||!clip||!audioEnabled)return;
-    void audio.play().then(()=>{spoke.current=clip;setBlockedClip("");}).catch(()=>{});
+    if(audio.readyState<2)audio.load();
+    void audio.play().then(()=>{spoke.current=clip;setBlockedClip("");}).catch(()=>setBlockedClip(clip));
   }
   if(!copy)return null;
   return <section aria-labelledby={id} data-mission-success={mission} className="min-w-0 space-y-4 text-[#142e22]">
-    {clip&&!previewUrl&&<audio ref={player} src={clip} preload={audioEnabled?"auto":"none"} aria-hidden="true"/>}
+    {clip&&!previewUrl&&<audio ref={player} src={clip} preload={audioEnabled?"auto":"none"} aria-hidden="true" onPlaying={()=>setBlockedClip("")} onError={()=>setBlockedClip(clip)}/>}
     {audioEnabled&&clip&&blockedClip===clip&&!previewUrl&&<button type="button" onClick={retryAudio} className="min-h-11 rounded-xl border border-emerald-700 bg-white px-4 py-2 font-bold text-emerald-900">Dengar ucapan Suku</button>}
     {previewUrl&&<audio className="w-full max-w-sm" controls preload="none" aria-label="Dengar Leda · Misi Berjaya" src={previewUrl}/>}
     <div data-mission-hero className="grid min-w-0 items-start gap-4 overflow-hidden rounded-[1.6rem] border border-emerald-200 bg-gradient-to-br from-[#eaf6df] to-[#fff6db] p-4 shadow-sm sm:grid-cols-[6.25rem_minmax(0,1fr)] sm:p-6">
