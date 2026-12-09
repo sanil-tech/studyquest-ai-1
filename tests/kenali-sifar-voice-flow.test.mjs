@@ -167,7 +167,7 @@ test("reinforcement advances only if choice is correct and feedback has finished
 test("flashcard tap reveals the answer and plays that stored face at the flip midpoint", () => {
   const start=source.indexOf("  const showFlashFace = ");
   const end=source.indexOf("\n\n  useEffect(",start);
-  const timers=new Map(), played=[], visual=[];
+  const timers=new Map(), played=[], visual=[], reviewed=[];
   let id=0;
   const window={
     clearTimeout(key){timers.delete(key);},
@@ -176,7 +176,7 @@ test("flashcard tap reveals the answer and plays that stored face at the flip mi
   };
   const show=vm.runInNewContext(source.slice(start,end)+"\nshowFlashFace",{
     window, document:{hidden:false}, flashFace:{current:{}}, flashAudioEpoch:{current:0}, flashAudioTimer:{current:null},
-    setFlash:i=>visual.push(i), setFlipped:v=>visual.push(v), feedbackMuted:false, savedVersionId:"sample",
+    setFlash:i=>visual.push(i), setFlipped:v=>visual.push(v), setFlashReviewed:v=>reviewed.push(v), feedbackMuted:false, savedVersionId:"sample",
     stopTeacherVoice(){}, unlockSukuPenyuAudio(){}, playSukuPenyuClip:key=>played.push(key), manifest:{},
   });
   show(1,"back",true);
@@ -191,4 +191,7 @@ test("flashcard tap reveals the answer and plays that stored face at the flip mi
   show(2,"front");
   abandoned();
   assert.deepEqual(played,["published-sample-flash-1-back","published-sample-flash-2-front"]);
+  show(0,"back");
+  assert.equal(played.at(-1),"published-sample-flash-0-back", "A separate reveal plays immediately, without waiting for a flip.");
+  assert.deepEqual(reviewed,[true,true,true]);
 });

@@ -962,7 +962,7 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
           </div>
           {!published||flashcards[flash].visual?.type==="zero_container"?<RecallReveal
             prompt={flashcards[flash].prompt} answer={flashcards[flash].answer} revealed={flipped}
-            onReveal={()=>showFlashFace(flash, flipped ? "front" : "back", true)}>
+            onReveal={()=>showFlashFace(flash, flipped ? "front" : "back")}>
             {flashcards[flash].visual?.type==="zero_container"?<ContainerFigure kind={flashcards[flash].visual.container} count={flashcards[flash].visual.count} item={flashcards[flash].visual.item} spaced/>:
               <ContainerFigure kind={flashcards[flash].visual} item={flash===1?"pensel":"epal"}/>}
           </RecallReveal>:<RecallCard title={null}><button type="button" aria-pressed={flipped}

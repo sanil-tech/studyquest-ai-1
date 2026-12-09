@@ -41,7 +41,7 @@ export function RambutanPairs({revealed}){
     <Fruit/>{marks.has(id)&&<Check className="absolute -right-1 -top-1 size-4 rounded-full bg-emerald-800 p-0.5 text-white" aria-hidden="true"/>}
    </button>;
  };
- return <div className="mx-auto w-full max-w-sm rounded-2xl border border-amber-200 bg-amber-50 p-2 sm:p-4" aria-label="Dua baris rambutan">
+ return <div className="mx-auto w-full max-w-sm rounded-2xl border border-amber-200 bg-amber-50 p-2 sm:p-4" role="group" aria-label="Dua baris rambutan">
    <div role="group" aria-label="Baris atas" className="grid grid-cols-4 gap-1">{Array.from({length:4},(_,i)=>fruit("atas",i))}</div>
    <div className="grid h-7 grid-cols-4 gap-1" aria-hidden="true">{revealed&&Array.from({length:4},(_,i)=><span key={i} data-pair-line="true" className="sq-recall-pair-line mx-auto border-l-2 border-dashed border-emerald-700" style={{animationDelay:(i*65)+"ms"}}/>)}</div>
    <div role="group" aria-label="Baris bawah" className="grid grid-cols-4 gap-1">{Array.from({length:4},(_,i)=>fruit("bawah",i))}</div>

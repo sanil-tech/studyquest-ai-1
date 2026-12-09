@@ -9,11 +9,11 @@ test("misi menggunakan arahan Suku; objektif tidak diambil dari kad pembukaan",(
  assert.match(journey, /LEARNING_OBJECTIVE/);
 });
 test("peta Kenali Sifar kekal sebagai identiti Kenali 1 hingga 10",()=>{
- assert.match(journey, /<SukuTrail stage=\{stage\} furthest=\{stage\}\/>/);
- for (const label of ["Ke Teroka","Ke Cuba","Ke Ingat","Ke Pengukuhan"]) assert.ok(journey.includes(label));
+ assert.match(journey, /<SukuTrail stage=\{Math.max\(0,stage\)\} furthest=\{Math.max\(0,stage\)\} complete=\{finished\}\/>/);
+ for (const label of ["Ke Teroka","Ke Cuba","Ke Ingat","Mula pengukuhan"]) assert.ok(journey.includes(label));
  assert.match(journey, /if\(teaching && countHold\.current\) return/);
 });
 test("jawapan pada kad imbas hanya dibuka dengan kawalan berasingan",()=>{
- assert.match(journey, /Lihat gambar semula.*Semak jumlah/);
+ assert.match(journey, /toggleLabel="Semak jumlah" retryLabel="Lihat gambar semula"/);
  assert.doesNotMatch(journey, /Ketik kad untuk semak|Pusing kad untuk lihat jawapan/);
 });
