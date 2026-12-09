@@ -4,6 +4,8 @@ import { RecallReveal } from "@/components/lesson/RecallCard";
 import MissionStoryFrame from "@/components/lesson/MissionStoryFrame";
 import SukuTrail from "./SukuTrail";
 import SukuWelcome from "./SukuWelcome";
+import { ArrowRight, Check, Hand } from "lucide-react";
+import { bandingPairingState, markBandingSeed } from "@/lib/bandingPairing.mjs";
 import React,{useEffect,useMemo,useRef,useState} from "react";
 import {BANDING_MISSION,BANDING_TITLE} from "../../../base44/shared/lebihKurang.mjs";
 import "./lebihKurangJourney.css";
@@ -14,14 +16,33 @@ const button="lk-action";
 const seq=n=>Array.from({length:n},(_,i)=>i);
 function Pairing({a,b,onNext}){
  const [marked,M]=useState([0,0]),[show,S]=useState(false);
- const pairs=Math.min(...marked),done=pairs===Math.min(a,b);
- return <div className="lk-section"><p>Ketik satu benih di setiap bakul untuk membuat satu pasangan.</p>
- <div className="lk-baskets">{[a,b].map((count,side)=><div className="lk-box" key={side}><h3>Bakul {side?"B":"A"}</h3><div className="lk-seeds">{seq(count).map(i=>{
- const selected=i<marked[side],available=!selected&&i===marked[side]&&!done&&marked[side]<=marked[1-side];
- return <button className="lk-seed" data-pair={i<pairs} data-left={show&&i>=pairs} key={i} type="button" disabled={!available} onClick={()=>M(previous=>previous.map((n,s)=>s===side?n+1:n))} aria-label={"Bakul "+(side?"B":"A")+", benih "+(i+1)} aria-pressed={selected}><i aria-hidden="true"/>{i<pairs&&<span aria-hidden="true">✓</span>}</button>;
- })}</div></div>)}</div>
- <p role="status">{show?"Bakul B masih ada "+(b-a)+" benih tanpa pasangan. "+b+" lebih daripada "+a+"; "+a+" kurang daripada "+b+".":done?"Semak bakul yang masih ada benih tanpa pasangan.":pairs+" pasangan. "+(marked[0]>marked[1]?"Sekarang ketik benih Bakul B.":marked[1]>marked[0]?"Sekarang ketik benih Bakul A.":"Pilih benih untuk pasangan seterusnya.")}</p>
- {done&&<button className={button} onClick={show?onNext:()=>S(true)}>{show?"Banding nombor lebih besar":"Lihat baki benih"}</button>}</div>;
+ const {pairs,limit,done,next}=bandingPairingState(marked,a,b);
+ const baskets=["A","B"];
+ return <div className="lk-section">
+  <div className="lk-pair-steps" aria-label="Urutan membuat satu pasangan">
+    {baskets.map((label,side)=><React.Fragment key={label}>
+      {side===1&&<ArrowRight aria-hidden="true" className="size-4"/>}
+      <span className="lk-pair-step" data-current={next===side} aria-current={next===side?"step":undefined}><b>{side+1}</b> Bakul {label}</span>
+    </React.Fragment>)}
+  </div>
+  <p className="lk-pair-direction">{done?"Semua pasangan sudah dibuat.":next===0?"Mula di Bakul A. Ketik benih bergaris biru.":"Sekarang ke Bakul B. Ketik benih bergaris biru."}</p>
+  <div className="lk-baskets">{[a,b].map((count,side)=><div className="lk-box" key={side} data-pair-turn={next===side}>
+   <h3>Bakul {baskets[side]}</h3><div className="lk-seeds">{seq(count).map(i=>{
+    const paired=i<pairs, selected=i<marked[side], available=next===side&&i===marked[side];
+    return <button className="lk-seed" data-pair={paired} data-waiting={selected&&!paired} data-next={available}
+      data-left={show&&!paired} key={i} type="button" disabled={!available}
+      onClick={()=>M(previous=>markBandingSeed(previous,a,b,side,i))}
+      aria-label={"Bakul "+baskets[side]+", benih "+(i+1)+(paired?", pasangan "+(i+1):available?", ketik sekarang":selected?", menunggu pasangan":"")}
+      aria-pressed={selected}><i aria-hidden="true"/>{paired?<span className="lk-pair-badge" aria-hidden="true">{i+1}</span>:available?<Hand aria-hidden="true" className="lk-pair-hand"/>:selected?<span className="lk-pair-badge lk-pair-pending" aria-hidden="true">{i+1}</span>:null}</button>;
+   })}</div></div>)}</div>
+  <div className="lk-pair-evidence" role="status">
+    {next===1?<p>Benih A dipilih. Pilih benih B untuk melengkapkan pasangan {pairs+1}.</p>
+     :pairs>0?<p><Check className="inline size-4 align-text-bottom" aria-hidden="true"/> {pairs} daripada {limit} pasangan siap.</p>
+     :<p>Dua benih, satu dari setiap bakul, menjadi satu pasangan.</p>}
+    {show&&<p>Bakul B ada {b-a} benih tanpa pasangan. {b} lebih daripada {a}; {a} kurang daripada {b}.</p>}
+  </div>
+  {done&&<button type="button" className={button} onClick={show?onNext:()=>S(true)}>{show?"Banding nombor lebih besar":"Lihat baki benih"}</button>}
+ </div>;
 }
 function Quantities({n,highlight}){
  const tens=Math.floor(n/10),ones=n%10;

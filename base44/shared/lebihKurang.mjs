@@ -26,7 +26,7 @@ export function bandingQuestion({a,b,format},idx=0){
   const hint=Math.max(a,b)<10?"Padankan satu dengan satu. Bakul yang masih ada benih mempunyai lebih banyak.":Math.max(a,b)===100?"Satu ratus sama dengan sepuluh dulang penuh. Bandingkan bilangan dulang dahulu.":tens(a)!==tens(b)?"Bandingkan bilangan dulang penuh dahulu.":"Dulang penuh sama banyak. Bandingkan benih di luar dulang.";
   return {a,b,format,instruction:format==="ayat"?`Lengkapkan ayat: ${a} … ${b}.`:format==="lebih"?"Yang mana lebih banyak?":"Yang mana lebih sedikit?",options,correctIndex:options.indexOf(correct),hint,explanation:`${a} ${relation} ${b}.`};
 }
-export const BANDING_MISSION = "Suku perlukan bantuan kamu! Padankan benih daripada dua bakul, satu dengan satu. Bakul mana ada lebih banyak benih?";
+export const BANDING_MISSION = "Suku perlukan bantuan kamu! Padankan satu benih dari Bakul A dengan satu benih dari Bakul B. Bakul mana ada lebih banyak benih?";
 
 export function buildBandingDraft(input){
   const items=readBandingPlan(input);
