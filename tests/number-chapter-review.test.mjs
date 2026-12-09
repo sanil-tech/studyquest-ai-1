@@ -95,7 +95,7 @@ test("the seed diagrams keep ten seeds per tray and highlight only the added see
  assert.match(css,/grid-template-columns:repeat\(5,minmax\(0,1fr\)\)/);
  assert.match(hundred,/highlightSeed=\{phase===1\?before.loose:-1\}/);
  assert.match(hundred,/highlightTray=\{phase===2\?after.trays-1:-1\}/);
- assert.match(hundred,/Garis jingga: dulang baharu yang diisi/);
+ assert.match(hundred,/Garis biru: dulang baharu yang diisi/);
 });
 
 test("only the first full-tray model labels the two five-seed rows and their total",()=>{

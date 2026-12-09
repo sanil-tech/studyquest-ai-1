@@ -79,7 +79,7 @@ function Regroup({onNext}){
   return <div className="space-y-3">
     <p>{["Ada sembilan dulang penuh dan sembilan benih di luar. Semuanya 99.","Satu benih tadi menjadikan jumlahnya 100. Sekarang masukkan 10 benih di luar ke dalam satu dulang kosong.","Kini ada sepuluh dulang penuh. Jumlah masih 100. Kita hanya pindahkan benih, bukan tambah lagi. Sebut: seratus."][phase]}</p>
     <Board {...diagram} reserveSeedSpace={phase===0} highlightSeed={phase===1?before.loose:-1} highlightTray={phase===2?after.trays-1:-1}/>
-    {phase>0&&<p className="kh-legend"><span aria-hidden="true"/>{phase===1?"Garis jingga: benih yang baru ditambah.":"Garis jingga: dulang baharu yang diisi."}</p>}
+    {phase>0&&<p className="kh-legend"><span aria-hidden="true"/>{phase===1?"Garis biru: benih yang baru ditambah.":"Garis biru: dulang baharu yang diisi."}</p>}
     <div role="status" className="rounded-xl bg-emerald-50 p-3 font-bold">
       {phase===1?<><p className="text-xl tabular-nums">99 + 1 = 100</p><p>Tambah satu biji benih. Sekarang ada seratus benih.</p></>
       :<p>{phase===0?"99 · sembilan puluh sembilan":"Jumlah kekal 100 · seratus"}</p>}
