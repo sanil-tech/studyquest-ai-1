@@ -23,11 +23,17 @@ test("all 15 number missions have separate story callbacks and a single learner 
  }
 });
 test("only a stored matching Leda clip can play, with no external voice fallback",()=>{
- const clip={url:"https://media.base44.com/files/public/project/success.mp3",voice:"Leda",script:NUMBER_MISSION_SUCCESS.compare.speech};
+ const clip={url:"https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/success.mp3",voice:"Leda",script:NUMBER_MISSION_SUCCESS.compare.speech};
  const playback=clip=>savedMissionSuccessUrl("compare",{[MISSION_SUCCESS_CLIP]:clip});
  assert.equal(playback(clip),clip.url);
  for(const altered of [{script:"Lihat rambutan di atas meja. Tiga rambutan Aina tiada pasangan. Jadi, Aina ada lebih banyak rambutan."},{script:"Salam!"},{voice:"Another"},{url:"https://example.com/a.mp3"},{url:"http://media.base44.com/a.mp3"}])assert.equal(playback({...clip,...altered}),"");
  assert.equal(savedMissionSuccessUrl("compare",null),"");
+ const app="6a3f271e41dc4ee0d0d5abdf";
+ const direct="https://base44.app/api/apps/"+app+"/files/mp/public/"+app+"/ending.wav";
+ assert.equal(playback({...clip,url:direct}),direct);
+ assert.equal(playback({...clip,url:direct.replace("/apps/"+app,"/apps/another-app")}),"");
+ assert.equal(playback({...clip,url:direct.replace("base44.app","base44.app:9443")}),"");
+ assert.equal(playback({...clip,url:direct.replace("/public/"+app,"/private/"+app)}),"");
 });
 test("four published viewers and eight draft renderers use the same finish card, with bonus after the fifth question",()=>{
  const files={

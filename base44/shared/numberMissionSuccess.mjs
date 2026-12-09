@@ -19,12 +19,24 @@ export const NUMBER_MISSION_SUCCESS=Object.freeze({
 });
 export const MISSION_SUCCESS_CLIP="mission-success";
 
-export function savedMissionSuccessUrl(mission, clips){
+const STUDYQUEST_APP_ID="6a3f271e41dc4ee0d0d5abdf";
+
+export function publicMissionAudioUrl(value, appId){
+  try {
+    const url=new URL(value);
+    if(url.protocol!=="https:"||url.port||url.username||url.password)return "";
+    const filePath="/files/public/"+appId+"/";
+    const apiPath="/api/apps/"+appId+"/files/mp/public/"+appId+"/";
+    if(url.hostname==="media.base44.com"&&url.pathname.startsWith(filePath)&&url.pathname!==filePath)return url.href;
+    if(["base44.app","app.base44.com"].includes(url.hostname)&&
+      [apiPath,filePath].some(path=>url.pathname.startsWith(path)&&url.pathname!==path))return url.href;
+  } catch { /* Ignore invalid asset URLs. */ }
+  return "";
+}
+
+export function savedMissionSuccessUrl(mission, clips, appId=STUDYQUEST_APP_ID){
   const copy=NUMBER_MISSION_SUCCESS[mission];
   const clip=clips?.[MISSION_SUCCESS_CLIP];
   if(!copy||!clip||String(clip.voice).toLowerCase()!=="leda"||clip.script!==copy.speech)return "";
-  try {
-    const url=new URL(clip.url);
-    return url.protocol==="https:"&&["media.base44.com","app.base44.com"].includes(url.hostname)&&!url.username&&!url.password?url.href:"";
-  } catch { return ""; }
+  return publicMissionAudioUrl(clip.url, appId);
 }

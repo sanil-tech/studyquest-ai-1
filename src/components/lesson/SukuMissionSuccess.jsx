@@ -1,5 +1,5 @@
 import {ReviewLedaPreviewContext} from "@/lib/reviewLedaPreviewContext";
-import React,{useContext,useEffect,useId,useRef} from "react";
+import React,{useContext,useEffect,useId,useRef,useState} from "react";
 import NumberFinaleScene from "@/components/lesson/NumberFinaleScene";
 import MissionRecapAvatar from "./MissionRecapAvatar";
 import { Check, Map, Sparkles } from "lucide-react";
@@ -7,7 +7,8 @@ import suku from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
 import { NUMBER_MISSION_SUCCESS, savedMissionSuccessUrl } from "../../../base44/shared/numberMissionSuccess.mjs";
 
 export default function SukuMissionSuccess({ mission, onMap, onBonus, clips, audioEnabled=false, waiting=false, scene }) {
-  const id=useId(), heading=useRef(null), spoke=useRef(false), player=useRef(null);
+  const id=useId(), heading=useRef(null), spoke=useRef(""), player=useRef(null);
+  const [blockedClip,setBlockedClip]=useState("");
   const copy=NUMBER_MISSION_SUCCESS[mission];
   const reviewClip=useContext(ReviewLedaPreviewContext);
   const previewUrl=reviewClip?.mission===mission&&reviewClip?.script===copy?.speech?reviewClip.url:"";
@@ -15,14 +16,20 @@ export default function SukuMissionSuccess({ mission, onMap, onBonus, clips, aud
   const clip=savedMissionSuccessUrl(mission,clips);
   useEffect(()=>{
     const audio=player.current;
-    if(!audio||!clip||!audioEnabled||spoke.current)return;
-    spoke.current=true;
-    void audio.play().catch(()=>{});
-    return ()=>audio.pause();
-  },[audioEnabled,clip]);
+    if(!audio||!clip||!audioEnabled||previewUrl||spoke.current===clip)return;
+    let active=true;
+    void audio.play().then(()=>{if(active)spoke.current=clip;}).catch(()=>{if(active)setBlockedClip(clip);});
+    return ()=>{active=false;audio.pause();};
+  },[audioEnabled,clip,previewUrl]);
+  function retryAudio(){
+    const audio=player.current;
+    if(!audio||!clip||!audioEnabled)return;
+    void audio.play().then(()=>{spoke.current=clip;setBlockedClip("");}).catch(()=>{});
+  }
   if(!copy)return null;
   return <section aria-labelledby={id} data-mission-success={mission} className="min-w-0 space-y-4 text-[#142e22]">
-    {clip&&!previewUrl&&<audio ref={player} src={clip} preload="none" aria-hidden="true"/>}
+    {clip&&!previewUrl&&<audio ref={player} src={clip} preload={audioEnabled?"auto":"none"} aria-hidden="true"/>}
+    {audioEnabled&&clip&&blockedClip===clip&&!previewUrl&&<button type="button" onClick={retryAudio} className="min-h-11 rounded-xl border border-emerald-700 bg-white px-4 py-2 font-bold text-emerald-900">Dengar ucapan Suku</button>}
     {previewUrl&&<audio className="w-full max-w-sm" controls preload="none" aria-label="Dengar Leda · Misi Berjaya" src={previewUrl}/>}
     <div data-mission-hero className="grid min-w-0 items-start gap-4 overflow-hidden rounded-[1.6rem] border border-emerald-200 bg-gradient-to-br from-[#eaf6df] to-[#fff6db] p-4 shadow-sm sm:grid-cols-[6.25rem_minmax(0,1fr)] sm:p-6">
       <div className="relative w-fit">
