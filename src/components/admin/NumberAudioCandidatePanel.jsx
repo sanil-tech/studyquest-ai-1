@@ -31,7 +31,13 @@ export default function NumberAudioCandidatePanel({appId}){
    {candidate&&<>
      <p role="status">{candidate.topics.filter(t=>!t.missing.length).length}/14 subtopik ada semua rujukan klip dalam senarai semakan.</p>
      <ul className="space-y-1 text-sm">{candidate.topics.map(t=><li key={t.mission}><strong>{t.title}</strong>: {Object.keys(t.suku_audio||t.reviewedAudio).length} pautan · {t.missing.length?t.missing.length+" belum sepadan":t.mode==="published"?"salinan manifest dengan penutup":"perlu disambung ke nota murid"}</li>)}</ul>
-     <button type="button" className="min-h-11 rounded-lg border px-3 font-semibold" onClick={download}>Simpan senarai pautan calon (JSON)</button>
+     <button type="button" className="min-h-11 rounded-lg border px-3 font-semibold" onClick={download}>Muat turun senarai pautan calon (JSON)</button>
+     <details className="rounded-lg border px-3 py-2">
+       <summary className="cursor-pointer font-semibold">Lihat atau salin JSON</summary>
+       <label className="mt-2 block text-sm">Senarai pautan calon
+         <textarea readOnly spellCheck={false} className="mt-1 w-full rounded border p-2 font-mono text-xs" rows={6} value={JSON.stringify(candidate,null,2)} onFocus={e=>e.currentTarget.select()}/>
+       </label>
+     </details>
    </>}
  </section>;
 }

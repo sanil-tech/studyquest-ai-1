@@ -98,3 +98,9 @@ Ini bukti main balik dalam pratonton, bukan semakan sebutan setiap klip melalui 
 - Tiada satu pun daripada empat versi mempunyai slot Misi Berjaya baharu di manifest tersimpan. Tiga mempunyai slot finish asal; itu bukan bukti penutup baharu yang diuji sudah live.
 - Sepuluh subtopik lain tiada versi murid khusus terbit dalam katalog bab ini. Inventori ReviewLedaClip yang digunakan pratonton tiada rekod dalam production melalui connector. Integrasi ReviewNarrationContext hanya dipasang oleh Admin Studio, jadi status 14/14 pratonton tidak mengesahkan audio live.
 - Tiada perubahan pada rekod atau penerbitan production. Langkah seterusnya ialah menyediakan versi calon dengan manifest kekal, semak semula pautan, kemudian uji dari paparan murid sebelum terbit.
+
+### Senarai pautan calon (9 Disember, malam MYT)
+
+Admin Studio → Peta pengembaraan → Pautan audio versi calon → Semak dan sediakan pautan calon.
+Disahkan dalam pratonton Test Data: 14/14 subtopik, 733 rujukan klip (224 asal, 495 slot semakan termasuk sampel Bakul A, dan 14 penutup). Ini kiraan rujukan, bukan bilangan fail unik. Empat calon berasaskan versi terbit mengekalkan semua pautan dan hash asal; penutup baharu ditambah pada salinan. Sepuluh subtopik mempunyai senarai audio, tetapi pelajaran semakan belum disimpan sebagai versi yang boleh dibuka murid.
+Senarai ini tidak menjana TTS atau menulis kepada pangkalan data. Sebelum terbit, simpan sebagai versi draf berasingan, imbas perbezaan dan uji dengan akaun murid rekaan dari sapaan hingga penutup (termasuk bonus).
