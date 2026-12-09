@@ -71,3 +71,11 @@ test("four live notes have all eight ordered blocks for read-only review without
   if(entry.mission==="writeTwenty")assert.ok(readTulisRows(rows));
  }
 });
+
+test("Kenali 11 hingga 20 preview shows Suku before Start, without replaying the old opening audio",async()=>{
+ const fs=await import("node:fs");
+ const view=fs.readFileSync(new URL("../src/components/lesson/KenaliTwentyJourney.jsx",import.meta.url),"utf8");
+ assert.match(view,/stage<0&&\(preview\?[\s\S]*?src=\{sukuPortrait\}[^>]*alt="Suku Penyu"[\s\S]*?Jom ke meja guli![\s\S]*?button\("Mula pengembaraan",\(\)=>go\(0\)\)/);
+ assert.match(view,/copy.greeting[\s\S]*?go\(0,0,"misi"\)/);
+ assert.match(view,/stage===0&&<>[\s\S]*?<KenaliTwentyStory\/>[\s\S]*?copy.mission/);
+});
