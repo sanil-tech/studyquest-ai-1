@@ -1,7 +1,8 @@
 import React from "react";
 import AnggaranPile from "./AnggaranPile";
 
-const jarArt = "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/1cbdfdd2ea4cc338ac6f53859620d7d0_balang-suku-kaca.webp";
+import { ANGGARAN_JAR_ART } from "@/data/anggaranCapArt.mjs";
+
 
 
 export default function AnggaranJars({ anchors, actual, phase }) {
@@ -21,7 +22,7 @@ export default function AnggaranJars({ anchors, actual, phase }) {
           <span className="mt-1 text-sm leading-tight">{known?count+" penutup":"Belum dibilang"}</span>
         </figcaption>
         <svg viewBox="0 0 160 192" role="img" aria-label={name+". "+clue} className="mx-auto block h-auto w-full max-w-36">
-          <image href={jarArt} width="160" height="192" aria-hidden="true"/>
+          <image href={ANGGARAN_JAR_ART} width="160" height="192" aria-hidden="true"/>
           <AnggaranPile count={count} capacity={high} x={21} width={118} bottom={174} maxHeight={103}/>
         </svg>
       </figure>;

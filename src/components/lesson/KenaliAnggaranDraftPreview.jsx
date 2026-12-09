@@ -7,6 +7,7 @@ import SukuWelcome from "./SukuWelcome";
 import SukuMissionBrief from "./SukuMissionBrief";
 import AnggaranJars from "./AnggaranJars";
 import AnggaranPile from "./AnggaranPile";
+import AnggaranCapCompare from "./AnggaranCapCompare";
 import { BOTTLE_CAP_ART, WOODEN_BLOCK_ART } from "@/data/anggaranCapArt.mjs";
 import { useEffect, useRef, useState } from "react";
 import { ANGGARAN_FINAL, ANGGARAN_FLASH, ANGGARAN_PRACTICE, ANGGARAN_QUESTIONS, ANGGARAN_STEPS, ANGGARAN_STORY, reviewAnggaranPractice } from "../../../base44/shared/kenaliAnggaranLearning.mjs";
@@ -110,6 +111,7 @@ export default function KenaliAnggaranDraftPreview({onMap}){
   const phase=stage<2?0:stage===2?1:stage===3?2:stage===4?3:4;
   useEffect(()=>{if(stage>0)focus.current?.focus()},[stage,step,card,index]);
   const q=ANGGARAN_QUESTIONS[index];
+  const flash=ANGGARAN_FLASH[card];
   const correct=choice===q.correct;
   const check=(event)=>{event.preventDefault();M(reviewAnggaranPractice(raw))};
   function moveQuestion(){
@@ -148,10 +150,16 @@ export default function KenaliAnggaranDraftPreview({onMap}){
       {mark&&<p role="status">{{invalid:"Tulis satu nombor bulat.",retry:`Cuba lagi. Pilih nombor antara ${ANGGARAN_PRACTICE.anchors[0]} dan ${ANGGARAN_PRACTICE.anchors[1]}.`,reasonable:"Anggaran ini munasabah. Cuba sebut sebabnya."}[mark]}</p>}
       {mark==="reasonable"&&!revealed&&<button type="button" className={secondary} onClick={()=>R(true)}>Bandingkan dengan kiraan</button>}
       {revealed&&<><p role="status"><strong>Anggaran kamu: {Number(raw)} blok.</strong> {ANGGARAN_PRACTICE.reveal}</p><button type="button" className={primary} onClick={()=>{R(false);S(4)}}>Buka kad imbas</button></>}</section>}
-    {stage===4&&<RecallReveal title={"Kad "+(card+1)+" daripada 3"} prompt={ANGGARAN_FLASH[card].front}
-      answer={ANGGARAN_FLASH[card].back} revealed={revealed} onReveal={()=>R(v=>!v)}
+    {stage===4&&<RecallReveal title={"Kad "+(card+1)+" daripada 3"} prompt={flash.context?null:flash.front}
+      answer={flash.back} revealed={revealed} onReveal={()=>R(v=>!v)}
       onNext={()=>{R(false);card===2?S(5):C(card+1)}} nextLabel={card===2?"Mula pengukuhan":"Kad seterusnya"}>
       {card===0&&<AnggaranJars anchors={ANGGARAN_STORY.anchorCounts} actual={ANGGARAN_STORY.target}/>}
+      {card===1&&<AnggaranCapCompare revealed={revealed}/>}
+      {flash.context&&<><div className="mx-auto grid w-full max-w-lg grid-cols-2 items-stretch gap-2">
+        {flash.context.map(c=><div key={c.name} className="min-w-0 rounded-xl border border-emerald-200 bg-emerald-50 p-3">
+          <p className="text-sm font-extrabold text-emerald-900">{c.name}</p><p className="mt-1 leading-snug">“{c.speech}”</p>
+        </div>)}
+      </div><p className="text-lg font-bold">{flash.front}</p></>}
     </RecallReveal>}
     {stage===5&&<section className={panel}><p>{optional?"Soalan pilihan":"Latihan pengukuhan"} {index%5+1} / 5</p><h2 className="text-xl font-bold">{q.stem}</h2><PracticeSoundSwitch celebration={celebration}/>
       {q.visual&&<Trays {...q.visual}/>}

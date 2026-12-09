@@ -16,7 +16,7 @@ export const ANGGARAN_OBJECTIVE = "Saya boleh menggunakan kumpulan rujukan untuk
 export const ANGGARAN_STEPS = Object.freeze([
   {id:"lihat", title:"Lihat rujukan", text:"Balang kiri ada 10 penutup. Balang kanan ada 20. Penutup bertindih, jadi ada yang terlindung. Bandingkan isi balang.",voice:"Balang kiri ada sepuluh penutup. Balang kanan ada dua puluh. Penutup bertindih, jadi ada yang terlindung. Bandingkan isi balang."},
   {id:"banding", title:"Bandingkan", text:"Lihat balang Suku di tengah. Ada lebih daripada 10, tetapi kurang daripada 20 penutup.",voice:"Lihat balang Suku di tengah. Ada lebih daripada sepuluh, tetapi kurang daripada dua puluh penutup."},
-  {id:"anggar", title:"Sebut anggaran", text:"Saya anggar lebih kurang 15 penutup. Saya belum bilang satu demi satu.",voice:"Saya anggar lebih kurang lima belas penutup. Saya belum bilang satu demi satu."},
+  {id:"anggar", title:"Sebut anggaran", text:"Isi balang Suku nampak lebih kurang di tengah. Jadi Suku anggar lebih kurang 15 penutup. Kalau isinya hampir sama dengan balang 20, pilih anggaran yang lebih dekat dengan 20.",voice:"Isi balang Suku nampak lebih kurang di tengah. Jadi Suku anggar lebih kurang lima belas penutup. Kalau isinya hampir sama dengan balang dua puluh, pilih anggaran yang lebih dekat dengan dua puluh."},
   {id:"semak", title:"Semak selepas menganggar", text:"Suku tuang penutup ke dulang untuk membilang. Ada 16 penutup. Anggaran 15 hampir tepat.",voice:"Suku tuang penutup ke dulang untuk membilang. Ada enam belas penutup. Anggaran lima belas hampir tepat."},
 ]);
 export const ANGGARAN_PRACTICE = Object.freeze({
@@ -36,9 +36,9 @@ export const ANGGARAN_FINAL = Object.freeze({
   reveal:"Suku tuang penutup ke dulang untuk membilang. Ada 16 penutup botol. Anggaran 15 hampir tepat.",
 });
 export const ANGGARAN_FLASH = Object.freeze([
-  {id:"tutup",front:"Balang Suku ada lebih daripada 10 penutup, tetapi kurang daripada 20. Sebut satu anggaran.",back:"Contohnya, lebih kurang 15 penutup. Anggaran lain yang hampir juga boleh diterima jika alasannya munasabah."},
-  {id:"rujukan",front:"Dua kumpulan objek tidak sama saiz. Patutkah kita menilai bilangan daripada ruang yang diisi sahaja?",back:"Tidak. Objek besar mengambil lebih banyak ruang. Gunakan rujukan dengan saiz yang sama."},
-  {id:"tepat",front:"Aina sebut “lebih kurang 15”. Adam bilang semua dan dapat 16. Mana satu anggaran?",back:"Lebih kurang 15 ialah anggaran. 16 ialah bilangan tepat selepas membilang."},
+  {id:"tutup",front:"Anggarkan bilangan penutup dalam balang Suku.",back:"Lebih kurang 15 ialah satu anggaran. Isi balang Suku nampak lebih kurang di tengah."},
+  {id:"rujukan",front:"Balang penutup besar nampak lebih penuh. Adakah penutupnya lebih banyak?",back:"Sama banyak! Kedua-dua balang ada 4 penutup. Penutup besar cuma ambil lebih banyak ruang."},
+  {id:"tepat",context:[{name:"Aina",speech:"Lebih kurang 15 penutup."},{name:"Adam",speech:"Saya bilang. Ada 16 penutup."}],front:"Siapa yang menganggar?",back:"Aina menganggar. Adam membilang untuk tahu jumlah sebenar."},
 ]);
 const q=(id,stem,choices,correct,hint,feedback,visual=null)=>Object.freeze({id,stem,choices:Object.freeze(choices),correct,hint,feedback,visual});
 export const ANGGARAN_QUESTIONS=Object.freeze([
@@ -69,7 +69,7 @@ export function reviewAnggaranPractice(raw) {
   return n>=ANGGARAN_PRACTICE.min&&n<=ANGGARAN_PRACTICE.max?"reasonable":"retry";
 }
 export const ANGGARAN_PROMPT = "Matematik Tahun 1 Kenali Anggaran, SP 1.7.1 sahaja. Gunakan adegan cerita Kit Kraf tanpa jumlah tersurat. Untuk Teroka: gunakan tiga balang sama saiz, dengan 10 dan 20 sebagai rujukan serta 16 penutup dalam balang Suku. Tunjukkan gambar dekat objek yang bertindih, bukan objek yang berbaris dan boleh dibilang. Bandingkan ruang yang diisi, dengan label bilangan untuk rujukan sahaja. Guna dulang terbuka hanya ketika membilang untuk semakan. Dedahkan bilangan misi yang tepat selepas semakan sahaja. Pendek dalam Bahasa Melayu Malaysia. Banding kumpulan diketahui sebelum sebut lebih kurang; anggaran bukan tekaan, kira tepat atau bundar. Bezakan sedikit/banyak melalui rujukan; tiada jawapan dalam misi atau petunjuk. Untuk latihan terbuka terima sebab/julat munasabah; MCQ tiga pilihan jauh dan tepat satu menjawab soalan. 5 asas + 5 pilihan, maklum balas lembut, tiada TP/ganjaran. Jangan reka media atau jumlah yang bercanggah. Gunakan jumlah sebenar hanya sebagai semakan selepas cubaan.";
-const audioText=text=>text.replace(/\b(?:60|40|35|30|25|24|20|17|16|15|10|5|2)\b/g,n=>({"2":"dua","5":"lima","10":"sepuluh","15":"lima belas","16":"enam belas","17":"tujuh belas","20":"dua puluh","24":"dua puluh empat","25":"dua puluh lima","30":"tiga puluh","35":"tiga puluh lima","40":"empat puluh","60":"enam puluh"})[n]);
+const audioText=text=>text.replace(/\b(?:60|40|35|30|25|24|20|17|16|15|10|5|4|2)\b/g,n=>({"2":"dua","4":"empat","5":"lima","10":"sepuluh","15":"lima belas","16":"enam belas","17":"tujuh belas","20":"dua puluh","24":"dua puluh empat","25":"dua puluh lima","30":"tiga puluh","35":"tiga puluh lima","40":"empat puluh","60":"enam puluh"})[n]);
 export const ANGGARAN_VOICE = Object.freeze({provider:"Leda",status:"script_only",clips:{
   greeting:ANGGARAN_STORY.greeting,
   mission:ANGGARAN_STORY.voice,
@@ -79,7 +79,7 @@ export const ANGGARAN_VOICE = Object.freeze({provider:"Leda",status:"script_only
   "final-count":audioText(ANGGARAN_FINAL.reveal),
   ...Object.fromEntries(ANGGARAN_STEPS.map(x=>[x.id,x.voice])),
   practice:audioText(ANGGARAN_PRACTICE.stem), practiceReveal:audioText(ANGGARAN_PRACTICE.reveal),
-  ...Object.fromEntries(ANGGARAN_FLASH.flatMap(x=>[[x.id+"-front",audioText(x.front)],[x.id+"-back",audioText(x.back)]])),
+  ...Object.fromEntries(ANGGARAN_FLASH.flatMap(x=>[[x.id+"-front",audioText([...(x.context||[]).map(c=>c.name+" berkata: "+c.speech),x.front].join(" "))],[x.id+"-back",audioText(x.back)]])),
   ...Object.fromEntries(ANGGARAN_QUESTIONS.flatMap(x=>[[x.id+"-ask",audioText(x.stem+" "+x.choices.join(". ")+".")],[x.id+"-hint",audioText(x.hint)],[x.id+"-feedback",audioText(x.feedback)]])),
   reflection:ANGGARAN_OBJECTIVE,
 }});
