@@ -205,6 +205,20 @@ export const AuthProvider = ({ children }) => {
     return demoUser;
   };
 
+  const syncActiveStudentAvatar = (studentId, fields) => {
+    if (!getChildSessionToken() || !studentId) return;
+    setUser(current => {
+      if (current?.id !== studentId || current.app_role !== "student" || current.is_admin) return current;
+      const updated = {};
+      for (const key of ["selected_avatar", "avatar_emoji", "profile_picture_url"]) {
+        if (Object.hasOwn(fields, key) && (typeof fields[key] === "string" || fields[key] === null)) {
+          updated[key] = key === "profile_picture_url" && !/^css-avatar:[a-z0-9_]{1,24}$/.test(fields[key] || "") ? null : fields[key];
+        }
+      }
+      return {...current,...updated};
+    });
+  };
+
   const logout = (shouldRedirect = true) => {
     clearChildSessionToken();
     localStorage.removeItem('studyquest_session');
@@ -257,6 +271,7 @@ export const AuthProvider = ({ children }) => {
       checkUserAuth,
       checkAppState,
       loginAsChild,
+      syncActiveStudentAvatar,
       loginAsDemo
     }}>
       {children}

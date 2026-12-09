@@ -115,6 +115,7 @@ export const ViewModeProvider = ({ children }) => {
       id: childObj.id,
       name: childObj.nickname || childObj.full_name || "Pelajar",
       avatar: childObj.selected_avatar || childObj.avatar_emoji || "🦧",
+      selectedAvatar: childObj.selected_avatar || childObj.avatar_emoji || null,
       profile_picture_url: childObj.profile_picture_url || null,
       education_level: childObj.education_level || null,
     };

@@ -7,6 +7,9 @@ import { getActiveStudentId } from "@/lib/rewardSystem";
 import { processReward } from "@/lib/rewardEngine";
 import { personalize, resolveStudentName } from "@/lib/personalize";
 import { useAuth } from "@/lib/AuthContext";
+import { useViewMode } from "@/lib/ViewModeContext";
+import { MissionRecapAvatarProvider } from "@/components/lesson/MissionRecapAvatar";
+import { missionRecapProfile } from "@/lib/missionRecapAvatar.mjs";
 import { getChildSessionToken } from "@/lib/childSessionToken";
 import {
   Leaf,
@@ -249,6 +252,8 @@ export default function LessonPage() {
 
   // Resolve student context
   const { user: currentUser } = useAuth();
+  const { isChildMode, selectedChildProfile } = useViewMode();
+  const recapProfile=missionRecapProfile({user:currentUser,isChildMode,child:selectedChildProfile,disabled:isPreviewMode||Boolean(devSample)});
   const studentData = useMemo(() => {
     let cachedChild = null;
     try {
@@ -504,6 +509,7 @@ export default function LessonPage() {
               </div>
             )}
           </div>
+          <MissionRecapAvatarProvider profile={recapProfile}>
           {isTulisPackage ? (tulisView ? (
             <TulisTwentyJourney onMap={backToMissionMap} key={v2LessonData.lesson_version_id} blocks={tulisView.blocks} sukuAudio={tulisView.sukuAudio} preview={isPreviewMode}
               onCoreComplete={isPreviewMode ? undefined : async answers => {
@@ -596,6 +602,7 @@ export default function LessonPage() {
           onNavigateBack={() => navigate(`/study/${subjectId || ''}`)}
           onMistake={handleMistake}
         />}
+          </MissionRecapAvatarProvider>
         </div>
         <AITutorPanel
           context={tutorContext}

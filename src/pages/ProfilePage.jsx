@@ -58,19 +58,22 @@ export default function ProfilePage() {
   const [saving, setSaving] = useState(false);
   const fileInputRef = useRef(null);
   const { data, loading: hookLoading, studentUser, studentId: hookStudentId } = useStudentData();
-  const { checkUserAuth } = useAuth();
+  const { checkUserAuth, syncActiveStudentAvatar } = useAuth();
   const { selectedChildProfile, updateSelectedChildProfile, isChildMode, returnToParentMode } = useViewMode();
 
   // Helper: refresh header avatar after any avatar change
   const syncHeaderAvatar = (updatedFields) => {
     // If parent is in child mode, update the ViewModeContext profile
-    if (selectedChildProfile) {
+    if (isChildMode && selectedChildProfile) {
       const childUpdates = {};
       if (updatedFields.profile_picture_url !== undefined) childUpdates.profile_picture_url = updatedFields.profile_picture_url;
       if (updatedFields.avatar_emoji !== undefined || updatedFields.selected_avatar !== undefined) {
-        childUpdates.avatar = updatedFields.selected_avatar || updatedFields.avatar_emoji || selectedChildProfile.avatar;
+        childUpdates.selectedAvatar = updatedFields.selected_avatar || updatedFields.avatar_emoji || null;
+        childUpdates.avatar = childUpdates.selectedAvatar || selectedChildProfile.avatar;
       }
       updateSelectedChildProfile(childUpdates);
+    } else if (getChildSessionToken()) {
+      syncActiveStudentAvatar(user?.id || targetStudentId, updatedFields);
     } else {
       // Direct login: refresh AuthContext so the header user updates
       checkUserAuth();
@@ -143,6 +146,7 @@ export default function ProfilePage() {
           child_id: childId,
           child_session_token: getChildSessionToken() || undefined,
           selected_avatar: emoji,
+          clear_profile_picture: true,
         });
       } else {
         await base44.auth.updateMe({ avatar_emoji: emoji, profile_picture_url: null });

@@ -159,6 +159,7 @@ Deno.serve(async (req) => {
           app_role: "student",
           selected_avatar: user.selected_avatar,
           avatar_emoji: user.avatar_emoji,
+          profile_picture_url: /^css-avatar:[a-z0-9_]{1,24}$/.test(user.profile_picture_url || "") ? user.profile_picture_url : null,
           education_level: user.education_level || user.school_year || "",
         },
       },

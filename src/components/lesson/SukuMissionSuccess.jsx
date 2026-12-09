@@ -1,6 +1,7 @@
 import React,{useEffect,useId,useRef} from "react";
 import NumberFinaleScene from "@/components/lesson/NumberFinaleScene";
-import { BookOpen, Check, Map, Sparkles } from "lucide-react";
+import MissionRecapAvatar from "./MissionRecapAvatar";
+import { Check, Map, Sparkles } from "lucide-react";
 import suku from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
 import { NUMBER_MISSION_SUCCESS, savedMissionSuccessUrl } from "../../../base44/shared/numberMissionSuccess.mjs";
 
@@ -34,9 +35,12 @@ export default function SukuMissionSuccess({ mission, onMap, onBonus, clips, aud
         {scene ?? <NumberFinaleScene mission={mission}/>}
       </div>
     </div>
-    <aside data-mission-recap aria-labelledby={id+"-recap"} className="min-w-0 rounded-2xl border border-teal-200 bg-[#f4faf8] px-4 py-3 sm:px-5">
-      <h4 id={id+"-recap"} className="mb-1 flex items-center gap-2 text-base font-extrabold text-teal-950"><BookOpen className="size-5 shrink-0" aria-hidden="true"/>Saya belajar</h4>
-      <p className="break-words text-base leading-relaxed text-[#183b32]">{copy.recap}</p>
+    <aside data-mission-recap aria-labelledby={id+"-recap"} className="grid min-w-0 grid-cols-[2.75rem_minmax(0,1fr)] items-start gap-3 rounded-2xl border border-teal-200 bg-[#f4faf8] px-4 py-3 sm:px-5">
+      <MissionRecapAvatar/>
+      <div className="min-w-0">
+        <h4 id={id+"-recap"} className="mb-1 text-base font-extrabold text-teal-950">Saya belajar</h4>
+        <p className="break-words text-base leading-relaxed text-[#183b32]">{copy.recap}</p>
+      </div>
     </aside>
     {(onMap||onBonus)&&<div className="grid gap-2 sm:flex sm:flex-wrap">
           {onMap&&<button type="button" disabled={waiting} onClick={onMap} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-emerald-900 px-4 py-2 font-bold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-900 disabled:opacity-60"><Map className="size-4 shrink-0" aria-hidden="true"/>Kembali ke peta</button>}
