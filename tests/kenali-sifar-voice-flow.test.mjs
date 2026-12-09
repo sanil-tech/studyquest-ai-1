@@ -140,7 +140,7 @@ test("question narration preserves choice order without giving away a numeral-na
 });
 
 test("reinforcement advances only if choice is correct and feedback has finished", () => {
-  const effect = source.slice(source.indexOf('  useEffect(() => {\n    if (stage !== 4 || score !== undefined || !quizCorrect'), source.indexOf('  const finish = async () =>'));
+  const effect = source.slice(source.indexOf('  useEffect(() => {\n    if (stage !== 4 || score !== undefined || !quizCorrect'), source.indexOf('  const finish = async ('));
   const simulate = (overrides = {}) => {
     assert.ok(effect.length > 100);
     let timer, moved = 0, result;

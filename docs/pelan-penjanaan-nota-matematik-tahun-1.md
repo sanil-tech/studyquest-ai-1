@@ -133,3 +133,7 @@ Murid fikir dahulu. Jika perlu mengira atau menanda objek, ketikan pada objek bu
 
 ### Maklum balas dalam Pengukuhan
 Untuk nota pengembaraan Tahun 1, setiap item Pengukuhan perlukan sebab ringkas bagi jawapan betul melalui medan explanation, dan petunjuk lembut tanpa membocorkan jawapan melalui hint. Selepas jawapan lengkap betul, aplikasi sahaja mengurus konfeti ringkas, tepukan, kemudian narasi jika ada; jangan jana aset/URL, jangan letak sorakan sebagai isi explanation, jangan beri ganjaran TP/XP/syiling. Jawapan salah kekal pada soalan tanpa sorakan. Kawalan senyap dan kurang gerak dihormati. Gunakan bunyi tepukan/sorakan Kenali Sifar yang sedia ada dan jangan bertindih dengan penerangan Suku. Simpan pilihan tamat selepas lima latihan. [Panduan pelaksanaan](panduan-maklum-balas-pengukuhan.md).
+
+## Penutup pengembaraan
+
+Gunakan [Panduan penutup Misi Berjaya](panduan-penutup-misi-suku.md): profil Suku, sambung cerita pembukaan, satu refleksi, kembali ke peta selepas lima latihan teras dan bonus pilihan.

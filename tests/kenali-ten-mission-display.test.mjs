@@ -6,10 +6,10 @@ test("misi menggunakan arahan Suku; objektif tidak diambil dari kad pembukaan",(
  const opening=journey.slice(journey.indexOf('Misi Suku Penyu'),journey.indexOf('Misi Suku Penyu')+550);
  assert.match(opening, /TEN_MISSION_DISPLAY/);
  assert.doesNotMatch(opening, /Saya boleh|LEARNING_OBJECTIVE/);
- assert.match(journey, /LEARNING_OBJECTIVE/);
+ assert.match(journey, /<SukuMissionSuccess mission="ten"/);
 });
 test("peta Kenali Sifar kekal sebagai identiti Kenali 1 hingga 10",()=>{
- assert.match(journey, /<SukuTrail stage=\{Math.max\(0,stage\)\} furthest=\{Math.max\(0,stage\)\} complete=\{finished\}\/>/);
+ assert.match(journey, /<SukuTrail stage=\{Math.max\(0,stage\)\} furthest=\{Math.max\(0,stage\)\} complete=\{finished\|\|result\|\|part===1\}\/>/);
  for (const label of ["Ke Teroka","Ke Cuba","Ke Ingat","Mula pengukuhan"]) assert.ok(journey.includes(label));
  assert.match(journey, /if\(teaching && countHold\.current\) return/);
 });

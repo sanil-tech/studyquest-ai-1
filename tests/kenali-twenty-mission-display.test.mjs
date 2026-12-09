@@ -5,9 +5,9 @@ import {TWENTY_COPY,twentyAudioPlan,twentyAudioScripts,twentyAsset} from "../bas
 import {buildTwentyDraft,TWENTY_REVIEWED_PLAN,readTwentyJourney} from "../base44/shared/kenaliTwentyLearning.mjs";
 const journey=readFileSync(new URL("../src/components/lesson/KenaliTwentyJourney.jsx",import.meta.url),"utf8");
 const lesson=buildTwentyDraft(TWENTY_REVIEWED_PLAN);
-test("sapaan, lima peringkat Jejak Suku dan penutup datang daripada skrip yang sama",()=>{
+test("sapaan, lima peringkat Jejak Suku dan penutup ikut aliran yang sama",()=>{
  assert.match(journey,/copy.greeting/);assert.match(journey,/SukuTrail/);assert.match(journey,/\[0,1,2,2,3,4\]/);
- assert.match(journey,/copy.finish/);assert.match(journey,/toggleLabel="Semak jumlah" retryLabel="Lihat gambar semula"/);
+ assert.match(journey,/<SukuMissionSuccess mission="twenty"/);assert.match(journey,/toggleLabel="Semak jumlah" retryLabel="Lihat gambar semula"/);
  const s=twentyAudioScripts(lesson.blocks);
  assert.ok(s.misi.startsWith(TWENTY_COPY.greeting));
  assert.match(s.ten,/Sambung dengan sebelas/);

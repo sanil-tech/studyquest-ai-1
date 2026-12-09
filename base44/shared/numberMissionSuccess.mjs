@@ -22,7 +22,7 @@ export const MISSION_SUCCESS_CLIP="mission-success";
 export function savedMissionSuccessUrl(mission, clips){
   const copy=NUMBER_MISSION_SUCCESS[mission];
   const clip=clips?.[MISSION_SUCCESS_CLIP];
-  if(!copy||!clip||clip.voice!=="Leda"||clip.script!==copy.speech)return "";
+  if(!copy||!clip||String(clip.voice).toLowerCase()!=="leda"||clip.script!==copy.speech)return "";
   try {
     const url=new URL(clip.url);
     return url.protocol==="https:"&&["media.base44.com","app.base44.com"].includes(url.hostname)&&!url.username&&!url.password?url.href:"";
