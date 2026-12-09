@@ -27,7 +27,7 @@ export const CHAPTER_FINALE_ART=Object.freeze({
   "writeTwenty": [
     "workshop",
     "Label untuk bekas guli",
-    "Bekas guli kini ada label 13 di atas dan tiga belas di bawah.",
+    "Suku tersenyum melihat label yang siap ditulis: angka 13 di atas dan nama nombor tiga belas di bawah.",
     "Label bekas: 13 · tiga belas."
   ],
   "hundred": [

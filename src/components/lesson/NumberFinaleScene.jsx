@@ -138,7 +138,7 @@ export default function NumberFinaleScene({mission}){
     <rect width="780" height={art?520:415} fill={sets[place][3]}/>
     <Background place={place} id={id+"sky"}/>
     {art&&<image data-book-art={mission} href={art} x="0" y="0" width="780" height="520" preserveAspectRatio="xMidYMid slice"/>}
-    {!(art && ["write","combine","twenty"].includes(mission)) && <g transform={art?positionForScene(mission):undefined}><Content mission={mission}/></g>}
+    {!(art && ["write","combine","twenty","writeTwenty"].includes(mission)) && <g transform={art?positionForScene(mission):undefined}><Content mission={mission}/></g>}
    </svg>
    <figcaption className="px-3 py-2.5 font-bold leading-snug text-emerald-950 sm:px-4">{caption}</figcaption>
  </figure>;

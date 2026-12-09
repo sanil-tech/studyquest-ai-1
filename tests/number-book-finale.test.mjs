@@ -21,5 +21,5 @@ test("precise solution stays in the illustration, and previously approved illust
 });
 test("Painted results for writing, combination and 11–20 do not get duplicate overlays",()=>{
  const scene=read("src/components/lesson/NumberFinaleScene.jsx");
- assert.match(scene,/!\(art && \["write","combine","twenty"\]\.includes\(mission\)\) && <g/);
+ assert.match(scene,/!\(art && \["write","combine","twenty","writeTwenty"\]\.includes\(mission\)\) && <g/);
 });
