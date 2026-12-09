@@ -7,6 +7,7 @@ import notes from "@/data/nombor-100-kelompok-disemak.json";
 import {makeNumberTask,numberWord,splitTen,validNumberReview} from "../../../base44/shared/numberBatchReview.mjs";
 
 import SukuTrail from "@/components/lesson/SukuTrail";
+const writeMissionArt="https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/934db072ca84c0ee25d7ec12a979311f_tulis-0-10-misi-papan-tanda-kosong.png";
 const garden={write:["#e2f3e6","#e7ac52"],combine:["#ffeccc","#62ab86"],solve:["#dff0fa","#db805b"]};
 const button="min-h-11 rounded-xl bg-teal-900 px-4 py-2 font-bold text-white disabled:opacity-60";
 const secondary="min-h-11 rounded-xl border border-teal-700 bg-white px-3 py-2 font-semibold text-teal-950";
@@ -79,7 +80,7 @@ export default function NumberBatchReview({kind,onMap}){
   <header><p className="text-sm font-bold">Draf semakan · Skrip narasi belum diluluskan</p><h2 className="break-words text-2xl font-extrabold">{l.name}</h2></header>
   <SukuTrail stage={stage} furthest={furthest} complete={done||idx>=5} onGoTo={done||idx>=5?undefined:go}/>
   {done?<SukuMissionSuccess mission={kind} onMap={onMap}/>:<>
-   {stage===0&&<article className={card+" space-y-3"}><MissionStoryFrame><Story type={kind}/></MissionStoryFrame><h3 className="text-xl font-extrabold">{l.missionTitle}</h3><p>{l.call}</p><button className={button} onClick={()=>go(1)}>Mula pengembaraan</button></article>}
+   {stage===0&&<article className={card+" space-y-3"}>{kind==="write"?<MissionStoryFrame src={writeMissionArt} width={1536} height={1024} alt="Suku Penyu memegang sebatang pensel sambil melihat papan tanda kosong di tepi laluan."/>:<MissionStoryFrame><Story type={kind}/></MissionStoryFrame>}<h3 className="text-xl font-extrabold">{l.missionTitle}</h3><p>{l.call}</p><button className={button} onClick={()=>go(1)}>Mula pengembaraan</button></article>}
    {stage===1&&<article className={card+" space-y-3"}><p>Contoh {step+1} / {l.explore.length}</p><h3 className="text-xl font-bold">{model.title}</h3><p>{model.say}</p>
     {kind==="write"?<><DigitGuide n={model.numbers[0]}/><details><summary className="min-h-11 cursor-pointer py-2 font-bold">Lihat contoh 0 hingga 10</summary><div className="flex flex-wrap gap-1">{Array.from({length:11},(_,i)=><button key={i} aria-pressed={sample===i} className={secondary} onClick={()=>N(i)}>{i}</button>)}</div>{sample!==null&&<DigitGuide n={sample}/>}</details></>:kind==="combine"?<><Parts a={model.numbers[0]} b={model.numbers[1]}/>{step===2&&<details className="rounded-xl bg-teal-50 p-2"><summary className="min-h-11 cursor-pointer py-2 font-bold">Cuba satu lagi: hingga sepuluh</summary><Parts a={5} b={5}/><p>Lima dan lima ialah sepuluh.</p></details>}</>:<div className="grid gap-2 sm:grid-cols-2">{model.numbers.map((n,i)=><Tens key={n} n={n} label={model.numbers.length===2?(i===0?"Koleksi A":"Koleksi B"):"Koleksi benih"}/>)}</div>}
     <button className={button} onClick={()=>step+1<l.explore.length?P(step+1):go(2)}>{step+1<l.explore.length?"Contoh seterusnya":"Cuba sendiri"}</button></article>}
