@@ -73,7 +73,7 @@ function CuratedNumberJourney({kind,lesson,title}){
 export default function NumberChapterReview({entry,subtopic,legacyLesson}){
  const Branch=branches[entry.id];
  if(entry.mode!=="published"&&!Branch&&!["batch","curated"].includes(entry.mode))return <p role="alert">Draf tidak ditemui.</p>;
- return <section aria-label={"Semakan bab: "+subtopic} className="min-w-0 space-y-3">
+ return <section aria-label={"Semakan bab: "+subtopic} className="mx-auto w-full max-w-2xl min-w-0 space-y-3">
   <p className="rounded-xl bg-amber-50 px-3 py-2 text-sm font-semibold text-amber-950">{NUMBER_LABELS[entry.mode]} · bukan penerbitan baharu</p>
   {entry.mode==="batch"?<NumberBatchReview kind={entry.id}/>:entry.mode==="curated"?<CuratedNumberJourney title={subtopic} kind={entry.id} lesson={legacyLesson}/>:entry.mode==="published"?<div className={card}><h2 className="text-xl font-bold">{subtopic}</h2><div className="flex flex-wrap gap-2"><Link className={button+" inline-flex items-center"} to={publishedReviewPath(entry)}>Pratonton kemas kini (baca sahaja)</Link><a className={neutral+" inline-flex items-center"} href={"https://studyquest-ai-1.base44.app"+publishedReviewPath(entry)} target="_blank" rel="noopener noreferrer">Versi murid live (rujukan)</a></div><p className="text-sm">Versi live belum menerima kemas kini ini.</p></div>:<Branch/>}
  </section>;

@@ -117,3 +117,11 @@ Tambah dan Tolak selepas asas nombor stabil. Kemudian Pecahan, Wang, Masa dan Wa
 - Kumpul Data (8.1.1)
 - Kenali Piktograf (8.2.1)
 - Selesaikan (8.3.1)
+
+## Keputusan 9 Disember: format paparan murid
+- Kenali Sifar ialah rujukan rupa penanda peringkat dan label tindakan. Semua nota Tahun 1 mengekalkan **Misi → Teroka → Cuba → Ingat → Pengukuhan**. Papar Jejak Suku sebelum murid menekan **Mula pengembaraan**.
+- Kad tambahan dimasukkan pada peringkat yang sesuai; ia tidak menambah bilangan hentian. Contoh: 99 menjadi 100 dalam Teroka, latihan mengaplikasi dalam Cuba, dan pengingatan ringkas dalam Ingat. Lima pengukuhan teras mencukupi untuk status selesai; lima pilihan berada di bawah Pengukuhan. Refleksi dan ucapan Suku ialah penutup, bukan hentian keenam.
+- Cerita, ilustrasi dan cara berinteraksi boleh berbeza. Kunci peringkat akan datang; benarkan ulang kad yang sesuai tanpa memintas latihan. Tidak gunakan label TP/PBD pada pengukuhan.
+- Semak telefon, tablet dan komputer. Semak fokus, arahan tunggal, label jelas, sasaran ketik dan paparan nombor/objek tanpa limpahan. Uji skrin mula, teroka, keadaan jawapan salah/betul, pilihan tamat selepas 5, serta penutup. Pratonton baca sahaja tidak membuktikan simpanan kemajuan murid.
+- Bezakan nota terbit, draf Base44 Test Data, dan draf semakan yang didatangkan daripada kod cabang. Peta bab tidak mengubah rekod LessonVersion, Leda, markah, XP, syiling atau penerbitan.
+

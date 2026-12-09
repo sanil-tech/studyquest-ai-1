@@ -101,7 +101,7 @@ export default function KenaliTwentyJourney({lesson, preview=true, onCoreComplet
       {voice.enabled&&voice.urls[voice.last]&&<button type="button" className={optStyle} onClick={voice.replay}>Dengar lagi</button>}
     </div>}
     {voice.failed&&<p role="status">Bacaan belum dapat dimainkan. Kamu masih boleh ikut arahan pada kad.</p>}
-    <SukuTrail stage={stage<0?0:stageTrail[stage]} furthest={stage<0?0:stageTrail[stage]}/>
+    <SukuTrail stage={stage<0?0:stageTrail[stage]} furthest={stage<0?0:stageTrail[stage]} complete={finished}/>
     {stage<0&&<><p className="text-lg">{copy.greeting}</p>{button("Mula pengembaraan",()=>go(0,0,"misi"))}</>}
     {stage===0&&<>
       <KenaliTwentyStory/>
