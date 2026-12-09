@@ -796,7 +796,7 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
 
   return (
     <SukuSavedAudio.Provider value={manifest}>
-    <div className={"mx-auto w-full max-w-2xl space-y-4 " + ink}>
+    <div className={"sq-lesson-frame max-w-2xl space-y-4 " + ink}>
       <audio ref={celebrationRef} src={celebrationSound} preload="auto" aria-hidden="true" />
       <header className={card + " space-y-3"}
         data-preview-audio-status={isAdminPreview ? narrationStatus : undefined}
@@ -1018,7 +1018,7 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
           {autoNarration && !coreIntroPending && quizChoice === null && quizVoiceClip && <SukuAuto key={quizVoiceClip} clip={quizVoiceClip}
             text={zeroQuizVoiceText(question.prompt, question.choices)} />}
           {question.visual?.type === "zero_container" ? <ContainerFigure kind={question.visual.container} count={question.visual.count} item={question.visual.item} spaced /> : published ? (question.visual && <MathVisualDiagram visual={question.visual} />) : <QuizVisual kind={question.picture} />}
-          <div className="grid gap-2" role="group" aria-label="Pilihan jawapan">
+          <div className="sq-choice-stack" role="group" aria-label="Pilihan jawapan">
             {question.choices.map((option, index) =>
               <Option key={option} label={option} selected={quizChoice === index} disabled={quizCorrect}
                 onClick={() => chooseQuiz(index)} />)}

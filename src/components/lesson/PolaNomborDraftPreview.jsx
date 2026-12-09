@@ -67,7 +67,7 @@ function Task({q,next,label,onCorrect}){
   const correct=answer===q.answer;
   return <section className="space-y-3">
     <p className="text-lg font-bold">{q.prompt}</p><Signs values={correct?q.terms:q.shown}/>
-    <div className="flex flex-wrap gap-2" aria-label="Pilihan jawapan">{q.options.map(v=><button type="button" key={v} onClick={()=>{if(correct)return;setAnswer(v);if(v===q.answer)onCorrect?.();}} disabled={correct} className={button}>{v}</button>)}</div>
+    <div className="sq-choice-row" role="group" aria-label="Pilihan jawapan">{q.options.map(v=><button type="button" key={v} onClick={()=>{if(correct)return;setAnswer(v);if(v===q.answer)onCorrect?.();}} disabled={correct} className={button}>{v}</button>)}</div>
     {answer!==null&&<p role="status" className="rounded-xl bg-emerald-50 p-3">{correct?"Betul! "+q.explanation:q.hint}</p>}
     {correct&&<button type="button" className={button} onClick={next}>{label}</button>}
   </section>;
@@ -101,7 +101,7 @@ export default function PolaNomborDraftPreview({onMap}){
   const bank=bonus?patternBonus:patternCore;
   const q=bank[index];
   const phase=[0,1,1,1,2,3,4,4][stage];
-  return <article className="mx-auto max-w-3xl overflow-hidden rounded-3xl border border-emerald-200 bg-white text-slate-900" aria-label="Pratonton Jejak Papan Tanda">
+  return <article className="sq-lesson-frame overflow-hidden rounded-3xl border border-emerald-200 bg-white text-slate-900" aria-label="Pratonton Jejak Papan Tanda">
     <header className="bg-emerald-950 px-4 py-5 text-white sm:px-6">
       <p className="flex items-center gap-2 text-sm font-bold text-emerald-200"><Footprints aria-hidden="true" size={18}/> Kebun Suku Penyu · SP 1.9.1 dan 1.9.2</p>
       <h2 className="text-3xl font-black">{patternDraft.title}</h2>

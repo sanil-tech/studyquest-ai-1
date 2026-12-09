@@ -73,7 +73,7 @@ function Prompt({question,next,nextLabel="Seterusnya",onCorrect}) {
       <p className="mb-3 text-lg font-extrabold">{question.prompt}</p>
       <Tiles number={question.number} markedPlace={question.place} labels={false}/>
     </div>
-    <div className="grid grid-cols-2 gap-2 sm:grid-cols-3" aria-label={askPlace?"Pilih nama tempat":"Pilih nilai"}>
+    <div className="sq-choice-row" role="group" aria-label={askPlace?"Pilih nama tempat":"Pilih nilai"}>
       {question.options.map(v=><button key={v} type="button" disabled={correct} onClick={()=>{if(correct)return;setAnswer(v);if(v===question.answer)onCorrect?.();}} className={tile+" "+(answer===v?(correct?"border-emerald-700 bg-emerald-100 text-emerald-950":"border-amber-600 bg-amber-50 text-amber-950"):"border-slate-300 bg-white text-slate-900 hover:bg-slate-50")}>{v}</button>)}
     </div>
     {answer&&<p role="status" className="rounded-xl bg-slate-50 px-3 py-2">{correct?`Betul! ${question.feedback}`:question.hint}</p>}
@@ -93,7 +93,7 @@ function PlaceBoard({number,next}) {
   }
   return <div className="space-y-3">
     <p>Nombor pada label: <strong className="font-black">{number}</strong>. Pilih satu digit, kemudian ketik ruang tempatnya.</p>
-    <div className="flex gap-3" aria-label="Label digit">{[1,0].map(i=><button type="button" className={tile+" "+(picked===i?"border-emerald-700 bg-emerald-100":"border-amber-300 bg-amber-50")} key={i} aria-pressed={picked===i} disabled={i in placed} onClick={()=>{setPicked(i);setHint("");}}>{digits[i]}</button>)}</div>
+    <div className="sq-choice-row sq-choice-row--numbers" role="group" aria-label="Label digit">{[1,0].map(i=><button type="button" className={tile+" "+(picked===i?"border-emerald-700 bg-emerald-100":"border-amber-300 bg-amber-50")} key={i} aria-pressed={picked===i} disabled={i in placed} onClick={()=>{setPicked(i);setHint("");}}>{digits[i]}</button>)}</div>
     <div className="grid grid-cols-2 gap-3">{["Puluh","Sa"].map((p,i)=><button type="button" key={p} className={tile+" border-emerald-300 bg-emerald-50"} onClick={()=>place(i)} disabled={i in placed}>{p} <span className="ml-2 text-xl">{placed[i]??"□"}</span></button>)}</div>
     {hint&&<p role="status">{hint}</p>}
     {done&&<button className={button} onClick={next}>Semak nilai digit</button>}
@@ -139,7 +139,7 @@ export default function PlaceValueMissionPreview({ plan, onMap }) {
     "Lima latihan dahulu. Selepas itu kamu boleh tamat atau pilih lima cabaran bonus."
   ][stage];
   const activeQuestion=pack.questionSets[extra?1:0][question];
-  return <article className="mx-auto max-w-4xl overflow-hidden rounded-[1.6rem] border border-emerald-200 bg-[#fcfbf5] text-slate-900 shadow-sm" aria-label="Pratonton Papan Label Kebun">
+  return <article className="sq-lesson-frame overflow-hidden rounded-[1.6rem] border border-emerald-200 bg-[#fcfbf5] text-slate-900 shadow-sm" aria-label="Pratonton Papan Label Kebun">
     <header className="bg-emerald-950 px-4 py-5 text-white sm:px-7 sm:py-6">
       <p className="mb-1 flex items-center gap-2 text-sm font-bold text-emerald-200"><Sprout className="h-4 w-4" aria-hidden="true"/> Kebun Suku Penyu · Bab 2 · SP 1.6.1</p>
       <h2 className="text-2xl font-black sm:text-4xl">Papan Label Kebun</h2>

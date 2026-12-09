@@ -74,7 +74,7 @@ export default function KenaliTwentyJourney({lesson, preview=true, onCoreComplet
     I(index+1);
     if(index===4)voice.stop();else voice.play("question-"+(index+1));
   };
-  return <section aria-label={preview?"Pratonton Kenali 11 hingga 20":"Kenali 11 hingga 20"} className="space-y-4 rounded-2xl border border-teal-100 bg-white p-4 text-slate-950 sm:p-6">
+  return <section aria-label={preview?"Pratonton Kenali 11 hingga 20":"Kenali 11 hingga 20"} className="sq-lesson-frame space-y-4 rounded-2xl border border-teal-100 bg-white p-4 text-slate-950 sm:p-6">
     <audio ref={voice.player} preload="none" onError={voice.mediaError}/>
     <p className="text-sm font-bold uppercase text-teal-800">Kenali 11 hingga 20 · Suku Penyu</p>
     <h2 ref={heading} tabIndex={-1} className="text-2xl font-extrabold">{stage<0?"Jom susun guli!":ZERO_STAGES[stageTrail[stage]]}</h2>
@@ -111,7 +111,7 @@ export default function KenaliTwentyJourney({lesson, preview=true, onCoreComplet
         {name(bridge.example.number,bridge.example.word)}
         {button("Cuba satu padanan",()=>go(3,1,"bridgeTry"))}</>:
         <><p>Dengar atau baca. Ketik angka yang sepadan.</p><p className="text-2xl font-bold">{bridge.tryWord}</p>
-          <div className="grid grid-cols-3 gap-2">{bridge.tryOptions.map(v=><button key={v} type="button" className={optStyle}
+          <div className="sq-choice-row sq-choice-row--numbers" role="group" aria-label="Pilih angka">{bridge.tryOptions.map(v=><button key={v} type="button" className={optStyle}
             disabled={choice===bridge.correct} onClick={()=>{C(v);voice.play(v===bridge.correct?"bridgeRight":"bridgeHint")}}>{v}</button>)}</div>
           {choice!==null&&<p role="status">{choice===bridge.correct?copy.bridgeRight:copy.bridgeHint}</p>}
           {choice===bridge.correct&&button("Ke Ingat: buka kad imbas",()=>go(4,0,"flash"))}
@@ -129,7 +129,7 @@ export default function KenaliTwentyJourney({lesson, preview=true, onCoreComplet
       <p>{index<5?"Latihan":"Pilihan"} · Soalan {1+index%5} / 5</p><h3 className="text-xl font-bold">{twentyQuizPrompt[q.skill]||q.stem}</h3>
       {q.cue&&<p className="text-3xl font-extrabold">{q.cue}</p>}
       {q.visual&&<Trays groups={q.visual} challenge/>}
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">{q.options.map((v,i)=><button key={v} type="button" className={optStyle} disabled={choice===q.correct_index} onClick={()=>{
+      <div className="sq-choice-row" role="group" aria-label="Pilihan jawapan">{q.options.map((v,i)=><button key={v} type="button" className={optStyle} disabled={choice===q.correct_index} onClick={()=>{
         if(choice===q.correct_index)return;
         C(i);const correct=i===q.correct_index;
         if(correct&&index<5)coreAnswers.current[index]=i;

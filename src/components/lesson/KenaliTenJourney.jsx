@@ -36,7 +36,7 @@ function Marbles({count, marks=[], onMark, ordered=false, showLabels=false, scat
 }
 
 function Answers({options, selected, correct, onSelect}) {
-  return <div className="grid grid-cols-2 gap-2 sm:grid-cols-4" aria-label="Pilihan jawapan">
+  return <div className="sq-choice-row sq-choice-row--numbers" role="group" aria-label="Pilihan jawapan">
     {options.map((option,i)=><button key={option} type="button" aria-pressed={selected===i} disabled={selected===correct}
       className={outline+" flex min-w-0 items-center justify-center gap-2 "+(selected===i?(i===correct?"bg-emerald-100":"bg-amber-50"):"bg-white")}
       onClick={()=>onSelect(i)}><span className="text-sm font-medium text-slate-600">{["A","B","C","D"][i]}.</span><span className="text-xl">{option}</span></button>)}
@@ -149,7 +149,7 @@ export default function KenaliTenJourney({lesson, isPreview = true, onCoreComple
     celebration.reward(()=>play("answer-"+(part*5+index),false,canAutoNext ? ()=>nextQuiz(i) : undefined));
   };
 
-  return <section className={panel+" space-y-4"} aria-label="Pengembaraan Kenali 1 hingga 10">
+  return <section className={panel+" sq-lesson-frame space-y-4"} aria-label="Pengembaraan Kenali 1 hingga 10">
     <audio ref={player} preload="none" onError={()=>setAudioError(true)}/>
     <div className="flex flex-wrap items-start justify-between gap-3">
       <div><p className="text-sm font-bold uppercase tracking-wide text-teal-800">Kenali 1 hingga 10 · Suku Penyu</p>

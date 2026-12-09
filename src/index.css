@@ -144,3 +144,14 @@
     @apply bg-[#EDF4F0] border border-[#D4E2DA] rounded-xl px-4 py-3 italic my-4 text-[#3C544B];
   }
 }
+/* Centred study cards; keep long reading and answer text aligned left. */
+.sq-lesson-frame { width:100%; min-width:0; max-width:48rem; margin-inline:auto; }
+.sq-choice-stack { display:grid; grid-template-columns:minmax(0,1fr); gap:.55rem; width:100%; max-width:30rem; margin-inline:auto; }
+.sq-choice-row { display:flex; flex-wrap:wrap; justify-content:center; gap:.55rem; width:100%; max-width:34rem; margin-inline:auto; }
+.sq-choice-stack > button, .sq-choice-row > button { min-width:0; min-height:44px; max-width:100%; overflow-wrap:anywhere; }
+.sq-choice-row > button { flex:0 1 7.5rem; }
+.sq-choice-row--numbers > button { flex-basis:clamp(3.25rem,22%,4.75rem); text-align:center; }
+.sq-choice-row--models > button { flex-basis:clamp(2.75rem,18%,4rem); }
+.sq-sign-track { display:flex; align-items:flex-start; justify-content:center; gap:clamp(.65rem,3.25cqi,1.5rem); width:100%; max-width:32rem; margin-inline:auto; container-type:inline-size; }
+.sq-sign-track > li { position:relative; flex:1 1 0; min-width:0; }
+.sq-sign-arrow { position:absolute; inset-inline-start:100%; top:0; display:grid; min-height:2.75rem; width:clamp(.65rem,3.25cqi,1.5rem); place-items:center; font-size:clamp(.65rem,3.25cqi,1rem); }

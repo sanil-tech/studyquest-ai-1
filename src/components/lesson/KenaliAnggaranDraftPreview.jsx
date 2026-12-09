@@ -69,7 +69,7 @@ export default function KenaliAnggaranDraftPreview({onMap}){
     if(index===4||index===9){S(index===4?6:7);return}
     B(null);I(index+1);
   }
-  return <section aria-label="Pratonton Kenali Anggaran" className="mx-auto max-w-4xl space-y-4 bg-[#F4F8F1] p-3 text-[#102F26] sm:p-6">
+  return <section aria-label="Pratonton Kenali Anggaran" className="sq-lesson-frame space-y-4 bg-[#F4F8F1] p-3 text-[#102F26] sm:p-6">
     <header className={panel}>
       <p className="text-sm font-bold text-teal-800">Matematik Tahun 1 · SP 1.7.1 · Pratonton QA</p>
       <h1 className="text-3xl font-extrabold sm:text-4xl">Kenali Anggaran</h1>
@@ -110,7 +110,7 @@ export default function KenaliAnggaranDraftPreview({onMap}){
       onNext={()=>{R(false);card===2?S(5):C(card+1)}} nextLabel={card===2?"Mula pengukuhan":"Kad seterusnya"}/>}
     {stage===5&&<section className={panel}><p>{optional?"Soalan pilihan":"Latihan pengukuhan"} {index%5+1} / 5</p><h2 className="text-xl font-bold">{q.stem}</h2><PracticeSoundSwitch celebration={celebration}/>
       {q.visual&&<Trays {...q.visual}/>}
-      <div className="grid gap-2">{q.choices.map((o,i)=><button className={secondary} key={o} type="button" aria-pressed={choice===i} disabled={correct} onClick={()=>{if(correct)return;B(i);if(i===q.correct)celebration.reward();}}>{o}</button>)}</div>
+      <div className="sq-choice-stack" role="group" aria-label="Pilihan jawapan">{q.choices.map((o,i)=><button className={secondary} key={o} type="button" aria-pressed={choice===i} disabled={correct} onClick={()=>{if(correct)return;B(i);if(i===q.correct)celebration.reward();}}>{o}</button>)}</div>
       {choice!==null&&<p role="status">{correct?q.feedback:q.hint}</p>}
       {correct&&<button type="button" className={primary} onClick={moveQuestion}>Teruskan</button>}</section>}
     {stage===6&&<SukuMissionSuccess mission="estimate" onMap={onMap} onBonus={()=>{O(true);I(5);B(null);S(5)}}/>}

@@ -100,7 +100,7 @@ function WritingBox({question,onNext,onFeedback,nextLabel="Seterusnya",saving=fa
   const [draft,setDraft]=useState("");
   const [result,setResult]=useState(null);
   useEffect(()=>{if(result?.correct)nextRef.current?.focus();},[result]);
-  return <form className="space-y-3" onSubmit={e=>{e.preventDefault();if(!result?.correct){const outcome=checkWriting(question,draft);setResult(outcome);onFeedback?.(outcome);}}}>
+  return <form className="mx-auto w-full max-w-lg space-y-3" onSubmit={e=>{e.preventDefault();if(!result?.correct){const outcome=checkWriting(question,draft);setResult(outcome);onFeedback?.(outcome);}}}>
     <h3 id={id+"prompt"} className="text-lg font-bold">{question.instruction}</h3>
     <p id={id+"cue"} className="sq-note-label w-fit rounded-lg bg-teal-50 px-4 py-2 text-2xl font-bold">{question.cue}</p>
     <label htmlFor={id} className="block font-medium">Jawapan kamu</label>
@@ -179,7 +179,7 @@ export default function TulisTwentyJourney({blocks,sukuAudio,preview=true,onCore
   const next=(caption,fn)=> <button type="button" className={primary} onClick={fn}>{caption}</button>;
   const card=step===4?data(6).cards[index]:null;
   const q=step===5?data(5).questions[index]:null;
-  return <section aria-label={preview?"Pratonton Tulis 11 hingga 20":"Tulis 11 hingga 20"} className="sq-tulis min-w-0 rounded-3xl border border-teal-200 bg-[#f9faf1] text-slate-950">
+  return <section aria-label={preview?"Pratonton Tulis 11 hingga 20":"Tulis 11 hingga 20"} className="sq-lesson-frame sq-tulis min-w-0 rounded-3xl border border-teal-200 bg-[#f9faf1] text-slate-950">
     <audio ref={voice.player} preload="none" onError={voice.mediaError}/>
     <header className="sq-tulis-header space-y-2 rounded-t-3xl bg-teal-950 p-4 text-white">
     <p className="text-sm font-semibold text-teal-100">Tulis 11 hingga 20 · Suku Penyu</p>
@@ -227,7 +227,7 @@ export default function TulisTwentyJourney({blocks,sukuAudio,preview=true,onCore
         <summary className="sq-paper-summary px-3 font-bold text-teal-950">Lihat semua contoh 11 hingga 20</summary>
         <div className="space-y-3 border-t border-teal-100 p-3">
           <p>Pilih nombor untuk lihat cara menulisnya.</p>
-          <div className="grid grid-cols-5 gap-1" role="group" aria-label="Pilih contoh nombor">
+          <div className="sq-choice-row sq-choice-row--models" role="group" aria-label="Pilih contoh nombor">
             {paperWords.map((_,i)=><button key={i} type="button" aria-pressed={extraExample===11+i}
               className={`min-h-11 rounded-lg border px-1 text-lg font-bold ${extraExample===11+i?"border-teal-950 bg-teal-800 text-white":"border-teal-300 bg-teal-50 text-teal-950"}`}
               onClick={()=>{setExtraExample(11+i);voice.play("model-"+(11+i));}}>{11+i}</button>)}

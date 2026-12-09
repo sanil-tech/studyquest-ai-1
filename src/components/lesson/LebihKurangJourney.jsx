@@ -97,7 +97,7 @@ function Question({q,onNext,next,onCorrect}){
  useEffect(()=>{if(right)ref.current?.focus();},[right]);
  return <div className="lk-section"><p className="lk-prompt">{q.instruction}</p>
  <div className="lk-baskets"><Quantities n={q.a} label="Bekalan A"/><Quantities n={q.b} label="Bekalan B"/></div>
- <div className="lk-options" role="group" aria-label="Pilihan jawapan">{q.options.map((val,i)=><button type="button" key={val} className="lk-option" aria-pressed={i===choice} disabled={right} onClick={()=>{if(right)return;C(i);if(i===q.correctIndex)onCorrect?.();}}>{val}</button>)}</div>
+ <div className="sq-choice-row" role="group" aria-label="Pilihan jawapan">{q.options.map((val,i)=><button type="button" key={val} className="lk-option" aria-pressed={i===choice} disabled={right} onClick={()=>{if(right)return;C(i);if(i===q.correctIndex)onCorrect?.();}}>{val}</button>)}</div>
  {choice!==null&&<p className="lk-feedback" role="status">{right?"Betul! "+q.explanation:q.hint}</p>}
  {right&&<button type="button" ref={ref} className={button} onClick={onNext}>{next}</button>}</div>;
 }
@@ -109,7 +109,7 @@ export default function LebihKurangJourney({blocks,onMap}){
  const phase=step<1?0:step<4?1:step===4?2:step===6?3:4;
  const isEnding=step===5&&(done||index===5&&!bonus);
  useEffect(()=>{if(step>=0)head.current?.focus();},[step,part,index,bonus,done]);
- return <section className="lk-shell" aria-label="Pratonton Lebih atau Kurang">
+ return <section className="sq-lesson-frame lk-shell" aria-label="Pratonton Lebih atau Kurang">
  <header className="lk-head"><p>Kebun Suku Penyu · Lebih atau Kurang</p><h2 ref={head} tabIndex={-1}>{done?"Misi selesai!":step<0?BANDING_TITLE:step===6?"Ingat":steps[step]}</h2></header>
  <div className="lk-body"><SukuTrail stage={phase} furthest={phase} complete={done||step===5&&index>=5}/>
  <div data-lk-stage={phase} className={isEnding?"lk-stage-finish":"lk-stage"}>

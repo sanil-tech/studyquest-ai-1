@@ -92,7 +92,7 @@ function PickNumber({q,onNext,nextLabel,onCorrect}){
   const correct=selected===q.correctIndex;
   return <div className="space-y-3">
     <p className="font-semibold">{q.instruction}</p><Board {...q}/>
-    <div className="kh-options">{q.options.map((o,i)=><button key={o} type="button" className={selected===i&&correct?main:soft} disabled={correct} onClick={()=>{if(correct)return;S(i);if(i===q.correctIndex)onCorrect?.();}}>{o}</button>)}</div>
+    <div className="sq-choice-row" role="group" aria-label="Pilihan jawapan">{q.options.map((o,i)=><button key={o} type="button" className={selected===i&&correct?main:soft} disabled={correct} onClick={()=>{if(correct)return;S(i);if(i===q.correctIndex)onCorrect?.();}}>{o}</button>)}</div>
     <p role="status" className="min-h-6">{selected!==null&&(correct?"Betul! "+q.number+" ialah "+q.word+".":q.hint)}</p>
     {correct&&<button className={main} onClick={onNext}>{nextLabel}</button>}
   </div>;
@@ -124,7 +124,7 @@ export default function KenaliHundredJourney({plan,onMap}){
   const questions=makeHundredQuestions(plan);
   const go=(s,i=0)=>{S(s);I(i);};
   useEffect(()=>{if(step>=0)h.current?.focus();},[step,index,optional,done]);
-  return <section aria-label="Pratonton Kenali 21 hingga 100" className="kh-shell min-w-0 overflow-hidden rounded-3xl border border-emerald-200 bg-[#fcfaf2] text-slate-950">
+  return <section aria-label="Pratonton Kenali 21 hingga 100" className="sq-lesson-frame kh-shell min-w-0 overflow-hidden rounded-3xl border border-emerald-200 bg-[#fcfaf2] text-slate-950">
     <header className="space-y-2 bg-[#124a38] p-4 text-white">
       <p className="font-bold text-emerald-100">Kebun Suku Penyu · Kenali 21 hingga 100</p>
       <h2 tabIndex={-1} ref={h} className="text-2xl font-extrabold">{done?"Misi selesai!":step<0?"Bekalan Benih Suku Penyu":stages[step]}</h2>

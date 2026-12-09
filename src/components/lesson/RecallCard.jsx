@@ -20,7 +20,7 @@ export function RecallReveal({prompt,children,answer,revealed,onReveal,onNext,ne
    <div id={answerId} role="status" aria-live="polite">
      {revealed&&<div className="flex items-start gap-2 rounded-xl border border-emerald-200 bg-emerald-50 p-3 font-semibold"><Check className="mt-0.5 size-5 shrink-0 text-emerald-800" aria-hidden="true"/><div>{answer}</div></div>}
    </div>
-   <div className="flex flex-wrap gap-2">
+   <div className="flex flex-wrap justify-center gap-2">
      <button type="button" className={recallSecondary} aria-controls={answerId} aria-expanded={revealed} onClick={onReveal}>{revealed?retryLabel:toggleLabel}</button>
      {revealed&&onNext&&<button type="button" className={recallAction} onClick={onNext}>{nextLabel}</button>}
    </div>

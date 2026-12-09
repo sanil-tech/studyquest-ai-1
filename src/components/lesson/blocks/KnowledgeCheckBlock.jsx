@@ -419,7 +419,7 @@ export default function KnowledgeCheckBlock({
         })()}
 
         {/* Pilihan jawapan */}
-        <div className="grid grid-cols-1 gap-2.5">
+        <div className="sq-choice-stack" role="group" aria-label="Pilihan jawapan">
           {q.options.map((opt, optIdx) => {
             const isSelected = selected === optIdx;
             const isCorrect = optIdx === q.correctIndex;
