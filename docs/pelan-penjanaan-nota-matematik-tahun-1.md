@@ -124,3 +124,6 @@ Tambah dan Tolak selepas asas nombor stabil. Kemudian Pecahan, Wang, Masa dan Wa
 - Cerita, ilustrasi dan cara berinteraksi boleh berbeza. Kunci peringkat akan datang; benarkan ulang kad yang sesuai tanpa memintas latihan. Tidak gunakan label TP/PBD pada pengukuhan.
 - Semak telefon, tablet dan komputer. Semak fokus, arahan tunggal, label jelas, sasaran ketik dan paparan nombor/objek tanpa limpahan. Uji skrin mula, teroka, keadaan jawapan salah/betul, pilihan tamat selepas 5, serta penutup. Pratonton baca sahaja tidak membuktikan simpanan kemajuan murid.
 - Bezakan nota terbit, draf Base44 Test Data, dan draf semakan yang didatangkan daripada kod cabang. Peta bab tidak mengubah rekod LessonVersion, Leda, markah, XP, syiling atau penerbitan.
+
+### Ilustrasi Misi
+Setiap subtopik mesti mempunyai satu adegan pembuka yang berkaitan terus dengan tugasan, dengan bingkai responsif dan alt yang bermakna. Misi tidak boleh digantikan oleh rajah matematik atau hiasan kosong. Gambar cerita tidak boleh membocorkan jawapan; gunakan rajah tersendiri dan tepat semasa Teroka atau latihan. Audit bab contoh: [ilustrasi Misi Nombor hingga 100](audit-ilustrasi-misi-nombor-0-100.md).
