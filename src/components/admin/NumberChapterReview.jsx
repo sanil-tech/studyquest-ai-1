@@ -40,9 +40,9 @@ function CuratedNumberJourney({kind,lesson,title}){
   title:comparison?"Contoh padanan":"Contoh bundar",explanation:example.correct_reasoning||example.problem_statement,visual:example.visual
  }][sample];
  const go=s=>{if(s===stage)return;setStage(s);setFurthest(prev=>Math.max(prev,s));setChoice("");setReveal(false);};
- const tryStem=comparison?"Bandingkan 8 dan 5. Kumpulan 8 …":"Bundarkan 64 kepada puluh terdekat.";
- const tryAnswer=comparison?"lebih banyak":"60";
- const choices=comparison?["lebih sedikit","sama banyak","lebih banyak"]:["60","70","64"];
+ const tryStem=comparison?"Bandingkan kumpulan 4 buah dengan kumpulan 7 buah. Kumpulan 4 buah …":"Bundarkan 76 kepada puluh terdekat.";
+ const tryAnswer=comparison?"lebih sedikit":"80";
+ const choices=comparison?["lebih sedikit","sama banyak","lebih banyak"]:["70","80","76"];
  const flash=comparison?{front:"Jika semua buah berpasangan tanpa baki, apakah hubungan kedua-dua kumpulan?",back:"Kedua-dua kumpulan sama banyak."}:{front:"Antara 20 dan 30, ke mana kita bundarkan 25?",back:"30. Apabila jaraknya sama, pilih nombor puluh yang lebih besar."};
  return <section aria-label={"Pratonton "+title} className="mx-auto w-full max-w-2xl min-w-0 space-y-4 text-teal-950">
   <h2 className="break-words text-2xl font-extrabold">{title}</h2>
@@ -54,9 +54,9 @@ function CuratedNumberJourney({kind,lesson,title}){
    <button type="button" className={button} onClick={()=>go(1)}>Mula pengembaraan</button>
   </div>}
   {stage===1&&<div className={card}><p className="text-sm font-semibold">Contoh {sample+1} daripada 4</p><h3 className="text-xl font-bold">{c.title}</h3><MobileVisual visual={c.visual}/><p className="whitespace-pre-line">{c.explanation}</p><button type="button" className={button} onClick={()=>sample===3?go(2):setSample(i=>i+1)}>{sample===3?"Cuba sendiri":"Contoh seterusnya"}</button></div>}
-  {stage===2&&<div className={card}><h3 className="text-xl font-bold">Cuba bersama Suku</h3><p>{tryStem}</p><MobileVisual visual={comparison?concept.concrete.visual:{...example.visual,showArrow:false,caption:"Nombor 64 berada di antara 60 dan 70."}}/>
+  {stage===2&&<div className={card}><h3 className="text-xl font-bold">Cuba bersama Suku</h3><p>{tryStem}</p><MobileVisual visual={comparison?{type:"compare_groups",topLabel:"Kumpulan A",topCount:4,topItem:"rambutan",bottomLabel:"Kumpulan B",bottomCount:7,bottomItem:"rambutan",showPairing:false}:{type:"number_line_hill",start:70,target:76,showArrow:false}}/>
    <div className="grid gap-2">{choices.map(c=><button type="button" className={neutral} aria-pressed={choice===c} disabled={choice===tryAnswer} key={c} onClick={()=>setChoice(c)}>{c}</button>)}</div>
-   {choice&&<p role="status">{choice===tryAnswer?(comparison?"Betul! Kumpulan 8 ada tiga buah berbaki.":"Betul! 64 lebih dekat dengan 60."):(comparison?"Cuba padankan dua kumpulan itu satu dengan satu.":"Kira jarak dari 64 ke 60 dan ke 70.")}</p>}
+   {choice&&<p role="status">{choice===tryAnswer?(comparison?"Betul! Kumpulan 7 ada tiga buah berbaki. Jadi kumpulan 4 lebih sedikit.":"Betul! 76 lebih dekat dengan 80."):(comparison?"Cuba padankan dua kumpulan itu satu dengan satu.":"Kira jarak dari 76 ke 70 dan ke 80.")}</p>}
    {choice===tryAnswer&&<button type="button" className={button} onClick={()=>go(3)}>Buka kad imbas</button>}
   </div>}
   {stage===3&&<div className={card}><h3 className="text-xl font-bold">Ingat semula</h3><p>{flash.front}</p>{reveal?<><p role="status">{flash.back}</p><button type="button" className={button} onClick={()=>go(4)}>Mula pengukuhan</button></>:<button className={neutral} type="button" onClick={()=>setReveal(true)}>Lihat jawapan</button>}</div>}

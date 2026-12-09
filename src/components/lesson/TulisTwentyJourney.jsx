@@ -1,6 +1,5 @@
 import SukuTrail from "./SukuTrail";
 import React, { useEffect, useId, useRef, useState } from "react";
-import { Check } from "lucide-react";
 import storyImage from "@/assets/images/tulis-11-20-storybook.webp";
 import { useTulisVoice } from "./useTulisVoice";
 import { WRITING_WORDS, writingFeedback } from "../../../base44/shared/tulisTwentyAudio.mjs";

@@ -72,7 +72,7 @@ export default function NumberBatchReview({kind}){
  const advance=()=>{if(idx===9){D(true);return;}Q(idx+1);R("");F(null);};
  return <section aria-label={"Pratonton "+l.name} className="space-y-3 overflow-hidden rounded-3xl border-2 border-teal-200 bg-emerald-50/40 p-3 text-teal-950 sm:p-5">
   <header><p className="text-sm font-bold">Draf semakan · Skrip belum diluluskan · Tiada audio</p><h2 className="break-words text-2xl font-extrabold">{l.name}</h2></header>
-  <SukuTrail stage={stage} furthest={furthest} onGoTo={done?undefined:go}/>
+  <SukuTrail stage={stage} furthest={furthest} complete={done} onGoTo={done?undefined:go}/>
   {done?<div className={card}><h3 className="text-xl font-extrabold">Syabas, misi selesai!</h3><p>{l.finish}</p><p className="mt-2 font-semibold">{l.objective}</p></div>:<>
    {stage===0&&<article className={card+" space-y-3"}><Story type={kind}/><h3 className="text-xl font-extrabold">{l.missionTitle}</h3><p>{l.call}</p><button className={button} onClick={()=>go(1)}>Mula pengembaraan</button></article>}
    {stage===1&&<article className={card+" space-y-3"}><p>Contoh {step+1} / {l.explore.length}</p><h3 className="text-xl font-bold">{model.title}</h3><p>{model.say}</p>
