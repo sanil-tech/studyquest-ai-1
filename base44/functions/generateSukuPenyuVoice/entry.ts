@@ -1,3 +1,4 @@
+import { narrationScript } from "../../shared/reviewedNumberNarration.mjs";
 import { reviewedNumberEnding } from "../../shared/reviewedNumberEnding.mjs";
 import { createClientFromRequest } from "npm:@base44/sdk@0.8.64";
 
@@ -221,7 +222,7 @@ async function generateGatewayClip(text: string, gateway?: Gateway, useCeriaGate
 Deno.serve(async (req: Request) => {
   if (req.method !== "POST") return Response.json({ error: "Kaedah tidak disokong." }, { status: 405 });
   const base44 = createClientFromRequest(req);
-  const { clip, child_session_token, prepare_version_id, review_number_ending } = (await req.json().catch(() => null)) ?? {};
+  const { clip, child_session_token, prepare_version_id, review_number_ending, review_number_narration } = (await req.json().catch(() => null)) ?? {};
   const user = await base44.auth.me().catch(() => null);
   const db = base44.asServiceRole.entities;
   const key = Deno.env.get("GEMINI_APP_KEY")?.trim() || Deno.env.get("GEMINI_API_KEY")?.trim();
@@ -326,14 +327,14 @@ Deno.serve(async (req: Request) => {
     throw new Error("Suara Suku Penyu tidak tersedia.");
   }
 
-  if (review_number_ending !== undefined) {
-    if (child_session_token || prepare_version_id !== undefined || clip !== undefined) {
+  if (review_number_ending !== undefined || review_number_narration !== undefined) {
+    if (child_session_token || prepare_version_id !== undefined || clip !== undefined || (review_number_ending !== undefined && review_number_narration !== undefined)) {
       return Response.json({ error: "Permintaan audio semakan tidak sah." }, { status: 400 });
     }
     const auth = await requireRole(base44, ["admin"]);
     if (auth.errorResponse) return auth.errorResponse;
-    const text = reviewedNumberEnding(review_number_ending);
-    if (!text) return Response.json({ error: "Penutup belum diluluskan untuk kelompok ini." }, { status: 404 });
+    const text = review_number_narration !== undefined ? narrationScript(review_number_narration) : reviewedNumberEnding(review_number_ending);
+    if (!text) return Response.json({ error: "Skrip ini tiada dalam kelompok semakan." }, { status: 404 });
     const keyForCache = "leda-reviewed-ending|" + text;
     const task = cache.get(keyForCache) ?? generatePreparedLedaClip(text);
     cache.set(keyForCache, task);

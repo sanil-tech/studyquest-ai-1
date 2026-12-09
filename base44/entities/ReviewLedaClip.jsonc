@@ -3,7 +3,7 @@
   "type": "object",
   "description": "Stored original Leda clips for teacher-only lesson review. Detached from published lessons.",
   "properties": {
-    "scope": { "type": "string", "enum": ["number-0-100-reviewed-ending"] },
+    "scope": { "type": "string", "enum": ["number-0-100-reviewed-ending", "number-0-100-reviewed-narration"] },
     "mission": { "type": "string" },
     "script": { "type": "string" },
     "voice": { "type": "string", "enum": ["leda"] },

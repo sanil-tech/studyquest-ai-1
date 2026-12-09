@@ -1,3 +1,4 @@
+import NumberLedaNarrationPanel from "./NumberLedaNarrationPanel";
 import React,{useEffect,useState} from "react";
 import {base44} from "@/api/base44Client";
 import {NUMBER_REVIEW} from "@/lib/numberChapterReview.mjs";
@@ -26,7 +27,7 @@ export default function NumberLedaReviewPanel({marks=[]}){
     finally{setRunning(false);}
   }
   const stored=topics.filter(t=>findReviewedEnding(rows,t.mission,NUMBER_LEDA_APP_ID)).length;
-  return <section className="space-y-3 rounded-xl border border-emerald-200 bg-white p-4" aria-label="Audio penutup untuk semakan">
+  return <><NumberLedaNarrationPanel topics={topics} selected={selected}/><section className="space-y-3 rounded-xl border border-emerald-200 bg-white p-4" aria-label="Audio penutup untuk semakan">
     <h3 className="font-bold">Klip Leda · Misi Berjaya</h3>
     <p className="text-sm">Penutup sahaja. Sapaan, kad pembelajaran dan soalan perlu semakan audio berasingan. Ini bukan penerbitan kepada murid.</p>
     <p role="status">{loaded?stored+"/"+topics.length+" penutup sepadan disimpan.":"Menyemak storan klip…"}</p>
@@ -42,5 +43,5 @@ export default function NumberLedaReviewPanel({marks=[]}){
         {saved&&<audio className="mt-2 w-full max-w-sm" aria-label={"Suku Penyu · Penutup "+t.name} controls preload="none" src={saved.url}/>}
       </li>;
     })}</ul>
-  </section>;
+  </section></>;
 }
