@@ -112,7 +112,7 @@ export default function PolaNomborDraftPreview({onMap}){
       <h2 className="text-3xl font-black">{patternDraft.title}</h2>
     </header>
     <div className="space-y-4 p-4 sm:p-6"><SukuTrail stage={phase} furthest={phase} complete={missionSolved&&(atMissionEnd||bonus||stage===7)}/>
-      <ReviewNarrationSwitch/><ReviewNarration slot={stage<0?"sapaan":stage===0?"misi":stage>=1&&stage<=3?"teroka-"+(stage-1):atMissionEnd&&!missionSolved?"soalan-1":null}/>
+      <ReviewNarrationSwitch/><ReviewNarration slot={stage<0?"sapaan":stage===0?"misi":stage>=1&&stage<=3?"teroka-"+(stage-1):null}/>
       {stage<0&&<SukuWelcome action={<button type="button" className={button} onClick={go}>Mula pengembaraan</button>}>{patternDraft.greeting}</SukuWelcome>}
       {lesson&&!atMissionEnd&&<h3 className="text-xl font-black">{lesson.title}</h3>}
       {stage===0&&<>
