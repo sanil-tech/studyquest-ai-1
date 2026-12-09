@@ -6,13 +6,15 @@ import SukuTrail from "./SukuTrail";
 import SukuWelcome from "./SukuWelcome";
 import SukuMissionBrief from "./SukuMissionBrief";
 import PatternNumberLine from "./PatternNumberLine";
-import React, { useState } from "react";
+import PatternMissionChoice from "./PatternMissionChoice";
+import React, { useEffect, useRef, useState } from "react";
 import { Leaf, Flower2, Footprints } from "lucide-react";
 import { patternDraft, patternQuestions, patternCore, patternBonus } from "../../../base44/shared/polaNomborDraft.mjs";
 
 const button="min-h-12 rounded-xl border-2 border-transparent bg-emerald-900 px-4 py-2 font-bold text-white hover:bg-emerald-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-900";
 const slot="inline-flex min-h-12 min-w-12 items-center justify-center rounded-lg border-2 px-2 text-xl font-black tabular-nums";
 const getQuestion=id=>patternQuestions.find(q=>q.id===id);
+const missionQuestion=getQuestion("guided-step");
 function Signs({values, continuous=false}){
   return <ol className={continuous?"mx-auto grid w-full max-w-md grid-cols-5 gap-1 sm:gap-2":"flex flex-wrap justify-center gap-2"} aria-label="Papan tanda nombor">{values.map((v,i)=>
     <li key={i} aria-label={v===null?"Ruang kosong":String(v)} className={(continuous?"flex min-h-11 min-w-0 items-center justify-center rounded-lg border-2 text-lg font-black tabular-nums":slot)+" "+(v===null?"border-dashed border-emerald-700 bg-white text-emerald-950":"border-amber-500 bg-amber-100 text-amber-950")}>{v??"?"}</li>
@@ -74,18 +76,24 @@ function Flash({q,next,label}){
     {shown&&<button type="button" onClick={next} className={button}>{label}</button>}
   </RecallCard>;
 }
-function StoryIllustration(){
-  return <figure className="overflow-hidden rounded-2xl bg-emerald-50">
+function StoryIllustration({highlightBlank=false}){
+  return <div className="relative overflow-hidden rounded-2xl bg-emerald-50">
     <img src="https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/69d9dee715b8aa7e664e9122ad6dbef7_pembukaan-pola-batas.webp" alt={patternDraft.art.alt} width={1200} height={800}
       className="block h-auto w-full" decoding="async"/>
-  </figure>;
+    {highlightBlank&&<span aria-hidden="true" className="pointer-events-none absolute rounded-md ring-2 ring-white outline outline-2 outline-offset-2 outline-emerald-800" style={{left:"63.6%",top:"61.6%",width:"10.8%",height:"9.1%"}}/>}
+  </div>;
 }
 export default function PolaNomborDraftPreview({onMap}){
   const [stage,setStage]=useState(-1);
   const [index,setIndex]=useState(0);
   const [bonus,setBonus]=useState(false);
-  
-  const celebration=useDraftPracticeCelebration(stage===6&&index<5?bonus+":"+index:null);
+  const [missionSolved,setMissionSolved]=useState(false);
+  const successHeading=useRef(null);
+  const atMissionEnd=stage===6&&!bonus&&index===patternCore.length;
+  const celebration=useDraftPracticeCelebration(atMissionEnd?"finish-garden-label":stage===6&&index<5?bonus+":"+index:null);
+  useEffect(()=>{
+    if(atMissionEnd&&missionSolved)successHeading.current?.focus();
+  },[atMissionEnd,missionSolved]);
   const lesson=patternDraft.steps[stage];
   const go=()=>{setIndex(0);setStage(s=>s+1);};
   const advance=(count)=>index+1<count?setIndex(i=>i+1):go();
@@ -97,9 +105,9 @@ export default function PolaNomborDraftPreview({onMap}){
       <p className="flex items-center gap-2 text-sm font-bold text-emerald-200"><Footprints aria-hidden="true" size={18}/> Pola Nombor · Kebun Suku Penyu</p>
       <h2 className="text-3xl font-black">{patternDraft.title}</h2>
     </header>
-    <div className="space-y-4 p-4 sm:p-6"><SukuTrail stage={phase} furthest={phase} complete={stage===7||stage===6&&(bonus||index>=5)}/>
+    <div className="space-y-4 p-4 sm:p-6"><SukuTrail stage={phase} furthest={phase} complete={missionSolved&&(atMissionEnd||bonus||stage===7)}/>
       {stage<0&&<SukuWelcome action={<button type="button" className={button} onClick={go}>Mula pengembaraan</button>}>{patternDraft.greeting}</SukuWelcome>}
-      {lesson&&<h3 className="text-xl font-black">{lesson.title}</h3>}
+      {lesson&&!atMissionEnd&&<h3 className="text-xl font-black">{lesson.title}</h3>}
       {stage===0&&<>
         <MissionStoryFrame><StoryIllustration/></MissionStoryFrame>
         <div className="space-y-1"><p className="text-base leading-relaxed">{patternDraft.story}</p></div>
@@ -113,9 +121,13 @@ export default function PolaNomborDraftPreview({onMap}){
       </>}
       {stage===4&&<><Task key={index} q={getQuestion(lesson.questionIds[index])} next={()=>advance(2)} label={index===0?"Lihat label batas":"Imbas kembali"}/></>}
       {stage===5&&<><p>Kad {index+1} daripada 2.</p><Flash key={index} q={getQuestion(lesson.questionIds[index])} next={()=>advance(2)} label={index===0?"Kad seterusnya":"Mula latihan pengukuhan"}/></>}
-      {stage===6&&(q?<><p>{bonus?"Pilihan":"Teras"} · Soalan {index+1} daripada 5</p><PracticeSoundSwitch celebration={celebration}/><Task key={q.id} q={q} onCorrect={celebration.reward} next={()=>bonus&&index===4?go():setIndex(i=>i+1)} label={index===4?(bonus?"Tamat misi":"Selesai soalan teras"):"Soalan seterusnya"}/></>:
-        <SukuMissionSuccess mission="pattern" onMap={onMap} onBonus={()=>{setBonus(true);setIndex(0);}}/>)}
-      {stage===7&&<SukuMissionSuccess mission="pattern" onMap={onMap}/>}
+      {stage===6&&(q?<><p>{bonus?"Pilihan":"Teras"} · Soalan {index+1} daripada 5</p><PracticeSoundSwitch celebration={celebration}/><Task key={q.id} q={q} onCorrect={celebration.reward} next={()=>bonus&&index===4?go():setIndex(i=>i+1)} label={index===4?(bonus?"Tamat misi":"Isi label terakhir"):"Soalan seterusnya"}/></>:
+        atMissionEnd&&!missionSolved?<PatternMissionChoice solution={missionQuestion.answer} choices={[27,29,28]} onSolved={()=>{celebration.reward();setMissionSolved(true);}}>
+          <MissionStoryFrame><StoryIllustration highlightBlank/></MissionStoryFrame>
+        </PatternMissionChoice>:missionSolved&&<div ref={successHeading} tabIndex={-1} className="outline-none">
+          <SukuMissionSuccess mission="pattern" onMap={onMap} onBonus={()=>{setBonus(true);setIndex(0);}}/>
+        </div>)}
+      {stage===7&&missionSolved&&<SukuMissionSuccess mission="pattern" onMap={onMap}/>}
     </div>
   </article>;
 }
