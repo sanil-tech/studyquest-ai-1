@@ -277,7 +277,7 @@ export const KSSR_MATEMATIK_TAHUN_1_LESSONS = [
     },
     practice: {
       widget_type: "number_scale",
-      instruction: "Padankan buah dalam kedua-dua bakul. Kemudian pilih kumpulan yang lebih banyak.",
+      instruction: "Lihat 8 di kiri dan 5 di kanan. Pilih hubungan yang betul.",
       seed_data: {
         left_val: 8,
         right_val: 5,
