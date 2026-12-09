@@ -39,8 +39,8 @@ export const CHAPTER_FINALE_ART=Object.freeze({
   "place": [
     "market",
     "Papan label benih siap",
-    "Label benih tertulis 46. Digit 4 di tempat puluh bernilai 40. Digit 6 di tempat sa bernilai 6.",
-    "46: 4 puluh bernilai 40; 6 sa bernilai 6."
+    "Empat dulang dengan sepuluh benih setiap satu di kiri dan enam benih di luar di kanan. Label puluh menunjukkan digit 4 bernilai 40. Label sa menunjukkan digit 6 bernilai 6.",
+    "46: Digit 4 di tempat puluh bernilai 40. Digit 6 di tempat sa bernilai 6."
   ],
   "more": [
     "orchard",

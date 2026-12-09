@@ -7,7 +7,7 @@ import React, {useState} from "react";
 import { Sprout, ArrowRight, MapPin } from "lucide-react";
 import { makePlacePack, makePlaceQuestion } from "../../../base44/shared/placeValueMission.mjs";
 
-import storyArt from "@/assets/images/papan-label-kebun.webp";
+const storyArt="https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/8ee8406e5946b7ea85805868eafe9e36_misi-nilai-tempat.webp";
 
 const button="min-h-12 rounded-xl px-4 py-2 font-bold text-white bg-emerald-800 hover:bg-emerald-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800";
 const tile="min-h-12 rounded-xl border px-4 py-2 font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800";
@@ -131,7 +131,7 @@ export default function PlaceValueMissionPreview({ plan, onMap }) {
   if(!pack)return null;
   const go=()=>setStage(i=>[1,3,4,2,5,5][i]);
   const narrate=[
-    "Suku mahu tulis nombor pada label benih. Boleh kamu bantu pilih tempat yang betul untuk setiap digit?",
+    "Suku ada benih dalam dulang dan benih di luar dulang. Dua label masih kosong. Mari bantu Suku letakkan digit di tempat yang betul.",
     "Lihat nombor pada label. Kedudukan setiap digit menentukan nilainya.",
     "Sekarang kamu pula. Pilih digit dan letakkan di tempat yang betul.",
     "Mari lihat apa yang berlaku apabila tiada benih di luar atau apabila ada tepat seratus benih.",
@@ -146,7 +146,7 @@ export default function PlaceValueMissionPreview({ plan, onMap }) {
 
     </header>
     <div className="space-y-5 p-4 sm:p-6"><SukuTrail stage={phases[stage]} furthest={phases[stage]} complete={done||stage===5&&(question>=5||extra)}/>
-      {stage===0&&<MissionStoryFrame src={storyArt} alt="Suku Penyu menunjuk dua label kosong di atas meja kebun." width={1080} height={720} />}
+      {stage===0&&<MissionStoryFrame src={storyArt} alt="Suku Penyu menunjuk benih. Empat dulang penuh di kiri, enam benih di luar di kanan, dan dua label kosong di hadapan." width={1536} height={1024} />}
       <p className="flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm font-semibold"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-amber-800" aria-hidden="true"/>{narrate}</p>
       {stage===0&&<button className={button+" inline-flex items-center gap-2"} onClick={go}>Mula pengembaraan <ArrowRight className="h-4 w-4" aria-hidden="true"/></button>}
       {stage===1&&<div className="space-y-3">
