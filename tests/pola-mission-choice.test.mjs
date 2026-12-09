@@ -12,18 +12,19 @@ const read = name => readFileSync(new URL("../src/components/lesson/" + name + "
 
 test("the final picture choice permits retry, then completes exactly once", () => {
   const question = patternQuestions.find(q => q.id === "guided-step");
-  let wrong = null, refIndex = 0, solved = 0;
+  let refIndex = 0, stateIndex = 0, solved = 0;
+  const state=[];
   const refs = [];
   const react = {
     ...React, useEffect() {}, useId: () => "final-label",
     useRef(value) { const i = refIndex++; return refs[i] ?? (refs[i] = { current: value }); },
-    useState: () => [wrong, n => { wrong = n; }],
+    useState(initial) { const i=stateIndex++; if(!(i in state))state[i]=initial; return [state[i],n=>{state[i]=n;}]; },
   };
   const js = transformSync(read("PatternMissionChoice"), { loader:"jsx", format:"cjs" }).code;
   const mod = { exports: {} };
   new Function("require","module","exports",js)(name => name === "react" ? react : require(name),mod,mod.exports);
   function getView() {
-    refIndex = 0;
+    refIndex = 0; stateIndex=0;
     return mod.exports.default({
       solution:question.answer, choices:[27,29,28],
       children:React.createElement("img",{src:"opening.webp",alt:"Lima label, satu kosong"}),
@@ -31,7 +32,8 @@ test("the final picture choice permits retry, then completes exactly once", () =
     });
   }
   const view = getView();
-  const choices = view.props.children[2].props.children;
+  const group = React.Children.toArray(view.props.children).find(x=>x.props?.role==="group");
+  const choices = group.props.children;
   assert.match(renderToStaticMarkup(view),/Lima label, satu kosong/);
   assert.doesNotMatch(renderToStaticMarkup(view),/Cuba lagi/);
   choices[0].props.onClick();
