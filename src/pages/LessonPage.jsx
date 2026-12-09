@@ -19,6 +19,8 @@ import confetti from "canvas-confetti";
 import { motion, AnimatePresence } from "framer-motion";
 import BlockRenderer, { bersihkanTeksUntukSuara } from "@/components/lesson/BlockRenderer";
 import LessonShellRenderer from "@/components/lesson/LessonShellRenderer";
+import TulisTwentyJourney from "@/components/lesson/TulisTwentyJourney";
+import { TULIS_LIVE_NAME, TULIS_LIVE_TOPIC, readTulisRows } from "../../base44/shared/tulisTwentyRelease.mjs";
 import KenaliTwentyJourney from "@/components/lesson/KenaliTwentyJourney";
 import { TWENTY_NAME, twentyPublishedView } from "../../base44/shared/kenaliTwentyLearning.mjs";
 import KenaliTenJourney from "@/components/lesson/KenaliTenJourney";
@@ -237,6 +239,8 @@ export default function LessonPage() {
   const twentyView = useMemo(() => packageData?.lesson?.id === "6b1809819764159d77cc0d40" &&
     packageData?.lesson?.topic_name === TWENTY_NAME && packageData?.curriculum_context?.topic_id === "6a67751abb108f8219842e83"
     ? twentyPublishedView(packageData, sortedBlocks) : {kind:"other"}, [packageData, sortedBlocks]);
+  const isTulisPackage = packageData?.lesson?.topic_name === TULIS_LIVE_NAME && packageData?.curriculum_context?.topic_id === TULIS_LIVE_TOPIC && packageData?.lesson?.year_level === "Tahun 1" && packageData?.lesson?.sp_code === "1.3.1";
+  const tulisView = useMemo(()=>isTulisPackage ? readTulisRows(sortedBlocks) : null,[isTulisPackage,sortedBlocks]);
   const totalBlocks = sortedBlocks.length || 1;
   const currentBlock = sortedBlocks[currentBlockIndex] || null;
   const isCurrentBlockCompleted = currentBlock && completedBlockIds.includes(currentBlock.id);
@@ -498,7 +502,15 @@ export default function LessonPage() {
               </div>
             )}
           </div>
-          {twentyView.kind === "twenty" ? (
+          {isTulisPackage ? (tulisView ? (
+            <TulisTwentyJourney key={v2LessonData.lesson_version_id} blocks={tulisView.blocks} sukuAudio={tulisView.sukuAudio} preview={isPreviewMode}
+              onCoreComplete={isPreviewMode ? undefined : async answers => {
+                const childToken=getChildSessionToken();
+                if(!childToken)throw new Error("Log masuk melalui Portal Murid untuk menyimpan kemajuan.");
+                const {data}=await base44.functions.invoke("completeTulisTwentyPractice",{child_session_token:childToken,lesson_version_id:v2LessonData.lesson_version_id,mode:"complete",answers});
+                if(!data?.completed)throw new Error("Kemajuan belum disimpan.");
+              }}/>
+          ) : <p role="status">Pengembaraan Tulis 11 hingga 20 belum tersedia.</p>) : twentyView.kind === "twenty" ? (
             <KenaliTwentyJourney key={v2LessonData.lesson_version_id} lesson={twentyView.lesson} preview={isPreviewMode}
               onCoreComplete={isPreviewMode ? undefined : async (answers) => {
                 const childToken = getChildSessionToken();

@@ -13,6 +13,7 @@ import { zeroAudioPlan, readZeroAudioManifest, validZeroAudioAsset } from "../..
 import { requireRole } from "../../shared/authGuard.ts";
 import { TWENTY_NAME, readTwentyJourney } from "../../shared/kenaliTwentyLearning.mjs";
 import { twentyAudioPlan, twentyAsset } from "../../shared/kenaliTwentyAudio.mjs";
+import { TULIS_LIVE_NAME, TULIS_LIVE_TOPIC, readTulisRows, completeTulisAudio, tulisBankRows } from "../../shared/tulisTwentyRelease.mjs";
 import { tenAudioPlan } from "../../shared/kenaliTenAudio.mjs";
 import { readStudioDraftVersion, TEN_LESSON_NAME } from "../../shared/studioSubtopicDraft.mjs";
 
@@ -193,10 +194,27 @@ export default async function(req: Request): Promise<Response> {
         return Response.json({success:false,error:"Lapan blok, 10 soalan dan 66 klip Leda mesti sepadan."},{status:422});
       }
     }
-    const allowForce = !!body.force_publish && !strictZero && !strictTen && !strictTwenty;
+    const strictTulis=parent?.topic_name===TULIS_LIVE_NAME;
+    if (strictTulis) {
+      if (parent?.topic_id!==TULIS_LIVE_TOPIC || parent?.sp_code!=="1.3.1" || parent?.subject_name!=="Matematik" ||
+          lessonVersion.sp_code!=="1.3.1" || lessonVersion.year_level!=="Tahun 1" || lessonVersion.status!=="draft") {
+        return Response.json({success:false,error:"Identiti draf Tulis 11 hingga 20 tidak sepadan."},{status:422});
+      }
+      const [blocks,bank]=await Promise.all([
+        base44.asServiceRole.entities.LessonBlock.filter({lesson_version_id,status:"draft"}),
+        base44.asServiceRole.entities.QuestionBank.filter({lesson_version_id,status:"draft"})
+      ]);
+      const lesson=readTulisRows(blocks);
+      if(!lesson || !await completeTulisAudio(lesson) || bank.length!==10 ||
+        !tulisBankRows(lesson,lessonId,lesson_version_id).every((expected:any)=>bank.some((actual:any)=>
+          Object.entries(expected).every(([key,value])=>actual[key]===value)))) {
+        return Response.json({success:false,error:"Tulis 11 hingga 20 memerlukan 8 blok, 10 soalan tulisan dan 51 klip Leda yang sepadan."},{status:422});
+      }
+    }
+    const allowForce = !!body.force_publish && !strictZero && !strictTen && !strictTwenty && !strictTulis;
 
     // 3. Validate publishing readiness
-    if (!strictZero && !strictTen && !strictTwenty && !publishingReadiness.isReadyToPublish && !allowForce) {
+    if (!strictZero && !strictTen && !strictTwenty && !strictTulis && !publishingReadiness.isReadyToPublish && !allowForce) {
       return Response.json(
         {
           success: false,
@@ -355,7 +373,7 @@ export default async function(req: Request): Promise<Response> {
       status: "published",
       review_status: "published",
       published_at: archivedAt,
-      content_completion_percentage: completionPercentage,
+      content_completion_percentage: strictTulis ? 100 : completionPercentage,
       last_reviewed_by: user?.id || "system_admin",
       last_reviewed_at: archivedAt,
     });
