@@ -151,7 +151,7 @@ export default function KenaliTenJourney({lesson, isPreview = true, onCoreComple
         {enabled&&urls[last]&&<button className={outline} type="button" onClick={()=>play(last,false,undefined,stage===1&&/^(number|total)-/.test(last))}>Dengar lagi</button>}
       </div>}
     </div>
-    {stage>=0&&<SukuTrail stage={stage} furthest={stage}/>}
+    <SukuTrail stage={Math.max(0,stage)} furthest={Math.max(0,stage)}/>
     {audioError&&<p role="status" className="text-sm text-slate-700">Bacaan belum dapat dimainkan. Cuba Dengar lagi atau ikut arahan pada kad.</p>}
     {stage<0&&<><p className="text-lg">Saya Suku Penyu. Kita belajar bersama-sama, satu langkah pada satu masa.</p>
       <button type="button" className={forward} onClick={()=>go(0,"mission")}>Mula pengembaraan</button></>}

@@ -1,5 +1,6 @@
+import SukuTrail from "./SukuTrail";
 import React, { useEffect, useId, useRef, useState } from "react";
-import { Check, Compass, Flag, Layers, PencilLine, Sparkles } from "lucide-react";
+import { Check } from "lucide-react";
 import storyImage from "@/assets/images/tulis-11-20-storybook.webp";
 import { useTulisVoice } from "./useTulisVoice";
 import { WRITING_WORDS, writingFeedback } from "../../../base44/shared/tulisTwentyAudio.mjs";
@@ -88,27 +89,6 @@ const secondary="min-h-11 rounded-xl border border-teal-800 px-4 py-2 font-semib
 const stages=[0,1,2,2,3,4];
 const titles=["Misi","Teroka","Cuba","Ingat","Pengukuhan"];
 
-const trailIcons=[Flag,Compass,PencilLine,Layers,Sparkles];
-function WritingTrail({stage,done}){
-  return <nav aria-label="Jejak Suku" className="sq-writing-trail">
-    <div className="sq-writing-trail-header">
-      <div><p className="sq-writing-trail-title">Jejak Suku</p><p className="sq-writing-trail-current">{done?"Misi selesai!":"Kamu di sini: "+titles[stage]}</p></div>
-      <span className="sq-writing-trail-count">{stage+1} / {titles.length}</span>
-    </div>
-    <ol className="sq-writing-trail-list">
-      {titles.map((title,i)=>{
-        const completed=done||i<stage;
-        const here=!done&&i===stage;
-        const Icon=completed?Check:trailIcons[i];
-        return <li key={title} aria-current={here?"step":undefined} className="sq-writing-stop" data-status={completed?"done":here?"here":"later"}>
-          <span className="sq-writing-stop-icon"><Icon size={18} aria-hidden="true"/></span>
-          <span className="sq-writing-stop-label">{title}</span>
-          <span className="sr-only">{completed?", selesai":here?", langkah semasa":", belum tiba"}</span>
-        </li>;
-      })}
-    </ol>
-  </nav>;
-}
 
 
 function WritingBox({question,onNext,onFeedback,nextLabel="Seterusnya",saving=false}){
@@ -206,7 +186,7 @@ export default function TulisTwentyJourney({blocks,sukuAudio,preview=true,onCore
     </header>
     <div className="sq-tulis-body space-y-4 p-4">
     {voice.failed&&<p role="status">Suara belum dapat dimainkan. Cuba dengar lagi atau ikut arahan pada kad.</p>}
-    {step>=0&&<WritingTrail stage={stages[step]} done={done}/>}
+    <SukuTrail stage={step<0?0:stages[step]} furthest={step<0?0:stages[step]} complete={done}/>
     {step===-1&&<div className="sq-tulis-hero">
       <img src={storyImage} alt="Suku Penyu melihat kertas label dan meletakkan hujung pensel padanya." width="1080" height="720" className="sq-tulis-hero-image" />
       <div className="sq-tulis-hero-copy">
