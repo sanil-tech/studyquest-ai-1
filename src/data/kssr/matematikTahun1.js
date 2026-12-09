@@ -604,13 +604,13 @@ export const KSSR_MATEMATIK_TAHUN_1_LESSONS = [
         showArrow: true
       },
       steps: [
-        "Lihat digit di rumah Sa bagi 64, iaitu 4.",
-        "4 berada dalam kumpulan kecil (0, 1, 2, 3, 4).",
-        "Jadi Puluh kekal 6 dan Sa bertukar menjadi 0.",
-        "Jawapannya ialah 60."
+        "Mula di 64 pada garis nombor.",
+        "Kira 4 langkah ke 60.",
+        "Kira 6 langkah ke 70.",
+        "64 lebih dekat dengan 60."
       ],
-      commonMistake: "Murid sering membundarkan nombor berakhir dengan 5 ke bawah (seperti 35 → 30) sedangkan 5 mesti naik ke 40.",
-      correctReasoning: "5 ialah puncak bukit — sentiasa naik ke puluh seterusnya!"
+      commonMistake: "35 sama jauh daripada 30 dan 40. Jika sama jauh, pilih nombor puluh yang lebih besar, iaitu 40.",
+      correctReasoning: "64 lebih dekat dengan 60: 4 langkah ke 60 dan 6 langkah ke 70. Jadi, bundarkan 64 kepada 60."
     },
     practice: {
       widget_type: "drag_and_drop",
