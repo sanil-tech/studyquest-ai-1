@@ -208,13 +208,13 @@ export default function StudyPage() {
   },[childToken,twentyVersion,twentyKey]);
 
   const [tulisProgress,setTulisProgress] = useState(null);
-  const tulisVersion = useMemo(() => filteredTopics.flatMap(topic => publishedLessonsByTopic[topic.id] || []).map(kenaliTulisPublishedVersion).find(Boolean)||null,[filteredTopics,publishedLessonsByTopic]);
+  const tulisVersion = useMemo(() => filteredTopics.flatMap(topic => publishedLessonsByTopic[topic.id] || []).map(tulisTwentyPublishedVersion).find(Boolean)||null,[filteredTopics,publishedLessonsByTopic]);
   const tulisKey = childToken && tulisVersion ? studentId + ":" + tulisVersion : null;
   const tulisStatus = tulisKey && tulisProgress?.key === tulisKey ? tulisProgress.status : tulisKey ? "loading" : null;
   useEffect(() => {
     if (!tulisKey) return;
     let current = true;
-    void readKenaliTulisCatalogStatus((name, body) => base44.functions.invoke(name, body),childToken,tulisVersion)
+    void readTulisTwentyCatalogStatus((name, body) => base44.functions.invoke(name, body),childToken,tulisVersion)
       .then(status => { if(current) setTulisProgress({key:tulisKey,status}); });
     return () => { current=false; };
   },[childToken,tulisVersion,tulisKey]);
