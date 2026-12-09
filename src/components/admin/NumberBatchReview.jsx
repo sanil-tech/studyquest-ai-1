@@ -2,7 +2,7 @@ import React,{useId,useState} from "react";
 import notes from "@/data/nombor-100-kelompok-disemak.json";
 import {makeNumberTask,numberWord,splitTen,validNumberReview} from "../../../base44/shared/numberBatchReview.mjs";
 
-const stages=["Misi","Teroka","Cuba","Ingat","Pengukuhan"];
+import SukuTrail from "@/components/lesson/SukuTrail";
 const garden={write:["#e2f3e6","#e7ac52"],combine:["#ffeccc","#62ab86"],solve:["#dff0fa","#db805b"]};
 const button="min-h-11 rounded-xl bg-teal-900 px-4 py-2 font-bold text-white disabled:opacity-60";
 const secondary="min-h-11 rounded-xl border border-teal-700 bg-white px-3 py-2 font-semibold text-teal-950";
@@ -63,19 +63,18 @@ function Tens({n,label,object="benih"}){
 export function getBatchNumberKey(name){return Object.keys(notes).find(k=>notes[k].name===name);}
 export default function NumberBatchReview({kind}){
  const l=notes[kind];
- const [stage,S]=useState(0),[step,P]=useState(0),[sample,N]=useState(null),[left,L]=useState(2);
+ const [stage,S]=useState(0),[furthest,setFurthest]=useState(0),[step,P]=useState(0),[sample,N]=useState(null),[left,L]=useState(2);
  const [idx,Q]=useState(0),[response,R]=useState(""),[feedback,F]=useState(null),[revealed,V]=useState(false),[done,D]=useState(false);
- const go=s=>{S(s);P(0);V(false);F(null);R("");};
+ const go=s=>{if(s===stage)return;S(s);setFurthest(prev=>Math.max(prev,s));P(0);V(false);F(null);R("");};
  if(!l||!showable)return <p role="alert">Draf perlu disemak; data pembelajaran belum sah.</p>;
  const q=l.items[idx],task=makeNumberTask(kind,q,idx),model=l.explore[step];
  const submit=value=>{const typed=String(value).trim().toLowerCase();F(typed===task.answer?true:false);};
  const advance=()=>{if(idx===9){D(true);return;}Q(idx+1);R("");F(null);};
  return <section aria-label={"Pratonton "+l.name} className="space-y-3 overflow-hidden rounded-3xl border-2 border-teal-200 bg-emerald-50/40 p-3 text-teal-950 sm:p-5">
   <header><p className="text-sm font-bold">Draf semakan · Skrip belum diluluskan · Tiada audio</p><h2 className="break-words text-2xl font-extrabold">{l.name}</h2></header>
-  <p className="font-semibold">Jejak Suku · {done?"Misi selesai":stages[stage]+" · "+(stage+1)+" / 5"}</p>
-  <ol aria-label="Peringkat Jejak Suku" className="grid grid-cols-2 gap-1 text-sm sm:grid-cols-5">{stages.map((s,i)=><li key={s} aria-current={i===stage&&!done?"step":undefined} className={"rounded-lg p-2 text-center "+(stage===i&&!done?"bg-teal-900 font-bold text-white":"bg-teal-100")}>{i<stage||done?"✓ ":""}{s}</li>)}</ol>
+  <SukuTrail stage={stage} furthest={furthest} onGoTo={done?undefined:go}/>
   {done?<div className={card}><h3 className="text-xl font-extrabold">Syabas, misi selesai!</h3><p>{l.finish}</p><p className="mt-2 font-semibold">{l.objective}</p></div>:<>
-   {stage===0&&<article className={card+" space-y-3"}><Story type={kind}/><h3 className="text-xl font-extrabold">{l.missionTitle}</h3><p>{l.call}</p><button className={button} onClick={()=>go(1)}>Mula teroka</button></article>}
+   {stage===0&&<article className={card+" space-y-3"}><Story type={kind}/><h3 className="text-xl font-extrabold">{l.missionTitle}</h3><p>{l.call}</p><button className={button} onClick={()=>go(1)}>Mula pengembaraan</button></article>}
    {stage===1&&<article className={card+" space-y-3"}><p>Contoh {step+1} / {l.explore.length}</p><h3 className="text-xl font-bold">{model.title}</h3><p>{model.say}</p>
     {kind==="write"?<><DigitGuide n={model.numbers[0]}/><details><summary className="min-h-11 cursor-pointer py-2 font-bold">Lihat contoh 0 hingga 10</summary><div className="flex flex-wrap gap-1">{Array.from({length:11},(_,i)=><button key={i} aria-pressed={sample===i} className={secondary} onClick={()=>N(i)}>{i}</button>)}</div>{sample!==null&&<DigitGuide n={sample}/>}</details></>:kind==="combine"?<><Parts a={model.numbers[0]} b={model.numbers[1]}/>{step===2&&<details className="rounded-xl bg-teal-50 p-2"><summary className="min-h-11 cursor-pointer py-2 font-bold">Cuba satu lagi: hingga sepuluh</summary><Parts a={5} b={5}/><p>Lima dan lima ialah sepuluh.</p></details>}</>:<div className="grid gap-2 sm:grid-cols-2">{model.numbers.map((n,i)=><Tens key={n} n={n} label={model.numbers.length===2?(i===0?"Koleksi A":"Koleksi B"):"Koleksi benih"}/>)}</div>}
     <button className={button} onClick={()=>step+1<l.explore.length?P(step+1):go(2)}>{step+1<l.explore.length?"Contoh seterusnya":"Cuba sendiri"}</button></article>}
