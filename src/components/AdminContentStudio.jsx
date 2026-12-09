@@ -4,6 +4,7 @@
 // membolehkan admin memilih mana-mana subtopik matematik terlebih dahulu sebelum menjana kandungan AI 8 blok,
 // menyunting, mempratonton paparan murid, dan menerbitkan terus ke Base44.
 
+import NumberBatchReview,{getBatchNumberKey} from "@/components/admin/NumberBatchReview";
 import React, { useState, useMemo, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import {
@@ -1462,6 +1463,7 @@ export default function AdminContentStudio() {
 
         {/* PANEL KANAN: Editor / Pratonton / Persediaan Jana Subtopik Matematik */}
         <section className="lg:col-span-8 space-y-4">
+          {getBatchNumberKey(selectedSubtopic?.subtopic_name)&&selectedSubtopic?.topic_name==="Nombor hingga 100"&&selectedSubtopic?.year==="Tahun 1"&&<NumberBatchReview key={selectedSubtopic.subtopic_name} kind={getBatchNumberKey(selectedSubtopic.subtopic_name)}/> }
           {studioMode === "library" && selectedSubtopic?.year === "Tahun 1" &&
             selectedSubtopic?.subtopic_name?.trim().toLowerCase() === "kenali sifar" && (
               <div className="rounded-xl border border-[#DEE3D8] bg-white px-4 py-3">
