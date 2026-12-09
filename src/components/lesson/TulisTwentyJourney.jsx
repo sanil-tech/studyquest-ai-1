@@ -56,7 +56,15 @@ function PaperMission({play}){
           <details className="sq-paper-disclosure rounded-xl border border-teal-200 bg-white">
             <summary className="sq-paper-summary px-3 font-semibold">Untuk ibu bapa atau guru</summary>
             <div className="space-y-3 border-t border-teal-100 p-3">
-              <p>Minta anak baca satu nombor. Semak turutan, bentuk angka, ejaan dan jarak. Puji satu perkara yang betul. Jika perlu, pilih satu tulisan untuk anak baiki.</p>
+              <div className="space-y-2 rounded-xl border border-teal-100 bg-teal-50 p-3">
+                <h4 className="font-extrabold text-teal-950">Dengar dan tulis · Pilihan</h4>
+                <ol className="list-decimal space-y-1 pl-5">
+                  <li>Tutup contoh. Sebut satu nombor dari 11 hingga 20 tanpa tunjuk jawapan.</li>
+                  <li>Minta anak tulis angka di atas dan nama nombor di bawah pada kertas.</li>
+                  <li>Semak bersama: adakah angka itu betul, bentuknya jelas, dan nama nombor dieja dengan ruang yang betul?</li>
+                </ol>
+                <p className="text-sm text-teal-950">Puji satu perkara yang betul. Jika perlu, pilih satu bahagian untuk anak baiki.</p>
+              </div>
               <div className="flex flex-wrap gap-2">
                 <button type="button" className={primary} onClick={()=>setReview("checked")}>Sudah saya semak</button>
                 <button type="button" className={secondary} onClick={()=>setReview("again")}>Cuba baiki satu lagi</button>
