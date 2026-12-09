@@ -1,3 +1,7 @@
+import {base44} from "@/api/base44Client";
+import {readReviewLeda} from "@/lib/reviewedNumberLeda";
+import {ReviewLedaPreviewContext} from "@/lib/reviewLedaPreviewContext";
+import {findReviewedEnding} from "../../../base44/shared/reviewedNumberEnding.mjs";
 import RambutanMissionOutcome from "@/components/lesson/RambutanMissionOutcome";
 import BundarMissionOutcome from "@/components/lesson/BundarMissionOutcome";
 import BundarDistanceGuide from "@/components/lesson/BundarDistanceGuide";
@@ -10,7 +14,7 @@ import tenArt from "@/assets/images/story_guli_bakul_bilik_1796077480061.jpg";
 import twentyArt from "@/assets/images/kenali-11-20-storybook.webp";
 import writeTwentyArt from "@/assets/images/tulis-11-20-storybook.webp";
 import MissionStoryFrame from "@/components/lesson/MissionStoryFrame";
-import React,{useState} from "react";
+import React,{useEffect,useState} from "react";
 import LessonShellRenderer from "@/components/lesson/LessonShellRenderer";
 import KenaliTenJourney from "@/components/lesson/KenaliTenJourney";
 import KenaliTwentyJourney from "@/components/lesson/KenaliTwentyJourney";
@@ -127,14 +131,25 @@ function PublishedReview({entry,subtopic,onMap}){
    twenty?<KenaliTwentyJourney lesson={twenty} preview onMap={onMap}/>:
    tulis?<TulisTwentyJourney blocks={tulis.blocks} sukuAudio={tulis.sukuAudio} preview onMap={onMap}/>:
    <p role="alert">Kandungan tidak sepadan dengan nota yang dipilih.</p>}
- </div>:<div className={card}><h2 className="text-xl font-bold">{subtopic}</h2><p className="text-sm font-semibold">Gambar Misi · rujukan versi terbit</p><MissionStoryFrame {...publishedStoryArt[entry.id]}/><div className="flex flex-wrap gap-2"><button type="button" className={button} onClick={()=>setOpen(true)}>Buka nota penuh untuk semakan</button><a className={neutral+" inline-flex items-center"} href={"https://studyquest-ai-1.base44.app"+publishedReviewPath(entry)} target="_blank" rel="noopener noreferrer">Versi murid live (rujukan)</a></div><details className="space-y-2"><summary className="min-h-11 cursor-pointer font-bold">Pratonton kad penutup</summary><p className="text-sm">Contoh penutup selepas lima latihan utama. Audio baharu belum dijana.</p><SukuMissionSuccess mission={entry.mission}/></details><p className="text-sm">Nota penuh menggunakan kandungan versi terbit dengan paparan cabang ini. Versi live tidak berubah.</p></div>;
+ </div>:<div className={card}><h2 className="text-xl font-bold">{subtopic}</h2><p className="text-sm font-semibold">Gambar Misi · rujukan versi terbit</p><MissionStoryFrame {...publishedStoryArt[entry.id]}/><div className="flex flex-wrap gap-2"><button type="button" className={button} onClick={()=>setOpen(true)}>Buka nota penuh untuk semakan</button><a className={neutral+" inline-flex items-center"} href={"https://studyquest-ai-1.base44.app"+publishedReviewPath(entry)} target="_blank" rel="noopener noreferrer">Versi murid live (rujukan)</a></div><details className="space-y-2"><summary className="min-h-11 cursor-pointer font-bold">Pratonton kad penutup</summary><p className="text-sm">Contoh penutup selepas lima latihan utama. Klip semakan tersedia apabila sudah disimpan.</p><SukuMissionSuccess mission={entry.mission}/></details><p className="text-sm">Nota penuh menggunakan kandungan versi terbit dengan paparan cabang ini. Versi live tidak berubah.</p></div>;
 }
 export default function NumberChapterReview({entry,subtopic,legacyLesson,onMap}){
  const Branch=branches[entry.id];
+ const mission=entry.mission||entry.id;
+ const [reviewAudio,setReviewAudio]=useState(null);
+ useEffect(()=>{
+   let current=true;
+   setReviewAudio(null);
+   readReviewLeda(base44).then(rows=>{
+     const clip=findReviewedEnding(rows,mission,base44.appId||"6a3f271e41dc4ee0d0d5abdf");
+     if(current)setReviewAudio(clip||null);
+   }).catch(()=>{});
+   return ()=>{current=false;};
+ },[mission]);
  if(entry.mode!=="published"&&!Branch&&!["batch","curated"].includes(entry.mode))return <p role="alert">Draf tidak ditemui.</p>;
- return <section aria-label={"Semakan bab: "+subtopic} className="sq-lesson-frame max-w-2xl space-y-3">
+ return <ReviewLedaPreviewContext.Provider value={reviewAudio?.mission===mission?reviewAudio:null}><section aria-label={"Semakan bab: "+subtopic} className="sq-lesson-frame max-w-2xl space-y-3">
   <p className="rounded-xl bg-amber-50 px-3 py-2 text-sm font-semibold text-amber-950">{NUMBER_LABELS[entry.mode]} · bukan penerbitan baharu</p>
   {entry.mode!=="published"&&<details className="rounded-xl border border-emerald-100 bg-white p-3"><summary className="min-h-11 cursor-pointer font-bold">Pratonton kad penutup</summary><p className="mb-2 text-sm">Contoh untuk semakan guru. Murid melihatnya selepas latihan teras.</p><SukuMissionSuccess mission={entry.mission||entry.id} scene={entry.id==="compare"?<RambutanMissionOutcome art={rambutanFinishArt}/>:entry.id==="round"?<BundarMissionOutcome art={bundarEndArt}/>:undefined}/></details>}
   {entry.mode==="batch"?<NumberBatchReview kind={entry.id} onMap={onMap}/>:entry.mode==="curated"?<CuratedNumberJourney title={subtopic} kind={entry.id} lesson={legacyLesson} onMap={onMap}/>:entry.mode==="published"?<PublishedReview entry={entry} subtopic={subtopic} onMap={onMap}/>:<Branch onMap={onMap}/>}
- </section>;
+ </section></ReviewLedaPreviewContext.Provider>;
 }

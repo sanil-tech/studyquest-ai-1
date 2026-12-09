@@ -1,4 +1,5 @@
-import React,{useEffect,useId,useRef} from "react";
+import {ReviewLedaPreviewContext} from "@/lib/reviewLedaPreviewContext";
+import React,{useContext,useEffect,useId,useRef} from "react";
 import NumberFinaleScene from "@/components/lesson/NumberFinaleScene";
 import MissionRecapAvatar from "./MissionRecapAvatar";
 import { Check, Map, Sparkles } from "lucide-react";
@@ -8,6 +9,8 @@ import { NUMBER_MISSION_SUCCESS, savedMissionSuccessUrl } from "../../../base44/
 export default function SukuMissionSuccess({ mission, onMap, onBonus, clips, audioEnabled=false, waiting=false, scene }) {
   const id=useId(), heading=useRef(null), spoke=useRef(false), player=useRef(null);
   const copy=NUMBER_MISSION_SUCCESS[mission];
+  const reviewClip=useContext(ReviewLedaPreviewContext);
+  const previewUrl=reviewClip?.mission===mission&&reviewClip?.script===copy?.speech?reviewClip.url:"";
   useEffect(()=>{heading.current?.focus();},[mission]);
   const clip=savedMissionSuccessUrl(mission,clips);
   useEffect(()=>{
@@ -19,7 +22,8 @@ export default function SukuMissionSuccess({ mission, onMap, onBonus, clips, aud
   },[audioEnabled,clip]);
   if(!copy)return null;
   return <section aria-labelledby={id} data-mission-success={mission} className="min-w-0 space-y-4 text-[#142e22]">
-    {clip&&<audio ref={player} src={clip} preload="none" aria-hidden="true"/>}
+    {clip&&!previewUrl&&<audio ref={player} src={clip} preload="none" aria-hidden="true"/>}
+    {previewUrl&&<audio className="w-full max-w-sm" controls preload="none" aria-label="Dengar Leda · Misi Berjaya" src={previewUrl}/>}
     <div data-mission-hero className="grid min-w-0 items-start gap-4 overflow-hidden rounded-[1.6rem] border border-emerald-200 bg-gradient-to-br from-[#eaf6df] to-[#fff6db] p-4 shadow-sm sm:grid-cols-[6.25rem_minmax(0,1fr)] sm:p-6">
       <div className="relative w-fit">
         <img src={suku} alt="Suku Penyu" width="96" height="96" className="size-[76px] rounded-full border-4 border-white bg-emerald-100 object-cover shadow-sm sm:size-24"/>
