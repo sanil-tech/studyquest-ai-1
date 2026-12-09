@@ -161,24 +161,28 @@ async function generateClip(text: string, key: string): Promise<Clip> {
   throw new Error("Suara watak tidak tersedia.");
 }
 
+type AudioAttempt = { route: "gemini" | "base44"; status: number | "transport" | "unavailable" | "no-audio" };
+
 type Gateway = {
   connection?: () => { baseURL?: string; token?: string; headers?: Record<string, string> };
 };
 
 // Use the same server-side gateway already used by generateTeacherVoice, but
 // lock the voice to Leda. No credentials or untrusted text are accepted from clients.
-async function generateGatewayClip(text: string, gateway?: Gateway, useCeriaGateway = false): Promise<Clip> {
+async function generateGatewayClip(text: string, gateway?: Gateway, useCeriaGateway = false, report?: AudioAttempt[]): Promise<Clip> {
   let connection: ReturnType<NonNullable<Gateway["connection"]>> | undefined;
   try {
     connection = gateway?.connection?.();
   } catch {
     console.warn("[SukuPenyu] Leda gateway connection unavailable");
+    report?.push({route:"base44",status:"unavailable"});
     throw new Error("Laluan audio tidak tersedia.");
   }
   const base = String(connection?.baseURL || "").replace(/\/+$/, "");
   const token = connection?.token;
   if (!base.startsWith("https://") || !token) {
     console.warn("[SukuPenyu] Leda gateway configuration unavailable");
+    report?.push({route:"base44",status:"unavailable"});
     throw new Error("Laluan audio tidak tersedia.");
   }
   for (const model of useCeriaGateway ? ["gemini_2_5_flash_tts"] : ["google/gemini-3.8-flash-tts", "google/gemini-3.8-flash-lite-tts"]) {
@@ -195,10 +199,12 @@ async function generateGatewayClip(text: string, gateway?: Gateway, useCeriaGate
         body: JSON.stringify({ model, input: text, voice: "Leda", ...(useCeriaGateway ? {} : { instructions: style }), response_format: "wav" }),
       });
     } catch {
+      report?.push({route:"base44",status:"transport"});
       console.warn("[SukuPenyu] Leda gateway transport failed", model);
       continue;
     }
     if (!response.ok) {
+      report?.push({route:"base44",status:response.status});
       console.warn("[SukuPenyu] Leda gateway status", model, response.status);
       if (response.status === 429) {
         gatewayQuotaUntil = quotaUntil(response);
@@ -210,9 +216,11 @@ async function generateGatewayClip(text: string, gateway?: Gateway, useCeriaGate
     try {
       const bytes = new Uint8Array(await response.arrayBuffer());
       const audioBase64 = wavOutput(bytesToBase64(bytes), response.headers.get("Content-Type") || "");
+      report?.push({route:"base44",status:200});
       console.info("[SukuPenyu] Leda audio ready via Base44 gateway");
       return { audioBase64, mimeType: "audio/wav", voiceId: "suku_penyu", voiceVariant: "leda" };
     } catch {
+      report?.push({route:"base44",status:"no-audio"});
       console.warn("[SukuPenyu] Leda gateway response was not usable audio", model);
     }
   }
@@ -241,8 +249,8 @@ Deno.serve(async (req: Request) => {
     throw new Error("Suara Suku Penyu tidak tersedia.");
   }
 
-  async function generatePreparedLedaClip(text: string): Promise<Clip> {
-    if (key) {
+  async function generatePreparedLedaClip(text: string, report?: AudioAttempt[]): Promise<Clip> {
+    if (key && (!report || Date.now() >= directQuotaUntil)) {
       for (const ttsModel of ["gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts", "gemini-2.5-flash-preview-tts"]) {
         try {
           const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${ttsModel}:generateContent?key=${encodeURIComponent(key)}`;
@@ -264,6 +272,8 @@ Deno.serve(async (req: Request) => {
             }),
           });
           if (!res.ok) {
+            report?.push({route:"gemini",status:res.status});
+            if (report && res.status===429) { directQuotaUntil=quotaUntil(res); break; }
             console.warn("[SukuPenyu] Prepared generateContent status", ttsModel, res.status);
             if ([401, 403].includes(res.status)) break;
             continue;
@@ -274,19 +284,23 @@ Deno.serve(async (req: Request) => {
           const rawData = part?.inlineData?.data;
           const rawMime = part?.inlineData?.mimeType || "audio/L16;rate=24000";
           if (rawData) {
+            const audioBase64=wavOutput(rawData,rawMime);
+            report?.push({route:"gemini",status:200});
             return {
-              audioBase64: wavOutput(rawData, rawMime),
+              audioBase64,
               mimeType: "audio/wav",
               voiceId: "suku_penyu",
               voiceVariant: "leda",
             };
           }
+          report?.push({route:"gemini",status:"no-audio"});
         } catch {
+          report?.push({route:"gemini",status:"transport"});
           console.warn("[SukuPenyu] Prepared generateContent failed", ttsModel);
         }
       }
 
-      for (const model of ["gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]) {
+      for (const model of report && Date.now()<directQuotaUntil ? [] : ["gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]) {
         try {
           const response = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {
             method: "POST",
@@ -303,6 +317,8 @@ Deno.serve(async (req: Request) => {
             }),
           });
           if (!response.ok) {
+            report?.push({route:"gemini",status:response.status});
+            if (report && response.status===429) { directQuotaUntil=quotaUntil(response); break; }
             console.warn("[SukuPenyu] Prepared interactions status", model, response.status);
             if ([401, 403].includes(response.status)) break;
             continue;
@@ -313,17 +329,30 @@ Deno.serve(async (req: Request) => {
             .flatMap((step: OutputStep) => step.content || []);
           const audio = parts.findLast((part) => part.type === "audio" && part.data);
           if (audio?.data) {
+            const audioBase64=wavOutput(audio.data,audio.mime_type || audio.mimeType || "");
+            report?.push({route:"gemini",status:200});
             return {
-              audioBase64: wavOutput(audio.data, audio.mime_type || audio.mimeType || ""),
+              audioBase64,
               mimeType: "audio/wav", voiceId: "suku_penyu", voiceVariant: "leda",
             };
           }
+          report?.push({route:"gemini",status:"no-audio"});
         } catch {
+          report?.push({route:"gemini",status:"transport"});
           console.warn("[SukuPenyu] Prepared interactions failed", model);
         }
       }
     }
-    if (Date.now() >= gatewayQuotaUntil) return await generateGatewayClip(text, gateway);
+    if (report && (!key || !report.some(a=>a.route==="gemini"))) report.push({route:"gemini",status:key?429:"unavailable"});
+    if (Date.now() >= gatewayQuotaUntil) {
+      try { return await generateGatewayClip(text,gateway,false,report); }
+      catch (error) {
+        if (!report || Date.now()<gatewayQuotaUntil || report.some(a=>a.route==="base44"&&[401,403,"unavailable"].includes(a.status))) throw error;
+        // The existing Ceria TTS model still uses Leda, never a different voice.
+        return await generateGatewayClip(text,gateway,true,report);
+      }
+    }
+    report?.push({route:"base44",status:429});
     throw new Error("Suara Suku Penyu tidak tersedia.");
   }
 
@@ -335,22 +364,16 @@ Deno.serve(async (req: Request) => {
     if (auth.errorResponse) return auth.errorResponse;
     const text = review_number_narration !== undefined ? narrationScript(review_number_narration) : reviewedNumberEnding(review_number_ending);
     if (!text) return Response.json({ error: "Skrip ini tiada dalam kelompok semakan." }, { status: 404 });
-    const keyForCache = "leda-reviewed-ending|" + text;
-    const task = cache.get(keyForCache) ?? generatePreparedLedaClip(text);
-    cache.set(keyForCache, task);
-    if (cache.size > MAX_CACHE_CLIPS) {
-      const oldest = cache.keys().next().value;
-      if (oldest !== undefined) cache.delete(oldest);
-    }
+    const attempts: AudioAttempt[] = [];
     try {
-      const audio = await task;
+      const audio = await generatePreparedLedaClip(text,attempts);
       if (audio.voiceVariant !== "leda" || !("audioBase64" in audio)) {
         return Response.json({ error: "Leda asal tidak tersedia." }, { status: 503 });
       }
-      return Response.json({ ...audio, script: text });
+      return Response.json({ ...audio, script:text, provider:attempts.findLast(a=>a.status===200)?.route || null });
     } catch {
-      if (cache.get(keyForCache) === task) cache.delete(keyForCache);
-      return Response.json({ error: "Klip Leda tidak dapat dijana. Klip yang sudah disimpan kekal." }, { status: 503 });
+      const line = attempts.filter((a,i,arr)=>arr.findIndex(v=>v.route===a.route&&v.status===a.status)===i).map(a=>(a.route==="gemini"?"Gemini":"Base44")+" "+a.status).join(", ");
+      return Response.json({ error: "Klip Leda tidak dapat dijana. "+(line?"Status: "+line+". ":"")+"Klip yang disimpan kekal.", attempts }, { status: 503 });
     }
   }
 

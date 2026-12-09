@@ -29,7 +29,7 @@ export default function NumberLedaNarrationPanel({topics,selected}){
     <button type="button" className="min-h-11 rounded-lg bg-teal-900 px-3 font-semibold text-white disabled:opacity-60" disabled={!ready||running||stored(keys)===keys.length} onClick={()=>run([...opening,...keys.filter(k=>!opening.includes(k))],keys.length)}>Sambung semua klip dipetakan</button>
     {running&&<button type="button" className="min-h-11 rounded-lg border px-3 font-semibold" onClick={()=>{stopped.current=true;}}>Berhenti selepas klip ini</button>}
    </div>
-   {state&&<p aria-live="polite">{state.done}/{state.total} · {state.generated} dijana · {state.reused} guna semula</p>}
+   {state&&<p aria-live="polite">{state.done}/{state.total} · {state.generated} dijana · {state.reused} guna semula{state.provider?" · Sumber klip terakhir: "+(state.provider==="base44"?"Base44":"Gemini"):""}</p>}
    {error&&<p role="alert">{error}</p>}
    {!!rows.length&&<details className="space-y-2"><summary>Semak sampel klip draf</summary>
      <label className="block">Pilih klip

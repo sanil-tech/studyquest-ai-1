@@ -27,8 +27,8 @@ export async function prepareNumberNarration({base44,keys,appId,onProgress,shoul
  try{
   const rows=await readNumberNarration(base44);
   const unique=[...new Set(keys)].filter(narrationScript);
-  let generated=0,reused=0,done=0;
-  const progress=()=>onProgress?.({rows:[...rows],generated,reused,done,total:unique.length});
+  let generated=0,reused=0,done=0,provider="";
+  const progress=()=>onProgress?.({rows:[...rows],generated,reused,done,provider,total:unique.length});
   progress();
   for(const key of unique){
     if(shouldStop())break;
@@ -39,6 +39,7 @@ export async function prepareNumberNarration({base44,keys,appId,onProgress,shoul
     if(!url){
       const {data}=await base44.functions.invoke("generateSukuPenyuVoice",{review_number_narration:key});
       if(data?.script!==script||data.voiceVariant!=="leda"||data.mimeType!=="audio/wav"||typeof data.audioBase64!=="string")throw Error("Respons bukan klip Leda yang diminta.");
+      provider=["gemini","base44"].includes(data.provider)?data.provider:"";
       const bytes=Uint8Array.from(atob(data.audioBase64),x=>x.charCodeAt(0));
       if(!isLedaWav(bytes))throw Error("Fail WAV tidak dapat dibaca.");
       const file=new File([bytes],"leda-"+key.replace(":","-")+".wav",{type:"audio/wav"});
