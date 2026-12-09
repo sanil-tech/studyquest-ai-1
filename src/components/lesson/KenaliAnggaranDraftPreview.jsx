@@ -5,6 +5,7 @@ import MissionStoryFrame from "@/components/lesson/MissionStoryFrame";
 import SukuTrail from "./SukuTrail";
 import SukuWelcome from "./SukuWelcome";
 import SukuMissionBrief from "./SukuMissionBrief";
+import AnggaranJars from "./AnggaranJars";
 import { useEffect, useRef, useState } from "react";
 import { ANGGARAN_FINAL, ANGGARAN_FLASH, ANGGARAN_PRACTICE, ANGGARAN_QUESTIONS, ANGGARAN_STEPS, ANGGARAN_STORY, reviewAnggaranPractice } from "../../../base44/shared/kenaliAnggaranLearning.mjs";
 
@@ -58,6 +59,13 @@ function Trays({anchors,actual,object,phase="",reveal=false}) {
   </div>;
 }
 
+function CountKitTray({count, reveal=true}) {
+  return <div className="mx-auto w-full max-w-xs">
+    <Tray object={ANGGARAN_STORY.object} count={count} role="Dulang kraf" caption={count+" penutup botol"}
+      tone="amber" rows={4} reveal={reveal} clue={count+" penutup botol selepas dibilang."}/>
+  </div>;
+}
+
 function KitKrafFinal({onComplete}) {
   const [guess, setGuess]=useState(null);
   const [counted, setCounted]=useState(false);
@@ -69,9 +77,10 @@ function KitKrafFinal({onComplete}) {
     </div>
     <MissionStoryFrame src={storyArt} width={1200} height={800}
       alt="Aina, Adam dan Suku melihat balang penutup botol di atas meja kraf." />
-    <p>Penutup dari balang Suku kini di dulang tengah.</p>
-    <p className="font-semibold">{ANGGARAN_FINAL.prompt}</p>
-    <Trays anchors={ANGGARAN_STORY.anchorCounts} actual={ANGGARAN_STORY.target} object={ANGGARAN_STORY.object} reveal={counted}/>
+    {counted?<CountKitTray count={ANGGARAN_STORY.target} reveal={counted}/>:<>
+      <p className="font-semibold">{ANGGARAN_FINAL.prompt}</p>
+      <AnggaranJars anchors={ANGGARAN_STORY.anchorCounts} actual={ANGGARAN_STORY.target}/>
+    </>}
     {!counted&&<div className="sq-choice-row" role="group" aria-label="Pilih anggaran">
       {ANGGARAN_FINAL.options.map(n=><button type="button" key={n} className={secondary}
         disabled={reasonable} aria-pressed={guess===n} onClick={()=>setGuess(n)}>Lebih kurang {n}</button>)}
@@ -118,8 +127,8 @@ export default function KenaliAnggaranDraftPreview({onMap}){
     {stage===2&&<section className={panel}><p className="text-sm font-bold text-teal-900">Panduan Suku · {step+1} / {ANGGARAN_STEPS.length}</p>
       <h2 className="text-2xl font-extrabold">{ANGGARAN_STEPS[step].title}</h2>
       <p role="status" className="rounded-xl border-l-4 border-teal-700 bg-teal-50 px-3 py-2 text-lg">{ANGGARAN_STEPS[step].text}</p>
-      <Trays anchors={ANGGARAN_STORY.anchorCounts} actual={ANGGARAN_STORY.target} object={ANGGARAN_STORY.object}
-        phase={ANGGARAN_STEPS[step].id} reveal={step===3}/>
+      {step===3?<CountKitTray count={ANGGARAN_STORY.target}/>:<AnggaranJars anchors={ANGGARAN_STORY.anchorCounts}
+        actual={ANGGARAN_STORY.target} phase={ANGGARAN_STEPS[step].id}/>}
       {step===3&&<div className="space-y-1 text-sm">
         <p>Anggaran dibuat sebelum kita tahu bilangan tepat. Kita bandingkan dengan rujukan, bukan membundarkan nombor yang diberi.</p>
         <p>Jika ada penutup yang sama saiz di rumah, asingkan satu kumpulan rujukan. Anggarkan kumpulan lain sebelum membilangnya.</p>
@@ -135,7 +144,9 @@ export default function KenaliAnggaranDraftPreview({onMap}){
       {revealed&&<><p role="status">{ANGGARAN_PRACTICE.reveal}</p><button type="button" className={primary} onClick={()=>{R(false);S(4)}}>Buka kad imbas</button></>}</section>}
     {stage===4&&<RecallReveal title={"Kad "+(card+1)+" daripada 3"} prompt={ANGGARAN_FLASH[card].front}
       answer={ANGGARAN_FLASH[card].back} revealed={revealed} onReveal={()=>R(v=>!v)}
-      onNext={()=>{R(false);card===2?S(5):C(card+1)}} nextLabel={card===2?"Mula pengukuhan":"Kad seterusnya"}/>}
+      onNext={()=>{R(false);card===2?S(5):C(card+1)}} nextLabel={card===2?"Mula pengukuhan":"Kad seterusnya"}>
+      {card===0&&<AnggaranJars anchors={ANGGARAN_STORY.anchorCounts} actual={ANGGARAN_STORY.target}/>}
+    </RecallReveal>}
     {stage===5&&<section className={panel}><p>{optional?"Soalan pilihan":"Latihan pengukuhan"} {index%5+1} / 5</p><h2 className="text-xl font-bold">{q.stem}</h2><PracticeSoundSwitch celebration={celebration}/>
       {q.visual&&<Trays {...q.visual}/>}
       <div className="sq-choice-stack" role="group" aria-label="Pilihan jawapan">{q.choices.map((o,i)=><button className={secondary} key={o} type="button" aria-pressed={choice===i} disabled={correct} onClick={()=>{if(correct)return;B(i);if(i===q.correct)celebration.reward();}}>{o}</button>)}</div>
