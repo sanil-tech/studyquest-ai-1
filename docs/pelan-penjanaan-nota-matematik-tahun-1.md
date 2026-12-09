@@ -24,7 +24,7 @@ Empat live, enam mempunyai cabang draf yang dikenal pasti (satu juga ada modul k
 | 3 · Hubungan nombor | Pola Nombor | Draf cabang. Kenal peraturan dan lengkapkan pola; bezakan daripada mengurut sahaja. |
 | 3 · Hubungan nombor | Kenali Anggaran | Draf cabang. Buat tekaan munasabah daripada rujukan visual; bilangan tepat hanya selepas semakan. |
 | 3 · Hubungan nombor | Kenali Bundar | Modul kurasi. Audit garis nombor dan titik tengah; jangan samakan pembundaran dengan tekaan kuantiti. |
-| 4 · Aplikasi | Selesaikan | Belum ada nota khusus yang disahkan. Situasi mudah yang menggabungkan kemahiran sedia dipelajari, tanpa memperkenalkan operasi baharu. |
+| 4 · Aplikasi | Selesaikan | Tiada nota berasingan. [Kuiz akhir bab dan bukti PBD](pelan-kuiz-akhir-pbd-nombor-0-100.md) menggunakan kemahiran sedia dipelajari; TP kekal di bawah pertimbangan guru. |
 
 ## Kaedah pembinaan dan syarat lulus
 1. Sediakan arahan induk dan satu spesifikasi setiap subtopik: identiti penuh, SP/edisi, tujuan yang boleh diperhatikan, prasyarat, miskonsepsi, contoh had, visual dan kaedah latihan. Semak buku teks, adaptasi situasi/soalan; jangan salin. Mulakan satu gelombang kecil, kemudian ulang dengan syarat yang sama.
