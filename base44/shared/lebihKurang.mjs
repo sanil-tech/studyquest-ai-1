@@ -1,7 +1,7 @@
 export const BANDING_META=Object.freeze({subject:"Matematik",grade:"Tahun 1",topic:"Nombor hingga 100",subtopic:"Lebih atau Kurang",sp_code:"1.2.2"});
 const norm=s=>String(s??"").trim().toLowerCase().replace(/\s+/g," ");
 export const isLebihKurang=m=>Object.entries(BANDING_META).every(([key,value])=>norm(m?.[key])===norm(value));
-export const BANDING_TITLE="Dulang Mana untuk Batas Kebun?";
+export const BANDING_TITLE="Bekalan Benih untuk Batas Kebun";
 const pairKey=(a,b)=>[a,b].sort((x,y)=>x-y).join(":");
 const usedPairs=new Set(["11:13","34:41","38:45","53:57","69:74","88:90","32:36","4:6","29:34","53:58","46:47"]);
 const digit=n=>n%10, tens=n=>Math.floor(n/10);
@@ -23,10 +23,10 @@ export function bandingQuestion({a,b,format},idx=0){
   const relation=a>b?"lebih daripada":"kurang daripada";
   const options=format==="ayat"?(idx%2===0?["lebih daripada","kurang daripada"]:["kurang daripada","lebih daripada"]):[String(a),String(b)];
   const correct=format==="ayat"?relation:String(format==="lebih"?Math.max(a,b):Math.min(a,b));
-  const hint=Math.max(a,b)<10?"Padankan satu dengan satu. Bakul yang masih ada benih mempunyai lebih banyak.":Math.max(a,b)===100?"Satu ratus sama dengan sepuluh dulang penuh. Bandingkan bilangan dulang dahulu.":tens(a)!==tens(b)?"Bandingkan bilangan dulang penuh dahulu.":"Dulang penuh sama banyak. Bandingkan benih di luar dulang.";
-  return {a,b,format,instruction:format==="ayat"?`Lengkapkan ayat: ${a} … ${b}.`:format==="lebih"?"Yang mana lebih banyak?":"Yang mana lebih sedikit?",options,correctIndex:options.indexOf(correct),hint,explanation:`${a} ${relation} ${b}.`};
+  const hint=Math.max(a,b)<10?"Padankan satu benih dari setiap bekalan. Lihat bekalan yang masih ada benih tanpa pasangan.":Math.max(a,b)===100?"Satu ratus sama dengan sepuluh dulang penuh. Bandingkan bilangan dulang dahulu.":tens(a)!==tens(b)?"Bandingkan bilangan dulang penuh dahulu.":"Dulang penuh sama banyak. Bandingkan benih di luar dulang.";
+  return {a,b,format,instruction:format==="ayat"?`Lengkapkan ayat: ${a} … ${b}.`:format==="lebih"?"Pilih nombor yang lebih besar.":"Pilih nombor yang lebih kecil.",options,correctIndex:options.indexOf(correct),hint,explanation:`${a} ${relation} ${b}.`};
 }
-export const BANDING_MISSION = "Suku perlukan bantuan kamu! Padankan satu benih dari Bakul A dengan satu benih dari Bakul B. Bakul mana ada lebih banyak benih?";
+export const BANDING_MISSION = "Suku ada dua bakul benih. Padankan satu benih dari Bakul A dengan satu benih dari Bakul B. Bakul mana ada lebih banyak benih?";
 
 export function buildBandingDraft(input){
   const items=readBandingPlan(input);

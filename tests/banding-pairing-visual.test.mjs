@@ -34,6 +34,6 @@ test("the pairing directions have their own visual spacing below Jejak Suku",()=
  const view=readFileSync(new URL("../src/components/lesson/LebihKurangJourney.jsx",import.meta.url),"utf8");
  const css=readFileSync(new URL("../src/components/lesson/lebihKurangJourney.css",import.meta.url),"utf8");
  assert.match(view,/lk-section lk-pairing/);
- assert.match(css,/\.lk-body>\.lk-pairing\{margin-block-start:1rem;row-gap:\.9rem\}/);
+ assert.match(css,/\.lk-body\{display:grid;gap:1rem;min-width:0\}/);
  assert.match(css,/\.lk-pairing \.lk-pair-steps\{width:100%;max-width:none\}/);
 });
