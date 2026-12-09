@@ -38,7 +38,7 @@ export default function RambutanMissionOutcome({art}){
           </div>
         </div>
       </div>
-      <p className="text-sm font-semibold">Aina: {PAIRS} berpasangan + {AINA-PAIRS} berbaki = {AINA} rambutan. Adam: {ADAM} rambutan.</p>
+      <p className="text-sm font-semibold">Aina ada {AINA} rambutan. Adam ada {ADAM} rambutan.</p>
       <p className="flex items-start gap-2 font-bold leading-snug"><CheckCircle2 aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-emerald-700"/>Aina ada lebih banyak rambutan.</p>
     </div>
   </figure>;
