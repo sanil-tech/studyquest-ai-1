@@ -1,7 +1,7 @@
 export const patternDraft = {
   title: "Misi Label Batas Kebun",
   curriculum: ["1.9.1", "1.9.2"],
-  greeting: "Jom ke batas kebun!",
+  greeting: "Hai, kawan! Jom ikut Suku ke kebun. Boleh tolong Suku?",
   story: "Kita ikut papan tanda tadi sampai ke kebun. Wah, anak sayur sudah tumbuh! Eh, satu label belum ada nombor.",
   mission: "Jom bantu Suku isi nombor pada label yang kosong!",
   openingVoice: "Kita ikut papan tanda tadi sampai ke kebun. Wah, anak sayur sudah tumbuh! Eh, satu label belum ada nombor. Jom bantu Suku isi nombor pada label yang kosong!",

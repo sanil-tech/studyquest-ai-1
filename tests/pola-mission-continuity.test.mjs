@@ -17,7 +17,7 @@ test("Misi and Cuba use the same missing-board sequence without revealing 28", (
   assert.match(component, /stage<0&&<SukuWelcome[\s\S]*?Mula pengembaraan[\s\S]*?stage===0&&/);
   assert.match(patternDraft.story, /papan tanda tadi.*anak sayur.*label belum ada nombor/);
   assert.equal(patternDraft.openingVoice, patternDraft.story + " " + patternDraft.mission);
-  assert.equal(patternDraft.greeting, "Jom ke batas kebun!");
+  assert.equal(patternDraft.greeting, "Hai, kawan! Jom ikut Suku ke kebun. Boleh tolong Suku?");
   assert.equal(patternDraft.mission, "Jom bantu Suku isi nombor pada label yang kosong!");
   assert.equal(guided.prompt, "Ketik nombor yang hilang.");
 });
