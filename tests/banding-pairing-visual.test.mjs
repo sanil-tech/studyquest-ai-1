@@ -6,7 +6,7 @@ test("pairing guides A then B, never counts a first seed as a completed pair, an
  let marks=[0,0];
  const tap=(side,index)=>marks=markBandingSeed(marks,4,6,side,index);
  assert.equal(bandingPairingState(marks,4,6).next,0);
- assert.equal(tap(1,0),marks);
+ const start=marks; assert.equal(tap(1,0),start);
  for(let i=0;i<4;i++){
   const prior=marks;
   assert.equal(tap(0,i+1),prior);
