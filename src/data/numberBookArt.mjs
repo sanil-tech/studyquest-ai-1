@@ -10,7 +10,7 @@ export const NUMBER_BOOK_ART=Object.freeze({
   "more": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/3e362bf0134ea0edf0cf72e9f8e28b15_penutup-more.webp",
   "hundred": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/9d27dd1a8e3065f14ecc9bfcebba1029_penutup-hundred.webp",
   "place": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/32aefd995103f62b88e4a476ee9904f0_penutup-place.webp",
-  "estimate": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/32ccac1ec1cf0a96552261c801eacaf2_penutup-estimate.webp",
+  "estimate": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/617b4e2dd24ed74f360af8962bca03b5_penutup-estimate.webp",
   "combine": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/b7a446dfdbd426e1eaf33834d87563be_penutup-combine.webp",
   "solve": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/8fa016a1f32a7c78cd9368e5626f892e_penutup-solve.webp"
 });

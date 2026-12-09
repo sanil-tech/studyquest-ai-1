@@ -9,8 +9,8 @@ export default function BundarDistanceGuide({ start, number, reveal=false }) {
   const x=i=>30+i*39.2;
   const center=x(left);
   const description=`Garis nombor dari ${start} hingga ${end}. Kereta bermula di ${number}. Ke ${start}: ${left} langkah. Ke ${end}: ${right} langkah.`;
-  const leftColor=left<=right?"#116d57":"#527488";
-  const rightColor=right<=left?"#116d57":"#527488";
+  const leftColor=reveal&&left<=right?"#116d57":"#527488";
+  const rightColor=reveal&&right<=left?"#116d57":"#527488";
 
   return <figure className="mx-auto w-full max-w-xl space-y-2 rounded-2xl border border-teal-200 bg-[#f4fcf8] p-2 sm:p-4">
     <figcaption className="text-center text-base font-extrabold text-teal-950">Kereta di nombor {number}</figcaption>

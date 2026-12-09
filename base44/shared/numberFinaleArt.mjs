@@ -63,8 +63,8 @@ export const CHAPTER_FINALE_ART=Object.freeze({
   "estimate": [
     "workshop",
     "Penutup untuk kit kraf",
-    "Pada meja kraf, nota anggaran menyebut lebih kurang lima belas. Dulang misi mengandungi tepat enam belas penutup botol selepas dibilang.",
-    "Anggaran: lebih kurang 15. Selepas dibilang: 16 penutup."
+    "Aina, Adam dan Suku di meja kraf yang sama. Balang Suku kosong, dengan penutup merahnya di sebelah. Dulang kit kraf berisi empat baris, dengan empat penutup botol dalam setiap baris.",
+    "Anggaran: lebih kurang 15. Dulang kit kraf kini berisi 16 penutup."
   ],
   "round": [
     "track",
