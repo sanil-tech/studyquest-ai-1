@@ -2,30 +2,47 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
-import { transformSync } from "esbuild";
+import { fileURLToPath } from "node:url";
+import { buildSync } from "esbuild";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { ANGGARAN_STORY, ANGGARAN_STEPS } from "../base44/shared/kenaliAnggaranLearning.mjs";
 
-const read = name => readFileSync(new URL("../src/components/lesson/" + name + ".jsx", import.meta.url),"utf8");
-test("matching jars show exact groups of 10, 16, 20 without announcing 16 before counting",()=>{
-  const mod = {exports:{}};
-  const js = transformSync(read("AnggaranJars"),{loader:"jsx",format:"cjs"}).code;
+const url = name => new URL("../src/components/lesson/" + name + ".jsx", import.meta.url);
+const read = name => readFileSync(url(name),"utf8");
+function component(name) {
+  const mod={exports:{}};
+  const js=buildSync({entryPoints:[fileURLToPath(url(name))],write:false,bundle:true,format:"cjs",external:["react"]}).outputFiles[0].text;
   new Function("require","module","exports",js)(createRequire(import.meta.url),mod,mod.exports);
-  const html = renderToStaticMarkup(React.createElement(mod.exports.default,{
+  return mod.exports.default;
+}
+test("matching jars show three comparable heaps without marks for individual caps",()=>{
+  const html=renderToStaticMarkup(React.createElement(component("AnggaranJars"),{
     anchors:ANGGARAN_STORY.anchorCounts, actual:ANGGARAN_STORY.target, phase:"lihat",
   }));
-  const jars = [...html.matchAll(/<figure data-est-jar="([^"]+)"[\s\S]*?<\/figure>/g)];
+  const jars=[...html.matchAll(/<figure data-est-jar="([^"]+)"[\s\S]*?<\/figure>/g)];
   assert.deepEqual(jars.map(j=>j[1]),["low","suku","high"]);
-  assert.deepEqual(jars.map(j=>(j[0].match(/data-bottle-cap/g)||[]).length),[10,16,20]);
+  assert.deepEqual(jars.map(j=>(j[0].match(/data-est-pile/g)||[]).length),[1,1,1]);
   assert.equal((html.match(/balang-suku-kaca\.webp/g)||[]).length,3);
   assert.match(jars[1][0],/Balang Suku/);
-  assert.doesNotMatch(jars[1][0],/16 penutup/);
+  assert.doesNotMatch(html,/<circle|data-bottle-cap|16 penutup/);
+  assert.match(jars[0][0],/10 penutup/);
+  assert.match(jars[2][0],/20 penutup/);
 });
-test("the tray is reserved for the exact-count reveal",()=>{
-  const view = read("KenaliAnggaranDraftPreview");
+test("pile height is comparable between samples, but its marks do not encode one per object",()=>{
+  const Pile=component("AnggaranPile");
+  const renders=[10,16,20].map(count=>renderToStaticMarkup(React.createElement("svg",null,React.createElement(Pile,{count,capacity:20,x:21,width:118,bottom:174,maxHeight:103}))));
+  const height=renders.map(svg=>Number(svg.match(/V([\d.]+)/)[1]));
+  assert.ok(height[0]>height[1]&&height[1]>height[2]);
+  assert.deepEqual(renders.map(svg=>[...svg.matchAll(/<path /g)].length),[4,4,4]);
+});
+test("Teroka and the final task only show individual items after the count step; Cuba uses the same rule",()=>{
+  const view=read("KenaliAnggaranDraftPreview");
   assert.match(view,/step===3\?<CountKitTray count=\{ANGGARAN_STORY.target\}\/>:<AnggaranJars/);
   assert.match(view,/counted\?<CountKitTray[\s\S]*?<AnggaranJars/);
+  assert.match(view,/count=\{actual\} obscure=\{!reveal\}/);
+  assert.match(view,/<Trays anchors=\{ANGGARAN_PRACTICE.anchors\}[\s\S]*?reveal=\{revealed\}/);
+  assert.match(view,/obscure\?<AnggaranPile[^>]*\/>:Array\.from\(\{length:count\}/);
   assert.doesNotMatch(ANGGARAN_STEPS.slice(0,3).map(s=>s.text).join(" "),/dulang/);
   assert.match(ANGGARAN_STEPS[3].text,/tuang penutup ke dulang/);
 });
