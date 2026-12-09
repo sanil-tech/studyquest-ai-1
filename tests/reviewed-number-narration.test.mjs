@@ -23,3 +23,20 @@ test("an original saved clip with the same wording can be reused without a provi
  assert.equal(out.generated,0);assert.equal(out.reused,1);
  assert.equal(findNarration(out.rows,keys[1],appId).url,url);
 });
+
+test("place-value repair reads known flash sides but never substitutes another number",async()=>{
+ const {makePlacePack,placeReviewFlashSlot}=await import("../base44/shared/placeValueMission.mjs");
+ const approved={guided:32,pair:85,ones:49,zero:70,tens:24,mirror:36};
+ for (const question of makePlacePack(approved).flash){
+  const front=narrationScript("place:"+placeReviewFlashSlot(question,false));
+  const back=narrationScript("place:"+placeReviewFlashSlot(question,true));
+  assert.match(front,/\?/);
+  assert.match(back,/bernilai/);
+  assert.notEqual(front,back);
+ }
+ const other=makePlacePack({...approved,guided:37}).flash[1];
+ assert.equal(narrationScript("place:"+placeReviewFlashSlot(other,false)),"");
+ assert.equal(narrationScript("place:"+placeReviewFlashSlot(other,true)),"");
+ assert.match(narrationScript("place:cuba-nilai-32-soalan"),/tiga, tiga puluh, dua/);
+ assert.equal(narrationScript("place:cuba-nilai-37-soalan"),"");
+});
