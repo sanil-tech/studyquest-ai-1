@@ -122,7 +122,7 @@ function Flash({number,onNext,last}){
 }
 const independent={...modelHundred(42),instruction:"Bilang dulang penuh, kemudian bilang benih di luar. Pilih angka.",options:["24","40","42"],correctIndex:2,hint:"Kira empat dulang sepuluh-sepuluh. Kemudian kira benih di luar."};
 const flash=[28,53,80,100];
-export default function KenaliHundredJourney({plan,onMap}){
+export default function KenaliHundredJourney({plan,onMap,student=false}){
   const [step,S]=useState(-1),[index,I]=useState(0),[optional,O]=useState(false),[done,D]=useState(false);
   const celebration=useDraftPracticeCelebration(step===5&&!done?index:null);
   const h=useRef(null);
@@ -130,7 +130,7 @@ export default function KenaliHundredJourney({plan,onMap}){
   const questions=makeHundredQuestions(plan);
   const go=(s,i=0)=>{S(s);I(i);};
   useEffect(()=>{if(step>=0)h.current?.focus();},[step,index,optional,done]);
-  return <section aria-label="Pratonton Kenali 21 hingga 100" className="sq-lesson-frame kh-shell min-w-0 overflow-hidden rounded-3xl border border-emerald-200 bg-[#fcfaf2] text-slate-950">
+  return <section aria-label={(student?"Pengembaraan ":"Pratonton ")+"Kenali 21 hingga 100"} className="sq-lesson-frame kh-shell min-w-0 overflow-hidden rounded-3xl border border-emerald-200 bg-[#fcfaf2] text-slate-950">
     <header className="space-y-2 bg-[#124a38] p-4 text-white">
       <p className="font-bold text-emerald-100">Kebun Suku Penyu · Kenali 21 hingga 100</p>
       <h2 tabIndex={-1} ref={h} className="text-2xl font-extrabold">{done?"Misi selesai!":step<0?"Bekalan Benih Suku Penyu":stages[step]}</h2>
@@ -151,7 +151,7 @@ export default function KenaliHundredJourney({plan,onMap}){
       {step===5&&(done?<SukuMissionSuccess mission="hundred" onMap={onMap}/>:index===5&&!optional?
         <SukuMissionSuccess mission="hundred" onMap={onMap} onBonus={()=>O(true)}/>:
         <><p>{index<5?"Latihan":"Pilihan"} · Soalan {index%5+1} daripada 5</p><PracticeSoundSwitch celebration={celebration}/><PickNumber audioIndex={index} key={index} q={questions[index]} onCorrect={celebration.reward} onNext={()=>index===9?D(true):I(index+1)} nextLabel={index===9?"Tamat pengembaraan":index===4?"Selesai lima latihan":"Soalan seterusnya"}/></>)}
-      <p className="border-t border-emerald-100 pt-2 text-sm text-slate-700">Pratonton sahaja. Tiada rekod TP, syiling atau XP.</p>
+      {!student&&<p className="border-t border-emerald-100 pt-2 text-sm text-slate-700">Pratonton sahaja. Tiada rekod TP, syiling atau XP.</p>}
     </div>
   </section>;
 }

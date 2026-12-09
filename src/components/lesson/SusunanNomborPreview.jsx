@@ -60,12 +60,12 @@ function Question({q,next,lastLabel,onCorrect,audioIndex}){
  {done&&<button type="button" className={action} onClick={next}>{lastLabel||"Seterusnya"}</button>}
  </div>;
 }
-export default function SusunanNomborPreview({onMap}){
+export default function SusunanNomborPreview({onMap,student=false}){
  const [step,S]=useState(0),[index,I]=useState(0),[model,M]=useState(0),[practice,R]=useState(false),[hint,H]=useState(false);
  const celebration=useDraftPracticeCelebration(step===4||step===6?step+":"+index:null);
  const [n,up,down]=susunan.stages[2].models[model];
  const phase=step===0?0:step<3||step===3&&!practice?1:step===3?2:step===8?3:4;
- return <section aria-label="Pratonton Susunan Nombor" className="sq-lesson-frame space-y-4 rounded-2xl border border-teal-200 bg-emerald-50 p-3 text-teal-950 sm:p-7">
+ return <section aria-label={(student?"Pengembaraan ":"Pratonton ")+"Susunan Nombor"} className="sq-lesson-frame space-y-4 rounded-2xl border border-teal-200 bg-emerald-50 p-3 text-teal-950 sm:p-7">
  <header className="space-y-2 rounded-xl bg-teal-950 p-4 text-white sm:p-5">
  <p className="text-sm font-bold text-emerald-100">Kebun Suku Penyu · Susunan Nombor</p>
  <h2 className="text-xl font-bold leading-tight sm:text-3xl">{step===7?"Misi selesai!":step===0?susunan.title:step===8?"Ingat":stages[step]}</h2>
@@ -82,6 +82,6 @@ export default function SusunanNomborPreview({onMap}){
  {step===5&&<SukuMissionSuccess mission="order" onMap={onMap} onBonus={()=>S(6)}/>}
  {step===6&&<><p className="font-bold">Soalan pilihan {index+1} daripada 5</p>{index===2&&<JumpDiagram n={4} up={susunan.stages[2].models[4][1]} down={susunan.stages[2].models[4][2]}/>}<PracticeSoundSwitch celebration={celebration}/><Question key={bonus[index].id} audioIndex={index+7} q={bonus[index]} onCorrect={celebration.reward} next={()=>index===4?S(7):I(index+1)}/></>}
  {step===7&&<SukuMissionSuccess mission="order" onMap={onMap}/>}
- <p className="text-sm">Pratonton draf · Tiada TP, XP atau syiling</p>
+ {!student&&<p className="text-sm">Pratonton draf · Tiada TP, XP atau syiling</p>}
  </section>;
 }

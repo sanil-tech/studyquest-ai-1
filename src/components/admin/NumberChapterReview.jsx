@@ -57,10 +57,10 @@ const bundarExamples=[
 const placePlan={guided:32,pair:85,ones:49,zero:70,tens:24,mirror:36};
 const banding=buildBandingDraft(bandingPlan);
 const bandingBlocks=Array.isArray(banding)?banding:banding?.blocks;
-const branches={
-  hundred:({onMap})=> <KenaliHundredJourney plan={hundredPlan} onMap={onMap}/>,
-  place:({onMap})=> <PlaceValueMissionPreview plan={placePlan} onMap={onMap}/>,
-  more:({onMap})=> Array.isArray(bandingBlocks)?<LebihKurangJourney blocks={bandingBlocks} onMap={onMap}/>:<p role="alert">Pelan bandingan belum sah.</p>,
+export const reviewedNumberJourneys={
+  hundred:({onMap,student})=> <KenaliHundredJourney plan={hundredPlan} onMap={onMap} student={student}/>,
+  place:({onMap,student})=> <PlaceValueMissionPreview plan={placePlan} onMap={onMap} student={student}/>,
+  more:({onMap,student})=> Array.isArray(bandingBlocks)?<LebihKurangJourney blocks={bandingBlocks} onMap={onMap} student={student}/>:<p role="alert">Pelan bandingan belum sah.</p>,
   order:SusunanNomborPreview, pattern:PolaNomborDraftPreview, estimate:KenaliAnggaranDraftPreview
 };
 const button="min-h-11 max-w-full rounded-xl bg-teal-900 px-4 py-2 text-base font-bold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";
@@ -69,7 +69,7 @@ const card="min-w-0 space-y-4 break-words rounded-2xl border border-emerald-200 
 function MobileVisual({visual}){
  return visual?<div className="mx-auto w-full min-w-0 max-w-xl overflow-x-auto"><MathVisualDiagram visual={visual}/></div>:null;
 }
-function CuratedNumberJourney({kind,lesson,title,onMap,trialClips}){
+export function CuratedNumberJourney({kind,lesson,title,onMap,trialClips,student=false}){
  const [stage,setStage]=useState(0),[furthest,setFurthest]=useState(0),[sample,setSample]=useState(0),[choice,setChoice]=useState(""),[reveal,setReveal]=useState(false),[index,setIndex]=useState(0),[offer,setOffer]=useState(false),[done,setDone]=useState(false);
  const [roundSolved,setRoundSolved]=useState(false);
  const celebration=useDraftPracticeCelebration(stage===4&&!done?(offer&&kind==="round"?"bundar-mission":!offer?index:null):null);
@@ -92,7 +92,7 @@ function CuratedNumberJourney({kind,lesson,title,onMap,trialClips}){
  const choices=comparison?["lebih sedikit","sama banyak","lebih banyak"]:["70","80","76"];
  const flash=comparison?{front:"Lihat dua baris buah. Ada buah yang tidak berpasangan?",back:<>Tiada buah berbaki. Kedua-dua kumpulan <strong>sama banyak</strong>.</>}:{front:"Antara 20 dan 30, ke mana kita bundarkan 25?",back:"30. Apabila jaraknya sama, pilih nombor puluh yang lebih besar."};
  const slot=done?null:stage===0?"misi":stage===1?"teroka-"+sample:stage===2?(choice?(choice===tryAnswer?"cuba-jawapan":"cuba-petunjuk"):"cuba"):stage===3?(reveal?"ingat-jawapan":"ingat"):offer?null:(choice?(choice===q.answer?"jawapan-":"petunjuk-"):"soalan-")+index;
- return <section aria-label={"Pratonton "+title} className="mx-auto w-full max-w-2xl min-w-0 space-y-4 text-teal-950">
+ return <section aria-label={(student?"Pengembaraan ":"Pratonton ")+title} className="mx-auto w-full max-w-2xl min-w-0 space-y-4 text-teal-950">
   <h2 className="break-words text-2xl font-extrabold">{title}</h2>
   <SukuTrail stage={stage} furthest={furthest} complete={done||(comparison?(offer||index>=5):roundSolved)} onGoTo={done||offer||index>=5?undefined:go}/>
   <ReviewNarrationSwitch/><ReviewNarration slot={slot} waiting={waitingAudio}/>
@@ -119,7 +119,7 @@ function CuratedNumberJourney({kind,lesson,title,onMap,trialClips}){
     {choice===q.answer&&<button type="button" className={button} onClick={()=>{setWaitingAudio(false);if(index===4){setOffer(true);return;} if(index===9){setDone(true);return;}setChoice("");setIndex(i=>i+1);}}>{index===9?"Tamat pengembaraan":index===4?(comparison?"Selesai latihan teras":"Gerakkan kereta Haris"):"Soalan seterusnya"}</button>}
   </div>)}
   </>}
-  <p className="text-sm">{trialClips?"Ujian audio daripada klip Leda tersimpan.":"Pratonton tanpa audio baharu."} Tiada rekod TP, XP atau syiling.</p>
+  {!student&&<p className="text-sm">{trialClips?"Ujian audio daripada klip Leda tersimpan.":"Pratonton tanpa audio baharu."} Tiada rekod TP, XP atau syiling.</p>}
  </section>;
 }
 function PublishedReview({entry,subtopic,onMap,trialEnding,appId}){
@@ -146,7 +146,7 @@ function PublishedReview({entry,subtopic,onMap,trialEnding,appId}){
  </div>:<div className={card}><h2 className="text-xl font-bold">{subtopic}</h2><p className="text-sm font-semibold">Gambar Misi · rujukan versi terbit</p><MissionStoryFrame {...publishedStoryArt[entry.id]}/><div className="flex flex-wrap gap-2"><button type="button" className={button} onClick={()=>setOpen(true)}>Buka nota penuh untuk semakan</button><a className={neutral+" inline-flex items-center"} href={"https://studyquest-ai-1.base44.app"+publishedReviewPath(entry)} target="_blank" rel="noopener noreferrer">Versi murid live (rujukan)</a></div><details className="space-y-2"><summary className="min-h-11 cursor-pointer font-bold">Pratonton kad penutup</summary><p className="text-sm">Contoh penutup selepas lima latihan utama. Klip semakan tersedia apabila sudah disimpan.</p><SukuMissionSuccess mission={entry.mission}/></details><p className="text-sm">Nota penuh menggunakan kandungan versi terbit dengan paparan cabang ini. Versi live tidak berubah.</p></div>;
 }
 export default function NumberChapterReview({entry,subtopic,legacyLesson,onMap}){
- const Branch=branches[entry.id];
+ const Branch=reviewedNumberJourneys[entry.id];
  const mission=entry.mission||entry.id;
  const [reviewAudio,setReviewAudio]=useState(null),[trial,setTrial]=useState(false);
  const [voiceState,setVoiceState]=useState(null),[voiceEnabled,setVoiceEnabled]=useState(true);

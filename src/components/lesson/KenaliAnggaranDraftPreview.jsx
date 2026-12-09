@@ -104,7 +104,7 @@ function KitKrafFinal({onComplete}) {
   </section>;
 }
 
-export default function KenaliAnggaranDraftPreview({onMap}){
+export default function KenaliAnggaranDraftPreview({onMap,student=false}){
   const [stage,S]=useState(-1),[step,D]=useState(0),[raw,V]=useState(""),[mark,M]=useState(null),[revealed,R]=useState(false);
   const [card,C]=useState(0),[index,I]=useState(0),[choice,B]=useState(null),[optional,O]=useState(false);
   const [finalDone, setFinalDone]=useState(false);
@@ -121,9 +121,9 @@ export default function KenaliAnggaranDraftPreview({onMap}){
     if(index===4||index===9){S(index===4?6:7);return}
     B(null);I(index+1);
   }
-  return <section aria-label="Pratonton Kenali Anggaran" className="sq-lesson-frame space-y-4 bg-[#F4F8F1] p-3 text-[#102F26] sm:p-6">
+  return <section aria-label={(student?"Pengembaraan ":"Pratonton ")+"Kenali Anggaran"} className="sq-lesson-frame space-y-4 bg-[#F4F8F1] p-3 text-[#102F26] sm:p-6">
     <header className={panel}>
-      <p className="text-sm font-bold text-teal-800">Matematik Tahun 1 · SP 1.7.1 · Pratonton QA</p>
+      <p className="text-sm font-bold text-teal-800">Matematik Tahun 1 · SP 1.7.1{!student&&" · Pratonton QA"}</p>
       <h1 className="text-3xl font-extrabold sm:text-4xl">Kenali Anggaran</h1>
       <p ref={focus} tabIndex={-1} className="sr-only">Peringkat {phase+1} daripada 5</p>
     </header>
@@ -173,6 +173,6 @@ export default function KenaliAnggaranDraftPreview({onMap}){
     {stage===6&&!finalDone&&<KitKrafFinal onComplete={()=>{if(!celebration.reward(()=>setFinalDone(true)))setFinalDone(true)}}/>}
     {stage===6&&finalDone&&<SukuMissionSuccess mission="estimate" onMap={onMap} onBonus={()=>{O(true);I(5);B(null);S(5)}}/>}
     {stage===7&&finalDone&&<SukuMissionSuccess mission="estimate" onMap={onMap}/>}
-    <footer className="text-xs text-[#345346]">Draf ujian. Tiada rekod murid atau penerbitan.</footer>
+    {!student&&<footer className="text-xs text-[#345346]">Draf ujian. Tiada rekod murid atau penerbitan.</footer>}
   </section>;
 }

@@ -70,7 +70,7 @@ function Tens({n,label,object="benih"}){
  <p className="text-sm">Objek di luar bekas</p><div className="flex flex-wrap gap-2 pt-1">{Array.from({length:b},(_,i)=><span key={i} aria-hidden="true" className={"w-4 "+shape}/>)}{!b&&<span>Tiada</span>}</div></figure>;
 }
 export function getBatchNumberKey(name){return Object.keys(notes).find(k=>notes[k].name===name);}
-export default function NumberBatchReview({kind,onMap}){
+export default function NumberBatchReview({kind,onMap,student=false}){
  const l=notes[kind];
  const [stage,S]=useState(0),[furthest,setFurthest]=useState(0),[step,P]=useState(0),[sample,N]=useState(null),[left,L]=useState(2);
  const [idx,Q]=useState(0),[response,R]=useState(""),[feedback,F]=useState(null),[revealed,V]=useState(false),[done,D]=useState(false),[bonus,B]=useState(false);
@@ -85,8 +85,8 @@ export default function NumberBatchReview({kind,onMap}){
  const submit=value=>{if(feedback===true)return;const typed=String(value).trim().toLowerCase();const correct=typed===task.answer;F(correct);if(correct){setWaitingAudio(true);if(!celebration.reward(()=>setWaitingAudio(false)))setWaitingAudio(false);}};
  const advance=()=>{setWaitingAudio(false);if(idx===9){D(true);return;}Q(idx+1);R("");F(null);};
  const slot=done?null:stage===0?"misi":stage===1?(kind==="combine"?null:kind==="write"&&writeExamples&&sample!==null?"teroka-contoh-"+sample:"teroka-"+step):stage===2?(kind==="combine"&&movedInCuba?"cuba-bahagian-"+left:"cuba"):stage===3?(revealed?"ingat-jawapan":"ingat"):idx===5&&!bonus?null:(feedback===null?"soalan-":feedback?"jawapan-":"petunjuk-")+idx;
- return <section aria-label={"Pratonton "+l.name} className="sq-lesson-frame space-y-3 overflow-hidden rounded-3xl border-2 border-teal-200 bg-emerald-50/40 p-3 text-teal-950 sm:p-5">
-  <header><p className="text-sm font-bold">Draf semakan · Skrip narasi belum diluluskan</p><h2 className="break-words text-2xl font-extrabold">{l.name}</h2></header>
+ return <section aria-label={(student?"Pengembaraan ":"Pratonton ")+l.name} className="sq-lesson-frame space-y-3 overflow-hidden rounded-3xl border-2 border-teal-200 bg-emerald-50/40 p-3 text-teal-950 sm:p-5">
+  <header>{!student&&<p className="text-sm font-bold">Draf semakan · Skrip narasi belum diluluskan</p>}<h2 className="break-words text-2xl font-extrabold">{l.name}</h2></header>
   <SukuTrail stage={stage} furthest={furthest} complete={done||idx>=5} onGoTo={done||idx>=5?undefined:go}/>
   <ReviewNarrationSwitch/><ReviewNarration slot={slot} waiting={waitingAudio}/>
   {done?<SukuMissionSuccess mission={kind} onMap={onMap}/>:<>
@@ -106,6 +106,6 @@ export default function NumberBatchReview({kind,onMap}){
     {kind==="combine"?<Parts a={q.a} b={q.b}/>:kind==="solve"?<div className="grid gap-2 sm:grid-cols-2"><Tens n={q.n} label="Koleksi A" object={q.object}/>{q.other&&<Tens n={q.other} label="Koleksi B" object={q.object}/>}</div>:<p className="rounded-xl bg-teal-50 p-3 text-2xl font-bold">{task.cue}</p>}
     {task.choices?<div className="sq-choice-stack" role="group" aria-label="Pilihan jawapan">{task.choices.map(opt=><button className={secondary} disabled={feedback===true} key={opt} onClick={()=>submit(opt)}>{opt}</button>)}</div>:<form className="mx-auto w-full max-w-lg space-y-2" onSubmit={e=>{e.preventDefault();submit(response);}}><label className="block font-semibold">Jawapan kamu<input disabled={feedback===true} autoComplete="off" inputMode={q.format==="angka"?"numeric":"text"} value={response} onChange={e=>R(e.target.value)} className="mt-1 block min-h-11 w-full rounded-xl border border-teal-700 px-3"/></label>{feedback!==true&&<button className={secondary} type="submit">Semak tulisan</button>}</form>}
     {feedback!==null&&<p role="status" className="rounded-xl bg-amber-50 p-3 font-semibold">{feedback?"Betul, jawapannya "+task.answer+".":task.hint}</p>}{feedback===true&&<button className={button} onClick={advance}>{idx===4?"Lihat pilihan seterusnya":idx===9?"Tamat pengembaraan":"Soalan seterusnya"}</button>}</article>)}
-  </>}<p className="text-sm">Pratonton draf. Tidak diterbitkan kepada murid.</p>
+  </>}{!student&&<p className="text-sm">Pratonton draf. Tidak diterbitkan kepada murid.</p>}
  </section>
 }

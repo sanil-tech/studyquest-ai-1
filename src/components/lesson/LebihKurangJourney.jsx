@@ -106,7 +106,7 @@ function Question({q,onNext,next,onCorrect,audioIndex,practiceAudio}){
  {choice!==null&&<p className="lk-feedback" role="status">{right?"Betul! "+q.explanation:q.hint}</p>}
  {right&&<button type="button" ref={ref} className={button} onClick={onNext}>{next}</button>}</div>;
 }
-export default function LebihKurangJourney({blocks,onMap}){
+export default function LebihKurangJourney({blocks,onMap,student=false}){
  const [step,S]=useState(-1),[part,P]=useState(0),[index,I]=useState(0),[bonus,B]=useState(false),[done,D]=useState(false),[recall,setRecall]=useState(false),head=useRef(null);
  const [,,concept,worked,practice,quiz]=useMemo(()=>blocks.map(x=>x.content),[blocks]);
  const celebration=useDraftPracticeCelebration(step===5&&!done?index:null);
@@ -114,7 +114,7 @@ export default function LebihKurangJourney({blocks,onMap}){
  const phase=step<1?0:step<4?1:step===4?2:step===6?3:4;
  const isEnding=step===5&&(done||index===5&&!bonus);
  useEffect(()=>{if(step>=0)head.current?.focus();},[step,part,index,bonus,done]);
- return <section className="sq-lesson-frame lk-shell" aria-label="Pratonton Lebih atau Kurang">
+ return <section className="sq-lesson-frame lk-shell" aria-label={(student?"Pengembaraan ":"Pratonton ")+"Lebih atau Kurang"}>
  <header className="lk-head"><p>Kebun Suku Penyu · Lebih atau Kurang</p><h2 ref={head} tabIndex={-1}>{done?"Misi selesai!":step<0?BANDING_TITLE:step===6?"Ingat":steps[step]}</h2></header>
  <div className="lk-body"><SukuTrail stage={phase} furthest={phase} complete={done||step===5&&index>=5}/>
  <div data-lk-stage={phase} className={isEnding?"lk-stage-finish":"lk-stage"}>
@@ -140,6 +140,6 @@ export default function LebihKurangJourney({blocks,onMap}){
  </RecallReveal>}
  {step===5&&(done?<SukuMissionSuccess mission="more" onMap={onMap}/>:index===5&&!bonus?<SukuMissionSuccess mission="more" onMap={onMap} onBonus={()=>B(true)}/>:<div className="lk-section"><p className="lk-quiz-count">{index<5?"Latihan utama":"Bonus pilihan"} · Soalan {index%5+1} daripada 5</p><PracticeSoundSwitch celebration={celebration}/><Question audioIndex={index} key={index} q={q} onCorrect={celebration.reward} next={index===4?"Selesai latihan utama":index===9?"Tamat pengembaraan":"Soalan seterusnya"} onNext={()=>index===9?D(true):I(index+1)}/></div>)}
  </div>
- <p className="lk-foot">Pratonton sahaja. Tiada TP, syiling atau XP.</p>
+ {!student&&<p className="lk-foot">Pratonton sahaja. Tiada TP, syiling atau XP.</p>}
  </div></section>;
 }
