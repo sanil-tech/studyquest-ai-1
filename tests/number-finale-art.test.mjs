@@ -32,3 +32,10 @@ test("generator preserves a reviewable visual outcome and separates pupil and te
  const admin=read("src/components/admin/NumberChapterReview.jsx");
  assert.match(admin,/Contoh untuk semakan guru. Murid melihatnya selepas latihan teras/);
 });
+test("Kenali Sifar saves the five core answers before starting optional bonus",()=>{
+ const ui=read("src/components/lesson/KenaliSifarJourney.jsx");
+ const finish=ui.slice(ui.indexOf("  const finish = async (leave"),ui.indexOf("  const showRound ="));
+ assert.ok(finish.indexOf("await onLessonComplete")<finish.indexOf('if (enterBonus) { showRound("practice")'));
+ assert.match(finish,/if \(!savedCoreRef.current\)/);
+ assert.match(ui,/onBonus=.*finish\(false,true\)/);
+});

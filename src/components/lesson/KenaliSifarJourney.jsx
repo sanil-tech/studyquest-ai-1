@@ -427,6 +427,9 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
   const [finished, setFinished] = useState(false);
   const [finishError, setFinishError] = useState(false);
   const finishedRef = useRef(false);
+  const savedCoreRef = useRef(false);
+  const savingCoreRef = useRef(false);
+  const [savingCore,setSavingCore] = useState(false);
   const headingRef = useRef(null);
   const practiceHeadingRef = useRef(null);
   const practiceFocusPending = useRef(false);
@@ -754,32 +757,34 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
     };
   }, [stage, score, quizCorrect, feedbackPending, quizSpeaking, finished, quizIndex,
     questions.length, answeredScore, round]);
-  const finish = async (leave = false) => {
+  const finish = async (leave = false, enterBonus = false) => {
+    if (finishedRef.current || savingCoreRef.current) return;
     const coreAnswers = (published?.coreQuestions || ZERO_CORE_QUESTIONS).map((q, idx) => ({
       question_index: Number.isInteger(q.sourceIndex) ? q.sourceIndex : idx,
       option_index: answers[q.id],
     }));
     const result = buildZeroReinforcementResult(results.core, coreAnswers);
-    if (!result || finishedRef.current) return;
-    if (isAdminPreview) {
-      finishedRef.current = true;
-      setFinished(true);
+    if (!result) return;
+    if (!savedCoreRef.current) {
+      savingCoreRef.current = true;
+      setSavingCore(true);
       setFinishError(false);
-      onLessonComplete?.({ ...result, isAdminPreview: true });
-      if (leave === true) onMap?.();
-      return;
+      try {
+        await onLessonComplete?.(isAdminPreview ? { ...result, isAdminPreview: true } : result);
+        savedCoreRef.current = true;
+      } catch {
+        setFinishError(true);
+        return;
+      } finally {
+        savingCoreRef.current = false;
+        setSavingCore(false);
+      }
     }
+    if (enterBonus) { showRound("practice"); return; }
     finishedRef.current = true;
-    setFinishError(false);
-    try {
-      await onLessonComplete?.(result);
-      setFinished(true);
-      if (leave === true) onMap?.();
-    } catch {
-      finishedRef.current = false;
-      setFinished(false);
-      setFinishError(true);
-    }
+    setFinished(true);
+    stopTeacherVoice();
+    if (leave === true) onMap?.();
   };
   const showRound = (next) => {
     stopTeacherVoice();
@@ -1025,7 +1030,8 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
         </section>}
         {(finished || score !== undefined) && results.core !== undefined && <SukuMissionSuccess
           mission="zero" onMap={finished?onMap:onMap?()=>void finish(true):undefined}
-          onBonus={!finished && round === "core" && results.practice === undefined ? ()=>showRound("practice"):undefined}
+          waiting={savingCore}
+          onBonus={!finished && round === "core" && results.practice === undefined ? ()=>void finish(false,true):undefined}
           clips={manifest} audioEnabled={!finished && round === "core" && results.practice === undefined && autoNarration && !feedbackMuted}
         />}
         {score !== undefined && <details className={card + " space-y-3"}>
@@ -1042,7 +1048,8 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
             {!finished && round !== "core" && <Button type="button" variant="outline" onClick={() => showRound("core")}>Lihat semula hasil pengukuhan</Button>}
           </div>
         </details>}
-        {finishError && <p role="alert">Belum dapat menamatkan pengembaraan. Cuba lagi.</p>}
+        {savingCore && <p role="status">Menyimpan kemajuan…</p>}
+        {finishError && <p role="alert">Kemajuan belum dapat disimpan. Cuba tekan butang tadi sekali lagi.</p>}
       </>}
 
       <footer className="space-y-2 pb-3">
