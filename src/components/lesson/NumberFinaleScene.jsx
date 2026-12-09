@@ -115,7 +115,7 @@ function Content({mission}){
   case "more":return <><Label x={35} y={239} w={108} num="A: 4" tone="#fff0d0"/><Label x={35} y={321} w={108} num="B: 6" tone="#e9f7dc"/><rect x="166" y="242" width="563" height="149" rx="25" fill="#fff0cc" stroke="#987247" strokeWidth="3"/><rect x="540" y="317" width="172" height="58" rx="17" fill="#f9d47c"/>{seq(4).map(i=><g key={i}><path d={`M${219+86*i} 283v48`} stroke="#485a43" strokeWidth="3" strokeDasharray="5 7"/><DrawFruit x={219+86*i} y={270} type="benih" size={1.2}/><DrawFruit x={219+86*i} y={346} type="benih" size={1.2}/></g>)}{seq(2).map(i=><DrawFruit key={i} x={586+82*i} y={346} type="benih" size={1.2}/>)}</>;
   case "order":return <Pins nums={[29,30,31]} focus={30}/>;
   case "pattern":return <Pins nums={[22,24,26,28,30]} focus={28} y={248}/>;
-  case "estimate":return <><Label x={48} y={236} w={211} num="≈ 15" word="anggaran"/><Tray x={301} y={238} n={16} cols={8} w={338} tone="#ffedc1" type="penutup" tag="16 penutup selepas dibilang"/></>;
+  case "estimate":return <><Label x={48} y={236} w={211} num={15} word="lebih kurang"/><Tray x={301} y={238} n={16} cols={8} w={338} tone="#ffedc1" type="penutup" tag="16 penutup selepas dibilang"/></>;
   case "round":return <>{[125,655].map((x,i)=><g key={x} transform={`translate(${x} 205)`}>
    <path d="M-40 9h80v79h-80z" fill={i?"#ffe6a3":"#f5e7c9"} stroke="#795541" strokeWidth="4"/>
    <path d="M-49 10 0-21 49 10z" fill={i?"#a35a40":"#ad866f"} stroke="#795541" strokeWidth="5" strokeLinejoin="round"/>

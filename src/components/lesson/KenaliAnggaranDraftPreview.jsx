@@ -6,8 +6,9 @@ import SukuTrail from "./SukuTrail";
 import SukuWelcome from "./SukuWelcome";
 import SukuMissionBrief from "./SukuMissionBrief";
 import { useEffect, useRef, useState } from "react";
-import storyArt from "@/assets/images/kenali-anggaran-kit-kraf.svg";
 import { ANGGARAN_FINAL, ANGGARAN_FLASH, ANGGARAN_PRACTICE, ANGGARAN_QUESTIONS, ANGGARAN_STEPS, ANGGARAN_STORY, reviewAnggaranPractice } from "../../../base44/shared/kenaliAnggaranLearning.mjs";
+
+const storyArt="https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/e34387c2090c974b3783bf5181c0c323_pembukaan-kenali-anggaran.webp";
 
 const panel="space-y-4 rounded-2xl border border-[#C6DED0] bg-white p-4 shadow-sm sm:p-6";
 const primary="min-h-12 w-full rounded-xl bg-[#0D5E4F] px-4 py-2 text-base font-bold text-white hover:bg-[#084C40] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06493D] sm:w-auto";
@@ -68,6 +69,7 @@ function KitKrafFinal({onComplete}) {
     </div>
     <MissionStoryFrame src={storyArt} width={1200} height={800}
       alt="Aina, Adam dan Suku melihat balang penutup botol di atas meja kraf." />
+    <p>Penutup dari balang Suku kini di dulang tengah.</p>
     <p className="font-semibold">{ANGGARAN_FINAL.prompt}</p>
     <Trays anchors={ANGGARAN_STORY.anchorCounts} actual={ANGGARAN_STORY.target} object={ANGGARAN_STORY.object} reveal={counted}/>
     {!counted&&<div className="sq-choice-row" role="group" aria-label="Pilih anggaran">
