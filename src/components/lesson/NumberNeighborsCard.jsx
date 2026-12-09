@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import ReviewNarration from "./ReviewNarration";
 
 const stages = [
   { description: "Ini papan 30. Mari kita cari nombor yang paling dekat dengannya.", action: "Lihat nombor sebelum 30" },
@@ -14,6 +15,7 @@ export default function NumberNeighborsCard({ onNext }) {
   const neighborBoard = "grid min-h-12 w-full place-items-center rounded-xl border border-amber-300 bg-amber-50 text-2xl font-extrabold leading-none text-teal-950 sm:min-h-14 sm:text-3xl";
   return (
     <section aria-labelledby="sq-number-neighbours-heading" className="min-w-0 space-y-4 rounded-2xl border border-emerald-200 bg-white p-3 text-teal-950 sm:p-5">
+      <ReviewNarration slot={"jiran-"+step}/>
       <h3 id="sq-number-neighbours-heading" className="text-lg font-extrabold">Jiran nombor 30</h3>
       <div className="rounded-2xl border border-emerald-100 bg-emerald-50 px-2 py-4 sm:px-5">
         <ol aria-label="Susunan papan nombor" className="mx-auto grid max-w-lg list-none grid-cols-[minmax(0,1fr)_1rem_minmax(0,1.3fr)_1rem_minmax(0,1fr)] items-start gap-x-1.5 p-0 text-center sm:gap-x-3">

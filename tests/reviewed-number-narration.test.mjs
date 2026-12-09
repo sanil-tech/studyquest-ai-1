@@ -40,3 +40,15 @@ test("place-value repair reads known flash sides but never substitutes another n
  assert.match(narrationScript("place:cuba-nilai-32-soalan"),/tiga, tiga puluh, dua/);
  assert.equal(narrationScript("place:cuba-nilai-37-soalan"),"");
 });
+
+test("number neighbors announce only boards revealed at the current step",()=>{
+ const [main,left,right]=[0,1,2].map(i=>narrationScript("order:jiran-"+i));
+ assert.match(main,/tiga puluh/);
+ assert.doesNotMatch(main,/dua puluh sembilan|tiga puluh satu/);
+ assert.match(left,/Dua puluh sembilan/);
+ assert.doesNotMatch(left,/tiga puluh satu/);
+ assert.match(right,/Tiga puluh satu/);
+ for(const [n,word] of [[1,"satu"],[5,"lima"],[10,"sepuluh"]]){
+  assert.match(narrationScript("order:lompat-"+n),new RegExp("Lompat "+word+" petak"));
+ }
+});

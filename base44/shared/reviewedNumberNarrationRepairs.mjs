@@ -62,6 +62,12 @@ export const NUMBER_NARRATION_REPAIRS = Object.freeze({
    "cuba-jawapan":"Betul! Kumpulan tujuh ada tiga buah berbaki. Jadi kumpulan empat lebih sedikit.",
  },
  order:{
+   "jiran-0":"Ini papan tiga puluh. Mari kita cari nombor yang paling dekat dengannya.",
+   "jiran-1":"Dua puluh sembilan betul-betul sebelum tiga puluh. Lihat di sebelah kiri.",
+   "jiran-2":"Tiga puluh satu betul-betul selepas tiga puluh. Lihat di sebelah kanan. Tiga puluh di antara dua puluh sembilan dengan tiga puluh satu.",
+   "lompat-1":"Lompat satu petak setiap kali. Ke kanan, nombor bertambah satu. Ke kiri, nombor berkurang satu.",
+   "lompat-5":"Lompat lima petak setiap kali. Ke kanan, nombor bertambah lima. Ke kiri, nombor berkurang lima.",
+   "lompat-10":"Lompat sepuluh petak setiap kali. Ke kanan, nombor bertambah sepuluh. Ke kiri, nombor berkurang sepuluh.",
    "ingat":"Nombor manakah yang betul-betul sebelum tiga puluh?",
    "ingat-jawapan":"Dua puluh sembilan betul-betul sebelum tiga puluh. Lihat papan di sebelah kiri tiga puluh.",
  },
