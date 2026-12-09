@@ -126,7 +126,7 @@ function WritingBox({question,onNext,onFeedback,nextLabel="Seterusnya",saving=fa
       maxLength={40} readOnly={Boolean(result?.correct)} className="block min-h-12 w-full rounded-xl border border-teal-800 px-3 text-lg focus:outline focus:outline-2"/>
     {!result?.correct&&<button type="submit" className={primary}>Semak jawapan</button>}
     <p role="status" aria-atomic="true" className="min-h-6 font-medium">{result?.message}</p>
-    {result?.correct&&<button type="button" className={primary} ref={nextRef} onClick={()=>onNext(value)} disabled={saving}>{nextLabel}</button>}
+    {result?.correct&&<button type="button" className={primary} ref={nextRef} onClick={()=>onNext(draft)} disabled={saving}>{nextLabel}</button>}
   </form>;
 }
 
