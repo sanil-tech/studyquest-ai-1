@@ -17,6 +17,25 @@ export const NUMBER_REVIEW = Object.freeze({
   "Kenali Bundar": { mode:"curated", id:"round" },
   "Selesaikan": { mode:"batch", id:"solve" }
 });
+// This is the editor's checklist, not a production or TTS permission.
+export const NUMBER_REVIEW_STORAGE = "studyquest:number-review:2026-12-09-illustrated-v1";
+export function readNumberReviewMarks(storage) {
+  try {
+    const saved = JSON.parse(storage.getItem(NUMBER_REVIEW_STORAGE));
+    return Array.isArray(saved) ? [...new Set(saved.filter(name => Object.hasOwn(NUMBER_REVIEW, name)))] : [];
+  } catch {
+    return [];
+  }
+}
+export function saveNumberReviewMarks(storage, marks) {
+  try {
+    storage.setItem(NUMBER_REVIEW_STORAGE, JSON.stringify(marks));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export const NUMBER_LABELS = Object.freeze({published:"Versi terbit · pratonton",batch:"Draf Test Data",branch:"Draf semakan cabang",curated:"Draf adaptasi modul"});
 export const numberReviewEntry = entry => entry?.year===NUMBER_YEAR && entry?.topic_name===NUMBER_CHAPTER && Object.hasOwn(NUMBER_REVIEW, entry.subtopic_name) ? NUMBER_REVIEW[entry.subtopic_name] : null;
 export const publishedReviewPath = ({ id, version })=>"/study/6a3f275441dc4ee0d0d5abe9/6a67751abb108f8219842e83?lessonId="+encodeURIComponent(id)+"&lesson_version_id="+encodeURIComponent(version)+"&published_preview=1";

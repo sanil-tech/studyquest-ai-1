@@ -5,7 +5,7 @@
 // menyunting, mempratonton paparan murid, dan menerbitkan terus ke Base44.
 
 import NumberChapterReview from "@/components/admin/NumberChapterReview";
-import { numberReviewEntry, NUMBER_LABELS } from "@/lib/numberChapterReview.mjs";
+import { numberReviewEntry, NUMBER_LABELS, readNumberReviewMarks, saveNumberReviewMarks } from "@/lib/numberChapterReview.mjs";
 import React, { useState, useMemo, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import {
@@ -113,7 +113,9 @@ export default function AdminContentStudio() {
   // Paparan ruang kerja kanan: 'editor' atau 'preview'
   const [workspaceView, setWorkspaceView] = useState("editor");
   const [showOriginalNumberTools, setShowOriginalNumberTools] = useState(false);
-  const [showNumberMap, setShowNumberMap] = useState(false);
+  const [showNumberMap, setShowNumberMap] = useState(true);
+  const [numberReviewMarks, setNumberReviewMarks] = useState(() => readNumberReviewMarks(typeof window === "undefined" ? null : { getItem: key => window.localStorage.getItem(key) }));
+  const [reviewStorageFailed, setReviewStorageFailed] = useState(false);
   const numberMapHeading = useRef(null);
   useEffect(() => { if (showNumberMap) numberMapHeading.current?.focus(); }, [showNumberMap]);
 
@@ -182,6 +184,16 @@ export default function AdminContentStudio() {
   );
 
   const reviewEntry = studioMode === "library" ? numberReviewEntry(selectedSubtopic) : null;
+  const reviewSubtopics = allSubtopicsFlat.filter(st => numberReviewEntry(st));
+  const reviewCount = reviewSubtopics.filter(st => numberReviewMarks.includes(st.subtopic_name)).length;
+  const noteReviewed = numberReviewMarks.includes(selectedSubtopic?.subtopic_name);
+  const toggleNoteReviewed = () => {
+    if (!reviewEntry) return;
+    const name = selectedSubtopic.subtopic_name;
+    const next = noteReviewed ? numberReviewMarks.filter(item => item !== name) : [...numberReviewMarks, name];
+    setNumberReviewMarks(next);
+    setReviewStorageFailed(!saveNumberReviewMarks({ setItem: (key, value) => window.localStorage.setItem(key, value) }, next));
+  };
   // Topik & subtopik ditapis untuk panel Pustaka KSSR
   const filteredTopics = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -1479,14 +1491,23 @@ export default function AdminContentStudio() {
           {reviewEntry && showNumberMap && <section className="rounded-3xl border border-emerald-200 bg-gradient-to-br from-emerald-50 to-amber-50 p-4 sm:p-6" aria-labelledby="number-map-title">
             <p className="font-bold text-emerald-900">Jejak Suku · Pratonton</p>
             <h2 id="number-map-title" tabIndex={-1} ref={numberMapHeading} className="text-2xl font-extrabold text-emerald-950">Peta pengembaraan</h2>
-            <p className="mt-2">Pilih misi dalam Nombor hingga 100.</p>
+            <p className="mt-2">Semakan sebelum Leda · Nombor hingga 100</p>
+            <p className="mt-2 font-bold" role="status">{reviewCount}/{reviewSubtopics.length} nota ditanda sudah disemak.</p>
+            <p className="mt-1 text-sm">Buka setiap nota. Semak ayat yang akan dibaca Suku, arahan, gambar dan aliran murid. Tanda semakan disimpan dalam pelayar ini sahaja. Menanda nota tidak menjana audio atau menerbitkannya.</p>
+            {reviewStorageFailed && <p role="alert" className="mt-2 font-semibold">Pelayar tidak dapat menyimpan tanda semakan. Tanda hanya kekal dalam sesi ini.</p>}
             <ol className="mt-4 grid gap-2 md:grid-cols-2">
-              {allSubtopicsFlat.filter(st=>numberReviewEntry(st)).map((st,i)=><li key={st.key}>
-                <button type="button" onClick={()=>handleSelectSubtopic(st)} className="min-h-12 w-full rounded-xl border border-emerald-200 bg-white px-3 py-2 text-left font-semibold text-emerald-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800">{i+1}. {st.subtopic_name}</button>
+              {reviewSubtopics.map((st,i)=><li key={st.key}>
+                <button type="button" onClick={()=>handleSelectSubtopic(st)} className="min-h-12 w-full rounded-xl border border-emerald-200 bg-white px-3 py-2 text-left font-semibold text-emerald-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"><span className="block">{i+1}. {st.subtopic_name}</span><span className="block text-sm font-normal">{numberReviewMarks.includes(st.subtopic_name) ? "✓ Sudah disemak" : "Belum disemak"} · {NUMBER_LABELS[numberReviewEntry(st).mode]}</span></button>
               </li>)}
             </ol>
           </section>}
           {reviewEntry && !showNumberMap && <div className="space-y-3">
+            <div className="flex flex-wrap items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 p-3">
+              <button type="button" className="min-h-11 rounded-lg border border-teal-700 bg-white px-3 font-semibold text-teal-950" onClick={()=>setShowNumberMap(true)}>Kembali ke Peta semakan</button>
+              <label className="flex min-h-11 items-center gap-2 px-2 font-semibold text-teal-950"><input type="checkbox" className="h-5 w-5 accent-teal-800" checked={noteReviewed} onChange={toggleNoteReviewed}/>Sudah disemak</label>
+              <span className="text-sm">{reviewCount}/{reviewSubtopics.length} disemak</span>
+              {reviewStorageFailed && <p role="alert" className="w-full">Tanda hanya kekal dalam sesi ini.</p>}
+            </div>
             <button type="button" className="min-h-11 rounded-xl border border-teal-700 px-3 text-sm font-semibold text-teal-950" onClick={()=>setShowOriginalNumberTools(v=>!v)}>{showOriginalNumberTools?"Kembali ke paparan semakan":"Buka alat Studio asal"}</button>
             {!showOriginalNumberTools && <NumberChapterReview key={selectedSubtopic.key} entry={reviewEntry} subtopic={selectedSubtopic.subtopic_name} legacyLesson={selectedSubtopic.curated_lesson} onMap={()=>setShowNumberMap(true)} />}
           </div>}

@@ -43,3 +43,14 @@ test("every reviewed journey uses the shared visual trail",()=>{
  for(const f of ["KenaliSifarJourney","KenaliTenJourney","KenaliTwentyJourney","TulisTwentyJourney","KenaliHundredJourney","PlaceValueMissionPreview","LebihKurangJourney","SusunanNomborPreview","PolaNomborDraftPreview","KenaliAnggaranDraftPreview"]) assert.match(code("../src/components/lesson/"+f+".jsx"),/<SukuTrail /,f);
  for(const f of ["NumberChapterReview","NumberBatchReview"])assert.match(code("../src/components/admin/"+f+".jsx"),/<SukuTrail /,f);
 });
+
+test("pre-Leda review checklist reloads valid marks without writing Base44 data", async () => {
+ const {readNumberReviewMarks,saveNumberReviewMarks}=await import("../src/lib/numberChapterReview.mjs");
+ const items=new Map();
+ const storage={getItem:key=>items.get(key),setItem:(key,value)=>items.set(key,value)};
+ assert.deepEqual(readNumberReviewMarks(storage),[]);
+ assert.equal(saveNumberReviewMarks(storage,["Kenali Sifar","Kenali Sifar","injected","Kenali Bundar"]),true);
+ assert.deepEqual(readNumberReviewMarks(storage),["Kenali Sifar","Kenali Bundar"]);
+ assert.equal(saveNumberReviewMarks(null,[]),false);
+ assert.deepEqual(readNumberReviewMarks(null),[]);
+});
