@@ -87,3 +87,13 @@ test("Kenali 21 hingga 100 welcomes children with Suku before opening the seed m
  assert.match(hundred,/step<0&&<SukuWelcome[\s\S]*?Mula pengembaraan[\s\S]*?Jom ke kebun!/);
  assert.match(hundred,/step===0&&<div className="kh-story">[\s\S]*?<MissionStoryFrame/);
 });
+
+test("the seed diagrams keep ten seeds per tray and highlight only the added seed or new tray",()=>{
+ const hundred=code("../src/components/lesson/KenaliHundredJourney.jsx");
+ const css=code("../src/components/lesson/kenaliHundred.css");
+ assert.match(hundred,/list\(10\)\.map/);
+ assert.match(css,/grid-template-columns:repeat\(5,minmax\(0,1fr\)\)/);
+ assert.match(hundred,/highlightSeed=\{phase===1\?before.loose:-1\}/);
+ assert.match(hundred,/highlightTray=\{phase===2\?after.trays-1:-1\}/);
+ assert.match(hundred,/Garis jingga: dulang baharu yang diisi/);
+});

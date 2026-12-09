@@ -13,14 +13,14 @@ const stages=["Cerita","Bilang bersama","Satu lagi jadi seratus","Cuba sendiri",
 const main="min-h-11 rounded-xl bg-emerald-800 px-4 py-2 font-bold text-white focus-visible:outline focus-visible:outline-offset-2";
 const soft="min-h-11 rounded-xl border border-emerald-800 bg-white px-4 py-2 font-semibold text-emerald-950 focus-visible:outline focus-visible:outline-offset-2";
 const list=n=>Array.from({length:n},(_,i)=>i);
-function Dulang({counted=false}){
-  return <span aria-hidden="true" className={counted?"kh-tray kh-counted":"kh-tray"}>{list(10).map(i=><i key={i}/>)}</span>;
+function Dulang({counted=false, highlight=false}){
+  return <span aria-hidden="true" className={"kh-tray"+(counted?" kh-counted":"")+(highlight?" kh-new":"")}>{list(10).map(i=><i key={i}/>)}</span>;
 }
-function Board({trays,loose,interactive=false,trayCount=0,seedCount=0,onTray,onSeed,marks}){
-  return <div className="space-y-3 rounded-2xl border border-amber-200 bg-amber-50 p-3">
+function Board({trays,loose,interactive=false,trayCount=0,seedCount=0,onTray,onSeed,marks,highlightSeed=-1,highlightTray=-1}){
+  return <div className="kh-board space-y-3 rounded-2xl border border-amber-200 p-3 sm:p-4">
     <div><p className="mb-1 font-bold text-emerald-950">Dulang penuh</p><div className="kh-trays">
       {list(trays).map(i=>{
-        if(!interactive)return <Dulang key={i}/>;
+        if(!interactive)return <Dulang key={i} highlight={i===highlightTray}/>;
         const checked=marks?marks.has("tray"+i):i<trayCount;
         return <button key={i} type="button" className="kh-piece" aria-label={(marks?"Tanda dulang ":"Kira dulang ")+(i+1)} aria-pressed={checked} onClick={()=>onTray(i)}>
           <Dulang counted={checked}/>{checked?<span className="kh-checked" aria-hidden="true">✓</span>:!marks&&i===trayCount?<span className="kh-next" aria-hidden="true">→</span>:null}
@@ -29,7 +29,7 @@ function Board({trays,loose,interactive=false,trayCount=0,seedCount=0,onTray,onS
     </div>{!interactive&&<span className="sr-only">{trays} dulang. Sepuluh benih setiap dulang.</span>}</div>
     <div className="border-t border-amber-200 pt-2"><p className="mb-1 font-bold text-emerald-950">Benih di luar dulang</p><div className="kh-seeds">
       {loose?list(loose).map(i=>{
-        if(!interactive)return <span aria-hidden="true" key={i} className="kh-seed"><span/></span>;
+        if(!interactive)return <span aria-hidden="true" key={i} className={"kh-seed"+(i===highlightSeed?" kh-new":"")}><span/></span>;
         const checked=marks?marks.has("seed"+i):i<seedCount;
         return <button key={i} type="button" className={checked?"kh-seed kh-counted":"kh-seed"} aria-label={(marks?"Tanda benih ":"Kira benih di luar dulang ")+(i+1)} aria-pressed={checked} onClick={()=>onSeed(i)}>
           <span aria-hidden="true"/>{checked?<strong className="kh-checked" aria-hidden="true">✓</strong>:!marks&&trayCount===trays&&i===seedCount?<strong className="kh-next" aria-hidden="true">→</strong>:null}
@@ -67,7 +67,8 @@ function Regroup({onNext}){
   const diagram=phase===2?after:{trays:before.trays,loose:before.loose+(phase===1?1:0)};
   return <div className="space-y-3">
     <p>{["Ada sembilan dulang penuh dan sembilan benih di luar. Semuanya 99.","Satu benih tadi menjadikan jumlahnya 100. Sekarang masukkan 10 benih di luar ke dalam satu dulang kosong.","Kini ada sepuluh dulang penuh. Jumlah masih 100. Kita hanya pindahkan benih, bukan tambah lagi. Sebut: seratus."][phase]}</p>
-    <Board {...diagram}/>
+    <Board {...diagram} highlightSeed={phase===1?before.loose:-1} highlightTray={phase===2?after.trays-1:-1}/>
+    {phase>0&&<p className="kh-legend"><span aria-hidden="true"/>{phase===1?"Garis jingga: benih yang baru ditambah.":"Garis jingga: dulang baharu yang diisi."}</p>}
     <p role="status" className="rounded-xl bg-emerald-50 p-3 font-bold">{phase===0?"99 · sembilan puluh sembilan":phase===1?"100 · Sembilan dulang penuh dan 10 benih di luar.":"100 · seratus"}</p>
     <button className={main} onClick={phase===2?onNext:()=>P(phase+1)}>{["Tambah 1 benih","Isi satu dulang baharu","Cuba sendiri"][phase]}</button>
   </div>;
