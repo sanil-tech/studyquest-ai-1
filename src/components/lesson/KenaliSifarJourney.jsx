@@ -1,3 +1,4 @@
+import MissionStoryFrame from "@/components/lesson/MissionStoryFrame";
 import React, { createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import confetti from "canvas-confetti";
 import { ArrowLeft, ArrowRight, CheckCircle2, Hand, RotateCcw, Sparkles, Volume2, VolumeX } from "lucide-react";
@@ -835,7 +836,7 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
       </section>}
 
       {stage === 0 && started && <>
-        <img className="block h-auto w-full rounded-2xl" src={storybook} width="1200" height="800"
+        <MissionStoryFrame src={storybook} width={1200} height={800}
           alt="Dua bakul di atas meja. Di kiri, bakul Aina dengan lima epal merah. Di kanan, dasar anyaman bakul Adam kelihatan." />
         <Guide title="Misi di beranda"
           cue={"Hai, " + studentName + "! " + missionGuide + " " + openingText}>

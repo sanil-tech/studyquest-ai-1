@@ -1,3 +1,4 @@
+import MissionStoryFrame from "@/components/lesson/MissionStoryFrame";
 import React, { useEffect, useRef, useState } from "react";
 import { afterTenFeedback, holdTenCountAudio } from "@/lib/tenFeedbackAdvance.mjs";
 import { ZERO_STAGES } from "@/lib/kenaliSifarJourney";
@@ -156,7 +157,7 @@ export default function KenaliTenJourney({lesson, isPreview = true, onCoreComple
     {stage<0&&<><p className="text-lg">Saya Suku Penyu. Kita belajar bersama-sama, satu langkah pada satu masa.</p>
       <button type="button" className={forward} onClick={()=>go(0,"mission")}>Mula pengembaraan</button></>}
     {stage===0&&<>
-      <img src={storybook} alt="Aina dan Adam bermain guli." className="max-h-64 w-full rounded-2xl bg-teal-50 object-contain"/>
+      <MissionStoryFrame src={storybook} alt="Aina dan Adam bermain guli." />
       <div className="space-y-1 rounded-xl border border-teal-200 bg-teal-50 p-3">
         <p className="font-bold text-teal-900">Misi Suku Penyu</p>
         <p className="text-lg">{TEN_MISSION_DISPLAY}</p>

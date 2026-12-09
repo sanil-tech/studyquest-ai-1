@@ -1,3 +1,4 @@
+import MissionStoryFrame from "@/components/lesson/MissionStoryFrame";
 import SukuTrail from "./SukuTrail";
 import React, { useState } from "react";
 import { Leaf, Flower2, Footprints } from "lucide-react";
@@ -103,7 +104,7 @@ export default function PolaNomborDraftPreview(){
     <div className="space-y-4 p-4 sm:p-6"><SukuTrail stage={phase} furthest={phase} complete={stage===7}/>
       <h3 className="text-xl font-black">{lesson.title}</h3>
       {stage===0&&<>
-        <StoryIllustration/>
+        <MissionStoryFrame><StoryIllustration/></MissionStoryFrame>
         <div className="space-y-1"><p className="text-sm font-bold text-emerald-800">Cerita Suku</p><p className="text-base leading-relaxed">{patternDraft.story}</p></div>
         <div className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-amber-950">
           <p className="mb-1 text-sm font-bold">Misi kamu</p><p className="font-semibold leading-relaxed">{patternDraft.mission}</p>

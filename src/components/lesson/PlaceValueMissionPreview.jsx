@@ -1,3 +1,4 @@
+import MissionStoryFrame from "@/components/lesson/MissionStoryFrame";
 import SukuTrail from "./SukuTrail";
 import React, {useState} from "react";
 import { Sprout, ArrowRight, Check, MapPin } from "lucide-react";
@@ -112,7 +113,7 @@ export default function PlaceValueMissionPreview({ plan }) {
 
     </header>
     <div className="space-y-5 p-4 sm:p-6"><SukuTrail stage={phases[stage]} furthest={phases[stage]} complete={done}/>
-      {stage===0&&<img src={storyArt} alt="Suku Penyu menunjuk dua label kosong di atas meja kebun." width="1080" height="720" className="mx-auto h-auto w-full max-w-2xl rounded-2xl"/>}
+      {stage===0&&<MissionStoryFrame src={storyArt} alt="Suku Penyu menunjuk dua label kosong di atas meja kebun." width={1080} height={720} />}
       <p className="flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm font-semibold"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-amber-800" aria-hidden="true"/>{narrate}</p>
       {stage===0&&<button className={button+" inline-flex items-center gap-2"} onClick={go}>Mula pengembaraan <ArrowRight className="h-4 w-4" aria-hidden="true"/></button>}
       {stage===1&&<div className="space-y-3">

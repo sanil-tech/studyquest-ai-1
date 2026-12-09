@@ -1,3 +1,4 @@
+import MissionStoryFrame from "@/components/lesson/MissionStoryFrame";
 import React,{useState} from "react";
 import { Link } from "react-router-dom";
 import NumberBatchReview from "./NumberBatchReview";
@@ -14,6 +15,7 @@ import bandingPlan from "@/data/lebih-atau-kurang-pelan-disemak.json";
 import { buildBandingDraft } from "../../../base44/shared/lebihKurang.mjs";
 import { NUMBER_LABELS, practiceQuestions, publishedReviewPath } from "@/lib/numberChapterReview.mjs";
 
+const bundarStory='https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/f6ffe2882b6785cb940a296818168b25_kenali-bundar-haris-suku-dua-stesen.png';
 const placePlan={guided:32,pair:85,ones:49,zero:70,tens:24,mirror:36};
 const banding=buildBandingDraft(bandingPlan);
 const bandingBlocks=Array.isArray(banding)?banding:banding?.blocks;
@@ -50,11 +52,11 @@ function CuratedNumberJourney({kind,lesson,title}){
   <SukuTrail stage={stage} furthest={furthest} complete={done} onGoTo={done?undefined:go}/>
   {done?<div className={card}><h3 className="text-xl font-bold">Syabas, pengembaraan selesai!</h3><p>{comparison?"Kamu sudah membantu membandingkan dua kumpulan.":"Kamu sudah membantu mencari puluh terdekat."}</p><p>{blocks.LEARNING_OBJECTIVE?.i_can_statement}</p></div>:<>
   {stage===0&&<div className={card}>
-   {story.image_url?<img src={story.image_url} alt="Aina dan Adam membandingkan buah di kebun." className="mx-auto h-auto w-full max-w-lg rounded-xl"/>:<MobileVisual visual={story.story_visual}/>}
-   <h3 className="text-xl font-bold">Misi Suku Penyu</h3><p>{story.story_text}</p><p>{story.help_continuation}</p>
+   {comparison?<MissionStoryFrame src={story.image_url} alt="Aina dan Adam membandingkan buah di kebun." />:<MissionStoryFrame src={bundarStory} width={1536} height={1024} alt="Haris dan Suku Penyu melihat kereta mainan yang berhenti di antara dua stesen kayu." />}
+   <h3 className="text-xl font-bold">Misi Suku Penyu</h3><p>{comparison?story.story_text:"Kereta mainan Haris berhenti di nombor 27. Ada satu stesen di kiri dan satu lagi di kanan."}</p><p>{comparison?story.help_continuation:"Bantu Haris cari stesen yang lebih dekat. Suku akan tunjuk cara mengira jaraknya di Teroka."}</p>
    <button type="button" className={button} onClick={()=>go(1)}>Mula pengembaraan</button>
   </div>}
-  {stage===1&&<div className={card}><p className="text-sm font-semibold">Contoh {sample+1} daripada 4</p><h3 className="text-xl font-bold">{c.title}</h3><MobileVisual visual={c.visual}/><p className="whitespace-pre-line">{c.explanation}</p><button type="button" className={button} onClick={()=>sample===3?go(2):setSample(i=>i+1)}>{sample===3?"Cuba sendiri":"Contoh seterusnya"}</button></div>}
+  {stage===1&&<div className={card}><p className="text-sm font-semibold">Contoh {sample+1} daripada 4</p><h3 className="text-xl font-bold">{c.title}</h3>{!comparison&&sample===0&&<p>Stesen 20 di kiri dan stesen 30 di kanan. Mula di 27.</p>}<MobileVisual visual={c.visual}/><p className="whitespace-pre-line">{c.explanation}</p><button type="button" className={button} onClick={()=>sample===3?go(2):setSample(i=>i+1)}>{sample===3?"Cuba sendiri":"Contoh seterusnya"}</button></div>}
   {stage===2&&<div className={card}><h3 className="text-xl font-bold">Cuba bersama Suku</h3><p>{tryStem}</p><MobileVisual visual={comparison?{type:"compare_groups",topLabel:"Kumpulan A",topCount:4,topItem:"rambutan",bottomLabel:"Kumpulan B",bottomCount:7,bottomItem:"rambutan",showPairing:false}:{type:"number_line_hill",start:70,target:76,showArrow:false}}/>
    <div className="grid gap-2">{choices.map(c=><button type="button" className={neutral} aria-pressed={choice===c} disabled={choice===tryAnswer} key={c} onClick={()=>setChoice(c)}>{c}</button>)}</div>
    {choice&&<p role="status">{choice===tryAnswer?(comparison?"Betul! Kumpulan 7 ada tiga buah berbaki. Jadi kumpulan 4 lebih sedikit.":"Betul! 76 lebih dekat dengan 80."):(comparison?"Cuba padankan dua kumpulan itu satu dengan satu.":"Kira jarak dari 76 ke 70 dan ke 80.")}</p>}

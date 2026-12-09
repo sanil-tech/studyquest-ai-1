@@ -1,3 +1,4 @@
+import MissionStoryFrame from "@/components/lesson/MissionStoryFrame";
 import SukuTrail from "./SukuTrail";
 import React,{useState} from "react";
 import {susunan,demo,core,bonus} from "@/data/susunanNombor.mjs";
@@ -92,7 +93,7 @@ export default function SusunanNomborPreview(){
  <h2 className="text-xl font-bold leading-tight sm:text-3xl">{step===7?"Misi selesai!":step===0?susunan.title:step===8?"Ingat":stages[step]}</h2>
  </header>
  <SukuTrail stage={phase} furthest={phase} complete={step===7}/>
- {step===0&&<><GardenScene/><div className={panel}><div><h3 className="font-bold">Cerita permulaan</h3><p>{susunan.story}</p></div><div><h3 className="font-bold">Misi kamu</h3><p className="text-lg font-semibold">“{susunan.mission}”</p></div><button type="button" className={action} onClick={()=>S(1)}>Mula pengembaraan</button></div></>}
+ {step===0&&<><MissionStoryFrame><GardenScene/></MissionStoryFrame><div className={panel}><div><h3 className="font-bold">Cerita permulaan</h3><p>{susunan.story}</p></div><div><h3 className="font-bold">Misi kamu</h3><p className="text-lg font-semibold">“{susunan.mission}”</p></div><button type="button" className={action} onClick={()=>S(1)}>Mula pengembaraan</button></div></>}
  {step===1&&<><div className="grid gap-2 sm:grid-cols-2"><Signs values={[14,15,16]} caption="Menaik: kecil ke besar"/><Signs values={[16,15,14]} tone="gold" caption="Menurun: besar ke kecil"/></div><Question key="demo-1" q={demo[0]} next={()=>S(2)} lastLabel="Cari nombor jiran"/></>}
  {step===2&&<div className={panel}><p className="text-lg">Lihat papan 30 dan dua jirannya.</p><Signs values={[29,30,31]} caption="Nombor jiran bagi 30" pointer={1} labels={["Sebelum","Di antara","Selepas"]}/><p>29 sebelum 30. 31 selepas 30. 30 di antara 29 dengan 31.</p><button type="button" className={action} onClick={()=>S(3)}>Lompat pada laluan</button></div>}
  {step===3&&!practice&&<div className={panel}><p>Lihat satu jenis lompatan pada satu masa.</p><div className="grid grid-cols-2 gap-2 sm:grid-cols-4" aria-label="Pilih saiz lompatan">{susunan.stages[2].models.slice(0,4).map(([size],i)=><button type="button" key={size} className={tile} aria-pressed={i===model} style={i===model?{backgroundColor:"#a7f3d0"}:undefined} onClick={()=>M(i)}>{size} petak</button>)}</div><JumpDiagram n={n} up={up} down={down}/><button type="button" className={action} onClick={()=>R(true)}>Cuba satu lompatan</button></div>}

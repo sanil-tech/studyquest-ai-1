@@ -1,3 +1,4 @@
+import MissionStoryFrame from "@/components/lesson/MissionStoryFrame";
 import React,{useId,useState} from "react";
 import notes from "@/data/nombor-100-kelompok-disemak.json";
 import {makeNumberTask,numberWord,splitTen,validNumberReview} from "../../../base44/shared/numberBatchReview.mjs";
@@ -74,7 +75,7 @@ export default function NumberBatchReview({kind}){
   <header><p className="text-sm font-bold">Draf semakan · Skrip belum diluluskan · Tiada audio</p><h2 className="break-words text-2xl font-extrabold">{l.name}</h2></header>
   <SukuTrail stage={stage} furthest={furthest} complete={done} onGoTo={done?undefined:go}/>
   {done?<div className={card}><h3 className="text-xl font-extrabold">Syabas, misi selesai!</h3><p>{l.finish}</p><p className="mt-2 font-semibold">{l.objective}</p></div>:<>
-   {stage===0&&<article className={card+" space-y-3"}><Story type={kind}/><h3 className="text-xl font-extrabold">{l.missionTitle}</h3><p>{l.call}</p><button className={button} onClick={()=>go(1)}>Mula pengembaraan</button></article>}
+   {stage===0&&<article className={card+" space-y-3"}><MissionStoryFrame><Story type={kind}/></MissionStoryFrame><h3 className="text-xl font-extrabold">{l.missionTitle}</h3><p>{l.call}</p><button className={button} onClick={()=>go(1)}>Mula pengembaraan</button></article>}
    {stage===1&&<article className={card+" space-y-3"}><p>Contoh {step+1} / {l.explore.length}</p><h3 className="text-xl font-bold">{model.title}</h3><p>{model.say}</p>
     {kind==="write"?<><DigitGuide n={model.numbers[0]}/><details><summary className="min-h-11 cursor-pointer py-2 font-bold">Lihat contoh 0 hingga 10</summary><div className="flex flex-wrap gap-1">{Array.from({length:11},(_,i)=><button key={i} aria-pressed={sample===i} className={secondary} onClick={()=>N(i)}>{i}</button>)}</div>{sample!==null&&<DigitGuide n={sample}/>}</details></>:kind==="combine"?<><Parts a={model.numbers[0]} b={model.numbers[1]}/>{step===2&&<details className="rounded-xl bg-teal-50 p-2"><summary className="min-h-11 cursor-pointer py-2 font-bold">Cuba satu lagi: hingga sepuluh</summary><Parts a={5} b={5}/><p>Lima dan lima ialah sepuluh.</p></details>}</>:<div className="grid gap-2 sm:grid-cols-2">{model.numbers.map((n,i)=><Tens key={n} n={n} label={model.numbers.length===2?(i===0?"Koleksi A":"Koleksi B"):"Koleksi benih"}/>)}</div>}
     <button className={button} onClick={()=>step+1<l.explore.length?P(step+1):go(2)}>{step+1<l.explore.length?"Contoh seterusnya":"Cuba sendiri"}</button></article>}

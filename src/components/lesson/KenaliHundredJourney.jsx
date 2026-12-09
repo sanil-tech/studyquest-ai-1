@@ -1,3 +1,4 @@
+import MissionStoryFrame from "@/components/lesson/MissionStoryFrame";
 import SukuTrail from "./SukuTrail";
 import React, { useEffect, useId, useRef, useState } from "react";
 import { modelHundred, regroupNinetyNine, makeHundredQuestions } from "../../../base44/shared/kenaliHundred.mjs";
@@ -136,7 +137,7 @@ export default function KenaliHundredJourney({plan}){
     <div className="space-y-3 p-4"><SukuTrail stage={phase} furthest={phase} complete={done}/>
       {step<0&&<button className={main} onClick={()=>go(0)}>Mula pengembaraan</button>}
       {step===0&&<div className="kh-story">
-        <img src={storyImage} alt="Suku Penyu membawa beg benih ke kebun." className="w-full rounded-2xl" width="1080" height="720"/>
+        <MissionStoryFrame src={storyImage} alt="Suku Penyu membawa beg benih ke kebun." width={1080} height={720} />
         <div className="space-y-3"><p className="text-lg font-bold">“Tolong Suku bilang bekalan ini. Berapa biji benih yang kita ada untuk kebun?”</p><button className={main} onClick={()=>go(1)}>Jom bilang</button></div>
       </div>}
       {step===1&&(index===0?<OneTrayIntro onNext={()=>go(1,1)}/>:<CountAlong key={index} number={index===1?24:36} onNext={()=>index===1?go(1,2):go(2)}/>)}

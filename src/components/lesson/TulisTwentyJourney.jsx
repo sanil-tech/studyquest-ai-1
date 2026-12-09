@@ -1,3 +1,4 @@
+import MissionStoryFrame from "@/components/lesson/MissionStoryFrame";
 import SukuTrail from "./SukuTrail";
 import React, { useEffect, useId, useRef, useState } from "react";
 import storyImage from "@/assets/images/tulis-11-20-storybook.webp";
@@ -203,7 +204,7 @@ export default function TulisTwentyJourney({blocks,sukuAudio,preview=true,onCore
       <span className="sq-tulis-tag">Misi kamu</span>
       <h3 className="text-2xl font-extrabold text-teal-950">Siapkan label bekas guli.</h3>
       <figure className="mx-auto w-full max-w-md overflow-hidden rounded-2xl border border-amber-200 bg-white">
-        <img src={storyImage} alt="Suku Penyu menunduk ke arah label dan meletakkan hujung penselnya pada kertas." width="1080" height="720" className="block h-auto w-full" />
+        <MissionStoryFrame src={storyImage} alt="Suku Penyu menunduk ke arah label dan meletakkan hujung penselnya pada kertas." width={1080} height={720} />
         <figcaption className="px-3 py-2 text-sm font-semibold text-teal-950">Suku sudah sediakan pensel dan kertas label.</figcaption>
       </figure>
       <div className="mx-auto w-full max-w-md rounded-2xl border border-amber-200 bg-white p-3 text-left">

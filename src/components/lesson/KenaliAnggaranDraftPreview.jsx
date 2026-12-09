@@ -1,3 +1,4 @@
+import MissionStoryFrame from "@/components/lesson/MissionStoryFrame";
 import SukuTrail from "./SukuTrail";
 import { useEffect, useRef, useState } from "react";
 import storyArt from "@/assets/images/kenali-anggaran-kit-kraf.svg";
@@ -72,8 +73,8 @@ export default function KenaliAnggaranDraftPreview(){
     </header>
     <SukuTrail stage={phase} furthest={phase} complete={stage===7}/>
     {stage===0&&<section className={panel} aria-labelledby="anggaran-mission">
-      <img className="block h-auto w-full rounded-xl border border-[#AFBC9D]" src={storyArt} width="960" height="480"
-        alt="Suku Penyu menunjuk kit kraf di atas meja. Aina dan Adam melihat sebuah balang bertutup."/>
+      <MissionStoryFrame src={storyArt} width={960} height={480}
+        alt="Suku Penyu menunjuk kit kraf di atas meja. Aina dan Adam melihat sebuah balang bertutup." />
       <p className="text-sm font-bold uppercase tracking-wide text-[#6C3919]">Cerita permulaan</p>
       <p className="max-w-prose text-lg leading-relaxed">{ANGGARAN_STORY.story}</p>
       <div className="space-y-2 rounded-xl border border-teal-200 bg-teal-50 p-3">
