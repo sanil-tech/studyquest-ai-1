@@ -1039,9 +1039,7 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
           </li>)}</ol>
           <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
             {results.core !== undefined && !finished && !onMap && <Button type="button" className={primary} onClick={finish}>Tamatkan pengembaraan</Button>}
-            {!finished && (round === "core"
-              ? null
-              : <Button type="button" variant="outline" onClick={() => showRound("core")}>Lihat semula hasil pengukuhan</Button>)}
+            {!finished && round !== "core" && <Button type="button" variant="outline" onClick={() => showRound("core")}>Lihat semula hasil pengukuhan</Button>}
           </div>
         </details>}
         {finishError && <p role="alert">Belum dapat menamatkan pengembaraan. Cuba lagi.</p>}

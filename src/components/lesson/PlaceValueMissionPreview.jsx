@@ -4,7 +4,7 @@ import { RecallCard } from "@/components/lesson/RecallCard";
 import MissionStoryFrame from "@/components/lesson/MissionStoryFrame";
 import SukuTrail from "./SukuTrail";
 import React, {useState} from "react";
-import { Sprout, ArrowRight, Check, MapPin } from "lucide-react";
+import { Sprout, ArrowRight, MapPin } from "lucide-react";
 import { makePlacePack } from "../../../base44/shared/placeValueMission.mjs";
 
 import storyArt from "@/assets/images/papan-label-kebun.webp";

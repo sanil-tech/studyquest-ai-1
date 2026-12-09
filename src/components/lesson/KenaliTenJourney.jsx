@@ -7,7 +7,7 @@ import { afterTenFeedback, holdTenCountAudio } from "@/lib/tenFeedbackAdvance.mj
 import { ZERO_STAGES } from "@/lib/kenaliSifarJourney";
 import SukuTrail from "./SukuTrail";
 import storybook from "@/assets/images/story_guli_bakul_bilik_1796077480061.jpg";
-import { NUMBER_WORDS, TEN_FOCUS, TEN_MISSION_DISPLAY } from "../../../base44/shared/kenaliTenLearning.mjs";
+import { NUMBER_WORDS, TEN_MISSION_DISPLAY } from "../../../base44/shared/kenaliTenLearning.mjs";
 import { TEN_COPY, tenAudioPlan, tenCountClip, tenCountStep, tenQuestionPresentation } from "../../../base44/shared/kenaliTenAudio.mjs";
 import { validZeroAudioAsset } from "../../../base44/shared/kenaliSifarAudioPlan.mjs";
 

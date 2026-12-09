@@ -25,6 +25,6 @@ export function savedMissionSuccessUrl(mission, clips){
   if(!copy||!clip||clip.voice!=="Leda"||clip.script!==copy.speech)return "";
   try {
     const url=new URL(clip.url);
-    return url.protocol==="https:"&&["media.base44.com","app.base44.com"].includes(url.hostname)&&!/[@]/.test(url.username+url.password)?url.href:"";
+    return url.protocol==="https:"&&["media.base44.com","app.base44.com"].includes(url.hostname)&&!url.username&&!url.password?url.href:"";
   } catch { return ""; }
 }
