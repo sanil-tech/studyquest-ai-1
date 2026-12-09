@@ -8,6 +8,8 @@ test("all 15 number missions have separate story callbacks and a single learner 
  const subjects=Object.values(NUMBER_REVIEW).map(e=>e.mission||e.id).sort();
  assert.equal(subjects.length,15);
  assert.deepEqual(Object.keys(NUMBER_MISSION_SUCCESS).sort(),subjects);
+ assert.match(NUMBER_MISSION_SUCCESS.compare.speech,/Bakul Aina ada buah berbaki/);
+ assert.match(NUMBER_MISSION_SUCCESS.round.speech,/dua puluh tujuh.*tiga puluh/);
  assert.equal(new Set(Object.values(NUMBER_MISSION_SUCCESS).map(c=>c.speech)).size,15);
  for(const item of Object.values(NUMBER_MISSION_SUCCESS)){
   assert.ok(item.mission&&item.speech.length<180);
