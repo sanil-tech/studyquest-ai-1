@@ -1,7 +1,7 @@
 import {base44} from "@/api/base44Client";
 import {readReviewLeda} from "@/lib/reviewedNumberLeda";
 import {ReviewLedaPreviewContext} from "@/lib/reviewLedaPreviewContext";
-import {findReviewedEnding} from "../../../base44/shared/reviewedNumberEnding.mjs";
+import {findReviewedEnding,withReviewedMissionEnding} from "../../../base44/shared/reviewedNumberEnding.mjs";
 import RambutanMissionOutcome from "@/components/lesson/RambutanMissionOutcome";
 import BundarMissionOutcome from "@/components/lesson/BundarMissionOutcome";
 import BundarDistanceGuide from "@/components/lesson/BundarDistanceGuide";
@@ -66,10 +66,11 @@ const card="min-w-0 space-y-4 break-words rounded-2xl border border-emerald-200 
 function MobileVisual({visual}){
  return visual?<div className="mx-auto w-full min-w-0 max-w-xl overflow-x-auto"><MathVisualDiagram visual={visual}/></div>:null;
 }
-function CuratedNumberJourney({kind,lesson,title,onMap}){
+function CuratedNumberJourney({kind,lesson,title,onMap,trialClips}){
  const [stage,setStage]=useState(0),[furthest,setFurthest]=useState(0),[sample,setSample]=useState(0),[choice,setChoice]=useState(""),[reveal,setReveal]=useState(false),[index,setIndex]=useState(0),[offer,setOffer]=useState(false),[done,setDone]=useState(false);
  const [roundSolved,setRoundSolved]=useState(false);
  const celebration=useDraftPracticeCelebration(stage===4&&!done?(offer&&kind==="round"?"bundar-mission":!offer?index:null):null);
+ const [narration,setNarration]=useState(true);
  const blocks=Object.fromEntries((lesson?.blocks??[]).map(b=>[b.block_type,b.content]));
  const story=blocks.STORY_HOOK;
  if(!story||!blocks.CONCEPT_CPA||!blocks.WORKED_EXAMPLE)return <p role="alert">Modul asal tidak dapat dimuatkan.</p>;
@@ -89,6 +90,7 @@ function CuratedNumberJourney({kind,lesson,title,onMap}){
  return <section aria-label={"Pratonton "+title} className="mx-auto w-full max-w-2xl min-w-0 space-y-4 text-teal-950">
   <h2 className="break-words text-2xl font-extrabold">{title}</h2>
   <SukuTrail stage={stage} furthest={furthest} complete={done||(comparison?(offer||index>=5):roundSolved)} onGoTo={done||offer||index>=5?undefined:go}/>
+  {trialClips&&<button type="button" className={neutral} aria-pressed={narration} onClick={()=>setNarration(v=>!v)}>Suara Suku: {narration?"hidup":"senyap"}</button>}
   {done?<SukuMissionSuccess mission={kind} onMap={onMap} scene={endingScene}/>:<>
   {stage===0&&<div className={card}>
    {comparison?<MissionStoryFrame src={story.image_url} alt="Aina dan Adam membandingkan buah di kebun." />:<MissionStoryFrame src={bundarStory} width={1536} height={1024} alt="Haris dan Suku Penyu melihat kereta mainan yang berhenti di antara dua stesen kayu." />}
@@ -106,20 +108,25 @@ function CuratedNumberJourney({kind,lesson,title,onMap}){
   </div>}
   {stage===3&&<RecallReveal prompt={flash.front} answer={flash.back} revealed={reveal} onReveal={()=>setReveal(v=>!v)} onNext={()=>go(4)}>{comparison?<RambutanPairs revealed={reveal}/>:<BundarDistanceGuide start={20} number={25} reveal={reveal}/>}</RecallReveal>}
   {stage===4&&!done&&(!offer||(!comparison&&!roundSolved))&&<PracticeSoundSwitch celebration={celebration}/>}
-  {stage===4&&(offer?(!comparison&&!roundSolved?<BundarMissionDrive onArrive={()=>{celebration.reward();setRoundSolved(true);}}/>:<SukuMissionSuccess mission={kind} onMap={onMap} scene={endingScene} onBonus={()=>{setIndex(5);setChoice("");setOffer(false);}}/>):<div className={card}><p>{index<5?"Teras":"Pilihan"} · Soalan {index%5+1} daripada 5</p><h3 className="text-xl font-bold">{q.stem}</h3><MobileVisual visual={q.visual}/>
+  {stage===4&&(offer?(!comparison&&!roundSolved?<BundarMissionDrive onArrive={()=>{if(!trialClips)celebration.reward();setRoundSolved(true);}}/>:<SukuMissionSuccess mission={kind} onMap={onMap} scene={endingScene} clips={trialClips} audioEnabled={!!trialClips&&narration} onBonus={()=>{setIndex(5);setChoice("");setOffer(false);}}/>):<div className={card}><p>{index<5?"Teras":"Pilihan"} · Soalan {index%5+1} daripada 5</p><h3 className="text-xl font-bold">{q.stem}</h3><MobileVisual visual={q.visual}/>
     <div className="sq-choice-stack" role="group" aria-label="Pilihan jawapan">{q.choices.map(c=><button type="button" className={neutral} key={c} aria-pressed={choice===c} disabled={choice===q.answer} onClick={()=>{if(choice===q.answer)return;setChoice(c);if(c===q.answer)celebration.reward();}}>{c}</button>)}</div>
     {choice&&<p role="status">{choice===q.answer?q.explanation:q.hint}</p>}
     {choice===q.answer&&<button type="button" className={button} onClick={()=>{if(index===4){setOffer(true);return;} if(index===9){setDone(true);return;}setChoice("");setIndex(i=>i+1);}}>{index===9?"Tamat pengembaraan":index===4?(comparison?"Selesai latihan teras":"Gerakkan kereta Haris"):"Soalan seterusnya"}</button>}
   </div>)}
   </>}
-  <p className="text-sm">Pratonton tanpa audio baharu. Tiada rekod TP, XP atau syiling.</p>
+  <p className="text-sm">{trialClips?"Ujian audio penutup sahaja.":"Pratonton tanpa audio baharu."} Tiada rekod TP, XP atau syiling.</p>
  </section>;
 }
-function PublishedReview({entry,subtopic,onMap}){
+function PublishedReview({entry,subtopic,onMap,trialEnding,appId}){
  const [open,setOpen]=useState(false);
  const rows=publishedSnapshots[entry.version];
  if(!rows?.length)return <p role="alert">Salinan semakan tidak tersedia.</p>;
- const blocks=rows.map(row=>({block_order:row.order_number,block_type:row.block_type,title:row.title,content:row.payload}));
+ const blocks=rows.map(row=>{
+   const content=trialEnding&&row.block_type==="STORY_HOOK"
+    ? {...row.payload,suku_audio:withReviewedMissionEnding(row.payload.suku_audio,[trialEnding],entry.mission,appId)}
+    : row.payload;
+   return {block_order:row.order_number,block_type:row.block_type,title:row.title,content};
+ });
  const lesson={lesson_id:entry.id,lesson_version_id:entry.version,meta:{subject:"Matematik",grade:"Tahun 1",topic:"Nombor hingga 100",title:subtopic,sp_code:"1.2.1",mascot:"Suku Penyu"},blocks};
  const twenty=entry.mission==="twenty"?readTwentyJourney(rows):null;
  const tulis=entry.mission==="writeTwenty"?readTulisRows(rows):null;
@@ -136,20 +143,27 @@ function PublishedReview({entry,subtopic,onMap}){
 export default function NumberChapterReview({entry,subtopic,legacyLesson,onMap}){
  const Branch=branches[entry.id];
  const mission=entry.mission||entry.id;
- const [reviewAudio,setReviewAudio]=useState(null);
+ const [reviewAudio,setReviewAudio]=useState(null),[trial,setTrial]=useState(false);
+ const appId=base44.appId||"6a3f271e41dc4ee0d0d5abdf";
+ const canTrial=["ten","round"].includes(mission)&&reviewAudio?.mission===mission;
+ const trialEnding=canTrial&&trial?reviewAudio:null;
  useEffect(()=>{
    let current=true;
    setReviewAudio(null);
    readReviewLeda(base44).then(rows=>{
-     const clip=findReviewedEnding(rows,mission,base44.appId||"6a3f271e41dc4ee0d0d5abdf");
+     const clip=findReviewedEnding(rows,mission,appId);
      if(current)setReviewAudio(clip||null);
    }).catch(()=>{});
    return ()=>{current=false;};
- },[mission]);
+ },[appId,mission]);
  if(entry.mode!=="published"&&!Branch&&!["batch","curated"].includes(entry.mode))return <p role="alert">Draf tidak ditemui.</p>;
- return <ReviewLedaPreviewContext.Provider value={reviewAudio?.mission===mission?reviewAudio:null}><section aria-label={"Semakan bab: "+subtopic} className="sq-lesson-frame max-w-2xl space-y-3">
+ return <ReviewLedaPreviewContext.Provider value={!trialEnding&&reviewAudio?.mission===mission?reviewAudio:null}><section aria-label={"Semakan bab: "+subtopic} className="sq-lesson-frame max-w-2xl space-y-3">
   <p className="rounded-xl bg-amber-50 px-3 py-2 text-sm font-semibold text-amber-950">{NUMBER_LABELS[entry.mode]} · bukan penerbitan baharu</p>
-  {entry.mode!=="published"&&<details className="rounded-xl border border-emerald-100 bg-white p-3"><summary className="min-h-11 cursor-pointer font-bold">Pratonton kad penutup</summary><p className="mb-2 text-sm">Contoh untuk semakan guru. Murid melihatnya selepas latihan teras.</p><SukuMissionSuccess mission={entry.mission||entry.id} scene={entry.id==="compare"?<RambutanMissionOutcome art={rambutanFinishArt}/>:entry.id==="round"?<BundarMissionOutcome art={bundarEndArt}/>:undefined}/></details>}
-  {entry.mode==="batch"?<NumberBatchReview kind={entry.id} onMap={onMap}/>:entry.mode==="curated"?<CuratedNumberJourney title={subtopic} kind={entry.id} lesson={legacyLesson} onMap={onMap}/>:entry.mode==="published"?<PublishedReview entry={entry} subtopic={subtopic} onMap={onMap}/>:<Branch onMap={onMap}/>}
+  {canTrial&&<button type="button" className={neutral} aria-pressed={!!trialEnding} onClick={()=>setTrial(v=>!v)}>
+    {trialEnding?"Matikan ujian penutup":"Uji audio penutup melalui aliran murid"}
+  </button>}
+  {trialEnding&&<p className="text-sm">Ujian baca sahaja. Habiskan latihan dan misi untuk mendengar klip. Nota live tidak berubah.</p>}
+  {!trialEnding&&entry.mode!=="published"&&<details className="rounded-xl border border-emerald-100 bg-white p-3"><summary className="min-h-11 cursor-pointer font-bold">Pratonton kad penutup</summary><p className="mb-2 text-sm">Contoh untuk semakan guru. Murid melihatnya selepas latihan teras.</p><SukuMissionSuccess mission={entry.mission||entry.id} scene={entry.id==="compare"?<RambutanMissionOutcome art={rambutanFinishArt}/>:entry.id==="round"?<BundarMissionOutcome art={bundarEndArt}/>:undefined}/></details>}
+  {entry.mode==="batch"?<NumberBatchReview kind={entry.id} onMap={onMap}/>:entry.mode==="curated"?<CuratedNumberJourney key={trial?"trial":"review"} title={subtopic} kind={entry.id} lesson={legacyLesson} onMap={onMap} trialClips={trialEnding?withReviewedMissionEnding({},[trialEnding],mission,appId):null}/>:entry.mode==="published"?<PublishedReview key={trial?"trial":"review"} entry={entry} subtopic={subtopic} onMap={onMap} trialEnding={trialEnding} appId={appId}/>:<Branch onMap={onMap}/>}
  </section></ReviewLedaPreviewContext.Provider>;
 }

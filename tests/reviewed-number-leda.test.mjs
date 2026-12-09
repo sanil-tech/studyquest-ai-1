@@ -2,7 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {File} from "node:buffer";
 import {NUMBER_REVIEW} from "../src/lib/numberChapterReview.mjs";
-import {findReviewedEnding,reviewedNumberEnding,REVIEW_NUMBER_MISSIONS,REVIEW_NUMBER_AUDIO_SCOPE} from "../base44/shared/reviewedNumberEnding.mjs";
+import {savedMissionSuccessUrl} from "../base44/shared/numberMissionSuccess.mjs";
+import {findReviewedEnding,withReviewedMissionEnding,reviewedNumberEnding,REVIEW_NUMBER_MISSIONS,REVIEW_NUMBER_AUDIO_SCOPE} from "../base44/shared/reviewedNumberEnding.mjs";
 import {prepareReviewEndings} from "../src/lib/reviewedNumberLeda.js";
 globalThis.File??=File;
 const appId="studyquest";
@@ -34,4 +35,18 @@ test("stops on failed Leda, retains completed entries and resumes without genera
  const out=await prepareReviewEndings(opts);
  assert.deepEqual(calls,["ten","twenty","twenty"]);
  assert.equal(out.reused,2);assert.equal(out.generated,1);assert.equal(out.total,3);
+});
+
+test("stored endings survive conversion to each of the two pupil test manifests",()=>{
+ const prior=Object.freeze({opening:Object.freeze({url:"existing-unchanged"})});
+ for(const mission of ["ten","round"]){
+   const url="https://base44.app/api/apps/"+appId+"/files/mp/public/"+appId+"/"+mission+".wav";
+   const rows=[{...saved(mission),url}];
+   const clips=withReviewedMissionEnding(prior,rows,mission,appId);
+   assert.equal(savedMissionSuccessUrl(mission,clips,appId),url);
+   assert.equal(clips.opening,prior.opening);
+   assert.equal(withReviewedMissionEnding(clips,rows,mission,appId),clips);
+   assert.equal(withReviewedMissionEnding(prior,[{...rows[0],script:"old"}],mission,appId),prior);
+ }
+ assert.equal(withReviewedMissionEnding(prior,[saved("solve")],"solve",appId),prior);
 });
