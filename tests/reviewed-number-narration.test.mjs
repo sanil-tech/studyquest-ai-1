@@ -62,7 +62,7 @@ test("seed pairing narrates the active basket and holds the result until reveal"
    m=markBandingSeed(m,4,6,0,i);
    assert.equal(slot(m,4,6,false),"pasangan-b");
    m=markBandingSeed(m,4,6,1,i);
-   assert.equal(slot(m,4,6,false),i<3?"pasangan-a":"pasangan-siap");
+   assert.equal(slot(m,4,6,false),i<3?"sampel-bakul-a-ei":"pasangan-siap");
  }
  assert.equal(slot(m,4,6,true),"teroka-0-jawapan");
  assert.equal(slot(m,4,7,true),null);
