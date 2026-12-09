@@ -13,9 +13,12 @@ test("Misi and Cuba use the same missing-board sequence without revealing 28", (
   assert.match(CHAPTER_FINALE_ART.pattern[3], /22, 24, 26, 28, 30/);
   const component = readFileSync(new URL("../src/components/lesson/PolaNomborDraftPreview.jsx", import.meta.url), "utf8");
   assert.doesNotMatch(component, /<Signs values=\{patternMissionRoute\}/);
-  assert.match(component, /Lihat semula label batas di kebun/);
-  assert.match(patternDraft.story, /Selepas menyusun papan tanda/);
-  assert.match(patternDraft.mission, /label yang kosong/);
+  assert.match(component, /useState\(-1\)/);
+  assert.match(component, /stage<0&&<SukuWelcome[\s\S]*?Mula pengembaraan[\s\S]*?stage===0&&/);
+  assert.match(patternDraft.story, /Papan tanda sudah siap/);
+  assert.equal(patternDraft.greeting, "Jom ke batas kebun!");
+  assert.equal(patternDraft.mission, "Isi nombor yang hilang.");
+  assert.equal(guided.prompt, "Ketik nombor yang hilang.");
 });
 
 test("Teroka distinguishes repeating groups from steps; 5 + 5 remains", () => {

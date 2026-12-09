@@ -1,9 +1,10 @@
 export const patternDraft = {
   title: "Misi Label Batas Kebun",
   curriculum: ["1.9.1", "1.9.2"],
-  story: "Selepas menyusun papan tanda, Suku Penyu tiba di batas kebun. Setiap batas ada label kayu. Satu label masih kosong.",
-  mission: "Lihat pola nombor pada label batas. Nombor apa patut kita tulis pada label yang kosong?",
-  openingVoice: "Selepas menyusun papan tanda, Suku Penyu tiba di batas kebun. Setiap batas ada label kayu. Satu label masih kosong. Lihat pola nombor pada label batas. Nombor apa patut kita tulis pada label yang kosong?",
+  greeting: "Jom ke batas kebun!",
+  story: "Papan tanda sudah siap. Di kebun, satu label masih kosong.",
+  mission: "Isi nombor yang hilang.",
+  openingVoice: "Papan tanda sudah siap. Di kebun, satu label masih kosong. Isi nombor yang hilang.",
   art: { alt: "Suku Penyu di kebun dengan lima batas. Label dari kiri ke kanan: 22, 24, 26, satu label kosong dan 30.", brief: "Sambung Susunan Nombor di kebun yang sama: Suku berikat kepala hijau dan troli kayu. Lukis lima batas dan satu label kayu pada setiap batas. Label keempat kosong semasa Misi; tunjuk 28 pada label sama di penutup." },
   references: { title: "Matematik Tahun 1 SK Jilid 1", printedPages: "39–42", url: "https://fliphtml5.com/uctwc/heni/Matematik_Tahun_1_SK_Jilid_1/48/" },
   examples: {
@@ -12,12 +13,12 @@ export const patternDraft = {
   },
   reflection: ["Saya boleh sebut corak nombor.", "Saya boleh isi nombor yang hilang mengikut corak."],
   steps: [
-    {title:"Label batas belum lengkap!", action:"Mula misi"},
-    {title:"Teroka corak berulang", text:"Sebelum isi label batas, lihat corak di kebun. Kira tiga daun, kemudian dua bunga. Kumpulan 3, 2 berulang dalam susunan yang sama.", visual:[3,2,3,2,3,2], action:"Lihat corak seterusnya"},
-    {title:"Teroka langkah tetap", text:"Sekarang lihat nombor pada label batas. Dari 22 ke 24, naik dua. Dari 24 ke 26, naik dua lagi. Di sini nombor semakin besar, bukan berulang.", visual:[22,24,26], delta:2, action:"Lihat langkah turun"},
-    {title:"Contoh berpandu", text:"Baca dari kiri ke kanan. Nombor semakin kecil: setiap kali, bilang turun lima.", visual:[34,29,24,19], delta:-5, action:"Lengkapkan label batas"},
+    {title:"Label batas", action:"Jom Teroka"},
+    {title:"Teroka corak berulang", text:"Lihat tiga daun dan dua bunga. Sebut: tiga, dua. Ulang: tiga, dua.", visual:[3,2,3,2,3,2], action:"Lihat corak seterusnya"},
+    {title:"Naik dua-dua", text:"Lihat label batas. Dari 22 ke 24, naik dua. Dari 24 ke 26, naik dua lagi.", visual:[22,24,26], delta:2, action:"Lihat langkah turun"},
+    {title:"Turun lima-lima", text:"Mula di 34. Turun lima untuk sampai ke 29. Turun lima lagi.", visual:[34,29,24,19], delta:-5, action:"Lengkapkan label batas"},
     {title:"Lengkapkan label batas", text:"Lihat pola nombor. Ketik satu nombor untuk mengisi ruang kosong.", action:"Pilih nombor", questionIds:["guided-repeat","guided-step"]},
-    {title:"Imbas kembali", text:"Cuba sebut corak. Kemudian ketik kad untuk selak. Kamu boleh ketik lagi untuk lihat soalan semula.", action:"Selak kad", questionIds:["flash-repeat","flash-step"]},
+    {title:"Imbas kembali", text:"Fikir dahulu. Ketik kad untuk lihat jawapan.", action:"Selak kad", questionIds:["flash-repeat","flash-step"]},
     {title:"Latihan pengukuhan", text:"Jawab lima soalan dahulu. Kemudian kamu boleh tamat atau cuba lima soalan pilihan.", action:"Mula latihan pengukuhan"},
     {title:"Label batas sudah lengkap!", text:"Syabas! Semua batas sudah ada nombor. Terima kasih kerana membantu Suku.", action:"Tamat misi"}
   ],
@@ -43,7 +44,7 @@ export function makePatternQuestion([id,rule,gap,options,hint]) {
   const terms=Array.from({length:rule.length},(_,i)=>rule.repeat?rule.repeat[i%rule.repeat.length]:rule.start+i*rule.step);
   const label=rule.repeat?rule.repeat.join(", "):(rule.step>0?"Naik ":"Turun ")+names[Math.abs(rule.step)];
   const answer=gap===null?label:terms[gap];
-  const prompt=gap===null?(rule.repeat?"Kumpulan nombor manakah yang berulang?":"Apakah langkahnya setiap kali?"):"Apakah nombor dalam ruang kosong?";
+  const prompt=id==="guided-step"?"Ketik nombor yang hilang.":gap===null?(rule.repeat?"Kumpulan nombor manakah yang berulang?":"Apakah langkahnya setiap kali?"):"Apakah nombor dalam ruang kosong?";
   const explanation=(rule.repeat?`Kumpulan ${label} berulang.`:`${label} setiap kali.`)+(gap===null?"":` Nombor yang hilang ialah ${answer}.`);
   const shown=terms.map((value,i)=>i===gap?null:value);
   return {id,terms,shown,gap,rule,answer,options,hint,prompt,explanation,
