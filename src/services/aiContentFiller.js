@@ -439,11 +439,11 @@ function buildKenaliSifarContentPrompt(metadata) {
       memory_tip: "Petua ringkas tanpa emoji.",
       flashcards: [{ term: "Istilah", definition: "Maksud ringkas." }],
     },
-    celebration: { celebration_message: "Tahniah, {student_name}! Kamu telah selesai mengulang kaji Kenali Sifar.", badge_name: "Kenali Sifar", total_xp: 0, total_coins: 0 },
+    celebration: { celebration_message: "Lihat bakul Adam. Tiada epal. Bilangannya sifar.", mission_outcome: { resolved_scene: "Bakul Adam pada bahagian kanan dengan dasar anyaman kelihatan dan tiada epal.", evidence_caption: "Bakul Adam · 0 epal", objects: [{ owner: "Adam", item: "epal", container: "bakul", count: 0 }], visual_direction: "Adegan penutup baharu; bukti sifar muncul di dalam bakul, bukan dalam rajah yang terpisah." }, badge_name: "Kenali Sifar", total_xp: 0, total_coins: 0 },
   };
   return [
     "KAD ARAHAN: KENALI SIFAR — MATEMATIK TAHUN 1 (KSSR Semakan).",
-    "Dalam celebration.celebration_message, tulis ucapan Suku satu atau dua ayat yang menyelesaikan cerita Misi tentang bakul Adam. Jangan perkenalkan Suku semula. Letak Saya boleh hanya dalam learning_objective; tiada janji ganjaran atau dakwaan tahap penguasaan.",
+    "Dalam celebration.celebration_message, tulis ucapan Suku yang merujuk kepada penyelesaian Misi tentang bakul Adam. Isi mission_outcome dengan adegan penutup baharu dan bukti tepat yang boleh dilihat di dalam adegan, bukan gambar pembukaan atau rajah terpisah yang memerlukan tekaan murid. Jangan perkenalkan Suku semula. Letak Saya boleh hanya dalam learning_objective; tiada janji ganjaran atau dakwaan tahap penguasaan.",
     "SK 1.2 Nilai Nombor. Rujukan SP 1.2.1 Menamakan nombor hingga 100; fokus subtopik ini sahaja ialah menerangkan sifar sebagai tiada objek. Ini ialah latihan ingatan, BUKAN penilaian TP. Jangan sebut markah TP, XP atau syiling bonus.",
     getKenaliSifarStoryPrompt(),
     "Untuk paparan Misi: " + ZERO_MISSION_QUESTION + " Nota Teroka, latihan Cuba dan kad imbas menggunakan rangka visual yang disemak guru. Tumpukan pada bank soalan yang membezakan isi dan bekas.",
@@ -687,7 +687,13 @@ Struktur JSON WAJIB menepati skema tepat berikut:
     ]
   },
   "celebration": {
-    "celebration_message": "Ucapan tahniah hangat menggunakan {student_name} selepas menguasai '${focusSubtopic}'.",
+    "celebration_message": "Ucapan ringkas Suku: tunjuk hasil misi dan satu sebab yang murid boleh lihat. Jangan mengisytihar TP.",
+    "mission_outcome": {
+      "resolved_scene": "Adegan baharu menunjukkan bagaimana masalah pembukaan selesai; watak, objek dan tempat kekal selaras.",
+      "evidence_caption": "Label pendek dengan hasil sebenar yang boleh dilihat.",
+      "objects": [{"owner":"Pemilik jika berkaitan","item":"Objek pembelajaran","container":"Bekas atau lokasi sebenar dalam gambar","count":0}],
+      "visual_direction": "Letakkan bukti seperti padanan tepat, bilangan, susunan, label atau tanda arah di dalam adegan. Gunakan rajah berstruktur pada ruang adegan yang sesuai supaya murid tidak perlu meneka kaitannya. Jika tidak berkenaan dengan kuantiti, guna objects: []."
+    },
     "badge_name": "Nama lencana pencapaian menarik (2-4 patah perkataan, cth: 'Jaguh Tolak Pantas')"
   }
 }
@@ -704,7 +710,7 @@ SYARAT KUALITI MANDATORI (SEMAK SEBELUM PULANGKAN JSON):
    - Untuk "quiz_wheel": WAJIB ada TEPAT 4 soalan berbeza tentang "${focusSubtopic}" di dalam array "questions" (JANGAN guna soalan topik lain).
    - Untuk "base_ten_blocks": pastikan target_number berada dalam julat subtopik (11-19 untuk 11 hingga 20; 21-99 untuk 21 hingga 100) dan arahan menyebut butang + / - (BUKAN seret).
 4. Semua teks dalam Bahasa Melayu Malaysia yang betul (kecuali jika subjek ialah English). TIADA placeholder seperti "Pilihan A (Jawapan Tepat)" atau "Kategori 1".
-5. Untuk nota pengembaraan Matematik Tahun 1, isi celebration.celebration_message dengan satu atau dua ayat ringkas diucapkan Suku Penyu yang menunjukkan hasil misi pembukaan. Rujuk objek atau tindakan sebenar, jangan perkenalkan Suku sekali lagi dan jangan ulang ayat Saya boleh. Aplikasi memaparkan Misi berjaya selepas lima latihan teras, dengan kembali ke peta dan bonus pilihan. Jangan jana URL audio; semak skrip sebelum pra-jana Leda.
+5. Untuk nota pengembaraan Matematik Tahun 1, isi celebration.celebration_message dengan satu atau dua ayat ringkas diucapkan Suku Penyu yang menunjukkan hasil misi pembukaan. Rujuk objek atau tindakan sebenar, jangan perkenalkan Suku sekali lagi dan jangan ulang ayat Saya boleh. Aplikasi memaparkan Misi berjaya selepas lima latihan teras, dengan kembali ke peta dan bonus pilihan. Penutup mesti mempunyai adegan baharu dalam mission_outcome dan bukti yang tepat dalam adegan; jangan guna semula ilustrasi pembukaan dan jangan bocor jawapan sebelum selesai. Semak nombor, objek, pemilik, susun atur, kapsyen dan ucapan pada paparan telefon. Kembali ke bab asal, bukan halaman utama; bonus kekal pilihan. Jangan jana URL audio atau gambar; semak skrip sebelum pra-jana Leda.
 6. Untuk nota pengembaraan Tahun 1, setiap item Pengukuhan perlukan sebab ringkas bagi jawapan betul melalui medan explanation, dan petunjuk lembut tanpa membocorkan jawapan melalui hint. Selepas jawapan lengkap betul, aplikasi sahaja mengurus konfeti ringkas, tepukan, kemudian narasi jika ada; jangan jana aset/URL, jangan letak sorakan sebagai isi explanation, jangan beri ganjaran TP/XP/syiling. Jawapan salah kekal pada soalan tanpa sorakan. Kawalan senyap dan kurang gerak dihormati.`;
 }
 
@@ -1590,6 +1596,20 @@ function mergeContentIntoShell(shell, aiContent) {
       aiContent.celebration.celebration_message || ""
     ).trim();
     filled.blocks[7].content.badge_name = String(aiContent.celebration.badge_name || "").trim();
+    const outcome=aiContent.celebration.mission_outcome;
+    if (outcome && typeof outcome === "object") {
+      const clean = (v) => typeof v === "string" ? v.trim().slice(0,600) : "";
+      const objects = Array.isArray(outcome.objects) ? outcome.objects.slice(0,16)
+        .filter(x => x && Number.isInteger(x.count) && x.count >= 0 && x.count <= 100 && clean(x.item))
+        .map(x => ({owner:clean(x.owner), item:clean(x.item), container:clean(x.container), count:x.count})) : [];
+      const scene=clean(outcome.resolved_scene);
+      const caption=clean(outcome.evidence_caption);
+      const direction=clean(outcome.visual_direction);
+      if (scene && caption && direction) filled.blocks[7].content.mission_outcome = {
+        resolved_scene:scene, evidence_caption:caption, objects, visual_direction:direction,
+      };
+    }
+
   }
 
   if (fixedKenaliSifar) {
