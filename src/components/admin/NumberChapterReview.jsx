@@ -1,3 +1,7 @@
+import siftArt from "@/assets/images/kenali-sifar-storybook.webp";
+import tenArt from "@/assets/images/story_guli_bakul_bilik_1796077480061.jpg";
+import twentyArt from "@/assets/images/kenali-11-20-storybook.webp";
+import writeTwentyArt from "@/assets/images/tulis-11-20-storybook.webp";
 import MissionStoryFrame from "@/components/lesson/MissionStoryFrame";
 import React,{useState} from "react";
 import { Link } from "react-router-dom";
@@ -15,6 +19,12 @@ import bandingPlan from "@/data/lebih-atau-kurang-pelan-disemak.json";
 import { buildBandingDraft } from "../../../base44/shared/lebihKurang.mjs";
 import { NUMBER_LABELS, practiceQuestions, publishedReviewPath } from "@/lib/numberChapterReview.mjs";
 
+const publishedStoryArt = {
+  "6b0f56ff80badfbfdf2a8fbf": {src:siftArt, width:1200, height:800, alt:"Dua bakul di beranda: bakul Aina berisi epal dan bakul Adam kosong."},
+  "6b17fb6747998697494cbba2": {src:tenArt, alt:"Aina dan Adam bermain guli."},
+  "6b1809819764159d77cc0d40": {src:twentyArt, width:1080, height:720, alt:"Suku Penyu melihat guli dan menunjukkan dua bekas di atas meja."},
+  "6b189fbc3d6ad874a6fdb23c": {src:writeTwentyArt, width:1080, height:720, alt:"Suku Penyu memegang pensel sambil melihat kertas label."}
+};
 const bundarStory='https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/f6ffe2882b6785cb940a296818168b25_kenali-bundar-haris-suku-dua-stesen.png';
 const placePlan={guided:32,pair:85,ones:49,zero:70,tens:24,mirror:36};
 const banding=buildBandingDraft(bandingPlan);
@@ -77,6 +87,6 @@ export default function NumberChapterReview({entry,subtopic,legacyLesson}){
  if(entry.mode!=="published"&&!Branch&&!["batch","curated"].includes(entry.mode))return <p role="alert">Draf tidak ditemui.</p>;
  return <section aria-label={"Semakan bab: "+subtopic} className="mx-auto w-full max-w-2xl min-w-0 space-y-3">
   <p className="rounded-xl bg-amber-50 px-3 py-2 text-sm font-semibold text-amber-950">{NUMBER_LABELS[entry.mode]} · bukan penerbitan baharu</p>
-  {entry.mode==="batch"?<NumberBatchReview kind={entry.id}/>:entry.mode==="curated"?<CuratedNumberJourney title={subtopic} kind={entry.id} lesson={legacyLesson}/>:entry.mode==="published"?<div className={card}><h2 className="text-xl font-bold">{subtopic}</h2><div className="flex flex-wrap gap-2"><Link className={button+" inline-flex items-center"} to={publishedReviewPath(entry)}>Pratonton kemas kini (baca sahaja)</Link><a className={neutral+" inline-flex items-center"} href={"https://studyquest-ai-1.base44.app"+publishedReviewPath(entry)} target="_blank" rel="noopener noreferrer">Versi murid live (rujukan)</a></div><p className="text-sm">Versi live belum menerima kemas kini ini.</p></div>:<Branch/>}
+  {entry.mode==="batch"?<NumberBatchReview kind={entry.id}/>:entry.mode==="curated"?<CuratedNumberJourney title={subtopic} kind={entry.id} lesson={legacyLesson}/>:entry.mode==="published"?<div className={card}><h2 className="text-xl font-bold">{subtopic}</h2><p className="text-sm font-semibold">Gambar Misi · rujukan versi terbit</p><MissionStoryFrame {...publishedStoryArt[entry.id]} /><div className="flex flex-wrap gap-2">{!new URLSearchParams(window.location.search).get("base44_data_env")?.match(/^(dev|test)$/i)&&<Link className={button+" inline-flex items-center"} to={publishedReviewPath(entry)}>Pratonton kemas kini (baca sahaja)</Link>}<a className={neutral+" inline-flex items-center"} href={"https://studyquest-ai-1.base44.app"+publishedReviewPath(entry)} target="_blank" rel="noopener noreferrer">Versi murid live (rujukan)</a></div><p className="text-sm">Versi live belum menerima kemas kini ini.</p></div>:<Branch/>}
  </section>;
 }
