@@ -79,3 +79,8 @@ Ini bukti main balik dalam pratonton, bukan semakan sebutan setiap klip melalui 
 - **Kenali 21–100:** kelima-lima soalan teras dan bonus memainkan bacaan, petunjuk salah dan maklum balas betul. Laluan juga memainkan ucapan Misi Berjaya.
 - **Kenali Bundar:** lima teras dan lima bonus mengeluarkan bacaan, petunjuk salah dan maklum balas betul. Stesen 20 memainkan petunjuk; Stesen 30 membawa ke penutup bersuara.
 - Status laluan teras/bonus kini 8/14 berdasarkan rekod terkumpul, bukan kelulusan penerbitan. Baki laluan: Kenali Sifar, Kenali 11–20, Nilai Tempat dan Nilai Digit, Lebih atau Kurang, Susunan Nombor, Pola Nombor. Semakan sebutan secara dengar dan versi murid sebenar kekal berasingan. Tiada penerbitan.
+
+### Susulan Lebih atau Kurang dan Pola Nombor
+- Lebih atau Kurang: laluan Teroka hingga Ingat dibuka semula. Sepuluh soalan (5 teras + 5 bonus) memainkan bacaan dan maklum balas betul. Petunjuk salah mencetuskan audio pada setiap percubaan, termasuk skrip yang dikongsi. Penutup bermain semula selepas lima teras. Ujian ini dalam pratonton sahaja.
+- Pola Nombor: 5 teras dan 5 bonus memainkan soalan, petunjuk salah dan maklum balas betul. Dalam cabaran terakhir, 29 memainkan petunjuk; 28 membuka Misi Berjaya dengan klip penutup. Selepas bonus, Tamat misi kembali ke paparan siap tanpa memerlukan jawapan semula.
+- Kini 10/14 laluan teras dan bonus disahkan secara teknikal dalam rekod keseluruhan; baki Kenali Sifar, Kenali 11–20, Nilai Tempat dan Nilai Digit, Susunan Nombor. Belum terbit; semakan sebutan dan versi murid berasingan.
