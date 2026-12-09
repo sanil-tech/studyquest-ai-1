@@ -5,6 +5,7 @@ import MissionStoryFrame from "@/components/lesson/MissionStoryFrame";
 import SukuTrail from "./SukuTrail";
 import SukuWelcome from "./SukuWelcome";
 import SukuMissionBrief from "./SukuMissionBrief";
+import PatternNumberLine from "./PatternNumberLine";
 import React, { useState } from "react";
 import { Leaf, Flower2, Footprints } from "lucide-react";
 import { patternDraft, patternQuestions, patternCore, patternBonus } from "../../../base44/shared/polaNomborDraft.mjs";
@@ -33,18 +34,6 @@ function RepeatDiagram({example}){
     </li>)}
   </ol>;
 }
-function StepDiagram({values,delta}){
-  const step=Math.abs(delta);
-  const label=delta>0?"Naik "+step:"Turun "+step;
-  return <ol aria-label="Laluan nombor, baca dari kiri ke kanan" className="flex items-center justify-center gap-0.5 rounded-xl bg-sky-50 p-2 sm:gap-2 sm:p-3">
-    {values.map((n,i)=><li key={n} className="flex items-center gap-0.5 sm:gap-2">
-      {i>0&&<span aria-label={label} className="min-w-7 text-center text-xs font-bold text-sky-950">
-        <span aria-hidden="true">{delta>0?"+":"−"}{step}</span><span aria-hidden="true" className="block text-base leading-4">→</span>
-      </span>}
-      <span className="rounded-lg border-2 border-sky-700 bg-white px-1.5 py-1 text-lg font-black tabular-nums text-sky-950 sm:px-3">{n}</span>
-    </li>)}
-  </ol>;
-}
 function NumberGrid({values}){
   const highlighted=new Set(values);
   return <details className="max-w-sm rounded-xl border border-sky-300 bg-white p-2">
@@ -67,6 +56,15 @@ function Task({q,next,label,onCorrect}){
 }
 function Flash({q,next,label}){
   const [shown,setShown]=useState(false);
+  if(q.rule.step) return <RecallCard title="Cari pola">
+    <p className="text-lg font-bold">Naik atau turun berapa langkah?</p>
+    <PatternNumberLine values={q.terms} showSteps={shown}/>
+    {shown&&<p role="status" className="rounded-xl bg-emerald-50 p-3 font-semibold">{q.explanation}</p>}
+    <div className="flex flex-wrap justify-center gap-2">
+      <button type="button" aria-expanded={shown} onClick={()=>setShown(v=>!v)} className={button}>{shown?"Lihat soalan semula":"Lihat jawapan"}</button>
+      {shown&&<button type="button" onClick={next} className={button}>{label}</button>}
+    </div>
+  </RecallCard>;
   return <RecallCard title="Cari pola">
     <button type="button" onClick={()=>setShown(v=>!v)} aria-pressed={shown} className="block min-h-32 w-full rounded-xl border-2 border-emerald-700 bg-white p-4 text-left text-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">
       <span className="block font-bold">{shown?q.explanation:q.prompt}</span>
@@ -108,7 +106,7 @@ export default function PolaNomborDraftPreview({onMap}){
         <SukuMissionBrief actionLabel={lesson.action} onStart={go}>{patternDraft.mission}</SukuMissionBrief>
       </>}
       {stage>=1&&stage<=3&&<>
-        {stage===1?<RepeatDiagram example={patternDraft.examples.repeat}/>:<StepDiagram values={lesson.visual} delta={lesson.delta}/>}
+        {stage===1?<RepeatDiagram example={patternDraft.examples.repeat}/>:<PatternNumberLine values={lesson.visual}/>}
         <p>{lesson.text}</p>
         {stage===2&&<NumberGrid values={lesson.visual}/>}
         <button type="button" className={button} onClick={go}>{lesson.action}</button>
