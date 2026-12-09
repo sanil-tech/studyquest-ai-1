@@ -251,15 +251,21 @@ export default function TulisTwentyJourney({blocks,sukuAudio,preview=true,onCore
       {!seen&&<p className="text-sm text-slate-700">Tiada kertas? Kamu boleh teruskan ke kad imbas.</p>}
     </div>}
     {card&&<RecallCard title={"Kad "+(index+1)+" daripada "+data(6).cards.length}>
-      <p>{card.format==="angka"?"Tulis dalam angka.":"Tulis dalam perkataan."} Cuba dahulu, kemudian ketik kad.</p>
+      <div className="mx-auto max-w-sm text-center">
+        <p className="inline-flex items-center gap-2 rounded-full bg-amber-100 px-3 py-1 text-sm font-bold text-amber-950"><span aria-hidden="true">✏️</span>{card.format==="angka"?"Tulis dalam angka":"Tulis dalam perkataan"}</p>
+        <p className="mt-2 text-sm font-medium leading-relaxed text-slate-700 sm:text-base">Fikirkan jawapan kamu. Kemudian ketik kad.</p>
+      </div>
       <div className="sq-note-object sq-tulis-flip" data-revealed={seen}>
         <div className="sq-tulis-flip-inner">
-          <button type="button" aria-hidden={seen} tabIndex={seen?-1:0} disabled={seen} onClick={()=>{V(true);voice.play("answer-"+card.number);}} className="sq-tulis-face rounded-2xl border-2 border-teal-800 bg-teal-50 p-4 text-center focus-visible:outline focus-visible:outline-offset-2">
-            <strong className="block text-3xl">{card.cue}</strong><span>Ketik kad untuk semak</span>
+          <button type="button" aria-hidden={seen} tabIndex={seen?-1:0} disabled={seen} onClick={()=>{V(true);voice.play("answer-"+card.number);}} className="sq-tulis-face rounded-2xl border-2 border-teal-800 bg-gradient-to-br from-amber-50 via-white to-teal-50 px-3 py-4 text-center text-teal-950 shadow-sm hover:border-teal-600 focus-visible:outline focus-visible:outline-offset-2">
+            <span aria-hidden="true" className="mx-auto mb-1 block text-sm font-bold tracking-widest text-teal-700">✦ · ✦</span>
+            <strong className="block break-words text-3xl font-black leading-tight sm:text-4xl">{card.cue}</strong>
+            <span className="mt-3 inline-flex items-center gap-2 rounded-full bg-teal-900 px-3 py-1 text-sm font-bold text-white">Ketik kad untuk semak <span aria-hidden="true">↻</span></span>
           </button>
-          <div hidden={!seen} ref={answer} tabIndex={-1} className="sq-tulis-face sq-tulis-back rounded-2xl border-2 border-teal-800 bg-teal-800 p-4 text-center font-bold text-white">
-            <span className="block text-sm">Jawapan</span>
-            <span className="block text-2xl">{card.number} · {card.format==="angka"?card.cue:card.answer}</span>
+          <div hidden={!seen} ref={answer} tabIndex={-1} className="sq-tulis-face sq-tulis-back rounded-2xl border-2 border-teal-900 bg-gradient-to-br from-teal-800 to-teal-950 px-3 py-3 text-center font-bold text-white shadow-sm">
+            <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-3 py-0.5 text-sm font-extrabold text-amber-950"><span aria-hidden="true">✦</span> Jawapan</span>
+            <span className="mt-1 block text-3xl font-black leading-none sm:text-4xl">{card.number}</span>
+            <span className="mt-1 block break-words text-lg leading-tight text-teal-50 sm:text-xl">{card.format==="angka"?card.cue:card.answer}</span>
           </div>
         </div>
       </div>
