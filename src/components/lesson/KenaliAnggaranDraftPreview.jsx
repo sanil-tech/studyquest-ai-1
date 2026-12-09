@@ -7,6 +7,7 @@ import SukuWelcome from "./SukuWelcome";
 import SukuMissionBrief from "./SukuMissionBrief";
 import AnggaranJars from "./AnggaranJars";
 import AnggaranPile from "./AnggaranPile";
+import { BOTTLE_CAP_ART } from "@/data/anggaranCapArt.mjs";
 import { useEffect, useRef, useState } from "react";
 import { ANGGARAN_FINAL, ANGGARAN_FLASH, ANGGARAN_PRACTICE, ANGGARAN_QUESTIONS, ANGGARAN_STEPS, ANGGARAN_STORY, reviewAnggaranPractice } from "../../../base44/shared/kenaliAnggaranLearning.mjs";
 
@@ -30,11 +31,11 @@ function Tray({count,role,caption,tone,clue,object,placement,highlight=false,rev
       {obscure?<AnggaranPile object={object} count={count} capacity={rows*5} x={12} width={104} bottom={height-12} maxHeight={height-32}/>:Array.from({length:count},(_,i)=>{
         const x=18+(i%5)*23, y=19+Math.floor(i/5)*23;
         return <g key={i} data-est-object={object} aria-hidden="true">
-          {object==="blok"?<rect x={x-8} y={y-8} width="16" height="16" rx="2" fill={fill} stroke={ink}/>:object==="pemadam"?<rect x={x-8.5} y={y-5.8} width="17" height="11.6" rx="3" fill={fill} stroke={ink}/>:<>
+          {object==="penutup botol"?<image href={BOTTLE_CAP_ART} x={x-10} y={y-10} width="20" height="20"/>:object==="blok"?<rect x={x-8} y={y-8} width="16" height="16" rx="2" fill={fill} stroke={ink}/>:object==="pemadam"?<rect x={x-8.5} y={y-5.8} width="17" height="11.6" rx="3" fill={fill} stroke={ink}/>:<>
             <circle cx={x} cy={y} r="8" fill={fill} stroke={ink}/>
             <circle cx={object==="guli"?x-2.5:x} cy={object==="guli"?y-2.5:y} r={object==="guli"?2:4.8} fill="none" stroke="white" opacity=".9"/>
           </>}
-          {reveal&&<text x={x} y={y} dy=".35em" textAnchor="middle" paintOrder="stroke" stroke={ink} strokeWidth="2" fill="white" fontSize="7" fontWeight="bold">{i+1}</text>}
+          {reveal&&<text x={x} y={y} dy=".35em" textAnchor="middle" paintOrder="stroke" stroke={ink} strokeWidth="1.8" fill="white" fontSize="8.5" fontWeight="bold">{i+1}</text>}
         </g>;
       })}
     </svg>

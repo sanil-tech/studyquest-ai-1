@@ -1,5 +1,6 @@
 import React,{useId} from "react";
 import { CHAPTER_FINALE_ART } from "../../../base44/shared/numberFinaleArt.mjs";
+import { BOTTLE_CAP_ART } from "@/data/anggaranCapArt.mjs";
 import { NUMBER_BOOK_ART } from "@/data/numberBookArt.mjs";
 
 const positionForScene = (mission) => mission==="zero" ? "translate(0 151) scale(1 .88)" : ["write","order","pattern"].includes(mission) ? "translate(0 117) scale(1 .92)" : "translate(0 128) scale(1 .94)";
@@ -36,7 +37,7 @@ function DrawFruit({x,y,type,i=0,size=1}){
   {type==="epal"?<><path d="M0-10q-8-6-13 2Q-17 5-6 11l6-2 6 2Q17 5 12-7 7-15 0-10Z" fill="#ca4c48" stroke="#812f34" strokeWidth="1.5"/><path d="M0-10q1-7 8-9-1 7-8 9" fill="#6f994f" stroke="#435b36" strokeWidth="1.4"/></>:
   type==="benih"?<><path d="M-10 6Q-14-7 11-12 9 10-3 11Z" fill="#a77648" stroke="#6e4228" strokeWidth="1.7"/><path d="M-8 7 5-6" stroke="#f4c58b" strokeWidth="2" strokeLinecap="round"/></>:
   type==="snek"?<><rect x="-12" y="-11" width="24" height="22" rx="5" fill="#e2a24b" stroke="#8e552d" strokeWidth="2"/><path d="M-5-4h10m-10 7h10" stroke="#fff3c6" strokeWidth="2" strokeLinecap="round"/></>:
-  type==="penutup"?<><circle r="11" fill="#e7a347" stroke="#91511d" strokeWidth="2"/><circle r="7" fill="none" stroke="#ffe8b2" strokeWidth="2"/></>:
+  type==="penutup"?<image href={BOTTLE_CAP_ART} x="-12" y="-12" width="24" height="24"/>:
   <><circle r="11.5" fill={colors[i%colors.length]} stroke="#2f5263" strokeWidth="1.5"/><path d="M-8 3Q-3-7 7-7" fill="none" stroke="#fff9ee" opacity=".8" strokeWidth="2.8" strokeLinecap="round"/><circle cx="-4" cy="-4" r="2.2" fill="#fffdef"/></>}
  </g>;
 }

@@ -52,3 +52,10 @@ test("Teroka and the final task only show individual items after the count step;
   assert.doesNotMatch(ANGGARAN_STEPS.slice(0,3).map(s=>s.text).join(" "),/dulang/);
   assert.match(ANGGARAN_STEPS[3].text,/tuang penutup ke dulang/);
 });
+test("the exact-count diagram and mission ending share the bottle-cap cutout",()=>{
+  const study=read("KenaliAnggaranDraftPreview");
+  const ending=read("NumberFinaleScene");
+  assert.match(study,/obscure\?<AnggaranPile[\s\S]*?Array\.from\(\{length:count\}[\s\S]*?object==="penutup botol"\?<image href=\{BOTTLE_CAP_ART\}/);
+  assert.match(ending,/type==="penutup"\?<image href=\{BOTTLE_CAP_ART\}/);
+  assert.match(ending,/case "estimate":[\s\S]*?n=\{16\}[^>]*type="penutup"/);
+});
