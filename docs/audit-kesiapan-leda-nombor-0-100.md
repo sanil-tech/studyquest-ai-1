@@ -73,3 +73,9 @@ Susunan Nombor: klip lama menyebut 29 dan 31 ketika baru papan 30 dipaparkan. Ti
 - **Lebih atau Kurang:** sampel Bakul A “ei” yang diluluskan dipautkan kepada arahan selepas padanan; pelayar mengesahkan 3.08 saat hingga tamat dalam pratonton. Tiada perubahan label atau janaan semula pukal.
 
 Ini bukti main balik dalam pratonton, bukan semakan sebutan setiap klip melalui pendengaran, penerbitan atau kelulusan 14/14. Perlu melengkapkan laluan belum diuji dan mengesahkan versi murid yang tersimpan sebelum penerbitan.
+
+### Sambungan semakan laluan 5+5
+- **Kombinasi Nombor:** enam klik kiraan 2+4, bukaan jumlah, Ingat, pengukuhan, penutup dan kelima-lima bonus diuji. Semua bonus memainkan soalan, petunjuk salah dan maklum balas betul. Empat fail maklum balas berlabel lain disahkan menggunakan skrip tepat yang sama (jumlah 9, 4, 4 dan 5); bukan silang soalan. Tidak menjana semula rakaman.
+- **Kenali 21–100:** kelima-lima soalan teras dan bonus memainkan bacaan, petunjuk salah dan maklum balas betul. Laluan juga memainkan ucapan Misi Berjaya.
+- **Kenali Bundar:** lima teras dan lima bonus mengeluarkan bacaan, petunjuk salah dan maklum balas betul. Stesen 20 memainkan petunjuk; Stesen 30 membawa ke penutup bersuara.
+- Status laluan teras/bonus kini 8/14 berdasarkan rekod terkumpul, bukan kelulusan penerbitan. Baki laluan: Kenali Sifar, Kenali 11–20, Nilai Tempat dan Nilai Digit, Lebih atau Kurang, Susunan Nombor, Pola Nombor. Semakan sebutan secara dengar dan versi murid sebenar kekal berasingan. Tiada penerbitan.
