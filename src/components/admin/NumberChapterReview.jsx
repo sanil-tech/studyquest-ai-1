@@ -52,6 +52,7 @@ function CuratedNumberJourney({kind,lesson,title,onMap}){
  if(!story||!blocks.CONCEPT_CPA||!blocks.WORKED_EXAMPLE)return <p role="alert">Modul asal tidak dapat dimuatkan.</p>;
  const concept=blocks.CONCEPT_CPA, example=blocks.WORKED_EXAMPLE;
  const comparison=kind==="compare";
+ const endingScene=comparison&&story.image_url ? <img src={story.image_url} alt="Dua bakul buah daripada cerita pembukaan" className="block max-h-32 w-full rounded-xl bg-emerald-50 object-contain" /> : undefined;
  const q=practiceQuestions(kind)[index];
  const c=[concept.concrete,concept.pictorial,{...concept.abstract,title:comparison?"Banyak, sedikit atau sama banyak":"Petua puluh terdekat"},{
   title:comparison?"Contoh padanan":"Contoh bundar",explanation:example.correct_reasoning||example.problem_statement,visual:example.visual
@@ -64,7 +65,7 @@ function CuratedNumberJourney({kind,lesson,title,onMap}){
  return <section aria-label={"Pratonton "+title} className="mx-auto w-full max-w-2xl min-w-0 space-y-4 text-teal-950">
   <h2 className="break-words text-2xl font-extrabold">{title}</h2>
   <SukuTrail stage={stage} furthest={furthest} complete={done||offer||index>=5} onGoTo={done||offer||index>=5?undefined:go}/>
-  {done?<SukuMissionSuccess mission={kind} onMap={onMap}/>:<>
+  {done?<SukuMissionSuccess mission={kind} onMap={onMap} scene={endingScene}/>:<>
   {stage===0&&<div className={card}>
    {comparison?<MissionStoryFrame src={story.image_url} alt="Aina dan Adam membandingkan buah di kebun." />:<MissionStoryFrame src={bundarStory} width={1536} height={1024} alt="Haris dan Suku Penyu melihat kereta mainan yang berhenti di antara dua stesen kayu." />}
    <h3 className="text-xl font-bold">Misi Suku Penyu</h3><p>{comparison?story.story_text:"Kereta mainan Haris berhenti di nombor 27. Ada satu stesen di kiri dan satu lagi di kanan."}</p><p>{comparison?story.help_continuation:"Bantu Haris cari stesen yang lebih dekat. Suku akan tunjuk cara mengira jaraknya di Teroka."}</p>
@@ -78,7 +79,7 @@ function CuratedNumberJourney({kind,lesson,title,onMap}){
   </div>}
   {stage===3&&<RecallReveal prompt={flash.front} answer={flash.back} revealed={reveal} onReveal={()=>setReveal(v=>!v)} onNext={()=>go(4)}>{comparison&&<RambutanPairs revealed={reveal}/>}</RecallReveal>}
   {stage===4&&!done&&<PracticeSoundSwitch celebration={celebration}/>}
-  {stage===4&&(offer?<SukuMissionSuccess mission={kind} onMap={onMap} scene={comparison&&story.image_url ? <img src={story.image_url} alt="Dua bakul buah daripada cerita pembukaan" className="block max-h-32 w-full rounded-xl bg-emerald-50 object-contain" /> : undefined} onBonus={()=>{setIndex(5);setChoice("");setOffer(false);}}/>:<div className={card}><p>{index<5?"Teras":"Pilihan"} · Soalan {index%5+1} daripada 5</p><h3 className="text-xl font-bold">{q.stem}</h3><MobileVisual visual={q.visual}/>
+  {stage===4&&(offer?<SukuMissionSuccess mission={kind} onMap={onMap} scene={endingScene} onBonus={()=>{setIndex(5);setChoice("");setOffer(false);}}/>:<div className={card}><p>{index<5?"Teras":"Pilihan"} · Soalan {index%5+1} daripada 5</p><h3 className="text-xl font-bold">{q.stem}</h3><MobileVisual visual={q.visual}/>
     <div className="grid gap-2">{q.choices.map(c=><button type="button" className={neutral} key={c} aria-pressed={choice===c} disabled={choice===q.answer} onClick={()=>{if(choice===q.answer)return;setChoice(c);if(c===q.answer)celebration.reward();}}>{c}</button>)}</div>
     {choice&&<p role="status">{choice===q.answer?q.explanation:q.hint}</p>}
     {choice===q.answer&&<button type="button" className={button} onClick={()=>{if(index===4){setOffer(true);return;} if(index===9){setDone(true);return;}setChoice("");setIndex(i=>i+1);}}>{index===9?"Tamat pengembaraan":index===4?"Selesai latihan teras":"Soalan seterusnya"}</button>}

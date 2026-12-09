@@ -113,6 +113,9 @@ export default function AdminContentStudio() {
   // Paparan ruang kerja kanan: 'editor' atau 'preview'
   const [workspaceView, setWorkspaceView] = useState("editor");
   const [showOriginalNumberTools, setShowOriginalNumberTools] = useState(false);
+  const [showNumberMap, setShowNumberMap] = useState(false);
+  const numberMapHeading = useRef(null);
+  useEffect(() => { if (showNumberMap) numberMapHeading.current?.focus(); }, [showNumberMap]);
 
   // Pustaka KSSR Matematik mengikut Tahun & Subtopik
   const [libraryYear, setLibraryYear] = useState("Tahun 1");
@@ -226,6 +229,7 @@ export default function AdminContentStudio() {
   };
 
   const handleSelectSubtopic = (st) => {
+    setShowNumberMap(false);
     setSelectedSubtopicKey(st.key);
     setShowOriginalNumberTools(false);
     setShowLibraryPrompt(false);
@@ -1472,9 +1476,19 @@ export default function AdminContentStudio() {
 
         {/* PANEL KANAN: Editor / Pratonton / Persediaan Jana Subtopik Matematik */}
         <section className="lg:col-span-8 space-y-4">
-          {reviewEntry && <div className="space-y-3">
+          {reviewEntry && showNumberMap && <section className="rounded-3xl border border-emerald-200 bg-gradient-to-br from-emerald-50 to-amber-50 p-4 sm:p-6" aria-labelledby="number-map-title">
+            <p className="font-bold text-emerald-900">Jejak Suku · Pratonton</p>
+            <h2 id="number-map-title" tabIndex={-1} ref={numberMapHeading} className="text-2xl font-extrabold text-emerald-950">Peta pengembaraan</h2>
+            <p className="mt-2">Pilih misi dalam Nombor hingga 100.</p>
+            <ol className="mt-4 grid gap-2 md:grid-cols-2">
+              {allSubtopicsFlat.filter(st=>numberReviewEntry(st)).map((st,i)=><li key={st.key}>
+                <button type="button" onClick={()=>handleSelectSubtopic(st)} className="min-h-12 w-full rounded-xl border border-emerald-200 bg-white px-3 py-2 text-left font-semibold text-emerald-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800">{i+1}. {st.subtopic_name}</button>
+              </li>)}
+            </ol>
+          </section>}
+          {reviewEntry && !showNumberMap && <div className="space-y-3">
             <button type="button" className="min-h-11 rounded-xl border border-teal-700 px-3 text-sm font-semibold text-teal-950" onClick={()=>setShowOriginalNumberTools(v=>!v)}>{showOriginalNumberTools?"Kembali ke paparan semakan":"Buka alat Studio asal"}</button>
-            {!showOriginalNumberTools && <NumberChapterReview key={selectedSubtopic.key} entry={reviewEntry} subtopic={selectedSubtopic.subtopic_name} legacyLesson={selectedSubtopic.curated_lesson} onMap={()=>setSelectedSubtopicKey("")} />}
+            {!showOriginalNumberTools && <NumberChapterReview key={selectedSubtopic.key} entry={reviewEntry} subtopic={selectedSubtopic.subtopic_name} legacyLesson={selectedSubtopic.curated_lesson} onMap={()=>setShowNumberMap(true)} />}
           </div>}
           {(!reviewEntry || showOriginalNumberTools) && <>
           {studioMode === "library" && selectedSubtopic?.year === "Tahun 1" &&
