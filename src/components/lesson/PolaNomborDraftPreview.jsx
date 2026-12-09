@@ -1,3 +1,4 @@
+import { PracticeSoundSwitch, useDraftPracticeCelebration } from "@/components/lesson/PracticeCelebration";
 import { RecallCard } from "@/components/lesson/RecallCard";
 import MissionStoryFrame from "@/components/lesson/MissionStoryFrame";
 import SukuTrail from "./SukuTrail";
@@ -60,12 +61,12 @@ function NumberGrid({values}){
     </div>
   </details>;
 }
-function Task({q,next,label}){
+function Task({q,next,label,onCorrect}){
   const [answer,setAnswer]=useState(null);
   const correct=answer===q.answer;
   return <section className="space-y-3">
     <p className="text-lg font-bold">{q.prompt}</p><Signs values={correct?q.terms:q.shown}/>
-    <div className="flex flex-wrap gap-2" aria-label="Pilihan jawapan">{q.options.map(v=><button type="button" key={v} onClick={()=>setAnswer(v)} disabled={correct} className={button}>{v}</button>)}</div>
+    <div className="flex flex-wrap gap-2" aria-label="Pilihan jawapan">{q.options.map(v=><button type="button" key={v} onClick={()=>{if(correct)return;setAnswer(v);if(v===q.answer)onCorrect?.();}} disabled={correct} className={button}>{v}</button>)}</div>
     {answer!==null&&<p role="status" className="rounded-xl bg-emerald-50 p-3">{correct?"Betul! "+q.explanation:q.hint}</p>}
     {correct&&<button type="button" className={button} onClick={next}>{label}</button>}
   </section>;
@@ -91,6 +92,8 @@ export default function PolaNomborDraftPreview(){
   const [stage,setStage]=useState(0);
   const [index,setIndex]=useState(0);
   const [bonus,setBonus]=useState(false);
+  const [run,setRun]=useState(0);
+  const celebration=useDraftPracticeCelebration(stage===6&&index<5?run+":"+bonus+":"+index:null);
   const lesson=patternDraft.steps[stage];
   const go=()=>{setIndex(0);setStage(s=>s+1);};
   const advance=(count)=>index+1<count?setIndex(i=>i+1):go();
@@ -121,9 +124,9 @@ export default function PolaNomborDraftPreview(){
       </>}
       {stage===4&&<><p>{lesson.text}</p><Task key={index} q={getQuestion(lesson.questionIds[index])} next={()=>advance(2)} label={index===0?"Baiki tanda seterusnya":"Imbas kembali"}/></>}
       {stage===5&&<><p>Kad {index+1} daripada 2.</p><Flash key={index} q={getQuestion(lesson.questionIds[index])} next={()=>advance(2)} label={index===0?"Kad seterusnya":"Mula latihan pengukuhan"}/></>}
-      {stage===6&&(q?<><p>{bonus?"Pilihan":"Teras"} · Soalan {index+1} daripada 5</p><Task key={q.id} q={q} next={()=>bonus&&index===4?go():setIndex(i=>i+1)} label={index===4?(bonus?"Tamat misi":"Selesai soalan teras"):"Soalan seterusnya"}/></>:
+      {stage===6&&(q?<><p>{bonus?"Pilihan":"Teras"} · Soalan {index+1} daripada 5</p><PracticeSoundSwitch celebration={celebration}/><Task key={q.id} q={q} onCorrect={celebration.reward} next={()=>bonus&&index===4?go():setIndex(i=>i+1)} label={index===4?(bonus?"Tamat misi":"Selesai soalan teras"):"Soalan seterusnya"}/></>:
         <div className="space-y-3"><p>Lima soalan teras selesai. Kamu boleh tamat atau cuba lima soalan pilihan.</p><div className="flex flex-wrap gap-2"><button type="button" className={button} onClick={()=>{setBonus(true);setIndex(0);}}>Cuba soalan pilihan</button><button type="button" className={button} onClick={go}>Tamat misi</button></div></div>)}
-      {stage===7&&<><p>{lesson.text}</p><div className="rounded-xl bg-emerald-50 p-4"><p className="mb-1 font-bold">Cuba sebut</p>{patternDraft.reflection.map(text=><p key={text}>{text}</p>)}</div><button type="button" className={button} onClick={()=>{setStage(0);setIndex(0);setBonus(false);}}>Ulang pratonton</button></>}
+      {stage===7&&<><p>{lesson.text}</p><div className="rounded-xl bg-emerald-50 p-4"><p className="mb-1 font-bold">Cuba sebut</p>{patternDraft.reflection.map(text=><p key={text}>{text}</p>)}</div><button type="button" className={button} onClick={()=>{setStage(0);setIndex(0);setBonus(false);setRun(v=>v+1);}}>Ulang pratonton</button></>}
     </div>
   </article>;
 }

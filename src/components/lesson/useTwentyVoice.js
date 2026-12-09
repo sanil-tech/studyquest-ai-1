@@ -33,7 +33,7 @@ export function useTwentyVoice(lesson){
     if(err.name!=="AbortError")F(true);
   });
  };
- return {player,urls,enabled,speaking,last,failed,play,toggle:()=>{
+ return {player,urls,enabled,stop,speaking,last,failed,play,toggle:()=>{
    if(enabled)stop();
    E(!enabled);
    if(!enabled&&last)play(last,{force:true,hold:/^(guide|ten|number-|total-)/.test(last)});

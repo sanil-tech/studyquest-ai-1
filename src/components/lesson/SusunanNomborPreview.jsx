@@ -1,3 +1,4 @@
+import { PracticeSoundSwitch, useDraftPracticeCelebration } from "@/components/lesson/PracticeCelebration";
 import { RecallReveal } from "@/components/lesson/RecallCard";
 import MissionStoryFrame from "@/components/lesson/MissionStoryFrame";
 import SukuTrail from "./SukuTrail";
@@ -71,10 +72,10 @@ function JumpDiagram({n,up,down}){
  <p className="text-sm">Atas: menaik ke kanan. Bawah: menurun ke kiri.</p>
  </figure>;
 }
-function Question({q,next,lastLabel}){
+function Question({q,next,lastLabel,onCorrect}){
  const [chosen,C]=useState([]),[wrong,W]=useState(false);
  const sorted=q.kind==="sort",length=sorted?q.answer.length:1,done=chosen.length===length;
- const pick=n=>{if(done)return;const expected=sorted?q.answer[chosen.length]:q.answer;if(n===expected){C([...chosen,n]);W(false);}else W(true);};
+ const pick=n=>{if(done)return;const expected=sorted?q.answer[chosen.length]:q.answer;if(n===expected){C([...chosen,n]);W(false);if(chosen.length+1===length)onCorrect?.();}else W(true);};
  const values=sorted?Array.from({length},(_,i)=>chosen[i]):q.sequence.map((n,i)=>i===q.gapAt?chosen[0]:n);
  return <div className={panel}>
  <p className="text-xl font-bold leading-snug">{q.prompt}</p>
@@ -86,6 +87,7 @@ function Question({q,next,lastLabel}){
 }
 export default function SusunanNomborPreview(){
  const [step,S]=useState(0),[index,I]=useState(0),[model,M]=useState(0),[practice,R]=useState(false),[hint,H]=useState(false);
+ const celebration=useDraftPracticeCelebration(step===4||step===6?step+":"+index:null);
  const [n,up,down]=susunan.stages[2].models[model];
  const phase=step===0?0:step<3||step===3&&!practice?1:step===3?2:step===8?3:4;
  return <section aria-label="Pratonton Susunan Nombor" className="mx-auto max-w-3xl space-y-4 rounded-2xl border border-teal-200 bg-emerald-50 p-3 text-teal-950 sm:p-7">
@@ -100,10 +102,10 @@ export default function SusunanNomborPreview(){
  {step===3&&!practice&&<div className={panel}><p>Lihat satu jenis lompatan pada satu masa.</p><div className="grid grid-cols-2 gap-2 sm:grid-cols-4" aria-label="Pilih saiz lompatan">{susunan.stages[2].models.slice(0,4).map(([size],i)=><button type="button" key={size} className={tile} aria-pressed={i===model} style={i===model?{backgroundColor:"#a7f3d0"}:undefined} onClick={()=>M(i)}>{size} petak</button>)}</div><JumpDiagram n={n} up={up} down={down}/><button type="button" className={action} onClick={()=>R(true)}>Cuba satu lompatan</button></div>}
  {step===3&&practice&&<Question key="demo-2" q={demo[1]} next={()=>S(8)} lastLabel="Buka kad imbas"/>}
  {step===8&&<RecallReveal prompt="Nombor manakah yang betul-betul sebelum 30?" answer="29 ialah nombor betul-betul sebelum 30." revealed={hint} onReveal={()=>H(v=>!v)} onNext={()=>S(4)}/>}
- {step===4&&<><p className="font-bold">Latihan {index+1} daripada 5</p><Question key={core[index].id} q={core[index]} next={()=>index===4?(I(0),S(5)):I(index+1)}/></>}
+ {step===4&&<><p className="font-bold">Latihan {index+1} daripada 5</p><PracticeSoundSwitch celebration={celebration}/><Question key={core[index].id} q={core[index]} onCorrect={celebration.reward} next={()=>index===4?(I(0),S(5)):I(index+1)}/></>}
  {step===5&&<div className={panel}><p>Lima latihan selesai. Mahu cuba laluan pilihan?</p><div className="flex flex-wrap gap-2"><button type="button" className={action} onClick={()=>S(6)}>Cuba 5 soalan pilihan</button><button type="button" className={tile} onClick={()=>S(7)}>Tamat pengembaraan</button></div></div>}
- {step===6&&<><p className="font-bold">Soalan pilihan {index+1} daripada 5</p>{index===2&&<JumpDiagram n={4} up={susunan.stages[2].models[4][1]} down={susunan.stages[2].models[4][2]}/>}<Question key={bonus[index].id} q={bonus[index]} next={()=>index===4?S(7):I(index+1)}/></>}
+ {step===6&&<><p className="font-bold">Soalan pilihan {index+1} daripada 5</p>{index===2&&<JumpDiagram n={4} up={susunan.stages[2].models[4][1]} down={susunan.stages[2].models[4][2]}/>}<PracticeSoundSwitch celebration={celebration}/><Question key={bonus[index].id} q={bonus[index]} onCorrect={celebration.reward} next={()=>index===4?S(7):I(index+1)}/></>}
  {step===7&&<p className={`${panel} text-xl font-bold`}>{susunan.reflection}</p>}
- <p className="text-sm">Pratonton draf · Audio belum dijana · Tiada TP, XP atau syiling</p>
+ <p className="text-sm">Pratonton draf · Narasi Suku belum dijana · Tiada TP, XP atau syiling</p>
  </section>;
 }

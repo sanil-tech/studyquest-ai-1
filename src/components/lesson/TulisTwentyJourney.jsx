@@ -1,3 +1,4 @@
+import { usePracticeCelebration } from "@/components/lesson/PracticeCelebration";
 import { RecallCard } from "@/components/lesson/RecallCard";
 import MissionStoryFrame from "@/components/lesson/MissionStoryFrame";
 import SukuTrail from "./SukuTrail";
@@ -151,14 +152,16 @@ export default function TulisTwentyJourney({blocks,sukuAudio,preview=true,onCore
   const heading=useRef(null), answer=useRef(null), coreAnswers=useRef([]), lock=useRef(false);
   const [saving,setSaving]=useState(false),[saveError,setSaveError]=useState("");
   const voice=useTulisVoice(blocks,sukuAudio);
+  const celebration=usePracticeCelebration(step===5&&!done&&(index!==5||bonus)?index:null,voice.enabled);
   const go=(s,i=0)=>{
     S(s);I(i);V(false);
     if(s===0 && heardInvitation && !voice.failed) return;
     voice.play(s===0?"misi":s===1?"model-"+blocks[2].content.models[i].number:s===2?"try-"+i:s===3?"paper-"+guidedPaper[i]:s===4?"flash-"+i:"quiz-"+i);
   };
-  const finish=()=>{D(true);voice.play("finish");};
+  const finish=()=>{celebration.stop();D(true);voice.play("finish");};
   const nextAnswer=async (value)=>{
     if(lock.current)return;
+    celebration.stop();
     if(index<5)coreAnswers.current[index]=value;
     if(index===4&&onCoreComplete){
       lock.current=true;setSaving(true);setSaveError("");
@@ -180,9 +183,9 @@ export default function TulisTwentyJourney({blocks,sukuAudio,preview=true,onCore
     <header className="sq-tulis-header space-y-2 rounded-t-3xl bg-teal-950 p-4 text-white">
     <p className="text-sm font-semibold text-teal-100">Tulis 11 hingga 20 · Suku Penyu</p>
     <h2 tabIndex={-1} ref={heading} className="break-words text-2xl font-extrabold">{step===-1?data(0).title:done?"Pengembaraan selesai":titles[stages[step]]}</h2>
-    {Object.keys(voice.urls).length>0&&<div className="flex flex-wrap gap-2">
-      <button type="button" onClick={voice.toggle} className="min-h-11 rounded-xl border border-teal-100 px-3 font-semibold">Suara Suku: {voice.enabled?"hidup":"senyap"}</button>
-      {step>=0&&voice.enabled&&voice.urls[voice.last]&&<button type="button" onClick={voice.replay} className="min-h-11 rounded-xl border border-teal-100 px-3 font-semibold">Dengar lagi</button>}
+    {(Object.keys(voice.urls).length>0||step===5)&&<div className="flex flex-wrap gap-2">
+      <button type="button" onClick={()=>{celebration.stop();voice.toggle();}} className="min-h-11 rounded-xl border border-teal-100 px-3 font-semibold">Suara Suku: {voice.enabled?"hidup":"senyap"}</button>
+      {step>=0&&voice.enabled&&voice.urls[voice.last]&&<button type="button" onClick={()=>{celebration.stop();voice.replay();}} className="min-h-11 rounded-xl border border-teal-100 px-3 font-semibold">Dengar lagi</button>}
     </div>}
     </header>
     <div className="sq-tulis-body space-y-4 p-4">
@@ -277,7 +280,7 @@ export default function TulisTwentyJourney({blocks,sukuAudio,preview=true,onCore
     </div>:q&&<>
       <p>{index<5?"Latihan":"Pilihan"} · Soalan {index%5+1} / 5</p>
       {saveError&&<p role="alert">{saveError}</p>}
-      <WritingBox saving={saving} key={"quiz"+index} question={q} onFeedback={result=>feedback(q,result)} onNext={nextAnswer} nextLabel={index===9?"Tamat pengembaraan":"Soalan seterusnya"}/>
+      <WritingBox saving={saving} key={"quiz"+index} question={q} onFeedback={result=>{if(result.correct){voice.stop();celebration.reward(()=>feedback(q,result));}else feedback(q,result);}} onNext={nextAnswer} nextLabel={index===9?"Tamat pengembaraan":"Soalan seterusnya"}/>
     </>)}
     </div>
     <p className="m-4 border-t border-teal-100 pt-3 text-sm text-slate-600">{preview&&"Pratonton sahaja. "}Tulisan di kertas tidak dinilai atau disimpan oleh aplikasi.</p>

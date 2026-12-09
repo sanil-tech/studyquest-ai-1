@@ -27,7 +27,7 @@ export function useTulisVoice(blocks,manifest){
     if(err.name!=="AbortError")F(true);
   });
  };
- return {player,urls,enabled,last,failed,play,toggle:()=>{
+ return {player,urls,enabled,stop,last,failed,play,toggle:()=>{
    if(enabled)stop();
    E(!enabled);
    if(!enabled&&last)play(last,{force:true});

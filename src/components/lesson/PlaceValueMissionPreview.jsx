@@ -1,3 +1,4 @@
+import { PracticeSoundSwitch, useDraftPracticeCelebration } from "@/components/lesson/PracticeCelebration";
 import { RecallCard } from "@/components/lesson/RecallCard";
 import MissionStoryFrame from "@/components/lesson/MissionStoryFrame";
 import SukuTrail from "./SukuTrail";
@@ -32,7 +33,7 @@ function Trays({count, outside}) {
     </div>
   </div>;
 }
-function Prompt({question,next,nextLabel="Seterusnya"}) {
+function Prompt({question,next,nextLabel="Seterusnya",onCorrect}) {
   const [answer,setAnswer]=useState("");
   const correct=answer===question.answer;
   const askPlace=question.kind==="tempat";
@@ -42,7 +43,7 @@ function Prompt({question,next,nextLabel="Seterusnya"}) {
       <Tiles number={question.number} markedPlace={question.place} labels={false}/>
     </div>
     <div className="grid grid-cols-2 gap-2 sm:grid-cols-3" aria-label={askPlace?"Pilih nama tempat":"Pilih nilai"}>
-      {question.options.map(v=><button key={v} type="button" disabled={correct} onClick={()=>setAnswer(v)} className={tile+" "+(answer===v?(correct?"border-emerald-700 bg-emerald-100 text-emerald-950":"border-amber-600 bg-amber-50 text-amber-950"):"border-slate-300 bg-white text-slate-900 hover:bg-slate-50")}>{v}</button>)}
+      {question.options.map(v=><button key={v} type="button" disabled={correct} onClick={()=>{if(correct)return;setAnswer(v);if(v===question.answer)onCorrect?.();}} className={tile+" "+(answer===v?(correct?"border-emerald-700 bg-emerald-100 text-emerald-950":"border-amber-600 bg-amber-50 text-amber-950"):"border-slate-300 bg-white text-slate-900 hover:bg-slate-50")}>{v}</button>)}
     </div>
     {answer&&<p role="status" className="rounded-xl bg-slate-50 px-3 py-2">{correct?`Betul! ${question.feedback}`:question.hint}</p>}
     {correct&&next&&<button className={button} onClick={next}>{nextLabel}</button>}
@@ -94,6 +95,7 @@ export default function PlaceValueMissionPreview({ plan }) {
   const [question,setQuestion]=useState(0);
   const [extra,setExtra]=useState(false);
   const [done,setDone]=useState(false);
+  const celebration=useDraftPracticeCelebration(stage===5&&!done&&question<5?(extra?5:0)+question:null);
   if(!pack)return null;
   const go=()=>setStage(i=>[1,3,4,2,5,5][i]);
   const narrate=[
@@ -139,7 +141,7 @@ export default function PlaceValueMissionPreview({ plan }) {
           </section>
           <p className="mt-3 text-sm">Dalam misi seterusnya, Suku mahu tahu dulang mana yang lebih banyak.</p></div>:
         !activeQuestion?<div className="space-y-3"><p className="font-bold">Lima latihan selesai. Mahu cuba lima soalan pilihan?</p><div className="flex flex-wrap gap-2"><button className={button} onClick={()=>{setExtra(true);setQuestion(0);}}>Cuba soalan pilihan</button><button className={tile+" border-emerald-700"} onClick={()=>setDone(true)}>Tamat misi</button></div></div>:
-        <div className="space-y-3"><p className="text-sm font-bold">{extra?"Pilihan":"Teras"} · Soalan {question+1} daripada 5</p><Prompt key={`${extra}-${question}`} question={activeQuestion} next={()=>extra&&question===4?setDone(true):setQuestion(i=>i+1)} nextLabel={question===4?(extra?"Tamat misi":"Selesai latihan teras"):"Soalan seterusnya"}/></div>
+        <div className="space-y-3"><p className="text-sm font-bold">{extra?"Pilihan":"Teras"} · Soalan {question+1} daripada 5</p><PracticeSoundSwitch celebration={celebration}/><Prompt key={`${extra}-${question}`} question={activeQuestion} onCorrect={celebration.reward} next={()=>extra&&question===4?setDone(true):setQuestion(i=>i+1)} nextLabel={question===4?(extra?"Tamat misi":"Selesai latihan teras"):"Soalan seterusnya"}/></div>
       )}
       <details className="rounded-xl border border-slate-200 bg-white p-3 text-sm">
         <summary className="cursor-pointer font-bold">Pelan AI untuk semakan</summary>

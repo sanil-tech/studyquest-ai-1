@@ -1,3 +1,4 @@
+import { PracticeSoundSwitch, useDraftPracticeCelebration } from "@/components/lesson/PracticeCelebration";
 import { RecallReveal } from "@/components/lesson/RecallCard";
 import MissionStoryFrame from "@/components/lesson/MissionStoryFrame";
 import SukuTrail from "./SukuTrail";
@@ -38,19 +39,20 @@ function NumberLine({line,onNext}){
  <p>{kecil} di sebelah kiri {besar}. Jadi {kecil} kurang daripada {besar}.</p>
  <button className={button} onClick={onNext}>Cuba sendiri</button></div>;
 }
-function Question({q,onNext,next}){
+function Question({q,onNext,next,onCorrect}){
  const [choice,C]=useState(null),ref=useRef(null);
  const right=q.correctIndex===choice;
  useEffect(()=>{if(right)ref.current?.focus();},[right]);
  return <div className="lk-section"><p className="lk-prompt">{q.instruction}</p>
  <div className="lk-baskets"><Quantities n={q.a}/><Quantities n={q.b}/></div>
- <div className="lk-options">{q.options.map((val,i)=><button type="button" key={val} className="lk-option" aria-pressed={i===choice} disabled={right} onClick={()=>C(i)}>{val}</button>)}</div>
+ <div className="lk-options">{q.options.map((val,i)=><button type="button" key={val} className="lk-option" aria-pressed={i===choice} disabled={right} onClick={()=>{if(right)return;C(i);if(i===q.correctIndex)onCorrect?.();}}>{val}</button>)}</div>
  <p role="status">{choice===null?"":right?"Betul! "+q.explanation:q.hint}</p>
  {right&&<button ref={ref} className={button} onClick={onNext}>{next}</button>}</div>;
 }
 export default function LebihKurangJourney({blocks}){
  const [step,S]=useState(-1),[part,P]=useState(0),[index,I]=useState(0),[bonus,B]=useState(false),[done,D]=useState(false),[recall,setRecall]=useState(false),head=useRef(null);
  const [,objective,concept,worked,practice,quiz,takeaway,end]=useMemo(()=>blocks.map(x=>x.content),[blocks]);
+ const celebration=useDraftPracticeCelebration(step===5&&!done?index:null);
  const q=quiz.questions[index];
  const phase=step<1?0:step<4?1:step===4?2:step===6?3:4;
  useEffect(()=>{if(step>=0)head.current?.focus();},[step,part,index,bonus,done]);
@@ -64,7 +66,7 @@ export default function LebihKurangJourney({blocks}){
  {step===3&&<NumberLine line={worked.line} onNext={()=>S(4)}/>}
  {step===4&&<Question q={practice.question} next="Buka kad imbas" onNext={()=>S(6)}/>}
  {step===6&&<RecallReveal prompt="Jika bilangan puluh sama, bahagian mana yang kita bandingkan?" answer="Bandingkan bilangan sa." revealed={recall} onReveal={()=>setRecall(v=>!v)} onNext={()=>S(5)}/>}
- {step===5&&(done?<div className="lk-section"><p role="status">{end.text}</p><p>{takeaway.text}</p><p>{objective.text}</p></div>:index===5&&!bonus?<div className="lk-section"><p>Lima latihan selesai. Kamu boleh tamatkan misi atau cuba lima soalan pilihan.</p><div className="lk-actions"><button className={button} onClick={()=>B(true)}>Cuba 5 soalan pilihan</button><button className="lk-option" onClick={()=>D(true)}>Tamat pengembaraan</button></div></div>:<div className="lk-section"><p>{index<5?"Latihan":"Pilihan"} · Soalan {index%5+1} daripada 5</p><Question key={index} q={q} next={index===4?"Selesai lima latihan":index===9?"Tamat pengembaraan":"Soalan seterusnya"} onNext={()=>index===9?D(true):I(index+1)}/></div>)}
- <p className="lk-foot">Pratonton sahaja. Tiada TP, syiling atau XP. Audio Suku belum dijana.</p>
+ {step===5&&(done?<div className="lk-section"><p role="status">{end.text}</p><p>{takeaway.text}</p><p>{objective.text}</p></div>:index===5&&!bonus?<div className="lk-section"><p>Lima latihan selesai. Kamu boleh tamatkan misi atau cuba lima soalan pilihan.</p><div className="lk-actions"><button className={button} onClick={()=>B(true)}>Cuba 5 soalan pilihan</button><button className="lk-option" onClick={()=>D(true)}>Tamat pengembaraan</button></div></div>:<div className="lk-section"><p>{index<5?"Latihan":"Pilihan"} · Soalan {index%5+1} daripada 5</p><PracticeSoundSwitch celebration={celebration}/><Question key={index} q={q} onCorrect={celebration.reward} next={index===4?"Selesai lima latihan":index===9?"Tamat pengembaraan":"Soalan seterusnya"} onNext={()=>index===9?D(true):I(index+1)}/></div>)}
+ <p className="lk-foot">Pratonton sahaja. Tiada TP, syiling atau XP. Narasi Suku belum dijana.</p>
  </div></section>;
 }

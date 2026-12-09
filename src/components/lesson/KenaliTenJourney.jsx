@@ -1,3 +1,4 @@
+import { usePracticeCelebration } from "@/components/lesson/PracticeCelebration";
 import { RecallReveal } from "@/components/lesson/RecallCard";
 import MissionStoryFrame from "@/components/lesson/MissionStoryFrame";
 import React, { useEffect, useRef, useState } from "react";
@@ -60,6 +61,7 @@ export default function KenaliTenJourney({lesson, isPreview = true, onCoreComple
   const [saveState,setSaveState]=useState("idle");
   const [saveMessage,setSaveMessage]=useState("");
   const [urls,setUrls]=useState({}), [enabled,setEnabled]=useState(true), [last,setLast]=useState(null), [audioError,setAudioError]=useState(false);
+  const celebration=usePracticeCelebration(stage===4&&!result&&!finished?part*5+index:null,enabled);
   const player=useRef(null), title=useRef(null), quizQuestion=useRef(null);
   const cancelAdvance=useRef(null), playTicket=useRef(0), countHold=useRef(null);
   const [countSpeaking,setCountSpeaking]=useState(false);
@@ -132,15 +134,18 @@ export default function KenaliTenJourney({lesson, isPreview = true, onCoreComple
   };
   const nextQuiz=(answer)=>{
     if(answer!==q.correct_index)return;
+    celebration.stop();
     if(part===0)coreAnswers.current[index]=answer;
     if(index===4){setResult(true);play(part===0?"bonus":"finish");if(part===0)void saveCore();return}
     setChoice(null);setIndex(index+1);play("question-"+(part*5+index+1));
   };
   const chooseQuiz=i=>{
+    if(choice===q.correct_index)return;
     setChoice(i);
     if(i!==q.correct_index) {play(q.visual?"practice-retry":"retry");return}
     const canAutoNext=index<4 && Boolean(urls["question-"+(part*5+index+1)]);
-    play("answer-"+(part*5+index),false,canAutoNext ? ()=>nextQuiz(i) : undefined);
+    stopAutoNext();player.current?.pause();
+    celebration.reward(()=>play("answer-"+(part*5+index),false,canAutoNext ? ()=>nextQuiz(i) : undefined));
   };
 
   return <section className={panel+" space-y-4"} aria-label="Pengembaraan Kenali 1 hingga 10">
@@ -148,9 +153,9 @@ export default function KenaliTenJourney({lesson, isPreview = true, onCoreComple
     <div className="flex flex-wrap items-start justify-between gap-3">
       <div><p className="text-sm font-bold uppercase tracking-wide text-teal-800">Kenali 1 hingga 10 · Suku Penyu</p>
         <h2 ref={title} tabIndex={-1} className="mt-1 text-2xl font-extrabold leading-tight sm:text-3xl">{stage<0?"Jom kira guli!":ZERO_STAGES[stage]}</h2></div>
-      {Object.keys(urls).length>0&&<div className="flex flex-wrap gap-2" aria-label="Kawalan suara">
-        <button className={outline} type="button" onClick={()=>{if(enabled){stopAutoNext();player.current?.pause()}setEnabled(!enabled);if(!enabled&&last)play(last,true,undefined,stage===1&&/^(number|total)-/.test(last))}}>Suara: {enabled?"hidup":"senyap"}</button>
-        {enabled&&urls[last]&&<button className={outline} type="button" onClick={()=>play(last,false,undefined,stage===1&&/^(number|total)-/.test(last))}>Dengar lagi</button>}
+      {(Object.keys(urls).length>0||stage===4)&&<div className="flex flex-wrap gap-2" aria-label="Kawalan suara">
+        <button className={outline} type="button" onClick={()=>{if(enabled){celebration.stop();stopAutoNext();player.current?.pause()}setEnabled(!enabled);if(!enabled&&last)play(last,true,undefined,stage===1&&/^(number|total)-/.test(last))}}>Suara: {enabled?"hidup":"senyap"}</button>
+        {enabled&&urls[last]&&<button className={outline} type="button" onClick={()=>{celebration.stop();play(last,false,undefined,stage===1&&/^(number|total)-/.test(last));}}>Dengar lagi</button>}
       </div>}
     </div>
     <SukuTrail stage={Math.max(0,stage)} furthest={Math.max(0,stage)} complete={finished}/>
@@ -201,7 +206,7 @@ export default function KenaliTenJourney({lesson, isPreview = true, onCoreComple
       <h3 className="text-xl font-bold">{part===0?"Lima soalan selesai!":"Laluan Rahsia selesai!"}</h3>
       {part===0&&<p>Mahukah kamu cuba lima soalan lagi? Kamu juga boleh tamat sekarang.</p>}
       <div className="flex flex-wrap gap-2">{part===0&&<button className={outline} onClick={()=>{setPart(1);setIndex(0);setChoice(null);setMarks([]);setResult(false);play("question-5")}}>Cuba Laluan Rahsia</button>}
-        <button className={forward} onClick={()=>{setFinished(true);play("finish")}}>Tamat pengembaraan</button></div>
+        <button className={forward} onClick={()=>{celebration.stop();setFinished(true);play("finish")}}>Tamat pengembaraan</button></div>
     </>:q&&<>
       <p className="font-bold text-teal-900">{part===0?"Latihan":"Laluan Rahsia"} · Soalan {index+1} / 5</p>
       <h3 ref={quizQuestion} tabIndex={-1} className="text-xl font-extrabold">{qc.prompt}</h3>

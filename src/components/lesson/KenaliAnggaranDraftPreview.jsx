@@ -1,3 +1,4 @@
+import { PracticeSoundSwitch, useDraftPracticeCelebration } from "@/components/lesson/PracticeCelebration";
 import { RecallReveal } from "@/components/lesson/RecallCard";
 import MissionStoryFrame from "@/components/lesson/MissionStoryFrame";
 import SukuTrail from "./SukuTrail";
@@ -56,6 +57,7 @@ function Trays({anchors,actual,object,phase="",reveal=false}) {
 export default function KenaliAnggaranDraftPreview(){
   const [stage,S]=useState(0),[step,D]=useState(0),[raw,V]=useState(""),[mark,M]=useState(null),[revealed,R]=useState(false);
   const [card,C]=useState(0),[index,I]=useState(0),[choice,B]=useState(null),[optional,O]=useState(false);
+  const celebration=useDraftPracticeCelebration(stage===5?index:null);
   const focus=useRef(null);
   const phase=stage<2?0:stage===2?1:stage===3?2:stage===4?3:4;
   useEffect(()=>{if(stage>0)focus.current?.focus()},[stage,step,card,index]);
@@ -105,9 +107,9 @@ export default function KenaliAnggaranDraftPreview(){
     {stage===4&&<RecallReveal title={"Kad "+(card+1)+" daripada 3"} prompt={ANGGARAN_FLASH[card].front}
       answer={ANGGARAN_FLASH[card].back} revealed={revealed} onReveal={()=>R(v=>!v)}
       onNext={()=>{R(false);card===2?S(5):C(card+1)}} nextLabel={card===2?"Mula pengukuhan":"Kad seterusnya"}/>}
-    {stage===5&&<section className={panel}><p>{optional?"Soalan pilihan":"Latihan pengukuhan"} {index%5+1} / 5</p><h2 className="text-xl font-bold">{q.stem}</h2>
+    {stage===5&&<section className={panel}><p>{optional?"Soalan pilihan":"Latihan pengukuhan"} {index%5+1} / 5</p><h2 className="text-xl font-bold">{q.stem}</h2><PracticeSoundSwitch celebration={celebration}/>
       {q.visual&&<Trays {...q.visual}/>}
-      <div className="grid gap-2">{q.choices.map((o,i)=><button className={secondary} key={o} type="button" aria-pressed={choice===i} disabled={correct} onClick={()=>B(i)}>{o}</button>)}</div>
+      <div className="grid gap-2">{q.choices.map((o,i)=><button className={secondary} key={o} type="button" aria-pressed={choice===i} disabled={correct} onClick={()=>{if(correct)return;B(i);if(i===q.correct)celebration.reward();}}>{o}</button>)}</div>
       {choice!==null&&<p role="status">{correct?q.feedback:q.hint}</p>}
       {correct&&<button type="button" className={primary} onClick={moveQuestion}>Teruskan</button>}</section>}
     {stage===6&&<section className={panel}><h2 className="text-xl font-bold">Lima soalan selesai</h2><button type="button" className={secondary} onClick={()=>{O(true);I(5);B(null);S(5)}}>Cuba 5 soalan pilihan</button>{" "}<button type="button" className={primary} onClick={()=>S(7)}>Tamat pengembaraan</button></section>}

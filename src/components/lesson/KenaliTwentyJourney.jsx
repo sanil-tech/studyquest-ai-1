@@ -1,3 +1,4 @@
+import { usePracticeCelebration } from "@/components/lesson/PracticeCelebration";
 import { RecallReveal } from "@/components/lesson/RecallCard";
 import React, { useEffect, useRef, useState } from "react";
 import { markTwenty } from "../../../base44/shared/kenaliTwentyLearning.mjs";
@@ -36,6 +37,7 @@ export default function KenaliTwentyJourney({lesson, preview=true, onCoreComplet
   const bridge=get("INTERACTIVE_PRACTICE").bridge;
   const [stage,S]=useState(-1), [index,I]=useState(0), [picked,P]=useState([]), [choice,C]=useState(null), [revealed,R]=useState(false), [finished,F]=useState(false);
   const voice=useTwentyVoice(lesson);
+  const celebration=usePracticeCelebration(stage===5&&!finished&&(index!==5||revealed)?index:null,voice.enabled);
   const coreAnswers=useRef([]), saving=useRef(false);
   const [saveState,setSaveState]=useState("idle");
   const saveCore=async()=>{
@@ -62,9 +64,9 @@ export default function KenaliTwentyJourney({lesson, preview=true, onCoreComplet
     else if(stage===1)voice.play(n===current.number?"total-"+n:"number-"+n,{hold:true});
     else if(n===current.number)voice.play("check");
   };
-  const finish=()=>{F(true);voice.play("finish")};
+  const finish=()=>{celebration.stop();F(true);voice.play("finish")};
   const nextQ=()=>{
-    C(null);
+    celebration.stop();C(null);
     if(index===9){finish();return}
     if(index===4) void saveCore();
     I(index+1);
@@ -74,9 +76,9 @@ export default function KenaliTwentyJourney({lesson, preview=true, onCoreComplet
     <audio ref={voice.player} preload="none" onError={voice.mediaError}/>
     <p className="text-sm font-bold uppercase text-teal-800">Kenali 11 hingga 20 · Suku Penyu</p>
     <h2 ref={heading} tabIndex={-1} className="text-2xl font-extrabold">{stage<0?"Jom susun guli!":ZERO_STAGES[stageTrail[stage]]}</h2>
-    {Object.keys(voice.urls).length>0&&<div className="flex flex-wrap gap-2">
-      <button type="button" className={optStyle} onClick={voice.toggle}>Suara: {voice.enabled?"hidup":"senyap"}</button>
-      {voice.enabled&&voice.urls[voice.last]&&<button type="button" className={optStyle} onClick={voice.replay}>Dengar lagi</button>}
+    {(Object.keys(voice.urls).length>0||stage===5)&&<div className="flex flex-wrap gap-2">
+      <button type="button" className={optStyle} onClick={()=>{celebration.stop();voice.toggle();}}>Suara: {voice.enabled?"hidup":"senyap"}</button>
+      {voice.enabled&&voice.urls[voice.last]&&<button type="button" className={optStyle} onClick={()=>{celebration.stop();voice.replay();}}>Dengar lagi</button>}
     </div>}
     {voice.failed&&<p role="status">Bacaan belum dapat dimainkan. Kamu masih boleh ikut arahan pada kad.</p>}
     <SukuTrail stage={stage<0?0:stageTrail[stage]} furthest={stage<0?0:stageTrail[stage]} complete={finished}/>
@@ -128,10 +130,12 @@ export default function KenaliTwentyJourney({lesson, preview=true, onCoreComplet
       {q.cue&&<p className="text-3xl font-extrabold">{q.cue}</p>}
       {q.visual&&<Trays groups={q.visual} challenge/>}
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">{q.options.map((v,i)=><button key={v} type="button" className={optStyle} disabled={choice===q.correct_index} onClick={()=>{
+        if(choice===q.correct_index)return;
         C(i);const correct=i===q.correct_index;
         if(correct&&index<5)coreAnswers.current[index]=i;
         const auto=correct&&index!==4&&index!==9&&!!voice.urls["question-"+(index+1)];
-        voice.play((correct?"answer-":"hint-")+index,{next:auto?nextQ:undefined});
+        if(!correct){voice.play("hint-"+index);return;}
+        voice.stop();celebration.reward(()=>voice.play("answer-"+index,{next:auto?nextQ:undefined}));
       }}>{v}</button>)}</div>
       {choice!==null&&<p role="status">{choice===q.correct_index?twentySayAnswer(q):"Cuba lagi. "+q.hint}</p>}
       {choice===q.correct_index&&button(index===9?"Tamat pengembaraan":index===4?"Lihat ringkasan":"Soalan seterusnya",nextQ)}
