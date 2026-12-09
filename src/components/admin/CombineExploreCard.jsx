@@ -1,0 +1,49 @@
+import React, { useReducer, useState } from "react";
+import { combineCanReveal, combineExploreReducer, isCombineCounted, startCombineCount } from "@/lib/combineExplore.mjs";
+import { numberWord } from "../../../base44/shared/numberBatchReview.mjs";
+
+const primary = "min-h-11 rounded-xl bg-teal-900 px-4 py-2 font-bold text-white";
+const secondary = "min-h-11 rounded-xl border border-teal-700 bg-white px-4 py-2 font-semibold text-teal-950";
+const sideNames = ["Bekas kiri","Bekas kanan"];
+const numeral = n => n + " · " + numberWord(n);
+
+export default function CombineExploreCard({ pair, showMove = false }) {
+  const [state, dispatch] = useReducer(combineExploreReducer, null, () => startCombineCount(pair, showMove));
+  const [active,setActive] = useState(false);
+  const complete = combineCanReveal(state);
+  const leftDone = isCombineCounted(state,0);
+  const total = state.pair[0] + state.pair[1];
+  const instruction = state.waitingForMove ? "Alih satu snek dari bekas kanan ke bekas kiri."
+    : !active ? "Kita boleh semak dengan membilang satu demi satu."
+    : !leftDone ? "Ketik setiap snek di bekas kiri."
+    : !isCombineCounted(state,1) ? "Sekarang ketik setiap snek di bekas kanan."
+    : state.revealed ? "Kedua-dua bekas sudah dikira." : "Kedua-dua bekas sudah dikira. Lihat jumlahnya.";
+  return <section className="min-w-0 space-y-3" aria-label="Kira snek dalam dua bekas">
+    <p role="status">{instruction}</p>
+    <div className="grid grid-cols-2 gap-2">
+      {state.pair.map((count,side) => {
+        const ready=active&&!state.waitingForMove&&(side===0||leftDone);
+        const marked=state.marks[side];
+        return <fieldset key={side} className={"min-w-0 rounded-xl border-2 p-2 sm:p-3 "+(side===0?"border-amber-600 bg-amber-50":"border-teal-600 bg-teal-50")}>
+          <legend className="max-w-full break-words px-1 font-bold">{sideNames[side]}</legend>
+          <div className="flex flex-wrap gap-1">{Array.from({length:count},(_,i)=>{
+            const rank=marked.indexOf(i);
+            return <button type="button" key={i} className={"flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-amber-900 font-bold text-teal-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 "+(rank>=0?"bg-emerald-200":"bg-amber-300")}
+             aria-label={sideNames[side]+", snek "+(i+1)+(rank>=0?", sudah dikira sebagai "+numberWord(rank+1):"")}
+             aria-pressed={rank>=0} disabled={!ready}
+             onClick={()=>dispatch({type:"mark",side:side===0?"left":"right",id:i})}>{rank>=0?rank+1:<span aria-hidden="true" className="h-5 w-5 rounded-full border border-amber-700 bg-amber-400 shadow-sm"/>}</button>;
+          })}</div>
+          {count===0 && <p className="py-1">Tiada snek. <strong>{numeral(0)}</strong></p>}
+          {active && count>0 && isCombineCounted(state,side) && <p className="pt-2 font-bold" aria-live="polite">{numeral(count)}</p>}
+        </fieldset>;
+      })}
+    </div>
+    {state.waitingForMove ? <button type="button" className={primary} onClick={()=>dispatch({type:"move"})}>Alih satu snek ke kiri</button>
+     : !active ? <button type="button" className={secondary} onClick={()=>setActive(true)}>Kira satu demi satu</button>
+     : complete && !state.revealed ? <button type="button" className={primary} onClick={()=>dispatch({type:"reveal"})}>Lihat jumlah</button> : null}
+    {state.revealed && <div role="status" className="rounded-xl bg-amber-50 p-3">
+      <p className="text-xl font-bold">Jumlah: {numeral(total)}</p>
+      <p>{state.moved ? "Kita alih satu snek. Tiada snek ditambah atau dibuang. Semuanya masih enam." : numberWord(state.pair[0])+" dan "+numberWord(state.pair[1])+" membentuk "+numberWord(total)+"."}</p>
+    </div>}
+  </section>;
+}

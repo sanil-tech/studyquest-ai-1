@@ -11,3 +11,25 @@ test("typed and selected answers are derived without ambiguity",()=>{
  for(const [key,l] of Object.entries(d))l.items.forEach((p,i)=>{const q=makeNumberTask(key,p,i);if(q.choices)assert.equal(q.choices.filter(a=>a===q.answer).length,1);else assert.notEqual(q.cue,q.answer);});
  const copy=structuredClone(d);copy.combine.items[2]={a:6,b:0};assert.equal(validNumberReview(copy),false);
 });
+test("Teroka counts each snack once, gates the reveal, and preserves six after moving one",async()=>{
+ const {startCombineCount,combineExploreReducer:next,combineCanReveal}=await import("../src/lib/combineExplore.mjs");
+ let state=startCombineCount([2,4]);
+ const mark=(side,id)=>state=next(state,{type:"mark",side,id});
+ const before=state;
+ assert.equal(mark("right",0),before);
+ assert.equal(next(state,{type:"reveal"}),state);
+ mark("left",0);const first=state;assert.equal(mark("left",0),first);
+ mark("left",1);[0,1,2,3].forEach(i=>mark("right",i));
+ assert.equal(combineCanReveal(state),true);
+ assert.equal(next(state,{type:"reveal"}).revealed,true);
+ state=startCombineCount([3,3],true);
+ assert.deepEqual(state.pair,[2,4]);
+ assert.equal(mark("left",0).marks[0].length,0);
+ state=next(state,{type:"move"});
+ assert.deepEqual(state.pair,[3,3]);
+ assert.equal(state.pair.reduce((a,b)=>a+b),6);
+ assert.equal(next(state,{type:"move"}),state);
+ state=startCombineCount([0,6]);
+ [0,1,2,3,4,5].forEach(i=>mark("right",i));
+ assert.equal(combineCanReveal(state),true);
+});
