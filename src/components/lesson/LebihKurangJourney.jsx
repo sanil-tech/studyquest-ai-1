@@ -25,7 +25,7 @@ function Pairing({a,b,onNext}){
       <span className="lk-pair-step" data-current={next===side} aria-current={next===side?"step":undefined}><b>{side+1}</b> Bakul {label}</span>
     </React.Fragment>)}
   </div>
-  <p className="lk-pair-direction">{done?"Semua pasangan sudah dibuat.":next===0?"Mula di Bakul A. Ketik benih bergaris biru.":"Sekarang ke Bakul B. Ketik benih bergaris biru."}</p>
+  <p className="lk-pair-direction">{done?"Kita sudah buat "+pairs+" pasangan.":next===0?"Ketik benih bergaris biru di Bakul A.":"Ketik benih bergaris biru di Bakul B."}</p>
   <div className="lk-baskets">{[a,b].map((count,side)=><div className="lk-box" key={side} data-pair-turn={next===side}>
    <h3>Bakul {baskets[side]}</h3><div className="lk-seeds">{seq(count).map(i=>{
     const paired=i<pairs, selected=i<marked[side], available=next===side&&i===marked[side];
@@ -36,12 +36,12 @@ function Pairing({a,b,onNext}){
       aria-pressed={selected}><i aria-hidden="true"/>{paired?<span className="lk-pair-badge" aria-hidden="true">{i+1}</span>:available?<Hand aria-hidden="true" className="lk-pair-hand"/>:selected?<span className="lk-pair-badge lk-pair-pending" aria-hidden="true">{i+1}</span>:null}</button>;
    })}</div></div>)}</div>
   <div className="lk-pair-evidence" role="status">
-    {next===1?<p>Benih A dipilih. Pilih benih B untuk melengkapkan pasangan {pairs+1}.</p>
+    {next===1?<p>Satu benih dari Bakul A sudah dipilih.</p>
      :pairs>0?<p><Check className="inline size-4 align-text-bottom" aria-hidden="true"/> {pairs} daripada {limit} pasangan siap.</p>
      :<p>Dua benih, satu dari setiap bakul, menjadi satu pasangan.</p>}
     {show&&<p>Bakul B ada {b-a} benih tanpa pasangan. Jadi, Bakul B ada lebih banyak benih.</p>}
   </div>
-  {done&&<button type="button" className={button} onClick={show?onNext:()=>S(true)}>{show?"Bandingkan bekalan":"Lihat baki benih"}</button>}
+  {done&&<button type="button" className={button} onClick={show?onNext:()=>S(true)}>{show?"Bandingkan bekalan":"Lihat benih tanpa pasangan"}</button>}
  </div>;
 }
 function Quantities({n,highlight,label}){
@@ -63,17 +63,23 @@ function Quantities({n,highlight,label}){
 function CompareModels({model,second,onNext}){
  const [phase,P]=useState(0),{a,b}=model;
  const highlight=phase&&second?"sa":"puluh";
+ const aTrays=Math.floor(a/10),bTrays=Math.floor(b/10);
  return <div className="lk-section">
-   <p className="lk-prompt">{phase===0?"Bandingkan bilangan dulang penuh.":second?"Dulang penuh sama banyak. Sekarang bandingkan benih di luar dulang.":"Bekalan B ada lebih banyak dulang penuh. Jadi, jumlah benihnya lebih banyak."}</p>
+   <p className="lk-prompt">{phase===0?"Bandingkan dulang penuh dahulu.":second?"Lihat benih di luar dulang.":"Lihat semula bilangan dulang penuh."}</p>
+   <p>Satu dulang penuh ada 10 benih.</p>
    <div className="lk-baskets"><Quantities n={a} label="Bekalan A" highlight={highlight}/><Quantities n={b} label="Bekalan B" highlight={highlight}/></div>
-   {phase===1&&<p className="lk-feedback" role="status">{second?"Bekalan B ada lebih banyak benih di luar. ":""}{b} lebih daripada {a}. {a} kurang daripada {b}.</p>}
-   <button type="button" className={button} onClick={()=>phase?onNext():P(1)}>{phase?(second?"Lihat garis nombor":"Lihat dulang sama banyak"):(second?"Bandingkan benih di luar":"Semak bilangan dulang")}</button>
+   {phase===1&&<div className="lk-feedback space-y-1" role="status">
+     {second?<p>Kedua-dua bekalan ada {aTrays} dulang penuh. Di luar dulang, A ada {a%10} benih dan B ada {b%10} benih.</p>
+       :<><p>A ada {aTrays} dulang penuh. B ada {bTrays} dulang penuh.</p><p>Walaupun A ada lebih banyak benih di luar dulang, B tetap ada lebih banyak benih semuanya.</p></>}
+     <p className="font-bold">{b} lebih daripada {a}. {a} kurang daripada {b}.</p>
+   </div>}
+   <button type="button" className={button} onClick={()=>phase?onNext():P(1)}>{phase?(second?"Lihat garis nombor":"Lihat dulang sama banyak"):(second?"Semak benih di luar":"Semak bilangan dulang")}</button>
  </div>;
 }
 function NumberLine({line,onNext}){
  const {a,b,min,max}=line, kecil=Math.min(a,b), besar=Math.max(a,b);
  return <div className="lk-section">
-  <p className="lk-prompt">Cari {kecil} dan {besar} pada garis nombor.</p>
+  <p className="lk-prompt">Lihat dua nombor yang ditanda.</p>
   <figure className="lk-number-figure" aria-label={"Garis nombor "+min+" hingga "+max}>
    <div className="lk-line" style={{"--ticks":max-min+1}}>
     {seq(max-min+1).map(i=>{const n=min+i;return <span className="lk-tick" data-value={n===kecil?"smaller":n===besar?"larger":undefined} key={n}><b>{n}</b></span>;})}

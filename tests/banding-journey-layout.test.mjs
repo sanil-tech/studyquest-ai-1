@@ -24,3 +24,14 @@ test("child-facing quantity and number comparison gives one correct answer for t
   assert.match(instruction,/^(Pilih nombor|Lengkapkan ayat)/);
  }
 });
+
+test("Teroka separates what to touch, what to compare, and what was learned from the example",()=>{
+ const jsx=file("src/components/lesson/LebihKurangJourney.jsx");
+ assert.match(jsx,/Ketik benih bergaris biru di Bakul A/);
+ assert.match(jsx,/Ketik benih bergaris biru di Bakul B/);
+ assert.match(jsx,/Lihat benih tanpa pasangan/);
+ assert.match(jsx,/Satu dulang penuh ada 10 benih/);
+ assert.match(jsx,/A ada \{aTrays\} dulang penuh\. B ada \{bTrays\} dulang penuh/);
+ assert.match(jsx,/Kedua-dua bekalan ada \{aTrays\} dulang penuh\. Di luar dulang, A ada \{a%10\} benih dan B ada \{b%10\} benih/);
+ assert.match(jsx,/Lihat dua nombor yang ditanda/);
+});
