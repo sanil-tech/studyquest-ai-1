@@ -2,6 +2,8 @@ import React, { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronDown, ClipboardList, Volume2 } from "lucide-react";
 import { ADD_SUB_CHAPTER, ADD_SUB_PROJECTS, ADD_SUB_SOURCES, ADD_SUB_STOPS } from "@/data/kssr/tambahTolakTahun1.mjs";
+import StudyQuestQuestionDiagram from "@/components/StudyQuestQuestionDiagram.jsx";
+import {buildQuestionDiagram} from "@/data/kssr/tambahTolakRajahSoalan.mjs";
 import StudyQuestPreviewTrail from "@/components/StudyQuestPreviewTrail.jsx";
 import StudyQuestMemoryCard from "@/components/StudyQuestMemoryCard.jsx";
 import {ADD_SUB_MEMORY_CARDS} from "@/data/kssr/tambahTolakKadIngat.mjs";
@@ -127,13 +129,13 @@ function Visual({visual,question=false}) {
   return body?<figure className="my-4">{body}</figure>:null;
 }
 
-function Question({question,onCorrect,showAfterCorrect}) {
+function Question({question,onCorrect,showAfterCorrect,topicId}) {
   const [replay,setReplay]=useState(false);
   const [answer,setAnswer]=useState("");
   const done=answer===question.answer;
   return <div>
     <h3 className="text-lg font-extrabold leading-snug text-[#163D2B] sm:text-xl">{question.stem}</h3>
-    <Visual visual={question.proof?.show} question />
+    <StudyQuestQuestionDiagram diagram={buildQuestionDiagram(question,topicId)}/>
     <div className="mt-4 grid gap-2 sm:grid-cols-3">{question.choices.map(choice=>
       <button key={choice} type="button" disabled={done} aria-pressed={answer===choice} className={btn+" min-h-12 break-words text-base "+(answer===choice?(done?"!bg-[#DDF2E2] !border-[#488461] !opacity-100":"!border-amber-500 !bg-amber-50"):"")}
         onClick={()=>{setAnswer(choice); if(choice===question.answer)onCorrect?.();}}>{choice}</button>)}</div>
@@ -271,7 +273,7 @@ export default function AdminAddSubPreview() {
             <div className="mt-3 flex gap-2"><button type="button" className={btn} disabled={example===0} onClick={()=>setExample(n=>n-1)}>Kad sebelumnya</button>
               <button type="button" className={strong} onClick={()=>example+1<topic.worked.length?setExample(n=>n+1):go(2)}>{example+1<topic.worked.length?"Kad seterusnya":"Pergi ke Cuba"}</button></div>
           </div>}
-          {stage===2&&<Question key={topic.id+"-practice"} question={topic.practice}
+          {stage===2&&<Question key={topic.id+"-practice"} question={topic.practice} topicId={topic.id}
             showAfterCorrect={practiceDemo?<AddSubDemonstration steps={practiceDemo} bundleIcon={topic.practice.proof?.show?.icon}/>:null}/>}
           {stage===3&&<StudyQuestMemoryCard card={memory} count={memoryCards.length} index={card} flipped={flip}
             onFlip={()=>{if(flip)window.speechSynthesis?.cancel();else if(memoryAudio)readNote(memory.back,setAudioMessage);setFlip(!flip);}}
@@ -280,7 +282,7 @@ export default function AdminAddSubPreview() {
             visual={<Visual visual={memory.visual}/>}/>}
           {stage===4&&(!complete?<div>
             <p className="mb-2 text-sm font-bold">{bonus?"Bonus pilihan":"Soalan teras"} {quiz+1}/5</p>
-            <Question key={topic.id+"-"+bonus+"-"+quiz} question={activeQ} onCorrect={()=>setCorrect(true)}/>
+            <Question key={topic.id+"-"+bonus+"-"+quiz} question={activeQ} topicId={topic.id} onCorrect={()=>setCorrect(true)}/>
             <button type="button" disabled={!correct} className={strong+" mt-2"} onClick={()=>{setCorrect(false);if(quiz===4)setComplete(true);else setQuiz(n=>n+1);}}>
               {quiz===4?"Selesaikan":"Soalan seterusnya"}<ArrowRight aria-hidden="true" className="size-4" /></button>
           </div>:<article className="overflow-hidden rounded-3xl border border-[#D4E7D6] bg-[#E7F5E7]">
