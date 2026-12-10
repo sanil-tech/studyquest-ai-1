@@ -3,7 +3,8 @@ import { Link, useSearchParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronDown, ClipboardList, Volume2 } from "lucide-react";
 import { ADD_SUB_CHAPTER, ADD_SUB_PROJECTS, ADD_SUB_SOURCES, ADD_SUB_STOPS } from "@/data/kssr/tambahTolakTahun1.mjs";
 import AddSubDemonstration from "@/components/AddSubDemonstration.jsx";
-import {buildAddSubDemo} from "@/data/kssr/tambahTolakDemo.mjs";
+import StudyQuestBundle from "@/components/StudyQuestBundle.jsx";
+import {buildAddSubDemo,buildPencilPlaceIntro,buildPracticeDemo} from "@/data/kssr/tambahTolakDemo.mjs";
 import { ADD_SUB_STORIES } from "@/data/kssr/tambahTolakCeritaTahun1.mjs";
 import { ADD_SUB_STORY_MEDIA } from "@/data/kssr/tambahTolakCeritaMedia.mjs";
 import suku from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
@@ -30,6 +31,9 @@ function Group({n,icon,label,color=""}) {
   </div>;
 }
 function Places({n,icon,label,split=false}) {
+  const packWord=icon==="🌰"?"paket":"ikat";
+  const unit=icon==="🌰"?"biji":icon==="🎀"?"jalur":"batang";
+  const loose=icon==="🌰"?"biji di luar paket":unit+" longgar";
   const [h,t,u]=[Math.floor(n/100),Math.floor(n%100/10)-(split?1:0),n%10+(split?10:0)];
   const ten=t<0 ? t+10 : t; const hundreds=t<0 ? h-1 : h;
   return <div className="space-y-2 rounded-2xl border border-[#DDEADD] bg-white p-3 text-center">
@@ -37,16 +41,16 @@ function Places({n,icon,label,split=false}) {
     <div className={"grid gap-2 "+(hundreds>0?"grid-cols-[.6fr_1fr_1fr]":"grid-cols-2")}>
       {hundreds>0&&<div className="rounded-lg bg-blue-50 p-2"><p className="text-xs font-bold">Ratus</p><p className="text-2xl font-black">{hundreds}</p></div>}
       <div className="rounded-lg bg-[#DDEFE3] p-2"><p className="text-xs font-bold">Puluh</p>
-        <div aria-hidden="true" className="mt-1 flex flex-wrap justify-center gap-1">{Array.from({length:ten},(_,i)=><span className="rounded-md border border-[#A7CBAC] bg-white px-1 text-xs font-bold" key={i}>10</span>)}</div>
-        <p className="mt-1 text-xl font-black">{ten}</p>
+        <div aria-hidden="true" className="mt-1 flex flex-wrap justify-center gap-1">{Array.from({length:ten},(_,i)=><StudyQuestBundle icon={icon} className="h-9 w-12 shrink-0" key={i}/>)}</div>
+        <p className="mt-1 text-sm font-black">{ten===0?"Tiada "+packWord:ten+" "+packWord+" = "+(ten*10)+" "+unit}</p>
       </div>
-      <div className="rounded-lg bg-[#FFF0CB] p-2"><p className="text-xs font-bold">Sa</p><Objects n={u} icon={icon} /><p className="mt-1 text-xl font-black">{u}</p></div>
+      <div className="rounded-lg bg-[#FFF0CB] p-2"><p className="text-xs font-bold">Sa</p><Objects n={u} icon={icon} /><p className="mt-1 text-sm font-black">{u+" "+loose}</p></div>
     </div>
   </div>;
 }
 function Visual({visual,question=false}) {
   if (!visual) return null;
-  const {kind,values:v,icon}=visual;
+  const {kind,values:v,icon,labels}=visual;
   let body;
   if(kind==="groups") body=<div className="flex flex-wrap gap-2">{v.map((n,i)=><Group key={i} n={n} label={v.length===1?"Bilangan asal":"Kumpulan "+(i+1)} icon={icon} color={i%2===1?"bg-[#FFF7DD]":"bg-[#EFF7EF]"} />)}</div>;
   else if(kind==="join") body=<Group n={v[0]+v[1]} label={"Digabungkan: "+v[0]+" dan "+v[1]} icon={icon} color="bg-[#EFF7EF]" />;
@@ -56,7 +60,7 @@ function Visual({visual,question=false}) {
     <p className="text-center text-xs font-bold">Padankan satu dengan satu</p>
     <div className="flex flex-wrap justify-center gap-2">{Array.from({length:v[0]},(_,i)=><div key={i} className={"grid w-10 place-items-center rounded-lg p-1 text-lg "+(i<v[1]?"bg-white":"bg-[#FFEDBD]")}><span>{icon}</span><span className="text-xs">{i<v[1]?"│":" "}</span><span>{i<v[1]?icon:""}</span></div>)}</div>
     <p className="text-center text-sm font-bold">{v[0]-v[1]} tidak berpasangan</p></div>;
-  else if(kind==="places") body=<div className="grid gap-2 sm:grid-cols-2">{v.map((n,i)=><Places key={i} n={n} icon={icon} label={i===0?"Nombor pertama: "+n:"Nombor kedua: "+n} />)}</div>;
+  else if(kind==="places") body=<div className="grid gap-2 sm:grid-cols-2">{v.map((n,i)=><Places key={i} n={n} icon={icon} label={(labels?.[i]||(i===0?"Kumpulan pertama":"Kumpulan kedua"))+": "+n} />)}</div>;
   else if(kind==="trade") body=<div className="grid grid-cols-2 gap-2"><Group n={v[0]} label="Sa sebelum ditukar" icon={icon}/><Places n={v[0]} icon={icon} label="Selepas ditukar"/></div>;
   else if(kind==="regroup") body=<div className="grid gap-2 sm:grid-cols-2"><Places n={v[0]} icon={icon} label="Sebelum buka ikat" /><Places n={v[0]} icon={icon} label="Selepas buka satu ikat" split /></div>;
   else if(kind==="line") {
@@ -90,7 +94,8 @@ function Visual({visual,question=false}) {
   return body?<figure className="my-4">{body}</figure>:null;
 }
 
-function Question({question,onCorrect}) {
+function Question({question,onCorrect,showAfterCorrect}) {
+  const [replay,setReplay]=useState(false);
   const [answer,setAnswer]=useState("");
   const done=answer===question.answer;
   return <div>
@@ -102,6 +107,8 @@ function Question({question,onCorrect}) {
     <p aria-live="polite" className="mt-3 min-h-6 text-sm leading-relaxed">
       {done ? <span className="font-bold text-[#1C6342]">Betul. {question.feedback}</span> : answer ? <span className="text-[#744C13]">Cuba lagi. {question.hint}</span> : "Pilih satu jawapan."}
     </p>
+    {done&&showAfterCorrect&&<button type="button" className={btn+" mt-2"} aria-expanded={replay} onClick={()=>setReplay(v=>!v)}>{replay?"Tutup cara kira":"Lihat cara kira"}</button>}
+    {done&&replay&&showAfterCorrect}
   </div>;
 }
 
@@ -162,7 +169,9 @@ export default function AdminAddSubPreview() {
   }
   useEffect(()=>()=>window.speechSynthesis?.cancel(),[topic.id,stage,example,card,quiz,flip,complete,bonus]);
   const row=topic.worked[example];
-  const demo=stage===1?buildAddSubDemo(row.visual,topic.id):null;
+  const pencilIntro=topic.id==="tambah-mudah"&&example===0;
+  const demo=stage===1?(pencilIntro?buildPencilPlaceIntro():buildAddSubDemo(row.visual,topic.id)):null;
+  const practiceDemo=stage===2?buildPracticeDemo(topic.practice,topic.id):null;
   const activeQ=(bonus?topic.bonus:topic.core)[quiz];
   const script=stage===0?story.opening+" "+story.challenge:stage===1?(example===0?story.bridge+" ":"")+row.say:stage===2?topic.practice.stem:stage===3?topic.cards[card][flip?1:0]:complete?(bonus?"Laluan bonus selesai.":story.closing):activeQ.stem;
   const project=ADD_SUB_PROJECTS.find(p=>p.after===topic.id);
@@ -211,11 +220,17 @@ export default function AdminAddSubPreview() {
           {stage===1&&<div>
             <p className="mb-2 text-sm font-bold">Kad Teroka {example+1}/{topic.worked.length}</p>
             {example===0&&<p className="mb-3 rounded-xl bg-[#EEF6EB] px-3 py-2 text-sm font-bold text-[#245C40]">{story.bridge}</p>}
-            <h3 className="text-xl font-black">{row.title}</h3><p className="mt-2 leading-relaxed">{row.say}</p>{demo?<AddSubDemonstration key={topic.id+example} steps={demo} completeVisual={row.visual.kind==="column"?<Visual visual={row.visual}/>:null}/>:<Visual visual={row.visual}/>}
+            <h3 className="text-xl font-black">{row.title}</h3><p className="mt-2 leading-relaxed">{row.say}</p>{demo?<AddSubDemonstration key={topic.id+example} steps={demo} bundleIcon={row.visual.icon||(topic.id==="tambah-lagi"?"🌰":topic.id==="tolak-lagi"?"🎀":"✏️")} completeVisual={row.visual.kind==="column"?<Visual visual={row.visual}/>:null}/>:<Visual visual={row.visual}/>}
             <div className="mt-3 flex gap-2"><button type="button" className={btn} disabled={example===0} onClick={()=>setExample(n=>n-1)}>Kad sebelumnya</button>
               <button type="button" className={strong} onClick={()=>example+1<topic.worked.length?setExample(n=>n+1):go(2)}>{example+1<topic.worked.length?"Kad seterusnya":"Pergi ke Cuba"}</button></div>
           </div>}
-          {stage===2&&<Question key={topic.id+"-practice"} question={topic.practice}/>}
+          {stage===2&&<Question key={topic.id+"-practice"} question={topic.practice}
+            showAfterCorrect={practiceDemo?<AddSubDemonstration steps={practiceDemo} bundleIcon={topic.practice.proof?.show?.icon}/>:null}/>}
+          {stage===1&&pencilIntro&&<details className="rounded-xl border border-[#DCEEDE] px-3 py-2 text-sm">
+            <summary className="min-h-9 cursor-pointer pt-1 font-bold">Semak kefahaman bersama murid</summary>
+            <p>Guna dua ikat pensel dan tiga pensel longgar yang berlainan daripada contoh. Tanya, “Berapa batang semuanya?” Minta murid bilang sendiri sebelum melihat jawapan.</p>
+            <p className="mt-2 text-[#42624E]">Panduan guru: Dengarkan sama ada murid menghitung 10, 20, 21, 22, 23. Jika murid jawab 5, ulang tunjuk isi satu ikat.</p>
+          </details>}
           {stage===3&&<div className="space-y-3">
             <p className="text-sm font-bold">Kad Ingat {card+1}/{topic.cards.length}</p>
             <div className="rounded-2xl border border-[#DCEEDE] bg-[#F1F7EE] p-4">
@@ -243,7 +258,7 @@ export default function AdminAddSubPreview() {
             </div>
             </div>
           </article>)}
-          {(stage===0||stage===2)&&<button type="button" className={strong} onClick={()=>go(stage+1)}>{stage===0?"Jom Teroka":"Hentian seterusnya"} <ArrowRight aria-hidden="true" className="size-4"/></button>}
+          {(stage===0||stage===2)&&<button type="button" className={strong} onClick={()=>go(stage+1)}>{stage===0?"Jom Teroka":"Pergi ke Ingat"} <ArrowRight aria-hidden="true" className="size-4"/></button>}
           <details className="rounded-2xl border border-[#DCEEDE] px-3 py-2 text-sm">
             <summary className="flex min-h-10 cursor-pointer items-center gap-2 font-bold"><ClipboardList aria-hidden="true" className="size-4"/> Catatan semakan guru <ChevronDown aria-hidden="true" className="ml-auto size-4"/></summary>
             <div className="space-y-2 pb-2">

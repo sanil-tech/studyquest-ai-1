@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from "react";
+import StudyQuestBundle from "@/components/StudyQuestBundle.jsx";
 import { ArrowLeft, ArrowRight, Pause, Play, RotateCcw } from "lucide-react";
 
 const stepButton="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-[#B6D1BE] bg-white px-3 font-bold text-[#1A4D38] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E6845] disabled:opacity-45";
 
-function Tiles({step}) {
+function Tiles({step,bundleIcon}) {
   const {groups,pairs,unpaired}=step;
   const tiles=groups.flatMap((g,row)=>g.tokens.map((token,i)=>({token,row,i})));
   return <svg viewBox={"0 0 468 "+(groups.length*64+4)} className="block w-full" role="img"
@@ -16,8 +17,8 @@ function Tiles({step}) {
     {typeof pairs==="number"&&Array.from({length:pairs},(_,i)=><line key={i} x1={25+i*28} x2={25+i*28} y1="53" y2="95" stroke="#17734F" strokeWidth="3" strokeDasharray="4 4"/>)}
     {tiles.map(({token,row,i})=><g key={token.id} style={{transform:"translate("+(25+i*28)+"px,"+(43+row*64)+"px)"}}
       className="motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out">
-      {token.value===10?<><rect x="-12" y="-12" width="24" height="24" rx="5" fill="#23694A"/>
-        <text y="4" textAnchor="middle" fontSize="12" fill="white" fontWeight="800">10</text></>:
+      {token.value===10?<><StudyQuestBundle icon={bundleIcon} x={-13} y={-13} width={26} height={19}/>
+        <text y="15" textAnchor="middle" fontSize="10" fill="#164531" fontWeight="800">10</text></>:
         <>{unpaired&&row===0&&i>=pairs&&<circle r="13" fill="#FFE092" stroke="#6B4717"/>}
           <text y="7" textAnchor="middle" fontSize="19">{token.icon}</text></>}
     </g>)}
@@ -49,7 +50,7 @@ function JumpPath({step}) {
   </div>;
 }
 
-export default function AddSubDemonstration({steps,completeVisual}) {
+export default function AddSubDemonstration({steps,completeVisual,bundleIcon}) {
   const [index,setIndex]=useState(0);
   const [playing,setPlaying]=useState(false);
   const last=steps.length-1, step=steps[index];
@@ -69,7 +70,7 @@ export default function AddSubDemonstration({steps,completeVisual}) {
     </div>
     <div className="mt-2"><div aria-live="polite" aria-atomic="true">
       <p className="min-h-[2.75rem] text-base font-bold leading-snug text-[#19472F]">{step.lead}</p>
-      {step.path?<JumpPath step={step}/>:<Tiles step={step}/>}
+      {step.path?<JumpPath step={step}/>:<Tiles step={step} bundleIcon={bundleIcon}/>}
       {step.eq&&<p className="mt-2 rounded-lg bg-[#DBEFE0] py-2 text-center text-xl font-black tabular-nums">{step.eq}</p>}
     </div></div>
     {index===last&&completeVisual}

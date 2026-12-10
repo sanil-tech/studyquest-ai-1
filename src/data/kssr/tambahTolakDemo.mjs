@@ -93,3 +93,36 @@ export function buildAddSubDemo(visual,topicId) {
   }
   return steps?.length>1?steps:null;
 }
+
+/** Explore 10 as a physical group, then build 24 and 13 separately. */
+export function buildPencilPlaceIntro(){
+  const ten=seq(10,"b","✏️");
+  const p=packs(2,"aina");
+  const loose=seq(4,"aina-sa","✏️");
+  const adamP=packs(1,"adam");
+  const adamS=seq(3,"adam-sa","✏️");
+  return [
+    frame("Bilang 10 pensel. Ini semua pensel yang sama.",[group("Pensel sebelum diikat",ten)]),
+    frame("Ikat 10 pensel. Satu ikat ada 10 batang. Ini satu puluh.",[group("Satu ikat · 10 batang",packs(1,"ikat"))]),
+    frame("Lihat dua ikat Aina. Bilang ikut sepuluh: 10, 20.",[group("Aina · dua ikat",p)]),
+    frame("Sambung bilang empat batang longgar: 21, 22, 23, 24.",[group("Aina · dua ikat",p),group("Aina · empat batang longgar",loose)],"20 + 4 = 24"),
+    frame("Sekarang giliran Adam. Bilang: 10, 11, 12, 13.",[group("Adam · satu ikat",adamP),group("Adam · tiga batang longgar",adamS)],"10 + 3 = 13"),
+  ];
+}
+
+export function buildPracticeDemo(question,topicId){
+  const proof=question.proof;
+  if(!proof||proof.blank)return null;
+  if(proof.show?.kind==="line")return buildAddSubDemo(proof.show,topicId);
+  const [a,b]=proof.values;
+  if(proof.mode==="+"&&proof.show?.kind==="groups")return buildAddSubDemo({kind:"join",values:[a,b],icon:proof.show.icon},topicId);
+  if(proof.mode==="−"&&proof.show?.kind==="start")return buildAddSubDemo({kind:"remove",values:[a,b],icon:proof.show.icon},topicId);
+  if(proof.show?.kind==="places"&&(proof.mode==="+"||proof.mode==="−")){
+    return buildAddSubDemo({kind:"column",values:[a,proof.mode,b,Number(question.answer)],icon:proof.show.icon},topicId);
+  }
+  if(topicId==="selesaikan"&&proof.mode==="−"){
+    // Jump back to the nearest ten, then subtract the rest.
+    return buildAddSubDemo({kind:"line",values:[a,a-a%10,a-b]},topicId);
+  }
+  return null;
+}
