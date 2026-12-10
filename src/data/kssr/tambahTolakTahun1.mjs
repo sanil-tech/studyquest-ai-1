@@ -25,13 +25,13 @@ const missing=(a,b,op,stem=null,mode="term")=>{
 const repeated=(unit,n)=> {
   const values=Array(n).fill(unit);
   return Q(n+" kumpulan. Setiap kumpulan ada "+unit+" benda. Berapakah jumlah?",unit*n,[unit*(n-1),unit*(n+1)],
-    "Tambah sekali untuk setiap kumpulan. Saiz setiap kumpulan mesti sama.",values.join(" + ")+" = "+(unit*n)+".",{mode:"repeat+",values});
+    "Tambah isi satu kumpulan pada satu masa.",values.join(" + ")+" = "+(unit*n)+".",{mode:"repeat+",values});
 };
 const successive=(start,unit,n)=> {
   const values=[start,...Array(n).fill(unit)];
   const result=start-unit*n;
   return Q(start+" benda. Ambil "+unit+" setiap kali. Selepas "+n+" kali, berapakah baki?",result,
-    [result+unit,result+1],"Buat satu tolakan bagi setiap kali pengambilan.",values.join(" − ")+" = "+result+".",{mode:"repeat−",values});
+    [result+unit,result+1],"Ambil "+unit+" setiap kali. Berhenti selepas "+n+" kali.",values.join(" − ")+" = "+result+".",{mode:"repeat−",values});
 };
 const pick=(stem,answer,choices,hint,feedback)=>Q(stem,answer,choices,hint,feedback);
 const chooseOperation = (stem,operation,hint) => pick(stem,operation,operation==="Tambah"?["Tolak","Tiada perubahan"]:["Tambah","Tiada perubahan"],hint,
@@ -63,26 +63,26 @@ const notes=[
   W("Cari satu lagi cara","Baca, ‘Lima tambah lima sama dengan sepuluh.’ Tadi enam tambah empat juga sepuluh. Nombornya lain, tetapi jumlahnya sama.",V("equation",[5,"+",5,10])),
  ],
  practice:add(8,3,"Mula pada lapan. Lompat tiga langkah ke depan. Berhenti di mana?","Jangan kira lapan sebagai lompatan pertama.",V("line",[8,9,10,11])),
- cards:[["Apabila tambah, ke arah mana kita bergerak?","Ke hadapan, menuju nombor lebih besar jika menambah lebih daripada sifar."],["Jika tambah sifar, perlu melompat?","Tidak. Kita kekal di tempat mula."],["7 + 3 dan 6 + 4. Adakah jumlah sama?","Ya, kedua-duanya sepuluh."]],
+ cards:[["Apabila tambah, ke arah mana kita bergerak?","Maju ke nombor lebih besar. Jika tambah sifar, kekal di tempat mula."],["Jika tambah sifar, perlu melompat?","Tidak. Kita kekal di tempat mula."],["7 + 3 dan 6 + 4. Adakah jumlah sama?","Ya, kedua-duanya sepuluh."]],
  core:[add(4,3),add(5,4),add(7,5),add(6,0),add(9,6)],
  bonus:[add(9,9),add(8,8),add(9,7),missing(7,3,"+"),add(8,9)],
  ending:"Tepat! Adam sampai di penanda sepuluh. Dia boleh berhenti di tempat yang betul.",
- reflection:"Saya boleh tambah dalam lingkungan fakta asas dengan melompat atau menggunakan pasangan nombor."
+ reflection:"Saya boleh tambah dengan melompat ke hadapan."
 },{
  id:"tambah-mudah", title:"Tambah Mudah", pages:"63–67",dskp:["2.2.2"],alignment:["2.2.2"],
  place:"Kaunter alat tulis",mission:"Aina ada dua puluh empat batang pensel. Adam bawa tiga belas batang. Suku perlukan jumlah untuk label kotak kelas.",
  art:"Aina di kaunter alat tulis dengan label kosong; bungkusan dan batang dikira hanya pada papan nilai tempat.",
  worked:[
-  W("Lihat ikat dan batang longgar","Satu ikat ada sepuluh pensel. Aina ada dua ikat dan empat pensel longgar. Adam ada satu ikat dan tiga pensel longgar.",V("places",[24,13],"✏️")),
+  W("Lihat ikat dan batang longgar","Bilang sepuluh pensel. Lihat pensel itu diikat. Selepas itu, ikut cara Suku membilang pensel Aina dan Adam.",V("places",[24,13],"✏️")),
   W("Gabungkan pensel longgar","Satukan empat dan tiga pensel longgar. Bilang semuanya. Ada tujuh batang. Ini ruang sa.",V("join",[4,3],"✏️")),
   W("Gabungkan ikat puluh","Satukan dua ikat dengan satu ikat. Ada tiga ikat, iaitu tiga puluh. Dengan tujuh pensel longgar, jumlahnya tiga puluh tujuh.",V("column",[24,"+",13,37])),
  ],
- practice:add(21,16,"Aina ada 21 pensel. Adam bawa 16 lagi. Berapa jumlah pensel?","Tambah digit sa dahulu. Kemudian tambah puluh.",V("places",[21,16],"✏️")),
- cards:[["Mengapa digit mesti sejajar?","Supaya puluh ditambah dengan puluh dan sa dengan sa."],["Tujuh batang cukup untuk satu ikat puluh?","Belum. Satu ikat perlukan sepuluh batang."],["4 puluh dan 3 sa jadi nombor apa?","Empat puluh tiga."]],
+ practice:add(21,16,"Aina ada 21 pensel. Adam bawa 16 lagi. Berapa jumlah pensel?","Bilang semua pensel longgar dahulu.",V("places",[21,16],"✏️")),
+ cards:[["Yang mana kita satukan dahulu: batang longgar atau ikat?","Batang longgar dahulu. Kemudian satukan ikat."],["Tujuh batang cukup untuk satu ikat puluh?","Belum. Satu ikat perlukan sepuluh batang."],["Empat ikat pensel dan tiga batang longgar. Berapa batang semuanya?","Empat puluh tiga."]],
  core:[add(22,15),add(30,7),add(42,20),add(31,26),add(80,9)],
  bonus:[add(41,18),add(50,34),add(27,12),add(63,25),missing(32,16,"+")],
  ending:"Kotak kelas sudah berlabel tiga puluh tujuh. Aina dan Adam boleh hantar pensel ke kelas.",
- reflection:"Saya boleh menambah sa dengan sa dan puluh dengan puluh tanpa kumpul semula."
+ reflection:"Saya boleh tambah batang longgar dengan batang longgar, dan ikat dengan ikat."
 },{
  id:"tambah-lagi",title:"Tambah Lagi",pages:"68–73",dskp:["2.2.2"],alignment:["2.2.2"],
  place:"Bengkel benih",mission:"Suku ada dua puluh tujuh biji benih. Aina bawa lapan biji lagi. Bantu ikat setiap sepuluh biji ke dalam satu paket dan tulis jumlahnya.",
@@ -92,12 +92,12 @@ const notes=[
   W("Isi satu paket","Asingkan sepuluh daripada lima belas biji. Masukkan sepuluh biji itu ke dalam satu paket. Masih ada lima biji di luar.",V("trade",[15],"🌰")),
   W("Bilang hasilnya","Dua paket tadi dan satu paket baharu jadi tiga paket. Tiga paket bermaksud tiga puluh. Dengan lima biji longgar, jumlahnya tiga puluh lima.",V("column",[27,"+",8,35])),
  ],
- practice:add(36,7,"Ada 36 biji benih dan 7 biji lagi. Berapakah jumlah?","Jika sa mencapai sepuluh, tukar sepuluh sa dengan satu puluh.",V("places",[36,7],"🌰")),
- cards:[["10 sa boleh ditukar dengan apa?","Satu puluh."],["13 sa selepas kumpul semula?","Satu puluh dan tiga sa."],["Adakah bilangan benih berubah apabila diikat?","Tidak. Susunannya sahaja berubah."]],
+ practice:add(36,7,"Ada 36 biji benih dan 7 biji lagi. Berapakah jumlah?","Bilang benih di luar paket. Jika ada cukup sepuluh, isi satu paket.",V("places",[36,7],"🌰")),
+ cards:[["Sepuluh biji benih boleh mengisi berapa paket penuh?","Satu puluh."],["Ada 13 biji benih. Selepas isi satu paket, berapa biji di luar?","Tiga biji di luar. Sepuluh biji ada dalam paket."],["Adakah bilangan benih berubah apabila diikat?","Tidak. Susunannya sahaja berubah."]],
  core:[add(18,5),add(24,8),add(46,9),add(28,17),add(67,16)],
  bonus:[add(47,15),add(29,33),add(38,28),add(52,38),add(76,24)],
  ending:"Label tiga puluh lima sudah dipasang. Ada tiga paket puluh dan lima biji benih di luar paket.",
- reflection:"Saya boleh kumpulkan sepuluh sa menjadi satu puluh ketika menambah."
+ reflection:"Saya boleh masukkan sepuluh biji benih ke dalam satu paket."
 },{
  id:"kenali-tolak",title:"Kenali Tolak",pages:"74–78",dskp:["2.1.1","2.1.2","2.1.3"],alignment:["2.1.1","2.1.2"],
  place:"Bekal di pondok",mission:"Ada tujuh biskut untuk bekal. Adam mengambil tiga biskut. Bantu Suku tulis berapa biskut yang masih ada.",
@@ -113,7 +113,7 @@ const notes=[
  core:[sub(5,2,"Ada lima biskut. Dua diambil. Berapakah baki?",null,V("start",[5,2],"🍪")),symbol("Pilih simbol untuk ayat matematik apabila biskut dikeluarkan.","−",["+","="],"Ada benda diambil daripada kumpulan awal.","Tanda − dibaca tolak."),sub(8,3),sub(4,4,"Suku ada 4 biskut. Dia beri semua 4 biskut kepada Adam. Berapa biskut Suku yang tinggal?"),sub(9,6,"Aina ada 9 pelekat. Adam ada 6 pelekat. Berapa lebihnya pelekat Aina?","Padankan satu pelekat Aina dengan satu pelekat Adam.")],
  bonus:[sub(10,3),sub(8,2),sub(6,0),sub(7,4),sub(9,5)],
  ending:"Baki empat biskut sudah dilabel. Suku tahu berapa bekal yang tinggal di pondok.",
- reflection:"Saya boleh menggunakan tolak untuk mencari baki atau beza dalam situasi mudah."
+ reflection:"Saya boleh bilang yang tinggal selepas sebahagian diambil."
 },{
  id:"tolak-cepat",title:"Tolak Cepat",pages:"80–81",dskp:["2.3.1"],alignment:["2.3.1"],
  place:"Jambatan nombor",mission:"Suku berada di penanda tiga belas. Dia perlu berundur lima langkah untuk sampai ke tanda tempat berkumpul.",
@@ -124,11 +124,11 @@ const notes=[
   W("Semak dengan tambah","Mula di 8 dan tambah lima. Kita sampai semula di 13. Jadi, 13 tolak 5 ialah 8.",V("equation",[8,"+",5,13])),
  ],
  practice:sub(12,4,"Dari dua belas, undur empat langkah. Berhenti di mana?","Jangan kira dua belas sebagai satu lompatan.",V("line",[12,11,10,9,8])),
- cards:[["Operasi tolak bergerak ke arah mana pada garis nombor?","Ke belakang, jika menolak lebih daripada sifar."],["10 − 0?","Sepuluh. Tiada perubahan."],["Bagaimana semak 14 − 6 = 8?","Tambah kembali: 8 + 6 = 14."]],
+ cards:[["Operasi tolak bergerak ke arah mana pada garis nombor?","Undur ke nombor lebih kecil. Jika tolak sifar, kekal di tempat mula."],["10 − 0?","Sepuluh. Tiada perubahan."],["Bagaimana semak 14 − 6 = 8?","Tambah kembali: 8 + 6 = 14."]],
  core:[sub(11,3),sub(9,4),sub(14,7),sub(16,8),sub(15,6)],
  bonus:[sub(17,9),sub(18,9),sub(13,6),sub(12,7),missing(14,5,"−")],
  ending:"Suku tiba di penanda lapan, tempat semua rakan sedang menunggu.",
- reflection:"Saya boleh menolak fakta asas dengan mengundur dan menyemak menggunakan tambah."
+ reflection:"Saya boleh tolak dengan mengundur pada garis nombor."
 },{
  id:"tolak-mudah",title:"Tolak Mudah",pages:"82–87",dskp:["2.3.2"],alignment:["2.3.2"],
  place:"Stor sekolah",mission:"Stor ada empat puluh enam batang pensel. Aina perlu hantar dua puluh tiga batang ke kelas sebelah. Berapakah baki di stor?",
@@ -138,12 +138,12 @@ const notes=[
   W("Ambil pensel longgar","Ambil tiga daripada enam pensel longgar. Tinggal tiga. Enam cukup untuk diambil tiga, jadi kita tidak perlu membuka ikat.",V("remove",[6,3],"✏️")),
   W("Ambil ikat puluh","Ambil dua daripada empat ikat. Tinggal dua ikat. Dua ikat bernilai dua puluh. Dengan tiga pensel longgar, baki ialah dua puluh tiga.",V("column",[46,"−",23,23])),
  ],
- practice:sub(57,24,"Ada 57 pensel. 24 dibawa ke kelas. Berapakah baki?","Tolak empat sa daripada tujuh sa; tolak dua puluh daripada lima puluh.",V("places",[57,24],"✏️")),
- cards:[["Dalam 54 − 12, digit manakah ditolak daripada 4 sa?","Dua sa."],["Perlu buka ikat jika sa asal cukup?","Tidak."],["3 puluh dan 6 sa jadi nombor apa?","Tiga puluh enam."]],
+ practice:sub(57,24,"Ada 57 pensel. 24 dibawa ke kelas. Berapakah baki?","Ambil empat pensel longgar dahulu.",V("places",[57,24],"✏️")),
+ cards:[["Dalam 54 tolak 12, berapa pensel longgar yang kita ambil?","Dua sa."],["Cukup pensel longgar untuk diambil. Perlu buka ikat?","Tidak."],["Tiga ikat pensel dan enam batang longgar. Berapa batang semuanya?","Tiga puluh enam."]],
  core:[sub(34,12),sub(69,45),sub(76,20),sub(85,31),sub(47,5)],
  bonus:[sub(67,36),sub(99,48),sub(55,22),sub(82,40),missing(76,23,"−")],
  ending:"Aina sudah hantar pensel. Kotak di stor kini berlabel baki dua puluh tiga.",
- reflection:"Saya boleh menolak sa daripada sa dan puluh daripada puluh tanpa kumpul semula."
+ reflection:"Saya boleh ambil batang longgar dan ikat secara berasingan."
 },{
  id:"tolak-lagi",title:"Tolak Lagi",pages:"88–92",dskp:["2.3.2"],alignment:["2.3.2"],
  place:"Kotak reben",mission:"Suku ada empat puluh dua jalur reben. Aina perlukan tujuh jalur. Dua jalur longgar tidak mencukupi. Bantu buka satu ikat.",
@@ -153,12 +153,12 @@ const notes=[
   W("Buka satu ikat","Buka satu daripada empat ikat. Tiga ikat masih tertutup. Sepuluh jalur daripada ikat tadi bersama dua jalur longgar menjadi dua belas.",V("regroup",[42],"🎀")),
   W("Ambil tujuh jalur","Ambil tujuh daripada dua belas jalur. Tinggal lima. Dengan tiga ikat puluh, baki ialah tiga puluh lima.",V("column",[42,"−",7,35])),
  ],
- practice:sub(53,8,"Ada 53 reben. Aina ambil 8. Berapakah baki?","Buka satu ikat puluh dahulu. Tiga sa menjadi tiga belas sa.",V("places",[53,8],"🎀")),
- cards:[["Satu puluh bersamaan berapa sa?","Sepuluh sa."],["40 boleh ditulis sebagai 3 puluh dan berapa sa?","Sepuluh sa."],["Selepas buka satu ikat, jumlah asal berubah?","Tidak. Nilai asal sama, susunannya sahaja berubah."]],
+ practice:sub(53,8,"Ada 53 reben. Aina ambil 8. Berapakah baki?","Jalur longgar tidak cukup. Lihat satu ikat yang boleh dibuka.",V("places",[53,8],"🎀")),
+ cards:[["Satu puluh bersamaan berapa sa?","Sepuluh sa."],["Empat ikat reben. Jika satu ikat dibuka, berapa jalur longgar?","Sepuluh sa."],["Selepas buka satu ikat, jumlah asal berubah?","Tidak. Nilai asal sama, susunannya sahaja berubah."]],
  core:[sub(21,6),sub(30,4),sub(52,17),sub(73,28),sub(81,36)],
  bonus:[sub(60,25),sub(91,54),sub(70,29),sub(82,19),sub(100,46)],
  ending:"Aina dapat tujuh jalur untuk hiasan. Suku tampal label tiga puluh lima pada kotak baki.",
- reflection:"Saya boleh membuka satu puluh menjadi sepuluh sa sebelum menolak."
+ reflection:"Saya boleh buka satu ikat apabila jalur longgar tidak cukup."
 },
 {
  id:"cerita-tambah-tolak",title:"Cerita Tambah dan Tolak",pages:"93–96",dskp:["2.4.1"],alignment:["2.2.2","2.3.2"],
@@ -172,15 +172,15 @@ const notes=[
  practice:pick("Manakah cerita untuk 4 + 3?", "Empat boneka di pentas. Tiga lagi datang.", ["Empat boneka di pentas. Tiga keluar.","Tiga boneka di pentas. Empat keluar."],"Tanda tambah bermakna dua kumpulan menjadi satu.","Empat yang asal dan tiga yang datang bergabung."),
  cards:[["Apa yang perlu ada dalam cerita?","Siapa atau apa, bilangan mula dan apa yang berlaku."],["Apabila watak keluar, apa yang boleh kita tanya?","Berapa yang masih tinggal?"],["Perkataan 'beri' mesti bermaksud tolak?","Tidak. Jika kita yang menerima, bilangan kita bertambah."]],
  core:[
-  chooseOperation("Aina ada enam boneka. Adam beri dua lagi kepada Aina. Pilih operasi untuk jumlah Aina.","Tambah","Aina menerima dua lagi."),
-  chooseOperation("Adam ada tujuh boneka. Adam beri tiga kepada Aina. Pilih operasi untuk baki Adam.","Tolak","Tiga berpindah keluar daripada kumpulan Adam."),
+  chooseOperation("Aina ada enam boneka. Adam beri dua lagi kepada Aina. Pilih tambah atau tolak untuk mencari jumlah Aina.","Tambah","Aina menerima dua lagi."),
+  chooseOperation("Adam ada tujuh boneka. Adam beri tiga kepada Aina. Pilih tambah atau tolak untuk mencari baki Adam.","Tolak","Tiga berpindah keluar daripada kumpulan Adam."),
   pick("Pilih cerita yang sepadan dengan 8 − 3.","Lapan bendera dipasang. Tiga diturunkan.",["Lapan bendera dipasang. Tiga lagi dipasang.","Ada tiga bendera. Lapan lagi dipasang."],"Cari cerita yang bermula dengan lapan dan berkurang tiga.","Tiga bendera tidak lagi berada pada tiang."),
   pick("Ada 2 boneka merah dan 5 boneka biru. Pilih ayat matematik untuk jumlahnya.", "2 + 5 = 7",["5 − 2 = 3","2 + 5 = 5"],"Gabungkan dua kumpulan.","Dua ditambah lima menjadi tujuh."),
   pick("Ada 6 boneka. Dua boneka dibawa keluar. Pilih soalan yang sesuai.", "Berapa boneka tinggal?",["Berapa warna langsir?","Berapa boneka datang?"],"Cerita menyatakan ada boneka keluar.","Kita bertanya tentang baki.")
  ],
  bonus:[
-  chooseOperation("Aina ada 12 pelekat. Dia menerima 4 lagi. Operasi untuk jumlah Aina?","Tambah","Lihat apa yang berlaku kepada pelekat Aina."),
-  chooseOperation("Aina ada 14 pelekat dan Mira ada 9. Operasi untuk cari beza?","Tolak","Cari lebihan selepas dipadankan."),
+  chooseOperation("Aina ada 12 pelekat. Dia menerima 4 lagi. Untuk mencari jumlah Aina, tambah atau tolak?","Tambah","Lihat apa yang berlaku kepada pelekat Aina."),
+  chooseOperation("Aina ada 14 pelekat dan Mira ada 9. Untuk mencari beza, tambah atau tolak?","Tolak","Cari lebihan selepas dipadankan."),
   pick("Pilih cerita yang sepadan dengan 10 − 4.","Ada sepuluh. Empat dikeluarkan.",["Ada empat. Sepuluh ditambah.","Ada sepuluh. Empat ditambah."],"Ayat bermula dengan sepuluh.","Bilangan asal sepuluh, kemudian berkurang empat."),
   add(12,5,"Ada 12 topi di kiri pentas. Ada 5 topi di kanan. Berapa jumlah topi?"),
   sub(19,6,"Ada 19 tiket. Enam diberikan kepada rakan. Berapakah baki tiket?")
@@ -197,7 +197,7 @@ const notes=[
   W("Undur dalam dua bahagian","Mula di 25. Undur lima langkah hingga 20. Daripada sembilan langkah, kita masih perlu undur empat. Undur empat lagi hingga 16.",V("line",[25,20,16])),
   W("Semak jawapan","Tambah enam belas buku yang tinggal dengan sembilan buku yang dihantar. Kita dapat dua puluh lima, sama seperti bilangan asal.",V("equation",[16,"+",9,25])),
  ],
- practice:sub(33,6,"Ada 33 buku. 6 dihantar. Berapakah baki buku?","Cari apa yang diketahui dan ditanya. Tolak buku yang dihantar daripada jumlah asal."),
+ practice:sub(33,6,"Ada 33 buku. 6 dihantar. Berapakah baki buku?","Bayangkan buku yang dihantar keluar. Soalan meminta buku yang masih ada."),
  cards:[["Apa yang kita lihat dahulu?","Baca cerita. Cari nombor yang diberi dan perkara yang ditanya."],["Jika dua kumpulan digabungkan?","Cari jumlah dengan tambah."],["Cara semak jawapan baki?","Tambah kembali baki dengan bilangan yang diambil."],["Perkataan lebih banyak selalu memerlukan tambah?","Tidak. Jika soalan tanya berapa lebih, cari beza dengan tolak."]],
  core:[
   add(18,14,"Dua rak ada 18 dan 14 buku. Berapakah jumlah buku?"),
@@ -225,12 +225,12 @@ const notes=[
   W("Baca ayat tambah berulang","Baca, ‘Dua tambah dua tambah dua sama dengan enam.’ Kita sebut dua sebanyak tiga kali kerana ada tiga pek.",V("repeat",["+",2,2,2])),
  ],
  practice:repeated(5,2),
- cards:[["Jika ada tiga kumpulan, berapa kali tulis saiz kumpulan?","Tiga kali."],["Apabila kumpulan tak sama banyak, masih tambah berulang?","Tidak untuk contoh ini. Tambah berulang menggunakan saiz kumpulan yang sama."],["2 + 2 + 2 menunjukkan apa?","Tiga kumpulan, setiap satu ada dua."]],
+ cards:[["Ada tiga pek dengan isi yang sama. Berapa kali kita tambah isi satu pek?","Tiga kali."],["Bolehkah kita tulis nombor yang sama jika isi setiap pek berbeza?","Tidak. Nombor yang ditambah berulang mesti sama."],["2 + 2 + 2 menunjukkan apa?","Tiga kumpulan, setiap satu ada dua."]],
  core:[repeated(2,4),repeated(5,3),repeated(10,2),repeated(2,5),pick("Pilih ayat matematik untuk empat kumpulan, setiap kumpulan ada lima.", "5 + 5 + 5 + 5 = 20",["4 + 4 + 4 + 4 + 4 = 20","5 + 5 + 5 = 15"],"Tulis lima sekali untuk setiap kumpulan.","Empat sebutan lima, satu bagi setiap kumpulan.")],
  bonus:[repeated(5,4),repeated(10,4),repeated(2,6),repeated(4,3),repeated(4,5)],
  extension:"Empat-empat muncul dalam DSKP asal dan buku teks. Dalam pratonton ini ia pengayaan pilihan, bukan syarat mengikut Penjajaran Edisi 3.",
  ending:"Enam pelekat sudah siap dibahagikan ke dalam tiga pek, dua pelekat bagi setiap pek.",
- reflection:"Saya boleh tulis satu sebutan tambah bagi setiap kumpulan yang sama banyak."
+ reflection:"Saya boleh tambah isi pek yang sama banyak."
 },{
  id:"tolak-berturut",title:"Tolak Berturut-turut",pages:"111–113",dskp:["2.6.1"],alignment:["2.5.1"],
  place:"Meja hidang",mission:"Suku ada enam kek cawan. Dia mahu isi tiga piring dengan dua kek cawan setiap piring. Bantu isi piring dan pastikan tiada kek cawan tertinggal.",
@@ -241,12 +241,12 @@ const notes=[
   W("Baca ayat tolak berturut-turut","Baca, ‘Enam tolak dua, tolak dua, tolak dua, sama dengan sifar.’ Tiga kali kita ambil, dua kek cawan setiap kali.",V("repeat",["−",6,2,2,2])),
  ],
  practice:successive(15,5,2),
- cards:[["Yang berulang itu nombor asal atau jumlah diambil?","Jumlah diambil setiap kali."],["10 − 5 − 5 ada berapa kali pengambilan?","Dua kali."],["Perlu berhenti jika baki kurang daripada saiz kumpulan?","Ya. Dari baki itu kita tidak boleh ambil satu kumpulan penuh lagi."]],
+ cards:[["Dalam contoh kek tadi, apa yang sama setiap kali?","Bilangan kek yang diambil setiap kali."],["10 − 5 − 5 ada berapa kali pengambilan?","Dua kali."],["Perlu berhenti jika baki kurang daripada saiz kumpulan?","Ya. Dari baki itu kita tidak boleh ambil satu kumpulan penuh lagi."]],
  core:[successive(8,2,3),successive(20,5,3),successive(30,10,2),successive(12,2,4),pick("Ada 15 kek cawan. Ambil 5 setiap kali hingga habis. Pilih ayat matematik.", "15 − 5 − 5 − 5 = 0",["15 − 5 − 5 = 5","15 + 5 + 5 = 25"],"Berhenti apabila tiada yang tinggal.","Tiga kali ambil lima dan baki menjadi sifar.")],
  bonus:[successive(25,5,4),successive(50,10,5),successive(14,2,5),successive(16,4,3),successive(20,4,5)],
  extension:"Empat-empat ialah pengayaan daripada DSKP asal dan buku teks. Aktiviti alternatif: beri dua kek cawan bagi setiap piring dengan objek sebenar.",
  ending:"Tiga piring telah diisi. Setiap piring ada dua kek cawan dan tiada kek cawan tertinggal di dulang.",
- reflection:"Saya boleh menolak kuantiti yang sama beberapa kali dan menyatakan baki."
+ reflection:"Saya boleh ambil bilangan yang sama setiap kali dan bilang yang tinggal."
 }];
 
 export const ADD_SUB_CHAPTER = Object.freeze(notes.map(note => ({

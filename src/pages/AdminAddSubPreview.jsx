@@ -5,6 +5,7 @@ import { ADD_SUB_CHAPTER, ADD_SUB_PROJECTS, ADD_SUB_SOURCES, ADD_SUB_STOPS } fro
 import AddSubDemonstration from "@/components/AddSubDemonstration.jsx";
 import StudyQuestBundle from "@/components/StudyQuestBundle.jsx";
 import {buildAddSubDemo,buildPencilPlaceIntro,buildPracticeDemo} from "@/data/kssr/tambahTolakDemo.mjs";
+import { ADD_SUB_TRANSFER } from "@/data/kssr/tambahTolakSemakTahun1.mjs";
 import { ADD_SUB_STORIES } from "@/data/kssr/tambahTolakCeritaTahun1.mjs";
 import { ADD_SUB_STORY_MEDIA } from "@/data/kssr/tambahTolakCeritaMedia.mjs";
 import suku from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
@@ -102,7 +103,7 @@ function Question({question,onCorrect,showAfterCorrect}) {
     <h3 className="text-lg font-extrabold leading-snug text-[#163D2B] sm:text-xl">{question.stem}</h3>
     <Visual visual={question.proof?.show} question />
     <div className="mt-4 grid gap-2 sm:grid-cols-3">{question.choices.map(choice=>
-      <button key={choice} type="button" disabled={done} aria-pressed={answer===choice} className={btn+" min-h-12 break-words text-base "+(answer===choice?(done?"!bg-[#DDF2E2]":"!border-amber-500 !bg-amber-50"):"")}
+      <button key={choice} type="button" disabled={done} aria-pressed={answer===choice} className={btn+" min-h-12 break-words text-base "+(answer===choice?(done?"!bg-[#DDF2E2] !border-[#488461] !opacity-100":"!border-amber-500 !bg-amber-50"):"")}
         onClick={()=>{setAnswer(choice); if(choice===question.answer)onCorrect?.();}}>{choice}</button>)}</div>
     <p aria-live="polite" className="mt-3 min-h-6 text-sm leading-relaxed">
       {done ? <span className="font-bold text-[#1C6342]">Betul. {question.feedback}</span> : answer ? <span className="text-[#744C13]">Cuba lagi. {question.hint}</span> : "Pilih satu jawapan."}
@@ -130,6 +131,7 @@ function downloadDraft() {
     "### Misi Berjaya\n"+ADD_SUB_STORIES[n.id].closing+"\n\n"+n.reflection,
     "### Bonus pilihan\n"+n.bonus.map(questionText).join("\n"),
     ...(n.extension?[n.extension]:[]),
+    "### Semak kefahaman dengan contoh baharu\n"+ADD_SUB_TRANSFER[n.id].join("\n"),
     "### Skema guru\nCuba: "+n.practice.answer+" · Teras: "+n.core.map(q=>q.answer).join(" | ")+" · Bonus: "+n.bonus.map(q=>q.answer).join(" | "),
     ...ADD_SUB_PROJECTS.filter(project=>project.after===n.id).map(project=>project.name+": "+project.task),
   ])].join("\n\n");
@@ -151,7 +153,8 @@ export default function AdminAddSubPreview() {
   const topic=ADD_SUB_CHAPTER.find(n=>n.id===params.get("misi")) || ADD_SUB_CHAPTER[0];
   const story=ADD_SUB_STORIES[topic.id];
   const art=ADD_SUB_STORY_MEDIA[topic.id];
-  const [stage,setStage]=useState(0);
+  const transfer=ADD_SUB_TRANSFER[topic.id];
+  const [stage,setStage]=useState(()=>params.get("hentian")==="teroka"?1:0);
   const [example,setExample]=useState(0);
   const [card,setCard]=useState(0);
   const [flip,setFlip]=useState(false);
@@ -226,11 +229,6 @@ export default function AdminAddSubPreview() {
           </div>}
           {stage===2&&<Question key={topic.id+"-practice"} question={topic.practice}
             showAfterCorrect={practiceDemo?<AddSubDemonstration steps={practiceDemo} bundleIcon={topic.practice.proof?.show?.icon}/>:null}/>}
-          {stage===1&&pencilIntro&&<details className="rounded-xl border border-[#DCEEDE] px-3 py-2 text-sm">
-            <summary className="min-h-9 cursor-pointer pt-1 font-bold">Semak kefahaman bersama murid</summary>
-            <p>Guna dua ikat pensel dan tiga pensel longgar yang berlainan daripada contoh. Tanya, “Berapa batang semuanya?” Minta murid bilang sendiri sebelum melihat jawapan.</p>
-            <p className="mt-2 text-[#42624E]">Panduan guru: Dengarkan sama ada murid menghitung 10, 20, 21, 22, 23. Jika murid jawab 5, ulang tunjuk isi satu ikat.</p>
-          </details>}
           {stage===3&&<div className="space-y-3">
             <p className="text-sm font-bold">Kad Ingat {card+1}/{topic.cards.length}</p>
             <div className="rounded-2xl border border-[#DCEEDE] bg-[#F1F7EE] p-4">
@@ -264,6 +262,8 @@ export default function AdminAddSubPreview() {
             <div className="space-y-2 pb-2">
               <p>Buku teks Jilid 1, halaman {topic.pages}. DSKP asal: {topic.dskp.join(", ")}. Rujukan Penjajaran Edisi 3: {topic.alignment.join(", ")}.</p>
               <p>Ilustrasi babak berasingan daripada rajah matematik.</p><p>Skrip aktif: {script}</p>
+              <p><strong>Semak kefahaman dengan contoh baharu:</strong> {transfer[0]}</p>
+              <p><strong>Tanda murid faham:</strong> {transfer[1]}</p>
               <p>Soalan pengukuhan bersifat formatif; tiada Tahap Penguasaan ditetapkan secara automatik.</p>
             </div>
           </details>
