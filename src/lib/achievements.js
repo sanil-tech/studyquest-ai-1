@@ -151,6 +151,16 @@ export const ACHIEVEMENTS = [
   { id: 'dedicate_1000', category: 'dedication', tier: 'diamond',  name: 'Seribu Hari Cahaya', description: 'Belajar 1,000 hari (jumlah)',icon: '☀️',  requirement: { type: 'total_active_days', value: 1000 } },
 ];
 
+// Called only with a validated, newly awarded mission receipt.
+export function missionCelebrationBadges(receipt) {
+  if (!Number.isFinite(receipt?.xpBefore) || !Number.isFinite(receipt?.xpAfter) ||
+      receipt.xpAfter <= receipt.xpBefore) return [];
+  return ACHIEVEMENTS.filter(({ id, requirement }) =>
+    (id === FIRST_MISSION_BADGE.id && receipt.badge === id) ||
+    (requirement.type === "total_xp" && receipt.xpBefore < requirement.value &&
+      receipt.xpAfter >= requirement.value));
+}
+
 // Evaluate all achievements against the student's stats
 export function evaluateAchievements(stats) {
   return ACHIEVEMENTS.map(achievement => {

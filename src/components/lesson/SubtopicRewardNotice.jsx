@@ -7,7 +7,7 @@ import { getTeacherVoiceState, subscribeTeacherVoice } from "@/lib/teacherVoice"
 import {waitForRewardSound} from "@/lib/subtopicRewardSound.mjs";
 import coinSound from "@/assets/audio/studyquest-syiling-ting.wav";
 import hatchSound from "@/assets/audio/studyquest-numerix-menetas.wav";
-import { FIRST_MISSION_BADGE } from "../../../base44/shared/firstMissionBadge.mjs";
+import { missionCelebrationBadges } from "@/lib/achievements";
 import "./subtopicRewardNotice.css";
 
 const seen=new Set(), playedSounds=new Set();
@@ -85,6 +85,7 @@ function MapAction({onMap}) {
 function NewAward({reward,onMap,receipt,audioEnabled}) {
   const core=reward.xp>0;
   const title=useRef(null);
+  const newBadges=core?missionCelebrationBadges(receipt):[];
   const hatch=Boolean(core&&receipt&&getCreatureStageProgress("mat",receipt.xpBefore).currentStage.stage===1&&getCreatureStageProgress("mat",receipt.xpAfter).currentStage.stage>=2);
   useRewardSound(receipt,hatch,audioEnabled);
   const [motion]=useState(()=>Boolean(core&&receipt?.receipt&&!seen.has(receipt.receipt)&&
@@ -116,16 +117,23 @@ function NewAward({reward,onMap,receipt,audioEnabled}) {
       </div>
       <div className="sq-celebrate-chip"><Sparkles size={22} aria-hidden="true"/><strong>+{reward.xp} XP</strong></div>
     </div>
-    {receipt?.badge === FIRST_MISSION_BADGE.id && (
-      <div role="status" className="flex items-center gap-3 rounded-2xl border border-[#EAD29A] bg-[#FFF7E0] p-3 text-[#533609] sm:p-4">
-        <div className="grid size-12 shrink-0 place-items-center rounded-full border-2 border-[#D2A84D] bg-[#FFE7A8]">
-          <Award aria-hidden="true" className="size-7" />
-        </div>
-        <div>
-          <p className="text-sm font-bold">Lencana baharu!</p>
-          <p className="font-heading text-lg font-extrabold">{FIRST_MISSION_BADGE.name}</p>
-          <p className="text-sm">Kamu tamat misi pertama. Lencana ini ada dalam koleksi kamu.</p>
-        </div>
+    {newBadges.length > 0 && (
+      <div role="status" className="rounded-2xl border border-[#EAD29A] bg-[#FFF7E0] p-3 text-[#533609] sm:p-4">
+        <p className="text-sm font-bold">Lencana baharu!</p>
+        <ul className="mt-2 space-y-2">
+          {newBadges.map((badge) => (
+            <li key={badge.id} className="flex items-center gap-3">
+              <div className="grid size-11 shrink-0 place-items-center rounded-full border-2 border-[#D2A84D] bg-[#FFE7A8]">
+                <Award aria-hidden="true" className="size-6" />
+              </div>
+              <div>
+                <p className="font-heading text-lg font-extrabold">{badge.name}</p>
+                <p className="text-sm">{badge.description}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-2 text-sm">Disimpan dalam koleksi lencana kamu.</p>
       </div>
     )}
     {receipt&&<Companion receipt={receipt} motion={motion}/>}
