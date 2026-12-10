@@ -1,0 +1,213 @@
+import React, { useEffect, useState } from "react";
+import { Link, useSearchParams } from "react-router-dom";
+import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronDown, ClipboardList, Volume2 } from "lucide-react";
+import { ADD_SUB_CHAPTER, ADD_SUB_PROJECTS, ADD_SUB_SOURCES, ADD_SUB_STOPS } from "@/data/kssr/tambahTolakTahun1.mjs";
+import suku from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
+
+const btn="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[#C6DCCE] bg-white px-3.5 py-2 text-sm font-bold text-[#1A4D38] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E6845] disabled:opacity-50";
+const strong=btn+" border-[#174E37] !bg-[#174E37] !text-white";
+const surface="rounded-3xl border border-[#DBE9DC] bg-white shadow-sm";
+const eqClass="flex min-h-14 flex-wrap items-center justify-center gap-3 rounded-2xl bg-[#F0F7F1] px-4 py-3 text-center text-2xl font-black tabular-nums text-[#1E5038]";
+const formatEq=(v)=>{
+  const first=v[0],op=v[1],second=v[2],result=v[3];
+  return [first,op,second,"=",result ?? "□"];
+};
+
+function Objects({n,icon="🌟"}) {
+  return <span aria-hidden="true" className="flex max-w-[15rem] flex-wrap justify-center gap-1 text-xl leading-none sm:text-2xl">
+    {n===0 ? <span className="text-sm text-[#4B6557]">Kosong</span> : Array.from({length:n},(_,i)=><span key={i}>{icon}</span>)}
+  </span>;
+}
+function Group({n,icon,label,color=""}) {
+  return <div className={"flex min-w-[6rem] flex-1 flex-col items-center gap-2 rounded-2xl border border-[#DDEADD] px-3 py-3 text-center "+(color || "bg-white")}>
+    <p className="text-xs font-bold text-[#446254]">{label}</p>
+    <Objects n={n} icon={icon} />
+    <p className="text-xl font-extrabold tabular-nums">{n}</p>
+  </div>;
+}
+function Places({n,icon,label,split=false}) {
+  const [h,t,u]=[Math.floor(n/100),Math.floor(n%100/10)-(split?1:0),n%10+(split?10:0)];
+  const ten=t<0 ? t+10 : t; const hundreds=t<0 ? h-1 : h;
+  return <div className="space-y-2 rounded-2xl border border-[#DDEADD] bg-white p-3 text-center">
+    <p className="text-sm font-bold">{label}</p>
+    <div className={"grid gap-2 "+(hundreds>0?"grid-cols-[.6fr_1fr_1fr]":"grid-cols-2")}>
+      {hundreds>0&&<div className="rounded-lg bg-blue-50 p-2"><p className="text-xs font-bold">Ratus</p><p className="text-2xl font-black">{hundreds}</p></div>}
+      <div className="rounded-lg bg-[#DDEFE3] p-2"><p className="text-xs font-bold">Puluh</p>
+        <div aria-hidden="true" className="mt-1 flex flex-wrap justify-center gap-1">{Array.from({length:ten},(_,i)=><span className="rounded-md border border-[#A7CBAC] bg-white px-1 text-xs font-bold" key={i}>10</span>)}</div>
+        <p className="mt-1 text-xl font-black">{ten}</p>
+      </div>
+      <div className="rounded-lg bg-[#FFF0CB] p-2"><p className="text-xs font-bold">Sa</p><Objects n={u} icon={icon} /><p className="mt-1 text-xl font-black">{u}</p></div>
+    </div>
+  </div>;
+}
+function Visual({visual,question=false}) {
+  if (!visual) return null;
+  const {kind,values:v,icon}=visual;
+  let body;
+  if(kind==="groups") body=<div className="flex flex-wrap gap-2">{v.map((n,i)=><Group key={i} n={n} label={v.length===1?"Bilangan asal":"Kumpulan "+(i+1)} icon={icon} color={i%2===1?"bg-[#FFF7DD]":"bg-[#EFF7EF]"} />)}</div>;
+  else if(kind==="join") body=<Group n={v[0]+v[1]} label={"Digabungkan: "+v[0]+" dan "+v[1]} icon={icon} color="bg-[#EFF7EF]" />;
+  else if(kind==="remove") body=<div className="grid grid-cols-2 gap-2"><Group n={v[0]-v[1]} icon={icon} label="Masih ada" color="bg-[#EFF7EF]"/><Group n={v[1]} icon={icon} label="Sudah diambil" color="bg-[#FFF7DD]"/></div>;
+  else if(kind==="start") body=<Group n={v[0]} icon={icon} label="Sebelum diambil" color="bg-[#EFF7EF]"/>;
+  else if(kind==="compare") body=<div className="space-y-2 rounded-2xl border bg-[#F2F8F3] p-3">
+    <p className="text-center text-xs font-bold">Padankan satu dengan satu</p>
+    <div className="flex flex-wrap justify-center gap-2">{Array.from({length:v[0]},(_,i)=><div key={i} className={"grid w-10 place-items-center rounded-lg p-1 text-lg "+(i<v[1]?"bg-white":"bg-[#FFEDBD]")}><span>{icon}</span><span className="text-xs">{i<v[1]?"│":" "}</span><span>{i<v[1]?icon:""}</span></div>)}</div>
+    <p className="text-center text-sm font-bold">{v[0]-v[1]} tidak berpasangan</p></div>;
+  else if(kind==="places") body=<div className="grid gap-2 sm:grid-cols-2">{v.map((n,i)=><Places key={i} n={n} icon={icon} label={i===0?"Nombor pertama: "+n:"Nombor kedua: "+n} />)}</div>;
+  else if(kind==="trade") body=<div className="grid grid-cols-2 gap-2"><Group n={v[0]} label="Sa sebelum ditukar" icon={icon}/><Places n={v[0]} icon={icon} label="Selepas ditukar"/></div>;
+  else if(kind==="regroup") body=<div className="grid gap-2 sm:grid-cols-2"><Places n={v[0]} icon={icon} label="Sebelum buka ikat" /><Places n={v[0]} icon={icon} label="Selepas buka satu ikat" split /></div>;
+  else if(kind==="line") {
+    const values=question?[v[0]]:v;
+    body=<div className="rounded-2xl bg-[#EDF6EF] p-3">
+      <p className="mb-2 text-center text-xs font-bold">Garis nombor{question?" · Mula pada "+v[0]:""}</p>
+      <div className="flex flex-wrap items-center justify-center gap-1.5 text-sm font-bold">
+        {values.map((n,i)=><React.Fragment key={i}>{i>0&&<span aria-hidden="true" className="text-[#277454]">→</span>}<span className="grid min-h-9 min-w-9 place-items-center rounded-lg border border-[#BCD5BF] bg-white px-1">{n}</span></React.Fragment>)}
+        {question&&<span className="px-1 text-lg">…</span>}
+      </div>
+      {!question&&values.length>1&&<p className="mt-2 text-center text-xs">{values.at(-1)>values[0]?"Maju":"Undur"}</p>}
+    </div>;
+  } else if(kind==="column") {
+    body=<div className="mx-auto w-44 rounded-2xl bg-[#EDF6EF] p-3 font-mono text-xl font-bold tabular-nums">
+      <div className="grid grid-cols-4 text-center text-xs"><span></span><span>R</span><span>P</span><span>S</span></div>
+      {[v[0],v[2],v[3]].map((n,i)=><div key={i} className={"grid grid-cols-4 text-center "+(i===2?"border-t-2 border-[#4E8464]":"")}>
+        <span>{i===1?v[1]:""}</span>{[...String(n).padStart(3," ")].map((digit,j)=><span key={j}>{digit}</span>)}
+      </div>)}</div>;
+  } else if(kind==="repeat") {
+    const [op,...nums]=v;
+    const result=nums.reduce((a,b)=>op==="+"?a+b:a-b);
+    body=<div className={eqClass}>{nums.join(" "+op+" ")} = {result}</div>;
+  } else if(kind==="equation"||kind==="equation-prompt") {
+    body=<div className={eqClass}>{formatEq(v).map((item,i)=><span key={i}>{item}</span>)}</div>;
+  }
+  return body?<figure className="my-4">{body}</figure>:null;
+}
+
+function Question({question,onCorrect}) {
+  const [answer,setAnswer]=useState("");
+  const done=answer===question.answer;
+  return <div>
+    <h3 className="text-lg font-extrabold leading-snug text-[#163D2B] sm:text-xl">{question.stem}</h3>
+    <Visual visual={question.proof?.show} question />
+    <div className="mt-4 grid gap-2 sm:grid-cols-3">{question.choices.map(choice=>
+      <button key={choice} type="button" disabled={done} aria-pressed={answer===choice} className={btn+" min-h-12 break-words text-base "+(answer===choice?(done?"!bg-[#DDF2E2]":"!border-amber-500 !bg-amber-50"):"")}
+        onClick={()=>{setAnswer(choice); if(choice===question.answer)onCorrect?.();}}>{choice}</button>)}</div>
+    <p aria-live="polite" className="mt-3 min-h-6 text-sm leading-relaxed">
+      {done ? <span className="font-bold text-[#1C6342]">Betul. {question.feedback}</span> : answer ? <span className="text-[#744C13]">Cuba lagi. {question.hint}</span> : "Pilih satu jawapan."}
+    </p>
+  </div>;
+}
+
+function readNote(text,setAudioMessage) {
+  const engine=window.speechSynthesis;
+  const voice=engine?.getVoices()?.find(v=>v.lang.toLowerCase()==="ms-my") || engine?.getVoices()?.find(v=>v.lang.toLowerCase().startsWith("ms"));
+  if(!voice){setAudioMessage("Suara Bahasa Melayu tidak tersedia pada peranti ini. Skrip ditunjukkan di bawah.");return;}
+  engine.cancel();
+  const clip=new SpeechSynthesisUtterance(text.replaceAll("+"," tambah ").replaceAll("−"," tolak ").replaceAll("="," sama dengan "));
+  clip.voice=voice;clip.lang=voice.lang;clip.rate=.84;engine.speak(clip);setAudioMessage("Bacaan pratonton peranti, bukan rakaman Leda.");
+}
+
+export default function AdminAddSubPreview() {
+  const [params,setParams]=useSearchParams();
+  const topic=ADD_SUB_CHAPTER.find(n=>n.id===params.get("misi")) || ADD_SUB_CHAPTER[0];
+  const [stage,setStage]=useState(0);
+  const [example,setExample]=useState(0);
+  const [card,setCard]=useState(0);
+  const [flip,setFlip]=useState(false);
+  const [quiz,setQuiz]=useState(0);
+  const [correct,setCorrect]=useState(false);
+  const [bonus,setBonus]=useState(false);
+  const [complete,setComplete]=useState(false);
+  const [audioMessage,setAudioMessage]=useState("");
+  function start(id) {
+    setStage(0);setExample(0);setCard(0);setFlip(false);setQuiz(0);setCorrect(false);setBonus(false);setComplete(false);setAudioMessage("");
+    setParams({misi:id},{replace:true});
+  }
+  function go(next) {
+    setStage(next);setExample(0);setCard(0);setFlip(false);setQuiz(0);setCorrect(false);setBonus(false);setComplete(false);setAudioMessage("");
+  }
+  useEffect(()=>()=>window.speechSynthesis?.cancel(),[topic.id,stage,example,card,quiz,flip,complete,bonus]);
+  const row=topic.worked[example];
+  const activeQ=(bonus?topic.bonus:topic.core)[quiz];
+  const script=stage===0?topic.mission:stage===1?row.say:stage===2?topic.practice.stem:stage===3?topic.cards[card][flip?1:0]:complete?(bonus?"Laluan bonus selesai.":topic.ending):activeQ.stem;
+  const project=ADD_SUB_PROJECTS.find(p=>p.after===topic.id);
+  const i=ADD_SUB_CHAPTER.indexOf(topic);
+
+  return <main className="min-h-screen bg-[#F4F8F2] pb-12 text-[#163D2B]">
+    <div className="mx-auto max-w-6xl space-y-4 px-4 py-5 sm:px-6">
+      <Link className={btn} to="/admin/content-studio"><ArrowLeft aria-hidden="true" className="size-4" /> Admin Studio</Link>
+      <header className="rounded-3xl bg-[#163E2C] p-5 text-white sm:p-7">
+        <p className="text-xs font-bold uppercase tracking-wide text-[#FFE6AA]">Matematik Tahun 1 · Bab 2 · Draf semakan</p>
+        <h1 className="mt-1 font-heading text-3xl font-extrabold">Tambah dan Tolak</h1>
+        <p className="mt-2 text-sm text-[#DFEDE2]">12 subtopik · 5 soalan teras dan 5 bonus setiap subtopik. Tiada rekod murid atau ganjaran sebenar ditulis.</p>
+      </header>
+      <div className="grid gap-4 lg:grid-cols-[15rem_minmax(0,1fr)]">
+        <aside className={surface+" h-fit p-4"}>
+          <label htmlFor="add-subtopic" className="text-sm font-bold">Pilih subtopik</label>
+          <select id="add-subtopic" className="mt-2 min-h-11 w-full rounded-lg border border-[#BDD5C5] p-2 text-sm" value={topic.id} onChange={e=>start(e.target.value)}>
+            {ADD_SUB_CHAPTER.map((item,n)=><option key={item.id} value={item.id}>{n+1}. {item.title}</option>)}
+          </select>
+          <ol className="mt-4 hidden space-y-1 lg:block">{ADD_SUB_CHAPTER.map((item,n)=><li key={item.id}><button type="button" aria-current={topic.id===item.id?"step":undefined}
+            onClick={()=>start(item.id)} className={btn+" w-full justify-start text-left "+(topic.id===item.id?"!bg-[#E1F0E3]":"")}>{n+1}. {item.title}</button></li>)}</ol>
+        </aside>
+        <section className={surface+" min-w-0 space-y-4 p-4 sm:p-6"}>
+          <div><p className="text-xs font-bold uppercase tracking-wider text-[#4F715F]">Misi {i+1} · {topic.place}</p>
+            <h2 className="mt-1 font-heading text-2xl font-black">{topic.title}</h2></div>
+          <nav className="flex flex-wrap gap-1.5" aria-label="Lima hentian">
+            {ADD_SUB_STOPS.map((name,index)=><button type="button" key={name} aria-current={index===stage?"step":undefined} className={index===stage?strong:btn} onClick={()=>go(index)}>{index+1}. {name}</button>)}
+          </nav>
+          <button type="button" className={btn} onClick={()=>readNote(script,setAudioMessage)}><Volume2 aria-hidden="true" className="size-4" /> Dengar bacaan pratonton</button>
+          {audioMessage&&<p role="status" className="text-sm">{audioMessage}</p>}
+          {stage===0&&<div className="grid items-center gap-4 rounded-3xl bg-[#EAF4E8] p-4 sm:grid-cols-[7rem_minmax(0,1fr)]">
+            <img className="size-24 rounded-2xl object-cover sm:size-28" src={suku} alt="Suku Penyu, pemandu misi"/>
+            <div><h3 className="text-xl font-black">Misi di {topic.place.toLowerCase()}</h3><p className="mt-2 leading-relaxed">{topic.mission}</p></div>
+          </div>}
+          {stage===1&&<div>
+            <p className="mb-2 text-sm font-bold">Kad Teroka {example+1}/{topic.worked.length}</p>
+            <h3 className="text-xl font-black">{row.title}</h3><p className="mt-2 leading-relaxed">{row.say}</p><Visual visual={row.visual} />
+            <div className="mt-3 flex gap-2"><button type="button" className={btn} disabled={example===0} onClick={()=>setExample(n=>n-1)}>Kad sebelumnya</button>
+              <button type="button" className={strong} onClick={()=>example+1<topic.worked.length?setExample(n=>n+1):go(2)}>{example+1<topic.worked.length?"Kad seterusnya":"Pergi ke Cuba"}</button></div>
+          </div>}
+          {stage===2&&<Question key={topic.id+"-practice"} question={topic.practice}/>}
+          {stage===3&&<div className="space-y-3">
+            <p className="text-sm font-bold">Kad Ingat {card+1}/{topic.cards.length}</p>
+            <div className="rounded-2xl border border-[#DCEEDE] bg-[#F1F7EE] p-4">
+              <p className="font-bold">{topic.cards[card][0]}</p>{flip&&<p className="mt-2">{topic.cards[card][1]}</p>}
+            </div>
+            <button type="button" className={btn} onClick={()=>setFlip(v=>!v)}>{flip?"Sembunyikan jawapan":"Lihat jawapan"}</button>
+            <button type="button" className={btn+" ml-2"} onClick={()=>{setFlip(false); if(card+1===topic.cards.length)go(4);else setCard(v=>v+1);}}>
+              {card+1===topic.cards.length?"Pergi ke Pengukuhan":"Kad seterusnya"}</button>
+          </div>}
+          {stage===4&&(!complete?<div>
+            <p className="mb-2 text-sm font-bold">{bonus?"Bonus pilihan":"Soalan teras"} {quiz+1}/5</p>
+            <Question key={topic.id+"-"+bonus+"-"+quiz} question={activeQ} onCorrect={()=>setCorrect(true)}/>
+            <button type="button" disabled={!correct} className={strong+" mt-2"} onClick={()=>{setCorrect(false);if(quiz===4)setComplete(true);else setQuiz(n=>n+1);}}>
+              {quiz===4?"Selesaikan":"Soalan seterusnya"}<ArrowRight aria-hidden="true" className="size-4" /></button>
+          </div>:<div className="space-y-3 rounded-2xl bg-[#E7F5E7] p-4">
+            <h3 className="flex items-center gap-2 text-xl font-black"><Check aria-hidden="true" className="size-5" />{bonus?"Bonus selesai":"Misi Berjaya"}</h3>
+            <p>{bonus?"Bagus! Kamu habiskan latihan bonus.":topic.ending}</p><p className="font-bold">{topic.reflection}</p>
+            {topic.extension&&<p className="text-sm">{topic.extension}</p>}
+            {project&&<p className="text-sm"><strong>{project.name}:</strong> {project.task}</p>}
+            <div className="flex flex-wrap gap-2">
+              {!bonus&&<button type="button" className={btn} onClick={()=>{setBonus(true);setComplete(false);setQuiz(0);}}>Cuba Bonus</button>}
+              {i+1<ADD_SUB_CHAPTER.length&&<button type="button" className={strong} onClick={()=>start(ADD_SUB_CHAPTER[i+1].id)}>Subtopik seterusnya</button>}
+            </div>
+          </div>)}
+          {(stage===0||stage===2)&&<button type="button" className={strong} onClick={()=>go(stage+1)}>Hentian seterusnya <ArrowRight aria-hidden="true" className="size-4"/></button>}
+          <details className="rounded-2xl border border-[#DCEEDE] px-3 py-2 text-sm">
+            <summary className="flex min-h-10 cursor-pointer items-center gap-2 font-bold"><ClipboardList aria-hidden="true" className="size-4"/> Catatan semakan guru <ChevronDown aria-hidden="true" className="ml-auto size-4"/></summary>
+            <div className="space-y-2 pb-2">
+              <p>Buku teks Jilid 1, halaman {topic.pages}. DSKP asal: {topic.dskp.join(", ")}. Rujukan Penjajaran Edisi 3: {topic.alignment.join(", ")}.</p>
+              <p>Cadangan ilustrasi cerita: {topic.art}</p><p>Skrip aktif: {script}</p>
+              <p>Soalan pengukuhan bersifat formatif; tiada Tahap Penguasaan ditetapkan secara automatik.</p>
+            </div>
+          </details>
+        </section>
+      </div>
+      <footer className="flex flex-wrap gap-4 text-sm text-[#4F715F]">
+        <BookOpen aria-hidden="true" className="size-5" />
+        <a href={ADD_SUB_SOURCES.textbook} className="underline" target="_blank" rel="noreferrer">Buku teks Jilid 1</a>
+        <a href={ADD_SUB_SOURCES.dskp} className="underline" target="_blank" rel="noreferrer">DSKP</a>
+        <a href={ADD_SUB_SOURCES.alignment} className="underline" target="_blank" rel="noreferrer">Penjajaran Edisi 3</a>
+      </footer>
+    </div>
+  </main>;
+}
