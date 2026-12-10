@@ -9,8 +9,11 @@ import welcome from "@/assets/audio/skyler/welcome.mp3";
 import hint from "@/assets/audio/skyler/hint.mp3";
 import story from "@/assets/audio/skyler/story.mp3";
 import round from "@/assets/audio/skyler/round.mp3";
+import lesson from "@/assets/audio/skyler/lesson.mp3";
+import wallet from "@/assets/audio/skyler/wallet.mp3";
+import badges from "@/assets/audio/skyler/badges.mp3";
 
-const AUDIO = Object.freeze({ welcome, hint, story, round });
+const AUDIO = Object.freeze({ welcome, hint, story, round, lesson, wallet, badges });
 const MUTE_KEY = "studyquest:skyler-muted";
 const buttonStyle = "inline-flex min-h-11 min-w-0 items-center gap-2 rounded-xl border border-[#BBD9D0] bg-white px-3 py-2 text-left text-sm font-bold text-[#174F43] hover:bg-[#E8F5EF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#205C50]";
 
@@ -109,6 +112,7 @@ export default function SkylerStoryCard({
     halt();
     setAudioNote("");
     setGuide(key);
+    play(key);
   }
   function toggleSound() {
     const next = !voiceMuted;
@@ -143,7 +147,7 @@ export default function SkylerStoryCard({
           <img src={skylerPortrait} alt="" width="46" height="46" className="size-12 shrink-0 rounded-xl object-cover" />
           <div>
             <DialogTitle className="font-heading text-lg font-extrabold">{completed ? "Cerita Skyler" : "Skyler"}</DialogTitle>
-            <DialogDescription className="mt-0.5 text-sm text-[#365D4F]">Peneman pengembaraan kamu</DialogDescription>
+            <DialogDescription className="mt-0.5 text-sm text-[#365D4F]">Peneman kamu · teman dan tunjuk jalan</DialogDescription>
           </div>
         </div>
         <p className="rounded-xl border border-[#C5DCD1] bg-white p-3 text-sm leading-relaxed" aria-live="polite">
@@ -171,8 +175,8 @@ export default function SkylerStoryCard({
           </div>
         )}
         <div className="flex flex-wrap gap-2 border-t border-[#DAE7DF] pt-2.5">
-          {!muted && !guide && (
-            <button type="button" className={buttonStyle} onClick={() => playing ? halt() : play(line)}>
+          {!muted && (playing || !completed) && (
+            <button type="button" className={buttonStyle} onClick={() => playing ? halt() : play(guide || line)}>
               {playing ? <Square aria-hidden="true" className="size-4" /> : <Volume2 aria-hidden="true" className="size-4" />}
               {playing ? "Berhenti" : "Dengar"}
             </button>

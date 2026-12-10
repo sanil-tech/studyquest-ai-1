@@ -93,7 +93,7 @@ export default function MissionCard({
             {displayName ? `Hai, ${displayName}!` : "Hai, penjelajah!"}
           </h1>
           <p className="max-w-sm text-sm leading-snug text-[#E3EFE8] sm:text-base">
-            {teen ? "Pilih satu misi dan belajar ikut rentak kamu." : "Jom teroka peta bersama Suku Penyu."}
+            {teen ? "Pilih satu misi. Suku Penyu akan membimbing." : "Jom pilih misi. Suku Penyu akan ajar."}
           </p>
         </div>
         <div className="relative isolate sm:row-span-2">

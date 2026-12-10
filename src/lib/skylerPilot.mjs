@@ -1,6 +1,6 @@
 export const SKYLER_CREATURE = "atlas";
 export const SKYLER_MESSAGES = Object.freeze({
-  "welcome": "Hai, saya Skyler. Jom teroka satu misi hari ini!",
+  "welcome": "Hai! Apa khabar hari ini?",
   "hint": "Kalau kamu buntu, lihat gambar dulu. Cuba kira satu demi satu.",
   "story": "Dari atas pokok, saya nampak jejak kecil. Setiap jejak membawa saya lebih dekat ke puncak!",
   "round": "Kereta Haris sudah sampai ke stesen tiga puluh. Kamu berjaya tunjukkan jalan!"
