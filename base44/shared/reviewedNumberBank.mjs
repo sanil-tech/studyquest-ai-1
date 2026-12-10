@@ -2,7 +2,7 @@
 import {makeNumberTask} from "./numberBatchReview.mjs";
 import {makeHundredQuestions} from "./kenaliHundred.mjs";
 import {makePlacePack} from "./placeValueMission.mjs";
-import {buildBandingDraft} from "./lebihKurang.mjs";
+import {buildBandingDraft,readBandingPlan} from "./lebihKurang.mjs";
 import {patternCore,patternBonus} from "./polaNomborDraft.mjs";
 import {ANGGARAN_QUESTIONS} from "./kenaliAnggaranLearning.mjs";
 import {practiceQuestions} from "./numberCuratedQuestions.mjs";
@@ -17,7 +17,7 @@ export function reviewedNumberBank(mission, inputs={}){
   case "hundred":questions=inputs.hundred&&makeHundredQuestions(inputs.hundred);break;
   case "place":questions=inputs.place&&makePlacePack(inputs.place)?.questionSets?.flat();break;
   case "more":{
-   const draft=inputs.more&&buildBandingDraft(inputs.more);
+   const draft=readBandingPlan(inputs.more)&&buildBandingDraft(inputs.more);
    questions=(Array.isArray(draft)?draft:draft?.blocks)?.[5]?.content?.questions;
    break;
   }
@@ -28,6 +28,7 @@ export function reviewedNumberBank(mission, inputs={}){
  }
  if(!Array.isArray(questions)||questions.length!==10)return null;
  const bank=questions.map((q,i)=>{
+   if(!q||typeof q!=="object"||q.options&&!Array.isArray(q.options)||q.choices&&!Array.isArray(q.choices))return null;
    const format=Array.isArray(q.answer)?"sequence":q.choices||q.options?"choice":"written";
    const visibleOptions=(q.choices??q.options??[]).map(String);
    const correct=Array.isArray(q.answer)?q.answer.map(String):String(q.answer??visibleOptions[q.correctIndex??q.correct]??"");
