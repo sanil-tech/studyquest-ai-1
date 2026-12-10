@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
-import { ArrowLeft, Coins, Sparkles, Award } from "lucide-react";
+import { ArrowLeft, Coins, Sparkles } from "lucide-react";
+import BadgeArtwork, { hasBadgeArtwork } from "@/components/student/BadgeArtwork";
 import suku from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
 import { getCreatureStageProgress } from "@/lib/avatarSystem";
 import { rewardPresentation } from "@/lib/subtopicRewardPresentation.mjs";
@@ -123,8 +124,10 @@ function NewAward({reward,onMap,receipt,audioEnabled}) {
         <ul className="mt-2 space-y-2">
           {newBadges.map((badge) => (
             <li key={badge.id} className="flex items-center gap-3">
-              <div className="grid size-11 shrink-0 place-items-center rounded-full border-2 border-[#D2A84D] bg-[#FFE7A8]">
-                <Award aria-hidden="true" className="size-6" />
+              <div className={`grid shrink-0 place-items-center ${hasBadgeArtwork(badge)
+                ? "sq-celebrate-badge-art size-20 sm:size-24"
+                : "size-11 rounded-full border-2 border-[#D2A84D] bg-[#FFE7A8]"}`}>
+                <BadgeArtwork badge={badge} className={hasBadgeArtwork(badge) ? "size-full drop-shadow-md" : "text-2xl leading-none"} />
               </div>
               <div>
                 <p className="font-heading text-lg font-extrabold">{badge.name}</p>

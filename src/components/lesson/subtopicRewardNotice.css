@@ -28,3 +28,13 @@
 @keyframes sq-meter{from{width:var(--sq-from)}to{width:var(--sq-to)}}
 @media(prefers-reduced-motion:reduce){.sq-celebrate *{animation:none!important}.sq-celebrate [data-hatch=yes] .sq-celebrate-shell{display:none}}
 
+
+@media (prefers-reduced-motion: no-preference) {
+  .sq-celebrate[data-motion="yes"] .sq-celebrate-badge-art {
+    animation: sq-badge-arrive 440ms 100ms ease-out both;
+  }
+}
+@keyframes sq-badge-arrive {
+  from { opacity: 0; transform: translateY(7px) scale(.90); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}

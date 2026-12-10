@@ -2,6 +2,7 @@ import React, { useState, useMemo } from "react";
 import { motion } from "framer-motion";
 import { Loader2, Check, Award } from "lucide-react";
 import { useStudentData } from "@/hooks/useStudentData";
+import BadgeArtwork, { hasBadgeArtwork } from "@/components/student/BadgeArtwork";
 import { FIRST_MISSION_BADGE } from "../../base44/shared/firstMissionBadge.mjs";
 import { ACHIEVEMENT_CATEGORIES, ACHIEVEMENT_TIERS, evaluateAchievements, buildStatsFromData } from "@/lib/achievements";
 
@@ -31,12 +32,13 @@ function AchievementCard({ achievement, index }) {
         )}
       </div>
 
-      <div className={`w-14 h-14 mx-auto mb-3 rounded-2xl flex items-center justify-center text-3xl border ${
-        earned
-          ? `bg-gradient-to-br ${tierStyle.bg} ${tierStyle.border}`
-          : "bg-white border-[#DEE3D8] grayscale opacity-45"
+      <div className={`mx-auto mb-3 flex size-20 items-center justify-center rounded-2xl border sm:size-24 ${
+        hasBadgeArtwork(achievement)
+          ? earned ? "border-[#E3CC97] bg-[#FFF7E5]" : "border-[#DEE3D8] bg-[#F1F4EE]"
+          : earned ? `bg-gradient-to-br ${tierStyle.bg} ${tierStyle.border}` : "border-[#DEE3D8] bg-white"
       }`}>
-        {earned ? achievement.icon : "🔒"}
+        <BadgeArtwork badge={achievement} earned={earned}
+          className={hasBadgeArtwork(achievement) ? "size-[90%] drop-shadow-sm" : "text-3xl leading-none"} />
       </div>
 
       <p className={`font-heading text-sm font-bold text-center leading-snug ${earned ? "text-[#10261F]" : "text-[#586D65]"}`}>
@@ -115,7 +117,7 @@ export default function Achievements() {
             </p>
           </div>
           <div className="w-16 h-16 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center text-4xl shrink-0">
-            {earnedCount >= 60 ? "🗿" : earnedCount >= 40 ? "👑" : earnedCount >= 20 ? "🏆" : earnedCount >= 10 ? "🌟" : earnedCount >= 5 ? "⭐" : earnedCount >= 1 ? "🌱" : "🌰"}
+            <BadgeArtwork badge={FIRST_MISSION_BADGE} earned={Boolean(firstMission?.earned)} className="size-14 drop-shadow-sm" />
           </div>
         </div>
       </motion.div>
