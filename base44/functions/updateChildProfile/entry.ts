@@ -1,5 +1,7 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.40';
-import { verifyStudentAccess, verifySecret } from '../../shared/authGuard.ts';
+import { verifyStudentAccess, verifySecret, extractChildToken } from '../../shared/authGuard.ts';
+
+import { needsGuardianForProfileEdit, childProfileUpdateResult } from '../../shared/childProfileSettings.mjs';
 
 Deno.serve(async (req) => {
   try {
@@ -97,6 +99,16 @@ Deno.serve(async (req) => {
       }
     }
 
+    const role = String(access.actor?.app_role || access.actor?.role || "").toLowerCase();
+    const guardian = Boolean(access.authorized && authUser?.id && ["parent", "admin"].includes(role));
+    const inChildMode = Boolean(extractChildToken(req, body));
+    if (needsGuardianForProfileEdit({ managed: targetUser.is_child_account === true || inChildMode,
+      guardian, inChildMode, body })) {
+      return Response.json({
+        success: false, error: "Maklumat rasmi dan foto hanya boleh diubah oleh penjaga dalam Portal Ibu Bapa."
+      }, { status: 403 });
+    }
+
     // Build sanitized update payload
     const updateFields: Record<string, any> = {};
 
@@ -122,8 +134,8 @@ Deno.serve(async (req) => {
         updateFields.profile_picture_url = "";
       }
     }
-    if (body.profile_picture_url !== undefined && body.profile_picture_url !== null) {
-      updateFields.profile_picture_url = String(body.profile_picture_url);
+    if (Object.hasOwn(body, "profile_picture_url")) {
+      updateFields.profile_picture_url = body.profile_picture_url == null ? "" : String(body.profile_picture_url);
     }
     if (body.selected_creature !== undefined && body.selected_creature !== null) {
       updateFields.selected_creature = String(body.selected_creature);
@@ -210,7 +222,7 @@ Deno.serve(async (req) => {
     return Response.json({
       success: true,
       message: 'Profil anak berjaya dikemaskini!',
-      user: updatedUser
+      user: childProfileUpdateResult(updatedUser, !inChildMode && (guardian || targetUser.is_child_account !== true))
     });
 
   } catch (error: any) {

@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
 import { useToast } from "@/components/ui/use-toast";
 import { Card, CardContent } from "@/components/ui/card";
+import ManagedStudentProfile from "@/components/profile/ManagedStudentProfile";
 import ProfilePhotoSection from "@/components/profile/ProfilePhotoSection";
 import ProfileForm from "@/components/profile/ProfileForm";
 import StudentIdSection from "@/components/profile/StudentIdSection";
@@ -58,7 +59,7 @@ export default function ProfilePage() {
   const [saving, setSaving] = useState(false);
   const fileInputRef = useRef(null);
   const { data, loading: hookLoading, studentUser, studentId: hookStudentId } = useStudentData();
-  const { checkUserAuth } = useAuth();
+  const { checkUserAuth, loginAsChild, logout, user: authUser } = useAuth();
   const { selectedChildProfile, updateSelectedChildProfile, isChildMode, returnToParentMode } = useViewMode();
 
   // Helper: refresh header avatar after any avatar change
@@ -305,6 +306,33 @@ export default function ProfilePage() {
   }
 
   const isStudent = user?.app_role === "student" || Boolean(targetStudentId);
+  const childToken = getChildSessionToken();
+  const managedView = isStudent && (isChildMode || user?.is_child_account === true || Boolean(childToken));
+  if (managedView && user?.id) {
+    return (
+      <ManagedStudentProfile
+        key={user.id}
+        user={user}
+        progress={progress}
+        firstMissionCompleted={data?.firstMissionCompleted === true}
+        isChildMode={isChildMode}
+        onExit={() => returnToParentMode("/parent")}
+        onLogout={() => { logout(false); navigate("/child-login", { replace: true }); }}
+        onUpdate={(saved, kind) => {
+          setUser((previous) => ({ ...previous, ...saved }));
+          if (kind !== "avatar") return;
+          const avatarFields = {
+            profile_picture_url: saved.profile_picture_url || "",
+            selected_avatar: saved.selected_avatar,
+            avatar_emoji: saved.avatar_emoji || saved.selected_avatar,
+          };
+          if (isChildMode) updateSelectedChildProfile({ ...avatarFields, avatar: saved.selected_avatar });
+          else if (childToken && authUser?.id === saved.id) loginAsChild({ ...authUser, ...avatarFields }, childToken);
+        }}
+      />
+    );
+  }
+
 
   return (
     <div className="min-h-screen bg-[#F7F8F4] text-[#10261F]">
@@ -341,7 +369,7 @@ export default function ProfilePage() {
             <div className="space-y-1">
               <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 text-xs font-medium text-[#CFE2D7]">
                 <span>{formData.education_level ? `Tahap: ${formData.education_level}` : "Penjelajah StudyQuest"}</span>
-                {targetStudentId && (
+                {isChildMode && (
                   <>
                     <span aria-hidden="true">·</span>
                     <span className="text-[#FBBF24] font-semibold">Mod Anak</span>
