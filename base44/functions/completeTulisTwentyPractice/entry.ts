@@ -1,4 +1,4 @@
-import { createClientFromRequest } from "npm:@base44/sdk@0.8.40";
+import { createClientFromRequest } from "npm:@base44/sdk@0.8.65";
 import { verifyChildSessionToken } from "../../shared/authGuard.ts";
 import { finishValidatedSubtopic, finishValidatedSubtopicBonus } from "../../shared/subtopicCompletionReward.mjs";
 import { readTulisRows, TULIS_LIVE_NAME, TULIS_LIVE_TOPIC, tulisCoreCorrect } from "../../shared/tulisTwentyRelease.mjs";

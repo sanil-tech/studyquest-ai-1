@@ -9,6 +9,8 @@ function fixture(fail=null) {
  let n=0;
  const db=Object.fromEntries(Object.keys(rows).map(k=>[k,{
   async filter(q){if(fail==="read"&&k==="Wallet")throw Error("unavailable");return structuredClone(rows[k].filter(r=>Object.entries(q).every(([f,v])=>r[f]===v)));},
+  async get(id){return structuredClone(rows[k].find(r=>r.id===id));},
+  async updateMany(q,p){const hit=rows[k].filter(r=>Object.entries(q).every(([key,v])=>r[key]===v)); for(const row of hit){for(const [key,v] of Object.entries(p.$inc||{})) row[key]=(row[key]||0)+v;} return {success:true,updated:hit.length};},
   async create(p){if(fail==="ledger"&&k==="CoinTransaction")throw Error("unavailable");const r={...p,id:"qa-"+ ++n};rows[k].push(r);return structuredClone(r);},
   async update(id,p){const r=rows[k].find(x=>x.id===id);assert.ok(r);Object.assign(r,p);return structuredClone(r);},
  }]));

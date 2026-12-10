@@ -1,6 +1,6 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.40';
 import { verifyStudentAccess } from '../../shared/authGuard.ts';
-import { familyTransactions, validCost } from "../../shared/familyRewards.mjs";
+import { familyPaidRequestIds, familyTransactions, validCost } from "../../shared/familyRewards.mjs";
 import { hasFirstMissionBadge } from '../../shared/firstMissionBadge.mjs';
 
 export default async function(req: Request): Promise<Response> {
@@ -39,7 +39,7 @@ export default async function(req: Request): Promise<Response> {
     const quizAttempts = quizRes || [];
     const wallet = walletRes?.[0] || { balance: 0, coins: 0 };
     const transactions = familyTransactions(wallet, transactionsRes || []);
-    const paidIds = new Set(transactions.filter(t => t.type === "spend").map(t => t.reference_id));
+    const paidIds = familyPaidRequestIds(wallet);
     const parentId = parentRelsRes.find(rel => rel.parent_id === childUser?.linked_parent_id)?.parent_id || null;
     const rewardRequests = (rewardRequestsRes || []).filter(r => !r.family_parent_id || r.family_parent_id === parentId)
       .map(r => ({ ...r, family_debited: paidIds.has(r.id) }));

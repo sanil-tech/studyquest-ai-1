@@ -5,7 +5,7 @@ const unavailable = () => new FamilyError(409, "Permintaan atau dompet ini perlu
 const lowBalance = () => new FamilyError(409, "Syiling tidak mencukupi untuk ganjaran ini.");
 export const validCost = cost => Number.isSafeInteger(cost) && cost > 0;
 const journal = wallet => {
-  if (wallet?.family_journal === undefined) return [];
+  if (wallet?.family_journal == null) return [];
   const rows = JSON.parse(wallet.family_journal);
   if (!Array.isArray(rows)) throw unavailable();
   return rows;
@@ -88,13 +88,14 @@ export async function decideFamilyReward(db, request, parent, action, note, now 
     }, { balance: wallet.balance - entry.amount, family_journal: JSON.stringify([entry, ...rows]) });
     if (saved) { receipt = entry; break; }
   }
-  if (!receipt) throw unavailable();
+  if (!receipt || receipt.amount !== request.coin_cost || !receipt.created_date) throw unavailable();
   const completed = await compare(requests, { ...exact, status: "pending", family_approval_started: true }, {
     status: "approved", family_decided_at: receipt.created_date,
   });
   if (completed || (await requests.get(request.id)).status === "approved") return result;
   throw unavailable();
 }
+export function familyPaidRequestIds(wallet) { return new Set(journal(wallet).map(row => row.reference_id)); }
 export function familyTransactions(wallet, legacy) {
   const present = new Set(legacy.filter(row => row.type === "spend").map(row => row.reference_id));
   const entries = journal(wallet).filter(row => !present.has(row.reference_id)).map(row => ({
