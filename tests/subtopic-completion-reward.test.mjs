@@ -47,13 +47,32 @@ test("existing completed subtopics receive no retrospective reward",async()=>{
 });
 
 test("failed settlement preserves completion, and retry does not credit again",async()=>{
- for(const fail of ["ledger","read"]){
+ for(const fail of ["ledger"]){
   const f=fixture(fail), r=await f.finish(), totals=f.totals();
   assert.equal(r.completed,true);assert.equal(r.reward.status,"pending_review");
   assert.equal((await f.finish()).reward.status,"pending_review");
   assert.deepEqual(f.totals(),totals);
   assert.equal(f.rows.LessonProgress[0].completion_reward_state,"needs_review");
  }
+});
+
+test("unavailable reads or duplicate wallets leave the core and bonus retryable without writing",async()=>{
+ const unavailable=fixture("read");
+ await assert.rejects(unavailable.finish(),/unavailable/);
+ assert.deepEqual(unavailable.rows.LessonProgress,[]);
+ const f=fixture();
+ f.rows.Wallet.push({id:"a",student_id:"P1",balance:0},{id:"b",student_id:"P1",balance:0});
+ await assert.rejects(f.finish(),/tidak tunggal/);
+ assert.deepEqual(f.rows.LessonProgress,[]);
+ assert.deepEqual(f.totals(),[0,0,0]);
+ f.rows.Wallet.pop();
+ assert.equal((await f.finish()).reward.status,"awarded");
+ f.rows.Wallet.push({id:"c",student_id:"P1",balance:0});
+ await assert.rejects(f.bonus(),/tidak tunggal/);
+ assert.equal(f.rows.LessonProgress[0].bonus_reward_state,undefined);
+ f.rows.Wallet.pop();
+ assert.equal((await f.bonus()).status,"awarded");
+ assert.deepEqual(f.totals(),[15,10,2]);
 });
 
 test("five bonus answers pay five coins once, only after core completion",async()=>{
