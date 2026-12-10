@@ -68,7 +68,7 @@ export function buildQuestionDiagram(q,topic){
     const isCompare=/Kelas A|beza/.test(q.stem);
     const labels=isCompare?(/Kelas A/.test(q.stem)?["Kelas A","Kelas B"]:["Aina","Adam"]):op==="+"?(/rak/.test(q.stem)?["Rak pertama","Rak kedua"]:["Buku cerita","Buku lukisan"]):["Sebelum dihantar atau dialih","Yang dihantar atau dialih"];
     const icon=/pelekat/.test(q.stem)?sticker:books;
-    return b([p(labels[0],a,icon),p(labels[1],v,icon)],isCompare?undefined:op);
+    return b([p(labels[0],a,icon),p(labels[1],v,icon)]);
   }
   return null;
 }

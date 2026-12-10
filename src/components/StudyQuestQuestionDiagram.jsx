@@ -3,7 +3,17 @@ import StudyQuestBundle from "@/components/StudyQuestBundle.jsx";
 
 function ObjectToken({icon}){
   if(!icon)return <span className="inline-block size-3.5 rounded-full border border-[#2C674C] bg-[#8CCCAB]" aria-hidden="true"/>;
-  if(icon.startsWith("boneka-"))return <span className={"grid size-6 place-items-center rounded-lg border text-[15px] "+(icon==="boneka-merah"?"border-rose-500 bg-rose-200":"border-blue-500 bg-blue-200")} aria-hidden="true">🧸</span>;
+  if(icon.startsWith("boneka-")){
+    const red=icon==="boneka-merah", color=red?"#D52D45":"#3574CD", line=red?"#8D1930":"#1D4B97";
+    return <svg viewBox="0 0 24 24" className="size-6 shrink-0" aria-hidden="true">
+      <circle cx="6.5" cy="6" r="3" fill={color} stroke={line}/><circle cx="17.5" cy="6" r="3" fill={color} stroke={line}/>
+      <ellipse cx="12" cy="15.7" rx="6" ry="6.7" fill={color} stroke={line}/>
+      <circle cx="12" cy="9.5" r="6.3" fill={color} stroke={line}/>
+      <ellipse cx="12" cy="11.7" rx="3" ry="2.3" fill="#FFF0DF"/><circle cx="9.7" cy="8.8" r=".75" fill="#202524"/><circle cx="14.3" cy="8.8" r=".75" fill="#202524"/>
+    </svg>;
+  }
+  if(icon==="🎀")return <svg viewBox="0 0 24 20" className="h-5 w-6 shrink-0" aria-hidden="true"><path d="M2 6h20l-3 4 3 4H2l3-4z" fill="#DF4975" stroke="#92244D"/></svg>;
+  if(icon==="🌰")return <svg viewBox="0 0 18 20" className="h-5 w-4 shrink-0" aria-hidden="true"><ellipse cx="9" cy="10" rx="4.5" ry="7.7" fill="#AA7040" stroke="#68451F" transform="rotate(26 9 10)"/></svg>;
   return <span aria-hidden="true" className="text-xl leading-none">{icon}</span>;
 }
 function Counters({n,icon}){
@@ -52,7 +62,7 @@ function PlacePanel({n,label,icon}){
     <div className="mt-1.5 grid grid-cols-2 gap-1.5 text-center">
       {hundreds>0?<div className="col-span-2 rounded-lg bg-[#E9F1FE] p-2 text-xs font-bold text-[#214965]">1 ratus · 100 {unit}</div>:null}
       <div className="rounded-lg bg-[#DFEFE4] p-1.5"><p className="text-xs font-bold">Puluh</p>
-        <div className="flex flex-wrap justify-center gap-.5">
+        <div className="flex flex-wrap justify-center gap-0.5">
           {Array.from({length:tens},(_,i)=><StudyQuestBundle key={i} icon={icon} className="h-5 w-7"/>)}
         </div>
         <p className="text-xs font-bold">{tens} {bundle}</p>

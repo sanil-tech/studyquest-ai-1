@@ -204,9 +204,14 @@ export default function AdminAddSubPreview() {
     return Number.isInteger(requested)&&requested>=1&&requested<=memoryCards.length?requested-1:0;
   });
   const [flip,setFlip]=useState(false);
-  const [quiz,setQuiz]=useState(0);
+  const [quiz,setQuiz]=useState(()=>{
+    if(params.get("hentian")!=="pengukuhan")return 0;
+    const requested=Number(params.get("soalan"));
+    const list=params.get("bonus")==="1"?topic.bonus:topic.core;
+    return Number.isInteger(requested)&&requested>=1&&requested<=list.length?requested-1:0;
+  });
   const [correct,setCorrect]=useState(false);
-  const [bonus,setBonus]=useState(false);
+  const [bonus,setBonus]=useState(()=>params.get("hentian")==="pengukuhan"&&params.get("bonus")==="1");
   const [complete,setComplete]=useState(false);
   const [audioMessage,setAudioMessage]=useState("");
   const [memoryAudio,setMemoryAudio]=useState(false);

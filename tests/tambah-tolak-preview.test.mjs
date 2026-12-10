@@ -23,9 +23,17 @@ test("all twelve admin-preview pages render their own Misi and five stops",async
   assert.ok(memory.includes("Kad 2 daripada 5") || /Kad<!-- --> 2|Kad <!-- -->2/.test(memory));
   assert.ok(memory.includes("Simbol dua garis mendatar")&&memory.includes("Apakah maksud tanda ini?"));
   assert.ok(!memory.includes("Nilai di sebelah kiri sama dengan nilai di sebelah kanan."),"answer not rendered before reveal");
+  const equal=mod.exports.render("/admin/content-studio/tambah-dan-tolak?misi=kenali-tambah&hentian=pengukuhan&soalan=4");
+  assert.ok(equal.includes('data-question-diagram="symbol-gap"'));
+  assert.ok(equal.includes("Tanda belum diisi")&&equal.includes("4 + 1"));
   for(const lesson of ADD_SUB_CHAPTER){
     const html=mod.exports.render("/admin/content-studio/tambah-dan-tolak?misi="+lesson.id);
     assert.ok(html.includes(lesson.title)&&html.includes(ADD_SUB_STORIES[lesson.id].opening)&&html.includes(ADD_SUB_STORIES[lesson.id].challenge)&&html.includes("Jom Teroka")&&html.includes("Muat turun nota"),lesson.id);
+    const groups=[["cuba",false,1],["pengukuhan",false,5],["pengukuhan",true,5]];
+    for(const [stop,bonus,n] of groups)for(let q=1;q<=n;q++){
+      const questionHtml=mod.exports.render("/admin/content-studio/tambah-dan-tolak?misi="+lesson.id+"&hentian="+stop+"&soalan="+q+(bonus?"&bonus=1":""));
+      assert.ok(questionHtml.includes('data-question-diagram='),lesson.id+" "+stop+" "+bonus+" "+q);
+    }
     for(const stage of ["Misi","Teroka","Cuba","Ingat","Pengukuhan"])assert.ok(html.includes(stage),lesson.id);
   }
 });
