@@ -23,7 +23,7 @@ test("all 12 lessons offer at least one guided, replayable operation and a disti
       for(const g of f.groups){assert.equal(g.total,g.tokens.reduce((r,t)=>r+t.value,0));assert.ok(g.tokens.length<=15);}
     });
   }
-  assert.equal(n,18);
+  assert.equal(n,19);
 });
 test("joining and removal move stable objects without inventing quantities",()=>{
   assert.deepEqual(totals(demo("kenali-tambah",1)),[[3,2],[5,0],[5]]);

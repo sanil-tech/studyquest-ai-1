@@ -107,7 +107,7 @@ function Question({question,onCorrect}) {
 
 function StoryArt({media,alt,closing=false}) {
   const src=closing?media?.closing:media?.opening;
-  return src?<img className="block aspect-[2/1] w-full bg-[#DFE9DD] object-cover object-center" src={src} alt={alt} decoding="async" fetchPriority={closing?"auto":"high"}/>:null;
+  return src?<img className="block aspect-[2/1] w-full bg-[#DFE9DD] object-cover object-center" src={src} alt={alt} decoding="async" fetchpriority={closing?"auto":"high"}/>:null;
 }
 
 function downloadDraft() {
