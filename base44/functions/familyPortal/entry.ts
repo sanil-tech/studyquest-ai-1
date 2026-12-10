@@ -67,7 +67,7 @@ export default async function(req: Request): Promise<Response> {
           ? { ...query, family_child_read: false, status: { $in: ["approved","rejected"] } }
           : { ...query, family_parent_read: false }, "-created_date", 100),
       ]);
-      const legacy = body.action === "list" ? await db.RewardRequest.filter({ student_id: id, family_parent_id: { $exists: false } }, "-created_date", 30) : [];
+      const legacy = body.action === "list" ? await db.RewardRequest.filter({ student_id: id, family_parent_id: null }, "-created_date", 30) : [];
       const oldRows = await Promise.all(legacy.map(async row => {
         if (!goodId(row.reward_id)) return null;
         const reward = await rowById(db.Reward, row.reward_id);

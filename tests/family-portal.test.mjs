@@ -30,6 +30,7 @@ function fixture() {
   };
   let interrupt=false;
   const matches = (r, query) => Object.entries(query).every(([k,v]) => {
+    if (v === null) return r[k] == null;
     if (v?.$exists !== undefined) return (r[k] !== undefined) === v.$exists;
     if (v?.$in) return v.$in.includes(r[k]);
     return r[k] === v;

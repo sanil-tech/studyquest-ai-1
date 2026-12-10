@@ -84,7 +84,7 @@ export async function decideFamilyReward(db, request, parent, action, note, now 
     const entry = { reference_id: request.id, amount: request.coin_cost, reason: "Ganjaran keluarga: " + request.reward_title, created_date: now };
     const saved = await compare(db.Wallet, {
       id: wallet.id, student_id: studentId, balance: wallet.balance,
-      family_journal: wallet.family_journal === undefined ? { $exists: false } : wallet.family_journal,
+      family_journal: wallet.family_journal ?? null,
     }, { balance: wallet.balance - entry.amount, family_journal: JSON.stringify([entry, ...rows]) });
     if (saved) { receipt = entry; break; }
   }
