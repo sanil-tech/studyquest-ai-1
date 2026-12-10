@@ -1,0 +1,18 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { build } from "esbuild";
+import { ADD_SUB_CHAPTER } from "../src/data/kssr/tambahTolakTahun1.mjs";
+test("all twelve admin-preview pages render their own Misi and five stops",async()=>{
+  const b=await build({
+    stdin:{contents:'import React from "react"; import {renderToString} from "react-dom/server"; import { StaticRouter } from "react-router-dom/server.js"; import Page from "./src/pages/AdminAddSubPreview.jsx"; export const render=path=>renderToString(React.createElement(StaticRouter,{location:path},React.createElement(Page)));',resolveDir:process.cwd()},
+    bundle:true,write:false,platform:"node",format:"cjs",jsx:"automatic",loader:{".jpg":"dataurl"},
+    alias:{"@/data":"./src/data","@/assets":"./src/assets"},logLevel:"silent",
+  });
+  const mod={exports:{}};
+  new Function("module","exports","require",b.outputFiles[0].text)(mod,mod.exports,(await import("node:module")).createRequire(import.meta.url));
+  for(const lesson of ADD_SUB_CHAPTER){
+    const html=mod.exports.render("/admin/content-studio/tambah-dan-tolak?misi="+lesson.id);
+    assert.ok(html.includes(lesson.title)&&html.includes(lesson.mission)&&html.includes("Muat turun nota"),lesson.id);
+    for(const stage of ["Misi","Teroka","Cuba","Ingat","Pengukuhan"])assert.ok(html.includes(stage),lesson.id);
+  }
+});
