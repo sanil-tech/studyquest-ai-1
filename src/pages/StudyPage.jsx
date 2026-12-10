@@ -5,7 +5,8 @@ import { numberLiveCatalog } from "@/lib/numberLiveCatalog.mjs";
 import { NUMBER_PRODUCTION_TOPIC, reviewedNumberMissionForLesson } from "../../base44/shared/reviewedNumberRelease.mjs";
 import NumberAdventureTrail from "@/components/student/NumberAdventureTrail";
 import { matchingMissionMapChapter } from "@/lib/missionMapNavigation.mjs";
-import { matchesEducationLevel, getStudentEducationLevel } from "@/lib/childUtils";
+import { getStudentEducationLevel } from "@/lib/childUtils";
+import { mathTopicForGrade, openedStudentSubject, studentSubjectCatalog } from "@/lib/studentSubjectCatalog.mjs";
 import { useStudentData } from "@/hooks/useStudentData";
 import { getChildSessionToken } from "@/lib/childSessionToken";
 import { kenaliSifarPublishedVersion, readKenaliSifarCatalogStatus } from "@/lib/kenaliSifarCatalogStatus.mjs";
@@ -20,6 +21,8 @@ import subjectMathArt from "@/assets/images/subject_matematik_art_1796042293773.
 import subjectScienceArt from "@/assets/images/subject_sains_art_1796042294003.jpg";
 import subjectLanguageArt from "@/assets/images/subject_bahasa_art_1796042295022.jpg";
 import bannerQuestArt from "@/assets/images/banner_student_quest_1796042292451.jpg";
+
+const SubjectLink = motion.create(Link);
 
 const SUBJECT_WORLDS_CONFIG = {
   science: {
@@ -84,71 +87,47 @@ export default function StudyPage() {
   const [subjects, setSubjects] = useState([]);
   const [topics, setTopics] = useState([]);
   const [publishedLessons, setPublishedLessons] = useState([]);
-  const [selectedSubject, setSelectedSubject] = useState(null);
-  const [user, setUser] = useState(null);
+  const [levels, setLevels] = useState([]);
   const [loading, setLoading] = useState(true);
   const [failedImages, setFailedImages] = useState({});
   const { studentId, studentUser: hookStudentUser, loading: hookLoading } = useStudentData();
   const [zeroProgress, setZeroProgress] = useState(null);
 
   useEffect(() => {
+    let active = true;
     const load = async () => {
+      setLoading(true);
       try {
-        setLoading(true);
         const subs = await base44.entities.Subject.list().catch(() => []);
-        const currentUser = hookStudentUser;
-
+        const mathSubjects = subs.filter(sub => /^(matematik|math|mathematics)$/i.test(sub.name?.trim()));
+        const [topicGroups, lessons, definedLevels] = await Promise.all([
+          Promise.all(mathSubjects.map(sub => base44.entities.Topic.filter({ subject_id: sub.id }).catch(() => []))),
+          base44.entities.Lesson.filter({ content_status: "published" }).catch(() => []),
+          subs.some(sub=>sub.level_id) ? base44.entities.Level.list().catch(() => []) : [],
+        ]);
+        if (!active) return;
         setSubjects(subs);
-        setUser(currentUser);
-
-        const targetSubjectKey = subjectId || querySubject;
-        if (targetSubjectKey) {
-          const SUBJECT_KEY_ALIASES = {
-            bm: ["bahasa melayu", "bahasa"],
-            ict: ["ict", "tmk", "rbt", "teknologi", "rekabentuk"],
-            art: ["seni", "art", "lukisan"],
-            science: ["science", "sains"],
-            math: ["math", "matematik"],
-            english: ["english", "inggeris"],
-            history: ["history", "sejarah"],
-          };
-          const aliases = SUBJECT_KEY_ALIASES[targetSubjectKey.toLowerCase()] || [
-            targetSubjectKey.toLowerCase(),
-          ];
-          const foundSubject = subs.find(
-            (s) =>
-              s.id === targetSubjectKey ||
-              aliases.some((alias) => s.name.toLowerCase().includes(alias))
-          );
-
-          if (foundSubject) {
-            setSelectedSubject(foundSubject);
-            const [topicList, lessonList] = await Promise.all([
-              base44.entities.Topic.filter({ subject_id: foundSubject.id }).catch(() => []),
-              base44.entities.Lesson.filter({ content_status: "published" }).catch(() => []),
-            ]);
-            setTopics(topicList || []);
-            setPublishedLessons(lessonList || []);
-          }
-        }
-      } catch (err) {
-        console.error("Error loading study map:", err);
+        setTopics(topicGroups.flat());
+        setPublishedLessons(lessons);
+        setLevels(definedLevels);
       } finally {
-        setLoading(false);
+        if (active) setLoading(false);
       }
     };
+    void load();
+    return () => { active = false; };
+  }, []);
 
-    load();
-  }, [subjectId, querySubject, hookStudentUser, hookLoading]);
-
-  // Strict topic filtering matching the student's education year level
+  const user = hookStudentUser;
   const studentLevel = getStudentEducationLevel(user);
   const hasStudentLevel = Boolean(studentLevel);
-
-  const filteredTopics = useMemo(() => {
-    if (!topics || !user || !hasStudentLevel) return [];
-    return topics.filter((t) => matchesEducationLevel(studentLevel, t.form_level));
-  }, [topics, user, hasStudentLevel, studentLevel]);
+  const catalog = useMemo(() => studentSubjectCatalog({
+    subjects, level: studentLevel, levels, topics, lessons: publishedLessons,
+  }), [subjects, studentLevel, levels, topics, publishedLessons]);
+  const selectedSubject = openedStudentSubject(catalog, subjectId || querySubject);
+  const filteredTopics = useMemo(() => selectedSubject
+    ? topics.filter(topic => topic.subject_id === selectedSubject.id && mathTopicForGrade(topic, studentLevel))
+    : [], [topics, selectedSubject, studentLevel]);
 
   const publishedLessonsByTopic = useMemo(() => {
     const map = {};
@@ -288,23 +267,6 @@ export default function StudyPage() {
     </span>;
   };
 
-  const handleSelectSubject = async (sub) => {
-    setSelectedSubject(sub);
-    setLoading(true);
-    try {
-      const [topicList, lessonList] = await Promise.all([
-        base44.entities.Topic.filter({ subject_id: sub.id }).catch(() => []),
-        base44.entities.Lesson.filter({ content_status: "published" }).catch(() => []),
-      ]);
-      setTopics(topicList || []);
-      setPublishedLessons(lessonList || []);
-    } catch (e) {
-      console.error(e);
-    } finally {
-      setLoading(false);
-    }
-  };
-
   const studentFirstName =
     user?.nickname || (user?.full_name ? user.full_name.split(" ")[0] : "Penjelajah");
   const studentLevelDisplay = studentLevel || "Tahap Belum Ditetapkan";
@@ -338,7 +300,7 @@ export default function StudyPage() {
     }
   },[loading,mapChapter]);
 
-  if (loading) {
+  if (loading || hookLoading) {
     return (
       <div className="space-y-6 py-2">
         <div className="h-32 rounded-2xl bg-[#EAEFE7] animate-pulse" />
@@ -387,14 +349,14 @@ export default function StudyPage() {
         <section>
           <div className="flex items-center justify-between mb-4">
             <h2 className="font-heading text-lg font-bold text-[#10261F]">
-              Senarai Subjek Tersedia
+              Subjek untuk {studentLevelDisplay}
             </h2>
             <span className="text-xs font-medium text-[#60756D] tabular-metric">
-              {subjects.length} subjek
+              {catalog.length} subjek
             </span>
           </div>
 
-          {subjects.length === 0 ? (
+          {catalog.length === 0 ? (
             <div className="bg-white rounded-2xl border border-[#DEE3D8] p-12 text-center space-y-2">
               <BookOpen className="w-8 h-8 text-[#7C9189] mx-auto" />
               <p className="font-heading font-bold text-[#10261F]">Tiada subjek ditemui</p>
@@ -404,19 +366,19 @@ export default function StudyPage() {
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              {subjects.map((sub, i) => {
+              {catalog.map((sub, i) => {
                 const config = getWorldConfig(sub);
                 const isBroken = Boolean(failedImages[sub.id]);
 
+                const Card = sub.ready ? SubjectLink : motion.article;
                 return (
-                  <motion.button
+                  <Card
                     key={sub.id}
-                    type="button"
+                    {...(sub.ready ? { to: `/study/${sub.id}` } : {})}
                     initial={{ opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: i * 0.04, duration: 0.25 }}
-                    onClick={() => handleSelectSubject(sub)}
-                    className="group text-left bg-white rounded-2xl border border-[#DEE3D8] hover:border-[#133E30]/50 overflow-hidden transition-all duration-200 flex flex-col focus:outline-none focus-visible:ring-2 focus-visible:ring-[#133E30]"
+                    className={`group text-left bg-white rounded-2xl border overflow-hidden transition-all duration-200 flex flex-col ${sub.ready ? "border-[#327553] hover:shadow-md focus-visible:ring-2 focus-visible:ring-[#133E30]" : "border-[#DEE3D8]"}`}
                   >
                     {/* Editorial Artwork Frame */}
                     <div className={`relative aspect-[4/3] w-full overflow-hidden bg-gradient-to-br ${config.fallbackGradient}`}>
@@ -435,6 +397,7 @@ export default function StudyPage() {
                         <span className="text-xs font-semibold tracking-wide text-[#F7F8F4]">
                           {config.worldName}
                         </span>
+                        {sub.ready && <span className="rounded-full bg-[#E0F2E5] px-2.5 py-1 text-xs font-bold text-[#12472E]">Sedia Dimulakan</span>}
                       </div>
                     </div>
 
@@ -450,11 +413,13 @@ export default function StudyPage() {
                       </div>
 
                       <div className="pt-3 border-t border-[#EDF1EA] flex items-center justify-between text-xs font-semibold text-[#133E30]">
-                        <span>Lihat Senarai Bab</span>
-                        <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                        {sub.ready ? <>
+                          <span>Lihat Senarai Bab</span>
+                          <ArrowRight aria-hidden="true" className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                        </> : <span className="rounded-full bg-[#F5EBD5] px-3 py-1.5 font-bold text-[#5F460F]">Akan Datang</span>}
                       </div>
                     </div>
-                  </motion.button>
+                  </Card>
                 );
               })}
             </div>
@@ -487,14 +452,13 @@ export default function StudyPage() {
         <div className="absolute inset-0 bg-gradient-to-r from-[#0C241C] via-[#0C241C]/88 to-[#0C241C]/45" />
 
         <div className="relative z-10 p-6 sm:p-7 flex flex-col gap-4">
-          <button
-            type="button"
-            onClick={() => setSelectedSubject(null)}
+          <Link
+            to="/study"
             className="inline-flex items-center gap-2 text-xs font-semibold text-[#D6E6DE] hover:text-white transition-colors self-start"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Kembali ke Peta Subjek</span>
-          </button>
+          </Link>
 
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
             <div>
