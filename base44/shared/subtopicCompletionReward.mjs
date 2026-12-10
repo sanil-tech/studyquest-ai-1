@@ -2,8 +2,7 @@ export const SUBTOPIC_CORE_REWARD = Object.freeze({ xp: 15, coins: 5 });
 
 const lockByPupil = new Map();
 
-/** Only callable after the route has verified the pupil, published lesson and all five core answers. */
-export async function finishValidatedSubtopic({ db, studentId, lessonId, sp, title }) {
+export async function withSubtopicPupilLock(studentId, work) {
   let unlock;
   const wait = lockByPupil.get(studentId) ?? Promise.resolve();
   const gate = new Promise((resolve) => { unlock = resolve; });
@@ -12,6 +11,16 @@ export async function finishValidatedSubtopic({ db, studentId, lessonId, sp, tit
   await wait;
 
   try {
+    return await work();
+  } finally {
+    unlock();
+    if (lockByPupil.get(studentId) === tail) lockByPupil.delete(studentId);
+  }
+}
+
+/** Only callable after the route has verified the pupil, lesson and all five core answers. */
+export async function finishValidatedSubtopic({ db, studentId, lessonId, sp, title }) {
+  return withSubtopicPupilLock(studentId, async () => {
     const rows = await db.LessonProgress.filter({ student_id: studentId, lesson_id: lessonId });
     const completed = rows.find((row) => row.completion_status === "completed");
     if (completed) {
@@ -69,8 +78,39 @@ export async function finishValidatedSubtopic({ db, studentId, lessonId, sp, tit
       await db.LessonProgress.update(progress.id, { completion_reward_state: "needs_review" }).catch(() => {});
       return { success: true, completed: true, reward: { status: "pending_review", xp: 0, coins: 0 } };
     }
-  } finally {
-    unlock();
-    if (lockByPupil.get(studentId) === tail) lockByPupil.delete(studentId);
-  }
+  });
+}
+
+/** Only callable after the route has verified all five published bonus answers. */
+export async function finishValidatedSubtopicBonus({db,studentId,lessonId,title}) {
+  return withSubtopicPupilLock(studentId, async () => {
+    const rows = await db.LessonProgress.filter({student_id:studentId,lesson_id:lessonId});
+    const completed = rows.find(row=>row.completion_status==="completed");
+    if (!completed) return {status:"core_required",coins:0,xp:0};
+    if (completed.bonus_reward_state === "settled") return {status:"already_claimed",coins:0,xp:0};
+    if (completed.bonus_reward_state) return {status:"pending_review",coins:0,xp:0};
+    const claim=await db.LessonProgress.update(completed.id,{bonus_reward_state:"processing"});
+    if (claim?.bonus_reward_state!=="processing") return {status:"pending_review",coins:0,xp:0};
+    const coins=5;
+    try {
+      const wallets=await db.Wallet.filter({student_id:studentId});
+      if (wallets.length>1) throw Error("Rekod dompet tidak tunggal.");
+      const row=wallets[0];
+      const wallet=row
+        ? await db.Wallet.update(row.id,{balance:Number(row.balance||0)+coins})
+        : await db.Wallet.create({student_id:studentId,balance:coins});
+      if (!wallet?.id) throw Error("Baki tidak disahkan.");
+      const tx=await db.CoinTransaction.create({
+        student_id:studentId,type:"earn",amount:coins,reference_id:"subtopic-bonus:"+completed.id,
+        reason:"Laluan Rahsia: "+title,
+      });
+      if (!tx?.id) throw Error("Transaksi tidak disahkan.");
+      const paid=await db.LessonProgress.update(completed.id,{bonus_reward_state:"settled"});
+      if (paid?.bonus_reward_state!=="settled") throw Error("Status ganjaran tidak disahkan.");
+      return {status:"awarded",coins,xp:0};
+    } catch {
+      await db.LessonProgress.update(completed.id,{bonus_reward_state:"needs_review"}).catch(()=>{});
+      return {status:"pending_review",coins:0,xp:0};
+    }
+  });
 }
