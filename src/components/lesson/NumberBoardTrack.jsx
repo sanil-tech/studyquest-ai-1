@@ -17,6 +17,9 @@ export default function NumberBoardTrack({
             <li key={index} className="sq-board-slot" data-hidden={hidden || undefined} aria-hidden={hidden || undefined}>
               <div className="sq-board-plank" data-state={state}>
                 <span>{hidden ? null : value == null ? <><span aria-hidden="true">?</span><span className="sq-board-sr">Tempat kosong</span></> : value}</span>
+                {state === "resolved" && <svg aria-hidden="true" focusable="false" className="sq-board-check" viewBox="0 0 16 16">
+                  <path d="m4 8 2.4 2.4L12 5" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>}
               </div>
               <div className="sq-board-post" aria-hidden="true" />
               {labels?.[index] && <span className="sq-board-label">{labels[index]}</span>}

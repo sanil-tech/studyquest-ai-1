@@ -126,3 +126,16 @@
   .sq-board-plank[data-state="active"] { outline-color: Highlight; }
   .sq-board-plank:is([data-state="reference"],[data-state="resolved"]) { border-width: 3px; }
 }
+
+.sq-board-check {
+  position: absolute;
+  inset-block-start: -.37rem;
+  inset-inline-end: -.25rem;
+  inline-size: 1.02rem;
+  block-size: 1.02rem;
+  border-radius: 50%;
+  background: #edf9e8;
+  color: #174c3c;
+  border: 1px solid #24634e;
+  pointer-events: none;
+}
