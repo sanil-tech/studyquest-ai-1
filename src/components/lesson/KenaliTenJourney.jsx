@@ -1,10 +1,10 @@
 import SubtopicRewardNotice from "./SubtopicRewardNotice";
 import React, { useEffect, useRef, useState } from "react";
-import { Volume2 } from "lucide-react";
 import sukuPortrait from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
 import { afterTenFeedback, holdTenCountAudio } from "@/lib/tenFeedbackAdvance.mjs";
 import { ZERO_STAGES } from "@/lib/kenaliSifarJourney";
 import SukuTrail from "./SukuTrail";
+import { afterMissionPicturesPaint } from "@/lib/missionPictureAudio.mjs";
 import storybook from "@/assets/images/story_guli_bakul_bilik_1796077480061.jpg";
 import { NUMBER_WORDS, TEN_FOCUS } from "../../../base44/shared/kenaliTenLearning.mjs";
 import { TEN_COPY, tenAudioPlan, tenCountClip, tenCountStep, tenQuestionPresentation } from "../../../base44/shared/kenaliTenAudio.mjs";
@@ -62,6 +62,9 @@ export default function KenaliTenJourney({lesson, isPreview = true, onCoreComple
   const [saveMessage,setSaveMessage]=useState("");
   const [urls,setUrls]=useState({}), [enabled,setEnabled]=useState(true), [last,setLast]=useState(null), [audioError,setAudioError]=useState(false);
   const player=useRef(null), title=useRef(null), quizQuestion=useRef(null);
+  const storyPicture=useRef(null), guidePicture=useRef(null), narratedMission=useRef(false);
+  const [loadedPictures,refreshPictures]=useState(0);
+  const notePictureLoaded=()=>refreshPictures(n=>n+1);
   const cancelAdvance=useRef(null), playTicket=useRef(0), countHold=useRef(null);
   const [countSpeaking,setCountSpeaking]=useState(false);
   const count=steps[step], example=step===0, done=marks.length===count;
@@ -112,6 +115,13 @@ export default function KenaliTenJourney({lesson, isPreview = true, onCoreComple
       if(error.name!=="AbortError")setAudioError(true);
     });
   };
+  useEffect(()=>{
+    if(stage!==0||!enabled||!urls.mission||narratedMission.current)return;
+    return afterMissionPicturesPaint([storyPicture.current,guidePicture.current],()=>{
+      narratedMission.current=true;
+      play("mission");
+    });
+  },[stage,enabled,urls.mission,loadedPictures]);
   const go=(next,clip)=>{setStage(next);play(clip)};
   const toggleVoice=()=>{
     if(enabled){stopAutoNext();player.current?.pause()}
@@ -175,15 +185,12 @@ export default function KenaliTenJourney({lesson, isPreview = true, onCoreComple
     <SukuTrail stage={stage} furthest={stage}/>
     {audioError&&<p role="status" className="text-sm text-slate-700">Bacaan belum dapat dimainkan. Kamu masih boleh baca dan teruskan.</p>}
     {stage===0&&<>
-      <img src={storybook} alt="Aina dan Adam bermain guli." className="max-h-64 w-full rounded-2xl bg-teal-50 object-contain"/>
+      <img ref={storyPicture} onLoad={notePictureLoaded} src={storybook} alt="Aina dan Adam bermain guli." className="max-h-64 w-full rounded-2xl bg-teal-50 object-contain"/>
       <div className="flex items-start gap-3 sm:gap-4">
-        <img src={sukuPortrait} width="72" height="72" alt="Suku Penyu" className="size-12 shrink-0 rounded-full border-2 border-emerald-200 bg-emerald-50 object-cover sm:size-[72px]"/>
+        <img ref={guidePicture} onLoad={notePictureLoaded} src={sukuPortrait} width="72" height="72" alt="Suku Penyu" className="size-12 shrink-0 rounded-full border-2 border-emerald-200 bg-emerald-50 object-cover sm:size-[72px]"/>
         <div className="min-w-0 space-y-2">
           <h3 className="text-xl font-extrabold text-teal-950">Misi Suku Penyu: Jom kira guli!</h3>
           <p className="text-lg leading-relaxed">{TEN_COPY.mission}</p>
-          {urls.mission&&<button className={outline+" inline-flex items-center gap-2"} type="button" onClick={()=>play("mission")}>
-            <Volume2 size={20} aria-hidden="true"/> Dengar sapaan
-          </button>}
         </div>
       </div>
       <button className={forward} onClick={()=>go(1,"demo")}>Ke Teroka: kira bersama Suku</button>
