@@ -1,3 +1,6 @@
+import BanyakSedikitStudent from "@/components/lesson/BanyakSedikitStudent";
+import {missionMapPath} from "@/lib/missionMapNavigation.mjs";
+import {NUMBER_PRODUCTION_TOPIC,readReviewedNumberRelease} from "../../base44/shared/reviewedNumberRelease.mjs";
 // src/pages/LessonPage.jsx
 import React, { useState, useEffect, useMemo } from "react";
 import { useParams, useNavigate, useLocation } from "react-router-dom";
@@ -241,6 +244,15 @@ export default function LessonPage() {
     ? twentyPublishedView(packageData, sortedBlocks) : {kind:"other"}, [packageData, sortedBlocks]);
   const isTulisPackage = packageData?.lesson?.topic_name === TULIS_LIVE_NAME && packageData?.curriculum_context?.topic_id === TULIS_LIVE_TOPIC && packageData?.lesson?.year_level === "Tahun 1" && packageData?.lesson?.sp_code === "1.3.1";
   const tulisView = useMemo(()=>isTulisPackage ? readTulisRows(sortedBlocks) : null,[isTulisPackage,sortedBlocks]);
+  const reviewedNumberPayload = sortedBlocks.find(b=>b.block_type==="STORY_HOOK")?.payload;
+  const numberRelease = useMemo(()=>{
+    const context=packageData?.curriculum_context, lesson=packageData?.lesson;
+    const topicAllowed=context?.topic_id===NUMBER_PRODUCTION_TOPIC&&context.subject_name==="Matematik";
+    if(!topicAllowed||lesson?.id!=="6b1a093fb3ec8e29c8a217a2"||lesson?.year_level!=="Tahun 1"||
+      (!isDraftPreview&&lesson?.status!=="published"))return null;
+    return readReviewedNumberRelease(reviewedNumberPayload,{title:lesson.topic_name,sp:lesson.sp_code});
+  },[packageData,isDraftPreview,reviewedNumberPayload]);
+  const backToMissionMap=()=>navigate(missionMapPath(subjectId,topicId));
   const totalBlocks = sortedBlocks.length || 1;
   const currentBlock = sortedBlocks[currentBlockIndex] || null;
   const isCurrentBlockCompleted = currentBlock && completedBlockIds.includes(currentBlock.id);
@@ -502,7 +514,16 @@ export default function LessonPage() {
               </div>
             )}
           </div>
-          {isTulisPackage ? (tulisView ? (
+          {numberRelease?.mission==="compare" ? (
+            <BanyakSedikitStudent key={v2LessonData.lesson_version_id} release={numberRelease} onMap={backToMissionMap}
+              onCoreComplete={isPreviewMode?undefined:async answers=>{
+                const childToken=getChildSessionToken();
+                if(!childToken)throw new Error("Log masuk melalui Portal Murid untuk menyimpan kemajuan.");
+                const {data}=await base44.functions.invoke("completeBanyakSedikitPractice",{
+                  lesson_version_id:v2LessonData.lesson_version_id,child_session_token:childToken,mode:"complete",answers
+                });
+                if(data?.success!==true||data?.completed!==true)throw new Error("Kemajuan belum disimpan.");
+              }}/>) : isTulisPackage ? (tulisView ? (
             <TulisTwentyJourney key={v2LessonData.lesson_version_id} blocks={tulisView.blocks} sukuAudio={tulisView.sukuAudio} preview={isPreviewMode}
               onCoreComplete={isPreviewMode ? undefined : async answers => {
                 const childToken=getChildSessionToken();

@@ -212,7 +212,7 @@ export const KSSR_MATEMATIK_TAHUN_1_LESSONS = [
       imageUrl: imgKebunRambutan,
       text: "Di kebun buah sekolah, Aina memetik 8 biji rambutan manakala adiknya Adam memetik 5 biji rambutan. Cikgu meminta mereka membandingkan bakul siapa yang lebih banyak.",
       helpContinuation: "Mari kita bantu Aina dan Adam memadankan rambutan satu-dengan-satu supaya tahu bakul mana lebih banyak.",
-      dialogue: "Hai {student_name}! Tengok dua bakul rambutan ini. Bakul siapa yang kelihatan lebih penuh?"
+      dialogue: "Hai {student_name}! Tengok dua bakul rambutan ini. Padankan buah satu-satu. Bakul mana ada baki?"
     },
     iCanStatement: "Saya boleh membandingkan dua kumpulan objek dan menyatakan banyak, sedikit, atau sama banyak.",
     cpa: {
@@ -228,7 +228,7 @@ export const KSSR_MATEMATIK_TAHUN_1_LESSONS = [
           bottomCount: 5,
           bottomItem: "rambutan",
           showPairing: false,
-          caption: "Cuba lihat dua baris rambutan di atas — baris manakah yang lebih panjang?"
+          caption: "Padankan satu rambutan Aina dengan satu rambutan Adam. Lihat baris yang ada baki."
         }
       },
       pictorial: {

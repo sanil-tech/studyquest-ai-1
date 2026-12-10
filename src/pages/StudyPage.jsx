@@ -1,6 +1,9 @@
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useEffect, useMemo, useRef } from "react";
 import { base44 } from "@/api/base44Client";
 import { useParams, useSearchParams, Link } from "react-router-dom";
+import { NUMBER_LESSON_TOTAL, numberLiveCatalog } from "@/lib/numberLiveCatalog.mjs";
+import { NUMBER_PRODUCTION_TOPIC } from "../../base44/shared/reviewedNumberRelease.mjs";
+import { matchingMissionMapChapter } from "@/lib/missionMapNavigation.mjs";
 import { matchesEducationLevel, getStudentEducationLevel } from "@/lib/childUtils";
 import { useStudentData } from "@/hooks/useStudentData";
 import { getChildSessionToken } from "@/lib/childSessionToken";
@@ -73,6 +76,9 @@ export default function StudyPage() {
   const [searchParams] = useSearchParams();
 
   const querySubject = searchParams.get("subject");
+  const returnChapter = searchParams.get("bab");
+  const returnMarker = useRef(null);
+  const focusedChapter = useRef(null);
 
   const [subjects, setSubjects] = useState([]);
   const [topics, setTopics] = useState([]);
@@ -152,6 +158,10 @@ export default function StudyPage() {
       map[les.topic_id].push(les);
     });
     Object.keys(map).forEach((tid) => {
+      if (tid === NUMBER_PRODUCTION_TOPIC && map[tid].some(les => les.topic_name !== "Nombor hingga 100")) {
+        map[tid] = numberLiveCatalog(map[tid]);
+        return;
+      }
       map[tid].sort((a, b) =>
         String(a.sp_code || a.topic_name || "").localeCompare(
           String(b.sp_code || b.topic_name || ""),
@@ -219,8 +229,24 @@ export default function StudyPage() {
     return () => { current=false; };
   },[childToken,tulisVersion,tulisKey]);
 
+  const comparisonVersion = publishedLessonsByTopic["6a67751abb108f8219842e83"]?.find(
+    l=>l.id==="6b1a093fb3ec8e29c8a217a2")?.published_version_id;
+  const comparisonKey=childToken&&comparisonVersion?studentId+":"+comparisonVersion:null;
+  const [comparisonProgress,setComparisonProgress]=useState(null);
+  useEffect(()=>{
+    if(!comparisonKey)return;
+    let active=true;
+    base44.functions.invoke("completeBanyakSedikitPractice",{
+      child_session_token:childToken,lesson_version_id:comparisonVersion,mode:"read"
+    }).then(({data})=>{
+      if(active&&data?.success===true)setComparisonProgress({key:comparisonKey,status:data.completed?"completed":"new"});
+    }).catch(()=>{if(active)setComparisonProgress({key:comparisonKey,status:"unknown"});});
+    return()=>{active=false;};
+  },[comparisonKey,childToken,comparisonVersion]);
+
   const noteAction = (lesson, fallback) => {
-    const status = kenaliSifarPublishedVersion(lesson) ? zeroStatus : kenaliTenPublishedVersion(lesson) ? tenStatus : kenaliTwentyPublishedVersion(lesson) ? twentyStatus : tulisTwentyPublishedVersion(lesson) ? tulisStatus : null;
+    const status = kenaliSifarPublishedVersion(lesson) ? zeroStatus : kenaliTenPublishedVersion(lesson) ? tenStatus : kenaliTwentyPublishedVersion(lesson) ? twentyStatus : tulisTwentyPublishedVersion(lesson) ? tulisStatus :
+      lesson.id==="6b1a093fb3ec8e29c8a217a2"&&comparisonProgress?.key===comparisonKey ? comparisonProgress?.status : null;
     if (status === "completed") {
       return <span className="flex shrink-0 flex-col items-end gap-1">
         <span className="inline-flex items-center gap-1 rounded-full bg-[#E0F2E5] px-2 py-1 text-xs font-bold text-[#12472E]">
@@ -274,6 +300,17 @@ export default function StudyPage() {
     }
     return SUBJECT_WORLDS_CONFIG.default;
   };
+
+  const mapChapter = matchingMissionMapChapter(filteredTopics,returnChapter);
+  useEffect(() => {
+    if (!mapChapter) { focusedChapter.current=null; return; }
+    const marker=returnMarker.current;
+    if (!loading && marker && focusedChapter.current!==mapChapter) {
+      focusedChapter.current=mapChapter;
+      marker.focus({preventScroll:true});
+      marker.scrollIntoView({block:"start"});
+    }
+  },[loading,mapChapter]);
 
   if (loading) {
     return (
@@ -494,10 +531,13 @@ export default function StudyPage() {
               return (
                 <motion.div
                   key={topic.id}
+                  ref={topic.id===mapChapter ? returnMarker : undefined}
+                  tabIndex={topic.id===mapChapter ? -1 : undefined}
+                  data-map-chapter={topic.id===mapChapter ? "current" : undefined}
                   initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.03 }}
-                  className="p-4 sm:p-5 space-y-3"
+                  className="scroll-mt-24 p-4 sm:p-5 space-y-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700"
                 >
                   <div className="flex items-center justify-between gap-4">
                     <div className="flex items-center gap-4 min-w-0">
@@ -511,7 +551,9 @@ export default function StudyPage() {
                         <p className="text-xs text-[#647971] mt-0.5">
                           {topic.form_level || studentLevelDisplay} · {selectedSubject.name} ·{" "}
                           <span className="font-semibold text-[#133E30]">
-                            {topicLessons.length} subtopik diterbitkan
+                            {topic.id === NUMBER_PRODUCTION_TOPIC
+                              ? `${topicLessons.length} daripada ${NUMBER_LESSON_TOTAL} subtopik tersedia`
+                              : `${topicLessons.length} subtopik diterbitkan`}
                           </span>
                         </p>
                       </div>
@@ -556,6 +598,10 @@ export default function StudyPage() {
             return (
               <motion.div
                 key={topic.id}
+                className="scroll-mt-24 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700"
+                ref={topic.id===mapChapter ? returnMarker : undefined}
+                tabIndex={topic.id===mapChapter ? -1 : undefined}
+                data-map-chapter={topic.id===mapChapter ? "current" : undefined}
                 initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.03 }}

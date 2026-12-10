@@ -11,7 +11,7 @@ export const ZERO_NEXT_ACTIONS = Object.freeze([
   "Jom jawab lima soalan",
 ]);
 
-export default function SukuTrail({ stage, furthest, onGoTo }) {
+export default function SukuTrail({ stage, furthest, onGoTo, complete = false }) {
   return (
     <nav aria-label="Jejak Suku" className="rounded-2xl border border-[#C8DDC8] bg-gradient-to-br from-[#F3FAEF] to-[#FFF7E3] p-3 sm:p-4">
       <div className="mb-2 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
@@ -20,7 +20,7 @@ export default function SukuTrail({ stage, furthest, onGoTo }) {
           Jejak Suku
         </p>
         <p className="text-sm font-semibold text-[#254A36]">
-          Kamu di sini: <strong>{ZERO_STAGES[stage]}</strong> · {stage + 1}/{ZERO_STAGES.length}
+          {complete ? "Pengembaraan selesai!" : <>Kamu di sini: <strong>{ZERO_STAGES[stage]}</strong> · {stage + 1}/{ZERO_STAGES.length}</>}
         </p>
       </div>
       <div className="relative isolate">
@@ -28,7 +28,7 @@ export default function SukuTrail({ stage, furthest, onGoTo }) {
         <ol className="grid grid-cols-5 gap-0.5">
           {ZERO_STAGES.map((label, index) => {
             const Icon = stops[index];
-            const current = stage === index;
+            const current = !complete && stage === index;
             const available = index <= furthest;
             const Stop = onGoTo ? "button" : "span";
             return (
