@@ -34,7 +34,7 @@ export default function WalletPage() {
   const balanceDisplay = data ? number.format(Number.isFinite(balance) ? balance : 0) : "—";
   return (
     <main className="mx-auto max-w-4xl space-y-6 px-3 pb-24 pt-5 text-[#112B20] sm:space-y-8 sm:px-5 sm:pt-8">
-      <Link to="/" className="inline-flex min-h-11 items-center gap-2 rounded-lg pr-2 text-sm font-bold text-[#285544] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#08765A]">
+      <Link to="/dashboard" className="inline-flex min-h-11 items-center gap-2 rounded-lg pr-2 text-sm font-bold text-[#285544] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#08765A]">
         <ArrowLeft aria-hidden="true" className="size-4" /> Utama
       </Link>
       <section aria-labelledby="wallet-title" className="relative isolate overflow-hidden rounded-[1.55rem] border border-[#285643] bg-[radial-gradient(ellipse_at_85%_8%,#3B694E_0%,transparent_63%),linear-gradient(135deg,#0E3025,#164735)] px-4 py-5 text-white shadow-[0_12px_30px_#133E301F] sm:rounded-[2rem] sm:px-8 sm:py-8">
