@@ -40,7 +40,7 @@ const chooseOperation = (stem,operation,hint) => pick(stem,operation,operation==
 const notes=[
 {
  id:"kenali-tambah", title:"Kenali Tambah", pages:"56–59", dskp:["2.1.1","2.1.2","2.1.3"], alignment:["2.1.1","2.1.2"],
- place:"Meja buah", mission:"Suku mahu menulis label untuk satu pinggan. Aina bawa tiga strawberi. Adam bawa dua lagi. Bantu Suku cari jumlah strawberi.",
+ place:"Meja buah", mission:"Tetamu mahu semua strawberi dalam satu pinggan. Aina bawa tiga dan Adam bawa dua. Bantu mereka satukan strawberi dan cari nombor untuk kad Suku.",
  art:"Pembuka: tiga strawberi jelas di pinggan Aina dan dua di dulang Adam, dengan kad kosong. Penutup: lima strawberi jelas di satu pinggan dan kad berangka 5.",
  worked:[
   W("Bilang dua kumpulan","Bilang strawberi Aina: satu, dua, tiga. Sekarang bilang strawberi Adam: satu, dua.",V("groups",[3,2],"🍓")),
@@ -51,7 +51,7 @@ const notes=[
  cards:[["Apakah nama tanda +?","Tambah."],["Apakah maksud =?","Kiri dan kanan mempunyai nilai yang sama."],["5 = 1 + 4. Betul atau tidak?","Betul. Kedua-dua bahagian bernilai lima."]],
  core:[add(1,2,"Satu strawberi di pinggan. Dua lagi ditambah. Berapakah jumlah?",null,V("groups",[1,2],"🍓")),symbol("Pilih simbol untuk gabungkan dua kumpulan.","+",["−","="],"Di sini tiada benda dikeluarkan.","Simbol + dibaca tambah."),add(4,2,"Empat strawberi Aina digabung dengan dua strawberi Adam. Berapakah jumlah?",null,V("groups",[4,2],"🍓")),symbol("Empat tambah satu mempunyai nilai yang sama dengan lima. Simbol manakah sesuai di tengah?","=",["+","−"],"Bandingkan nilai di kedua-dua belah.","Simbol = bermaksud kedua-dua belah sama nilai."),add(2,5)],
  bonus:[add(5,3),add(0,4),add(6,2),add(3,4),symbol("6 □ 2 + 4. Pilih tanda untuk menunjukkan kedua-duanya sama nilai.","=",["+","−"],"Bilang dua dan empat dahulu.","Enam sama dengan dua tambah empat.")],
- ending:"Terima kasih! Label lima strawberi sudah siap. Aina dan Adam boleh hidangkan pinggan itu.",
+ ending:"Aina dan Adam sudah satukan strawberi. Aina tulis 5 pada kad Suku. Adam hidangkan satu pinggan berisi lima strawberi kepada tetamu.",
  reflection:"Saya boleh gabungkan dua kumpulan dan tulis ayat tambah."
 },{
  id:"tambah-cepat", title:"Tambah Cepat", pages:"60–62", dskp:["2.2.1"],alignment:["2.2.1"],
