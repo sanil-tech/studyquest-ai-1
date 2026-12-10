@@ -2,6 +2,8 @@ import React, { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronDown, ClipboardList, Volume2 } from "lucide-react";
 import { ADD_SUB_CHAPTER, ADD_SUB_PROJECTS, ADD_SUB_SOURCES, ADD_SUB_STOPS } from "@/data/kssr/tambahTolakTahun1.mjs";
+import { ADD_SUB_STORIES } from "@/data/kssr/tambahTolakCeritaTahun1.mjs";
+import { ADD_SUB_STORY_MEDIA } from "@/data/kssr/tambahTolakCeritaMedia.mjs";
 import suku from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
 
 const btn="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[#C6DCCE] bg-white px-3.5 py-2 text-sm font-bold text-[#1A4D38] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E6845] disabled:opacity-50";
@@ -101,22 +103,27 @@ function Question({question,onCorrect}) {
   </div>;
 }
 
+function StoryArt({media,alt,closing=false}) {
+  const src=closing?media?.closing:media?.opening;
+  return src?<img className="block aspect-[3/2] w-full bg-[#DFE9DD] object-cover object-center" src={src} alt={alt} decoding="async" fetchPriority={closing?"auto":"high"}/>:null;
+}
+
 function downloadDraft() {
-  const questionText = (q,i) => (i+1) + ". " + q.stem + "\\n   Pilihan: " + q.choices.join(" | ");
+  const questionText = (q,i) => (i+1) + ". " + q.stem + "\n   Pilihan: " + q.choices.join(" | ");
   const note = ["# StudyQuest · Matematik Tahun 1 · Tambah dan Tolak", "Draf untuk semakan. Pengukuhan formatif, bukan penetapan TP.", ...ADD_SUB_CHAPTER.flatMap((n,i) => [
     "## "+(i+1)+". "+n.title,
     "Buku Teks Jilid 1, halaman "+n.pages+" · DSKP asal "+n.dskp.join(", ")+" · Penjajaran Edisi 3 "+n.alignment.join(", "),
-    "### Misi\\n"+n.mission+"\\n\\nIlustrasi cerita: "+n.art,
-    "### Teroka\\n"+n.worked.map(w=>"- **"+w.title+":** "+w.say+"\\n  Rajah: "+w.visual.kind+" · "+w.visual.values.join(" | ")).join("\\n"),
-    "### Cuba\\n"+questionText(n.practice,0),
-    "### Ingat\\n"+n.cards.map(([q,a])=>"- "+q+" → "+a).join("\\n"),
-    "### Pengukuhan: 5 teras\\n"+n.core.map(questionText).join("\\n"),
-    "### Misi Berjaya\\n"+n.ending+"\\n\\n"+n.reflection,
-    "### Bonus pilihan\\n"+n.bonus.map(questionText).join("\\n"),
+    "### Misi\n"+ADD_SUB_STORIES[n.id].title+"\n\n"+ADD_SUB_STORIES[n.id].opening+"\n\nSuku: "+ADD_SUB_STORIES[n.id].challenge,
+    "### Teroka\n"+n.worked.map(w=>"- **"+w.title+":** "+w.say+"\n  Rajah: "+w.visual.kind+" · "+w.visual.values.join(" | ")).join("\n"),
+    "### Cuba\n"+questionText(n.practice,0),
+    "### Ingat\n"+n.cards.map(([q,a])=>"- "+q+" → "+a).join("\n"),
+    "### Pengukuhan: 5 teras\n"+n.core.map(questionText).join("\n"),
+    "### Misi Berjaya\n"+ADD_SUB_STORIES[n.id].closing+"\n\n"+n.reflection,
+    "### Bonus pilihan\n"+n.bonus.map(questionText).join("\n"),
     ...(n.extension?[n.extension]:[]),
-    "### Skema guru\\nCuba: "+n.practice.answer+" · Teras: "+n.core.map(q=>q.answer).join(" | ")+" · Bonus: "+n.bonus.map(q=>q.answer).join(" | "),
+    "### Skema guru\nCuba: "+n.practice.answer+" · Teras: "+n.core.map(q=>q.answer).join(" | ")+" · Bonus: "+n.bonus.map(q=>q.answer).join(" | "),
     ...ADD_SUB_PROJECTS.filter(project=>project.after===n.id).map(project=>project.name+": "+project.task),
-  ])].join("\\n\\n");
+  ])].join("\n\n");
   const url=URL.createObjectURL(new Blob([note],{type:"text/markdown;charset=utf-8"}));
   const link=document.createElement("a");link.href=url;link.download="StudyQuest-Tahun-1-Tambah-dan-Tolak.md";
   document.body.append(link);link.click();link.remove();window.setTimeout(()=>URL.revokeObjectURL(url),1000);
@@ -133,6 +140,8 @@ function readNote(text,setAudioMessage) {
 export default function AdminAddSubPreview() {
   const [params,setParams]=useSearchParams();
   const topic=ADD_SUB_CHAPTER.find(n=>n.id===params.get("misi")) || ADD_SUB_CHAPTER[0];
+  const story=ADD_SUB_STORIES[topic.id];
+  const art=ADD_SUB_STORY_MEDIA[topic.id];
   const [stage,setStage]=useState(0);
   const [example,setExample]=useState(0);
   const [card,setCard]=useState(0);
@@ -152,7 +161,7 @@ export default function AdminAddSubPreview() {
   useEffect(()=>()=>window.speechSynthesis?.cancel(),[topic.id,stage,example,card,quiz,flip,complete,bonus]);
   const row=topic.worked[example];
   const activeQ=(bonus?topic.bonus:topic.core)[quiz];
-  const script=stage===0?topic.mission:stage===1?row.say:stage===2?topic.practice.stem:stage===3?topic.cards[card][flip?1:0]:complete?(bonus?"Laluan bonus selesai.":topic.ending):activeQ.stem;
+  const script=stage===0?story.opening+" "+story.challenge:stage===1?(example===0?story.bridge+" ":"")+row.say:stage===2?topic.practice.stem:stage===3?topic.cards[card][flip?1:0]:complete?(bonus?"Laluan bonus selesai.":story.closing):activeQ.stem;
   const project=ADD_SUB_PROJECTS.find(p=>p.after===topic.id);
   const i=ADD_SUB_CHAPTER.indexOf(topic);
 
@@ -184,12 +193,21 @@ export default function AdminAddSubPreview() {
           </nav>
           <button type="button" className={btn} onClick={()=>readNote(script,setAudioMessage)}><Volume2 aria-hidden="true" className="size-4" /> Dengar bacaan pratonton</button>
           {audioMessage&&<p role="status" className="text-sm">{audioMessage}</p>}
-          {stage===0&&<div className="grid items-center gap-4 rounded-3xl bg-[#EAF4E8] p-4 sm:grid-cols-[7rem_minmax(0,1fr)]">
-            <img className="size-24 rounded-2xl object-cover sm:size-28" src={suku} alt="Suku Penyu, pemandu misi"/>
-            <div><h3 className="text-xl font-black">Misi di {topic.place.toLowerCase()}</h3><p className="mt-2 leading-relaxed">{topic.mission}</p></div>
-          </div>}
+          {stage===0&&<article aria-label="Babak pembuka" className="overflow-hidden rounded-3xl border border-[#D4E7D6] bg-[#F4F9F1]">
+            <StoryArt media={art} alt={story.openingAlt}/>
+            <div className="space-y-3 p-4 sm:p-6">
+              <p className="text-xs font-black uppercase tracking-[0.16em] text-[#406850]">Babak pembuka</p>
+              <h3 className="font-heading text-2xl font-black sm:text-3xl">{story.title}</h3>
+              <p className="max-w-[57ch] text-base leading-relaxed sm:text-lg">{story.opening}</p>
+              <div className="flex items-center gap-3 rounded-2xl bg-white px-3 py-3 text-[#174E37] shadow-sm">
+                <img className="size-12 shrink-0 rounded-xl object-cover" src={suku} alt=""/>
+                <div><p className="text-sm font-black">Suku Penyu</p><p className="font-bold leading-snug">{story.challenge}</p></div>
+              </div>
+            </div>
+          </article>}
           {stage===1&&<div>
             <p className="mb-2 text-sm font-bold">Kad Teroka {example+1}/{topic.worked.length}</p>
+            {example===0&&<p className="mb-3 rounded-xl bg-[#EEF6EB] px-3 py-2 text-sm font-bold text-[#245C40]">{story.bridge}</p>}
             <h3 className="text-xl font-black">{row.title}</h3><p className="mt-2 leading-relaxed">{row.say}</p><Visual visual={row.visual} />
             <div className="mt-3 flex gap-2"><button type="button" className={btn} disabled={example===0} onClick={()=>setExample(n=>n-1)}>Kad sebelumnya</button>
               <button type="button" className={strong} onClick={()=>example+1<topic.worked.length?setExample(n=>n+1):go(2)}>{example+1<topic.worked.length?"Kad seterusnya":"Pergi ke Cuba"}</button></div>
@@ -209,22 +227,25 @@ export default function AdminAddSubPreview() {
             <Question key={topic.id+"-"+bonus+"-"+quiz} question={activeQ} onCorrect={()=>setCorrect(true)}/>
             <button type="button" disabled={!correct} className={strong+" mt-2"} onClick={()=>{setCorrect(false);if(quiz===4)setComplete(true);else setQuiz(n=>n+1);}}>
               {quiz===4?"Selesaikan":"Soalan seterusnya"}<ArrowRight aria-hidden="true" className="size-4" /></button>
-          </div>:<div className="space-y-3 rounded-2xl bg-[#E7F5E7] p-4">
+          </div>:<article className="overflow-hidden rounded-3xl border border-[#D4E7D6] bg-[#E7F5E7]">
+            {!bonus&&<StoryArt media={art} alt={story.closingAlt} closing/>}
+            <div className="space-y-3 p-4 sm:p-6">
             <h3 className="flex items-center gap-2 text-xl font-black"><Check aria-hidden="true" className="size-5" />{bonus?"Bonus selesai":"Misi Berjaya"}</h3>
-            <p>{bonus?"Bagus! Kamu habiskan latihan bonus.":topic.ending}</p><p className="font-bold">{topic.reflection}</p>
+            <p className="max-w-[57ch] text-base leading-relaxed sm:text-lg">{bonus?"Bagus! Kamu habiskan latihan bonus.":story.closing}</p><p className="font-bold">{topic.reflection}</p>
             {topic.extension&&<p className="text-sm">{topic.extension}</p>}
             {project&&<p className="text-sm"><strong>{project.name}:</strong> {project.task}</p>}
             <div className="flex flex-wrap gap-2">
               {!bonus&&<button type="button" className={btn} onClick={()=>{setBonus(true);setComplete(false);setQuiz(0);}}>Cuba Bonus</button>}
               {i+1<ADD_SUB_CHAPTER.length&&<button type="button" className={strong} onClick={()=>start(ADD_SUB_CHAPTER[i+1].id)}>Subtopik seterusnya</button>}
             </div>
-          </div>)}
-          {(stage===0||stage===2)&&<button type="button" className={strong} onClick={()=>go(stage+1)}>Hentian seterusnya <ArrowRight aria-hidden="true" className="size-4"/></button>}
+            </div>
+          </article>)}
+          {(stage===0||stage===2)&&<button type="button" className={strong} onClick={()=>go(stage+1)}>{stage===0?"Jom Teroka":"Hentian seterusnya"} <ArrowRight aria-hidden="true" className="size-4"/></button>}
           <details className="rounded-2xl border border-[#DCEEDE] px-3 py-2 text-sm">
             <summary className="flex min-h-10 cursor-pointer items-center gap-2 font-bold"><ClipboardList aria-hidden="true" className="size-4"/> Catatan semakan guru <ChevronDown aria-hidden="true" className="ml-auto size-4"/></summary>
             <div className="space-y-2 pb-2">
               <p>Buku teks Jilid 1, halaman {topic.pages}. DSKP asal: {topic.dskp.join(", ")}. Rujukan Penjajaran Edisi 3: {topic.alignment.join(", ")}.</p>
-              <p>Cadangan ilustrasi cerita: {topic.art}</p><p>Skrip aktif: {script}</p>
+              <p>Ilustrasi babak berasingan daripada rajah matematik.</p><p>Skrip aktif: {script}</p>
               <p>Soalan pengukuhan bersifat formatif; tiada Tahap Penguasaan ditetapkan secara automatik.</p>
             </div>
           </details>
