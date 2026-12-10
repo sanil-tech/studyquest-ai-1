@@ -1,3 +1,4 @@
+import {matchesNumberBank} from "./reviewedNumberStorage.mjs";
 import {practiceQuestions} from "./numberCuratedQuestions.mjs";
 import {REVIEWED_NARRATION} from "./reviewedNumberNarration.mjs";
 import {MISSION_SUCCESS_CLIP,publicMissionAudioUrl,savedMissionSuccessUrl} from "./numberMissionSuccess.mjs";
@@ -22,7 +23,7 @@ export function readReviewedNumberRelease(payload,{title,sp,appId="6a3f271e41dc4
  const [name,code]=NUMBER_RELEASE[payload.mission];
  if(title!=="Nombor hingga 100 — "+name||sp!==code)return null;
  const plan=REVIEWED_NARRATION[payload.mission],clips=payload.suku_audio;
- if(!plan||!clips||Object.keys(clips).length!==Object.keys(plan).length+1||!savedMissionSuccessUrl(payload.mission,clips,appId))return null;
+ if(!clips||Object.keys(clips).length!==Object.keys(plan).length+1||!savedMissionSuccessUrl(payload.mission,clips,appId))return null;
  for(const [key,script] of Object.entries(plan)){
   const c=Object.hasOwn(clips,key)?clips[key]:null;
   if(!c||c.script!==script||c.voice!=="leda"||!publicMissionAudioUrl(c.url,appId))return null;
@@ -37,7 +38,6 @@ export function reviewedNumberMissionForLesson(lesson){
 export function reviewedNumberPublishProblems(lesson,version,blocks,bank){
  const mission=reviewedNumberMissionForLesson(lesson);
  if(!mission)return [];
- if(mission!=="compare")return ["Subtopik ini belum tersedia pada binaan murid."];
  const errors=[];
  const [,sp]=NUMBER_RELEASE[mission];
  if(!version?.id||version.lesson_id!==lesson.id||!["draft","under_review"].includes(version.status)||
@@ -58,7 +58,7 @@ export function reviewedNumberPublishProblems(lesson,version,blocks,bank){
  };
  if(questions.length!==10||new Set(questions.map(q=>q?.question_id).filter(Boolean)).size!==10||
     !questions.every(validRow))errors.push("Bank draf perlu 10 soalan sah dan terikat pada versi ini.");
- else if(mission==="compare"&&!matchesReviewedComparisonBank(lesson.id,version?.id,questions,"draft"))errors.push("Bank Banyak dan Sedikit tidak sepadan dengan soalan pada paparan murid.");
+ else if(mission==="compare"?!matchesReviewedComparisonBank(lesson.id,version?.id,questions,"draft"):!matchesNumberBank(mission,lesson.id,version?.id,sp,questions,"draft"))errors.push("Bank soalan tidak sepadan dengan paparan murid.");
  if(version?.preview_status!=="APPROVED"||version?.preview_checklist_completed!==true)errors.push("Pratonton versi dan senarai semak belum diluluskan.");
  return errors;
 }

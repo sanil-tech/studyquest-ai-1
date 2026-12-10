@@ -1,0 +1,2738 @@
+{
+  "6b17f273a2491551259fb410": [
+    {
+      "order_number": 1,
+      "block_type": "STORY_HOOK",
+      "title": "Kisah Permulaan",
+      "payload": {
+        "story_text": "Di beranda rumah, Aina dan Adam meletakkan bakul masing-masing di atas meja. Adam menjenguk ke dalam bakulnya.",
+        "help_continuation": "Berapakah bilangan epal di dalam bakul Adam?",
+        "mascot_dialogue": "Mari kita perhatikan kedua-dua bakul, {student_name}!",
+        "tts_script": "Di beranda rumah, Aina dan Adam meletakkan bakul masing-masing di atas meja. Adam menjenguk ke dalam bakulnya. Mari kita perhatikan kedua-dua bakul, {student_name}!",
+        "image_url": "",
+        "subject": "Matematik",
+        "grade": "Tahun 1",
+        "topic": "Nombor hingga 100",
+        "banner_theme": "",
+        "image_prompt_schema": {
+          "schema_version": "1.0",
+          "characters": [
+            {
+              "name": "Aina",
+              "role": "student",
+              "age_group": "child_7_9",
+              "appearance": "Baju kurung biru kehijauan",
+              "position": "left"
+            },
+            {
+              "name": "Adam",
+              "role": "student",
+              "age_group": "child_7_9",
+              "appearance": "Baju kuning",
+              "position": "right"
+            }
+          ],
+          "objects": [
+            {
+              "item": "epal",
+              "count": 5,
+              "color": "merah",
+              "container": "bakul anyaman kiri",
+              "owner": "Aina",
+              "visual_arrangement": "Lima epal berasingan dalam satu baris."
+            },
+            {
+              "item": "epal",
+              "count": 0,
+              "color": "",
+              "container": "bakul anyaman kanan",
+              "owner": "Adam",
+              "visual_arrangement": "Dasar bakul kelihatan jelas; tiada epal."
+            }
+          ],
+          "action": {
+            "primary_verb": "observing",
+            "description_en": "Adam peers into his basket.",
+            "description_ms": "Adam menjenguk ke dalam bakulnya.",
+            "interaction_focus": "Both basket interiors are visible."
+          },
+          "environment": {
+            "setting_id": "home_kitchen",
+            "setting_name": "Beranda rumah",
+            "location_ms": "Beranda rumah",
+            "props": [
+              "Meja kayu",
+              "Dua bakul anyaman"
+            ],
+            "lighting": "Cahaya siang",
+            "mood": "Ingin tahu"
+          },
+          "visual_style": {
+            "art_style": "Warm Malaysian children's storybook watercolor and hand-painted illustration",
+            "composition": "wide children's picture book scene, expressive faces, objects clearly visible",
+            "aspect_ratio": "16:9",
+            "no_text_overlay": true
+          },
+          "compiled_prompt": "Warm Malaysian children's storybook watercolor and hand-painted illustration, 16:9 wide children's picture book scene, expressive faces, objects clearly visible. Environment: Beranda rumah (Cahaya siang). Props: Meja kayu, Dua bakul anyaman. Characters: Aina (Baju kurung biru kehijauan, positioned on the left); Adam (Baju kuning, positioned on the right). Action: Adam peers into his basket. (Both basket interiors are visible.). Objects: Lima epal berasingan dalam satu baris.; Dasar bakul kelihatan jelas; tiada epal.. No text, labels, or watermark written inside the image."
+        },
+        "image_generation_params": {
+          "schema_version": "1.0",
+          "characters": [
+            {
+              "name": "Aina",
+              "role": "student",
+              "age_group": "child_7_9",
+              "appearance": "Baju kurung biru kehijauan",
+              "position": "left"
+            },
+            {
+              "name": "Adam",
+              "role": "student",
+              "age_group": "child_7_9",
+              "appearance": "Baju kuning",
+              "position": "right"
+            }
+          ],
+          "objects": [
+            {
+              "item": "epal",
+              "count": 5,
+              "color": "merah",
+              "container": "bakul anyaman kiri",
+              "owner": "Aina",
+              "visual_arrangement": "Lima epal berasingan dalam satu baris."
+            },
+            {
+              "item": "epal",
+              "count": 0,
+              "color": "",
+              "container": "bakul anyaman kanan",
+              "owner": "Adam",
+              "visual_arrangement": "Dasar bakul kelihatan jelas; tiada epal."
+            }
+          ],
+          "action": {
+            "primary_verb": "observing",
+            "description_en": "Adam peers into his basket.",
+            "description_ms": "Adam menjenguk ke dalam bakulnya.",
+            "interaction_focus": "Both basket interiors are visible."
+          },
+          "environment": {
+            "setting_id": "home_kitchen",
+            "setting_name": "Beranda rumah",
+            "location_ms": "Beranda rumah",
+            "props": [
+              "Meja kayu",
+              "Dua bakul anyaman"
+            ],
+            "lighting": "Cahaya siang",
+            "mood": "Ingin tahu"
+          },
+          "entities": [
+            {
+              "entity": "epal",
+              "type": "object",
+              "count": 5,
+              "color": "merah",
+              "container": "bakul anyaman kiri",
+              "owner": "Aina"
+            },
+            {
+              "entity": "epal",
+              "type": "object",
+              "count": 0,
+              "color": "",
+              "container": "bakul anyaman kanan",
+              "owner": "Adam"
+            }
+          ],
+          "attributes": [
+            "merah"
+          ],
+          "setting": "Beranda rumah",
+          "generated_at": "2026-12-07T06:28:03.060Z"
+        },
+        "context_keywords": [],
+        "image_prompt_enriched": "Warm Malaysian children's storybook watercolor and hand-painted illustration, 16:9 wide children's picture book scene, expressive faces, objects clearly visible. Environment: Beranda rumah (Cahaya siang). Props: Meja kayu, Dua bakul anyaman. Characters: Aina (Baju kurung biru kehijauan, positioned on the left); Adam (Baju kuning, positioned on the right). Action: Adam peers into his basket. (Both basket interiors are visible.). Objects: Lima epal berasingan dalam satu baris.; Dasar bakul kelihatan jelas; tiada epal.. No text, labels, or watermark written inside the image.",
+        "zero_revision": "kenali-sifar-r2",
+        "zero_access_revision": "kenali-sifar-pembaca-awal-r1",
+        "suku_audio": {
+          "mission-retry": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/94b11e45dc9b70d1a9fb427fa5fafc20_suku-dfa4336043ac4681ba106c32ddb8974ad73f3b7af01b73f8294db388ca8c3262.wav",
+            "hash": "dfa4336043ac4681ba106c32ddb8974ad73f3b7af01b73f8294db388ca8c3262",
+            "voice": "leda"
+          },
+          "practice-feedback-empty": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/e1452380bb281d8357047465eca66a8b_suku-0ae007ecda4813ada1fa57d1f37d8eccf6f16dde484379a616185513fc5f57b9.wav",
+            "hash": "0ae007ecda4813ada1fa57d1f37d8eccf6f16dde484379a616185513fc5f57b9",
+            "voice": "leda"
+          },
+          "practice-feedback-full": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/4f9be54566bdbb4cc9dd4324023f1101_suku-71e531ee3a9051ff735bc802194549426f14dc9f83b4d9d8098ce543dad60d18.wav",
+            "hash": "71e531ee3a9051ff735bc802194549426f14dc9f83b4d9d8098ce543dad60d18",
+            "voice": "leda"
+          },
+          "practice-feedback-retry": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/97dba47e40a8b109385ffe9d7fdd7c8b_suku-613b3b51aad14b03e5e316b2c8f03d6c79cd300a75111ac7a7d53de4745ec363.wav",
+            "hash": "613b3b51aad14b03e5e316b2c8f03d6c79cd300a75111ac7a7d53de4745ec363",
+            "voice": "leda"
+          },
+          "worked-guli-1": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/ef95334adf6fb2e34eec6a3a09f23ee8_suku-f6ebca45a4745e71e7d1394d721158d2b24b65da2fc8f12e6343daf6cb3559fc.wav",
+            "hash": "f6ebca45a4745e71e7d1394d721158d2b24b65da2fc8f12e6343daf6cb3559fc",
+            "voice": "leda"
+          },
+          "worked-guli-2": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/64f41b0598e8a6e1ecab64a8bd0cdc06_suku-948f901614b10c2c81d118bc67a1504b72c89c625ae1a44aba80d5facd9a62aa.wav",
+            "hash": "948f901614b10c2c81d118bc67a1504b72c89c625ae1a44aba80d5facd9a62aa",
+            "voice": "leda"
+          },
+          "worked-guli-3": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/fc00be6ab5d29c4a7e4cb261b35a76d2_suku-560577672681b0a7ee0817b5d2a1154c8367ee2526a38e88ff18c2d1ef3d8e57.wav",
+            "hash": "560577672681b0a7ee0817b5d2a1154c8367ee2526a38e88ff18c2d1ef3d8e57",
+            "voice": "leda"
+          },
+          "worked-pencil-1": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/48695f90148cbec501410e8c0beb8a42_suku-46f0dd1d567b19b682fdfa67f5739b3ff95cc643d3fbb4857336086028aa8a0c.wav",
+            "hash": "46f0dd1d567b19b682fdfa67f5739b3ff95cc643d3fbb4857336086028aa8a0c",
+            "voice": "leda"
+          },
+          "worked-pencil-2": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/fe15c5e5621550d2b0d4ecc13b6ec133_suku-296c9d84a40d594924aa05016e21e52e059bac58b834d63034cbd522659a5f1a.wav",
+            "hash": "296c9d84a40d594924aa05016e21e52e059bac58b834d63034cbd522659a5f1a",
+            "voice": "leda"
+          },
+          "worked-pencil-3": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/2d7e248ae9b71d276309f49cb8d85c5e_suku-3d40c4c391022dfddd360ece8d851a8c53445f4089084d8d9da5ea5e76b25a85.wav",
+            "hash": "3d40c4c391022dfddd360ece8d851a8c53445f4089084d8d9da5ea5e76b25a85",
+            "voice": "leda"
+          },
+          "quiz-feedback-correct": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/4a13077d8d33b53a1981137d506a358e_suku-c7afc21e74f04e6d71244e996fa047c02115a091441689ab2ef969be2db1f253.wav",
+            "hash": "c7afc21e74f04e6d71244e996fa047c02115a091441689ab2ef969be2db1f253",
+            "voice": "leda"
+          },
+          "quiz-feedback-retry": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/5ce710488abc54a97f5e5f17e1ef77a2_suku-ef85236b93467074ec8d3321dd7fb1ac417546ecf81f3fb69076e6d7a6559113.wav",
+            "hash": "ef85236b93467074ec8d3321dd7fb1ac417546ecf81f3fb69076e6d7a6559113",
+            "voice": "leda"
+          },
+          "concept-0": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/e38f627e160092f2968faaeeadd8559c_suku-9919cfd96ebf1b06143834e03b2ec98bb898a8275e2bb4ca6b294feaff991338.wav",
+            "hash": "9919cfd96ebf1b06143834e03b2ec98bb898a8275e2bb4ca6b294feaff991338",
+            "voice": "leda"
+          },
+          "concept-1": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/4b45557e8fe3e43fd2745e372a543bef_suku-139ed7c12949778a9f8f18def2d0b1afeed1a4e4d8c12c34aabe39106147fcb1.wav",
+            "hash": "139ed7c12949778a9f8f18def2d0b1afeed1a4e4d8c12c34aabe39106147fcb1",
+            "voice": "leda"
+          },
+          "concept-2": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/eb70108d14d5c41e5c96a4b511983c83_suku-506ed3a52abc2b7e8e2aeea1085e232f8160aa6d141e610cf31dfc74872540de.wav",
+            "hash": "506ed3a52abc2b7e8e2aeea1085e232f8160aa6d141e610cf31dfc74872540de",
+            "voice": "leda"
+          },
+          "concept-3": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/b3a910fce83b3c2d4c72084815886984_suku-dd862b92d8ea127d8fd090da6b30be9414da185bcf5153307e69f6993c69f40b.wav",
+            "hash": "dd862b92d8ea127d8fd090da6b30be9414da185bcf5153307e69f6993c69f40b",
+            "voice": "leda"
+          },
+          "recap": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/1b5ae22ac397d54769ef1e3ebe5560b7_suku-ebdbf2a29a07cbfad172ec3df2822fc7ecee84eda4e628cbcfa8cf5eca7d73f1.wav",
+            "hash": "ebdbf2a29a07cbfad172ec3df2822fc7ecee84eda4e628cbcfa8cf5eca7d73f1",
+            "voice": "leda"
+          },
+          "pencil-box-complete": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/a38ea5f6b6b8c4f87282def87f53a509_suku-c9f09fc157e9c453999c0277c9c1b376f0c23b28796911972ae79b4b6b1b1776.wav",
+            "hash": "c9f09fc157e9c453999c0277c9c1b376f0c23b28796911972ae79b4b6b1b1776",
+            "voice": "leda"
+          },
+          "basket-reveal-answer": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/69f3b32bf19941c2261c9e38d34fad0b_suku-4358274972116c1e3045f483c3da486be9926553ec3cd3285747dbd93dd87ffc.wav",
+            "hash": "4358274972116c1e3045f483c3da486be9926553ec3cd3285747dbd93dd87ffc",
+            "voice": "leda"
+          },
+          "core-round-intro": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/31d77e6c6c041f9711b3c40250854450_suku-de53a625b8496d43ecbff6c39fb0ce54d2108167236666515dea62b67053642d.wav",
+            "hash": "de53a625b8496d43ecbff6c39fb0ce54d2108167236666515dea62b67053642d",
+            "voice": "leda"
+          },
+          "mission-welcome": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/c5938605aa26a92155a7fdc3b05430aa_suku-fd60b2435dec8cb895ff89730a3708a46eb17594fbe3fb9dbe1bb556a0c6d323.wav",
+            "hash": "fd60b2435dec8cb895ff89730a3708a46eb17594fbe3fb9dbe1bb556a0c6d323",
+            "voice": "leda"
+          },
+          "mission-r2": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/95e5bca7e7e23c485899bd25ad944f0e_suku-73f3cea937951e9f65f3a272bb911a2819224407d6291cd595d70d9eb6af3cdf.wav",
+            "hash": "73f3cea937951e9f65f3a272bb911a2819224407d6291cd595d70d9eb6af3cdf",
+            "voice": "leda"
+          },
+          "worked-step-1": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/ab1713cedfcda52c1bcb70e50df20e22_suku-25e2238f9fa7d077ac94f0dd099a9ee476922afbc347bba09b48da1ccd4544f1.wav",
+            "hash": "25e2238f9fa7d077ac94f0dd099a9ee476922afbc347bba09b48da1ccd4544f1",
+            "voice": "leda"
+          },
+          "worked-step-2": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/804e039afe15ce18fbe6fd14ff9edfb1_suku-ddf3a6ae43454359db043996bc677d410bd8a54294ce37d974f69c876a6e8ee7.wav",
+            "hash": "ddf3a6ae43454359db043996bc677d410bd8a54294ce37d974f69c876a6e8ee7",
+            "voice": "leda"
+          },
+          "worked-step-3": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/5e259ae004ac0524c6f0397317def6eb_suku-e49bb9a1ab718359d522b470bd6bc4c15fa0e368e50c4e79f82149a630845f85.wav",
+            "hash": "e49bb9a1ab718359d522b470bd6bc4c15fa0e368e50c4e79f82149a630845f85",
+            "voice": "leda"
+          },
+          "flash-0-front": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/7fa9620d46d2fcd455d42c7c1c68d11c_suku-c5a6940373bdd949f59503fa73a71f6a96dfa21389f8f0535b93fa13c37e7b8f.wav",
+            "hash": "c5a6940373bdd949f59503fa73a71f6a96dfa21389f8f0535b93fa13c37e7b8f",
+            "voice": "leda"
+          },
+          "flash-0-back": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/e1bc44be62068d0af6a709a6eb796df5_suku-b93b771bfb941a8aafdbbab378c1c89e4909a5bfbb49154ea6ad5004c0d3048d.wav",
+            "hash": "b93b771bfb941a8aafdbbab378c1c89e4909a5bfbb49154ea6ad5004c0d3048d",
+            "voice": "leda"
+          },
+          "flash-1-front": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/3346796c43aaf506b7378adef92166e1_suku-5693cc0b7ca19756e730407e2c5a3d8a20e6c6844b71a8fb0498d6de16630690.wav",
+            "hash": "5693cc0b7ca19756e730407e2c5a3d8a20e6c6844b71a8fb0498d6de16630690",
+            "voice": "leda"
+          },
+          "flash-1-back": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/43e0b5fa8186f8726ec2ad6c24bf8f1a_suku-ff251deffc65f7fcc8553322df48db9ff73d3b7545414242e729f2dc4db40673.wav",
+            "hash": "ff251deffc65f7fcc8553322df48db9ff73d3b7545414242e729f2dc4db40673",
+            "voice": "leda"
+          },
+          "flash-2-front": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/55856bd7be924bb471f2a812ba7da67f_suku-7be970e0410ac7dafa624e97287356d68b53dcaa23a934bb3e9e367d4082cb18.wav",
+            "hash": "7be970e0410ac7dafa624e97287356d68b53dcaa23a934bb3e9e367d4082cb18",
+            "voice": "leda"
+          },
+          "flash-2-back": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/b0151bd901466e602c678740eb07e25c_suku-f15dea7528a77a96b57c85c558d4eac1bdea9deeb63807044b18bb48a7886f01.wav",
+            "hash": "f15dea7528a77a96b57c85c558d4eac1bdea9deeb63807044b18bb48a7886f01",
+            "voice": "leda"
+          },
+          "quiz-0-hint": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/3add73c29178e9deb7af8caaa17f8747_suku-da44590cd552fb50cacbe3967dc04b786b6148e10ed123a1b21bbf17ef8de2cd.wav",
+            "hash": "da44590cd552fb50cacbe3967dc04b786b6148e10ed123a1b21bbf17ef8de2cd",
+            "voice": "leda"
+          },
+          "quiz-0-feedback": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/d5fd5b77820be0046bbf8bbffe07d8c8_suku-93dcfd16d5f944f5c8a8a2f3bc43e0c279c9b60b370f84f7abc60e2e1339b733.wav",
+            "hash": "93dcfd16d5f944f5c8a8a2f3bc43e0c279c9b60b370f84f7abc60e2e1339b733",
+            "voice": "leda"
+          },
+          "quiz-0": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/0cec313a504a79bc429c487c4e484d25_suku-f5b24ab914858e583fae8c1fe2e78a115cba191d6437b0afa2fea24f72fea20c.wav",
+            "hash": "f5b24ab914858e583fae8c1fe2e78a115cba191d6437b0afa2fea24f72fea20c",
+            "voice": "leda"
+          },
+          "quiz-1-hint": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/04779bb44e1f69d663890c461274e561_suku-b8267b8f11bb5e60e185cfc166af14822fb87c260a22d0454ce065fb204a65f6.wav",
+            "hash": "b8267b8f11bb5e60e185cfc166af14822fb87c260a22d0454ce065fb204a65f6",
+            "voice": "leda"
+          },
+          "quiz-1-feedback": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/200976ce32ef34c888d842d419b045cc_suku-5483d4ea115cb21de86b81b71aae564d094fa0fb86815044b970a813f53d35b9.wav",
+            "hash": "5483d4ea115cb21de86b81b71aae564d094fa0fb86815044b970a813f53d35b9",
+            "voice": "leda"
+          },
+          "quiz-1": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/38262582ddd8b84eeb381e771f38894a_suku-2d5918ab989e6ea2c5f517e19df24a30fb7111f0bc6bfa9e0ac9c91ffd81ff07.wav",
+            "hash": "2d5918ab989e6ea2c5f517e19df24a30fb7111f0bc6bfa9e0ac9c91ffd81ff07",
+            "voice": "leda"
+          },
+          "quiz-2-hint": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/b1e7992b24ef898b68c537de57d2cce3_suku-0ce39b69b262e14fd5fbcbe2faddd234659c9a8c2ea1cbe5be199c49edc01ea0.wav",
+            "hash": "0ce39b69b262e14fd5fbcbe2faddd234659c9a8c2ea1cbe5be199c49edc01ea0",
+            "voice": "leda"
+          },
+          "quiz-2-feedback": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/c86e589fab7e88c3df2bd27f49f0317e_suku-0fadd84c06005d9660c23938e5472e8ef326935429ac2c363c6b63c5e1531a4a.wav",
+            "hash": "0fadd84c06005d9660c23938e5472e8ef326935429ac2c363c6b63c5e1531a4a",
+            "voice": "leda"
+          },
+          "quiz-2": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/2e8c2352baa83c700f03abd195296204_suku-4057d58b25f6a88ed736fb023a6d30a73f6ad5ecf7f1b27486206ad7fe02149f.wav",
+            "hash": "4057d58b25f6a88ed736fb023a6d30a73f6ad5ecf7f1b27486206ad7fe02149f",
+            "voice": "leda"
+          },
+          "quiz-3-hint": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/3a45a8d81f37b8872b02161b805b9a75_suku-466d68cb6e198bf695e6e177880ba80ad824664e28cee780e640168ba20f1283.wav",
+            "hash": "466d68cb6e198bf695e6e177880ba80ad824664e28cee780e640168ba20f1283",
+            "voice": "leda"
+          },
+          "quiz-3-feedback": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/a1a4cf48c312fd48ac6ac3b778526628_suku-7bf04441b69cdfa66aaadfa745ae2070a51d8ebe636245393eaf294caa15a9f7.wav",
+            "hash": "7bf04441b69cdfa66aaadfa745ae2070a51d8ebe636245393eaf294caa15a9f7",
+            "voice": "leda"
+          },
+          "quiz-3": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/39489945cbad3d9da27d028f590036c9_suku-8ade560ac9361c1dbb9b2756c6077a353a88adb06b04f985ba2bcfd7281ad21a.wav",
+            "hash": "8ade560ac9361c1dbb9b2756c6077a353a88adb06b04f985ba2bcfd7281ad21a",
+            "voice": "leda"
+          },
+          "quiz-4-hint": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/1837e659ccb4b56798ad63a65a3c9e8d_suku-eda5b6999772e26044d070dc4d745c905f654a956452e36835762f31e8c3e39a.wav",
+            "hash": "eda5b6999772e26044d070dc4d745c905f654a956452e36835762f31e8c3e39a",
+            "voice": "leda"
+          },
+          "quiz-4-feedback": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/d7711558e11dabc0b87d1b4221f9a757_suku-09159e7a10b4085e40cd0175b95f33d0fb7245c5e89d8324333310396a883621.wav",
+            "hash": "09159e7a10b4085e40cd0175b95f33d0fb7245c5e89d8324333310396a883621",
+            "voice": "leda"
+          },
+          "quiz-4": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/312e872b505176520cffac690066aea7_suku-c3f8802a97e22a1ccffc114ec57c2e2394e1a43050ba879936bc361e4e155c44.wav",
+            "hash": "c3f8802a97e22a1ccffc114ec57c2e2394e1a43050ba879936bc361e4e155c44",
+            "voice": "leda"
+          },
+          "quiz-5-hint": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/422d6af21a183027d2c2d71b92015ffc_suku-f8be709fe55abed8b7621b93775f64829df8405f12a8197b566f55a78b8dbcd4.wav",
+            "hash": "f8be709fe55abed8b7621b93775f64829df8405f12a8197b566f55a78b8dbcd4",
+            "voice": "leda"
+          },
+          "quiz-5-feedback": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/1003592c9bbc898aa866552522b8b6d5_suku-ceria-4cdc1c3885b5a8fce335c8e93d1aed18fa04214c703493e9cf4af3827a7422ce.wav",
+            "hash": "4cdc1c3885b5a8fce335c8e93d1aed18fa04214c703493e9cf4af3827a7422ce",
+            "voice": "leda",
+            "model": "gemini_2_5_flash_tts",
+            "delivery": "ceria"
+          },
+          "quiz-5": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/3b079db6aa7f2dc1736a0b2fd06e69c4_suku-ceria-ab96686ca93b6c5e9e8dc5b34e01b1ab91853bde30dbe72b74821af12289649d.wav",
+            "hash": "ab96686ca93b6c5e9e8dc5b34e01b1ab91853bde30dbe72b74821af12289649d",
+            "voice": "leda",
+            "model": "gemini_2_5_flash_tts",
+            "delivery": "ceria"
+          },
+          "quiz-6-hint": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/1e90cb2a6acf114d0823b99313a7bc92_suku-22e406dd2556701a4e8f1ee35c84991a6744f4c16e5ce583c35f5d52dfac4904.wav",
+            "hash": "22e406dd2556701a4e8f1ee35c84991a6744f4c16e5ce583c35f5d52dfac4904",
+            "voice": "leda"
+          },
+          "quiz-6-feedback": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/60c3288211e85b47fed3f913594ca823_suku-ceria-34567aded6bafe7424138a5f0f219f8c0196add3d5b3d50c02441f51feabf5a4.wav",
+            "hash": "34567aded6bafe7424138a5f0f219f8c0196add3d5b3d50c02441f51feabf5a4",
+            "voice": "leda",
+            "model": "gemini_2_5_flash_tts",
+            "delivery": "ceria"
+          },
+          "quiz-6": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/d051435f7166824350c56a2e97a4ffd1_suku-ceria-9ff60d8fbf41d35cc614ec9cf5470250bde86dc66aab93877d0696ba42e714e6.wav",
+            "hash": "9ff60d8fbf41d35cc614ec9cf5470250bde86dc66aab93877d0696ba42e714e6",
+            "voice": "leda",
+            "model": "gemini_2_5_flash_tts",
+            "delivery": "ceria"
+          },
+          "quiz-7-hint": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/c8b18253e42bdc9d2968a63bb00f0f00_suku-b7aa3d1bf24466be8de68fad5166ed5b1aad908f246ee3f85399cf616e237c2b.wav",
+            "hash": "b7aa3d1bf24466be8de68fad5166ed5b1aad908f246ee3f85399cf616e237c2b",
+            "voice": "leda"
+          },
+          "quiz-7-feedback": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/ef341c219b98030f9d4279080d67e578_suku-ceria-fd49dbec0b8e5645a14036e1f52c97d4d580206d7a96741ee0407ebfad2a602e.wav",
+            "hash": "fd49dbec0b8e5645a14036e1f52c97d4d580206d7a96741ee0407ebfad2a602e",
+            "voice": "leda",
+            "model": "gemini_2_5_flash_tts",
+            "delivery": "ceria"
+          },
+          "quiz-7": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/6232e2a53b75fe4d6cd3c7ff9b2315d6_suku-ceria-71a75996ecf98a29ccc150dba7bd338fec3bd8edb887f3ddb726f766c24ece9e.wav",
+            "hash": "71a75996ecf98a29ccc150dba7bd338fec3bd8edb887f3ddb726f766c24ece9e",
+            "voice": "leda",
+            "model": "gemini_2_5_flash_tts",
+            "delivery": "ceria"
+          },
+          "quiz-8-hint": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/2431dab485eea98ccc6593bf6e68a8fd_suku-e2462a2f9e6e56a076824916976431ff3eff2c39696651bd3891173162b1c298.wav",
+            "hash": "e2462a2f9e6e56a076824916976431ff3eff2c39696651bd3891173162b1c298",
+            "voice": "leda"
+          },
+          "quiz-8-feedback": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/54713b7c1bcffce110a12bdc109a5567_suku-ceria-440aef4e4d8357c3cd024613346abb1d7af6abd14545f5e60c1b46a241b21b91.wav",
+            "hash": "440aef4e4d8357c3cd024613346abb1d7af6abd14545f5e60c1b46a241b21b91",
+            "voice": "leda",
+            "model": "gemini_2_5_flash_tts",
+            "delivery": "ceria"
+          },
+          "quiz-8": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/c0448c90607b581a22b8e2cb9de327bc_suku-ceria-91d1ac522a109070ac10af10f0b59a5935eb0f8ae306c994176bbed4558256b5.wav",
+            "hash": "91d1ac522a109070ac10af10f0b59a5935eb0f8ae306c994176bbed4558256b5",
+            "voice": "leda",
+            "model": "gemini_2_5_flash_tts",
+            "delivery": "ceria"
+          },
+          "quiz-9-hint": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/a3d61e52a13bdb82f57f55e6616350e2_suku-c063d4de3bf108bf2c50473aa0f0954b37385dad02707736125bc7f3dc193d71.wav",
+            "hash": "c063d4de3bf108bf2c50473aa0f0954b37385dad02707736125bc7f3dc193d71",
+            "voice": "leda"
+          },
+          "quiz-9-feedback": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/13b06365f6bcb791c0d10324589e3e81_suku-ceria-20c5223af96d51ca29e51a005879b34d8da3537f6e71fd39db8837d15407cfa2.wav",
+            "hash": "20c5223af96d51ca29e51a005879b34d8da3537f6e71fd39db8837d15407cfa2",
+            "voice": "leda",
+            "model": "gemini_2_5_flash_tts",
+            "delivery": "ceria"
+          },
+          "quiz-9": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/74f34ab3d2bfee75e8d9c51f33cdba3e_suku-832d4504ad26a5dc68884643ecf6e1855ad6a0ea1aabeac3d04ed857e19b4197.wav",
+            "hash": "832d4504ad26a5dc68884643ecf6e1855ad6a0ea1aabeac3d04ed857e19b4197",
+            "voice": "leda"
+          }
+        }
+      }
+    },
+    {
+      "order_number": 2,
+      "block_type": "LEARNING_OBJECTIVE",
+      "title": "Objektif Pembelajaran",
+      "payload": {
+        "i_can_statement": "Saya boleh kenal angka 0 dan bezakan bekas dengan isinya.",
+        "tp_badge": "TP3",
+        "sp_code": "1.2.1",
+        "sp_title": "Menerangkan konsep sifar sebagai tiada objek"
+      }
+    },
+    {
+      "order_number": 3,
+      "block_type": "CONCEPT_CPA",
+      "title": "Nota Konsep (CPA)",
+      "payload": {
+        "concrete": {
+          "title": "Keluarkan pensel",
+          "explanation": "Tekan satu pensel untuk mengeluarkannya.",
+          "visual": null
+        },
+        "pictorial": {
+          "title": "Lihat bakul Adam",
+          "explanation": "Tadi kotak pensel kosong. Sekarang lihat bakul Adam. Ada epal di dalamnya?",
+          "visual": null
+        },
+        "abstract": {
+          "title": "Kenali angka 0",
+          "explanation": "Bakul Adam masih ada. Tiada epal di dalamnya. Kita tulis 0 dan sebut sifar.",
+          "key_term": "Sifar",
+          "key_definition": "Bilangan epal di dalam bakul ialah 0."
+        }
+      }
+    },
+    {
+      "order_number": 4,
+      "block_type": "WORKED_EXAMPLE",
+      "title": "Contoh Langkah demi Langkah",
+      "payload": {
+        "problem_statement": "Berapa biji guli di dalam mangkuk?",
+        "visual": null,
+        "solution_steps": [
+          "Lihat mangkuk itu.",
+          "Cari guli di dalam mangkuk.",
+          "Tiada guli. Bilangannya sifar."
+        ],
+        "common_mistake": "Mengira bekas, bukan isinya.",
+        "correct_reasoning": "Mangkuk masih ada. Kita mengira guli, bukan mangkuk."
+      }
+    },
+    {
+      "order_number": 5,
+      "block_type": "INTERACTIVE_PRACTICE",
+      "title": "Latihan Interaktif",
+      "payload": {
+        "widget_type": "drag_and_drop",
+        "instruction": "Lihat gambar. Tekan Ada isi atau Tiada isi.",
+        "seed_data": {
+          "targets": [
+            {
+              "category": "ada_objek",
+              "title": "Ada isi"
+            },
+            {
+              "category": "sifar",
+              "title": "Tiada isi"
+            }
+          ],
+          "items": [
+            {
+              "id": "1",
+              "label": "Tiga buku dalam kotak",
+              "category": "ada_objek",
+              "visual": {
+                "type": "zero_container",
+                "container": "kotak",
+                "item": "buku",
+                "count": 3,
+                "target": "isi"
+              }
+            },
+            {
+              "id": "2",
+              "label": "Kotak tanpa pensel",
+              "category": "sifar",
+              "visual": {
+                "type": "zero_container",
+                "container": "kotak",
+                "item": "pensel",
+                "count": 0,
+                "target": "isi"
+              }
+            },
+            {
+              "id": "3",
+              "label": "Dua pemadam dalam kotak",
+              "category": "ada_objek",
+              "visual": {
+                "type": "zero_container",
+                "container": "kotak",
+                "item": "pemadam",
+                "count": 2,
+                "target": "isi"
+              }
+            },
+            {
+              "id": "4",
+              "label": "Bakul kosong",
+              "category": "sifar",
+              "visual": {
+                "type": "zero_container",
+                "container": "bakul",
+                "item": "epal",
+                "count": 0,
+                "target": "isi"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "order_number": 6,
+      "block_type": "KNOWLEDGE_CHECK",
+      "title": "Ujian Penguasaan PBD",
+      "payload": {
+        "bank_id": "ai-mat-121-kenali_sifar",
+        "quiz_round_size": 5,
+        "questions": [
+          {
+            "stem": "Berapa batang pensel di dalam kotak?",
+            "options": [
+              "2",
+              "0",
+              "1",
+              "3"
+            ],
+            "correct_index": 1,
+            "explanation": "Tiada pensel di dalam kotak. Bilangannya sifar.",
+            "hint": "Lihat isi kotak. Kira pensel sahaja.",
+            "visual": {
+              "type": "zero_container",
+              "container": "kotak",
+              "item": "pensel",
+              "count": 0,
+              "target": "isi"
+            },
+            "round": "core",
+            "tp_level": "",
+            "misconception_tag": "konsep_sifar"
+          },
+          {
+            "stem": "Pilih angka bagi bilangan sifar.",
+            "options": [
+              "0",
+              "1",
+              "2",
+              "5"
+            ],
+            "correct_index": 0,
+            "explanation": "Kita tulis sifar sebagai 0.",
+            "hint": "Ingat angka yang kita tulis apabila tiada benda yang dikira.",
+            "visual": null,
+            "round": "core",
+            "tp_level": "",
+            "misconception_tag": "konsep_sifar"
+          },
+          {
+            "stem": "Berapa buah bakul yang kamu lihat?",
+            "options": [
+              "0",
+              "2",
+              "1",
+              "3"
+            ],
+            "correct_index": 2,
+            "explanation": "Ada 1 bakul. Yang sifar ialah bilangan epal.",
+            "hint": "Kali ini kita kira bakul, bukan epal.",
+            "visual": {
+              "type": "zero_container",
+              "container": "bakul",
+              "item": "epal",
+              "count": 0,
+              "target": "bekas"
+            },
+            "round": "core",
+            "tp_level": "",
+            "misconception_tag": "isi_vs_bekas"
+          },
+          {
+            "stem": "Berapa biji guli di dalam mangkuk?",
+            "options": [
+              "1",
+              "0",
+              "3",
+              "2"
+            ],
+            "correct_index": 3,
+            "explanation": "Ada 2 biji guli di dalam mangkuk.",
+            "hint": "Tunjuk dan kira setiap guli satu demi satu.",
+            "visual": {
+              "type": "zero_container",
+              "container": "mangkuk",
+              "item": "guli",
+              "count": 2,
+              "target": "isi"
+            },
+            "round": "core",
+            "tp_level": "",
+            "misconception_tag": "konsep_sifar"
+          },
+          {
+            "stem": "Berapa keping biskut di atas pinggan?",
+            "options": [
+              "3",
+              "0",
+              "1",
+              "2"
+            ],
+            "correct_index": 1,
+            "explanation": "Tiada biskut di atas pinggan. Bilangannya sifar.",
+            "hint": "Lihat atas pinggan. Cari biskut sahaja.",
+            "visual": {
+              "type": "zero_container",
+              "container": "pinggan",
+              "item": "biskut",
+              "count": 0,
+              "target": "isi"
+            },
+            "round": "core",
+            "tp_level": "",
+            "misconception_tag": "konsep_sifar"
+          },
+          {
+            "stem": "Berapa batang pensel di dalam kotak ini?",
+            "options": [
+              "3",
+              "0",
+              "2",
+              "1"
+            ],
+            "correct_index": 0,
+            "explanation": "Ada 3 batang pensel di dalam kotak.",
+            "hint": "Kira setiap pensel, bukan kotaknya.",
+            "visual": {
+              "type": "zero_container",
+              "container": "kotak",
+              "item": "pensel",
+              "count": 3,
+              "target": "isi"
+            },
+            "round": "practice",
+            "tp_level": "",
+            "misconception_tag": "konsep_sifar"
+          },
+          {
+            "stem": "Berapa buah mangkuk yang kamu lihat?",
+            "options": [
+              "2",
+              "0",
+              "3",
+              "1"
+            ],
+            "correct_index": 3,
+            "explanation": "Mangkuk kosong itu masih ada. Bilangan mangkuk ialah 1.",
+            "hint": "Kira mangkuk sahaja, walaupun tiada guli.",
+            "visual": {
+              "type": "zero_container",
+              "container": "mangkuk",
+              "item": "guli",
+              "count": 0,
+              "target": "bekas"
+            },
+            "round": "practice",
+            "tp_level": "",
+            "misconception_tag": "isi_vs_bekas"
+          },
+          {
+            "stem": "Berapa keping biskut yang ada di atas pinggan ini?",
+            "options": [
+              "1",
+              "3",
+              "0",
+              "2"
+            ],
+            "correct_index": 2,
+            "explanation": "Pinggan ini tiada biskut. Bilangannya sifar.",
+            "hint": "Perhatikan bahagian atas pinggan.",
+            "visual": {
+              "type": "zero_container",
+              "container": "pinggan",
+              "item": "biskut",
+              "count": 0,
+              "target": "isi"
+            },
+            "round": "practice",
+            "tp_level": "",
+            "misconception_tag": "konsep_sifar"
+          },
+          {
+            "stem": "Ada satu kotak dan satu buku di dalamnya. Ayat manakah yang betul?",
+            "options": [
+              "Kotak sahaja",
+              "Buku dan kotak, masing-masing satu",
+              "Tiada apa-apa",
+              "Buku sahaja"
+            ],
+            "correct_index": 1,
+            "explanation": "Satu kotak dan satu buku. Kedua-duanya boleh dikira berasingan.",
+            "hint": "Cari bekasnya dahulu. Kemudian lihat isinya.",
+            "visual": null,
+            "round": "practice",
+            "tp_level": "",
+            "misconception_tag": "konsep_sifar"
+          },
+          {
+            "stem": "Adam keluarkan semua epal. Bagaimana keadaan bakul Adam?",
+            "options": [
+              "Bakul berisi epal",
+              "Bakul berisi guli",
+              "Bakul hilang",
+              "Bakul kosong"
+            ],
+            "correct_index": 3,
+            "explanation": "Bakul masih ada. Hanya epal yang dikeluarkan.",
+            "hint": "Yang dikeluarkan ialah epal, bukan bakul.",
+            "visual": null,
+            "round": "practice",
+            "tp_level": "",
+            "misconception_tag": "konsep_sifar"
+          }
+        ]
+      }
+    },
+    {
+      "order_number": 7,
+      "block_type": "KEY_TAKEAWAY",
+      "title": "Rumusan & Kad Imbas",
+      "payload": {
+        "topic_title": "Kenali Sifar",
+        "sp_code": "1.2.1",
+        "poster": {
+          "theme": "emerald",
+          "posterTitle": "KENALI SIFAR",
+          "tagline": "Tiada objek bermaksud sifar.",
+          "heroVisual": null,
+          "posterCards": [
+            {
+              "badge": "BEKAS",
+              "label": "Objek tempat simpan",
+              "note": "Bakul atau kotak ialah bekas."
+            },
+            {
+              "badge": "ISI",
+              "label": "Benda di dalam",
+              "note": "Epal atau pensel ialah isi."
+            },
+            {
+              "badge": "SIFAR",
+              "label": "Simbol 0",
+              "note": "Bermakna tiada isi dalam bekas."
+            }
+          ],
+          "flashcardVisuals": [
+            {
+              "symbol": "Bakul Kosong",
+              "accent": "emerald"
+            },
+            {
+              "symbol": "Simbol 0",
+              "accent": "emerald"
+            },
+            {
+              "symbol": "Sifar",
+              "accent": "emerald"
+            }
+          ]
+        },
+        "summary_points": [
+          "Kira benda yang soalan minta.",
+          "Jika tiada benda yang kita kira, bilangannya sifar.",
+          "Kita tulis sifar sebagai 0."
+        ],
+        "memory_tip": "Ingat sifar ialah tiada objek di dalam bekas.",
+        "flashcards": [
+          {
+            "term": "Bakul",
+            "prompt": "Berapa biji epal di dalam bakul?",
+            "definition": "0. Tiada epal di dalam bakul.",
+            "visual": {
+              "type": "zero_container",
+              "container": "bakul",
+              "item": "epal",
+              "count": 0,
+              "target": "isi"
+            }
+          },
+          {
+            "term": "Kotak",
+            "prompt": "Berapa buah kotak yang kamu lihat?",
+            "definition": "1 kotak. Kotak masih ada walaupun kosong.",
+            "visual": {
+              "type": "zero_container",
+              "container": "kotak",
+              "item": "pensel",
+              "count": 0,
+              "target": "bekas"
+            }
+          },
+          {
+            "term": "Mangkuk",
+            "prompt": "Berapa biji guli di dalam mangkuk?",
+            "definition": "2 biji guli. Mangkuk ini ada isi.",
+            "visual": {
+              "type": "zero_container",
+              "container": "mangkuk",
+              "item": "guli",
+              "count": 2,
+              "target": "isi"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "order_number": 8,
+      "block_type": "MISSION_COMPLETE",
+      "title": "Tamat Pelajaran",
+      "payload": {
+        "celebration_message": "Tahniah, {student_name}! Kamu telah selesai mengulang kaji Kenali Sifar.",
+        "badge_name": "Kenali Sifar",
+        "total_xp": 0,
+        "total_coins": 0
+      }
+    }
+  ],
+  "6b17fb67591cfd1d95500fdf": [
+    {
+      "order_number": 1,
+      "block_type": "STORY_HOOK",
+      "title": "Kisah Permulaan",
+      "payload": {
+        "story_text": "Di dalam bilik, Aina dan Adam bermain guli. Mereka mahu tahu bilangan guli dalam setiap kumpulan.",
+        "help_continuation": "Mari kira guli satu demi satu.",
+        "mascot_dialogue": "Jom kira dan sebut nombor bersama Suku Penyu.",
+        "tts_script": "Di dalam bilik, Aina dan Adam bermain guli. Mereka mahu tahu bilangan guli dalam setiap kumpulan.",
+        "image_url": "",
+        "ten_revision": "kenali-1-10-bilang-sebut-padan-r1",
+        "studio_draft_title": "Kenali 1 hingga 10: Bilang, Sebut, Padan",
+        "suku_audio": {
+          "mission": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/3e8a78a520f2d4c937a73628cb99b4c9_suku-ten-504d6be8b767caf4dbf4a47fa1e10c6e08679cf8f313bfa139d8272c19dae214.wav",
+            "hash": "504d6be8b767caf4dbf4a47fa1e10c6e08679cf8f313bfa139d8272c19dae214",
+            "voice": "leda"
+          },
+          "demo": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/3b3b108ca6c4c682ae4bf006d46208f2_suku-ten-6e32902fde7e96f3167b6cb3efb9250a852b6ec6804f1bb376a19095baaacd2a.wav",
+            "hash": "6e32902fde7e96f3167b6cb3efb9250a852b6ec6804f1bb376a19095baaacd2a",
+            "voice": "leda"
+          },
+          "guided": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/3557c79d9a8ba76139fce3b2d4a0bbc5_suku-ten-d025a4678de344892da4b09049383ab24441a7b3845f3a9c88a5f9c663bb25b9.wav",
+            "hash": "d025a4678de344892da4b09049383ab24441a7b3845f3a9c88a5f9c663bb25b9",
+            "voice": "leda"
+          },
+          "practice": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/f4ce309803bce7cb650061aee7833129_suku-ten-aba321596705fb7783f4b36d84738309c6accc6b00b70a9e4c85d67a8791fc9d.wav",
+            "hash": "aba321596705fb7783f4b36d84738309c6accc6b00b70a9e4c85d67a8791fc9d",
+            "voice": "leda"
+          },
+          "retry": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/e95e1cc382c6798508564ec5a14b2e23_suku-ten-711a08d0107a98780f2fc91e780e42d0ed547c9bd081d240428186c25bc52193.wav",
+            "hash": "711a08d0107a98780f2fc91e780e42d0ed547c9bd081d240428186c25bc52193",
+            "voice": "leda"
+          },
+          "practice-retry": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/a81f2e51025a140869f1c4782ed9c630_suku-ten-b778e936f7f51241d2b2d8af0a9c3d8ebe2eae007d8e6c583931aec52ed2bf84.wav",
+            "hash": "b778e936f7f51241d2b2d8af0a9c3d8ebe2eae007d8e6c583931aec52ed2bf84",
+            "voice": "leda"
+          },
+          "recap": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/caa92029f49f3dab89f4bcd6f5a408d8_suku-ten-04a86c7e769804806f7c6020cbd8569063d7f81734f8bdf54533e0e1bba9b882.wav",
+            "hash": "04a86c7e769804806f7c6020cbd8569063d7f81734f8bdf54533e0e1bba9b882",
+            "voice": "leda"
+          },
+          "flash-front": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/5c4a7b6f04740780df08baafc21fdf5e_suku-ten-32ae0d74079878cbcfc9d359235e63d83f3cb38cacb753802d9dc576d83d803a.wav",
+            "hash": "32ae0d74079878cbcfc9d359235e63d83f3cb38cacb753802d9dc576d83d803a",
+            "voice": "leda"
+          },
+          "bonus": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/8f095bf7682059cd355ba34926e1c4db_suku-ten-d93658968192008de9e4fe9314fa3df2cea5b8532130b86f7de9aa5abd0b7492.wav",
+            "hash": "d93658968192008de9e4fe9314fa3df2cea5b8532130b86f7de9aa5abd0b7492",
+            "voice": "leda"
+          },
+          "finish": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/e9867b5ce6b97c6609f92daffe55531a_suku-ten-ee019123ed782f5701fe5d82c2393efa5f8f3a09141216c3eec48002f8be6a92.wav",
+            "hash": "ee019123ed782f5701fe5d82c2393efa5f8f3a09141216c3eec48002f8be6a92",
+            "voice": "leda"
+          },
+          "number-1": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/80bfc346a5c25f893afa5f9d3e73f198_suku-ten-7799b2375666cd29c858557676420008668900947dabf517aa01ac8067c7a30e.wav",
+            "hash": "7799b2375666cd29c858557676420008668900947dabf517aa01ac8067c7a30e",
+            "voice": "leda"
+          },
+          "number-2": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/f27802751ce0ade76a4aaa2f1377bf15_suku-ten-afbb4df9670086db0f47b40c286f850774d2d1bee0f4d20348c72ef11830d8e1.wav",
+            "hash": "afbb4df9670086db0f47b40c286f850774d2d1bee0f4d20348c72ef11830d8e1",
+            "voice": "leda"
+          },
+          "correct-2": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/79804005257e588b7796e0392303533d_suku-ten-0e9cc65aa6c1d8717efc5ac734673ec649490b0767ffd343b4dc84db280f31d9.wav",
+            "hash": "0e9cc65aa6c1d8717efc5ac734673ec649490b0767ffd343b4dc84db280f31d9",
+            "voice": "leda"
+          },
+          "number-3": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/bde253dded32b939936a287c88cff5a1_suku-ten-f886c5f743a00cf19e361302ae3dd927770d3b58f63e28af4b9f50e3aab779d7.wav",
+            "hash": "f886c5f743a00cf19e361302ae3dd927770d3b58f63e28af4b9f50e3aab779d7",
+            "voice": "leda"
+          },
+          "total-3": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/b37ebd96506104dc1a1c69373d2392f4_suku-ten-6c6376b076828e28009c9efabc590c6a00630325ec09a7ba79af9bdb7612c2df.wav",
+            "hash": "6c6376b076828e28009c9efabc590c6a00630325ec09a7ba79af9bdb7612c2df",
+            "voice": "leda"
+          },
+          "number-4": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/4b8a9d26c41ac2c27810536211683baf_suku-ten-93dec4ad803ceb720e3909aa959b5f7341746ed0b1f7c2267647bcb870dcf294.wav",
+            "hash": "93dec4ad803ceb720e3909aa959b5f7341746ed0b1f7c2267647bcb870dcf294",
+            "voice": "leda"
+          },
+          "number-5": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/f33d42fb22587cc1346e0bdf51f3327f_suku-ten-92075057c78dd9c0c206dfb212f7af419c7f571e078cc2faa30366603d9030d6.wav",
+            "hash": "92075057c78dd9c0c206dfb212f7af419c7f571e078cc2faa30366603d9030d6",
+            "voice": "leda"
+          },
+          "correct-5": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/9e5ec680433450cf280d25ba5f1e623a_suku-ten-252f988d2f015b97e600a9b005eeb82281cbe7aa7f047721e420d0eadb8067bb.wav",
+            "hash": "252f988d2f015b97e600a9b005eeb82281cbe7aa7f047721e420d0eadb8067bb",
+            "voice": "leda"
+          },
+          "number-6": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/f0243f98e68bfb47f82440c2e98c6b31_suku-ten-55bf2f5368ff4850ea0efe1e48d808b52321ef4d0bf069b052ebcff32476b8e3.wav",
+            "hash": "55bf2f5368ff4850ea0efe1e48d808b52321ef4d0bf069b052ebcff32476b8e3",
+            "voice": "leda"
+          },
+          "total-6": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/1d09a1efa6dfaea80cdb98eb9c55cc80_suku-ten-32a6185e8085a04a6d5dd21ad96a3843eff82b473fab291fc1cb873edf0e3b37.wav",
+            "hash": "32a6185e8085a04a6d5dd21ad96a3843eff82b473fab291fc1cb873edf0e3b37",
+            "voice": "leda"
+          },
+          "number-7": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/e8f26acb3a89c755ac97e3ddb9b8bbd3_suku-ten-964268d099cf02959e41abca06c2a3f8d7f4b3268006e8d7e85e622df3128b6f.wav",
+            "hash": "964268d099cf02959e41abca06c2a3f8d7f4b3268006e8d7e85e622df3128b6f",
+            "voice": "leda"
+          },
+          "correct-7": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/dfc0cb64b881a2784cdf4bd9552ccd13_suku-ten-92cfc9cca4ed9f4a62893935f6843958c1c6b366ec8062f1e50cef6faf5c53f3.wav",
+            "hash": "92cfc9cca4ed9f4a62893935f6843958c1c6b366ec8062f1e50cef6faf5c53f3",
+            "voice": "leda"
+          },
+          "number-8": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/26ff84c3d9515019267ca68731d8640f_suku-ten-2d1c9ebae18b350f2e0184d2cdedc092992439979f388a0248b1b5912891a55d.wav",
+            "hash": "2d1c9ebae18b350f2e0184d2cdedc092992439979f388a0248b1b5912891a55d",
+            "voice": "leda"
+          },
+          "number-9": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/0aac8bb33b7d9893c84d91311b7b19d0_suku-ten-bd2920bbe1561c74adf1fdc0ea4a4fcef6fa37d77e44ce8fcbd193873ccb8eee.wav",
+            "hash": "bd2920bbe1561c74adf1fdc0ea4a4fcef6fa37d77e44ce8fcbd193873ccb8eee",
+            "voice": "leda"
+          },
+          "correct-9": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/e113e431f3755e4899a61d5bd8d158c5_suku-ten-ea56e733cf1f49459a44daaaee9a3bcc4881e1d8b3e5e2f338041c84ef033684.wav",
+            "hash": "ea56e733cf1f49459a44daaaee9a3bcc4881e1d8b3e5e2f338041c84ef033684",
+            "voice": "leda"
+          },
+          "total-10": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/877c245b21a4999970ad81a115db911c_suku-ten-151b400199e7badad899e13601e7826a3164f8c430faaf5207b4766a2ca789d4.wav",
+            "hash": "151b400199e7badad899e13601e7826a3164f8c430faaf5207b4766a2ca789d4",
+            "voice": "leda"
+          },
+          "question-0": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/7ee783ab2b93aa54f05ca05d466f9093_suku-ten-6454f8f8b693d37658a4839709d14bb17751af1a4f2301f5137657664310d934.wav",
+            "hash": "6454f8f8b693d37658a4839709d14bb17751af1a4f2301f5137657664310d934",
+            "voice": "leda"
+          },
+          "answer-0": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/1c7c308915fc810c3c2a5745ce4209c4_suku-ten-5caa9ded829a9d438c7b69c0498385daa2f070e20a54f6b3f2de54ca683b20d4.wav",
+            "hash": "5caa9ded829a9d438c7b69c0498385daa2f070e20a54f6b3f2de54ca683b20d4",
+            "voice": "leda"
+          },
+          "question-1": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/f842bb74599787c1ebee67a6184274b8_suku-ten-e792ed4b09087b7ee761b3d33b08c67895cd5f7a53bd592a8071164927018657.wav",
+            "hash": "e792ed4b09087b7ee761b3d33b08c67895cd5f7a53bd592a8071164927018657",
+            "voice": "leda"
+          },
+          "answer-1": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/8f102b39502b831ccf0b9db2e5be21ce_suku-ten-73b3e23e83c10a3f388b5dbfac1e2ace584bf79e4a72b2410b2806d49c890110.wav",
+            "hash": "73b3e23e83c10a3f388b5dbfac1e2ace584bf79e4a72b2410b2806d49c890110",
+            "voice": "leda"
+          },
+          "question-2": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/b5c6eeebc1ff5131fee818c08625735d_suku-ten-0169f1aa2b1f6a2128ff8e2c13df2f978fa58307bffd27ac7cc96bbdf1565d0b.wav",
+            "hash": "0169f1aa2b1f6a2128ff8e2c13df2f978fa58307bffd27ac7cc96bbdf1565d0b",
+            "voice": "leda"
+          },
+          "answer-2": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/f686d6c438440c24819ad0f914512982_suku-ten-66c3e1028856172b5434c1a66e9f48105895ea14c5fca533039ecdc0b9902294.wav",
+            "hash": "66c3e1028856172b5434c1a66e9f48105895ea14c5fca533039ecdc0b9902294",
+            "voice": "leda"
+          },
+          "question-3": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/95b510737dd0870b292581d036bea351_suku-ten-fcce182a1a1e8994ecc699fe50314a413f4d5444f2c1f60cb89387fa6a24748e.wav",
+            "hash": "fcce182a1a1e8994ecc699fe50314a413f4d5444f2c1f60cb89387fa6a24748e",
+            "voice": "leda"
+          },
+          "answer-3": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/32cbd4c8928cdba4588abe9d017ceba8_suku-ten-e68111557d53c34ef3ca1625247278bc2c319f3790d3520f1da2ea1f921ac992.wav",
+            "hash": "e68111557d53c34ef3ca1625247278bc2c319f3790d3520f1da2ea1f921ac992",
+            "voice": "leda"
+          },
+          "question-4": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/3cb8531e6f22f91e4ae92714bd7eef5e_suku-ten-774d73035d957eda6099b30106b96ed08f9eff2b2e53d5bea264a7961bb02df3.wav",
+            "hash": "774d73035d957eda6099b30106b96ed08f9eff2b2e53d5bea264a7961bb02df3",
+            "voice": "leda"
+          },
+          "answer-4": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/21a66587e936a536e85f336c56a1653e_suku-ten-45fb040e4c2417b8a39e34e72e405e23f99fb9713f872692b5493368ce728394.wav",
+            "hash": "45fb040e4c2417b8a39e34e72e405e23f99fb9713f872692b5493368ce728394",
+            "voice": "leda"
+          },
+          "question-5": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/c41d92ca77286b5e23c01442fbb19c8d_suku-ten-beb857c21a2800517d3f37c1704cf40053d833d12a59766879f9c60bec6cfc22.wav",
+            "hash": "beb857c21a2800517d3f37c1704cf40053d833d12a59766879f9c60bec6cfc22",
+            "voice": "leda"
+          },
+          "answer-5": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/f7be952bd4f2f9960ca811b16264d904_suku-ten-dd765f7df35d8df54137b1b8964d231bd411f9fda7cbd4d6c6c2ede04e445857.wav",
+            "hash": "dd765f7df35d8df54137b1b8964d231bd411f9fda7cbd4d6c6c2ede04e445857",
+            "voice": "leda"
+          },
+          "question-6": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/d4d7a5c3341a647eed16d0d417b46b35_suku-ten-6849e77d803b766fc131f5d8c19b00f2c2a5998596730b51b03a3937fc7cb217.wav",
+            "hash": "6849e77d803b766fc131f5d8c19b00f2c2a5998596730b51b03a3937fc7cb217",
+            "voice": "leda"
+          },
+          "answer-6": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/5227ec567ca39f245107a4133e3c86f4_suku-ten-f0e1e13fd624b8ae7f55500861977b477e8feb2d4a952ff8108cc6484364ab2e.wav",
+            "hash": "f0e1e13fd624b8ae7f55500861977b477e8feb2d4a952ff8108cc6484364ab2e",
+            "voice": "leda"
+          },
+          "question-7": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/4a995e9be4643e1747e8251d86123ea2_suku-ten-abdb132342db98ffa9e4953c572173d07984fc351c9de3b347902026d21a440d.wav",
+            "hash": "abdb132342db98ffa9e4953c572173d07984fc351c9de3b347902026d21a440d",
+            "voice": "leda"
+          },
+          "answer-7": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/23143a2881428ba5d79ddf0678e28864_suku-ten-f83729ebc9c7ac40a7a196b45f1f4639fd519ffa16139c58c04a247f1c5b1163.wav",
+            "hash": "f83729ebc9c7ac40a7a196b45f1f4639fd519ffa16139c58c04a247f1c5b1163",
+            "voice": "leda"
+          },
+          "question-8": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/ac9b1db18fff68ae2e87fa6111a0c6fd_suku-ten-77906b7907f25678e904061910143f882b8b00ba8d557258a2403de68c0823cd.wav",
+            "hash": "77906b7907f25678e904061910143f882b8b00ba8d557258a2403de68c0823cd",
+            "voice": "leda"
+          },
+          "answer-8": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/f629318cd35c642ab9ad7975103cb333_suku-ten-218953406ee431b84f7d3867fb9eaad4db28af01da5e4948ddaca34fd3eb60b9.wav",
+            "hash": "218953406ee431b84f7d3867fb9eaad4db28af01da5e4948ddaca34fd3eb60b9",
+            "voice": "leda"
+          },
+          "question-9": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/f178d95ec179a59c87ec3c920ea81c15_suku-ten-0935188583de21de570b1d0dde3cc6d8be874c27caa879c33037614552f1e3f3.wav",
+            "hash": "0935188583de21de570b1d0dde3cc6d8be874c27caa879c33037614552f1e3f3",
+            "voice": "leda"
+          },
+          "answer-9": {
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/757045ef9f81e3f96e5ef6cccf438afa_suku-ten-af121c0dc52dbdf4e937da53cdadc025a7b1b42d45801f0126fe352d820cd5a3.wav",
+            "hash": "af121c0dc52dbdf4e937da53cdadc025a7b1b42d45801f0126fe352d820cd5a3",
+            "voice": "leda"
+          }
+        }
+      }
+    },
+    {
+      "order_number": 2,
+      "block_type": "LEARNING_OBJECTIVE",
+      "title": "Objektif Pembelajaran",
+      "payload": {
+        "i_can_statement": "Saya boleh membilang 1 hingga 10 dan memadankan jumlah dengan angka serta nama nombor."
+      }
+    },
+    {
+      "order_number": 3,
+      "block_type": "CONCEPT_CPA",
+      "title": "Nota Konsep (CPA)",
+      "payload": {
+        "concrete": {
+          "title": "Kira 1 hingga 3",
+          "count": 3,
+          "explanation": "Sentuh setiap biji guli sekali sahaja."
+        },
+        "pictorial": {
+          "title": "Kira 4 hingga 6",
+          "count": 6,
+          "explanation": "Kira guli mengikut baris."
+        },
+        "abstract": {
+          "title": "Kira 7 hingga 10",
+          "count": 10,
+          "explanation": "Sebut jumlahnya. Padankan dengan angka dan nama nombor.",
+          "key_term": "Jumlah",
+          "key_definition": "Nombor terakhir yang disebut menunjukkan jumlah objek."
+        }
+      }
+    },
+    {
+      "order_number": 4,
+      "block_type": "WORKED_EXAMPLE",
+      "title": "Contoh Langkah demi Langkah",
+      "payload": {
+        "problem_statement": "Kira tujuh biji guli.",
+        "visual": {
+          "type": "ten_marble_array",
+          "object": "guli",
+          "count": 7,
+          "layout": "rows"
+        },
+        "solution_steps": [
+          "Tunjuk setiap biji guli sekali.",
+          "Nombor terakhir yang disebut ialah tujuh.",
+          "Padankan jumlah itu dengan 7 dan perkataan tujuh."
+        ],
+        "correct_reasoning": "Jumlah tidak berubah apabila guli disusun semula.",
+        "common_mistake": "Mengira guli yang sama dua kali."
+      }
+    },
+    {
+      "order_number": 5,
+      "block_type": "INTERACTIVE_PRACTICE",
+      "title": "Latihan Interaktif",
+      "payload": {
+        "widget_type": "matching_cards",
+        "instruction": "Kira guli. Pilih angka yang sepadan.",
+        "seed_data": {
+          "pairs": [
+            {
+              "left": "2 biji guli",
+              "right": "2",
+              "count": 2
+            },
+            {
+              "left": "5 biji guli",
+              "right": "5",
+              "count": 5
+            },
+            {
+              "left": "7 biji guli",
+              "right": "7",
+              "count": 7
+            },
+            {
+              "left": "9 biji guli",
+              "right": "9",
+              "count": 9
+            }
+          ]
+        }
+      }
+    },
+    {
+      "order_number": 6,
+      "block_type": "KNOWLEDGE_CHECK",
+      "title": "Ujian Penguasaan PBD",
+      "payload": {
+        "questions": [
+          {
+            "stem": "Berapa biji guli dalam Rajah A?",
+            "options": [
+              "4",
+              "5",
+              "6",
+              "3"
+            ],
+            "correct_index": 3,
+            "explanation": "Bilangan ini ialah 3, disebut tiga.",
+            "hint": "Tunjuk dan kira setiap guli sekali sahaja.",
+            "visual": {
+              "type": "ten_marble_array",
+              "object": "guli",
+              "count": 3,
+              "layout": "rows"
+            },
+            "round": "core",
+            "tp_level": ""
+          },
+          {
+            "stem": "Apakah nama bagi angka 6?",
+            "options": [
+              "enam",
+              "tujuh",
+              "lapan",
+              "sembilan"
+            ],
+            "correct_index": 0,
+            "explanation": "Bilangan ini ialah 6, disebut enam.",
+            "hint": "Ingat padanan angka dengan nama nombor.",
+            "visual": null,
+            "round": "core",
+            "tp_level": ""
+          },
+          {
+            "stem": "Pilih angka bagi “lapan”.",
+            "options": [
+              "1",
+              "8",
+              "9",
+              "10"
+            ],
+            "correct_index": 1,
+            "explanation": "Bilangan ini ialah 8, disebut lapan.",
+            "hint": "Ingat padanan angka dengan nama nombor.",
+            "visual": null,
+            "round": "core",
+            "tp_level": ""
+          },
+          {
+            "stem": "Pilih angka bagi “satu”.",
+            "options": [
+              "3",
+              "4",
+              "1",
+              "2"
+            ],
+            "correct_index": 2,
+            "explanation": "Bilangan ini ialah 1, disebut satu.",
+            "hint": "Ingat padanan angka dengan nama nombor.",
+            "visual": null,
+            "round": "core",
+            "tp_level": ""
+          },
+          {
+            "stem": "Berapa biji guli dalam Rajah E?",
+            "options": [
+              "1",
+              "2",
+              "3",
+              "10"
+            ],
+            "correct_index": 3,
+            "explanation": "Bilangan ini ialah 10, disebut sepuluh.",
+            "hint": "Tunjuk dan kira setiap guli sekali sahaja.",
+            "visual": {
+              "type": "ten_marble_array",
+              "object": "guli",
+              "count": 10,
+              "layout": "rows"
+            },
+            "round": "core",
+            "tp_level": ""
+          },
+          {
+            "stem": "Kira guli berselerak dalam Rajah F. Berapa biji?",
+            "options": [
+              "7",
+              "8",
+              "9",
+              "10"
+            ],
+            "correct_index": 0,
+            "explanation": "Bilangan ini ialah 7, disebut tujuh.",
+            "hint": "Tunjuk dan kira setiap guli sekali sahaja.",
+            "visual": {
+              "type": "ten_marble_array",
+              "object": "guli",
+              "count": 7,
+              "layout": "scatter"
+            },
+            "round": "practice",
+            "tp_level": ""
+          },
+          {
+            "stem": "Apakah nama bagi angka 2?",
+            "options": [
+              "lima",
+              "dua",
+              "tiga",
+              "empat"
+            ],
+            "correct_index": 1,
+            "explanation": "Bilangan ini ialah 2, disebut dua.",
+            "hint": "Ingat padanan angka dengan nama nombor.",
+            "visual": null,
+            "round": "practice",
+            "tp_level": ""
+          },
+          {
+            "stem": "Pilih angka bagi “empat”.",
+            "options": [
+              "6",
+              "7",
+              "4",
+              "5"
+            ],
+            "correct_index": 2,
+            "explanation": "Bilangan ini ialah 4, disebut empat.",
+            "hint": "Ingat padanan angka dengan nama nombor.",
+            "visual": null,
+            "round": "practice",
+            "tp_level": ""
+          },
+          {
+            "stem": "Kira guli berselerak dalam Rajah I. Berapa biji?",
+            "options": [
+              "6",
+              "7",
+              "8",
+              "5"
+            ],
+            "correct_index": 3,
+            "explanation": "Bilangan ini ialah 5, disebut lima.",
+            "hint": "Tunjuk dan kira setiap guli sekali sahaja.",
+            "visual": {
+              "type": "ten_marble_array",
+              "object": "guli",
+              "count": 5,
+              "layout": "scatter"
+            },
+            "round": "practice",
+            "tp_level": ""
+          },
+          {
+            "stem": "Pilih angka bagi “sembilan”.",
+            "options": [
+              "9",
+              "10",
+              "1",
+              "2"
+            ],
+            "correct_index": 0,
+            "explanation": "Bilangan ini ialah 9, disebut sembilan.",
+            "hint": "Ingat padanan angka dengan nama nombor.",
+            "visual": null,
+            "round": "practice",
+            "tp_level": ""
+          }
+        ]
+      }
+    },
+    {
+      "order_number": 7,
+      "block_type": "KEY_TAKEAWAY",
+      "title": "Rumusan & Kad Imbas",
+      "payload": {
+        "summary_points": [
+          "Kira setiap guli sekali.",
+          "Sebut nombor terakhir. Itulah jumlahnya.",
+          "Padankan jumlah dengan angka dan nama nombor."
+        ],
+        "memory_tip": "Bilang, sebut, padan.",
+        "flashcards": [
+          {
+            "term": "3 biji guli",
+            "definition": "3 · tiga",
+            "count": 3,
+            "visual": {
+              "type": "ten_marble_array",
+              "object": "guli",
+              "count": 3,
+              "layout": "rows"
+            }
+          },
+          {
+            "term": "6 biji guli",
+            "definition": "6 · enam",
+            "count": 6,
+            "visual": {
+              "type": "ten_marble_array",
+              "object": "guli",
+              "count": 6,
+              "layout": "rows"
+            }
+          },
+          {
+            "term": "10 biji guli",
+            "definition": "10 · sepuluh",
+            "count": 10,
+            "visual": {
+              "type": "ten_marble_array",
+              "object": "guli",
+              "count": 10,
+              "layout": "rows"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "order_number": 8,
+      "block_type": "MISSION_COMPLETE",
+      "title": "Tamat Pelajaran",
+      "payload": {
+        "celebration_message": "Syabas! Kamu sudah berlatih membilang, menyebut dan memadankan nombor.",
+        "badge_name": "",
+        "total_xp": 0,
+        "total_coins": 0
+      }
+    }
+  ],
+  "6b1809820c1d087dc462b669": [
+    {
+      "order_number": 1,
+      "block_type": "STORY_HOOK",
+      "title": "STORY_HOOK",
+      "payload": {
+        "text": "Suku Penyu mahu menyusun guli. Satu bekas muat 10 biji. Mari bantu Suku!",
+        "twenty_revision": "kenali-11-20-padan-v2",
+        "twenty_plan": {
+          "items": [
+            {
+              "number": 13,
+              "skill": "count"
+            },
+            {
+              "number": 11,
+              "skill": "name"
+            },
+            {
+              "number": 12,
+              "skill": "digit"
+            },
+            {
+              "number": 14,
+              "skill": "name"
+            },
+            {
+              "number": 20,
+              "skill": "count"
+            },
+            {
+              "number": 15,
+              "skill": "digit"
+            },
+            {
+              "number": 16,
+              "skill": "name"
+            },
+            {
+              "number": 17,
+              "skill": "count"
+            },
+            {
+              "number": 18,
+              "skill": "digit"
+            },
+            {
+              "number": 19,
+              "skill": "name"
+            }
+          ]
+        },
+        "suku_audio": {
+          "misi": {
+            "voice": "leda",
+            "hash": "906e918343b84257365150d9cb632caf233442575886761eee780b0b5f75318b",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/9c64ba2ac610a8d7eea1fdacc7d2ac1f_suku-11-20-906e918343b84257365150d9cb632caf233442575886761eee780b0b5f75318b.wav"
+          },
+          "guide": {
+            "voice": "leda",
+            "hash": "70fed73fcd8fc07eedd574ca8b4343bf560978a39a39bf3ed1633aa0ebab2471",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/c6f35f648156306d7f79f77109dd9c0a_suku-11-20-70fed73fcd8fc07eedd574ca8b4343bf560978a39a39bf3ed1633aa0ebab2471.wav"
+          },
+          "ten": {
+            "voice": "leda",
+            "hash": "cd53d5577bacf71421037bbb65eb0b3ef9f3fd9d27402e25811a984edddf4c10",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/cbc57b892201c683885e2b6e5de9504f_suku-11-20-cd53d5577bacf71421037bbb65eb0b3ef9f3fd9d27402e25811a984edddf4c10.wav"
+          },
+          "total-13": {
+            "voice": "leda",
+            "hash": "27ffc1a090286d0e2c79e610b25c4022b39b340659b51e707d46e856b0b021bf",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/37fdccf0635ecaf79f8f4516bec19507_suku-11-20-27ffc1a090286d0e2c79e610b25c4022b39b340659b51e707d46e856b0b021bf.wav"
+          },
+          "total-20": {
+            "voice": "leda",
+            "hash": "ae84f1ea244980bb7b07b83e632bea175b7901f2a1f416bf3799b5a755b5c8c0",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/7e987b83598ce6ac7aa501912386d5d1_suku-11-20-ae84f1ea244980bb7b07b83e632bea175b7901f2a1f416bf3799b5a755b5c8c0.wav"
+          },
+          "finish": {
+            "voice": "leda",
+            "hash": "e236aef97b93ed89a9a09cc141275e24d2ba37a42c7942460b9110a2fafbb2e0",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/0a2f2f93a2980b6996ff7aff5bb93ba6_suku-11-20-e236aef97b93ed89a9a09cc141275e24d2ba37a42c7942460b9110a2fafbb2e0.wav"
+          },
+          "question-0": {
+            "voice": "leda",
+            "hash": "519abd8843f8149004e79fcba748cb92db8eb3a8ac1c2b9ff5bafb0722f7dd4f",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/801a27d04e64d90508c5588ae6bff533_suku-11-20-519abd8843f8149004e79fcba748cb92db8eb3a8ac1c2b9ff5bafb0722f7dd4f.wav"
+          },
+          "practice": {
+            "voice": "leda",
+            "hash": "c8eb22d9d9729dde31c05a550794f2697d9fec2e90326cb856d6950acff8b512",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/6ea9e078b25cb3cc96b95fd25da6b65e_suku-11-20-c8eb22d9d9729dde31c05a550794f2697d9fec2e90326cb856d6950acff8b512.wav"
+          },
+          "check": {
+            "voice": "leda",
+            "hash": "db1539fa88fb4be5815ce677728be934ab1b7322a90b4182c8fec81279b22648",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/46e565f43476a9a5f234fa277c23837a_suku-11-20-db1539fa88fb4be5815ce677728be934ab1b7322a90b4182c8fec81279b22648.wav"
+          },
+          "bridge": {
+            "voice": "leda",
+            "hash": "cb055348b3788ef805449155aaea777788ee539d58564541635e21d4297323e5",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/8b0127486e15bfe1cb5f3eb69b3a2597_suku-11-20-cb055348b3788ef805449155aaea777788ee539d58564541635e21d4297323e5.wav"
+          },
+          "bridgeTry": {
+            "voice": "leda",
+            "hash": "fe1b17d1279f6f9b2dcf56c10514827708b17a50f336911d57a5924e9ea2b409",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/a5349ebc634c60ff472160237e459839_suku-11-20-fe1b17d1279f6f9b2dcf56c10514827708b17a50f336911d57a5924e9ea2b409.wav"
+          },
+          "bridgeRight": {
+            "voice": "leda",
+            "hash": "b1f832192c83a4711b5718e9319553bee1e41ba14484365be25bf78cdca7a415",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/2620a724dd963da6356fa189e8040a8f_suku-11-20-b1f832192c83a4711b5718e9319553bee1e41ba14484365be25bf78cdca7a415.wav"
+          },
+          "bridgeHint": {
+            "voice": "leda",
+            "hash": "39560312ae81fd5701c2ed2af0db60130e9c515573ad13f76bd8f125e041f5ea",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/1dd31cdb72ebe78bb469a49e8fde3204_suku-11-20-39560312ae81fd5701c2ed2af0db60130e9c515573ad13f76bd8f125e041f5ea.wav"
+          },
+          "flash": {
+            "voice": "leda",
+            "hash": "5e5dbb8bca9ac8b2959f83281e1fd603d44aeb0d669bf3491552bc127733c3d4",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/94ae28e534dcd87e5d27ad164bd860f4_suku-11-20-5e5dbb8bca9ac8b2959f83281e1fd603d44aeb0d669bf3491552bc127733c3d4.wav"
+          },
+          "bonus": {
+            "voice": "leda",
+            "hash": "99c5f7e268b653a775ccb4fb6a38cc4b805075baddf1b46ab1eb352c17b311e9",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/db3be240a6ed56fcac9e87f18f355b0e_suku-11-20-99c5f7e268b653a775ccb4fb6a38cc4b805075baddf1b46ab1eb352c17b311e9.wav"
+          },
+          "number-1": {
+            "voice": "leda",
+            "hash": "085abb89ef45d6e2868088c63b6cd85ef0de81e2de5b3240a42236c4b77fa437",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/33660f2ec430cf33ae7c4b2ef1a03dc9_suku-11-20-085abb89ef45d6e2868088c63b6cd85ef0de81e2de5b3240a42236c4b77fa437.wav"
+          },
+          "number-2": {
+            "voice": "leda",
+            "hash": "7db9d7c897005897173fd282a142ac92bcd7b843e5e62a763bf9dc923c1badf1",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/c75babf0f012b183074065aa20fb8456_suku-11-20-7db9d7c897005897173fd282a142ac92bcd7b843e5e62a763bf9dc923c1badf1.wav"
+          },
+          "number-3": {
+            "voice": "leda",
+            "hash": "a9ee1d1dbe51b6412e1202737a944942e1eb960441e57f007edbdfff8bc815ee",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/82014c76350e8d41afdab92e4bfa90da_suku-11-20-a9ee1d1dbe51b6412e1202737a944942e1eb960441e57f007edbdfff8bc815ee.wav"
+          },
+          "number-4": {
+            "voice": "leda",
+            "hash": "5745a138ef9c0fb5d8b747411034c8e46ca347b016b435acf2bab7aa167a6093",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/99470652aba5b6fda02416f2eab1a9b1_suku-11-20-5745a138ef9c0fb5d8b747411034c8e46ca347b016b435acf2bab7aa167a6093.wav"
+          },
+          "number-5": {
+            "voice": "leda",
+            "hash": "60770f95b18666f880158649866c0852a85ee325aae1c01712e12bf3def7170d",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/1084514302126064013c063b65f60a3c_suku-11-20-60770f95b18666f880158649866c0852a85ee325aae1c01712e12bf3def7170d.wav"
+          },
+          "number-6": {
+            "voice": "leda",
+            "hash": "653ee817f5075bb8e27172023cf28c7bca8861626daad00ca80c689d64098a14",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/4be7a011c27be5b5e8f80ac101ec2f02_suku-11-20-653ee817f5075bb8e27172023cf28c7bca8861626daad00ca80c689d64098a14.wav"
+          },
+          "number-7": {
+            "voice": "leda",
+            "hash": "495eb57c2edf2f17db3f5e992ef7a7129dbff5249b4750520636ef47d8598eb0",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/84bf39debd88fc3cf0e30fcab45274f3_suku-11-20-495eb57c2edf2f17db3f5e992ef7a7129dbff5249b4750520636ef47d8598eb0.wav"
+          },
+          "number-8": {
+            "voice": "leda",
+            "hash": "01cd3b5488ef0e1114b06b9a61bbf0890ef701ef5816877a22d29de36947ba97",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/e5fe953ca5781cc82fc3bff3a3deacbf_suku-11-20-01cd3b5488ef0e1114b06b9a61bbf0890ef701ef5816877a22d29de36947ba97.wav"
+          },
+          "number-9": {
+            "voice": "leda",
+            "hash": "a1c82c6af94d3a55d1007c36fbf23d4d7a520c7b249c378e0e55e1cc44c1eb4b",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/cf689e82f0a6805b00aa84d3aa65ee4f_suku-11-20-a1c82c6af94d3a55d1007c36fbf23d4d7a520c7b249c378e0e55e1cc44c1eb4b.wav"
+          },
+          "number-11": {
+            "voice": "leda",
+            "hash": "17d1bbac9cc230ec06821cd61bc26c801db5176814ad8fc27a7406ae1f9d31e1",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/6f93f55ebcf86b71419c0db9e780b61f_suku-11-20-17d1bbac9cc230ec06821cd61bc26c801db5176814ad8fc27a7406ae1f9d31e1.wav"
+          },
+          "number-12": {
+            "voice": "leda",
+            "hash": "58bc7cf3949c8a8ea7412bfe2599bf74a99ebeb87858d27ef31bdc34a41d7caa",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/4207fc0c0629dc77920a4db8404ced52_suku-11-20-58bc7cf3949c8a8ea7412bfe2599bf74a99ebeb87858d27ef31bdc34a41d7caa.wav"
+          },
+          "number-13": {
+            "voice": "leda",
+            "hash": "d94a8f756b4a494237f9ad772d0174ef10fb66294b3018ad70ccd1c724b6748f",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/95e8b7e14e2438df293fbfb74ef1fd86_suku-11-20-d94a8f756b4a494237f9ad772d0174ef10fb66294b3018ad70ccd1c724b6748f.wav"
+          },
+          "number-14": {
+            "voice": "leda",
+            "hash": "869f394c919352ddf33727581e21482c9c598ee6dab2246b90bf2be23e5cb114",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/290c2126544f1ccaf05eb62ceb7f1318_suku-11-20-869f394c919352ddf33727581e21482c9c598ee6dab2246b90bf2be23e5cb114.wav"
+          },
+          "number-15": {
+            "voice": "leda",
+            "hash": "6e90524fd61dd8fe2129fb228ab6b41b5544efbdb25b2882585d44d0567fe658",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/3f58d7a83111940c381abad90c12a297_suku-11-20-6e90524fd61dd8fe2129fb228ab6b41b5544efbdb25b2882585d44d0567fe658.wav"
+          },
+          "number-16": {
+            "voice": "leda",
+            "hash": "d80117a2d8469c009ae297094c41fd85fa66a24d8be711abd817eaca2ba1e76f",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/9e2dc3a720a038656d05b0cb81da8b6f_suku-11-20-d80117a2d8469c009ae297094c41fd85fa66a24d8be711abd817eaca2ba1e76f.wav"
+          },
+          "number-17": {
+            "voice": "leda",
+            "hash": "c46c0c692a10bf24a88be428d196fa7a4b914d86604585fbbcbf8d76b5a9962e",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/4343776ff0d476393d8039529c5a06a5_suku-11-20-c46c0c692a10bf24a88be428d196fa7a4b914d86604585fbbcbf8d76b5a9962e.wav"
+          },
+          "number-18": {
+            "voice": "leda",
+            "hash": "586ca1875df7dd12708c3bddec7b0dd445b4b8940ee02d5745ea6044499a9f6a",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/6af34b65d91e8574a1eec49579ad645b_suku-11-20-586ca1875df7dd12708c3bddec7b0dd445b4b8940ee02d5745ea6044499a9f6a.wav"
+          },
+          "number-19": {
+            "voice": "leda",
+            "hash": "49309cedfe8b866fe242cf3da9245cc0c0ce403c07acf26e458b5efdd8f0b32a",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/40094af37ca688f91f7b0d7ac45d9167_suku-11-20-49309cedfe8b866fe242cf3da9245cc0c0ce403c07acf26e458b5efdd8f0b32a.wav"
+          },
+          "total-11": {
+            "voice": "leda",
+            "hash": "a7a404f6357faa4d10d907f626f5786052bbc62eec064299810a791c6d8ac23c",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/b108ef7ec55778b9c709a2dc30375302_suku-11-20-a7a404f6357faa4d10d907f626f5786052bbc62eec064299810a791c6d8ac23c.wav"
+          },
+          "total-12": {
+            "voice": "leda",
+            "hash": "5809ebcc81459d5f124a18e2d051e37dc4d6b78a8e7e7e3eb2e51facd603518d",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/21b50db063a134982d30232a441ae7d4_suku-11-20-5809ebcc81459d5f124a18e2d051e37dc4d6b78a8e7e7e3eb2e51facd603518d.wav"
+          },
+          "total-15": {
+            "voice": "leda",
+            "hash": "ebf5101457a1910d4f158908225cb2fe3d6990af60cc7ad46dd994f660589447",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/fd57d09af2ffa38bcd06a75bda8dcc99_suku-11-20-ebf5101457a1910d4f158908225cb2fe3d6990af60cc7ad46dd994f660589447.wav"
+          },
+          "total-19": {
+            "voice": "leda",
+            "hash": "a1d97a97ad8b66a1bbb22b89bc3be325a5dc793cc229d60a5e5d7b7716bb40ff",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/fb69d60314f484e86509b6efb7287c64_suku-11-20-a1d97a97ad8b66a1bbb22b89bc3be325a5dc793cc229d60a5e5d7b7716bb40ff.wav"
+          },
+          "answer-0": {
+            "voice": "leda",
+            "hash": "bbb366225dc4489d6ef2179aa6407a83d225a62c13391b009f569f4fbd38117f",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/0b9475215dcb76105f6c0a3fecdaad2e_suku-11-20-bbb366225dc4489d6ef2179aa6407a83d225a62c13391b009f569f4fbd38117f.wav"
+          },
+          "hint-0": {
+            "voice": "leda",
+            "hash": "689d64e8044847fd157a504e62f7ff1d7c074a50af163fdb4f6662fc129a8766",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/44951e7821ac40d7c313711c589bf9ed_suku-11-20-689d64e8044847fd157a504e62f7ff1d7c074a50af163fdb4f6662fc129a8766.wav"
+          },
+          "question-1": {
+            "voice": "leda",
+            "hash": "857543e66a1b7af9bb242899848418c6d76b517dad1ff0cf9d61a31916823093",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/ffdc6bddb9cf1b20498e9f61673528ea_suku-11-20-857543e66a1b7af9bb242899848418c6d76b517dad1ff0cf9d61a31916823093.wav"
+          },
+          "answer-1": {
+            "voice": "leda",
+            "hash": "67af24010a8c5c5e1e356073459d409876c37667fd45b988100198ff018a77c1",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/bb54f0f6abbfa2081e259470ec9c0ce2_suku-11-20-67af24010a8c5c5e1e356073459d409876c37667fd45b988100198ff018a77c1.wav"
+          },
+          "hint-1": {
+            "voice": "leda",
+            "hash": "b95b9400e12874bf150540189c046745bb1dc96a4765c715547070403490525e",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/bccf59cd4fd640611fee33d0e800b5d2_suku-11-20-b95b9400e12874bf150540189c046745bb1dc96a4765c715547070403490525e.wav"
+          },
+          "question-2": {
+            "voice": "leda",
+            "hash": "999299873643011be87dc9d01b41f2f6be9a7db092e083213c068beef5007d55",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/f65d5201c41ca8a01bac428965b91cef_suku-11-20-999299873643011be87dc9d01b41f2f6be9a7db092e083213c068beef5007d55.wav"
+          },
+          "answer-2": {
+            "voice": "leda",
+            "hash": "bda82910a9b4877f33652332297f32440dbaf44c7ee3f2f51bb9efc444621254",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/6381581c821e40336f261c4137a0035d_suku-11-20-bda82910a9b4877f33652332297f32440dbaf44c7ee3f2f51bb9efc444621254.wav"
+          },
+          "hint-2": {
+            "voice": "leda",
+            "hash": "7db6bbab25e94340d1c6d2d4d6a70924941b6bb88ad4762e803e89ea973d134b",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/6b4e6ef4906bd627a53fcf43ed9a266a_suku-11-20-7db6bbab25e94340d1c6d2d4d6a70924941b6bb88ad4762e803e89ea973d134b.wav"
+          },
+          "question-3": {
+            "voice": "leda",
+            "hash": "d4e7f254a6041d8be7c634b1b4660327a760e0d6c1ac5557ca2099e4fce7aa08",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/23352abcfbaf7dd04fe3694a9c812f75_suku-11-20-d4e7f254a6041d8be7c634b1b4660327a760e0d6c1ac5557ca2099e4fce7aa08.wav"
+          },
+          "answer-3": {
+            "voice": "leda",
+            "hash": "647b8c9031d686f3eb43c42129a5570ef2db16c18155275ac429fbdbb99b12d2",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/2341f0a7c8c32c55793c2cd3c1d8b804_suku-11-20-647b8c9031d686f3eb43c42129a5570ef2db16c18155275ac429fbdbb99b12d2.wav"
+          },
+          "hint-3": {
+            "voice": "leda",
+            "hash": "b95b9400e12874bf150540189c046745bb1dc96a4765c715547070403490525e",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/0b5d833a1e0fa8ce425081b082f01139_suku-11-20-b95b9400e12874bf150540189c046745bb1dc96a4765c715547070403490525e.wav"
+          },
+          "question-4": {
+            "voice": "leda",
+            "hash": "5860abb59baf2582ad6546800b31616519b415e89190947b48957a8cc54200d1",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/0c9e3e3d14387ae0e2171a23b29d1ae6_suku-11-20-5860abb59baf2582ad6546800b31616519b415e89190947b48957a8cc54200d1.wav"
+          },
+          "answer-4": {
+            "voice": "leda",
+            "hash": "15a7214430eb50fa697e7a2fbd89a55c594be910c878e93ab1087ee1c59f4f92",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/54ff6ad121e2b19eac2d78c27aca0190_suku-11-20-15a7214430eb50fa697e7a2fbd89a55c594be910c878e93ab1087ee1c59f4f92.wav"
+          },
+          "hint-4": {
+            "voice": "leda",
+            "hash": "689d64e8044847fd157a504e62f7ff1d7c074a50af163fdb4f6662fc129a8766",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/e203ff7ea34aaf3053db905947012a38_suku-11-20-689d64e8044847fd157a504e62f7ff1d7c074a50af163fdb4f6662fc129a8766.wav"
+          },
+          "question-5": {
+            "voice": "leda",
+            "hash": "132330f336d1f5bf912c8f8825b6a2c5b9591f11b641f886de57ec3bce457ef8",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/8d122018f2aa575d043351855f81d000_suku-11-20-132330f336d1f5bf912c8f8825b6a2c5b9591f11b641f886de57ec3bce457ef8.wav"
+          },
+          "answer-5": {
+            "voice": "leda",
+            "hash": "242eb0af71bbe52db9a2aba9187601231299d97513aecf80a9476a0fbe683454",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/a54cbcecd7bdb151edcacf8f1f3ddb33_suku-11-20-242eb0af71bbe52db9a2aba9187601231299d97513aecf80a9476a0fbe683454.wav"
+          },
+          "hint-5": {
+            "voice": "leda",
+            "hash": "7db6bbab25e94340d1c6d2d4d6a70924941b6bb88ad4762e803e89ea973d134b",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/ca4f220e24549cd64c6e939254d18251_suku-11-20-7db6bbab25e94340d1c6d2d4d6a70924941b6bb88ad4762e803e89ea973d134b.wav"
+          },
+          "question-6": {
+            "voice": "leda",
+            "hash": "03a31e97444bf802d12f1ae5488942ed937e3327659a08801f3808ae4bfb22bc",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/2bdbdae2ff5520083ea8045f5ba77159_suku-11-20-03a31e97444bf802d12f1ae5488942ed937e3327659a08801f3808ae4bfb22bc.wav"
+          },
+          "answer-6": {
+            "voice": "leda",
+            "hash": "b17db6ffc653e7f94df4cdfd1897669a735b93e31680b3b2009e62e8f1ba0eaa",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/c922bbc5b1a96a32f70d2d4ca69d2c1a_suku-11-20-b17db6ffc653e7f94df4cdfd1897669a735b93e31680b3b2009e62e8f1ba0eaa.wav"
+          },
+          "hint-6": {
+            "voice": "leda",
+            "hash": "b95b9400e12874bf150540189c046745bb1dc96a4765c715547070403490525e",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/98241ac99e28f266451d3a91a737514e_suku-11-20-b95b9400e12874bf150540189c046745bb1dc96a4765c715547070403490525e.wav"
+          },
+          "question-7": {
+            "voice": "leda",
+            "hash": "3681f9b4c2838cfbdd2e7ba025fb2f28ec4323f5750e3773c547038e91f38013",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/1595a28edca264a6fc2ee9fe81e6268f_suku-11-20-3681f9b4c2838cfbdd2e7ba025fb2f28ec4323f5750e3773c547038e91f38013.wav"
+          },
+          "answer-7": {
+            "voice": "leda",
+            "hash": "fe822e39c19cde6ca46383035459d7bcdf28d5674afde6559469a5007c9d4d45",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/f3b78a9764fbceb9f91f77b764e3c9cc_suku-11-20-fe822e39c19cde6ca46383035459d7bcdf28d5674afde6559469a5007c9d4d45.wav"
+          },
+          "hint-7": {
+            "voice": "leda",
+            "hash": "689d64e8044847fd157a504e62f7ff1d7c074a50af163fdb4f6662fc129a8766",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/6a3010b5952ca865e3845345ea47d17f_suku-11-20-689d64e8044847fd157a504e62f7ff1d7c074a50af163fdb4f6662fc129a8766.wav"
+          },
+          "question-8": {
+            "voice": "leda",
+            "hash": "43fcafe0a8c59bb1fda372f00dd72c0e147e0112de36fc75f15dcf69a6b56235",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/3bf377a85735a325707f12440862f1cc_suku-11-20-43fcafe0a8c59bb1fda372f00dd72c0e147e0112de36fc75f15dcf69a6b56235.wav"
+          },
+          "answer-8": {
+            "voice": "leda",
+            "hash": "916c82feb01f7fbc1da996e355c62918bf1e7a32a1663184148d4c273dc7327d",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/751a80c096d6fc89a42b516103054b23_suku-11-20-916c82feb01f7fbc1da996e355c62918bf1e7a32a1663184148d4c273dc7327d.wav"
+          },
+          "hint-8": {
+            "voice": "leda",
+            "hash": "7db6bbab25e94340d1c6d2d4d6a70924941b6bb88ad4762e803e89ea973d134b",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/0a84d02e6315fd8f0ae3270651c84d51_suku-11-20-7db6bbab25e94340d1c6d2d4d6a70924941b6bb88ad4762e803e89ea973d134b.wav"
+          },
+          "question-9": {
+            "voice": "leda",
+            "hash": "f6b75ac2d871776e67d1eebc9891830a50ae102f4850df480cc3d1b74978fcb3",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/66035a92d033a6697fb2bbc8ac7506f0_suku-11-20-f6b75ac2d871776e67d1eebc9891830a50ae102f4850df480cc3d1b74978fcb3.wav"
+          },
+          "answer-9": {
+            "voice": "leda",
+            "hash": "60604c2267861b0fe869be1f18525b952e078259146767e1b99eb94fee7e9908",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/d38fcfd6d7072845e21ddfd6f6085873_suku-11-20-60604c2267861b0fe869be1f18525b952e078259146767e1b99eb94fee7e9908.wav"
+          },
+          "hint-9": {
+            "voice": "leda",
+            "hash": "b95b9400e12874bf150540189c046745bb1dc96a4765c715547070403490525e",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/a487f6dc141115a120f4fc54837eb4d1_suku-11-20-b95b9400e12874bf150540189c046745bb1dc96a4765c715547070403490525e.wav"
+          }
+        }
+      }
+    },
+    {
+      "order_number": 2,
+      "block_type": "LEARNING_OBJECTIVE",
+      "title": "LEARNING_OBJECTIVE",
+      "payload": {
+        "text": "Bina satu kumpulan sepuluh. Kemudian bilang, sebut dan padankan."
+      }
+    },
+    {
+      "order_number": 3,
+      "block_type": "CONCEPT_CPA",
+      "title": "CONCEPT_CPA",
+      "payload": {
+        "examples": [
+          {
+            "number": 11,
+            "word": "sebelas",
+            "groups": [
+              10,
+              1
+            ]
+          },
+          {
+            "number": 13,
+            "word": "tiga belas",
+            "groups": [
+              10,
+              3
+            ]
+          },
+          {
+            "number": 19,
+            "word": "sembilan belas",
+            "groups": [
+              10,
+              9
+            ]
+          },
+          {
+            "number": 20,
+            "word": "dua puluh",
+            "groups": [
+              10,
+              10
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "order_number": 4,
+      "block_type": "WORKED_EXAMPLE",
+      "title": "WORKED_EXAMPLE",
+      "payload": {
+        "model": {
+          "number": 13,
+          "word": "tiga belas",
+          "groups": [
+            10,
+            3
+          ]
+        },
+        "steps": [
+          "Isi bekas pertama dengan 10 guli.",
+          "Bilang guli yang belum masuk ke bekas pertama.",
+          "Sebut jumlah guli. Padankan angka dan perkataannya."
+        ]
+      }
+    },
+    {
+      "order_number": 5,
+      "block_type": "INTERACTIVE_PRACTICE",
+      "title": "INTERACTIVE_PRACTICE",
+      "payload": {
+        "examples": [
+          {
+            "number": 12,
+            "word": "dua belas",
+            "groups": [
+              10,
+              2
+            ]
+          },
+          {
+            "number": 15,
+            "word": "lima belas",
+            "groups": [
+              10,
+              5
+            ]
+          },
+          {
+            "number": 20,
+            "word": "dua puluh",
+            "groups": [
+              10,
+              10
+            ]
+          }
+        ],
+        "bridge": {
+          "example": {
+            "number": 13,
+            "word": "tiga belas",
+            "groups": [
+              10,
+              3
+            ]
+          },
+          "tryWord": "sebelas",
+          "tryOptions": [
+            "12",
+            "11",
+            "13"
+          ],
+          "correct": "11"
+        }
+      }
+    },
+    {
+      "order_number": 6,
+      "block_type": "KNOWLEDGE_CHECK",
+      "title": "KNOWLEDGE_CHECK",
+      "payload": {
+        "questions": [
+          {
+            "number": 13,
+            "skill": "count",
+            "round": "core",
+            "visual": [
+              10,
+              3
+            ],
+            "stem": "Kira guli dalam kedua-dua bekas. Berapa biji semuanya?",
+            "cue": null,
+            "options": [
+              "12",
+              "14",
+              "11",
+              "13"
+            ],
+            "correct_index": 3,
+            "explanation": "Ada 10 guli dalam bekas pertama dan 3 guli lagi. Jumlahnya tiga belas.",
+            "hint": "Mulakan dengan 10 dalam bekas pertama. Kemudian bilang guli di bekas kedua."
+          },
+          {
+            "number": 11,
+            "skill": "name",
+            "round": "core",
+            "visual": null,
+            "stem": "Lihat angka ini. Pilih nama nombornya.",
+            "cue": "11",
+            "options": [
+              "tiga belas",
+              "empat belas",
+              "sebelas",
+              "dua belas"
+            ],
+            "correct_index": 2,
+            "explanation": "Angka 11 disebut sebelas.",
+            "hint": "Sebut nombor ini. Kemudian baca pilihan satu demi satu."
+          },
+          {
+            "number": 12,
+            "skill": "digit",
+            "round": "core",
+            "visual": null,
+            "stem": "Pilih angka bagi nombor ini.",
+            "cue": "dua belas",
+            "options": [
+              "14",
+              "12",
+              "11",
+              "13"
+            ],
+            "correct_index": 1,
+            "explanation": "Angka 12 disebut dua belas.",
+            "hint": "Baca nama nombor ini. Cari angka yang kamu sebut begitu."
+          },
+          {
+            "number": 14,
+            "skill": "name",
+            "round": "core",
+            "visual": null,
+            "stem": "Lihat angka ini. Pilih nama nombornya.",
+            "cue": "14",
+            "options": [
+              "empat belas",
+              "tiga belas",
+              "lima belas",
+              "dua belas"
+            ],
+            "correct_index": 0,
+            "explanation": "Angka 14 disebut empat belas.",
+            "hint": "Sebut nombor ini. Kemudian baca pilihan satu demi satu."
+          },
+          {
+            "number": 20,
+            "skill": "count",
+            "round": "core",
+            "visual": [
+              10,
+              10
+            ],
+            "stem": "Kira guli dalam kedua-dua bekas. Berapa biji semuanya?",
+            "cue": null,
+            "options": [
+              "19",
+              "18",
+              "17",
+              "20"
+            ],
+            "correct_index": 3,
+            "explanation": "Setiap bekas ada 10 guli. Semuanya ada 20 guli. Kita sebut dua puluh.",
+            "hint": "Mulakan dengan 10 dalam bekas pertama. Kemudian bilang guli di bekas kedua."
+          },
+          {
+            "number": 15,
+            "skill": "digit",
+            "round": "optional",
+            "visual": null,
+            "stem": "Pilih angka bagi nombor ini.",
+            "cue": "lima belas",
+            "options": [
+              "16",
+              "13",
+              "15",
+              "14"
+            ],
+            "correct_index": 2,
+            "explanation": "Angka 15 disebut lima belas.",
+            "hint": "Baca nama nombor ini. Cari angka yang kamu sebut begitu."
+          },
+          {
+            "number": 16,
+            "skill": "name",
+            "round": "optional",
+            "visual": null,
+            "stem": "Lihat angka ini. Pilih nama nombornya.",
+            "cue": "16",
+            "options": [
+              "empat belas",
+              "enam belas",
+              "lima belas",
+              "tujuh belas"
+            ],
+            "correct_index": 1,
+            "explanation": "Angka 16 disebut enam belas.",
+            "hint": "Sebut nombor ini. Kemudian baca pilihan satu demi satu."
+          },
+          {
+            "number": 17,
+            "skill": "count",
+            "round": "optional",
+            "visual": [
+              10,
+              7
+            ],
+            "stem": "Kira guli dalam kedua-dua bekas. Berapa biji semuanya?",
+            "cue": null,
+            "options": [
+              "17",
+              "16",
+              "18",
+              "15"
+            ],
+            "correct_index": 0,
+            "explanation": "Ada 10 guli dalam bekas pertama dan 7 guli lagi. Jumlahnya tujuh belas.",
+            "hint": "Mulakan dengan 10 dalam bekas pertama. Kemudian bilang guli di bekas kedua."
+          },
+          {
+            "number": 18,
+            "skill": "digit",
+            "round": "optional",
+            "visual": null,
+            "stem": "Pilih angka bagi nombor ini.",
+            "cue": "lapan belas",
+            "options": [
+              "17",
+              "19",
+              "16",
+              "18"
+            ],
+            "correct_index": 3,
+            "explanation": "Angka 18 disebut lapan belas.",
+            "hint": "Baca nama nombor ini. Cari angka yang kamu sebut begitu."
+          },
+          {
+            "number": 19,
+            "skill": "name",
+            "round": "optional",
+            "visual": null,
+            "stem": "Lihat angka ini. Pilih nama nombornya.",
+            "cue": "19",
+            "options": [
+              "dua puluh",
+              "tujuh belas",
+              "sembilan belas",
+              "lapan belas"
+            ],
+            "correct_index": 2,
+            "explanation": "Angka 19 disebut sembilan belas.",
+            "hint": "Sebut nombor ini. Kemudian baca pilihan satu demi satu."
+          }
+        ]
+      }
+    },
+    {
+      "order_number": 7,
+      "block_type": "KEY_TAKEAWAY",
+      "title": "KEY_TAKEAWAY",
+      "payload": {
+        "models": [
+          {
+            "number": 11,
+            "word": "sebelas",
+            "groups": [
+              10,
+              1
+            ]
+          },
+          {
+            "number": 13,
+            "word": "tiga belas",
+            "groups": [
+              10,
+              3
+            ]
+          },
+          {
+            "number": 19,
+            "word": "sembilan belas",
+            "groups": [
+              10,
+              9
+            ]
+          },
+          {
+            "number": 20,
+            "word": "dua puluh",
+            "groups": [
+              10,
+              10
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "order_number": 8,
+      "block_type": "MISSION_COMPLETE",
+      "title": "MISSION_COMPLETE",
+      "payload": {
+        "text": "Syabas! Kamu sudah membilang, menyebut dan memadankan nombor hingga 20."
+      }
+    }
+  ],
+  "6b189fbc0d3fe038c9ef83f2": [
+    {
+      "order_number": 1,
+      "block_type": "STORY_HOOK",
+      "title": "STORY_HOOK",
+      "payload": {
+        "title": "Misi Label Suku Penyu",
+        "text": "Kita sudah bilang guli. Sekarang bekas guli perlukan label. Jom tulis jumlahnya dalam angka dan perkataan!",
+        "tulis_revision": "tulis-11-20-v1",
+        "plan": {
+          "items": [
+            {
+              "number": 13,
+              "format": "angka"
+            },
+            {
+              "number": 11,
+              "format": "perkataan"
+            },
+            {
+              "number": 20,
+              "format": "perkataan"
+            },
+            {
+              "number": 15,
+              "format": "angka"
+            },
+            {
+              "number": 17,
+              "format": "perkataan"
+            },
+            {
+              "number": 12,
+              "format": "angka"
+            },
+            {
+              "number": 14,
+              "format": "perkataan"
+            },
+            {
+              "number": 16,
+              "format": "angka"
+            },
+            {
+              "number": 18,
+              "format": "perkataan"
+            },
+            {
+              "number": 19,
+              "format": "angka"
+            }
+          ]
+        },
+        "suku_audio": {
+          "misi": {
+            "voice": "leda",
+            "hash": "26f205551bd000d10505291fdad6cf9fed7b214f0465fb04c6b151f0a4c71481",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/62b9248b0351017c7cbab637f94ee801_suku-tulis-11-20-26f205551bd000d10505291fdad6cf9fed7b214f0465fb04c6b151f0a4c71481.wav"
+          },
+          "model-13": {
+            "voice": "leda",
+            "hash": "163baa48c8f9d79082cab4528afbedb33f171a686c07e64095b5753ae94aaf9c",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/b60b9156e4a88cdb99544e780d29ce77_suku-tulis-11-20-163baa48c8f9d79082cab4528afbedb33f171a686c07e64095b5753ae94aaf9c.wav"
+          },
+          "model-11": {
+            "voice": "leda",
+            "hash": "ee31f9e4961982f13e24c53e52fa5add93d6cb70756f27e9a27e351cd7439284",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/a2694954bd05ad7b9fac68a2c3a5fa4f_suku-tulis-11-20-ee31f9e4961982f13e24c53e52fa5add93d6cb70756f27e9a27e351cd7439284.wav"
+          },
+          "model-20": {
+            "voice": "leda",
+            "hash": "27a498531945f30ef40bc39abef10bf5c2ed61e69fcca15214f89b5c440f611c",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/24a006c2b78b863c303b3e5c76e5a37a_suku-tulis-11-20-27a498531945f30ef40bc39abef10bf5c2ed61e69fcca15214f89b5c440f611c.wav"
+          },
+          "finish": {
+            "voice": "leda",
+            "hash": "0658e1f549e90dc6267e00f9665b0a9f19aa9410c3ed545d2bcf0c4cdeec45ca",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/8f157ee4c31925f97914730988e55e0e_suku-tulis-11-20-0658e1f549e90dc6267e00f9665b0a9f19aa9410c3ed545d2bcf0c4cdeec45ca.wav"
+          },
+          "quiz-0": {
+            "voice": "leda",
+            "hash": "8f87f7e07ed784239a38f7ff68df5a8cde9382f1f19699ffcba56a202037f2de",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/c0e3f170e321078a48ead38379e7e95e_suku-tulis-11-20-8f87f7e07ed784239a38f7ff68df5a8cde9382f1f19699ffcba56a202037f2de.wav"
+          },
+          "extra-open": {
+            "voice": "leda",
+            "hash": "31055105d5125a88ada9eebd5cd5a86f759c5265454daf33a7bc452aa55459b7",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/6b00b52be4ef60f76a13289781ba5976_suku-tulis-11-20-31055105d5125a88ada9eebd5cd5a86f759c5265454daf33a7bc452aa55459b7.wav"
+          },
+          "paper-11": {
+            "voice": "leda",
+            "hash": "207378efff892f6d94b242ed7ab6165faad58ecb0b589ce083957c6b8516fe69",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/5b73fd8e35f3dcc32633a26dd6f7039f_suku-tulis-11-20-207378efff892f6d94b242ed7ab6165faad58ecb0b589ce083957c6b8516fe69.wav"
+          },
+          "paper-14": {
+            "voice": "leda",
+            "hash": "63c4b1d3cb4c325cd0a186d984a2a781942e89769a2b0fe7c21aa424425f0bd9",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/7583506467128f6609f56e8215a8182e_suku-tulis-11-20-63c4b1d3cb4c325cd0a186d984a2a781942e89769a2b0fe7c21aa424425f0bd9.wav"
+          },
+          "paper-20": {
+            "voice": "leda",
+            "hash": "95193006180fc301daf983d86bfb6976989c5aaff81822084d6df718a50cdbe2",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/0917a6226e8d1bdf5b24e1475e3b9b8f_suku-tulis-11-20-95193006180fc301daf983d86bfb6976989c5aaff81822084d6df718a50cdbe2.wav"
+          },
+          "paper-next": {
+            "voice": "leda",
+            "hash": "9aa0a4bde410242e3a691c8ef8cba313237c394856b634e0c69f6f2b7d26946e",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/dc20ee80dc6c95b182e94eee598505c3_suku-tulis-11-20-9aa0a4bde410242e3a691c8ef8cba313237c394856b634e0c69f6f2b7d26946e.wav"
+          },
+          "quiz-bonus": {
+            "voice": "leda",
+            "hash": "cab0b32082fa664fb9e7aa155bb58868fb79fc98d5450b4bfb5c79b68718c0d6",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/948bc24cc4ae1a73c00bff309cfe1e8d_suku-tulis-11-20-cab0b32082fa664fb9e7aa155bb58868fb79fc98d5450b4bfb5c79b68718c0d6.wav"
+          },
+          "workshop": {
+            "voice": "leda",
+            "hash": "9d60b660f31d5e96f314727f2692fcafa31d55052c6e3033a075b0aca487d368",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/6dc3b411218b0137aaaa74e2d2cbd98d_suku-tulis-11-20-9d60b660f31d5e96f314727f2692fcafa31d55052c6e3033a075b0aca487d368.wav"
+          },
+          "empty": {
+            "voice": "leda",
+            "hash": "b9194bd29945f4bc3136e7c4ec7c032cc4d9ddaa58e448f7d5eec44abdea9a9b",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/b9f9f5f495cd9ae01bec68a57aa29ba6_suku-tulis-11-20-b9194bd29945f4bc3136e7c4ec7c032cc4d9ddaa58e448f7d5eec44abdea9a9b.wav"
+          },
+          "two-digits": {
+            "voice": "leda",
+            "hash": "2668fcbaaf60982270cd9e298cf0b36e8d20ce7537941744482965d0a6b61763",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/5e55f8899cce66f98786f1ba2a72e1dc_suku-tulis-11-20-2668fcbaaf60982270cd9e298cf0b36e8d20ce7537941744482965d0a6b61763.wav"
+          },
+          "retry-digits": {
+            "voice": "leda",
+            "hash": "29ac290dac94f4e15740b0ced2dadc21be91dc016616011321f51786ea263e40",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/dc65289243d9f94a73a4aa374b2e34c5_suku-tulis-11-20-29ac290dac94f4e15740b0ced2dadc21be91dc016616011321f51786ea263e40.wav"
+          },
+          "join-word": {
+            "voice": "leda",
+            "hash": "5dc0504766ab08e5fe6830dbf3ffdcb188c59f6d79771de5669ea899eaf0e592",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/40d26977fee4dfe946589c41a2fb7edd_suku-tulis-11-20-5dc0504766ab08e5fe6830dbf3ffdcb188c59f6d79771de5669ea899eaf0e592.wav"
+          },
+          "word-space": {
+            "voice": "leda",
+            "hash": "2327ca004fd3cf0f8957dbb637d25950e46871ca8e0a3fffda8b02939953fdc4",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/abd78dbaedfebcd12c751dbe7408690d_suku-tulis-11-20-2327ca004fd3cf0f8957dbb637d25950e46871ca8e0a3fffda8b02939953fdc4.wav"
+          },
+          "retry-word": {
+            "voice": "leda",
+            "hash": "c2b88226d8735075bab1ae47179831eba39097ac7bc912a962f6183cdff46997",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/572e2236910adf225cda44758b8394d6_suku-tulis-11-20-c2b88226d8735075bab1ae47179831eba39097ac7bc912a962f6183cdff46997.wav"
+          },
+          "answer-11": {
+            "voice": "leda",
+            "hash": "3582decac5d711d139d96553bbb5d516c9f771ddf346cd3827672bab1efb2b6b",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/5534192843389f9b35d6b6c4e55612eb_suku-tulis-11-20-3582decac5d711d139d96553bbb5d516c9f771ddf346cd3827672bab1efb2b6b.wav"
+          },
+          "model-12": {
+            "voice": "leda",
+            "hash": "34789ad338eeb9f7e3b0aa7a76291240a84b92694769dfed75ba0856c59b2abe",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/9048bc2e7ae9346bd1bd0939d5a9889d_suku-tulis-11-20-34789ad338eeb9f7e3b0aa7a76291240a84b92694769dfed75ba0856c59b2abe.wav"
+          },
+          "answer-12": {
+            "voice": "leda",
+            "hash": "0ecde93a00b55c8b913e4f082f2746873a2c345797dbcdc9920c07db0e6bc57f",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/8bfd97ba2c8080702e125428ce687582_suku-tulis-11-20-0ecde93a00b55c8b913e4f082f2746873a2c345797dbcdc9920c07db0e6bc57f.wav"
+          },
+          "answer-13": {
+            "voice": "leda",
+            "hash": "772cf7b983584fbba24d7ae9fd99b68a956dcf322f9755470d6f7287dd71f1b3",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/2247a96d764b24f24f9daa5872d1b7bc_suku-tulis-11-20-772cf7b983584fbba24d7ae9fd99b68a956dcf322f9755470d6f7287dd71f1b3.wav"
+          },
+          "model-14": {
+            "voice": "leda",
+            "hash": "ff34c0c64448f170a48be2619e14043f5b1bb8006d2284f226abfe0a5337e092",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/e886feb6a22af34d03e825d1c0dacab9_suku-tulis-11-20-ff34c0c64448f170a48be2619e14043f5b1bb8006d2284f226abfe0a5337e092.wav"
+          },
+          "answer-14": {
+            "voice": "leda",
+            "hash": "ccbf354f7c45c81d22e232c76bd0f5fd228d5557c46ee003d1aba4bf04f9c2d6",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/55455fd8680d234740b9866504b94727_suku-tulis-11-20-ccbf354f7c45c81d22e232c76bd0f5fd228d5557c46ee003d1aba4bf04f9c2d6.wav"
+          },
+          "model-15": {
+            "voice": "leda",
+            "hash": "63ef8b512478d636a805b76628a92d3b365117d1a1e370382b4da4a4a84dd4d1",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/2469fc3a4c1d291bbc3eed10a4d58020_suku-tulis-11-20-63ef8b512478d636a805b76628a92d3b365117d1a1e370382b4da4a4a84dd4d1.wav"
+          },
+          "answer-15": {
+            "voice": "leda",
+            "hash": "cb78a90e31c76961c3ee2537e86ab990524af44076b840d93e4c37c65fef60d2",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/5cd63c50cfb916d2951d502a8943e9df_suku-tulis-11-20-cb78a90e31c76961c3ee2537e86ab990524af44076b840d93e4c37c65fef60d2.wav"
+          },
+          "model-16": {
+            "voice": "leda",
+            "hash": "6ddd6a6c75f18e9501e5a4fba2a51c3539f195b57db247bd7baae1389f2f7677",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/62b046006577ca1a3f332b2e4a36d223_suku-tulis-11-20-6ddd6a6c75f18e9501e5a4fba2a51c3539f195b57db247bd7baae1389f2f7677.wav"
+          },
+          "answer-16": {
+            "voice": "leda",
+            "hash": "c136203970330f92a1ff4d332f911f501659225c96a974ed590cbce55befbe24",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/685a534ae54c857eba26389e8422e779_suku-tulis-11-20-c136203970330f92a1ff4d332f911f501659225c96a974ed590cbce55befbe24.wav"
+          },
+          "model-17": {
+            "voice": "leda",
+            "hash": "10cd1e50597f55cf24d26c0dd76ae9cbc1224d5db3f76d8b88b26a1c715f300f",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/2285561b8dcc918380aefadff4c4a9c0_suku-tulis-11-20-10cd1e50597f55cf24d26c0dd76ae9cbc1224d5db3f76d8b88b26a1c715f300f.wav"
+          },
+          "answer-17": {
+            "voice": "leda",
+            "hash": "922a28ac12f928c62276e382d48af2be533debb98d7f71283d2f556fe213e96d",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/966a398bd1c959e6522f88e77e8b9748_suku-tulis-11-20-922a28ac12f928c62276e382d48af2be533debb98d7f71283d2f556fe213e96d.wav"
+          },
+          "model-18": {
+            "voice": "leda",
+            "hash": "d8931cd680c36d3b0a8cfab48d677b2a0451d1897a7c77ae726e728e8e762dbe",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/c91eaeb471bc1eff2552a30807a0bcb0_suku-tulis-11-20-d8931cd680c36d3b0a8cfab48d677b2a0451d1897a7c77ae726e728e8e762dbe.wav"
+          },
+          "answer-18": {
+            "voice": "leda",
+            "hash": "c170bedd6a0430846196703a512acca532939171cc9fd0b3c2e6b4f3a7dc9255",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/7b5c5222b207f194c86262c59b2bc620_suku-tulis-11-20-c170bedd6a0430846196703a512acca532939171cc9fd0b3c2e6b4f3a7dc9255.wav"
+          },
+          "model-19": {
+            "voice": "leda",
+            "hash": "086bdb083f51b572ec8520718e72d7c678efdf4cbcf7a8011513bf69e5433471",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/5d382959eb5206f232607ace078c697c_suku-tulis-11-20-086bdb083f51b572ec8520718e72d7c678efdf4cbcf7a8011513bf69e5433471.wav"
+          },
+          "answer-19": {
+            "voice": "leda",
+            "hash": "62b8160d98a49f0a8a9cd019ab1dde5350a151007b2d68dc9026f91a54d0fb3b",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/96ea709d477ce484848166d56c0bec42_suku-tulis-11-20-62b8160d98a49f0a8a9cd019ab1dde5350a151007b2d68dc9026f91a54d0fb3b.wav"
+          },
+          "answer-20": {
+            "voice": "leda",
+            "hash": "e966e3dc1f16ba7cbe1bd722604565ca4108f3b5d5d3b8ec55272eb69909aabb",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/a3d33337b5d6ac288354b658d664199c_suku-tulis-11-20-e966e3dc1f16ba7cbe1bd722604565ca4108f3b5d5d3b8ec55272eb69909aabb.wav"
+          },
+          "try-0": {
+            "voice": "leda",
+            "hash": "e5b27596cf1aa5dfb1787c2ee3e069a82a8c75bf1eef1222b268292bf6af27fa",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/3a9f04ff2876e52b606dd58f14d0bbdc_suku-tulis-11-20-e5b27596cf1aa5dfb1787c2ee3e069a82a8c75bf1eef1222b268292bf6af27fa.wav"
+          },
+          "try-1": {
+            "voice": "leda",
+            "hash": "e88a745045d7fa62579c85c275ece0ad5158deb42de227eff8471561adb8113a",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/8003d176df36534d601e691fb9a4abc9_suku-tulis-11-20-e88a745045d7fa62579c85c275ece0ad5158deb42de227eff8471561adb8113a.wav"
+          },
+          "quiz-1": {
+            "voice": "leda",
+            "hash": "e88a745045d7fa62579c85c275ece0ad5158deb42de227eff8471561adb8113a",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/9398802e288a098e3b5951f9b6394c41_suku-tulis-11-20-e88a745045d7fa62579c85c275ece0ad5158deb42de227eff8471561adb8113a.wav"
+          },
+          "quiz-2": {
+            "voice": "leda",
+            "hash": "e88a745045d7fa62579c85c275ece0ad5158deb42de227eff8471561adb8113a",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/5f3b1cff9b04fcd658e40c3821541da3_suku-tulis-11-20-e88a745045d7fa62579c85c275ece0ad5158deb42de227eff8471561adb8113a.wav"
+          },
+          "quiz-3": {
+            "voice": "leda",
+            "hash": "8bf2a9f47968ae1d0448b4b3d9361421f7a382950a2800373397940db3f7470c",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/91dd56c74a97414535c94c24965b8420_suku-tulis-11-20-8bf2a9f47968ae1d0448b4b3d9361421f7a382950a2800373397940db3f7470c.wav"
+          },
+          "quiz-4": {
+            "voice": "leda",
+            "hash": "e88a745045d7fa62579c85c275ece0ad5158deb42de227eff8471561adb8113a",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/6a685631624e48922d5fb900f5aa00e6_suku-tulis-11-20-e88a745045d7fa62579c85c275ece0ad5158deb42de227eff8471561adb8113a.wav"
+          },
+          "quiz-5": {
+            "voice": "leda",
+            "hash": "e5b27596cf1aa5dfb1787c2ee3e069a82a8c75bf1eef1222b268292bf6af27fa",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/a61b751f8540e249729e5c38d40f6fba_suku-tulis-11-20-e5b27596cf1aa5dfb1787c2ee3e069a82a8c75bf1eef1222b268292bf6af27fa.wav"
+          },
+          "quiz-6": {
+            "voice": "leda",
+            "hash": "e88a745045d7fa62579c85c275ece0ad5158deb42de227eff8471561adb8113a",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/447830379056e55f09e44aeca9be27f6_suku-tulis-11-20-e88a745045d7fa62579c85c275ece0ad5158deb42de227eff8471561adb8113a.wav"
+          },
+          "quiz-7": {
+            "voice": "leda",
+            "hash": "078013823e2bccb253de9daa40d8aefa84066685c82c2e92dcf72549fc60958d",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/f15b199c4f64276eda75a5d92de15a96_suku-tulis-11-20-078013823e2bccb253de9daa40d8aefa84066685c82c2e92dcf72549fc60958d.wav"
+          },
+          "quiz-8": {
+            "voice": "leda",
+            "hash": "e88a745045d7fa62579c85c275ece0ad5158deb42de227eff8471561adb8113a",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/c62fe7e9085e022a4bf79ba670fe2d84_suku-tulis-11-20-e88a745045d7fa62579c85c275ece0ad5158deb42de227eff8471561adb8113a.wav"
+          },
+          "quiz-9": {
+            "voice": "leda",
+            "hash": "fab4d96a6276e0ccfecefcb7a7973250594f4c4dc027774f674d58b883c124f5",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/8671a51bc6e6a1aa7c926f129212de09_suku-tulis-11-20-fab4d96a6276e0ccfecefcb7a7973250594f4c4dc027774f674d58b883c124f5.wav"
+          },
+          "flash-0": {
+            "voice": "leda",
+            "hash": "170610e28b3cad4fbb7c97f9d071ccfbfebdaed1eea700d19bed40bb09def82d",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/076c16dcf1ede5ef8393eeccdf043b45_suku-tulis-11-20-170610e28b3cad4fbb7c97f9d071ccfbfebdaed1eea700d19bed40bb09def82d.wav"
+          },
+          "flash-1": {
+            "voice": "leda",
+            "hash": "8f91efbb6017734e2b726ec9b4949665c9e33376eb11454b67057f6726539901",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/e26fade44880b4becb5d6fb1cf3ee41e_suku-tulis-11-20-8f91efbb6017734e2b726ec9b4949665c9e33376eb11454b67057f6726539901.wav"
+          },
+          "flash-2": {
+            "voice": "leda",
+            "hash": "170610e28b3cad4fbb7c97f9d071ccfbfebdaed1eea700d19bed40bb09def82d",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/93685aa3ac18e25eee2ebc029699b2bd_suku-tulis-11-20-170610e28b3cad4fbb7c97f9d071ccfbfebdaed1eea700d19bed40bb09def82d.wav"
+          },
+          "flash-3": {
+            "voice": "leda",
+            "hash": "810dd5e87f15961cee0f94daf638b3a07f6c555721387827569656770eaf9c89",
+            "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/72dc2e2b84c2afb94046169c84932fba_suku-tulis-11-20-810dd5e87f15961cee0f94daf638b3a07f6c555721387827569656770eaf9c89.wav"
+          }
+        }
+      }
+    },
+    {
+      "order_number": 2,
+      "block_type": "LEARNING_OBJECTIVE",
+      "title": "LEARNING_OBJECTIVE",
+      "payload": {
+        "text": "Saya boleh tulis nombor 11 hingga 20 dalam angka dan perkataan."
+      }
+    },
+    {
+      "order_number": 3,
+      "block_type": "CONCEPT_CPA",
+      "title": "CONCEPT_CPA",
+      "payload": {
+        "models": [
+          {
+            "number": 13,
+            "word": "tiga belas"
+          },
+          {
+            "number": 11,
+            "word": "sebelas"
+          },
+          {
+            "number": 20,
+            "word": "dua puluh"
+          }
+        ]
+      }
+    },
+    {
+      "order_number": 4,
+      "block_type": "WORKED_EXAMPLE",
+      "title": "WORKED_EXAMPLE",
+      "payload": {
+        "paper": {
+          "digit": "13",
+          "word": "tiga belas"
+        }
+      }
+    },
+    {
+      "order_number": 5,
+      "block_type": "INTERACTIVE_PRACTICE",
+      "title": "INTERACTIVE_PRACTICE",
+      "payload": {
+        "examples": [
+          {
+            "number": 12,
+            "format": "angka",
+            "cue": "dua belas",
+            "answer": "12",
+            "instruction": "Taip nombor ini dalam angka."
+          },
+          {
+            "number": 14,
+            "format": "perkataan",
+            "cue": "14",
+            "answer": "empat belas",
+            "instruction": "Taip nombor ini dalam perkataan."
+          }
+        ]
+      }
+    },
+    {
+      "order_number": 6,
+      "block_type": "KNOWLEDGE_CHECK",
+      "title": "KNOWLEDGE_CHECK",
+      "payload": {
+        "questions": [
+          {
+            "number": 13,
+            "format": "angka",
+            "cue": "tiga belas",
+            "answer": "13",
+            "instruction": "Taip nombor ini dalam angka."
+          },
+          {
+            "number": 11,
+            "format": "perkataan",
+            "cue": "11",
+            "answer": "sebelas",
+            "instruction": "Taip nombor ini dalam perkataan."
+          },
+          {
+            "number": 20,
+            "format": "perkataan",
+            "cue": "20",
+            "answer": "dua puluh",
+            "instruction": "Taip nombor ini dalam perkataan."
+          },
+          {
+            "number": 15,
+            "format": "angka",
+            "cue": "lima belas",
+            "answer": "15",
+            "instruction": "Taip nombor ini dalam angka."
+          },
+          {
+            "number": 17,
+            "format": "perkataan",
+            "cue": "17",
+            "answer": "tujuh belas",
+            "instruction": "Taip nombor ini dalam perkataan."
+          },
+          {
+            "number": 12,
+            "format": "angka",
+            "cue": "dua belas",
+            "answer": "12",
+            "instruction": "Taip nombor ini dalam angka."
+          },
+          {
+            "number": 14,
+            "format": "perkataan",
+            "cue": "14",
+            "answer": "empat belas",
+            "instruction": "Taip nombor ini dalam perkataan."
+          },
+          {
+            "number": 16,
+            "format": "angka",
+            "cue": "enam belas",
+            "answer": "16",
+            "instruction": "Taip nombor ini dalam angka."
+          },
+          {
+            "number": 18,
+            "format": "perkataan",
+            "cue": "18",
+            "answer": "lapan belas",
+            "instruction": "Taip nombor ini dalam perkataan."
+          },
+          {
+            "number": 19,
+            "format": "angka",
+            "cue": "sembilan belas",
+            "answer": "19",
+            "instruction": "Taip nombor ini dalam angka."
+          }
+        ],
+        "core": 5
+      }
+    },
+    {
+      "order_number": 7,
+      "block_type": "KEY_TAKEAWAY",
+      "title": "KEY_TAKEAWAY",
+      "payload": {
+        "cards": [
+          {
+            "number": 11,
+            "format": "perkataan",
+            "cue": "11",
+            "answer": "sebelas",
+            "instruction": "Taip nombor ini dalam perkataan."
+          },
+          {
+            "number": 13,
+            "format": "angka",
+            "cue": "tiga belas",
+            "answer": "13",
+            "instruction": "Taip nombor ini dalam angka."
+          },
+          {
+            "number": 19,
+            "format": "perkataan",
+            "cue": "19",
+            "answer": "sembilan belas",
+            "instruction": "Taip nombor ini dalam perkataan."
+          },
+          {
+            "number": 20,
+            "format": "angka",
+            "cue": "dua puluh",
+            "answer": "20",
+            "instruction": "Taip nombor ini dalam angka."
+          }
+        ]
+      }
+    },
+    {
+      "order_number": 8,
+      "block_type": "MISSION_COMPLETE",
+      "title": "MISSION_COMPLETE",
+      "payload": {
+        "text": "Syabas! Kamu sudah berlatih menulis nombor dalam angka dan perkataan."
+      }
+    }
+  ]
+}
