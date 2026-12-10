@@ -30,6 +30,24 @@
     "parent_response_message": {
       "type": "string",
       "description": "Parent's message on approval/rejection"
+    },
+    "family_parent_id": {
+      "type": "string"
+    },
+    "family_submission": {
+      "type": "string"
+    },
+    "family_decided_at": {
+      "type": "string"
+    },
+    "family_approval_started": {
+      "type": "boolean"
+    },
+    "family_parent_read": {
+      "type": "boolean"
+    },
+    "family_child_read": {
+      "type": "boolean"
     }
   },
   "required": [
@@ -57,45 +75,19 @@
       ]
     },
     "create": {
-      "$or": [
-        {
-          "data.student_id": "{{user.id}}"
-        },
-        {
-          "user_condition": {
-            "role": "admin"
-          }
-        }
-      ]
+      "user_condition": {
+        "role": "admin"
+      }
     },
     "update": {
-      "$or": [
-        {
-          "data.student_id": "{{user.id}}"
-        },
-        {
-          "data.student_id": {
-            "$in": "{{user.data.linked_student_ids}}"
-          }
-        },
-        {
-          "user_condition": {
-            "role": "admin"
-          }
-        }
-      ]
+      "user_condition": {
+        "role": "admin"
+      }
     },
     "delete": {
-      "$or": [
-        {
-          "data.student_id": "{{user.id}}"
-        },
-        {
-          "user_condition": {
-            "role": "admin"
-          }
-        }
-      ]
+      "user_condition": {
+        "role": "admin"
+      }
     }
   }
 }

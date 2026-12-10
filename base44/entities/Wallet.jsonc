@@ -10,6 +10,10 @@
       "type": "number",
       "default": 0,
       "description": "Current coin balance"
+    },
+    "family_journal": {
+      "type": "string",
+      "description": "Family redemption receipts, committed with the balance"
     }
   },
   "required": [
