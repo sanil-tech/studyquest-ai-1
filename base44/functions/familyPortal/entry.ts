@@ -47,7 +47,7 @@ export default async function(req: Request): Promise<Response> {
     if (["approve","reject"].includes(body.action) && !studentMode) {
       if (!goodId(body.request_id)) reject(400, "Permintaan ganjaran tidak sah.");
       const row = await rowById(db.RewardRequest, body.request_id);
-      if (!row || row.family_parent_id !== target || !await active(db, target, row.student_id)) reject(404, "Permintaan tidak ditemui.");
+      if (!row || row.family_parent_id !== target || !goodId(row.student_id) || !await active(db, target, row.student_id)) reject(404, "Permintaan tidak ditemui.");
       return Response.json(await decideFamilyReward(db, row, target, body.action, String(body.note ?? "").trim().slice(0,500)));
     }
     if (!["list","inbox","read"].includes(body.action) || (body.action === "list" && studentMode)) reject(400, "Tindakan tidak sah.");
@@ -67,7 +67,13 @@ export default async function(req: Request): Promise<Response> {
           ? { ...query, family_child_read: false, status: { $in: ["approved","rejected"] } }
           : { ...query, family_parent_read: false }, "-created_date", 100),
       ]);
-      return [...new Map([...recent, ...pending, ...unread].map((r: any) => [r.id, { ...r, _student_name: name }])).values()];
+      const legacy = body.action === "list" ? await db.RewardRequest.filter({ student_id: id, family_parent_id: { $exists: false } }, "-created_date", 30) : [];
+      const oldRows = await Promise.all(legacy.map(async row => {
+        if (!goodId(row.reward_id)) return null;
+        const reward = await rowById(db.Reward, row.reward_id);
+        return reward?.parent_id === target && reward?.student_id === id ? { ...row, legacy_readonly: true } : null;
+      }));
+      return [...new Map([...recent, ...pending, ...unread, ...oldRows.filter(Boolean)].map((r: any) => [r.id, { ...r, _student_name: name }])).values()];
     }));
     const rows = groups.flat().sort((a,b) => String(b.created_date).localeCompare(String(a.created_date)));
     if (body.action === "list") return Response.json({ success: true, requests: rows });

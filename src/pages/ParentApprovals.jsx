@@ -110,7 +110,7 @@ export default function ParentApprovals() {
                     <p className="mt-1 break-words text-sm text-[#4D6258]">{req._student_name}</p>
                     <p className="mt-1 text-xs text-[#53665D]">{malaysiaRecordDateTime(req.created_date) ?? "Masa permintaan tidak direkodkan"}</p>
                   </div>
-                  {filter === "pending" ? <>
+                  {filter === "pending" && req.legacy_readonly ? <p className="rounded-xl bg-amber-50 p-3 text-sm text-amber-900">Permintaan lama. Baki perlu disemak dahulu sebelum diproses.</p> : filter === "pending" ? <>
                     <div>
                       <label htmlFor={`reward-note-${req.id}`} className="mb-1 block text-sm font-medium">Catatan kepada anak (pilihan)</label>
                       <Textarea id={`reward-note-${req.id}`} placeholder="Tulis mesej ringkas" value={messages[req.id] || ""} onChange={e => setMessages(m => ({ ...m, [req.id]: e.target.value }))} rows={2} disabled={processing !== null} className="min-h-16 rounded-xl border-[#D9E3DA] bg-[#F8FAF7] text-sm" />

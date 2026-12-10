@@ -175,7 +175,7 @@ export default function RewardsPage() {
 
                     <Button
                       onClick={() => requestReward(reward)}
-                      disabled={!canAfford || hasPending || requesting === reward.id}
+                      disabled={!canAfford || hasPending || requesting !== null}
                       className={`w-full rounded-xl font-semibold h-10 text-xs transition-colors whitespace-nowrap ${
                         hasPending
                           ? "bg-amber-100 text-amber-800 hover:bg-amber-100"
