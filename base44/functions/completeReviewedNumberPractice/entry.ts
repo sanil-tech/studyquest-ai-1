@@ -1,6 +1,6 @@
 import { createClientFromRequest } from "npm:@base44/sdk@0.8.40";
 import { verifyChildSessionToken } from "../../shared/authGuard.ts";
-import { finishValidatedSubtopic } from "../../shared/subtopicCompletionReward.mjs";
+import { finishValidatedSubtopic, finishValidatedSubtopicBonus } from "../../shared/subtopicCompletionReward.mjs";
 import { readReviewedNumberRelease, reviewedNumberMissionForLesson, NUMBER_RELEASE } from "../../shared/reviewedNumberRelease.mjs";
 
 import { matchesNumberBank, correctNumberCore } from "../../shared/reviewedNumberStorage.mjs";
@@ -16,10 +16,10 @@ Deno.serve(async (req: Request) => {
   if (req.method !== "POST") return json({ success: false }, 405);
   const input = await req.json().catch(() => null);
   if (!input || typeof input !== "object" || Object.keys(input).some(k => !["lesson_version_id","child_session_token","mode","answers"].includes(k)) ||
-      !validId(input.lesson_version_id) || !["read","complete"].includes(input.mode) ||
+      !validId(input.lesson_version_id) || !["read","complete","bonus"].includes(input.mode) ||
       typeof input.child_session_token !== "string" || input.child_session_token.length > 1024 ||
       (input.mode === "read" && input.answers !== undefined) ||
-      (input.mode === "complete" && (!Array.isArray(input.answers) || input.answers.length !== 5 ||
+      (input.mode !== "read" && (!Array.isArray(input.answers) || input.answers.length !== 5 ||
         input.answers.some((a: unknown) => !validAnswer(a))))) {
     return json({ success: false, error: "Permintaan kemajuan tidak sah." }, 400);
   }
@@ -53,7 +53,7 @@ Deno.serve(async (req: Request) => {
     const findRows = () => db.LessonProgress.filter({ student_id:session.sub, lesson_id:lesson.id });
     if (input.mode === "read") {
       const rows = await findRows();
-      return json({success:true, completed:rows.some((r: any)=>r.completion_status==="completed")});
+      return json({success:true, completed:rows.some((r: any)=>r.completion_status==="completed"), bonusClaimed:rows.some((r:any)=>r.bonus_reward_state==="settled")});
     }
 
     const [blocks,bank]=await Promise.all([
@@ -65,10 +65,14 @@ Deno.serve(async (req: Request) => {
        !matchesNumberBank(mission,lesson.id,version.id,version.sp_code,bank,"published")){
       return json({success:false,error:"Versi pembelajaran belum lengkap."},503);
     }
-    if(!correctNumberCore(mission,input.answers)){
-      return json({success:false,error:"Lengkapkan kelima-lima soalan teras dahulu."},422);
+    if(!correctNumberCore(mission,input.answers,input.mode==="bonus"?5:0)){
+      return json({success:false,error:input.mode==="bonus"?"Lengkapkan kelima-lima soalan bonus dahulu.":"Lengkapkan kelima-lima soalan teras dahulu."},422);
     }
 
+    if(input.mode==="bonus"){
+      const reward=await finishValidatedSubtopicBonus({db,studentId:session.sub,lessonId:lesson.id,title:lesson.topic_name});
+      return json({success:reward.status!=="core_required",reward},reward.status==="core_required"?409:200);
+    }
     return json(await finishValidatedSubtopic({
       db, studentId: session.sub, lessonId: lesson.id, sp: version.sp_code, title: lesson.topic_name,
     }));
