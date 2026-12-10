@@ -11,7 +11,6 @@ import {
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
 import AuthLayout from "@/components/AuthLayout";
 import GoogleIcon from "@/components/GoogleIcon";
-import { toast } from "@/components/ui/use-toast";
 import { motion } from "framer-motion";
 
 export default function Register() {
@@ -22,6 +21,8 @@ export default function Register() {
   const [loading, setLoading] = useState(false);
   const [step, setStep] = useState("details"); // details → otp → role
   const [otpCode, setOtpCode] = useState("");
+  const [resending, setResending] = useState(false);
+  const [resendNotice, setResendNotice] = useState("");
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -58,12 +59,18 @@ export default function Register() {
   };
 
   const handleResend = async () => {
+    if (resending || loading) return;
     setError("");
+    setResendNotice("");
+    setResending(true);
     try {
       await base44.auth.resendOtp(email.trim());
-      toast({ title: "Kod baharu dihantar", description: "Sila semak peti masuk e-mel anda." });
-    } catch (err) {
-      setError(err.message || "Gagal menghantar semula kod.");
+      setOtpCode("");
+      setResendNotice("Permintaan kod baharu diterima. Semak peti masuk dan folder Spam. Gunakan kod yang paling baharu.");
+    } catch {
+      setError("Kod tidak dapat diminta semula. Cuba sebentar lagi atau semak alamat e-mel anda.");
+    } finally {
+      setResending(false);
     }
   };
 
@@ -72,6 +79,15 @@ export default function Register() {
       base44.auth.loginWithProvider("google", "/");
     } catch (err) {
       setError("Log masuk Google tidak tersedia buat masa ini.");
+    }
+  };
+
+  const handleMicrosoft = async () => {
+    setError("");
+    try {
+      await base44.auth.loginWithProvider("microsoft", "/");
+    } catch {
+      setError("Log masuk Microsoft tidak tersedia. Sila cuba lagi atau gunakan kaedah lain.");
     }
   };
 
@@ -150,7 +166,7 @@ export default function Register() {
       <AuthLayout
         icon={Mail}
         title="Sahkan E-mel Anda"
-        subtitle={`Kami telah menghantar kod pengesahan 6-digit ke ${email}`}
+        subtitle={`Masukkan kod 6 digit untuk ${email.trim()}. Semak juga folder Spam jika kod belum sampai.`}
       >
         {error && (
           <div className="mb-4 p-3 rounded-xl bg-rose-50 text-rose-800 text-xs font-medium border border-rose-200 flex items-start gap-2">
@@ -179,7 +195,7 @@ export default function Register() {
         <Button
           className="w-full h-11 font-semibold text-sm rounded-xl bg-[#133E30] hover:bg-[#1B5441] text-white"
           onClick={handleVerify}
-          disabled={loading || otpCode.length < 6}
+          disabled={loading || resending || otpCode.length !== 6}
         >
           {loading ? (
             <>
@@ -192,10 +208,28 @@ export default function Register() {
         </Button>
         <p className="text-center text-xs text-[#556B63] mt-4">
           Tidak menerima kod?{" "}
-          <button type="button" onClick={handleResend} className="text-[#133E30] font-semibold hover:underline">
-            Hantar Semula
+          <button type="button" onClick={handleResend} disabled={loading || resending}
+            className="text-[#133E30] font-semibold hover:underline disabled:opacity-60">
+            {resending ? "Meminta kod..." : "Hantar Semula"}
           </button>
         </p>
+        {resendNotice && <p role="status" className="mt-3 text-sm text-[#405A50]">{resendNotice}</p>}
+        <div className="mt-4 flex flex-wrap justify-center gap-3">
+          <button type="button" disabled={loading || resending} onClick={() => {
+            setOtpCode("");
+            setError("");
+            setResendNotice("");
+            setStep("details");
+          }} className="text-sm font-semibold text-[#133E30] underline">
+            Tukar alamat e-mel
+          </button>
+          {import.meta.env.VITE_STUDYQUEST_MICROSOFT_LOGIN === "true" && (
+            <button type="button" onClick={handleMicrosoft} disabled={loading || resending}
+              className="text-sm font-semibold text-[#133E30] underline">
+              Teruskan dengan Microsoft
+            </button>
+          )}
+        </div>
       </AuthLayout>
     );
   }
@@ -224,6 +258,14 @@ export default function Register() {
         <GoogleIcon className="w-4 h-4 mr-2.5" />
         Teruskan dengan Google
       </Button>
+
+      {import.meta.env.VITE_STUDYQUEST_MICROSOFT_LOGIN === "true" && (
+        <Button type="button" variant="outline"
+          className="w-full h-11 mb-5 text-sm font-semibold rounded-xl border-[#D5DDD0] text-[#10261F]"
+          onClick={handleMicrosoft}>
+          Teruskan dengan Microsoft
+        </Button>
+      )}
 
       <div className="relative mb-5">
         <div className="absolute inset-0 flex items-center">
