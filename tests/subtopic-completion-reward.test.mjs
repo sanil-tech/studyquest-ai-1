@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { finishValidatedSubtopic } from "../base44/shared/subtopicCompletionReward.mjs";
+import { finishValidatedSubtopic, finishValidatedSubtopicBonus } from "../base44/shared/subtopicCompletionReward.mjs";
 import { correctNumberCore } from "../base44/shared/reviewedNumberStorage.mjs";
 import bank from "../base44/shared/reviewedNumberBankSnapshot.mjs";
 
@@ -12,7 +12,7 @@ function fixture(fail=null) {
   async create(p){if(fail==="ledger"&&k==="CoinTransaction")throw Error("unavailable");const r={...p,id:"qa-"+ ++n};rows[k].push(r);return structuredClone(r);},
   async update(id,p){const r=rows[k].find(x=>x.id===id);assert.ok(r);Object.assign(r,p);return structuredClone(r);},
  }]));
- return { rows, finish:(lessonId="L1",studentId="P1")=>finishValidatedSubtopic({db,studentId,lessonId,sp:"1.2.1",title:"Misi QA"}),
+ return { rows, bonus:(lessonId="L1",studentId="P1")=>finishValidatedSubtopicBonus({db,studentId,lessonId,title:"Misi QA"}), finish:(lessonId="L1",studentId="P1")=>finishValidatedSubtopic({db,studentId,lessonId,sp:"1.2.1",title:"Misi QA"}),
  totals:()=>[rows.Progress.reduce((v,r)=>v+r.total_xp,0),rows.Wallet.reduce((v,r)=>v+r.balance,0),rows.CoinTransaction.length] };
 }
 
@@ -54,4 +54,18 @@ test("failed settlement preserves completion, and retry does not credit again",a
   assert.deepEqual(f.totals(),totals);
   assert.equal(f.rows.LessonProgress[0].completion_reward_state,"needs_review");
  }
+});
+
+test("five bonus answers pay five coins once, only after core completion",async()=>{
+ const f=fixture();
+ assert.equal((await f.bonus()).status,"core_required");
+ assert.deepEqual(f.totals(),[0,0,0]);
+ await f.finish();
+ const result=await Promise.all([f.bonus(),f.bonus(),f.bonus()]);
+ assert.deepEqual(result.map(x=>x.status),["awarded","already_claimed","already_claimed"]);
+ assert.deepEqual(result[0],{status:"awarded",coins:5,xp:0});
+ assert.deepEqual(f.totals(),[15,10,2]);
+ assert.notEqual(f.rows.CoinTransaction[0].reference_id,f.rows.CoinTransaction[1].reference_id);
+ assert.equal((await f.bonus("L1","P2")).status,"core_required");
+ assert.deepEqual(f.totals(),[15,10,2]);
 });
