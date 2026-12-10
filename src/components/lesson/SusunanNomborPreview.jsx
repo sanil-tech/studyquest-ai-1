@@ -7,6 +7,8 @@ import MissionStoryFrame from "@/components/lesson/MissionStoryFrame";
 import SukuTrail from "./SukuTrail";
 import NumberNeighborsCard from "./NumberNeighborsCard";
 import NumberNeighborsRecall from "./NumberNeighborsRecall";
+import NumberBoardTrack from "./NumberBoardTrack";
+import {numberBoardState} from "@/lib/numberBoardTrack.mjs";
 import React,{useState} from "react";
 import {susunan,demo,core,bonus} from "@/data/susunanNombor.mjs";
 
@@ -16,18 +18,6 @@ const action="min-h-12 rounded-xl bg-teal-900 px-4 py-3 font-bold text-white foc
 const tile="min-h-12 min-w-12 rounded-xl border-2 border-emerald-700 bg-white px-3 text-xl font-bold text-teal-950 disabled:opacity-50";
 const panel="space-y-4 rounded-2xl border border-emerald-200 bg-white p-3 sm:p-5";
 const stages=["Misi","Susun papan","Cari jiran","Lompat sama jauh","Pengukuhan","Pilihan","Pilihan","Refleksi"];
-function Signs({values,caption,tone="teal",pointer,labels}){
- const tint=tone==="gold"?"bg-amber-50 text-amber-950":"bg-teal-50 text-teal-950";
- return <figure className={`mx-auto w-full max-w-lg rounded-xl p-3 ${tint}`}>
- {caption&&<figcaption className="mb-2 text-center font-bold">{caption}</figcaption>}
- <ol className="sq-sign-track list-none p-0" aria-label={caption||"Rangkaian papan tanda"}>
- {values.map((n,i)=><li key={i} className="min-w-0">
- <div className="min-w-0 text-center"><div className={`flex min-h-11 items-center justify-center rounded-lg border-2 px-0.5 text-base font-extrabold leading-none sm:text-xl ${n==null?"border-dashed border-amber-700 bg-white":"border-[#9e7144] bg-[#ffedca]"} ${pointer===i?"outline outline-2 outline-teal-700 outline-offset-2":""}`} aria-label={n==null?"Tempat kosong":String(n)}>{n??"?"}</div>{labels?.[i]&&<div className="mt-1 text-xs font-bold sm:text-sm">{labels[i]}</div>}</div>
- {i<values.length-1&&<span className="sq-sign-arrow font-bold" aria-hidden="true">→</span>}
- </li>)}
- </ol>
- </figure>;
-}
 function JumpDiagram({n,up,down}){
  const marks=Array.from({length:2*n+1},(_,i)=>i);
  return <figure className="space-y-2 rounded-xl border border-emerald-200 bg-teal-50 p-2 sm:p-4">
@@ -51,11 +41,11 @@ function Question({q,next,lastLabel,onCorrect,audioIndex}){
  const [chosen,C]=useState([]),[wrong,W]=useState(false);
  const sorted=q.kind==="sort",length=sorted?q.answer.length:1,done=chosen.length===length;
  const pick=n=>{if(done)return;const expected=sorted?q.answer[chosen.length]:q.answer;if(n===expected){C([...chosen,n]);W(false);if(chosen.length+1===length)voice.reward(onCorrect);}else W(true);};
- const values=sorted?Array.from({length},(_,i)=>chosen[i]):q.sequence.map((n,i)=>i===q.gapAt?chosen[0]:n);
+ const board=numberBoardState(q,chosen);
  return <div className={panel}>
  <ReviewNarration slot={reviewQuestionSlot(audioIndex,done?"correct":wrong?"retry":"ask")} waiting={voice.waiting}/>
  <p className="text-xl font-bold leading-snug">{q.prompt}</p>
- <Signs values={values} caption={sorted?"Tanda yang kamu susun":"Cari papan yang hilang"} pointer={done?undefined:sorted?chosen.length:q.gapAt}/>
+ <NumberBoardTrack {...board}/>
  <div className="sq-choice-row sq-choice-row--numbers" role="group" aria-label="Pilihan nombor">{q.choices.map(n=><button type="button" className={tile} key={n} disabled={done||chosen.includes(n)} onClick={()=>pick(n)}>{n}</button>)}</div>
  <p role="status" className={`rounded-lg text-base ${done?"bg-emerald-100 p-2":wrong?"bg-amber-100 p-2":""}`}>{done?q.explanation:wrong?q.hint:sorted&&chosen.length?`${chosen.length} daripada ${length} papan sudah disusun.`:""}</p>
  {done&&<button type="button" className={action} onClick={()=>next(sorted?chosen:chosen[0])}>{lastLabel||"Seterusnya"}</button>}
@@ -75,7 +65,7 @@ export default function SusunanNomborPreview({onMap,student=false}){
  <SukuTrail stage={phase} furthest={phase} complete={step>=5&&step<=7}/>
  <ReviewNarrationSwitch/><ReviewNarration slot={step===0?"misi":step===3&&!practice?(n===2?"teroka-2":"lompat-"+n):step===8?(hint?"ingat-jawapan":"ingat"):null}/>
  {step===0&&<><MissionStoryFrame src={missionIllustration} width={1200} height={800} alt="Papan kayu 29 di kiri dan 31 di kanan. Suku Penyu memegang papan tanpa nombor di atas ruang kosong di antara kedua-duanya."/><div className={panel}><div><h3 className="font-bold">Cerita permulaan</h3><p>{susunan.story}</p></div><div><h3 className="font-bold">Misi kamu</h3><p className="text-lg font-semibold">“{susunan.mission}”</p></div><button type="button" className={action} onClick={()=>S(1)}>Mula pengembaraan</button></div></>}
- {step===1&&<><div className="grid gap-2 sm:grid-cols-2"><Signs values={[14,15,16]} caption="Menaik: kecil ke besar"/><Signs values={[16,15,14]} tone="gold" caption="Menurun: besar ke kecil"/></div><Question key="demo-1" audioIndex={0} q={demo[0]} next={()=>S(2)} lastLabel="Cari nombor jiran"/></>}
+ {step===1&&<><div className="grid gap-2 sm:grid-cols-2"><NumberBoardTrack values={[14,15,16]} caption="Menaik: kecil ke besar"/><NumberBoardTrack values={[16,15,14]} tone="gold" caption="Menurun: besar ke kecil"/></div><Question key="demo-1" audioIndex={0} q={demo[0]} next={()=>S(2)} lastLabel="Cari nombor jiran"/></>}
  {step===2&&<NumberNeighborsCard renderAudio={slot=><ReviewNarration slot={slot}/>} onNext={()=>S(3)}/>}
  {step===3&&!practice&&<div className={panel}><p>Lihat satu jenis lompatan pada satu masa.</p><div className="sq-choice-row" role="group" aria-label="Pilih saiz lompatan">{susunan.stages[2].models.slice(0,4).map(([size],i)=><button type="button" key={size} className={tile} aria-pressed={i===model} style={i===model?{backgroundColor:"#a7f3d0"}:undefined} onClick={()=>M(i)}>{size} petak</button>)}</div><JumpDiagram n={n} up={up} down={down}/><button type="button" className={action} onClick={()=>R(true)}>Cuba satu lompatan</button></div>}
  {step===3&&practice&&<Question key="demo-2" audioIndex={1} q={demo[1]} next={()=>S(8)} lastLabel="Buka kad imbas"/>}
