@@ -1,0 +1,31 @@
+import React from "react";
+import AnggaranPile from "./AnggaranPile";
+
+import { ANGGARAN_JAR_ART } from "@/data/anggaranCapArt.mjs";
+
+
+
+export default function AnggaranJars({ anchors, actual, phase }) {
+  const [low, high] = anchors;
+  const items = [
+    { name: "Balang contoh", count: low, known: true, id: "low", clue: low+" penutup botol." },
+    { name: "Balang Suku", count: actual, known: false, id: "suku", clue: "Belum dibilang. Lebih banyak daripada balang kiri, kurang daripada balang kanan." },
+    { name: "Balang contoh", count: high, known: true, id: "high", clue: high+" penutup botol." },
+  ];
+  return <div role="group" aria-label="Tiga balang yang sama saiz" className="mx-auto grid w-full max-w-xl grid-cols-3 items-start gap-1.5 sm:gap-3">
+    {items.map(({name,count,known,id,clue})=>{
+      const focused = (phase==="lihat"&&known) || (["banding","anggar"].includes(phase)&&!known);
+      return <figure key={id} data-est-jar={id}
+        className={"min-w-0 rounded-xl border p-1 text-center sm:p-2 "+(known?"border-emerald-100 bg-emerald-50":"border-amber-200 bg-amber-50")+(focused?" ring-2 ring-teal-700":"")}>
+        <figcaption className="flex min-h-[4.25rem] flex-col items-center justify-center text-teal-950 sm:min-h-[3.75rem]">
+          <strong className="text-sm leading-tight">{name}</strong>
+          <span className="mt-1 text-sm leading-tight">{known?count+" penutup":"Belum dibilang"}</span>
+        </figcaption>
+        <svg viewBox="0 0 160 192" role="img" aria-label={name+". "+clue} className="mx-auto block h-auto w-full max-w-36">
+          <image href={ANGGARAN_JAR_ART} width="160" height="192" aria-hidden="true"/>
+          <AnggaranPile count={count} capacity={high} x={21} width={118} bottom={174} maxHeight={103}/>
+        </svg>
+      </figure>;
+    })}
+  </div>;
+}

@@ -1,0 +1,54 @@
+{
+  "items": [
+    {
+      "a": 7,
+      "b": 3,
+      "format": "lebih"
+    },
+    {
+      "a": 25,
+      "b": 28,
+      "format": "kurang"
+    },
+    {
+      "a": 63,
+      "b": 59,
+      "format": "ayat"
+    },
+    {
+      "a": 15,
+      "b": 42,
+      "format": "lebih"
+    },
+    {
+      "a": 81,
+      "b": 76,
+      "format": "kurang"
+    },
+    {
+      "a": 100,
+      "b": 94,
+      "format": "lebih"
+    },
+    {
+      "a": 12,
+      "b": 55,
+      "format": "kurang"
+    },
+    {
+      "a": 67,
+      "b": 33,
+      "format": "ayat"
+    },
+    {
+      "a": 40,
+      "b": 19,
+      "format": "lebih"
+    },
+    {
+      "a": 92,
+      "b": 98,
+      "format": "kurang"
+    }
+  ]
+}
