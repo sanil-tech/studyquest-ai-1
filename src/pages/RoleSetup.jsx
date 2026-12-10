@@ -23,7 +23,8 @@ export default function RoleSetup() {
     setSaving(true);
     try {
       const u = await base44.auth.me();
-      await base44.auth.updateMe({ app_role: selectedRole, role: selectedRole });
+      // The user's Base44 platform role is managed by Base44, not onboarding.
+      await base44.auth.updateMe({ app_role: selectedRole });
 
       if (selectedRole === "student") {
         const wallets = await base44.entities.Wallet.filter({ student_id: u.id });
@@ -34,8 +35,6 @@ export default function RoleSetup() {
         if (progress.length === 0) {
           await base44.entities.Progress.create({ student_id: u.id, total_xp: 0, level: 1, streak_days: 0, total_study_time: 0 });
         }
-      } else if (selectedRole === "parent") {
-        await base44.auth.updateMe({ linked_student_ids: [] });
       }
       window.location.href = "/complete-profile";
     } catch (err) {
