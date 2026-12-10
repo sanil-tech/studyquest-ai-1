@@ -118,6 +118,7 @@ export default function LessonShellRenderer({
   studentName = "Adik",
   onBlockComplete,
   onLessonComplete,
+  onJourneyMap,
   onMistake,
   onUpdateLesson,
   enableVisualDiagnostics = false,
@@ -314,7 +315,7 @@ export default function LessonShellRenderer({
       <>
         {!enableVisualDiagnostics && <KenaliSifarSavedStatus key={published.versionId} versionId={published.versionId} />}
         <KenaliSifarJourney key={published.versionId} published={published}
-          studentName={studentName} onLessonComplete={onLessonComplete} saveJourney={!enableVisualDiagnostics} />
+          studentName={studentName} onLessonComplete={onLessonComplete} saveJourney={!enableVisualDiagnostics} onMap={onJourneyMap} />
       </>
     );
   }

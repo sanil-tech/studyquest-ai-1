@@ -379,7 +379,7 @@ function PublishedConceptVisual({ index, conceptCard }) {
   );
 }
 
-export default function KenaliSifarJourney({ studentName = "Adik", onLessonComplete, isAdminPreview = false, published = null, saveJourney = false }) {
+export default function KenaliSifarJourney({ studentName = "Adik", onLessonComplete, isAdminPreview = false, published = null, saveJourney = false, onMap }) {
   const [stage, setStage] = useState(0);
   const [started, setStarted] = useState(false);
   const startedRef = useRef(false);
@@ -1126,7 +1126,7 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
             <p>{answers[q.id] === q.correct ? "Betul. " : "Jawapan yang betul: " + q.choices[q.correct] + ". "}{q.feedback}</p>
           </li>)}</ol>
           <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
-            {results.core !== undefined && !finished && <Button type="button" className={primary} disabled={saveJourney&&!settlements.core} onClick={finish}>Tamatkan pengembaraan</Button>}
+            {results.core !== undefined && !finished && <Button type="button" className={primary} disabled={saveJourney&&!settlements.core} onClick={saveJourney&&onMap?onMap:finish}>{saveJourney&&onMap?"Kembali ke peta":"Tamatkan pengembaraan"}</Button>}
             {!finished && (round === "core"
               ? <Button type="button" variant="outline" disabled={saveJourney&&!settlements.core} onClick={() => showRound("practice")}>{saveJourney?"Cuba Laluan Rahsia · +5 syiling (pilihan)":"Buka Laluan Rahsia (pilihan)"}</Button>
               : <Button type="button" variant="outline" onClick={() => showRound("core")}>Lihat semula hasil pengukuhan</Button>)}
@@ -1143,6 +1143,8 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
 
       <footer className="space-y-2 pb-3">
         {saveJourney&&saveNotice&&<p role="status" className="text-sm text-[#405A4D]">{saveNotice}</p>}
+        {saveJourney&&onMap&&started&&score===undefined&&
+          <Button type="button" variant="outline" disabled={saveNotice==="Menyimpan kemajuan…"} onClick={onMap}>Berhenti dan kembali ke peta</Button>}
         {saveJourney&&saveNotice==="Kemajuan belum disimpan."&&
           <Button type="button" variant="outline" onClick={()=>persist(stored.current)}>Cuba simpan kemajuan</Button>}
         {stage === 2 && !canContinue && <p id="kenali-practice-next-hint" className="text-sm text-[#405A4D]">Selesaikan semua {practiceCards.length} kad untuk buka Kad Imbas.</p>}

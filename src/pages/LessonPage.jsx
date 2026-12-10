@@ -609,6 +609,7 @@ export default function LessonPage() {
             preferPublishedContent={isPublishedKenaliSifar}
             studentName={studentName}
             enableVisualDiagnostics={isPreviewMode}
+            onJourneyMap={backToMissionMap}
           onLessonComplete={async (result) => {
             if (isPublishedKenaliSifar && result?.activityType === "lesson_reinforcement") {
               if (isPreviewMode) return;

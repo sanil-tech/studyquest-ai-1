@@ -16,7 +16,7 @@ export async function readKenaliSifarCatalogStatus(invoke, token, versionId) {
     });
     const data = response?.data;
     if (data?.success === true && typeof data.completed === "boolean") {
-      return data.completed ? "completed" : "not_started";
+      return data.completed ? "completed" : data.checkpoint ? "in_progress" : "not_started";
     }
   } catch {
     // An unavailable progress check must not look like a lost completion.
