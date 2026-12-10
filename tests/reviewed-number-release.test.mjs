@@ -42,3 +42,18 @@ test("exact title and SP are both required, and Selesaikan is excluded",()=>{
  assert.equal(readReviewedNumberRelease(payload,{title:name,sp,appId}),null);
  assert.equal(readReviewedNumberRelease({...payload,mission:"solve"},{title:"Nombor hingga 100 — "+name,sp,appId}),null);
 });
+
+test("publication preflight rejects missing bank and preview; never treats Test Data as production", async () => {
+ const {NUMBER_PRODUCTION_TOPIC,NUMBER_TEST_TOPIC,reviewedNumberMissionForLesson,reviewedNumberPublishProblems} =
+   await import("../base44/shared/reviewedNumberRelease.mjs");
+ const lesson={id:"compare",subject_name:"Matematik",topic_id:NUMBER_PRODUCTION_TOPIC,topic_name:"Nombor hingga 100 — Banyak dan Sedikit",sp_code:"1.1.1"};
+ const v={id:"v",lesson_id:lesson.id,status:"draft",year_level:"Tahun 1",sp_code:"1.1.1",preview_status:"NOT_VIEWED"};
+ assert.equal(reviewedNumberMissionForLesson(lesson),"compare");
+ assert.equal(reviewedNumberMissionForLesson({...lesson,topic_id:NUMBER_TEST_TOPIC}),null);
+ assert.equal(reviewedNumberMissionForLesson({...lesson,topic_name:"Nombor hingga 100 — Selesaikan"}),null);
+ assert.deepEqual(reviewedNumberPublishProblems(lesson,v,[],[]),[
+  "Manifest audio Leda tidak lengkap atau tidak sepadan dengan skrip.",
+  "Bank draf perlu 10 soalan sah dan terikat pada versi ini.",
+  "Pratonton versi dan senarai semak belum diluluskan."
+ ]);
+});

@@ -28,3 +28,34 @@ export function readReviewedNumberRelease(payload,{title,sp,appId="6a3f271e41dc4
  }
  return {mission:payload.mission,name,clips,ending:{...clips[MISSION_SUCCESS_CLIP],mission:payload.mission}};
 }
+
+export function reviewedNumberMissionForLesson(lesson){
+ if(lesson?.topic_id!==NUMBER_PRODUCTION_TOPIC||lesson.subject_name!=="Matematik")return null;
+ return Object.entries(NUMBER_RELEASE).find(([, [name]])=>lesson.topic_name==="Nombor hingga 100 — "+name)?.[0]??null;
+}
+export function reviewedNumberPublishProblems(lesson,version,blocks,bank){
+ const mission=reviewedNumberMissionForLesson(lesson);
+ if(!mission)return [];
+ const errors=[];
+ const [,sp]=NUMBER_RELEASE[mission];
+ if(!version?.id||version.lesson_id!==lesson.id||!["draft","under_review"].includes(version.status)||
+    version.year_level!=="Tahun 1"||version.sp_code!==sp||lesson.sp_code!==sp)errors.push("Identiti atau versi draf tidak sepadan.");
+ const hooks=(blocks||[]).filter(b=>b.block_type==="STORY_HOOK"&&b.lesson_version_id===version?.id&&b.status==="draft");
+ if(hooks.length!==1||hooks[0].payload?.mission!==mission||
+    !readReviewedNumberRelease(hooks[0].payload,{title:lesson.topic_name,sp:lesson.sp_code}))errors.push("Manifest audio Leda tidak lengkap atau tidak sepadan dengan skrip.");
+ const questions=Array.isArray(bank)?bank:[];
+ const validRow=q=>{
+   if(q?.lesson_version_id!==version?.id||q?.lesson_id!==lesson.id||q?.status!=="draft"||
+      q.standard_pembelajaran!==sp||!String(q.question??"").trim()||!String(q.explanation??"").trim())return false;
+   if(q.question_type==="mcq"){
+      let opts;try{opts=JSON.parse(q.options_json);}catch{return false;}
+      return Array.isArray(opts)&&opts.length>=2&&opts.every(x=>typeof x==="string"&&x.trim())&&
+        new Set(opts).size===opts.length&&opts.includes(q.correct_answer);
+   }
+   return ["fill_blank","short_answer"].includes(q.question_type)&&String(q.correct_answer??"").trim().length>0;
+ };
+ if(questions.length!==10||new Set(questions.map(q=>q?.question_id).filter(Boolean)).size!==10||
+    !questions.every(validRow))errors.push("Bank draf perlu 10 soalan sah dan terikat pada versi ini.");
+ if(version?.preview_status!=="APPROVED"||version?.preview_checklist_completed!==true)errors.push("Pratonton versi dan senarai semak belum diluluskan.");
+ return errors;
+}
