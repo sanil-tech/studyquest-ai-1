@@ -91,8 +91,7 @@ function DetailedChildCard({ child, onOpenReport, onOpenAiAnalysis, onDataUpdate
 
       const response = await base44.functions.invoke("updateChildProfile", {
         child_id: child.id,
-        nickname: cleanName,
-        full_name: cleanName
+        nickname: cleanName
       });
 
       const resPayload = response?.data || response;
