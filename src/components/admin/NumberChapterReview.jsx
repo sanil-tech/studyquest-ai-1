@@ -93,6 +93,8 @@ export function CuratedNumberJourney({kind,lesson,title,onMap,trialClips,student
  }
  const [roundSolved,setRoundSolved]=useState(false);
  const celebration=useDraftPracticeCelebration(stage===4&&!done?(offer&&kind==="round"?"bundar-mission":!offer?index:null):null);
+ const syncEffects=progress.onEffectsChange;
+ useEffect(()=>{syncEffects?.(celebration.sound);},[syncEffects,celebration.sound]);
  const [waitingAudio,setWaitingAudio]=useState(false);
  const voice=React.useContext(ReviewNarrationContext);
  const blocks=Object.fromEntries((lesson?.blocks??[]).map(b=>[b.block_type,b.content]));

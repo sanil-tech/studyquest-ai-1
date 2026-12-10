@@ -285,7 +285,7 @@ export default function TulisTwentyJourney({blocks,sukuAudio,preview=true,onCore
       </div>
       {seen&&next(index<data(6).cards.length-1?"Kad seterusnya":"Mula pengukuhan",()=>index<data(6).cards.length-1?go(4,index+1):go(5))}
     </>}
-    {step===5&&(done||index===5&&!bonus)&&<SubtopicRewardNotice reward={reward} onMap={onMap}/>}
+    {step===5&&(done||index===5&&!bonus)&&<SubtopicRewardNotice audioEnabled={voice.enabled} reward={reward} onMap={onMap}/>}
     {step===5&&(done?<><section className="sq-tulis-finale" aria-label="Misi Label Selesai">
       <div className="sq-note-object sq-tulis-seal" aria-hidden="true"><span>★</span></div>
       <div className="space-y-3">

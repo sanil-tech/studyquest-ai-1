@@ -11,7 +11,7 @@ const finalActivity=new Set(["round","pattern","estimate"]);
 export default function ReviewedNumberStudent({release,onMap,onCoreComplete,onBonusComplete,onReviewComplete}){
  const [enabled,setEnabled]=useState(true), [saving,setSaving]=useState(false),[error,setError]=useState("");
  const replies=useRef([]),busy=useRef(false),retry=useRef(null);
- const [showReward,setShowReward]=useState(true);
+ const [showReward,setShowReward]=useState(true),[effects,setEffects]=useState(true);
  const {mission,name}=release;
  const context=useMemo(()=>({
    enabled,toggle:()=>setEnabled(x=>!x),ending:release.ending,
@@ -38,9 +38,9 @@ export default function ReviewedNumberStudent({release,onMap,onCoreComplete,onBo
  const Journey=reviewedNumberJourneys[mission];
  const curated=mission==="compare"||mission==="round";
  const legacy=curated?findCuratedMathYear1Lesson({subtopic:name}):null;
- return <ReviewNumberProgress.Provider value={{take,finish,onBonusStart:()=>setShowReward(false)}}>
+ return <ReviewNumberProgress.Provider value={{take,finish,onEffectsChange:setEffects,onBonusStart:()=>setShowReward(false)}}>
   <ReviewNarrationContext.Provider value={context}>
-   {showReward&&<SubtopicRewardNotice reward={reward}/>}
+   {showReward&&<SubtopicRewardNotice audioEnabled={enabled&&effects} reward={reward}/>}
    {saving&&<p role="status">Menyimpan kemajuan…</p>}
    {error&&<div role="alert"><p>{error}</p><button type="button" className="rounded-lg border px-3 py-2" onClick={()=>{if(retry.current)void retry.current()}}>Cuba simpan semula</button></div>}
    {Journey?<Journey onMap={onMap} student/>:curated?

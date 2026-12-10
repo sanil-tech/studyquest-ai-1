@@ -1118,7 +1118,7 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
           <p role="status">{score} daripada {questions.length} betul pada cubaan pertama.</p>
           <p className="text-sm text-[#405A4D]">{round === "core" ? "Maklum balas latihan sahaja. Tiada penilaian TP." : "Bonus tidak mengubah hasil Pengukuhan."}</p>
           {saveJourney && (settlements[round]
-            ? <SubtopicRewardNotice reward={settlements[round]}/>
+            ? <SubtopicRewardNotice audioEnabled={!feedbackMuted} reward={settlements[round]}/>
             : <p role="status" className="font-semibold text-[#0F5132]">{claimError===round?"Ganjaran belum disimpan.":"Menyimpan ganjaran…"}</p>)}
           {saveJourney&&claimError===round&&<Button type="button" variant="outline" onClick={()=>claim(round)}>Cuba simpan semula</Button>}
           <ol className="space-y-2">{questions.map(q => <li key={q.id} className="rounded-xl bg-[#F4F6F0] p-3">

@@ -3,9 +3,42 @@ import { ArrowLeft, Coins, Sparkles } from "lucide-react";
 import suku from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
 import { getCreatureStageProgress } from "@/lib/avatarSystem";
 import { rewardPresentation } from "@/lib/subtopicRewardPresentation.mjs";
+import { getTeacherVoiceState, subscribeTeacherVoice } from "@/lib/teacherVoice";
+import {waitForRewardSound} from "@/lib/subtopicRewardSound.mjs";
+import coinSound from "@/assets/audio/studyquest-syiling-ting.wav";
+import hatchSound from "@/assets/audio/studyquest-numerix-menetas.wav";
 import "./subtopicRewardNotice.css";
 
-const seen=new Set();
+const seen=new Set(), playedSounds=new Set();
+function useRewardSound(receipt,hatch,enabled){
+  const id=receipt?.receipt;
+  useEffect(()=>{
+    if(!id||!enabled||playedSounds.has(id))return;
+    const player=new Audio(hatch?hatchSound:coinSound);
+    player.volume=.55;
+    const stop=()=>player.pause();
+    const activeMedia=()=>Array.from(document.querySelectorAll("audio")).some(a=>!a.paused&&!a.ended&&!a.muted&&a.volume>0);
+    const voiceBusy=()=>["loading","playing"].includes(getTeacherVoiceState().status);
+    const cancel=waitForRewardSound({
+      busy:()=>document.hidden||voiceBusy()||activeMedia(),
+      play:()=>{
+        playedSounds.add(id);
+        if(playedSounds.size>256)playedSounds.delete(playedSounds.values().next().value);
+        void player.play().catch(()=>{});
+      }
+    });
+    const silenceForVoice=(event)=>{if(event.target!==player&&event.target instanceof HTMLAudioElement&&!event.target.muted)stop();};
+    const stopWhenHidden=()=>{if(document.hidden)stop();};
+    const unsubscribe=subscribeTeacherVoice(({status})=>{if(status==="loading"||status==="playing")stop();});
+    document.addEventListener("play",silenceForVoice,true);
+    document.addEventListener("visibilitychange",stopWhenHidden);
+    return ()=>{
+      cancel();stop();unsubscribe();
+      document.removeEventListener("play",silenceForVoice,true);
+      document.removeEventListener("visibilitychange",stopWhenHidden);
+    };
+  },[id,hatch,enabled]);
+}
 function CoinBalance({receipt,motion}) {
   const [value,setValue]=useState(motion?receipt.coinsBefore:receipt.coinsAfter);
   useEffect(()=>{
@@ -48,9 +81,11 @@ function Companion({receipt,motion}) {
 function MapAction({onMap}) {
   return onMap?<button type="button" onClick={onMap} className="min-h-11 inline-flex items-center gap-2 rounded-xl bg-teal-900 px-4 py-2 font-bold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"><ArrowLeft size={18} aria-hidden="true"/>Kembali ke peta</button>:null;
 }
-function NewAward({reward,onMap,receipt}) {
+function NewAward({reward,onMap,receipt,audioEnabled}) {
   const core=reward.xp>0;
   const title=useRef(null);
+  const hatch=Boolean(core&&receipt&&getCreatureStageProgress("mat",receipt.xpBefore).currentStage.stage===1&&getCreatureStageProgress("mat",receipt.xpAfter).currentStage.stage>=2);
+  useRewardSound(receipt,hatch,audioEnabled);
   const [motion]=useState(()=>Boolean(core&&receipt?.receipt&&!seen.has(receipt.receipt)&&
     typeof window!=="undefined"&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches));
   useEffect(()=>{if(receipt?.receipt){seen.add(receipt.receipt);if(seen.size>256)seen.delete(seen.values().next().value);}},[receipt?.receipt]);
@@ -85,11 +120,11 @@ function NewAward({reward,onMap,receipt}) {
   </section>;
 }
 
-export default function SubtopicRewardNotice({reward,onMap}) {
+export default function SubtopicRewardNotice({reward,onMap,audioEnabled=false}) {
   if(!reward)return null;
   if(reward.status==="awarded"){
     const receipt=rewardPresentation(reward);
-    return <NewAward key={receipt?.receipt||String(reward.xp>0)} reward={reward} receipt={receipt} onMap={onMap}/>;
+    return <NewAward key={receipt?.receipt||String(reward.xp>0)} reward={reward} receipt={receipt} onMap={onMap} audioEnabled={audioEnabled}/>;
   }
   const message=reward.status==="pending_review"?"Kemajuan disimpan. Ganjaran masih dalam semakan.":
     ["already_completed","already_claimed"].includes(reward.status)?"Sudah selesai. Tiada ganjaran pendua.":"";

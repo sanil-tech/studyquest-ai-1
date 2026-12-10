@@ -4,7 +4,7 @@ import SukuMissionSuccess from "@/components/lesson/SukuMissionSuccess";
 import { PracticeSoundSwitch, useDraftPracticeCelebration } from "@/components/lesson/PracticeCelebration";
 import { RecallReveal } from "@/components/lesson/RecallCard";
 import MissionStoryFrame from "@/components/lesson/MissionStoryFrame";
-import React,{useId,useState} from "react";
+import React,{useEffect,useId,useState} from "react";
 import notes from "@/data/nombor-100-kelompok-disemak.json";
 import {makeNumberTask,numberWord,splitTen,validNumberReview} from "../../../base44/shared/numberBatchReview.mjs";
 
@@ -78,6 +78,8 @@ export default function NumberBatchReview({kind,onMap,student=false}){
  const [stage,S]=useState(0),[furthest,setFurthest]=useState(0),[step,P]=useState(0),[sample,N]=useState(null),[left,L]=useState(2);
  const [idx,Q]=useState(0),[response,R]=useState(""),[feedback,F]=useState(null),[revealed,V]=useState(false),[done,D]=useState(false),[bonus,B]=useState(false);
  const celebration=useDraftPracticeCelebration(stage===4&&!done&&(idx!==5||bonus)?idx:null);
+ const syncEffects=progress.onEffectsChange;
+ useEffect(()=>{syncEffects?.(celebration.sound);},[syncEffects,celebration.sound]);
  const [waitingAudio,setWaitingAudio]=useState(false);
  const [extraExample,setExtraExample]=useState(false),[movedInCuba,setMovedInCuba]=useState(false),[writeExamples,setWriteExamples]=useState(false);
  const nextExample=()=>{setExtraExample(false);setWriteExamples(false);N(null);P(step+1);};

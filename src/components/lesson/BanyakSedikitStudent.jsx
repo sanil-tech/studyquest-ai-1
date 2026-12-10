@@ -1,5 +1,5 @@
 import SubtopicRewardNotice from "./SubtopicRewardNotice";
-import React,{useMemo,useState} from "react";
+import React,{useContext,useMemo,useState} from "react";
 import ReviewNarration,{ReviewNarrationSwitch} from "./ReviewNarration";
 import {ReviewNarrationContext} from "@/lib/reviewNarrationContext";
 import RambutanMissionOutcome from "./RambutanMissionOutcome";
@@ -38,6 +38,7 @@ function MobileVisual({visual}){
 }
 function CompareJourney({lesson,title,onMap,onCoreComplete,onBonusComplete,onReviewComplete}){
  const kind="compare";
+ const narration=useContext(ReviewNarrationContext);
  const [stage,setStage]=useState(0),[furthest,setFurthest]=useState(0),[sample,setSample]=useState(0),[choice,setChoice]=useState(""),[reveal,setReveal]=useState(false),[index,setIndex]=useState(0),[offer,setOffer]=useState(false),[done,setDone]=useState(false);
  const [reward,setReward]=useState(null);
  const [savedAnswers,setSavedAnswers]=useState([]);
@@ -76,7 +77,7 @@ function CompareJourney({lesson,title,onMap,onCoreComplete,onBonusComplete,onRev
  return <section aria-label={"Pengembaraan "+title} className="mx-auto w-full max-w-2xl min-w-0 space-y-4 text-teal-950">
   <h2 className="break-words text-2xl font-extrabold">{title}</h2>
   <SukuTrail stage={stage} furthest={furthest} complete={done||offer||index>=5} onGoTo={done||offer||index>=5?undefined:go}/>
-  {(offer||done)&&<SubtopicRewardNotice reward={reward}/> }
+  {(offer||done)&&<SubtopicRewardNotice audioEnabled={narration?.enabled&&celebration.sound} reward={reward}/> }
   <ReviewNarrationSwitch/><ReviewNarration slot={slot} waiting={waitingAudio}/>
   {done?<CompareFinish onMap={onMap}/>:<>
   {stage===0&&<div className={card}>
