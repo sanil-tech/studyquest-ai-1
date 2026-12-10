@@ -5,7 +5,7 @@ import {missionMapPath} from "@/lib/missionMapNavigation.mjs";
 import {NUMBER_PRODUCTION_TOPIC,readReviewedNumberRelease} from "../../base44/shared/reviewedNumberRelease.mjs";
 // src/pages/LessonPage.jsx
 import React, { useState, useEffect, useMemo } from "react";
-import { useParams, useNavigate, useLocation } from "react-router-dom";
+import { useParams, useNavigate, useLocation, Navigate } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
 import { getActiveStudentId } from "@/lib/rewardSystem";
 import { processReward } from "@/lib/rewardEngine";
@@ -60,6 +60,18 @@ const V2_BLOCK_TYPES = new Set([
 
 export default function LessonPage() {
   const { subjectId, topicId } = useParams();
+  const {pathname,search}=useLocation();
+  const params=new URLSearchParams(search);
+  const explicitlySelected=params.get("lessonId")||params.get("lesson_id")||params.get("lesson_version_id")||params.get("versionId")||params.get("devSample");
+  if(topicId===NUMBER_PRODUCTION_TOPIC&&!explicitlySelected){
+    return <Navigate replace to={missionMapPath(subjectId,topicId)}/>;
+  }
+  // Changing subtopics unmounts the previous player before its successor can render.
+  return <LessonPageContent key={pathname+search}/>;
+}
+
+function LessonPageContent() {
+  const { subjectId, topicId } = useParams();
   const navigate = useNavigate();
   const location = useLocation();
   const searchParams = new URLSearchParams(location.search);
@@ -104,6 +116,8 @@ export default function LessonPage() {
     xp_earned: 0
   });
 
+  useEffect(()=>()=>stopTeacherVoice(),[]);
+
   // Fetch unified Learning Package
   useEffect(() => {
     let isMounted = true;
@@ -128,6 +142,10 @@ export default function LessonPage() {
         });
 
         if (res.data?.success && isMounted) {
+          if(lessonIdParam && !previewVersionId && res.data.lesson?.id !== lessonIdParam){
+            setLoadError({message:"Subtopik yang dipilih belum dapat dimuatkan. Sila cuba lagi."});
+            return;
+          }
           setPackageData(res.data);
         } else if (isMounted) {
           const errMsg = res.data?.error || "Gagal memuatkan pakej pelajaran.";

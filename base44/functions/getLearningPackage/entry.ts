@@ -1,6 +1,6 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.40';
 import { isAdminOrTeacher } from '../../shared/authGuard.ts';
-import { readReviewedNumberRelease, reviewedNumberMissionForLesson } from '../../shared/reviewedNumberRelease.mjs';
+import { NUMBER_PRODUCTION_TOPIC, readReviewedNumberRelease, reviewedNumberMissionForLesson } from '../../shared/reviewedNumberRelease.mjs';
 import { readRequiredReviewedBlocks } from '../../shared/readRequiredReviewedBlocks.mjs';
 
 Deno.serve(async (req) => {
@@ -75,6 +75,12 @@ Deno.serve(async (req) => {
         topicLessons = await db.entities.Lesson.filter({ topic_id: lesson.topic_id }).catch(() => []);
       }
     } else if (topicIdParam) {
+      if (topicIdParam === NUMBER_PRODUCTION_TOPIC && !isPreviewParam) {
+        return Response.json({
+          success: false, error: "Pilih satu subtopik daripada peta Nombor hingga 100.",
+          code: "subtopic_required",
+        }, { status: 409, headers: resHeaders });
+      }
       topicLessons = await db.entities.Lesson.filter({ topic_id: topicIdParam }).catch(() => []);
       const publishedLessons = (topicLessons || []).filter(
         (l: any) => l.content_status === "published" || Boolean(l.published_version_id)
