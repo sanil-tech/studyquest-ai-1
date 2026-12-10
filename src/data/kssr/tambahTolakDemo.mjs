@@ -102,8 +102,8 @@ export function buildPencilPlaceIntro(){
   const adamP=packs(1,"adam");
   const adamS=seq(3,"adam-sa","✏️");
   return [
-    frame("Bilang 10 pensel. Ini semua pensel yang sama.",[group("Pensel sebelum diikat",ten)]),
-    frame("Ikat 10 pensel. Satu ikat ada 10 batang. Ini satu puluh.",[group("Satu ikat · 10 batang",packs(1,"ikat"))]),
+    {...frame("Bilang 10 pensel.",[group("Pensel sebelum diikat",ten)]),layout:"pencilSpread"},
+    {...frame("Sepuluh pensel menjadi satu ikat. Ini satu puluh.",[group("Satu ikat · 10 batang",ten)]),layout:"pencilGather"},
     frame("Lihat dua ikat Aina. Bilang ikut sepuluh: 10, 20.",[group("Aina · dua ikat",p)]),
     frame("Sambung bilang empat batang longgar: 21, 22, 23, 24.",[group("Aina · dua ikat",p),group("Aina · empat batang longgar",loose)],"20 + 4 = 24"),
     frame("Sekarang giliran Adam. Bilang: 10, 11, 12, 13.",[group("Adam · satu ikat",adamP),group("Adam · tiga batang longgar",adamS)],"10 + 3 = 13"),
@@ -123,6 +123,16 @@ export function buildPracticeDemo(question,topicId){
   if(topicId==="selesaikan"&&proof.mode==="−"){
     // Jump back to the nearest ten, then subtract the rest.
     return buildAddSubDemo({kind:"line",values:[a,a-a%10,a-b]},topicId);
+  }
+  if(proof.mode==="repeat+"||proof.mode==="repeat−"){
+    const [first,...rest]=proof.values;
+    const adding=proof.mode==="repeat+";
+    const path=adding?[0,first]:[first];
+    for(const n of rest)path.push(path.at(-1)+(adding?n:-n));
+    const steps=buildAddSubDemo({kind:"line",values:path},"practice-repeat");
+    return steps?.map((step,i)=>i===0?step:{...step,
+      lead:adding?"Tambah isi satu kumpulan. Jumlah kini "+path[i]+".":"Ambil "+rest[i-1]+". Baki kini "+path[i]+".",
+      eq:i===steps.length-1?proof.values.join(adding?" + ":" − ")+" = "+path[i]:undefined});
   }
   return null;
 }

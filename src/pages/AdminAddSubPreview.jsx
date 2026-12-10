@@ -223,7 +223,7 @@ export default function AdminAddSubPreview() {
           {stage===1&&<div>
             <p className="mb-2 text-sm font-bold">Kad Teroka {example+1}/{topic.worked.length}</p>
             {example===0&&<p className="mb-3 rounded-xl bg-[#EEF6EB] px-3 py-2 text-sm font-bold text-[#245C40]">{story.bridge}</p>}
-            <h3 className="text-xl font-black">{row.title}</h3><p className="mt-2 leading-relaxed">{row.say}</p>{demo?<AddSubDemonstration key={topic.id+example} steps={demo} bundleIcon={row.visual.icon||(topic.id==="tambah-lagi"?"🌰":topic.id==="tolak-lagi"?"🎀":"✏️")} completeVisual={row.visual.kind==="column"?<Visual visual={row.visual}/>:null}/>:<Visual visual={row.visual}/>}
+            <h3 className="text-xl font-black">{row.title}</h3><p className="mt-2 leading-relaxed">{demo?"Lihat rajah. Tekan Langkah seterusnya untuk ikut satu demi satu.":row.say}</p>{demo?<AddSubDemonstration key={topic.id+example} steps={demo} bundleIcon={row.visual.icon||(topic.id==="tambah-lagi"?"🌰":topic.id==="tolak-lagi"?"🎀":"✏️")} completeVisual={row.visual.kind==="column"?<Visual visual={row.visual}/>:null}/>:<Visual visual={row.visual}/>}
             <div className="mt-3 flex gap-2"><button type="button" className={btn} disabled={example===0} onClick={()=>setExample(n=>n-1)}>Kad sebelumnya</button>
               <button type="button" className={strong} onClick={()=>example+1<topic.worked.length?setExample(n=>n+1):go(2)}>{example+1<topic.worked.length?"Kad seterusnya":"Pergi ke Cuba"}</button></div>
           </div>}

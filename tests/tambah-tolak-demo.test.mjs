@@ -46,3 +46,25 @@ test("number lines and repeated operations are not off by one",()=>{
   assert.deepEqual(totals(demo("tambah-berulang",1)),[[0,6],[2,4],[4,2],[6,0]]);
   assert.deepEqual(totals(demo("tolak-berturut",1)),[[6,0,0,0],[4,2,0,0],[2,2,2,0],[0,2,2,2]]);
 });
+
+test("pupils see the same ten pencils move into a bundle; 24 and 13 are not shown at once",async()=>{
+  const {buildPencilPlaceIntro}=await import("../src/data/kssr/tambahTolakDemo.mjs");
+  const frames=buildPencilPlaceIntro();
+  assert.equal(frames[0].layout,"pencilSpread");
+  assert.equal(frames[1].layout,"pencilGather");
+  assert.deepEqual(frames[0].groups[0].tokens.map(t=>t.id),frames[1].groups[0].tokens.map(t=>t.id));
+  assert.deepEqual(totals(frames),[[10],[10],[20],[20,4],[10,3]]);
+  assert.equal(frames[3].eq,"20 + 4 = 24");
+  assert.equal(frames[4].eq,"10 + 3 = 13");
+});
+test("each application check uses a new example; numeric Cuba can replay its own method",async()=>{
+  const {buildPracticeDemo}=await import("../src/data/kssr/tambahTolakDemo.mjs");
+  const {ADD_SUB_TRANSFER}=await import("../src/data/kssr/tambahTolakSemakTahun1.mjs");
+  for(const l of ADD_SUB_CHAPTER){
+    assert.equal(ADD_SUB_TRANSFER[l.id].length,2);
+    if(l.id==="cerita-tambah-tolak")continue;
+    const frames=buildPracticeDemo(l.practice,l.id);
+    assert.ok(frames.length>=3,l.id);
+    assert.equal(frames.at(-1).eq.split("=")[1].trim(),l.practice.answer,l.id);
+  }
+});

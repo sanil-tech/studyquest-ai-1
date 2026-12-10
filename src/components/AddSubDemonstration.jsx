@@ -2,10 +2,12 @@ import React, { useEffect, useState } from "react";
 import StudyQuestBundle from "@/components/StudyQuestBundle.jsx";
 import { ArrowLeft, ArrowRight, Pause, Play, RotateCcw } from "lucide-react";
 
-const stepButton="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-[#B6D1BE] bg-white px-3 font-bold text-[#1A4D38] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E6845] disabled:opacity-45";
+const controlButton="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border px-3 font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E6845] disabled:opacity-45";
+const stepButton=controlButton+" border-[#B6D1BE] bg-white text-[#1A4D38]";
+const playButton=controlButton+" border-[#174E37] bg-[#174E37] text-white";
 
 function Tiles({step,bundleIcon}) {
-  const {groups,pairs,unpaired}=step;
+  const {groups,pairs,unpaired,layout}=step;
   const tiles=groups.flatMap((g,row)=>g.tokens.map((token,i)=>({token,row,i})));
   return <svg viewBox={"0 0 468 "+(groups.length*64+4)} className="block w-full" role="img"
     aria-label={groups.map(g=>g.label+": "+g.total).join(". ")}>
@@ -15,13 +17,16 @@ function Tiles({step,bundleIcon}) {
       <text x="452" y={22+i*64} textAnchor="end" fontSize="15" fontWeight="800" fill="#164531">{g.total}</text>
     </g>)}
     {typeof pairs==="number"&&Array.from({length:pairs},(_,i)=><line key={i} x1={25+i*28} x2={25+i*28} y1="53" y2="95" stroke="#17734F" strokeWidth="3" strokeDasharray="4 4"/>)}
-    {tiles.map(({token,row,i})=><g key={token.id} style={{transform:"translate("+(25+i*28)+"px,"+(43+row*64)+"px)"}}
+    {tiles.map(({token,row,i})=><g key={token.id} style={{transform:"translate("+(layout==="pencilGather"?29+i*6:25+i*28)+"px,"+(43+row*64)+"px)"}}
       className="motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out">
       {token.value===10?<><StudyQuestBundle icon={bundleIcon} x={-13} y={-13} width={26} height={19}/>
         <text y="15" textAnchor="middle" fontSize="10" fill="#164531" fontWeight="800">10</text></>:
         <>{unpaired&&row===0&&i>=pairs&&<circle r="13" fill="#FFE092" stroke="#6B4717"/>}
-          <text y="7" textAnchor="middle" fontSize="19">{token.icon}</text></>}
+          {layout?.startsWith("pencil")?<g><rect x="-2" y="-12" width="4" height="4" rx="1" fill="#AB3F39"/>
+          <path d="M-2 -8H2V8L0 12-2 8Z" fill="#FFC55E" stroke="#6A4324" strokeWidth=".65"/></g>:
+          <text y="7" textAnchor="middle" fontSize="19">{token.icon}</text>}</>}
     </g>)}
+    {layout==="pencilGather"&&<path d="M26 45H86" stroke="#176247" strokeWidth="4" strokeLinecap="round"/>}
   </svg>;
 }
 
@@ -75,7 +80,7 @@ export default function AddSubDemonstration({steps,completeVisual,bundleIcon}) {
     </div></div>
     {index===last&&completeVisual}
     <div className="mt-3 flex flex-wrap gap-2">
-      <button type="button" className={stepButton+" bg-[#174E37] !text-white"}
+      <button type="button" className={playButton}
         onClick={()=>{if(playing){setPlaying(false);return;}if(index===last)setIndex(0);setPlaying(true);}}>
         {playing?<Pause className="size-4" aria-hidden="true"/>:index===last?<RotateCcw className="size-4" aria-hidden="true"/>:<Play className="size-4" aria-hidden="true"/>}
         {playing?"Jeda":index===last?"Main semula":"Mainkan demonstrasi"}
