@@ -4,9 +4,9 @@ export const ADD_SUB_STORIES = {
     "title": "Pinggan untuk Tetamu",
     "opening": "Aina bawa tiga strawberi di atas pinggan. Adam bawa dua strawberi di atas dulang. Tetamu mahu semua strawberi dihidang dalam satu pinggan.",
     "challenge": "Bantu Aina dan Adam satukan strawberi. Bilang semuanya dan cari nombor untuk kad Suku.",
-    "closing": "Aina dan Adam sudah satukan strawberi. Aina tulis 5 pada kad Suku. Adam hidangkan satu pinggan berisi lima strawberi kepada tetamu. Terima kasih!",
+    "closing": "Aina dan Adam sudah satukan strawberi. Aina letak kad Suku yang kini bertulis 5. Adam hidangkan satu pinggan berisi lima strawberi kepada tetamu. Terima kasih!",
     "bridge": "Mula-mula, bilang strawberi di pinggan Aina dan di dulang Adam.",
-    "openingAlt": "Tiga strawberi di pinggan Aina dan dua strawberi di dulang Adam. Suku memegang kad kosong.",
+    "openingAlt": "Tiga strawberi di pinggan Aina berlabel 3 dan dua strawberi di dulang Adam berlabel 2. Suku memegang kad kosong.",
     "closingAlt": "Aina meletakkan kad berangka 5. Adam membawa pinggan berisi lima strawberi kepada tetamu."
   },
   "tambah-cepat": {

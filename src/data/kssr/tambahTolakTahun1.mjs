@@ -41,7 +41,7 @@ const notes=[
 {
  id:"kenali-tambah", title:"Kenali Tambah", pages:"56–59", dskp:["2.1.1","2.1.2","2.1.3"], alignment:["2.1.1","2.1.2"],
  place:"Meja buah", mission:"Tetamu mahu semua strawberi dalam satu pinggan. Aina bawa tiga dan Adam bawa dua. Bantu mereka satukan strawberi dan cari nombor untuk kad Suku.",
- art:"Pembuka: tiga strawberi jelas di pinggan Aina dan dua di dulang Adam, dengan kad kosong. Penutup: lima strawberi jelas di satu pinggan dan kad berangka 5.",
+ art:"Pembuka: tiga strawberi di pinggan Aina berlabel 3 dan dua di dulang Adam berlabel 2. Suku memegang kad kosong. Penutup: lima strawberi jelas di satu pinggan dan kad berangka 5.",
  worked:[
   W("Bilang dua kumpulan","Bilang strawberi Aina: satu, dua, tiga. Sekarang bilang strawberi Adam: satu, dua.",V("groups",[3,2],"🍓")),
   W("Satukan strawberi","Alihkan strawberi Adam ke pinggan Aina. Bilang semuanya: satu, dua, tiga, empat, lima.",V("join",[3,2],"🍓")),

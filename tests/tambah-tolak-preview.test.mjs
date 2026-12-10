@@ -24,11 +24,12 @@ test("all twelve admin-preview pages render their own Misi and five stops",async
   assert.ok(memory.includes("Simbol dua garis mendatar")&&memory.includes("Apakah maksud tanda ini?"));
   assert.ok(!memory.includes("Nilai di sebelah kiri sama dengan nilai di sebelah kanan."),"answer not rendered before reveal");
   const berryOpen=mod.exports.render("/admin/content-studio/tambah-dan-tolak?misi=kenali-tambah");
-  assert.ok(berryOpen.includes("Kenali-Tambah-Pembuka-Tiga-dan-Dua.webp"));
-  assert.ok(berryOpen.includes("Tiga strawberi di pinggan Aina dan dua strawberi di dulang Adam"));
+  assert.ok(berryOpen.includes("Kenali-Tambah-Misi-Label-3-dan-2.webp"));
+  assert.ok(berryOpen.includes("Tiga strawberi di pinggan Aina berlabel 3 dan dua strawberi di dulang Adam berlabel 2"));
+  assert.ok(berryOpen.includes("Tetamu mahu semua strawberi dihidang dalam satu pinggan.")&&berryOpen.includes("Suku memegang kad kosong."));
   const ending=mod.exports.render("/admin/content-studio/tambah-dan-tolak?misi=kenali-tambah&hentian=pengukuhan&paparan=penutup");
   assert.ok(ending.includes("Misi Berjaya")&&ending.includes("Kenali-Tambah-Penutup-Lima-Strawberi.webp"));
-  assert.ok(ending.includes("Aina meletakkan kad berangka 5"));
+  assert.ok(ending.includes("Aina meletakkan kad berangka 5")&&ending.includes("Adam hidangkan satu pinggan berisi lima strawberi"));
   const equal=mod.exports.render("/admin/content-studio/tambah-dan-tolak?misi=kenali-tambah&hentian=pengukuhan&soalan=4");
   assert.ok(equal.includes('data-question-diagram="symbol-gap"'));
   assert.ok(equal.includes("Kotak tanda belum diisi")&&equal.includes("4 + 1"));
