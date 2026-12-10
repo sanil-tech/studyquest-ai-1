@@ -26,6 +26,7 @@ const Register = React.lazy(() => import('@/pages/Register'));
 const ForgotPassword = React.lazy(() => import('@/pages/ForgotPassword'));
 const ResetPassword = React.lazy(() => import('@/pages/ResetPassword'));
 const ChildLogin = React.lazy(() => import('@/pages/ChildLogin'));
+const RewardQaHarness = React.lazy(() => import('@/pages/RewardQaHarness'));
 const RoleSetup = React.lazy(() => import('@/pages/RoleSetup'));
 const CompleteProfile = React.lazy(() => import('@/pages/CompleteProfile'));
 const Home = React.lazy(() => import('@/pages/Home'));
@@ -109,6 +110,7 @@ const AuthenticatedApp = () => {
         <Route path="/forgot-password" element={<ForgotPassword />} />
         <Route path="/reset-password" element={<ResetPassword />} />
         <Route path="/child-login" element={<ChildLogin />} />
+        <Route path="/qa-ganjaran-ujian" element={<RewardQaHarness />} />
 
         {/* Authenticated routes */}
         <Route element={<ProtectedRoute unauthenticatedElement={<Navigate to="/login" replace />} />}>
