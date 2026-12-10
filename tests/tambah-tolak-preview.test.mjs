@@ -15,6 +15,9 @@ test("all twelve admin-preview pages render their own Misi and five stops",async
   assert.ok(intro.includes("Bilang 10 pensel.") && intro.includes("Mainkan demonstrasi"));
   assert.match(intro,/border-\[#174E37\] bg-\[#174E37\] text-white/);
   assert.ok(!intro.includes("10 + 3 = 13"),"other example stays hidden on step one");
+  const plate=mod.exports.render("/admin/content-studio/tambah-dan-tolak?misi=kenali-tambah&hentian=teroka&kad=2");
+  assert.ok(plate.includes('data-container="plate"')&&plate.includes('data-container="tray"'));
+  assert.ok(plate.includes("Pinggan Aina")&&plate.includes("Dulang Adam"));
   for(const lesson of ADD_SUB_CHAPTER){
     const html=mod.exports.render("/admin/content-studio/tambah-dan-tolak?misi="+lesson.id);
     assert.ok(html.includes(lesson.title)&&html.includes(ADD_SUB_STORIES[lesson.id].opening)&&html.includes(ADD_SUB_STORIES[lesson.id].challenge)&&html.includes("Jom Teroka")&&html.includes("Muat turun nota"),lesson.id);

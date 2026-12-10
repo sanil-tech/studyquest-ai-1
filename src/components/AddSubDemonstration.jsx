@@ -48,6 +48,8 @@ function Tiles({step,bundleIcon}) {
         <>{unpaired&&row===0&&i>=pairs&&<circle r="13" fill="#FFE092" stroke="#6B4717"/>}
           {layout?.startsWith("pencil")?<g><rect x="-2" y="-12" width="4" height="4" rx="1" fill="#AB3F39"/>
           <path d="M-2 -8H2V8L0 12-2 8Z" fill="#FFC55E" stroke="#6A4324" strokeWidth=".65"/></g>:
+          token.icon==="🎀"?<path data-object="jalur-reben" d="M-10 -4H10L7 0 10 4H-10L-7 0Z" fill="#D64570" stroke="#882347" strokeWidth="1"/>:
+          token.icon==="🌰"?<ellipse data-object="biji-benih" cx="0" cy="0" rx="5" ry="8" transform="rotate(24)" fill="#A96F3B" stroke="#68451F" strokeWidth="1"/>:
           <text y="7" textAnchor="middle" fontSize="19">{token.icon}</text>}</>}
     </g>)}
     {layout==="pencilGather"&&<path d="M26 45H86" stroke="#176247" strokeWidth="4" strokeLinecap="round"/>}

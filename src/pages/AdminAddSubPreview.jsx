@@ -156,7 +156,11 @@ export default function AdminAddSubPreview() {
   const art=ADD_SUB_STORY_MEDIA[topic.id];
   const transfer=ADD_SUB_TRANSFER[topic.id];
   const [stage,setStage]=useState(()=>params.get("hentian")==="teroka"?1:0);
-  const [example,setExample]=useState(0);
+  const [example,setExample]=useState(()=>{
+    if(params.get("hentian")!=="teroka")return 0;
+    const requested=Number(params.get("kad"));
+    return Number.isInteger(requested)&&requested>=1&&requested<=topic.worked.length?requested-1:0;
+  });
   const [card,setCard]=useState(0);
   const [flip,setFlip]=useState(false);
   const [quiz,setQuiz]=useState(0);
