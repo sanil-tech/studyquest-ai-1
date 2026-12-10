@@ -2,7 +2,7 @@ import { createClientFromRequest } from "npm:@base44/sdk@0.8.40";
 import { verifyChildSessionToken } from "../../shared/authGuard.ts";
 import { finishValidatedSubtopic } from "../../shared/subtopicCompletionReward.mjs";
 // Grade the same published question sequence that the learner sees.
-import { getPublishedKenaliSifarJourney } from "../../../src/lib/kenaliSifarPublishedJourney.js";
+import { getPublishedKenaliSifarJourney } from "../../shared/kenaliSifarPublishedJourney.mjs";
 
 const json = (body: unknown, status = 200) =>
   Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
