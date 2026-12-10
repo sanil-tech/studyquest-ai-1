@@ -315,7 +315,7 @@ export default async function (req: Request): Promise<Response> {
 
     // 2. Parse Input & Validate Request Parameters
     const body = await req.json().catch(() => ({}));
-    const { topic_id, subtopic_id, sp_code, subtopic_id, asset_type, subject_name, year_level, topic_name, subtopic_name, sp_description } = body;
+    const { topic_id, subtopic_id, sp_code, asset_type, subject_name, year_level, topic_name, subtopic_name, sp_description } = body;
 
     if (!topic_id || !subtopic_id || !sp_code || !asset_type) {
       return Response.json(
