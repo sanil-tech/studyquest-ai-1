@@ -1,3 +1,4 @@
+import { base44RecordTime, recordTimeLabel } from "@/lib/recordTime.mjs";
 import React, { useState, useEffect, useMemo, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
@@ -315,7 +316,7 @@ export default function StudentDashboard() {
   const todayMinutes = useMemo(() => {
     const todayStart = moment().startOf("day");
     return dashboardState.sessions
-      .filter((s) => s.created_date && moment(s.created_date).isSame(todayStart, "day"))
+      .filter((s) => base44RecordTime(s.created_date) !== null && moment(base44RecordTime(s.created_date)).isSame(todayStart, "day"))
       .reduce((sum, s) => sum + (s.duration_minutes || 0), 0);
   }, [dashboardState.sessions]);
 
@@ -643,7 +644,7 @@ export default function StudentDashboard() {
                       {s.topic_name || "Sesi Pembelajaran"}
                     </p>
                     <p className="text-xs text-[#70857D] mt-0.5">
-                      {s.created_date ? moment(s.created_date).fromNow() : "Baru sahaja"}
+                      {recordTimeLabel(s.created_date)}
                     </p>
                   </div>
                   <span className="font-mono text-xs font-semibold text-[#133E30] tabular-metric shrink-0">
@@ -699,7 +700,7 @@ export default function StudentDashboard() {
                         {q.topic_name || "Penilaian Topik"}
                       </p>
                       <p className="text-xs text-[#70857D] mt-0.5">
-                        {q.created_date ? moment(q.created_date).fromNow() : "Baru sahaja"}
+                        {recordTimeLabel(q.created_date)}
                       </p>
                     </div>
                     <div className="text-right shrink-0">

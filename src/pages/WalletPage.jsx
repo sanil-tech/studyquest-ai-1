@@ -9,7 +9,7 @@ import {
   TrendingUp
 } from "lucide-react";
 import { motion } from "framer-motion";
-import moment from "moment";
+import { recordTimeLabel, malaysiaRecordDateTime } from "@/lib/recordTime.mjs";
 import { useStudentData } from "@/hooks/useStudentData";
 
 export default function WalletPage() {
@@ -135,9 +135,9 @@ export default function WalletPage() {
                         <p className="text-sm sm:text-base font-bold text-[#10261F] truncate group-hover:text-[#133E30] transition-colors">
                           {tx.reason || (isEarn ? "Misi Diselesaikan" : "Ganjaran Ditebus")}
                         </p>
-                        <p className="text-xs text-[#586D65] font-medium flex items-center gap-1 mt-0.5">
+                        <p className="text-xs text-[#586D65] font-medium flex items-center gap-1 mt-0.5" title={malaysiaRecordDateTime(tx.created_date)}>
                           <Clock className="w-3.5 h-3.5 text-[#637870]" />
-                          {tx.created_date ? moment(tx.created_date).fromNow() : "Baru sahaja"}
+                          {recordTimeLabel(tx.created_date)}
                         </p>
                       </div>
                     </div>
