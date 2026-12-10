@@ -32,10 +32,10 @@ function fixture(ledgerFailure=false) {
   const client={auth:{me:async()=>({id:pupil})},asServiceRole:{entities}};
   const handler=bind(()=>client,()=>null,async(_req,_client,_db,id)=>({authorized:id===pupil}),{error(){},warn(){}});
   return {db, totals:()=>[db.Wallet[0].balance,db.Progress[0].total_xp,db.CoinTransaction.length,db.QuizAttempt.length],
-    submit:async(a=answers)=>{
+    submit:async(a=answers, expectedStatus=200)=>{
       const r=await handler(new Request("https://localhost/qa",{method:"POST",body:JSON.stringify({student_id:pupil,assessment_id:quiz,answers:a,duration_seconds:90})}));
       const data=await r.json();
-      assert.equal(r.status,200,JSON.stringify(data));
+      assert.equal(r.status,expectedStatus,JSON.stringify(data));
       return data;
     },
   };
@@ -70,4 +70,12 @@ test("partial reward stays pending and retry does not credit the wallet twice",a
   const repeat=await f.submit();
   assert.equal(repeat.reward_status,"pending_review");
   assert.deepEqual(f.totals(),[10,0,0,1]);
+});
+
+test("a quiz without linked questions grants no participation XP and records no attempt",async()=>{
+  const f=fixture();
+  f.db.QuestionBank=[];
+  const r=await f.submit(answers,404);
+  assert.equal(r.success,false);
+  assert.deepEqual(f.totals(),[0,0,0,0]);
 });
