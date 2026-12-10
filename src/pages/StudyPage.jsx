@@ -1,8 +1,9 @@
 import React, { useState, useEffect, useMemo, useRef } from "react";
 import { base44 } from "@/api/base44Client";
 import { useParams, useSearchParams, Link } from "react-router-dom";
-import { NUMBER_LESSON_TOTAL, numberLiveCatalog } from "@/lib/numberLiveCatalog.mjs";
+import { numberLiveCatalog } from "@/lib/numberLiveCatalog.mjs";
 import { NUMBER_PRODUCTION_TOPIC, reviewedNumberMissionForLesson } from "../../base44/shared/reviewedNumberRelease.mjs";
+import NumberAdventureTrail from "@/components/student/NumberAdventureTrail";
 import { matchingMissionMapChapter } from "@/lib/missionMapNavigation.mjs";
 import { matchesEducationLevel, getStudentEducationLevel } from "@/lib/childUtils";
 import { useStudentData } from "@/hooks/useStudentData";
@@ -264,9 +265,14 @@ export default function StudyPage() {
     void load();return()=>{active=false;};
   },[childToken,studentId,reviewedCatalogVersions]);
 
-  const noteAction = (lesson, fallback) => {
-    const status = kenaliSifarPublishedVersion(lesson) ? zeroStatus : kenaliTenPublishedVersion(lesson) ? tenStatus : kenaliTwentyPublishedVersion(lesson) ? twentyStatus : tulisTwentyPublishedVersion(lesson) ? tulisStatus :
+  const statusForLesson = (lesson) => {
+    if (!lesson) return null;
+    return kenaliSifarPublishedVersion(lesson) ? zeroStatus : kenaliTenPublishedVersion(lesson) ? tenStatus : kenaliTwentyPublishedVersion(lesson) ? twentyStatus : tulisTwentyPublishedVersion(lesson) ? tulisStatus :
       lesson.id==="6b1a093fb3ec8e29c8a217a2"&&comparisonProgress?.key===comparisonKey ? comparisonProgress?.status : reviewedCatalogStatus.studentId===studentId?reviewedCatalogStatus.next?.[lesson.published_version_id]:null;
+  };
+
+  const adventureAction = (lesson, fallback) => {
+    const status = statusForLesson(lesson);
     if (status === "completed") {
       return <span className="flex shrink-0 flex-col items-end gap-1">
         <span className="inline-flex items-center gap-1 rounded-full bg-[#E0F2E5] px-2 py-1 text-xs font-bold text-[#12472E]">
@@ -275,7 +281,7 @@ export default function StudyPage() {
         <span className="text-xs font-semibold text-[#133E30]">Buka semula</span>
       </span>;
     }
-    const label = status === "in_progress" ? "Sambung belajar" : status === "loading" || status === "unknown" ? "Buka Nota" : fallback;
+    const label = status === "in_progress" ? "Sambung Pengembaraan" : status === "loading" || status === "unknown" ? "Buka Pengembaraan" : fallback;
     return <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#133E30] px-3 py-1.5 text-xs font-semibold text-white transition-colors group-hover:bg-[#1B5441]">
       <Play aria-hidden="true" className="size-3 fill-current" />
       <span>{label}</span>
@@ -547,6 +553,21 @@ export default function StudyPage() {
             const singleLesson = topicLessons.length === 1 ? topicLessons[0] : null;
             const hasMultipleSubtopics = topicLessons.length > 1;
 
+            if (topic.id === NUMBER_PRODUCTION_TOPIC && topicLessons.length > 0) {
+              return (
+                <section
+                  key={topic.id}
+                  ref={topic.id === mapChapter ? returnMarker : undefined}
+                  tabIndex={topic.id === mapChapter ? -1 : undefined}
+                  data-map-chapter={topic.id === mapChapter ? "current" : undefined}
+                  className="scroll-mt-24 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700"
+                >
+                  <NumberAdventureTrail lessons={topicLessons} subjectId={selectedSubject.id}
+                    topicId={topic.id} statusForLesson={statusForLesson} />
+                </section>
+              );
+            }
+
             if (hasMultipleSubtopics) {
               return (
                 <motion.div
@@ -571,9 +592,7 @@ export default function StudyPage() {
                         <p className="text-xs text-[#647971] mt-0.5">
                           {topic.form_level || studentLevelDisplay} · {selectedSubject.name} ·{" "}
                           <span className="font-semibold text-[#133E30]">
-                            {topic.id === NUMBER_PRODUCTION_TOPIC
-                              ? `${topicLessons.length} daripada ${NUMBER_LESSON_TOTAL} subtopik tersedia`
-                              : `${topicLessons.length} subtopik diterbitkan`}
+                            {topicLessons.length} hentian tersedia
                           </span>
                         </p>
                       </div>
@@ -596,13 +615,8 @@ export default function StudyPage() {
                             <p className="text-xs sm:text-sm font-semibold text-[#10261F] group-hover:text-[#133E30] truncate">
                               {cleanTitle}
                             </p>
-                            {les.sp_code && (
-                              <p className="text-[11px] font-mono text-[#4B6359] mt-0.5">
-                                SP {les.sp_code}
-                              </p>
-                            )}
                           </div>
-                          {noteAction(les, "Mula Nota")}
+                          {adventureAction(les, "Mulakan Pengembaraan")}
                         </Link>
                       );
                     })}
@@ -640,15 +654,14 @@ export default function StudyPage() {
                       </h3>
                       <p className="text-xs text-[#647971] mt-0.5">
                         {topic.form_level || studentLevelDisplay} · {selectedSubject.name}
-                        {singleLesson?.sp_code ? ` · SP ${singleLesson.sp_code}` : ""}
                       </p>
                     </div>
                   </div>
 
-                  {kenaliSifarPublishedVersion(singleLesson) ? noteAction(singleLesson, "Mula Bab") : (
+                  {kenaliSifarPublishedVersion(singleLesson) ? adventureAction(singleLesson, "Mulakan Pengembaraan") : (
                   <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#133E30] group-hover:bg-[#1B5441] text-white font-semibold text-xs shrink-0 whitespace-nowrap transition-colors">
                     <Play className="w-3 h-3 fill-current" />
-                    <span>Mula Bab</span>
+                    <span>Teroka Bab</span>
                   </span>
                   )}
                 </Link>

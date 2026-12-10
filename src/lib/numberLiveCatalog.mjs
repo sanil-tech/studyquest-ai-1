@@ -2,12 +2,26 @@ import { NUMBER_CHAPTER, NUMBER_REVIEW } from "./numberChapterReview.mjs";
 import { NUMBER_PRODUCTION_TOPIC } from "../../base44/shared/reviewedNumberRelease.mjs";
 
 const titleFor = (name) => `${NUMBER_CHAPTER} — ${name}`;
-const names = Object.keys(NUMBER_REVIEW).filter((name) => name !== "Selesaikan");
-export const NUMBER_LESSON_TOTAL = names.length;
+// Matematik Tahun 1 SK, Jilid 1 (DBP, 2016), kandungan Bab 1.
+// Cerdas Ria, Projek Saya and Selesaikan are not published lesson stops.
+export const NUMBER_TEXTBOOK_STOPS = Object.freeze([
+  "Banyak dan Sedikit", "Kenali 1 hingga 10", "Kenali Sifar", "Tulis 0 hingga 10", "Kombinasi Nombor",
+  "Kenali 11 hingga 20", "Tulis 11 hingga 20", "Kenali 21 hingga 100", "Kenali Nilai Tempat dan Nilai Digit",
+  "Lebih atau Kurang", "Susunan Nombor", "Pola Nombor", "Kenali Anggaran", "Kenali Bundar",
+]);
+export const NUMBER_LESSON_TOTAL = NUMBER_TEXTBOOK_STOPS.length;
+
+export function numberTextbookStop(lesson) {
+  const title = String(lesson?.topic_name || "");
+  const prefix = NUMBER_CHAPTER + " — ";
+  const name = title.startsWith(prefix) ? title.slice(prefix.length) : title;
+  const index = NUMBER_TEXTBOOK_STOPS.indexOf(name);
+  return index < 0 ? null : { name, stop: index + 1 };
+}
 
 // A chapter shell, draft or duplicate does not count as a released subtopic.
 export function numberLiveCatalog(lessons) {
-  return names.flatMap((name) => {
+  return NUMBER_TEXTBOOK_STOPS.flatMap((name) => {
     const matches = (lessons || []).filter((lesson) =>
       lesson?.topic_id === NUMBER_PRODUCTION_TOPIC &&
       lesson.topic_name === titleFor(name) &&
