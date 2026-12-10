@@ -1,3 +1,4 @@
+import SubtopicRewardNotice from "./SubtopicRewardNotice";
 import React,{useMemo,useState} from "react";
 import ReviewNarration,{ReviewNarrationSwitch} from "./ReviewNarration";
 import {ReviewNarrationContext} from "@/lib/reviewNarrationContext";
@@ -23,11 +24,11 @@ function CompareFinish({onMap,onBonus}){
   {onBonus&&<button className={neutral} type="button" onClick={onBonus}>Cuba soalan bonus</button>}</div>
  </section>;
 }
-export default function BanyakSedikitStudent({release,onMap,onCoreComplete,onReviewComplete}){
+export default function BanyakSedikitStudent({release,onMap,onCoreComplete,onBonusComplete,onReviewComplete}){
  const [enabled,setEnabled]=useState(true);
  const ctx=useMemo(()=>({enabled,toggle:()=>setEnabled(v=>!v),urls:Object.fromEntries(Object.entries(release.clips).map(([k,v])=>[k,v.url]))}),[enabled,release]);
  const lesson=useMemo(()=>findCuratedMathYear1Lesson({subtopic:release.name}),[release.name]);
- return <ReviewNarrationContext.Provider value={ctx}><CompareJourney lesson={lesson} title={release.name} onMap={onMap} onCoreComplete={onCoreComplete} onReviewComplete={onReviewComplete}/></ReviewNarrationContext.Provider>;
+ return <ReviewNarrationContext.Provider value={ctx}><CompareJourney lesson={lesson} title={release.name} onMap={onMap} onCoreComplete={onCoreComplete} onBonusComplete={onBonusComplete} onReviewComplete={onReviewComplete}/></ReviewNarrationContext.Provider>;
 }
 const button="min-h-11 max-w-full rounded-xl bg-teal-900 px-4 py-2 text-base font-bold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";
 const neutral="min-h-11 max-w-full rounded-xl border border-teal-700 bg-white px-4 py-2 text-base font-semibold text-teal-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-70";
@@ -35,23 +36,23 @@ const card="min-w-0 space-y-4 break-words rounded-2xl border border-emerald-200 
 function MobileVisual({visual}){
  return visual?<div className="mx-auto w-full min-w-0 max-w-xl overflow-x-auto"><MathVisualDiagram visual={visual}/></div>:null;
 }
-function CompareJourney({lesson,title,onMap,onCoreComplete,onReviewComplete}){
+function CompareJourney({lesson,title,onMap,onCoreComplete,onBonusComplete,onReviewComplete}){
  const kind="compare";
  const [stage,setStage]=useState(0),[furthest,setFurthest]=useState(0),[sample,setSample]=useState(0),[choice,setChoice]=useState(""),[reveal,setReveal]=useState(false),[index,setIndex]=useState(0),[offer,setOffer]=useState(false),[done,setDone]=useState(false);
+ const [reward,setReward]=useState(null);
  const [savedAnswers,setSavedAnswers]=useState([]);
  const [saving,setSaving]=useState(false),[saveError,setSaveError]=useState("");
  async function advance(){
    if(saving)return;
    setWaitingAudio(false);
-   if(index<5){
-     const answers=[...savedAnswers.slice(0,index),q.choices.indexOf(choice)];
-     if(index===4&&onCoreComplete){
-       setSaving(true);setSaveError("");
-       try{await onCoreComplete(answers);}catch{setSaveError("Kemajuan belum disimpan. Tekan butang untuk cuba lagi.");return;}
-       finally{setSaving(false);}
-     }
-     setSavedAnswers(answers);
+   const answers=[...savedAnswers.slice(0,index),q.choices.indexOf(choice)];
+   const submit=index===4?onCoreComplete:index===9?onBonusComplete:null;
+   if(submit){
+     setSaving(true);setSaveError("");
+     try{setReward(await submit(answers.slice(index-4,index+1)));}catch{setSaveError("Ganjaran belum disimpan. Tekan butang untuk cuba lagi.");return;}
+     finally{setSaving(false);}
    }
+   setSavedAnswers(answers);
    if(index===4){setOffer(true);return;}
    if(index===9){setDone(true);onReviewComplete?.();return;}
    setChoice("");setIndex(i=>i+1);
@@ -75,6 +76,7 @@ function CompareJourney({lesson,title,onMap,onCoreComplete,onReviewComplete}){
  return <section aria-label={"Pengembaraan "+title} className="mx-auto w-full max-w-2xl min-w-0 space-y-4 text-teal-950">
   <h2 className="break-words text-2xl font-extrabold">{title}</h2>
   <SukuTrail stage={stage} furthest={furthest} complete={done||offer||index>=5} onGoTo={done||offer||index>=5?undefined:go}/>
+  <SubtopicRewardNotice reward={reward}/>
   <ReviewNarrationSwitch/><ReviewNarration slot={slot} waiting={waitingAudio}/>
   {done?<CompareFinish onMap={onMap}/>:<>
   {stage===0&&<div className={card}>

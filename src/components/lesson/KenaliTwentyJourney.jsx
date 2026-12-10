@@ -1,3 +1,4 @@
+import SubtopicRewardNotice from "./SubtopicRewardNotice";
 import React, { useEffect, useRef, useState } from "react";
 import { markTwenty } from "../../../base44/shared/kenaliTwentyLearning.mjs";
 import KenaliTwentyStory from "./KenaliTwentyStory";
@@ -51,19 +52,21 @@ function FlashCard({model,picked,onMark,revealed,onReveal}) {
   </div>;
 }
 
-export default function KenaliTwentyJourney({lesson, preview=true, onCoreComplete}) {
+export default function KenaliTwentyJourney({lesson, preview=true, onCoreComplete, onBonusComplete}) {
   const get=t=>lesson.blocks.find(b=>b.block_type===t)?.content||{};
   const guide=get("CONCEPT_CPA").examples.filter(m=>m.number===13||m.number===20), practice=get("INTERACTIVE_PRACTICE").examples;
   const bank=get("KNOWLEDGE_CHECK").questions, flash=get("KEY_TAKEAWAY").models;
   const bridge=get("INTERACTIVE_PRACTICE").bridge;
   const [stage,S]=useState(-1), [index,I]=useState(0), [picked,P]=useState([]), [choice,C]=useState(null), [revealed,R]=useState(false), [finished,F]=useState(false);
   const voice=useTwentyVoice(lesson);
+  const [reward,setReward]=useState(null),[bonusError,setBonusError]=useState("");
+  const bonusAnswers=useRef([]);
   const coreAnswers=useRef([]), saving=useRef(false);
   const [saveState,setSaveState]=useState("idle");
   const saveCore=async()=>{
     if(!onCoreComplete||saving.current||saveState==="done")return;
     saving.current=true;setSaveState("saving");
-    try {await onCoreComplete([...coreAnswers.current]);setSaveState("done");}
+    try {setReward(await onCoreComplete([...coreAnswers.current]));setSaveState("done");}
     catch {setSaveState("error");}
     finally {saving.current=false;}
   };
@@ -85,7 +88,13 @@ export default function KenaliTwentyJourney({lesson, preview=true, onCoreComplet
     else if(n===current.number)voice.play("check");
   };
   const finish=()=>{F(true);voice.play("finish")};
-  const nextQ=()=>{
+  const nextQ=async ()=>{
+    if(index===9&&onBonusComplete){
+      if(saving.current)return;
+      saving.current=true;setBonusError("");
+      try{setReward(await onBonusComplete(bonusAnswers.current.slice(0,5)));}catch(e){setBonusError(e.message);return;}
+      finally{saving.current=false;}
+    }
     C(null);
     if(index===9){finish();return}
     if(index===4) void saveCore();
@@ -93,6 +102,8 @@ export default function KenaliTwentyJourney({lesson, preview=true, onCoreComplet
     voice.play(index===4?"bonus":"question-"+(index+1));
   };
   return <section aria-label={preview?"Pratonton Kenali 11 hingga 20":"Kenali 11 hingga 20"} className="space-y-4 rounded-2xl border border-teal-100 bg-white p-4 text-slate-950 sm:p-6">
+    <SubtopicRewardNotice reward={reward}/>
+    {bonusError&&<p role="alert">{bonusError}</p>}
     <audio ref={voice.player} preload="none" onError={voice.mediaError}/>
     <p className="text-sm font-bold uppercase text-teal-800">Kenali 11 hingga 20 · Suku Penyu</p>
     <h2 ref={heading} tabIndex={-1} className="text-2xl font-extrabold">{stage<0?"Jom susun guli!":ZERO_STAGES[stageTrail[stage]]}</h2>
@@ -144,13 +155,13 @@ export default function KenaliTwentyJourney({lesson, preview=true, onCoreComplet
     </>}
     {stage===5&&(finished?<div role="status"><h3 className="text-xl font-bold">Pengembaraan selesai!</h3><p>{copy.finish}</p></div>:index===5&&!revealed?<><h3 className="text-lg font-bold">Lima latihan selesai!</h3>
       <p>{copy.bonus}</p>
-      <div className="flex flex-wrap gap-2">{button("Cuba 5 soalan pilihan",()=>{R(true);voice.play("question-5")})}{button("Tamat pengembaraan",finish)}</div></>:q&&<>
+      <div className="flex flex-wrap gap-2">{button("Cuba 5 soalan pilihan",()=>{R(true);voice.play("question-5")},!!onCoreComplete&&saveState!=="done")}{button("Tamat pengembaraan",finish)}</div></>:q&&<>
       <p>{index<5?"Latihan":"Pilihan"} · Soalan {1+index%5} / 5</p><h3 className="text-xl font-bold">{twentyQuizPrompt[q.skill]||q.stem}</h3>
       {q.cue&&<p className="text-3xl font-extrabold">{q.cue}</p>}
       {q.visual&&<Trays groups={q.visual} challenge/>}
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">{q.options.map((v,i)=><button key={v} type="button" className={optStyle} disabled={choice===q.correct_index} onClick={()=>{
         C(i);const correct=i===q.correct_index;
-        if(correct&&index<5)coreAnswers.current[index]=i;
+        if(correct){if(index<5)coreAnswers.current[index]=i;else bonusAnswers.current[index-5]=i;}
         const auto=correct&&index!==4&&index!==9&&!!voice.urls["question-"+(index+1)];
         voice.play((correct?"answer-":"hint-")+index,{next:auto?nextQ:undefined});
       }}>{v}</button>)}</div>

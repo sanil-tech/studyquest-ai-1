@@ -57,7 +57,7 @@ Deno.serve(async (req: Request) => {
     const draft = readTwentyJourney(blocks.sort((a:any,b:any)=>a.order_number-b.order_number));
     const questions = draft?.blocks.find((b:any)=>b.block_type==="KNOWLEDGE_CHECK")?.content?.questions;
     if (!Array.isArray(questions) || questions.length !== 10 ||
-        !questions.slice(input.mode==="bonus"?5:0, input.mode==="bonus"?10:5).every((q: any, i: number) => q.round === (input.mode==="bonus"?"bonus":"core") &&
+        !questions.slice(input.mode==="bonus"?5:0, input.mode==="bonus"?10:5).every((q: any, i: number) => q.round === (input.mode==="bonus"?"practice":"core") &&
           Number.isInteger(q.correct_index) && q.correct_index === input.answers[i])) {
       return json({success:false, error:input.mode==="bonus"?"Lengkapkan kelima-lima soalan bonus dahulu.":"Lengkapkan kelima-lima soalan teras dahulu."}, 422);
     }

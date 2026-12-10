@@ -60,7 +60,7 @@ Deno.serve(async (req: Request) => {
     const questions = studioBlockContent(checks[0]).questions;
     if (story.length !== 1 || studioBlockContent(story[0]).ten_revision !== TEN_REVISION ||
         checks.length !== 1 || !Array.isArray(questions) || questions.length !== 10 ||
-        !questions.slice(input.mode==="bonus"?5:0, input.mode==="bonus"?10:5).every((q: any, i: number) => q.round === (input.mode==="bonus"?"bonus":"core") &&
+        !questions.slice(input.mode==="bonus"?5:0, input.mode==="bonus"?10:5).every((q: any, i: number) => q.round === (input.mode==="bonus"?"practice":"core") &&
           Number.isInteger(q.correct_index) && q.correct_index === input.answers[i])) {
       return json({success:false, error:input.mode==="bonus"?"Lengkapkan kelima-lima soalan bonus dahulu.":"Lengkapkan kelima-lima soalan teras dahulu."}, 422);
     }

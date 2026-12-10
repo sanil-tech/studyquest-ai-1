@@ -1,3 +1,4 @@
+import SubtopicRewardNotice from "./SubtopicRewardNotice";
 import {useMemo,useRef,useState} from "react";
 import {ReviewNarrationContext} from "@/lib/reviewNarrationContext";
 import {ReviewNumberProgress} from "@/lib/reviewNumberProgress";
@@ -7,7 +8,7 @@ import {findCuratedMathYear1Lesson} from "@/data/kssr/matematikTahun1";
 import {MISSION_SUCCESS_CLIP} from "../../../base44/shared/numberMissionSuccess.mjs";
 const finalActivity=new Set(["round","pattern","estimate"]);
 
-export default function ReviewedNumberStudent({release,onMap,onCoreComplete,onReviewComplete}){
+export default function ReviewedNumberStudent({release,onMap,onCoreComplete,onBonusComplete,onReviewComplete}){
  const [enabled,setEnabled]=useState(true), [saving,setSaving]=useState(false),[error,setError]=useState("");
  const replies=useRef([]),busy=useRef(false),retry=useRef(null);
  const {mission,name}=release;
@@ -15,17 +16,19 @@ export default function ReviewedNumberStudent({release,onMap,onCoreComplete,onRe
    enabled,toggle:()=>setEnabled(x=>!x),ending:release.ending,
    urls:Object.fromEntries(Object.entries(release.clips).map(([slot,c])=>[slot,c.url]))
  }),[enabled,release]);
- const finish=async next=>{
+ const [reward,setReward]=useState(null);
+ const finish=async (next,bonus=false)=>{
    if(busy.current)return;
    if(!onCoreComplete){next();return;}
-   busy.current=true;retry.current=next;setSaving(true);setError("");
-   try{await onCoreComplete(replies.current.slice(0,5));retry.current=null;next();}
+   busy.current=true;retry.current=()=>finish(next,bonus);setSaving(true);setError("");
+   try{const result=await (bonus?onBonusComplete(replies.current.slice(5,10)):onCoreComplete(replies.current.slice(0,5)));setReward(result);retry.current=null;next();}
    catch{setError("Kemajuan belum disimpan. Cuba simpan semula.");}
    finally{busy.current=false;setSaving(false);}
  };
  const take=(i,value,next)=>{
    if(busy.current)return;
-   if(i<5)replies.current[i]=value;
+   replies.current[i]=value;
+   if(i===9&&onBonusComplete){void finish(()=>{next();onReviewComplete?.()},true);return;}
    if(i===4&&!finalActivity.has(mission)){void finish(next);return;}
    next();
    if(i===9)onReviewComplete?.();
@@ -35,8 +38,9 @@ export default function ReviewedNumberStudent({release,onMap,onCoreComplete,onRe
  const legacy=curated?findCuratedMathYear1Lesson({subtopic:name}):null;
  return <ReviewNumberProgress.Provider value={{take,finish}}>
   <ReviewNarrationContext.Provider value={context}>
+   <SubtopicRewardNotice reward={reward}/>
    {saving&&<p role="status">Menyimpan kemajuan…</p>}
-   {error&&<div role="alert"><p>{error}</p><button type="button" className="rounded-lg border px-3 py-2" onClick={()=>{if(retry.current)void finish(retry.current)}}>Cuba simpan semula</button></div>}
+   {error&&<div role="alert"><p>{error}</p><button type="button" className="rounded-lg border px-3 py-2" onClick={()=>{if(retry.current)void retry.current()}}>Cuba simpan semula</button></div>}
    {Journey?<Journey onMap={onMap} student/>:curated?
       <CuratedNumberJourney student kind={mission} lesson={legacy} title={name} onMap={onMap} trialClips={{[MISSION_SUCCESS_CLIP]:release.ending}}/>:
       <NumberBatchReview student kind={mission} onMap={onMap}/>}
