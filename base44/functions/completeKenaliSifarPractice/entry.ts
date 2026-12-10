@@ -1,18 +1,22 @@
 import { createClientFromRequest } from "npm:@base44/sdk@0.8.40";
 import { verifyChildSessionToken } from "../../shared/authGuard.ts";
+import { finishValidatedSubtopic } from "../../shared/subtopicCompletionReward.mjs";
+import { getPublishedKenaliSifarJourney } from "../../../src/lib/kenaliSifarPublishedJourney.js";
 
 const json = (body: unknown, status = 200) =>
   Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
 const normalize = (s: unknown) => String(s ?? "").trim().toLowerCase().replace(/\s+/g, " ");
 const validId = (s: unknown) => typeof s === "string" && /^[a-z\d_-]{1,80}$/i.test(s);
-const ttlLocks = new Map<string, Promise<unknown>>();
 
 Deno.serve(async (req: Request) => {
   if (req.method !== "POST") return json({ success: false }, 405);
   const input = await req.json().catch(() => null);
-  if (!input || typeof input !== "object" || Object.keys(input).some(k => !["lesson_version_id","child_session_token","mode"].includes(k)) ||
+  if (!input || typeof input !== "object" || Object.keys(input).some(k => !["lesson_version_id","child_session_token","mode","answers"].includes(k)) ||
       !validId(input.lesson_version_id) || !["read","complete"].includes(input.mode) ||
-      typeof input.child_session_token !== "string" || input.child_session_token.length > 1024) {
+      typeof input.child_session_token !== "string" || input.child_session_token.length > 1024 ||
+      (input.mode === "read" && input.answers !== undefined) ||
+      (input.mode === "complete" && (!Array.isArray(input.answers) || input.answers.length !== 5 ||
+        input.answers.some((answer: unknown) => typeof answer !== "number" || !Number.isInteger(answer) || answer < 0 || answer > 15)))) {
     return json({ success: false, error: "Permintaan kemajuan tidak sah." }, 400);
   }
   // Do not authorize new writes on the historical public/default signing fallback.
@@ -48,24 +52,15 @@ Deno.serve(async (req: Request) => {
       return json({success:true, completed:rows.some((r: any)=>r.completion_status==="completed")});
     }
 
-    // Serialize repeat submissions for this pupil and lesson within this worker.
-    const key = session.sub + ":" + lesson.id;
-    const prev = ttlLocks.get(key) || Promise.resolve();
-    const task = prev.catch(() => {}).then(async () => {
-      const rows = await findRows();
-      if (rows.some((r: any)=>r.completion_status==="completed")) return;
-      const patch = { completion_status:"completed", completed_at:new Date().toISOString() };
-      const updated = rows[0] ? await db.LessonProgress.update(rows[0].id,patch) :
-        await db.LessonProgress.create({ student_id:session.sub,lesson_id:lesson.id,sp_code:"1.2.1",...patch });
-      if (!updated?.id) throw Error("Kemajuan tidak disahkan.");
-    });
-    ttlLocks.set(key, task);
-    try {
-      await task;
-    } finally {
-      if (ttlLocks.get(key) === task) ttlLocks.delete(key);
+    const blocks = await db.LessonBlock.filter({ lesson_version_id: version.id, status: "published" });
+    const journey = getPublishedKenaliSifarJourney({ lesson_version_id: version.id, blocks });
+    if (!journey || journey.coreQuestions.length !== 5 ||
+      !journey.coreQuestions.every((q: any, i: number) => q.correct === input.answers[i])) {
+      return json({ success: false, error: "Lengkapkan kelima-lima soalan teras dahulu." }, 422);
     }
-    return json({ success:true, completed:true });
+    return json(await finishValidatedSubtopic({
+      db, studentId: session.sub, lessonId: lesson.id, sp: version.sp_code, title: lesson.topic_name,
+    }));
   } catch {
     return json({ success:false, error:"Kemajuan belum disimpan. Sila cuba lagi." }, 503);
   }

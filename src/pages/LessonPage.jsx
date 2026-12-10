@@ -618,9 +618,10 @@ export default function LessonPage() {
                 child_session_token: childToken,
                 lesson_version_id: v2LessonData.lesson_version_id,
                 mode: "complete",
+                answers: result.verifiedCoreAnswers,
               });
               if (data?.success !== true || data?.completed !== true) throw new Error(data?.error || "Kemajuan belum disimpan.");
-              return;
+              return data.reward;
             }
             if (!isPreviewMode) {
               const studentId = await getActiveStudentId();

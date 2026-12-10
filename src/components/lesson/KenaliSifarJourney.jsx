@@ -419,6 +419,8 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
   const quizHeadingRef = useRef(null);
   const cardConfetti = useRef(null);
   const [answers, setAnswers] = useState({});
+  const solvedCore = useRef({});
+  const [claimedReward, setClaimedReward] = useState(null);
   const [results, setResults] = useState({});
   const [finished, setFinished] = useState(false);
   const [finishError, setFinishError] = useState(false);
@@ -707,7 +709,10 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
     if (quizSolved.current || score !== undefined || finishedRef.current) return;
     const correct = index === question.correct;
     if (coreIntroPending) setCoreIntroDone(true);
-    if (correct) quizSolved.current = true;
+    if (correct) {
+      quizSolved.current = true;
+      if (round === "core") solvedCore.current[question.id] = index;
+    }
     setAnswers(prev => recordZeroFirstAnswer(prev, question.id, index));
     setQuizChoice(index);
     const savedFeedback = published && manifest?.["quiz-" + question.sourceIndex + "-feedback"]
@@ -766,7 +771,10 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
     finishedRef.current = true;
     setFinishError(false);
     try {
-      await onLessonComplete?.(result);
+      const verifiedCoreAnswers = (published?.coreQuestions || ZERO_CORE_QUESTIONS)
+        .map(q => solvedCore.current[q.id]);
+      const reward = await onLessonComplete?.({ ...result, verifiedCoreAnswers });
+      setClaimedReward(reward ?? null);
       setFinished(true);
     } catch {
       finishedRef.current = false;
@@ -1027,7 +1035,12 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
           </div>
         </section>}
         {finishError && <p role="alert">Belum dapat menamatkan pengembaraan. Cuba lagi.</p>}
-        {finished && <p role="status" className={card + " flex gap-2 text-[#0F5132]"}><Sparkles className="size-5 shrink-0" /> Tahniah, {studentName}! Pengembaraan selesai.</p>}
+        {finished && <p role="status" className={card + " flex gap-2 text-[#0F5132]"}>
+          <Sparkles className="size-5 shrink-0" />
+          <span>Tahniah, {studentName}! Pengembaraan selesai.
+          {claimedReward?.status === "awarded" && <strong> +{claimedReward.xp} XP · +{claimedReward.coins} syiling</strong>}
+          {claimedReward?.status === "pending_review" && <> Kemajuan disimpan. Ganjaran belum disahkan.</>}</span>
+        </p>}
       </>}
 
       <footer className="space-y-2 pb-3">
