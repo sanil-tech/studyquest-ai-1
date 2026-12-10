@@ -259,6 +259,30 @@ export default function LessonPage() {
 
   // Resolve student context
   const { user: currentUser } = useAuth();
+  const [completedComparisonReview,setCompletedComparisonReview]=useState(null);
+  const [comparisonPublishState,setComparisonPublishState]=useState(null);
+  const comparisonVersionId=numberRelease?.mission==="compare"?v2LessonData?.lesson_version_id:null;
+  const canPublishComparison=isDraftPreview&&!isPublishedPreview&&packageData?.lesson?.status==="draft"&&
+    comparisonVersionId===previewVersionId&&Boolean(comparisonVersionId)&&
+    (currentUser?.role==="admin"||currentUser?.app_role==="admin");
+  const publishReviewedComparison=async()=>{
+    if(!canPublishComparison||completedComparisonReview!==comparisonVersionId||comparisonPublishState?.pending)return;
+    setComparisonPublishState({pending:true,version:comparisonVersionId});
+    try{
+      const actor=await base44.auth.me();
+      if(!actor?.id||!(actor.role==="admin"||actor.app_role==="admin"))throw new Error("Sesi pentadbir diperlukan.");
+      await base44.entities.LessonVersion.update(comparisonVersionId,{
+        preview_status:"APPROVED",preview_checklist_completed:true,review_status:"approved",
+        previewed_by:actor.id,previewed_at:new Date().toISOString(),
+      });
+      const {data}=await base44.functions.invoke("publishLessonVersion",{lesson_version_id:comparisonVersionId});
+      if(data?.success!==true)throw new Error(data?.error||"Versi belum diterbitkan.");
+      setComparisonPublishState({done:true,version:comparisonVersionId});
+    }catch(e){
+      const details=e?.response?.data;
+      setComparisonPublishState({error:[details?.error||e?.message,...(details?.missing??[])].filter(Boolean).join(" "),version:comparisonVersionId});
+    }
+  };
   const studentData = useMemo(() => {
     let cachedChild = null;
     try {
@@ -514,8 +538,16 @@ export default function LessonPage() {
               </div>
             )}
           </div>
+          {canPublishComparison&&<aside className="m-4 rounded-xl border border-amber-200 bg-amber-50 p-4" aria-label="Semakan penerbitan pentadbir">
+            <p className="font-semibold">Pratonton draf Banyak dan Sedikit</p>
+            <p className="text-sm">Semak gambar, dengar audio dan lengkapkan lima soalan teras serta lima bonus sebelum meluluskan versi ini.</p>
+            {completedComparisonReview===comparisonVersionId&&<button type="button" className="mt-2 rounded-lg bg-emerald-900 px-3 py-2 text-white" disabled={comparisonPublishState?.pending||comparisonPublishState?.done} onClick={publishReviewedComparison}>Luluskan dan terbitkan versi ini</button>}
+            {comparisonPublishState?.version===comparisonVersionId&&comparisonPublishState?.error&&<p role="alert">{comparisonPublishState.error}</p>}
+            {comparisonPublishState?.version===comparisonVersionId&&comparisonPublishState?.done&&<p role="status">Versi ini diterbitkan kepada murid.</p>}
+          </aside>}
           {numberRelease?.mission==="compare" ? (
             <BanyakSedikitStudent key={v2LessonData.lesson_version_id} release={numberRelease} onMap={backToMissionMap}
+              onReviewComplete={canPublishComparison?()=>setCompletedComparisonReview(comparisonVersionId):undefined}
               onCoreComplete={isPreviewMode?undefined:async answers=>{
                 const childToken=getChildSessionToken();
                 if(!childToken)throw new Error("Log masuk melalui Portal Murid untuk menyimpan kemajuan.");

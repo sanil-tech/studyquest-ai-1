@@ -23,11 +23,11 @@ function CompareFinish({onMap,onBonus}){
   {onBonus&&<button className={neutral} type="button" onClick={onBonus}>Cuba soalan bonus</button>}</div>
  </section>;
 }
-export default function BanyakSedikitStudent({release,onMap,onCoreComplete}){
+export default function BanyakSedikitStudent({release,onMap,onCoreComplete,onReviewComplete}){
  const [enabled,setEnabled]=useState(true);
  const ctx=useMemo(()=>({enabled,toggle:()=>setEnabled(v=>!v),urls:Object.fromEntries(Object.entries(release.clips).map(([k,v])=>[k,v.url]))}),[enabled,release]);
  const lesson=useMemo(()=>findCuratedMathYear1Lesson({subtopic:release.name}),[release.name]);
- return <ReviewNarrationContext.Provider value={ctx}><CompareJourney lesson={lesson} title={release.name} onMap={onMap} onCoreComplete={onCoreComplete}/></ReviewNarrationContext.Provider>;
+ return <ReviewNarrationContext.Provider value={ctx}><CompareJourney lesson={lesson} title={release.name} onMap={onMap} onCoreComplete={onCoreComplete} onReviewComplete={onReviewComplete}/></ReviewNarrationContext.Provider>;
 }
 const button="min-h-11 max-w-full rounded-xl bg-teal-900 px-4 py-2 text-base font-bold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";
 const neutral="min-h-11 max-w-full rounded-xl border border-teal-700 bg-white px-4 py-2 text-base font-semibold text-teal-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-70";
@@ -35,7 +35,7 @@ const card="min-w-0 space-y-4 break-words rounded-2xl border border-emerald-200 
 function MobileVisual({visual}){
  return visual?<div className="mx-auto w-full min-w-0 max-w-xl overflow-x-auto"><MathVisualDiagram visual={visual}/></div>:null;
 }
-function CompareJourney({lesson,title,onMap,onCoreComplete}){
+function CompareJourney({lesson,title,onMap,onCoreComplete,onReviewComplete}){
  const kind="compare";
  const [stage,setStage]=useState(0),[furthest,setFurthest]=useState(0),[sample,setSample]=useState(0),[choice,setChoice]=useState(""),[reveal,setReveal]=useState(false),[index,setIndex]=useState(0),[offer,setOffer]=useState(false),[done,setDone]=useState(false);
  const [savedAnswers,setSavedAnswers]=useState([]);
@@ -53,7 +53,7 @@ function CompareJourney({lesson,title,onMap,onCoreComplete}){
      setSavedAnswers(answers);
    }
    if(index===4){setOffer(true);return;}
-   if(index===9){setDone(true);return;}
+   if(index===9){setDone(true);onReviewComplete?.();return;}
    setChoice("");setIndex(i=>i+1);
  }
  const celebration=useDraftPracticeCelebration(stage===4&&!done?(!offer?index:null):null);
