@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { base44 } from "@/api/base44Client";
+import { familyPortal, onPortalRefresh } from "@/lib/familyPortal";
 import { Bell, BookOpen, Coins, Gift, Check, X, Clock } from "lucide-react";
 import { motion } from "framer-motion";
 import moment from "moment";
@@ -28,25 +28,20 @@ export default function NotificationsPage() {
 
   useEffect(() => {
     let cancelled = false;
+    const studentId = isChildMode ? selectedChildProfile?.id : user?.app_role === "student" ? user.id : null;
+    const scope = studentId ? { viewer: "student", student_id: studentId } : {};
+    setLoading(true);
+    setNotifications([]);
     const load = async () => {
-      setLoading(true);
-      setFailed(false);
-      setNotifications([]);
       try {
-        const activeUser = user || (await base44.auth.me().catch(() => null));
-        const targetId = isChildMode && selectedChildProfile?.id ? selectedChildProfile.id : activeUser?.id;
-        if (!targetId) {
-          setNotifications([]);
-          return;
-        }
-        const notifs = await base44.entities.Notification.filter({ user_id: targetId }, "-created_date", 50);
+        const { notifications: rows } = await familyPortal("inbox", scope);
         if (cancelled) return;
-        setNotifications(notifs || []);
-        const unread = (notifs || []).filter((n) => !n.read);
-        if (unread.length > 0) {
-          await Promise.all(
-            unread.map((n) => base44.entities.Notification.update(n.id, { read: true }).catch(() => {}))
-          );
+        setFailed(false);
+        setNotifications(rows);
+        const ids = rows.filter(n => !n.read).map(n => n.id);
+        if (ids.length) {
+          await familyPortal("read", { ...scope, ids });
+          if (!cancelled) window.dispatchEvent(new Event("studyquest-inbox-changed"));
         }
       } catch {
         if (!cancelled) setFailed(true);
@@ -55,8 +50,9 @@ export default function NotificationsPage() {
       }
     };
     void load();
-    return () => { cancelled = true; };
-  }, [user, isChildMode, selectedChildProfile?.id, reload]);
+    const unsubscribe = onPortalRefresh(load);
+    return () => { cancelled = true; unsubscribe(); };
+  }, [user?.id, user?.app_role, isChildMode, selectedChildProfile?.id, reload]);
 
   if (loading) {
     return (
@@ -100,7 +96,7 @@ export default function NotificationsPage() {
         <p className="text-sm text-[#586D65] mt-1">Kemas kini aktiviti kuiz, ganjaran, dan kemajuan pembelajaran.</p>
       </div>
 
-      {notifications.length === 0 ? (
+      {failed ? <div role="alert" className="rounded-xl border p-4"><p>Notifikasi belum dapat dimuatkan.</p><button type="button" className="mt-2 min-h-11 underline" onClick={() => setReload(v => v + 1)}>Cuba lagi</button></div> : notifications.length === 0 ? (
         <div className="bg-white border border-[#DEE3D8] rounded-2xl text-center py-12 px-4">
           <Bell className="w-10 h-10 text-[#586D65] mx-auto mb-3" />
           <p className="text-sm font-medium text-[#586D65]">Tiada notifikasi buat masa ini.</p>

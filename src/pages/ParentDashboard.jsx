@@ -1,3 +1,4 @@
+import { familyPortal, onPortalRefresh } from "@/lib/familyPortal";
 import React, { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight, BookOpen, CheckSquare, Clock, Compass, Gift, Lightbulb, Lock, UserPlus, Users } from "lucide-react";
@@ -70,8 +71,10 @@ export default function ParentDashboard() {
 
   useEffect(() => {
     let stopped = false;
-    void fetchChildren(() => stopped);
-    return () => { stopped = true; };
+    const refresh = () => fetchChildren(() => stopped);
+    void refresh();
+    const unsubscribe = onPortalRefresh(refresh);
+    return () => { stopped = true; unsubscribe(); };
   }, [fetchChildren]);
 
   useEffect(() => {
@@ -79,7 +82,7 @@ export default function ParentDashboard() {
     let stopped = false;
     setPreview(null);
     const currentId = selectedId;
-    base44.functions.invoke("getStudentDashboardPackage", { student_id: currentId })
+    const refresh = () => base44.functions.invoke("getStudentDashboardPackage", { student_id: currentId })
       .then(response => {
         const result = response?.data ?? response;
         if (result?.success !== true || result.user?.id !== currentId) throw new Error("report unavailable");
@@ -91,19 +94,18 @@ export default function ParentDashboard() {
         if (!stopped) setPreview({ id: currentId, state: "ready", recent: activity[0] });
       })
       .catch(() => { if (!stopped) setPreview({ id: currentId, state: "error" }); });
-    return () => { stopped = true; };
+    void refresh();
+    const unsubscribe = onPortalRefresh(refresh);
+    return () => { stopped = true; unsubscribe(); };
   }, [selectedId]);
 
   useEffect(() => {
     let stopped = false;
     setHasPending(false);
     if (load === "ready" && children.length) {
-      Promise.all(children.map(child => base44.entities.RewardRequest
-        .filter({ student_id: child.id, status: "pending" }, "-created_date", 1)
-        .catch(() => [])))
-        .then(rows => {
-          if (!stopped) setHasPending(rows.some(list => Array.isArray(list) && list.length > 0));
-        });
+      familyPortal("list").then(({ requests }) => {
+        if (!stopped) setHasPending(requests.some(r => r.status === "pending"));
+      }).catch(() => {});
     }
     return () => { stopped = true; };
   }, [children, load]);

@@ -1,12 +1,11 @@
 import React, { useState, useEffect, useCallback } from "react";
-import { base44 } from "@/api/base44Client";
+import { familyPortal, onPortalRefresh } from "@/lib/familyPortal";
 import { ArrowRight, Check, X, Coins, Clock, Loader2, ClipboardCheck, AlertCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/components/ui/use-toast";
 import { Link } from "react-router-dom";
-import { base44RecordTime, malaysiaRecordDateTime } from "@/lib/recordTime.mjs";
-import { loadChildrenWithStats, getChildDisplayName } from "@/lib/childUtils";
+import { malaysiaRecordDateTime } from "@/lib/recordTime.mjs";
 
 export default function ParentApprovals() {
   const [requests, setRequests] = useState([]);
@@ -22,110 +21,34 @@ export default function ParentApprovals() {
     setLoadWarning("");
     setLoading(true);
     try {
-      let partial = false;
-      // Load all linked children using the multi-strategy utility
-      const kids = await loadChildrenWithStats();
-
-      if (kids.length > 0) {
-        const requestsArrays = await Promise.all(
-          kids.map(async (child) => {
-            try {
-              const friendlyName = getChildDisplayName(child);
-              const reqs = await base44.entities.RewardRequest.filter({ student_id: child.id }, "-created_date", 20);
-              
-              return reqs.map(r => ({
-                ...r,
-                _student_name: friendlyName
-              }));
-            } catch (err) {
-              console.error("Gagal memuatkan sebahagian permintaan ganjaran:", err);
-              partial = true;
-              return [];
-            }
-          })
-        );
-        
-        const allReqs = requestsArrays.flat();
-        allReqs.sort((a, b) => (base44RecordTime(b.created_date) ?? 0) - (base44RecordTime(a.created_date) ?? 0));
-        setRequests(allReqs);
-        if (partial) setLoadWarning("Sebahagian permintaan tidak dapat dimuatkan. Cuba muat semula.");
-      } else {
-        setRequests([]);
-      }
-    } catch (err) {
-      console.error("Ralat memuatkan log kelulusan:", err);
+      const { requests } = await familyPortal("list");
+      setRequests(requests);
+    } catch {
       setLoadWarning("Permintaan tidak dapat dimuatkan. Cuba muat semula.");
     } finally {
       setLoading(false);
     }
   }, []);
 
-  useEffect(() => { 
-    loadData(); 
+  useEffect(() => {
+    void loadData();
+    return onPortalRefresh(loadData);
   }, [loadData]);
 
-  // Mengendalikan keputusan ibu bapa (lulus atau tolak)
   const handleDecision = async (req, decision) => {
-    if (!req || req.status !== "pending") return;
+    if (!req || req.status !== "pending" || processing !== null) return;
     setProcessing(req.id);
     try {
-      if (decision === "approved") {
-        const wallets = await base44.entities.Wallet.filter({ student_id: req.student_id });
-        const walletBalance = wallets?.[0]?.balance || 0;
-        if (wallets.length > 0 && walletBalance < req.coin_cost) {
-          toast({
-            title: "Baki Syiling Tidak Mencukupi",
-            description: `Baki semasa ${req._student_name || "pelajar"} (${walletBalance}) kurang daripada ${req.coin_cost} syiling.`,
-            variant: "destructive"
-          });
-          setProcessing(null);
-          return;
-        }
-        if (wallets.length > 0) {
-          const newBalance = Math.max(0, walletBalance - req.coin_cost);
-          await base44.entities.Wallet.update(wallets[0].id, { balance: newBalance });
-        }
-
-        await base44.entities.CoinTransaction.create({
-          student_id: req.student_id,
-          type: "spend",
-          amount: req.coin_cost,
-          reason: `Ganjaran diluluskan: ${req.reward_title}`,
-          reference_id: req.id,
-        });
-      }
-
-      await base44.entities.RewardRequest.update(req.id, {
-        status: decision,
-        parent_response_message: messages[req.id] || "",
-      });
-
-      await base44.entities.Notification.create({
-        user_id: req.student_id,
-        title: decision === "approved" ? "Ganjaran Diluluskan! 🎉" : "Ganjaran Ditolak 📋",
-        message: decision === "approved"
-          ? `Tuntutan anda untuk "${req.reward_title}" telah diluluskan! ${req.coin_cost} koin telah ditolak.`
-          : `Tuntutan anda untuk "${req.reward_title}" telah ditolak.${messages[req.id] ? ` Nota: ${messages[req.id]}` : ""}`,
-        type: decision === "approved" ? "reward_approved" : "reward_rejected",
-        reference_id: req.id,
-      });
-
-      toast({ 
-        title: decision === "approved" ? "Permintaan diluluskan" : "Permintaan ditolak",
-        ...(decision === "approved" ? { description: "Berikan hadiah kepada anak secara berasingan." } : {}),
-        variant: decision === "approved" ? "default" : "destructive"
-      });
-      
+      const result = await familyPortal(decision, { request_id: req.id, note: messages[req.id] || "" });
+      if (result.status !== (decision === "approve" ? "approved" : "rejected")) throw new Error("Keputusan belum disahkan.");
+      toast(decision === "approve"
+        ? { title: "Permintaan diluluskan", description: "Syiling telah ditolak. Berikan hadiah kepada anak secara berasingan." }
+        : { title: "Permintaan ditolak", description: "Tiada syiling ditolak." });
       setMessages(prev => { const copy = { ...prev }; delete copy[req.id]; return copy; });
-      await loadData();
-    } catch (err) {
-      console.error("Ralat pemprosesan transaksi:", err);
-      toast({ 
-        title: "Ralat Transaksi", 
-        description: "Gagal menyimpan keputusan tuntutan.", 
-        variant: "destructive" 
-      });
+    } catch (error) {
+      toast({ title: "Keputusan belum disahkan", description: error.message, variant: "destructive" });
     } finally {
+      await loadData();
       setProcessing(null);
     }
   };
@@ -193,10 +116,10 @@ export default function ParentApprovals() {
                       <Textarea id={`reward-note-${req.id}`} placeholder="Tulis mesej ringkas" value={messages[req.id] || ""} onChange={e => setMessages(m => ({ ...m, [req.id]: e.target.value }))} rows={2} disabled={processing !== null} className="min-h-16 rounded-xl border-[#D9E3DA] bg-[#F8FAF7] text-sm" />
                     </div>
                     <div className="flex flex-wrap gap-2 border-t border-[#E7EDE6] pt-3">
-                      <Button type="button" disabled={processing !== null} onClick={() => handleDecision(req, "approved")} className="min-h-11 flex-1 gap-2 rounded-xl bg-[#1D4C39] hover:bg-[#163D30]">
-                        {processing === req.id ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : <Check className="size-4" aria-hidden="true" />} Luluskan
+                      <Button type="button" disabled={processing !== null} onClick={() => handleDecision(req, "approve")} className="min-h-11 flex-1 gap-2 rounded-xl bg-[#1D4C39] hover:bg-[#163D30]">
+                        {processing === req.id ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : <Check className="size-4" aria-hidden="true" />} {req.family_approval_started ? "Sambung kelulusan" : "Luluskan"}
                       </Button>
-                      <Button type="button" variant="outline" disabled={processing !== null} onClick={() => handleDecision(req, "rejected")} className="min-h-11 flex-1 gap-2 rounded-xl border-[#D9E3DA] text-[#793944]"><X className="size-4" aria-hidden="true" /> Tolak</Button>
+                      <Button type="button" variant="outline" disabled={processing !== null || req.family_approval_started} onClick={() => handleDecision(req, "reject")} className="min-h-11 flex-1 gap-2 rounded-xl border-[#D9E3DA] text-[#793944]"><X className="size-4" aria-hidden="true" /> Tolak</Button>
                     </div>
                   </> : <>
                     {req.parent_response_message && <p className="break-words rounded-xl bg-[#F5F8F3] p-3 text-sm text-[#365449]">{req.parent_response_message}</p>}

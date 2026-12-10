@@ -5,7 +5,8 @@ import { base44 } from "@/api/base44Client";
 import { Button } from "@/components/ui/button";
 import { AlertDialog, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
 import { useToast } from "@/components/ui/use-toast";
-import { getChildDisplayName, getStudentEducationLevel, loadChildrenWithStats } from "@/lib/childUtils";
+import { getChildDisplayName, getStudentEducationLevel } from "@/lib/childUtils";
+import { onPortalRefresh } from "@/lib/familyPortal";
 import { malaysiaRecordDateTime } from "@/lib/recordTime.mjs";
 import { resolveCssAvatar } from "@/lib/avatarSystem";
 import { useViewMode } from "@/lib/ViewModeContext";
@@ -27,7 +28,7 @@ function ChildCard({ child, onDataUpdated }) {
   const grade = getStudentEducationLevel(child) || "Tahun belum ditetapkan";
   const profilePath = `/parent/children/${encodeURIComponent(child.id)}`;
   const avatarPreset = resolveCssAvatar(child.profile_picture_url);
-  const activity = malaysiaRecordDateTime(child.latestSession?.updated_at || child.latestSession?.created_at);
+  const activity = malaysiaRecordDateTime(child.latestActivity?.date);
   const deleting = accountAction === "delete";
 
   async function confirmAccountAction() {
@@ -60,7 +61,7 @@ function ChildCard({ child, onDataUpdated }) {
       </div>
       <div className="rounded-xl bg-[#F4F8F3] px-3 py-2.5 text-sm text-[#39574A]">
         <p className="flex items-center gap-2 font-semibold"><Clock aria-hidden="true" className="size-4 shrink-0" /> Aktiviti terakhir</p>
-        <p className="mt-1 pl-6 leading-snug">{activity || "Belum ada rekod belajar"}</p>
+        <p className="mt-1 pl-6 leading-snug">{activity ? (child.latestActivity.kind === "mission" ? "Misi selesai · " : "Sesi belajar · ") + activity : "Belum ada rekod belajar"}</p>
       </div>
       <dl className="grid grid-cols-2 gap-2 rounded-xl border border-[#E3EBE1] px-3 py-2.5 text-sm">
         <div className="min-w-0">
@@ -118,7 +119,10 @@ export default function MyChildrenPage() {
     setLoading(true);
     setLoadError(false);
     try {
-      const profiles = await loadChildrenWithStats();
+      const response = await base44.functions.invoke("fetchParentChildren");
+      const data = response?.data ?? response;
+      if (data?.success !== true || !Array.isArray(data.children)) throw new Error("Senarai anak tidak tersedia.");
+      const profiles = data.children;
       setChildren(profiles.filter((child) => child.id !== "demo_student_user_2026"));
     } catch {
       setLoadError(true);
@@ -127,7 +131,7 @@ export default function MyChildrenPage() {
     }
   }, []);
 
-  useEffect(() => { void loadChildren(); }, [loadChildren]);
+  useEffect(() => { void loadChildren(); return onPortalRefresh(loadChildren); }, [loadChildren]);
 
   return (
     <div className="mx-auto max-w-6xl space-y-5 px-3 py-4 sm:space-y-6 sm:px-6">

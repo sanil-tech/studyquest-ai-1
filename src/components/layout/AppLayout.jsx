@@ -1,3 +1,4 @@
+import { familyPortal, onPortalRefresh } from "@/lib/familyPortal";
 import React, { useState, useEffect, useRef } from "react";
 import { Outlet, Link, useLocation, useNavigate } from "react-router-dom";
 import * as Dialog from "@radix-ui/react-dialog";
@@ -96,12 +97,19 @@ export default function AppLayout() {
   }, [location.pathname, location.hash]);
 
   useEffect(() => {
+    let stopped = false;
+    setUnreadCount(0);
     if (!user) return;
-    const targetNotifUserId = (activeViewMode === "child_mode" && selectedChildProfile?.id) ? selectedChildProfile.id : user.id;
-    base44.entities.Notification.filter({ user_id: targetNotifUserId, read: false })
-      .then((n) => setUnreadCount(n.length))
-      .catch(() => {});
-  }, [user, activeViewMode, selectedChildProfile?.id, location]);
+    const studentId = activeViewMode === "child_mode" ? selectedChildProfile?.id : user.app_role === "student" ? user.id : null;
+    const options = studentId ? { viewer: "student", student_id: studentId } : {};
+    const refresh = () => familyPortal("inbox", options).then(result => {
+      if (!stopped) setUnreadCount(result.unread);
+    }).catch(() => {});
+    void refresh();
+    const unsubscribe = onPortalRefresh(refresh);
+    window.addEventListener("studyquest-inbox-changed", refresh);
+    return () => { stopped = true; unsubscribe(); window.removeEventListener("studyquest-inbox-changed", refresh); };
+  }, [user, activeViewMode, selectedChildProfile?.id, location.pathname]);
 
   const effectiveRole = String(user?.app_role || user?.role || "").toLowerCase();
   const isParent = effectiveRole === "parent";

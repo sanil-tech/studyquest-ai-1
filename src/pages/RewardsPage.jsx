@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from "react";
-import { base44 } from "@/api/base44Client";
+import React, { useState, useEffect, useRef } from "react";
+import { familyPortal, onPortalRefresh } from "@/lib/familyPortal";
 import { Gift, Check, Clock, X, Loader2, Lock, Coins, Sprout } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/components/ui/use-toast";
@@ -7,26 +7,26 @@ import { motion } from "framer-motion";
 import { useStudentData } from "@/hooks/useStudentData";
 
 export default function RewardsPage() {
-  const [user, setUser] = useState(null);
   const [rewards, setRewards] = useState([]);
   const [wallet, setWallet] = useState(null);
   const [requests, setRequests] = useState([]);
   const [requesting, setRequesting] = useState(null);
   const { toast } = useToast();
-  const { data, loading, studentUser, studentId } = useStudentData();
+  const { data, loading, studentId, refetch } = useStudentData();
+  const submission = useRef(null);
+  useEffect(() => onPortalRefresh(refetch), [refetch]);
 
   useEffect(() => {
-    if (data) {
-      setUser(data.user || studentUser);
+    if (data?.user?.id === studentId && studentId) {
       setRewards(data.rewards || []);
       setWallet(data.wallet || { balance: 0 });
       setRequests(data.rewardRequests || []);
-    }
-  }, [data, studentUser]);
+    } else { setRewards([]); setWallet(null); setRequests([]); }
+  }, [data, studentId]);
 
   // Reserve coins already tied up in pending requests so a child cannot over-spend before parent approval
   const pendingReservedCoins = requests
-    .filter((r) => r.status === "pending")
+    .filter((r) => r.status === "pending" && !r.family_debited)
     .reduce((sum, r) => sum + (Number(r.coin_cost) || 0), 0);
 
   const walletBalance = wallet?.balance || 0;
@@ -42,47 +42,21 @@ export default function RewardsPage() {
       return;
     }
 
-    if (!user) return;
+    if (!studentId || requesting) return;
     setRequesting(reward.id);
-
     try {
-      const activeStudentId = studentId;
-      if (!activeStudentId) {
-        toast({ title: "Ralat", description: "Sesi tidak ditemui. Sila log masuk semula.", variant: "destructive" });
-        return;
+      if (submission.current?.student !== studentId || submission.current?.reward !== reward.id) {
+        submission.current = { student: studentId, reward: reward.id, key: crypto.randomUUID() };
       }
-
-      const req = await base44.entities.RewardRequest.create({
-        student_id: activeStudentId,
-        student_email: user.email,
-        reward_id: reward.id,
-        reward_title: reward.title,
-        coin_cost: reward.coin_cost,
-        status: "pending"
+      const { request } = await familyPortal("request", {
+        viewer: "student", student_id: studentId, reward_id: reward.id, submission: submission.current.key,
       });
-
-      if (reward.parent_id) {
-        await base44.entities.Notification.create({
-          user_id: reward.parent_id,
-          title: "Permintaan Ganjaran Baharu",
-          message: `${user.nickname || user.full_name || "Anak anda"} meminta "${reward.title}" (${reward.coin_cost} syiling).`,
-          type: "reward_requested",
-          reference_id: req.id,
-        }).catch(() => null);
-      }
-
-      setRequests((prev) => [req, ...prev]);
-
-      toast({
-        title: "Permintaan Dihantar!",
-        description: "Ibu bapa anda akan menyemak dan meluluskan penebusan ini."
-      });
-    } catch {
-      toast({
-        title: "Ralat",
-        description: "Gagal menghantar permintaan. Sila cuba lagi.",
-        variant: "destructive"
-      });
+      if (request?.student_id !== studentId || request?.reward_id !== reward.id) throw new Error("Permintaan belum disahkan.");
+      setRequests(prev => [request, ...prev.filter(r => r.id !== request.id)]);
+      submission.current = null;
+      toast({ title: "Permintaan dihantar", description: "Ibu bapa dapat menyemaknya. Syiling belum ditolak." });
+    } catch (error) {
+      toast({ title: "Permintaan belum disahkan", description: error.message, variant: "destructive" });
     } finally {
       setRequesting(null);
     }
