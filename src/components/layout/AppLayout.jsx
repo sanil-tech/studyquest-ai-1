@@ -1,3 +1,4 @@
+import StudentPortrait from "@/components/avatar/StudentPortrait";
 import { familyPortal, onPortalRefresh } from "@/lib/familyPortal";
 import React, { useState, useEffect, useRef } from "react";
 import { Outlet, Link, useLocation, useNavigate } from "react-router-dom";
@@ -13,7 +14,6 @@ import {
 } from "lucide-react";
 import BottomNav from "@/components/layout/BottomNav";
 import BrandMark from "@/components/BrandMark";
-import { resolveCssAvatar } from "@/lib/avatarSystem";
 
 const studentNav = [
   { path: "/dashboard", icon: Home, label: "Utama" },
@@ -170,36 +170,10 @@ export default function AppLayout() {
     }
   }, [user, isParent, isTeacher, isAdmin, isChildMode, location.pathname, navigate]);
 
-  const RenderAvatar = ({ className = "w-9 h-9" }) => {
-    const profile = isChildMode ? selectedChildProfile : user;
-    const picUrl = profile?.profile_picture_url;
-    const emojiVal = profile?.avatar_emoji || profile?.selected_avatar || profile?.avatar;
-    const cssAvatar = resolveCssAvatar(picUrl) || resolveCssAvatar(emojiVal);
-    const initials = (displayProfileName || "S").slice(0, 1).toUpperCase();
-
-    return (
-      <div
-        className={`${className} rounded-full overflow-hidden border border-[#CFE0D7] flex items-center justify-center shrink-0 ${
-          cssAvatar ? `bg-gradient-to-br ${cssAvatar.bg}` : "bg-[#EAF3EE] text-[#133E30]"
-        }`}
-      >
-        {cssAvatar ? (
-          <span className="text-base select-none">{cssAvatar.emoji}</span>
-        ) : picUrl ? (
-          <img
-            src={picUrl}
-            alt={displayProfileName}
-            referrerPolicy="no-referrer"
-            className="w-full h-full object-cover bg-white"
-          />
-        ) : emojiVal ? (
-          <span className="text-base select-none">{emojiVal}</span>
-        ) : (
-          <span className="font-heading font-bold text-sm">{initials}</span>
-        )}
-      </div>
-    );
-  };
+  const RenderAvatar = ({ className = "w-9 h-9" }) => (
+    <StudentPortrait profile={portraitProfile} placeholder={isChildMode || effectiveRole === "student" ? "🦧" : (displayProfileName || "S").slice(0, 1).toUpperCase()}
+      className={className + " rounded-full border border-[#CFE0D7] text-base font-bold"} />
+  );
 
   const handleLogout = async () => {
     try {

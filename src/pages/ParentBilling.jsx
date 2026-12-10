@@ -1,3 +1,4 @@
+import StudentPortrait from "@/components/avatar/StudentPortrait";
 import React, { useState, useEffect, useCallback } from "react";
 import { base44 } from "@/api/base44Client";
 import { Link } from "react-router-dom";
@@ -127,7 +128,7 @@ export default function ParentBilling() {
               <ul className="divide-y divide-[#E4EDE4] rounded-2xl border border-[#D6E3D7] bg-white">
                 {children.map(child => (
                   <li key={child.id} className="flex items-center gap-3 p-4">
-                    <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#EAF3E8] text-lg">{child.selected_avatar || child.avatar_emoji || "🧒"}</span>
+                    <StudentPortrait profile={child} className="size-10 rounded-xl text-lg" />
                     <div className="min-w-0">
                       <p className="break-words font-bold text-[#183B2C]">{child.nickname || child.full_name || "Anak"}</p>
                       <p className="text-sm text-[#425B50]">{child.education_level || child.school_year || "Pelajar StudyQuest"}</p>

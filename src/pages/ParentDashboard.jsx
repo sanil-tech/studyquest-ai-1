@@ -1,3 +1,4 @@
+import StudentPortrait from "@/components/avatar/StudentPortrait";
 import { familyPortal, onPortalRefresh } from "@/lib/familyPortal";
 import React, { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
@@ -168,8 +169,13 @@ export default function ParentDashboard() {
             </select>
           </div>}
           <div className="mt-4 rounded-2xl border border-[#E1EDE3] bg-[#F1F7F2] p-4 sm:p-5">
-            <p className="text-xs font-bold uppercase tracking-[0.1em] text-[#42715D]">{grade || "Profil pembelajaran"}</p>
-            <h3 className="mt-1 break-words font-heading text-2xl font-extrabold text-[#183F30]">{childName}</h3>
+            <div className="flex items-center gap-3">
+              <StudentPortrait profile={selectedChild} className="size-14 rounded-2xl border border-[#D8E5D8] text-2xl" />
+              <div className="min-w-0">
+                <p className="text-xs font-bold uppercase tracking-[0.1em] text-[#42715D]">{grade || "Profil pembelajaran"}</p>
+                <h3 className="mt-1 break-words font-heading text-2xl font-extrabold text-[#183F30]">{childName}</h3>
+              </div>
+            </div>
             <div className="mt-4 flex items-start gap-2.5 border-t border-[#DCE9DD] pt-3">
               <Clock aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-[#426A57]"/>
               <div className="min-w-0">

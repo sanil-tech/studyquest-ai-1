@@ -1,3 +1,4 @@
+import StudentPortrait from "@/components/avatar/StudentPortrait";
 // src/pages/ChildProfilePage.jsx
 import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
@@ -297,7 +298,6 @@ export default function ChildProfilePage() {
   }
 
   const childDisplayName = childUser?.nickname || childUser?.full_name || "Pelajar";
-  const resolvedCssAvatar = resolveCssAvatar(childUser?.profile_picture_url);
   const currentCreature = CREATURES.find((c) => c.id === childUser?.selected_creature) || CREATURES[0];
 
   if (!childUser) {
@@ -316,13 +316,7 @@ export default function ChildProfilePage() {
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 opacity-20 [background-image:radial-gradient(#EBDD9F_1px,transparent_1px)] [background-size:16px_16px] [mask-image:linear-gradient(110deg,transparent_20%,#000)]" />
         <p className="text-xs font-bold uppercase tracking-[.16em] text-[#FFE3A1]">Profil anak · Portal Ibu Bapa</p>
         <div className="mt-3 flex items-center gap-3.5 sm:gap-5">
-          <div aria-hidden="true" className="grid size-14 shrink-0 place-items-center overflow-hidden rounded-2xl border border-white/30 bg-white/15 text-2xl sm:size-[4.5rem] sm:text-3xl">
-            {resolvedCssAvatar ? (
-              <div className={`grid size-full place-items-center bg-gradient-to-br ${resolvedCssAvatar.bg}`}>{resolvedCssAvatar.emoji}</div>
-            ) : childUser.profile_picture_url ? (
-              <img src={childUser.profile_picture_url} alt="" className="size-full object-cover" />
-            ) : childUser.selected_avatar || childUser.avatar_emoji || "🦧"}
-          </div>
+          <StudentPortrait profile={childUser} className="size-14 rounded-2xl border border-white/30 text-2xl sm:size-[4.5rem] sm:text-3xl" />
           <div className="min-w-0">
             <h1 className="break-words font-heading text-2xl font-extrabold tracking-tight text-[#FFF9E9] sm:text-4xl">{childDisplayName}</h1>
             <p className="mt-1 text-sm font-semibold text-[#E6F4E9]">{childUser.school_year || childUser.education_level || "Tahun belum ditetapkan"}</p>

@@ -1,3 +1,4 @@
+import StudentPortrait from "@/components/avatar/StudentPortrait";
 // src/pages/ProfilePage.jsx
 import React, { useState, useEffect, useRef } from "react";
 import { base44 } from "@/api/base44Client";
@@ -15,7 +16,7 @@ import ProfileForm from "@/components/profile/ProfileForm";
 import StudentIdSection from "@/components/profile/StudentIdSection";
 import CreatureCompanionSection from "@/components/profile/CreatureCompanionSection";
 import { useStudentData } from "@/hooks/useStudentData";
-import { CSS_AVATAR_PRESETS, resolveCssAvatar } from "@/lib/avatarSystem";
+import { CSS_AVATAR_PRESETS } from "@/lib/avatarSystem";
 import { useAuth } from "@/lib/AuthContext";
 import { useViewMode } from "@/lib/ViewModeContext";
 import { getChildSessionToken } from "@/lib/childSessionToken";
@@ -347,24 +348,7 @@ export default function ProfilePage() {
         <div className="relative flex flex-col md:flex-row items-center justify-between gap-6 z-10">
           <div className="flex flex-col md:flex-row items-center gap-6 text-center md:text-left">
             <div className="relative group">
-              {(() => {
-                const cssAvatar = resolveCssAvatar(user?.profile_picture_url) || resolveCssAvatar(user?.avatar_emoji) || resolveCssAvatar(user?.selected_avatar);
-                const realPhoto = user?.profile_picture_url && !cssAvatar ? user.profile_picture_url : null;
-                const fallbackEmoji = user?.selected_avatar || user?.avatar_emoji || "🦧";
-                return (
-                  <div className={`w-24 h-24 rounded-full flex items-center justify-center overflow-hidden border-2 border-white/25 ${
-                    cssAvatar ? `bg-gradient-to-br ${cssAvatar.bg}` : "bg-white/10"
-                  }`}>
-                    {cssAvatar ? (
-                      <span className="text-4xl select-none">{cssAvatar.emoji}</span>
-                    ) : realPhoto ? (
-                      <img src={realPhoto} alt="Profile" className="w-full h-full object-cover" />
-                    ) : (
-                      <span className="text-4xl select-none">{fallbackEmoji}</span>
-                    )}
-                  </div>
-                );
-              })()}
+              <StudentPortrait profile={user} className="size-24 rounded-full border-2 border-white/25 text-4xl" />
             </div>
             <div className="space-y-1">
               <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 text-xs font-medium text-[#CFE2D7]">

@@ -1,3 +1,4 @@
+import StudentPortrait from "@/components/avatar/StudentPortrait";
 import React, { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight, BookOpen, Clock, Coins, KeyRound, Loader2, Settings2, Trash2, UserMinus, UserPlus, Users } from "lucide-react";
@@ -8,7 +9,6 @@ import { useToast } from "@/components/ui/use-toast";
 import { getChildDisplayName, getStudentEducationLevel } from "@/lib/childUtils";
 import { onPortalRefresh } from "@/lib/familyPortal";
 import { malaysiaRecordDateTime } from "@/lib/recordTime.mjs";
-import { resolveCssAvatar } from "@/lib/avatarSystem";
 import { useViewMode } from "@/lib/ViewModeContext";
 import AddChildModal from "@/components/parent/AddChildModal";
 import ChildCredentialManager from "@/components/parent/ChildCredentialManager";
@@ -27,7 +27,6 @@ function ChildCard({ child, onDataUpdated }) {
   const name = getChildDisplayName(child);
   const grade = getStudentEducationLevel(child) || "Tahun belum ditetapkan";
   const profilePath = `/parent/children/${encodeURIComponent(child.id)}`;
-  const avatarPreset = resolveCssAvatar(child.profile_picture_url);
   const activity = malaysiaRecordDateTime(child.latestActivity?.date);
   const deleting = accountAction === "delete";
 
@@ -51,9 +50,7 @@ function ChildCard({ child, onDataUpdated }) {
   return (
     <article className="min-w-0 space-y-4 rounded-[1.6rem] border border-[#DAE6DA] bg-white p-4 shadow-sm sm:p-5" aria-label={`Profil ${name}`}>
       <div className="flex min-w-0 items-center gap-3.5">
-        <div aria-hidden="true" className={`grid size-14 shrink-0 place-items-center overflow-hidden rounded-2xl border border-[#D8E5D8] text-2xl ${avatarPreset ? "bg-gradient-to-br " + avatarPreset.bg : "bg-[#EDF6EE]"}`}>
-          {avatarPreset ? avatarPreset.emoji : child.profile_picture_url ? <img src={child.profile_picture_url} alt="" className="size-full object-cover" /> : child.selected_avatar || child.avatar_emoji || "🦧"}
-        </div>
+        <StudentPortrait profile={child} className="size-14 rounded-2xl border border-[#D8E5D8] text-2xl" />
         <div className="min-w-0">
           <h2 className="break-words font-heading text-lg font-extrabold tracking-tight text-[#122D21]">{name}</h2>
           <p className="mt-0.5 text-sm font-semibold text-[#496257]">{grade}</p>

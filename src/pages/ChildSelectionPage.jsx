@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { getChildDisplayName } from "@/lib/childUtils";
 import { useViewMode } from "@/lib/ViewModeContext";
-import AvatarDisplay from "@/components/avatar/AvatarDisplay";
+import StudentPortrait from "@/components/avatar/StudentPortrait";
 import AddChildModal from "@/components/parent/AddChildModal";
 import { base44 } from "@/api/base44Client";
 import { requestPortalChildSession } from "@/lib/portalChildSession.mjs";
@@ -18,9 +18,7 @@ function ChildSelectionCard({ child, onSelect }) {
       onClick={() => onSelect(child)}
       className="group flex w-full min-w-0 items-center gap-3 rounded-2xl border border-border bg-card p-4 text-left shadow-sm transition-colors hover:border-primary/60 hover:bg-emerald-50/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:gap-4"
     >
-      <span aria-hidden="true" className="shrink-0 rounded-xl bg-emerald-50 p-1">
-        <AvatarDisplay xp={child.realProgress?.total_xp || 0} creatureId={child.selected_creature || "mat"} size="sm" variant="plain" />
-      </span>
+      <StudentPortrait profile={child} className="size-14 rounded-xl border border-emerald-100 text-2xl" />
       <span className="min-w-0 flex-1">
         <span className="block break-words font-heading text-lg font-bold leading-snug">{displayName}</span>
         {child.full_name && child.full_name !== displayName && (
@@ -75,7 +73,7 @@ function PinEntryDialog({ child, onClose, onSuccess }) {
         onInteractOutside={(event) => { if (verifyingRef.current) event.preventDefault(); }}
       >
         <div className="space-y-2 pr-6">
-          <span aria-hidden="true" className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-amber-100 text-amber-900"><KeyRound className="h-5 w-5" /></span>
+          <StudentPortrait profile={child} className="size-11 rounded-2xl text-xl" />
           <DialogTitle className="break-words font-heading text-2xl">PIN Murid: {getChildDisplayName(child)}</DialogTitle>
           <DialogDescription className="text-sm leading-relaxed">Masukkan PIN Murid untuk profil ini. PIN Penjaga digunakan apabila kembali ke Portal Ibu Bapa.</DialogDescription>
         </div>

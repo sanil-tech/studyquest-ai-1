@@ -1,3 +1,4 @@
+import StudentPortrait from "@/components/avatar/StudentPortrait";
 import React, { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Check, Lock, LogOut } from "lucide-react";
@@ -27,7 +28,6 @@ export default function ManagedStudentProfile({ user, progress, firstMissionComp
   const { currentStage, nextStage, percent, xpToNext } = getCreatureStageProgress(creature.id, xp);
   const pic = user.profile_picture_url;
   const avatar = user.selected_avatar || user.avatar_emoji || "🐢";
-  const css = resolveCssAvatar(pic) || resolveCssAvatar(avatar);
 
   async function save(fields, kind) {
     if (!user.id || pending.current) return;
@@ -60,11 +60,7 @@ export default function ManagedStudentProfile({ user, progress, firstMissionComp
     <main className="mx-auto max-w-4xl space-y-4 pb-8 text-[#17382B] sm:space-y-5">
       <section aria-labelledby="my-profile-title" className="rounded-3xl bg-[#143D31] p-4 text-white sm:p-6">
         <div className="flex flex-wrap items-center gap-4">
-          <div className={`grid size-16 shrink-0 place-items-center overflow-hidden rounded-2xl border-2 border-[#FFE08B]/80 text-3xl sm:size-20 ${css ? `bg-gradient-to-br ${css.bg}` : "bg-white/10"}`}>
-            {css ? <span aria-hidden="true">{css.emoji}</span> : pic ?
-              <img src={pic} alt="" className="h-full w-full object-cover" referrerPolicy="no-referrer" /> :
-              <span aria-hidden="true">{avatar}</span>}
-          </div>
+          <StudentPortrait profile={user} className="size-16 rounded-2xl border-2 border-[#FFE08B]/80 text-3xl sm:size-20" />
           <div className="min-w-0 grow">
             <p className="text-sm font-bold text-[#FFE08B]">Kad Saya</p>
             <h1 id="my-profile-title" className="break-words font-heading text-2xl font-extrabold sm:text-3xl">{user.nickname || "Penjelajah"}</h1>
