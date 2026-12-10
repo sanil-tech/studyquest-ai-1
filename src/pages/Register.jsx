@@ -80,7 +80,8 @@ export default function Register() {
     setError("");
     try {
       const u = await base44.auth.me();
-      await base44.auth.updateMe({ app_role: role, role });
+      // The user's Base44 platform role is managed by Base44, not onboarding.
+      await base44.auth.updateMe({ app_role: role });
 
       if (role === "student") {
         const wallets = await base44.entities.Wallet.filter({ student_id: u.id });
@@ -97,8 +98,6 @@ export default function Register() {
             total_study_time: 0,
           });
         }
-      } else if (role === "parent") {
-        await base44.auth.updateMe({ linked_student_ids: [] });
       }
 
       window.location.href = "/complete-profile";
