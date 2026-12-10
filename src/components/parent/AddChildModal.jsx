@@ -1,448 +1,171 @@
-// src/components/parent/AddChildModal.jsx
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { base44 } from "@/api/base44Client";
-import {
-  Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter
-} from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { useToast } from "@/components/ui/use-toast";
-import {
-  Loader2, UserPlus, Sparkles, Key, GraduationCap, Check, Copy, ArrowUpRight
-} from "lucide-react";
+import { Loader2, ChevronDown, Copy } from "lucide-react";
 import { CREATURES } from "@/lib/avatarSystem";
 import { useViewMode } from "@/lib/ViewModeContext";
+import StudentPortrait from "@/components/avatar/StudentPortrait";
+import { SCHOOL_LEVELS, childSetupInput, childSetupReceipt } from "@/lib/childOnboarding.mjs";
 
-const GRADE_OPTIONS = [
-  "Tahun 1", "Tahun 2", "Tahun 3", "Tahun 4", "Tahun 5", "Tahun 6",
-  "Tingkatan 1", "Tingkatan 2", "Tingkatan 3", "Tingkatan 4", "Tingkatan 5"
-];
+const blank = () => ({ nickname: "", fullName: "", grade: "", schoolName: "", className: "",
+  pin: "", pinConfirmation: "", avatar: "🦖", creature: "mat" });
+const avatars = [["🦖","Dinosaur"], ["🦉","Burung hantu"], ["🤖","Robot"], ["⭐","Bintang"], ["🐱","Kucing"], ["🦊","Rubah"]];
+const inputClass = "min-h-11 rounded-xl border-[#D7E5DA] bg-[#F7FAF7]";
+const primary = "min-h-11 rounded-xl bg-[#133E30] text-white hover:bg-[#245842]";
+const secondary = "min-h-11 rounded-xl border-[#D7E5DA] bg-white text-[#133E30]";
 
-const AVATAR_OPTIONS = [
-  { id: "dino", emoji: "🦖" },
-  { id: "happy", emoji: "😊" },
-  { id: "robot", emoji: "🤖" },
-  { id: "star", emoji: "⭐" },
-  { id: "cat", emoji: "🐱" },
-  { id: "hero", emoji: "🦸" }
-];
-
-export default function AddChildModal({ open, onOpenChange, onChildAdded }) {
-  const { toast } = useToast();
+export default function AddChildModal({ open, onOpenChange, onChildAdded, firstChild = false }) {
   const { enterChildMode } = useViewMode();
-
-  const [formData, setFormData] = useState({
-    nickname: "",
-    fullName: "",
-    grade: "Tahun 1",
-    schoolName: "",
-    pin: "",
-    selectedAvatar: "🦖",
-    selectedCreature: "mat"
-  });
-
+  const [form, setForm] = useState(blank);
+  const [stage, setStage] = useState("form");
+  const [student, setStudent] = useState(null);
+  const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-  const [errorMessage, setErrorMessage] = useState("");
-  const [createdStudent, setCreatedStudent] = useState(null);
-  const [copiedField, setCopiedField] = useState(null);
-
-  const handleInputChange = (field, value) => {
-    setFormData((prev) => ({ ...prev, [field]: value }));
-    if (errorMessage) setErrorMessage("");
+  const [copied, setCopied] = useState(false);
+  const attempt = useRef("");
+  const pending = useRef(false);
+  const set = (key, value) => {
+    setForm(old => ({ ...old, [key]: value }));
+    setError("");
   };
 
-  const resetForm = () => {
-    setFormData({
-      nickname: "",
-      fullName: "",
-      grade: "Tahun 1",
-      schoolName: "",
-      pin: "",
-      selectedAvatar: "🦖",
-      selectedCreature: "mat"
-    });
-    setErrorMessage("");
-    setCreatedStudent(null);
-    setCopiedField(null);
-  };
-
-  const copyText = async (value, key) => {
-    try {
-      await navigator.clipboard.writeText(value);
-      setCopiedField(key);
-      setTimeout(() => setCopiedField(null), 1800);
-    } catch {
-      // Ignore clipboard failures
-    }
-  };
-
-  const handleSubmit = async (e) => {
+  function close() {
+    if (pending.current) return;
+    setStage("form"); setStudent(null); setForm(blank()); setError(""); setCopied(false);
+    attempt.current = "";
+    onOpenChange(false);
+  }
+  function review(e) {
     e.preventDefault();
-
-    const cleanNickname = formData.nickname.trim();
-    const cleanPin = formData.pin.trim();
-
-    if (!cleanNickname) {
-      setErrorMessage("Sila masukkan nama panggilan anak.");
+    const checked = childSetupInput(form);
+    if (checked.error) {
+      setError(checked.error);
+      e.currentTarget.elements.namedItem(checked.field)?.focus();
       return;
     }
+    setError("");
+    setStage("review");
+  }
 
-    if (!cleanPin || cleanPin.length !== 4 || !/^\d{4}$/.test(cleanPin)) {
-      setErrorMessage("PIN mestilah tepat 4 digit nombor.");
-      return;
-    }
-
+  async function save() {
+    if (pending.current) return;
+    const values = childSetupInput(form);
+    if (values.error) { setStage("form"); setError(values.error); return; }
+    pending.current = true;
     setLoading(true);
-    setErrorMessage("");
-
+    setError("");
     try {
-      const response = await base44.functions.invoke("createChildAccount", {
-        nickname: cleanNickname,
-        fullName: formData.fullName.trim() || cleanNickname,
-        grade: formData.grade,
-        school_name: formData.schoolName.trim() || undefined,
-        pin: cleanPin,
-        selectedAvatar: formData.selectedAvatar,
-        selectedCreature: formData.selectedCreature
+      if (!attempt.current) attempt.current = crypto.randomUUID();
+      const res = await base44.functions.invoke("createChildAccount", {
+        setup_key: attempt.current, nickname: values.nickname, grade: values.grade, fullName: values.fullName,
+        school_name: values.schoolName, class_name: values.className, pin: values.pin, pin_confirmation: form.pinConfirmation,
+        selectedAvatar: form.avatar, selectedCreature: form.creature,
       });
-
-      const result = response?.data || response;
-      if (!result || result.success === false) {
-        throw new Error(result?.error || "Gagal mendaftarkan profil anak.");
-      }
-
-      const student = result?.student || {};
-      setCreatedStudent(student);
-
-      toast({
-        title: "Profil Anak Dicipta!",
-        description: `Profil ${cleanNickname} (${student.student_id || student.username || "baharu"}) berjaya didaftarkan.`,
-      });
-
-      if (onChildAdded) {
-        onChildAdded(student);
-      }
-    } catch (err) {
-      console.error("AddChildModal Error:", err);
-      setErrorMessage(err.message || "Pendaftaran gagal. Sila cuba lagi.");
-      toast({
-        title: "Pendaftaran Gagal",
-        description: err.message || "Ralat pelayan tidak dijangka.",
-        variant: "destructive"
-      });
+      const data = res?.data ?? res;
+      const saved = childSetupReceipt(data, values);
+      if (!saved) throw new Error(data?.error || "Profil, pautan penjaga dan PIN Murid belum disahkan.");
+      setStudent(saved);
+      setForm(blank());
+      setStage("success");
+      onChildAdded?.(saved);
+    } catch (e) {
+      setError(e?.response?.data?.error || e.message || "Simpanan belum disahkan. Cuba simpan semula.");
     } finally {
+      pending.current = false;
       setLoading(false);
     }
-  };
+  }
 
-  const handleSwitchChildNow = () => {
-    if (!createdStudent) return;
-    const studentToEnter = createdStudent;
-    resetForm();
-    onOpenChange(false);
-    enterChildMode(studentToEnter);
-  };
+  return <Dialog open={open} onOpenChange={next => { if (!next) close(); else onOpenChange(true); }}>
+    <DialogContent className="max-h-[90dvh] overflow-y-auto rounded-3xl border-[#DEE8E0] bg-white p-5 sm:max-w-lg sm:p-6">
+      <DialogHeader>
+        <DialogTitle className="font-heading text-xl font-extrabold text-[#143D31]">
+          {stage === "success" ? "Profil sedia untuk belajar" : stage === "review" ? "Semak profil anak" : firstChild ? "Tambah Anak Pertama" : "Tambah Anak"}
+        </DialogTitle>
+        <DialogDescription>
+          {stage === "success" ? "Simpan ID Murid jika anak akan log masuk pada peranti lain." : stage === "review"
+            ? "Pastikan tahap persekolahan betul supaya anak mendapat kandungan yang sesuai."
+            : "Isi butiran asas. Anak tidak perlukan e-mel sendiri."}
+        </DialogDescription>
+      </DialogHeader>
 
-  return (
-    <Dialog open={open} onOpenChange={(val) => { if (!loading) { if (!val) resetForm(); onOpenChange(val); } }}>
-      <DialogContent className="sm:max-w-md bg-white rounded-2xl p-6 shadow-xl border border-[#DEE3D8] max-h-[90vh] overflow-y-auto">
-        {createdStudent ? (
-          <div className="space-y-4">
-            <DialogHeader className="text-center space-y-1.5">
-              <div className="w-12 h-12 rounded-2xl bg-[#EDF4F0] border border-[#D4E2DA] flex items-center justify-center mx-auto text-2xl">
-                {createdStudent.selected_avatar || "🦖"}
-              </div>
-              <DialogTitle className="font-heading text-xl font-bold text-[#10261F]">
-                Profil {createdStudent.nickname} Sedia!
-              </DialogTitle>
-              <DialogDescription className="text-xs text-[#586D65]">
-                Simpan maklumat log masuk anak ini jika mereka log masuk dari peranti lain.
-              </DialogDescription>
-            </DialogHeader>
-
-            <div className="space-y-2.5">
-              <div className="rounded-xl bg-[#F7F8F4] border border-[#DEE3D8] p-3 flex items-center justify-between">
-                <div>
-                  <p className="text-[11px] font-semibold text-[#586D65] uppercase">ID Murid</p>
-                  <p className="font-mono text-sm font-bold text-[#133E30] tabular-metric">
-                    {createdStudent.student_id || "-"}
-                  </p>
-                </div>
-                {createdStudent.student_id && (
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => copyText(createdStudent.student_id, "sid")}
-                    className="h-8 px-2.5 text-[#133E30] hover:bg-[#EDF4F0]"
-                  >
-                    {copiedField === "sid" ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
-                  </Button>
-                )}
-              </div>
-
-              <div className="rounded-xl bg-[#F7F8F4] border border-[#DEE3D8] p-3 flex items-center justify-between">
-                <div>
-                  <p className="text-[11px] font-semibold text-[#586D65] uppercase">Username</p>
-                  <p className="font-mono text-sm font-bold text-[#10261F]">
-                    {createdStudent.username || "-"}
-                  </p>
-                </div>
-                {createdStudent.username && (
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => copyText(createdStudent.username, "uname")}
-                    className="h-8 px-2.5 text-[#133E30] hover:bg-[#EDF4F0]"
-                  >
-                    {copiedField === "uname" ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
-                  </Button>
-                )}
-              </div>
-
-              <div className="rounded-xl bg-amber-50 border border-amber-200 p-3 flex items-center justify-between">
-                <div>
-                  <p className="text-[11px] font-semibold text-amber-800 uppercase">PIN &amp; Tahap</p>
-                  <p className="font-mono text-sm font-bold text-amber-900 tabular-metric">
-                    {createdStudent.child_login_pin} · {createdStudent.education_level}
-                  </p>
-                </div>
-              </div>
+      {stage === "form" && <form onSubmit={review} noValidate className="space-y-4">
+        <div className="space-y-1.5">
+          <Label htmlFor="setup-child-name">Nama panggilan anak</Label>
+          <Input name="nickname" id="setup-child-name" className={inputClass} value={form.nickname} maxLength={60} required placeholder="Contoh: Aina" onChange={e => set("nickname", e.target.value)} />
+        </div>
+        <div className="space-y-1.5">
+          <Label htmlFor="setup-child-grade">Tahun atau tingkatan</Label>
+          <select name="grade" id="setup-child-grade" className={inputClass + " w-full border px-3 text-sm"} value={form.grade} required onChange={e => set("grade", e.target.value)}>
+            <option value="" disabled>Pilih tahap persekolahan</option>
+            {SCHOOL_LEVELS.map(level => <option key={level}>{level}</option>)}
+          </select>
+        </div>
+        <fieldset className="grid gap-3 rounded-2xl bg-[#F1F7F3] p-3 sm:grid-cols-2">
+          <legend className="px-1 text-sm font-bold text-[#133E30]">PIN Murid</legend>
+          {[["pin", "Cipta PIN Murid"], ["pinConfirmation", "Sahkan PIN Murid"]].map(([key,label]) => <div key={key} className="space-y-1.5">
+            <Label htmlFor={"setup-child-"+key}>{label}</Label>
+            <Input id={"setup-child-"+key} name={key} type="password" inputMode="numeric" autoComplete="off" maxLength={4}
+              className={inputClass + " bg-white tracking-widest"} value={form[key]} placeholder="••••" required
+              onChange={e => set(key, e.target.value.replace(/\D/g, "").slice(0,4))} />
+          </div>)}
+          <p className="text-xs leading-relaxed text-[#39594B] sm:col-span-2">4 digit untuk anak masuk Mod Murid. PIN Penjaga digunakan untuk kembali ke portal.</p>
+        </fieldset>
+        <details className="rounded-2xl border border-[#DEE8E0] p-3">
+          <summary className="flex min-h-9 cursor-pointer list-none items-center justify-between text-sm font-bold text-[#1F4938]">Butiran tambahan <span className="ml-auto mr-2 font-normal text-[#496657]">Pilihan</span><ChevronDown aria-hidden="true" className="size-4" /></summary>
+          <div className="space-y-3 pt-3">
+            {[["fullName","Nama penuh",120],["schoolName","Nama sekolah",120],["className","Kelas",60]].map(([key,label,max]) =>
+              <div key={key} className="space-y-1.5"><Label htmlFor={"setup-child-"+key}>{label}</Label>
+                <Input id={"setup-child-"+key} className={inputClass} value={form[key]} maxLength={max} onChange={e => set(key,e.target.value)} /></div>)}
+            <div><p className="mb-1.5 text-sm font-medium">Avatar profil</p>
+              <div className="flex flex-wrap gap-2">{avatars.map(([value,label]) =>
+                <button key={value} type="button" aria-label={label} aria-pressed={form.avatar===value} onClick={() => set("avatar",value)}
+                  className={"size-11 rounded-xl border text-xl " + (form.avatar===value ? "border-[#2D7256] bg-[#DCF0E3]" : "border-[#D7E5DA] bg-white")}>{value}</button>)}</div>
             </div>
-
-            <div className="space-y-2 pt-1">
-              <Button
-                type="button"
-                onClick={handleSwitchChildNow}
-                className="w-full h-10 rounded-xl bg-[#133E30] hover:bg-[#1A5240] text-white text-xs font-semibold whitespace-nowrap"
-              >
-                <span>Buka Skrin {createdStudent.nickname} Sekarang</span>
-                <ArrowUpRight className="w-4 h-4 ml-1.5 text-[#FBBF24]" />
-              </Button>
-
-              <div className="grid grid-cols-2 gap-2">
-                <Button
-                  type="button"
-                  variant="outline"
-                  onClick={resetForm}
-                  className="h-9 rounded-xl border-[#DEE3D8] text-[#133E30] hover:bg-[#EFF4F0] text-xs font-semibold"
-                >
-                  Tambah Anak Lain
-                </Button>
-                <Button
-                  type="button"
-                  variant="outline"
-                  onClick={() => { resetForm(); onOpenChange(false); }}
-                  className="h-9 rounded-xl border-[#DEE3D8] text-[#586D65] hover:bg-[#F7F8F4] text-xs font-semibold"
-                >
-                  Selesai
-                </Button>
-              </div>
-            </div>
+            <Label htmlFor="setup-child-companion">Peneman</Label>
+            <select id="setup-child-companion" className={inputClass + " w-full border px-3 text-sm"} value={form.creature} onChange={e => set("creature",e.target.value)}>
+              {CREATURES.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
+            </select>
           </div>
-        ) : (
-          <>
-            <DialogHeader className="space-y-1">
-              <DialogTitle className="font-heading text-xl font-bold text-[#10261F] flex items-center gap-2">
-                <UserPlus className="w-5 h-5 text-[#133E30]" /> Tambah Profil Anak Baharu
-              </DialogTitle>
-              <DialogDescription className="text-xs text-[#586D65] font-medium">
-                Sediakan profil pembelajaran, teman belajar, dan PIN 4-digit untuk anak anda.
-              </DialogDescription>
-            </DialogHeader>
+        </details>
+        {error && <p className="rounded-xl bg-rose-50 p-3 text-sm text-rose-900" role="alert">{error}</p>}
+        <DialogFooter className="gap-2"><Button type="button" variant="outline" className={secondary} onClick={close}>{firstChild ? "Buat Kemudian" : "Batal"}</Button>
+          <Button type="submit" className={primary}>Semak Profil</Button></DialogFooter>
+      </form>}
 
-            <form onSubmit={handleSubmit} className="space-y-4 pt-2">
-              {errorMessage && (
-                <div className="p-3 bg-rose-50 border border-rose-200 rounded-xl text-xs font-semibold text-rose-800">
-                  {errorMessage}
-                </div>
-              )}
+      {stage === "review" && <>
+        <div className="flex items-center gap-3 rounded-2xl bg-[#F1F7F3] p-3">
+          <StudentPortrait profile={{ selected_avatar: form.avatar }} />
+          <div><p className="break-words font-bold text-[#133E30]">{form.nickname.trim()}</p><p className="text-sm">{form.grade} · PIN Murid telah disahkan dalam borang</p></div>
+        </div>
+        {(form.fullName || form.schoolName || form.className) && <dl className="grid gap-2 text-sm">
+          {[["Nama penuh",form.fullName],["Sekolah",form.schoolName],["Kelas",form.className]].filter(([,value])=>value).map(([label,value])=>
+            <div key={label}><dt className="font-semibold">{label}</dt><dd className="break-words">{value.trim()}</dd></div>)}
+        </dl>}
+        {error && <p className="rounded-xl bg-rose-50 p-3 text-sm text-rose-900" role="alert">{error}</p>}
+        <DialogFooter className="gap-2"><Button type="button" variant="outline" className={secondary} disabled={loading} onClick={() => {setError("");setStage("form");}}>Sunting</Button>
+          <Button type="button" className={primary} disabled={loading} onClick={save}>{loading && <Loader2 className="mr-2 size-4 animate-spin" />}{loading ? "Menyimpan…" : "Simpan Profil Anak"}</Button></DialogFooter>
+      </>}
 
-              {/* AVATAR SELECTOR */}
-              <div className="space-y-1.5">
-                <Label className="text-xs font-semibold text-[#3C544B] flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5 text-amber-600" /> Pilih Avatar Profil
-                </Label>
-                <div className="grid grid-cols-6 gap-2">
-                  {AVATAR_OPTIONS.map((item) => {
-                    const isSelected = formData.selectedAvatar === item.emoji;
-                    return (
-                      <button
-                        key={item.id}
-                        type="button"
-                        onClick={() => handleInputChange("selectedAvatar", item.emoji)}
-                        className={`aspect-square rounded-2xl border-2 flex items-center justify-center text-xl transition-colors relative bg-[#F7F8F4] ${
-                          isSelected ? "border-[#133E30] bg-[#EDF4F0]" : "border-[#DEE3D8] hover:border-[#8BB5A2]"
-                        }`}
-                      >
-                        <span>{item.emoji}</span>
-                        {isSelected && (
-                          <div className="absolute -top-1 -right-1 bg-[#133E30] text-white rounded-full p-0.5">
-                            <Check className="w-2.5 h-2.5" />
-                          </div>
-                        )}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* COMPANION CREATURE SELECTOR */}
-              <div className="space-y-1.5">
-                <Label className="text-xs font-semibold text-[#3C544B]">
-                  Makhluk Teman Belajar
-                </Label>
-                <div className="grid grid-cols-3 gap-2">
-                  {CREATURES.map((creature) => {
-                    const active = formData.selectedCreature === creature.id;
-                    return (
-                      <button
-                        key={creature.id}
-                        type="button"
-                        onClick={() => handleInputChange("selectedCreature", creature.id)}
-                        className={`p-2 rounded-xl border text-left flex items-center gap-2 transition-colors ${
-                          active
-                            ? "border-[#133E30] bg-[#EDF4F0]"
-                            : "border-[#DEE3D8] bg-[#F7F8F4] hover:border-[#8BB5A2]"
-                        }`}
-                      >
-                        <div className="w-8 h-8 rounded-lg overflow-hidden border border-[#DEE3D8] bg-white shrink-0 flex items-center justify-center">
-                          {creature.imageUrl ? (
-                            <img
-                              src={creature.imageUrl}
-                              alt={creature.name}
-                              referrerPolicy="no-referrer"
-                              className="w-full h-full object-cover"
-                            />
-                          ) : (
-                            <span className="text-base leading-none">{creature.emoji}</span>
-                          )}
-                        </div>
-                        <div className="min-w-0">
-                          <p className="text-xs font-bold text-[#10261F] truncate">{creature.name}</p>
-                          <p className="text-[10px] text-[#586D65] truncate">{creature.rpgClass}</p>
-                        </div>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* NICKNAME FIELD */}
-              <div className="space-y-1">
-                <Label htmlFor="nickname" className="text-xs font-semibold text-[#3C544B]">
-                  Nama Panggilan <span className="text-rose-600">*</span>
-                </Label>
-                <Input
-                  id="nickname"
-                  placeholder="Contoh: Adam, Sarah"
-                  value={formData.nickname}
-                  onChange={(e) => handleInputChange("nickname", e.target.value)}
-                  className="rounded-xl bg-[#F7F8F4] border-[#DEE3D8] text-[#10261F] font-medium text-xs h-10 focus:border-[#133E30]"
-                  disabled={loading}
-                  required
-                />
-              </div>
-
-              {/* FULL NAME + SCHOOL */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div className="space-y-1">
-                  <Label htmlFor="fullName" className="text-xs font-semibold text-[#3C544B]">
-                    Nama Penuh (Pilihan)
-                  </Label>
-                  <Input
-                    id="fullName"
-                    placeholder="Nama penuh anak"
-                    value={formData.fullName}
-                    onChange={(e) => handleInputChange("fullName", e.target.value)}
-                    className="rounded-xl bg-[#F7F8F4] border-[#DEE3D8] text-[#10261F] font-medium text-xs h-10 focus:border-[#133E30]"
-                    disabled={loading}
-                  />
-                </div>
-
-                <div className="space-y-1">
-                  <Label htmlFor="schoolName" className="text-xs font-semibold text-[#3C544B]">
-                    Nama Sekolah (Pilihan)
-                  </Label>
-                  <Input
-                    id="schoolName"
-                    placeholder="Cth: SK Taman Jaya"
-                    value={formData.schoolName}
-                    onChange={(e) => handleInputChange("schoolName", e.target.value)}
-                    className="rounded-xl bg-[#F7F8F4] border-[#DEE3D8] text-[#10261F] font-medium text-xs h-10 focus:border-[#133E30]"
-                    disabled={loading}
-                  />
-                </div>
-              </div>
-
-              {/* GRADE & PIN */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div className="space-y-1">
-                  <Label htmlFor="grade" className="text-xs font-semibold text-[#3C544B] flex items-center gap-1.5">
-                    <GraduationCap className="w-3.5 h-3.5 text-amber-600" /> Tahap Persekolahan
-                  </Label>
-                  <select
-                    id="grade"
-                    value={formData.grade}
-                    onChange={(e) => handleInputChange("grade", e.target.value)}
-                    disabled={loading}
-                    className="w-full h-10 px-3 rounded-xl border border-[#DEE3D8] font-semibold text-xs bg-[#F7F8F4] text-[#10261F] focus:outline-none focus:border-[#133E30]"
-                  >
-                    {GRADE_OPTIONS.map((g) => (
-                      <option key={g} value={g}>{g}</option>
-                    ))}
-                  </select>
-                </div>
-
-                <div className="space-y-1">
-                  <Label htmlFor="pin" className="text-xs font-semibold text-[#3C544B] flex items-center gap-1.5">
-                    <Key className="w-3.5 h-3.5 text-[#133E30]" /> PIN 4-Digit <span className="text-rose-600">*</span>
-                  </Label>
-                  <Input
-                    id="pin"
-                    type="password"
-                    inputMode="numeric"
-                    maxLength={4}
-                    placeholder="••••"
-                    value={formData.pin}
-                    onChange={(e) => handleInputChange("pin", e.target.value.replace(/\D/g, ""))}
-                    className="rounded-xl bg-[#F7F8F4] border-[#DEE3D8] text-[#10261F] font-mono font-bold text-center tracking-widest text-sm h-10 focus:border-[#133E30]"
-                    disabled={loading}
-                    required
-                  />
-                </div>
-              </div>
-
-              <DialogFooter className="pt-2 flex items-center justify-end gap-2">
-                <Button
-                  type="button"
-                  variant="outline"
-                  onClick={() => onOpenChange(false)}
-                  disabled={loading}
-                  className="rounded-xl text-xs font-semibold border-[#DEE3D8] text-[#133E30] hover:bg-[#EFF4F0] h-10 px-4 whitespace-nowrap"
-                >
-                  Batal
-                </Button>
-                <Button
-                  type="submit"
-                  disabled={loading}
-                  className="rounded-xl text-xs font-semibold bg-[#133E30] hover:bg-[#1A5240] text-white h-10 px-5 whitespace-nowrap"
-                >
-                  {loading ? (
-                    <>
-                      <Loader2 className="w-3.5 h-3.5 animate-spin mr-1.5" /> Mendaftarkan...
-                    </>
-                  ) : (
-                    "Daftar Anak"
-                  )}
-                </Button>
-              </DialogFooter>
-            </form>
-          </>
-        )}
-      </DialogContent>
-    </Dialog>
-  );
+      {stage === "success" && student && <>
+        <div className="flex items-center gap-3 rounded-2xl bg-[#F1F7F3] p-3">
+          <StudentPortrait profile={student} />
+          <div><p className="break-words font-extrabold">{student.nickname}</p><p className="text-sm">{student.education_level} · PIN Murid sudah ditetapkan</p></div>
+        </div>
+        <div className="flex items-center justify-between gap-2 rounded-xl border border-[#DEE8E0] p-3">
+          <div><p className="text-xs font-semibold text-[#496657]">ID Murid</p><p className="font-mono font-bold">{student.student_id}</p></div>
+          <Button type="button" variant="outline" className={secondary} onClick={async () => {
+            try { await navigator.clipboard.writeText(student.student_id);setCopied(true); } catch {setCopied(false);}
+          }}><Copy aria-hidden="true" className="mr-2 size-4" />{copied ? "Disalin" : "Salin ID"}</Button>
+        </div>
+        <DialogFooter className="gap-2">
+          <Button type="button" variant="outline" className={secondary} onClick={close}>Kembali ke Portal Ibu Bapa</Button>
+          <Button type="button" className={primary} onClick={() => { const saved=student;close();enterChildMode(saved); }}>Masuk Mod Murid</Button>
+        </DialogFooter>
+      </>}
+    </DialogContent>
+  </Dialog>;
 }
