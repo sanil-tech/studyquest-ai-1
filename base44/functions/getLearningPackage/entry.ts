@@ -1,5 +1,7 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.40';
 import { isAdminOrTeacher } from '../../shared/authGuard.ts';
+import { readReviewedNumberRelease, reviewedNumberMissionForLesson } from '../../shared/reviewedNumberRelease.mjs';
+import { readRequiredReviewedBlocks } from '../../shared/readRequiredReviewedBlocks.mjs';
 
 Deno.serve(async (req) => {
   const resHeaders = {
@@ -171,6 +173,25 @@ Deno.serve(async (req) => {
     // 4. TIER 2 BATCH FETCH: 7-Entity Published Content Parity
     // ------------------------------------------------------------------
     const subjectId = topic?.subject_id;
+    const reviewedMission = !isPreviewParam && publishedVersion.status === "published"
+      ? reviewedNumberMissionForLesson(lesson)
+      : null;
+    // Fetch the reviewed lesson's indispensable story block before the optional parallel reads.
+    // A transient error must not look like an empty lesson and render another subtopic.
+    const reviewedBlocks = reviewedMission
+      ? await readRequiredReviewedBlocks(
+          () => db.entities.LessonBlock.filter({ lesson_version_id: versionId, status: "published" }),
+          (block: any) => block.lesson_version_id === versionId && block.status === "published"
+            && block.block_type === "STORY_HOOK"
+            && readReviewedNumberRelease(block.payload, { title: lesson.topic_name, sp: lesson.sp_code })?.mission === reviewedMission,
+        )
+      : null;
+    if (reviewedMission && !reviewedBlocks) {
+      return Response.json({
+        success: false,
+        error: "Pengembaraan ini belum dapat dimuatkan. Sila cuba lagi.",
+      }, { status: 503, headers: resHeaders });
+    }
     const [
       subject,
       learningStandard,
@@ -190,7 +211,7 @@ Deno.serve(async (req) => {
       // We apply status prioritisation in-memory below, with a fallback to all available content.
       // This ensures draft/generated lessons load while still preferring published rows.
       db.entities.LessonContent.filter({ lesson_version_id: versionId }).catch(() => []),
-      db.entities.LessonBlock.filter({ lesson_version_id: versionId }).catch(() => []),
+      reviewedBlocks ?? db.entities.LessonBlock.filter({ lesson_version_id: versionId }).catch(() => []),
       db.entities.LessonMediaAsset.filter({ lesson_version_id: versionId }).catch(() => []),
       db.entities.Flashcard.filter({ lesson_version_id: versionId }).catch(() => []),
       db.entities.LearningActivity.filter({ lesson_version_id: versionId }).catch(() => []),
