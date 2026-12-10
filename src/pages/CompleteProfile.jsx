@@ -5,13 +5,13 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useToast } from "@/components/ui/use-toast";
 import {
-  ChevronLeft, ChevronRight, User, ShieldCheck, Settings, Loader2,
-  Check, Copy, ArrowRight
+  ChevronLeft, ChevronRight, User, Settings, Loader2
 } from "lucide-react";
 import ProfileStep from "@/components/profile/ProfileStep";
 import RoleSpecificStep from "@/components/profile/RoleSpecificStep";
 import PreferencesStep from "@/components/profile/PreferencesStep";
-import { hashPin } from "@/lib/credentials";
+import { Navigate } from "react-router-dom";
+import GuardianSetup from "@/components/parent/GuardianSetup";
 
 export default function CompleteProfile() {
   const { toast } = useToast();
@@ -20,8 +20,6 @@ export default function CompleteProfile() {
   const [currentStep, setCurrentStep] = useState(1);
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
-  const [createdChildSummary, setCreatedChildSummary] = useState(null);
-  const [copiedKey, setCopiedKey] = useState(null);
 
   // Profile fields
   const [nickname, setNickname] = useState("");
@@ -40,15 +38,6 @@ export default function CompleteProfile() {
   const [dailyGoalMinutes, setDailyGoalMinutes] = useState(20);
   const [favoriteSubjectsList, setFavoriteSubjectsList] = useState([]);
   const [difficultyPreference, setDifficultyPreference] = useState("medium");
-
-  // Parent-specific: Guardian PIN + First Child Setup
-  const [parentGatePin, setParentGatePin] = useState("");
-  const [addChildNow, setAddChildNow] = useState(true);
-  const [childNickname, setChildNickname] = useState("");
-  const [childGrade, setChildGrade] = useState("Tahun 1");
-  const [childPin, setChildPin] = useState("");
-  const [childAvatar, setChildAvatar] = useState("🦖");
-  const [childCreature, setChildCreature] = useState("mat");
 
   // Teacher-specific (KIV)
   const [teachingSubjects, setTeachingSubjects] = useState("");
@@ -121,29 +110,6 @@ export default function CompleteProfile() {
           toast({ title: "Sila lengkapkan butiran sekolah", variant: "destructive" });
           return false;
         }
-      } else if (user?.app_role === "parent") {
-        if (!/^\d{4}$/.test(parentGatePin)) {
-          toast({
-            title: "PIN Penjaga 4-Digit Diperlukan",
-            description: "Tetapkan 4 digit nombor untuk mengunci Mod Ibu Bapa.",
-            variant: "destructive",
-          });
-          return false;
-        }
-        if (addChildNow) {
-          if (!childNickname.trim()) {
-            toast({ title: "Masukkan nama panggilan anak", variant: "destructive" });
-            return false;
-          }
-          if (!/^\d{4}$/.test(childPin)) {
-            toast({
-              title: "PIN Anak 4-Digit Diperlukan",
-              description: "Masukkan 4 digit nombor untuk log masuk anak.",
-              variant: "destructive",
-            });
-            return false;
-          }
-        }
       } else if (user?.app_role === "teacher") {
         if (!teachingSubjects || !teachingLevel) {
           toast({ title: "Sila lengkapkan butiran pengajaran", variant: "destructive" });
@@ -162,16 +128,6 @@ export default function CompleteProfile() {
 
   const handleBack = () => {
     setCurrentStep((prev) => Math.max(prev - 1, 1));
-  };
-
-  const copyField = async (value, key) => {
-    try {
-      await navigator.clipboard.writeText(value);
-      setCopiedKey(key);
-      setTimeout(() => setCopiedKey(null), 1800);
-    } catch {
-      // Ignore clipboard failures
-    }
   };
 
   const handleSubmit = async () => {
@@ -244,51 +200,6 @@ export default function CompleteProfile() {
         }
       }
 
-      let createdChild = null;
-      if (finalRole === "parent") {
-        // Save Guardian Lock PIN server-side + local fallback
-        if (/^\d{4}$/.test(parentGatePin)) {
-          if (user?.id) {
-            localStorage.setItem(`studyquest_parent_gate_pin_${user.id}`, hashPin(parentGatePin));
-          }
-          await base44.functions
-            .invoke("manageParentPin", { action: "set_pin", pin: parentGatePin })
-            .catch(() => null);
-        }
-
-        // Create First Child Account if enabled
-        if (addChildNow && childNickname.trim() && /^\d{4}$/.test(childPin)) {
-          try {
-            const childRes = await base44.functions.invoke("createChildAccount", {
-              nickname: childNickname.trim(),
-              fullName: childNickname.trim(),
-              grade: childGrade,
-              pin: childPin,
-              selectedAvatar: childAvatar,
-              selectedCreature: childCreature,
-              state: state || undefined,
-            });
-            const payload = childRes?.data || childRes;
-            if (payload?.success && payload?.student) {
-              createdChild = payload.student;
-            }
-          } catch (childErr) {
-            console.warn("First child creation during onboarding skipped:", childErr);
-          }
-        }
-      }
-
-      if (createdChild) {
-        setCreatedChildSummary(createdChild);
-        toast({
-          title: "Persediaan Keluarga Selesai!",
-          description: `Profil ${createdChild.nickname} berjaya didaftarkan.`,
-          duration: 2500,
-        });
-        setSaving(false);
-        return;
-      }
-
       toast({
         title: "Profil Selesai!",
         description: "Selamat datang ke StudyQuest.",
@@ -333,89 +244,12 @@ export default function CompleteProfile() {
     );
   }
 
-  // Post-onboarding Child Credentials Card for Parents
-  if (createdChildSummary) {
-    return (
-      <div className="min-h-screen bg-[#F7F8F4] text-[#10261F] py-10 px-4 flex items-center justify-center">
-        <Card className="w-full max-w-lg bg-white border-[#DEE3D8] rounded-2xl shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
-          <CardHeader className="text-center pb-3">
-            <div className="w-12 h-12 rounded-2xl bg-[#EDF4F0] border border-[#D4E2DA] flex items-center justify-center mx-auto mb-2 text-2xl">
-              {createdChildSummary.selected_avatar || "🦖"}
-            </div>
-            <CardTitle className="font-heading text-xl font-bold text-[#10261F]">
-              Akaun Keluarga Sedia!
-            </CardTitle>
-            <p className="text-xs text-[#586D65] mt-1">
-              Simpan butiran log masuk {createdChildSummary.nickname} di bawah untuk peranti anak.
-            </p>
-          </CardHeader>
-          <CardContent className="space-y-3">
-            <div className="rounded-xl bg-[#F7F8F4] border border-[#DEE3D8] p-3.5 flex items-center justify-between">
-              <div>
-                <p className="text-[11px] font-semibold text-[#586D65] uppercase">ID Murid</p>
-                <p className="font-mono text-base font-bold text-[#133E30] tabular-metric">
-                  {createdChildSummary.student_id}
-                </p>
-              </div>
-              <Button
-                type="button"
-                variant="ghost"
-                size="sm"
-                onClick={() => copyField(createdChildSummary.student_id, "sid")}
-                className="text-[#133E30] hover:bg-[#EDF4F0] rounded-lg"
-              >
-                {copiedKey === "sid" ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
-              </Button>
-            </div>
-
-            <div className="rounded-xl bg-[#F7F8F4] border border-[#DEE3D8] p-3.5 flex items-center justify-between">
-              <div>
-                <p className="text-[11px] font-semibold text-[#586D65] uppercase">Username</p>
-                <p className="font-mono text-base font-bold text-[#10261F]">
-                  {createdChildSummary.username}
-                </p>
-              </div>
-              <Button
-                type="button"
-                variant="ghost"
-                size="sm"
-                onClick={() => copyField(createdChildSummary.username, "uname")}
-                className="text-[#133E30] hover:bg-[#EDF4F0] rounded-lg"
-              >
-                {copiedKey === "uname" ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
-              </Button>
-            </div>
-
-            <div className="rounded-xl bg-amber-50 border border-amber-200 p-3.5 flex items-center justify-between">
-              <div>
-                <p className="text-[11px] font-semibold text-amber-800 uppercase">PIN Anak &amp; Tahap</p>
-                <p className="font-mono text-base font-bold text-amber-900 tabular-metric">
-                  {createdChildSummary.child_login_pin} · {createdChildSummary.education_level}
-                </p>
-              </div>
-            </div>
-
-            <Button
-              type="button"
-              onClick={() => { globalThis.location.href = "/parent"; }}
-              className="w-full h-11 rounded-xl bg-[#133E30] hover:bg-[#1A5240] text-white font-semibold text-sm mt-2"
-            >
-              Masuk ke Portal Ibu Bapa <ArrowRight className="w-4 h-4 ml-2" />
-            </Button>
-          </CardContent>
-        </Card>
-      </div>
-    );
+  if (user.app_role === "parent") {
+    return user.profile_completed === true ? <Navigate to="/parent" replace /> : <GuardianSetup guardian={user} />;
   }
 
   const steps =
-    user.app_role === "parent"
-      ? [
-          { num: 1, title: "Profil Anda", icon: User },
-          { num: 2, title: "PIN & Anak", icon: ShieldCheck },
-          { num: 3, title: "Notifikasi", icon: Settings },
-        ]
-      : [
+ [
           { num: 1, title: "Profil", icon: User },
           { num: 2, title: "Sekolah", icon: ShieldCheck },
           { num: 3, title: "Keutamaan", icon: Settings },
@@ -498,13 +332,7 @@ export default function CompleteProfile() {
                   educationLevel={educationLevel} setEducationLevel={setEducationLevel}
                   gradeYear={gradeYear} setGradeYear={setGradeYear}
                   age={null}
-                  parentGatePin={parentGatePin} setParentGatePin={setParentGatePin}
-                  addChildNow={addChildNow} setAddChildNow={setAddChildNow}
-                  childNickname={childNickname} setChildNickname={setChildNickname}
-                  childGrade={childGrade} setChildGrade={setChildGrade}
-                  childPin={childPin} setChildPin={setChildPin}
-                  childAvatar={childAvatar} setChildAvatar={setChildAvatar}
-                  childCreature={childCreature} setChildCreature={setChildCreature}
+
                   teachingSubjects={teachingSubjects} setTeachingSubjects={setTeachingSubjects}
                   teachingLevel={teachingLevel} setTeachingLevel={setTeachingLevel}
                 />
