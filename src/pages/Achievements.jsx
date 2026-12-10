@@ -120,26 +120,30 @@ export default function Achievements() {
         </div>
       </motion.div>
 
-      {/* Category Filter */}
-      <div className="flex gap-2 overflow-x-auto pb-1">
-        {ACHIEVEMENT_CATEGORIES.map((cat) => (
-          <button
-            key={cat.id}
-            onClick={() => setFilter(cat.id)}
-            className={`flex items-center gap-1.5 px-4 py-2 rounded-xl font-semibold text-xs whitespace-nowrap transition-colors shrink-0 border ${
-              filter === cat.id
-                ? "bg-[#133E30] border-[#133E30] text-white"
-                : "bg-white text-[#3C544B] border-[#DEE3D8] hover:bg-[#EFF4F0]"
-            }`}
-          >
-            <span>{cat.icon}</span>
-            <span>{cat.label}</span>
-          </button>
-        ))}
-      </div>
+      <section aria-labelledby="achievement-category-label" className="space-y-2.5">
+        <h2 id="achievement-category-label" className="font-heading text-base font-bold text-[#10261F]">Pilih jenis lencana</h2>
+        <div className="grid grid-cols-2 gap-2 min-[480px]:grid-cols-3 lg:grid-cols-4" role="group" aria-labelledby="achievement-category-label">
+          {ACHIEVEMENT_CATEGORIES.map((cat) => (
+            <button
+              key={cat.id}
+              type="button"
+              aria-pressed={filter === cat.id}
+              onClick={() => setFilter(cat.id)}
+              className={`flex min-h-12 min-w-0 items-center gap-2 rounded-xl border px-3 py-2.5 text-left text-sm font-semibold leading-snug transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#133E30] ${
+                filter === cat.id
+                  ? "border-[#133E30] bg-[#133E30] text-white"
+                  : "border-[#DEE3D8] bg-white text-[#3C544B] hover:bg-[#EFF4F0]"
+              }`}
+            >
+              <span aria-hidden="true" className="shrink-0">{cat.icon}</span>
+              <span className="min-w-0 break-words">{cat.id === "streak" ? "Hari Berturut" : cat.label}</span>
+            </button>
+          ))}
+        </div>
+      </section>
 
       {/* Achievement Grid */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3.5">
+      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3.5 md:grid-cols-4">
         {filtered.map((achievement, idx) => (
           <AchievementCard key={achievement.id} achievement={achievement} index={idx} />
         ))}
