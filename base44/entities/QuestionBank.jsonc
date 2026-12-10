@@ -2,6 +2,10 @@
   "name": "QuestionBank",
   "type": "object",
   "properties": {
+    "assessment_id": {
+      "type": "string",
+      "description": "ID of the assessment to which this question belongs"
+    },
     "lesson_id": {
       "type": "string",
       "description": "ID of the parent Lesson (now optional \u2014 questions are reusable across lessons)"

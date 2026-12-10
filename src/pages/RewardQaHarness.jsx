@@ -2,7 +2,7 @@ import React,{useState} from "react";
 import {base44} from "@/api/base44Client";
 const safeHosts = new Set(["preview--6a3f271e41dc4ee0d0d5abdf--b-e35b8d1.base44.app", "preview-sandbox--6a3f271e41dc4ee0d0d5abdf--b-e35b8d1.base44.app"]);
 const isolatedTopic = "6b151e90e37d81c8912552ee";
-const name = "QA Ganjaran Syiling XP (Ujian Sahaja)";
+const name = "QA Ganjaran Syiling XP V2 (Ujian Sahaja)";
 const username = "muridqat1_3903";
 const checked = (value, message) => {if(!value) throw new Error(message);};
 export default function RewardQaHarness(){
@@ -39,10 +39,13 @@ export default function RewardQaHarness(){
    const rows=await Promise.all([["1 + 1 = ?","2","3"],["2 + 2 = ?","4","5"]].map(([question,correct_answer,wrong],i)=>T.QuestionBank.create({
     question_id:"qa-reward-"+assessment.id+"-"+i,assessment_id:assessment.id,question,correct_answer,difficulty:"easy",question_type:"mcq",status:"published",options_json:JSON.stringify([correct_answer,wrong]),
    })));
-   const inputs=rows.map(row=>({question_id:row.id,selected_option_id:row.correct_answer}));
+   const persisted=await T.QuestionBank.filter({assessment_id:assessment.id});
+   log("Soalan yang dipautkan",persisted.length);
+   checked(persisted.length===2,"Dua soalan tidak dipautkan ke kuiz di Test Data.");
+   const inputs=rows.map((row,i)=>({question_id:row.id,selected_option_id:["2","4"][i]}));
    const submit=async(answers)=>{
     const {data}=await base44.functions.invoke("submitAssessment",{student_id:pupil,child_session_token:token,assessment_id:assessment.id,answers,duration_seconds:35});
-    return {success:data?.success,score:data?.score,coins:data?.coins_earned,xp:data?.xp_earned,duplicate:data?.is_duplicate===true,settled:data?.reward_settled,attempt:data?.attempt_id};
+    return {success:data?.success,score:data?.score,correct:data?.correct_count,total:data?.total_questions,coins:data?.coins_earned,xp:data?.xp_earned,duplicate:data?.is_duplicate===true,settled:data?.reward_settled,attempt:data?.attempt_id};
    };
    const one=await submit(inputs);
    log("Kuiz pertama",one);

@@ -169,9 +169,13 @@ export default async function(req: Request): Promise<Response> {
       questions = fallbackQuestions.filter((q: any) => q.status === "published" || !q.status);
     }
 
+    if (questions.length === 0) {
+      return Response.json({ success: false, error: "Tiada soalan untuk kuiz ini. Tiada ganjaran atau percubaan direkodkan." }, { status: 404 });
+    }
+
     // 5. Evaluate Answers Server-Side with ID, Custom Field, and Label Support
     let correctCount = 0;
-    const totalQuestions = questions.length > 0 ? questions.length : answers.length;
+    const totalQuestions = questions.length;
     const questionResults: any[] = [];
 
     for (const q of questions) {
