@@ -18,8 +18,10 @@ export function planProductionDrafts(candidate){
    return {mission,name,title,sp,payload};
  });
 }
-export async function stageProductionDrafts(db,candidate){
- const plan=planProductionDrafts(candidate);
+export async function stageProductionDrafts(db,candidate,mission){
+ const all=planProductionDrafts(candidate);
+ if(mission!==undefined&&!names.includes(mission))throw Error("Subtopik tidak sah.");
+ const plan=mission?all.filter(x=>x.mission===mission):all;
  const topic=await db.Topic.get(NUMBER_PRODUCTION_TOPIC).catch(()=>null);
  if(topic?.id!==NUMBER_PRODUCTION_TOPIC||topic.form_level!=="Tahun 1"||topic.subject_id!=="6a3f275441dc4ee0d0d5abe9")throw Error("Hanya pangkalan data produksi Matematik Tahun 1 dibenarkan.");
  const prepared=[];

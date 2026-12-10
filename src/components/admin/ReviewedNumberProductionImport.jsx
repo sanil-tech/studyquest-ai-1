@@ -11,9 +11,15 @@ export default function ReviewedNumberProductionImport(){
    e.preventDefault();if(busy)return;
    setBusy(true);setError("");
    try{
-     const result=await base44.functions.invoke("stageReviewedNumberProduction",JSON.parse(source));
-     if(!result.data?.success||result.data.drafts?.length!==9)throw Error(result.data?.error??"Tiada pengesahan sembilan draf.");
-     setRows(result.data.drafts);setSource("");
+     const candidate=JSON.parse(source), keys=["write","combine","hundred","place","more","order","pattern","estimate","round"];
+     const saved=[];
+     for(const mission of keys){
+       const result=await base44.functions.invoke("stageReviewedNumberProduction",{mission,candidate});
+       const row=result.data?.drafts?.[0];
+       if(!result.data?.success||row?.mission!==mission||!row.versionId)throw Error(result.data?.error??"Tiada pengesahan draf "+mission+".");
+       saved.push(row);setRows([...saved]);
+     }
+     setSource("");
    }catch(err){setError(err?.response?.data?.error??err?.message??"Pemindahan gagal.");}
    finally{setBusy(false);}
  }
