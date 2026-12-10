@@ -76,7 +76,7 @@ export function matchesReviewedComparisonBank(lessonId, versionId, bank, status)
    try{return JSON.stringify(JSON.parse(row.options_json))===JSON.stringify(q.choices);}catch{return false;}
  });
 }
-export function correctReviewedComparisonCore(answers) {
- return Array.isArray(answers)&&answers.length===5&&practiceQuestions("compare").slice(0,5).every((q,i)=>
+export function correctReviewedComparisonCore(answers,offset=0) {
+ return Array.isArray(answers)&&answers.length===5&&practiceQuestions("compare").slice(offset,offset+5).every((q,i)=>
     Number.isInteger(answers[i])&&q.choices[answers[i]]===q.answer);
 }

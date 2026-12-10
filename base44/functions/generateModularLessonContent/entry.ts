@@ -120,7 +120,6 @@ const FIVE_PHASE_LESSON_SCHEMA = {
             }
           }
         },
-        },
         required: ["id", "order_index", "phase", "type", "title", "content"]
       },
       minItems: 15,

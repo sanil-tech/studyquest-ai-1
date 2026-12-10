@@ -22,10 +22,10 @@ export async function completeTulisAudio(lesson) {
   const plan=await tulisAudioPlan(lesson.blocks);
   return Object.keys(plan||{}).length===51 && Object.entries(plan).every(([id,hash])=>tulisAsset(lesson.sukuAudio?.[id],hash));
 }
-export function tulisCoreCorrect(lesson,answers) {
+export function tulisCoreCorrect(lesson,answers,offset=0) {
   const q=lesson?.blocks[5]?.content?.questions;
   return q?.length===10 && Array.isArray(answers) && answers.length===5 &&
-    q.slice(0,5).every((x,i)=>typeof answers[i]==="string" && answers[i].length<=40 && checkWriting(x,answers[i]).correct);
+    q.slice(offset,offset+5).every((x,i)=>typeof answers[i]==="string" && answers[i].length<=40 && checkWriting(x,answers[i]).correct);
 }
 export function tulisBankRows(lesson,lessonId,versionId) {
   return lesson.blocks[5].content.questions.map((q,i)=>({

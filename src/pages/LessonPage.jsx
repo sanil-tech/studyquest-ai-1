@@ -255,6 +255,17 @@ export default function LessonPage() {
     const release=readReviewedNumberRelease(reviewedNumberPayload,{title:lesson.topic_name,sp:lesson.sp_code});
     return release?.mission==="compare"&&lesson.id!=="6b1a093fb3ec8e29c8a217a2"?null:release;
   },[packageData,isDraftPreview,reviewedNumberPayload]);
+  const rewardActions = (name, lesson_version_id) => {
+    if(isPreviewMode)return {};
+    const submit=async (mode,answers)=>{
+      const child_session_token=getChildSessionToken();
+      if(!child_session_token)throw new Error("Log masuk melalui Portal Murid untuk menyimpan ganjaran.");
+      const {data}=await base44.functions.invoke(name,{child_session_token,lesson_version_id,mode,answers});
+      if(data?.success!==true||(mode==="complete"&&data.completed!==true))throw new Error("Ganjaran belum disimpan. Cuba lagi.");
+      return data.reward;
+    };
+    return {onCoreComplete:answers=>submit("complete",answers),onBonusComplete:answers=>submit("bonus",answers)};
+  };
   const backToMissionMap=()=>navigate(missionMapPath(subjectId,topicId));
   const totalBlocks = sortedBlocks.length || 1;
   const currentBlock = sortedBlocks[currentBlockIndex] || null;
@@ -556,59 +567,26 @@ export default function LessonPage() {
           {canPublishNumber&&<ReviewedNumberPublishPanel key={releaseVersionId} versionId={releaseVersionId} title={numberRelease.name} reviewComplete={completedNumberReview===releaseVersionId}/>}
           {releaseVersionId ? <ReviewedNumberStudent key={releaseVersionId} release={numberRelease} onMap={backToMissionMap}
             onReviewComplete={canPublishNumber?()=>setCompletedNumberReview(releaseVersionId):undefined}
-            onCoreComplete={isPreviewMode?undefined:async answers=>{
-              const childToken=getChildSessionToken();
-              if(!childToken)throw new Error("Log masuk melalui Portal Murid untuk menyimpan kemajuan.");
-              const {data}=await base44.functions.invoke("completeReviewedNumberPractice",{
-                lesson_version_id:releaseVersionId,child_session_token:childToken,mode:"complete",answers
-              });
-              if(data?.success!==true||data?.completed!==true)throw new Error("Kemajuan belum disimpan.");
-            }}/> : numberRelease?.mission==="compare" ? (
+            {...rewardActions("completeReviewedNumberPractice",releaseVersionId)}/> : numberRelease?.mission==="compare" ? (
             <BanyakSedikitStudent key={v2LessonData.lesson_version_id} release={numberRelease} onMap={backToMissionMap}
               onReviewComplete={canPublishComparison?()=>setCompletedComparisonReview(comparisonVersionId):undefined}
-              onCoreComplete={isPreviewMode?undefined:async answers=>{
-                const childToken=getChildSessionToken();
-                if(!childToken)throw new Error("Log masuk melalui Portal Murid untuk menyimpan kemajuan.");
-                const {data}=await base44.functions.invoke("completeBanyakSedikitPractice",{
-                  lesson_version_id:v2LessonData.lesson_version_id,child_session_token:childToken,mode:"complete",answers
-                });
-                if(data?.success!==true||data?.completed!==true)throw new Error("Kemajuan belum disimpan.");
-              }}/>) : isTulisPackage ? (tulisView ? (
+              {...rewardActions("completeBanyakSedikitPractice",v2LessonData.lesson_version_id)}/>) : isTulisPackage ? (tulisView ? (
             <TulisTwentyJourney key={v2LessonData.lesson_version_id} blocks={tulisView.blocks} sukuAudio={tulisView.sukuAudio} preview={isPreviewMode}
-              onCoreComplete={isPreviewMode ? undefined : async answers => {
-                const childToken=getChildSessionToken();
-                if(!childToken)throw new Error("Log masuk melalui Portal Murid untuk menyimpan kemajuan.");
-                const {data}=await base44.functions.invoke("completeTulisTwentyPractice",{child_session_token:childToken,lesson_version_id:v2LessonData.lesson_version_id,mode:"complete",answers});
-                if(!data?.completed)throw new Error("Kemajuan belum disimpan.");
-              }}/>
+              {...rewardActions("completeTulisTwentyPractice",v2LessonData.lesson_version_id)}/>
           ) : <p role="status">Pengembaraan Tulis 11 hingga 20 belum tersedia.</p>) : twentyView.kind === "twenty" ? (
             <KenaliTwentyJourney key={v2LessonData.lesson_version_id} lesson={twentyView.lesson} preview={isPreviewMode}
-              onCoreComplete={isPreviewMode ? undefined : async (answers) => {
-                const childToken = getChildSessionToken();
-                if (!childToken) throw new Error("Log masuk melalui Portal Murid untuk menyimpan kemajuan.");
-                const {data} = await base44.functions.invoke("completeKenaliTwentyPractice", {
-                  child_session_token: childToken, lesson_version_id: v2LessonData.lesson_version_id, mode:"complete", answers,
-                });
-                if (data?.success !== true || data?.completed !== true) throw new Error("Kemajuan belum disimpan.");
-              }} />
+              {...rewardActions("completeKenaliTwentyPractice",v2LessonData.lesson_version_id)}/>
           ) : packageData?.lesson?.id === "6b1809819764159d77cc0d40" ? (
             <p role="status">Pengembaraan Kenali 11 hingga 20 belum tersedia.</p>
           ) : isKenaliTenPackage ? (
             <KenaliTenJourney key={v2LessonData.lesson_version_id} lesson={v2LessonData} isPreview={isPreviewMode}
-              onCoreComplete={isPreviewMode ? undefined : async (answers) => {
-                const childToken = getChildSessionToken();
-                if (!childToken) throw new Error("Log masuk melalui Portal Murid untuk menyimpan kemajuan.");
-                const { data } = await base44.functions.invoke("completeKenaliTenPractice", {
-                  child_session_token: childToken, lesson_version_id: v2LessonData.lesson_version_id,
-                  mode: "complete", answers,
-                });
-                if (data?.success !== true || data?.completed !== true) throw new Error("Kemajuan belum disimpan.");
-              }} />
+              {...rewardActions("completeKenaliTenPractice",v2LessonData.lesson_version_id)}/>
           ) : <LessonShellRenderer
             lessonShell={v2LessonData}
             preferPublishedContent={isPublishedKenaliSifar}
             studentName={studentName}
             enableVisualDiagnostics={isPreviewMode}
+            onJourneyMap={backToMissionMap}
           onLessonComplete={async (result) => {
             if (isPublishedKenaliSifar && result?.activityType === "lesson_reinforcement") {
               if (isPreviewMode) return;
@@ -618,9 +596,10 @@ export default function LessonPage() {
                 child_session_token: childToken,
                 lesson_version_id: v2LessonData.lesson_version_id,
                 mode: "complete",
+                answers: result.verifiedCoreAnswers,
               });
               if (data?.success !== true || data?.completed !== true) throw new Error(data?.error || "Kemajuan belum disimpan.");
-              return;
+              return data.reward;
             }
             if (!isPreviewMode) {
               const studentId = await getActiveStudentId();

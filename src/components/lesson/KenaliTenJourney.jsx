@@ -1,3 +1,4 @@
+import SubtopicRewardNotice from "./SubtopicRewardNotice";
 import React, { useEffect, useRef, useState } from "react";
 import { afterTenFeedback, holdTenCountAudio } from "@/lib/tenFeedbackAdvance.mjs";
 import { ZERO_STAGES } from "@/lib/kenaliSifarJourney";
@@ -43,7 +44,7 @@ function NumberCard({count}) {
   return <p className="flex items-baseline gap-3"><strong className="text-4xl text-teal-950">{count}</strong><span className="text-2xl font-bold">{NUMBER_WORDS[count]}</span></p>;
 }
 
-export default function KenaliTenJourney({lesson, isPreview = true, onCoreComplete}) {
+export default function KenaliTenJourney({lesson, isPreview = true, onCoreComplete, onBonusComplete}) {
   const data=t=>lesson.blocks.find(b=>b.block_type===t)?.content||{};
   const story=data("STORY_HOOK"), bank=data("KNOWLEDGE_CHECK").questions||[];
   const practiceCards=data("INTERACTIVE_PRACTICE").seed_data?.pairs||[];
@@ -117,20 +118,31 @@ export default function KenaliTenJourney({lesson, isPreview = true, onCoreComple
     setMarks(next);
     if(teaching) play(tenCountClip(next.length,count),false,undefined,true);
   }
+  const [reward,setReward]=useState(null);
+  const bonusAnswers=useRef([]);
   const saveCore = async () => {
     if (!onCoreComplete || !["idle","error"].includes(saveStateRef.current)) return;
     saveStateRef.current="saving";setSaveState("saving");setSaveMessage("");
     try {
-      await onCoreComplete(coreAnswers.current.slice(0,5));
+      setReward(await onCoreComplete(coreAnswers.current.slice(0,5)));
       saveStateRef.current="saved";setSaveState("saved");
     } catch (error) {
       saveStateRef.current="error";setSaveState("error");
       setSaveMessage(error?.message || "Kemajuan belum disimpan.");
     }
   };
-  const nextQuiz=(answer)=>{
+  const nextQuiz=async (answer)=>{
     if(answer!==q.correct_index)return;
     if(part===0)coreAnswers.current[index]=answer;
+    else {
+      bonusAnswers.current[index]=answer;
+      if(index===4&&onBonusComplete){
+        if(saveStateRef.current==="saving")return;
+        saveStateRef.current="saving";setSaveState("saving");setSaveMessage("");
+        try{setReward(await onBonusComplete(bonusAnswers.current.slice(0,5)));saveStateRef.current="saved";setSaveState("saved");}
+        catch(e){saveStateRef.current="saved";setSaveState("saved");setSaveMessage(e.message);return;}
+      }
+    }
     if(index===4){setResult(true);play(part===0?"bonus":"finish");if(part===0)void saveCore();return}
     setChoice(null);setIndex(index+1);play("question-"+(part*5+index+1));
   };
@@ -142,6 +154,8 @@ export default function KenaliTenJourney({lesson, isPreview = true, onCoreComple
   };
 
   return <section className={panel+" space-y-4"} aria-label="Pengembaraan Kenali 1 hingga 10">
+    <SubtopicRewardNotice reward={reward}/>
+    {part===1&&saveMessage&&<p role="alert">{saveMessage}</p>}
     <audio ref={player} preload="none" onError={()=>setAudioError(true)}/>
     <div className="flex flex-wrap items-start justify-between gap-3">
       <div><p className="text-sm font-bold uppercase tracking-wide text-teal-800">Kenali 1 hingga 10 · Suku Penyu</p>
@@ -207,7 +221,7 @@ export default function KenaliTenJourney({lesson, isPreview = true, onCoreComple
     {stage===4&&(finished?<div role="status"><h3 className="text-xl font-bold">Pengembaraan selesai!</h3><p>{TEN_COPY.finish}</p><p>{data("LEARNING_OBJECTIVE").i_can_statement || TEN_FOCUS}</p></div>:result?<>
       <h3 className="text-xl font-bold">{part===0?"Lima soalan selesai!":"Laluan Rahsia selesai!"}</h3>
       {part===0&&<p>Mahukah kamu cuba lima soalan lagi? Kamu juga boleh tamat sekarang.</p>}
-      <div className="flex flex-wrap gap-2">{part===0&&<button className={outline} onClick={()=>{setPart(1);setIndex(0);setChoice(null);setMarks([]);setResult(false);play("question-5")}}>Cuba Laluan Rahsia</button>}
+      <div className="flex flex-wrap gap-2">{part===0&&<button disabled={!!onCoreComplete&&saveState!=="saved"} className={outline} onClick={()=>{setPart(1);setIndex(0);setChoice(null);setMarks([]);setResult(false);play("question-5")}}>Cuba Laluan Rahsia</button>}
         <button className={forward} onClick={()=>{setFinished(true);play("finish")}}>Tamat pengembaraan</button></div>
     </>:q&&<>
       <p className="font-bold text-teal-900">{part===0?"Latihan":"Laluan Rahsia"} · Soalan {index+1} / 5</p>

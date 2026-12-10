@@ -13,9 +13,9 @@ export function matchesNumberBank(mission,lessonId,versionId,sp,bank,status){
  if(expected.length!==10||!Array.isArray(bank)||bank.length!==expected.length)return false;
  return expected.every(row=>bank.some(got=>Object.entries({...row,status}).every(([key,value])=>got?.[key]===value)));
 }
-export function correctNumberCore(mission,answers){
+export function correctNumberCore(mission,answers,offset=0){
  const bank=canonical[mission];
- return Array.isArray(answers)&&answers.length===5&&bank?.slice(0,5).every((q,i)=>{
+ return Array.isArray(answers)&&answers.length===5&&bank?.slice(offset,offset+5).every((q,i)=>{
    const got=answers[i];
    return Array.isArray(q.correct)?Array.isArray(got)&&got.length===q.correct.length&&got.every((v,j)=>norm(v)===norm(q.correct[j])):
      ["string","number"].includes(typeof got)&&norm(got)===norm(q.correct);

@@ -21,6 +21,16 @@
     "time_spent": {
       "type": "number"
     },
+    "journey_checkpoint_version": { "type": "string" },
+    "journey_checkpoint_json": { "type": "string" },
+    "bonus_reward_state": {
+      "type": "string", "enum": ["processing", "settled", "needs_review"]
+    },
+    "completion_reward_state": {
+      "type": "string",
+      "enum": ["processing", "settled", "needs_review"],
+      "description": "Server-recorded reward settlement state for first verified subtopic completion"
+    },
     "completed_at": {
       "type": "string"
     }

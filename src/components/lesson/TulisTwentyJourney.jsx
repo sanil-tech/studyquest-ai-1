@@ -1,3 +1,4 @@
+import SubtopicRewardNotice from "./SubtopicRewardNotice";
 import React, { useEffect, useId, useRef, useState } from "react";
 import { Check, Compass, Flag, Layers, PencilLine, Sparkles } from "lucide-react";
 import storyImage from "@/assets/images/tulis-11-20-storybook.webp";
@@ -163,11 +164,12 @@ function PaperWritingExample({number}){
   </figure>;
 }
 
-export default function TulisTwentyJourney({blocks,sukuAudio,preview=true,onCoreComplete}){
+export default function TulisTwentyJourney({blocks,sukuAudio,preview=true,onCoreComplete,onBonusComplete}){
   const [step,S]=useState(-1), [index,I]=useState(0), [seen,V]=useState(false), [bonus,B]=useState(false), [done,D]=useState(false);
   const [extraExample,setExtraExample]=useState(null);
   const [heardInvitation,setHeardInvitation]=useState(false);
   const heading=useRef(null), answer=useRef(null), coreAnswers=useRef([]), lock=useRef(false);
+  const bonusAnswers=useRef([]),[reward,setReward]=useState(null);
   const [saving,setSaving]=useState(false),[saveError,setSaveError]=useState("");
   const voice=useTulisVoice(blocks,sukuAudio);
   const go=(s,i=0)=>{
@@ -179,9 +181,11 @@ export default function TulisTwentyJourney({blocks,sukuAudio,preview=true,onCore
   const nextAnswer=async (value)=>{
     if(lock.current)return;
     if(index<5)coreAnswers.current[index]=value;
-    if(index===4&&onCoreComplete){
+    else bonusAnswers.current[index-5]=value;
+    const submit=index===4?onCoreComplete:index===9?onBonusComplete:null;
+    if(submit){
       lock.current=true;setSaving(true);setSaveError("");
-      try{await onCoreComplete(coreAnswers.current.slice(0,5));}
+      try{setReward(await submit((index===4?coreAnswers:bonusAnswers).current.slice(0,5)));}
       catch(err){setSaveError(err?.message||"Kemajuan belum disimpan. Cuba sekali lagi.");return;}
       finally{lock.current=false;setSaving(false);}
     }
@@ -281,6 +285,7 @@ export default function TulisTwentyJourney({blocks,sukuAudio,preview=true,onCore
       </div>
       {seen&&next(index<data(6).cards.length-1?"Kad seterusnya":"Mula pengukuhan",()=>index<data(6).cards.length-1?go(4,index+1):go(5))}
     </>}
+    <SubtopicRewardNotice reward={reward}/>
     {step===5&&(done?<><section className="sq-tulis-finale" aria-label="Misi Label Selesai">
       <div className="sq-note-object sq-tulis-seal" aria-hidden="true"><span>★</span></div>
       <div className="space-y-3">

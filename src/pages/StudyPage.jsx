@@ -275,7 +275,7 @@ export default function StudyPage() {
         <span className="text-xs font-semibold text-[#133E30]">Buka semula</span>
       </span>;
     }
-    const label = status === "loading" || status === "unknown" ? "Buka Nota" : fallback;
+    const label = status === "in_progress" ? "Sambung belajar" : status === "loading" || status === "unknown" ? "Buka Nota" : fallback;
     return <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#133E30] px-3 py-1.5 text-xs font-semibold text-white transition-colors group-hover:bg-[#1B5441]">
       <Play aria-hidden="true" className="size-3 fill-current" />
       <span>{label}</span>

@@ -17,29 +17,7 @@ interface AnswerInput {
   text_answer?: string;
 }
 
-const pendingByPupil = new Map<string, Promise<void>>();
-
-function answerKey(answers: any[]) {
-  const byQuestion = new Map<string, string>();
-  for (const answer of answers) {
-    if (!answer || typeof answer !== "object" || !answer.question_id) continue;
-    const value = String(answer.selected_option_id || answer.selected_option || answer.text_answer || "").trim();
-    if (value && !byQuestion.has(String(answer.question_id))) {
-      byQuestion.set(String(answer.question_id), value);
-    }
-  }
-  return JSON.stringify([...byQuestion.entries()].sort(([a], [b]) => a.localeCompare(b)));
-}
-
-function legacyAnswerKey(value: unknown): string | null {
-  try {
-    const parsed = typeof value === "string" ? JSON.parse(value) : value;
-    return Array.isArray(parsed) ? answerKey(parsed) : null;
-  } catch { return null; }
-}
-
 export default async function(req: Request): Promise<Response> {
-  let releasePupil: (() => void) | undefined;
   try {
     const base44 = createClientFromRequest(req);
     const body = await req.json().catch(() => ({}));
@@ -102,51 +80,51 @@ export default async function(req: Request): Promise<Response> {
       };
     }
 
-    // Serialize concurrent rewards for the same pupil while this worker is active.
-    const previous = pendingByPupil.get(studentId) ?? Promise.resolve();
-    let unlock!: () => void;
-    const gate = new Promise<void>((resolve) => { unlock = resolve; });
-    const current = previous.then(() => gate);
-    pendingByPupil.set(studentId, current);
-    releasePupil = () => {
-      unlock();
-      if (pendingByPupil.get(studentId) === current) pendingByPupil.delete(studentId);
-    };
-    await previous;
+    // 3. Compute Submission Hash for Idempotency Protection
+    const sortedAnswers = [...answers]
+      .sort((a, b) => String(a.question_id).localeCompare(String(b.question_id)))
+      .map((a) => ({
+        q: String(a.question_id),
+        o: String(a.selected_option_id || a.selected_option || a.text_answer || ""),
+      }));
 
-    const canonicalAnswers = answerKey(answers);
-    const rawHashString = `${studentId}:${assessment_id}:${canonicalAnswers}`;
-    const hashBuffer = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(rawHashString));
-    const submission_hash = Array.from(new Uint8Array(hashBuffer))
-      .map((b) => b.toString(16).padStart(2, "0")).join("");
-
-    // Read the same scoped attempt history used to decide first-pass rewards.
-    // If the read fails, do not guess that this is a new attempt.
-    const previousAttempts = await base44.asServiceRole.entities.QuizAttempt.filter({
-      student_id: studentId,
-      assessment_id,
-    });
-    const prev = previousAttempts.find((row: any) =>
-      row.submission_hash === submission_hash || legacyAnswerKey(row.answers_json) === canonicalAnswers,
+    const rawHashString = `${studentId}:${assessment_id}:${JSON.stringify(sortedAnswers)}`;
+    const hashBuffer = await crypto.subtle.digest(
+      "SHA-256",
+      new TextEncoder().encode(rawHashString)
     );
-    if (prev) {
-      // A partial award might already have changed the wallet or XP. Never retry it blindly.
-      const settled = prev.reward_settled !== false;
+    const submission_hash = Array.from(new Uint8Array(hashBuffer))
+      .map((b) => b.toString(16).padStart(2, "0"))
+      .join("");
+
+    // Check for existing duplicate submission hash
+    const existingDuplicates = await base44.asServiceRole.entities.QuizAttempt.filter({
+      submission_hash,
+    }).catch(() => []);
+
+    if (existingDuplicates.length > 0) {
+      const prev = existingDuplicates[0];
+
+      // If previous attempt exists but reward settlement failed, trigger re-settlement attempt
+      let reSettled = false;
+      if (prev.reward_settled === false && (prev.coins_earned > 0 || prev.xp_earned > 0)) {
+        reSettled = await reconcileAttemptRewards(base44, prev, studentId, assessment);
+      }
+
       return Response.json({
         success: true,
         is_duplicate: true,
-        message: settled ? "Jawapan ini sudah disimpan. Tiada ganjaran tambahan." : "Jawapan sudah disimpan. Ganjaran masih dalam semakan.",
+        message: "Penyerahan jawapan ini telah diproses sebelum ini.",
         attempt_id: prev.id,
         score: prev.score ?? prev.score_percentage ?? 0,
         score_percentage: prev.score_percentage ?? prev.score ?? 0,
-        passed: Boolean(prev.passed ?? prev.passed_status ?? ((prev.score ?? 0) >= (assessment.passing_score ?? 70))),
+        passed: Boolean(prev.passed ?? prev.passed_status),
         correct_count: prev.correct_count ?? 0,
         total_questions: prev.total_questions ?? 0,
-        xp_earned: 0,
-        coins_earned: 0,
+        xp_earned: prev.xp_earned ?? 0,
+        coins_earned: prev.coins_earned ?? 0,
         attempt_number: prev.attempt_number ?? 1,
-        reward_status: settled ? "already_claimed" : "pending_review",
-        reward_settled: settled,
+        reward_settled: reSettled || (prev.reward_settled ?? true),
       });
     }
 
@@ -169,13 +147,9 @@ export default async function(req: Request): Promise<Response> {
       questions = fallbackQuestions.filter((q: any) => q.status === "published" || !q.status);
     }
 
-    if (questions.length === 0) {
-      return Response.json({ success: false, error: "Tiada soalan untuk kuiz ini. Tiada ganjaran atau percubaan direkodkan." }, { status: 404 });
-    }
-
     // 5. Evaluate Answers Server-Side with ID, Custom Field, and Label Support
     let correctCount = 0;
-    const totalQuestions = questions.length;
+    const totalQuestions = questions.length > 0 ? questions.length : answers.length;
     const questionResults: any[] = [];
 
     for (const q of questions) {
@@ -262,7 +236,12 @@ export default async function(req: Request): Promise<Response> {
     const passingScore = assessment.passing_score ?? 70;
     const passed = scorePercentage >= passingScore;
 
-    // 6. Check previous attempts for repeat-pass protection.
+    // 6. Check Previous Attempts for Repeat Pass Protection
+    const previousAttempts = await base44.asServiceRole.entities.QuizAttempt.filter({
+      student_id: studentId,
+      assessment_id: assessment_id,
+    }).catch(() => []);
+
     const attemptNumber = previousAttempts.length + 1;
     const alreadyPassed = previousAttempts.some(
       (att: any) => att.passed === true || att.passed_status === true || (att.score && att.score >= passingScore)
@@ -330,7 +309,7 @@ export default async function(req: Request): Promise<Response> {
       if (coinsEarned > 0) {
         const wallets = await base44.asServiceRole.entities.Wallet.filter({
           student_id: studentId,
-        });
+        }).catch(() => []);
 
         if (wallets && wallets.length > 0) {
           const currentWallet = wallets[0];
@@ -351,18 +330,11 @@ export default async function(req: Request): Promise<Response> {
         }
       }
 
-      if (coinsEarned > 0) {
-        await base44.asServiceRole.entities.CoinTransaction.create({
-          student_id: studentId, type: "earn", amount: coinsEarned,
-          reason: "Ganjaran kuiz", reference_id: newAttempt.id,
-        });
-      }
-
       // Progress update (XP & Level)
       if (xpEarned > 0) {
         const progressList = await base44.asServiceRole.entities.Progress.filter({
           student_id: studentId,
-        });
+        }).catch(() => []);
 
         if (progressList && progressList.length > 0) {
           const prog = progressList[0];
@@ -408,7 +380,7 @@ export default async function(req: Request): Promise<Response> {
 
     } catch (settleErr: any) {
       console.error("Reward settlement error:", settleErr);
-      settlementError = "Ganjaran memerlukan semakan sebelum diproses semula.";
+      settlementError = settleErr?.message || "Ralat semasa mengemas kini ganjaran.";
     }
 
     // 10. Mark Attempt Settlement Status
@@ -565,11 +537,10 @@ export default async function(req: Request): Promise<Response> {
       passed: passed,
       correct_count: correctCount,
       total_questions: totalQuestions,
-      xp_earned: isSettled ? xpEarned : 0,
-      coins_earned: isSettled ? coinsEarned : 0,
+      xp_earned: xpEarned,
+      coins_earned: coinsEarned,
       already_passed: alreadyPassed,
-      reward_status: isSettled ? rewardStatus : "pending_review",
-      message: isSettled ? undefined : "Jawapan disimpan. Ganjaran masih dalam semakan.",
+      reward_status: rewardStatus,
       reward_settled: isSettled,
       attempt_number: attemptNumber,
       question_results: questionResults,
@@ -585,7 +556,64 @@ export default async function(req: Request): Promise<Response> {
       },
       { status: 500 }
     );
-  } finally {
-    releasePupil?.();
+  }
+}
+
+/**
+ * Reconciliation Helper: Re-attempts reward settlement for unsettled previous attempts
+ */
+async function reconcileAttemptRewards(
+  base44: any,
+  attempt: any,
+  studentId: string,
+  assessment: any
+): Promise<boolean> {
+  try {
+    const coinsEarned = attempt.coins_earned || 0;
+    const xpEarned = attempt.xp_earned || 0;
+    const now = new Date().toISOString();
+
+    if (coinsEarned > 0) {
+      const wallets = await base44.asServiceRole.entities.Wallet.filter({
+        student_id: studentId,
+      }).catch(() => []);
+
+      if (wallets && wallets.length > 0) {
+        await base44.asServiceRole.entities.Wallet.update(wallets[0].id, {
+          balance: (wallets[0].balance || 0) + coinsEarned,
+          coins: (wallets[0].coins || 0) + coinsEarned,
+          total_earned: (wallets[0].total_earned || 0) + coinsEarned,
+          updated_at: now,
+        });
+      }
+    }
+
+    if (xpEarned > 0) {
+      const progressList = await base44.asServiceRole.entities.Progress.filter({
+        student_id: studentId,
+      }).catch(() => []);
+
+      if (progressList && progressList.length > 0) {
+        const prog = progressList[0];
+        const newTotalXp = (prog.total_xp || prog.xp || 0) + xpEarned;
+        await base44.asServiceRole.entities.Progress.update(prog.id, {
+          total_xp: newTotalXp,
+          xp: newTotalXp,
+          level: Math.floor(newTotalXp / 100) + 1,
+          updated_at: now,
+        });
+      }
+    }
+
+    await base44.asServiceRole.entities.QuizAttempt.update(attempt.id, {
+      reward_settled: true,
+      reward_settled_at: now,
+      settlement_error: null,
+    });
+
+    return true;
+  } catch (err) {
+    console.error("Reconciliation failed for attempt:", attempt.id, err);
+    return false;
   }
 }
