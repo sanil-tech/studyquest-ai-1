@@ -1,5 +1,7 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { Outlet, Link, useLocation, useNavigate } from "react-router-dom";
+import * as Dialog from "@radix-ui/react-dialog";
+import { parentPortalSection } from "@/lib/parentPortalNavigation.mjs";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import { useViewMode } from "@/lib/ViewModeContext";
@@ -20,13 +22,22 @@ const studentNav = [
   { path: "/profile", icon: User, label: "Profil" },
 ];
 
-const parentNav = [
-  { path: "/parent", icon: Home, label: "Utama" },
-  { path: "/parent/children", icon: Users, label: "Anak" },
-  { path: "/parent/rewards", icon: Gift, label: "Ganjaran" },
-  { path: "/parent/approvals", icon: CheckSquare, label: "Kelulusan" },
-  { path: "/parent/tips", icon: Lightbulb, label: "Panduan" },
+const parentGroups = [
+  { label: "Keluarga", items: [
+    { path: "/parent", area: "home", icon: Home, label: "Utama" },
+    { path: "/parent/children", area: "children", icon: Users, label: "Urus Anak" },
+  ]},
+  { label: "Ganjaran", items: [
+    { path: "/parent/rewards", area: "rewards", icon: Gift, label: "Ganjaran Keluarga" },
+    { path: "/parent/approvals", area: "approvals", icon: CheckSquare, label: "Kelulusan Ganjaran" },
+  ]},
+  { label: "Akaun & Bantuan", items: [
+    { path: "/parent/profile", area: "profile", icon: User, label: "Profil Penjaga" },
+    { path: "/parent/billing", area: "billing", icon: FileBarChart, label: "Pelan & Langganan" },
+    { path: "/parent/tips", area: "tips", icon: Lightbulb, label: "Panduan Ibu Bapa" },
+  ]},
 ];
+const parentNav = parentGroups.flatMap(group => group.items);
 
 const teacherNav = [
   { path: "/teacher", icon: BarChart3, label: "Analitis Kelas" },
@@ -67,6 +78,22 @@ export default function AppLayout() {
   const [unreadCount, setUnreadCount] = useState(0);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isDesktopSidebarOpen, setIsDesktopSidebarOpen] = useState(true);
+  const drawerButton = useRef(null);
+  const mainRef = useRef(null);
+  const openMobileMenu = (event) => {
+    drawerButton.current = event.currentTarget;
+    setIsMobileMenuOpen(true);
+  };
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 768px)");
+    function closeAtDesktop(event) { if (event.matches) setIsMobileMenuOpen(false); }
+    desktop.addEventListener("change", closeAtDesktop);
+    return () => desktop.removeEventListener("change", closeAtDesktop);
+  }, []);
+  useEffect(() => {
+    if (!location.pathname.startsWith("/parent") || location.hash) return;
+    mainRef.current?.scrollTo({ top: 0, behavior: "instant" });
+  }, [location.pathname, location.hash]);
 
   useEffect(() => {
     if (!user) return;
@@ -84,6 +111,8 @@ export default function AppLayout() {
 
   // Mode is driven by ViewModeContext, not stale localStorage flags
   const isChildMode = activeViewMode === "child_mode" && !!selectedChildProfile;
+  const parentPortal = isParent && !isChildMode;
+  const parentSection = parentPortal ? parentPortalSection(location.pathname) : null;
 
   // Navigation menu: teacher nav on teacher portal, parent nav in parent mode, student nav otherwise
   const nav = (isTeacher || (isAdmin && isTeacherRoute))
@@ -113,7 +142,7 @@ export default function AppLayout() {
           : "Murid";
 
   const currentSectionTitle =
-    PAGE_TITLES.find((entry) => location.pathname.startsWith(entry.prefix))?.title || "StudyQuest";
+    parentSection?.title || PAGE_TITLES.find((entry) => location.pathname.startsWith(entry.prefix))?.title || "StudyQuest";
 
   // Route guard: preserve strict parent vs student isolation without blocking teacher/admin routes
   useEffect(() => {
@@ -172,13 +201,13 @@ export default function AppLayout() {
     }
   };
 
-  const renderSwitchModeButton = (compact = false) => {
+  const renderSwitchModeButton = (compact = false, onNavigate) => {
     if (!isParent) return null;
 
     if (isChildMode) {
       return (
         <button
-          onClick={() => returnToParentMode("/parent")}
+          onClick={() => { onNavigate?.(); returnToParentMode("/parent"); }}
           className={`inline-flex items-center justify-center gap-2 font-semibold text-[#133E30] bg-[#EDF4F0] hover:bg-[#DFECE5] rounded-xl border border-[#C6DDD1] transition-colors whitespace-nowrap shrink-0 ${
             compact ? "px-3 py-1.5 text-xs min-h-[36px]" : "px-4 py-2.5 text-xs w-full min-h-[42px]"
           }`}
@@ -191,13 +220,13 @@ export default function AppLayout() {
 
     return (
       <button
-        onClick={() => navigate("/parent/select-child")}
+        onClick={() => { onNavigate?.(); navigate("/parent/select-child"); }}
         className={`inline-flex items-center justify-center gap-2 font-semibold text-white bg-[#133E30] hover:bg-[#1A5240] rounded-xl transition-colors whitespace-nowrap shrink-0 ${
           compact ? "px-3 py-1.5 text-xs min-h-[36px]" : "px-4 py-2.5 text-xs w-full min-h-[42px]"
         }`}
       >
         <UserRound className="w-3.5 h-3.5 shrink-0" />
-        <span>{compact ? "Mod Murid" : "Masuk Mod Murid"}</span>
+        <span>{compact ? "Mod Murid" : "Buka Mod Murid"}</span>
       </button>
     );
   };
@@ -206,7 +235,25 @@ export default function AppLayout() {
     location.pathname === itemPath ||
     (itemPath !== "/dashboard" && itemPath !== "/parent" && itemPath !== "/teacher" && location.pathname.startsWith(itemPath));
 
-  const renderSidebarLinks = (onNavigate) => (
+  const renderSidebarLinks = (onNavigate) => parentPortal ? (
+    <nav aria-label="Navigasi Portal Ibu Bapa" className="space-y-5">
+      {parentGroups.map(group => <div key={group.label}>
+        <p className="mb-1.5 px-3 text-xs font-bold uppercase tracking-[0.1em] text-[#556D60]">{group.label}</p>
+        <ul className="space-y-1">
+          {group.items.map(item => {
+            const selected = parentSection?.area === item.area;
+            return <li key={item.path}>
+              <Link to={item.path} onClick={onNavigate} aria-current={selected ? "page" : undefined}
+                className={`flex min-h-11 items-center gap-2.5 rounded-xl px-3 text-sm font-bold outline-offset-2 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#26765A] ${selected ? "bg-[#133E30] text-white" : "text-[#345448] hover:bg-[#EDF5EF]"}`}>
+                <item.icon aria-hidden="true" className={`size-[18px] shrink-0 ${selected ? "text-[#FFDC87]" : "text-[#476F5E]"}`}/>
+                <span>{item.label}</span>
+              </Link>
+            </li>;
+          })}
+        </ul>
+      </div>)}
+    </nav>
+  ) : (
     <>
       <nav className="space-y-1 flex-1" aria-label="Navigasi utama">
         {nav.map((item) => {
@@ -309,7 +356,7 @@ export default function AppLayout() {
   );
 
   return (
-    <div className="flex h-screen overflow-hidden font-body bg-[#F7F8F4] text-[#10261F]">
+    <div className="flex h-dvh overflow-hidden font-body bg-[#F7F8F4] text-[#10261F]">
       {/* DESKTOP SIDEBAR */}
       <aside
         className={`hidden md:flex flex-col z-20 transition-all duration-200 ease-out border-r bg-white border-[#DEE3D8] ${
@@ -341,57 +388,44 @@ export default function AppLayout() {
         </div>
       </aside>
 
-      {/* MOBILE SIDEBAR DRAWER */}
-      {isMobileMenuOpen && (
-        <div
-          className="md:hidden fixed inset-0 bg-[#10261F]/40 backdrop-blur-[2px] z-[60]"
-          onClick={() => setIsMobileMenuOpen(false)}
-        />
-      )}
-
-      <aside
-        className={`md:hidden fixed inset-y-0 left-0 w-72 bg-white border-r border-[#DEE3D8] shadow-xl z-[70] transform transition-transform duration-200 ease-out flex flex-col ${
-          isMobileMenuOpen ? "translate-x-0" : "-translate-x-full"
-        }`}
-      >
-        <div className="px-5 h-16 border-b border-[#E6EBE1] flex items-center justify-between">
-          <BrandMark subtitle={roleLabel} />
-          <button
-            onClick={() => setIsMobileMenuOpen(false)}
-            aria-label="Tutup menu"
-            className="p-2 text-[#5A6E67] rounded-lg hover:bg-[#EFF4F0] transition-colors"
-          >
-            <X className="w-5 h-5" />
-          </button>
-        </div>
-
-        <div className="p-4 flex-1 overflow-y-auto flex flex-col">
-          {renderSidebarLinks(() => setIsMobileMenuOpen(false))}
-        </div>
-
-        <div className="p-4 border-t border-[#E6EBE1] space-y-2">
-          {renderSwitchModeButton()}
-          {!isChildMode && (
-            <button
-              onClick={() => {
-                setIsMobileMenuOpen(false);
-                handleLogout();
-              }}
-              className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-[#63766F] hover:bg-rose-50 hover:text-rose-700 transition-colors w-full"
-            >
-              <LogOut className="w-[18px] h-[18px]" />
-              <span>Log Keluar</span>
-            </button>
-          )}
-        </div>
-      </aside>
+      {/* Mobile menu traps focus only while open and closes on Escape. */}
+      <Dialog.Root open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
+        <Dialog.Portal>
+          <Dialog.Overlay className="fixed inset-0 z-[60] bg-[#10261F]/45 backdrop-blur-[2px] md:hidden"/>
+          <Dialog.Content
+            className="fixed inset-y-0 left-0 z-[70] flex w-[min(86vw,21rem)] flex-col overflow-hidden border-r border-[#DEE3D8] bg-white text-[#10261F] shadow-xl focus:outline-none md:hidden"
+            onCloseAutoFocus={(event) => {
+              event.preventDefault();
+              drawerButton.current?.focus();
+            }}>
+            <Dialog.Title className="sr-only">Menu navigasi {roleLabel}</Dialog.Title>
+            <Dialog.Description className="sr-only">Pilih halaman atau tutup menu untuk kembali.</Dialog.Description>
+            <div className="flex min-h-16 shrink-0 items-center justify-between gap-2 border-b border-[#E6EBE1] px-4">
+              <BrandMark subtitle={roleLabel} />
+              <Dialog.Close className="grid size-11 shrink-0 place-items-center rounded-lg text-[#3B5B4D] hover:bg-[#EDF5EF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#26765A]" aria-label="Tutup menu">
+                <X aria-hidden="true" className="size-5"/>
+              </Dialog.Close>
+            </div>
+            <div className="flex-1 overflow-y-auto p-4">{renderSidebarLinks(() => setIsMobileMenuOpen(false))}</div>
+            <div className="space-y-2 border-t border-[#E6EBE1] p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+              {renderSwitchModeButton(false, () => setIsMobileMenuOpen(false))}
+              {!isChildMode && (
+                <button type="button" onClick={() => { setIsMobileMenuOpen(false); void handleLogout(); }}
+                  className="flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-sm font-medium text-[#4A5F54] hover:bg-rose-50 hover:text-rose-700">
+                  <LogOut aria-hidden="true" className="size-[18px]" /><span>Log Keluar</span>
+                </button>
+              )}
+            </div>
+          </Dialog.Content>
+        </Dialog.Portal>
+      </Dialog.Root>
 
       {/* MAIN CONTENT VIEWPORT */}
       <div className="flex-1 flex flex-col overflow-hidden relative min-w-0">
         {/* Unified 3-Zone Top Bar */}
-        <header className="h-16 px-4 md:px-6 border-b flex items-center justify-between gap-4 z-30 shrink-0 bg-white/95 border-[#DEE3D8] backdrop-blur-md">
+        <header className="h-16 px-3 sm:px-4 md:px-6 border-b flex items-center justify-between gap-2 sm:gap-4 z-30 shrink-0 bg-white/95 border-[#DEE3D8] backdrop-blur-md">
           {/* Zone 1: Navigation Trigger + Contextual Title */}
-          <div className="flex items-center gap-3 min-w-0">
+          <div className="flex items-center gap-1.5 sm:gap-3 min-w-0">
             <button
               onClick={() => setIsDesktopSidebarOpen(!isDesktopSidebarOpen)}
               aria-label={isDesktopSidebarOpen ? "Sembunyikan menu sisi" : "Buka menu sisi"}
@@ -401,9 +435,11 @@ export default function AppLayout() {
             </button>
 
             <button
-              onClick={() => setIsMobileMenuOpen(true)}
+              onClick={openMobileMenu}
               aria-label="Buka menu navigasi"
-              className="md:hidden inline-flex items-center justify-center w-9 h-9 -ml-1 rounded-lg text-[#133E30] hover:bg-[#EFF4F0] transition-colors shrink-0"
+              aria-expanded={isMobileMenuOpen}
+              aria-haspopup="dialog"
+              className="md:hidden inline-flex items-center justify-center w-11 h-11 -ml-1 rounded-lg text-[#133E30] hover:bg-[#EFF4F0] transition-colors shrink-0"
             >
               <Menu className="w-5 h-5" />
             </button>
@@ -427,27 +463,26 @@ export default function AppLayout() {
 
           {/* Zone 3: Compact Actions + Profile */}
           <div className="flex items-center gap-2.5 shrink-0">
-            {(!isParent || isChildMode) && !isTeacherRoute && (
+            {!isTeacherRoute && (
               <Link
                 to="/notifications"
-                aria-label="Notifikasi"
-                className="relative inline-flex items-center justify-center w-9 h-9 rounded-lg text-[#556B63] hover:bg-[#EFF4F0] hover:text-[#133E30] transition-colors shrink-0"
+                aria-label={unreadCount > 0 ? `Notifikasi, ${unreadCount} belum dibaca` : "Notifikasi"}
+                className="relative inline-flex items-center justify-center w-11 h-11 rounded-lg text-[#556B63] hover:bg-[#EFF4F0] hover:text-[#133E30] transition-colors shrink-0"
               >
                 <Bell className="w-[18px] h-[18px]" />
                 {unreadCount > 0 && (
                   <span className="absolute top-1 right-1 min-w-[16px] h-4 px-1 bg-[#D97706] text-white text-[10px] font-bold rounded-full flex items-center justify-center tabular-metric">
-                    {unreadCount}
+                    {unreadCount > 99 ? "99+" : unreadCount}
                   </span>
                 )}
               </Link>
             )}
 
-            <div className="md:hidden shrink-0">
-              {renderSwitchModeButton(true)}
-            </div>
+            {isChildMode && <div className="md:hidden shrink-0">{renderSwitchModeButton(true)}</div>}
 
             <Link
-              to={isParent && !isChildMode ? "/parent/profile" : "/profile"}
+              to={parentPortal ? "/parent/profile" : "/profile"}
+              aria-label={parentPortal ? "Profil Penjaga" : "Profil Saya"}
               className="flex items-center gap-2.5 pl-1 pr-2 py-1 rounded-xl transition-colors shrink-0 hover:bg-[#F2F5F0]"
             >
               <RenderAvatar className="w-8 h-8" />
@@ -463,14 +498,14 @@ export default function AppLayout() {
           </div>
         </header>
 
-        <main className="flex-1 overflow-y-auto px-4 py-5 md:px-7 md:py-7 pb-24 md:pb-10 scroll-smooth">
+        <main ref={mainRef} className="flex-1 overflow-y-auto px-3 py-4 sm:px-4 md:px-7 md:py-7 pb-[calc(5.5rem+env(safe-area-inset-bottom))] md:pb-10">
           <div className="max-w-6xl mx-auto">
             <Outlet />
           </div>
         </main>
       </div>
 
-      <BottomNav nav={nav} />
+      <BottomNav nav={nav} parentPortal={parentPortal} onMore={openMobileMenu} menuOpen={isMobileMenuOpen} />
     </div>
   );
 }

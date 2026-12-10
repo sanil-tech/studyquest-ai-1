@@ -103,7 +103,7 @@ export default function ParentRewards() {
       title: reward.title, 
       coin_cost: String(reward.coin_cost), 
       icon: reward.icon || "🎁", 
-      student_id: reward.student_id || "" 
+      student_id: reward.student_id || ""
     });
     setDialogOpen(true);
   };
@@ -231,12 +231,12 @@ export default function ParentRewards() {
             <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#D8E8DF]">Pilih hadiah, tetapkan kos syiling dan tentukan anak yang boleh melihatnya.</p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <Link to="/parent/approvals" className="inline-flex min-h-11 w-fit shrink-0 items-center gap-2 rounded-xl bg-white/10 px-4 text-sm font-semibold text-white ring-1 ring-inset ring-white/30 hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
-              Semak Permintaan <ArrowRight className="size-4" aria-hidden="true" />
-            </Link>
             <Button type="button" onClick={openCreate} disabled={loading || loadError || children.length === 0} className="min-h-11 gap-2 rounded-xl bg-[#F4D78B] px-4 font-bold text-[#2F2712] hover:bg-[#FBE6AB]">
               <Plus className="size-4" aria-hidden="true" /> Cipta Ganjaran
             </Button>
+            <Link to="/parent/approvals" className="inline-flex min-h-11 w-fit shrink-0 items-center gap-2 rounded-xl bg-white/10 px-4 text-sm font-semibold text-white ring-1 ring-inset ring-white/30 hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+              Semak Permintaan <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </section>
@@ -309,13 +309,14 @@ export default function ParentRewards() {
       </>}
       {/* 5. BORANG POP-UP DIALOG (CIPTA / KEMAS KINI GANJARAN) */}
       <Dialog open={dialogOpen} onOpenChange={(open) => {
+        if (saving && !open) return;
         setDialogOpen(open);
         if (!open) {
           setEditingReward(null);
           setForm({ title: "", coin_cost: "", icon: "🎁", student_id: "" });
         }
       }}>
-        <DialogContent className="max-h-[90dvh] w-[calc(100%-2rem)] max-w-md overflow-y-auto rounded-2xl border-[#DEE3D8] bg-white p-5 sm:p-6">
+        <DialogContent className="max-h-[90dvh] w-[calc(100%_-_2rem)] max-w-md overflow-y-auto rounded-2xl border-[#DEE3D8] bg-white p-5 sm:p-6">
           <DialogHeader>
             <DialogTitle className="text-xl font-heading font-bold tracking-tight text-[#10261F]">
               {editingReward ? "Sunting Ganjaran" : "Cipta Ganjaran"}
@@ -431,7 +432,7 @@ export default function ParentRewards() {
               Batal
             </AlertDialogCancel>
             <AlertDialogAction
-              onClick={confirmDeleteReward}
+              onClick={(event) => { event.preventDefault(); void confirmDeleteReward(); }}
               disabled={deleting}
               className="rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white"
             >
