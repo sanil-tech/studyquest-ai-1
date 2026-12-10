@@ -10,14 +10,14 @@ function Tiles({step,bundleIcon}) {
   const {groups,pairs,unpaired,layout}=step;
   const tiles=groups.flatMap((g,row)=>g.tokens.map((token,i)=>({token,row,i})));
   return <svg viewBox={"0 0 468 "+(groups.length*64+4)} className="block w-full" role="img"
-    aria-label={groups.map(g=>g.label+": "+g.total).join(". ")}>
+    aria-label={groups.map(g=>g.label+": "+(g.parts?g.parts[0]+" asal dan "+g.parts[1]+" ditambah; jumlah "+g.total:g.total)).join(". ")}>
     {groups.map((g,i)=><g key={i}>
       <rect x="3" y={5+i*64} width="462" height="57" rx="11" fill={i%2===0?"#E5F2E7":"#FFF0D0"}/>
       <text x="14" y={22+i*64} fontSize="13" fontWeight="700" fill="#164531">{g.label}</text>
       <text x="452" y={22+i*64} textAnchor="end" fontSize="15" fontWeight="800" fill="#164531">{g.total}</text>
     </g>)}
     {typeof pairs==="number"&&Array.from({length:pairs},(_,i)=><line key={i} x1={25+i*28} x2={25+i*28} y1="53" y2="95" stroke="#17734F" strokeWidth="3" strokeDasharray="4 4"/>)}
-    {tiles.map(({token,row,i})=><g key={token.id} style={{transform:"translate("+(layout==="pencilGather"?29+i*6:25+i*28)+"px,"+(43+row*64)+"px)"}}
+    {tiles.map(({token,row,i})=><g key={token.id} style={{transform:"translate("+(layout==="pencilGather"?29+i*6:25+i*28+(Number.isInteger(groups[row].splitAfter)&&i>=groups[row].splitAfter?28:0))+"px,"+(43+row*64)+"px)"}}
       className="motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out">
       {token.value===10?<><StudyQuestBundle icon={bundleIcon} x={-13} y={-13} width={26} height={19}/>
         <text y="15" textAnchor="middle" fontSize="10" fill="#164531" fontWeight="800">10</text></>:

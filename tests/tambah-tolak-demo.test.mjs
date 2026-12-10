@@ -68,3 +68,15 @@ test("each application check uses a new example; numeric Cuba can replay its own
     assert.equal(frames.at(-1).eq.split("=")[1].trim(),l.practice.answer,l.id);
   }
 });
+
+test("three strawberries and the two added keep visible grouping on the same plate",()=>{
+  const frames=demo("kenali-tambah",1);
+  for(const step of frames.slice(1)){
+    const plate=step.groups[0];
+    assert.equal(plate.total,5);
+    assert.equal(plate.splitAfter,3);
+    assert.deepEqual(plate.parts,[3,2]);
+    assert.deepEqual(plate.tokens.map(t=>t.id),["a0","a1","a2","b0","b1"]);
+  }
+  assert.equal(frames.at(-1).eq,"3 + 2 = 5");
+});

@@ -14,10 +14,14 @@ export function buildAddSubDemo(visual,topicId) {
   const first=seq(x,'a',icon), other=seq(y,'b',icon);
   let steps;
   if(kind==='join') {
+    const berries=icon==="🍓";
+    const storyBerries=berries&&x===3&&y===2;
+    const together=all(first,other);
+    const plate=(label)=>berries?{...group(label,together),splitAfter:x,parts:[x,y]}:group(label,together);
     steps=[
-      frame("Lihat dua kumpulan.",[group("Kumpulan pertama",first),group("Kumpulan kedua",other)]),
-      frame("Bawa kumpulan kedua ke kumpulan pertama.",[group("Kumpulan pertama",all(first,other)),group("Kumpulan kedua",[])]),
-      frame("Bilang semua dalam satu kumpulan.",[group("Jumlah",all(first,other))],plus(x,y,x+y)),
+      frame(storyBerries?"Lihat 3 strawberi Aina dan 2 strawberi Adam.":"Lihat dua kumpulan.",[group(storyBerries?"Aina":"Kumpulan pertama",first),group(storyBerries?"Adam":"Kumpulan kedua",other)]),
+      frame(berries?"Alihkan "+y+" strawberi ke pinggan yang sama.":"Bawa kumpulan kedua ke kumpulan pertama.",[plate(berries?"Di atas satu pinggan":"Kumpulan pertama"),group(berries?"Belum dialihkan":"Kumpulan kedua",[])]),
+      frame(storyBerries?"Mula dengan 3. Sambung bilang strawberi yang ditambah: 4, 5.":"Bilang semua dalam satu kumpulan.",[plate(berries?"Jumlah di atas pinggan":"Jumlah")],plus(x,y,x+y)),
     ];
   } else if(kind==='remove') {
     steps=Array.from({length:y+1},(_,i)=>{
