@@ -9,11 +9,13 @@ import { Label } from "@/components/ui/label";
 import { Key, Lock, RefreshCw, Copy, Check, AlertCircle, Eye, EyeOff, User, Loader2 } from "lucide-react";
 import { toast } from "@/components/ui/use-toast";
 import { motion } from "framer-motion";
+import { saveAndConfirmStudentPin } from "@/lib/studentPinSave.mjs";
 
 export default function ChildCredentialManager({ open, onOpenChange, child, onCredentialsUpdated }) {
   const [resetting, setResetting] = useState(null);
   const [resetResult, setResetResult] = useState(null);
   const [newPin, setNewPin] = useState("");
+  const [pinSaved, setPinSaved] = useState(false);
   const [copied, setCopied] = useState(null);
 
   const copyToClipboard = async (text, field) => {
@@ -52,29 +54,21 @@ export default function ChildCredentialManager({ open, onOpenChange, child, onCr
 
   // 2. Reset PIN Handler
   const handleResetPin = async () => {
+    if (resetting) return;
     if (!/^\d{4,6}$/.test(newPin)) {
       toast({ title: "PIN Tidak Sah", description: "PIN mestilah 4 hingga 6 digit nombor.", variant: "destructive" });
       return;
     }
-
     setResetting("pin");
+    setPinSaved(false);
     try {
-      const response = await base44.functions.invoke("resetChildCredentials", {
-        child_id: child.id,
-        action: "reset_pin",
-        new_pin: newPin,
-      });
-
-      if (response.data?.success) {
-        setResetResult({ type: "pin", value: newPin });
-        toast({ title: "PIN Disimpan! 🔑", description: "PIN log masuk baharu telah diaktifkan." });
-        setNewPin("");
-        if (onCredentialsUpdated) onCredentialsUpdated();
-      } else {
-        toast({ title: "Gagal", description: response.data?.error || "Gagal menetapkan PIN.", variant: "destructive" });
-      }
+      await saveAndConfirmStudentPin((name, payload) => base44.functions.invoke(name, payload), child.id, newPin);
+      setPinSaved(true);
+      setNewPin("");
+      toast({ title: "PIN Murid disahkan tersimpan", description: "Gunakan PIN baharu bersama nama pengguna atau ID Murid." });
+      onCredentialsUpdated?.();
     } catch (err) {
-      toast({ title: "Ralat", description: err.message, variant: "destructive" });
+      toast({ title: "Simpanan PIN belum disahkan", description: err?.response?.data?.error || err.message, variant: "destructive" });
     } finally {
       setResetting(null);
     }
@@ -82,12 +76,14 @@ export default function ChildCredentialManager({ open, onOpenChange, child, onCr
 
   // 3. Toggle PIN Login Mode Handler
   const handleTogglePin = async () => {
+    if (resetting) return;
+    setPinSaved(false);
     const isEnabling = !child?.pin_enabled;
 
     if (isEnabling && (!newPin || !/^\d{4,6}$/.test(newPin))) {
       toast({
         title: "Sila Masukkan PIN",
-        description: "Masukkan PIN 4-digit dalam ruangan di atas sebelum membolehkan log masuk PIN.",
+        description: "Masukkan PIN 4 hingga 6 digit dalam ruangan di atas sebelum membolehkan log masuk PIN.",
         variant: "destructive"
       });
       return;
@@ -95,13 +91,11 @@ export default function ChildCredentialManager({ open, onOpenChange, child, onCr
 
     setResetting("toggle_pin");
     try {
-      const response = await base44.functions.invoke("resetChildCredentials", {
-        child_id: child.id,
-        action: isEnabling ? "enable_pin" : "disable_pin",
-        new_pin: isEnabling ? newPin : undefined,
-      });
-
-      if (response.data?.success) {
+      const response = isEnabling
+        ? { data: await saveAndConfirmStudentPin((name, payload) => base44.functions.invoke(name, payload), child.id, newPin, "enable_pin") }
+        : await base44.functions.invoke("resetChildCredentials", { child_id: child.id, action: "disable_pin" });
+      if (response.data?.success === true) {
+        setPinSaved(isEnabling);
         toast({ 
           title: isEnabling ? "Log Masuk PIN Didayakan" : "Log Masuk PIN Dinyahdayakan", 
           description: response.data.message 
@@ -145,7 +139,10 @@ export default function ChildCredentialManager({ open, onOpenChange, child, onCr
   const displayName = getChildDisplayName(child);
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog open={open} onOpenChange={nextOpen => {
+      if (!nextOpen) { setNewPin(""); setPinSaved(false); setResetResult(null); }
+      onOpenChange(nextOpen);
+    }}>
       <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white border border-[#DEE3D8] p-6 shadow-xl">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2 font-heading text-lg font-bold text-[#10261F]">
@@ -258,7 +255,7 @@ export default function ChildCredentialManager({ open, onOpenChange, child, onCr
               <div className="flex items-center justify-between gap-2">
                 <CardTitle className="font-heading text-sm font-bold flex items-center gap-2 text-[#10261F]">
                   <Key className="w-4 h-4 text-[#133E30]" />
-                  PIN Log Masuk 4-Digit
+                  PIN Murid
                 </CardTitle>
                 <span className={`text-xs font-semibold whitespace-nowrap ${child.pin_enabled ? "text-[#133E30]" : "text-[#586D65]"}`}>
                   {child.pin_enabled ? "● Aktif" : "Dinyahdayakan"}
@@ -267,20 +264,10 @@ export default function ChildCredentialManager({ open, onOpenChange, child, onCr
               <CardDescription className="text-xs text-[#586D65]">PIN nombor mudah untuk murid log masuk dengan pantas</CardDescription>
             </CardHeader>
             <CardContent className="space-y-3">
-              {resetResult?.type === "pin" && (
-                <motion.div
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="p-3 bg-[#EDF4F0] rounded-xl border border-[#D4E2DA]"
-                >
-                  <p className="text-xs font-semibold text-[#133E30] mb-1">PIN Baharu Berjaya Disimpan:</p>
-                  <div className="flex items-center justify-between">
-                    <span className="text-lg font-bold font-mono tracking-widest text-[#10261F] tabular-metric">{resetResult.value}</span>
-                    <Button variant="ghost" size="sm" onClick={() => copyToClipboard(resetResult.value, "PIN")} className="h-7 px-2">
-                      <Check className="w-4 h-4 text-[#133E30]" />
-                    </Button>
-                  </div>
-                </motion.div>
+              {pinSaved && (
+                <p role="status" className="rounded-xl border border-[#D4E2DA] bg-[#EDF4F0] p-3 text-sm font-semibold text-[#133E30]">
+                  PIN Murid disahkan tersimpan. PIN lama tidak dipaparkan.
+                </p>
               )}
 
               <div className="space-y-1.5">
@@ -291,14 +278,14 @@ export default function ChildCredentialManager({ open, onOpenChange, child, onCr
                     type="password"
                     inputMode="numeric"
                     value={newPin}
-                    onChange={(e) => setNewPin(e.target.value.replace(/\D/g, "").slice(0, 6))}
+                    onChange={(e) => { setPinSaved(false); setNewPin(e.target.value.replace(/\D/g, "").slice(0, 6)); }}
                     placeholder="••••"
                     maxLength={6}
                     className="flex-1 font-mono tracking-widest text-center text-sm font-bold h-10 rounded-xl bg-[#F7F8F4] border-[#DEE3D8] text-[#10261F] focus:border-[#133E30]"
                   />
                   <Button
                     onClick={handleResetPin}
-                    disabled={resetting === "pin" || !newPin}
+                    disabled={Boolean(resetting) || !/^\d{4,6}$/.test(newPin)}
                     className="bg-[#133E30] hover:bg-[#1A5240] text-white rounded-xl text-xs font-semibold h-10 px-4 whitespace-nowrap"
                   >
                     {resetting === "pin" ? <Loader2 className="w-4 h-4 animate-spin" /> : "Simpan PIN"}
@@ -309,7 +296,7 @@ export default function ChildCredentialManager({ open, onOpenChange, child, onCr
               <Button
                 onClick={handleTogglePin}
                 variant="outline"
-                disabled={resetting === "toggle_pin"}
+                disabled={Boolean(resetting)}
                 className="w-full h-10 text-xs font-semibold rounded-xl border-[#DEE3D8] text-[#133E30] hover:bg-[#EFF4F0] whitespace-nowrap"
               >
                 {child.pin_enabled ? (

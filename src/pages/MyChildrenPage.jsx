@@ -3,7 +3,7 @@ import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { 
   Users, Flame, Clock, Coins, BarChart3, Zap, Loader2, 
-  Eye, EyeOff, Edit3, Trash2, Key, GraduationCap, UserCheck, UserPlus, UserMinus
+  Edit3, Trash2, Key, GraduationCap, UserCheck, UserPlus, UserMinus
 } from "lucide-react";
 import moment from "moment";
 import { useNavigate } from "react-router-dom";
@@ -48,9 +48,6 @@ function DetailedChildCard({ child, onOpenReport, onOpenAiAnalysis, onDataUpdate
   const { toast } = useToast();
   const { enterChildMode } = useViewMode();
   
-  const [showPin, setShowPin] = useState(false);
-  const [isSettingPin, setIsSettingPin] = useState(false);
-  const [inputPin, setInputPin] = useState("");
   const [isEditingName, setIsEditingName] = useState(false);
   const [isChangingGrade, setIsChangingGrade] = useState(false);
   const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
@@ -130,36 +127,6 @@ function DetailedChildCard({ child, onOpenReport, onOpenAiAnalysis, onDataUpdate
       if (onDataUpdated) onDataUpdated();
     } catch (err) {
       toast({ title: "Gagal menukar tahap", description: err.message, variant: "destructive" });
-    } finally {
-      setUpdating(false);
-    }
-  };
-
-  // 🔥 UPDATE PIN IN DATABASE
-  const handleSaveNewPin = async () => {
-    if (inputPin.length !== 4) {
-      toast({ title: "Format Salah", description: "PIN mestilah tepat 4 digit.", variant: "destructive" });
-      return;
-    }
-    setUpdating(true);
-    try {
-      const response = await base44.functions.invoke("resetChildCredentials", {
-        child_id: child.id,
-        action: "reset_pin",
-        new_pin: inputPin,
-      });
-
-      const resPayload = response?.data || response;
-      if (resPayload?.success === false) {
-        throw new Error(resPayload?.error || "Gagal menyimpan PIN.");
-      }
-
-      toast({ title: "PIN Dikunci Kekal! 🔑", description: "PIN baharu disimpan ke pangkalan data." });
-      setIsSettingPin(false);
-      setInputPin("");
-      if (onDataUpdated) onDataUpdated();
-    } catch (err) {
-      toast({ title: "Gagal menyimpan PIN 🛑", description: err.message, variant: "destructive" });
     } finally {
       setUpdating(false);
     }
@@ -290,37 +257,10 @@ function DetailedChildCard({ child, onOpenReport, onOpenAiAnalysis, onDataUpdate
 
             <span className="text-[#DEE3D8]">·</span>
 
-            {isSettingPin ? (
-              <div className="flex items-center gap-1">
-                <input 
-                  type="password" 
-                  maxLength={4}
-                  placeholder="PIN"
-                  value={inputPin}
-                  onChange={(e) => setInputPin(e.target.value.replace(/\D/g, ""))}
-                  className="w-14 px-2 py-0.5 text-center text-xs border border-[#DEE3D8] rounded-lg text-[#10261F] font-semibold focus:outline-[#133E30] bg-white"
-                />
-                <button onClick={handleSaveNewPin} disabled={updating} className="text-[11px] font-semibold text-white bg-[#133E30] px-2 py-0.5 rounded-lg">
-                  {updating ? <Loader2 className="w-2.5 h-2.5 animate-spin" /> : "Set"}
-                </button>
-              </div>
-            ) : (
-              <button 
-                onClick={() => {
-                  if (!child.child_login_pin) {
-                    setIsSettingPin(true);
-                  } else {
-                    setShowPin(!showPin);
-                  }
-                }}
-                className="bg-[#F7F8F4] text-[#3C544B] hover:bg-[#EFF4F0] border border-[#DEE3D8] font-mono font-semibold text-[11px] px-2 py-0.5 rounded-lg tracking-wider flex items-center gap-1 shrink-0"
-              >
-                <span>PIN: {!child.child_login_pin ? "Set" : (showPin ? child.child_login_pin : "••••")}</span>
-                {child.child_login_pin ? (
-                  showPin ? <EyeOff className="w-3 h-3 text-[#586D65]" /> : <Eye className="w-3 h-3 text-[#586D65]" />
-                ) : <Edit3 className="w-2.5 h-2.5 text-amber-600" />}
-              </button>
-            )}
+            <button type="button" onClick={() => setOpenCredentialsModal(true)}
+              className="inline-flex min-h-9 items-center gap-1 rounded-lg border border-[#DEE3D8] bg-[#F7F8F4] px-2.5 text-xs font-semibold text-[#133E30] hover:bg-[#EFF4F0]">
+              <Key aria-hidden="true" className="size-3" /> Urus PIN Murid
+            </button>
           </div>
         </div>
       </div>
@@ -471,7 +411,6 @@ export default function MyChildrenPage() {
       full_name: student.full_name,
       username: student.username,
       student_id: student.student_id,
-      child_login_pin: student.child_login_pin,
       selected_avatar: student.selected_avatar,
       avatar_emoji: student.selected_avatar,
       education_level: student.education_level,

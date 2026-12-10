@@ -102,10 +102,31 @@ Deno.serve(async (req) => {
         account_locked: false,
       });
 
+      // An acknowledged write alone is not proof that the same record is
+      // discoverable by the pupil login path. Confirm from saved data.
+      let confirmed = null;
+      for (const delay of [0, 180, 420]) {
+        if (delay) await new Promise(resolve => setTimeout(resolve, delay));
+        const saved = await db.entities.User.get(child_id).catch(() => null);
+        if (saved?.id === child_id && saved.pin_hash === hashedPin &&
+            saved.pin_enabled === true && saved.account_locked === false) {
+          confirmed = saved;
+          break;
+        }
+      }
+      if (!confirmed) {
+        return Response.json(
+          { success: false, error: 'Pelayan belum dapat mengesahkan PIN baharu. Cuba Simpan PIN semula sebelum log masuk.' },
+          { status: 503, headers: resHeaders }
+        );
+      }
+
       resultPayload = {
         success: true,
-        pin: new_pin,
-        message: 'PIN murid berjaya dikemaskini dan akaun dibuka kunci.'
+        pin_verified: true,
+        child_id,
+        pin_enabled: true,
+        message: 'PIN murid disahkan tersimpan dan log masuk PIN aktif.'
       };
 
     } else if (action === 'reset_password') {
