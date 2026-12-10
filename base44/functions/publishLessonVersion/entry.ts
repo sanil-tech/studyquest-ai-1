@@ -10,6 +10,7 @@
 import { createClientFromRequest } from "npm:@base44/sdk@0.8.40";
 import { evaluateLessonCompleteness } from "../../shared/lessonCompletenessEvaluator.ts";
 import { zeroAudioPlan, readZeroAudioManifest, validZeroAudioAsset } from "../../shared/kenaliSifarAudioPlan.mjs";
+import { reviewedNumberMissionForLesson, reviewedNumberPublishProblems } from "../../shared/reviewedNumberRelease.mjs";
 import { requireRole } from "../../shared/authGuard.ts";
 import { TWENTY_NAME, readTwentyJourney } from "../../shared/kenaliTwentyLearning.mjs";
 import { twentyAudioPlan, twentyAsset } from "../../shared/kenaliTwentyAudio.mjs";
@@ -149,6 +150,16 @@ export default async function(req: Request): Promise<Response> {
       }
     }
     const parent = !strictZero ? await base44.asServiceRole.entities.Lesson.get(lessonId).catch(() => null) : null;
+    const reviewedNumberMission = reviewedNumberMissionForLesson(parent);
+    if (reviewedNumberMission) {
+      const [blocks,bank] = await Promise.all([
+        base44.asServiceRole.entities.LessonBlock.filter({lesson_version_id}),
+        base44.asServiceRole.entities.QuestionBank.filter({lesson_version_id}),
+      ]);
+      const problems=reviewedNumberPublishProblems(parent,lessonVersion,blocks,bank);
+      if(problems.length)return Response.json({success:false,
+        error:"Calon Nombor hingga 100 belum sedia untuk terbit.",missing:problems},{status:422});
+    }
     const strictTen = parent?.topic_name === TEN_LESSON_NAME;
     if (strictTen) {
       if (parent?.topic_id !== "6a67751abb108f8219842e83" || parent?.subject_name !== "Matematik" ||
@@ -211,7 +222,7 @@ export default async function(req: Request): Promise<Response> {
         return Response.json({success:false,error:"Tulis 11 hingga 20 memerlukan 8 blok, 10 soalan tulisan dan 51 klip Leda yang sepadan."},{status:422});
       }
     }
-    const allowForce = !!body.force_publish && !strictZero && !strictTen && !strictTwenty && !strictTulis;
+    const allowForce = !!body.force_publish && !reviewedNumberMission && !strictZero && !strictTen && !strictTwenty && !strictTulis;
 
     // 3. Validate publishing readiness
     if (!strictZero && !strictTen && !strictTwenty && !strictTulis && !publishingReadiness.isReadyToPublish && !allowForce) {
