@@ -1,5 +1,5 @@
 .sq-board-track {
-  --track-gap: clamp(.65rem, 5%, 1.8rem);
+  --track-gap: clamp(.7rem, 3vw, 1.55rem);
   --plank-height: clamp(2.75rem, 8vw, 4.35rem);
   --garden-top: #f1fbf3;
   --garden-base: #d8eed8;

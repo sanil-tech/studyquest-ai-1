@@ -16,7 +16,7 @@ export default function NumberBoardTrack({
           return (
             <li key={index} className="sq-board-slot" data-hidden={hidden || undefined} aria-hidden={hidden || undefined}>
               <div className="sq-board-plank" data-state={state}>
-                <span>{value == null ? <><span aria-hidden="true">?</span><span className="sq-board-sr">Tempat kosong</span></> : value}</span>
+                <span>{hidden ? null : value == null ? <><span aria-hidden="true">?</span><span className="sq-board-sr">Tempat kosong</span></> : value}</span>
               </div>
               <div className="sq-board-post" aria-hidden="true" />
               {labels?.[index] && <span className="sq-board-label">{labels[index]}</span>}
