@@ -133,8 +133,8 @@ function PinEntryDialog({ child, open, onOpenChange, onSuccess }) {
         pin,
       );
       onSuccess(sessionToken);
-    } catch {
-      setError("PIN murid tidak dapat disahkan. Semak PIN dan cuba lagi.");
+    } catch (err) {
+      setError(err.message || "Mod Anak belum dapat dibuka. Sila cuba sekali lagi.");
       setPin("");
     } finally {
       setVerifying(false);
@@ -162,7 +162,7 @@ function PinEntryDialog({ child, open, onOpenChange, onSuccess }) {
 
           <div>
             <h3 className="text-lg font-heading font-bold text-[#10261F]">Hai, {displayName}</h3>
-            <p className="text-xs text-[#586D65] font-medium mt-0.5">Masukkan PIN anda untuk mula belajar</p>
+            <p className="text-xs text-[#586D65] font-medium mt-0.5">Masukkan PIN Murid, bukan PIN Penjaga.</p>
           </div>
 
           {error && (
@@ -214,7 +214,7 @@ function PinEntryDialog({ child, open, onOpenChange, onSuccess }) {
               <ShieldCheck className="w-3.5 h-3.5 mr-1.5" /> Bantuan penjaga
             </Button>
             {showHelp && <p role="status" className="text-xs text-[#3C544B]">
-              Untuk menyimpan kemajuan, masukkan PIN murid. Jika terlupa, urus PIN di profil anak dalam Portal Ibu Bapa.
+              PIN Murid disahkan pada akaun anak yang dipilih. Jika terlupa, tutup tetingkap ini dan pilih Urus PIN Murid dalam Portal Ibu Bapa.
             </p>}
           </div>
         </div>

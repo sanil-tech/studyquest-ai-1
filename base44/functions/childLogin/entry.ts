@@ -28,81 +28,78 @@ Deno.serve(async (req) => {
     const rawInput = String(body.username || body.student_id || "").trim();
     const cleanInput = rawInput.toLowerCase();
     const pinInput = String(body.pin || body.password || "").trim();
-
-    if (!cleanInput) {
-      return Response.json(
-        { success: false, error: "Sila masukkan Username atau ID Murid." },
-        { status: 400, headers: resHeaders }
-      );
-    }
-
-    if (!pinInput || pinInput.length < 4) {
-      return Response.json(
-        { success: false, error: "Sila masukkan PIN 4-digit yang sah." },
-        { status: 400, headers: resHeaders }
-      );
-    }
-
+    const portalMode = Object.hasOwn(body, "portal_child_id");
+    const reply = (status: number, code: string, error: string) =>
+      Response.json({ success: false, code, error }, { status, headers: resHeaders });
     const db = base44.asServiceRole || base44;
+    let matchedUser: any = null;
 
-    // 1. Fetch ONLY student/child accounts — NEVER match parent, teacher, or admin accounts
-    const [students, childAccounts] = await Promise.all([
-      db.entities.User.filter({ app_role: "student" }).catch(() => []),
-      db.entities.User.filter({ is_child_account: true }).catch(() => []),
-    ]);
-
-    const candidateMap = new Map<string, any>();
-    [...(students || []), ...(childAccounts || [])].forEach((u: any) => {
-      if (u?.id && !u.is_admin && u.role !== "admin" && u.app_role !== "admin" && u.app_role !== "parent") {
-        candidateMap.set(u.id, u);
+    if (portalMode) {
+      const childId = typeof body.portal_child_id === "string" ? body.portal_child_id.trim() : "";
+      const actor = await base44.auth.me().catch(() => null);
+      if (!actor?.id) return reply(401, "PARENT_SESSION_REQUIRED", "Sesi ibu bapa tamat. Sila log masuk semula.");
+      const guardian = await db.entities.User.get(actor.id).catch(() => null);
+      if (!guardian || String(guardian.app_role || actor.app_role || "").toLowerCase() !== "parent" ||
+          guardian.is_child_account === true || !/^[a-zA-Z0-9_-]{1,100}$/.test(childId)) {
+        return reply(403, "PARENT_CHILD_UNAVAILABLE", "Profil ini tidak tersedia dalam akaun ibu bapa ini.");
       }
-    });
-    const studentCandidates = Array.from(candidateMap.values());
-
-    // 2. Exact matching on username or student_id first (strictly scoped to student records)
-    let matchedUser = studentCandidates.find((u: any) => {
-      const uUsername = String(u.username || "").trim().toLowerCase();
-      const uStudentId = String(u.student_id || "").trim().toLowerCase();
-      return uUsername === cleanInput || uStudentId === cleanInput;
-    });
-
-    // Fallback: unique exact nickname match among student accounts only
-    if (!matchedUser) {
-      const nicknameMatches = studentCandidates.filter(
-        (u: any) => String(u.nickname || "").trim().toLowerCase() === cleanInput
-      );
-      if (nicknameMatches.length === 1) {
-        matchedUser = nicknameMatches[0];
+      const [relations, child] = await Promise.all([
+        db.entities.ParentChildRelationship.filter({ parent_id: guardian.id, child_id: childId, status: "active" }),
+        db.entities.User.get(childId)
+      ]);
+      if (!relations?.some((r: any) => r.parent_id === guardian.id && r.child_id === childId && r.status === "active") ||
+          child?.id !== childId || child.app_role !== "student" || child.is_admin === true || child.role === "admin" ||
+          ["inactive", "suspended", "disabled"].includes(String(child.status || "").toLowerCase())) {
+        return reply(403, "PARENT_CHILD_UNAVAILABLE", "Profil ini tidak tersedia dalam akaun ibu bapa ini.");
       }
-    }
+      if (!/^\d{4,6}$/.test(pinInput)) return reply(400, "CHILD_PIN_REQUIRED", "Masukkan PIN Murid 4 hingga 6 digit.");
+      matchedUser = child;
+    } else {
+      if (!cleanInput) return reply(400, "STUDENT_ID_REQUIRED", "Sila masukkan Username atau ID Murid.");
+      if (pinInput.length < 4) return reply(400, "CHILD_PIN_REQUIRED", "Sila masukkan PIN yang sah.");
 
-    if (!matchedUser) {
-      return Response.json(
-        { success: false, error: "Username/ID Murid atau PIN tidak sah." },
-        { status: 401, headers: resHeaders }
-      );
+      const [students, childAccounts] = await Promise.all([
+        db.entities.User.filter({ app_role: "student" }).catch(() => []),
+        db.entities.User.filter({ is_child_account: true }).catch(() => []),
+      ]);
+      const candidateMap = new Map<string, any>();
+      [...(students || []), ...(childAccounts || [])].forEach((u: any) => {
+        if (u?.id && !u.is_admin && u.role !== "admin" && u.app_role !== "admin" && u.app_role !== "parent") {
+          candidateMap.set(u.id, u);
+        }
+      });
+      const studentCandidates = Array.from(candidateMap.values());
+      matchedUser = studentCandidates.find((u: any) => {
+        const uUsername = String(u.username || "").trim().toLowerCase();
+        const uStudentId = String(u.student_id || "").trim().toLowerCase();
+        return uUsername === cleanInput || uStudentId === cleanInput;
+      });
+      if (!matchedUser) {
+        const nicknameMatches = studentCandidates.filter(
+          (u: any) => String(u.nickname || "").trim().toLowerCase() === cleanInput
+        );
+        if (nicknameMatches.length === 1) matchedUser = nicknameMatches[0];
+      }
+      if (!matchedUser) return reply(401, "STUDENT_CREDENTIAL_INVALID", "Username/ID Murid atau PIN tidak sah.");
     }
 
     const user = matchedUser;
 
     // 3. Check lockout & PIN login status BEFORE verifying credentials
     if (user.account_locked) {
-      return Response.json(
-        { success: false, error: "Akaun ini telah dikunci sementara. Sila minta ibu bapa anda untuk membuka semula kunci." },
-        { status: 403, headers: resHeaders }
-      );
+      return reply(403, "CHILD_ACCOUNT_LOCKED", "Akaun murid dikunci. Buka kunci melalui Urus PIN Murid.");
     }
 
-    if (user.pin_enabled === false && !user.password_hash) {
-      return Response.json(
-        { success: false, error: "Log masuk PIN dinyahdayakan untuk akaun ini." },
-        { status: 403, headers: resHeaders }
-      );
+    if (user.pin_enabled === false && (portalMode || !user.password_hash)) {
+      return reply(403, "CHILD_PIN_DISABLED", "Log masuk PIN murid dinyahdayakan. Semak tetapan dalam Urus PIN Murid.");
     }
 
     // 4. Cryptographically verify PIN or Password (NEVER mutate user record before verification!)
+    if (portalMode && !user.pin_hash && !user.child_login_pin) {
+      return reply(409, "CHILD_PIN_NOT_SET", "PIN Murid belum ditetapkan. Tetapkan PIN di Portal Ibu Bapa dahulu.");
+    }
     const pinCheck = await verifySecret(pinInput, user.pin_hash, user.child_login_pin, "pin");
-    const pwdCheck = pinCheck.valid
+    const pwdCheck = pinCheck.valid || portalMode
       ? { valid: false, needsUpgrade: false }
       : await verifySecret(pinInput, user.password_hash, null, "password");
 
@@ -118,6 +115,7 @@ Deno.serve(async (req) => {
       return Response.json(
         {
           success: false,
+          code: shouldLock ? "CHILD_ACCOUNT_LOCKED" : portalMode ? "CHILD_PIN_INCORRECT" : "STUDENT_CREDENTIAL_INVALID",
           error: shouldLock
             ? "PIN salah. Akaun dikunci kerana terlalu banyak percubaan."
             : "Username/ID Murid atau PIN tidak sah.",
@@ -148,6 +146,7 @@ Deno.serve(async (req) => {
     return Response.json(
       {
         success: true,
+        ...(portalMode ? { authenticated_via: "parent_child_pin" } : {}),
         session_token: sessionToken,
         user: {
           id: user.id,

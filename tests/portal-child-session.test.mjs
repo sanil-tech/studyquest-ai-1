@@ -2,37 +2,33 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { requestPortalChildSession } from "../src/lib/portalChildSession.mjs";
 
-const child = { id: "qa-child", student_id: "SQ-TEST", username: "qa-pupil" };
-const reply = { success: true, user: { id: child.id }, session_token: "signed-fixture" };
+const child = { id: "qa-child", student_id: "stale-display-id", username: "stale-user" };
+const reply = { success: true, authenticated_via: "parent_child_pin", user: { id: child.id }, session_token: "signed-fixture" };
 
-test("uses the server PIN route and returns the signed token for the selected child", async () => {
+test("sends selected child ID, never cached display identifiers and never drops a zero", async () => {
   let calls = 0;
   const token = await requestPortalChildSession((name, payload) => {
     calls++;
     assert.equal(name, "childLogin");
-    assert.deepEqual(payload, { username: "SQ-TEST", pin: "1234" });
+    assert.deepEqual(payload, { portal_child_id: child.id, pin: "0123" });
     return { data: reply };
-  }, child, "1234");
+  }, child, "0123");
   assert.equal(calls, 1);
   assert.equal(token, reply.session_token);
 });
-
-test("rejects a wrong child identity, missing token, or unsuccessful PIN response", async () => {
-  for (const data of [{ ...reply, user: { id: "another-child" } },
-    { ...reply, session_token: "" }, { ...reply, success: false }]) {
-    await assert.rejects(requestPortalChildSession(() => ({ data }), child, "1234"), /tidak dapat disahkan/);
+test("refuses a different child, missing token, old response or unsuccessful PIN", async () => {
+  for (const data of [{ ...reply, user: { id: "another-child" } }, { ...reply, session_token: "" }, { ...reply, authenticated_via: undefined }, { success: false }]) {
+    await assert.rejects(requestPortalChildSession(() => ({ data }), child, "1234"), /belum dapat disahkan/);
   }
 });
-
-test("does not send an incomplete PIN or a profile with no usable login ID", async () => {
+test("does not invoke server for invalid input or without a selected child", async () => {
   const invoke = () => assert.fail("must not call the server");
-  await assert.rejects(requestPortalChildSession(invoke, child, "123"), /PIN/);
-  await assert.rejects(requestPortalChildSession(invoke, { id: child.id }, "1234"), /ID Murid/);
+  await assert.rejects(requestPortalChildSession(invoke, child, "123"), /4 hingga 6 digit/);
+  await assert.rejects(requestPortalChildSession(invoke, {}, "1234"), /Profil anak/);
 });
-
-test("preserves a server rejection instead of treating it as authorization", async () => {
-  await assert.rejects(
-    requestPortalChildSession(() => Promise.reject(new Error("request rejected")), child, "1234"),
-    /request rejected/,
-  );
+test("distinguishes expired session and locked account from a wrong PIN", async () => {
+  await assert.rejects(requestPortalChildSession(() => ({data:{ success: false, code: "PARENT_SESSION_REQUIRED" }}), child, "1234"), /Sesi ibu bapa tamat/);
+  const sdkError = { response: { data: { code: "CHILD_ACCOUNT_LOCKED" } } };
+  await assert.rejects(requestPortalChildSession(() => Promise.reject(sdkError), child, "1234"), /Akaun murid dikunci/);
+  await assert.rejects(requestPortalChildSession(() => ({data:{ success: false, code: "CHILD_PIN_INCORRECT" }}), child, "1234"), /PIN Murid tidak sepadan/);
 });
