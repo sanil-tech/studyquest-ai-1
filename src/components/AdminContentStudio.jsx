@@ -1,3 +1,4 @@
+import { ADD_SUB_CHAPTER } from "@/data/kssr/tambahTolakTahun1.mjs";
 import ReviewedNumberProductionImport from "@/components/admin/ReviewedNumberProductionImport";
 // src/components/AdminContentStudio.jsx
 // Studio Kandungan & Nota KSSR Bersepadu
@@ -1215,6 +1216,7 @@ export default function AdminContentStudio() {
                       (st) => !!(st.curated_lesson || generatedBySubtopic[st.key])
                     ).length;
                     const missingInTopic = topic.subtopics.length - readyInTopic;
+                    const hasChapterReview = libraryYear === "Tahun 1" && topic.topic_name === "Tambah dan Tolak";
 
                     return (
                       <div
@@ -1232,7 +1234,7 @@ export default function AdminContentStudio() {
                               {topic.topic_number}. {topic.topic_name}
                             </div>
                             <div className="text-[11px] text-[#586D65] tabular-nums mt-0.5">
-                              {readyInTopic}/{topic.subtopics.length} subtopik sedia
+                              {hasChapterReview ? ADD_SUB_CHAPTER.length + " draf untuk semakan" : readyInTopic + "/" + topic.subtopics.length + " subtopik sedia"}
                             </div>
                           </div>
                           {expanded ? (
@@ -1251,9 +1253,14 @@ export default function AdminContentStudio() {
                               const hasCurated = !!st.curated_lesson;
                               const isPublished = !!publishedIds[st.key];
                               const isBusy = generatingKey === st.key;
+                              const chapterDraft = libraryYear === "Tahun 1" && topic.topic_name === "Tambah dan Tolak"
+                                ? ADD_SUB_CHAPTER.find(note => note.title === st.subtopic_name)
+                                : null;
 
                               const statusText = isPublished
                                 ? "Diterbitkan"
+                                : chapterDraft
+                                ? "Draf Kurasi Bab 2"
                                 : hasGenerated
                                 ? "Draf AI Sedia"
                                 : hasCurated
@@ -1271,7 +1278,7 @@ export default function AdminContentStudio() {
                                 >
                                   <button
                                     type="button"
-                                    onClick={() => handleSelectSubtopic(st)}
+                                    onClick={() => chapterDraft && !isPublished ? navigate("/admin/content-studio/tambah-dan-tolak?misi=" + chapterDraft.id) : handleSelectSubtopic(st)}
                                     className="flex-1 min-w-0 text-left space-y-0.5"
                                   >
                                     <p

@@ -15,7 +15,7 @@ const formatEq=(v)=>{
 
 function Objects({n,icon="🌟"}) {
   return <span aria-hidden="true" className="flex max-w-[15rem] flex-wrap justify-center gap-1 text-xl leading-none sm:text-2xl">
-    {n===0 ? <span className="text-sm text-[#4B6557]">Kosong</span> : Array.from({length:n},(_,i)=><span key={i}>{icon}</span>)}
+    {n===0 ? <span className="text-sm text-[#4B6557]">Kosong</span> : Array.from({length:n},(_,i)=><span key={i}>{icon==="🎀"?<span className="inline-block h-2 w-5 rounded-sm bg-rose-500 ring-1 ring-rose-700/30" />:icon}</span>)}
   </span>;
 }
 function Group({n,icon,label,color=""}) {
@@ -56,14 +56,19 @@ function Visual({visual,question=false}) {
   else if(kind==="trade") body=<div className="grid grid-cols-2 gap-2"><Group n={v[0]} label="Sa sebelum ditukar" icon={icon}/><Places n={v[0]} icon={icon} label="Selepas ditukar"/></div>;
   else if(kind==="regroup") body=<div className="grid gap-2 sm:grid-cols-2"><Places n={v[0]} icon={icon} label="Sebelum buka ikat" /><Places n={v[0]} icon={icon} label="Selepas buka satu ikat" split /></div>;
   else if(kind==="line") {
-    const values=question?[v[0]]:v;
+    const backwards = v.length>1 && v.at(-1)<v[0];
+    const distances = v.slice(1).map((n,i)=>Math.abs(n-v[i]));
+    const uneven = new Set(distances).size>1;
+    const values=question?[v[0]]:(backwards?[...v].reverse():v);
     body=<div className="rounded-2xl bg-[#EDF6EF] p-3">
-      <p className="mb-2 text-center text-xs font-bold">Garis nombor{question?" · Mula pada "+v[0]:""}</p>
+      <p className="mb-2 text-center text-xs font-bold">{uneven?"Jejak langkah · bukan mengikut skala":"Garis nombor"} · Mula pada {v[0]}</p>
       <div className="flex flex-wrap items-center justify-center gap-1.5 text-sm font-bold">
-        {values.map((n,i)=><React.Fragment key={i}>{i>0&&<span aria-hidden="true" className="text-[#277454]">→</span>}<span className="grid min-h-9 min-w-9 place-items-center rounded-lg border border-[#BCD5BF] bg-white px-1">{n}</span></React.Fragment>)}
-        {question&&<span className="px-1 text-lg">…</span>}
+        {question&&backwards&&<span className="px-1 text-lg" aria-hidden="true">… ←</span>}
+        {values.map((n,i)=><React.Fragment key={i}>{i>0&&<span aria-hidden="true" className="text-[#277454]">{backwards?"←":"→"}</span>}<span
+          className={"grid min-h-9 min-w-9 place-items-center rounded-lg border px-1 "+(n===v[0]?"border-[#689879] bg-[#D8EDDB]":"border-[#BCD5BF] bg-white")}>{n}</span></React.Fragment>)}
+        {question&&!backwards&&<span className="px-1 text-lg" aria-hidden="true">→ …</span>}
       </div>
-      {!question&&values.length>1&&<p className="mt-2 text-center text-xs">{values.at(-1)>values[0]?"Maju":"Undur"}</p>}
+      {!question&&values.length>1&&<p className="mt-2 text-center text-xs">{backwards?"Undur":"Maju"}</p>}
     </div>;
   } else if(kind==="column") {
     body=<div className="mx-auto w-44 rounded-2xl bg-[#EDF6EF] p-3 font-mono text-xl font-bold tabular-nums">
