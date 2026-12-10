@@ -1,3 +1,5 @@
+import ReviewedNumberStudent from "@/components/lesson/ReviewedNumberStudent";
+import ReviewedNumberPublishPanel from "@/components/admin/ReviewedNumberPublishPanel";
 import BanyakSedikitStudent from "@/components/lesson/BanyakSedikitStudent";
 import {missionMapPath} from "@/lib/missionMapNavigation.mjs";
 import {NUMBER_PRODUCTION_TOPIC,readReviewedNumberRelease} from "../../base44/shared/reviewedNumberRelease.mjs";
@@ -248,9 +250,10 @@ export default function LessonPage() {
   const numberRelease = useMemo(()=>{
     const context=packageData?.curriculum_context, lesson=packageData?.lesson;
     const topicAllowed=context?.topic_id===NUMBER_PRODUCTION_TOPIC&&context.subject_name==="Matematik";
-    if(!topicAllowed||lesson?.id!=="6b1a093fb3ec8e29c8a217a2"||lesson?.year_level!=="Tahun 1"||
+    if(!topicAllowed||lesson?.year_level!=="Tahun 1"||
       (!isDraftPreview&&lesson?.status!=="published"))return null;
-    return readReviewedNumberRelease(reviewedNumberPayload,{title:lesson.topic_name,sp:lesson.sp_code});
+    const release=readReviewedNumberRelease(reviewedNumberPayload,{title:lesson.topic_name,sp:lesson.sp_code});
+    return release?.mission==="compare"&&lesson.id!=="6b1a093fb3ec8e29c8a217a2"?null:release;
   },[packageData,isDraftPreview,reviewedNumberPayload]);
   const backToMissionMap=()=>navigate(missionMapPath(subjectId,topicId));
   const totalBlocks = sortedBlocks.length || 1;
@@ -259,6 +262,11 @@ export default function LessonPage() {
 
   // Resolve student context
   const { user: currentUser } = useAuth();
+  const [completedNumberReview,setCompletedNumberReview]=useState(null);
+  const releaseVersionId=numberRelease&&numberRelease.mission!=="compare"?v2LessonData?.lesson_version_id:null;
+  const canPublishNumber=isDraftPreview&&!isPublishedPreview&&packageData?.lesson?.status==="draft"&&
+    releaseVersionId===previewVersionId&&Boolean(releaseVersionId)&&
+    (currentUser?.role==="admin"||currentUser?.app_role==="admin");
   const [completedComparisonReview,setCompletedComparisonReview]=useState(null);
   const [comparisonPublishState,setComparisonPublishState]=useState(null);
   const comparisonVersionId=numberRelease?.mission==="compare"?v2LessonData?.lesson_version_id:null;
@@ -545,7 +553,17 @@ export default function LessonPage() {
             {comparisonPublishState?.version===comparisonVersionId&&comparisonPublishState?.error&&<p role="alert">{comparisonPublishState.error}</p>}
             {comparisonPublishState?.version===comparisonVersionId&&comparisonPublishState?.done&&<p role="status">Versi ini diterbitkan kepada murid.</p>}
           </aside>}
-          {numberRelease?.mission==="compare" ? (
+          {canPublishNumber&&<ReviewedNumberPublishPanel key={releaseVersionId} versionId={releaseVersionId} title={numberRelease.name} reviewComplete={completedNumberReview===releaseVersionId}/>}
+          {releaseVersionId ? <ReviewedNumberStudent key={releaseVersionId} release={numberRelease} onMap={backToMissionMap}
+            onReviewComplete={canPublishNumber?()=>setCompletedNumberReview(releaseVersionId):undefined}
+            onCoreComplete={isPreviewMode?undefined:async answers=>{
+              const childToken=getChildSessionToken();
+              if(!childToken)throw new Error("Log masuk melalui Portal Murid untuk menyimpan kemajuan.");
+              const {data}=await base44.functions.invoke("completeReviewedNumberPractice",{
+                lesson_version_id:releaseVersionId,child_session_token:childToken,mode:"complete",answers
+              });
+              if(data?.success!==true||data?.completed!==true)throw new Error("Kemajuan belum disimpan.");
+            }}/> : numberRelease?.mission==="compare" ? (
             <BanyakSedikitStudent key={v2LessonData.lesson_version_id} release={numberRelease} onMap={backToMissionMap}
               onReviewComplete={canPublishComparison?()=>setCompletedComparisonReview(comparisonVersionId):undefined}
               onCoreComplete={isPreviewMode?undefined:async answers=>{

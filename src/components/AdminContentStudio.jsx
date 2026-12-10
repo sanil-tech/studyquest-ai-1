@@ -1,3 +1,4 @@
+import ReviewedNumberProductionImport from "@/components/admin/ReviewedNumberProductionImport";
 // src/components/AdminContentStudio.jsx
 // Studio Kandungan & Nota KSSR Bersepadu
 // Pustaka KSSR kini disusun mengikut Topik & Subtopik Matematik KSSR Semakan (Tahun 1 - Tahun 6),
@@ -994,6 +995,7 @@ export default function AdminContentStudio() {
 
   return (
     <div className="min-h-screen bg-[#F7F8F4] text-[#10261F] flex flex-col">
+      <ReviewedNumberProductionImport/>
       {/* Bar Atas Studio Pentadbir */}
       <header className="sticky top-0 z-30 h-16 px-4 sm:px-6 bg-white/95 backdrop-blur border-b border-[#DEE3D8] flex items-center justify-between gap-4">
         <div className="flex items-center gap-3 min-w-0">

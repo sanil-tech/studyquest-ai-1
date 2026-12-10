@@ -2,7 +2,7 @@ import React, { useState, useEffect, useMemo, useRef } from "react";
 import { base44 } from "@/api/base44Client";
 import { useParams, useSearchParams, Link } from "react-router-dom";
 import { NUMBER_LESSON_TOTAL, numberLiveCatalog } from "@/lib/numberLiveCatalog.mjs";
-import { NUMBER_PRODUCTION_TOPIC } from "../../base44/shared/reviewedNumberRelease.mjs";
+import { NUMBER_PRODUCTION_TOPIC, reviewedNumberMissionForLesson } from "../../base44/shared/reviewedNumberRelease.mjs";
 import { matchingMissionMapChapter } from "@/lib/missionMapNavigation.mjs";
 import { matchesEducationLevel, getStudentEducationLevel } from "@/lib/childUtils";
 import { useStudentData } from "@/hooks/useStudentData";
@@ -244,9 +244,29 @@ export default function StudyPage() {
     return()=>{active=false;};
   },[comparisonKey,childToken,comparisonVersion]);
 
+  const reviewedCatalogVersions=useMemo(()=> (publishedLessonsByTopic[NUMBER_PRODUCTION_TOPIC]||[])
+    .filter(l=>{const mission=reviewedNumberMissionForLesson(l);return Boolean(mission&&mission!=="compare");})
+    .map(l=>l.published_version_id).filter(Boolean),[publishedLessonsByTopic]);
+  const [reviewedCatalogStatus,setReviewedCatalogStatus]=useState({});
+  useEffect(()=>{
+    if(!childToken||!reviewedCatalogVersions.length)return;
+    let active=true;
+    const load=async()=>{
+     const next={};
+     for(let i=0;i<reviewedCatalogVersions.length&&active;i+=3){
+       const group=reviewedCatalogVersions.slice(i,i+3);
+       await Promise.all(group.map(version=>base44.functions.invoke("completeReviewedNumberPractice",{
+        child_session_token:childToken,lesson_version_id:version,mode:"read"
+       }).then(({data})=>{if(data?.success)next[version]=data.completed?"completed":"new"}).catch(()=>{})));
+     }
+     if(active)setReviewedCatalogStatus({studentId,next});
+    };
+    void load();return()=>{active=false;};
+  },[childToken,studentId,reviewedCatalogVersions]);
+
   const noteAction = (lesson, fallback) => {
     const status = kenaliSifarPublishedVersion(lesson) ? zeroStatus : kenaliTenPublishedVersion(lesson) ? tenStatus : kenaliTwentyPublishedVersion(lesson) ? twentyStatus : tulisTwentyPublishedVersion(lesson) ? tulisStatus :
-      lesson.id==="6b1a093fb3ec8e29c8a217a2"&&comparisonProgress?.key===comparisonKey ? comparisonProgress?.status : null;
+      lesson.id==="6b1a093fb3ec8e29c8a217a2"&&comparisonProgress?.key===comparisonKey ? comparisonProgress?.status : reviewedCatalogStatus.studentId===studentId?reviewedCatalogStatus.next?.[lesson.published_version_id]:null;
     if (status === "completed") {
       return <span className="flex shrink-0 flex-col items-end gap-1">
         <span className="inline-flex items-center gap-1 rounded-full bg-[#E0F2E5] px-2 py-1 text-xs font-bold text-[#12472E]">
