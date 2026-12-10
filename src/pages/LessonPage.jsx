@@ -522,7 +522,15 @@ export default function LessonPage() {
           </div>
           <MissionRecapAvatarProvider profile={recapProfile}>
           {reviewedNumberPayload?.number_release_revision ? (numberRelease ?
-            <ReviewedNumberStudent key={v2LessonData.lesson_version_id} release={numberRelease} onMap={backToMissionMap}/> :
+            <ReviewedNumberStudent key={v2LessonData.lesson_version_id} release={numberRelease} onMap={backToMissionMap}
+              onCoreComplete={isPreviewMode?undefined:async answers=>{
+                const childToken=getChildSessionToken();
+                if(!childToken)throw new Error("Log masuk melalui Portal Murid untuk menyimpan kemajuan.");
+                const {data}=await base44.functions.invoke("completeBanyakSedikitPractice",{
+                  lesson_version_id:v2LessonData.lesson_version_id,child_session_token:childToken,mode:"complete",answers
+                });
+                if(data?.success!==true||data?.completed!==true)throw new Error("Kemajuan belum disimpan.");
+              }}/> :
             <p role="alert">Pengembaraan ini belum lengkap. Sila kembali ke peta.</p>) : isTulisPackage ? (tulisView ? (
             <TulisTwentyJourney onMap={backToMissionMap} key={v2LessonData.lesson_version_id} blocks={tulisView.blocks} sukuAudio={tulisView.sukuAudio} preview={isPreviewMode}
               onCoreComplete={isPreviewMode ? undefined : async answers => {

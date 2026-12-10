@@ -1,3 +1,4 @@
+import {practiceQuestions} from "./numberCuratedQuestions.mjs";
 import {REVIEWED_NARRATION} from "./reviewedNumberNarration.mjs";
 import {MISSION_SUCCESS_CLIP,publicMissionAudioUrl,savedMissionSuccessUrl} from "./numberMissionSuccess.mjs";
 
@@ -58,4 +59,22 @@ export function reviewedNumberPublishProblems(lesson,version,blocks,bank){
     !questions.every(validRow))errors.push("Bank draf perlu 10 soalan sah dan terikat pada versi ini.");
  if(version?.preview_status!=="APPROVED"||version?.preview_checklist_completed!==true)errors.push("Pratonton versi dan senarai semak belum diluluskan.");
  return errors;
+}
+
+
+// The reviewed comparison renderer uses this canonical bank for both display and grading.
+export function matchesReviewedComparisonBank(lessonId, versionId, bank, status) {
+ const expected=practiceQuestions("compare");
+ if(!Array.isArray(bank)||bank.length!==expected.length)return false;
+ return expected.every((q,i)=>{
+   const row=bank.find(x=>x.question_id===versionId+"-compare-"+(i+1));
+   if(!row||row.lesson_id!==lessonId||row.lesson_version_id!==versionId||row.status!==status||
+      row.standard_pembelajaran!=="1.1.1"||row.question_type!=="mcq"||
+      row.question!==q.stem||row.correct_answer!==q.answer||row.explanation!==q.explanation)return false;
+   try{return JSON.stringify(JSON.parse(row.options_json))===JSON.stringify(q.choices);}catch{return false;}
+ });
+}
+export function correctReviewedComparisonCore(answers) {
+ return Array.isArray(answers)&&answers.length===5&&practiceQuestions("compare").slice(0,5).every((q,i)=>
+    Number.isInteger(answers[i])&&q.choices[answers[i]]===q.answer);
 }

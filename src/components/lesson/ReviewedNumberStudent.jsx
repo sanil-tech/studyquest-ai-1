@@ -5,7 +5,7 @@ import NumberBatchReview from "@/components/admin/NumberBatchReview";
 import {findCuratedMathYear1Lesson} from "@/data/kssr/matematikTahun1";
 import {MISSION_SUCCESS_CLIP} from "../../../base44/shared/numberMissionSuccess.mjs";
 
-export default function ReviewedNumberStudent({release,onMap}){
+export default function ReviewedNumberStudent({release,onMap,onCoreComplete}){
  const [enabled,setEnabled]=useState(true);
  const context=useMemo(()=>({
    enabled,toggle:()=>setEnabled(x=>!x),ending:release.ending,
@@ -17,7 +17,7 @@ export default function ReviewedNumberStudent({release,onMap}){
  const legacy=curated?findCuratedMathYear1Lesson({subtopic:name}):null;
  return <ReviewNarrationContext.Provider value={context}>
    {Journey?<Journey onMap={onMap} student/>:curated?
-      <CuratedNumberJourney student kind={mission} lesson={legacy} title={name} onMap={onMap} trialClips={{[MISSION_SUCCESS_CLIP]:release.ending}}/>:
+      <CuratedNumberJourney onCoreComplete={mission==="compare"?onCoreComplete:undefined} student kind={mission} lesson={legacy} title={name} onMap={onMap} trialClips={{[MISSION_SUCCESS_CLIP]:release.ending}}/>:
       <NumberBatchReview student kind={mission} onMap={onMap}/>}
  </ReviewNarrationContext.Provider>;
 }
