@@ -24,12 +24,25 @@ function Counters({n,icon}){
     {Array.from({length:ones},(_,i)=><ObjectToken key={i} icon={icon}/>)}
   </span>;
 }
-function Panel({group,small=false}){
+const names={"+":"tambah","−":"tolak","=":"sama dengan"};
+function AnswerTarget({kind,answer}){
+  const filled=answer!==undefined;
+  const symbol=kind==="symbol";
+  const value=filled?answer:"?";
+  const label=filled?(symbol?"Tanda diisi: "+(names[value]??value):"Nombor diisi: "+value):(symbol?"Kotak tanda belum diisi":"Kotak nombor belum diisi");
+  return <span role="img" aria-label={label} data-answer-target={kind} data-filled={filled?"true":"false"}
+    className={"mx-auto grid size-12 shrink-0 place-items-center rounded-xl border-[3px] text-[2rem] font-black leading-none sm:size-16 sm:text-[2.6rem] "+
+      (filled?"border-solid border-[#36744C] bg-[#DDF2E2] text-[#174B2F]":"border-dashed border-[#805708] bg-[#FFEDB0] text-[#65440A]")}>
+    <span aria-hidden="true">{value}</span>
+  </span>;
+}
+
+function Panel({group,small=false,confirmedAnswer}){
   const {n,label,icon,shape}=group;
   const well=shape==="plate"?"rounded-[45%] border-2 border-[#849F91] bg-white ring-2 ring-inset ring-[#E5EFE9]":shape==="tray"?"rounded-xl border-2 border-[#B3814F] bg-[#FFF4DA]":shape==="tin"?"rounded-[1.3rem] border-2 border-[#7396A4] bg-[#EBF6F9]":"rounded-lg bg-white/80";
   return <div className={"min-w-0 rounded-xl border border-[#D6E5D8] bg-[#F1F8EE] text-center "+(small?"p-1.5":"p-2.5")}>
     <p className="text-xs font-bold leading-snug text-[#2C5842]">{label}</p>
-    {n===null?<div aria-label="Belum diketahui" className="mx-auto mt-1.5 grid size-11 place-items-center rounded-lg border-2 border-dashed border-[#568262] bg-white text-2xl font-black text-[#275941]">?</div>:
+    {n===null?<div className="mt-1.5"><AnswerTarget kind="number" answer={confirmedAnswer}/></div>:
       <div role="img" aria-label={label+": "+n} className={"mt-1.5 flex min-h-10 items-center justify-center gap-1.5 px-1.5 py-1.5 "+well}>
         <Counters n={n} icon={icon}/><span aria-hidden="true" className="ml-0.5 rounded-md bg-[#E2F1E7] px-1.5 py-0.5 text-sm font-black text-[#143C27]">{n}</span>
       </div>}
@@ -72,17 +85,17 @@ function PlacePanel({n,label,icon}){
   </div>;
 }
 
-export default function StudyQuestQuestionDiagram({diagram}){
+export default function StudyQuestQuestionDiagram({diagram,confirmedAnswer}){
   if(!diagram)return null;
   let content;
   if(diagram.kind==="panels")content=<div className={"grid items-center gap-1.5 "+(diagram.operator?"grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]":"grid-cols-2")}>
     <Panel group={diagram.panels[0]}/>
-    {diagram.operator&&<span aria-label={diagram.operator==="□"?"Pilih tanda":undefined} className="text-center text-2xl font-black text-[#1A4D38]">{diagram.operator}</span>}
+    {diagram.operator==="□"?<AnswerTarget kind="symbol" answer={confirmedAnswer}/>:diagram.operator&&<span className="text-center text-2xl font-black text-[#1A4D38]">{diagram.operator}</span>}
     <Panel group={diagram.panels[1]}/>
   </div>;
   else if(diagram.kind==="symbol-gap")content=<div aria-label={diagram.label} className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-1.5">
     {[diagram.left,diagram.right].map((part,i)=><React.Fragment key={i}>
-      {i===1&&<span aria-label="Tanda belum diisi" className="text-center text-3xl font-black text-[#1A4D38]">□</span>}
+      {i===1&&<AnswerTarget kind="symbol" answer={confirmedAnswer}/>}
       <div className="space-y-1 rounded-xl border border-[#D9E8D9] bg-white p-1.5 text-center">
         <p className="text-lg font-black text-[#214C38]">{part.join(" + ")}</p>
         <div className="flex min-h-10 flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-[40%] border border-[#89A899] bg-[#F1F8EF] px-1 py-1.5">
@@ -106,9 +119,9 @@ export default function StudyQuestQuestionDiagram({diagram}){
     <p className="text-center text-xs font-bold text-[#285542]">{diagram.count===null?"Ulang hingga habis.":"Ulang "+diagram.count+" kali."}</p>
   </div>;
   else if(diagram.kind==="missing")content=<div className="flex flex-wrap items-stretch justify-center gap-1.5">
-    <div className="min-w-[5rem] flex-1"><Panel small group={diagram.top}/></div>
+    <div className="min-w-[5rem] flex-1"><Panel small group={diagram.top} confirmedAnswer={confirmedAnswer}/></div>
     <span className="self-center text-xl font-black" aria-hidden="true">{diagram.operator}</span>
-    <div className="min-w-[5rem] flex-1"><Panel small group={diagram.move}/></div>
+    <div className="min-w-[5rem] flex-1"><Panel small group={diagram.move} confirmedAnswer={confirmedAnswer}/></div>
     <span className="self-center text-xl font-black" aria-hidden="true">=</span>
     <div className="min-w-[5rem] flex-1"><Panel small group={diagram.known}/></div>
   </div>;

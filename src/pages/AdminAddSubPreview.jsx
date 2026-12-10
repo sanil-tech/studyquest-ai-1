@@ -133,14 +133,25 @@ function Question({question,onCorrect,showAfterCorrect,topicId}) {
   const [replay,setReplay]=useState(false);
   const [answer,setAnswer]=useState("");
   const done=answer===question.answer;
+  const symbolic=question.choices.every(choice=>["+","−","="].includes(choice));
+  const numerical=question.choices.every(choice=>/^\d+$/.test(choice));
+  const compact=symbolic||numerical;
+  const choiceType=symbolic?"symbol":numerical?"number":"text";
+  const instruction=symbolic?"Pilih satu tanda.":numerical?"Pilih satu nombor.":"Pilih satu jawapan.";
+  const signNames={"+":"Tanda tambah","−":"Tanda tolak","=":"Tanda sama dengan"};
+  const choiceClass="flex min-h-16 w-full min-w-0 items-center justify-center break-words rounded-xl border-2 border-[#B8D6C2] bg-white px-2 py-2 text-center font-black text-[#163D2B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E6845] sm:min-h-[4.5rem] sm:px-3 ";
   return <div>
-    <h3 className="text-lg font-extrabold leading-snug text-[#163D2B] sm:text-xl">{question.stem}</h3>
-    <StudyQuestQuestionDiagram diagram={buildQuestionDiagram(question,topicId)}/>
-    <div className="mt-4 grid gap-2 sm:grid-cols-3">{question.choices.map(choice=>
-      <button key={choice} type="button" disabled={done} aria-pressed={answer===choice} className={btn+" min-h-12 break-words text-base "+(answer===choice?(done?"!bg-[#DDF2E2] !border-[#488461] !opacity-100":"!border-amber-500 !bg-amber-50"):"")}
-        onClick={()=>{setAnswer(choice); if(choice===question.answer)onCorrect?.();}}>{choice}</button>)}</div>
-    <p aria-live="polite" className="mt-3 min-h-6 text-sm leading-relaxed">
-      {done ? <span className="font-bold text-[#1C6342]">Betul. {question.feedback}</span> : answer ? <span className="text-[#744C13]">Cuba lagi. {question.hint}</span> : "Pilih satu jawapan."}
+    <h3 className="text-xl font-extrabold leading-snug text-[#163D2B] sm:text-2xl">{question.stem}</h3>
+    <StudyQuestQuestionDiagram diagram={buildQuestionDiagram(question,topicId)} confirmedAnswer={done?answer:undefined}/>
+    <fieldset className="mt-4 min-w-0">
+      <legend className="mb-2 text-base font-black text-[#214F36]">{instruction}</legend>
+      <div className={"grid gap-2 "+(compact?"grid-cols-3":"grid-cols-1 lg:grid-cols-3")}>{question.choices.map(choice=>
+        <button key={choice} type="button" data-choice-size={choiceType} aria-label={signNames[choice]} disabled={done} aria-pressed={answer===choice}
+          className={choiceClass+(compact?"text-[2rem] leading-none sm:text-[2.4rem] ":"text-lg leading-snug sm:text-xl ")+(answer===choice?(done?"!border-[#3B8151] !bg-[#DDF2E2]":"!border-[#A56F16] !bg-[#FFF4CF]"):(done?"opacity-60":"hover:border-[#418360] hover:bg-[#F1F8EE]"))}
+          onClick={()=>{setAnswer(choice);if(choice===question.answer)onCorrect?.();}}>{choice}</button>)}</div>
+    </fieldset>
+    <p aria-live="polite" className={answer?"mt-2 text-base leading-relaxed":""}>
+      {done?<span className="font-bold text-[#1C6342]">Betul. {question.feedback}</span>:answer?<span className="text-[#744C13]">Cuba lagi. {question.hint}</span>:null}
     </p>
     {done&&showAfterCorrect&&<button type="button" className={btn+" mt-2"} aria-expanded={replay} onClick={()=>setReplay(v=>!v)}>{replay?"Tutup cara kira":"Lihat cara kira"}</button>}
     {done&&replay&&showAfterCorrect}

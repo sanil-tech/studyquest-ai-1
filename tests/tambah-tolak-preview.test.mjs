@@ -25,7 +25,13 @@ test("all twelve admin-preview pages render their own Misi and five stops",async
   assert.ok(!memory.includes("Nilai di sebelah kiri sama dengan nilai di sebelah kanan."),"answer not rendered before reveal");
   const equal=mod.exports.render("/admin/content-studio/tambah-dan-tolak?misi=kenali-tambah&hentian=pengukuhan&soalan=4");
   assert.ok(equal.includes('data-question-diagram="symbol-gap"'));
-  assert.ok(equal.includes("Tanda belum diisi")&&equal.includes("4 + 1"));
+  assert.ok(equal.includes("Kotak tanda belum diisi")&&equal.includes("4 + 1"));
+  assert.ok(equal.includes('data-choice-size="symbol"')&&equal.includes('data-answer-target="symbol" data-filled="false"'));
+  assert.ok(equal.includes("Pilih satu tanda.")&&equal.includes("Tanda sama dengan"));
+  const normal=mod.exports.render("/admin/content-studio/tambah-dan-tolak?misi=kenali-tambah&hentian=pengukuhan&soalan=5");
+  assert.ok(normal.includes('data-choice-size="number"')&&normal.includes("Pilih satu nombor."));
+  const word=mod.exports.render("/admin/content-studio/tambah-dan-tolak?misi=cerita-tambah-tolak&hentian=cuba");
+  assert.ok(word.includes('data-choice-size="text"'));
   for(const lesson of ADD_SUB_CHAPTER){
     const html=mod.exports.render("/admin/content-studio/tambah-dan-tolak?misi="+lesson.id);
     assert.ok(html.includes(lesson.title)&&html.includes(ADD_SUB_STORIES[lesson.id].opening)&&html.includes(ADD_SUB_STORIES[lesson.id].challenge)&&html.includes("Jom Teroka")&&html.includes("Muat turun nota"),lesson.id);
