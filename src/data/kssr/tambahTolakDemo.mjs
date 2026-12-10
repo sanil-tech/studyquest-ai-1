@@ -1,7 +1,7 @@
 const seq = (n, prefix, icon) => Array.from({length:n}, (_,i)=>({id:prefix+i, icon, value:1}));
 const packs = (n,prefix) => Array.from({length:n},(_,i)=>({id:prefix+i,value:10}));
 const counter=(tokens)=>tokens.reduce((s,t)=>s+t.value,0);
-const group=(label,tokens)=>({label,tokens,total:counter(tokens)});
+const group=(label,tokens,shape)=>({label,tokens,total:counter(tokens),...(shape?{shape}:{})});
 const frame=(lead,groups,eq)=>({lead,groups,eq});
 const boxes=(n,prefix,icon)=>[packs(Math.floor(n/10),prefix+'p'),seq(n%10,prefix+'s',icon)];
 const all=(...xs)=>xs.flat();
@@ -17,17 +17,17 @@ export function buildAddSubDemo(visual,topicId) {
     const berries=icon==="🍓";
     const storyBerries=berries&&x===3&&y===2;
     const together=all(first,other);
-    const plate=(label)=>berries?{...group(label,together),splitAfter:x,parts:[x,y]}:group(label,together);
+    const plate=(label)=>berries?{...group(label,together,"plate"),splitAfter:x,parts:[x,y]}:group(label,together);
     steps=[
-      frame(storyBerries?"Lihat 3 strawberi Aina dan 2 strawberi Adam.":"Lihat dua kumpulan.",[group(storyBerries?"Aina":"Kumpulan pertama",first),group(storyBerries?"Adam":"Kumpulan kedua",other)]),
-      frame(berries?"Alihkan "+y+" strawberi ke pinggan yang sama.":"Bawa kumpulan kedua ke kumpulan pertama.",[plate(berries?"Di atas satu pinggan":"Kumpulan pertama"),group(berries?"Belum dialihkan":"Kumpulan kedua",[])]),
+      frame(storyBerries?"Lihat 3 strawberi Aina dan 2 strawberi Adam.":"Lihat dua kumpulan.",[group(berries?(storyBerries?"Pinggan Aina":"Pinggan asal"):"Kumpulan pertama",first,berries?"plate":undefined),group(berries?(storyBerries?"Dulang Adam":"Dulang strawberi tambahan"):"Kumpulan kedua",other,berries?"tray":undefined)]),
+      frame(berries?"Alihkan "+y+" strawberi ke pinggan yang sama.":"Bawa kumpulan kedua ke kumpulan pertama.",[plate(berries?"Di atas satu pinggan":"Kumpulan pertama"),group(berries?(storyBerries?"Dulang Adam kini kosong":"Dulang kini kosong"):"Kumpulan kedua",[],berries?"tray":undefined)]),
       frame(storyBerries?"Mula dengan 3. Sambung bilang strawberi yang ditambah: 4, 5.":"Bilang semua dalam satu kumpulan.",[plate(berries?"Jumlah di atas pinggan":"Jumlah")],plus(x,y,x+y)),
     ];
   } else if(kind==='remove') {
     steps=Array.from({length:y+1},(_,i)=>{
       const left=first.slice(i), removed=first.slice(0,i);
       return frame(i===0?"Lihat kumpulan sebelum diambil.":i===y?"Bilang yang masih tinggal.":"Ambil satu lagi.",
-        [group("Masih ada",left),group("Sudah diambil",removed)],i===y?minus(x,y,x-y):undefined);
+        [group(icon==="🍪"?"Masih di atas dulang":icon==="🧁"?"Masih di atas dulang":"Masih ada",left,["🍪","🧁"].includes(icon)?"tray":undefined),group(icon==="🍪"?"Di dalam bekas":icon==="🧁"?"Di atas piring":"Sudah diambil",removed,icon==="🍪"?"tin":icon==="🧁"?"plate":undefined)],i===y?minus(x,y,x-y):undefined);
     });
   } else if(kind==='compare') {
     steps=Array.from({length:y+1},(_,i)=>({
@@ -43,7 +43,7 @@ export function buildAddSubDemo(visual,topicId) {
     }else if(topicId==='tolak-berturut'){
       const cakes=seq(v[0],"k","🧁");
       steps=v.map((n,i)=>frame(i===0?"Mula dengan enam kek cawan.":"Ambil dua untuk piring "+i+". Tengok baki di dulang.",
-        [group("Di atas dulang",cakes.slice(i*2)),...Array.from({length:3},(_,j)=>group("Piring "+(j+1),j<i?cakes.slice(j*2,j*2+2):[]))],
+        [group("Di atas dulang",cakes.slice(i*2),"tray"),...Array.from({length:3},(_,j)=>group("Piring "+(j+1),j<i?cakes.slice(j*2,j*2+2):[],"plate"))],
         i===3?"6 − 2 − 2 − 2 = 0":undefined));
     }else {
       const distance=Math.abs(v.at(-1)-v[0]);

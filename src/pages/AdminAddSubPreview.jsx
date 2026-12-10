@@ -24,10 +24,11 @@ function Objects({n,icon="🌟"}) {
     {n===0 ? <span className="text-sm text-[#4B6557]">Kosong</span> : Array.from({length:n},(_,i)=><span key={i}>{icon==="🎀"?<span className="inline-block h-2 w-5 rounded-sm bg-rose-500 ring-1 ring-rose-700/30" />:icon}</span>)}
   </span>;
 }
-function Group({n,icon,label,color=""}) {
+function Group({n,icon,label,color="",shape}) {
+  const dish=shape==="plate"?"rounded-[50%] border-2 border-[#809D8B] bg-white ring-2 ring-inset ring-[#EDF1ED]":shape==="tray"?"rounded-xl border-2 border-[#AC835A] bg-[#FFF7E9] ring-2 ring-inset ring-[#E8D5BE]":"";
   return <div className={"flex min-w-[6rem] flex-1 flex-col items-center gap-2 rounded-2xl border border-[#DDEADD] px-3 py-3 text-center "+(color || "bg-white")}>
     <p className="text-xs font-bold text-[#446254]">{label}</p>
-    <Objects n={n} icon={icon} />
+    {dish?<div data-container={shape} className={"flex min-h-12 min-w-20 max-w-full items-center justify-center px-4 py-2 "+dish}><Objects n={n} icon={icon}/></div>:<Objects n={n} icon={icon}/>}
     <p className="text-xl font-extrabold tabular-nums">{n}</p>
   </div>;
 }
@@ -53,10 +54,10 @@ function Visual({visual,question=false}) {
   if (!visual) return null;
   const {kind,values:v,icon,labels}=visual;
   let body;
-  if(kind==="groups") body=<div className="flex flex-wrap gap-2">{v.map((n,i)=><Group key={i} n={n} label={v.length===1?"Bilangan asal":"Kumpulan "+(i+1)} icon={icon} color={i%2===1?"bg-[#FFF7DD]":"bg-[#EFF7EF]"} />)}</div>;
+  if(kind==="groups") body=<div className="flex flex-wrap gap-2">{v.map((n,i)=><Group key={i} n={n} label={icon==="🍓"?(i===0?(question?"Di atas pinggan":"Pinggan Aina"):(question?"Strawberi tambahan":"Dulang Adam")):v.length===1?"Bilangan asal":"Kumpulan "+(i+1)} shape={icon==="🍓"?(i===0?"plate":"tray"):icon==="🍪"?"tray":undefined} icon={icon} color={i%2===1?"bg-[#FFF7DD]":"bg-[#EFF7EF]"} />)}</div>;
   else if(kind==="join") body=<Group n={v[0]+v[1]} label={"Digabungkan: "+v[0]+" dan "+v[1]} icon={icon} color="bg-[#EFF7EF]" />;
   else if(kind==="remove") body=<div className="grid grid-cols-2 gap-2"><Group n={v[0]-v[1]} icon={icon} label="Masih ada" color="bg-[#EFF7EF]"/><Group n={v[1]} icon={icon} label="Sudah diambil" color="bg-[#FFF7DD]"/></div>;
-  else if(kind==="start") body=<Group n={v[0]} icon={icon} label="Sebelum diambil" color="bg-[#EFF7EF]"/>;
+  else if(kind==="start") body=<Group n={v[0]} icon={icon} label="Sebelum diambil" shape={icon==="🍪"?"tray":undefined} color="bg-[#EFF7EF]"/>;
   else if(kind==="compare") body=<div className="space-y-2 rounded-2xl border bg-[#F2F8F3] p-3">
     <p className="text-center text-xs font-bold">Padankan satu dengan satu</p>
     <div className="flex flex-wrap justify-center gap-2">{Array.from({length:v[0]},(_,i)=><div key={i} className={"grid w-10 place-items-center rounded-lg p-1 text-lg "+(i<v[1]?"bg-white":"bg-[#FFEDBD]")}><span>{icon}</span><span className="text-xs">{i<v[1]?"│":" "}</span><span>{i<v[1]?icon:""}</span></div>)}</div>

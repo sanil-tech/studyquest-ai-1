@@ -80,3 +80,12 @@ test("three strawberries and the two added keep visible grouping on the same pla
   }
   assert.equal(frames.at(-1).eq,"3 + 2 = 5");
 });
+
+test("the named dishes are drawn while the number and movement of fruit stay exact",()=>{
+  const berry=demo("kenali-tambah",1);
+  assert.deepEqual(berry[0].groups.map(g=>[g.shape,g.total]),[["plate",3],["tray",2]]);
+  assert.deepEqual(berry[1].groups.map(g=>[g.shape,g.total]),[["plate",5],["tray",0]]);
+  assert.deepEqual(berry[2].groups.map(g=>[g.shape,g.total,g.splitAfter]),[["plate",5,3]]);
+  const cakes=demo("tolak-berturut",1).at(-1);
+  assert.deepEqual(cakes.groups.map(g=>[g.shape,g.total]),[["tray",0],["plate",2],["plate",2],["plate",2]]);
+});

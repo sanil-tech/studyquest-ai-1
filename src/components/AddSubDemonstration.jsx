@@ -6,18 +6,42 @@ const controlButton="inline-flex min-h-11 items-center justify-center gap-1.5 ro
 const stepButton=controlButton+" border-[#B6D1BE] bg-white text-[#1A4D38]";
 const playButton=controlButton+" border-[#174E37] bg-[#174E37] text-white";
 
+function ContainerDrawing({shape,y}) {
+  if(shape==="plate")return <g data-container="plate">
+    <ellipse cx="234" cy={y+2} rx="124" ry="24" fill="#D8E3DC"/>
+    <ellipse cx="234" cy={y} rx="124" ry="24" fill="#FFFEFB" stroke="#668473" strokeWidth="1.8"/>
+    <ellipse cx="234" cy={y} rx="110" ry="19" fill="#F8FCF9" stroke="#C9D8CF"/>
+  </g>;
+  const isTin=shape==="tin";
+  return <g data-container={shape}>
+    <rect x="105" y={y-19} width="258" height="41" rx={isTin?"19":"8"} fill={isTin?"#D7E6ED":"#EAD6B8"} stroke={isTin?"#597C8A":"#997247"} strokeWidth="1.6"/>
+    <rect x="113" y={y-15} width="242" height="30" rx={isTin?"15":"6"} fill={isTin?"#EDF6FA":"#FFF8EC"} stroke={isTin?"#A5B9C4":"#C6A77E"}/>
+  </g>;
+}
+
 function Tiles({step,bundleIcon}) {
   const {groups,pairs,unpaired,layout}=step;
   const tiles=groups.flatMap((g,row)=>g.tokens.map((token,i)=>({token,row,i})));
-  return <svg viewBox={"0 0 468 "+(groups.length*64+4)} className="block w-full" role="img"
+  const hasContainers=groups.some(g=>g.shape);
+  const rowHeight=hasContainers?87:64;
+  const objectY=(row)=>row*rowHeight+(hasContainers?54:43);
+  const objectX=(row,i)=>{
+    const g=groups[row], gap=g.splitAfter?28:0;
+    if(layout==="pencilGather")return 29+i*6;
+    if(!g.shape)return 25+i*28+(gap&&i>=g.splitAfter?gap:0);
+    const width=(g.tokens.length-1)*28+gap;
+    return 234-width/2+i*28+(gap&&i>=g.splitAfter?gap:0);
+  };
+  return <svg viewBox={"0 0 468 "+(groups.length*rowHeight+4)} className="block w-full" role="img"
     aria-label={groups.map(g=>g.label+": "+(g.parts?g.parts[0]+" asal dan "+g.parts[1]+" ditambah; jumlah "+g.total:g.total)).join(". ")}>
     {groups.map((g,i)=><g key={i}>
-      <rect x="3" y={5+i*64} width="462" height="57" rx="11" fill={i%2===0?"#E5F2E7":"#FFF0D0"}/>
-      <text x="14" y={22+i*64} fontSize="13" fontWeight="700" fill="#164531">{g.label}</text>
-      <text x="452" y={22+i*64} textAnchor="end" fontSize="15" fontWeight="800" fill="#164531">{g.total}</text>
+      <rect x="3" y={5+i*rowHeight} width="462" height={rowHeight-7} rx="11" fill={i%2===0?"#E5F2E7":"#FFF0D0"}/>
+      <text x="14" y={22+i*rowHeight} fontSize="13" fontWeight="700" fill="#164531">{g.label}</text>
+      <text x="452" y={22+i*rowHeight} textAnchor="end" fontSize="15" fontWeight="800" fill="#164531">{g.total}</text>
+      {g.shape&&<ContainerDrawing shape={g.shape} y={objectY(i)}/>}
     </g>)}
     {typeof pairs==="number"&&Array.from({length:pairs},(_,i)=><line key={i} x1={25+i*28} x2={25+i*28} y1="53" y2="95" stroke="#17734F" strokeWidth="3" strokeDasharray="4 4"/>)}
-    {tiles.map(({token,row,i})=><g key={token.id} style={{transform:"translate("+(layout==="pencilGather"?29+i*6:25+i*28+(Number.isInteger(groups[row].splitAfter)&&i>=groups[row].splitAfter?28:0))+"px,"+(43+row*64)+"px)"}}
+    {tiles.map(({token,row,i})=><g key={token.id} style={{transform:"translate("+objectX(row,i)+"px,"+objectY(row)+"px)"}}
       className="motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out">
       {token.value===10?<><StudyQuestBundle icon={bundleIcon} x={-13} y={-13} width={26} height={19}/>
         <text y="15" textAnchor="middle" fontSize="10" fill="#164531" fontWeight="800">10</text></>:
