@@ -53,6 +53,18 @@ function Places({n,icon,label,split=false}) {
     </div>
   </div>;
 }
+function BalancePlate({parts,icon,label}) {
+  const isFruit=icon==="🍓";
+  const total=parts.reduce((sum,n)=>sum+n,0);
+  return <div className="flex min-w-0 flex-col items-center rounded-xl border border-[#D7E9DB] bg-white p-2 text-center">
+    <p className="mb-1 text-xs font-bold text-[#315741]">{label}</p>
+    <div aria-label={parts.length===2?parts[0]+" dan "+parts[1]+", jumlah "+total:"Jumlah "+total}
+         data-container={isFruit?"plate":undefined} className={"flex min-h-14 w-full flex-wrap items-center justify-center gap-x-2 gap-y-0.5 px-1 py-1 sm:gap-x-3 "+(isFruit?"rounded-[45%] border border-[#88A193] bg-[#FCFEFC] ring-2 ring-inset ring-[#E8F1EA]":"")}>
+      {parts.map((n,i)=><Objects n={n} icon={icon} key={i}/>)}
+    </div>
+  </div>;
+}
+
 function Visual({visual,question=false}) {
   if (!visual) return null;
   const {kind,values:v,icon,labels}=visual;
@@ -95,8 +107,8 @@ function Visual({visual,question=false}) {
         <div className="rounded-xl border border-[#7DB695] bg-[#DDF2E4] px-1 py-2 text-[#16472F]">{right}</div>
       </div>
       {icon&&<div className="grid grid-cols-2 gap-2">
-        <Group n={value} icon={icon} label="Jumlah di kiri" shape={icon==="🍓"?"plate":undefined}/>
-        <Group n={value} icon={icon} label="Jumlah di kanan" shape={icon==="🍓"?"plate":undefined}/>
+        <BalancePlate parts={kind==="balance-reverse"?[value]:[a,b]} icon={icon} label="Jumlah di kiri"/>
+        <BalancePlate parts={kind==="balance-reverse"?[a,b]:[value]} icon={icon} label="Jumlah di kanan"/>
       </div>}
     </div>;
   } else if(kind==="column") {

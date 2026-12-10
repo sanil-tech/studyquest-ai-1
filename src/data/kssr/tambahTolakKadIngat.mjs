@@ -74,7 +74,7 @@ export const ADD_SUB_MEMORY_CARDS={
     C("semak","16 dan 9","Bagaimana kita tahu 16 ialah baki yang betul?","Tambah 16 buku yang tinggal dan 9 buku yang dihantar. Kita dapat semula 25.",E(16,"+",9,25)),
   ],
   "tambah-berulang":[
-    C("setiap-pek","⭐","Tiga pek ada berapa pelekat di dalam setiap pek?","Dua pelekat di setiap pek. Isi setiap pek sama banyak.",V("groups",[2,2,2],"🌟")),
+    C("setiap-pek","⭐","Dalam contoh tadi, berapa pelekat di dalam setiap pek?","Dua pelekat di setiap pek. Isi setiap pek sama banyak.",V("groups",[2,2,2],"🌟")),
     C("lompatan","2 · 4 · ?","Bilang sambil tuang satu pek demi satu. Apa selepas 2 dan 4?","Enam. Setiap pek menambah dua lagi pelekat.",L(0,2,4,6)),
     C("tulis","3 pek · 2 setiap pek","Bagaimana tulis ayat tambah bagi ketiga-tiga pek?","2 tambah 2 tambah 2 sama dengan 6. Tulis 2 sekali bagi setiap pek.",V("repeat",["+",2,2,2])),
     C("sama","⭐","Bolehkah kita tulis nombor yang sama jika isi pek tidak sama?","Tidak. Lihat bilangan pelekat di setiap pek dahulu.",V("groups",[2,3],"🌟")),
