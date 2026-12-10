@@ -1,392 +1,203 @@
-import React, { useState, useEffect } from "react";
+import React, { useCallback, useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { ArrowUpRight, BookOpen, CheckSquare, Clock, Compass, Gift, Lightbulb, Lock, UserPlus, Users } from "lucide-react";
 import { base44 } from "@/api/base44Client";
-import { useNavigate } from "react-router-dom";
-import {
-  Users, Award, BookOpen, ChevronRight, Activity,
-  AlertCircle, Gift, Lightbulb, ArrowUpRight, UserPlus, CheckCircle2, Lock
-} from "lucide-react";
-import ParentActionCard from "@/components/parent/ParentActionCard";
-import AddChildModal from "@/components/parent/AddChildModal";
+import { useAuth } from "@/lib/AuthContext";
 import { useViewMode } from "@/lib/ViewModeContext";
+import { getChildDisplayName, getStudentEducationLevel } from "@/lib/childUtils";
+import { malaysiaRecordDateTime } from "@/lib/recordTime.mjs";
+import { studentStudyHistory } from "@/lib/studentStudyHistory.mjs";
+import AddChildModal from "@/components/parent/AddChildModal";
+
+const card = "rounded-[1.35rem] border border-[#DCE8DE] bg-white shadow-[0_2px_8px_#133E3008]";
+const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#237858]";
+const primary = `inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#174734] px-4 py-2 text-sm font-extrabold text-white hover:bg-[#225941] ${focus}`;
+const secondary = `inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[#D7E5D9] bg-white px-4 py-2 text-sm font-bold text-[#254C3B] hover:bg-[#F0F6F0] ${focus}`;
+
+function CompassArt() {
+  return <div aria-hidden="true" className="relative hidden size-28 shrink-0 place-items-center sm:grid lg:size-36">
+    <span className="absolute inset-0 rounded-full border border-[#F4DA9A]/30" />
+    <span className="absolute inset-3 rounded-full border border-dashed border-[#F4DA9A]/45" />
+    <span className="absolute size-2 rotate-45 rounded-sm bg-[#FFF0B8] -right-0.5 top-8" />
+    <Compass strokeWidth={1.15} className="size-16 -rotate-12 text-[#FFE19A] drop-shadow-[0_4px_6px_#071B14] lg:size-[5.75rem]" />
+  </div>;
+}
+
+function ActionLink({ icon: Icon, title, detail, to, pending = false }) {
+  return <Link to={to} className={`group flex min-h-20 items-center gap-3 rounded-xl px-3 py-3 hover:bg-[#F2F7F2] ${focus}`}>
+    <span className={`grid size-10 shrink-0 place-items-center rounded-xl ${pending ? "bg-[#F7EAC8] text-[#745014]" : "bg-[#E9F3EC] text-[#285B46]"}`}>
+      <Icon aria-hidden="true" className="size-5" />
+    </span>
+    <span className="min-w-0 flex-1">
+      <span className="block font-heading text-sm font-extrabold text-[#17382A] sm:text-base">{title}</span>
+      <span className="mt-0.5 block text-sm leading-relaxed text-[#4D685B]">{detail}</span>
+    </span>
+    <ArrowUpRight aria-hidden="true" className="size-4 shrink-0 text-[#587F6A]" />
+  </Link>;
+}
 
 export default function ParentDashboard() {
-  const navigate = useNavigate();
+  const { user } = useAuth();
   const { enterChildMode, hasParentPin, openParentPinSetup } = useViewMode();
-
   const [children, setChildren] = useState([]);
-  const [selectedChild, setSelectedChild] = useState(null);
-  const [masteryData, setMasteryData] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [selectedId, setSelectedId] = useState(null);
+  const [load, setLoad] = useState("pending");
   const [addModalOpen, setAddModalOpen] = useState(false);
+  const [preview, setPreview] = useState(null);
+  const [hasPending, setHasPending] = useState(false);
 
-  useEffect(() => {
-    const fetchDashboardData = async () => {
-      try {
-        setLoading(true);
-        const me = await base44.auth.me().catch(() => null);
-        if (!me?.id) {
-          setChildren([]);
-          return;
-        }
-
-        let linkedChildren = [];
-        try {
-          const res = await base44.functions.invoke("fetchParentChildren");
-          if (res?.data?.success && Array.isArray(res.data.children)) {
-            linkedChildren = res.data.children;
-          }
-        } catch {
-          linkedChildren = await base44.entities.User.filter({ linked_parent_id: me.id }).catch(() => []);
-        }
-
-        setChildren(linkedChildren);
-        if (linkedChildren.length > 0) {
-          setSelectedChild(linkedChildren[0]);
-        }
-      } catch (err) {
-        console.error("Failed to load parent dashboard", err);
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchDashboardData();
+  const fetchChildren = useCallback(async (cancelled = () => false) => {
+    try {
+      setLoad("pending");
+      const response = await base44.functions.invoke("fetchParentChildren");
+      const result = response?.data ?? response;
+      if (result?.success !== true || !Array.isArray(result.children)) throw new Error("children unavailable");
+      if (cancelled()) return;
+      const rows = result.children.filter(child => typeof child?.id === "string" && child.id && !child.id.startsWith("demo_"))
+        .map(child => ({
+          id: child.id, nickname: child.nickname, full_name: child.full_name,
+          education_level: child.education_level, school_year: child.school_year,
+          selected_avatar: child.selected_avatar, avatar_emoji: child.avatar_emoji,
+          profile_picture_url: child.profile_picture_url, latestSession: child.latestSession,
+        }));
+      setChildren(rows);
+      setSelectedId(previous => rows.some(child => child.id === previous) ? previous : rows[0]?.id ?? null);
+      setLoad("ready");
+    } catch {
+      if (!cancelled()) setLoad("error");
+    }
   }, []);
 
   useEffect(() => {
-    const fetchChildMastery = async () => {
-      if (!selectedChild) return;
-      try {
-        const mastery = await base44.entities.StudentMastery.filter({
-          student_id: selectedChild.id,
-        }).catch(() => []);
-        setMasteryData(mastery);
-      } catch (err) {
-        console.error("Failed to load mastery data", err);
-      }
-    };
-    fetchChildMastery();
-  }, [selectedChild]);
+    let stopped = false;
+    void fetchChildren(() => stopped);
+    return () => { stopped = true; };
+  }, [fetchChildren]);
 
-  if (loading) {
-    return (
-      <div className="space-y-6 py-2">
-        <div className="h-32 rounded-2xl bg-white border border-[#DEE3D8] animate-pulse" />
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          {[1, 2, 3].map((i) => (
-            <div key={i} className="h-24 rounded-2xl bg-white border border-[#DEE3D8] animate-pulse" />
-          ))}
+  useEffect(() => {
+    if (!selectedId) return;
+    let stopped = false;
+    setPreview(null);
+    const currentId = selectedId;
+    base44.functions.invoke("getStudentDashboardPackage", { student_id: currentId })
+      .then(response => {
+        const result = response?.data ?? response;
+        if (result?.success !== true || result.user?.id !== currentId) throw new Error("report unavailable");
+        const activity = studentStudyHistory({
+          completions: Array.isArray(result.completedLessons) ? result.completedLessons : [],
+          sessions: Array.isArray(result.recentSessions) ? result.recentSessions : [],
+          quizzes: Array.isArray(result.recentQuizAttempts) ? result.recentQuizAttempts : [],
+        });
+        if (!stopped) setPreview({ id: currentId, state: "ready", recent: activity[0] });
+      })
+      .catch(() => { if (!stopped) setPreview({ id: currentId, state: "error" }); });
+    return () => { stopped = true; };
+  }, [selectedId]);
+
+  useEffect(() => {
+    let stopped = false;
+    setHasPending(false);
+    if (load === "ready" && children.length) {
+      Promise.all(children.map(child => base44.entities.RewardRequest
+        .filter({ student_id: child.id, status: "pending" }, "-created_date", 1)
+        .catch(() => [])))
+        .then(rows => {
+          if (!stopped) setHasPending(rows.some(list => Array.isArray(list) && list.length > 0));
+        });
+    }
+    return () => { stopped = true; };
+  }, [children, load]);
+
+  const selectedChild = children.find(child => child.id === selectedId);
+  const childName = selectedChild ? getChildDisplayName(selectedChild) : "";
+  const guardianName = (user?.nickname || user?.full_name || "").trim().split(/\s+/)[0];
+  const grade = getStudentEducationLevel(selectedChild);
+  const info = preview?.id === selectedId ? preview : null;
+  const fallbackSession = selectedChild?.latestSession;
+  const fallbackDate = malaysiaRecordDateTime(fallbackSession?.created_date);
+  const recent = info?.recent ?? (fallbackDate ? { title: fallbackSession.topic_name || "Sesi belajar", label: "Sesi belajar", date: fallbackSession.created_date } : null);
+  const recentDate = malaysiaRecordDateTime(recent?.date);
+  const profilePath = selectedChild ? `/parent/children/${encodeURIComponent(selectedChild.id)}` : null;
+
+  return <div className="space-y-5 pb-3 sm:space-y-7">
+    <header className="relative isolate overflow-hidden rounded-[1.55rem] border border-[#2D5947] bg-[radial-gradient(ellipse_at_84%_5%,#386750,transparent_68%),linear-gradient(130deg,#102F24,#174C37)] p-5 text-white shadow-[0_12px_28px_#14372526] sm:px-8 sm:py-7">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 opacity-25 [background-image:radial-gradient(#F3D898_1px,transparent_1px)] [background-size:17px_17px] [mask-image:linear-gradient(100deg,transparent_26%,#000)]" />
+      <div className="flex items-center justify-between gap-5">
+        <div className="min-w-0">
+          <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#FFE09D]">Ringkasan Keluarga</p>
+          <h1 className="mt-2 break-words font-heading text-[clamp(1.65rem,4vw,2.65rem)] font-extrabold leading-tight text-[#FFF9E9]">
+            {guardianName ? `Selamat datang, ${guardianName}.` : "Selamat datang ke Portal Ibu Bapa."}
+          </h1>
+          <p className="mt-2 max-w-md text-sm leading-relaxed text-[#D4EADC] sm:text-base">Lihat apa yang anak belajar, urus profil dan semak ganjaran keluarga.</p>
         </div>
+        <CompassArt />
       </div>
-    );
-  }
+    </header>
 
-  const getChildLabel = (child) =>
-    child?.nickname || child?.full_name || child?.username || "Pelajar";
+    {load === "ready" && !hasParentPin && <aside className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#E8D7AD] bg-[#FFF7E5] p-3.5 sm:px-4" aria-label="Persediaan PIN Penjaga">
+      <div className="flex min-w-0 items-start gap-2.5">
+        <Lock aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-[#795312]" />
+        <div><p className="font-heading text-sm font-extrabold text-[#543B16]">Tetapkan PIN Penjaga</p>
+          <p className="mt-0.5 text-sm text-[#624D2D]">PIN ini untuk kembali daripada Mod Murid, bukan untuk log masuk murid.</p></div>
+      </div>
+      <button type="button" onClick={openParentPinSetup} className={secondary}>Tetapkan PIN Penjaga</button>
+    </aside>}
 
-  const weakMastery = masteryData.filter(
-    (m) =>
-      m.mastery_status === "REMEDIATION_REQUIRED" ||
-      (m.max_tp_achieved && m.max_tp_achieved <= 2)
-  );
-  const masteredCount = masteryData.filter((m) => m.max_tp_achieved >= 5).length;
-
-  const childReportPath = selectedChild?.id
-    ? `/parent/children/${selectedChild.id}`
-    : "/parent/children";
-
-  const quickLinks = [
-    {
-      title: "Laporan & Profil Anak",
-      desc: "Semak pencapaian DSKP, kredensial PIN, dan perkembangan mengikut anak",
-      icon: BookOpen,
-      path: childReportPath,
-    },
-    {
-      title: "Urus Akaun Anak",
-      desc: "Tambah akaun baharu, tetapkan tahap tahun, atau kemas kini PIN",
-      icon: Users,
-      path: "/parent/children",
-    },
-    {
-      title: "Ganjaran & Kelulusan",
-      desc: "Luluskan tuntutan hadiah dan tetapkan sasaran motivasi",
-      icon: Gift,
-      path: "/parent/rewards",
-    },
-    {
-      title: "Panduan Ibu Bapa",
-      desc: "Tip praktikal menyokong tabiat belajar anak di rumah",
-      icon: Lightbulb,
-      path: "/parent/tips",
-    },
-  ];
-
-  return (
-    <div className="space-y-7 pb-8">
-      {/* 1. HEADER & CHILD SWITCHER */}
-      <section className="bg-white rounded-2xl border border-[#DEE3D8] p-6 sm:p-7 space-y-5">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#133E30]">
-              Ringkasan Penjaga
-            </p>
-            <h1 className="font-heading text-2xl sm:text-3xl font-extrabold tracking-tight text-[#10261F] mt-1">
-              Pantau perkembangan pembelajaran anak anda.
-            </h1>
-          </div>
-
-          {selectedChild && (
-            <button
-              type="button"
-              onClick={() => enterChildMode(selectedChild)}
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#133E30] hover:bg-[#1B5441] text-white font-semibold text-sm transition-colors whitespace-nowrap shrink-0 min-h-[44px]"
-            >
-              <span>Buka Skrin {getChildLabel(selectedChild)}</span>
-              <ArrowUpRight className="w-4 h-4 text-[#FBBF24]" />
-            </button>
-          )}
+    <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
+      <section aria-labelledby="parent-children-title" className={card + " min-w-0 p-4 sm:p-6"}>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 id="parent-children-title" className="flex items-center gap-2 font-heading text-xl font-extrabold text-[#15392C]"><Users aria-hidden="true" className="size-5" /> Anak Saya</h2>
+          {load === "ready" && selectedChild && <Link to="/parent/children" className={secondary}>Urus Anak</Link>}
         </div>
-
-        {children.length > 0 ? (
-          <div className="pt-4 border-t border-[#EDF1EA] flex flex-wrap items-center gap-2">
-            <span className="text-xs font-medium text-[#647971] mr-2">Pelajar aktif:</span>
-            {children.map((child) => {
-              const active = selectedChild?.id === child.id;
-              return (
-                <button
-                  key={child.id}
-                  type="button"
-                  onClick={() => setSelectedChild(child)}
-                  className={`px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors ${
-                    active
-                      ? "bg-[#133E30] text-white"
-                      : "bg-[#F2F5F0] text-[#425850] hover:bg-[#E7EDE4]"
-                  }`}
-                >
-                  {getChildLabel(child)}
-                </button>
-              );
-            })}
-          </div>
-        ) : (
-          <div className="pt-4 border-t border-[#EDF1EA] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <p className="text-sm text-[#5C726A]">
-              Tiada akaun anak dipautkan lagi. Cipta profil murid pertama untuk mula memantau prestasi dan pembelajaran.
-            </p>
-            <button
-              type="button"
-              onClick={() => setAddModalOpen(true)}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#133E30] hover:bg-[#1B5441] text-white text-xs font-semibold whitespace-nowrap shrink-0"
-            >
-              <UserPlus className="w-4 h-4" />
-              <span>Tambah Anak Pertama</span>
-            </button>
-          </div>
-        )}
-      </section>
-
-      {/* FAMILY ONBOARDING CHECKLIST (visible until PIN and first child are set) */}
-      {(!hasParentPin || children.length === 0) && (
-        <section className="bg-[#EDF4F0] rounded-2xl border border-[#D4E2DA] p-5 sm:p-6 space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div>
-              <h2 className="font-heading text-base font-bold text-[#10261F]">
-                Persediaan Keluarga StudyQuest
-              </h2>
-              <p className="text-xs text-[#3C544B] mt-0.5">
-                Lengkapkan langkah ringkas ini supaya anak boleh belajar dengan selamat di peranti anda.
-              </p>
+        {load === "pending" ? <p role="status" className="mt-4 text-sm text-[#4D685B]">Memuatkan profil anak…</p> :
+         load === "error" ? <div className="mt-4 space-y-2 rounded-2xl bg-[#F2F6F1] p-4">
+          <p role="status" className="text-sm text-[#345448]">Profil anak belum dapat dimuatkan.</p>
+          <button type="button" onClick={() => void fetchChildren()} className={secondary}>Cuba lagi</button>
+        </div> : !selectedChild ? <div className="mt-4 space-y-3 rounded-2xl border border-dashed border-[#C8DCCC] bg-[#F3F8F4] p-4 sm:p-5">
+          <h3 className="font-heading text-lg font-extrabold text-[#1C4938]">Belum ada profil anak</h3>
+          <p className="max-w-sm text-sm leading-relaxed text-[#4A6659]">Tambah profil anak dan tetapkan PIN Murid untuk mula belajar.</p>
+          <button type="button" onClick={() => setAddModalOpen(true)} className={primary}><UserPlus aria-hidden="true" className="size-4" /> Tambah Anak</button>
+        </div> : <>
+          {children.length > 1 && <div className="mt-4">
+            <label htmlFor="dashboard-child" className="mb-1.5 block text-sm font-semibold text-[#385447]">Pilih anak</label>
+            <select id="dashboard-child" value={selectedId || ""} onChange={event => setSelectedId(event.target.value)}
+              className={`min-h-11 w-full rounded-xl border border-[#D7E5D9] bg-[#F7FAF7] px-3 text-sm font-semibold text-[#1C4938] ${focus}`}>
+              {children.map(child => <option key={child.id} value={child.id}>{getChildDisplayName(child)}</option>)}
+            </select>
+          </div>}
+          <div className="mt-4 rounded-2xl border border-[#E1EDE3] bg-[#F1F7F2] p-4 sm:p-5">
+            <p className="text-xs font-bold uppercase tracking-[0.1em] text-[#42715D]">{grade || "Profil pembelajaran"}</p>
+            <h3 className="mt-1 break-words font-heading text-2xl font-extrabold text-[#183F30]">{childName}</h3>
+            <div className="mt-4 flex items-start gap-2.5 border-t border-[#DCE9DD] pt-3">
+              <Clock aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-[#426A57]"/>
+              <div className="min-w-0">
+                <p className="text-xs font-bold text-[#355B49]">Aktiviti terkini</p>
+                {recent ? <><p className="mt-0.5 break-words text-sm font-bold text-[#224536]">{recent.title}</p>
+                  <p className="mt-0.5 text-xs leading-relaxed text-[#4F675C]">{recent.label}{recentDate ? ` · ${recentDate}` : ""}</p></>
+                  : <p className="mt-0.5 text-sm text-[#4F675C]">{info?.state === "ready" ? "Belum ada rekod pembelajaran." : info?.state === "error" ? "Rekod tidak dapat dimuatkan dalam ringkasan." : "Menyemak rekod…"}</p>}
+              </div>
             </div>
           </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-            <button
-              type="button"
-              onClick={openParentPinSetup}
-              className={`p-4 rounded-xl border text-left transition-colors flex items-start gap-3 ${
-                hasParentPin
-                  ? "bg-white/70 border-[#D4E2DA]"
-                  : "bg-white border-[#133E30] hover:bg-[#F7F8F4]"
-              }`}
-            >
-              <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
-                hasParentPin ? "bg-[#133E30] text-white" : "bg-amber-50 border border-amber-200 text-amber-700"
-              }`}>
-                {hasParentPin ? <CheckCircle2 className="w-4 h-4" /> : <Lock className="w-4 h-4" />}
-              </div>
-              <div>
-                <p className="text-xs font-bold text-[#10261F]">1. Kunci Penjaga (PIN)</p>
-                <p className="text-[11px] text-[#586D65] mt-0.5">
-                  {hasParentPin ? "PIN 4-digit telah aktif." : "Klik untuk tetapkan PIN 4-digit ibu bapa."}
-                </p>
-              </div>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setAddModalOpen(true)}
-              className={`p-4 rounded-xl border text-left transition-colors flex items-start gap-3 ${
-                children.length > 0
-                  ? "bg-white/70 border-[#D4E2DA]"
-                  : "bg-white border-[#133E30] hover:bg-[#F7F8F4]"
-              }`}
-            >
-              <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
-                children.length > 0 ? "bg-[#133E30] text-white" : "bg-amber-50 border border-amber-200 text-amber-700"
-              }`}>
-                {children.length > 0 ? <CheckCircle2 className="w-4 h-4" /> : <UserPlus className="w-4 h-4" />}
-              </div>
-              <div>
-                <p className="text-xs font-bold text-[#10261F]">2. Profil Anak Pertama</p>
-                <p className="text-[11px] text-[#586D65] mt-0.5">
-                  {children.length > 0
-                    ? `${children.length} profil anak telah dicipta.`
-                    : "Klik untuk cipta profil, tahap tahun & PIN anak."}
-                </p>
-              </div>
-            </button>
-
-            <button
-              type="button"
-              disabled={!selectedChild}
-              onClick={() => selectedChild && enterChildMode(selectedChild)}
-              className="p-4 rounded-xl border border-[#DEE3D8] bg-white hover:bg-[#F7F8F4] disabled:opacity-60 text-left transition-colors flex items-start gap-3"
-            >
-              <div className="w-8 h-8 rounded-lg bg-[#EDF4F0] border border-[#D4E2DA] text-[#133E30] flex items-center justify-center shrink-0">
-                <ArrowUpRight className="w-4 h-4" />
-              </div>
-              <div>
-                <p className="text-xs font-bold text-[#10261F]">3. Mula Mod Anak</p>
-                <p className="text-[11px] text-[#586D65] mt-0.5">
-                  {selectedChild
-                    ? `Buka skrin ${getChildLabel(selectedChild)} untuk mula belajar.`
-                    : "Tambah anak dahulu untuk mulakan sesi."}
-                </p>
-              </div>
-            </button>
+          <div className="mt-4 grid gap-2 sm:flex sm:flex-wrap">
+            <Link to={profilePath + "#laporan"} className={primary}><BookOpen aria-hidden="true" className="size-4" /> Lihat Laporan</Link>
+            <button type="button" onClick={() => enterChildMode(selectedChild)} className={secondary}>Buka Mod Murid <ArrowUpRight aria-hidden="true" className="size-4" /></button>
           </div>
-        </section>
-      )}
-
-      {/* 2. 3-COLUMN TABULAR KPI SUMMARY */}
-      <section className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="bg-white rounded-2xl border border-[#DEE3D8] p-5 flex items-start justify-between gap-3">
-          <div>
-            <p className="text-xs font-medium text-[#60756D]">Topik Dikuasai (TP5–TP6)</p>
-            <p className="font-heading text-3xl font-extrabold text-[#133E30] mt-1 tabular-metric">
-              {masteredCount}
-            </p>
-            <p className="text-xs text-[#748A82] mt-1">Tahap penguasaan cemerlang</p>
-          </div>
-          <div className="w-10 h-10 rounded-xl bg-[#EAF3EE] text-[#133E30] flex items-center justify-center shrink-0">
-            <Award className="w-5 h-5" />
-          </div>
-        </div>
-
-        <div className="bg-white rounded-2xl border border-[#DEE3D8] p-5 flex items-start justify-between gap-3">
-          <div>
-            <p className="text-xs font-medium text-[#60756D]">Jumlah Rekod Aktiviti</p>
-            <p className="font-heading text-3xl font-extrabold text-[#10261F] mt-1 tabular-metric">
-              {masteryData.length}
-            </p>
-            <p className="text-xs text-[#748A82] mt-1">Standard pembelajaran dinilai</p>
-          </div>
-          <div className="w-10 h-10 rounded-xl bg-[#F2F5F0] text-[#425850] flex items-center justify-center shrink-0">
-            <Activity className="w-5 h-5" />
-          </div>
-        </div>
-
-        <div className="bg-white rounded-2xl border border-[#DEE3D8] p-5 flex items-start justify-between gap-3">
-          <div>
-            <p className="text-xs font-medium text-[#60756D]">Topik Perlu Bimbingan</p>
-            <p className="font-heading text-3xl font-extrabold text-[#B45309] mt-1 tabular-metric">
-              {weakMastery.length}
-            </p>
-            <p className="text-xs text-[#748A82] mt-1">TP1–TP2 atau pemulihan</p>
-          </div>
-          <div className="w-10 h-10 rounded-xl bg-[#FEF4E6] text-[#B45309] flex items-center justify-center shrink-0">
-            <AlertCircle className="w-5 h-5" />
-          </div>
-        </div>
+        </>}
       </section>
 
-      {/* 3. GUIDANCE & QUICK NAVIGATION */}
-      <section className="grid lg:grid-cols-12 gap-6 items-start">
-        <div className="lg:col-span-7 space-y-3.5">
-          <div className="flex items-center justify-between">
-            <h2 className="font-heading text-base font-bold text-[#10261F]">
-              Tindakan Disyorkan
-            </h2>
-            {selectedChild && (
-              <span className="text-xs font-medium text-[#60756D]">
-                Untuk {getChildLabel(selectedChild)}
-              </span>
-            )}
-          </div>
-
-          {weakMastery.length > 0 ? (
-            weakMastery.map((weak, idx) => (
-              <ParentActionCard
-                key={weak.id || idx}
-                childName={getChildLabel(selectedChild)}
-                weakSubtopic={weak.subtopic_id || "Konsep Asas"}
-                tpLevel={weak.max_tp_achieved || 1}
-                remediationHint="Bantu anak anda melengkapkan kuiz ulangkaji yang disediakan dalam Peta Subjek."
-                onAction={() => navigate(childReportPath)}
-              />
-            ))
-          ) : (
-            <ParentActionCard
-              childName={getChildLabel(selectedChild)}
-              onAction={() => navigate(childReportPath)}
-            />
-          )}
-        </div>
-
-        <div className="lg:col-span-5 space-y-3.5">
-          <h2 className="font-heading text-base font-bold text-[#10261F]">
-            Pengurusan Penjaga
-          </h2>
-          <div className="bg-white rounded-2xl border border-[#DEE3D8] divide-y divide-[#EDF1EA] overflow-hidden">
-            {quickLinks.map((item) => (
-              <button
-                key={item.path}
-                type="button"
-                onClick={() => navigate(item.path)}
-                className="w-full flex items-center justify-between gap-3 p-4 hover:bg-[#F5F8F4] transition-colors text-left group"
-              >
-                <div className="flex items-start gap-3.5 min-w-0">
-                  <div className="w-9 h-9 rounded-xl bg-[#EAF3EE] text-[#133E30] flex items-center justify-center shrink-0 mt-0.5">
-                    <item.icon className="w-4 h-4" />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="text-sm font-semibold text-[#10261F] group-hover:text-[#133E30]">
-                      {item.title}
-                    </p>
-                    <p className="text-xs text-[#647971] mt-0.5 leading-relaxed">
-                      {item.desc}
-                    </p>
-                  </div>
-                </div>
-                <ChevronRight className="w-4 h-4 text-[#7E928A] shrink-0 group-hover:translate-x-0.5 transition-transform" />
-              </button>
-            ))}
-          </div>
+      <section aria-labelledby="parent-action-title" className={card + " min-w-0 p-3 sm:p-5"}>
+        <h2 id="parent-action-title" className="px-2 pb-2 pt-1 font-heading text-xl font-extrabold text-[#15392C]">Tindakan Penjaga</h2>
+        <div className="divide-y divide-[#EBF1EB]">
+          <ActionLink icon={CheckSquare} to="/parent/approvals" title="Kelulusan Ganjaran" pending={hasPending}
+            detail={hasPending ? "Ada permintaan yang menunggu semakan." : "Semak permintaan hadiah anak."}/>
+          <ActionLink icon={Gift} to="/parent/rewards" title="Ganjaran Keluarga" detail="Tetapkan hadiah dan nilai syiling."/>
+          <ActionLink icon={Lightbulb} to="/parent/tips" title="Panduan Ibu Bapa" detail="Panduan ringkas untuk menyokong anak belajar."/>
         </div>
       </section>
-      <AddChildModal
-        open={addModalOpen}
-        onOpenChange={setAddModalOpen}
-        onChildAdded={(student) => {
-          if (!student?.id) return;
-          setChildren((prev) => {
-            const exists = prev.some((c) => c.id === student.id);
-            const next = exists ? prev : [...prev, student];
-            return next;
-          });
-          setSelectedChild((prev) => prev || student);
-        }}
-      />
     </div>
-  );
+    <AddChildModal open={addModalOpen} onOpenChange={setAddModalOpen} onChildAdded={(child) => {
+      if (child?.id) setSelectedId(child.id);
+      void fetchChildren();
+    }} />
+  </div>;
 }
