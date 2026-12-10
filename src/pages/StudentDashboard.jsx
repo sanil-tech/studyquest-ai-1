@@ -12,6 +12,8 @@ import { useToast } from "@/components/ui/use-toast";
 import { motion, AnimatePresence } from "framer-motion";
 import MissionCard from "@/components/student/MissionCard";
 import StudentRewardStrip from "@/components/student/StudentRewardStrip";
+import SkylerStoryCard from "@/components/student/SkylerStoryCard";
+import { skylerForYearOne, skylerStoryKey } from "@/lib/skylerPilot.mjs";
 import AvatarDisplay from "@/components/avatar/AvatarDisplay";
 import RecommendationCard from "@/components/student/RecommendationCard";
 import AILearningCoach from "@/components/student/AILearningCoach";
@@ -402,6 +404,11 @@ export default function StudentDashboard() {
             ) : <p className="text-sm text-[#425850]">Peneman kamu sudah sampai tahap tertinggi!</p>}
           </div>
         </div>
+        {skylerForYearOne(creatureId, user?.education_level || user?.school_year) && (
+          <div className="mt-3">
+            <SkylerStoryCard storyKey={skylerStoryKey(completions)} onStudy={() => navigate("/study")} />
+          </div>
+        )}
         <div className="mt-4 flex flex-wrap gap-2 border-t border-[#EDF1EA] pt-3">
           <Button type="button" variant="outline" onClick={() => setShowAvatarShop(true)}
             className="min-h-11 gap-2 text-[#133E30]"><ShoppingBag aria-hidden="true" className="size-4" /> Urus di Kedai</Button>

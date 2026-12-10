@@ -1,8 +1,9 @@
 import React, { useEffect, useRef, useState } from "react";
 import { ArrowLeft, Coins, Sparkles } from "lucide-react";
 import BadgeArtwork, { hasBadgeArtwork } from "@/components/student/BadgeArtwork";
+import SkylerStoryCard from "@/components/student/SkylerStoryCard";
 import suku from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
-import { getCreatureStageProgress } from "@/lib/avatarSystem";
+import { getCreatureById, getCreatureStageProgress } from "@/lib/avatarSystem";
 import { rewardPresentation } from "@/lib/subtopicRewardPresentation.mjs";
 import { getTeacherVoiceState, subscribeTeacherVoice } from "@/lib/teacherVoice";
 import {waitForRewardSound} from "@/lib/subtopicRewardSound.mjs";
@@ -57,9 +58,12 @@ function CoinBalance({receipt,motion}) {
   },[receipt,motion]);
   return <><strong aria-hidden="true">{value}</strong><span className="sr-only">{receipt.coinsAfter}</span></>;
 }
+const creatureForReceipt = (receipt) => receipt?.companionScene === "skyler-bundar" ? "atlas" : "mat";
 function Companion({receipt,motion}) {
   const {xpBefore,xpAfter}=receipt;
-  const before=getCreatureStageProgress("mat",xpBefore), after=getCreatureStageProgress("mat",xpAfter);
+  const creatureId=creatureForReceipt(receipt);
+  const companionName=getCreatureById(creatureId).name;
+  const before=getCreatureStageProgress(creatureId,xpBefore), after=getCreatureStageProgress(creatureId,xpAfter);
   const hatch=before.currentStage.stage===1&&after.currentStage.stage>=2;
   const goal=after.nextStage?.xpRequired;
   return <div className="sq-celebrate-companion" data-hatch={hatch?"yes":undefined}>
@@ -72,9 +76,9 @@ function Companion({receipt,motion}) {
       {after.currentStage.stage>=2&&<span className="sq-celebrate-numerix">{after.currentStage.emoji}</span>}
     </div>
     <div className="min-w-0 flex-1">
-      <p className="font-extrabold">{hatch?"Numerix menetas!":after.currentStage.stage===1?"Telur Numerix":"Numerix · "+after.currentStage.name}</p>
+      <p className="font-extrabold">{hatch?companionName+" menetas!":after.currentStage.stage===1?"Telur "+companionName:companionName+" · "+after.currentStage.name}</p>
       <p className="text-sm font-semibold">{goal==null?xpAfter+" XP":xpAfter+" / "+goal+" XP"}</p>
-      {goal!=null&&<div role="progressbar" aria-label="Kemajuan Numerix ke tahap seterusnya" aria-valuemin={0} aria-valuemax={100} aria-valuenow={after.percent} className="sq-celebrate-meter">
+      {goal!=null&&<div role="progressbar" aria-label={`Kemajuan ${companionName} ke tahap seterusnya`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={after.percent} className="sq-celebrate-meter">
         <span style={{"--sq-from":(hatch?0:before.percent)+"%","--sq-to":after.percent+"%"}}/>
       </div>}
     </div>
@@ -87,7 +91,7 @@ function NewAward({reward,onMap,receipt,audioEnabled}) {
   const core=reward.xp>0;
   const title=useRef(null);
   const newBadges=core?missionCelebrationBadges(receipt):[];
-  const hatch=Boolean(core&&receipt&&getCreatureStageProgress("mat",receipt.xpBefore).currentStage.stage===1&&getCreatureStageProgress("mat",receipt.xpAfter).currentStage.stage>=2);
+  const hatch=Boolean(core&&receipt&&getCreatureStageProgress(creatureForReceipt(receipt),receipt.xpBefore).currentStage.stage===1&&getCreatureStageProgress(creatureForReceipt(receipt),receipt.xpAfter).currentStage.stage>=2);
   useRewardSound(receipt,hatch,audioEnabled);
   const [motion]=useState(()=>Boolean(core&&receipt?.receipt&&!seen.has(receipt.receipt)&&
     typeof window!=="undefined"&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches));
@@ -140,6 +144,7 @@ function NewAward({reward,onMap,receipt,audioEnabled}) {
       </div>
     )}
     {receipt&&<Companion receipt={receipt} motion={motion}/>}
+    {receipt?.companionScene === "skyler-bundar" && <SkylerStoryCard completed audioEnabled={audioEnabled} />}
     <MapAction onMap={onMap}/>
   </section>;
 }

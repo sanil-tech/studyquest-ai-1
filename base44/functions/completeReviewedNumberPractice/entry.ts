@@ -73,9 +73,13 @@ Deno.serve(async (req: Request) => {
       const {celebration,...reward}=await finishValidatedSubtopicBonus({db,studentId:session.sub,lessonId:lesson.id,title:lesson.topic_name});
       return json({success:reward.status!=="core_required",reward,celebration},reward.status==="core_required"?409:200);
     }
-    return json(await finishValidatedSubtopic({
+    const result = await finishValidatedSubtopic({
       db, studentId: session.sub, lessonId: lesson.id, sp: version.sp_code, title: lesson.topic_name,
-    }));
+    });
+    if (mission === "round" && student.selected_creature === "atlas" && result.celebration) {
+      return json({ ...result, celebration: { ...result.celebration, companionScene: "skyler-bundar" } });
+    }
+    return json(result);
   } catch {
     return json({ success:false, error:"Kemajuan belum disimpan. Sila cuba lagi." }, 503);
   }
