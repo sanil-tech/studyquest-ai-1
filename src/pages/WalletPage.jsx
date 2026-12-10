@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Clock, Coins, Compass, Gift, ScrollText, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Clock, Coins, Compass, Gift, ScrollText, ShoppingBag, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
 import { malaysiaRecordDateTime } from "@/lib/recordTime.mjs";
 import { useStudentData } from "@/hooks/useStudentData";
@@ -57,8 +57,11 @@ export default function WalletPage() {
             <Link to="/study" className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#F3E2B8]/40 px-3 text-sm font-extrabold text-[#FFF5D9] hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFE9AC]">
               <Compass aria-hidden="true" className="size-4" /> Lihat Misi
             </Link>
-            <Link to="/dashboard?kedai=avatar" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#FFDA85] px-4 text-sm font-extrabold text-[#3C260D] hover:bg-[#FFEAB7] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFE9AC]">
-              <Gift aria-hidden="true" className="size-4" /> Lihat Ganjaran <ArrowRight aria-hidden="true" className="size-4" />
+            <Link to="/dashboard?kedai=avatar" className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#F3E2B8]/40 px-3 text-sm font-extrabold text-[#FFF5D9] hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFE9AC]">
+              <ShoppingBag aria-hidden="true" className="size-4" /> Kedai Avatar
+            </Link>
+            <Link to="/rewards" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#FFDA85] px-4 text-sm font-extrabold text-[#3C260D] hover:bg-[#FFEAB7] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFE9AC]">
+              <Gift aria-hidden="true" className="size-4" /> Ganjaran Keluarga <ArrowRight aria-hidden="true" className="size-4" />
             </Link>
           </div>
         </div>
