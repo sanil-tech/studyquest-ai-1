@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { ArrowLeft, Coins, Sparkles } from "lucide-react";
 import suku from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
 import { getCreatureStageProgress } from "@/lib/avatarSystem";
@@ -50,9 +50,15 @@ function MapAction({onMap}) {
 }
 function NewAward({reward,onMap,receipt}) {
   const core=reward.xp>0;
+  const title=useRef(null);
   const [motion]=useState(()=>Boolean(core&&receipt?.receipt&&!seen.has(receipt.receipt)&&
     typeof window!=="undefined"&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches));
   useEffect(()=>{if(receipt?.receipt){seen.add(receipt.receipt);if(seen.size>256)seen.delete(seen.values().next().value);}},[receipt?.receipt]);
+  useEffect(()=>{
+    if(!core)return;
+    const frame=requestAnimationFrame(()=>title.current?.focus());
+    return ()=>cancelAnimationFrame(frame);
+  },[core]);
   if(!core)return <div className="space-y-2 rounded-xl border border-amber-200 bg-amber-50 p-3 font-bold text-amber-950">
       <p role="status" className="flex items-center gap-2"><Coins size={20} aria-hidden="true"/>Laluan Rahsia selesai! +{reward.coins} syiling{receipt?" · Baki "+receipt.coinsAfter:""}</p>
       <MapAction onMap={onMap}/>
@@ -61,7 +67,7 @@ function NewAward({reward,onMap,receipt}) {
     <div className="sq-celebrate-heading">
       <img src={suku} alt="Suku Penyu" width="64" height="64"/>
       <div>
-        <h3 className="text-2xl font-black sm:text-3xl">Misi Berjaya!</h3>
+        <h3 tabIndex={-1} ref={title} className="text-2xl font-black focus:outline-none sm:text-3xl">Misi Berjaya!</h3>
         <p className="font-semibold">Syabas! Kamu berjaya selesaikan misi Suku.</p>
       </div>
       <Sparkles aria-hidden="true" className="sq-celebrate-spark"/>

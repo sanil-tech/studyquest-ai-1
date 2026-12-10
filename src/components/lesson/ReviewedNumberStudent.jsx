@@ -38,7 +38,7 @@ export default function ReviewedNumberStudent({release,onMap,onCoreComplete,onBo
  const Journey=reviewedNumberJourneys[mission];
  const curated=mission==="compare"||mission==="round";
  const legacy=curated?findCuratedMathYear1Lesson({subtopic:name}):null;
- return <ReviewNumberProgress.Provider value={{take,finish}}>
+ return <ReviewNumberProgress.Provider value={{take,finish,onBonusStart:()=>setShowReward(false)}}>
   <ReviewNarrationContext.Provider value={context}>
    {showReward&&<SubtopicRewardNotice reward={reward}/>}
    {saving&&<p role="status">Menyimpan kemajuan…</p>}
