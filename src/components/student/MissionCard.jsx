@@ -1,3 +1,4 @@
+import StudentPortrait from "@/components/avatar/StudentPortrait";
 import React, { useState } from "react";
 import { Play, Clock, ArrowRight, Compass, CheckCircle2 } from "lucide-react";
 import bannerQuestArt from "@/assets/images/banner_student_quest_1796042292451.jpg";
@@ -89,9 +90,12 @@ export default function MissionCard({
           <p className="flex items-center gap-1.5 font-heading text-xs font-extrabold tracking-wide text-[#FFE29B] sm:text-sm">
             <Compass aria-hidden="true" className="size-4 shrink-0" /> Peta Pengembaraan
           </p>
-          <h1 id="student-mission-title" className="break-words font-heading text-[clamp(1.4rem,6vw,2.65rem)] font-extrabold leading-tight tracking-tight">
-            {displayName ? `Hai, ${displayName}!` : "Hai, penjelajah!"}
-          </h1>
+          <div className="flex items-center gap-2.5">
+            {user?.id && <StudentPortrait profile={user} className="size-9 rounded-xl border border-[#FFE19F]/75 text-lg sm:size-12 sm:text-2xl" />}
+            <h1 id="student-mission-title" className="min-w-0 break-words font-heading text-[clamp(1.4rem,6vw,2.65rem)] font-extrabold leading-tight tracking-tight">
+              {displayName ? `Hai, ${displayName}!` : "Hai, penjelajah!"}
+            </h1>
+          </div>
           <p className="max-w-sm text-sm leading-snug text-[#E3EFE8] sm:text-base">
             {teen ? "Pilih satu misi. Suku Penyu akan membimbing." : "Jom pilih misi. Suku Penyu akan ajar."}
           </p>

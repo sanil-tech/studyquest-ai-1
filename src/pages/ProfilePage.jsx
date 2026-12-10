@@ -1,3 +1,4 @@
+import { onPortalRefresh } from "@/lib/familyPortal";
 import { notifyStudentPortrait, portraitUpdate } from "@/lib/studentPortrait.mjs";
 import StudentPortrait from "@/components/avatar/StudentPortrait";
 // src/pages/ProfilePage.jsx
@@ -60,7 +61,8 @@ export default function ProfilePage() {
   const [uploading, setUploading] = useState(false);
   const [saving, setSaving] = useState(false);
   const fileInputRef = useRef(null);
-  const { data, loading: hookLoading, studentUser, studentId: hookStudentId } = useStudentData();
+  const { data, loading: hookLoading, studentUser, studentId: hookStudentId, refetch: refreshStudent } = useStudentData();
+  useEffect(() => onPortalRefresh(refreshStudent), [refreshStudent]);
   const { checkUserAuth, loginAsChild, logout, user: authUser } = useAuth();
   const { selectedChildProfile, updateSelectedChildProfile, isChildMode, returnToParentMode } = useViewMode();
 
