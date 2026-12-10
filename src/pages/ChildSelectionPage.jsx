@@ -1,129 +1,49 @@
-import React, { useState, useEffect } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { motion, AnimatePresence } from "framer-motion";
-import moment from "moment";
-import {
-  ArrowLeft, Coins, Flame, Zap, Star, Clock, UserPlus, Loader2, ChevronRight,
-  KeyRound, ShieldCheck, BookOpen, X
-} from "lucide-react";
+import { ArrowLeft, ChevronRight, KeyRound, Loader2, ShieldCheck, UserPlus, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent } from "@/components/ui/dialog";
-import { loadChildrenWithStats, getChildDisplayName } from "@/lib/childUtils";
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
+import { getChildDisplayName } from "@/lib/childUtils";
 import { useViewMode } from "@/lib/ViewModeContext";
 import AvatarDisplay from "@/components/avatar/AvatarDisplay";
 import AddChildModal from "@/components/parent/AddChildModal";
-import { getCreatureStageProgress, getCreatureById } from "@/lib/avatarSystem";
 import { base44 } from "@/api/base44Client";
 import { requestPortalChildSession } from "@/lib/portalChildSession.mjs";
 
-const CARD_GRADIENTS = [
-  "bg-white border-[#DEE3D8] hover:border-[#133E30]",
-];
-
-function ChildSelectionCard({ child, onSelect, index }) {
+function ChildSelectionCard({ child, onSelect }) {
   const displayName = getChildDisplayName(child);
-  const currentXP = child.realProgress?.total_xp || 0;
-  const currentLevel = child.realProgress?.level || 1;
-  const streakDays = child.realProgress?.streak_days || 0;
-  const coins = child.wallet?.balance || 0;
-  const currentMission = child.latestSession?.topic_name || "Misi Belum Mula";
-  const creatureId = child.selected_creature || "mat";
-  const creature = getCreatureById(creatureId);
-  const stageProgress = getCreatureStageProgress(creatureId, currentXP);
-
-  const lastActiveTime = child.realProgress?.last_study_date
-    ? moment(child.realProgress.last_study_date).format("DD/MM/YYYY")
-    : null;
-
   return (
-    <motion.button
-      initial={{ opacity: 0, y: 14 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: index * 0.06 }}
+    <button
+      type="button"
       onClick={() => onSelect(child)}
-      className="relative overflow-hidden rounded-2xl bg-white p-5 text-[#10261F] text-left shadow-[0_1px_2px_rgba(16,38,31,0.04)] hover:border-[#133E30] active:scale-[0.99] transition-all border border-[#DEE3D8] group"
+      className="group flex w-full min-w-0 items-center gap-3 rounded-2xl border border-border bg-card p-4 text-left shadow-sm transition-colors hover:border-primary/60 hover:bg-emerald-50/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:gap-4"
     >
-      {/* Avatar with evolution stage */}
-      <div className="relative z-10 flex flex-col items-center mb-3">
-        <div className="bg-[#EDF4F0] rounded-2xl p-1.5 border border-[#D4E2DA]">
-          <AvatarDisplay xp={currentXP} creatureId={child.selected_creature || "mat"} size="md" variant="plain" />
-        </div>
-        <div className="mt-2 bg-[#133E30] text-white text-[11px] font-semibold px-2.5 py-0.5 rounded-lg flex items-center gap-1 tabular-metric">
-          <Star className="w-3 h-3 text-[#FBBF24] fill-[#FBBF24]" /> Tahap {currentLevel}
-        </div>
-      </div>
-
-      <h3 className="relative z-10 text-center font-heading font-bold text-lg tracking-tight truncate text-[#10261F]">{displayName}</h3>
-
-      <p className="relative z-10 text-center text-xs text-[#133E30] font-semibold truncate mt-0.5">
-        {creature.name} · {creature.rpgClass}
-      </p>
-
-      {child.full_name && child.full_name !== displayName && (
-        <p className="relative z-10 text-center text-[11px] text-[#586D65] font-medium truncate">{child.full_name}</p>
-      )}
-
-      {/* Current mission */}
-      <div className="relative z-10 bg-[#F7F8F4] border border-[#DEE3D8] rounded-xl px-2.5 py-1.5 mt-3 flex items-center gap-1.5">
-        <BookOpen className="w-3.5 h-3.5 shrink-0 text-[#133E30]" />
-        <p className="text-xs font-medium text-[#3C544B] truncate">{currentMission}</p>
-      </div>
-
-      {/* Evolution progress */}
-      <div className="relative z-10 mt-3">
-        <div className="flex justify-between items-center text-[11px] font-semibold text-[#586D65] mb-1">
-          <span>{stageProgress.currentStage.name}</span>
-          <span className="tabular-metric">{stageProgress.isMaxStage ? "MAX" : `${stageProgress.percent}%`}</span>
-        </div>
-        <div className="h-1.5 bg-[#EFF4F0] rounded-full overflow-hidden">
-          <div className="h-full bg-[#133E30] rounded-full" style={{ width: `${stageProgress.percent}%` }} />
-        </div>
-      </div>
-
-      {/* Stats grid */}
-      <div className="relative z-10 grid grid-cols-3 gap-1.5 mt-3">
-        <div className="bg-[#EDF4F0] border border-[#D4E2DA] rounded-xl p-2 text-center">
-          <Zap className="w-3.5 h-3.5 mx-auto text-[#133E30]" />
-          <p className="text-[10px] font-semibold uppercase mt-0.5 text-[#3C544B]">XP</p>
-          <p className="text-xs font-heading font-bold text-[#133E30] tabular-metric">{currentXP}</p>
-        </div>
-        <div className="bg-amber-50 border border-amber-200 rounded-xl p-2 text-center">
-          <Coins className="w-3.5 h-3.5 mx-auto text-amber-600" />
-          <p className="text-[10px] font-semibold uppercase mt-0.5 text-amber-800">Koin</p>
-          <p className="text-xs font-heading font-bold text-amber-900 tabular-metric">{coins}</p>
-        </div>
-        <div className="bg-[#F7F8F4] border border-[#DEE3D8] rounded-xl p-2 text-center">
-          <Flame className="w-3.5 h-3.5 mx-auto text-amber-600" />
-          <p className="text-[10px] font-semibold uppercase mt-0.5 text-[#586D65]">Streak</p>
-          <p className="text-xs font-heading font-bold text-[#10261F] tabular-metric">{streakDays}</p>
-        </div>
-      </div>
-
-      {lastActiveTime && (
-        <div className="relative z-10 flex items-center justify-center gap-1 mt-2.5 text-[11px] text-[#586D65]">
-          <Clock className="w-3 h-3" /> Aktif: {lastActiveTime}
-        </div>
-      )}
-
-      <div className="relative z-10 flex items-center justify-center gap-1 mt-3 text-xs font-semibold text-white bg-[#133E30] group-hover:bg-[#1A5240] rounded-xl py-2 px-3 w-full transition-colors whitespace-nowrap">
-        Pilih Profil <ChevronRight className="w-3.5 h-3.5" />
-      </div>
-    </motion.button>
+      <span aria-hidden="true" className="shrink-0 rounded-xl bg-emerald-50 p-1">
+        <AvatarDisplay xp={child.realProgress?.total_xp || 0} creatureId={child.selected_creature || "mat"} size="sm" variant="plain" />
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block break-words font-heading text-lg font-bold leading-snug">{displayName}</span>
+        {child.full_name && child.full_name !== displayName && (
+          <span className="block break-words text-sm text-muted-foreground">{child.full_name}</span>
+        )}
+        <span className="mt-1 inline-flex items-center gap-1 text-sm font-semibold text-primary"><KeyRound aria-hidden="true" className="h-3.5 w-3.5" /> Masukkan PIN</span>
+      </span>
+      <ChevronRight aria-hidden="true" className="h-5 w-5 shrink-0 text-primary" />
+    </button>
   );
 }
 
-function PinEntryDialog({ child, open, onOpenChange, onSuccess }) {
+function PinEntryDialog({ child, onClose, onSuccess }) {
   const [pin, setPin] = useState("");
   const [error, setError] = useState("");
-
-  const displayName = getChildDisplayName(child);
-  const currentXP = child?.realProgress?.total_xp || 0;
-
   const [verifying, setVerifying] = useState(false);
-  const [showHelp, setShowHelp] = useState(false);
+  const verifyingRef = useRef(false);
+  const pinRef = useRef(null);
 
-  const handleVerify = async () => {
-    if (verifying || pin.length < 4) return;
+  const handleVerify = async (event) => {
+    event.preventDefault();
+    if (verifyingRef.current || !/^\d{4,6}$/.test(pin)) return;
+    verifyingRef.current = true;
     setError("");
     setVerifying(true);
     try {
@@ -134,90 +54,59 @@ function PinEntryDialog({ child, open, onOpenChange, onSuccess }) {
       );
       onSuccess(sessionToken);
     } catch (err) {
-      setError(err.message || "Mod Anak belum dapat dibuka. Sila cuba sekali lagi.");
+      setError(err.message || "Mod Murid belum dapat dibuka. Sila cuba lagi.");
       setPin("");
     } finally {
+      verifyingRef.current = false;
       setVerifying(false);
     }
   };
 
-  const handleClose = () => {
-    if (verifying) return;
-    setPin("");
-    setError("");
-    onOpenChange(false);
-  };
+  useEffect(() => {
+    if (error && !verifying) pinRef.current?.focus();
+  }, [error, verifying]);
 
   return (
-    <Dialog open={open} onOpenChange={(v) => { if (!v) handleClose(); }}>
-      <DialogContent className="sm:max-w-sm rounded-2xl bg-white p-6 border-[#DEE3D8] shadow-xl overflow-hidden">
-        <button onClick={handleClose} className="absolute top-3 right-3 p-1.5 rounded-full hover:bg-[#EFF4F0] transition-colors">
-          <X className="w-4 h-4 text-[#586D65]" />
-        </button>
-
-        <div className="text-center space-y-3">
-          <div className="flex justify-center">
-            <AvatarDisplay xp={currentXP} creatureId={child?.selected_creature || "mat"} size="lg" showStage />
-          </div>
-
-          <div>
-            <h3 className="text-lg font-heading font-bold text-[#10261F]">Hai, {displayName}</h3>
-            <p className="text-xs text-[#586D65] font-medium mt-0.5">Masukkan PIN Murid, bukan PIN Penjaga.</p>
-          </div>
-
-          {error && (
-            <div className="p-2.5 rounded-xl bg-rose-50 text-rose-700 text-xs font-semibold border border-rose-200">
-              {error}
-            </div>
-          )}
-
-          <div className="space-y-1">
-            <div className="relative">
-              <KeyRound className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#586D65]" />
-              <input
-                type="password"
-                maxLength={6}
-                inputMode="numeric"
-                disabled={verifying}
-                aria-label="PIN murid"
-                value={pin}
-                onChange={(e) => setPin(e.target.value.replace(/\D/g, ""))}
-                onKeyDown={(e) => e.key === "Enter" && handleVerify()}
-                placeholder="••••"
-                autoFocus
-                className="w-full pl-10 pr-3 py-3 bg-[#F7F8F4] border border-[#DEE3D8] rounded-xl text-lg text-center tracking-[0.4em] font-heading font-bold text-[#10261F] focus:outline-none focus:border-[#133E30]"
-              />
-            </div>
-          </div>
-
-          <div className="space-y-2 pt-1">
-            <Button
-              onClick={handleVerify}
-              disabled={verifying || pin.length < 4}
-              className="w-full bg-[#133E30] hover:bg-[#1A5240] text-white rounded-xl font-semibold text-xs h-11 disabled:opacity-40 whitespace-nowrap"
-            >
-              {verifying ? "Mengesahkan PIN..." : "Mula Belajar"}
-            </Button>
-
-            <div className="flex items-center gap-2 py-1">
-              <div className="flex-1 h-px bg-[#DEE3D8]" />
-              <span className="text-[11px] text-[#586D65] font-semibold uppercase">atau</span>
-              <div className="flex-1 h-px bg-[#DEE3D8]" />
-            </div>
-
-            <Button
-              onClick={() => setShowHelp(true)}
-              disabled={verifying}
-              variant="outline"
-              className="w-full border-[#D4E2DA] bg-[#EDF4F0] text-[#133E30] hover:bg-[#DDECE4] rounded-xl font-semibold text-xs h-10 whitespace-nowrap"
-            >
-              <ShieldCheck className="w-3.5 h-3.5 mr-1.5" /> Bantuan penjaga
-            </Button>
-            {showHelp && <p role="status" className="text-xs text-[#3C544B]">
-              PIN Murid disahkan pada akaun anak yang dipilih. Jika terlupa, tutup tetingkap ini dan pilih Urus PIN Murid dalam Portal Ibu Bapa.
-            </p>}
-          </div>
+    <Dialog open onOpenChange={(open) => { if (!open && !verifyingRef.current) onClose(); }}>
+      <DialogContent
+        className="max-h-[calc(100dvh-1.5rem)] w-[calc(100%-1.5rem)] max-w-md overflow-y-auto rounded-3xl border-border bg-card p-5 sm:p-7"
+        onOpenAutoFocus={(event) => { event.preventDefault(); pinRef.current?.focus(); }}
+        onEscapeKeyDown={(event) => { if (verifyingRef.current) event.preventDefault(); }}
+        onInteractOutside={(event) => { if (verifyingRef.current) event.preventDefault(); }}
+      >
+        <div className="space-y-2 pr-6">
+          <span aria-hidden="true" className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-amber-100 text-amber-900"><KeyRound className="h-5 w-5" /></span>
+          <DialogTitle className="break-words font-heading text-2xl">PIN Murid: {getChildDisplayName(child)}</DialogTitle>
+          <DialogDescription className="text-sm leading-relaxed">Masukkan PIN Murid untuk profil ini. PIN Penjaga digunakan apabila kembali ke Portal Ibu Bapa.</DialogDescription>
         </div>
+        <form onSubmit={handleVerify} className="space-y-3">
+          <div>
+            <label htmlFor="portal-child-pin" className="mb-1.5 block text-sm font-semibold">PIN Murid</label>
+            <input
+              ref={pinRef}
+              id="portal-child-pin"
+              type="password"
+              inputMode="numeric"
+              autoComplete="off"
+              maxLength={6}
+              aria-invalid={Boolean(error)}
+              aria-describedby={error ? "portal-child-pin-hint portal-child-pin-error" : "portal-child-pin-hint"}
+              disabled={verifying}
+              value={pin}
+              onChange={(event) => { setPin(event.target.value.replace(/\D/g, "").slice(0, 6)); if (error) setError(""); }}
+              className="min-h-12 w-full rounded-xl border border-input bg-background px-4 text-center text-lg font-semibold tracking-[0.3em] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            />
+            <p id="portal-child-pin-hint" className="mt-1.5 text-sm text-muted-foreground">Masukkan 4 hingga 6 digit.</p>
+          </div>
+          {error && <p id="portal-child-pin-error" role="alert" className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm font-medium text-rose-800">{error}</p>}
+          <Button type="submit" disabled={verifying || pin.length < 4} className="min-h-12 w-full rounded-xl text-sm font-semibold">
+            {verifying ? <><Loader2 aria-hidden="true" className="mr-2 h-4 w-4 animate-spin motion-reduce:animate-none" /> Mengesahkan PIN…</> : "Mula Belajar"}
+          </Button>
+          <div className="flex flex-wrap items-center justify-between gap-x-4">
+            <Button type="button" variant="ghost" disabled={verifying} onClick={onClose} className="min-h-11 px-2">Batal</Button>
+            {!verifying && <Link to={"/parent/children/" + encodeURIComponent(child.id)} className="inline-flex min-h-11 items-center px-2 text-sm font-semibold text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">Bantuan PIN</Link>}
+          </div>
+        </form>
       </DialogContent>
     </Dialog>
   );
@@ -225,119 +114,119 @@ function PinEntryDialog({ child, open, onOpenChange, onSuccess }) {
 
 export default function ChildSelectionPage() {
   const { enterChildMode } = useViewMode();
-  const { state } = useLocation();
+  const location = useLocation();
   const [children, setChildren] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
   const [selectedChild, setSelectedChild] = useState(null);
-  const [pinDialogOpen, setPinDialogOpen] = useState(false);
   const [addModalOpen, setAddModalOpen] = useState(false);
+  const requestVersion = useRef(0);
+  const requestedSelection = useRef(null);
+  const rosterHeading = useRef(null);
 
-  const loadChildren = async () => {
+  const loadChildren = useCallback(async () => {
+    const version = ++requestVersion.current;
+    setLoading(true);
+    setLoadError(false);
     try {
-      const kids = await loadChildrenWithStats();
-      setChildren(kids);
-    } catch (err) {
-      console.error("Gagal memuatkan senarai anak:", err);
+      const response = await base44.functions.invoke("fetchParentChildren");
+      const result = response?.data ?? response;
+      if (result?.success !== true || !Array.isArray(result.children)) throw new Error("Senarai profil tidak tersedia");
+      if (requestVersion.current !== version) return;
+      setChildren(result.children.filter((child) => child?.id).map((child) => ({
+        id: child.id,
+        nickname: child.nickname,
+        full_name: child.full_name,
+        username: child.username,
+        student_id: child.student_id,
+        profile_picture_url: child.profile_picture_url,
+        selected_creature: child.selected_creature,
+        selected_avatar: child.selected_avatar,
+        avatar_emoji: child.avatar_emoji,
+        education_level: child.education_level,
+        realProgress: { total_xp: child.realProgress?.total_xp },
+      })));
+    } catch {
+      if (requestVersion.current !== version) return;
+      setChildren([]);
+      setLoadError(true);
     } finally {
-      setLoading(false);
+      if (requestVersion.current === version) setLoading(false);
     }
-  };
+  }, []);
 
   useEffect(() => {
     loadChildren();
-  }, []);
+    return () => { requestVersion.current += 1; };
+  }, [loadChildren]);
 
-  const handleSelectChild = (child) => {
-    setSelectedChild(child);
-    setPinDialogOpen(true);
-  };
-
-  const requestedChildId = state?.requestedChildId;
+  const requestedChildId = location.state?.requestedChildId;
   useEffect(() => {
-    if (!requestedChildId || loading) return;
+    if (!requestedChildId || loading || loadError) return;
+    const requestKey = location.key + ":" + requestedChildId;
+    if (requestedSelection.current === requestKey) return;
+    requestedSelection.current = requestKey;
     const child = children.find((profile) => profile.id === requestedChildId);
-    if (!child) return;
-    setSelectedChild(child);
-    setPinDialogOpen(true);
-  }, [requestedChildId, loading, children]);
+    if (child) setSelectedChild(child);
+  }, [requestedChildId, location.key, loading, loadError, children]);
 
   const handlePinSuccess = (sessionToken) => {
     if (!selectedChild || !sessionToken) return;
-    setPinDialogOpen(false);
+    setSelectedChild(null);
     enterChildMode(selectedChild, sessionToken);
   };
 
-  if (loading) {
-    return (
-      <div className="flex items-center justify-center py-32 min-h-screen bg-[#F7F8F4]">
-        <Loader2 className="w-8 h-8 text-[#133E30] animate-spin" />
-      </div>
-    );
-  }
+  const closePin = () => {
+    setSelectedChild(null);
+    rosterHeading.current?.focus();
+  };
 
   return (
-    <div className="min-h-screen bg-[#F7F8F4] text-[#10261F] px-4 py-6">
-      <div className="max-w-4xl mx-auto">
-        <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
-          <div className="flex items-center gap-3">
-            <Link to="/parent" className="p-2.5 bg-white border border-[#DEE3D8] rounded-xl text-[#133E30] hover:bg-[#EFF4F0] transition-colors">
-              <ArrowLeft className="w-4 h-4" />
-            </Link>
-            <div>
-              <h1 className="text-xl font-heading font-bold text-[#10261F] tracking-tight">Pilih Profil Anak</h1>
-              <p className="text-xs text-[#586D65]">Pilih profil pelajar untuk memulakan sesi pembelajaran.</p>
+    <main className="min-h-screen bg-background px-4 py-5 text-foreground sm:px-6 sm:py-8">
+      <div className="mx-auto max-w-4xl space-y-6">
+        <Link to="/parent" className="inline-flex min-h-11 items-center gap-2 rounded-lg px-2 text-sm font-semibold text-primary hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+          <ArrowLeft aria-hidden="true" className="h-4 w-4" /> Portal Ibu Bapa
+        </Link>
+        <header className="rounded-3xl bg-primary p-5 text-primary-foreground shadow-sm sm:p-8">
+          <span className="mb-3 inline-flex items-center gap-2 rounded-full bg-amber-100 px-3 py-1.5 text-sm font-semibold text-amber-900"><ShieldCheck aria-hidden="true" className="h-4 w-4" /> Akses keluarga</span>
+          <h1 className="font-heading text-3xl font-bold tracking-tight sm:text-4xl">Buka Mod Murid</h1>
+          <p className="mt-2 max-w-xl text-sm leading-relaxed text-primary-foreground/90 sm:text-base">Pilih profil anak, kemudian masukkan PIN Murid untuk membuka ruang pembelajarannya.</p>
+        </header>
+        <section aria-labelledby="child-roster-heading" className="space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 id="child-roster-heading" ref={rosterHeading} tabIndex={-1} className="font-heading text-xl font-bold">Pilih profil anak</h2>
+            {!loading && !loadError && children.length > 0 && (
+              <Button variant="outline" onClick={() => setAddModalOpen(true)} className="min-h-11 rounded-xl">
+                <UserPlus aria-hidden="true" className="mr-2 h-4 w-4" /> Tambah anak
+              </Button>
+            )}
+          </div>
+          {loading ? (
+            <p role="status" className="flex items-center gap-2 rounded-2xl border border-border bg-card p-5 text-sm text-muted-foreground"><Loader2 aria-hidden="true" className="h-4 w-4 animate-spin motion-reduce:animate-none" /> Memuatkan profil anak…</p>
+          ) : loadError ? (
+            <div className="rounded-2xl border border-border bg-card p-5">
+              <p role="alert" className="text-sm font-medium">Senarai profil anak belum dapat dimuatkan.</p>
+              <Button variant="outline" onClick={loadChildren} className="mt-3 min-h-11 rounded-xl">Cuba lagi</Button>
             </div>
-          </div>
-
-          <Button
-            onClick={() => setAddModalOpen(true)}
-            className="bg-[#133E30] hover:bg-[#1A5240] text-white rounded-xl font-semibold text-xs px-4 h-10 whitespace-nowrap"
-          >
-            <UserPlus className="w-4 h-4 mr-1.5" /> Tambah Anak
-          </Button>
-        </div>
-
-        {children.length === 0 ? (
-          <div className="bg-white rounded-2xl p-8 text-center border border-dashed border-[#DEE3D8]">
-            <div className="w-14 h-14 bg-[#EDF4F0] border border-[#D4E2DA] rounded-2xl flex items-center justify-center mx-auto mb-3">
-              <UserPlus className="w-7 h-7 text-[#133E30]" />
+          ) : children.length === 0 ? (
+            <div className="rounded-2xl border border-dashed border-border bg-card p-6 text-center sm:p-8">
+              <Users aria-hidden="true" className="mx-auto mb-3 h-7 w-7 text-primary" />
+              <h3 className="font-heading text-lg font-bold">Belum ada profil anak</h3>
+              <p className="mx-auto mt-1 max-w-sm text-sm text-muted-foreground">Tambah profil anak terlebih dahulu untuk membuka Mod Murid.</p>
+              <Button onClick={() => setAddModalOpen(true)} className="mt-4 min-h-11 rounded-xl"><UserPlus aria-hidden="true" className="mr-2 h-4 w-4" /> Tambah anak</Button>
             </div>
-            <p className="text-sm text-[#10261F] font-semibold mb-1">Tiada profil anak dijumpai</p>
-            <p className="text-xs text-[#586D65] mb-4">Cipta profil anak pertama anda untuk memulakan pembelajaran berpandu.</p>
-            <Button onClick={() => setAddModalOpen(true)} className="bg-[#133E30] hover:bg-[#1A5240] text-white rounded-xl font-semibold text-xs px-6 whitespace-nowrap">
-              <UserPlus className="w-4 h-4 mr-1.5" /> Tambah Anak Sekarang
-            </Button>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {children.map((child, index) => (
-              <ChildSelectionCard
-                key={child.id}
-                child={child}
-                onSelect={handleSelectChild}
-                index={index}
-              />
-            ))}
-          </div>
-        )}
-
-        <AddChildModal
-          open={addModalOpen}
-          onOpenChange={setAddModalOpen}
-          onChildAdded={() => loadChildren()}
-        />
-
-        <AnimatePresence>
-          {pinDialogOpen && selectedChild && (
-            <PinEntryDialog
-              child={selectedChild}
-              open={pinDialogOpen}
-              onOpenChange={setPinDialogOpen}
-              onSuccess={handlePinSuccess}
-            />
+          ) : (
+            <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              {children.map((child) => (
+                <li key={child.id} className="min-w-0"><ChildSelectionCard child={child} onSelect={setSelectedChild} /></li>
+              ))}
+            </ul>
           )}
-        </AnimatePresence>
+        </section>
+
+        <AddChildModal open={addModalOpen} onOpenChange={setAddModalOpen} onChildAdded={loadChildren} />
+        {selectedChild && <PinEntryDialog key={selectedChild.id} child={selectedChild} onClose={closePin} onSuccess={handlePinSuccess} />}
       </div>
-    </div>
+    </main>
   );
 }
