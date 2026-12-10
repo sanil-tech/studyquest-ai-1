@@ -1,12 +1,12 @@
 import { createClientFromRequest } from "npm:@base44/sdk@0.8.40";
 import { verifyChildSessionToken } from "../../shared/authGuard.ts";
+import { finishValidatedSubtopic } from "../../shared/subtopicCompletionReward.mjs";
 import { readTwentyJourney } from "../../shared/kenaliTwentyLearning.mjs";
 
 const json = (body: unknown, status = 200) =>
   Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
 const normalize = (s: unknown) => String(s ?? "").trim().toLowerCase().replace(/\s+/g, " ");
 const validId = (s: unknown) => typeof s === "string" && /^[a-z\d_-]{1,80}$/i.test(s);
-const ttlLocks = new Map<string, Promise<unknown>>();
 
 Deno.serve(async (req: Request) => {
   if (req.method !== "POST") return json({ success: false }, 405);
@@ -62,24 +62,9 @@ Deno.serve(async (req: Request) => {
       return json({success:false, error:"Lengkapkan kelima-lima soalan teras dahulu."}, 422);
     }
 
-    // Serialize repeat submissions for this pupil and lesson within this worker.
-    const key = session.sub + ":" + lesson.id;
-    const prev = ttlLocks.get(key) || Promise.resolve();
-    const task = prev.catch(() => {}).then(async () => {
-      const rows = await findRows();
-      if (rows.some((r: any)=>r.completion_status==="completed")) return;
-      const patch = { completion_status:"completed", completed_at:new Date().toISOString() };
-      const updated = rows[0] ? await db.LessonProgress.update(rows[0].id,patch) :
-        await db.LessonProgress.create({ student_id:session.sub,lesson_id:lesson.id,sp_code:"1.2.1",...patch });
-      if (!updated?.id) throw Error("Kemajuan tidak disahkan.");
-    });
-    ttlLocks.set(key, task);
-    try {
-      await task;
-    } finally {
-      if (ttlLocks.get(key) === task) ttlLocks.delete(key);
-    }
-    return json({ success:true, completed:true });
+    return json(await finishValidatedSubtopic({
+      db, studentId: session.sub, lessonId: lesson.id, sp: version.sp_code, title: lesson.topic_name,
+    }));
   } catch {
     return json({ success:false, error:"Kemajuan belum disimpan. Sila cuba lagi." }, 503);
   }
