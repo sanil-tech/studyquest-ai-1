@@ -11,6 +11,19 @@ import {makeNumberTask,numberWord,splitTen,validNumberReview} from "../../../bas
 import CombineExploreCard from "./CombineExploreCard";
 import SnackCracker from "@/components/lesson/SnackCracker";
 import SukuTrail from "@/components/lesson/SukuTrail";
+import {TULIS_ZERO_STORY} from "@/lib/tulisZeroStory.mjs";
+import writeFinaleArt from "@/assets/images/tulis-0-10-papan-siap.webp";
+
+function WriteFinale({onReady}){
+ return <MissionStoryFrame className="relative [container-type:inline-size]" src={writeFinaleArt} width={1120} height={747}
+   alt="Suku tersenyum. Dua orang kawan menjumpai laluan ke kebun di bawah papan tanda."
+   onReady={onReady}
+   overlay={<span className="absolute left-[72%] top-[36.5%] flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-[.65cqw] font-heading font-extrabold leading-none text-[#532C10]">
+    <strong className="text-[10cqw]">{TULIS_ZERO_STORY.numeral}</strong>
+    <span className="text-[5.4cqw]">{TULIS_ZERO_STORY.numberWord}</span>
+   </span>}/>;
+}
+
 const writeMissionArt="https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/934db072ca84c0ee25d7ec12a979311f_tulis-0-10-misi-papan-tanda-kosong.png";
 const combineMissionArt="https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/da327d36d3ff1c6c59afc3ba57bdbea3_kombinasi-misi.webp";
 const garden={write:["#e2f3e6","#e7ac52"],combine:["#ffeccc","#62ab86"],solve:["#dff0fa","#db805b"]};
@@ -81,6 +94,9 @@ export default function NumberBatchReview({kind,onMap,student=false}){
  const syncEffects=progress.onEffectsChange;
  useEffect(()=>{syncEffects?.(celebration.sound);},[syncEffects,celebration.sound]);
  const [waitingAudio,setWaitingAudio]=useState(false);
+ const [writeArtReady,setWriteArtReady]=useState(false),[writeFinaleReady,setWriteFinaleReady]=useState(false);
+ const writeStory=kind==="write"?{speech:TULIS_ZERO_STORY.ending,ready:writeFinaleReady,audioUrl:done?"":TULIS_ZERO_STORY.endingAudio}:undefined;
+ const writeScene=writeStory?<WriteFinale onReady={()=>setWriteFinaleReady(true)}/>:undefined;
  const [extraExample,setExtraExample]=useState(false),[movedInCuba,setMovedInCuba]=useState(false),[writeExamples,setWriteExamples]=useState(false);
  const nextExample=()=>{setExtraExample(false);setWriteExamples(false);N(null);P(step+1);};
  const moveCuba=delta=>{L(n=>Math.max(0,Math.min(6,n+delta)));setMovedInCuba(true);};
@@ -93,9 +109,9 @@ export default function NumberBatchReview({kind,onMap,student=false}){
  return <section aria-label={(student?"Pengembaraan ":"Pratonton ")+l.name} className="sq-lesson-frame space-y-3 overflow-hidden rounded-3xl border-2 border-teal-200 bg-emerald-50/40 p-3 text-teal-950 sm:p-5">
   <header>{!student&&<p className="text-sm font-bold">Draf semakan · Skrip narasi belum diluluskan</p>}<h2 className="break-words text-2xl font-extrabold">{l.name}</h2></header>
   <SukuTrail stage={stage} furthest={furthest} complete={done||idx>=5} onGoTo={done||idx>=5?undefined:go}/>
-  <ReviewNarrationSwitch/><ReviewNarration slot={slot} waiting={waitingAudio}/>
-  {done?<SukuMissionSuccess mission={kind} onMap={onMap}/>:<>
-   {stage===0&&<article className={card+" space-y-3"}>{kind==="write"?<MissionStoryFrame src={writeMissionArt} width={1536} height={1024} alt="Suku Penyu memegang sebatang pensel sambil melihat papan tanda kosong di tepi laluan."/>:kind==="combine"?<MissionStoryFrame src={combineMissionArt} width={1536} height={1024} alt="Suku Penyu melihat dua bekas bekal kosong, satu jingga dan satu hijau, di atas meja."/>:<MissionStoryFrame><Story type={kind}/></MissionStoryFrame>}<h3 className="text-xl font-extrabold">{l.missionTitle}</h3><p>{l.call}</p><button className={button} onClick={()=>go(1)}>Mula pengembaraan</button></article>}
+  <ReviewNarrationSwitch/><ReviewNarration slot={slot} waiting={waitingAudio||(kind==="write"&&stage===0&&!writeArtReady)} overrideUrl={kind==="write"&&stage===0?TULIS_ZERO_STORY.introAudio:undefined}/>
+  {done?<SukuMissionSuccess mission={kind} onMap={onMap} story={writeStory} scene={writeScene}/>:<>
+   {stage===0&&<article className={card+" space-y-3"}>{kind==="write"?<MissionStoryFrame src={writeMissionArt} width={1536} height={1024} onReady={()=>setWriteArtReady(true)} alt="Suku Penyu memegang sebatang pensel sambil melihat papan tanda kosong di tepi laluan."/>:kind==="combine"?<MissionStoryFrame src={combineMissionArt} width={1536} height={1024} alt="Suku Penyu melihat dua bekas bekal kosong, satu jingga dan satu hijau, di atas meja."/>:<MissionStoryFrame><Story type={kind}/></MissionStoryFrame>}<h3 className="text-xl font-extrabold">{l.missionTitle}</h3><p className="max-w-prose text-base leading-relaxed sm:text-lg">{kind==="write"?TULIS_ZERO_STORY.intro:l.call}</p><button className={button} onClick={()=>go(1)}>Mula pengembaraan</button></article>}
    {stage===1&&<article className={card+" space-y-3"}><p>Contoh {step+1} / {l.explore.length}</p><h3 className="text-xl font-bold">{kind==="combine"?["Kira dalam dua bekas","Alih satu snek","Bila satu bekas kosong"][step]:model.title}</h3>{kind!=="combine"&&<p>{model.say}</p>}
     {kind==="write"?<><DigitGuide n={model.numbers[0]}/><details key={step} onToggle={e=>setWriteExamples(e.currentTarget.open)}><summary className="min-h-11 cursor-pointer py-2 font-bold">Lihat contoh 0 hingga 10</summary><div className="flex flex-wrap gap-1">{Array.from({length:11},(_,i)=><button key={i} aria-pressed={sample===i} className={secondary} onClick={()=>N(i)}>{i}</button>)}</div>{sample!==null&&<DigitGuide n={sample}/>}</details></>:kind==="combine"?<><CombineExploreCard key={step} pair={model.numbers} showMove={step===1} narrate={!extraExample}/>{step===2&&<details className="rounded-xl bg-teal-50 p-2" onToggle={e=>setExtraExample(e.currentTarget.open)}><summary className="min-h-11 cursor-pointer py-2 font-bold">Cuba satu lagi: hingga sepuluh</summary>{extraExample&&<CombineExploreCard pair={[5,5]}/>} </details>}</>:<div className="grid gap-2 sm:grid-cols-2">{model.numbers.map((n,i)=><Tens key={n} n={n} label={model.numbers.length===2?(i===0?"Koleksi A":"Koleksi B"):"Koleksi benih"}/>)}</div>}
     <button className={button} onClick={()=>step+1<l.explore.length?nextExample():go(2)}>{step+1<l.explore.length?"Contoh seterusnya":"Cuba sendiri"}</button></article>}
@@ -106,7 +122,7 @@ export default function NumberBatchReview({kind,onMap,student=false}){
     revealed={revealed} onReveal={()=>V(v=>!v)} onNext={()=>go(4)}>
     {kind==="write"?<p className="text-3xl font-extrabold">8</p>:kind==="combine"?<Parts a={2} b={3}/>:<Tens n={45} label="Koleksi benih"/>}
    </RecallReveal>}
-   {stage===4&&(idx===5&&!bonus?<SukuMissionSuccess mission={kind} onMap={onMap} onBonus={()=>{progress.onBonusStart?.();B(true);}}/>:<article className={card+" space-y-3"}>
+   {stage===4&&(idx===5&&!bonus?<SukuMissionSuccess mission={kind} onMap={onMap} story={writeStory} scene={writeScene} onBonus={()=>{progress.onBonusStart?.();B(true);}}/>:<article className={card+" space-y-3"}>
     <PracticeSoundSwitch celebration={celebration}/><p className="text-sm font-bold">{idx<5?"Teras":"Pilihan"} · {idx%5+1} / 5</p><h3 className="text-xl font-bold">{task.stem}</h3>
     {kind==="combine"?<Parts a={q.a} b={q.b}/>:kind==="solve"?<div className="grid gap-2 sm:grid-cols-2"><Tens n={q.n} label="Koleksi A" object={q.object}/>{q.other&&<Tens n={q.other} label="Koleksi B" object={q.object}/>}</div>:<p className="rounded-xl bg-teal-50 p-3 text-2xl font-bold">{task.cue}</p>}
     {task.choices?<div className="sq-choice-stack" role="group" aria-label="Pilihan jawapan">{task.choices.map(opt=><button className={secondary} disabled={feedback===true} key={opt} onClick={()=>submit(opt)}>{opt}</button>)}</div>:<form className="mx-auto w-full max-w-lg space-y-2" onSubmit={e=>{e.preventDefault();submit(response);}}><label className="block font-semibold">Jawapan kamu<input disabled={feedback===true} autoComplete="off" inputMode={q.format==="angka"?"numeric":"text"} value={response} onChange={e=>R(e.target.value)} className="mt-1 block min-h-11 w-full rounded-xl border border-teal-700 px-3"/></label>{feedback!==true&&<button className={secondary} type="submit">Semak tulisan</button>}</form>}

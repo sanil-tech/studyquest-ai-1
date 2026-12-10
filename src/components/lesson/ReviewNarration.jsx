@@ -6,11 +6,11 @@ export function ReviewNarrationSwitch(){
  const ctx=useContext(ReviewNarrationContext);
  return ctx&&<button className={smallButton} type="button" aria-pressed={ctx.enabled} onClick={ctx.toggle}>Suara Suku: {ctx.enabled?"hidup":"senyap"}</button>;
 }
-export default function ReviewNarration({slot,waiting=false}){
+export default function ReviewNarration({slot,waiting=false,overrideUrl}){
  const ctx=useContext(ReviewNarrationContext);
  const player=useRef(null);
  const [failure,setFailure]=useState(null);
- const url=ctx?.urls?.[slot],enabled=ctx?.enabled;
+ const url=overrideUrl ?? ctx?.urls?.[slot],enabled=ctx?.enabled;
  useEffect(()=>{
    const el=player.current;
    if(!el||!url||!enabled||waiting)return;

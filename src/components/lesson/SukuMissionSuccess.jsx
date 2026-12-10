@@ -7,16 +7,17 @@ import { Check, Map, Sparkles } from "lucide-react";
 import suku from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
 import { NUMBER_MISSION_SUCCESS, savedMissionSuccessUrl } from "../../../base44/shared/numberMissionSuccess.mjs";
 
-export default function SukuMissionSuccess({ mission, onMap, onBonus, clips, audioEnabled=false, waiting=false, scene }) {
+export default function SukuMissionSuccess({ mission, onMap, onBonus, clips, audioEnabled=false, waiting=false, scene, story }) {
   const id=useId(), heading=useRef(null), spoke=useRef(""), player=useRef(null);
   const [blockedClip,setBlockedClip]=useState("");
   const copy=NUMBER_MISSION_SUCCESS[mission];
   const reviewClip=useContext(ReviewLedaPreviewContext);
   const trial=useContext(ReviewNarrationContext);
-  const previewUrl=reviewClip?.mission===mission&&reviewClip?.script===copy?.speech?reviewClip.url:"";
+  const speech=story?.speech ?? copy?.speech;
+  const previewUrl=!story&&reviewClip?.mission===mission&&reviewClip?.script===speech?reviewClip.url:"";
   useEffect(()=>{heading.current?.focus();},[mission]);
   const ending=trial?.ending;
-  const clip=savedMissionSuccessUrl(mission,clips)||(ending?.mission===mission&&ending?.script===copy?.speech?ending.url:"");
+  const clip=story ? (story.ready ? story.audioUrl : "") : (savedMissionSuccessUrl(mission,clips)||(ending?.mission===mission&&ending?.script===copy?.speech?ending.url:""));
   audioEnabled=trial?trial.enabled:audioEnabled;
   useEffect(()=>{
     const audio=player.current;
@@ -47,7 +48,7 @@ export default function SukuMissionSuccess({ mission, onMap, onBonus, clips, aud
         <h3 id={id} tabIndex={-1} ref={heading} className="break-words text-2xl font-extrabold leading-tight focus:outline-none sm:text-3xl">Misi berjaya!</h3>
         <div className="space-y-1 rounded-2xl border border-emerald-100 bg-white/95 p-3 sm:p-4">
           <p className="text-sm font-bold text-emerald-900">Suku Penyu</p>
-          <p className="text-lg leading-relaxed">{copy.speech}</p>
+          <p className="text-lg leading-relaxed">{speech}</p>
         </div>
         {scene ?? <NumberFinaleScene mission={mission}/>}
       </div>
