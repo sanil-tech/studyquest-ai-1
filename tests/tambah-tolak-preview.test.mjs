@@ -7,7 +7,7 @@ test("all twelve admin-preview pages render their own Misi and five stops",async
   const b=await build({
     stdin:{contents:'import React from "react"; import {renderToString} from "react-dom/server"; import { StaticRouter } from "react-router-dom/server.js"; import Page from "./src/pages/AdminAddSubPreview.jsx"; export const render=path=>renderToString(React.createElement(StaticRouter,{location:path},React.createElement(Page)));',resolveDir:process.cwd()},
     bundle:true,write:false,platform:"node",format:"cjs",jsx:"automatic",loader:{".jpg":"dataurl"},
-    alias:{"@/data":"./src/data","@/assets":"./src/assets"},logLevel:"silent",
+    alias:{"@/data":"./src/data","@/assets":"./src/assets","@/components":"./src/components"},logLevel:"silent",
   });
   const mod={exports:{}};
   new Function("module","exports","require",b.outputFiles[0].text)(mod,mod.exports,(await import("node:module")).createRequire(import.meta.url));

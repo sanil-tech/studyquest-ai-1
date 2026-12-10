@@ -2,6 +2,8 @@ import React, { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronDown, ClipboardList, Volume2 } from "lucide-react";
 import { ADD_SUB_CHAPTER, ADD_SUB_PROJECTS, ADD_SUB_SOURCES, ADD_SUB_STOPS } from "@/data/kssr/tambahTolakTahun1.mjs";
+import AddSubDemonstration from "@/components/AddSubDemonstration.jsx";
+import {buildAddSubDemo} from "@/data/kssr/tambahTolakDemo.mjs";
 import { ADD_SUB_STORIES } from "@/data/kssr/tambahTolakCeritaTahun1.mjs";
 import { ADD_SUB_STORY_MEDIA } from "@/data/kssr/tambahTolakCeritaMedia.mjs";
 import suku from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
@@ -73,8 +75,8 @@ function Visual({visual,question=false}) {
       {!question&&values.length>1&&<p className="mt-2 text-center text-xs">{backwards?"Undur":"Maju"}</p>}
     </div>;
   } else if(kind==="column") {
-    body=<div className="mx-auto w-44 rounded-2xl bg-[#EDF6EF] p-3 font-mono text-xl font-bold tabular-nums">
-      <div className="grid grid-cols-4 text-center text-xs"><span></span><span>R</span><span>P</span><span>S</span></div>
+    body=<div className="mx-auto w-52 max-w-full rounded-2xl bg-[#EDF6EF] p-3 font-mono text-xl font-bold tabular-nums">
+      <div className="grid grid-cols-4 text-center text-xs"><span></span><span>Ratus</span><span>Puluh</span><span>Sa</span></div>
       {[v[0],v[2],v[3]].map((n,i)=><div key={i} className={"grid grid-cols-4 text-center "+(i===2?"border-t-2 border-[#4E8464]":"")}>
         <span>{i===1?v[1]:""}</span>{[...String(n).padStart(3," ")].map((digit,j)=><span key={j}>{digit}</span>)}
       </div>)}</div>;
@@ -105,7 +107,7 @@ function Question({question,onCorrect}) {
 
 function StoryArt({media,alt,closing=false}) {
   const src=closing?media?.closing:media?.opening;
-  return src?<img className="block aspect-[3/2] w-full bg-[#DFE9DD] object-cover object-center" src={src} alt={alt} decoding="async" fetchPriority={closing?"auto":"high"}/>:null;
+  return src?<img className="block aspect-[2/1] w-full bg-[#DFE9DD] object-cover object-center" src={src} alt={alt} decoding="async" fetchPriority={closing?"auto":"high"}/>:null;
 }
 
 function downloadDraft() {
@@ -160,6 +162,7 @@ export default function AdminAddSubPreview() {
   }
   useEffect(()=>()=>window.speechSynthesis?.cancel(),[topic.id,stage,example,card,quiz,flip,complete,bonus]);
   const row=topic.worked[example];
+  const demo=stage===1?buildAddSubDemo(row.visual,topic.id):null;
   const activeQ=(bonus?topic.bonus:topic.core)[quiz];
   const script=stage===0?story.opening+" "+story.challenge:stage===1?(example===0?story.bridge+" ":"")+row.say:stage===2?topic.practice.stem:stage===3?topic.cards[card][flip?1:0]:complete?(bonus?"Laluan bonus selesai.":story.closing):activeQ.stem;
   const project=ADD_SUB_PROJECTS.find(p=>p.after===topic.id);
@@ -208,7 +211,7 @@ export default function AdminAddSubPreview() {
           {stage===1&&<div>
             <p className="mb-2 text-sm font-bold">Kad Teroka {example+1}/{topic.worked.length}</p>
             {example===0&&<p className="mb-3 rounded-xl bg-[#EEF6EB] px-3 py-2 text-sm font-bold text-[#245C40]">{story.bridge}</p>}
-            <h3 className="text-xl font-black">{row.title}</h3><p className="mt-2 leading-relaxed">{row.say}</p><Visual visual={row.visual} />
+            <h3 className="text-xl font-black">{row.title}</h3><p className="mt-2 leading-relaxed">{row.say}</p>{demo?<AddSubDemonstration key={topic.id+example} steps={demo} completeVisual={row.visual.kind==="column"?<Visual visual={row.visual}/>:null}/>:<Visual visual={row.visual}/>}
             <div className="mt-3 flex gap-2"><button type="button" className={btn} disabled={example===0} onClick={()=>setExample(n=>n-1)}>Kad sebelumnya</button>
               <button type="button" className={strong} onClick={()=>example+1<topic.worked.length?setExample(n=>n+1):go(2)}>{example+1<topic.worked.length?"Kad seterusnya":"Pergi ke Cuba"}</button></div>
           </div>}
