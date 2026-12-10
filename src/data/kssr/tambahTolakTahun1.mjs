@@ -69,7 +69,7 @@ const notes=[
  ending:"Tepat! Adam sampai di penanda sepuluh. Dia boleh berhenti di tempat yang betul.",
  reflection:"Saya boleh tambah dalam lingkungan fakta asas dengan melompat atau menggunakan pasangan nombor."
 },{
- id:"tambah-mudah", title:"Tambah Mudah", pages:"63–67",dskp:["2.2.2"],alignment:["2.2.1"],
+ id:"tambah-mudah", title:"Tambah Mudah", pages:"63–67",dskp:["2.2.2"],alignment:["2.2.2"],
  place:"Kaunter alat tulis",mission:"Aina ada dua puluh empat batang pensel. Adam bawa tiga belas batang. Suku perlukan jumlah untuk label kotak kelas.",
  art:"Aina di kaunter alat tulis dengan label kosong; bungkusan dan batang dikira hanya pada papan nilai tempat.",
  worked:[
@@ -84,7 +84,7 @@ const notes=[
  ending:"Kotak kelas sudah berlabel tiga puluh tujuh. Aina dan Adam boleh hantar pensel ke kelas.",
  reflection:"Saya boleh menambah sa dengan sa dan puluh dengan puluh tanpa kumpul semula."
 },{
- id:"tambah-lagi",title:"Tambah Lagi",pages:"68–73",dskp:["2.2.2"],alignment:["2.2.1"],
+ id:"tambah-lagi",title:"Tambah Lagi",pages:"68–73",dskp:["2.2.2"],alignment:["2.2.2"],
  place:"Bengkel benih",mission:"Suku ada dua puluh tujuh biji benih. Aina bawa lapan biji lagi. Bantu ikat setiap sepuluh biji ke dalam satu paket dan tulis jumlahnya.",
  art:"Suku dan Aina di bengkel kebun dengan paket kosong; gunakan cip berbentuk benih pada papan untuk tunjuk kumpul semula.",
  worked:[
@@ -115,7 +115,7 @@ const notes=[
  ending:"Baki empat biskut sudah dilabel. Suku tahu berapa bekal yang tinggal di pondok.",
  reflection:"Saya boleh menggunakan tolak untuk mencari baki atau beza dalam situasi mudah."
 },{
- id:"tolak-cepat",title:"Tolak Cepat",pages:"80–81",dskp:["2.3.1"],alignment:["2.2.2"],
+ id:"tolak-cepat",title:"Tolak Cepat",pages:"80–81",dskp:["2.3.1"],alignment:["2.3.1"],
  place:"Jambatan nombor",mission:"Suku berada di penanda tiga belas. Dia perlu berundur lima langkah untuk sampai ke tanda tempat berkumpul.",
  art:"Jambatan kecil, Suku dan penanda arah undur; nombor pada garis interaktif sahaja.",
  worked:[
@@ -130,7 +130,7 @@ const notes=[
  ending:"Suku tiba di penanda lapan, tempat semua rakan sedang menunggu.",
  reflection:"Saya boleh menolak fakta asas dengan mengundur dan menyemak menggunakan tambah."
 },{
- id:"tolak-mudah",title:"Tolak Mudah",pages:"82–87",dskp:["2.3.2"],alignment:["2.2.2"],
+ id:"tolak-mudah",title:"Tolak Mudah",pages:"82–87",dskp:["2.3.2"],alignment:["2.3.2"],
  place:"Stor sekolah",mission:"Stor ada empat puluh enam batang pensel. Aina perlu hantar dua puluh tiga batang ke kelas sebelah. Berapakah baki di stor?",
  art:"Rak stor dan label baki; pensel sebenar dikira pada papan puluh dan sa.",
  worked:[
@@ -145,7 +145,7 @@ const notes=[
  ending:"Aina sudah hantar pensel. Kotak di stor kini berlabel baki dua puluh tiga.",
  reflection:"Saya boleh menolak sa daripada sa dan puluh daripada puluh tanpa kumpul semula."
 },{
- id:"tolak-lagi",title:"Tolak Lagi",pages:"88–92",dskp:["2.3.2"],alignment:["2.2.2"],
+ id:"tolak-lagi",title:"Tolak Lagi",pages:"88–92",dskp:["2.3.2"],alignment:["2.3.2"],
  place:"Kotak reben",mission:"Suku ada empat puluh dua jalur reben. Aina perlukan tujuh jalur. Dua jalur longgar tidak mencukupi. Bantu buka satu ikat.",
  art:"Suku di meja kraf dengan ikat reben; bilangan dan perubahan ikat ditunjuk pada papan sahaja.",
  worked:[
@@ -160,3 +160,109 @@ const notes=[
  ending:"Aina dapat tujuh jalur untuk hiasan. Suku tampal label tiga puluh lima pada kotak baki.",
  reflection:"Saya boleh membuka satu puluh menjadi sepuluh sa sebelum menolak."
 },
+{
+ id:"cerita-tambah-tolak",title:"Cerita Tambah dan Tolak",pages:"93–96",dskp:["2.4.1"],alignment:["2.2.2","2.3.2"],
+ place:"Pentas boneka",mission:"Aina mahu buat dua cerita untuk pentas boneka. Satu cerita watak datang, satu lagi watak pergi. Bantu Suku pilih cerita yang sepadan dengan gambar.",
+ art:"Pentas kecil dengan langsir, Suku dan Aina, ruang kosong di tengah untuk rajah watak.",
+ worked:[
+  W("Ceritakan apa yang berlaku","Ada tiga boneka. Dua lagi datang. Sekarang ada lima boneka. Cerita ini sepadan dengan tiga tambah dua sama dengan lima.",V("join",[3,2],"🧸")),
+  W("Ceritakan kejadian lain","Ada lima boneka. Dua dibawa keluar dari pentas. Tiga boneka tinggal. Ini cerita lima tolak dua.",V("remove",[5,2],"🧸")),
+  W("Bina ayat sendiri","Sebut siapa atau apa, bilangan mula, apa yang berlaku dan apa yang hendak dicari. Tidak semua cerita mesti guna perkataan tambah atau tolak.",V("equation",[5,"−",2,3])),
+ ],
+ practice:pick("Manakah cerita untuk 4 + 3?", "Empat boneka di pentas. Tiga lagi datang.", ["Empat boneka di pentas. Tiga keluar.","Tiga boneka di pentas. Empat keluar."],"Tanda tambah bermakna dua kumpulan menjadi satu.","Empat yang asal dan tiga yang datang bergabung."),
+ cards:[["Apa yang perlu ada dalam cerita?","Siapa atau apa, bilangan mula dan apa yang berlaku."],["Apabila watak keluar, apa yang boleh kita tanya?","Berapa yang masih tinggal?"],["Perkataan 'beri' mesti bermaksud tolak?","Tidak. Jika kita yang menerima, bilangan kita bertambah."]],
+ core:[
+  chooseOperation("Aina ada enam boneka. Adam beri dua lagi kepada Aina. Pilih operasi untuk jumlah Aina.","Tambah","Aina menerima dua lagi."),
+  chooseOperation("Adam ada tujuh boneka. Adam beri tiga kepada Aina. Pilih operasi untuk baki Adam.","Tolak","Tiga berpindah keluar daripada kumpulan Adam."),
+  pick("Pilih cerita yang sepadan dengan 8 − 3.","Lapan bendera dipasang. Tiga diturunkan.",["Lapan bendera dipasang. Tiga lagi dipasang.","Ada tiga bendera. Lapan lagi dipasang."],"Cari cerita yang bermula dengan lapan dan berkurang tiga.","Tiga bendera tidak lagi berada pada tiang."),
+  pick("Ayat matematik bagi 2 boneka merah bersama 5 boneka biru?", "2 + 5 = 7",["5 − 2 = 3","2 + 5 = 5"],"Gabungkan dua kumpulan.","Dua ditambah lima menjadi tujuh."),
+  pick("Manakah soalan sesuai untuk cerita: enam boneka, dua dibawa pergi?", "Berapa boneka tinggal?",["Berapa warna langsir?","Berapa boneka datang?"],"Cerita menyatakan ada boneka keluar.","Kita bertanya tentang baki.")
+ ],
+ bonus:[
+  chooseOperation("Aina ada 12 pelekat. Dia menerima 4 lagi. Operasi untuk jumlah Aina?","Tambah","Lihat apa yang berlaku kepada pelekat Aina."),
+  chooseOperation("Aina ada 14 pelekat dan Mira ada 9. Operasi untuk cari beza?","Tolak","Cari lebihan selepas dipadankan."),
+  pick("Pilih pembukaan cerita bagi 10 − 4.","Ada sepuluh. Empat dikeluarkan.",["Ada empat. Sepuluh ditambah.","Ada sepuluh. Empat ditambah."],"Ayat bermula dengan sepuluh.","Bilangan asal sepuluh, kemudian berkurang empat."),
+  add(12,5,"Pentas ada 12 prop kiri dan 5 prop kanan. Berapa prop semuanya?"),
+  sub(19,6,"Ada 19 tiket. Enam diberikan kepada rakan. Berapakah baki tiket?")
+ ],
+ extension:"Cipta cerita sendiri untuk 6 + 2 atau 9 − 4. Sebut kepada penjaga atau guru. Semak sama ada nombor, tindakan dan soalan sepadan. Bukan syarat tamat.",
+ ending:"Dua adegan pentas sudah siap: boneka datang untuk cerita tambah dan boneka keluar untuk cerita tolak.",
+ reflection:"Saya boleh bina cerita yang sepadan dengan ayat matematik."
+},{
+ id:"selesaikan",title:"Selesaikan",pages:"97–107",dskp:["2.4.2"],alignment:["2.2.2","2.3.2"],
+ place:"Meja sumbangan",mission:"Suku sedang mengemas kotak buku. Ada dua puluh lima buku. Sembilan dihantar ke kelas. Bantu semak baki supaya catatan stor betul.",
+ art:"Meja sumbangan dengan kotak bertutup dan buku rekod kosong. Papan langkah berasingan daripada ilustrasi.",
+ worked:[
+  W("Fahami cerita","Dua puluh lima buku ialah bilangan asal. Sembilan dihantar keluar. Kita mahu tahu baki, bukan jumlah dihantar.",V("equation-prompt",[25,"−",9])),
+  W("Pilih dan guna strategi","Lukis atau fikir bahagian. Untuk menolak sembilan, tolak lima dahulu untuk sampai ke dua puluh. Tolak empat lagi untuk sampai ke enam belas.",V("line",[25,20,16])),
+  W("Semak jawapan","Enam belas buku di stok. Enam belas tambah sembilan buku dihantar bersamaan dua puluh lima buku asal.",V("equation",[16,"+",9,25])),
+ ],
+ practice:sub(33,6,"Ada 33 buku. 6 dihantar. Berapakah baki buku?","Cari apa yang diketahui dan ditanya. Tolak buku yang dihantar daripada jumlah asal."),
+ cards:[["Apa dibuat sebelum mengira?","Kenal pasti apa yang diberi dan apa yang ditanya."],["Jika dua kumpulan digabungkan?","Cari jumlah dengan tambah."],["Cara semak jawapan baki?","Tambah kembali baki dengan bilangan yang diambil."],["Perkataan lebih banyak selalu memerlukan tambah?","Tidak. Jika soalan tanya berapa lebih, cari beza dengan tolak."]],
+ core:[
+  add(18,14,"Dua rak ada 18 dan 14 buku. Berapakah jumlah buku?"),
+  sub(40,14,"40 buku diterima. 14 telah dihantar. Berapakah baki?"),
+  sub(27,19,"Kelas A ada 27 buku dan kelas B ada 19 buku. Berapakah beza bilangan buku?","Bandingkan dua kumpulan, jangan gabungkan."),
+  missing(21,8,"+","Ada 21 buku. Selepas beberapa ditambah, ada 29 buku. Berapa buku ditambah?"),
+  pick("Baki ialah 18 selepas 7 dihantar. Pilih cara menyemak jumlah asal 25.", "18 + 7 = 25",["18 − 7 = 11","25 + 7 = 32"],"Gabungkan baki dan apa yang dihantar.","Semakan betul: 18 + 7 = 25.")
+ ],
+ bonus:[
+  add(42,18,"Gudang ada 42 buku cerita dan 18 buku lukisan. Berapakah jumlah?"),
+  sub(60,23,"60 buku disusun. 23 dipindahkan. Berapakah baki?"),
+  sub(52,38,"Aina mengira 52 pelekat. Adam mengira 38. Berapakah beza?"),
+  missing(33,9,"−","Mula dengan 33 kotak. Sekarang tinggal 24. Berapa kotak sudah dialih?"),
+  missing(34,8,"−","Setelah 8 buku dihantar, tinggal 26. Berapakah bilangan asal?","start"),
+ ],
+ ending:"Suku semak catatan: enam belas buku masih di meja. Jumlah asal dapat disemak semula.",
+ reflection:"Saya boleh faham cerita, pilih cara, kira dan semak jawapan."
+},{
+ id:"tambah-berulang",title:"Tambah Berulang",pages:"108–110",dskp:["2.5.1"],alignment:["2.4.1"],
+ place:"Meja pek hadiah",mission:"Aina mahu sediakan tiga pek hadiah. Setiap pek diisi dua pelekat. Bantu Suku cari jumlah pelekat.",
+ art:"Aina dan Suku di meja hadiah dengan pek kertas tertutup, pelekat dibilang pada kad berasingan.",
+ worked:[
+  W("Semak setiap kumpulan","Ada tiga pek. Setiap pek ada dua pelekat. Semua pek ada bilangan yang sama.",V("groups",[2,2,2],"🌟")),
+  W("Sebut jumlah selepas setiap pek","Pek pertama dua. Selepas pek kedua, empat. Selepas pek ketiga, enam.",V("line",[0,2,4,6])),
+  W("Tulis satu nombor bagi satu pek","Dua tambah dua tambah dua sama dengan enam. Tiga pek bererti kita tulis dua sebanyak tiga kali.",V("repeat",["+",2,2,2])),
+ ],
+ practice:repeated(5,2),
+ cards:[["Jika ada tiga kumpulan, berapa kali tulis saiz kumpulan?","Tiga kali."],["Apabila kumpulan tak sama banyak, masih tambah berulang?","Tidak untuk contoh ini. Tambah berulang menggunakan saiz kumpulan yang sama."],["2 + 2 + 2 menunjukkan apa?","Tiga kumpulan, setiap satu ada dua."]],
+ core:[repeated(2,4),repeated(5,3),repeated(10,2),repeated(2,5),pick("Pilih ayat matematik untuk empat kumpulan, setiap kumpulan ada lima.", "5 + 5 + 5 + 5 = 20",["4 + 4 + 4 + 4 + 4 = 20","5 + 5 + 5 = 15"],"Tulis lima sekali untuk setiap kumpulan.","Empat sebutan lima, satu bagi setiap kumpulan.")],
+ bonus:[repeated(5,4),repeated(10,4),repeated(2,6),repeated(4,3),repeated(4,5)],
+ extension:"Empat-empat muncul dalam DSKP asal dan buku teks. Dalam pratonton ini ia pengayaan pilihan, bukan syarat mengikut Penjajaran Edisi 3.",
+ ending:"Enam pelekat sudah siap dibahagikan ke dalam tiga pek, dua pelekat bagi setiap pek.",
+ reflection:"Saya boleh tulis satu sebutan tambah bagi setiap kumpulan yang sama banyak."
+},{
+ id:"tolak-berturut",title:"Tolak Berturut-turut",pages:"111–113",dskp:["2.6.1"],alignment:["2.5.1"],
+ place:"Meja hidang",mission:"Suku ada enam kuih. Dia mahu isi tiga piring dengan dua kuih setiap piring. Bantu isi piring dan pastikan tiada kuih tertinggal.",
+ art:"Piring kosong di meja dan Suku sebagai pemandu. Bilangan kuih dilukis dengan cip berbentuk kuih pada papan.",
+ worked:[
+  W("Mulakan dengan semua kuih","Ada enam kuih. Ambil dua untuk satu piring. Baki empat.",V("remove",[6,2],"🧁")),
+  W("Ambil dua lagi setiap kali","Daripada empat, ambil dua lagi, tinggal dua. Ambil dua kali ketiga, tinggal sifar.",V("line",[6,4,2,0])),
+  W("Satu sebutan untuk setiap pengambilan","Enam tolak dua, tolak dua, tolak dua, sama dengan sifar. Ada tiga pengambilan dan dua kuih setiap kali.",V("repeat",["−",6,2,2,2])),
+ ],
+ practice:successive(15,5,2),
+ cards:[["Yang berulang itu nombor asal atau jumlah diambil?","Jumlah diambil setiap kali."],["10 − 5 − 5 ada berapa kali pengambilan?","Dua kali."],["Perlu berhenti jika baki kurang daripada saiz kumpulan?","Ya. Dari baki itu kita tidak boleh ambil satu kumpulan penuh lagi."]],
+ core:[successive(8,2,3),successive(20,5,3),successive(30,10,2),successive(12,2,4),pick("Ayat bagi 15 kuih, ambil 5 setiap kali sehingga habis?", "15 − 5 − 5 − 5 = 0",["15 − 5 − 5 = 5","15 + 5 + 5 = 25"],"Berhenti apabila tiada yang tinggal.","Tiga kali ambil lima dan baki menjadi sifar.")],
+ bonus:[successive(25,5,4),successive(50,10,5),successive(14,2,5),successive(16,4,3),successive(20,4,5)],
+ extension:"Empat-empat ialah pengayaan daripada DSKP asal dan buku teks. Aktiviti alternatif: beri dua kuih bagi setiap piring dengan objek sebenar.",
+ ending:"Tiga piring telah diisi. Setiap piring ada dua kuih dan tiada kuih tertinggal di dulang.",
+ reflection:"Saya boleh menolak kuantiti yang sama beberapa kali dan menyatakan baki."
+}];
+
+export const ADD_SUB_CHAPTER = Object.freeze(notes.map(note => ({
+  ...note,
+  // Rotate choices independently of correct values; the preview never relies on position for scoring.
+  core: note.core.map((q,i)=>rotate(q,i+(notes.indexOf(note)%3))),
+  bonus: note.bonus.map((q,i)=>rotate(q,i+1+(notes.indexOf(note)%3))),
+  practice:rotate(note.practice,1),
+})));
+function rotate(q,i) {
+  const at=i%q.choices.length;
+  return {...q,hint:q.hint || (q.proof?.mode==="−"?"Keluarkan bilangan yang diambil; kira baki.":"Gabungkan kumpulan dan bilang semua."),
+    choices:[...q.choices.slice(at),...q.choices.slice(0,at)]};
+}
+export const ADD_SUB_PROJECTS = [
+  {after:"tambah-cepat",pages:"62",name:"Peta Jumlah",task:"Dengan penutup botol, bina sekurang-kurangnya tiga pasangan yang jumlahnya 12. Lukis pasangan yang berbeza."},
+  {after:"kenali-tolak",pages:"79",name:"Kotak Baki",task:"Masukkan 8 pensel ke dalam bekas. Pilih satu bilangan untuk diambil. Lukis apa yang diambil dan apa yang masih ada."},
+  {after:"tolak-berturut",pages:"114",name:"Cerdas Ria",task:"Bermain berpasangan. Pilih kad maju atau undur dan gunakan garis nombor. Terangkan cara, bukan siapa paling cepat."},
+];
