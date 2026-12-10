@@ -330,6 +330,21 @@ export default function StudentDashboard() {
   const { currentStage, nextStage, percent, xpToNext } = getCreatureStageProgress(creatureId, xp);
   const history = studentStudyHistory({ completions, sessions, quizzes });
 
+  const skyler = skylerForYearOne(creatureId, user?.education_level || user?.school_year);
+  const portrait = <AvatarDisplay xp={xp} creatureId={creature.id} equippedItems={equippedItems} size="lg" variant="plain" />;
+  const companionSummary = (
+    <div className="min-w-0 space-y-2">
+      <p className="font-heading text-base font-bold text-[#10261F]">{creature.name} · {currentStage.name}</p>
+      {nextStage ? (
+        <>
+          <p className="text-sm text-[#425850]">{xpToNext} XP lagi untuk peneman membesar.</p>
+          <progress aria-label="Kemajuan peneman" max={100} value={percent}
+            className="block h-2 w-full max-w-md overflow-hidden rounded-full accent-[#1A634C] [&::-webkit-progress-bar]:bg-[#E5EDE5] [&::-webkit-progress-value]:bg-[#1A634C]" />
+        </>
+      ) : <p className="text-sm text-[#425850]">Peneman kamu sudah sampai tahap tertinggi!</p>}
+    </div>
+  );
+
   return (
     <div className="space-y-7 pb-8">
       <div className="space-y-3 sm:space-y-4">
@@ -389,26 +404,19 @@ export default function StudentDashboard() {
 
       <section aria-labelledby="student-companion-title" className="rounded-2xl border border-[#DEE3D8] bg-white p-4 sm:p-6">
         <h2 id="student-companion-title" className="font-heading text-lg font-bold text-[#10261F] sm:text-xl">Peneman Saya</h2>
-        <div className="mt-3 grid gap-4 sm:grid-cols-[auto_1fr] sm:items-center">
-          <div className="flex w-fit items-center justify-center rounded-2xl bg-[#EDF4F0] p-2">
-            <AvatarDisplay xp={xp} creatureId={creature.id} equippedItems={equippedItems} size="lg" variant="plain" />
-          </div>
-          <div className="min-w-0 space-y-2">
-            <p className="font-heading text-base font-bold text-[#10261F]">{creature.name} · {currentStage.name}</p>
-            {nextStage ? (
-              <>
-                <p className="text-sm text-[#425850]">{xpToNext} XP lagi untuk peneman membesar.</p>
-                <progress aria-label="Kemajuan peneman" max={100} value={percent}
-                  className="block h-2 w-full max-w-md overflow-hidden rounded-full accent-[#1A634C] [&::-webkit-progress-bar]:bg-[#E5EDE5] [&::-webkit-progress-value]:bg-[#1A634C]" />
-              </>
-            ) : <p className="text-sm text-[#425850]">Peneman kamu sudah sampai tahap tertinggi!</p>}
-          </div>
+        <div className="mt-3">
+          {skyler ? (
+            <SkylerStoryCard key={user?.id} studentId={user?.id} storyKey={skylerStoryKey(completions)}
+              onStudy={() => navigate("/study")} portrait={portrait}>
+              {companionSummary}
+            </SkylerStoryCard>
+          ) : (
+            <div className="grid gap-4 sm:grid-cols-[auto_1fr] sm:items-center">
+              <div className="flex w-fit items-center justify-center rounded-2xl bg-[#EDF4F0] p-2">{portrait}</div>
+              {companionSummary}
+            </div>
+          )}
         </div>
-        {skylerForYearOne(creatureId, user?.education_level || user?.school_year) && (
-          <div className="mt-3">
-            <SkylerStoryCard storyKey={skylerStoryKey(completions)} onStudy={() => navigate("/study")} />
-          </div>
-        )}
         <div className="mt-4 flex flex-wrap gap-2 border-t border-[#EDF1EA] pt-3">
           <Button type="button" variant="outline" onClick={() => setShowAvatarShop(true)}
             className="min-h-11 gap-2 text-[#133E30]"><ShoppingBag aria-hidden="true" className="size-4" /> Urus di Kedai</Button>
