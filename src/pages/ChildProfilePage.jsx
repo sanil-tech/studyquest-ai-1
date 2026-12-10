@@ -1,7 +1,6 @@
 // src/pages/ChildProfilePage.jsx
 import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
-import { getChildSessionToken } from "@/lib/childSessionToken";
 import { useParams, useNavigate } from "react-router-dom";
 import {
   ArrowLeft, Key, Sparkles, Check, Loader2, ArrowUpRight, X
@@ -157,7 +156,6 @@ export default function ChildProfilePage() {
       const resolvedGrade = formData.school_year || formData.education_level || "";
       const response = await base44.functions.invoke("updateChildProfile", {
         child_id: targetId,
-        child_session_token: getChildSessionToken() || undefined,
         nickname: formData.nickname,
         full_name: formData.full_name,
         education_level: resolvedGrade,
@@ -172,7 +170,7 @@ export default function ChildProfilePage() {
       });
 
       const resPayload = response?.data || response;
-      if (resPayload?.success === false) {
+      if (resPayload?.success !== true || resPayload?.user?.id !== targetId) {
         throw new Error(resPayload?.error || "Gagal mengemaskini profil anak.");
       }
 
@@ -204,7 +202,6 @@ export default function ChildProfilePage() {
       const targetId = activeChildId || childUser?.id;
       await base44.functions.invoke("updateChildProfile", {
         child_id: targetId,
-        child_session_token: getChildSessionToken() || undefined,
         selected_avatar: emoji,
         clear_profile_picture: true,
       });
@@ -230,7 +227,6 @@ export default function ChildProfilePage() {
       const targetId = activeChildId || childUser?.id;
       await base44.functions.invoke("updateChildProfile", {
         child_id: targetId,
-        child_session_token: getChildSessionToken() || undefined,
         profile_picture_url: cssUrl,
       });
 
@@ -243,13 +239,37 @@ export default function ChildProfilePage() {
     }
   };
 
+  const handleGuardianPhoto = async (file, remove = false) => {
+    const childId = activeChildId || childUser?.id;
+    if (!childId || (!remove && !file)) return;
+    if (!remove && (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 5 * 1024 * 1024)) {
+      toast({ title: "Pilih gambar JPG, PNG atau WebP di bawah 5 MB.", variant: "destructive" });
+      return;
+    }
+    setUploading(true);
+    try {
+      const uploaded = remove ? null : await base44.integrations.Core.UploadFile({ file });
+      const photo = remove ? "" : uploaded?.file_url;
+      if (!remove && !photo) throw new Error("Gambar belum dimuat naik.");
+      const response = await base44.functions.invoke("updateChildProfile", { child_id: childId, profile_picture_url: photo });
+      const data = response?.data || response;
+      if (data?.success !== true || data.user?.id !== childId ||
+          (data.user?.profile_picture_url || "") !== photo) throw new Error("Perubahan belum disahkan.");
+      setChildUser((previous) => ({ ...previous, ...data.user }));
+      toast({ title: remove ? "Foto profil ditanggalkan." : "Foto profil disimpan." });
+    } catch {
+      toast({ title: "Foto belum dikemas kini. Cuba lagi.", variant: "destructive" });
+    } finally {
+      setUploading(false);
+    }
+  };
+
   const handleSelectCreature = async (creatureId) => {
     setUploading(true);
     try {
       const targetId = activeChildId || childUser?.id;
       await base44.functions.invoke("updateChildProfile", {
         child_id: targetId,
-        child_session_token: getChildSessionToken() || undefined,
         selected_creature: creatureId,
       });
       setChildUser((prev) => ({ ...prev, selected_creature: creatureId }));
@@ -396,7 +416,15 @@ export default function ChildProfilePage() {
           </motion.div>
 
           <div className="bg-white rounded-2xl shadow-[0_1px_2px_rgba(16,38,31,0.04)] border border-[#DEE3D8] overflow-hidden">
-            <StudentIdSection user={childUser} />
+            {childUser?.is_child_account === true ? (
+              <div className="space-y-2 p-4 sm:p-5">
+                <h2 className="font-heading text-base font-bold">Akaun Murid</h2>
+                <p className="text-sm text-[#425A50]">ID Murid</p>
+                <p className="break-all font-mono text-base font-bold text-[#10261F]">{childUser.student_id || "Semak pada Pengurusan PIN & Log Masuk"}</p>
+                <Button type="button" variant="outline" onClick={() => setOpenCredentialManager(true)}
+                  className="min-h-11 w-full text-[#133E30]">Urus PIN dan log masuk</Button>
+              </div>
+            ) : <StudentIdSection user={childUser} />}
           </div>
         </div>
 
@@ -410,6 +438,24 @@ export default function ChildProfilePage() {
                 exit={{ opacity: 0, height: 0 }}
                 className="overflow-hidden bg-white rounded-2xl border border-[#DEE3D8] shadow-[0_1px_2px_rgba(16,38,31,0.04)] p-6 space-y-5"
               >
+                {childUser?.is_child_account === true && (
+                  <div className="space-y-2 rounded-xl border border-[#D8E5D8] bg-[#F6F9F5] p-4">
+                    <h3 className="font-heading text-base font-bold">Foto profil anak</h3>
+                    <p className="text-sm text-[#425A50]">Foto boleh muncul pada paparan profil StudyQuest. Gunakan avatar jika anda tidak mahu menggunakan foto sebenar.</p>
+                    <label className="block text-sm font-semibold" htmlFor="guardian-child-photo">Pilih gambar</label>
+                    <input id="guardian-child-photo" type="file" accept="image/jpeg,image/png,image/webp" disabled={uploading}
+                      className="block w-full text-sm file:mr-3 file:min-h-10 file:rounded-lg file:border file:border-[#C6DAD0] file:bg-white file:px-3 file:text-sm file:font-bold"
+                      onChange={event => {
+                        const file = event.target.files?.[0];
+                        event.target.value = "";
+                        if (file) void handleGuardianPhoto(file);
+                      }} />
+                    {childUser.profile_picture_url && !resolveCssAvatar(childUser.profile_picture_url) && (
+                      <Button type="button" variant="outline" disabled={uploading} onClick={() => handleGuardianPhoto(null, true)}
+                        className="min-h-11">Tanggalkan foto</Button>
+                    )}
+                  </div>
+                )}
                 {/* Emoji Avatars */}
                 <div>
                   <div className="flex items-center gap-2 mb-3">
