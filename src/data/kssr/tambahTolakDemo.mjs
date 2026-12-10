@@ -72,8 +72,9 @@ export function buildAddSubDemo(visual,topicId) {
       const finalSa=trade?sum.slice(10):sum, finalT=trade?all(ts,packs(1,"baru")):ts;
       steps=[
         frame("Lihat dua kumpulan. Setiap ikat bernilai sepuluh.",[group("Kumpulan pertama",all(ta,sa)),group("Kumpulan kedua",all(tb,sb))]),
-        frame("Gabungkan batang atau biji yang longgar dahulu.",[group("Puluh",ts),group("Sa",sum)]),
-        ...(trade?[frame("Tukar sepuluh biji kepada satu ikat puluh.",[group("Puluh",finalT),group("Sa",finalSa)])]:[]),
+        frame("Gabungkan yang longgar dahulu. Biarkan ikat di tempat masing-masing.",[group("Ikat pertama",ta),group("Ikat kedua",tb),group("Sa digabungkan",sum)]),
+        ...(trade?[frame("Tukar sepuluh biji kepada satu ikat puluh.",[group("Ikat pertama",ta),group("Ikat kedua",tb),group("Ikat baharu",finalT.slice(-1)),group("Sa yang tinggal",finalSa)])]:[]),
+        frame("Satukan semua ikat puluh.",[group("Puluh digabungkan",finalT),group("Sa",finalSa)]),
         frame("Bilang puluh dahulu. Kemudian bilang sa.",[group("Puluh",finalT),group("Sa",finalSa)],plus(a,b,result)),
       ];
     }else{

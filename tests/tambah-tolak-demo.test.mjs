@@ -33,7 +33,7 @@ test("joining and removal move stable objects without inventing quantities",()=>
 test("regrouping preserves quantity and both operations end with mathematically correct boards",()=>{
   assert.deepEqual(totals(demo("tambah-lagi",1)),[[15,0],[5,10],[5,10]]);
   assert.deepEqual(totals(demo("tolak-lagi",1)),[[40,2],[30,10,2],[30,12]]);
-  assert.deepEqual(totals(demo("tambah-mudah",2)).at(-1),[30,7]);
+  assert.deepEqual(totals(demo("tambah-mudah",2)),[[24,13],[20,10,7],[30,7],[30,7]]);
   assert.deepEqual(totals(demo("tolak-mudah",2)).at(-1),[20,3]);
   assert.deepEqual(totals(demo("tambah-lagi",2)).at(-1),[30,5]);
   assert.deepEqual(totals(demo("tolak-lagi",2)).at(-1),[30,5]);
