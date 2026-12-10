@@ -1,0 +1,86 @@
+import React, { useEffect, useState } from "react";
+import { ArrowLeft, ArrowRight, Pause, Play, RotateCcw } from "lucide-react";
+
+const stepButton="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-[#B6D1BE] bg-white px-3 font-bold text-[#1A4D38] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E6845] disabled:opacity-45";
+
+function Tiles({step}) {
+  const {groups,pairs,unpaired}=step;
+  const tiles=groups.flatMap((g,row)=>g.tokens.map((token,i)=>({token,row,i})));
+  return <svg viewBox={"0 0 468 "+(groups.length*64+4)} className="block w-full" role="img"
+    aria-label={groups.map(g=>g.label+": "+g.total).join(". ")}>
+    {groups.map((g,i)=><g key={i}>
+      <rect x="3" y={5+i*64} width="462" height="57" rx="11" fill={i%2===0?"#E5F2E7":"#FFF0D0"}/>
+      <text x="14" y={22+i*64} fontSize="13" fontWeight="700" fill="#164531">{g.label}</text>
+      <text x="452" y={22+i*64} textAnchor="end" fontSize="15" fontWeight="800" fill="#164531">{g.total}</text>
+    </g>)}
+    {typeof pairs==="number"&&Array.from({length:pairs},(_,i)=><line key={i} x1={25+i*28} x2={25+i*28} y1="53" y2="95" stroke="#17734F" strokeWidth="3" strokeDasharray="4 4"/>)}
+    {tiles.map(({token,row,i})=><g key={token.id} style={{transform:"translate("+(25+i*28)+"px,"+(43+row*64)+"px)"}}
+      className="motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out">
+      {token.value===10?<><rect x="-12" y="-12" width="24" height="24" rx="5" fill="#23694A"/>
+        <text y="4" textAnchor="middle" fontSize="12" fill="white" fontWeight="800">10</text></>:
+        <>{unpaired&&row===0&&i>=pairs&&<circle r="13" fill="#FFE092" stroke="#6B4717"/>}
+          <text y="7" textAnchor="middle" fontSize="19">{token.icon}</text></>}
+    </g>)}
+  </svg>;
+}
+
+function JumpPath({step}) {
+  const {path,at}=step;
+  const backwards=path[1]<path[0];
+  const displayed=backwards?[...path].reverse():path;
+  const xp=(n)=>42+(384/(displayed.length-1))*displayed.indexOf(n);
+  const uneven=new Set(path.slice(1).map((n,i)=>Math.abs(n-path[i]))).size>1;
+  return <div>
+    <svg viewBox="0 0 468 125" className="block w-full" role="img" aria-label={"Mula pada "+path[0]+". Kini di "+path[at]}>
+      <path d="M42 79H426" stroke="#668774" strokeWidth="3" strokeLinecap="round"/>
+      {displayed.map(n=><g key={n}><circle cx={xp(n)} cy="79" r="4" fill="#125A3B"/>
+        <text x={xp(n)} y="108" textAnchor="middle" fontSize="18" fill="#1A4D38" fontWeight="700">{n}</text></g>)}
+      {path.slice(1,at+1).map((n,i)=>{
+        const from=xp(path[i]), end=xp(n), mid=(from+end)/2, dir=backwards?-1:1;
+        return <g key={n}><path d={"M"+from+" 69 Q"+mid+" 19 "+(end-dir*5)+" 66"} fill="none" stroke="#2C7D55" strokeWidth="3"/>
+          <path d={"M"+(end-dir*14)+" 63 L"+(end-dir*4)+" 68 L"+(end-dir*6)+" 58"} fill="#2C7D55"/>
+          <text x={mid} y="40" textAnchor="middle" fontSize="15" fill="#1A4D38" fontWeight="700">{Math.abs(n-path[i])}</text></g>;
+      })}
+      <g style={{transform:"translate("+xp(path[at])+"px, 0px)"}} className="motion-safe:transition-transform motion-safe:duration-500">
+        <circle cy="79" r="13" fill="#1A4D38" stroke="white" strokeWidth="3"/><circle cy="79" r="4" fill="#FFDB78"/>
+      </g>
+    </svg>
+    {uneven&&<p className="text-center text-xs text-[#345745]">Jejak langkah. Jarak pada gambar bukan mengikut skala.</p>}
+  </div>;
+}
+
+export default function AddSubDemonstration({steps,completeVisual}) {
+  const [index,setIndex]=useState(0);
+  const [playing,setPlaying]=useState(false);
+  const last=steps.length-1, step=steps[index];
+  useEffect(()=>{
+    if(!playing||index>=last) return;
+    const timer=window.setTimeout(()=>{
+      setIndex(index+1);
+      if(index+1===last)setPlaying(false);
+    },2450);
+    return ()=>window.clearTimeout(timer);
+  },[playing,index,last]);
+  const go=(i)=>{setPlaying(false);setIndex(i);};
+  return <figure aria-label="Demonstrasi langkah demi langkah" className="my-4 rounded-2xl border border-[#BFD9C4] bg-[#F5FAF3] p-3 sm:p-4">
+    <div className="flex flex-wrap items-baseline justify-between gap-2">
+      <h4 className="font-black">Lihat cara mengira</h4>
+      <p className="text-sm font-bold text-[#335A45]">Langkah {index+1} / {steps.length}</p>
+    </div>
+    <div className="mt-2"><div aria-live="polite" aria-atomic="true">
+      <p className="min-h-[2.75rem] text-base font-bold leading-snug text-[#19472F]">{step.lead}</p>
+      {step.path?<JumpPath step={step}/>:<Tiles step={step}/>}
+      {step.eq&&<p className="mt-2 rounded-lg bg-[#DBEFE0] py-2 text-center text-xl font-black tabular-nums">{step.eq}</p>}
+    </div></div>
+    {index===last&&completeVisual}
+    <div className="mt-3 flex flex-wrap gap-2">
+      <button type="button" className={stepButton+" bg-[#174E37] !text-white"}
+        onClick={()=>{if(playing){setPlaying(false);return;}if(index===last)setIndex(0);setPlaying(true);}}>
+        {playing?<Pause className="size-4" aria-hidden="true"/>:index===last?<RotateCcw className="size-4" aria-hidden="true"/>:<Play className="size-4" aria-hidden="true"/>}
+        {playing?"Jeda":index===last?"Main semula":"Mainkan demonstrasi"}
+      </button>
+      <button type="button" className={stepButton} aria-label="Undur satu langkah" title="Undur satu langkah" disabled={index===0} onClick={()=>go(index-1)}><ArrowLeft className="size-4" aria-hidden="true"/></button>
+      <button type="button" className={stepButton} disabled={index===last} onClick={()=>go(index+1)}>Langkah seterusnya<ArrowRight className="size-4" aria-hidden="true"/></button>
+    </div>
+  </figure>;
+}
