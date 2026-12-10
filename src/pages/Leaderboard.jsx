@@ -1,3 +1,4 @@
+import StudentPortrait from "@/components/avatar/StudentPortrait";
 import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { motion } from "framer-motion";
@@ -11,16 +12,7 @@ const PODIUM_STYLES = [
 ];
 
 function AvatarBubble({ entry, size = "w-14 h-14" }) {
-  if (entry.profile_picture_url) {
-    return (
-      <img src={entry.profile_picture_url} alt={entry.name} className={`${size} rounded-full object-cover border-2 border-white shadow-sm`} />
-    );
-  }
-  return (
-    <div className={`${size} rounded-full bg-amber-50 border border-amber-200 flex items-center justify-center text-xl`}>
-      {entry.avatar_emoji || "🧑"}
-    </div>
-  );
+  return <StudentPortrait profile={entry} className={size + " rounded-full border border-[#D4E2DA] text-xl"} />;
 }
 
 const SCOPES = [

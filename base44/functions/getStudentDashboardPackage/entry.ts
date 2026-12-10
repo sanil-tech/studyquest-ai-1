@@ -137,7 +137,9 @@ export default async function (req: Request): Promise<Response> {
       full_name:
         studentUserRes?.full_name || studentUserRes?.nickname || "Penjelajah",
       username: studentUserRes?.username || "",
-      selected_avatar: studentUserRes?.selected_avatar || "🦧",
+      profile_picture_url: studentUserRes?.profile_picture_url || "",
+      avatar_emoji: studentUserRes?.avatar_emoji || studentUserRes?.selected_avatar || "🦧",
+      selected_avatar: studentUserRes?.selected_avatar || studentUserRes?.avatar_emoji || "🦧",
       selected_creature: studentUserRes?.selected_creature || "otan",
       owned_avatar_items: studentUserRes?.owned_avatar_items || "[]",
       equipped_avatar_items: studentUserRes?.equipped_avatar_items || "{}",

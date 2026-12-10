@@ -1,3 +1,4 @@
+import StudentPortrait from "@/components/avatar/StudentPortrait";
 import React, { useState, useEffect, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Loader2, Check } from "lucide-react";
@@ -5,32 +6,9 @@ import { base44 } from "@/api/base44Client";
 import { useToast } from "@/components/ui/use-toast";
 import { useStudentData } from "@/hooks/useStudentData";
 import { ACHIEVEMENT_TIERS, evaluateAchievements, buildStatsFromData } from "@/lib/achievements";
-import { resolveCssAvatar } from "@/lib/avatarSystem";
 
 function FriendAvatar({ user, size = "w-20 h-20" }) {
-  const cssAvatar = resolveCssAvatar(user?.profile_picture_url) || resolveCssAvatar(user?.avatar_emoji);
-  if (cssAvatar) {
-    return (
-      <div className={`${size} rounded-full bg-gradient-to-br ${cssAvatar.bg} border-4 border-white/80 shadow-md flex items-center justify-center text-4xl shrink-0`}>
-        <span className="select-none">{cssAvatar.emoji}</span>
-      </div>
-    );
-  }
-  if (user?.profile_picture_url) {
-    return (
-      <img
-        src={user.profile_picture_url}
-        alt={user.nickname}
-        referrerPolicy="no-referrer"
-        className={`${size} rounded-full object-cover border-4 border-white/80 shadow-md bg-white shrink-0`}
-      />
-    );
-  }
-  return (
-    <div className={`${size} rounded-full bg-[#EDF4F0] border-4 border-white/80 shadow-md flex items-center justify-center text-4xl shrink-0`}>
-      <span className="select-none">{user?.avatar_emoji || "🧑"}</span>
-    </div>
-  );
+  return <StudentPortrait profile={user} className={size + " rounded-full border border-[#D4E2DA] text-xl"} />;
 }
 
 function StatBox({ icon, label, value }) {

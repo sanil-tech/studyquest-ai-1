@@ -80,8 +80,9 @@ Deno.serve(async (req) => {
       nickname: childUser?.nickname || childUser?.full_name || "Penjelajah",
       full_name: childUser?.full_name || childUser?.nickname || "",
       username: childUser?.username || "",
-      selected_avatar: childUser?.selected_avatar || "🦧",
-      avatar_emoji: childUser?.avatar_emoji || "🦧",
+      profile_picture_url: childUser?.profile_picture_url || "",
+      selected_avatar: childUser?.selected_avatar || childUser?.avatar_emoji || "🦧",
+      avatar_emoji: childUser?.avatar_emoji || childUser?.selected_avatar || "🦧",
       app_role: "student",
       education_level: childUser?.education_level || "",
     };

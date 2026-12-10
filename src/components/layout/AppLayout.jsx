@@ -1,3 +1,5 @@
+import { portraitUpdate, STUDENT_PORTRAIT_CHANGED } from "@/lib/studentPortrait.mjs";
+import { getChildSessionToken } from "@/lib/childSessionToken";
 import StudentPortrait from "@/components/avatar/StudentPortrait";
 import { familyPortal, onPortalRefresh } from "@/lib/familyPortal";
 import React, { useState, useEffect, useRef } from "react";
@@ -169,6 +171,47 @@ export default function AppLayout() {
       navigate(isTeacher ? "/teacher" : "/dashboard", { replace: true });
     }
   }, [user, isParent, isTeacher, isAdmin, isChildMode, location.pathname, navigate]);
+
+  const portraitIdentity = isChildMode ? selectedChildProfile : user;
+  const portraitId = isChildMode || effectiveRole === "student" ? portraitIdentity?.id : null;
+  const [livePortrait, setLivePortrait] = useState(null);
+  useEffect(() => {
+    setLivePortrait(null);
+    if (!portraitId) return;
+    let stopped = false;
+    let sequence = 0;
+    const refresh = async () => {
+      const request = ++sequence;
+      try {
+        const response = await base44.functions.invoke("getStudentDashboardPackage", {
+          student_id: portraitId, child_session_token: getChildSessionToken() || undefined,
+        });
+        const result = response?.data ?? response;
+        const fields = result?.success === true && portraitUpdate(result.user, portraitId);
+        if (!stopped && request === sequence && fields) setLivePortrait({ id: portraitId, fields });
+      } catch { /* retain the last verified identity */ }
+    };
+    function changed(event) {
+      if (event.detail === portraitId) void refresh();
+    }
+    function otherTab(event) {
+      if (event.key !== STUDENT_PORTRAIT_CHANGED) return;
+      try { if (JSON.parse(event.newValue)?.id === portraitId) void refresh(); } catch { /* stale signal */ }
+    }
+    void refresh();
+    const unsubscribe = onPortalRefresh(refresh);
+    window.addEventListener(STUDENT_PORTRAIT_CHANGED, changed);
+    window.addEventListener("storage", otherTab);
+    return () => {
+      stopped = true;
+      unsubscribe();
+      window.removeEventListener(STUDENT_PORTRAIT_CHANGED, changed);
+      window.removeEventListener("storage", otherTab);
+    };
+  }, [portraitId, user?.id]);
+  const portraitProfile = portraitId && livePortrait?.id === portraitId
+    ? { ...portraitIdentity, ...livePortrait.fields, avatar: livePortrait.fields.selected_avatar }
+    : portraitIdentity;
 
   const RenderAvatar = ({ className = "w-9 h-9" }) => (
     <StudentPortrait profile={portraitProfile} placeholder={isChildMode || effectiveRole === "student" ? "🦧" : (displayProfileName || "S").slice(0, 1).toUpperCase()}

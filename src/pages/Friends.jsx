@@ -1,3 +1,4 @@
+import StudentPortrait from "@/components/avatar/StudentPortrait";
 import React, { useState, useEffect, useCallback } from "react";
 import { base44 } from "@/api/base44Client";
 import { motion } from "framer-motion";
@@ -6,32 +7,9 @@ import { useStudentData } from "@/hooks/useStudentData";
 import { useToast } from "@/components/ui/use-toast";
 import { Button } from "@/components/ui/button";
 import FriendProfileModal from "@/components/student/FriendProfileModal";
-import { resolveCssAvatar } from "@/lib/avatarSystem";
 
 function AvatarBubble({ entry, size = "w-12 h-12" }) {
-  const cssAvatar = resolveCssAvatar(entry?.profile_picture_url) || resolveCssAvatar(entry?.avatar_emoji);
-  if (cssAvatar) {
-    return (
-      <div className={`${size} rounded-full bg-gradient-to-br ${cssAvatar.bg} border border-[#D4E2DA] flex items-center justify-center text-xl shrink-0`}>
-        <span className="select-none">{cssAvatar.emoji}</span>
-      </div>
-    );
-  }
-  if (entry?.profile_picture_url) {
-    return (
-      <img
-        src={entry.profile_picture_url}
-        alt={entry.nickname}
-        referrerPolicy="no-referrer"
-        className={`${size} rounded-full object-cover border border-[#D4E2DA] shrink-0 bg-white`}
-      />
-    );
-  }
-  return (
-    <div className={`${size} rounded-full bg-[#EDF4F0] border border-[#D4E2DA] flex items-center justify-center text-xl shrink-0`}>
-      <span className="select-none">{entry?.avatar_emoji || "🧑"}</span>
-    </div>
-  );
+  return <StudentPortrait profile={entry} className={size + " rounded-full border border-[#D4E2DA] text-xl"} />;
 }
 
 export default function Friends() {

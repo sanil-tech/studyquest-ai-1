@@ -1,3 +1,4 @@
+import { notifyStudentPortrait, portraitUpdate } from "@/lib/studentPortrait.mjs";
 import StudentPortrait from "@/components/avatar/StudentPortrait";
 // src/pages/ProfilePage.jsx
 import React, { useState, useEffect, useRef } from "react";
@@ -65,12 +66,15 @@ export default function ProfilePage() {
 
   // Helper: refresh header avatar after any avatar change
   const syncHeaderAvatar = (updatedFields) => {
+    notifyStudentPortrait(user?.id);
     // If parent is in child mode, update the ViewModeContext profile
     if (selectedChildProfile) {
       const childUpdates = {};
       if (updatedFields.profile_picture_url !== undefined) childUpdates.profile_picture_url = updatedFields.profile_picture_url;
       if (updatedFields.avatar_emoji !== undefined || updatedFields.selected_avatar !== undefined) {
-        childUpdates.avatar = updatedFields.selected_avatar || updatedFields.avatar_emoji || selectedChildProfile.avatar;
+        childUpdates.selected_avatar = updatedFields.selected_avatar || updatedFields.avatar_emoji || selectedChildProfile.selected_avatar;
+        childUpdates.avatar_emoji = updatedFields.avatar_emoji || updatedFields.selected_avatar || selectedChildProfile.avatar_emoji;
+        childUpdates.avatar = childUpdates.selected_avatar;
       }
       updateSelectedChildProfile(childUpdates);
     } else {
@@ -147,7 +151,7 @@ export default function ProfilePage() {
           selected_avatar: emoji,
         });
       } else {
-        await base44.auth.updateMe({ avatar_emoji: emoji, profile_picture_url: null });
+        await base44.auth.updateMe({ selected_avatar: emoji, avatar_emoji: emoji, profile_picture_url: null });
       }
       setUser((prev) => ({ ...prev, avatar_emoji: emoji, selected_avatar: emoji, profile_picture_url: null }));
       syncHeaderAvatar({ avatar_emoji: emoji, selected_avatar: emoji, profile_picture_url: null });
@@ -322,11 +326,9 @@ export default function ProfilePage() {
         onUpdate={(saved, kind) => {
           setUser((previous) => ({ ...previous, ...saved }));
           if (kind !== "avatar") return;
-          const avatarFields = {
-            profile_picture_url: saved.profile_picture_url || "",
-            selected_avatar: saved.selected_avatar,
-            avatar_emoji: saved.avatar_emoji || saved.selected_avatar,
-          };
+          const avatarFields = portraitUpdate(saved, user.id);
+          if (!avatarFields) return;
+          notifyStudentPortrait(saved.id);
           if (isChildMode) updateSelectedChildProfile({ ...avatarFields, avatar: saved.selected_avatar });
           else if (childToken && authUser?.id === saved.id) loginAsChild({ ...authUser, ...avatarFields }, childToken);
         }}

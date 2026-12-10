@@ -1,3 +1,4 @@
+import { notifyStudentPortrait, portraitUpdate } from "@/lib/studentPortrait.mjs";
 import StudentPortrait from "@/components/avatar/StudentPortrait";
 // src/pages/ChildProfilePage.jsx
 import React, { useState, useEffect } from "react";
@@ -204,47 +205,31 @@ export default function ChildProfilePage() {
     setEditing(false);
   };
 
-  const handleSaveEmojiAvatar = async (emoji) => {
+  const savePortrait = async (fields, matches, title) => {
+    const id = childUser?.id;
+    if (!id || uploading) return;
     setUploading(true);
     try {
-      const targetId = activeChildId || childUser?.id;
-      await base44.functions.invoke("updateChildProfile", {
-        child_id: targetId,
-        selected_avatar: emoji,
-        clear_profile_picture: true,
-      });
-
-      setChildUser((prev) => ({
-        ...prev,
-        selected_avatar: emoji,
-        avatar_emoji: emoji,
-        profile_picture_url: ""
-      }));
-      toast({ title: "Avatar Ditukar!", description: "Avatar emoji baharu telah disimpan." });
+      const response = await base44.functions.invoke("updateChildProfile", { child_id: id, ...fields });
+      const data = response?.data ?? response;
+      const saved = data?.success === true && portraitUpdate(data.user, id);
+      if (!saved || !matches(saved)) throw new Error("Perubahan belum disahkan.");
+      setChildUser(prev => prev?.id === id ? { ...prev, ...saved } : prev);
+      notifyStudentPortrait(id);
+      toast({ title });
     } catch {
-      toast({ title: "Gagal", description: "Sila cuba lagi.", variant: "destructive" });
-    } finally {
-      setUploading(false);
-    }
+      toast({ title: "Gambar profil belum disimpan.", description: "Cuba lagi.", variant: "destructive" });
+    } finally { setUploading(false); }
   };
 
-  const handleSelectCssAvatar = async (presetId) => {
-    setUploading(true);
-    const cssUrl = `css-avatar:${presetId}`;
-    try {
-      const targetId = activeChildId || childUser?.id;
-      await base44.functions.invoke("updateChildProfile", {
-        child_id: targetId,
-        profile_picture_url: cssUrl,
-      });
-
-      setChildUser((prev) => ({ ...prev, profile_picture_url: cssUrl }));
-      toast({ title: "Avatar Ditukar!", description: "Gaya avatar baharu telah dikemas kini." });
-    } catch {
-      toast({ title: "Gagal", description: "Tidak dapat menukar avatar.", variant: "destructive" });
-    } finally {
-      setUploading(false);
-    }
+  const handleSaveEmojiAvatar = emoji => savePortrait(
+    { selected_avatar: emoji, clear_profile_picture: true },
+    saved => saved.selected_avatar === emoji && !saved.profile_picture_url,
+    "Avatar emoji disimpan."
+  );
+  const handleSelectCssAvatar = presetId => {
+    const value = "css-avatar:" + presetId;
+    return savePortrait({ profile_picture_url: value }, saved => saved.profile_picture_url === value, "Gaya avatar disimpan.");
   };
 
   const handleGuardianPhoto = async (file, remove = false) => {
@@ -263,7 +248,8 @@ export default function ChildProfilePage() {
       const data = response?.data || response;
       if (data?.success !== true || data.user?.id !== childId ||
           (data.user?.profile_picture_url || "") !== photo) throw new Error("Perubahan belum disahkan.");
-      setChildUser((previous) => ({ ...previous, ...data.user }));
+      setChildUser((previous) => previous?.id === childId ? { ...previous, ...data.user } : previous);
+      notifyStudentPortrait(childId);
       toast({ title: remove ? "Foto profil ditanggalkan." : "Foto profil disimpan." });
     } catch {
       toast({ title: "Foto belum dikemas kini. Cuba lagi.", variant: "destructive" });
