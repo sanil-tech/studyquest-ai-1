@@ -51,6 +51,7 @@ export default async function (req: Request): Promise<Response> {
       recommendationsRes,
       quizAttemptsRes,
       studySessionsRes,
+      completedLessonsRes,
     ] = await Promise.all([
       db.entities.User.get(studentId).catch(() => null),
       db.entities.Progress.filter({ student_id: studentId }).catch(() => []),
@@ -75,7 +76,18 @@ export default async function (req: Request): Promise<Response> {
         "-created_date",
         10
       ).catch(() => []),
+      db.entities.LessonProgress.filter(
+        { student_id: studentId, completion_status: "completed" },
+        "-completed_at",
+        8
+      ).catch(() => []),
     ]);
+
+    // Expose only the timestamp and display label, not checkpoint or reward internals.
+    const completedLessons = await Promise.all((completedLessonsRes || []).map(async (row: any) => {
+      const lesson = row.lesson_id ? await db.entities.Lesson.get(row.lesson_id).catch(() => null) : null;
+      return { id: row.id, lesson_id: row.lesson_id, title: lesson?.topic_name, completed_at: row.completed_at };
+    }));
 
     // 2. Resolve or Initialize Progress & Wallet
     const progress = (progressRes && progressRes[0]) || {
@@ -167,6 +179,7 @@ export default async function (req: Request): Promise<Response> {
       activeRecommendation,
       quizAttempts: quizAttemptsRes || [],
       studySessions: studySessionsRes || [],
+      completedLessons,
       kssrSummary: {
         total_skills: totalSkills,
         mastered_count: masteredCount,
