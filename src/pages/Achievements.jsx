@@ -2,6 +2,7 @@ import React, { useState, useMemo } from "react";
 import { motion } from "framer-motion";
 import { Loader2, Check, Award } from "lucide-react";
 import { useStudentData } from "@/hooks/useStudentData";
+import { FIRST_MISSION_BADGE } from "../../base44/shared/firstMissionBadge.mjs";
 import { ACHIEVEMENT_CATEGORIES, ACHIEVEMENT_TIERS, evaluateAchievements, buildStatsFromData } from "@/lib/achievements";
 
 function AchievementCard({ achievement, index }) {
@@ -71,7 +72,7 @@ export default function Achievements() {
 
   const earnedCount = evaluated.filter((a) => a.earned).length;
   const filtered = filter === "all" ? evaluated : evaluated.filter((a) => a.category === filter);
-  const progressPct = evaluated.length > 0 ? Math.round((earnedCount / evaluated.length) * 100) : 0;
+  const firstMission = evaluated.find((a) => a.id === FIRST_MISSION_BADGE.id);
 
   if (loading) {
     return (
@@ -105,28 +106,17 @@ export default function Achievements() {
       >
         <div className="flex items-center justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold text-[#FBBF24] uppercase tracking-wider">
-              Lencana Diperoleh
+            <p className="text-sm font-semibold text-[#FFE298]">
+              {earnedCount ? `${earnedCount} lencana diperoleh` : "Misi pertama kamu"}
             </p>
-            <p className="font-heading text-4xl font-bold mt-1 tabular-metric">
-              {earnedCount}{" "}
-              <span className="text-xl font-semibold text-[#C7DCD2]">/ {evaluated.length}</span>
-            </p>
-            <p className="text-xs text-[#D6E5DD] mt-1 tabular-metric">
-              {progressPct}% koleksi lengkap
+            <p className="mt-1 font-heading text-2xl font-extrabold">{FIRST_MISSION_BADGE.name}</p>
+            <p className="mt-1 text-sm text-[#E6F3EC]">
+              {firstMission?.earned ? "Misi pertama selesai. Lencana sudah dalam koleksi!" : "Tamatkan satu misi untuk dapatkan lencana ini."}
             </p>
           </div>
           <div className="w-16 h-16 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center text-4xl shrink-0">
             {earnedCount >= 60 ? "🗿" : earnedCount >= 40 ? "👑" : earnedCount >= 20 ? "🏆" : earnedCount >= 10 ? "🌟" : earnedCount >= 5 ? "⭐" : earnedCount >= 1 ? "🌱" : "🌰"}
           </div>
-        </div>
-        <div className="mt-4 h-2.5 bg-white/15 rounded-full overflow-hidden">
-          <motion.div
-            initial={{ width: 0 }}
-            animate={{ width: `${progressPct}%` }}
-            transition={{ duration: 0.7, ease: "easeOut" }}
-            className="h-full bg-[#FBBF24] rounded-full"
-          />
         </div>
       </motion.div>
 

@@ -22,7 +22,7 @@ test("four answers are insufficient; five verified answers earn 15 XP and 5 coin
  assert.equal(correctNumberCore("order",a),true);
  const done=await f.finish();
  assert.deepEqual(done.reward,{status:"awarded",xp:15,coins:5});
- assert.deepEqual(done.celebration,{receipt:f.rows.CoinTransaction[0].id,xpBefore:0,xpAfter:15,coinsBefore:0,coinsAfter:5});
+ assert.deepEqual(done.celebration,{receipt:f.rows.CoinTransaction[0].id,xpBefore:0,xpAfter:15,coinsBefore:0,coinsAfter:5,badge:"first_mission"});
  assert.deepEqual(f.totals(),[15,5,1]);
  assert.equal(f.rows.CoinTransaction[0].reference_id,"subtopic-core:"+f.rows.LessonProgress[0].id);
 });
@@ -89,4 +89,24 @@ test("five bonus answers pay five coins once, only after core completion",async(
  assert.notEqual(f.rows.CoinTransaction[0].reference_id,f.rows.CoinTransaction[1].reference_id);
  assert.equal((await f.bonus("L1","P2")).status,"core_required");
  assert.deepEqual(f.totals(),[15,10,2]);
+});
+
+
+test("lencana pertama tidak bergantung pada XP atau ulang misi, dan kekal selepas rekod misi dipadam", async()=>{
+ const f=fixture();
+ f.rows.Progress.push({id:"old-xp",student_id:"P1",total_xp:450,level:3});
+ const first=await f.finish("L1");
+ assert.equal(first.celebration.badge,"first_mission");
+ assert.equal(f.rows.Progress[0].first_mission_completed,true);
+ assert.equal((await f.finish("L1")).celebration,undefined);
+ f.rows.LessonProgress.length=0;
+ assert.equal((await f.finish("L2")).celebration.badge,undefined);
+});
+
+test("rekod misi terdahulu tidak mencetuskan sambutan lencana baru", async()=>{
+ const f=fixture();
+ f.rows.LessonProgress.push({id:"old",student_id:"P1",lesson_id:"history",completion_status:"completed"});
+ const next=await f.finish("L2");
+ assert.equal(next.celebration.badge,undefined);
+ assert.equal(f.rows.Progress[0].first_mission_completed,true);
 });

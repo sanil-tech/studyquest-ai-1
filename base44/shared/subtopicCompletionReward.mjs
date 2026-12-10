@@ -1,3 +1,5 @@
+import { FIRST_MISSION_BADGE, hasFirstMissionBadge } from "./firstMissionBadge.mjs";
+
 export const SUBTOPIC_CORE_REWARD = Object.freeze({ xp: 15, coins: 5 });
 
 const lockByPupil = new Map();
@@ -29,12 +31,14 @@ export async function finishValidatedSubtopic({ db, studentId, lessonId, sp, tit
     }
 
     // Never assume transient reads returned zero. Read balances before changing them.
-    const [wallets, progresses] = await Promise.all([
+    const [wallets, progresses, pastCompletions] = await Promise.all([
       db.Wallet.filter({ student_id: studentId }),
       db.Progress.filter({ student_id: studentId }),
+      db.LessonProgress.filter({ student_id: studentId, completion_status: "completed" }, "completed_at", 1).catch(() => null),
     ]);
     if (wallets.length > 1 || progresses.length > 1) throw new Error("Rekod ganjaran tidak tunggal.");
 
+    const firstMission = Array.isArray(pastCompletions) && !hasFirstMissionBadge(progresses[0], pastCompletions);
     const patch = {
       completion_status: "completed",
       completed_at: new Date().toISOString(),
@@ -54,9 +58,10 @@ export async function finishValidatedSubtopic({ db, studentId, lessonId, sp, tit
       const oldXp = progresses[0];
       const total_xp = Number(oldXp?.total_xp || 0) + xp;
       const level = Math.max(oldXp?.level || 1, Math.floor(total_xp / 200) + 1);
+      const xpPatch = { total_xp, level, first_mission_completed: true };
       const xpRow = oldXp
-        ? await db.Progress.update(oldXp.id, { total_xp, level })
-        : await db.Progress.create({ student_id: studentId, total_xp, level });
+        ? await db.Progress.update(oldXp.id, xpPatch)
+        : await db.Progress.create({ student_id: studentId, ...xpPatch });
       if (!xpRow?.id) throw new Error("XP belum disahkan.");
 
       const oldWallet = wallets[0];
@@ -75,7 +80,7 @@ export async function finishValidatedSubtopic({ db, studentId, lessonId, sp, tit
       if (done?.completion_reward_state !== "settled") throw new Error("Status ganjaran belum disahkan.");
       return {
         success: true, completed: true, reward: { status: "awarded", xp, coins },
-        celebration: { receipt: ledger.id, xpBefore: total_xp-xp, xpAfter: total_xp, coinsBefore: balance-coins, coinsAfter: balance },
+        celebration: { receipt: ledger.id, xpBefore: total_xp-xp, xpAfter: total_xp, coinsBefore: balance-coins, coinsAfter: balance, ...(firstMission ? { badge: FIRST_MISSION_BADGE.id } : {}) },
       };
     } catch {
       // A timeout may follow a successful write. Don't credit again without reconciling.

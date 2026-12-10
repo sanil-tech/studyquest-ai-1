@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { ArrowLeft, Coins, Sparkles } from "lucide-react";
+import { ArrowLeft, Coins, Sparkles, Award } from "lucide-react";
 import suku from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
 import { getCreatureStageProgress } from "@/lib/avatarSystem";
 import { rewardPresentation } from "@/lib/subtopicRewardPresentation.mjs";
@@ -7,6 +7,7 @@ import { getTeacherVoiceState, subscribeTeacherVoice } from "@/lib/teacherVoice"
 import {waitForRewardSound} from "@/lib/subtopicRewardSound.mjs";
 import coinSound from "@/assets/audio/studyquest-syiling-ting.wav";
 import hatchSound from "@/assets/audio/studyquest-numerix-menetas.wav";
+import { FIRST_MISSION_BADGE } from "../../../base44/shared/firstMissionBadge.mjs";
 import "./subtopicRewardNotice.css";
 
 const seen=new Set(), playedSounds=new Set();
@@ -115,6 +116,18 @@ function NewAward({reward,onMap,receipt,audioEnabled}) {
       </div>
       <div className="sq-celebrate-chip"><Sparkles size={22} aria-hidden="true"/><strong>+{reward.xp} XP</strong></div>
     </div>
+    {receipt?.badge === FIRST_MISSION_BADGE.id && (
+      <div role="status" className="flex items-center gap-3 rounded-2xl border border-[#EAD29A] bg-[#FFF7E0] p-3 text-[#533609] sm:p-4">
+        <div className="grid size-12 shrink-0 place-items-center rounded-full border-2 border-[#D2A84D] bg-[#FFE7A8]">
+          <Award aria-hidden="true" className="size-7" />
+        </div>
+        <div>
+          <p className="text-sm font-bold">Lencana baharu!</p>
+          <p className="font-heading text-lg font-extrabold">{FIRST_MISSION_BADGE.name}</p>
+          <p className="text-sm">Kamu tamat misi pertama. Lencana ini ada dalam koleksi kamu.</p>
+        </div>
+      </div>
+    )}
     {receipt&&<Companion receipt={receipt} motion={motion}/>}
     <MapAction onMap={onMap}/>
   </section>;

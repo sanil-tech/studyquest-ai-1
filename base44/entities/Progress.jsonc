@@ -10,6 +10,10 @@
       "type": "number",
       "default": 0
     },
+    "first_mission_completed": {
+      "type": "boolean",
+      "description": "Sticky marker set by verified mission completion, independent of XP."
+    },
     "level": {
       "type": "number",
       "default": 1

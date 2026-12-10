@@ -1,5 +1,6 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.40';
 import { verifyStudentAccess } from '../../shared/authGuard.ts';
+import { hasFirstMissionBadge } from '../../shared/firstMissionBadge.mjs';
 
 export default async function(req: Request): Promise<Response> {
   try {
@@ -22,7 +23,7 @@ export default async function(req: Request): Promise<Response> {
     }
 
     // Fetch all student data in parallel using Service Role (after authorization check)
-    const [childUser, progressRes, walletRes, transactionsRes, quizRes, rewardRequestsRes, parentRelsRes] = await Promise.all([
+    const [childUser, progressRes, walletRes, transactionsRes, quizRes, rewardRequestsRes, parentRelsRes, firstMissionRows] = await Promise.all([
       db.entities.User.get(studentId).catch(() => null),
       db.entities.Progress.filter({ student_id: studentId }).catch(() => []),
       db.entities.Wallet.filter({ student_id: studentId }).catch(() => []),
@@ -30,6 +31,7 @@ export default async function(req: Request): Promise<Response> {
       db.entities.QuizAttempt.filter({ student_id: studentId }, "-created_date", 50).catch(() => []),
       db.entities.RewardRequest.filter({ student_id: studentId }, "-created_date", 20).catch(() => []),
       db.entities.ParentChildRelationship.filter({ child_id: studentId, status: "active" }).catch(() => []),
+      db.entities.LessonProgress.filter({ student_id: studentId, completion_status: "completed" }, "completed_at", 1).catch(() => []),
     ]);
 
     const progress = (progressRes && progressRes[0]) || { total_xp: 0, streak_days: 0, level: 1 };
@@ -77,6 +79,7 @@ export default async function(req: Request): Promise<Response> {
       wallet,
       transactions,
       quizAttempts,
+      firstMissionCompleted: hasFirstMissionBadge(progress, firstMissionRows),
       rewardRequests,
       rewards,
       parentId,

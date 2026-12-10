@@ -1,3 +1,5 @@
+import { FIRST_MISSION_BADGE } from "../../base44/shared/firstMissionBadge.mjs";
+
 // Achievement badge definitions for StudyQuest
 // Expanded system covering the full 6-to-17 year learning journey.
 // Each achievement has a tier for visual rarity:
@@ -28,8 +30,9 @@ export const ACHIEVEMENT_CATEGORIES = [
 ];
 
 export const ACHIEVEMENTS = [
+  { ...FIRST_MISSION_BADGE, category: 'lessons', tier: 'bronze', requirement: { type: 'first_mission', value: 1 } },
   // ═══════════════ XP MILESTONES (10) ═══════════════
-  { id: 'xp_100',      category: 'xp', tier: 'bronze',   name: 'Langkah Pertama',   description: 'Kumpul 100 XP',          icon: '🌱',  requirement: { type: 'total_xp', value: 100 } },
+  { id: 'xp_100',      category: 'xp', tier: 'bronze',   name: 'Bekal Pengembara',  description: 'Kumpul 100 XP',          icon: '🌱',  requirement: { type: 'total_xp', value: 100 } },
   { id: 'xp_500',      category: 'xp', tier: 'bronze',   name: 'Penjelajah Aktif',  description: 'Kumpul 500 XP',          icon: '⭐',  requirement: { type: 'total_xp', value: 500 } },
   { id: 'xp_1000',     category: 'xp', tier: 'silver',   name: 'Bintang Meningkat', description: 'Kumpul 1,000 XP',        icon: '🌟',  requirement: { type: 'total_xp', value: 1000 } },
   { id: 'xp_2500',     category: 'xp', tier: 'silver',   name: 'Cahaya Gemilang',   description: 'Kumpul 2,500 XP',         icon: '💫',  requirement: { type: 'total_xp', value: 2500 } },
@@ -186,6 +189,7 @@ export function buildStatsFromData(data) {
   });
 
   return {
+    first_mission: data?.firstMissionCompleted === true ? 1 : 0,
     total_xp: progress.total_xp || 0,
     level: progress.level || 1,
     streak_days: progress.streak_days || 0,
