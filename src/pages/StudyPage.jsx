@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useMemo, useRef } from "react";
 import { base44 } from "@/api/base44Client";
 import { useParams, useSearchParams, Link } from "react-router-dom";
+import { NUMBER_LESSON_TOTAL, numberLiveCatalog } from "@/lib/numberLiveCatalog.mjs";
+import { NUMBER_PRODUCTION_TOPIC } from "../../base44/shared/reviewedNumberRelease.mjs";
 import { matchingMissionMapChapter } from "@/lib/missionMapNavigation.mjs";
 import { matchesEducationLevel, getStudentEducationLevel } from "@/lib/childUtils";
 import { useStudentData } from "@/hooks/useStudentData";
@@ -156,6 +158,10 @@ export default function StudyPage() {
       map[les.topic_id].push(les);
     });
     Object.keys(map).forEach((tid) => {
+      if (tid === NUMBER_PRODUCTION_TOPIC && map[tid].some(les => les.topic_name !== "Nombor hingga 100")) {
+        map[tid] = numberLiveCatalog(map[tid]);
+        return;
+      }
       map[tid].sort((a, b) =>
         String(a.sp_code || a.topic_name || "").localeCompare(
           String(b.sp_code || b.topic_name || ""),
@@ -529,7 +535,9 @@ export default function StudyPage() {
                         <p className="text-xs text-[#647971] mt-0.5">
                           {topic.form_level || studentLevelDisplay} · {selectedSubject.name} ·{" "}
                           <span className="font-semibold text-[#133E30]">
-                            {topicLessons.length} subtopik diterbitkan
+                            {topic.id === NUMBER_PRODUCTION_TOPIC
+                              ? `${topicLessons.length} daripada ${NUMBER_LESSON_TOTAL} subtopik tersedia`
+                              : `${topicLessons.length} subtopik diterbitkan`}
                           </span>
                         </p>
                       </div>
