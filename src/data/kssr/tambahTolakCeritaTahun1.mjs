@@ -7,7 +7,7 @@ export const ADD_SUB_STORIES = {
     "closing": "Aina letak kad bertulis 5 di hadapan pinggan. Adam bawa pinggan itu kepada tetamu. Terima kasih kerana membantu Suku!",
     "bridge": "Mula-mula, lihat dua kumpulan strawberi.",
     "openingAlt": "Aina dan Adam tiba di meja buah. Suku memegang label yang masih kosong.",
-    "closingAlt": "Adam membawa hidangan kepada tetamu di meja buah."
+    "closingAlt": "Aina meletakkan kad berangka 5. Adam membawa pinggan kepada tetamu."
   },
   "tambah-cepat": {
     "title": "Tempat Berhenti Adam",

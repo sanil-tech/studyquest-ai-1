@@ -2,7 +2,7 @@
 export const ADD_SUB_STORY_MEDIA = {
   "kenali-tambah": {
     "opening": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/ece16ff489e6d94a66b715e8bf2c9efc_kenali-tambah-pembuka.webp",
-    "closing": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/f31e338930148e197547728cfaa71150_kenali-tambah-penutup.webp"
+    "closing": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/8e458c48cacf3c1386ad90338dc1aa6e_Kenali-Tambah-Penutup-Label-5.webp"
   },
   "tambah-cepat": {
     "opening": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/8935e216ca74514a16e606c305e3eaba_tambah-cepat-pembuka.webp",

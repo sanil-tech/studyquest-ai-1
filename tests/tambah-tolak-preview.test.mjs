@@ -23,6 +23,9 @@ test("all twelve admin-preview pages render their own Misi and five stops",async
   assert.ok(memory.includes("Kad 2 daripada 5") || /Kad<!-- --> 2|Kad <!-- -->2/.test(memory));
   assert.ok(memory.includes("Simbol dua garis mendatar")&&memory.includes("Apakah maksud tanda ini?"));
   assert.ok(!memory.includes("Nilai di sebelah kiri sama dengan nilai di sebelah kanan."),"answer not rendered before reveal");
+  const ending=mod.exports.render("/admin/content-studio/tambah-dan-tolak?misi=kenali-tambah&hentian=pengukuhan&paparan=penutup");
+  assert.ok(ending.includes("Misi Berjaya")&&ending.includes("Kenali-Tambah-Penutup-Label-5.webp"));
+  assert.ok(ending.includes("Aina meletakkan kad berangka 5"));
   const equal=mod.exports.render("/admin/content-studio/tambah-dan-tolak?misi=kenali-tambah&hentian=pengukuhan&soalan=4");
   assert.ok(equal.includes('data-question-diagram="symbol-gap"'));
   assert.ok(equal.includes("Kotak tanda belum diisi")&&equal.includes("4 + 1"));

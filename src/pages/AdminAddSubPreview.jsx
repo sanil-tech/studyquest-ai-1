@@ -223,7 +223,7 @@ export default function AdminAddSubPreview() {
   });
   const [correct,setCorrect]=useState(false);
   const [bonus,setBonus]=useState(()=>params.get("hentian")==="pengukuhan"&&params.get("bonus")==="1");
-  const [complete,setComplete]=useState(false);
+  const [complete,setComplete]=useState(()=>params.get("hentian")==="pengukuhan"&&params.get("paparan")==="penutup"&&params.get("bonus")!=="1");
   const [audioMessage,setAudioMessage]=useState("");
   const [memoryAudio,setMemoryAudio]=useState(false);
   function start(id) {
