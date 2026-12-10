@@ -41,7 +41,7 @@ const notes=[
 {
  id:"kenali-tambah", title:"Kenali Tambah", pages:"56–59", dskp:["2.1.1","2.1.2","2.1.3"], alignment:["2.1.1","2.1.2"],
  place:"Meja buah", mission:"Suku mahu menulis label untuk satu pinggan. Aina bawa tiga strawberi. Adam bawa dua lagi. Bantu Suku cari jumlah strawberi.",
- art:"Aina dan Adam di meja kayu dengan pinggan dan papan label kosong. Jangan papar buah dalam ilustrasi cerita; bilangan buah dilukis berasingan.",
+ art:"Pembuka: tiga strawberi jelas di pinggan Aina dan dua di dulang Adam, dengan kad kosong. Penutup: lima strawberi jelas di satu pinggan dan kad berangka 5.",
  worked:[
   W("Bilang dua kumpulan","Bilang strawberi Aina: satu, dua, tiga. Sekarang bilang strawberi Adam: satu, dua.",V("groups",[3,2],"🍓")),
   W("Satukan strawberi","Alihkan strawberi Adam ke pinggan Aina. Bilang semuanya: satu, dua, tiga, empat, lima.",V("join",[3,2],"🍓")),

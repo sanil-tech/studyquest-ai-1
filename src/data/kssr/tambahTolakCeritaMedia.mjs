@@ -1,8 +1,8 @@
 /** One unique preview illustration per opening and per ending. */
 export const ADD_SUB_STORY_MEDIA = {
   "kenali-tambah": {
-    "opening": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/ece16ff489e6d94a66b715e8bf2c9efc_kenali-tambah-pembuka.webp",
-    "closing": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/8e458c48cacf3c1386ad90338dc1aa6e_Kenali-Tambah-Penutup-Label-5.webp"
+    "opening": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/07a8187dc536ac97bdfa6d0e62393624_Kenali-Tambah-Pembuka-Tiga-dan-Dua.webp",
+    "closing": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/8716de0b99747105951d1fc49a22bb7b_Kenali-Tambah-Penutup-Lima-Strawberi.webp"
   },
   "tambah-cepat": {
     "opening": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/8935e216ca74514a16e606c305e3eaba_tambah-cepat-pembuka.webp",
