@@ -85,8 +85,8 @@ export default function ParentDashboard() {
         if (result?.success !== true || result.user?.id !== currentId) throw new Error("report unavailable");
         const activity = studentStudyHistory({
           completions: Array.isArray(result.completedLessons) ? result.completedLessons : [],
-          sessions: Array.isArray(result.recentSessions) ? result.recentSessions : [],
-          quizzes: Array.isArray(result.recentQuizAttempts) ? result.recentQuizAttempts : [],
+          sessions: Array.isArray(result.studySessions) ? result.studySessions : [],
+          quizzes: Array.isArray(result.quizAttempts) ? result.quizAttempts : [],
         });
         if (!stopped) setPreview({ id: currentId, state: "ready", recent: activity[0] });
       })

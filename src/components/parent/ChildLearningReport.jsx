@@ -1,13 +1,19 @@
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { base44 } from "@/api/base44Client";
 import DiagnosticReportCard from "@/components/parent/DiagnosticReportCard";
 import KSSRMasteryMap from "@/components/student/KSSRMasteryMap";
 
-export default function ChildLearningReport({ childId, childName }) {
+export default function ChildLearningReport({ childId, childName, autoOpen = false }) {
   const [report, setReport] = useState(null);
   const [status, setStatus] = useState("idle");
+  const [expanded, setExpanded] = useState(autoOpen);
+  const loadingRef = useRef(false);
+  useEffect(() => {
+    if (autoOpen) setExpanded(true);
+  }, [autoOpen]);
   const loadReport = async () => {
-    if (status === "pending" || status === "ready") return;
+    if (loadingRef.current || status === "ready") return;
+    loadingRef.current = true;
     setStatus("pending");
     try {
       const { data } = await base44.functions.invoke("getStudentDashboardPackage", { student_id: childId });
@@ -16,11 +22,16 @@ export default function ChildLearningReport({ childId, childName }) {
       setStatus("ready");
     } catch {
       setStatus("error");
+    } finally {
+      loadingRef.current = false;
     }
   };
+  useEffect(() => {
+    if (expanded && status === "idle") void loadReport();
+  }, [expanded, status]);
   return (
-    <details className="rounded-2xl border border-[#DEE3D8] bg-white p-4 sm:p-6"
-      onToggle={(event) => { if (event.currentTarget.open && status === "idle") loadReport(); }}>
+    <details open={expanded} className="rounded-2xl border border-[#DEE3D8] bg-white p-4 sm:p-6"
+      onToggle={event => setExpanded(event.currentTarget.open)}>
       <summary className="min-h-11 cursor-pointer rounded-lg py-2 font-heading text-lg font-bold text-[#10261F]">
         Laporan Pembelajaran Anak
       </summary>

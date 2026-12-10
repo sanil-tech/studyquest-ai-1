@@ -525,7 +525,7 @@ export default function ChildProfilePage() {
 
       {routeChildId && activeChildId && (
         <section id="laporan" className="scroll-mt-24" aria-label="Laporan pembelajaran anak">
-          <ChildLearningReport key={activeChildId} childId={activeChildId} childName={childDisplayName} />
+          <ChildLearningReport key={activeChildId} childId={activeChildId} childName={childDisplayName} autoOpen={hash === "#laporan"} />
         </section>
       )}
 
