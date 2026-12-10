@@ -74,32 +74,37 @@ export default function MissionCard({
   }
 
   const displayName = user?.nickname || user?.full_name?.trim().split(/\s+/)[0];
+  const teen = /^tingkatan\b/i.test(String(user?.education_level || user?.school_year || "").trim());
   return (
-    <section aria-labelledby="student-mission-title" className="relative isolate overflow-hidden rounded-3xl border border-[#204C3C] bg-[#102E24] text-white">
+    <section aria-labelledby="student-mission-title"
+      className="relative isolate overflow-hidden rounded-[1.65rem] border border-[#2D5649] bg-[#102D28] text-white shadow-sm">
       {!imgFailed && (
         <img src={bannerQuestArt} alt="" onError={() => setImgFailed(true)}
-          className="absolute inset-0 -z-20 h-full w-full object-cover object-right opacity-40" />
+          className="absolute inset-0 -z-30 h-full w-full object-cover object-right opacity-35" />
       )}
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-[#0C241C] via-[#0C241C]/95 to-[#0C241C]/65" />
-      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-4 p-5 sm:gap-x-8 sm:p-8 lg:px-10">
-        <div className="min-w-0">
-          <p className="mb-1 text-sm font-semibold text-[#FFE08A]">Suku Penyu</p>
-          <h1 id="student-mission-title" className="break-words font-heading text-2xl font-extrabold leading-tight sm:text-4xl">
+      <div aria-hidden="true" className="absolute inset-0 -z-20 bg-[linear-gradient(110deg,#0d2822_12%,rgba(13,40,34,.94)_45%,rgba(11,34,28,.55))]" />
+      <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#FFE19F]/70 to-transparent" />
+      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-4 px-4 py-4 min-[380px]:px-5 sm:gap-x-8 sm:px-8 sm:py-7 lg:px-10">
+        <div className="min-w-0 space-y-1.5">
+          <p className="flex items-center gap-1.5 font-heading text-xs font-extrabold tracking-wide text-[#FFE29B] sm:text-sm">
+            <Compass aria-hidden="true" className="size-4 shrink-0" /> Peta Pengembaraan
+          </p>
+          <h1 id="student-mission-title" className="break-words font-heading text-[clamp(1.4rem,6vw,2.65rem)] font-extrabold leading-tight tracking-tight">
             {displayName ? `Hai, ${displayName}!` : "Hai, penjelajah!"}
           </h1>
-          <p className="mt-2 max-w-md text-sm leading-snug text-[#E3EFE8] sm:text-lg">
-            Jom pilih misi di peta belajar.
+          <p className="max-w-sm text-sm leading-snug text-[#E3EFE8] sm:text-base">
+            {teen ? "Pilih satu misi dan belajar ikut rentak kamu." : "Jom teroka peta bersama Suku Penyu."}
           </p>
         </div>
-        <img src={sukuPortrait} alt="Suku Penyu, pemandu misi"
-          className="size-20 rounded-2xl border-2 border-[#FFE08A]/80 bg-[#1E4A3A] object-cover shadow-lg sm:row-span-2 sm:size-32 lg:size-36" />
-        <button
-          type="button"
-          onClick={onStart}
-          className="col-span-2 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#FBBF24] px-5 py-2.5 text-base font-extrabold text-[#10261F] hover:bg-[#FCD34D] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:col-span-1 sm:w-fit"
-        >
+        <div className="relative isolate sm:row-span-2">
+          <div aria-hidden="true" className="absolute -inset-1.5 -z-10 rounded-[2rem] border border-[#F3CD78]/30 sm:-inset-2" />
+          <img src={sukuPortrait} alt="Suku Penyu, pemandu misi" width="144" height="144"
+            className="size-[4.5rem] rounded-[1.35rem] border border-[#F3CD78] bg-[#1E4A3A] object-cover shadow-lg min-[380px]:size-[5.5rem] sm:size-32 lg:size-36" />
+        </div>
+        <button type="button" onClick={onStart}
+          className="col-span-2 inline-flex min-h-12 w-full items-center gap-2.5 rounded-xl bg-[#FFCA49] px-4 py-2.5 text-base font-extrabold text-[#232215] shadow-[inset_0_1px_0_#FFE79D] hover:bg-[#FFDA73] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:col-span-1 sm:min-w-[12rem] sm:w-fit">
           <Play aria-hidden="true" className="size-4 fill-current" />
-          Mula Misi
+          <span className="grow text-center sm:text-left">Mula Misi</span>
           <ArrowRight aria-hidden="true" className="size-4" />
         </button>
       </div>
