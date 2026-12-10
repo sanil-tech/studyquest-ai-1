@@ -1,485 +1,160 @@
-// src/pages/MyChildrenPage.jsx
-import React, { useState, useEffect } from "react";
+import React, { useCallback, useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { ArrowUpRight, BookOpen, Clock, Coins, KeyRound, Loader2, Settings2, Trash2, UserMinus, UserPlus, Users } from "lucide-react";
 import { base44 } from "@/api/base44Client";
-import { 
-  Users, Flame, Clock, Coins, BarChart3, Zap, Loader2, 
-  Edit3, Trash2, Key, GraduationCap, UserCheck, UserPlus, UserMinus
-} from "lucide-react";
-import moment from "moment";
-import { useNavigate } from "react-router-dom";
-import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Progress as ProgressBar } from "@/components/ui/progress";
 import { Button } from "@/components/ui/button";
-import {
-  AlertDialog,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from "@/components/ui/alert-dialog";
+import { AlertDialog, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
 import { useToast } from "@/components/ui/use-toast";
 import { getChildDisplayName, getStudentEducationLevel, loadChildrenWithStats } from "@/lib/childUtils";
+import { malaysiaRecordDateTime } from "@/lib/recordTime.mjs";
+import { resolveCssAvatar } from "@/lib/avatarSystem";
 import { useViewMode } from "@/lib/ViewModeContext";
-import ChildCredentialManager from "@/components/parent/ChildCredentialManager";
 import AddChildModal from "@/components/parent/AddChildModal";
+import ChildCredentialManager from "@/components/parent/ChildCredentialManager";
 
-const GRADE_OPTIONS = [
-  "Tahun 1", "Tahun 2", "Tahun 3", "Tahun 4", "Tahun 5", "Tahun 6",
-  "Tingkatan 1", "Tingkatan 2", "Tingkatan 3", "Tingkatan 4", "Tingkatan 5"
-];
+const actionClass = "min-h-11 w-full justify-center gap-2 rounded-xl px-3 text-sm font-semibold whitespace-normal";
+const neutralAction = actionClass + " border-[#D7E5DA] text-[#194832] hover:bg-[#EDF6EE]";
+const fillAction = actionClass + " bg-[#164532] text-white hover:bg-[#225740]";
 
-const normalizeGradeLabel = (raw) => {
-  if (!raw) return "Tahun 1";
-  const text = String(raw).trim();
-  if (GRADE_OPTIONS.includes(text)) return text;
-  const stdMatch = text.match(/standard\s*(\d)/i);
-  if (stdMatch) return `Tahun ${stdMatch[1]}`;
-  const formMatch = text.match(/form\s*(\d)/i);
-  if (formMatch) return `Tingkatan ${formMatch[1]}`;
-  return text;
-};
-
-// ================= 1. KAD DETEIL ANAK (DETAILED CHILD CARD) =================
-function DetailedChildCard({ child, onOpenReport, onOpenAiAnalysis, onDataUpdated }) {
-  const navigate = useNavigate();
-  const { toast } = useToast();
+function ChildCard({ child, onDataUpdated }) {
   const { enterChildMode } = useViewMode();
-  
-  const [isEditingName, setIsEditingName] = useState(false);
-  const [isChangingGrade, setIsChangingGrade] = useState(false);
-  const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
-  const [openCredentialsModal, setOpenCredentialsModal] = useState(false);
-  
-  const displayName = getChildDisplayName(child);
-  const currentGrade = normalizeGradeLabel(getStudentEducationLevel(child) || "Tahun 1");
+  const { toast } = useToast();
+  const [credentialsOpen, setCredentialsOpen] = useState(false);
+  const [accountAction, setAccountAction] = useState("");
+  const [working, setWorking] = useState(false);
 
-  const [inputName, setInputName] = useState(child.nickname || displayName);
-  const [selectedGrade, setSelectedGrade] = useState(currentGrade);
-  const [updating, setUpdating] = useState(false);
+  const name = getChildDisplayName(child);
+  const grade = getStudentEducationLevel(child) || "Tahun belum ditetapkan";
+  const profilePath = `/parent/children/${encodeURIComponent(child.id)}`;
+  const avatarPreset = resolveCssAvatar(child.profile_picture_url);
+  const activity = malaysiaRecordDateTime(child.latestSession?.updated_at || child.latestSession?.created_at);
+  const deleting = accountAction === "delete";
 
-  const sessionData = child.latestSession || {};
-  const progressData = child.realProgress || {};
-  
-  const currentXP = progressData.total_xp || 0; 
-  const xpForNext = progressData.level ? progressData.level * 200 : 200;
-  
-  const rawPercentage = xpForNext > 0 ? Math.round(((currentXP % xpForNext) / xpForNext) * 100) : 0;
-  const xpPercentage = Math.min(Math.max(rawPercentage, 0), 100);
-  
-  const streakDays = progressData.streak_days || 0;
-  const currentCoins = child.wallet?.balance || 0;
-  
-  const lastActiveTime = sessionData.updated_at 
-    ? `Belajar Terakhir: ${moment(sessionData.updated_at).format("DD/MM/YYYY")}` 
-    : "Tiada rekod aktif";
-
-  // 🔥 UPDATE NAME IN DATABASE
-  const handleSaveName = async () => {
-    if (!inputName.trim()) {
-      toast({ title: "Medan Wajib", description: "Nama panggilan tidak boleh kosong.", variant: "destructive" });
-      return;
-    }
-    setUpdating(true);
+  async function confirmAccountAction() {
+    if (working || !accountAction) return;
+    setWorking(true);
     try {
-      const cleanName = inputName.trim();
-
-      const response = await base44.functions.invoke("updateChildProfile", {
-        child_id: child.id,
-        nickname: cleanName
-      });
-
-      const resPayload = response?.data || response;
-      if (resPayload?.success === false) {
-        throw new Error(resPayload?.error || "Gagal mengemaskini nama.");
-      }
-
-      toast({ title: "Berjaya Dikemaskini 🦖", description: "Nama panggilan anak berjaya disimpan." });
-      setIsEditingName(false);
-      if (onDataUpdated) onDataUpdated();
-    } catch (err) {
-      toast({ title: "Gagal menukar nama", description: err.message, variant: "destructive" });
+      const result = await base44.functions.invoke(deleting ? "removeChildLink" : "removeParentChildLink", { child_id: child.id });
+      const receipt = result?.data ?? result;
+      if (receipt?.success !== true) throw new Error(receipt?.error || "Pelayan belum mengesahkan perubahan.");
+      toast({ title: deleting ? "Profil dipadamkan" : "Pautan diputuskan", description: `Profil ${name} tidak lagi dipaparkan dalam senarai anda.` });
+      setAccountAction("");
+      onDataUpdated();
+    } catch (error) {
+      toast({ title: "Tindakan belum selesai", description: error?.response?.data?.error || error?.message, variant: "destructive" });
     } finally {
-      setUpdating(false);
+      setWorking(false);
     }
-  };
-
-  // 🔥 UPDATE EDUCATION LEVEL / GRADE IN DATABASE
-  const handleSaveGrade = async (newGrade) => {
-    setUpdating(true);
-    try {
-      const response = await base44.functions.invoke("updateChildProfile", {
-        child_id: child.id,
-        education_level: newGrade,
-        school_year: newGrade
-      });
-
-      const resPayload = response?.data || response;
-      if (resPayload?.success === false) {
-        throw new Error(resPayload?.error || "Gagal mengemaskini tahap persekolahan.");
-      }
-
-      setSelectedGrade(newGrade);
-      setIsChangingGrade(false);
-      toast({ title: "Tahap Dikemaskini 🎓", description: `Tahap persekolahan ${displayName} telah ditukar ke ${newGrade}.` });
-      if (onDataUpdated) onDataUpdated();
-    } catch (err) {
-      toast({ title: "Gagal menukar tahap", description: err.message, variant: "destructive" });
-    } finally {
-      setUpdating(false);
-    }
-  };
-
-  // 🔥 UNLINK CHILD (keeps child account & progress)
-  const handleUnlinkChild = async () => {
-    setUpdating(true);
-    try {
-      const response = await base44.functions.invoke("removeParentChildLink", { child_id: child.id });
-      const resPayload = response?.data || response;
-      if (resPayload?.success === false) throw new Error(resPayload?.error || "Gagal memutuskan tautan.");
-      toast({ title: "Tautan Diputus 🚪", description: `${displayName} tidak lagi dikaitkan dengan akaun anda.` });
-      setConfirmDeleteOpen(false);
-      if (onDataUpdated) onDataUpdated();
-    } catch (err) {
-      toast({ title: "Gagal memutuskan tautan", description: err.message, variant: "destructive" });
-    } finally {
-      setUpdating(false);
-    }
-  };
-
-  // 🔥 DELETE CHILD PERMANENTLY (removes account + all data)
-  const handleDeleteChild = async () => {
-    setUpdating(true);
-    try {
-      const response = await base44.functions.invoke("removeChildLink", { child_id: child.id });
-      const resPayload = response?.data || response;
-      if (resPayload?.success === false) throw new Error(resPayload?.error || "Gagal memadamkan profil.");
-      toast({ title: "Profil Dihapus 🗑️", description: `Profil ${displayName} dan semua data telah dipadamkan.` });
-      setConfirmDeleteOpen(false);
-      if (onDataUpdated) onDataUpdated();
-    } catch (err) {
-      toast({ title: "Gagal memadamkan profil", description: err.message, variant: "destructive" });
-    } finally {
-      setUpdating(false);
-    }
-  };
-
-  // 🔥 SWITCH TO CHILD MODE (routed through ViewModeContext so Parent Lock engages)
-  const handleSwitchToChildMode = () => {
-    enterChildMode(child);
-  };
-
-  return (
-    <Card className="p-5 bg-white border border-[#DEE3D8] rounded-2xl shadow-[0_1px_2px_rgba(16,38,31,0.04)] flex flex-col justify-between space-y-4 relative">
-      
-      {/* CARD TOP STATUS BAR */}
-      <div className="flex items-center justify-between border-b border-[#DEE3D8] pb-2.5 text-xs text-[#586D65] font-medium">
-        <span className="flex items-center gap-1.5 text-[#133E30] font-semibold">
-          <Clock className="w-3.5 h-3.5" /> {lastActiveTime}
-        </span>
-        <span className="font-mono text-[11px] font-semibold text-[#586D65] tabular-metric">
-          ID: {child.student_id || child.id?.substring(0, 8) || "------"}
-        </span>
-      </div>
-
-      {/* CHILD PROFILE HEADER & QUICK EDITS */}
-      <div className="flex items-start gap-3">
-        <div className="w-14 h-14 rounded-2xl bg-[#EDF4F0] flex items-center justify-center border border-[#D4E2DA] text-2xl shrink-0 overflow-hidden">
-          {child.profile_picture_url ? (
-            <img src={child.profile_picture_url} alt={displayName} className="w-full h-full object-cover" />
-          ) : (
-            <span className="select-none">{child.selected_avatar || child.avatar_emoji || "🦧"}</span>
-          )}
-        </div>
-
-        <div className="flex-1 min-w-0 space-y-1.5">
-          {/* NAME INLINE EDIT */}
-          <div className="flex items-center justify-between gap-2">
-            {isEditingName ? (
-              <div className="flex items-center gap-1.5 w-full">
-                <input 
-                  type="text"
-                  value={inputName}
-                  onChange={(e) => setInputName(e.target.value)}
-                  className="px-2.5 py-1 text-xs border border-[#DEE3D8] rounded-lg font-semibold text-[#10261F] w-full focus:outline-[#133E30]"
-                />
-                <button onClick={handleSaveName} disabled={updating} className="text-xs font-semibold text-white shrink-0 px-2.5 py-1 bg-[#133E30] rounded-lg">
-                  {updating ? <Loader2 className="w-3 h-3 animate-spin" /> : "Simpan"}
-                </button>
-              </div>
-            ) : (
-              <div className="flex items-center gap-1.5 min-w-0 group cursor-pointer" onClick={() => { setInputName(child.nickname || displayName); setIsEditingName(true); }}>
-                <h3 className="text-base font-heading font-bold text-[#10261F] tracking-tight truncate">
-                  {displayName}
-                </h3>
-                <Edit3 className="w-3.5 h-3.5 text-[#586D65] opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
-              </div>
-            )}
-            
-            <Badge className="bg-[#EDF4F0] text-[#133E30] border border-[#D4E2DA] text-[11px] font-semibold px-2 py-0.5 rounded-lg shrink-0 tabular-metric">
-              Lv {progressData.level || 1}
-            </Badge>
-          </div>
-
-          {/* EDUCATION LEVEL DROPDOWN SELECTOR */}
-          <div className="flex items-center gap-2">
-            <GraduationCap className="w-3.5 h-3.5 text-amber-600 shrink-0" />
-            {isChangingGrade ? (
-              <select
-                disabled={updating}
-                value={selectedGrade}
-                onChange={(e) => handleSaveGrade(e.target.value)}
-                className="text-xs font-semibold bg-amber-50 text-amber-900 border border-amber-200 rounded-lg px-2 py-0.5 focus:outline-none"
-              >
-                {GRADE_OPTIONS.map((g) => (
-                  <option key={g} value={g}>{g}</option>
-                ))}
-              </select>
-            ) : (
-              <button 
-                onClick={() => setIsChangingGrade(true)}
-                className="inline-flex items-center gap-1 bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-semibold px-2 py-0.5 rounded-lg border border-amber-200 transition-colors"
-              >
-                <span>{currentGrade}</span>
-                <Edit3 className="w-2.5 h-2.5 text-amber-700" />
-              </button>
-            )}
-          </div>
-
-          {/* USERNAME & LOGIN PIN DISPLAY */}
-          <div className="flex flex-wrap items-center gap-1.5 pt-1 text-xs">
-            <span className="text-[#586D65] font-medium">User:</span>
-            <span className="font-mono font-semibold text-[#133E30] truncate max-w-[130px]">
-              {child.username || child.nickname || "student"}
-            </span>
-
-            <span className="text-[#DEE3D8]">·</span>
-
-            <button type="button" onClick={() => setOpenCredentialsModal(true)}
-              className="inline-flex min-h-9 items-center gap-1 rounded-lg border border-[#DEE3D8] bg-[#F7F8F4] px-2.5 text-xs font-semibold text-[#133E30] hover:bg-[#EFF4F0]">
-              <Key aria-hidden="true" className="size-3" /> Urus PIN Murid
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* XP & PROGRESS BAR */}
-      <div className="space-y-1.5 bg-[#F7F8F4] p-3 rounded-xl border border-[#DEE3D8]">
-        <div className="flex justify-between items-center text-xs font-semibold text-[#3C544B]">
-          <span className="flex items-center gap-1 text-[#133E30]"><Zap className="w-3.5 h-3.5 text-[#133E30]" /> XP Terkumpul</span>
-          <span className="tabular-metric">{currentXP} XP ({xpPercentage}%)</span>
-        </div>
-        <ProgressBar value={xpPercentage} className="h-2 bg-[#DEE3D8] rounded-full" />
-      </div>
-
-      {/* STATS QUICK METRICS */}
-      <div className="grid grid-cols-2 gap-2.5 text-center">
-        <div className="p-2.5 bg-[#EDF4F0] border border-[#D4E2DA] rounded-xl">
-          <p className="text-[11px] font-semibold text-[#3C544B] uppercase">Syiling Emas</p>
-          <p className="text-sm font-heading font-bold text-[#133E30] flex items-center justify-center gap-1 mt-0.5 tabular-metric">
-            <Coins className="w-3.5 h-3.5 text-amber-600" /> {currentCoins}
-          </p>
-        </div>
-
-        <div className="p-2.5 bg-amber-50 border border-amber-200 rounded-xl">
-          <p className="text-[11px] font-semibold text-amber-800 uppercase">Streak Hari</p>
-          <p className="text-sm font-heading font-bold text-amber-900 flex items-center justify-center gap-1 mt-0.5 tabular-metric">
-            <Flame className="w-3.5 h-3.5 text-amber-600" /> {streakDays} Hari
-          </p>
-        </div>
-      </div>
-
-      {/* CARD ACTION BUTTONS */}
-      <div className="pt-2.5 border-t border-[#DEE3D8] space-y-2">
-        <div className="grid grid-cols-2 gap-2">
-          <Button
-            onClick={handleSwitchToChildMode}
-            className="bg-[#133E30] hover:bg-[#1A5240] text-white rounded-xl text-xs font-semibold h-9 flex items-center justify-center gap-1.5 whitespace-nowrap"
-          >
-            <UserCheck className="w-3.5 h-3.5" /> Mod Anak
-          </Button>
-
-          <Button
-            variant="outline"
-            onClick={() => navigate(`/parent/child/${child.id}`)}
-            className="border-[#DEE3D8] bg-white hover:bg-[#EFF4F0] text-[#133E30] rounded-xl text-xs font-semibold h-9 flex items-center justify-center gap-1.5 whitespace-nowrap"
-          >
-            <Edit3 className="w-3.5 h-3.5" /> Sunting Profil
-          </Button>
-        </div>
-
-        <div className="flex gap-1.5">
-          <Button
-            variant="ghost"
-            onClick={() => setOpenCredentialsModal(true)}
-            className="flex-1 text-xs font-semibold text-[#3C544B] hover:bg-[#EFF4F0] hover:text-[#133E30] h-8 rounded-lg whitespace-nowrap"
-          >
-            <Key className="w-3.5 h-3.5 mr-1 text-[#133E30]" /> Kredensial & PIN
-          </Button>
-
-          <Button
-            variant="ghost"
-            onClick={() => (onOpenReport ? onOpenReport(child) : navigate(`/parent/child/${child.id}`))}
-            className="flex-1 text-xs font-semibold text-[#3C544B] hover:bg-[#EFF4F0] hover:text-[#133E30] h-8 rounded-lg whitespace-nowrap"
-          >
-            <BarChart3 className="w-3.5 h-3.5 mr-1 text-[#133E30]" /> Laporan
-          </Button>
-
-          <Button
-            variant="ghost"
-            onClick={() => setConfirmDeleteOpen(true)}
-            className="text-xs font-semibold text-rose-600 hover:bg-rose-50 h-8 rounded-lg"
-          >
-            <Trash2 className="w-3.5 h-3.5" />
-          </Button>
-        </div>
-      </div>
-
-      {/* CREDENTIAL MANAGER MODAL */}
-      <ChildCredentialManager
-        open={openCredentialsModal}
-        onOpenChange={setOpenCredentialsModal}
-        child={child}
-        onCredentialsUpdated={onDataUpdated}
-      />
-
-      {/* DELETE / UNLINK CONFIRMATION DIALOG */}
-      <AlertDialog open={confirmDeleteOpen} onOpenChange={setConfirmDeleteOpen}>
-        <AlertDialogContent className="rounded-2xl border-[#DEE3D8] bg-white">
-          <AlertDialogHeader>
-            <AlertDialogTitle className="text-base font-heading font-bold text-[#10261F] flex items-center gap-2">
-              <Trash2 className="w-4 h-4 text-rose-600" /> Urus Akaun Anak
-            </AlertDialogTitle>
-            <AlertDialogDescription className="text-xs text-[#586D65] leading-relaxed">
-              Pilih tindakan untuk <strong className="text-[#10261F]">{displayName}</strong>. Anda boleh memutuskan tautan (anak kekal akaun & data) atau memadamkan secara kekal (semua data hilang).
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <div className="space-y-2 py-2">
-            <Button
-              onClick={handleUnlinkChild}
-              disabled={updating}
-              variant="outline"
-              className="w-full h-11 rounded-xl border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-semibold justify-start"
-            >
-              {updating ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : <UserMinus className="w-4 h-4 mr-2" />}
-              Putus Tautan (Akaun Anak Kekal)
-            </Button>
-            <Button
-              onClick={handleDeleteChild}
-              disabled={updating}
-              className="w-full h-11 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold justify-start"
-            >
-              {updating ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : <Trash2 className="w-4 h-4 mr-2" />}
-              Padam Kekal (Semua Data Dihapus)
-            </Button>
-          </div>
-          <AlertDialogFooter>
-            <AlertDialogCancel className="rounded-xl text-xs font-semibold border-[#DEE3D8]" disabled={updating}>Batal</AlertDialogCancel>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
-    </Card>
-  );
-}
-
-// ================= 2. MAIN MY CHILDREN PAGE =================
-export default function MyChildrenPage() {
-  const [children, setChildren] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [addModalOpen, setAddModalOpen] = useState(false);
-
-  const loadChildren = async () => {
-    setLoading(true);
-    try {
-      const data = await loadChildrenWithStats();
-      setChildren(data);
-    } catch (err) {
-      console.error("Gagal memuat turun senarai anak:", err);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  // Optimistic update: immediately display the new child card, then re-fetch full stats
-  const handleChildAdded = (student) => {
-    if (!student?.id) return;
-    const optimisticChild = {
-      id: student.id,
-      nickname: student.nickname,
-      full_name: student.full_name,
-      username: student.username,
-      student_id: student.student_id,
-      selected_avatar: student.selected_avatar,
-      avatar_emoji: student.selected_avatar,
-      education_level: student.education_level,
-      wallet: { balance: 0 },
-      realProgress: { total_xp: 0, streak_days: 0, level: 1 },
-      latestSession: {},
-      allSessions: [],
-      allAttempts: [],
-      quiz: { quiz_score: null },
-    };
-    setChildren((prev) =>
-      prev.some((c) => c.id === student.id) ? prev : [...prev, optimisticChild]
-    );
-    loadChildren();
-  };
-
-  useEffect(() => {
-    loadChildren();
-  }, []);
-
-  if (loading) {
-    return (
-      <div className="flex flex-col items-center justify-center min-h-[60vh]">
-        <Loader2 className="w-9 h-9 text-[#133E30] animate-spin" />
-        <p className="mt-3 text-xs font-semibold text-[#586D65] uppercase tracking-wider">Memuat turun data anak-anak...</p>
-      </div>
-    );
   }
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 text-[#10261F]">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-heading font-bold text-[#10261F] tracking-tight flex items-center gap-2">
-            <Users className="w-6 h-6 text-[#133E30]" /> Senarai Anak
-          </h1>
-          <p className="text-xs text-[#586D65] font-medium mt-0.5">
-            Urus profil, tukar tahap persekolahan, dan pantau kemajuan pembelajaran.
-          </p>
+    <article className="min-w-0 space-y-4 rounded-[1.6rem] border border-[#DAE6DA] bg-white p-4 shadow-sm sm:p-5" aria-label={`Profil ${name}`}>
+      <div className="flex min-w-0 items-center gap-3.5">
+        <div aria-hidden="true" className={`grid size-14 shrink-0 place-items-center overflow-hidden rounded-2xl border border-[#D8E5D8] text-2xl ${avatarPreset ? "bg-gradient-to-br " + avatarPreset.bg : "bg-[#EDF6EE]"}`}>
+          {avatarPreset ? avatarPreset.emoji : child.profile_picture_url ? <img src={child.profile_picture_url} alt="" className="size-full object-cover" /> : child.selected_avatar || child.avatar_emoji || "🦧"}
         </div>
-        <Button
-          onClick={() => setAddModalOpen(true)}
-          className="bg-[#133E30] hover:bg-[#1A5240] text-white rounded-xl text-xs font-semibold h-10 px-4 flex items-center gap-1.5 whitespace-nowrap"
-        >
-          <UserPlus className="w-4 h-4" /> Tambah Anak
-        </Button>
+        <div className="min-w-0">
+          <h2 className="break-words font-heading text-lg font-extrabold tracking-tight text-[#122D21]">{name}</h2>
+          <p className="mt-0.5 text-sm font-semibold text-[#496257]">{grade}</p>
+        </div>
       </div>
-
-      <AddChildModal
-        open={addModalOpen}
-        onOpenChange={setAddModalOpen}
-        onChildAdded={handleChildAdded}
-      />
-
-      {children.length === 0 ? (
-        <Card className="p-12 text-center rounded-2xl border-dashed border border-[#DEE3D8] bg-white">
-          <p className="text-sm font-semibold text-[#586D65]">Tiada profil anak dijumpai.</p>
-        </Card>
-      ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {children.map((child) => (
-            <DetailedChildCard
-              key={child.id}
-              child={child}
-              onDataUpdated={loadChildren}
-            />
-          ))}
+      <div className="rounded-xl bg-[#F4F8F3] px-3 py-2.5 text-sm text-[#39574A]">
+        <p className="flex items-center gap-2 font-semibold"><Clock aria-hidden="true" className="size-4 shrink-0" /> Aktiviti terakhir</p>
+        <p className="mt-1 pl-6 leading-snug">{activity || "Belum ada rekod belajar"}</p>
+      </div>
+      <dl className="grid grid-cols-2 gap-2 rounded-xl border border-[#E3EBE1] px-3 py-2.5 text-sm">
+        <div className="min-w-0">
+          <dt className="flex items-center gap-1.5 text-[#496257]"><BookOpen aria-hidden="true" className="size-4 shrink-0" /> Pengalaman</dt>
+          <dd className="mt-1 pl-5 font-extrabold tabular-nums text-[#194832]">{child.realProgress?.total_xp ?? "–"} XP</dd>
         </div>
-      )}
+        <div className="min-w-0 border-l border-[#E3EBE1] pl-3">
+          <dt className="flex items-center gap-1.5 text-[#625230]"><Coins aria-hidden="true" className="size-4 shrink-0 text-[#8A581A]" /> Syiling</dt>
+          <dd className="mt-1 pl-5 font-extrabold tabular-nums text-[#724815]">{child.wallet?.balance ?? "–"}</dd>
+        </div>
+      </dl>
+      <div className="space-y-2">
+        <Button type="button" onClick={() => enterChildMode(child)} className={fillAction}>Masuk Mod Anak <ArrowUpRight aria-hidden="true" className="size-4 shrink-0" /></Button>
+        <div className="grid gap-2 sm:grid-cols-2">
+          <Button asChild variant="outline" className={neutralAction}><Link to={profilePath}>Profil &amp; laporan</Link></Button>
+          <Button type="button" variant="outline" onClick={() => setCredentialsOpen(true)} className={neutralAction}><KeyRound aria-hidden="true" className="size-4 shrink-0" /> Urus PIN Murid</Button>
+        </div>
+      </div>
+      <details className="rounded-xl border border-[#E6ECE3] px-3">
+        <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 text-sm font-semibold text-[#496257]"><Settings2 aria-hidden="true" className="size-4 shrink-0" /> Tetapan akaun lain</summary>
+        <div className="grid gap-2 border-t border-[#E6ECE3] py-2">
+          <Button type="button" variant="outline" onClick={() => setAccountAction("unlink")} className={neutralAction}><UserMinus aria-hidden="true" className="size-4 shrink-0" /> Putuskan pautan</Button>
+          <Button type="button" variant="outline" onClick={() => setAccountAction("delete")} className={actionClass + " border-rose-200 text-rose-800 hover:bg-rose-50"}><Trash2 aria-hidden="true" className="size-4 shrink-0" /> Padam profil</Button>
+        </div>
+      </details>
+
+      <ChildCredentialManager open={credentialsOpen} onOpenChange={setCredentialsOpen} child={child} onCredentialsUpdated={onDataUpdated} />
+      <AlertDialog open={Boolean(accountAction)} onOpenChange={(isOpen) => { if (!isOpen && !working) setAccountAction(""); }}>
+        <AlertDialogContent className="rounded-2xl border-[#DEE3D8] bg-white">
+          <AlertDialogHeader>
+            <AlertDialogTitle className="font-heading">{deleting ? "Padam profil anak?" : "Putuskan pautan anak?"}</AlertDialogTitle>
+            <AlertDialogDescription className="text-sm leading-relaxed">
+              {deleting ? <>Ini memadamkan profil <strong>{name}</strong> dan data pembelajarannya. Tindakan ini tidak boleh diundur.</> : <>Akaun <strong>{name}</strong> dan rekod belajarnya kekal, tetapi profilnya tidak lagi dipautkan kepada akaun anda.</>}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={working} className="min-h-11 rounded-xl">Batal</AlertDialogCancel>
+            <Button type="button" disabled={working} onClick={confirmAccountAction} className={`min-h-11 rounded-xl text-white ${deleting ? "bg-rose-700 hover:bg-rose-800" : "bg-[#164532] hover:bg-[#225740]"}`}>
+              {working ? "Sedang diproses…" : deleting ? "Ya, padam profil" : "Ya, putuskan pautan"}
+            </Button>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    </article>
+  );
+}
+
+export default function MyChildrenPage() {
+  const [children, setChildren] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
+  const [addModalOpen, setAddModalOpen] = useState(false);
+
+  const loadChildren = useCallback(async () => {
+    setLoading(true);
+    setLoadError(false);
+    try {
+      const profiles = await loadChildrenWithStats();
+      setChildren(profiles.filter((child) => child.id !== "demo_student_user_2026"));
+    } catch {
+      setLoadError(true);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => { void loadChildren(); }, [loadChildren]);
+
+  return (
+    <div className="mx-auto max-w-6xl space-y-5 px-3 py-4 sm:space-y-6 sm:px-6">
+      <header className="relative isolate overflow-hidden rounded-[1.75rem] border border-[#35634D] bg-[radial-gradient(ellipse_at_90%_5%,#397453_0%,transparent_60%),linear-gradient(130deg,#0D3024,#19533B)] p-5 text-white shadow-sm sm:p-7">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 opacity-20 [background-image:radial-gradient(#EBDD9F_1px,transparent_1px)] [background-size:16px_16px] [mask-image:linear-gradient(110deg,transparent_20%,#000)]" />
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[.16em] text-[#FFE3A1]">Portal Ibu Bapa</p>
+            <h1 className="mt-1 font-heading text-3xl font-extrabold tracking-tight text-[#FFF9E9]">Anak Saya</h1>
+            <p className="mt-2 max-w-prose text-sm leading-relaxed text-[#E6F4E9] sm:text-base">Urus profil dan PIN murid, lihat rekod belajar atau masuk Mod Anak.</p>
+          </div>
+          <Button type="button" onClick={() => setAddModalOpen(true)} className="min-h-11 gap-2 rounded-xl bg-[#FFDC8D] px-4 text-sm font-bold text-[#412C10] hover:bg-[#FFEABD]">
+            <UserPlus aria-hidden="true" className="size-4" /> Tambah Anak
+          </Button>
+        </div>
+      </header>
+      <AddChildModal open={addModalOpen} onOpenChange={setAddModalOpen} onChildAdded={loadChildren} />
+      {loading ? <div role="status" className="flex min-h-28 items-center justify-center gap-2 rounded-2xl border border-[#DAE6DA] bg-white p-5 text-sm font-semibold text-[#39574A]"><Loader2 aria-hidden="true" className="size-5 animate-spin motion-reduce:animate-none" /> Memuatkan profil anak…</div>
+        : loadError ? <div role="alert" className="space-y-3 rounded-2xl border border-[#DAE6DA] bg-white p-5 text-sm font-semibold text-[#39574A]">
+          <p>Senarai anak tidak dapat dimuatkan.</p><Button type="button" variant="outline" onClick={loadChildren} className={neutralAction + " sm:w-auto"}>Cuba lagi</Button>
+        </div> : children.length === 0 ? (
+          <section className="rounded-[1.6rem] border border-dashed border-[#C8DBCD] bg-white p-6 text-center sm:p-9">
+            <Users aria-hidden="true" className="mx-auto mb-3 size-7 text-[#2E6A4C]" />
+            <h2 className="font-heading text-lg font-bold text-[#122D21]">Belum ada profil anak</h2>
+            <p className="mt-1 text-sm text-[#496257]">Tambah profil anak untuk mula mengurus pembelajaran mereka.</p>
+          </section>
+        ) : <div className="grid gap-4 md:grid-cols-2 2xl:grid-cols-3">{children.map((child) => <ChildCard key={child.id} child={child} onDataUpdated={loadChildren} />)}</div>}
     </div>
   );
 }

@@ -1,11 +1,11 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { base44 } from "@/api/base44Client";
-import { Check, X, Coins, Clock, Loader2, Sparkles, MessageCircle, AlertCircle } from "lucide-react";
+import { ArrowRight, Check, X, Coins, Clock, Loader2, ClipboardCheck, AlertCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/components/ui/use-toast";
-import { motion, AnimatePresence } from "framer-motion";
-import moment from "moment";
+import { Link } from "react-router-dom";
+import { base44RecordTime, malaysiaRecordDateTime } from "@/lib/recordTime.mjs";
 import { loadChildrenWithStats, getChildDisplayName } from "@/lib/childUtils";
 
 export default function ParentApprovals() {
@@ -13,11 +13,16 @@ export default function ParentApprovals() {
   const [loading, setLoading] = useState(true);
   const [processing, setProcessing] = useState(null);
   const [messages, setMessages] = useState({});
+  const [filter, setFilter] = useState("pending");
+  const [loadWarning, setLoadWarning] = useState("");
   const { toast } = useToast();
 
   // Memuatkan data permintaan ganjaran daripada akaun anak-anak yang terpaut
   const loadData = useCallback(async () => {
+    setLoadWarning("");
+    setLoading(true);
     try {
+      let partial = false;
       // Load all linked children using the multi-strategy utility
       const kids = await loadChildrenWithStats();
 
@@ -33,20 +38,23 @@ export default function ParentApprovals() {
                 _student_name: friendlyName
               }));
             } catch (err) {
-              console.error(`Mengabaikan pemuatan permintaan bagi ID ${child.id}:`, err);
+              console.error("Gagal memuatkan sebahagian permintaan ganjaran:", err);
+              partial = true;
               return [];
             }
           })
         );
         
         const allReqs = requestsArrays.flat();
-        allReqs.sort((a, b) => new Date(b.created_date) - new Date(a.created_date));
+        allReqs.sort((a, b) => (base44RecordTime(b.created_date) ?? 0) - (base44RecordTime(a.created_date) ?? 0));
         setRequests(allReqs);
+        if (partial) setLoadWarning("Sebahagian permintaan tidak dapat dimuatkan. Cuba muat semula.");
       } else {
         setRequests([]);
       }
     } catch (err) {
       console.error("Ralat memuatkan log kelulusan:", err);
+      setLoadWarning("Permintaan tidak dapat dimuatkan. Cuba muat semula.");
     } finally {
       setLoading(false);
     }
@@ -103,7 +111,8 @@ export default function ParentApprovals() {
       });
 
       toast({ 
-        title: decision === "approved" ? "Ganjaran berjaya diberikan! 🎁" : "Tuntutan telah ditolak.",
+        title: decision === "approved" ? "Permintaan diluluskan" : "Permintaan ditolak",
+        ...(decision === "approved" ? { description: "Berikan hadiah kepada anak secara berasingan." } : {}),
         variant: decision === "approved" ? "default" : "destructive"
       });
       
@@ -121,221 +130,83 @@ export default function ParentApprovals() {
     }
   };
 
-  if (loading) {
-    return (
-      <div className="flex flex-col items-center justify-center min-h-[50vh] space-y-4">
-        <div className="w-10 h-10 border-4 border-[#D4E2DA] border-t-[#133E30] rounded-full animate-spin" />
-        <p className="text-sm font-medium text-[#586D65]">Menyemak log kelulusan...</p>
-      </div>
-    );
-  }
-
-  const pending = requests.filter(r => r.status === "pending");
-  const approved = requests.filter(r => r.status === "approved");
-  const rejected = requests.filter(r => r.status === "rejected" || r.status === "declined");
+  const groups = {
+    pending: requests.filter(r => r.status === "pending"),
+    approved: requests.filter(r => r.status === "approved"),
+    rejected: requests.filter(r => r.status === "rejected" || r.status === "declined"),
+  };
+  const labels = { pending: "Menunggu", approved: "Diluluskan", rejected: "Ditolak" };
+  const empty = { pending: "Tiada permintaan menunggu", approved: "Belum ada kelulusan", rejected: "Tiada permintaan ditolak" };
 
   return (
-    <div className="space-y-7 pb-12 max-w-5xl mx-auto px-1 text-[#10261F]">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white border border-[#DEE3D8] p-6 rounded-2xl shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
+    <div className="mx-auto max-w-5xl space-y-6 pb-12 text-[#10261F]">
+      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#163D30] to-[#245C44] p-5 text-white shadow-sm sm:p-7">
+        <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+          <div className="min-w-0">
+            <p className="flex items-center gap-2 text-sm font-semibold text-[#F4D78B]"><ClipboardCheck className="size-4" aria-hidden="true" /> Ganjaran keluarga</p>
+            <h1 className="mt-2 font-heading text-2xl font-extrabold tracking-tight sm:text-3xl">Kelulusan Ganjaran</h1>
+            <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#D8E8DF]">Semak permintaan anak. Kelulusan tidak bermakna hadiah sudah diterima.</p>
+          </div>
+          <Link to="/parent/rewards" className="inline-flex min-h-11 w-fit shrink-0 items-center gap-2 rounded-xl bg-white/10 px-4 text-sm font-semibold text-white ring-1 ring-inset ring-white/30 hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+            Urus Ganjaran <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
+        </div>
+      </section>
+      {loadWarning && <div role="alert" className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-950">
+        <span className="flex items-center gap-2"><AlertCircle className="size-4 shrink-0" aria-hidden="true" />{loadWarning}</span><Button type="button" variant="outline" disabled={loading} onClick={loadData} className="min-h-11 border-amber-300 bg-white">Muat semula</Button>
+      </div>}
+      <section aria-labelledby="approval-list" className="space-y-4">
         <div>
-          <div className="flex items-center gap-1.5 mb-1 text-xs font-semibold uppercase tracking-wider text-[#133E30]">
-            <Sparkles className="w-3.5 h-3.5" />
-            Pusat Keputusan
-          </div>
-          <h1 className="text-2xl font-heading font-bold tracking-tight text-[#10261F]">Kelulusan Ganjaran</h1>
-          <p className="text-[#586D65] text-sm mt-0.5">Semak, sahkan, atau beri ulasan pada hadiah yang dituntut oleh anak anda.</p>
+          <h2 id="approval-list" className="font-heading text-lg font-bold">Permintaan anak</h2>
+          <p className="mt-1 text-sm text-[#4D6258]">Pilih status untuk semak keputusan dan catatan.</p>
         </div>
-        
-        <div className={`px-4 py-2.5 rounded-xl border font-semibold text-xs shrink-0 tabular-metric whitespace-nowrap ${
-          pending.length > 0 ? "bg-amber-50 text-amber-800 border-amber-200" : "bg-[#F7F8F4] text-[#586D65] border-[#DEE3D8]"
-        }`}>
-          Baki {pending.length} Perlu Tindakan
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Tapis permintaan mengikut status">
+          {Object.entries(labels).map(([key, label]) => (
+            <Button type="button" key={key} variant="outline" aria-pressed={filter === key} onClick={() => setFilter(key)} className={`min-h-11 gap-2 rounded-xl px-3 ${filter === key ? "border-[#1D4C39] bg-[#1D4C39] text-white hover:bg-[#163D30] hover:text-white" : "border-[#D9E3DA] bg-white text-[#204D3B] hover:bg-[#F1F6F0]"}`}>
+              {label}<span className={`rounded-full px-2 py-0.5 text-xs tabular-nums ${filter === key ? "bg-white/20" : "bg-[#E9F1E9]"}`}>{loading ? "…" : groups[key].length}</span>
+            </Button>
+          ))}
         </div>
-      </div>
-
-      <div className="space-y-4">
-        <h2 className="text-base font-heading font-bold text-[#10261F] flex items-center gap-2">
-          <Clock className="w-4 h-4 text-amber-600" /> Menunggu Semakan
-        </h2>
-
-        {pending.length === 0 ? (
-          <div className="text-center py-12 bg-white rounded-2xl border border-[#DEE3D8] shadow-[0_1px_2px_rgba(16,38,31,0.04)] max-w-md mx-auto">
-            <Check className="w-9 h-9 text-[#133E30] bg-[#EDF4F0] p-2 rounded-full mx-auto mb-3" />
-            <h3 className="font-heading font-bold text-[#10261F]">Peti Masuk Kosong Sepenuhnya</h3>
-            <p className="text-[#586D65] text-xs px-6 mt-1">
-              Tiada tuntutan tertangguh yang memerlukan pengesahan anda buat masa ini.
-            </p>
-          </div>
-        ) : (
-          <div className="grid gap-4 sm:grid-cols-2">
-            <AnimatePresence>
-              {pending.map((req, i) => (
-                <motion.div
-                  key={req.id}
-                  initial={{ opacity: 0, scale: 0.98 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, x: -20 }}
-                  transition={{ delay: i * 0.04 }}
-                  className="bg-white rounded-2xl p-5 border border-[#DEE3D8] shadow-[0_1px_2px_rgba(16,38,31,0.04)] flex flex-col justify-between hover:border-[#133E30]/40 transition-colors relative group"
-                >
+        {loading ? <p role="status" className="flex items-center gap-2 rounded-2xl border border-[#D9E3DA] bg-white p-5 text-sm"><Loader2 className="size-4 animate-spin" aria-hidden="true" /> Memuatkan permintaan…</p>
+          : groups[filter].length === 0 ? !loadWarning && (
+            <div className="rounded-2xl border border-[#D9E3DA] bg-white p-6 text-center">
+              <Clock className="mx-auto mb-2 size-6 text-[#347153]" aria-hidden="true" />
+              <h3 className="font-heading font-bold">{empty[filter]}</h3>
+              <p className="mx-auto mt-1 max-w-sm text-sm text-[#4D6258]">{filter === "pending" ? "Permintaan baharu akan muncul di sini apabila anak memilih hadiah." : "Keputusan yang telah dibuat akan muncul di sini."}</p>
+            </div>
+          ) : (
+            <div className="grid gap-4 md:grid-cols-2">
+              {groups[filter].map(req => (
+                <article key={req.id} className="flex min-w-0 flex-col gap-4 rounded-2xl border border-[#D9E3DA] bg-white p-4 shadow-sm sm:p-5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${filter === "pending" ? "bg-amber-50 text-amber-900" : filter === "approved" ? "bg-emerald-50 text-emerald-900" : "bg-rose-50 text-rose-800"}`}>{labels[filter]}</span>
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F8EED3] px-2.5 py-1 text-xs font-bold text-[#68481A]"><Coins className="size-3.5" aria-hidden="true" /> {req.coin_cost} syiling</span>
+                  </div>
                   <div>
-                    <div className="flex justify-between items-start mb-3 gap-2">
-                      <div className="min-w-0">
-                        <span className="text-xs font-semibold text-[#3C544B]">
-                          {req._student_name}
-                        </span>
-                        <h3 className="font-heading font-bold text-[#10261F] text-base leading-tight mt-1 tracking-tight group-hover:text-[#133E30] transition-colors">
-                          {req.reward_title}
-                        </h3>
-                      </div>
-                      <span className="text-xs font-medium text-[#586D65] shrink-0">
-                        {moment(req.created_date).utcOffset("+08:00").fromNow()}
-                      </span>
-                    </div>
-
-                    <div className="flex items-center gap-1.5 bg-amber-50 border border-amber-200 w-fit px-3 py-1 rounded-lg mb-4">
-                      <Coins className="w-3.5 h-3.5 text-amber-600" />
-                      <span className="font-semibold text-amber-800 text-xs tabular-metric">{req.coin_cost} Koin Emas Diminta</span>
-                    </div>
-
-                    <div className="space-y-1.5 mb-4 relative">
-                      <label className="text-xs font-semibold text-[#586D65] flex items-center gap-1">
-                        <MessageCircle className="w-3 h-3 text-[#586D65]" /> Mesej Catatan (Pilihan)
-                      </label>
-                      <Textarea
-                        placeholder="Syabas anak bijak! / Mari kita kumpul lebih banyak koin dahulu..."
-                        value={messages[req.id] || ""}
-                        onChange={e => setMessages(m => ({ ...m, [req.id]: e.target.value }))}
-                        className="rounded-xl border-[#DEE3D8] focus-visible:ring-[#133E30] text-xs py-2 bg-[#F7F8F4] resize-none font-medium min-h-[60px]"
-                        rows={2}
-                      />
-                    </div>
+                    <h3 className="break-words font-heading text-lg font-bold">{req.reward_title}</h3>
+                    <p className="mt-1 break-words text-sm text-[#4D6258]">{req._student_name}</p>
+                    <p className="mt-1 text-xs text-[#53665D]">{malaysiaRecordDateTime(req.created_date) ?? "Masa permintaan tidak direkodkan"}</p>
                   </div>
-
-                  <div className="flex gap-2.5 border-t border-[#DEE3D8] pt-3 mt-1">
-                    <Button
-                      onClick={() => handleDecision(req, "approved")}
-                      disabled={processing === req.id}
-                      className="flex-1 bg-[#133E30] hover:bg-[#1A5240] text-white font-semibold rounded-xl h-10 text-xs transition-colors whitespace-nowrap"
-                    >
-                      {processing === req.id ? (
-                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                      ) : (
-                        <Check className="w-3.5 h-3.5 mr-1" />
-                      )}
-                      Luluskan Hadiah
-                    </Button>
-                    
-                    <Button
-                      variant="outline"
-                      onClick={() => handleDecision(req, "rejected")}
-                      disabled={processing === req.id}
-                      className="flex-1 rounded-xl font-semibold h-10 border-[#DEE3D8] bg-white text-[#586D65] hover:text-rose-700 hover:bg-rose-50 text-xs transition-colors whitespace-nowrap"
-                    >
-                      <X className="w-3.5 h-3.5 mr-1" /> Tolak Tuntutan
-                    </Button>
-                  </div>
-                </motion.div>
+                  {filter === "pending" ? <>
+                    <div>
+                      <label htmlFor={`reward-note-${req.id}`} className="mb-1 block text-sm font-medium">Catatan kepada anak (pilihan)</label>
+                      <Textarea id={`reward-note-${req.id}`} placeholder="Tulis mesej ringkas" value={messages[req.id] || ""} onChange={e => setMessages(m => ({ ...m, [req.id]: e.target.value }))} rows={2} disabled={processing !== null} className="min-h-16 rounded-xl border-[#D9E3DA] bg-[#F8FAF7] text-sm" />
+                    </div>
+                    <div className="flex flex-wrap gap-2 border-t border-[#E7EDE6] pt-3">
+                      <Button type="button" disabled={processing !== null} onClick={() => handleDecision(req, "approved")} className="min-h-11 flex-1 gap-2 rounded-xl bg-[#1D4C39] hover:bg-[#163D30]">
+                        {processing === req.id ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : <Check className="size-4" aria-hidden="true" />} Luluskan
+                      </Button>
+                      <Button type="button" variant="outline" disabled={processing !== null} onClick={() => handleDecision(req, "rejected")} className="min-h-11 flex-1 gap-2 rounded-xl border-[#D9E3DA] text-[#793944]"><X className="size-4" aria-hidden="true" /> Tolak</Button>
+                    </div>
+                  </> : <>
+                    {req.parent_response_message && <p className="break-words rounded-xl bg-[#F5F8F3] p-3 text-sm text-[#365449]">{req.parent_response_message}</p>}
+                    {filter === "approved" && <p className="mt-auto border-t border-[#E7EDE6] pt-3 text-sm text-[#4D6258]">Penerimaan hadiah tidak direkodkan di sini.</p>}
+                  </>}
+                </article>
               ))}
-            </AnimatePresence>
-          </div>
-        )}
-      </div>
-
-      {approved.length > 0 && (
-        <div className="space-y-4 pt-2">
-          <h2 className="text-base font-heading font-bold text-[#133E30] flex items-center gap-2">
-            <Check className="w-4 h-4 text-[#133E30] bg-[#EDF4F0] rounded-full p-0.5" /> Sejarah Ganjaran Diluluskan
-          </h2>
-          
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {approved.map(req => (
-              <div key={req.id} className="bg-white border border-[#DEE3D8] rounded-2xl p-4 shadow-[0_1px_2px_rgba(16,38,31,0.04)] flex flex-col justify-between">
-                <div>
-                  <div className="flex justify-between items-start gap-2 mb-2">
-                    <span className="text-xs font-semibold text-[#586D65]">
-                      {req._student_name}
-                    </span>
-                    <span className="text-xs font-medium text-[#586D65] shrink-0">
-                      {moment(req.created_date).utcOffset("+08:00").format("DD MMM, h:mm a")}
-                    </span>
-                  </div>
-                  
-                  <h3 className="font-heading font-bold text-[#10261F] text-sm leading-tight tracking-tight mb-3">
-                    {req.reward_title}
-                  </h3>
-
-                  {req.parent_response_message && (
-                    <div className="bg-[#F7F8F4] rounded-xl p-2.5 border border-[#DEE3D8] mb-3">
-                      <p className="text-xs text-[#3C544B] italic leading-normal">
-                        "{req.parent_response_message}"
-                      </p>
-                    </div>
-                  )}
-                </div>
-
-                <div className="flex items-center justify-between border-t border-[#DEE3D8] pt-2.5 mt-1">
-                  <span className="text-xs font-semibold text-[#133E30] flex items-center gap-1">
-                    <Check className="w-3.5 h-3.5" /> Diberikan
-                  </span>
-                  <div className="flex items-center gap-1 text-[#133E30]">
-                    <span className="text-xs font-bold tabular-metric">-{req.coin_cost}</span>
-                    <Coins className="w-3.5 h-3.5 text-amber-600" />
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {rejected.length > 0 && (
-        <div className="space-y-4 pt-2">
-          <h2 className="text-base font-heading font-bold text-rose-700 flex items-center gap-2">
-            <AlertCircle className="w-4 h-4 text-rose-600" /> Rekod Tuntutan Ditolak
-          </h2>
-          
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {rejected.map(req => (
-              <div key={req.id} className="bg-white border border-[#DEE3D8] rounded-2xl p-4 shadow-[0_1px_2px_rgba(16,38,31,0.04)] flex flex-col justify-between">
-                <div>
-                  <div className="flex justify-between items-start gap-2 mb-2">
-                    <span className="text-xs font-semibold text-[#586D65]">
-                      {req._student_name}
-                    </span>
-                    <span className="text-xs font-medium text-[#586D65] shrink-0">
-                      {moment(req.created_date).utcOffset("+08:00").format("DD MMM, h:mm a")}
-                    </span>
-                  </div>
-                  
-                  <h3 className="font-heading font-bold text-[#586D65] text-sm leading-tight tracking-tight mb-3 line-through">
-                    {req.reward_title}
-                  </h3>
-
-                  {req.parent_response_message && (
-                    <div className="bg-rose-50 rounded-xl p-2.5 border border-rose-200 mb-3">
-                      <p className="text-xs text-rose-700 italic leading-normal">
-                        Sebab: "{req.parent_response_message}"
-                      </p>
-                    </div>
-                  )}
-                </div>
-
-                <div className="flex items-center justify-between border-t border-[#DEE3D8] pt-2.5 mt-1">
-                  <span className="text-xs font-semibold text-rose-600 flex items-center gap-1">
-                    <X className="w-3.5 h-3.5" /> Ditolak
-                  </span>
-                  <div className="flex items-center gap-1 text-[#586D65] line-through">
-                    <span className="text-xs font-semibold tabular-metric">{req.coin_cost}</span>
-                    <Coins className="w-3.5 h-3.5 text-[#586D65]" />
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-
+            </div>
+          )}
+      </section>
     </div>
   );
 }
