@@ -22,7 +22,7 @@ export function readReviewedNumberRelease(payload,{title,sp,appId="6a3f271e41dc4
  const [name,code]=NUMBER_RELEASE[payload.mission];
  if(title!=="Nombor hingga 100 — "+name||sp!==code)return null;
  const plan=REVIEWED_NARRATION[payload.mission],clips=payload.suku_audio;
- if(!clips||Object.keys(clips).length!==Object.keys(plan).length+1||!savedMissionSuccessUrl(payload.mission,clips,appId))return null;
+ if(!plan||!clips||Object.keys(clips).length!==Object.keys(plan).length+1||!savedMissionSuccessUrl(payload.mission,clips,appId))return null;
  for(const [key,script] of Object.entries(plan)){
   const c=Object.hasOwn(clips,key)?clips[key]:null;
   if(!c||c.script!==script||c.voice!=="leda"||!publicMissionAudioUrl(c.url,appId))return null;
@@ -37,6 +37,7 @@ export function reviewedNumberMissionForLesson(lesson){
 export function reviewedNumberPublishProblems(lesson,version,blocks,bank){
  const mission=reviewedNumberMissionForLesson(lesson);
  if(!mission)return [];
+ if(mission!=="compare")return ["Subtopik ini belum tersedia pada binaan murid."];
  const errors=[];
  const [,sp]=NUMBER_RELEASE[mission];
  if(!version?.id||version.lesson_id!==lesson.id||!["draft","under_review"].includes(version.status)||
