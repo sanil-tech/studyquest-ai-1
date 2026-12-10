@@ -6,7 +6,7 @@ import { ADD_SUB_STORIES } from "../src/data/kssr/tambahTolakCeritaTahun1.mjs";
 test("all twelve admin-preview pages render their own Misi and five stops",async()=>{
   const b=await build({
     stdin:{contents:'import React from "react"; import {renderToString} from "react-dom/server"; import { StaticRouter } from "react-router-dom/server.js"; import Page from "./src/pages/AdminAddSubPreview.jsx"; export const render=path=>renderToString(React.createElement(StaticRouter,{location:path},React.createElement(Page)));',resolveDir:process.cwd()},
-    bundle:true,write:false,platform:"node",format:"cjs",jsx:"automatic",loader:{".jpg":"dataurl"},
+    bundle:true,write:false,platform:"node",format:"cjs",jsx:"automatic",loader:{".jpg":"dataurl",".css":"empty"},
     alias:{"@/data":"./src/data","@/assets":"./src/assets","@/components":"./src/components"},logLevel:"silent",
   });
   const mod={exports:{}};
@@ -18,6 +18,11 @@ test("all twelve admin-preview pages render their own Misi and five stops",async
   const plate=mod.exports.render("/admin/content-studio/tambah-dan-tolak?misi=kenali-tambah&hentian=teroka&kad=2");
   assert.ok(plate.includes('data-container="plate"')&&plate.includes('data-container="tray"'));
   assert.ok(plate.includes("Pinggan Aina")&&plate.includes("Dulang Adam"));
+  const memory=mod.exports.render("/admin/content-studio/tambah-dan-tolak?misi=kenali-tambah&hentian=ingat&kad=2");
+  assert.ok(memory.includes("Jejak Suku")&&memory.includes("Kamu di sini: Ingat"));
+  assert.ok(memory.includes("Kad 2 daripada 5") || /Kad<!-- --> 2|Kad <!-- -->2/.test(memory));
+  assert.ok(memory.includes("Simbol dua garis mendatar")&&memory.includes("Apakah maksud tanda ini?"));
+  assert.ok(!memory.includes("Nilai di sebelah kiri sama dengan nilai di sebelah kanan."),"answer not rendered before reveal");
   for(const lesson of ADD_SUB_CHAPTER){
     const html=mod.exports.render("/admin/content-studio/tambah-dan-tolak?misi="+lesson.id);
     assert.ok(html.includes(lesson.title)&&html.includes(ADD_SUB_STORIES[lesson.id].opening)&&html.includes(ADD_SUB_STORIES[lesson.id].challenge)&&html.includes("Jom Teroka")&&html.includes("Muat turun nota"),lesson.id);

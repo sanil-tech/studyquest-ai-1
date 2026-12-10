@@ -2,6 +2,9 @@ import React, { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronDown, ClipboardList, Volume2 } from "lucide-react";
 import { ADD_SUB_CHAPTER, ADD_SUB_PROJECTS, ADD_SUB_SOURCES, ADD_SUB_STOPS } from "@/data/kssr/tambahTolakTahun1.mjs";
+import StudyQuestPreviewTrail from "@/components/StudyQuestPreviewTrail.jsx";
+import StudyQuestMemoryCard from "@/components/StudyQuestMemoryCard.jsx";
+import {ADD_SUB_MEMORY_CARDS} from "@/data/kssr/tambahTolakKadIngat.mjs";
 import AddSubDemonstration from "@/components/AddSubDemonstration.jsx";
 import StudyQuestBundle from "@/components/StudyQuestBundle.jsx";
 import {buildAddSubDemo,buildPencilPlaceIntro,buildPracticeDemo} from "@/data/kssr/tambahTolakDemo.mjs";
@@ -80,6 +83,22 @@ function Visual({visual,question=false}) {
       </div>
       {!question&&values.length>1&&<p className="mt-2 text-center text-xs">{backwards?"Undur":"Maju"}</p>}
     </div>;
+  } else if(kind==="balance"||kind==="balance-reverse"||kind==="balance-pairs") {
+    const [a,b,c,d]=v;
+    const left=kind==="balance-reverse"?String(c):a+" + "+b;
+    const right=kind==="balance-reverse"?a+" + "+b:kind==="balance-pairs"?c+" + "+d:String(c);
+    const value=a+b;
+    body=<div className="space-y-3">
+      <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-1.5 text-center text-lg font-black sm:gap-2 sm:text-2xl">
+        <div className="rounded-xl border border-[#D8B46E] bg-[#FFF0CB] px-1 py-2 text-[#65491B]">{left}</div>
+        <span className="text-3xl text-[#145334]">=</span>
+        <div className="rounded-xl border border-[#7DB695] bg-[#DDF2E4] px-1 py-2 text-[#16472F]">{right}</div>
+      </div>
+      {icon&&<div className="grid grid-cols-2 gap-2">
+        <Group n={value} icon={icon} label="Jumlah di kiri" shape={icon==="🍓"?"plate":undefined}/>
+        <Group n={value} icon={icon} label="Jumlah di kanan" shape={icon==="🍓"?"plate":undefined}/>
+      </div>}
+    </div>;
   } else if(kind==="column") {
     body=<div className="mx-auto w-52 max-w-full rounded-2xl bg-[#EDF6EF] p-3 font-mono text-xl font-bold tabular-nums">
       <div className="grid grid-cols-4 text-center text-xs"><span></span><span>Ratus</span><span>Puluh</span><span>Sa</span></div>
@@ -127,7 +146,7 @@ function downloadDraft() {
     "### Misi\n"+ADD_SUB_STORIES[n.id].title+"\n\n"+ADD_SUB_STORIES[n.id].opening+"\n\nSuku: "+ADD_SUB_STORIES[n.id].challenge,
     "### Teroka\n"+n.worked.map(w=>"- **"+w.title+":** "+w.say+"\n  Rajah: "+w.visual.kind+" · "+w.visual.values.join(" | ")).join("\n"),
     "### Cuba\n"+questionText(n.practice,0),
-    "### Ingat\n"+n.cards.map(([q,a])=>"- "+q+" → "+a).join("\n"),
+    "### Ingat\n"+ADD_SUB_MEMORY_CARDS[n.id].map(c=>"- "+c.front+" · "+c.cue+" → "+c.back).join("\n"),
     "### Pengukuhan: 5 teras\n"+n.core.map(questionText).join("\n"),
     "### Misi Berjaya\n"+ADD_SUB_STORIES[n.id].closing+"\n\n"+n.reflection,
     "### Bonus pilihan\n"+n.bonus.map(questionText).join("\n"),
@@ -155,19 +174,28 @@ export default function AdminAddSubPreview() {
   const story=ADD_SUB_STORIES[topic.id];
   const art=ADD_SUB_STORY_MEDIA[topic.id];
   const transfer=ADD_SUB_TRANSFER[topic.id];
-  const [stage,setStage]=useState(()=>params.get("hentian")==="teroka"?1:0);
+  const memoryCards=ADD_SUB_MEMORY_CARDS[topic.id];
+  const [stage,setStage]=useState(()=>{
+    const initial=ADD_SUB_STOPS.findIndex(stop=>stop.toLowerCase()===params.get("hentian"));
+    return Math.max(0,initial);
+  });
   const [example,setExample]=useState(()=>{
     if(params.get("hentian")!=="teroka")return 0;
     const requested=Number(params.get("kad"));
     return Number.isInteger(requested)&&requested>=1&&requested<=topic.worked.length?requested-1:0;
   });
-  const [card,setCard]=useState(0);
+  const [card,setCard]=useState(()=>{
+    if(params.get("hentian")!=="ingat")return 0;
+    const requested=Number(params.get("kad"));
+    return Number.isInteger(requested)&&requested>=1&&requested<=memoryCards.length?requested-1:0;
+  });
   const [flip,setFlip]=useState(false);
   const [quiz,setQuiz]=useState(0);
   const [correct,setCorrect]=useState(false);
   const [bonus,setBonus]=useState(false);
   const [complete,setComplete]=useState(false);
   const [audioMessage,setAudioMessage]=useState("");
+  const [memoryAudio,setMemoryAudio]=useState(false);
   function start(id) {
     setStage(0);setExample(0);setCard(0);setFlip(false);setQuiz(0);setCorrect(false);setBonus(false);setComplete(false);setAudioMessage("");
     setParams({misi:id},{replace:true});
@@ -175,13 +203,14 @@ export default function AdminAddSubPreview() {
   function go(next) {
     setStage(next);setExample(0);setCard(0);setFlip(false);setQuiz(0);setCorrect(false);setBonus(false);setComplete(false);setAudioMessage("");
   }
-  useEffect(()=>()=>window.speechSynthesis?.cancel(),[topic.id,stage,example,card,quiz,flip,complete,bonus]);
+  useEffect(()=>()=>window.speechSynthesis?.cancel(),[topic.id,stage,example,card,quiz,complete,bonus]);
+  const memory=memoryCards[card];
   const row=topic.worked[example];
   const pencilIntro=topic.id==="tambah-mudah"&&example===0;
   const demo=stage===1?(pencilIntro?buildPencilPlaceIntro():buildAddSubDemo(row.visual,topic.id)):null;
   const practiceDemo=stage===2?buildPracticeDemo(topic.practice,topic.id):null;
   const activeQ=(bonus?topic.bonus:topic.core)[quiz];
-  const script=stage===0?story.opening+" "+story.challenge:stage===1?(example===0?story.bridge+" ":"")+row.say:stage===2?topic.practice.stem:stage===3?topic.cards[card][flip?1:0]:complete?(bonus?"Laluan bonus selesai.":story.closing):activeQ.stem;
+  const script=stage===0?story.opening+" "+story.challenge:stage===1?(example===0?story.bridge+" ":"")+row.say:stage===2?topic.practice.stem:stage===3?(flip?memory.back:memory.front):complete?(bonus?"Laluan bonus selesai.":story.closing):activeQ.stem;
   const project=ADD_SUB_PROJECTS.find(p=>p.after===topic.id);
   const i=ADD_SUB_CHAPTER.indexOf(topic);
 
@@ -208,10 +237,8 @@ export default function AdminAddSubPreview() {
         <section className={surface+" min-w-0 space-y-4 p-4 sm:p-6"}>
           <div><p className="text-xs font-bold uppercase tracking-wider text-[#4F715F]">Misi {i+1} · {topic.place}</p>
             <h2 className="mt-1 font-heading text-2xl font-black">{topic.title}</h2></div>
-          <nav className="flex flex-wrap gap-1.5" aria-label="Lima hentian">
-            {ADD_SUB_STOPS.map((name,index)=><button type="button" key={name} aria-current={index===stage?"step":undefined} className={index===stage?strong:btn} onClick={()=>go(index)}>{index+1}. {name}</button>)}
-          </nav>
-          <button type="button" className={btn} onClick={()=>readNote(script,setAudioMessage)}><Volume2 aria-hidden="true" className="size-4" /> Dengar bacaan pratonton</button>
+          <StudyQuestPreviewTrail stage={stage} onSelect={go} done={stage===4&&complete&&!bonus}/>
+          <button type="button" className={btn} onClick={()=>{if(stage===3)setMemoryAudio(true);readNote(script,setAudioMessage);}}><Volume2 aria-hidden="true" className="size-4" /> Dengar bacaan pratonton</button>
           {audioMessage&&<p role="status" className="text-sm">{audioMessage}</p>}
           {stage===0&&<article aria-label="Babak pembuka" className="overflow-hidden rounded-3xl border border-[#D4E7D6] bg-[#F4F9F1]">
             <StoryArt media={art} alt={story.openingAlt}/>
@@ -234,15 +261,11 @@ export default function AdminAddSubPreview() {
           </div>}
           {stage===2&&<Question key={topic.id+"-practice"} question={topic.practice}
             showAfterCorrect={practiceDemo?<AddSubDemonstration steps={practiceDemo} bundleIcon={topic.practice.proof?.show?.icon}/>:null}/>}
-          {stage===3&&<div className="space-y-3">
-            <p className="text-sm font-bold">Kad Ingat {card+1}/{topic.cards.length}</p>
-            <div className="rounded-2xl border border-[#DCEEDE] bg-[#F1F7EE] p-4">
-              <p className="font-bold">{topic.cards[card][0]}</p>{flip&&<p className="mt-2">{topic.cards[card][1]}</p>}
-            </div>
-            <button type="button" className={btn} onClick={()=>setFlip(v=>!v)}>{flip?"Sembunyikan jawapan":"Lihat jawapan"}</button>
-            <button type="button" className={btn+" ml-2"} onClick={()=>{setFlip(false); if(card+1===topic.cards.length)go(4);else setCard(v=>v+1);}}>
-              {card+1===topic.cards.length?"Pergi ke Pengukuhan":"Kad seterusnya"}</button>
-          </div>}
+          {stage===3&&<StudyQuestMemoryCard card={memory} count={memoryCards.length} index={card} flipped={flip}
+            onFlip={()=>{if(flip)window.speechSynthesis?.cancel();else if(memoryAudio)readNote(memory.back,setAudioMessage);setFlip(!flip);}}
+            onBack={()=>{setFlip(false);setCard(v=>Math.max(0,v-1));}}
+            onNext={()=>{setFlip(false);if(card+1===memoryCards.length)go(4);else setCard(v=>v+1);}}
+            visual={<Visual visual={memory.visual}/>}/>}
           {stage===4&&(!complete?<div>
             <p className="mb-2 text-sm font-bold">{bonus?"Bonus pilihan":"Soalan teras"} {quiz+1}/5</p>
             <Question key={topic.id+"-"+bonus+"-"+quiz} question={activeQ} onCorrect={()=>setCorrect(true)}/>

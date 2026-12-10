@@ -8,7 +8,7 @@ export const ADD_SUB_MEMORY_CARDS={
     C("tambah","＋","Apakah nama tanda ini?","Tanda tambah. Satukan dua kumpulan untuk mencari jumlah.",V("join",[2,3],"🍓")),
     C("sama","＝","Apakah maksud tanda ini?","Nilai di sebelah kiri sama dengan nilai di sebelah kanan.",V("balance",[2,3,5],"🍓")),
     C("sambung","🍓 + 🍓","Ada 3 strawberi. Tambah 2 lagi. Bagaimana sambung bilang?","Mula daripada 3. Sebut 4 dan 5. Semuanya 5 strawberi.",V("join",[3,2],"🍓")),
-    C("kedua-sisi","5 = 1 + 4","Adakah kedua-dua belah sama nilai?","Ya. 1 tambah 4 ialah 5. Kedua-dua belah bernilai 5.",V("balance",[1,4,5],"🍓")),
+    C("kedua-sisi","5 = 1 + 4","Adakah kedua-dua belah sama nilai?","Ya. 1 tambah 4 ialah 5. Kedua-dua belah bernilai 5.",V("balance-reverse",[1,4,5],"🍓")),
     C("sifar","4 + 0","Jika tiada strawberi ditambah, berapa yang ada?","Masih 4. Tambah sifar bermaksud tiada yang ditambah.",E(4,"+",0,4)),
   ],
   "tambah-cepat":[
@@ -16,7 +16,7 @@ export const ADD_SUB_MEMORY_CARDS={
     C("arah","＋","Untuk tambah, ke arah mana kita lompat?","Maju ke nombor yang lebih besar.",L(6,7,8)),
     C("langkah","6 + 4","Berapa kali kita perlu melompat dari 6?","Empat kali: 7, 8, 9, 10.",L(6,7,8,9,10)),
     C("tiada-lompatan","6 + 0","Perlu lompat jika tambah sifar?","Tidak. Kekal di 6.",E(6,"+",0,6)),
-    C("pasangan","7 + 3  ·  6 + 4","Adakah dua pasangan ini beri jumlah yang sama?","Ya. Kedua-duanya berjumlah 10.",V("balance",[7,3,10],"🌟")),
+    C("pasangan","7 + 3  ·  6 + 4","Adakah dua pasangan ini beri jumlah yang sama?","Ya. Kedua-duanya berjumlah 10.",V("balance-pairs",[7,3,6,4])),
   ],
   "tambah-mudah":[
     C("ikat","✏️","Berapa batang pensel dalam satu ikat puluh?","Sepuluh batang. Satu ikat puluh bernilai 10.",V("places",[10],"✏️")),
@@ -63,8 +63,8 @@ export const ADD_SUB_MEMORY_CARDS={
   "cerita-tambah-tolak":[
     C("datang","🧸","Ada 3 boneka di pentas. Dua datang. Tambah atau tolak?","Tambah. Gabungkan boneka yang sudah ada dengan boneka yang datang.",V("join",[3,2],"🧸")),
     C("pergi","🧸","Ada 5 boneka. Dua keluar dari pentas. Tambah atau tolak?","Tolak. Kira boneka yang masih ada di pentas.",V("remove",[5,2],"🧸")),
-    C("penerima","Aina menerima","Adam beri 2 boneka kepada Aina. Bilangan siapa bertambah?","Aina. Dia yang menerima dua boneka lagi.",V("join",[3,2],"🧸")),
-    C("pemberi","Adam memberi","Adam beri 2 boneka kepada Aina. Bilangan siapa berkurang?","Adam. Dua boneka keluar daripada kumpulannya.",V("remove",[5,2],"🧸")),
+    C("penerima","Aina menerima","Aina ada 3 boneka. Adam beri 2 kepadanya. Bilangan siapa bertambah?","Aina. Dia yang menerima dua boneka lagi.",V("join",[3,2],"🧸")),
+    C("pemberi","Adam memberi","Adam ada 5 boneka. Dia beri 2 kepada Aina. Bilangan siapa berkurang?","Adam. Dua boneka keluar daripada kumpulannya.",V("remove",[5,2],"🧸")),
     C("cerita-sendiri","5 − 2","Cuba sebut cerita sendiri untuk 5 tolak 2.","Contoh: Ada 5 boneka. Dua keluar. Berapa yang tinggal?",V("remove",[5,2],"🧸")),
   ],
   "selesaikan":[
