@@ -1,7 +1,7 @@
 import { malaysiaRecordDateTime } from "@/lib/recordTime.mjs";
 import { studentStudyHistory } from "@/lib/studentStudyHistory.mjs";
 import React, { useState, useEffect, useCallback } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
 import {
   BookOpen, UserCheck, UserX, ShieldAlert,
@@ -25,6 +25,8 @@ import { getChildSessionToken } from "@/lib/childSessionToken";
 
 export default function StudentDashboard() {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const catalogueFromWallet = searchParams.get("kedai") === "avatar";
   const { toast } = useToast();
   const { returnToParentMode } = useViewMode();
   const { user: authUser } = useAuth();
@@ -496,14 +498,18 @@ export default function StudentDashboard() {
       )}
 
       {/* Avatar Shop Modal */}
-      {showAvatarShop && (
+      {(showAvatarShop || catalogueFromWallet) && (
         <AvatarShop
           walletBalance={wallet?.balance || 0}
           ownedItems={ownedItems}
           equippedItems={equippedItems}
           onBuy={handleBuyItem}
           onEquip={handleEquipItem}
-          onClose={() => setShowAvatarShop(false)}
+          browseOnly={catalogueFromWallet}
+          onClose={() => {
+            if (catalogueFromWallet) navigate("/wallet", { replace: true });
+            else setShowAvatarShop(false);
+          }}
         />
       )}
     </div>

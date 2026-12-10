@@ -20,6 +20,7 @@ export default function AvatarShop({
   equippedItems = {},
   onBuy,
   onEquip,
+  browseOnly = false,
   onClose,
 }) {
   const [activeSlot, setActiveSlot] = useState("hat");
@@ -36,7 +37,7 @@ export default function AvatarShop({
   const handleBuy = async (item) => {
     setBusy(item.id);
     try {
-      await onBuy(item);
+      if (!browseOnly) await onBuy(item);
     } finally {
       setBusy(null);
     }
@@ -45,15 +46,15 @@ export default function AvatarShop({
   const handleEquip = async (item) => {
     setBusy(item.id);
     try {
-      await onEquip(item);
+      if (!browseOnly) await onEquip(item);
     } finally {
       setBusy(null);
     }
   };
 
   return (
-    <Dialog open onOpenChange={onClose}>
-      <DialogContent className="max-w-lg bg-white border-[#DEE3D8]">
+    <Dialog open onOpenChange={open => { if (!open) onClose(); }}>
+      <DialogContent className="max-h-[90dvh] w-[calc(100%-1.5rem)] max-w-lg overflow-y-auto border-[#DEE3D8] bg-white p-4 sm:p-6">
         <DialogHeader>
           <DialogTitle className="flex items-center justify-between text-lg font-bold font-heading text-[#10261F]">
             <span>Kedai Avatar</span>
@@ -80,7 +81,7 @@ export default function AvatarShop({
           ))}
         </div>
 
-        <div className="grid grid-cols-3 gap-3 max-h-[380px] overflow-y-auto pr-1">
+        <div className="grid max-h-[380px] grid-cols-2 gap-2 overflow-y-auto pr-1 sm:grid-cols-3 sm:gap-3">
           {itemsBySlot[activeSlot].map((item) => {
             const owned = ownedItems.includes(item.id);
             const equipped = equippedItems[item.slot] === item.id;
@@ -106,7 +107,11 @@ export default function AvatarShop({
                   {item.description}
                 </p>
 
-                {equipped ? (
+                {browseOnly ? (
+                  <span className="inline-flex min-h-9 items-center justify-center gap-1 rounded-lg bg-amber-50 px-2 text-xs font-bold text-amber-900">
+                    {equipped ? "Dipakai" : owned ? "Dimiliki" : <><Coins aria-hidden="true" className="size-3" /> {item.price} syiling</>}
+                  </span>
+                ) : equipped ? (
                   <Button
                     onClick={() => handleEquip(item)}
                     disabled={busy === item.id}
@@ -155,7 +160,7 @@ export default function AvatarShop({
         </div>
 
         <p className="text-xs text-center text-[#586D65] font-medium mt-2">
-          Beli item guna Syiling Emas, kemudian pakai pada avatar kamu.
+          {browseOnly ? "Kamu boleh lihat item dan harga. Penebusan dari dompet belum dibuka." : "Beli item guna Syiling Emas, kemudian pakai pada avatar kamu."}
         </p>
       </DialogContent>
     </Dialog>

@@ -53,9 +53,14 @@ export default function WalletPage() {
         </div>
         <div className="mt-5 flex flex-wrap items-center justify-between gap-x-5 gap-y-3 border-t border-[#F3E2B8]/25 pt-4 sm:mt-6">
           <p className="text-sm font-medium text-[#E1F2E8] sm:text-base">Selesaikan misi untuk kumpul syiling.</p>
-          <Link to="/study" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#FFDA85] px-4 text-sm font-extrabold text-[#3C260D] hover:bg-[#FFEAB7] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFE9AC]">
-            <Compass aria-hidden="true" className="size-4" /> Lihat Misi <ArrowRight aria-hidden="true" className="size-4" />
-          </Link>
+          <div className="flex flex-wrap gap-2">
+            <Link to="/study" className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#F3E2B8]/40 px-3 text-sm font-extrabold text-[#FFF5D9] hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFE9AC]">
+              <Compass aria-hidden="true" className="size-4" /> Lihat Misi
+            </Link>
+            <Link to="/dashboard?kedai=avatar" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#FFDA85] px-4 text-sm font-extrabold text-[#3C260D] hover:bg-[#FFEAB7] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFE9AC]">
+              <Gift aria-hidden="true" className="size-4" /> Lihat Ganjaran <ArrowRight aria-hidden="true" className="size-4" />
+            </Link>
+          </div>
         </div>
       </section>
       <section aria-labelledby="wallet-history" className="space-y-3 sm:space-y-4">
