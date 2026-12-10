@@ -1,240 +1,126 @@
-import { createClientFromRequest } from 'npm:@base44/sdk@0.8.40';
-import { hashSecretPBKDF2 } from '../../shared/authGuard.ts';
+import { createClientFromRequest } from "npm:@base44/sdk@0.8.40";
+import { hashSecretPBKDF2, verifySecret } from "../../shared/authGuard.ts";
+import { childSetupInput } from "../../shared/childOnboarding.mjs";
 
-// Helper function to generate student codes (e.g. SQ-A1B2C3)
-const generateStudentId = () => {
-  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-  let id = 'SQ-';
-  for (let i = 0; i < 6; i++) {
-    id += chars.charAt(Math.floor(Math.random() * chars.length));
-  }
-  return id;
-};
+const avatarChoices = new Set(["🦖","🦉","🤖","⭐","🐱","🦊"]);
+const codeChars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+function studentCode() {
+  const bytes = crypto.getRandomValues(new Uint8Array(6));
+  return "SQ-" + [...bytes].map(value => codeChars[value % codeChars.length]).join("");
+}
+function reply(body: unknown, status = 200) { return Response.json(body, { status }); }
+const validKey = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 export default async function(req: Request): Promise<Response> {
-  const resHeaders = {
-    "content-type": "application/json",
-    "Access-Control-Allow-Origin": "*",
-    "Access-Control-Allow-Methods": "POST, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type, Authorization"
-  };
-
-  if (req.method === "OPTIONS") {
-    return new Response(null, { status: 204, headers: resHeaders });
-  }
-
+  let stage = "session";
   try {
-    const base44 = createClientFromRequest(req);
-
-    // 1. Verify parent authentication session
-    const authUser = await base44.auth.me().catch(() => null);
-    if (!authUser || !authUser.id) {
-      return Response.json(
-        { success: false, error: 'Sesi log masuk ibu bapa tidak ditemui. Sila log masuk semula.' },
-        { status: 200, headers: resHeaders }
-      );
+    const client = createClientFromRequest(req);
+    const actor = await client.auth.me().catch(() => null);
+    if (!actor?.id) return reply({ success:false, error:"Log masuk semula sebagai ibu bapa." },401);
+    const db = client.asServiceRole.entities;
+    const parent = await db.User.get(actor.id);
+    if (parent.id !== actor.id || parent.is_child_account === true || parent.app_role !== "parent") {
+      return reply({ success:false,error:"Hanya akaun ibu bapa boleh mencipta profil anak." },403);
+    }
+    if (!parent.profile_completed || !parent.parent_pin_hash) {
+      return reply({ success:false,error:"Lengkapkan akaun keluarga dan tetapkan PIN Penjaga dahulu." },409);
     }
 
-    const db = base44.asServiceRole;
-
-    // Safely retrieve parent record from User entity
-    const parentDbRecord = await db.entities.User.get(authUser.id).catch(() => null);
-    const parent = parentDbRecord || authUser || {};
-
-    const parentId = parent.id || authUser.id;
-    const parentEmail = parent.email || authUser.email || "parent@studyquest.com";
-    const parentName = parent.full_name || parent.nickname || authUser.full_name || "Ibu Bapa";
-    const parentRole = String(parent.app_role || parent.role || authUser.app_role || authUser.role || "").toLowerCase();
-
-    if (parent.is_child_account === true || (parentRole !== "parent" && parentRole !== "admin" && parent.is_admin !== true)) {
-      return Response.json(
-        { success: false, error: 'Hanya akaun ibu bapa atau pentadbir dibenarkan mencipta profil anak.' },
-        { status: 403, headers: resHeaders }
-      );
-    }
-
-    // 2. Parse request payload
     const body = await req.json().catch(() => ({}));
-    const nickname = (body.nickname || body.fullName || "Anak").trim();
-    const fullName = (body.fullName || nickname).trim();
-    const pin = (body.pin || "").trim();
-    const educationLevel = (body.grade || body.education_level || "Tahun 1").trim();
-    const selectedAvatar = body.selectedAvatar || body.selected_avatar || "🦖";
-    const selectedCreature = (body.selectedCreature || body.selected_creature || "mat").trim();
-
-    if (!nickname || !pin) {
-      return Response.json(
-        { success: false, error: 'Nama panggilan dan PIN 4-digit adalah wajib.' },
-        { status: 200, headers: resHeaders }
-      );
+    const inputs = childSetupInput({ nickname:body.nickname, fullName:body.fullName, grade:body.grade,
+      pin:body.pin, pinConfirmation:body.pin_confirmation, schoolName:body.school_name, className:body.class_name });
+    if (inputs.error) return reply({ success:false,error:inputs.error },400);
+    if (typeof body.setup_key !== "string" || !validKey.test(body.setup_key)) {
+      return reply({ success:false,error:"Muat semula StudyQuest dan gunakan borang Tambah Anak yang terkini." },400);
     }
 
-    if (!/^\d{4,6}$/.test(pin)) {
-      return Response.json(
-        { success: false, error: 'PIN mestilah 4 hingga 6 digit nombor.' },
-        { status: 200, headers: resHeaders }
-      );
+    const { nickname, grade, pin, fullName, schoolName, className } = inputs;
+    const selectedAvatar = avatarChoices.has(body.selectedAvatar) ? body.selectedAvatar : "🦖";
+    const selectedCreature = typeof body.selectedCreature==="string" && /^[a-z][a-z0-9_]{0,35}$/.test(body.selectedCreature) ? body.selectedCreature : "mat";
+    const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(parent.id + ":" + body.setup_key.toLowerCase()));
+    const tag = Array.from(new Uint8Array(digest).slice(0,16), byte=>byte.toString(16).padStart(2,"0")).join("");
+    const email = "family-child-" + tag + "@studyquest.com";
+    const prefix = nickname.toLowerCase().replace(/[^a-z0-9]/g,"").slice(0,24) || "murid";
+    const lookup = async () => (await db.User.filter({ email }, "-created_date", 2))[0];
+    stage = "registration";
+    let child = await lookup();
+    if (!child) {
+      // Virtual email is not the child's login and never goes to the browser.
+      // Retrying the same form never generates a new registration address.
+      try { await client.auth.register({ email, password:"Sq!" + crypto.randomUUID() + "9z", full_name:fullName || nickname }); }
+      catch { /* creation can already have succeeded or be in flight; confirm below */ }
+      child = await lookup();
     }
+    if (!child?.id || (child.linked_parent_id && child.linked_parent_id !== parent.id)
+        || (child.app_role && child.app_role !== "student") || child.role === "admin") throw new Error("Unexpected account");
 
-    // 3. Generate child account credentials safely
-    const cleanNick = nickname.toLowerCase().replace(/[^a-z0-9]/g, "") || "student";
-    const randomDigits = Math.floor(1000 + Math.random() * 9000);
-    const generatedUsername = `${cleanNick}_${randomDigits}`;
-    const studentId = generateStudentId();
-    const virtualEmail = `${cleanNick}.${parentId.substring(0, 6)}.${randomDigits}@studyquest.com`;
-
-    // 4. Create User record via auth.register (creates an unverified User record immediately).
-    //    entities.User.create() silently fails to persist for the built-in User entity.
-    //    inviteUser only sends an email — the User record is not created until the invitee accepts.
-    //    auth.register creates the User record now; the childLogin function bypasses standard auth
-    //    (looks up by username + PIN), so email verification is not needed for PIN-based login.
-    const registerPassword = `SQchild_${pin}_${randomDigits}!2026`;
-    try {
-      await base44.auth.register({ email: virtualEmail, password: registerPassword, full_name: fullName });
-    } catch (regErr: any) {
-      console.error("auth.register error:", regErr);
-      return Response.json(
-        { success: false, error: "Gagal menjana akaun murid. Sila cuba lagi." },
-        { status: 200, headers: resHeaders }
-      );
-    }
-
-    // 5. Look up the newly created User record by email using service role
-    let newStudent: any = null;
-    try {
-      const matchingUsers = await db.entities.User.filter({ email: virtualEmail });
-      if (matchingUsers && matchingUsers.length > 0) {
-        newStudent = matchingUsers[0];
+    const childId = child.id;
+    const ownership = { parent_id:parent.id,child_id:childId,status:"active" };
+    stage = "profile";
+    let relation = (await db.ParentChildRelationship.filter(ownership,"-created_date",1))[0];
+    if (!relation) {
+      const username = child.username || prefix + "_" + tag.slice(0,10);
+      let sid = child.student_id;
+      for (let i=0; !sid && i<6; i++) {
+        const candidate = studentCode();
+        if (!(await db.User.filter({student_id:candidate},"-created_date",1)).length) sid=candidate;
       }
-    } catch (lookupErr: any) {
-      console.error("User lookup error:", lookupErr);
+      if (!sid) throw new Error("Student ID unavailable");
+      child = await db.User.update(childId, {
+        app_role:"student", is_child_account:true, linked_parent_id:parent.id, status:"active",
+        nickname, full_name:fullName || nickname, username, student_id:sid,
+        education_level:grade, school_year:grade,
+        selected_avatar:selectedAvatar, avatar_emoji:selectedAvatar, selected_creature:selectedCreature,
+        pin_hash:await hashSecretPBKDF2(pin), child_login_pin:null, pin_enabled:true, login_method:"both",
+        country:parent.country || "Malaysia", preferred_language:"ms", profile_completed:true,
+        school_name:schoolName || "", class_name:className || "",
+      });
+      if (child?.id!==childId || child.linked_parent_id!==parent.id || child.pin_enabled!==true || child.education_level!==grade) throw new Error("No saved profile receipt");
+
+      stage = "initialisation";
+      const [wallets, progress] = await Promise.all([
+        db.Wallet.filter({ student_id:childId },"created_date",1),
+        db.Progress.filter({ student_id:childId },"created_date",1),
+      ]);
+      if (!wallets.length && !(await db.Wallet.create({student_id:childId,balance:0}))?.id) throw new Error("No wallet receipt");
+      if (!progress.length && !(await db.Progress.create({student_id:childId,total_xp:0,level:1,streak_days:0,total_study_time:0}))?.id) throw new Error("No progress receipt");
+
+      stage = "family-link";
+      relation = (await db.ParentChildRelationship.filter(ownership,"-created_date",1))[0];
+      if (!relation) {
+        await db.ParentChildRelationship.create({ ...ownership, relationship:"parent",linked_at:new Date().toISOString(),
+          profile:{full_name:child.full_name,nickname,education_level:grade,selected_avatar:selectedAvatar,
+            username:child.username,student_id:child.student_id},
+        });
+      }
     }
 
-    if (!newStudent || !newStudent.id) {
-      return Response.json(
-        { success: false, error: "Pelayan gagal menjana rekod murid baharu di pangkalan data." },
-        { status: 200, headers: resHeaders }
-      );
+    // Verify durable results, not just successful SDK calls. A replay never resets a ready child's PIN.
+    stage = "confirmation";
+    const [saved, activeLinks] = await Promise.all([
+      db.User.get(childId),
+      db.ParentChildRelationship.filter(ownership,"-created_date",1),
+    ]);
+    if (saved.id!==childId || saved.linked_parent_id!==parent.id || !activeLinks.length ||
+        !saved.student_id || !saved.username || !saved.profile_completed || !saved.pin_hash || saved.pin_enabled!==true) {
+      throw new Error("Missing durable receipt");
+    }
+    const pinCheck = await verifySecret(pin,saved.pin_hash);
+    if (saved.nickname!==nickname || saved.education_level!==grade || !pinCheck.valid) {
+      return reply({ success:false,error:"Profil ini sudah disimpan. Semak Anak Saya sebelum membuat perubahan atau menambah profil baharu." },409);
     }
 
-    const newStudentId = newStudent.id;
-
-    // 6. Update the User record with all student-specific fields (PBKDF2 hashed PIN, no plaintext storage)
-    const hashedPin = await hashSecretPBKDF2(pin);
-    await db.entities.User.update(newStudentId, {
-      app_role: "student",
-      nickname: nickname,
-      full_name: fullName,
-      username: generatedUsername,
-      student_id: studentId,
-      pin_hash: hashedPin,
-      child_login_pin: null,
-      pin_enabled: true,
-      login_method: "both",
-      is_child_account: true,
-      profile_completed: true,
-      linked_parent_id: parentId,
-      selected_avatar: selectedAvatar,
-      avatar_emoji: selectedAvatar,
-      selected_creature: selectedCreature,
-      date_of_birth: body.dateOfBirth || body.date_of_birth || undefined,
-      gender: body.gender || undefined,
-      school_name: body.school_name || body.school || undefined,
-      class_name: body.class_name || undefined,
-      state: body.state || parent.state || undefined,
-      district: body.district || parent.district || undefined,
-      country: body.country || parent.country || "Malaysia",
-      education_level: educationLevel,
-      school_year: educationLevel,
-      preferred_language: body.language || "ms",
-      interests: body.interests || [],
-      status: "active"
-    }).catch((err: any) => {
-      console.error("User.update error:", err);
-    });
-
-    // 7. Create ParentChildRelationship with embedded profile
-    await db.entities.ParentChildRelationship.create({
-      parent_id: parentId,
-      child_id: newStudentId,
-      relationship: "parent",
-      status: "active",
-      linked_at: new Date().toISOString(),
-      profile: {
-        full_name: fullName,
-        nickname: nickname,
-        education_level: educationLevel,
-        selected_avatar: selectedAvatar,
-        selected_creature: selectedCreature,
-        username: generatedUsername,
-        student_id: studentId
-      }
-    }).catch((err: any) => {
-      console.warn("ParentChildRelationship create note:", err);
-    });
-
-    // 8. Create approved LinkRequest record with embedded student_profile
-    await db.entities.LinkRequest.create({
-      student_id: newStudentId,
-      student_name: nickname,
-      student_username: generatedUsername,
-      student_email: virtualEmail,
-      parent_id: parentId,
-      parent_email: parentEmail,
-      parent_name: parentName,
-      initiated_by: "parent",
-      status: "approved",
-      student_profile: {
-        full_name: fullName,
-        nickname: nickname,
-        education_level: educationLevel,
-        selected_avatar: selectedAvatar,
-        username: generatedUsername,
-        student_id: studentId
-      }
-    }).catch((err: any) => {
-      console.warn("LinkRequest creation note:", err);
-    });
-
-    // 9. Link child ID to parent user record
-    const currentLinked = Array.isArray(parent.linked_student_ids) ? parent.linked_student_ids : [];
-    if (!currentLinked.includes(newStudentId)) {
-      await db.entities.User.update(parentId, {
-        linked_student_ids: [...currentLinked, newStudentId]
-      }).catch(() => null);
+    // Preserve the legacy index, but the active relationship remains the source of truth.
+    if (!parent.linked_student_ids?.includes(childId)) {
+      await db.User.update(parent.id,{linked_student_ids:[...new Set([...(parent.linked_student_ids || []),childId])]}).catch(()=>null);
     }
-
-    // 10. Initialize Wallet and Progress
-    await db.entities.Wallet.create({ student_id: newStudentId, balance: 0 }).catch(() => null);
-    await db.entities.Progress.create({
-      student_id: newStudentId,
-      total_xp: 0,
-      level: 1,
-      streak_days: 0,
-      total_study_time: 0
-    }).catch(() => null);
-
-    return Response.json({
-      success: true,
-      message: "Profil anak berjaya dicipta!",
-      student: {
-        id: newStudentId,
-        nickname: nickname,
-        full_name: fullName,
-        username: generatedUsername,
-        student_id: studentId,
-        child_login_pin: pin,
-        education_level: educationLevel,
-        selected_avatar: selectedAvatar,
-        selected_creature: selectedCreature
-      }
-    }, { status: 200, headers: resHeaders });
-
+    return reply({success:true,profile_ready:true,student:{
+      id:saved.id,nickname:saved.nickname,full_name:saved.full_name,username:saved.username,student_id:saved.student_id,
+      education_level:saved.education_level,selected_avatar:saved.selected_avatar,avatar_emoji:saved.avatar_emoji,
+      selected_creature:saved.selected_creature,pin_ready:true,
+    }});
   } catch (error: any) {
-    console.error("CreateChildAccount Error:", error);
-    return Response.json(
-      { success: false, error: error.message || "Gagal mendaftarkan profil anak." },
-      { status: 200, headers: resHeaders }
-    );
+    console.warn("createChildAccount could not confirm",stage,error?.name);
+    return reply({ success:false,error:"Profil belum dapat disahkan. Cuba Simpan Profil Anak sekali lagi, atau semak Anak Saya." },503);
   }
 }
