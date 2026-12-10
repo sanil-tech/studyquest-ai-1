@@ -1,3 +1,4 @@
+import {useReviewNumberProgress} from "@/lib/reviewNumberProgress";
 import ReviewNarration,{ReviewNarrationSwitch,reviewQuestionSlot,useReviewAnswerAudio} from "@/components/lesson/ReviewNarration";
 import SukuMissionSuccess from "@/components/lesson/SukuMissionSuccess";
 import { PracticeSoundSwitch, useDraftPracticeCelebration } from "@/components/lesson/PracticeCelebration";
@@ -104,9 +105,10 @@ function Question({q,onNext,next,onCorrect,audioIndex,practiceAudio}){
  <div className="lk-baskets"><Quantities n={q.a} label="Bekalan A"/><Quantities n={q.b} label="Bekalan B"/></div>
  <div className="sq-choice-row" role="group" aria-label="Pilihan jawapan">{q.options.map((val,i)=><button type="button" key={val} className="lk-option" aria-pressed={i===choice} disabled={right} onClick={()=>{if(right)return;C(i);if(i===q.correctIndex)voice.reward(onCorrect);}}>{val}</button>)}</div>
  {choice!==null&&<p className="lk-feedback" role="status">{right?"Betul! "+q.explanation:q.hint}</p>}
- {right&&<button type="button" ref={ref} className={button} onClick={onNext}>{next}</button>}</div>;
+ {right&&<button type="button" ref={ref} className={button} onClick={()=>onNext(q.options[choice])}>{next}</button>}</div>;
 }
 export default function LebihKurangJourney({blocks,onMap,student=false}){
+ const progress=useReviewNumberProgress();
  const [step,S]=useState(-1),[part,P]=useState(0),[index,I]=useState(0),[bonus,B]=useState(false),[done,D]=useState(false),[recall,setRecall]=useState(false),head=useRef(null);
  const [,,concept,worked,practice,quiz]=useMemo(()=>blocks.map(x=>x.content),[blocks]);
  const celebration=useDraftPracticeCelebration(step===5&&!done?index:null);
@@ -138,7 +140,7 @@ export default function LebihKurangJourney({blocks,onMap,student=false}){
     <figcaption>{recall?"Lihat kumpulan benih yang ditanda.":"Lihat kedua-dua bekalan dahulu."}</figcaption>
    </figure>
  </RecallReveal>}
- {step===5&&(done?<SukuMissionSuccess mission="more" onMap={onMap}/>:index===5&&!bonus?<SukuMissionSuccess mission="more" onMap={onMap} onBonus={()=>B(true)}/>:<div className="lk-section"><p className="lk-quiz-count">{index<5?"Latihan utama":"Bonus pilihan"} · Soalan {index%5+1} daripada 5</p><PracticeSoundSwitch celebration={celebration}/><Question audioIndex={index} key={index} q={q} onCorrect={celebration.reward} next={index===4?"Selesai latihan utama":index===9?"Tamat pengembaraan":"Soalan seterusnya"} onNext={()=>index===9?D(true):I(index+1)}/></div>)}
+ {step===5&&(done?<SukuMissionSuccess mission="more" onMap={onMap}/>:index===5&&!bonus?<SukuMissionSuccess mission="more" onMap={onMap} onBonus={()=>B(true)}/>:<div className="lk-section"><p className="lk-quiz-count">{index<5?"Latihan utama":"Bonus pilihan"} · Soalan {index%5+1} daripada 5</p><PracticeSoundSwitch celebration={celebration}/><Question audioIndex={index} key={index} q={q} onCorrect={celebration.reward} next={index===4?"Selesai latihan utama":index===9?"Tamat pengembaraan":"Soalan seterusnya"} onNext={answer=>progress.take(index,answer,()=>index===9?D(true):I(index+1))}/></div>)}
  </div>
  {!student&&<p className="lk-foot">Pratonton sahaja. Tiada TP, syiling atau XP.</p>}
  </div></section>;

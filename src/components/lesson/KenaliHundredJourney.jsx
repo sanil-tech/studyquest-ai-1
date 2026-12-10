@@ -1,3 +1,4 @@
+import {useReviewNumberProgress} from "@/lib/reviewNumberProgress";
 import ReviewNarration,{ReviewNarrationSwitch,reviewQuestionSlot,useReviewAnswerAudio} from "@/components/lesson/ReviewNarration";
 import SukuMissionSuccess from "@/components/lesson/SukuMissionSuccess";
 import { PracticeSoundSwitch, useDraftPracticeCelebration } from "@/components/lesson/PracticeCelebration";
@@ -99,7 +100,7 @@ function PickNumber({q,onNext,nextLabel,onCorrect,audioIndex,audioPrefix}){
     <p className="font-semibold">{q.instruction}</p><Board {...q}/>
     <div className="sq-choice-row" role="group" aria-label="Pilihan jawapan">{q.options.map((o,i)=><button key={o} type="button" className={selected===i&&correct?main:soft} disabled={correct} onClick={()=>{if(correct)return;S(i);if(i===q.correctIndex)voice.reward(onCorrect);}}>{o}</button>)}</div>
     <p role="status" className="min-h-6">{selected!==null&&(correct?"Betul! "+q.number+" ialah "+q.word+".":q.hint)}</p>
-    {correct&&<button className={main} onClick={onNext}>{nextLabel}</button>}
+    {correct&&<button className={main} onClick={()=>onNext(q.options[selected])}>{nextLabel}</button>}
   </div>;
 }
 function Flash({number,onNext,last}){
@@ -123,6 +124,7 @@ function Flash({number,onNext,last}){
 const independent={...modelHundred(42),instruction:"Bilang dulang penuh, kemudian bilang benih di luar. Pilih angka.",options:["24","40","42"],correctIndex:2,hint:"Kira empat dulang sepuluh-sepuluh. Kemudian kira benih di luar."};
 const flash=[28,53,80,100];
 export default function KenaliHundredJourney({plan,onMap,student=false}){
+  const progress=useReviewNumberProgress();
   const [step,S]=useState(-1),[index,I]=useState(0),[optional,O]=useState(false),[done,D]=useState(false);
   const celebration=useDraftPracticeCelebration(step===5&&!done?index:null);
   const h=useRef(null);
@@ -150,7 +152,7 @@ export default function KenaliHundredJourney({plan,onMap,student=false}){
       {step===4&&<><p>Kad {index+1} daripada {flash.length}</p><Flash key={index} number={flash[index]} last={index===flash.length-1} onNext={()=>index===flash.length-1?go(5):go(4,index+1)}/></>}
       {step===5&&(done?<SukuMissionSuccess mission="hundred" onMap={onMap}/>:index===5&&!optional?
         <SukuMissionSuccess mission="hundred" onMap={onMap} onBonus={()=>O(true)}/>:
-        <><p>{index<5?"Latihan":"Pilihan"} · Soalan {index%5+1} daripada 5</p><PracticeSoundSwitch celebration={celebration}/><PickNumber audioIndex={index} key={index} q={questions[index]} onCorrect={celebration.reward} onNext={()=>index===9?D(true):I(index+1)} nextLabel={index===9?"Tamat pengembaraan":index===4?"Selesai lima latihan":"Soalan seterusnya"}/></>)}
+        <><p>{index<5?"Latihan":"Pilihan"} · Soalan {index%5+1} daripada 5</p><PracticeSoundSwitch celebration={celebration}/><PickNumber audioIndex={index} key={index} q={questions[index]} onCorrect={celebration.reward} onNext={answer=>progress.take(index,answer,()=>index===9?D(true):I(index+1))} nextLabel={index===9?"Tamat pengembaraan":index===4?"Selesai lima latihan":"Soalan seterusnya"}/></>)}
       {!student&&<p className="border-t border-emerald-100 pt-2 text-sm text-slate-700">Pratonton sahaja. Tiada rekod TP, syiling atau XP.</p>}
     </div>
   </section>;

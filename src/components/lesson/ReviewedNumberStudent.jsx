@@ -1,23 +1,45 @@
-import {useMemo,useState} from "react";
+import {useMemo,useRef,useState} from "react";
 import {ReviewNarrationContext} from "@/lib/reviewNarrationContext";
+import {ReviewNumberProgress} from "@/lib/reviewNumberProgress";
 import {CuratedNumberJourney,reviewedNumberJourneys} from "@/components/admin/NumberChapterReview";
 import NumberBatchReview from "@/components/admin/NumberBatchReview";
 import {findCuratedMathYear1Lesson} from "@/data/kssr/matematikTahun1";
 import {MISSION_SUCCESS_CLIP} from "../../../base44/shared/numberMissionSuccess.mjs";
+const finalActivity=new Set(["round","pattern","estimate"]);
 
-export default function ReviewedNumberStudent({release,onMap,onCoreComplete}){
- const [enabled,setEnabled]=useState(true);
+export default function ReviewedNumberStudent({release,onMap,onCoreComplete,onReviewComplete}){
+ const [enabled,setEnabled]=useState(true), [saving,setSaving]=useState(false),[error,setError]=useState("");
+ const replies=useRef([]),busy=useRef(false);
+ const {mission,name}=release;
  const context=useMemo(()=>({
    enabled,toggle:()=>setEnabled(x=>!x),ending:release.ending,
    urls:Object.fromEntries(Object.entries(release.clips).map(([slot,c])=>[slot,c.url]))
  }),[enabled,release]);
- const {mission,name}=release;
+ const finish=async next=>{
+   if(busy.current)return;
+   if(!onCoreComplete){next();return;}
+   busy.current=true;setSaving(true);setError("");
+   try{await onCoreComplete(replies.current.slice(0,5));next();}
+   catch{setError("Kemajuan belum disimpan. Cuba simpan semula.");}
+   finally{busy.current=false;setSaving(false);}
+ };
+ const take=(i,value,next)=>{
+   if(busy.current)return;
+   if(i<5)replies.current[i]=value;
+   if(i===4&&!finalActivity.has(mission)){void finish(next);return;}
+   next();
+   if(i===9)onReviewComplete?.();
+ };
  const Journey=reviewedNumberJourneys[mission];
  const curated=mission==="compare"||mission==="round";
  const legacy=curated?findCuratedMathYear1Lesson({subtopic:name}):null;
- return <ReviewNarrationContext.Provider value={context}>
+ return <ReviewNumberProgress.Provider value={{take,finish}}>
+  <ReviewNarrationContext.Provider value={context}>
+   {saving&&<p role="status">Menyimpan kemajuan…</p>}
+   {error&&<p role="alert">{error}</p>}
    {Journey?<Journey onMap={onMap} student/>:curated?
-      <CuratedNumberJourney onCoreComplete={mission==="compare"?onCoreComplete:undefined} student kind={mission} lesson={legacy} title={name} onMap={onMap} trialClips={{[MISSION_SUCCESS_CLIP]:release.ending}}/>:
+      <CuratedNumberJourney student kind={mission} lesson={legacy} title={name} onMap={onMap} trialClips={{[MISSION_SUCCESS_CLIP]:release.ending}}/>:
       <NumberBatchReview student kind={mission} onMap={onMap}/>}
- </ReviewNarrationContext.Provider>;
+  </ReviewNarrationContext.Provider>
+ </ReviewNumberProgress.Provider>;
 }

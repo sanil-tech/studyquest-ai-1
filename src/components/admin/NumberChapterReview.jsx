@@ -1,3 +1,4 @@
+import {useReviewNumberProgress} from "@/lib/reviewNumberProgress";
 import ReviewNarration,{ReviewNarrationSwitch} from "@/components/lesson/ReviewNarration";
 import {ReviewNarrationContext} from "@/lib/reviewNarrationContext";
 import {findNarration,narrationKeys,readNumberNarration} from "@/lib/reviewedNumberNarration";
@@ -70,6 +71,7 @@ function MobileVisual({visual}){
  return visual?<div className="mx-auto w-full min-w-0 max-w-xl overflow-x-auto"><MathVisualDiagram visual={visual}/></div>:null;
 }
 export function CuratedNumberJourney({kind,lesson,title,onMap,trialClips,student=false,onCoreComplete}){
+ const progress=useReviewNumberProgress();
  const [stage,setStage]=useState(0),[furthest,setFurthest]=useState(0),[sample,setSample]=useState(0),[choice,setChoice]=useState(""),[reveal,setReveal]=useState(false),[index,setIndex]=useState(0),[offer,setOffer]=useState(false),[done,setDone]=useState(false);
  const [savedAnswers,setSavedAnswers]=useState([]);
  const [saving,setSaving]=useState(false),[saveError,setSaveError]=useState("");
@@ -131,10 +133,10 @@ export function CuratedNumberJourney({kind,lesson,title,onMap,trialClips,student
   </div>}
   {stage===3&&<RecallReveal prompt={flash.front} answer={flash.back} revealed={reveal} onReveal={()=>setReveal(v=>!v)} onNext={()=>go(4)}>{comparison?<RambutanPairs revealed={reveal}/>:<BundarDistanceGuide start={20} number={25} reveal={reveal}/>}</RecallReveal>}
   {stage===4&&!done&&(!offer||(!comparison&&!roundSolved))&&<PracticeSoundSwitch celebration={celebration}/>}
-  {stage===4&&(offer?(!comparison&&!roundSolved?<BundarMissionDrive renderNarration={cue=><ReviewNarration slot={cue}/>} onArrive={()=>{if(!trialClips)celebration.reward();setRoundSolved(true);}}/>:<SukuMissionSuccess mission={kind} onMap={onMap} scene={endingScene} clips={trialClips} audioEnabled={!!trialClips&&!!voice?.enabled} onBonus={()=>{setIndex(5);setChoice("");setOffer(false);}}/>):<div className={card}><p>{index<5?"Teras":"Pilihan"} · Soalan {index%5+1} daripada 5</p><h3 className="text-xl font-bold">{q.stem}</h3><MobileVisual visual={q.visual}/>
+  {stage===4&&(offer?(!comparison&&!roundSolved?<BundarMissionDrive renderNarration={cue=><ReviewNarration slot={cue}/>} onArrive={()=>progress.finish(()=>{if(!trialClips)celebration.reward();setRoundSolved(true);})}/>:<SukuMissionSuccess mission={kind} onMap={onMap} scene={endingScene} clips={trialClips} audioEnabled={!!trialClips&&!!voice?.enabled} onBonus={()=>{setIndex(5);setChoice("");setOffer(false);}}/>):<div className={card}><p>{index<5?"Teras":"Pilihan"} · Soalan {index%5+1} daripada 5</p><h3 className="text-xl font-bold">{q.stem}</h3><MobileVisual visual={q.visual}/>
     <div className="sq-choice-stack" role="group" aria-label="Pilihan jawapan">{q.choices.map(c=><button type="button" className={neutral} key={c} aria-pressed={choice===c} disabled={choice===q.answer} onClick={()=>{if(choice===q.answer)return;setChoice(c);if(c===q.answer){setWaitingAudio(true);if(!celebration.reward(()=>setWaitingAudio(false)))setWaitingAudio(false);}}}>{c}</button>)}</div>
     {choice&&<p role="status">{choice===q.answer?q.explanation:q.hint}</p>}
-    {saveError&&<p role="alert">{saveError}</p>}{choice===q.answer&&<button type="button" className={button} disabled={saving} onClick={advance}>{index===9?"Tamat pengembaraan":index===4?(comparison?"Selesai latihan teras":"Gerakkan kereta Haris"):"Soalan seterusnya"}</button>}
+    {saveError&&<p role="alert">{saveError}</p>}{choice===q.answer&&<button type="button" className={button} disabled={saving} onClick={()=>progress.take(index,choice,advance)}>{index===9?"Tamat pengembaraan":index===4?(comparison?"Selesai latihan teras":"Gerakkan kereta Haris"):"Soalan seterusnya"}</button>}
   </div>)}
   </>}
   {!student&&<p className="text-sm">{trialClips?"Ujian audio daripada klip Leda tersimpan.":"Pratonton tanpa audio baharu."} Tiada rekod TP, XP atau syiling.</p>}

@@ -1,3 +1,4 @@
+import {useReviewNumberProgress} from "@/lib/reviewNumberProgress";
 import ReviewNarration,{ReviewNarrationSwitch,reviewQuestionSlot,useReviewAnswerAudio} from "@/components/lesson/ReviewNarration";
 import SukuMissionSuccess from "@/components/lesson/SukuMissionSuccess";
 import { PracticeSoundSwitch, useDraftPracticeCelebration } from "@/components/lesson/PracticeCelebration";
@@ -57,7 +58,7 @@ function Task({q,next,label,onCorrect}){
     <p className="text-lg font-bold">{q.prompt}</p><Signs values={correct?q.terms:q.shown} continuous={q.id==="guided-step"}/>
     <div className="sq-choice-row" role="group" aria-label="Pilihan jawapan">{q.options.map(v=><button type="button" key={v} onClick={()=>{if(correct)return;setAnswer(v);if(v===q.answer)voice.reward(onCorrect);}} disabled={correct} className={button}>{v}</button>)}</div>
     {answer!==null&&<p role="status" className="rounded-xl bg-emerald-50 p-3">{correct?"Betul! "+q.explanation:q.hint}</p>}
-    {correct&&<button type="button" className={button} onClick={next}>{label}</button>}
+    {correct&&<button type="button" className={button} onClick={()=>next(answer)}>{label}</button>}
   </section>;
 }
 function Flash({q,next,label}){
@@ -90,6 +91,7 @@ function StoryIllustration({highlightBlank=false}){
   </div>;
 }
 export default function PolaNomborDraftPreview({onMap}){
+  const progress=useReviewNumberProgress();
   const [stage,setStage]=useState(-1);
   const [index,setIndex]=useState(0);
   const [bonus,setBonus]=useState(false);
@@ -128,8 +130,8 @@ export default function PolaNomborDraftPreview({onMap}){
       </>}
       {stage===4&&<><Task key={index} q={getQuestion(lesson.questionIds[index])} next={()=>advance(2)} label={index===0?"Lihat label batas":"Imbas kembali"}/></>}
       {stage===5&&<><p>Kad {index+1} daripada 2.</p><Flash key={index} q={getQuestion(lesson.questionIds[index])} next={()=>advance(2)} label={index===0?"Kad seterusnya":"Mula latihan pengukuhan"}/></>}
-      {stage===6&&(q?<><p>{bonus?"Pilihan":"Teras"} · Soalan {index+1} daripada 5</p><PracticeSoundSwitch celebration={celebration}/><Task key={q.id} q={q} onCorrect={celebration.reward} next={()=>bonus&&index===4?go():setIndex(i=>i+1)} label={index===4?(bonus?"Tamat misi":"Isi label terakhir"):"Soalan seterusnya"}/></>:
-        atMissionEnd&&!missionSolved?<PatternMissionChoice renderNarration={cue=><ReviewNarration slot={cue}/>} solution={missionQuestion.answer} choices={[27,29,28]} onSolved={()=>{if(!celebration.reward(()=>setMissionSolved(true)))setMissionSolved(true);}}>
+      {stage===6&&(q?<><p>{bonus?"Pilihan":"Teras"} · Soalan {index+1} daripada 5</p><PracticeSoundSwitch celebration={celebration}/><Task key={q.id} q={q} onCorrect={celebration.reward} next={answer=>progress.take((bonus?5:0)+index,answer,()=>bonus&&index===4?go():setIndex(i=>i+1))} label={index===4?(bonus?"Tamat misi":"Isi label terakhir"):"Soalan seterusnya"}/></>:
+        atMissionEnd&&!missionSolved?<PatternMissionChoice renderNarration={cue=><ReviewNarration slot={cue}/>} solution={missionQuestion.answer} choices={[27,29,28]} onSolved={()=>progress.finish(()=>{if(!celebration.reward(()=>setMissionSolved(true)))setMissionSolved(true);})}>
           <MissionStoryFrame><StoryIllustration highlightBlank/></MissionStoryFrame>
         </PatternMissionChoice>:missionSolved&&<div ref={successHeading} tabIndex={-1} className="outline-none">
           <SukuMissionSuccess mission="pattern" onMap={onMap} onBonus={()=>{setBonus(true);setIndex(0);}}/>

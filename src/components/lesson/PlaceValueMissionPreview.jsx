@@ -1,3 +1,4 @@
+import {useReviewNumberProgress} from "@/lib/reviewNumberProgress";
 import ReviewNarration,{ReviewNarrationSwitch,reviewQuestionSlot,useReviewAnswerAudio} from "@/components/lesson/ReviewNarration";
 import SukuMissionSuccess from "@/components/lesson/SukuMissionSuccess";
 import { PracticeSoundSwitch, useDraftPracticeCelebration } from "@/components/lesson/PracticeCelebration";
@@ -80,7 +81,7 @@ function Prompt({question,next,nextLabel="Seterusnya",onCorrect,audioIndex,audio
       {question.options.map(v=><button key={v} type="button" disabled={correct} onClick={()=>{if(correct)return;setAnswer(v);if(v===question.answer)voice.reward(onCorrect);}} className={tile+" "+(answer===v?(correct?"border-emerald-700 bg-emerald-100 text-emerald-950":"border-amber-600 bg-amber-50 text-amber-950"):"border-slate-300 bg-white text-slate-900 hover:bg-slate-50")}>{v}</button>)}
     </div>
     {answer&&<p role="status" className="rounded-xl bg-slate-50 px-3 py-2">{correct?`Betul! ${question.feedback}`:question.hint}</p>}
-    {correct&&next&&<button className={button} onClick={next}>{nextLabel}</button>}
+    {correct&&next&&<button className={button} onClick={()=>next(answer)}>{nextLabel}</button>}
   </div>;
 }
 function PlaceBoard({number,next,renderAudio}) {
@@ -123,6 +124,7 @@ function PlaceFlash({question,next,last,renderAudio}) {
 }
 
 export default function PlaceValueMissionPreview({ plan, onMap }) {
+  const progress=useReviewNumberProgress();
   const pack=makePlacePack(plan);
   const [stage,setStage]=useState(0);
   const [tour,setTour]=useState(0);
@@ -183,7 +185,7 @@ export default function PlaceValueMissionPreview({ plan, onMap }) {
       {stage===5&&(
         done?<SukuMissionSuccess mission="place" onMap={onMap}/>:
         !activeQuestion?<SukuMissionSuccess mission="place" onMap={onMap} onBonus={()=>{setExtra(true);setQuestion(0);}}/>:
-        <div className="space-y-3"><p className="text-sm font-bold">{extra?"Pilihan":"Teras"} · Soalan {question+1} daripada 5</p><PracticeSoundSwitch celebration={celebration}/><Prompt audioIndex={(extra?5:0)+question} key={`${extra}-${question}`} question={activeQuestion} onCorrect={celebration.reward} next={()=>extra&&question===4?setDone(true):setQuestion(i=>i+1)} nextLabel={question===4?(extra?"Tamat misi":"Selesai latihan teras"):"Soalan seterusnya"}/></div>
+        <div className="space-y-3"><p className="text-sm font-bold">{extra?"Pilihan":"Teras"} · Soalan {question+1} daripada 5</p><PracticeSoundSwitch celebration={celebration}/><Prompt audioIndex={(extra?5:0)+question} key={`${extra}-${question}`} question={activeQuestion} onCorrect={celebration.reward} next={answer=>progress.take((extra?5:0)+question,answer,()=>extra&&question===4?setDone(true):setQuestion(i=>i+1))} nextLabel={question===4?(extra?"Tamat misi":"Selesai latihan teras"):"Soalan seterusnya"}/></div>
       )}
       <details className="rounded-xl border border-slate-200 bg-white p-3 text-sm">
         <summary className="cursor-pointer font-bold">Pelan AI untuk semakan</summary>

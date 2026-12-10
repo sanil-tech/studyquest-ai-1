@@ -1,3 +1,4 @@
+import {useReviewNumberProgress} from "@/lib/reviewNumberProgress";
 import ReviewNarration,{ReviewNarrationSwitch,useReviewAnswerAudio} from "@/components/lesson/ReviewNarration";
 import SukuMissionSuccess from "@/components/lesson/SukuMissionSuccess";
 import { PracticeSoundSwitch, useDraftPracticeCelebration } from "@/components/lesson/PracticeCelebration";
@@ -105,6 +106,7 @@ function KitKrafFinal({onComplete}) {
 }
 
 export default function KenaliAnggaranDraftPreview({onMap,student=false}){
+  const progress=useReviewNumberProgress();
   const [stage,S]=useState(-1),[step,D]=useState(0),[raw,V]=useState(""),[mark,M]=useState(null),[revealed,R]=useState(false);
   const [card,C]=useState(0),[index,I]=useState(0),[choice,B]=useState(null),[optional,O]=useState(false);
   const [finalDone, setFinalDone]=useState(false);
@@ -169,8 +171,8 @@ export default function KenaliAnggaranDraftPreview({onMap,student=false}){
       {q.visual&&<Trays {...q.visual}/>}
       <div className="sq-choice-stack" role="group" aria-label="Pilihan jawapan">{q.choices.map((o,i)=><button className={secondary} key={o} type="button" aria-pressed={choice===i} disabled={correct} onClick={()=>{if(correct)return;B(i);if(i===q.correct)voice.reward(celebration.reward);}}>{o}</button>)}</div>
       {choice!==null&&<p role="status">{correct?q.feedback:q.hint}</p>}
-      {correct&&<button type="button" className={primary} onClick={moveQuestion}>{index===4?"Ke misi terakhir":"Teruskan"}</button>}</section>}
-    {stage===6&&!finalDone&&<KitKrafFinal onComplete={()=>{if(!celebration.reward(()=>setFinalDone(true)))setFinalDone(true)}}/>}
+      {correct&&<button type="button" className={primary} onClick={()=>progress.take(index,q.choices[choice],moveQuestion)}>{index===4?"Ke misi terakhir":"Teruskan"}</button>}</section>}
+    {stage===6&&!finalDone&&<KitKrafFinal onComplete={()=>progress.finish(()=>{if(!celebration.reward(()=>setFinalDone(true)))setFinalDone(true)})}/>}
     {stage===6&&finalDone&&<SukuMissionSuccess mission="estimate" onMap={onMap} onBonus={()=>{O(true);I(5);B(null);S(5)}}/>}
     {stage===7&&finalDone&&<SukuMissionSuccess mission="estimate" onMap={onMap}/>}
     {!student&&<footer className="text-xs text-[#345346]">Draf ujian. Tiada rekod murid atau penerbitan.</footer>}
