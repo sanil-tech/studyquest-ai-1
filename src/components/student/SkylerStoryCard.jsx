@@ -9,7 +9,7 @@ import round from "@/assets/audio/skyler/round.mp3";
 
 const AUDIO = Object.freeze({ welcome, hint, story, round });
 const MUTE_KEY = "studyquest:skyler-muted";
-const btn = "inline-flex min-h-10 max-w-full items-center justify-center gap-1.5 rounded-lg border border-[#BBD9D0] bg-white px-2.5 py-1.5 text-sm font-bold text-[#174F43] hover:bg-[#E8F5EF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#205C50]";
+const btn = "inline-flex min-h-11 max-w-full items-center justify-center gap-1.5 rounded-lg border border-[#BBD9D0] bg-white px-2.5 py-1.5 text-sm font-bold text-[#174F43] hover:bg-[#E8F5EF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#205C50]";
 
 function isOtherAudioBusy(player) {
   return ["loading", "playing"].includes(getTeacherVoiceState().status) ||
@@ -86,7 +86,7 @@ export default function SkylerStoryCard({ completed = false, storyKey = "story",
       {audioNote && <p role="status" className="mt-1 text-xs text-[#425D54]">{audioNote}</p>}
       <div className="mt-3 flex flex-wrap gap-2">
         {!completed && <>
-          <button type="button" className={btn} onClick={() => show("welcome")}><Volume2 aria-hidden="true" className="size-4" /> Dengar sapaan</button>
+          <button type="button" className={btn} onClick={() => show("welcome")}><Volume2 aria-hidden="true" className="size-4" /> {muted ? "Baca sapaan" : "Dengar sapaan"}</button>
           <button type="button" className={btn} onClick={() => show("hint")}><Lightbulb aria-hidden="true" className="size-4" /> Minta petunjuk</button>
         </>}
         <button type="button" className={btn} onClick={() => show(completed ? "round" : storyKey)}>
