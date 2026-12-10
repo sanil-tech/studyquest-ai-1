@@ -89,4 +89,3 @@ export default function SubtopicRewardNotice({reward,onMap}) {
     ["already_completed","already_claimed"].includes(reward.status)?"Sudah selesai. Tiada ganjaran pendua.":"";
   return message?<div className="space-y-2 rounded-xl bg-emerald-50 p-3 font-bold text-emerald-950"><p role="status">{message}</p><MapAction onMap={onMap}/></div>:null;
 }
-
