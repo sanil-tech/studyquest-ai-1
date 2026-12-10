@@ -1,3 +1,4 @@
+import { childSetupIssue } from "@/lib/childOnboarding.mjs";
 import StudentPortrait from "@/components/avatar/StudentPortrait";
 import React, { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
@@ -29,6 +30,7 @@ function ChildCard({ child, onDataUpdated }) {
   const profilePath = `/parent/children/${encodeURIComponent(child.id)}`;
   const activity = malaysiaRecordDateTime(child.latestActivity?.date);
   const deleting = accountAction === "delete";
+  const missing = childSetupIssue(child);
 
   async function confirmAccountAction() {
     if (working || !accountAction) return;
@@ -71,7 +73,8 @@ function ChildCard({ child, onDataUpdated }) {
         </div>
       </dl>
       <div className="space-y-2">
-        <Button type="button" onClick={() => enterChildMode(child)} className={fillAction}>Masuk Mod Anak <ArrowUpRight aria-hidden="true" className="size-4 shrink-0" /></Button>
+        {missing ? <Button asChild className={fillAction}><Link to={profilePath + "?complete=" + missing}>Lengkapkan Profil <ArrowUpRight aria-hidden="true" className="size-4 shrink-0" /></Link></Button>
+          : <Button type="button" onClick={() => enterChildMode(child)} className={fillAction}>Masuk Mod Anak <ArrowUpRight aria-hidden="true" className="size-4 shrink-0" /></Button>}
         <div className="grid gap-2 sm:grid-cols-2">
           <Button asChild variant="outline" className={neutralAction}><Link to={profilePath}>Profil &amp; laporan</Link></Button>
           <Button type="button" variant="outline" onClick={() => setCredentialsOpen(true)} className={neutralAction}><KeyRound aria-hidden="true" className="size-4 shrink-0" /> Urus PIN Murid</Button>
@@ -145,7 +148,7 @@ export default function MyChildrenPage() {
           </Button>
         </div>
       </header>
-      <AddChildModal open={addModalOpen} onOpenChange={setAddModalOpen} onChildAdded={loadChildren} />
+      <AddChildModal firstChild={children.length === 0} open={addModalOpen} onOpenChange={setAddModalOpen} onChildAdded={loadChildren} />
       {loading ? <div role="status" className="flex min-h-28 items-center justify-center gap-2 rounded-2xl border border-[#DAE6DA] bg-white p-5 text-sm font-semibold text-[#39574A]"><Loader2 aria-hidden="true" className="size-5 animate-spin motion-reduce:animate-none" /> Memuatkan profil anak…</div>
         : loadError ? <div role="alert" className="space-y-3 rounded-2xl border border-[#DAE6DA] bg-white p-5 text-sm font-semibold text-[#39574A]">
           <p>Senarai anak tidak dapat dimuatkan.</p><Button type="button" variant="outline" onClick={loadChildren} className={neutralAction + " sm:w-auto"}>Cuba lagi</Button>

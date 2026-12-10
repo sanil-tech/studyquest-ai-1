@@ -1,3 +1,4 @@
+import { childSetupIssue } from "@/lib/childOnboarding.mjs";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ArrowLeft, ChevronRight, KeyRound, Loader2, ShieldCheck, UserPlus, Users } from "lucide-react";
@@ -12,6 +13,12 @@ import { requestPortalChildSession } from "@/lib/portalChildSession.mjs";
 
 function ChildSelectionCard({ child, onSelect }) {
   const displayName = getChildDisplayName(child);
+  const missing = childSetupIssue(child);
+  if (missing) return <Link to={"/parent/children/" + encodeURIComponent(child.id) + "?complete=" + missing}
+    className="flex min-h-14 items-center gap-3 rounded-2xl border bg-white p-4">
+    <StudentPortrait profile={child} />
+    <span><span className="block font-bold">{displayName}</span><span className="text-sm">Lengkapkan Profil</span></span>
+  </Link>;
   return (
     <button
       type="button"
@@ -142,6 +149,7 @@ export default function ChildSelectionPage() {
         selected_avatar: child.selected_avatar,
         avatar_emoji: child.avatar_emoji,
         education_level: child.education_level,
+        pin_ready: child.pin_ready,
         realProgress: { total_xp: child.realProgress?.total_xp },
       })));
     } catch {
@@ -165,7 +173,7 @@ export default function ChildSelectionPage() {
     if (requestedSelection.current === requestKey) return;
     requestedSelection.current = requestKey;
     const child = children.find((profile) => profile.id === requestedChildId);
-    if (child) setSelectedChild(child);
+    if (child && !childSetupIssue(child)) setSelectedChild(child);
   }, [requestedChildId, location.key, loading, loadError, children]);
 
   const handlePinSuccess = (sessionToken) => {

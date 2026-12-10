@@ -84,31 +84,25 @@ export const ViewModeProvider = ({ children }) => {
     return user?.parent_pin_hash || null;
   }, [parentPinStorageKey, user?.parent_pin_hash]);
 
-  const hasParentPin = Boolean(serverHasPin || getStoredParentPinHash());
+  const hasParentPin = Boolean(serverHasPin || user?.parent_pin_hash);
 
   const saveParentPin = useCallback(async (rawPin) => {
     const clean = String(rawPin || "").trim();
     if (!/^\d{4}$/.test(clean)) return false;
 
-    const hashed = hashPin(clean);
-    if (parentPinStorageKey) {
-      localStorage.setItem(parentPinStorageKey, hashed);
-    }
-
-    // Persist PBKDF2-hashed PIN to Base44 User record for cross-device protection
     try {
-      const res = await base44.functions.invoke("manageParentPin", {
-        action: "set_pin",
-        pin: clean,
-      });
-      if (res?.data?.success) {
-        setServerHasPin(true);
+      const res = await base44.functions.invoke("manageParentPin", { action: "set_pin", pin: clean });
+      const saved = res?.data ?? res;
+      if (saved?.success !== true || saved.has_pin !== true) return false;
+      const result = await base44.functions.invoke("manageParentPin", { action: "verify_pin", pin: clean });
+      const checked = result?.data ?? result;
+      if (checked?.success !== true || checked.valid !== true) return false;
+      if (parentPinStorageKey) {
+        try { localStorage.setItem(parentPinStorageKey, hashPin(clean)); } catch { /* server is authoritative */ }
       }
-    } catch {
-      // Fallback safely to local hash in local/demo environments
-    }
-
-    return true;
+      setServerHasPin(true);
+      return true;
+    } catch { return false; }
   }, [parentPinStorageKey]);
 
   const activateChildSession = useCallback((child, sessionToken) => {

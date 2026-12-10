@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useToast } from "@/components/ui/use-toast";
 import {
-  ChevronLeft, ChevronRight, User, Settings, Loader2
+  ChevronLeft, ChevronRight, User, ShieldCheck, Settings, Loader2
 } from "lucide-react";
 import ProfileStep from "@/components/profile/ProfileStep";
 import RoleSpecificStep from "@/components/profile/RoleSpecificStep";
@@ -248,12 +248,11 @@ export default function CompleteProfile() {
     return user.profile_completed === true ? <Navigate to="/parent" replace /> : <GuardianSetup guardian={user} />;
   }
 
-  const steps =
- [
-          { num: 1, title: "Profil", icon: User },
-          { num: 2, title: "Sekolah", icon: ShieldCheck },
-          { num: 3, title: "Keutamaan", icon: Settings },
-        ];
+  const steps = [
+    { num: 1, title: "Profil", icon: User },
+    { num: 2, title: "Sekolah", icon: ShieldCheck },
+    { num: 3, title: "Keutamaan", icon: Settings },
+  ];
 
   return (
     <div className="min-h-screen bg-[#F7F8F4] text-[#10261F] py-8 px-4">

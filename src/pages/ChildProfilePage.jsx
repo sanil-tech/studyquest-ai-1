@@ -25,7 +25,7 @@ export default function ChildProfilePage() {
   const routeChildId = params.childId || params.id;
 
   const navigate = useNavigate();
-  const { hash } = useLocation();
+  const { hash, search } = useLocation();
   const { toast } = useToast();
   const { enterChildMode } = useViewMode();
 
@@ -155,6 +155,14 @@ export default function ChildProfilePage() {
       document.getElementById("laporan")?.scrollIntoView({ block: "start" });
     }
   }, [activeChildId, childUser, hash, loading]);
+
+  useEffect(() => {
+    if (loading || !childUser?.id || !activeChildId) return;
+    const step = new URLSearchParams(search).get("complete");
+    if (step === "pin") setOpenCredentialManager(true);
+    else if (step === "level") setEditing(true);
+    if (step === "pin" || step === "level") navigate("/parent/children/" + encodeURIComponent(activeChildId), { replace:true });
+  }, [activeChildId, childUser?.id, loading, navigate, search]);
 
   const handleSaveProfile = async () => {
     const targetId = activeChildId || childUser?.id || routeChildId;

@@ -1,4 +1,5 @@
 import React, { useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -19,6 +20,7 @@ const secondary = "min-h-11 rounded-xl border-[#D7E5DA] bg-white text-[#133E30]"
 
 export default function AddChildModal({ open, onOpenChange, onChildAdded, firstChild = false }) {
   const { enterChildMode } = useViewMode();
+  const navigate = useNavigate();
   const [form, setForm] = useState(blank);
   const [stage, setStage] = useState("form");
   const [student, setStudent] = useState(null);
@@ -162,7 +164,7 @@ export default function AddChildModal({ open, onOpenChange, onChildAdded, firstC
           }}><Copy aria-hidden="true" className="mr-2 size-4" />{copied ? "Disalin" : "Salin ID"}</Button>
         </div>
         <DialogFooter className="gap-2">
-          <Button type="button" variant="outline" className={secondary} onClick={close}>Kembali ke Portal Ibu Bapa</Button>
+          <Button type="button" variant="outline" className={secondary} onClick={() => { close(); navigate("/parent"); }}>Kembali ke Portal Ibu Bapa</Button>
           <Button type="button" className={primary} onClick={() => { const saved=student;close();enterChildMode(saved); }}>Masuk Mod Murid</Button>
         </DialogFooter>
       </>}

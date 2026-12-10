@@ -1,7 +1,8 @@
 import StudentPortrait from "@/components/avatar/StudentPortrait";
 import { familyPortal, onPortalRefresh } from "@/lib/familyPortal";
 import React, { useCallback, useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
+import { childSetupIssue } from "@/lib/childOnboarding.mjs";
 import { ArrowUpRight, BookOpen, CheckSquare, Clock, Compass, Gift, Lightbulb, Lock, UserPlus, Users } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
@@ -42,6 +43,8 @@ export default function ParentDashboard() {
   const { user } = useAuth();
   const { enterChildMode, hasParentPin, openParentPinSetup } = useViewMode();
   const [children, setChildren] = useState([]);
+  const [search, setSearch] = useSearchParams();
+  const setupRequested = search.get("setup") === "child";
   const [selectedId, setSelectedId] = useState(null);
   const [load, setLoad] = useState("pending");
   const [addModalOpen, setAddModalOpen] = useState(false);
@@ -61,6 +64,7 @@ export default function ParentDashboard() {
           education_level: child.education_level, school_year: child.school_year,
           selected_avatar: child.selected_avatar, avatar_emoji: child.avatar_emoji,
           profile_picture_url: child.profile_picture_url, latestSession: child.latestSession,
+          pin_ready: child.pin_ready,
         }));
       setChildren(rows);
       setSelectedId(previous => rows.some(child => child.id === previous) ? previous : rows[0]?.id ?? null);
@@ -111,7 +115,17 @@ export default function ParentDashboard() {
     return () => { stopped = true; };
   }, [children, load]);
 
-  const selectedChild = children.find(child => child.id === selectedId);
+  useEffect(() => {
+    if (!setupRequested || load !== "ready") return;
+    if (children.length === 0) setAddModalOpen(true);
+    setSearch(current => {
+      const next = new URLSearchParams(current);
+      next.delete("setup");
+      return next;
+    }, { replace:true });
+  }, [setupRequested, load, children.length, setSearch]);
+
+  const selectedChild = children.find(child => child.id === selectedId);\n  const missing = selectedChild ? childSetupIssue(selectedChild) : null;
   const childName = selectedChild ? getChildDisplayName(selectedChild) : "";
   const guardianName = (user?.nickname || user?.full_name || "").trim().split(/\s+/)[0];
   const grade = getStudentEducationLevel(selectedChild);
@@ -159,7 +173,7 @@ export default function ParentDashboard() {
         </div> : !selectedChild ? <div className="mt-4 space-y-3 rounded-2xl border border-dashed border-[#C8DCCC] bg-[#F3F8F4] p-4 sm:p-5">
           <h3 className="font-heading text-lg font-extrabold text-[#1C4938]">Belum ada profil anak</h3>
           <p className="max-w-sm text-sm leading-relaxed text-[#4A6659]">Tambah profil anak dan tetapkan PIN Murid untuk mula belajar.</p>
-          <button type="button" onClick={() => setAddModalOpen(true)} className={primary}><UserPlus aria-hidden="true" className="size-4" /> Tambah Anak</button>
+          <button type="button" onClick={() => setAddModalOpen(true)} className={primary}><UserPlus aria-hidden="true" className="size-4" /> Tambah Anak Pertama</button>
         </div> : <>
           {children.length > 1 && <div className="mt-4">
             <label htmlFor="dashboard-child" className="mb-1.5 block text-sm font-semibold text-[#385447]">Pilih anak</label>
@@ -188,7 +202,8 @@ export default function ParentDashboard() {
           </div>
           <div className="mt-4 grid gap-2 sm:flex sm:flex-wrap">
             <Link to={profilePath + "#laporan"} className={primary}><BookOpen aria-hidden="true" className="size-4" /> Lihat Laporan</Link>
-            <button type="button" onClick={() => enterChildMode(selectedChild)} className={secondary}>Buka Mod Murid <ArrowUpRight aria-hidden="true" className="size-4" /></button>
+            {missing ? <Link to={profilePath + "?complete=" + missing} className={secondary}>Lengkapkan Profil <ArrowUpRight aria-hidden="true" className="size-4" /></Link>
+              : <button type="button" onClick={() => enterChildMode(selectedChild)} className={secondary}>Buka Mod Murid <ArrowUpRight aria-hidden="true" className="size-4" /></button>}
           </div>
         </>}
       </section>
@@ -203,7 +218,7 @@ export default function ParentDashboard() {
         </div>
       </section>
     </div>
-    <AddChildModal open={addModalOpen} onOpenChange={setAddModalOpen} onChildAdded={(child) => {
+    <AddChildModal firstChild={children.length === 0} open={addModalOpen} onOpenChange={setAddModalOpen} onChildAdded={(child) => {
       if (child?.id) setSelectedId(child.id);
       void fetchChildren();
     }} />

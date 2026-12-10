@@ -117,7 +117,10 @@ Deno.serve(async (req) => {
             selected_creature: childUser?.selected_creature || "mat",
             selected_avatar: childUser?.selected_avatar || childUser?.avatar_emoji || relProfile.selected_avatar || "🦧",
             avatar_emoji: childUser?.avatar_emoji || childUser?.selected_avatar || relProfile.selected_avatar || "🦧",
-            education_level: childUser?.education_level || relProfile.education_level || "",
+            education_level: childUser ? (childUser.education_level || childUser.school_year || "") : relProfile.education_level || "",
+            pin_ready: Boolean(childUser && childUser.pin_enabled !== false && !childUser.account_locked &&
+              (childUser.pin_hash || childUser.child_login_pin)),
+            pin_locked: childUser?.account_locked === true,
             wallet: { balance: activeWallet.balance ?? 0 },
             realProgress,
             latestSession: sortedSessions[0] || {},
