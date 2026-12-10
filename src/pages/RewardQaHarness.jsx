@@ -1,6 +1,6 @@
 import React,{useState} from "react";
 import {base44} from "@/api/base44Client";
-const safeHost = "preview--6a3f271e41dc4ee0d0d5abdf--b-e35b8d1.base44.app";
+const safeHosts = new Set(["preview--6a3f271e41dc4ee0d0d5abdf--b-e35b8d1.base44.app", "preview-sandbox--6a3f271e41dc4ee0d0d5abdf--b-e35b8d1.base44.app"]);
 const isolatedTopic = "6b151e90e37d81c8912552ee";
 const name = "QA Ganjaran Syiling XP (Ujian Sahaja)";
 const username = "muridqat1_3903";
@@ -10,7 +10,7 @@ export default function RewardQaHarness(){
  const [report,setReport]=useState([]);
  const [busy,setBusy]=useState(false);
  const [status,setStatus]=useState("");
- const safe=location.hostname===safeHost && new URLSearchParams(location.search).get("base44_data_env")==="dev";
+ const safe=safeHosts.has(location.hostname) && new URLSearchParams(location.search).get("base44_data_env")==="dev";
  const log=(label,value)=>setReport(old=>[...old,label+" "+JSON.stringify(value)]);
  async function run(){
   if(!safe||busy||!/^\d{4}$/.test(pin))return;
