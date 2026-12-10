@@ -28,6 +28,13 @@ export async function finishValidatedSubtopic({ db, studentId, lessonId, sp, tit
       return { success: true, completed: true, reward: { status, xp: 0, coins: 0 } };
     }
 
+    // Never assume transient reads returned zero. Read balances before changing them.
+    const [wallets, progresses] = await Promise.all([
+      db.Wallet.filter({ student_id: studentId }),
+      db.Progress.filter({ student_id: studentId }),
+    ]);
+    if (wallets.length > 1 || progresses.length > 1) throw new Error("Rekod ganjaran tidak tunggal.");
+
     const patch = {
       completion_status: "completed",
       completed_at: new Date().toISOString(),
@@ -44,12 +51,6 @@ export async function finishValidatedSubtopic({ db, studentId, lessonId, sp, tit
     const { xp, coins } = SUBTOPIC_CORE_REWARD;
     const reference_id = "subtopic-core:" + progress.id;
     try {
-      // Never assume transient reads returned zero. Read balances before changing them.
-      const [wallets, progresses] = await Promise.all([
-        db.Wallet.filter({ student_id: studentId }),
-        db.Progress.filter({ student_id: studentId }),
-      ]);
-      if (wallets.length > 1 || progresses.length > 1) throw new Error("Rekod ganjaran tidak tunggal.");
       const oldXp = progresses[0];
       const total_xp = Number(oldXp?.total_xp || 0) + xp;
       const level = Math.max(oldXp?.level || 1, Math.floor(total_xp / 200) + 1);
@@ -89,12 +90,12 @@ export async function finishValidatedSubtopicBonus({db,studentId,lessonId,title}
     if (!completed) return {status:"core_required",coins:0,xp:0};
     if (completed.bonus_reward_state === "settled") return {status:"already_claimed",coins:0,xp:0};
     if (completed.bonus_reward_state) return {status:"pending_review",coins:0,xp:0};
+    const wallets=await db.Wallet.filter({student_id:studentId});
+    if (wallets.length>1) throw Error("Rekod dompet tidak tunggal.");
     const claim=await db.LessonProgress.update(completed.id,{bonus_reward_state:"processing"});
     if (claim?.bonus_reward_state!=="processing") return {status:"pending_review",coins:0,xp:0};
     const coins=5;
     try {
-      const wallets=await db.Wallet.filter({student_id:studentId});
-      if (wallets.length>1) throw Error("Rekod dompet tidak tunggal.");
       const row=wallets[0];
       const wallet=row
         ? await db.Wallet.update(row.id,{balance:Number(row.balance||0)+coins})

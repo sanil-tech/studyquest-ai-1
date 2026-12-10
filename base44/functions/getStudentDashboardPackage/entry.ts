@@ -86,19 +86,9 @@ export default async function (req: Request): Promise<Response> {
       streak_days: 0,
     };
 
-    let wallet = (walletRes && walletRes[0]) || null;
-    if (!wallet) {
-      try {
-        wallet = await db.entities.Wallet.create({
-          student_id: studentId,
-          balance: 0,
-          coins: 0,
-          total_earned: 0,
-        });
-      } catch {
-        wallet = { balance: 0, coins: 0 };
-      }
-    }
+    // Loading a page is read-only: concurrent reads or a transient fetch miss
+    // must not create another wallet. Account creation and earned rewards own writes.
+    const wallet = walletRes?.[0] || { balance: 0, coins: 0 };
 
     // 3. Resolve Active Recommendation or Fetch/Generate Fallback
     let activeRecommendation =

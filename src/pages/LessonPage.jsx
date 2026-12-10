@@ -277,7 +277,7 @@ function LessonPageContent() {
     if(isPreviewMode)return {};
     const submit=async (mode,answers)=>{
       const child_session_token=getChildSessionToken();
-      if(!child_session_token)throw new Error("Log masuk melalui Portal Murid untuk menyimpan ganjaran.");
+      if(!child_session_token)throw new Error("Sesi murid belum disahkan. Masuk semula melalui Portal Murid dengan PIN murid.");
       const {data}=await base44.functions.invoke(name,{child_session_token,lesson_version_id,mode,answers});
       if(data?.success!==true||(mode==="complete"&&data.completed!==true))throw new Error("Ganjaran belum disimpan. Cuba lagi.");
       return data.reward;

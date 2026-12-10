@@ -37,15 +37,9 @@ export default async function(req: Request): Promise<Response> {
     const quizAttempts = quizRes || [];
     const rewardRequests = rewardRequestsRes || [];
 
-    // Resolve wallet — create if missing
-    let wallet = (walletRes && walletRes[0]) || null;
-    if (!wallet) {
-      try {
-        wallet = await db.entities.Wallet.create({ student_id: studentId, balance: 0 });
-      } catch {
-        wallet = { balance: 0 };
-      }
-    }
+    // Loading a page is read-only: concurrent reads or a transient fetch miss
+    // must not create another wallet. Account creation and earned rewards own writes.
+    const wallet = walletRes?.[0] || { balance: 0, coins: 0 };
 
     // Find parent_id for reward lookup
     const parentId = parentRelsRes?.[0]?.parent_id || null;

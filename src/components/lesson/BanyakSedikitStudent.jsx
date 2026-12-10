@@ -49,7 +49,7 @@ function CompareJourney({lesson,title,onMap,onCoreComplete,onBonusComplete,onRev
    const submit=index===4?onCoreComplete:index===9?onBonusComplete:null;
    if(submit){
      setSaving(true);setSaveError("");
-     try{setReward(await submit(answers.slice(index-4,index+1)));}catch{setSaveError("Ganjaran belum disimpan. Tekan butang untuk cuba lagi.");return;}
+     try{setReward(await submit(answers.slice(index-4,index+1)));}catch(error){setSaveError(error?.message||"Ganjaran belum disimpan. Tekan butang untuk cuba lagi.");return;}
      finally{setSaving(false);}
    }
    setSavedAnswers(answers);
