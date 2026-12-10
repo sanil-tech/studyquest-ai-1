@@ -229,8 +229,24 @@ export default function StudyPage() {
     return () => { current=false; };
   },[childToken,tulisVersion,tulisKey]);
 
+  const comparisonVersion = publishedLessonsByTopic["6a67751abb108f8219842e83"]?.find(
+    l=>l.id==="6b1a093fb3ec8e29c8a217a2")?.published_version_id;
+  const comparisonKey=childToken&&comparisonVersion?studentId+":"+comparisonVersion:null;
+  const [comparisonProgress,setComparisonProgress]=useState(null);
+  useEffect(()=>{
+    if(!comparisonKey)return;
+    let active=true;
+    base44.functions.invoke("completeBanyakSedikitPractice",{
+      child_session_token:childToken,lesson_version_id:comparisonVersion,mode:"read"
+    }).then(({data})=>{
+      if(active&&data?.success===true)setComparisonProgress({key:comparisonKey,status:data.completed?"completed":"new"});
+    }).catch(()=>{if(active)setComparisonProgress({key:comparisonKey,status:"unknown"});});
+    return()=>{active=false;};
+  },[comparisonKey,childToken,comparisonVersion]);
+
   const noteAction = (lesson, fallback) => {
-    const status = kenaliSifarPublishedVersion(lesson) ? zeroStatus : kenaliTenPublishedVersion(lesson) ? tenStatus : kenaliTwentyPublishedVersion(lesson) ? twentyStatus : tulisTwentyPublishedVersion(lesson) ? tulisStatus : null;
+    const status = kenaliSifarPublishedVersion(lesson) ? zeroStatus : kenaliTenPublishedVersion(lesson) ? tenStatus : kenaliTwentyPublishedVersion(lesson) ? twentyStatus : tulisTwentyPublishedVersion(lesson) ? tulisStatus :
+      lesson.id==="6b1a093fb3ec8e29c8a217a2"&&comparisonProgress?.key===comparisonKey ? comparisonProgress?.status : null;
     if (status === "completed") {
       return <span className="flex shrink-0 flex-col items-end gap-1">
         <span className="inline-flex items-center gap-1 rounded-full bg-[#E0F2E5] px-2 py-1 text-xs font-bold text-[#12472E]">
