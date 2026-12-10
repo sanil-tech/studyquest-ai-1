@@ -4,6 +4,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import { hashPin } from "@/lib/credentials";
+import { clearChildSessionToken, setChildSessionToken } from "@/lib/childSessionToken";
 import ParentGateModal from "@/components/parent/ParentGateModal";
 
 const ViewModeContext = createContext();
@@ -52,6 +53,7 @@ export const ViewModeProvider = ({ children }) => {
     open: false,
     mode: "unlock", // "unlock" | "setup"
     pendingChild: null,
+    pendingChildToken: null,
     redirectPath: "/parent",
   });
 
@@ -109,7 +111,9 @@ export const ViewModeProvider = ({ children }) => {
     return true;
   }, [parentPinStorageKey]);
 
-  const activateChildSession = useCallback((child) => {
+  const activateChildSession = useCallback((child, sessionToken) => {
+    if (!sessionToken) return;
+    setChildSessionToken(sessionToken);
     const childObj = typeof child === "object" && child !== null ? child : { id: child };
     const profile = {
       id: childObj.id,
@@ -134,12 +138,13 @@ export const ViewModeProvider = ({ children }) => {
   }, [navigate]);
 
   const completeReturnToParent = useCallback((targetPath = "/parent") => {
+    clearChildSessionToken();
     setActiveViewMode("parent_mode");
     setSelectedChildProfile(null);
 
     localStorage.removeItem(SELECTED_CHILD_KEY);
     LEGACY_CHILD_KEYS.forEach((k) => localStorage.removeItem(k));
-    setGateState((prev) => ({ ...prev, open: false, pendingChild: null }));
+    setGateState((prev) => ({ ...prev, open: false, pendingChild: null, pendingChildToken: null }));
 
     navigate(targetPath || "/parent");
   }, [navigate]);
@@ -198,21 +203,28 @@ export const ViewModeProvider = ({ children }) => {
   }, [user]);
 
   // Parent selects a child to view as — requires Parent Lock PIN setup if not yet configured
-  const enterChildMode = useCallback((child) => {
-    if (!child || (typeof child === "object" && !child.id)) return;
+  const enterChildMode = useCallback((child, sessionToken) => {
+    const childId = typeof child === "object" ? child?.id : child;
+    if (!childId) return;
+
+    if (typeof sessionToken !== "string" || !sessionToken) {
+      navigate("/parent/select-child", { state: { requestedChildId: childId } });
+      return;
+    }
 
     if (!hasParentPin) {
       setGateState({
         open: true,
         mode: "setup",
         pendingChild: child,
+        pendingChildToken: sessionToken,
         redirectPath: "/dashboard",
       });
       return;
     }
 
-    activateChildSession(child);
-  }, [hasParentPin, activateChildSession]);
+    activateChildSession(child, sessionToken);
+  }, [hasParentPin, activateChildSession, navigate]);
 
   // Request to exit child view — locked behind Parent Gate Modal
   const returnToParentMode = useCallback((targetPath = "/parent") => {
@@ -276,9 +288,10 @@ export const ViewModeProvider = ({ children }) => {
     const saved = await saveParentPin(newPin);
     if (!saved) return;
     const pending = gateState.pendingChild;
-    setGateState((prev) => ({ ...prev, open: false, pendingChild: null }));
+    const token = gateState.pendingChildToken;
+    setGateState((prev) => ({ ...prev, open: false, pendingChild: null, pendingChildToken: null }));
     if (pending) {
-      activateChildSession(pending);
+      activateChildSession(pending, token);
     }
   };
 
@@ -314,7 +327,7 @@ export const ViewModeProvider = ({ children }) => {
         mode={gateState.mode}
         parentEmail={user?.email || ""}
         hasPin={hasParentPin}
-        onClose={() => setGateState((prev) => ({ ...prev, open: false, pendingChild: null }))}
+        onClose={() => setGateState((prev) => ({ ...prev, open: false, pendingChild: null, pendingChildToken: null }))}
         onVerifyPin={handleVerifyPin}
         onVerifyRecovery={handleVerifyRecovery}
         onSaveNewPin={handleSaveNewPin}

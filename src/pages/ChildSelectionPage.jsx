@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import moment from "moment";
 import {
@@ -13,7 +13,8 @@ import { useViewMode } from "@/lib/ViewModeContext";
 import AvatarDisplay from "@/components/avatar/AvatarDisplay";
 import AddChildModal from "@/components/parent/AddChildModal";
 import { getCreatureStageProgress, getCreatureById } from "@/lib/avatarSystem";
-import { hashPin } from "@/lib/credentials";
+import { base44 } from "@/api/base44Client";
+import { requestPortalChildSession } from "@/lib/portalChildSession.mjs";
 
 const CARD_GRADIENTS = [
   "bg-white border-[#DEE3D8] hover:border-[#133E30]",
@@ -118,37 +119,30 @@ function PinEntryDialog({ child, open, onOpenChange, onSuccess }) {
   const displayName = getChildDisplayName(child);
   const currentXP = child?.realProgress?.total_xp || 0;
 
-  const handleVerify = () => {
+  const [verifying, setVerifying] = useState(false);
+  const [showHelp, setShowHelp] = useState(false);
+
+  const handleVerify = async () => {
+    if (verifying || pin.length < 4) return;
     setError("");
-    const storedPinHash = child?.pin_hash;
-    const rawLoginPin = child?.child_login_pin;
-
-    // Auto-allow if no PIN is configured on the child account
-    if (!storedPinHash && !rawLoginPin) {
-      onSuccess();
-      return;
-    }
-
-    const hashedInput = hashPin(pin);
-
-    // Verify against hashed PIN or raw PIN
-    const isValid =
-      (storedPinHash && (hashedInput === storedPinHash || pin === storedPinHash)) ||
-      (rawLoginPin && pin === rawLoginPin);
-
-    if (isValid) {
-      onSuccess();
-    } else {
-      setError("PIN salah. Sila cuba lagi.");
+    setVerifying(true);
+    try {
+      const sessionToken = await requestPortalChildSession(
+        (name, payload) => base44.functions.invoke(name, payload),
+        child,
+        pin,
+      );
+      onSuccess(sessionToken);
+    } catch {
+      setError("PIN murid tidak dapat disahkan. Semak PIN dan cuba lagi.");
       setPin("");
+    } finally {
+      setVerifying(false);
     }
-  };
-
-  const handleParentApprove = () => {
-    onSuccess();
   };
 
   const handleClose = () => {
+    if (verifying) return;
     setPin("");
     setError("");
     onOpenChange(false);
@@ -183,6 +177,9 @@ function PinEntryDialog({ child, open, onOpenChange, onSuccess }) {
               <input
                 type="password"
                 maxLength={6}
+                inputMode="numeric"
+                disabled={verifying}
+                aria-label="PIN murid"
                 value={pin}
                 onChange={(e) => setPin(e.target.value.replace(/\D/g, ""))}
                 onKeyDown={(e) => e.key === "Enter" && handleVerify()}
@@ -196,10 +193,10 @@ function PinEntryDialog({ child, open, onOpenChange, onSuccess }) {
           <div className="space-y-2 pt-1">
             <Button
               onClick={handleVerify}
-              disabled={pin.length < 4}
+              disabled={verifying || pin.length < 4}
               className="w-full bg-[#133E30] hover:bg-[#1A5240] text-white rounded-xl font-semibold text-xs h-11 disabled:opacity-40 whitespace-nowrap"
             >
-              Mula Belajar
+              {verifying ? "Mengesahkan PIN..." : "Mula Belajar"}
             </Button>
 
             <div className="flex items-center gap-2 py-1">
@@ -209,12 +206,16 @@ function PinEntryDialog({ child, open, onOpenChange, onSuccess }) {
             </div>
 
             <Button
-              onClick={handleParentApprove}
+              onClick={() => setShowHelp(true)}
+              disabled={verifying}
               variant="outline"
               className="w-full border-[#D4E2DA] bg-[#EDF4F0] text-[#133E30] hover:bg-[#DDECE4] rounded-xl font-semibold text-xs h-10 whitespace-nowrap"
             >
-              <ShieldCheck className="w-3.5 h-3.5 mr-1.5" /> Ibu Bapa Luluskan
+              <ShieldCheck className="w-3.5 h-3.5 mr-1.5" /> Bantuan penjaga
             </Button>
+            {showHelp && <p role="status" className="text-xs text-[#3C544B]">
+              Untuk menyimpan kemajuan, masukkan PIN murid. Jika terlupa, urus PIN di profil anak dalam Portal Ibu Bapa.
+            </p>}
           </div>
         </div>
       </DialogContent>
@@ -224,6 +225,7 @@ function PinEntryDialog({ child, open, onOpenChange, onSuccess }) {
 
 export default function ChildSelectionPage() {
   const { enterChildMode } = useViewMode();
+  const { state } = useLocation();
   const [children, setChildren] = useState([]);
   const [loading, setLoading] = useState(true);
   const [selectedChild, setSelectedChild] = useState(null);
@@ -250,11 +252,19 @@ export default function ChildSelectionPage() {
     setPinDialogOpen(true);
   };
 
-  const handlePinSuccess = () => {
-    if (!selectedChild) return;
+  const requestedChildId = state?.requestedChildId;
+  useEffect(() => {
+    if (!requestedChildId || loading) return;
+    const child = children.find((profile) => profile.id === requestedChildId);
+    if (!child) return;
+    setSelectedChild(child);
+    setPinDialogOpen(true);
+  }, [requestedChildId, loading, children]);
+
+  const handlePinSuccess = (sessionToken) => {
+    if (!selectedChild || !sessionToken) return;
     setPinDialogOpen(false);
-    // Delegate all state + localStorage + navigation to the ViewModeContext
-    enterChildMode(selectedChild);
+    enterChildMode(selectedChild, sessionToken);
   };
 
   if (loading) {
