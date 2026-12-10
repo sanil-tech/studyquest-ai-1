@@ -52,7 +52,7 @@ function FlashCard({model,picked,onMark,revealed,onReveal}) {
   </div>;
 }
 
-export default function KenaliTwentyJourney({lesson, preview=true, onCoreComplete, onBonusComplete}) {
+export default function KenaliTwentyJourney({lesson, preview=true, onCoreComplete, onBonusComplete, onMap}) {
   const get=t=>lesson.blocks.find(b=>b.block_type===t)?.content||{};
   const guide=get("CONCEPT_CPA").examples.filter(m=>m.number===13||m.number===20), practice=get("INTERACTIVE_PRACTICE").examples;
   const bank=get("KNOWLEDGE_CHECK").questions, flash=get("KEY_TAKEAWAY").models;
@@ -102,7 +102,7 @@ export default function KenaliTwentyJourney({lesson, preview=true, onCoreComplet
     voice.play(index===4?"bonus":"question-"+(index+1));
   };
   return <section aria-label={preview?"Pratonton Kenali 11 hingga 20":"Kenali 11 hingga 20"} className="space-y-4 rounded-2xl border border-teal-100 bg-white p-4 text-slate-950 sm:p-6">
-    <SubtopicRewardNotice reward={reward}/>
+    {stage===5&&(finished||index===5&&!revealed)&&<SubtopicRewardNotice reward={reward} onMap={onMap}/>}
     {bonusError&&<p role="alert">{bonusError}</p>}
     <audio ref={voice.player} preload="none" onError={voice.mediaError}/>
     <p className="text-sm font-bold uppercase text-teal-800">Kenali 11 hingga 20 · Suku Penyu</p>

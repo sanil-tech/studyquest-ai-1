@@ -58,8 +58,8 @@ Deno.serve(async (req: Request) => {
     }
 
     if(input.mode==="bonus"){
-      const reward=await finishValidatedSubtopicBonus({db,studentId:session.sub,lessonId:lesson.id,title:lesson.topic_name});
-      return json({success:reward.status!=="core_required",reward},reward.status==="core_required"?409:200);
+      const {celebration,...reward}=await finishValidatedSubtopicBonus({db,studentId:session.sub,lessonId:lesson.id,title:lesson.topic_name});
+      return json({success:reward.status!=="core_required",reward,celebration},reward.status==="core_required"?409:200);
     }
     return json(await finishValidatedSubtopic({
       db, studentId: session.sub, lessonId: lesson.id, sp: version.sp_code, title: lesson.topic_name,

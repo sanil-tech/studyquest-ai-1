@@ -83,8 +83,8 @@ Deno.serve(async (req: Request) => {
       return json({ success: false, error: "Lengkapkan kelima-lima soalan yang dipilih dahulu." }, 422);
     }
     if (input.mode==="bonus") {
-      const reward=await finishValidatedSubtopicBonus({db,studentId:session.sub,lessonId:lesson.id,title:lesson.topic_name});
-      return reward.status==="core_required" ? json({success:false,error:"Tamatkan Pengukuhan teras dahulu."},422) : json({success:true,completed:true,reward});
+      const {celebration,...reward}=await finishValidatedSubtopicBonus({db,studentId:session.sub,lessonId:lesson.id,title:lesson.topic_name});
+      return reward.status==="core_required" ? json({success:false,error:"Tamatkan Pengukuhan teras dahulu."},422) : json({success:true,completed:true,reward,celebration});
     }
     return json(await finishValidatedSubtopic({
       db, studentId: session.sub, lessonId: lesson.id, sp: version.sp_code, title: lesson.topic_name,

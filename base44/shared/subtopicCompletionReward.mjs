@@ -73,7 +73,10 @@ export async function finishValidatedSubtopic({ db, studentId, lessonId, sp, tit
       if (!ledger?.id) throw new Error("Transaksi belum disahkan.");
       const done = await db.LessonProgress.update(progress.id, { completion_reward_state: "settled" });
       if (done?.completion_reward_state !== "settled") throw new Error("Status ganjaran belum disahkan.");
-      return { success: true, completed: true, reward: { status: "awarded", xp, coins } };
+      return {
+        success: true, completed: true, reward: { status: "awarded", xp, coins },
+        celebration: { receipt: ledger.id, xpBefore: total_xp-xp, xpAfter: total_xp, coinsBefore: balance-coins, coinsAfter: balance },
+      };
     } catch {
       // A timeout may follow a successful write. Don't credit again without reconciling.
       await db.LessonProgress.update(progress.id, { completion_reward_state: "needs_review" }).catch(() => {});
@@ -97,9 +100,10 @@ export async function finishValidatedSubtopicBonus({db,studentId,lessonId,title}
     const coins=5;
     try {
       const row=wallets[0];
+      const coinsBefore=Number(row?.balance||0), balance=coinsBefore+coins;
       const wallet=row
-        ? await db.Wallet.update(row.id,{balance:Number(row.balance||0)+coins})
-        : await db.Wallet.create({student_id:studentId,balance:coins});
+        ? await db.Wallet.update(row.id,{balance})
+        : await db.Wallet.create({student_id:studentId,balance});
       if (!wallet?.id) throw Error("Baki tidak disahkan.");
       const tx=await db.CoinTransaction.create({
         student_id:studentId,type:"earn",amount:coins,reference_id:"subtopic-bonus:"+completed.id,
@@ -108,7 +112,7 @@ export async function finishValidatedSubtopicBonus({db,studentId,lessonId,title}
       if (!tx?.id) throw Error("Transaksi tidak disahkan.");
       const paid=await db.LessonProgress.update(completed.id,{bonus_reward_state:"settled"});
       if (paid?.bonus_reward_state!=="settled") throw Error("Status ganjaran tidak disahkan.");
-      return {status:"awarded",coins,xp:0};
+      return {status:"awarded",coins,xp:0,celebration:{receipt:tx.id,coinsBefore,coinsAfter:balance}};
     } catch {
       await db.LessonProgress.update(completed.id,{bonus_reward_state:"needs_review"}).catch(()=>{});
       return {status:"pending_review",coins:0,xp:0};

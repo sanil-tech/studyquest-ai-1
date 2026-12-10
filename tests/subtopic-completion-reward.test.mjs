@@ -20,7 +20,9 @@ test("four answers are insufficient; five verified answers earn 15 XP and 5 coin
  const f=fixture(), a=bank.order.slice(0,5).map(q=>q.correct);
  assert.equal(correctNumberCore("order",a.slice(0,4)),false);
  assert.equal(correctNumberCore("order",a),true);
- assert.deepEqual((await f.finish()).reward,{status:"awarded",xp:15,coins:5});
+ const done=await f.finish();
+ assert.deepEqual(done.reward,{status:"awarded",xp:15,coins:5});
+ assert.deepEqual(done.celebration,{receipt:f.rows.CoinTransaction[0].id,xpBefore:0,xpAfter:15,coinsBefore:0,coinsAfter:5});
  assert.deepEqual(f.totals(),[15,5,1]);
  assert.equal(f.rows.CoinTransaction[0].reference_id,"subtopic-core:"+f.rows.LessonProgress[0].id);
 });
@@ -82,7 +84,7 @@ test("five bonus answers pay five coins once, only after core completion",async(
  await f.finish();
  const result=await Promise.all([f.bonus(),f.bonus(),f.bonus()]);
  assert.deepEqual(result.map(x=>x.status),["awarded","already_claimed","already_claimed"]);
- assert.deepEqual(result[0],{status:"awarded",coins:5,xp:0});
+ assert.deepEqual(result[0],{status:"awarded",coins:5,xp:0,celebration:{receipt:f.rows.CoinTransaction[1].id,coinsBefore:5,coinsAfter:10}});
  assert.deepEqual(f.totals(),[15,10,2]);
  assert.notEqual(f.rows.CoinTransaction[0].reference_id,f.rows.CoinTransaction[1].reference_id);
  assert.equal((await f.bonus("L1","P2")).status,"core_required");

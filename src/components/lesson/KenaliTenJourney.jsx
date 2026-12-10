@@ -46,7 +46,7 @@ function NumberCard({count}) {
   return <p className="flex items-baseline gap-3"><strong className="text-4xl text-teal-950">{count}</strong><span className="text-2xl font-bold">{NUMBER_WORDS[count]}</span></p>;
 }
 
-export default function KenaliTenJourney({lesson, isPreview = true, onCoreComplete, onBonusComplete}) {
+export default function KenaliTenJourney({lesson, isPreview = true, onCoreComplete, onBonusComplete, onMap}) {
   const data=t=>lesson.blocks.find(b=>b.block_type===t)?.content||{};
   const story=data("STORY_HOOK"), bank=data("KNOWLEDGE_CHECK").questions||[];
   const practiceCards=data("INTERACTIVE_PRACTICE").seed_data?.pairs||[];
@@ -171,7 +171,7 @@ export default function KenaliTenJourney({lesson, isPreview = true, onCoreComple
   };
 
   return <section className={panel+" space-y-4"} aria-label="Pengembaraan Kenali 1 hingga 10">
-    <SubtopicRewardNotice reward={reward}/>
+    {stage===4&&(result||finished)&&<SubtopicRewardNotice reward={reward} onMap={onMap}/>}
     {part===1&&saveMessage&&<p role="alert">{saveMessage}</p>}
     <audio ref={player} preload="none" onError={()=>setAudioError(true)}/>
     <div className="flex flex-wrap items-start justify-between gap-3">

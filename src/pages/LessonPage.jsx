@@ -280,7 +280,7 @@ function LessonPageContent() {
       if(!child_session_token)throw new Error("Sesi murid belum disahkan. Masuk semula melalui Portal Murid dengan PIN murid.");
       const {data}=await base44.functions.invoke(name,{child_session_token,lesson_version_id,mode,answers});
       if(data?.success!==true||(mode==="complete"&&data.completed!==true))throw new Error("Ganjaran belum disimpan. Cuba lagi.");
-      return data.reward;
+      return data.reward ? {...data.reward,celebration:data.celebration} : undefined;
     };
     return {onCoreComplete:answers=>submit("complete",answers),onBonusComplete:answers=>submit("bonus",answers)};
   };
@@ -589,15 +589,15 @@ function LessonPageContent() {
             <BanyakSedikitStudent key={v2LessonData.lesson_version_id} release={numberRelease} onMap={backToMissionMap}
               onReviewComplete={canPublishComparison?()=>setCompletedComparisonReview(comparisonVersionId):undefined}
               {...rewardActions("completeBanyakSedikitPractice",v2LessonData.lesson_version_id)}/>) : isTulisPackage ? (tulisView ? (
-            <TulisTwentyJourney key={v2LessonData.lesson_version_id} blocks={tulisView.blocks} sukuAudio={tulisView.sukuAudio} preview={isPreviewMode}
+            <TulisTwentyJourney key={v2LessonData.lesson_version_id} onMap={isPreviewMode?undefined:backToMissionMap} blocks={tulisView.blocks} sukuAudio={tulisView.sukuAudio} preview={isPreviewMode}
               {...rewardActions("completeTulisTwentyPractice",v2LessonData.lesson_version_id)}/>
           ) : <p role="status">Pengembaraan Tulis 11 hingga 20 belum tersedia.</p>) : twentyView.kind === "twenty" ? (
-            <KenaliTwentyJourney key={v2LessonData.lesson_version_id} lesson={twentyView.lesson} preview={isPreviewMode}
+            <KenaliTwentyJourney key={v2LessonData.lesson_version_id} onMap={isPreviewMode?undefined:backToMissionMap} lesson={twentyView.lesson} preview={isPreviewMode}
               {...rewardActions("completeKenaliTwentyPractice",v2LessonData.lesson_version_id)}/>
           ) : packageData?.lesson?.id === "6b1809819764159d77cc0d40" ? (
             <p role="status">Pengembaraan Kenali 11 hingga 20 belum tersedia.</p>
           ) : isKenaliTenPackage ? (
-            <KenaliTenJourney key={v2LessonData.lesson_version_id} lesson={v2LessonData} isPreview={isPreviewMode}
+            <KenaliTenJourney key={v2LessonData.lesson_version_id} onMap={isPreviewMode?undefined:backToMissionMap} lesson={v2LessonData} isPreview={isPreviewMode}
               {...rewardActions("completeKenaliTenPractice",v2LessonData.lesson_version_id)}/>
           ) : <LessonShellRenderer
             lessonShell={v2LessonData}
@@ -617,7 +617,7 @@ function LessonPageContent() {
                 answers: result.verifiedCoreAnswers,
               });
               if (data?.success !== true || data?.completed !== true) throw new Error(data?.error || "Kemajuan belum disimpan.");
-              return data.reward;
+              return data.reward ? {...data.reward,celebration:data.celebration} : undefined;
             }
             if (!isPreviewMode) {
               const studentId = await getActiveStudentId();

@@ -1,3 +1,4 @@
+import SubtopicRewardNotice from "./SubtopicRewardNotice";
 import React, { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import confetti from "canvas-confetti";
 import { ArrowLeft, ArrowRight, CheckCircle2, Hand, RotateCcw, Sparkles, Volume2, VolumeX } from "lucide-react";
@@ -528,7 +529,7 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
     try{
       const data=await requestZeroJourney(savedVersionId,part==="core"?"complete":"bonus",{answers:records.map(x=>x.solved)});
       if(!data.reward?.status)throw new Error("Status ganjaran belum disahkan.");
-      if(active.current)setSettlements(p=>({...p,[part]:data.reward}));
+      if(active.current)setSettlements(p=>({...p,[part]:{...data.reward,celebration:data.celebration}}));
     }catch{
       if(active.current)setClaimError(part);
     }finally{claimPending.current[part]=false;}
@@ -1116,11 +1117,9 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
           <h3 className="flex items-center gap-2 text-xl font-bold"><CheckCircle2 className="size-6 text-[#0F5132]" />{round === "core" ? "Pengukuhan selesai" : "Laluan Rahsia selesai"}</h3>
           <p role="status">{score} daripada {questions.length} betul pada cubaan pertama.</p>
           <p className="text-sm text-[#405A4D]">{round === "core" ? "Maklum balas latihan sahaja. Tiada penilaian TP." : "Bonus tidak mengubah hasil Pengukuhan."}</p>
-          {saveJourney && <p role="status" className="font-semibold text-[#0F5132]">
-            {settlements[round]?.status==="awarded" ? (round==="core"?"Misi Berjaya! +15 XP · +5 syiling":"+5 syiling Laluan Rahsia!")
-            : settlements[round]?.status==="pending_review" ? "Kemajuan disimpan. Ganjaran belum disahkan."
-            : settlements[round] ? "Sudah selesai. Tiada ganjaran pendua." : claimError===round ? "Ganjaran belum disimpan." : "Menyimpan ganjaran…"}
-          </p>}
+          {saveJourney && (settlements[round]
+            ? <SubtopicRewardNotice reward={settlements[round]}/>
+            : <p role="status" className="font-semibold text-[#0F5132]">{claimError===round?"Ganjaran belum disimpan.":"Menyimpan ganjaran…"}</p>)}
           {saveJourney&&claimError===round&&<Button type="button" variant="outline" onClick={()=>claim(round)}>Cuba simpan semula</Button>}
           <ol className="space-y-2">{questions.map(q => <li key={q.id} className="rounded-xl bg-[#F4F6F0] p-3">
             <p className="font-semibold">{q.prompt}</p>

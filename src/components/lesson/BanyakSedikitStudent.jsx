@@ -76,7 +76,7 @@ function CompareJourney({lesson,title,onMap,onCoreComplete,onBonusComplete,onRev
  return <section aria-label={"Pengembaraan "+title} className="mx-auto w-full max-w-2xl min-w-0 space-y-4 text-teal-950">
   <h2 className="break-words text-2xl font-extrabold">{title}</h2>
   <SukuTrail stage={stage} furthest={furthest} complete={done||offer||index>=5} onGoTo={done||offer||index>=5?undefined:go}/>
-  <SubtopicRewardNotice reward={reward}/>
+  {(offer||done)&&<SubtopicRewardNotice reward={reward}/> }
   <ReviewNarrationSwitch/><ReviewNarration slot={slot} waiting={waitingAudio}/>
   {done?<CompareFinish onMap={onMap}/>:<>
   {stage===0&&<div className={card}>
