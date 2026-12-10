@@ -52,6 +52,7 @@ export default async function (req: Request): Promise<Response> {
       quizAttemptsRes,
       studySessionsRes,
       completedLessonsRes,
+      diagnosticRes,
     ] = await Promise.all([
       db.entities.User.get(studentId).catch(() => null),
       db.entities.Progress.filter({ student_id: studentId }).catch(() => []),
@@ -80,6 +81,11 @@ export default async function (req: Request): Promise<Response> {
         { student_id: studentId, completion_status: "completed" },
         "-completed_at",
         8
+      ).catch(() => []),
+      db.entities.BasicDiagnosticSession.filter(
+        { student_id: studentId, status: "completed" },
+        "-date",
+        1
       ).catch(() => []),
     ]);
 
@@ -180,6 +186,7 @@ export default async function (req: Request): Promise<Response> {
       quizAttempts: quizAttemptsRes || [],
       studySessions: studySessionsRes || [],
       completedLessons,
+      diagnosticSession: diagnosticRes?.[0]?.id ? { id: diagnosticRes[0].id } : null,
       kssrSummary: {
         total_skills: totalSkills,
         mastered_count: masteredCount,

@@ -113,6 +113,7 @@ export default function StudentDashboard() {
           quizzes = pkgRes.data.quizAttempts || [];
           sessions = pkgRes.data.studySessions || [];
           completions = pkgRes.data.completedLessons || [];
+          diagnosticSession = pkgRes.data.diagnosticSession || null;
           if (pkgRes.data.user) {
             studentUser = { ...studentUser, ...pkgRes.data.user };
           }

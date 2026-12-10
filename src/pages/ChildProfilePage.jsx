@@ -13,6 +13,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import ProfileForm from "@/components/profile/ProfileForm";
 import StudentIdSection from "@/components/profile/StudentIdSection";
 import ChildCredentialManager from "@/components/parent/ChildCredentialManager";
+import ChildLearningReport from "@/components/parent/ChildLearningReport";
 import { useViewMode } from "@/lib/ViewModeContext";
 import { CREATURES, CSS_AVATAR_PRESETS, resolveCssAvatar } from "@/lib/avatarSystem";
 
@@ -519,6 +520,10 @@ export default function ChildProfilePage() {
           </Card>
         </div>
       </div>
+
+      {routeChildId && activeChildId && (
+        <ChildLearningReport key={activeChildId} childId={activeChildId} childName={childUser?.nickname || childUser?.full_name} />
+      )}
 
       {/* CREDENTIAL MANAGER MODAL */}
       {childUser && (
