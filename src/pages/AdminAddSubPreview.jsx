@@ -96,6 +96,26 @@ function Question({question,onCorrect}) {
   </div>;
 }
 
+function downloadDraft() {
+  const questionText = (q,i) => (i+1) + ". " + q.stem + "\\n   Pilihan: " + q.choices.join(" | ");
+  const note = ["# StudyQuest · Matematik Tahun 1 · Tambah dan Tolak", "Draf untuk semakan. Pengukuhan formatif, bukan penetapan TP.", ...ADD_SUB_CHAPTER.flatMap((n,i) => [
+    "## "+(i+1)+". "+n.title,
+    "Buku Teks Jilid 1, halaman "+n.pages+" · DSKP asal "+n.dskp.join(", ")+" · Penjajaran Edisi 3 "+n.alignment.join(", "),
+    "### Misi\\n"+n.mission+"\\n\\nIlustrasi cerita: "+n.art,
+    "### Teroka\\n"+n.worked.map(w=>"- **"+w.title+":** "+w.say+"\\n  Rajah: "+w.visual.kind+" · "+w.visual.values.join(" | ")).join("\\n"),
+    "### Cuba\\n"+questionText(n.practice,0),
+    "### Ingat\\n"+n.cards.map(([q,a])=>"- "+q+" → "+a).join("\\n"),
+    "### Pengukuhan: 5 teras\\n"+n.core.map(questionText).join("\\n"),
+    "### Misi Berjaya\\n"+n.ending+"\\n\\n"+n.reflection,
+    "### Bonus pilihan\\n"+n.bonus.map(questionText).join("\\n"),
+    ...(n.extension?[n.extension]:[]),
+    "### Skema guru\\nCuba: "+n.practice.answer+" · Teras: "+n.core.map(q=>q.answer).join(" | ")+" · Bonus: "+n.bonus.map(q=>q.answer).join(" | "),
+    ...ADD_SUB_PROJECTS.filter(project=>project.after===n.id).map(project=>project.name+": "+project.task),
+  ])].join("\\n\\n");
+  const url=URL.createObjectURL(new Blob([note],{type:"text/markdown;charset=utf-8"}));
+  const link=document.createElement("a");link.href=url;link.download="StudyQuest-Tahun-1-Tambah-dan-Tolak.md";
+  document.body.append(link);link.click();link.remove();window.setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
 function readNote(text,setAudioMessage) {
   const engine=window.speechSynthesis;
   const voice=engine?.getVoices()?.find(v=>v.lang.toLowerCase()==="ms-my") || engine?.getVoices()?.find(v=>v.lang.toLowerCase().startsWith("ms"));
@@ -133,7 +153,10 @@ export default function AdminAddSubPreview() {
 
   return <main className="min-h-screen bg-[#F4F8F2] pb-12 text-[#163D2B]">
     <div className="mx-auto max-w-6xl space-y-4 px-4 py-5 sm:px-6">
-      <Link className={btn} to="/admin/content-studio"><ArrowLeft aria-hidden="true" className="size-4" /> Admin Studio</Link>
+      <div className="flex flex-wrap items-center gap-2">
+        <Link className={btn} to="/admin/content-studio"><ArrowLeft aria-hidden="true" className="size-4" /> Admin Studio</Link>
+        <button type="button" className={btn} onClick={downloadDraft}><ClipboardList aria-hidden="true" className="size-4" /> Muat turun nota &amp; skema</button>
+      </div>
       <header className="rounded-3xl bg-[#163E2C] p-5 text-white sm:p-7">
         <p className="text-xs font-bold uppercase tracking-wide text-[#FFE6AA]">Matematik Tahun 1 · Bab 2 · Draf semakan</p>
         <h1 className="mt-1 font-heading text-3xl font-extrabold">Tambah dan Tolak</h1>
