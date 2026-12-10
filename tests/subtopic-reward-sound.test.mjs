@@ -19,7 +19,7 @@ test("reward sound waits for narration, and starts only after a quiet gap",()=>{
  const f=fixture();f.setBusy(true);f.start();f.advance(8000);assert.equal(f.count(),0);
  f.setBusy(false);f.advance(8410);assert.equal(f.count(),0);
  f.setBusy(true);f.advance(8620);f.setBusy(false);
- f.advance(9199);assert.equal(f.count(),1);f.advance(15000);assert.equal(f.count(),1);
+ f.advance(9199);assert.equal(f.count(),0);f.advance(9240);assert.equal(f.count(),1);f.advance(15000);assert.equal(f.count(),1);
 });
 test("changing screen, muting or a stuck player suppresses the sound",()=>{
  const f=fixture(),cancel=f.start();f.advance(220);cancel();f.advance(1000);assert.equal(f.count(),0);
