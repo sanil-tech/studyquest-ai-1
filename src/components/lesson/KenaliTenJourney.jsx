@@ -1,13 +1,12 @@
 import SubtopicRewardNotice from "./SubtopicRewardNotice";
 import React, { useEffect, useRef, useState } from "react";
-import { ArrowRight, Volume2, VolumeX } from "lucide-react";
+import { Volume2 } from "lucide-react";
 import sukuPortrait from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
-import { waitForTenGreeting } from "@/lib/tenGreeting.mjs";
 import { afterTenFeedback, holdTenCountAudio } from "@/lib/tenFeedbackAdvance.mjs";
 import { ZERO_STAGES } from "@/lib/kenaliSifarJourney";
 import SukuTrail from "./SukuTrail";
 import storybook from "@/assets/images/story_guli_bakul_bilik_1796077480061.jpg";
-import { NUMBER_WORDS, TEN_FOCUS, TEN_MISSION_DISPLAY } from "../../../base44/shared/kenaliTenLearning.mjs";
+import { NUMBER_WORDS, TEN_FOCUS } from "../../../base44/shared/kenaliTenLearning.mjs";
 import { TEN_COPY, tenAudioPlan, tenCountClip, tenCountStep, tenQuestionPresentation } from "../../../base44/shared/kenaliTenAudio.mjs";
 import { validZeroAudioAsset } from "../../../base44/shared/kenaliSifarAudioPlan.mjs";
 
@@ -52,7 +51,7 @@ export default function KenaliTenJourney({lesson, isPreview = true, onCoreComple
   const story=data("STORY_HOOK"), bank=data("KNOWLEDGE_CHECK").questions||[];
   const practiceCards=data("INTERACTIVE_PRACTICE").seed_data?.pairs||[];
   const flashes=data("KEY_TAKEAWAY").flashcards||[];
-  const [stage,setStage]=useState(-1), [step,setStep]=useState(0), [marks,setMarks]=useState([]);
+  const [stage,setStage]=useState(0), [step,setStep]=useState(0), [marks,setMarks]=useState([]);
   const [practice,setPractice]=useState(0), [practiceChoice,setPracticeChoice]=useState(null);
   const [flash,setFlash]=useState(0), [flipped,setFlipped]=useState(false);
   const [part,setPart]=useState(0), [index,setIndex]=useState(0), [choice,setChoice]=useState(null);
@@ -62,9 +61,6 @@ export default function KenaliTenJourney({lesson, isPreview = true, onCoreComple
   const [saveState,setSaveState]=useState("idle");
   const [saveMessage,setSaveMessage]=useState("");
   const [urls,setUrls]=useState({}), [enabled,setEnabled]=useState(true), [last,setLast]=useState(null), [audioError,setAudioError]=useState(false);
-  const [audioReady,setAudioReady]=useState(false),[openingPending,setOpeningPending]=useState(false);
-  const greetingHeard=useRef(false), finishGreeting=useRef(null), cancelGreeting=useRef(null);
-  const currentClip=useRef(null);
   const player=useRef(null), title=useRef(null), quizQuestion=useRef(null);
   const cancelAdvance=useRef(null), playTicket=useRef(0), countHold=useRef(null);
   const [countSpeaking,setCountSpeaking]=useState(false);
@@ -82,7 +78,7 @@ export default function KenaliTenJourney({lesson, isPreview = true, onCoreComple
     tenAudioPlan(lesson.blocks).then(plan=>{
       if(active) setUrls(Object.fromEntries(Object.entries(plan||{}).filter(([id, hash])=>validZeroAudioAsset(story.suku_audio?.[id],hash,appId))
         .map(([id])=>[id,story.suku_audio[id].url])));
-    }).catch(()=>{if(active)setUrls({})}).finally(()=>{if(active)setAudioReady(true)});
+    }).catch(()=>{if(active)setUrls({})});
     return ()=>{active=false};
   },[lesson.blocks,story.suku_audio]);
   useEffect(()=>{if(stage>=0)title.current?.focus({preventScroll:true})},[stage]);
@@ -91,7 +87,7 @@ export default function KenaliTenJourney({lesson, isPreview = true, onCoreComple
   },[stage,part,index,result,finished]);
   useEffect(()=>{
     const audio=player.current;
-    return ()=>{cancelGreeting.current?.();finishGreeting.current=null;cancelAdvance.current?.();countHold.current?.();countHold.current=null;playTicket.current++;audio?.pause()};
+    return ()=>{cancelAdvance.current?.();countHold.current?.();countHold.current=null;playTicket.current++;audio?.pause()};
   },[]);
   const stopAutoNext=()=>{
     cancelAdvance.current?.();cancelAdvance.current=null;playTicket.current++;
@@ -100,7 +96,7 @@ export default function KenaliTenJourney({lesson, isPreview = true, onCoreComple
   const play=(id, force=false, autoNext, holdCount=false)=>{
     stopAutoNext();
     const ticket=playTicket.current;
-    currentClip.current=id;setLast(id);setAudioError(false);
+    setLast(id);setAudioError(false);
     const audio=player.current;
     audio?.pause();
     if((!enabled&&!force)||!audio||!urls[id]) return;
@@ -113,28 +109,14 @@ export default function KenaliTenJourney({lesson, isPreview = true, onCoreComple
     audio.play().catch(error=>{
       if(ticket!==playTicket.current) return;
       stopAutoNext();
-      if(error.name!=="AbortError"){setAudioError(true);if(id==="mission")finishGreeting.current?.();}
+      if(error.name!=="AbortError")setAudioError(true);
     });
   };
   const go=(next,clip)=>{setStage(next);play(clip)};
-  const enterMission=()=>{
-    cancelGreeting.current?.();cancelGreeting.current=null;finishGreeting.current=null;
-    stopAutoNext();player.current?.pause();currentClip.current=null;
-    setOpeningPending(false);setLast(null);setStage(0);
-  };
-  const startMission=()=>{
-    const audio=player.current;
-    if (!enabled||!urls.mission||!audio||greetingHeard.current||finishGreeting.current) return enterMission();
-    setOpeningPending(true);
-    const playingGreeting=currentClip.current==="mission"&&!audio.paused&&!audio.ended;
-    finishGreeting.current=enterMission;
-    cancelGreeting.current=waitForTenGreeting(audio,enterMission);
-    if(!playingGreeting)play("mission");
-  };
   const toggleVoice=()=>{
-    if(enabled){stopAutoNext();player.current?.pause();finishGreeting.current?.();}
+    if(enabled){stopAutoNext();player.current?.pause()}
     setEnabled(!enabled);
-    if(!enabled&&stage>=0&&last)play(last,true,undefined,stage===1&&/^(number|total)-/.test(last));
+    if(!enabled&&stage>0&&last)play(last,true,undefined,stage===1&&/^(number|total)-/.test(last));
   };
   function mark(i, teaching) {
     if(teaching && countHold.current) return;
@@ -181,50 +163,28 @@ export default function KenaliTenJourney({lesson, isPreview = true, onCoreComple
   return <section className={panel+" space-y-4"} aria-label="Pengembaraan Kenali 1 hingga 10">
     <SubtopicRewardNotice reward={reward}/>
     {part===1&&saveMessage&&<p role="alert">{saveMessage}</p>}
-    <audio ref={player} preload="none" onEnded={()=>{if(currentClip.current==="mission")greetingHeard.current=true;}} onError={()=>setAudioError(true)}/>
-    {stage<0 ? <div className="relative isolate overflow-hidden rounded-3xl border border-emerald-200 bg-gradient-to-br from-emerald-50 via-white to-amber-50">
-      <div className="grid items-center gap-4 p-4 sm:gap-6 sm:p-7 md:grid-cols-[minmax(9rem,.65fr)_minmax(0,1.35fr)] md:p-8">
-        <div className="mx-auto flex flex-col items-center gap-2">
-          <img src={sukuPortrait} width="176" height="176" alt="Suku Penyu" className="size-28 rounded-full border-4 border-white bg-emerald-100 object-cover shadow-lg ring-2 ring-emerald-200 sm:size-40"/>
-          <span className="rounded-full bg-teal-900 px-3 py-1 text-sm font-bold text-white">Suku Penyu</span>
-        </div>
-        <div className="mx-auto w-full max-w-xl min-w-0 space-y-4">
-          <header className="text-center md:text-left">
-            <p className="text-sm font-bold text-teal-900">Matematik Tahun 1 · Kenali 1 hingga 10</p>
-            <h2 className="mt-2 text-3xl font-extrabold leading-tight text-slate-950 sm:text-4xl">Jom kira guli!</h2>
-          </header>
-          <div className="rounded-2xl border border-emerald-200 bg-white p-4 text-base leading-relaxed text-teal-950 shadow-sm sm:text-lg">
-            <p>{TEN_COPY.mission}</p>
-          </div>
-          <div className="flex flex-wrap items-center justify-center gap-2 md:justify-start" aria-label="Tindakan sapaan">
-            <button type="button" className={forward+" inline-flex items-center gap-2"} disabled={!audioReady} onClick={startMission}>
-              {openingPending?"Terus ke misi":"Mula pengembaraan"} <ArrowRight size={20} aria-hidden="true"/>
-            </button>
-            {enabled&&urls.mission&&<button className={outline+" inline-flex items-center gap-2 bg-white"} type="button" disabled={openingPending} onClick={()=>play("mission")}>
-              <Volume2 size={20} aria-hidden="true"/> Dengar sapaan
-            </button>}
-            {urls.mission&&<button type="button" className={control+" inline-flex items-center gap-2 text-teal-950"} onClick={toggleVoice}>
-              {enabled?<Volume2 size={18} aria-hidden="true"/>:<VolumeX size={18} aria-hidden="true"/>} Suara: {enabled?"hidup":"senyap"}
-            </button>}
-          </div>
-          {openingPending&&<p role="status" className="text-center text-sm font-semibold text-teal-900 md:text-left">Suku sedang menyapa…</p>}
-        </div>
-      </div>
-    </div> : <div className="flex flex-wrap items-start justify-between gap-3">
+    <audio ref={player} preload="none" onError={()=>setAudioError(true)}/>
+    <div className="flex flex-wrap items-start justify-between gap-3">
       <div><p className="text-sm font-bold uppercase tracking-wide text-teal-800">Kenali 1 hingga 10 · Suku Penyu</p>
-        <h2 ref={title} tabIndex={-1} className="mt-1 text-2xl font-extrabold leading-tight sm:text-3xl">{stage<0?"Jom kira guli!":ZERO_STAGES[stage]}</h2></div>
-      {Object.keys(urls).length>0&&<div className="flex flex-wrap gap-2" aria-label="Kawalan suara">
+        <h2 ref={title} tabIndex={-1} className="mt-1 text-2xl font-extrabold leading-tight sm:text-3xl">{ZERO_STAGES[stage]}</h2></div>
+      {stage>0&&Object.keys(urls).length>0&&<div className="flex flex-wrap gap-2" aria-label="Kawalan suara">
         <button className={outline} type="button" onClick={toggleVoice}>Suara: {enabled?"hidup":"senyap"}</button>
-        {enabled&&urls[last]&&<button className={outline} type="button" onClick={()=>play(last,false,undefined,stage===1&&/^(number|total)-/.test(last))}>Dengar lagi</button>}
+        {enabled&&urls[last]&&last!=="mission"&&<button className={outline} type="button" onClick={()=>play(last,false,undefined,stage===1&&/^(number|total)-/.test(last))}>Dengar lagi</button>}
       </div>}
-    </div>}
-    {stage>=0&&<SukuTrail stage={stage} furthest={stage}/>}
+    </div>
+    <SukuTrail stage={stage} furthest={stage}/>
     {audioError&&<p role="status" className="text-sm text-slate-700">Bacaan belum dapat dimainkan. Kamu masih boleh baca dan teruskan.</p>}
     {stage===0&&<>
       <img src={storybook} alt="Aina dan Adam bermain guli." className="max-h-64 w-full rounded-2xl bg-teal-50 object-contain"/>
-      <div className="space-y-1 rounded-xl border border-teal-200 bg-teal-50 p-3">
-        <p className="font-bold text-teal-900">Misi Suku Penyu</p>
-        <p className="text-lg">{TEN_MISSION_DISPLAY}</p>
+      <div className="flex items-start gap-3 sm:gap-4">
+        <img src={sukuPortrait} width="72" height="72" alt="Suku Penyu" className="size-12 shrink-0 rounded-full border-2 border-emerald-200 bg-emerald-50 object-cover sm:size-[72px]"/>
+        <div className="min-w-0 space-y-2">
+          <h3 className="text-xl font-extrabold text-teal-950">Misi Suku Penyu: Jom kira guli!</h3>
+          <p className="text-lg leading-relaxed">{TEN_COPY.mission}</p>
+          {urls.mission&&<button className={outline+" inline-flex items-center gap-2"} type="button" onClick={()=>play("mission")}>
+            <Volume2 size={20} aria-hidden="true"/> Dengar sapaan
+          </button>}
+        </div>
       </div>
       <button className={forward} onClick={()=>go(1,"demo")}>Ke Teroka: kira bersama Suku</button>
     </>}

@@ -4,7 +4,7 @@ import test from "node:test";
 const journey=readFileSync(new URL("../src/components/lesson/KenaliTenJourney.jsx", import.meta.url), "utf8");
 test("misi menggunakan arahan Suku; objektif tidak diambil dari kad pembukaan",()=>{
  const opening=journey.slice(journey.indexOf('Misi Suku Penyu'),journey.indexOf('Misi Suku Penyu')+550);
- assert.match(opening, /TEN_MISSION_DISPLAY/);
+ assert.match(opening, /TEN_COPY\.mission/);
  assert.doesNotMatch(opening, /Saya boleh|LEARNING_OBJECTIVE/);
  assert.match(journey, /LEARNING_OBJECTIVE/);
 });
