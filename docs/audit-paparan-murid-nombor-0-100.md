@@ -36,3 +36,10 @@
 - Tiga nota terbit yang sebelum ini menyembunyikan Jejak Suku pada skrin mula dilengkapi penanda itu dalam kod cabang. Klip dan kod simpanan tidak berubah. Ujian kod tetap tidak membuktikan paparan dalam sesi PIN murid atau sambungan rekod produksi ke preview cabang.
 - Pautan rekod terbit mengasingkan pratonton dalam cabang daripada versi live sebagai rujukan. Ujian awal laluan preview dengan Test Data memulangkan 404; audit tidak menandakan semua empat laluan pratonton terbit telah lulus.
 - Ujian lint, 23 ujian automatik dan binaan lulus. Tiada merge ke main, deploy, penerbitan nota, penjanaan audio atau pengubahsuaian rekod murid.
+
+### Peta murid dan semakan live · 10 Disember
+- Bacaan rekod produksi untuk topik ini: empat pelajaran khusus terbit (Kenali Sifar, Kenali 1–10, Kenali 11–20, Tulis 11–20) dan satu rekod bab umum. Empat calon penutup baharu tidak menggantikan versi live. Sepuluh draf dengan 505 rujukan Leda disimpan dalam Test Data, bukan produksi.
+- Cabang semakan menggunakan turutan pembelajaran daripada peta 14 subtopik. Ia tidak mengira rekod bab umum, Selesaikan, draf, rekod Test Data, atau pelajaran baharu yang bercanggah sebagai subtopik terbit. Empat pelajaran khusus mengekalkan identiti asal. Teks katalog tidak mendakwa semua sudah tersedia.
+- Laluan produksi menghala ke log masuk apabila tiada sesi. Ini mengesahkan pintu masuk live, bukan pengesahan katalog atau main balik sebagai murid Tahun 1.
+- Sebelum sepuluh draf boleh diterbitkan, lengkapkan versi tersimpan melalui aliran penerbitan supaya kandungan/soalan, manifest Leda dan pemetaan kemajuan terikat pada pelajaran yang betul. Satu blok rujukan dengan manifest Leda dalam Test Data belum memenuhi validasi pelajaran lengkap. Gunakan kelulusan pratonton yang sah dan jangan paksa penerbitan atau anjak penunjuk versi secara langsung.
+- Selepas tersedia di produksi, uji dengan profil rekaan Tahun 1: katalog tepat 14, setiap pautan membuka nama/misi sendiri (bukan bab umum), audio dan latihan muncul, kemudian kembali ke peta dan uji rekod selesai selepas log masuk semula. Jangan ubah akses atau rekod murid sebenar.
