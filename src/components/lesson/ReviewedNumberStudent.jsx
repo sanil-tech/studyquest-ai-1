@@ -9,7 +9,7 @@ const finalActivity=new Set(["round","pattern","estimate"]);
 
 export default function ReviewedNumberStudent({release,onMap,onCoreComplete,onReviewComplete}){
  const [enabled,setEnabled]=useState(true), [saving,setSaving]=useState(false),[error,setError]=useState("");
- const replies=useRef([]),busy=useRef(false);
+ const replies=useRef([]),busy=useRef(false),retry=useRef(null);
  const {mission,name}=release;
  const context=useMemo(()=>({
    enabled,toggle:()=>setEnabled(x=>!x),ending:release.ending,
@@ -18,8 +18,8 @@ export default function ReviewedNumberStudent({release,onMap,onCoreComplete,onRe
  const finish=async next=>{
    if(busy.current)return;
    if(!onCoreComplete){next();return;}
-   busy.current=true;setSaving(true);setError("");
-   try{await onCoreComplete(replies.current.slice(0,5));next();}
+   busy.current=true;retry.current=next;setSaving(true);setError("");
+   try{await onCoreComplete(replies.current.slice(0,5));retry.current=null;next();}
    catch{setError("Kemajuan belum disimpan. Cuba simpan semula.");}
    finally{busy.current=false;setSaving(false);}
  };
@@ -36,7 +36,7 @@ export default function ReviewedNumberStudent({release,onMap,onCoreComplete,onRe
  return <ReviewNumberProgress.Provider value={{take,finish}}>
   <ReviewNarrationContext.Provider value={context}>
    {saving&&<p role="status">Menyimpan kemajuan…</p>}
-   {error&&<p role="alert">{error}</p>}
+   {error&&<div role="alert"><p>{error}</p><button type="button" className="rounded-lg border px-3 py-2" onClick={()=>{if(retry.current)void finish(retry.current)}}>Cuba simpan semula</button></div>}
    {Journey?<Journey onMap={onMap} student/>:curated?
       <CuratedNumberJourney student kind={mission} lesson={legacy} title={name} onMap={onMap} trialClips={{[MISSION_SUCCESS_CLIP]:release.ending}}/>:
       <NumberBatchReview student kind={mission} onMap={onMap}/>}

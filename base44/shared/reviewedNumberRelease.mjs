@@ -1,3 +1,4 @@
+import {matchesNumberBank} from "./reviewedNumberStorage.mjs";
 import {practiceQuestions} from "./numberCuratedQuestions.mjs";
 import {REVIEWED_NARRATION} from "./reviewedNumberNarration.mjs";
 import {MISSION_SUCCESS_CLIP,publicMissionAudioUrl,savedMissionSuccessUrl} from "./numberMissionSuccess.mjs";
@@ -57,7 +58,7 @@ export function reviewedNumberPublishProblems(lesson,version,blocks,bank){
  };
  if(questions.length!==10||new Set(questions.map(q=>q?.question_id).filter(Boolean)).size!==10||
     !questions.every(validRow))errors.push("Bank draf perlu 10 soalan sah dan terikat pada versi ini.");
- else if(mission==="compare"&&!matchesReviewedComparisonBank(lesson.id,version?.id,questions,"draft"))errors.push("Bank Banyak dan Sedikit tidak sepadan dengan soalan pada paparan murid.");
+ else if(mission==="compare"?!matchesReviewedComparisonBank(lesson.id,version?.id,questions,"draft"):!matchesNumberBank(mission,lesson.id,version?.id,sp,questions,"draft"))errors.push("Bank soalan tidak sepadan dengan paparan murid.");
  if(version?.preview_status!=="APPROVED"||version?.preview_checklist_completed!==true)errors.push("Pratonton versi dan senarai semak belum diluluskan.");
  return errors;
 }
