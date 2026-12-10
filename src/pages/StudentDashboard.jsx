@@ -4,13 +4,14 @@ import React, { useState, useEffect, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
 import {
-  BookOpen, UserCheck, UserX, ShieldAlert, Coins,
+  BookOpen, UserCheck, UserX, ShieldAlert,
   Lock, ShoppingBag, Users, ArrowRight, ChevronDown
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/components/ui/use-toast";
 import { motion, AnimatePresence } from "framer-motion";
 import MissionCard from "@/components/student/MissionCard";
+import StudentRewardStrip from "@/components/student/StudentRewardStrip";
 import AvatarDisplay from "@/components/avatar/AvatarDisplay";
 import RecommendationCard from "@/components/student/RecommendationCard";
 import AILearningCoach from "@/components/student/AILearningCoach";
@@ -296,8 +297,8 @@ export default function StudentDashboard() {
     return (
       <div className="space-y-6 py-2">
         <div className="h-56 rounded-2xl bg-[#EAEFE7] animate-pulse" />
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          {[1, 2, 3, 4].map((i) => (
+        <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
+          {[1, 2].map((i) => (
             <div key={i} className="h-24 rounded-2xl bg-white border border-[#DEE3D8] animate-pulse" />
           ))}
         </div>
@@ -329,7 +330,10 @@ export default function StudentDashboard() {
 
   return (
     <div className="space-y-7 pb-8">
-      <MissionCard user={user} onStart={() => navigate("/study")} />
+      <div className="space-y-3 sm:space-y-4">
+        <MissionCard user={user} onStart={() => navigate("/study")} />
+        <StudentRewardStrip coins={wallet?.balance} xp={progress?.total_xp} />
+      </div>
 
       <AnimatePresence>
         {pendingRequests.length > 0 && (
@@ -382,7 +386,7 @@ export default function StudentDashboard() {
       </AnimatePresence>
 
       <section aria-labelledby="student-companion-title" className="rounded-2xl border border-[#DEE3D8] bg-white p-4 sm:p-6">
-        <h2 id="student-companion-title" className="font-heading text-lg font-bold text-[#10261F] sm:text-xl">Peneman dan ganjaran</h2>
+        <h2 id="student-companion-title" className="font-heading text-lg font-bold text-[#10261F] sm:text-xl">Peneman Saya</h2>
         <div className="mt-3 grid gap-4 sm:grid-cols-[auto_1fr] sm:items-center">
           <div className="flex w-fit items-center justify-center rounded-2xl bg-[#EDF4F0] p-2">
             <AvatarDisplay xp={xp} creatureId={creature.id} equippedItems={equippedItems} size="lg" variant="plain" />
@@ -396,11 +400,6 @@ export default function StudentDashboard() {
                   className="block h-2 w-full max-w-md overflow-hidden rounded-full accent-[#1A634C] [&::-webkit-progress-bar]:bg-[#E5EDE5] [&::-webkit-progress-value]:bg-[#1A634C]" />
               </>
             ) : <p className="text-sm text-[#425850]">Peneman kamu sudah sampai tahap tertinggi!</p>}
-            <p className="flex flex-wrap items-center gap-2 text-sm font-semibold text-[#133E30]">
-              <Coins aria-hidden="true" className="size-4 text-[#9A5800]" />
-              {(wallet?.balance || 0).toLocaleString("ms-MY")} syiling
-              <span aria-hidden="true">·</span> {xp.toLocaleString("ms-MY")} XP
-            </p>
           </div>
         </div>
         <div className="mt-4 flex flex-wrap gap-2 border-t border-[#EDF1EA] pt-3">
