@@ -1,0 +1,30 @@
+.sq-celebrate{position:relative;isolation:isolate;display:grid;gap:14px;overflow:hidden;padding:clamp(14px,3vw,22px);border-radius:24px;border:1px solid #c9ddc1;background:radial-gradient(ellipse at 92% 2%,#ffd780 0%,transparent 52%),linear-gradient(135deg,#ecf9e9,#fff9e7);color:#153b31}
+.sq-celebrate-heading{display:flex;align-items:center;gap:12px}
+.sq-celebrate-heading img{width:64px;height:64px;object-fit:cover;border-radius:999px;border:3px solid #fff;box-shadow:0 3px 10px #1649392e;flex:none}
+.sq-celebrate-spark{margin-left:auto;flex:none;width:32px;height:32px;color:#a45a13}
+.sq-celebrate-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.sq-celebrate-chip,.sq-celebrate-companion{position:relative;display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid #d7e8d7;border-radius:16px;background:#fffdf6;color:#124436}
+.sq-celebrate-chip svg{flex:none;color:#89531b}
+.sq-celebrate-egg{position:relative;width:54px;height:54px;flex:none;display:grid;place-items:center;isolation:isolate}
+.sq-celebrate-shell,.sq-celebrate-numerix{grid-area:1/1;width:100%;z-index:1}
+.sq-celebrate-numerix{font-size:36px;text-align:center}
+.sq-celebrate-meter{height:8px;margin-top:6px;border-radius:99px;background:#daeae0;overflow:hidden}
+.sq-celebrate-meter span{display:block;width:var(--sq-to);height:100%;border-radius:inherit;background:#08785c}
+.sq-celebrate-coins i{position:absolute;top:12px;left:22px;width:15px;height:15px;border-radius:50%;border:2px solid #9e5e16;background:#ffca54;pointer-events:none;opacity:0}
+.sq-celebrate button{justify-self:start}
+.sq-celebrate[data-motion=yes] .sq-celebrate-heading img{animation:sq-suku-bow .72s ease-out both}
+.sq-celebrate[data-motion=yes] .sq-celebrate-spark{animation:sq-spark .85s .1s ease-out both}
+.sq-celebrate[data-motion=yes] .sq-celebrate-shell{transform-origin:center 80%;animation:sq-egg-wiggle .78s .25s ease-out both}
+.sq-celebrate[data-motion=yes] [data-hatch=yes] .sq-celebrate-shell{animation:sq-hatch .92s .38s ease-in-out both}
+.sq-celebrate[data-motion=yes] [data-hatch=yes] .sq-celebrate-numerix{animation:sq-rise .55s 1.05s cubic-bezier(.14,.62,.33,1.15) both}
+.sq-celebrate[data-motion=yes] .sq-celebrate-coins i{animation:sq-coins .62s calc(.12s + var(--sq-i) * .085s) ease-in both}
+.sq-celebrate[data-motion=yes] .sq-celebrate-meter span{animation:sq-meter .72s .45s ease-out both}
+@keyframes sq-suku-bow{0%,100%{transform:rotate(0)}36%{transform:rotate(-8deg) translateY(-4px)}66%{transform:rotate(4deg)}}
+@keyframes sq-spark{0%{transform:scale(.6)}56%{transform:scale(1.18) rotate(8deg)}100%{transform:scale(1)}}
+@keyframes sq-egg-wiggle{0%,100%{transform:rotate(0)}35%{transform:rotate(-12deg)}66%{transform:rotate(9deg)}}
+@keyframes sq-hatch{0%{transform:rotate(0);opacity:1}35%{transform:rotate(-16deg) scale(1.05)}68%{transform:rotate(13deg) scale(1.14);opacity:1}100%{transform:translateY(12px) scale(.6);opacity:0}}
+@keyframes sq-rise{0%{transform:translateY(17px) scale(.62);opacity:0}100%{transform:translateY(0) scale(1);opacity:1}}
+@keyframes sq-coins{0%{transform:translate(var(--sq-x),-36px) rotate(-20deg) scale(.8);opacity:0}28%{opacity:1}82%{opacity:1}100%{transform:translate(0,6px) rotate(45deg) scale(.45);opacity:0}}
+@keyframes sq-meter{from{width:var(--sq-from)}to{width:var(--sq-to)}}
+@media(prefers-reduced-motion:reduce){.sq-celebrate *{animation:none!important}.sq-celebrate [data-hatch=yes] .sq-celebrate-shell{display:none}}
+

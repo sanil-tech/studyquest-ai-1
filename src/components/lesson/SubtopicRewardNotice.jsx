@@ -1,8 +1,92 @@
-export default function SubtopicRewardNotice({reward}) {
-  if(!reward)return null;
-  const {status,xp,coins}=reward;
-  const message=status==="awarded"?(xp>0?`Misi berjaya! +${xp} XP +${coins} syiling`:`Laluan Rahsia berjaya! +${coins} syiling`):
-    status==="pending_review"?"Kemajuan disimpan. Ganjaran masih dalam semakan.":
-    ["already_completed","already_claimed"].includes(status)?"Sudah selesai. Tiada ganjaran pendua.":"";
-  return message?<p role="status" className="rounded-xl bg-emerald-50 p-3 font-bold text-emerald-950">{message}</p>:null;
+import React, { useEffect, useState } from "react";
+import { ArrowLeft, Coins, Sparkles } from "lucide-react";
+import suku from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
+import { getCreatureStageProgress } from "@/lib/avatarSystem";
+import { rewardPresentation } from "@/lib/subtopicRewardPresentation.mjs";
+import "./subtopicRewardNotice.css";
+
+const seen=new Set();
+function CoinBalance({receipt,motion}) {
+  const [value,setValue]=useState(motion?receipt.coinsBefore:receipt.coinsAfter);
+  useEffect(()=>{
+    if(!motion)return;
+    let tick, start;
+    const count=now=>{
+      start??=now;
+      const ratio=Math.min(1,Math.max(0,(now-start-470)/620));
+      setValue(Math.round(receipt.coinsBefore+(receipt.coinsAfter-receipt.coinsBefore)*ratio));
+      if(ratio<1)tick=requestAnimationFrame(count);
+    };
+    tick=requestAnimationFrame(count);
+    return ()=>cancelAnimationFrame(tick);
+  },[receipt,motion]);
+  return <><strong aria-hidden="true">{value}</strong><span className="sr-only">{receipt.coinsAfter}</span></>;
 }
+function Companion({receipt,motion}) {
+  const {xpBefore,xpAfter}=receipt;
+  const before=getCreatureStageProgress("mat",xpBefore), after=getCreatureStageProgress("mat",xpAfter);
+  const hatch=before.currentStage.stage===1&&after.currentStage.stage>=2;
+  const goal=after.nextStage?.xpRequired;
+  return <div className="sq-celebrate-companion" data-hatch={hatch?"yes":undefined}>
+    <div aria-hidden="true" className="sq-celebrate-egg">
+      {(after.currentStage.stage===1||hatch&&motion)&&<svg className="sq-celebrate-shell" viewBox="0 0 64 64">
+        <path d="M32 5C20 5 12 26 12 42c0 12 8 17 20 17s20-5 20-17C52 26 44 5 32 5Z" fill="#fef4c9" stroke="#a15f30" strokeWidth="2.5"/>
+        <path d="M19 34q13 13 27 0" fill="none" stroke="#319484" strokeWidth="3" strokeLinecap="round"/>
+        <path d="M25 22l4 2m12 18 3-3" stroke="#c88949" strokeWidth="2.5" strokeLinecap="round"/>
+      </svg>}
+      {after.currentStage.stage>=2&&<span className="sq-celebrate-numerix">{after.currentStage.emoji}</span>}
+    </div>
+    <div className="min-w-0 flex-1">
+      <p className="font-extrabold">{hatch?"Numerix menetas!":after.currentStage.stage===1?"Telur Numerix":"Numerix · "+after.currentStage.name}</p>
+      <p className="text-sm font-semibold">{goal==null?xpAfter+" XP":xpAfter+" / "+goal+" XP"}</p>
+      {goal!=null&&<div role="progressbar" aria-label="Kemajuan Numerix ke tahap seterusnya" aria-valuemin={0} aria-valuemax={100} aria-valuenow={after.percent} className="sq-celebrate-meter">
+        <span style={{"--sq-from":(hatch?0:before.percent)+"%","--sq-to":after.percent+"%"}}/>
+      </div>}
+    </div>
+  </div>;
+}
+function MapAction({onMap}) {
+  return onMap?<button type="button" onClick={onMap} className="min-h-11 inline-flex items-center gap-2 rounded-xl bg-teal-900 px-4 py-2 font-bold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"><ArrowLeft size={18} aria-hidden="true"/>Kembali ke peta</button>:null;
+}
+function NewAward({reward,onMap,receipt}) {
+  const core=reward.xp>0;
+  const [motion]=useState(()=>Boolean(core&&receipt?.receipt&&!seen.has(receipt.receipt)&&
+    typeof window!=="undefined"&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches));
+  useEffect(()=>{if(receipt?.receipt){seen.add(receipt.receipt);if(seen.size>256)seen.delete(seen.values().next().value);}},[receipt?.receipt]);
+  if(!core)return <div className="space-y-2 rounded-xl border border-amber-200 bg-amber-50 p-3 font-bold text-amber-950">
+      <p role="status" className="flex items-center gap-2"><Coins size={20} aria-hidden="true"/>Laluan Rahsia selesai! +{reward.coins} syiling{receipt?" · Baki "+receipt.coinsAfter:""}</p>
+      <MapAction onMap={onMap}/>
+    </div>;
+  return <section className="sq-celebrate" aria-label="Sambutan Misi Berjaya" data-motion={motion?"yes":"no"}>
+    <div className="sq-celebrate-heading">
+      <img src={suku} alt="Suku Penyu" width="64" height="64"/>
+      <div>
+        <h3 className="text-2xl font-black sm:text-3xl">Misi Berjaya!</h3>
+        <p className="font-semibold">Syabas! Kamu berjaya selesaikan misi Suku.</p>
+      </div>
+      <Sparkles aria-hidden="true" className="sq-celebrate-spark"/>
+    </div>
+    <div className="sq-celebrate-stats" role="status" aria-label={`Ganjaran disimpan: ${reward.coins} syiling dan ${reward.xp} XP`}>
+      <div className="sq-celebrate-chip sq-celebrate-coins">
+        <Coins size={22} aria-hidden="true"/><div><strong>+{reward.coins} syiling</strong>
+        {receipt&&<p className="text-sm">Baki: <CoinBalance receipt={receipt} motion={motion}/></p>}</div>
+        {motion&&Array.from({length:Math.min(reward.coins,5)},(_,i)=><i aria-hidden="true" key={i} style={{"--sq-i":i,"--sq-x":((i-2)*20)+"px"}}/>)}
+      </div>
+      <div className="sq-celebrate-chip"><Sparkles size={22} aria-hidden="true"/><strong>+{reward.xp} XP</strong></div>
+    </div>
+    {receipt&&<Companion receipt={receipt} motion={motion}/>}
+    <MapAction onMap={onMap}/>
+  </section>;
+}
+
+export default function SubtopicRewardNotice({reward,onMap}) {
+  if(!reward)return null;
+  if(reward.status==="awarded"){
+    const receipt=rewardPresentation(reward);
+    return <NewAward key={receipt?.receipt||String(reward.xp>0)} reward={reward} receipt={receipt} onMap={onMap}/>;
+  }
+  const message=reward.status==="pending_review"?"Kemajuan disimpan. Ganjaran masih dalam semakan.":
+    ["already_completed","already_claimed"].includes(reward.status)?"Sudah selesai. Tiada ganjaran pendua.":"";
+  return message?<div className="space-y-2 rounded-xl bg-emerald-50 p-3 font-bold text-emerald-950"><p role="status">{message}</p><MapAction onMap={onMap}/></div>:null;
+}
+
