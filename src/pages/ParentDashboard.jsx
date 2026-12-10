@@ -125,7 +125,8 @@ export default function ParentDashboard() {
     }, { replace:true });
   }, [setupRequested, load, children.length, setSearch]);
 
-  const selectedChild = children.find(child => child.id === selectedId);\n  const missing = selectedChild ? childSetupIssue(selectedChild) : null;
+  const selectedChild = children.find(child => child.id === selectedId);
+  const missing = selectedChild ? childSetupIssue(selectedChild) : null;
   const childName = selectedChild ? getChildDisplayName(selectedChild) : "";
   const guardianName = (user?.nickname || user?.full_name || "").trim().split(/\s+/)[0];
   const grade = getStudentEducationLevel(selectedChild);

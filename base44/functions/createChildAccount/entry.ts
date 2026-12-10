@@ -1,4 +1,4 @@
-import { createClientFromRequest } from "npm:@base44/sdk@0.8.40";
+import { createClientFromRequest } from "npm:@base44/sdk@0.8.65";
 import { hashSecretPBKDF2, verifySecret } from "../../shared/authGuard.ts";
 import { childSetupInput } from "../../shared/childOnboarding.mjs";
 
@@ -97,11 +97,13 @@ export default async function(req: Request): Promise<Response> {
 
     // Verify durable results, not just successful SDK calls. A replay never resets a ready child's PIN.
     stage = "confirmation";
-    const [saved, activeLinks] = await Promise.all([
+    const [saved, activeLinks, wallets, progress] = await Promise.all([
       db.User.get(childId),
-      db.ParentChildRelationship.filter(ownership,"-created_date",1),
+      db.ParentChildRelationship.filter(ownership,"-created_date",2),
+      db.Wallet.filter({student_id:childId},"created_date",2),
+      db.Progress.filter({student_id:childId},"created_date",2),
     ]);
-    if (saved.id!==childId || saved.linked_parent_id!==parent.id || !activeLinks.length ||
+    if (saved.id!==childId || saved.linked_parent_id!==parent.id || activeLinks.length!==1 || wallets.length!==1 || progress.length!==1 ||
         !saved.student_id || !saved.username || !saved.profile_completed || !saved.pin_hash || saved.pin_enabled!==true) {
       throw new Error("Missing durable receipt");
     }
@@ -112,7 +114,7 @@ export default async function(req: Request): Promise<Response> {
 
     // Preserve the legacy index, but the active relationship remains the source of truth.
     if (!parent.linked_student_ids?.includes(childId)) {
-      await db.User.update(parent.id,{linked_student_ids:[...new Set([...(parent.linked_student_ids || []),childId])]}).catch(()=>null);
+      await db.User.updateMany({id:parent.id},{$addToSet:{linked_student_ids:childId}}).catch(()=>null);
     }
     return reply({success:true,profile_ready:true,student:{
       id:saved.id,nickname:saved.nickname,full_name:saved.full_name,username:saved.username,student_id:saved.student_id,
