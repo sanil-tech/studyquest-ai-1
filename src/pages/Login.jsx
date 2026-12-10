@@ -86,6 +86,15 @@ export default function Login() {
     }
   };
 
+  const handleMicrosoft = async () => {
+    setError("");
+    try {
+      await base44.auth.loginWithProvider("microsoft", "/");
+    } catch {
+      setError("Log masuk Microsoft tidak tersedia. Sila cuba lagi atau gunakan kaedah lain.");
+    }
+  };
+
   return (
     <AuthLayout
       title="Selamat kembali"
@@ -140,6 +149,14 @@ export default function Login() {
         <GoogleIcon className="w-4 h-4 mr-2.5" />
         Teruskan dengan Google
       </Button>
+
+      {import.meta.env.VITE_STUDYQUEST_MICROSOFT_LOGIN === "true" && (
+        <Button type="button" variant="outline"
+          className="w-full h-11 mb-5 text-sm font-semibold rounded-xl border-[#D5DDD0] text-[#10261F]"
+          onClick={handleMicrosoft}>
+          Teruskan dengan Microsoft
+        </Button>
+      )}
 
       <div className="relative mb-5">
         <div className="absolute inset-0 flex items-center">
