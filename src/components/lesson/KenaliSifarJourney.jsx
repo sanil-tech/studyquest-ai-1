@@ -527,6 +527,7 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
     setClaimError("");
     try{
       const data=await requestZeroJourney(savedVersionId,part==="core"?"complete":"bonus",{answers:records.map(x=>x.solved)});
+      if(!data.reward?.status)throw new Error("Status ganjaran belum disahkan.");
       if(active.current)setSettlements(p=>({...p,[part]:data.reward}));
     }catch{
       if(active.current)setClaimError(part);
