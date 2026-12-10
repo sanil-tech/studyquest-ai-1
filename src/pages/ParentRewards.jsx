@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { base44 } from "@/api/base44Client";
-import { Gift, Plus, Edit2, Trash2, ToggleLeft, ToggleRight, Loader2, Sparkles, User } from "lucide-react";
+import { ArrowRight, Gift, Plus, Edit2, Trash2, Eye, EyeOff, Loader2, Users, Coins, AlertCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
@@ -17,19 +17,23 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { useToast } from "@/components/ui/use-toast";
-import { motion, AnimatePresence } from "framer-motion";
+import { Link } from "react-router-dom";
 
 // Helper utilities for multi-strategy child account loading
 import { loadChildrenWithStats, getChildDisplayName } from "@/lib/childUtils";
 
 // Senarai ikon emoji pilihan untuk kad ganjaran
-const EMOJIS = ["🍦", "🎮", "🎬", "📱", "🛍️", "🎂", "🏀", "🎵", "📚", "✈️", "🎁", "⭐"];
+const EMOJIS = [["🍦","Aiskrim"], ["🎮","Permainan"], ["🎬","Filem"], ["📱","Telefon"], ["🛍️","Membeli-belah"], ["🎂","Kek"], ["🏀","Sukan"], ["🎵","Muzik"], ["📚","Buku"], ["✈️","Percutian"], ["🎁","Hadiah"], ["⭐","Bintang"]];
+const STATUS_FILTERS = [["all","Semua"], ["active","Aktif"], ["inactive","Disembunyikan"]];
 
 export default function ParentRewards() {
   const [user, setUser] = useState(null);
   const [rewards, setRewards] = useState([]);
   const [children, setChildren] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
+  const [statusFilter, setStatusFilter] = useState("all");
+  const [toggling, setToggling] = useState(null);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editingReward, setEditingReward] = useState(null);
   const [form, setForm] = useState({ title: "", coin_cost: "", icon: "🎁", student_id: "" });
@@ -40,6 +44,8 @@ export default function ParentRewards() {
 
   // Memuatkan data profil ibu bapa, senarai ganjaran, dan hubungan akaun anak
   const loadData = useCallback(async () => {
+    setLoading(true);
+    setLoadError(false);
     try {
       const u = await base44.auth.me();
       setUser(u);
@@ -61,7 +67,8 @@ export default function ParentRewards() {
       setChildren(activeChildren);
 
     } catch (err) {
-      console.error("Ralat memuatkan rangka kerja data ganjaran ibu bapa:", err);
+      console.error("Ralat memuatkan ganjaran keluarga:", err);
+      setLoadError(true);
       toast({ 
         title: "Penyinkronan Gagal", 
         description: "Tidak dapat memautkan profil aktif anak.", 
@@ -96,7 +103,7 @@ export default function ParentRewards() {
       title: reward.title, 
       coin_cost: String(reward.coin_cost), 
       icon: reward.icon || "🎁", 
-      student_id: reward.student_id 
+      student_id: reward.student_id || "" 
     });
     setDialogOpen(true);
   };
@@ -109,7 +116,7 @@ export default function ParentRewards() {
       return;
     }
     if (!Number.isFinite(cost) || cost <= 0) {
-      toast({ title: "Harga koin tidak sah", description: "Masukkan nilai syiling melebihi 0.", variant: "destructive" });
+      toast({ title: "Kos syiling tidak sah", description: "Masukkan nilai syiling melebihi 0.", variant: "destructive" });
       return;
     }
     setSaving(true);
@@ -179,12 +186,17 @@ export default function ParentRewards() {
 
   // Menukar status aktif atau tidak aktif sesuatu ganjaran di kedai anak
   const toggleStatus = async (reward) => {
+    if (toggling) return;
+    setToggling(reward.id);
     const newStatus = reward.status === "active" ? "inactive" : "active";
     try {
       await base44.entities.Reward.update(reward.id, { status: newStatus });
       await loadData();
     } catch (err) {
       console.error("Gagal menukar status ganjaran:", err);
+      toast({ title: "Status belum berubah", description: "Cuba sekali lagi.", variant: "destructive" });
+    } finally {
+      setToggling(null);
     }
   };
 
@@ -205,144 +217,96 @@ export default function ParentRewards() {
     }
   };
 
-  // Skrin pemuat halaman utama
-  if (loading) {
-    return (
-      <div className="flex flex-col items-center justify-center min-h-[400px]">
-        <Loader2 className="w-8 h-8 text-[#133E30] animate-spin" />
-        <p className="text-xs text-[#586D65] font-semibold mt-2">Memuatkan Profil Ganjaran...</p>
-      </div>
-    );
-  }
+  const visibleRewards = rewards.filter(reward => statusFilter === "all" || (statusFilter === "active" ? reward.status === "active" : reward.status !== "active"));
+  const counts = { all: rewards.length, active: rewards.filter(reward => reward.status === "active").length };
+  counts.inactive = rewards.length - counts.active;
 
   return (
-    <div className="space-y-7 pb-12 max-w-5xl mx-auto px-1 text-[#10261F]">
-      
-      {/* 1. KAD KEPALA HALAMAN */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white border border-[#DEE3D8] p-6 rounded-2xl shadow-[0_1px_2px_rgba(16,38,31,0.04)]">
-        <div>
-          <div className="flex items-center gap-1.5 mb-1 text-xs font-semibold uppercase tracking-wider text-[#133E30]">
-            <Sparkles className="w-3.5 h-3.5" />
-            Sistem Insentif Belajar
+    <div className="mx-auto max-w-5xl space-y-6 pb-12 text-[#10261F]">
+      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#163D30] to-[#245C44] p-5 text-white shadow-sm sm:p-7">
+        <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+          <div className="min-w-0">
+            <p className="flex items-center gap-2 text-sm font-semibold text-[#F4D78B]"><Gift className="size-4" aria-hidden="true" /> Ganjaran keluarga</p>
+            <h1 className="mt-2 font-heading text-2xl font-extrabold tracking-tight sm:text-3xl">Urus Ganjaran</h1>
+            <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#D8E8DF]">Pilih hadiah, tetapkan kos syiling dan tentukan anak yang boleh melihatnya.</p>
           </div>
-          <h1 className="text-2xl font-heading font-bold tracking-tight text-[#10261F]">Pengurus Ganjaran</h1>
-          <p className="text-[#586D65] text-sm mt-0.5">Reka sasaran ganjaran khusus untuk menyemarakkan motivasi belajar anak anda.</p>
+          <div className="flex flex-wrap items-center gap-2">
+            <Link to="/parent/approvals" className="inline-flex min-h-11 w-fit shrink-0 items-center gap-2 rounded-xl bg-white/10 px-4 text-sm font-semibold text-white ring-1 ring-inset ring-white/30 hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+              Semak Permintaan <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+            <Button type="button" onClick={openCreate} disabled={loading || loadError || children.length === 0} className="min-h-11 gap-2 rounded-xl bg-[#F4D78B] px-4 font-bold text-[#2F2712] hover:bg-[#FBE6AB]">
+              <Plus className="size-4" aria-hidden="true" /> Cipta Ganjaran
+            </Button>
+          </div>
         </div>
-        <Button 
-          onClick={openCreate} 
-          disabled={children.length === 0} 
-          className="rounded-xl font-semibold bg-[#133E30] hover:bg-[#1A5240] text-white px-5 h-10 shrink-0 whitespace-nowrap"
-        >
-          <Plus className="w-4 h-4 mr-1.5" /> Cipta Ganjaran
-        </Button>
-      </div>
-
-      {/* 2. PAPARAN PANDUAN JIKA TIADA AKAUN ANAK TERPAUT */}
-      {children.length === 0 && (
-        <div className="text-center py-12 bg-white rounded-2xl border border-[#DEE3D8] border-dashed max-w-md mx-auto">
-          <User className="w-10 h-10 text-[#586D65] mx-auto mb-3" />
-          <h3 className="font-heading font-bold text-[#10261F]">Tiada Akaun Terpaut yang Sah</h3>
-          <p className="text-[#586D65] text-xs px-6 mt-1">
-            Sila cipta atau pautkan akaun anak di papan pemuka utama sebelum menyediakan insentif khusus.
-          </p>
+      </section>
+      {loadError ? (
+        <div role="alert" className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-950">
+          <span className="flex items-center gap-2"><AlertCircle className="size-4 shrink-0" aria-hidden="true" /> Ganjaran tidak dapat dimuatkan.</span>
+          <Button type="button" variant="outline" disabled={loading} onClick={loadData} className="min-h-11 border-amber-300 bg-white">Muat semula</Button>
         </div>
-      )}
-
-      {/* 3. PAPARAN JIKA TIADA GANJARAN YANG DICIPTA LAGI */}
-      {rewards.length === 0 && children.length > 0 ? (
-        <div className="text-center py-14 bg-white rounded-2xl border border-[#DEE3D8] shadow-[0_1px_2px_rgba(16,38,31,0.04)] max-w-lg mx-auto">
-          <Gift className="w-12 h-12 text-[#586D65] mx-auto mb-3" />
-          <h3 className="text-lg font-heading font-bold text-[#10261F]">Tiada item ganjaran dicipta lagi</h3>
-          <p className="text-[#586D65] text-sm px-4 mt-1">
-            Tetapkan sasaran seperti "30 minit Main Permainan Video" atau "Lawatan Aiskrim" untuk menggalakkan tabiat belajar yang konsisten.
-          </p>
-          <Button onClick={openCreate} variant="outline" className="mt-4 rounded-xl border-[#DEE3D8] bg-white text-[#133E30] hover:bg-[#EFF4F0] font-semibold whitespace-nowrap">
-            Tambah Ganjaran Pertama Anda
-          </Button>
-        </div>
-      ) : (
-        /* 4. GRID SENARAI GANJARAN IBU BAPA */
-        <div className="grid gap-3.5 sm:grid-cols-2">
-          <AnimatePresence>
-            {rewards.map((reward, i) => {
-              const assignedChild = children.find(c => c.id === reward.student_id);
-              const isActive = reward.status === "active";
-
-              return (
-                <motion.div
-                  key={reward.id}
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.95 }}
-                  transition={{ delay: i * 0.04 }}
-                  className={`bg-white rounded-2xl p-4 border transition-colors flex flex-col justify-between group ${
-                    isActive ? "border-[#DEE3D8] shadow-[0_1px_2px_rgba(16,38,31,0.04)] hover:border-[#133E30]/40" : "border-[#DEE3D8] bg-[#F7F8F4] opacity-70"
-                  }`}
-                >
-                  <div className="flex items-start gap-4">
-                    <div className={`w-12 h-12 rounded-xl flex items-center justify-center text-2xl border shrink-0 ${
-                      isActive ? "bg-[#EDF4F0] border-[#D4E2DA]" : "bg-[#EFF4F0] border-[#DEE3D8]"
-                    }`}>
-                      {reward.icon || "🎁"}
-                    </div>
-
-                    <div className="flex-1 min-w-0">
-                      <h3 className="font-heading font-bold text-[#10261F] text-base tracking-tight truncate leading-tight">
-                        {reward.title}
-                      </h3>
-                      
-                      <div className="flex flex-wrap items-center gap-2 mt-1.5 text-xs">
-                        <span className="font-semibold text-amber-800 bg-amber-50 px-2 py-0.5 rounded-lg border border-amber-200 tabular-metric">
-                          {reward.coin_cost} koin
-                        </span>
-                        <span className="text-[#DEE3D8]">·</span>
-                        <span className="font-medium text-[#586D65] truncate max-w-[160px]">
-                          {assignedChild ? assignedChild.full_name : "Anak Tidak Dikenali"}
-                        </span>
+      ) : loading ? <p role="status" className="flex items-center gap-2 rounded-2xl border border-[#D9E3DA] bg-white p-5 text-sm"><Loader2 className="size-4 animate-spin" aria-hidden="true" /> Memuatkan ganjaran…</p>
+      : <>
+        {children.length === 0 && (
+          <div className="rounded-2xl border border-[#D9E3DA] bg-white p-6 text-center">
+            <Users className="mx-auto mb-2 size-6 text-[#347153]" aria-hidden="true" />
+            <h2 className="font-heading font-bold">Tambah profil anak dahulu</h2>
+            <p className="mx-auto mt-1 max-w-sm text-sm text-[#4D6258]">Hadiah perlu dipautkan kepada profil anak sebelum boleh dipaparkan di kedainya.</p>
+            <Link to="/parent/children" className="mt-3 inline-flex min-h-11 items-center justify-center rounded-xl border border-[#D9E3DA] px-4 text-sm font-semibold text-[#204D3B] hover:bg-[#F1F6F0]">Urus Anak</Link>
+          </div>
+        )}
+        {(children.length > 0 || rewards.length > 0) && (
+          <section aria-labelledby="family-catalog" className="space-y-4">
+            <div>
+              <h2 id="family-catalog" className="font-heading text-lg font-bold">Katalog hadiah</h2>
+              <p className="mt-1 text-sm text-[#4D6258]">Hadiah aktif muncul di Kedai Ganjaran Keluarga anak.</p>
+            </div>
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Tapis katalog mengikut status">
+              {STATUS_FILTERS.map(([value, label]) => <Button type="button" key={value} variant="outline" aria-pressed={statusFilter === value} onClick={() => setStatusFilter(value)} className={`min-h-11 gap-2 rounded-xl px-3 ${statusFilter === value ? "border-[#1D4C39] bg-[#1D4C39] text-white hover:bg-[#163D30] hover:text-white" : "border-[#D9E3DA] bg-white text-[#204D3B] hover:bg-[#F1F6F0]"}`}>
+                {label}<span className={`rounded-full px-2 py-0.5 text-xs tabular-nums ${statusFilter === value ? "bg-white/20" : "bg-[#E9F1E9]"}`}>{counts[value]}</span>
+              </Button>)}
+            </div>
+            {visibleRewards.length === 0 ? (
+              <div className="rounded-2xl border border-[#D9E3DA] bg-white p-6 text-center">
+                <Gift className="mx-auto mb-2 size-6 text-[#347153]" aria-hidden="true" />
+                <h3 className="font-heading font-bold">{rewards.length ? "Tiada hadiah dengan status ini" : "Belum ada hadiah keluarga"}</h3>
+                <p className="mx-auto mt-1 max-w-sm text-sm text-[#4D6258]">{rewards.length ? "Pilih Semua untuk melihat seluruh katalog." : "Mulakan dengan hadiah ringkas, seperti memilih aktiviti hujung minggu."}</p>
+                {rewards.length ? <Button type="button" variant="outline" onClick={() => setStatusFilter("all")} className="mt-3 min-h-11 rounded-xl">Lihat semua hadiah</Button>
+                  : <Button type="button" disabled={children.length === 0} onClick={openCreate} className="mt-3 min-h-11 rounded-xl bg-[#1D4C39]">Cipta hadiah pertama</Button>}
+              </div>
+            ) : (
+              <div className="grid gap-4 md:grid-cols-2">
+                {visibleRewards.map(reward => {
+                  const child = children.find(c => c.id === reward.student_id);
+                  const active = reward.status === "active";
+                  return (
+                    <article key={reward.id} className="flex min-w-0 flex-col gap-4 rounded-2xl border border-[#D9E3DA] bg-white p-4 shadow-sm sm:p-5">
+                      <div className="flex items-start gap-3">
+                        <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-[#EAF2E8] text-2xl" aria-hidden="true">{reward.icon || "🎁"}</span>
+                        <div className="min-w-0">
+                          <h3 className="break-words font-heading text-lg font-bold leading-snug">{reward.title}</h3>
+                          <p className="mt-1 break-words text-sm text-[#4D6258]">{child ? `Untuk ${child.full_name}` : "Profil penerima tidak tersedia"}</p>
+                        </div>
                       </div>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center justify-between border-t border-[#DEE3D8] mt-4 pt-3">
-                    <span className={`text-xs font-semibold ${isActive ? "text-[#133E30]" : "text-[#586D65]"}`}>
-                      {isActive ? "● Aktif di kedai" : "○ Disembunyikan"}
-                    </span>
-                    
-                    <div className="flex items-center gap-1 bg-[#F7F8F4] p-0.5 rounded-xl border border-[#DEE3D8]">
-                      <button
-                        onClick={() => toggleStatus(reward)}
-                        className="p-2 rounded-lg hover:bg-white transition-colors text-[#586D65] hover:text-[#133E30]"
-                      >
-                        {isActive ? (
-                          <ToggleRight className="w-5 h-5 text-[#133E30]" />
-                        ) : (
-                          <ToggleLeft className="w-5 h-5" />
-                        )}
-                      </button>
-
-                      <button
-                        onClick={() => openEdit(reward)}
-                        className="p-2 rounded-lg hover:bg-white transition-colors text-[#586D65] hover:text-[#133E30]"
-                      >
-                        <Edit2 className="w-4 h-4" />
-                      </button>
-
-                      <button
-                        onClick={() => setDeleteTarget(reward)}
-                        aria-label="Padam ganjaran"
-                        className="p-2 rounded-lg hover:bg-rose-50 transition-colors text-[#586D65] hover:text-rose-600"
-                      >
-                        <Trash2 className="w-4 h-4" />
-                      </button>
-                    </div>
-                  </div>
-                </motion.div>
-              );
-            })}
-          </AnimatePresence>
-        </div>
-      )}
-
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F8EED3] px-2.5 py-1 text-xs font-bold text-[#68481A]"><Coins className="size-3.5" aria-hidden="true" /> {reward.coin_cost} syiling</span>
+                        <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${active ? "bg-emerald-50 text-emerald-900" : "bg-slate-100 text-slate-700"}`}>{active ? "Aktif di kedai" : "Disembunyikan"}</span>
+                      </div>
+                      <div className="mt-auto flex flex-wrap items-center gap-2 border-t border-[#E7EDE6] pt-3">
+                        <Button type="button" variant="outline" onClick={() => openEdit(reward)} className="min-h-11 gap-1.5 rounded-xl border-[#D9E3DA] px-2.5 text-[#204D3B]"><Edit2 className="size-4" aria-hidden="true" /> Sunting</Button>
+                        <Button type="button" variant="ghost" disabled={toggling !== null} onClick={() => toggleStatus(reward)} className="min-h-11 gap-1.5 rounded-xl px-2.5 text-[#204D3B]">
+                          {toggling === reward.id ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : active ? <EyeOff className="size-4" aria-hidden="true" /> : <Eye className="size-4" aria-hidden="true" />} {active ? "Sembunyikan" : "Tunjukkan"}
+                        </Button>
+                        <Button type="button" variant="ghost" onClick={() => setDeleteTarget(reward)} className="ml-auto min-h-11 gap-1.5 rounded-xl px-2.5 text-[#793944] hover:bg-rose-50 hover:text-rose-800"><Trash2 className="size-4" aria-hidden="true" /> Padam</Button>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            )}
+          </section>
+        )}
+      </>}
       {/* 5. BORANG POP-UP DIALOG (CIPTA / KEMAS KINI GANJARAN) */}
       <Dialog open={dialogOpen} onOpenChange={(open) => {
         setDialogOpen(open);
@@ -351,27 +315,29 @@ export default function ParentRewards() {
           setForm({ title: "", coin_cost: "", icon: "🎁", student_id: "" });
         }
       }}>
-        <DialogContent className="rounded-2xl max-w-md p-6 bg-white border-[#DEE3D8] overflow-hidden">
+        <DialogContent className="max-h-[90dvh] w-[calc(100%-2rem)] max-w-md overflow-y-auto rounded-2xl border-[#DEE3D8] bg-white p-5 sm:p-6">
           <DialogHeader>
             <DialogTitle className="text-xl font-heading font-bold tracking-tight text-[#10261F]">
-              {editingReward ? "Ubah Suai Ganjaran" : "Reka Ganjaran Baharu"}
+              {editingReward ? "Sunting Ganjaran" : "Cipta Ganjaran"}
             </DialogTitle>
             <DialogDescription className="text-[#586D65] text-xs">
-              Isi butiran konfigurasi di bawah untuk menerbitkan hadiah ini ke katalog kedai anak anda.
+              Masukkan nama hadiah, kos syiling dan penerima.
             </DialogDescription>
           </DialogHeader>
           
           <div className="space-y-4 pt-3">
             {/* Bahagian Pemilihan Emoji */}
             <div className="space-y-1.5">
-              <Label className="text-xs font-semibold text-[#586D65] uppercase tracking-wide">Pilih Ikon Kad Ganjaran</Label>
-              <div className="grid grid-cols-6 gap-2 bg-[#F7F8F4] p-2 rounded-xl border border-[#DEE3D8]">
-                {EMOJIS.map(e => (
+              <Label className="text-xs font-semibold text-[#586D65] uppercase tracking-wide">Ikon hadiah</Label>
+              <div className="grid grid-cols-4 sm:grid-cols-6 gap-2 bg-[#F7F8F4] p-2 rounded-xl border border-[#DEE3D8]">
+                {EMOJIS.map(([e, name]) => (
                   <button
                     key={e}
                     type="button"
+                    aria-label={name}
+                    aria-pressed={form.icon === e}
                     onClick={() => setForm(f => ({ ...f, icon: e }))}
-                    className={`h-10 rounded-lg text-lg flex items-center justify-center border transition-all ${
+                    className={`min-h-11 rounded-lg text-lg flex items-center justify-center border transition-all ${
                       form.icon === e
                         ? "border-[#133E30] bg-[#EDF4F0]"
                         : "border-transparent hover:bg-white"
@@ -383,12 +349,12 @@ export default function ParentRewards() {
               </div>
             </div>
 
-            {/* Input Tajuk Ganjaran */}
+            {/* Input Nama hadiah */}
             <div className="space-y-1.5">
-              <Label htmlFor="reward-title" className="text-xs font-semibold text-[#586D65] uppercase tracking-wide">Tajuk Ganjaran</Label>
+              <Label htmlFor="reward-title" className="text-xs font-semibold text-[#586D65] uppercase tracking-wide">Nama hadiah</Label>
               <Input
                 id="reward-title"
-                placeholder="Contoh: Sesi Main Permainan Video Malam Jumaat"
+                placeholder="Contoh: Pilih filem hujung minggu"
                 value={form.title}
                 onChange={e => setForm(f => ({ ...f, title: e.target.value }))}
                 className="rounded-xl border-[#DEE3D8] focus-visible:ring-[#133E30] font-medium h-11 text-sm"
@@ -397,7 +363,7 @@ export default function ParentRewards() {
 
             {/* Input Harga Koin */}
             <div className="space-y-1.5">
-              <Label htmlFor="coin-cost" className="text-xs font-semibold text-[#586D65] uppercase tracking-wide">Harga Belian Koin</Label>
+              <Label htmlFor="coin-cost" className="text-xs font-semibold text-[#586D65] uppercase tracking-wide">Kos syiling</Label>
               <Input
                 id="coin-cost"
                 type="number"
@@ -408,17 +374,17 @@ export default function ParentRewards() {
               />
             </div>
 
-            {/* Pilihan Penerima Sasaran */}
+            {/* Pilihan Anak penerima */}
             <div className="space-y-1.5">
-              <Label className="text-xs font-semibold text-[#586D65] uppercase tracking-wide">Penerima Sasaran</Label>
+              <Label htmlFor="reward-student" className="text-xs font-semibold text-[#586D65] uppercase tracking-wide">Anak penerima</Label>
               <Select value={form.student_id} onValueChange={v => setForm(f => ({ ...f, student_id: v }))}>
-                <SelectTrigger className="rounded-xl border-[#DEE3D8] h-11 font-semibold text-[#10261F]">
+                <SelectTrigger id="reward-student" className="rounded-xl border-[#DEE3D8] h-11 font-semibold text-[#10261F]">
                   <SelectValue placeholder="Pilih profil anak" />
                 </SelectTrigger>
                 <SelectContent className="rounded-xl">
                   {!editingReward && children.length > 1 && (
                     <SelectItem value="all" className="rounded-lg font-semibold text-[#133E30]">
-                      Semua Anak (Cipta Salinan Individu)
+                      Semua anak (satu hadiah setiap anak)
                     </SelectItem>
                   )}
                   {children.map(c => (
@@ -443,7 +409,7 @@ export default function ParentRewards() {
               ) : editingReward ? (
                 "Kemas Kini Ganjaran"
               ) : (
-                "Terbitkan Tiket Ganjaran"
+                "Cipta Ganjaran"
               )}
             </Button>
           </div>
@@ -457,7 +423,7 @@ export default function ParentRewards() {
               Padam Ganjaran Ini?
             </AlertDialogTitle>
             <AlertDialogDescription className="text-xs text-[#586D65]">
-              Ganjaran <strong className="text-[#10261F]">{deleteTarget?.title}</strong> akan dipadamkan secara kekal daripada katalog kedai anak.
+              Ganjaran <strong className="text-[#10261F]">{deleteTarget?.title}</strong> akan dipadam secara kekal daripada katalog. Pilih Batal dan sembunyikan hadiah jika anda mahu mengaktifkannya semula nanti.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

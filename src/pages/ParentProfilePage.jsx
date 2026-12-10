@@ -1,75 +1,91 @@
-// src/pages/ParentProfilePage.jsx
-// 📊 PARENT PROFILE — Cool, professional, distinct from student profile.
-// Design language: indigo/slate gradients, initials avatar, parent-specific fields.
-
-import React, { useState, useEffect } from "react";
+import React, { useEffect, useState } from "react";
+import { ArrowRight, Bell, Crown, Loader2, LockKeyhole, LogOut, Pencil, Save, ShieldCheck, UserRound, UsersRound } from "lucide-react";
+import { Link } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
-import { LogOut, Crown, Users, Loader2, Shield, Lock } from "lucide-react";
-import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { motion } from "framer-motion";
-import { useToast } from "@/components/ui/use-toast";
-import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { useToast } from "@/components/ui/use-toast";
 import { useAuth } from "@/lib/AuthContext";
 import { useViewMode } from "@/lib/ViewModeContext";
 
+const panel = "min-w-0 rounded-2xl border border-[#dce7de] bg-white p-4 shadow-sm sm:p-6";
+const primary = "min-h-11 rounded-xl bg-[#164735] px-4 font-semibold text-white hover:bg-[#0c3829]";
+const secondary = "min-h-11 rounded-xl border-[#cfe0d4] bg-white px-4 font-semibold text-[#164735] hover:bg-[#ecf5ee]";
+const emptyForm = { full_name: "", phone: "" };
+
+function formFromUser(user) {
+  return { full_name: user?.full_name || "", phone: user?.phone ?? user?.phone_number ?? "" };
+}
+
+function ProfileShortcut({ to, icon: Icon, label, description }) {
+  return (
+    <Link to={to} className="group flex min-h-[4rem] min-w-0 items-center gap-3 rounded-xl border border-[#e4ece5] px-3 py-2.5 transition-colors hover:bg-[#f2f7f3] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#164735]">
+      <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-[#edf5ee] text-[#164735]">
+        <Icon aria-hidden="true" className="size-5" />
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block text-sm font-bold text-[#142d23]">{label}</span>
+        <span className="mt-0.5 block text-sm leading-snug text-[#465d50]">{description}</span>
+      </span>
+      <ArrowRight aria-hidden="true" className="size-4 shrink-0 text-[#37604b] transition-transform group-hover:translate-x-0.5 motion-reduce:transform-none" />
+    </Link>
+  );
+}
+
 export default function ParentProfilePage() {
-  const navigate = useNavigate();
   const { toast } = useToast();
   const { checkUserAuth } = useAuth();
   const { hasParentPin, openParentPinSetup } = useViewMode();
-
   const [user, setUser] = useState(null);
-  const [childrenCount, setChildrenCount] = useState(0);
   const [loading, setLoading] = useState(true);
+  const [loadAttempt, setLoadAttempt] = useState(0);
   const [editing, setEditing] = useState(false);
   const [saving, setSaving] = useState(false);
-  const [formData, setFormData] = useState({
-    full_name: "",
-    phone: "",
-  });
+  const [formData, setFormData] = useState(emptyForm);
 
   useEffect(() => {
-    const loadData = async () => {
+    let current = true;
+    async function loadProfile() {
       try {
         const me = await base44.auth.me();
-        setUser(me);
-        setFormData({
-          full_name: me.full_name || "",
-          phone: me.phone || "",
-        });
-
-        try {
-          const res = await base44.functions.invoke("fetchParentChildren");
-          if (res.data?.success && Array.isArray(res.data.children)) {
-            setChildrenCount(res.data.children.length);
-          }
-        } catch {}
-      } catch (err) {
-        console.error("Error loading parent profile:", err);
+        if (!current) return;
+        setUser(me || null);
+        setFormData(formFromUser(me));
+      } catch {
+        if (current) setUser(null);
       } finally {
-        setLoading(false);
+        if (current) setLoading(false);
       }
-    };
-    loadData();
-  }, []);
+    }
+    void loadProfile();
+    return () => { current = false; };
+  }, [loadAttempt]);
 
-  const handleSave = async () => {
+  const retryLoad = () => {
+    setLoading(true);
+    setLoadAttempt((attempt) => attempt + 1);
+  };
+
+  const handleSave = async (event) => {
+    event.preventDefault();
+    if (saving) return;
+    const full_name = formData.full_name.trim();
+    if (!full_name) {
+      toast({ title: "Masukkan nama penuh", variant: "destructive" });
+      return;
+    }
     setSaving(true);
     try {
-      await base44.auth.updateMe({
-        full_name: formData.full_name,
-        phone: formData.phone,
-      });
+      await base44.auth.updateMe({ full_name, phone: formData.phone.trim() });
       const updatedMe = await base44.auth.me();
       setUser(updatedMe);
+      setFormData(formFromUser(updatedMe));
       checkUserAuth();
       setEditing(false);
-      toast({ title: "Profil disimpan! ✓", description: "Maklumat profil telah dikemas kini." });
-    } catch (err) {
-      toast({ title: "Gagal menyimpan", description: err.message || "Ralat pelayan", variant: "destructive" });
+      toast({ title: "Profil disimpan", description: "Maklumat akaun telah dikemas kini." });
+    } catch {
+      toast({ title: "Gagal menyimpan profil", description: "Maklumat belum dapat disimpan. Sila cuba lagi.", variant: "destructive" });
     } finally {
       setSaving(false);
     }
@@ -80,200 +96,126 @@ export default function ParentProfilePage() {
     base44.auth.logout("/login");
   };
 
-  const isPremium = user?.subscription_tier === "premium";
-
-  const getInitials = (name) => {
-    if (!name) return "IB";
-    const parts = name.trim().split(" ");
-    return ((parts[0]?.[0] || "") + (parts[1]?.[0] || "")).toUpperCase();
-  };
-
   if (loading) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-[60vh]">
-        <Loader2 className="w-9 h-9 text-[#133E30] animate-spin" />
-        <p className="mt-3 text-xs font-semibold text-[#586D65] uppercase tracking-wider">Memuat turun profil...</p>
+      <div role="status" className="mx-auto flex min-h-48 max-w-5xl items-center justify-center gap-2 p-4 text-sm font-semibold text-[#465d50]">
+        <Loader2 aria-hidden="true" className="size-5 motion-safe:animate-spin" /> Memuatkan profil…
       </div>
     );
   }
 
+  if (!user) {
+    return (
+      <section className={"mx-auto mt-4 max-w-5xl space-y-3 text-[#142d23] " + panel}>
+        <h1 className="font-heading text-xl font-bold">Profil Ibu Bapa</h1>
+        <p role="alert" className="text-sm text-[#465d50]">Maklumat akaun belum dapat dimuatkan.</p>
+        <Button type="button" variant="outline" onClick={retryLoad} className={secondary}>Cuba lagi</Button>
+      </section>
+    );
+  }
+
+  const accountName = user.full_name?.trim() || "Ibu Bapa";
+  const initials = user.full_name?.trim().split(/\s+/).slice(0, 2).map((part) => part.charAt(0)).join("").toUpperCase() || "IB";
+  const isPremium = user.subscription_tier === "premium";
+
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-6 space-y-6 text-[#10261F]">
-
-      {/* ═══ HERO CARD ═══ */}
-      <motion.div
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="relative overflow-hidden rounded-2xl bg-[#133E30] p-6 md:p-8 text-white shadow-sm"
-      >
-        <div className="relative flex flex-col sm:flex-row items-center justify-between gap-5 z-10">
-          <div className="flex items-center gap-5 text-center sm:text-left">
-            <div className="w-20 h-20 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center shrink-0">
-              <span className="text-2xl font-heading font-bold tracking-wider">{getInitials(user?.full_name)}</span>
-            </div>
-            <div className="space-y-1">
-              <div className="flex items-center justify-center sm:justify-start gap-2 flex-wrap">
-                <h1 className="text-xl md:text-2xl font-heading font-bold tracking-tight">
-                  {user?.full_name || "Ibu Bapa"}
-                </h1>
-                {isPremium && (
-                  <span className="text-[#FBBF24] font-semibold text-xs uppercase tracking-wider flex items-center gap-1">
-                    · <Crown className="w-3.5 h-3.5" /> Premium
-                  </span>
-                )}
-              </div>
-              <p className="text-[#C7DCD2] font-medium text-sm">
-                {user?.email || "Ibu Bapa StudyQuest"}
-              </p>
-              <p className="text-xs font-medium text-[#C7DCD2]/80">
-                Akaun Ibu Bapa
-              </p>
-            </div>
+    <div className="mx-auto max-w-5xl space-y-4 pb-6 pt-2 text-[#142d23] sm:space-y-5 sm:pt-4">
+      <header className="overflow-hidden rounded-2xl bg-gradient-to-br from-[#102f22] to-[#22533c] px-4 py-5 text-white shadow-sm sm:px-7 sm:py-6">
+        <p className="text-xs font-bold uppercase tracking-widest text-[#f5d989]">Portal Ibu Bapa</p>
+        <h1 className="mt-1 font-heading text-2xl font-extrabold tracking-tight sm:text-3xl">Profil dan tetapan</h1>
+        <div className="mt-5 flex min-w-0 items-center gap-3 border-t border-white/20 pt-4 sm:gap-4">
+          <span aria-hidden="true" className="grid size-12 shrink-0 place-items-center rounded-xl bg-[#e3efe4] font-heading text-base font-extrabold text-[#164735] sm:size-14 sm:text-lg">{initials}</span>
+          <div className="min-w-0">
+            <p className="break-words font-heading text-base font-bold sm:text-lg">{accountName}</p>
+            {user.email && <p className="break-all text-sm text-[#d5e8da]">{user.email}</p>}
           </div>
-
-          <Button
-            size="sm"
-            variant={editing ? "secondary" : "default"}
-            disabled={saving}
-            onClick={() => (editing ? handleSave() : setEditing(true))}
-            className={`text-xs h-10 px-5 font-semibold rounded-xl transition-colors shrink-0 whitespace-nowrap ${
-              editing ? "bg-[#F59E0B] hover:bg-[#D97706] text-[#10261F]" : "bg-white text-[#133E30] hover:bg-[#EFF4F0]"
-            }`}
-          >
-            {saving ? "Menyimpan..." : editing ? "Simpan" : "Kemaskini"}
-          </Button>
         </div>
-      </motion.div>
+      </header>
 
-      {/* ═══ STATS ROW ═══ */}
-      <div className="grid grid-cols-3 gap-3">
-        <Card className="p-4 bg-white border border-[#DEE3D8] rounded-2xl shadow-[0_1px_2px_rgba(16,38,31,0.04)] text-center">
-          <div className="w-10 h-10 rounded-xl bg-[#EDF4F0] border border-[#D4E2DA] flex items-center justify-center mx-auto mb-2">
-            <Users className="w-5 h-5 text-[#133E30]" />
+      <div className="grid min-w-0 items-start gap-4 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-5">
+        <section aria-labelledby="parent-account-title" className={panel}>
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <h2 id="parent-account-title" className="flex items-center gap-2 font-heading text-lg font-bold">
+                <UserRound aria-hidden="true" className="size-5 text-[#37604b]" /> Maklumat akaun
+              </h2>
+              <p className="mt-1 text-sm text-[#465d50]">Nama dan nombor telefon penjaga.</p>
+            </div>
+            {!editing && (
+              <Button type="button" variant="outline" className={secondary} onClick={() => { setFormData(formFromUser(user)); setEditing(true); }}>
+                <Pencil aria-hidden="true" /> Ubah profil
+              </Button>
+            )}
           </div>
-          <p className="text-2xl font-heading font-bold text-[#10261F] tabular-metric">{childrenCount}</p>
-          <p className="text-[11px] font-semibold text-[#586D65] uppercase tracking-wide">Anak</p>
-        </Card>
-        <Card className="p-4 bg-white border border-[#DEE3D8] rounded-2xl shadow-[0_1px_2px_rgba(16,38,31,0.04)] text-center">
-          <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center mx-auto mb-2">
-            <Crown className="w-5 h-5 text-amber-600" />
+
+          {editing ? (
+            <form onSubmit={handleSave} aria-busy={saving} className="mt-5 space-y-4 border-t border-[#e4ece5] pt-4">
+              <div className="space-y-2">
+                <Label htmlFor="parent-account-name">Nama penuh</Label>
+                <Input id="parent-account-name" autoComplete="name" required disabled={saving} value={formData.full_name} onChange={(event) => setFormData((prev) => ({ ...prev, full_name: event.target.value }))} className="min-h-11 rounded-xl border-[#cfe0d4]" />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="parent-account-phone">Nombor telefon</Label>
+                <Input id="parent-account-phone" type="tel" autoComplete="tel" disabled={saving} value={formData.phone} onChange={(event) => setFormData((prev) => ({ ...prev, phone: event.target.value }))} className="min-h-11 rounded-xl border-[#cfe0d4]" />
+              </div>
+              <p className="break-all text-sm text-[#465d50]">E-mel log masuk tidak boleh diubah di sini: {user.email || "tidak tersedia"}.</p>
+              <div className="flex flex-wrap gap-2">
+                <Button type="submit" disabled={saving} className={primary}><Save aria-hidden="true" /> {saving ? "Menyimpan…" : "Simpan perubahan"}</Button>
+                <Button type="button" disabled={saving} variant="outline" className={secondary} onClick={() => { setFormData(formFromUser(user)); setEditing(false); }}>Batal</Button>
+              </div>
+            </form>
+          ) : (
+            <dl className="mt-4 divide-y divide-[#e4ece5] border-t border-[#e4ece5] text-sm">
+              <div className="grid gap-1 py-3 sm:grid-cols-[8rem_minmax(0,1fr)]">
+                <dt className="font-medium text-[#465d50]">Nama penuh</dt>
+                <dd className="break-words font-semibold">{user.full_name || "Belum diisi"}</dd>
+              </div>
+              <div className="grid gap-1 py-3 sm:grid-cols-[8rem_minmax(0,1fr)]">
+                <dt className="font-medium text-[#465d50]">E-mel log masuk</dt>
+                <dd className="break-all font-semibold">{user.email || "Tidak tersedia"}</dd>
+              </div>
+              <div className="grid gap-1 pt-3 sm:grid-cols-[8rem_minmax(0,1fr)]">
+                <dt className="font-medium text-[#465d50]">Nombor telefon</dt>
+                <dd className="break-words font-semibold">{formFromUser(user).phone || "Belum diisi"}</dd>
+              </div>
+            </dl>
+          )}
+        </section>
+
+        <section aria-labelledby="guardian-pin-title" className={panel}>
+          <div className="flex items-start gap-3">
+            <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-[#edf5ee] text-[#164735]">
+              <ShieldCheck aria-hidden="true" className="size-5" />
+            </span>
+            <div className="min-w-0">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#465d50]">Keselamatan</p>
+              <h2 id="guardian-pin-title" className="font-heading text-lg font-bold">PIN Penjaga</h2>
+            </div>
           </div>
-          <p className="text-lg font-heading font-bold text-[#10261F]">{isPremium ? "Premium" : "Percuma"}</p>
-          <p className="text-[11px] font-semibold text-[#586D65] uppercase tracking-wide">Langganan</p>
-        </Card>
-        <Card className="p-4 bg-white border border-[#DEE3D8] rounded-2xl shadow-[0_1px_2px_rgba(16,38,31,0.04)] text-center">
-          <div className="w-10 h-10 rounded-xl bg-[#EDF4F0] border border-[#D4E2DA] flex items-center justify-center mx-auto mb-2">
-            <Shield className="w-5 h-5 text-[#133E30]" />
+          <div className="mt-4 space-y-2 text-sm leading-relaxed text-[#465d50]">
+            <p><strong className="text-[#142d23]">PIN Penjaga</strong> digunakan oleh ibu bapa untuk kembali ke Portal Ibu Bapa apabila peranti berada dalam Mod Anak.</p>
+            <p><strong className="text-[#142d23]">PIN Murid</strong> digunakan untuk log masuk atau membuka Mod Anak. Urusnya melalui profil anak, bukan di sini.</p>
           </div>
-          <p className="text-sm font-heading font-bold text-[#10261F]">{user?.role === "admin" ? "Admin" : "Ibu Bapa"}</p>
-          <p className="text-[11px] font-semibold text-[#586D65] uppercase tracking-wide">Peranan</p>
-        </Card>
+          <Button type="button" onClick={openParentPinSetup} className={primary + " mt-4 w-full sm:w-auto"}>
+            <LockKeyhole aria-hidden="true" /> {hasParentPin ? "Tukar PIN Penjaga" : "Tetapkan PIN Penjaga"}
+          </Button>
+        </section>
       </div>
 
-      {/* ═══ PERSONAL DETAILS FORM ═══ */}
-      <Card className="border-[#DEE3D8] shadow-[0_1px_2px_rgba(16,38,31,0.04)] rounded-2xl overflow-hidden bg-white">
-        <CardContent className="p-6 md:p-8 space-y-5">
-          <h3 className="text-base font-heading font-bold text-[#10261F] border-b border-[#DEE3D8] pb-3">
-            Maklumat Peribadi
-          </h3>
+      <section aria-labelledby="parent-services-title" className={panel}>
+        <h2 id="parent-services-title" className="font-heading text-lg font-bold">Perkhidmatan akaun</h2>
+        <div className="mt-3 grid min-w-0 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+          <ProfileShortcut to="/parent/children" icon={UsersRound} label="Urus Anak" description="Profil serta PIN Murid" />
+          <ProfileShortcut to="/notifications" icon={Bell} label="Notifikasi" description="Kemas kini pembelajaran dan ganjaran" />
+          <ProfileShortcut to={isPremium ? "/parent/billing" : "/premium"} icon={Crown} label="Langganan" description={isPremium ? "Pelan Premium" : "Pelan Percuma"} />
+        </div>
+      </section>
 
-          <div className="space-y-2">
-            <Label className="text-xs font-semibold text-[#586D65] uppercase tracking-wide">Nama Penuh</Label>
-            <Input
-              value={formData.full_name}
-              onChange={(e) => setFormData((prev) => ({ ...prev, full_name: e.target.value }))}
-              disabled={!editing}
-              placeholder="Nama penuh anda"
-              className="rounded-xl border-[#DEE3D8]"
-            />
-          </div>
-
-          <div className="space-y-2">
-            <Label className="text-xs font-semibold text-[#586D65] uppercase tracking-wide">E-mel</Label>
-            <Input
-              value={user?.email || ""}
-              disabled
-              className="rounded-xl border-[#DEE3D8] bg-[#F7F8F4] text-[#586D65]"
-            />
-            <p className="text-xs text-[#586D65]">E-mel tidak boleh diubah.</p>
-          </div>
-
-          <div className="space-y-2">
-            <Label className="text-xs font-semibold text-[#586D65] uppercase tracking-wide">Nombor Telefon</Label>
-            <Input
-              value={formData.phone}
-              onChange={(e) => setFormData((prev) => ({ ...prev, phone: e.target.value }))}
-              disabled={!editing}
-              placeholder="012-3456789"
-              className="rounded-xl border-[#DEE3D8]"
-            />
-          </div>
-        </CardContent>
-      </Card>
-
-      {/* ═══ PARENT LOCK PIN CARD ═══ */}
-      <Card className="border-[#DEE3D8] shadow-[0_1px_2px_rgba(16,38,31,0.04)] rounded-2xl overflow-hidden bg-white">
-        <CardContent className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="flex items-start gap-3.5">
-            <div className="w-10 h-10 rounded-xl bg-[#EDF4F0] border border-[#D4E2DA] flex items-center justify-center shrink-0">
-              <Lock className="w-5 h-5 text-[#133E30]" />
-            </div>
-            <div>
-              <p className="font-heading font-bold text-sm text-[#10261F]">
-                Kunci Penjaga (PIN Mod Ibu Bapa)
-              </p>
-              <p className="text-xs text-[#586D65] mt-0.5 leading-relaxed">
-                {hasParentPin
-                  ? "PIN 4-digit aktif — anak tidak boleh keluar daripada Mod Murid atau membuka halaman pembelian tanpa PIN ini."
-                  : "Tetapkan PIN 4-digit untuk mengunci Portal Ibu Bapa dan halaman pembelian semasa peranti digunakan oleh anak."}
-              </p>
-            </div>
-          </div>
-          <Button
-            type="button"
-            onClick={openParentPinSetup}
-            variant="outline"
-            className="border-[#DEE3D8] bg-white hover:bg-[#EFF4F0] text-[#133E30] font-semibold text-xs rounded-xl shrink-0 h-10 px-4 whitespace-nowrap"
-          >
-            {hasParentPin ? "Tukar PIN Penjaga" : "Tetapkan PIN"}
-          </Button>
-        </CardContent>
-      </Card>
-
-      {/* ═══ SUBSCRIPTION BANNER ═══ */}
-      {!isPremium && (
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="bg-amber-50 border border-amber-200 rounded-2xl p-5 flex items-center justify-between gap-4"
-        >
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-white border border-amber-200 flex items-center justify-center shrink-0">
-              <Crown className="w-5 h-5 text-amber-600" />
-            </div>
-            <div>
-              <p className="font-heading font-bold text-sm text-[#10261F]">Naik Taraf ke Premium</p>
-              <p className="text-xs text-[#586D65]">Buka AI Insight lengkap & ciri pembelajaran eksklusif.</p>
-            </div>
-          </div>
-          <Button
-            onClick={() => navigate("/premium")}
-            className="bg-[#133E30] hover:bg-[#1A5240] text-white font-semibold text-xs rounded-xl shrink-0 h-10 px-4 whitespace-nowrap"
-          >
-            Langgan
-          </Button>
-        </motion.div>
-      )}
-
-      {/* ═══ LOGOUT ═══ */}
-      <Button
-        variant="outline"
-        onClick={handleLogout}
-        className="w-full rounded-xl h-11 text-rose-700 border-rose-200 bg-rose-50 hover:bg-rose-100 font-semibold text-sm whitespace-nowrap"
-      >
-        <LogOut className="w-4 h-4 mr-2" /> Log Keluar Akaun
-      </Button>
-
+      <div className="flex justify-end">
+        <Button type="button" variant="outline" onClick={handleLogout} className="min-h-11 w-full rounded-xl border-rose-200 px-4 font-semibold text-rose-800 hover:bg-rose-50 hover:text-rose-900 sm:w-auto">
+          <LogOut aria-hidden="true" /> Log Keluar Akaun
+        </Button>
+      </div>
     </div>
   );
 }
