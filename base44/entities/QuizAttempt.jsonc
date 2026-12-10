@@ -54,6 +54,37 @@
       "type": "string",
       "description": "ID of the Assessment this attempt belongs to (new Phase 2)"
     },
+    "submission_hash": {
+      "type": "string",
+      "description": "Server-calculated submission fingerprint"
+    },
+    "attempt_number": {
+      "type": "number",
+      "description": "Number of attempts for this pupil and quiz"
+    },
+    "passed": {
+      "type": "boolean"
+    },
+    "correct_count": {
+      "type": "number"
+    },
+    "total_questions": {
+      "type": "number"
+    },
+    "reward_status": {
+      "type": "string"
+    },
+    "reward_settled": {
+      "type": "boolean"
+    },
+    "reward_settled_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "settlement_error": {
+      "type": "string",
+      "description": "Generic settlement review reason; no personal data"
+    },
     "lesson_version_id": {
       "type": "string",
       "description": "ID of the LessonVersion studied (for reporting accuracy)"
