@@ -1,10 +1,11 @@
-import React, { createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import React, { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import confetti from "canvas-confetti";
 import { ArrowLeft, ArrowRight, CheckCircle2, Hand, RotateCcw, Sparkles, Volume2, VolumeX } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import MathVisualDiagram from "./MathVisualDiagram";
 import PencilBoxActivity from "./PencilBoxActivity";
 import SukuTrail, { ZERO_NEXT_ACTIONS } from "./SukuTrail";
+import { requestZeroJourney } from "@/lib/zeroJourneyPersistence";
 import EmptyBowlCheck from "./EmptyBowlCheck";
 import { OpenBoxFront, OpenBoxInterior } from "./OpenBoxArtwork";
 import { isPencilBoxCard } from "@/lib/kenaliSifarPencilBox.mjs";
@@ -378,7 +379,7 @@ function PublishedConceptVisual({ index, conceptCard }) {
   );
 }
 
-export default function KenaliSifarJourney({ studentName = "Adik", onLessonComplete, isAdminPreview = false, published = null }) {
+export default function KenaliSifarJourney({ studentName = "Adik", onLessonComplete, isAdminPreview = false, published = null, saveJourney = false }) {
   const [stage, setStage] = useState(0);
   const [started, setStarted] = useState(false);
   const startedRef = useRef(false);
@@ -420,6 +421,27 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
   const cardConfetti = useRef(null);
   const [answers, setAnswers] = useState({});
   const solvedCore = useRef({});
+  const stored = useRef({stage:0,round:"core",core:[],bonus:[]});
+  const sendQueue = useRef(Promise.resolve());
+  const active = useRef(true);
+  const claimPending = useRef({});
+  const [restoring,setRestoring]=useState(saveJourney);
+  const [saveNotice,setSaveNotice]=useState("");
+  const [settlements,setSettlements]=useState({});
+  const [claimError,setClaimError]=useState("");
+  useEffect(()=>{active.current=true;return()=>{active.current=false;};},[]);
+  const persist=useCallback((next)=>{
+    if(!saveJourney||!published?.versionId)return;
+    stored.current=next;
+    setSaveNotice("Menyimpan kemajuan…");
+    const request=sendQueue.current.catch(()=>{}).then(()=>requestZeroJourney(published.versionId,"checkpoint",{checkpoint:next}));
+    sendQueue.current=request;
+    request.then(()=>{
+      if(active.current&&stored.current===next)setSaveNotice("Kemajuan disimpan.");
+    },()=>{
+      if(active.current&&stored.current===next)setSaveNotice("Kemajuan belum disimpan.");
+    });
+  },[saveJourney,published?.versionId]);
   const [claimedReward, setClaimedReward] = useState(null);
   const [results, setResults] = useState({});
   const [finished, setFinished] = useState(false);
@@ -457,6 +479,64 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
     if (stage === 3) void preloadSukuPenyuClip(ZERO_CORE_INTRO_CLIP, manifest);
   }, [started, feedbackMuted, stage, concept, manifest]);
   const savedVersionId = published?.versionId;
+  useEffect(()=>{
+    if(!saveJourney||!savedVersionId)return;
+    let current=true;
+    requestZeroJourney(savedVersionId,"read").then(data=>{
+      if(!current)return;
+      const cp=data.checkpoint;
+      if(data.completed) setSettlements(p=>({...p,core:{status:"already_completed",xp:0,coins:0}}));
+      if(data.bonus_state) setSettlements(p=>({...p,practice:{status:data.bonus_state==="settled"?"already_claimed":"pending_review",coins:0,xp:0}}));
+      if(!cp||!Number.isInteger(cp.stage)||cp.stage<0||cp.stage>4)return;
+      stored.current=cp;
+      startedRef.current=true;
+      setStarted(true);
+      setStage(cp.stage);
+      setFurthest(cp.stage);
+      if(cp.stage>0){openingSolved.current=true;setCheckedOpening(true);}
+      if(cp.stage>2)setPracticeDone(true);
+      const groups={core:published.coreQuestions,practice:published.optionalQuestions};
+      const restoredAnswers={}; const restoredScores={};
+      for(const part of ["core","practice"]){
+        const list=part==="core"?cp.core:cp.bonus;
+        if(!Array.isArray(list))continue;
+        list.forEach((item,index)=>{
+          const q=groups[part]?.[index]; if(!q)return;
+          restoredAnswers[q.id]=item.first;
+          if(part==="core")solvedCore.current[q.id]=item.solved;
+        });
+        if(list.length===5)restoredScores[part]=list.filter(item=>item.first===item.solved).length;
+      }
+      setAnswers(restoredAnswers);
+      setResults(restoredScores);
+      const section=cp.round==="practice"?"practice":"core";
+      setRound(section);
+      setQuizIndex(Math.min(4,(section==="core"?cp.core:cp.bonus)?.length??0));
+      setCoreIntroDone(cp.stage===4 && (cp.core?.length??0)>0);
+      setSaveNotice("Disambung dari kemajuan yang disimpan.");
+    },()=>{
+      if(current)setSaveNotice("Kemajuan lepas tidak dapat dimuatkan.");
+    }).finally(()=>{if(current)setRestoring(false);});
+    return()=>{current=false;};
+  },[saveJourney,savedVersionId,published]);
+  const claim=useCallback(async(part)=>{
+    if(!saveJourney||!savedVersionId||settlements[part]||claimPending.current[part])return;
+    const records=part==="core"?stored.current.core:stored.current.bonus;
+    if(records.length!==5||(part==="practice"&&!settlements.core))return;
+    claimPending.current[part]=true;
+    setClaimError("");
+    try{
+      const data=await requestZeroJourney(savedVersionId,part==="core"?"complete":"bonus",{answers:records.map(x=>x.solved)});
+      if(active.current)setSettlements(p=>({...p,[part]:data.reward}));
+    }catch{
+      if(active.current)setClaimError(part);
+    }finally{claimPending.current[part]=false;}
+  },[saveJourney,savedVersionId,settlements]);
+  useEffect(()=>{
+    if(restoring||!saveJourney)return;
+    if(results.core!==undefined&&!settlements.core&&claimError!=="core")void claim("core");
+    if(results.practice!==undefined&&settlements.core&&!settlements.practice&&claimError!=="practice")void claim("practice");
+  },[claim,claimError,restoring,results,saveJourney,settlements]);
   const recapClip = savedVersionId ? "published-" + savedVersionId + "-recap" : "recap";
   const recapSpeech = published ? published.summary.join(" ") : spokenReveal;
   const quizVoiceClip = !published ? "quiz-fixed-" + question.id :
@@ -644,6 +724,7 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
   const advance = () => {
     if (!canContinue) return;
     setFurthest(prev => Math.max(prev, stage + 1));
+    if(saveJourney&&stage+1>stored.current.stage)persist({...stored.current,stage:stage+1});
     goTo(stage + 1);
   };
   const speakOpening = () => {
@@ -712,6 +793,11 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
     if (correct) {
       quizSolved.current = true;
       if (round === "core") solvedCore.current[question.id] = index;
+      if(saveJourney){
+        const key=round==="core"?"core":"bonus";
+        const entries=stored.current[key];
+        if(quizIndex===entries.length)persist({...stored.current,stage:4,round,[key]:[...entries,{first:answers[question.id]??index,solved:index}]});
+      }
     }
     setAnswers(prev => recordZeroFirstAnswer(prev, question.id, index));
     setQuizChoice(index);
@@ -755,6 +841,7 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
   }, [stage, score, quizCorrect, feedbackPending, quizSpeaking, finished, quizIndex,
     questions.length, answeredScore, round]);
   const finish = async () => {
+    if(saveJourney){if(settlements.core)setFinished(true); return;}
     const coreAnswers = (published?.coreQuestions || ZERO_CORE_QUESTIONS).map((q, idx) => ({
       question_index: Number.isInteger(q.sourceIndex) ? q.sourceIndex : idx,
       option_index: answers[q.id],
@@ -783,6 +870,10 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
     }
   };
   const showRound = (next) => {
+    if(saveJourney&&next==="practice"){
+      if(!settlements.core)return;
+      persist({...stored.current,stage:4,round:"practice"});
+    }
     stopTeacherVoice();
     quizSolved.current = false;
     setQuizChoice(null);
@@ -790,6 +881,7 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
     setQuizIndex(0);
   };
 
+  if(restoring)return <p role="status" className={card}>Membuka kemajuan terakhir…</p>;
   return (
     <SukuSavedAudio.Provider value={manifest}>
     <div className={"mx-auto w-full max-w-2xl space-y-4 " + ink}>
@@ -1022,15 +1114,21 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
         {score !== undefined && <section className={card + " space-y-3"}>
           <h3 className="flex items-center gap-2 text-xl font-bold"><CheckCircle2 className="size-6 text-[#0F5132]" />{round === "core" ? "Pengukuhan selesai" : "Laluan Rahsia selesai"}</h3>
           <p role="status">{score} daripada {questions.length} betul pada cubaan pertama.</p>
-          <p className="text-sm text-[#405A4D]">{round === "core" ? "Maklum balas latihan sahaja. Tiada penilaian TP." : "Hasil pengukuhan tidak berubah. Syiling dan XP bonus belum diaktifkan."}</p>
+          <p className="text-sm text-[#405A4D]">{round === "core" ? "Maklum balas latihan sahaja. Tiada penilaian TP." : "Bonus tidak mengubah hasil Pengukuhan."}</p>
+          {saveJourney && <p role="status" className="font-semibold text-[#0F5132]">
+            {settlements[round]?.status==="awarded" ? (round==="core"?"Misi Berjaya! +15 XP · +5 syiling":"+5 syiling Laluan Rahsia!")
+            : settlements[round]?.status==="pending_review" ? "Kemajuan disimpan. Ganjaran belum disahkan."
+            : settlements[round] ? "Sudah selesai. Tiada ganjaran pendua." : claimError===round ? "Ganjaran belum disimpan." : "Menyimpan ganjaran…"}
+          </p>}
+          {saveJourney&&claimError===round&&<Button type="button" variant="outline" onClick={()=>claim(round)}>Cuba simpan semula</Button>}
           <ol className="space-y-2">{questions.map(q => <li key={q.id} className="rounded-xl bg-[#F4F6F0] p-3">
             <p className="font-semibold">{q.prompt}</p>
             <p>{answers[q.id] === q.correct ? "Betul. " : "Jawapan yang betul: " + q.choices[q.correct] + ". "}{q.feedback}</p>
           </li>)}</ol>
           <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
-            {results.core !== undefined && !finished && <Button type="button" className={primary} onClick={finish}>Tamatkan pengembaraan</Button>}
+            {results.core !== undefined && !finished && <Button type="button" className={primary} disabled={saveJourney&&!settlements.core} onClick={finish}>Tamatkan pengembaraan</Button>}
             {!finished && (round === "core"
-              ? <Button type="button" variant="outline" onClick={() => showRound("practice")}>Buka Laluan Rahsia (pilihan)</Button>
+              ? <Button type="button" variant="outline" disabled={saveJourney&&!settlements.core} onClick={() => showRound("practice")}>{saveJourney?"Cuba Laluan Rahsia · +5 syiling (pilihan)":"Buka Laluan Rahsia (pilihan)"}</Button>
               : <Button type="button" variant="outline" onClick={() => showRound("core")}>Lihat semula hasil pengukuhan</Button>)}
           </div>
         </section>}
@@ -1044,6 +1142,9 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
       </>}
 
       <footer className="space-y-2 pb-3">
+        {saveJourney&&saveNotice&&<p role="status" className="text-sm text-[#405A4D]">{saveNotice}</p>}
+        {saveJourney&&saveNotice==="Kemajuan belum disimpan."&&
+          <Button type="button" variant="outline" onClick={()=>persist(stored.current)}>Cuba simpan kemajuan</Button>}
         {stage === 2 && !canContinue && <p id="kenali-practice-next-hint" className="text-sm text-[#405A4D]">Selesaikan semua {practiceCards.length} kad untuk buka Kad Imbas.</p>}
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           {started && stage < 4 && <Button type="button" className={primary + " w-full sm:order-2 sm:ml-auto sm:w-auto"} disabled={!canContinue}
