@@ -4,6 +4,12 @@ export const SUBTOPIC_CORE_REWARD = Object.freeze({ xp: 15, coins: 5 });
 
 const lockByPupil = new Map();
 
+async function incrementWallet(db, current, studentId, coins) {
+  const result = await db.Wallet.updateMany({ id: current.id, student_id: studentId }, { $inc: { balance: coins } });
+  if (result?.success !== true || result.updated !== 1) throw Error("Baki belum disahkan.");
+  return db.Wallet.get(current.id);
+}
+
 export async function withSubtopicPupilLock(studentId, work) {
   let unlock;
   const wait = lockByPupil.get(studentId) ?? Promise.resolve();
@@ -67,7 +73,7 @@ export async function finishValidatedSubtopic({ db, studentId, lessonId, sp, tit
       const oldWallet = wallets[0];
       const balance = Number(oldWallet?.balance || 0) + coins;
       const wallet = oldWallet
-        ? await db.Wallet.update(oldWallet.id, { balance })
+        ? await incrementWallet(db, oldWallet, studentId, coins)
         : await db.Wallet.create({ student_id: studentId, balance });
       if (!wallet?.id) throw new Error("Baki belum disahkan.");
 
@@ -80,7 +86,7 @@ export async function finishValidatedSubtopic({ db, studentId, lessonId, sp, tit
       if (done?.completion_reward_state !== "settled") throw new Error("Status ganjaran belum disahkan.");
       return {
         success: true, completed: true, reward: { status: "awarded", xp, coins },
-        celebration: { receipt: ledger.id, xpBefore: total_xp-xp, xpAfter: total_xp, coinsBefore: balance-coins, coinsAfter: balance, ...(firstMission ? { badge: FIRST_MISSION_BADGE.id } : {}) },
+        celebration: { receipt: ledger.id, xpBefore: total_xp-xp, xpAfter: total_xp, coinsBefore: wallet.balance-coins, coinsAfter: wallet.balance, ...(firstMission ? { badge: FIRST_MISSION_BADGE.id } : {}) },
       };
     } catch {
       // A timeout may follow a successful write. Don't credit again without reconciling.
@@ -107,7 +113,7 @@ export async function finishValidatedSubtopicBonus({db,studentId,lessonId,title}
       const row=wallets[0];
       const coinsBefore=Number(row?.balance||0), balance=coinsBefore+coins;
       const wallet=row
-        ? await db.Wallet.update(row.id,{balance})
+        ? await incrementWallet(db,row,studentId,coins)
         : await db.Wallet.create({student_id:studentId,balance});
       if (!wallet?.id) throw Error("Baki tidak disahkan.");
       const tx=await db.CoinTransaction.create({
@@ -117,7 +123,7 @@ export async function finishValidatedSubtopicBonus({db,studentId,lessonId,title}
       if (!tx?.id) throw Error("Transaksi tidak disahkan.");
       const paid=await db.LessonProgress.update(completed.id,{bonus_reward_state:"settled"});
       if (paid?.bonus_reward_state!=="settled") throw Error("Status ganjaran tidak disahkan.");
-      return {status:"awarded",coins,xp:0,celebration:{receipt:tx.id,coinsBefore,coinsAfter:balance}};
+      return {status:"awarded",coins,xp:0,celebration:{receipt:tx.id,coinsBefore:wallet.balance-coins,coinsAfter:wallet.balance}};
     } catch {
       await db.LessonProgress.update(completed.id,{bonus_reward_state:"needs_review"}).catch(()=>{});
       return {status:"pending_review",coins:0,xp:0};

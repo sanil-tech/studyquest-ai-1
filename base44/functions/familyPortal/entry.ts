@@ -6,7 +6,9 @@ function reject(status: number, message: string): never { throw new FamilyError(
 function goodId(id: unknown): id is string { return typeof id === "string" && /^[a-zA-Z0-9_-]{1,80}$/.test(id); }
 async function active(db: any, parent: string, student: string) {
   const rows = await db.ParentChildRelationship.filter({ parent_id: parent, child_id: student, status: "active" }, "-created_date", 1);
-  return rows.length > 0;
+  if (!rows.length) return false;
+  const profile = await db.User.get(student).catch(() => null);
+  return profile?.linked_parent_id === parent && profile.is_active !== false;
 }
 async function rowById(entity: any, id: string) {
   return (await entity.filter({ id }, "-created_date", 1))[0];
@@ -23,7 +25,7 @@ export default async function(req: Request): Promise<Response> {
     let target = me?.id;
     if (studentMode) {
       if (!goodId(student)) reject(400, "Profil murid diperlukan.");
-      const child = await rowById(db.User, student);
+      const child = await db.User.get(student).catch(() => null);
       const direct = me?.id === student && String(child?.app_role || me?.app_role).toLowerCase() === "student";
       const token = extractChildToken(req, body);
       const secret = Deno.env.get("CHILD_SESSION_SECRET") || Deno.env.get("BASE44_WEBHOOK_SECRET");
@@ -53,8 +55,9 @@ export default async function(req: Request): Promise<Response> {
       ? { child_id: target, status: "active" } : { parent_id: target, status: "active" }, "-created_date", 100);
     const ids = [...new Set(rels.map((r: any) => studentMode ? r.parent_id : r.child_id).filter(goodId))];
     const groups = await Promise.all(ids.map(async (id: string) => {
+      if (!await active(db, studentMode ? id : target, studentMode ? target : id)) return [];
       const query = studentMode ? { student_id: target, family_parent_id: id } : { student_id: id, family_parent_id: target };
-      const child = studentMode ? null : await rowById(db.User, id);
+      const child = studentMode ? null : await db.User.get(id).catch(() => null);
       const name = child?.nickname || child?.full_name || "Anak anda";
       // Load pending requests separately so older requests cannot disappear from the approval queue.
       const [recent, pending, unread] = await Promise.all([

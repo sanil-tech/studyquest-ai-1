@@ -240,11 +240,13 @@ export default function StudentDashboard() {
       return;
     }
     try {
-      if (dashboardState.wallet?.id) {
-        await base44.entities.Wallet.update(dashboardState.wallet.id, {
-          balance: currentBalance - item.price,
-        });
-      }
+      if (!dashboardState.wallet?.id) throw new Error("Dompet tidak tersedia.");
+      const debit = await base44.entities.Wallet.updateMany(
+        { id: dashboardState.wallet.id, balance: currentBalance },
+        { $inc: { balance: -item.price } }
+      );
+      if (debit?.success !== true || debit.updated !== 1) throw new Error("Baki sudah berubah.");
+
       const newOwned = [...dashboardState.ownedItems, item.id];
       const ownedJson = JSON.stringify(newOwned);
       if (dashboardState.activeChildId) {

@@ -1,5 +1,6 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.40';
 import { verifyStudentAccess } from '../../shared/authGuard.ts';
+import { familyTransactions, validCost } from "../../shared/familyRewards.mjs";
 import { hasFirstMissionBadge } from '../../shared/firstMissionBadge.mjs';
 
 export default async function(req: Request): Promise<Response> {
@@ -35,21 +36,19 @@ export default async function(req: Request): Promise<Response> {
     ]);
 
     const progress = (progressRes && progressRes[0]) || { total_xp: 0, streak_days: 0, level: 1 };
-    const transactions = transactionsRes || [];
     const quizAttempts = quizRes || [];
-    const rewardRequests = rewardRequestsRes || [];
-
-    // Loading a page is read-only: concurrent reads or a transient fetch miss
-    // must not create another wallet. Account creation and earned rewards own writes.
     const wallet = walletRes?.[0] || { balance: 0, coins: 0 };
+    const transactions = familyTransactions(wallet, transactionsRes || []);
+    const paidIds = new Set(transactions.filter(t => t.type === "spend").map(t => t.reference_id));
+    const parentId = parentRelsRes.find(rel => rel.parent_id === childUser?.linked_parent_id)?.parent_id || null;
+    const rewardRequests = (rewardRequestsRes || []).filter(r => !r.family_parent_id || r.family_parent_id === parentId)
+      .map(r => ({ ...r, family_debited: paidIds.has(r.id) }));
+    const { family_journal: _privateJournal, ...shownWallet } = wallet;
 
-    // Find parent_id for reward lookup
-    const parentId = parentRelsRes?.[0]?.parent_id || null;
-
-    let rewards: any[] = [];
-    if (parentId) {
-      rewards = await db.entities.Reward.filter({ parent_id: parentId, student_id: studentId }).catch(() => []);
-    }
+    const rewards = parentId
+      ? (await db.entities.Reward.filter({ parent_id: parentId, student_id: studentId, status: "active" }))
+        .filter(r => r.status === "active" && validCost(r.coin_cost))
+      : [];
 
     const studentUser = {
       id: studentId,
@@ -79,7 +78,7 @@ export default async function(req: Request): Promise<Response> {
       success: true,
       user: studentUser,
       progress,
-      wallet,
+      wallet: shownWallet,
       transactions,
       quizAttempts,
       firstMissionCompleted: hasFirstMissionBadge(progress, firstMissionRows),

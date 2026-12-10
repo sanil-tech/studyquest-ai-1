@@ -1,3 +1,4 @@
+import { latestParentActivity } from '../../shared/latestParentActivity.mjs';
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.31';
 
 Deno.serve(async (req) => {
@@ -67,13 +68,14 @@ Deno.serve(async (req) => {
     const childrenData = await Promise.all(
       childIds.map(async (childId) => {
         try {
-          const [childUser, studySessions, progress, wallet, quizAttempts, matchedLinks] = await Promise.all([
+          const [childUser, studySessions, progress, wallet, quizAttempts, matchedLinks, completions] = await Promise.all([
             db.entities.User.get(childId).catch(() => null),
             db.entities.StudySession.filter({ student_id: childId }).catch(() => []),
             db.entities.Progress.filter({ student_id: childId }).catch(() => []),
             db.entities.Wallet.filter({ student_id: childId }).catch(() => []),
             db.entities.QuizAttempt.filter({ student_id: childId }).catch(() => []),
-            db.entities.LinkRequest.filter({ student_id: childId }).catch(() => [])
+            db.entities.LinkRequest.filter({ student_id: childId }).catch(() => []),
+            db.entities.LessonProgress.filter({ student_id: childId, completion_status: "completed" }, "-completed_at", 8).catch(() => [])
           ]);
 
           const matchedLinkReq = matchedLinks.find((lr: any) => lr.parent_id === parent.id);
@@ -92,7 +94,6 @@ Deno.serve(async (req) => {
             matchedLinkReq?.student_username || 
             (nicknameReal ? nicknameReal.toLowerCase() : "student");
 
-          const pinReal = childUser?.child_login_pin || "----";
 
           let sortedSessions = [...studySessions].sort((a: any, b: any) => 
             new Date(b.updated_at || b.created_at || 0).getTime() - new Date(a.updated_at || a.created_at || 0).getTime()
@@ -111,16 +112,16 @@ Deno.serve(async (req) => {
             full_name: childUser?.full_name || relProfile.full_name || matchedLinkReq?.student_name || "",
             username: usernameReal,
             student_id: childUser?.student_id || relProfile.student_id || "",
-            child_login_pin: pinReal,
             is_child_account: childUser?.is_child_account === true,
             profile_picture_url: childUser?.profile_picture_url || "",
             selected_creature: childUser?.selected_creature || "mat",
             selected_avatar: childUser?.selected_avatar || relProfile.selected_avatar || "🦖",
             avatar_emoji: childUser?.avatar_emoji || relProfile.selected_avatar || "🦖",
             education_level: childUser?.education_level || relProfile.education_level || "",
-            wallet: activeWallet,
+            wallet: { balance: activeWallet.balance ?? 0 },
             realProgress,
             latestSession: sortedSessions[0] || {},
+            latestActivity: latestParentActivity(completions, studySessions),
             allSessions: sortedSessions,
             allAttempts: sortedAttempts,
             quiz: {

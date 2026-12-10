@@ -48,8 +48,8 @@ export const awardCoinsAndXP = async (studentId, { coins = 0, xp = 0, reason = "
         const targetWallet = Array.isArray(wallets) ? wallets[0] : wallets;
 
         if (targetWallet?.id) {
-          const newBalance = (targetWallet.balance || 0) + coins;
-          await base44.entities.Wallet.update(targetWallet.id, { balance: newBalance });
+          const credit = await base44.entities.Wallet.updateMany({ id: targetWallet.id, student_id: studentId }, { $inc: { balance: coins } });
+          if (credit?.success !== true || credit.updated !== 1) throw new Error("Kredit syiling belum disahkan.");
         } else {
           // Fallback: create wallet if none exists, then verify it was created
           const newWallet = await base44.entities.Wallet.create({ student_id: studentId, balance: coins });

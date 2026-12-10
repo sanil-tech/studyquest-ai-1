@@ -2,7 +2,7 @@
 // Server-Authoritative Assessment Submission System (Phase 2.5 Hardened)
 // Evaluates answers server-side, calculates score, updates QuizAttempt, awards XP/coins idempotently, and logs activity with settlement tracking.
 
-import { createClientFromRequest } from "npm:@base44/sdk@0.8.40";
+import { createClientFromRequest } from "npm:@base44/sdk@0.8.65";
 import { analysePerformance } from "../../shared/masteryEngine.ts";
 import {
   verifyStudentAccess,
@@ -313,12 +313,11 @@ export default async function(req: Request): Promise<Response> {
 
         if (wallets && wallets.length > 0) {
           const currentWallet = wallets[0];
-          await base44.asServiceRole.entities.Wallet.update(currentWallet.id, {
-            balance: (currentWallet.balance || 0) + coinsEarned,
-            coins: (currentWallet.coins || 0) + coinsEarned,
-            total_earned: (currentWallet.total_earned || 0) + coinsEarned,
-            updated_at: now,
-          });
+          const credited = await base44.asServiceRole.entities.Wallet.updateMany(
+            { id: currentWallet.id, student_id: studentId },
+            { $inc: { balance: coinsEarned, coins: coinsEarned, total_earned: coinsEarned }, $set: { updated_at: now } }
+          );
+          if (credited?.success !== true || credited.updated !== 1) throw new Error("Kredit syiling belum disahkan.");
         } else {
           await base44.asServiceRole.entities.Wallet.create({
             student_id: studentId,
@@ -579,12 +578,11 @@ async function reconcileAttemptRewards(
       }).catch(() => []);
 
       if (wallets && wallets.length > 0) {
-        await base44.asServiceRole.entities.Wallet.update(wallets[0].id, {
-          balance: (wallets[0].balance || 0) + coinsEarned,
-          coins: (wallets[0].coins || 0) + coinsEarned,
-          total_earned: (wallets[0].total_earned || 0) + coinsEarned,
-          updated_at: now,
-        });
+        const credited = await base44.asServiceRole.entities.Wallet.updateMany(
+            { id: wallets[0].id, student_id: studentId },
+            { $inc: { balance: coinsEarned, coins: coinsEarned, total_earned: coinsEarned }, $set: { updated_at: now } }
+          );
+          if (credited?.success !== true || credited.updated !== 1) throw new Error("Kredit syiling belum disahkan.");
       }
     }
 
