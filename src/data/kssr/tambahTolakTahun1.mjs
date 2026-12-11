@@ -71,7 +71,7 @@ const notes=[
 },{
  id:"tambah-mudah", title:"Tambah Mudah", pages:"63–67",dskp:["2.2.2"],alignment:["2.2.2"],
  place:"Kaunter alat tulis",mission:"Aina ada dua puluh empat batang pensel. Adam bawa tiga belas batang. Suku perlukan jumlah untuk label kotak kelas.",
- art:"Aina di kaunter alat tulis dengan label kosong; bungkusan dan batang dikira hanya pada papan nilai tempat.",
+ art:"Pembuka: dua pek bertanda 10 dan empat batang longgar untuk Aina; satu pek bertanda 10 dan tiga batang longgar untuk Adam. Kotak belum berlabel. Penutup: kotak berlabel 37.",
  worked:[
   W("Lihat ikat dan batang longgar","Bilang sepuluh pensel. Lihat pensel itu diikat. Selepas itu, ikut cara Suku membilang pensel Aina dan Adam.",V("places",[24,13],"✏️")),
   W("Gabungkan pensel longgar","Satukan empat dan tiga pensel longgar. Bilang semuanya. Ada tujuh batang. Ini ruang sa.",V("join",[4,3],"✏️")),

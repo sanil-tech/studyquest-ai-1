@@ -11,6 +11,11 @@ test("all twelve admin-preview pages render their own Misi and five stops",async
   });
   const mod={exports:{}};
   new Function("module","exports","require",b.outputFiles[0].text)(mod,mod.exports,(await import("node:module")).createRequire(import.meta.url));
+  const pencilOpen=mod.exports.render("/admin/content-studio/tambah-dan-tolak?misi=tambah-mudah");
+  assert.ok(pencilOpen.includes("Tambah-Mudah-Pembuka-Pensel-24-dan-13.webp"));
+  assert.ok(pencilOpen.includes("Setiap pek berisi 10 batang.")&&!pencilOpen.includes("Kotak-37.webp"));
+  const pencilEnd=mod.exports.render("/admin/content-studio/tambah-dan-tolak?misi=tambah-mudah&hentian=pengukuhan&paparan=penutup");
+  assert.ok(pencilEnd.includes("Tambah-Mudah-Penutup-Kotak-37.webp")&&pencilEnd.includes("kotak pensel kuning berlabel 37"));
   const intro=mod.exports.render("/admin/content-studio/tambah-dan-tolak?misi=tambah-mudah&hentian=teroka");
   assert.ok(intro.includes("Bilang 10 pensel.") && intro.includes("Mainkan demonstrasi"));
   assert.match(intro,/border-\[#174E37\] bg-\[#174E37\] text-white/);

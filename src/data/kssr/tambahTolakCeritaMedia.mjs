@@ -9,8 +9,8 @@ export const ADD_SUB_STORY_MEDIA = {
     "closing": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/0c79500408221ba67bf3c9fcd7e40f50_tambah-cepat-penutup.webp"
   },
   "tambah-mudah": {
-    "opening": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/e427e38a23827879d58e6917c8aa23f0_atlas-1-0.webp",
-    "closing": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/ce707714991f75bc9e70369c8d1c77ff_tambah-mudah-penutup.webp"
+    "opening": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/b0312281013faa81d2c700f8faa1e40d_Tambah-Mudah-Pembuka-Pensel-24-dan-13.webp",
+    "closing": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/46eb30dfc4b5855915c41b95699bd21d_Tambah-Mudah-Penutup-Kotak-37.webp"
   },
   "tambah-lagi": {
     "opening": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/c6d92268bc25cd8d39dfee368ea68cac_tambah-lagi-pembuka.webp",

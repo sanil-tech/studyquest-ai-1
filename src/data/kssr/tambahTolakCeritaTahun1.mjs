@@ -20,12 +20,12 @@ export const ADD_SUB_STORIES = {
   },
   "tambah-mudah": {
     "title": "Kotak Pensel Kelas",
-    "opening": "Loceng hampir berbunyi. Aina bawa 24 batang pensel. Adam datang dengan 13 batang lagi. Cikgu minta mereka masukkan semua pensel ke dalam satu kotak dan tulis jumlahnya pada label.",
+    "opening": "Aina bawa 24 batang pensel: dua pek dan empat batang longgar. Adam bawa 13 batang: satu pek dan tiga batang longgar. Setiap pek berisi 10 batang. Cikgu mahu semua pensel dimasukkan ke dalam kotak kuning.",
     "challenge": "Bantu Suku cari jumlah pensel untuk label kotak.",
     "closing": "Aina tulis 37 pada label. Adam tutup kotak itu. Mereka hantar kotak pensel kepada cikgu sebelum kelas bermula. Terima kasih kerana membantu!",
     "bridge": "Mari kumpulkan pensel mengikut puluh dan sa.",
-    "openingAlt": "Aina dan Adam membawa bekas pensel ke kaunter. Suku menunjukkan kotak kelas.",
-    "closingAlt": "Aina dan Adam menghantar kotak pensel kepada cikgu."
+    "openingAlt": "Di atas alas Aina ada dua pek berlabel 10 dan empat pensel longgar. Di atas alas Adam ada satu pek berlabel 10 dan tiga pensel longgar. Label kotak kuning masih kosong.",
+    "closingAlt": "Aina dan Adam menghantar kotak pensel kuning berlabel 37 kepada cikgu."
   },
   "tambah-lagi": {
     "title": "Paket Benih Kebun",
