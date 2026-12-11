@@ -171,6 +171,10 @@ export const FRAC_CHAPTER=[
   q("Pilih bulatan yang ada satu bahagian kosong.",[round(4,[0,2]),round(4,[0,1,2])],["A","B"],"B","Bilang bahagian kosong untuk setiap bulatan.","Bulatan B tinggal satu bahagian kosong. Tiga bahagian lain berwarna."),
  ],
 },
+];
+
+// Reference material only, not part of the three-mission chapter.
+export const FRAC_ARCHIVED_ACTIVITIES=[
 {
  id:"projek-saya", title:"Projek Saya: Kad Lipat", track:"Bengkel Suku", pages:"6", sp:"3.1.1", optional:true,
  scene:"Pondok Kraf", item:"Kad kertas", color:"sun",

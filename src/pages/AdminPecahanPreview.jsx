@@ -1,6 +1,6 @@
 import React,{useId,useMemo,useRef,useState} from "react";
 import {Link,useSearchParams} from "react-router-dom";
-import {ArrowLeft,ArrowRight,Compass,Flag,Footprints,Leaf} from "lucide-react";
+import {ArrowLeft,ArrowRight,Compass,Flag,Footprints} from "lucide-react";
 import {FRAC_CHAPTER,FRAC_SOURCES,FRAC_STOPS,figureTitle,fracNames,lessonLocation,sceneReading,square} from "@/data/kssr/pecahanTahun1.mjs";
 import portrait from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
 import toastRaster from "@/assets/images/pecahan-roti-bakar.webp";
@@ -284,10 +284,10 @@ export default function AdminPecahanPreview({portable=false}){
     <label>Nama contoh <input value={nickname} onChange={e=>name(e.target.value.slice(0,28))}/></label></div>
    </div><WorkArea key={lesson.id+":"+test} lesson={lesson} test={test} nickname={nickname.trim()} onMap={()=>open(null)}/>
   </>:<section className="fp-chapters" aria-labelledby="fp-peta">
-    <h2 id="fp-peta">Pilih Hentian</h2><p>Empat misi pembelajaran dan dua aktiviti pilihan.</p>
+    <h2 id="fp-peta">Pilih Hentian</h2><p>Tiga misi pendek. Mulakan dengan satu perdua.</p>
     <ol>{FRAC_CHAPTER.map((l,i)=><li key={l.id}><button type="button" onClick={()=>open(l.id)}>
-      <span className={"fp-stop-icon "+(l.optional?"fp-stop-extra":"")}>{l.optional?<Leaf size={20} aria-hidden="true"/>:<Flag size={20} aria-hidden="true"/>}</span>
-      <span><small>{l.optional?"Aktiviti pilihan":"Hentian "+FRAC_CHAPTER.slice(0,i+1).filter(x=>!x.optional).length}</small><strong>{l.title}</strong></span>
+      <span className="fp-stop-icon"><Flag size={20} aria-hidden="true"/></span>
+      <span><small>{"Misi "+(i+1)}</small><strong>{l.title}</strong></span>
       <Footprints size={18} aria-hidden="true"/>
     </button></li>)}</ol>
   </section>}
