@@ -6,7 +6,7 @@ test("misi menggunakan arahan Suku; objektif tidak diambil dari kad pembukaan",(
  const opening=journey.slice(journey.indexOf('Misi Suku Penyu'),journey.indexOf('Misi Suku Penyu')+550);
  assert.match(opening, /TEN_COPY\.mission/);
  assert.doesNotMatch(opening, /Saya boleh|LEARNING_OBJECTIVE/);
- assert.match(journey, /LEARNING_OBJECTIVE/);
+ assert.match(journey, /NumberMissionPraise mission="ten"/);
 });
 test("peta Kenali Sifar kekal sebagai identiti Kenali 1 hingga 10",()=>{
  assert.match(journey, /<SukuTrail stage=\{stage\} furthest=\{stage\}\/>/);
