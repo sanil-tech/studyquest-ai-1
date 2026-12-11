@@ -4,7 +4,8 @@ import {ArrowLeft,ArrowRight,Compass,Flag,Footprints} from "lucide-react";
 import {FRAC_CHAPTER,FRAC_SOURCES,FRAC_STOPS,figureTitle,fracNames,lessonLocation,sceneReading,square} from "@/data/kssr/pecahanTahun1.mjs";
 import portrait from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
 import toastRaster from "@/assets/images/pecahan-roti-bakar.webp";
-import picnicKuih from "@/assets/images/pecahan-picnic-kuih.webp";
+import picnicKuih from "@/assets/images/pecahan-babak-kuih-seri-muka.webp";
+import paintedBanner from "@/assets/images/pecahan-babak-sepanduk.webp";
 import picnicToast from "@/assets/images/pecahan-babak-roti-bakar.webp";
 import bannerGarden from "@/assets/images/pecahan-banner-garden.webp";
 import craftFair from "@/assets/images/pecahan-craft-fair.webp";
@@ -47,7 +48,7 @@ function Sprout({x,y}){
 }
 function ToastDiagram({model,story=false}){
  const cut=model.n===2, selected=model.paint.includes(0)?"left":model.paint.includes(1)?"right":"";
- const alt=cut?"Sekeping roti bakar dibahagi tepat di tengah menjadi dua bahagian sama besar."+(selected?" Satu bahagian ditandakan sebagai satu perdua.":""):"Sekeping roti bakar yang belum dipotong.";
+ const alt=cut?"Sekeping roti bakar dibahagi tepat di tengah menjadi dua bahagian sama besar."+(selected?" Satu bahagian ditandakan.":""):"Sekeping roti bakar yang belum dipotong.";
  return <div className="fp-toast" role="img" aria-label={alt} data-toast-state={cut?(selected?"selected":"halves"):"whole"} data-story={story||undefined}>
   <span className="fp-toast-plate" aria-hidden="true"/>
   <div className="fp-toast-shape" aria-hidden="true">
@@ -75,7 +76,8 @@ function Figure({model,onPick}){
  const nodes=parts(model);
  if(model.skin==="roti"&&!onPick&&!model.unequal&&model.n<=2)return <ToastDiagram model={model}/>;
  if(model.skin==="kuih"&&!onPick)return <KuihDiagram model={model}/>;
- return <svg className="fp-figure" viewBox="0 0 240 152" role={onPick?"group":"img"} aria-label={onPick?"Rajah untuk dilorek. "+alt:alt}>
+ const viewport=warm?"0 0 240 152":model.form==="round"?"55 10 130 132":model.form==="square"?"48 4 144 144":"10 4 220 144";
+ return <svg className="fp-figure" viewBox={viewport} role={onPick?"group":"img"} aria-label={onPick?"Sentuh bahagian pada rajah. "+alt:alt}>
   <title>{alt}</title>
   <defs>
    <pattern id={uid+"stripe"} width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0v8" stroke="#164e62" strokeWidth="1.4" opacity=".36"/></pattern>
@@ -101,15 +103,16 @@ function Figure({model,onPick}){
   })}
  </svg>;
 }
-function Figures({list}){
+function Figures({list,teaching=false}){
  return <div className={"fp-figs"+(list.length>1?" fp-figs-multi":"")}>{list.map((model,i)=><figure key={i}>
   {list.length>1&&<figcaption>{marks[i]??i+1}</figcaption>}
   <Figure model={model}/>
+  {teaching&&list.length===1&&model.n>1&&model.paint.length>0&&!model.unequal&&<span className="fp-figure-count">{model.paint.length} daripada {model.n} bahagian</span>}
  </figure>)}</div>;
 }
 const scenes={
  "satu-perdua":[picnicToast,0,"roti"],"satu-perempat":[picnicKuih,1,"kuih"],
- "dua-tiga-perempat":[bannerGarden,0,"banner"],"selesaikan-pecahan":[bannerGarden,1,"beds"],
+ "dua-tiga-perempat":[paintedBanner,0,"banner"],"selesaikan-pecahan":[bannerGarden,1,"beds"],
  "projek-saya":[craftFair,0,"card"],"cerdas-ria-pecahan":[craftFair,1,"display"],
 };
 function StoryArt({lesson,closing=false}){
@@ -118,6 +121,20 @@ function StoryArt({lesson,closing=false}){
  const model={...scene,skin};
  const fair=skin==="display";
  const integrated=lesson.id==="satu-perdua";
+ const horizontal=skin==="kuih"||skin==="banner";
+ if(horizontal){
+  const label=skin==="kuih"
+   ?(closing?"Adam menunjuk satu daripada empat potong kuih seri muka pada pinggan.":"Suku, Aina dan Adam melihat satu kuih seri muka yang belum dipotong.")
+   :(closing?"Aina dan Suku melihat sepanduk: tiga bahagian biru dan satu bahagian kosong.":"Aina dan Suku melihat sepanduk dengan empat bahagian kosong.");
+  return <figure className="fp-scene-v2 fp-scene-illustrated" aria-label={(closing?"Babak misi berjaya di ":"Babak pembuka di ")+lesson.scene}>
+   <div className="fp-scene-pair" data-scene={lesson.id} data-scene-phase={closing?"berjaya":"pembuka"} data-panel={closing?1:0}>
+    <img src={art} alt={label} draggable="false"/>
+   </div>
+   <figcaption className="fp-scene-caption"><span><Compass size={15} aria-hidden="true"/> {lesson.scene}</span>
+    {closing?<span className="fp-caption-fraction">{skin==="kuih"?"Satu potong":"Tiga bahagian berwarna"} <FractionText value={lesson.endLabel}/></span>:<span>{lesson.item}</span>}
+   </figcaption>
+  </figure>;
+ }
  if(integrated)return <figure className="fp-scene-v2" aria-label={(closing?"Babak misi berjaya di ":"Babak pembuka di ")+lesson.scene}>
   <div className="fp-scene-crop fp-scene-integrated-toast" data-scene={lesson.id} data-scene-phase={closing?"berjaya":"pembuka"} data-panel={closing?1:0}>
    <img className="fp-scene-background" src={art} alt={closing
@@ -152,23 +169,29 @@ function FractionText({value}){
 function ChoiceLabel({value}){return fracNames[value]?<FractionText value={value}/>:value;}
 function Demonstration({item,previewTitle="Lihat cara membahagi",autoStart=false,onFinished}){
  const steps=useMemo(()=>item.steps.map(frame=>({...frame,lead:frame.say,previewMs:Math.max(2700,frame.say.split(/\s+/).length*245)})),[item]);
- return <AddSubDemonstration steps={steps} renderStepVisual={(step,i)=><div className="fp-demo-frame" key={i}><Figures list={step.diagram}/></div>}
+ return <AddSubDemonstration steps={steps} renderStepVisual={(step,i)=><div className="fp-demo-frame" key={i}><Figures list={step.diagram} teaching/></div>}
     demoTitle={previewTitle} autoStart={autoStart} onFinished={onFinished}/>;
 }
 function Practice({model,onNext}){
- const [picked,set]=useState([]),[status,setStatus]=useState(""),[demo,setDemo]=useState(false);
- const success=status==="right";
- const toggle=i=>{if(success)return;set(p=>p.includes(i)?p.filter(x=>x!==i):[...p,i]);setStatus("");};
+ const [picked,set]=useState([]),[phase,setPhase]=useState(0),[demo,setDemo]=useState(false);
+ const first=Boolean(model.startTarget)&&phase===0;
+ const target=first?model.startTarget:model.target, success=picked.length===target;
+ const explain=first?model.startExplain:model.explain;
+ const toggle=i=>{set(p=>p.includes(i)?p.filter(x=>x!==i):[...p,i]);setDemo(false);};
+ const count=picked.length;
  return <>
-  <h2>Cuba sendiri</h2><VoiceText>{model.prompt}</VoiceText>
-  <p className="fp-touch-hint">Bahagian yang disentuh akan berlorek. Sentuh lagi untuk batal pilihan.</p>
+  <h2>Cuba sendiri</h2><VoiceText>{first?model.startPrompt:model.prompt}</VoiceText>
+  <p className="fp-touch-hint">Sentuh lagi pada bahagian yang sama untuk buang warna.</p>
   <div className="fp-lorek"><Figure model={{...model.board,paint:picked}} onPick={toggle}/></div>
+  <p role="status" className={success?"fp-right":count>target?"fp-try":"fp-picked"}>
+   {success?"Betul! "+explain:count>target?"Terlalu banyak. Sentuh satu bahagian berwarna untuk buang warna.":"Bahagian dipilih: "+count}
+  </p>
   <div className="fp-actions">
-   {!success&&<><button className={action} type="button" onClick={()=>setStatus(picked.length===model.target?"right":"retry")} disabled={!picked.length}>Semak jawapan</button><button type="button" className={button} onClick={()=>{set([]);setStatus("");}}>Kosongkan pilihan</button></>}
-   {success&&<><button className={button} type="button" onClick={()=>setDemo(!demo)}>{demo?"Tutup demonstrasi":"Lihat cara"}</button><button className={action} type="button" onClick={onNext}>Pergi ke Ingat <ArrowRight size={17}/></button></>}
+   {success&&<><button className={button} type="button" onClick={()=>setDemo(!demo)}>{demo?"Tutup tunjuk cara":"Lihat cara"}</button>
+    <button className={action} type="button" onClick={first?()=>{setDemo(false);setPhase(1);}:onNext}>{first?"Cuba tambah satu lagi":"Pergi ke Ingat"} <ArrowRight size={17}/></button></>}
   </div>
-  {status&&<p role="status" className={success?"fp-right":"fp-try"}>{success?"Bagus! Lorekan kamu betul.":model.hint}</p>}
-  {demo&&success&&<Demonstration previewTitle="Lihat cara memilih bahagian" autoStart item={{steps:[{say:"Mula dengan satu bentuk yang lengkap.",diagram:[{...model.board,n:1,paint:[]}]},{say:"Lihat semua bahagian sama besar.",diagram:[model.board]},{say:model.explain,diagram:[{...model.board,paint:picked}]}]}}/>}
+  {demo&&success&&<Demonstration previewTitle="Lihat cara memilih bahagian" autoStart item={{steps:[
+   {say:"Bilang semua bahagian sama besar.",diagram:[model.board]},{say:explain,diagram:[{...model.board,paint:picked}]}]}}/>}
  </>;
 }
 function Memory({cards,onNext}){
@@ -247,7 +270,7 @@ function ScriptReview({lesson}){
    <h3>Skrip sumber Leda · Belum dijana</h3>
    <ul><li><strong>Pembuka: </strong>{[s.greet,s.story,s.challenge].map(fractionSpoken).join(" ")}</li>
     {lesson.teach.map(t=><li key={t.title}><strong>{t.title}: </strong>{t.steps.map(f=>fractionSpoken(f.say)).join(" ")}</li>)}
-    <li><strong>Cuba: </strong>{fractionSpoken(lesson.practice.prompt)} {fractionSpoken(lesson.practice.explain)}</li>
+    <li><strong>Cuba: </strong>{fractionSpoken([lesson.practice.startPrompt,lesson.practice.startExplain,lesson.practice.prompt,lesson.practice.explain].filter(Boolean).map(fractionSpoken).join(" ")}</li>
     <li><strong>Kad Ingat: </strong>{lesson.cards.map(c=>fractionSpoken(c.prompt)).join(" ")}</li>
     <li><strong>Penutup: </strong>{[s.closing,s.result,s.skill].map(fractionSpoken).join(" ")}</li></ul>
    {["core","bonus"].map(k=><section key={k}><h3>{k==="core"?"Lima soalan teras":"Lima soalan bonus"}</h3><ol>{lesson[k].map(q=><li key={q.prompt}><strong>{q.prompt}</strong><br/>Jawapan: {answerTitle(q.answer)}.<br/>Skrip: {fractionSpoken(q.prompt)}<br/>Petunjuk: {fractionSpoken(q.hint)}<br/>Maklum balas: {fractionSpoken(q.feedback)}</li>)}</ol></section>)}
@@ -298,14 +321,14 @@ export default function AdminPecahanPreview({portable=false}){
     <label>Nama contoh <input value={nickname} onChange={e=>name(e.target.value.slice(0,28))}/></label></div>
    </div><WorkArea key={lesson.id+":"+test} lesson={lesson} test={test} nickname={nickname.trim()} onMap={()=>open(null)} onNextMission={nextMission?()=>open(nextMission.id):undefined}/>
   </>:<section className="fp-chapters" aria-labelledby="fp-peta">
-    <h2 id="fp-peta">Pilih Hentian</h2><p>Tiga misi pendek. Mulakan dengan satu perdua.</p>
+    <h2 id="fp-peta">Peta Pecahan</h2><p>Tiga misi pendek. Mulakan dengan satu perdua.</p>
     <ol>{FRAC_CHAPTER.map((l,i)=><li key={l.id}><button type="button" onClick={()=>open(l.id)}>
       <span className="fp-stop-icon"><Flag size={20} aria-hidden="true"/></span>
       <span><small>{"Misi "+(i+1)}</small><strong>{l.title}</strong></span>
       <Footprints size={18} aria-hidden="true"/>
     </button></li>)}</ol>
   </section>}
-  {!test&&<footer><details className="fp-review"><summary>Rujukan kurikulum</summary><p>Bab ini mengikuti urutan buku teks Tahun 1 dan DSKP Semakan 2017 asal. Penjajaran Edisi 3 meletakkan Wang selepas Operasi Asas untuk Tahun 1 dan Pecahan pada Tahun 2. Draf ini belum ditetapkan sebagai kandungan wajib laluan Edisi 3 Tahun 1.</p><ul>{FRAC_SOURCES.map(([label,url])=><li key={url}><a href={url} target="_blank" rel="noreferrer">{label}</a></li>)}</ul></details></footer>}
+  {!test&&<footer><details className="fp-review"><summary>Rujukan kurikulum (guru)</summary><p>Bab ini mengikuti urutan buku teks Tahun 1 dan DSKP Semakan 2017 asal. Penjajaran Edisi 3 meletakkan Wang selepas Operasi Asas untuk Tahun 1 dan Pecahan pada Tahun 2. Draf ini belum ditetapkan sebagai kandungan wajib laluan Edisi 3 Tahun 1.</p><ul>{FRAC_SOURCES.map(([label,url])=><li key={url}><a href={url} target="_blank" rel="noreferrer">{label}</a></li>)}</ul></details></footer>}
   </div>
  </main>;
 }

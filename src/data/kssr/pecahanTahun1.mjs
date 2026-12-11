@@ -72,12 +72,12 @@ export const FRAC_CHAPTER=[
   q("Rajah manakah menunjukkan satu perdua?",[bad(),strip(2,[0]),strip()],["A","B","C"],"B","Cari dua bahagian sama besar dengan satu berwarna.","Rajah B ada dua bahagian sama besar. Satu berwarna."),
   q("Apakah nama lain bagi satu perdua?",[square(2,[0],"diagonal")],["Tiga suku","Suku","Separuh"],"Separuh","Satu perdua juga dipanggil setengah.","Separuh, setengah dan satu perdua sama maksud di sini."),
   q("Bahagian berwarna ini lebih kecil. Adakah ini satu perdua?",[bad("square")],["Tidak","Ya"],"Tidak","Bandingkan saiz dua bahagian.","Tidak. Bahagiannya tidak sama besar."),
-  f("Kad dibahagi kepada dua bahagian sama besar. Apakah pecahan satu bahagian?",[square(2,[1],"horizontal")],"1/2",["1/2","3/4","1/4"]),
+  f("Kad dibahagi kepada dua bahagian sama besar. Apakah pecahan satu bahagian?",[square(2,[1],"horizontal")],"1/2",["Satu kad penuh","1/2"]),
  ],
  bonus:[
   q("Kad A dan B dibahagi dengan cara berlainan. Yang mana menunjukkan separuh?",[square(2,[0],"diagonal"),square(2,[1],"horizontal")],["A sahaja","B sahaja","Kedua-duanya"],"Kedua-duanya","Arah garis boleh berlainan. Semak saiz bahagian.","Dalam kedua-dua kad, satu daripada dua bahagian sama besar berwarna."),
   q("Adam mahu dua bahagian sama besar. Pilih cara memotong yang betul.",[bad(),strip(2)],["A","B"],"B","Cari garis di tengah.","Rajah B memotong di tengah, jadi bahagian kiri dan kanan sama besar."),
-  f("Roti ada dua bahagian sama besar. Bahagian kosong untuk Adam. Berapa bahagian roti Adam?",[food("roti",strip(2,[1]))],"1/2",["1/2","Satu roti penuh"],"Lihat satu bahagian yang tidak bertanda.","tidak bertanda"),
+  f("Roti ada dua bahagian sama besar. Bahagian yang tidak bertanda untuk Adam. Berapa bahagian roti Adam?",[food("roti",strip(2,[1]))],"1/2",["1/2","Satu roti penuh"],"Lihat satu bahagian yang tidak bertanda.","tidak bertanda"),
   q("Pilih alasan terbaik mengapa bahagian biru ialah separuh.",[round(2,[0])],["Ia berwarna biru","Ia satu daripada dua bahagian sama besar","Ia di atas"],"Ia satu daripada dua bahagian sama besar","Warna atau kedudukan tidak menentukan pecahan.","Satu bahagian daripada dua bahagian sama besar ialah separuh."),
   q("Dua kanak-kanak mahu bahagian yang sama. Pilih rajah yang boleh digunakan.",[strip(2),bad("strip")],["A","B"],"A","Bayangkan letakkan kedua-dua bahagian bertindih.","Rajah A mempunyai dua bahagian sama besar."),
  ],
@@ -148,7 +148,7 @@ export const FRAC_CHAPTER=[
    step("Bilang bahagian biru: satu, dua, tiga.",food("banner",strip(4,[0,1,2]))),
    step("Ada satu bahagian kosong. Satu daripada empat bahagian ialah satu perempat.",food("banner",strip(4,[0,1,2])))),
  ],
- practice:{prompt:"Sentuh tiga bahagian pada sepanduk untuk menunjukkan tiga perempat.",board:strip(4),target:3,fraction:"3/4",hint:"Sepanduk ada empat bahagian sama besar. Sentuh tiga sahaja.",explain:"Ada empat bahagian sama besar. Kamu sentuh tiga. Itulah tiga perempat, atau tiga suku."},
+ practice:{prompt:"Sekarang sentuh satu lagi bahagian. Jadikan tiga bahagian berwarna.",startPrompt:"Sentuh dua bahagian pada sepanduk.",startTarget:2,startExplain:"Dua daripada empat bahagian berwarna. Itulah dua perempat.",board:strip(4),target:3,fraction:"3/4",hint:"Sepanduk ada empat bahagian sama besar. Sentuh tiga sahaja.",explain:"Ada empat bahagian sama besar. Kamu sentuh tiga. Itulah tiga perempat, atau tiga suku."},
  cards:[
   c("2/4","Dua daripada empat bahagian sama besar ialah dua perempat.",strip(4,[1,2])),
   c("3/4","Tiga daripada empat bahagian sama besar ialah tiga perempat.",strip(4,[0,1,3])),
