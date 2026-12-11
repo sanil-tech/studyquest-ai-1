@@ -1,11 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { build } from "esbuild";
+import {buildAddSubDemo} from "../src/data/kssr/tambahTolakDemo.mjs";
 import { ADD_SUB_CHAPTER } from "../src/data/kssr/tambahTolakTahun1.mjs";
 import { ADD_SUB_STORIES } from "../src/data/kssr/tambahTolakCeritaTahun1.mjs";
 test("all twelve admin-preview pages render their own Misi and five stops",async()=>{
   const b=await build({
-    stdin:{contents:'import React from "react"; import {renderToString} from "react-dom/server"; import { StaticRouter } from "react-router-dom/server.js"; import Page from "./src/pages/AdminAddSubPreview.jsx"; export const render=path=>renderToString(React.createElement(StaticRouter,{location:path},React.createElement(Page)));',resolveDir:process.cwd()},
+    stdin:{contents:'import React from "react"; import {renderToString} from "react-dom/server"; import { StaticRouter } from "react-router-dom/server.js"; import Page from "./src/pages/AdminAddSubPreview.jsx"; import Carry from "./src/components/StudyQuestCarryColumn.jsx"; export const renderCarry=column=>renderToString(React.createElement(Carry,{column})); export const render=path=>renderToString(React.createElement(StaticRouter,{location:path},React.createElement(Page)));',resolveDir:process.cwd()},
     bundle:true,write:false,platform:"node",format:"cjs",jsx:"automatic",loader:{".jpg":"dataurl",".css":"empty"},
     alias:{"@/data":"./src/data","@/assets":"./src/assets","@/components":"./src/components"},logLevel:"silent",
   });
@@ -38,6 +39,11 @@ test("all twelve admin-preview pages render their own Misi and five stops",async
   const carry=mod.exports.render("/admin/content-studio/tambah-dan-tolak?misi=tambah-lagi&hentian=teroka&kad=3");
   assert.ok(carry.includes('data-column-carry="start"')&&carry.includes("Kira dalam lajur"));
   assert.ok(!carry.includes('data-carry-marker='),"the carried 1 stays hidden at the opening step");
+  const carryFrames=buildAddSubDemo({kind:"column",values:[27,"+",8,35]},"tambah-lagi").map(s=>s.columnCarry);
+  const onesHtml=mod.exports.renderCarry(carryFrames[1]), transferHtml=mod.exports.renderCarry(carryFrames[2]), totalHtml=mod.exports.renderCarry(carryFrames[3]);
+  assert.ok(onesHtml.includes('data-result-sa="15"')&&!onesHtml.includes('data-carry-marker='));
+  assert.ok(transferHtml.includes('data-carry-marker="1"')&&transferHtml.includes('data-result-sa="5"')&&transferHtml.includes('data-result-puluh=""'));
+  assert.ok(totalHtml.includes('data-result-puluh="3"')&&totalHtml.includes('data-result-sa="5"'));
   const equal=mod.exports.render("/admin/content-studio/tambah-dan-tolak?misi=kenali-tambah&hentian=pengukuhan&soalan=4");
   assert.ok(equal.includes('data-question-diagram="symbol-gap"'));
   assert.ok(equal.includes("Kotak tanda belum diisi")&&equal.includes("4 + 1"));

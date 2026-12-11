@@ -6,7 +6,7 @@ export default function StudyQuestCarryColumn({column}) {
   const td="px-1 text-center align-middle";
   const resultSa=phase==="start"?null:phase==="ones"?saTotal:saDigit;
   const showCarry=phase==="carry"||phase==="total";
-  return <div data-column-carry={phase} className="mx-auto mt-3 w-full max-w-[17rem] rounded-xl border border-[#C3DACB] bg-white p-2.5 text-[#153C2C]">
+  return <div data-column-carry={phase} className="sq-carry-wrap mx-auto mt-3 w-full max-w-[17rem] rounded-xl border border-[#C3DACB] bg-white p-2.5 text-[#153C2C]">
     <table className="sq-carry-table w-full table-fixed border-collapse tabular-nums">
       <caption className="pb-1.5 text-sm font-extrabold">Kira dalam lajur</caption>
       <colgroup><col className="w-[12%]"/><col className="w-[44%]"/><col className="w-[44%]"/></colgroup>
