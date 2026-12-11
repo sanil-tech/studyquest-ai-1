@@ -4,13 +4,16 @@ import {ArrowLeft,ArrowRight,Compass,Flag,Footprints,Leaf} from "lucide-react";
 import {FRAC_CHAPTER,FRAC_SOURCES,FRAC_STOPS,figureTitle,fracNames,lessonLocation,sceneReading,square} from "@/data/kssr/pecahanTahun1.mjs";
 import portrait from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
 import toastRaster from "@/assets/images/pecahan-roti-bakar.webp";
+import picnicKuih from "@/assets/images/pecahan-picnic-kuih.webp";
+import bannerGarden from "@/assets/images/pecahan-banner-garden.webp";
+import craftFair from "@/assets/images/pecahan-craft-fair.webp";
 import StudyQuestPreviewTrail from "@/components/StudyQuestPreviewTrail.jsx";
 import StudyQuestMemoryCard from "@/components/StudyQuestMemoryCard.jsx";
 import AddSubDemonstration from "@/components/AddSubDemonstration.jsx";
 import "./pecahanPreview.css";
 
 const marks=["A","B","C"];
-const palette={sun:["#fdf0c7","#d58b3d","#4b7343"],teal:["#dff8e6","#179876","#315e69"],rose:["#fce8d7","#cb724b","#4d615a"]};
+
 const fractionSpoken=(s)=>s.replace(/\b([123])\/([24])\b/g,(m)=>fracNames[m]?.toLowerCase()??m);
 export function parts(v){
  const wide=["strip","tray","beds"].includes(v.form), l=wide?22:60,r=240-l,t=16,b=136,c=120,y=76;
@@ -55,10 +58,19 @@ function ToastDiagram({model,story=false}){
   </div>}
  </div>;
 }
+function KuihDiagram({model}){
+ const cut=model.n===4;
+ return <div className="fp-kuih" role="img" aria-label={cut?"Empat potongan kuih petak sama besar."+(model.paint.length?" Satu bahagian ditandakan.":""):"Satu kuih petak yang belum dibahagi."}>
+  <div className={"fp-kuih-grid"+(cut?" fp-kuih-cut":"")} aria-hidden="true">
+    {Array.from({length:cut?4:1},(_,i)=><span key={i} className={model.paint.includes(i)?"fp-kuih-selected":undefined}/>)}
+  </div>
+ </div>;
+}
 function Figure({model,onPick}){
  const uid=useId(), warm=["roti","piza","kuih","sandwic"].includes(model.skin), land=model.form==="beds", alt=figureTitle(model);
  const nodes=parts(model);
  if(model.skin==="roti"&&!onPick&&!model.unequal&&model.n<=2)return <ToastDiagram model={model}/>;
+ if(model.skin==="kuih"&&!onPick)return <KuihDiagram model={model}/>;
  return <svg className="fp-figure" viewBox="0 0 240 152" role={onPick?"group":"img"} aria-label={onPick?"Rajah untuk dilorek. "+alt:alt}>
   <title>{alt}</title>
   <defs>
@@ -91,22 +103,28 @@ function Figures({list}){
   <Figure model={model}/>
  </figure>)}</div>;
 }
-const sceneSkin={"satu-perdua":"roti","satu-perempat":"kuih"};
+const scenes={
+ "satu-perdua":[picnicKuih,0,"roti"],"satu-perempat":[picnicKuih,1,"kuih"],
+ "dua-tiga-perempat":[bannerGarden,0,"banner"],"selesaikan-pecahan":[bannerGarden,1,"beds"],
+ "projek-saya":[craftFair,0,"card"],"cerdas-ria-pecahan":[craftFair,1,"display"],
+};
 function StoryArt({lesson,closing=false}){
- const [sky,tone,leaf]=palette[lesson.color], scene=closing?lesson.ending:lesson.opening;
- const model={...scene,skin:sceneSkin[lesson.id]};
- const fair=lesson.id==="cerdas-ria-pecahan";
- return <figure className="fp-story-art" style={{"--scene-sky":sky,"--scene-tint":tone,"--scene-leaf":leaf}} aria-label={(closing?"Babak misi berjaya di ":"Babak pembuka di ")+lesson.scene}>
-  <div className="fp-scene-hills" aria-hidden="true"><i/><i/><i/><span>✦</span></div>
-  <div className="fp-scene-top"><span><Compass size={14} aria-hidden="true"/> {lesson.scene}</span></div>
-  <div className="fp-scene-inner">
-   <div className="fp-portrait"><img src={portrait} alt="Suku Penyu"/><span>Suku Penyu</span></div>
-   <div className="fp-prop">
-    {fair?<div className="fp-display-grid">{[square(2,[0]),square(4,[0]),square(4,[0,2]),square(4,[0,1,2])].map((v,i)=><div key={i}>{closing?<><Figure model={v}/><span>{["1/2","1/4","2/4","3/4"][i]}</span></>:<span aria-label={"Ruang kad "+(i+1)}>◇</span>}</div>)}</div>:model.skin==="roti"?<ToastDiagram model={model} story/>:<Figure model={model}/>}
-    <div className="fp-prop-tag">{lesson.item}{closing&&!fair&&<strong aria-label={"Label "+lesson.endLabel}>{lesson.endLabel}</strong>}</div>
-    {closing&&lesson.id==="satu-perdua"&&<div className="fp-owner-pair"><span>Aina</span><span>Adam</span></div>}
+ const [art,pan,skin]=scenes[lesson.id];
+ const scene=closing?lesson.ending:lesson.opening;
+ const model={...scene,skin};
+ const fair=skin==="display";
+ return <figure className="fp-scene-v2" aria-label={(closing?"Babak misi berjaya di ":"Babak pembuka di ")+lesson.scene}>
+  <div className="fp-scene-crop" data-scene={lesson.id} data-scene-phase={closing?"berjaya":"pembuka"} data-panel={pan}>
+   <img className="fp-scene-background" src={art} alt="" draggable="false"/>
+   <div className={"fp-scene-prop fp-scene-prop-"+skin}>
+    {fair?<div className="fp-display-grid">{[square(2,[0]),square(4,[0]),square(4,[0,2]),square(4,[0,1,2])].map((v,i)=><div key={i}>{closing?<><Figure model={v}/><span>{["1/2","1/4","2/4","3/4"][i]}</span></>:<span aria-label={"Ruang kad "+(i+1)}>◇</span>}</div>)}</div>
+      :skin==="roti"?<ToastDiagram model={model} story/>
+      :<div className={"fp-scene-object fp-object-"+skin}><Figure model={model}/></div>}
+    {closing&&!fair&&<strong className="fp-scene-fraction" aria-label={"Label "+lesson.endLabel}>{lesson.endLabel}</strong>}
+    {closing&&lesson.id==="satu-perdua"&&<div className="fp-scene-owners"><span>Aina</span><span>Adam</span></div>}
    </div>
   </div>
+  <figcaption className="fp-scene-caption"><span><Compass size={15} aria-hidden="true"/> {lesson.scene}</span><span>{lesson.item}</span></figcaption>
  </figure>;
 }
 const button="fp-btn";
