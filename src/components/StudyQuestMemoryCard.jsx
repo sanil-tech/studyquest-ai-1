@@ -16,7 +16,7 @@ function FocusCue({cue}){
   return <div className="sq-memory-symbol" role="img" aria-label={info[1]} data-sign={info[0]}><b aria-hidden="true"/></div>;
 }
 
-export default function StudyQuestMemoryCard({card,count,index,flipped,onFlip,onBack,onNext,visual}) {
+export default function StudyQuestMemoryCard({card,count,index,flipped,onFlip,onBack,onNext,given,visual}) {
   const last=index===count-1;
   return <section className="mx-auto max-w-2xl space-y-3" aria-label="Kad Ingat">
     <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-sm font-bold">
@@ -30,6 +30,7 @@ export default function StudyQuestMemoryCard({card,count,index,flipped,onFlip,on
       <div className="sq-memory-cue"><FocusCue key={card.id} cue={card.cue}/></div>
       <div className="p-4 sm:px-6 sm:py-5">
         <h3 className="mx-auto max-w-[40ch] text-center text-lg font-extrabold leading-snug text-[#174D36] sm:text-xl">{card.front}</h3>
+        {given&&<div className="mt-3">{given}</div>}
         {flipped&&<div className="sq-memory-answer" id="sq-flashcard-answer" aria-live="polite" aria-atomic="true">
           <p className="mx-auto max-w-[48ch] text-center text-base font-bold leading-relaxed">{card.back}</p>
           {visual}

@@ -5,6 +5,7 @@ import { ADD_SUB_CHAPTER, ADD_SUB_PROJECTS, ADD_SUB_SOURCES, ADD_SUB_STOPS } fro
 import StudyQuestQuestionDiagram from "@/components/StudyQuestQuestionDiagram.jsx";
 import {buildQuestionDiagram} from "@/data/kssr/tambahTolakRajahSoalan.mjs";
 import StudyQuestPreviewTrail from "@/components/StudyQuestPreviewTrail.jsx";
+import StudyQuestRibbonRecall from "@/components/StudyQuestRibbonRecall.jsx";
 import StudyQuestMemoryCard from "@/components/StudyQuestMemoryCard.jsx";
 import {ADD_SUB_MEMORY_CARDS} from "@/data/kssr/tambahTolakKadIngat.mjs";
 import AddSubDemonstration from "@/components/AddSubDemonstration.jsx";
@@ -71,7 +72,12 @@ function Visual({visual,question=false}) {
   if (!visual) return null;
   const {kind,values:v,icon,labels}=visual;
   let body;
-  if(kind==="groups") body=<div className="flex flex-wrap gap-2">{v.map((n,i)=><Group key={i} n={n} label={icon==="🍓"?(i===0?(question?"Di atas pinggan":"Pinggan Aina"):(question?"Strawberi tambahan":"Dulang Adam")):v.length===1?"Bilangan asal":"Kumpulan "+(i+1)} shape={icon==="🍓"?(i===0?"plate":"tray"):icon==="🍪"?"tray":undefined} icon={icon} color={i%2===1?"bg-[#FFF7DD]":"bg-[#EFF7EF]"} />)}</div>;
+  if(kind.startsWith("ribbon-"))body=<StudyQuestRibbonRecall kind={kind}/>;
+  else if(kind==="memory-count")body=<div className="flex flex-wrap justify-center gap-2" role="img"
+      aria-label={icon==="🧁"?"Kek cawan untuk dibilang":"Pek pelekat untuk dibilang"}>
+    {v.map((n,i)=><div key={i} className={"flex min-h-12 min-w-12 items-center justify-center border px-2 py-2 "+(icon==="🧁"?(v.length===1?"rounded-xl bg-[#FFF7E9]":"rounded-[50%] bg-white"):"rounded-xl bg-[#FFF7DD]")}><Objects icon={icon} n={n}/></div>)}
+  </div>;
+  else if(kind==="groups") body=<div className="flex flex-wrap gap-2">{v.map((n,i)=><Group key={i} n={n} label={icon==="🍓"?(i===0?(question?"Di atas pinggan":"Pinggan Aina"):(question?"Strawberi tambahan":"Dulang Adam")):v.length===1?"Bilangan asal":"Kumpulan "+(i+1)} shape={icon==="🍓"?(i===0?"plate":"tray"):icon==="🍪"?"tray":undefined} icon={icon} color={i%2===1?"bg-[#FFF7DD]":"bg-[#EFF7EF]"} />)}</div>;
   else if(kind==="join") body=<Group n={v[0]+v[1]} label={"Digabungkan: "+v[0]+" dan "+v[1]} icon={icon} color="bg-[#EFF7EF]" />;
   else if(kind==="remove") body=<div className="grid grid-cols-2 gap-2"><Group n={v[0]-v[1]} icon={icon} label="Masih ada" color="bg-[#EFF7EF]"/><Group n={v[1]} icon={icon} label="Sudah diambil" color="bg-[#FFF7DD]"/></div>;
   else if(kind==="start") body=<Group n={v[0]} icon={icon} label="Sebelum diambil" shape={icon==="🍪"?"tray":undefined} color="bg-[#EFF7EF]"/>;
@@ -79,7 +85,7 @@ function Visual({visual,question=false}) {
     <p className="text-center text-xs font-bold">Padankan satu dengan satu</p>
     <div className="flex flex-wrap justify-center gap-2">{Array.from({length:v[0]},(_,i)=><div key={i} className={"grid w-10 place-items-center rounded-lg p-1 text-lg "+(i<v[1]?"bg-white":"bg-[#FFEDBD]")}><span>{icon}</span><span className="text-xs">{i<v[1]?"│":" "}</span><span>{i<v[1]?icon:""}</span></div>)}</div>
     <p className="text-center text-sm font-bold">{v[0]-v[1]} tidak berpasangan</p></div>;
-  else if(kind==="places") body=<div className="grid gap-2 sm:grid-cols-2">{v.map((n,i)=><Places key={i} n={n} icon={icon} label={(labels?.[i]||(i===0?"Kumpulan pertama":"Kumpulan kedua"))+": "+n} />)}</div>;
+  else if(kind==="places") body=<div className="grid gap-2 sm:grid-cols-2">{v.map((n,i)=><Places key={i} n={n} icon={icon} label={(labels?.[i]||(v.length===1?(icon==="🎀"?"Jumlah jalur reben":icon==="🌰"?"Jumlah biji benih":"Jumlah pensel"):i===0?"Kumpulan pertama":"Kumpulan kedua"))+": "+n} />)}</div>;
   else if(kind==="trade") body=<div className="grid grid-cols-2 gap-2"><Group n={v[0]} label="Sa sebelum ditukar" icon={icon}/><Places n={v[0]} icon={icon} label="Selepas ditukar"/></div>;
   else if(kind==="regroup") body=<div className="grid gap-2 sm:grid-cols-2"><Places n={v[0]} icon={icon} label="Sebelum buka ikat" /><Places n={v[0]} icon={icon} label="Selepas buka satu ikat" split /></div>;
   else if(kind==="line") {
@@ -295,7 +301,8 @@ export default function AdminAddSubPreview() {
             onFlip={()=>{if(flip)window.speechSynthesis?.cancel();else if(memoryAudio)readNote(memory.back,setAudioMessage);setFlip(!flip);}}
             onBack={()=>{setFlip(false);setCard(v=>Math.max(0,v-1));}}
             onNext={()=>{setFlip(false);if(card+1===memoryCards.length)go(4);else setCard(v=>v+1);}}
-            visual={<Visual visual={memory.visual}/>}/>}
+            given={memory.given?<Visual visual={memory.given}/>:null}
+            visual={memory.visual===memory.given?null:<Visual visual={memory.visual}/>}/>}
           {stage===4&&(!complete?<div>
             <p className="mb-2 text-sm font-bold">{bonus?"Bonus pilihan":"Soalan teras"} {quiz+1}/5</p>
             <Question key={topic.id+"-"+bonus+"-"+quiz} question={activeQ} topicId={topic.id} onCorrect={()=>setCorrect(true)}/>
