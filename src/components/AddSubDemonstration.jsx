@@ -157,7 +157,7 @@ export default function AddSubDemonstration({steps,completeVisual,bundleIcon,cli
     {index===last&&!step.columnCarry&&!step.columnBorrow&&completeVisual}
     {clip&&(!pupil||audioEnabled)&&<div className={pupil?"empty:hidden":"mt-2 text-sm"} data-demo-audio-step={index+1}>
       <audio ref={media} key={clipKey} data-leda-review-player="" preload={audioEnabled?"auto":"none"} controls={!pupil} hidden={pupil} aria-hidden={pupil||undefined}
-        className="block w-full max-w-xs" aria-label={"Dengar langkah "+(index+1)+" · Leda"} src={clip.url}
+        className="block w-full max-w-xs" aria-label={pupil?undefined:"Dengar langkah "+(index+1)+" · Leda"} src={clip.url}
         onEnded={ended} onError={()=>setFailedKey(clipKey)} onPlay={e=>{
           const target=e.currentTarget;
           target.closest("main")?.querySelectorAll("audio[data-leda-review-player]").forEach(a=>{if(a!==target)a.pause();});
