@@ -7,8 +7,8 @@ import { ADD_SUB_MEMORY_CARDS } from "../src/data/kssr/tambahTolakKadIngat.mjs";
 import { ADD_SUB_STORIES } from "../src/data/kssr/tambahTolakCeritaTahun1.mjs";
 test("all twelve admin-preview pages render their own Misi and five stops",async()=>{
   const b=await build({
-    stdin:{contents:'import React from "react"; import {renderToString} from "react-dom/server"; import { StaticRouter } from "react-router-dom/server.js"; import Page from "./src/pages/AdminAddSubPreview.jsx"; import Carry from "./src/components/StudyQuestCarryColumn.jsx"; import Borrow from "./src/components/StudyQuestBorrowColumn.jsx"; import Ribbon from "./src/components/StudyQuestRibbonRecall.jsx"; import Diagram from "./src/components/StudyQuestQuestionDiagram.jsx"; export const renderDiagram=(diagram,answer,answerKind)=>renderToString(React.createElement(Diagram,{diagram,confirmedAnswer:answer,answerKind})); export const renderRibbon=(kind,values)=>renderToString(React.createElement(Ribbon,{kind,values})); export const renderBorrow=column=>renderToString(React.createElement(Borrow,{column})); export const renderCarry=column=>renderToString(React.createElement(Carry,{column})); export const render=path=>renderToString(React.createElement(StaticRouter,{location:path},React.createElement(Page)));',resolveDir:process.cwd()},
-    bundle:true,write:false,platform:"node",format:"cjs",jsx:"automatic",loader:{".jpg":"dataurl",".css":"empty"},
+    stdin:{contents:'import React from "react"; import {renderToString} from "react-dom/server"; import { StaticRouter } from "react-router-dom/server.js"; import Page,{PublishedAddSubJourney} from "./src/pages/AdminAddSubPreview.jsx"; import Carry from "./src/components/StudyQuestCarryColumn.jsx"; import Borrow from "./src/components/StudyQuestBorrowColumn.jsx"; import Ribbon from "./src/components/StudyQuestRibbonRecall.jsx"; import Diagram from "./src/components/StudyQuestQuestionDiagram.jsx"; export const renderDiagram=(diagram,answer,answerKind)=>renderToString(React.createElement(Diagram,{diagram,confirmedAnswer:answer,answerKind})); export const renderRibbon=(kind,values)=>renderToString(React.createElement(Ribbon,{kind,values})); export const renderBorrow=column=>renderToString(React.createElement(Borrow,{column})); export const renderCarry=column=>renderToString(React.createElement(Carry,{column})); export const renderStudent=(path,student)=>renderToString(React.createElement(StaticRouter,{location:path},React.createElement(PublishedAddSubJourney,{student}))); export const render=path=>renderToString(React.createElement(StaticRouter,{location:path},React.createElement(Page)));',resolveDir:process.cwd()},
+    bundle:true,write:false,platform:"node",format:"cjs",jsx:"automatic",loader:{".jpg":"dataurl",".css":"empty",".wav":"empty",".mp3":"empty",".webp":"empty"},
     alias:{"@/data":"./src/data","@/assets":"./src/assets","@/components":"./src/components"},logLevel:"silent",
   });
   const mod={exports:{}};
@@ -30,6 +30,12 @@ test("all twelve admin-preview pages render their own Misi and five stops",async
   assert.ok(trialFlow.includes("Ujian laluan murid.")&&trialFlow.includes("Kamu di sini: Misi"));
   assert.equal((trialFlow.match(/data-status="locked"/g)||[]).length,4);
   assert.ok(!trialFlow.includes("Catatan semakan guru")&&!trialFlow.includes("Nama contoh murid"));
+  const studentView=mod.exports.renderStudent("/study/fake/fake?hentian=pengukuhan&paparan=penutup",{lessonVersionId:"qa-version",mission:"tolak-lagi",nickname:"Murid QA"});
+  for(const text of ["Cuba","Hai, Murid QA!","Suara Suku: ","Jom Teroka","Kembali ke peta"])assert.ok(studentView.includes(text),text);
+  for(const text of ["Admin Studio","Draf semakan","DSKP","Nama contoh murid","Sampel Nisa","Misi Berjaya"])assert.ok(!studentView.includes(text),text);
+  assert.equal((studentView.match(/data-status="locked"/g)||[]).length,4);
+  const resumed=mod.exports.renderStudent("/study/fake/fake",{lessonVersionId:"qa-version",mission:"tolak-lagi",nickname:"QA",checkpoint:{stage:2,furthest:2,index:0,flipped:false,bonus:false,answers:[]}});
+  assert.ok(resumed.includes("Kamu di sini: Cuba")&&resumed.includes('data-leda-note-slot="Soalan dan pilihan"'));
   const cupcakeClosing=mod.exports.render("/admin/content-studio/tambah-dan-tolak?misi=tolak-berturut&hentian=pengukuhan&paparan=penutup");
   const classroomNotesStart=cupcakeClosing.indexOf("Catatan semakan guru");
   const classroomNotesEnd=cupcakeClosing.indexOf("</details>",classroomNotesStart);
