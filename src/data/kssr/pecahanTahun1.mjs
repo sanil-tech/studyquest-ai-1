@@ -76,7 +76,7 @@ export const FRAC_CHAPTER=[
  bonus:[
   q("Kad A dan B dibahagi dengan cara berlainan. Yang mana menunjukkan separuh?",[square(2,[0],"diagonal"),square(2,[1],"horizontal")],["A sahaja","B sahaja","Kedua-duanya"],"Kedua-duanya","Arah garis boleh berlainan. Semak saiz bahagian.","Kedua-duanya berlorek satu daripada dua bahagian sama besar."),
   q("Adam mahu dua bahagian sama besar. Pilih potongan yang patut diambilnya.",[bad(),strip(2)],["A","B"],"B","Cari garis di tengah.","Rajah B memotong di tengah, jadi bahagian kiri dan kanan sama besar."),
-  f("Bahagian kosong akan diberi kepada Adam. Apakah pecahan bahagian kosong?",[strip(2,[1])],"1/2",["2/4","3/4","1/2"],"Bilang bahagian yang tidak berwarna; kemudian lihat jumlah semua bahagian."),
+  f("Roti ada dua bahagian sama besar. Bahagian kosong untuk Adam. Apakah pecahan roti Adam?",[strip(2,[1])],"1/2",["1/4","3/4","1/2"],"Bilang bahagian yang tidak berwarna; kemudian lihat jumlah semua bahagian."),
   q("Pilih alasan terbaik mengapa bahagian biru ialah separuh.",[round(2,[0])],["Ia berwarna biru","Ia satu daripada dua bahagian sama besar","Ia di atas"],"Ia satu daripada dua bahagian sama besar","Warna atau kedudukan tidak menentukan pecahan.","Satu bahagian daripada dua bahagian sama besar ialah separuh."),
   q("Dua kanak-kanak mahu bahagian yang sama. Pilih rajah yang boleh digunakan.",[strip(2),bad("strip")],["A","B"],"A","Bayangkan letakkan kedua-dua bahagian bertindih.","Rajah A mempunyai dua bahagian sama besar."),
  ],
@@ -221,7 +221,7 @@ export const FRAC_CHAPTER=[
  core:[
   f("Dua petak biru pada satu kad sudah dihias. Berapa pecahan bahagian yang dihias?",[square(4,[0,3])],"2/4",["1/4","2/4","3/4"]),
   f("Aina makan bahagian piza yang ditandakan. Apakah pecahan piza yang dimakan?",[food("piza",round(4,[0]))],"1/4",["3/4","1/2","1/4"]),
-  f("Adam dapat bahagian berwarna daripada sehelai kad. Berapa pecahan kad Adam?",[square(2,[1],"diagonal")],"1/2",["1/2","1/4","2/4"]),
+  f("Adam dapat bahagian berwarna daripada sehelai kad. Berapa pecahan kad Adam?",[square(2,[1],"diagonal")],"1/2",["1/2","1/4","3/4"]),
   f("Tiga petak pada dulang ditanam. Berapa pecahan bahagian yang ditanam?",[beds(4,[0,1,3])],"3/4",["2/4","3/4","1/4"]),
   f("Pada kad ini, berapa pecahan bahagian yang belum dihias?",[square(4,[0,1,2])],"1/4",["3/4","1/2","1/4"],"Cari bahagian kosong pada kad."),
  ],

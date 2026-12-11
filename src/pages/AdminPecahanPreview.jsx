@@ -139,7 +139,7 @@ function CheckQuestions({items,bonus=false,onDone}){
  return <>
   <div className="fp-subline"><span>{bonus?"Cabaran Bonus":"Pengukuhan"} · {i+1} daripada {items.length}</span></div>
   <h2>{q.prompt}</h2><Figures list={q.diagram}/>
-  <div className="fp-options">{q.options.map(v=><button type="button" key={v} aria-pressed={choice===v} disabled={feedback==="right"} onClick={()=>{pick(v);check(null);}}><ChoiceLabel value={v}/></button>)}</div>
+  <div className="fp-options">{q.options.map(v=><button type="button" key={v} aria-label={fracNames[v]??undefined} aria-pressed={choice===v} disabled={feedback==="right"} onClick={()=>{pick(v);check(null);}}><ChoiceLabel value={v}/></button>)}</div>
   {feedback&&<p role="status" className={feedback==="right"?"fp-right":"fp-try"}>{feedback==="right"?q.feedback:q.hint}</p>}
   <div className="fp-actions">
    {feedback==="right"?<button className={action} type="button" onClick={()=>{if(i+1===items.length){onDone();return;}set(i+1);pick(null);check(null);}}>{i+1===items.length?"Lihat penutup":"Soalan seterusnya"} <ArrowRight size={17}/></button>:
@@ -213,14 +213,14 @@ function WorkArea({lesson,test,nickname,onMap}){
   {!test&&<ScriptReview lesson={lesson}/>}
  </>;
 }
-export default function AdminPecahanPreview(){
+export default function AdminPecahanPreview({portable=false}){
  const [params,update]=useSearchParams(), id=params.get("misi");
  const lesson=id&&FRAC_CHAPTER.some(l=>l.id===id)?lessonLocation(id):null;
  const [test,setTest]=useState(false),[nickname,name]=useState("Ari");
  const open=(id)=>update(id?{misi:id}:{});
  return <main className="fp-page" lang="ms">
   <div className="fp-shell">
-  <div className="fp-head-nav"><Link className={button} to="/admin/content-studio"><ArrowLeft size={17}/> Admin Studio</Link>{lesson&&<button type="button" onClick={()=>open(null)} className={button}><Compass size={17}/> Peta Pecahan</button>}</div>
+  <div className="fp-head-nav">{!portable&&<Link className={button} to="/admin/content-studio"><ArrowLeft size={17}/> Admin Studio</Link>}{lesson&&<button type="button" onClick={()=>open(null)} className={button}><Compass size={17}/> Peta Pecahan</button>}</div>
   <header className="fp-hero">
    <div><span className="fp-draft">Draf Semakan · Belum Terbit</span><p>Pulau Nombor · Matematik Tahun 1 · Bab 3</p><h1>Pecahan</h1><p>Ikut Suku dan terokai cara membahagikan satu benda kepada bahagian sama besar.</p></div>
    <img src={portrait} alt="Suku Penyu"/>
