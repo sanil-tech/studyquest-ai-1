@@ -27,7 +27,7 @@ export default function StudyQuestLedaReview({topics,tracks,initialOpen=false}) 
   const count=Object.values(tracks).reduce((n,parts)=>n+Object.keys(parts).length,0);
   return <details id="semakan-leda" {...(initialOpen?{open:true}:{})} className="rounded-2xl border border-[#C7DFCF] bg-[#F0F8EE] p-3 sm:p-4">
     <summary className="cursor-pointer rounded-lg px-1 py-1 font-extrabold text-[#174E37]">
-      <span className="inline-flex items-center gap-2"><Headphones size={18} aria-hidden="true"/> Semak audio Leda · {count} klip</span>
+      <span className="inline-flex items-center gap-2"><Headphones size={18} aria-hidden="true"/> Semak audio pembuka dan penutup · {count} klip Leda</span>
     </summary>
     <p className="mt-2 text-sm text-[#2D5140]">Pilih satu klip untuk dengar. Skrip ada di bawah setiap pemain. Rakaman ini tidak menyebut nama murid sebenar.</p>
     <ol className="mt-3 grid gap-3">
