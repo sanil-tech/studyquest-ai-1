@@ -12,6 +12,7 @@ Deno.serve(async req=>{
   if(!input||!["catalog","save","complete","bonus"].includes(input.mode))return reply({success:false},400);
   if(typeof input.child_session_token!=="string"||!input.child_session_token||input.child_session_token.length>1024)
    return reply({success:false,error:"Sahkan sesi murid."},401);
+  if((Deno.env.get("CHILD_SESSION_SECRET")?.trim().length??0)<32)return reply({success:false,error:"Sesi murid belum tersedia."},503);
   const session=await verifyChildSessionToken(input.child_session_token);
   if(!session||session.role!=="student"||typeof session.sub!=="string"||!/^[a-z0-9_-]{1,80}$/i.test(session.sub))
    return reply({success:false,error:"Sahkan sesi murid."},401);
