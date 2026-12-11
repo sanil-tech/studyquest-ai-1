@@ -15,12 +15,12 @@ import {REWARD_TRANSFER_TIMING,STUDENT_REWARD_ART} from "@/lib/studentRewardArt.
 import "./subtopicRewardNotice.css";
 
 const seen=new Set(), playedSounds=new Set();
-function useRewardSound(receipt,hatch,enabled,pace){
+function useRewardSound(receipt,hatch,enabled,pace,output){
   const id=receipt?.receipt;
   useEffect(()=>{
     if(!id||!enabled||playedSounds.has(id))return;
-    const player=new Audio(hatch?hatchSound:pace==="adventure"?adventureSound:coinSound);
-    player.volume=pace==="adventure"?.50:.55;
+    const player=output.current??new Audio(hatch?hatchSound:coinSound);
+    player.volume=pace==="adventure" ? .50 : .55;
     const stop=()=>player.pause();
     const activeMedia=()=>Array.from(document.querySelectorAll("audio")).some(a=>!a.paused&&!a.ended&&!a.muted&&a.volume>0);
     const voiceBusy=()=>["loading","playing"].includes(getTeacherVoiceState().status);
@@ -43,7 +43,7 @@ function useRewardSound(receipt,hatch,enabled,pace){
       document.removeEventListener("play",silenceForVoice,true);
       document.removeEventListener("visibilitychange",stopWhenHidden);
     };
-  },[id,hatch,enabled,pace]);
+  },[id,hatch,enabled,pace,output]);
 }
 function CoinBalance({receipt,motion,pace}) {
   const [value,setValue]=useState(motion?receipt.coinsBefore:receipt.coinsAfter);
@@ -138,12 +138,12 @@ function AdventureXpFlight({card,source,egg}) {
 
 function NewAward({reward,onMap,receipt,audioEnabled,pace,preview}) {
   const core=reward.xp>0;
-  const title=useRef(null), card=useRef(null), xpArt=useRef(null), egg=useRef(null);
+  const title=useRef(null), card=useRef(null), xpArt=useRef(null), egg=useRef(null), sfx=useRef(null);
   const adventure=pace==="adventure";
   const timing=adventure?Object.fromEntries(Object.entries(REWARD_TRANSFER_TIMING).map(([name,ms])=>["--sq-"+name,ms+"ms"])):undefined;
   const newBadges=core?missionCelebrationBadges(receipt):[];
   const hatch=Boolean(core&&receipt&&getCreatureStageProgress(creatureForReceipt(receipt),receipt.xpBefore).currentStage.stage===1&&getCreatureStageProgress(creatureForReceipt(receipt),receipt.xpAfter).currentStage.stage>=2);
-  useRewardSound(receipt,hatch,audioEnabled,core?pace:undefined);
+  useRewardSound(receipt,hatch,audioEnabled,core?pace:undefined,sfx);
   const [motion]=useState(()=>Boolean(core&&receipt?.receipt&&!seen.has(receipt.receipt)&&
     typeof window!=="undefined"&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches));
   useEffect(()=>{if(receipt?.receipt){seen.add(receipt.receipt);if(seen.size>256)seen.delete(seen.values().next().value);}},[receipt?.receipt]);
@@ -157,6 +157,7 @@ function NewAward({reward,onMap,receipt,audioEnabled,pace,preview}) {
       <MapAction onMap={onMap}/>
     </div>;
   return <section ref={card} className="sq-celebrate" aria-label="Sambutan Misi Berjaya" style={timing} data-motion={motion?"yes":"no"} data-pace={pace}>
+    {adventure&&audioEnabled&&receipt&&<audio ref={sfx} data-sq-reward-sfx="" src={hatch?hatchSound:adventureSound} preload="none" hidden aria-hidden="true"/>}
     {motion&&pace==="adventure"&&<AdventureConfetti/>}
     <div className="sq-celebrate-heading">
       <img src={suku} alt="Suku Penyu" width="64" height="64"/>
