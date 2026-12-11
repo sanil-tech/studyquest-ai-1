@@ -169,7 +169,7 @@ function FractionText({value}){
 }
 function ChoiceLabel({value}){return fracNames[value]?<FractionText value={value}/>:value;}
 const PecahanVoice=createContext({enabled:false,get:()=>""});
-function StageNarration({slot,story=false,onEnded}){
+function StageNarration({slot,story=false,onEnded,fallback}){
  const {enabled,get}=useContext(PecahanVoice), url=get(slot);
  const audio=useRef(null), [blocked,setBlocked]=useState(false);
  useEffect(()=>{
@@ -178,16 +178,18 @@ function StageNarration({slot,story=false,onEnded}){
   let current=true;
   const artwork=story?node.closest("article")?.querySelector(".fp-scene-v2 img"):null;
   setBlocked(false);
-  const start=()=>{if(current)node.play().catch(()=>{if(current)setBlocked(true);});};
+  const recover=()=>{if(current)setBlocked(true);};
+  const watchdog=window.setTimeout(()=>{if(node.paused&&!node.ended)recover();},7000);
+  const start=()=>{if(current)node.play().catch(recover);};
   if(artwork&&!artwork.complete){
    artwork.addEventListener("load",start,{once:true});
    artwork.addEventListener("error",start,{once:true});
   }else start();
-  return ()=>{current=false;node.pause();artwork?.removeEventListener("load",start);artwork?.removeEventListener("error",start);};
+  return ()=>{current=false;window.clearTimeout(watchdog);node.pause();artwork?.removeEventListener("load",start);artwork?.removeEventListener("error",start);};
  },[url,enabled,story,slot]);
- if(!url||!enabled)return null;
- return <><audio key={url} ref={audio} src={url} preload="auto" onEnded={onEnded}/>
-  {blocked&&<button type="button" className={button} onClick={()=>audio.current?.play().then(()=>setBlocked(false)).catch(()=>{})}>Dengar suara Suku</button>}
+ if(!url||!enabled)return fallback??null;
+ return <><audio key={url} ref={audio} src={url} preload="auto" onError={()=>setBlocked(true)} onPlaying={()=>setBlocked(false)} onEnded={onEnded?()=>{onEnded();setBlocked(true);}:undefined}/>
+  {blocked&&<div className="fp-actions"><button type="button" className={button} onClick={()=>audio.current?.play().then(()=>setBlocked(false)).catch(()=>{})}>Dengar suara Suku</button>{fallback}</div>}
  </>;
 }
 function Demonstration({item,previewTitle="Lihat cara membahagi",autoStart=false,onFinished,cardIndex}){
@@ -278,10 +280,9 @@ function LessonPreview({lesson,test,stage,go,advance,done,bonus,onDone,onBonus,b
  if(done&&!bonus)return <div className="fp-story-layout">
   <StoryArt lesson={lesson} closing/>
   <div className="fp-story-copy">
-   <StageNarration slot="closing" story onEnded={onCelebrate}/>
    <p className="fp-kicker">Misi Berjaya</p><h2>{say.closing}</h2>
    <VoiceText>{say.result}</VoiceText><Suku>{say.skill}</Suku>
-   <div className="fp-actions"><button type="button" className={action} onClick={onCelebrate}>Lihat sambutan</button></div>
+   <StageNarration slot="closing" story onEnded={onCelebrate} fallback={<button type="button" className={action} onClick={onCelebrate}>Lihat sambutan</button>}/>
   </div>
  </div>;
  if(stage===0)return <div className="fp-story-layout">

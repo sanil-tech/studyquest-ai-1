@@ -136,3 +136,12 @@ test("the same four sections shade 0, 1 and 2 in separate frames",()=>{
  assert.match(two.steps[1].say,/Suku lorek bahagian pertama/);
  assert.match(two.steps[2].say,/Suku lorek satu lagi/);
 });
+
+
+test("closing holds celebration until narration ends, with an explicit muted or failed fallback",()=>{
+ const ui=readFileSync(new URL("../src/pages/AdminPecahanPreview.jsx",import.meta.url),"utf8");
+ assert.match(ui,/if\(!url\|\|!enabled\)return fallback/);
+ assert.match(ui,/onError=\{\(\)=>setBlocked\(true\)\}/);
+ assert.match(ui,/onEnded=\{onEnded\?\(\)=>\{onEnded\(\);/);
+ assert.match(ui,/<StageNarration slot="closing" story onEnded=\{onCelebrate\} fallback=/);
+});
