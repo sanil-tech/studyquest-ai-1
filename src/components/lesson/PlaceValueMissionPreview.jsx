@@ -1,3 +1,4 @@
+import {MissionPersonalGreeting} from "./SukuMissionPersonal";
 import {useReviewNumberProgress} from "@/lib/reviewNumberProgress";
 import ReviewNarration,{ReviewNarrationSwitch,reviewQuestionSlot,useReviewAnswerAudio} from "@/components/lesson/ReviewNarration";
 import SukuMissionSuccess from "@/components/lesson/SukuMissionSuccess";
@@ -154,6 +155,7 @@ export default function PlaceValueMissionPreview({ plan, onMap }) {
     </header>
     <div className="space-y-5 p-4 sm:p-6"><SukuTrail stage={phases[stage]} furthest={phases[stage]} complete={done||stage===5&&(question>=5||extra)}/>
       <ReviewNarrationSwitch/><ReviewNarration slot={stage===0?"misi":stage===1?["teroka-puluh-sa","teroka-digit-puluh","teroka-digit-sa"][tour]:stage===3?["teroka-sifar","teroka-seratus"][edge]:null}/>
+      {stage===0&&<MissionPersonalGreeting/>}
       {stage===0&&<MissionStoryFrame src={storyArt} alt="Suku Penyu menunjuk benih. Empat dulang penuh di kiri, enam benih di luar di kanan, dan dua label kosong di hadapan." width={1536} height={1024} />}
       <p className="flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm font-semibold"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-amber-800" aria-hidden="true"/>{narrate}</p>
       {stage===0&&<button className={button+" inline-flex items-center gap-2"} onClick={go}>Mula pengembaraan <ArrowRight className="h-4 w-4" aria-hidden="true"/></button>}

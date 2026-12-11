@@ -1,3 +1,4 @@
+import {sukuGreeting} from "@/lib/sukuMissionCopy.mjs";
 import React, { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronDown, ClipboardList, Volume2 } from "lucide-react";
@@ -250,8 +251,9 @@ export default function AdminAddSubPreview() {
   const activeQ=(bonus?topic.bonus:topic.core)[quiz];
   const mainEnding=stage===4&&complete&&!bonus;
   const praise=mainEnding?buildMissionPraise(topic.id,sampleNickname):null;
+  const openingGreeting=sukuGreeting(sampleNickname);
   const closingSpeech=praise?[story.closing,praise.greeting,praise.achievement,"Hari ini kamu belajar:",praise.learning].join(" "):story.closing;
-  const script=stage===0?story.opening+" "+story.challenge:stage===1?(example===0?story.bridge+" ":"")+row.say:stage===2?topic.practice.stem:stage===3?(flip?memory.back:memory.front):complete?(bonus?"Laluan bonus selesai.":closingSpeech):activeQ.stem;
+  const script=stage===0?openingGreeting+" "+story.opening+" "+story.challenge:stage===1?(example===0?story.bridge+" ":"")+row.say:stage===2?topic.practice.stem:stage===3?(flip?memory.back:memory.front):complete?(bonus?"Laluan bonus selesai.":closingSpeech):activeQ.stem;
   const project=ADD_SUB_PROJECTS.find(p=>p.after===topic.id);
   const i=ADD_SUB_CHAPTER.indexOf(topic);
 
@@ -272,7 +274,7 @@ export default function AdminAddSubPreview() {
           <select id="add-subtopic" className="mt-2 min-h-11 w-full rounded-lg border border-[#BDD5C5] p-2 text-sm" value={topic.id} onChange={e=>start(e.target.value)}>
             {ADD_SUB_CHAPTER.map((item,n)=><option key={item.id} value={item.id}>{n+1}. {item.title}</option>)}
           </select>
-          {mainEnding&&<div className="mt-4 rounded-xl bg-[#EDF5ED] p-3">
+          {(mainEnding||stage===0)&&<div className="mt-4 rounded-xl bg-[#EDF5ED] p-3">
             <label htmlFor="sample-learner-nickname" className="text-sm font-bold">Nama contoh murid</label>
             <input id="sample-learner-nickname" className="mt-1 min-h-11 w-full rounded-lg border border-[#BDD5C5] bg-white px-2 text-sm" value={sampleNickname} onChange={event=>{window.speechSynthesis?.cancel();setSampleNickname(event.target.value);}} maxLength={32} aria-describedby="sample-learner-note"/>
             <p id="sample-learner-note" className="mt-1 text-xs">Pratonton sahaja. Nama ini tidak disimpan.</p>
@@ -287,6 +289,10 @@ export default function AdminAddSubPreview() {
           <button type="button" className={btn} onClick={()=>{if(stage===3)setMemoryAudio(true);readNote(script,setAudioMessage);}}><Volume2 aria-hidden="true" className="size-4" /> Dengar bacaan pratonton</button>
           {audioMessage&&<p role="status" className="text-sm">{audioMessage}</p>}
           {stage===0&&<article aria-label="Babak pembuka" className="overflow-hidden rounded-3xl border border-[#D4E7D6] bg-[#F4F9F1]">
+            <div data-suku-mission-greeting="" className="flex items-center gap-3 border-b border-[#D4E7D6] bg-[#EAF5E9] px-4 py-3 sm:px-6">
+              <img className="size-10 shrink-0 rounded-full object-cover" src={suku} alt=""/>
+              <div className="min-w-0 [overflow-wrap:anywhere]"><p className="text-xs font-bold text-[#456653]">Suku Penyu</p><p className="font-extrabold">{openingGreeting}</p></div>
+            </div>
             <StoryArt media={art} alt={story.openingAlt}/>
             <div className="space-y-3 p-4 sm:p-6">
               <p className="text-xs font-black uppercase tracking-[0.16em] text-[#406850]">Babak pembuka</p>

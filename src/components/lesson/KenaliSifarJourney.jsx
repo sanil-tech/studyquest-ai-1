@@ -1,3 +1,5 @@
+import {MissionPersonalGreeting,NumberMissionPraise} from "./SukuMissionPersonal";
+import {missionInvitation} from "@/lib/sukuMissionCopy.mjs";
 import SubtopicRewardNotice from "./SubtopicRewardNotice";
 import React, { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import confetti from "canvas-confetti";
@@ -931,7 +933,8 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
             <h3 id="kenali-sifar-welcome" className="text-xl font-bold">{ZERO_WELCOME_TITLE}</h3>
           </div>
         </div>
-        <p>{ZERO_WELCOME_CUE}</p>
+        <MissionPersonalGreeting/>
+        <p>{missionInvitation(ZERO_WELCOME_CUE)}</p>
         <Button type="button" className={primary} onClick={startJourney} disabled={welcomePlaying}>Mula pengembaraan</Button>
         {welcomePlaying && <p role="status" className="text-sm text-[#405A4D]">Suku Penyu sedang bercerita.</p>}
       </section>}
@@ -940,7 +943,7 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
         <img className="block h-auto w-full rounded-2xl" src={storybook} width="1200" height="800"
           alt="Dua bakul di atas meja. Di kiri, bakul Aina dengan lima epal merah. Di kanan, dasar anyaman bakul Adam kelihatan." />
         <Guide title="Misi di beranda"
-          cue={"Hai, " + studentName + "! " + missionGuide + " " + openingText}>
+          cue={missionGuide + " " + openingText}>
           {published?.objective && <p className="rounded-xl bg-[#F4F6F0] p-3 text-sm"><strong>Matlamat hari ini:</strong> {published.objective}</p>}
           <p className="text-lg font-bold">{openingQuestion}</p>
           {!checkedOpening && <div className="grid grid-cols-3 gap-2" role="group" aria-label={openingQuestion}>
@@ -1115,6 +1118,7 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
         </section>}
         {score !== undefined && <section className={card + " space-y-3"}>
           <h3 className="flex items-center gap-2 text-xl font-bold"><CheckCircle2 className="size-6 text-[#0F5132]" />{round === "core" ? "Pengukuhan selesai" : "Laluan Rahsia selesai"}</h3>
+          {round==="core"&&(!saveJourney||settlements.core)&&<NumberMissionPraise mission="zero"/>}
           <p role="status">{score} daripada {questions.length} betul pada cubaan pertama.</p>
           <p className="text-sm text-[#405A4D]">{round === "core" ? "Maklum balas latihan sahaja. Tiada penilaian TP." : "Bonus tidak mengubah hasil Pengukuhan."}</p>
           {saveJourney && (settlements[round]

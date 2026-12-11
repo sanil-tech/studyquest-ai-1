@@ -1,3 +1,4 @@
+import {MissionPersonalGreeting,NumberMissionPraise} from "./SukuMissionPersonal";
 import SubtopicRewardNotice from "./SubtopicRewardNotice";
 import React, { useEffect, useRef, useState } from "react";
 import sukuPortrait from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
@@ -190,7 +191,7 @@ export default function KenaliTenJourney({lesson, isPreview = true, onCoreComple
         <img ref={guidePicture} onLoad={notePictureLoaded} src={sukuPortrait} width="72" height="72" alt="Suku Penyu" className="size-12 shrink-0 rounded-full border-2 border-emerald-200 bg-emerald-50 object-cover sm:size-[72px]"/>
         <div className="min-w-0 space-y-2">
           <h3 className="text-xl font-extrabold text-teal-950">Misi Suku Penyu: Jom kira guli!</h3>
-          <p className="text-lg leading-relaxed">{TEN_COPY.mission}</p>
+          <MissionPersonalGreeting invitation={TEN_COPY.mission}/>
         </div>
       </div>
       <button className={forward} onClick={()=>go(1,"demo")}>Ke Teroka: kira bersama Suku</button>
@@ -236,8 +237,9 @@ export default function KenaliTenJourney({lesson, isPreview = true, onCoreComple
         }}>{flash===flashes.length-1?"Ke Pengukuhan: mula latihan":"Kad seterusnya"}</button>}
       </div>
     </>}
-    {stage===4&&(finished?<div role="status"><h3 className="text-xl font-bold">Pengembaraan selesai!</h3><p>{TEN_COPY.finish}</p><p>{data("LEARNING_OBJECTIVE").i_can_statement || TEN_FOCUS}</p></div>:result?<>
+    {stage===4&&(finished?<div role="status"><h3 className="text-xl font-bold">Pengembaraan selesai!</h3>{part===1?<p>{TEN_COPY.finish}</p>:<NumberMissionPraise mission="ten"/>}</div>:result?<>
       <h3 className="text-xl font-bold">{part===0?"Lima soalan selesai!":"Laluan Rahsia selesai!"}</h3>
+      {part===0&&(!onCoreComplete||saveState==="saved")&&<NumberMissionPraise mission="ten"/>}
       {part===0&&<p>Mahukah kamu cuba lima soalan lagi? Kamu juga boleh tamat sekarang.</p>}
       <div className="flex flex-wrap gap-2">{part===0&&<button disabled={!!onCoreComplete&&saveState!=="saved"} className={outline} onClick={()=>{setPart(1);setIndex(0);setChoice(null);setMarks([]);setResult(false);play("question-5")}}>Cuba Laluan Rahsia</button>}
         <button className={forward} onClick={()=>{setFinished(true);play("finish")}}>Tamat pengembaraan</button></div>

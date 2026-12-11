@@ -1,3 +1,5 @@
+import {MissionNicknameContext} from "@/components/lesson/SukuMissionPersonal";
+import {missionNicknameForUser} from "@/lib/sukuMissionCopy.mjs";
 import ReviewedNumberStudent from "@/components/lesson/ReviewedNumberStudent";
 import ReviewedNumberPublishPanel from "@/components/admin/ReviewedNumberPublishPanel";
 import BanyakSedikitStudent from "@/components/lesson/BanyakSedikitStudent";
@@ -583,6 +585,7 @@ function LessonPageContent() {
             {comparisonPublishState?.version===comparisonVersionId&&comparisonPublishState?.done&&<p role="status">Versi ini diterbitkan kepada murid.</p>}
           </aside>}
           {canPublishNumber&&<ReviewedNumberPublishPanel key={releaseVersionId} versionId={releaseVersionId} title={numberRelease.name} reviewComplete={completedNumberReview===releaseVersionId}/>}
+          <MissionNicknameContext.Provider value={missionNicknameForUser(currentUser,isPreviewMode)}>
           {releaseVersionId ? <ReviewedNumberStudent key={releaseVersionId} release={numberRelease} onMap={backToMissionMap}
             onReviewComplete={canPublishNumber?()=>setCompletedNumberReview(releaseVersionId):undefined}
             {...rewardActions("completeReviewedNumberPractice",releaseVersionId)}/> : numberRelease?.mission==="compare" ? (
@@ -662,6 +665,7 @@ function LessonPageContent() {
           onNavigateBack={() => navigate(`/study/${subjectId || ''}`)}
           onMistake={handleMistake}
         />}
+          </MissionNicknameContext.Provider>
         </div>
         <AITutorPanel
           context={tutorContext}

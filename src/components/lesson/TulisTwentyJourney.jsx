@@ -1,3 +1,4 @@
+import {MissionPersonalGreeting,NumberMissionPraise} from "./SukuMissionPersonal";
 import SubtopicRewardNotice from "./SubtopicRewardNotice";
 import React, { useEffect, useId, useRef, useState } from "react";
 import { Check, Compass, Flag, Layers, PencilLine, Sparkles } from "lucide-react";
@@ -216,7 +217,7 @@ export default function TulisTwentyJourney({blocks,sukuAudio,preview=true,onCore
       <div className="sq-tulis-hero-copy">
         <span className="sq-tulis-tag"><span aria-hidden="true">✦</span> Misi Label Suku</span>
         <h3 className="sq-tulis-display">Jom jadi pembuat label!</h3>
-        <p>Hai, saya Suku Penyu! Bekas guli saya belum berlabel. Boleh kamu bantu?</p>
+        <MissionPersonalGreeting invitation="Bekas guli saya belum berlabel. Boleh kamu bantu?"/>
         <p className="sq-tulis-goal">Misi kamu: tulis nombor 11 hingga 20 dalam angka dan perkataan.</p>
         <div className="sq-note-action flex w-full flex-wrap items-center justify-center gap-2">
           {voice.enabled&&voice.urls.misi&&<button type="button" className={secondary} onClick={()=>{setHeardInvitation(true);voice.play("misi");}}>Dengar Suku</button>}
@@ -290,14 +291,16 @@ export default function TulisTwentyJourney({blocks,sukuAudio,preview=true,onCore
       <div className="sq-note-object sq-tulis-seal" aria-hidden="true"><span>★</span></div>
       <div className="space-y-3">
         <span className="sq-tulis-tag">Misi Label Selesai</span>
-        <h3 className="sq-tulis-display" role="status">Syabas, pembuat label!</h3>
+        <h3 className="sq-tulis-display" role="status">{bonus?"Bonus selesai!":"Misi berjaya!"}</h3>
+        {!bonus&&<NumberMissionPraise mission="writeTwenty"/>}
         <p>Kamu sudah selesaikan 5 latihan{bonus?" dan 5 soalan pilihan":""}. Terima kasih kerana membantu Suku!</p>
         <div className="sq-tulis-reflection" aria-label="Refleksi">
           <p className="font-bold text-teal-950">Cuba sebut:</p><p>{data(1).text}</p>
         </div>
       </div>
     </section><PaperMission play={voice.play} preview={preview}/></>:index===5&&!bonus?<div className="space-y-3">
-      <h3 className="font-bold">Lima latihan selesai!</h3><p>Kamu boleh tamat sekarang atau cuba lima soalan lagi.</p>
+      <h3 className="font-bold">Lima latihan selesai!</h3>
+      <NumberMissionPraise mission="writeTwenty"/><p>Kamu boleh tamat sekarang atau cuba lima soalan lagi.</p>
       <div className="flex flex-wrap gap-2">{next("Cuba 5 soalan pilihan",()=>{B(true);voice.play("quiz-5");})}<button type="button" className={secondary} onClick={finish}>Tamat pengembaraan</button></div>
     </div>:q&&<>
       <p>{index<5?"Latihan":"Pilihan"} · Soalan {index%5+1} / 5</p>

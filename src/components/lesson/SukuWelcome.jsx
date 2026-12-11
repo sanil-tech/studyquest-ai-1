@@ -1,3 +1,5 @@
+import {MissionPersonalGreeting} from "./SukuMissionPersonal";
+import {missionInvitation} from "@/lib/sukuMissionCopy.mjs";
 import React from "react";
 import sukuPortrait from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
 
@@ -6,7 +8,8 @@ export default function SukuWelcome({ children, action }) {
     <img src={sukuPortrait} width="72" height="72" alt="Suku Penyu" className="size-14 rounded-full border-2 border-white bg-emerald-100 object-cover sm:size-[72px]"/>
     <div className="min-w-0 space-y-1">
       <p className="text-sm font-bold text-teal-900">Suku Penyu</p>
-      <p className="text-lg leading-relaxed">{children}</p>
+      <MissionPersonalGreeting/>
+      <p className="text-lg leading-relaxed">{missionInvitation(children)}</p>
     </div>
     <div className="col-span-2">{action}</div>
   </div>;

@@ -1,3 +1,4 @@
+import {MissionPersonalGreeting,NumberMissionPraise} from "./SukuMissionPersonal";
 import SubtopicRewardNotice from "./SubtopicRewardNotice";
 import React,{useContext,useMemo,useState} from "react";
 import ReviewNarration,{ReviewNarrationSwitch} from "./ReviewNarration";
@@ -10,16 +11,15 @@ import SukuTrail from "./SukuTrail";
 import MathVisualDiagram from "./MathVisualDiagram";
 import {findCuratedMathYear1Lesson} from "@/data/kssr/matematikTahun1";
 import suku from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
-import {NUMBER_MISSION_SUCCESS} from "../../../base44/shared/numberMissionSuccess.mjs";
 import {practiceQuestions} from "../../../base44/shared/numberCuratedQuestions.mjs";
 
 function CompareFinish({onMap,onBonus}){
  return <section aria-label="Misi berjaya!" className="space-y-4 rounded-2xl border border-emerald-200 bg-emerald-50 p-4">
   <ReviewNarration slot="mission-success"/>
   <img src={suku} alt="Suku Penyu" className="size-16 rounded-full object-cover"/><h3 className="text-2xl font-extrabold">Misi berjaya!</h3>
-  <p>{NUMBER_MISSION_SUCCESS.compare.speech}</p>
+  <NumberMissionPraise mission="compare" noRecap/>
   <RambutanMissionOutcome art="https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/34a7fd5a077b40a278c462f39be4b7dd_banyak-sedikit-penutup-padanan-meja.webp"/>
-  <p><strong>Saya belajar:</strong> Kumpulan yang ada buah berbaki lebih banyak. Jika tiada baki, kedua-dua kumpulan sama banyak.</p>
+  <p><strong>Hari ini kamu belajar:</strong> Kumpulan yang ada buah berbaki lebih banyak. Jika tiada baki, kedua-dua kumpulan sama banyak.</p>
   <div className="flex flex-wrap gap-2"><button className={button} type="button" onClick={onMap}>Kembali ke peta</button>
   {onBonus&&<button className={neutral} type="button" onClick={onBonus}>Cuba soalan bonus</button>}</div>
  </section>;
@@ -80,7 +80,7 @@ function CompareJourney({lesson,title,onMap,onCoreComplete,onBonusComplete,onRev
   {(offer||done)&&<SubtopicRewardNotice audioEnabled={narration?.enabled&&celebration.sound} reward={reward}/> }
   <ReviewNarrationSwitch/><ReviewNarration slot={slot} waiting={waitingAudio}/>
   {done?<CompareFinish onMap={onMap}/>:<>
-  {stage===0&&<div className={card}>
+  {stage===0&&<div className={card}><MissionPersonalGreeting/>
    <MissionStoryFrame src={story.image_url} alt="Aina dan Adam membandingkan buah di kebun." />
    <h3 className="text-xl font-bold">Misi Suku Penyu</h3><p>{story.story_text}</p><p>{story.help_continuation}</p>
    <button type="button" className={button} onClick={()=>go(1)}>Mula pengembaraan</button>

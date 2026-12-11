@@ -1,3 +1,4 @@
+import {MissionPersonalGreeting,NumberMissionPraise} from "./SukuMissionPersonal";
 import SubtopicRewardNotice from "./SubtopicRewardNotice";
 import React, { useEffect, useRef, useState } from "react";
 import { markTwenty } from "../../../base44/shared/kenaliTwentyLearning.mjs";
@@ -113,7 +114,7 @@ export default function KenaliTwentyJourney({lesson, preview=true, onCoreComplet
     </div>}
     {voice.failed&&<p role="status">Bacaan belum dapat dimainkan. Kamu masih boleh ikut arahan pada kad.</p>}
     {stage>=0&&<SukuTrail stage={stageTrail[stage]} furthest={stageTrail[stage]}/>}
-    {stage<0&&<><p className="text-lg">{copy.greeting}</p>{button("Mula pengembaraan",()=>go(0,0,"misi"))}</>}
+    {stage<0&&<><MissionPersonalGreeting invitation={copy.greeting}/>{button("Mula pengembaraan",()=>go(0,0,"misi"))}</>}
     {stage===0&&<>
       <KenaliTwentyStory/>
       <div className="max-w-3xl space-y-2 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3">
@@ -153,7 +154,8 @@ export default function KenaliTwentyJourney({lesson, preview=true, onCoreComplet
         onMark={id=>P(v=>v.includes(id)?v:[...v,id])} revealed={revealed} onReveal={()=>{R(!revealed);voice.play(revealed?"flash":"total-"+current.number)}}/>
       {revealed&&button(index+1<flash.length?"Kad seterusnya":"Ke Pengukuhan: mula latihan",()=>index+1<flash.length?go(4,index+1,"flash"):go(5,0,"question-0"))}
     </>}
-    {stage===5&&(finished?<div role="status"><h3 className="text-xl font-bold">Pengembaraan selesai!</h3><p>{copy.finish}</p></div>:index===5&&!revealed?<><h3 className="text-lg font-bold">Lima latihan selesai!</h3>
+    {stage===5&&(finished?<div role="status"><h3 className="text-xl font-bold">Pengembaraan selesai!</h3>{index>5?<p>{copy.finish}</p>:<NumberMissionPraise mission="twenty"/>}</div>:index===5&&!revealed?<><h3 className="text-lg font-bold">Lima latihan selesai!</h3>
+      {(!onCoreComplete||saveState==="done")&&<NumberMissionPraise mission="twenty"/>}
       <p>{copy.bonus}</p>
       <div className="flex flex-wrap gap-2">{button("Cuba 5 soalan pilihan",()=>{R(true);voice.play("question-5")},!!onCoreComplete&&saveState!=="done")}{button("Tamat pengembaraan",finish)}</div></>:q&&<>
       <p>{index<5?"Latihan":"Pilihan"} · Soalan {1+index%5} / 5</p><h3 className="text-xl font-bold">{twentyQuizPrompt[q.skill]||q.stem}</h3>

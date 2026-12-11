@@ -1,3 +1,4 @@
+import {NumberMissionPraise} from "./SukuMissionPersonal";
 import {ReviewNarrationContext} from "@/lib/reviewNarrationContext";
 import {ReviewLedaPreviewContext} from "@/lib/reviewLedaPreviewContext";
 import React,{useContext,useEffect,useId,useRef,useState} from "react";
@@ -48,7 +49,7 @@ export default function SukuMissionSuccess({ mission, onMap, onBonus, clips, aud
         <h3 id={id} tabIndex={-1} ref={heading} className="break-words text-2xl font-extrabold leading-tight focus:outline-none sm:text-3xl">Misi berjaya!</h3>
         <div className="space-y-1 rounded-2xl border border-emerald-100 bg-white/95 p-3 sm:p-4">
           <p className="text-sm font-bold text-emerald-900">Suku Penyu</p>
-          <p className="text-lg leading-relaxed">{speech}</p>
+          <NumberMissionPraise mission={mission} noRecap/>
         </div>
         {scene ?? <NumberFinaleScene mission={mission}/>}
       </div>
@@ -56,7 +57,7 @@ export default function SukuMissionSuccess({ mission, onMap, onBonus, clips, aud
     <aside data-mission-recap aria-labelledby={id+"-recap"} className="grid min-w-0 grid-cols-[2.75rem_minmax(0,1fr)] items-start gap-3 rounded-2xl border border-teal-200 bg-[#f4faf8] px-4 py-3 sm:px-5">
       <MissionRecapAvatar/>
       <div className="min-w-0">
-        <h4 id={id+"-recap"} className="mb-1 text-base font-extrabold text-teal-950">Saya belajar</h4>
+        <h4 id={id+"-recap"} className="mb-1 text-base font-extrabold text-teal-950">Hari ini kamu belajar</h4>
         <p className="break-words text-base leading-relaxed text-[#183b32]">{copy.recap}</p>
       </div>
     </aside>

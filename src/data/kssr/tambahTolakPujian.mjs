@@ -1,3 +1,4 @@
+import {sukuCompliment} from "../../lib/sukuMissionCopy.mjs";
 /** Short feedback for finishing the main mission, not an assessment of mastery. */
 const ending={
   "kenali-tambah":["Kamu bantu Aina dan Adam hidang 5 strawberi dalam satu pinggan.","Satukan dua kumpulan, kemudian bilang semuanya."],
@@ -16,7 +17,6 @@ const ending={
 export function buildMissionPraise(topicId,nickname) {
   const lines=ending[topicId];
   if(!lines)return null;
-  const name=typeof nickname==="string"?nickname.replace(/[\p{Cc}\p{Cf}]/gu,"").trim().replace(/\s+/g," ").slice(0,32):"";
   const [achievement,learning]=lines;
-  return {greeting:name?"Syabas, "+name+"!":"Syabas!",achievement,learning};
+  return {greeting:sukuCompliment(nickname),achievement,learning};
 }
