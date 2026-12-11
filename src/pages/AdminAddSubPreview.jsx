@@ -1,4 +1,6 @@
-import StudyQuestLedaReview,{LedaReviewPlayer,onLedaReviewPlay} from "@/components/StudyQuestLedaReview.jsx";
+import StudyQuestLedaNotePlayer from "@/components/StudyQuestLedaNotePlayer.jsx";
+import { ADD_SUB_NOTE_LEDA, noteLedaClip } from "@/data/kssr/tambahTolakLedaHentianAssets.mjs";
+import StudyQuestLedaReview,{onLedaReviewPlay} from "@/components/StudyQuestLedaReview.jsx";
 import {ADD_SUB_LEDA_AUDIO} from "@/data/kssr/tambahTolakLedaAudio.mjs";
 import {tolakLagiLedaSample} from "@/data/kssr/tambahTolakLedaPreview.mjs";
 import {sukuGreeting} from "@/lib/sukuMissionCopy.mjs";
@@ -140,10 +142,12 @@ function Visual({visual,question=false}) {
   return body?<figure className="my-4">{body}</figure>:null;
 }
 
-function Question({question,onCorrect,showAfterCorrect,topicId}) {
+function Question({question,onCorrect,showAfterCorrect,topicId,narrationSlot,autoLeda}) {
   const [replay,setReplay]=useState(false);
   const [answer,setAnswer]=useState("");
   const done=answer===question.answer;
+  const promptClip=noteLedaClip(topicId,narrationSlot);
+  const feedbackClip=answer?noteLedaClip(topicId,narrationSlot+(done?"-jawapan":"-petunjuk")):null;
   const symbolic=question.choices.every(choice=>["+","−","="].includes(choice));
   const numerical=question.choices.every(choice=>/^\d+$/.test(choice));
   const compact=symbolic||numerical;
@@ -154,6 +158,7 @@ function Question({question,onCorrect,showAfterCorrect,topicId}) {
   return <div>
     <h3 className="text-xl font-extrabold leading-snug text-[#163D2B] sm:text-2xl">{question.stem}</h3>
     <StudyQuestQuestionDiagram diagram={buildQuestionDiagram(question,topicId)} confirmedAnswer={done?answer:undefined} answerKind={choiceType==="text"?"operation":choiceType}/>
+    {promptClip&&!feedbackClip&&<StudyQuestLedaNotePlayer key={promptClip.url} clip={promptClip} label="Soalan dan pilihan" auto={autoLeda&&!answer}/>}
     <fieldset className="mt-4 min-w-0">
       <legend className="mb-2 text-base font-black text-[#214F36]">{instruction}</legend>
       <div className={"grid gap-2 "+(compact?"grid-cols-3":"grid-cols-1 lg:grid-cols-3")}>{question.choices.map(choice=>
@@ -164,14 +169,15 @@ function Question({question,onCorrect,showAfterCorrect,topicId}) {
     <p aria-live="polite" className={answer?"mt-2 text-base leading-relaxed":""}>
       {done?<span className="font-bold text-[#1C6342]">Betul. {question.feedback}</span>:answer?<span className="text-[#744C13]">Cuba lagi. {question.hint}</span>:null}
     </p>
+    {feedbackClip&&<StudyQuestLedaNotePlayer key={feedbackClip.url} clip={feedbackClip} label={done?"Maklum balas":"Petunjuk"} auto={autoLeda}/>}
     {done&&showAfterCorrect&&<button type="button" className={btn+" mt-2"} aria-expanded={replay} onClick={()=>setReplay(v=>!v)}>{replay?"Tutup cara kira":"Lihat cara kira"}</button>}
     {done&&replay&&showAfterCorrect}
   </div>;
 }
 
-function StoryArt({media,alt,closing=false}) {
+function StoryArt({media,alt,closing=false,onReady}) {
   const src=closing?media?.closing:media?.opening;
-  return src?<img className="block aspect-[2/1] w-full bg-[#DFE9DD] object-cover object-center" src={src} alt={alt} decoding="async"/>:null;
+  return src?<img className="block aspect-[2/1] w-full bg-[#DFE9DD] object-cover object-center" src={src} alt={alt} decoding="async" onLoad={onReady}/>:null;
 }
 
 function downloadDraft() {
@@ -239,6 +245,9 @@ export default function AdminAddSubPreview() {
   const [audioMessage,setAudioMessage]=useState("");
   const [memoryAudio,setMemoryAudio]=useState(false);
   const [sampleNickname,setSampleNickname]=useState("Nisa");
+  const [autoLeda,setAutoLeda]=useState(false);
+  const [loadedArt,setLoadedArt]=useState("");
+
   function start(id) {
     setStage(0);setExample(0);setCard(0);setFlip(false);setQuiz(0);setCorrect(false);setBonus(false);setComplete(false);setAudioMessage("");
     setParams({misi:id},{replace:true});
@@ -258,6 +267,13 @@ export default function AdminAddSubPreview() {
   const openingGreeting=sukuGreeting(sampleNickname);
   const ledaPart=stage===0?"opening":mainEnding?"closing":null;
   const ledaClip=ledaPart?ADD_SUB_LEDA_AUDIO[topic.id]?.[ledaPart]:null;
+  const artKey=topic.id+":"+ledaPart;
+  const readyForStory=loadedArt===artKey;
+  const noteSlot=stage===1?"teroka-"+(example+1):stage===3?"ingat-"+(card+1)+(flip?"-jawapan":""):"";
+  const activeQuestionSlot=stage===2?"cuba":stage===4&&!complete?(bonus?"bonus-":"teras-")+(quiz+1):"";
+  const noteClip=noteLedaClip(topic.id,noteSlot);
+  const audioCount=Object.values(ADD_SUB_NOTE_LEDA).reduce((total,slots)=>total+Object.keys(slots).length,0);
+
   const ledaSample=tolakLagiLedaSample(topic.id,sampleNickname,ledaPart);
   const closingSpeech=praise?[story.closing,praise.greeting,praise.achievement,"Hari ini kamu belajar:",praise.learning].join(" "):story.closing;
   const script=stage===0?openingGreeting+" "+story.opening+" "+story.challenge:stage===1?(example===0?story.bridge+" ":"")+row.say:stage===2?topic.practice.stem:stage===3?(flip?memory.back:memory.front):complete?(bonus?"Laluan bonus selesai.":closingSpeech):activeQ.stem;
@@ -294,7 +310,17 @@ export default function AdminAddSubPreview() {
           <div><p className="text-xs font-bold uppercase tracking-wider text-[#4F715F]">Misi {i+1} · {topic.place}</p>
             <h2 className="mt-1 font-heading text-2xl font-black">{topic.title}</h2></div>
           <StudyQuestPreviewTrail stage={stage} onSelect={go} done={stage===4&&complete&&!bonus}/>
-          {ledaClip?<LedaReviewPlayer key={ledaClip.url} clip={ledaClip} part={ledaPart} details/>:
+          <div className="flex flex-wrap items-center gap-2 text-sm">
+            <button type="button" className={btn} aria-pressed={autoLeda}
+              onClick={()=>{window.speechSynthesis?.cancel();setAutoLeda(v=>!v);}}>
+              Audio Leda automatik: {autoLeda?"Hidup":"Mati"}
+            </button>
+            <span className="text-[#42604E]">{audioCount} bacaan nota dan latihan.</span>
+          </div>
+          {ledaClip?<><StudyQuestLedaNotePlayer key={ledaClip.url} clip={ledaClip} label={mainEnding?"Misi Berjaya":"Sapaan dan misi"} auto={autoLeda&&readyForStory}/>
+            <details className="text-sm"><summary className="cursor-pointer font-bold">Lihat skrip bacaan</summary><p>{ledaClip.script}</p></details></>:noteClip?
+            <StudyQuestLedaNotePlayer key={noteClip.url} clip={noteClip} label={stage===1?"Penerangan Teroka":flip?"Jawapan Kad Ingat":"Soalan Kad Ingat"} auto={autoLeda}/>:
+            noteLedaClip(topic.id,activeQuestionSlot)?null:
             <button type="button" className={btn} onClick={event=>{
               event.currentTarget.closest("main")?.querySelectorAll("audio[data-leda-review-player]").forEach(player=>player.pause());
               if(stage===3)setMemoryAudio(true);readNote(script,setAudioMessage);
@@ -311,7 +337,7 @@ export default function AdminAddSubPreview() {
               <img className="size-10 shrink-0 rounded-full object-cover" src={suku} alt=""/>
               <div className="min-w-0 [overflow-wrap:anywhere]"><p className="text-xs font-bold text-[#456653]">Suku Penyu</p><p className="font-extrabold">{openingGreeting}</p></div>
             </div>
-            <StoryArt media={art} alt={story.openingAlt}/>
+            <StoryArt media={art} alt={story.openingAlt} onReady={()=>setLoadedArt(topic.id+":opening")}/>
             <div className="space-y-3 p-4 sm:p-6">
               <p className="text-xs font-black uppercase tracking-[0.16em] text-[#406850]">Babak pembuka</p>
               <h3 className="font-heading text-2xl font-black sm:text-3xl">{story.title}</h3>
@@ -329,21 +355,21 @@ export default function AdminAddSubPreview() {
             <div className="mt-3 flex gap-2"><button type="button" className={btn} disabled={example===0} onClick={()=>setExample(n=>n-1)}>Kad sebelumnya</button>
               <button type="button" className={strong} onClick={()=>example+1<topic.worked.length?setExample(n=>n+1):go(2)}>{example+1<topic.worked.length?"Kad seterusnya":"Pergi ke Cuba"}</button></div>
           </div>}
-          {stage===2&&<Question key={topic.id+"-practice"} question={topic.practice} topicId={topic.id}
+          {stage===2&&<Question key={topic.id+"-practice"} question={topic.practice} topicId={topic.id} narrationSlot="cuba" autoLeda={autoLeda}
             showAfterCorrect={practiceDemo?<AddSubDemonstration steps={practiceDemo} bundleIcon={topic.practice.proof?.show?.icon}/>:null}/>}
           {stage===3&&<StudyQuestMemoryCard card={memory} count={memoryCards.length} index={card} flipped={flip}
-            onFlip={()=>{if(flip)window.speechSynthesis?.cancel();else if(memoryAudio)readNote(memory.back,setAudioMessage);setFlip(!flip);}}
+            onFlip={()=>{if(flip)window.speechSynthesis?.cancel();else if(memoryAudio&&!noteLedaClip(topic.id,"ingat-"+(card+1)+"-jawapan"))readNote(memory.back,setAudioMessage);setFlip(!flip);}}
             onBack={()=>{setFlip(false);setCard(v=>Math.max(0,v-1));}}
             onNext={()=>{setFlip(false);if(card+1===memoryCards.length)go(4);else setCard(v=>v+1);}}
             given={memory.given?<Visual visual={memory.given}/>:null}
             visual={memory.visual===memory.given?null:<Visual visual={memory.visual}/>}/>}
           {stage===4&&(!complete?<div>
             <p className="mb-2 text-sm font-bold">{bonus?"Bonus pilihan":"Soalan teras"} {quiz+1}/5</p>
-            <Question key={topic.id+"-"+bonus+"-"+quiz} question={activeQ} topicId={topic.id} onCorrect={()=>setCorrect(true)}/>
+            <Question key={topic.id+"-"+bonus+"-"+quiz} question={activeQ} topicId={topic.id} narrationSlot={activeQuestionSlot} autoLeda={autoLeda} onCorrect={()=>setCorrect(true)}/>
             <button type="button" disabled={!correct} className={strong+" mt-2"} onClick={()=>{setCorrect(false);if(quiz===4)setComplete(true);else setQuiz(n=>n+1);}}>
               {quiz===4?"Selesaikan":"Soalan seterusnya"}<ArrowRight aria-hidden="true" className="size-4" /></button>
           </div>:<article className="overflow-hidden rounded-3xl border border-[#D4E7D6] bg-[#E7F5E7]">
-            {!bonus&&<StoryArt media={art} alt={story.closingAlt} closing/>}
+            {!bonus&&<StoryArt media={art} alt={story.closingAlt} closing onReady={()=>setLoadedArt(topic.id+":closing")}/>}
             <div className="space-y-3 p-4 sm:p-6">
             <h3 className="flex items-center gap-2 text-xl font-black"><Check aria-hidden="true" className="size-5" />{bonus?"Bonus selesai":"Misi Berjaya"}</h3>
             <p className="max-w-[57ch] text-base leading-relaxed sm:text-lg">{bonus?"Bagus! Kamu habiskan latihan bonus.":story.closing}</p>
@@ -371,7 +397,7 @@ export default function AdminAddSubPreview() {
               <p>Buku teks Jilid 1, halaman {topic.pages}. DSKP asal: {topic.dskp.join(", ")}. Rujukan Penjajaran Edisi 3: {topic.alignment.join(", ")}.</p>
               {topic.teacherExtension&&<p><strong>Pengayaan:</strong> {topic.teacherExtension}</p>}
               {project&&<p><strong>{project.name}:</strong> {project.task}</p>}
-              <p><strong>Padanan ilustrasi:</strong> {topic.art}</p><p>Skrip aktif: {script}</p>
+              <p><strong>Padanan ilustrasi:</strong> {topic.art}</p><p>Skrip aktif: {noteClip?.script||noteLedaClip(topic.id,activeQuestionSlot)?.script||ledaClip?.script||script}</p>
               <p><strong>Semak kefahaman dengan contoh baharu:</strong> {transfer[0]}</p>
               <p><strong>Tanda murid faham:</strong> {transfer[1]}</p>
               <p>Soalan pengukuhan bersifat formatif; tiada Tahap Penguasaan ditetapkan secara automatik.</p>
