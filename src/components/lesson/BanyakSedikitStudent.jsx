@@ -48,7 +48,7 @@ function CompareJourney({lesson,title,onMap,onCoreComplete,onBonusComplete,onRev
    }
    setSavedAnswers(answers);
    if(index===4){if(!onCoreComplete)setReward(previewMissionAward(kind));setOffer(true);return;}
-   if(index===9){setDone(true);onReviewComplete?.();return;}
+   if(index===9){if(!onBonusComplete)setReward(null);setDone(true);onReviewComplete?.();return;}
    setChoice("");setIndex(i=>i+1);
  }
  const celebration=useDraftPracticeCelebration(stage===4&&!done?(!offer?index:null):null);
