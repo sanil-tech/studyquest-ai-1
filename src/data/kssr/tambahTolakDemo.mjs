@@ -81,6 +81,20 @@ export function buildAddSubDemo(visual,topicId) {
         frame("Satukan semua ikat puluh.",[group("Puluh digabungkan",finalT),group("Sa",finalSa)]),
         frame("Bilang puluh dahulu. Kemudian bilang sa.",[group("Puluh",finalT),group("Sa",finalSa)],plus(a,b,result)),
       ];
+      if(trade&&result<100){
+        const carry=1, saTotal=sum.length, saDigit=finalSa.length;
+        const puluhA=ta.length,puluhB=tb.length,puluhTotal=puluhA+puluhB+carry;
+        const phases=["start","ones","carry","total","total"];
+        const callouts=[
+          "Lihat nombor dalam lajur Puluh dan Sa. Kita mula dengan Sa.",
+          (a%10)+" + "+(b%10)+" = "+saTotal+" sa. Tunjuk "+saTotal+" di lajur Sa dahulu.",
+          "Tukar 10 sa menjadi 1 puluh. Bawa 1 ke atas lajur Puluh. Tulis "+saDigit+" di bawah lajur Sa.",
+          "Tambah di lajur Puluh: "+[puluhA,puluhB,carry].filter(Boolean).join(" + ")+" = "+puluhTotal+" puluh.",
+          puluhTotal+" puluh dan "+saDigit+" sa menjadi "+result+".",
+        ];
+        steps=steps.map((step,i)=>({...step,lead:callouts[i],
+          columnCarry:{a,b,phase:phases[i],saTotal,carry,saDigit,puluhA,puluhB,puluhTotal}}));
+      }
     }else{
       const needOpen=sa.length<sb.length;
       const t=needOpen?ta.slice(1):ta;

@@ -89,3 +89,20 @@ test("the named dishes are drawn while the number and movement of fruit stay exa
   const cakes=demo("tolak-berturut",1).at(-1);
   assert.deepEqual(cakes.groups.map(g=>[g.shape,g.total]),[["tray",0],["plate",2],["plate",2],["plate",2]]);
 });
+
+test("27 + 8 demonstrates 15 in Sa, then carries 1 above 2 while keeping 5 Sa",async()=>{
+  const frames=demo("tambah-lagi",2);
+  const columns=frames.map(f=>f.columnCarry);
+  assert.deepEqual(columns.map(f=>f.phase),["start","ones","carry","total","total"]);
+  assert.equal(columns[1].saTotal,15);
+  assert.equal(columns[2].saDigit,5);
+  assert.equal(columns[2].carry,1);
+  assert.equal(columns[2].puluhA,2);
+  assert.equal(columns[3].puluhTotal,3);
+  assert.equal(frames.at(-1).eq,"27 + 8 = 35");
+  const {buildPracticeDemo}=await import("../src/data/kssr/tambahTolakDemo.mjs");
+  const practice=buildPracticeDemo(lesson("tambah-lagi").practice,"tambah-lagi");
+  assert.equal(practice[1].columnCarry.saTotal,13);
+  assert.equal(practice[2].columnCarry.saDigit,3);
+  assert.equal(practice[3].columnCarry.puluhTotal,4);
+});

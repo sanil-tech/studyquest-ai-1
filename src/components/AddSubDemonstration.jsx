@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import StudyQuestCarryColumn from "@/components/StudyQuestCarryColumn.jsx";
 import StudyQuestBundle from "@/components/StudyQuestBundle.jsx";
 import { ArrowLeft, ArrowRight, Pause, Play, RotateCcw } from "lucide-react";
 
@@ -90,9 +91,9 @@ export default function AddSubDemonstration({steps,completeVisual,bundleIcon}) {
     const timer=window.setTimeout(()=>{
       setIndex(index+1);
       if(index+1===last)setPlaying(false);
-    },2450);
+    },step.columnCarry?4050:2450);
     return ()=>window.clearTimeout(timer);
-  },[playing,index,last]);
+  },[playing,index,last,step.columnCarry]);
   const go=(i)=>{setPlaying(false);setIndex(i);};
   return <figure aria-label="Demonstrasi langkah demi langkah" className="my-4 rounded-2xl border border-[#BFD9C4] bg-[#F5FAF3] p-3 sm:p-4">
     <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -102,9 +103,10 @@ export default function AddSubDemonstration({steps,completeVisual,bundleIcon}) {
     <div className="mt-2"><div aria-live="polite" aria-atomic="true">
       <p className="min-h-[2.75rem] text-base font-bold leading-snug text-[#19472F]">{step.lead}</p>
       {step.path?<JumpPath step={step}/>:<Tiles step={step} bundleIcon={bundleIcon}/>}
+      {step.columnCarry&&<StudyQuestCarryColumn column={step.columnCarry}/>}
       {step.eq&&<p className="mt-2 rounded-lg bg-[#DBEFE0] py-2 text-center text-xl font-black tabular-nums">{step.eq}</p>}
     </div></div>
-    {index===last&&completeVisual}
+    {index===last&&!step.columnCarry&&completeVisual}
     <div className="mt-3 flex flex-wrap gap-2">
       <button type="button" className={playButton}
         onClick={()=>{if(playing){setPlaying(false);return;}if(index===last)setIndex(0);setPlaying(true);}}>

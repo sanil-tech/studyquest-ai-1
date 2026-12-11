@@ -35,6 +35,9 @@ test("all twelve admin-preview pages render their own Misi and five stops",async
   const ending=mod.exports.render("/admin/content-studio/tambah-dan-tolak?misi=kenali-tambah&hentian=pengukuhan&paparan=penutup");
   assert.ok(ending.includes("Misi Berjaya")&&ending.includes("Kenali-Tambah-Penutup-Lima-Strawberi.webp"));
   assert.ok(ending.includes("Aina meletakkan kad berangka 5")&&ending.includes("Adam hidangkan satu pinggan berisi lima strawberi"));
+  const carry=mod.exports.render("/admin/content-studio/tambah-dan-tolak?misi=tambah-lagi&hentian=teroka&kad=3");
+  assert.ok(carry.includes('data-column-carry="start"')&&carry.includes("Kira dalam lajur"));
+  assert.ok(!carry.includes('data-carry-marker='),"the carried 1 stays hidden at the opening step");
   const equal=mod.exports.render("/admin/content-studio/tambah-dan-tolak?misi=kenali-tambah&hentian=pengukuhan&soalan=4");
   assert.ok(equal.includes('data-question-diagram="symbol-gap"'));
   assert.ok(equal.includes("Kotak tanda belum diisi")&&equal.includes("4 + 1"));

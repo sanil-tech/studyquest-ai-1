@@ -1,0 +1,8 @@
+@media(prefers-reduced-motion:no-preference){
+.sq-carry-flight{position:relative;z-index:2;animation:sq-angkat-satu-puluh .72s cubic-bezier(.17,.81,.34,1) both}
+@keyframes sq-angkat-satu-puluh{
+  0%{transform:translate(5.4rem,6.65rem) scale(1.12);opacity:.5}
+  28%{transform:translate(5.4rem,4rem) scale(1.12);opacity:1}
+  100%{transform:translate(0,0) scale(1);opacity:1}
+}
+}
