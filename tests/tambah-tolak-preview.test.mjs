@@ -6,7 +6,7 @@ import { ADD_SUB_CHAPTER } from "../src/data/kssr/tambahTolakTahun1.mjs";
 import { ADD_SUB_STORIES } from "../src/data/kssr/tambahTolakCeritaTahun1.mjs";
 test("all twelve admin-preview pages render their own Misi and five stops",async()=>{
   const b=await build({
-    stdin:{contents:'import React from "react"; import {renderToString} from "react-dom/server"; import { StaticRouter } from "react-router-dom/server.js"; import Page from "./src/pages/AdminAddSubPreview.jsx"; import Carry from "./src/components/StudyQuestCarryColumn.jsx"; export const renderCarry=column=>renderToString(React.createElement(Carry,{column})); export const render=path=>renderToString(React.createElement(StaticRouter,{location:path},React.createElement(Page)));',resolveDir:process.cwd()},
+    stdin:{contents:'import React from "react"; import {renderToString} from "react-dom/server"; import { StaticRouter } from "react-router-dom/server.js"; import Page from "./src/pages/AdminAddSubPreview.jsx"; import Carry from "./src/components/StudyQuestCarryColumn.jsx"; import Borrow from "./src/components/StudyQuestBorrowColumn.jsx"; export const renderBorrow=column=>renderToString(React.createElement(Borrow,{column})); export const renderCarry=column=>renderToString(React.createElement(Carry,{column})); export const render=path=>renderToString(React.createElement(StaticRouter,{location:path},React.createElement(Page)));',resolveDir:process.cwd()},
     bundle:true,write:false,platform:"node",format:"cjs",jsx:"automatic",loader:{".jpg":"dataurl",".css":"empty"},
     alias:{"@/data":"./src/data","@/assets":"./src/assets","@/components":"./src/components"},logLevel:"silent",
   });
@@ -44,6 +44,16 @@ test("all twelve admin-preview pages render their own Misi and five stops",async
   assert.ok(onesHtml.includes('data-result-sa="15"')&&!onesHtml.includes('data-carry-marker='));
   assert.ok(transferHtml.includes('data-carry-marker="1"')&&transferHtml.includes('data-result-sa="5"')&&transferHtml.includes('data-result-puluh=""'));
   assert.ok(totalHtml.includes('data-result-puluh="3"')&&totalHtml.includes('data-result-sa="5"'));
+  const borrow=mod.exports.render("/admin/content-studio/tambah-dan-tolak?misi=tolak-lagi&hentian=teroka&kad=3");
+  assert.ok(borrow.includes('data-column-borrow="start"')&&!borrow.includes('data-borrow-sa="12"'));
+  const frames=buildAddSubDemo({kind:"column",values:[42,"−",7,35]},"tolak-lagi");
+  assert.deepEqual(frames.map(f=>f.columnBorrow.phase),["start","blocked","exchange","ones","total"]);
+  assert.ok(frames[1].lead.includes("2 sa tak cukup untuk tolak 7 sa"));
+  assert.deepEqual(frames[2].groups.map(g=>g.total),[30,12]);
+  const exchanges=frames.map(f=>mod.exports.renderBorrow(f.columnBorrow));
+  assert.ok(exchanges[2].includes('data-borrow-puluh="3"')&&exchanges[2].includes('data-borrow-sa="12"')&&!exchanges[2].includes('data-borrow-result-sa="5"'));
+  assert.ok(exchanges[3].includes('data-borrow-result-sa="5"')&&exchanges[3].includes('data-borrow-result-puluh=""'));
+  assert.ok(exchanges[4].includes('data-borrow-result-sa="5"')&&exchanges[4].includes('data-borrow-result-puluh="3"'));
   const equal=mod.exports.render("/admin/content-studio/tambah-dan-tolak?misi=kenali-tambah&hentian=pengukuhan&soalan=4");
   assert.ok(equal.includes('data-question-diagram="symbol-gap"'));
   assert.ok(equal.includes("Kotak tanda belum diisi")&&equal.includes("4 + 1"));

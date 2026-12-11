@@ -102,7 +102,7 @@ export function buildAddSubDemo(visual,topicId) {
       const remainingT=t.slice(tb.length),remainingS=s.slice(sb.length);
       steps=[
         frame("Lihat bilangan asal: puluh dan sa.",[group("Puluh",ta),group("Sa",sa)]),
-        ...(needOpen?[frame("Sa tidak cukup. Buka satu ikat puluh.",[group("Puluh",t),group("Sa",s)])]:[]),
+        ...(needOpen?[frame("Sa tidak cukup. Buka satu ikat puluh.",[group("Puluh yang tinggal",t),{...group("Sa selepas ditukar",s),splitAfter:sa.length,parts:[sa.length,10]}])]:[]),
         frame("Ambil yang longgar daripada ruang sa.",[group("Puluh",t),group("Sa yang tinggal",remainingS),group("Sudah diambil",s.slice(0,sb.length))]),
         ...(tb.length?[frame("Ambil ikat yang perlu daripada ruang puluh.",[group("Puluh yang tinggal",remainingT),group("Sa yang tinggal",remainingS),group("Sudah diambil",all(t.slice(0,tb.length),s.slice(0,sb.length)))])]:[]),
         frame("Bilang puluh dan sa yang masih tinggal.",[group("Puluh yang tinggal",remainingT),group("Sa yang tinggal",remainingS)],minus(a,b,result)),

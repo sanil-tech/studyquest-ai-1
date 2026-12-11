@@ -47,7 +47,8 @@ function Tiles({step,bundleIcon}) {
       className="motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out">
       {token.value===10?<><StudyQuestBundle icon={bundleIcon} x={-13} y={-13} width={26} height={19}/>
         <text y="15" textAnchor="middle" fontSize="10" fill="#164531" fontWeight="800">10</text></>:
-        <>{unpaired&&row===0&&i>=pairs&&<circle r="13" fill="#FFE092" stroke="#6B4717"/>}
+        <>{step.columnBorrow?.phase==="exchange"&&token.id.startsWith("buka")&&<circle data-borrow-new-one="" r="12" fill="#FFE092" stroke="#A26A24"/>}
+          {unpaired&&row===0&&i>=pairs&&<circle r="13" fill="#FFE092" stroke="#6B4717"/>}
           {layout?.startsWith("pencil")?<g><rect x="-2" y="-12" width="4" height="4" rx="1" fill="#AB3F39"/>
           <path d="M-2 -8H2V8L0 12-2 8Z" fill="#FFC55E" stroke="#6A4324" strokeWidth=".65"/></g>:
           token.icon==="🎀"?<path data-object="jalur-reben" d="M-10 -4H10L7 0 10 4H-10L-7 0Z" fill="#D64570" stroke="#882347" strokeWidth="1"/>:
