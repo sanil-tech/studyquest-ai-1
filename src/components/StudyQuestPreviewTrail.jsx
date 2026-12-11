@@ -5,11 +5,11 @@ import "./studyQuestPreviewCards.css";
 
 const icons=[Flag,Compass,PencilLine,Layers,Sparkles];
 /** Studio-only navigation, visually patterned after the Number chapter's Jejak Suku. */
-export default function StudyQuestPreviewTrail({stage,onSelect,done,furthest=4}) {
-  return <nav className="sq-preview-trail" aria-label="Jejak Suku">
+export default function StudyQuestPreviewTrail({stage,onSelect,done,furthest=4,compact=false}) {
+  return <nav className="sq-preview-trail" data-compact={compact||undefined} aria-label="Jejak Suku">
     <div className="sq-preview-trail-header">
       <div><p className="sq-preview-trail-title">Jejak Suku</p>
-        <p className="sq-preview-trail-current">{done?"Misi selesai!":"Kamu di sini: "+ADD_SUB_STOPS[stage]}</p></div>
+        {(!compact||done)&&<p className="sq-preview-trail-current">{done?"Misi selesai!":"Kamu di sini: "+ADD_SUB_STOPS[stage]}</p>}</div>
       <span className="sq-preview-trail-count" aria-label={"Hentian "+(stage+1)+" daripada 5"}>{stage+1} / 5</span>
     </div>
     <ol className="sq-preview-trail-stops">

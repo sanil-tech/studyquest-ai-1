@@ -1,6 +1,6 @@
 import React,{useId,useMemo,useRef,useState} from "react";
 import {Link,useSearchParams} from "react-router-dom";
-import {ArrowLeft,ArrowRight,Compass,Flag,Footprints} from "lucide-react";
+import {ArrowLeft,ArrowRight,Compass,Flag} from "lucide-react";
 import {FRAC_CHAPTER,FRAC_SOURCES,FRAC_STOPS,figureTitle,fracNames,lessonLocation,sceneReading,square} from "@/data/kssr/pecahanTahun1.mjs";
 import portrait from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
 import toastRaster from "@/assets/images/pecahan-roti-bakar.webp";
@@ -238,20 +238,28 @@ function LessonPreview({lesson,test,stage,go,advance,done,bonus,onDone,onBonus,b
   <p className="fp-meta">Semakan guru atau ibu bapa: {lesson.evidence}</p>
   <button type="button" className={action} onClick={back}>Kembali ke peta</button>
  </>;
- if((done&&!bonus)||(bonus&&bonusDone))return <>
-  {!bonus&&<StoryArt lesson={lesson} closing/>}
-  <p className="fp-kicker">{bonus?"Cabaran pilihan":"Babak penutup"}</p>
-  <h2>{bonus?"Bonus Selesai":say.closing}</h2>
-  {!bonus&&<><VoiceText>{say.result}</VoiceText><Suku>{say.skill}</Suku></>}
-  <div className="fp-actions">{bonus?<button type="button" className={action} onClick={back}>Kembali ke peta</button>:<button type="button" className={action} onClick={onCelebrate}>Lihat sambutan</button>}</div>
+ if(bonus&&bonusDone)return <>
+  <h2>Bonus Selesai</h2>
+  <div className="fp-actions"><button type="button" className={action} onClick={back}>Kembali ke peta</button></div>
  </>;
- if(stage===0)return <>
-  <Suku>{say.greet}</Suku><StoryArt lesson={lesson}/><p className="fp-kicker">Babak Pembuka</p><h2>{lesson.scene}</h2><VoiceText>{say.story}</VoiceText><Suku>{say.challenge}</Suku>
-  <div className="fp-actions"><button className={action} type="button" onClick={()=>advance(1)}>Jom Teroka <ArrowRight size={17}/></button></div>
- </>;
+ if(done&&!bonus)return <div className="fp-story-layout">
+  <StoryArt lesson={lesson} closing/>
+  <div className="fp-story-copy">
+   <p className="fp-kicker">Misi Berjaya</p><h2>{say.closing}</h2>
+   <VoiceText>{say.result}</VoiceText><Suku>{say.skill}</Suku>
+   <div className="fp-actions"><button type="button" className={action} onClick={onCelebrate}>Lihat sambutan</button></div>
+  </div>
+ </div>;
+ if(stage===0)return <div className="fp-story-layout">
+  <StoryArt lesson={lesson}/>
+  <div className="fp-story-copy">
+   <Suku>{say.greet}</Suku><VoiceText>{say.story}</VoiceText><Suku>{say.challenge}</Suku>
+   <div className="fp-actions"><button className={action} type="button" onClick={()=>advance(1)}>Jom Teroka <ArrowRight size={17} aria-hidden="true"/></button></div>
+  </div>
+ </div>;
  if(stage===1)return <>
   <div className="fp-subline"><span>Kad Teroka {card+1} daripada {lesson.teach.length}</span></div>
-  <h2>{lesson.teach[card].title}</h2><VoiceText>Lihat rajah dan ikut Suku langkah demi langkah.</VoiceText><Demonstration key={card} item={lesson.teach[card]} previewTitle={halfComparison?"Bandingkan dua bahagian":undefined} onFinished={halfComparison?()=>setComparisonDone(true):undefined}/>
+  <h2>{lesson.teach[card].title}</h2><Demonstration key={card} item={lesson.teach[card]} previewTitle={halfComparison?"Bandingkan dua bahagian":undefined} onFinished={halfComparison?()=>setComparisonDone(true):undefined}/>
   <div className="fp-actions"><button className={button} type="button" disabled={card===0} onClick={()=>setCard(card-1)}>Kad sebelumnya</button>
    <button className={action} type="button" disabled={test&&halfComparison&&!comparisonDone} onClick={()=>card+1===lesson.teach.length?advance(2):setCard(card+1)}>{card+1===lesson.teach.length?"Pergi ke Cuba":"Kad seterusnya"} <ArrowRight size={17}/></button></div>
  </>;
@@ -282,11 +290,17 @@ function WorkArea({lesson,test,nickname,onMap,onNextMission}){
  const heading=useRef(null);
  const [celebrate,setCelebrate]=useState(false);
  const openBonus=()=>{setCelebrate(false);setBonus(true);setBonusDone(false);};
- function jump(i){setCelebrate(false);go(i);setDone(false);setBonus(false);setBonusDone(false);requestAnimationFrame(()=>heading.current?.focus({preventScroll:true}));}
+ function jump(i){setCelebrate(false);go(i);setDone(false);setBonus(false);setBonusDone(false);requestAnimationFrame(()=>{
+   const target=heading.current;
+   if(!target)return;
+   target.focus({preventScroll:true});
+   const top=target.getBoundingClientRect().top;
+   if(top<12||top>window.innerHeight-150)target.scrollIntoView({block:"start",behavior:"instant"});
+  });}
  function advance(i){furthestSet(n=>Math.max(n,i));jump(i);}
  const visible=lesson.optional?null:FRAC_STOPS;
  return <>
-  {visible&&<StudyQuestPreviewTrail stage={stage} onSelect={jump} done={done} furthest={test?furthest:4}/>}
+  {visible&&<StudyQuestPreviewTrail compact stage={stage} onSelect={jump} done={done} furthest={test?furthest:4}/>}
   <article className="fp-stage" ref={heading} tabIndex={-1} aria-label={lesson.title}>
    <LessonPreview key={stage+":"+String(bonus)} lesson={lesson} test={test} stage={stage} go={jump} advance={advance} done={done} bonus={bonus} bonusDone={bonusDone} nickname={nickname} back={onMap}
     onDone={()=>bonus?setBonusDone(true):setDone(true)} onCelebrate={()=>setCelebrate(true)}/>
@@ -305,30 +319,36 @@ export default function AdminPecahanPreview({portable=false}){
  const [params,update]=useSearchParams(), id=params.get("misi");
  const lesson=id&&FRAC_CHAPTER.some(l=>l.id===id)?lessonLocation(id):null;
  const [test,setTest]=useState(false),[nickname,name]=useState("Ari");
- const open=(id)=>update(id?{misi:id}:{});
- const nextMission=lesson?FRAC_CHAPTER[FRAC_CHAPTER.indexOf(lesson)+1]:undefined;
- return <main className="fp-page" lang="ms">
+ const open=(id)=>{update(id?{misi:id}:{});window.scrollTo(0,0);};
+ const missionNumber=lesson?FRAC_CHAPTER.indexOf(lesson)+1:0;
+ const nextMission=lesson?FRAC_CHAPTER[missionNumber]:undefined;
+ return <main className="fp-page" lang="ms" data-page={lesson?"lesson":"map"}>
   <div className="fp-shell">
-  <div className="fp-head-nav">{!portable&&<Link className={button} to="/admin/content-studio"><ArrowLeft size={17}/> Admin Studio</Link>}{lesson&&<button type="button" onClick={()=>open(null)} className={button}><Compass size={17}/> Peta Pecahan</button>}</div>
-  <header className="fp-hero">
-   <div><span className="fp-draft">Draf Semakan · Belum Terbit</span><p>Pulau Nombor · Matematik Tahun 1 · Bab 3</p><h1>Pecahan</h1><p>Ikut Suku dan terokai cara membahagikan satu benda kepada bahagian sama besar.</p></div>
-   <img src={portrait} alt="Suku Penyu"/>
-  </header>
-  <p className="fp-meta">Pratonton untuk semakan. Tiada audio, rekod murid atau ganjaran sebenar.</p>
-  {lesson?<>
-   <div className="fp-review-controls"><div><p className="fp-kicker">{lesson.optional?"Aktiviti Pilihan":lesson.track}</p><h2>{lesson.title}</h2></div>
-    <div className="fp-control-actions">{!lesson.optional&&<button className={button} aria-pressed={test} type="button" onClick={()=>setTest(!test)}>{test?"Keluar ujian aliran":"Uji aliran murid"}</button>}
-    <label>Nama contoh <input value={nickname} onChange={e=>name(e.target.value.slice(0,28))}/></label></div>
-   </div><WorkArea key={lesson.id+":"+test} lesson={lesson} test={test} nickname={nickname.trim()} onMap={()=>open(null)} onNextMission={nextMission?()=>open(nextMission.id):undefined}/>
-  </>:<section className="fp-chapters" aria-labelledby="fp-peta">
-    <h2 id="fp-peta">Peta Pecahan</h2><p>Tiga misi pendek. Mulakan dengan satu perdua.</p>
-    <ol>{FRAC_CHAPTER.map((l,i)=><li key={l.id}><button type="button" onClick={()=>open(l.id)}>
-      <span className="fp-stop-icon"><Flag size={20} aria-hidden="true"/></span>
+   <div className="fp-toolbar">
+    {lesson?<button type="button" onClick={()=>open(null)} className={button}><ArrowLeft size={16} aria-hidden="true"/> Peta Pecahan</button>:
+     !portable?<Link className={button} to="/admin/content-studio"><ArrowLeft size={16} aria-hidden="true"/> Admin Studio</Link>:null}
+    <span className="fp-draft" title="Tiada audio, rekod murid atau ganjaran sebenar">{test&&lesson?"Ujian murid":"Draf · Belum terbit"}</span>
+   </div>
+   {lesson?<header className="fp-mission-header">
+    <div><p className="fp-kicker">Pecahan · Misi {missionNumber}/{FRAC_CHAPTER.length}</p><h1>{lesson.title}</h1></div>
+    <button className={button+" fp-test-toggle"} aria-pressed={test} type="button" onClick={()=>setTest(!test)}>{test?"Keluar ujian":"Uji aliran murid"}</button>
+   </header>:<header className="fp-hero">
+    <div><p>Pulau Nombor · Matematik</p><h1>Peta Pecahan</h1><p>Ikut Suku dan bahagi satu benda kepada bahagian sama besar.</p></div>
+    <img src={portrait} alt="Suku Penyu"/>
+   </header>}
+   {lesson?<WorkArea key={lesson.id+":"+test} lesson={lesson} test={test} nickname={nickname.trim()} onMap={()=>open(null)} onNextMission={nextMission?()=>open(nextMission.id):undefined}/>:
+    <section className="fp-chapters" aria-labelledby="fp-peta">
+     <h2 id="fp-peta">Pilih misi</h2>
+     <ol>{FRAC_CHAPTER.map((l,i)=><li key={l.id}><button type="button" onClick={()=>open(l.id)}>
+      <span className="fp-stop-icon"><Flag size={19} aria-hidden="true"/></span>
       <span><small>{"Misi "+(i+1)}</small><strong>{l.title}</strong></span>
-      <Footprints size={18} aria-hidden="true"/>
-    </button></li>)}</ol>
-  </section>}
-  {!test&&<footer><details className="fp-review"><summary>Rujukan kurikulum (guru)</summary><p>Bab ini mengikuti urutan buku teks Tahun 1 dan DSKP Semakan 2017 asal. Penjajaran Edisi 3 meletakkan Wang selepas Operasi Asas untuk Tahun 1 dan Pecahan pada Tahun 2. Draf ini belum ditetapkan sebagai kandungan wajib laluan Edisi 3 Tahun 1.</p><ul>{FRAC_SOURCES.map(([label,url])=><li key={url}><a href={url} target="_blank" rel="noreferrer">{label}</a></li>)}</ul></details></footer>}
+      <ArrowRight size={17} aria-hidden="true"/>
+     </button></li>)}</ol>
+    </section>}
+   {(!test||!lesson)&&<footer className="fp-review-footer">
+    {lesson&&<details className="fp-review"><summary>Tetapan pratonton</summary><label className="fp-review-name">Nama contoh <input value={nickname} onChange={e=>name(e.target.value.slice(0,28))}/></label></details>}
+    <details className="fp-review"><summary>Rujukan kurikulum (guru)</summary><p>Bab ini mengikuti urutan buku teks Tahun 1 dan DSKP Semakan 2017 asal. Penjajaran Edisi 3 meletakkan Wang selepas Operasi Asas untuk Tahun 1 dan Pecahan pada Tahun 2. Draf ini belum ditetapkan sebagai kandungan wajib laluan Edisi 3 Tahun 1.</p><ul>{FRAC_SOURCES.map(([label,url])=><li key={url}><a href={url} target="_blank" rel="noreferrer">{label}</a></li>)}</ul></details>
+   </footer>}
   </div>
  </main>;
 }
