@@ -86,7 +86,7 @@ function JumpPath({step}) {
 
 export const DEMO_VISUAL_SETTLE_MS=550;
 
-export default function AddSubDemonstration({steps,completeVisual,bundleIcon,clipForStep,audioEnabled=false,listenOnOpen=false,onFinished}) {
+export default function AddSubDemonstration({steps,completeVisual,bundleIcon,clipForStep,audioEnabled=false,listenOnOpen=false,onFinished,pupil=false}) {
   const [index,setIndex]=useState(0);
   const [playing,setPlaying]=useState(false);
   const [engaged,setEngaged]=useState(listenOnOpen);
@@ -151,15 +151,22 @@ export default function AddSubDemonstration({steps,completeVisual,bundleIcon,cli
       {step.eq&&<p className="mt-2 rounded-lg bg-[#DBEFE0] py-2 text-center text-xl font-black tabular-nums">{step.eq}</p>}
     </div></div>
     {index===last&&!step.columnCarry&&!step.columnBorrow&&completeVisual}
-    {clip&&<div className="mt-2 text-sm" data-demo-audio-step={index+1}>
-      <audio ref={media} key={clipKey} data-leda-review-player="" preload="auto" controls
+    {clip&&(!pupil||audioEnabled)&&<div className={pupil?"empty:hidden":"mt-2 text-sm"} data-demo-audio-step={index+1}>
+      <audio ref={media} key={clipKey} data-leda-review-player="" preload={audioEnabled?"auto":"none"} controls={!pupil} hidden={pupil} aria-hidden={pupil||undefined}
         className="block w-full max-w-xs" aria-label={"Dengar langkah "+(index+1)+" · Leda"} src={clip.url}
         onEnded={ended} onError={()=>setFailedKey(clipKey)} onPlay={e=>{
           const target=e.currentTarget;
           target.closest("main")?.querySelectorAll("audio[data-leda-review-player]").forEach(a=>{if(a!==target)a.pause();});
           window.speechSynthesis?.cancel();
         }}/>
-      {failedKey===clipKey&&<p role="status" className="mt-1 text-xs">Audio tidak dimainkan secara automatik. Tekan main atau ikut rajah.</p>}
+      {failedKey===clipKey&&(pupil
+        ? <button type="button" className={stepButton+" mt-2 text-sm"} onClick={()=>{
+          const player=media.current;
+          if(!player)return;
+          player.currentTime=0;
+          void player.play().then(()=>setFailedKey("")).catch(()=>setFailedKey(clipKey));
+        }}>Dengar langkah ini</button>
+        : <p role="status" className="mt-1 text-xs">Audio tidak dimainkan secara automatik. Tekan main atau ikut rajah.</p>)}
     </div>}
     <div className="mt-3 flex flex-wrap gap-2">
       <button type="button" className={playButton}

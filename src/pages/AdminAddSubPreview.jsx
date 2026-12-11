@@ -7,7 +7,7 @@ import {tolakLagiLedaSample} from "@/data/kssr/tambahTolakLedaPreview.mjs";
 import {sukuGreeting} from "@/lib/sukuMissionCopy.mjs";
 import React, { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronDown, ClipboardList, Volume2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronDown, ClipboardList, Volume2, VolumeX } from "lucide-react";
 import { ADD_SUB_CHAPTER, ADD_SUB_PROJECTS, ADD_SUB_SOURCES, ADD_SUB_STOPS } from "@/data/kssr/tambahTolakTahun1.mjs";
 import StudyQuestQuestionDiagram from "@/components/StudyQuestQuestionDiagram.jsx";
 import {buildQuestionDiagram} from "@/data/kssr/tambahTolakRajahSoalan.mjs";
@@ -143,7 +143,7 @@ function Visual({visual,question=false}) {
   return body?<figure className="my-4">{body}</figure>:null;
 }
 
-function Question({question,onCorrect,showAfterCorrect,topicId,narrationSlot,autoLeda}) {
+function Question({question,onCorrect,showAfterCorrect,topicId,narrationSlot,autoLeda,pupil=false}) {
   const [replay,setReplay]=useState(false);
   const [answer,setAnswer]=useState("");
   const done=answer===question.answer;
@@ -159,7 +159,7 @@ function Question({question,onCorrect,showAfterCorrect,topicId,narrationSlot,aut
   return <div>
     <h3 className="text-xl font-extrabold leading-snug text-[#163D2B] sm:text-2xl">{question.stem}</h3>
     <StudyQuestQuestionDiagram diagram={buildQuestionDiagram(question,topicId)} confirmedAnswer={done?answer:undefined} answerKind={choiceType==="text"?"operation":choiceType}/>
-    {promptClip&&<StudyQuestLedaNotePlayer key={promptClip.url} clip={promptClip} label="Soalan dan pilihan" auto={autoLeda&&!answer}/>}
+    {promptClip&&(!pupil||!answer)&&<StudyQuestLedaNotePlayer pupil={pupil} enabled={autoLeda} key={promptClip.url} clip={promptClip} label="Soalan dan pilihan" auto={autoLeda&&!answer}/>}
     <fieldset className="mt-4 min-w-0">
       <legend className="mb-2 text-base font-black text-[#214F36]">{instruction}</legend>
       <div className={"grid gap-2 "+(compact?"grid-cols-3":"grid-cols-1 lg:grid-cols-3")}>{question.choices.map(choice=>
@@ -170,7 +170,7 @@ function Question({question,onCorrect,showAfterCorrect,topicId,narrationSlot,aut
     <p aria-live="polite" className={answer?"mt-2 text-base leading-relaxed":""}>
       {done?<span className="font-bold text-[#1C6342]">Betul. {question.feedback}</span>:answer?<span className="text-[#744C13]">Cuba lagi. {question.hint}</span>:null}
     </p>
-    {feedbackClip&&<StudyQuestLedaNotePlayer key={feedbackClip.url} clip={feedbackClip} label={done?"Maklum balas":"Petunjuk"} auto={autoLeda}/>}
+    {feedbackClip&&(!pupil||!replay)&&<StudyQuestLedaNotePlayer pupil={pupil} enabled={autoLeda} key={feedbackClip.url} clip={feedbackClip} label={done?"Maklum balas":"Petunjuk"} auto={autoLeda}/>}
     {done&&showAfterCorrect&&<button type="button" className={btn+" mt-2"} aria-expanded={replay} onClick={()=>setReplay(v=>!v)}>{replay?"Tutup cara kira":"Lihat cara kira"}</button>}
     {done&&replay&&showAfterCorrect}
   </div>;
@@ -178,7 +178,7 @@ function Question({question,onCorrect,showAfterCorrect,topicId,narrationSlot,aut
 
 function StoryArt({media,alt,closing=false,onReady}) {
   const src=closing?media?.closing:media?.opening;
-  return src?<img className="block aspect-[2/1] w-full bg-[#DFE9DD] object-cover object-center" src={src} alt={alt} decoding="async" onLoad={onReady}/>:null;
+  return src?<img className="block aspect-[2/1] w-full bg-[#DFE9DD] object-cover object-center" src={src} alt={alt} decoding="async" onLoad={onReady} onError={onReady}/>:null;
 }
 
 function downloadDraft() {
@@ -264,7 +264,11 @@ function AddSubPreviewContent({student}) {
   const [audioMessage,setAudioMessage]=useState("");
   const [memoryAudio,setMemoryAudio]=useState(false);
   const [sampleNickname,setSampleNickname]=useState(()=>live?student.nickname:"Nisa");
-  const [autoLeda,setAutoLeda]=useState(live);
+  const [autoLeda,setAutoLeda]=useState(testFlow);
+  function toggleVoice(){
+    window.speechSynthesis?.cancel();
+    setAutoLeda(!autoLeda);
+  }
   const [answers,setAnswers]=useState(()=>live?saved?.answers??[]:[]);
   const [picked,setPicked]=useState("");
   const [reward,setReward]=useState(null);
@@ -372,20 +376,27 @@ function AddSubPreviewContent({student}) {
             onClick={()=>start(item.id)} className={btn+" w-full justify-start text-left "+(topic.id===item.id?"!bg-[#E1F0E3]":"")}>{n+1}. {item.title}</button></li>)}</ol>
         </aside>}
         <section className={surface+" min-w-0 space-y-4 p-4 sm:p-6"}>
-          <div><p className="text-xs font-bold uppercase tracking-wider text-[#4F715F]">Misi {i+1} · {topic.place}</p>
+          <div>
+            {testFlow&&<div className="mb-3 flex">
+              <button type="button" className={btn+(autoLeda?" !bg-[#EAF5E9]":"")} aria-label="Suara Suku" aria-pressed={autoLeda}
+                onClick={toggleVoice}>
+                {autoLeda?<Volume2 className="size-4" aria-hidden="true"/>:<VolumeX className="size-4" aria-hidden="true"/>}
+                Suara Suku: {autoLeda?"Hidup":"Mati"}
+              </button>
+            </div>}
+            <p className="text-xs font-bold uppercase tracking-wider text-[#4F715F]">Misi {i+1} · {topic.place}</p>
             <h2 className="mt-1 font-heading text-2xl font-black">{topic.title}</h2></div>
           <StudyQuestPreviewTrail stage={stage} furthest={furthest} onSelect={go} done={stage===4&&complete&&!bonus}/>
-          <div className="flex flex-wrap items-center gap-2 text-sm">
-            <button type="button" className={btn} aria-pressed={autoLeda}
-              onClick={()=>{window.speechSynthesis?.cancel();setAutoLeda(v=>!v);}}>
-              {live?"Suara Suku":"Audio Leda automatik"}: {autoLeda?"Hidup":"Mati"}
+          {!testFlow&&<div className="flex flex-wrap items-center gap-2 text-sm">
+            <button type="button" className={btn} aria-pressed={autoLeda} onClick={toggleVoice}>
+              Audio Leda automatik: {autoLeda?"Hidup":"Mati"}
             </button>
-            {!live&&<span className="text-[#42604E]">{audioCount} bacaan nota dan latihan.</span>}
-          </div>
-          {ledaClip?<><StudyQuestLedaNotePlayer key={ledaClip.url} clip={ledaClip} label={mainEnding?"Misi Berjaya":"Sapaan dan misi"} auto={autoLeda&&readyForStory}/>
-            <details className="text-sm"><summary className="cursor-pointer font-bold">Lihat skrip bacaan</summary><p>{ledaClip.script}</p></details></>:noteClip?
-            <StudyQuestLedaNotePlayer key={noteClip.url} clip={noteClip} label={stage===1?"Penerangan Teroka":flip?"Jawapan Kad Ingat":"Soalan Kad Ingat"} auto={autoLeda}/>:
-            noteLedaClip(topic.id,activeQuestionSlot)?null:
+            <span className="text-[#42604E]">{audioCount} bacaan nota dan latihan.</span>
+          </div>}
+          {ledaClip?<><StudyQuestLedaNotePlayer key={ledaClip.url} pupil={testFlow} enabled={autoLeda} ready={readyForStory} repeat={false} clip={ledaClip} label={mainEnding?"Misi Berjaya":"Sapaan dan misi"} auto={autoLeda&&readyForStory}/>
+            {!testFlow&&<details className="text-sm"><summary className="cursor-pointer font-bold">Lihat skrip bacaan</summary><p>{ledaClip.script}</p></details>}</>:noteClip?
+            <StudyQuestLedaNotePlayer key={noteClip.url} pupil={testFlow} enabled={autoLeda} clip={noteClip} label={stage===1?"Penerangan Teroka":flip?"Jawapan Kad Ingat":"Soalan Kad Ingat"} auto={autoLeda}/>:
+            (testFlow||noteLedaClip(topic.id,activeQuestionSlot))?null:
             <button type="button" className={btn} onClick={event=>{
               event.currentTarget.closest("main")?.querySelectorAll("audio[data-leda-review-player]").forEach(player=>player.pause());
               if(stage===3)setMemoryAudio(true);readNote(script,setAudioMessage);
@@ -417,12 +428,12 @@ function AddSubPreviewContent({student}) {
           {stage===1&&<div>
             <p className="mb-2 text-sm font-bold">Kad Teroka {example+1}/{topic.worked.length}</p>
             {example===0&&<p className="mb-3 rounded-xl bg-[#EEF6EB] px-3 py-2 text-sm font-bold text-[#245C40]">{story.bridge}</p>}
-            <h3 className="text-xl font-black">{row.title}</h3><p className="mt-2 leading-relaxed">{demo?"Lihat rajah. Tekan Langkah seterusnya untuk ikut satu demi satu.":row.say}</p>{demo?<AddSubDemonstration key={topic.id+example} steps={demo} clipForStep={step=>getAddSubDemoVoice(topic.id,"teroka-"+(example+1),step)} audioEnabled={autoLeda} bundleIcon={row.visual.icon||(topic.id==="tambah-lagi"?"🌰":topic.id==="tolak-lagi"?"🎀":"✏️")} completeVisual={row.visual.kind==="column"?<Visual visual={row.visual}/>:null}/>:<Visual visual={row.visual}/>}
+            <h3 className="text-xl font-black">{row.title}</h3><p className="mt-2 leading-relaxed">{demo?"Lihat rajah. Tekan Langkah seterusnya untuk ikut satu demi satu.":row.say}</p>{demo?<AddSubDemonstration pupil={testFlow} key={topic.id+example} steps={demo} clipForStep={step=>getAddSubDemoVoice(topic.id,"teroka-"+(example+1),step)} audioEnabled={autoLeda} bundleIcon={row.visual.icon||(topic.id==="tambah-lagi"?"🌰":topic.id==="tolak-lagi"?"🎀":"✏️")} completeVisual={row.visual.kind==="column"?<Visual visual={row.visual}/>:null}/>:<Visual visual={row.visual}/>}
             <div className="mt-3 flex gap-2"><button type="button" className={btn} disabled={example===0} onClick={()=>setExample(n=>n-1)}>Kad sebelumnya</button>
               <button type="button" className={strong} onClick={()=>example+1<topic.worked.length?setExample(n=>n+1):go(2,true)}>{example+1<topic.worked.length?"Kad seterusnya":"Pergi ke Cuba"}</button></div>
           </div>}
-          {stage===2&&<Question key={topic.id+"-practice"} question={topic.practice} topicId={topic.id} narrationSlot="cuba" autoLeda={autoLeda} onCorrect={()=>setCubaCorrect(true)}
-            showAfterCorrect={practiceDemo?<AddSubDemonstration steps={practiceDemo} clipForStep={step=>getAddSubDemoVoice(topic.id,"cuba",step)} audioEnabled={autoLeda} listenOnOpen bundleIcon={topic.practice.proof?.show?.icon}/>:null}/>}
+          {stage===2&&<Question key={topic.id+"-practice"} question={topic.practice} pupil={testFlow} topicId={topic.id} narrationSlot="cuba" autoLeda={autoLeda} onCorrect={()=>setCubaCorrect(true)}
+            showAfterCorrect={practiceDemo?<AddSubDemonstration pupil={testFlow} steps={practiceDemo} clipForStep={step=>getAddSubDemoVoice(topic.id,"cuba",step)} audioEnabled={autoLeda} listenOnOpen bundleIcon={topic.practice.proof?.show?.icon}/>:null}/>}
           {stage===3&&<StudyQuestMemoryCard card={memory} count={memoryCards.length} index={card} flipped={flip} requireAnswer={testFlow}
             onFlip={()=>{if(flip)window.speechSynthesis?.cancel();else if(memoryAudio&&!noteLedaClip(topic.id,"ingat-"+(card+1)+"-jawapan"))readNote(memory.back,setAudioMessage);setFlip(!flip);}}
             onBack={()=>{setFlip(false);setCard(v=>Math.max(0,v-1));}}
@@ -431,7 +442,7 @@ function AddSubPreviewContent({student}) {
             visual={memory.visual===memory.given?null:<Visual visual={memory.visual}/>}/>}
           {stage===4&&(!complete?<div>
             <p className="mb-2 text-sm font-bold">{bonus?"Bonus pilihan":"Soalan teras"} {quiz+1}/5</p>
-            <Question key={topic.id+"-"+bonus+"-"+quiz} question={activeQ} topicId={topic.id} narrationSlot={activeQuestionSlot} autoLeda={autoLeda} onCorrect={choice=>{setPicked(choice);setCorrect(true);}}/>
+            <Question key={topic.id+"-"+bonus+"-"+quiz} question={activeQ} pupil={testFlow} topicId={topic.id} narrationSlot={activeQuestionSlot} autoLeda={autoLeda} onCorrect={choice=>{setPicked(choice);setCorrect(true);}}/>
             <button type="button" disabled={!correct||busy} className={strong+" mt-2"} onClick={nextQuestion}>
               {busy?"Menyimpan…":quiz===4?"Selesaikan":"Soalan seterusnya"}<ArrowRight aria-hidden="true" className="size-4" /></button>
           </div>:<article className="overflow-hidden rounded-3xl border border-[#D4E7D6] bg-[#E7F5E7]">
