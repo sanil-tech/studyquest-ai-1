@@ -34,3 +34,16 @@ test("all worked visuals are covered and prompt blanks never reveal the answer",
  }
  assert.deepEqual(teachingCountSequence({kind:"equation-prompt",values:[25,"−",9]}).map(t=>t.number),[25,9]);
 });
+
+import {audioCountCueAt} from "../src/data/kssr/tambahTolakLedaCuePoints.mjs";
+test("strawberry highlights follow the five spoken word onsets, not time since opening the card",()=>{
+ const points=teachingCountSequence({kind:"groups",values:[3,2]});
+ const cue=(time,status="playing")=>audioCountCueAt("kenali-tambah:teroka-1",points,{time,status,duration:14.36});
+ assert.deepEqual(cue(5),{tick:-1,shown:false});
+ for(const [i,mark] of [5.64,7,8.28,12.36,13.4].entries()){
+  assert.deepEqual(cue(mark+.1),{tick:i,shown:true});
+  assert.deepEqual(cue(mark+.1,"paused"),{tick:i,shown:true});
+ }
+ assert.deepEqual(cue(10),{tick:2,shown:false});
+ assert.deepEqual(cue(14.36,"ended"),{tick:5,shown:false});
+});
