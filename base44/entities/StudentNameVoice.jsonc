@@ -1,0 +1,13 @@
+{
+  "name": "StudentNameVoice",
+  "type": "object",
+  "description": "Private single pronunciation cache; server-side access only.",
+  "properties": {
+    "student_id": { "type": "string" },
+    "nickname_digest": { "type": "string" },
+    "audio_b64": { "type": "string", "maxLength": 240000 },
+    "retry_after": { "type": "number" }
+  },
+  "required": ["student_id", "nickname_digest"],
+  "rls": { "read": false, "create": false, "update": false, "delete": false }
+}

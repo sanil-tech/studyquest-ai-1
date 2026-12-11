@@ -1,6 +1,7 @@
 import React, { useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
+import { prepareStudentNameVoice } from "@/lib/studentNameVoice";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -69,6 +70,7 @@ export default function AddChildModal({ open, onOpenChange, onChildAdded, firstC
       const data = res?.data ?? res;
       const saved = childSetupReceipt(data, values);
       if (!saved) throw new Error(data?.error || "Profil, pautan penjaga dan PIN Murid belum disahkan.");
+      void prepareStudentNameVoice(saved.id);
       setStudent(saved);
       setForm(blank());
       setStage("success");

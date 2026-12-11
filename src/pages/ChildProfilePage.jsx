@@ -3,6 +3,7 @@ import StudentPortrait from "@/components/avatar/StudentPortrait";
 // src/pages/ChildProfilePage.jsx
 import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
+import { prepareStudentNameVoice } from "@/lib/studentNameVoice";
 import { Link, useLocation, useParams, useNavigate } from "react-router-dom";
 import {
   ArrowLeft, Key, Sparkles, Check, Loader2, ArrowUpRight, X, BookOpen, ChevronDown, Coins, GraduationCap
@@ -192,6 +193,7 @@ export default function ChildProfilePage() {
       }
 
       if (resPayload?.user) {
+        void prepareStudentNameVoice(targetId);
         setChildUser(resPayload.user);
         syncFormDataFromUser(resPayload.user);
         const cachedChildren = JSON.parse(localStorage.getItem("cached_children") || "{}");
