@@ -89,7 +89,7 @@ export function buildAddSubDemo(visual,topicId) {
           "Lihat nombor dalam lajur Puluh dan Sa. Kita mula dengan Sa.",
           (a%10)+" + "+(b%10)+" = "+saTotal+" sa. Tunjuk "+saTotal+" di lajur Sa dahulu.",
           "Tukar 10 sa menjadi 1 puluh. Bawa 1 ke atas "+(puluhA?"angka "+puluhA+" di lajur Puluh":"lajur Puluh")+". Tulis "+saDigit+" di bawah lajur Sa.",
-          "Tambah di lajur Puluh: "+[puluhA,puluhB,carry].filter(Boolean).join(" + ")+" = "+puluhTotal+" puluh.",
+          "Tambah di lajur Puluh: "+[puluhA,puluhB,carry].filter(Boolean).map(n=>n+" puluh").join(" tambah ")+" bersamaan "+puluhTotal+" puluh.",
           puluhTotal+" puluh dan "+saDigit+" sa menjadi "+result+".",
         ];
         steps=steps.map((step,i)=>({...step,lead:callouts[i],

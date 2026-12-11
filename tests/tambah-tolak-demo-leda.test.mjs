@@ -14,6 +14,7 @@ test("every demonstration frame has a matching recording, including practice rep
    urls.add(clip.url);
  }
  assert.equal(demoLedaCoverage(),120);
+ assert.match(getAddSubDemoVoice("tambah-lagi","teroka-3",3).script,/dua puluh tambah satu puluh bersamaan tiga puluh/);
  assert.equal(urls.size,78);
  const first=getAddSubDemoVoice("tolak-lagi","cuba",0);
  assert.match(first.script,/lima puluh dan tiga sa/);
