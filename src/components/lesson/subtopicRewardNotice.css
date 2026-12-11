@@ -38,3 +38,25 @@
   from { opacity: 0; transform: translateY(7px) scale(.90); }
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
+
+/* A short, readable sequence for Tahun 1: the receipt stays after motion finishes. */
+@media (prefers-reduced-motion:no-preference) {
+  .sq-celebrate[data-motion=yes][data-pace=add-sub] .sq-celebrate-coins i{
+    animation:sq-coins .84s calc(.22s + var(--sq-i) * .11s) ease-in both;
+  }
+  .sq-celebrate[data-motion=yes][data-pace=add-sub] .sq-celebrate-meter span{
+    animation:sq-meter .85s .78s ease-out both;
+  }
+  .sq-celebrate[data-motion=yes][data-pace=add-sub] .sq-celebrate-shell{
+    animation:sq-egg-wiggle .92s .68s ease-out both;
+  }
+  .sq-celebrate[data-motion=yes][data-pace=add-sub] [data-hatch=yes] .sq-celebrate-shell{
+    animation:sq-hatch 1.12s .38s ease-in-out both;
+  }
+  .sq-celebrate[data-motion=yes][data-pace=add-sub] [data-hatch=yes] .sq-celebrate-numerix{
+    animation:sq-rise .68s 1.43s cubic-bezier(.14,.62,.33,1.15) both;
+  }
+  .sq-celebrate[data-motion=yes][data-pace=add-sub] .sq-celebrate-badge-art{
+    animation:sq-badge-arrive .62s 1.55s ease-out both;
+  }
+}

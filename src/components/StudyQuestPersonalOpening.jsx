@@ -3,7 +3,7 @@ import StudyQuestLedaNotePlayer from "./StudyQuestLedaNotePlayer";
 import {joinLedaSamples,monoWav} from "@/lib/composeStudentNameVoice.mjs";
 import {ledaNameSlots} from "@/data/kssr/tambahTolakLedaNameSlots.mjs";
 
-export default function StudyQuestPersonalOpening({clip,studentId,mission,part="opening",enabled,ready}){
+export default function StudyQuestPersonalOpening({clip,studentId,mission,part="opening",enabled,ready,onClock,onBlocked}){
   const [selection,setSelection]=useState(null);
   useEffect(()=>{
     if(!enabled||!ready)return;
@@ -43,5 +43,5 @@ export default function StudyQuestPersonalOpening({clip,studentId,mission,part="
   },[clip,enabled,ready,mission,part,studentId]);
   if(!selection)return null;
   return <StudyQuestLedaNotePlayer pupil enabled={enabled} ready={ready} repeat={false}
-    clip={selection} auto={enabled&&ready} label={part==="closing"?"Misi Berjaya":"Sapaan dan misi"}/>;
+    clip={selection} onClock={onClock} onBlocked={onBlocked} auto={enabled&&ready} label={part==="closing"?"Misi Berjaya":"Sapaan dan misi"}/>;
 }

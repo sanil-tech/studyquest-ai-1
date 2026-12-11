@@ -42,20 +42,21 @@ function useRewardSound(receipt,hatch,enabled){
     };
   },[id,hatch,enabled]);
 }
-function CoinBalance({receipt,motion}) {
+function CoinBalance({receipt,motion,pace}) {
   const [value,setValue]=useState(motion?receipt.coinsBefore:receipt.coinsAfter);
   useEffect(()=>{
     if(!motion)return;
     let tick, start;
     const count=now=>{
       start??=now;
-      const ratio=Math.min(1,Math.max(0,(now-start-470)/620));
+      const [delay,span]=pace==="add-sub"?[560,820]:[470,620];
+      const ratio=Math.min(1,Math.max(0,(now-start-delay)/span));
       setValue(Math.round(receipt.coinsBefore+(receipt.coinsAfter-receipt.coinsBefore)*ratio));
       if(ratio<1)tick=requestAnimationFrame(count);
     };
     tick=requestAnimationFrame(count);
     return ()=>cancelAnimationFrame(tick);
-  },[receipt,motion]);
+  },[receipt,motion,pace]);
   return <><strong aria-hidden="true">{value}</strong><span className="sr-only">{receipt.coinsAfter}</span></>;
 }
 const creatureForReceipt = (receipt) => receipt?.companionScene === "skyler-bundar" ? "atlas" : "mat";
@@ -87,7 +88,7 @@ function Companion({receipt,motion}) {
 function MapAction({onMap}) {
   return onMap?<button type="button" onClick={onMap} className="min-h-11 inline-flex items-center gap-2 rounded-xl bg-teal-900 px-4 py-2 font-bold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"><ArrowLeft size={18} aria-hidden="true"/>Kembali ke peta</button>:null;
 }
-function NewAward({reward,onMap,receipt,audioEnabled}) {
+function NewAward({reward,onMap,receipt,audioEnabled,pace}) {
   const core=reward.xp>0;
   const title=useRef(null);
   const newBadges=core?missionCelebrationBadges(receipt):[];
@@ -105,7 +106,7 @@ function NewAward({reward,onMap,receipt,audioEnabled}) {
       <p role="status" className="flex items-center gap-2"><Coins size={20} aria-hidden="true"/>Laluan Rahsia selesai! +{reward.coins} syiling{receipt?" · Baki "+receipt.coinsAfter:""}</p>
       <MapAction onMap={onMap}/>
     </div>;
-  return <section className="sq-celebrate" aria-label="Sambutan Misi Berjaya" data-motion={motion?"yes":"no"}>
+  return <section className="sq-celebrate" aria-label="Sambutan Misi Berjaya" data-motion={motion?"yes":"no"} data-pace={pace}>
     <div className="sq-celebrate-heading">
       <img src={suku} alt="Suku Penyu" width="64" height="64"/>
       <div>
@@ -117,7 +118,7 @@ function NewAward({reward,onMap,receipt,audioEnabled}) {
     <div className="sq-celebrate-stats" role="status" aria-label={`Ganjaran disimpan: ${reward.coins} syiling dan ${reward.xp} XP`}>
       <div className="sq-celebrate-chip sq-celebrate-coins">
         <Coins size={22} aria-hidden="true"/><div><strong>+{reward.coins} syiling</strong>
-        {receipt&&<p className="text-sm">Baki: <CoinBalance receipt={receipt} motion={motion}/></p>}</div>
+        {receipt&&<p className="text-sm">Baki: <CoinBalance receipt={receipt} motion={motion} pace={pace}/></p>}</div>
         {motion&&Array.from({length:Math.min(reward.coins,5)},(_,i)=><i aria-hidden="true" key={i} style={{"--sq-i":i,"--sq-x":((i-2)*20)+"px"}}/>)}
       </div>
       <div className="sq-celebrate-chip"><Sparkles size={22} aria-hidden="true"/><strong>+{reward.xp} XP</strong></div>
@@ -149,11 +150,11 @@ function NewAward({reward,onMap,receipt,audioEnabled}) {
   </section>;
 }
 
-export default function SubtopicRewardNotice({reward,onMap,audioEnabled=false}) {
+export default function SubtopicRewardNotice({reward,onMap,audioEnabled=false,pace}) {
   if(!reward)return null;
   if(reward.status==="awarded"){
     const receipt=rewardPresentation(reward);
-    return <NewAward key={receipt?.receipt||String(reward.xp>0)} reward={reward} receipt={receipt} onMap={onMap} audioEnabled={audioEnabled}/>;
+    return <NewAward key={receipt?.receipt||String(reward.xp>0)} reward={reward} receipt={receipt} onMap={onMap} audioEnabled={audioEnabled} pace={pace}/>;
   }
   const message=reward.status==="pending_review"?"Kemajuan disimpan. Ganjaran masih dalam semakan.":
     ["already_completed","already_claimed"].includes(reward.status)?"Sudah selesai. Tiada ganjaran pendua.":"";
