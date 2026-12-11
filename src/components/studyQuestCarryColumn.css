@@ -7,3 +7,8 @@
   100%{transform:translate(0,0) scale(1);opacity:1}
 }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-column-borrow="exchange"] .sq-borrow-arrow { animation: sq-borrow-across .7s ease-out 2 alternate; }
+  @keyframes sq-borrow-across { from { transform: translateX(-.2rem); } to { transform: translateX(.2rem); } }
+}

@@ -107,6 +107,22 @@ export function buildAddSubDemo(visual,topicId) {
         ...(tb.length?[frame("Ambil ikat yang perlu daripada ruang puluh.",[group("Puluh yang tinggal",remainingT),group("Sa yang tinggal",remainingS),group("Sudah diambil",all(t.slice(0,tb.length),s.slice(0,sb.length)))])]:[]),
         frame("Bilang puluh dan sa yang masih tinggal.",[group("Puluh yang tinggal",remainingT),group("Sa yang tinggal",remainingS)],minus(a,b,result)),
       ];
+      if(needOpen&&a<100&&b<100){
+        const originalPuluh=ta.length, originalSa=sa.length, subtractPuluh=tb.length, subtractSa=sb.length;
+        const newPuluh=t.length, newSa=s.length, resultPuluh=remainingT.length, resultSa=remainingS.length;
+        steps.splice(1,0,frame("Dua nombor di lajur Sa belum boleh ditolak.",[group("Ikat puluh",ta),group("Jalur longgar",sa)]));
+        const phases=["start","blocked","exchange","ones",...(subtractPuluh?["tens"]:[]),"total"];
+        const leads=[
+          "Ada "+originalPuluh+" puluh dan "+originalSa+" sa. Mula di rumah Sa.",
+          originalSa+" sa tak cukup untuk tolak "+subtractSa+" sa. Apa yang boleh kita buat?",
+          "Ambil 1 daripada "+originalPuluh+" puluh. Tinggal "+newPuluh+" puluh. Tukar 1 puluh itu kepada 10 sa. Jadi 10 + "+originalSa+" = "+newSa+" sa.",
+          "Sekarang "+newSa+" sa cukup. Tolak "+subtractSa+" sa. Tinggal "+resultSa+" sa.",
+          ...(subtractPuluh?["Di rumah Puluh, "+newPuluh+" tolak "+subtractPuluh+" tinggal "+resultPuluh+" puluh."]:[]),
+          "Tinggal "+resultPuluh+" puluh dan "+resultSa+" sa. Jawapannya "+result+".",
+        ];
+        steps=steps.map((step,i)=>({...step,lead:leads[i],
+          columnBorrow:{phase:phases[i],originalPuluh,originalSa,subtractPuluh,subtractSa,newPuluh,newSa,resultPuluh,resultSa}}));
+      }
     }
   }
   return steps?.length>1?steps:null;
