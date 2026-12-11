@@ -1,5 +1,5 @@
-import React, { useEffect, useRef, useState } from "react";
-import { ArrowLeft, Coins, Sparkles, Star } from "lucide-react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { ArrowLeft, Coins, Sparkles } from "lucide-react";
 import BadgeArtwork, { hasBadgeArtwork } from "@/components/student/BadgeArtwork";
 import SkylerStoryCard from "@/components/student/SkylerStoryCard";
 import suku from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
@@ -10,6 +10,7 @@ import {waitForRewardSound} from "@/lib/subtopicRewardSound.mjs";
 import coinSound from "@/assets/audio/studyquest-syiling-ting.wav";
 import hatchSound from "@/assets/audio/studyquest-numerix-menetas.wav";
 import { missionCelebrationBadges } from "@/lib/achievements";
+import {REWARD_TRANSFER_TIMING,STUDENT_REWARD_ART} from "@/lib/studentRewardArt.mjs";
 import "./subtopicRewardNotice.css";
 
 const seen=new Set(), playedSounds=new Set();
@@ -24,7 +25,7 @@ function useRewardSound(receipt,hatch,enabled,pace){
     const voiceBusy=()=>["loading","playing"].includes(getTeacherVoiceState().status);
     const cancel=waitForRewardSound({
       busy:()=>document.hidden||voiceBusy()||activeMedia(),
-      quietFor:pace==="adventure"?840:500,
+      quietFor:pace==="adventure"?REWARD_TRANSFER_TIMING.firstCoinMs+REWARD_TRANSFER_TIMING.coinFallMs:500,
       play:()=>{
         playedSounds.add(id);
         if(playedSounds.size>256)playedSounds.delete(playedSounds.values().next().value);
@@ -50,7 +51,7 @@ function CoinBalance({receipt,motion,pace}) {
     let tick, start;
     const count=now=>{
       start??=now;
-      const [delay,span]=pace==="adventure"?[710,640]:pace==="add-sub"?[560,820]:[470,620];
+      const [delay,span]=pace==="adventure"?[REWARD_TRANSFER_TIMING.firstCoinMs+REWARD_TRANSFER_TIMING.coinFallMs,420]:pace==="add-sub"?[560,820]:[470,620];
       const ratio=Math.min(1,Math.max(0,(now-start-delay)/span));
       setValue(Math.round(receipt.coinsBefore+(receipt.coinsAfter-receipt.coinsBefore)*ratio));
       if(ratio<1)tick=requestAnimationFrame(count);
@@ -61,15 +62,22 @@ function CoinBalance({receipt,motion,pace}) {
   return <><strong aria-hidden="true">{value}</strong><span className="sr-only">{receipt.coinsAfter}</span></>;
 }
 const creatureForReceipt = (receipt) => receipt?.companionScene === "skyler-bundar" ? "atlas" : "mat";
-function Companion({receipt,motion}) {
+function Companion({receipt,motion,pace,egg}) {
   const {xpBefore,xpAfter}=receipt;
   const creatureId=creatureForReceipt(receipt);
   const companionName=getCreatureById(creatureId).name;
   const before=getCreatureStageProgress(creatureId,xpBefore), after=getCreatureStageProgress(creatureId,xpAfter);
   const hatch=before.currentStage.stage===1&&after.currentStage.stage>=2;
   const goal=after.nextStage?.xpRequired;
+  const transfer=motion&&pace==="adventure";
+  const [displayXp,setDisplayXp]=useState(()=>transfer?xpBefore:xpAfter);
+  useEffect(()=>{
+    if(!transfer)return;
+    const timer=window.setTimeout(()=>setDisplayXp(xpAfter),REWARD_TRANSFER_TIMING.eggUpdateMs);
+    return ()=>window.clearTimeout(timer);
+  },[transfer,xpAfter]);
   return <div className="sq-celebrate-companion" data-hatch={hatch?"yes":undefined}>
-    <div aria-hidden="true" className="sq-celebrate-egg">
+    <div ref={egg} aria-hidden="true" className="sq-celebrate-egg">
       {(after.currentStage.stage===1||hatch&&motion)&&<svg className="sq-celebrate-shell" viewBox="0 0 64 64">
         <path d="M32 5C20 5 12 26 12 42c0 12 8 17 20 17s20-5 20-17C52 26 44 5 32 5Z" fill="#fef4c9" stroke="#a15f30" strokeWidth="2.5"/>
         <path d="M19 34q13 13 27 0" fill="none" stroke="#319484" strokeWidth="3" strokeLinecap="round"/>
@@ -79,7 +87,10 @@ function Companion({receipt,motion}) {
     </div>
     <div className="min-w-0 flex-1">
       <p className="font-extrabold">{hatch?companionName+" menetas!":after.currentStage.stage===1?"Telur "+companionName:companionName+" · "+after.currentStage.name}</p>
-      <p className="text-sm font-semibold">{goal==null?xpAfter+" XP":xpAfter+" / "+goal+" XP"}</p>
+      <p className="text-sm font-semibold">
+        <span aria-hidden="true">{goal==null?displayXp+" XP":displayXp+" / "+goal+" XP"}</span>
+        <span className="sr-only">{goal==null?xpAfter+" XP":xpAfter+" daripada "+goal+" XP"}</span>
+      </p>
       {goal!=null&&<div role="progressbar" aria-label={`Kemajuan ${companionName} ke tahap seterusnya`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={after.percent} className="sq-celebrate-meter">
         <span style={{"--sq-from":(hatch?0:before.percent)+"%","--sq-to":after.percent+"%"}}/>
       </div>}
@@ -105,9 +116,29 @@ function AdventureConfetti() {
   return <span className="sq-celebrate-confetti" aria-hidden="true">{shapes}</span>;
 }
 
+function AdventureXpFlight({card,source,egg}) {
+  const [path,setPath]=useState(null);
+  useLayoutEffect(()=>{
+    if(!card.current||!source.current||!egg.current)return;
+    const bounds=card.current.getBoundingClientRect();
+    const from=source.current.getBoundingClientRect(),to=egg.current.getBoundingClientRect();
+    const fromX=from.left+from.width/2,fromY=from.top+from.height/2;
+    setPath({
+      "--sq-flight-x":(fromX-bounds.left)+"px",
+      "--sq-flight-y":(fromY-bounds.top)+"px",
+      "--sq-flight-dx":(to.left+to.width/2-fromX)+"px",
+      "--sq-flight-dy":(to.top+to.height/2-fromY)+"px",
+    });
+  },[card,source,egg]);
+  if(!path)return null;
+  return <img className="sq-celebrate-xp-flight" src={STUDENT_REWARD_ART.xp} alt="" aria-hidden="true" style={path}/>;
+}
+
 function NewAward({reward,onMap,receipt,audioEnabled,pace,preview}) {
   const core=reward.xp>0;
-  const title=useRef(null);
+  const title=useRef(null), card=useRef(null), xpArt=useRef(null), egg=useRef(null);
+  const adventure=pace==="adventure";
+  const timing=adventure?Object.fromEntries(Object.entries(REWARD_TRANSFER_TIMING).map(([name,ms])=>["--sq-"+name,ms+"ms"])):undefined;
   const newBadges=core?missionCelebrationBadges(receipt):[];
   const hatch=Boolean(core&&receipt&&getCreatureStageProgress(creatureForReceipt(receipt),receipt.xpBefore).currentStage.stage===1&&getCreatureStageProgress(creatureForReceipt(receipt),receipt.xpAfter).currentStage.stage>=2);
   useRewardSound(receipt,hatch,audioEnabled,pace);
@@ -123,7 +154,7 @@ function NewAward({reward,onMap,receipt,audioEnabled,pace,preview}) {
       <p role="status" className="flex items-center gap-2"><Coins size={20} aria-hidden="true"/>Laluan Rahsia selesai! +{reward.coins} syiling{receipt?" · Baki "+receipt.coinsAfter:""}</p>
       <MapAction onMap={onMap}/>
     </div>;
-  return <section className="sq-celebrate" aria-label="Sambutan Misi Berjaya" data-motion={motion?"yes":"no"} data-pace={pace}>
+  return <section ref={card} className="sq-celebrate" aria-label="Sambutan Misi Berjaya" style={timing} data-motion={motion?"yes":"no"} data-pace={pace}>
     {motion&&pace==="adventure"&&<AdventureConfetti/>}
     <div className="sq-celebrate-heading">
       <img src={suku} alt="Suku Penyu" width="64" height="64"/>
@@ -135,15 +166,20 @@ function NewAward({reward,onMap,receipt,audioEnabled,pace,preview}) {
     </div>
     <div className="sq-celebrate-stats" role="status" aria-label={`${preview?"Ganjaran contoh":"Ganjaran disimpan"}: ${reward.coins} syiling dan ${reward.xp} XP`}>
       <div className="sq-celebrate-chip sq-celebrate-coins">
-        <Coins size={22} aria-hidden="true"/><div><strong>+{reward.coins} syiling</strong>
+        {!adventure&&<Coins size={22} aria-hidden="true"/>}
+        <div>{adventure&&<span className="sq-celebrate-destination">Dompet Syiling</span>}<strong>+{reward.coins} syiling</strong>
         {receipt&&<p className="text-sm">Baki: <CoinBalance receipt={receipt} motion={motion} pace={pace}/></p>}</div>
-        {motion&&Array.from({length:Math.min(reward.coins,5)},(_,i)=><i aria-hidden="true" key={i} style={{"--sq-i":i,"--sq-x":((i-2)*20)+"px"}}/>)}
+        {adventure&&<span className="sq-celebrate-wallet-vault" aria-hidden="true">
+          <img src={STUDENT_REWARD_ART.coins} alt="" width="400" height="320"/>
+          <span className="sq-celebrate-wallet-slot"/>
+          {motion&&Array.from({length:Math.min(reward.coins,5)},(_,i)=><i key={i} style={{"--sq-i":i,"--sq-x":((i-2)*14)+"px"}}/>)}
+        </span>}
+        {!adventure&&motion&&Array.from({length:Math.min(reward.coins,5)},(_,i)=><i aria-hidden="true" key={i} style={{"--sq-i":i,"--sq-x":((i-2)*20)+"px"}}/>)}
       </div>
       <div className="sq-celebrate-chip sq-celebrate-xp">
-        {pace==="adventure"?<span className="sq-celebrate-xp-star" aria-hidden="true">
-          <Star size={24} fill="#ffce54"/><i/><i/><i/>
-        </span>:<Sparkles size={22} aria-hidden="true"/>}
-        <strong>+{reward.xp} XP</strong>
+        {!adventure&&<Sparkles size={22} aria-hidden="true"/>}
+        <div>{adventure&&<span className="sq-celebrate-destination">Mata pengalaman</span>}<strong>+{reward.xp} XP</strong></div>
+        {adventure&&<img ref={xpArt} className="sq-celebrate-xp-art" src={STUDENT_REWARD_ART.xp} alt="" aria-hidden="true" width="400" height="320"/>}
       </div>
     </div>
     {newBadges.length > 0 && (
@@ -167,7 +203,8 @@ function NewAward({reward,onMap,receipt,audioEnabled,pace,preview}) {
         <p className="mt-2 text-sm">Disimpan dalam koleksi lencana kamu.</p>
       </div>
     )}
-    {receipt&&<Companion receipt={receipt} motion={motion}/>}
+    {receipt&&<Companion receipt={receipt} motion={motion} pace={pace} egg={egg}/>}
+    {adventure&&motion&&receipt&&<AdventureXpFlight card={card} source={xpArt} egg={egg}/>}
     {receipt?.companionScene === "skyler-bundar" && <SkylerStoryCard completed audioEnabled={audioEnabled} />}
     <MapAction onMap={onMap}/>
   </section>;

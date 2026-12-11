@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
+import {STUDENT_REWARD_ART} from "@/lib/studentRewardArt.mjs";
 
 const number = new Intl.NumberFormat("ms-MY", { maximumFractionDigits: 0 });
 const displayAmount = (value) => typeof value === "number" && Number.isFinite(value) ? number.format(value) : "—";
@@ -11,7 +12,7 @@ const label = "mb-1.5 block text-sm font-extrabold leading-tight sm:text-base";
 function RewardArt({ kind }) {
   return (
     <img
-      src={`/assets/studyquest-reward-${kind}.webp`}
+      src={STUDENT_REWARD_ART[kind]}
       alt=""
       aria-hidden="true"
       width="400"
