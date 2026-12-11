@@ -124,6 +124,8 @@ test("all twelve admin-preview pages render their own Misi and five stops",async
       ...[1,2,3,4].map(stage=>({...fixture,checkpoint:{stage,furthest:stage,index:0,flipped:false,bonus:false,answers:[]}})),
       {...fixture,completed:true},
     ];
+    const namedOpening=mod.exports.renderStudent("/study/fake/fake",fixture);
+    assert.match(namedOpening,/data-suku-mission-invitation="">Murid QA, jom /);
     for(const [stage,student] of views.entries()){
       const pupil=mod.exports.renderStudent("/study/fake/fake",student);
       const voice=pupil.indexOf('aria-label="Suara Suku" aria-pressed="true"');

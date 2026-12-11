@@ -42,7 +42,9 @@ export const NUMBER_MISSION_ACHIEVEMENT=Object.freeze({
 
 export function sukuMissionChallenge(challenge,nickname){
   const name=cleanMissionNickname(nickname);
-  return name&&challenge?name+", jom bantu Suku! "+challenge:challenge;
+  if(!name||!challenge)return challenge;
+  const action=challenge.match(/^(Bantu|Tunjukkan|Ceritakan)\b/u);
+  return action?name+", jom "+action[0].toLowerCase()+challenge.slice(action[0].length):name+", jom buat misi ini! "+challenge;
 }
 
 export function localMalayMissionVoice(voices=[]){

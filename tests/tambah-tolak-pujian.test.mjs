@@ -21,7 +21,7 @@ test("each opening addresses the same pupil in greeting and invitation",()=>{
   for(const {id} of ADD_SUB_CHAPTER){
     const original=ADD_SUB_STORIES[id].challenge;
     assert.equal(sukuGreeting(" Aisyah "),"Hai, Aisyah! Apa khabar?");
-    assert.equal(sukuMissionChallenge(original," Aisyah "),"Aisyah, jom bantu Suku! "+original);
+    assert.equal(sukuMissionChallenge(original," Aisyah "),"Aisyah, jom "+original[0].toLowerCase()+original.slice(1));
     assert.equal(sukuMissionChallenge(original," "),original);
   }
 });
