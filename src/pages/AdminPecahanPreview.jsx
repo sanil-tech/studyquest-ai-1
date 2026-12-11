@@ -5,6 +5,7 @@ import {FRAC_CHAPTER,FRAC_SOURCES,FRAC_STOPS,figureTitle,fracNames,lessonLocatio
 import portrait from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
 import toastRaster from "@/assets/images/pecahan-roti-bakar.webp";
 import picnicKuih from "@/assets/images/pecahan-picnic-kuih.webp";
+import picnicToast from "@/assets/images/pecahan-babak-roti-bakar.webp";
 import bannerGarden from "@/assets/images/pecahan-banner-garden.webp";
 import craftFair from "@/assets/images/pecahan-craft-fair.webp";
 import StudyQuestPreviewTrail from "@/components/StudyQuestPreviewTrail.jsx";
@@ -104,7 +105,7 @@ function Figures({list}){
  </figure>)}</div>;
 }
 const scenes={
- "satu-perdua":[picnicKuih,0,"roti"],"satu-perempat":[picnicKuih,1,"kuih"],
+ "satu-perdua":[picnicToast,0,"roti"],"satu-perempat":[picnicKuih,1,"kuih"],
  "dua-tiga-perempat":[bannerGarden,0,"banner"],"selesaikan-pecahan":[bannerGarden,1,"beds"],
  "projek-saya":[craftFair,0,"card"],"cerdas-ria-pecahan":[craftFair,1,"display"],
 };
@@ -113,15 +114,25 @@ function StoryArt({lesson,closing=false}){
  const scene=closing?lesson.ending:lesson.opening;
  const model={...scene,skin};
  const fair=skin==="display";
+ const integrated=lesson.id==="satu-perdua";
+ if(integrated)return <figure className="fp-scene-v2" aria-label={(closing?"Babak misi berjaya di ":"Babak pembuka di ")+lesson.scene}>
+  <div className="fp-scene-crop fp-scene-integrated-toast" data-scene={lesson.id} data-scene-phase={closing?"berjaya":"pembuka"} data-panel={closing?1:0}>
+   <img className="fp-scene-background" src={art} alt={closing
+    ?"Aina, Adam dan Suku di pondok. Dua bahagian roti bakar yang sama besar terletak bersebelahan di atas pinggan."
+    :"Aina, Adam dan Suku di pondok. Sekeping roti bakar yang belum dipotong terletak di atas pinggan."} draggable="false"/>
+  </div>
+  <figcaption className="fp-scene-caption"><span><Compass size={15} aria-hidden="true"/> {lesson.scene}</span>
+   {closing?<span className="fp-toast-story-caption">Aina <strong aria-label="Label 1/2">1/2</strong> · Adam <strong>1/2</strong></span>:<span>{lesson.item}</span>}
+  </figcaption>
+ </figure>;
+
  return <figure className="fp-scene-v2" aria-label={(closing?"Babak misi berjaya di ":"Babak pembuka di ")+lesson.scene}>
   <div className="fp-scene-crop" data-scene={lesson.id} data-scene-phase={closing?"berjaya":"pembuka"} data-panel={pan}>
    <img className="fp-scene-background" src={art} alt="" draggable="false"/>
    <div className={"fp-scene-prop fp-scene-prop-"+skin}>
     {fair?<div className="fp-display-grid">{[square(2,[0]),square(4,[0]),square(4,[0,2]),square(4,[0,1,2])].map((v,i)=><div key={i}>{closing?<><Figure model={v}/><span>{["1/2","1/4","2/4","3/4"][i]}</span></>:<span aria-label={"Ruang kad "+(i+1)}>◇</span>}</div>)}</div>
-      :skin==="roti"?<ToastDiagram model={model} story/>
       :<div className={"fp-scene-object fp-object-"+skin}><Figure model={model}/></div>}
-    {closing&&!fair&&lesson.id!=="satu-perdua"&&<strong className="fp-scene-fraction" aria-label={"Label "+lesson.endLabel}>{lesson.endLabel}</strong>}
-    {closing&&lesson.id==="satu-perdua"&&<div className="fp-scene-owners"><span>Aina <strong aria-label="Label 1/2">1/2</strong></span><span>Adam</span></div>}
+    {closing&&!fair&&<strong className="fp-scene-fraction" aria-label={"Label "+lesson.endLabel}>{lesson.endLabel}</strong>}
    </div>
   </div>
   <figcaption className="fp-scene-caption"><span><Compass size={15} aria-hidden="true"/> {lesson.scene}</span><span>{lesson.item}</span></figcaption>
