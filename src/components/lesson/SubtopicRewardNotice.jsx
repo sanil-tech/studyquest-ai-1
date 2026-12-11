@@ -120,17 +120,24 @@ function AdventureConfetti() {
 function AdventureXpFlight({card,source,egg}) {
   const [path,setPath]=useState(null);
   useEffect(()=>{
-    // All three refs, including the ancestor card, are attached after commit.
-    if(!card.current||!source.current||!egg.current)return;
-    const bounds=card.current.getBoundingClientRect();
-    const from=source.current.getBoundingClientRect(),to=egg.current.getBoundingClientRect();
-    const fromX=from.left+from.width/2,fromY=from.top+from.height/2;
-    setPath({
-      "--sq-flight-x":(fromX-bounds.left)+"px",
-      "--sq-flight-y":(fromY-bounds.top)+"px",
-      "--sq-flight-dx":(to.left+to.width/2-fromX)+"px",
-      "--sq-flight-dy":(to.top+to.height/2-fromY)+"px",
-    });
+    const root=card.current,origin=source.current,destination=egg.current;
+    if(!root||!origin||!destination)return;
+    const measure=()=>{
+      const bounds=root.getBoundingClientRect(),from=origin.getBoundingClientRect(),to=destination.getBoundingClientRect();
+      // The native dialog has zero-sized children until showModal runs.
+      if(!bounds.width||!from.width||!to.width)return;
+      const fromX=from.left+from.width/2,fromY=from.top+from.height/2;
+      setPath({
+        "--sq-flight-x":(fromX-bounds.left)+"px",
+        "--sq-flight-y":(fromY-bounds.top)+"px",
+        "--sq-flight-dx":(to.left+to.width/2-fromX)+"px",
+        "--sq-flight-dy":(to.top+to.height/2-fromY)+"px",
+      });
+    };
+    const frame=requestAnimationFrame(measure);
+    const observer=typeof ResizeObserver==="function"?new ResizeObserver(measure):null;
+    observer?.observe(origin);observer?.observe(destination);
+    return ()=>{cancelAnimationFrame(frame);observer?.disconnect();};
   },[card,source,egg]);
   if(!path)return null;
   return <img className="sq-celebrate-xp-flight" src={STUDENT_REWARD_ART.xp} alt="" aria-hidden="true" style={path}/>;
