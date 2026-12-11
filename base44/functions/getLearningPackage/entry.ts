@@ -189,11 +189,15 @@ Deno.serve(async (req) => {
     if(addSubMission){
       if(lesson.content_status!=="published"||lesson.published_version_id!==versionId||publishedVersion.year_level!=="Tahun 1")
         return Response.json({success:false,error:"Subtopik ini belum diterbitkan."},{status:404,headers:resHeaders});
+      // Request the published version’s rows by its single stable key. Apply the full
+      // identity predicate locally, including the status and manifest revision.
+      const isAddSubHook=(b:any)=>b?.lesson_version_id===versionId&&b.block_type==="STORY_HOOK"&&
+        b.status==="published"&&verifiedAddSubMarker(lesson,b.payload)===addSubMission;
       const rows=await readRequiredReviewedBlocks(
-        ()=>db.entities.LessonBlock.filter({lesson_version_id:versionId,block_type:"STORY_HOOK",status:"published"}),
-        (b:any)=>b.lesson_version_id===versionId&&b.block_type==="STORY_HOOK"&&b.status==="published"&&verifiedAddSubMarker(lesson,b.payload)===addSubMission,
+        ()=>db.entities.LessonBlock.filter({lesson_version_id:versionId}),
+        isAddSubHook,
       );
-      const hook=rows?.find((b:any)=>verifiedAddSubMarker(lesson,b.payload)===addSubMission);
+      const hook=rows?.find(isAddSubHook);
       if(!hook)return Response.json({success:false,error:"Pengembaraan belum dapat dimuatkan. Sila cuba lagi."},{status:503,headers:resHeaders});
       return Response.json({
         success:true,package_type:"REVIEWED_ADD_SUB_JOURNEY",
@@ -203,14 +207,17 @@ Deno.serve(async (req) => {
         content_blocks:[{id:hook.id,block_type:"STORY_HOOK",order_number:hook.order_number,payload:hook.payload}],
       },{headers:resHeaders});
     }
-    const reviewedBlocks = reviewedMission
+    let reviewedBlocks = reviewedMission
       ? await readRequiredReviewedBlocks(
-          () => db.entities.LessonBlock.filter({ lesson_version_id: versionId, status: "published" }),
+          () => db.entities.LessonBlock.filter({ lesson_version_id: versionId }),
           (block: any) => block.lesson_version_id === versionId && block.status === "published"
             && block.block_type === "STORY_HOOK"
             && readReviewedNumberRelease(block.payload, { title: lesson.topic_name, sp: lesson.sp_code })?.mission === reviewedMission,
         )
       : null;
+    // The wider version query may contain teacher drafts; the only branch that
+    // consumes the critical result must still receive published rows only.
+    if (reviewedBlocks) reviewedBlocks=reviewedBlocks.filter((b:any)=>b?.lesson_version_id===versionId&&b.status==="published");
     if (reviewedMission && !reviewedBlocks) {
       return Response.json({
         success: false,
