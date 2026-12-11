@@ -9,7 +9,7 @@ const marks=["A","B","C"];
 const palette={sun:["#fdf0c7","#d58b3d","#4b7343"],teal:["#dff8e6","#179876","#315e69"],rose:["#fce8d7","#cb724b","#4d615a"]};
 const fractionSpoken=(s)=>s.replace(/\b([123])\/([24])\b/g,(m)=>fracNames[m]?.toLowerCase()??m);
 export function parts(v){
- const wide=["strip","tray","beds"].includes(v.form), l=wide?22:61,r=240-l,t=16,b=136,c=120,y=76;
+ const wide=["strip","tray","beds"].includes(v.form), l=wide?22:60,r=240-l,t=16,b=136,c=120,y=76;
  if(v.form==="round"){
   const radius=56, pt=(a)=>[120+radius*Math.cos(a),76+radius*Math.sin(a)];
   return v.n===1?[{circle:true,x:120,y:76}]:Array.from({length:v.n},(_,i)=>{
