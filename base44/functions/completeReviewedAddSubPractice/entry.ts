@@ -28,11 +28,11 @@ Deno.serve(async request=>{
     }
     return null;
   };
-  const user=await critical(()=>db.User.get(session.sub));
-  if(!user||normalize(user.app_role)!=="student"||user.is_child_account!==true||
-   !["1","tahun 1"].includes(normalize(user.school_year||user.year_level||user.form_level))||
-   user.account_locked||["inactive","suspended","disabled"].includes(normalize(user.status)))return response({success:false},403);
+  const activeYearOne=(user:any)=>user&&normalize(user.app_role)==="student"&&user.is_child_account===true&&
+    ["1","tahun 1"].includes(normalize(user.school_year||user.year_level||user.form_level))&&
+    !user.account_locked&&!["inactive","suspended","disabled"].includes(normalize(user.status));
   if(input.mode==="catalog"){
+    if(!activeYearOne(await critical(()=>db.User.get(session.sub))))return response({success:false},403);
     const rows=await db.LessonProgress.filter({student_id:session.sub,lesson_id:{$in:Object.keys(ADD_SUB_PUBLISHED_IDS)}},"-updated_date",60);
     if(!Array.isArray(rows)||rows.length>=60)return response({success:false},503);
     return response({success:true,statuses:addSubCatalogStatuses(ADD_SUB_PUBLISHED_IDS,rows,session.sub)});
@@ -40,9 +40,10 @@ Deno.serve(async request=>{
   const pinned=Object.entries(ADD_SUB_PUBLISHED_IDS).find(([,v])=>v.versionId===input.lesson_version_id);
   if(!pinned)return response({success:false,error:"Versi pelajaran tidak tersedia."},404);
   const [lessonId,identity]=pinned;
-  const [version,lesson]=await Promise.all([
-    critical(()=>db.LessonVersion.get(identity.versionId)),critical(()=>db.Lesson.get(lessonId)),
+  const [user,version,lesson]=await Promise.all([
+    critical(()=>db.User.get(session.sub)),critical(()=>db.LessonVersion.get(identity.versionId)),critical(()=>db.Lesson.get(lessonId)),
   ]);
+  if(!activeYearOne(user))return response({success:false},403);
   if(!version||!lesson)return response({success:false,error:"Pengembaraan belum dapat dimuatkan. Cuba lagi."},503);
   const mission=reviewedAddSubMission(lesson);
   if(version.status!=="published"||normalize(version.year_level)!=="tahun 1"||

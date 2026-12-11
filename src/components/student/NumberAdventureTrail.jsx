@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Check, Compass, Flag, FlagTriangleRight, Footprints, Leaf, Mountain, Waves } from "lucide-react";
+import { ArrowRight, Check, Compass, Flag, FlagTriangleRight, Footprints, Leaf, Mountain, RotateCcw, Waves } from "lucide-react";
 import {ADD_SUB_RELEASE_ORDER,addSubTitle,reviewedAddSubMission} from "../../../base44/shared/reviewedAddSubRelease.mjs";
 import { NUMBER_LESSON_TOTAL, numberTextbookStop } from "@/lib/numberLiveCatalog.mjs";
 import sukuPortrait from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
@@ -81,7 +81,7 @@ export default function NumberAdventureTrail({ lessons, subjectId, topicId, stat
                           </span>}
                         </div>
                         <span className={`flex min-h-10 w-fit max-w-full items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-bold ${done ? "bg-[#E8F2E8] text-[#22513B]" : "bg-[#17523D] text-white group-hover:bg-[#1D6249]"}`}>
-                          {done ? <FlagTriangleRight aria-hidden="true" className="size-4 shrink-0" /> : <Footprints aria-hidden="true" className="size-4 shrink-0" />}
+                          {done?(addSub?<RotateCcw aria-hidden="true" className="size-4 shrink-0"/>:<FlagTriangleRight aria-hidden="true" className="size-4 shrink-0"/>):<Footprints aria-hidden="true" className="size-4 shrink-0"/>}
                           {action}
                           <ArrowRight aria-hidden="true" className="hidden size-4 shrink-0 sm:block" />
                         </span>
