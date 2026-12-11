@@ -5,6 +5,7 @@ import {buildAddSubDemo} from "../src/data/kssr/tambahTolakDemo.mjs";
 import { ADD_SUB_CHAPTER } from "../src/data/kssr/tambahTolakTahun1.mjs";
 import { ADD_SUB_MEMORY_CARDS } from "../src/data/kssr/tambahTolakKadIngat.mjs";
 import { ADD_SUB_STORIES } from "../src/data/kssr/tambahTolakCeritaTahun1.mjs";
+import { sukuMissionChallenge } from "../src/lib/sukuMissionCopy.mjs";
 test("all twelve admin-preview pages render their own Misi and five stops",async()=>{
   const b=await build({
     stdin:{contents:'import React from "react"; import {renderToString} from "react-dom/server"; import { StaticRouter } from "react-router-dom/server.js"; import Page,{PublishedAddSubJourney} from "./src/pages/AdminAddSubPreview.jsx"; import Carry from "./src/components/StudyQuestCarryColumn.jsx"; import Borrow from "./src/components/StudyQuestBorrowColumn.jsx"; import Ribbon from "./src/components/StudyQuestRibbonRecall.jsx"; import Diagram from "./src/components/StudyQuestQuestionDiagram.jsx"; export const renderDiagram=(diagram,answer,answerKind)=>renderToString(React.createElement(Diagram,{diagram,confirmedAnswer:answer,answerKind})); export const renderRibbon=(kind,values)=>renderToString(React.createElement(Ribbon,{kind,values})); export const renderBorrow=column=>renderToString(React.createElement(Borrow,{column})); export const renderCarry=column=>renderToString(React.createElement(Carry,{column})); export const renderStudent=(path,student)=>renderToString(React.createElement(StaticRouter,{location:path},React.createElement(PublishedAddSubJourney,{student}))); export const render=path=>renderToString(React.createElement(StaticRouter,{location:path},React.createElement(Page)));',resolveDir:process.cwd()},
@@ -140,7 +141,7 @@ test("all twelve admin-preview pages render their own Misi and five stops",async
     const endingHtml=mod.exports.render("/admin/content-studio/tambah-dan-tolak?misi="+lesson.id+"&hentian=pengukuhan&paparan=penutup");
     assert.ok(endingHtml.includes("Pesanan Suku")&&endingHtml.includes("Misi Berjaya")&&endingHtml.includes(ADD_SUB_STORIES[lesson.id].closingAlt),lesson.id);
     assert.ok(html.includes("Hai, Nisa! Apa khabar?")&&html.includes("Nama contoh murid"));
-    assert.ok(html.includes(lesson.title)&&html.includes(ADD_SUB_STORIES[lesson.id].opening)&&html.includes(ADD_SUB_STORIES[lesson.id].challenge)&&html.includes("Jom Teroka")&&html.includes("Muat turun nota"),lesson.id);
+    assert.ok(html.includes(lesson.title)&&html.includes(ADD_SUB_STORIES[lesson.id].opening)&&html.includes(sukuMissionChallenge(ADD_SUB_STORIES[lesson.id].challenge,"Nisa"))&&html.includes("Jom Teroka")&&html.includes("Muat turun nota"),lesson.id);
     for(const [i] of lesson.worked.entries()){
       const taught=mod.exports.render("/admin/content-studio/tambah-dan-tolak?misi="+lesson.id+"&hentian=teroka&kad="+(i+1));
       assert.ok(taught.includes('data-leda-note-slot="Penerangan Teroka"'),lesson.id+":"+i);
