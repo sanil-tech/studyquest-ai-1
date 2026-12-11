@@ -8,6 +8,7 @@ import { rewardPresentation } from "@/lib/subtopicRewardPresentation.mjs";
 import { getTeacherVoiceState, subscribeTeacherVoice } from "@/lib/teacherVoice";
 import {waitForRewardSound} from "@/lib/subtopicRewardSound.mjs";
 import coinSound from "@/assets/audio/studyquest-syiling-ting.wav";
+import adventureSound from "@/assets/audio/studyquest-dompet-xp.wav";
 import hatchSound from "@/assets/audio/studyquest-numerix-menetas.wav";
 import { missionCelebrationBadges } from "@/lib/achievements";
 import {REWARD_TRANSFER_TIMING,STUDENT_REWARD_ART} from "@/lib/studentRewardArt.mjs";
@@ -18,14 +19,14 @@ function useRewardSound(receipt,hatch,enabled,pace){
   const id=receipt?.receipt;
   useEffect(()=>{
     if(!id||!enabled||playedSounds.has(id))return;
-    const player=new Audio(hatch?hatchSound:coinSound);
-    player.volume=.55;
+    const player=new Audio(hatch?hatchSound:pace==="adventure"?adventureSound:coinSound);
+    player.volume=pace==="adventure"?.50:.55;
     const stop=()=>player.pause();
     const activeMedia=()=>Array.from(document.querySelectorAll("audio")).some(a=>!a.paused&&!a.ended&&!a.muted&&a.volume>0);
     const voiceBusy=()=>["loading","playing"].includes(getTeacherVoiceState().status);
     const cancel=waitForRewardSound({
       busy:()=>document.hidden||voiceBusy()||activeMedia(),
-      quietFor:pace==="adventure"?REWARD_TRANSFER_TIMING.firstCoinMs+REWARD_TRANSFER_TIMING.coinFallMs:500,
+      quietFor:pace==="adventure"?REWARD_TRANSFER_TIMING.firstCoinMs+4*REWARD_TRANSFER_TIMING.coinSpacingMs+REWARD_TRANSFER_TIMING.coinFallMs:500,
       play:()=>{
         playedSounds.add(id);
         if(playedSounds.size>256)playedSounds.delete(playedSounds.values().next().value);
@@ -142,7 +143,7 @@ function NewAward({reward,onMap,receipt,audioEnabled,pace,preview}) {
   const timing=adventure?Object.fromEntries(Object.entries(REWARD_TRANSFER_TIMING).map(([name,ms])=>["--sq-"+name,ms+"ms"])):undefined;
   const newBadges=core?missionCelebrationBadges(receipt):[];
   const hatch=Boolean(core&&receipt&&getCreatureStageProgress(creatureForReceipt(receipt),receipt.xpBefore).currentStage.stage===1&&getCreatureStageProgress(creatureForReceipt(receipt),receipt.xpAfter).currentStage.stage>=2);
-  useRewardSound(receipt,hatch,audioEnabled,pace);
+  useRewardSound(receipt,hatch,audioEnabled,core?pace:undefined);
   const [motion]=useState(()=>Boolean(core&&receipt?.receipt&&!seen.has(receipt.receipt)&&
     typeof window!=="undefined"&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches));
   useEffect(()=>{if(receipt?.receipt){seen.add(receipt.receipt);if(seen.size>256)seen.delete(seen.values().next().value);}},[receipt?.receipt]);
