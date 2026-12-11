@@ -1,4 +1,4 @@
-import React,{useEffect,useId,useMemo,useRef,useState} from "react";
+import React,{createContext,useContext,useEffect,useId,useMemo,useRef,useState} from "react";
 import {Link,useSearchParams} from "react-router-dom";
 import {ArrowLeft,ArrowRight,Compass,Flag} from "lucide-react";
 import {FRAC_CHAPTER,FRAC_SOURCES,FRAC_STOPS,figureTitle,fracNames,lessonLocation,sceneReading,square} from "@/data/kssr/pecahanTahun1.mjs";
@@ -168,9 +168,33 @@ function FractionText({value}){
  return <span className="fp-fraction" aria-label={fracNames[value]}><span aria-hidden="true">{a}</span><span aria-hidden="true">{b}</span></span>;
 }
 function ChoiceLabel({value}){return fracNames[value]?<FractionText value={value}/>:value;}
-function Demonstration({item,previewTitle="Lihat cara membahagi",autoStart=false,onFinished}){
+const PecahanVoice=createContext({enabled:false,get:()=>""});
+function StageNarration({slot,story=false,onEnded}){
+ const {enabled,get}=useContext(PecahanVoice), url=get(slot);
+ const audio=useRef(null), [blocked,setBlocked]=useState(false);
+ useEffect(()=>{
+  const node=audio.current;
+  if(!enabled||!url||!node)return;
+  let current=true;
+  const artwork=story?node.closest("article")?.querySelector(".fp-scene-v2 img"):null;
+  setBlocked(false);
+  const start=()=>{if(current)node.play().catch(()=>{if(current)setBlocked(true);});};
+  if(artwork&&!artwork.complete){
+   artwork.addEventListener("load",start,{once:true});
+   artwork.addEventListener("error",start,{once:true});
+  }else start();
+  return ()=>{current=false;node.pause();artwork?.removeEventListener("load",start);artwork?.removeEventListener("error",start);};
+ },[url,enabled,story,slot]);
+ if(!url||!enabled)return null;
+ return <><audio key={url} ref={audio} src={url} preload="auto" onEnded={onEnded}/>
+  {blocked&&<button type="button" className={button} onClick={()=>audio.current?.play().then(()=>setBlocked(false)).catch(()=>{})}>Dengar suara Suku</button>}
+ </>;
+}
+function Demonstration({item,previewTitle="Lihat cara membahagi",autoStart=false,onFinished,cardIndex}){
+ const {enabled,get}=useContext(PecahanVoice);
+ const clipForStep=cardIndex==null?undefined:i=>{const url=get("teroka-"+(cardIndex+1)+"-"+(i+1));return url?{url}:undefined;};
  const steps=useMemo(()=>item.steps.map(frame=>({...frame,lead:frame.say,previewMs:Math.max(2700,frame.say.split(/\s+/).length*245)})),[item]);
- return <AddSubDemonstration steps={steps} renderStepVisual={(step,i)=>{
+ return <AddSubDemonstration steps={steps} clipForStep={clipForStep} audioEnabled={enabled&&Boolean(clipForStep)} listenOnOpen={enabled&&Boolean(clipForStep)} pupil renderStepVisual={(step,i)=>{
     const previous=i>0?steps[i-1].diagram[0].paint:[];
     const fresh=item.shading&&i>0?step.diagram[0].paint.filter(index=>!previous.includes(index)):[];
     return <div className={item.shading?"fp-demo-steady":"fp-demo-frame"} key={item.shading?"same-board":i}>
@@ -188,6 +212,7 @@ function Practice({model,onNext}){
  const count=picked.length;
  return <>
   <h2>Cuba sendiri</h2><VoiceText>{first?model.startPrompt:model.prompt}</VoiceText>
+  {!demo&&<StageNarration slot={success?(first?"cuba-awal-betul":"cuba-betul"):count>target?"cuba-kurang":first?"cuba-awal":"cuba"}/>}
   <p className="fp-touch-hint">Sentuh lagi pada bahagian yang sama untuk buang warna.</p>
   <div className="fp-lorek"><Figure model={{...model.board,paint:picked}} onPick={toggle}/></div>
   <p role="status" className={success?"fp-right":count>target?"fp-try":"fp-picked"}>
@@ -206,9 +231,9 @@ function Memory({cards,onNext}){
  const card=cards[i];
  const spec={id:i,cue:fracNames[card.title]?<FractionText value={card.title}/>:<span className="fp-memory-small">{card.title}</span>,
   front:fracNames[card.title]?"Apakah maksud pecahan ini?":null,back:card.prompt};
- return <StudyQuestMemoryCard card={spec} index={i} count={cards.length} flipped={show} requireAnswer tapToFlip
+ return <><StageNarration slot={"ingat-"+(i+1)+(show?"-jawapan":"")}/><StudyQuestMemoryCard card={spec} index={i} count={cards.length} flipped={show} requireAnswer tapToFlip
    given={<Figure model={card.diagram}/>} onFlip={()=>reveal(!show)}
-   onBack={()=>{reveal(false);set(i-1);}} onNext={()=>{if(i+1===cards.length){onNext();return;}reveal(false);set(i+1);}}/>;
+   onBack={()=>{reveal(false);set(i-1);}} onNext={()=>{if(i+1===cards.length){onNext();return;}reveal(false);set(i+1);}}/></>;
 }
 function CheckQuestions({items,bonus=false,onDone}){
  const [i,set]=useState(0),[choice,pick]=useState(null);
@@ -223,6 +248,7 @@ function CheckQuestions({items,bonus=false,onDone}){
  return <>
   <div className="fp-subline"><span>{bonus?"Bonus pilihan":"Soalan teras"} {i+1}/{items.length}</span></div>
   <h2>{q.prompt}</h2><Figures list={q.diagram}/>
+  <StageNarration slot={(bonus?"bonus-":"teras-")+(i+1)+(correct?"-betul":choice?"-petunjuk":"")}/>
   <fieldset className="fp-options-group">
    <legend>Pilih satu jawapan.</legend>
    <div className="fp-options" data-compact={compact}>{q.options.map(v=>
@@ -252,6 +278,7 @@ function LessonPreview({lesson,test,stage,go,advance,done,bonus,onDone,onBonus,b
  if(done&&!bonus)return <div className="fp-story-layout">
   <StoryArt lesson={lesson} closing/>
   <div className="fp-story-copy">
+   <StageNarration slot="closing" story onEnded={onCelebrate}/>
    <p className="fp-kicker">Misi Berjaya</p><h2>{say.closing}</h2>
    <VoiceText>{say.result}</VoiceText><Suku>{say.skill}</Suku>
    <div className="fp-actions"><button type="button" className={action} onClick={onCelebrate}>Lihat sambutan</button></div>
@@ -260,13 +287,14 @@ function LessonPreview({lesson,test,stage,go,advance,done,bonus,onDone,onBonus,b
  if(stage===0)return <div className="fp-story-layout">
   <StoryArt lesson={lesson}/>
   <div className="fp-story-copy">
+   <StageNarration slot="opening" story/>
    <Suku>{say.greet}</Suku><VoiceText>{say.story}</VoiceText><Suku>{say.challenge}</Suku>
    <div className="fp-actions"><button className={action} type="button" onClick={()=>advance(1)}>Jom Teroka <ArrowRight size={17} aria-hidden="true"/></button></div>
   </div>
  </div>;
  if(stage===1)return <>
   <div className="fp-subline"><span>Kad Teroka {card+1} daripada {lesson.teach.length}</span></div>
-  <h2>{lesson.teach[card].title}</h2><Demonstration key={card} item={lesson.teach[card]} previewTitle={halfComparison?"Bandingkan dua bahagian":undefined} onFinished={halfComparison?()=>setComparisonDone(true):undefined}/>
+  <h2>{lesson.teach[card].title}</h2><Demonstration key={card} cardIndex={card} item={lesson.teach[card]} previewTitle={halfComparison?"Bandingkan dua bahagian":undefined} onFinished={halfComparison?()=>setComparisonDone(true):undefined}/>
   <div className="fp-actions"><button className={button} type="button" disabled={card===0} onClick={()=>setCard(card-1)}>Kad sebelumnya</button>
    <button className={action} type="button" disabled={test&&halfComparison&&!comparisonDone} onClick={()=>card+1===lesson.teach.length?advance(2):setCard(card+1)}>{card+1===lesson.teach.length?"Pergi ke Cuba":"Kad seterusnya"} <ArrowRight size={17}/></button></div>
  </>;
@@ -296,7 +324,7 @@ function ScriptReview({lesson,clips={}}){
   </div>
  </details>;
 }
-function WorkArea({lesson,test,nickname,onMap,onNextMission,clips}){
+function WorkArea({lesson,test,nickname,onMap,onNextMission,clips,enabled}){
  const [stage,go]=useState(0),[furthest,furthestSet]=useState(0),[done,setDone]=useState(false),[bonus,setBonus]=useState(false),[bonusDone,setBonusDone]=useState(false);
  const heading=useRef(null);
  const [celebrate,setCelebrate]=useState(false);
@@ -313,8 +341,8 @@ function WorkArea({lesson,test,nickname,onMap,onNextMission,clips}){
  return <>
   {visible&&<StudyQuestPreviewTrail compact stage={stage} onSelect={jump} done={done} furthest={test?furthest:4}/>}
   <article className="fp-stage" ref={heading} tabIndex={-1} aria-label={lesson.title}>
-   <LessonPreview key={stage+":"+String(bonus)} lesson={lesson} test={test} stage={stage} go={jump} advance={advance} done={done} bonus={bonus} bonusDone={bonusDone} nickname={nickname} back={onMap}
-    onDone={()=>bonus?setBonusDone(true):setDone(true)} onCelebrate={()=>setCelebrate(true)}/>
+   <PecahanVoice.Provider value={{enabled,get:(slot)=>clips[lesson.id+"--"+slot]||""}}><LessonPreview key={stage+":"+String(bonus)+":"+String(done)} lesson={lesson} test={test} stage={stage} go={jump} advance={advance} done={done} bonus={bonus} bonusDone={bonusDone} nickname={nickname} back={onMap}
+    onDone={()=>bonus?setBonusDone(true):setDone(true)} onCelebrate={()=>setCelebrate(true)}/></PecahanVoice.Provider>
   </article>
   <MissionCelebrationDialog open={done&&!bonus&&celebrate} onClose={()=>setCelebrate(false)} preview actions={<>
    {onNextMission&&<button type="button" className={action} onClick={onNextMission}>Pengembaraan seterusnya <ArrowRight size={17} aria-hidden="true"/></button>}
@@ -330,7 +358,7 @@ export default function AdminPecahanPreview({portable=false}){
  const [params,update]=useSearchParams(), id=params.get("misi");
  const lesson=id&&FRAC_CHAPTER.some(l=>l.id===id)?lessonLocation(id):null;
  const [test,setTest]=useState(false),[nickname,name]=useState("Ari");
- const [clips,setClips]=useState({});
+ const [clips,setClips]=useState({}),[voice,setVoice]=useState(false);
  useEffect(()=>{let active=true;if(usingPecahanDraft)pecahanDraftStatus().then(x=>{if(active)setClips(x);}).catch(()=>{});return ()=>{active=false;};},[]);
  const open=(id)=>{update(id?{misi:id}:{});window.scrollTo(0,0);};
  const missionNumber=lesson?FRAC_CHAPTER.indexOf(lesson)+1:0;
@@ -344,12 +372,14 @@ export default function AdminPecahanPreview({portable=false}){
    </div>
    {lesson?<header className="fp-mission-header">
     <div><p className="fp-kicker">Pecahan · Misi {missionNumber}/{FRAC_CHAPTER.length}</p><h1>{lesson.title}</h1></div>
-    <button className={button+" fp-test-toggle"} aria-pressed={test} type="button" onClick={()=>setTest(!test)}>{test?"Keluar ujian":"Uji aliran murid"}</button>
+    <div className="fp-actions">
+    {clips[lesson.id+"--opening"]&&<button className={button+" fp-test-toggle"} aria-pressed={voice} type="button" onClick={()=>setVoice(v=>!v)}>Suara Leda: {voice?"Hidup":"Mati"}</button>}
+    <button className={button+" fp-test-toggle"} aria-pressed={test} type="button" onClick={()=>setTest(!test)}>{test?"Keluar ujian":"Uji aliran murid"}</button></div>
    </header>:<header className="fp-hero">
     <div><p>Pulau Nombor · Matematik</p><h1>Peta Pecahan</h1><p>Ikut Suku dan bahagi satu benda kepada bahagian sama besar.</p></div>
     <img src={portrait} alt="Suku Penyu"/>
    </header>}
-   {lesson?<WorkArea key={lesson.id+":"+test} lesson={lesson} test={test} clips={clips} nickname={nickname.trim()} onMap={()=>open(null)} onNextMission={nextMission?()=>open(nextMission.id):undefined}/>:
+   {lesson?<WorkArea key={lesson.id+":"+test} lesson={lesson} test={test} clips={clips} enabled={voice} nickname={nickname.trim()} onMap={()=>open(null)} onNextMission={nextMission?()=>open(nextMission.id):undefined}/>:
     <section className="fp-chapters" aria-labelledby="fp-peta">
      <h2 id="fp-peta">Pilih misi</h2>
      <ol>{FRAC_CHAPTER.map((l,i)=><li key={l.id}><button type="button" onClick={()=>open(l.id)}>

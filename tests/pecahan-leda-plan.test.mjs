@@ -19,6 +19,21 @@ test("lorekan clips match the one-then-two visual sequence and scripts stay in r
  assert.match(rows[1].script,/bahagian pertama.*satu bahagian berlorek/i);
  assert.match(rows[2].script,/satu lagi.*dua daripada empat/i);
  const page=readFileSync(new URL("../src/pages/AdminPecahanPreview.jsx",import.meta.url),"utf8");
- assert.match(page,/\{!test&&<ScriptReview lesson=\{lesson\}\/>\}/);
+ assert.match(page,/\{!test&&<ScriptReview lesson=\{lesson\} clips=\{clips\}\/>\}/);
  assert.doesNotMatch(page,/texttospeech\.googleapis|speechSynthesis|studentNameVoice/);
+});
+
+test("the fixed server manifest matches every reviewed script and is restricted to the draf",async()=>{
+ const fixed=await import("../base44/shared/pecahanLedaFixedDraft.mjs");
+ assert.deepEqual(fixed.pecahanLedaPlan,pecahanLedaPlan);
+ assert.deepEqual(fixed.PECAHAN_LEDA_PROFILE,PECAHAN_LEDA_PROFILE);
+ const backend=readFileSync(new URL("../base44/functions/preparePecahanLedaDraft/entry.ts",import.meta.url),"utf8");
+ assert.match(backend,/requireRole\(client,\["admin"\]\)/);
+ assert.match(backend,/X-Data-Env"\)===\"prod"/);
+ assert.match(backend,/voice:"Leda",input:script/);
+ assert.doesNotMatch(backend,/StudentNameVoice\.|entities\.User\.get/);
+ const page=readFileSync(new URL("../src/pages/AdminPecahanPreview.jsx",import.meta.url),"utf8");
+ assert.match(page,/clipForStep=\{clipForStep\}/);
+ assert.match(page,/<StageNarration slot="opening" story\/>/);
+ assert.match(page,/<StageNarration slot="closing" story onEnded=\{onCelebrate\}\/>/);
 });

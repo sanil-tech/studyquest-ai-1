@@ -43,7 +43,7 @@ test("admin route only; no write, audio renderer or live reward path",()=>{
   const app=readFileSync(new URL("../src/App.jsx",import.meta.url),"utf8");
   const page=readFileSync(new URL("../src/pages/AdminPecahanPreview.jsx",import.meta.url),"utf8");
   assert.match(app,/<Route element={<AdminRoute \/>}\s*>[\s\S]*?content-studio\/pecahan/);
-  assert.doesNotMatch(page,/base44\.|<audio|speechSynthesis|localStorage|sessionStorage/);
+  assert.doesNotMatch(page,/base44\.|speechSynthesis|localStorage|sessionStorage/);
   assert.match(page,/<StudyQuestPreviewTrail [^>]*furthest={test\?furthest:4}/);
   assert.match(page,/<AddSubDemonstration /);
   assert.match(page,/<StudyQuestMemoryCard /);
@@ -121,7 +121,7 @@ test("the compact lesson keeps review controls separate and readable on narrow s
  const shared=readFileSync(new URL("../src/components/StudyQuestPreviewTrail.jsx",import.meta.url),"utf8");
  assert.match(page,/<StudyQuestPreviewTrail compact/);
  assert.match(shared,/compact=false/);
- assert.match(page,/\{!test&&<ScriptReview lesson=\{lesson\}\/>\}/);
+ assert.match(page,/\{!test&&<ScriptReview lesson=\{lesson\} clips=\{clips\}\/>\}/);
  assert.match(page,/\(!test\|\|!lesson\)&&<footer/);
  assert.match(css,/@media\(min-width:740px\)[\s\S]*?fp-story-layout\{grid-template-columns:/);
  assert.match(css,/@media\(max-width:365px\)[\s\S]*?grid-column:span 3/);
