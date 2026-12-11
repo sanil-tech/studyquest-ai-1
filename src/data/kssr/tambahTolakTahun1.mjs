@@ -12,7 +12,7 @@ const Q=(stem, answer, distractors, hint, feedback, proof=null) => ({
 });
 const symbol=(stem,answer,others,hint,feedback)=>Q(stem,answer,others,hint,feedback);
 const add=(a,b,stem,method="Gabungkan kedua-dua kumpulan. Bilang semua.",show=null)=>
-  Q(stem||a+" + "+b+" ialah berapa?",a+b,[a+b-1,a+b+1],method,a+" tambah "+b+" sama dengan "+(a+b)+".",{mode:"+",values:[a,b],show});
+  Q(stem||a+" + "+b+" ialah berapa?",a+b,a+b===100?[99,98]:[a+b-1,a+b+1],method,a+" tambah "+b+" sama dengan "+(a+b)+".",{mode:"+",values:[a,b],show});
 const sub=(a,b,stem,method="Mulakan dengan jumlah asal. Keluarkan yang diambil dan bilang baki.",show=null)=>
   Q(stem||a+" − "+b+" ialah berapa?",a-b,a===b?[1,2]:[a-b-1,a-b+1],method,a+" tolak "+b+" sama dengan "+(a-b)+".",{mode:"−",values:[a,b],show});
 const missing=(a,b,op,stem=null,mode="term")=>{
