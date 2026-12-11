@@ -1,6 +1,5 @@
 import React,{useEffect,useState} from "react";
 import StudyQuestLedaNotePlayer from "./StudyQuestLedaNotePlayer";
-import {fetchStudentNameVoice} from "@/lib/studentNameVoice";
 import {joinLedaSamples,monoWav} from "@/lib/composeStudentNameVoice.mjs";
 import {ledaNameSlots} from "@/data/kssr/tambahTolakLedaNameSlots.mjs";
 
@@ -19,6 +18,7 @@ export default function StudyQuestPersonalOpening({clip,studentId,mission,part="
     const deadline=window.setTimeout(fallback,1800);
     async function assemble(){
       try{
+        const {fetchStudentNameVoice}=await import("@/lib/studentNameVoice");
         const name=await fetchStudentNameVoice(studentId);
         if(stopped)return;
         if(!name){fallback();return;}
