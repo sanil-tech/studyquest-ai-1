@@ -41,10 +41,10 @@ export const FRAC_CHAPTER=[
 {
  id:"satu-perdua", title:"Satu Perdua", track:"Kenali Pecahan", pages:"1–2", sp:"3.1.1",
  scene:"Pondok Berkelah", item:"Roti bakar", color:"sun",
- story:"Aina dan Adam hendak berkongsi sekeping roti bakar. Di atas pinggan ada satu roti yang belum dibahagi.",
- challenge:"Bantu Suku bahagikan roti itu kepada dua bahagian sama besar.",
+ story:"Suku bawa sekeping roti bakar untuk Aina dan Adam. Roti itu masih belum dipotong.",
+ challenge:"Bantu Suku bahagikan roti kepada dua bahagian sama besar. Satu untuk Aina, satu untuk Adam.",
  opening:strip(), ending:strip(2,[0],"vertical"), endLabel:"1/2",
- result:"Roti itu kini ada dua bahagian sama besar. Aina dan Adam masing-masing dapat satu bahagian. Kad Aina bertulis 1/2.",
+ result:"Suku beri satu bahagian kepada Aina dan satu bahagian kepada Adam. Mereka masing-masing dapat separuh roti.",
  skill:"Satu daripada dua bahagian sama besar ialah satu perdua. Kamu juga boleh sebut setengah atau separuh.",
  teach:[
   learn("Satu roti yang lengkap",

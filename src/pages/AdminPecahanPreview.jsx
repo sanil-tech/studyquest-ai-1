@@ -118,8 +118,8 @@ function StoryArt({lesson,closing=false}){
  if(integrated)return <figure className="fp-scene-v2" aria-label={(closing?"Babak misi berjaya di ":"Babak pembuka di ")+lesson.scene}>
   <div className="fp-scene-crop fp-scene-integrated-toast" data-scene={lesson.id} data-scene-phase={closing?"berjaya":"pembuka"} data-panel={closing?1:0}>
    <img className="fp-scene-background" src={art} alt={closing
-    ?"Aina, Adam dan Suku di pondok. Dua bahagian roti bakar yang sama besar terletak bersebelahan di atas pinggan."
-    :"Aina, Adam dan Suku di pondok. Sekeping roti bakar yang belum dipotong terletak di atas pinggan."} draggable="false"/>
+    ?"Di pondok, Suku menawarkan dua bahagian roti bakar yang sama besar, satu untuk Aina dan satu untuk Adam."
+    :"Suku menghulurkan pinggan berisi sekeping roti bakar yang belum dipotong. Aina dan Adam menunggu di seberang meja."} draggable="false"/>
   </div>
   <figcaption className="fp-scene-caption"><span><Compass size={15} aria-hidden="true"/> {lesson.scene}</span>
    {closing?<span className="fp-toast-story-caption">Aina <strong aria-label="Label 1/2">1/2</strong> · Adam <strong>1/2</strong></span>:<span>{lesson.item}</span>}
