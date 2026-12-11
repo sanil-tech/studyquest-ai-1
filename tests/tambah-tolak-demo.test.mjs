@@ -10,7 +10,8 @@ test("all 12 lessons offer at least one guided, replayable operation and a disti
   let n=0;
   assert.equal(Object.keys(ADD_SUB_STORIES).length,12);
   for(const t of ADD_SUB_CHAPTER){
-    assert.ok(ADD_SUB_STORIES[t.id].opening.length>80,t.id);
+    const {opening,challenge}=ADD_SUB_STORIES[t.id];
+    assert.ok(opening.trim()&&challenge.trim()&&(opening+" "+challenge).length>80,t.id);
     assert.notEqual(ADD_SUB_STORIES[t.id].opening,ADD_SUB_STORIES[t.id].closing);
     const plans=t.worked.map(w=>buildAddSubDemo(w.visual,t.id)).filter(Boolean);
     assert.ok(plans.length,t.id);
