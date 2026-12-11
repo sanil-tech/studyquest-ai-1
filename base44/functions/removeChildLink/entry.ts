@@ -130,6 +130,9 @@ Deno.serve(async (req) => {
         avatar_emoji: null,
         nickname: null,
       }).catch(() => null);
+      const names = await db.entities.StudentNameVoice.filter({student_id:child_id}).catch(() => []);
+      for(const record of names)await db.entities.StudentNameVoice.delete(record.id).catch(() => null);
+
     } else if (targetChild) {
       await db.entities.User.update(child_id, {
         linked_parent_id: null

@@ -43,11 +43,11 @@ export default function PublishedAddSubStudent({mission,lessonVersionId,nickname
     call("read").then(data=>{if(active){setRead(data);setError(null);}}).catch(e=>{if(active)setError(e);});
     return ()=>{active=false;};
   },[call,tryAgain]);
-  const student=useMemo(()=>read?{mission,lessonVersionId,nickname:child?.name||nickname,onMap,checkpoint:read.checkpoint,
+  const student=useMemo(()=>read?{mission,lessonVersionId,studentId:child?.id||user?.id,nickname:child?.name||nickname,onMap,checkpoint:read.checkpoint,
     completed:read.completed,bonusClaimed:read.bonusClaimed,
     renderReward:reward=><SubtopicRewardNotice audioEnabled={false} reward={reward}/>,
     saveCheckpoint:state=>call("checkpoint",{state}),
-    finish:(bonus,answers)=>call(bonus?"bonus":"complete",{answers})}:null,[mission,lessonVersionId,nickname,child?.name,onMap,read,call]);
+    finish:(bonus,answers)=>call(bonus?"bonus":"complete",{answers})}:null,[mission,lessonVersionId,nickname,child?.name,child?.id,user?.id,onMap,read,call]);
   if(student)return <PublishedAddSubJourney student={student}/>;
   return <section className="mx-auto mt-5 max-w-xl rounded-2xl border border-[#D9E7D9] bg-white p-5">
     {error?.code==="CHILD_SESSION_REQUIRED"?

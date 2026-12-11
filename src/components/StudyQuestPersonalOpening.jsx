@@ -1,55 +1,47 @@
 import React,{useEffect,useState} from "react";
 import StudyQuestLedaNotePlayer from "./StudyQuestLedaNotePlayer";
-import {localMalayMissionVoice} from "@/lib/sukuMissionCopy.mjs";
+import {fetchStudentNameVoice} from "@/lib/studentNameVoice";
+import {joinLedaSamples,monoWav} from "@/lib/composeStudentNameVoice.mjs";
+import {ledaNameSlots} from "@/data/kssr/tambahTolakLedaNameSlots.mjs";
 
-// A pupil's name is never sent to a speech API or stored in a recording.
-export default function StudyQuestPersonalOpening({clip,script,enabled,ready}){
-  const [fallback,setFallback]=useState(false);
+export default function StudyQuestPersonalOpening({clip,studentId,mission,part="opening",enabled,ready}){
+  const [selection,setSelection]=useState(null);
   useEffect(()=>{
     if(!enabled||!ready)return;
-    const engine=window.speechSynthesis;
-    const Utterance=window.SpeechSynthesisUtterance;
-    if(!script||!engine||!Utterance){setFallback(true);return;}
-    let disposed=false;
-    let utterance;
-    let discovery;
-    let watchdog;
-    const cleanupDiscovery=()=>{
-      window.clearTimeout(discovery);
-      engine.removeEventListener?.("voiceschanged",tryVoice);
+    const slots=ledaNameSlots(mission,part);
+    if(!studentId||!slots||!window.OfflineAudioContext){setSelection(clip);return;}
+    let stopped=false, audioUrl="";
+    const abort=new AbortController();
+    const fallback=()=>{
+      if(stopped)return;
+      stopped=true;abort.abort();setSelection(clip);
     };
-    const useLeda=()=>{
-      if(disposed)return;
-      cleanupDiscovery();
-      window.clearTimeout(watchdog);
-      if(utterance){utterance.onerror=null;engine.cancel();}
-      setFallback(true);
-    };
-    function tryVoice(){
-      if(disposed||utterance)return;
-      const voice=localMalayMissionVoice(engine.getVoices());
-      if(!voice)return;
-      cleanupDiscovery();
-      utterance=new Utterance(script);
-      utterance.voice=voice;
-      utterance.lang=voice.lang;
-      utterance.rate=.89;
-      utterance.onstart=()=>window.clearTimeout(watchdog);
-      utterance.onerror=useLeda;
-      watchdog=window.setTimeout(useLeda,2500);
-      try{engine.speak(utterance);}catch{useLeda();}
+    const deadline=window.setTimeout(fallback,1800);
+    async function assemble(){
+      try{
+        const name=await fetchStudentNameVoice(studentId);
+        if(stopped)return;
+        if(!name){fallback();return;}
+        const rate=24000;
+        const ctx=new window.OfflineAudioContext(1,1,rate);
+        const source=await fetch(clip.url,{signal:abort.signal,credentials:"omit"});
+        if(!source.ok)throw Error("No lesson clip");
+        const [original,spokenName]=await Promise.all([
+          source.arrayBuffer().then(bytes=>ctx.decodeAudioData(bytes)),
+          name.arrayBuffer().then(bytes=>ctx.decodeAudioData(bytes)),
+        ]);
+        if(stopped)return;
+        const joined=joinLedaSamples(original.getChannelData(0),spokenName.getChannelData(0),rate,slots);
+        if(!joined){fallback();return;}
+        audioUrl=URL.createObjectURL(monoWav(joined,rate));
+        stopped=true;setSelection({...clip,url:audioUrl});
+      }catch{fallback();}
+      finally{window.clearTimeout(deadline);}
     }
-    engine.addEventListener?.("voiceschanged",tryVoice);
-    discovery=window.setTimeout(useLeda,300);
-    tryVoice();
-    return ()=>{
-      disposed=true;
-      cleanupDiscovery();
-      window.clearTimeout(watchdog);
-      if(utterance){utterance.onerror=null;engine.cancel();}
-    };
-  },[enabled,ready,script]);
-  if(!fallback)return null;
+    void assemble();
+    return ()=>{stopped=true;window.clearTimeout(deadline);abort.abort();if(audioUrl)URL.revokeObjectURL(audioUrl);};
+  },[clip,enabled,ready,mission,part,studentId]);
+  if(!selection)return null;
   return <StudyQuestLedaNotePlayer pupil enabled={enabled} ready={ready} repeat={false}
-    clip={clip} auto={enabled&&ready} label="Sapaan dan misi"/>;
+    clip={selection} auto={enabled&&ready} label={part==="closing"?"Misi Berjaya":"Sapaan dan misi"}/>;
 }

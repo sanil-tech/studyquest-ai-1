@@ -5,8 +5,7 @@ import StudyQuestLedaReview,{onLedaReviewPlay} from "@/components/StudyQuestLeda
 import {ADD_SUB_LEDA_AUDIO} from "@/data/kssr/tambahTolakLedaAudio.mjs";
 import {tolakLagiLedaSample} from "@/data/kssr/tambahTolakLedaPreview.mjs";
 import StudyQuestPersonalOpening from "@/components/StudyQuestPersonalOpening.jsx";
-import {ledaReadText} from "@/data/kssr/tambahTolakLedaPlan.mjs";
-import {cleanMissionNickname,sukuGreeting,sukuMissionChallenge} from "@/lib/sukuMissionCopy.mjs";
+import {sukuGreeting,sukuMissionChallenge} from "@/lib/sukuMissionCopy.mjs";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronDown, ClipboardList, Volume2, VolumeX } from "lucide-react";
@@ -356,9 +355,6 @@ function AddSubPreviewContent({student}) {
   const nickname=live?student.nickname:sampleNickname;
   const openingGreeting=sukuGreeting(nickname);
   const openingChallenge=sukuMissionChallenge(story.challenge,nickname);
-  const personalOpening=cleanMissionNickname(nickname)
-    ? [openingGreeting,ledaReadText(story.opening),sukuMissionChallenge(ledaReadText(story.challenge),nickname)].join(" ")
-    : "";
   const ledaPart=stage===0?"opening":mainEnding?"closing":null;
   const ledaClip=ledaPart?ADD_SUB_LEDA_AUDIO[topic.id]?.[ledaPart]:null;
   const artKey=topic.id+":"+ledaPart;
@@ -420,8 +416,9 @@ function AddSubPreviewContent({student}) {
             </button>
             <span className="text-[#42604E]">{audioCount} bacaan nota dan latihan.</span>
           </div>}
-          {ledaClip?<>{testFlow&&stage===0&&personalOpening
-            ? <StudyQuestPersonalOpening key={ledaClip.url+":"+nickname+":"+autoLeda} clip={ledaClip} script={personalOpening} enabled={autoLeda} ready={readyForStory}/>
+          {ledaClip?<>{live&&student.studentId&&nickname
+            ? <StudyQuestPersonalOpening key={ledaClip.url+":"+student.studentId+":"+nickname+":"+autoLeda} clip={ledaClip} studentId={student.studentId}
+              mission={topic.id} part={ledaPart} enabled={autoLeda} ready={readyForStory}/>
             : <StudyQuestLedaNotePlayer key={ledaClip.url} pupil={testFlow} enabled={autoLeda} ready={readyForStory} repeat={false} clip={ledaClip} label={mainEnding?"Misi Berjaya":"Sapaan dan misi"} auto={autoLeda&&readyForStory}/>}
             {!testFlow&&<details className="text-sm"><summary className="cursor-pointer font-bold">Lihat skrip bacaan</summary><p>{ledaClip.script}</p></details>}</>:stage===1?null:noteClip?
             <StudyQuestLedaNotePlayer key={noteClip.url} pupil={testFlow} enabled={autoLeda} clip={noteClip} label={stage===1?"Penerangan Teroka":flip?"Jawapan Kad Ingat":"Soalan Kad Ingat"} auto={autoLeda}/>:

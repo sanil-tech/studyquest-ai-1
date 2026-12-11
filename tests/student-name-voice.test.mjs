@@ -95,3 +95,18 @@ test("private pronunciation activation, adult ownership, clip reuse, rename and 
     delete globalThis.voiceTestClient;
   }
 });
+
+import {joinLedaSamples,monoWav} from "../src/lib/composeStudentNameVoice.mjs";
+import {ledaNameSlots} from "../src/data/kssr/tambahTolakLedaNameSlots.mjs";
+test("a reusable name waveform is inserted twice without modifying the generic reading",async()=>{
+  const generic=Float32Array.from({length:100},(_,i)=>i/100);
+  const name=Float32Array.from([.5,.5,.5,.5,.5]);
+  const joined=joinLedaSamples(generic,name,10,[10,2,6]);
+  assert.ok(joined);
+  assert.equal(joined.length,114);
+  assert.deepEqual([...joined.slice(21,26)],[...name]);
+  assert.deepEqual([...joined.slice(68,73)],[...name]);
+  assert.equal(joinLedaSamples(generic,name,10,[12,2]),null);
+  assert.equal(new DataView(await monoWav(joined,10).arrayBuffer()).getUint32(40,true),228);
+  assert.deepEqual(ledaNameSlots("kenali-tambah","opening"),[18.2,.86,11.77]);
+});
