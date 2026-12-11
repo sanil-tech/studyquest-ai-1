@@ -1001,6 +1001,9 @@ export default function AdminContentStudio() {
         <Link to="/admin/content-studio/tambah-dan-tolak" className="inline-flex min-h-10 items-center gap-2 rounded-xl px-1 text-sm font-bold text-[#1B4D36] underline underline-offset-4 focus-visible:outline focus-visible:outline-2">
           <BookOpen aria-hidden="true" className="size-4 shrink-0" /> Draf Bab Tambah dan Tolak · Tahun 1
         </Link>
+        <Link to="/admin/content-studio/wang" className="ml-4 inline-flex min-h-11 items-center gap-2 rounded-xl px-1 text-sm font-bold text-emerald-950 underline underline-offset-4">
+          <BookOpen aria-hidden="true" className="size-4 shrink-0" /> Draf Bab Wang · Tahun 1
+        </Link>
       </div>
       {/* Bar Atas Studio Pentadbir */}
       <header className="sticky top-0 z-30 h-16 px-4 sm:px-6 bg-white/95 backdrop-blur border-b border-[#DEE3D8] flex items-center justify-between gap-4">

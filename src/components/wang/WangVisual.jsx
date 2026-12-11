@@ -6,8 +6,8 @@ function Token({value}){
  return <span className={"relative inline-grid shrink-0 place-items-center whitespace-nowrap border-4 border-white/70 font-black leading-none shadow-md ring-1 "+(note?"h-[55px] w-[94px] rounded-lg text-xl ":"h-[59px] w-[59px] rounded-full text-base ")+c}><span className="relative">{value}</span><span aria-hidden="true" className={"pointer-events-none absolute inset-0.5 border border-current opacity-25 "+(note?"rounded-md":"rounded-full")}/></span>;
 }
 export default function WangVisual({groups,labels=[]}){
- return <figure className="my-2 flex w-full flex-wrap justify-center gap-2 rounded-2xl border border-emerald-950/15 bg-emerald-50/65 p-3" aria-label="Rajah wang latihan">
- {groups.map((values,i)=><div key={i} className="min-w-0 flex-[1_1_9rem] rounded-xl border border-emerald-900/15 bg-white px-2 py-3 text-center shadow-sm">
- {labels[i]&&<div className="mb-2 font-extrabold text-emerald-950">{labels[i]}</div>}<div className="flex flex-wrap items-center justify-center gap-2.5">{values.map((value,j)=><Token key={j} value={value}/>)}</div></div>)}
- <figcaption className="w-full text-center text-xs font-semibold text-emerald-900">Rajah wang latihan</figcaption></figure>;
+ return <span className="my-2 flex w-full flex-wrap justify-center gap-2 rounded-2xl border border-emerald-950/15 bg-emerald-50/65 p-3" role="group" aria-label="Rajah wang latihan">
+ {groups.map((values,i)=><span key={i} className="min-w-0 flex-[1_1_9rem] rounded-xl border border-emerald-900/15 bg-white px-2 py-3 text-center shadow-sm">
+ {labels[i]&&<span className="mb-2 block font-extrabold text-emerald-950">{labels[i]}</span>}<span className="flex flex-wrap items-center justify-center gap-2.5">{values.map((value,j)=><Token key={j} value={value}/>)}</span></span>)}
+ <span className="w-full text-center text-xs font-semibold text-emerald-900">Rajah wang latihan</span></span>;
 }

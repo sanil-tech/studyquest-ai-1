@@ -1,5 +1,4 @@
 import React from "react";
-import {Image} from "@/components/ui/image";
 import shop from "@/assets/images/story_t4_kedai_buku_wang_1796045546674.jpg";
 import WangVisual from "./WangVisual";
 export default function WangStory({lesson,ending=false,name=""}){
@@ -7,7 +6,7 @@ export default function WangStory({lesson,ending=false,name=""}){
  <p className="text-xs font-black uppercase tracking-widest text-emerald-700">{ending?"Misi Berjaya":"Misi"} · {lesson.scene}</p>
  <div className="grid items-start gap-3 md:grid-cols-2">
  <div className="overflow-hidden rounded-2xl border border-emerald-800/20 bg-emerald-50">
- <Image src={shop} alt="Ilustrasi suasana kedai buku sekolah" className="aspect-video w-full" fittingType="fill"/>
+ <img src={shop} alt="Ilustrasi suasana kedai buku sekolah" className="aspect-video w-full object-cover"/>
  <p className="px-3 py-2 text-xs font-semibold text-emerald-900">Suasana kedai buku sekolah</p></div>
  <div>
  <h2 className="mb-2 text-xl font-black text-emerald-950">{ending?(name?"Syabas, "+name+"!":"Syabas!"):(name?"Hai, "+name+"! Apa khabar?":"Hai! Apa khabar?")}</h2>
