@@ -60,3 +60,24 @@
     animation:sq-badge-arrive .62s 1.55s ease-out both;
   }
 }
+
+/* A single burst, then coin landing, XP reveal and companion progress. */
+.sq-celebrate-confetti{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.sq-celebrate-confetti i{position:absolute;top:0;left:var(--sq-confetti-edge);width:7px;height:11px;border-radius:2px;background:var(--sq-confetti-tone);opacity:0}
+.sq-celebrate-confetti i:nth-child(3n){width:8px;height:8px;border-radius:50%}
+.sq-celebrate-xp-star{position:relative;display:grid;place-items:center;flex:none}
+.sq-celebrate-xp-star i{position:absolute;width:5px;height:5px;border-radius:50%;background:#eca93d;opacity:0}
+.sq-celebrate-xp-star i:nth-child(2){top:0;left:1px;--sq-star-x:-10px;--sq-star-y:-8px}
+.sq-celebrate-xp-star i:nth-child(3){top:0;right:1px;--sq-star-x:10px;--sq-star-y:-7px}
+.sq-celebrate-xp-star i:nth-child(4){bottom:1px;right:0;--sq-star-x:9px;--sq-star-y:8px}
+@media(prefers-reduced-motion:no-preference){
+  .sq-celebrate[data-motion=yes] .sq-celebrate-confetti i{animation:sq-adventure-confetti 1.1s var(--sq-confetti-delay) cubic-bezier(.13,.54,.26,1) both}
+  .sq-celebrate[data-motion=yes][data-pace=adventure] .sq-celebrate-coins i{animation:sq-coins .70s calc(.23s + var(--sq-i)*.085s) ease-in both}
+  .sq-celebrate[data-motion=yes][data-pace=adventure] .sq-celebrate-xp-star>svg{animation:sq-adventure-star .58s .87s cubic-bezier(.2,.7,.25,1) both}
+  .sq-celebrate[data-motion=yes][data-pace=adventure] .sq-celebrate-xp-star i{animation:sq-adventure-star-trail .46s 1.04s ease-out both}
+  .sq-celebrate[data-motion=yes][data-pace=adventure] .sq-celebrate-meter span{animation:sq-meter .75s 1.12s ease-out both}
+  .sq-celebrate[data-motion=yes][data-pace=adventure] .sq-celebrate-companion:not([data-hatch=yes]) .sq-celebrate-shell{animation:sq-egg-wiggle .68s 1.09s ease-out both}
+}
+@keyframes sq-adventure-confetti{0%{transform:translateY(-10px) rotate(0);opacity:0}22%{opacity:.95}72%{opacity:.8}100%{transform:translate(var(--sq-confetti-x),var(--sq-confetti-y)) rotate(var(--sq-confetti-turn));opacity:0}}
+@keyframes sq-adventure-star{0%{transform:scale(.78);opacity:.7}55%{transform:scale(1.32) rotate(12deg);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes sq-adventure-star-trail{0%{transform:translate(0,0);opacity:0}35%{opacity:1}100%{transform:translate(var(--sq-star-x),var(--sq-star-y));opacity:0}}

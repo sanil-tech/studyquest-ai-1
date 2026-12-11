@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { ArrowLeft, Coins, Sparkles } from "lucide-react";
+import { ArrowLeft, Coins, Sparkles, Star } from "lucide-react";
 import BadgeArtwork, { hasBadgeArtwork } from "@/components/student/BadgeArtwork";
 import SkylerStoryCard from "@/components/student/SkylerStoryCard";
 import suku from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
@@ -13,7 +13,7 @@ import { missionCelebrationBadges } from "@/lib/achievements";
 import "./subtopicRewardNotice.css";
 
 const seen=new Set(), playedSounds=new Set();
-function useRewardSound(receipt,hatch,enabled){
+function useRewardSound(receipt,hatch,enabled,pace){
   const id=receipt?.receipt;
   useEffect(()=>{
     if(!id||!enabled||playedSounds.has(id))return;
@@ -24,6 +24,7 @@ function useRewardSound(receipt,hatch,enabled){
     const voiceBusy=()=>["loading","playing"].includes(getTeacherVoiceState().status);
     const cancel=waitForRewardSound({
       busy:()=>document.hidden||voiceBusy()||activeMedia(),
+      quietFor:pace==="adventure"?840:500,
       play:()=>{
         playedSounds.add(id);
         if(playedSounds.size>256)playedSounds.delete(playedSounds.values().next().value);
@@ -40,7 +41,7 @@ function useRewardSound(receipt,hatch,enabled){
       document.removeEventListener("play",silenceForVoice,true);
       document.removeEventListener("visibilitychange",stopWhenHidden);
     };
-  },[id,hatch,enabled]);
+  },[id,hatch,enabled,pace]);
 }
 function CoinBalance({receipt,motion,pace}) {
   const [value,setValue]=useState(motion?receipt.coinsBefore:receipt.coinsAfter);
@@ -49,7 +50,7 @@ function CoinBalance({receipt,motion,pace}) {
     let tick, start;
     const count=now=>{
       start??=now;
-      const [delay,span]=pace==="add-sub"?[560,820]:[470,620];
+      const [delay,span]=pace==="adventure"?[710,640]:pace==="add-sub"?[560,820]:[470,620];
       const ratio=Math.min(1,Math.max(0,(now-start-delay)/span));
       setValue(Math.round(receipt.coinsBefore+(receipt.coinsAfter-receipt.coinsBefore)*ratio));
       if(ratio<1)tick=requestAnimationFrame(count);
@@ -88,12 +89,28 @@ function Companion({receipt,motion}) {
 function MapAction({onMap}) {
   return onMap?<button type="button" onClick={onMap} className="min-h-11 inline-flex items-center gap-2 rounded-xl bg-teal-900 px-4 py-2 font-bold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"><ArrowLeft size={18} aria-hidden="true"/>Kembali ke peta</button>:null;
 }
+const confettiColours=["#1a9478","#ffc842","#ab66db","#f17281","#57bcee"];
+function AdventureConfetti() {
+  const shapes=Array.from({length:24},(_,i)=>{
+    const side=i<12?-1:1,j=i%12;
+    return <i key={i} style={{
+      "--sq-confetti-tone":confettiColours[(j+Math.floor(i/12))%confettiColours.length],
+      "--sq-confetti-edge":(side<0?8:92)+"%",
+      "--sq-confetti-x":(side*-1*(12+(j*11)%95))+"px",
+      "--sq-confetti-y":(28+(j*17)%100)+"px",
+      "--sq-confetti-turn":(side*(45+(j*29)%280))+"deg",
+      "--sq-confetti-delay":((j%4)*39)+"ms",
+    }}/>;
+  });
+  return <span className="sq-celebrate-confetti" aria-hidden="true">{shapes}</span>;
+}
+
 function NewAward({reward,onMap,receipt,audioEnabled,pace,preview}) {
   const core=reward.xp>0;
   const title=useRef(null);
   const newBadges=core?missionCelebrationBadges(receipt):[];
   const hatch=Boolean(core&&receipt&&getCreatureStageProgress(creatureForReceipt(receipt),receipt.xpBefore).currentStage.stage===1&&getCreatureStageProgress(creatureForReceipt(receipt),receipt.xpAfter).currentStage.stage>=2);
-  useRewardSound(receipt,hatch,audioEnabled);
+  useRewardSound(receipt,hatch,audioEnabled,pace);
   const [motion]=useState(()=>Boolean(core&&receipt?.receipt&&!seen.has(receipt.receipt)&&
     typeof window!=="undefined"&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches));
   useEffect(()=>{if(receipt?.receipt){seen.add(receipt.receipt);if(seen.size>256)seen.delete(seen.values().next().value);}},[receipt?.receipt]);
@@ -107,6 +124,7 @@ function NewAward({reward,onMap,receipt,audioEnabled,pace,preview}) {
       <MapAction onMap={onMap}/>
     </div>;
   return <section className="sq-celebrate" aria-label="Sambutan Misi Berjaya" data-motion={motion?"yes":"no"} data-pace={pace}>
+    {motion&&pace==="adventure"&&<AdventureConfetti/>}
     <div className="sq-celebrate-heading">
       <img src={suku} alt="Suku Penyu" width="64" height="64"/>
       <div>
@@ -121,7 +139,12 @@ function NewAward({reward,onMap,receipt,audioEnabled,pace,preview}) {
         {receipt&&<p className="text-sm">Baki: <CoinBalance receipt={receipt} motion={motion} pace={pace}/></p>}</div>
         {motion&&Array.from({length:Math.min(reward.coins,5)},(_,i)=><i aria-hidden="true" key={i} style={{"--sq-i":i,"--sq-x":((i-2)*20)+"px"}}/>)}
       </div>
-      <div className="sq-celebrate-chip"><Sparkles size={22} aria-hidden="true"/><strong>+{reward.xp} XP</strong></div>
+      <div className="sq-celebrate-chip sq-celebrate-xp">
+        {pace==="adventure"?<span className="sq-celebrate-xp-star" aria-hidden="true">
+          <Star size={24} fill="#ffce54"/><i/><i/><i/>
+        </span>:<Sparkles size={22} aria-hidden="true"/>}
+        <strong>+{reward.xp} XP</strong>
+      </div>
     </div>
     {newBadges.length > 0 && (
       <div role="status" className="rounded-2xl border border-[#EAD29A] bg-[#FFF7E0] p-3 text-[#533609] sm:p-4">

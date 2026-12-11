@@ -254,7 +254,7 @@ function ScriptReview({lesson}){
   </div>
  </details>;
 }
-function WorkArea({lesson,test,nickname,onMap}){
+function WorkArea({lesson,test,nickname,onMap,onNextMission}){
  const [stage,go]=useState(0),[furthest,furthestSet]=useState(0),[done,setDone]=useState(false),[bonus,setBonus]=useState(false),[bonusDone,setBonusDone]=useState(false);
  const heading=useRef(null);
  const [celebrate,setCelebrate]=useState(false);
@@ -269,10 +269,11 @@ function WorkArea({lesson,test,nickname,onMap}){
     onDone={()=>bonus?setBonusDone(true):setDone(true)} onCelebrate={()=>setCelebrate(true)}/>
   </article>
   <MissionCelebrationDialog open={done&&!bonus&&celebrate} onClose={()=>setCelebrate(false)} preview actions={<>
-   <button type="button" className={action} onClick={onMap}>Kembali ke peta</button>
+   {onNextMission&&<button type="button" className={action} onClick={onNextMission}>Pengembaraan seterusnya <ArrowRight size={17} aria-hidden="true"/></button>}
+   <button type="button" className={onNextMission?button:action} onClick={onMap}>Kembali ke peta</button>
    <button type="button" className={button} onClick={openBonus}>Cuba Bonus</button>
   </>}>
-   <SubtopicRewardNotice preview reward={previewMissionAward(lesson.id)}/>
+   <SubtopicRewardNotice preview pace="adventure" reward={previewMissionAward(lesson.id)}/>
   </MissionCelebrationDialog>
   {!test&&<ScriptReview lesson={lesson}/>}
  </>;
@@ -282,6 +283,7 @@ export default function AdminPecahanPreview({portable=false}){
  const lesson=id&&FRAC_CHAPTER.some(l=>l.id===id)?lessonLocation(id):null;
  const [test,setTest]=useState(false),[nickname,name]=useState("Ari");
  const open=(id)=>update(id?{misi:id}:{});
+ const nextMission=lesson?FRAC_CHAPTER[FRAC_CHAPTER.indexOf(lesson)+1]:undefined;
  return <main className="fp-page" lang="ms">
   <div className="fp-shell">
   <div className="fp-head-nav">{!portable&&<Link className={button} to="/admin/content-studio"><ArrowLeft size={17}/> Admin Studio</Link>}{lesson&&<button type="button" onClick={()=>open(null)} className={button}><Compass size={17}/> Peta Pecahan</button>}</div>
@@ -294,7 +296,7 @@ export default function AdminPecahanPreview({portable=false}){
    <div className="fp-review-controls"><div><p className="fp-kicker">{lesson.optional?"Aktiviti Pilihan":lesson.track}</p><h2>{lesson.title}</h2></div>
     <div className="fp-control-actions">{!lesson.optional&&<button className={button} aria-pressed={test} type="button" onClick={()=>setTest(!test)}>{test?"Keluar ujian aliran":"Uji aliran murid"}</button>}
     <label>Nama contoh <input value={nickname} onChange={e=>name(e.target.value.slice(0,28))}/></label></div>
-   </div><WorkArea key={lesson.id+":"+test} lesson={lesson} test={test} nickname={nickname.trim()} onMap={()=>open(null)}/>
+   </div><WorkArea key={lesson.id+":"+test} lesson={lesson} test={test} nickname={nickname.trim()} onMap={()=>open(null)} onNextMission={nextMission?()=>open(nextMission.id):undefined}/>
   </>:<section className="fp-chapters" aria-labelledby="fp-peta">
     <h2 id="fp-peta">Pilih Hentian</h2><p>Tiga misi pendek. Mulakan dengan satu perdua.</p>
     <ol>{FRAC_CHAPTER.map((l,i)=><li key={l.id}><button type="button" onClick={()=>open(l.id)}>

@@ -52,7 +52,7 @@ export default function PublishedAddSubStudent({mission,lessonVersionId,nickname
     return {mission,lessonVersionId,studentId:child?.id||user?.id,nickname:child?.name||nickname,onMap,onReview,
       onBonus:read.completed&&!read.bonusClaimed?onBonus:undefined,review,checkpoint,
       completed:read.completed,bonusClaimed:read.bonusClaimed,
-      renderReward:review?undefined:(reward,sound)=><SubtopicRewardNotice audioEnabled={sound} pace="add-sub" reward={reward}/>,
+      renderReward:review?undefined:(reward,sound)=><SubtopicRewardNotice audioEnabled={sound} pace="adventure" reward={reward}/>,
       saveCheckpoint:review?undefined:state=>call("checkpoint",{state}),
       finish:review?undefined:(bonus,answers)=>call(bonus?"bonus":"complete",{answers})};
   },[mission,lessonVersionId,nickname,child?.name,child?.id,user?.id,onMap,onReview,onBonus,mode,read,call]);

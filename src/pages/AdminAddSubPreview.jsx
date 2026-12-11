@@ -545,7 +545,7 @@ function AddSubPreviewContent({student}) {
                 {review&&student.onBonus&&<button type="button" className={btn} onClick={student.onBonus}>Cuba Bonus Asal</button>}
                 {!review&&live&&student.completed&&student.onReview&&<button type="button" className={btn} onClick={student.onReview}>Ulang Kaji</button>}
                 {!review&&!bonus&&!bonusClaimed&&<button type="button" className={btn} onClick={startBonus}>Cuba Bonus</button>}
-                {live?<button type="button" className={strong} onClick={student.onMap}>Kembali ke peta</button>:i+1<ADD_SUB_CHAPTER.length&&<button type="button" className={strong} onClick={()=>start(ADD_SUB_CHAPTER[i+1].id)}>Subtopik seterusnya</button>}
+                {live?<button type="button" className={strong} onClick={student.onMap}>Kembali ke peta</button>:i+1<ADD_SUB_CHAPTER.length&&<button type="button" className={strong} onClick={()=>start(ADD_SUB_CHAPTER[i+1].id)}>Pengembaraan seterusnya <ArrowRight aria-hidden="true" className="size-4"/></button>}
               </>}
             </div>
             </div>
@@ -553,12 +553,12 @@ function AddSubPreviewContent({student}) {
           <MissionCelebrationDialog open={canCelebrate&&celebrationOpen} onClose={()=>setCelebrationOpen(false)} preview={!live} actions={<>
             {!bonusClaimed&&<button type="button" className={btn} onClick={startBonus}>Cuba Bonus</button>}
             {live?<button type="button" className={strong} onClick={student.onMap}>Kembali ke peta</button>:
-             i+1<ADD_SUB_CHAPTER.length?<button type="button" className={strong} onClick={()=>start(ADD_SUB_CHAPTER[i+1].id)}>Subtopik seterusnya</button>:
+             i+1<ADD_SUB_CHAPTER.length?<button type="button" className={strong} onClick={()=>start(ADD_SUB_CHAPTER[i+1].id)}>Pengembaraan seterusnya <ArrowRight aria-hidden="true" className="size-4"/></button>:
              <Link className={strong} to="/admin/content-studio">Kembali ke Admin Studio</Link>}
             <button type="button" className={btn} onClick={()=>setCelebrationOpen(false)}>Tutup</button>
           </>}>
            {live?student.renderReward?.(coreAward,autoLeda&&(!ledaClip||closingVoiceStatus==="ended")):
-             <SubtopicRewardNotice preview pace="add-sub" reward={coreAward}/>}
+             <SubtopicRewardNotice preview pace="adventure" reward={coreAward} audioEnabled={autoLeda&&(!ledaClip||closingVoiceStatus==="ended")}/>}
           </MissionCelebrationDialog>
           {(stage===0||stage===2)&&<button type="button" className={strong} disabled={testFlow&&stage===2&&!cubaCorrect} onClick={()=>go(stage+1,true)}>{stage===0?"Jom Teroka":"Pergi ke Ingat"} <ArrowRight aria-hidden="true" className="size-4"/></button>}
           {!testFlow&&<details className="rounded-2xl border border-[#DCEEDE] px-3 py-2 text-sm">
