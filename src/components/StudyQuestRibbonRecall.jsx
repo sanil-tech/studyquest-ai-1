@@ -27,7 +27,12 @@ export default function StudyQuestRibbonRecall({kind,values}) {
     <div className="grid grid-cols-2 gap-2">
       <Bundles n={full}/><Strips n={loose} label={loose+" jalur sudah longgar"}/>
     </div>
-    <p className="rounded-lg bg-[#FBE5EC] px-2 py-1.5 text-center text-sm font-bold">Aina perlukan {needed} jalur untuk hiasan.</p>
+    <div className="rounded-lg bg-[#FBE5EC] px-2 py-1.5 text-center text-sm font-bold">
+      <p>Aina perlukan {needed} jalur untuk hiasan.</p>
+      <div aria-hidden="true" className="mt-1 flex flex-wrap justify-center gap-1">
+        {Array.from({length:needed},(_,i)=><span data-ribbon-target="" key={i} className="h-3 w-5 rounded-sm border border-dashed border-[#9A4465] bg-white"/>)}
+      </div>
+    </div>
   </div>;
   if(kind==="ribbon-exchange")return <div data-ribbon-recall="exchange" className={panel}>
     <p className="text-center font-black">Buka 1 ikat. Tiada jalur dibuang.</p>

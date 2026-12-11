@@ -56,7 +56,7 @@ export const ADD_SUB_MEMORY_CARDS={
     C("baki","20 + 3","Dua ikat dan tiga pensel longgar masih ada. Berapa baki?","Bakinya 23 batang.",V("places",[23],"✏️")),
   ],
   "tolak-lagi":[
-    C("cukup","42 − 7","Suku ada 42 jalur reben. Aina perlukan 7 untuk hiasan kelas. Adakah 2 jalur longgar cukup?","Tidak. Empat ikat masih tertutup. Suku perlu buka satu ikat dahulu.",rebenAsal,rebenAsal),
+    C("cukup","42 − 7","Suku ada 42 jalur reben: 4 ikat dan 2 jalur longgar. Aina perlukan 7 jalur untuk hiasan kelas. Adakah 2 jalur longgar cukup?","Tidak. Empat ikat masih tertutup. Suku perlu buka satu ikat dahulu.",rebenAsal,rebenAsal),
     C("buka","Buka satu ikat","Suku ada 4 ikat dan 2 jalur longgar. Dia buka 1 ikat. Berapa jalur longgar ada sekarang?","Satu ikat berisi 10 jalur. Campur dengan 2 jalur yang memang sudah longgar: 10 + 2 = 12 jalur longgar.",R("ribbon-exchange",42),rebenAsal),
     C("kekal","Buka bukan buang","Suku sudah buka satu ikat, tetapi belum beri reben kepada Aina. Adakah jumlah 42 jalur itu berubah?","Tidak. Masih 42 jalur: 3 ikat mengandungi 30 jalur, dan 12 jalur kini longgar.",R("ribbon-exchange",42)),
     C("ambil","12 − 7","Selepas buka satu ikat, Suku ada 12 jalur longgar. Dia beri 7 kepada Aina. Berapa jalur longgar tinggal?","Tinggal 5 jalur longgar. Tiga ikat masih tertutup.",R("ribbon-remove",42,7)),

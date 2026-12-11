@@ -40,6 +40,7 @@ test("all twelve admin-preview pages render their own Misi and five stops",async
   const ribbon=mod.exports.render("/admin/content-studio/tambah-dan-tolak?misi=tolak-lagi&hentian=ingat");
   assert.equal((ribbon.match(/data-ribbon-bundle=/g)||[]).length,4);
   assert.equal((ribbon.match(/data-ribbon-strip=/g)||[]).length,2);
+  assert.equal((ribbon.match(/data-ribbon-target=/g)||[]).length,7);
   assert.ok(ribbon.includes("Kotak Suku: ")&&ribbon.includes("untuk hiasan.")&&!ribbon.includes("Suku perlu buka satu ikat dahulu"));
   const exchange=mod.exports.renderRibbon("ribbon-exchange",[42]);
   assert.equal((exchange.match(/data-ribbon-bundle=/g)||[]).length,3);
