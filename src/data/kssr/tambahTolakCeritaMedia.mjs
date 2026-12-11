@@ -1,24 +1,24 @@
-/** One unique preview illustration per opening and per ending. */
+/** Separate opening and ending illustrations for each Studio mission. */
 export const ADD_SUB_STORY_MEDIA = {
   "kenali-tambah": {
     "opening": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/f35299f6270b12d76bf6fd7a4e7c94da_Kenali-Tambah-Misi-Label-3-dan-2.webp",
     "closing": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/8716de0b99747105951d1fc49a22bb7b_Kenali-Tambah-Penutup-Lima-Strawberi.webp"
   },
   "tambah-cepat": {
-    "opening": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/8935e216ca74514a16e606c305e3eaba_tambah-cepat-pembuka.webp",
-    "closing": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/0c79500408221ba67bf3c9fcd7e40f50_tambah-cepat-penutup.webp"
+    "opening": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/5c01cdb2d1ed5457958be549bde9d8c3_tambah-cepat-pembuka-disemak.webp",
+    "closing": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/ecf51704f570e344ea1440be763683e8_tambah-cepat-penutup-disemak.webp"
   },
   "tambah-mudah": {
     "opening": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/b0312281013faa81d2c700f8faa1e40d_Tambah-Mudah-Pembuka-Pensel-24-dan-13.webp",
     "closing": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/46eb30dfc4b5855915c41b95699bd21d_Tambah-Mudah-Penutup-Kotak-37.webp"
   },
   "tambah-lagi": {
-    "opening": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/c6d92268bc25cd8d39dfee368ea68cac_tambah-lagi-pembuka.webp",
-    "closing": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/88ed4cdcebd20168fd8351c8c91ca401_tambah-lagi-penutup.webp"
+    "opening": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/5da9707071675ce5a678fb85f3924b4c_tambah-lagi-pembuka-disemak.webp",
+    "closing": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/9fe43bbdcc4c67ceb1b020e252566efc_tambah-lagi-penutup-disemak.webp"
   },
   "kenali-tolak": {
-    "opening": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/35ef1d306edf79509bab680b352b89fa_kenali-tolak-pembuka.webp",
-    "closing": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/3dd4414df83db10428d0df246c97521d_kenali-tolak-penutup.webp"
+    "opening": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/104579141072118104fad255f8a28bd0_kenali-tolak-pembuka-disemak.webp",
+    "closing": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/9e9424da797331818fcfde692a27874a_kenali-tolak-penutup-disemak.webp"
   },
   "tolak-cepat": {
     "opening": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/62defe6f309c9b532cc496ae1d656526_tolak-cepat-pembuka.webp",

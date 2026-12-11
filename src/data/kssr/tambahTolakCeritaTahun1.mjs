@@ -1,4 +1,4 @@
-/** Story art is narrative only. Mathematical quantities remain in the deterministic Teroka boards. */
+/** Story illustrations match the named objects and labels. The exact Teroka boards remain separate. */
 export const ADD_SUB_STORIES = {
   "kenali-tambah": {
     "title": "Pinggan untuk Tetamu",
@@ -15,8 +15,8 @@ export const ADD_SUB_STORIES = {
     "challenge": "Bantu Adam cari penanda tempat Aina menunggu.",
     "closing": "Adam sampai di penanda 10. Dia letak basikal di tepi bangku dan melambai kepada Aina.",
     "bridge": "Untuk membantu Adam, mula dari penanda 6.",
-    "openingAlt": "Adam berhenti dengan basikalnya di laluan taman. Suku ada di sisinya.",
-    "closingAlt": "Adam sampai di bangku taman dan melambai kepada Aina."
+    "openingAlt": "Adam berhenti dengan basikalnya di penanda 6. Aina menunggu di bangku taman.",
+    "closingAlt": "Adam meletak basikal di sebelah bangku dan penanda 10. Aina melambai."
   },
   "tambah-mudah": {
     "title": "Kotak Pensel Kelas",
@@ -29,21 +29,21 @@ export const ADD_SUB_STORIES = {
   },
   "tambah-lagi": {
     "title": "Paket Benih Kebun",
-    "opening": "Suku menyediakan 27 biji benih untuk kebun sekolah. Tiba-tiba Aina datang dengan 8 biji lagi. Ada cukup benih longgar untuk diisi ke dalam satu paket baharu.",
+    "opening": "Suku ada 27 biji benih: dua paket bertanda 10 dan tujuh biji di dulangnya. Aina bawa lapan biji lagi. Bantu mereka isi satu paket baharu dengan sepuluh biji.",
     "challenge": "Bantu Suku kumpulkan 10 biji menjadi satu paket. Kemudian cari jumlah semua benih.",
-    "closing": "Aina simpan tiga paket dan lima biji benih longgar. Suku tampal label 35. Esok mereka boleh bawa benih itu ke kebun.",
+    "closing": "Aina susun tiga paket dan lima biji benih longgar. Suku tunjuk label 35 pada kotak. Esok mereka boleh bawa benih itu ke kebun.",
     "bridge": "Kita lihat benih yang masih longgar dahulu.",
-    "openingAlt": "Aina dan Suku menyediakan paket benih di pondok kebun.",
-    "closingAlt": "Aina dan Suku meletakkan kotak benih yang sudah siap di tepi alatan kebun."
+    "openingAlt": "Dua paket bertanda 10 dan tujuh biji di dulang Suku. Lapan biji benih di dulang Aina.",
+    "closingAlt": "Tiga paket bertanda 10, lima biji benih longgar dan kotak berlabel 35 di hadapan Suku."
   },
   "kenali-tolak": {
     "title": "Bekal di Pondok",
-    "opening": "Di pondok rehat, Suku sediakan 7 biskut. Adam ambil 3 untuk dibawa kepada rakannya. Suku mahu tahu berapa biskut yang masih ada sebelum membuka bekal lagi.",
+    "opening": "Suku sediakan tujuh biskut di pondok rehat. Adam mahu ambil tiga untuk rakannya. Bantu Suku cari berapa biskut yang akan tinggal.",
     "challenge": "Tunjukkan berapa biskut yang tinggal.",
-    "closing": "Suku tulis baki 4 pada label. Sekarang Suku boleh beritahu rakannya berapa biskut yang masih ada.",
+    "closing": "Suku tunjuk empat biskut yang masih ada. Kad baki bertulis 4. Adam bawa bekas kecil kepada rakannya.",
     "bridge": "Mari lihat bekal sebelum Adam mengambilnya.",
-    "openingAlt": "Adam mengambil bekas bekal kecil. Suku menjaga bekas yang tinggal.",
-    "closingAlt": "Suku meletakkan label pada bekas bekal di pondok."
+    "openingAlt": "Tujuh biskut di dalam dulang biru. Adam hendak mengambil tiga ke dalam bekas merah.",
+    "closingAlt": "Empat biskut tinggal di bekas Suku dengan kad bertulis 4. Adam membawa bekas merahnya."
   },
   "tolak-cepat": {
     "title": "Cari Tempat Berkumpul",
