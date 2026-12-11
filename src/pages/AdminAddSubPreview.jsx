@@ -1,3 +1,4 @@
+import {tolakLagiLedaSample} from "@/data/kssr/tambahTolakLedaPreview.mjs";
 import {sukuGreeting} from "@/lib/sukuMissionCopy.mjs";
 import React, { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
@@ -252,6 +253,7 @@ export default function AdminAddSubPreview() {
   const mainEnding=stage===4&&complete&&!bonus;
   const praise=mainEnding?buildMissionPraise(topic.id,sampleNickname):null;
   const openingGreeting=sukuGreeting(sampleNickname);
+  const ledaSample=tolakLagiLedaSample(topic.id,sampleNickname,stage===0?"opening":mainEnding?"closing":null);
   const closingSpeech=praise?[story.closing,praise.greeting,praise.achievement,"Hari ini kamu belajar:",praise.learning].join(" "):story.closing;
   const script=stage===0?openingGreeting+" "+story.opening+" "+story.challenge:stage===1?(example===0?story.bridge+" ":"")+row.say:stage===2?topic.practice.stem:stage===3?(flip?memory.back:memory.front):complete?(bonus?"Laluan bonus selesai.":closingSpeech):activeQ.stem;
   const project=ADD_SUB_PROJECTS.find(p=>p.after===topic.id);
@@ -288,6 +290,12 @@ export default function AdminAddSubPreview() {
           <StudyQuestPreviewTrail stage={stage} onSelect={go} done={stage===4&&complete&&!bonus}/>
           <button type="button" className={btn} onClick={()=>{if(stage===3)setMemoryAudio(true);readNote(script,setAudioMessage);}}><Volume2 aria-hidden="true" className="size-4" /> Dengar bacaan pratonton</button>
           {audioMessage&&<p role="status" className="text-sm">{audioMessage}</p>}
+          {ledaSample&&<div className="space-y-1 rounded-2xl border border-[#C5DCC8] bg-[#EDF5ED] p-3" data-leda-nisa-sample="">
+            <p className="text-sm font-bold">{mainEnding?"Penutup":"Sapaan"} Leda · contoh sebutan nama Nisa</p>
+            <audio key={ledaSample} controls preload="none" className="block w-full max-w-sm" src={ledaSample}
+              aria-label={mainEnding?"Dengar penutup Leda dengan nama Nisa":"Dengar sapaan Leda dengan nama Nisa"}
+              onPlay={()=>window.speechSynthesis?.cancel()}/>
+          </div>}
           {stage===0&&<article aria-label="Babak pembuka" className="overflow-hidden rounded-3xl border border-[#D4E7D6] bg-[#F4F9F1]">
             <div data-suku-mission-greeting="" className="flex items-center gap-3 border-b border-[#D4E7D6] bg-[#EAF5E9] px-4 py-3 sm:px-6">
               <img className="size-10 shrink-0 rounded-full object-cover" src={suku} alt=""/>
