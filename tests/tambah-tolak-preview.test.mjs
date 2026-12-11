@@ -17,6 +17,10 @@ test("all twelve admin-preview pages render their own Misi and five stops",async
   for(const snippet of ["Nama contoh murid","Syabas, Nisa!","Kamu bantu Aina dapatkan 7 jalur reben.","Hari ini kamu belajar","Buka 1 ikat reben untuk mendapat 10 jalur longgar."]){
     assert.ok(ribbonsEnd.includes(snippet),snippet);
   }
+  const ledaDashboard=mod.exports.render("/admin/content-studio/tambah-dan-tolak?semak-audio=1");
+  assert.ok(ledaDashboard.includes('id="semakan-leda" open=""'));
+  assert.equal((ledaDashboard.match(/data-leda-review-player=/g)||[]).length,25);
+  assert.ok(ledaDashboard.includes("Lihat skrip bacaan"));
   const ledOpening=mod.exports.render("/admin/content-studio/tambah-dan-tolak?misi=tolak-lagi");
   assert.ok(ledOpening.includes("Dengar sapaan Leda dengan nama Nisa"));
   assert.ok(ribbonsEnd.includes("Dengar penutup Leda dengan nama Nisa")&&!ribbonsEnd.includes("Dengar sapaan Leda dengan nama Nisa"));

@@ -1,3 +1,5 @@
+import StudyQuestLedaReview,{LedaReviewPlayer,onLedaReviewPlay} from "@/components/StudyQuestLedaReview.jsx";
+import {ADD_SUB_LEDA_AUDIO} from "@/data/kssr/tambahTolakLedaAudio.mjs";
 import {tolakLagiLedaSample} from "@/data/kssr/tambahTolakLedaPreview.mjs";
 import {sukuGreeting} from "@/lib/sukuMissionCopy.mjs";
 import React, { useEffect, useState } from "react";
@@ -254,7 +256,9 @@ export default function AdminAddSubPreview() {
   const mainEnding=stage===4&&complete&&!bonus;
   const praise=mainEnding?buildMissionPraise(topic.id,sampleNickname):null;
   const openingGreeting=sukuGreeting(sampleNickname);
-  const ledaSample=tolakLagiLedaSample(topic.id,sampleNickname,stage===0?"opening":mainEnding?"closing":null);
+  const ledaPart=stage===0?"opening":mainEnding?"closing":null;
+  const ledaClip=ledaPart?ADD_SUB_LEDA_AUDIO[topic.id]?.[ledaPart]:null;
+  const ledaSample=tolakLagiLedaSample(topic.id,sampleNickname,ledaPart);
   const closingSpeech=praise?[story.closing,praise.greeting,praise.achievement,"Hari ini kamu belajar:",praise.learning].join(" "):story.closing;
   const script=stage===0?openingGreeting+" "+story.opening+" "+story.challenge:stage===1?(example===0?story.bridge+" ":"")+row.say:stage===2?topic.practice.stem:stage===3?(flip?memory.back:memory.front):complete?(bonus?"Laluan bonus selesai.":closingSpeech):activeQ.stem;
   const project=ADD_SUB_PROJECTS.find(p=>p.after===topic.id);
@@ -271,6 +275,7 @@ export default function AdminAddSubPreview() {
         <h1 className="mt-1 font-heading text-3xl font-extrabold">Tambah dan Tolak</h1>
         <p className="mt-2 text-sm text-[#DFEDE2]">12 subtopik · 5 soalan teras dan 5 bonus setiap subtopik. Tiada rekod murid atau ganjaran sebenar ditulis.</p>
       </header>
+      <StudyQuestLedaReview topics={ADD_SUB_CHAPTER} tracks={ADD_SUB_LEDA_AUDIO} initialOpen={params.get("semak-audio")==="1"}/>
       <div className="grid gap-4 lg:grid-cols-[15rem_minmax(0,1fr)]">
         <aside className={surface+" h-fit p-4"}>
           <label htmlFor="add-subtopic" className="text-sm font-bold">Pilih subtopik</label>
@@ -289,13 +294,17 @@ export default function AdminAddSubPreview() {
           <div><p className="text-xs font-bold uppercase tracking-wider text-[#4F715F]">Misi {i+1} · {topic.place}</p>
             <h2 className="mt-1 font-heading text-2xl font-black">{topic.title}</h2></div>
           <StudyQuestPreviewTrail stage={stage} onSelect={go} done={stage===4&&complete&&!bonus}/>
-          <button type="button" className={btn} onClick={()=>{if(stage===3)setMemoryAudio(true);readNote(script,setAudioMessage);}}><Volume2 aria-hidden="true" className="size-4" /> Dengar bacaan pratonton</button>
+          {ledaClip?<LedaReviewPlayer key={ledaClip.url} clip={ledaClip} part={ledaPart} details/>:
+            <button type="button" className={btn} onClick={event=>{
+              event.currentTarget.closest("main")?.querySelectorAll("audio[data-leda-review-player]").forEach(player=>player.pause());
+              if(stage===3)setMemoryAudio(true);readNote(script,setAudioMessage);
+            }}><Volume2 aria-hidden="true" className="size-4" /> Dengar bacaan peranti</button>}
           {audioMessage&&<p role="status" className="text-sm">{audioMessage}</p>}
           {ledaSample&&<div className="space-y-1 rounded-2xl border border-[#C5DCC8] bg-[#EDF5ED] p-3" data-leda-nisa-sample="">
             <p className="text-sm font-bold">{mainEnding?"Penutup":"Sapaan"} Leda · contoh sebutan nama Nisa</p>
             <audio key={ledaSample} controls preload="none" className="block w-full max-w-sm" src={ledaSample}
               aria-label={mainEnding?"Dengar penutup Leda dengan nama Nisa":"Dengar sapaan Leda dengan nama Nisa"}
-              onPlay={()=>window.speechSynthesis?.cancel()}/>
+              data-leda-review-player="" onPlay={onLedaReviewPlay}/>
           </div>}
           {stage===0&&<article aria-label="Babak pembuka" className="overflow-hidden rounded-3xl border border-[#D4E7D6] bg-[#F4F9F1]">
             <div data-suku-mission-greeting="" className="flex items-center gap-3 border-b border-[#D4E7D6] bg-[#EAF5E9] px-4 py-3 sm:px-6">
