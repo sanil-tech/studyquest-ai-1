@@ -48,9 +48,9 @@ export const FRAC_CHAPTER=[
  skill:"Satu daripada dua bahagian sama besar ialah satu perdua. Kamu juga boleh sebut setengah atau separuh.",
  teach:[
   learn("Satu roti yang lengkap",
-   step("Ini satu roti bakar. Belum ada bahagian yang dipotong.",strip()),
-   step("Bahagi roti tepat di tengah. Kini ada dua bahagian sama besar.",strip(2)),
-   step("Lihat satu bahagian berwarna. Satu daripada dua bahagian sama besar ialah satu perdua.",strip(2,[0]))),
+   step("Ini sekeping roti bakar yang belum dipotong.",food("roti",strip())),
+   step("Roti dibahagi tepat di tengah. Kini ada dua bahagian sama besar.",food("roti",strip(2))),
+   step("Lihat satu bahagian yang ditandakan. Satu daripada dua bahagian sama besar ialah satu perdua.",food("roti",strip(2,[0])))),
   learn("Tidak semua potongan menunjukkan separuh",
    step("Lihat dua potongan ini. Satu kecil, satu lagi besar.",bad()),
    step("Kedua-dua bahagian ini sama besar. Barulah satu bahagian boleh dinamakan satu perdua.",strip(2,[1]))),
@@ -59,7 +59,7 @@ export const FRAC_CHAPTER=[
    step("Satu bahagian berwarna. Ini juga satu perdua.",round(2,[1])),
    step("Setengah, separuh dan satu perdua membawa maksud yang sama di sini.",square(2,[0],"diagonal"))),
  ],
- practice:{prompt:"Lorek satu perdua pada kad segi empat sama.",board:square(2,[],"horizontal"),target:1,fraction:"1/2",hint:"Kad ini sudah ada dua bahagian sama besar. Pilih satu sahaja.",explain:"Kira semua bahagian: dua. Kira yang dilorek: satu. Itulah satu perdua."},
+ practice:{prompt:"Sentuh satu bahagian pada kad untuk menunjukkan satu perdua.",board:square(2,[],"horizontal"),target:1,fraction:"1/2",hint:"Kad ini ada dua bahagian sama besar. Sentuh satu sahaja.",explain:"Kira semua bahagian: dua. Kira yang dilorek: satu. Itulah satu perdua."},
  cards:[
   c("Satu objek penuh","Bentuk ini belum dipotong. Ia masih satu objek penuh.",strip()),
   c("1/2","Satu perdua ialah satu daripada dua bahagian sama besar.",round(2,[0])),
@@ -102,7 +102,7 @@ export const FRAC_CHAPTER=[
    step("Lihat satu bahagian berwarna: ini satu perempat.",round(4,[2])),
    step("Empat bahagian mengisi semula satu bulatan penuh.",round(4,[0,1,2,3]))),
  ],
- practice:{prompt:"Lorek satu perempat pada kad bulat.",board:round(4),target:1,fraction:"1/4",hint:"Pilih satu daripada empat bahagian yang sama besar.",explain:"Empat bahagian sama besar. Kamu lorek satu. Itulah satu perempat, atau suku."},
+ practice:{prompt:"Sentuh satu bahagian pada kad bulat untuk menunjukkan satu perempat.",board:round(4),target:1,fraction:"1/4",hint:"Sentuh satu daripada empat bahagian sama besar.",explain:"Empat bahagian sama besar. Kamu lorek satu. Itulah satu perempat, atau suku."},
  cards:[
   c("1/4","Satu perempat ialah satu daripada empat bahagian sama besar.",square(4,[0])),
   c("Suku","Suku ialah nama lain bagi satu perempat.",round(4,[1])),
@@ -147,7 +147,7 @@ export const FRAC_CHAPTER=[
    step("Pada kad B, satu daripada dua bahagian berwarna.",square(4,[0,2]),square(2,[0])),
    step("Warna menutup kawasan yang sama. Pada kad yang sama besar ini, dua perempat menutup separuh kad.",square(4,[0,2]),square(2,[0]))),
  ],
- practice:{prompt:"Lorek tiga perempat pada sepanduk.",board:strip(4),target:3,fraction:"3/4",hint:"Sepanduk ada empat bahagian. Lorek tiga sahaja.",explain:"Kamu lorek tiga daripada empat bahagian sama besar. Itu tiga perempat, atau tiga suku."},
+ practice:{prompt:"Sentuh tiga bahagian pada sepanduk untuk menunjukkan tiga perempat.",board:strip(4),target:3,fraction:"3/4",hint:"Sepanduk ada empat bahagian sama besar. Sentuh tiga sahaja.",explain:"Kamu lorek tiga daripada empat bahagian sama besar. Itu tiga perempat, atau tiga suku."},
  cards:[
   c("2/4","Dua daripada empat bahagian sama besar ialah dua perempat.",strip(4,[1,2])),
   c("3/4","Tiga daripada empat bahagian sama besar ialah tiga perempat.",strip(4,[0,1,3])),
@@ -210,7 +210,7 @@ export const FRAC_CHAPTER=[
    step("Adam membahagi sandwic kepada dua bahagian sama besar. Aina dapat satu bahagian.",food("sandwic",strip(2,[0]))),
    step("Semak: satu bahagian Aina daripada dua bahagian sama besar. Aina mendapat satu perdua.",food("sandwic",strip(2,[0])))),
  ],
- practice:{prompt:"Dulang B ada empat petak sama besar. Tiga petak akan ditanam. Tandakan tiga petak itu.",board:beds(4),target:3,fraction:"3/4",hint:"Bilang petak yang ditanam, bukan petak kosong.",explain:"Tiga daripada empat petak ditanam. Pecahan bahagian yang ditanam ialah tiga perempat."},
+ practice:{prompt:"Dulang B ada empat petak sama besar. Sentuh tiga petak yang akan ditanam.",board:beds(4),target:3,fraction:"3/4",hint:"Sentuh tiga petak yang akan ditanam.",explain:"Tiga daripada empat petak ditanam. Pecahan bahagian yang ditanam ialah tiga perempat."},
  cards:[
   c("Cari objek penuh","Tunjuk seluruh dulang sebelum memilih bahagian.",beds(4)),
   c("Bilang semua bahagian","Dulang ini ada empat petak sama besar.",beds(4)),

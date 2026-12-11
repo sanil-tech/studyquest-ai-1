@@ -3,6 +3,7 @@ import {Link,useSearchParams} from "react-router-dom";
 import {ArrowLeft,ArrowRight,BookOpen,Check,Compass,Flag,Footprints,Leaf,Play,RotateCcw} from "lucide-react";
 import {FRAC_CHAPTER,FRAC_SOURCES,FRAC_STOPS,figureTitle,fracNames,lessonLocation,sceneReading,square} from "@/data/kssr/pecahanTahun1.mjs";
 import portrait from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
+import toastRaster from "@/assets/images/pecahan-roti-bakar.webp";
 import "./pecahanPreview.css";
 
 const marks=["A","B","C"];
@@ -34,9 +35,27 @@ export function parts(v){
 function Sprout({x,y}){
  return <g transform={"translate("+x+" "+y+")"} pointerEvents="none"><path d="M0 10V-6 M0 2Q-14 3-16-7Q-4-12 0-3 M0 0Q6-11 16-9Q13 4 0 2" stroke="#234e2b" strokeWidth="2" fill="#76a53e"/></g>;
 }
+function ToastDiagram({model,story=false}){
+ const cut=model.n===2, selected=model.paint.includes(0)?"left":model.paint.includes(1)?"right":"";
+ const alt=cut?"Sekeping roti bakar dibahagi tepat di tengah menjadi dua bahagian sama besar."+(selected?" Satu bahagian ditandakan sebagai satu perdua.":""):"Sekeping roti bakar yang belum dipotong.";
+ return <div className="fp-toast" role="img" aria-label={alt} data-toast-state={cut?(selected?"selected":"halves"):"whole"} data-story={story||undefined}>
+  <span className="fp-toast-plate" aria-hidden="true"/>
+  <div className="fp-toast-shape" aria-hidden="true">
+   {[0,1].map(i=><span key={i} className={"fp-toast-half "+(i?"fp-toast-right":"fp-toast-left")+(selected===(i?"right":"left")?" fp-toast-highlight":"")}>
+    <img src={toastRaster} alt="" draggable="false"/>
+   </span>)}
+   {cut&&<span className="fp-toast-cut" aria-hidden="true"/>}
+  </div>
+  {cut&&!story&&<div className="fp-toast-labels" aria-hidden="true">
+    <span className={selected==="left"?"fp-selected-label":""}>{selected==="left"?"1/2":"Bahagian 1"}</span>
+    <span className={selected==="right"?"fp-selected-label":""}>{selected==="right"?"1/2":"Bahagian 2"}</span>
+  </div>}
+ </div>;
+}
 function Figure({model,onPick}){
  const uid=useId(), warm=["roti","piza","kuih","sandwic"].includes(model.skin), land=model.form==="beds", alt=figureTitle(model);
  const nodes=parts(model);
+ if(model.skin==="roti"&&!onPick&&!model.unequal&&model.n<=2)return <ToastDiagram model={model}/>;
  return <svg className="fp-figure" viewBox="0 0 240 152" role={onPick?"group":"img"} aria-label={onPick?"Rajah untuk dilorek. "+alt:alt}>
   <title>{alt}</title>
   <defs>
@@ -80,7 +99,7 @@ function StoryArt({lesson,closing=false}){
   <div className="fp-scene-inner">
    <div className="fp-portrait"><img src={portrait} alt="Suku Penyu"/><span>Suku Penyu</span></div>
    <div className="fp-prop">
-    {fair?<div className="fp-display-grid">{[square(2,[0]),square(4,[0]),square(4,[0,2]),square(4,[0,1,2])].map((v,i)=><div key={i}>{closing?<><Figure model={v}/><span>{["1/2","1/4","2/4","3/4"][i]}</span></>:<span aria-label={"Ruang kad "+(i+1)}>◇</span>}</div>)}</div>:<Figure model={model}/>}
+    {fair?<div className="fp-display-grid">{[square(2,[0]),square(4,[0]),square(4,[0,2]),square(4,[0,1,2])].map((v,i)=><div key={i}>{closing?<><Figure model={v}/><span>{["1/2","1/4","2/4","3/4"][i]}</span></>:<span aria-label={"Ruang kad "+(i+1)}>◇</span>}</div>)}</div>:model.skin==="roti"?<ToastDiagram model={model} story/>:<Figure model={model}/>} 
     <div className="fp-prop-tag">{lesson.item}{closing&&!fair&&<strong aria-label={"Label "+lesson.endLabel}>{lesson.endLabel}</strong>}</div>
     {closing&&lesson.id==="satu-perdua"&&<div className="fp-owner-pair"><span>Aina</span><span>Adam</span></div>}
    </div>
@@ -113,9 +132,10 @@ function Practice({model,onNext}){
  const toggle=i=>{if(success)return;set(p=>p.includes(i)?p.filter(x=>x!==i):[...p,i]);setStatus("");};
  return <>
   <h2>Cuba sendiri</h2><VoiceText>{model.prompt}</VoiceText>
+  <p className="fp-touch-hint">Bahagian yang disentuh akan berlorek. Sentuh lagi untuk batal pilihan.</p>
   <div className="fp-lorek"><Figure model={{...model.board,paint:picked}} onPick={toggle}/></div>
   <div className="fp-actions">
-   {!success&&<><button className={action} type="button" onClick={()=>setStatus(picked.length===model.target?"right":"retry")} disabled={!picked.length}>Semak jawapan</button><button type="button" className={button} onClick={()=>{set([]);setStatus("");}}>Padam lorekan</button></>}
+   {!success&&<><button className={action} type="button" onClick={()=>setStatus(picked.length===model.target?"right":"retry")} disabled={!picked.length}>Semak jawapan</button><button type="button" className={button} onClick={()=>{set([]);setStatus("");}}>Kosongkan pilihan</button></>}
    {success&&<><button className={button} type="button" onClick={()=>setDemo(!demo)}>{demo?"Tutup demonstrasi":"Lihat cara"}</button><button className={action} type="button" onClick={onNext}>Pergi ke Ingat <ArrowRight size={17}/></button></>}
   </div>
   {status&&<p role="status" className={success?"fp-right":"fp-try"}>{success?"Bagus! Lorekan kamu betul.":model.hint}</p>}
