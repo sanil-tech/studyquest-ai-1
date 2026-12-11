@@ -147,9 +147,9 @@ function Visual({visual,question=false}) {
   return body?<figure className="my-4">{body}</figure>:null;
 }
 
-function AnimatedTeachingVisual({visual}){
+function AnimatedTeachingVisual({visual,clip,cueKey,enabled,pupil}){
   const sequence=useMemo(()=>teachingCountSequence(visual),[visual]);
-  return <StudyQuestTeachingCount sequence={sequence} isQuantity={visual.kind==="groups"||visual.kind==="places"}>
+  return <StudyQuestTeachingCount sequence={sequence} clip={clip} cueKey={cueKey} enabled={enabled} pupil={pupil} isQuantity={visual.kind==="groups"||visual.kind==="places"}>
     <Visual visual={visual}/>
   </StudyQuestTeachingCount>;
 }
@@ -412,7 +412,7 @@ function AddSubPreviewContent({student}) {
           {ledaClip?<>{testFlow&&stage===0&&personalOpening
             ? <StudyQuestPersonalOpening key={ledaClip.url+":"+nickname+":"+autoLeda} clip={ledaClip} script={personalOpening} enabled={autoLeda} ready={readyForStory}/>
             : <StudyQuestLedaNotePlayer key={ledaClip.url} pupil={testFlow} enabled={autoLeda} ready={readyForStory} repeat={false} clip={ledaClip} label={mainEnding?"Misi Berjaya":"Sapaan dan misi"} auto={autoLeda&&readyForStory}/>}
-            {!testFlow&&<details className="text-sm"><summary className="cursor-pointer font-bold">Lihat skrip bacaan</summary><p>{ledaClip.script}</p></details>}</>:noteClip?
+            {!testFlow&&<details className="text-sm"><summary className="cursor-pointer font-bold">Lihat skrip bacaan</summary><p>{ledaClip.script}</p></details>}</>:stage===1&&!demo?null:noteClip?
             <StudyQuestLedaNotePlayer key={noteClip.url} pupil={testFlow} enabled={autoLeda} clip={noteClip} label={stage===1?"Penerangan Teroka":flip?"Jawapan Kad Ingat":"Soalan Kad Ingat"} auto={autoLeda}/>:
             (testFlow||noteLedaClip(topic.id,activeQuestionSlot))?null:
             <button type="button" className={btn} onClick={event=>{
@@ -446,12 +446,12 @@ function AddSubPreviewContent({student}) {
           {stage===1&&<div>
             <p className="mb-2 text-sm font-bold">Kad Teroka {example+1}/{topic.worked.length}</p>
             {example===0&&<p className="mb-3 rounded-xl bg-[#EEF6EB] px-3 py-2 text-sm font-bold text-[#245C40]">{story.bridge}</p>}
-            <h3 className="text-xl font-black">{row.title}</h3><p className="mt-2 leading-relaxed">{demo?"Lihat rajah. Tekan Langkah seterusnya untuk ikut satu demi satu.":row.say}</p>{demo?<AddSubDemonstration pupil={testFlow} key={topic.id+example} steps={demo} clipForStep={step=>getAddSubDemoVoice(topic.id,"teroka-"+(example+1),step)} audioEnabled={autoLeda} bundleIcon={row.visual.icon||(topic.id==="tambah-lagi"?"🌰":topic.id==="tolak-lagi"?"🎀":"✏️")} completeVisual={row.visual.kind==="column"?<Visual visual={row.visual}/>:null}/>:<AnimatedTeachingVisual key={topic.id+":"+example} visual={row.visual}/>}
+            <h3 className="text-xl font-black">{row.title}</h3><p className="mt-2 leading-relaxed">{demo?"Lihat rajah. Tekan Langkah seterusnya untuk ikut satu demi satu.":row.say}</p>{demo?<AddSubDemonstration cueKey={topic.id+":"+noteSlot} pupil={testFlow} key={topic.id+example} steps={demo} clipForStep={step=>getAddSubDemoVoice(topic.id,"teroka-"+(example+1),step)} audioEnabled={autoLeda} bundleIcon={row.visual.icon||(topic.id==="tambah-lagi"?"🌰":topic.id==="tolak-lagi"?"🎀":"✏️")} completeVisual={row.visual.kind==="column"?<Visual visual={row.visual}/>:null}/>:<AnimatedTeachingVisual key={topic.id+":"+example+":"+autoLeda} visual={row.visual} clip={noteClip} cueKey={topic.id+":"+noteSlot} enabled={autoLeda} pupil={testFlow}/>}
             <div className="mt-3 flex gap-2"><button type="button" className={btn} disabled={example===0} onClick={()=>setExample(n=>n-1)}>Kad sebelumnya</button>
               <button type="button" className={strong} onClick={()=>example+1<topic.worked.length?setExample(n=>n+1):go(2,true)}>{example+1<topic.worked.length?"Kad seterusnya":"Pergi ke Cuba"}</button></div>
           </div>}
           {stage===2&&<Question key={topic.id+"-practice"} question={topic.practice} pupil={testFlow} topicId={topic.id} narrationSlot="cuba" autoLeda={autoLeda} onCorrect={()=>setCubaCorrect(true)}
-            showAfterCorrect={practiceDemo?<AddSubDemonstration pupil={testFlow} steps={practiceDemo} clipForStep={step=>getAddSubDemoVoice(topic.id,"cuba",step)} audioEnabled={autoLeda} listenOnOpen bundleIcon={topic.practice.proof?.show?.icon}/>:null}/>}
+            showAfterCorrect={practiceDemo?<AddSubDemonstration cueKey={topic.id+":cuba"} pupil={testFlow} steps={practiceDemo} clipForStep={step=>getAddSubDemoVoice(topic.id,"cuba",step)} audioEnabled={autoLeda} listenOnOpen bundleIcon={topic.practice.proof?.show?.icon}/>:null}/>}
           {stage===3&&<StudyQuestMemoryCard card={memory} count={memoryCards.length} index={card} flipped={flip} requireAnswer={testFlow}
             onFlip={()=>{if(flip)window.speechSynthesis?.cancel();else if(memoryAudio&&!noteLedaClip(topic.id,"ingat-"+(card+1)+"-jawapan"))readNote(memory.back,setAudioMessage);setFlip(!flip);}}
             onBack={()=>{setFlip(false);setCard(v=>Math.max(0,v-1));}}

@@ -4,6 +4,8 @@ import StudyQuestCarryColumn from "@/components/StudyQuestCarryColumn.jsx";
 import StudyQuestBundle from "@/components/StudyQuestBundle.jsx";
 import {COUNT_BEAT_MS,DEMO_COUNT_LEAD_MS,demonstrationCountSequence} from "@/data/kssr/tambahTolakUrutanKiraan.mjs";
 import "./studyQuestCountMotion.css";
+import useStudyQuestMediaClock from "./useStudyQuestMediaClock";
+import {audioCountCueAt} from "@/data/kssr/tambahTolakLedaCuePoints.mjs";
 import { ArrowLeft, ArrowRight, Pause, Play, RotateCcw } from "lucide-react";
 
 const controlButton="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border px-3 font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E6845] disabled:opacity-45";
@@ -92,38 +94,41 @@ function JumpPath({step}) {
 
 export const DEMO_VISUAL_SETTLE_MS=550;
 
-export default function AddSubDemonstration({steps,completeVisual,bundleIcon,clipForStep,audioEnabled=false,listenOnOpen=false,onFinished,pupil=false}) {
+export default function AddSubDemonstration({steps,completeVisual,bundleIcon,clipForStep,audioEnabled=false,listenOnOpen=false,onFinished,pupil=false,cueKey=""}) {
   const [index,setIndex]=useState(0);
   const [playing,setPlaying]=useState(false);
   const [engaged,setEngaged]=useState(listenOnOpen);
   const [failedKey,setFailedKey]=useState("");
   const [playRevision,setPlayRevision]=useState(0);
   const [count,setCount]=useState(null);
-  const entered=useRef(0);
   const media=useRef(null),nextAfterVoice=useRef(null),manualRetry=useRef("");
   const last=steps.length-1, step=steps[index];
   const sequence=useMemo(()=>demonstrationCountSequence(step),[step]);
   const countKey=index+":"+playRevision;
   const tick=count?.key===countKey?count.tick:-1;
-  const countCue=engaged?sequence[tick]:null;
+  const countCue=engaged&&count?.shown!==false?sequence[tick]:null;
   const counted=new Set(engaged?sequence.slice(0,Math.max(tick,0)).map(item=>item.id):[]);
   const countDuration=sequence.length?DEMO_COUNT_LEAD_MS+COUNT_BEAT_MS*sequence.length:0;
+  const clip=clipForStep?.(index);
+  const clipKey=index+":"+(clip?.url||"");
+  const usable=Boolean(clip&&audioEnabled&&engaged&&failedKey!==clipKey);
+  useStudyQuestMediaClock(media,audioEnabled?clipKey:"",clock=>{
+    if(!engaged||!usable||!sequence.length)return;
+    const next=audioCountCueAt(cueKey+":"+index,sequence,clock);
+    setCount(current=>current?.key===countKey&&current.tick===next.tick&&current.shown===next.shown?current:{key:countKey,...next});
+  });
   useEffect(()=>{
-    entered.current=Date.now();
-    if(!engaged||!sequence.length)return;
+    if(!engaged||!sequence.length||usable)return;
     let timer;
     let tick=0;
     const advance=()=>{
-      setCount({key:countKey,tick});
+      setCount({key:countKey,tick,shown:tick<sequence.length});
       tick++;
       if(tick<=sequence.length)timer=window.setTimeout(advance,COUNT_BEAT_MS);
     };
     timer=window.setTimeout(advance,DEMO_COUNT_LEAD_MS);
     return ()=>window.clearTimeout(timer);
-  },[countKey,engaged,sequence]);
-  const clip=clipForStep?.(index);
-  const clipKey=index+":"+(clip?.url||"");
-  const usable=Boolean(clip&&audioEnabled&&engaged&&failedKey!==clipKey);
+  },[countKey,engaged,sequence,usable]);
   function clearNext(){window.clearTimeout(nextAfterVoice.current);}
   useEffect(()=>()=>{
     window.clearTimeout(nextAfterVoice.current);
@@ -166,7 +171,7 @@ export default function AddSubDemonstration({steps,completeVisual,bundleIcon,cli
   const ended=()=>{
     if(!playing)return;
     clearNext();
-    const delay=Math.max(320,countDuration-(Date.now()-entered.current));
+    const delay=320;
     nextAfterVoice.current=window.setTimeout(()=>{
       if(index===last){setPlaying(false);onFinished?.();}
       else setIndex(i=>Math.min(i+1,last));
