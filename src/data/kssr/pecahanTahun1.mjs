@@ -2,7 +2,9 @@
 export const FRAC_STOPS=["Misi","Teroka","Cuba","Ingat","Pengukuhan"];
 export const FRAC_SOURCES=[
   ["Buku Teks Matematik Tahun 1 SK, Jilid 2 (DBP/KPM, 2016), ms. 1–10","https://fliphtml5.com/viauu/vsos/Matematik_Tahun_1_SK_Jilid_2/"],
-  ["DSKP KSSR (Semakan 2017) Matematik Tahun 1, ms. 42–43","https://asiemodel.net/wp-content/uploads/2022/08/34-DSKP-KSSR-Semakan-Matematik-Tahun-1.pdf#page=54"]
+  ["DSKP KSSR (Semakan 2017) Matematik Tahun 1, ms. 42–43","https://asiemodel.net/wp-content/uploads/2022/08/34-DSKP-KSSR-Semakan-Matematik-Tahun-1.pdf#page=54"],
+  ["Dokumen Penjajaran KSSR Edisi 3, urutan Matematik Tahun 1 dan Pecahan Tahun 2","https://ecentral.my/wp-content/uploads/2024/09/DOKUMEN-PENJAJARAN_KSSR-MATEMATIK-TAHAP-1_EDISI-3-compressed.pdf#page=13"],
+  ["Surat siaran KPM pelaksanaan Edisi 3","https://www.moe.gov.my/index.php/surat-siaran-kpm-bil-6-tahun-2024"]
 ];
 
 const frac={

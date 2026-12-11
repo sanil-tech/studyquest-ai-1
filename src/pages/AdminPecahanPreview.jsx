@@ -192,7 +192,7 @@ function ScriptReview({lesson}){
     <li><strong>Cuba: </strong>{fractionSpoken(lesson.practice.prompt)} {fractionSpoken(lesson.practice.explain)}</li>
     <li><strong>Kad Ingat: </strong>{lesson.cards.map(c=>fractionSpoken(c.prompt)).join(" ")}</li>
     <li><strong>Penutup: </strong>{[s.closing,s.result,s.skill].map(fractionSpoken).join(" ")}</li></ul>
-   {["core","bonus"].map(k=><section key={k}><h3>{k==="core"?"Lima soalan teras":"Lima soalan bonus"}</h3><ol>{lesson[k].map(q=><li key={q.prompt}><strong>{q.prompt}</strong><br/>Jawapan: {answerTitle(q.answer)}. {q.feedback}</li>)}</ol></section>)}
+   {["core","bonus"].map(k=><section key={k}><h3>{k==="core"?"Lima soalan teras":"Lima soalan bonus"}</h3><ol>{lesson[k].map(q=><li key={q.prompt}><strong>{q.prompt}</strong><br/>Jawapan: {answerTitle(q.answer)}.<br/>Skrip: {fractionSpoken(q.prompt)}<br/>Petunjuk: {fractionSpoken(q.hint)}<br/>Maklum balas: {fractionSpoken(q.feedback)}</li>)}</ol></section>)}
   </div>
  </details>;
 }
@@ -239,7 +239,7 @@ export default function AdminPecahanPreview(){
       <Footprints size={18} aria-hidden="true"/>
     </button></li>)}</ol>
   </section>}
-  {!test&&<footer><details className="fp-review"><summary>Rujukan kurikulum</summary><ul>{FRAC_SOURCES.map(([label,url])=><li key={url}><a href={url} target="_blank" rel="noreferrer">{label}</a></li>)}</ul></details></footer>}
+  {!test&&<footer><details className="fp-review"><summary>Rujukan kurikulum</summary><p>Bab ini mengikuti urutan buku teks Tahun 1 dan DSKP Semakan 2017 asal. Penjajaran Edisi 3 meletakkan Wang selepas Operasi Asas untuk Tahun 1 dan Pecahan pada Tahun 2. Draf ini belum ditetapkan sebagai kandungan wajib laluan Edisi 3 Tahun 1.</p><ul>{FRAC_SOURCES.map(([label,url])=><li key={url}><a href={url} target="_blank" rel="noreferrer">{label}</a></li>)}</ul></details></footer>}
   </div>
  </main>;
 }

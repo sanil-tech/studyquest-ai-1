@@ -998,6 +998,9 @@ export default function AdminContentStudio() {
     <div className="min-h-screen bg-[#F7F8F4] text-[#10261F] flex flex-col">
       <ReviewedNumberProductionImport/>
       <div className="border-b border-[#DCEADB] bg-[#EBF6EA] px-4 py-2.5 sm:px-6">
+        <Link to="/admin/content-studio/pecahan" className="inline-flex min-h-10 items-center gap-2 rounded-xl px-1 text-sm font-bold text-[#1B4D36] underline underline-offset-4 focus-visible:outline focus-visible:outline-2">
+          <BookOpen aria-hidden="true" className="size-4 shrink-0" /> Draf Bab Pecahan · Buku Teks Tahun 1
+        </Link>
         <Link to="/admin/content-studio/tambah-dan-tolak" className="inline-flex min-h-10 items-center gap-2 rounded-xl px-1 text-sm font-bold text-[#1B4D36] underline underline-offset-4 focus-visible:outline focus-visible:outline-2">
           <BookOpen aria-hidden="true" className="size-4 shrink-0" /> Draf Bab Tambah dan Tolak · Tahun 1
         </Link>
