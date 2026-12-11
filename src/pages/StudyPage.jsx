@@ -7,7 +7,7 @@ import { NUMBER_PRODUCTION_TOPIC, reviewedNumberMissionForLesson } from "../../b
 import NumberAdventureTrail from "@/components/student/NumberAdventureTrail";
 import { matchingMissionMapChapter } from "@/lib/missionMapNavigation.mjs";
 import { getStudentEducationLevel } from "@/lib/childUtils";
-import { mathTopicForGrade, openedStudentSubject, studentSubjectCatalog } from "@/lib/studentSubjectCatalog.mjs";
+import { schoolGrade, mathTopicForGrade, openedStudentSubject, studentSubjectCatalog } from "@/lib/studentSubjectCatalog.mjs";
 import { useStudentData } from "@/hooks/useStudentData";
 import { getChildSessionToken } from "@/lib/childSessionToken";
 import { kenaliSifarPublishedVersion, readKenaliSifarCatalogStatus } from "@/lib/kenaliSifarCatalogStatus.mjs";
@@ -533,6 +533,11 @@ export default function StudyPage() {
         </nav>
       )}
 
+      {selectedSubject.key==="math" && schoolGrade(studentLevel)?.stage==="primary" && schoolGrade(studentLevel)?.number===1 &&
+        <Link to="/study/pecahan" className="flex min-h-12 items-center justify-between gap-3 rounded-2xl border border-[#C9DDC8] bg-[#F5F9F0] px-4 py-3 text-[#1C4935] hover:bg-[#EAF4E7]">
+          <div><p className="text-xs font-bold">Misi pengayaan</p><h2 className="font-heading text-base font-extrabold">Pecahan</h2></div>
+          <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
+        </Link>}
       {/* Topic Chapter Roadmap */}
       {filteredTopics.length === 0 ? (
         <div className="bg-white rounded-2xl border border-[#DEE3D8] p-10 text-center max-w-lg mx-auto space-y-3">

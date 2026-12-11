@@ -35,6 +35,7 @@ const PremiumPage = React.lazy(() => import('@/pages/PremiumPage'));
 
 // Lazy-loaded Student & Learning Pages
 const StudentDashboard = React.lazy(() => import('@/pages/StudentDashboard'));
+const PecahanStudent = React.lazy(() => import("@/pages/PecahanStudent"));
 const StudyPage = React.lazy(() => import('@/pages/StudyPage'));
 const LessonPage = React.lazy(() => import('@/pages/LessonPage'));
 const AdventurePreviewPage = React.lazy(() => import('@/pages/AdventurePreviewPage'));
@@ -144,6 +145,7 @@ const AuthenticatedApp = () => {
 
                 {/* Canonical Study Routes */}
                 <Route path="/study" element={<StudyPage />} />
+                <Route path="/study/pecahan" element={<PecahanStudent />} />
                 <Route path="/study/:subjectId" element={<StudyPage />} />
                 <Route path="/study/:subjectId/:topicId" element={<LessonPage />} />
 
