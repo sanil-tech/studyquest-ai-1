@@ -172,8 +172,8 @@ function Memory({cards,onNext}){
  const [i,set]=useState(0),[show,reveal]=useState(false);
  const card=cards[i];
  const spec={id:i,cue:fracNames[card.title]?<FractionText value={card.title}/>:<span className="fp-memory-small">{card.title}</span>,
-  front:fracNames[card.title]?"Apakah maksud pecahan ini?":"Lihat rajah ini.",back:card.prompt};
- return <StudyQuestMemoryCard card={spec} index={i} count={cards.length} flipped={show} requireAnswer
+  front:fracNames[card.title]?"Apakah maksud pecahan ini?":null,back:card.prompt};
+ return <StudyQuestMemoryCard card={spec} index={i} count={cards.length} flipped={show} requireAnswer tapToFlip
    given={<Figure model={card.diagram}/>} onFlip={()=>reveal(!show)}
    onBack={()=>{reveal(false);set(i-1);}} onNext={()=>{if(i+1===cards.length){onNext();return;}reveal(false);set(i+1);}}/>;
 }

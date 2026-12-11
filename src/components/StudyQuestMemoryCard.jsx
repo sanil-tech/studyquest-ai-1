@@ -1,4 +1,4 @@
-import React,{useState} from "react";
+import React,{useId,useState} from "react";
 import {ArrowLeft,ArrowRight,Eye,Layers,RotateCcw} from "lucide-react";
 import {ADD_SUB_EQUALS_ART} from "@/data/kssr/tambahTolakKadMedia.mjs";
 import "./studyQuestPreviewCards.css";
@@ -16,8 +16,9 @@ function FocusCue({cue}){
   return <div className="sq-memory-symbol" role="img" aria-label={info[1]} data-sign={info[0]}><b aria-hidden="true"/></div>;
 }
 
-export default function StudyQuestMemoryCard({card,count,index,flipped,onFlip,onBack,onNext,given,visual,requireAnswer=false}) {
+export default function StudyQuestMemoryCard({card,count,index,flipped,onFlip,onBack,onNext,given,visual,requireAnswer=false,tapToFlip=false}) {
   const last=index===count-1;
+  const faceId=useId();
   return <section className="mx-auto max-w-2xl space-y-3" aria-label="Kad Ingat">
     <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-sm font-bold">
       <span className="flex items-center gap-2 text-[#234F3B]"><Layers size={17} aria-hidden="true"/> Kad Ingat</span>
@@ -26,7 +27,28 @@ export default function StudyQuestMemoryCard({card,count,index,flipped,onFlip,on
     <div className="h-1.5 overflow-hidden rounded-full bg-[#E1EBE2]" aria-hidden="true">
       <div className="h-full rounded-full bg-[#36845A]" style={{width:((index+1)/count*100)+"%"}}/>
     </div>
-    <article className="sq-memory-face" aria-label={flipped?"Bahagian jawapan":"Bahagian soalan"}>
+    {tapToFlip?<article className="sq-memory-flip" data-flipped={flipped} aria-label="Kad imbas">
+      <div className="sq-memory-flip-inner" id={faceId}>
+        <div className="sq-memory-face sq-memory-flip-side sq-memory-flip-front" aria-hidden={flipped}>
+          <div className="sq-memory-cue"><FocusCue key={card.id} cue={card.cue}/></div>
+          <div className="sq-memory-flip-content">
+            {card.front&&<h3>{card.front}</h3>}{given}
+            <span className="sq-memory-flip-hint"><RotateCcw size={16} aria-hidden="true"/> Sentuh kad untuk selak</span>
+          </div>
+        </div>
+        <div className="sq-memory-face sq-memory-flip-side sq-memory-flip-back" aria-hidden={!flipped}>
+          <div className="sq-memory-flip-content">
+            <p className="sq-memory-flip-kicker">Jawapan</p>
+            <p className="sq-memory-flip-answer">{card.back}</p>
+            {visual||given}
+            <span className="sq-memory-flip-hint"><RotateCcw size={16} aria-hidden="true"/> Sentuh kad untuk kembali</span>
+          </div>
+        </div>
+      </div>
+      <button className="sq-memory-flip-hit" type="button" aria-expanded={flipped} aria-controls={faceId}
+        aria-label={flipped?"Selak kembali ke hadapan":"Selak kad untuk lihat jawapan"} onClick={onFlip}/>
+      <span className="sr-only" aria-live="polite">{flipped?card.back:"Bahagian hadapan kad."}</span>
+    </article>:<article className="sq-memory-face" aria-label={flipped?"Bahagian jawapan":"Bahagian soalan"}>
       <div className="sq-memory-cue"><FocusCue key={card.id} cue={card.cue}/></div>
       <div className="p-4 sm:px-6 sm:py-5">
         <h3 className="mx-auto max-w-[40ch] text-center text-lg font-extrabold leading-snug text-[#174D36] sm:text-xl">{card.front}</h3>
@@ -41,7 +63,7 @@ export default function StudyQuestMemoryCard({card,count,index,flipped,onFlip,on
           </button>
         </div>
       </div>
-    </article>
+    </article>}
     <div className="flex flex-wrap justify-between gap-2">
       <button type="button" className={secondary} disabled={index===0} onClick={onBack}><ArrowLeft size={16} aria-hidden="true"/>Kad sebelumnya</button>
       <button type="button" className={secondary} disabled={requireAnswer&&!flipped} onClick={onNext}>{last?"Pergi ke Pengukuhan":"Kad seterusnya"}<ArrowRight size={16} aria-hidden="true"/></button>
