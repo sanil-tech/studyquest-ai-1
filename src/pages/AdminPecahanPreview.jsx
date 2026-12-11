@@ -1,8 +1,9 @@
-import React,{useId,useMemo,useRef,useState} from "react";
+import React,{useEffect,useId,useMemo,useRef,useState} from "react";
 import {Link,useSearchParams} from "react-router-dom";
 import {ArrowLeft,ArrowRight,Compass,Flag} from "lucide-react";
 import {FRAC_CHAPTER,FRAC_SOURCES,FRAC_STOPS,figureTitle,fracNames,lessonLocation,sceneReading,square} from "@/data/kssr/pecahanTahun1.mjs";
 import {PECAHAN_LEDA_GROUPS,pecahanLedaPlan} from "@/data/kssr/pecahanLedaPlan.mjs";
+import PecahanLedaDraftPanel,{pecahanDraftStatus,usingPecahanDraft} from "@/components/PecahanLedaDraftPanel.jsx";
 import portrait from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
 import toastRaster from "@/assets/images/pecahan-roti-bakar.webp";
 import picnicKuih from "@/assets/images/pecahan-babak-kuih-seri-muka.webp";
@@ -274,7 +275,7 @@ function LessonPreview({lesson,test,stage,go,advance,done,bonus,onDone,onBonus,b
  return <CheckQuestions key={bonus?"bonus":"core"} items={bonus?lesson.bonus:lesson.core} bonus={bonus} onDone={onDone}/>;
 }
 function answerTitle(value){return fracNames[value]?value+" · "+fracNames[value]:value;}
-function ScriptReview({lesson}){
+function ScriptReview({lesson,clips={}}){
  if(lesson.optional)return null;
  const plan=pecahanLedaPlan.filter(row=>row.mission===lesson.id);
  return <details className="fp-review">
@@ -282,10 +283,10 @@ function ScriptReview({lesson}){
   <div>
    <p>Rujukan: Buku teks Jilid 2, muka surat {lesson.pages}. SP {lesson.sp}. Kod ini untuk penyemak sahaja.</p>
    <h3>Skrip Leda · Bahasa Melayu Malaysia</h3>
-   <p>{plan.length} bacaan disediakan untuk penjanaan. Skrip tidak mengandungi nama murid. Audio belum tersedia.</p>
+   <p>{plan.length} bacaan disediakan untuk penjanaan. Skrip tidak mengandungi nama murid. {plan.filter(row=>clips[row.id]).length} klip sudah tersimpan.</p>
    {PECAHAN_LEDA_GROUPS.map(group=><details key={group} className="fp-voice-review">
     <summary>{group} · {plan.filter(r=>r.group===group).length} bacaan</summary>
-    <ol>{plan.filter(r=>r.group===group).map(row=><li key={row.id}><strong>{row.label}:</strong> {row.script}</li>)}</ol>
+    <ol>{plan.filter(r=>r.group===group).map(row=><li key={row.id}><strong>{row.label}:</strong> {row.script}{clips[row.id]&&<audio controls preload="none" aria-label={"Dengar "+row.label} src={clips[row.id]}/>}</li>)}</ol>
    </details>)}
    <details className="fp-voice-review"><summary>Skema jawapan</summary>
     {[["core","Soalan teras"],["bonus","Soalan bonus"]].map(([key,label])=><section key={key}><h3>{label}</h3>
@@ -295,7 +296,7 @@ function ScriptReview({lesson}){
   </div>
  </details>;
 }
-function WorkArea({lesson,test,nickname,onMap,onNextMission}){
+function WorkArea({lesson,test,nickname,onMap,onNextMission,clips}){
  const [stage,go]=useState(0),[furthest,furthestSet]=useState(0),[done,setDone]=useState(false),[bonus,setBonus]=useState(false),[bonusDone,setBonusDone]=useState(false);
  const heading=useRef(null);
  const [celebrate,setCelebrate]=useState(false);
@@ -322,13 +323,15 @@ function WorkArea({lesson,test,nickname,onMap,onNextMission}){
   </>}>
    <SubtopicRewardNotice preview pace="adventure" reward={previewMissionAward(lesson.id)}/>
   </MissionCelebrationDialog>
-  {!test&&<ScriptReview lesson={lesson}/>}
+  {!test&&<ScriptReview lesson={lesson} clips={clips}/>}
  </>;
 }
 export default function AdminPecahanPreview({portable=false}){
  const [params,update]=useSearchParams(), id=params.get("misi");
  const lesson=id&&FRAC_CHAPTER.some(l=>l.id===id)?lessonLocation(id):null;
  const [test,setTest]=useState(false),[nickname,name]=useState("Ari");
+ const [clips,setClips]=useState({});
+ useEffect(()=>{let active=true;if(usingPecahanDraft)pecahanDraftStatus().then(x=>{if(active)setClips(x);}).catch(()=>{});return ()=>{active=false;};},[]);
  const open=(id)=>{update(id?{misi:id}:{});window.scrollTo(0,0);};
  const missionNumber=lesson?FRAC_CHAPTER.indexOf(lesson)+1:0;
  const nextMission=lesson?FRAC_CHAPTER[missionNumber]:undefined;
@@ -337,7 +340,7 @@ export default function AdminPecahanPreview({portable=false}){
    <div className="fp-toolbar">
     {lesson?<button type="button" onClick={()=>open(null)} className={button}><ArrowLeft size={16} aria-hidden="true"/> Peta Pecahan</button>:
      !portable?<Link className={button} to="/admin/content-studio"><ArrowLeft size={16} aria-hidden="true"/> Admin Studio</Link>:null}
-    <span className="fp-draft" title="Tiada audio, rekod murid atau ganjaran sebenar">{test&&lesson?"Ujian murid":"Draf · Belum terbit"}</span>
+    <span className="fp-draft" title="Tiada rekod murid atau ganjaran sebenar">{test&&lesson?"Ujian murid":"Draf · Belum terbit"}</span>
    </div>
    {lesson?<header className="fp-mission-header">
     <div><p className="fp-kicker">Pecahan · Misi {missionNumber}/{FRAC_CHAPTER.length}</p><h1>{lesson.title}</h1></div>
@@ -346,7 +349,7 @@ export default function AdminPecahanPreview({portable=false}){
     <div><p>Pulau Nombor · Matematik</p><h1>Peta Pecahan</h1><p>Ikut Suku dan bahagi satu benda kepada bahagian sama besar.</p></div>
     <img src={portrait} alt="Suku Penyu"/>
    </header>}
-   {lesson?<WorkArea key={lesson.id+":"+test} lesson={lesson} test={test} nickname={nickname.trim()} onMap={()=>open(null)} onNextMission={nextMission?()=>open(nextMission.id):undefined}/>:
+   {lesson?<WorkArea key={lesson.id+":"+test} lesson={lesson} test={test} clips={clips} nickname={nickname.trim()} onMap={()=>open(null)} onNextMission={nextMission?()=>open(nextMission.id):undefined}/>:
     <section className="fp-chapters" aria-labelledby="fp-peta">
      <h2 id="fp-peta">Pilih misi</h2>
      <ol>{FRAC_CHAPTER.map((l,i)=><li key={l.id}><button type="button" onClick={()=>open(l.id)}>
@@ -356,6 +359,7 @@ export default function AdminPecahanPreview({portable=false}){
      </button></li>)}</ol>
     </section>}
    {(!test||!lesson)&&<footer className="fp-review-footer">
+    <PecahanLedaDraftPanel clips={clips} onClips={setClips}/>
     {lesson&&<details className="fp-review"><summary>Tetapan pratonton</summary><label className="fp-review-name">Nama contoh <input value={nickname} onChange={e=>name(e.target.value.slice(0,28))}/></label></details>}
     <details className="fp-review"><summary>Rujukan kurikulum (guru)</summary><p>Bab ini mengikuti urutan buku teks Tahun 1 dan DSKP Semakan 2017 asal. Penjajaran Edisi 3 meletakkan Wang selepas Operasi Asas untuk Tahun 1 dan Pecahan pada Tahun 2. Draf ini belum ditetapkan sebagai kandungan wajib laluan Edisi 3 Tahun 1.</p><ul>{FRAC_SOURCES.map(([label,url])=><li key={url}><a href={url} target="_blank" rel="noreferrer">{label}</a></li>)}</ul></details>
    </footer>}

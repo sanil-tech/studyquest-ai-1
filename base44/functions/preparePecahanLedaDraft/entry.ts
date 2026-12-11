@@ -1,7 +1,7 @@
 import {createClientFromRequest} from "npm:@base44/sdk@0.8.65";
 import {requireRole} from "../../shared/authGuard.ts";
 import {publicMissionAudioUrl} from "../../shared/numberMissionSuccess.mjs";
-import {PECAHAN_LEDA_PROFILE as profile,pecahanLedaPlan} from "../../../src/data/kssr/pecahanLedaPlan.mjs";
+import {PECAHAN_LEDA_PROFILE as profile,pecahanLedaPlan} from "../../shared/pecahanLedaFixedDraft.mjs";
 
 // Editorial draft only. An SDK-managed gateway token stays server-side.
 const appId="6a3f271e41dc4ee0d0d5abdf";
