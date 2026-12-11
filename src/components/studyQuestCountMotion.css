@@ -1,0 +1,20 @@
+.sq-count-token {
+  transform-origin: center;
+  transition: transform 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+}
+svg .sq-count-token { transform-box: fill-box; }
+.sq-count-token[data-count-state="active"] {
+  transform: translateY(-2px) scale(1.17);
+}
+span.sq-count-token[data-count-state="active"] {
+  background: #ffedaa;
+  box-shadow: 0 0 0 2px #80520f;
+  border-radius: .4rem;
+}
+span.sq-count-token[data-count-state="done"] {
+  background: #e4f1e2;
+  border-radius: .4rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sq-count-token { transform: none !important; transition: none !important; }
+}
