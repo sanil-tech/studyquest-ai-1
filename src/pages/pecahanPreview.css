@@ -86,3 +86,7 @@
 @media(prefers-reduced-motion:reduce){
  .fp-demo-steady .fp-new-lorek>.fp-edge,.fp-demo-steady .fp-new-lorek>.fp-edge+path{animation:none}
 }
+.fp-page figure:has(.fp-demo-steady) [aria-live=polite]>p:first-child{min-height:2.8em}
+@media(max-width:570px){
+ .fp-page figure:has(.fp-demo-steady) [aria-live=polite]>p:first-child{min-height:4.2em}
+}

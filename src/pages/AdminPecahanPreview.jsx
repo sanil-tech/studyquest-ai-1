@@ -103,11 +103,11 @@ function Figure({model,onPick,fresh=[]}){
   })}
  </svg>;
 }
-function Figures({list,teaching=false,fresh=[]}){
+function Figures({list,teaching=false,fresh=[],showZero=false}){
  return <div className={"fp-figs"+(list.length>1?" fp-figs-multi":"")}>{list.map((model,i)=><figure key={i}>
   {list.length>1&&<figcaption>{marks[i]??i+1}</figcaption>}
   <Figure model={model} fresh={fresh}/>
-  {teaching&&list.length===1&&model.n>1&&model.paint.length>0&&!model.unequal&&<span className="fp-figure-count">{model.paint.length} daripada {model.n} bahagian</span>}
+  {teaching&&list.length===1&&model.n>1&&(showZero||model.paint.length>0)&&!model.unequal&&<span className="fp-figure-count">{model.paint.length} daripada {model.n} bahagian</span>}
  </figure>)}</div>;
 }
 const scenes={
@@ -173,7 +173,7 @@ function Demonstration({item,previewTitle="Lihat cara membahagi",autoStart=false
     const previous=i>0?steps[i-1].diagram[0].paint:[];
     const fresh=item.shading&&i>0?step.diagram[0].paint.filter(index=>!previous.includes(index)):[];
     return <div className={item.shading?"fp-demo-steady":"fp-demo-frame"} key={item.shading?"same-board":i}>
-      <Figures list={step.diagram} teaching fresh={fresh}/>
+      <Figures list={step.diagram} teaching fresh={fresh} showZero={Boolean(item.shading)}/>
     </div>;
   }}
     demoTitle={item.shading?"Lihat cara melorek":previewTitle} autoStart={autoStart} onFinished={onFinished}/>;
