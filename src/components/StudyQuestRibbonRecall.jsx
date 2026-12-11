@@ -17,23 +17,26 @@ function Bundles({n}) {
     </div>
   </div>;
 }
-export default function StudyQuestRibbonRecall({kind}) {
+export default function StudyQuestRibbonRecall({kind,values}) {
+  const [first,needed]=values;
+  const full=Math.floor(first/10), loose=first%10;
+  const opened=10, combined=opened+loose;
   const panel="space-y-2 rounded-2xl border border-[#D7E9DB] bg-white p-2.5 text-[#174D36]";
   if(kind==="ribbon-given")return <div data-ribbon-recall="given" className={panel}>
-    <p className="text-center font-black">Kotak Suku: 42 jalur reben</p>
+    <p className="text-center font-black">Kotak Suku: {first} jalur reben</p>
     <div className="grid grid-cols-2 gap-2">
-      <Bundles n={4}/><Strips n={2} label="2 jalur sudah longgar"/>
+      <Bundles n={full}/><Strips n={loose} label={loose+" jalur sudah longgar"}/>
     </div>
-    <p className="rounded-lg bg-[#FBE5EC] px-2 py-1.5 text-center text-sm font-bold">Aina perlukan 7 jalur untuk hiasan.</p>
+    <p className="rounded-lg bg-[#FBE5EC] px-2 py-1.5 text-center text-sm font-bold">Aina perlukan {needed} jalur untuk hiasan.</p>
   </div>;
   if(kind==="ribbon-exchange")return <div data-ribbon-recall="exchange" className={panel}>
     <p className="text-center font-black">Buka 1 ikat. Tiada jalur dibuang.</p>
-    <Bundles n={3}/>
-    <div className="grid grid-cols-2 gap-2"><Strips n={10} label="10 jalur daripada ikat yang dibuka"/><Strips n={2} label="2 jalur longgar dari awal"/></div>
-    <p className="text-center text-sm font-black">10 + 2 = 12 jalur longgar</p>
+    <Bundles n={full-1}/>
+    <div className="grid grid-cols-2 gap-2"><Strips n={opened} label={opened+" jalur daripada ikat yang dibuka"}/><Strips n={loose} label={loose+" jalur longgar dari awal"}/></div>
+    <p className="text-center text-sm font-black">10 + {loose} = {combined} jalur longgar</p>
   </div>;
   return <div data-ribbon-recall="remove" className={panel}>
-    <Bundles n={3}/>
-    <div className="grid grid-cols-2 gap-2"><Strips n={7} label="7 jalur untuk Aina" shared/><Strips n={5} label="5 jalur longgar tinggal"/></div>
+    <Bundles n={full-1}/>
+    <div className="grid grid-cols-2 gap-2"><Strips n={needed} label={needed+" jalur untuk Aina"} shared/><Strips n={loose+opened-needed} label={(loose+opened-needed)+" jalur longgar tinggal"}/></div>
   </div>;
 }

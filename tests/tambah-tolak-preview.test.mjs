@@ -3,10 +3,11 @@ import assert from "node:assert/strict";
 import { build } from "esbuild";
 import {buildAddSubDemo} from "../src/data/kssr/tambahTolakDemo.mjs";
 import { ADD_SUB_CHAPTER } from "../src/data/kssr/tambahTolakTahun1.mjs";
+import { ADD_SUB_MEMORY_CARDS } from "../src/data/kssr/tambahTolakKadIngat.mjs";
 import { ADD_SUB_STORIES } from "../src/data/kssr/tambahTolakCeritaTahun1.mjs";
 test("all twelve admin-preview pages render their own Misi and five stops",async()=>{
   const b=await build({
-    stdin:{contents:'import React from "react"; import {renderToString} from "react-dom/server"; import { StaticRouter } from "react-router-dom/server.js"; import Page from "./src/pages/AdminAddSubPreview.jsx"; import Carry from "./src/components/StudyQuestCarryColumn.jsx"; import Borrow from "./src/components/StudyQuestBorrowColumn.jsx"; export const renderBorrow=column=>renderToString(React.createElement(Borrow,{column})); export const renderCarry=column=>renderToString(React.createElement(Carry,{column})); export const render=path=>renderToString(React.createElement(StaticRouter,{location:path},React.createElement(Page)));',resolveDir:process.cwd()},
+    stdin:{contents:'import React from "react"; import {renderToString} from "react-dom/server"; import { StaticRouter } from "react-router-dom/server.js"; import Page from "./src/pages/AdminAddSubPreview.jsx"; import Carry from "./src/components/StudyQuestCarryColumn.jsx"; import Borrow from "./src/components/StudyQuestBorrowColumn.jsx"; import Ribbon from "./src/components/StudyQuestRibbonRecall.jsx"; export const renderRibbon=(kind,values)=>renderToString(React.createElement(Ribbon,{kind,values})); export const renderBorrow=column=>renderToString(React.createElement(Borrow,{column})); export const renderCarry=column=>renderToString(React.createElement(Carry,{column})); export const render=path=>renderToString(React.createElement(StaticRouter,{location:path},React.createElement(Page)));',resolveDir:process.cwd()},
     bundle:true,write:false,platform:"node",format:"cjs",jsx:"automatic",loader:{".jpg":"dataurl",".css":"empty"},
     alias:{"@/data":"./src/data","@/assets":"./src/assets","@/components":"./src/components"},logLevel:"silent",
   });
@@ -36,6 +37,18 @@ test("all twelve admin-preview pages render their own Misi and five stops",async
   const ending=mod.exports.render("/admin/content-studio/tambah-dan-tolak?misi=kenali-tambah&hentian=pengukuhan&paparan=penutup");
   assert.ok(ending.includes("Misi Berjaya")&&ending.includes("Kenali-Tambah-Penutup-Lima-Strawberi.webp"));
   assert.ok(ending.includes("Aina meletakkan kad berangka 5")&&ending.includes("Adam hidangkan satu pinggan berisi lima strawberi"));
+  const ribbon=mod.exports.render("/admin/content-studio/tambah-dan-tolak?misi=tolak-lagi&hentian=ingat");
+  assert.equal((ribbon.match(/data-ribbon-bundle=/g)||[]).length,4);
+  assert.equal((ribbon.match(/data-ribbon-strip=/g)||[]).length,2);
+  assert.ok(ribbon.includes("Kotak Suku: ")&&ribbon.includes("untuk hiasan.")&&!ribbon.includes("Suku perlu buka satu ikat dahulu"));
+  const exchange=mod.exports.renderRibbon("ribbon-exchange",[42]);
+  assert.equal((exchange.match(/data-ribbon-bundle=/g)||[]).length,3);
+  assert.equal((exchange.match(/data-ribbon-strip=/g)||[]).length,12);
+  assert.ok(exchange.includes("jalur daripada ikat yang dibuka")&&exchange.includes("jalur longgar dari awal"));
+  const shared=mod.exports.renderRibbon("ribbon-remove",[42,7]);
+  assert.equal((shared.match(/data-ribbon-bundle=/g)||[]).length,3);
+  assert.equal((shared.match(/data-ribbon-strip=/g)||[]).length,12);
+  assert.ok(shared.includes("7 jalur untuk Aina")&&shared.includes("5 jalur longgar tinggal"));
   const carry=mod.exports.render("/admin/content-studio/tambah-dan-tolak?misi=tambah-lagi&hentian=teroka&kad=3");
   assert.ok(carry.includes('data-column-carry="start"')&&carry.includes("Kira dalam lajur"));
   assert.ok(!carry.includes('data-carry-marker='),"the carried 1 stays hidden at the opening step");
@@ -68,6 +81,11 @@ test("all twelve admin-preview pages render their own Misi and five stops",async
     const endingHtml=mod.exports.render("/admin/content-studio/tambah-dan-tolak?misi="+lesson.id+"&hentian=pengukuhan&paparan=penutup");
     assert.ok(endingHtml.includes("Misi Berjaya")&&endingHtml.includes(ADD_SUB_STORIES[lesson.id].closingAlt),lesson.id);
     assert.ok(html.includes(lesson.title)&&html.includes(ADD_SUB_STORIES[lesson.id].opening)&&html.includes(ADD_SUB_STORIES[lesson.id].challenge)&&html.includes("Jom Teroka")&&html.includes("Muat turun nota"),lesson.id);
+    for(const [i,card] of ADD_SUB_MEMORY_CARDS[lesson.id].entries()){
+      const dish=mod.exports.render("/admin/content-studio/tambah-dan-tolak?misi="+lesson.id+"&hentian=ingat&kad="+(i+1));
+      assert.ok(dish.includes(card.front)&&dish.includes("Lihat jawapan"),lesson.id+":"+card.id);
+      assert.ok(!dish.includes('id="sq-flashcard-answer"'),lesson.id+":"+card.id+" reveals answer too early");
+    }
     const groups=[["cuba",false,1],["pengukuhan",false,5],["pengukuhan",true,5]];
     for(const [stop,bonus,n] of groups)for(let q=1;q<=n;q++){
       const questionHtml=mod.exports.render("/admin/content-studio/tambah-dan-tolak?misi="+lesson.id+"&hentian="+stop+"&soalan="+q+(bonus?"&bonus=1":""));

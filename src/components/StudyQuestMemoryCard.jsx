@@ -30,10 +30,10 @@ export default function StudyQuestMemoryCard({card,count,index,flipped,onFlip,on
       <div className="sq-memory-cue"><FocusCue key={card.id} cue={card.cue}/></div>
       <div className="p-4 sm:px-6 sm:py-5">
         <h3 className="mx-auto max-w-[40ch] text-center text-lg font-extrabold leading-snug text-[#174D36] sm:text-xl">{card.front}</h3>
-        {given&&<div className="mt-3">{given}</div>}
+        {given&&!flipped&&<div className="mt-3">{given}</div>}
         {flipped&&<div className="sq-memory-answer" id="sq-flashcard-answer" aria-live="polite" aria-atomic="true">
           <p className="mx-auto max-w-[48ch] text-center text-base font-bold leading-relaxed">{card.back}</p>
-          {visual}
+          {visual||given}
         </div>}
         <div className="mt-3 flex justify-center">
           <button type="button" className={flipped?secondary:primary} aria-expanded={flipped} aria-controls={flipped?"sq-flashcard-answer":undefined} onClick={onFlip}>
