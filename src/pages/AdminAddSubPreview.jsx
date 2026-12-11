@@ -319,7 +319,7 @@ export default function AdminAddSubPreview() {
             <summary className="flex min-h-10 cursor-pointer items-center gap-2 font-bold"><ClipboardList aria-hidden="true" className="size-4"/> Catatan semakan guru <ChevronDown aria-hidden="true" className="ml-auto size-4"/></summary>
             <div className="space-y-2 pb-2">
               <p>Buku teks Jilid 1, halaman {topic.pages}. DSKP asal: {topic.dskp.join(", ")}. Rujukan Penjajaran Edisi 3: {topic.alignment.join(", ")}.</p>
-              <p>Ilustrasi babak berasingan daripada rajah matematik.</p><p>Skrip aktif: {script}</p>
+              <p><strong>Padanan ilustrasi:</strong> {topic.art}</p><p>Skrip aktif: {script}</p>
               <p><strong>Semak kefahaman dengan contoh baharu:</strong> {transfer[0]}</p>
               <p><strong>Tanda murid faham:</strong> {transfer[1]}</p>
               <p>Soalan pengukuhan bersifat formatif; tiada Tahap Penguasaan ditetapkan secara automatik.</p>

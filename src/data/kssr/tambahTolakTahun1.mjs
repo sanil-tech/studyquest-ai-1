@@ -41,7 +41,7 @@ const notes=[
 {
  id:"kenali-tambah", title:"Kenali Tambah", pages:"56–59", dskp:["2.1.1","2.1.2","2.1.3"], alignment:["2.1.1","2.1.2"],
  place:"Meja buah", mission:"Tetamu mahu semua strawberi dalam satu pinggan. Aina bawa tiga dan Adam bawa dua. Bantu mereka satukan strawberi dan cari nombor untuk kad Suku.",
- art:"Pembuka: tiga strawberi di pinggan Aina berlabel 3 dan dua di dulang Adam berlabel 2. Suku memegang kad kosong. Penutup: lima strawberi jelas di satu pinggan dan kad berangka 5.",
+ art:"Pembuka: tiga strawberi di pinggan berlabel 3 dan dua di dulang berlabel 2; kad Suku kosong. Penutup: lima strawberi di satu pinggan dan kad berangka 5.",
  worked:[
   W("Bilang dua kumpulan","Bilang strawberi Aina: satu, dua, tiga. Sekarang bilang strawberi Adam: satu, dua.",V("groups",[3,2],"🍓")),
   W("Satukan strawberi","Alihkan strawberi Adam ke pinggan Aina. Bilang semuanya: satu, dua, tiga, empat, lima.",V("join",[3,2],"🍓")),
@@ -56,7 +56,7 @@ const notes=[
 },{
  id:"tambah-cepat", title:"Tambah Cepat", pages:"60–62", dskp:["2.2.1"],alignment:["2.2.1"],
  place:"Laluan basikal",mission:"Adam berhenti di penanda enam pada laluan basikal. Dia mahu bergerak empat langkah lagi. Tunjukkan penanda tempat dia berhenti.",
- art:"Adam dan basikal di tepi laluan taman; garis nombor dan penanda yang dikira hanya muncul di papan belajar.",
+ art:"Pembuka: Adam dan basikal di sisi penanda 6; nombor akhir tidak dipapar. Penutup: basikal di tepi bangku, Aina menunggu dan penanda 10 jelas.",
  worked:[
   W("Cari nombor mula","Cari nombor 6. Ini tempat kita mula. Kita belum melompat.",V("line",[6], "")),
   W("Maju empat lompatan","Maju satu ruang setiap kali: 7, 8, 9, 10. Kira empat lompatan, bukan nombor tempat mula.",V("line",[6,7,8,9,10])),
@@ -71,7 +71,7 @@ const notes=[
 },{
  id:"tambah-mudah", title:"Tambah Mudah", pages:"63–67",dskp:["2.2.2"],alignment:["2.2.2"],
  place:"Kaunter alat tulis",mission:"Aina ada dua puluh empat batang pensel. Adam bawa tiga belas batang. Suku perlukan jumlah untuk label kotak kelas.",
- art:"Pembuka: dua pek bertanda 10 dan empat batang longgar untuk Aina; satu pek bertanda 10 dan tiga batang longgar untuk Adam. Kotak belum berlabel. Penutup: kotak berlabel 37.",
+ art:"Pembuka: dua pek bertanda 10 dan empat pensel longgar untuk Aina; satu pek bertanda 10 dan tiga batang longgar untuk Adam. Label kotak kosong. Penutup: kotak pensel berlabel 37.",
  worked:[
   W("Lihat ikat dan batang longgar","Bilang sepuluh pensel. Lihat pensel itu diikat. Selepas itu, ikut cara Suku membilang pensel Aina dan Adam.",V("places",[24,13],"✏️")),
   W("Gabungkan pensel longgar","Satukan empat dan tiga pensel longgar. Bilang semuanya. Ada tujuh batang. Ini ruang sa.",V("join",[4,3],"✏️")),
@@ -86,7 +86,7 @@ const notes=[
 },{
  id:"tambah-lagi",title:"Tambah Lagi",pages:"68–73",dskp:["2.2.2"],alignment:["2.2.2"],
  place:"Bengkel benih",mission:"Suku ada dua puluh tujuh biji benih. Aina bawa lapan biji lagi. Bantu ikat setiap sepuluh biji ke dalam satu paket dan tulis jumlahnya.",
- art:"Suku dan Aina di bengkel kebun dengan paket kosong; gunakan cip berbentuk benih pada papan untuk tunjuk kumpul semula.",
+ art:"Pembuka: dua paket bertanda 10 serta tujuh benih di dulang Suku; lapan benih di dulang Aina. Penutup: tiga paket bertanda 10, lima benih longgar dan kotak berlabel 35.",
  worked:[
   W("Lihat benih longgar","Suku ada dua paket penuh dan tujuh biji longgar. Aina bawa lapan biji lagi. Gabungkan yang longgar: tujuh tambah lapan ialah lima belas.",V("places",[27,8],"🌰")),
   W("Isi satu paket","Asingkan sepuluh daripada lima belas biji. Masukkan sepuluh biji itu ke dalam satu paket. Masih ada lima biji di luar.",V("trade",[15],"🌰")),
@@ -101,7 +101,7 @@ const notes=[
 },{
  id:"kenali-tolak",title:"Kenali Tolak",pages:"74–78",dskp:["2.1.1","2.1.2","2.1.3"],alignment:["2.1.1","2.1.2"],
  place:"Bekal di pondok",mission:"Ada tujuh biskut untuk bekal. Adam mengambil tiga biskut. Bantu Suku tulis berapa biskut yang masih ada.",
- art:"Di pondok, Adam memegang bekas bekal bertutup dan Suku memegang label kosong. Biskut hanya pada rajah berasingan.",
+ art:"Pembuka: tujuh biskut kelihatan; bekas Adam kosong sebelum diambil. Penutup: empat biskut di bekas Suku dengan kad baki 4.",
  worked:[
   W("Bilang biskut sebelum diambil","Bilang tujuh biskut di atas dulang. Belum ada yang diambil.",V("groups",[7],"🍪")),
   W("Ambil tiga biskut","Alihkan tiga biskut ke bekas Adam. Bilang biskut yang masih di dalam dulang: satu, dua, tiga, empat.",V("remove",[7,3],"🍪")),
@@ -117,7 +117,7 @@ const notes=[
 },{
  id:"tolak-cepat",title:"Tolak Cepat",pages:"80–81",dskp:["2.3.1"],alignment:["2.3.1"],
  place:"Jambatan nombor",mission:"Suku berada di penanda tiga belas. Dia perlu berundur lima langkah untuk sampai ke tanda tempat berkumpul.",
- art:"Jambatan kecil, Suku dan penanda arah undur; nombor pada garis interaktif sahaja.",
+ art:"Pembuka: Suku di jambatan dengan penanda 13; nombor akhir tidak dipapar. Penutup: rakan-rakan menunggu di sisi penanda 8.",
  worked:[
   W("Cari nombor mula","Cari nombor 13. Letak penanda di situ. Kita belum mengundur.",V("line",[13])),
   W("Undur lima lompatan","Undur satu ruang setiap kali: 12, 11, 10, 9, 8. Berhenti selepas lima lompatan.",V("line",[13,12,11,10,9,8])),
@@ -132,7 +132,7 @@ const notes=[
 },{
  id:"tolak-mudah",title:"Tolak Mudah",pages:"82–87",dskp:["2.3.2"],alignment:["2.3.2"],
  place:"Stor sekolah",mission:"Stor ada empat puluh enam batang pensel. Aina perlu hantar dua puluh tiga batang ke kelas sebelah. Berapakah baki di stor?",
- art:"Rak stor dan label baki; pensel sebenar dikira pada papan puluh dan sa.",
+ art:"Pembuka: empat pek bertanda 10 dan enam pensel longgar; label baki kosong. Penutup: dua pek bertanda 10 dan tiga batang di rak; kotak baki berlabel 23.",
  worked:[
   W("Lihat ikat dan batang longgar","Empat puluh enam ialah empat ikat dan enam pensel longgar. Untuk dihantar, Aina perlukan dua ikat dan tiga pensel longgar.",V("places",[46,23],"✏️")),
   W("Ambil pensel longgar","Ambil tiga daripada enam pensel longgar. Tinggal tiga. Enam cukup untuk diambil tiga, jadi kita tidak perlu membuka ikat.",V("remove",[6,3],"✏️")),
@@ -147,7 +147,7 @@ const notes=[
 },{
  id:"tolak-lagi",title:"Tolak Lagi",pages:"88–92",dskp:["2.3.2"],alignment:["2.3.2"],
  place:"Kotak reben",mission:"Suku ada empat puluh dua jalur reben. Aina perlukan tujuh jalur. Dua jalur longgar tidak mencukupi. Bantu buka satu ikat.",
- art:"Suku di meja kraf dengan ikat reben; bilangan dan perubahan ikat ditunjuk pada papan sahaja.",
+ art:"Pembuka: empat ikat reben bertanda 10 dan dua jalur longgar. Penutup: tujuh jalur di hadapan Aina; kotak baki Suku berlabel 35.",
  worked:[
   W("Semak jalur longgar","Suku ada empat ikat dan dua jalur longgar. Aina perlukan tujuh jalur. Dua jalur belum cukup.",V("places",[42,7],"🎀")),
   W("Buka satu ikat","Buka satu daripada empat ikat. Tiga ikat masih tertutup. Sepuluh jalur daripada ikat tadi bersama dua jalur longgar menjadi dua belas.",V("regroup",[42],"🎀")),
@@ -163,7 +163,7 @@ const notes=[
 {
  id:"cerita-tambah-tolak",title:"Cerita Tambah dan Tolak",pages:"93–96",dskp:["2.4.1"],alignment:["2.2.2","2.3.2"],
  place:"Pentas boneka",mission:"Aina mahu buat dua cerita untuk pentas boneka. Satu cerita watak datang, satu lagi watak pergi. Bantu Suku pilih cerita yang sepadan dengan gambar.",
- art:"Pentas kecil dengan langsir, Suku dan Aina, ruang kosong di tengah untuk rajah watak.",
+ art:"Pembuka: Aina menunjukkan boneka arnab dan beruang di pentas. Penutup: beruang di pentas, arnab keluar, Suku bertepuk tangan.",
  worked:[
   W("Lihat boneka datang","Tiga boneka ada di pentas. Dua lagi datang. Bilang semua boneka. Ada lima, jadi kita gunakan tambah.",V("join",[3,2],"🧸")),
   W("Lihat boneka keluar","Lima boneka ada di pentas. Dua keluar. Bilang yang masih di pentas. Tinggal tiga, jadi kita gunakan tolak.",V("remove",[5,2],"🧸")),
@@ -191,7 +191,7 @@ const notes=[
 },{
  id:"selesaikan",title:"Selesaikan",pages:"97–107",dskp:["2.4.2"],alignment:["2.2.2","2.3.2"],
  place:"Meja sumbangan",mission:"Suku sedang mengemas kotak buku. Ada dua puluh lima buku. Sembilan dihantar ke kelas. Bantu semak baki supaya catatan stor betul.",
- art:"Meja sumbangan dengan kotak bertutup dan buku rekod kosong. Papan langkah berasingan daripada ilustrasi.",
+ art:"Pembuka: buku rekod menunjukkan jumlah asal 25 dan Aina memegang dulang berlabel 9 berisi sembilan buku. Ruang baki kosong. Penutup: buku rekod bertulis 16; satu paket bertanda 10 dan enam buku masih di meja.",
  worked:[
   W("Cari yang ditanya","Mula-mula ada dua puluh lima buku. Sembilan dihantar. Soalan meminta bilangan yang masih ada.",V("equation-prompt",[25,"−",9])),
   W("Undur dalam dua bahagian","Mula di 25. Undur lima langkah hingga 20. Daripada sembilan langkah, kita masih perlu undur empat. Undur empat lagi hingga 16.",V("line",[25,20,16])),
@@ -218,7 +218,7 @@ const notes=[
 },{
  id:"tambah-berulang",title:"Tambah Berulang",pages:"108–110",dskp:["2.5.1"],alignment:["2.4.1"],
  place:"Meja pek hadiah",mission:"Aina mahu sediakan tiga pek hadiah. Setiap pek diisi dua pelekat. Bantu Suku cari jumlah pelekat.",
- art:"Aina dan Suku di meja hadiah dengan pek kertas tertutup, pelekat dibilang pada kad berasingan.",
+ art:"Pembuka: tiga pek hadiah kosong dan helaian pelekat, tanpa menunjukkan jumlah pelekat yang diperlukan. Penutup: tiga pek, masing-masing mengandungi dua pelekat bintang.",
  worked:[
   W("Lihat isi setiap pek","Bilang pelekat dalam setiap pek. Ada dua dalam pek pertama, dua dalam pek kedua dan dua dalam pek ketiga.",V("groups",[2,2,2],"🌟")),
   W("Tambah satu pek setiap kali","Tuang isi pek pertama. Ada dua pelekat. Tuang pek kedua. Ada empat. Tuang pek ketiga. Kini ada enam.",V("line",[0,2,4,6])),
@@ -234,7 +234,7 @@ const notes=[
 },{
  id:"tolak-berturut",title:"Tolak Berturut-turut",pages:"111–113",dskp:["2.6.1"],alignment:["2.5.1"],
  place:"Meja hidang",mission:"Suku ada enam kek cawan. Dia mahu isi tiga piring dengan dua kek cawan setiap piring. Bantu isi piring dan pastikan tiada kek cawan tertinggal.",
- art:"Piring kosong di meja dan Suku sebagai pemandu. Bilangan kek cawan dilukis dengan cip berbentuk kek cawan pada papan.",
+ art:"Pembuka: enam kek cawan pada satu dulang. Penutup: tiga piring yang masing-masing berisi dua kek, dengan dulang asal kosong.",
  worked:[
   W("Ambil dua kek cawan","Mula dengan enam kek cawan. Alihkan dua ke piring pertama. Bilang yang masih di atas dulang. Ada empat.",V("remove",[6,2],"🧁")),
   W("Isi piring seterusnya","Alihkan dua lagi ke piring kedua. Tinggal dua di atas dulang. Alihkan dua terakhir ke piring ketiga. Dulang kini kosong.",V("line",[6,4,2,0])),

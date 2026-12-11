@@ -51,8 +51,8 @@ export const ADD_SUB_STORIES = {
     "challenge": "Bantu Suku cari penanda tempat mereka berkumpul.",
     "closing": "Suku tiba di penanda 8. Rakan-rakannya menyambut Suku. Kini mereka boleh meneruskan perjalanan bersama.",
     "bridge": "Kita mula di penanda 13 dan bergerak ke belakang.",
-    "openingAlt": "Suku menoleh ke belakang ketika berada di atas jambatan.",
-    "closingAlt": "Suku bertemu semula dengan rakan-rakannya di hujung jambatan."
+    "openingAlt": "Suku berdiri di jambatan taman di sebelah penanda bertulis 13.",
+    "closingAlt": "Aina dan Adam menyambut Suku di hujung jambatan, di sisi penanda bernombor 8."
   },
   "tolak-mudah": {
     "title": "Pensel untuk Kelas Sebelah",
@@ -60,35 +60,35 @@ export const ADD_SUB_STORIES = {
     "challenge": "Bantu Aina cari berapa batang pensel yang tinggal di stor.",
     "closing": "Aina hantar pensel kepada cikgu. Suku tulis baki 23 pada label kotak di stor. Sekarang cikgu tahu berapa pensel yang masih ada.",
     "bridge": "Mari asingkan pensel mengikut puluh dan sa.",
-    "openingAlt": "Aina dan Suku menyediakan bekalan dari rak stor sekolah.",
-    "closingAlt": "Aina menyerahkan kotak pensel kepada cikgu di pintu stor."
+    "openingAlt": "Di stor, ada empat pek pensel bertanda 10 dan enam batang longgar. Label kotak baki masih kosong.",
+    "closingAlt": "Aina menyerahkan kotak kepada cikgu. Dua pek bertanda 10 dan tiga pensel longgar masih di rak. Suku menunjukkan label 23."
   },
   "tolak-lagi": {
     "title": "Reben untuk Hiasan",
     "opening": "Aina sedang menghias kelas. Dia perlukan 7 jalur reben. Suku ada 42 jalur, tetapi hanya 2 jalur di luar ikat. Itu tidak cukup untuk Aina.",
     "challenge": "Bantu Suku buka satu ikat dan kira berapa jalur yang tinggal selepas Aina ambil bahagiannya.",
-    "closing": "Aina dapat 7 jalur reben untuk hiasannya. Suku simpan baki 35 jalur. Kelas nampak ceria apabila hiasan siap dipasang!",
+    "closing": "Aina dapat tujuh jalur reben. Suku simpan baki dalam kotak berlabel 35. Kelas nampak ceria dengan hiasan mereka!",
     "bridge": "Kita lihat apa yang berlaku apabila satu ikat dibuka.",
-    "openingAlt": "Aina dan Suku membuka bengkel reben di sudut kraf kelas.",
-    "closingAlt": "Aina dan Suku melihat hiasan kelas yang sudah siap."
+    "openingAlt": "Empat ikat reben bertanda 10 dan dua jalur reben longgar di atas meja Aina dan Suku.",
+    "closingAlt": "Tujuh jalur reben di hadapan Aina, dengan kotak berlabel 35 di sisi Suku."
   },
   "cerita-tambah-tolak": {
     "title": "Tirai Boneka",
     "opening": "Aina berlatih untuk persembahan boneka. Dalam satu adegan, boneka baharu datang. Dalam adegan lain, ada boneka yang beredar. Suku mahu murid memahami apa yang berubah.",
     "challenge": "Ceritakan apa yang berlaku dan pilih tambah atau tolak untuk setiap adegan.",
-    "closing": "Tirai dibuka. Aina lakonkan boneka yang datang, kemudian boneka yang pergi. Suku bertepuk tangan apabila penonton dapat menerangkan kedua-dua adegan.",
+    "closing": "Pertunjukan bermula. Boneka beruang masuk ke pentas dan boneka arnab bergerak keluar. Suku bertepuk tangan apabila penonton dapat menerangkan apa yang berubah.",
     "bridge": "Kita lihat cara gambar bertukar menjadi cerita.",
-    "openingAlt": "Aina dan Suku bersedia di hadapan tirai pentas boneka.",
-    "closingAlt": "Aina dan Suku memberi tunduk hormat selepas persembahan."
+    "openingAlt": "Aina berlatih di pentas merah dengan boneka arnab biru dan boneka beruang kuning.",
+    "closingAlt": "Boneka beruang muncul di pentas, boneka arnab bergerak ke tepi tirai, dan Suku bertepuk tangan."
   },
   "selesaikan": {
     "title": "Semak Kotak Buku",
-    "opening": "Di meja sumbangan, Suku menerima 25 buah buku. Aina sudah hantar 9 buah buku ke kelas. Ruang baki dalam buku rekod masih kosong.",
+    "opening": "Suku catat jumlah asal, 25 buah buku, dalam buku rekod. Aina membawa dulang berlabel 9 untuk menghantar sembilan buku ke kelas. Ruang baki masih kosong.",
     "challenge": "Bantu Suku pilih cara mengira baki. Kemudian semak jawapan sebelum menulisnya.",
     "closing": "Suku tulis baki 16 dalam buku rekod. Apabila 16 ditambah dengan 9 yang dihantar, jumlahnya kembali 25. Terima kasih kerana menyemaknya!",
     "bridge": "Mari fahami apa yang diketahui sebelum mengira.",
-    "openingAlt": "Suku membuka buku rekod di meja sumbangan. Aina membawa kotak buku.",
-    "closingAlt": "Suku selesai menyemak buku rekod di meja sumbangan."
+    "openingAlt": "Buku rekod asal menunjukkan 25. Aina membawa dulang berlabel 9 yang berisi sembilan buku.",
+    "closingAlt": "Buku rekod menunjukkan baki 16. Di meja ada satu pek bertanda 10 dan enam buku berasingan."
   },
   "tambah-berulang": {
     "title": "Pek Hadiah Kelas",
@@ -96,16 +96,16 @@ export const ADD_SUB_STORIES = {
     "challenge": "Bantu Aina tambah dua, dua dan dua untuk mencari jumlah pelekat.",
     "closing": "Aina ambil 6 pelekat dan masukkan 2 ke dalam setiap pek. Suku serahkan pek yang sudah siap kepada rakan-rakan.",
     "bridge": "Mari susun dua pelekat untuk setiap pek.",
-    "openingAlt": "Aina dan Suku menyediakan pek hadiah di meja pesta sekolah.",
-    "closingAlt": "Aina dan Suku mengagihkan pek hadiah yang sudah siap."
+    "openingAlt": "Tiga pek hadiah kosong di meja. Aina memegang helaian pelekat.",
+    "closingAlt": "Tiga pek hadiah yang sudah siap. Setiap pek mengandungi dua pelekat."
   },
   "tolak-berturut": {
     "title": "Kek Cawan untuk Tetamu",
     "opening": "Tetamu sudah menunggu. Suku ada 6 kek cawan di atas dulang. Dia mahu hidang 2 kek pada setiap piring. Adam sedia membantu membawa piring ke meja.",
     "challenge": "Bantu Suku ambil 2 kek setiap kali hingga dulang kosong.",
-    "closing": "Suku sudah isi 3 piring dengan 2 kek cawan setiap satu. Adam bawa piring kepada tetamu. Tiada kek cawan tertinggal di dulang.",
+    "closing": "Suku sudah isi tiga piring dengan dua kek cawan pada setiap piring. Dulang kini kosong. Adam ajak tetamu mengambil piring.",
     "bridge": "Mari ambil dua kek daripada dulang pada setiap giliran.",
-    "openingAlt": "Suku dan Adam bersedia menghidang kek di meja taman.",
-    "closingAlt": "Adam menghidang kek kepada tetamu. Dulang Suku kini kosong."
+    "openingAlt": "Enam kek cawan di atas dulang besar dan piring-piring kosong di sisi Adam.",
+    "closingAlt": "Dulang besar kosong. Tiga piring di atas meja masing-masing berisi dua kek cawan."
   }
 };

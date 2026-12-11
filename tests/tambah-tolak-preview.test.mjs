@@ -55,6 +55,8 @@ test("all twelve admin-preview pages render their own Misi and five stops",async
   assert.ok(word.includes('data-choice-size="text"'));
   for(const lesson of ADD_SUB_CHAPTER){
     const html=mod.exports.render("/admin/content-studio/tambah-dan-tolak?misi="+lesson.id);
+    const endingHtml=mod.exports.render("/admin/content-studio/tambah-dan-tolak?misi="+lesson.id+"&hentian=pengukuhan&paparan=penutup");
+    assert.ok(endingHtml.includes("Misi Berjaya")&&endingHtml.includes(ADD_SUB_STORIES[lesson.id].closingAlt),lesson.id);
     assert.ok(html.includes(lesson.title)&&html.includes(ADD_SUB_STORIES[lesson.id].opening)&&html.includes(ADD_SUB_STORIES[lesson.id].challenge)&&html.includes("Jom Teroka")&&html.includes("Muat turun nota"),lesson.id);
     const groups=[["cuba",false,1],["pengukuhan",false,5],["pengukuhan",true,5]];
     for(const [stop,bonus,n] of groups)for(let q=1;q<=n;q++){
