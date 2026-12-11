@@ -13,7 +13,7 @@ const unique=[...new Map(pecahanLedaPlan.map(x=>[x.script,x.id])).entries()];
 const clipKey=new Map(unique);
 const pending=new Map<string,Promise<any>>();
 let until=0;
-const models=["gemini_2_5_flash_tts","google/gemini-3.8-flash-tts"];
+const models=["gemini_2_5_flash_tts","google/gemini-3.8-flash-tts","google/gemini-3.8-flash-lite-tts"];
 
 function readWav(b:Uint8Array,mime:string){
  if(b.byteLength<100||b.byteLength>8_000_000)throw Error("Saiz klip tidak sah.");
@@ -33,10 +33,11 @@ async function generate(service:any,script:string){
  const config=service?.aiGateway?.connection?.();
  const origin=String(config?.baseURL||"").replace(/\/+$/,"");
  if(!origin.startsWith("https://")||!config.token)throw Error("Laluan integrasi Base44 tidak tersedia.");
+ const statuses:number[]=[];
  for(const model of models){
   const result=await fetch(origin+"/audio/speech",{
    method:"POST",headers:{...config.headers,"Content-Type":"application/json",Authorization:"Bearer "+config.token},
-   body:JSON.stringify({model,voice:"Leda",input:script,instructions:profile.style,response_format:"wav"}),
+   body:JSON.stringify({model,voice:"Leda",input:script,...(model==="gemini_2_5_flash_tts"?{}:{instructions:profile.style}),response_format:"wav"}),
    signal:AbortSignal.timeout(22000),
   });
   if(result.status===429){
@@ -45,11 +46,11 @@ async function generate(service:any,script:string){
    throw Object.assign(Error("Kuota integrasi Base44 dicapai."),{status:429});
   }
   if([401,403].includes(result.status))throw Error("Akses penjana suara belum tersedia.");
-  if(!result.ok)continue;
+  if(!result.ok){statuses.push(result.status);continue;}
   const wav=readWav(new Uint8Array(await result.arrayBuffer()),result.headers.get("Content-Type")||"");
   return {model,wav};
  }
- throw Error("Model Leda tidak memulangkan klip.");
+ throw Error("Model Leda tidak memulangkan klip. Status penjana: "+statuses.join(", ")+".");
 }
 
 Deno.serve(async req=>{
