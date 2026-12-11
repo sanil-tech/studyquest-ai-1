@@ -93,3 +93,37 @@
 .fp-voice-review{margin-top:7px;padding:7px 0;border-top:1px solid #e2ece0}
 .fp-voice-review>summary{min-height:32px;padding:4px 0}
 .sq-memory-flip{position:relative;isolation:isolate;perspective:1100px;min-width:0}.sq-memory-flip-inner{display:grid;transform-style:preserve-3d;transition:transform .43s cubic-bezier(.2,.7,.25,1);transform:rotateY(0)}.sq-memory-flip[data-flipped=true] .sq-memory-flip-inner{transform:rotateY(180deg)}.sq-memory-flip-side{grid-area:1 / 1;min-width:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}.sq-memory-flip-back{transform:rotateY(180deg);display:grid;place-items:center;background:#f1f8ee!important}.sq-memory-flip-content{display:grid;justify-items:center;align-content:center;gap:12px;width:100%;padding:clamp(14px,3vw,25px);text-align:center;overflow-wrap:anywhere}.sq-memory-flip-content h3,.sq-memory-flip-answer{max-width:42ch;margin:0;font-size:clamp(1rem,2.6vw,1.22rem);font-weight:800;color:#174d36;line-height:1.44}.sq-memory-flip .sq-memory-cue{min-height:clamp(68px,16vw,114px);padding:10px}.sq-memory-flip-kicker{font-size:.72rem;font-weight:850;text-transform:uppercase;letter-spacing:.12em;color:#477650}.sq-memory-flip-hint{display:inline-flex;justify-content:center;align-items:center;gap:6px;background:#eaf4e7;color:#20533d;padding:6px 10px;border-radius:999px;font-size:.82rem;font-weight:760;line-height:1.25}.sq-memory-flip-hit{position:absolute;inset:0;z-index:2;width:100%;border:0;padding:0;border-radius:1.35rem;background:transparent;cursor:pointer;touch-action:manipulation}.sq-memory-flip-hit:focus-visible{outline:3px solid #27745c;outline-offset:3px}@media(prefers-reduced-motion:reduce){.sq-memory-flip-inner{transition:none}}
+
+/* Keep groups centred even when a question has only two choices. */
+.fp-page :is(.fp-head-nav,.fp-actions,.fp-control-actions,.sq-mission-celebration-actions){
+  justify-content:center;
+}
+.fp-page .fp-btn{max-width:100%;text-align:center}
+.fp-page .fp-story-copy>.fp-btn{justify-self:center}
+.fp-page .fp-options-group legend{margin-inline:auto;text-align:center}
+.fp-page .fp-options{
+  display:flex;flex-wrap:wrap;align-items:stretch;justify-content:center;gap:8px;
+  max-width:58rem;margin-inline:auto;
+}
+.fp-page .fp-options button{
+  flex:0 1 min(100%,17rem);min-width:0;text-align:center;padding-inline:10px;
+}
+.fp-page .fp-options[data-compact=true] button{
+  flex-basis:min(30%,8rem);
+}
+.fp-page .fp-options :is(.fp-fraction,svg){flex:none}
+.fp-page figure[aria-label="Demonstrasi langkah demi langkah"]>div:last-child,
+.fp-page section[aria-label="Kad Ingat"]>div:last-child{
+  justify-content:center;
+}
+.fp-page [data-demo-audio-step]{text-align:center}
+.fp-page .fp-chapters li button{grid-template-columns:38px minmax(0,1fr) 38px;text-align:center;gap:8px}
+.fp-page .fp-chapters li button>svg:last-child{justify-self:center}
+@media(max-width:570px){
+  .fp-page .fp-mission-header>.fp-btn{margin-inline:auto}
+  .fp-page .fp-mission-header>.fp-actions{flex-basis:100%}
+  .fp-page .fp-options button{flex-basis:min(100%,24rem)}
+  .fp-page .fp-options[data-compact=true] button{flex-basis:min(30%,8rem)}
+  .fp-page .fp-stage .fp-story-copy .fp-primary{flex:0 1 auto}
+}
+
