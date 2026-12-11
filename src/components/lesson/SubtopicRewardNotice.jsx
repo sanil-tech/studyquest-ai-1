@@ -1,4 +1,4 @@
-import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { ArrowLeft, Coins, Sparkles } from "lucide-react";
 import BadgeArtwork, { hasBadgeArtwork } from "@/components/student/BadgeArtwork";
 import SkylerStoryCard from "@/components/student/SkylerStoryCard";
@@ -118,7 +118,8 @@ function AdventureConfetti() {
 
 function AdventureXpFlight({card,source,egg}) {
   const [path,setPath]=useState(null);
-  useLayoutEffect(()=>{
+  useEffect(()=>{
+    // All three refs, including the ancestor card, are attached after commit.
     if(!card.current||!source.current||!egg.current)return;
     const bounds=card.current.getBoundingClientRect();
     const from=source.current.getBoundingClientRect(),to=egg.current.getBoundingClientRect();
