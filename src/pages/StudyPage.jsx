@@ -1,3 +1,4 @@
+import {PECAHAN_TOPIC} from "../../base44/shared/pecahanProgress.mjs";
 import {ADD_SUB_TOPIC,addSubLiveCatalog} from "../../base44/shared/reviewedAddSubRelease.mjs";
 import React, { useState, useEffect, useMemo, useRef } from "react";
 import { base44 } from "@/api/base44Client";
@@ -128,7 +129,7 @@ export default function StudyPage() {
   const selectedSubject = openedStudentSubject(catalog, subjectId || querySubject);
   const filteredTopics = useMemo(() => {
     const order=topic=>topic.id===NUMBER_PRODUCTION_TOPIC?0:topic.id===ADD_SUB_TOPIC?1:2;
-    return selectedSubject?topics.filter(topic=>topic.subject_id===selectedSubject.id&&mathTopicForGrade(topic,studentLevel))
+    return selectedSubject?topics.filter(topic=>topic.id!==PECAHAN_TOPIC&&topic.subject_id===selectedSubject.id&&mathTopicForGrade(topic,studentLevel))
       .sort((a,b)=>order(a)-order(b)):[];
   }, [topics, selectedSubject, studentLevel]);
 

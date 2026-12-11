@@ -1,10 +1,17 @@
-import React,{createContext,useContext,useEffect,useId,useMemo,useRef,useState} from "react";
+import React,{createContext,useCallback,useContext,useEffect,useId,useMemo,useRef,useState} from "react";
 import {Link,useSearchParams} from "react-router-dom";
 import {ArrowLeft,ArrowRight,Compass,Flag} from "lucide-react";
 import {FRAC_CHAPTER,FRAC_STOPS,figureTitle,fracNames,lessonLocation,sceneReading,square} from "@/data/kssr/pecahanTahun1.mjs";
 import {PECAHAN_LIVE_AUDIO} from "@/data/kssr/pecahanLiveAudio.mjs";
 import {useStudentData} from "@/hooks/useStudentData";
 import {getStudentEducationLevel} from "@/lib/childUtils";
+import {base44} from "@/api/base44Client";
+import {useAuth} from "@/lib/AuthContext";
+import {useViewMode} from "@/lib/ViewModeContext";
+import {getChildSessionToken,setChildSessionToken} from "@/lib/childSessionToken";
+import {requestPortalChildSession} from "@/lib/portalChildSession.mjs";
+import PecahanMissionCards from "@/components/PecahanMissionCards.jsx";
+import SubtopicRewardNotice from "@/components/lesson/SubtopicRewardNotice";
 import {schoolGrade} from "@/lib/studentSubjectCatalog.mjs";
 import portrait from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
 import toastRaster from "@/assets/images/pecahan-roti-bakar.webp";
@@ -237,14 +244,16 @@ function Memory({cards,onNext}){
    given={<Figure model={card.diagram}/>} onFlip={()=>reveal(!show)}
    onBack={()=>{reveal(false);set(i-1);}} onNext={()=>{if(i+1===cards.length){onNext();return;}reveal(false);set(i+1);}}/></>;
 }
-function CheckQuestions({items,bonus=false,onDone}){
+function CheckQuestions({items,bonus=false,onDone,busy}){
+ const answers=useRef([]);
  const [i,set]=useState(0),[choice,pick]=useState(null);
  const q=items[i],correct=choice===q.answer;
  const compact=q.options.every(v=>fracNames[v]||["A","B","C"].includes(v));
  const pickAnswer=v=>{if(!correct)pick(v);};
  function next(){
-   if(!correct)return;
-   if(i+1===items.length){onDone();return;}
+   if(!correct||busy)return;
+   answers.current[i]=q.options.indexOf(choice);
+   if(i+1===items.length){onDone(answers.current.slice());return;}
    set(i+1);pick(null);
  }
  return <>
@@ -259,10 +268,10 @@ function CheckQuestions({items,bonus=false,onDone}){
    )}</div>
   </fieldset>
   <p role="status" className={correct?"fp-right":choice?"fp-try":undefined}>{correct?"Betul. "+q.feedback:choice?"Cuba lagi. "+q.hint:null}</p>
-  <div className="fp-actions"><button className={action} type="button" disabled={!correct} onClick={next}>{i+1===items.length?"Selesaikan":"Soalan seterusnya"} <ArrowRight size={17} aria-hidden="true"/></button></div>
+  <div className="fp-actions"><button className={action} type="button" disabled={!correct||busy} onClick={next}>{i+1===items.length?"Selesaikan":"Soalan seterusnya"} <ArrowRight size={17} aria-hidden="true"/></button></div>
  </>;
 }
-function LessonPreview({lesson,test,stage,go,advance,done,bonus,onDone,onBonus,bonusDone,nickname,back,onCelebrate}){
+function LessonPreview({lesson,test,stage,go,advance,done,bonus,onDone,onBonus,bonusDone,nickname,back,onCelebrate,busy,review,bonusAward}){
  const [card,setCard]=useState(0),[comparisonDone,setComparisonDone]=useState(false),say=sceneReading(lesson,nickname);
  const halfComparison=lesson.id==="satu-perdua"&&card===1;
  if(lesson.optional)return <>
@@ -275,8 +284,11 @@ function LessonPreview({lesson,test,stage,go,advance,done,bonus,onDone,onBonus,b
  </>;
  if(bonus&&bonusDone)return <>
   <h2>Bonus Selesai</h2>
+  {bonusAward?.status==="awarded"&&<SubtopicRewardNotice reward={bonusAward} pace="adventure"/>}
+  {bonusAward?.status==="pending_review"&&<p role="status">Ganjaran bonus sedang disemak.</p>}
   <div className="fp-actions"><button type="button" className={action} onClick={back}>Kembali ke peta</button></div>
  </>;
+ if(done&&!bonus&&review)return <><h2>Bagus, kamu sudah ulang kaji!</h2><p>Ini latihan ulang kaji. Ganjaran asal kamu kekal.</p><div className="fp-actions"><button type="button" className={action} onClick={back}>Kembali ke peta</button></div></>;
  if(done&&!bonus)return <div className="fp-story-layout">
   <StoryArt lesson={lesson} closing/>
   <div className="fp-story-copy">
@@ -301,53 +313,150 @@ function LessonPreview({lesson,test,stage,go,advance,done,bonus,onDone,onBonus,b
  </>;
  if(stage===2)return <Practice model={lesson.practice} onNext={()=>advance(3)}/>;
  if(stage===3)return <Memory cards={lesson.cards} onNext={()=>advance(4)}/>;
- return <CheckQuestions key={bonus?"bonus":"core"} items={bonus?lesson.bonus:lesson.core} bonus={bonus} onDone={onDone}/>;
+ return <CheckQuestions key={bonus?"bonus":"core"} items={bonus?lesson.bonus:lesson.core} bonus={bonus} onDone={onDone} busy={busy}/>;
 }
-function WorkArea({lesson,test,nickname,onMap,onNextMission,clips,enabled}){
- const [stage,go]=useState(0),[furthest,furthestSet]=useState(0),[done,setDone]=useState(false),[bonus,setBonus]=useState(false),[bonusDone,setBonusDone]=useState(false);
- const heading=useRef(null);
- const [celebrate,setCelebrate]=useState(false);
- const openBonus=()=>{setCelebrate(false);setBonus(true);setBonusDone(false);};
- function jump(i){setCelebrate(false);go(i);setDone(false);setBonus(false);setBonusDone(false);requestAnimationFrame(()=>{
+function WorkArea({lesson,nickname,onMap,onNextMission,clips,enabled,status,review,launchBonus,mutate}) {
+ const [stage,setStage]=useState(launchBonus?4:review?0:status?.checkpoint?.stage??0);
+ const [furthest,setFurthest]=useState(launchBonus?4:review?0:status?.checkpoint?.furthest??0);
+ const [done,setDone]=useState(false),[bonus,setBonus]=useState(launchBonus),[bonusDone,setBonusDone]=useState(false);
+ const [award,setAward]=useState(null),[bonusAward,setBonusAward]=useState(null);
+ const [celebrate,setCelebrate]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState("");
+ const heading=useRef(null),pending=useRef(false);
+ const openBonus=()=>{setCelebrate(false);setStage(4);setBonus(true);setBonusDone(false);};
+ async function perform(work){
+  if(pending.current)return;
+  pending.current=true;setBusy(true);setError("");
+  try{await work();}catch(e){setError(e.message||"Kemajuan belum disimpan. Cuba lagi.");}
+  finally{pending.current=false;setBusy(false);}
+ }
+ function move(i){
+  setCelebrate(false);setStage(i);setFurthest(n=>Math.max(n,i));
+  requestAnimationFrame(()=>{
    const target=heading.current;
    if(!target)return;
    target.focus({preventScroll:true});
    const top=target.getBoundingClientRect().top;
    if(top<12||top>window.innerHeight-150)target.scrollIntoView({block:"start",behavior:"instant"});
-  });}
- function advance(i){furthestSet(n=>Math.max(n,i));jump(i);}
- const visible=lesson.optional?null:FRAC_STOPS;
+  });
+ }
+ function jump(i){
+  if(done||bonus||i>furthest)return;
+  advance(i);
+ }
+ function advance(i){
+  return perform(async()=>{
+   if(!review)await mutate("save",lesson.id,{stage:i});
+   move(i);
+  });
+ }
+ function complete(answers){
+  return perform(async()=>{
+   if(review){setDone(true);return;}
+   const result=await mutate(bonus?"bonus":"complete",lesson.id,{answers});
+   const confirmed=result.reward?{...result.reward,celebration:result.celebration}:null;
+   if(bonus){setBonusAward(confirmed);setBonusDone(true);}
+   else {setAward(confirmed);setDone(true);}
+  });
+ }
  return <>
-  {visible&&<StudyQuestPreviewTrail compact stage={stage} onSelect={jump} done={done} furthest={test?furthest:4}/>}
-  <article className="fp-stage" ref={heading} tabIndex={-1} aria-label={lesson.title}>
-   <PecahanVoice.Provider value={{enabled,get:(slot)=>clips[lesson.id+"--"+slot]||""}}><LessonPreview key={stage+":"+String(bonus)+":"+String(done)} lesson={lesson} test={test} stage={stage} go={jump} advance={advance} done={done} bonus={bonus} bonusDone={bonusDone} nickname={nickname} back={onMap}
-    onDone={()=>bonus?setBonusDone(true):setDone(true)} onCelebrate={()=>setCelebrate(true)}/></PecahanVoice.Provider>
+  {!bonus&&<StudyQuestPreviewTrail compact stage={stage} onSelect={jump} done={done} furthest={furthest}/>}
+  {error&&<p role="alert" className="fp-try">{error}</p>}
+  <article className="fp-stage" ref={heading} tabIndex={-1} aria-label={lesson.title} aria-busy={busy}>
+   <PecahanVoice.Provider value={{enabled,get:(slot)=>clips[lesson.id+"--"+slot]||""}}>
+    <LessonPreview key={stage+":"+String(bonus)+":"+String(done)} lesson={lesson} test stage={stage} advance={advance}
+      done={done} bonus={bonus} bonusDone={bonusDone} nickname={nickname} back={onMap}
+      busy={busy} review={review} bonusAward={bonusAward} onDone={complete} onCelebrate={()=>setCelebrate(true)}/>
+   </PecahanVoice.Provider>
   </article>
-  <MissionCelebrationDialog open={done&&!bonus&&celebrate} onClose={()=>setCelebrate(false)} actions={<>
+  <MissionCelebrationDialog open={done&&!bonus&&!review&&celebrate} onClose={()=>setCelebrate(false)} actions={<>
    {onNextMission&&<button type="button" className={action} onClick={onNextMission}>Pengembaraan seterusnya <ArrowRight size={17} aria-hidden="true"/></button>}
    <button type="button" className={onNextMission?button:action} onClick={onMap}>Kembali ke peta</button>
-   <button type="button" className={button} onClick={openBonus}>Cuba Bonus</button>
+   {!status?.bonusClaimed&&<button type="button" className={button} onClick={openBonus}>Cuba Bonus</button>}
   </>}>
-   <div className="py-5 text-center"><p className="text-3xl" aria-hidden="true">🎉</p><h2 className="text-xl font-bold">Misi Berjaya!</h2><p>Syabas! Kamu sudah selesaikan misi Suku.</p></div>
+   {award?.status==="awarded"?<SubtopicRewardNotice reward={award} audioEnabled={enabled} pace="adventure"/>:
+     <div className="py-5 text-center"><h2 className="text-xl font-bold">Misi Berjaya!</h2>
+       <p>{award?.status==="pending_review"?"Kemajuan tersimpan. Ganjaran sedang disemak.":"Syabas! Kamu sudah selesaikan misi Suku."}</p>
+     </div>}
   </MissionCelebrationDialog>
-
  </>;
+}
+const studentSessionError=()=>Object.assign(Error("Sahkan sesi murid untuk menyambung pembelajaran."),{code:"CHILD_SESSION_REQUIRED"});
+async function invokePecahan(mode,params={}){
+ const child_session_token=getChildSessionToken();
+ if(!child_session_token)throw studentSessionError();
+ try{
+  const {data}=await base44.functions.invoke("completeReviewedPecahanPractice",{mode,child_session_token,...params});
+  if(!data?.success)throw Error(data?.error||"Rekod belum dapat disahkan.");
+  return data;
+ }catch(e){
+  if((e.response?.status??e.status)===401)throw studentSessionError();
+  throw Error(e.response?.data?.error||e.message||"Cuba lagi.");
+ }
+}
+function PecahanSession({child,studentId,onRenew}){
+ const [pin,setPin]=useState(""),[error,setError]=useState(""),[busy,setBusy]=useState(false);
+ const pending=useRef(false);
+ const selected=useRef(studentId);
+ useEffect(()=>{selected.current=studentId;return()=>{selected.current=null;};},[studentId]);
+ async function submit(e){
+  e.preventDefault();if(pending.current||!/^\d{4,6}$/.test(pin))return;
+  const current=selected.current;
+  pending.current=true;setBusy(true);setError("");setPin("");
+  try{
+   const token=await requestPortalChildSession((name,data)=>base44.functions.invoke(name,data),child,pin);
+   if(current&&selected.current===current){setChildSessionToken(token);onRenew();}
+  }catch(error){if(selected.current===current)setError(error.message);}
+  finally{pending.current=false;if(selected.current===current)setBusy(false);}
+ }
+ return <section className="fp-stage"><h2>Sambung belajar</h2>
+  <p>Sahkan sesi murid untuk membuka rekod Pecahan.</p>
+  {child?<form className="grid gap-3" onSubmit={submit}>
+   <label>PIN Murid <input className="rounded-lg border p-2" type="password" inputMode="numeric" autoComplete="off" value={pin}
+     onChange={e=>setPin(e.target.value.replace(/\D/g,"").slice(0,6))} maxLength={6}/></label>
+   {error&&<p role="alert">{error}</p>}
+   <div className="fp-actions"><button className={action} type="submit" disabled={busy||pin.length<4}>{busy?"Mengesahkan…":"Sahkan PIN Murid"}</button></div>
+  </form>:<div className="fp-actions"><Link className={action} to="/child-login">Log masuk sebagai murid</Link></div>}
+ </section>;
 }
 export default function PecahanStudent(){
  const {studentId,studentUser,loading}=useStudentData();
- const allowed=schoolGrade(getStudentEducationLevel(studentUser));
+ const {user}=useAuth();
+ const {isChildMode,selectedChildProfile}=useViewMode();
+ const child=user?.app_role==="parent"&&isChildMode&&selectedChildProfile?.id===studentId?selectedChildProfile:null;
+ const allowed=schoolGrade(getStudentEducationLevel(child||studentUser))||schoolGrade(getStudentEducationLevel(studentUser));
  if(loading)return <p role="status">Memuatkan pengembaraan…</p>;
  if(!studentId||allowed?.stage!=="primary"||allowed.number!==1)return <main className="fp-page"><div className="fp-shell"><h1>Bab 3: Pecahan Tahun 1</h1><p>Untuk mencuba misi ini, masuk dengan profil murid Tahun 1.</p><Link className={button} to="/study">Kembali ke peta</Link></div></main>;
- return <PecahanLessons key={studentId}/>;
+ return <PecahanLessons key={studentId} studentId={studentId} child={child}/>;
 }
-
-function PecahanLessons(){
+function PecahanLessons({studentId,child}){
  const [params,update]=useSearchParams(), id=params.get("misi");
  const lesson=FRAC_CHAPTER.find(l=>l.id===id);
- const [voice,setVoice]=useState(false);
- const open=nextId=>{update(nextId?{misi:nextId}:{});window.scrollTo(0,0);};
+ const [voice,setVoice]=useState(false),[statuses,setStatuses]=useState(null),[issue,setIssue]=useState(null),[attempt,setAttempt]=useState(0);
+ const reload=()=>{setIssue(null);setAttempt(n=>n+1);};
+ useEffect(()=>{
+  let active=true;
+  invokePecahan("catalog").then(data=>{if(active){setStatuses(data.statuses);setIssue(null);}}).catch(e=>{if(active)setIssue(e);});
+  return ()=>{active=false;};
+ },[attempt]);
+ const mutate=useCallback(async(mode,mission,args)=>{
+  try{
+   const result=await invokePecahan(mode,{mission,...args});
+   setStatuses(prev=>{
+    const old=prev?.[mission]||{};
+    const newStatus=mode==="save"?result.status:mode==="complete"?{...old,completed:true,bonusClaimed:old.bonusClaimed===true}:
+      {...old,bonusClaimed:result.reward?.status==="awarded"||result.reward?.status==="already_claimed"};
+    return {...prev,[mission]:newStatus||old};
+   });
+   return result;
+  }catch(e){if(e.code==="CHILD_SESSION_REQUIRED")setIssue(e);throw e;}
+ },[]);
+ const open=(nextId,mode)=>{update(nextId?{misi:nextId,...(mode?{mod:mode}:{})}:{});window.scrollTo(0,0);};
  const missionNumber=lesson?FRAC_CHAPTER.indexOf(lesson)+1:0;
  const nextMission=lesson?FRAC_CHAPTER[missionNumber]:undefined;
+ const status=lesson?statuses?.[lesson.id]:null;
+ const mode=params.get("mod");
+ const launchBonus=mode==="bonus"&&status?.completed&&!status.bonusClaimed;
+ const review=mode==="ulang";
  return <main className="fp-page" lang="ms-MY" data-page={lesson?"lesson":"map"}>
   <div className="fp-shell">
    <div className="fp-toolbar">
@@ -362,16 +471,14 @@ function PecahanLessons(){
     <div><p>Pulau Nombor · Matematik</p><h1>Peta Pecahan</h1><p>Ikut Suku dan bahagi satu benda kepada bahagian sama besar.</p></div>
     <img src={portrait} alt="Suku Penyu"/>
    </header>}
-   {lesson?<WorkArea key={lesson.id} lesson={lesson} test clips={PECAHAN_LIVE_AUDIO} enabled={voice} nickname="" onMap={()=>open(null)} onNextMission={nextMission?()=>open(nextMission.id):undefined}/>:
-    <section className="fp-chapters" aria-labelledby="fp-peta">
-     <h2 id="fp-peta">Pilih misi</h2>
-     <p>Rekod kemajuan, XP dan syiling belum diaktifkan untuk bab ini.</p>
-     <ol>{FRAC_CHAPTER.map((l,i)=><li key={l.id}><button type="button" onClick={()=>open(l.id)}>
-      <span className="fp-stop-icon"><Flag size={19} aria-hidden="true"/></span>
-      <span><small>{"Misi "+(i+1)}</small><strong>{l.title}</strong></span>
-      <ArrowRight size={17} aria-hidden="true"/>
-     </button></li>)}</ol>
-    </section>}
+   {issue?.code==="CHILD_SESSION_REQUIRED"?<PecahanSession key={studentId} child={child} studentId={studentId} onRenew={reload}/>:
+    issue?<div className="fp-stage" role="alert"><p>{issue.message}</p><div className="fp-actions"><button className={action} type="button" onClick={reload}>Cuba lagi</button></div></div>:
+    !statuses?<p role="status">Memuatkan rekod misi…</p>:
+    lesson?<WorkArea key={lesson.id+":"+mode} lesson={lesson} clips={PECAHAN_LIVE_AUDIO} enabled={voice} nickname=""
+      status={status} review={review} launchBonus={launchBonus} mutate={mutate} onMap={()=>open(null)}
+      onNextMission={nextMission?()=>open(nextMission.id,statuses[nextMission.id]?.completed?"ulang":undefined):undefined}/>:
+    <PecahanMissionCards missions={FRAC_CHAPTER} statusById={statuses}
+      onOpen={open} onReview={mission=>open(mission,"ulang")} onBonus={mission=>open(mission,"bonus")}/>}
   </div>
  </main>;
 }
