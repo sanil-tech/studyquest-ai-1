@@ -5,6 +5,9 @@ import StudyQuestLedaReview,{onLedaReviewPlay} from "@/components/StudyQuestLeda
 import {ADD_SUB_LEDA_AUDIO} from "@/data/kssr/tambahTolakLedaAudio.mjs";
 import {tolakLagiLedaSample} from "@/data/kssr/tambahTolakLedaPreview.mjs";
 import StudyQuestPersonalOpening from "@/components/StudyQuestPersonalOpening.jsx";
+import MissionCelebrationDialog from "@/components/lesson/MissionCelebrationDialog";
+import SubtopicRewardNotice from "@/components/lesson/SubtopicRewardNotice";
+import {missionClosingGate,previewMissionAward} from "@/lib/missionClosingFlow.mjs";
 import {sukuGreeting,sukuMissionChallenge} from "@/lib/sukuMissionCopy.mjs";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
@@ -295,7 +298,9 @@ function AddSubPreviewContent({student}) {
   const [answers,setAnswers]=useState(()=>live?saved?.answers??[]:[]);
   const [picked,setPicked]=useState("");
   const [reward,setReward]=useState(null);
-  const [closingVoiceDone,setClosingVoiceDone]=useState(false);
+  const [closingVoiceStatus,setClosingVoiceStatus]=useState("waiting");
+  const [celebrationOpen,setCelebrationOpen]=useState(false);
+  const [celebrationSeen,setCelebrationSeen]=useState(false);
   const [bonusClaimed,setBonusClaimed]=useState(()=>student?.bonusClaimed===true);
   const [busy,setBusy]=useState(false);
   const [saveError,setSaveError]=useState("");
@@ -303,7 +308,18 @@ function AddSubPreviewContent({student}) {
   const submitLock=useRef(false);
   const [loadedArt,setLoadedArt]=useState("");
 
+  function resetCelebration() {
+    setCelebrationOpen(false);
+    setCelebrationSeen(false);
+    setClosingVoiceStatus("waiting");
+  }
+  function startBonus() {
+    resetCelebration();
+    setAnswers([]);setPicked("");setCorrect(false);setBonus(true);setComplete(false);setQuiz(0);
+  }
   function start(id) {
+    resetCelebration();
+    setReward(null);
     setStage(0);setExample(0);setCard(0);setFlip(false);setQuiz(0);setCorrect(false);setBonus(false);setComplete(false);setAudioMessage("");
     setCubaCorrect(false);setFurthest(testFlow?0:4);
     setParams(testFlow?{misi:id,"ujian-murid":"1"}:{misi:id},{replace:true});
@@ -318,6 +334,8 @@ function AddSubPreviewContent({student}) {
       if(advance)setFurthest(n=>Math.max(n,next));
       if(next===2)setCubaCorrect(false);
     }
+    resetCelebration();
+    setReward(null);
     setAnswers([]);setPicked("");setSaveError("");
     setStage(next);setExample(0);setCard(0);setFlip(false);setQuiz(0);setCorrect(false);setBonus(false);setComplete(false);setAudioMessage("");
   }
@@ -339,7 +357,7 @@ function AddSubPreviewContent({student}) {
     try{
       await saveQueue.current.catch(()=>student.saveCheckpoint({stage:4,furthest:4,index:4,flipped:false,bonus,answers}));
       const result=await student.finish(bonus,next);
-      setClosingVoiceDone(false);
+      resetCelebration();
       setReward(result?.reward?{...result.reward,celebration:result.celebration}:null);
       if(bonus)setBonusClaimed(true);
       setCorrect(false);setComplete(true);
@@ -363,7 +381,26 @@ function AddSubPreviewContent({student}) {
   const ledaPart=stage===0?"opening":mainEnding?"closing":null;
   const ledaClip=ledaPart?ADD_SUB_LEDA_AUDIO[topic.id]?.[ledaPart]:null;
   const artKey=topic.id+":"+ledaPart;
-  const readyForStory=loadedArt===artKey;
+  const readyForStory=loadedArt===artKey||!(mainEnding?art?.closing:art?.opening);
+  const coreAward=live?reward:previewMissionAward(topic.id);
+  const canCelebrate=mainEnding&&Boolean(coreAward);
+  const gate=missionClosingGate({active:canCelebrate,artReady:readyForStory,hasClip:Boolean(ledaClip),
+    voiceEnabled:autoLeda||closingVoiceStatus==="playing",voiceStatus:closingVoiceStatus});
+  function openCelebration() {
+    setCelebrationSeen(true);
+    setCelebrationOpen(true);
+  }
+  function closingClock(clock) {
+    if(clock.status==="ended"||clock.status==="playing"||clock.status==="paused")setClosingVoiceStatus(clock.status);
+  }
+  useEffect(()=>{
+    if(gate==="auto"&&!celebrationSeen)openCelebration();
+  },[gate,celebrationSeen]);
+  useEffect(()=>{
+    if(!canCelebrate||!readyForStory||!autoLeda||!ledaClip||closingVoiceStatus!=="waiting")return;
+    const fallback=window.setTimeout(()=>setClosingVoiceStatus("blocked"),8000);
+    return ()=>window.clearTimeout(fallback);
+  },[canCelebrate,readyForStory,autoLeda,ledaClip,closingVoiceStatus]);
   const noteSlot=stage===1?"teroka-"+(example+1):stage===3?"ingat-"+(card+1)+(flip?"-jawapan":""):"";
   const activeQuestionSlot=stage===2?"cuba":stage===4&&!complete?(bonus?"bonus-":"teras-")+(quiz+1):"";
   const noteClip=noteLedaClip(topic.id,noteSlot);
@@ -425,11 +462,11 @@ function AddSubPreviewContent({student}) {
           {ledaClip?<>{live&&student.studentId&&nickname
             ? <StudyQuestPersonalOpening key={ledaClip.url+":"+student.studentId+":"+nickname+":"+autoLeda} clip={ledaClip} studentId={student.studentId}
               mission={topic.id} part={ledaPart} enabled={autoLeda} ready={readyForStory}
-              onClock={mainEnding?clock=>{if(clock.status==="ended")setClosingVoiceDone(true);}:undefined}
-              onBlocked={mainEnding?()=>setClosingVoiceDone(true):undefined}/>
+              onClock={mainEnding?closingClock:undefined}
+              onBlocked={mainEnding?()=>setClosingVoiceStatus("blocked"):undefined}/>
             : <StudyQuestLedaNotePlayer key={ledaClip.url} pupil={testFlow} enabled={autoLeda} ready={readyForStory} repeat={false} clip={ledaClip} label={mainEnding?"Misi Berjaya":"Sapaan dan misi"} auto={autoLeda&&readyForStory}
-              onClock={mainEnding?clock=>{if(clock.status==="ended")setClosingVoiceDone(true);}:undefined}
-              onBlocked={mainEnding?()=>setClosingVoiceDone(true):undefined}/>}
+              onClock={mainEnding?closingClock:undefined}
+              onBlocked={mainEnding?()=>setClosingVoiceStatus("blocked"):undefined}/>}
             {!testFlow&&<details className="text-sm"><summary className="cursor-pointer font-bold">Lihat skrip bacaan</summary><p>{ledaClip.script}</p></details>}</>:stage===1?null:noteClip?
             <StudyQuestLedaNotePlayer key={noteClip.url} pupil={testFlow} enabled={autoLeda} clip={noteClip} label={stage===1?"Penerangan Teroka":flip?"Jawapan Kad Ingat":"Soalan Kad Ingat"} auto={autoLeda}/>:
             (testFlow||noteLedaClip(topic.id,activeQuestionSlot))?null:
@@ -484,10 +521,10 @@ function AddSubPreviewContent({student}) {
             <button type="button" disabled={!correct||busy} className={strong+" mt-2"} onClick={nextQuestion}>
               {busy?"Menyimpan…":quiz===4?"Selesaikan":"Soalan seterusnya"}<ArrowRight aria-hidden="true" className="size-4" /></button>
           </div>:<article className="overflow-hidden rounded-3xl border border-[#D4E7D6] bg-[#E7F5E7]">
-            {!review&&live&&reward&&<div className="p-3 pb-0 sm:p-4 sm:pb-0">{student.renderReward?.(reward,autoLeda&&(bonus||!ledaClip||closingVoiceDone))}</div>}
+            {!review&&live&&bonus&&reward&&<div className="p-3 pb-0 sm:p-4 sm:pb-0">{student.renderReward?.(reward,autoLeda)}</div>}
             {!bonus&&!review&&<StoryArt media={art} alt={story.closingAlt} closing onReady={()=>setLoadedArt(topic.id+":closing")}/>}
             <div className="space-y-3 p-4 sm:p-6">
-            <h3 className="flex items-center gap-2 text-xl font-black"><Check aria-hidden="true" className="size-5" />{review?"Ulang Kaji Selesai":bonus?"Bonus selesai":reward?.status==="awarded"?"Babak penutup":"Misi Berjaya"}</h3>
+            <h3 className="flex items-center gap-2 text-xl font-black"><Check aria-hidden="true" className="size-5" />{review?"Ulang Kaji Selesai":bonus?"Bonus selesai":"Babak penutup"}</h3>
             <p className="max-w-[57ch] text-base leading-relaxed sm:text-lg">{review?"Bagus, kamu sudah ulang kaji!":bonus?"Bagus! Kamu habiskan latihan bonus.":story.closing}</p>
             {praise&&<section aria-label="Pesanan Suku" className="flex items-start gap-3 rounded-2xl border border-[#C5DCC8] bg-white p-3 sm:p-4">
               <img className="size-11 shrink-0 rounded-xl object-cover sm:size-14" src={suku} alt=""/>
@@ -501,13 +538,28 @@ function AddSubPreviewContent({student}) {
             </section>}
             {!review&&!bonus&&topic.extension&&<p className="text-sm">{topic.extension}</p>}
             <div className="flex flex-wrap gap-2">
-              {review&&student.onBonus&&<button type="button" className={btn} onClick={student.onBonus}>Cuba Bonus Asal</button>}
-              {!review&&live&&student.completed&&student.onReview&&<button type="button" className={btn} onClick={student.onReview}>Ulang Kaji</button>}
-              {!review&&!bonus&&!bonusClaimed&&<button type="button" className={btn} onClick={()=>{setAnswers([]);setPicked("");setCorrect(false);setBonus(true);setComplete(false);setQuiz(0);}}>Cuba Bonus</button>}
-              {live?<button type="button" className={strong} onClick={student.onMap}>Kembali ke peta</button>:i+1<ADD_SUB_CHAPTER.length&&<button type="button" className={strong} onClick={()=>start(ADD_SUB_CHAPTER[i+1].id)}>Subtopik seterusnya</button>}
+              {canCelebrate&&gate!=="waiting"&&<button type="button" className={strong} onClick={openCelebration}>Lihat sambutan</button>}
+              {canCelebrate&&gate==="waiting"&&closingVoiceStatus==="paused"&&
+                <button type="button" className={btn} onClick={()=>setClosingVoiceStatus("blocked")}>Teruskan tanpa audio</button>}
+              {(!canCelebrate||celebrationSeen)&&<>
+                {review&&student.onBonus&&<button type="button" className={btn} onClick={student.onBonus}>Cuba Bonus Asal</button>}
+                {!review&&live&&student.completed&&student.onReview&&<button type="button" className={btn} onClick={student.onReview}>Ulang Kaji</button>}
+                {!review&&!bonus&&!bonusClaimed&&<button type="button" className={btn} onClick={startBonus}>Cuba Bonus</button>}
+                {live?<button type="button" className={strong} onClick={student.onMap}>Kembali ke peta</button>:i+1<ADD_SUB_CHAPTER.length&&<button type="button" className={strong} onClick={()=>start(ADD_SUB_CHAPTER[i+1].id)}>Subtopik seterusnya</button>}
+              </>}
             </div>
             </div>
           </article>)}
+          <MissionCelebrationDialog open={canCelebrate&&celebrationOpen} onClose={()=>setCelebrationOpen(false)} preview={!live} actions={<>
+            {!bonusClaimed&&<button type="button" className={btn} onClick={startBonus}>Cuba Bonus</button>}
+            {live?<button type="button" className={strong} onClick={student.onMap}>Kembali ke peta</button>:
+             i+1<ADD_SUB_CHAPTER.length?<button type="button" className={strong} onClick={()=>start(ADD_SUB_CHAPTER[i+1].id)}>Subtopik seterusnya</button>:
+             <Link className={strong} to="/admin/content-studio">Kembali ke Admin Studio</Link>}
+            <button type="button" className={btn} onClick={()=>setCelebrationOpen(false)}>Tutup</button>
+          </>}>
+           {live?student.renderReward?.(coreAward,autoLeda&&(!ledaClip||closingVoiceStatus==="ended")):
+             <SubtopicRewardNotice preview pace="add-sub" reward={coreAward}/>}
+          </MissionCelebrationDialog>
           {(stage===0||stage===2)&&<button type="button" className={strong} disabled={testFlow&&stage===2&&!cubaCorrect} onClick={()=>go(stage+1,true)}>{stage===0?"Jom Teroka":"Pergi ke Ingat"} <ArrowRight aria-hidden="true" className="size-4"/></button>}
           {!testFlow&&<details className="rounded-2xl border border-[#DCEEDE] px-3 py-2 text-sm">
             <summary className="flex min-h-10 cursor-pointer items-center gap-2 font-bold"><ClipboardList aria-hidden="true" className="size-4"/> Catatan semakan guru <ChevronDown aria-hidden="true" className="ml-auto size-4"/></summary>
