@@ -56,6 +56,8 @@ import {
 } from "@/lib/lessonAudioPublisher";
 import { registerPreGeneratedAudioManifest } from "@/lib/teacherVoice";
 
+const PecahanStudioReview = React.lazy(() => import("@/pages/AdminPecahanPreview"));
+
 const WIDGET_LABELS = {
   base_ten_blocks: "Blok Asas 10 (Puluh & Sa)",
   number_scale: "Neraca Perbandingan Nombor",
@@ -986,6 +988,9 @@ export default function AdminContentStudio() {
     (activeMeta.grade && activeMeta.topic && activeMeta.subtopic
       ? buildSubtopicKey(activeMeta.grade, activeMeta.topic, activeMeta.subtopic)
       : activeLesson?.id || activeMeta.sp_code);
+  const activePecahanStudio = studioMode === "library" &&
+    selectedSubtopic?.year === "Tahun 1" &&
+    selectedSubtopic?.topic_name?.trim().toLowerCase() === "pecahan";
   const isCurrentPublished =
     !!publishedIds[activePubKey] || !!publishedIds[activeLesson?.id || activeMeta.sp_code];
 
@@ -1479,6 +1484,16 @@ export default function AdminContentStudio() {
 
         {/* PANEL KANAN: Editor / Pratonton / Persediaan Jana Subtopik Matematik */}
         <section className="lg:col-span-8 space-y-4">
+          {activePecahanStudio && (
+            <details className="rounded-2xl border border-[#DEE3D8] bg-white" open>
+              <summary className="px-4 py-3 font-bold text-[#133E30]">Pecahan · Pratonton Jejak Suku dengan audio Leda</summary>
+              <React.Suspense fallback={<p className="px-4 py-3" role="status">Membuka draf Pecahan…</p>}>
+                <PecahanStudioReview embedded />
+              </React.Suspense>
+              <p className="px-4 pb-4 text-xs text-[#586D65]">Editor nota di bawah masih memaparkan templat lama. Menerbitkan templat itu tidak akan menerbitkan tiga misi di atas.</p>
+            </details>
+          )}
+
           {studioMode === "library" && selectedSubtopic?.year === "Tahun 1" &&
             selectedSubtopic?.subtopic_name?.trim().toLowerCase() === "kenali sifar" && (
               <div className="rounded-xl border border-[#DEE3D8] bg-white px-4 py-3">

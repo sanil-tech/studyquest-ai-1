@@ -355,20 +355,20 @@ function WorkArea({lesson,test,nickname,onMap,onNextMission,clips,enabled}){
   {!test&&<ScriptReview lesson={lesson} clips={clips}/>}
  </>;
 }
-export default function AdminPecahanPreview({portable=false}){
+export default function AdminPecahanPreview({portable=false,embedded=false}){
  const [params,update]=useSearchParams(), id=params.get("misi");
  const lesson=id&&FRAC_CHAPTER.some(l=>l.id===id)?lessonLocation(id):null;
  const [test,setTest]=useState(false),[nickname,name]=useState("Ari");
  const [clips,setClips]=useState({}),[voice,setVoice]=useState(false);
  useEffect(()=>{let active=true;if(usingPecahanDraft)pecahanDraftStatus().then(x=>{if(active)setClips(x);}).catch(()=>{});return ()=>{active=false;};},[]);
- const open=(id)=>{update(id?{misi:id}:{});window.scrollTo(0,0);};
+ const open=(id)=>{update(current=>{const next=new URLSearchParams(current);if(id)next.set("misi",id);else next.delete("misi");return next;});if(!embedded)window.scrollTo(0,0);};
  const missionNumber=lesson?FRAC_CHAPTER.indexOf(lesson)+1:0;
  const nextMission=lesson?FRAC_CHAPTER[missionNumber]:undefined;
- return <main className="fp-page" lang="ms" data-page={lesson?"lesson":"map"}>
+ return <div className="fp-page" lang="ms" data-page={lesson?"lesson":"map"}>
   <div className="fp-shell">
    <div className="fp-toolbar">
     {lesson?<button type="button" onClick={()=>open(null)} className={button}><ArrowLeft size={16} aria-hidden="true"/> Peta Pecahan</button>:
-     !portable?<Link className={button} to="/admin/content-studio"><ArrowLeft size={16} aria-hidden="true"/> Admin Studio</Link>:null}
+     !portable&&!embedded?<Link className={button} to="/admin/content-studio"><ArrowLeft size={16} aria-hidden="true"/> Admin Studio</Link>:null}
     <span className="fp-draft" title="Tiada rekod murid atau ganjaran sebenar">{test&&lesson?"Ujian murid":"Draf · Belum terbit"}</span>
    </div>
    {lesson?<header className="fp-mission-header">
@@ -395,5 +395,5 @@ export default function AdminPecahanPreview({portable=false}){
     <details className="fp-review"><summary>Rujukan kurikulum (guru)</summary><p>Bab ini mengikuti urutan buku teks Tahun 1 dan DSKP Semakan 2017 asal. Penjajaran Edisi 3 meletakkan Wang selepas Operasi Asas untuk Tahun 1 dan Pecahan pada Tahun 2. Draf ini belum ditetapkan sebagai kandungan wajib laluan Edisi 3 Tahun 1.</p><ul>{FRAC_SOURCES.map(([label,url])=><li key={url}><a href={url} target="_blank" rel="noreferrer">{label}</a></li>)}</ul></details>
    </footer>}
   </div>
- </main>;
+ </div>;
 }
