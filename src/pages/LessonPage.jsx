@@ -1,5 +1,6 @@
+import {ADD_SUB_PUBLISHED_IDS} from "../../base44/shared/reviewedAddSubPublishedIds.mjs";
 import PublishedAddSubStudent from "@/components/lesson/PublishedAddSubStudent";
-import {ADD_SUB_TOPIC,verifiedAddSubMarker} from "../../base44/shared/reviewedAddSubRelease.mjs";
+import {ADD_SUB_TOPIC,ADD_SUB_SUBJECT,verifiedAddSubMarker} from "../../base44/shared/reviewedAddSubRelease.mjs";
 import {MissionNicknameContext} from "@/components/lesson/SukuMissionPersonal";
 import {missionNicknameForUser} from "@/lib/sukuMissionCopy.mjs";
 import ReviewedNumberStudent from "@/components/lesson/ReviewedNumberStudent";
@@ -70,8 +71,21 @@ export default function LessonPage() {
   if((topicId===NUMBER_PRODUCTION_TOPIC||topicId===ADD_SUB_TOPIC)&&!explicitlySelected){
     return <Navigate replace to={missionMapPath(subjectId,topicId)}/>;
   }
+  if(topicId===ADD_SUB_TOPIC&&subjectId===ADD_SUB_SUBJECT&&params.get("preview")!=="true"&&params.get("published_preview")!=="1"){
+    const lessonId=params.get("lessonId")||params.get("lesson_id");
+    const route=Object.hasOwn(ADD_SUB_PUBLISHED_IDS,lessonId)?ADD_SUB_PUBLISHED_IDS[lessonId]:null;
+    if(route)return <PinnedAddSubStudent key={route.versionId} route={route} subjectId={subjectId}/>;
+    return <Navigate replace to={missionMapPath(subjectId,topicId)}/>;
+  }
   // Changing subtopics unmounts the previous player before its successor can render.
   return <LessonPageContent key={pathname+search}/>;
+}
+
+function PinnedAddSubStudent({route,subjectId}){
+  const {user}=useAuth();
+  const navigate=useNavigate();
+  return <PublishedAddSubStudent mission={route.mission} lessonVersionId={route.versionId}
+    nickname={missionNicknameForUser(user)} onMap={()=>navigate(missionMapPath(subjectId,ADD_SUB_TOPIC))}/>;
 }
 
 function LessonPageContent() {

@@ -1,7 +1,7 @@
-import {readRequiredReviewedBlocks} from "../../shared/readRequiredReviewedBlocks.mjs";
+import {ADD_SUB_PUBLISHED_IDS} from "../../shared/reviewedAddSubPublishedIds.mjs";
 import { createClientFromRequest } from "npm:@base44/sdk@0.8.65";
 import { verifyChildSessionToken } from "../../shared/authGuard.ts";
-import { verifiedAddSubMarker, validAddSubAnswers, readAddSubCheckpoint, validateAddSubCheckpoint } from "../../shared/reviewedAddSubRelease.mjs";
+import { reviewedAddSubMission, validAddSubAnswers, readAddSubCheckpoint, validateAddSubCheckpoint } from "../../shared/reviewedAddSubRelease.mjs";
 import { finishValidatedSubtopic, finishValidatedSubtopicBonus, withSubtopicPupilLock } from "../../shared/subtopicCompletionReward.mjs";
 
 const response=(body:unknown,status=200)=>Response.json(body,{status,headers:{"Cache-Control":"no-store"}});
@@ -20,17 +20,27 @@ Deno.serve(async request=>{
  if(!session||session.role!=="student"||!identifier(session.sub))return response({success:false,error:"Masuk semula sebagai murid."},401);
  try{
   const db=createClientFromRequest(request).asServiceRole.entities;
-  const [user,version]=await Promise.all([db.User.get(session.sub).catch(()=>null),db.LessonVersion.get(input.lesson_version_id).catch(()=>null)]);
+  const pinned=Object.entries(ADD_SUB_PUBLISHED_IDS).find(([,v])=>v.versionId===input.lesson_version_id);
+  if(!pinned)return response({success:false,error:"Versi pelajaran tidak tersedia."},404);
+  const [lessonId,identity]=pinned;
+  const critical=async (read:()=>Promise<any>)=>{
+    for(const wait of [0,200,450]){
+      if(wait)await new Promise(r=>setTimeout(r,wait));
+      try{const row=await read();if(row?.id)return row;}catch{/* Retry a transient read only. */}
+    }
+    return null;
+  };
+  const [user,version,lesson]=await Promise.all([
+    critical(()=>db.User.get(session.sub)),critical(()=>db.LessonVersion.get(identity.versionId)),critical(()=>db.Lesson.get(lessonId)),
+  ]);
   if(!user||normalize(user.app_role)!=="student"||user.is_child_account!==true||
    !["1","tahun 1"].includes(normalize(user.school_year||user.year_level||user.form_level))||
    user.account_locked||["inactive","suspended","disabled"].includes(normalize(user.status)))return response({success:false},403);
-  if(!version||version.status!=="published"||normalize(version.year_level)!=="tahun 1")return response({success:false},404);
-  const lesson=await db.Lesson.get(version.lesson_id).catch(()=>null);
-  if(!lesson||lesson.content_status!=="published"||lesson.published_version_id!==version.id||version.sp_code!==lesson.sp_code)return response({success:false},404);
-  const blocks=await readRequiredReviewedBlocks(()=>db.LessonBlock.filter({lesson_version_id:version.id,block_type:"STORY_HOOK",status:"published"}),
-    (block:any)=>block.lesson_version_id===version.id&&block.status==="published"&&verifiedAddSubMarker(lesson,block.payload));
-  const mission=blocks?.length===1?verifiedAddSubMarker(lesson,blocks[0]?.payload):null;
-  if(!mission)return response({success:false,error:"Pengembaraan belum dapat dimuatkan. Cuba lagi."},503);
+  if(!version||!lesson)return response({success:false,error:"Pengembaraan belum dapat dimuatkan. Cuba lagi."},503);
+  const mission=reviewedAddSubMission(lesson);
+  if(version.status!=="published"||normalize(version.year_level)!=="tahun 1"||
+   lesson.content_status!=="published"||lesson.published_version_id!==identity.versionId||version.lesson_id!==lessonId||
+   version.sp_code!==lesson.sp_code||mission!==identity.mission)return response({success:false,error:"Subtopik belum tersedia."},404);
   const find=()=>db.LessonProgress.filter({student_id:session.sub,lesson_id:lesson.id});
   if(input.mode==="read"){
    const rows=await find();
