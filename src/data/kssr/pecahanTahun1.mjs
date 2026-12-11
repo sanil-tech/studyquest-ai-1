@@ -84,7 +84,7 @@ export const FRAC_CHAPTER=[
 {
  id:"satu-perempat", title:"Satu Perempat", track:"Kenali Pecahan", pages:"3", sp:"3.1.1",
  scene:"Meja Kuih", item:"Kuih petak", color:"teal",
- story:"Di meja kuih ada satu kuih berbentuk petak. Empat orang kawan mahu berkongsi kuih yang sama.",
+ story:"Di meja kuih ada satu kuih berbentuk petak. Suku mahu sediakan empat bahagian sama besar untuk tetamu.",
  challenge:"Bantu Suku bahagikan kuih itu kepada empat bahagian sama besar.",
  opening:square(), ending:square(4,[0]), endLabel:"1/4",
  result:"Kuih itu dibahagi kepada empat bahagian sama besar. Kad pada satu bahagian bertulis 1/4.",

@@ -120,8 +120,8 @@ function StoryArt({lesson,closing=false}){
     {fair?<div className="fp-display-grid">{[square(2,[0]),square(4,[0]),square(4,[0,2]),square(4,[0,1,2])].map((v,i)=><div key={i}>{closing?<><Figure model={v}/><span>{["1/2","1/4","2/4","3/4"][i]}</span></>:<span aria-label={"Ruang kad "+(i+1)}>◇</span>}</div>)}</div>
       :skin==="roti"?<ToastDiagram model={model} story/>
       :<div className={"fp-scene-object fp-object-"+skin}><Figure model={model}/></div>}
-    {closing&&!fair&&<strong className="fp-scene-fraction" aria-label={"Label "+lesson.endLabel}>{lesson.endLabel}</strong>}
-    {closing&&lesson.id==="satu-perdua"&&<div className="fp-scene-owners"><span>Aina</span><span>Adam</span></div>}
+    {closing&&!fair&&lesson.id!=="satu-perdua"&&<strong className="fp-scene-fraction" aria-label={"Label "+lesson.endLabel}>{lesson.endLabel}</strong>}
+    {closing&&lesson.id==="satu-perdua"&&<div className="fp-scene-owners"><span>Aina <strong aria-label="Label 1/2">1/2</strong></span><span>Adam</span></div>}
    </div>
   </div>
   <figcaption className="fp-scene-caption"><span><Compass size={15} aria-hidden="true"/> {lesson.scene}</span><span>{lesson.item}</span></figcaption>
