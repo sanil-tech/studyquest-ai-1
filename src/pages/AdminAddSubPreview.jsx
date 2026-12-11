@@ -1,3 +1,4 @@
+import {getAddSubDemoVoice} from "@/data/kssr/tambahTolakDemoLedaAssets.mjs";
 import StudyQuestLedaNotePlayer from "@/components/StudyQuestLedaNotePlayer.jsx";
 import { ADD_SUB_NOTE_LEDA, noteLedaClip } from "@/data/kssr/tambahTolakLedaHentianAssets.mjs";
 import StudyQuestLedaReview,{onLedaReviewPlay} from "@/components/StudyQuestLedaReview.jsx";
@@ -351,12 +352,12 @@ export default function AdminAddSubPreview() {
           {stage===1&&<div>
             <p className="mb-2 text-sm font-bold">Kad Teroka {example+1}/{topic.worked.length}</p>
             {example===0&&<p className="mb-3 rounded-xl bg-[#EEF6EB] px-3 py-2 text-sm font-bold text-[#245C40]">{story.bridge}</p>}
-            <h3 className="text-xl font-black">{row.title}</h3><p className="mt-2 leading-relaxed">{demo?"Lihat rajah. Tekan Langkah seterusnya untuk ikut satu demi satu.":row.say}</p>{demo?<AddSubDemonstration key={topic.id+example} steps={demo} bundleIcon={row.visual.icon||(topic.id==="tambah-lagi"?"🌰":topic.id==="tolak-lagi"?"🎀":"✏️")} completeVisual={row.visual.kind==="column"?<Visual visual={row.visual}/>:null}/>:<Visual visual={row.visual}/>}
+            <h3 className="text-xl font-black">{row.title}</h3><p className="mt-2 leading-relaxed">{demo?"Lihat rajah. Tekan Langkah seterusnya untuk ikut satu demi satu.":row.say}</p>{demo?<AddSubDemonstration key={topic.id+example} steps={demo} clipForStep={step=>getAddSubDemoVoice(topic.id,"teroka-"+(example+1),step)} audioEnabled={autoLeda} bundleIcon={row.visual.icon||(topic.id==="tambah-lagi"?"🌰":topic.id==="tolak-lagi"?"🎀":"✏️")} completeVisual={row.visual.kind==="column"?<Visual visual={row.visual}/>:null}/>:<Visual visual={row.visual}/>}
             <div className="mt-3 flex gap-2"><button type="button" className={btn} disabled={example===0} onClick={()=>setExample(n=>n-1)}>Kad sebelumnya</button>
               <button type="button" className={strong} onClick={()=>example+1<topic.worked.length?setExample(n=>n+1):go(2)}>{example+1<topic.worked.length?"Kad seterusnya":"Pergi ke Cuba"}</button></div>
           </div>}
           {stage===2&&<Question key={topic.id+"-practice"} question={topic.practice} topicId={topic.id} narrationSlot="cuba" autoLeda={autoLeda}
-            showAfterCorrect={practiceDemo?<AddSubDemonstration steps={practiceDemo} bundleIcon={topic.practice.proof?.show?.icon}/>:null}/>}
+            showAfterCorrect={practiceDemo?<AddSubDemonstration steps={practiceDemo} clipForStep={step=>getAddSubDemoVoice(topic.id,"cuba",step)} audioEnabled={autoLeda} bundleIcon={topic.practice.proof?.show?.icon}/>:null}/>}
           {stage===3&&<StudyQuestMemoryCard card={memory} count={memoryCards.length} index={card} flipped={flip}
             onFlip={()=>{if(flip)window.speechSynthesis?.cancel();else if(memoryAudio&&!noteLedaClip(topic.id,"ingat-"+(card+1)+"-jawapan"))readNote(memory.back,setAudioMessage);setFlip(!flip);}}
             onBack={()=>{setFlip(false);setCard(v=>Math.max(0,v-1));}}

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import StudyQuestBorrowColumn from "@/components/StudyQuestBorrowColumn.jsx";
 import StudyQuestCarryColumn from "@/components/StudyQuestCarryColumn.jsx";
 import StudyQuestBundle from "@/components/StudyQuestBundle.jsx";
@@ -84,19 +84,58 @@ function JumpPath({step}) {
   </div>;
 }
 
-export default function AddSubDemonstration({steps,completeVisual,bundleIcon}) {
+export const DEMO_VISUAL_SETTLE_MS=550;
+
+export default function AddSubDemonstration({steps,completeVisual,bundleIcon,clipForStep,audioEnabled=false,onFinished}) {
   const [index,setIndex]=useState(0);
   const [playing,setPlaying]=useState(false);
+  const [engaged,setEngaged]=useState(false);
+  const [failedKey,setFailedKey]=useState("");
+  const media=useRef(null),nextAfterVoice=useRef(null);
   const last=steps.length-1, step=steps[index];
+  const clip=audioEnabled&&engaged?clipForStep?.(index):null;
+  const clipKey=index+":"+(clip?.url||"");
+  const usable=Boolean(clip&&failedKey!==clipKey);
+  function clearNext(){window.clearTimeout(nextAfterVoice.current);}
+  useEffect(()=>()=>{
+    window.clearTimeout(nextAfterVoice.current);
+  },[index,playing,engaged]);
   useEffect(()=>{
-    if(!playing||index>=last) return;
+    const player=media.current;
+    if(!usable||!player)return;
+    let active=true;
+    let watchdog;
+    const timer=window.setTimeout(()=>{
+      watchdog=window.setTimeout(()=>{if(active&&player.paused)setFailedKey(clipKey);},8000);
+      Promise.resolve(player.play()).catch(()=>{if(active)setFailedKey(clipKey);});
+    },DEMO_VISUAL_SETTLE_MS);
+    return ()=>{active=false;window.clearTimeout(timer);window.clearTimeout(watchdog);player.pause();};
+  },[clipKey,usable]);
+  useEffect(()=>{
+    if(!playing||usable)return;
+    if(index===last){setPlaying(false);onFinished?.();return;}
     const timer=window.setTimeout(()=>{
       setIndex(index+1);
-      if(index+1===last)setPlaying(false);
     },step.columnBorrow?.phase==="exchange"?6200:step.columnCarry||step.columnBorrow?4050:2450);
     return ()=>window.clearTimeout(timer);
-  },[playing,index,last,step.columnCarry,step.columnBorrow]);
-  const go=(i)=>{setPlaying(false);setIndex(i);};
+  },[playing,usable,index,last,step,onFinished]);
+  const go=(i)=>{
+    clearNext();media.current?.pause();setFailedKey("");setEngaged(true);setPlaying(false);setIndex(i);
+    if(i===last)onFinished?.();
+  };
+  const togglePlayback=()=>{
+    clearNext();
+    if(playing){media.current?.pause();setPlaying(false);setEngaged(false);return;}
+    setFailedKey("");setEngaged(true);
+    if(index===last)setIndex(0);
+    setPlaying(true);
+  };
+  const ended=()=>{
+    if(!playing)return;
+    if(index===last){setPlaying(false);onFinished?.();return;}
+    clearNext();
+    nextAfterVoice.current=window.setTimeout(()=>setIndex(i=>Math.min(i+1,last)),320);
+  };
   return <figure aria-label="Demonstrasi langkah demi langkah" className="my-4 rounded-2xl border border-[#BFD9C4] bg-[#F5FAF3] p-3 sm:p-4">
     <div className="flex flex-wrap items-baseline justify-between gap-2">
       <h4 className="font-black">Lihat cara mengira</h4>
@@ -110,9 +149,19 @@ export default function AddSubDemonstration({steps,completeVisual,bundleIcon}) {
       {step.eq&&<p className="mt-2 rounded-lg bg-[#DBEFE0] py-2 text-center text-xl font-black tabular-nums">{step.eq}</p>}
     </div></div>
     {index===last&&!step.columnCarry&&!step.columnBorrow&&completeVisual}
+    {clip&&<div className="mt-2 text-sm" data-demo-audio-step={index+1}>
+      <audio ref={media} key={clipKey} data-leda-review-player="" preload="auto" controls
+        className="block w-full max-w-xs" aria-label={"Dengar langkah "+(index+1)+" · Leda"} src={clip.url}
+        onEnded={ended} onError={()=>setFailedKey(clipKey)} onPlay={e=>{
+          const target=e.currentTarget;
+          target.closest("main")?.querySelectorAll("audio[data-leda-review-player]").forEach(a=>{if(a!==target)a.pause();});
+          window.speechSynthesis?.cancel();
+        }}/>
+      {!usable&&<p role="status" className="mt-1 text-xs">Audio tidak dimainkan secara automatik. Tekan main atau ikut rajah.</p>}
+    </div>}
     <div className="mt-3 flex flex-wrap gap-2">
       <button type="button" className={playButton}
-        onClick={()=>{if(playing){setPlaying(false);return;}if(index===last)setIndex(0);setPlaying(true);}}>
+        onClick={togglePlayback}>
         {playing?<Pause className="size-4" aria-hidden="true"/>:index===last?<RotateCcw className="size-4" aria-hidden="true"/>:<Play className="size-4" aria-hidden="true"/>}
         {playing?"Jeda":index===last?"Main semula":"Mainkan demonstrasi"}
       </button>
