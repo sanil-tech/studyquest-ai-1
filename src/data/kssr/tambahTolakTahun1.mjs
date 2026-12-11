@@ -158,7 +158,7 @@ const notes=[
  core:[sub(21,6),sub(30,4),sub(52,17),sub(73,28),sub(81,36)],
  bonus:[sub(60,25),sub(91,54),sub(70,29),sub(82,19),sub(100,46)],
  ending:"Aina dapat tujuh jalur untuk hiasan. Suku tampal label tiga puluh lima pada kotak baki.",
- reflection:"Saya boleh buka satu ikat apabila jalur longgar tidak cukup."
+ reflection:"Saya boleh buka 1 ikat reben untuk mendapat 10 jalur longgar."
 },
 {
  id:"cerita-tambah-tolak",title:"Cerita Tambah dan Tolak",pages:"93–96",dskp:["2.4.1"],alignment:["2.2.2","2.3.2"],

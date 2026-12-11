@@ -13,6 +13,7 @@ import StudyQuestBundle from "@/components/StudyQuestBundle.jsx";
 import {buildAddSubDemo,buildPencilPlaceIntro,buildPracticeDemo} from "@/data/kssr/tambahTolakDemo.mjs";
 import { ADD_SUB_TRANSFER } from "@/data/kssr/tambahTolakSemakTahun1.mjs";
 import { ADD_SUB_STORIES } from "@/data/kssr/tambahTolakCeritaTahun1.mjs";
+import { buildMissionPraise } from "@/data/kssr/tambahTolakPujian.mjs";
 import { ADD_SUB_STORY_MEDIA } from "@/data/kssr/tambahTolakCeritaMedia.mjs";
 import suku from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
 
@@ -232,6 +233,7 @@ export default function AdminAddSubPreview() {
   const [complete,setComplete]=useState(()=>params.get("hentian")==="pengukuhan"&&params.get("paparan")==="penutup"&&params.get("bonus")!=="1");
   const [audioMessage,setAudioMessage]=useState("");
   const [memoryAudio,setMemoryAudio]=useState(false);
+  const [sampleNickname,setSampleNickname]=useState("Nisa");
   function start(id) {
     setStage(0);setExample(0);setCard(0);setFlip(false);setQuiz(0);setCorrect(false);setBonus(false);setComplete(false);setAudioMessage("");
     setParams({misi:id},{replace:true});
@@ -246,7 +248,10 @@ export default function AdminAddSubPreview() {
   const demo=stage===1?(pencilIntro?buildPencilPlaceIntro():buildAddSubDemo(row.visual,topic.id)):null;
   const practiceDemo=stage===2?buildPracticeDemo(topic.practice,topic.id):null;
   const activeQ=(bonus?topic.bonus:topic.core)[quiz];
-  const script=stage===0?story.opening+" "+story.challenge:stage===1?(example===0?story.bridge+" ":"")+row.say:stage===2?topic.practice.stem:stage===3?(flip?memory.back:memory.front):complete?(bonus?"Laluan bonus selesai.":story.closing):activeQ.stem;
+  const mainEnding=stage===4&&complete&&!bonus;
+  const praise=mainEnding?buildMissionPraise(topic.id,sampleNickname):null;
+  const closingSpeech=praise?[story.closing,praise.greeting,praise.achievement,"Hari ini kamu belajar:",praise.learning].join(" "):story.closing;
+  const script=stage===0?story.opening+" "+story.challenge:stage===1?(example===0?story.bridge+" ":"")+row.say:stage===2?topic.practice.stem:stage===3?(flip?memory.back:memory.front):complete?(bonus?"Laluan bonus selesai.":closingSpeech):activeQ.stem;
   const project=ADD_SUB_PROJECTS.find(p=>p.after===topic.id);
   const i=ADD_SUB_CHAPTER.indexOf(topic);
 
@@ -267,6 +272,11 @@ export default function AdminAddSubPreview() {
           <select id="add-subtopic" className="mt-2 min-h-11 w-full rounded-lg border border-[#BDD5C5] p-2 text-sm" value={topic.id} onChange={e=>start(e.target.value)}>
             {ADD_SUB_CHAPTER.map((item,n)=><option key={item.id} value={item.id}>{n+1}. {item.title}</option>)}
           </select>
+          {mainEnding&&<div className="mt-4 rounded-xl bg-[#EDF5ED] p-3">
+            <label htmlFor="sample-learner-nickname" className="text-sm font-bold">Nama contoh murid</label>
+            <input id="sample-learner-nickname" className="mt-1 min-h-11 w-full rounded-lg border border-[#BDD5C5] bg-white px-2 text-sm" value={sampleNickname} onChange={event=>{window.speechSynthesis?.cancel();setSampleNickname(event.target.value);}} maxLength={32} aria-describedby="sample-learner-note"/>
+            <p id="sample-learner-note" className="mt-1 text-xs">Pratonton sahaja. Nama ini tidak disimpan.</p>
+          </div>}
           <ol className="mt-4 hidden space-y-1 lg:block">{ADD_SUB_CHAPTER.map((item,n)=><li key={item.id}><button type="button" aria-current={topic.id===item.id?"step":undefined}
             onClick={()=>start(item.id)} className={btn+" w-full justify-start text-left "+(topic.id===item.id?"!bg-[#E1F0E3]":"")}>{n+1}. {item.title}</button></li>)}</ol>
         </aside>
@@ -312,7 +322,17 @@ export default function AdminAddSubPreview() {
             {!bonus&&<StoryArt media={art} alt={story.closingAlt} closing/>}
             <div className="space-y-3 p-4 sm:p-6">
             <h3 className="flex items-center gap-2 text-xl font-black"><Check aria-hidden="true" className="size-5" />{bonus?"Bonus selesai":"Misi Berjaya"}</h3>
-            <p className="max-w-[57ch] text-base leading-relaxed sm:text-lg">{bonus?"Bagus! Kamu habiskan latihan bonus.":story.closing}</p><p className="font-bold">{topic.reflection}</p>
+            <p className="max-w-[57ch] text-base leading-relaxed sm:text-lg">{bonus?"Bagus! Kamu habiskan latihan bonus.":story.closing}</p>
+            {praise&&<section aria-label="Pesanan Suku" className="flex items-start gap-3 rounded-2xl border border-[#C5DCC8] bg-white p-3 sm:p-4">
+              <img className="size-11 shrink-0 rounded-xl object-cover sm:size-14" src={suku} alt=""/>
+              <div className="min-w-0 [overflow-wrap:anywhere]">
+                <p className="text-xs font-bold text-[#456653]">Pesanan Suku</p>
+                <p className="text-lg font-black text-[#174E37]">{praise.greeting}</p>
+                <p className="mt-1 leading-snug">{praise.achievement}</p>
+                <p className="mt-2 font-bold">Hari ini kamu belajar</p>
+                <p className="leading-snug">{praise.learning}</p>
+              </div>
+            </section>}
             {topic.extension&&<p className="text-sm">{topic.extension}</p>}
             {project&&<p className="text-sm"><strong>{project.name}:</strong> {project.task}</p>}
             <div className="flex flex-wrap gap-2">

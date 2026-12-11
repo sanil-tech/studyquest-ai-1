@@ -13,6 +13,12 @@ test("all twelve admin-preview pages render their own Misi and five stops",async
   });
   const mod={exports:{}};
   new Function("module","exports","require",b.outputFiles[0].text)(mod,mod.exports,(await import("node:module")).createRequire(import.meta.url));
+  const ribbonsEnd=mod.exports.render("/admin/content-studio/tambah-dan-tolak?misi=tolak-lagi&hentian=pengukuhan&paparan=penutup");
+  for(const snippet of ["Nama contoh murid","Syabas, Nisa!","Kamu bantu Aina dapatkan 7 jalur reben.","Hari ini kamu belajar","Buka 1 ikat reben untuk mendapat 10 jalur longgar."]){
+    assert.ok(ribbonsEnd.includes(snippet),snippet);
+  }
+  const bonusPreview=mod.exports.render("/admin/content-studio/tambah-dan-tolak?misi=tolak-lagi&hentian=pengukuhan&bonus=1&paparan=penutup");
+  assert.ok(!bonusPreview.includes("Nama contoh murid")&&!bonusPreview.includes("Syabas, Nisa!"));
   const pencilOpen=mod.exports.render("/admin/content-studio/tambah-dan-tolak?misi=tambah-mudah");
   assert.ok(pencilOpen.includes("Tambah-Mudah-Pembuka-Pensel-24-dan-13.webp"));
   assert.ok(pencilOpen.includes("Setiap pek berisi 10 batang.")&&!pencilOpen.includes("Kotak-37.webp"));
@@ -80,7 +86,7 @@ test("all twelve admin-preview pages render their own Misi and five stops",async
   for(const lesson of ADD_SUB_CHAPTER){
     const html=mod.exports.render("/admin/content-studio/tambah-dan-tolak?misi="+lesson.id);
     const endingHtml=mod.exports.render("/admin/content-studio/tambah-dan-tolak?misi="+lesson.id+"&hentian=pengukuhan&paparan=penutup");
-    assert.ok(endingHtml.includes("Misi Berjaya")&&endingHtml.includes(ADD_SUB_STORIES[lesson.id].closingAlt),lesson.id);
+    assert.ok(endingHtml.includes("Pesanan Suku")&&endingHtml.includes("Misi Berjaya")&&endingHtml.includes(ADD_SUB_STORIES[lesson.id].closingAlt),lesson.id);
     assert.ok(html.includes(lesson.title)&&html.includes(ADD_SUB_STORIES[lesson.id].opening)&&html.includes(ADD_SUB_STORIES[lesson.id].challenge)&&html.includes("Jom Teroka")&&html.includes("Muat turun nota"),lesson.id);
     for(const [i,card] of ADD_SUB_MEMORY_CARDS[lesson.id].entries()){
       const dish=mod.exports.render("/admin/content-studio/tambah-dan-tolak?misi="+lesson.id+"&hentian=ingat&kad="+(i+1));
