@@ -214,35 +214,39 @@ function readNote(text,setAudioMessage) {
 
 export default function AdminAddSubPreview() {
   const [params,setParams]=useSearchParams();
+  const testFlow=params.get("ujian-murid")==="1";
   const topic=ADD_SUB_CHAPTER.find(n=>n.id===params.get("misi")) || ADD_SUB_CHAPTER[0];
   const story=ADD_SUB_STORIES[topic.id];
   const art=ADD_SUB_STORY_MEDIA[topic.id];
   const transfer=ADD_SUB_TRANSFER[topic.id];
   const memoryCards=ADD_SUB_MEMORY_CARDS[topic.id];
   const [stage,setStage]=useState(()=>{
+    if(testFlow)return 0;
     const initial=ADD_SUB_STOPS.findIndex(stop=>stop.toLowerCase()===params.get("hentian"));
     return Math.max(0,initial);
   });
   const [example,setExample]=useState(()=>{
-    if(params.get("hentian")!=="teroka")return 0;
+    if(testFlow||params.get("hentian")!=="teroka")return 0;
     const requested=Number(params.get("kad"));
     return Number.isInteger(requested)&&requested>=1&&requested<=topic.worked.length?requested-1:0;
   });
   const [card,setCard]=useState(()=>{
-    if(params.get("hentian")!=="ingat")return 0;
+    if(testFlow||params.get("hentian")!=="ingat")return 0;
     const requested=Number(params.get("kad"));
     return Number.isInteger(requested)&&requested>=1&&requested<=memoryCards.length?requested-1:0;
   });
   const [flip,setFlip]=useState(false);
   const [quiz,setQuiz]=useState(()=>{
-    if(params.get("hentian")!=="pengukuhan")return 0;
+    if(testFlow||params.get("hentian")!=="pengukuhan")return 0;
     const requested=Number(params.get("soalan"));
     const list=params.get("bonus")==="1"?topic.bonus:topic.core;
     return Number.isInteger(requested)&&requested>=1&&requested<=list.length?requested-1:0;
   });
   const [correct,setCorrect]=useState(false);
-  const [bonus,setBonus]=useState(()=>params.get("hentian")==="pengukuhan"&&params.get("bonus")==="1");
-  const [complete,setComplete]=useState(()=>params.get("hentian")==="pengukuhan"&&params.get("paparan")==="penutup"&&params.get("bonus")!=="1");
+  const [cubaCorrect,setCubaCorrect]=useState(false);
+  const [furthest,setFurthest]=useState(testFlow?0:4);
+  const [bonus,setBonus]=useState(()=>!testFlow&&params.get("hentian")==="pengukuhan"&&params.get("bonus")==="1");
+  const [complete,setComplete]=useState(()=>!testFlow&&params.get("hentian")==="pengukuhan"&&params.get("paparan")==="penutup"&&params.get("bonus")!=="1");
   const [audioMessage,setAudioMessage]=useState("");
   const [memoryAudio,setMemoryAudio]=useState(false);
   const [sampleNickname,setSampleNickname]=useState("Nisa");
@@ -251,9 +255,18 @@ export default function AdminAddSubPreview() {
 
   function start(id) {
     setStage(0);setExample(0);setCard(0);setFlip(false);setQuiz(0);setCorrect(false);setBonus(false);setComplete(false);setAudioMessage("");
-    setParams({misi:id},{replace:true});
+    setCubaCorrect(false);setFurthest(testFlow?0:4);
+    setParams(testFlow?{misi:id,"ujian-murid":"1"}:{misi:id},{replace:true});
   }
-  function go(next) {
+  function go(next,advance=false) {
+    if(testFlow){
+      if(next>furthest&&!advance)return;
+      if(advance&&next!==stage+1)return;
+      if(advance&&stage===2&&!cubaCorrect)return;
+      if(advance&&stage===3&&!flip)return;
+      if(advance)setFurthest(n=>Math.max(n,next));
+      if(next===2)setCubaCorrect(false);
+    }
     setStage(next);setExample(0);setCard(0);setFlip(false);setQuiz(0);setCorrect(false);setBonus(false);setComplete(false);setAudioMessage("");
   }
   useEffect(()=>()=>window.speechSynthesis?.cancel(),[topic.id,stage,example,card,quiz,complete,bonus]);
@@ -285,14 +298,16 @@ export default function AdminAddSubPreview() {
     <div className="mx-auto max-w-6xl space-y-4 px-4 py-5 sm:px-6">
       <div className="flex flex-wrap items-center gap-2">
         <Link className={btn} to="/admin/content-studio"><ArrowLeft aria-hidden="true" className="size-4" /> Admin Studio</Link>
-        <button type="button" className={btn} onClick={downloadDraft}><ClipboardList aria-hidden="true" className="size-4" /> Muat turun nota &amp; skema</button>
+        {testFlow?<Link className={btn} to={"?misi="+topic.id}>Keluar ujian laluan murid</Link>:<Link className={btn} to={"?misi="+topic.id+"&ujian-murid=1"}>Uji laluan murid</Link>}
+        {!testFlow&&<button type="button" className={btn} onClick={downloadDraft}><ClipboardList aria-hidden="true" className="size-4" /> Muat turun nota &amp; skema</button>}
       </div>
       <header className="rounded-3xl bg-[#163E2C] p-5 text-white sm:p-7">
         <p className="text-xs font-bold uppercase tracking-wide text-[#FFE6AA]">Matematik Tahun 1 · Bab 2 · Draf semakan</p>
         <h1 className="mt-1 font-heading text-3xl font-extrabold">Tambah dan Tolak</h1>
         <p className="mt-2 text-sm text-[#DFEDE2]">12 subtopik · 5 soalan teras dan 5 bonus setiap subtopik. Tiada rekod murid atau ganjaran sebenar ditulis.</p>
       </header>
-      <StudyQuestLedaReview topics={ADD_SUB_CHAPTER} tracks={ADD_SUB_LEDA_AUDIO} initialOpen={params.get("semak-audio")==="1"}/>
+      {!testFlow&&<StudyQuestLedaReview topics={ADD_SUB_CHAPTER} tracks={ADD_SUB_LEDA_AUDIO} initialOpen={params.get("semak-audio")==="1"}/>}
+      {testFlow&&<p className="rounded-xl bg-[#FFF1CA] p-3 text-sm font-bold">Ujian laluan murid. Tiada kemajuan atau ganjaran sebenar disimpan.</p>}
       <div className="grid gap-4 lg:grid-cols-[15rem_minmax(0,1fr)]">
         <aside className={surface+" h-fit p-4"}>
           <label htmlFor="add-subtopic" className="text-sm font-bold">Pilih subtopik</label>
@@ -310,7 +325,7 @@ export default function AdminAddSubPreview() {
         <section className={surface+" min-w-0 space-y-4 p-4 sm:p-6"}>
           <div><p className="text-xs font-bold uppercase tracking-wider text-[#4F715F]">Misi {i+1} · {topic.place}</p>
             <h2 className="mt-1 font-heading text-2xl font-black">{topic.title}</h2></div>
-          <StudyQuestPreviewTrail stage={stage} onSelect={go} done={stage===4&&complete&&!bonus}/>
+          <StudyQuestPreviewTrail stage={stage} furthest={furthest} onSelect={go} done={stage===4&&complete&&!bonus}/>
           <div className="flex flex-wrap items-center gap-2 text-sm">
             <button type="button" className={btn} aria-pressed={autoLeda}
               onClick={()=>{window.speechSynthesis?.cancel();setAutoLeda(v=>!v);}}>
@@ -354,14 +369,14 @@ export default function AdminAddSubPreview() {
             {example===0&&<p className="mb-3 rounded-xl bg-[#EEF6EB] px-3 py-2 text-sm font-bold text-[#245C40]">{story.bridge}</p>}
             <h3 className="text-xl font-black">{row.title}</h3><p className="mt-2 leading-relaxed">{demo?"Lihat rajah. Tekan Langkah seterusnya untuk ikut satu demi satu.":row.say}</p>{demo?<AddSubDemonstration key={topic.id+example} steps={demo} clipForStep={step=>getAddSubDemoVoice(topic.id,"teroka-"+(example+1),step)} audioEnabled={autoLeda} bundleIcon={row.visual.icon||(topic.id==="tambah-lagi"?"🌰":topic.id==="tolak-lagi"?"🎀":"✏️")} completeVisual={row.visual.kind==="column"?<Visual visual={row.visual}/>:null}/>:<Visual visual={row.visual}/>}
             <div className="mt-3 flex gap-2"><button type="button" className={btn} disabled={example===0} onClick={()=>setExample(n=>n-1)}>Kad sebelumnya</button>
-              <button type="button" className={strong} onClick={()=>example+1<topic.worked.length?setExample(n=>n+1):go(2)}>{example+1<topic.worked.length?"Kad seterusnya":"Pergi ke Cuba"}</button></div>
+              <button type="button" className={strong} onClick={()=>example+1<topic.worked.length?setExample(n=>n+1):go(2,true)}>{example+1<topic.worked.length?"Kad seterusnya":"Pergi ke Cuba"}</button></div>
           </div>}
-          {stage===2&&<Question key={topic.id+"-practice"} question={topic.practice} topicId={topic.id} narrationSlot="cuba" autoLeda={autoLeda}
+          {stage===2&&<Question key={topic.id+"-practice"} question={topic.practice} topicId={topic.id} narrationSlot="cuba" autoLeda={autoLeda} onCorrect={()=>setCubaCorrect(true)}
             showAfterCorrect={practiceDemo?<AddSubDemonstration steps={practiceDemo} clipForStep={step=>getAddSubDemoVoice(topic.id,"cuba",step)} audioEnabled={autoLeda} listenOnOpen bundleIcon={topic.practice.proof?.show?.icon}/>:null}/>}
-          {stage===3&&<StudyQuestMemoryCard card={memory} count={memoryCards.length} index={card} flipped={flip}
+          {stage===3&&<StudyQuestMemoryCard card={memory} count={memoryCards.length} index={card} flipped={flip} requireAnswer={testFlow}
             onFlip={()=>{if(flip)window.speechSynthesis?.cancel();else if(memoryAudio&&!noteLedaClip(topic.id,"ingat-"+(card+1)+"-jawapan"))readNote(memory.back,setAudioMessage);setFlip(!flip);}}
             onBack={()=>{setFlip(false);setCard(v=>Math.max(0,v-1));}}
-            onNext={()=>{setFlip(false);if(card+1===memoryCards.length)go(4);else setCard(v=>v+1);}}
+            onNext={()=>{if(card+1===memoryCards.length)go(4,true);else{setFlip(false);setCard(v=>v+1);}}}
             given={memory.given?<Visual visual={memory.given}/>:null}
             visual={memory.visual===memory.given?null:<Visual visual={memory.visual}/>}/>}
           {stage===4&&(!complete?<div>
@@ -391,8 +406,8 @@ export default function AdminAddSubPreview() {
             </div>
             </div>
           </article>)}
-          {(stage===0||stage===2)&&<button type="button" className={strong} onClick={()=>go(stage+1)}>{stage===0?"Jom Teroka":"Pergi ke Ingat"} <ArrowRight aria-hidden="true" className="size-4"/></button>}
-          <details className="rounded-2xl border border-[#DCEEDE] px-3 py-2 text-sm">
+          {(stage===0||stage===2)&&<button type="button" className={strong} disabled={testFlow&&stage===2&&!cubaCorrect} onClick={()=>go(stage+1,true)}>{stage===0?"Jom Teroka":"Pergi ke Ingat"} <ArrowRight aria-hidden="true" className="size-4"/></button>}
+          {!testFlow&&<details className="rounded-2xl border border-[#DCEEDE] px-3 py-2 text-sm">
             <summary className="flex min-h-10 cursor-pointer items-center gap-2 font-bold"><ClipboardList aria-hidden="true" className="size-4"/> Catatan semakan guru <ChevronDown aria-hidden="true" className="ml-auto size-4"/></summary>
             <div className="space-y-2 pb-2">
               <p>Buku teks Jilid 1, halaman {topic.pages}. DSKP asal: {topic.dskp.join(", ")}. Rujukan Penjajaran Edisi 3: {topic.alignment.join(", ")}.</p>
@@ -403,7 +418,7 @@ export default function AdminAddSubPreview() {
               <p><strong>Tanda murid faham:</strong> {transfer[1]}</p>
               <p>Soalan pengukuhan bersifat formatif; tiada Tahap Penguasaan ditetapkan secara automatik.</p>
             </div>
-          </details>
+          </details>}
         </section>
       </div>
       <footer className="flex flex-wrap gap-4 text-sm text-[#4F715F]">

@@ -5,7 +5,7 @@ import "./studyQuestPreviewCards.css";
 
 const icons=[Flag,Compass,PencilLine,Layers,Sparkles];
 /** Studio-only navigation, visually patterned after the Number chapter's Jejak Suku. */
-export default function StudyQuestPreviewTrail({stage,onSelect,done}) {
+export default function StudyQuestPreviewTrail({stage,onSelect,done,furthest=4}) {
   return <nav className="sq-preview-trail" aria-label="Jejak Suku">
     <div className="sq-preview-trail-header">
       <div><p className="sq-preview-trail-title">Jejak Suku</p>
@@ -14,7 +14,7 @@ export default function StudyQuestPreviewTrail({stage,onSelect,done}) {
     </div>
     <ol className="sq-preview-trail-stops">
       {icons.map((Icon,i)=><li key={ADD_SUB_STOPS[i]}>
-        <button type="button" className="sq-preview-stop" data-status={i===stage?"here":"other"} aria-current={i===stage?"step":undefined} onClick={()=>onSelect(i)}>
+        <button type="button" className="sq-preview-stop" data-status={i===stage?"here":i>furthest?"locked":"other"} disabled={i>furthest} aria-current={i===stage?"step":undefined} onClick={()=>onSelect(i)}>
           <span className="sq-preview-stop-icon"><Icon aria-hidden="true" size={18}/></span>
           <span>{ADD_SUB_STOPS[i]}</span>
         </button>

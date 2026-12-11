@@ -16,7 +16,7 @@ function FocusCue({cue}){
   return <div className="sq-memory-symbol" role="img" aria-label={info[1]} data-sign={info[0]}><b aria-hidden="true"/></div>;
 }
 
-export default function StudyQuestMemoryCard({card,count,index,flipped,onFlip,onBack,onNext,given,visual}) {
+export default function StudyQuestMemoryCard({card,count,index,flipped,onFlip,onBack,onNext,given,visual,requireAnswer=false}) {
   const last=index===count-1;
   return <section className="mx-auto max-w-2xl space-y-3" aria-label="Kad Ingat">
     <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-sm font-bold">
@@ -44,7 +44,7 @@ export default function StudyQuestMemoryCard({card,count,index,flipped,onFlip,on
     </article>
     <div className="flex flex-wrap justify-between gap-2">
       <button type="button" className={secondary} disabled={index===0} onClick={onBack}><ArrowLeft size={16} aria-hidden="true"/>Kad sebelumnya</button>
-      <button type="button" className={secondary} onClick={onNext}>{last?"Pergi ke Pengukuhan":"Kad seterusnya"}<ArrowRight size={16} aria-hidden="true"/></button>
+      <button type="button" className={secondary} disabled={requireAnswer&&!flipped} onClick={onNext}>{last?"Pergi ke Pengukuhan":"Kad seterusnya"}<ArrowRight size={16} aria-hidden="true"/></button>
     </div>
   </section>;
 }
