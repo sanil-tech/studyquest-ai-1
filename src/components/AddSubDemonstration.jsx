@@ -91,6 +91,7 @@ export default function AddSubDemonstration({steps,completeVisual,bundleIcon,cli
   const [playing,setPlaying]=useState(false);
   const [engaged,setEngaged]=useState(listenOnOpen);
   const [failedKey,setFailedKey]=useState("");
+  const [playRevision,setPlayRevision]=useState(0);
   const media=useRef(null),nextAfterVoice=useRef(null);
   const last=steps.length-1, step=steps[index];
   const clip=clipForStep?.(index);
@@ -106,11 +107,12 @@ export default function AddSubDemonstration({steps,completeVisual,bundleIcon,cli
     let active=true;
     let watchdog;
     const timer=window.setTimeout(()=>{
+      if(player.currentTime>0)player.currentTime=0;
       watchdog=window.setTimeout(()=>{if(active&&player.paused)setFailedKey(clipKey);},8000);
       Promise.resolve(player.play()).catch(()=>{if(active)setFailedKey(clipKey);});
     },DEMO_VISUAL_SETTLE_MS);
     return ()=>{active=false;window.clearTimeout(timer);window.clearTimeout(watchdog);player.pause();};
-  },[clipKey,usable]);
+  },[clipKey,usable,playRevision]);
   useEffect(()=>{
     if(!playing||usable)return;
     if(index===last){setPlaying(false);onFinished?.();return;}
@@ -126,7 +128,7 @@ export default function AddSubDemonstration({steps,completeVisual,bundleIcon,cli
   const togglePlayback=()=>{
     clearNext();
     if(playing){media.current?.pause();setPlaying(false);setEngaged(false);return;}
-    setFailedKey("");setEngaged(true);
+    setFailedKey("");setEngaged(true);setPlayRevision(v=>v+1);
     if(index===last)setIndex(0);
     setPlaying(true);
   };
@@ -152,7 +154,10 @@ export default function AddSubDemonstration({steps,completeVisual,bundleIcon,cli
     {clip&&<div className="mt-2 text-sm" data-demo-audio-step={index+1}>
       <audio ref={media} key={clipKey} data-leda-review-player="" preload="auto" controls
         className="block w-full max-w-xs" aria-label={"Dengar langkah "+(index+1)+" · Leda"} src={clip.url}
-        onEnded={ended} onError={()=>setFailedKey(clipKey)} onPlay={e=>{
+        onEnded={ended} onPause={event=>{
+          const source=event.currentTarget;
+          if(source===media.current&&playing&&!source.ended&&source.currentTime>0){clearNext();setPlaying(false);}
+        }} onError={()=>setFailedKey(clipKey)} onPlay={e=>{
           const target=e.currentTarget;
           target.closest("main")?.querySelectorAll("audio[data-leda-review-player]").forEach(a=>{if(a!==target)a.pause();});
           window.speechSynthesis?.cancel();
