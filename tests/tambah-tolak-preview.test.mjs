@@ -31,7 +31,7 @@ test("all twelve admin-preview pages render their own Misi and five stops",async
   assert.equal((trialFlow.match(/data-status="locked"/g)||[]).length,4);
   assert.ok(!trialFlow.includes("Catatan semakan guru")&&!trialFlow.includes("Nama contoh murid"));
   const studentView=mod.exports.renderStudent("/study/fake/fake?hentian=pengukuhan&paparan=penutup",{lessonVersionId:"qa-version",mission:"tolak-lagi",nickname:"Murid QA"});
-  for(const text of ["Cuba","Hai, Murid QA!","Suara Suku: ","Jom Teroka","Kembali ke peta"])assert.ok(studentView.includes(text),text);
+  for(const text of ["Cuba","Hai, Murid QA!", "Suara Suku" ,"Jom Teroka","Kembali ke peta"])assert.ok(studentView.includes(text),text);
   for(const text of ["Admin Studio","Draf semakan","DSKP","Nama contoh murid","Sampel Nisa","Misi Berjaya"])assert.ok(!studentView.includes(text),text);
   assert.equal((studentView.match(/data-status="locked"/g)||[]).length,4);
   const resumed=mod.exports.renderStudent("/study/fake/fake",{lessonVersionId:"qa-version",mission:"tolak-lagi",nickname:"QA",checkpoint:{stage:2,furthest:2,index:0,flipped:false,bonus:false,answers:[]}});

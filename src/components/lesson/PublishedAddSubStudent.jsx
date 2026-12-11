@@ -1,3 +1,4 @@
+import SubtopicRewardNotice from "./SubtopicRewardNotice";
 import React,{useCallback,useEffect,useMemo,useState} from "react";
 import {PublishedAddSubJourney} from "@/pages/AdminAddSubPreview";
 import {base44} from "@/api/base44Client";
@@ -21,6 +22,7 @@ export default function PublishedAddSubStudent({mission,lessonVersionId,nickname
   },[call,tryAgain]);
   const student=useMemo(()=>read?{mission,lessonVersionId,nickname,onMap,checkpoint:read.checkpoint,
     completed:read.completed,bonusClaimed:read.bonusClaimed,
+    renderReward:reward=><SubtopicRewardNotice audioEnabled={false} reward={reward}/>,
     saveCheckpoint:state=>call("checkpoint",{state}),
     finish:(bonus,answers)=>call(bonus?"bonus":"complete",{answers})}:null,[mission,lessonVersionId,nickname,onMap,read,call]);
   if(student)return <PublishedAddSubJourney student={student}/>;

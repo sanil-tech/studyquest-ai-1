@@ -1,4 +1,3 @@
-import SubtopicRewardNotice from "@/components/lesson/SubtopicRewardNotice.jsx";
 import {getAddSubDemoVoice} from "@/data/kssr/tambahTolakDemoLedaAssets.mjs";
 import StudyQuestLedaNotePlayer from "@/components/StudyQuestLedaNotePlayer.jsx";
 import { ADD_SUB_NOTE_LEDA, noteLedaClip } from "@/data/kssr/tambahTolakLedaHentianAssets.mjs";
@@ -450,7 +449,7 @@ function AddSubPreviewContent({student}) {
                 <p className="leading-snug">{praise.learning}</p>
               </div>
             </section>}
-            {live&&reward&&<SubtopicRewardNotice audioEnabled={false} reward={reward}/>}
+            {live&&reward&&student.renderReward?.(reward)}
             {!bonus&&topic.extension&&<p className="text-sm">{topic.extension}</p>}
             <div className="flex flex-wrap gap-2">
               {!bonus&&!bonusClaimed&&<button type="button" className={btn} onClick={()=>{setAnswers([]);setPicked("");setCorrect(false);setBonus(true);setComplete(false);setQuiz(0);}}>Cuba Bonus</button>}
