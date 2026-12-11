@@ -118,6 +118,22 @@ test("all twelve admin-preview pages render their own Misi and five stops",async
   const word=mod.exports.render("/admin/content-studio/tambah-dan-tolak?misi=cerita-tambah-tolak&hentian=cuba");
   assert.ok(word.includes('data-choice-size="text"'));
   for(const lesson of ADD_SUB_CHAPTER){
+    const fixture={lessonVersionId:"qa-"+lesson.id,mission:lesson.id,nickname:"Murid QA"};
+    const views=[
+      fixture,
+      ...[1,2,3,4].map(stage=>({...fixture,checkpoint:{stage,furthest:stage,index:0,flipped:false,bonus:false,answers:[]}})),
+      {...fixture,completed:true},
+    ];
+    for(const [stage,student] of views.entries()){
+      const pupil=mod.exports.renderStudent("/study/fake/fake",student);
+      const voice=pupil.indexOf('aria-label="Suara Suku" aria-pressed="true"');
+      assert.ok(voice>=0&&voice<pupil.indexOf("<h2"),lesson.id+":"+stage+" switch above title");
+      assert.equal((pupil.match(/aria-label="Suara Suku"/g)||[]).length,1);
+      assert.doesNotMatch(pupil,/<audio[^>]+\bcontrols=/);
+      assert.doesNotMatch(pupil,/Lihat skrip bacaan|Dengar bacaan peranti|· Leda/);
+      if(stage>0&&stage<5)assert.match(pupil,/<audio[^>]+hidden=""/);
+    }
+
     const html=mod.exports.render("/admin/content-studio/tambah-dan-tolak?misi="+lesson.id);
     const endingHtml=mod.exports.render("/admin/content-studio/tambah-dan-tolak?misi="+lesson.id+"&hentian=pengukuhan&paparan=penutup");
     assert.ok(endingHtml.includes("Pesanan Suku")&&endingHtml.includes("Misi Berjaya")&&endingHtml.includes(ADD_SUB_STORIES[lesson.id].closingAlt),lesson.id);

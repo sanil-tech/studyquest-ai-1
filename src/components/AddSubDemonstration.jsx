@@ -92,7 +92,7 @@ export default function AddSubDemonstration({steps,completeVisual,bundleIcon,cli
   const [engaged,setEngaged]=useState(listenOnOpen);
   const [failedKey,setFailedKey]=useState("");
   const [playRevision,setPlayRevision]=useState(0);
-  const media=useRef(null),nextAfterVoice=useRef(null);
+  const media=useRef(null),nextAfterVoice=useRef(null),manualRetry=useRef("");
   const last=steps.length-1, step=steps[index];
   const clip=clipForStep?.(index);
   const clipKey=index+":"+(clip?.url||"");
@@ -104,6 +104,10 @@ export default function AddSubDemonstration({steps,completeVisual,bundleIcon,cli
   useEffect(()=>{
     const player=media.current;
     if(!usable||!player)return;
+    if(manualRetry.current===clipKey){
+      manualRetry.current="";
+      return ()=>player.pause();
+    }
     let active=true;
     let watchdog;
     const timer=window.setTimeout(()=>{
@@ -164,7 +168,8 @@ export default function AddSubDemonstration({steps,completeVisual,bundleIcon,cli
           const player=media.current;
           if(!player)return;
           player.currentTime=0;
-          void player.play().then(()=>setFailedKey("")).catch(()=>setFailedKey(clipKey));
+          manualRetry.current=clipKey;
+          void player.play().then(()=>setFailedKey("")).catch(()=>{manualRetry.current="";setFailedKey(clipKey);});
         }}>Dengar langkah ini</button>
         : <p role="status" className="mt-1 text-xs">Audio tidak dimainkan secara automatik. Tekan main atau ikut rajah.</p>)}
     </div>}

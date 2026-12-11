@@ -21,7 +21,7 @@ export default function StudyQuestLedaNotePlayer({clip,label,auto=false,pupil=fa
   },[url,auto,canPlay,pupil]);
   if(!canPlay)return null;
   if(pupil)return <>
-    <audio ref={player} hidden aria-hidden="true" preload={auto?"auto":"none"} src={url} data-leda-review-player=""
+    <audio ref={player} hidden aria-hidden="true" data-leda-note-slot={label} preload={auto?"auto":"none"} src={url} data-leda-review-player=""
       onPlaying={e=>{stopOtherNarration(e.currentTarget);setIssue("");setFinished(false);}}
       onEnded={()=>setFinished(true)} onError={()=>setIssue("Audio belum dimainkan.")}/>
     {(issue||(repeat&&finished))&&<button type="button"
