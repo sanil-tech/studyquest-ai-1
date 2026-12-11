@@ -315,7 +315,8 @@ function LessonPreview({lesson,test,stage,go,advance,done,bonus,onDone,onBonus,b
  if(stage===3)return <Memory cards={lesson.cards} onNext={()=>advance(4)}/>;
  return <CheckQuestions key={bonus?"bonus":"core"} items={bonus?lesson.bonus:lesson.core} bonus={bonus} onDone={onDone} busy={busy}/>;
 }
-function WorkArea({lesson,nickname,onMap,onNextMission,clips,enabled,status,review,launchBonus,mutate}) {
+function WorkArea({lesson,nickname,onMap,onNextMission,clips,enabled,status,review:reviewRequested,launchBonus,mutate}) {
+ const [review]=useState(()=>Boolean(reviewRequested||status?.completed&&!launchBonus));
  const [stage,setStage]=useState(launchBonus?4:review?0:status?.checkpoint?.stage??0);
  const [furthest,setFurthest]=useState(launchBonus?4:review?0:status?.checkpoint?.furthest??0);
  const [done,setDone]=useState(false),[bonus,setBonus]=useState(launchBonus),[bonusDone,setBonusDone]=useState(false);

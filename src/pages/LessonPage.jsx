@@ -1,3 +1,4 @@
+import {PECAHAN_TOPIC,PECAHAN_MISSIONS} from "../../base44/shared/pecahanProgress.mjs";
 import {ADD_SUB_CHAPTER} from "@/data/kssr/tambahTolakTahun1.mjs";
 import {NumberClosingRewardContext} from "@/lib/numberClosingRewardContext";
 import {nextPublishedNumberSibling} from "@/lib/numberLiveCatalog.mjs";
@@ -70,6 +71,11 @@ export default function LessonPage() {
   const { subjectId, topicId } = useParams();
   const {pathname,search}=useLocation();
   const params=new URLSearchParams(search);
+  if(topicId===PECAHAN_TOPIC&&params.get("preview")!=="true"&&params.get("published_preview")!=="1"){
+    const selected=params.get("lessonId")||params.get("lesson_id"), version=params.get("lesson_version_id")||params.get("versionId");
+    const entry=Object.entries(PECAHAN_MISSIONS).find(([,m])=>m.lessonId===selected||m.versionId===version);
+    return <Navigate replace to={entry?"/study/pecahan?misi="+entry[0]:"/study/pecahan"}/>;
+  }
   const explicitlySelected=params.get("lessonId")||params.get("lesson_id")||params.get("lesson_version_id")||params.get("versionId")||params.get("devSample");
   if((topicId===NUMBER_PRODUCTION_TOPIC||topicId===ADD_SUB_TOPIC)&&!explicitlySelected){
     return <Navigate replace to={missionMapPath(subjectId,topicId)}/>;

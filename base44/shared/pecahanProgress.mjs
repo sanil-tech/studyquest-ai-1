@@ -80,9 +80,10 @@ export async function pecahanProgressOperation(db,studentId,input){
  const current=rows[0];
  if(group==="bonus"){
   if(current?.completion_status!=="completed")return bad(409,"Selesaikan misi utama dahulu.");
-  const {celebration,...reward}=await finishValidatedSubtopicBonus({db,studentId,lessonId:lesson.id,title:lesson.topic_name});
+  const {celebration,...reward}=await finishValidatedSubtopicBonus({db,studentId,lessonId:lesson.id,title:lesson.topic_name,requireAtomicClaim:true});
   return ok({reward,celebration});
  }
+ if(current?.completion_status!=="completed"&&current?.completion_reward_state==="processing")return bad(409,"Ganjaran sedang disahkan. Cuba semak semula.");
  if(current?.completion_status!=="completed"&&checkCheckpoint(current,version.id)?.furthest!==4)return bad(409,"Selesaikan semua hentian dahulu.");
- return ok(await finishValidatedSubtopic({db,studentId,lessonId:lesson.id,sp:PECAHAN_SP,title:lesson.topic_name}));
+ return ok(await finishValidatedSubtopic({db,studentId,lessonId:lesson.id,sp:PECAHAN_SP,title:lesson.topic_name,requireAtomicClaim:true}));
 }
