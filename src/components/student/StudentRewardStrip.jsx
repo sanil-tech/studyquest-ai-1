@@ -17,7 +17,7 @@ function RewardArt({ kind }) {
       width="400"
       height="320"
       decoding="async"
-      className="pointer-events-none relative w-full scale-[1.13] select-none object-contain sm:scale-105"
+      className="pointer-events-none relative w-full scale-[1.48] select-none object-contain sm:scale-125"
     />
   );
 }
