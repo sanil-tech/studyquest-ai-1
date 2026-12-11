@@ -149,17 +149,27 @@ function Memory({cards,onNext}){
    onBack={()=>{reveal(false);set(i-1);}} onNext={()=>{if(i+1===cards.length){onNext();return;}reveal(false);set(i+1);}}/>;
 }
 function CheckQuestions({items,bonus=false,onDone}){
- const [i,set]=useState(0),[choice,pick]=useState(null),[feedback,check]=useState(null);
- const q=items[i];
+ const [i,set]=useState(0),[choice,pick]=useState(null);
+ const q=items[i],correct=choice===q.answer;
+ const compact=q.options.every(v=>fracNames[v]||["A","B","C"].includes(v));
+ const pickAnswer=v=>{if(!correct)pick(v);};
+ function next(){
+   if(!correct)return;
+   if(i+1===items.length){onDone();return;}
+   set(i+1);pick(null);
+ }
  return <>
-  <div className="fp-subline"><span>{bonus?"Bonus pilihan":"Soalan teras"} · {i+1} daripada {items.length}</span></div>
+  <div className="fp-subline"><span>{bonus?"Bonus pilihan":"Soalan teras"} {i+1}/{items.length}</span></div>
   <h2>{q.prompt}</h2><Figures list={q.diagram}/>
-  <div className="fp-options">{q.options.map(v=><button type="button" key={v} aria-label={fracNames[v]??undefined} aria-pressed={choice===v} disabled={feedback==="right"} onClick={()=>{pick(v);check(null);}}><ChoiceLabel value={v}/></button>)}</div>
-  {feedback&&<p role="status" className={feedback==="right"?"fp-right":"fp-try"}>{feedback==="right"?q.feedback:q.hint}</p>}
-  <div className="fp-actions">
-   {feedback==="right"?<button className={action} type="button" onClick={()=>{if(i+1===items.length){onDone();return;}set(i+1);pick(null);check(null);}}>{i+1===items.length?"Selesaikan":"Soalan seterusnya"} <ArrowRight size={17}/></button>:
-    <button type="button" className={action} disabled={!choice} onClick={()=>check(choice===q.answer?"right":"retry")}>Semak jawapan</button>}
-  </div>
+  <fieldset className="fp-options-group">
+   <legend>Pilih satu jawapan.</legend>
+   <div className="fp-options" data-compact={compact}>{q.options.map(v=>
+    <button type="button" key={v} aria-label={fracNames[v]??undefined} aria-pressed={choice===v} disabled={correct}
+     data-answer-state={choice===v?(correct?"correct":"retry"):undefined} onClick={()=>pickAnswer(v)}><ChoiceLabel value={v}/></button>
+   )}</div>
+  </fieldset>
+  <p role="status" className={correct?"fp-right":choice?"fp-try":undefined}>{correct?"Betul. "+q.feedback:choice?"Cuba lagi. "+q.hint:null}</p>
+  <div className="fp-actions"><button className={action} type="button" disabled={!correct} onClick={next}>{i+1===items.length?"Selesaikan":"Soalan seterusnya"} <ArrowRight size={17} aria-hidden="true"/></button></div>
  </>;
 }
 function LessonPreview({lesson,test,stage,go,advance,done,bonus,onDone,onBonus,bonusDone,nickname,back}){

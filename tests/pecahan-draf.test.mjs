@@ -50,3 +50,12 @@ test("admin route only; no write, audio renderer or live reward path",()=>{
   assert.ok(CORE_FRAC_CHAPTER.every(lesson=>/\bSentuh\b/.test(lesson.practice.prompt)));
   assert.match(page,/demo&&success&&<Demonstration/);
 });
+
+test("Pengukuhan and bonus use immediate feedback and gate Next on a correct choice",()=>{
+  const page=readFileSync(new URL("../src/pages/AdminPecahanPreview.jsx",import.meta.url),"utf8");
+  const section=page.slice(page.indexOf("function CheckQuestions("),page.indexOf("function LessonPreview("));
+  assert.doesNotMatch(section,/Semak jawapan/);
+  assert.match(section,/onClick={\(\)=>pickAnswer\(v\)}/);
+  assert.match(section,/disabled={!correct}/);
+  assert.match(section,/Cuba lagi/);
+});
