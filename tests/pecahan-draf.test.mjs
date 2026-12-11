@@ -70,3 +70,47 @@ test("same highlighted side compares an unequal cut to a precise halfway cut",()
  assert.deepEqual(frames[2].diagram[0].paint,[0]);
  assert.match(frames[2].say,/garisan berada di tengah.*Itulah satu perdua/);
 });
+
+test("fraction feedback counts what the question asks, including blank regions",()=>{
+ for(const lesson of FRAC_CHAPTER){
+  for(const q of [...lesson.core,...lesson.bonus]){
+   if(!q.count) continue;
+   const [numerator,denominator]=q.answer.split("/").map(Number);
+   assert.equal(q.diagram.length,1);
+   const v=q.diagram[0];
+   assert.equal(v.unequal,false,q.prompt);
+   assert.equal(v.n,denominator,q.prompt);
+   assert.equal(q.count==="berwarna"?v.paint.length:v.n-v.paint.length,numerator,q.prompt);
+   assert.match(q.feedback,new RegExp(numerator+" "+q.count));
+  }
+ }
+ assert.match(FRAC_CHAPTER[0].bonus[2].feedback,/1 tidak bertanda/);
+ assert.match(FRAC_CHAPTER[2].core[4].feedback,/1 masih kosong/);
+});
+
+test("Cuba responds to touches and keeps two choices before adding one more on the banner",()=>{
+ const page=readFileSync(new URL("../src/pages/AdminPecahanPreview.jsx",import.meta.url),"utf8");
+ const section=page.slice(page.indexOf("function Practice("),page.indexOf("function Memory("));
+ assert.doesNotMatch(section,/Semak jawapan/);
+ assert.match(section,/success=picked.length===target/);
+ assert.match(section,/setPhase\(1\)/);
+ assert.match(section,/Buang warna|buang warna/);
+ const banner=FRAC_CHAPTER[2];
+ assert.equal(banner.practice.startTarget,2);
+ assert.equal(banner.practice.target,3);
+ assert.match(banner.practice.startPrompt,/Sentuh dua/);
+ assert.doesNotMatch(banner.teach.map(s=>s.title).join(" "),/luas/);
+});
+
+test("kuih and banner scenes use distinct integrated opening and closing raster panels",()=>{
+ const page=readFileSync(new URL("../src/pages/AdminPecahanPreview.jsx",import.meta.url),"utf8");
+ for(const file of ["pecahan-babak-kuih-seri-muka.webp","pecahan-babak-sepanduk.webp"]){
+   const asset=readFileSync(new URL("../src/assets/images/"+file,import.meta.url));
+   assert.equal(asset.toString("ascii",8,12),"WEBP");
+   assert.ok(asset.length<220000);
+   assert.ok(page.includes(file));
+ }
+ assert.match(page,/data-scene-phase=\{closing\?"berjaya":"pembuka"\} data-panel=\{closing\?1:0\}/);
+ assert.match(page,/Tiga bahagian berwarna/);
+ assert.match(page,/Satu potong/);
+});

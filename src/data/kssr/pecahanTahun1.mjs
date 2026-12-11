@@ -112,11 +112,11 @@ export const FRAC_CHAPTER=[
   c("Satu kuih penuh","Empat bahagian sama besar membentuk satu kuih penuh.",food("kuih",square(4))),
  ],
  core:[
-  f("Apakah pecahan bahagian berwarna?",[square(4,[0])],"1/4",["1/2","2/4","1/4"]),
+  f("Apakah pecahan bahagian berwarna?",[square(4,[0])],"1/4",["1/2","1/4"]),
   q("Pilih rajah yang menunjukkan satu perempat.",[round(4,[0,1]),round(4,[0]),round(2,[0])],["A","B","C"],"B","Cari satu bahagian berwarna daripada empat bahagian sama besar.","Rajah B menunjukkan satu daripada empat bahagian sama besar."),
   q("Apakah nama lain bagi satu perempat?",[strip(4,[1])],["Suku","Separuh","Tiga suku"],"Suku","Empat bahagian sama besar. Satu sahaja dipilih.","Satu perempat juga dipanggil suku."),
-  f("Apakah pecahan satu jalur berwarna?",[square(4,[2],"vertical")],"1/4",["1/4","3/4","1/2"]),
-  f("Satu segi tiga ini berwarna. Apakah pecahannya daripada seluruh kad?",[square(4,[1],"diagonal")],"1/4",["2/4","1/4","3/4"]),
+  f("Apakah pecahan satu jalur berwarna?",[square(4,[2],"vertical")],"1/4",["1/4","1/2"]),
+  f("Satu segi tiga ini berwarna. Apakah pecahannya daripada seluruh kad?",[square(4,[1],"diagonal")],"1/4",["1/2","1/4"]),
  ],
  bonus:[
   q("Pilih kad yang boleh dikongsi sama rata oleh empat orang.",[square(2),square(4,[],"diagonal"),square()],["A","B","C"],"B","Setiap orang perlu satu bahagian yang sama besar.","Kad B mempunyai empat bahagian sama besar."),
@@ -148,7 +148,7 @@ export const FRAC_CHAPTER=[
    step("Bilang bahagian biru: satu, dua, tiga.",food("banner",strip(4,[0,1,2]))),
    step("Ada satu bahagian kosong. Satu daripada empat bahagian ialah satu perempat.",food("banner",strip(4,[0,1,2])))),
  ],
- practice:{prompt:"Sekarang sentuh satu lagi bahagian. Jadikan tiga bahagian berwarna.",startPrompt:"Sentuh dua bahagian pada sepanduk.",startTarget:2,startExplain:"Dua daripada empat bahagian berwarna. Itulah dua perempat.",board:strip(4),target:3,fraction:"3/4",hint:"Sepanduk ada empat bahagian sama besar. Sentuh tiga sahaja.",explain:"Ada empat bahagian sama besar. Kamu sentuh tiga. Itulah tiga perempat, atau tiga suku."},
+ practice:{prompt:"Sentuh satu lagi bahagian. Jadikan tiga bahagian berwarna.",startPrompt:"Sentuh dua bahagian pada sepanduk.",startTarget:2,startExplain:"Dua daripada empat bahagian berwarna. Itulah dua perempat.",board:strip(4),target:3,fraction:"3/4",hint:"Sepanduk ada empat bahagian sama besar. Sentuh tiga sahaja.",explain:"Ada empat bahagian sama besar. Kamu sentuh tiga. Itulah tiga perempat, atau tiga suku."},
  cards:[
   c("2/4","Dua daripada empat bahagian sama besar ialah dua perempat.",strip(4,[1,2])),
   c("3/4","Tiga daripada empat bahagian sama besar ialah tiga perempat.",strip(4,[0,1,3])),
