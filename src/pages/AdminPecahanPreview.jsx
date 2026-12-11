@@ -150,10 +150,10 @@ function FractionText({value}){
  return <span className="fp-fraction" aria-label={fracNames[value]}><span aria-hidden="true">{a}</span><span aria-hidden="true">{b}</span></span>;
 }
 function ChoiceLabel({value}){return fracNames[value]?<FractionText value={value}/>:value;}
-function Demonstration({item,previewTitle="Lihat cara membahagi",autoStart=false}){
+function Demonstration({item,previewTitle="Lihat cara membahagi",autoStart=false,onFinished}){
  const steps=useMemo(()=>item.steps.map(frame=>({...frame,lead:frame.say,previewMs:Math.max(2700,frame.say.split(/\s+/).length*245)})),[item]);
  return <AddSubDemonstration steps={steps} renderStepVisual={(step,i)=><div className="fp-demo-frame" key={i}><Figures list={step.diagram}/></div>}
-    demoTitle={previewTitle} autoStart={autoStart}/>;
+    demoTitle={previewTitle} autoStart={autoStart} onFinished={onFinished}/>;
 }
 function Practice({model,onNext}){
  const [picked,set]=useState([]),[status,setStatus]=useState(""),[demo,setDemo]=useState(false);
@@ -205,7 +205,8 @@ function CheckQuestions({items,bonus=false,onDone}){
  </>;
 }
 function LessonPreview({lesson,test,stage,go,advance,done,bonus,onDone,onBonus,bonusDone,nickname,back,onCelebrate}){
- const [card,setCard]=useState(0),say=sceneReading(lesson,nickname);
+ const [card,setCard]=useState(0),[comparisonDone,setComparisonDone]=useState(false),say=sceneReading(lesson,nickname);
+ const halfComparison=lesson.id==="satu-perdua"&&card===1;
  if(lesson.optional)return <>
   <StoryArt lesson={lesson}/><h2>{lesson.title}</h2><VoiceText>{say.story}</VoiceText><Suku>{say.challenge}</Suku>
   <div className="fp-callout"><strong>Bahan</strong><p>{lesson.materials}</p></div>
@@ -227,9 +228,9 @@ function LessonPreview({lesson,test,stage,go,advance,done,bonus,onDone,onBonus,b
  </>;
  if(stage===1)return <>
   <div className="fp-subline"><span>Kad Teroka {card+1} daripada {lesson.teach.length}</span></div>
-  <h2>{lesson.teach[card].title}</h2><VoiceText>Lihat rajah dan ikut Suku langkah demi langkah.</VoiceText><Demonstration key={card} item={lesson.teach[card]}/>
+  <h2>{lesson.teach[card].title}</h2><VoiceText>Lihat rajah dan ikut Suku langkah demi langkah.</VoiceText><Demonstration key={card} item={lesson.teach[card]} previewTitle={halfComparison?"Bandingkan dua bahagian":undefined} onFinished={halfComparison?()=>setComparisonDone(true):undefined}/>
   <div className="fp-actions"><button className={button} type="button" disabled={card===0} onClick={()=>setCard(card-1)}>Kad sebelumnya</button>
-   <button className={action} type="button" onClick={()=>card+1===lesson.teach.length?advance(2):setCard(card+1)}>{card+1===lesson.teach.length?"Pergi ke Cuba":"Kad seterusnya"} <ArrowRight size={17}/></button></div>
+   <button className={action} type="button" disabled={test&&halfComparison&&!comparisonDone} onClick={()=>card+1===lesson.teach.length?advance(2):setCard(card+1)}>{card+1===lesson.teach.length?"Pergi ke Cuba":"Kad seterusnya"} <ArrowRight size={17}/></button></div>
  </>;
  if(stage===2)return <Practice model={lesson.practice} onNext={()=>advance(3)}/>;
  if(stage===3)return <Memory cards={lesson.cards} onNext={()=>advance(4)}/>;
