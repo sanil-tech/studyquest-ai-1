@@ -29,3 +29,15 @@ test("progress checkpoints enforce bounds and preserve only verified answer pref
  assert.equal(validateAddSubCheckpoint("tolak-lagi",{...sample,stage:4,index:3}),null);
  assert.equal(validateAddSubCheckpoint("tolak-lagi",{...sample,answers:["45"]}),null);
 });
+import {addSubCatalogStatuses} from "../base44/shared/addSubProgressCatalog.mjs";
+test("catalog keeps first completion visible and avoids using another pupil's rows",()=>{
+ const pinned={l1:{versionId:"v1"},l2:{versionId:"v2"},l3:{versionId:"v3"},l4:{versionId:"v4"}};
+ const rows=[
+  {student_id:"a",lesson_id:"l1",completion_status:"completed"},
+  {student_id:"a",lesson_id:"l1",completion_status:"in_progress",journey_checkpoint_version:"v1"},
+  {student_id:"b",lesson_id:"l3",completion_status:"completed"},
+  {student_id:"a",lesson_id:"l2",journey_checkpoint_version:"v2",journey_checkpoint_json:"{}"},
+  {student_id:"a",lesson_id:"l4",journey_checkpoint_version:"old",journey_checkpoint_json:"{}"},
+ ];
+ assert.deepEqual(addSubCatalogStatuses(pinned,rows,"a"),{v1:"completed",v2:"in_progress",v3:"new",v4:"new"});
+});

@@ -126,9 +126,11 @@ export default function StudyPage() {
     subjects, level: studentLevel, levels, topics, lessons: publishedLessons,
   }), [subjects, studentLevel, levels, topics, publishedLessons]);
   const selectedSubject = openedStudentSubject(catalog, subjectId || querySubject);
-  const filteredTopics = useMemo(() => selectedSubject
-    ? topics.filter(topic => topic.subject_id === selectedSubject.id && mathTopicForGrade(topic, studentLevel))
-    : [], [topics, selectedSubject, studentLevel]);
+  const filteredTopics = useMemo(() => {
+    const order=topic=>topic.id===NUMBER_PRODUCTION_TOPIC?0:topic.id===ADD_SUB_TOPIC?1:2;
+    return selectedSubject?topics.filter(topic=>topic.subject_id===selectedSubject.id&&mathTopicForGrade(topic,studentLevel))
+      .sort((a,b)=>order(a)-order(b)):[];
+  }, [topics, selectedSubject, studentLevel]);
 
   const publishedLessonsByTopic = useMemo(() => {
     const map = {};
@@ -545,7 +547,7 @@ export default function StudyPage() {
             const singleLesson = topicLessons.length === 1 ? topicLessons[0] : null;
             const hasMultipleSubtopics = topicLessons.length > 1;
 
-            if (topic.id === NUMBER_PRODUCTION_TOPIC && topicLessons.length > 0) {
+            if ((topic.id === NUMBER_PRODUCTION_TOPIC || topic.id === ADD_SUB_TOPIC) && topicLessons.length > 0) {
               return (
                 <section
                   key={topic.id}
@@ -554,7 +556,7 @@ export default function StudyPage() {
                   data-map-chapter={topic.id === mapChapter ? "current" : undefined}
                   className="scroll-mt-24 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700"
                 >
-                  <NumberAdventureTrail lessons={topicLessons} subjectId={selectedSubject.id}
+                  <NumberAdventureTrail chapter={topic.id===ADD_SUB_TOPIC?"add-sub":"number"} lessons={topicLessons} subjectId={selectedSubject.id}
                     topicId={topic.id} statusForLesson={statusForLesson} />
                 </section>
               );
