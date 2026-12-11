@@ -94,7 +94,7 @@ function JumpPath({step}) {
 
 export const DEMO_VISUAL_SETTLE_MS=550;
 
-export default function AddSubDemonstration({steps,completeVisual,bundleIcon,clipForStep,audioEnabled=false,listenOnOpen=false,onFinished,pupil=false,cueKey="",autoStart=false}) {
+export default function AddSubDemonstration({steps,completeVisual,bundleIcon,clipForStep,audioEnabled=false,listenOnOpen=false,onFinished,pupil=false,cueKey="",autoStart=false,demoTitle="Lihat cara mengira",renderStepVisual}) {
   const [index,setIndex]=useState(0);
   const [playing,setPlaying]=useState(autoStart);
   const autoStarted=useRef(autoStart);
@@ -161,7 +161,7 @@ export default function AddSubDemonstration({steps,completeVisual,bundleIcon,cli
     if(index===last){setPlaying(false);onFinished?.();return;}
     const timer=window.setTimeout(()=>{
       setIndex(index+1);
-    },Math.max(countDuration,step.columnBorrow?.phase==="exchange"?6200:step.columnCarry||step.columnBorrow?4050:2450));
+    },Math.max(countDuration,step.previewMs??(step.columnBorrow?.phase==="exchange"?6200:step.columnCarry||step.columnBorrow?4050:2450)));
     return ()=>window.clearTimeout(timer);
   },[playing,usable,index,last,step,onFinished,countDuration]);
   const go=(i)=>{
@@ -186,12 +186,12 @@ export default function AddSubDemonstration({steps,completeVisual,bundleIcon,cli
   };
   return <figure aria-label="Demonstrasi langkah demi langkah" className="my-4 rounded-2xl border border-[#BFD9C4] bg-[#F5FAF3] p-3 sm:p-4">
     <div className="flex flex-wrap items-baseline justify-between gap-2">
-      <h4 className="font-black">Lihat cara mengira</h4>
+      <h4 className="font-black">{demoTitle}</h4>
       <p className="text-sm font-bold text-[#335A45]">Langkah {index+1} / {steps.length}</p>
     </div>
     <div className="mt-2"><div aria-live="polite" aria-atomic="true">
       <p className="min-h-[2.75rem] text-base font-bold leading-snug text-[#19472F]">{step.lead}</p>
-      {step.path?<JumpPath step={step}/>:<Tiles step={step} bundleIcon={bundleIcon} countCue={countCue} counted={counted}/>}
+      {renderStepVisual?renderStepVisual(step,index):step.path?<JumpPath step={step}/>:<Tiles step={step} bundleIcon={bundleIcon} countCue={countCue} counted={counted}/>}
       {!!sequence.length&&engaged&&<p aria-live="off" className="mt-1 min-h-8 text-center text-lg font-black tabular-nums text-[#245C40]">
         {countCue?<span className="inline-block rounded-lg bg-[#FFF0C4] px-3" data-demo-count={countCue.number}>{countCue.number}</span>:null}
       </p>}

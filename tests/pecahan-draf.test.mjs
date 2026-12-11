@@ -44,6 +44,9 @@ test("admin route only; no write, audio renderer or live reward path",()=>{
   const page=readFileSync(new URL("../src/pages/AdminPecahanPreview.jsx",import.meta.url),"utf8");
   assert.match(app,/<Route element={<AdminRoute \/>}\s*>[\s\S]*?content-studio\/pecahan/);
   assert.doesNotMatch(page,/base44\.|<audio|speechSynthesis|localStorage|sessionStorage/);
-  assert.match(page,/disabled={test&&i>furthest}/);
+  assert.match(page,/<StudyQuestPreviewTrail [^>]*furthest={test\?furthest:4}/);
+  assert.match(page,/<AddSubDemonstration /);
+  assert.match(page,/<StudyQuestMemoryCard /);
+  assert.ok(CORE_FRAC_CHAPTER.every(lesson=>/\bSentuh\b/.test(lesson.practice.prompt)));
   assert.match(page,/demo&&success&&<Demonstration/);
 });
