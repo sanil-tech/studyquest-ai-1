@@ -1,3 +1,4 @@
+import SubtopicRewardNotice from "@/components/lesson/SubtopicRewardNotice.jsx";
 import {getAddSubDemoVoice} from "@/data/kssr/tambahTolakDemoLedaAssets.mjs";
 import StudyQuestLedaNotePlayer from "@/components/StudyQuestLedaNotePlayer.jsx";
 import { ADD_SUB_NOTE_LEDA, noteLedaClip } from "@/data/kssr/tambahTolakLedaHentianAssets.mjs";
@@ -5,7 +6,7 @@ import StudyQuestLedaReview,{onLedaReviewPlay} from "@/components/StudyQuestLeda
 import {ADD_SUB_LEDA_AUDIO} from "@/data/kssr/tambahTolakLedaAudio.mjs";
 import {tolakLagiLedaSample} from "@/data/kssr/tambahTolakLedaPreview.mjs";
 import {sukuGreeting} from "@/lib/sukuMissionCopy.mjs";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronDown, ClipboardList, Volume2 } from "lucide-react";
 import { ADD_SUB_CHAPTER, ADD_SUB_PROJECTS, ADD_SUB_SOURCES, ADD_SUB_STOPS } from "@/data/kssr/tambahTolakTahun1.mjs";
@@ -165,7 +166,7 @@ function Question({question,onCorrect,showAfterCorrect,topicId,narrationSlot,aut
       <div className={"grid gap-2 "+(compact?"grid-cols-3":"grid-cols-1 lg:grid-cols-3")}>{question.choices.map(choice=>
         <button key={choice} type="button" data-choice-size={choiceType} aria-label={signNames[choice]} disabled={done} aria-pressed={answer===choice}
           className={choiceClass+(compact?"text-[2rem] leading-none sm:text-[2.4rem] ":"text-lg leading-snug sm:text-xl ")+(answer===choice?(done?"!border-[#3B8151] !bg-[#DDF2E2]":"!border-[#A56F16] !bg-[#FFF4CF]"):(done?"opacity-60":"hover:border-[#418360] hover:bg-[#F1F8EE]"))}
-          onClick={()=>{setAnswer(choice);if(choice===question.answer)onCorrect?.();}}>{choice}</button>)}</div>
+          onClick={()=>{setAnswer(choice);if(choice===question.answer)onCorrect?.(choice);}}>{choice}</button>)}</div>
     </fieldset>
     <p aria-live="polite" className={answer?"mt-2 text-base leading-relaxed":""}>
       {done?<span className="font-bold text-[#1C6342]">Betul. {question.feedback}</span>:answer?<span className="text-[#744C13]">Cuba lagi. {question.hint}</span>:null}
@@ -217,31 +218,40 @@ export default function AdminAddSubPreview() {
   return <AddSubPreviewContent key={params.get("ujian-murid")==="1"?"test-flow":"studio-review"}/>;
 }
 
-function AddSubPreviewContent() {
+export function PublishedAddSubJourney({student}) {
+  return <AddSubPreviewContent key={student.lessonVersionId} student={student}/>;
+}
+function AddSubPreviewContent({student}) {
   const [params,setParams]=useSearchParams();
-  const testFlow=params.get("ujian-murid")==="1";
-  const topic=ADD_SUB_CHAPTER.find(n=>n.id===params.get("misi")) || ADD_SUB_CHAPTER[0];
+  const live=!!student;
+  const saved=student?.checkpoint;
+  const testFlow=live||params.get("ujian-murid")==="1";
+  const topic=ADD_SUB_CHAPTER.find(n=>n.id===(live?student.mission:params.get("misi"))) || ADD_SUB_CHAPTER[0];
   const story=ADD_SUB_STORIES[topic.id];
   const art=ADD_SUB_STORY_MEDIA[topic.id];
   const transfer=ADD_SUB_TRANSFER[topic.id];
   const memoryCards=ADD_SUB_MEMORY_CARDS[topic.id];
   const [stage,setStage]=useState(()=>{
+    if(live)return student.completed&&!saved?.bonus?4:saved?.stage??0;
     if(testFlow)return 0;
     const initial=ADD_SUB_STOPS.findIndex(stop=>stop.toLowerCase()===params.get("hentian"));
     return Math.max(0,initial);
   });
   const [example,setExample]=useState(()=>{
+    if(live)return saved?.stage===1?saved.index:0;
     if(testFlow||params.get("hentian")!=="teroka")return 0;
     const requested=Number(params.get("kad"));
     return Number.isInteger(requested)&&requested>=1&&requested<=topic.worked.length?requested-1:0;
   });
   const [card,setCard]=useState(()=>{
+    if(live)return saved?.stage===3?saved.index:0;
     if(testFlow||params.get("hentian")!=="ingat")return 0;
     const requested=Number(params.get("kad"));
     return Number.isInteger(requested)&&requested>=1&&requested<=memoryCards.length?requested-1:0;
   });
-  const [flip,setFlip]=useState(false);
+  const [flip,setFlip]=useState(()=>live&&saved?.flipped===true);
   const [quiz,setQuiz]=useState(()=>{
+    if(live)return saved?.stage===4?saved.index:0;
     if(testFlow||params.get("hentian")!=="pengukuhan")return 0;
     const requested=Number(params.get("soalan"));
     const list=params.get("bonus")==="1"?topic.bonus:topic.core;
@@ -249,13 +259,21 @@ function AddSubPreviewContent() {
   });
   const [correct,setCorrect]=useState(false);
   const [cubaCorrect,setCubaCorrect]=useState(false);
-  const [furthest,setFurthest]=useState(testFlow?0:4);
-  const [bonus,setBonus]=useState(()=>!testFlow&&params.get("hentian")==="pengukuhan"&&params.get("bonus")==="1");
-  const [complete,setComplete]=useState(()=>!testFlow&&params.get("hentian")==="pengukuhan"&&params.get("paparan")==="penutup"&&params.get("bonus")!=="1");
+  const [furthest,setFurthest]=useState(()=>live?(student.completed?4:saved?.furthest??0):testFlow?0:4);
+  const [bonus,setBonus]=useState(()=>live?(saved?.bonus===true&&!student.bonusClaimed):!testFlow&&params.get("hentian")==="pengukuhan"&&params.get("bonus")==="1");
+  const [complete,setComplete]=useState(()=>live?(student.completed&&(!saved?.bonus||student.bonusClaimed)):!testFlow&&params.get("hentian")==="pengukuhan"&&params.get("paparan")==="penutup"&&params.get("bonus")!=="1");
   const [audioMessage,setAudioMessage]=useState("");
   const [memoryAudio,setMemoryAudio]=useState(false);
-  const [sampleNickname,setSampleNickname]=useState("Nisa");
-  const [autoLeda,setAutoLeda]=useState(false);
+  const [sampleNickname,setSampleNickname]=useState(()=>live?student.nickname:"Nisa");
+  const [autoLeda,setAutoLeda]=useState(live);
+  const [answers,setAnswers]=useState(()=>live?saved?.answers??[]:[]);
+  const [picked,setPicked]=useState("");
+  const [reward,setReward]=useState(null);
+  const [bonusClaimed,setBonusClaimed]=useState(()=>student?.bonusClaimed===true);
+  const [busy,setBusy]=useState(false);
+  const [saveError,setSaveError]=useState("");
+  const saveQueue=useRef(Promise.resolve());
+  const submitLock=useRef(false);
   const [loadedArt,setLoadedArt]=useState("");
 
   function start(id) {
@@ -264,6 +282,7 @@ function AddSubPreviewContent() {
     setParams(testFlow?{misi:id,"ujian-murid":"1"}:{misi:id},{replace:true});
   }
   function go(next,advance=false) {
+    if(live&&busy)return;
     if(testFlow){
       if(next>furthest&&!advance)return;
       if(advance&&next!==stage+1)return;
@@ -272,8 +291,34 @@ function AddSubPreviewContent() {
       if(advance)setFurthest(n=>Math.max(n,next));
       if(next===2)setCubaCorrect(false);
     }
+    setAnswers([]);setPicked("");setSaveError("");
     setStage(next);setExample(0);setCard(0);setFlip(false);setQuiz(0);setCorrect(false);setBonus(false);setComplete(false);setAudioMessage("");
   }
+  useEffect(()=>{
+    if(!student||complete)return;
+    const index=stage===1?example:stage===3?card:stage===4?quiz:0;
+    const state={stage,furthest,index,flipped:stage===3&&flip,bonus:stage===4&&bonus,answers:stage===4?answers:[]};
+    const job=saveQueue.current.catch(()=>{}).then(()=>student.saveCheckpoint(state));
+    saveQueue.current=job;
+    job.catch(()=>setSaveError("Kemajuan terakhir belum disimpan. Cuba lagi sebelum keluar."));
+  },[student,stage,furthest,example,card,quiz,flip,bonus,answers,complete]);
+
+  async function nextQuestion(){
+    if(!correct||submitLock.current)return;
+    if(!live){setCorrect(false);if(quiz===4)setComplete(true);else setQuiz(n=>n+1);return;}
+    const next=[...answers,picked];
+    if(quiz<4){setAnswers(next);setPicked("");setQuiz(quiz+1);setCorrect(false);return;}
+    submitLock.current=true;setBusy(true);setSaveError("");
+    try{
+      await saveQueue.current.catch(()=>student.saveCheckpoint({stage:4,furthest:4,index:4,flipped:false,bonus,answers}));
+      const result=await student.finish(bonus,next);
+      setReward(result?.reward?{...result.reward,celebration:result.celebration}:null);
+      if(bonus)setBonusClaimed(true);
+      setCorrect(false);setComplete(true);
+    }catch(err){setSaveError(err?.message||"Kemajuan belum disimpan. Cuba lagi.");}
+    finally{submitLock.current=false;setBusy(false);}
+  }
+
   useEffect(()=>()=>window.speechSynthesis?.cancel(),[topic.id,stage,example,card,quiz,complete,bonus]);
   const memory=memoryCards[card];
   const row=topic.worked[example];
@@ -302,19 +347,19 @@ function AddSubPreviewContent() {
   return <main className="min-h-screen bg-[#F4F8F2] pb-12 text-[#163D2B]">
     <div className="mx-auto max-w-6xl space-y-4 px-4 py-5 sm:px-6">
       <div className="flex flex-wrap items-center gap-2">
-        <Link className={btn} to="/admin/content-studio"><ArrowLeft aria-hidden="true" className="size-4" /> Admin Studio</Link>
-        {testFlow?<Link className={btn} to={"?misi="+topic.id}>Keluar ujian laluan murid</Link>:<Link className={btn} to={"?misi="+topic.id+"&ujian-murid=1"}>Uji laluan murid</Link>}
+        {live?<button className={btn} type="button" onClick={student.onMap}><ArrowLeft aria-hidden="true" className="size-4"/> Kembali ke peta</button>:<Link className={btn} to="/admin/content-studio"><ArrowLeft aria-hidden="true" className="size-4" /> Admin Studio</Link>}
+        {!live&&(testFlow?<Link className={btn} to={"?misi="+topic.id}>Keluar ujian laluan murid</Link>:<Link className={btn} to={"?misi="+topic.id+"&ujian-murid=1"}>Uji laluan murid</Link>)}
         {!testFlow&&<button type="button" className={btn} onClick={downloadDraft}><ClipboardList aria-hidden="true" className="size-4" /> Muat turun nota &amp; skema</button>}
       </div>
       <header className="rounded-3xl bg-[#163E2C] p-5 text-white sm:p-7">
-        <p className="text-xs font-bold uppercase tracking-wide text-[#FFE6AA]">Matematik Tahun 1 · Bab 2 · Draf semakan</p>
+        <p className="text-xs font-bold uppercase tracking-wide text-[#FFE6AA]">Matematik Tahun 1 · Bab 2{!live&&" · Draf semakan"}</p>
         <h1 className="mt-1 font-heading text-3xl font-extrabold">Tambah dan Tolak</h1>
-        <p className="mt-2 text-sm text-[#DFEDE2]">12 subtopik · 5 soalan teras dan 5 bonus setiap subtopik. Tiada rekod murid atau ganjaran sebenar ditulis.</p>
+        {!live&&<p className="mt-2 text-sm text-[#DFEDE2]">12 subtopik · 5 soalan teras dan 5 bonus setiap subtopik. Tiada rekod murid atau ganjaran sebenar ditulis.</p>}
       </header>
       {!testFlow&&<StudyQuestLedaReview topics={ADD_SUB_CHAPTER} tracks={ADD_SUB_LEDA_AUDIO} initialOpen={params.get("semak-audio")==="1"}/>}
-      {testFlow&&<p className="rounded-xl bg-[#FFF1CA] p-3 text-sm font-bold">Ujian laluan murid. Tiada kemajuan atau ganjaran sebenar disimpan.</p>}
-      <div className="grid gap-4 lg:grid-cols-[15rem_minmax(0,1fr)]">
-        <aside className={surface+" h-fit p-4"}>
+      {testFlow&&!live&&<p className="rounded-xl bg-[#FFF1CA] p-3 text-sm font-bold">Ujian laluan murid. Tiada kemajuan atau ganjaran sebenar disimpan.</p>}
+      <div className={live?"mx-auto max-w-3xl":"grid gap-4 lg:grid-cols-[15rem_minmax(0,1fr)]"}>
+        {!live&&<aside className={surface+" h-fit p-4"}>
           <label htmlFor="add-subtopic" className="text-sm font-bold">Pilih subtopik</label>
           <select id="add-subtopic" className="mt-2 min-h-11 w-full rounded-lg border border-[#BDD5C5] p-2 text-sm" value={topic.id} onChange={e=>start(e.target.value)}>
             {ADD_SUB_CHAPTER.map((item,n)=><option key={item.id} value={item.id}>{n+1}. {item.title}</option>)}
@@ -326,7 +371,7 @@ function AddSubPreviewContent() {
           </div>}
           <ol className="mt-4 hidden space-y-1 lg:block">{ADD_SUB_CHAPTER.map((item,n)=><li key={item.id}><button type="button" aria-current={topic.id===item.id?"step":undefined}
             onClick={()=>start(item.id)} className={btn+" w-full justify-start text-left "+(topic.id===item.id?"!bg-[#E1F0E3]":"")}>{n+1}. {item.title}</button></li>)}</ol>
-        </aside>
+        </aside>}
         <section className={surface+" min-w-0 space-y-4 p-4 sm:p-6"}>
           <div><p className="text-xs font-bold uppercase tracking-wider text-[#4F715F]">Misi {i+1} · {topic.place}</p>
             <h2 className="mt-1 font-heading text-2xl font-black">{topic.title}</h2></div>
@@ -334,9 +379,9 @@ function AddSubPreviewContent() {
           <div className="flex flex-wrap items-center gap-2 text-sm">
             <button type="button" className={btn} aria-pressed={autoLeda}
               onClick={()=>{window.speechSynthesis?.cancel();setAutoLeda(v=>!v);}}>
-              Audio Leda automatik: {autoLeda?"Hidup":"Mati"}
+              {live?"Suara Suku":"Audio Leda automatik"}: {autoLeda?"Hidup":"Mati"}
             </button>
-            <span className="text-[#42604E]">{audioCount} bacaan nota dan latihan.</span>
+            {!live&&<span className="text-[#42604E]">{audioCount} bacaan nota dan latihan.</span>}
           </div>
           {ledaClip?<><StudyQuestLedaNotePlayer key={ledaClip.url} clip={ledaClip} label={mainEnding?"Misi Berjaya":"Sapaan dan misi"} auto={autoLeda&&readyForStory}/>
             <details className="text-sm"><summary className="cursor-pointer font-bold">Lihat skrip bacaan</summary><p>{ledaClip.script}</p></details></>:noteClip?
@@ -346,6 +391,7 @@ function AddSubPreviewContent() {
               event.currentTarget.closest("main")?.querySelectorAll("audio[data-leda-review-player]").forEach(player=>player.pause());
               if(stage===3)setMemoryAudio(true);readNote(script,setAudioMessage);
             }}><Volume2 aria-hidden="true" className="size-4" /> Dengar bacaan peranti</button>}
+          {saveError&&<p className="text-sm font-bold text-amber-900" role="alert">{saveError}</p>}
           {audioMessage&&<p role="status" className="text-sm">{audioMessage}</p>}
           {!testFlow&&ledaSample&&<div className="space-y-1 rounded-2xl border border-[#C5DCC8] bg-[#EDF5ED] p-3" data-leda-nisa-sample="">
             <p className="text-sm font-bold">{mainEnding?"Penutup":"Sapaan"} Leda · contoh sebutan nama Nisa</p>
@@ -386,9 +432,9 @@ function AddSubPreviewContent() {
             visual={memory.visual===memory.given?null:<Visual visual={memory.visual}/>}/>}
           {stage===4&&(!complete?<div>
             <p className="mb-2 text-sm font-bold">{bonus?"Bonus pilihan":"Soalan teras"} {quiz+1}/5</p>
-            <Question key={topic.id+"-"+bonus+"-"+quiz} question={activeQ} topicId={topic.id} narrationSlot={activeQuestionSlot} autoLeda={autoLeda} onCorrect={()=>setCorrect(true)}/>
-            <button type="button" disabled={!correct} className={strong+" mt-2"} onClick={()=>{setCorrect(false);if(quiz===4)setComplete(true);else setQuiz(n=>n+1);}}>
-              {quiz===4?"Selesaikan":"Soalan seterusnya"}<ArrowRight aria-hidden="true" className="size-4" /></button>
+            <Question key={topic.id+"-"+bonus+"-"+quiz} question={activeQ} topicId={topic.id} narrationSlot={activeQuestionSlot} autoLeda={autoLeda} onCorrect={choice=>{setPicked(choice);setCorrect(true);}}/>
+            <button type="button" disabled={!correct||busy} className={strong+" mt-2"} onClick={nextQuestion}>
+              {busy?"Menyimpan…":quiz===4?"Selesaikan":"Soalan seterusnya"}<ArrowRight aria-hidden="true" className="size-4" /></button>
           </div>:<article className="overflow-hidden rounded-3xl border border-[#D4E7D6] bg-[#E7F5E7]">
             {!bonus&&<StoryArt media={art} alt={story.closingAlt} closing onReady={()=>setLoadedArt(topic.id+":closing")}/>}
             <div className="space-y-3 p-4 sm:p-6">
@@ -404,10 +450,11 @@ function AddSubPreviewContent() {
                 <p className="leading-snug">{praise.learning}</p>
               </div>
             </section>}
+            {live&&reward&&<SubtopicRewardNotice audioEnabled={false} reward={reward}/>}
             {!bonus&&topic.extension&&<p className="text-sm">{topic.extension}</p>}
             <div className="flex flex-wrap gap-2">
-              {!bonus&&<button type="button" className={btn} onClick={()=>{setBonus(true);setComplete(false);setQuiz(0);}}>Cuba Bonus</button>}
-              {i+1<ADD_SUB_CHAPTER.length&&<button type="button" className={strong} onClick={()=>start(ADD_SUB_CHAPTER[i+1].id)}>Subtopik seterusnya</button>}
+              {!bonus&&!bonusClaimed&&<button type="button" className={btn} onClick={()=>{setAnswers([]);setPicked("");setCorrect(false);setBonus(true);setComplete(false);setQuiz(0);}}>Cuba Bonus</button>}
+              {live?<button type="button" className={strong} onClick={student.onMap}>Kembali ke peta</button>:i+1<ADD_SUB_CHAPTER.length&&<button type="button" className={strong} onClick={()=>start(ADD_SUB_CHAPTER[i+1].id)}>Subtopik seterusnya</button>}
             </div>
             </div>
           </article>)}
@@ -426,12 +473,12 @@ function AddSubPreviewContent() {
           </details>}
         </section>
       </div>
-      <footer className="flex flex-wrap gap-4 text-sm text-[#4F715F]">
+      {!live&&<footer className="flex flex-wrap gap-4 text-sm text-[#4F715F]">
         <BookOpen aria-hidden="true" className="size-5" />
         <a href={ADD_SUB_SOURCES.textbook} className="underline" target="_blank" rel="noreferrer">Buku teks Jilid 1</a>
         <a href={ADD_SUB_SOURCES.dskp} className="underline" target="_blank" rel="noreferrer">DSKP</a>
         <a href={ADD_SUB_SOURCES.alignment} className="underline" target="_blank" rel="noreferrer">Penjajaran Edisi 3</a>
-      </footer>
+      </footer>}
     </div>
   </main>;
 }
