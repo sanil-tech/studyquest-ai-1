@@ -4,7 +4,9 @@ import { ADD_SUB_NOTE_LEDA, noteLedaClip } from "@/data/kssr/tambahTolakLedaHent
 import StudyQuestLedaReview,{onLedaReviewPlay} from "@/components/StudyQuestLedaReview.jsx";
 import {ADD_SUB_LEDA_AUDIO} from "@/data/kssr/tambahTolakLedaAudio.mjs";
 import {tolakLagiLedaSample} from "@/data/kssr/tambahTolakLedaPreview.mjs";
-import {sukuGreeting} from "@/lib/sukuMissionCopy.mjs";
+import StudyQuestPersonalOpening from "@/components/StudyQuestPersonalOpening.jsx";
+import {ledaReadText} from "@/data/kssr/tambahTolakLedaPlan.mjs";
+import {cleanMissionNickname,sukuGreeting,sukuMissionChallenge} from "@/lib/sukuMissionCopy.mjs";
 import React, { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronDown, ClipboardList, Volume2, VolumeX } from "lucide-react";
@@ -330,8 +332,13 @@ function AddSubPreviewContent({student}) {
   const practiceDemo=stage===2?buildPracticeDemo(topic.practice,topic.id):null;
   const activeQ=(bonus?topic.bonus:topic.core)[quiz];
   const mainEnding=stage===4&&complete&&!bonus;
-  const praise=mainEnding?buildMissionPraise(topic.id,sampleNickname):null;
-  const openingGreeting=sukuGreeting(sampleNickname);
+  const praise=mainEnding?buildMissionPraise(topic.id,live?student.nickname:sampleNickname):null;
+  const nickname=live?student.nickname:sampleNickname;
+  const openingGreeting=sukuGreeting(nickname);
+  const openingChallenge=sukuMissionChallenge(story.challenge,nickname);
+  const personalOpening=cleanMissionNickname(nickname)
+    ? [openingGreeting,ledaReadText(story.opening),sukuMissionChallenge(ledaReadText(story.challenge),nickname)].join(" ")
+    : "";
   const ledaPart=stage===0?"opening":mainEnding?"closing":null;
   const ledaClip=ledaPart?ADD_SUB_LEDA_AUDIO[topic.id]?.[ledaPart]:null;
   const artKey=topic.id+":"+ledaPart;
@@ -343,7 +350,7 @@ function AddSubPreviewContent({student}) {
 
   const ledaSample=tolakLagiLedaSample(topic.id,sampleNickname,ledaPart);
   const closingSpeech=praise?[story.closing,praise.greeting,praise.achievement,"Hari ini kamu belajar:",praise.learning].join(" "):story.closing;
-  const script=stage===0?openingGreeting+" "+story.opening+" "+story.challenge:stage===1?(example===0?story.bridge+" ":"")+row.say:stage===2?topic.practice.stem:stage===3?(flip?memory.back:memory.front):complete?(bonus?"Laluan bonus selesai.":closingSpeech):activeQ.stem;
+  const script=stage===0?openingGreeting+" "+story.opening+" "+openingChallenge:stage===1?(example===0?story.bridge+" ":"")+row.say:stage===2?topic.practice.stem:stage===3?(flip?memory.back:memory.front):complete?(bonus?"Laluan bonus selesai.":closingSpeech):activeQ.stem;
   const project=ADD_SUB_PROJECTS.find(p=>p.after===topic.id);
   const i=ADD_SUB_CHAPTER.indexOf(topic);
 
@@ -393,7 +400,9 @@ function AddSubPreviewContent({student}) {
             </button>
             <span className="text-[#42604E]">{audioCount} bacaan nota dan latihan.</span>
           </div>}
-          {ledaClip?<><StudyQuestLedaNotePlayer key={ledaClip.url} pupil={testFlow} enabled={autoLeda} ready={readyForStory} repeat={false} clip={ledaClip} label={mainEnding?"Misi Berjaya":"Sapaan dan misi"} auto={autoLeda&&readyForStory}/>
+          {ledaClip?<>{testFlow&&stage===0&&personalOpening
+            ? <StudyQuestPersonalOpening key={ledaClip.url+":"+nickname+":"+autoLeda} clip={ledaClip} script={personalOpening} enabled={autoLeda} ready={readyForStory}/>
+            : <StudyQuestLedaNotePlayer key={ledaClip.url} pupil={testFlow} enabled={autoLeda} ready={readyForStory} repeat={false} clip={ledaClip} label={mainEnding?"Misi Berjaya":"Sapaan dan misi"} auto={autoLeda&&readyForStory}/>}
             {!testFlow&&<details className="text-sm"><summary className="cursor-pointer font-bold">Lihat skrip bacaan</summary><p>{ledaClip.script}</p></details>}</>:noteClip?
             <StudyQuestLedaNotePlayer key={noteClip.url} pupil={testFlow} enabled={autoLeda} clip={noteClip} label={stage===1?"Penerangan Teroka":flip?"Jawapan Kad Ingat":"Soalan Kad Ingat"} auto={autoLeda}/>:
             (testFlow||noteLedaClip(topic.id,activeQuestionSlot))?null:
@@ -421,7 +430,7 @@ function AddSubPreviewContent({student}) {
               <p className="max-w-[57ch] text-base leading-relaxed sm:text-lg">{story.opening}</p>
               <div className="flex items-center gap-3 rounded-2xl bg-white px-3 py-3 text-[#174E37] shadow-sm">
                 <img className="size-12 shrink-0 rounded-xl object-cover" src={suku} alt=""/>
-                <div><p className="text-sm font-black">Suku Penyu</p><p className="font-bold leading-snug">{story.challenge}</p></div>
+                <div><p className="text-sm font-black">Suku Penyu</p><p className="font-bold leading-snug" data-suku-mission-invitation="">{openingChallenge}</p></div>
               </div>
             </div>
           </article>}

@@ -14,3 +14,23 @@ test("all chapter missions celebrate an actual story outcome and a specific skil
   assert.equal(buildMissionPraise("tolak-lagi").greeting,"Syabas!");
   assert.equal(buildMissionPraise("tiada","Nisa"),null);
 });
+
+import {sukuGreeting,sukuMissionChallenge,localMalayMissionVoice} from "../src/lib/sukuMissionCopy.mjs";
+import {ADD_SUB_STORIES} from "../src/data/kssr/tambahTolakCeritaTahun1.mjs";
+test("each opening addresses the same pupil in greeting and invitation",()=>{
+  for(const {id} of ADD_SUB_CHAPTER){
+    const original=ADD_SUB_STORIES[id].challenge;
+    assert.equal(sukuGreeting(" Aisyah "),"Hai, Aisyah! Apa khabar?");
+    assert.equal(sukuMissionChallenge(original," Aisyah "),"Aisyah, jom bantu Suku! "+original);
+    assert.equal(sukuMissionChallenge(original," "),original);
+  }
+});
+test("spoken pupil names may only use a local Malay voice, preferring Malaysia",()=>{
+  const malaysia={lang:"ms-MY",localService:true};
+  const malay={lang:"ms",localService:true};
+  const remote={lang:"ms-MY",localService:false};
+  const indonesian={lang:"id-ID",localService:true};
+  assert.equal(localMalayMissionVoice([remote,indonesian,malay,malaysia]),malaysia);
+  assert.equal(localMalayMissionVoice([remote,indonesian,malay]),malay);
+  assert.equal(localMalayMissionVoice([remote,indonesian]),undefined);
+});

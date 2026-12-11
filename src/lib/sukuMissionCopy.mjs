@@ -39,3 +39,15 @@ export const NUMBER_MISSION_ACHIEVEMENT=Object.freeze({
   combine:"Kamu cuba cara berlainan untuk menyusun enam snek.",
   compare:"Kamu padankan rambutan dan jumpa tiga rambutan Aina tanpa pasangan.",
 });
+
+export function sukuMissionChallenge(challenge,nickname){
+  const name=cleanMissionNickname(nickname);
+  return name&&challenge?name+", jom bantu Suku! "+challenge:challenge;
+}
+
+export function localMalayMissionVoice(voices=[]){
+  const local=voices.filter(v=>v.localService===true);
+  const locale=v=>String(v.lang||"").toLowerCase().replaceAll("_","-");
+  return local.find(v=>locale(v)==="ms-my")
+    ?? local.find(v=>locale(v)==="ms"||locale(v).startsWith("ms-"));
+}
