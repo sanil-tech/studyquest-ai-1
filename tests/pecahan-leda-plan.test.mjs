@@ -35,5 +35,5 @@ test("the fixed server manifest matches every reviewed script and is restricted 
  const page=readFileSync(new URL("../src/pages/AdminPecahanPreview.jsx",import.meta.url),"utf8");
  assert.match(page,/clipForStep=\{clipForStep\}/);
  assert.match(page,/<StageNarration slot="opening" story\/>/);
- assert.match(page,/<StageNarration slot="closing" story onEnded=\{onCelebrate\}\/>/);
+ assert.match(page,/<StageNarration slot="closing" story onEnded=\{onCelebrate\} fallback=/);
 });
