@@ -1,4 +1,4 @@
-import {access, mkdir, readFile, rename, writeFile} from "node:fs/promises";
+import {mkdir, readFile, rename, writeFile} from "node:fs/promises";
 import {createHash} from "node:crypto";
 import {spawnSync} from "node:child_process";
 import {resolve,join} from "node:path";

@@ -30,3 +30,6 @@ dist-ssr
 .env
 .vite
 base44/.app.jsonc
+
+# Unpublished recordings stay outside source control until reviewed.
+/pecahan-leda-draf/

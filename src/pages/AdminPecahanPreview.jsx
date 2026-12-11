@@ -2,6 +2,7 @@ import React,{useId,useMemo,useRef,useState} from "react";
 import {Link,useSearchParams} from "react-router-dom";
 import {ArrowLeft,ArrowRight,Compass,Flag} from "lucide-react";
 import {FRAC_CHAPTER,FRAC_SOURCES,FRAC_STOPS,figureTitle,fracNames,lessonLocation,sceneReading,square} from "@/data/kssr/pecahanTahun1.mjs";
+import {PECAHAN_LEDA_GROUPS,pecahanLedaPlan} from "@/data/kssr/pecahanLedaPlan.mjs";
 import portrait from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
 import toastRaster from "@/assets/images/pecahan-roti-bakar.webp";
 import picnicKuih from "@/assets/images/pecahan-babak-kuih-seri-muka.webp";
@@ -19,7 +20,6 @@ import {previewMissionAward} from "@/lib/missionClosingFlow.mjs";
 
 const marks=["A","B","C"];
 
-const fractionSpoken=(s)=>s.replace(/\b([123])\/([24])\b/g,(m)=>fracNames[m]?.toLowerCase()??m);
 export function parts(v){
  const wide=["strip","tray","beds"].includes(v.form), l=wide?22:60,r=240-l,t=16,b=136,c=120,y=76;
  if(v.form==="round"){
@@ -276,18 +276,22 @@ function LessonPreview({lesson,test,stage,go,advance,done,bonus,onDone,onBonus,b
 function answerTitle(value){return fracNames[value]?value+" · "+fracNames[value]:value;}
 function ScriptReview({lesson}){
  if(lesson.optional)return null;
- const s=sceneReading(lesson);
+ const plan=pecahanLedaPlan.filter(row=>row.mission===lesson.id);
  return <details className="fp-review">
   <summary>Semakan skrip dan skema jawapan</summary>
   <div>
    <p>Rujukan: Buku teks Jilid 2, muka surat {lesson.pages}. SP {lesson.sp}. Kod ini untuk penyemak sahaja.</p>
-   <h3>Skrip sumber Leda · Belum dijana</h3>
-   <ul><li><strong>Pembuka: </strong>{[s.greet,s.story,s.challenge].map(fractionSpoken).join(" ")}</li>
-    {lesson.teach.map(t=><li key={t.title}><strong>{t.title}: </strong>{t.steps.map(f=>fractionSpoken(f.say)).join(" ")}</li>)}
-    <li><strong>Cuba: </strong>{[lesson.practice.startPrompt,lesson.practice.startExplain,lesson.practice.prompt,lesson.practice.explain].filter(Boolean).map(fractionSpoken).join(" ")}</li>
-    <li><strong>Kad Ingat: </strong>{lesson.cards.map(c=>fractionSpoken(c.prompt)).join(" ")}</li>
-    <li><strong>Penutup: </strong>{[s.closing,s.result,s.skill].map(fractionSpoken).join(" ")}</li></ul>
-   {["core","bonus"].map(k=><section key={k}><h3>{k==="core"?"Lima soalan teras":"Lima soalan bonus"}</h3><ol>{lesson[k].map((q,i)=><li key={i}><strong>{q.prompt}</strong><br/>Jawapan: {answerTitle(q.answer)}.<br/>Skrip: {fractionSpoken(q.prompt)}<br/>Petunjuk: {fractionSpoken(q.hint)}<br/>Maklum balas: {fractionSpoken(q.feedback)}</li>)}</ol></section>)}
+   <h3>Skrip Leda · Bahasa Melayu Malaysia</h3>
+   <p>{plan.length} bacaan disediakan untuk penjanaan. Skrip tidak mengandungi nama murid. Audio belum tersedia.</p>
+   {PECAHAN_LEDA_GROUPS.map(group=><details key={group} className="fp-voice-review">
+    <summary>{group} · {plan.filter(r=>r.group===group).length} bacaan</summary>
+    <ol>{plan.filter(r=>r.group===group).map(row=><li key={row.id}><strong>{row.label}:</strong> {row.script}</li>)}</ol>
+   </details>)}
+   <details className="fp-voice-review"><summary>Skema jawapan</summary>
+    {[["core","Soalan teras"],["bonus","Soalan bonus"]].map(([key,label])=><section key={key}><h3>{label}</h3>
+     <ol>{lesson[key].map((q,i)=><li key={i}>{q.prompt}<br/><strong>Jawapan: {answerTitle(q.answer)}.</strong></li>)}</ol>
+    </section>)}
+   </details>
   </div>
  </details>;
 }

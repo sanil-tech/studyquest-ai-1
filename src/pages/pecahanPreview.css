@@ -90,3 +90,5 @@
 @media(max-width:570px){
  .fp-page figure:has(.fp-demo-steady) [aria-live=polite]>p:first-child{min-height:4.2em}
 }
+.fp-voice-review{margin-top:7px;padding:7px 0;border-top:1px solid #e2ece0}
+.fp-voice-review>summary{min-height:32px;padding:4px 0}
