@@ -28,3 +28,10 @@ Status: standard bagi binaan subtopik akan datang. Draf rujukan telah diuji dala
 - Sahkan lima syiling, baki akhir, destinasi bintang, bar peneman, dan butang pengembaraan.
 - Cuba layar kecil, pilihan kurangkan pergerakan dan penutupan kad sebelum animasi habis.
 - Sahkan misi terakhir, ulang kaji, bonus dan tiada ganjaran pendua.
+
+## Liputan penyelarasan
+
+- Nombor hingga 100: 14 misi (10 laluan disemak dan 4 laluan asal). Kuiz PBD akhir kekal berasingan.
+- Tambah dan Tolak: 12 misi yang mempunyai versi terbitan.
+- Pecahan kekal dalam draf dan bukan sebahagian daripada pelancaran ini.
+- Jika tiada klip penutup yang sah, atau suara dimatikan/disekat, paparkan butang Lihat sambutan selepas kad penutup tersedia. Jangan buka sambutan ketika suara Suku masih bermain.
