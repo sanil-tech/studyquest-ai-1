@@ -1,3 +1,5 @@
+import {TOLAK_LAGI_OPENING_COPY} from "./tambahTolakLedaAudio.mjs";
+
 /** Story illustrations match the named objects and labels. The exact Teroka boards remain separate. */
 export const ADD_SUB_STORIES = {
   "kenali-tambah": {
@@ -65,8 +67,7 @@ export const ADD_SUB_STORIES = {
   },
   "tolak-lagi": {
     "title": "Reben untuk Hiasan",
-    "opening": "Aina sedang menghias kelas. Dia perlukan 7 jalur reben. Suku ada 42 jalur, tetapi hanya 2 jalur di luar ikat. Itu tidak cukup untuk Aina.",
-    "challenge": "Bantu Suku buka satu ikat dan kira berapa jalur yang tinggal selepas Aina ambil bahagiannya.",
+    ...TOLAK_LAGI_OPENING_COPY,
     "closing": "Aina dapat tujuh jalur reben. Suku simpan baki dalam kotak berlabel 35. Kelas nampak ceria dengan hiasan mereka!",
     "bridge": "Kita lihat apa yang berlaku apabila satu ikat dibuka.",
     "openingAlt": "Empat ikat reben bertanda 10 dan dua jalur reben longgar di atas meja Aina dan Suku.",

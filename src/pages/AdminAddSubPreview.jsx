@@ -358,7 +358,8 @@ function AddSubPreviewContent({student}) {
   const praise=mainEnding?buildMissionPraise(topic.id,live?student.nickname:sampleNickname):null;
   const nickname=live?student.nickname:sampleNickname;
   const openingGreeting=sukuGreeting(nickname);
-  const openingChallenge=sukuMissionChallenge(story.challenge,nickname);
+  // Keep the pupil's name in the greeting; the read-along invitation must match the recording.
+  const openingChallenge=story.exactOpeningReadAlong?story.challenge:sukuMissionChallenge(story.challenge,nickname);
   const ledaPart=stage===0?"opening":mainEnding?"closing":null;
   const ledaClip=ledaPart?ADD_SUB_LEDA_AUDIO[topic.id]?.[ledaPart]:null;
   const artKey=topic.id+":"+ledaPart;

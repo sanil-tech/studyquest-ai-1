@@ -19,7 +19,6 @@ export function ledaReadText(text) {
 const openingOverrides={
   "tambah-lagi":"Suku ada dua puluh tujuh biji benih: dua paket penuh, dengan sepuluh biji dalam setiap paket, dan tujuh biji longgar. Aina bawa lapan biji lagi. Bantu Suku isi satu paket baharu dengan sepuluh biji. Berapa biji benih semuanya?",
   "kenali-tolak":"Suku sediakan tujuh biskut di pondok rehat. Adam mahu ambil tiga untuk rakannya. Bantu Suku kira berapa biskut yang tinggal.",
-  "tolak-lagi":"Aina perlukan tujuh jalur reben untuk menghias kelas. Kotak Suku ada empat puluh dua jalur: empat ikat dan dua jalur longgar. Setiap ikat ada sepuluh jalur. Dua jalur longgar belum cukup. Bantu Suku buka satu ikat, beri tujuh jalur kepada Aina dan kira baki.",
 };
 // Reusable tracks are public audio; do not accept a pupil name here.
 export function buildAddSubLedaMissionScript(topic,part){

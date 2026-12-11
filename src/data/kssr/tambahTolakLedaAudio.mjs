@@ -1,4 +1,10 @@
 // Prerecorded Leda QA audio. Captions are the exact synthesis inputs, without pupil identity.
+export const TOLAK_LAGI_OPENING_COPY = Object.freeze({
+  opening: "Aina perlukan tujuh jalur reben untuk menghias kelas. Kotak Suku ada empat puluh dua jalur: empat ikat dan dua jalur longgar. Setiap ikat ada sepuluh jalur. Dua jalur longgar belum cukup.",
+  challenge: "Bantu Suku buka satu ikat, beri tujuh jalur kepada Aina dan kira baki.",
+  exactOpeningReadAlong: true,
+});
+
 export const ADD_SUB_LEDA_AUDIO=Object.freeze({
   "kenali-tambah": {
     "opening": {
@@ -72,7 +78,7 @@ export const ADD_SUB_LEDA_AUDIO=Object.freeze({
   },
   "tolak-lagi": {
     "opening": {
-      "script": "Hai! Apa khabar? Aina perlukan tujuh jalur reben untuk menghias kelas. Kotak Suku ada empat puluh dua jalur: empat ikat dan dua jalur longgar. Setiap ikat ada sepuluh jalur. Dua jalur longgar belum cukup. Bantu Suku buka satu ikat, beri tujuh jalur kepada Aina dan kira baki.",
+      "script": "Hai! Apa khabar? " + TOLAK_LAGI_OPENING_COPY.opening + " " + TOLAK_LAGI_OPENING_COPY.challenge,
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5af26256d6f6469244f7832486a19cf6_speech_f92c8863.audio"
     },
     "closing": {
