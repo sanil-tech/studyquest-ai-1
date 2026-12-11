@@ -1,3 +1,4 @@
+import {reviewedAddSubMission,verifiedAddSubMarker} from "../../shared/reviewedAddSubRelease.mjs";
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.40';
 import { isAdminOrTeacher } from '../../shared/authGuard.ts';
 import { NUMBER_PRODUCTION_TOPIC, readReviewedNumberRelease, reviewedNumberMissionForLesson } from '../../shared/reviewedNumberRelease.mjs';
@@ -184,15 +185,18 @@ Deno.serve(async (req) => {
       : null;
     // Fetch the reviewed lesson's indispensable story block before the optional parallel reads.
     // A transient error must not look like an empty lesson and render another subtopic.
-    const reviewedBlocks = reviewedMission
+    const addSubMission=!isPreviewParam&&publishedVersion.status==="published"?reviewedAddSubMission(lesson):null;
+    const reviewedBlocks = reviewedMission||addSubMission
       ? await readRequiredReviewedBlocks(
           () => db.entities.LessonBlock.filter({ lesson_version_id: versionId, status: "published" }),
           (block: any) => block.lesson_version_id === versionId && block.status === "published"
             && block.block_type === "STORY_HOOK"
-            && readReviewedNumberRelease(block.payload, { title: lesson.topic_name, sp: lesson.sp_code })?.mission === reviewedMission,
+            && (addSubMission
+              ?verifiedAddSubMarker(lesson,block.payload)===addSubMission
+              :readReviewedNumberRelease(block.payload, { title: lesson.topic_name, sp: lesson.sp_code })?.mission === reviewedMission),
         )
       : null;
-    if (reviewedMission && !reviewedBlocks) {
+    if ((reviewedMission||addSubMission) && !reviewedBlocks) {
       return Response.json({
         success: false,
         error: "Pengembaraan ini belum dapat dimuatkan. Sila cuba lagi.",

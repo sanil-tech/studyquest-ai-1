@@ -1,3 +1,4 @@
+import {readRequiredReviewedBlocks} from "../../shared/readRequiredReviewedBlocks.mjs";
 import { createClientFromRequest } from "npm:@base44/sdk@0.8.65";
 import { verifyChildSessionToken } from "../../shared/authGuard.ts";
 import { verifiedAddSubMarker, validAddSubAnswers, readAddSubCheckpoint, validateAddSubCheckpoint } from "../../shared/reviewedAddSubRelease.mjs";
@@ -24,9 +25,12 @@ Deno.serve(async request=>{
    !["1","tahun 1"].includes(normalize(user.school_year||user.year_level||user.form_level))||
    user.account_locked||["inactive","suspended","disabled"].includes(normalize(user.status)))return response({success:false},403);
   if(!version||version.status!=="published"||normalize(version.year_level)!=="tahun 1")return response({success:false},404);
-  const [lesson,blocks]=await Promise.all([db.Lesson.get(version.lesson_id).catch(()=>null),db.LessonBlock.filter({lesson_version_id:version.id,block_type:"STORY_HOOK",status:"published"})]);
-  const mission=blocks.length===1?verifiedAddSubMarker(lesson,blocks[0]?.payload):null;
-  if(!mission||lesson.content_status!=="published"||lesson.published_version_id!==version.id||version.sp_code!==lesson.sp_code)return response({success:false},404);
+  const lesson=await db.Lesson.get(version.lesson_id).catch(()=>null);
+  if(!lesson||lesson.content_status!=="published"||lesson.published_version_id!==version.id||version.sp_code!==lesson.sp_code)return response({success:false},404);
+  const blocks=await readRequiredReviewedBlocks(()=>db.LessonBlock.filter({lesson_version_id:version.id,block_type:"STORY_HOOK",status:"published"}),
+    (block:any)=>block.lesson_version_id===version.id&&block.status==="published"&&verifiedAddSubMarker(lesson,block.payload));
+  const mission=blocks?.length===1?verifiedAddSubMarker(lesson,blocks[0]?.payload):null;
+  if(!mission)return response({success:false,error:"Pengembaraan belum dapat dimuatkan. Cuba lagi."},503);
   const find=()=>db.LessonProgress.filter({student_id:session.sub,lesson_id:lesson.id});
   if(input.mode==="read"){
    const rows=await find();
