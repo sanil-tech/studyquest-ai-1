@@ -1,0 +1,16 @@
+{
+  "name": "PecahanLedaDraftClip",
+  "type": "object",
+  "description": "Static teacher-review recordings for the Pecahan draft. Never reads student profiles.",
+  "properties": {
+    "revision": {"type": "string"},
+    "clip_key": {"type": "string"},
+    "script": {"type": "string"},
+    "voice": {"type": "string", "enum": ["leda"]},
+    "locale": {"type": "string", "enum": ["ms-MY"]},
+    "url": {"type": "string"},
+    "model": {"type": "string"}
+  },
+  "required": ["revision","clip_key","script","voice","locale","url","model"],
+  "rls": {"read": {"user_condition": {"role": "admin"}}, "create": false, "update": false, "delete": false}
+}
