@@ -7,7 +7,7 @@ import { ADD_SUB_MEMORY_CARDS } from "../src/data/kssr/tambahTolakKadIngat.mjs";
 import { ADD_SUB_STORIES } from "../src/data/kssr/tambahTolakCeritaTahun1.mjs";
 test("all twelve admin-preview pages render their own Misi and five stops",async()=>{
   const b=await build({
-    stdin:{contents:'import React from "react"; import {renderToString} from "react-dom/server"; import { StaticRouter } from "react-router-dom/server.js"; import Page from "./src/pages/AdminAddSubPreview.jsx"; import Carry from "./src/components/StudyQuestCarryColumn.jsx"; import Borrow from "./src/components/StudyQuestBorrowColumn.jsx"; import Ribbon from "./src/components/StudyQuestRibbonRecall.jsx"; export const renderRibbon=(kind,values)=>renderToString(React.createElement(Ribbon,{kind,values})); export const renderBorrow=column=>renderToString(React.createElement(Borrow,{column})); export const renderCarry=column=>renderToString(React.createElement(Carry,{column})); export const render=path=>renderToString(React.createElement(StaticRouter,{location:path},React.createElement(Page)));',resolveDir:process.cwd()},
+    stdin:{contents:'import React from "react"; import {renderToString} from "react-dom/server"; import { StaticRouter } from "react-router-dom/server.js"; import Page from "./src/pages/AdminAddSubPreview.jsx"; import Carry from "./src/components/StudyQuestCarryColumn.jsx"; import Borrow from "./src/components/StudyQuestBorrowColumn.jsx"; import Ribbon from "./src/components/StudyQuestRibbonRecall.jsx"; import Diagram from "./src/components/StudyQuestQuestionDiagram.jsx"; export const renderDiagram=(diagram,answer,answerKind)=>renderToString(React.createElement(Diagram,{diagram,confirmedAnswer:answer,answerKind})); export const renderRibbon=(kind,values)=>renderToString(React.createElement(Ribbon,{kind,values})); export const renderBorrow=column=>renderToString(React.createElement(Borrow,{column})); export const renderCarry=column=>renderToString(React.createElement(Carry,{column})); export const render=path=>renderToString(React.createElement(StaticRouter,{location:path},React.createElement(Page)));',resolveDir:process.cwd()},
     bundle:true,write:false,platform:"node",format:"cjs",jsx:"automatic",loader:{".jpg":"dataurl",".css":"empty"},
     alias:{"@/data":"./src/data","@/assets":"./src/assets","@/components":"./src/components"},logLevel:"silent",
   });
@@ -84,6 +84,16 @@ test("all twelve admin-preview pages render their own Misi and five stops",async
   assert.ok(equal.includes("Pilih satu tanda.")&&equal.includes("Tanda sama dengan"));
   const normal=mod.exports.render("/admin/content-studio/tambah-dan-tolak?misi=kenali-tambah&hentian=pengukuhan&soalan=5");
   assert.ok(normal.includes('data-choice-size="number"')&&normal.includes("Pilih satu nombor."));
+  const operation={kind:"panels",operator:"□",panels:[{label:"Boneka Aina",n:6,icon:"🧸"},{label:"Diberi kepada Aina",n:2,icon:"🧸"}]};
+  const operationBlank=mod.exports.renderDiagram(operation,undefined,"operation");
+  assert.ok(operationBlank.includes('data-answer-target="operation" data-filled="false"')&&!operationBlank.includes("Tambah"));
+  for(const word of ["Tambah","Tolak","Tiada perubahan"]){
+    const solved=mod.exports.renderDiagram(operation,word,"operation");
+    assert.ok(solved.includes('data-answer-target="operation" data-filled="true"')&&solved.includes("Operasi dipilih: "+word));
+    assert.ok(solved.includes("sq-operation-value min-h-12 w-max")&&!solved.includes("size-12 text-[2rem]"));
+  }
+  const regularSymbol=mod.exports.renderDiagram(operation,"+","symbol");
+  assert.ok(regularSymbol.includes('data-answer-target="symbol" data-filled="true"'));
   const word=mod.exports.render("/admin/content-studio/tambah-dan-tolak?misi=cerita-tambah-tolak&hentian=cuba");
   assert.ok(word.includes('data-choice-size="text"'));
   for(const lesson of ADD_SUB_CHAPTER){

@@ -1,4 +1,5 @@
 import React from "react";
+import "./studyQuestQuestionDiagram.css";
 import StudyQuestBundle from "@/components/StudyQuestBundle.jsx";
 
 function ObjectToken({icon}){
@@ -28,12 +29,14 @@ const names={"+":"tambah","−":"tolak","=":"sama dengan"};
 function AnswerTarget({kind,answer}){
   const filled=answer!==undefined;
   const symbol=kind==="symbol";
+  const operation=kind==="operation";
   const value=filled?answer:"?";
-  const label=filled?(symbol?"Tanda diisi: "+(names[value]??value):"Nombor diisi: "+value):(symbol?"Kotak tanda belum diisi":"Kotak nombor belum diisi");
+  const label=operation?(filled?"Operasi dipilih: "+value:"Operasi belum dipilih"):filled?(symbol?"Tanda diisi: "+(names[value]??value):"Nombor diisi: "+value):(symbol?"Kotak tanda belum diisi":"Kotak nombor belum diisi");
   return <span role="img" aria-label={label} data-answer-target={kind} data-filled={filled?"true":"false"}
-    className={"mx-auto grid size-12 shrink-0 place-items-center rounded-xl border-[3px] text-[2rem] font-black leading-none sm:size-16 sm:text-[2.6rem] "+
+    className={"mx-auto grid max-w-full shrink-0 place-items-center rounded-xl border-[3px] font-black "+
+      (operation?"sq-operation-value min-h-12 w-max min-w-[6rem] max-w-[9rem] px-2.5 py-1.5 text-center text-[1.0625rem] leading-tight sm:min-h-14 sm:text-[1.1875rem] ":"size-12 text-[2rem] leading-none sm:size-16 sm:text-[2.6rem] ")+
       (filled?"border-solid border-[#36744C] bg-[#DDF2E2] text-[#174B2F]":"border-dashed border-[#805708] bg-[#FFEDB0] text-[#65440A]")}>
-    <span aria-hidden="true">{value}</span>
+    <span aria-hidden="true" className={operation?"min-w-0 max-w-full":undefined}>{value}</span>
   </span>;
 }
 
@@ -85,10 +88,15 @@ function PlacePanel({n,label,icon}){
   </div>;
 }
 
-export default function StudyQuestQuestionDiagram({diagram,confirmedAnswer}){
+export default function StudyQuestQuestionDiagram({diagram,confirmedAnswer,answerKind}){
   if(!diagram)return null;
   let content;
-  if(diagram.kind==="panels")content=<div className={"grid items-center gap-1.5 "+(diagram.operator?"grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]":"grid-cols-2")}>
+  if(diagram.kind==="panels"&&diagram.operator==="□"&&answerKind==="operation")content=<div className="sq-operation-grid grid min-w-0 items-center gap-2">
+    <Panel group={diagram.panels[0]}/>
+    <div data-operation-slot="" className="min-w-0"><AnswerTarget kind="operation" answer={confirmedAnswer}/></div>
+    <Panel group={diagram.panels[1]}/>
+  </div>;
+  else if(diagram.kind==="panels")content=<div className={"grid items-center gap-1.5 "+(diagram.operator?"grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]":"grid-cols-2")}>
     <Panel group={diagram.panels[0]}/>
     {diagram.operator==="□"?<AnswerTarget kind="symbol" answer={confirmedAnswer}/>:diagram.operator&&<span className="text-center text-2xl font-black text-[#1A4D38]">{diagram.operator}</span>}
     <Panel group={diagram.panels[1]}/>
@@ -125,5 +133,5 @@ export default function StudyQuestQuestionDiagram({diagram,confirmedAnswer}){
     <span className="self-center text-xl font-black" aria-hidden="true">=</span>
     <div className="min-w-[5rem] flex-1"><Panel small group={diagram.known}/></div>
   </div>;
-  return <figure className="mt-3 rounded-2xl border border-[#D3E5D7] bg-[#F7FBF6] p-2 sm:p-3" aria-label="Rajah soalan" data-question-diagram={diagram.kind}>{content}</figure>;
+  return <figure className="mt-3 min-w-0 [container:sq-question/inline-size] rounded-2xl border border-[#D3E5D7] bg-[#F7FBF6] p-2 sm:p-3" aria-label="Rajah soalan" data-question-diagram={diagram.kind}>{content}</figure>;
 }

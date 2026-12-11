@@ -151,7 +151,7 @@ function Question({question,onCorrect,showAfterCorrect,topicId}) {
   const choiceClass="flex min-h-16 w-full min-w-0 items-center justify-center break-words rounded-xl border-2 border-[#B8D6C2] bg-white px-2 py-2 text-center font-black text-[#163D2B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E6845] sm:min-h-[4.5rem] sm:px-3 ";
   return <div>
     <h3 className="text-xl font-extrabold leading-snug text-[#163D2B] sm:text-2xl">{question.stem}</h3>
-    <StudyQuestQuestionDiagram diagram={buildQuestionDiagram(question,topicId)} confirmedAnswer={done?answer:undefined}/>
+    <StudyQuestQuestionDiagram diagram={buildQuestionDiagram(question,topicId)} confirmedAnswer={done?answer:undefined} answerKind={choiceType==="text"?"operation":choiceType}/>
     <fieldset className="mt-4 min-w-0">
       <legend className="mb-2 text-base font-black text-[#214F36]">{instruction}</legend>
       <div className={"grid gap-2 "+(compact?"grid-cols-3":"grid-cols-1 lg:grid-cols-3")}>{question.choices.map(choice=>
