@@ -1,7 +1,9 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import StudyQuestBorrowColumn from "@/components/StudyQuestBorrowColumn.jsx";
 import StudyQuestCarryColumn from "@/components/StudyQuestCarryColumn.jsx";
 import StudyQuestBundle from "@/components/StudyQuestBundle.jsx";
+import {COUNT_BEAT_MS,DEMO_COUNT_LEAD_MS,demonstrationCountSequence} from "@/data/kssr/tambahTolakUrutanKiraan.mjs";
+import "./studyQuestCountMotion.css";
 import { ArrowLeft, ArrowRight, Pause, Play, RotateCcw } from "lucide-react";
 
 const controlButton="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border px-3 font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E6845] disabled:opacity-45";
@@ -21,7 +23,7 @@ function ContainerDrawing({shape,y}) {
   </g>;
 }
 
-function Tiles({step,bundleIcon}) {
+function Tiles({step,bundleIcon,countCue,counted}) {
   const {groups,pairs,unpaired,layout}=step;
   const tiles=groups.flatMap((g,row)=>g.tokens.map((token,i)=>({token,row,i})));
   const hasContainers=groups.some(g=>g.shape);
@@ -45,6 +47,8 @@ function Tiles({step,bundleIcon}) {
     {typeof pairs==="number"&&Array.from({length:pairs},(_,i)=><line key={i} x1={25+i*28} x2={25+i*28} y1="53" y2="95" stroke="#17734F" strokeWidth="3" strokeDasharray="4 4"/>)}
     {tiles.map(({token,row,i})=><g key={token.id} style={{transform:"translate("+objectX(row,i)+"px,"+objectY(row)+"px)"}}
       className="motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out">
+      <g className="sq-count-token" data-count-state={countCue?.id===token.id?"active":counted.has(token.id)?"done":undefined}>
+      {countCue?.id===token.id&&<circle r="12.5" fill="#FFF0AD" stroke="#795316" strokeWidth="1.8"/>}
       {token.value===10?<><StudyQuestBundle icon={bundleIcon} x={-13} y={-13} width={26} height={19}/>
         <text y="15" textAnchor="middle" fontSize="10" fill="#164531" fontWeight="800">10</text></>:
         <>{step.columnBorrow?.phase==="exchange"&&token.id.startsWith("buka")&&<circle data-borrow-new-one="" r="12" fill="#FFE092" stroke="#A26A24"/>}
@@ -54,6 +58,7 @@ function Tiles({step,bundleIcon}) {
           token.icon==="🎀"?<path data-object="jalur-reben" d="M-10 -4H10L7 0 10 4H-10L-7 0Z" fill="#D64570" stroke="#882347" strokeWidth="1"/>:
           token.icon==="🌰"?<ellipse data-object="biji-benih" cx="0" cy="0" rx="5" ry="8" transform="rotate(24)" fill="#A96F3B" stroke="#68451F" strokeWidth="1"/>:
           <text y="7" textAnchor="middle" fontSize="19">{token.icon}</text>}</>}
+      </g>
     </g>)}
     {layout==="pencilGather"&&<path d="M26 45H86" stroke="#176247" strokeWidth="4" strokeLinecap="round"/>}
   </svg>;
@@ -78,6 +83,7 @@ function JumpPath({step}) {
       })}
       <g style={{transform:"translate("+xp(path[at])+"px, 0px)"}} className="motion-safe:transition-transform motion-safe:duration-500">
         <circle cy="79" r="13" fill="#1A4D38" stroke="white" strokeWidth="3"/><circle cy="79" r="4" fill="#FFDB78"/>
+        {at>0&&<circle key={at} cx="0" cy="79" r="16" fill="none" stroke="#A36D20" strokeWidth="3"/>}
       </g>
     </svg>
     {uneven&&<p className="text-center text-xs text-[#345745]">Jejak langkah. Jarak pada gambar bukan mengikut skala.</p>}
@@ -92,8 +98,29 @@ export default function AddSubDemonstration({steps,completeVisual,bundleIcon,cli
   const [engaged,setEngaged]=useState(listenOnOpen);
   const [failedKey,setFailedKey]=useState("");
   const [playRevision,setPlayRevision]=useState(0);
+  const [count,setCount]=useState(null);
+  const entered=useRef(0);
   const media=useRef(null),nextAfterVoice=useRef(null),manualRetry=useRef("");
   const last=steps.length-1, step=steps[index];
+  const sequence=useMemo(()=>demonstrationCountSequence(step),[step]);
+  const countKey=index+":"+playRevision;
+  const tick=count?.key===countKey?count.tick:-1;
+  const countCue=engaged?sequence[tick]:null;
+  const counted=new Set(engaged?sequence.slice(0,Math.max(tick,0)).map(item=>item.id):[]);
+  const countDuration=sequence.length?DEMO_COUNT_LEAD_MS+COUNT_BEAT_MS*sequence.length:0;
+  useEffect(()=>{
+    entered.current=Date.now();
+    if(!engaged||!sequence.length)return;
+    let timer;
+    let tick=0;
+    const advance=()=>{
+      setCount({key:countKey,tick});
+      tick++;
+      if(tick<=sequence.length)timer=window.setTimeout(advance,COUNT_BEAT_MS);
+    };
+    timer=window.setTimeout(advance,DEMO_COUNT_LEAD_MS);
+    return ()=>window.clearTimeout(timer);
+  },[countKey,engaged,sequence]);
   const clip=clipForStep?.(index);
   const clipKey=index+":"+(clip?.url||"");
   const usable=Boolean(clip&&audioEnabled&&engaged&&failedKey!==clipKey);
@@ -122,9 +149,9 @@ export default function AddSubDemonstration({steps,completeVisual,bundleIcon,cli
     if(index===last){setPlaying(false);onFinished?.();return;}
     const timer=window.setTimeout(()=>{
       setIndex(index+1);
-    },step.columnBorrow?.phase==="exchange"?6200:step.columnCarry||step.columnBorrow?4050:2450);
+    },Math.max(countDuration,step.columnBorrow?.phase==="exchange"?6200:step.columnCarry||step.columnBorrow?4050:2450));
     return ()=>window.clearTimeout(timer);
-  },[playing,usable,index,last,step,onFinished]);
+  },[playing,usable,index,last,step,onFinished,countDuration]);
   const go=(i)=>{
     clearNext();media.current?.pause();setFailedKey("");setEngaged(true);setPlaying(false);setIndex(i);
     if(i===last)onFinished?.();
@@ -138,9 +165,12 @@ export default function AddSubDemonstration({steps,completeVisual,bundleIcon,cli
   };
   const ended=()=>{
     if(!playing)return;
-    if(index===last){setPlaying(false);onFinished?.();return;}
     clearNext();
-    nextAfterVoice.current=window.setTimeout(()=>setIndex(i=>Math.min(i+1,last)),320);
+    const delay=Math.max(320,countDuration-(Date.now()-entered.current));
+    nextAfterVoice.current=window.setTimeout(()=>{
+      if(index===last){setPlaying(false);onFinished?.();}
+      else setIndex(i=>Math.min(i+1,last));
+    },delay);
   };
   return <figure aria-label="Demonstrasi langkah demi langkah" className="my-4 rounded-2xl border border-[#BFD9C4] bg-[#F5FAF3] p-3 sm:p-4">
     <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -149,7 +179,10 @@ export default function AddSubDemonstration({steps,completeVisual,bundleIcon,cli
     </div>
     <div className="mt-2"><div aria-live="polite" aria-atomic="true">
       <p className="min-h-[2.75rem] text-base font-bold leading-snug text-[#19472F]">{step.lead}</p>
-      {step.path?<JumpPath step={step}/>:<Tiles step={step} bundleIcon={bundleIcon}/>}
+      {step.path?<JumpPath step={step}/>:<Tiles step={step} bundleIcon={bundleIcon} countCue={countCue} counted={counted}/>}
+      {!!sequence.length&&engaged&&<p aria-live="off" className="mt-1 min-h-8 text-center text-lg font-black tabular-nums text-[#245C40]">
+        {countCue?<span className="inline-block rounded-lg bg-[#FFF0C4] px-3" data-demo-count={countCue.number}>{countCue.number}</span>:null}
+      </p>}
       {step.columnCarry&&<StudyQuestCarryColumn column={step.columnCarry}/>}
       {step.columnBorrow&&<StudyQuestBorrowColumn column={step.columnBorrow}/>}
       {step.eq&&<p className="mt-2 rounded-lg bg-[#DBEFE0] py-2 text-center text-xl font-black tabular-nums">{step.eq}</p>}
