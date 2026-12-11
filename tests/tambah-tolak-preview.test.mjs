@@ -113,15 +113,22 @@ test("all twelve admin-preview pages render their own Misi and five stops",async
     assert.ok(endingHtml.includes("Pesanan Suku")&&endingHtml.includes("Misi Berjaya")&&endingHtml.includes(ADD_SUB_STORIES[lesson.id].closingAlt),lesson.id);
     assert.ok(html.includes("Hai, Nisa! Apa khabar?")&&html.includes("Nama contoh murid"));
     assert.ok(html.includes(lesson.title)&&html.includes(ADD_SUB_STORIES[lesson.id].opening)&&html.includes(ADD_SUB_STORIES[lesson.id].challenge)&&html.includes("Jom Teroka")&&html.includes("Muat turun nota"),lesson.id);
+    for(const [i] of lesson.worked.entries()){
+      const taught=mod.exports.render("/admin/content-studio/tambah-dan-tolak?misi="+lesson.id+"&hentian=teroka&kad="+(i+1));
+      assert.ok(taught.includes('data-leda-note-slot="Penerangan Teroka"'),lesson.id+":"+i);
+    }
     for(const [i,card] of ADD_SUB_MEMORY_CARDS[lesson.id].entries()){
       const dish=mod.exports.render("/admin/content-studio/tambah-dan-tolak?misi="+lesson.id+"&hentian=ingat&kad="+(i+1));
-      assert.ok(dish.includes(card.front)&&dish.includes("Lihat jawapan"),lesson.id+":"+card.id);
+      assert.ok(dish.includes(card.front)&&dish.includes("Lihat jawapan")&&dish.includes('data-leda-note-slot="Soalan Kad Ingat"'),lesson.id+":"+card.id);
       assert.ok(!dish.includes('id="sq-flashcard-answer"'),lesson.id+":"+card.id+" reveals answer too early");
     }
     const groups=[["cuba",false,1],["pengukuhan",false,5],["pengukuhan",true,5]];
     for(const [stop,bonus,n] of groups)for(let q=1;q<=n;q++){
       const questionHtml=mod.exports.render("/admin/content-studio/tambah-dan-tolak?misi="+lesson.id+"&hentian="+stop+"&soalan="+q+(bonus?"&bonus=1":""));
       assert.ok(questionHtml.includes('data-question-diagram='),lesson.id+" "+stop+" "+bonus+" "+q);
+      assert.ok(questionHtml.includes('data-leda-note-slot="Soalan dan pilihan"'),lesson.id+" missing Leda");
+      assert.ok(!questionHtml.includes('data-leda-note-slot="Petunjuk"')&&!questionHtml.includes('data-leda-note-slot="Maklum balas"'));
+
     }
     for(const stage of ["Misi","Teroka","Cuba","Ingat","Pengukuhan"])assert.ok(html.includes(stage),lesson.id);
   }

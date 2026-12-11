@@ -32,3 +32,18 @@ test("Leda fills the active stage and feedback is never selected before a respon
   assert.match(source,/narrationSlot="cuba" autoLeda=\{autoLeda\}/);
   assert.match(source,/narrationSlot=\{activeQuestionSlot\}/);
 });
+
+test("all prerecorded note clips match the exact script revision and the CDN",async()=>{
+  const {noteLedaClip}=await import("../src/data/kssr/tambahTolakLedaHentianAssets.mjs");
+  const unique=new Set();
+  for(const {id,slots} of makeAddSubHentianScripts()){
+    for(const [slot,script] of Object.entries(slots)){
+      const clip=noteLedaClip(id,slot);
+      assert.equal(clip?.script,script,id+":"+slot);
+      assert.match(clip.url,/^https:\/\/media\.base44\.com\/files\/public\/6a3f271e41dc4ee0d0d5abdf\//u);
+      unique.add(clip.url);
+    }
+  }
+  assert.equal(unique.size,455);
+  assert.equal(noteLedaClip("kenali-tambah","tiada"),null);
+});
