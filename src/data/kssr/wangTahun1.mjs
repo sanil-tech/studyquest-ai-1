@@ -98,7 +98,7 @@ export const WANG_MISSIONS=[
  open:S(50,20,10),end:S(10),
  teach:[frame("Pensel berharga lima puluh sen. Pemadam berharga dua puluh sen.",S(50),S(20)),frame("Tambah kedua-dua harga. Lima puluh sen tambah dua puluh sen ialah tujuh puluh sen.",S(50,20)),frame("Adam ada lapan puluh sen. Dia bayar tujuh puluh sen. Bakinya sepuluh sen.",S(50,20,10),S(50,20),S(10))],
  practice:op("Pensel 50 sen dan pemadam 20 sen. Berapa jumlah harga?",S(50,20),["30 sen","60 sen","70 sen"],"70 sen","Tambah harga pensel dan pemadam.","50 sen + 20 sen = 70 sen."),
- cards:[["Jumlah harga","Tambah harga setiap barang.",S(50,20)],["Baki","Tolak jumlah harga daripada wang yang ada.",S(10)],["Pilih operasi","Tambah untuk jumlah. Tolak untuk tahu baki.",[...R(5),...R(1)])],
+ cards:[["Jumlah harga","Tambah harga setiap barang.",S(50,20)],["Baki","Tolak jumlah harga daripada wang yang ada.",S(10)],["Pilih operasi","Tambah untuk jumlah. Tolak untuk tahu baki.",[...R(5),...R(1)]]],
  core:[
  op("Adam ada 50 sen. Dia bayar 10 sen. Berapa baki?",S(50,10),["40 sen","60 sen","10 sen"],"40 sen","Wang dikeluarkan. Gunakan tolak.","50 sen − 10 sen = 40 sen."),
  op("Pensel 20 sen. Pemadam 10 sen. Berapa jumlah harga?",S(20,10),["10 sen","20 sen","30 sen"],"30 sen","Tambahkan harga kedua-dua barang.","20 sen + 10 sen = 30 sen."),
