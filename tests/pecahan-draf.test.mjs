@@ -114,3 +114,15 @@ test("kuih and banner scenes use distinct integrated opening and closing raster 
  assert.match(page,/Tiga bahagian berwarna/);
  assert.match(page,/Satu potong/);
 });
+
+test("the compact lesson keeps review controls separate and readable on narrow screens",()=>{
+ const page=readFileSync(new URL("../src/pages/AdminPecahanPreview.jsx",import.meta.url),"utf8");
+ const css=readFileSync(new URL("../src/pages/pecahanPreview.css",import.meta.url),"utf8");
+ const shared=readFileSync(new URL("../src/components/StudyQuestPreviewTrail.jsx",import.meta.url),"utf8");
+ assert.match(page,/<StudyQuestPreviewTrail compact/);
+ assert.match(shared,/compact=false/);
+ assert.match(page,/\{!test&&<ScriptReview lesson=\{lesson\}\/>\}/);
+ assert.match(page,/\(!test\|\|!lesson\)&&<footer/);
+ assert.match(css,/@media\(min-width:740px\)[\s\S]*?fp-story-layout\{grid-template-columns:/);
+ assert.match(css,/@media\(max-width:365px\)[\s\S]*?grid-column:span 3/);
+});

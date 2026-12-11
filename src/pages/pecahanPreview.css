@@ -69,3 +69,12 @@
  .fp-story-copy .fp-primary{flex:1 1 auto;justify-content:center;text-align:center}
  .fp-page .fp-stage .fp-actions .fp-primary{min-height:46px}
 }
+/* Five names on ordinary phones; two readable rows on the narrowest devices. */
+@media(max-width:570px){
+ .fp-page .sq-preview-trail[data-compact=true] .sq-preview-stop span:last-child{font-size:.72rem;line-height:1.2}
+}
+@media(max-width:365px){
+ .fp-page .sq-preview-trail[data-compact=true] .sq-preview-trail-stops{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .fp-page .sq-preview-trail[data-compact=true] .sq-preview-trail-stops li{grid-column:span 2}
+ .fp-page .sq-preview-trail[data-compact=true] .sq-preview-trail-stops li:nth-child(n+4){grid-column:span 3}
+}
