@@ -5,6 +5,7 @@ import {buildAddSubDemo} from "../src/data/kssr/tambahTolakDemo.mjs";
 import { ADD_SUB_CHAPTER } from "../src/data/kssr/tambahTolakTahun1.mjs";
 import { ADD_SUB_MEMORY_CARDS } from "../src/data/kssr/tambahTolakKadIngat.mjs";
 import { ADD_SUB_STORIES } from "../src/data/kssr/tambahTolakCeritaTahun1.mjs";
+import { ADD_SUB_LEDA_AUDIO } from "../src/data/kssr/tambahTolakLedaAudio.mjs";
 import { sukuMissionChallenge } from "../src/lib/sukuMissionCopy.mjs";
 test("all twelve admin-preview pages render their own Misi and five stops",async()=>{
   const b=await build({
@@ -126,7 +127,15 @@ test("all twelve admin-preview pages render their own Misi and five stops",async
       {...fixture,completed:true},
     ];
     const namedOpening=mod.exports.renderStudent("/study/fake/fake",fixture);
-    assert.match(namedOpening,/data-suku-mission-invitation="">Murid QA, jom /);
+    const story=ADD_SUB_STORIES[lesson.id];
+    if(lesson.id==="tolak-lagi"){
+      assert.ok(namedOpening.includes("Hai, Murid QA! Apa khabar?"));
+      assert.ok(namedOpening.includes(story.opening)&&namedOpening.includes('data-suku-mission-invitation="">'+story.challenge+'</p>'));
+      assert.equal("Hai! Apa khabar? "+story.opening+" "+story.challenge,ADD_SUB_LEDA_AUDIO[lesson.id].opening.script);
+      assert.match(ADD_SUB_LEDA_AUDIO[lesson.id].opening.url,/5af26256d6f6469244f7832486a19cf6/);
+    }else{
+      assert.match(namedOpening,/data-suku-mission-invitation="">Murid QA, jom /);
+    }
     for(const [stage,student] of views.entries()){
       const pupil=mod.exports.renderStudent("/study/fake/fake",student);
       const voice=pupil.indexOf('aria-label="Suara Suku" aria-pressed="true"');
@@ -141,7 +150,7 @@ test("all twelve admin-preview pages render their own Misi and five stops",async
     const endingHtml=mod.exports.render("/admin/content-studio/tambah-dan-tolak?misi="+lesson.id+"&hentian=pengukuhan&paparan=penutup");
     assert.ok(endingHtml.includes("Pesanan Suku")&&endingHtml.includes("Misi Berjaya")&&endingHtml.includes(ADD_SUB_STORIES[lesson.id].closingAlt),lesson.id);
     assert.ok(html.includes("Hai, Nisa! Apa khabar?")&&html.includes("Nama contoh murid"));
-    assert.ok(html.includes(lesson.title)&&html.includes(ADD_SUB_STORIES[lesson.id].opening)&&html.includes(sukuMissionChallenge(ADD_SUB_STORIES[lesson.id].challenge,"Nisa"))&&html.includes("Jom Teroka")&&html.includes("Muat turun nota"),lesson.id);
+    assert.ok(html.includes(lesson.title)&&html.includes(ADD_SUB_STORIES[lesson.id].opening)&&html.includes(lesson.id==="tolak-lagi"?story.challenge:sukuMissionChallenge(story.challenge,"Nisa"))&&html.includes("Jom Teroka")&&html.includes("Muat turun nota"),lesson.id);
     for(const [i] of lesson.worked.entries()){
       const taught=mod.exports.render("/admin/content-studio/tambah-dan-tolak?misi="+lesson.id+"&hentian=teroka&kad="+(i+1));
       assert.ok(taught.includes('data-leda-note-slot="Penerangan Teroka"'),lesson.id+":"+i);
