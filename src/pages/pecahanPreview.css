@@ -92,3 +92,37 @@
 }
 .fp-voice-review{margin-top:7px;padding:7px 0;border-top:1px solid #e2ece0}
 .fp-voice-review>summary{min-height:32px;padding:4px 0}
+
+/* Keep groups centred even when a question has only two choices. */
+.fp-page :is(.fp-head-nav,.fp-actions,.fp-control-actions,.sq-mission-celebration-actions){
+  justify-content:center;
+}
+.fp-page .fp-btn{max-width:100%;text-align:center}
+.fp-page .fp-story-copy>.fp-btn{justify-self:center}
+.fp-page .fp-options-group legend{margin-inline:auto;text-align:center}
+.fp-page .fp-options{
+  display:flex;flex-wrap:wrap;align-items:stretch;justify-content:center;gap:8px;
+  max-width:58rem;margin-inline:auto;
+}
+.fp-page .fp-options button{
+  flex:0 1 min(100%,17rem);min-width:0;text-align:center;padding-inline:10px;
+}
+.fp-page .fp-options[data-compact=true] button{
+  flex-basis:min(30%,8rem);
+}
+.fp-page .fp-options :is(.fp-fraction,svg){flex:none}
+.fp-page figure[aria-label="Demonstrasi langkah demi langkah"]>div:last-child,
+.fp-page section[aria-label="Kad Ingat"]>div:last-child{
+  justify-content:center;
+}
+.fp-page [data-demo-audio-step]{text-align:center}
+.fp-page .fp-chapters li button{grid-template-columns:38px minmax(0,1fr) 38px;text-align:center;gap:8px}
+.fp-page .fp-chapters li button>svg:last-child{justify-self:center}
+@media(max-width:570px){
+  .fp-page .fp-mission-header>.fp-btn{margin-inline:auto}
+  .fp-page .fp-mission-header>.fp-actions{flex-basis:100%}
+  .fp-page .fp-options button{flex-basis:min(100%,24rem)}
+  .fp-page .fp-options[data-compact=true] button{flex-basis:min(30%,8rem)}
+  .fp-page .fp-stage .fp-story-copy .fp-primary{flex:0 1 auto}
+}
+
