@@ -349,7 +349,6 @@ export default function AdminAddSubPreview() {
               </div>
             </section>}
             {!bonus&&topic.extension&&<p className="text-sm">{topic.extension}</p>}
-            {project&&<p className="text-sm"><strong>{project.name}:</strong> {project.task}</p>}
             <div className="flex flex-wrap gap-2">
               {!bonus&&<button type="button" className={btn} onClick={()=>{setBonus(true);setComplete(false);setQuiz(0);}}>Cuba Bonus</button>}
               {i+1<ADD_SUB_CHAPTER.length&&<button type="button" className={strong} onClick={()=>start(ADD_SUB_CHAPTER[i+1].id)}>Subtopik seterusnya</button>}
@@ -362,6 +361,7 @@ export default function AdminAddSubPreview() {
             <div className="space-y-2 pb-2">
               <p>Buku teks Jilid 1, halaman {topic.pages}. DSKP asal: {topic.dskp.join(", ")}. Rujukan Penjajaran Edisi 3: {topic.alignment.join(", ")}.</p>
               {topic.teacherExtension&&<p><strong>Pengayaan:</strong> {topic.teacherExtension}</p>}
+              {project&&<p><strong>{project.name}:</strong> {project.task}</p>}
               <p><strong>Padanan ilustrasi:</strong> {topic.art}</p><p>Skrip aktif: {script}</p>
               <p><strong>Semak kefahaman dengan contoh baharu:</strong> {transfer[0]}</p>
               <p><strong>Tanda murid faham:</strong> {transfer[1]}</p>

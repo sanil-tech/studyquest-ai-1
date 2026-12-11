@@ -245,7 +245,7 @@ const notes=[
  cards:[["Dalam contoh kek tadi, apa yang sama setiap kali?","Bilangan kek yang diambil setiap kali."],["10 − 5 − 5 ada berapa kali pengambilan?","Dua kali."],["Perlu berhenti jika baki kurang daripada saiz kumpulan?","Ya. Dari baki itu kita tidak boleh ambil satu kumpulan penuh lagi."]],
  core:[successive(8,2,3),successive(20,5,3),successive(30,10,2),successive(12,2,4),pick("Ada 15 kek cawan. Ambil 5 setiap kali hingga habis. Pilih ayat matematik.", "15 − 5 − 5 − 5 = 0",["15 − 5 − 5 = 5","15 + 5 + 5 = 25"],"Berhenti apabila tiada yang tinggal.","Tiga kali ambil lima dan baki menjadi sifar.")],
  bonus:[successive(25,5,4),successive(50,10,5),successive(14,2,5),successive(16,4,3),successive(20,4,5)],
- extension:"Empat-empat ialah pengayaan daripada DSKP asal dan buku teks. Aktiviti alternatif: beri dua kek cawan bagi setiap piring dengan objek sebenar.",
+ teacherExtension:"Empat-empat ialah pengayaan daripada DSKP asal dan buku teks. Aktiviti alternatif: beri dua kek cawan bagi setiap piring dengan objek sebenar.",
  ending:"Tiga piring telah diisi. Setiap piring ada dua kek cawan dan tiada kek cawan tertinggal di dulang.",
  reflection:"Saya boleh ambil bilangan yang sama setiap kali dan bilang yang tinggal."
 }];

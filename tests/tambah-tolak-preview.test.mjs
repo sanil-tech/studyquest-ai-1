@@ -22,6 +22,13 @@ test("all twelve admin-preview pages render their own Misi and five stops",async
   assert.ok(ribbonsEnd.includes("Dengar penutup Leda dengan nama Nisa")&&!ribbonsEnd.includes("Dengar sapaan Leda dengan nama Nisa"));
   const bonusPreview=mod.exports.render("/admin/content-studio/tambah-dan-tolak?misi=tolak-lagi&hentian=pengukuhan&bonus=1&paparan=penutup");
   assert.ok(!bonusPreview.includes("Nama contoh murid")&&!bonusPreview.includes("Syabas, Nisa!"));
+  const cupcakeClosing=mod.exports.render("/admin/content-studio/tambah-dan-tolak?misi=tolak-berturut&hentian=pengukuhan&paparan=penutup");
+  const classroomNotesStart=cupcakeClosing.indexOf("Catatan semakan guru");
+  const classroomNotesEnd=cupcakeClosing.indexOf("</details>",classroomNotesStart);
+  for(const text of ["Empat-empat ialah pengayaan daripada DSKP asal", "Cerdas Ria", "Bermain berpasangan."]){
+    const at=cupcakeClosing.indexOf(text);
+    assert.ok(at>classroomNotesStart&&at<classroomNotesEnd,text);
+  }
   const pencilOpen=mod.exports.render("/admin/content-studio/tambah-dan-tolak?misi=tambah-mudah");
   assert.ok(pencilOpen.includes("Tambah-Mudah-Pembuka-Pensel-24-dan-13.webp"));
   assert.ok(pencilOpen.includes("Setiap pek berisi 10 batang.")&&!pencilOpen.includes("Kotak-37.webp"));
