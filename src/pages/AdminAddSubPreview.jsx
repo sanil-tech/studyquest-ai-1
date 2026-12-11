@@ -552,7 +552,8 @@ function AddSubPreviewContent({student}) {
           </article>)}
           <MissionCelebrationDialog open={canCelebrate&&celebrationOpen} onClose={()=>setCelebrationOpen(false)} preview={!live} actions={<>
             {!bonusClaimed&&<button type="button" className={btn} onClick={startBonus}>Cuba Bonus</button>}
-            {live?<button type="button" className={strong} onClick={student.onMap}>Kembali ke peta</button>:
+            {live?<>{student.onNext&&<button type="button" className={strong} onClick={student.onNext}>Pengembaraan seterusnya <ArrowRight aria-hidden="true" className="size-4"/></button>}
+              <button type="button" className={student.onNext?btn:strong} onClick={student.onMap}>Kembali ke peta</button></>:
              i+1<ADD_SUB_CHAPTER.length?<button type="button" className={strong} onClick={()=>start(ADD_SUB_CHAPTER[i+1].id)}>Pengembaraan seterusnya <ArrowRight aria-hidden="true" className="size-4"/></button>:
              <Link className={strong} to="/admin/content-studio">Kembali ke Admin Studio</Link>}
             <button type="button" className={btn} onClick={()=>setCelebrationOpen(false)}>Tutup</button>

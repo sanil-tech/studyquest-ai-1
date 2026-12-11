@@ -8,7 +8,7 @@ import {useViewMode} from "@/lib/ViewModeContext";
 import {requestPortalChildSession} from "@/lib/portalChildSession.mjs";
 import {getChildSessionToken,setChildSessionToken} from "@/lib/childSessionToken";
 
-export default function PublishedAddSubStudent({mission,lessonVersionId,nickname,onMap,mode="normal",onReview,onBonus}){
+export default function PublishedAddSubStudent({mission,lessonVersionId,nickname,onMap,mode="normal",onReview,onBonus,onNext}){
   const {user}=useAuth();
   const {isChildMode,selectedChildProfile}=useViewMode();
   const child=isChildMode&&user?.app_role==="parent"&&selectedChildProfile?.id?selectedChildProfile:null;
@@ -49,13 +49,13 @@ export default function PublishedAddSubStudent({mission,lessonVersionId,nickname
     const startBonus=mode==="bonus"&&read.completed===true&&!read.bonusClaimed;
     const checkpoint=review?null:startBonus&&!read.checkpoint?.bonus
       ?{stage:4,furthest:4,index:0,flipped:false,bonus:true,answers:[]}:read.checkpoint;
-    return {mission,lessonVersionId,studentId:child?.id||user?.id,nickname:child?.name||nickname,onMap,onReview,
+    return {mission,lessonVersionId,studentId:child?.id||user?.id,nickname:child?.name||nickname,onMap,onReview,onNext,
       onBonus:read.completed&&!read.bonusClaimed?onBonus:undefined,review,checkpoint,
       completed:read.completed,bonusClaimed:read.bonusClaimed,
       renderReward:review?undefined:(reward,sound)=><SubtopicRewardNotice audioEnabled={sound} pace="adventure" reward={reward}/>,
       saveCheckpoint:review?undefined:state=>call("checkpoint",{state}),
       finish:review?undefined:(bonus,answers)=>call(bonus?"bonus":"complete",{answers})};
-  },[mission,lessonVersionId,nickname,child?.name,child?.id,user?.id,onMap,onReview,onBonus,mode,read,call]);
+  },[mission,lessonVersionId,nickname,child?.name,child?.id,user?.id,onMap,onReview,onBonus,onNext,mode,read,call]);
   if(student)return <PublishedAddSubJourney student={student}/>;
   return <section className="mx-auto mt-5 max-w-xl rounded-2xl border border-[#D9E7D9] bg-white p-5">
     {error?.code==="CHILD_SESSION_REQUIRED"?

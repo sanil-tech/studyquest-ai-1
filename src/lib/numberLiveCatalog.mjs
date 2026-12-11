@@ -36,3 +36,16 @@ export function numberLiveCatalog(lessons) {
     return matches.length === 1 ? matches : [];
   });
 }
+
+// Do not jump over an unavailable lesson or open a draft from the reward dialog.
+export function nextPublishedNumberSibling(siblings,currentId){
+  const rows=Array.isArray(siblings)?siblings:[];
+  const current=rows.find(row=>row.id===currentId);
+  const index=numberTextbookStop({topic_name:current?.title})?.stop;
+  if(!index||index>=NUMBER_TEXTBOOK_STOPS.length)return null;
+  const name=NUMBER_TEXTBOOK_STOPS[index];
+  const knownId=NUMBER_REVIEW[name].mode==="published"?NUMBER_REVIEW[name].id:null;
+  const matches=rows.filter(row=>row.student_ready===true&&row.title===titleFor(name)
+    &&typeof row.id==="string"&&row.id.trim()&&(!knownId||row.id===knownId));
+  return matches.length===1?matches[0]:null;
+}
