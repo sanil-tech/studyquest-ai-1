@@ -5,10 +5,10 @@ export default function StudyQuestLedaNotePlayer({clip,label,auto=false}) {
   const [issue,setIssue]=useState("");
   const url=clip?.url;
   useEffect(()=>{
-    if(!url||!auto||!player.current)return;
+    if(!url||!player.current)return;
     const current=player.current;
     let active=true;
-    Promise.resolve(current.play()).catch(()=>{if(active)setIssue("Tekan main untuk dengar Suku.");});
+    if(auto)Promise.resolve(current.play()).catch(()=>{if(active)setIssue("Tekan main untuk dengar Suku.");});
     return ()=>{active=false;current.pause();};
   },[url,auto]);
   if(!clip)return null;
