@@ -94,10 +94,17 @@ function JumpPath({step}) {
 
 export const DEMO_VISUAL_SETTLE_MS=550;
 
-export default function AddSubDemonstration({steps,completeVisual,bundleIcon,clipForStep,audioEnabled=false,listenOnOpen=false,onFinished,pupil=false,cueKey=""}) {
+export default function AddSubDemonstration({steps,completeVisual,bundleIcon,clipForStep,audioEnabled=false,listenOnOpen=false,onFinished,pupil=false,cueKey="",autoStart=false}) {
   const [index,setIndex]=useState(0);
-  const [playing,setPlaying]=useState(false);
-  const [engaged,setEngaged]=useState(listenOnOpen);
+  const [playing,setPlaying]=useState(autoStart);
+  const autoStarted=useRef(autoStart);
+  const [engaged,setEngaged]=useState(listenOnOpen||autoStart);
+  useEffect(()=>{
+    if(autoStart&&!autoStarted.current){
+      autoStarted.current=true;
+      setEngaged(true);setPlaying(true);
+    }
+  },[autoStart]);
   const [failedKey,setFailedKey]=useState("");
   const [playRevision,setPlayRevision]=useState(0);
   const [count,setCount]=useState(null);

@@ -16,6 +16,7 @@ export default function StudyQuestTeachingCount({sequence,children,isQuantity=tr
   const [cue,setCue]=useState({tick:-1,shown:false});
   const [fallback,setFallback]=useState(false);
   const onClock=useCallback(clock=>{
+    if(clock.status==="playing")setFallback(false);
     const next=audioCountCueAt(cueKey,sequence,clock);
     setCue(current=>current.tick===next.tick&&current.shown===next.shown?current:next);
   },[cueKey,sequence]);
@@ -38,8 +39,8 @@ export default function StudyQuestTeachingCount({sequence,children,isQuantity=tr
     {clip&&<StudyQuestLedaNotePlayer clip={clip} pupil={pupil} enabled={enabled} auto={enabled} label="Penerangan Teroka" repeat={false}
       onClock={onClock} onBlocked={onBlocked}/>}
     {children}
-    {isQuantity&&active&&<p className="my-1 text-center">
-      <output aria-live="off" className="inline-block min-w-12 rounded-xl bg-[#FFF0C4] px-2 text-center text-2xl font-black tabular-nums text-[#49350F]">{active.number}</output>
+    {isQuantity&&<p className="my-1 min-h-8 text-center">
+      {active&&<output aria-live="off" className="inline-block min-w-12 rounded-xl bg-[#FFF0C4] px-2 text-center text-2xl font-black tabular-nums text-[#49350F]">{active.number}</output>}
     </p>}
   </CountContext.Provider>;
 }

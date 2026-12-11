@@ -13,7 +13,10 @@ export function teachingCountSequence(visual){
   if(kind==="line")return v.map((n,i)=>({id:"n"+i,number:n}));
   if(kind==="equation"||kind==="equation-prompt")return [v[0],v[2],v[3]].flatMap((n,i)=>
     typeof n==="number"?[{id:"e"+(i===2?4:i*2),number:n}]:[]);
-  if(kind==="repeat")return v.slice(1).map((n,i)=>({id:"r"+i,number:n}));
+  if(kind==="repeat"){
+    const numbers=v.slice(1);
+    return [...numbers.map((n,i)=>({id:"r"+i,number:n})),{id:"r-result",number:numbers.reduce((a,b)=>v[0]==="+"?a+b:a-b)}];
+  }
   return [];
 }
 
@@ -25,7 +28,7 @@ export function demonstrationCountSequence(step){
   let tally=0;
   let current=-1;
   const carryAcross=step.groups.length>1&&step.groups.every(row=>!/diambil|pasangan|dalam pek/iu.test(row.label))&&
-    (/puluh|ikat|batang longgar/iu.test(step.lead)||step.layout==="pencilSpread");
+    (/puluh|ikat|batang longgar|^sekarang giliran adam/iu.test(step.lead)||step.layout==="pencilSpread");
   if(step.unpaired)selected=together.filter(({index,pos})=>index===0&&pos>=step.pairs);
   else if(/yang masih tinggal|baki/iu.test(step.lead))selected=together.filter(({index})=>!/diambil|dalam bekas|di atas piring/iu.test(step.groups[index].label));
   else if(/sambung bilang/iu.test(step.lead)&&step.groups[0]?.parts){
