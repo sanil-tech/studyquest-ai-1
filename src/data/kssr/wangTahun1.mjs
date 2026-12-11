@@ -111,4 +111,4 @@ export const WANG_MISSIONS=[
  op("Pembaris 20 sen. Pensel 50 sen. Aina ada 60 sen. Adakah wangnya cukup?",S(50,20),["Cukup","Tidak cukup"],"Tidak cukup","Bandingkan 60 sen dengan jumlah harga.","Jumlah harga ialah 70 sen. Aina hanya ada 60 sen."),
  op("Adam beli pemadam 20 sen dan pembaris 20 sen. Dia ada 50 sen. Berapa baki?",S(20,20),["30 sen","10 sen","20 sen"],"10 sen","Tambah kedua-dua harga dahulu, kemudian tolak daripada 50 sen.","20 sen + 20 sen = 40 sen. 50 sen − 40 sen = 10 sen."),
  op("Aina membeli buku RM5 dan pemadam RM1. Dia ada RM10. Berapa baki?",R(5,1),["RM4","RM5","RM6"],"RM4","Tambah harga kedua-duanya dahulu. Kemudian tolak daripada RM10.","RM5 + RM1 = RM6. RM10 − RM6 = RM4.")]
-}];
+] }];
