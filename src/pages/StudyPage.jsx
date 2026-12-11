@@ -252,22 +252,28 @@ export default function StudyPage() {
     if(!childToken||!addSubVersions.length)return;
     let active=true;
     const go=async()=>{
-      const values={};
-      for(let i=0;i<addSubVersions.length&&active;i+=3){
-        await Promise.all(addSubVersions.slice(i,i+3).map(async version=>{
-          try{
-            const {data}=await base44.functions.invoke("completeReviewedAddSubPractice",{mode:"read",child_session_token:childToken,lesson_version_id:version});
-            if(data?.success)values[version]=data.completed?"completed":data.checkpoint?.stage>0?"in_progress":"new";
-          }catch{}
-        }));
+      for(const wait of [0,280]){
+        if(wait)await new Promise(resolve=>setTimeout(resolve,wait));
+        if(!active)return;
+        try{
+          const {data}=await base44.functions.invoke("completeReviewedAddSubPractice",{mode:"catalog",child_session_token:childToken});
+          if(data?.success&&data.statuses){
+            if(active)setAddSubStatus({studentId,values:data.statuses,token:childToken});
+            return;
+          }
+        }catch{/* retry a transient catalog read */}
       }
-      if(active)setAddSubStatus({studentId,values});
+      if(active)setAddSubStatus({studentId,values:{},token:childToken});
     };
     void go();return ()=>{active=false;};
   },[childToken,studentId,addSubVersions]);
   const statusForLesson = (lesson) => {
     if (!lesson) return null;
-    if(lesson.topic_id===ADD_SUB_TOPIC)return addSubStatus.studentId===studentId?addSubStatus.values?.[lesson.published_version_id]:null;
+    if(lesson.topic_id===ADD_SUB_TOPIC){
+      if(!childToken)return "unknown";
+      if(addSubStatus.studentId!==studentId||addSubStatus.token!==childToken)return "loading";
+      return addSubStatus.values?.[lesson.published_version_id]||"unknown";
+    }
     return kenaliSifarPublishedVersion(lesson) ? zeroStatus : kenaliTenPublishedVersion(lesson) ? tenStatus : kenaliTwentyPublishedVersion(lesson) ? twentyStatus : tulisTwentyPublishedVersion(lesson) ? tulisStatus :
       lesson.id==="6b1a093fb3ec8e29c8a217a2"&&comparisonProgress?.key===comparisonKey ? comparisonProgress?.status : reviewedCatalogStatus.studentId===studentId?reviewedCatalogStatus.next?.[lesson.published_version_id]:null;
   };
@@ -279,7 +285,7 @@ export default function StudyPage() {
         <span className="inline-flex items-center gap-1 rounded-full bg-[#E0F2E5] px-2 py-1 text-xs font-bold text-[#12472E]">
           <CheckCircle2 aria-hidden="true" className="size-3.5" /> Selesai
         </span>
-        <span className="text-xs font-semibold text-[#133E30]">Buka semula</span>
+        <span className="text-xs font-semibold text-[#133E30]">{lesson.topic_id===ADD_SUB_TOPIC?"Ulang Kaji":"Buka semula"}</span>
       </span>;
     }
     const label = status === "in_progress" ? "Sambung Pengembaraan" : status === "loading" || status === "unknown" ? "Buka Pengembaraan" : fallback;
@@ -594,7 +600,7 @@ export default function StudyPage() {
                       return (
                         <Link
                           key={les.id}
-                          to={`/study/${selectedSubject.id}/${topic.id}?lessonId=${les.id}`}
+                          to={`/study/${selectedSubject.id}/${topic.id}?lessonId=${les.id}${topic.id===ADD_SUB_TOPIC&&statusForLesson(les)==="completed"?"&ulang=1":""}`}
                           className="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-[#F7F9F5] hover:bg-[#EDF4F0] border border-[#E2E9DE] transition-colors group"
                         >
                           <div className="min-w-0">

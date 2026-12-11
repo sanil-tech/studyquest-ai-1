@@ -8,7 +8,7 @@ import {useViewMode} from "@/lib/ViewModeContext";
 import {requestPortalChildSession} from "@/lib/portalChildSession.mjs";
 import {getChildSessionToken,setChildSessionToken} from "@/lib/childSessionToken";
 
-export default function PublishedAddSubStudent({mission,lessonVersionId,nickname,onMap}){
+export default function PublishedAddSubStudent({mission,lessonVersionId,nickname,onMap,mode="normal",onReview,onBonus}){
   const {user}=useAuth();
   const {isChildMode,selectedChildProfile}=useViewMode();
   const child=isChildMode&&user?.app_role==="parent"&&selectedChildProfile?.id?selectedChildProfile:null;
@@ -43,11 +43,19 @@ export default function PublishedAddSubStudent({mission,lessonVersionId,nickname
     call("read").then(data=>{if(active){setRead(data);setError(null);}}).catch(e=>{if(active)setError(e);});
     return ()=>{active=false;};
   },[call,tryAgain]);
-  const student=useMemo(()=>read?{mission,lessonVersionId,studentId:child?.id||user?.id,nickname:child?.name||nickname,onMap,checkpoint:read.checkpoint,
-    completed:read.completed,bonusClaimed:read.bonusClaimed,
-    renderReward:reward=><SubtopicRewardNotice audioEnabled={false} reward={reward}/>,
-    saveCheckpoint:state=>call("checkpoint",{state}),
-    finish:(bonus,answers)=>call(bonus?"bonus":"complete",{answers})}:null,[mission,lessonVersionId,nickname,child?.name,child?.id,user?.id,onMap,read,call]);
+  const student=useMemo(()=>{
+    if(!read)return null;
+    const review=mode==="review"&&read.completed===true;
+    const startBonus=mode==="bonus"&&read.completed===true&&!read.bonusClaimed;
+    const checkpoint=review?null:startBonus&&!read.checkpoint?.bonus
+      ?{stage:4,furthest:4,index:0,flipped:false,bonus:true,answers:[]}:read.checkpoint;
+    return {mission,lessonVersionId,studentId:child?.id||user?.id,nickname:child?.name||nickname,onMap,onReview,
+      onBonus:read.completed&&!read.bonusClaimed?onBonus:undefined,review,checkpoint,
+      completed:read.completed,bonusClaimed:read.bonusClaimed,
+      renderReward:review?undefined:(reward,sound)=><SubtopicRewardNotice audioEnabled={sound} pace="add-sub" reward={reward}/>,
+      saveCheckpoint:review?undefined:state=>call("checkpoint",{state}),
+      finish:review?undefined:(bonus,answers)=>call(bonus?"bonus":"complete",{answers})};
+  },[mission,lessonVersionId,nickname,child?.name,child?.id,user?.id,onMap,onReview,onBonus,mode,read,call]);
   if(student)return <PublishedAddSubJourney student={student}/>;
   return <section className="mx-auto mt-5 max-w-xl rounded-2xl border border-[#D9E7D9] bg-white p-5">
     {error?.code==="CHILD_SESSION_REQUIRED"?

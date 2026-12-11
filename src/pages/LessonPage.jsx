@@ -74,17 +74,22 @@ export default function LessonPage() {
   if(topicId===ADD_SUB_TOPIC&&subjectId===ADD_SUB_SUBJECT&&params.get("preview")!=="true"&&params.get("published_preview")!=="1"){
     const lessonId=params.get("lessonId")||params.get("lesson_id");
     const route=Object.hasOwn(ADD_SUB_PUBLISHED_IDS,lessonId)?ADD_SUB_PUBLISHED_IDS[lessonId]:null;
-    if(route)return <PinnedAddSubStudent key={route.versionId} route={route} subjectId={subjectId}/>;
+    if(route){
+      const mode=params.get("ulang")==="1"?"review":params.get("bonus")==="1"?"bonus":"normal";
+      return <PinnedAddSubStudent key={route.versionId+":"+mode} route={route} subjectId={subjectId} lessonId={lessonId} mode={mode}/>;
+    }
     return <Navigate replace to={missionMapPath(subjectId,topicId)}/>;
   }
   // Changing subtopics unmounts the previous player before its successor can render.
   return <LessonPageContent key={pathname+search}/>;
 }
 
-function PinnedAddSubStudent({route,subjectId}){
+function PinnedAddSubStudent({route,subjectId,lessonId,mode}){
   const {user}=useAuth();
   const navigate=useNavigate();
-  return <PublishedAddSubStudent mission={route.mission} lessonVersionId={route.versionId}
+  const lessonPath="/study/"+subjectId+"/"+ADD_SUB_TOPIC+"?lessonId="+lessonId;
+  return <PublishedAddSubStudent mission={route.mission} lessonVersionId={route.versionId} mode={mode}
+    onReview={()=>navigate(lessonPath+"&ulang=1")} onBonus={()=>navigate(lessonPath+"&bonus=1")}
     nickname={missionNicknameForUser(user)} onMap={()=>navigate(missionMapPath(subjectId,ADD_SUB_TOPIC))}/>;
 }
 
