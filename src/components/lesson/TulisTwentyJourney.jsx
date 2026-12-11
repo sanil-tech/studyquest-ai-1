@@ -1,5 +1,7 @@
 import {MissionPersonalGreeting,NumberMissionPraise} from "./SukuMissionPersonal";
 import SubtopicRewardNotice from "./SubtopicRewardNotice";
+import SukuMissionSuccess from "./SukuMissionSuccess";
+import {previewMissionAward} from "@/lib/missionClosingFlow.mjs";
 import React, { useEffect, useId, useRef, useState } from "react";
 import { Check, Compass, Flag, Layers, PencilLine, Sparkles } from "lucide-react";
 import storyImage from "@/assets/images/tulis-11-20-storybook.webp";
@@ -190,7 +192,7 @@ export default function TulisTwentyJourney({blocks,sukuAudio,preview=true,onCore
       catch(err){setSaveError(err?.message||"Kemajuan belum disimpan. Cuba sekali lagi.");return;}
       finally{lock.current=false;setSaving(false);}
     }
-    if(index===9)finish();else{I(index+1);voice.play(index===4?"quiz-bonus":"quiz-"+(index+1));}
+    if(index===9)finish();else{I(index+1);voice.play(index===4?null:"quiz-"+(index+1));}
   };
   const feedback=(question,result)=>voice.play(result.correct?"answer-"+question.number:writingFeedback(result));
   useEffect(()=>{if(step>=0)heading.current?.focus();},[step,index,bonus,done]);
@@ -286,7 +288,7 @@ export default function TulisTwentyJourney({blocks,sukuAudio,preview=true,onCore
       </div>
       {seen&&next(index<data(6).cards.length-1?"Kad seterusnya":"Mula pengukuhan",()=>index<data(6).cards.length-1?go(4,index+1):go(5))}
     </>}
-    {step===5&&(done||index===5&&!bonus)&&<SubtopicRewardNotice audioEnabled={voice.enabled} reward={reward} onMap={onMap}/>}
+    {step===5&&done&&bonus&&<SubtopicRewardNotice audioEnabled={voice.enabled} reward={reward} onMap={onMap}/>}
     {step===5&&(done?<><section className="sq-tulis-finale" aria-label="Misi Label Selesai">
       <div className="sq-note-object sq-tulis-seal" aria-hidden="true"><span>★</span></div>
       <div className="space-y-3">
@@ -298,11 +300,10 @@ export default function TulisTwentyJourney({blocks,sukuAudio,preview=true,onCore
           <p className="font-bold text-teal-950">Cuba sebut:</p><p>{data(1).text}</p>
         </div>
       </div>
-    </section><PaperMission play={voice.play} preview={preview}/></>:index===5&&!bonus?<div className="space-y-3">
-      <h3 className="font-bold">Lima latihan selesai!</h3>
-      <NumberMissionPraise mission="writeTwenty"/><p>Kamu boleh tamat sekarang atau cuba lima soalan lagi.</p>
-      <div className="flex flex-wrap gap-2">{next("Cuba 5 soalan pilihan",()=>{B(true);voice.play("quiz-5");})}<button type="button" className={secondary} onClick={finish}>Tamat pengembaraan</button></div>
-    </div>:q&&<>
+    </section><PaperMission play={voice.play} preview={preview}/></>:index===5&&!bonus?<><SukuMissionSuccess mission="writeTwenty" audioEnabled={voice.enabled} closingUrl={voice.urls.finish}
+      reward={preview?previewMissionAward("writeTwenty"):reward} previewReward={preview} onMap={onMap||(()=>D(true))}
+      onBonus={()=>{B(true);voice.play("quiz-5");}}/>
+      <PaperMission play={voice.play} preview={preview}/></>:q&&<>
       <p>{index<5?"Latihan":"Pilihan"} · Soalan {index%5+1} / 5</p>
       {saveError&&<p role="alert">{saveError}</p>}
       <WritingBox saving={saving} key={"quiz"+index} question={q} onFeedback={result=>feedback(q,result)} onNext={nextAnswer} nextLabel={index===9?"Tamat pengembaraan":"Soalan seterusnya"}/>

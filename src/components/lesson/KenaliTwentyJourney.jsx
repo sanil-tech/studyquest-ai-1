@@ -1,5 +1,7 @@
 import {MissionPersonalGreeting,NumberMissionPraise} from "./SukuMissionPersonal";
 import SubtopicRewardNotice from "./SubtopicRewardNotice";
+import SukuMissionSuccess from "./SukuMissionSuccess";
+import {previewMissionAward} from "@/lib/missionClosingFlow.mjs";
 import React, { useEffect, useRef, useState } from "react";
 import { markTwenty } from "../../../base44/shared/kenaliTwentyLearning.mjs";
 import KenaliTwentyStory from "./KenaliTwentyStory";
@@ -100,10 +102,10 @@ export default function KenaliTwentyJourney({lesson, preview=true, onCoreComplet
     if(index===9){finish();return}
     if(index===4) void saveCore();
     I(index+1);
-    voice.play(index===4?"bonus":"question-"+(index+1));
+    voice.play(index===4?null:"question-"+(index+1));
   };
   return <section aria-label={preview?"Pratonton Kenali 11 hingga 20":"Kenali 11 hingga 20"} className="space-y-4 rounded-2xl border border-teal-100 bg-white p-4 text-slate-950 sm:p-6">
-    {stage===5&&(finished||index===5&&!revealed)&&<SubtopicRewardNotice audioEnabled={voice.enabled} reward={reward} onMap={onMap}/>}
+    {stage===5&&finished&&index>=9&&<SubtopicRewardNotice audioEnabled={voice.enabled} reward={reward} onMap={onMap}/>}
     {bonusError&&<p role="alert">{bonusError}</p>}
     <audio ref={voice.player} preload="none" onError={voice.mediaError}/>
     <p className="text-sm font-bold uppercase text-teal-800">Kenali 11 hingga 20 · Suku Penyu</p>
@@ -154,10 +156,9 @@ export default function KenaliTwentyJourney({lesson, preview=true, onCoreComplet
         onMark={id=>P(v=>v.includes(id)?v:[...v,id])} revealed={revealed} onReveal={()=>{R(!revealed);voice.play(revealed?"flash":"total-"+current.number)}}/>
       {revealed&&button(index+1<flash.length?"Kad seterusnya":"Ke Pengukuhan: mula latihan",()=>index+1<flash.length?go(4,index+1,"flash"):go(5,0,"question-0"))}
     </>}
-    {stage===5&&(finished?<div role="status"><h3 className="text-xl font-bold">Pengembaraan selesai!</h3>{index>5?<p>{copy.finish}</p>:<NumberMissionPraise mission="twenty"/>}</div>:index===5&&!revealed?<><h3 className="text-lg font-bold">Lima latihan selesai!</h3>
-      {(!onCoreComplete||saveState==="done")&&<NumberMissionPraise mission="twenty"/>}
-      <p>{copy.bonus}</p>
-      <div className="flex flex-wrap gap-2">{button("Cuba 5 soalan pilihan",()=>{R(true);voice.play("question-5")},!!onCoreComplete&&saveState!=="done")}{button("Tamat pengembaraan",finish)}</div></>:q&&<>
+    {stage===5&&(finished?<div role="status"><h3 className="text-xl font-bold">Pengembaraan selesai!</h3>{index>5?<p>{copy.finish}</p>:<NumberMissionPraise mission="twenty"/>}</div>:index===5&&!revealed?<SukuMissionSuccess mission="twenty" audioEnabled={voice.enabled} closingUrl={voice.urls.finish}
+      reward={preview?previewMissionAward("twenty"):reward} previewReward={preview} waiting={!!onCoreComplete&&saveState!=="done"}
+      onMap={onMap||(()=>F(true))} onBonus={()=>{R(true);voice.play("question-5")}}/>:q&&<>
       <p>{index<5?"Latihan":"Pilihan"} · Soalan {1+index%5} / 5</p><h3 className="text-xl font-bold">{twentyQuizPrompt[q.skill]||q.stem}</h3>
       {q.cue&&<p className="text-3xl font-extrabold">{q.cue}</p>}
       {q.visual&&<Trays groups={q.visual} challenge/>}

@@ -1,6 +1,8 @@
-import {MissionPersonalGreeting,NumberMissionPraise} from "./SukuMissionPersonal";
+import {MissionPersonalGreeting} from "./SukuMissionPersonal";
 import {missionInvitation} from "@/lib/sukuMissionCopy.mjs";
 import SubtopicRewardNotice from "./SubtopicRewardNotice";
+import SukuMissionSuccess from "./SukuMissionSuccess";
+import {previewMissionAward} from "@/lib/missionClosingFlow.mjs";
 import React, { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import confetti from "canvas-confetti";
 import { ArrowLeft, ArrowRight, CheckCircle2, Hand, RotateCcw, Sparkles, Volume2, VolumeX } from "lucide-react";
@@ -1118,11 +1120,13 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
         </section>}
         {score !== undefined && <section className={card + " space-y-3"}>
           <h3 className="flex items-center gap-2 text-xl font-bold"><CheckCircle2 className="size-6 text-[#0F5132]" />{round === "core" ? "Pengukuhan selesai" : "Laluan Rahsia selesai"}</h3>
-          {round==="core"&&(!saveJourney||settlements.core)&&<NumberMissionPraise mission="zero"/>}
+          {round==="core"&&(!saveJourney||settlements.core)&&<SukuMissionSuccess mission="zero"
+            audioEnabled={!feedbackMuted} reward={results.practice===undefined?(isAdminPreview?previewMissionAward("zero"):settlements.core):null} previewReward={isAdminPreview}
+            onMap={saveJourney&&onMap?onMap:finish} onBonus={!finished?()=>showRound("practice"):undefined}/> }
           <p role="status">{score} daripada {questions.length} betul pada cubaan pertama.</p>
           <p className="text-sm text-[#405A4D]">{round === "core" ? "Maklum balas latihan sahaja. Tiada penilaian TP." : "Bonus tidak mengubah hasil Pengukuhan."}</p>
           {saveJourney && (settlements[round]
-            ? <SubtopicRewardNotice audioEnabled={!feedbackMuted} reward={settlements[round]}/>
+            ? round!=="core"&&<SubtopicRewardNotice audioEnabled={!feedbackMuted} reward={settlements[round]}/>
             : <p role="status" className="font-semibold text-[#0F5132]">{claimError===round?"Ganjaran belum disimpan.":"Menyimpan ganjaran…"}</p>)}
           {saveJourney&&claimError===round&&<Button type="button" variant="outline" onClick={()=>claim(round)}>Cuba simpan semula</Button>}
           <ol className="space-y-2">{questions.map(q => <li key={q.id} className="rounded-xl bg-[#F4F6F0] p-3">
@@ -1130,10 +1134,8 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
             <p>{answers[q.id] === q.correct ? "Betul. " : "Jawapan yang betul: " + q.choices[q.correct] + ". "}{q.feedback}</p>
           </li>)}</ol>
           <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
-            {results.core !== undefined && !finished && <Button type="button" className={primary} disabled={saveJourney&&!settlements.core} onClick={saveJourney&&onMap?onMap:finish}>{saveJourney&&onMap?"Kembali ke peta":"Tamatkan pengembaraan"}</Button>}
-            {!finished && (round === "core"
-              ? <Button type="button" variant="outline" disabled={saveJourney&&!settlements.core} onClick={() => showRound("practice")}>{saveJourney?"Cuba Laluan Rahsia · +5 syiling (pilihan)":"Buka Laluan Rahsia (pilihan)"}</Button>
-              : <Button type="button" variant="outline" onClick={() => showRound("core")}>Lihat semula hasil pengukuhan</Button>)}
+            {round!=="core"&&results.core !== undefined && !finished && <Button type="button" className={primary} disabled={saveJourney&&!settlements.core} onClick={saveJourney&&onMap?onMap:finish}>{saveJourney&&onMap?"Kembali ke peta":"Tamatkan pengembaraan"}</Button>}
+            {!finished&&round!=="core"&&<Button type="button" variant="outline" onClick={() => showRound("core")}>Lihat semula hasil pengukuhan</Button>}
           </div>
         </section>}
         {finishError && <p role="alert">Belum dapat menamatkan pengembaraan. Cuba lagi.</p>}

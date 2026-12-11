@@ -1,6 +1,8 @@
-import {MissionPersonalGreeting,NumberMissionPraise} from "./SukuMissionPersonal";
-import SubtopicRewardNotice from "./SubtopicRewardNotice";
-import React,{useContext,useMemo,useState} from "react";
+import {MissionPersonalGreeting} from "./SukuMissionPersonal";
+import SukuMissionSuccess from "./SukuMissionSuccess";
+import {NumberClosingRewardContext} from "@/lib/numberClosingRewardContext";
+import {previewMissionAward} from "@/lib/missionClosingFlow.mjs";
+import React,{useMemo,useState} from "react";
 import ReviewNarration,{ReviewNarrationSwitch} from "./ReviewNarration";
 import {ReviewNarrationContext} from "@/lib/reviewNarrationContext";
 import RambutanMissionOutcome from "./RambutanMissionOutcome";
@@ -10,25 +12,17 @@ import MissionStoryFrame from "./MissionStoryFrame";
 import SukuTrail from "./SukuTrail";
 import MathVisualDiagram from "./MathVisualDiagram";
 import {findCuratedMathYear1Lesson} from "@/data/kssr/matematikTahun1";
-import suku from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
 import {practiceQuestions} from "../../../base44/shared/numberCuratedQuestions.mjs";
 
 function CompareFinish({onMap,onBonus}){
- return <section aria-label="Misi berjaya!" className="space-y-4 rounded-2xl border border-emerald-200 bg-emerald-50 p-4">
-  <ReviewNarration slot="mission-success"/>
-  <img src={suku} alt="Suku Penyu" className="size-16 rounded-full object-cover"/><h3 className="text-2xl font-extrabold">Misi berjaya!</h3>
-  <NumberMissionPraise mission="compare" noRecap/>
-  <RambutanMissionOutcome art="https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/34a7fd5a077b40a278c462f39be4b7dd_banyak-sedikit-penutup-padanan-meja.webp"/>
-  <p><strong>Hari ini kamu belajar:</strong> Kumpulan yang ada buah berbaki lebih banyak. Jika tiada baki, kedua-dua kumpulan sama banyak.</p>
-  <div className="flex flex-wrap gap-2"><button className={button} type="button" onClick={onMap}>Kembali ke peta</button>
-  {onBonus&&<button className={neutral} type="button" onClick={onBonus}>Cuba soalan bonus</button>}</div>
- </section>;
+ return <SukuMissionSuccess mission="compare" onMap={onMap} onBonus={onBonus}
+  scene={<RambutanMissionOutcome art="https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/34a7fd5a077b40a278c462f39be4b7dd_banyak-sedikit-penutup-padanan-meja.webp"/>}/>;
 }
-export default function BanyakSedikitStudent({release,onMap,onCoreComplete,onBonusComplete,onReviewComplete}){
+export default function BanyakSedikitStudent({release,onMap,onCoreComplete,onBonusComplete,onReviewComplete,onNext}){
  const [enabled,setEnabled]=useState(true);
- const ctx=useMemo(()=>({enabled,toggle:()=>setEnabled(v=>!v),urls:Object.fromEntries(Object.entries(release.clips).map(([k,v])=>[k,v.url]))}),[enabled,release]);
+ const ctx=useMemo(()=>({enabled,ending:release.ending,toggle:()=>setEnabled(v=>!v),urls:Object.fromEntries(Object.entries(release.clips).map(([k,v])=>[k,v.url]))}),[enabled,release]);
  const lesson=useMemo(()=>findCuratedMathYear1Lesson({subtopic:release.name}),[release.name]);
- return <ReviewNarrationContext.Provider value={ctx}><CompareJourney lesson={lesson} title={release.name} onMap={onMap} onCoreComplete={onCoreComplete} onBonusComplete={onBonusComplete} onReviewComplete={onReviewComplete}/></ReviewNarrationContext.Provider>;
+ return <ReviewNarrationContext.Provider value={ctx}><CompareJourney lesson={lesson} title={release.name} onMap={onMap} onCoreComplete={onCoreComplete} onBonusComplete={onBonusComplete} onReviewComplete={onReviewComplete} onNext={onNext}/></ReviewNarrationContext.Provider>;
 }
 const button="min-h-11 max-w-full rounded-xl bg-teal-900 px-4 py-2 text-base font-bold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";
 const neutral="min-h-11 max-w-full rounded-xl border border-teal-700 bg-white px-4 py-2 text-base font-semibold text-teal-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-70";
@@ -36,9 +30,8 @@ const card="min-w-0 space-y-4 break-words rounded-2xl border border-emerald-200 
 function MobileVisual({visual}){
  return visual?<div className="mx-auto w-full min-w-0 max-w-xl overflow-x-auto"><MathVisualDiagram visual={visual}/></div>:null;
 }
-function CompareJourney({lesson,title,onMap,onCoreComplete,onBonusComplete,onReviewComplete}){
+function CompareJourney({lesson,title,onMap,onCoreComplete,onBonusComplete,onReviewComplete,onNext}){
  const kind="compare";
- const narration=useContext(ReviewNarrationContext);
  const [stage,setStage]=useState(0),[furthest,setFurthest]=useState(0),[sample,setSample]=useState(0),[choice,setChoice]=useState(""),[reveal,setReveal]=useState(false),[index,setIndex]=useState(0),[offer,setOffer]=useState(false),[done,setDone]=useState(false);
  const [reward,setReward]=useState(null);
  const [savedAnswers,setSavedAnswers]=useState([]);
@@ -54,8 +47,8 @@ function CompareJourney({lesson,title,onMap,onCoreComplete,onBonusComplete,onRev
      finally{setSaving(false);}
    }
    setSavedAnswers(answers);
-   if(index===4){setOffer(true);return;}
-   if(index===9){setDone(true);onReviewComplete?.();return;}
+   if(index===4){if(!onCoreComplete)setReward(previewMissionAward(kind));setOffer(true);return;}
+   if(index===9){if(!onBonusComplete)setReward(null);setDone(true);onReviewComplete?.();return;}
    setChoice("");setIndex(i=>i+1);
  }
  const celebration=useDraftPracticeCelebration(stage===4&&!done?(!offer?index:null):null);
@@ -77,7 +70,7 @@ function CompareJourney({lesson,title,onMap,onCoreComplete,onBonusComplete,onRev
  return <section aria-label={"Pengembaraan "+title} className="mx-auto w-full max-w-2xl min-w-0 space-y-4 text-teal-950">
   <h2 className="break-words text-2xl font-extrabold">{title}</h2>
   <SukuTrail stage={stage} furthest={furthest} complete={done||offer||index>=5} onGoTo={done||offer||index>=5?undefined:go}/>
-  {(offer||done)&&<SubtopicRewardNotice audioEnabled={narration?.enabled&&celebration.sound} reward={reward}/> }
+  <NumberClosingRewardContext.Provider value={{reward:offer||done?reward:null,preview:!onCoreComplete,sound:celebration.sound,onNext}}>
   <ReviewNarrationSwitch/><ReviewNarration slot={slot} waiting={waitingAudio}/>
   {done?<CompareFinish onMap={onMap}/>:<>
   {stage===0&&<div className={card}><MissionPersonalGreeting/>
@@ -102,5 +95,6 @@ function CompareJourney({lesson,title,onMap,onCoreComplete,onBonusComplete,onRev
     {saveError&&<p role="alert">{saveError}</p>}{choice===q.answer&&<button type="button" className={button} disabled={saving} onClick={advance}>{index===9?"Tamat pengembaraan":index===4?"Selesai latihan teras":"Soalan seterusnya"}</button>}
   </div>)}
   </>}
+ </NumberClosingRewardContext.Provider>
  </section>;
 }

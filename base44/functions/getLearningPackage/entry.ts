@@ -729,7 +729,8 @@ Deno.serve(async (req) => {
         .map((l: any) => ({
           id: l.id,
           title: l.topic_name || l.title || '',
-          sp_code: l.sp_code || ''
+          sp_code: l.sp_code || '',
+          student_ready: l.content_status === "published" && Boolean(l.published_version_id)
         })),
       version: {
         id: versionId,

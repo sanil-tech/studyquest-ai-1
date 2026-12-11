@@ -60,3 +60,39 @@
     animation:sq-badge-arrive .62s 1.55s ease-out both;
   }
 }
+
+/* Familiar dashboard artwork and a single, readable journey for each reward. */
+.sq-celebrate-confetti{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.sq-celebrate-confetti i{position:absolute;top:0;left:var(--sq-confetti-edge);width:7px;height:11px;border-radius:2px;background:var(--sq-confetti-tone);opacity:0}
+.sq-celebrate-confetti i:nth-child(3n){width:8px;height:8px;border-radius:50%}
+.sq-celebrate[data-pace=adventure] .sq-celebrate-chip{display:grid;grid-template-columns:minmax(0,1fr) clamp(38px,12vw,76px);gap:4px;min-width:0}
+.sq-celebrate[data-pace=adventure] .sq-celebrate-coins{border-color:#edd195;background:linear-gradient(135deg,#fff9e6,#ffedbf)}
+.sq-celebrate[data-pace=adventure] .sq-celebrate-xp{border-color:#bee5d3;background:linear-gradient(135deg,#f2fff8,#ddf7eb)}
+.sq-celebrate-destination{display:block;font-size:.72rem;line-height:1.2;font-weight:800;margin-bottom:3px;overflow-wrap:anywhere}
+.sq-celebrate[data-pace=adventure] .sq-celebrate-chip strong{font-variant-numeric:tabular-nums}
+.sq-celebrate-wallet-vault{isolation:isolate;position:relative;align-self:center;display:grid;place-items:center;min-width:0}
+.sq-celebrate-wallet-vault img,.sq-celebrate-xp-art{display:block;width:100%;height:auto;object-fit:contain;user-select:none;pointer-events:none}
+.sq-celebrate-wallet-slot{position:absolute;left:29%;right:19%;top:45%;height:5px;border-radius:999px;background:#8a571f;box-shadow:0 2px 0 #ffe6a3;z-index:1}
+.sq-celebrate[data-pace=adventure] .sq-celebrate-wallet-vault i{z-index:2;left:51%;top:45%;width:13px;height:13px;background:#ffc757;border:2px solid #a96524;box-shadow:inset 0 0 0 1px #ffe9ae}
+.sq-celebrate-xp-flight{position:absolute;z-index:3;left:var(--sq-flight-x);top:var(--sq-flight-y);width:52px;height:42px;object-fit:contain;opacity:0;pointer-events:none;user-select:none}
+@media(prefers-reduced-motion:no-preference){
+  .sq-celebrate[data-motion=yes] .sq-celebrate-confetti i{animation:sq-adventure-confetti 1.55s var(--sq-confetti-delay) cubic-bezier(.13,.54,.26,1) both}
+  .sq-celebrate[data-motion=yes][data-pace=adventure] .sq-celebrate-wallet-vault i{
+    animation:sq-wallet-coin var(--sq-coinFallMs) calc(var(--sq-firstCoinMs) + var(--sq-i)*var(--sq-coinSpacingMs)) ease-in both
+  }
+  .sq-celebrate[data-motion=yes][data-pace=adventure] .sq-celebrate-xp-flight{
+    animation:sq-xp-flight var(--sq-xpFlightMs) var(--sq-xpStartMs) cubic-bezier(.35,.02,.54,1) both
+  }
+  .sq-celebrate[data-motion=yes][data-pace=adventure] .sq-celebrate-meter span{animation:sq-meter .68s var(--sq-eggUpdateMs) ease-out both}
+  .sq-celebrate[data-motion=yes][data-pace=adventure] .sq-celebrate-companion:not([data-hatch=yes]) .sq-celebrate-shell{animation:sq-egg-wiggle .62s var(--sq-eggUpdateMs) ease-out both}
+  .sq-celebrate[data-motion=yes][data-pace=adventure] [data-hatch=yes] .sq-celebrate-shell{animation:sq-hatch .92s var(--sq-eggUpdateMs) ease-in-out both}
+  .sq-celebrate[data-motion=yes][data-pace=adventure] [data-hatch=yes] .sq-celebrate-numerix{animation:sq-rise .48s calc(var(--sq-eggUpdateMs) + .64s) ease-out both}
+}
+@keyframes sq-adventure-confetti{0%{transform:translateY(-10px) rotate(0);opacity:0}22%{opacity:.95}72%{opacity:.8}100%{transform:translate(var(--sq-confetti-x),var(--sq-confetti-y)) rotate(var(--sq-confetti-turn));opacity:0}}
+@keyframes sq-wallet-coin{0%{transform:translate(calc(var(--sq-x) - 50%),-49px) rotate(-22deg);opacity:0}28%{opacity:1}86%{opacity:1}100%{transform:translate(-50%,0) scale(.28) rotate(32deg);opacity:0}}
+@keyframes sq-xp-flight{
+  0%{transform:translate(-50%,-50%) scale(1);opacity:0}
+  14%{opacity:1}
+  46%{transform:translate(calc(-50% + var(--sq-flight-dx)*.45),calc(-50% + var(--sq-flight-dy)*.42 - 17px)) scale(1.12);opacity:1}
+  100%{transform:translate(calc(-50% + var(--sq-flight-dx)),calc(-50% + var(--sq-flight-dy))) scale(.36);opacity:0}
+}

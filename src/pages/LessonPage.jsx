@@ -1,3 +1,6 @@
+import {ADD_SUB_CHAPTER} from "@/data/kssr/tambahTolakTahun1.mjs";
+import {NumberClosingRewardContext} from "@/lib/numberClosingRewardContext";
+import {nextPublishedNumberSibling} from "@/lib/numberLiveCatalog.mjs";
 import {ADD_SUB_PUBLISHED_IDS} from "../../base44/shared/reviewedAddSubPublishedIds.mjs";
 import PublishedAddSubStudent from "@/components/lesson/PublishedAddSubStudent";
 import {ADD_SUB_TOPIC,ADD_SUB_SUBJECT,verifiedAddSubMarker} from "../../base44/shared/reviewedAddSubRelease.mjs";
@@ -88,9 +91,13 @@ function PinnedAddSubStudent({route,subjectId,lessonId,mode}){
   const {user}=useAuth();
   const navigate=useNavigate();
   const lessonPath="/study/"+subjectId+"/"+ADD_SUB_TOPIC+"?lessonId="+lessonId;
+  const current=ADD_SUB_CHAPTER.findIndex(item=>item.id===route.mission);
+  const nextMission=current>=0?ADD_SUB_CHAPTER[current+1]?.id:undefined;
+  const nextId=nextMission?Object.keys(ADD_SUB_PUBLISHED_IDS).find(id=>ADD_SUB_PUBLISHED_IDS[id].mission===nextMission):undefined;
+  const onNext=nextId?()=>navigate("/study/"+subjectId+"/"+ADD_SUB_TOPIC+"?lessonId="+encodeURIComponent(nextId)):undefined;
   return <PublishedAddSubStudent mission={route.mission} lessonVersionId={route.versionId} mode={mode}
     onReview={()=>navigate(lessonPath+"&ulang=1")} onBonus={()=>navigate(lessonPath+"&bonus=1")}
-    nickname={missionNicknameForUser(user)} onMap={()=>navigate(missionMapPath(subjectId,ADD_SUB_TOPIC))}/>;
+    nickname={missionNicknameForUser(user)} onNext={onNext} onMap={()=>navigate(missionMapPath(subjectId,ADD_SUB_TOPIC))}/>;
 }
 
 function LessonPageContent() {
@@ -563,6 +570,8 @@ function LessonPageContent() {
       ? packageData.sibling_lessons
       : [];
     const activeLessonId = packageData?.lesson?.id || lessonIdParam;
+    const nextNumber=topicId===NUMBER_PRODUCTION_TOPIC&&!isPreviewMode?nextPublishedNumberSibling(siblingLessons,activeLessonId):null;
+    const onNextNumber=nextNumber?()=>navigate(`/study/${subjectId}/${topicId}?lessonId=${encodeURIComponent(nextNumber.id)}`):undefined;
 
     return (
       <div className="min-h-screen bg-[#F7F8F4] text-[#10261F] pb-16">
@@ -620,10 +629,11 @@ function LessonPageContent() {
           </aside>}
           {canPublishNumber&&<ReviewedNumberPublishPanel key={releaseVersionId} versionId={releaseVersionId} title={numberRelease.name} reviewComplete={completedNumberReview===releaseVersionId}/>}
           <MissionNicknameContext.Provider value={missionNicknameForUser(currentUser,isPreviewMode)}>
-          {releaseVersionId ? <ReviewedNumberStudent key={releaseVersionId} release={numberRelease} onMap={backToMissionMap}
+          <NumberClosingRewardContext.Provider value={{onNext:onNextNumber}}>
+          {releaseVersionId ? <ReviewedNumberStudent key={releaseVersionId} release={numberRelease} onMap={backToMissionMap} onNext={onNextNumber}
             onReviewComplete={canPublishNumber?()=>setCompletedNumberReview(releaseVersionId):undefined}
             {...rewardActions("completeReviewedNumberPractice",releaseVersionId)}/> : numberRelease?.mission==="compare" ? (
-            <BanyakSedikitStudent key={v2LessonData.lesson_version_id} release={numberRelease} onMap={backToMissionMap}
+            <BanyakSedikitStudent key={v2LessonData.lesson_version_id} release={numberRelease} onMap={backToMissionMap} onNext={onNextNumber}
               onReviewComplete={canPublishComparison?()=>setCompletedComparisonReview(comparisonVersionId):undefined}
               {...rewardActions("completeBanyakSedikitPractice",v2LessonData.lesson_version_id)}/>) : isTulisPackage ? (tulisView ? (
             <TulisTwentyJourney key={v2LessonData.lesson_version_id} onMap={isPreviewMode?undefined:backToMissionMap} blocks={tulisView.blocks} sukuAudio={tulisView.sukuAudio} preview={isPreviewMode}
@@ -699,6 +709,7 @@ function LessonPageContent() {
           onNavigateBack={() => navigate(`/study/${subjectId || ''}`)}
           onMistake={handleMistake}
         />}
+          </NumberClosingRewardContext.Provider>
           </MissionNicknameContext.Provider>
         </div>
         <AITutorPanel

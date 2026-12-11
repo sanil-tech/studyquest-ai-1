@@ -1,5 +1,7 @@
 import {MissionPersonalGreeting,NumberMissionPraise} from "./SukuMissionPersonal";
 import SubtopicRewardNotice from "./SubtopicRewardNotice";
+import SukuMissionSuccess from "./SukuMissionSuccess";
+import {previewMissionAward} from "@/lib/missionClosingFlow.mjs";
 import React, { useEffect, useRef, useState } from "react";
 import sukuPortrait from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
 import { afterTenFeedback, holdTenCountAudio } from "@/lib/tenFeedbackAdvance.mjs";
@@ -161,7 +163,7 @@ export default function KenaliTenJourney({lesson, isPreview = true, onCoreComple
         catch(e){saveStateRef.current="saved";setSaveState("saved");setSaveMessage(e.message);return;}
       }
     }
-    if(index===4){setResult(true);play(part===0?"bonus":"finish");if(part===0)void saveCore();return}
+    if(index===4){setResult(true);play(part===0?null:"finish");if(part===0)void saveCore();return}
     setChoice(null);setIndex(index+1);play("question-"+(part*5+index+1));
   };
   const chooseQuiz=i=>{
@@ -172,7 +174,7 @@ export default function KenaliTenJourney({lesson, isPreview = true, onCoreComple
   };
 
   return <section className={panel+" space-y-4"} aria-label="Pengembaraan Kenali 1 hingga 10">
-    {stage===4&&(result||finished)&&<SubtopicRewardNotice audioEnabled={enabled} reward={reward} onMap={onMap}/>}
+    {stage===4&&part===1&&(result||finished)&&<SubtopicRewardNotice audioEnabled={enabled} reward={reward} onMap={onMap}/>}
     {part===1&&saveMessage&&<p role="alert">{saveMessage}</p>}
     <audio ref={player} preload="none" onError={()=>setAudioError(true)}/>
     <div className="flex flex-wrap items-start justify-between gap-3">
@@ -237,13 +239,11 @@ export default function KenaliTenJourney({lesson, isPreview = true, onCoreComple
         }}>{flash===flashes.length-1?"Ke Pengukuhan: mula latihan":"Kad seterusnya"}</button>}
       </div>
     </>}
-    {stage===4&&(finished?<div role="status"><h3 className="text-xl font-bold">Pengembaraan selesai!</h3>{part===1?<p>{TEN_COPY.finish}</p>:<NumberMissionPraise mission="ten"/>}</div>:result?<>
-      <h3 className="text-xl font-bold">{part===0?"Lima soalan selesai!":"Laluan Rahsia selesai!"}</h3>
-      {part===0&&(!onCoreComplete||saveState==="saved")&&<NumberMissionPraise mission="ten"/>}
-      {part===0&&<p>Mahukah kamu cuba lima soalan lagi? Kamu juga boleh tamat sekarang.</p>}
-      <div className="flex flex-wrap gap-2">{part===0&&<button disabled={!!onCoreComplete&&saveState!=="saved"} className={outline} onClick={()=>{setPart(1);setIndex(0);setChoice(null);setMarks([]);setResult(false);play("question-5")}}>Cuba Laluan Rahsia</button>}
-        <button className={forward} onClick={()=>{setFinished(true);play("finish")}}>Tamat pengembaraan</button></div>
-    </>:q&&<>
+    {stage===4&&(finished?<div role="status"><h3 className="text-xl font-bold">Pengembaraan selesai!</h3>{part===1?<p>{TEN_COPY.finish}</p>:<NumberMissionPraise mission="ten"/>}</div>:result&&part===0?<SukuMissionSuccess mission="ten" audioEnabled={enabled} closingUrl={urls.finish}
+      reward={isPreview?previewMissionAward("ten"):reward} previewReward={isPreview} waiting={!!onCoreComplete&&saveState!=="saved"}
+      onMap={onMap||(()=>setFinished(true))} onBonus={()=>{setPart(1);setIndex(0);setChoice(null);setMarks([]);setResult(false);play("question-5")}}/>
+      :result?<><h3 className="text-xl font-bold">Laluan Rahsia selesai!</h3>
+      <button className={forward} onClick={()=>{setFinished(true);play("finish")}}>Tamat pengembaraan</button></>:q&&<>
       <p className="font-bold text-teal-900">{part===0?"Latihan":"Laluan Rahsia"} · Soalan {index+1} / 5</p>
       <h3 ref={quizQuestion} tabIndex={-1} className="text-xl font-extrabold">{qc.prompt}</h3>
       {qc.digit&&<p className="w-fit rounded-2xl bg-teal-50 px-5 py-2 text-5xl font-black">{qc.digit}</p>}
