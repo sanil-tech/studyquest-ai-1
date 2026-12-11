@@ -12,6 +12,9 @@ import StudyQuestPreviewTrail from "@/components/StudyQuestPreviewTrail.jsx";
 import StudyQuestMemoryCard from "@/components/StudyQuestMemoryCard.jsx";
 import AddSubDemonstration from "@/components/AddSubDemonstration.jsx";
 import "./pecahanPreview.css";
+import MissionCelebrationDialog from "@/components/lesson/MissionCelebrationDialog";
+import SubtopicRewardNotice from "@/components/lesson/SubtopicRewardNotice";
+import {previewMissionAward} from "@/lib/missionClosingFlow.mjs";
 
 const marks=["A","B","C"];
 
@@ -201,7 +204,7 @@ function CheckQuestions({items,bonus=false,onDone}){
   <div className="fp-actions"><button className={action} type="button" disabled={!correct} onClick={next}>{i+1===items.length?"Selesaikan":"Soalan seterusnya"} <ArrowRight size={17} aria-hidden="true"/></button></div>
  </>;
 }
-function LessonPreview({lesson,test,stage,go,advance,done,bonus,onDone,onBonus,bonusDone,nickname,back}){
+function LessonPreview({lesson,test,stage,go,advance,done,bonus,onDone,onBonus,bonusDone,nickname,back,onCelebrate}){
  const [card,setCard]=useState(0),say=sceneReading(lesson,nickname);
  if(lesson.optional)return <>
   <StoryArt lesson={lesson}/><h2>{lesson.title}</h2><VoiceText>{say.story}</VoiceText><Suku>{say.challenge}</Suku>
@@ -213,10 +216,10 @@ function LessonPreview({lesson,test,stage,go,advance,done,bonus,onDone,onBonus,b
  </>;
  if((done&&!bonus)||(bonus&&bonusDone))return <>
   {!bonus&&<StoryArt lesson={lesson} closing/>}
-  <p className="fp-kicker">{bonus?"Cabaran pilihan":"Misi Berjaya"}</p>
+  <p className="fp-kicker">{bonus?"Cabaran pilihan":"Babak penutup"}</p>
   <h2>{bonus?"Bonus Selesai":say.closing}</h2>
   {!bonus&&<><VoiceText>{say.result}</VoiceText><Suku>{say.skill}</Suku></>}
-  <div className="fp-actions"><button type="button" className={action} onClick={back}>Kembali ke peta</button>{!bonus&&<button type="button" className={button} onClick={onBonus}>Cuba Bonus</button>}</div>
+  <div className="fp-actions">{bonus?<button type="button" className={action} onClick={back}>Kembali ke peta</button>:<button type="button" className={action} onClick={onCelebrate}>Lihat sambutan</button>}</div>
  </>;
  if(stage===0)return <>
   <Suku>{say.greet}</Suku><StoryArt lesson={lesson}/><p className="fp-kicker">Babak Pembuka</p><h2>{lesson.scene}</h2><VoiceText>{say.story}</VoiceText><Suku>{say.challenge}</Suku>
@@ -253,15 +256,23 @@ function ScriptReview({lesson}){
 function WorkArea({lesson,test,nickname,onMap}){
  const [stage,go]=useState(0),[furthest,furthestSet]=useState(0),[done,setDone]=useState(false),[bonus,setBonus]=useState(false),[bonusDone,setBonusDone]=useState(false);
  const heading=useRef(null);
- function jump(i){go(i);setDone(false);setBonus(false);setBonusDone(false);requestAnimationFrame(()=>heading.current?.focus({preventScroll:true}));}
+ const [celebrate,setCelebrate]=useState(false);
+ const openBonus=()=>{setCelebrate(false);setBonus(true);setBonusDone(false);};
+ function jump(i){setCelebrate(false);go(i);setDone(false);setBonus(false);setBonusDone(false);requestAnimationFrame(()=>heading.current?.focus({preventScroll:true}));}
  function advance(i){furthestSet(n=>Math.max(n,i));jump(i);}
  const visible=lesson.optional?null:FRAC_STOPS;
  return <>
   {visible&&<StudyQuestPreviewTrail stage={stage} onSelect={jump} done={done} furthest={test?furthest:4}/>}
   <article className="fp-stage" ref={heading} tabIndex={-1} aria-label={lesson.title}>
    <LessonPreview key={stage+":"+String(bonus)} lesson={lesson} test={test} stage={stage} go={jump} advance={advance} done={done} bonus={bonus} bonusDone={bonusDone} nickname={nickname} back={onMap}
-    onDone={()=>bonus?setBonusDone(true):setDone(true)} onBonus={()=>{setBonus(true);setBonusDone(false);}}/>
+    onDone={()=>bonus?setBonusDone(true):setDone(true)} onCelebrate={()=>setCelebrate(true)}/>
   </article>
+  <MissionCelebrationDialog open={done&&!bonus&&celebrate} onClose={()=>setCelebrate(false)} preview actions={<>
+   <button type="button" className={action} onClick={onMap}>Kembali ke peta</button>
+   <button type="button" className={button} onClick={openBonus}>Cuba Bonus</button>
+  </>}>
+   <SubtopicRewardNotice preview reward={previewMissionAward(lesson.id)}/>
+  </MissionCelebrationDialog>
   {!test&&<ScriptReview lesson={lesson}/>}
  </>;
 }

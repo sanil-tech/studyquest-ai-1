@@ -88,7 +88,7 @@ function Companion({receipt,motion}) {
 function MapAction({onMap}) {
   return onMap?<button type="button" onClick={onMap} className="min-h-11 inline-flex items-center gap-2 rounded-xl bg-teal-900 px-4 py-2 font-bold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"><ArrowLeft size={18} aria-hidden="true"/>Kembali ke peta</button>:null;
 }
-function NewAward({reward,onMap,receipt,audioEnabled,pace}) {
+function NewAward({reward,onMap,receipt,audioEnabled,pace,preview}) {
   const core=reward.xp>0;
   const title=useRef(null);
   const newBadges=core?missionCelebrationBadges(receipt):[];
@@ -115,7 +115,7 @@ function NewAward({reward,onMap,receipt,audioEnabled,pace}) {
       </div>
       <Sparkles aria-hidden="true" className="sq-celebrate-spark"/>
     </div>
-    <div className="sq-celebrate-stats" role="status" aria-label={`Ganjaran disimpan: ${reward.coins} syiling dan ${reward.xp} XP`}>
+    <div className="sq-celebrate-stats" role="status" aria-label={`${preview?"Ganjaran contoh":"Ganjaran disimpan"}: ${reward.coins} syiling dan ${reward.xp} XP`}>
       <div className="sq-celebrate-chip sq-celebrate-coins">
         <Coins size={22} aria-hidden="true"/><div><strong>+{reward.coins} syiling</strong>
         {receipt&&<p className="text-sm">Baki: <CoinBalance receipt={receipt} motion={motion} pace={pace}/></p>}</div>
@@ -150,11 +150,11 @@ function NewAward({reward,onMap,receipt,audioEnabled,pace}) {
   </section>;
 }
 
-export default function SubtopicRewardNotice({reward,onMap,audioEnabled=false,pace}) {
+export default function SubtopicRewardNotice({reward,onMap,audioEnabled=false,pace,preview=false}) {
   if(!reward)return null;
   if(reward.status==="awarded"){
     const receipt=rewardPresentation(reward);
-    return <NewAward key={receipt?.receipt||String(reward.xp>0)} reward={reward} receipt={receipt} onMap={onMap} audioEnabled={audioEnabled} pace={pace}/>;
+    return <NewAward key={receipt?.receipt||String(reward.xp>0)} reward={reward} receipt={receipt} onMap={onMap} audioEnabled={audioEnabled} pace={pace} preview={preview}/>;
   }
   const message=reward.status==="pending_review"?"Kemajuan disimpan. Ganjaran masih dalam semakan.":
     ["already_completed","already_claimed"].includes(reward.status)?"Sudah selesai. Tiada ganjaran pendua.":"";
