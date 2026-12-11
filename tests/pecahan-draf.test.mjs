@@ -1,13 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import {FRAC_CHAPTER, CORE_FRAC_CHAPTER, FRAC_STOPS, fracNames, figureTitle, sceneReading} from "../src/data/kssr/pecahanTahun1.mjs";
+import {FRAC_CHAPTER, CORE_FRAC_CHAPTER, FRAC_ARCHIVED_ACTIVITIES, FRAC_STOPS, fracNames, figureTitle, sceneReading} from "../src/data/kssr/pecahanTahun1.mjs";
 
-test("book order, four full missions, and two optional additions",()=>{
-  assert.deepEqual(FRAC_CHAPTER.map(l=>l.id),["satu-perdua","satu-perempat","dua-tiga-perempat","projek-saya","selesaikan-pecahan","cerdas-ria-pecahan"]);
+test("three short missions, with reference activities excluded from the map",()=>{
+  assert.deepEqual(FRAC_CHAPTER.map(l=>l.id),["satu-perdua","satu-perempat","dua-tiga-perempat"]);
   assert.deepEqual(FRAC_STOPS,["Misi","Teroka","Cuba","Ingat","Pengukuhan"]);
-  assert.deepEqual(CORE_FRAC_CHAPTER.map(l=>l.sp),["3.1.1","3.1.1","3.1.1","3.2.1"]);
-  assert.equal(FRAC_CHAPTER.filter(l=>l.optional&&l.activity.length===5).length,2);
+  assert.deepEqual(CORE_FRAC_CHAPTER.map(l=>l.sp),["3.1.1","3.1.1","3.1.1"]);
+  assert.deepEqual(FRAC_ARCHIVED_ACTIVITIES.map(l=>l.id),["projek-saya","selesaikan-pecahan","cerdas-ria-pecahan"]);
   for(const l of FRAC_CHAPTER){
     assert.ok(l.story&&l.challenge&&l.result&&l.skill);
     assert.ok(l.opening&&l.ending);
@@ -16,7 +16,7 @@ test("book order, four full missions, and two optional additions",()=>{
     assert.notEqual(sceneReading(l).greet,sceneReading(l,"Ari").greet);
   }
 });
-test("all 40 items have a diagram, unique options, answer and feedback; endings label the correct region",()=>{
+test("all 30 items have a diagram, unique options, answer and feedback; endings label the correct region",()=>{
   const titles=new Set();
   for(const l of CORE_FRAC_CHAPTER){
     assert.equal(l.core.length,5); assert.equal(l.bonus.length,5);
@@ -37,7 +37,7 @@ test("all 40 items have a diagram, unique options, answer and feedback; endings 
     }
     titles.add(l.title);
   }
-  assert.equal(titles.size,4);
+  assert.equal(titles.size,3);
 });
 test("admin route only; no write, audio renderer or live reward path",()=>{
   const app=readFileSync(new URL("../src/App.jsx",import.meta.url),"utf8");
@@ -58,4 +58,15 @@ test("Pengukuhan and bonus use immediate feedback and gate Next on a correct cho
   assert.match(section,/onClick={\(\)=>pickAnswer\(v\)}/);
   assert.match(section,/disabled={!correct}/);
   assert.match(section,/Cuba lagi/);
+});
+
+test("same highlighted side compares an unequal cut to a precise halfway cut",()=>{
+ const frames=FRAC_CHAPTER[0].teach[1].steps;
+ assert.equal(frames.length,3);
+ assert.deepEqual(frames[0].diagram,frames[1].diagram);
+ assert.equal(frames[1].diagram[0].unequal,true);
+ assert.match(frames[1].say,/bukan separuh.*tidak sama besar/);
+ assert.equal(frames[2].diagram[0].unequal,false);
+ assert.deepEqual(frames[2].diagram[0].paint,[0]);
+ assert.match(frames[2].say,/garisan berada di tengah.*Itulah satu perdua/);
 });
