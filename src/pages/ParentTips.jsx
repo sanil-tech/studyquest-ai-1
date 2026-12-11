@@ -57,7 +57,7 @@ const TIP_CATEGORIES = [
     title: "Memantau Kemajuan",
     subtitle: "Gunakan data dengan bijak",
     tips: [
-      { title: "Semak rekod belajar", body: "Buka rekod belajar anak untuk melihat misi yang diselesaikan. Gunakannya sebagai titik mula perbualan, bukan satu-satunya ukuran penguasaan." },
+      { title: "Semak rekod pembelajaran", body: "Buka rekod pembelajaran anak untuk melihat misi yang diselesaikan. Gunakannya sebagai titik mula perbualan, bukan satu-satunya ukuran penguasaan." },
       { title: "Fokus pada Penambahbaikan", body: "Lihat trend skor dari masa ke masa, bukan satu skor sahaja. Peningkatan kecil tetapi konsisten lebih bernilai." },
       { title: "Kenal Pasti Corak Belajar", body: "Perhatikan bila anak paling produktif — pagi atau petang? Susun jadual belajar mengikut corak ini." },
       { title: "Bercakap dengan Guru", body: "Kongsi maklumat kemajuan dari StudyQuest dengan guru sekolah untuk sokongan tambahan." },

@@ -60,7 +60,7 @@ function ChildCard({ child, onDataUpdated }) {
       </div>
       <div className="rounded-xl bg-[#F4F8F3] px-3 py-2.5 text-sm text-[#39574A]">
         <p className="flex items-center gap-2 font-semibold"><Clock aria-hidden="true" className="size-4 shrink-0" /> Aktiviti terakhir</p>
-        <p className="mt-1 pl-6 leading-snug">{activity ? (child.latestActivity.kind === "mission" ? "Misi selesai · " : "Sesi belajar · ") + activity : "Belum ada rekod belajar"}</p>
+        <p className="mt-1 pl-6 leading-snug">{activity ? (child.latestActivity.kind === "mission" ? "Misi selesai · " : "Sesi belajar · ") + activity : "Belum ada rekod pembelajaran"}</p>
       </div>
       <dl className="grid grid-cols-2 gap-2 rounded-xl border border-[#E3EBE1] px-3 py-2.5 text-sm">
         <div className="min-w-0">
@@ -94,7 +94,7 @@ function ChildCard({ child, onDataUpdated }) {
           <AlertDialogHeader>
             <AlertDialogTitle className="font-heading">{deleting ? "Padam profil anak?" : "Putuskan pautan anak?"}</AlertDialogTitle>
             <AlertDialogDescription className="text-sm leading-relaxed">
-              {deleting ? <>Ini memadamkan profil <strong>{name}</strong> dan data pembelajarannya. Tindakan ini tidak boleh diundur.</> : <>Akaun <strong>{name}</strong> dan rekod belajarnya kekal, tetapi profilnya tidak lagi dipautkan kepada akaun anda.</>}
+              {deleting ? <>Ini memadamkan profil <strong>{name}</strong> dan data pembelajarannya. Tindakan ini tidak boleh diundur.</> : <>Akaun <strong>{name}</strong> dan rekod pembelajarannya kekal, tetapi profilnya tidak lagi dipautkan kepada akaun anda.</>}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
@@ -141,7 +141,7 @@ export default function MyChildrenPage() {
           <div>
             <p className="text-xs font-bold uppercase tracking-[.16em] text-[#FFE3A1]">Portal Ibu Bapa</p>
             <h1 className="mt-1 font-heading text-3xl font-extrabold tracking-tight text-[#FFF9E9]">Anak Saya</h1>
-            <p className="mt-2 max-w-prose text-sm leading-relaxed text-[#E6F4E9] sm:text-base">Urus profil dan PIN murid, lihat rekod belajar atau masuk Mod Anak.</p>
+            <p className="mt-2 max-w-prose text-sm leading-relaxed text-[#E6F4E9] sm:text-base">Urus profil dan PIN murid, lihat rekod pembelajaran atau masuk Mod Anak.</p>
           </div>
           <Button type="button" onClick={() => setAddModalOpen(true)} className="min-h-11 gap-2 rounded-xl bg-[#FFDC8D] px-4 text-sm font-bold text-[#412C10] hover:bg-[#FFEABD]">
             <UserPlus aria-hidden="true" className="size-4" /> Tambah Anak

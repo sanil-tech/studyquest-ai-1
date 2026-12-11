@@ -431,7 +431,7 @@ export default function StudentDashboard() {
 
       <section aria-labelledby="student-history-title" className="rounded-2xl border border-[#DEE3D8] bg-white p-4 sm:p-6">
         <h2 id="student-history-title" className="flex items-center gap-2 font-heading text-lg font-bold text-[#10261F] sm:text-xl">
-          <BookOpen aria-hidden="true" className="size-5 text-[#133E30]" /> Rekod Belajar
+          <BookOpen aria-hidden="true" className="size-5 text-[#133E30]" /> Rekod Pengembaraan
         </h2>
         {history.length === 0 ? (
           <p className="mt-3 text-sm text-[#425850]">Rekod akan muncul selepas kamu belajar.</p>
