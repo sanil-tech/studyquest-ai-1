@@ -1,3 +1,5 @@
+import PublishedAddSubStudent from "@/components/lesson/PublishedAddSubStudent";
+import {ADD_SUB_TOPIC,verifiedAddSubMarker} from "../../base44/shared/reviewedAddSubRelease.mjs";
 import {MissionNicknameContext} from "@/components/lesson/SukuMissionPersonal";
 import {missionNicknameForUser} from "@/lib/sukuMissionCopy.mjs";
 import ReviewedNumberStudent from "@/components/lesson/ReviewedNumberStudent";
@@ -65,7 +67,7 @@ export default function LessonPage() {
   const {pathname,search}=useLocation();
   const params=new URLSearchParams(search);
   const explicitlySelected=params.get("lessonId")||params.get("lesson_id")||params.get("lesson_version_id")||params.get("versionId")||params.get("devSample");
-  if(topicId===NUMBER_PRODUCTION_TOPIC&&!explicitlySelected){
+  if((topicId===NUMBER_PRODUCTION_TOPIC||topicId===ADD_SUB_TOPIC)&&!explicitlySelected){
     return <Navigate replace to={missionMapPath(subjectId,topicId)}/>;
   }
   // Changing subtopics unmounts the previous player before its successor can render.
@@ -518,6 +520,19 @@ function LessonPageContent() {
         </div>
       </div>
     );
+  }
+
+  if(topicId===ADD_SUB_TOPIC&&!isDraftPreview) {
+    const header=sortedBlocks.find(b=>b.block_type==="STORY_HOOK");
+    const mission=packageData?.lesson?.status==="published"&&packageData?.lesson?.year_level==="Tahun 1"
+      ?verifiedAddSubMarker({...packageData.lesson,topic_id:packageData.curriculum_context?.topic_id,subject_name:packageData.curriculum_context?.subject_name},header?.payload)
+      :null;
+    if(mission&&packageData.version?.id)return <PublishedAddSubStudent mission={mission} lessonVersionId={packageData.version.id}
+      nickname={missionNicknameForUser(currentUser,isPreviewMode)} onMap={backToMissionMap}/>;
+    return <section role="status" className="mx-auto max-w-xl rounded-2xl bg-white p-5">
+      <p>Subtopik ini belum tersedia.</p>
+      <button type="button" className="mt-3 min-h-11 rounded-xl bg-emerald-900 px-4 font-bold text-white" onClick={backToMissionMap}>Kembali ke peta</button>
+    </section>;
   }
 
   // ──────────────────────────────────────────────────────────────

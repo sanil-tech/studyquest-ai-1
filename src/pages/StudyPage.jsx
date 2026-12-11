@@ -1,3 +1,4 @@
+import {ADD_SUB_TOPIC,addSubLiveCatalog} from "../../base44/shared/reviewedAddSubRelease.mjs";
 import React, { useState, useEffect, useMemo, useRef } from "react";
 import { base44 } from "@/api/base44Client";
 import { useParams, useSearchParams, Link } from "react-router-dom";
@@ -138,6 +139,7 @@ export default function StudyPage() {
       map[les.topic_id].push(les);
     });
     Object.keys(map).forEach((tid) => {
+      if(tid===ADD_SUB_TOPIC){map[tid]=addSubLiveCatalog(map[tid]);return;}
       if (tid === NUMBER_PRODUCTION_TOPIC && map[tid].some(les => les.topic_name !== "Nombor hingga 100")) {
         map[tid] = numberLiveCatalog(map[tid]);
         return;
@@ -244,8 +246,28 @@ export default function StudyPage() {
     void load();return()=>{active=false;};
   },[childToken,studentId,reviewedCatalogVersions]);
 
+  const addSubVersions=useMemo(()=>(publishedLessonsByTopic[ADD_SUB_TOPIC]||[]).map(l=>l.published_version_id),[publishedLessonsByTopic]);
+  const [addSubStatus,setAddSubStatus]=useState({});
+  useEffect(()=>{
+    if(!childToken||!addSubVersions.length)return;
+    let active=true;
+    const go=async()=>{
+      const values={};
+      for(let i=0;i<addSubVersions.length&&active;i+=3){
+        await Promise.all(addSubVersions.slice(i,i+3).map(async version=>{
+          try{
+            const {data}=await base44.functions.invoke("completeReviewedAddSubPractice",{mode:"read",child_session_token:childToken,lesson_version_id:version});
+            if(data?.success)values[version]=data.completed?"completed":data.checkpoint?.stage>0?"in_progress":"new";
+          }catch{}
+        }));
+      }
+      if(active)setAddSubStatus({studentId,values});
+    };
+    void go();return ()=>{active=false;};
+  },[childToken,studentId,addSubVersions]);
   const statusForLesson = (lesson) => {
     if (!lesson) return null;
+    if(lesson.topic_id===ADD_SUB_TOPIC)return addSubStatus.studentId===studentId?addSubStatus.values?.[lesson.published_version_id]:null;
     return kenaliSifarPublishedVersion(lesson) ? zeroStatus : kenaliTenPublishedVersion(lesson) ? tenStatus : kenaliTwentyPublishedVersion(lesson) ? twentyStatus : tulisTwentyPublishedVersion(lesson) ? tulisStatus :
       lesson.id==="6b1a093fb3ec8e29c8a217a2"&&comparisonProgress?.key===comparisonKey ? comparisonProgress?.status : reviewedCatalogStatus.studentId===studentId?reviewedCatalogStatus.next?.[lesson.published_version_id]:null;
   };
