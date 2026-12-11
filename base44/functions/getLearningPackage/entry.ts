@@ -186,17 +186,32 @@ Deno.serve(async (req) => {
     // Fetch the reviewed lesson's indispensable story block before the optional parallel reads.
     // A transient error must not look like an empty lesson and render another subtopic.
     const addSubMission=!isPreviewParam&&publishedVersion.status==="published"?reviewedAddSubMission(lesson):null;
-    const reviewedBlocks = reviewedMission||addSubMission
+    if(addSubMission){
+      if(lesson.content_status!=="published"||lesson.published_version_id!==versionId||publishedVersion.year_level!=="Tahun 1")
+        return Response.json({success:false,error:"Subtopik ini belum diterbitkan."},{status:404,headers:resHeaders});
+      const rows=await readRequiredReviewedBlocks(
+        ()=>db.entities.LessonBlock.filter({lesson_version_id:versionId,block_type:"STORY_HOOK",status:"published"}),
+        (b:any)=>b.lesson_version_id===versionId&&b.block_type==="STORY_HOOK"&&b.status==="published"&&verifiedAddSubMarker(lesson,b.payload)===addSubMission,
+      );
+      const hook=rows?.find((b:any)=>verifiedAddSubMarker(lesson,b.payload)===addSubMission);
+      if(!hook)return Response.json({success:false,error:"Pengembaraan belum dapat dimuatkan. Sila cuba lagi."},{status:503,headers:resHeaders});
+      return Response.json({
+        success:true,package_type:"REVIEWED_ADD_SUB_JOURNEY",
+        curriculum_context:{topic_id:lesson.topic_id,topic_name:topic?.name,subject_id:topic?.subject_id,subject_name:lesson.subject_name,form_level:"Tahun 1"},
+        lesson:{id:lessonId,title:lesson.topic_name,topic_name:lesson.topic_name,sp_code:lesson.sp_code,year_level:"Tahun 1",status:"published"},
+        version:{id:versionId,version_number:publishedVersion.version_number,published_at:publishedVersion.published_at},
+        content_blocks:[{id:hook.id,block_type:"STORY_HOOK",order_number:hook.order_number,payload:hook.payload}],
+      },{headers:resHeaders});
+    }
+    const reviewedBlocks = reviewedMission
       ? await readRequiredReviewedBlocks(
           () => db.entities.LessonBlock.filter({ lesson_version_id: versionId, status: "published" }),
           (block: any) => block.lesson_version_id === versionId && block.status === "published"
             && block.block_type === "STORY_HOOK"
-            && (addSubMission
-              ?verifiedAddSubMarker(lesson,block.payload)===addSubMission
-              :readReviewedNumberRelease(block.payload, { title: lesson.topic_name, sp: lesson.sp_code })?.mission === reviewedMission),
+            && readReviewedNumberRelease(block.payload, { title: lesson.topic_name, sp: lesson.sp_code })?.mission === reviewedMission,
         )
       : null;
-    if ((reviewedMission||addSubMission) && !reviewedBlocks) {
+    if (reviewedMission && !reviewedBlocks) {
       return Response.json({
         success: false,
         error: "Pengembaraan ini belum dapat dimuatkan. Sila cuba lagi.",
