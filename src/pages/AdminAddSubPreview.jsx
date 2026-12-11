@@ -213,6 +213,11 @@ function readNote(text,setAudioMessage) {
 }
 
 export default function AdminAddSubPreview() {
+  const [params]=useSearchParams();
+  return <AddSubPreviewContent key={params.get("ujian-murid")==="1"?"test-flow":"studio-review"}/>;
+}
+
+function AddSubPreviewContent() {
   const [params,setParams]=useSearchParams();
   const testFlow=params.get("ujian-murid")==="1";
   const topic=ADD_SUB_CHAPTER.find(n=>n.id===params.get("misi")) || ADD_SUB_CHAPTER[0];
@@ -314,7 +319,7 @@ export default function AdminAddSubPreview() {
           <select id="add-subtopic" className="mt-2 min-h-11 w-full rounded-lg border border-[#BDD5C5] p-2 text-sm" value={topic.id} onChange={e=>start(e.target.value)}>
             {ADD_SUB_CHAPTER.map((item,n)=><option key={item.id} value={item.id}>{n+1}. {item.title}</option>)}
           </select>
-          {(mainEnding||stage===0)&&<div className="mt-4 rounded-xl bg-[#EDF5ED] p-3">
+          {!testFlow&&(mainEnding||stage===0)&&<div className="mt-4 rounded-xl bg-[#EDF5ED] p-3">
             <label htmlFor="sample-learner-nickname" className="text-sm font-bold">Nama contoh murid</label>
             <input id="sample-learner-nickname" className="mt-1 min-h-11 w-full rounded-lg border border-[#BDD5C5] bg-white px-2 text-sm" value={sampleNickname} onChange={event=>{window.speechSynthesis?.cancel();setSampleNickname(event.target.value);}} maxLength={32} aria-describedby="sample-learner-note"/>
             <p id="sample-learner-note" className="mt-1 text-xs">Pratonton sahaja. Nama ini tidak disimpan.</p>
@@ -342,7 +347,7 @@ export default function AdminAddSubPreview() {
               if(stage===3)setMemoryAudio(true);readNote(script,setAudioMessage);
             }}><Volume2 aria-hidden="true" className="size-4" /> Dengar bacaan peranti</button>}
           {audioMessage&&<p role="status" className="text-sm">{audioMessage}</p>}
-          {ledaSample&&<div className="space-y-1 rounded-2xl border border-[#C5DCC8] bg-[#EDF5ED] p-3" data-leda-nisa-sample="">
+          {!testFlow&&ledaSample&&<div className="space-y-1 rounded-2xl border border-[#C5DCC8] bg-[#EDF5ED] p-3" data-leda-nisa-sample="">
             <p className="text-sm font-bold">{mainEnding?"Penutup":"Sapaan"} Leda · contoh sebutan nama Nisa</p>
             <audio key={ledaSample} controls preload="none" className="block w-full max-w-sm" src={ledaSample}
               aria-label={mainEnding?"Dengar penutup Leda dengan nama Nisa":"Dengar sapaan Leda dengan nama Nisa"}

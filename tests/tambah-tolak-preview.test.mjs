@@ -26,6 +26,10 @@ test("all twelve admin-preview pages render their own Misi and five stops",async
   assert.ok(ribbonsEnd.includes("Dengar penutup Leda dengan nama Nisa")&&!ribbonsEnd.includes("Dengar sapaan Leda dengan nama Nisa"));
   const bonusPreview=mod.exports.render("/admin/content-studio/tambah-dan-tolak?misi=tolak-lagi&hentian=pengukuhan&bonus=1&paparan=penutup");
   assert.ok(!bonusPreview.includes("Nama contoh murid")&&!bonusPreview.includes("Syabas, Nisa!"));
+  const trialFlow=mod.exports.render("/admin/content-studio/tambah-dan-tolak?misi=tolak-lagi&ujian-murid=1&hentian=pengukuhan&paparan=penutup");
+  assert.ok(trialFlow.includes("Ujian laluan murid.")&&trialFlow.includes("Kamu di sini: Misi"));
+  assert.equal((trialFlow.match(/data-status="locked"/g)||[]).length,4);
+  assert.ok(!trialFlow.includes("Catatan semakan guru")&&!trialFlow.includes("Nama contoh murid"));
   const cupcakeClosing=mod.exports.render("/admin/content-studio/tambah-dan-tolak?misi=tolak-berturut&hentian=pengukuhan&paparan=penutup");
   const classroomNotesStart=cupcakeClosing.indexOf("Catatan semakan guru");
   const classroomNotesEnd=cupcakeClosing.indexOf("</details>",classroomNotesStart);
