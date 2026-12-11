@@ -185,6 +185,7 @@ function downloadDraft() {
     "### Misi Berjaya\n"+ADD_SUB_STORIES[n.id].closing+"\n\n"+n.reflection,
     "### Bonus pilihan\n"+n.bonus.map(questionText).join("\n"),
     ...(n.extension?[n.extension]:[]),
+    ...(n.teacherExtension?["Catatan guru: "+n.teacherExtension]:[]),
     "### Semak kefahaman dengan contoh baharu\n"+ADD_SUB_TRANSFER[n.id].join("\n"),
     "### Skema guru\nCuba: "+n.practice.answer+" · Teras: "+n.core.map(q=>q.answer).join(" | ")+" · Bonus: "+n.bonus.map(q=>q.answer).join(" | "),
     ...ADD_SUB_PROJECTS.filter(project=>project.after===n.id).map(project=>project.name+": "+project.task),
@@ -347,7 +348,7 @@ export default function AdminAddSubPreview() {
                 <p className="leading-snug">{praise.learning}</p>
               </div>
             </section>}
-            {topic.extension&&<p className="text-sm">{topic.extension}</p>}
+            {!bonus&&topic.extension&&<p className="text-sm">{topic.extension}</p>}
             {project&&<p className="text-sm"><strong>{project.name}:</strong> {project.task}</p>}
             <div className="flex flex-wrap gap-2">
               {!bonus&&<button type="button" className={btn} onClick={()=>{setBonus(true);setComplete(false);setQuiz(0);}}>Cuba Bonus</button>}
@@ -360,6 +361,7 @@ export default function AdminAddSubPreview() {
             <summary className="flex min-h-10 cursor-pointer items-center gap-2 font-bold"><ClipboardList aria-hidden="true" className="size-4"/> Catatan semakan guru <ChevronDown aria-hidden="true" className="ml-auto size-4"/></summary>
             <div className="space-y-2 pb-2">
               <p>Buku teks Jilid 1, halaman {topic.pages}. DSKP asal: {topic.dskp.join(", ")}. Rujukan Penjajaran Edisi 3: {topic.alignment.join(", ")}.</p>
+              {topic.teacherExtension&&<p><strong>Pengayaan:</strong> {topic.teacherExtension}</p>}
               <p><strong>Padanan ilustrasi:</strong> {topic.art}</p><p>Skrip aktif: {script}</p>
               <p><strong>Semak kefahaman dengan contoh baharu:</strong> {transfer[0]}</p>
               <p><strong>Tanda murid faham:</strong> {transfer[1]}</p>

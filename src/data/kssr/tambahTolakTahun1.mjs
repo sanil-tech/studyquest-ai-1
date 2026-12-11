@@ -185,7 +185,8 @@ const notes=[
   add(12,5,"Ada 12 topi di kiri pentas. Ada 5 topi di kanan. Berapa jumlah topi?"),
   sub(19,6,"Ada 19 tiket. Enam diberikan kepada rakan. Berapakah baki tiket?")
  ],
- extension:"Cipta cerita sendiri untuk 6 + 2 atau 9 − 4. Sebut kepada penjaga atau guru. Semak sama ada nombor, tindakan dan soalan sepadan. Bukan syarat tamat.",
+ extension:"Pilih 6 + 2 atau 9 − 4. Cipta satu cerita dan ceritakan kepada guru atau penjaga.",
+ teacherExtension:"Semak sama ada nombor, tindakan dan soalan dalam cerita murid sepadan.",
  ending:"Dua adegan pentas sudah siap: boneka datang untuk cerita tambah dan boneka keluar untuk cerita tolak.",
  reflection:"Saya boleh bina cerita yang sepadan dengan ayat matematik."
 },{
@@ -228,7 +229,7 @@ const notes=[
  cards:[["Ada tiga pek dengan isi yang sama. Berapa kali kita tambah isi satu pek?","Tiga kali."],["Bolehkah kita tulis nombor yang sama jika isi setiap pek berbeza?","Tidak. Nombor yang ditambah berulang mesti sama."],["2 + 2 + 2 menunjukkan apa?","Tiga kumpulan, setiap satu ada dua."]],
  core:[repeated(2,4),repeated(5,3),repeated(10,2),repeated(2,5),pick("Pilih ayat matematik untuk empat kumpulan, setiap kumpulan ada lima.", "5 + 5 + 5 + 5 = 20",["4 + 4 + 4 + 4 + 4 = 20","5 + 5 + 5 = 15"],"Tulis lima sekali untuk setiap kumpulan.","Empat sebutan lima, satu bagi setiap kumpulan.")],
  bonus:[repeated(5,4),repeated(10,4),repeated(2,6),repeated(4,3),repeated(4,5)],
- extension:"Empat-empat muncul dalam DSKP asal dan buku teks. Dalam pratonton ini ia pengayaan pilihan, bukan syarat mengikut Penjajaran Edisi 3.",
+ teacherExtension:"Empat-empat muncul dalam DSKP asal dan buku teks. Dalam pratonton ini ia pengayaan pilihan, bukan syarat mengikut Penjajaran Edisi 3.",
  ending:"Enam pelekat sudah siap dibahagikan ke dalam tiga pek, dua pelekat bagi setiap pek.",
  reflection:"Saya boleh tambah isi pek yang sama banyak."
 },{
