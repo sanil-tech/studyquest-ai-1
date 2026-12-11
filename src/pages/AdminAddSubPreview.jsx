@@ -158,7 +158,7 @@ function Question({question,onCorrect,showAfterCorrect,topicId,narrationSlot,aut
   return <div>
     <h3 className="text-xl font-extrabold leading-snug text-[#163D2B] sm:text-2xl">{question.stem}</h3>
     <StudyQuestQuestionDiagram diagram={buildQuestionDiagram(question,topicId)} confirmedAnswer={done?answer:undefined} answerKind={choiceType==="text"?"operation":choiceType}/>
-    {promptClip&&!feedbackClip&&<StudyQuestLedaNotePlayer key={promptClip.url} clip={promptClip} label="Soalan dan pilihan" auto={autoLeda&&!answer}/>}
+    {promptClip&&<StudyQuestLedaNotePlayer key={promptClip.url} clip={promptClip} label="Soalan dan pilihan" auto={autoLeda&&!answer}/>}
     <fieldset className="mt-4 min-w-0">
       <legend className="mb-2 text-base font-black text-[#214F36]">{instruction}</legend>
       <div className={"grid gap-2 "+(compact?"grid-cols-3":"grid-cols-1 lg:grid-cols-3")}>{question.choices.map(choice=>
