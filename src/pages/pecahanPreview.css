@@ -78,3 +78,11 @@
  .fp-page .sq-preview-trail[data-compact=true] .sq-preview-trail-stops li{grid-column:span 2}
  .fp-page .sq-preview-trail[data-compact=true] .sq-preview-trail-stops li:nth-child(n+4){grid-column:span 3}
 }
+
+.fp-demo-steady .fp-new-lorek>.fp-edge{animation:fp-lorek-fill .55s ease-out both}
+.fp-demo-steady .fp-new-lorek>.fp-edge+path{animation:fp-lorek-stripe .55s ease-out both}
+@keyframes fp-lorek-fill{from{fill:#fffdf1}to{fill:#78d2e6}}
+@keyframes fp-lorek-stripe{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+ .fp-demo-steady .fp-new-lorek>.fp-edge,.fp-demo-steady .fp-new-lorek>.fp-edge+path{animation:none}
+}

@@ -71,7 +71,7 @@ function KuihDiagram({model}){
   </div>
  </div>;
 }
-function Figure({model,onPick}){
+function Figure({model,onPick,fresh=[]}){
  const uid=useId(), warm=["roti","piza","kuih","sandwic"].includes(model.skin), land=model.form==="beds", alt=figureTitle(model);
  const nodes=parts(model);
  if(model.skin==="roti"&&!onPick&&!model.unequal&&model.n<=2)return <ToastDiagram model={model}/>;
@@ -86,11 +86,11 @@ function Figure({model,onPick}){
   </defs>
   {warm&&<ellipse cx="120" cy="77" rx="113" ry="70" fill="#fff9e9" stroke="#d0b488" strokeWidth="3"/>}
   {nodes.map((g,i)=>{
-    const on=model.paint.includes(i);
+    const on=model.paint.includes(i), newlyShaded=on&&fresh.includes(i);
     const props=g.circle?{cx:120,cy:76,r:56}:{d:g.d};
     const Tag=g.circle?"circle":"path";
     const fill=on?land?"#bd9b63":"#78d2e6":land?"#ead2ab":warm?"url(#"+uid+"warm)":"#fffdf1";
-    return <g key={i} className={onPick?"fp-piece":undefined} role={onPick?"button":undefined}
+    return <g key={i} className={onPick?"fp-piece":newlyShaded?"fp-new-lorek":undefined} data-fp-shaded={on||undefined} role={onPick?"button":undefined}
       tabIndex={onPick?0:undefined} aria-pressed={onPick?on:undefined} aria-label={onPick?"Bahagian "+(i+1):undefined}
       onClick={onPick?()=>onPick(i):undefined} onKeyDown={onPick?(e)=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();onPick(i);}}:undefined}>
       <Tag {...props} fill={fill} className="fp-edge" stroke={land?"#704724":warm?"#835021":"#25483d"} strokeWidth="3" vectorEffect="non-scaling-stroke" strokeLinejoin="round"/>
@@ -103,10 +103,10 @@ function Figure({model,onPick}){
   })}
  </svg>;
 }
-function Figures({list,teaching=false}){
+function Figures({list,teaching=false,fresh=[]}){
  return <div className={"fp-figs"+(list.length>1?" fp-figs-multi":"")}>{list.map((model,i)=><figure key={i}>
   {list.length>1&&<figcaption>{marks[i]??i+1}</figcaption>}
-  <Figure model={model}/>
+  <Figure model={model} fresh={fresh}/>
   {teaching&&list.length===1&&model.n>1&&model.paint.length>0&&!model.unequal&&<span className="fp-figure-count">{model.paint.length} daripada {model.n} bahagian</span>}
  </figure>)}</div>;
 }
@@ -169,8 +169,14 @@ function FractionText({value}){
 function ChoiceLabel({value}){return fracNames[value]?<FractionText value={value}/>:value;}
 function Demonstration({item,previewTitle="Lihat cara membahagi",autoStart=false,onFinished}){
  const steps=useMemo(()=>item.steps.map(frame=>({...frame,lead:frame.say,previewMs:Math.max(2700,frame.say.split(/\s+/).length*245)})),[item]);
- return <AddSubDemonstration steps={steps} renderStepVisual={(step,i)=><div className="fp-demo-frame" key={i}><Figures list={step.diagram} teaching/></div>}
-    demoTitle={previewTitle} autoStart={autoStart} onFinished={onFinished}/>;
+ return <AddSubDemonstration steps={steps} renderStepVisual={(step,i)=>{
+    const previous=i>0?steps[i-1].diagram[0].paint:[];
+    const fresh=item.shading&&i>0?step.diagram[0].paint.filter(index=>!previous.includes(index)):[];
+    return <div className={item.shading?"fp-demo-steady":"fp-demo-frame"} key={item.shading?"same-board":i}>
+      <Figures list={step.diagram} teaching fresh={fresh}/>
+    </div>;
+  }}
+    demoTitle={item.shading?"Lihat cara melorek":previewTitle} autoStart={autoStart} onFinished={onFinished}/>;
 }
 function Practice({model,onNext}){
  const [picked,set]=useState([]),[phase,setPhase]=useState(0),[demo,setDemo]=useState(false);

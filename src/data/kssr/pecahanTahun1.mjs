@@ -27,6 +27,7 @@ const f=(prompt,diagram,answer,opts,hint="Bilang semua bahagian. Kemudian, bilan
 const c=(title,prompt,diagram)=>({title,prompt,diagram});
 const step=(say,...diagram)=>({say,diagram});
 const learn=(title,...steps)=>({title,steps});
+const shade=(title,...steps)=>({title,steps,shading:true});
 export function sceneReading(lesson,name=""){
  return {
   greet:name?"Hai, "+name+"! Apa khabar?":"Hai! Apa khabar?",
@@ -135,14 +136,14 @@ export const FRAC_CHAPTER=[
  result:"Aina sudah warnakan tiga bahagian. Satu lagi masih kosong. Tiga daripada empat bahagian ialah 3/4.",
  skill:"Dua daripada empat bahagian sama besar ialah dua perempat. Tiga daripada empat bahagian sama besar ialah tiga perempat, atau tiga suku.",
  teach:[
-  learn("Dua perempat",
-   step("Lihat sepanduk. Bilang semua bahagian: satu, dua, tiga, empat.",food("banner",strip(4))),
-   step("Warnakan bahagian pertama, kemudian bahagian kedua.",food("banner",strip(4,[0])),food("banner",strip(4,[0,1]))),
-   step("Ada empat bahagian sama besar. Dua berwarna. Ini dua perempat.",food("banner",strip(4,[0,1])))),
-  learn("Tiga perempat",
-   step("Sekarang dua bahagian sudah berwarna.",food("banner",strip(4,[0,1]))),
-   step("Warnakan satu lagi bahagian. Bilang bahagian berwarna: satu, dua, tiga.",food("banner",strip(4,[0,1,2]))),
-   step("Semua bahagian masih empat. Tiga berwarna. Ini tiga perempat, atau tiga suku.",food("banner",strip(4,[0,1,2])))),
+  shade("Dua perempat",
+   step("Bilang semua bahagian sepanduk. Ada empat bahagian sama besar.",food("banner",strip(4))),
+   step("Suku lorek bahagian pertama. Sekarang satu bahagian berlorek.",food("banner",strip(4,[0]))),
+   step("Suku lorek satu lagi di sebelahnya. Kini dua daripada empat bahagian berlorek. Itulah dua perempat.",food("banner",strip(4,[0,1])))),
+  shade("Tiga perempat",
+   step("Dua bahagian sudah berlorek. Semuanya masih empat bahagian sama besar.",food("banner",strip(4,[0,1]))),
+   step("Suku lorek satu lagi bahagian. Bilang yang berlorek: satu, dua, tiga.",food("banner",strip(4,[0,1,2]))),
+   step("Tiga daripada empat bahagian berlorek. Itulah tiga perempat, atau tiga suku.",food("banner",strip(4,[0,1,2])))),
   learn("Cari bahagian yang masih kosong",
    step("Lihat sepanduk. Ada empat bahagian sama besar.",food("banner",strip(4,[0,1,2]))),
    step("Bilang bahagian biru: satu, dua, tiga.",food("banner",strip(4,[0,1,2]))),

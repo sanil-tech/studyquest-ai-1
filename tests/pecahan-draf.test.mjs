@@ -126,3 +126,13 @@ test("the compact lesson keeps review controls separate and readable on narrow s
  assert.match(css,/@media\(min-width:740px\)[\s\S]*?fp-story-layout\{grid-template-columns:/);
  assert.match(css,/@media\(max-width:365px\)[\s\S]*?grid-column:span 3/);
 });
+
+test("the same four sections shade 0, 1 and 2 in separate frames",()=>{
+ const [two,three]=FRAC_CHAPTER[2].teach;
+ assert.equal(two.shading,true);
+ assert.deepEqual(two.steps.map(s=>s.diagram.map(d=>d.paint)),[[[]],[[0]],[[0,1]]]);
+ assert.deepEqual(three.steps.map(s=>s.diagram.map(d=>d.paint)),[[[0,1]],[[0,1,2]],[[0,1,2]]]);
+ assert.ok([...two.steps,...three.steps].every(s=>s.diagram.length===1&&s.diagram[0].n===4));
+ assert.match(two.steps[1].say,/Suku lorek bahagian pertama/);
+ assert.match(two.steps[2].say,/Suku lorek satu lagi/);
+});
