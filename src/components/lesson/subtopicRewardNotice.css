@@ -76,7 +76,7 @@
 .sq-celebrate[data-pace=adventure] .sq-celebrate-wallet-vault i{z-index:2;left:51%;top:45%;width:13px;height:13px;background:#ffc757;border:2px solid #a96524;box-shadow:inset 0 0 0 1px #ffe9ae}
 .sq-celebrate-xp-flight{position:absolute;z-index:3;left:var(--sq-flight-x);top:var(--sq-flight-y);width:52px;height:42px;object-fit:contain;opacity:0;pointer-events:none;user-select:none}
 @media(prefers-reduced-motion:no-preference){
-  .sq-celebrate[data-motion=yes] .sq-celebrate-confetti i{animation:sq-adventure-confetti 1.1s var(--sq-confetti-delay) cubic-bezier(.13,.54,.26,1) both}
+  .sq-celebrate[data-motion=yes] .sq-celebrate-confetti i{animation:sq-adventure-confetti 1.55s var(--sq-confetti-delay) cubic-bezier(.13,.54,.26,1) both}
   .sq-celebrate[data-motion=yes][data-pace=adventure] .sq-celebrate-wallet-vault i{
     animation:sq-wallet-coin var(--sq-coinFallMs) calc(var(--sq-firstCoinMs) + var(--sq-i)*var(--sq-coinSpacingMs)) ease-in both
   }

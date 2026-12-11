@@ -8,7 +8,7 @@ import { rewardPresentation } from "@/lib/subtopicRewardPresentation.mjs";
 import { getTeacherVoiceState, subscribeTeacherVoice } from "@/lib/teacherVoice";
 import {waitForRewardSound} from "@/lib/subtopicRewardSound.mjs";
 import coinSound from "@/assets/audio/studyquest-syiling-ting.wav";
-import adventureSound from "@/assets/audio/studyquest-dompet-xp.wav";
+import adventureSound from "@/assets/audio/studyquest-sambutan-ceria.mp3";
 import hatchSound from "@/assets/audio/studyquest-numerix-menetas.wav";
 import { missionCelebrationBadges } from "@/lib/achievements";
 import {REWARD_TRANSFER_TIMING,STUDENT_REWARD_ART} from "@/lib/studentRewardArt.mjs";
@@ -26,7 +26,7 @@ function useRewardSound(receipt,hatch,enabled,pace,output){
     const voiceBusy=()=>["loading","playing"].includes(getTeacherVoiceState().status);
     const cancel=waitForRewardSound({
       busy:()=>document.hidden||voiceBusy()||activeMedia(),
-      quietFor:pace==="adventure"?REWARD_TRANSFER_TIMING.firstCoinMs+4*REWARD_TRANSFER_TIMING.coinSpacingMs+REWARD_TRANSFER_TIMING.coinFallMs:500,
+      quietFor:pace==="adventure"?REWARD_TRANSFER_TIMING.audioQuietMs:500,
       play:()=>{
         playedSounds.add(id);
         if(playedSounds.size>256)playedSounds.delete(playedSounds.values().next().value);
@@ -164,7 +164,7 @@ function NewAward({reward,onMap,receipt,audioEnabled,pace,preview}) {
       <MapAction onMap={onMap}/>
     </div>;
   return <section ref={card} className="sq-celebrate" aria-label="Sambutan Misi Berjaya" style={timing} data-motion={motion?"yes":"no"} data-pace={pace}>
-    {adventure&&audioEnabled&&receipt&&<audio ref={sfx} data-sq-reward-sfx="" src={hatch?hatchSound:adventureSound} preload="none" hidden aria-hidden="true"/>}
+    {adventure&&audioEnabled&&receipt&&<audio ref={sfx} data-sq-reward-sfx="" src={adventureSound} preload="none" hidden aria-hidden="true"/>}
     {motion&&pace==="adventure"&&<AdventureConfetti/>}
     <div className="sq-celebrate-heading">
       <img src={suku} alt="Suku Penyu" width="64" height="64"/>

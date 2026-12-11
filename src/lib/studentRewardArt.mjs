@@ -6,6 +6,6 @@ export const STUDENT_REWARD_ART = Object.freeze({
 
 // A presentation-only sequence; nothing here changes the settlement or wallet.
 export const REWARD_TRANSFER_TIMING = Object.freeze({
-  firstCoinMs: 240, coinSpacingMs: 100, coinFallMs: 640,
-  xpStartMs: 1320, xpFlightMs: 550, eggUpdateMs: 1870,
+  firstCoinMs: 780, coinSpacingMs: 115, coinFallMs: 700,
+  xpStartMs: 1990, xpFlightMs: 540, eggUpdateMs: 2530, audioQuietMs: 240,
 });
