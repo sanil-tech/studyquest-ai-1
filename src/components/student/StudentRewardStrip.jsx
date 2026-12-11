@@ -1,45 +1,52 @@
-import React from "react";
 import { Link } from "react-router-dom";
-import { ArrowUpRight, Coins, Sparkles } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 const number = new Intl.NumberFormat("ms-MY", { maximumFractionDigits: 0 });
 const displayAmount = (value) => typeof value === "number" && Number.isFinite(value) ? number.format(value) : "—";
-const tile = "relative isolate grid min-w-0 gap-1.5 overflow-hidden rounded-2xl border px-3 py-2.5 text-left sm:gap-2 sm:px-4 sm:py-3.5";
-const total = "block break-words font-heading text-[clamp(1.625rem,6.6vw,2.25rem)] font-extrabold leading-none tracking-tight tabular-nums";
 
-function RewardIcon({ coin = false }) {
-  const Icon = coin ? Coins : Sparkles;
+const tile = "relative isolate grid min-w-0 grid-cols-[minmax(0,1fr)_clamp(2.6rem,14vw,5.5rem)] items-center gap-x-1 gap-y-2 overflow-hidden rounded-2xl border px-3 py-3 text-left shadow-sm sm:min-h-36 sm:grid-cols-[minmax(0,1fr)_clamp(6rem,15vw,10rem)] sm:gap-x-3 sm:px-5 sm:py-4";
+const amount = "block min-w-0 break-words font-heading text-[clamp(1.65rem,6.8vw,2.9rem)] font-extrabold leading-none tracking-tight tabular-nums";
+const label = "mb-1.5 block text-sm font-extrabold leading-tight sm:text-base";
+
+function RewardArt({ kind }) {
   return (
-    <span aria-hidden="true" className={`grid size-7 shrink-0 place-items-center rounded-full border sm:size-8 ${
-      coin ? "border-[#D79520] bg-gradient-to-br from-[#FFF1B6] to-[#F3B951] text-[#6D4205] shadow-[inset_0_1px_0_#fff1b9]"
-        : "border-[#75BFA9] bg-gradient-to-br from-[#E4FFEE] to-[#91DBBB] text-[#1B5645] shadow-[inset_0_1px_0_#edfff2]"
-    }`}>
-      <Icon className="size-4" />
-    </span>
+    <img
+      src={`/assets/studyquest-reward-${kind}.webp`}
+      alt=""
+      aria-hidden="true"
+      width="400"
+      height="320"
+      decoding="async"
+      className="pointer-events-none relative w-full scale-[1.13] select-none object-contain sm:scale-105"
+    />
   );
 }
 
 export default function StudentRewardStrip({ coins, xp }) {
   return (
-    <section aria-labelledby="student-rewards-title" className="space-y-2 rounded-2xl border border-[#D7E4D8] bg-white p-2.5 sm:p-3.5">
-      <h2 id="student-rewards-title" className="pl-1 font-heading text-sm font-extrabold text-[#244335] sm:text-base">Ganjaran Saya</h2>
+    <section aria-labelledby="student-rewards-title" className="space-y-2.5 rounded-3xl border border-[#D7E4D8] bg-[#FAFCF7] p-2.5 sm:p-4">
+      <h2 id="student-rewards-title" className="pl-1 font-heading text-base font-extrabold text-[#1D4836] sm:text-xl">Ganjaran Saya</h2>
       <div className="grid grid-cols-2 gap-2 sm:gap-3">
         <Link to="/wallet"
-          className={`${tile} border-[#ECD19A] bg-[linear-gradient(140deg,#fffaf2,#fff1d2)] text-[#4B2D0E] hover:border-[#AA6C13] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8C540B]`}>
-          <span className="flex items-center gap-1.5 text-sm font-bold sm:gap-2 sm:text-base">
-            <RewardIcon coin /> <span>Syiling</span>
-          </span>
-          <span className={total}>{displayAmount(coins)}</span>
-          <span className="flex flex-wrap items-center gap-x-1 text-xs font-semibold leading-snug text-[#644315] sm:text-sm">
-            Lihat Dompet <ArrowUpRight aria-hidden="true" className="size-3 shrink-0" />
+          className={`${tile} border-[#E7C780] bg-[radial-gradient(ellipse_at_85%_24%,#FFF7CA,#FFF5DE_54%,#FFEDC4)] text-[#4B2D0E] hover:border-[#AA6C13] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8C540B]`}>
+          <div className="min-w-0">
+            <span className={label}>Syiling</span>
+            <span className={amount}>{displayAmount(coins)}</span>
+          </div>
+          <RewardArt kind="coins" />
+          <span className="col-span-2 flex w-fit items-center gap-1 rounded-lg bg-[#FFE3A2] px-2 py-1 text-xs font-bold leading-tight text-[#603A0B] sm:px-3 sm:text-sm">
+            Lihat Dompet <ArrowUpRight aria-hidden="true" className="size-3.5 shrink-0" />
           </span>
         </Link>
-        <div className={`${tile} border-[#BBDBCD] bg-[linear-gradient(140deg,#f8fffa,#dff4e8)] text-[#173F33]`}>
-          <span className="flex items-center gap-1.5 text-sm font-bold sm:gap-2 sm:text-base">
-            <RewardIcon /> <span>XP</span>
+        <div className={`${tile} border-[#ACD5C2] bg-[radial-gradient(ellipse_at_85%_24%,#C9F9E1,#F0FFF6_54%,#E0F4E8)] text-[#173F33]`}>
+          <div className="min-w-0">
+            <span className={label}>XP</span>
+            <span className={amount}>{displayAmount(xp)}</span>
+          </div>
+          <RewardArt kind="xp" />
+          <span className="col-span-2 w-fit rounded-lg bg-[#D8F0E1] px-2 py-1 text-xs font-bold leading-tight text-[#245343] sm:px-3 sm:text-sm">
+            Mata pengalaman
           </span>
-          <span className={total}>{displayAmount(xp)}</span>
-          <span className="text-xs font-semibold leading-snug text-[#365D4F] sm:text-sm">Mata pengalaman</span>
         </div>
       </div>
     </section>

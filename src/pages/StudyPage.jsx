@@ -463,6 +463,9 @@ export default function StudyPage() {
   // VIEW 2: CHAPTER ROADMAP FOR STUDENT'S YEAR LEVEL
   // =====================================================================
   const worldConfig = getWorldConfig(selectedSubject);
+  const adventureChapters = filteredTopics.filter(({ id }) =>
+    (id === NUMBER_PRODUCTION_TOPIC || id === ADD_SUB_TOPIC) && (publishedLessonsByTopic[id]?.length ?? 0) > 0
+  );
   const heroBroken = Boolean(failedImages[selectedSubject.id]);
 
   return (
@@ -481,13 +484,13 @@ export default function StudyPage() {
         )}
         <div className="absolute inset-0 bg-gradient-to-r from-[#0C241C] via-[#0C241C]/88 to-[#0C241C]/45" />
 
-        <div className="relative z-10 p-6 sm:p-7 flex flex-col gap-4">
+        <div className="relative z-10 flex flex-col gap-4 p-4 sm:p-7">
           <Link
             to="/study"
             className="inline-flex items-center gap-2 text-xs font-semibold text-[#D6E6DE] hover:text-white transition-colors self-start"
           >
             <ArrowLeft className="w-4 h-4" />
-            <span>Kembali ke Peta Subjek</span>
+            <span>Kembali ke Peta Dunia</span>
           </Link>
 
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
@@ -499,15 +502,36 @@ export default function StudyPage() {
                 {selectedSubject.name}
               </h1>
               <p className="text-sm text-[#D6E6DE] mt-1.5 max-w-xl">
-                Dipandu oleh {worldConfig.mascot}. Pilih bab di bawah untuk memulakan sesi pembelajaran dan kuiz.
+                {adventureChapters.length
+                  ? "Jom jelajah Pulau Nombor bersama Suku Penyu! Pilih satu bab untuk lihat hentian misi."
+                  : filteredTopics.length ? "Pilih satu bab untuk mula meneroka." : "Lihat tempat yang boleh kamu terokai nanti."}
               </p>
             </div>
-            <span className="font-mono text-xs font-semibold text-[#E2EFE8] tabular-metric shrink-0">
-              {filteredTopics.length} bab tersedia
-            </span>
+
           </div>
         </div>
       </div>
+
+      {adventureChapters.length > 0 && (
+        <nav aria-label="Pilih bab pengembaraan" className="space-y-2 rounded-2xl border border-[#DBE6D8] bg-[#F5F9F0] p-3 sm:p-4">
+          <h2 className="font-heading text-base font-extrabold text-[#174632]">Pilih Bab</h2>
+          <div className="grid gap-2 sm:grid-cols-2">
+            {adventureChapters.map(({ id }) => {
+              const addSub = id === ADD_SUB_TOPIC;
+              return (
+                <a key={id} href={`#bab-${id}`}
+                  className="flex min-h-12 items-center justify-between gap-3 rounded-xl border border-[#C9DDC8] bg-white px-3 py-2 text-[#1C4935] hover:bg-[#EAF4E7] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#245839]">
+                  <div className="min-w-0">
+                    <span className="block text-xs font-bold text-[#625324]">Bab {addSub ? 2 : 1}</span>
+                    <span className="block font-heading text-sm font-extrabold leading-snug sm:text-base">{addSub ? "Tambah dan Tolak (Asas)" : "Nombor hingga 100"}</span>
+                  </div>
+                  <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
+                </a>
+              );
+            })}
+          </div>
+        </nav>
+      )}
 
       {/* Topic Chapter Roadmap */}
       {filteredTopics.length === 0 ? (
@@ -516,19 +540,19 @@ export default function StudyPage() {
           {hasStudentLevel ? (
             <>
               <h3 className="font-heading font-bold text-[#10261F] text-lg">
-                Tiada Bab untuk {studentLevelDisplay}
+                Jejak Ini Belum Dibuka
               </h3>
               <p className="text-sm text-[#60756D]">
-                Belum ada bab diterbitkan bagi tahap {studentLevelDisplay} untuk subjek ini.
+                Belum ada bab untuk {studentLevelDisplay} dalam dunia ini.
               </p>
             </>
           ) : (
             <>
               <h3 className="font-heading font-bold text-[#10261F] text-lg">
-                Tahap Persekolahan Belum Ditetapkan
+                Pilih Tahun atau Tingkatan
               </h3>
               <p className="text-sm text-[#60756D]">
-                Tetapkan tahap tahun atau tingkatan dalam profil anda supaya bab yang sesuai dapat dipaparkan.
+                Minta ibu bapa bantu pilih tahun atau tingkatan kamu supaya kami boleh tunjukkan bab yang sesuai.
               </p>
               <Link
                 to="/profile"
@@ -551,8 +575,9 @@ export default function StudyPage() {
               return (
                 <section
                   key={topic.id}
+                  id={`bab-${topic.id}`}
                   ref={topic.id === mapChapter ? returnMarker : undefined}
-                  tabIndex={topic.id === mapChapter ? -1 : undefined}
+                  tabIndex={-1}
                   data-map-chapter={topic.id === mapChapter ? "current" : undefined}
                   className="scroll-mt-24 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700"
                 >

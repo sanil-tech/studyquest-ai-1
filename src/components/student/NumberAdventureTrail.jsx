@@ -39,7 +39,7 @@ export default function NumberAdventureTrail({ lessons, subjectId, topicId, stat
             <Compass aria-hidden="true" className="size-4 shrink-0" /> Pulau Nombor · Bab {addSub?2:1}
           </p>
           <h2 className="mt-1 font-heading text-2xl font-extrabold leading-tight sm:text-3xl">{title}</h2>
-          <p className="mt-2 text-sm text-[#F1F9EF] sm:text-base">{addSub?"Jom bantu Suku kira jumlah dan baki. Pilih satu hentian!":"Jom ikut Suku Penyu. Pilih satu hentian untuk bermula!"}</p>
+          <p className="mt-2 text-sm text-[#F1F9EF] sm:text-base">{addSub?"Bantu Suku kira jumlah dan baki. Pilih satu hentian untuk mula!":"Ikut jejak Suku. Pilih satu hentian untuk mula!"}</p>
           <p className="mt-2 flex flex-wrap items-center gap-x-2 text-sm font-semibold text-[#FFE39A]">
             <Flag aria-hidden="true" className="size-4 shrink-0" />
             {stops.length === total ? `${total} hentian` : `${stops.length} daripada ${total} hentian tersedia`}
