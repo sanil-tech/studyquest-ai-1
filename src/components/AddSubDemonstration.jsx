@@ -154,10 +154,7 @@ export default function AddSubDemonstration({steps,completeVisual,bundleIcon,cli
     {clip&&<div className="mt-2 text-sm" data-demo-audio-step={index+1}>
       <audio ref={media} key={clipKey} data-leda-review-player="" preload="auto" controls
         className="block w-full max-w-xs" aria-label={"Dengar langkah "+(index+1)+" · Leda"} src={clip.url}
-        onEnded={ended} onPause={event=>{
-          const source=event.currentTarget;
-          if(source===media.current&&playing&&!source.ended&&source.currentTime>0){clearNext();setPlaying(false);}
-        }} onError={()=>setFailedKey(clipKey)} onPlay={e=>{
+        onEnded={ended} onError={()=>setFailedKey(clipKey)} onPlay={e=>{
           const target=e.currentTarget;
           target.closest("main")?.querySelectorAll("audio[data-leda-review-player]").forEach(a=>{if(a!==target)a.pause();});
           window.speechSynthesis?.cancel();
