@@ -357,7 +357,7 @@ export default function AdminAddSubPreview() {
               <button type="button" className={strong} onClick={()=>example+1<topic.worked.length?setExample(n=>n+1):go(2)}>{example+1<topic.worked.length?"Kad seterusnya":"Pergi ke Cuba"}</button></div>
           </div>}
           {stage===2&&<Question key={topic.id+"-practice"} question={topic.practice} topicId={topic.id} narrationSlot="cuba" autoLeda={autoLeda}
-            showAfterCorrect={practiceDemo?<AddSubDemonstration steps={practiceDemo} clipForStep={step=>getAddSubDemoVoice(topic.id,"cuba",step)} audioEnabled={autoLeda} bundleIcon={topic.practice.proof?.show?.icon}/>:null}/>}
+            showAfterCorrect={practiceDemo?<AddSubDemonstration steps={practiceDemo} clipForStep={step=>getAddSubDemoVoice(topic.id,"cuba",step)} audioEnabled={autoLeda} listenOnOpen bundleIcon={topic.practice.proof?.show?.icon}/>:null}/>}
           {stage===3&&<StudyQuestMemoryCard card={memory} count={memoryCards.length} index={card} flipped={flip}
             onFlip={()=>{if(flip)window.speechSynthesis?.cancel();else if(memoryAudio&&!noteLedaClip(topic.id,"ingat-"+(card+1)+"-jawapan"))readNote(memory.back,setAudioMessage);setFlip(!flip);}}
             onBack={()=>{setFlip(false);setCard(v=>Math.max(0,v-1));}}

@@ -86,16 +86,16 @@ function JumpPath({step}) {
 
 export const DEMO_VISUAL_SETTLE_MS=550;
 
-export default function AddSubDemonstration({steps,completeVisual,bundleIcon,clipForStep,audioEnabled=false,onFinished}) {
+export default function AddSubDemonstration({steps,completeVisual,bundleIcon,clipForStep,audioEnabled=false,listenOnOpen=false,onFinished}) {
   const [index,setIndex]=useState(0);
   const [playing,setPlaying]=useState(false);
-  const [engaged,setEngaged]=useState(false);
+  const [engaged,setEngaged]=useState(listenOnOpen);
   const [failedKey,setFailedKey]=useState("");
   const media=useRef(null),nextAfterVoice=useRef(null);
   const last=steps.length-1, step=steps[index];
-  const clip=audioEnabled&&engaged?clipForStep?.(index):null;
+  const clip=clipForStep?.(index);
   const clipKey=index+":"+(clip?.url||"");
-  const usable=Boolean(clip&&failedKey!==clipKey);
+  const usable=Boolean(clip&&audioEnabled&&engaged&&failedKey!==clipKey);
   function clearNext(){window.clearTimeout(nextAfterVoice.current);}
   useEffect(()=>()=>{
     window.clearTimeout(nextAfterVoice.current);
@@ -157,7 +157,7 @@ export default function AddSubDemonstration({steps,completeVisual,bundleIcon,cli
           target.closest("main")?.querySelectorAll("audio[data-leda-review-player]").forEach(a=>{if(a!==target)a.pause();});
           window.speechSynthesis?.cancel();
         }}/>
-      {!usable&&<p role="status" className="mt-1 text-xs">Audio tidak dimainkan secara automatik. Tekan main atau ikut rajah.</p>}
+      {failedKey===clipKey&&<p role="status" className="mt-1 text-xs">Audio tidak dimainkan secara automatik. Tekan main atau ikut rajah.</p>}
     </div>}
     <div className="mt-3 flex flex-wrap gap-2">
       <button type="button" className={playButton}
