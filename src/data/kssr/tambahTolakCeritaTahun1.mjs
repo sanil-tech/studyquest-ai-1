@@ -1,4 +1,4 @@
-import {TOLAK_LAGI_OPENING_COPY} from "./tambahTolakLedaAudio.mjs";
+import {KENALI_TOLAK_OPENING_COPY, TAMBAH_LAGI_OPENING_COPY, TOLAK_LAGI_OPENING_COPY} from "./tambahTolakLedaAudio.mjs";
 
 /** Story illustrations match the named objects and labels. The exact Teroka boards remain separate. */
 export const ADD_SUB_STORIES = {
@@ -31,8 +31,7 @@ export const ADD_SUB_STORIES = {
   },
   "tambah-lagi": {
     "title": "Paket Benih Kebun",
-    "opening": "Suku ada 27 biji benih: dua paket bertanda 10 dan tujuh biji di dulangnya. Aina bawa lapan biji lagi. Bantu mereka isi satu paket baharu dengan sepuluh biji.",
-    "challenge": "Bantu Suku kumpulkan 10 biji menjadi satu paket. Kemudian cari jumlah semua benih.",
+    ...TAMBAH_LAGI_OPENING_COPY,
     "closing": "Aina susun tiga paket dan lima biji benih longgar. Suku tunjuk label 35 pada kotak. Esok mereka boleh bawa benih itu ke kebun.",
     "bridge": "Kita lihat benih yang masih longgar dahulu.",
     "openingAlt": "Dua paket bertanda 10 dan tujuh biji di dulang Suku. Lapan biji benih di dulang Aina.",
@@ -40,8 +39,7 @@ export const ADD_SUB_STORIES = {
   },
   "kenali-tolak": {
     "title": "Bekal di Pondok",
-    "opening": "Suku sediakan tujuh biskut di pondok rehat. Adam mahu ambil tiga untuk rakannya. Bantu Suku cari berapa biskut yang akan tinggal.",
-    "challenge": "Tunjukkan berapa biskut yang tinggal.",
+    ...KENALI_TOLAK_OPENING_COPY,
     "closing": "Suku tunjuk empat biskut yang masih ada. Kad baki bertulis 4. Adam bawa bekas kecil kepada rakannya.",
     "bridge": "Mari lihat bekal sebelum Adam mengambilnya.",
     "openingAlt": "Tujuh biskut di dalam dulang biru. Adam hendak mengambil tiga ke dalam bekas merah.",

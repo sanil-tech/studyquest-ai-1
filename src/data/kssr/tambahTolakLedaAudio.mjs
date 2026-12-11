@@ -1,4 +1,14 @@
 // Prerecorded Leda QA audio. Captions are the exact synthesis inputs, without pupil identity.
+export const TAMBAH_LAGI_OPENING_COPY = Object.freeze({
+  opening: "Suku ada dua puluh tujuh biji benih: dua paket penuh, dengan sepuluh biji dalam setiap paket, dan tujuh biji longgar. Aina bawa lapan biji lagi.",
+  challenge: "Bantu Suku isi satu paket baharu dengan sepuluh biji. Berapa biji benih semuanya?",
+  exactOpeningReadAlong: true,
+});
+export const KENALI_TOLAK_OPENING_COPY = Object.freeze({
+  opening: "Suku sediakan tujuh biskut di pondok rehat. Adam mahu ambil tiga untuk rakannya.",
+  challenge: "Bantu Suku kira berapa biskut yang tinggal.",
+  exactOpeningReadAlong: true,
+});
 export const TOLAK_LAGI_OPENING_COPY = Object.freeze({
   opening: "Aina perlukan tujuh jalur reben untuk menghias kelas. Kotak Suku ada empat puluh dua jalur: empat ikat dan dua jalur longgar. Setiap ikat ada sepuluh jalur. Dua jalur longgar belum cukup.",
   challenge: "Bantu Suku buka satu ikat, beri tujuh jalur kepada Aina dan kira baki.",
@@ -38,7 +48,7 @@ export const ADD_SUB_LEDA_AUDIO=Object.freeze({
   },
   "tambah-lagi": {
     "opening": {
-      "script": "Hai! Apa khabar? Suku ada dua puluh tujuh biji benih: dua paket penuh, dengan sepuluh biji dalam setiap paket, dan tujuh biji longgar. Aina bawa lapan biji lagi. Bantu Suku isi satu paket baharu dengan sepuluh biji. Berapa biji benih semuanya?",
+      "script": "Hai! Apa khabar? " + TAMBAH_LAGI_OPENING_COPY.opening + " " + TAMBAH_LAGI_OPENING_COPY.challenge,
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/eef2a4f2a400301ed9bf4a780bad38a8_speech_c626d109.audio"
     },
     "closing": {
@@ -48,7 +58,7 @@ export const ADD_SUB_LEDA_AUDIO=Object.freeze({
   },
   "kenali-tolak": {
     "opening": {
-      "script": "Hai! Apa khabar? Suku sediakan tujuh biskut di pondok rehat. Adam mahu ambil tiga untuk rakannya. Bantu Suku kira berapa biskut yang tinggal.",
+      "script": "Hai! Apa khabar? " + KENALI_TOLAK_OPENING_COPY.opening + " " + KENALI_TOLAK_OPENING_COPY.challenge,
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/94b9f69513d6aad7677737d0f8067a70_speech_245c531b.audio"
     },
     "closing": {
