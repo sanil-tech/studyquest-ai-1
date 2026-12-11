@@ -72,6 +72,7 @@ const TextbookUpload = React.lazy(() => import('@/pages/TextbookUpload'));
 const AdminPremiumAccess = React.lazy(() => import('@/pages/AdminPremiumAccess'));
 const AdminContentStudio = React.lazy(() => import('@/pages/AdminContentStudio'));
 const AdminAddSubPreview = React.lazy(() => import('@/pages/AdminAddSubPreview'));
+const AdminPecahanPreview = React.lazy(() => import('@/pages/AdminPecahanPreview'));
 
 // ============================================================================
 // LOADING SPINNER
@@ -127,6 +128,7 @@ const AuthenticatedApp = () => {
             <Route path="/admin/premium-access" element={<AdminPremiumAccess />} />
             <Route path="/admin/content-studio" element={<AdminContentStudio />} />
             <Route path="/admin/content-studio/tambah-dan-tolak" element={<AdminAddSubPreview />} />
+            <Route path="/admin/content-studio/pecahan" element={<AdminPecahanPreview />} />
             <Route path="/adventure-sandbox" element={<AdventurePreviewPage />} />
           </Route>
 
