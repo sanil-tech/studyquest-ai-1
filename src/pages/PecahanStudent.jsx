@@ -337,7 +337,7 @@ export default function PecahanStudent(){
  const {studentId,studentUser,loading}=useStudentData();
  const allowed=schoolGrade(getStudentEducationLevel(studentUser));
  if(loading)return <p role="status">Memuatkan pengembaraan…</p>;
- if(!studentId||allowed?.stage!=="primary"||allowed.number!==1)return <main className="fp-page"><div className="fp-shell"><h1>Pengayaan Pecahan Tahun 1</h1><p>Untuk mencuba misi ini, masuk dengan profil murid Tahun 1.</p><Link className={button} to="/study">Kembali ke peta</Link></div></main>;
+ if(!studentId||allowed?.stage!=="primary"||allowed.number!==1)return <main className="fp-page"><div className="fp-shell"><h1>Bab 3: Pecahan Tahun 1</h1><p>Untuk mencuba misi ini, masuk dengan profil murid Tahun 1.</p><Link className={button} to="/study">Kembali ke peta</Link></div></main>;
  return <PecahanLessons key={studentId}/>;
 }
 
@@ -353,7 +353,7 @@ function PecahanLessons(){
    <div className="fp-toolbar">
     {lesson?<button type="button" onClick={()=>open(null)} className={button}><ArrowLeft size={16} aria-hidden="true"/> Peta Pecahan</button>:
      <Link className={button} to="/study/6a3f275441dc4ee0d0d5abe9"><ArrowLeft size={16} aria-hidden="true"/> Peta Pengembaraan</Link>}
-    <span className="fp-draft">Pengayaan · Tahun 1</span>
+    <span className="fp-draft">Bab 3 · Tahun 1</span>
    </div>
    {lesson?<header className="fp-mission-header">
     <div><p className="fp-kicker">Pecahan · Misi {missionNumber}/{FRAC_CHAPTER.length}</p><h1>{lesson.title}</h1></div>
@@ -365,7 +365,7 @@ function PecahanLessons(){
    {lesson?<WorkArea key={lesson.id} lesson={lesson} test clips={PECAHAN_LIVE_AUDIO} enabled={voice} nickname="" onMap={()=>open(null)} onNextMission={nextMission?()=>open(nextMission.id):undefined}/>:
     <section className="fp-chapters" aria-labelledby="fp-peta">
      <h2 id="fp-peta">Pilih misi</h2>
-     <p>Latihan pengayaan ini tidak menambah XP atau syiling dan tidak masuk dalam rekod pembelajaran.</p>
+     <p>Rekod kemajuan, XP dan syiling belum diaktifkan untuk bab ini.</p>
      <ol>{FRAC_CHAPTER.map((l,i)=><li key={l.id}><button type="button" onClick={()=>open(l.id)}>
       <span className="fp-stop-icon"><Flag size={19} aria-hidden="true"/></span>
       <span><small>{"Misi "+(i+1)}</small><strong>{l.title}</strong></span>

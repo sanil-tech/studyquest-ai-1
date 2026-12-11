@@ -466,6 +466,8 @@ export default function StudyPage() {
   const adventureChapters = filteredTopics.filter(({ id }) =>
     (id === NUMBER_PRODUCTION_TOPIC || id === ADD_SUB_TOPIC) && (publishedLessonsByTopic[id]?.length ?? 0) > 0
   );
+  const grade = schoolGrade(studentLevel);
+  const showPecahanChapter = selectedSubject.key === "math" && grade?.stage === "primary" && grade.number === 1;
   const heroBroken = Boolean(failedImages[selectedSubject.id]);
 
   return (
@@ -502,7 +504,7 @@ export default function StudyPage() {
                 {selectedSubject.name}
               </h1>
               <p className="text-sm text-[#D6E6DE] mt-1.5 max-w-xl">
-                {adventureChapters.length
+                {(adventureChapters.length > 0 || showPecahanChapter)
                   ? "Jom jelajah Pulau Nombor bersama Suku Penyu! Pilih satu bab untuk lihat hentian misi."
                   : filteredTopics.length ? "Pilih satu bab untuk mula meneroka." : "Lihat tempat yang boleh kamu terokai nanti."}
               </p>
@@ -512,7 +514,7 @@ export default function StudyPage() {
         </div>
       </div>
 
-      {adventureChapters.length > 0 && (
+      {(adventureChapters.length > 0 || showPecahanChapter) && (
         <nav aria-label="Pilih bab pengembaraan" className="space-y-2 rounded-2xl border border-[#DBE6D8] bg-[#F5F9F0] p-3 sm:p-4">
           <h2 className="font-heading text-base font-extrabold text-[#174632]">Pilih Bab</h2>
           <div className="grid gap-2 sm:grid-cols-2">
@@ -529,15 +531,20 @@ export default function StudyPage() {
                 </a>
               );
             })}
+            {showPecahanChapter && (
+              <Link to="/study/pecahan"
+                className="flex min-h-12 items-center justify-between gap-3 rounded-xl border border-[#C9DDC8] bg-white px-3 py-2 text-[#1C4935] hover:bg-[#EAF4E7] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#245839]">
+                <div className="min-w-0">
+                  <span className="block text-xs font-bold text-[#625324]">Bab 3</span>
+                  <span className="block font-heading text-sm font-extrabold leading-snug sm:text-base">Pecahan</span>
+                </div>
+                <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
+              </Link>
+            )}
           </div>
         </nav>
       )}
 
-      {selectedSubject.key==="math" && schoolGrade(studentLevel)?.stage==="primary" && schoolGrade(studentLevel)?.number===1 &&
-        <Link to="/study/pecahan" className="flex min-h-12 items-center justify-between gap-3 rounded-2xl border border-[#C9DDC8] bg-[#F5F9F0] px-4 py-3 text-[#1C4935] hover:bg-[#EAF4E7]">
-          <div><p className="text-xs font-bold">Misi pengayaan</p><h2 className="font-heading text-base font-extrabold">Pecahan</h2></div>
-          <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
-        </Link>}
       {/* Topic Chapter Roadmap */}
       {filteredTopics.length === 0 ? (
         <div className="bg-white rounded-2xl border border-[#DEE3D8] p-10 text-center max-w-lg mx-auto space-y-3">
