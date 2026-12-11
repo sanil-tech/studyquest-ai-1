@@ -270,7 +270,7 @@ function ScriptReview({lesson}){
    <h3>Skrip sumber Leda · Belum dijana</h3>
    <ul><li><strong>Pembuka: </strong>{[s.greet,s.story,s.challenge].map(fractionSpoken).join(" ")}</li>
     {lesson.teach.map(t=><li key={t.title}><strong>{t.title}: </strong>{t.steps.map(f=>fractionSpoken(f.say)).join(" ")}</li>)}
-    <li><strong>Cuba: </strong>{fractionSpoken([lesson.practice.startPrompt,lesson.practice.startExplain,lesson.practice.prompt,lesson.practice.explain].filter(Boolean).map(fractionSpoken).join(" ")}</li>
+    <li><strong>Cuba: </strong>{[lesson.practice.startPrompt,lesson.practice.startExplain,lesson.practice.prompt,lesson.practice.explain].filter(Boolean).map(fractionSpoken).join(" ")}</li>
     <li><strong>Kad Ingat: </strong>{lesson.cards.map(c=>fractionSpoken(c.prompt)).join(" ")}</li>
     <li><strong>Penutup: </strong>{[s.closing,s.result,s.skill].map(fractionSpoken).join(" ")}</li></ul>
    {["core","bonus"].map(k=><section key={k}><h3>{k==="core"?"Lima soalan teras":"Lima soalan bonus"}</h3><ol>{lesson[k].map((q,i)=><li key={i}><strong>{q.prompt}</strong><br/>Jawapan: {answerTitle(q.answer)}.<br/>Skrip: {fractionSpoken(q.prompt)}<br/>Petunjuk: {fractionSpoken(q.hint)}<br/>Maklum balas: {fractionSpoken(q.feedback)}</li>)}</ol></section>)}
