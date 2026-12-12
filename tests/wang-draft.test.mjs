@@ -182,10 +182,20 @@ test("Tiga Kad Ingat tukaran asingkan dua kumpulan yang benar-benar sama nilai",
  assert.deepEqual(b.equal,[["RM10"],["RM5","RM5"]]);
  assert.deepEqual(c.equal,[["10 sen"],["5 sen","5 sen"]]);
  for(const {equal:[left,right]} of [a,b,c])assert.equal(amount(left),amount(right));
- assert.equal(d.equal,undefined);
+ assert.deepEqual(d.equal,[["50 sen","50 sen"],["RM1"]]);
  const eq=readFileSync("src/components/wang/WangEquality.jsx","utf8");
  assert.match(eq,/>=<\/span>/);
  assert.match(eq,/sama nilai/);
- assert.match(eq,/side\(before.*Sebelum tukar/);
- assert.match(eq,/side\(after.*Selepas tukar/);
+ assert.match(eq,/side\(before,labels\[0\]\)/);
+ assert.match(eq,/side\(after,labels\[1\]\)/);
+});
+test("Seratus sen sama dengan RM1 dalam nota dan kad, tanpa menukar skop latihan tukaran",()=>{
+ const [_,nilai,tukar]=m;
+ const sen=g=>g.reduce((sum,v)=>sum+(v.startsWith("RM")?100*Number(v.slice(2)):parseInt(v)),0);
+ for(const groups of [nilai.teach.find(t=>t.equal).groups,nilai.cards.find(c=>c[3]?.equal)[3].equal,tukar.cards.at(-1)[3].equal]){
+  assert.deepEqual(groups,[["50 sen","50 sen"],["RM1"]]);
+  assert.equal(sen(groups[0]),sen(groups[1]));
+ }
+ assert.match(tukar.cards.at(-1)[1],/Boleh, jika jumlah nilainya sama/);
+ for(const q of [...WANG_CUBA[tukar.id],...tukar.core,...tukar.bonus]) assert.equal(new Set(q.show.flat().map(x=>x.startsWith("RM"))).size,1);
 });

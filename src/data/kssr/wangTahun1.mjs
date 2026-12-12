@@ -68,9 +68,9 @@ export const WANG_MISSIONS=[
  frame("Mulakan dengan satu syiling dua puluh sen.",S(20)),
  frame("Tambah satu lagi syiling dua puluh sen. Jumlahnya empat puluh sen.",S(20,20)),
  frame("Sekarang kira ringgit. Lima ringgit dan satu ringgit menjadi enam ringgit.",R(5,1)),
- frame("Dua syiling lima puluh sen berjumlah seratus sen. Seratus sen sama nilai dengan satu ringgit.",S(50,50))],
+ {...frame("Dua syiling lima puluh sen berjumlah seratus sen. Seratus sen sama nilai dengan satu ringgit.",S(50,50),R(1)),equal:true}],
  practice:count(S(20,20),"sen",["30 sen","40 sen","50 sen"]),
- cards:[["Gabung sen","20 sen dan 20 sen ialah 40 sen.",S(20,20)],["Gabung ringgit","RM5 dan RM1 ialah RM6.",R(5,1)],["Dua syiling 50 sen jadi berapa?","Jumlahnya 100 sen. Seratus sen sama nilai dengan satu ringgit.",S(50,50)],["Kira sen bersama ringgit?","Dalam misi ini, kira kumpulan sen dan kumpulan ringgit secara berasingan.",[...S(20),...R(1)]]],
+ cards:[["Gabung sen","20 sen dan 20 sen ialah 40 sen.",S(20,20)],["Gabung ringgit","RM5 dan RM1 ialah RM6.",R(5,1)],["Dua syiling 50 sen jadi berapa?","Jumlahnya 100 sen. Seratus sen sama nilai dengan satu ringgit.",[...S(50,50),...R(1)],{equal:[S(50,50),R(1)]}],["Kira sen bersama ringgit?","Dalam misi ini, kira kumpulan sen dan kumpulan ringgit secara berasingan.",[...S(20),...R(1)]]],
  core:[count(S(10,5),"sen",["10 sen","15 sen","20 sen"]),count(S(20,10),"sen",["20 sen","40 sen","30 sen"]),count(R(1,1),"RM",["RM2","RM1","RM5"]),count(R(5,1,1),"RM",["RM6","RM8","RM7"]),count(S(50,50),"sen",["50 sen","100 sen","10 sen"])],
  bonus:[count(S(50,20),"sen",["70 sen","60 sen","80 sen"]),count(S(20,20,10),"sen",["30 sen","40 sen","50 sen"]),count(R(5,5),"RM",["RM5","RM10","RM1"]),count(R(1,1,1,1),"RM",["RM5","RM3","RM4"]),q("100 sen sama nilai dengan wang yang mana?",[S(50,50)],["RM10","RM5","RM1"],"RM1","Lima puluh sen dan lima puluh sen ialah seratus sen.","100 sen sama nilai dengan RM1.")]
 },{
@@ -83,7 +83,7 @@ export const WANG_MISSIONS=[
  teach:[frame("Adam bermula dengan satu syiling dua puluh sen.",S(20)),labelled("Dua syiling sepuluh sen juga berjumlah dua puluh sen.",["Sebelum","Selepas"],S(20),S(10,10)),labelled("Sekeping sepuluh ringgit boleh ditukar dengan dua keping lima ringgit.",["Sebelum","Selepas"],R(10),R(5,5)),
  labelled("Dua syiling lima puluh sen dan lima syiling dua puluh sen sama-sama berjumlah seratus sen.",["Sebelum","Selepas"],S(50,50),S(20,20,20,20,20))],
  practice:trade(S(20),S(5,10),S(10,10),"sen"),
- cards:[["Bilangan keping","Satu syiling 20 sen sama nilai dengan dua syiling 10 sen.",[...S(20),...S(10,10)],{equal:[S(20),S(10,10)]}],["Wang kertas","Sekeping RM10 sama nilai dengan dua keping RM5.",[...R(10),...R(5,5)],{equal:[R(10),R(5,5)]}],["Nilai kekal","Satu syiling 10 sen sama nilai dengan dua syiling 5 sen. Bilangan keping berubah, tetapi nilainya sama.",S(10,5,5),{equal:[S(10),S(5,5)]}],["Tukar syiling atau wang kertas?","Dalam misi ini, tukar syiling dengan syiling dan wang kertas dengan wang kertas.",[...S(20,10,10),...R(10,5,5)],{groups:[S(20,10,10),R(10,5,5)],labels:["Duit syiling","Wang kertas"]}]],
+ cards:[["Bilangan keping","Satu syiling 20 sen sama nilai dengan dua syiling 10 sen.",[...S(20),...S(10,10)],{equal:[S(20),S(10,10)]}],["Wang kertas","Sekeping RM10 sama nilai dengan dua keping RM5.",[...R(10),...R(5,5)],{equal:[R(10),R(5,5)]}],["Nilai kekal","Satu syiling 10 sen sama nilai dengan dua syiling 5 sen. Bilangan keping berubah, tetapi nilainya sama.",S(10,5,5),{equal:[S(10),S(5,5)]}],["Bolehkah syiling ditukar dengan wang kertas?","Boleh, jika jumlah nilainya sama. Dua syiling 50 sen sama nilai dengan sekeping RM1.",[...S(50,50),...R(1)],{equal:[S(50,50),R(1)]}]],
  core:[trade(S(10),S(5,5),S(5,10),"sen"),trade(S(50),S(20,20),S(20,20,10),"sen"),trade(R(5),R(1,1,1,1,1),R(1,1,1),"RM"),trade(R(10),R(5,1,1),R(5,5),"RM"),trade(S(20,20),S(20,10,10),S(20,20,10),"sen")],
  bonus:[trade(S(20),S(10,5,5),S(5,5,5),"sen"),trade(S(50,20),S(50,10),S(50,10,10),"sen"),trade(R(5,1,1),R(5,1),R(1,1,1,1,1,1,1),"RM"),trade(S(50,50),S(50,20,20,10),S(50,20,10),"sen"),trade(R(10),R(5,1,1,1,1,1),R(5,1,1,1,1),"RM")]
 },{
