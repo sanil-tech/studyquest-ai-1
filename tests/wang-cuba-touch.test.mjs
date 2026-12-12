@@ -22,6 +22,7 @@ test("every one of the 17 hands-on prompts is solvable and has matching Leda ins
    assert.ok((spec.pieces||[]).every(v=>WANG_CUBA_MONEY.includes(v)));
    assert.ok((spec.source||[]).every(v=>WANG_CUBA_MONEY.includes(v)));
    if(spec.kind==="ledger"){act(field(spec.field));assert.equal(WANG_CUBA[m.id][i].ledger.field,spec.field);}
+   else if(spec.kind==="baki-simpan"){act({type:"balance",value:spec.balance});act(field("simpan"));assert.equal(spec.balance,WANG_CUBA[m.id][i].answer);}
    else if(spec.kind==="sort"){
     spec.pieces.forEach((v,j)=>{act(piece(j));assert.equal(result.picked,j);act(category(v.endsWith("sen")?"duit":"kertas"));});
    }else{
@@ -71,10 +72,24 @@ test("wrong sort and ledger entries remain retryable without losing touched item
  assert.deepEqual(state.moved,[]);
  state=stepWangTouch(sort,state,category("kertas"));
  assert.deepEqual(state.moved,[1]);assert.equal(state.done,false);
- const catat=WANG_CUBA_TOUCH["dapat-dan-catat-wang"][3];
+ const catat=WANG_CUBA_TOUCH["dapat-dan-catat-wang"][2];
  const wrong=stepWangTouch(catat,empty,field("dapat"));
  assert.equal(wrong.notice,"wrongLedger");assert.equal(wrong.done,false);
- assert.equal(stepWangTouch(catat,wrong,field("simpan")).done,true);
+ assert.equal(stepWangTouch(catat,wrong,field("belanja")).done,true);
+});
+test("Catat Wang requires finding the balance before recording what Aina saves",()=>{
+ const spec=WANG_CUBA_TOUCH["dapat-dan-catat-wang"][3];
+ let state=newWangTouch();
+ assert.equal(assertCue(spec,state),"savingsBalance");
+ assert.strictEqual(stepWangTouch(spec,state,field("simpan")),state);
+ state=stepWangTouch(spec,state,{type:"balance",value:"RM5"});
+ assert.equal(assertCue(spec,state),"savingsBalanceWrong");assert.equal(state.done,false);
+ state=stepWangTouch(spec,state,{type:"balance",value:"RM4"});
+ assert.equal(state.balance,"RM4");assert.equal(assertCue(spec,state),"savingsRecord");assert.equal(state.done,false);
+ state=stepWangTouch(spec,state,field("belanja"));
+ assert.equal(assertCue(spec,state),"savingsFieldWrong");assert.equal(state.done,false);
+ state=stepWangTouch(spec,state,field("simpan"));
+ assert.equal(state.done,true);assert.equal(state.balance,"RM4");assert.equal(assertCue(spec,state),"savingsDone");
 });
 test("Tukar Wang explains each valid replacement before comparing twenty-sen coins",()=>{
  const spec=WANG_CUBA_TOUCH["tukar-wang"][2];

@@ -7,6 +7,7 @@ import {WangVoice,WangNarration} from "./WangNarration";
 import WangQuestion from "./WangQuestion";
 import WangVisual from "./WangVisual";
 import WangEquality from "./WangEquality";
+import WangLedger from "./WangLedger";
 import {WANG_BUTTON,WANG_PRIMARY} from "./wangButtons.mjs";
 import {WANG_CUBA_TOUCH,newWangTouch,stepWangTouch,wangTouchCue,wangTouchTotal,WANG_LEDGER_FIELDS} from "@/data/kssr/wangCubaTouch.mjs";
 import {WANG_CUBA_SCRIPT,WANG_CUBA_AUDIO} from "@/data/kssr/wangCubaTouchAudio.mjs";
@@ -43,6 +44,18 @@ function LedgerBoard({spec,state,dispatch,cue}){
   </button>)}
   </div></div>;
 }
+function SavingsBoard({spec,state,dispatch,cue}){
+ if(!state.balance)return <>
+  <WangLedger entries={spec.entries}/>
+  <div className="flex flex-wrap justify-center gap-2" data-suku-actions={cue}>
+   {spec.choices.map(value=><button key={value} type="button" className={WANG_BUTTON}
+    onClick={()=>dispatch({type:"balance",value})}>{value}</button>)}
+  </div>
+ </>;
+ const ledger=state.done?{...spec,entries:{...spec.entries,simpan:state.balance}}:spec;
+ return <><p className="text-lg font-bold">Baki: {spec.entries.dapat} − {spec.entries.belanja} = {state.balance}</p>
+  <LedgerBoard spec={ledger} state={state} dispatch={dispatch} cue={cue}/></>;
+}
 function MoveBoard({spec,state,dispatch,cue}){
  const left=spec.pieces.map((_,i)=>i).filter(i=>!state.moved.includes(i));
  const dest={belonging:"Dompet",payment:"Wang dibayar",prices:"Jumlah harga",compare:"Jumlah harga",exchange:"Wang ganti"}[spec.kind]||"Dulang";
@@ -66,15 +79,16 @@ export default function WangCuba({index,data,primaryText,onSuccess}){
  const cue=spec?wangTouchCue(spec,state):null, clip=WANG_CUBA_AUDIO[cue];
  const audioKey=[cue,replay].join(":");
  const showExchange=Boolean(spec?.showEquality&&state.done);
+ const directFinish=spec?.kind==="target40"||spec?.kind==="baki-simpan";
  const glow=sukuActionCue({key:audioKey,endedKey:ended,enabled,hasAudio:Boolean(clip)});
  useEffect(()=>{if(question)questionRef.current?.focus();},[question]);
  const dispatch=action=>{const result=stepWangTouch(spec,state,action);if(result===state)return;setState(result);if(wangTouchCue(spec,result)===cue&&result.notice)setReplay(v=>v+1);};
  if(!spec||question)return <div ref={questionRef} tabIndex={-1}>
   <WangQuestion data={data} audioSlot={"cuba-"+index} primaryText={primaryText} onSuccess={onSuccess}/>
  </div>;
- const Board=spec.kind==="sort"?SortBoard:spec.kind==="ledger"?LedgerBoard:MoveBoard;
+ const Board=spec.kind==="sort"?SortBoard:spec.kind==="ledger"?LedgerBoard:spec.kind==="baki-simpan"?SavingsBoard:MoveBoard;
  return <section aria-label="Latihan sentuh wang" className="mx-auto max-w-2xl space-y-3 text-center">
-  <h2 className="text-xl font-black">{spec.kind==="target40"?"Cukupkan 40 sen":"Cuba dengan wang"}</h2>
+  <h2 className="text-xl font-black">{spec.kind==="target40"?"Cukupkan 40 sen":spec.kind==="baki-simpan"?(state.balance?"Catat simpanan":"Kira baki"):"Cuba dengan wang"}</h2>
   {cue&&<WangNarration key={audioKey} slot={cue} clipUrl={clip} onStatus={status=>{
    if(status==="ended")setEnded(audioKey);else if(status==="playing")setEnded(null);
   }}/>}
@@ -83,8 +97,8 @@ export default function WangCuba({index,data,primaryText,onSuccess}){
   {showExchange?<><WangEquality groups={[spec.source,state.moved.map(i=>spec.pieces[i])]}/>
    <p className="text-lg font-black">50 sen + 50 sen = {cue==="exchange100Note"?"RM1":"5 keping 20 sen"}</p></>:<Board spec={spec} state={state} dispatch={dispatch} cue={glow}/>}
   <p className="text-xs">Foto wang Malaysia: Bank Negara Malaysia</p>
-  {state.done&&<button type="button" className={WANG_PRIMARY} data-suku-next={glow} onClick={()=>spec.kind==="target40"?onSuccess(data.answer):setQuestion(true)}>
-   <Check size={18} aria-hidden="true"/>{spec.kind==="target40"?primaryText:showExchange?"Bandingkan syiling":"Jawab soalan"}<ArrowRight size={18} aria-hidden="true"/>
+  {state.done&&<button type="button" className={WANG_PRIMARY} data-suku-next={glow} onClick={()=>directFinish?onSuccess(data.answer):setQuestion(true)}>
+   <Check size={18} aria-hidden="true"/>{directFinish?primaryText:showExchange?"Bandingkan syiling":"Jawab soalan"}<ArrowRight size={18} aria-hidden="true"/>
   </button>}
  </section>;
 }
