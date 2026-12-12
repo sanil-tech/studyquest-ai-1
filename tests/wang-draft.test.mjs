@@ -155,3 +155,24 @@ test("Soalan baki dan harga mempunyai foto sumber, bukan syiling bercampur tanpa
  assert.deepEqual(s.bonus.find(q=>q.ask.includes("RM10. Berapa baki")).show.map(amount),[10,6]);
  assert.deepEqual(c.bonus.find(q=>q.ask.includes("ruang Dapat")).show.map(amount),[5,2]);
 });
+test("Nota, kad dan dua babak setiap misi mempunyai rujukan yang tersedia",()=>{
+ let notes=0, cards=0, scenes=0;
+ for(const lesson of m){
+  for(const text of [lesson.story,lesson.challenge,lesson.result,lesson.skill]) {
+   assert.ok(text.trim());
+   assert.doesNotMatch(text,/wang di atas|gambar di atas|seperti di bawah|\bunit\b/i);
+  }
+  for(const frame of lesson.teach){
+   notes++;
+   assert.ok(frame.say.trim()&&frame.groups.length&&frame.groups.every(g=>g.length&&g.every(x=>valid.has(x))));
+   if(frame.labels)assert.equal(frame.labels.length,frame.groups.length);
+  }
+  for(const [front,back,coins] of lesson.cards){
+   cards++;
+   assert.ok(front.trim()&&back.trim()&&coins.length&&coins.every(x=>valid.has(x)));
+  }
+  scenes+=2;
+  assert.ok(lesson.open.length&&lesson.end.length&&[...lesson.open,...lesson.end,...(lesson.endExtra||[])].every(x=>valid.has(x)));
+ }
+ assert.deepEqual([notes,cards,scenes],[19,23,10]);
+});
