@@ -210,8 +210,12 @@ function Demonstration({item,previewTitle="Lihat cara membahagi",autoStart=false
  return <AddSubDemonstration steps={steps} clipForStep={clipForStep} audioEnabled={enabled&&Boolean(clipForStep)} listenOnOpen={enabled&&Boolean(clipForStep)} pupil renderStepVisual={(step,i)=>{
     const previous=i>0?steps[i-1].diagram[0].paint:[];
     const fresh=item.shading&&i>0?step.diagram[0].paint.filter(index=>!previous.includes(index)):[];
-    return <div className={item.shading?"fp-demo-steady":"fp-demo-frame"} key={item.shading?"same-board":i}>
+    const steady=item.shading||item.steady;
+    return <div className={steady?"fp-demo-steady":"fp-demo-frame"} key={steady?"same-board":i}>
       <Figures list={step.diagram} teaching fresh={fresh} showZero={Boolean(item.shading)}/>
+      {step.equalParts&&<p role="img" aria-label={fracNames[step.equalParts[0]]+" sama dengan "+fracNames[step.equalParts[1]].toLowerCase()} className="mt-3 text-center text-xl font-bold">
+        <span aria-hidden="true"><FractionText value={step.equalParts[0]}/> = <FractionText value={step.equalParts[1]}/></span>
+      </p>}
     </div>;
   }}
     demoTitle={item.shading?"Lihat cara melorek":previewTitle} autoStart={autoStart} onFinished={onFinished}/>;

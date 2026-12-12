@@ -153,6 +153,10 @@ export const FRAC_CHAPTER=[
    step("Lihat sepanduk. Ada empat bahagian sama besar.",food("banner",strip(4,[0,1,2]))),
    step("Bilang bahagian biru: satu, dua, tiga.",food("banner",strip(4,[0,1,2]))),
    step("Ada satu bahagian kosong. Satu daripada empat bahagian ialah satu perempat.",food("banner",strip(4,[0,1,2])))),
+  {...learn("Dua perempat sama dengan satu perdua",
+   step("Lihat kad ini. Satu daripada dua bahagian sama besar berwarna biru. Itulah satu perdua.",square(2,[0],"vertical")),
+   step("Tambah satu garisan melintang pada kad yang sama. Kini ada empat bahagian sama besar. Kawasan biru tidak berubah.",square(4,[0,2])),
+   {...step("Bilang bahagian biru: satu, dua. Kawasan biru masih sama. Satu perdua sama dengan dua perempat.",square(4,[0,2])),equalParts:["1/2","2/4"]}),steady:true},
  ],
  practice:{prompt:"Sentuh satu lagi bahagian. Jadikan tiga bahagian berwarna.",startPrompt:"Sentuh dua bahagian pada sepanduk.",startTarget:2,startExplain:"Dua daripada empat bahagian berwarna. Itulah dua perempat.",board:strip(4),target:3,fraction:"3/4",hint:"Sepanduk ada empat bahagian sama besar. Sentuh tiga sahaja.",explain:"Ada empat bahagian sama besar. Kamu sentuh tiga. Itulah tiga perempat, atau tiga suku."},
  cards:[
