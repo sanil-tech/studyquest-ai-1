@@ -39,11 +39,11 @@ export const WANG_MISSIONS=[
  practice:q("Sentuh nilai duit syiling ini.",[S(20)],["20 sen","RM10","10 sen"],"20 sen","Cari nombor 20 dan perkataan sen.","Ini duit syiling dua puluh sen."),
  cards:[
  ["Bagaimana rupa duit syiling?","Duit syiling kita bulat. Baca nombor dan perkataan sen.",S(5,10,20,50)],
- ["Sebut nilai dua syiling ini.","Lima sen dan sepuluh sen.",S(5,10)],
- ["Sebut nilai dua syiling ini.","Dua puluh sen dan lima puluh sen.",S(20,50)],
+ ["Sebut nilai dua syiling ini.","Lima sen dan sepuluh sen.",S(5,10),{promptGroups:[S(5,10)]}],
+ ["Sebut nilai dua syiling ini.","Dua puluh sen dan lima puluh sen.",S(20,50),{promptGroups:[S(20,50)]}],
  ["Bagaimana rupa wang kertas?","Wang kertas berbentuk segi empat tepat. Cari tanda RM dan nombor.",R(1,5,10)],
- ["Sebut nilai wang kertas ini.","Satu ringgit, lima ringgit dan sepuluh ringgit.",R(1,5,10)],
- ["Adakah kedua-duanya sama nilai?","Tidak. Ini lima sen, tetapi yang satu lagi lima ringgit.",[...S(5),...R(5)]]
+ ["Sebut nilai wang kertas ini.","Satu ringgit, lima ringgit dan sepuluh ringgit.",R(1,5,10),{promptGroups:[R(1,5,10)]}],
+ ["Adakah kedua-duanya sama nilai?","Tidak. Ini lima sen, tetapi yang satu lagi lima ringgit.",[...S(5),...R(5)],{promptGroups:[S(5),R(5)],groups:[S(5),R(5)]}]
  ],
  core:[
  q("Apakah nilai wang ini?",[S(5)],["5 sen","50 sen","RM5"],"5 sen","Baca nombor 5 dan perkataan sen.","Ini 5 sen."),
@@ -70,7 +70,7 @@ export const WANG_MISSIONS=[
  frame("Sekarang kira ringgit. Lima ringgit dan satu ringgit menjadi enam ringgit.",R(5,1)),
  {...frame("Dua syiling lima puluh sen berjumlah seratus sen. Seratus sen sama nilai dengan satu ringgit.",S(50,50),R(1)),equal:true}],
  practice:count(S(20,20),"sen",["30 sen","40 sen","50 sen"]),
- cards:[["Gabung sen","20 sen dan 20 sen ialah 40 sen.",S(20,20)],["Gabung ringgit","RM5 dan RM1 ialah RM6.",R(5,1)],["Dua syiling 50 sen jadi berapa?","Jumlahnya 100 sen. Seratus sen sama nilai dengan satu ringgit.",[...S(50,50),...R(1)],{equal:[S(50,50),R(1)]}],["Kira sen bersama ringgit?","Dalam misi ini, kira kumpulan sen dan kumpulan ringgit secara berasingan.",[...S(20),...R(1)]]],
+ cards:[["Berapakah jumlah dua syiling ini?","20 sen dan 20 sen ialah 40 sen.",S(20,20),{promptGroups:[S(20,20)]}],["Berapakah jumlah dua keping wang ini?","RM5 dan RM1 ialah RM6.",R(5,1),{promptGroups:[R(5,1)]}],["Berapakah jumlah dua syiling 50 sen?","Jumlahnya 100 sen. Seratus sen sama nilai dengan satu ringgit.",[...S(50,50),...R(1)],{promptGroups:[S(50,50)],equal:[S(50,50),R(1)]}],["Kira sen bersama ringgit?","Dalam misi ini, kira kumpulan sen dan kumpulan ringgit secara berasingan.",[...S(20),...R(1)]]],
  core:[count(S(10,5),"sen",["10 sen","15 sen","20 sen"]),count(S(20,10),"sen",["20 sen","40 sen","30 sen"]),count(R(1,1),"RM",["RM2","RM1","RM5"]),count(R(5,1,1),"RM",["RM6","RM8","RM7"]),count(S(50,50),"sen",["50 sen","100 sen","10 sen"])],
  bonus:[count(S(50,20),"sen",["70 sen","60 sen","80 sen"]),count(S(20,20,10),"sen",["30 sen","40 sen","50 sen"]),count(R(5,5),"RM",["RM5","RM10","RM1"]),count(R(1,1,1,1),"RM",["RM5","RM3","RM4"]),q("100 sen sama nilai dengan wang yang mana?",[S(50,50)],["RM10","RM5","RM1"],"RM1","Lima puluh sen dan lima puluh sen ialah seratus sen.","100 sen sama nilai dengan RM1.")]
 },{
@@ -83,7 +83,7 @@ export const WANG_MISSIONS=[
  teach:[frame("Adam bermula dengan satu syiling dua puluh sen.",S(20)),labelled("Dua syiling sepuluh sen juga berjumlah dua puluh sen.",["Sebelum","Selepas"],S(20),S(10,10)),labelled("Sekeping sepuluh ringgit boleh ditukar dengan dua keping lima ringgit.",["Sebelum","Selepas"],R(10),R(5,5)),
  labelled("Dua syiling lima puluh sen dan lima syiling dua puluh sen sama-sama berjumlah seratus sen.",["Sebelum","Selepas"],S(50,50),S(20,20,20,20,20))],
  practice:trade(S(20),S(5,10),S(10,10),"sen"),
- cards:[["Bilangan keping","Satu syiling 20 sen sama nilai dengan dua syiling 10 sen.",[...S(20),...S(10,10)],{equal:[S(20),S(10,10)]}],["Wang kertas","Sekeping RM10 sama nilai dengan dua keping RM5.",[...R(10),...R(5,5)],{equal:[R(10),R(5,5)]}],["Nilai kekal","Satu syiling 10 sen sama nilai dengan dua syiling 5 sen. Bilangan keping berubah, tetapi nilainya sama.",S(10,5,5),{equal:[S(10),S(5,5)]}],["Bolehkah syiling ditukar dengan wang kertas?","Boleh, jika jumlah nilainya sama. Dua syiling 50 sen sama nilai dengan sekeping RM1.",[...S(50,50),...R(1)],{equal:[S(50,50),R(1)]}]],
+ cards:[["Berapa keping 10 sen sama nilai dengan satu syiling 20 sen?","Dua keping. Satu syiling 20 sen sama nilai dengan dua syiling 10 sen.",[...S(20),...S(10,10)],{promptGroups:[S(20)],equal:[S(20),S(10,10)]}],["Berapa keping RM5 sama nilai dengan sekeping RM10?","Dua keping. Sekeping RM10 sama nilai dengan dua keping RM5.",[...R(10),...R(5,5)],{promptGroups:[R(10)],equal:[R(10),R(5,5)]}],["Berapa keping 5 sen sama nilai dengan satu syiling 10 sen?","Dua keping. Bilangan keping berubah, tetapi nilainya sama.",S(10,5,5),{promptGroups:[S(10)],equal:[S(10),S(5,5)]}],["Wang kertas manakah sama nilai dengan dua syiling 50 sen?","Sekeping RM1. Syiling boleh ditukar dengan wang kertas jika jumlah nilainya sama.",[...S(50,50),...R(1)],{promptGroups:[S(50,50)],equal:[S(50,50),R(1)]}]],
  core:[trade(S(10),S(5,5),S(5,10),"sen"),trade(S(50),S(20,20),S(20,20,10),"sen"),trade(R(5),R(1,1,1,1,1),R(1,1,1),"RM"),trade(R(10),R(5,1,1),R(5,5),"RM"),trade(S(20,20),S(20,10,10),S(20,20,10),"sen")],
  bonus:[trade(S(20),S(10,5,5),S(5,5,5),"sen"),trade(S(50,20),S(50,10),S(50,10,10),"sen"),trade(R(5,1,1),R(5,1),R(1,1,1,1,1,1,1),"RM"),trade(S(50,50),S(50,20,20,10),S(50,20,10),"sen"),trade(R(10),R(5,1,1,1,1,1),R(5,1,1,1,1),"RM")]
 },{
@@ -123,7 +123,7 @@ export const WANG_MISSIONS=[
  open:S(50,20,10),end:S(10),
  teach:[labelled("Pensel berharga lima puluh sen. Pemadam berharga dua puluh sen.",["Harga pensel","Harga pemadam"],S(50),S(20)),frame("Tambah kedua-dua harga. Lima puluh sen tambah dua puluh sen ialah tujuh puluh sen.",S(50,20)),labelled("Adam ada lapan puluh sen. Dia bayar tujuh puluh sen. Bakinya sepuluh sen.",["Wang yang ada","Wang dibayar","Baki"],S(50,20,10),S(50,20),S(10))],
  practice:grouped("Pensel 50 sen dan pemadam 20 sen. Berapa jumlah harga?",[S(50),S(20)],["Harga pensel","Harga pemadam"],["30 sen","60 sen","70 sen"],"70 sen","Tambah harga pensel dan pemadam.","50 sen + 20 sen = 70 sen."),
- cards:[["Jumlah harga","Tambah harga setiap barang.",S(50,20)],["Baki","Tolak jumlah harga daripada wang yang ada.",S(10)],["Tambah atau tolak?","Tambah untuk jumlah harga. Tolak untuk tahu baki.",[...R(5),...R(1)]],["Bila wang kita cukup?","Wang cukup jika nilainya sama atau lebih daripada jumlah harga.",S(50,20,10)]],
+ cards:[["Pensel 50 sen, pemadam 20 sen. Berapa jumlah harganya?","70 sen. Tambah 50 sen dan 20 sen.",S(50,20),{promptGroups:[S(50),S(20)],groups:[S(50),S(20)],labels:["Harga pensel","Harga pemadam"]}],["Adam ada 80 sen. Dia bayar 70 sen. Berapa bakinya?","10 sen. Tolak 70 sen daripada 80 sen.",S(10),{promptGroups:[S(50,20,10),S(50,20)],promptLabels:["Wang Adam","Wang dibayar"]}],["Untuk mencari baki selepas membayar, tambah atau tolak?","Tolak wang yang dibayar daripada wang yang ada.",[...R(5),...R(1)]],["Bila wang kita cukup?","Wang cukup jika nilainya sama atau lebih daripada jumlah harga.",S(50,20,10)]],
  core:[
  grouped("Adam ada 50 sen. Dia bayar 10 sen. Berapa baki?",[S(50),S(10)],["Wang yang ada","Wang dibayar"],["40 sen","60 sen","10 sen"],"40 sen","Wang dikeluarkan. Gunakan tolak.","50 sen − 10 sen = 40 sen."),
  grouped("Pensel 20 sen. Pemadam 10 sen. Berapa jumlah harga?",[S(20),S(10)],["Harga pensel","Harga pemadam"],["10 sen","20 sen","30 sen"],"30 sen","Tambahkan harga kedua-dua barang.","20 sen + 10 sen = 30 sen."),
