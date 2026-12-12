@@ -16,5 +16,19 @@ export const PADANAN_COPY = Object.freeze({
   "demo-sambung": "Sekarang, Suku padankan buah yang lain, satu demi satu.",
   "kad": "Fikir dahulu. Sentuh kad untuk pusing dan dengar jawapannya.",
   "jarak-petunjuk": "Baris yang panjang tidak semestinya lebih banyak. Cuba cari satu pasangan bagi setiap penutup.",
-  "tamat": "Syabas! Kamu sudah pandai padankan dua kumpulan, satu demi satu."
+  "tamat": "Syabas! Kamu sudah pandai padankan dua kumpulan, satu demi satu.",
+  "kad-lebih": "Lihat kedua-dua baris. Di baris mana ada rambutan yang tiada pasangan? Fikir dulu, kemudian sentuh kad.",
+  "kad-kurang": "Lihat baris atas. Adakah semua rambutan di baris atas ada pasangan? Sekarang lihat baris bawah. Ada rambutan yang tinggal? Sentuh kad untuk semak.",
+  "kad-sama": "Lihat kedua-dua baris. Adakah setiap rambutan ada pasangan? Fikir dulu, kemudian sentuh kad.",
+  "jawab-lebih": "Lihat baris atas. Ada satu rambutan yang tiada pasangan. Jadi, baris atas ada lebih banyak rambutan daripada baris bawah.",
+  "jawab-kurang": "Semua rambutan di baris atas ada pasangan. Di baris bawah, ada satu rambutan yang tiada pasangan. Jadi, baris atas ada lebih sedikit rambutan.",
+  "jawab-sama": "Semua rambutan ada pasangan. Tiada rambutan yang tinggal. Baris atas dan baris bawah sama banyak.",
+  "quiz-lebih": "Lihat dua baris ini. Baris mana ada lebih banyak? Pilih baris atas atau baris bawah.",
+  "quiz-kurang": "Lihat dua baris ini. Baris mana ada lebih sedikit? Pilih baris atas atau baris bawah.",
+  "quiz-sama": "Lihat dua baris ini. Adakah kedua-dua baris sama banyak? Pilih sama banyak atau tidak sama banyak.",
+  "quiz-cuba": "Cuba lagi. Bayangkan satu objek di atas dipadankan dengan satu objek di bawah.",
+  "quiz-betul-sama": "Betul! Setiap objek ada pasangan. Kedua-dua baris sama banyak.",
+  "quiz-betul-atas": "Betul! Baris atas ada objek yang tiada pasangan. Jadi, baris atas lebih banyak dan baris bawah lebih sedikit.",
+  "quiz-betul-bawah": "Betul! Baris bawah ada objek yang tiada pasangan. Jadi, baris bawah lebih banyak dan baris atas lebih sedikit.",
+  "quiz-pilih-bonus": "Syabas! Kamu sudah jawab lima soalan. Mahu cuba soalan bonus? Kamu juga boleh tamatkan misi sekarang."
 });

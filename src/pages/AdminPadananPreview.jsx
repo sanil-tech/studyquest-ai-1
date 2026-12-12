@@ -1,9 +1,10 @@
 import React,{useEffect,useId,useRef,useState} from "react";
 import {Link} from "react-router-dom";
-import {ArrowRight,Check,Hand,HelpCircle,RotateCcw,Volume2,VolumeX} from "lucide-react";
+import {ArrowDown,ArrowRight,ArrowUp,Check,Hand,HelpCircle,RotateCcw,Volume2,VolumeX} from "lucide-react";
 import {PADANAN_COPY as COPY} from "@/data/kssr/padananPilotCopy.mjs";
 import {PADANAN_AUDIO as AUDIO} from "@/data/kssr/padananPilotAudio.mjs";
-import {PADANAN_LATIHAN,PADANAN_JARAK,mulaPadanan,padananSelesai,sentuhObjek,beriPetunjuk} from "@/lib/padananSatuSatu.mjs";
+import {PADANAN_CORE,PADANAN_BONUS} from "@/data/kssr/padananPilotQuiz.mjs";
+import {PADANAN_LATIHAN,mulaPadanan,padananSelesai,sentuhObjek,beriPetunjuk} from "@/lib/padananSatuSatu.mjs";
 import kebun from "@/assets/images/story_t1_kebun_rambutan_1796045542756.jpg";
 import "./padananPilot.css";
 
@@ -39,12 +40,12 @@ function Voice({cue,enabled,onClock,onEnd,audioRef}) {
 function Rambutan({kind="fruit"}) {
   return <span className={kind==="cap"?"pd-cap":"pd-rambutan"} aria-hidden="true">{kind!=="cap"&&<i />}</span>;
 }
-function Board({model,pairs=[],pick=null,onPick,highlight,showLeft=false,kind="fruit",wideBottom=false,labels=["Bakul Aina","Bakul Adam"]}){
+function Board({model,pairs=[],pick=null,onPick,highlight,showLeft=false,kind="fruit",wideRow=null,labels=["Bakul Aina","Bakul Adam"]}){
   const boardId=useId();
   const total=Math.max(model.atas,model.bawah);
   function row(baris) {
     const label=labels[baris==="atas"?0:1];
-    return <div className="pd-row" data-row={baris} data-wide={baris==="bawah"&&wideBottom} role="group" aria-label={label}>
+    return <div className="pd-row" data-row={baris} data-wide={baris===wideRow} role="group" aria-label={label}>
       <p>{label}</p>
       <div className="pd-fruits" style={{"--cells":total}}>
         {Array.from({length:model[baris]},(_,i)=>{
@@ -64,7 +65,7 @@ function Board({model,pairs=[],pick=null,onPick,highlight,showLeft=false,kind="f
   }
   return <div className="pd-board" aria-label="Padanan dua baris" role="group" id={boardId}>
     {row("atas")}
-    {!wideBottom&&<div className="pd-joins" aria-hidden="true" style={{"--cells":total}}>
+    {!wideRow&&<div className="pd-joins" aria-hidden="true" style={{"--cells":total}}>
       <svg viewBox={`0 0 ${total} 1`} preserveAspectRatio="none" aria-hidden="true">
         {pairs.map(p=><line key={p.atas} x1={p.atas+.5} y1="0" x2={p.bawah+.5} y2="1" vectorEffect="non-scaling-stroke"/>)}
       </svg>
@@ -90,13 +91,18 @@ export function PadananPilot({onRestart}){
   const [openingReady,setOpeningReady]=useState(false);
   const [trial,setTrial]=useState(0),[pairs,setPairs]=useState(mulaPadanan),[hint,setHint]=useState(null),[helpVoice,setHelpVoice]=useState(false);
   const [recall,setRecall]=useState(0),[flipped,setFlipped]=useState(false);
-  const [answer,setAnswer]=useState(null);
+  const [answer,setAnswer]=useState(null),[question,setQuestion]=useState(0),[quizPart,setQuizPart]=useState("core");
   const audioRef=useRef(null), panel=useRef(null), previousStage=useRef(0);
   const model=PADANAN_LATIHAN[trial], ready=padananSelesai(pairs,model);
   const flash=RECALL[recall];
+  const quizSet=quizPart==="bonus"?PADANAN_BONUS:PADANAN_CORE;
+  const quiz=quizSet[question];
+  const correct=answer===quiz.correct;
+  const questionCue="quiz-"+quiz.type;
+  const nextQuestion=()=>{setAnswer(null);if(question<quizSet.length-1)setQuestion(i=>i+1);else if(quizPart==="bonus")go(5);else setQuizPart("offer");};
   const cue=stage===0?(openingReady?"mula":null):stage===1?(demo==="main"?DEMO_CUES[demoBeat]:demo==="tanya"?"tanya":"jelas"):
     stage===2?(ready?(trial===0?"kurang":"sama"):helpVoice?"hint":trial===0?"cuba-a":"cuba-b"):
-    stage===3?(flipped?flash.key:"kad"):stage===4?(answer==="sama"?"semak":answer==="tidak"?"jarak-petunjuk":"jarak"):"tamat";
+    stage===3?(flipped?"jawab-"+flash.key:"kad-"+flash.key):stage===4?(quizPart==="offer"?"quiz-pilih-bonus":correct?quiz.feedback:answer?"quiz-cuba":questionCue):"tamat";
   function go(n){
     setHelpVoice(false);setHint(null);setStage(n);
   }
@@ -142,7 +148,7 @@ export function PadananPilot({onRestart}){
       <span aria-hidden="true">{stage>i?"✓":i+1}</span><span>{name}</span>
     </li>)}</ol>
     <section className="pd-card" ref={panel} tabIndex={-1} aria-label={STEP_NAMES[stage]||"Misi selesai"}>
-      {cue&&<Voice key={cue} cue={cue} enabled={enabled} audioRef={audioRef}
+      {cue&&<Voice key={stage===4?quizPart+"-"+question+"-"+cue:cue} cue={cue} enabled={enabled} audioRef={audioRef}
         onClock={(t,d)=>{if(cue==="demo-sambung"&&Number.isFinite(d)&&d>0)setClock(t/d);}}
         onEnd={finishVoice}/>}
       {cue&&AUDIO[cue]&&enabled&&<button type="button" className="pd-repeat" aria-label="Dengar semula arahan Suku" onClick={playAgain}><RotateCcw size={16} aria-hidden="true"/> Dengar semula</button>}
@@ -172,21 +178,33 @@ export function PadananPilot({onRestart}){
         <button type="button" className="pd-flip" data-flipped={flipped} aria-pressed={flipped} onClick={()=>setFlipped(v=>!v)}
           aria-label={flipped?flash.title+". Balik ke muka hadapan kad":"Pusing kad untuk dengar jawapan"}>
           <Board model={flash.model} pairs={makePairs(Math.min(flash.model.atas,flash.model.bawah))} showLeft={flipped} labels={["Baris atas","Baris bawah"]}/>
-          <strong>{flipped?flash.title:"Bila lihat baris atas, apa kamu nampak?"}</strong>
+          <strong>{flipped?flash.title:COPY["kad-"+flash.key]}</strong>
           <span><Hand size={18} aria-hidden="true"/> {flipped?"Sentuh untuk balik":"Sentuh kad"}</span>
         </button>
-        {flipped&&<p role="status">{COPY[flash.key]}</p>}
-        <Next disabled={!flipped} onClick={()=>{if(recall<2){setRecall(i=>i+1);setFlipped(false);}else go(4);}}>{recall<2?"Kad seterusnya":"Cabaran terakhir"}</Next>
+        {flipped&&<p role="status">{COPY["jawab-"+flash.key]}</p>}
+        <Next disabled={!flipped} onClick={()=>{if(recall<2){setRecall(i=>i+1);setFlipped(false);}else go(4);}}>{recall<2?"Kad seterusnya":"Pengukuhan"}</Next>
       </>}
-      {stage===4&&<>
-        <h2>Sama banyak atau tidak?</h2><p>{COPY.jarak}</p>
-        <Board model={PADANAN_JARAK} kind="cap" wideBottom={answer!=="sama"} pairs={answer==="sama"?makePairs(4):[]} labels={["Baris atas","Baris bawah"]}/>
-        <div className="pd-choices" role="group" aria-label="Pilihan jawapan">
-          {["sama","tidak"].map(value=><button key={value} type="button" data-picked={answer===value} disabled={answer==="sama"}
-            onClick={()=>setAnswer(value)}><span aria-hidden="true" className="pd-choice-pic">{value==="sama"?"● ●  /  ● ●":"● ●  /  ●"}</span><strong>{value==="sama"?"Sama banyak":"Tidak sama banyak"}</strong></button>)}
+      {stage===4&&quizPart==="offer"&&<>
+        <h2>Syabas! Lima soalan selesai.</h2><p>{COPY["quiz-pilih-bonus"]}</p>
+        <div className="pd-choices" role="group" aria-label="Pilih langkah seterusnya">
+          <Next onClick={()=>{setQuestion(0);setAnswer(null);setQuizPart("bonus");}}>Cuba bonus</Next>
+          <Next onClick={()=>go(5)}>Tamat misi</Next>
         </div>
-        {answer&&<p className="pd-feedback" role="status">{answer==="sama"?COPY.semak:COPY["jarak-petunjuk"]}</p>}
-        {answer==="sama"&&<Next onClick={()=>go(5)}>Selesai</Next>}
+      </>}
+      {stage===4&&quizPart!=="offer"&&<>
+        <h2>{quizPart==="bonus"?"Bonus":"Pengukuhan"} · {question+1}/{quizSet.length}</h2>
+        <p>{COPY[questionCue]}</p>
+        <Board model={quiz.model} kind={quiz.kind} wideRow={correct?null:quiz.wide}
+          showLeft={correct} pairs={correct?makePairs(Math.min(quiz.model.atas,quiz.model.bawah)):[]} labels={["Baris atas","Baris bawah"]}/>
+        <div className="pd-choices" role="group" aria-label="Pilihan jawapan">
+          {quiz.choices.map(value=><button key={value} type="button" data-picked={answer===value} disabled={correct}
+            onClick={()=>setAnswer(value)}>
+            <span aria-hidden="true" className="pd-choice-pic">{value==="atas"?<ArrowUp size={24}/>:value==="bawah"?<ArrowDown size={24}/>:value==="sama"?"● ●  /  ● ●":"● ●  /  ●"}</span>
+            <strong>{{atas:"Baris atas",bawah:"Baris bawah",sama:"Sama banyak",tidak:"Tidak sama banyak"}[value]}</strong>
+          </button>)}
+        </div>
+        {answer&&<p className="pd-feedback" role="status">{COPY[correct?quiz.feedback:"quiz-cuba"]}</p>}
+        {correct&&<Next onClick={nextQuestion}>{question<quizSet.length-1?"Soalan seterusnya":quizPart==="bonus"?"Tamat misi":"Teruskan"}</Next>}
       </>}
       {stage===5&&<><Check size={46} className="pd-success" aria-hidden="true"/><h2>Syabas, misi berjaya!</h2>
         <p>{COPY.tamat}</p>

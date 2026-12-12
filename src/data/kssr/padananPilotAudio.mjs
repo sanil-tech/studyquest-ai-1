@@ -17,5 +17,19 @@ export const PADANAN_AUDIO = Object.freeze({
   "demo-sambung": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b5bcc6558cf2c4e2d96555961fc09726_speech_3b309831.audio",
   "kad": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7ffbd5ecb49e9581d21f9665f3974def_speech_85b1e7af.audio",
   "jarak-petunjuk": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/087ca02cee655ccd419bac3668bce2e7_speech_1b1546d2.audio",
-  "tamat": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/36d7f5ab721c116f2398f39da42b7819_speech_2220a43a.audio"
+  "tamat": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/36d7f5ab721c116f2398f39da42b7819_speech_2220a43a.audio",
+  "kad-lebih": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/127e58d9b84e65b0e84a61d9295ee543_speech_35d9aa73.audio",
+  "kad-kurang": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2c7c74a5492f44c838d42a4b455df548_speech_2d71867b.audio",
+  "kad-sama": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0087da114e878c4639a865476c6c0fac_speech_5b00b964.audio",
+  "jawab-lebih": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a84c7c2caa2a85c8826e25e98b1c0b0b_speech_c96db9a6.audio",
+  "jawab-kurang": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7ec57ce8cf5578ef251fa8c36bd85ba7_speech_bf20e4d3.audio",
+  "jawab-sama": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/237ab31bc3cdd9deb679754fe836683a_speech_eb2852d1.audio",
+  "quiz-lebih": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ab52253889f7951d2e141a8f2e411de5_speech_2a2bd7d8.audio",
+  "quiz-kurang": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e102c0e93fcd49b3f784213194a07fad_speech_fdba68c3.audio",
+  "quiz-sama": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fe5ffe9129df748b544d256c6f6c63d0_speech_01b8979a.audio",
+  "quiz-cuba": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0091839372cce16cb3159895510a11d6_speech_1c62e47e.audio",
+  "quiz-betul-sama": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/be8c2d4a6ee303e7eb38a6f1ea0d1df2_speech_774337d5.audio",
+  "quiz-betul-atas": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/927bd46b5b8eb3a2f28ba4c7f8752400_speech_ecadaeda.audio",
+  "quiz-betul-bawah": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/bff25861b8c723d98dc87e3e65d258fe_speech_cfee369e.audio",
+  "quiz-pilih-bonus": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/62313dbe025a00c37e5a1e1e2d3f8855_speech_70e1f805.audio"
 });

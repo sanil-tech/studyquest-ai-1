@@ -35,7 +35,22 @@ test("every instruction and adaptive feedback slot has an app-owned Leda WAV cli
  const {PADANAN_COPY}=await import("../src/data/kssr/padananPilotCopy.mjs");
  const {PADANAN_AUDIO}=await import("../src/data/kssr/padananPilotAudio.mjs");
  assert.deepEqual(Object.keys(PADANAN_COPY).sort(),Object.keys(PADANAN_AUDIO).sort());
- assert.equal(Object.keys(PADANAN_COPY).length,18);
- assert.equal(new Set(Object.values(PADANAN_AUDIO)).size,18);
+ assert.equal(Object.keys(PADANAN_COPY).length,32);
+ assert.equal(new Set(Object.values(PADANAN_AUDIO)).size,32);
  for(const url of Object.values(PADANAN_AUDIO))assert.match(url,/^https:\/\/media\.base44\.com\/files\/public\/6a3f271e41dc4ee0d0d5abdf\/[\w.]+\.audio$/);
+});
+
+test("five main and five optional bonus prompts, each with one mathematically correct choice and Leda cues", async()=>{
+ const {PADANAN_CORE,PADANAN_BONUS}=await import("../src/data/kssr/padananPilotQuiz.mjs");
+ const {PADANAN_AUDIO}=await import("../src/data/kssr/padananPilotAudio.mjs");
+ assert.equal(PADANAN_CORE.length,5);
+ assert.equal(PADANAN_BONUS.length,5);
+ for(const {type,model:{atas,bawah},choices,correct,feedback} of [...PADANAN_CORE,...PADANAN_BONUS]){
+  const values={atas,bawah};
+  const good=choices.filter(choice=>type==="sama"?((atas===bawah)===(choice==="sama")):
+    type==="lebih"?values[choice]>values[choice==="atas"?"bawah":"atas"]:values[choice]<values[choice==="atas"?"bawah":"atas"]);
+  assert.deepEqual(good,[correct]);
+  assert.ok(PADANAN_AUDIO["quiz-"+type]&&PADANAN_AUDIO[feedback]);
+ }
+ for(const k of ["lebih","kurang","sama"]){assert.ok(PADANAN_AUDIO["kad-"+k]&&PADANAN_AUDIO["jawab-"+k]);}
 });
