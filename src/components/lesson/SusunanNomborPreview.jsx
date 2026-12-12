@@ -43,9 +43,9 @@ function TapNumberLine({onNext}){
  const complete=place===29;
  return <div className={panel}>
   <NumberTouchPrompt name="jump"/>
-  <div className="flex flex-wrap gap-2 justify-center" role="group" aria-label="Petak pada garis nombor">
-   {[29,30,31,32,33,34].map(n=><button type="button" key={n} className={tile+(n===place?" !bg-emerald-100":"")} aria-pressed={n===place} disabled={complete} onClick={()=>{if(n===place-1){setPlace(n);setRetry(false);}else setRetry(true);}}>{n}</button>)}
-  </div>
+  <div className="overflow-x-auto" role="group" aria-label="Petak pada garis nombor"><div className="grid min-w-[17.75rem] grid-cols-6 gap-1">
+   {[29,30,31,32,33,34].map(n=><button type="button" key={n} className={tile+" !min-w-11 !px-1"+(n===place?" !bg-emerald-100":"")} aria-pressed={n===place} disabled={complete} onClick={()=>{if(n===place-1){setPlace(n);setRetry(false);}else setRetry(true);}}>{n}</button>)}
+  </div></div>
   <p role="status">{retry?"Sentuh petak betul-betul di kiri nombor sekarang.":complete?"Dua lompatan siap.":place===31?"Satu lompatan siap. Ulang sekali lagi.":(33-place)%2+" daripada 2 petak."}</p>
   {complete&&<button type="button" className={action} onClick={onNext}>Cuba isi nombor</button>}
  </div>;

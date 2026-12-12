@@ -152,7 +152,7 @@ export default function KenaliAnggaranDraftPreview({onMap,student=false}){
     {stage===3&&<section className={panel}><h2 className="text-xl font-bold">Cuba sendiri</h2>{!mark&&<NumberTouchPrompt name="estimate"/>}
       <Trays anchors={ANGGARAN_PRACTICE.anchors} actual={ANGGARAN_PRACTICE.actual} object={ANGGARAN_PRACTICE.object} reveal={revealed}/>
       <form className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end" onSubmit={check}><label className="grid gap-1 font-bold">Lebih kurang berapa?
-        <input inputMode="numeric" autoComplete="off" maxLength={2} value={raw} onChange={e=>{V(e.target.value);M(null);R(false)}} className="min-h-12 rounded-lg border-2 border-teal-700 p-2"/></label>
+        <input inputMode="numeric" autoComplete="off" maxLength={2} readOnly={revealed} value={raw} onChange={e=>{V(e.target.value);M(null);R(false)}} className="min-h-12 rounded-lg border-2 border-teal-700 p-2"/></label>
         <div className="col-span-full grid grid-cols-5 gap-2" role="group" aria-label="Papan angka anggaran">
           {Array.from({length:10},(_,n)=><button type="button" className={numberTouchTile} key={n} disabled={revealed||raw.length>=2} onClick={()=>{V(raw+String(n));M(null);}}>{n}</button>)}
           <button type="button" className={numberTouchTile+" col-span-2"} disabled={!raw||revealed} onClick={()=>{V(raw.slice(0,-1));M(null);}}>Padam</button>
