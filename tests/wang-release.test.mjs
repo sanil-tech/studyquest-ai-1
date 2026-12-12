@@ -110,3 +110,17 @@ test("butang Wang dibaca dalam keadaan biasa dan belum boleh ditekan",async()=>{
   for(const label of labels)assert.ok(file.includes(label));
  }
 });
+
+test("Catat Wang: Kad Ingat menunjukkan ruangan tanpa membocorkan jawapan",()=>{
+ const [receive,pay]=WANG_MISSIONS.find(m=>m.id==="dapat-dan-catat-wang").cards;
+ const [, , , r]=receive;
+ const [, , , p]=pay;
+ assert.match(receive[0],/Aina terima hadiah RM5.*Di ruang mana/);
+ assert.match(pay[0],/Aina bayar RM1.*Di ruang mana/);
+ assert.deepEqual(r.ledgerFront,{});
+ assert.deepEqual(r.ledgerBack,{field:"dapat",entries:{dapat:"RM5"}});
+ assert.deepEqual(p.ledgerFront,{entries:{dapat:"RM5"}});
+ assert.deepEqual(p.ledgerBack,{field:"belanja",entries:{dapat:"RM5",belanja:"RM1"}});
+ assert.equal(r.ledgerFront.field,undefined);
+ assert.equal(p.ledgerFront.field,undefined);
+});
