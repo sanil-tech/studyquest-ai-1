@@ -49,8 +49,9 @@ export default function NumberAdventureTrail({ lessons, subjectId, topicId, stat
   const complete = stops.filter((s) => s.status === "completed").length;
   const {groups,active,cards,page,last,recommended}=trailWindow(waypoints,stops,selected);
   function choose(min,index){
+    const changed=min!==active.min||index!==page;
     setSelected({min,page:index});setDemo("");
-    if(index!==page)requestAnimationFrame(()=>gridHeading.current?.focus({preventScroll:true}));
+    if(changed)requestAnimationFrame(()=>gridHeading.current?.focus({preventScroll:true}));
   }
 
   return (
@@ -100,7 +101,7 @@ export default function NumberAdventureTrail({ lessons, subjectId, topicId, stat
               </div>
               <div className="sq-adventure-card-copy">
                {done?<span className="sq-adventure-state"><Check size={14} aria-hidden="true"/> Selesai</span>:
-                <span className="sq-adventure-state">{resume?"Sedang belajar":next?"Cadangan Suku":unknown?"Semak rekod":"Belum mula"}</span>}
+                <span className="sq-adventure-state">{resume?"Sedang belajar":next?"Cadangan Suku":unknown?"Misi tersedia":"Belum mula"}</span>}
                <h4>{name}</h4>
                <Act {...dest} className="sq-adventure-start" aria-label={verb+": "+name}>
                 {done?<RotateCcw size={18} aria-hidden="true"/>:<Footprints size={18} aria-hidden="true"/>}

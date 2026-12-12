@@ -36,6 +36,7 @@ const PremiumPage = React.lazy(() => import('@/pages/PremiumPage'));
 // Lazy-loaded Student & Learning Pages
 const StudentDashboard = React.lazy(() => import('@/pages/StudentDashboard'));
 const PecahanStudent = React.lazy(() => import("@/pages/PecahanStudent"));
+const AdminJejakCardsPreview = React.lazy(() => import("@/pages/AdminJejakCardsPreview"));
 const StudyPage = React.lazy(() => import('@/pages/StudyPage'));
 const LessonPage = React.lazy(() => import('@/pages/LessonPage'));
 const AdventurePreviewPage = React.lazy(() => import('@/pages/AdventurePreviewPage'));
@@ -127,6 +128,7 @@ const AuthenticatedApp = () => {
             <Route path="/admin/edit-lesson" element={<Navigate to="/admin/content-studio" replace />} />
             <Route path="/admin/premium-access" element={<AdminPremiumAccess />} />
             <Route path="/admin/content-studio" element={<AdminContentStudio />} />
+            <Route path="/admin/content-studio/kad-jejak" element={<AdminJejakCardsPreview />} />
             <Route path="/admin/content-studio/tambah-dan-tolak" element={<AdminAddSubPreview />} />
             <Route path="/adventure-sandbox" element={<AdventurePreviewPage />} />
           </Route>
