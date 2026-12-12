@@ -8,6 +8,7 @@ import kebun from "@/assets/images/story_t1_kebun_rambutan_1796045542756.jpg";
 import "./padananPilot.css";
 
 const TEACH={atas:8,bawah:5};
+const DEMO_CUES=["demo-aina","demo-adam","demo-pasangan","demo-sambung"];
 const STEP_NAMES=["Misi","Teroka","Cuba","Ingat","Pengukuhan"];
 const RECALL=[
   {key:"lebih",title:"Lebih banyak",model:{atas:3,bawah:2}},
@@ -64,7 +65,9 @@ function Board({model,pairs=[],pick=null,onPick,highlight,showLeft=false,kind="f
   return <div className="pd-board" aria-label="Padanan dua baris" role="group" id={boardId}>
     {row("atas")}
     {!wideBottom&&<div className="pd-joins" aria-hidden="true" style={{"--cells":total}}>
-      {Array.from({length:total},(_,i)=><span key={i} data-line={pairs.some(p=>p.atas===i&&p.bawah===i)}/>)}
+      <svg viewBox={`0 0 ${total} 1`} preserveAspectRatio="none" aria-hidden="true">
+        {pairs.map(p=><line key={p.atas} x1={p.atas+.5} y1="0" x2={p.bawah+.5} y2="1" vectorEffect="non-scaling-stroke"/>)}
+      </svg>
     </div>}
     {row("bawah")}
   </div>;
@@ -83,16 +86,17 @@ export default function AdminPadananPreview(){
 
 export function PadananPilot({onRestart}){
   const [stage,setStage]=useState(0),[enabled,setEnabled]=useState(true);
-  const [demo,setDemo]=useState("main"),[clock,setClock]=useState(0);
+  const [demo,setDemo]=useState("main"),[demoBeat,setDemoBeat]=useState(0),[clock,setClock]=useState(0);
+  const [openingReady,setOpeningReady]=useState(false);
   const [trial,setTrial]=useState(0),[pairs,setPairs]=useState(mulaPadanan),[hint,setHint]=useState(null),[helpVoice,setHelpVoice]=useState(false);
   const [recall,setRecall]=useState(0),[flipped,setFlipped]=useState(false);
   const [answer,setAnswer]=useState(null);
   const audioRef=useRef(null), panel=useRef(null), previousStage=useRef(0);
   const model=PADANAN_LATIHAN[trial], ready=padananSelesai(pairs,model);
   const flash=RECALL[recall];
-  const cue=stage===0?"mula":stage===1?(demo==="main"?"demo":demo==="tanya"?"tanya":"jelas"):
+  const cue=stage===0?(openingReady?"mula":null):stage===1?(demo==="main"?DEMO_CUES[demoBeat]:demo==="tanya"?"tanya":"jelas"):
     stage===2?(ready?(trial===0?"kurang":"sama"):helpVoice?"hint":trial===0?"cuba-a":"cuba-b"):
-    stage===3?(flipped?flash.key:null):stage===4?(answer==="sama"?"semak":"jarak"):null;
+    stage===3?(flipped?flash.key:"kad"):stage===4?(answer==="sama"?"semak":answer==="tidak"?"jarak-petunjuk":"jarak"):"tamat";
   function go(n){
     setHelpVoice(false);setHint(null);setStage(n);
   }
@@ -103,14 +107,18 @@ export function PadananPilot({onRestart}){
     panel.current?.scrollIntoView({block:"start"});
   },[stage]);
   useEffect(()=>{
-    // Audio-clock controls the voiced demo. A silent equivalent also works if autoplay is blocked.
-    if(stage!==1||demo!=="main"||enabled&&AUDIO.demo)return;
+    if(stage!==1||demo!=="main"||(enabled&&AUDIO[DEMO_CUES[demoBeat]]))return;
+    if(demoBeat<3){
+      const timer=setTimeout(()=>setDemoBeat(v=>v+1),demoBeat===2?1400:1050);
+      return ()=>clearTimeout(timer);
+    }
     let n=0;
-    const t=window.setInterval(()=>{n+=1;setClock(n/9);if(n>=9){window.clearInterval(t);setDemo("tanya");}},670);
-    return ()=>window.clearInterval(t);
-  },[stage,demo,enabled]);
-  const demoComplete=demo!=="main"?5:clock<.48?0:Math.min(5,1+Math.floor((clock-.48)*10));
-  const demoHint=demo==="main"?(clock<.3?{baris:"atas",index:0}:clock<.48?{baris:"bawah",index:0}:{baris:"dua",index:Math.max(0,demoComplete-1)}):null;
+    const timer=setInterval(()=>{n+=1;setClock(n/5);if(n>=5){clearInterval(timer);setDemo("tanya");}},550);
+    return ()=>clearInterval(timer);
+  },[stage,demo,demoBeat,enabled]);
+  const demoComplete=demo!=="main"?5:demoBeat<2?0:demoBeat===2?1:Math.min(5,1+Math.floor(clock*5));
+  const demoHint=demo!=="main"?null:demoBeat===0?{baris:"atas",index:0}:demoBeat===1?{baris:"bawah",index:0}:{baris:"dua",index:Math.max(0,demoComplete-1)};
+  const nextVisualCue=hint||((pairs.pasangan.length===0&&!ready)?beriPetunjuk(pairs,model):null);
   function playAgain(){
     const audio=audioRef.current;
     if(audio){audio.currentTime=0;void audio.play().catch(()=>{});}
@@ -130,16 +138,16 @@ export function PadananPilot({onRestart}){
     </li>)}</ol>
     <section className="pd-card" ref={panel} tabIndex={-1} aria-label={STEP_NAMES[stage]||"Misi selesai"}>
       {cue&&<Voice key={cue} cue={cue} enabled={enabled} audioRef={audioRef}
-        onClock={(t,d)=>{if(cue==="demo"&&Number.isFinite(d)&&d>0)setClock(t/d);}}
-        onEnd={()=>{if(cue==="demo"){setClock(1);setDemo("tanya");}}}/>}
+        onClock={(t,d)=>{if(cue==="demo-sambung"&&Number.isFinite(d)&&d>0)setClock(t/d);}}
+        onEnd={()=>{if(stage===1&&demo==="main"){if(demoBeat<3)setDemoBeat(v=>v+1);else{setClock(1);setDemo("tanya");}}}/>}
       {cue&&AUDIO[cue]&&enabled&&<button type="button" className="pd-repeat" aria-label="Dengar semula arahan Suku" onClick={playAgain}><RotateCcw size={16} aria-hidden="true"/> Dengar semula</button>}
       {stage===0&&<>
-        <img className="pd-hero" src={kebun} alt="Aina dan Adam membawa rambutan di kebun."/>
+        <img className="pd-hero" src={kebun} alt="Aina dan Adam membawa rambutan di kebun." onLoad={()=>setOpeningReady(true)} onError={()=>setOpeningReady(true)}/>
         <h2>Bakul siapa lebih banyak?</h2><p>{COPY.mula}</p><Next onClick={()=>go(1)}>Mula misi</Next>
       </>}
       {stage===1&&<>
         <h2>Lihat Suku padankan</h2>
-        <p>{demo==="main"?"Satu buah di atas. Satu buah di bawah.":COPY[demo]}</p>
+        <p>{demo==="main"?COPY[DEMO_CUES[demoBeat]]:COPY[demo]}</p>
         <Board model={TEACH} pairs={makePairs(demoComplete)} highlight={demoHint} showLeft={demo==="jelas"}/>
         {demo==="main"&&<button className="pd-action pd-alt" type="button" onClick={()=>{setClock(1);setDemo("tanya");}}>Lihat semua pasangan <ArrowRight size={20} aria-hidden="true"/></button>}
         {demo==="tanya"&&<button type="button" className="pd-action" onClick={()=>setDemo("jelas")}><Hand size={19} aria-hidden="true"/> Tunjuk buah yang tinggal</button>}
@@ -149,7 +157,7 @@ export function PadananPilot({onRestart}){
         <h2>Cuba bersama Suku · {trial+1}/2</h2>
         <p>{ready?(trial===0?"Tiga buah di bawah tiada pasangan. Baris atas lebih sedikit.":"Semua buah ada pasangan. Sama banyak!"):
           pairs.dipilih===null?"Sentuh satu rambutan di baris atas.":"Sekarang sentuh satu rambutan di baris bawah."}</p>
-        <Board model={model} pairs={pairs.pasangan} pick={pairs.dipilih} onPick={select} highlight={hint} showLeft={ready} labels={["Baris atas","Baris bawah"]}/>
+        <Board model={model} pairs={pairs.pasangan} pick={pairs.dipilih} onPick={select} highlight={nextVisualCue} showLeft={ready} labels={["Baris atas","Baris bawah"]}/>
         <div className="pd-feedback" role="status">{pairs.pesan?"Mula dengan rambutan di baris atas.":pairs.pasangan.length>0?pairs.pasangan.length+" pasangan":""}</div>
         {!ready&&<button type="button" className="pd-action pd-alt" onClick={()=>{setHint(beriPetunjuk(pairs,model));setHelpVoice(true);}}><HelpCircle size={20} aria-hidden="true"/> Bantu saya</button>}
         {ready&&<Next onClick={()=>{if(trial===0){setTrial(1);setPairs(mulaPadanan());setHint(null);setHelpVoice(false);}else go(3);}}>{trial===0?"Cuba lagi":"Kad Ingat"}</Next>}
@@ -157,7 +165,7 @@ export function PadananPilot({onRestart}){
       {stage===3&&<>
         <h2>Kad Ingat · {recall+1}/3</h2>
         <button type="button" className="pd-flip" data-flipped={flipped} aria-pressed={flipped} onClick={()=>setFlipped(v=>!v)}
-          aria-label={flipped?"Balik ke muka hadapan kad":"Pusing kad untuk dengar jawapan"}>
+          aria-label={flipped?flash.title+". Balik ke muka hadapan kad":"Pusing kad untuk dengar jawapan"}>
           <Board model={flash.model} pairs={makePairs(Math.min(flash.model.atas,flash.model.bawah))} showLeft={flipped} labels={["Baris atas","Baris bawah"]}/>
           <strong>{flipped?flash.title:"Bila lihat baris atas, apa kamu nampak?"}</strong>
           <span><Hand size={18} aria-hidden="true"/> {flipped?"Sentuh untuk balik":"Sentuh kad"}</span>
@@ -172,11 +180,11 @@ export function PadananPilot({onRestart}){
           {["sama","tidak"].map(value=><button key={value} type="button" data-picked={answer===value} disabled={answer==="sama"}
             onClick={()=>setAnswer(value)}><span aria-hidden="true" className="pd-choice-pic">{value==="sama"?"● ●  /  ● ●":"● ●  /  ●"}</span><strong>{value==="sama"?"Sama banyak":"Tidak sama banyak"}</strong></button>)}
         </div>
-        {answer&&<p className="pd-feedback" role="status">{answer==="sama"?COPY.semak:"Baris yang panjang belum tentu lebih banyak. Cuba cari satu pasangan bagi setiap penutup."}</p>}
+        {answer&&<p className="pd-feedback" role="status">{answer==="sama"?COPY.semak:COPY["jarak-petunjuk"]}</p>}
         {answer==="sama"&&<Next onClick={()=>go(5)}>Selesai</Next>}
       </>}
       {stage===5&&<><Check size={46} className="pd-success" aria-hidden="true"/><h2>Syabas, misi berjaya!</h2>
-        <p>Kamu sudah pandai padankan dua kumpulan, satu demi satu.</p>
+        <p>{COPY.tamat}</p>
         <button type="button" className="pd-action" onClick={onRestart}><RotateCcw size={19} aria-hidden="true"/> Cuba semula</button>
       </>}
     </section>

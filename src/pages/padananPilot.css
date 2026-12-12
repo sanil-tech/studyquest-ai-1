@@ -26,8 +26,9 @@
 .pd-fruits,.pd-joins{display:grid;grid-template-columns:repeat(var(--cells),minmax(0,1fr));gap:2px}
 .pd-row[data-wide=false] .pd-cap{margin-inline:auto}
 .pd-board:has([data-wide=true]) .pd-row[data-row=atas] .pd-fruits{width:65%;margin:auto}
-.pd-joins{padding-inline:7px;height:16px}
-.pd-joins span[data-line=true]{justify-self:center;border-left:2px dashed #33836a;height:100%;animation:pd-show .26s ease both}
+.pd-joins{position:relative;padding-inline:7px;height:21px;display:block}
+.pd-joins svg{width:100%;height:100%;overflow:visible;display:block}
+.pd-joins line{stroke:#378268;stroke-width:2px;stroke-dasharray:3px 2px;animation:pd-show .25s ease both}
 .pd-fruit{position:relative;min-width:0;min-height:44px;display:grid;place-items:center;border-radius:9px;touch-action:manipulation;color:#1b6046}
 button.pd-fruit{background:#fffdf8;border:1px solid #dabf98}
 .pd-fruit[data-pair]{background:#d6f4e1;border-color:#4d9a73}
