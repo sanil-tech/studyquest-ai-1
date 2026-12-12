@@ -33,6 +33,15 @@ test("every one of the 17 hands-on prompts is solvable and has matching Leda ins
   }
  }
 });
+test("Kenali Wang asks pupils to transfer the same distinction to new denominations",()=>{
+ const practice=WANG_CUBA_TOUCH["kenali-wang"][2];
+ const question=WANG_CUBA["kenali-wang"][2];
+ assert.deepEqual(practice.pieces,["5 sen","RM5"]);
+ assert.deepEqual(question.show,[["10 sen"],["RM10"]]);
+ assert.deepEqual(question.choices,["A","B"]);
+ assert.equal(question.answer,"B");
+ assert.match(question.why,/wang kertas RM10.*duit syiling 10 sen/);
+});
 test("wrong sort and ledger entries remain retryable without losing touched items",()=>{
  const sort=WANG_CUBA_TOUCH["kenali-wang"][2];
  const empty=newWangTouch();

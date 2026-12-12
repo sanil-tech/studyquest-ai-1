@@ -63,7 +63,7 @@ test("Cuba berpandu meliputi kelima-lima misi, berbeza daripada Pengukuhan",()=>
  const [syiling,kertas,banding]=WANG_CUBA["kenali-wang"];
  assert.equal(syiling.answer,"20 sen");
  assert.equal(kertas.answer,"RM5");
- assert.deepEqual(banding.show,[["5 sen"],["RM5"]]);
+ assert.deepEqual(banding.show,[["10 sen"],["RM10"]]);
  assert.equal(banding.answer,"B");
 });
 test("Wang tersedia membolehkan kumpulan 40 sen; pertukaran tunjuk kedua-dua sisi",()=>{
