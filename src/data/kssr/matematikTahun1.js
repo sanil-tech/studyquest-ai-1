@@ -87,6 +87,7 @@ function buildKssrLesson({
           tts_script: `${story.text} ${story.dialogue}`,
           image_url: story.imageUrl || "",
           story_visual: story.visual || null,
+          ...(story.sukuJourney ? { suku_journey: story.sukuJourney } : {}),
           subject: "Matematik",
           grade: "Tahun 1",
           topic
