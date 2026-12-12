@@ -1,6 +1,7 @@
 import React,{useState} from "react";
 import {RotateCcw} from "lucide-react";
 import WangVisual from "./WangVisual";
+import {WangNarration} from "./WangNarration";
 import WangEquality from "./WangEquality";
 export function WangCardFace({card,flipped=false}){
  const [title,back,values,visual]=card;
@@ -20,6 +21,7 @@ export default function WangFlashcards({cards,button,onFinish}){
  const last=index===cards.length-1;
  return <section className="mx-auto max-w-xl space-y-3 text-center">
  <p className="text-sm font-bold">Kad Ingat {index+1} / {cards.length}</p>
+ <WangNarration slot={"ingat-"+index+(flipped?"-jawapan":"")}/>
  <button className="w-full rounded-3xl border-2 border-emerald-800/30 bg-emerald-50 p-4 text-emerald-950 motion-safe:transition-colors hover:bg-emerald-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700" type="button" onClick={()=>setFlipped(v=>!v)} aria-pressed={flipped}>
  <WangCardFace card={current} flipped={flipped}/>
  <span className="inline-flex items-center gap-2 pt-2 text-sm font-bold"><RotateCcw size={16} aria-hidden/>{flipped?"Sentuh untuk balik semula":"Sentuh kad untuk lihat jawapan"}</span></button>

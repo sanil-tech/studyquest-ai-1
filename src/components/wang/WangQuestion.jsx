@@ -1,15 +1,17 @@
 import React,{useState} from "react";
 import {Check,ArrowRight} from "lucide-react";
 import WangVisual from "./WangVisual";
+import {WangNarration} from "./WangNarration";
 import WangLedger from "./WangLedger";
 const control="min-h-11 rounded-xl border border-emerald-700 px-4 py-2 font-bold focus-visible:ring-2 focus-visible:ring-emerald-600";
 const nextClass=control+" bg-emerald-900 text-white disabled:opacity-40";
-export default function WangQuestion({data,primaryText,onSuccess}){
+export default function WangQuestion({data,primaryText,onSuccess,audioSlot}){
  const [choice,setChoice]=useState(null);
  const correct=choice===data.answer;
  const labels=data.labels ?? (data.choices[0]==="A"?data.choices:[]);
  const exchange=data.type==="wang-exchange";
  return <div className="mx-auto max-w-2xl space-y-3 text-center">
+ {audioSlot&&<WangNarration slot={audioSlot+(choice?(correct?"-betul":"-hint"):"")}/>}
  <h2 className="text-xl font-black">{data.ask}</h2>
  {data.ledger ? <WangLedger field={data.ledger.field} entries={{...data.ledger.entries,...(correct?{[data.ledger.field]:data.answer}:{})}}/> : exchange
   ? <div className="space-y-3" aria-label="Bandingkan nilai wang">
