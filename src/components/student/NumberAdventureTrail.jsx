@@ -111,7 +111,7 @@ function MissionPicture({src}) {
     decoding="async" onError={()=>setFailed(true)} />;
 }
 
-export default function NumberAdventureTrail({lessons,subjectId,topicId,statusForLesson,chapter="number",mapTo}) {
+export default function NumberAdventureTrail({lessons,subjectId,topicId,statusForLesson,chapter="number",mapTo,previewDestination}) {
   const addSub=chapter==="add-sub";
   const [island,title]=chapterInfo(chapter);
   const stops=islandMissionStops(lessons,chapter).map(s=>({...s,status:statusForLesson(s.lesson)}));
@@ -155,7 +155,7 @@ export default function NumberAdventureTrail({lessons,subjectId,topicId,statusFo
                   <div className="pm-mission-status" data-state={action.state}><i aria-hidden="true">{action.state==="done"?"✓":""}</i>{action.label}</div>
                   <h4>{name}</h4><p>{hint}</p>
                   <div className="pm-mission-actions">
-                    <Link className="pm-mission-primary" to={action.to} aria-label={action.verb+": "+name}>{action.verb}<ArrowRight size={16} aria-hidden="true"/></Link>
+                    <Link className="pm-mission-primary" to={previewDestination?.({lesson,name,mission})||action.to} aria-label={action.verb+": "+name}>{action.verb}<ArrowRight size={16} aria-hidden="true"/></Link>
                   </div>
                 </div>
               </li>;

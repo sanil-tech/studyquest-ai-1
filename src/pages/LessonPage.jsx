@@ -121,6 +121,7 @@ function LessonPageContent() {
   const isPublishedPreview = searchParams.get("published_preview") === "1";
   const isPreviewMode = isDraftPreview || isPublishedPreview;
   const previewVersionId = searchParams.get("lesson_version_id") || searchParams.get("versionId");
+  const fromAdminIsland=isPublishedPreview&&searchParams.get("asal")==="peta-admin";
   const lessonIdParam = searchParams.get("lessonId") || searchParams.get("lesson_id") || null;
   const devSample = searchParams.get("devSample");
 
@@ -174,17 +175,28 @@ function LessonPageContent() {
         }
 
         setLoadError(null);
-        const res = await base44.functions.invoke("getLearningPackage", {
+        const body = {
           lesson_id: lessonIdParam || undefined,
           topic_id: topicId,
           subject_id: subjectId,
           preview: isDraftPreview && !isPublishedPreview,
           lesson_version_id: previewVersionId,
           child_session_token: getChildSessionToken() || undefined,
-        });
+        };
 
+
+        // Reading a specific card is safe to retry; never choose a neighboring mission.
+        let res;
+        for(let attempt=0;attempt<3&&isMounted;attempt++){
+          try {res=await base44.functions.invoke("getLearningPackage",body);break;}
+          catch(error){
+            if(attempt===2||![429,502,503,504].includes(error?.response?.status))throw error;
+            await new Promise(resolve=>setTimeout(resolve,attempt===0?600:1500));
+          }
+        }
+        if(!isMounted)return;
         if (res.data?.success && isMounted) {
-          if(lessonIdParam && !previewVersionId && res.data.lesson?.id !== lessonIdParam){
+          if((lessonIdParam&&res.data.lesson?.id!==lessonIdParam)||(previewVersionId&&res.data.version?.id!==previewVersionId)){
             setLoadError({message:"Subtopik yang dipilih belum dapat dimuatkan. Sila cuba lagi."});
             return;
           }
@@ -326,7 +338,7 @@ function LessonPageContent() {
     };
     return {onCoreComplete:answers=>submit("complete",answers),onBonusComplete:answers=>submit("bonus",answers)};
   };
-  const backToMissionMap=()=>navigate(missionMapPath(subjectId,topicId));
+  const backToMissionMap=()=>navigate(fromAdminIsland?"/admin/content-studio/peta-pulau?bab=1":missionMapPath(subjectId,topicId));
   const totalBlocks = sortedBlocks.length || 1;
   const currentBlock = sortedBlocks[currentBlockIndex] || null;
   const isCurrentBlockCompleted = currentBlock && completedBlockIds.includes(currentBlock.id);
@@ -589,20 +601,21 @@ function LessonPageContent() {
       <div className="min-h-screen bg-[#F7F8F4] text-[#10261F] pb-16">
         {isPreviewMode && (
           <div className="bg-amber-50 border-b border-amber-200 text-amber-800 px-4 py-2.5 font-semibold text-xs text-center w-full">
-            Mod Pratonton Admin — Pelajaran belum diterbitkan. Simpanan & XP dinyahaktifkan.
+            Mod Pratonton Admin · {isPublishedPreview?"Salinan pelajaran terbit.":"Draf pelajaran."} Simpanan dan XP dinyahaktifkan.
           </div>
         )}
         <div className="max-w-3xl mx-auto px-4 pt-5 pb-2">
+          {topicId===NUMBER_PRODUCTION_TOPIC&&packageData?.lesson?.topic_name&&<h1 className="mb-2 text-xl font-extrabold" data-active-mission>{packageData.lesson.topic_name.split(" — ").at(-1)}</h1>}
           <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
             <button
               type="button"
-              onClick={() => navigate(`/study/${subjectId || ""}`)}
+              onClick={backToMissionMap}
               className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#586D65] hover:text-[#133E30] transition-colors whitespace-nowrap"
             >
               <ArrowLeft className="w-4 h-4" /> Kembali ke Senarai Topik
             </button>
 
-            {siblingLessons.length > 1 && (
+            {topicId!==NUMBER_PRODUCTION_TOPIC&&siblingLessons.length > 1 && (
               <div className="flex flex-wrap items-center gap-1.5">
                 {siblingLessons.map((sib, idx) => {
                   const isCurrent = sib.id === activeLessonId;

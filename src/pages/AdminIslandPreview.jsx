@@ -32,6 +32,8 @@ export default function AdminIslandPreview() {
     chapter==="1"||addSub?
       <NumberAdventureTrail chapter={addSub?"add-sub":"number"} lessons={addSub?rows.operations:rows.number} subjectId={ADD_SUB_SUBJECT}
         topicId={addSub?ADD_SUB_TOPIC:NUMBER_PRODUCTION_TOPIC} mapTo={PATH}
+        previewDestination={({lesson,mission})=>addSub?"/admin/content-studio/tambah-dan-tolak?"+new URLSearchParams({misi:mission,"ujian-murid":"1"}):
+          "/study/"+ADD_SUB_SUBJECT+"/"+NUMBER_PRODUCTION_TOPIC+"?"+new URLSearchParams({lessonId:lesson.id,lesson_version_id:lesson.published_version_id,published_preview:"1",asal:"peta-admin"})}
         statusForLesson={lesson=>lesson.id===(addSub?rows.operations:rows.number)[0]?.id?"completed":lesson.id===(addSub?rows.operations:rows.number)[1]?.id?"in_progress":"not_started"} />:
       <AdventureIslandPicker links={{number:rows.number.length?PATH+"?bab=1":null,"add-sub":rows.operations.length?PATH+"?bab=2":null,
         fraction:"/study/pecahan",money:rows.money.filter(r=>r.source_textbook_version==="wang-tahun1-leda-1"&&r.published_version_id).length===5?"/admin/content-studio/wang?paparan=peta":null}}/>}

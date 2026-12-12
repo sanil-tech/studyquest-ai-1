@@ -47,6 +47,12 @@ Deno.serve(async (req) => {
     let targetVersionObj: any = null;
     if (lessonVersionIdParam) {
       const candidate = await db.entities.LessonVersion.get(lessonVersionIdParam).catch(() => null);
+      if (!candidate || (candidate.status !== "published" && !canPreviewDrafts)) {
+        return Response.json({success:false,error:"Versi misi yang dipilih belum dapat dibuka.",code:"lesson_version_unavailable"},{status:404,headers:resHeaders});
+      }
+      if (lessonIdParam && candidate.lesson_id !== lessonIdParam) {
+        return Response.json({success:false,error:"Pautan ini tidak sepadan dengan misi yang dipilih.",code:"lesson_identity_mismatch"},{status:409,headers:resHeaders});
+      }
       if (candidate && (candidate.status === "published" || canPreviewDrafts)) {
         targetVersionObj = candidate;
         if (targetVersionObj.lesson_id) {
@@ -113,6 +119,9 @@ Deno.serve(async (req) => {
 
     const lessonId = lesson?.id || targetVersionObj?.lesson_id;
     const topicId = lesson?.topic_id;
+    if (topicIdParam && lesson?.topic_id && topicIdParam !== lesson.topic_id && (lessonIdToFetch || lessonVersionIdParam)) {
+      return Response.json({success:false,error:"Bab dalam pautan ini tidak sepadan dengan misi.",code:"lesson_topic_mismatch"},{status:409,headers:resHeaders});
+    }
 
     // ------------------------------------------------------------------
     // 3. TIER 1 BATCH FETCH: Topic, Versions, Student Profile, Progress
