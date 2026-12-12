@@ -1,5 +1,5 @@
 import React,{useState} from "react";
-import MathVisualDiagram from "./MathVisualDiagram";
+import MoneyPhotos,{MoneyPhoto} from "./MoneyPhotos";
 import WangPilotCheck from "./blocks/WangPilotCheck";
 const stages=["Misi","Teroka","Cuba","Ingat","Pengukuhan"];
 const btn="min-h-12 rounded-xl border px-4 py-2 text-base font-semibold";
@@ -31,16 +31,16 @@ export default function KenaliWangStudioPilot({lessonShell, onLessonComplete}) {
       </> : stage===1 ? <>
         {[cpa.concrete,cpa.pictorial,cpa.abstract].map(part=><article key={part.title} className="rounded-xl bg-emerald-50 p-3 space-y-2">
           <h3 className="text-lg font-bold">{part.title}</h3><p>{part.explanation}</p>
-          {part.visual && <MathVisualDiagram visual={part.visual} />}
+          {part.visual && <MoneyPhotos visual={part.visual} showLabels />}
         </article>)}
         <article className="space-y-2"><h3 className="text-lg font-bold">Contoh</h3>
-          <p>{example.problem_statement}</p><MathVisualDiagram visual={example.visual}/>
+          <p>{example.problem_statement}</p><MoneyPhotos visual={example.visual}/>
           <ol className="mx-auto max-w-md list-inside list-decimal text-left">{example.solution_steps.map(step=><li key={step}>{step}</li>)}</ol>
         </article>
       </> : stage===2 ? <>
         <h3 className="text-xl font-bold">Duit syiling atau wang kertas?</h3><p>Sentuh jawapan yang betul.</p>
         {blocks.INTERACTIVE_PRACTICE.seed_data.questions.map((q,i)=><article key={q.question} className="rounded-xl border p-3 space-y-2">
-          <MathVisualDiagram visual={q.visual}/><p>{q.question}</p>
+          <MoneyPhotos visual={q.visual}/><p>{q.question}</p>
           <div className="flex flex-wrap justify-center gap-2">{q.options.map((opt,k)=><button key={opt} type="button" className={btn}
             onClick={()=>setAnswered(a=>({...a,[i]:k}))}>{opt}</button>)}</div>
           <p role="status">{answered[i]===undefined ? "" : answered[i]===q.correct_index ? q.explanation : "Belum tepat. Cuba lagi."}</p>
@@ -51,7 +51,7 @@ export default function KenaliWangStudioPilot({lessonShell, onLessonComplete}) {
           {blocks.KEY_TAKEAWAY.flashcards.map((card,i)=><button type="button" key={card.term}
             className={btn+" min-h-24 bg-amber-50 motion-safe:transition-colors"} aria-pressed={!!flipped[i]}
             onClick={()=>setFlipped(f=>({...f,[i]:!f[i]}))}>
-            {flipped[i] ? card.definition : card.term}</button>)}
+            {flipped[i] ? card.definition : <MoneyPhoto value={card.term} />}</button>)}
         </div>
       </> : <WangPilotCheck content={blocks.KNOWLEDGE_CHECK} onComplete={()=>setClosing(true)}/>}
     </main>

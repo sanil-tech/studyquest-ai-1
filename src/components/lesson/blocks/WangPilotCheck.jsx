@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import MathVisualDiagram from "../MathVisualDiagram";
+import MoneyPhotos from "../MoneyPhotos";
 import { checkWangQuestions } from "@/services/studyQuestKenaliWangPilot.mjs";
 export default function WangPilotCheck({content,onComplete}) {
   const [round,setRound]=useState("core");
@@ -17,7 +17,7 @@ export default function WangPilotCheck({content,onComplete}) {
   return <section className="mx-auto w-full max-w-xl space-y-4 rounded-2xl border bg-white p-4 text-center">
     <p className="font-semibold">{round==="core" ? "Pengukuhan" : "Soalan Bonus"} · {idx+1} / 5</p>
     <h3 className="text-xl font-bold">{q.stem}</h3>
-    <MathVisualDiagram visual={q.visual} />
+    <MoneyPhotos visual={q.visual} />
     <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
       {q.options.map((option,i)=><button key={option} type="button" disabled={passed}
         onClick={()=>setPicked(i)} className="min-h-12 rounded-xl border px-3 py-2 text-lg font-semibold">{option}</button>)}
