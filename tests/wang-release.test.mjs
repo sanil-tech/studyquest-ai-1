@@ -166,3 +166,24 @@ test("sapaan Wang mengambil nama murid yang sepadan, bukan nama penjaga",async()
   assert.equal(wangSceneCopy(m,"",true).title,"Syabas!");
  }
 });
+
+test("ulang kaji Wang has animated congratulations without claiming or showing rewards",async()=>{
+ const {readFileSync}=await import("node:fs");
+ const {WANG_REVIEW_AUDIO}=await import("../src/data/kssr/wangReviewAudio.mjs");
+ const live=readFileSync("src/pages/WangStudent.jsx","utf8");
+ const reward=readFileSync("src/components/lesson/MissionEndReward.jsx","utf8");
+ const notice=readFileSync("src/components/lesson/SubtopicRewardNotice.jsx","utf8");
+ const scene=readFileSync("src/components/wang/WangReviewEnding.jsx","utf8");
+ assert.match(WANG_REVIEW_AUDIO,/^https:\/\/media\.base44\.com\/files\/public\//);
+ assert.match(live,/if\(review\)\{doneSet\(true\);return;\}[\s\S]*?await run\(bonus\?"bonus":"complete"/);
+ assert.match(live,/if\(!review\)await run\("save"/);
+ assert.match(scene,/<WangStory[^>]+ending review/);
+ assert.match(scene,/<MissionEndReward review/);
+ assert.match(reward,/review\?<ReviewCongratulations nickname=\{nickname\}\/>:<SubtopicRewardNotice/);
+ assert.match(reward,/!review&&onBonus/);
+ assert.match(reward,/!review&&onNext/);
+ const simple=notice.split("export function ReviewCongratulations")[1].split("function AdventureXpFlight")[0];
+ assert.match(simple,/AdventureConfetti/);
+ assert.match(simple,/Kamu sudah selesai ulang kaji/);
+ assert.doesNotMatch(simple,/CoinBalance|Companion|receipt|\.xp|\.coins|RewardSound/);
+});
