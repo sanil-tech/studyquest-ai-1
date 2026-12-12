@@ -25,7 +25,7 @@
 .pd-row p{font-weight:800;text-align:left;padding:0 4px 3px;font-size:.86rem}
 .pd-fruits,.pd-joins{display:grid;grid-template-columns:repeat(var(--cells),minmax(0,1fr));gap:2px}
 .pd-row[data-wide=false] .pd-cap{margin-inline:auto}
-.pd-board:has([data-wide=true]) .pd-row[data-row=atas] .pd-fruits{width:65%;margin:auto}
+.pd-board:has([data-wide=true]) .pd-row[data-wide=false] .pd-fruits{width:65%;margin:auto}
 .pd-joins{position:relative;padding-inline:7px;height:21px;display:block}
 .pd-joins svg{width:100%;height:100%;overflow:visible;display:block}
 .pd-joins line{stroke:#378268;stroke-width:2px;stroke-dasharray:3px 2px;animation:pd-show .25s ease both}
