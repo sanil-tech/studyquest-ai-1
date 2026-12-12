@@ -32,7 +32,7 @@ export default function WangTeach({frames,onFinish,button}){
  <WangNarration slot={audioSlot} onStatus={soundStatus}/>
  <h2 className="text-xl font-black">Lihat cara Suku</h2>
  <p className="text-sm font-bold">Langkah {index+1} / {frames.length}</p>
- {frames[index].equal ? <WangEquality groups={frames[index].groups} labels={["Duit syiling","Wang kertas"]}/> : labels[0]==="Sebelum"&&labels[1]==="Selepas" ? <WangEquality groups={frames[index].groups}/> : <WangVisual groups={frames[index].groups} labels={labels} focus={focus}/>}
+ {frames[index].equal ? <WangEquality focus={focus} groups={frames[index].groups} labels={["Duit syiling","Wang kertas"]}/> : labels[0]==="Sebelum"&&labels[1]==="Selepas" ? <WangEquality focus={focus} groups={frames[index].groups}/> : <WangVisual groups={frames[index].groups} labels={labels} focus={focus}/>}
  {frames[index].ledger&&<WangLedger {...frames[index].ledger}/>}
  <p className="py-2 text-lg font-bold" aria-live="polite">{frames[index].say}</p>
  <div className="flex flex-wrap justify-center gap-2"><button className={button} onClick={()=>{if(!play&&index===frames.length-1)move(0);setPlay(v=>!v);}}>{play?<Pause size={17}/>:<Play size={17}/>} {play?"Henti langkah automatik":"Main demo"}</button>

@@ -13,7 +13,8 @@ import WangFlashcards from "@/components/wang/WangFlashcards";
 const clips={
  ...(Object.values(import.meta.glob("../data/kssr/wangLiveAudio.mjs",{eager:true}))[0]?.WANG_LIVE_AUDIO||{}),
  ...(Object.values(import.meta.glob("../data/kssr/wangCueAudio.mjs",{eager:true}))[0]?.WANG_CUE_AUDIO||{}),
- ...(Object.values(import.meta.glob("../data/kssr/wangAnswerCueAudio.mjs",{eager:true}))[0]?.WANG_ANSWER_AUDIO||{})
+ ...(Object.values(import.meta.glob("../data/kssr/wangAnswerCueAudio.mjs",{eager:true}))[0]?.WANG_ANSWER_AUDIO||{}),
+ ...(Object.values(import.meta.glob("../data/kssr/wangAudioCorrections.mjs",{eager:true}))[0]?.WANG_AUDIO_CORRECTIONS||{})
 };
 const btn="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-emerald-800 px-3 py-2 text-sm font-bold disabled:opacity-40";
 const primary=btn+" bg-emerald-900 text-white";

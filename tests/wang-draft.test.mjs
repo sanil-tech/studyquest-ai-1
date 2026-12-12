@@ -186,8 +186,8 @@ test("Tiga Kad Ingat tukaran asingkan dua kumpulan yang benar-benar sama nilai",
  const eq=readFileSync("src/components/wang/WangEquality.jsx","utf8");
  assert.match(eq,/>=<\/span>/);
  assert.match(eq,/sama nilai/);
- assert.match(eq,/side\(before,labels\[0\]\)/);
- assert.match(eq,/side\(after,labels\[1\]\)/);
+ assert.match(eq,/side\(before,labels\[0\],0\)/);
+ assert.match(eq,/side\(after,labels\[1\],1\)/);
 });
 test("Seratus sen sama dengan RM1 dalam nota dan kad, tanpa menukar skop latihan tukaran",()=>{
  const [_,nilai,tukar]=m;
