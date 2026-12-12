@@ -125,7 +125,7 @@ Deno.serve(async (req) => {
 
     // Reviewed Year 1 number journeys use versioned Story Hook metadata and their
     // audited renderer. Keep this exact read separate from the generic package fanout.
-    const reviewedExact = !isPreviewParam && reviewedNumberMissionForLesson(lesson);
+    const reviewedExact = body.exact_mission===true && !assessmentIdParam && !isPreviewParam && reviewedNumberMissionForLesson(lesson);
     if (reviewedExact && lesson?.content_status === "published" && lesson.published_version_id &&
         (!lessonVersionIdParam || lessonVersionIdParam === lesson.published_version_id)) {
       const pinnedId = lesson.published_version_id;
@@ -142,7 +142,7 @@ Deno.serve(async (req) => {
       const hook = rows?.find(accepts);
       if (!hook) return Response.json({success:false,error:"Pengembaraan belum dapat dimuatkan. Sila cuba lagi.",code:"number_hook_unavailable"},{status:503,headers:resHeaders});
       return Response.json({success:true,package_type:"REVIEWED_NUMBER_JOURNEY",
-        curriculum_context:{topic_id:lesson.topic_id,topic_name:"Nombor hingga 100",subject_id:body.subject_id||null,subject_name:lesson.subject_name,form_level:"Tahun 1"},
+        curriculum_context:{topic_id:lesson.topic_id,topic_name:"Nombor hingga 100",subject_id:"6a3f275441dc4ee0d0d5abe9",subject_name:lesson.subject_name,form_level:"Tahun 1"},
         lesson:{id:lesson.id,title:lesson.topic_name,topic_name:lesson.topic_name,year_level:"Tahun 1",sp_code:lesson.sp_code,status:"published"},
         version:{id:pinnedId,version_number:version.version_number,published_at:version.published_at},
         content_blocks:[{id:hook.id,block_type:"STORY_HOOK",order_number:hook.order_number,payload:hook.payload}],

@@ -180,6 +180,7 @@ function LessonPageContent() {
           topic_id: topicId,
           subject_id: subjectId,
           preview: isDraftPreview && !isPublishedPreview,
+          exact_mission: topicId===NUMBER_PRODUCTION_TOPIC && Boolean(lessonIdParam),
           lesson_version_id: previewVersionId,
           child_session_token: getChildSessionToken() || undefined,
         };
