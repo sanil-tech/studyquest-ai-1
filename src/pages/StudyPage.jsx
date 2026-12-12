@@ -2,7 +2,7 @@ import {PECAHAN_TOPIC} from "../../base44/shared/pecahanProgress.mjs";
 import {ADD_SUB_TOPIC,addSubLiveCatalog} from "../../base44/shared/reviewedAddSubRelease.mjs";
 import React, { useState, useEffect, useMemo, useRef } from "react";
 import { base44 } from "@/api/base44Client";
-import { useParams, useSearchParams, Link } from "react-router-dom";
+import { useParams, useSearchParams, useLocation, Link } from "react-router-dom";
 import { numberLiveCatalog } from "@/lib/numberLiveCatalog.mjs";
 import { NUMBER_PRODUCTION_TOPIC, reviewedNumberMissionForLesson } from "../../base44/shared/reviewedNumberRelease.mjs";
 import NumberAdventureTrail, { AdventureIslandPicker } from "@/components/student/NumberAdventureTrail";
@@ -83,7 +83,8 @@ export default function StudyPage() {
   const [searchParams] = useSearchParams();
 
   const querySubject = searchParams.get("subject");
-  const returnChapter = searchParams.get("bab");
+  const { hash } = useLocation();
+  const returnChapter = searchParams.get("bab") || (hash.startsWith("#bab-") ? hash.slice(5) : null);
   const returnMarker = useRef(null);
   const focusedChapter = useRef(null);
 
@@ -494,7 +495,7 @@ export default function StudyPage() {
         <ArrowLeft size={18} aria-hidden="true"/> Peta Dunia
       </Link>
       <AdventureIslandPicker links={links}/>
-      {extra.length>0&&<details className="rounded-xl border border-[#CFE0CC] bg-white px-3">
+      {extra.length>0&&<details open={extra.some(({id})=>id===mapChapter)||undefined} className="rounded-xl border border-[#CFE0CC] bg-white px-3">
         <summary className="cursor-pointer py-3 font-bold text-[#245541]">Bab lain</summary>
         {extra.map(({id,name})=><div key={id} ref={id===mapChapter?returnMarker:undefined} tabIndex={id===mapChapter?-1:undefined} className="pb-3">
           <h2 className="font-bold">{name}</h2>

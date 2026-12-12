@@ -1,0 +1,39 @@
+import React, { useEffect, useState } from "react";
+import { Link, useSearchParams } from "react-router-dom";
+import { base44 } from "@/api/base44Client";
+import NumberAdventureTrail, { AdventureIslandPicker } from "@/components/student/NumberAdventureTrail";
+import { numberLiveCatalog } from "@/lib/numberLiveCatalog.mjs";
+import { NUMBER_PRODUCTION_TOPIC } from "../../base44/shared/reviewedNumberRelease.mjs";
+import { ADD_SUB_SUBJECT, ADD_SUB_TOPIC, addSubLiveCatalog } from "../../base44/shared/reviewedAddSubRelease.mjs";
+
+const PATH="/admin/content-studio/peta-pulau";
+
+export default function AdminIslandPreview() {
+  const [params] = useSearchParams();
+  const [rows,setRows] = useState(null);
+  const [error,setError] = useState(false);
+  useEffect(()=>{
+    let active=true;
+    Promise.all([NUMBER_PRODUCTION_TOPIC,ADD_SUB_TOPIC,"6a67751abb108f8219842e85"].map(topic_id=>
+      base44.entities.Lesson.filter({content_status:"published",topic_id})
+    )).then(([number,operations,money])=>{
+      if(active)setRows({number:numberLiveCatalog(number),operations:addSubLiveCatalog(operations),money});
+    }).catch(()=>{if(active)setError(true);});
+    return ()=>{active=false;};
+  },[]);
+  const chapter=params.get("bab");
+  const addSub=chapter==="2";
+  return <main className="mx-auto max-w-5xl space-y-3 px-3 py-4 sm:px-6">
+    <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-amber-50 p-3 text-sm text-amber-950">
+      <p><strong>Pratonton guru</strong> · Status contoh sahaja. Rekod murid tidak digunakan.</p>
+      <Link className="underline" to="/admin/content-studio">Admin Studio</Link>
+    </div>
+    {error?<p role="alert">Senarai misi belum dapat dimuatkan. Muat semula halaman.</p>:!rows?<p role="status">Sedang membuka peta…</p>:
+    chapter==="1"||addSub?
+      <NumberAdventureTrail chapter={addSub?"add-sub":"number"} lessons={addSub?rows.operations:rows.number} subjectId={ADD_SUB_SUBJECT}
+        topicId={addSub?ADD_SUB_TOPIC:NUMBER_PRODUCTION_TOPIC} mapTo={PATH}
+        statusForLesson={lesson=>lesson.id===(addSub?rows.operations:rows.number)[0]?.id?"completed":lesson.id===(addSub?rows.operations:rows.number)[1]?.id?"in_progress":"not_started"} />:
+      <AdventureIslandPicker links={{number:rows.number.length?PATH+"?bab=1":null,"add-sub":rows.operations.length?PATH+"?bab=2":null,
+        fraction:"/study/pecahan",money:rows.money.filter(r=>r.source_textbook_version==="wang-tahun1-leda-1"&&r.published_version_id).length===5?"/admin/content-studio/wang?paparan=peta":null}}/>}
+  </main>;
+}

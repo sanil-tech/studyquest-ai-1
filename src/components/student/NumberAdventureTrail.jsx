@@ -82,15 +82,15 @@ function MissionPicture({src}) {
     decoding="async" onError={()=>setFailed(true)} />;
 }
 
-export default function NumberAdventureTrail({lessons,subjectId,topicId,statusForLesson,chapter="number"}) {
+export default function NumberAdventureTrail({lessons,subjectId,topicId,statusForLesson,chapter="number",mapTo}) {
   const addSub=chapter==="add-sub";
   const [island,title]=chapterInfo(chapter);
   const stops=islandMissionStops(lessons,chapter).map(s=>({...s,status:statusForLesson(s.lesson)}));
   const complete=stops.filter(s=>s.status==="completed").length;
-  const loading=stops.length>0&&stops.every(s=>s.status==="loading"||s.status==="unknown");
+  const loading=stops.length>0&&stops.every(s=>s.status==null||s.status==="loading"||s.status==="unknown");
   return <div className="ai-chapter">
     <div className="ai-topbar">
-      <Link to={`/study/${subjectId}`}><ArrowLeft size={18} aria-hidden="true"/> Peta Pengembaraan</Link>
+      <Link to={mapTo||`/study/${subjectId}`}><ArrowLeft size={18} aria-hidden="true"/> Peta Pengembaraan</Link>
       <span>Bab {addSub?2:1} · Tahun 1</span>
     </div>
     <header className="ai-chapter-hero">
