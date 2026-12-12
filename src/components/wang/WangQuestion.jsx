@@ -22,6 +22,6 @@ export default function WangQuestion({data,primaryText,onSuccess,audioSlot}){
  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">{data.choices.map(value=><button key={value} onClick={()=>setChoice(value)} disabled={correct} aria-pressed={choice===value}
  className={control+" text-lg "+(choice===value?(correct?"bg-emerald-100 text-emerald-950":"border-amber-700 bg-amber-100 text-amber-950"):"bg-white text-emerald-950 disabled:opacity-65")}>{value}</button>)}</div>
  <p aria-live="polite" className="min-h-[2.5rem] rounded-xl bg-emerald-50 p-2 text-base font-bold text-emerald-950">{choice?(correct?"Betul! "+data.why:"Cuba lagi. "+data.hint):"Sentuh satu jawapan."}</p>
- <button disabled={!correct} onClick={onSuccess} className={nextClass+" inline-flex items-center justify-center gap-2"}>{correct&&<Check size={18} aria-hidden/>}{primaryText}<ArrowRight size={18} aria-hidden/></button>
+ <button disabled={!correct} onClick={()=>onSuccess(choice)} className={nextClass+" inline-flex items-center justify-center gap-2"}>{correct&&<Check size={18} aria-hidden/>}{primaryText}<ArrowRight size={18} aria-hidden/></button>
  </div>;
 }
