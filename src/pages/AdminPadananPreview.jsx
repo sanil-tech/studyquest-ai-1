@@ -119,6 +119,11 @@ export function PadananPilot({onRestart}){
   const demoComplete=demo!=="main"?5:demoBeat<2?0:demoBeat===2?1:Math.min(5,1+Math.floor(clock*5));
   const demoHint=demo!=="main"?null:demoBeat===0?{baris:"atas",index:0}:demoBeat===1?{baris:"bawah",index:0}:{baris:"dua",index:Math.max(0,demoComplete-1)};
   const nextVisualCue=hint||((pairs.pasangan.length===0&&!ready)?beriPetunjuk(pairs,model):null);
+  function finishVoice(){
+    if(stage!==1||demo!=="main")return;
+    if(demoBeat<3)setDemoBeat(v=>v+1);
+    else {setClock(1);setDemo("tanya");}
+  }
   function playAgain(){
     const audio=audioRef.current;
     if(audio){audio.currentTime=0;void audio.play().catch(()=>{});}
@@ -139,7 +144,7 @@ export function PadananPilot({onRestart}){
     <section className="pd-card" ref={panel} tabIndex={-1} aria-label={STEP_NAMES[stage]||"Misi selesai"}>
       {cue&&<Voice key={cue} cue={cue} enabled={enabled} audioRef={audioRef}
         onClock={(t,d)=>{if(cue==="demo-sambung"&&Number.isFinite(d)&&d>0)setClock(t/d);}}
-        onEnd={()=>{if(stage===1&&demo==="main"){if(demoBeat<3)setDemoBeat(v=>v+1);else{setClock(1);setDemo("tanya");}}}/>}
+        onEnd={finishVoice}/>}
       {cue&&AUDIO[cue]&&enabled&&<button type="button" className="pd-repeat" aria-label="Dengar semula arahan Suku" onClick={playAgain}><RotateCcw size={16} aria-hidden="true"/> Dengar semula</button>}
       {stage===0&&<>
         <img className="pd-hero" src={kebun} alt="Aina dan Adam membawa rambutan di kebun." onLoad={()=>setOpeningReady(true)} onError={()=>setOpeningReady(true)}/>
