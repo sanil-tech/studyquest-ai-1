@@ -1,7 +1,7 @@
 import {createClientFromRequest} from "npm:@base44/sdk@0.8.65";
 import {verifyChildSessionToken} from "../../shared/authGuard.ts";
 import {wangProgressOperation} from "../../shared/wangProgress.mjs";
-const reply=(body:unknown,status:number)=>Response.json(body,{status,headers:{"Cache-Control":"no-store"}});
+const reply=(body:unknown,status:number)=>Response.json(body,{status,headers:{"Cache-Control":"no-store","X-StudyQuest-Revision":"wang-checkpoint-r2"}});
 Deno.serve(async req=>{
  if(req.method!=="POST")return reply({success:false},405);
  let operation="unknown";
