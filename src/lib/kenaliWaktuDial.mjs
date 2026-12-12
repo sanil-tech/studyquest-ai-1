@@ -1,8 +1,8 @@
 export const TIME_PERIODS=[
- {id:"pagi",title:"Pagi",cue:"Matahari baru terbit di pantai."},
+ {id:"pagi",title:"Pagi",cue:"Suku menghadap laut ketika matahari baru terbit."},
  {id:"tengah-hari",title:"Tengah hari",cue:"Matahari tinggi. Suku dan Kawan Ketam makan bersama."},
- {id:"petang",title:"Petang",cue:"Matahari hampir terbenam di pantai."},
- {id:"malam",title:"Malam",cue:"Langit gelap dan bintang kelihatan."}
+ {id:"petang",title:"Petang",cue:"Suku memandang matahari yang hampir terbenam di ufuk laut."},
+ {id:"malam",title:"Malam",cue:"Suku mendongak ke arah bintang di langit yang gelap."}
 ];
 export const TIME_DIAL_CLIPS={
  "pagi": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4e8971865ddc47a4762b2ed00764630e_speech_4b851a82.audio",

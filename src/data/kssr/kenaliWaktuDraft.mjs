@@ -74,7 +74,7 @@ export const KENALI_WAKTU_DRAFT = {
     },
     "pictorial": {
       "title": "Susun waktu dalam sehari",
-      "explanation": "Pagi → Tengah hari → Petang → Malam. Anak panah menunjukkan waktu yang datang seterusnya.",
+      "explanation": "Pagi → Tengah hari → Petang → Malam. Nombor di bawah gambar menunjukkan urutannya.",
       "custom_image_url": "/kenali-waktu/urutan.svg"
     },
     "abstract": {

@@ -23,8 +23,9 @@ test('Sapaan Suku arrives before the mission and uses the same updated Leda clip
  assert.equal(d.story.dialogue,'Hai, apa khabar? Dah sedia untuk mulakan pengembaraan hari ini?');
  assert.match(d.story.sukuJourney.clips.opening,/^https:\/\/media\.base44\.com\//);
  assert.match(d.story.text,/empat kad gambar yang bercampur/);
+ assert.doesNotMatch(d.story.text,/Kawan Ketam/);
  assert.doesNotMatch(d.story.text+" "+d.story.helpContinuation,/tengah hari/i);
- assert.match(d.story.helpContinuation,/cari bila mereka makan bersama/);
+ assert.match(d.story.helpContinuation,/Bilakah Suku berjumpa dan makan bersama Kawan Ketam/);
  assert.ok(renderer.includes('clip==="opening"?KENALI_WAKTU_OPENING_CLIP'));
  assert.equal(Object.keys(d.story.sukuJourney.clips).length,35);
 });
