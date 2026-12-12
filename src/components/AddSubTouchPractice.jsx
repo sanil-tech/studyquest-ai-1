@@ -10,19 +10,19 @@ const tile="inline-grid min-h-11 min-w-11 place-items-center rounded-xl border-2
 const box="grid min-w-0 justify-items-center gap-2 rounded-xl bg-emerald-50 p-2";
 const countWord=(n,word)=>n+" "+word;
 
-function Tiles({id,n,label,face,onMove,emphasize,cue}){
+function Tiles({id,n,label,face,onMove,emphasize,cue,removed=[]}){
  return <section className={box} aria-label={label}><p className="text-center text-sm font-bold">{label}</p>
   <div className="flex flex-wrap justify-center gap-1.5" data-suku-actions={emphasize?cue:undefined}>
-  {n>0?Array.from({length:n},(_,i)=><button key={i} type="button" className={tile} aria-label={label+", "+(i+1)} onClick={()=>onMove(id)}><span aria-hidden="true">{face}</span></button>):<span className="py-1 text-sm">Kosong</span>}
+  {n>0?Array.from({length:n+removed.length},(_,i)=>i).filter(i=>!removed.includes(i)).map(i=><button key={i} type="button" className={tile} aria-label={label+", "+(i+1)} onClick={()=>onMove(id,i)}><span aria-hidden="true">{face}</span></button>):<span className="py-1 text-sm">Kosong</span>}
   </div>
  </section>;
 }
 
-function TouchBoard({model,sequence,index,move,cue,guide}){
+function TouchBoard({model,sequence,index,move,cue,guide,takenBy}){
  const {type,a,b,n,icon}=model;
  const used=sequence.slice(0,index), current=sequence[index];
  const taken=k=>used.filter(x=>x===k).length;
- const row=(id,num,label,face=icon)=><Tiles id={id} n={num} label={label} face={face} onMove={move} cue={cue} emphasize={guide&&current===id}/>;
+ const row=(id,num,label,face=icon)=><Tiles id={id} n={num} label={label} face={face} onMove={move} cue={cue} removed={takenBy?.[id]} emphasize={guide&&current===id}/>;
  const progress=(n,label,face=icon)=><div className="flex flex-wrap items-center justify-center gap-1 rounded-xl bg-amber-50 p-2" role="status"><strong>{label}: {n}</strong><span aria-hidden="true">{face}</span></div>;
  if(type==="forward"||type==="back"){
   const pos=index?Number(used[index-1].slice(7)):a;
@@ -76,13 +76,18 @@ export default function AddSubTouchPractice({mission,voice,onFinish}){
   return ()=>node.pause();
  },[clip,voice,key]);
  if(!model)return null;
- const touch=token=>update(v=>addSubTouchMove(model,v,token));
+ const touch=(token,id)=>update(v=>{
+   if(id!==undefined&&v.takenBy?.[token]?.includes(id))return v;
+   const next=addSubTouchMove(model,v,token);
+   const takenBy=next.steps>v.steps&&id!==undefined?{...v.takenBy,[token]:[...(v.takenBy?.[token]||[]),id]}:v.takenBy;
+   return {...next,takenBy};
+ });
  return <section aria-label="Latihan sentuhan" className="grid min-w-0 justify-items-center gap-3 rounded-2xl border border-emerald-200 bg-white p-3 text-center sm:p-4">
   <h3 className="text-xl font-black">{round===0?"Cuba bersama Suku":"Cuba sendiri"} · {round+1}/2</h3>
   {voice&&clip&&<><audio key={key} ref={player} src={clip} preload="auto" onPlaying={()=>setHeard(null)} onEnded={()=>{setHeard(key);if(state.wrong)update(v=>({...v,wrong:false}));}}/><button type="button" onClick={replay} aria-label="Dengar semula arahan Suku" className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-emerald-50 px-3 font-bold"><Volume2 size={17} aria-hidden="true"/> Dengar semula</button></>}
   <p className="max-w-md text-lg" role={state.wrong?"status":undefined}>{words}</p>
   {!started?<button type="button" className={action} data-suku-next={cue} onClick={()=>start(true)}>Mula latihan <ArrowRight size={17} aria-hidden="true"/></button>:
-   !done?<TouchBoard model={model} sequence={sequence} index={state.steps} move={touch} cue={cue} guide={round===0||state.wrong}/>:
+   !done?<TouchBoard model={model} sequence={sequence} index={state.steps} takenBy={state.takenBy} move={touch} cue={cue} guide={round===0||state.wrong}/>:
    <>
     <div role="status" className="grid gap-1 rounded-xl bg-emerald-50 px-4 py-2 text-xl font-black">
       <span><Check className="mr-2 inline" size={20} aria-hidden="true"/> {model.type==="forward"||model.type==="back"?"Nombor terakhir":model.type==="borrow"||model.type==="remove"||model.type==="place-sub"||model.type==="story-sub"||model.type==="take-groups"?"Baki":"Jumlah"}: {addSubTouchResult(model)}</span>
