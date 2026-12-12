@@ -13,6 +13,7 @@ import {WANG_TEROKA_CUES} from "@/data/kssr/wangCuePlan.mjs";
 import {WangVoice,WangNarration} from "@/components/wang/WangNarration";
 import WangQuestion from "@/components/wang/WangQuestion";
 import WangStory from "@/components/wang/WangStory";
+import WangMissionMap,{WangMapHero} from "@/components/wang/WangMissionMap";
 import WangTeach from "@/components/wang/WangTeach";
 import WangFlashcards from "@/components/wang/WangFlashcards";
 import StudyQuestPreviewTrail from "@/components/StudyQuestPreviewTrail";
@@ -148,21 +149,17 @@ function WangLessons({studentId,child,nickname}){
  const mode=lesson&&startedMode?.mission===lesson.id?startedMode.mode:inferredMode;
  const select=(id,mod)=>{setStartedMode(id?{mission:id,mode:statuses?.[id]?.completed?(mod==="bonus"?"bonus":"ulang"):""}:null);setParams(id?{misi:id,...(mod?{mod}:{})}:{});window.scrollTo(0,0);};
  const next=lesson?WANG_MISSIONS[WANG_MISSIONS.indexOf(lesson)+1]:undefined;
- return <main className="mx-auto max-w-4xl space-y-4 p-3 text-emerald-950" lang="ms-MY">
+ return <main className={(lesson?"max-w-4xl":"max-w-5xl")+" mx-auto space-y-4 p-3 text-emerald-950"} lang="ms-MY">
   <header className="flex flex-wrap items-start justify-between gap-3">
    <div>{lesson?<button type="button" onClick={()=>select(null)} className={button}>Peta Wang</button>:<Link to={mapPath} className={button}>Peta Pengembaraan</Link>}
-   <p className="mt-2 text-sm font-bold">Bab 4 · Tahun 1</p><h1 className="text-3xl font-black">{lesson?.title||"Wang"}</h1></div>
+   {lesson&&<><p className="mt-2 text-sm font-bold">Bab 4 · Tahun 1</p><h1 className="text-3xl font-black">{lesson.title}</h1></>}</div>
    {lesson&&<button type="button" className={button} aria-pressed={enabled} onClick={()=>{const v=!enabled;setEnabled(v);try{localStorage.setItem(key,v?"on":"off");}catch{}}}>Suara Suku: {enabled?"Hidup":"Mati"}</button>}
   </header>
+  {!lesson&&<WangMapHero/>}
   {error?.session?<Session child={child} reload={load}/>:error?<p role="alert">{error.message} <button onClick={load} className={button}>Cuba lagi</button></p>:!statuses?<p role="status">Memuatkan rekod misi…</p>:
    lesson?<Journey key={lesson.id+":"+mode} lesson={lesson} enabled={enabled} nickname={nickname} status={status} mode={mode} run={run}
     startingStage={mode==="bonus"?4:mode==="ulang"?0:(status?.checkpoint?.stage??0)}
     onMap={()=>select(null)} onNext={next?()=>select(next.id):undefined}/>:
-   <section aria-label="Pilih misi Wang" className="grid gap-3 sm:grid-cols-2">{WANG_MISSIONS.map((x,i)=><article key={x.id} className="space-y-2 rounded-2xl border bg-emerald-50 p-4">
-    <p className="text-sm font-bold">Misi {i+1} / {WANG_MISSIONS.length}</p><h2 className="text-xl font-black">{x.title}</h2>
-    <p>{statuses[x.id]?.completed?"Selesai":statuses[x.id]?.checkpoint?"Sedang belajar":"Belum mula"}</p>
-    <div className="flex flex-wrap gap-2"><button className={primary} onClick={()=>select(x.id)}>{statuses[x.id]?.completed?"Ulang kaji":statuses[x.id]?.checkpoint?"Sambung misi":"Mula misi"}</button>
-    {statuses[x.id]?.completed&&!statuses[x.id]?.bonusClaimed&&<button className={button} onClick={()=>select(x.id,"bonus")}>Cuba Bonus</button>}</div>
-   </article>)}</section>}
+   <WangMissionMap statuses={statuses} onSelect={select}/>}
  </main>;
 }

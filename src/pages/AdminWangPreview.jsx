@@ -1,5 +1,6 @@
 import React,{useState} from "react";
-import {Link} from "react-router-dom";
+import {Link,useSearchParams} from "react-router-dom";
+import WangMissionMap,{WangMapHero} from "@/components/wang/WangMissionMap";
 import {ArrowLeft,ArrowRight,Coins} from "lucide-react";
 import StudyQuestPreviewTrail from "@/components/StudyQuestPreviewTrail";
 import MissionEndReward from "@/components/lesson/MissionEndReward";
@@ -18,7 +19,10 @@ const clips={
 };
 const btn="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-emerald-800 px-3 py-2 text-sm font-bold disabled:opacity-40";
 const primary=btn+" bg-emerald-900 text-white";
+const EXAMPLE_MAP={ "kenali-wang":{completed:true,bonusClaimed:false}, "nilai-wang":{checkpoint:{stage:2}} };
 export default function AdminWangPreview(){
+ const [previewParams,setPreviewParams]=useSearchParams();
+ const mapView=previewParams.get("paparan")==="peta";
  const [index,setIndex]=useState(0),[stage,setStage]=useState(0),[furthest,setFurthest]=useState(0),[review,setReview]=useState(true),[question,setQuestion]=useState(0),[done,setDone]=useState(false),[bonus,setBonus]=useState(false),[bonusDone,setBonusDone]=useState(false);
  const [cubaIndex,setCubaIndex]=useState(0),[voice,setVoice]=useState(true),[closingVoice,setClosingVoice]=useState("loading");
  const active=WANG_MISSIONS[index];
@@ -27,12 +31,19 @@ export default function AdminWangPreview(){
  const go=(to)=>{setStage(to);setFurthest(v=>Math.max(v,to));setQuestion(0);setDone(false);setBonus(false);setBonusDone(false);};
  const select=(to)=>{setClosingVoice("loading");setIndex(to);setCubaIndex(0);setFurthest(0);setStage(0);setQuestion(0);setDone(false);setBonus(false);setBonusDone(false);};
  const advancing=()=>{if(question<questionSet.length-1)setQuestion(v=>v+1);else if(bonus)setBonusDone(true);else {setClosingVoice("loading");setDone(true);}};
+ if(mapView)return <main className="mx-auto max-w-5xl space-y-4 p-3 text-emerald-950" lang="ms-MY">
+  <Link to="/admin/content-studio/wang" className={btn}>Kembali ke pratonton nota</Link>
+  <p className="text-sm font-bold">Pratonton guru · Status misi contoh, tiada rekod disimpan.</p>
+  <WangMapHero/>
+  <WangMissionMap statuses={EXAMPLE_MAP} onSelect={(id)=>{select(WANG_MISSIONS.findIndex(m=>m.id===id));setPreviewParams({});}}/>
+ </main>;
  return <main className="min-h-screen bg-[#F3F8F3] text-emerald-950"><div className="mx-auto max-w-5xl space-y-3 p-3 sm:p-5">
  <header className="rounded-2xl bg-white p-4 shadow-sm">
  <Link to="/admin/content-studio" className={btn}><ArrowLeft size={16} aria-hidden/>Studio Kandungan</Link>
  <p className="mt-3 text-xs font-black uppercase tracking-widest">Draf semakan · Matematik Tahun 1</p>
  <h1 className="mt-1 flex items-center gap-2 text-3xl font-black"><Coins size={24} aria-hidden/> Wang</h1>
  <p className="mt-1 text-sm">Lima pengembaraan · {Object.keys(clips).length ? "Pratonton audio Leda" : "Audio belum tersedia"} · Tiada rekod murid disimpan</p>
+ <Link to="?paparan=peta" className={btn+" mt-2"}>Pratonton Peta Murid</Link>
  </header>
  <nav aria-label="Misi Wang" className="grid grid-cols-2 gap-2 md:grid-cols-5">{WANG_MISSIONS.map((mission,i)=><button key={mission.id} className={i===index?primary:btn+" bg-white"} aria-pressed={i===index} onClick={()=>select(i)}>{mission.title}</button>)}</nav>
  <div className="flex flex-wrap items-center justify-between gap-2"><h2 className="text-lg font-black">{active.title}</h2>
