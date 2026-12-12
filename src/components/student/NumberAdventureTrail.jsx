@@ -1,7 +1,8 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft, ArrowRight, Compass } from "lucide-react";
+import { ArrowLeft, ArrowRight, Compass, Sparkles } from "lucide-react";
 import { islandMissionAction, islandMissionStops } from "@/lib/adventureIslandMaps.mjs";
+import { ISLAND_SECRETS } from "@/data/islandSecrets.mjs";
 import { ADD_SUB_STORY_MEDIA } from "@/data/kssr/tambahTolakCeritaMedia.mjs";
 import { ADD_SUB_STORIES } from "@/data/kssr/tambahTolakCeritaTahun1.mjs";
 import { NUMBER_BOOK_ART } from "@/data/numberBookArt.mjs";
@@ -53,6 +54,16 @@ const ISLANDS = [
 const chapterInfo = chapter => ISLANDS[chapter === "add-sub" ? 1 : 0];
 
 export function AdventureIslandPicker({links}) {
+  const dialog=React.useRef(null);
+  const opener=React.useRef(null);
+  const [secret,setSecret]=React.useState(null);
+  function openSecret(key,event) {
+    opener.current=event.currentTarget;
+    setSecret(ISLAND_SECRETS[key]);
+  }
+  React.useEffect(()=>{
+    if(secret&&dialog.current&&!dialog.current.open)dialog.current.showModal();
+  },[secret]);
   return <section className="ai-picker" aria-labelledby="ai-picker-title">
     <div className="ai-picker-heading">
       <p>Matematik · Tahun 1</p>
@@ -62,7 +73,8 @@ export function AdventureIslandPicker({links}) {
     </div>
     <ul className="ai-island-grid">
       {ISLANDS.map(([name,title,art,mark,key],i)=>links[key]&&<li key={key} data-island={key}>
-        <Link to={links[key]} className="ai-island-card" aria-label={`${name}, Bab ${i+1}: ${title}`}>
+        <div className="ai-island-card">
+        <Link to={links[key]} className="ai-island-link" aria-label={`${name}, Bab ${i+1}: ${title}`}>
           <div className="ai-island-sea" aria-hidden="true">
             <img src={art} alt="" width="960" height="529" loading="eager" decoding="async" />
             <span className="ai-island-mark">{mark}</span>
@@ -74,8 +86,22 @@ export function AdventureIslandPicker({links}) {
             <strong>Teroka pulau <ArrowRight size={16} aria-hidden="true"/></strong>
           </div>
         </Link>
+        <button type="button" className="ai-secret-trigger" aria-haspopup="dialog" aria-label={`Rahsia ${ISLAND_SECRETS[key].name}`} onClick={event=>openSecret(key,event)}>
+          <Sparkles aria-hidden="true" size={15}/> Rahsia
+        </button>
+        </div>
       </li>)}
     </ul>
+    <dialog className="ai-secret-dialog" ref={dialog} aria-labelledby="ai-secret-title"
+      onClose={()=>{setSecret(null);opener.current?.focus();}}>
+      {secret&&<>
+        <p className="ai-secret-kicker"><Sparkles aria-hidden="true" size={18}/> Rahsia Suku</p>
+        <h2 id="ai-secret-title">{secret.name}, Sabah</h2>
+        <p>{secret.fact}</p>
+        <small>Ilustrasi 3D diilhamkan oleh pulau ini.</small>
+        <form method="dialog"><button type="submit" autoFocus>Tutup</button></form>
+      </>}
+    </dialog>
   </section>;
 }
 
