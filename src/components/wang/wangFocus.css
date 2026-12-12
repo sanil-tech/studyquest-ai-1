@@ -7,3 +7,14 @@
 @media (prefers-reduced-motion: reduce) {
   .wang-coin-focus[data-speaking="true"] { animation:none; }
 }
+.wang-answer-focus[data-reading="true"] {
+ outline: 2px solid #a16207; outline-offset: 2px; background:#fffbeb;
+ animation: wang-choice-read .38s ease-out both;
+}
+@keyframes wang-choice-read {
+ 0%,100% { transform:scale(1); }
+ 50% { transform:scale(1.025); }
+}
+@media (prefers-reduced-motion: reduce) {
+ .wang-answer-focus[data-reading="true"] { animation:none; }
+}
