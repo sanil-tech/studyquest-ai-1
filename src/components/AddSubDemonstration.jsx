@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import StudyQuestBorrowColumn from "@/components/StudyQuestBorrowColumn.jsx";
 import StudyQuestCarryColumn from "@/components/StudyQuestCarryColumn.jsx";
 import StudyQuestBundle from "@/components/StudyQuestBundle.jsx";
+import StudyQuestLedaNotePlayer from "./StudyQuestLedaNotePlayer.jsx";
 import {COUNT_BEAT_MS,DEMO_COUNT_LEAD_MS,demonstrationCountSequence} from "@/data/kssr/tambahTolakUrutanKiraan.mjs";
 import "./studyQuestCountMotion.css";
 import useStudyQuestMediaClock from "./useStudyQuestMediaClock";
@@ -67,6 +68,48 @@ function Tiles({step,bundleIcon,countCue,counted}) {
 }
 
 const BOOK_SUBTRACTION = Array.from({length:10},(_,i)=>25-i);
+const BOOK_SUBTRACTION_LEDA = [
+  {
+    "script": "Mula di dua puluh lima. Belum ada lompatan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7913a6e747ab1e0cab63e82957ffa465_speech_f39e06cb.audio"
+  },
+  {
+    "script": "Satu. Sampai di dua puluh empat.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/21010f29e5181c60a2963fb90abd9007_speech_71bfd62b.audio"
+  },
+  {
+    "script": "Dua. Sampai di dua puluh tiga.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/cef036da03454ecdb160576f8c5a9f42_speech_234a3214.audio"
+  },
+  {
+    "script": "Tiga. Sampai di dua puluh dua.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6be1fbed8d7f04fefe59ff7c23188a5c_speech_839d3eb3.audio"
+  },
+  {
+    "script": "Empat. Sampai di dua puluh satu.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ff74b3a33a6904bd570558105dcec592_speech_8a892e6d.audio"
+  },
+  {
+    "script": "Lima. Sampai di dua puluh.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/84b755ac78c75d3ff2e2df4d969b9319_speech_109f5c2d.audio"
+  },
+  {
+    "script": "Enam. Sampai di sembilan belas.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/331dc4c1a3a534a5f5bd89ef1ba82664_speech_b8cb69c7.audio"
+  },
+  {
+    "script": "Tujuh. Sampai di lapan belas.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a00ad5a6af60ea7fca5a0b033e1bd0d1_speech_f2338945.audio"
+  },
+  {
+    "script": "Lapan. Sampai di tujuh belas.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/41f9f5b23bce909ba3585785e016849e_speech_0de28341.audio"
+  },
+  {
+    "script": "Sembilan. Sampai di enam belas. Itulah baki.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fa25166e0656fd6e5018f1c49008d280_speech_6adf2bec.audio"
+  }
+];
 
 function JumpPath({step,unitExample=false,scaled=false}) {
   const {path,at}=step;
@@ -112,6 +155,8 @@ function BookSubtractionLesson({demo}) {
       {count===0?"Mula di 25. Belum ada lompatan.":"Lompatan "+count+" daripada 9. Suku sampai di "+BOOK_SUBTRACTION[count]+"."}
     </p>
     <JumpPath step={{path:BOOK_SUBTRACTION,at:count}} unitExample/>
+    {demo.audioEnabled&&<StudyQuestLedaNotePlayer key={count} clip={BOOK_SUBTRACTION_LEDA[count]}
+      label={count===0?"Mula di 25":"Lompatan "+count} auto pupil={demo.pupil}/> }
     {count===9&&<p role="status" className="rounded-lg bg-[#DBEFE0] py-2 text-center text-xl font-black">25 − 9 = 16</p>}
     <div className="mt-3 flex flex-wrap justify-center gap-2">
       <button type="button" className={playButton} disabled={count===9} onClick={()=>setCount(n=>Math.min(n+1,9))}>Undur satu langkah</button>
