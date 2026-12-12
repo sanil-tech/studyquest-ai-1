@@ -1,3 +1,4 @@
+import { isKenaliWang, WANG_DRAFT_KEY, WANG_PROFILE, WANG_REFERENCE, checkWangQuestions } from "@/services/studyQuestKenaliWangPilot.mjs";
 import { ADD_SUB_CHAPTER } from "@/data/kssr/tambahTolakTahun1.mjs";
 import ReviewedNumberProductionImport from "@/components/admin/ReviewedNumberProductionImport";
 // src/components/AdminContentStudio.jsx
@@ -226,6 +227,16 @@ export default function AdminContentStudio() {
   const handleSelectSubtopic = (st) => {
     setSelectedSubtopicKey(st.key);
     setShowLibraryPrompt(false);
+    if (isKenaliWang(st)) {
+      try {
+        const stored = JSON.parse(localStorage.getItem(WANG_DRAFT_KEY) || "null");
+        if (stored?.studio_pilot?.profile === WANG_PROFILE && isKenaliWang(stored.meta || stored.metadata)) {
+          setActiveLesson(stored);
+          setWorkspaceView("preview");
+          return;
+        }
+      } catch { /* Storage unavailable; leave the source copy untouched. */ }
+    }
     const cachedDraft = generatedBySubtopic[st.key];
     if (cachedDraft) {
       setActiveLesson(JSON.parse(JSON.stringify(cachedDraft)));
@@ -327,7 +338,7 @@ export default function AdminContentStudio() {
           description: result.is_fallback
             ? result.ai_error ||
               "Perkhidmatan AI tidak dapat dihubungi. Sila sunting nota secara manual."
-            : `SP ${st.sp_code} · 8 blok lengkap, ${qCount} soalan PBD${
+            : normalized.studio_pilot ? "Draf sahaja · 5 soalan utama + 5 bonus · semak cerita dan ilustrasi." : `SP ${st.sp_code} · 8 blok lengkap, ${qCount} soalan PBD${
                 hasPoster ? " & Poster Rumusan" : ""
               } sedia disemak.`
         });
@@ -552,7 +563,7 @@ export default function AdminContentStudio() {
           description: result.is_fallback
             ? result.ai_error ||
               "Perkhidmatan AI tidak dapat dihubungi. Sila sunting teks nota secara manual atau pilih dari Pustaka KSSR."
-            : `${normalized.meta.title} · 8 blok lengkap, ${qCount} soalan PBD${
+            : normalized.studio_pilot ? "Draf sahaja · 5 soalan utama + 5 bonus · semak cerita dan ilustrasi." : `${normalized.meta.title} · 8 blok lengkap, ${qCount} soalan PBD${
                 hasPoster ? " & Poster Rumusan" : ""
               } sedia disemak.`
         });
@@ -568,6 +579,7 @@ export default function AdminContentStudio() {
     }
   };
 
+  const isWangPilot = Boolean(activeLesson && isKenaliWang(activeLesson.meta || activeLesson.metadata));
   const isZeroDraft = Boolean(activeLesson && isKenaliSifarStory(activeLesson.metadata || activeLesson.meta || {}, activeLesson.blocks?.find(b => b.block_type === "STORY_HOOK")?.content || {}));
   const zeroValidation = isZeroDraft ? validateKenaliSifarDraft(activeLesson) : null;
   const [regeneratingQuizOnly, setRegeneratingQuizOnly] = useState(false);
@@ -811,7 +823,7 @@ export default function AdminContentStudio() {
   }
 
   const handlePublishLesson = async () => {
-    if (!activeLesson) return;
+    if (!activeLesson || isWangPilot) return;
 
     if (activeLesson.is_fallback) {
       toast({
@@ -1042,7 +1054,7 @@ export default function AdminContentStudio() {
         </nav>
 
         <div className="flex items-center gap-2.5 shrink-0">
-          <select
+          {isWangPilot ? <span className="text-xs">Leda · BM Malaysia · Base44</span> : <select
             value={publishVoiceScope}
             onChange={(e) => setPublishVoiceScope(e.target.value)}
             disabled={isPublishing}
@@ -1051,12 +1063,12 @@ export default function AdminContentStudio() {
           >
             <option value="cikgu_aisyah">Audio Kekal: Cikgu Aisyah</option>
             <option value="both">Audio Kekal: Aisyah + Hakim</option>
-          </select>
+          </select>}
 
           <button
             type="button"
             onClick={handlePublishLesson}
-            disabled={isPublishing || savingDraftToDb || preparingZeroAudio || !activeLesson || (isZeroDraft && (!matchingZeroDraft || !savedDraftMeta?.audio?.complete || !savedDraftMeta?.approved))}
+            disabled={isWangPilot || isPublishing || savingDraftToDb || preparingZeroAudio || !activeLesson || (isZeroDraft && (!matchingZeroDraft || !savedDraftMeta?.audio?.complete || !savedDraftMeta?.approved))}
             className="px-4 py-2 rounded-xl bg-[#133E30] hover:bg-[#1A5240] disabled:opacity-45 text-white text-xs font-semibold flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
           >
             {isPublishing ? (
@@ -1070,7 +1082,7 @@ export default function AdminContentStudio() {
               ? publishProgress?.total > 0
                 ? `Audio ${publishProgress.completed}/${publishProgress.total}...`
                 : "Menerbitkan..."
-              : isCurrentPublished
+              : isWangPilot ? "Draf percubaan sahaja" : isCurrentPublished
               ? "Kemas Kini Terbitan"
               : "Terbit ke Murid"}
           </button>
@@ -1660,6 +1672,19 @@ export default function AdminContentStudio() {
                 </div>
               </div>
 
+              {isWangPilot && (
+                <section className="rounded-xl border border-[#CEDFD2] p-4 space-y-2 text-sm">
+                  <p className="font-semibold">Semakan Kenali Wang · Tahun 1</p>
+                  <p><a className="underline" href={WANG_REFERENCE} target="_blank" rel="noreferrer">Buku teks KSSR Jilid 2 · SP 4.1.1</a></p>
+                  <p role="status">{activeLesson?.studio_pilot
+                    ? checkWangQuestions(activeLesson.blocks?.find(b => b.block_type === "KNOWLEDGE_CHECK")?.content?.questions)
+                      ? "Semakan automatik lulus: nilai, rajah, jawapan dan penerangan bagi 5 soalan utama + 5 bonus."
+                      : "Bank soalan berubah. Semak semula sebelum simpan."
+                    : "Ini nota lama. Pilih Jana Variasi AI untuk draf berpandukan fakta yang disahkan."}</p>
+                  <p>Semak secara manual: bahasa murid Tahun 1, cerita dan ilustrasi. Leda dijana berasingan selepas kelulusan kandungan; audio belum dijana dalam draf ini.</p>
+                </section>
+              )}
+
               {/* Amaran jika AI jatuh ke mod luar talian */}
               {activeLesson?.is_fallback && (
                 <div className="p-4 bg-amber-50 border border-amber-200 rounded-xl flex items-start gap-3 text-xs text-amber-900">
@@ -1741,6 +1766,22 @@ export default function AdminContentStudio() {
                   onChange={handleActiveLessonChange}
                   onSave={(saved) => {
                     const cleaned = { ...saved, is_fallback: false };
+                    if (isWangPilot) {
+                      if (cleaned.studio_pilot?.profile !== WANG_PROFILE ||
+                          !checkWangQuestions(cleaned.blocks?.find(b => b.block_type === "KNOWLEDGE_CHECK")?.content?.questions)) {
+                        toast({title:"Draf tidak disimpan", description:"Jana atau pulihkan bank 5 soalan utama + 5 bonus yang telah disemak.", variant:"destructive"});
+                        return;
+                      }
+                      try {
+                        localStorage.setItem(WANG_DRAFT_KEY, JSON.stringify(cleaned));
+                      } catch {
+                        toast({title:"Storan pelayar tidak tersedia", variant:"destructive"});
+                        return;
+                      }
+                      handleActiveLessonChange(cleaned);
+                      toast({title:"Draf disimpan dalam pelayar ini", description:"Draf boleh dibuka semula di peranti ini; belum diselaraskan dengan Base44."});
+                      return;
+                    }
                     handleActiveLessonChange(cleaned);
                     toast({
                       title: "Draf Disimpan",
