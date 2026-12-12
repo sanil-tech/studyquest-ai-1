@@ -76,6 +76,25 @@ test("wrong sort and ledger entries remain retryable without losing touched item
  assert.equal(wrong.notice,"wrongLedger");assert.equal(wrong.done,false);
  assert.equal(stepWangTouch(catat,wrong,field("simpan")).done,true);
 });
+test("Tukar Wang explains each valid replacement before comparing twenty-sen coins",()=>{
+ const spec=WANG_CUBA_TOUCH["tukar-wang"][2];
+ assert.equal(spec.showEquality,true);
+ assert.deepEqual(spec.source,["50 sen","50 sen"]);
+ for(const [chosen,cue] of [[[0],"exchange100Note"],[[1,2,3,4,5],"exchange100Coins"]]){
+  let state=newWangTouch();
+  for(const i of chosen)state=stepWangTouch(spec,state,piece(i));
+  assert.equal(state.done,true);
+  assert.equal(wangTouchTotal(spec,state),100);
+  assert.equal(assertCue(spec,state),cue);
+ }
+ let state=newWangTouch();
+ for(const i of [1,0])state=stepWangTouch(spec,state,piece(i));
+ assert.equal(state.done,false);assert.equal(assertCue(spec,state),"wrongExchange");
+ state=stepWangTouch(spec,state,piece(1));
+ assert.equal(assertCue(spec,state),"exchange100Note");
+ assert.equal(WANG_CUBA["tukar-wang"][2].ask,undefined);
+ assert.equal(WANG_CUBA["tukar-wang"][2].answer,"Kumpulan A");
+});
 test("a ringgit can substitute two 50 sen, and an overpayment can be undone",()=>{
  assert.equal(valueSen("RM1"),valueSen("50 sen")*2);
  assert.ok(Number.isNaN(valueSen("RM3")));

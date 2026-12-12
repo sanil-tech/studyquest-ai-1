@@ -6,6 +6,7 @@ import "../lesson/suku-next-cue.css";
 import {WangVoice,WangNarration} from "./WangNarration";
 import WangQuestion from "./WangQuestion";
 import WangVisual from "./WangVisual";
+import WangEquality from "./WangEquality";
 import {WANG_BUTTON,WANG_PRIMARY} from "./wangButtons.mjs";
 import {WANG_CUBA_TOUCH,newWangTouch,stepWangTouch,wangTouchCue,wangTouchTotal,WANG_LEDGER_FIELDS} from "@/data/kssr/wangCubaTouch.mjs";
 import {WANG_CUBA_SCRIPT,WANG_CUBA_AUDIO} from "@/data/kssr/wangCubaTouchAudio.mjs";
@@ -64,6 +65,7 @@ export default function WangCuba({index,data,primaryText,onSuccess}){
  const questionRef=useRef(null);
  const cue=spec?wangTouchCue(spec,state):null, clip=WANG_CUBA_AUDIO[cue];
  const audioKey=[cue,replay].join(":");
+ const showExchange=Boolean(spec?.showEquality&&state.done);
  const glow=sukuActionCue({key:audioKey,endedKey:ended,enabled,hasAudio:Boolean(clip)});
  useEffect(()=>{if(question)questionRef.current?.focus();},[question]);
  const dispatch=action=>{const result=stepWangTouch(spec,state,action);if(result===state)return;setState(result);if(wangTouchCue(spec,result)===cue&&result.notice)setReplay(v=>v+1);};
@@ -78,10 +80,11 @@ export default function WangCuba({index,data,primaryText,onSuccess}){
   }}/>}
   <p className="text-lg font-semibold" role="status">{WANG_CUBA_SCRIPT[cue]}</p>
   {enabled&&clip&&<button type="button" className={WANG_BUTTON} onClick={()=>setReplay(v=>v+1)}>Dengar semula</button>}
-  <Board spec={spec} state={state} dispatch={dispatch} cue={glow}/>
+  {showExchange?<><WangEquality groups={[spec.source,state.moved.map(i=>spec.pieces[i])]}/>
+   <p className="text-lg font-black">50 sen + 50 sen = {cue==="exchange100Note"?"RM1":"5 keping 20 sen"}</p></>:<Board spec={spec} state={state} dispatch={dispatch} cue={glow}/>}
   <p className="text-xs">Foto wang Malaysia: Bank Negara Malaysia</p>
   {state.done&&<button type="button" className={WANG_PRIMARY} data-suku-next={glow} onClick={()=>spec.kind==="target40"?onSuccess(data.answer):setQuestion(true)}>
-   <Check size={18} aria-hidden="true"/>{spec.kind==="target40"?primaryText:"Jawab soalan"}<ArrowRight size={18} aria-hidden="true"/>
+   <Check size={18} aria-hidden="true"/>{spec.kind==="target40"?primaryText:showExchange?"Bandingkan syiling":"Jawab soalan"}<ArrowRight size={18} aria-hidden="true"/>
   </button>}
  </section>;
 }

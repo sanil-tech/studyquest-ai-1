@@ -150,7 +150,7 @@ export const WANG_CUBA=Object.fromEntries(WANG_MISSIONS.map(m=>[m.id,[
  count(S(50,50),"sen",["50 sen","100 sen","10 sen"])],
  "tukar-wang":[
  trade(R(10),R(5,1),R(5,5),"RM"),
- trade(S(50,50),S(20,20,20,20,20),S(20,20,20,20),"sen")],
+ {...trade(S(50,50),S(20,20,20,20,20),S(20,20,20,20),"sen"),ask:undefined}],
  "dapat-dan-catat-wang":[
  q("Ibu beri Aina RM1 untuk belanja di sekolah. Ini wang apa?",[R(1)],["Duit raya","Wang saku"],"Wang saku","Ibu beri wang itu untuk kegunaan di sekolah.","Wang untuk belanja di sekolah ialah wang saku."),
  catat("Aina dapat hadiah RM5. Sentuh nilai untuk ruang Dapat.","dapat",["RM1","RM5"],"RM5","Hadiah ialah wang yang Aina dapat.","Catat RM5 di ruang Dapat."),
