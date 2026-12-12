@@ -190,7 +190,11 @@ function LessonPageContent() {
         for(let attempt=0;attempt<3&&isMounted;attempt++){
           try {res=await base44.functions.invoke("getLearningPackage",body);break;}
           catch(error){
-            if(attempt===2||![429,502,503,504].includes(error?.response?.status))throw error;
+            if(attempt===2||![429,502,503,504].includes(error?.response?.status)){
+              const message=error?.response?.data?.error;
+              if(typeof message==="string"&&message.length<240)throw new Error(message);
+              throw error;
+            }
             await new Promise(resolve=>setTimeout(resolve,attempt===0?600:1500));
           }
         }

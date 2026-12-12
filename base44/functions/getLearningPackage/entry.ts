@@ -123,6 +123,34 @@ Deno.serve(async (req) => {
       return Response.json({success:false,error:"Bab dalam pautan ini tidak sepadan dengan misi.",code:"lesson_topic_mismatch"},{status:409,headers:resHeaders});
     }
 
+    // Reviewed Year 1 number journeys use versioned Story Hook metadata and their
+    // audited renderer. Keep this exact read separate from the generic package fanout.
+    const reviewedExact = !isPreviewParam && reviewedNumberMissionForLesson(lesson);
+    if (reviewedExact && lesson?.content_status === "published" && lesson.published_version_id &&
+        (!lessonVersionIdParam || lessonVersionIdParam === lesson.published_version_id)) {
+      const pinnedId = lesson.published_version_id;
+      const version = targetVersionObj || await db.entities.LessonVersion.get(pinnedId).catch(() => null);
+      if (version?.id !== pinnedId || version.lesson_id !== lesson.id || version.status !== "published" ||
+          (version.year_level && version.year_level !== "Tahun 1"))
+        return Response.json({success:false,error:"Versi terbit misi ini belum dapat disahkan.",code:"number_version_unavailable"},{status:503,headers:resHeaders});
+      const accepts = (row:any) => row?.lesson_version_id === pinnedId && row.status === "published" && row.block_type === "STORY_HOOK" &&
+         readReviewedNumberRelease(row.payload,{title:lesson.topic_name,sp:lesson.sp_code})?.mission === reviewedExact;
+      const rows = await readRequiredReviewedBlocks(
+        () => db.entities.LessonBlock.filter({lesson_version_id:pinnedId,block_type:"STORY_HOOK",status:"published"}),
+        accepts,
+      );
+      const hook = rows?.find(accepts);
+      if (!hook) return Response.json({success:false,error:"Pengembaraan belum dapat dimuatkan. Sila cuba lagi.",code:"number_hook_unavailable"},{status:503,headers:resHeaders});
+      return Response.json({success:true,package_type:"REVIEWED_NUMBER_JOURNEY",
+        curriculum_context:{topic_id:lesson.topic_id,topic_name:"Nombor hingga 100",subject_id:body.subject_id||null,subject_name:lesson.subject_name,form_level:"Tahun 1"},
+        lesson:{id:lesson.id,title:lesson.topic_name,topic_name:lesson.topic_name,year_level:"Tahun 1",sp_code:lesson.sp_code,status:"published"},
+        version:{id:pinnedId,version_number:version.version_number,published_at:version.published_at},
+        content_blocks:[{id:hook.id,block_type:"STORY_HOOK",order_number:hook.order_number,payload:hook.payload}],
+        sibling_lessons:topicLessons.map((l:any)=>({id:l.id,title:l.topic_name,sp_code:l.sp_code,
+          student_ready:l.content_status==="published"&&Boolean(l.published_version_id)})),
+      },{headers:resHeaders});
+    }
+
     // ------------------------------------------------------------------
     // 3. TIER 1 BATCH FETCH: Topic, Versions, Student Profile, Progress
     // ------------------------------------------------------------------
