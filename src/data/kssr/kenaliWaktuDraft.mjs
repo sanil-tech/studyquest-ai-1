@@ -17,14 +17,14 @@ export const KENALI_WAKTU_DRAFT = {
       "format": "studio-suku-v1",
       "closingArt": "/kenali-waktu/misi-berjaya.svg",
       "explore": [
-        "Waktu pagi. Dalam cerita ini, Suku melihat matahari terbit.",
+        "Waktu pagi. Suku bangun tidur. Cahaya pagi masuk melalui tingkap.",
         KENALI_WAKTU_NOON_TEXT,
         "Waktu petang. Suku melihat matahari hampir terbenam.",
         "Waktu malam. Langit gelap dan Suku melihat bintang."
       ],
       "clips": {
         "opening": KENALI_WAKTU_OPENING_CLIP,
-        "teroka-0": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fba2826f3f381463a973f9391dba5682_speech_882a57d0.audio",
+        "teroka-0": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3f0a0a1c22bcb51a9007a575a2747893_speech_cec0fc00.audio",
         "teroka-1": KENALI_WAKTU_NOON_CLIP,
         "teroka-2": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f66960047241134816f89b5c11c8fe3b_speech_c40e3edf.audio",
         "teroka-3": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8e3c39db27f74f2babbcc6694f679fc7_speech_c338ea70.audio",
@@ -34,12 +34,12 @@ export const KENALI_WAKTU_DRAFT = {
         "closing": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ae5627d627864248627fdcc0ac9d8764_speech_2acfac5a.audio",
         "bonus-intro": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1ab999c8b4bb38e8f34ced1de5db8fa5_speech_dd06d688.audio",
         "bonus-done": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d08c24e06c2c3fdb42f518cb86af285e_speech_0e97f278.audio",
-        "ingat-0": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/99f89ef2a799f5bf89f29eea1669c9a9_speech_cba95449.audio",
+        "ingat-0": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a1a7bfbf8ea8b021629982086b29a545_speech_c918769a.audio",
         "ingat-1": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/285d040611aac69642e5691d1712a3f2_speech_58e7b6d8.audio",
         "ingat-2": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/dcacbf16fc1fe1d46e7180b15734ebd5_speech_de711730.audio",
         "ingat-3": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f82ab178fd44b88875577a551852a570_speech_06255496.audio",
-        "soalan-0": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a9b3b629493fea17b41d60e7a96e3264_speech_5cacc169.audio",
-        "betul-0": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3a225e085f6c77e0acc4b0d1411ebcda_speech_7e6a5f0b.audio",
+        "soalan-0": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9d2a4ca2a70e9d98ce84e2586c4130f4_speech_ddfd8599.audio",
+        "betul-0": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0493455bbf47ab35f29bd22122dc5e42_speech_6456b70a.audio",
         "soalan-1": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/243e9611a1eac9cdb8e24830def9a6ff_speech_6f9cb5fd.audio",
         "betul-1": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/813dbf41bdc0c843b0c8ae585dc87bcc_speech_0ed5804d.audio",
         "soalan-2": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/50522c87ffbd24af8bbb79c209f97afb_speech_cbc14bcd.audio",
@@ -52,8 +52,8 @@ export const KENALI_WAKTU_DRAFT = {
         "betul-5": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0b2aefcd834bcdb34dd69845335e346c_speech_cfe2b5db.audio",
         "soalan-6": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7a47265a9460d728c34a07171938ad65_speech_750e0f05.audio",
         "betul-6": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/21b580573439b10595e6c49a50d61a51_speech_5c33f9dc.audio",
-        "soalan-7": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/97c653c574c2b24be9093fc3fa2762c4_speech_b9148db2.audio",
-        "betul-7": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ee0cdb59025212df86eceddc0e24f987_speech_9c39c057.audio",
+        "soalan-7": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/00714c01a9ff57fbaffcd8684e424fcd_speech_45cbe094.audio",
+        "betul-7": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0a06007395f33acac8cd331de8834d04_speech_8ab875e8.audio",
         "soalan-8": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ce299c66a1bd75d62a38f058b0e841a5_speech_507dc643.audio",
         "betul-8": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/41c9c38fbc9b1b5652c73319bcfacf9b_speech_88b505d0.audio",
         "soalan-9": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/de59fa410f57fe536ce6db35213ff375_speech_f2aa2424.audio",
@@ -69,7 +69,7 @@ export const KENALI_WAKTU_DRAFT = {
   "cpa": {
     "concrete": {
       "title": "Perhatikan waktu dalam cerita Suku",
-      "explanation": "Dalam cerita ini, Suku melihat matahari terbit pada waktu pagi. Matahari tinggi ketika mereka makan tengah hari. Matahari hampir terbenam pada waktu petang. Pada waktu malam, langit gelap dan Suku melihat bintang.",
+      "explanation": "Dalam cerita ini, Suku bangun tidur pada waktu pagi. Matahari tinggi ketika Suku dan Kawan Ketam makan tengah hari. Matahari hampir terbenam pada waktu petang. Pada waktu malam, Suku melihat bintang.",
       "custom_image_url": "/kenali-waktu/urutan.svg"
     },
     "pictorial": {
@@ -85,9 +85,9 @@ export const KENALI_WAKTU_DRAFT = {
     }
   },
   "workedExample": {
-    "problem": "Suku lihat matahari terbit. Kemudian Suku makan bersama Kawan Ketam. Yang mana berlaku dahulu?",
+    "problem": "Suku bangun tidur. Kemudian, Suku makan bersama Kawan Ketam. Yang manakah berlaku dahulu?",
     "steps": [
-      "Cari gambar matahari terbit. Ia berlaku pada waktu pagi.",
+      "Cari gambar Suku bangun tidur. Dalam cerita ini, Suku bangun pada waktu pagi.",
       "Cari gambar Suku dan Kawan Ketam makan. Dalam cerita ini, mereka makan pada waktu tengah hari.",
       "Pagi dahulu. Tengah hari selepas pagi."
     ],
@@ -108,7 +108,7 @@ export const KENALI_WAKTU_DRAFT = {
         },
         {
           "id": "pagi",
-          "label": "Suku lihat matahari terbit",
+          "label": "Suku bangun tidur",
           "category": "pagi",
           "image_url": "/kenali-waktu/pagi.svg"
         },
@@ -147,7 +147,7 @@ export const KENALI_WAKTU_DRAFT = {
   },
   "questions": [
     {
-      "stem": "Matahari baru terbit. Apakah waktunya?",
+      "stem": "Suku baru bangun tidur. Cahaya matahari mula masuk melalui tingkap. Apakah waktunya dalam cerita ini?",
       "options": [
         "Pagi",
         "Tengah hari",
@@ -155,7 +155,7 @@ export const KENALI_WAKTU_DRAFT = {
         "Malam"
       ],
       "correct_index": 0,
-      "explanation": "Matahari baru terbit pada waktu pagi.",
+      "explanation": "Dalam cerita ini, Suku bangun tidur pada waktu pagi.",
       "custom_image_url": "/kenali-waktu/pagi.svg",
       "round": "core",
       "tp_level": "TP1",
@@ -249,15 +249,15 @@ export const KENALI_WAKTU_DRAFT = {
       "misconception_tag": "urutan_peristiwa"
     },
     {
-      "stem": "Suku melihat matahari terbit dan kemudian melihat bintang. Yang manakah berlaku dahulu?",
+      "stem": "Suku bangun tidur dan, selepas itu, melihat bintang. Yang manakah berlaku dahulu?",
       "options": [
         "Melihat bintang",
         "Kedua-duanya serentak",
-        "Melihat matahari terbit",
+        "Bangun tidur",
         "Tidak dapat ditentukan"
       ],
       "correct_index": 2,
-      "explanation": "Dalam cerita ini, Suku melihat matahari terbit pada waktu pagi, sebelum melihat bintang pada waktu malam.",
+      "explanation": "Suku bangun tidur pada waktu pagi, sebelum melihat bintang pada waktu malam.",
       "round": "practice",
       "tp_level": "TP2",
       "misconception_tag": "urutan_peristiwa"
@@ -301,7 +301,7 @@ export const KENALI_WAKTU_DRAFT = {
     "flashcards": [
       {
         "term": "Pagi",
-        "definition": "Dalam cerita ini, Suku melihat matahari terbit."
+        "definition": "Dalam cerita ini, Suku bangun tidur pada waktu pagi."
       },
       {
         "term": "Tengah hari",

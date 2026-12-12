@@ -1,5 +1,5 @@
 export const TIME_PERIODS=[
- {id:"pagi",title:"Pagi",cue:"Suku menghadap laut ketika matahari baru terbit."},
+ {id:"pagi",title:"Pagi",cue:"Suku baru bangun tidur. Cahaya pagi masuk melalui tingkap rumahnya di tepi pantai."},
  {id:"tengah-hari",title:"Tengah hari",cue:"Matahari tinggi. Suku dan Kawan Ketam makan bersama."},
  {id:"petang",title:"Petang",cue:"Suku memandang matahari yang hampir terbenam di ufuk laut."},
  {id:"malam",title:"Malam",cue:"Suku mendongak ke arah bintang di langit yang gelap."}

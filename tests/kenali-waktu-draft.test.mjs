@@ -29,3 +29,12 @@ test('Sapaan Suku arrives before the mission and uses the same updated Leda clip
  assert.ok(renderer.includes('clip==="opening"?KENALI_WAKTU_OPENING_CLIP'));
  assert.equal(Object.keys(d.story.sukuJourney.clips).length,35);
 });
+
+test('Contoh pagi menggunakan rutin bangun tidur, termasuk latihan dan jawapan',()=>{
+ assert.match(d.story.sukuJourney.explore[0],/bangun tidur/);
+ assert.match(d.practice.seed_data.items.find(x=>x.category==='pagi').label,/bangun tidur/);
+ assert.match(d.questions[0].stem,/bangun tidur/);
+ assert.equal(d.questions[0].options[d.questions[0].correct_index],'Pagi');
+ assert.equal(d.questions[7].options[d.questions[7].correct_index],'Bangun tidur');
+ assert.match(d.takeaway.flashcards[0].definition,/bangun tidur/);
+});
