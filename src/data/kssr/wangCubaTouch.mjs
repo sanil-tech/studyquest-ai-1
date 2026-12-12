@@ -13,7 +13,7 @@ export const WANG_CUBA_TOUCH=Object.freeze({
  "tukar-wang":[
   match("exchange",20,["5 sen","10 sen","10 sen","50 sen"],["20 sen"]),
   match("exchange",1000,["RM1","RM5","RM5"],["RM10"]),
-  match("exchange",100,["RM1","20 sen","20 sen","20 sen","20 sen","20 sen"],["50 sen","50 sen"])
+  {...match("exchange",100,["RM1","20 sen","20 sen","20 sen","20 sen","20 sen"],["50 sen","50 sen"]),showEquality:true}
  ],
  "dapat-dan-catat-wang":[move("belonging","RM1"),ledger("dapat"),ledger("belanja",{dapat:"RM5"}),ledger("simpan",{dapat:"RM5",belanja:"RM1"}),move("belonging","RM1")],
  "selesaikan":[move("prices","50 sen","20 sen"),match("payment",70,["50 sen","20 sen","10 sen"]),{...move("compare","RM5","RM1"),source:["RM5"]}]
@@ -57,6 +57,7 @@ export function wangTouchCue(spec,state){
   return state.moved.length?"total"+wangTouchTotal(spec,state):"target40";
  }
  if(state.notice)return state.notice;
+ if(spec.showEquality&&state.done)return state.moved.some(i=>spec.pieces[i]==="RM1")?"exchange100Note":"exchange100Coins";
  if(spec.kind==="count"&&state.moved.length){
   const sum=wangTouchTotal(spec,state);
   return "total"+(spec.pieces[0].startsWith("RM")?"RM"+(sum/100):sum);
