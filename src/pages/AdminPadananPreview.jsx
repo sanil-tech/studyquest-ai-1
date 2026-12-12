@@ -1,6 +1,7 @@
+import SukuVoiceToggle from "@/components/lesson/SukuVoiceToggle";
 import React,{createContext,useContext,useEffect,useId,useRef,useState} from "react";
 import {Link} from "react-router-dom";
-import {ArrowDown,ArrowRight,ArrowUp,Check,Hand,HelpCircle,RotateCcw,Volume2,VolumeX} from "lucide-react";
+import {ArrowDown,ArrowRight,ArrowUp,Check,Hand,HelpCircle,RotateCcw,Volume2} from "lucide-react";
 import {PADANAN_COPY as COPY} from "@/data/kssr/padananPilotCopy.mjs";
 import {PADANAN_AUDIO as AUDIO} from "@/data/kssr/padananPilotAudio.mjs";
 import {PADANAN_CORE,PADANAN_BONUS} from "@/data/kssr/padananPilotQuiz.mjs";
@@ -156,9 +157,7 @@ export function PadananPilot({onRestart,learningStage,onLearningStageChange,soun
   }
   return <section className="pd-lesson" aria-label="Banyak dan Sedikit">
     {!embedded&&<><header className="pd-header"><div><p>Bab 1 · Jejak Nombor</p><h1>Banyak dan Sedikit</h1></div>
-      <button type="button" className="pd-sound" aria-label={enabled?"Senyapkan suara Suku":"Hidupkan suara Suku"} aria-pressed={enabled} onClick={()=>setEnabled(v=>!v)}>
-        {enabled?<Volume2 aria-hidden="true"/>:<VolumeX aria-hidden="true"/>}
-      </button>
+      <SukuVoiceToggle enabled={enabled} onToggle={()=>setEnabled(v=>!v)} dark/>
     </header>
     <ol className="pd-trail" aria-label="Hentian misi">{STEP_NAMES.map((name,i)=><li key={name} aria-current={stage===i?"step":undefined} data-passed={stage>i}>
       <span aria-hidden="true">{stage>i?"✓":i+1}</span><span>{name}</span>

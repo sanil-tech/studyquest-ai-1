@@ -1,3 +1,4 @@
+import SukuVoiceToggle from "./SukuVoiceToggle";
 import {MissionPersonalGreeting} from "./SukuMissionPersonal";
 import {missionInvitation} from "@/lib/sukuMissionCopy.mjs";
 import SubtopicRewardNotice from "./SubtopicRewardNotice";
@@ -5,7 +6,7 @@ import SukuMissionSuccess from "./SukuMissionSuccess";
 import {previewMissionAward} from "@/lib/missionClosingFlow.mjs";
 import React, { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import confetti from "canvas-confetti";
-import { ArrowLeft, ArrowRight, CheckCircle2, Hand, RotateCcw, Sparkles, Volume2, VolumeX } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, Hand, RotateCcw, Sparkles, Volume2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import MathVisualDiagram from "./MathVisualDiagram";
 import PencilBoxActivity from "./PencilBoxActivity";
@@ -895,12 +896,9 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
       <header className={card + " space-y-3"}
         data-preview-audio-status={isAdminPreview ? narrationStatus : undefined}
         data-preview-audio-clip={isAdminPreview ? narrationId : undefined}>
-        <p className="text-sm font-semibold text-[#0F5132]">Matematik Tahun 1 · Pengembaraan 5 tahap</p>
+        <div className="flex items-center justify-between gap-3"><div className="min-w-0"><p className="text-sm font-semibold text-[#0F5132]">Matematik Tahun 1 · Pengembaraan 5 tahap</p>
         <h2 ref={headingRef} tabIndex={-1} className="scroll-mt-28 text-2xl font-bold outline-none">Kenali Sifar: {ZERO_STAGES[stage]}</h2>
-        <div className="flex flex-wrap items-center gap-2">
-          <Button type="button" variant="outline" className={audioControl}
-            aria-label="Senyapkan audio Suku Penyu" aria-pressed={feedbackMuted}
-            onClick={() => {
+        </div><SukuVoiceToggle enabled={!feedbackMuted} onToggle={() => {
               if (feedbackMuted) {
                 unlockSukuPenyuAudio();
                 if (started && stage === 0 && openingAnswer === null) speakOpening();
@@ -914,11 +912,7 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
               }
               setFeedbackMuted(!feedbackMuted);
               setAutoNarration(started && feedbackMuted);
-            }}>
-            {feedbackMuted ? <VolumeX aria-hidden="true" /> : <Volume2 aria-hidden="true" />}
-            {feedbackMuted ? "Audio: mati" : "Audio: hidup"}
-          </Button>
-        </div>
+            }}/></div>
         {isAdminPreview && (
           <p className="text-sm text-[#405A4D]">
             Pratonton Draf Sebenar (baca sahaja) · Memaparkan teks, {flashcards.length} kad imbas dan {(published?.coreQuestions || ZERO_CORE_QUESTIONS).length + (published?.optionalQuestions || ZERO_OPTIONAL_QUESTIONS).length} soalan daripada draf ini. Tiada kemajuan disimpan.
