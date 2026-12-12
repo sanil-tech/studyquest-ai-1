@@ -9,7 +9,7 @@ import WangVisual from "./WangVisual";
 import WangEquality from "./WangEquality";
 import WangLedger from "./WangLedger";
 import {WANG_BUTTON,WANG_PRIMARY} from "./wangButtons.mjs";
-import {WANG_CUBA_TOUCH,newWangTouch,stepWangTouch,wangTouchCue,wangTouchTotal,WANG_LEDGER_FIELDS} from "@/data/kssr/wangCubaTouch.mjs";
+import {WANG_CUBA_TOUCH,newWangTouch,stepWangTouch,wangTouchCue,wangTouchTotal,wangPaymentQuestion,WANG_LEDGER_FIELDS} from "@/data/kssr/wangCubaTouch.mjs";
 import {WANG_CUBA_SCRIPT,WANG_CUBA_AUDIO} from "@/data/kssr/wangCubaTouchAudio.mjs";
 
 const label={dapat:"Dapat",belanja:"Belanja",simpan:"Simpan"};
@@ -84,7 +84,7 @@ export default function WangCuba({index,data,primaryText,onSuccess}){
  useEffect(()=>{if(question)questionRef.current?.focus();},[question]);
  const dispatch=action=>{const result=stepWangTouch(spec,state,action);if(result===state)return;setState(result);if(wangTouchCue(spec,result)===cue&&result.notice)setReplay(v=>v+1);};
  if(!spec||question)return <div ref={questionRef} tabIndex={-1}>
-  <WangQuestion data={data} audioSlot={"cuba-"+index} primaryText={primaryText} onSuccess={onSuccess}/>
+  <WangQuestion data={wangPaymentQuestion(data,spec,state)} audioSlot={"cuba-"+index} primaryText={primaryText} onSuccess={onSuccess}/>
  </div>;
  const Board=spec.kind==="sort"?SortBoard:spec.kind==="ledger"?LedgerBoard:spec.kind==="baki-simpan"?SavingsBoard:MoveBoard;
  return <section aria-label="Latihan sentuh wang" className="mx-auto max-w-2xl space-y-3 text-center">

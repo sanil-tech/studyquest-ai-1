@@ -59,12 +59,19 @@ export function stepWangTouch(spec,state,action){
  if(sum>spec.target||moved.length===spec.pieces.length)return {...next,notice:"wrongExchange"};
  return next;
 }
+export function wangPaymentQuestion(data,spec,state){
+ if(spec?.kind!=="payment"||!state.done)return data;
+ const chosen=new Set(state.moved);
+ return {...data,show:[spec.pieces.filter((_,i)=>!chosen.has(i)),spec.pieces.filter((_,i)=>chosen.has(i))],
+  labels:["Dalam dompet","Wang dibayar"]};
+}
 export function wangTouchCue(spec,state){
  if(spec.kind==="target40"){
   if(state.notice==="wrongExchange")return "targetTooMuch";
   if(state.done)return "target40Done";
   return state.moved.length?"total"+wangTouchTotal(spec,state):"target40";
  }
+ if(spec.kind==="payment"&&state.notice==="wrongExchange")return "paymentTooMuch";
  if(state.notice)return state.notice;
  if(spec.kind==="baki-simpan")return state.done?"savingsDone":state.balance?"savingsRecord":"savingsBalance";
  if(spec.showEquality&&state.done)return state.moved.some(i=>spec.pieces[i]==="RM1")?"exchange100Note":"exchange100Coins";

@@ -1,5 +1,6 @@
 // One displayed and spoken source for each pre-recorded Leda teaching cue.
 export const WANG_CUBA_SCRIPT=Object.freeze({
+ "paymentTooMuch": "Bayaran melebihi tujuh puluh sen. Sentuh syiling di ruang Wang dibayar untuk memasukkannya semula ke dalam dompet.",
  "savingsBalance": "Aina dapat lima ringgit dan belanja satu ringgit. Berapa baki Aina?",
  "savingsBalanceWrong": "Cuba lagi. Tolak satu ringgit daripada lima ringgit untuk mencari wang yang tinggal.",
  "savingsRecord": "Betul! Baki Aina empat ringgit. Aina mahu simpan semua baki itu. Sentuh ruang yang betul untuk mencatat wang yang dia simpan.",
@@ -35,6 +36,7 @@ export const WANG_CUBA_SCRIPT=Object.freeze({
  "done": "Syabas! Sekarang jawab soalan."
 });
 export const WANG_CUBA_AUDIO=Object.freeze({
+ "paymentTooMuch": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d347831eb9c356edde169254347ba106_speech_b637e9d5.audio",
  "savingsBalance": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/557b211916f2a46d2e32a1ed6d71676a_speech_d5b2633d.audio",
  "savingsBalanceWrong": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b59b9d90709d6d095c34793fdbd3d55a_speech_68ca6396.audio",
  "savingsRecord": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c9049349afb502f035f7a8bed2f00bf0_speech_46eb7e60.audio",
