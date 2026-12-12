@@ -10,6 +10,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { modelHundred, regroupNinetyNine, makeHundredQuestions } from "../../../base44/shared/kenaliHundred.mjs";
 import storyImage from "@/assets/images/kenali-21-100-bekalan-benih.webp";
 import "./kenaliHundred.css";
+import {NumberTouchPrompt} from "./NumberTouchPrompt";
 
 const stages=["Cerita","Bilang bersama","Satu lagi jadi seratus","Cuba sendiri","Kad imbas","Pengukuhan"];
 const main="min-h-11 rounded-xl bg-emerald-800 px-4 py-2 font-bold text-white focus-visible:outline focus-visible:outline-offset-2";
@@ -91,14 +92,20 @@ function Regroup({onNext}){
     <button type="button" className={main} onClick={phase===2?onNext:()=>P(phase+1)}>{["Tambah 1 biji benih","Isi satu dulang baharu","Cuba sendiri"][phase]}</button>
   </div>;
 }
-function PickNumber({q,onNext,nextLabel,onCorrect,audioIndex,audioPrefix}){
+function PickNumber({q,onNext,nextLabel,onCorrect,audioIndex,audioPrefix,touchFirst=false}){
   const voice=useReviewAnswerAudio();
   const [selected,S]=useState(null);
   const correct=selected===q.correctIndex;
+  const [trays,T]=useState(0),[loose,L]=useState(0),[hint,H]=useState("");
+  const counted=!touchFirst||trays===q.trays&&loose===q.loose;
   return <div className="space-y-3">
-    <ReviewNarration slot={audioPrefix?audioPrefix+(selected===null?"":correct?"-jawapan":"-petunjuk"):reviewQuestionSlot(audioIndex,selected===null?"ask":correct?"correct":"retry")} waiting={voice.waiting}/>
-    <p className="font-semibold">{q.instruction}</p><Board {...q}/>
-    <div className="sq-choice-row" role="group" aria-label="Pilihan jawapan">{q.options.map((o,i)=><button key={o} type="button" className={selected===i&&correct?main:soft} disabled={correct} onClick={()=>{if(correct)return;S(i);if(i===q.correctIndex)voice.reward(onCorrect);}}>{o}</button>)}</div>
+    <ReviewNarration slot={audioPrefix?(touchFirst&&selected===null?null:audioPrefix+(selected===null?"":correct?"-jawapan":"-petunjuk")):reviewQuestionSlot(audioIndex,selected===null?"ask":correct?"correct":"retry")} waiting={voice.waiting}/>
+    {touchFirst&&selected===null?<NumberTouchPrompt name="count42"/>:<p className="font-semibold">{q.instruction}</p>}
+    {touchFirst?<Board {...q} interactive trayCount={trays} seedCount={loose}
+      onTray={i=>{if(i===trays){T(i+1);H("");}else if(i>trays)H("Sentuh dulang bertanda anak panah dahulu.");}}
+      onSeed={i=>{if(trays<q.trays){H("Sentuh semua dulang penuh dahulu.");return;}if(i===loose){L(i+1);H("");}else if(i>loose)H("Sentuh benih bertanda anak panah dahulu.");}}/>:<Board {...q}/>}
+    {touchFirst&&<p role="status">{hint||(!counted?(trays<q.trays?"Kira dulang sepuluh-sepuluh dahulu.":"Sekarang bilang benih satu-satu."):"Sekarang pilih jumlah.")}</p>}
+    <div className="sq-choice-row" role="group" aria-label="Pilihan jawapan">{q.options.map((o,i)=><button key={o} type="button" className={selected===i&&correct?main:soft} disabled={correct||!counted} onClick={()=>{if(correct||!counted)return;S(i);if(i===q.correctIndex)voice.reward(onCorrect);}}>{o}</button>)}</div>
     <p role="status" className="min-h-6">{selected!==null&&(correct?"Betul! "+q.number+" ialah "+q.word+".":q.hint)}</p>
     {correct&&<button className={main} onClick={()=>onNext(q.options[selected])}>{nextLabel}</button>}
   </div>;
@@ -148,7 +155,7 @@ export default function KenaliHundredJourney({plan,onMap,student=false}){
       </div>}
       {step===1&&(index===0?<OneTrayIntro onNext={()=>go(1,1)}/>:<CountAlong key={index} number={index===1?24:36} onNext={()=>index===1?go(1,2):go(2)}/>)}
       {step===2&&<Regroup onNext={()=>go(3)}/>}
-      {step===3&&<PickNumber audioPrefix="cuba-42" q={independent} onNext={()=>go(4)} nextLabel="Buka kad imbas"/>}
+      {step===3&&<PickNumber touchFirst audioPrefix="cuba-42" q={independent} onNext={()=>go(4)} nextLabel="Buka kad imbas"/>}
       {step===4&&<><p>Kad {index+1} daripada {flash.length}</p><Flash key={index} number={flash[index]} last={index===flash.length-1} onNext={()=>index===flash.length-1?go(5):go(4,index+1)}/></>}
       {step===5&&(done?<SukuMissionSuccess mission="hundred" onMap={onMap}/>:index===5&&!optional?
         <SukuMissionSuccess mission="hundred" onMap={onMap} onBonus={()=>O(true)}/>:
