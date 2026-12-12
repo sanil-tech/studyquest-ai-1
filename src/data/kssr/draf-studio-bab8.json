@@ -1,0 +1,931 @@
+[
+  {
+    "id": "bab8-kumpul-data",
+    "title": "Kumpul Data",
+    "sp": [
+      "8.1.1"
+    ],
+    "objective": "Kumpul dan kelaskan data mudah dengan mengira serta mencatat setiap objek atau pilihan sekali.",
+    "opening": {
+      "title": "Bakul Buah di Pondok",
+      "text": "Aina dan Adam sampai di pondok buah bersama Suku. Di atas meja ada tiga biji mangga dan dua biji pisang yang bercampur. Suku mahu tahu berapa biji buah bagi setiap jenis sebelum menyusunnya.",
+      "task": "Jom asingkan mangga dan pisang. Catat berapa biji bagi setiap jenis.",
+      "artPrompt": "3D realistik mesra kanak-kanak, pondok kebun Sabah yang cerah. Aina, Adam dan Suku Penyu di belakang meja kayu; di depan tepat tiga mangga dan dua pisang kelihatan satu demi satu, tidak bertindih. Dua bakul kosong berlabel Mangga dan Pisang, tiada angka atau buah tambahan."
+    },
+    "teroka": [
+      {
+        "title": "Asingkan buah",
+        "say": "Ini mangga. Ini pisang. Sentuh mangga ini untuk masukkan ke dalam bakul Mangga.",
+        "visual": {
+          "kind": "sort",
+          "categories": [
+            "Mangga",
+            "Pisang"
+          ],
+          "objects": [
+            "mangga",
+            "pisang",
+            "mangga",
+            "pisang",
+            "mangga"
+          ]
+        }
+      },
+      {
+        "title": "Satu buah, satu tanda",
+        "say": "Sentuh satu mangga. Suku letak satu tanda pada baris Mangga. Ulang sampai semua mangga dicatat.",
+        "visual": {
+          "kind": "tally",
+          "category": "Mangga",
+          "total": 3
+        }
+      },
+      {
+        "title": "Semak pisang pula",
+        "say": "Sekarang sentuh pisang satu demi satu. Ada dua tanda. Tiga mangga dan dua pisang: itulah data kita.",
+        "visual": {
+          "kind": "tally",
+          "category": "Pisang",
+          "total": 2
+        }
+      }
+    ],
+    "cuba": [
+      {
+        "prompt": "Sentuh semua mangga, kemudian sentuh bakul Mangga.",
+        "items": [
+          "mangga",
+          "pisang",
+          "mangga",
+          "pisang",
+          "mangga",
+          "Bakul Mangga"
+        ],
+        "answer": "3 mangga",
+        "hint": "Pisang tidak masuk ke bakul Mangga.",
+        "feedback": "Bagus! Tiga mangga sudah diasingkan."
+      },
+      {
+        "prompt": "Sentuh setiap pisang sekali untuk membuat tanda.",
+        "items": [
+          "pisang A",
+          "pisang B"
+        ],
+        "answer": "2 tanda",
+        "hint": "Sentuh pisang kedua selepas pisang pertama bertanda.",
+        "feedback": "Betul. Dua pisang menghasilkan dua tanda."
+      },
+      {
+        "prompt": "Kawan pilih haiwan kegemaran. Sentuh satu petak pada baris Ikan bagi setiap kad pilihan Ikan.",
+        "items": [
+          "Ikan",
+          "Kucing",
+          "Ikan",
+          "petak Ikan 1",
+          "petak Ikan 2",
+          "petak Ikan 3"
+        ],
+        "answer": "2 tanda",
+        "hint": "Kira kad Ikan sahaja.",
+        "feedback": "Dua rakan pilih ikan, jadi catat dua tanda."
+      }
+    ],
+    "ingat": [
+      {
+        "front": "Apakah yang perlu dibuat sebelum mengira buah mengikut jenis?",
+        "back": "Asingkan buah mengikut jenis dahulu."
+      },
+      {
+        "front": "Satu objek dikira berapa kali?",
+        "back": "Sekali. Buat satu tanda bagi setiap objek."
+      },
+      {
+        "front": "Bagaimana mengumpul pilihan rakan?",
+        "back": "Tanya seorang demi seorang dan catat setiap pilihan sekali."
+      }
+    ],
+    "core": [
+      {
+        "ask": "Sentuh semua botol.",
+        "choices": [
+          "Botol A dan C",
+          "Tin B sahaja",
+          "Botol A sahaja"
+        ],
+        "answer": "Botol A dan C",
+        "hint": "Lihat bentuk dan penutup botol.",
+        "why": "Botol A dan C ialah dua botol.",
+        "visual": {
+          "kind": "objects",
+          "objects": [
+            "A: botol",
+            "B: tin",
+            "C: botol"
+          ]
+        }
+      },
+      {
+        "ask": "Berapa biji mangga?",
+        "choices": [
+          "2",
+          "1",
+          "3"
+        ],
+        "answer": "3",
+        "hint": "Kira mangga sahaja.",
+        "why": "Ada tiga biji mangga.",
+        "visual": {
+          "kind": "objects",
+          "objects": [
+            "mangga",
+            "pisang",
+            "mangga",
+            "mangga"
+          ]
+        }
+      },
+      {
+        "ask": "Kad mana menunjukkan catatan yang betul?",
+        "choices": [
+          "Pensel 2, pemadam 1",
+          "Pensel 1, pemadam 2",
+          "Pensel 2, pemadam 2"
+        ],
+        "answer": "Pensel 2, pemadam 1",
+        "hint": "Asingkan pensel daripada pemadam.",
+        "why": "Ada dua batang pensel dan satu pemadam.",
+        "visual": {
+          "kind": "objects",
+          "objects": [
+            "pensel",
+            "pemadam",
+            "pensel"
+          ]
+        }
+      },
+      {
+        "ask": "Ali mengira bola yang sama dua kali. Apa patut Ali buat?",
+        "choices": [
+          "Catat dua kali",
+          "Kira bola sekali sahaja",
+          "Jangan catat bola itu"
+        ],
+        "answer": "Kira bola sekali sahaja",
+        "hint": "Satu bola perlu satu tanda.",
+        "why": "Jika dikira dua kali, catatan menjadi lebih daripada jumlah sebenar."
+      },
+      {
+        "ask": "Ada 2 cawan merah dan 1 cawan biru. Berapa cawan semuanya?",
+        "choices": [
+          "2",
+          "3",
+          "1"
+        ],
+        "answer": "3",
+        "hint": "Kira cawan merah, kemudian sambung kira cawan biru.",
+        "why": "Dua dan satu menjadi tiga.",
+        "visual": {
+          "kind": "objects",
+          "objects": [
+            "cawan merah",
+            "cawan merah",
+            "cawan biru"
+          ]
+        }
+      }
+    ],
+    "bonus": [
+      {
+        "ask": "Apakah cara yang sesuai untuk merekod pilihan buah rakan?",
+        "choices": [
+          "Catat hanya pilihan sendiri",
+          "Teka pilihan mereka",
+          "Tanya seorang demi seorang dan catat"
+        ],
+        "answer": "Tanya seorang demi seorang dan catat",
+        "hint": "Dengar pilihan setiap rakan.",
+        "why": "Jawapan setiap rakan ialah data. Tanya dan catat supaya tiada pilihan tertinggal."
+      },
+      {
+        "ask": "Nisa sudah beri satu undi. Perlukah Nisa dicatat sekali lagi?",
+        "choices": [
+          "Tidak, sekali sahaja",
+          "Ya, catat dua kali",
+          "Padam undi Nisa"
+        ],
+        "answer": "Tidak, sekali sahaja",
+        "hint": "Setiap murid beri satu undi.",
+        "why": "Satu undi daripada Nisa mesti dicatat sekali sahaja."
+      },
+      {
+        "ask": "Ikan dipilih 2 murid. Seorang murid lagi memilih ikan. Berapa pilihan ikan sekarang?",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "answer": "3",
+        "hint": "Tambah satu tanda pada dua tanda.",
+        "why": "Dua tambah satu sama dengan tiga."
+      },
+      {
+        "ask": "Ada 2 daun hijau dan 2 daun kuning. Catatan kumpulan mana yang betul?",
+        "choices": [
+          "Hijau 1, kuning 3",
+          "Hijau 2, kuning 2",
+          "Hijau 3, kuning 1"
+        ],
+        "answer": "Hijau 2, kuning 2",
+        "hint": "Kira setiap warna secara berasingan.",
+        "why": "Dua daun hijau dan dua daun kuning.",
+        "visual": {
+          "kind": "objects",
+          "objects": [
+            "daun hijau",
+            "daun kuning",
+            "daun hijau",
+            "daun kuning"
+          ]
+        }
+      },
+      {
+        "ask": "Catatan menunjukkan bentuk bulat 2 dan segi tiga 2. Pilihan mana mesti sama banyak?",
+        "choices": [
+          "Bulat dan segi tiga",
+          "Bulat sahaja",
+          "Segi tiga sahaja"
+        ],
+        "answer": "Bulat dan segi tiga",
+        "hint": "Bandingkan nombor di sebelah nama kumpulan.",
+        "why": "Kedua-dua kumpulan ada dua objek."
+      }
+    ],
+    "closing": {
+      "title": "Catatan Buah Siap!",
+      "text": "Syabas, {nama}! Kamu asingkan dan kira setiap buah sekali. Sekarang Aina dan Adam tahu ada tiga biji mangga dan dua biji pisang. Terima kasih membantu Suku!",
+      "skill": "Mengumpul, mengelaskan dan mencatat bilangan.",
+      "artPrompt": "Pondok, watak dan sudut sama seperti pembukaan; dua bakul hadapan dengan tepat tiga mangga berlabel Mangga: 3, dan tepat dua pisang berlabel Pisang: 2. Suku menunjukkan catatan dua baris yang sepadan, tiada buah tambahan."
+    }
+  },
+  {
+    "id": "bab8-piktograf",
+    "title": "Piktograf",
+    "sp": [
+      "8.2.1"
+    ],
+    "objective": "Membaca dan mendapatkan maklumat daripada piktograf yang mewakili satu gambar bagi setiap unit.",
+    "opening": {
+      "title": "Papan Pilihan Buah",
+      "text": "Enam orang rakan memilih buah kegemaran mereka. Suku mahu semua orang boleh melihat keputusan yang sama pada sebuah papan. Aina bawa pelekat epal, pisang dan mangga.",
+      "task": "Letak satu gambar untuk satu pilihan. Baca buah yang paling banyak dan paling sedikit dipilih.",
+      "artPrompt": "3D realistik mesra kanak-kanak; pondok Sabah, Aina dengan pelekat buah, Adam dan Suku di sisi papan dengan tiga baris kosong berlabel Epal, Pisang, Mangga. Jangan letak buah sebenar yang mengaburkan idea bahawa ini gambar pilihan."
+    },
+    "teroka": [
+      {
+        "title": "Baca petunjuk",
+        "say": "Satu gambar buah bermaksud satu pilihan. Tiga murid memilih epal. Letak satu gambar bagi setiap pilihan.",
+        "visual": {
+          "kind": "assemble-pictograph",
+          "category": "Epal",
+          "total": 3,
+          "key": "1 gambar buah = 1 pilihan"
+        }
+      },
+      {
+        "title": "Baca setiap baris",
+        "say": "Lihat baris Pisang. Ada dua gambar. Lihat baris Mangga. Ada satu gambar.",
+        "visual": {
+          "kind": "pictograph",
+          "groups": {
+            "Epal": 3,
+            "Pisang": 2,
+            "Mangga": 1
+          },
+          "key": "1 gambar buah = 1 pilihan"
+        }
+      },
+      {
+        "title": "Bandingkan gambar",
+        "say": "Baris epal paling banyak gambar. Mangga paling sedikit. Cari jumlah gambar, bukan saiz gambar.",
+        "visual": {
+          "kind": "pictograph",
+          "groups": {
+            "Epal": 3,
+            "Pisang": 2,
+            "Mangga": 1
+          },
+          "key": "1 gambar buah = 1 pilihan"
+        }
+      },
+      {
+        "title": "Baris kosong",
+        "say": "Baris Biru tiada gambar. Ini bermaksud tiada murid memilih biru, iaitu sifar.",
+        "visual": {
+          "kind": "pictograph",
+          "groups": {
+            "Merah": 2,
+            "Biru": 0,
+            "Hijau": 2
+          },
+          "key": "1 gambar bendera = 1 pilihan"
+        }
+      }
+    ],
+    "cuba": [
+      {
+        "prompt": "Sentuh petak Pisang satu demi satu. Letak satu gambar untuk setiap pilihan pisang.",
+        "items": [
+          "Pisang dipilih 2 kali",
+          "petak 1",
+          "petak 2",
+          "petak 3"
+        ],
+        "answer": "2 gambar pisang",
+        "hint": "Satu pilihan memerlukan satu gambar.",
+        "feedback": "Bagus! Dua gambar untuk dua pilihan."
+      },
+      {
+        "prompt": "Sentuh baris buah yang paling banyak dipilih.",
+        "items": [
+          "Epal: 3 gambar",
+          "Pisang: 2 gambar",
+          "Mangga: 1 gambar"
+        ],
+        "answer": "Epal: 3 gambar",
+        "hint": "Bandingkan bilangan gambar setiap baris.",
+        "feedback": "Epal paling banyak dipilih."
+      },
+      {
+        "prompt": "Sentuh dua baris yang sama banyak pilihan.",
+        "items": [
+          "Merah: 2 gambar",
+          "Biru: 0 gambar",
+          "Hijau: 2 gambar"
+        ],
+        "answer": "Merah dan Hijau",
+        "hint": "Cari dua baris yang ada bilangan gambar yang sama.",
+        "feedback": "Betul! Merah dan hijau masing-masing ada dua gambar."
+      }
+    ],
+    "ingat": [
+      {
+        "front": "Apakah maksud satu gambar pada piktograf ini?",
+        "back": "Satu gambar bermaksud satu pilihan."
+      },
+      {
+        "front": "Bagaimana mencari pilihan paling banyak?",
+        "back": "Kira gambar setiap baris. Pilih baris yang bilangannya paling besar."
+      },
+      {
+        "front": "Apa maksud baris tanpa gambar?",
+        "back": "Bilangannya sifar. Tiada pilihan dalam kumpulan itu."
+      }
+    ],
+    "core": [
+      {
+        "ask": "Satu gambar epal mewakili berapa pilihan?",
+        "choices": [
+          "2",
+          "1",
+          "3"
+        ],
+        "answer": "1",
+        "hint": "Lihat petunjuk di bawah piktograf.",
+        "why": "Petunjuk menunjukkan satu gambar buah untuk satu pilihan.",
+        "visual": {
+          "kind": "pictograph",
+          "groups": {
+            "Epal": 3,
+            "Pisang": 2,
+            "Mangga": 1
+          },
+          "key": "1 gambar buah = 1 pilihan"
+        }
+      },
+      {
+        "ask": "Berapa pilihan untuk pisang?",
+        "choices": [
+          "1",
+          "3",
+          "2"
+        ],
+        "answer": "2",
+        "hint": "Kira gambar pada baris Pisang.",
+        "why": "Dua gambar pisang menunjukkan dua pilihan.",
+        "visual": {
+          "kind": "pictograph",
+          "groups": {
+            "Epal": 3,
+            "Pisang": 2,
+            "Mangga": 1
+          },
+          "key": "1 gambar buah = 1 pilihan"
+        }
+      },
+      {
+        "ask": "Buah mana paling ramai dipilih?",
+        "choices": [
+          "Epal",
+          "Mangga",
+          "Pisang"
+        ],
+        "answer": "Epal",
+        "hint": "Cari baris yang mempunyai paling banyak gambar.",
+        "why": "Epal ada tiga pilihan. Tiga lebih banyak daripada dua dan satu.",
+        "visual": {
+          "kind": "pictograph",
+          "groups": {
+            "Epal": 3,
+            "Pisang": 2,
+            "Mangga": 1
+          },
+          "key": "1 gambar buah = 1 pilihan"
+        }
+      },
+      {
+        "ask": "Buah mana paling sedikit dipilih?",
+        "choices": [
+          "Pisang",
+          "Mangga",
+          "Epal"
+        ],
+        "answer": "Mangga",
+        "hint": "Cari baris dengan gambar paling sedikit.",
+        "why": "Mangga cuma ada satu pilihan.",
+        "visual": {
+          "kind": "pictograph",
+          "groups": {
+            "Epal": 3,
+            "Pisang": 2,
+            "Mangga": 1
+          },
+          "key": "1 gambar buah = 1 pilihan"
+        }
+      },
+      {
+        "ask": "Baris Biru tiada gambar. Berapa pilihan untuk biru?",
+        "choices": [
+          "2",
+          "1",
+          "0"
+        ],
+        "answer": "0",
+        "hint": "Tiada gambar bererti tiada pilihan.",
+        "why": "Tiada pilihan untuk biru, jadi bilangannya sifar.",
+        "visual": {
+          "kind": "pictograph",
+          "groups": {
+            "Merah": 2,
+            "Biru": 0,
+            "Hijau": 2
+          },
+          "key": "1 gambar bendera = 1 pilihan"
+        }
+      }
+    ],
+    "bonus": [
+      {
+        "ask": "Warna mana mendapat bilangan pilihan yang sama?",
+        "choices": [
+          "Merah dan hijau",
+          "Biru dan hijau",
+          "Merah dan biru"
+        ],
+        "answer": "Merah dan hijau",
+        "hint": "Cari dua baris yang sama banyak gambar.",
+        "why": "Merah dan hijau masing-masing ada dua gambar.",
+        "visual": {
+          "kind": "pictograph",
+          "groups": {
+            "Merah": 2,
+            "Biru": 0,
+            "Hijau": 2
+          },
+          "key": "1 gambar bendera = 1 pilihan"
+        }
+      },
+      {
+        "ask": "Berapa gambar perlu ditambah supaya pilihan mangga sama banyak dengan pisang?",
+        "choices": [
+          "2",
+          "1",
+          "3"
+        ],
+        "answer": "1",
+        "hint": "Mangga ada satu. Pisang ada dua.",
+        "why": "Tambah satu pada satu supaya menjadi dua.",
+        "visual": {
+          "kind": "pictograph",
+          "groups": {
+            "Epal": 3,
+            "Pisang": 2,
+            "Mangga": 1
+          },
+          "key": "1 gambar buah = 1 pilihan"
+        }
+      },
+      {
+        "ask": "Berapa gambar epal dan pisang jika digabungkan?",
+        "choices": [
+          "4",
+          "6",
+          "5"
+        ],
+        "answer": "5",
+        "hint": "Kira tiga gambar epal dan sambung kira dua gambar pisang.",
+        "why": "Tiga tambah dua sama dengan lima.",
+        "visual": {
+          "kind": "pictograph",
+          "groups": {
+            "Epal": 3,
+            "Pisang": 2,
+            "Mangga": 1
+          },
+          "key": "1 gambar buah = 1 pilihan"
+        }
+      },
+      {
+        "ask": "Jika seorang lagi memilih hijau, berapa gambar perlu ada pada baris Hijau?",
+        "choices": [
+          "3",
+          "2",
+          "1"
+        ],
+        "answer": "3",
+        "hint": "Tambah satu gambar pada dua gambar hijau.",
+        "why": "Dua tambah satu sama dengan tiga.",
+        "visual": {
+          "kind": "pictograph",
+          "groups": {
+            "Merah": 2,
+            "Biru": 0,
+            "Hijau": 2
+          },
+          "key": "1 gambar bendera = 1 pilihan"
+        }
+      },
+      {
+        "ask": "Satu gambar untuk satu pilihan. Jika pisang ada dua pilihan, baris manakah betul?",
+        "choices": [
+          "1 gambar pisang",
+          "2 gambar pisang",
+          "3 gambar pisang"
+        ],
+        "answer": "2 gambar pisang",
+        "hint": "Letak satu gambar bagi setiap pilihan.",
+        "why": "Dua pilihan memerlukan dua gambar pisang.",
+        "visual": {
+          "kind": "pictograph",
+          "groups": {
+            "Epal": 3,
+            "Pisang": 2,
+            "Mangga": 1
+          },
+          "key": "1 gambar buah = 1 pilihan"
+        }
+      }
+    ],
+    "closing": {
+      "title": "Papan Piktograf Siap!",
+      "text": "Hebat, {nama}! Kamu baca petunjuk dan kira gambar pada setiap baris. Rakan-rakan Suku nampak epal paling banyak dipilih dan mangga paling sedikit.",
+      "skill": "Membaca petunjuk dan membandingkan bilangan dalam piktograf.",
+      "artPrompt": "Lokasi dan watak sama; papan siap mendominasi tengah, tiga baris dengan ikon saiz sama: Epal tepat 3, Pisang tepat 2, Mangga tepat 1. Ruang bawah untuk label editorial 1 gambar buah = 1 pilihan. Suku menunjuk ke papan, bukan menutup ikon."
+    }
+  },
+  {
+    "id": "bab8-selesaikan",
+    "title": "Selesaikan",
+    "sp": [
+      "8.3.1"
+    ],
+    "objective": "Menyelesaikan masalah harian mudah dengan membaca, membandingkan dan menggabungkan maklumat pada piktograf.",
+    "opening": {
+      "title": "Hari Permainan di Padang",
+      "text": "Suku mahu susun tiga stesen permainan di padang. Setiap murid memilih layangan, bola atau gasing. Adam sudah mencatat pilihan pada piktograf. Aina mahu tentukan stesen mana yang perlu dibuka dahulu.",
+      "task": "Baca piktograf dan bantu Aina pilih stesen yang mendapat pilihan paling banyak.",
+      "artPrompt": "3D realistik mesra Tahun 1: padang Sabah, Suku dan dua murid di sisi papan piktograf. Tiga stesen kosong dengan satu layangan, satu bola dan satu gasing sebagai penanda, bukan kiraan; piktograf berasingan untuk dibina di atas papan."
+    },
+    "teroka": [
+      {
+        "title": "Pilih stesen dahulu",
+        "say": "Baca petunjuk. Satu gambar mewakili satu murid. Empat murid memilih layangan, tiga memilih bola dan dua memilih gasing. Layangan paling banyak.",
+        "visual": {
+          "kind": "pictograph",
+          "groups": {
+            "Layangan": 4,
+            "Bola": 3,
+            "Gasing": 2
+          },
+          "key": "1 gambar = 1 pilihan murid"
+        }
+      },
+      {
+        "title": "Berapa lebihnya?",
+        "say": "Padankan gambar gasing dengan gambar layangan, satu demi satu. Dua gambar layangan tidak ada pasangan. Layangan ada dua pilihan lebih.",
+        "visual": {
+          "kind": "one-to-one",
+          "left": {
+            "label": "Layangan",
+            "count": 4
+          },
+          "right": {
+            "label": "Gasing",
+            "count": 2
+          }
+        }
+      },
+      {
+        "title": "Gabungkan dua kumpulan",
+        "say": "Tiga murid memilih bola dan dua memilih gasing. Kira tiga gambar bola, kemudian sambung kira: empat, lima.",
+        "visual": {
+          "kind": "pictograph",
+          "groups": {
+            "Layangan": 4,
+            "Bola": 3,
+            "Gasing": 2
+          },
+          "key": "1 gambar = 1 pilihan murid"
+        }
+      },
+      {
+        "title": "Semak keputusan",
+        "say": "Tepat dua murid memilih gasing. Jika Suku ada dua set, setiap murid dapat satu set.",
+        "visual": {
+          "kind": "one-to-one",
+          "left": {
+            "label": "Murid yang pilih gasing",
+            "count": 2
+          },
+          "right": {
+            "label": "Set gasing",
+            "count": 2
+          }
+        }
+      }
+    ],
+    "cuba": [
+      {
+        "prompt": "Sentuh baris permainan yang paling ramai memilihnya.",
+        "items": [
+          "Layangan: 4 gambar",
+          "Bola: 3 gambar",
+          "Gasing: 2 gambar"
+        ],
+        "answer": "Layangan: 4 gambar",
+        "hint": "Bandingkan tiga baris.",
+        "feedback": "Betul! Layangan dapat pilihan paling banyak."
+      },
+      {
+        "prompt": "Sentuh setiap gambar bola dan gasing untuk mengira jumlah murid.",
+        "items": [
+          "bola 1",
+          "bola 2",
+          "bola 3",
+          "gasing 1",
+          "gasing 2"
+        ],
+        "answer": "5 murid",
+        "hint": "Sambung kira selepas tiga. Jangan mula semula pada satu.",
+        "feedback": "Lima murid semuanya."
+      },
+      {
+        "prompt": "Sentuh satu gambar gasing, kemudian satu gambar layangan untuk membuat pasangan. Ulang sekali lagi. Selepas itu, sentuh gambar layangan yang belum berpasangan.",
+        "items": [
+          "layangan 1",
+          "layangan 2",
+          "layangan 3",
+          "layangan 4",
+          "gasing 1",
+          "gasing 2"
+        ],
+        "answer": "2 pilihan lebih",
+        "hint": "Pasangkan dua gambar gasing dengan dua gambar layangan dahulu.",
+        "feedback": "Dua gambar layangan masih tidak berpasangan."
+      }
+    ],
+    "ingat": [
+      {
+        "front": "Bagaimana mencari jumlah dua kumpulan?",
+        "back": "Kira kumpulan pertama, kemudian sambung kira kumpulan kedua."
+      },
+      {
+        "front": "Apa maksud beza bilangan dua kumpulan?",
+        "back": "Selepas dipadankan satu demi satu, kira yang tidak berpasangan dalam kumpulan lebih besar."
+      },
+      {
+        "front": "Apa perlu dibaca sebelum menggunakan piktograf?",
+        "back": "Baca petunjuk, kemudian baca label baris yang berkaitan."
+      }
+    ],
+    "core": [
+      {
+        "ask": "Rakan mahu jalankan permainan paling digemari. Pilih permainan mana?",
+        "choices": [
+          "Bola",
+          "Layangan",
+          "Gasing"
+        ],
+        "answer": "Layangan",
+        "hint": "Cari baris dengan bilangan pilihan terbesar.",
+        "why": "Layangan ada empat pilihan, paling banyak.",
+        "visual": {
+          "kind": "pictograph",
+          "groups": {
+            "Layangan": 4,
+            "Bola": 3,
+            "Gasing": 2
+          },
+          "key": "1 gambar = 1 pilihan murid"
+        }
+      },
+      {
+        "ask": "Berapa murid memilih bola dan gasing semuanya?",
+        "choices": [
+          "5",
+          "4",
+          "7"
+        ],
+        "answer": "5",
+        "hint": "Gabungkan tiga pilihan bola dengan dua pilihan gasing.",
+        "why": "Tiga tambah dua sama dengan lima.",
+        "visual": {
+          "kind": "pictograph",
+          "groups": {
+            "Layangan": 4,
+            "Bola": 3,
+            "Gasing": 2
+          },
+          "key": "1 gambar = 1 pilihan murid"
+        }
+      },
+      {
+        "ask": "Berapa lebihnya pilihan layangan daripada gasing?",
+        "choices": [
+          "1",
+          "3",
+          "2"
+        ],
+        "answer": "2",
+        "hint": "Padankan dua gambar gasing dengan dua gambar layangan. Kira yang tidak berpasangan.",
+        "why": "Empat tolak dua sama dengan dua.",
+        "visual": {
+          "kind": "pictograph",
+          "groups": {
+            "Layangan": 4,
+            "Bola": 3,
+            "Gasing": 2
+          },
+          "key": "1 gambar = 1 pilihan murid"
+        }
+      },
+      {
+        "ask": "Satu murid lagi memilih bola. Permainan manakah kini sama banyak pilihan dengan bola?",
+        "choices": [
+          "Gasing",
+          "Layangan",
+          "Tiada"
+        ],
+        "answer": "Layangan",
+        "hint": "Bola ada tiga. Tambah satu.",
+        "why": "Bola menjadi empat, sama banyak dengan layangan.",
+        "visual": {
+          "kind": "pictograph",
+          "groups": {
+            "Layangan": 4,
+            "Bola": 3,
+            "Gasing": 2
+          },
+          "key": "1 gambar = 1 pilihan murid"
+        }
+      },
+      {
+        "ask": "Suku ada 2 set gasing untuk stesen. Cukupkah jika setiap murid yang memilih gasing mendapat 1 set?",
+        "choices": [
+          "Cukup, tiada baki",
+          "Tidak, kurang satu",
+          "Cukup, berbaki satu"
+        ],
+        "answer": "Cukup, tiada baki",
+        "hint": "Padankan dua set dengan bilangan murid yang memilih gasing.",
+        "why": "Dua set untuk dua murid cukup tepat.",
+        "visual": {
+          "kind": "pictograph",
+          "groups": {
+            "Layangan": 4,
+            "Bola": 3,
+            "Gasing": 2
+          },
+          "key": "1 gambar = 1 pilihan murid"
+        }
+      }
+    ],
+    "bonus": [
+      {
+        "ask": "Yang manakah benar tentang pilihan aktiviti ini?",
+        "choices": [
+          "Cerita kurang daripada nyanyian",
+          "Lukisan dan cerita sama banyak",
+          "Nyanyian paling banyak"
+        ],
+        "answer": "Lukisan dan cerita sama banyak",
+        "hint": "Bandingkan baris Lukisan dan Cerita.",
+        "why": "Kedua-duanya ada tiga pilihan.",
+        "visual": {
+          "kind": "pictograph",
+          "groups": {
+            "Lukisan": 3,
+            "Cerita": 3,
+            "Nyanyian": 2
+          },
+          "key": "1 gambar = 1 pilihan murid"
+        }
+      },
+      {
+        "ask": "Berapa murid memilih lukisan, cerita atau nyanyian semuanya?",
+        "choices": [
+          "7",
+          "6",
+          "8"
+        ],
+        "answer": "8",
+        "hint": "Gabungkan tiga, tiga dan dua pilihan.",
+        "why": "Tiga tambah tiga menjadi enam. Enam tambah dua menjadi lapan.",
+        "visual": {
+          "kind": "pictograph",
+          "groups": {
+            "Lukisan": 3,
+            "Cerita": 3,
+            "Nyanyian": 2
+          },
+          "key": "1 gambar = 1 pilihan murid"
+        }
+      },
+      {
+        "ask": "Satu murid bertukar pilihan daripada cerita kepada nyanyian. Berapa pilihan nyanyian sekarang?",
+        "choices": [
+          "3",
+          "2",
+          "4"
+        ],
+        "answer": "3",
+        "hint": "Tambah satu pilihan pada baris Nyanyian.",
+        "why": "Dua tambah satu sama dengan tiga. Baris Cerita pula kehilangan satu pilihan.",
+        "visual": {
+          "kind": "pictograph",
+          "groups": {
+            "Lukisan": 3,
+            "Cerita": 3,
+            "Nyanyian": 2
+          },
+          "key": "1 gambar = 1 pilihan murid"
+        }
+      },
+      {
+        "ask": "Selepas satu murid bertukar daripada cerita kepada nyanyian, adakah jumlah pilihan berubah?",
+        "choices": [
+          "Ya, bertambah satu",
+          "Tidak, jumlahnya sama",
+          "Ya, berkurang satu"
+        ],
+        "answer": "Tidak, jumlahnya sama",
+        "hint": "Murid yang sama hanya bertukar baris.",
+        "why": "Satu pilihan keluar dari Cerita dan masuk ke Nyanyian. Jumlah kekal lapan.",
+        "visual": {
+          "kind": "pictograph",
+          "groups": {
+            "Lukisan": 3,
+            "Cerita": 3,
+            "Nyanyian": 2
+          },
+          "key": "1 gambar = 1 pilihan murid"
+        }
+      },
+      {
+        "ask": "Suku sediakan tiga buku cerita dan tiga set lukisan, satu untuk setiap murid dalam dua kumpulan itu. Berapa set dan buku semuanya diperlukan?",
+        "choices": [
+          "5",
+          "6",
+          "8"
+        ],
+        "answer": "6",
+        "hint": "Kira tiga buku dan tiga set. Murid nyanyian tidak termasuk.",
+        "why": "Tiga buku dan tiga set menjadikan enam barang.",
+        "visual": {
+          "kind": "pictograph",
+          "groups": {
+            "Lukisan": 3,
+            "Cerita": 3,
+            "Nyanyian": 2
+          },
+          "key": "1 gambar = 1 pilihan murid"
+        }
+      }
+    ],
+    "closing": {
+      "title": "Stesen Permainan Sedia!",
+      "text": "Syabas, {nama}! Kamu guna piktograf untuk pilih stesen layangan dahulu. Kamu juga tahu dua set gasing cukup untuk dua murid. Terima kasih membantu Suku bersedia!",
+      "skill": "Menggunakan data untuk membuat keputusan serta mencari jumlah dan beza.",
+      "artPrompt": "Padang dan watak yang sama; Aina membuka stesen layangan, Suku menyerahkan tepat dua set gasing kepada dua murid, Adam membawa papan keputusan di sisi. Susun supaya papan dan set gasing tidak bercampur dengan penanda stesen."
+    }
+  }
+]
