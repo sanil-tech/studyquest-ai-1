@@ -33,7 +33,7 @@
       },
       {
         "title": "Satu buah, satu tanda",
-        "say": "Sentuh satu mangga. Suku letak satu tanda pada baris Mangga. Ulang sampai semua mangga dicatat.",
+        "say": "Sentuh satu mangga. Suku letak satu garis pada baris Mangga. Garis ini dipanggil tanda gundalan. Sentuh mangga seterusnya hingga semuanya dicatat.",
         "visual": {
           "kind": "tally",
           "category": "Mangga",
@@ -106,7 +106,7 @@
     ],
     "core": [
       {
-        "ask": "Sentuh semua botol.",
+        "ask": "Kad mana menunjukkan semua botol?",
         "choices": [
           "Botol A dan C",
           "Tin B sahaja",
@@ -269,7 +269,7 @@
   },
   {
     "id": "bab8-piktograf",
-    "title": "Piktograf",
+    "title": "Kenali Piktograf",
     "sp": [
       "8.2.1"
     ],
@@ -601,18 +601,18 @@
     "objective": "Menyelesaikan masalah harian mudah dengan membaca, membandingkan dan menggabungkan maklumat pada piktograf.",
     "opening": {
       "title": "Hari Permainan di Padang",
-      "text": "Suku mahu susun tiga stesen permainan di padang. Setiap murid memilih layangan, bola atau gasing. Adam sudah mencatat pilihan pada piktograf. Aina mahu tentukan stesen mana yang perlu dibuka dahulu.",
+      "text": "Suku mahu sediakan tiga stesen permainan di padang. Setiap murid memilih layang-layang, bola atau gasing. Adam sudah mencatat pilihan pada piktograf. Aina mahu tentukan stesen mana yang perlu dibuka dahulu.",
       "task": "Baca piktograf dan bantu Aina pilih stesen yang mendapat pilihan paling banyak.",
-      "artPrompt": "3D realistik mesra Tahun 1: padang Sabah, Suku dan dua murid di sisi papan piktograf. Tiga stesen kosong dengan satu layangan, satu bola dan satu gasing sebagai penanda, bukan kiraan; piktograf berasingan untuk dibina di atas papan."
+      "artPrompt": "3D realistik mesra Tahun 1: padang Sabah, Suku dan dua murid di sisi papan piktograf. Tiga stesen kosong dengan satu layang-layang, satu bola dan satu gasing sebagai penanda, bukan kiraan; piktograf berasingan untuk dibina di atas papan."
     },
     "teroka": [
       {
         "title": "Pilih stesen dahulu",
-        "say": "Baca petunjuk. Satu gambar mewakili satu murid. Empat murid memilih layangan, tiga memilih bola dan dua memilih gasing. Layangan paling banyak.",
+        "say": "Baca petunjuk. Satu gambar mewakili satu murid. Empat murid memilih layang-layang, tiga memilih bola dan dua memilih gasing. Layang-layang paling banyak.",
         "visual": {
           "kind": "pictograph",
           "groups": {
-            "Layangan": 4,
+            "Layang-layang": 4,
             "Bola": 3,
             "Gasing": 2
           },
@@ -621,11 +621,11 @@
       },
       {
         "title": "Berapa lebihnya?",
-        "say": "Padankan gambar gasing dengan gambar layangan, satu demi satu. Dua gambar layangan tidak ada pasangan. Layangan ada dua pilihan lebih.",
+        "say": "Padankan gambar gasing dengan gambar layang-layang, satu demi satu. Dua gambar layang-layang tidak ada pasangan. Layang-layang ada dua pilihan lebih.",
         "visual": {
           "kind": "one-to-one",
           "left": {
-            "label": "Layangan",
+            "label": "Layang-layang",
             "count": 4
           },
           "right": {
@@ -640,7 +640,7 @@
         "visual": {
           "kind": "pictograph",
           "groups": {
-            "Layangan": 4,
+            "Layang-layang": 4,
             "Bola": 3,
             "Gasing": 2
           },
@@ -665,15 +665,15 @@
     ],
     "cuba": [
       {
-        "prompt": "Sentuh baris permainan yang paling ramai memilihnya.",
+        "prompt": "Sentuh baris permainan yang paling ramai murid pilih.",
         "items": [
-          "Layangan: 4 gambar",
+          "Layang-layang: 4 gambar",
           "Bola: 3 gambar",
           "Gasing: 2 gambar"
         ],
-        "answer": "Layangan: 4 gambar",
+        "answer": "Layang-layang: 4 gambar",
         "hint": "Bandingkan tiga baris.",
-        "feedback": "Betul! Layangan dapat pilihan paling banyak."
+        "feedback": "Betul! Layang-layang dapat pilihan paling banyak."
       },
       {
         "prompt": "Sentuh setiap gambar bola dan gasing untuk mengira jumlah murid.",
@@ -689,18 +689,18 @@
         "feedback": "Lima murid semuanya."
       },
       {
-        "prompt": "Sentuh satu gambar gasing, kemudian satu gambar layangan untuk membuat pasangan. Ulang sekali lagi. Selepas itu, sentuh gambar layangan yang belum berpasangan.",
+        "prompt": "Sentuh satu gambar gasing, kemudian satu gambar layang-layang untuk membuat pasangan. Ulang sekali lagi. Selepas itu, sentuh gambar layang-layang yang belum berpasangan.",
         "items": [
-          "layangan 1",
-          "layangan 2",
-          "layangan 3",
-          "layangan 4",
+          "layang-layang 1",
+          "layang-layang 2",
+          "layang-layang 3",
+          "layang-layang 4",
           "gasing 1",
           "gasing 2"
         ],
         "answer": "2 pilihan lebih",
-        "hint": "Pasangkan dua gambar gasing dengan dua gambar layangan dahulu.",
-        "feedback": "Dua gambar layangan masih tidak berpasangan."
+        "hint": "Pasangkan dua gambar gasing dengan dua gambar layang-layang dahulu.",
+        "feedback": "Dua gambar layang-layang masih tidak berpasangan."
       }
     ],
     "ingat": [
@@ -722,16 +722,16 @@
         "ask": "Rakan mahu jalankan permainan paling digemari. Pilih permainan mana?",
         "choices": [
           "Bola",
-          "Layangan",
+          "Layang-layang",
           "Gasing"
         ],
-        "answer": "Layangan",
+        "answer": "Layang-layang",
         "hint": "Cari baris dengan bilangan pilihan terbesar.",
-        "why": "Layangan ada empat pilihan, paling banyak.",
+        "why": "Layang-layang ada empat pilihan, paling banyak.",
         "visual": {
           "kind": "pictograph",
           "groups": {
-            "Layangan": 4,
+            "Layang-layang": 4,
             "Bola": 3,
             "Gasing": 2
           },
@@ -751,7 +751,7 @@
         "visual": {
           "kind": "pictograph",
           "groups": {
-            "Layangan": 4,
+            "Layang-layang": 4,
             "Bola": 3,
             "Gasing": 2
           },
@@ -759,19 +759,19 @@
         }
       },
       {
-        "ask": "Berapa lebihnya pilihan layangan daripada gasing?",
+        "ask": "Berapa lebihnya pilihan layang-layang daripada gasing?",
         "choices": [
           "1",
           "3",
           "2"
         ],
         "answer": "2",
-        "hint": "Padankan dua gambar gasing dengan dua gambar layangan. Kira yang tidak berpasangan.",
+        "hint": "Padankan dua gambar gasing dengan dua gambar layang-layang. Kira yang tidak berpasangan.",
         "why": "Empat tolak dua sama dengan dua.",
         "visual": {
           "kind": "pictograph",
           "groups": {
-            "Layangan": 4,
+            "Layang-layang": 4,
             "Bola": 3,
             "Gasing": 2
           },
@@ -782,16 +782,16 @@
         "ask": "Satu murid lagi memilih bola. Permainan manakah kini sama banyak pilihan dengan bola?",
         "choices": [
           "Gasing",
-          "Layangan",
+          "Layang-layang",
           "Tiada"
         ],
-        "answer": "Layangan",
+        "answer": "Layang-layang",
         "hint": "Bola ada tiga. Tambah satu.",
-        "why": "Bola menjadi empat, sama banyak dengan layangan.",
+        "why": "Bola menjadi empat, sama banyak dengan layang-layang.",
         "visual": {
           "kind": "pictograph",
           "groups": {
-            "Layangan": 4,
+            "Layang-layang": 4,
             "Bola": 3,
             "Gasing": 2
           },
@@ -811,7 +811,7 @@
         "visual": {
           "kind": "pictograph",
           "groups": {
-            "Layangan": 4,
+            "Layang-layang": 4,
             "Bola": 3,
             "Gasing": 2
           },
@@ -923,9 +923,9 @@
     ],
     "closing": {
       "title": "Stesen Permainan Sedia!",
-      "text": "Syabas, {nama}! Kamu guna piktograf untuk pilih stesen layangan dahulu. Kamu juga tahu dua set gasing cukup untuk dua murid. Terima kasih membantu Suku bersedia!",
+      "text": "Syabas, {nama}! Kamu guna piktograf untuk pilih stesen layang-layang dahulu. Kamu juga tahu dua set gasing cukup untuk dua murid. Terima kasih membantu Suku bersedia!",
       "skill": "Menggunakan data untuk membuat keputusan serta mencari jumlah dan beza.",
-      "artPrompt": "Padang dan watak yang sama; Aina membuka stesen layangan, Suku menyerahkan tepat dua set gasing kepada dua murid, Adam membawa papan keputusan di sisi. Susun supaya papan dan set gasing tidak bercampur dengan penanda stesen."
+      "artPrompt": "Padang dan watak yang sama; Aina membuka stesen layang-layang, Suku menyerahkan tepat dua set gasing kepada dua murid, Adam membawa papan keputusan di sisi. Susun supaya papan dan set gasing tidak bercampur dengan penanda stesen."
     }
   }
 ]
