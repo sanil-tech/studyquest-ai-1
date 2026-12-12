@@ -1,0 +1,2418 @@
+[
+  {
+    "id": "kenali-bentuk-3d",
+    "title": "Bentuk 3D",
+    "sp": [
+      "7.1.1"
+    ],
+    "objective": "Menamakan kubus, kuboid, silinder, kon, sfera dan piramid bertapak segi empat sama.",
+    "opening": {
+      "title": "Kotak alat Pameran Bentuk",
+      "text": "Aina dan Adam membawa enam objek ke Pondok Bentuk. Kad nama mereka tercampur.",
+      "task": "Padankan setiap objek dengan nama bentuknya.",
+      "artPrompt": "Ilustrasi cerita 3D realistik mesra murid Tahun 1 Malaysia, cahaya lembut, pulau tropika Sabah, format 2:1; objek utama mudah dilihat tanpa teks AI. Enam model mudah: dadu, kotak kasut, tin, kon trafik tanpa tapak tambahan, bola dan piramid dengan tapak empat segi sama."
+    },
+    "teroka": [
+      {
+        "title": "Kubus dan kuboid",
+        "say": "Pusing dadu dan kotak kasut. Dadu menyerupai kubus. Kotak kasut menyerupai kuboid.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Dadu dan kotak kasut"
+        }
+      },
+      {
+        "title": "Silinder dan kon",
+        "say": "Lihat tin dan kon. Tin menyerupai silinder. Kon ini tirus ke satu hujung.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Tin dan kon geometri"
+        }
+      },
+      {
+        "title": "Sfera dan piramid",
+        "say": "Bola menyerupai sfera. Piramid ini ada tapak segi empat sama. Mari pusing dan lihat tapaknya.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Bola dan piramid bertapak segi empat sama"
+        }
+      }
+    ],
+    "cuba": [
+      {
+        "prompt": "Dadu berbentuk apa?",
+        "items": [
+          "Kubus",
+          "Kuboid",
+          "Kon"
+        ],
+        "answer": "Kubus",
+        "hint": "Lihat muka dadu yang berbentuk segi empat sama.",
+        "feedback": "Jawapannya kubus. Lihat muka dadu yang berbentuk segi empat sama."
+      },
+      {
+        "prompt": "Tin ini berbentuk apa?",
+        "items": [
+          "Sfera",
+          "Silinder",
+          "Kon"
+        ],
+        "answer": "Silinder",
+        "hint": "Perhatikan bentuk tin dan kedua-dua hujungnya.",
+        "feedback": "Jawapannya silinder. Perhatikan bentuk tin dan kedua-dua hujungnya."
+      },
+      {
+        "prompt": "Apakah nama bentuk yang tapaknya segi empat sama dan muka tepinya segi tiga?",
+        "items": [
+          "Kon",
+          "Kuboid",
+          "Piramid tapak segi empat sama"
+        ],
+        "answer": "Piramid tapak segi empat sama",
+        "hint": "Perhatikan tapak dan muka tepinya.",
+        "feedback": "Jawapannya piramid tapak segi empat sama. Perhatikan tapak dan muka tepinya."
+      },
+      {
+        "prompt": [
+          "Sentuh model bola. Pusing. Kemudian sentuh nama bentuknya.",
+          [
+            "Sfera",
+            "Silinder",
+            "Kubus"
+          ],
+          "Sfera",
+          "Lihat bentuk dari semua arah.",
+          "Betul, bola ini berbentuk sfera."
+        ]
+      }
+    ],
+    "ingat": [
+      {
+        "front": "Bentuk dadu?",
+        "back": "Kubus."
+      },
+      {
+        "front": "Bentuk kotak kasut?",
+        "back": "Kuboid."
+      },
+      {
+        "front": "Bentuk tin?",
+        "back": "Silinder."
+      },
+      {
+        "front": "Bentuk topi pesta yang tirus?",
+        "back": "Kon."
+      },
+      {
+        "front": "Bentuk bola?",
+        "back": "Sfera."
+      },
+      {
+        "front": "Tapak persegi dan muka tepi segi tiga. Bentuk apa?",
+        "back": "Piramid tapak segi empat sama."
+      }
+    ],
+    "core": [
+      {
+        "ask": "Dadu berbentuk apa?",
+        "choices": [
+          "Kubus",
+          "Kuboid",
+          "Kon"
+        ],
+        "answer": "Kubus",
+        "hint": "Lihat muka dadu yang berbentuk segi empat sama.",
+        "why": "Jawapannya kubus. Lihat muka dadu yang berbentuk segi empat sama.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Dadu geometri"
+        }
+      },
+      {
+        "ask": "Apakah bentuk kotak kasut ini?",
+        "choices": [
+          "Kubus",
+          "Silinder",
+          "Kuboid"
+        ],
+        "answer": "Kuboid",
+        "hint": "Lihat kotak yang memanjang.",
+        "why": "Jawapannya kuboid. Lihat kotak yang memanjang.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Kotak kasut memanjang"
+        }
+      },
+      {
+        "ask": "Tin ini berbentuk apa?",
+        "choices": [
+          "Sfera",
+          "Silinder",
+          "Kon"
+        ],
+        "answer": "Silinder",
+        "hint": "Perhatikan bentuk tin dan kedua-dua hujungnya.",
+        "why": "Jawapannya silinder. Perhatikan bentuk tin dan kedua-dua hujungnya.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Tin lurus tanpa rim menonjol"
+        }
+      },
+      {
+        "ask": "Apakah bentuk bola ini?",
+        "choices": [
+          "Sfera",
+          "Silinder",
+          "Piramid tapak segi empat sama"
+        ],
+        "answer": "Sfera",
+        "hint": "Lihat bentuk bola dari semua arah.",
+        "why": "Jawapannya sfera. Lihat bentuk bola dari semua arah.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Bola polos"
+        }
+      },
+      {
+        "ask": "Apakah nama bentuk yang tapaknya segi empat sama dan muka tepinya segi tiga?",
+        "choices": [
+          "Kon",
+          "Kuboid",
+          "Piramid tapak segi empat sama"
+        ],
+        "answer": "Piramid tapak segi empat sama",
+        "hint": "Perhatikan tapak dan muka tepinya.",
+        "why": "Jawapannya piramid tapak segi empat sama. Perhatikan tapak dan muka tepinya.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Piramid 3D dipusing; tapak segi empat sama diasingkan sebagai inset"
+        }
+      }
+    ],
+    "bonus": [
+      {
+        "ask": "Kon mainan ini berbentuk apa?",
+        "choices": [
+          "Sfera",
+          "Silinder",
+          "Kon"
+        ],
+        "answer": "Kon",
+        "hint": "Lihat hujung yang tirus dan tapak bulat.",
+        "why": "Jawapannya kon. Lihat hujung yang tirus dan tapak bulat.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Kon geometri berwarna hijau"
+        }
+      },
+      {
+        "ask": "Bentuk apakah model batang kapur ini?",
+        "choices": [
+          "Kon",
+          "Silinder",
+          "Kuboid"
+        ],
+        "answer": "Silinder",
+        "hint": "Lihat kedua-dua hujung batang.",
+        "why": "Jawapannya silinder. Lihat kedua-dua hujung batang.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Model batang kapur ideal silinder"
+        }
+      },
+      {
+        "ask": "Apakah bentuk manik bulat tanpa lubang ini?",
+        "choices": [
+          "Sfera",
+          "Bulatan",
+          "Kon"
+        ],
+        "answer": "Sfera",
+        "hint": "Fikir sama ada objek itu mempunyai ruang atau hanya gambar rata.",
+        "why": "Jawapannya sfera. Fikir sama ada objek itu mempunyai ruang atau hanya gambar rata.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Manik sfera polos dengan bayang lembut"
+        }
+      },
+      {
+        "ask": "Dadu ini dipusing. Apakah bentuknya sekarang?",
+        "choices": [
+          "Kuboid",
+          "Sfera",
+          "Kubus"
+        ],
+        "answer": "Kubus",
+        "hint": "Lihat sama ada bentuk muka berubah apabila dipusing.",
+        "why": "Jawapannya kubus. Lihat sama ada bentuk muka berubah apabila dipusing.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Dua sudut pandangan dadu yang sama"
+        }
+      },
+      {
+        "ask": "Hadiah manakah berbentuk kuboid seperti kotak kasut?",
+        "choices": [
+          "Bola",
+          "Kotak pensel panjang",
+          "Tin"
+        ],
+        "answer": "Kotak pensel panjang",
+        "hint": "Cari objek memanjang dengan permukaan rata seperti kotak kasut.",
+        "why": "Jawapannya kotak pensel panjang. Cari objek memanjang dengan permukaan rata seperti kotak kasut.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Kotak pensel segi empat memanjang, bola dan tin"
+        }
+      }
+    ],
+    "closing": {
+      "title": "Misi Berjaya",
+      "text": "Syabas! Suku, Aina dan Adam meletakkan enam objek pada dulang pameran yang betul.",
+      "skill": "Menamakan kubus, kuboid, silinder, kon, sfera dan piramid bertapak segi empat sama.",
+      "artPrompt": "Babak penutup menyambung gambar pembukaan, watak dan rupa objek kekal, format 2:1, tanpa teks AI. Enam model mudah: dadu, kotak kasut, tin, kon trafik tanpa tapak tambahan, bola dan piramid dengan tapak empat segi sama. Perubahan selepas misi: Suku, Aina dan Adam meletakkan enam objek pada dulang pameran yang betul."
+    }
+  },
+  {
+    "id": "ciri-bentuk-3d",
+    "title": "Kenali Bentuk 3D",
+    "sp": [
+      "7.1.2"
+    ],
+    "objective": "Membezakan permukaan rata, permukaan melengkung, sisi dan bucu pada bentuk tiga dimensi.",
+    "opening": {
+      "title": "Jejak Jari Suku",
+      "text": "Pada meja pameran, Suku meletakkan model kubus, kon dan bola. Adam mahu tahu bahagian yang boleh disentuh.",
+      "task": "Cari dan tunjuk permukaan, sisi dan bucu.",
+      "artPrompt": "Ilustrasi cerita 3D realistik mesra murid Tahun 1 Malaysia, cahaya lembut, pulau tropika Sabah, format 2:1; objek utama mudah dilihat tanpa teks AI. Suku menunjukkan kubus, kon dan sfera pada meja kayu; setiap model tanpa corak yang menyerupai label."
+    },
+    "teroka": [
+      {
+        "title": "Permukaan rata dan melengkung",
+        "say": "Bahagian leper pada kubus ialah permukaan rata. Bahagian di sekeliling bola melengkung.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Kubus dan sfera; sorot satu permukaan setiap kali"
+        }
+      },
+      {
+        "title": "Sisi",
+        "say": "Jejak garisan tempat dua permukaan rata kubus bertemu. Inilah sisi kubus.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Kubus; sorot satu sisi, bukan muka"
+        }
+      },
+      {
+        "title": "Bucu",
+        "say": "Sentuh hujung runcing kubus. Bahagian itu ialah bucu. Lihat juga bucu kon.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Kubus dan kon; sorot bucu satu demi satu"
+        }
+      },
+      {
+        "title": "Permukaan silinder",
+        "say": "Lihat atas dan bawah silinder. Kedua-duanya rata. Bahagian di sekeliling silinder melengkung.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Silinder dengan dua permukaan rata yang dapat dilihat melalui putaran"
+        }
+      }
+    ],
+    "cuba": [
+      {
+        "prompt": "Apakah nama bahagian leper yang disorot pada kubus?",
+        "items": [
+          "Sisi",
+          "Permukaan rata",
+          "Bucu"
+        ],
+        "answer": "Permukaan rata",
+        "hint": "Lihat sama ada kawasan yang ditunjuk luas atau hanya satu garisan.",
+        "feedback": "Jawapannya permukaan rata. Lihat sama ada kawasan yang ditunjuk luas atau hanya satu garisan."
+      },
+      {
+        "prompt": "Apakah bahagian yang disorot pada hujung kon?",
+        "items": [
+          "Sisi",
+          "Permukaan rata",
+          "Bucu"
+        ],
+        "answer": "Bucu",
+        "hint": "Lihat bahagian paling runcing.",
+        "feedback": "Jawapannya bucu. Lihat bahagian paling runcing."
+      },
+      {
+        "prompt": "Berapa permukaan rata pada silinder?",
+        "items": [
+          "2",
+          "1",
+          "3"
+        ],
+        "answer": "2",
+        "hint": "Kira bahagian atas dan bawah.",
+        "feedback": "Jawapannya 2. Kira bahagian atas dan bawah."
+      },
+      {
+        "prompt": [
+          "Sentuh penjuru kubus, bukan garisan di tepinya.",
+          [
+            "Penjuru kubus",
+            "Garisan tepi",
+            "Muka depan"
+          ],
+          "Penjuru kubus",
+          "Cari tempat tiga sisi kubus bertemu.",
+          "Itulah satu bucu kubus."
+        ]
+      }
+    ],
+    "ingat": [
+      {
+        "front": "Bahagian leper pada blok?",
+        "back": "Permukaan rata."
+      },
+      {
+        "front": "Bahagian luar bola?",
+        "back": "Permukaan melengkung."
+      },
+      {
+        "front": "Garisan tempat dua permukaan rata kubus bertemu?",
+        "back": "Sisi."
+      },
+      {
+        "front": "Penjuru kubus?",
+        "back": "Bucu."
+      },
+      {
+        "front": "Berapa permukaan rata pada silinder?",
+        "back": "Dua: satu di atas dan satu di bawah."
+      }
+    ],
+    "core": [
+      {
+        "ask": "Apakah nama bahagian leper yang disorot pada kubus?",
+        "choices": [
+          "Sisi",
+          "Permukaan rata",
+          "Bucu"
+        ],
+        "answer": "Permukaan rata",
+        "hint": "Lihat sama ada kawasan yang ditunjuk luas atau hanya satu garisan.",
+        "why": "Jawapannya permukaan rata. Lihat sama ada kawasan yang ditunjuk luas atau hanya satu garisan.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Satu muka kubus disorot"
+        }
+      },
+      {
+        "ask": "Apakah nama garisan tempat dua permukaan rata kubus bertemu?",
+        "choices": [
+          "Sisi",
+          "Bucu",
+          "Permukaan rata"
+        ],
+        "answer": "Sisi",
+        "hint": "Jejak garisan dengan jari.",
+        "why": "Jawapannya sisi. Jejak garisan dengan jari.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Satu sisi kubus disorot"
+        }
+      },
+      {
+        "ask": "Apakah bahagian yang disorot pada hujung kon?",
+        "choices": [
+          "Sisi",
+          "Permukaan rata",
+          "Bucu"
+        ],
+        "answer": "Bucu",
+        "hint": "Lihat bahagian paling runcing.",
+        "why": "Jawapannya bucu. Lihat bahagian paling runcing.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Hujung kon ditandakan satu titik"
+        }
+      },
+      {
+        "ask": "Bentuk manakah hanya mempunyai permukaan melengkung?",
+        "choices": [
+          "Silinder",
+          "Sfera",
+          "Kubus"
+        ],
+        "answer": "Sfera",
+        "hint": "Cari bentuk yang tiada bahagian leper.",
+        "why": "Jawapannya sfera. Cari bentuk yang tiada bahagian leper.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Ketiga-tiga bentuk 3D dipaparkan"
+        }
+      },
+      {
+        "ask": "Berapa permukaan rata pada silinder?",
+        "choices": [
+          "2",
+          "1",
+          "3"
+        ],
+        "answer": "2",
+        "hint": "Kira bahagian atas dan bawah.",
+        "why": "Jawapannya 2. Kira bahagian atas dan bawah.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Silinder dipusing untuk menunjukkan bahagian atas dan bawah"
+        }
+      }
+    ],
+    "bonus": [
+      {
+        "ask": "Bahagian manakah pada silinder yang melengkung?",
+        "choices": [
+          "Bahagian di sekeliling",
+          "Permukaan atas",
+          "Permukaan bawah"
+        ],
+        "answer": "Bahagian di sekeliling",
+        "hint": "Bezakan kawasan leper dengan kawasan yang membulat.",
+        "why": "Jawapannya bahagian di sekeliling. Bezakan kawasan leper dengan kawasan yang membulat.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Paparan silinder 3D; tiga zon neutral"
+        }
+      },
+      {
+        "ask": "Berapa bucu pada kubus ini?",
+        "choices": [
+          "6",
+          "4",
+          "8"
+        ],
+        "answer": "8",
+        "hint": "Kira empat di atas dan empat di bawah.",
+        "why": "Jawapannya 8. Kira empat di atas dan empat di bawah.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Kubus dalam dua pandangan dengan bucu belakang ditanda putus-putus"
+        }
+      },
+      {
+        "ask": "Berapa permukaan rata pada kubus?",
+        "choices": [
+          "8",
+          "6",
+          "4"
+        ],
+        "answer": "6",
+        "hint": "Kira atas, bawah, depan, belakang, kiri dan kanan.",
+        "why": "Jawapannya 6. Kira atas, bawah, depan, belakang, kiri dan kanan.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Kubus boleh dipusing; satu permukaan cerah setiap langkah"
+        }
+      },
+      {
+        "ask": "Bahagian manakah pada kon yang rata?",
+        "choices": [
+          "Tapak bulat",
+          "Hujung runcing",
+          "Bahagian di sekeliling"
+        ],
+        "answer": "Tapak bulat",
+        "hint": "Lihat kawasan yang boleh diletakkan rata di meja.",
+        "why": "Jawapannya tapak bulat. Lihat kawasan yang boleh diletakkan rata di meja.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Kon tanpa hiasan dengan pandangan tapak"
+        }
+      },
+      {
+        "ask": "Kubus manakah yang menandakan bucu, bukan sisi?",
+        "choices": [
+          "Kubus dengan satu garisan di tepi",
+          "Kubus dengan satu muka berwarna",
+          "Kubus dengan satu titik di penjuru"
+        ],
+        "answer": "Kubus dengan satu titik di penjuru",
+        "hint": "Cari tanda yang hanya menunjukkan satu titik.",
+        "why": "Jawapannya kubus dengan satu titik di penjuru. Cari tanda yang hanya menunjukkan satu titik.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Tiga kubus berlabel A, B dan C dengan tanda seperti pilihan"
+        }
+      }
+    ],
+    "closing": {
+      "title": "Misi Berjaya",
+      "text": "Syabas! Adam menunjukkan permukaan rata dan bucu pada kubus. Suku menunjukkan permukaan melengkung pada bola.",
+      "skill": "Membezakan permukaan rata, permukaan melengkung, sisi dan bucu pada bentuk tiga dimensi.",
+      "artPrompt": "Babak penutup menyambung gambar pembukaan, watak dan rupa objek kekal, format 2:1, tanpa teks AI. Suku menunjukkan kubus, kon dan sfera pada meja kayu; setiap model tanpa corak yang menyerupai label. Perubahan selepas misi: Adam menunjukkan permukaan rata dan bucu pada kubus. Suku menunjukkan permukaan melengkung pada bola."
+    }
+  },
+  {
+    "id": "pola-bentuk-3d",
+    "title": "Pola Bentuk 3D",
+    "sp": [
+      "7.1.3"
+    ],
+    "objective": "Mengenal unit yang berulang dan melengkapkan pola objek tiga dimensi.",
+    "opening": {
+      "title": "Laluan ke Pondok Bentuk",
+      "text": "Adam menyusun blok di tepi laluan. Sebahagian blok belum diletakkan dan corak perlu berulang.",
+      "task": "Sentuh blok yang melengkapkan ruang kosong.",
+      "artPrompt": "Ilustrasi cerita 3D realistik mesra murid Tahun 1 Malaysia, cahaya lembut, pulau tropika Sabah, format 2:1; objek utama mudah dilihat tanpa teks AI. Laluan taman dengan blok sebenar, jelas terpisah; dua barisan contoh tanpa ruang palsu."
+    },
+    "teroka": [
+      {
+        "title": "Cari kumpulan yang berulang",
+        "say": "Lihat kubus, silinder. Kemudian kubus, silinder lagi. Dua bentuk ini berulang.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Kubus, silinder, kubus, silinder; kurungan bagi setiap unit"
+        }
+      },
+      {
+        "title": "Dengar dan tunjuk",
+        "say": "Kon, kon, sfera. Ulang: kon, kon, sfera. Yang sama boleh muncul lebih daripada sekali dalam satu kumpulan.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Dua unit kon, kon, sfera"
+        }
+      },
+      {
+        "title": "Lengkapkan tempat kosong",
+        "say": "Sebut nama bentuk dari kiri. Cari tempat yang sama dalam kumpulan sebelumnya.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Kubus, kon, sfera, kubus, tempat kosong, sfera"
+        }
+      }
+    ],
+    "cuba": [
+      {
+        "prompt": "Kubus, silinder, kubus, silinder, kosong. Bentuk apakah yang seterusnya?",
+        "items": [
+          "Silinder",
+          "Kon",
+          "Kubus"
+        ],
+        "answer": "Kubus",
+        "hint": "Cari bentuk pertama apabila kumpulan bermula semula.",
+        "feedback": "Jawapannya kubus. Cari bentuk pertama apabila kumpulan bermula semula."
+      },
+      {
+        "prompt": "Sfera, kuboid, sfera, kosong. Pilih bentuk yang hilang.",
+        "items": [
+          "Kuboid",
+          "Sfera",
+          "Kubus"
+        ],
+        "answer": "Kuboid",
+        "hint": "Padankan dua tempat terakhir dengan dua tempat pertama.",
+        "feedback": "Jawapannya kuboid. Padankan dua tempat terakhir dengan dua tempat pertama."
+      },
+      {
+        "prompt": "Yang manakah mengulang kuboid, sfera?",
+        "items": [
+          "Sfera, sfera, kuboid, kuboid",
+          "Kuboid, sfera, kuboid, sfera",
+          "Kuboid, sfera, sfera, kuboid"
+        ],
+        "answer": "Kuboid, sfera, kuboid, sfera",
+        "hint": "Semak bentuk pertama dan kedua setiap kumpulan.",
+        "feedback": "Jawapannya kuboid, sfera, kuboid, sfera. Semak bentuk pertama dan kedua setiap kumpulan."
+      },
+      {
+        "prompt": [
+          "Sentuh blok untuk mengisi ruang kosong: kuboid, kon, kuboid, kosong.",
+          [
+            "Kon",
+            "Kuboid",
+            "Silinder"
+          ],
+          "Kon",
+          "Padankan tempat keempat dengan tempat kedua.",
+          "Kon melengkapkan kumpulan kuboid dan kon."
+        ]
+      }
+    ],
+    "ingat": [
+      {
+        "front": "Kubus, kon. Apa yang berulang dalam pola itu?",
+        "back": "Satu kumpulan kubus, kon."
+      },
+      {
+        "front": "Bahagian kosong di tengah pola. Apa patut dibuat?",
+        "back": "Cari bentuk pada kedudukan yang sama dalam kumpulan sebelah."
+      },
+      {
+        "front": "Kon, kon, sfera, kon, kon… apa seterusnya?",
+        "back": "Sfera. Kumpulan kon, kon, sfera berulang."
+      }
+    ],
+    "core": [
+      {
+        "ask": "Kubus, silinder, kubus, silinder, kosong. Bentuk apakah yang seterusnya?",
+        "choices": [
+          "Silinder",
+          "Kon",
+          "Kubus"
+        ],
+        "answer": "Kubus",
+        "hint": "Cari bentuk pertama apabila kumpulan bermula semula.",
+        "why": "Jawapannya kubus. Cari bentuk pertama apabila kumpulan bermula semula.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Lima slot dengan pola yang disebut"
+        }
+      },
+      {
+        "ask": "Kon, kon, sfera, kon, kon, kosong. Pilih bentuk yang hilang.",
+        "choices": [
+          "Kon",
+          "Sfera",
+          "Kuboid"
+        ],
+        "answer": "Sfera",
+        "hint": "Lihat bentuk ketiga dalam kumpulan pertama.",
+        "why": "Jawapannya sfera. Lihat bentuk ketiga dalam kumpulan pertama.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Enam slot dengan dua unit"
+        }
+      },
+      {
+        "ask": "Sfera, kuboid, sfera, kosong. Pilih bentuk yang hilang.",
+        "choices": [
+          "Kuboid",
+          "Sfera",
+          "Kubus"
+        ],
+        "answer": "Kuboid",
+        "hint": "Padankan dua tempat terakhir dengan dua tempat pertama.",
+        "why": "Jawapannya kuboid. Padankan dua tempat terakhir dengan dua tempat pertama.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Empat slot dengan pola AB"
+        }
+      },
+      {
+        "ask": "Kubus, kon, silinder, kubus, kosong, silinder. Apakah yang hilang?",
+        "choices": [
+          "Silinder",
+          "Sfera",
+          "Kon"
+        ],
+        "answer": "Kon",
+        "hint": "Lihat bentuk kedua dalam kumpulan pertama.",
+        "why": "Jawapannya kon. Lihat bentuk kedua dalam kumpulan pertama.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Enam slot dengan tempat kelima kosong"
+        }
+      },
+      {
+        "ask": "Yang manakah mengulang kuboid, sfera?",
+        "choices": [
+          "Sfera, sfera, kuboid, kuboid",
+          "Kuboid, sfera, kuboid, sfera",
+          "Kuboid, sfera, sfera, kuboid"
+        ],
+        "answer": "Kuboid, sfera, kuboid, sfera",
+        "hint": "Semak bentuk pertama dan kedua setiap kumpulan.",
+        "why": "Jawapannya kuboid, sfera, kuboid, sfera. Semak bentuk pertama dan kedua setiap kumpulan.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Tiga barisan model seperti pilihan"
+        }
+      }
+    ],
+    "bonus": [
+      {
+        "ask": "Apakah kumpulan terpendek yang berulang: kon, silinder, silinder, kon, silinder, silinder?",
+        "choices": [
+          "Kon, silinder",
+          "Kon, silinder, silinder",
+          "Silinder, silinder, kon"
+        ],
+        "answer": "Kon, silinder, silinder",
+        "hint": "Bermula dengan kon. Cari di mana kon muncul semula.",
+        "why": "Jawapannya kon, silinder, silinder. Bermula dengan kon. Cari di mana kon muncul semula.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Enam objek, dibaca dari kiri"
+        }
+      },
+      {
+        "ask": "Sfera, kosong, kubus, sfera, sfera, kubus. Pilih bentuk yang hilang.",
+        "choices": [
+          "Sfera",
+          "Kon",
+          "Kubus"
+        ],
+        "answer": "Sfera",
+        "hint": "Lihat tempat kedua dalam kumpulan di sebelah kanan.",
+        "why": "Jawapannya sfera. Lihat tempat kedua dalam kumpulan di sebelah kanan.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Enam slot dengan slot kedua kosong"
+        }
+      },
+      {
+        "ask": "Kuboid, kon, sfera, kuboid, kon, sfera. Pilih dua bentuk seterusnya.",
+        "choices": [
+          "Kon, sfera",
+          "Sfera, kuboid",
+          "Kuboid, kon"
+        ],
+        "answer": "Kuboid, kon",
+        "hint": "Selepas sfera, mulakan kumpulan semula.",
+        "why": "Jawapannya kuboid, kon. Selepas sfera, mulakan kumpulan semula.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Enam model dan dua slot sambungan"
+        }
+      },
+      {
+        "ask": "Baris mana yang tidak mengikuti pola kubus, kon?",
+        "choices": [
+          "Kubus, kon, kubus, kon",
+          "Kubus, kon, kon, kubus",
+          "Kubus, kon, kubus, kon, kubus"
+        ],
+        "answer": "Kubus, kon, kon, kubus",
+        "hint": "Semak jika setiap kon selepas kubus berada di tempat yang betul.",
+        "why": "Jawapannya kubus, kon, kon, kubus. Semak jika setiap kon selepas kubus berada di tempat yang betul.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Tiga baris objek sebenar maya"
+        }
+      },
+      {
+        "ask": "Kon, silinder, sfera, kosong, silinder, sfera. Pilih bentuk yang hilang.",
+        "choices": [
+          "Kon",
+          "Sfera",
+          "Silinder"
+        ],
+        "answer": "Kon",
+        "hint": "Cari bentuk yang memulakan kumpulan pertama.",
+        "why": "Jawapannya kon. Cari bentuk yang memulakan kumpulan pertama.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Enam slot dengan slot keempat kosong"
+        }
+      }
+    ],
+    "closing": {
+      "title": "Misi Berjaya",
+      "text": "Syabas! Barisan blok kini lengkap. Adam menjemput Suku berjalan menuju pondok.",
+      "skill": "Mengenal unit yang berulang dan melengkapkan pola objek tiga dimensi.",
+      "artPrompt": "Babak penutup menyambung gambar pembukaan, watak dan rupa objek kekal, format 2:1, tanpa teks AI. Laluan taman dengan blok sebenar, jelas terpisah; dua barisan contoh tanpa ruang palsu. Perubahan selepas misi: Barisan blok kini lengkap. Adam menjemput Suku berjalan menuju pondok."
+    }
+  },
+  {
+    "id": "bina-bentuk-3d",
+    "title": "Bina Model",
+    "sp": [
+      "7.1.4"
+    ],
+    "objective": "Menggabungkan bentuk tiga dimensi mengikut pelan dan menghasilkan model baharu.",
+    "opening": {
+      "title": "Bengkel Pulau Bentuk",
+      "text": "Aina mahu membina pondok kecil untuk Suku. Di atas meja ada blok untuk badan, bumbung dan tiang.",
+      "task": "Bengkel cerah; batu blok kuboid bertapak persegi, kubus, silinder, kon dan piramid jelas di tepi ruang kerja.",
+      "artPrompt": "Ilustrasi cerita 3D realistik mesra murid Tahun 1 Malaysia, cahaya lembut, pulau tropika Sabah, format 2:1; objek utama mudah dilihat tanpa teks AI. Bengkel cerah; batu blok kuboid, kubus, silinder, kon dan piramid jelas di tepi ruang kerja."
+    },
+    "teroka": [
+      {
+        "title": "Lihat pelan pondok",
+        "say": "Badan pondok dalam pelan ini ialah kuboid. Bumbungnya ialah piramid tapak segi empat sama.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Pelan pecahan objek: satu kuboid bertapak atas persegi dan satu piramid tapak sepadan; arah pemasangan jelas"
+        }
+      },
+      {
+        "title": "Sentuh dan pasang",
+        "say": "Sentuh blok, kemudian sentuh tempatnya. Letak badan dahulu, kemudian bumbung.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Papan pasang sentuh blok dan slot; jangan gabungkan semasa demo sebelum langkah disebut"
+        }
+      },
+      {
+        "title": "Bina model sendiri",
+        "say": "Pilih dua atau tiga blok. Letakkannya di tempat yang kamu mahu. Ceritakan bentuk yang kamu pilih.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Papan bina bebas tanpa jawapan tunggal; kawalan sentuh dan butang set semula"
+        }
+      }
+    ],
+    "cuba": [
+      {
+        "prompt": "Pilih blok untuk badan pondok yang memanjang.",
+        "items": [
+          "Kuboid",
+          "Sfera",
+          "Kon"
+        ],
+        "answer": "Kuboid",
+        "hint": "Padankan panjang dan permukaan rata slot.",
+        "feedback": "Jawapannya kuboid. Padankan panjang dan permukaan rata slot."
+      },
+      {
+        "prompt": "Menara ini terdiri daripada silinder di bawah dan kon di atas. Yang manakah pelannya?",
+        "items": [
+          "Kon di bawah, silinder di atas",
+          "Silinder di bawah, kon di atas",
+          "Silinder di bawah, sfera di atas"
+        ],
+        "answer": "Silinder di bawah, kon di atas",
+        "hint": "Semak kedudukan bahagian bawah dahulu.",
+        "feedback": "Jawapannya silinder di bawah, kon di atas. Semak kedudukan bahagian bawah dahulu."
+      },
+      {
+        "prompt": "Bahagian manakah yang menunjukkan dua silinder yang sama?",
+        "items": [
+          "Kepala robot dan bumbung",
+          "Badan robot dan kepala",
+          "Dua kaki robot"
+        ],
+        "answer": "Dua kaki robot",
+        "hint": "Bandingkan bentuk bahagian kiri dan kanan.",
+        "feedback": "Jawapannya dua kaki robot. Bandingkan bentuk bahagian kiri dan kanan."
+      },
+      {
+        "prompt": [
+          "Sentuh dua blok yang mahu kamu gunakan. Sentuh ruang untuk meletakkan setiap blok.",
+          [
+            "Kubus",
+            "Kuboid",
+            "Silinder",
+            "Kon"
+          ],
+          "Terima mana-mana dua blok yang diletakkan",
+          "Tunjukkan satu cara meletakkan dua blok. Kamu boleh menukar tempatnya.",
+          "Ceritakan nama setiap blok dalam model kamu."
+        ]
+      }
+    ],
+    "ingat": [
+      {
+        "front": "Apa yang ditunjukkan oleh pelan model?",
+        "back": "Bentuk dan tempat setiap blok."
+      },
+      {
+        "front": "Bentuk badan pondok dalam contoh?",
+        "back": "Kuboid."
+      },
+      {
+        "front": "Bentuk bumbung pondok dalam contoh?",
+        "back": "Piramid tapak segi empat sama."
+      },
+      {
+        "front": "Bolehkah blok yang sama menjadi model lain?",
+        "back": "Boleh. Ubah susunan atau kedudukan blok."
+      }
+    ],
+    "core": [
+      {
+        "ask": "Pilih blok untuk badan pondok yang memanjang.",
+        "choices": [
+          "Kuboid",
+          "Sfera",
+          "Kon"
+        ],
+        "answer": "Kuboid",
+        "hint": "Padankan panjang dan permukaan rata slot.",
+        "why": "Jawapannya kuboid. Padankan panjang dan permukaan rata slot.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Pelan pondok dengan slot badan panjang"
+        }
+      },
+      {
+        "ask": "Pilih bumbung untuk pondok dalam pelan ini.",
+        "choices": [
+          "Silinder",
+          "Sfera",
+          "Piramid tapak segi empat sama"
+        ],
+        "answer": "Piramid tapak segi empat sama",
+        "hint": "Perhatikan tapak bumbung dan muka tepinya.",
+        "why": "Jawapannya piramid tapak segi empat sama. Perhatikan tapak bumbung dan muka tepinya.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Slot bumbung segi tiga dalam dua pandangan, tapak persegi jelas"
+        }
+      },
+      {
+        "ask": "Menara ini terdiri daripada silinder di bawah dan kon di atas. Yang manakah pelannya?",
+        "choices": [
+          "Kon di bawah, silinder di atas",
+          "Silinder di bawah, kon di atas",
+          "Silinder di bawah, sfera di atas"
+        ],
+        "answer": "Silinder di bawah, kon di atas",
+        "hint": "Semak kedudukan bahagian bawah dahulu.",
+        "why": "Jawapannya silinder di bawah, kon di atas. Semak kedudukan bahagian bawah dahulu.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Tiga menara seperti pilihan"
+        }
+      },
+      {
+        "ask": "Robot dalam gambar menggunakan bentuk apa untuk kepalanya?",
+        "choices": [
+          "Kubus",
+          "Kuboid",
+          "Kon"
+        ],
+        "answer": "Kubus",
+        "hint": "Lihat kepala, bukan badan.",
+        "why": "Jawapannya kubus. Lihat kepala, bukan badan.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Robot dengan kepala kubus, badan kuboid, anggota silinder"
+        }
+      },
+      {
+        "ask": "Bahagian manakah yang menunjukkan dua silinder yang sama?",
+        "choices": [
+          "Kepala robot dan bumbung",
+          "Badan robot dan kepala",
+          "Dua kaki robot"
+        ],
+        "answer": "Dua kaki robot",
+        "hint": "Bandingkan bentuk bahagian kiri dan kanan.",
+        "why": "Jawapannya dua kaki robot. Bandingkan bentuk bahagian kiri dan kanan.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Robot dengan dua kaki silinder tegak"
+        }
+      }
+    ],
+    "bonus": [
+      {
+        "ask": "Pilih gandingan untuk model aiskrim dalam gambar.",
+        "choices": [
+          "Sfera dan silinder",
+          "Kubus dan kon",
+          "Sfera dan kon"
+        ],
+        "answer": "Sfera dan kon",
+        "hint": "Lihat bentuk satu di atas dan satu di bawah.",
+        "why": "Jawapannya sfera dan kon. Lihat bentuk satu di atas dan satu di bawah.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Model aiskrim daripada sfera penuh yang diletakkan atas kon terbalik"
+        }
+      },
+      {
+        "ask": "Yang manakah menggunakan dua bentuk berlainan?",
+        "choices": [
+          "Dua kubus",
+          "Kubus dan silinder",
+          "Dua silinder"
+        ],
+        "answer": "Kubus dan silinder",
+        "hint": "Semak nama kedua-dua bentuk untuk setiap pasangan.",
+        "why": "Jawapannya kubus dan silinder. Semak nama kedua-dua bentuk untuk setiap pasangan.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Tiga pasangan blok"
+        }
+      },
+      {
+        "ask": "Aina hanya mahu menukar bumbung piramid kepada kon. Bahagian apa kekal?",
+        "choices": [
+          "Badan kuboid",
+          "Bumbung piramid",
+          "Bumbung kon"
+        ],
+        "answer": "Badan kuboid",
+        "hint": "Bandingkan bahagian bawah dahulu.",
+        "why": "Jawapannya badan kuboid. Bandingkan bahagian bawah dahulu.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Pondok sebelum dan selepas dengan badan memanjang sama"
+        }
+      },
+      {
+        "ask": "Yang manakah sesuai untuk dasar rata menara dalam gambar?",
+        "choices": [
+          "Sfera yang boleh bergolek",
+          "Kon yang diletakkan pada bucunya",
+          "Kuboid dengan permukaan rata di bawah"
+        ],
+        "answer": "Kuboid dengan permukaan rata di bawah",
+        "hint": "Cari bahagian bawah yang boleh menyentuh meja dengan rata.",
+        "why": "Jawapannya kuboid dengan permukaan rata di bawah. Cari bahagian bawah yang boleh menyentuh meja dengan rata.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Tiga pilihan dasar pada meja sama"
+        }
+      },
+      {
+        "ask": "Apa yang ditambah kepada kuboid untuk mendapat model dalam gambar?",
+        "choices": [
+          "2 kubus",
+          "2 silinder",
+          "1 sfera"
+        ],
+        "answer": "2 silinder",
+        "hint": "Kira blok tambahan sahaja.",
+        "why": "Jawapannya 2 silinder. Kira blok tambahan sahaja.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Kenderaan stilis: satu kuboid dan dua silinder mendatar sebagai penggelek yang kelihatan sepenuhnya"
+        }
+      }
+    ],
+    "closing": {
+      "title": "Misi Berjaya",
+      "text": "Syabas! Suku melihat pondok siap: badan kuboid dan bumbung piramid bertapak segi empat sama.",
+      "skill": "Menggabungkan bentuk tiga dimensi mengikut pelan dan menghasilkan model baharu.",
+      "artPrompt": "Babak penutup menyambung gambar pembukaan, watak dan rupa objek kekal, format 2:1, tanpa teks AI. Bengkel cerah; batu blok kuboid, kubus, silinder, kon dan piramid jelas di tepi ruang kerja. Perubahan selepas misi: Suku melihat pondok siap: badan kuboid dan bumbung piramid bertapak segi empat sama."
+    }
+  },
+  {
+    "id": "kenali-bentuk-2d",
+    "title": "Bentuk 2D",
+    "sp": [
+      "7.2.1"
+    ],
+    "objective": "Menamakan bulatan, segi tiga, segi empat sama dan segi empat tepat daripada gambar dan objek rata.",
+    "opening": {
+      "title": "Kotak Kepingan Tanda",
+      "text": "Jess membawa kepingan kad untuk papan tanda Pulau Bentuk. Suku mahu menyusunnya supaya Aina mudah memilih.",
+      "task": "Padankan setiap kepingan dengan nama bentuknya.",
+      "artPrompt": "Ilustrasi cerita 3D realistik mesra murid Tahun 1 Malaysia, cahaya lembut, pulau tropika Sabah, format 2:1; objek utama mudah dilihat tanpa teks AI. Empat keping kad rata: bulatan, segi tiga, segi empat sama, segi empat tepat bukan segi empat sama."
+    },
+    "teroka": [
+      {
+        "title": "Bulatan dan segi tiga",
+        "say": "Jejak tepi kepingan bulatan. Tepi itu melengkung. Jejak kepingan segi tiga. Ada tiga sisi lurus.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Kepingan bulatan dan segi tiga"
+        }
+      },
+      {
+        "title": "Dua bentuk bersisi empat",
+        "say": "Lihat tanda petak. Ini segi empat sama, semua sisinya sama panjang. Papan tanda ini segi empat tepat yang memanjang.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Satu petak dan satu segi empat tepat yang memanjang"
+        }
+      },
+      {
+        "title": "Pusing tanpa menukar bentuk",
+        "say": "Pusing kad segi tiga. Ia masih segi tiga. Bilangan sisinya tidak berubah.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Segi tiga dalam dua orientasi"
+        }
+      }
+    ],
+    "cuba": [
+      {
+        "prompt": "Apakah nama bentuk kad yang bulat dan rata ini?",
+        "items": [
+          "Sfera",
+          "Bulatan",
+          "Segi tiga"
+        ],
+        "answer": "Bulatan",
+        "hint": "Lihat garis luar kad, bukan bayang.",
+        "feedback": "Jawapannya bulatan. Lihat garis luar kad, bukan bayang."
+      },
+      {
+        "prompt": "Apakah nama paling khusus bagi kad empat sisi lurus yang sama panjang dan empat sudut tegak ini?",
+        "items": [
+          "Segi tiga",
+          "Bulatan",
+          "Segi empat sama"
+        ],
+        "answer": "Segi empat sama",
+        "hint": "Bandingkan keempat-empat sisi.",
+        "feedback": "Jawapannya segi empat sama. Bandingkan keempat-empat sisi."
+      },
+      {
+        "prompt": "Apakah nama bentuk ini selepas dipusing?",
+        "items": [
+          "Segi tiga",
+          "Segi empat sama",
+          "Bulatan"
+        ],
+        "answer": "Segi tiga",
+        "hint": "Kira bilangan sisinya.",
+        "feedback": "Jawapannya segi tiga. Kira bilangan sisinya."
+      },
+      {
+        "prompt": [
+          "Pusing kepingan segi tiga dengan sentuhan, kemudian pilih namanya.",
+          [
+            "Segi tiga",
+            "Bulatan",
+            "Segi empat sama"
+          ],
+          "Segi tiga",
+          "Kira sisi kepingan selepas dipusing.",
+          "Tiga sisi lurus masih ada, jadi namanya segi tiga."
+        ]
+      }
+    ],
+    "ingat": [
+      {
+        "front": "Kad bulat dan rata berbentuk apa?",
+        "back": "Bulatan."
+      },
+      {
+        "front": "Tiga sisi lurus. Bentuk apa?",
+        "back": "Segi tiga."
+      },
+      {
+        "front": "Empat sisi lurus yang sama panjang dan empat sudut tegak. Nama paling khusus?",
+        "back": "Segi empat sama."
+      },
+      {
+        "front": "Apakah nama bentuk kad yang memanjang seperti papan tanda?",
+        "back": "Segi empat tepat."
+      },
+      {
+        "front": "Kad dipusing. Adakah nama bentuknya berubah?",
+        "back": "Tidak. Garis luar dan cirinya kekal."
+      }
+    ],
+    "core": [
+      {
+        "ask": "Apakah nama bentuk kad yang bulat dan rata ini?",
+        "choices": [
+          "Sfera",
+          "Bulatan",
+          "Segi tiga"
+        ],
+        "answer": "Bulatan",
+        "hint": "Lihat garis luar kad, bukan bayang.",
+        "why": "Jawapannya bulatan. Lihat garis luar kad, bukan bayang.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Kad bulatan pandangan atas"
+        }
+      },
+      {
+        "ask": "Apakah nama bentuk yang mempunyai tiga sisi lurus?",
+        "choices": [
+          "Segi tiga",
+          "Segi empat sama",
+          "Bulatan"
+        ],
+        "answer": "Segi tiga",
+        "hint": "Jejak garis lurus di sekeliling.",
+        "why": "Jawapannya segi tiga. Jejak garis lurus di sekeliling.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Rajah segi tiga"
+        }
+      },
+      {
+        "ask": "Apakah nama paling khusus bagi kad empat sisi lurus yang sama panjang dan empat sudut tegak ini?",
+        "choices": [
+          "Segi tiga",
+          "Bulatan",
+          "Segi empat sama"
+        ],
+        "answer": "Segi empat sama",
+        "hint": "Bandingkan keempat-empat sisi.",
+        "why": "Jawapannya segi empat sama. Bandingkan keempat-empat sisi.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Kad persegi"
+        }
+      },
+      {
+        "ask": "Pilih papan tanda segi empat tepat yang memanjang.",
+        "choices": [
+          "Papan dengan tiga sisi lurus",
+          "Papan dengan dua sisi panjang dan dua sisi pendek",
+          "Papan bulat"
+        ],
+        "answer": "Papan dengan dua sisi panjang dan dua sisi pendek",
+        "hint": "Cari papan empat sisi dengan panjang yang berbeza antara sisi bersebelahan.",
+        "why": "Jawapannya papan dengan dua sisi panjang dan dua sisi pendek. Cari papan empat sisi dengan panjang yang berbeza antara sisi bersebelahan.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Tiga papan seperti pilihan"
+        }
+      },
+      {
+        "ask": "Apakah nama bentuk ini selepas dipusing?",
+        "choices": [
+          "Segi tiga",
+          "Segi empat sama",
+          "Bulatan"
+        ],
+        "answer": "Segi tiga",
+        "hint": "Kira bilangan sisinya.",
+        "why": "Jawapannya segi tiga. Kira bilangan sisinya.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Segi tiga condong"
+        }
+      }
+    ],
+    "bonus": [
+      {
+        "ask": "Jejak dasar tin pada kertas. Apakah bentuk garisan itu?",
+        "choices": [
+          "Bulatan",
+          "Silinder",
+          "Segi tiga"
+        ],
+        "answer": "Bulatan",
+        "hint": "Kita menamakan garisan rata, bukan bentuk keseluruhan tin.",
+        "why": "Jawapannya bulatan. Kita menamakan garisan rata, bukan bentuk keseluruhan tin.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Tin dan kesan surihan tapak"
+        }
+      },
+      {
+        "ask": "Jejak satu muka dadu kubus pada kertas. Apakah nama paling khusus bagi bentuk yang terhasil?",
+        "choices": [
+          "Segi tiga",
+          "Bulatan",
+          "Segi empat sama"
+        ],
+        "answer": "Segi empat sama",
+        "hint": "Kira sisi dan banding panjangnya.",
+        "why": "Jawapannya segi empat sama. Kira sisi dan banding panjangnya.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Dadu dan kesan surihan satu muka"
+        }
+      },
+      {
+        "ask": "Antara kepingan ini, yang manakah bentuknya sama walaupun saiznya berbeza?",
+        "choices": [
+          "Satu bulatan dan satu segi tiga",
+          "Dua bulatan, satu besar dan satu kecil",
+          "Satu segi tiga dan satu segi empat sama"
+        ],
+        "answer": "Dua bulatan, satu besar dan satu kecil",
+        "hint": "Bandingkan garis luar, bukan saiz.",
+        "why": "Jawapannya dua bulatan, satu besar dan satu kecil. Bandingkan garis luar, bukan saiz.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Tiga pasangan kepingan seperti pilihan"
+        }
+      },
+      {
+        "ask": "Pilih nama bagi papan pintu yang memanjang ini.",
+        "choices": [
+          "Segi empat tepat",
+          "Bulatan",
+          "Segi tiga"
+        ],
+        "answer": "Segi empat tepat",
+        "hint": "Lihat empat sisi lurus dan dua sisi yang memanjang.",
+        "why": "Jawapannya segi empat tepat. Lihat empat sisi lurus dan dua sisi yang memanjang.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Pandangan hadapan papan pintu rata dan memanjang"
+        }
+      },
+      {
+        "ask": "Aina mahu dua bentuk yang masing-masing mempunyai empat sisi. Pilih pasangan yang betul.",
+        "choices": [
+          "Bulatan dan segi tiga",
+          "Segi tiga dan segi empat sama",
+          "Segi empat sama dan segi empat tepat yang memanjang"
+        ],
+        "answer": "Segi empat sama dan segi empat tepat yang memanjang",
+        "hint": "Kira sisi pada kedua-dua kepingan.",
+        "why": "Jawapannya segi empat sama dan segi empat tepat yang memanjang. Kira sisi pada kedua-dua kepingan.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Tiga pasangan bentuk rata"
+        }
+      }
+    ],
+    "closing": {
+      "title": "Misi Berjaya",
+      "text": "Syabas! Jess dan Aina sudah menyusun empat kepingan pada papan tanda.",
+      "skill": "Menamakan bulatan, segi tiga, segi empat sama dan segi empat tepat daripada gambar dan objek rata.",
+      "artPrompt": "Babak penutup menyambung gambar pembukaan, watak dan rupa objek kekal, format 2:1, tanpa teks AI. Empat keping kad rata: bulatan, segi tiga, segi empat sama, segi empat tepat bukan segi empat sama. Perubahan selepas misi: Jess dan Aina sudah menyusun empat kepingan pada papan tanda."
+    }
+  },
+  {
+    "id": "ciri-bentuk-2d",
+    "title": "Kenali Bentuk 2D",
+    "sp": [
+      "7.2.2"
+    ],
+    "objective": "Membezakan garis lurus dengan lengkung serta mengira sisi dan bucu bentuk rata.",
+    "opening": {
+      "title": "Jejak di Papan Tanda",
+      "text": "Warna papan tanda sudah siap. Suku mahu Aina menjejak garisan tepi sebelum melekatkan pita.",
+      "task": "Sentuh atau jejak bahagian yang disebut Suku.",
+      "artPrompt": "Ilustrasi cerita 3D realistik mesra murid Tahun 1 Malaysia, cahaya lembut, pulau tropika Sabah, format 2:1; objek utama mudah dilihat tanpa teks AI. Kad segi tiga, petak, segi empat tepat dan bulatan pada satu papan; beri ruang untuk tangan menunjuk."
+    },
+    "teroka": [
+      {
+        "title": "Garis dan lengkung",
+        "say": "Jejak satu sisi lurus segi tiga. Sekarang jejak tepi bulatan. Tepi bulatan melengkung.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Segi tiga dan bulatan; animasi jejak mengikut sebutan"
+        }
+      },
+      {
+        "title": "Bucu",
+        "say": "Sentuh tempat dua sisi lurus segi tiga bertemu. Itulah bucu. Kira tiga bucu satu demi satu.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Segi tiga dengan tiga titik yang hanya menyala apabila disentuh"
+        }
+      },
+      {
+        "title": "Dua bentuk, empat bucu",
+        "say": "Kira bucu segi empat sama dan segi empat tepat. Kedua-duanya ada empat bucu.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Petak dan bentuk segi empat tepat memanjang"
+        }
+      }
+    ],
+    "cuba": [
+      {
+        "prompt": "Apakah nama bahagian yang ditanda titik pada segi tiga?",
+        "items": [
+          "Lengkung",
+          "Sisi",
+          "Bucu"
+        ],
+        "answer": "Bucu",
+        "hint": "Lihat tempat dua sisi bertemu.",
+        "feedback": "Jawapannya bucu. Lihat tempat dua sisi bertemu."
+      },
+      {
+        "prompt": "Berapa sisi lurus ada pada segi tiga?",
+        "items": [
+          "3",
+          "2",
+          "4"
+        ],
+        "answer": "3",
+        "hint": "Kira setiap sisi sekali sahaja.",
+        "feedback": "Jawapannya 3. Kira setiap sisi sekali sahaja."
+      },
+      {
+        "prompt": "Bentuk manakah tidak mempunyai bucu?",
+        "items": [
+          "Segi tiga",
+          "Bulatan",
+          "Segi empat tepat"
+        ],
+        "answer": "Bulatan",
+        "hint": "Cari tepi yang melengkung tanpa penjuru.",
+        "feedback": "Jawapannya bulatan. Cari tepi yang melengkung tanpa penjuru."
+      },
+      {
+        "prompt": [
+          "Sentuh bucu segi tiga satu demi satu sampai semua ditanda.",
+          [
+            "Bucu kiri",
+            "Bucu kanan",
+            "Bucu atas"
+          ],
+          "Ketiga-tiga bucu disentuh",
+          "Jejak sisi sehingga kamu sampai ke penjuru.",
+          "Ada tiga bucu. Kamu sudah menanda semuanya."
+        ]
+      }
+    ],
+    "ingat": [
+      {
+        "front": "Garis tepi bulatan?",
+        "back": "Lengkung."
+      },
+      {
+        "front": "Tempat dua sisi lurus bertemu?",
+        "back": "Bucu."
+      },
+      {
+        "front": "Berapa sisi lurus dan bucu segi tiga?",
+        "back": "Tiga sisi lurus dan tiga bucu."
+      },
+      {
+        "front": "Berapa sisi lurus dan bucu bulatan?",
+        "back": "Tiada sisi lurus dan tiada bucu."
+      },
+      {
+        "front": "Berapa bucu ada pada segi empat sama dan segi empat tepat?",
+        "back": "Empat bucu pada setiap bentuk."
+      }
+    ],
+    "core": [
+      {
+        "ask": "Apakah nama bahagian yang ditanda titik pada segi tiga?",
+        "choices": [
+          "Lengkung",
+          "Sisi",
+          "Bucu"
+        ],
+        "answer": "Bucu",
+        "hint": "Lihat tempat dua sisi bertemu.",
+        "why": "Jawapannya bucu. Lihat tempat dua sisi bertemu.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Segi tiga dengan satu penjuru bertitik"
+        }
+      },
+      {
+        "ask": "Apakah jenis garisan tepi bulatan?",
+        "choices": [
+          "Garis lurus",
+          "Lengkung",
+          "Dua sisi lurus"
+        ],
+        "answer": "Lengkung",
+        "hint": "Ikut garisan tepi dengan jari.",
+        "why": "Jawapannya lengkung. Ikut garisan tepi dengan jari.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Bulatan dengan jejak luar separa bermula"
+        }
+      },
+      {
+        "ask": "Berapa sisi lurus ada pada segi tiga?",
+        "choices": [
+          "3",
+          "2",
+          "4"
+        ],
+        "answer": "3",
+        "hint": "Kira setiap sisi sekali sahaja.",
+        "why": "Jawapannya 3. Kira setiap sisi sekali sahaja.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Segi tiga dengan sisi boleh disentuh"
+        }
+      },
+      {
+        "ask": "Berapa bucu ada pada segi empat sama?",
+        "choices": [
+          "2",
+          "3",
+          "4"
+        ],
+        "answer": "4",
+        "hint": "Cari tempat setiap pasangan sisi bertemu.",
+        "why": "Jawapannya 4. Cari tempat setiap pasangan sisi bertemu.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Persegi sederhana"
+        }
+      },
+      {
+        "ask": "Bentuk manakah tidak mempunyai bucu?",
+        "choices": [
+          "Segi tiga",
+          "Bulatan",
+          "Segi empat tepat"
+        ],
+        "answer": "Bulatan",
+        "hint": "Cari tepi yang melengkung tanpa penjuru.",
+        "why": "Jawapannya bulatan. Cari tepi yang melengkung tanpa penjuru.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Tiga kepingan seperti pilihan"
+        }
+      }
+    ],
+    "bonus": [
+      {
+        "ask": "Berapa sisi lurus ada pada bulatan?",
+        "choices": [
+          "1",
+          "0",
+          "2"
+        ],
+        "answer": "0",
+        "hint": "Cari jika ada bahagian tepi yang benar-benar lurus.",
+        "why": "Jawapannya 0. Cari jika ada bahagian tepi yang benar-benar lurus.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Bulatan tanpa garis lain"
+        }
+      },
+      {
+        "ask": "Aina memusing kad segi empat tepat. Berapa bucunya sekarang?",
+        "choices": [
+          "4",
+          "3",
+          "5"
+        ],
+        "answer": "4",
+        "hint": "Kira penjuru pada kad selepas dipusing.",
+        "why": "Jawapannya 4. Kira penjuru pada kad selepas dipusing.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Kad memanjang tegak dan kad sama dipusing"
+        }
+      },
+      {
+        "ask": "Pilih persamaan bagi dua kad ini: segi empat sama dan segi empat tepat yang memanjang.",
+        "choices": [
+          "Kedua-duanya ada tiga bucu",
+          "Kedua-duanya hanya ada lengkung",
+          "Kedua-duanya ada empat sisi lurus"
+        ],
+        "answer": "Kedua-duanya ada empat sisi lurus",
+        "hint": "Kira sisi dan kemudian kira bucu.",
+        "why": "Jawapannya kedua-duanya ada empat sisi lurus. Kira sisi dan kemudian kira bucu.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Dua kad jelas terpisah"
+        }
+      },
+      {
+        "ask": "Adam menanda satu sisi, bukan satu bucu. Pilih tanda yang sepadan.",
+        "choices": [
+          "Titik di penjuru",
+          "Satu sisi penuh berwarna",
+          "Titik di tengah kad"
+        ],
+        "answer": "Satu sisi penuh berwarna",
+        "hint": "Cari tanda yang mengikut satu garisan tepi.",
+        "why": "Jawapannya satu sisi penuh berwarna. Cari tanda yang mengikut satu garisan tepi.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Tiga rajah segi tiga seperti pilihan"
+        }
+      },
+      {
+        "ask": "Aina jejak tepi kad dan menemui tiga bucu. Apakah bentuk kad itu?",
+        "choices": [
+          "Segi tiga",
+          "Bulatan",
+          "Segi empat sama"
+        ],
+        "answer": "Segi tiga",
+        "hint": "Padankan bilangan bucu dengan satu kepingan.",
+        "why": "Jawapannya segi tiga. Padankan bilangan bucu dengan satu kepingan.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Tiga pilihan kad tanpa jawapan ditanda"
+        }
+      }
+    ],
+    "closing": {
+      "title": "Misi Berjaya",
+      "text": "Syabas! Aina siap menjejak pita di tepi kad dan menunjuk satu bucu segi tiga kepada Suku.",
+      "skill": "Membezakan garis lurus dengan lengkung serta mengira sisi dan bucu bentuk rata.",
+      "artPrompt": "Babak penutup menyambung gambar pembukaan, watak dan rupa objek kekal, format 2:1, tanpa teks AI. Kad segi tiga, petak, segi empat tepat dan bulatan pada satu papan; beri ruang untuk tangan menunjuk. Perubahan selepas misi: Aina siap menjejak pita di tepi kad dan menunjuk satu bucu segi tiga kepada Suku."
+    }
+  },
+  {
+    "id": "pola-bentuk-2d",
+    "title": "Pola Bentuk 2D",
+    "sp": [
+      "7.2.3"
+    ],
+    "objective": "Melengkapkan dan membina urutan berulang menggunakan bentuk dua dimensi.",
+    "opening": {
+      "title": "Bendera Mini Pulau Bentuk",
+      "text": "Aina menggantung kad di pintu pameran. Kad di salah satu tempat tercabut ditiup angin.",
+      "task": "Cari kumpulan bentuk yang berulang dan isi ruang kosong.",
+      "artPrompt": "Ilustrasi cerita 3D realistik mesra murid Tahun 1 Malaysia, cahaya lembut, pulau tropika Sabah, format 2:1; objek utama mudah dilihat tanpa teks AI. Bendera kad rata disusun dari kiri ke kanan; satu klip kosong."
+    },
+    "teroka": [
+      {
+        "title": "Baca dari kiri",
+        "say": "Bulatan, segi tiga. Bulatan, segi tiga. Bentuknya berulang dalam kumpulan dua.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Bulatan dan segi tiga diulang dua kali"
+        }
+      },
+      {
+        "title": "Lihat tempat kosong",
+        "say": "Cari posisi kosong. Semak bentuk pada tempat yang sama dalam kumpulan sebelumnya.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Bulatan, segi empat sama, segi tiga, bulatan, ruang kosong, segi tiga"
+        }
+      },
+      {
+        "title": "Bina pola mudah",
+        "say": "Sentuh bentuk untuk satu kumpulan. Ulang kumpulan itu dalam susunan yang sama.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Dua kumpulan kosong, dua slot bagi setiap kumpulan; tiga bentuk boleh dipilih"
+        }
+      }
+    ],
+    "cuba": [
+      {
+        "prompt": "Bulatan, segi tiga, bulatan, segi tiga, kosong. Pilih bentuk seterusnya.",
+        "items": [
+          "Bulatan",
+          "Segi tiga",
+          "Segi empat sama"
+        ],
+        "answer": "Bulatan",
+        "hint": "Mulakan kumpulan semula selepas segi tiga.",
+        "feedback": "Jawapannya bulatan. Mulakan kumpulan semula selepas segi tiga."
+      },
+      {
+        "prompt": "Segi tiga, bulatan, segi empat tepat, segi tiga, kosong, segi empat tepat. Pilih bentuk yang hilang.",
+        "items": [
+          "Segi tiga",
+          "Bulatan",
+          "Segi empat tepat"
+        ],
+        "answer": "Bulatan",
+        "hint": "Cari bentuk kedua dalam kumpulan pertama.",
+        "feedback": "Jawapannya bulatan. Cari bentuk kedua dalam kumpulan pertama."
+      },
+      {
+        "prompt": "Segi empat tepat, bulatan, segi empat tepat, kosong. Pilih bentuk yang hilang.",
+        "items": [
+          "Segi tiga",
+          "Segi empat tepat",
+          "Bulatan"
+        ],
+        "answer": "Bulatan",
+        "hint": "Padankan tempat keempat dengan tempat kedua.",
+        "feedback": "Jawapannya bulatan. Padankan tempat keempat dengan tempat kedua."
+      },
+      {
+        "prompt": [
+          "Sentuh kad mengikut urutan ini: bulatan, segi tiga, bulatan, segi tiga.",
+          [
+            "Bulatan",
+            "Segi tiga",
+            "Segi empat sama"
+          ],
+          "Bulatan, segi tiga, bulatan, segi tiga",
+          "Dengar dua bentuk pertama. Ulang dalam urutan sama.",
+          "Kamu sudah membuat dua kumpulan yang sama."
+        ]
+      }
+    ],
+    "ingat": [
+      {
+        "front": "Bagaimana mencari pola pada barisan kad?",
+        "back": "Lihat dari kiri dan cari kumpulan bentuk yang berulang."
+      },
+      {
+        "front": "Bulatan dan segi tiga. Ulang sekali lagi!",
+        "back": "Bulatan, segi tiga, bulatan, segi tiga."
+      },
+      {
+        "front": "Kad ditukar warna tetapi susunan bentuk tidak berubah. Adakah pola bentuk bertukar?",
+        "back": "Tidak. Kita sedang mencari pola bentuk."
+      }
+    ],
+    "core": [
+      {
+        "ask": "Bulatan, segi tiga, bulatan, segi tiga, kosong. Pilih bentuk seterusnya.",
+        "choices": [
+          "Bulatan",
+          "Segi tiga",
+          "Segi empat sama"
+        ],
+        "answer": "Bulatan",
+        "hint": "Mulakan kumpulan semula selepas segi tiga.",
+        "why": "Jawapannya bulatan. Mulakan kumpulan semula selepas segi tiga.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Lima klip bendera"
+        }
+      },
+      {
+        "ask": "Segi empat sama, segi empat sama, bulatan, segi empat sama, segi empat sama, kosong. Pilih bentuk yang hilang.",
+        "choices": [
+          "Segi tiga",
+          "Segi empat sama",
+          "Bulatan"
+        ],
+        "answer": "Bulatan",
+        "hint": "Lihat bentuk ketiga dalam kumpulan pertama.",
+        "why": "Jawapannya bulatan. Lihat bentuk ketiga dalam kumpulan pertama.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Enam keping kad; slot terakhir kosong"
+        }
+      },
+      {
+        "ask": "Segi tiga, bulatan, segi empat tepat, segi tiga, kosong, segi empat tepat. Pilih bentuk yang hilang.",
+        "choices": [
+          "Segi tiga",
+          "Bulatan",
+          "Segi empat tepat"
+        ],
+        "answer": "Bulatan",
+        "hint": "Cari bentuk kedua dalam kumpulan pertama.",
+        "why": "Jawapannya bulatan. Cari bentuk kedua dalam kumpulan pertama.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Enam slot; slot kelima kosong"
+        }
+      },
+      {
+        "ask": "Pola manakah mengulang segi tiga dan segi empat sama?",
+        "choices": [
+          "Segi tiga, segi empat sama, segi tiga, segi empat sama",
+          "Segi empat sama, segi tiga, segi tiga, segi empat sama",
+          "Segi tiga, segi empat sama, segi empat sama, segi tiga"
+        ],
+        "answer": "Segi tiga, segi empat sama, segi tiga, segi empat sama",
+        "hint": "Semak kumpulan pertama dan kedua dari kiri.",
+        "why": "Jawapannya segi tiga, segi empat sama, segi tiga, segi empat sama. Semak kumpulan pertama dan kedua dari kiri.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Tiga barisan kad seperti pilihan"
+        }
+      },
+      {
+        "ask": "Segi empat tepat, bulatan, segi empat tepat, kosong. Pilih bentuk yang hilang.",
+        "choices": [
+          "Segi tiga",
+          "Segi empat tepat",
+          "Bulatan"
+        ],
+        "answer": "Bulatan",
+        "hint": "Padankan tempat keempat dengan tempat kedua.",
+        "why": "Jawapannya bulatan. Padankan tempat keempat dengan tempat kedua.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Empat slot AB"
+        }
+      }
+    ],
+    "bonus": [
+      {
+        "ask": "Apakah kumpulan terpendek yang berulang dari kiri: bulatan, bulatan, segi tiga, bulatan, bulatan, segi tiga?",
+        "choices": [
+          "Bulatan, segi tiga",
+          "Segi tiga, bulatan, bulatan",
+          "Bulatan, bulatan, segi tiga"
+        ],
+        "answer": "Bulatan, bulatan, segi tiga",
+        "hint": "Mulakan dengan dua bentuk pertama yang sama.",
+        "why": "Jawapannya bulatan, bulatan, segi tiga. Mulakan dengan dua bentuk pertama yang sama.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Enam bentuk seperti soalan"
+        }
+      },
+      {
+        "ask": "Segi empat sama, kosong, bulatan, segi empat sama, segi tiga, bulatan. Pilih bentuk di ruang kosong.",
+        "choices": [
+          "Segi empat sama",
+          "Segi tiga",
+          "Bulatan"
+        ],
+        "answer": "Segi tiga",
+        "hint": "Rujuk tempat kedua pada kumpulan di sebelah kanan.",
+        "why": "Jawapannya segi tiga. Rujuk tempat kedua pada kumpulan di sebelah kanan.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Enam slot; slot kedua kosong"
+        }
+      },
+      {
+        "ask": "Bulatan, segi tiga, segi empat sama, bulatan, segi tiga, segi empat sama. Pilih dua bentuk seterusnya.",
+        "choices": [
+          "Bulatan, segi tiga",
+          "Segi tiga, bulatan",
+          "Segi empat sama, segi tiga"
+        ],
+        "answer": "Bulatan, segi tiga",
+        "hint": "Ulang dari bentuk pertama, kemudian bentuk kedua.",
+        "why": "Jawapannya bulatan, segi tiga. Ulang dari bentuk pertama, kemudian bentuk kedua.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Dua unit lengkap dipaparkan diikuti dua tempat kosong"
+        }
+      },
+      {
+        "ask": "Pilih baris yang merosakkan pola segi tiga, bulatan.",
+        "choices": [
+          "Segi tiga, bulatan, segi tiga, bulatan",
+          "Segi tiga, bulatan, segi tiga, bulatan, segi tiga",
+          "Segi tiga, bulatan, bulatan, segi tiga"
+        ],
+        "answer": "Segi tiga, bulatan, bulatan, segi tiga",
+        "hint": "Bandingkan tempat pertama dan ketiga.",
+        "why": "Jawapannya segi tiga, bulatan, bulatan, segi tiga. Bandingkan tempat pertama dan ketiga.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Tiga baris bentuk seperti pilihan"
+        }
+      },
+      {
+        "ask": "Pola menggunakan bulatan, segi tiga, bulatan, segi tiga. Jika semua kad ditukar kepada warna biru, adakah pola bentuk masih sama?",
+        "choices": [
+          "Tidak, pola berubah kerana warna bertukar",
+          "Ya, susunan bentuk tidak berubah",
+          "Tidak, semua bentuk menjadi bulatan"
+        ],
+        "answer": "Ya, susunan bentuk tidak berubah",
+        "hint": "Lihat bentuk, bukan warna.",
+        "why": "Jawapannya ya, susunan bentuk tidak berubah. Lihat bentuk, bukan warna.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Dua baris sama dengan warna berbeza"
+        }
+      }
+    ],
+    "closing": {
+      "title": "Misi Berjaya",
+      "text": "Syabas! Klip yang kosong telah diisi. Bendera kad kembali membentuk pola yang sama.",
+      "skill": "Melengkapkan dan membina urutan berulang menggunakan bentuk dua dimensi.",
+      "artPrompt": "Babak penutup menyambung gambar pembukaan, watak dan rupa objek kekal, format 2:1, tanpa teks AI. Bendera kad rata disusun dari kiri ke kanan; satu klip kosong. Perubahan selepas misi: Klip yang kosong telah diisi. Bendera kad kembali membentuk pola yang sama."
+    }
+  },
+  {
+    "id": "corak-bentuk-2d",
+    "title": "Buat Corak",
+    "sp": [
+      "7.2.4"
+    ],
+    "objective": "Menyusun, menampal secara maya atau mewarnakan beberapa kepingan bentuk 2D untuk menghasilkan corak.",
+    "opening": {
+      "title": "Poster Pulau Bentuk",
+      "text": "Suku menunjukkan poster kapal daripada kad bentuk rata. Adam mahu mencipta poster untuk hiasan pondok.",
+      "task": "Padankan kepingan dengan pelan dan cipta corak sendiri.",
+      "artPrompt": "Ilustrasi cerita 3D realistik mesra murid Tahun 1 Malaysia, cahaya lembut, pulau tropika Sabah, format 2:1; objek utama mudah dilihat tanpa teks AI. Poster kapal dari sisi: layar segi tiga, badan segi empat tepat, tiga tingkap bulatan; kepingan rata terpisah."
+    },
+    "teroka": [
+      {
+        "title": "Lihat bentuk dalam corak",
+        "say": "Bahagian layar dibuat daripada segi tiga. Badan kapal ini menggunakan segi empat tepat. Cari bulatan untuk tingkap.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Poster kapal dengan warna neutral sebelum sorotan sebutan"
+        }
+      },
+      {
+        "title": "Sentuh untuk susun",
+        "say": "Sentuh kepingan, kemudian sentuh ruang yang sepadan. Jika tersilap, cuba lagi.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Kepingan bulatan, segi tiga, segi empat sama dan segi empat tepat; tiga ruang bergaris"
+        }
+      },
+      {
+        "title": "Cipta corak sendiri",
+        "say": "Susun kepingan dan pilih warna yang kamu suka. Corak sendiri tidak perlu sama dengan contoh.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Kanvas bebas dengan empat jenis kepingan, pilihan warna dan butang set semula"
+        }
+      }
+    ],
+    "cuba": [
+      {
+        "prompt": "Apakah bentuk kepingan layar dalam poster?",
+        "items": [
+          "Segi empat sama",
+          "Segi tiga",
+          "Bulatan"
+        ],
+        "answer": "Segi tiga",
+        "hint": "Lihat bahagian layar di atas badan kapal.",
+        "feedback": "Jawapannya segi tiga. Lihat bahagian layar di atas badan kapal."
+      },
+      {
+        "prompt": "Corak robot menggunakan petak di kepala. Apakah bentuk paling khusus bagi petak itu?",
+        "items": [
+          "Bulatan",
+          "Segi tiga",
+          "Segi empat sama"
+        ],
+        "answer": "Segi empat sama",
+        "hint": "Perhatikan semua sisi kepingan kepala.",
+        "feedback": "Jawapannya segi empat sama. Perhatikan semua sisi kepingan kepala."
+      },
+      {
+        "prompt": "Aina mahu menampal kad pada ruang memanjang berbucu empat ini. Pilih bentuknya.",
+        "items": [
+          "Segi empat tepat",
+          "Bulatan",
+          "Segi tiga"
+        ],
+        "answer": "Segi empat tepat",
+        "hint": "Semak bilangan bucu dan panjang sisi.",
+        "feedback": "Jawapannya segi empat tepat. Semak bilangan bucu dan panjang sisi."
+      },
+      {
+        "prompt": [
+          "Sentuh sekurang-kurangnya dua kepingan. Susun pada kanvas dan pilih warna.",
+          [
+            "Bulatan",
+            "Segi tiga",
+            "Segi empat sama",
+            "Segi empat tepat"
+          ],
+          "Terima mana-mana dua atau lebih kepingan yang disusun",
+          "Kamu boleh mula dengan satu bulatan dan satu segi tiga.",
+          "Terangkan satu bentuk yang kamu guna dalam corak kamu."
+        ]
+      }
+    ],
+    "ingat": [
+      {
+        "front": "Bentuk layar kapal dalam contoh?",
+        "back": "Segi tiga."
+      },
+      {
+        "front": "Bentuk tingkap kapal dalam contoh?",
+        "back": "Bulatan."
+      },
+      {
+        "front": "Bagaimana membuat corak lain daripada kepingan yang sama?",
+        "back": "Ubah susunan kepingan."
+      },
+      {
+        "front": "Bagaimana mengisi ruang pada pelan?",
+        "back": "Pilih kepingan yang garisan luarnya sepadan dengan ruang itu."
+      }
+    ],
+    "core": [
+      {
+        "ask": "Apakah bentuk kepingan layar dalam poster?",
+        "choices": [
+          "Segi empat sama",
+          "Segi tiga",
+          "Bulatan"
+        ],
+        "answer": "Segi tiga",
+        "hint": "Lihat bahagian layar di atas badan kapal.",
+        "why": "Jawapannya segi tiga. Lihat bahagian layar di atas badan kapal.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Poster kapal rata"
+        }
+      },
+      {
+        "ask": "Pilih bentuk untuk ruang tingkap bulat.",
+        "choices": [
+          "Bulatan",
+          "Segi tiga",
+          "Segi empat tepat"
+        ],
+        "answer": "Bulatan",
+        "hint": "Padankan garisan luar dengan ruang.",
+        "why": "Jawapannya bulatan. Padankan garisan luar dengan ruang.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Papan dengan ruang tingkap bulat"
+        }
+      },
+      {
+        "ask": "Corak robot menggunakan petak di kepala. Apakah bentuk paling khusus bagi petak itu?",
+        "choices": [
+          "Bulatan",
+          "Segi tiga",
+          "Segi empat sama"
+        ],
+        "answer": "Segi empat sama",
+        "hint": "Perhatikan semua sisi kepingan kepala.",
+        "why": "Jawapannya segi empat sama. Perhatikan semua sisi kepingan kepala.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Poster robot dengan kepala persegi"
+        }
+      },
+      {
+        "ask": "Berapa kepingan bulatan digunakan sebagai tingkap pada poster kapal?",
+        "choices": [
+          "2",
+          "3",
+          "4"
+        ],
+        "answer": "3",
+        "hint": "Sentuh atau kira tingkap satu demi satu.",
+        "why": "Jawapannya 3. Sentuh atau kira tingkap satu demi satu.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Poster kapal dengan tepat tiga tingkap sama saiz"
+        }
+      },
+      {
+        "ask": "Aina mahu menampal kad pada ruang memanjang berbucu empat ini. Pilih bentuknya.",
+        "choices": [
+          "Segi empat tepat",
+          "Bulatan",
+          "Segi tiga"
+        ],
+        "answer": "Segi empat tepat",
+        "hint": "Semak bilangan bucu dan panjang sisi.",
+        "why": "Jawapannya segi empat tepat. Semak bilangan bucu dan panjang sisi.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Bingkai segi empat tepat memanjang"
+        }
+      }
+    ],
+    "bonus": [
+      {
+        "ask": "Adam mewarnakan semula layar segi tiga daripada kuning kepada merah. Apakah bentuknya sekarang?",
+        "choices": [
+          "Segi tiga",
+          "Segi empat sama",
+          "Bulatan"
+        ],
+        "answer": "Segi tiga",
+        "hint": "Warna berubah. Periksa garisan luar.",
+        "why": "Jawapannya segi tiga. Warna berubah. Periksa garisan luar.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Layar sebelum dan selepas diwarnakan"
+        }
+      },
+      {
+        "ask": "Poster A ada dua bulatan dan satu segi tiga. Apakah yang perlu ditambah supaya ada tiga bulatan?",
+        "choices": [
+          "Satu segi tiga",
+          "Satu segi empat sama",
+          "Satu bulatan"
+        ],
+        "answer": "Satu bulatan",
+        "hint": "Kira bulatan sahaja.",
+        "why": "Jawapannya satu bulatan. Kira bulatan sahaja.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Poster dengan dua bulatan dan satu segi tiga; tunjuk bilangan yang diminta secara visual"
+        }
+      },
+      {
+        "ask": "Kepingan manakah tidak digunakan dalam poster kapal ini?",
+        "choices": [
+          "Bulatan",
+          "Segi empat sama",
+          "Segi tiga"
+        ],
+        "answer": "Segi empat sama",
+        "hint": "Cari tingkap dan layar dahulu.",
+        "why": "Jawapannya segi empat sama. Cari tingkap dan layar dahulu.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Poster diperbuat hanya daripada segi tiga, segi empat tepat bukan persegi, dan bulatan"
+        }
+      },
+      {
+        "ask": "Apakah dua kepingan yang boleh mengisi dua ruang yang berlainan ini?",
+        "choices": [
+          "Segi tiga dan bulatan",
+          "Dua bulatan",
+          "Dua segi tiga"
+        ],
+        "answer": "Segi tiga dan bulatan",
+        "hint": "Setiap slot mempunyai garisan luar yang berlainan.",
+        "why": "Jawapannya segi tiga dan bulatan. Setiap slot mempunyai garisan luar yang berlainan.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Satu slot segi tiga dan satu slot bulatan"
+        }
+      },
+      {
+        "ask": "Aina mahu dua poster berbeza daripada kepingan yang sama. Apakah yang boleh dibuat?",
+        "choices": [
+          "Koyakkan semua kepingan",
+          "Pilih kepingan yang lain sahaja",
+          "Susun semula kepingan"
+        ],
+        "answer": "Susun semula kepingan",
+        "hint": "Kekalkan kepingan, tetapi ubah kedudukannya.",
+        "why": "Jawapannya susun semula kepingan. Kekalkan kepingan, tetapi ubah kedudukannya.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Dua susun atur contoh dengan inventori kepingan ditunjukkan"
+        }
+      }
+    ],
+    "closing": {
+      "title": "Misi Berjaya",
+      "text": "Syabas! Poster kapal siap ditampal. Aina dan Adam menggantung corak mereka di sebelah poster contoh.",
+      "skill": "Menyusun, menampal secara maya atau mewarnakan beberapa kepingan bentuk 2D untuk menghasilkan corak.",
+      "artPrompt": "Babak penutup menyambung gambar pembukaan, watak dan rupa objek kekal, format 2:1, tanpa teks AI. Poster kapal dari sisi: layar segi tiga, badan segi empat tepat, tiga tingkap bulatan; kepingan rata terpisah. Perubahan selepas misi: Poster kapal siap ditampal. Aina dan Adam menggantung corak mereka di sebelah poster contoh. Jadikan layar kekal segi tiga, badan segi empat tepat bukan persegi, dan tepat tiga tingkap bulatan."
+    }
+  },
+  {
+    "id": "selesaikan-bentuk",
+    "title": "Selesaikan",
+    "sp": [
+      "7.3.1"
+    ],
+    "objective": "Menggunakan nama, ciri, pola dan gabungan bentuk dalam situasi harian.",
+    "opening": {
+      "title": "Hari Pameran Pulau Bentuk",
+      "text": "Pondok Bentuk hampir dibuka. Papan tanda, laluan dan model masih perlu disemak oleh Aina, Adam dan Suku.",
+      "task": "Gunakan apa yang kamu tahu untuk bantu membuka pameran.",
+      "artPrompt": "Ilustrasi cerita 3D realistik mesra murid Tahun 1 Malaysia, cahaya lembut, pulau tropika Sabah, format 2:1; objek utama mudah dilihat tanpa teks AI. Pondok pameran dengan papan bentuk rata dan model blok tiga dimensi di meja berasingan."
+    },
+    "teroka": [
+      {
+        "title": "Pilih bentuk mengikut kegunaan",
+        "say": "Model blok berbentuk silinder boleh disurih pada tapak. Hasil surihannya bulatan.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Silinder, anak panah dan jejak bulatan"
+        }
+      },
+      {
+        "title": "Cari corak laluan",
+        "say": "Sebut nama dua blok pertama dan lihat sama ada susunan itu berulang.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Laluan kuboid, sfera, kuboid, slot kosong"
+        }
+      },
+      {
+        "title": "Semak pembinaan",
+        "say": "Padankan setiap blok dengan ruang yang ditunjukkan dalam pelan. Terangkan satu sebab pilihan kamu.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Model menara dan pelan silinder di bawah, kon di atas"
+        }
+      }
+    ],
+    "cuba": [
+      {
+        "prompt": "Apakah bentuk rata yang terhasil jika Aina menyurih tapak silinder?",
+        "items": [
+          "Segi tiga",
+          "Silinder",
+          "Bulatan"
+        ],
+        "answer": "Bulatan",
+        "hint": "Lihat bentuk garisan tepi tapak.",
+        "feedback": "Jawapannya bulatan. Lihat bentuk garisan tepi tapak."
+      },
+      {
+        "prompt": "Jejak laluan: kuboid, sfera, kuboid, kosong. Pilih blok yang hilang.",
+        "items": [
+          "Sfera",
+          "Kubus",
+          "Kon"
+        ],
+        "answer": "Sfera",
+        "hint": "Bandingkan kedudukan kedua dan keempat.",
+        "feedback": "Jawapannya sfera. Bandingkan kedudukan kedua dan keempat."
+      },
+      {
+        "prompt": "Pelan menara meminta silinder di bawah dan kon di atas. Pilih model yang sepadan.",
+        "items": [
+          "Kon di bawah, silinder di atas",
+          "Silinder di bawah, kon di atas",
+          "Kubus di bawah, kon di atas"
+        ],
+        "answer": "Silinder di bawah, kon di atas",
+        "hint": "Lihat blok bawah dahulu, kemudian blok atas.",
+        "feedback": "Jawapannya silinder di bawah, kon di atas. Lihat blok bawah dahulu, kemudian blok atas."
+      },
+      {
+        "prompt": [
+          "Sentuh blok bawah, kemudian blok atas yang sepadan dengan pelan: silinder di bawah dan kon di atas.",
+          [
+            "Silinder",
+            "Kon",
+            "Kubus"
+          ],
+          "Silinder, kon",
+          "Lihat kedudukan bawah dahulu.",
+          "Silinder ialah dasar dan kon diletakkan di atas."
+        ]
+      }
+    ],
+    "ingat": [
+      {
+        "front": "Jejak tapak silinder pada kertas. Bentuk apa?",
+        "back": "Bulatan."
+      },
+      {
+        "front": "Bagaimana melengkapkan pola?",
+        "back": "Cari kumpulan yang berulang, kemudian isi tempat kosong."
+      },
+      {
+        "front": "Apakah semakan pertama apabila memasang model dari pelan?",
+        "back": "Padankan bentuk dan tempat setiap blok."
+      },
+      {
+        "front": "Kad tanpa sisi lurus. Pilih bentuk apa?",
+        "back": "Bulatan. Tepi bulatan melengkung."
+      }
+    ],
+    "core": [
+      {
+        "ask": "Apakah bentuk rata yang terhasil jika Aina menyurih tapak silinder?",
+        "choices": [
+          "Segi tiga",
+          "Silinder",
+          "Bulatan"
+        ],
+        "answer": "Bulatan",
+        "hint": "Lihat bentuk garisan tepi tapak.",
+        "why": "Jawapannya bulatan. Lihat bentuk garisan tepi tapak.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Silinder dan kertas kosong"
+        }
+      },
+      {
+        "ask": "Suku mahu model yang tidak mempunyai permukaan rata. Pilih model.",
+        "choices": [
+          "Kubus",
+          "Sfera",
+          "Silinder"
+        ],
+        "answer": "Sfera",
+        "hint": "Cari objek yang melengkung dari semua arah.",
+        "why": "Jawapannya sfera. Cari objek yang melengkung dari semua arah.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Tiga blok model seperti pilihan"
+        }
+      },
+      {
+        "ask": "Jejak laluan: kuboid, sfera, kuboid, kosong. Pilih blok yang hilang.",
+        "choices": [
+          "Sfera",
+          "Kubus",
+          "Kon"
+        ],
+        "answer": "Sfera",
+        "hint": "Bandingkan kedudukan kedua dan keempat.",
+        "why": "Jawapannya sfera. Bandingkan kedudukan kedua dan keempat.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Tiga blok dan satu slot kosong"
+        }
+      },
+      {
+        "ask": "Adam perlukan kepingan rata dengan tiga bucu untuk layar poster. Pilih kepingan.",
+        "choices": [
+          "Bulatan",
+          "Segi empat sama",
+          "Segi tiga"
+        ],
+        "answer": "Segi tiga",
+        "hint": "Kira penjuru setiap kepingan.",
+        "why": "Jawapannya segi tiga. Kira penjuru setiap kepingan.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Tiga kad untuk layar, setara saiz"
+        }
+      },
+      {
+        "ask": "Pelan menara meminta silinder di bawah dan kon di atas. Pilih model yang sepadan.",
+        "choices": [
+          "Kon di bawah, silinder di atas",
+          "Silinder di bawah, kon di atas",
+          "Kubus di bawah, kon di atas"
+        ],
+        "answer": "Silinder di bawah, kon di atas",
+        "hint": "Lihat blok bawah dahulu, kemudian blok atas.",
+        "why": "Jawapannya silinder di bawah, kon di atas. Lihat blok bawah dahulu, kemudian blok atas.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Tiga model dipaparkan seperti pilihan"
+        }
+      }
+    ],
+    "bonus": [
+      {
+        "ask": "Apakah bentuk pada label yang paling khusus jika satu muka kubus disurih?",
+        "choices": [
+          "Segi tiga",
+          "Segi empat sama",
+          "Bulatan"
+        ],
+        "answer": "Segi empat sama",
+        "hint": "Jejak empat sisi sama panjang pada muka itu.",
+        "why": "Jawapannya segi empat sama. Jejak empat sisi sama panjang pada muka itu.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Satu muka kubus menyentuh kertas, hasil surihan tidak ditanda"
+        }
+      },
+      {
+        "ask": "Aina mahu memilih kad yang tidak mempunyai sisi lurus untuk roda poster. Bentuk apa sesuai?",
+        "choices": [
+          "Bulatan",
+          "Segi tiga",
+          "Segi empat tepat"
+        ],
+        "answer": "Bulatan",
+        "hint": "Cari bentuk yang tepinya hanya melengkung.",
+        "why": "Jawapannya bulatan. Cari bentuk yang tepinya hanya melengkung.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Slot roda pada poster dan tiga kepingan"
+        }
+      },
+      {
+        "ask": "Pola hiasan ialah bulatan, segi empat sama, segi tiga. Pilih dua bentuk pertama untuk kumpulan baharu.",
+        "choices": [
+          "Segi empat sama dan segi tiga",
+          "Segi tiga dan bulatan",
+          "Bulatan dan segi empat sama"
+        ],
+        "answer": "Bulatan dan segi empat sama",
+        "hint": "Setiap kumpulan bermula seperti kumpulan di kiri.",
+        "why": "Jawapannya bulatan dan segi empat sama. Setiap kumpulan bermula seperti kumpulan di kiri.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Dua unit lengkap dan dua slot kosong selepasnya"
+        }
+      },
+      {
+        "ask": "Apakah bentuk kepala dan badan robot dalam gambar?",
+        "choices": [
+          "Sfera dan kon",
+          "Kubus dan kuboid",
+          "Silinder dan sfera"
+        ],
+        "answer": "Kubus dan kuboid",
+        "hint": "Lihat kepala dahulu, kemudian badan.",
+        "why": "Jawapannya kubus dan kuboid. Lihat kepala dahulu, kemudian badan.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Robot kepala kubus dan badan kuboid memanjang"
+        }
+      },
+      {
+        "ask": "Kad A berbentuk bulatan. Kad B berbentuk segi tiga. Kad manakah sesuai untuk satu tanda dengan tiga sisi lurus?",
+        "choices": [
+          "Kad B",
+          "Kad A",
+          "Kedua-dua kad"
+        ],
+        "answer": "Kad B",
+        "hint": "Semak bilangan sisi lurus pada kedua-dua kad.",
+        "why": "Jawapannya kad b. Semak bilangan sisi lurus pada kedua-dua kad.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Kad A bulatan dan Kad B segi tiga dengan label jelas"
+        }
+      }
+    ],
+    "closing": {
+      "title": "Misi Berjaya",
+      "text": "Syabas! Semua model, papan tanda dan pola laluan sudah disemak. Pintu pondok dibuka.",
+      "skill": "Menggunakan nama, ciri, pola dan gabungan bentuk dalam situasi harian.",
+      "artPrompt": "Babak penutup menyambung gambar pembukaan, watak dan rupa objek kekal, format 2:1, tanpa teks AI. Pondok pameran dengan papan bentuk rata dan model blok tiga dimensi di meja berasingan. Perubahan selepas misi: Semua model, papan tanda dan pola laluan sudah disemak. Pintu pondok dibuka."
+    }
+  }
+]
