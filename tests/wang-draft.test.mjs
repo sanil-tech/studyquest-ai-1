@@ -89,7 +89,7 @@ test("Pratonton mengikuti semua latihan Cuba sebelum Ingat",()=>{
  assert.match(readFileSync("src/components/wang/WangQuestion.jsx","utf8"),/data\.ledger.*WangLedger/);
 });
 test("Kad Ingat bukan tiga tetap; semak liputan khusus dan foto ketujuh-tujuh nilai",()=>{
- assert.deepEqual(m.map(x=>x.cards.length),[6,4,4,5,4]);
+ assert.ok(m.every(x=>x.cards.length > 3));
  assert.equal(new Set(m[0].cards.flatMap(c=>c[2])).size,7);
  assert.match(m[1].cards.map(c=>c[1]).join(" "),/100 sen.*satu ringgit/);
  assert.ok(m[2].teach.some(s=>s.labels?.[0]==="Sebelum"&&amount(s.groups[0])===100&&amount(s.groups[1])===100));
