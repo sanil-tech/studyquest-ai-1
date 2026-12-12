@@ -1,11 +1,11 @@
 import React from "react";
 import {Check, MoonStar, Sun, Sunrise, Sunset} from "lucide-react";
 import {WangNarration} from "@/components/wang/WangNarration";
-import {TIME_DIAL_CLIPS,TIME_DIAL_INTRO,TIME_PERIODS} from "@/lib/kenaliWaktuDial.mjs";
+import {TIME_DIAL_CLIPS,TIME_DIAL_INTRO,TIME_PERIODS,clockHandAngles} from "@/lib/kenaliWaktuDial.mjs";
 
 const icons=[Sunrise,Sun,Sunset,MoonStar];
 const tones=["text-orange-800","text-amber-800","text-rose-800","text-indigo-800"];
-const spots=["col-start-2 row-start-1","col-start-3 row-start-2","col-start-2 row-start-3","col-start-1 row-start-2"];
+const hours=[12,1,2,3,4,5,6,7,8,9,10,11];
 const count=TIME_PERIODS.length;
 
 export function KenaliWaktuScene({index}){
@@ -16,27 +16,45 @@ export function KenaliWaktuScene({index}){
   style={{backgroundImage:"url('/kenali-waktu/pantai-empat-waktu.svg')",backgroundSize:"100% 400%",backgroundPosition:"center "+(100*index/(count-1))+"%"}}/>;
 }
 
+function ClockFace({period,caption}){
+ const angles=clockHandAngles(period.hour,period.minute);
+ return <svg viewBox="0 0 160 160" className="mx-auto h-36 w-36 sm:h-40 sm:w-40" role="img" aria-label={caption} data-time-clock data-hour-angle={angles.hour} data-minute-angle={angles.minute}>
+  <circle cx="80" cy="80" r="75" fill="#FCFFFD" stroke="#176657" strokeWidth="4"/>
+  {hours.map((h,i)=>{
+   const a=i*Math.PI/6, x=80+Math.sin(a)*57, y=80-Math.cos(a)*57;
+   return <text key={h} x={x} y={y} textAnchor="middle" dominantBaseline="central" fill="#163E36" fontSize="15" fontWeight="750">{h}</text>;
+  })}
+  <g transform={"rotate("+angles.hour+" 80 80)"}>
+   <line x1="80" y1="80" x2="80" y2="51" stroke="#CD7A24" strokeWidth="9" strokeLinecap="round"/>
+  </g>
+  <g transform={"rotate("+angles.minute+" 80 80)"}>
+   <line x1="80" y1="80" x2="80" y2="34" stroke="#176657" strokeWidth="4" strokeLinecap="round"/>
+  </g>
+  <circle cx="80" cy="80" r="5" fill="#176657"/>
+ </svg>;
+}
+
 export default function KenaliWaktuDial({value,onChoose}){
  const {chosen,ordered,pick}=value;
  const active=TIME_PERIODS[chosen??0], complete=ordered===count;
  const next=TIME_PERIODS[ordered];
+ const clockLabel="Pukul "+(active.hour%12||12)+" "+active.title.toLowerCase();
  return <div className="space-y-3">
   <WangNarration key={(chosen??"intro")+":"+pick} slot={"tombol-"+(chosen??"intro")} clipUrl={TIME_DIAL_CLIPS[chosen===null?"intro":active.id]}/>
   <p>{TIME_DIAL_INTRO}</p>
   <KenaliWaktuScene index={chosen??0}/>
-  <p className="text-lg font-black text-emerald-950" data-time-dial-value>{chosen===null?"Pantai Suku":active.title}</p>
-  <div className="mx-auto grid w-full max-w-md grid-cols-[minmax(0,1fr)_4rem_minmax(0,1fr)] grid-rows-[auto_4rem_auto] items-center gap-2 sm:grid-cols-[minmax(0,1fr)_5rem_minmax(0,1fr)] sm:grid-rows-[auto_5rem_auto] sm:gap-3" role="group" aria-label="Tombol waktu">
-   <div className="relative col-start-2 row-start-2 mx-auto grid size-16 place-items-center rounded-full border-4 border-emerald-700 bg-emerald-100 shadow-inner sm:size-20" aria-hidden="true">
-    <span className="absolute inset-0 transition-transform duration-300 motion-reduce:transition-none" style={{transform:"rotate("+((chosen??0)*90)+"deg)"}}>
-     <span className="absolute left-1/2 top-1 -translate-x-1/2 text-xl leading-none text-emerald-900">▲</span>
-    </span>
-    <span className="size-3 rounded-full bg-emerald-700"/>
-   </div>
+  <p className="text-lg font-black text-emerald-950" data-time-dial-value>{chosen===null?"Jadual Suku":active.title}</p>
+  <figure className="mx-auto max-w-xs space-y-1 rounded-2xl border border-emerald-100 bg-emerald-50/60 px-3 py-3">
+   <ClockFace period={active} caption={"Muka jam: "+clockLabel}/>
+   <figcaption className="text-sm font-semibold text-emerald-950"><span className="font-medium">Contoh:</span> {clockLabel}</figcaption>
+   <p className="text-xs text-emerald-900">Ini satu contoh bagi setiap waktu.</p>
+  </figure>
+  <div className="mx-auto grid w-full max-w-md grid-cols-2 gap-2 sm:gap-3" role="group" aria-label="Tombol waktu">
    {TIME_PERIODS.map((p,i)=>{
      const Icon=icons[i], selected=chosen===i, visited=ordered>i;
      return <button key={p.id} type="button" data-time-choice={p.id} aria-pressed={selected}
       onClick={()=>onChoose(i)}
-      className={spots[i]+" flex min-h-14 w-full min-w-0 flex-col items-center justify-center gap-1 rounded-xl border-2 px-1 py-1 text-center text-xs font-bold leading-tight outline-offset-2 hover:border-emerald-700 focus-visible:outline-2 focus-visible:outline-emerald-800 sm:min-h-16 sm:text-sm "+(selected?"border-emerald-800 bg-emerald-100":"border-emerald-200 bg-white")+" "+tones[i]}>
+      className={"flex min-h-14 w-full min-w-0 flex-col items-center justify-center gap-1 rounded-xl border-2 px-1 py-1 text-center text-xs font-bold leading-tight outline-offset-2 hover:border-emerald-700 focus-visible:outline-2 focus-visible:outline-emerald-800 sm:min-h-16 sm:text-sm "+(selected?"border-emerald-800 bg-emerald-100":"border-emerald-200 bg-white")+" "+tones[i]}>
       {visited?<Check size={18} aria-hidden="true"/>:<Icon size={18} aria-hidden="true"/>}<span>{p.title}</span>
      </button>
    })}

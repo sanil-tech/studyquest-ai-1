@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {INITIAL_TIME_DIAL,selectTimeDial,TIME_PERIODS,TIME_DIAL_CLIPS,panelIndexForImage} from '../src/lib/kenaliWaktuDial.mjs';
+import {INITIAL_TIME_DIAL,selectTimeDial,TIME_PERIODS,TIME_DIAL_CLIPS,panelIndexForImage,clockHandAngles} from '../src/lib/kenaliWaktuDial.mjs';
 
 test('Every time choice changes the scene and can replay; only the four in order pass',()=>{
  let s=selectTimeDial(INITIAL_TIME_DIAL,3);
@@ -29,4 +29,12 @@ test('All four images map to the same scene set and have distinct Leda clips',()
  });
  assert.equal(new Set(Object.values(TIME_DIAL_CLIPS)).size,5);
  assert.equal(panelIndexForImage('/kenali-waktu/misi.svg'),-1);
+});
+
+test('Tombol menunjukkan waktu contoh pada kedudukan jarum jam yang betul',()=>{
+ assert.deepEqual(TIME_PERIODS.map(x=>x.hour),[7,12,18,20]);
+ assert.deepEqual(TIME_PERIODS.map(x=>clockHandAngles(x.hour,x.minute)),[
+  {hour:210,minute:0},{hour:0,minute:0},{hour:180,minute:0},{hour:240,minute:0}
+ ]);
+ assert.deepEqual(clockHandAngles(3,30),{hour:105,minute:180});
 });

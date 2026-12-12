@@ -1,8 +1,8 @@
 export const TIME_PERIODS=[
- {id:"pagi",title:"Pagi",cue:"Suku baru bangun tidur. Cahaya pagi masuk melalui tingkap rumahnya di tepi pantai."},
- {id:"tengah-hari",title:"Tengah hari",cue:"Matahari tinggi. Suku dan Kawan Ketam makan bersama."},
- {id:"petang",title:"Petang",cue:"Suku memandang matahari yang hampir terbenam di ufuk laut."},
- {id:"malam",title:"Malam",cue:"Suku mendongak ke arah bintang di langit yang gelap."}
+ {id:"pagi",title:"Pagi",hour:7,minute:0,cue:"Suku baru bangun tidur. Cahaya pagi masuk melalui tingkap rumahnya di tepi pantai."},
+ {id:"tengah-hari",title:"Tengah hari",hour:12,minute:0,cue:"Matahari tinggi. Suku dan Kawan Ketam makan bersama."},
+ {id:"petang",title:"Petang",hour:18,minute:0,cue:"Suku memandang matahari yang hampir terbenam di ufuk laut."},
+ {id:"malam",title:"Malam",hour:20,minute:0,cue:"Suku mendongak ke arah bintang di langit yang gelap."}
 ];
 export const TIME_DIAL_CLIPS={
  "pagi": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4e8971865ddc47a4762b2ed00764630e_speech_4b851a82.audio",
@@ -19,4 +19,8 @@ export function selectTimeDial(state,index){
 }
 export function panelIndexForImage(src){
  return TIME_PERIODS.findIndex(({id})=>src==="/kenali-waktu/"+id+".svg");
+}
+
+export function clockHandAngles(hour,minute){
+ return {hour:(hour%12)*30+minute*.5,minute:minute*6};
 }
