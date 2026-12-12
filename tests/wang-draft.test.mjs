@@ -108,3 +108,14 @@ test("Kenali Wang menutup cerita dengan ilustrasi baharu, dan foto wang sebenar 
  const art=readFileSync("src/assets/images/kenali-wang-babak-penutup.webp");
  assert.equal(art.subarray(8,12).toString(),"WEBP");
 });
+test("Empat misi tambahan ada dua panel berasingan dan menggunakan foto sebenar sebagai fokus wang",()=>{
+ const story=readFileSync("src/components/wang/WangStory.jsx","utf8");
+ for(const name of ["nilai-wang","tukar-wang","catat-wang","selesaikan"]){
+  const img=readFileSync("src/assets/images/"+name+"-babak-pasang.webp");
+  assert.equal(img.subarray(8,12).toString(),"WEBP");
+ }
+ assert.match(story,/marginLeft:ending\?"-100%":"0"/);
+ assert.match(story,/Lihat wang selepas misi/);
+ assert.match(story,/groups=\{money.groups\}/);
+ assert.match(readFileSync("src/components/wang/WangVisual.jsx","utf8"),/<MoneyPhoto/);
+});
