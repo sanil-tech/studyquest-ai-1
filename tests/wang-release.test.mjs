@@ -27,3 +27,29 @@ test("katalog Wang tidak dibuka sehingga rekod pelajaran semua diterbitkan",asyn
  const r=await wangProgressOperation(db,"demo",{mode:"catalog"});
  assert.equal(r.status,404);assert.equal(progressRead,0);
 });
+
+test("bonus Kenali Wang: susunan pelbagai, audio dan markah kekal padan",async()=>{
+ const {wangQuestionPresentation}=await import("../src/data/kssr/wangQuestionPresentation.mjs");
+ const {WANG_ANSWER_PLAN}=await import("../src/data/kssr/wangAnswerCuePlan.mjs");
+ const {WANG_AUDIO_CORRECTIONS}=await import("../src/data/kssr/wangAudioCorrections.mjs");
+ const {WANG_ANSWER_AUDIO}=await import("../src/data/kssr/wangAnswerCueAudio.mjs");
+ const audio={...WANG_ANSWER_AUDIO,...WANG_AUDIO_CORRECTIONS};
+ const mission=WANG_MISSIONS[0];
+ const positions=[],recorded=[];
+ mission.bonus.forEach((q,i)=>{
+  const {options}=wangQuestionPresentation(mission.id,"bonus-"+i,q.choices);
+  assert.deepEqual(options.map(o=>o.value).sort(),[...q.choices].sort());
+  for(const {value,audioSlot} of options){
+   const id=mission.id+"--"+audioSlot;
+   assert.ok(WANG_ANSWER_PLAN.some(x=>x.id===id));
+   assert.ok(audio[id]);
+   assert.equal(Number(audioSlot.split("-").at(-1)),q.choices.indexOf(value));
+  }
+  const correct=options.findIndex(o=>o.value===q.answer);
+  positions.push(correct); recorded.push(q.choices.indexOf(options[correct].value));
+ });
+ assert.deepEqual(positions,[0,2,1,0,1]);
+ assert.ok(validWangAnswers(mission.id,"bonus",recorded));
+ const q=WANG_MISSIONS[1].bonus[0];
+ assert.deepEqual(wangQuestionPresentation(WANG_MISSIONS[1].id,"bonus-0",q.choices).options.map(x=>x.value),q.choices);
+});
