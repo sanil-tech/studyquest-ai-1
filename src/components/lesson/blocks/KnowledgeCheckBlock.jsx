@@ -1,4 +1,3 @@
-import WangPilotCheck from "./WangPilotCheck";
 // src/components/lesson/blocks/KnowledgeCheckBlock.jsx
 // Blok 6: Kuiz Penguasaan PBD
 // Menyokong Bank 10+ Soalan PBD dengan penggiliran soalan baharu & rawak pilihan jawapan
@@ -125,10 +124,7 @@ function selectRotatedQuestions({
   return shuffleArray(chosen).map(shuffleQuestionOptions);
 }
 
-export default function KnowledgeCheckBlock(props) {
-  return props.content?.studio_core_bonus ? <WangPilotCheck {...props} /> : <LegacyKnowledgeCheckBlock {...props} />;
-}
-function LegacyKnowledgeCheckBlock({
+export default function KnowledgeCheckBlock({
   content,
   studentName,
   ageTier,

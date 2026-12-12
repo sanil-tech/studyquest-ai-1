@@ -1,3 +1,4 @@
+import KenaliWangStudioPilot from "@/components/lesson/KenaliWangStudioPilot";
 import { isKenaliWang, WANG_DRAFT_KEY, WANG_PROFILE, WANG_REFERENCE, checkWangQuestions } from "@/services/studyQuestKenaliWangPilot.mjs";
 import { ADD_SUB_CHAPTER } from "@/data/kssr/tambahTolakTahun1.mjs";
 import ReviewedNumberProductionImport from "@/components/admin/ReviewedNumberProductionImport";
@@ -1791,7 +1792,10 @@ export default function AdminContentStudio() {
                 />
               ) : (
                 <div className="p-4 sm:p-6 bg-[#F7F8F4] rounded-2xl border border-[#DEE3D8]">
-                  <LessonShellRenderer
+                  {activeLesson.studio_pilot?.profile === WANG_PROFILE
+                    ? <KenaliWangStudioPilot key={activeLesson.id} lessonShell={activeLesson}
+                        onLessonComplete={() => toast({title:"Pratonton Kenali Wang selesai"})} />
+                    : <LessonShellRenderer
                     key={activeLesson?.id || activeMeta.sp_code}
                     lessonShell={activeLesson}
                     studentName="Aiman"
@@ -1804,7 +1808,7 @@ export default function AdminContentStudio() {
                         description: "Murid berjaya menamatkan kesemua tahap pelajaran ini."
                       });
                     }}
-                  />
+                  />}
                 </div>
               )}
             </>

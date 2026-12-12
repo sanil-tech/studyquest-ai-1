@@ -23,10 +23,10 @@ const identification = [
 ];
 export function wangQuestions() {
   const questions=identification.map(([round,id,...distractors],i)=>{
-    const options=distractors.filter(Boolean).map(label);
+    const options=distractors.filter(Boolean).map(code=>spoken[code]);
     const pos=i%(options.length+1);
-    options.splice(pos,0,label(id));
-    return {round,stem:'Apakah nilai wang ini?',visual:visual(id),options,correct_index:pos,
+    options.splice(pos,0,spoken[id]);
+    return {round,stem:'Bagaimanakah kamu menyebut nilai wang ini?',visual:visual(id),options,correct_index:pos,
       explanation:`Ini ${type(id).toLowerCase()} bernilai ${spoken[id]}.`};
   });
   for (const [id,position] of [['20sen',0],['RM1',1],['50sen',1]]) {
@@ -75,10 +75,10 @@ export function fillKenaliWangPilot(shell, raw) {
   Object.assign(example.content,{problem_statement:'Adakah RM5 ini duit syiling atau wang kertas?',visual:visual('RM5'),
     solution_steps:['Lihat bentuk wang ini.','Cari tanda RM5.','Ini wang kertas lima ringgit.'],
     common_mistake:'Memilih berdasarkan warna sahaja.',correct_reasoning:'Lihat bentuk dan baca nilai pada wang.'});
-  cuba.content.widget_type='quiz_wheel';
-  cuba.content.instruction='Putar roda. Sentuh jawapan yang betul.';
+  cuba.content.widget_type='quiz_wheel'; // Underlying editor schema; pilot preview uses direct touch.
+  cuba.content.instruction='Sentuh jawapan yang betul.';
   cuba.content.seed_data={questions:['5sen','RM1','50sen','RM10'].map(id=>({question:`${label(id)} ini duit syiling atau wang kertas?`,
-    options:['Duit syiling','Wang kertas'], correct_index:id.startsWith('RM')?1:0, explanation:`Ini ${type(id).toLowerCase()}.`}))};
+    options:['Duit syiling','Wang kertas'], visual:visual(id), correct_index:id.startsWith('RM')?1:0, explanation:`Ini ${type(id).toLowerCase()}.`}))};
   Object.assign(quiz.content,{title:'Pengukuhan',questions:wangQuestions(),quiz_round_size:5,studio_core_bonus:true});
   Object.assign(recall.content,{summary_points:['Lihat bentuk wang.','Baca angka dan tanda pada wang.'],memory_tip:'Lihat bentuk. Baca nilainya.',
     flashcards:[...coins,...notes].map(id=>({term:label(id),definition:`${type(id)}: ${spoken[id]}.`}))});
