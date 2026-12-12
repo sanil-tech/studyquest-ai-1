@@ -150,6 +150,7 @@ export function PadananPilot({onRestart,learningStage,onLearningStageChange,soun
   }
   function select(baris,i){
     const next=sentuhObjek(pairs,model,baris,i);
+    if(next.pesan&&cue==="cuba-atas")playAgain();
     setPairs(next);setHint(next.pesan?beriPetunjuk(next,model):null);setHelpVoice(Boolean(next.pesan));
   }
   return <section className="pd-lesson" aria-label="Banyak dan Sedikit">
@@ -183,7 +184,7 @@ export function PadananPilot({onRestart,learningStage,onLearningStageChange,soun
         <p>{COPY[practiceCue]}</p>
         <Board model={model} pairs={pairs.pasangan} pick={pairs.dipilih} onPick={select} highlight={nextVisualCue} showLeft={ready} labels={["Baris atas","Baris bawah"]}/>
         <div className="pd-feedback" role="status">{pairs.pesan?"Mula dengan rambutan di baris atas.":pairs.pasangan.length>0?pairs.pasangan.length+" pasangan":""}</div>
-        {!ready&&<button type="button" className="pd-action pd-alt" onClick={()=>{setHint(beriPetunjuk(pairs,model));setHelpVoice(true);}}><HelpCircle size={20} aria-hidden="true"/> Bantu saya</button>}
+        {!ready&&<button type="button" className="pd-action pd-alt" onClick={()=>{setHint(beriPetunjuk(pairs,model));setHelpVoice(true);if(cue===(pairs.dipilih===null?"cuba-atas":"cuba-bawah"))playAgain();}}><HelpCircle size={20} aria-hidden="true"/> Bantu saya</button>}
         {ready&&<Next onClick={()=>{if(!independent){setTrial(i=>i+1);setPairs(mulaPadanan());setHint(null);setHelpVoice(false);}else go(3);}}>{independent?"Kad Ingat":trial===0?"Cuba lagi":"Cuba sendiri"}</Next>}
       </>}
       {stage===3&&<>

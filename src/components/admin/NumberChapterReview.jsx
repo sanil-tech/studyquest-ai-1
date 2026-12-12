@@ -29,6 +29,7 @@ import { readTwentyJourney } from "../../../base44/shared/kenaliTwentyLearning.m
 import { readTulisRows } from "../../../base44/shared/tulisTwentyRelease.mjs";
 import NumberBatchReview from "./NumberBatchReview";
 import SukuTrail from "@/components/lesson/SukuTrail";
+import {PadananPilot} from "@/pages/AdminPadananPreview";
 import MathVisualDiagram from "@/components/lesson/MathVisualDiagram";
 import KenaliHundredJourney from "@/components/lesson/KenaliHundredJourney";
 import PlaceValueMissionPreview from "@/components/lesson/PlaceValueMissionPreview";
@@ -119,7 +120,7 @@ export function CuratedNumberJourney({kind,lesson,title,onMap,trialClips,student
  return <section aria-label={(student?"Pengembaraan ":"Pratonton ")+title} className="mx-auto w-full max-w-2xl min-w-0 space-y-4 text-teal-950">
   <h2 className="break-words text-2xl font-extrabold">{title}</h2>
   <SukuTrail stage={stage} furthest={furthest} complete={done||(comparison?(offer||index>=5):roundSolved)} onGoTo={done||offer||index>=5?undefined:go}/>
-  <ReviewNarrationSwitch/><ReviewNarration slot={slot} waiting={waitingAudio} onPlayback={setHeardSlot}/>
+  <ReviewNarrationSwitch/><ReviewNarration slot={comparison&&stage>=1&&stage<=3?null:slot} waiting={waitingAudio} onPlayback={setHeardSlot}/>
   {done?<SukuMissionSuccess mission={kind} onMap={onMap} scene={endingScene} clips={trialClips} audioEnabled={!!voice?.enabled}/>:<>
   {stage===0&&<div className={card}>
    <MissionPersonalGreeting/>
@@ -127,16 +128,17 @@ export function CuratedNumberJourney({kind,lesson,title,onMap,trialClips,student
    <h3 className="text-xl font-bold">Misi Suku Penyu</h3><p>{comparison?story.story_text:"Kereta mainan Haris berhenti di nombor 27. Ada satu stesen di kiri dan satu lagi di kanan."}</p><p>{comparison?story.help_continuation:"Bantu Haris cari stesen yang lebih dekat. Suku akan tunjuk cara mengira jaraknya di Teroka."}</p>
    <button type="button" className={button} onClick={()=>go(1)}>Mula pengembaraan</button>
   </div>}
-  {stage===1&&<div className={card}><p className="text-sm font-semibold">Contoh {sample+1} daripada 4</p>
+  {comparison&&stage>=1&&stage<=3&&<PadananPilot learningStage={stage} onLearningStageChange={go} soundEnabled={Boolean(voice?.enabled)}/>}
+  {!comparison&&stage===1&&<div className={card}><p className="text-sm font-semibold">Contoh {sample+1} daripada 4</p>
    <h3 className="text-xl font-bold">{comparison?c.title:roundExample.title}</h3>
    {comparison?<><MobileVisual visual={c.visual}/><p className="whitespace-pre-line">{c.explanation}</p></>:<BundarDistanceGuide {...roundExample} reveal/>}
    <button type="button" className={button} data-suku-next={!voice?.enabled||!voice?.urls?.[slot]?"quiet":heardSlot===slot?"ready":undefined} onClick={()=>{setHeardSlot(null);if(sample===3)go(2);else setSample(i=>i+1);}}>{sample===3?"Cuba sendiri":"Contoh seterusnya"}</button></div>}
-  {stage===2&&<div className={card}><h3 className="text-xl font-bold">Cuba bersama Suku</h3><p>{tryStem}</p>{comparison?<MobileVisual visual={{type:"compare_groups",topLabel:"Kumpulan A",topCount:4,topItem:"rambutan",bottomLabel:"Kumpulan B",bottomCount:7,bottomItem:"rambutan",showPairing:false}}/>:<BundarDistanceGuide start={70} number={76} reveal={choice===tryAnswer}/>}
+  {!comparison&&stage===2&&<div className={card}><h3 className="text-xl font-bold">Cuba bersama Suku</h3><p>{tryStem}</p>{comparison?<MobileVisual visual={{type:"compare_groups",topLabel:"Kumpulan A",topCount:4,topItem:"rambutan",bottomLabel:"Kumpulan B",bottomCount:7,bottomItem:"rambutan",showPairing:false}}/>:<BundarDistanceGuide start={70} number={76} reveal={choice===tryAnswer}/>}
    <div className="sq-choice-stack" role="group" aria-label="Pilihan jawapan">{choices.map(c=><button type="button" className={neutral} aria-pressed={choice===c} disabled={choice===tryAnswer} key={c} onClick={()=>setChoice(c)}>{c}</button>)}</div>
    {choice&&<p role="status">{choice===tryAnswer?(comparison?"Betul! Kumpulan 7 ada tiga buah berbaki. Jadi kumpulan 4 lebih sedikit.":"Betul! 76 lebih dekat dengan 80."):(comparison?"Cuba padankan dua kumpulan itu satu dengan satu.":"Kira jarak dari 76 ke 70 dan ke 80.")}</p>}
    {choice===tryAnswer&&<button type="button" className={button} onClick={()=>go(3)}>Buka kad imbas</button>}
   </div>}
-  {stage===3&&<RecallReveal prompt={flash.front} answer={flash.back} revealed={reveal} onReveal={()=>setReveal(v=>!v)} onNext={()=>go(4)}>{comparison?<RambutanPairs revealed={reveal}/>:<BundarDistanceGuide start={20} number={25} reveal={reveal}/>}</RecallReveal>}
+  {!comparison&&stage===3&&<RecallReveal prompt={flash.front} answer={flash.back} revealed={reveal} onReveal={()=>setReveal(v=>!v)} onNext={()=>go(4)}>{comparison?<RambutanPairs revealed={reveal}/>:<BundarDistanceGuide start={20} number={25} reveal={reveal}/>}</RecallReveal>}
   {stage===4&&!done&&(!offer||(!comparison&&!roundSolved))&&<PracticeSoundSwitch celebration={celebration}/>}
   {stage===4&&(offer?(!comparison&&!roundSolved?<BundarMissionDrive renderNarration={cue=><ReviewNarration slot={cue}/>} onArrive={()=>progress.finish(()=>{if(!trialClips)celebration.reward();setRoundSolved(true);})}/>:<SukuMissionSuccess mission={kind} onMap={onMap} scene={endingScene} clips={trialClips} audioEnabled={!!trialClips&&!!voice?.enabled} onBonus={()=>{progress.onBonusStart?.();setIndex(5);setChoice("");setOffer(false);}}/>):<div className={card}><p>{index<5?"Teras":"Pilihan"} · Soalan {index%5+1} daripada 5</p><h3 className="text-xl font-bold">{q.stem}</h3><MobileVisual visual={q.visual}/>
     <div className="sq-choice-stack" role="group" aria-label="Pilihan jawapan">{q.choices.map(c=><button type="button" className={neutral} key={c} aria-pressed={choice===c} disabled={choice===q.answer} onClick={()=>{if(choice===q.answer)return;setChoice(c);if(c===q.answer){setWaitingAudio(true);if(!celebration.reward(()=>setWaitingAudio(false)))setWaitingAudio(false);}}}>{c}</button>)}</div>

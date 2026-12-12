@@ -56,3 +56,14 @@ test("five main and five optional bonus prompts, each with one mathematically co
  }
  for(const k of ["lebih","kurang","sama"]){assert.ok(PADANAN_AUDIO["kad-"+k]&&PADANAN_AUDIO["jawab-"+k]);}
 });
+
+test("only the three interior stops of the published comparison use the interactive learning section",async()=>{
+ const student=readFileSync(new URL("../src/components/lesson/BanyakSedikitStudent.jsx",import.meta.url),"utf8");
+ assert.match(student,/stage>=1&&stage<=3&&<PadananPilot learningStage=\{stage\}/);
+ assert.match(student,/stage===0&&[\s\S]*?<MissionPersonalGreeting\/>/);
+ assert.match(student,/practiceQuestions\(kind\)\[index\]/);
+ assert.match(student,/index===4\?onCoreComplete:index===9\?onBonusComplete/);
+ assert.match(student,/<SukuMissionSuccess mission="compare"/);
+ const studio=readFileSync(new URL("../src/services/aiContentFiller.js",import.meta.url),"utf8");
+ assert.match(studio,/CUBA: gunakan widget sedia ada untuk murid menyentuh/);
+});
