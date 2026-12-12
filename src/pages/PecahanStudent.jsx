@@ -1,3 +1,4 @@
+import {readPecahanVoice,savePecahanVoice,startPecahanNarration} from "@/lib/pecahanVoicePreference.mjs";
 import React,{createContext,useCallback,useContext,useEffect,useId,useMemo,useRef,useState} from "react";
 import {Link,useSearchParams} from "react-router-dom";
 import {ArrowLeft,ArrowRight,Compass,Flag} from "lucide-react";
@@ -182,17 +183,12 @@ function StageNarration({slot,story=false,onEnded,fallback}){
  useEffect(()=>{
   const node=audio.current;
   if(!enabled||!url||!node)return;
-  let current=true;
-  const artwork=story?node.closest("article")?.querySelector(".fp-scene-v2 img"):null;
+  const scope=node.closest("article");
+  const artwork=story?scope?.querySelector(".fp-scene-v2 img"):null;
   setBlocked(false);
-  const recover=()=>{if(current)setBlocked(true);};
-  const watchdog=window.setTimeout(()=>{if(node.paused&&!node.ended)recover();},7000);
-  const start=()=>{if(current)node.play().catch(recover);};
-  if(artwork&&!artwork.complete){
-   artwork.addEventListener("load",start,{once:true});
-   artwork.addEventListener("error",start,{once:true});
-  }else start();
-  return ()=>{current=false;window.clearTimeout(watchdog);node.pause();artwork?.removeEventListener("load",start);artwork?.removeEventListener("error",start);};
+  const watchdog=window.setTimeout(()=>{if(node.paused&&!node.ended)setBlocked(true);},7000);
+  const stop=startPecahanNarration({node,artwork,scope,onBlocked:()=>setBlocked(true),retryOnGesture:slot==="opening"});
+  return ()=>{window.clearTimeout(watchdog);stop();};
  },[url,enabled,story,slot]);
  if(!url||!enabled)return fallback??null;
  return <><audio key={url} ref={audio} src={url} preload="auto" onError={()=>setBlocked(true)} onPlaying={()=>setBlocked(false)} onEnded={onEnded?()=>{onEnded();setBlocked(true);}:undefined}/>
@@ -432,7 +428,7 @@ export default function PecahanStudent(){
 function PecahanLessons({studentId,child}){
  const [params,update]=useSearchParams(), id=params.get("misi");
  const lesson=FRAC_CHAPTER.find(l=>l.id===id);
- const [voice,setVoice]=useState(false),[statuses,setStatuses]=useState(null),[issue,setIssue]=useState(null),[attempt,setAttempt]=useState(0);
+ const [voice,setVoice]=useState(()=>readPecahanVoice(studentId)),[statuses,setStatuses]=useState(null),[issue,setIssue]=useState(null),[attempt,setAttempt]=useState(0);
  const reload=()=>{setIssue(null);setAttempt(n=>n+1);};
  useEffect(()=>{
   let active=true;
@@ -467,7 +463,7 @@ function PecahanLessons({studentId,child}){
    </div>
    {lesson?<header className="fp-mission-header">
     <div><p className="fp-kicker">Pecahan · Misi {missionNumber}/{FRAC_CHAPTER.length}</p><h1>{lesson.title}</h1></div>
-    <button className={button+" fp-test-toggle"} aria-pressed={voice} type="button" onClick={()=>setVoice(v=>!v)}>Suara Suku: {voice?"Hidup":"Mati"}</button>
+    <button className={button+" fp-test-toggle"} aria-pressed={voice} type="button" onClick={()=>{const next=!voice;setVoice(next);savePecahanVoice(studentId,next);}}>Suara Suku: {voice?"Hidup":"Mati"}</button>
    </header>:<header className="fp-hero">
     <div><p>Pulau Nombor · Matematik</p><h1>Peta Pecahan</h1><p>Ikut Suku dan bahagi satu benda kepada bahagian sama besar.</p></div>
     <img src={portrait} alt="Suku Penyu"/>
