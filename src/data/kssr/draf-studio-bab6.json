@@ -1,0 +1,1829 @@
+[
+  {
+    "id": "kenali-panjang",
+    "title": "Kenali Panjang Objek",
+    "sp": [
+      "6.1.1"
+    ],
+    "objective": "Banding panjang dan tinggi secara terus.",
+    "opening": {
+      "title": "Reben untuk papan tanda",
+      "text": "Aina dan Adam bawa dua reben untuk papan tanda. Suku mahu reben yang sampai dari satu hujung papan ke hujung yang lain.",
+      "task": "Cari reben yang lebih panjang.",
+      "artPrompt": "Ilustrasi 3D realistik 2:1 di pondok Pulau Sukatan Sabah, bagus untuk murid 7 tahun; Aina dan Adam bersama Suku Penyu; objek pembelajaran di hadapan; kekalkan watak, pakaian, cahaya dan latar. dua reben biru dan kuning, pangkal sebaris; biru sampai lebih jauh. Tiada teks dalam imej; label dalam paparan."
+    },
+    "teroka": [
+      {
+        "title": "Lihat dahulu",
+        "say": "Letak pangkal dua reben di garisan mula yang sama.",
+        "visual": {
+          "kind": "align",
+          "description": "dua reben biru dan kuning, pangkal sebaris; biru sampai lebih jauh",
+          "step": 1,
+          "caption": "Letak pangkal dua reben di garisan mula yang sama."
+        }
+      },
+      {
+        "title": "Mari cuba bersama",
+        "say": "Reben biru sampai lebih jauh. Reben biru lebih panjang.",
+        "visual": {
+          "kind": "align",
+          "description": "dua reben biru dan kuning, pangkal sebaris; biru sampai lebih jauh",
+          "step": 2,
+          "caption": "Reben biru sampai lebih jauh. Reben biru lebih panjang."
+        }
+      },
+      {
+        "title": "Apa yang kita jumpa?",
+        "say": "Kalau dua hujung sampai di tempat yang sama, kedua-duanya sama panjang.",
+        "visual": {
+          "kind": "align",
+          "description": "dua reben biru dan kuning, pangkal sebaris; biru sampai lebih jauh",
+          "step": 3,
+          "caption": "Kalau dua hujung sampai di tempat yang sama, kedua-duanya sama panjang."
+        }
+      }
+    ],
+    "cuba": [
+      {
+        "prompt": "Sentuh reben yang lebih panjang.",
+        "items": [
+          "Reben biru",
+          "Reben kuning",
+          "Sama panjang"
+        ],
+        "answer": "Reben biru",
+        "hint": "Lihat dari garisan mula yang sama.",
+        "feedback": "Bagus! Biru sampai lebih jauh.",
+        "interaction": "align",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "reben biru lebih panjang; pangkal sejajar"
+        }
+      },
+      {
+        "prompt": "Sentuh reben yang lebih pendek.",
+        "items": [
+          "Sama panjang",
+          "Reben kuning",
+          "Reben biru"
+        ],
+        "answer": "Reben kuning",
+        "hint": "Lihat dari garisan mula yang sama.",
+        "feedback": "Bagus! Kuning berhenti lebih dekat dengan pangkal.",
+        "interaction": "align",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "reben biru lebih panjang"
+        }
+      }
+    ],
+    "ingat": [
+      {
+        "front": "Pokok mana lebih tinggi?",
+        "back": "Puncak kelapa lebih tinggi."
+      },
+      {
+        "front": "Bagaimana panjang dua pensel?",
+        "back": "Kedua-dua pangkal dan hujung sejajar."
+      },
+      {
+        "front": "Di mana letak pangkal reben sebelum membanding?",
+        "back": "Kedua-dua reben mesti bermula di tempat yang sama."
+      },
+      {
+        "front": "Tali mana paling panjang?",
+        "back": "Tali B sampai paling jauh."
+      }
+    ],
+    "core": [
+      {
+        "ask": "Sentuh reben yang lebih panjang.",
+        "choices": [
+          "Reben biru",
+          "Reben kuning",
+          "Sama panjang"
+        ],
+        "answer": "Reben biru",
+        "hint": "Lihat dari garisan mula yang sama.",
+        "why": "Biru sampai lebih jauh.",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "reben biru lebih panjang; pangkal sejajar"
+        }
+      },
+      {
+        "ask": "Sentuh reben yang lebih pendek.",
+        "choices": [
+          "Sama panjang",
+          "Reben kuning",
+          "Reben biru"
+        ],
+        "answer": "Reben kuning",
+        "hint": "Lihat dari garisan mula yang sama.",
+        "why": "Kuning berhenti lebih dekat dengan pangkal.",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "reben biru lebih panjang"
+        }
+      },
+      {
+        "ask": "Pokok mana lebih tinggi?",
+        "choices": [
+          "Kelapa",
+          "Pisang",
+          "Sama tinggi"
+        ],
+        "answer": "Kelapa",
+        "hint": "Lihat dari garisan mula yang sama.",
+        "why": "Puncak kelapa lebih tinggi.",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "pokok kelapa lebih tinggi daripada pisang, tanah searas"
+        }
+      },
+      {
+        "ask": "Bagaimana panjang dua pensel?",
+        "choices": [
+          "Jingga lebih panjang",
+          "Ungu lebih panjang",
+          "Sama panjang"
+        ],
+        "answer": "Sama panjang",
+        "hint": "Lihat dari garisan mula yang sama.",
+        "why": "Kedua-dua pangkal dan hujung sejajar.",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "dua pensel sama panjang berwarna jingga dan ungu"
+        }
+      },
+      {
+        "ask": "Di mana letak pangkal reben sebelum membanding?",
+        "choices": [
+          "Garisan berlainan",
+          "Garisan sama",
+          "Tengah meja"
+        ],
+        "answer": "Garisan sama",
+        "hint": "Lihat dari garisan mula yang sama.",
+        "why": "Kedua-dua reben mesti bermula di tempat yang sama.",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "dua reben dan satu garisan mula"
+        }
+      }
+    ],
+    "bonus": [
+      {
+        "ask": "Tali mana paling panjang?",
+        "choices": [
+          "Tali C",
+          "Tali B",
+          "Tali A"
+        ],
+        "answer": "Tali B",
+        "hint": "Lihat dari garisan mula yang sama.",
+        "why": "Tali B sampai paling jauh.",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "tali A sederhana, B paling panjang, C paling pendek"
+        }
+      },
+      {
+        "ask": "Tiang mana paling rendah?",
+        "choices": [
+          "Tiang C",
+          "Tiang A",
+          "Tiang B"
+        ],
+        "answer": "Tiang C",
+        "hint": "Lihat dari garisan mula yang sama.",
+        "why": "Puncak tiang C paling rendah.",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "tiang A sederhana, B paling tinggi, C paling rendah"
+        }
+      },
+      {
+        "ask": "Apakah yang perlu dibetulkan sebelum membanding?",
+        "choices": [
+          "Warna",
+          "Lebar",
+          "Pangkal tidak sejajar"
+        ],
+        "answer": "Pangkal tidak sejajar",
+        "hint": "Lihat dari garisan mula yang sama.",
+        "why": "Sejajarkan pangkal.",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "dua reben berbeza pangkal"
+        }
+      },
+      {
+        "ask": "Tali mana lebih sesuai untuk melilit kotak besar?",
+        "choices": [
+          "Tali pendek",
+          "Tali panjang",
+          "Tiada beza"
+        ],
+        "answer": "Tali panjang",
+        "hint": "Lihat dari garisan mula yang sama.",
+        "why": "Tali panjang boleh melilit lebih jauh.",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "kotak besar dan dua tali berlainan panjang"
+        }
+      },
+      {
+        "ask": "Apakah perkataan yang sesuai untuk tiang yang puncaknya lebih ke atas?",
+        "choices": [
+          "Lebih tinggi",
+          "Lebih berat",
+          "Lebih penuh"
+        ],
+        "answer": "Lebih tinggi",
+        "hint": "Lihat dari garisan mula yang sama.",
+        "why": "Tinggi dilihat dari tapak hingga ke puncak.",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "dua tiang pada aras tanah yang sama"
+        }
+      }
+    ],
+    "closing": {
+      "title": "Misi Berjaya!",
+      "text": "Syabas, {{namaMurid}}! Kamu pilih reben yang lebih panjang. Papan tanda sudah siap. Terima kasih kerana membantu Suku.",
+      "skill": "Banding panjang dan tinggi secara terus.",
+      "artPrompt": "Ilustrasi 3D realistik 2:1 di pondok Pulau Sukatan Sabah, bagus untuk murid 7 tahun; Aina dan Adam bersama Suku Penyu; objek pembelajaran di hadapan; kekalkan watak, pakaian, cahaya dan latar. Aina memasang reben biru pada papan tanda, reben kuning masih di meja. Tiada teks dalam imej; label dalam paparan."
+    }
+  },
+  {
+    "id": "ukur-panjang",
+    "title": "Ukur dan Banding Panjang Objek",
+    "sp": [
+      "6.1.2",
+      "6.1.3"
+    ],
+    "objective": "Ukur dan banding panjang menggunakan unit bukan piawai yang sama saiz.",
+    "opening": {
+      "title": "Jambatan kecil",
+      "text": "Adam mahu membina jambatan mainan. Aina ada dua jalur kad dan klip kertas yang sama saiz.",
+      "task": "Ukur dua jalur dan pilih jalur lebih panjang.",
+      "artPrompt": "Ilustrasi 3D realistik 2:1 di pondok Pulau Sukatan Sabah, bagus untuk murid 7 tahun; Aina dan Adam bersama Suku Penyu; objek pembelajaran di hadapan; kekalkan watak, pakaian, cahaya dan latar. jalur kuning 4 klip dan biru 5 klip, semua klip sama saiz. Tiada teks dalam imej; label dalam paparan."
+    },
+    "teroka": [
+      {
+        "title": "Lihat dahulu",
+        "say": "Letak klip pertama tepat di pangkal. Susun rapat tanpa tindih.",
+        "visual": {
+          "kind": "place-clips",
+          "description": "jalur kuning 4 klip dan biru 5 klip, semua klip sama saiz",
+          "step": 1,
+          "caption": "Letak klip pertama tepat di pangkal. Susun rapat tanpa tindih."
+        }
+      },
+      {
+        "title": "Mari cuba bersama",
+        "say": "Kira satu demi satu. Jalur kuning sepanjang empat klip.",
+        "visual": {
+          "kind": "place-clips",
+          "description": "jalur kuning 4 klip dan biru 5 klip, semua klip sama saiz",
+          "step": 2,
+          "caption": "Kira satu demi satu. Jalur kuning sepanjang empat klip."
+        }
+      },
+      {
+        "title": "Apa yang kita jumpa?",
+        "say": "Jalur biru sepanjang lima klip. Lima lebih daripada empat, jadi biru lebih panjang.",
+        "visual": {
+          "kind": "place-clips",
+          "description": "jalur kuning 4 klip dan biru 5 klip, semua klip sama saiz",
+          "step": 3,
+          "caption": "Jalur biru sepanjang lima klip. Lima lebih daripada empat, jadi biru lebih panjang."
+        }
+      }
+    ],
+    "cuba": [
+      {
+        "prompt": "Susun klip di bawah jalur kuning. Berapa klip muat?",
+        "items": [
+          "3 klip",
+          "4 klip",
+          "5 klip"
+        ],
+        "answer": "4 klip",
+        "hint": "Susun klip dari pangkal, rapat tanpa tindih.",
+        "feedback": "Bagus! Empat klip muat tepat.",
+        "interaction": "place-clips",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "jalur kuning tepat 4 klip"
+        }
+      },
+      {
+        "prompt": "Ukur kedua-dua jalur. Jalur mana lebih panjang?",
+        "items": [
+          "Kuning",
+          "Sama panjang",
+          "Biru"
+        ],
+        "answer": "Biru",
+        "hint": "Susun klip dari pangkal, rapat tanpa tindih.",
+        "feedback": "Bagus! 5 klip lebih daripada 4 klip.",
+        "interaction": "place-clips",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "kuning 4 klip, biru 5 klip sama saiz"
+        }
+      }
+    ],
+    "ingat": [
+      {
+        "front": "Susunan klip mana tepat?",
+        "back": "Ruang atau tindih mengubah ukuran."
+      },
+      {
+        "front": "Di mana letak klip pertama?",
+        "back": "Ukuran bermula di pangkal."
+      },
+      {
+        "front": "Dua reben masing-masing 6 klip sama saiz. Bagaimana panjangnya?",
+        "back": "Bilangan dan saiz klip sama."
+      },
+      {
+        "front": "Kayu A 7 kiub, B 4 kiub, C 6 kiub. Mana paling panjang?",
+        "back": "Tujuh paling banyak dan semua kiub sama panjang."
+      }
+    ],
+    "core": [
+      {
+        "ask": "Susun klip di bawah jalur kuning. Berapa klip muat?",
+        "choices": [
+          "3 klip",
+          "4 klip",
+          "5 klip"
+        ],
+        "answer": "4 klip",
+        "hint": "Susun klip dari pangkal, rapat tanpa tindih.",
+        "why": "Empat klip muat tepat.",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "jalur kuning tepat 4 klip"
+        }
+      },
+      {
+        "ask": "Ukur kedua-dua jalur. Jalur mana lebih panjang?",
+        "choices": [
+          "Kuning",
+          "Sama panjang",
+          "Biru"
+        ],
+        "answer": "Biru",
+        "hint": "Susun klip dari pangkal, rapat tanpa tindih.",
+        "why": "5 klip lebih daripada 4 klip.",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "kuning 4 klip, biru 5 klip sama saiz"
+        }
+      },
+      {
+        "ask": "Susunan klip mana tepat?",
+        "choices": [
+          "Rapat tanpa tindih",
+          "Ada ruang",
+          "Bertindih"
+        ],
+        "answer": "Rapat tanpa tindih",
+        "hint": "Susun klip dari pangkal, rapat tanpa tindih.",
+        "why": "Ruang atau tindih mengubah ukuran.",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "tiga gambar pilihan susunan"
+        }
+      },
+      {
+        "ask": "Di mana letak klip pertama?",
+        "choices": [
+          "Tengah",
+          "Pangkal",
+          "Luar jalur"
+        ],
+        "answer": "Pangkal",
+        "hint": "Susun klip dari pangkal, rapat tanpa tindih.",
+        "why": "Ukuran bermula di pangkal.",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "jalur dengan tiga calon kedudukan"
+        }
+      },
+      {
+        "ask": "Dua reben masing-masing 6 klip sama saiz. Bagaimana panjangnya?",
+        "choices": [
+          "Biru lebih panjang",
+          "Kuning lebih panjang",
+          "Sama panjang"
+        ],
+        "answer": "Sama panjang",
+        "hint": "Susun klip dari pangkal, rapat tanpa tindih.",
+        "why": "Bilangan dan saiz klip sama.",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "dua reben dengan 6 klip setiap satu"
+        }
+      }
+    ],
+    "bonus": [
+      {
+        "ask": "Kayu A 7 kiub, B 4 kiub, C 6 kiub. Mana paling panjang?",
+        "choices": [
+          "Kayu A",
+          "Kayu C",
+          "Kayu B"
+        ],
+        "answer": "Kayu A",
+        "hint": "Susun klip dari pangkal, rapat tanpa tindih.",
+        "why": "Tujuh paling banyak dan semua kiub sama panjang.",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "tiga kayu dengan 7,4,6 kiub"
+        }
+      },
+      {
+        "ask": "Bolehkah terus banding 5 klip kecil dengan 4 klip besar?",
+        "choices": [
+          "Ya, 5 lebih besar",
+          "Belum, ukur dengan klip sama saiz",
+          "Ya, saiz tidak penting"
+        ],
+        "answer": "Belum, ukur dengan klip sama saiz",
+        "hint": "Susun klip dari pangkal, rapat tanpa tindih.",
+        "why": "Saiz unit berbeza, jadi bilangan tak boleh terus dibanding.",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "dua saiz klip"
+        }
+      },
+      {
+        "ask": "Ada ruang di antara klip. Apa kamu buat?",
+        "choices": [
+          "Tindih klip",
+          "Tambah ruang",
+          "Rapatkan klip"
+        ],
+        "answer": "Rapatkan klip",
+        "hint": "Susun klip dari pangkal, rapat tanpa tindih.",
+        "why": "Klip perlu bersambung dari pangkal.",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "dua klip terpisah"
+        }
+      },
+      {
+        "ask": "Tali A 8 blok, tali B 6 blok. Berapa blok beza?",
+        "choices": [
+          "2 blok",
+          "3 blok",
+          "1 blok"
+        ],
+        "answer": "2 blok",
+        "hint": "Susun klip dari pangkal, rapat tanpa tindih.",
+        "why": "Lapan tolak enam ialah dua.",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "dua tali di atas 8 dan 6 blok yang serupa"
+        }
+      },
+      {
+        "ask": "Jarak jambatan 5 batang aiskrim. Jalur mana tepat?",
+        "choices": [
+          "A, 4 batang",
+          "B, 5 batang",
+          "C, 6 batang"
+        ],
+        "answer": "B, 5 batang",
+        "hint": "Susun klip dari pangkal, rapat tanpa tindih.",
+        "why": "Panjang B sama dengan jarak jambatan.",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "jurang dan tiga jalur 4, 5 dan 6 batang"
+        }
+      }
+    ],
+    "closing": {
+      "title": "Misi Berjaya!",
+      "text": "Syabas, {{namaMurid}}! Kamu ukur kedua-dua jalur. Jambatan mainan sudah siap. Terima kasih kerana membantu Suku.",
+      "skill": "Ukur dan banding panjang menggunakan unit bukan piawai yang sama saiz.",
+      "artPrompt": "Ilustrasi 3D realistik 2:1 di pondok Pulau Sukatan Sabah, bagus untuk murid 7 tahun; Aina dan Adam bersama Suku Penyu; objek pembelajaran di hadapan; kekalkan watak, pakaian, cahaya dan latar. jalur biru merentangi sungai mini, jalur kuning dan klip di meja. Tiada teks dalam imej; label dalam paparan."
+    }
+  },
+  {
+    "id": "kenali-jisim",
+    "title": "Kenali Jisim Objek",
+    "sp": [
+      "6.1.1"
+    ],
+    "objective": "Gunakan berat, ringan dan sama berat sambil membaca penimbang.",
+    "opening": {
+      "title": "Bakul di pondok",
+      "text": "Aina membawa betik dan Adam membawa mangga. Suku mahu membawa buah yang lebih ringan ke pondok.",
+      "task": "Bandingkan buah menggunakan penimbang.",
+      "artPrompt": "Ilustrasi 3D realistik 2:1 di pondok Pulau Sukatan Sabah, bagus untuk murid 7 tahun; Aina dan Adam bersama Suku Penyu; objek pembelajaran di hadapan; kekalkan watak, pakaian, cahaya dan latar. betik di kiri, mangga di kanan, penimbang dua piring yang kosong dan seimbang. Tiada teks dalam imej; label dalam paparan."
+    },
+    "teroka": [
+      {
+        "title": "Lihat dahulu",
+        "say": "Letak satu buah pada setiap piring.",
+        "visual": {
+          "kind": "place-on-balance",
+          "description": "betik di kiri, mangga di kanan, penimbang dua piring yang kosong dan seimbang",
+          "step": 1,
+          "caption": "Letak satu buah pada setiap piring."
+        }
+      },
+      {
+        "title": "Mari cuba bersama",
+        "say": "Piring betik turun. Betik lebih berat. Mangga lebih ringan.",
+        "visual": {
+          "kind": "place-on-balance",
+          "description": "betik di kiri, mangga di kanan, penimbang dua piring yang kosong dan seimbang",
+          "step": 2,
+          "caption": "Piring betik turun. Betik lebih berat. Mangga lebih ringan."
+        }
+      },
+      {
+        "title": "Apa yang kita jumpa?",
+        "say": "Jika kedua-dua piring sama tinggi, kedua-dua objek sama berat.",
+        "visual": {
+          "kind": "place-on-balance",
+          "description": "betik di kiri, mangga di kanan, penimbang dua piring yang kosong dan seimbang",
+          "step": 3,
+          "caption": "Jika kedua-dua piring sama tinggi, kedua-dua objek sama berat."
+        }
+      }
+    ],
+    "cuba": [
+      {
+        "prompt": "Letak kedua-dua buah pada penimbang. Mana lebih ringan?",
+        "items": [
+          "Betik",
+          "Mangga",
+          "Sama berat"
+        ],
+        "answer": "Mangga",
+        "hint": "Bandingkan paras dua piring.",
+        "feedback": "Bagus! Piring mangga naik; mangga lebih ringan.",
+        "interaction": "place-on-balance",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "betik di bawah, mangga di atas"
+        }
+      },
+      {
+        "prompt": "Letak dua beg pasir pada penimbang. Bagaimana jisimnya?",
+        "items": [
+          "Sama berat",
+          "Merah lebih berat",
+          "Biru lebih berat"
+        ],
+        "answer": "Sama berat",
+        "hint": "Bandingkan paras dua piring.",
+        "feedback": "Bagus! Piring sama tinggi, jadi jisim dua beg sama.",
+        "interaction": "place-on-balance",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "dua piring seimbang dengan beg merah dan biru"
+        }
+      }
+    ],
+    "ingat": [
+      {
+        "front": "Piring betik turun. Buah mana lebih berat?",
+        "back": "Piring yang lebih berat turun."
+      },
+      {
+        "front": "Bahagian mana memegang objek lebih berat?",
+        "back": "Bahagian yang memegang objek lebih berat turun."
+      },
+      {
+        "front": "Alat mana digunakan untuk membandingkan jisim?",
+        "back": "Penimbang dua piring membanding jisim."
+      },
+      {
+        "front": "Batu kecil turun, span besar naik. Mana lebih berat?",
+        "back": "Batu lebih berat walaupun span lebih besar."
+      }
+    ],
+    "core": [
+      {
+        "ask": "Letak kedua-dua buah pada penimbang. Mana lebih ringan?",
+        "choices": [
+          "Betik",
+          "Mangga",
+          "Sama berat"
+        ],
+        "answer": "Mangga",
+        "hint": "Bandingkan paras dua piring.",
+        "why": "Piring mangga naik; mangga lebih ringan.",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "betik di bawah, mangga di atas"
+        }
+      },
+      {
+        "ask": "Letak dua beg pasir pada penimbang. Bagaimana jisimnya?",
+        "choices": [
+          "Sama berat",
+          "Merah lebih berat",
+          "Biru lebih berat"
+        ],
+        "answer": "Sama berat",
+        "hint": "Bandingkan paras dua piring.",
+        "why": "Piring sama tinggi, jadi jisim dua beg sama.",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "dua piring seimbang dengan beg merah dan biru"
+        }
+      },
+      {
+        "ask": "Piring betik turun. Buah mana lebih berat?",
+        "choices": [
+          "Mangga",
+          "Betik",
+          "Sama berat"
+        ],
+        "answer": "Betik",
+        "hint": "Bandingkan paras dua piring.",
+        "why": "Piring yang lebih berat turun.",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "betik turun dan mangga naik"
+        }
+      },
+      {
+        "ask": "Bahagian mana memegang objek lebih berat?",
+        "choices": [
+          "Piring yang naik",
+          "Tiada beza",
+          "Piring yang turun"
+        ],
+        "answer": "Piring yang turun",
+        "hint": "Bandingkan paras dua piring.",
+        "why": "Bahagian yang memegang objek lebih berat turun.",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "penimbang condong"
+        }
+      },
+      {
+        "ask": "Alat mana digunakan untuk membandingkan jisim?",
+        "choices": [
+          "Penimbang dua piring",
+          "Cawan",
+          "Pembaris"
+        ],
+        "answer": "Penimbang dua piring",
+        "hint": "Bandingkan paras dua piring.",
+        "why": "Penimbang dua piring membanding jisim.",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "tiga alat"
+        }
+      }
+    ],
+    "bonus": [
+      {
+        "ask": "Batu kecil turun, span besar naik. Mana lebih berat?",
+        "choices": [
+          "Span",
+          "Batu",
+          "Sama berat"
+        ],
+        "answer": "Batu",
+        "hint": "Bandingkan paras dua piring.",
+        "why": "Batu lebih berat walaupun span lebih besar.",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "batu rendah, span besar tinggi"
+        }
+      },
+      {
+        "ask": "Piring kotak merah turun. Kotak biru bagaimana?",
+        "choices": [
+          "Lebih berat",
+          "Sama berat",
+          "Lebih ringan"
+        ],
+        "answer": "Lebih ringan",
+        "hint": "Bandingkan paras dua piring.",
+        "why": "Piring kotak biru naik.",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "kotak merah rendah dan biru tinggi"
+        }
+      },
+      {
+        "ask": "Sebelum menimbang, apa yang kamu periksa?",
+        "choices": [
+          "Piring kosong seimbang",
+          "Piring kiri lebih tinggi",
+          "Piring kanan lebih tinggi"
+        ],
+        "answer": "Piring kosong seimbang",
+        "hint": "Bandingkan paras dua piring.",
+        "why": "Penimbang perlu bermula daripada keadaan seimbang.",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "penimbang kosong atas meja rata"
+        }
+      },
+      {
+        "ask": "Dua objek berlainan saiz pada piring sama tinggi. Apakah yang sama?",
+        "choices": [
+          "Warna",
+          "Jisim",
+          "Saiz"
+        ],
+        "answer": "Jisim",
+        "hint": "Bandingkan paras dua piring.",
+        "why": "Penimbang menunjukkan jisimnya sama.",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "dua objek saiz berbeza dan seimbang"
+        }
+      },
+      {
+        "ask": "Piring buku turun apabila ditimbang dengan patung. Yang lebih ringan ialah?",
+        "choices": [
+          "Buku",
+          "Sama berat",
+          "Patung"
+        ],
+        "answer": "Patung",
+        "hint": "Bandingkan paras dua piring.",
+        "why": "Piring patung naik.",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "buku rendah dan patung tinggi"
+        }
+      }
+    ],
+    "closing": {
+      "title": "Misi Berjaya!",
+      "text": "Syabas, {{namaMurid}}! Kamu jumpa buah yang lebih ringan. Terima kasih kerana membantu Suku.",
+      "skill": "Gunakan berat, ringan dan sama berat sambil membaca penimbang.",
+      "artPrompt": "Ilustrasi 3D realistik 2:1 di pondok Pulau Sukatan Sabah, bagus untuk murid 7 tahun; Aina dan Adam bersama Suku Penyu; objek pembelajaran di hadapan; kekalkan watak, pakaian, cahaya dan latar. Suku membawa mangga di bakul; betik kekal di atas meja. Tiada teks dalam imej; label dalam paparan."
+    }
+  },
+  {
+    "id": "ukur-jisim",
+    "title": "Timbang dan Banding Jisim Objek",
+    "sp": [
+      "6.1.2",
+      "6.1.3"
+    ],
+    "objective": "Timbang dan banding jisim menggunakan pemberat sama jisim.",
+    "opening": {
+      "title": "Pilih kantung",
+      "text": "Suku mahu membawa kantung yang lebih ringan. Adam ada kantung merah dan hijau. Aina membawa kiub kayu yang sama jisim.",
+      "task": "Timbang kedua-dua kantung dengan kiub.",
+      "artPrompt": "Ilustrasi 3D realistik 2:1 di pondok Pulau Sukatan Sabah, bagus untuk murid 7 tahun; Aina dan Adam bersama Suku Penyu; objek pembelajaran di hadapan; kekalkan watak, pakaian, cahaya dan latar. kantung merah dan hijau, penimbang dua piring dan kiub kayu serupa. Tiada teks dalam imej; label dalam paparan."
+    },
+    "teroka": [
+      {
+        "title": "Lihat dahulu",
+        "say": "Tambah kiub yang sama jisim sehingga piring seimbang.",
+        "visual": {
+          "kind": "add-weight",
+          "description": "kantung merah dan hijau, penimbang dua piring dan kiub kayu serupa",
+          "step": 1,
+          "caption": "Tambah kiub yang sama jisim sehingga piring seimbang."
+        }
+      },
+      {
+        "title": "Mari cuba bersama",
+        "say": "Kantung merah seimbang dengan lima kiub. Kantung hijau dengan tiga kiub.",
+        "visual": {
+          "kind": "add-weight",
+          "description": "kantung merah dan hijau, penimbang dua piring dan kiub kayu serupa",
+          "step": 2,
+          "caption": "Kantung merah seimbang dengan lima kiub. Kantung hijau dengan tiga kiub."
+        }
+      },
+      {
+        "title": "Apa yang kita jumpa?",
+        "say": "Tiga kurang daripada lima. Kantung hijau lebih ringan.",
+        "visual": {
+          "kind": "add-weight",
+          "description": "kantung merah dan hijau, penimbang dua piring dan kiub kayu serupa",
+          "step": 3,
+          "caption": "Tiga kurang daripada lima. Kantung hijau lebih ringan."
+        }
+      }
+    ],
+    "cuba": [
+      {
+        "prompt": "Tambah kiub sehingga kantung merah seimbang. Berapa kiub?",
+        "items": [
+          "4 kiub",
+          "5 kiub",
+          "6 kiub"
+        ],
+        "answer": "5 kiub",
+        "hint": "Gunakan kiub yang sama jisim dan lihat bila piring seimbang.",
+        "feedback": "Bagus! Piring seimbang selepas lima kiub.",
+        "interaction": "add-weight",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "kantung merah seimbang dengan 5 kiub"
+        }
+      },
+      {
+        "prompt": "Timbang kedua-dua kantung. Mana lebih ringan?",
+        "items": [
+          "Kantung hijau",
+          "Kantung merah",
+          "Sama berat"
+        ],
+        "answer": "Kantung hijau",
+        "hint": "Gunakan kiub yang sama jisim dan lihat bila piring seimbang.",
+        "feedback": "Bagus! Tiga kiub kurang daripada lima.",
+        "interaction": "add-weight",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "hijau 3, merah 5 kiub sama jisim"
+        }
+      }
+    ],
+    "ingat": [
+      {
+        "front": "Bilakah kamu berhenti menambah kiub?",
+        "back": "Piring sama tinggi menunjukkan seimbang."
+      },
+      {
+        "front": "Pemberat mana sesuai untuk membanding dua kantung?",
+        "back": "Gunakan pemberat sama jisim untuk perbandingan yang adil."
+      },
+      {
+        "front": "Beg A dan B masing-masing seimbang dengan 4 kiub sama jisim. Apakah yang betul?",
+        "back": "Bilangan dan jisim setiap kiub sama."
+      },
+      {
+        "front": "Epal 3 kiub, pir 4 kiub, oren 5 kiub. Mana paling berat?",
+        "back": "Lima ialah bilangan kiub paling banyak."
+      }
+    ],
+    "core": [
+      {
+        "ask": "Tambah kiub sehingga kantung merah seimbang. Berapa kiub?",
+        "choices": [
+          "4 kiub",
+          "5 kiub",
+          "6 kiub"
+        ],
+        "answer": "5 kiub",
+        "hint": "Gunakan kiub yang sama jisim dan lihat bila piring seimbang.",
+        "why": "Piring seimbang selepas lima kiub.",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "kantung merah seimbang dengan 5 kiub"
+        }
+      },
+      {
+        "ask": "Timbang kedua-dua kantung. Mana lebih ringan?",
+        "choices": [
+          "Kantung hijau",
+          "Kantung merah",
+          "Sama berat"
+        ],
+        "answer": "Kantung hijau",
+        "hint": "Gunakan kiub yang sama jisim dan lihat bila piring seimbang.",
+        "why": "Tiga kiub kurang daripada lima.",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "hijau 3, merah 5 kiub sama jisim"
+        }
+      },
+      {
+        "ask": "Bilakah kamu berhenti menambah kiub?",
+        "choices": [
+          "Piring kiub paling bawah",
+          "Selepas satu",
+          "Kedua-dua piring sama tinggi"
+        ],
+        "answer": "Kedua-dua piring sama tinggi",
+        "hint": "Gunakan kiub yang sama jisim dan lihat bila piring seimbang.",
+        "why": "Piring sama tinggi menunjukkan seimbang.",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "tiga kedudukan piring"
+        }
+      },
+      {
+        "ask": "Pemberat mana sesuai untuk membanding dua kantung?",
+        "choices": [
+          "Batu berlainan jisim",
+          "Kiub yang sama jisim",
+          "Kiub dan batu bercampur"
+        ],
+        "answer": "Kiub yang sama jisim",
+        "hint": "Gunakan kiub yang sama jisim dan lihat bila piring seimbang.",
+        "why": "Gunakan pemberat sama jisim untuk perbandingan yang adil.",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "tiga set pemberat"
+        }
+      },
+      {
+        "ask": "Beg A dan B masing-masing seimbang dengan 4 kiub sama jisim. Apakah yang betul?",
+        "choices": [
+          "Sama berat",
+          "A lebih berat",
+          "B lebih berat"
+        ],
+        "answer": "Sama berat",
+        "hint": "Gunakan kiub yang sama jisim dan lihat bila piring seimbang.",
+        "why": "Bilangan dan jisim setiap kiub sama.",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "dua beg dengan 4 kiub setiap satu"
+        }
+      }
+    ],
+    "bonus": [
+      {
+        "ask": "Epal 3 kiub, pir 4 kiub, oren 5 kiub. Mana paling berat?",
+        "choices": [
+          "Pir",
+          "Epal",
+          "Oren"
+        ],
+        "answer": "Oren",
+        "hint": "Gunakan kiub yang sama jisim dan lihat bila piring seimbang.",
+        "why": "Lima ialah bilangan kiub paling banyak.",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "buah dengan 3, 4 dan 5 kiub"
+        }
+      },
+      {
+        "ask": "Bolehkah banding 4 kiub berat dengan 6 kiub ringan?",
+        "choices": [
+          "Boleh, 6 lebih berat",
+          "Belum, timbang dengan kiub sama jisim",
+          "Boleh, 4 lebih berat"
+        ],
+        "answer": "Belum, timbang dengan kiub sama jisim",
+        "hint": "Gunakan kiub yang sama jisim dan lihat bila piring seimbang.",
+        "why": "Bilangan sahaja tak cukup apabila kiub berlainan jisim.",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "dua set kiub berlainan jisim"
+        }
+      },
+      {
+        "ask": "Piring kantung turun apabila dua kiub ditimbang. Apa langkah seterusnya?",
+        "choices": [
+          "Tambah satu kiub",
+          "Keluarkan kiub",
+          "Tolak piring kantung"
+        ],
+        "answer": "Tambah satu kiub",
+        "hint": "Gunakan kiub yang sama jisim dan lihat bila piring seimbang.",
+        "why": "Tambah pada piring yang lebih ringan, kemudian lihat semula.",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "kantung di bawah, 2 kiub di atas"
+        }
+      },
+      {
+        "ask": "Paket A 7 kiub dan B 4 kiub sama jisim. Berapa kiub beza?",
+        "choices": [
+          "4 kiub",
+          "2 kiub",
+          "3 kiub"
+        ],
+        "answer": "3 kiub",
+        "hint": "Gunakan kiub yang sama jisim dan lihat bila piring seimbang.",
+        "why": "Tujuh tolak empat ialah tiga.",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "baris 7 dan 4 kiub"
+        }
+      },
+      {
+        "ask": "Suku mahu paket seberat 6 kiub. Pilih mana?",
+        "choices": [
+          "A, 5 kiub",
+          "B, 6 kiub",
+          "C, 7 kiub"
+        ],
+        "answer": "B, 6 kiub",
+        "hint": "Gunakan kiub yang sama jisim dan lihat bila piring seimbang.",
+        "why": "Paket B tepat seimbang dengan enam kiub.",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "tiga paket dengan sukatan dinyatakan"
+        }
+      }
+    ],
+    "closing": {
+      "title": "Misi Berjaya!",
+      "text": "Syabas, {{namaMurid}}! Kamu jumpa kantung yang lebih ringan dengan penimbang dan kiub. Terima kasih kerana membantu Suku.",
+      "skill": "Timbang dan banding jisim menggunakan pemberat sama jisim.",
+      "artPrompt": "Ilustrasi 3D realistik 2:1 di pondok Pulau Sukatan Sabah, bagus untuk murid 7 tahun; Aina dan Adam bersama Suku Penyu; objek pembelajaran di hadapan; kekalkan watak, pakaian, cahaya dan latar. Suku membawa kantung hijau; kantung merah dan kiub kekal di meja. Tiada teks dalam imej; label dalam paparan."
+    }
+  },
+  {
+    "id": "kenali-cecair",
+    "title": "Kenali Isi Padu Cecair",
+    "sp": [
+      "6.1.1"
+    ],
+    "objective": "Kenal kosong, separuh penuh dan penuh serta banding air dalam bekas serupa.",
+    "opening": {
+      "title": "Air di pondok rehat",
+      "text": "Adam dan Aina menyediakan air di pondok rehat. Mereka melihat tiga jag yang sama bentuk dan saiz. Satu jag belum berisi air.",
+      "task": "Cari jag kosong dan bantu mengisinya.",
+      "artPrompt": "Ilustrasi 3D realistik 2:1 di pondok Pulau Sukatan Sabah, bagus untuk murid 7 tahun; Aina dan Adam bersama Suku Penyu; objek pembelajaran di hadapan; kekalkan watak, pakaian, cahaya dan latar. jag lutsinar sama bentuk A kosong, B separuh penuh, C penuh. Tiada teks dalam imej; label dalam paparan."
+    },
+    "teroka": [
+      {
+        "title": "Lihat dahulu",
+        "say": "Jag A tiada air. Jag A kosong.",
+        "visual": {
+          "kind": "select-and-fill",
+          "description": "jag lutsinar sama bentuk A kosong, B separuh penuh, C penuh",
+          "step": 1,
+          "caption": "Jag A tiada air. Jag A kosong."
+        }
+      },
+      {
+        "title": "Mari cuba bersama",
+        "say": "Air sampai tanda separuh dalam jag B. Jag B separuh penuh.",
+        "visual": {
+          "kind": "select-and-fill",
+          "description": "jag lutsinar sama bentuk A kosong, B separuh penuh, C penuh",
+          "step": 2,
+          "caption": "Air sampai tanda separuh dalam jag B. Jag B separuh penuh."
+        }
+      },
+      {
+        "title": "Apa yang kita jumpa?",
+        "say": "Air sampai tanda penuh dalam jag C. Jag C mengandungi air paling banyak.",
+        "visual": {
+          "kind": "select-and-fill",
+          "description": "jag lutsinar sama bentuk A kosong, B separuh penuh, C penuh",
+          "step": 3,
+          "caption": "Air sampai tanda penuh dalam jag C. Jag C mengandungi air paling banyak."
+        }
+      }
+    ],
+    "cuba": [
+      {
+        "prompt": "Sentuh jag kosong.",
+        "items": [
+          "Jag A",
+          "Jag B",
+          "Jag C"
+        ],
+        "answer": "Jag A",
+        "hint": "Lihat paras air dan bentuk bekas.",
+        "feedback": "Bagus! Jag A tiada air.",
+        "interaction": "select-and-fill",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "jag A kosong, B separuh penuh, C penuh; sama bentuk"
+        }
+      },
+      {
+        "prompt": "Bandingkan paras air. Sentuh jag separuh penuh.",
+        "items": [
+          "Jag A",
+          "Jag C",
+          "Jag B"
+        ],
+        "answer": "Jag B",
+        "hint": "Lihat paras air dan bentuk bekas.",
+        "feedback": "Bagus! Paras air jag B pada tanda separuh.",
+        "interaction": "select-level",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "jag A kosong, B separuh penuh, C penuh"
+        }
+      }
+    ],
+    "ingat": [
+      {
+        "front": "Jag mana penuh?",
+        "back": "Air jag C sampai tanda penuh."
+      },
+      {
+        "front": "Gelas merah separuh penuh, gelas biru penuh. Mana ada lebih banyak air?",
+        "back": "Dalam gelas serupa, paras lebih tinggi menunjukkan lebih banyak air."
+      },
+      {
+        "front": "Dua jag serupa diisi sama-sama separuh. Mana ada lebih banyak air?",
+        "back": "Bekas serupa dan paras sama mempunyai isi padu yang sama."
+      },
+      {
+        "front": "Bekas mana paling sedikit air?",
+        "back": "Satu bahagian paling sedikit."
+      }
+    ],
+    "core": [
+      {
+        "ask": "Sentuh jag kosong.",
+        "choices": [
+          "Jag A",
+          "Jag B",
+          "Jag C"
+        ],
+        "answer": "Jag A",
+        "hint": "Lihat paras air dan bentuk bekas.",
+        "why": "Jag A tiada air.",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "jag A kosong, B separuh penuh, C penuh; sama bentuk"
+        }
+      },
+      {
+        "ask": "Bandingkan paras air. Sentuh jag separuh penuh.",
+        "choices": [
+          "Jag A",
+          "Jag C",
+          "Jag B"
+        ],
+        "answer": "Jag B",
+        "hint": "Lihat paras air dan bentuk bekas.",
+        "why": "Paras air jag B pada tanda separuh.",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "jag A kosong, B separuh penuh, C penuh"
+        }
+      },
+      {
+        "ask": "Jag mana penuh?",
+        "choices": [
+          "Jag A",
+          "Jag C",
+          "Jag B"
+        ],
+        "answer": "Jag C",
+        "hint": "Lihat paras air dan bentuk bekas.",
+        "why": "Air jag C sampai tanda penuh.",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "jag A kosong, B separuh penuh, C penuh"
+        }
+      },
+      {
+        "ask": "Gelas merah separuh penuh, gelas biru penuh. Mana ada lebih banyak air?",
+        "choices": [
+          "Gelas biru",
+          "Gelas merah",
+          "Sama banyak"
+        ],
+        "answer": "Gelas biru",
+        "hint": "Lihat paras air dan bentuk bekas.",
+        "why": "Dalam gelas serupa, paras lebih tinggi menunjukkan lebih banyak air.",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "dua gelas serupa"
+        }
+      },
+      {
+        "ask": "Dua jag serupa diisi sama-sama separuh. Mana ada lebih banyak air?",
+        "choices": [
+          "Jag kanan",
+          "Jag kiri",
+          "Sama banyak"
+        ],
+        "answer": "Sama banyak",
+        "hint": "Lihat paras air dan bentuk bekas.",
+        "why": "Bekas serupa dan paras sama mempunyai isi padu yang sama.",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "dua jag serupa pada aras separuh"
+        }
+      }
+    ],
+    "bonus": [
+      {
+        "ask": "Bekas mana paling sedikit air?",
+        "choices": [
+          "Bekas C, 3 bahagian",
+          "Bekas B, 1 bahagian",
+          "Bekas A, 2 bahagian"
+        ],
+        "answer": "Bekas B, 1 bahagian",
+        "hint": "Lihat paras air dan bentuk bekas.",
+        "why": "Satu bahagian paling sedikit.",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "tiga bekas serupa dengan paras 2, 1 dan 3 bahagian"
+        }
+      },
+      {
+        "ask": "Gelas tinggi dan mangkuk lebar sukar dibandingkan. Apa boleh kamu buat?",
+        "choices": [
+          "Sukat dengan cawan sama",
+          "Pilih yang tinggi",
+          "Pilih yang lebar"
+        ],
+        "answer": "Sukat dengan cawan sama",
+        "hint": "Lihat paras air dan bentuk bekas.",
+        "why": "Paras air sahaja tidak cukup jika bentuk berbeza.",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "gelas tinggi dan mangkuk lebar"
+        }
+      },
+      {
+        "ask": "Botol diisi daripada separuh hingga penuh. Apakah perubahan air?",
+        "choices": [
+          "Berkurang",
+          "Tidak berubah",
+          "Bertambah"
+        ],
+        "answer": "Bertambah",
+        "hint": "Lihat paras air dan bentuk bekas.",
+        "why": "Menambah air menjadikan isi padu lebih banyak.",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "botol sama sebelum dan selepas"
+        }
+      },
+      {
+        "ask": "Jag A penuh, jag B kosong. Jag mana ada air?",
+        "choices": [
+          "Jag B",
+          "Jag A",
+          "Kedua-duanya"
+        ],
+        "answer": "Jag A",
+        "hint": "Lihat paras air dan bentuk bekas.",
+        "why": "Jag A penuh dengan air.",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "dua jag serupa"
+        }
+      },
+      {
+        "ask": "Dua botol serupa penuh. Aina minum sedikit dari botol kiri. Mana kini lebih banyak air?",
+        "choices": [
+          "Botol kanan",
+          "Botol kiri",
+          "Sama banyak"
+        ],
+        "answer": "Botol kanan",
+        "hint": "Lihat paras air dan bentuk bekas.",
+        "why": "Botol kanan masih penuh.",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "botol kiri bawah tanda penuh, kanan penuh"
+        }
+      }
+    ],
+    "closing": {
+      "title": "Misi Berjaya!",
+      "text": "Syabas, {{namaMurid}}! Kamu kenal jag kosong, separuh penuh dan penuh. Terima kasih kerana membantu Suku.",
+      "skill": "Kenal kosong, separuh penuh dan penuh serta banding air dalam bekas serupa.",
+      "artPrompt": "Ilustrasi 3D realistik 2:1 di pondok Pulau Sukatan Sabah, bagus untuk murid 7 tahun; Aina dan Adam bersama Suku Penyu; objek pembelajaran di hadapan; kekalkan watak, pakaian, cahaya dan latar. jag A dan B separuh penuh, jag C penuh dalam susunan asal. Tiada teks dalam imej; label dalam paparan."
+    }
+  },
+  {
+    "id": "sukat-cecair",
+    "title": "Sukat dan Banding Isi Padu Cecair",
+    "sp": [
+      "6.1.2",
+      "6.1.3"
+    ],
+    "objective": "Sukat dan banding isi padu dengan cawan sama saiz dan isian sama paras.",
+    "opening": {
+      "title": "Air untuk pokok",
+      "text": "Aina dan Adam membawa bekas air A dan B. Bekas mereka berbeza bentuk. Suku cadang gunakan satu cawan untuk menyukat kedua-duanya.",
+      "task": "Sukat air dan pilih bekas yang mengandungi lebih banyak air.",
+      "artPrompt": "Ilustrasi 3D realistik 2:1 di pondok Pulau Sukatan Sabah, bagus untuk murid 7 tahun; Aina dan Adam bersama Suku Penyu; objek pembelajaran di hadapan; kekalkan watak, pakaian, cahaya dan latar. dua bekas berlainan bentuk A dan B; satu cawan kecil bertanda isi sahaja. Tiada teks dalam imej; label dalam paparan."
+    },
+    "teroka": [
+      {
+        "title": "Lihat dahulu",
+        "say": "Isi cawan hingga tanda isi yang sama. Tuang ke jag kosong dan kira setiap cawan.",
+        "visual": {
+          "kind": "scoop-and-pour",
+          "description": "dua bekas berlainan bentuk A dan B; satu cawan kecil bertanda isi sahaja",
+          "step": 1,
+          "caption": "Isi cawan hingga tanda isi yang sama. Tuang ke jag kosong dan kira setiap cawan."
+        }
+      },
+      {
+        "title": "Mari cuba bersama",
+        "say": "Bekas A ada empat cawan. Bekas B ada enam cawan apabila selesai disukat.",
+        "visual": {
+          "kind": "scoop-and-pour",
+          "description": "dua bekas berlainan bentuk A dan B; satu cawan kecil bertanda isi sahaja",
+          "step": 2,
+          "caption": "Bekas A ada empat cawan. Bekas B ada enam cawan apabila selesai disukat."
+        }
+      },
+      {
+        "title": "Apa yang kita jumpa?",
+        "say": "Enam lebih daripada empat. Bekas B ada lebih banyak air.",
+        "visual": {
+          "kind": "scoop-and-pour",
+          "description": "dua bekas berlainan bentuk A dan B; satu cawan kecil bertanda isi sahaja",
+          "step": 3,
+          "caption": "Enam lebih daripada empat. Bekas B ada lebih banyak air."
+        }
+      }
+    ],
+    "cuba": [
+      {
+        "prompt": "Cedok hingga bekas A kosong. Berapa cawan penuh telah dituang?",
+        "items": [
+          "5 cawan",
+          "4 cawan",
+          "6 cawan"
+        ],
+        "answer": "4 cawan",
+        "hint": "Kira setiap cawan yang diisi sampai tanda.",
+        "feedback": "Bagus! Empat cawan penuh telah dituang.",
+        "interaction": "scoop-and-pour",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "4 cawan bagi A"
+        }
+      },
+      {
+        "prompt": "Sukat kedua-dua bekas. Mana lebih banyak air?",
+        "items": [
+          "Bekas B",
+          "Bekas A",
+          "Sama banyak"
+        ],
+        "answer": "Bekas B",
+        "hint": "Kira setiap cawan yang diisi sampai tanda.",
+        "feedback": "Bagus! Enam cawan lebih daripada empat cawan sama saiz.",
+        "interaction": "scoop-and-pour",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "A 4 cawan, B 6 cawan"
+        }
+      }
+    ],
+    "ingat": [
+      {
+        "front": "Cawan apa patut digunakan untuk kedua-dua bekas?",
+        "back": "Unit sama membolehkan kita banding bilangan."
+      },
+      {
+        "front": "Bila satu cawan dikira?",
+        "back": "Guna tanda isi yang sama setiap kali."
+      },
+      {
+        "front": "Dua jag masing-masing 3 cawan sama saiz. Bagaimana isi padunya?",
+        "back": "Cawan sama saiz dan bilangannya sama."
+      },
+      {
+        "front": "A 4 cawan, B 6 cawan. Berapa cawan tambahan diperlukan oleh A supaya sama dengan B?",
+        "back": "Dari empat: lima, enam. Dua cawan perlu ditambah."
+      }
+    ],
+    "core": [
+      {
+        "ask": "Cedok hingga bekas A kosong. Berapa cawan penuh telah dituang?",
+        "choices": [
+          "5 cawan",
+          "4 cawan",
+          "6 cawan"
+        ],
+        "answer": "4 cawan",
+        "hint": "Kira setiap cawan yang diisi sampai tanda.",
+        "why": "Empat cawan penuh telah dituang.",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "4 cawan bagi A"
+        }
+      },
+      {
+        "ask": "Sukat kedua-dua bekas. Mana lebih banyak air?",
+        "choices": [
+          "Bekas B",
+          "Bekas A",
+          "Sama banyak"
+        ],
+        "answer": "Bekas B",
+        "hint": "Kira setiap cawan yang diisi sampai tanda.",
+        "why": "Enam cawan lebih daripada empat cawan sama saiz.",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "A 4 cawan, B 6 cawan"
+        }
+      },
+      {
+        "ask": "Cawan apa patut digunakan untuk kedua-dua bekas?",
+        "choices": [
+          "Cawan kecil untuk A sahaja",
+          "Cawan besar untuk B sahaja",
+          "Cawan yang sama"
+        ],
+        "answer": "Cawan yang sama",
+        "hint": "Kira setiap cawan yang diisi sampai tanda.",
+        "why": "Unit sama membolehkan kita banding bilangan.",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "cawan kecil dan besar"
+        }
+      },
+      {
+        "ask": "Bila satu cawan dikira?",
+        "choices": [
+          "Ketika kosong",
+          "Air sampai tanda isi",
+          "Air sampai separuh"
+        ],
+        "answer": "Air sampai tanda isi",
+        "hint": "Kira setiap cawan yang diisi sampai tanda.",
+        "why": "Guna tanda isi yang sama setiap kali.",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "tiga paras dalam cawan sama saiz"
+        }
+      },
+      {
+        "ask": "Dua jag masing-masing 3 cawan sama saiz. Bagaimana isi padunya?",
+        "choices": [
+          "Sama banyak",
+          "Kiri lebih banyak",
+          "Kanan lebih banyak"
+        ],
+        "answer": "Sama banyak",
+        "hint": "Kira setiap cawan yang diisi sampai tanda.",
+        "why": "Cawan sama saiz dan bilangannya sama.",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "dua jag dengan 3 cawan setiap satu"
+        }
+      }
+    ],
+    "bonus": [
+      {
+        "ask": "A 4 cawan, B 6 cawan. Berapa cawan tambahan diperlukan oleh A supaya sama dengan B?",
+        "choices": [
+          "1 cawan",
+          "3 cawan",
+          "2 cawan"
+        ],
+        "answer": "2 cawan",
+        "hint": "Kira setiap cawan yang diisi sampai tanda.",
+        "why": "Dari empat: lima, enam. Dua cawan perlu ditambah.",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "barisan 4 dan 6 cawan"
+        }
+      },
+      {
+        "ask": "A 3 cawan kecil dan B 2 cawan besar. Boleh terus pilih A sebagai paling banyak?",
+        "choices": [
+          "Ya, tiga lebih daripada dua",
+          "Belum, sukat dengan cawan yang sama",
+          "Tidak, dua lebih daripada tiga"
+        ],
+        "answer": "Belum, sukat dengan cawan yang sama",
+        "hint": "Kira setiap cawan yang diisi sampai tanda.",
+        "why": "Cawan berlainan saiz perlu disukat semula dengan cawan yang sama.",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "3 cawan kecil vs 2 cawan besar"
+        }
+      },
+      {
+        "ask": "Bekas A ada 2 cawan, B 5, C 4. Mana paling sedikit?",
+        "choices": [
+          "A",
+          "B",
+          "C"
+        ],
+        "answer": "A",
+        "hint": "Kira setiap cawan yang diisi sampai tanda.",
+        "why": "Dua ialah bilangan paling sedikit.",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "tiga bekas dengan 2,5,4 cawan"
+        }
+      },
+      {
+        "ask": "Air masih ada selepas satu cawan dituang. Apa langkah seterusnya?",
+        "choices": [
+          "Berhenti",
+          "Banding terus",
+          "Terus sukat"
+        ],
+        "answer": "Terus sukat",
+        "hint": "Kira setiap cawan yang diisi sampai tanda.",
+        "why": "Kira semua cawan sehingga bekas kosong.",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "bekas masih berisi selepas satu cawan"
+        }
+      },
+      {
+        "ask": "Pokok perlu tepat 5 cawan. Jag mana sesuai?",
+        "choices": [
+          "A, 4 cawan",
+          "B, 5 cawan",
+          "C, 6 cawan"
+        ],
+        "answer": "B, 5 cawan",
+        "hint": "Kira setiap cawan yang diisi sampai tanda.",
+        "why": "Jag B mengandungi lima cawan yang diperlukan.",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "jag A=4, B=5, C=6"
+        }
+      }
+    ],
+    "closing": {
+      "title": "Misi Berjaya!",
+      "text": "Syabas, {{namaMurid}}! Kamu tahu bekas mana ada lebih banyak air. Pokok sudah disiram. Terima kasih kerana membantu Suku.",
+      "skill": "Sukat dan banding isi padu dengan cawan sama saiz dan isian sama paras.",
+      "artPrompt": "Ilustrasi 3D realistik 2:1 di pondok Pulau Sukatan Sabah, bagus untuk murid 7 tahun; Aina dan Adam bersama Suku Penyu; objek pembelajaran di hadapan; kekalkan watak, pakaian, cahaya dan latar. Suku menyiram pokok dengan air yang disukat daripada bekas B. Tiada teks dalam imej; label dalam paparan."
+    }
+  },
+  {
+    "id": "selesaikan-sukatan",
+    "title": "Selesaikan",
+    "sp": [
+      "6.2.1",
+      "6.1.2",
+      "6.1.3"
+    ],
+    "objective": "Selesaikan masalah harian menggunakan panjang, jisim dan isi padu.",
+    "opening": {
+      "title": "Siapkan pondok pulau",
+      "text": "Aina dan Adam mahu siapkan pondok. Mereka perlu tali untuk dua tiang, beg yang lebih ringan, dan air untuk pokok.",
+      "task": "Bantu ukur tali, timbang beg dan sukat air.",
+      "artPrompt": "Ilustrasi 3D realistik 2:1 di pondok Pulau Sukatan Sabah, bagus untuk murid 7 tahun; Aina dan Adam bersama Suku Penyu; objek pembelajaran di hadapan; kekalkan watak, pakaian, cahaya dan latar. tali bersebelahan tiang, beg merah dan hijau dengan penimbang, jag dan cawan kecil. Tiada teks dalam imej; label dalam paparan."
+    },
+    "teroka": [
+      {
+        "title": "Lihat dahulu",
+        "say": "Untuk tali, susun klip sama saiz dari pangkal.",
+        "visual": {
+          "kind": "place-clips",
+          "description": "tali bersebelahan tiang, beg merah dan hijau dengan penimbang, jag dan cawan kecil",
+          "step": 1,
+          "caption": "Untuk tali, susun klip sama saiz dari pangkal."
+        }
+      },
+      {
+        "title": "Mari cuba bersama",
+        "say": "Untuk beg, timbang dengan kiub sama jisim.",
+        "visual": {
+          "kind": "place-clips",
+          "description": "tali bersebelahan tiang, beg merah dan hijau dengan penimbang, jag dan cawan kecil",
+          "step": 2,
+          "caption": "Untuk beg, timbang dengan kiub sama jisim."
+        }
+      },
+      {
+        "title": "Apa yang kita jumpa?",
+        "say": "Untuk air, gunakan cawan yang sama dan isi hingga tanda yang sama.",
+        "visual": {
+          "kind": "place-clips",
+          "description": "tali bersebelahan tiang, beg merah dan hijau dengan penimbang, jag dan cawan kecil",
+          "step": 3,
+          "caption": "Untuk air, gunakan cawan yang sama dan isi hingga tanda yang sama."
+        }
+      }
+    ],
+    "cuba": [
+      {
+        "prompt": "Ukur jarak dua tiang, 6 klip. Tali mana tepat?",
+        "items": [
+          "A, 5 klip",
+          "B, 6 klip",
+          "C, 7 klip"
+        ],
+        "answer": "B, 6 klip",
+        "hint": "Lihat apa yang hendak diukur, ditimbang atau disukat.",
+        "feedback": "Bagus! Tali B dan jarak dua tiang masing-masing enam klip.",
+        "interaction": "place-clips",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "jurang 6 klip dan tiga tali"
+        }
+      },
+      {
+        "prompt": "Timbang dua beg. Beg A 4 kiub, B 6 kiub. Mana lebih ringan?",
+        "items": [
+          "Beg A",
+          "Beg B",
+          "Sama berat"
+        ],
+        "answer": "Beg A",
+        "hint": "Lihat apa yang hendak diukur, ditimbang atau disukat.",
+        "feedback": "Bagus! Empat kurang daripada enam.",
+        "interaction": "add-weight",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "beg A dan B masing-masing seimbang dengan 4 dan 6 kiub"
+        }
+      },
+      {
+        "prompt": "Sukat air untuk pokok. Pokok perlu tepat 3 cawan. Jag mana sesuai?",
+        "items": [
+          "A, 2 cawan",
+          "B, 4 cawan",
+          "C, 3 cawan"
+        ],
+        "answer": "C, 3 cawan",
+        "hint": "Lihat apa yang hendak diukur, ditimbang atau disukat.",
+        "feedback": "Bagus! Jag C mengandungi tiga cawan.",
+        "interaction": "scoop-and-pour",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "tiga jag dengan 2,4,3 cawan"
+        }
+      }
+    ],
+    "ingat": [
+      {
+        "front": "Sukat air untuk pokok. Pokok perlu tepat 3 cawan. Jag mana sesuai?",
+        "back": "Jag C mengandungi tiga cawan."
+      },
+      {
+        "front": "Apakah alat untuk mengetahui beg yang lebih berat?",
+        "back": "Penimbang membanding jisim."
+      },
+      {
+        "front": "Cara yang adil untuk membanding panjang tali ialah?",
+        "back": "Gunakan ukuran yang sama dari pangkal."
+      },
+      {
+        "front": "Tali 7 klip, Adam perlu 5 klip. Berapa klip lebih panjang?",
+        "back": "Tujuh tolak lima ialah dua."
+      }
+    ],
+    "core": [
+      {
+        "ask": "Ukur jarak dua tiang, 6 klip. Tali mana tepat?",
+        "choices": [
+          "A, 5 klip",
+          "B, 6 klip",
+          "C, 7 klip"
+        ],
+        "answer": "B, 6 klip",
+        "hint": "Lihat apa yang hendak diukur, ditimbang atau disukat.",
+        "why": "Tali B dan jarak dua tiang masing-masing enam klip.",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "jurang 6 klip dan tiga tali"
+        }
+      },
+      {
+        "ask": "Timbang dua beg. Beg A 4 kiub, B 6 kiub. Mana lebih ringan?",
+        "choices": [
+          "Beg A",
+          "Beg B",
+          "Sama berat"
+        ],
+        "answer": "Beg A",
+        "hint": "Lihat apa yang hendak diukur, ditimbang atau disukat.",
+        "why": "Empat kurang daripada enam.",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "beg A dan B masing-masing seimbang dengan 4 dan 6 kiub"
+        }
+      },
+      {
+        "ask": "Sukat air untuk pokok. Pokok perlu tepat 3 cawan. Jag mana sesuai?",
+        "choices": [
+          "A, 2 cawan",
+          "B, 4 cawan",
+          "C, 3 cawan"
+        ],
+        "answer": "C, 3 cawan",
+        "hint": "Lihat apa yang hendak diukur, ditimbang atau disukat.",
+        "why": "Jag C mengandungi tiga cawan.",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "tiga jag dengan 2,4,3 cawan"
+        }
+      },
+      {
+        "ask": "Apakah alat untuk mengetahui beg yang lebih berat?",
+        "choices": [
+          "Cawan",
+          "Penimbang dua piring",
+          "Klip"
+        ],
+        "answer": "Penimbang dua piring",
+        "hint": "Lihat apa yang hendak diukur, ditimbang atau disukat.",
+        "why": "Penimbang membanding jisim.",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "tiga alat"
+        }
+      },
+      {
+        "ask": "Cara yang adil untuk membanding panjang tali ialah?",
+        "choices": [
+          "Pilih warna paling terang",
+          "Guna dua saiz klip",
+          "Susun klip sama saiz tanpa ruang"
+        ],
+        "answer": "Susun klip sama saiz tanpa ruang",
+        "hint": "Lihat apa yang hendak diukur, ditimbang atau disukat.",
+        "why": "Gunakan ukuran yang sama dari pangkal.",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "dua tali dan klip"
+        }
+      }
+    ],
+    "bonus": [
+      {
+        "ask": "Tali 7 klip, Adam perlu 5 klip. Berapa klip lebih panjang?",
+        "choices": [
+          "2 klip",
+          "3 klip",
+          "1 klip"
+        ],
+        "answer": "2 klip",
+        "hint": "Lihat apa yang hendak diukur, ditimbang atau disukat.",
+        "why": "Tujuh tolak lima ialah dua.",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "barisan 7 dan 5 klip"
+        }
+      },
+      {
+        "ask": "Beg A 5 kiub. Beg B 5 kiub yang sama jisim. Mana lebih ringan?",
+        "choices": [
+          "Beg A",
+          "Sama berat",
+          "Beg B"
+        ],
+        "answer": "Sama berat",
+        "hint": "Lihat apa yang hendak diukur, ditimbang atau disukat.",
+        "why": "Kedua-dua beg seimbang dengan lima kiub yang sama.",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "dua beg, masing-masing seimbang dengan 5 kiub"
+        }
+      },
+      {
+        "ask": "Dua pokok perlukan 2 cawan setiap pokok. Jag mana cukup tepat?",
+        "choices": [
+          "A, 3 cawan",
+          "B, 4 cawan",
+          "C, 5 cawan"
+        ],
+        "answer": "B, 4 cawan",
+        "hint": "Lihat apa yang hendak diukur, ditimbang atau disukat.",
+        "why": "Dua tambah dua ialah empat.",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "dua pokok masing-masing 2 ikon cawan, tiga jag"
+        }
+      },
+      {
+        "ask": "A 4 klip kecil dan B 3 klip besar. Bagaimana memilih tali lebih panjang?",
+        "choices": [
+          "Ukur dengan klip sama saiz",
+          "Pilih bilangan klip paling banyak",
+          "Pilih klip paling besar"
+        ],
+        "answer": "Ukur dengan klip sama saiz",
+        "hint": "Lihat apa yang hendak diukur, ditimbang atau disukat.",
+        "why": "Ukuran dengan unit berlainan saiz tidak boleh terus dibandingkan.",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "tali A 4 klip kecil dan B 3 klip besar"
+        }
+      },
+      {
+        "ask": "Mana padanan alat yang betul?",
+        "choices": [
+          "Tali: cawan; beg: klip; air: kiub",
+          "Tali: kiub; beg: cawan; air: klip",
+          "Tali: klip; beg: kiub; air: cawan"
+        ],
+        "answer": "Tali: klip; beg: kiub; air: cawan",
+        "hint": "Lihat apa yang hendak diukur, ditimbang atau disukat.",
+        "why": "Klip untuk panjang, penimbang dengan kiub untuk jisim, cawan untuk isi padu.",
+        "visual": {
+          "kind": "teaching-diagram",
+          "description": "tali, beg dan air bersama tiga alat"
+        }
+      }
+    ],
+    "closing": {
+      "title": "Misi Berjaya!",
+      "text": "Syabas, {{namaMurid}}! Kamu pilih tali, beg dan air yang sesuai. Pondok kita sudah siap. Terima kasih kerana membantu Suku.",
+      "skill": "Selesaikan masalah harian menggunakan panjang, jisim dan isi padu.",
+      "artPrompt": "Ilustrasi 3D realistik 2:1 di pondok Pulau Sukatan Sabah, bagus untuk murid 7 tahun; Aina dan Adam bersama Suku Penyu; objek pembelajaran di hadapan; kekalkan watak, pakaian, cahaya dan latar. tali merentangi dua tiang, beg ringan pada bangku, Suku menyiram pokok. Tiada teks dalam imej; label dalam paparan."
+    }
+  }
+]

@@ -40,50 +40,63 @@
     ],
     "cuba": [
       {
-        "prompt": "Dadu berbentuk apa?",
+        "prompt": "Lihat dan sentuh dadu.",
         "items": [
-          "Kubus",
-          "Kuboid",
-          "Kon"
+          "Dadu",
+          "Tin",
+          "Bola"
         ],
-        "answer": "Kubus",
-        "hint": "Lihat muka dadu yang berbentuk segi empat sama.",
-        "feedback": "Jawapannya kubus. Lihat muka dadu yang berbentuk segi empat sama."
-      },
-      {
-        "prompt": "Tin ini berbentuk apa?",
-        "items": [
-          "Sfera",
-          "Silinder",
-          "Kon"
-        ],
-        "answer": "Silinder",
-        "hint": "Perhatikan bentuk tin dan kedua-dua hujungnya.",
-        "feedback": "Jawapannya silinder. Perhatikan bentuk tin dan kedua-dua hujungnya."
-      },
-      {
-        "prompt": "Apakah nama bentuk yang tapaknya segi empat sama dan muka tepinya segi tiga?",
-        "items": [
-          "Kon",
-          "Kuboid",
-          "Piramid tapak segi empat sama"
-        ],
-        "answer": "Piramid tapak segi empat sama",
-        "hint": "Perhatikan tapak dan muka tepinya.",
-        "feedback": "Jawapannya piramid tapak segi empat sama. Perhatikan tapak dan muka tepinya."
-      },
-      {
-        "prompt": [
-          "Sentuh model bola. Pusing. Kemudian sentuh nama bentuknya.",
-          [
-            "Sfera",
-            "Silinder",
-            "Kubus"
-          ],
-          "Sfera",
-          "Lihat bentuk dari semua arah.",
-          "Betul, bola ini berbentuk sfera."
+        "answer": "Dadu",
+        "hint": "Cari objek seperti kotak kecil dengan muka persegi.",
+        "feedback": "Dadu menyerupai kubus.",
+        "tapOrder": [
+          "Dadu"
         ]
+      },
+      {
+        "prompt": "Sentuh model kotak yang memanjang.",
+        "items": [
+          "Dadu",
+          "Kotak kasut",
+          "Bola"
+        ],
+        "answer": "Kotak kasut",
+        "hint": "Bandingkan bentuk dua kotak.",
+        "feedback": "Kotak kasut menyerupai kuboid.",
+        "tapOrder": [
+          "Kotak kasut"
+        ]
+      },
+      {
+        "prompt": "Dengar: kon, kemudian silinder. Sentuh kedua-duanya mengikut urutan itu.",
+        "items": [
+          "Tin lurus",
+          "Topi pesta berbentuk kon",
+          "Dadu"
+        ],
+        "answer": "Topi pesta berbentuk kon, Tin lurus",
+        "hint": "Cari yang tirus dahulu. Kemudian cari yang mempunyai dua hujung bulat.",
+        "feedback": "Topi pesta menyerupai kon. Tin menyerupai silinder.",
+        "tapOrder": [
+          "Topi pesta berbentuk kon",
+          "Tin lurus"
+        ]
+      },
+      {
+        "prompt": "Sentuh model bola dan piramid bertapak segi empat sama.",
+        "items": [
+          "Bola",
+          "Piramid bertapak segi empat sama",
+          "Tin"
+        ],
+        "answer": "Bola, Piramid bertapak segi empat sama",
+        "hint": "Cari bola yang membulat dan piramid yang berhujung runcing.",
+        "feedback": "Bola ialah contoh sfera. Lihat tapak empat sisi pada piramid.",
+        "tapOrder": [
+          "Bola",
+          "Piramid bertapak segi empat sama"
+        ],
+        "tapMode": "unordered"
       }
     ],
     "ingat": [
@@ -322,50 +335,63 @@
     ],
     "cuba": [
       {
-        "prompt": "Apakah nama bahagian leper yang disorot pada kubus?",
+        "prompt": "Sentuh satu permukaan rata pada kubus: muka atas.",
         "items": [
-          "Sisi",
-          "Permukaan rata",
-          "Bucu"
+          "Muka atas",
+          "Sisi kanan bertanda",
+          "Bucu depan bertanda"
         ],
-        "answer": "Permukaan rata",
-        "hint": "Lihat sama ada kawasan yang ditunjuk luas atau hanya satu garisan.",
-        "feedback": "Jawapannya permukaan rata. Lihat sama ada kawasan yang ditunjuk luas atau hanya satu garisan."
-      },
-      {
-        "prompt": "Apakah bahagian yang disorot pada hujung kon?",
-        "items": [
-          "Sisi",
-          "Permukaan rata",
-          "Bucu"
-        ],
-        "answer": "Bucu",
-        "hint": "Lihat bahagian paling runcing.",
-        "feedback": "Jawapannya bucu. Lihat bahagian paling runcing."
-      },
-      {
-        "prompt": "Berapa permukaan rata pada silinder?",
-        "items": [
-          "2",
-          "1",
-          "3"
-        ],
-        "answer": "2",
-        "hint": "Kira bahagian atas dan bawah.",
-        "feedback": "Jawapannya 2. Kira bahagian atas dan bawah."
-      },
-      {
-        "prompt": [
-          "Sentuh penjuru kubus, bukan garisan di tepinya.",
-          [
-            "Penjuru kubus",
-            "Garisan tepi",
-            "Muka depan"
-          ],
-          "Penjuru kubus",
-          "Cari tempat tiga sisi kubus bertemu.",
-          "Itulah satu bucu kubus."
+        "answer": "Muka atas",
+        "hint": "Cari kawasan leper, bukan garisan atau titik.",
+        "feedback": "Muka atas ialah permukaan rata.",
+        "tapOrder": [
+          "Muka atas"
         ]
+      },
+      {
+        "prompt": "Sentuh bahagian melengkung pada silinder.",
+        "items": [
+          "Tapak atas",
+          "Tapak bawah",
+          "Bahagian sekeliling silinder"
+        ],
+        "answer": "Bahagian sekeliling silinder",
+        "hint": "Teroka bahagian yang membulat mengelilingi tin.",
+        "feedback": "Kedua-dua tapak rata, tetapi bahagian di sekelilingnya melengkung.",
+        "tapOrder": [
+          "Bahagian sekeliling silinder"
+        ]
+      },
+      {
+        "prompt": "Pada kubus ini, sentuh sisi depan. Kemudian sentuh bucu depan.",
+        "items": [
+          "Sisi depan",
+          "Bucu depan",
+          "Muka depan"
+        ],
+        "answer": "Sisi depan, Bucu depan",
+        "hint": "Mula dengan garisan, kemudian cari titik di penjuru.",
+        "feedback": "Itu beza antara sisi dan bucu.",
+        "tapOrder": [
+          "Sisi depan",
+          "Bucu depan"
+        ]
+      },
+      {
+        "prompt": "Sentuh kedua-dua permukaan rata silinder.",
+        "items": [
+          "Permukaan atas",
+          "Bahagian melengkung",
+          "Permukaan bawah"
+        ],
+        "answer": "Permukaan atas, Permukaan bawah",
+        "hint": "Pusing model jika bahagian bawah belum kelihatan.",
+        "feedback": "Di atas dan di bawah ada dua permukaan rata.",
+        "tapOrder": [
+          "Permukaan atas",
+          "Permukaan bawah"
+        ],
+        "tapMode": "unordered"
       }
     ],
     "ingat": [
@@ -592,49 +618,62 @@
     ],
     "cuba": [
       {
-        "prompt": "Kubus, silinder, kubus, silinder, kosong. Bentuk apakah yang seterusnya?",
+        "prompt": "Kubus, sfera, kubus, kosong. Sentuh blok yang melengkapkan pola.",
+        "items": [
+          "Kubus",
+          "Sfera",
+          "Kon"
+        ],
+        "answer": "Sfera",
+        "hint": "Lihat apa yang datang selepas kubus pada awal barisan.",
+        "feedback": "Setiap kubus diikuti sfera.",
+        "tapOrder": [
+          "Sfera"
+        ]
+      },
+      {
+        "prompt": "Silinder, silinder, kubus, kosong, silinder, kubus. Pilih blok yang hilang.",
         "items": [
           "Silinder",
-          "Kon",
-          "Kubus"
+          "Kubus",
+          "Kon"
         ],
-        "answer": "Kubus",
-        "hint": "Cari bentuk pertama apabila kumpulan bermula semula.",
-        "feedback": "Jawapannya kubus. Cari bentuk pertama apabila kumpulan bermula semula."
+        "answer": "Silinder",
+        "hint": "Cari bentuk pertama dalam kumpulan di kiri.",
+        "feedback": "Kedua-dua kumpulan bermula dengan silinder.",
+        "tapOrder": [
+          "Silinder"
+        ]
       },
       {
-        "prompt": "Sfera, kuboid, sfera, kosong. Pilih bentuk yang hilang.",
+        "prompt": "Isi dua tempat kosong selepas kon, kuboid, kon, kuboid.",
         "items": [
+          "Kon",
           "Kuboid",
-          "Sfera",
-          "Kubus"
+          "Sfera"
         ],
-        "answer": "Kuboid",
-        "hint": "Padankan dua tempat terakhir dengan dua tempat pertama.",
-        "feedback": "Jawapannya kuboid. Padankan dua tempat terakhir dengan dua tempat pertama."
-      },
-      {
-        "prompt": "Yang manakah mengulang kuboid, sfera?",
-        "items": [
-          "Sfera, sfera, kuboid, kuboid",
-          "Kuboid, sfera, kuboid, sfera",
-          "Kuboid, sfera, sfera, kuboid"
-        ],
-        "answer": "Kuboid, sfera, kuboid, sfera",
-        "hint": "Semak bentuk pertama dan kedua setiap kumpulan.",
-        "feedback": "Jawapannya kuboid, sfera, kuboid, sfera. Semak bentuk pertama dan kedua setiap kumpulan."
-      },
-      {
-        "prompt": [
-          "Sentuh blok untuk mengisi ruang kosong: kuboid, kon, kuboid, kosong.",
-          [
-            "Kon",
-            "Kuboid",
-            "Silinder"
-          ],
+        "answer": "Kon, Kuboid",
+        "hint": "Mulakan sekali lagi dengan blok pertama.",
+        "feedback": "Kon kemudian kuboid membentuk satu kumpulan lengkap.",
+        "tapOrder": [
           "Kon",
-          "Padankan tempat keempat dengan tempat kedua.",
-          "Kon melengkapkan kumpulan kuboid dan kon."
+          "Kuboid"
+        ]
+      },
+      {
+        "prompt": "Bina satu kumpulan berulang: sfera, kubus, silinder.",
+        "items": [
+          "Kubus",
+          "Sfera",
+          "Silinder"
+        ],
+        "answer": "Sfera, Kubus, Silinder",
+        "hint": "Sentuh mengikut nama yang Suku sebut.",
+        "feedback": "Bagus. Susunan tiga blok ini boleh diulang.",
+        "tapOrder": [
+          "Sfera",
+          "Kubus",
+          "Silinder"
         ]
       }
     ],
@@ -854,50 +893,63 @@
     ],
     "cuba": [
       {
-        "prompt": "Pilih blok untuk badan pondok yang memanjang.",
+        "prompt": "Sentuh badan pondok, kemudian sentuh bumbung yang sepadan dengan pelan.",
         "items": [
-          "Kuboid",
-          "Sfera",
+          "Kuboid bertapak persegi",
+          "Piramid tapak segi empat sama",
+          "Sfera"
+        ],
+        "answer": "Kuboid bertapak persegi, Piramid tapak segi empat sama",
+        "hint": "Mula dengan blok rata, kemudian lihat tapak bumbung.",
+        "feedback": "Kuboid dahulu, piramid di atas. Pondok siap.",
+        "tapOrder": [
+          "Kuboid bertapak persegi",
+          "Piramid tapak segi empat sama"
+        ]
+      },
+      {
+        "prompt": "Ikut pelan robot: sentuh bentuk badannya, kemudian bentuk kepalanya.",
+        "items": [
+          "Kuboid panjang",
+          "Kubus",
           "Kon"
         ],
-        "answer": "Kuboid",
-        "hint": "Padankan panjang dan permukaan rata slot.",
-        "feedback": "Jawapannya kuboid. Padankan panjang dan permukaan rata slot."
+        "answer": "Kuboid panjang, Kubus",
+        "hint": "Badan memanjang. Kepala dalam pelan ini berbentuk seperti dadu.",
+        "feedback": "Robot menggunakan kuboid dan kubus.",
+        "tapOrder": [
+          "Kuboid panjang",
+          "Kubus"
+        ]
       },
       {
-        "prompt": "Menara ini terdiri daripada silinder di bawah dan kon di atas. Yang manakah pelannya?",
+        "prompt": "Bina satu model aiskrim. Sentuh bentuk kon di bawah. Kemudian sentuh bentuk sfera di atas.",
         "items": [
-          "Kon di bawah, silinder di atas",
-          "Silinder di bawah, kon di atas",
-          "Silinder di bawah, sfera di atas"
+          "Kon",
+          "Sfera",
+          "Silinder"
         ],
-        "answer": "Silinder di bawah, kon di atas",
-        "hint": "Semak kedudukan bahagian bawah dahulu.",
-        "feedback": "Jawapannya silinder di bawah, kon di atas. Semak kedudukan bahagian bawah dahulu."
+        "answer": "Kon, Sfera",
+        "hint": "Cari yang tirus dahulu.",
+        "feedback": "Satu kon dan satu sfera dapat membentuk model aiskrim.",
+        "tapOrder": [
+          "Kon",
+          "Sfera"
+        ]
       },
       {
-        "prompt": "Bahagian manakah yang menunjukkan dua silinder yang sama?",
+        "prompt": "Bina model kecil ikut contoh: tapak kubus dan satu silinder di atas.",
         "items": [
-          "Kepala robot dan bumbung",
-          "Badan robot dan kepala",
-          "Dua kaki robot"
+          "Kubus",
+          "Silinder",
+          "Kon"
         ],
-        "answer": "Dua kaki robot",
-        "hint": "Bandingkan bentuk bahagian kiri dan kanan.",
-        "feedback": "Jawapannya dua kaki robot. Bandingkan bentuk bahagian kiri dan kanan."
-      },
-      {
-        "prompt": [
-          "Sentuh dua blok yang mahu kamu gunakan. Sentuh ruang untuk meletakkan setiap blok.",
-          [
-            "Kubus",
-            "Kuboid",
-            "Silinder",
-            "Kon"
-          ],
-          "Terima mana-mana dua blok yang diletakkan",
-          "Tunjukkan satu cara meletakkan dua blok. Kamu boleh menukar tempatnya.",
-          "Ceritakan nama setiap blok dalam model kamu."
+        "answer": "Kubus, Silinder",
+        "hint": "Mula daripada bawah. Selepas itu, pilih blok di atas.",
+        "feedback": "Ini satu contoh. Cuba ceritakan model lain yang boleh kamu bina.",
+        "tapOrder": [
+          "Kubus",
+          "Silinder"
         ]
       }
     ],
@@ -1121,49 +1173,62 @@
     ],
     "cuba": [
       {
-        "prompt": "Apakah nama bentuk kad yang bulat dan rata ini?",
+        "prompt": "Sentuh kepingan bulat yang rata.",
         "items": [
-          "Sfera",
-          "Bulatan",
+          "Kad bulatan",
+          "Kad segi tiga",
+          "Kad segi empat sama"
+        ],
+        "answer": "Kad bulatan",
+        "hint": "Cari kad tanpa penjuru.",
+        "feedback": "Kad ini berbentuk bulatan.",
+        "tapOrder": [
+          "Kad bulatan"
+        ]
+      },
+      {
+        "prompt": "Sentuh dua kad yang sama bentuk walaupun saiznya berbeza.",
+        "items": [
+          "Segi tiga besar",
+          "Bulatan kecil",
+          "Segi tiga kecil"
+        ],
+        "answer": "Segi tiga besar, Segi tiga kecil",
+        "hint": "Kira sisi setiap kad.",
+        "feedback": "Kedua-duanya mempunyai tiga sisi. Kedua-duanya segi tiga.",
+        "tapOrder": [
+          "Segi tiga besar",
+          "Segi tiga kecil"
+        ],
+        "tapMode": "unordered"
+      },
+      {
+        "prompt": "Sentuh bentuk untuk papan tanda memanjang. Kemudian sentuh bentuk untuk petak.",
+        "items": [
+          "Segi empat tepat",
+          "Segi empat sama",
           "Segi tiga"
         ],
-        "answer": "Bulatan",
-        "hint": "Lihat garis luar kad, bukan bayang.",
-        "feedback": "Jawapannya bulatan. Lihat garis luar kad, bukan bayang."
-      },
-      {
-        "prompt": "Apakah nama paling khusus bagi kad empat sisi lurus yang sama panjang dan empat sudut tegak ini?",
-        "items": [
-          "Segi tiga",
-          "Bulatan",
+        "answer": "Segi empat tepat, Segi empat sama",
+        "hint": "Papan tanda memanjang. Sisi petak pula sama panjang.",
+        "feedback": "Kamu dapat membezakan bentuk memanjang dengan petak.",
+        "tapOrder": [
+          "Segi empat tepat",
           "Segi empat sama"
-        ],
-        "answer": "Segi empat sama",
-        "hint": "Bandingkan keempat-empat sisi.",
-        "feedback": "Jawapannya segi empat sama. Bandingkan keempat-empat sisi."
+        ]
       },
       {
-        "prompt": "Apakah nama bentuk ini selepas dipusing?",
+        "prompt": "Adam memusing kad segi tiga. Sentuh nama bentuknya selepas dipusing.",
         "items": [
           "Segi tiga",
           "Segi empat sama",
           "Bulatan"
         ],
         "answer": "Segi tiga",
-        "hint": "Kira bilangan sisinya.",
-        "feedback": "Jawapannya segi tiga. Kira bilangan sisinya."
-      },
-      {
-        "prompt": [
-          "Pusing kepingan segi tiga dengan sentuhan, kemudian pilih namanya.",
-          [
-            "Segi tiga",
-            "Bulatan",
-            "Segi empat sama"
-          ],
-          "Segi tiga",
-          "Kira sisi kepingan selepas dipusing.",
-          "Tiga sisi lurus masih ada, jadi namanya segi tiga."
+        "hint": "Kira sisi selepas kad dipusing.",
+        "feedback": "Tiga sisinya kekal. Kad itu masih segi tiga.",
+        "tapOrder": [
+          "Segi tiga"
         ]
       }
     ],
@@ -1391,49 +1456,68 @@
     ],
     "cuba": [
       {
-        "prompt": "Apakah nama bahagian yang ditanda titik pada segi tiga?",
+        "prompt": "Sentuh garisan yang melengkung.",
         "items": [
-          "Lengkung",
-          "Sisi",
-          "Bucu"
+          "Lengkung bulatan",
+          "Sisi segi tiga",
+          "Sisi segi empat sama"
         ],
-        "answer": "Bucu",
-        "hint": "Lihat tempat dua sisi bertemu.",
-        "feedback": "Jawapannya bucu. Lihat tempat dua sisi bertemu."
+        "answer": "Lengkung bulatan",
+        "hint": "Cari garisan yang membulat.",
+        "feedback": "Tepi bulatan melengkung.",
+        "tapOrder": [
+          "Lengkung bulatan"
+        ]
       },
       {
-        "prompt": "Berapa sisi lurus ada pada segi tiga?",
+        "prompt": "Sentuh semua bucu segi tiga ini.",
         "items": [
-          "3",
-          "2",
-          "4"
+          "Bucu atas",
+          "Bucu kiri bawah",
+          "Bucu kanan bawah"
         ],
-        "answer": "3",
-        "hint": "Kira setiap sisi sekali sahaja.",
-        "feedback": "Jawapannya 3. Kira setiap sisi sekali sahaja."
+        "answer": "Bucu atas, Bucu kiri bawah, Bucu kanan bawah",
+        "hint": "Cari tempat dua sisi bertemu.",
+        "feedback": "Bagus. Kamu sudah menanda tiga bucu.",
+        "tapOrder": [
+          "Bucu atas",
+          "Bucu kiri bawah",
+          "Bucu kanan bawah"
+        ],
+        "tapMode": "unordered"
       },
       {
-        "prompt": "Bentuk manakah tidak mempunyai bucu?",
+        "prompt": "Sentuh semua sisi lurus yang ditandakan pada petak.",
         "items": [
-          "Segi tiga",
-          "Bulatan",
-          "Segi empat tepat"
+          "Sisi atas",
+          "Sisi kanan",
+          "Sisi bawah",
+          "Sisi kiri"
         ],
-        "answer": "Bulatan",
-        "hint": "Cari tepi yang melengkung tanpa penjuru.",
-        "feedback": "Jawapannya bulatan. Cari tepi yang melengkung tanpa penjuru."
+        "answer": "Sisi atas, Sisi kanan, Sisi bawah, Sisi kiri",
+        "hint": "Pilih garisan tepi, bukan titik di penjuru.",
+        "feedback": "Petak mempunyai empat sisi lurus.",
+        "tapOrder": [
+          "Sisi atas",
+          "Sisi kanan",
+          "Sisi bawah",
+          "Sisi kiri"
+        ],
+        "tapMode": "unordered"
       },
       {
-        "prompt": [
-          "Sentuh bucu segi tiga satu demi satu sampai semua ditanda.",
-          [
-            "Bucu kiri",
-            "Bucu kanan",
-            "Bucu atas"
-          ],
-          "Ketiga-tiga bucu disentuh",
-          "Jejak sisi sehingga kamu sampai ke penjuru.",
-          "Ada tiga bucu. Kamu sudah menanda semuanya."
+        "prompt": "Sentuh satu sisi segi tiga dahulu, kemudian satu bucunya.",
+        "items": [
+          "Garisan bawah",
+          "Titik atas",
+          "Bahagian tengah"
+        ],
+        "answer": "Garisan bawah, Titik atas",
+        "hint": "Sisi ialah garisan lurus. Bucu ialah tempat dua sisi bertemu.",
+        "feedback": "Kamu telah membezakan sisi daripada bucu.",
+        "tapOrder": [
+          "Garisan bawah",
+          "Titik atas"
         ]
       }
     ],
@@ -1661,49 +1745,64 @@
     ],
     "cuba": [
       {
-        "prompt": "Bulatan, segi tiga, bulatan, segi tiga, kosong. Pilih bentuk seterusnya.",
+        "prompt": "Segi tiga, bulatan, segi tiga, kosong. Sentuh kad yang hilang.",
         "items": [
           "Bulatan",
           "Segi tiga",
-          "Segi empat sama"
+          "Segi empat tepat"
         ],
         "answer": "Bulatan",
-        "hint": "Mulakan kumpulan semula selepas segi tiga.",
-        "feedback": "Jawapannya bulatan. Mulakan kumpulan semula selepas segi tiga."
+        "hint": "Lihat kad di tempat kedua.",
+        "feedback": "Bulatan melengkapkan kumpulan.",
+        "tapOrder": [
+          "Bulatan"
+        ]
       },
       {
-        "prompt": "Segi tiga, bulatan, segi empat tepat, segi tiga, kosong, segi empat tepat. Pilih bentuk yang hilang.",
+        "prompt": "Bina dua kumpulan: bulatan, segi empat sama, kemudian ulang.",
+        "items": [
+          "Bulatan",
+          "Segi empat sama",
+          "Segi tiga"
+        ],
+        "answer": "Bulatan, Segi empat sama, Bulatan, Segi empat sama",
+        "hint": "Ulang dua bentuk pertama dalam urutan sama.",
+        "feedback": "Kamu sudah membina satu pola berulang.",
+        "tapOrder": [
+          "Bulatan",
+          "Segi empat sama",
+          "Bulatan",
+          "Segi empat sama"
+        ]
+      },
+      {
+        "prompt": "Lengkapkan: bulatan, segi tiga, segi empat tepat, bulatan, kosong, segi empat tepat.",
         "items": [
           "Segi tiga",
           "Bulatan",
           "Segi empat tepat"
         ],
-        "answer": "Bulatan",
-        "hint": "Cari bentuk kedua dalam kumpulan pertama.",
-        "feedback": "Jawapannya bulatan. Cari bentuk kedua dalam kumpulan pertama."
+        "answer": "Segi tiga",
+        "hint": "Lihat kad kedua dalam kumpulan pertama.",
+        "feedback": "Segi tiga berada di tengah kumpulan.",
+        "tapOrder": [
+          "Segi tiga"
+        ]
       },
       {
-        "prompt": "Segi empat tepat, bulatan, segi empat tepat, kosong. Pilih bentuk yang hilang.",
+        "prompt": "Segi tiga, segi tiga, bulatan. Sentuh tiga kad untuk mengulang kumpulan itu.",
         "items": [
+          "Bulatan",
           "Segi tiga",
-          "Segi empat tepat",
-          "Bulatan"
+          "Segi empat sama"
         ],
-        "answer": "Bulatan",
-        "hint": "Padankan tempat keempat dengan tempat kedua.",
-        "feedback": "Jawapannya bulatan. Padankan tempat keempat dengan tempat kedua."
-      },
-      {
-        "prompt": [
-          "Sentuh kad mengikut urutan ini: bulatan, segi tiga, bulatan, segi tiga.",
-          [
-            "Bulatan",
-            "Segi tiga",
-            "Segi empat sama"
-          ],
-          "Bulatan, segi tiga, bulatan, segi tiga",
-          "Dengar dua bentuk pertama. Ulang dalam urutan sama.",
-          "Kamu sudah membuat dua kumpulan yang sama."
+        "answer": "Segi tiga, Segi tiga, Bulatan",
+        "hint": "Kumpulan bermula dengan dua kad yang sama.",
+        "feedback": "Bagus. Susunan itu berulang tanpa berubah.",
+        "tapOrder": [
+          "Segi tiga",
+          "Segi tiga",
+          "Bulatan"
         ]
       }
     ],
@@ -1923,50 +2022,68 @@
     ],
     "cuba": [
       {
-        "prompt": "Apakah bentuk kepingan layar dalam poster?",
+        "prompt": "Sentuh bentuk untuk layar kapal, kemudian badan kapal.",
         "items": [
-          "Segi empat sama",
           "Segi tiga",
-          "Bulatan"
+          "Segi empat tepat",
+          "Segi empat sama"
         ],
-        "answer": "Segi tiga",
-        "hint": "Lihat bahagian layar di atas badan kapal.",
-        "feedback": "Jawapannya segi tiga. Lihat bahagian layar di atas badan kapal."
+        "answer": "Segi tiga, Segi empat tepat",
+        "hint": "Layar ada tiga sisi. Badan kapal memanjang.",
+        "feedback": "Satu segi tiga dan satu segi empat tepat menjadi sebahagian poster.",
+        "tapOrder": [
+          "Segi tiga",
+          "Segi empat tepat"
+        ]
       },
       {
-        "prompt": "Corak robot menggunakan petak di kepala. Apakah bentuk paling khusus bagi petak itu?",
+        "prompt": "Sentuh bentuk yang sepadan dengan ruang tingkap bulat.",
         "items": [
           "Bulatan",
           "Segi tiga",
           "Segi empat sama"
         ],
-        "answer": "Segi empat sama",
-        "hint": "Perhatikan semua sisi kepingan kepala.",
-        "feedback": "Jawapannya segi empat sama. Perhatikan semua sisi kepingan kepala."
+        "answer": "Bulatan",
+        "hint": "Bandingkan garisan tepi kepingan dengan ruang.",
+        "feedback": "Bulatan mengisi tingkap dengan tepat.",
+        "tapOrder": [
+          "Bulatan"
+        ]
       },
       {
-        "prompt": "Aina mahu menampal kad pada ruang memanjang berbucu empat ini. Pilih bentuknya.",
+        "prompt": "Susun corak contoh bunga: pilih satu bulatan sebagai tengah, kemudian empat kelopak bulatan.",
         "items": [
-          "Segi empat tepat",
+          "Bulatan tengah",
+          "Kelopak atas",
+          "Kelopak kanan",
+          "Kelopak bawah",
+          "Kelopak kiri"
+        ],
+        "answer": "Bulatan tengah, Kelopak atas, Kelopak kanan, Kelopak bawah, Kelopak kiri",
+        "hint": "Mula di tengah. Sentuh kelopak ikut urutan: atas, kanan, bawah, kiri.",
+        "feedback": "Lima bulatan membentuk corak bunga ini.",
+        "tapOrder": [
+          "Bulatan tengah",
+          "Kelopak atas",
+          "Kelopak kanan",
+          "Kelopak bawah",
+          "Kelopak kiri"
+        ]
+      },
+      {
+        "prompt": "Cuba corak contoh: sentuh bulatan dan segi tiga untuk poster.",
+        "items": [
+          "Bulatan",
+          "Segi tiga",
+          "Segi empat sama",
+          "Segi empat tepat"
+        ],
+        "answer": "Bulatan, Segi tiga",
+        "hint": "Pilih bulatan dahulu. Kemudian pilih segi tiga.",
+        "feedback": "Ini satu contoh. Ceritakan corak lain yang kamu mahu bina.",
+        "tapOrder": [
           "Bulatan",
           "Segi tiga"
-        ],
-        "answer": "Segi empat tepat",
-        "hint": "Semak bilangan bucu dan panjang sisi.",
-        "feedback": "Jawapannya segi empat tepat. Semak bilangan bucu dan panjang sisi."
-      },
-      {
-        "prompt": [
-          "Sentuh sekurang-kurangnya dua kepingan. Susun pada kanvas dan pilih warna.",
-          [
-            "Bulatan",
-            "Segi tiga",
-            "Segi empat sama",
-            "Segi empat tepat"
-          ],
-          "Terima mana-mana dua atau lebih kepingan yang disusun",
-          "Kamu boleh mula dengan satu bulatan dan satu segi tiga.",
-          "Terangkan satu bentuk yang kamu guna dalam corak kamu."
         ]
       }
     ],
@@ -2190,49 +2307,60 @@
     ],
     "cuba": [
       {
-        "prompt": "Apakah bentuk rata yang terhasil jika Aina menyurih tapak silinder?",
+        "prompt": "Sentuh bentuk yang boleh disurih daripada muka kubus.",
         "items": [
+          "Segi empat sama",
+          "Bulatan",
+          "Segi tiga"
+        ],
+        "answer": "Segi empat sama",
+        "hint": "Ikut garisan di sekeliling satu muka sahaja.",
+        "feedback": "Surihan satu muka kubus berbentuk segi empat sama.",
+        "tapOrder": [
+          "Segi empat sama"
+        ]
+      },
+      {
+        "prompt": "Sentuh satu bentuk yang boleh menjadi tapak rata model.",
+        "items": [
+          "Kuboid",
+          "Sfera",
+          "Kon pada bucu"
+        ],
+        "answer": "Kuboid",
+        "hint": "Cari permukaan leper yang menyentuh meja.",
+        "feedback": "Permukaan rata kuboid sesuai menjadi tapak.",
+        "tapOrder": [
+          "Kuboid"
+        ]
+      },
+      {
+        "prompt": "Untuk pola bulatan, segi empat tepat, bulatan, kosong, sentuh bentuk yang hilang.",
+        "items": [
+          "Segi empat tepat",
           "Segi tiga",
-          "Silinder",
           "Bulatan"
         ],
-        "answer": "Bulatan",
-        "hint": "Lihat bentuk garisan tepi tapak.",
-        "feedback": "Jawapannya bulatan. Lihat bentuk garisan tepi tapak."
+        "answer": "Segi empat tepat",
+        "hint": "Padankan tempat kosong dengan tempat kedua.",
+        "feedback": "Segi empat tepat melengkapkan pola.",
+        "tapOrder": [
+          "Segi empat tepat"
+        ]
       },
       {
-        "prompt": "Jejak laluan: kuboid, sfera, kuboid, kosong. Pilih blok yang hilang.",
+        "prompt": "Sentuh blok bawah, kemudian blok atas: silinder di bawah dan kon di atas.",
         "items": [
-          "Sfera",
-          "Kubus",
+          "Silinder",
+          "Kon",
+          "Kubus"
+        ],
+        "answer": "Silinder, Kon",
+        "hint": "Lihat kedudukan bawah dahulu.",
+        "feedback": "Silinder ialah dasar dan kon diletakkan di atas.",
+        "tapOrder": [
+          "Silinder",
           "Kon"
-        ],
-        "answer": "Sfera",
-        "hint": "Bandingkan kedudukan kedua dan keempat.",
-        "feedback": "Jawapannya sfera. Bandingkan kedudukan kedua dan keempat."
-      },
-      {
-        "prompt": "Pelan menara meminta silinder di bawah dan kon di atas. Pilih model yang sepadan.",
-        "items": [
-          "Kon di bawah, silinder di atas",
-          "Silinder di bawah, kon di atas",
-          "Kubus di bawah, kon di atas"
-        ],
-        "answer": "Silinder di bawah, kon di atas",
-        "hint": "Lihat blok bawah dahulu, kemudian blok atas.",
-        "feedback": "Jawapannya silinder di bawah, kon di atas. Lihat blok bawah dahulu, kemudian blok atas."
-      },
-      {
-        "prompt": [
-          "Sentuh blok bawah, kemudian blok atas yang sepadan dengan pelan: silinder di bawah dan kon di atas.",
-          [
-            "Silinder",
-            "Kon",
-            "Kubus"
-          ],
-          "Silinder, kon",
-          "Lihat kedudukan bawah dahulu.",
-          "Silinder ialah dasar dan kon diletakkan di atas."
         ]
       }
     ],
