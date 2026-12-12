@@ -124,3 +124,12 @@ test("Catat Wang: Kad Ingat menunjukkan ruangan tanpa membocorkan jawapan",()=>{
  assert.equal(r.ledgerFront.field,undefined);
  assert.equal(p.ledgerFront.field,undefined);
 });
+
+test("kad Belanja bersambung kepada Baki dan Simpan, tanpa mendedahkan jumlah pada muka kad",()=>{
+ const [receive,pay,save]=WANG_MISSIONS.find(m=>m.id==="dapat-dan-catat-wang").cards;
+ assert.deepEqual(receive[3].ledgerBack.entries,pay[3].ledgerFront.entries);
+ assert.deepEqual(pay[3].ledgerBack.entries,save[3].ledgerFront.entries);
+ assert.deepEqual(save[3].ledgerBack,{field:"simpan",entries:{dapat:"RM5",belanja:"RM1",simpan:"RM4"}});
+ assert.doesNotMatch(save[0],/RM4|empat ringgit/);
+ assert.match(save[1],/RM5 tolak RM1 jadi RM4.*baki.*wang yang tinggal.*ruang Simpan/);
+});
