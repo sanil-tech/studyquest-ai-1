@@ -133,3 +133,16 @@ test("kad Belanja bersambung kepada Baki dan Simpan, tanpa mendedahkan jumlah pa
  assert.doesNotMatch(save[0],/RM4|empat ringgit/);
  assert.match(save[1],/RM5 tolak RM1 jadi RM4.*baki.*wang yang tinggal.*ruang Simpan/);
 });
+
+test("Pengukuhan Catat Wang: tiga ruangan sebenar, jawapan Belanja dan audio sepadan",async()=>{
+ const {WANG_ANSWER_PLAN}=await import("../src/data/kssr/wangAnswerCuePlan.mjs");
+ const {WANG_ANSWER_AUDIO}=await import("../src/data/kssr/wangAnswerCueAudio.mjs");
+ const m=WANG_MISSIONS.find(x=>x.id==="dapat-dan-catat-wang");
+ const q=m.core[1], prefix=m.id+"--core-1";
+ assert.match(q.ask,/Adam bayar 50 sen.*catat bayaran itu/);
+ assert.deepEqual(q.choices,["Dapat","Belanja","Simpan"]);
+ assert.equal(q.answer,"Belanja");
+ assert.equal(WANG_BANK[m.id].core[1],q.choices.indexOf(q.answer));
+ assert.equal(WANG_ANSWER_PLAN.find(x=>x.id===prefix+"-choice-2").text,"Simpan.");
+ for(const slot of ["stem","choice-0","choice-1","choice-2"])assert.ok(WANG_ANSWER_AUDIO[prefix+"-"+slot],slot);
+});

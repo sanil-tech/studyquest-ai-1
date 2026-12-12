@@ -29,6 +29,7 @@ export default function WangQuestion({data,primaryText,onSuccess,audioSlot}){
  const correct=choice===data.answer;
  const labels=data.labels ?? (data.choices[0]==="A"?data.choices:[]);
  const exchange=data.type==="wang-exchange";
+ const threeLedgerChoices=options.length===3&&["Dapat","Belanja","Simpan"].every(label=>options.some(x=>x.value===label));
  return <div className="mx-auto max-w-2xl space-y-3 text-center">
  {audioSlot&&<WangNarration slot={narrating} onStatus={narrationStatus}/>}
  <h2 className="text-xl font-black">{data.ask}</h2>
@@ -38,7 +39,7 @@ export default function WangQuestion({data,primaryText,onSuccess,audioSlot}){
       <WangVisual groups={data.show.slice(1)} labels={labels.slice(1)}/>
     </div>
   : showStationery ? null : <WangVisual groups={data.show} labels={labels}/>}
- <div className={showStationery?"mx-auto grid max-w-sm grid-cols-2 gap-2 sm:gap-3":"grid grid-cols-1 gap-2 sm:grid-cols-2"}>{options.map(({value},i)=><button key={value} type="button" onClick={()=>choose(value)} disabled={correct} aria-pressed={choice===value} data-reading={!choice&&enabled&&reading===i?"true":undefined}
+ <div className={showStationery?"mx-auto grid max-w-sm grid-cols-2 gap-2 sm:gap-3":threeLedgerChoices?"grid grid-cols-1 gap-2 sm:grid-cols-3":"grid grid-cols-1 gap-2 sm:grid-cols-2"}>{options.map(({value},i)=><button key={value} type="button" onClick={()=>choose(value)} disabled={correct} aria-pressed={choice===value} data-reading={!choice&&enabled&&reading===i?"true":undefined}
  className={control+" wang-answer-focus text-lg "+(choice===value?(correct?"bg-emerald-100 text-emerald-950":"border-amber-700 bg-amber-100 text-amber-950"):"bg-white text-emerald-950 disabled:opacity-65")+(showStationery?" !px-2":"")}>
  {showStationery&&<span className="mx-auto mb-2 block aspect-[688/768] max-w-28 overflow-hidden rounded-lg bg-amber-50">
   <img src={stationery} alt="" width={1376} height={768} draggable={false}
