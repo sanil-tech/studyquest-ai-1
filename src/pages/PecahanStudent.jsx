@@ -289,7 +289,7 @@ function CheckQuestions({items,bonus=false,onDone,busy}){
   <div className="fp-subline"><span>{bonus?"Bonus pilihan":"Soalan teras"} {i+1}/{items.length}</span></div>
   <h2>{q.prompt}</h2><Figures list={q.diagram}/>
   <StageNarration slot={(bonus?"bonus-":"teras-")+(i+1)+(correct?"-betul":choice?"-petunjuk":"")}/>
-  <fieldset className="fp-options-group">
+  <fieldset data-suku-choice-group className="fp-options-group">
    <legend>Pilih satu jawapan.</legend>
    <div className="fp-options" data-compact={compact}>{q.options.map(v=>
     <button type="button" key={v} aria-label={fracNames[v]??undefined} aria-pressed={choice===v} disabled={correct}

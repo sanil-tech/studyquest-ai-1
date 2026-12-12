@@ -21,7 +21,7 @@ const outline = control + " border border-teal-700 text-teal-950 hover:bg-teal-5
 const steps = [3, 6, 10];
 
 function Marbles({count, marks=[], onMark, ordered=false, showLabels=false, scatter=false, speaking=false}) {
-  return <div role="group" aria-label="Guli" className="grid max-w-md grid-cols-5 gap-1 rounded-2xl border border-teal-100 bg-teal-50 p-2 sm:gap-2 sm:p-3">
+  return <div data-suku-choice-group role="group" aria-label="Guli" className="grid max-w-md grid-cols-5 gap-1 rounded-2xl border border-teal-100 bg-teal-50 p-2 sm:gap-2 sm:p-3">
     {Array.from({length:count},(_,i)=>{
       const number=marks.indexOf(i)+1;
       const next=ordered && i===marks.length;
