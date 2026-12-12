@@ -4,10 +4,11 @@ import WangVisual from "./WangVisual";
 import {WangNarration,WangVoice} from "./WangNarration";
 import "./wangFocus.css";
 import WangLedger from "./WangLedger";
+import {WANG_PRIMARY} from "./wangButtons.mjs";
 import {wangQuestionPresentation,wangStationeryPanel} from "@/data/kssr/wangQuestionPresentation.mjs";
 import stationery from "@/assets/images/catat-wang-pensel-pelekat.jpg";
 const control="min-h-11 rounded-xl border border-emerald-700 px-4 py-2 font-bold focus-visible:ring-2 focus-visible:ring-emerald-600";
-const nextClass=control+" bg-emerald-900 text-white disabled:opacity-40";
+
 export default function WangQuestion({data,primaryText,onSuccess,audioSlot}){
  const {enabled,mission,clips}=useContext(WangVoice);
  const [choice,setChoice]=useState(null),[sequence,setSequence]=useState(-1),[reading,setReading]=useState(null);
@@ -45,6 +46,6 @@ export default function WangQuestion({data,primaryText,onSuccess,audioSlot}){
  </span>}
  {value}</button>)}</div>
  <p aria-live="polite" className="min-h-[2.5rem] rounded-xl bg-emerald-50 p-2 text-base font-bold text-emerald-950">{choice?(correct?"Betul! "+data.why:"Cuba lagi. "+data.hint):"Sentuh satu jawapan."}</p>
- <button disabled={!correct} onClick={()=>onSuccess(choice)} className={nextClass+" inline-flex items-center justify-center gap-2"}>{correct&&<Check size={18} aria-hidden/>}{primaryText}<ArrowRight size={18} aria-hidden/></button>
+ <button type="button" disabled={!correct} onClick={()=>onSuccess(choice)} className={WANG_PRIMARY}>{correct&&<Check size={18} aria-hidden/>}{primaryText}<ArrowRight size={18} aria-hidden/></button>
  </div>;
 }

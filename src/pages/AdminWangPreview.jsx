@@ -17,8 +17,7 @@ const clips={
  ...(Object.values(import.meta.glob("../data/kssr/wangAnswerCueAudio.mjs",{eager:true}))[0]?.WANG_ANSWER_AUDIO||{}),
  ...(Object.values(import.meta.glob("../data/kssr/wangAudioCorrections.mjs",{eager:true}))[0]?.WANG_AUDIO_CORRECTIONS||{})
 };
-const btn="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-emerald-800 px-3 py-2 text-sm font-bold disabled:opacity-40";
-const primary=btn+" bg-emerald-900 text-white";
+import {WANG_BUTTON as btn,WANG_PRIMARY as primary} from "@/components/wang/wangButtons.mjs";
 const EXAMPLE_MAP={ "kenali-wang":{completed:true,bonusClaimed:false}, "nilai-wang":{checkpoint:{stage:2}} };
 export default function AdminWangPreview(){
  const [previewParams,setPreviewParams]=useSearchParams();
@@ -45,7 +44,7 @@ export default function AdminWangPreview(){
  <p className="mt-1 text-sm">Lima pengembaraan · {Object.keys(clips).length ? "Pratonton audio Leda" : "Audio belum tersedia"} · Tiada rekod murid disimpan</p>
  <Link to="?paparan=peta" className={btn+" mt-2"}>Pratonton Peta Murid</Link>
  </header>
- <nav aria-label="Misi Wang" className="grid grid-cols-2 gap-2 md:grid-cols-5">{WANG_MISSIONS.map((mission,i)=><button key={mission.id} className={i===index?primary:btn+" bg-white"} aria-pressed={i===index} onClick={()=>select(i)}>{mission.title}</button>)}</nav>
+ <nav aria-label="Misi Wang" className="grid grid-cols-2 gap-2 md:grid-cols-5">{WANG_MISSIONS.map((mission,i)=><button key={mission.id} className={i===index?primary:btn} aria-pressed={i===index} onClick={()=>select(i)}>{mission.title}</button>)}</nav>
  <div className="flex flex-wrap items-center justify-between gap-2"><h2 className="text-lg font-black">{active.title}</h2>
  <label className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-emerald-800/30 bg-white px-3 text-sm font-semibold"><input type="checkbox" checked={!review} onChange={e=>{setReview(!e.target.checked);select(index);}}/> Uji aliran murid</label></div>
  <button className={btn} type="button" aria-pressed={voice} onClick={()=>setVoice(v=>!v)}>Suara Suku: {voice?"Hidup":"Mati"}</button>
@@ -53,13 +52,13 @@ export default function AdminWangPreview(){
  <StudyQuestPreviewTrail stage={stage} done={done} onSelect={go} furthest={review?4:furthest}/>
  <article key={active.id+":"+stage} className="rounded-3xl border border-emerald-800/15 bg-white p-3 shadow-sm sm:p-5">
  {stage===0&&<><WangStory lesson={active}/><WangNarration slot="opening" waitForArt/><div className="mt-3 flex justify-center"><button className={primary} onClick={()=>go(1)}>Mulakan Pengembaraan <ArrowRight size={16} aria-hidden/></button></div></>}
- {stage===1&&<WangTeach frames={active.teach} onFinish={()=>go(2)} button={btn}/>}
+ {stage===1&&<WangTeach frames={active.teach} onFinish={()=>go(2)}/>}
  {stage===2&&<>
   <p className="mb-2 text-center text-sm font-bold">Cuba · Latihan {cubaIndex+1} / {cuba.length}</p>
   <WangQuestion key={cubaIndex} data={cuba[cubaIndex]} audioSlot={"cuba-"+cubaIndex} primaryText={cubaIndex===cuba.length-1?"Pergi ke Ingat":"Latihan seterusnya"}
     onSuccess={()=>cubaIndex===cuba.length-1?go(3):setCubaIndex(i=>i+1)}/>
  </>}
- {stage===3&&<WangFlashcards cards={active.cards} onFinish={()=>go(4)} button={btn}/>}
+ {stage===3&&<WangFlashcards cards={active.cards} onFinish={()=>go(4)}/>}
  {stage===4&&(done&&!bonus?<><WangStory lesson={active} ending/><WangNarration slot="closing" waitForArt onStatus={setClosingVoice}/><div className="mt-4 flex flex-wrap justify-center gap-3"><MissionEndReward reward={previewMissionAward(active.id)} preview={true} hasClip={Boolean(clips[active.id+"--closing"])} voiceEnabled={voice} voiceStatus={closingVoice} sound={voice} onMap={()=>select(0)} onNext={index<WANG_MISSIONS.length-1?()=>select(index+1):undefined} onBonus={()=>{setQuestion(0);setBonus(true);}}/></div></>:bonusDone?<div className="space-y-3 text-center"><h2 className="text-xl font-black">Syabas! Bonus selesai.</h2><p>Ini pratonton, jadi syiling tidak disimpan.</p><button className={primary} onClick={()=>{setBonus(false);setBonusDone(false);}}>Kembali ke Misi Berjaya</button></div>:<><p className="mb-2 text-center text-sm font-black">{bonus?"Bonus":"Pengukuhan"} · Soalan {question+1} / {questionSet.length}</p><WangQuestion key={String(bonus)+":"+question} data={questionSet[question]} audioSlot={(bonus?"bonus":"core")+"-"+question} primaryText={question===questionSet.length-1?"Selesai":"Soalan seterusnya"} onSuccess={advancing}/></>)}
  </article>
  </WangVoice.Provider>

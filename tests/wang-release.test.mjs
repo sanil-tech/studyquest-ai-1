@@ -89,3 +89,24 @@ test("Cuba Catat Wang: wang saku, catatan dan wang terhad sepadan dengan audio",
  assert.match(stem(4),/cukup untuk beli satu barang sahaja/);
  assert.notEqual(clips[mission+"--cuba-0-stem"],clips[mission+"--cuba-1-stem"]);
 });
+
+test("butang Wang dibaca dalam keadaan biasa dan belum boleh ditekan",async()=>{
+ const {WANG_PRIMARY,WANG_BUTTON}=await import("../src/components/wang/wangButtons.mjs");
+ const {readFileSync}=await import("node:fs");
+ for(const variant of [WANG_PRIMARY,WANG_BUTTON]){
+  const base=variant.split(" ").filter(x=>x.startsWith("bg-"));
+  assert.equal(base.length,1);
+  assert.match(variant,/disabled:bg-\[/);
+  assert.match(variant,/disabled:text-\[/);
+  assert.doesNotMatch(variant,/disabled:opacity/);
+ }
+ for(const [src,labels] of Object.entries({
+  WangFlashcards:["Kad seterusnya","Pergi ke Pengukuhan"],
+  WangTeach:["Pergi ke Cuba"],
+  WangQuestion:["primaryText"]
+ })){
+  const file=readFileSync("src/components/wang/"+src+".jsx","utf8");
+  assert.match(file,/className=\{WANG_PRIMARY\}/);
+  for(const label of labels)assert.ok(file.includes(label));
+ }
+});

@@ -1,3 +1,4 @@
+import {WANG_BUTTON,WANG_PRIMARY} from "./wangButtons.mjs";
 import React,{useState} from "react";
 import {RotateCcw} from "lucide-react";
 import WangVisual from "./WangVisual";
@@ -15,7 +16,7 @@ export function WangCardFace({card,flipped=false}){
   <span className="block text-lg font-bold">{back}</span>
  </>;
 }
-export default function WangFlashcards({cards,button,onFinish}){
+export default function WangFlashcards({cards,onFinish}){
  const [index,setIndex]=useState(0),[flipped,setFlipped]=useState(false);
  const current=cards[index];
  const last=index===cards.length-1;
@@ -26,7 +27,7 @@ export default function WangFlashcards({cards,button,onFinish}){
  <WangCardFace card={current} flipped={flipped}/>
  <span className="inline-flex items-center gap-2 pt-2 text-sm font-bold"><RotateCcw size={16} aria-hidden/>{flipped?"Sentuh untuk balik semula":"Sentuh kad untuk lihat jawapan"}</span></button>
  <div className="flex flex-wrap justify-center gap-2">
- <button className={button} disabled={index===0} onClick={()=>{setIndex(index-1);setFlipped(false);}}>Kad sebelumnya</button>
- <button className={button+" bg-emerald-900 text-white"} disabled={!flipped} onClick={()=>{if(last)onFinish();else{setIndex(index+1);setFlipped(false);}}}>{last?"Pergi ke Pengukuhan":"Kad seterusnya"}</button>
+ <button type="button" className={WANG_BUTTON} disabled={index===0} onClick={()=>{setIndex(index-1);setFlipped(false);}}>Kad sebelumnya</button>
+ <button type="button" className={WANG_PRIMARY} disabled={!flipped} onClick={()=>{if(last)onFinish();else{setIndex(index+1);setFlipped(false);}}}>{last?"Pergi ke Pengukuhan":"Kad seterusnya"}</button>
  </div></section>;
 }
