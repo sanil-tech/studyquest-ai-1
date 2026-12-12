@@ -8,6 +8,8 @@ import {getChildSessionToken,setChildSessionToken} from "@/lib/childSessionToken
 import {requestPortalChildSession} from "@/lib/portalChildSession.mjs";
 import {WANG_MISSIONS,WANG_CUBA} from "@/data/kssr/wangTahun1.mjs";
 import {WANG_LEDA_PLAN} from "@/data/kssr/wangLedaPlan.mjs";
+import {WANG_ANSWER_PLAN} from "@/data/kssr/wangAnswerCuePlan.mjs";
+import {WANG_TEROKA_CUES} from "@/data/kssr/wangCuePlan.mjs";
 import {WangVoice,WangNarration} from "@/components/wang/WangNarration";
 import WangQuestion from "@/components/wang/WangQuestion";
 import WangStory from "@/components/wang/WangStory";
@@ -22,7 +24,8 @@ const clips={
  ...(Object.values(import.meta.glob("../data/kssr/wangAnswerCueAudio.mjs",{eager:true}))[0]?.WANG_ANSWER_AUDIO||{})
 };
 const safe=url=>typeof url==="string"&&url.startsWith("https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/");
-export const WANG_AUDIO_READY=WANG_LEDA_PLAN.every(x=>safe(clips[x.id]));
+const focusReady=Object.entries(WANG_TEROKA_CUES).every(([mission,frames])=>frames.every((steps,i)=>steps.every((_,j)=>safe(clips[mission+"--teroka-"+i+"-cue-"+j]))));
+export const WANG_AUDIO_READY=focusReady&&[...WANG_LEDA_PLAN,...WANG_ANSWER_PLAN].every(x=>safe(clips[x.id]));
 const button="min-h-11 rounded-xl border border-emerald-800 bg-white px-3 py-2 text-sm font-bold text-emerald-950";
 const primary=button+" !bg-emerald-900 !text-white";
 const mapPath="/study/6a3f275441dc4ee0d0d5abe9";
