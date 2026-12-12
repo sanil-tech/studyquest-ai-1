@@ -48,7 +48,7 @@ test("bonus Kenali Wang: susunan pelbagai, audio dan markah kekal padan",async()
   const correct=options.findIndex(o=>o.value===q.answer);
   positions.push(correct); recorded.push(q.choices.indexOf(options[correct].value));
  });
- assert.deepEqual(positions,[0,2,1,0,1]);
+ assert.deepEqual(positions,[0,1,2,0,1]);
  assert.ok(validWangAnswers(mission.id,"bonus",recorded));
  const q=WANG_MISSIONS[1].bonus[0];
  assert.deepEqual(wangQuestionPresentation(WANG_MISSIONS[1].id,"bonus-0",q.choices).options.map(x=>x.value),q.choices);

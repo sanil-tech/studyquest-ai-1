@@ -1,8 +1,8 @@
 // Display order only. The original indexes remain the recording and scoring keys.
 const kenaliBonus=[
  [1,0,2], // correct first
+ [0,1],   // correct second
  [0,2,1], // correct third
- [0,1,2], // correct second
  [1,0],   // correct first
  [0,1],   // correct second
 ];
