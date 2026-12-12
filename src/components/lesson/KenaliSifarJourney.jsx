@@ -1,4 +1,5 @@
 import SukuVoiceToggle from "./SukuVoiceToggle";
+import {NumberTouchPrompt,numberTouchTile} from "./NumberTouchPrompt";
 import {MissionPersonalGreeting} from "./SukuMissionPersonal";
 import {missionInvitation} from "@/lib/sukuMissionCopy.mjs";
 import SubtopicRewardNotice from "./SubtopicRewardNotice";
@@ -397,6 +398,7 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
   const [checkedOpening, setCheckedOpening] = useState(false);
   const [clue, setClue] = useState(false);
   const [feedbackMuted, setFeedbackMuted] = useState(false);
+  const [touchZero,setTouchZero]=useState(false),[zeroCard,setZeroCard]=useState(false),[zeroHint,setZeroHint]=useState("");
   const [autoNarration, setAutoNarration] = useState(false);
   const [autoPractice, setAutoPractice] = useState(true);
   const feedbackEpoch = useRef(0);
@@ -1011,7 +1013,14 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
         </>}
       </Guide>}
 
-      {stage === 2 && <Guide title={quantitativePractice ? "Pilih nombor" : "Cari isi bekas"} clip={quantitativePractice ? "practice-number" : "practice"} autoSpeak={autoNarration && !practiceDone && practiceChoice === null}
+      {stage===2&&!touchZero&&<section className={card+" space-y-3"} aria-label="Cuba cari kotak kosong">
+        <h3 className="text-xl font-bold">Cari kotak kosong</h3>
+        <NumberTouchPrompt name="zero" enabled={!feedbackMuted}/>
+        <div className="grid grid-cols-2 gap-2" aria-label="Dua kotak pensel">{[6,0].map((n,i)=><button type="button" className={numberTouchTile} key={n} aria-pressed={n===0&&zeroCard} aria-label={"Kotak "+(i+1)+(n?", ada pensel":", kosong")} disabled={zeroCard} onClick={()=>{if(n===0){setZeroCard(true);setZeroHint("");}else setZeroHint("Kotak ini ada pensel. Lihat kotak satu lagi.");}}><ContainerFigure kind="kotak" item="pensel" count={n} label={"Kotak "+(i+1)}/></button>)}</div>
+        {zeroCard&&<div className="grid grid-cols-3 gap-2" aria-label="Pilih bilangan pensel">{[2,6,0].map(n=><button type="button" className={numberTouchTile} key={n} onClick={()=>{if(!n){setTouchZero(true);setZeroHint("");}else setZeroHint("Lihat kotak kosong. Tiada satu pensel pun di situ.");}}>{n}</button>)}</div>}
+        {zeroHint&&<p role="status">{zeroHint}</p>}
+      </section>}
+      {stage === 2 && touchZero && <Guide title={quantitativePractice ? "Pilih nombor" : "Cari isi bekas"} clip={quantitativePractice ? "practice-number" : "practice"} autoSpeak={autoNarration && !practiceDone && practiceChoice === null}
         cue={quantitativePractice ? "Lihat mangkuk. Berapa biji epal di dalamnya? Ketik satu nombor." : practice.showIllustration === false ? "Baca kad. Tekan Ada isi atau Tiada isi." : "Lihat gambar. Tekan Ada isi atau Tiada isi."}>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p ref={practiceHeadingRef} tabIndex={-1} className="whitespace-nowrap text-sm font-semibold">

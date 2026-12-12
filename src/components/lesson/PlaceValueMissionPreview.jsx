@@ -1,3 +1,4 @@
+import {NumberTouchPrompt} from "./NumberTouchPrompt";
 import {MissionPersonalGreeting} from "./SukuMissionPersonal";
 import {useReviewNumberProgress} from "@/lib/reviewNumberProgress";
 import ReviewNarration,{ReviewNarrationSwitch,reviewQuestionSlot,useReviewAnswerAudio} from "@/components/lesson/ReviewNarration";
@@ -97,8 +98,8 @@ function PlaceBoard({number,next,renderAudio}) {
     setPlaced(p=>({...p,[i]:digits[i]}));setPicked(null);setHint("Label di tempat yang betul.");
   }
   return <div className="space-y-3">
-    {renderAudio?.(done?"cuba-label-"+number+"-siap":"cuba")}
-    <p>Nombor pada label: <strong className="font-black">{number}</strong>. Pilih satu digit, kemudian ketik ruang tempatnya.</p>
+    {done?renderAudio?.("cuba-label-"+number+"-siap"):<NumberTouchPrompt name="place"/>}
+    <p>Nombor pada label: <strong className="font-black">{number}</strong></p>
     <div className="sq-choice-row sq-choice-row--numbers" role="group" aria-label="Label digit">{[1,0].map(i=><button type="button" className={tile+" "+(picked===i?"border-emerald-700 bg-emerald-100":"border-amber-300 bg-amber-50")} key={i} aria-pressed={picked===i} disabled={i in placed} onClick={()=>{setPicked(i);setHint("");}}>{digits[i]}</button>)}</div>
     <div className="grid grid-cols-2 gap-3">{["Puluh","Sa"].map((p,i)=><button type="button" key={p} className={tile+" border-emerald-300 bg-emerald-50"} onClick={()=>place(i)} disabled={i in placed}>{p} <span className="ml-2 text-xl">{placed[i]??"□"}</span></button>)}</div>
     {hint&&<p role="status">{hint}</p>}

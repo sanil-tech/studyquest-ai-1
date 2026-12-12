@@ -6,6 +6,7 @@ import { RecallReveal } from "@/components/lesson/RecallCard";
 import MissionStoryFrame from "@/components/lesson/MissionStoryFrame";
 import SukuTrail from "./SukuTrail";
 import SukuWelcome from "./SukuWelcome";
+import {NumberTouchPrompt} from "./NumberTouchPrompt";
 import { ArrowRight, Check, Hand } from "lucide-react";
 import { bandingPairingState, markBandingSeed, bandingPairingAudioSlot } from "@/lib/bandingPairing.mjs";
 import React,{useEffect,useMemo,useRef,useState} from "react";
@@ -16,12 +17,12 @@ import STORY_ART from "@/assets/images/dua-bakul-suku.webp";
 const steps=["Cerita","Padankan benih","Banding puluh dan sa","Garis nombor","Cuba sendiri","Pengukuhan"];
 const button="lk-action";
 const seq=n=>Array.from({length:n},(_,i)=>i);
-function Pairing({a,b,onNext}){
+function Pairing({a,b,onNext,practice=false}){
  const [marked,M]=useState([0,0]),[show,S]=useState(false);
  const {pairs,limit,done,next}=bandingPairingState(marked,a,b);
  const baskets=["A","B"];
  return <div className="lk-section lk-pairing">
-  <ReviewNarration slot={bandingPairingAudioSlot(marked,a,b,show)}/>
+  {practice&&marked.every(n=>n===0)?<NumberTouchPrompt name="pair"/>:<ReviewNarration slot={show&&practice?"teroka-0-jawapan":bandingPairingAudioSlot(marked,a,b,show)}/>}
   <div className="lk-pair-steps" aria-label="Urutan membuat satu pasangan">
     {baskets.map((label,side)=><React.Fragment key={label}>
       {side===1&&<ArrowRight aria-hidden="true" className="size-4"/>}
@@ -44,7 +45,7 @@ function Pairing({a,b,onNext}){
      :<p>Dua benih, satu dari setiap bakul, menjadi satu pasangan.</p>}
     {show&&<p>Bakul B ada {b-a} benih tanpa pasangan. Jadi, Bakul B ada lebih banyak benih.</p>}
   </div>
-  {done&&<button type="button" className={button} onClick={show?onNext:()=>S(true)}>{show?"Bandingkan bekalan":"Lihat benih tanpa pasangan"}</button>}
+  {done&&<button type="button" className={button} onClick={show?onNext:()=>S(true)}>{show?(practice?"Bandingkan sendiri":"Bandingkan bekalan"):"Lihat benih tanpa pasangan"}</button>}
  </div>;
 }
 function Quantities({n,highlight,label,showTotal=true,showLooseCount=false}){
@@ -109,6 +110,7 @@ function Question({q,onNext,next,onCorrect,audioIndex,practiceAudio}){
 }
 export default function LebihKurangJourney({blocks,onMap,student=false}){
  const progress=useReviewNumberProgress();
+ const [pairedPractice,setPairedPractice]=useState(false);
  const [step,S]=useState(-1),[part,P]=useState(0),[index,I]=useState(0),[bonus,B]=useState(false),[done,D]=useState(false),[recall,setRecall]=useState(false),head=useRef(null);
  const [,,concept,worked,practice,quiz]=useMemo(()=>blocks.map(x=>x.content),[blocks]);
  const celebration=useDraftPracticeCelebration(step===5&&!done?index:null);
@@ -128,7 +130,8 @@ export default function LebihKurangJourney({blocks,onMap,student=false}){
  {step===1&&<Pairing {...concept.pairing} onNext={()=>S(2)}/>}
  {step===2&&<CompareModels key={part} model={part===0?concept.compare:concept.compareOnes} second={part===1} onNext={()=>part===0?P(1):S(3)}/>}
  {step===3&&<NumberLine line={worked.line} onNext={()=>S(4)}/>}
- {step===4&&<Question practiceAudio q={practice.question} next="Buka kad imbas" onNext={()=>S(6)}/>}
+ {step===4&&!pairedPractice&&<Pairing key="pairing-cuba" practice a={3} b={5} onNext={()=>setPairedPractice(true)}/>}
+ {step===4&&pairedPractice&&<Question practiceAudio q={practice.question} next="Buka kad imbas" onNext={()=>S(6)}/>}
  {step===6&&<RecallReveal prompt="Jika dulang penuh sama banyak, apa yang kita bandingkan seterusnya?"
    answer={<>Bandingkan benih di luar dulang. Itulah bilangan sa. <strong>{concept.compareOnes.a%10} benih kurang daripada {concept.compareOnes.b%10} benih.</strong></>}
    revealed={recall} onReveal={()=>setRecall(v=>!v)} onNext={()=>S(5)}>

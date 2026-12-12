@@ -33,6 +33,22 @@ export const NUMBER_TOUCH_PROMPTS=Object.freeze({
   "place": {
     "text": "Sentuh kad digit dan rumah yang sepadan. Selepas itu, lihat nilai digit. Digit dan nilainya tidak semestinya sama.",
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/bcbe79b9a8e57c01992a5cc459e7f267_speech_807d0eb5.audio"
+  },
+  "pair": {
+    "text": "Padankan satu benih dari Bakul A dengan satu benih dari Bakul B. Sentuh satu dari A dahulu, kemudian satu dari B. Ulang sehingga satu bakul tiada benih untuk dipadankan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9ae515ab9858b0c1cd5c2e195877e5a8_speech_3c4c9a52.audio",
+    "media_type": "audio/wav",
+    "usage": {
+      "credits": 0.5754
+    }
+  },
+  "zero": {
+    "text": "Sentuh kotak yang tiada pensel. Kemudian pilih nombor yang menunjukkan bilangan pensel dalam kotak itu.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/93915d10808381ea915fb2db10e85043_speech_4060a002.audio",
+    "media_type": "audio/wav",
+    "usage": {
+      "credits": 0.3413
+    }
   }
 });
 
