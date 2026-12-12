@@ -1,0 +1,1841 @@
+[
+  {
+    "id": "kenali-waktu",
+    "title": "Kenali Waktu",
+    "sp": [
+      "5.1.1",
+      "5.1.2"
+    ],
+    "objective": "Menyatakan pagi, tengah hari, petang dan malam serta menyusun peristiwa harian dengan betul.",
+    "opening": {
+      "title": "Kad Hari Aina",
+      "text": "Aina hendak bercerita tentang harinya kepada Adam. Dia ada empat gambar: bersarapan, makan tengah hari, bermain bola dan bersedia untuk tidur. Kadnya bercampur. Suku mahu membantu Aina menyusunnya.",
+      "task": "Sentuh gambar mengikut urutan hari Aina.",
+      "artPrompt": "Ilustrasi 3D realistik mesra kanak-kanak, warna hangat, Suku Penyu, Aina dan Adam konsisten. Latar sekolah pesisir Sabah; komposisi melintang 2:1 tanpa regangan. Tiada teks terjana. Suku membuka kotak empat kad foto di meja; tunjuk sarapan pagi, makan tengah hari, main bola petang dan bersedia tidur malam dengan lampu bilik. Keempat kad bercampur, tiada label."
+    },
+    "teroka": [
+      {
+        "title": "Pagi dahulu",
+        "say": "Ini pagi. Aina bersarapan sebelum ke sekolah. Lihat gambar Aina bersarapan.",
+        "visual": {
+          "kind": "scene-cards",
+          "items": [
+            "Aina bersarapan, cahaya pagi",
+            "Aina makan tengah hari"
+          ],
+          "focus": [
+            "Aina bersarapan, cahaya pagi"
+          ]
+        }
+      },
+      {
+        "title": "Dari tengah hari ke petang",
+        "say": "Ini tengah hari. Aina makan tengah hari. Selepas itu, pada waktu petang, Aina bermain bola.",
+        "visual": {
+          "kind": "ordering-strip",
+          "items": [
+            "Aina makan tengah hari",
+            "Aina bermain bola"
+          ],
+          "focus": [
+            "Aina makan tengah hari",
+            "Aina bermain bola"
+          ]
+        }
+      },
+      {
+        "title": "Akhirnya malam",
+        "say": "Ini malam. Aina bersedia untuk tidur. Jom sebut: pagi, tengah hari, petang, malam.",
+        "visual": {
+          "kind": "ordering-strip",
+          "items": [
+            "Sarapan",
+            "Makan tengah hari",
+            "Main bola",
+            "Bersedia tidur"
+          ],
+          "labels": [
+            "Pagi",
+            "Tengah hari",
+            "Petang",
+            "Malam"
+          ],
+          "focus": [
+            "Bersedia tidur"
+          ]
+        }
+      },
+      {
+        "title": "Tengah malam",
+        "say": "Apabila sudah lewat malam, tiba tengah malam. Dalam cerita kita, Aina sudah tidur. Selepas tengah malam, pagi akan tiba lagi.",
+        "visual": {
+          "kind": "ordering-strip",
+          "items": [
+            "Malam, Aina bersiap untuk tidur",
+            "Tengah malam, Aina sudah tidur",
+            "Pagi, Aina bangun"
+          ],
+          "focus": [
+            "Tengah malam, Aina sudah tidur"
+          ]
+        }
+      }
+    ],
+    "cuba": [
+      {
+        "prompt": "Sentuh gambar Aina pada waktu pagi.",
+        "items": [
+          "Bersedia tidur malam",
+          "Bersarapan pagi",
+          "Main bola petang"
+        ],
+        "answer": "Bersarapan pagi",
+        "hint": "Dengar: pagi. Cari gambar Aina sedang bersarapan.",
+        "feedback": "Ya, dalam cerita ini Aina bersarapan pada waktu pagi.",
+        "tapOrder": [
+          "Bersarapan pagi"
+        ]
+      },
+      {
+        "prompt": "Selepas makan tengah hari, Aina bermain bola. Sentuh gambar yang berlaku kemudian.",
+        "items": [
+          "Bersarapan pagi",
+          "Makan tengah hari",
+          "Main bola petang"
+        ],
+        "answer": "Main bola petang",
+        "hint": "Lihat dua kad: makan dahulu, main kemudian.",
+        "feedback": "Betul, bermain bola berlaku selepas makan tengah hari.",
+        "tapOrder": [
+          "Main bola petang"
+        ]
+      },
+      {
+        "prompt": "Susun tiga gambar. Sentuh satu demi satu dari yang mula-mula.",
+        "items": [
+          "Main bola petang",
+          "Bersedia tidur malam",
+          "Bersarapan pagi"
+        ],
+        "answer": "Bersarapan pagi → Main bola petang → Bersedia tidur malam",
+        "hint": "Cari gambar pagi dahulu. Kemudian petang, akhir sekali malam.",
+        "feedback": "Tepat, kamu sudah menyusun tiga gambar mengikut urutan.",
+        "tapOrder": [
+          "Bersarapan pagi",
+          "Main bola petang",
+          "Bersedia tidur malam"
+        ]
+      }
+    ],
+    "ingat": [
+      {
+        "front": "Aina sarapan sebelum sekolah. Waktu apa?",
+        "back": "Pagi."
+      },
+      {
+        "front": "Yang mana dahulu: tengah hari atau petang?",
+        "back": "Tengah hari."
+      },
+      {
+        "front": "Aina main bola petang. Selepas petang, waktu apa?",
+        "back": "Malam."
+      },
+      {
+        "front": "Apakah urutan empat waktu dalam sehari?",
+        "back": "Pagi → tengah hari → petang → malam."
+      },
+      {
+        "front": "Aina sudah tidur apabila tiba waktu yang sangat lewat malam. Apakah waktu itu?",
+        "back": "Tengah malam."
+      }
+    ],
+    "core": [
+      {
+        "ask": "Aina bersarapan sebelum ke sekolah. Waktu apa?",
+        "choices": [
+          "Petang",
+          "Pagi",
+          "Malam"
+        ],
+        "answer": "Pagi",
+        "hint": "Lihat cahaya pagi di tingkap.",
+        "why": "Aina bersarapan pada waktu pagi dalam cerita ini.",
+        "visual": {
+          "kind": "scene-cards",
+          "items": [
+            "Bersarapan sebelum sekolah, cahaya pagi"
+          ]
+        }
+      },
+      {
+        "ask": "Aina makan ketika waktu rehat tengah hari. Waktu apa?",
+        "choices": [
+          "Tengah hari",
+          "Pagi",
+          "Malam"
+        ],
+        "answer": "Tengah hari",
+        "hint": "Dengar waktu yang disebut.",
+        "why": "Waktu makan yang disebut ialah tengah hari.",
+        "visual": {
+          "kind": "scene-cards",
+          "items": [
+            "Aina makan di kantin, matahari tinggi"
+          ]
+        }
+      },
+      {
+        "ask": "Adam bersedia untuk tidur. Di luar sudah gelap. Waktu apa?",
+        "choices": [
+          "Pagi",
+          "Tengah hari",
+          "Malam"
+        ],
+        "answer": "Malam",
+        "hint": "Lihat tingkap yang gelap.",
+        "why": "Dalam cerita ini Adam bersedia untuk tidur pada waktu malam.",
+        "visual": {
+          "kind": "scene-cards",
+          "items": [
+            "Adam memakai baju tidur, tingkap gelap"
+          ]
+        }
+      },
+      {
+        "ask": "Aina bersarapan, kemudian makan tengah hari. Apa berlaku dahulu?",
+        "choices": [
+          "Makan tengah hari",
+          "Bersarapan",
+          "Main bola"
+        ],
+        "answer": "Bersarapan",
+        "hint": "Dengar perkara yang disebut sebelum «kemudian».",
+        "why": "Aina bersarapan dahulu, kemudian makan tengah hari.",
+        "visual": {
+          "kind": "scene-cards",
+          "items": [
+            "Sarapan",
+            "Makan tengah hari"
+          ]
+        }
+      },
+      {
+        "ask": "Pagi, tengah hari, petang, ___. Waktu apa selepas petang?",
+        "choices": [
+          "Malam",
+          "Pagi",
+          "Tengah hari"
+        ],
+        "answer": "Malam",
+        "hint": "Bayangkan langit mula gelap.",
+        "why": "Malam datang selepas petang.",
+        "visual": {
+          "kind": "ordering-strip",
+          "items": [
+            "Pagi",
+            "Tengah hari",
+            "Petang",
+            "?"
+          ]
+        }
+      }
+    ],
+    "bonus": [
+      {
+        "ask": "Adam membaca pada waktu petang. Dia makan tengah hari sebelum itu. Mana dahulu?",
+        "choices": [
+          "Membaca",
+          "Bersedia tidur",
+          "Makan tengah hari"
+        ],
+        "answer": "Makan tengah hari",
+        "hint": "Cari kegiatan pada tengah hari.",
+        "why": "Tengah hari berlaku sebelum petang.",
+        "visual": {
+          "kind": "scene-cards",
+          "items": [
+            "Membaca waktu petang",
+            "Makan tengah hari"
+          ]
+        }
+      },
+      {
+        "ask": "Aina sarapan pada waktu pagi. Petang nanti dia menyiram pokok. Mana kemudian?",
+        "choices": [
+          "Menyiram pokok",
+          "Bersarapan",
+          "Makan malam"
+        ],
+        "answer": "Menyiram pokok",
+        "hint": "Cari kegiatan yang berlaku pada waktu petang.",
+        "why": "Dalam cerita, menyiram pokok berlaku kemudian.",
+        "visual": {
+          "kind": "scene-cards",
+          "items": [
+            "Sarapan pagi",
+            "Siram pokok petang"
+          ]
+        }
+      },
+      {
+        "ask": "Aina hendak letak kad makan tengah hari selepas kad pagi. Antara dua kad ini, mana kedudukannya?",
+        "choices": [
+          "Selepas malam",
+          "Sebelum petang",
+          "Sebelum pagi"
+        ],
+        "answer": "Sebelum petang",
+        "hint": "Sebut: pagi, tengah hari, petang.",
+        "why": "Kad tengah hari berada sebelum kad petang.",
+        "visual": {
+          "kind": "ordering-strip",
+          "items": [
+            "Pagi",
+            "?",
+            "Petang",
+            "Malam"
+          ]
+        }
+      },
+      {
+        "ask": "Peti gambar bermula dengan pagi dan berakhir dengan malam. Kad mana yang terakhir?",
+        "choices": [
+          "Bersarapan pagi",
+          "Main bola petang",
+          "Bersedia tidur malam"
+        ],
+        "answer": "Bersedia tidur malam",
+        "hint": "Akhir sekali ialah waktu malam.",
+        "why": "Kad bersedia tidur malam ialah kad terakhir.",
+        "visual": {
+          "kind": "scene-cards",
+          "items": [
+            "Sarapan pagi",
+            "Main bola petang",
+            "Bersedia tidur malam"
+          ]
+        }
+      },
+      {
+        "ask": "Adam terlupa satu kad selepas tengah hari dan sebelum malam. Apakah kadnya?",
+        "choices": [
+          "Petang",
+          "Pagi",
+          "Malam"
+        ],
+        "answer": "Petang",
+        "hint": "Lihat ruang kosong antara dua kad.",
+        "why": "Petang datang selepas tengah hari dan sebelum malam.",
+        "visual": {
+          "kind": "ordering-strip",
+          "items": [
+            "Pagi",
+            "Tengah hari",
+            "?",
+            "Malam"
+          ]
+        }
+      }
+    ],
+    "closing": {
+      "title": "Kad Hari Aina Tersusun",
+      "text": "Syabas, {nama}! Kamu membantu Aina menyusun kad dari pagi sampai malam. Sekarang Aina boleh bercerita kepada Adam. Terima kasih!",
+      "skill": "Saya boleh menyebut waktu dan menyusun peristiwa dalam sehari.",
+      "artPrompt": "Ilustrasi 3D realistik mesra kanak-kanak, warna hangat, Suku Penyu, Aina dan Adam konsisten. Latar sekolah pesisir Sabah; komposisi melintang 2:1 tanpa regangan. Tiada teks terjana. Aina tunjuk jalur empat kad yang sama dari kiri ke kanan: sarapan, makan tengah hari, bola petang, bersedia tidur malam. Adam dan Suku mendengar."
+    }
+  },
+  {
+    "id": "jam-dan-masa",
+    "title": "Kenali Jam dan Masa",
+    "sp": [
+      "5.2.1",
+      "5.2.2"
+    ],
+    "objective": "Mengenal pasti jarum jam dan minit serta menunjukkan satu perempat, setengah dan tiga perempat pada muka jam.",
+    "opening": {
+      "title": "Muka Jam di Pondok",
+      "text": "Di pondok peta, jam latihan Suku mempunyai dua jarum. Adam mahu tahu yang mana jarum panjang. Aina menjumpai penutup lutsinar dengan empat bahagian sama besar untuk dilekap pada muka jam.",
+      "task": "Sentuh jarum yang betul dan tunjuk bahagian pada muka jam.",
+      "artPrompt": "Ilustrasi 3D realistik mesra kanak-kanak, warna hangat, Suku Penyu, Aina dan Adam konsisten. Latar sekolah pesisir Sabah; komposisi melintang 2:1 tanpa regangan. Tiada teks terjana. Di meja pondok yang sama, dua jarum berbeza panjang pada jam latihan, empat keping lutsinar sama saiz berbentuk sektor. Muka jam dan rajah pengajaran tepat dibuat sebagai visual berasingan."
+    },
+    "teroka": [
+      {
+        "title": "Dua jarum",
+        "say": "Jarum pendek ialah jarum jam. Jarum panjang ialah jarum minit. Lihat jarum pendek, kemudian jarum panjang.",
+        "visual": {
+          "kind": "analog-clock",
+          "hour": 2,
+          "minute": 0,
+          "focus": [
+            "short-hand",
+            "long-hand"
+          ],
+          "withoutSeconds": true
+        }
+      },
+      {
+        "title": "Empat bahagian sama besar",
+        "say": "Ikut garisan dari 12 ke 3. Itu satu daripada empat bahagian sama besar: satu perempat. Pada muka jam, satu perempat jam juga dipanggil suku jam.",
+        "visual": {
+          "kind": "clock-sectors",
+          "count": 1,
+          "focus": [
+            "12→3"
+          ],
+          "pointers": [
+            12,
+            3,
+            6,
+            9
+          ]
+        }
+      },
+      {
+        "title": "Setengah",
+        "say": "Satu bahagian, kemudian satu lagi. Dari 12 ke 6, ada dua daripada empat bahagian. Itu setengah.",
+        "visual": {
+          "kind": "clock-sectors",
+          "count": 2,
+          "focus": [
+            "12→3",
+            "3→6"
+          ],
+          "pointers": [
+            12,
+            3,
+            6,
+            9
+          ]
+        }
+      },
+      {
+        "title": "Tiga perempat",
+        "say": "Tambah satu bahagian lagi. Dari 12 melalui 3 dan 6 hingga 9, ada tiga daripada empat bahagian. Itu tiga perempat. Pada muka jam, tiga perempat jam juga dipanggil tiga suku jam.",
+        "visual": {
+          "kind": "clock-sectors",
+          "count": 3,
+          "focus": [
+            "12→3",
+            "3→6",
+            "6→9"
+          ],
+          "pointers": [
+            12,
+            3,
+            6,
+            9
+          ]
+        }
+      }
+    ],
+    "cuba": [
+      {
+        "prompt": "Sentuh jarum pendek pada gambar jam.",
+        "items": [
+          "Jarum panjang menghala 12",
+          "Jarum pendek menghala 2"
+        ],
+        "answer": "Jarum pendek menghala 2",
+        "hint": "Cari jarum yang hujungnya lebih dekat dengan tengah jam.",
+        "feedback": "Bagus. Jarum pendek ialah jarum jam.",
+        "tapOrder": [
+          "Jarum pendek menghala 2"
+        ]
+      },
+      {
+        "prompt": "Sentuh satu bahagian. Mulakan dari 12 dan ikut anak panah.",
+        "items": [
+          "12 ke 3",
+          "3 ke 6",
+          "6 ke 9",
+          "9 ke 12"
+        ],
+        "answer": "12 ke 3",
+        "hint": "Cari kawasan antara angka 12 dengan 3.",
+        "feedback": "Itulah satu perempat muka jam.",
+        "tapOrder": [
+          "12 ke 3"
+        ]
+      },
+      {
+        "prompt": "Bina setengah. Sentuh dua bahagian satu demi satu, bermula dari 12.",
+        "items": [
+          "6 ke 9",
+          "12 ke 3",
+          "9 ke 12",
+          "3 ke 6"
+        ],
+        "answer": "12 ke 3 → 3 ke 6",
+        "hint": "Sentuh bahagian pertama. Kemudian sentuh bahagian di sebelahnya.",
+        "feedback": "Dua daripada empat bahagian sama besar ialah setengah.",
+        "tapOrder": [
+          "12 ke 3",
+          "3 ke 6"
+        ]
+      },
+      {
+        "prompt": "Bina tiga perempat. Sentuh tiga bahagian satu demi satu, bermula dari 12.",
+        "items": [
+          "3 ke 6",
+          "9 ke 12",
+          "6 ke 9",
+          "12 ke 3"
+        ],
+        "answer": "12 ke 3 → 3 ke 6 → 6 ke 9",
+        "hint": "Ikut garisan dari 12 ke 3, ke 6, kemudian ke 9.",
+        "feedback": "Tiga daripada empat bahagian sama besar ialah tiga perempat.",
+        "tapOrder": [
+          "12 ke 3",
+          "3 ke 6",
+          "6 ke 9"
+        ]
+      }
+    ],
+    "ingat": [
+      {
+        "front": "Apakah nama jarum yang pendek?",
+        "back": "Jarum jam."
+      },
+      {
+        "front": "Apakah nama jarum yang panjang?",
+        "back": "Jarum minit."
+      },
+      {
+        "front": "1 daripada 4 bahagian sama besar pada muka jam dipanggil apa?",
+        "back": "Satu perempat."
+      },
+      {
+        "front": "2 daripada 4 bahagian sama besar dipanggil apa?",
+        "back": "Setengah."
+      },
+      {
+        "front": "3 daripada 4 bahagian sama besar dipanggil apa?",
+        "back": "Tiga perempat."
+      }
+    ],
+    "core": [
+      {
+        "ask": "Yang manakah jarum jam?",
+        "choices": [
+          "Jarum panjang",
+          "Jarum pendek",
+          "Garis di tepi muka jam"
+        ],
+        "answer": "Jarum pendek",
+        "hint": "Cari jarum yang lebih pendek.",
+        "why": "Jarum jam ialah jarum pendek.",
+        "visual": {
+          "kind": "analog-clock",
+          "hour": 4,
+          "minute": 0,
+          "instructions": "12 angka, jarum minit lebih panjang, jarum jam ikut kedudukan sebenar; tiada jarum saat atau jawapan digital."
+        }
+      },
+      {
+        "ask": "Yang manakah jarum minit?",
+        "choices": [
+          "Jarum panjang",
+          "Jarum pendek",
+          "Angka 12"
+        ],
+        "answer": "Jarum panjang",
+        "hint": "Cari jarum yang lebih panjang.",
+        "why": "Jarum minit ialah jarum panjang.",
+        "visual": {
+          "kind": "analog-clock",
+          "hour": 7,
+          "minute": 0,
+          "instructions": "12 angka, jarum minit lebih panjang, jarum jam ikut kedudukan sebenar; tiada jarum saat atau jawapan digital."
+        }
+      },
+      {
+        "ask": "Apa nama bahagian berwarna pada muka jam ini?",
+        "choices": [
+          "Setengah",
+          "Tiga perempat",
+          "Satu perempat"
+        ],
+        "answer": "Satu perempat",
+        "hint": "Kira bahagian berwarna. Ada empat bahagian sama besar semuanya.",
+        "why": "Satu daripada empat bahagian sama besar ialah satu perempat.",
+        "visual": {
+          "kind": "clock-sectors",
+          "count": 1,
+          "instructions": "Empat sektor sama besar; mula pada 12, lorek ikut arah jam; jangan papar label jawapan."
+        }
+      },
+      {
+        "ask": "Apa nama bahagian berwarna pada muka jam ini?",
+        "choices": [
+          "Tiga perempat",
+          "Setengah",
+          "Satu perempat"
+        ],
+        "answer": "Setengah",
+        "hint": "Kira bahagian yang berwarna.",
+        "why": "Dua daripada empat bahagian sama besar ialah setengah.",
+        "visual": {
+          "kind": "clock-sectors",
+          "count": 2,
+          "instructions": "Empat sektor sama besar; mula pada 12, lorek ikut arah jam; jangan papar label jawapan."
+        }
+      },
+      {
+        "ask": "Berapa bahagian sama besar diwarnakan untuk tiga perempat?",
+        "choices": [
+          "Tiga",
+          "Satu",
+          "Dua"
+        ],
+        "answer": "Tiga",
+        "hint": "Dengar: tiga perempat.",
+        "why": "Tiga perempat bermaksud tiga daripada empat bahagian sama besar.",
+        "visual": {
+          "kind": "clock-sectors",
+          "count": 0,
+          "instructions": "Empat sektor sama besar; mula pada 12, lorek ikut arah jam; jangan papar label jawapan."
+        }
+      }
+    ],
+    "bonus": [
+      {
+        "ask": "Aina warnakan tiga daripada empat bahagian sama besar. Yang mana padan?",
+        "choices": [
+          "Setengah",
+          "Satu perempat",
+          "Tiga perempat"
+        ],
+        "answer": "Tiga perempat",
+        "hint": "Kira tiga bahagian berturutan.",
+        "why": "Tiga bahagian berwarna daripada empat ialah tiga perempat.",
+        "visual": {
+          "kind": "clock-sectors",
+          "count": 3,
+          "instructions": "Empat sektor sama besar; mula pada 12, lorek ikut arah jam; jangan papar label jawapan."
+        }
+      },
+      {
+        "ask": "Dari 12 ke 6 mengikut anak panah, berapa bahagian sama besar dilalui?",
+        "choices": [
+          "Dua",
+          "Tiga",
+          "Satu"
+        ],
+        "answer": "Dua",
+        "hint": "Laluan bergerak dari 12, melalui 3, kemudian sampai 6.",
+        "why": "12 ke 3 satu bahagian; 3 ke 6 satu lagi.",
+        "visual": {
+          "kind": "clock-sectors",
+          "count": 2,
+          "instructions": "Empat sektor sama besar; mula pada 12, lorek ikut arah jam; jangan papar label jawapan."
+        }
+      },
+      {
+        "ask": "Adam sudah warnakan satu perempat. Berapa bahagian lagi perlu diwarnakan supaya jadi setengah?",
+        "choices": [
+          "Dua bahagian",
+          "Satu bahagian",
+          "Tiga bahagian"
+        ],
+        "answer": "Satu bahagian",
+        "hint": "Setengah ada dua bahagian berwarna.",
+        "why": "Daripada satu bahagian berwarna, tambah satu lagi untuk jadi dua.",
+        "visual": {
+          "kind": "clock-sectors",
+          "count": 1,
+          "instructions": "Empat sektor sama besar; mula pada 12, lorek ikut arah jam; jangan papar label jawapan."
+        }
+      },
+      {
+        "ask": "Suku sudah warnakan setengah. Berapa bahagian belum berwarna?",
+        "choices": [
+          "Tiga bahagian",
+          "Satu bahagian",
+          "Dua bahagian"
+        ],
+        "answer": "Dua bahagian",
+        "hint": "Kira bahagian yang masih putih.",
+        "why": "Dua bahagian berwarna dan dua bahagian belum berwarna.",
+        "visual": {
+          "kind": "clock-sectors",
+          "count": 2,
+          "instructions": "Empat sektor sama besar; mula pada 12, lorek ikut arah jam; jangan papar label jawapan."
+        }
+      },
+      {
+        "ask": "Dua muka jam ini menunjukkan satu perempat dan tiga perempat. Yang manakah mempunyai lebih banyak bahagian berwarna?",
+        "choices": [
+          "Tiga perempat",
+          "Satu perempat",
+          "Sama banyak"
+        ],
+        "answer": "Tiga perempat",
+        "hint": "Bandingkan tiga petak berwarna dengan satu petak berwarna.",
+        "why": "Tiga perempat mempunyai tiga bahagian berwarna, lebih banyak daripada satu.",
+        "visual": {
+          "kind": "compare-clock-sectors",
+          "counts": [
+            1,
+            3
+          ]
+        }
+      }
+    ],
+    "closing": {
+      "title": "Jam Latihan Siap",
+      "text": "Tahniah, {nama}! Kamu membantu Suku menunjukkan dua jarum dan tiga bahagian waktu. Aina dan Adam sudah boleh mencuba jam latihan. Terima kasih!",
+      "skill": "Saya boleh membezakan kedua-dua jarum dan mengenal bahagian pada muka jam.",
+      "artPrompt": "Ilustrasi 3D realistik mesra kanak-kanak, warna hangat, Suku Penyu, Aina dan Adam konsisten. Latar sekolah pesisir Sabah; komposisi melintang 2:1 tanpa regangan. Tiada teks terjana. Meja, jam latihan dan sektor lutsinar yang sama. Suku menunjukkan jam kepada Aina dan Adam. Tiada label angka atau sektor tambahan dijana pada latar; paparkan rajah tepat secara berasingan."
+    }
+  },
+  {
+    "id": "sebut-dan-tulis-waktu",
+    "title": "Sebut dan Tulis Waktu",
+    "sp": [
+      "5.2.3"
+    ],
+    "objective": "Menyebut dan menulis waktu jam tepat, suku jam dan setengah jam berdasarkan jam analog.",
+    "opening": {
+      "title": "Tiga Janji Temu",
+      "text": "Suku, Aina dan Adam mahu berjumpa di pondok peta. Aina melukis tiga muka jam bagi tiga aktiviti. Dia perlukan bantuan membaca jam dan menulis waktu pada kad.",
+      "task": "Padankan muka jam dengan waktu yang betul.",
+      "artPrompt": "Ilustrasi 3D realistik mesra kanak-kanak, Suku Penyu, Aina dan Adam konsisten, sekolah pesisir Sabah, komposisi 2:1, tiada teks terjana. Tiga kad kosong di bawah tiga muka jam pada papan pondok. Jangan jana nombor atau jarum dalam latar; timpa tiga rajah tepat: 2:00, 3:15, 4:30."
+    },
+    "teroka": [
+      {
+        "title": "Pukul dua tepat",
+        "say": "Jarum minit di 12. Jarum jam di 2. Sebut dan tulis: pukul dua.",
+        "visual": {
+          "kind": "analog-clock",
+          "hour": 2,
+          "minute": 0,
+          "instructions": "Jam analog 12 angka. Jarum minit panjang; jarum jam pendek. Bagi 15 dan 30 minit, jarum pendek berada ¼ atau ½ perjalanan ke angka selepasnya. Tiada jawapan digital.",
+          "note": "pukul dua",
+          "focus": [
+            "long-hand",
+            "short-hand",
+            "digital-label"
+          ]
+        }
+      },
+      {
+        "title": "Pukul tiga suku",
+        "say": "Jarum minit di 3. Jarum jam sudah melepasi 3 sedikit. Sebut dan tulis: pukul tiga suku.",
+        "visual": {
+          "kind": "analog-clock",
+          "hour": 3,
+          "minute": 15,
+          "instructions": "Jam analog 12 angka. Jarum minit panjang; jarum jam pendek. Bagi 15 dan 30 minit, jarum pendek berada ¼ atau ½ perjalanan ke angka selepasnya. Tiada jawapan digital.",
+          "note": "pukul tiga suku",
+          "focus": [
+            "long-hand",
+            "short-hand",
+            "digital-label"
+          ]
+        }
+      },
+      {
+        "title": "Pukul empat setengah",
+        "say": "Jarum minit di 6. Jarum jam di tengah antara 4 dengan 5. Sebut dan tulis: pukul empat setengah.",
+        "visual": {
+          "kind": "analog-clock",
+          "hour": 4,
+          "minute": 30,
+          "instructions": "Jam analog 12 angka. Jarum minit panjang; jarum jam pendek. Bagi 15 dan 30 minit, jarum pendek berada ¼ atau ½ perjalanan ke angka selepasnya. Tiada jawapan digital.",
+          "note": "pukul empat setengah",
+          "focus": [
+            "long-hand",
+            "short-hand",
+            "digital-label"
+          ]
+        }
+      },
+      {
+        "title": "Lihat dua jarum",
+        "say": "Lihat jarum panjang dahulu. Di 12, waktunya tepat. Di 3, sudah suku jam. Di 6, sudah setengah jam. Lihat jarum pendek untuk tahu pukul berapa.",
+        "visual": {
+          "kind": "clock-comparison",
+          "clocks": [
+            {
+              "kind": "analog-clock",
+              "hour": 2,
+              "minute": 0,
+              "instructions": "Jam analog 12 angka. Jarum minit panjang; jarum jam pendek. Bagi 15 dan 30 minit, jarum pendek berada ¼ atau ½ perjalanan ke angka selepasnya. Tiada jawapan digital."
+            },
+            {
+              "kind": "analog-clock",
+              "hour": 3,
+              "minute": 15,
+              "instructions": "Jam analog 12 angka. Jarum minit panjang; jarum jam pendek. Bagi 15 dan 30 minit, jarum pendek berada ¼ atau ½ perjalanan ke angka selepasnya. Tiada jawapan digital."
+            },
+            {
+              "kind": "analog-clock",
+              "hour": 4,
+              "minute": 30,
+              "instructions": "Jam analog 12 angka. Jarum minit panjang; jarum jam pendek. Bagi 15 dan 30 minit, jarum pendek berada ¼ atau ½ perjalanan ke angka selepasnya. Tiada jawapan digital."
+            }
+          ]
+        }
+      }
+    ],
+    "cuba": [
+      {
+        "prompt": "Pada jam ini, sentuh jarum panjang dahulu. Kemudian sentuh nombor yang ditunjukkan oleh jarum pendek.",
+        "items": [
+          "Jarum pendek",
+          "6",
+          "Jarum panjang",
+          "12"
+        ],
+        "answer": "Jarum panjang → 6",
+        "hint": "Jarum panjang berada di 12. Jarum pendek menghala ke 6.",
+        "feedback": "Betul, muka jam ini menunjukkan pukul enam.",
+        "visual": {
+          "kind": "analog-clock",
+          "hour": 6,
+          "minute": 0
+        },
+        "tapOrder": [
+          "Jarum panjang",
+          "6"
+        ]
+      },
+      {
+        "prompt": "Lihat jam: jarum pendek sedikit melepasi 8. Sentuh angka bagi jarum panjang untuk tunjuk pukul lapan suku.",
+        "items": [
+          "6",
+          "12",
+          "3"
+        ],
+        "answer": "3",
+        "hint": "Pukul lapan suku: jarum panjang di 3.",
+        "feedback": "Bagus. Pukul lapan suku ditulis pukul lapan suku.",
+        "visual": {
+          "kind": "analog-clock",
+          "hour": 8,
+          "minute": 15
+        },
+        "tapOrder": [
+          "3"
+        ]
+      },
+      {
+        "prompt": "Lihat jam: jarum pendek antara 9 dan 10, jarum panjang di 6. Sentuh kad yang betul.",
+        "items": [
+          "pukul sepuluh setengah",
+          "pukul sembilan",
+          "pukul sembilan setengah"
+        ],
+        "answer": "pukul sembilan setengah",
+        "hint": "Jarum pendek sudah melepasi 9. Jarum panjang di 6 bermaksud setengah jam.",
+        "feedback": "Ya, pukul sembilan setengah ditulis pukul sembilan setengah.",
+        "visual": {
+          "kind": "analog-clock",
+          "hour": 9,
+          "minute": 30
+        },
+        "tapOrder": [
+          "pukul sembilan setengah"
+        ]
+      },
+      {
+        "prompt": "Baca muka jam. Lengkapkan kad dengan menyentuh angka jam, kemudian perkataan yang betul.",
+        "items": [
+          "setengah",
+          "7",
+          "8",
+          "suku",
+          "tepat"
+        ],
+        "answer": "7 → suku",
+        "hint": "Jarum pendek sudah melepasi 7. Jarum panjang di 3.",
+        "feedback": "Kad lengkap: pukul 7 suku. Sebut: pukul tujuh suku.",
+        "visual": {
+          "kind": "analog-clock",
+          "hour": 7,
+          "minute": 15
+        },
+        "tapOrder": [
+          "7",
+          "suku"
+        ]
+      }
+    ],
+    "ingat": [
+      {
+        "front": "Jarum panjang di 12 dan jarum pendek di 7. Pukul berapa?",
+        "back": "Pukul tujuh. Boleh ditulis «pukul 7»."
+      },
+      {
+        "front": "Jarum panjang di 3 dan jarum pendek baru lepas 7. Pukul berapa?",
+        "back": "Pukul tujuh suku. Boleh ditulis «pukul 7 suku»."
+      },
+      {
+        "front": "Jarum panjang di 6 dan jarum pendek antara 7 dan 8. Pukul berapa?",
+        "back": "Pukul tujuh setengah. Boleh ditulis «pukul 7 setengah»."
+      },
+      {
+        "front": "Pukul lima suku ditulis bagaimana?",
+        "back": "Pukul 5 suku."
+      },
+      {
+        "front": "Pukul sebelas setengah ditulis bagaimana?",
+        "back": "Pukul 11 setengah."
+      }
+    ],
+    "core": [
+      {
+        "ask": "Pukul berapakah pada jam ini?",
+        "choices": [
+          "Pukul tiga",
+          "Pukul lima",
+          "Pukul dua"
+        ],
+        "answer": "Pukul lima",
+        "hint": "Jarum panjang di 12. Lihat angka yang ditunjukkan jarum pendek.",
+        "why": "Jarum pendek di 5 dan jarum panjang di 12: pukul lima.",
+        "visual": {
+          "kind": "analog-clock",
+          "hour": 5,
+          "minute": 0,
+          "instructions": "Jam analog 12 angka. Jarum minit panjang; jarum jam pendek. Bagi 15 dan 30 minit, jarum pendek berada ¼ atau ½ perjalanan ke angka selepasnya. Tiada jawapan digital."
+        }
+      },
+      {
+        "ask": "Sentuh cara menulis waktu pada jam ini.",
+        "choices": [
+          "pukul 8 suku",
+          "pukul 8 setengah",
+          "pukul 9 suku"
+        ],
+        "answer": "pukul 8 suku",
+        "hint": "Jarum pendek baru melepasi 8. Jarum panjang di 3.",
+        "why": "Jarum pendek melepasi 8 dan jarum panjang di 3: pukul 8 suku.",
+        "visual": {
+          "kind": "analog-clock",
+          "hour": 8,
+          "minute": 15,
+          "instructions": "Jam analog 12 angka. Jarum minit panjang; jarum jam pendek. Bagi 15 dan 30 minit, jarum pendek berada ¼ atau ½ perjalanan ke angka selepasnya. Tiada jawapan digital."
+        }
+      },
+      {
+        "ask": "Pukul berapakah pada jam ini?",
+        "choices": [
+          "Pukul sepuluh",
+          "Pukul sebelas setengah",
+          "Pukul sepuluh setengah"
+        ],
+        "answer": "Pukul sepuluh setengah",
+        "hint": "Jarum pendek antara 10 dengan 11. Jarum panjang di 6.",
+        "why": "Sudah melepasi pukul sepuluh sebanyak setengah jam.",
+        "visual": {
+          "kind": "analog-clock",
+          "hour": 10,
+          "minute": 30,
+          "instructions": "Jam analog 12 angka. Jarum minit panjang; jarum jam pendek. Bagi 15 dan 30 minit, jarum pendek berada ¼ atau ½ perjalanan ke angka selepasnya. Tiada jawapan digital."
+        }
+      },
+      {
+        "ask": "Jarum panjang perlu menghala ke angka berapa untuk pukul enam suku?",
+        "choices": [
+          "6",
+          "3",
+          "12"
+        ],
+        "answer": "3",
+        "hint": "Jejak satu perempat dari 12 ke mana?",
+        "why": "Bagi suku jam, jarum panjang di 3."
+      },
+      {
+        "ask": "Sentuh cara menulis pukul satu setengah.",
+        "choices": [
+          "pukul 1 setengah",
+          "pukul 1 suku",
+          "pukul 2 setengah"
+        ],
+        "answer": "pukul 1 setengah",
+        "hint": "Pada setengah jam, jarum yang panjang menghala ke angka 6.",
+        "why": "Jarum jam sudah melepasi 1: pukul satu setengah.",
+        "visual": {
+          "kind": "analog-clock",
+          "hour": 1,
+          "minute": 30,
+          "instructions": "Jam analog 12 angka. Jarum minit panjang; jarum jam pendek. Bagi 15 dan 30 minit, jarum pendek berada ¼ atau ½ perjalanan ke angka selepasnya. Tiada jawapan digital."
+        }
+      }
+    ],
+    "bonus": [
+      {
+        "ask": "Aina baca jam ini sebagai pukul lapan. Betul? Pilih waktu yang tepat.",
+        "choices": [
+          "pukul lapan",
+          "pukul sembilan",
+          "pukul lapan setengah"
+        ],
+        "answer": "pukul lapan setengah",
+        "hint": "Jarum panjang di 6, bukan di 12.",
+        "why": "Pukul lapan setengah ditulis pukul lapan setengah.",
+        "visual": {
+          "kind": "analog-clock",
+          "hour": 8,
+          "minute": 30,
+          "instructions": "Jam analog 12 angka. Jarum minit panjang; jarum jam pendek. Bagi 15 dan 30 minit, jarum pendek berada ¼ atau ½ perjalanan ke angka selepasnya. Tiada jawapan digital."
+        }
+      },
+      {
+        "ask": "Padankan waktu pada jam dengan kad yang betul.",
+        "choices": [
+          "pukul dua belas suku",
+          "pukul satu suku",
+          "pukul dua belas setengah"
+        ],
+        "answer": "pukul dua belas suku",
+        "hint": "Jarum pendek baru melepasi 12. Jarum panjang di 3.",
+        "why": "Jarum pendek sudah lepas 12 sedikit; pukul dua belas suku.",
+        "visual": {
+          "kind": "analog-clock",
+          "hour": 12,
+          "minute": 15,
+          "instructions": "Jam analog 12 angka. Jarum minit panjang; jarum jam pendek. Bagi 15 dan 30 minit, jarum pendek berada ¼ atau ½ perjalanan ke angka selepasnya. Tiada jawapan digital."
+        }
+      },
+      {
+        "ask": "Jam kiri menunjukkan pukul dua. Jam kanan menunjukkan waktu apa?",
+        "choices": [
+          "pukul dua setengah",
+          "pukul dua suku",
+          "pukul tiga suku"
+        ],
+        "answer": "pukul dua suku",
+        "hint": "Banding jarum panjang pada kedua-dua jam.",
+        "why": "Jarum panjang berubah dari 12 ke 3: pukul dua suku.",
+        "visual": {
+          "kind": "clock-comparison",
+          "clocks": [
+            {
+              "kind": "analog-clock",
+              "hour": 2,
+              "minute": 0,
+              "instructions": "Jam analog 12 angka. Jarum minit panjang; jarum jam pendek. Bagi 15 dan 30 minit, jarum pendek berada ¼ atau ½ perjalanan ke angka selepasnya. Tiada jawapan digital."
+            },
+            {
+              "kind": "analog-clock",
+              "hour": 2,
+              "minute": 15,
+              "instructions": "Jam analog 12 angka. Jarum minit panjang; jarum jam pendek. Bagi 15 dan 30 minit, jarum pendek berada ¼ atau ½ perjalanan ke angka selepasnya. Tiada jawapan digital."
+            }
+          ]
+        }
+      },
+      {
+        "ask": "Pada pukul sembilan setengah, jarum pendek berada di mana?",
+        "choices": [
+          "Tepat pada 9",
+          "Tepat pada 10",
+          "Antara 9 dengan 10"
+        ],
+        "answer": "Antara 9 dengan 10",
+        "hint": "Jarum pendek bergerak sedikit demi sedikit.",
+        "why": "Selepas setengah jam, jarum pendek di tengah antara 9 dengan 10."
+      },
+      {
+        "ask": "Aina melihat jarum pendek di 11 dan jarum panjang di 12. Kad mana patut dia tulis?",
+        "choices": [
+          "pukul sebelas",
+          "pukul sebelas suku",
+          "pukul dua belas"
+        ],
+        "answer": "pukul sebelas",
+        "hint": "Jarum panjang di 12: jam tepat.",
+        "why": "Jarum pendek di 11, jadi pukul sebelas.",
+        "visual": {
+          "kind": "analog-clock",
+          "hour": 11,
+          "minute": 0,
+          "instructions": "Jam analog 12 angka. Jarum minit panjang; jarum jam pendek. Bagi 15 dan 30 minit, jarum pendek berada ¼ atau ½ perjalanan ke angka selepasnya. Tiada jawapan digital."
+        }
+      }
+    ],
+    "closing": {
+      "title": "Waktu Sudah Dicatat",
+      "text": "Syabas, {nama}! Kamu sudah membaca dan menulis waktu. Sekarang Aina dan Adam tahu waktu bagi setiap aktiviti di pondok. Terima kasih!",
+      "skill": "Saya boleh membaca muka jam dan menulis waktu jam tepat, suku dan setengah jam.",
+      "artPrompt": "Ilustrasi 3D realistik mesra kanak-kanak, Suku Penyu, Aina dan Adam konsisten, sekolah pesisir Sabah, komposisi 2:1, tiada teks terjana. Papan yang sama kini lengkap dengan tiga kad dan peralatan aktiviti di bawahnya. Timpa rajah dan label tepat pukul 2, pukul 3 suku, pukul 4 setengah di luar ilustrasi."
+    }
+  },
+  {
+    "id": "hari-minggu-bulan",
+    "title": "Kenali Hari, Minggu dan Bulan",
+    "sp": [
+      "5.1.3",
+      "5.1.4"
+    ],
+    "objective": "Menamakan tujuh hari dan dua belas bulan mengikut urutan serta menggunakan semalam, hari ini dan esok.",
+    "opening": {
+      "title": "Kalendar Kelab Suku",
+      "text": "Aina dan Adam hendak membawa benih ke sekolah pada hari Selasa. Hari ini Isnin. Mereka juga hendak menanda bulan untuk melihat pokok membesar. Suku membuka kalendar kelab.",
+      "task": "Cari hari dan bulan pada kalendar.",
+      "artPrompt": "Ilustrasi 3D realistik mesra kanak-kanak, Suku Penyu, Aina dan Adam konsisten, sekolah pesisir Sabah, komposisi 2:1, tiada teks terjana. Papan kalendar kelab di pondok, Aina memegang satu uncang benih berlabel ikon daun, Adam dan Suku melihat baris tarikh. Tiada perkataan atau nombor dalam latar; paparan kalendar berasingan."
+    },
+    "teroka": [
+      {
+        "title": "Tujuh hari",
+        "say": "Seminggu ada tujuh hari. Sebut bersama Suku: Isnin, Selasa, Rabu, Khamis, Jumaat, Sabtu, Ahad.",
+        "visual": {
+          "kind": "day-strip",
+          "days": [
+            "Isnin",
+            "Selasa",
+            "Rabu",
+            "Khamis",
+            "Jumaat",
+            "Sabtu",
+            "Ahad"
+          ],
+          "focus": [
+            "Isnin",
+            "Selasa",
+            "Rabu",
+            "Khamis",
+            "Jumaat",
+            "Sabtu",
+            "Ahad"
+          ]
+        }
+      },
+      {
+        "title": "Semalam dan esok",
+        "say": "Hari ini Selasa. Sentuh bahagian di sebelah kiri untuk semalam: Isnin. Di sebelah kanan ialah esok: Rabu.",
+        "visual": {
+          "kind": "day-strip",
+          "days": [
+            "Isnin",
+            "Selasa",
+            "Rabu"
+          ],
+          "labels": [
+            "Semalam",
+            "Hari ini",
+            "Esok"
+          ],
+          "focus": [
+            "Selasa",
+            "Isnin",
+            "Rabu"
+          ]
+        }
+      },
+      {
+        "title": "Enam bulan pertama",
+        "say": "Setahun ada dua belas bulan. Mula dengan Januari. Mari sebut: Januari, Februari, Mac, April, Mei, Jun.",
+        "visual": {
+          "kind": "month-strip",
+          "months": [
+            "Januari",
+            "Februari",
+            "Mac",
+            "April",
+            "Mei",
+            "Jun"
+          ],
+          "focus": [
+            "Januari",
+            "Februari",
+            "Mac",
+            "April",
+            "Mei",
+            "Jun"
+          ]
+        }
+      },
+      {
+        "title": "Enam bulan seterusnya",
+        "say": "Selepas Jun, sebut: Julai, Ogos, September, Oktober, November, Disember. Selepas Disember, tahun baharu bermula dengan Januari.",
+        "visual": {
+          "kind": "month-strip",
+          "months": [
+            "Julai",
+            "Ogos",
+            "September",
+            "Oktober",
+            "November",
+            "Disember",
+            "Januari"
+          ],
+          "focus": [
+            "Julai",
+            "Ogos",
+            "September",
+            "Oktober",
+            "November",
+            "Disember",
+            "Januari"
+          ]
+        }
+      }
+    ],
+    "cuba": [
+      {
+        "prompt": "Hari ini Rabu. Sentuh hari esok.",
+        "items": [
+          "Khamis",
+          "Selasa",
+          "Rabu"
+        ],
+        "answer": "Khamis",
+        "hint": "Cari Rabu dalam jalur hari. Esok di sebelah kanan.",
+        "feedback": "Betul, selepas Rabu ialah Khamis.",
+        "tapOrder": [
+          "Khamis"
+        ]
+      },
+      {
+        "prompt": "Hari ini Isnin. Sentuh hari semalam.",
+        "items": [
+          "Selasa",
+          "Ahad",
+          "Isnin"
+        ],
+        "answer": "Ahad",
+        "hint": "Selepas Ahad, urutan hari bermula semula dengan Isnin.",
+        "feedback": "Ya, Ahad datang sebelum Isnin.",
+        "tapOrder": [
+          "Ahad"
+        ]
+      },
+      {
+        "prompt": "Sentuh tiga bulan ini mengikut urutan, bermula dari Januari.",
+        "items": [
+          "Mac",
+          "Januari",
+          "Februari"
+        ],
+        "answer": "Januari → Februari → Mac",
+        "hint": "Cari bulan pertama. Cari bulan selepasnya dan kemudian bulan ketiga.",
+        "feedback": "Bagus, tiga bulan pertama ialah Januari, Februari dan Mac.",
+        "tapOrder": [
+          "Januari",
+          "Februari",
+          "Mac"
+        ]
+      },
+      {
+        "prompt": "Cari bulan selepas September. Sentuh kad itu.",
+        "items": [
+          "November",
+          "Oktober",
+          "Ogos"
+        ],
+        "answer": "Oktober",
+        "hint": "Baca bersama Suku: September, Oktober, November.",
+        "feedback": "Tepat, Oktober ialah bulan selepas September.",
+        "tapOrder": [
+          "Oktober"
+        ]
+      }
+    ],
+    "ingat": [
+      {
+        "front": "Ada berapa hari dalam seminggu?",
+        "back": "Tujuh hari."
+      },
+      {
+        "front": "Apakah urutan hari bermula daripada Isnin?",
+        "back": "Isnin, Selasa, Rabu, Khamis, Jumaat, Sabtu, Ahad."
+      },
+      {
+        "front": "Hari ini Khamis. Esok hari apa?",
+        "back": "Jumaat."
+      },
+      {
+        "front": "Ada berapa bulan dalam setahun?",
+        "back": "Dua belas bulan."
+      },
+      {
+        "front": "Apakah bulan pertama dan bulan terakhir dalam setahun?",
+        "back": "Januari ialah bulan pertama. Disember ialah bulan terakhir."
+      },
+      {
+        "front": "Sebut semua bulan dalam setahun.",
+        "back": "Januari, Februari, Mac, April, Mei, Jun, Julai, Ogos, September, Oktober, November, Disember."
+      }
+    ],
+    "core": [
+      {
+        "ask": "Berapa hari dalam seminggu?",
+        "choices": [
+          "Enam",
+          "Tujuh",
+          "Dua belas"
+        ],
+        "answer": "Tujuh",
+        "hint": "Kira kad hari daripada Isnin hingga Ahad.",
+        "why": "Satu minggu mempunyai tujuh hari.",
+        "visual": {
+          "kind": "day-strip",
+          "days": [
+            "Isnin",
+            "Selasa",
+            "Rabu",
+            "Khamis",
+            "Jumaat",
+            "Sabtu",
+            "Ahad"
+          ]
+        }
+      },
+      {
+        "ask": "Hari apa selepas Selasa?",
+        "choices": [
+          "Rabu",
+          "Isnin",
+          "Khamis"
+        ],
+        "answer": "Rabu",
+        "hint": "Lihat kad selepas Selasa.",
+        "why": "Rabu datang selepas Selasa.",
+        "visual": {
+          "kind": "day-strip",
+          "days": [
+            "Isnin",
+            "Selasa",
+            "?",
+            "Khamis"
+          ]
+        }
+      },
+      {
+        "ask": "Hari ini Jumaat. Semalam hari apa?",
+        "choices": [
+          "Sabtu",
+          "Ahad",
+          "Khamis"
+        ],
+        "answer": "Khamis",
+        "hint": "Semalam ialah hari sebelum hari ini.",
+        "why": "Khamis datang sebelum Jumaat.",
+        "visual": {
+          "kind": "day-strip",
+          "days": [
+            "?",
+            "Jumaat",
+            "Sabtu"
+          ]
+        }
+      },
+      {
+        "ask": "Apakah bulan pertama dalam setahun?",
+        "choices": [
+          "Disember",
+          "Januari",
+          "Februari"
+        ],
+        "answer": "Januari",
+        "hint": "Cari permulaan pada jalur bulan.",
+        "why": "Januari ialah bulan pertama.",
+        "visual": {
+          "kind": "month-strip",
+          "months": [
+            "?",
+            "Februari",
+            "Mac"
+          ]
+        }
+      },
+      {
+        "ask": "Bulan apa selepas Jun?",
+        "choices": [
+          "Julai",
+          "Mei",
+          "Ogos"
+        ],
+        "answer": "Julai",
+        "hint": "Lihat satu kad ke hadapan selepas Jun.",
+        "why": "Julai datang selepas Jun.",
+        "visual": {
+          "kind": "month-strip",
+          "months": [
+            "Mei",
+            "Jun",
+            "?",
+            "Ogos"
+          ]
+        }
+      }
+    ],
+    "bonus": [
+      {
+        "ask": "Aina pergi ke taman setiap Ahad. Hari ini Sabtu. Bilakah dia pergi ke taman?",
+        "choices": [
+          "Hari ini",
+          "Semalam",
+          "Esok"
+        ],
+        "answer": "Esok",
+        "hint": "Cari hari selepas Sabtu.",
+        "why": "Esok ialah Ahad.",
+        "visual": {
+          "kind": "day-strip",
+          "days": [
+            "Jumaat",
+            "Sabtu",
+            "Ahad"
+          ]
+        }
+      },
+      {
+        "ask": "Hari ini Isnin. Apakah hari sebelum Isnin?",
+        "choices": [
+          "Ahad",
+          "Selasa",
+          "Rabu"
+        ],
+        "answer": "Ahad",
+        "hint": "Satu minggu terus berulang selepas Ahad.",
+        "why": "Ahad datang sebelum Isnin.",
+        "visual": {
+          "kind": "day-strip",
+          "days": [
+            "?",
+            "Isnin",
+            "Selasa"
+          ]
+        }
+      },
+      {
+        "ask": "Bulan apa antara Ogos dengan Oktober?",
+        "choices": [
+          "Julai",
+          "September",
+          "November"
+        ],
+        "answer": "September",
+        "hint": "Cari tempat kosong pada jalur bulan.",
+        "why": "September selepas Ogos dan sebelum Oktober.",
+        "visual": {
+          "kind": "month-strip",
+          "months": [
+            "Ogos",
+            "?",
+            "Oktober"
+          ]
+        }
+      },
+      {
+        "ask": "Suku mula mencatat pada November. Catatan seterusnya pada bulan apa?",
+        "choices": [
+          "Oktober",
+          "Januari",
+          "Disember"
+        ],
+        "answer": "Disember",
+        "hint": "Cari kad selepas November.",
+        "why": "Disember datang selepas November.",
+        "visual": {
+          "kind": "month-strip",
+          "months": [
+            "Oktober",
+            "November",
+            "?"
+          ]
+        }
+      },
+      {
+        "ask": "Selepas Disember, Suku mula kalendar tahun baharu. Apakah bulan pertama?",
+        "choices": [
+          "Januari",
+          "Februari",
+          "November"
+        ],
+        "answer": "Januari",
+        "hint": "Mulakan tahun baharu dengan bulan pertama.",
+        "why": "Selepas Disember, kita kembali ke Januari.",
+        "visual": {
+          "kind": "month-strip",
+          "months": [
+            "November",
+            "Disember",
+            "?"
+          ]
+        }
+      }
+    ],
+    "closing": {
+      "title": "Kalendar Kelab Siap",
+      "text": "Bagus, {nama}! Kamu membantu Aina dan Adam mencari Selasa pada kalendar serta menyusun kad bulan. Mereka sudah bersedia membawa benih esok. Terima kasih!",
+      "skill": "Saya boleh menyebut hari dan bulan mengikut urutan dan mengenal hari semalam serta esok.",
+      "artPrompt": "Ilustrasi 3D realistik mesra kanak-kanak, Suku Penyu, Aina dan Adam konsisten, sekolah pesisir Sabah, komposisi 2:1, tiada teks terjana. Kalendar kelab yang sama dengan penanda ikon daun pada ruang Selasa, Aina dan Adam mengangkat uncang benih. Timpa label Selasa yang jelas tanpa bergantung pada teks dalam imej."
+    }
+  },
+  {
+    "id": "selesaikan",
+    "title": "Selesaikan",
+    "sp": [
+      "5.3.1"
+    ],
+    "objective": "Memilih dan menerangkan jawapan bagi masalah harian melibatkan urutan, waktu jam analog dan kalendar.",
+    "opening": {
+      "title": "Pesta Benih di Pondok",
+      "text": "Esok ada pesta benih di pondok. Aina mahu menyediakan kad jemputan. Adam pula mahu tahu aktiviti yang dibuat dahulu. Suku mengeluarkan jadual bergambar.",
+      "task": "Bantu Aina dan Adam menggunakan jadual untuk menyiapkan jemputan.",
+      "artPrompt": "Ilustrasi 3D realistik mesra kanak-kanak, Suku Penyu, Aina dan Adam konsisten, sekolah pesisir Sabah, komposisi 2:1, tiada teks terjana. Suku membuka jadual di sebuah meja pondok bersama Aina dan Adam, dengan benih dan satu kad jemputan kosong. Jadual, kalendar dan jam diterapkan sebagai rajah berasingan."
+    },
+    "teroka": [
+      {
+        "title": "Pilih hari yang betul",
+        "say": "Hari ini Jumaat. Pesta esok. Esok ialah hari selepas hari ini. Selepas Jumaat ialah Sabtu.",
+        "visual": {
+          "kind": "day-strip",
+          "days": [
+            "Khamis",
+            "Jumaat",
+            "Sabtu"
+          ],
+          "focus": [
+            "Jumaat",
+            "Sabtu"
+          ]
+        }
+      },
+      {
+        "title": "Baca waktu mula",
+        "say": "Jam mula ditunjukkan pada kad. Jarum panjang di 12, jarum pendek di 9. Pesta bermula pukul sembilan.",
+        "visual": {
+          "kind": "analog-clock",
+          "hour": 9,
+          "minute": 0,
+          "instructions": "Jam analog 12 angka. Jarum minit panjang; jarum jam pendek. Bagi 15 dan 30 minit, jarum pendek berada ¼ atau ½ perjalanan ke angka selepasnya. Tiada jawapan digital.",
+          "focus": [
+            "long-hand",
+            "short-hand"
+          ]
+        }
+      },
+      {
+        "title": "Lihat turutan aktiviti",
+        "say": "Mula-mula sediakan pasu. Kemudian tanam benih. Akhir sekali, siram. Kita tidak boleh menyiram benih sebelum menanamnya dalam cerita ini.",
+        "visual": {
+          "kind": "ordering-strip",
+          "items": [
+            "Sediakan pasu",
+            "Tanam benih",
+            "Siram"
+          ],
+          "focus": [
+            "Sediakan pasu",
+            "Tanam benih",
+            "Siram"
+          ]
+        }
+      },
+      {
+        "title": "Uji satu jadual baharu",
+        "say": "Pukul sembilan suku, Suku menunjukkan anak pokok kepada murid. Jarum panjang di 3. Jarum pendek baru melepasi 9.",
+        "visual": {
+          "kind": "analog-clock",
+          "hour": 9,
+          "minute": 15,
+          "instructions": "Jam analog 12 angka. Jarum minit panjang; jarum jam pendek. Bagi 15 dan 30 minit, jarum pendek berada ¼ atau ½ perjalanan ke angka selepasnya. Tiada jawapan digital.",
+          "focus": [
+            "long-hand",
+            "short-hand"
+          ]
+        }
+      }
+    ],
+    "cuba": [
+      {
+        "prompt": "Hari ini Selasa. Bengkel tanam benih esok. Sentuh hari yang patut ditulis.",
+        "items": [
+          "Isnin",
+          "Rabu",
+          "Selasa"
+        ],
+        "answer": "Rabu",
+        "hint": "Cari satu hari selepas Selasa.",
+        "feedback": "Betul. Esok ialah Rabu.",
+        "tapOrder": [
+          "Rabu"
+        ]
+      },
+      {
+        "prompt": "Adam sampai ketika jarum panjang di 6 dan jarum pendek di antara 10 dengan 11. Sentuh waktu ketika Adam sampai.",
+        "items": [
+          "pukul sebelas setengah",
+          "pukul sepuluh suku",
+          "pukul sepuluh setengah"
+        ],
+        "answer": "pukul sepuluh setengah",
+        "hint": "Jarum panjang di 6: setengah jam. Jarum pendek sudah melepasi 10.",
+        "feedback": "Adam sampai pukul sepuluh setengah.",
+        "tapOrder": [
+          "pukul sepuluh setengah"
+        ]
+      },
+      {
+        "prompt": "Sentuh gambar satu demi satu: sediakan pasu dahulu, tanam benih kemudian, siram akhir sekali.",
+        "items": [
+          "Tanam benih",
+          "Siram",
+          "Sediakan pasu"
+        ],
+        "answer": "Sediakan pasu → Tanam benih → Siram",
+        "hint": "Cari pasu kosong dahulu.",
+        "feedback": "Urutan itu betul. Kamu siap menyusun jadual.",
+        "tapOrder": [
+          "Sediakan pasu",
+          "Tanam benih",
+          "Siram"
+        ]
+      },
+      {
+        "prompt": "Aina tanam benih pada bulan April. Dia akan memeriksa anak pokok pada bulan berikutnya. Sentuh bulan yang sesuai.",
+        "items": [
+          "Mei",
+          "Mac",
+          "Jun"
+        ],
+        "answer": "Mei",
+        "hint": "Cari satu bulan selepas April.",
+        "feedback": "Bulan berikut selepas April ialah Mei.",
+        "tapOrder": [
+          "Mei"
+        ]
+      }
+    ],
+    "ingat": [
+      {
+        "front": "Apa makna esok dalam kad jemputan?",
+        "back": "Hari selepas hari ini."
+      },
+      {
+        "front": "Untuk baca waktu pada jam, mula dengan apa?",
+        "back": "Lihat jarum panjang. Kemudian lihat jarum pendek."
+      },
+      {
+        "front": "Apabila menyusun jadual, apakah tiga kata panduan?",
+        "back": "Mula-mula, kemudian dan akhir sekali."
+      },
+      {
+        "front": "Apa makna bulan berikutnya?",
+        "back": "Bulan yang datang selepas bulan yang disebut."
+      }
+    ],
+    "core": [
+      {
+        "ask": "Hari ini Jumaat. Pesta di pondok esok. Hari apa perlu ditulis pada kad jemputan?",
+        "choices": [
+          "Ahad",
+          "Sabtu",
+          "Khamis"
+        ],
+        "answer": "Sabtu",
+        "hint": "Esok datang selepas hari ini.",
+        "why": "Selepas Jumaat ialah Sabtu.",
+        "visual": {
+          "kind": "day-strip",
+          "days": [
+            "Khamis",
+            "Jumaat",
+            "?",
+            "Ahad"
+          ]
+        }
+      },
+      {
+        "ask": "Jam menunjukkan waktu pesta bermula. Pukul berapa pesta bermula?",
+        "choices": [
+          "Pukul sembilan",
+          "Pukul sembilan suku",
+          "Pukul sembilan setengah"
+        ],
+        "answer": "Pukul sembilan",
+        "hint": "Jarum panjang di 12, jadi lihat jarum pendek.",
+        "why": "Jarum pendek di 9 dan jarum panjang di 12: pukul sembilan.",
+        "visual": {
+          "kind": "analog-clock",
+          "hour": 9,
+          "minute": 0,
+          "instructions": "Jam analog 12 angka. Jarum minit panjang; jarum jam pendek. Bagi 15 dan 30 minit, jarum pendek berada ¼ atau ½ perjalanan ke angka selepasnya. Tiada jawapan digital."
+        }
+      },
+      {
+        "ask": "Mula-mula sediakan pasu. Kemudian tanam benih. Akhir sekali, siram. Apa yang perlu dilakukan sebelum menanam benih?",
+        "choices": [
+          "Siram",
+          "Simpan kad",
+          "Sediakan pasu"
+        ],
+        "answer": "Sediakan pasu",
+        "hint": "Cari gambar sebelum menanam benih.",
+        "why": "Sediakan pasu dahulu sebelum menanam.",
+        "visual": {
+          "kind": "ordering-strip",
+          "items": [
+            "Sediakan pasu",
+            "Tanam benih",
+            "Siram"
+          ]
+        }
+      },
+      {
+        "ask": "Adam melihat jam ini ketika demonstrasi anak pokok bermula. Apa patut ditulis pada kadnya?",
+        "choices": [
+          "pukul sembilan setengah",
+          "pukul sembilan suku",
+          "pukul sepuluh suku"
+        ],
+        "answer": "pukul sembilan suku",
+        "hint": "Jarum panjang di 3 dan jarum pendek baru melepasi 9.",
+        "why": "Demonstrasi bermula pada pukul sembilan suku.",
+        "visual": {
+          "kind": "analog-clock",
+          "hour": 9,
+          "minute": 15,
+          "instructions": "Jam analog 12 angka. Jarum minit panjang; jarum jam pendek. Bagi 15 dan 30 minit, jarum pendek berada ¼ atau ½ perjalanan ke angka selepasnya. Tiada jawapan digital."
+        }
+      },
+      {
+        "ask": "Aina menyiram pokok selepas makan tengah hari dan sebelum makan malam. Dalam cerita ini, waktu apa dia menyiram?",
+        "choices": [
+          "Petang",
+          "Pagi",
+          "Malam"
+        ],
+        "answer": "Petang",
+        "hint": "Ingat susunan pagi, tengah hari, petang, malam.",
+        "why": "Antara tengah hari dengan malam ialah petang.",
+        "visual": {
+          "kind": "ordering-strip",
+          "items": [
+            "Tengah hari",
+            "?",
+            "Malam"
+          ]
+        }
+      }
+    ],
+    "bonus": [
+      {
+        "ask": "Setiap Rabu ada Kelab Kebun. Hari ini Khamis. Hari apakah kelab berkumpul minggu ini?",
+        "choices": [
+          "Hari ini",
+          "Esok",
+          "Semalam"
+        ],
+        "answer": "Semalam",
+        "hint": "Bandingkan kedudukan Rabu dengan Khamis.",
+        "why": "Rabu ialah semalam apabila hari ini Khamis.",
+        "visual": {
+          "kind": "day-strip",
+          "days": [
+            "Rabu",
+            "Khamis",
+            "Jumaat"
+          ]
+        }
+      },
+      {
+        "ask": "Muka jam menunjukkan waktu Aina menyusun pasu. Pilih tulisan waktu yang tepat.",
+        "choices": [
+          "pukul sebelas setengah",
+          "pukul sebelas suku",
+          "pukul dua belas setengah"
+        ],
+        "answer": "pukul sebelas setengah",
+        "hint": "Jarum panjang di 6; jarum pendek telah melepasi 11.",
+        "why": "Pukul sebelas setengah ditulis pukul sebelas setengah.",
+        "visual": {
+          "kind": "analog-clock",
+          "hour": 11,
+          "minute": 30,
+          "instructions": "Jam analog 12 angka. Jarum minit panjang; jarum jam pendek. Bagi 15 dan 30 minit, jarum pendek berada ¼ atau ½ perjalanan ke angka selepasnya. Tiada jawapan digital."
+        }
+      },
+      {
+        "ask": "Adam menanam benih pada bulan Ogos. Dia melihat pokok pada bulan selepas Ogos. Bulan apa dia melihat pokok?",
+        "choices": [
+          "Oktober",
+          "September",
+          "Julai"
+        ],
+        "answer": "September",
+        "hint": "Lihat satu kad selepas Ogos.",
+        "why": "September ialah bulan selepas Ogos.",
+        "visual": {
+          "kind": "month-strip",
+          "months": [
+            "Julai",
+            "Ogos",
+            "?",
+            "Oktober"
+          ]
+        }
+      },
+      {
+        "ask": "Jadual aktiviti ialah daftar, tanam benih, siram. Aina sudah daftar tetapi belum buat aktiviti lain. Apa yang perlu dibuat sekarang?",
+        "choices": [
+          "Siram",
+          "Daftar sekali lagi",
+          "Tanam benih"
+        ],
+        "answer": "Tanam benih",
+        "hint": "Cari gambar selepas daftar.",
+        "why": "Tanam benih ialah langkah selepas daftar.",
+        "visual": {
+          "kind": "ordering-strip",
+          "items": [
+            "Daftar",
+            "Tanam benih",
+            "Siram"
+          ]
+        }
+      },
+      {
+        "ask": "Adam mahu hadir semasa demonstrasi. Ini jam daftar (kiri), demonstrasi (tengah) dan kemas (kanan). Pilih waktu demonstrasi.",
+        "choices": [
+          "pukul sembilan suku",
+          "pukul sembilan",
+          "pukul sembilan setengah"
+        ],
+        "answer": "pukul sembilan suku",
+        "hint": "Lihat jam tengah. Baca jarum panjang dan jarum pendek.",
+        "why": "Jam tengah menunjukkan pukul sembilan suku.",
+        "visual": {
+          "kind": "clock-comparison",
+          "clocks": [
+            {
+              "kind": "analog-clock",
+              "hour": 9,
+              "minute": 0,
+              "instructions": "Jam analog 12 angka. Jarum minit panjang; jarum jam pendek. Bagi 15 dan 30 minit, jarum pendek berada ¼ atau ½ perjalanan ke angka selepasnya. Tiada jawapan digital."
+            },
+            {
+              "kind": "analog-clock",
+              "hour": 9,
+              "minute": 15,
+              "instructions": "Jam analog 12 angka. Jarum minit panjang; jarum jam pendek. Bagi 15 dan 30 minit, jarum pendek berada ¼ atau ½ perjalanan ke angka selepasnya. Tiada jawapan digital."
+            },
+            {
+              "kind": "analog-clock",
+              "hour": 9,
+              "minute": 30,
+              "instructions": "Jam analog 12 angka. Jarum minit panjang; jarum jam pendek. Bagi 15 dan 30 minit, jarum pendek berada ¼ atau ½ perjalanan ke angka selepasnya. Tiada jawapan digital."
+            }
+          ],
+          "labels": [
+            "Daftar",
+            "Demonstrasi",
+            "Kemas"
+          ]
+        }
+      }
+    ],
+    "closing": {
+      "title": "Pesta Benih Bermula",
+      "text": "Tahniah, {nama}! Kamu membaca jam dan kalendar serta menyusun jadual. Aina dan Adam sudah sedia menyambut tetamu di pondok. Terima kasih!",
+      "skill": "Saya boleh menggunakan jam, kalendar dan jadual untuk menyelesaikan masalah harian.",
+      "artPrompt": "Ilustrasi 3D realistik mesra kanak-kanak, Suku Penyu, Aina dan Adam konsisten, sekolah pesisir Sabah, komposisi 2:1, tiada teks terjana. Meja pondok, kad jemputan yang sama kini disiapkan dan pokok kecil dipamerkan. Timpa label Sabtu dan waktu mula pukul 9; papan kecil ada tiga ikon sediakan pasu, tanam, siram mengikut urutan."
+    }
+  }
+]
