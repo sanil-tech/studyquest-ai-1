@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {WANG_MISSIONS,WANG_CUBA} from "../src/data/kssr/wangTahun1.mjs";
-import {WANG_CUBA_MONEY,WANG_CUBA_TOUCH,newWangTouch,stepWangTouch,wangTouchCue,wangTouchTotal,valueSen} from "../src/data/kssr/wangCubaTouch.mjs";
+import {WANG_CUBA_MONEY,WANG_CUBA_TOUCH,newWangTouch,stepWangTouch,wangTouchCue,wangTouchTotal,wangPaymentQuestion,valueSen} from "../src/data/kssr/wangCubaTouch.mjs";
 import {WANG_CUBA_SCRIPT,WANG_CUBA_AUDIO} from "../src/data/kssr/wangCubaTouchAudio.mjs";
 
 const piece=index=>({type:"piece",index});
@@ -121,9 +121,14 @@ test("a ringgit can substitute two 50 sen, and an overpayment can be undone",()=
  state=newWangTouch();
  for(const i of [2,0,1])state=stepWangTouch(pay,state,piece(i));
  assert.equal(state.notice,"wrongExchange");
+ assert.equal(assertCue(pay,state),"paymentTooMuch");
  assert.equal(wangTouchTotal(pay,state),80);
  state=stepWangTouch(pay,state,piece(2));
  assert.equal(state.done,true);assert.equal(wangTouchTotal(pay,state),70);
+ const question=wangPaymentQuestion(WANG_CUBA.selesaikan[1],pay,state);
+ assert.deepEqual(question.show,[["10 sen"],["50 sen","20 sen"]]);
+ assert.deepEqual(question.labels,["Dalam dompet","Wang dibayar"]);
+ assert.equal(question.answer,"10 sen");
 });
 test("student and teacher preview use distinct controls only for Cuba",()=>{
  for(const file of ["WangStudent","AdminWangPreview"]){

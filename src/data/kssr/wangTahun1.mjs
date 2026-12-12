@@ -158,7 +158,7 @@ export const WANG_CUBA=Object.fromEntries(WANG_MISSIONS.map(m=>[m.id,[
  catat("Aina dapat RM5 dan belanja RM1. Berapa yang boleh disimpan?","simpan",["RM3","RM4","RM5"],"RM4","Tolak satu ringgit daripada lima ringgit.","Catat RM4 di ruang Simpan.",{dapat:"RM5",belanja:"RM1"}),
  q("Wang Aina cukup untuk beli satu barang sahaja. Dia perlukan pensel untuk menulis. Dia juga mahu pelekat. Yang mana patut Aina beli dahulu?",[R(1)],["Pensel","Pelekat"],"Pensel","Pilih barang yang Aina perlukan untuk belajar.","Aina perlukan pensel untuk menulis. Pelekat boleh dibeli kemudian.")],
  "selesaikan":[
- {...q("Adam ada 80 sen. Dia bayar 70 sen. Berapa wang yang tinggal?",[S(50,20,10),S(50,20)],["10 sen","70 sen","80 sen"],"10 sen","Tolak 70 sen daripada 80 sen.","Baki Adam ialah 10 sen."),labels:["Wang yang ada","Wang dibayar"]},
+ {...q("Adam ada 80 sen. Dia bayar 70 sen. Berapa wang yang tinggal?",[S(50,20,10),S(50,20)],["10 sen","70 sen","80 sen"],"10 sen","Lihat syiling yang masih dalam dompet. Itulah baki Adam.","Syiling 10 sen masih dalam dompet. Itulah baki Adam."),labels:["Wang yang ada","Wang dibayar"]},
  {...q("Buku RM5 dan pemadam RM1. Adam ada RM5. Cukupkah wang Adam?",[R(5),R(5,1)],["Cukup","Tidak cukup"],"Tidak cukup","Kira harga dahulu, kemudian bandingkan dengan RM5.","Harga semuanya RM6. Adam hanya ada RM5."),labels:["Wang yang ada","Harga barang"]}]
  })[m.id]
 ]]));
