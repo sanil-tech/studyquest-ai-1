@@ -1,5 +1,10 @@
 // One displayed and spoken source for each pre-recorded Leda teaching cue.
 export const WANG_CUBA_SCRIPT=Object.freeze({
+ "savingsBalance": "Aina dapat lima ringgit dan belanja satu ringgit. Berapa baki Aina?",
+ "savingsBalanceWrong": "Cuba lagi. Tolak satu ringgit daripada lima ringgit untuk mencari wang yang tinggal.",
+ "savingsRecord": "Betul! Baki Aina empat ringgit. Aina mahu simpan semua baki itu. Sentuh ruang yang betul untuk mencatat wang yang dia simpan.",
+ "savingsFieldWrong": "Cuba lagi. Wang itu tidak diterima atau dibelanjakan sekarang. Aina mahu menyimpannya. Sentuh ruang Simpan.",
+ "savingsDone": "Betul! Empat ringgit dicatat di ruang Simpan. Baki ialah wang yang tinggal. Simpanan ialah wang yang Aina pilih untuk simpan.",
  "exchange100Note": "Betul! Dua syiling lima puluh sen sama nilai dengan satu ringgit. Syiling bertukar menjadi wang kertas, tetapi nilainya tetap sama. Jom cari cara lain dengan syiling dua puluh sen.",
  "exchange100Coins": "Betul! Dua syiling lima puluh sen sama nilai dengan lima syiling dua puluh sen. Bilangan syiling berubah, tetapi nilainya tetap sama. Jom bandingkan dua kumpulan syiling.",
  "target40": "Aina perlukan empat puluh sen. Pilih syiling satu demi satu. Untuk keluarkan syiling, sentuh syiling itu di dalam dulang.",
@@ -30,6 +35,11 @@ export const WANG_CUBA_SCRIPT=Object.freeze({
  "done": "Syabas! Sekarang jawab soalan."
 });
 export const WANG_CUBA_AUDIO=Object.freeze({
+ "savingsBalance": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/557b211916f2a46d2e32a1ed6d71676a_speech_d5b2633d.audio",
+ "savingsBalanceWrong": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b59b9d90709d6d095c34793fdbd3d55a_speech_68ca6396.audio",
+ "savingsRecord": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c9049349afb502f035f7a8bed2f00bf0_speech_46eb7e60.audio",
+ "savingsFieldWrong": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a125e70e1c2f2c21490745a5ef30b03e_speech_bcce62d4.audio",
+ "savingsDone": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b8821f0d75b155a539228997cf66b4ed_speech_40e99d8a.audio",
  "exchange100Note": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/221be75cd5ef276ff01c84ce3129c6b2_speech_23c92ea1.audio",
  "exchange100Coins": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0e6e891a6b6fa98775746c1781158ed0_speech_8d497749.audio",
  "target40": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/dde1df157685d35119e3c107fe899e7a_speech_db3786e4.audio",
