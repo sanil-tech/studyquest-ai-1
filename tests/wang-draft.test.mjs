@@ -176,3 +176,16 @@ test("Nota, kad dan dua babak setiap misi mempunyai rujukan yang tersedia",()=>{
  }
  assert.deepEqual([notes,cards,scenes],[19,23,10]);
 });
+test("Tiga Kad Ingat tukaran asingkan dua kumpulan yang benar-benar sama nilai",()=>{
+ const [a,b,c,d]=m.find(x=>x.id==="tukar-wang").cards.map(x=>x[3]);
+ assert.deepEqual(a.equal,[["20 sen"],["10 sen","10 sen"]]);
+ assert.deepEqual(b.equal,[["RM10"],["RM5","RM5"]]);
+ assert.deepEqual(c.equal,[["10 sen"],["5 sen","5 sen"]]);
+ for(const {equal:[left,right]} of [a,b,c])assert.equal(amount(left),amount(right));
+ assert.equal(d.equal,undefined);
+ const eq=readFileSync("src/components/wang/WangEquality.jsx","utf8");
+ assert.match(eq,/>=<\/span>/);
+ assert.match(eq,/sama nilai/);
+ assert.match(eq,/side\(before.*Sebelum tukar/);
+ assert.match(eq,/side\(after.*Selepas tukar/);
+});
