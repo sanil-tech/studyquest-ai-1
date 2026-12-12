@@ -4,15 +4,17 @@ import {RotateCcw} from "lucide-react";
 import WangVisual from "./WangVisual";
 import {WangNarration} from "./WangNarration";
 import WangEquality from "./WangEquality";
+import WangLedger from "./WangLedger";
 export function WangCardFace({card,flipped=false}){
  const [title,back,values,visual]=card;
  if(!flipped)return <>
   <span className="block text-xl font-black">{title}</span>
+  {visual?.ledgerFront&&<WangLedger {...visual.ledgerFront} card/>}
   {visual?.promptGroups&&<WangVisual groups={visual.promptGroups} labels={visual.promptLabels ?? visual.labels}/>}
  </>;
  return <>
   <span className="block text-xl font-black">Ingat!</span>
-  <span className="my-2 block">{visual?.equal ? <WangEquality groups={visual.equal}/> : <WangVisual groups={visual?.groups||[values]} labels={visual?.labels}/>}</span>
+  <span className="my-2 block">{visual?.ledgerBack ? <WangLedger {...visual.ledgerBack} card/> : visual?.equal ? <WangEquality groups={visual.equal}/> : <WangVisual groups={visual?.groups||[values]} labels={visual?.labels}/>}</span>
   <span className="block text-lg font-bold">{back}</span>
  </>;
 }
