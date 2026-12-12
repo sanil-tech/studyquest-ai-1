@@ -1,0 +1,84 @@
+import React,{useRef,useState} from "react";
+import StudyQuestPreviewTrail from "@/components/StudyQuestPreviewTrail";
+import DragAndDropWidget from "@/components/widgets/DragAndDropWidget";
+import {WangVoice,WangNarration} from "@/components/wang/WangNarration";
+import {WANG_BUTTON,WANG_PRIMARY} from "@/components/wang/wangButtons.mjs";
+import {splitReviewedQuiz,advanceReviewedStop} from "@/lib/reviewedStudioJourney.mjs";
+
+const periods=["Pagi","Tengah hari","Petang","Malam"];
+const card="mx-auto max-w-2xl rounded-2xl border border-emerald-200 bg-white p-4 text-center sm:p-6 space-y-4";
+const title="text-xl font-black text-emerald-950 sm:text-2xl";
+
+export default function ReviewedStudioJourney({lesson,onFinish,onMap,preview}){
+ const parts=Object.fromEntries(lesson.blocks.map(b=>[b.block_type,b.content]));
+ const story=parts.STORY_HOOK, media=story.suku_journey, practice=parts.INTERACTIVE_PRACTICE;
+ const recap=parts.KEY_TAKEAWAY.flashcards, wrap=parts.MISSION_COMPLETE;
+ const {core,bonus}=splitReviewedQuiz(parts.KNOWLEDGE_CHECK.questions);
+ const [voice,setVoice]=useState(true),[trail,setTrail]=useState({stop:0,furthest:0,done:false}),[look,setLook]=useState(0),[seen,setSeen]=useState([]);
+ const [shown,setShown]=useState(false),[memory,setMemory]=useState(0),[remembered,setRemembered]=useState([]),[placed,setPlaced]=useState(false);
+ const [page,setPage]=useState("core"),[qIndex,setQIndex]=useState(0),[answer,setAnswer]=useState(null),[attempt,setAttempt]=useState(0);
+ const [firstTry,setFirstTry]=useState(0),[mistake,setMistake]=useState(false),[saving,setSaving]=useState(false),[error,setError]=useState("");
+ const busy=useRef(false),saved=useRef(false);
+ const go=()=>setTrail(t=>advanceReviewedStop(t));
+ const select=(index)=>{if(page==="core"&&!trail.done)setTrail(t=>({...t,stop:Math.min(t.furthest,index)}))};
+ const entries=page==="bonus"?bonus:core, entry=entries[qIndex];
+ const q=entry?.question, bankIndex=entry?.index;
+ const right=q&&answer===q.correct_index;
+ const phase=trail.stop;
+ const last=entries.length-1;
+ const deck=practice.seed_data.targets.map(t=>practice.seed_data.items.find(i=>i.category===t.category));
+ const clip=page==="bonus-intro"?"bonus-intro":page==="bonus-done"?"bonus-done":trail.done&&page!=="bonus"?"closing":phase===0?"opening":phase===1?"teroka-"+look:phase===2?"cuba":phase===3?(shown?"ingat-"+memory:"ingat"):!q?null:answer===null?"soalan-"+bankIndex:right?"betul-"+bankIndex:"retry";
+ function choose(i){
+  if(right||!q)return;
+  if(i===q.correct_index){if(!mistake&&page==="core")setFirstTry(x=>x+1);}
+  else setMistake(true);
+  setAnswer(i);setAttempt(x=>x+1);
+ }
+ function resetQuiz(next){setPage(next);setQIndex(0);setAnswer(null);setMistake(false);setError("");}
+ async function nextQuestion(){
+  if(!right||busy.current)return;
+  if(qIndex<last){setQIndex(x=>x+1);setAnswer(null);setMistake(false);return;}
+  if(page==="bonus"){setPage("bonus-done");return;}
+  busy.current=true;setSaving(true);setError("");
+  try{
+   if(!saved.current){await onFinish?.({score:Math.round(firstTry/core.length*100),completedCount:8,totalBlocks:8,totalXp:0,totalCoins:0});saved.current=true;}
+   setTrail(t=>advanceReviewedStop(t,{coreSolved:true}));
+  }catch{setError("Kemajuan belum dapat disimpan. Cuba tekan Selesai semula.");}
+  finally{busy.current=false;setSaving(false);}
+ }
+ function reveal(){if(!shown)setRemembered(a=>[...new Set([...a,memory])]);setShown(x=>!x);}
+ return <WangVoice.Provider value={{enabled:voice,mission:"studio",clips:{}}}>
+  <section className="mx-auto max-w-2xl space-y-4" aria-label="Pengembaraan Suku">
+  <header className="flex flex-wrap items-center justify-center gap-3"><h2 className={title}>{lesson.meta?.title||"Kenali Waktu"}</h2>
+   <button type="button" aria-pressed={voice} className={WANG_BUTTON} onClick={()=>setVoice(x=>!x)}>Suara Suku: {voice?"Hidup":"Mati"}</button></header>
+  {page==="core"&&<StudyQuestPreviewTrail stage={phase} furthest={trail.furthest} done={trail.done} onSelect={select}/>}
+  <article className={card}>
+  {clip&&<WangNarration key={clip+":"+attempt} slot={clip} clipUrl={media.clips[clip]} waitForArt={clip==="opening"||clip==="closing"}/>}
+  {page==="bonus-intro"?<><h3 className={title}>Latihan Bonus</h3><p>Lima soalan bonus tentang urutan waktu.</p><button className={WANG_PRIMARY} onClick={()=>resetQuiz("bonus")}>Mula Bonus</button></>:
+   page==="bonus-done"?<><h3 className={title}>Syabas! Bonus selesai.</h3><button className={WANG_PRIMARY} onClick={()=>setPage("core")}>Kembali ke Misi Berjaya</button></>:
+   trail.done&&page==="core"?<><h3 className={title}>Misi Berjaya!</h3><img data-story-panel src={media.closingArt} alt="Suku dan Kawan Ketam dengan jadual yang sudah tersusun" className="mx-auto w-full rounded-xl"/><p>{wrap.celebration_message}</p>
+    <div className="flex flex-wrap justify-center gap-2"><button className={WANG_PRIMARY} onClick={()=>resetQuiz("bonus-intro")}>Cuba Bonus</button>
+    {!preview&&onMap&&<button className={WANG_BUTTON} onClick={onMap}>Kembali ke Peta</button>}</div></>:
+   phase===0?<><h3 className={title}>Misi: Susun jadual Suku</h3><img data-story-panel src={story.image_url} alt="Suku dan Kawan Ketam menjumpai kad jadual bercampur di pantai" className="mx-auto w-full rounded-xl"/>
+    <p>{story.story_text}</p><p>{story.help_continuation}</p><p>{story.mascot_dialogue}</p>
+    <button className={WANG_PRIMARY} onClick={go}>Mulakan Pengembaraan</button></>:
+   phase===1?<><h3 className={title}>{periods[look]}</h3><img src={deck[look].image_url} alt={deck[look].label} className="mx-auto w-full max-w-sm rounded-xl"/>
+    <p>{media.explore[look]}</p><p className="text-sm font-semibold">Waktu {look+1} daripada 4</p>
+    <div className="flex flex-wrap justify-center gap-2">
+    <button className={WANG_BUTTON} disabled={look===0} onClick={()=>setLook(i=>i-1)}>Sebelumnya</button>
+    {look<3?<button className={WANG_PRIMARY} onClick={()=>{setSeen(a=>[...new Set([...a,look])]);setLook(i=>i+1)}}>Waktu seterusnya</button>:
+    <button className={WANG_PRIMARY} disabled={seen.length<3} onClick={go}>Pergi ke Cuba</button>}</div></>:
+   phase===2?<><h3 className={title}>Cuba susun kad</h3><DragAndDropWidget payload={practice.seed_data} instruction={practice.instruction} onComplete={()=>setPlaced(true)}/>
+    <button className={WANG_PRIMARY} disabled={!placed} onClick={go}>Pergi ke Ingat</button></>:
+   phase===3?<><h3 className={title}>Kad Ingat {memory+1} / {recap.length}</h3>
+    <button className={WANG_BUTTON+" min-h-24 w-full flex-col"} aria-pressed={shown} onClick={reveal}><span>{recap[memory].term}</span>{shown?<span>{recap[memory].definition}</span>:<span>Sentuh kad untuk lihat jawapan</span>}</button>
+    {memory<recap.length-1?<button className={WANG_PRIMARY} disabled={!remembered.includes(memory)} onClick={()=>{setMemory(i=>i+1);setShown(false)}}>Kad seterusnya</button>:
+    <button className={WANG_PRIMARY} disabled={remembered.length!==recap.length} onClick={go}>Pergi ke Pengukuhan</button>}</>:
+   q?<><h3 className={title}>{page==="bonus"?"Bonus":"Pengukuhan"} · Soalan {qIndex+1} / {entries.length}</h3>
+     <p className="font-bold">{q.stem}</p>{q.custom_image_url&&<img className="mx-auto w-full max-w-xs rounded-xl" src={q.custom_image_url} alt="Rajah berdasarkan petunjuk dalam soalan"/>}
+     <div className="grid gap-2 sm:grid-cols-2">{q.options.map((v,i)=><button className={WANG_BUTTON+" w-full"} key={v} aria-pressed={answer===i} disabled={right} onClick={()=>choose(i)}>{v}</button>)}</div>
+     <p role="status" className="min-h-8">{answer===null?"Sentuh satu jawapan.":right?"Betul! "+q.explanation:"Cuba lagi. Lihat gambar atau baca petunjuk dalam soalan. Kamu boleh cuba lagi."}</p>
+     {error&&<p role="alert">{error}</p>}<button className={WANG_PRIMARY} disabled={!right||saving} onClick={nextQuestion}>{saving?"Sedang menyimpan…":qIndex<last?"Soalan seterusnya":page==="bonus"?"Selesai Bonus":"Selesai"}</button></>:null}
+  </article>
+  </section></WangVoice.Provider>;
+}
