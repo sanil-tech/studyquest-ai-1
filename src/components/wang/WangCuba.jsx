@@ -36,9 +36,9 @@ function LedgerBoard({spec,state,dispatch,cue}){
  return <div className={well}>
   <h3 className="mb-2 font-bold">Buku catatan Aina</h3>
   <div className="grid grid-cols-3 gap-3" data-suku-actions={!state.done?cue:undefined}>
-  {WANG_LEDGER_FIELDS.map(field=><button key={field} className={WANG_BUTTON+" flex-col px-1"} type="button" disabled={state.done}
+  {WANG_LEDGER_FIELDS.map(field=><button key={field} className={WANG_BUTTON+" flex-col sm:px-2"} type="button" aria-pressed={state.picked===field} disabled={state.done}
     onClick={()=>dispatch({type:"field",value:field})}>
-    <span>{label[field]}</span><span className="font-bold">{spec.entries[field]||"—"}</span>
+    <span>{label[field]}</span><span className="font-bold">{spec.entries[field]||"—"}</span>{state.picked===field&&<Check size={17} aria-hidden="true"/>}
   </button>)}
   </div></div>;
 }

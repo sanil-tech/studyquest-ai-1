@@ -30,7 +30,7 @@ export function stepWangTouch(spec,state,action){
  if(!spec||state.done||!action)return state;
  if(spec.kind==="ledger"){
   if(action.type!=="field"||!WANG_LEDGER_FIELDS.includes(action.value))return state;
-  return action.value===spec.field?{...state,notice:null,done:true}:{...state,notice:"wrongLedger"};
+  return action.value===spec.field?{...state,picked:action.value,notice:null,done:true}:{...state,notice:"wrongLedger"};
  }
  if(spec.kind==="sort"&&action.type==="category"){
   if(state.picked===null||!["duit","kertas"].includes(action.value))return state;
