@@ -146,3 +146,23 @@ test("Pengukuhan Catat Wang: tiga ruangan sebenar, jawapan Belanja dan audio sep
  assert.equal(WANG_ANSWER_PLAN.find(x=>x.id===prefix+"-choice-2").text,"Simpan.");
  for(const slot of ["stem","choice-0","choice-1","choice-2"])assert.ok(WANG_ANSWER_AUDIO[prefix+"-"+slot],slot);
 });
+
+test("sapaan Wang mengambil nama murid yang sepadan, bukan nama penjaga",async()=>{
+ const {resolveWangNickname,wangSceneCopy}=await import("../src/lib/wangMissionCopy.mjs");
+ const studentId="murid", user={id:"penjaga",app_role:"parent",nickname:"Penjaga"};
+ const child={id:studentId,name:"Nisa"};
+ assert.equal(resolveWangNickname({user,child,studentId,studentProfile:user}),"Nisa");
+ assert.equal(resolveWangNickname({user,child,studentId,studentProfile:{id:studentId,nickname:"Nisa Baru"}}),"Nisa Baru");
+ assert.equal(resolveWangNickname({user,studentId,child:{id:"lain",name:"Salah"}}),"");
+ assert.equal(resolveWangNickname({user:{id:studentId,app_role:"student",nickname:"Nisa"},studentId}),"Nisa");
+ for(const m of WANG_MISSIONS){
+  const start=wangSceneCopy(m," Nisa ",false),end=wangSceneCopy(m,"Nisa",true);
+  assert.equal(start.title,"Hai, Nisa! Apa khabar?");
+  assert.match(start.focus,/^Nisa, /);
+  assert.doesNotMatch(start.focus,/jom jom/i);
+  assert.equal(end.title,"Syabas, Nisa!");
+  assert.equal(end.focus,m.skill);
+  assert.equal(wangSceneCopy(m,"",false).focus,m.challenge);
+  assert.equal(wangSceneCopy(m,"",true).title,"Syabas!");
+ }
+});

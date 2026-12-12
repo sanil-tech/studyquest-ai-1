@@ -5,6 +5,7 @@ import {useStudentData} from "@/hooks/useStudentData";
 import {useAuth} from "@/lib/AuthContext";
 import {useViewMode} from "@/lib/ViewModeContext";
 import {getChildSessionToken,setChildSessionToken} from "@/lib/childSessionToken";
+import {resolveWangNickname} from "@/lib/wangMissionCopy.mjs";
 import {requestPortalChildSession} from "@/lib/portalChildSession.mjs";
 import {WANG_MISSIONS,WANG_CUBA} from "@/data/kssr/wangTahun1.mjs";
 import {WANG_LEDA_PLAN} from "@/data/kssr/wangLedaPlan.mjs";
@@ -123,7 +124,7 @@ export default function WangStudent(){
  const child=user?.app_role==="parent"&&isChildMode&&selectedChildProfile?.id===d.studentId?selectedChildProfile:null;
  if(d.loading)return <p role="status">Memuatkan pengembaraan…</p>;
  if(!WANG_AUDIO_READY||!d.studentId||(!child&&user?.app_role!=="student"))return <main><h1>Bab 4: Wang</h1><p>Pengembaraan ini belum tersedia untuk profil ini.</p><Link to={mapPath}>Kembali ke Peta Pengembaraan</Link></main>;
- return <WangLessons key={d.studentId} studentId={d.studentId} child={child} nickname={(child||d.studentUser)?.nickname||""}/>;
+ return <WangLessons key={d.studentId} studentId={d.studentId} child={child} nickname={resolveWangNickname({user,studentId:d.studentId,studentProfile:d.studentUser,child})}/>;
 }
 function WangLessons({studentId,child,nickname}){
  const [params,setParams]=useSearchParams();

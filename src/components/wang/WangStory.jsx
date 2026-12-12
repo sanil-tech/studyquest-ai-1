@@ -6,6 +6,7 @@ import tukarPair from "@/assets/images/tukar-wang-babak-pasang.webp";
 import catatPair from "@/assets/images/catat-wang-babak-pasang.webp";
 import selesaiPair from "@/assets/images/selesaikan-babak-pasang.webp";
 import WangVisual from "./WangVisual";
+import {wangSceneCopy} from "@/lib/wangMissionCopy.mjs";
 
 const pairs={
  "nilai-wang":{src:nilaiPair,ratio:"2 / 1",alt:["Aina memegang pemadam biru. Adam memegang buku nota kuning.","Aina dan Adam sudah menyediakan wang untuk barang masing-masing."]},
@@ -33,6 +34,7 @@ export default function WangStory({lesson,ending=false,name=""}){
  const art=pair?.src||(useClosingArt?closingBookshop:useShopArt?shop:null);
  const alt=pair?.alt[Number(ending)]||(useClosingArt?"Aina dan mak cik tersenyum selepas mengasingkan wang di kedai buku.":"Aina dan mak cik di kaunter kedai buku sekolah");
  const money=storyMoney(lesson,ending);
+ const words=wangSceneCopy(lesson,name,ending);
  return <section className="mx-auto max-w-3xl space-y-3">
   <p className="text-xs font-black uppercase tracking-widest text-emerald-700">{ending?"Misi Berjaya":"Misi"} · {lesson.scene}</p>
   <div className="overflow-hidden rounded-2xl border border-emerald-800/20 bg-emerald-50/60">
@@ -44,9 +46,9 @@ export default function WangStory({lesson,ending=false,name=""}){
        data-story-panel={ending?"closing":"opening"}/>}
     </div>}
     <div className="space-y-2 p-3 sm:p-4">
-     <h2 className="text-xl font-black text-emerald-950">{ending?(name?"Syabas, "+name+"!":"Syabas!"):(name?"Hai, "+name+"! Apa khabar?":"Hai! Apa khabar?")}</h2>
-     <p className="text-base leading-relaxed">{ending?lesson.result:lesson.story}</p>
-     <p className="rounded-xl bg-emerald-100 p-3 text-base font-bold text-emerald-950">{ending?lesson.skill:lesson.challenge}</p>
+     <h2 className="break-words text-xl font-black text-emerald-950">{words.title}</h2>
+     <p className="text-base leading-relaxed">{words.story}</p>
+     <p className="break-words rounded-xl bg-emerald-100 p-3 text-base font-bold text-emerald-950">{ending&&<strong className="mb-1 block text-sm">Hari ini kamu belajar</strong>}{words.focus}</p>
     </div>
    </div>
    <div className="border-t border-emerald-800/20 px-3 pb-2 pt-3 sm:px-4">
