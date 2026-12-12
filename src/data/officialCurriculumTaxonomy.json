@@ -435,6 +435,12 @@
                     "sk_title": "Hari dan Bulan",
                     "sp_code": "5.1.1",
                     "title": "Menyatakan waktu dalam sehari (pagi, tengah hari, petang, malam)"
+                  },
+                  {
+                    "sk_code": "5.1",
+                    "sk_title": "Hari dan Bulan",
+                    "sp_code": "5.1.2",
+                    "title": "Menyatakan urutan peristiwa dalam sehari"
                   }
                 ]
               },

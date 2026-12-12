@@ -202,6 +202,7 @@ export default function DragAndDropWidget({
                     : "bg-white border-[#D9D3C3] text-[#14261D] hover:border-[#0F5132] hover:bg-[#F4F8F5] shadow-sm cursor-grab active:cursor-grabbing"
                 }`}
               >
+                {item.image_url && <img src={item.image_url} alt="" className="h-11 w-16 rounded object-cover"/>}
                 <span>{item.label}</span>
                 {isPlaced && <CheckCircle2 className="w-4 h-4 text-[#0F5132]" />}
               </button>

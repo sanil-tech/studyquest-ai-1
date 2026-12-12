@@ -14,6 +14,7 @@ import imgKelasJamBentuk from "@/assets/images/story_t5_kelas_jam_bentuk_1796045
 import { MATEMATIK_TAHUN1_EXTRA_QUIZ_BANK } from "./matematikTahun1QuizBank";
 import { MATEMATIK_TAHUN1_POSTERS } from "./matematikTahun1Posters";
 import { getSPDetail } from "@/services/dskpRegistry";
+import { KENALI_WAKTU_DRAFT } from "./kenaliWaktuDraft.mjs";
 
 function buildKssrLesson({
   id,
@@ -1249,8 +1250,9 @@ export const KSSR_MATEMATIK_TAHUN_1_LESSONS = [
   }),
 
   // ===========================================================================
-  // TOPIK 5: MASA DAN WAKTU — HARI, BULAN & MUKA JAM (SP 5.1.1 & 5.2.1–5.2.2)
+  // TOPIK 5: MASA DAN WAKTU — HARI, BULAN & MUKA JAM
   // ===========================================================================
+  buildKssrLesson(KENALI_WAKTU_DRAFT),
   buildKssrLesson({
     id: "kssr-m1-t5-sp522",
     topicNumber: 5,
