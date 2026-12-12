@@ -1,0 +1,23 @@
+# Audit Studio Kandungan: penjana nota dan suara Leda
+12 Disember 2026 · Semakan kod dan paparan Studio · Tiada penjanaan baharu atau penerbitan
+
+Rujukan keperluan: [Panduan penjanaan nota StudyQuest](panduan-penjanaan-nota.md).
+
+## Kekalkan
+Pustaka KSSR, pilihan tahun, topik, subtopik dan SP; editor nota & kuiz; blok CPA (konkrit, gambar, abstrak); contoh; latihan; kad imbas; pratonton murid. Lapan blok dalaman boleh dikekalkan. Lima hentian Jejak Suku ialah susunan **paparan murid**, bukan bilangan blok pangkalan data. Tidak perlu bina Studio atau templat halaman berasingan untuk setiap bab.
+
+## Perbandingan dengan panduan
+| Aspek | Laluan Studio sekarang | Perubahan yang dicadangkan |
+| --- | --- | --- |
+| Draf dan status | Butang Simpan Draf pada editor generik mengemas kini cache sesi. Penanda “Sedia Ada” mengambil kira modul kurasi dan cache janaan; “Terbit” juga ditanda dalam sesi. Ia tidak semestinya menunjukkan aset atau versi sebenar yang digunakan murid. Kenali Sifar sudah mempunyai laluan simpan dan buka semula khusus. | Simpan versi draf dan semakan pada pelayan mengikut tahun, bab dan ID misi; bukan SP sahaja. Asingkan status Kurasi, Draf, Lulus Semakan, Audio Lengkap dan Live, serta baca semula versi daripada pelayan apabila membuka Studio. |
+| Penjana dan ketepatan | Penjana generik mengisi rangka lapan blok daripada pelayan janaan teks atau laluan sandaran Base44. Prompt meminta 10 soalan, tetapi jumlah dalam prompt bukan jaminan; ujian terdahulu pernah menerima dua. Penggabung generik boleh menggantikan indeks jawapan tidak sah dengan indeks 0. Kenali Sifar sudah menyemak bank mentah dan boleh menjana semula bank itu sahaja. | Kembangkan semakan skema di pelayan sebelum normalisasi; tolak jawapan/rajah yang tak sepadan. Guna draf berstruktur dan baiki blok yang gagal sahaja. Semak judul, babak, interaksi dan arahan dalam pratonton, bukan sekadar kira blok. |
+| Pengukuhan/PBD | Editor mengumpulkan “Kuiz & Rumusan”, menawarkan sasaran TP; penjana generik menyebut soalan PBD. | Untuk misi biasa, asingkan 5 soalan teras + 5 bonus daripada set bukti PBD. Simpan TP sebagai rujukan guru; jangan automatik mengisytiharkan TP. PBD akhir ialah aliran berasingan. |
+| Suara | Butang terbit generik menyediakan Cikgu Aisyah/Hakim dan mencuba menjana suara ketika menerbitkan. Ia boleh menerbitkan tanpa klip prajana jika pelayan suara tidak tersedia. Pecahan menggunakan 166 slot rakaman Leda yang sudah dipadankan dengan skrip tetap melalui integrasi Base44. Paparan murid memainkan fail sedia ada. | Jadikan **Leda · Bahasa Melayu Malaysia (Base44)** sebagai laluan audio Jejak Suku. Selepas skrip diluluskan, jana klip berkelompok pada pelayan untuk draf itu sahaja. Manifest mengikat ID versi+misi+slot kepada teks sebenar, suara dan bahasa. Guna semula fail bagi skrip yang benar-benar sama; jana semula slot yang berubah sahaja. Jangan hantar nama/data murid dan jangan beralih kepada Cikgu Aisyah/Hakim secara senyap. |
+| Susunan Jejak Suku | Pratonton generik tidak semestinya sama dengan aliran Jejak Suku yang dipasang khusus untuk bab yang sudah diuji. | Pratonton murid mesti menggunakan kandungan dan urutan yang akan disampaikan oleh versi terbitan: Misi → Teroka → Cuba → Ingat → Pengukuhan → Misi Berjaya. Uji masa suara dengan rajah/demo dan sambutan selepas penutup, serta laluan senyap. |
+| Penerbitan | Laluan umum menghantar force_publish: true. Penerbit masih mempunyai pengesahan khusus bagi modul tertentu, tetapi penerbitan generik boleh melepasi tapisan umum kesiapan. | Guna urutan Simpan Draf → Semak Kandungan → Jana dan Semak Leda → Uji Pratonton Murid → Terbit. Untuk aliran standard baharu, pelayan menolak penerbitan jika tapisan belum lengkap; sahkan versi yang sama dari Peta murid selepas terbit. Jangan padam atau alih versi lama sekiranya percubaan gagal. |
+
+## Rintis sebelum meluaskan penggunaan
+Mulakan **Kenali Wang** dalam Test Data. Guna draf Wang yang sedia ada sebagai rujukan, bukan menimpa semua draf. Lulus hanya jika: draf dibuka semula selepas muat semula, 5 teras dan 5 bonus berbeza serta sah, teks/rajah tepat, klip Leda ms-MY terikat pada versi selepas diluluskan, dan pratonton menggunakan draf yang sama. Uji satu babak suara/rajah, satu maklum balas, dan penutup dengan audio hidup/mati. Selepas lulus baru cuba Nilai Wang dan subtopik lain.
+
+## Titik kod yang disemak
+AdminContentStudio, InteractiveLessonEditor, aiContentFiller, lessonAudioPublisher, saveGeneratedLesson, publishLessonVersion, serta fungsi preparePecahanLedaDraft dalam cabang Pecahan dan pembaca klip statik PecahanStudent. Audit ini bukan ujian baharu panggilan penjana AI atau audio.
