@@ -6,6 +6,7 @@ import {PADANAN_AUDIO as AUDIO} from "@/data/kssr/padananPilotAudio.mjs";
 import {PADANAN_CORE,PADANAN_BONUS} from "@/data/kssr/padananPilotQuiz.mjs";
 import {PADANAN_LATIHAN,mulaPadanan,padananSelesai,sentuhObjek,beriPetunjuk} from "@/lib/padananSatuSatu.mjs";
 import kebun from "@/assets/images/story_t1_kebun_rambutan_1796045542756.jpg";
+import {sukuActionCue} from "@/lib/sukuActionCue.mjs";
 import "./padananPilot.css";
 import "@/components/lesson/suku-next-cue.css";
 
@@ -41,14 +42,14 @@ function Voice({cue,enabled,onClock,onEnd,onStart,audioRef}) {
 function Rambutan({kind="fruit"}) {
   return <span className={kind==="cap"?"pd-cap":"pd-rambutan"} aria-hidden="true">{kind!=="cap"&&<i />}</span>;
 }
-function Board({model,pairs=[],pick=null,onPick,highlight,showLeft=false,kind="fruit",wideRow=null,labels=["Bakul Aina","Bakul Adam"]}){
+function Board({model,pairs=[],pick=null,onPick,highlight,showLeft=false,kind="fruit",wideRow=null,cueRow,actionCue,labels=["Bakul Aina","Bakul Adam"]}){
   const boardId=useId();
   const total=Math.max(model.atas,model.bawah);
   function row(baris) {
     const label=labels[baris==="atas"?0:1];
     return <div className="pd-row" data-row={baris} data-wide={baris===wideRow} role="group" aria-label={label}>
       <p>{label}</p>
-      <div className="pd-fruits" style={{"--cells":total}}>
+      <div className="pd-fruits" data-suku-actions={onPick&&baris===cueRow?actionCue:undefined} style={{"--cells":total}}>
         {Array.from({length:model[baris]},(_,i)=>{
           const matched=pairs.findIndex(p=>p[baris]===i);
           const selected=baris==="atas"&&pick===i;
@@ -114,7 +115,7 @@ export function PadananPilot({onRestart,learningStage,onLearningStageChange,soun
     stage===2?practiceCue:
     stage===3?(flipped?"jawab-"+flash.key:"kad-"+flash.key):stage===4?(quizPart==="offer"?"quiz-pilih-bonus":correct?quiz.feedback:answer?"quiz-cuba":questionCue):"tamat";
   const voiceKey=stage+":"+quizPart+":"+question+":"+cue;
-  const nextCue=!enabled?"quiet":heard===voiceKey?"ready":undefined;
+  const nextCue=sukuActionCue({key:voiceKey,endedKey:heard,enabled,hasAudio:Boolean(AUDIO[cue])});
   function go(n){
     setHelpVoice(false);setHint(null);
     if(embedded)onLearningStageChange(n);else setStage(n);
@@ -176,20 +177,20 @@ export function PadananPilot({onRestart,learningStage,onLearningStageChange,soun
         <p>{demo==="main"?COPY[DEMO_CUES[demoBeat]]:COPY[demo]}</p>
         <Board model={TEACH} pairs={makePairs(demoComplete)} highlight={demoHint} showLeft={demo==="jelas"}/>
         {demo==="main"&&<button className="pd-action pd-alt" type="button" onClick={()=>{setClock(1);setDemo("tanya");}}>Lihat semua pasangan <ArrowRight size={20} aria-hidden="true"/></button>}
-        {demo==="tanya"&&<button type="button" className="pd-action" onClick={()=>setDemo("jelas")}><Hand size={19} aria-hidden="true"/> Tunjuk buah yang tinggal</button>}
+        {demo==="tanya"&&<button type="button" className="pd-action" data-suku-next={nextCue} onClick={()=>setDemo("jelas")}><Hand size={19} aria-hidden="true"/> Tunjuk buah yang tinggal</button>}
         {demo==="jelas"&&<Next onClick={()=>go(2)}>Cuba sendiri</Next>}
       </>}
       {stage===2&&<>
         <h2>{independent?"Cuba sendiri":"Cuba bersama Suku"} · {trial+1}/{PADANAN_LATIHAN.length}</h2>
         <p>{COPY[practiceCue]}</p>
-        <Board model={model} pairs={pairs.pasangan} pick={pairs.dipilih} onPick={select} highlight={nextVisualCue} showLeft={ready} labels={["Baris atas","Baris bawah"]}/>
+        <Board model={model} pairs={pairs.pasangan} pick={pairs.dipilih} onPick={select} actionCue={independent&&!helpVoice?undefined:nextCue} cueRow={pairs.dipilih===null?"atas":"bawah"} highlight={nextVisualCue} showLeft={ready} labels={["Baris atas","Baris bawah"]}/>
         <div className="pd-feedback" role="status">{pairs.pesan?"Mula dengan rambutan di baris atas.":pairs.pasangan.length>0?pairs.pasangan.length+" pasangan":""}</div>
         {!ready&&<button type="button" className="pd-action pd-alt" onClick={()=>{setHint(beriPetunjuk(pairs,model));setHelpVoice(true);if(cue===(pairs.dipilih===null?"cuba-atas":"cuba-bawah"))playAgain();}}><HelpCircle size={20} aria-hidden="true"/> Bantu saya</button>}
         {ready&&<Next onClick={()=>{if(!independent){setTrial(i=>i+1);setPairs(mulaPadanan());setHint(null);setHelpVoice(false);}else go(3);}}>{independent?"Kad Ingat":trial===0?"Cuba lagi":"Cuba sendiri"}</Next>}
       </>}
       {stage===3&&<>
         <h2>Kad Ingat · {recall+1}/3</h2>
-        <button type="button" className="pd-flip" data-flipped={flipped} aria-pressed={flipped} onClick={()=>setFlipped(v=>!v)}
+        <button type="button" className="pd-flip" data-suku-next={!flipped?nextCue:undefined} data-flipped={flipped} aria-pressed={flipped} onClick={()=>setFlipped(v=>!v)}
           aria-label={flipped?flash.title+". Balik ke muka hadapan kad":"Pusing kad untuk dengar jawapan"}>
           <Board model={flash.model} pairs={makePairs(Math.min(flash.model.atas,flash.model.bawah))} showLeft={flipped} labels={["Baris atas","Baris bawah"]}/>
           <strong>{flipped?flash.title:COPY["kad-"+flash.key]}</strong>
@@ -210,7 +211,7 @@ export function PadananPilot({onRestart,learningStage,onLearningStageChange,soun
         <p>{COPY[questionCue]}</p>
         <Board model={quiz.model} kind={quiz.kind} wideRow={correct?null:quiz.wide}
           showLeft={correct} pairs={correct?makePairs(Math.min(quiz.model.atas,quiz.model.bawah)):[]} labels={["Baris atas","Baris bawah"]}/>
-        <div className="pd-choices" role="group" aria-label="Pilihan jawapan">
+        <div className="pd-choices" data-suku-actions={!correct?nextCue:undefined} role="group" aria-label="Pilihan jawapan">
           {quiz.choices.map(value=><button key={value} type="button" data-picked={answer===value} disabled={correct}
             onClick={()=>setAnswer(value)}>
             <span aria-hidden="true" className="pd-choice-pic">{value==="atas"?<ArrowUp size={24}/>:value==="bawah"?<ArrowDown size={24}/>:value==="sama"?"● ●  /  ● ●":"● ●  /  ●"}</span>

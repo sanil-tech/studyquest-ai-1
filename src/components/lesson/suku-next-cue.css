@@ -1,15 +1,32 @@
 
 /* A brief cue, not a flashing button. Nothing moves for reduced-motion users. */
 button[data-suku-next="ready"]:not(:disabled),
-button[data-suku-next="quiet"]:not(:disabled) {
+[data-suku-actions="ready"] > button:not(:disabled),
+button[data-suku-next="quiet"]:not(:disabled),
+[data-suku-actions="quiet"] > button:not(:disabled) {
   box-shadow: 0 0 0 3px #d9f4df, 0 0 0 5px #2b7c62;
 }
 @media (prefers-reduced-motion: no-preference) {
-  button[data-suku-next="ready"]:not(:disabled) {
+  button[data-suku-next="ready"]:not(:disabled),
+[data-suku-actions="ready"] > button:not(:disabled) {
     animation: sq-next-glow 1.25s ease-in-out 3;
   }
 }
 @keyframes sq-next-glow {
   0%,100% { box-shadow: 0 0 0 3px #d9f4df, 0 0 0 5px #2b7c62; }
   50% { box-shadow: 0 0 0 6px #def3c7, 0 0 0 8px #5c9a5c; }
+}
+
+/* Tight rows share one cue instead of placing glowing borders on every object. */
+.pd-fruits[data-suku-actions] {
+  border-radius: 9px;
+  outline: 2px solid #2b7c62;
+  outline-offset: 3px;
+}
+.pd-fruits[data-suku-actions] > button:not(:disabled) {
+  animation: none;
+  box-shadow: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pd-fruits[data-suku-actions="ready"] { animation: sq-next-glow 1.25s ease-in-out 3; }
 }

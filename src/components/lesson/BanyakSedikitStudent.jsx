@@ -7,6 +7,7 @@ import ReviewNarration,{ReviewNarrationSwitch} from "./ReviewNarration";
 import {ReviewNarrationContext} from "@/lib/reviewNarrationContext";
 import RambutanMissionOutcome from "./RambutanMissionOutcome";
 import {PracticeSoundSwitch,useDraftPracticeCelebration} from "./PracticeCelebration";
+import {sukuActionCue} from "@/lib/sukuActionCue.mjs";
 import {PadananPilot} from "@/pages/AdminPadananPreview";
 import MissionStoryFrame from "./MissionStoryFrame";
 import SukuTrail from "./SukuTrail";
@@ -33,6 +34,7 @@ function MobileVisual({visual}){
 function CompareJourney({lesson,title,onMap,onCoreComplete,onBonusComplete,onReviewComplete,onNext}){
  const kind="compare";
  const voice=React.useContext(ReviewNarrationContext);
+ const [heard,setHeard]=useState(null);
  const [stage,setStage]=useState(0),[furthest,setFurthest]=useState(0),[choice,setChoice]=useState(""),[index,setIndex]=useState(0),[offer,setOffer]=useState(false),[done,setDone]=useState(false);
  const [reward,setReward]=useState(null);
  const [savedAnswers,setSavedAnswers]=useState([]);
@@ -40,6 +42,7 @@ function CompareJourney({lesson,title,onMap,onCoreComplete,onBonusComplete,onRev
  async function advance(){
    if(saving)return;
    setWaitingAudio(false);
+   setHeard(null);
    const answers=[...savedAnswers.slice(0,index),q.choices.indexOf(choice)];
    const submit=index===4?onCoreComplete:index===9?onBonusComplete:null;
    if(submit){
@@ -60,11 +63,12 @@ function CompareJourney({lesson,title,onMap,onCoreComplete,onBonusComplete,onRev
  const q=practiceQuestions(kind)[index];
  const go=s=>{if(s===stage)return;setWaitingAudio(false);setStage(s);setFurthest(prev=>Math.max(prev,s));setChoice("");};
  const slot=done?null:stage===0?"misi":stage!==4||offer?null:(choice?(choice===q.answer?"jawapan-":"petunjuk-"):"soalan-")+index;
+ const answerCue=sukuActionCue({key:slot,endedKey:heard,enabled:voice?.enabled,hasAudio:Boolean(voice?.urls?.[slot])});
  return <section aria-label={"Pengembaraan "+title} className="mx-auto w-full max-w-2xl min-w-0 space-y-4 text-teal-950">
   <h2 className="break-words text-2xl font-extrabold">{title}</h2>
   <SukuTrail stage={stage} furthest={furthest} complete={done||offer||index>=5} onGoTo={done||offer||index>=5?undefined:go}/>
   <NumberClosingRewardContext.Provider value={{reward:offer||done?reward:null,preview:!onCoreComplete,sound:celebration.sound,onNext}}>
-  <ReviewNarrationSwitch/><ReviewNarration slot={slot} waiting={waitingAudio}/>
+  <ReviewNarrationSwitch/><ReviewNarration slot={slot} waiting={waitingAudio} onPlayback={setHeard}/>
   {done?<CompareFinish onMap={onMap}/>:<>
   {stage===0&&<div className={card}><MissionPersonalGreeting/>
    <MissionStoryFrame src={story.image_url} alt="Aina dan Adam membandingkan buah di kebun." />
@@ -74,9 +78,9 @@ function CompareJourney({lesson,title,onMap,onCoreComplete,onBonusComplete,onRev
   {stage>=1&&stage<=3&&<PadananPilot learningStage={stage} onLearningStageChange={go} soundEnabled={Boolean(voice?.enabled)}/>}
   {stage===4&&!done&&!offer&&<PracticeSoundSwitch celebration={celebration}/>}
   {stage===4&&(offer?<CompareFinish onMap={onMap} onBonus={()=>{setIndex(5);setChoice("");setOffer(false);}}/>:<div className={card}><p>{index<5?"Teras":"Pilihan"} · Soalan {index%5+1} daripada 5</p><h3 className="text-xl font-bold">{q.stem}</h3><MobileVisual visual={q.visual}/>
-    <div className="mx-auto grid w-full max-w-md gap-2 sm:grid-cols-3" role="group" aria-label="Pilihan jawapan">{q.choices.map(c=><button type="button" className={neutral} key={c} aria-pressed={choice===c} disabled={choice===q.answer} onClick={()=>{if(choice===q.answer)return;setChoice(c);if(c===q.answer){setWaitingAudio(true);if(!celebration.reward(()=>setWaitingAudio(false)))setWaitingAudio(false);}}}>{c}</button>)}</div>
+    <div className="mx-auto grid w-full max-w-md gap-2 sm:grid-cols-3" role="group" data-suku-actions={choice!==q.answer?answerCue:undefined} aria-label="Pilihan jawapan">{q.choices.map(c=><button type="button" className={neutral} key={c} aria-pressed={choice===c} disabled={choice===q.answer} onClick={()=>{if(choice===q.answer)return;setChoice(c);if(c===q.answer){setWaitingAudio(true);if(!celebration.reward(()=>setWaitingAudio(false)))setWaitingAudio(false);}}}>{c}</button>)}</div>
     {choice&&<p role="status">{choice===q.answer?q.explanation:q.hint}</p>}
-    {saveError&&<p role="alert">{saveError}</p>}{choice===q.answer&&<button type="button" className={button} disabled={saving} onClick={advance}>{index===9?"Tamat pengembaraan":index===4?"Selesai latihan teras":"Soalan seterusnya"}</button>}
+    {saveError&&<p role="alert">{saveError}</p>}{choice===q.answer&&<button type="button" className={button} disabled={saving} data-suku-next={!waitingAudio?answerCue:undefined} onClick={advance}>{index===9?"Tamat pengembaraan":index===4?"Selesai latihan teras":"Soalan seterusnya"}</button>}
   </div>)}
   </>}
  </NumberClosingRewardContext.Provider>
