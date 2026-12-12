@@ -52,18 +52,25 @@
     ],
     "cuba": [
       {
-        "prompt": "Sentuh semua mangga, kemudian sentuh bakul Mangga.",
+        "prompt": "Sentuh semua mangga dan bakul Mangga untuk mengasingkan buah.",
         "items": [
-          "mangga",
-          "pisang",
-          "mangga",
-          "pisang",
-          "mangga",
+          "mangga A",
+          "pisang A",
+          "mangga B",
+          "pisang B",
+          "mangga C",
           "Bakul Mangga"
         ],
         "answer": "3 mangga",
         "hint": "Pisang tidak masuk ke bakul Mangga.",
-        "feedback": "Bagus! Tiga mangga sudah diasingkan."
+        "feedback": "Bagus! Tiga mangga sudah diasingkan.",
+        "tapOrder": [
+          "mangga A",
+          "mangga B",
+          "mangga C",
+          "Bakul Mangga"
+        ],
+        "tapMode": "unordered"
       },
       {
         "prompt": "Sentuh setiap pisang sekali untuk membuat tanda.",
@@ -73,10 +80,15 @@
         ],
         "answer": "2 tanda",
         "hint": "Sentuh pisang kedua selepas pisang pertama bertanda.",
-        "feedback": "Betul. Dua pisang menghasilkan dua tanda."
+        "feedback": "Betul. Dua pisang menghasilkan dua tanda.",
+        "tapOrder": [
+          "pisang A",
+          "pisang B"
+        ],
+        "tapMode": "unordered"
       },
       {
-        "prompt": "Kawan pilih haiwan kegemaran. Sentuh satu petak pada baris Ikan bagi setiap kad pilihan Ikan.",
+        "prompt": "Lihat kad pilihan rakan. Sentuh petak pada baris Ikan dari kiri ke kanan. Buat satu tanda untuk setiap kad Ikan.",
         "items": [
           "Ikan",
           "Kucing",
@@ -87,7 +99,11 @@
         ],
         "answer": "2 tanda",
         "hint": "Kira kad Ikan sahaja.",
-        "feedback": "Dua rakan pilih ikan, jadi catat dua tanda."
+        "feedback": "Dua rakan pilih ikan, jadi catat dua tanda.",
+        "tapOrder": [
+          "petak Ikan 1",
+          "petak Ikan 2"
+        ]
       }
     ],
     "ingat": [
@@ -333,7 +349,7 @@
     ],
     "cuba": [
       {
-        "prompt": "Sentuh petak Pisang satu demi satu. Letak satu gambar untuk setiap pilihan pisang.",
+        "prompt": "Pisang dipilih dua kali. Sentuh petak pada baris Pisang dari kiri ke kanan. Letak satu gambar untuk setiap pilihan.",
         "items": [
           "Pisang dipilih 2 kali",
           "petak 1",
@@ -342,7 +358,11 @@
         ],
         "answer": "2 gambar pisang",
         "hint": "Satu pilihan memerlukan satu gambar.",
-        "feedback": "Bagus! Dua gambar untuk dua pilihan."
+        "feedback": "Bagus! Dua gambar untuk dua pilihan.",
+        "tapOrder": [
+          "petak 1",
+          "petak 2"
+        ]
       },
       {
         "prompt": "Sentuh baris buah yang paling banyak dipilih.",
@@ -353,7 +373,10 @@
         ],
         "answer": "Epal: 3 gambar",
         "hint": "Bandingkan bilangan gambar setiap baris.",
-        "feedback": "Epal paling banyak dipilih."
+        "feedback": "Epal paling banyak dipilih.",
+        "tapOrder": [
+          "Epal: 3 gambar"
+        ]
       },
       {
         "prompt": "Sentuh dua baris yang sama banyak pilihan.",
@@ -364,7 +387,12 @@
         ],
         "answer": "Merah dan Hijau",
         "hint": "Cari dua baris yang ada bilangan gambar yang sama.",
-        "feedback": "Betul! Merah dan hijau masing-masing ada dua gambar."
+        "feedback": "Betul! Merah dan hijau masing-masing ada dua gambar.",
+        "tapOrder": [
+          "Merah: 2 gambar",
+          "Hijau: 2 gambar"
+        ],
+        "tapMode": "unordered"
       }
     ],
     "ingat": [
@@ -673,10 +701,13 @@
         ],
         "answer": "Layang-layang: 4 gambar",
         "hint": "Bandingkan tiga baris.",
-        "feedback": "Betul! Layang-layang dapat pilihan paling banyak."
+        "feedback": "Betul! Layang-layang dapat pilihan paling banyak.",
+        "tapOrder": [
+          "Layang-layang: 4 gambar"
+        ]
       },
       {
-        "prompt": "Sentuh setiap gambar bola dan gasing untuk mengira jumlah murid.",
+        "prompt": "Sentuh setiap gambar bola dari kiri ke kanan. Kemudian, sentuh setiap gambar gasing dari kiri ke kanan untuk mencari jumlah murid.",
         "items": [
           "bola 1",
           "bola 2",
@@ -686,10 +717,17 @@
         ],
         "answer": "5 murid",
         "hint": "Sambung kira selepas tiga. Jangan mula semula pada satu.",
-        "feedback": "Lima murid semuanya."
+        "feedback": "Lima murid semuanya.",
+        "tapOrder": [
+          "bola 1",
+          "bola 2",
+          "bola 3",
+          "gasing 1",
+          "gasing 2"
+        ]
       },
       {
-        "prompt": "Sentuh satu gambar gasing, kemudian satu gambar layang-layang untuk membuat pasangan. Ulang sekali lagi. Selepas itu, sentuh gambar layang-layang yang belum berpasangan.",
+        "prompt": "Mulakan dari kiri. Sentuh gambar gasing pertama, kemudian gambar layang-layang pertama. Ulang untuk gambar kedua. Selepas itu, sentuh baki gambar layang-layang dari kiri ke kanan.",
         "items": [
           "layang-layang 1",
           "layang-layang 2",
@@ -700,7 +738,15 @@
         ],
         "answer": "2 pilihan lebih",
         "hint": "Pasangkan dua gambar gasing dengan dua gambar layang-layang dahulu.",
-        "feedback": "Dua gambar layang-layang masih tidak berpasangan."
+        "feedback": "Dua gambar layang-layang masih tidak berpasangan.",
+        "tapOrder": [
+          "gasing 1",
+          "layang-layang 1",
+          "gasing 2",
+          "layang-layang 2",
+          "layang-layang 3",
+          "layang-layang 4"
+        ]
       }
     ],
     "ingat": [
