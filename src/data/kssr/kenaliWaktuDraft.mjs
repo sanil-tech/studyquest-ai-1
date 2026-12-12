@@ -1,6 +1,9 @@
 // Modul Studio: waktu dalam sehari dan urutan peristiwa.
 import {KENALI_WAKTU_GREETING,KENALI_WAKTU_STORY,KENALI_WAKTU_MISSION,KENALI_WAKTU_OPENING_CLIP,KENALI_WAKTU_NOON_TEXT,KENALI_WAKTU_NOON_CLIP} from "../../lib/kenaliWaktuOpening.mjs";
 
+import {KW_AUDIT_CLIPS,KW_DAY_TEXT,KW_NIGHT_COMPARE,KW_NIGHT_TEXT,KW_MIDNIGHT_TEXT,KW_ORAL_IMAGE,KW_ORAL_PROMPT,KW_ORAL_RESPONSE,KW_ORAL_CLUE} from "../../lib/kenaliWaktuAudit.mjs";
+import {TIME_DIAL_CLIPS} from "../../lib/kenaliWaktuDial.mjs";
+
 export const KENALI_WAKTU_DRAFT = {
   "id": "kssr-m1-t5-kenali-waktu",
   "topicNumber": 5,
@@ -16,19 +19,28 @@ export const KENALI_WAKTU_DRAFT = {
     "sukuJourney": {
       "format": "studio-suku-v1",
       "closingArt": "/kenali-waktu/misi-berjaya.svg",
+      "siangMalam": [KW_DAY_TEXT,KW_NIGHT_COMPARE],
+      "sayPicture": { "image": KW_ORAL_IMAGE, "prompt": KW_ORAL_PROMPT, "response": KW_ORAL_RESPONSE, "clue": KW_ORAL_CLUE },
       "explore": [
         "Waktu pagi. Suku bangun tidur. Cahaya pagi masuk melalui tingkap.",
         KENALI_WAKTU_NOON_TEXT,
         "Waktu petang. Suku melihat matahari hampir terbenam.",
-        "Waktu malam. Langit gelap dan Suku melihat bintang."
+        KW_NIGHT_TEXT+" "+KW_MIDNIGHT_TEXT
       ],
       "clips": {
         "opening": KENALI_WAKTU_OPENING_CLIP,
         "teroka-0": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3f0a0a1c22bcb51a9007a575a2747893_speech_cec0fc00.audio",
         "teroka-1": KENALI_WAKTU_NOON_CLIP,
         "teroka-2": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f66960047241134816f89b5c11c8fe3b_speech_c40e3edf.audio",
-        "teroka-3": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8e3c39db27f74f2babbcc6694f679fc7_speech_c338ea70.audio",
-        "cuba": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5827adf152d692467911c38000f3b841_speech_5daf38fd.audio",
+        "teroka-3": KW_AUDIT_CLIPS["teroka-3"],
+        "cuba": TIME_DIAL_CLIPS.intro,
+        "siang-malam": KW_AUDIT_CLIPS["siang-malam"],
+        "cerita-gambar": KW_AUDIT_CLIPS["cerita-gambar"],
+        "cerita-jawapan": KW_AUDIT_CLIPS["cerita-jawapan"],
+        "dial-pagi": TIME_DIAL_CLIPS.pagi,
+        "dial-tengah-hari": TIME_DIAL_CLIPS["tengah-hari"],
+        "dial-petang": TIME_DIAL_CLIPS.petang,
+        "dial-malam": TIME_DIAL_CLIPS.malam,
         "ingat": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/54147717cad798c717951954374f5942_speech_c64391b7.audio",
         "retry": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/47ce9bdebc3782e11fc8ccdedfa2f43d_speech_288c8677.audio",
         "closing": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ae5627d627864248627fdcc0ac9d8764_speech_2acfac5a.audio",
@@ -69,7 +81,7 @@ export const KENALI_WAKTU_DRAFT = {
   "cpa": {
     "concrete": {
       "title": "Perhatikan waktu dalam cerita Suku",
-      "explanation": "Dalam cerita ini, Suku bangun tidur pada waktu pagi. Matahari tinggi ketika Suku dan Kawan Ketam makan tengah hari. Matahari hampir terbenam pada waktu petang. Pada waktu malam, Suku melihat bintang.",
+      "explanation": KW_DAY_TEXT+" "+KW_NIGHT_COMPARE+" "+KW_MIDNIGHT_TEXT+" Dalam cerita ini, Suku bangun tidur pada waktu pagi. Matahari tinggi ketika Suku dan Kawan Ketam makan tengah hari. Matahari hampir terbenam pada waktu petang. Pada waktu malam, Suku melihat bintang.",
       "custom_image_url": "/kenali-waktu/urutan.svg"
     },
     "pictorial": {

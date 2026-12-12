@@ -1,6 +1,8 @@
-import React from "react";
+import React,{useContext} from "react";
 import {Check, MoonStar, Sun, Sunrise, Sunset} from "lucide-react";
-import {WangNarration} from "@/components/wang/WangNarration";
+import {WangVoice,WangNarration} from "@/components/wang/WangNarration";
+import useKenaliWaktuCue from "@/components/lesson/useKenaliWaktuCue";
+import {WANG_PRIMARY} from "@/components/wang/wangButtons.mjs";
 import {TIME_DIAL_CLIPS,TIME_DIAL_INTRO,TIME_PERIODS,clockHandAngles} from "@/lib/kenaliWaktuDial.mjs";
 
 const icons=[Sunrise,Sun,Sunset,MoonStar];
@@ -34,13 +36,17 @@ function ClockFace({period,caption}){
  </svg>;
 }
 
-export default function KenaliWaktuDial({value,onChoose}){
+export default function KenaliWaktuDial({value,onChoose,onAdvance,clips={}}){
  const {chosen,ordered,pick}=value;
  const active=TIME_PERIODS[chosen??0], complete=ordered===count;
  const next=TIME_PERIODS[ordered];
+ const {enabled}=useContext(WangVoice);
+ const slot=chosen===null?"cuba":"dial-"+active.id;
+ const key=slot+":"+pick;
+ const {cue,onStatus}=useKenaliWaktuCue(key,enabled);
  const clockLabel="Pukul "+(active.hour%12||12)+" "+active.title.toLowerCase();
  return <div className="space-y-3">
-  <WangNarration key={(chosen??"intro")+":"+pick} slot={"tombol-"+(chosen??"intro")} clipUrl={TIME_DIAL_CLIPS[chosen===null?"intro":active.id]}/>
+  <WangNarration key={key} slot={slot} clipUrl={clips[slot]||TIME_DIAL_CLIPS[chosen===null?"intro":active.id]} onStatus={onStatus}/>
   <p>{TIME_DIAL_INTRO}</p>
   <KenaliWaktuScene index={chosen??0}/>
   <p className="text-lg font-black text-emerald-950" data-time-dial-value>{chosen===null?"Jadual Suku":active.title}</p>
@@ -52,7 +58,7 @@ export default function KenaliWaktuDial({value,onChoose}){
   <div className="mx-auto grid w-full max-w-md grid-cols-2 gap-2 sm:gap-3" role="group" aria-label="Tombol waktu">
    {TIME_PERIODS.map((p,i)=>{
      const Icon=icons[i], selected=chosen===i, visited=ordered>i;
-     return <button key={p.id} type="button" data-time-choice={p.id} aria-pressed={selected}
+     return <button key={p.id} type="button" data-time-choice={p.id} aria-pressed={selected} data-suku-next={ordered===i?cue:undefined}
       onClick={()=>onChoose(i)}
       className={"flex min-h-14 w-full min-w-0 flex-col items-center justify-center gap-1 rounded-xl border-2 px-1 py-1 text-center text-xs font-bold leading-tight outline-offset-2 hover:border-emerald-700 focus-visible:outline-2 focus-visible:outline-emerald-800 sm:min-h-16 sm:text-sm "+(selected?"border-emerald-800 bg-emerald-100":"border-emerald-200 bg-white")+" "+tones[i]}>
       {visited?<Check size={18} aria-hidden="true"/>:<Icon size={18} aria-hidden="true"/>}<span>{p.title}</span>
@@ -62,5 +68,6 @@ export default function KenaliWaktuDial({value,onChoose}){
   <p role="status" className="mx-auto min-h-6 text-sm font-semibold text-emerald-900">
    {complete?"Syabas! Kamu sudah susun keempat-empat waktu.":(ordered>0?ordered+" daripada 4 waktu. ":"")+"Sentuh "+next.title+"."}
   </p>
+  <button type="button" className={WANG_PRIMARY} disabled={!complete} data-suku-next={complete?cue:undefined} onClick={onAdvance}>Pergi ke Ingat</button>
  </div>;
 }

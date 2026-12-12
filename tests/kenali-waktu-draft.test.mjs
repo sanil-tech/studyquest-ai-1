@@ -27,7 +27,7 @@ test('Sapaan Suku arrives before the mission and uses the same updated Leda clip
  assert.doesNotMatch(d.story.text+" "+d.story.helpContinuation,/tengah hari/i);
  assert.match(d.story.helpContinuation,/Bilakah Suku berjumpa dan makan bersama Kawan Ketam/);
  assert.ok(renderer.includes('clip==="opening"?KENALI_WAKTU_OPENING_CLIP'));
- assert.equal(Object.keys(d.story.sukuJourney.clips).length,35);
+ assert.equal(Object.keys(d.story.sukuJourney.clips).length,42);
 });
 
 test('Contoh pagi menggunakan rutin bangun tidur, termasuk latihan dan jawapan',()=>{

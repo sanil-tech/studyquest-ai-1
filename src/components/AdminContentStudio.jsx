@@ -1,3 +1,4 @@
+import {KW_REQUIRED_CLIPS} from "@/lib/kenaliWaktuAudit.mjs";
 import { ADD_SUB_CHAPTER } from "@/data/kssr/tambahTolakTahun1.mjs";
 import ReviewedNumberProductionImport from "@/components/admin/ReviewedNumberProductionImport";
 // src/components/AdminContentStudio.jsx
@@ -870,9 +871,7 @@ export default function AdminContentStudio() {
         subtopicName === "Kenali Waktu" && spCode === "5.1.1";
       if (useSukuStudio) {
         const audio = sukuStudio.clips || {};
-        const slots = ["opening","cuba","ingat","retry","closing","bonus-intro","bonus-done",
-          ...Array.from({length:4},(_,i)=>["teroka-"+i,"ingat-"+i]).flat(),
-          ...Array.from({length:10},(_,i)=>["soalan-"+i,"betul-"+i]).flat()];
+        const slots = KW_REQUIRED_CLIPS;
         if (!slots.every(k => typeof audio[k] === "string" && audio[k].startsWith("https://media.base44.com/files/public/"))) {
           throw new Error("Audio Suku belum lengkap. Uji semua klip sebelum terbit.");
         }
@@ -882,7 +881,7 @@ export default function AdminContentStudio() {
         publishVoiceScope === "both" ? ["cikgu_aisyah", "cikgu_hakim"] : ["cikgu_aisyah"];
 
       const { enrichedLesson, stats } = useSukuStudio
-        ? {enrichedLesson:activeLesson,stats:{total:35,reused:35,generated:0,synced:35,ttsUnavailable:false}}
+        ? {enrichedLesson:activeLesson,stats:{total:KW_REQUIRED_CLIPS.length,reused:KW_REQUIRED_CLIPS.length,generated:0,synced:KW_REQUIRED_CLIPS.length,ttsUnavailable:false}}
         : await pregenerateAndUploadLessonAudio({
         base44,
         lesson: activeLesson,

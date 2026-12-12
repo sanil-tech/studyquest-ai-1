@@ -1,0 +1,25 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {KENALI_WAKTU_DRAFT as d} from '../src/data/kssr/kenaliWaktuDraft.mjs';
+import {KW_REQUIRED_CLIPS,KW_MIDNIGHT_TEXT,KW_SHORT_CUBA,narratedCue} from '../src/lib/kenaliWaktuAudit.mjs';
+import {TIME_PERIODS,TIME_DIAL_INTRO} from '../src/lib/kenaliWaktuDial.mjs';
+
+test('Penambahbaikan audit mempunyai ilustrasi, arahan dan semua klip dalam rekod versi',()=>{
+ const media=d.story.sukuJourney;
+ assert.deepEqual(Object.keys(media.clips).sort(),[...KW_REQUIRED_CLIPS].sort());
+ assert.equal(KW_REQUIRED_CLIPS.length,42);
+ assert.ok(Object.values(media.clips).every(s=>s.startsWith('https://media.base44.com/files/public/')));
+ assert.match(media.siangMalam[0],/siang/); assert.match(media.siangMalam[1],/malam/);
+ assert.ok(media.explore[3].includes(KW_MIDNIGHT_TEXT));
+ assert.match(media.sayPicture.prompt,/Sebut/);
+ assert.match(media.sayPicture.response,/layang-layang pada waktu petang/);
+ assert.equal(TIME_PERIODS.length,4);
+ assert.equal(TIME_DIAL_INTRO,KW_SHORT_CUBA);
+});
+test('Sorotan bergerak hanya selepas narasi semasa tamat; senyap kekal statik',()=>{
+ assert.equal(narratedCue({voice:true,slot:'pagi',status:'playing'}),undefined);
+ assert.equal(narratedCue({voice:true,slot:'pagi',status:'ended'}),'ready');
+ assert.equal(narratedCue({voice:true,slot:'pagi',status:'blocked'}),'quiet');
+ assert.equal(narratedCue({voice:true,slot:'pagi',status:undefined}),undefined);
+ assert.equal(narratedCue({voice:false,slot:'pagi',status:'ended'}),'quiet');
+});
