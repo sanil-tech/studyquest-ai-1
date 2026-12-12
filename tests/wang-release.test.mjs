@@ -14,8 +14,8 @@ test("jawapan produksi tepat pada semua pilihan misi Wang",()=>{
  }
 });
 test("pelan suara tepat, unik pada slot dan tiada nama akaun murid",()=>{
- assert.equal(WANG_LEDA_PLAN.length,273);
- assert.equal(new Set(WANG_LEDA_PLAN.map(x=>x.id)).size,273);
+ assert.equal(WANG_LEDA_PLAN.length,276);
+ assert.equal(new Set(WANG_LEDA_PLAN.map(x=>x.id)).size,276);
  assert.equal(spokenWang("50 sen + 50 sen = RM1"),"lima puluh sen tambah lima puluh sen sama dengan satu ringgit");
  assert.ok(WANG_LEDA_PLAN.every(x=>x.text&&!/student_name|Morry|\d/.test(x.text)));
  assert.equal(WANG_TEROKA_CUES["kenali-wang"].flat().filter(x=>x.target).length,9);
@@ -58,11 +58,34 @@ test("latihan keperluan dan kehendak: gambar dua pilihan mengikut objek sebenar"
  const {readFileSync}=await import("node:fs");
  const {WANG_CUBA}=await import("../src/data/kssr/wangTahun1.mjs");
  const {wangStationeryPanel}=await import("../src/data/kssr/wangQuestionPresentation.mjs");
- const mission="dapat-dan-catat-wang", q=WANG_CUBA[mission][3];
- assert.deepEqual(q.choices.map(x=>wangStationeryPanel(mission,"cuba-3",x)),[0,1]);
+ const mission="dapat-dan-catat-wang", q=WANG_CUBA[mission][4];
+ assert.deepEqual(q.choices.map(x=>wangStationeryPanel(mission,"cuba-4",x)),[0,1]);
  assert.equal(wangStationeryPanel(mission,"cuba-2","Pensel"),null);
  assert.equal(wangStationeryPanel("kenali-wang","cuba-3","Pensel"),null);
  const asset=readFileSync("src/assets/images/catat-wang-pensel-pelekat.jpg");
  assert.deepEqual([...asset.subarray(0,3)],[255,216,255]);
  assert.equal(q.answer,"Pensel");
+});
+
+test("Cuba Catat Wang: wang saku, catatan dan wang terhad sepadan dengan audio",async()=>{
+ const {WANG_CUBA}=await import("../src/data/kssr/wangTahun1.mjs");
+ const {WANG_LIVE_AUDIO}=await import("../src/data/kssr/wangLiveAudio.mjs");
+ const {WANG_ANSWER_PLAN}=await import("../src/data/kssr/wangAnswerCuePlan.mjs");
+ const {WANG_ANSWER_AUDIO}=await import("../src/data/kssr/wangAnswerCueAudio.mjs");
+ const {WANG_AUDIO_CORRECTIONS}=await import("../src/data/kssr/wangAudioCorrections.mjs");
+ const clips={...WANG_LIVE_AUDIO,...WANG_ANSWER_AUDIO,...WANG_AUDIO_CORRECTIONS};
+ const mission="dapat-dan-catat-wang";
+ const cuba=WANG_CUBA[mission];
+ assert.deepEqual(cuba.map(x=>x.answer),["Wang saku","RM5","RM1","RM4","Pensel"]);
+ assert.match(cuba[0].ask,/Ibu beri Aina RM1.*di sekolah/);
+ assert.match(cuba.at(-1).ask,/cukup untuk beli satu barang sahaja/);
+ assert.match(cuba.at(-1).why,/Pelekat boleh dibeli kemudian/);
+ const slots=[...WANG_LEDA_PLAN,...WANG_ANSWER_PLAN].filter(x=>x.id.startsWith(mission+"--cuba-"));
+ assert.equal(slots.length,31);
+ for(const {id} of slots)assert.ok(clips[id],id);
+ const stem=i=>WANG_ANSWER_PLAN.find(x=>x.id===mission+"--cuba-"+i+"-stem").text;
+ assert.match(stem(0),/satu ringgit/);
+ assert.match(stem(1),/hadiah lima ringgit/);
+ assert.match(stem(4),/cukup untuk beli satu barang sahaja/);
+ assert.notEqual(clips[mission+"--cuba-0-stem"],clips[mission+"--cuba-1-stem"]);
 });

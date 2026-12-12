@@ -49,7 +49,7 @@ test("pembukaan ringkas, watak sejajar dengan gambar, penutup tidak guna semula 
  assert.match(story,/!ending&&lesson\.openingArt/);
 });
 test("Cuba berpandu meliputi kelima-lima misi, berbeza daripada Pengukuhan",()=>{
- assert.deepEqual(m.map(x=>WANG_CUBA[x.id].length),[3,3,3,4,3]);
+ assert.deepEqual(m.map(x=>WANG_CUBA[x.id].length),[3,3,3,5,3]);
  for(const x of m) for(const q of WANG_CUBA[x.id]){
   assert.ok(q.ask&&q.hint&&q.why&&q.show.flat().every(v=>valid.has(v)));
   assert.equal(q.choices.filter(v=>v===q.answer).length,1);
@@ -119,7 +119,7 @@ test("Empat misi tambahan ada dua panel berasingan dan menggunakan foto sebenar 
  assert.match(story,/groups=\{money.groups\}/);
  assert.match(readFileSync("src/components/wang/WangVisual.jsx","utf8"),/<MoneyPhoto/);
 });
-test("Semak semua 66 latihan dan soalan: rujukan visual, pembahagian kumpulan dan jawapan",()=>{
+test("Semak semua 67 latihan dan soalan: rujukan visual, pembahagian kumpulan dan jawapan",()=>{
  let totalCount=0, tradeCount=0;
  const token="(?:RM[0-9]+|[0-9]+ sen)";
  const equation=new RegExp("("+token+"(?:\\s*[+−-]\\s*"+token+")+)\\s*=\\s*("+token+")","g");
@@ -145,7 +145,7 @@ test("Semak semua 66 latihan dan soalan: rujukan visual, pembahagian kumpulan da
    assert.equal(t,number(rhs),q.why);
   }
  }
- assert.equal(totalCount,66);
+ assert.equal(totalCount,67);
  assert.equal(tradeCount,13);
 });
 test("Soalan baki dan harga mempunyai foto sumber, bukan syiling bercampur tanpa label",()=>{
