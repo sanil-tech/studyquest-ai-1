@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {FRAC_CHAPTER} from "../src/data/kssr/pecahanTahun1.mjs";
 import {pecahanLedaPlan} from "../src/data/kssr/pecahanLedaPlan.mjs";
-import {PECAHAN_CUBA_KENDIRI,pecahanCubaScripts,togglePecahanPart} from "../src/data/kssr/pecahanCuba.mjs";
+import {PECAHAN_CUBA_KENDIRI,describePecahanCompareCard,pecahanCubaScripts,togglePecahanPart} from "../src/data/kssr/pecahanCuba.mjs";
 import {PECAHAN_LIVE_AUDIO} from "../src/data/kssr/pecahanLiveAudio.mjs";
 
 test("all three approved Pecahan missions retain their assessment banks and get a different independently touchable shape",()=>{
@@ -25,6 +25,22 @@ test("halves are compared by size, not by the number of pieces, without preselec
  assert.deepEqual(contrast.options.map(({unequal})=>unequal),[true,false]);
  assert.equal(contrast.answer,1);
  assert.equal(shading.board.cut,"diagonal");
+});
+test("compare controls describe the cut without naming the fraction or marking a correct card",()=>{
+ const {options}=PECAHAN_CUBA_KENDIRI["satu-perdua"][0];
+ assert.deepEqual(options.map(describePecahanCompareCard),[
+  "Garisan tegak lebih dekat dengan tepi kiri kad.",
+  "Garisan tegak berada di tengah kad.",
+ ]);
+ const source=readFileSync(new URL("../src/pages/PecahanStudent.jsx",import.meta.url),"utf8");
+ assert.ok(source.includes('aria-describedby={cardDescriptionId+"-"+index}'));
+ assert.ok(source.includes('id={cardDescriptionId+"-"+index} className="sr-only">{describePecahanCompareCard(option)}'));
+});
+test("a quiz does not reveal the half label before a correct response; teaching keeps labels",()=>{
+ const source=readFileSync(new URL("../src/pages/PecahanStudent.jsx",import.meta.url),"utf8");
+ assert.ok(source.includes('<Figures list={q.diagram} showFractionLabels={correct}/>'));
+ for(const side of ["left","right"]) assert.ok(source.includes('selected==="'+side+'"&&showFractionLabels?"1/2"'));
+ assert.ok(source.includes('function ToastDiagram({model,story=false,showFractionLabels=true})'));
 });
 test("a quarter is marked once on a new shape and the two-to-three challenge keeps the same board and two selected parts",()=>{
  const [single]=PECAHAN_CUBA_KENDIRI["satu-perempat"];
