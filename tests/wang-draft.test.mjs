@@ -196,6 +196,15 @@ test("Seratus sen sama dengan RM1 dalam nota dan kad, tanpa menukar skop latihan
   assert.deepEqual(groups,[["50 sen","50 sen"],["RM1"]]);
   assert.equal(sen(groups[0]),sen(groups[1]));
  }
- assert.match(tukar.cards.at(-1)[1],/Boleh, jika jumlah nilainya sama/);
+ assert.match(tukar.cards.at(-1)[1],/boleh ditukar dengan wang kertas jika jumlah nilainya sama/);
  for(const q of [...WANG_CUBA[tukar.id],...tukar.core,...tukar.bonus]) assert.equal(new Set(q.show.flat().map(x=>x.startsWith("RM"))).size,1);
+});
+test("Soalan kad tukaran hanya memaparkan kumpulan asal; kumpulan jawapan di belakang",()=>{
+ const equalCards=m.flatMap(x=>x.cards).filter(x=>x[3]?.equal);
+ assert.equal(equalCards.length,5);
+ for(const [prompt,, ,v] of equalCards){
+  assert.match(prompt,/\?$/);
+  assert.deepEqual(v.promptGroups,[v.equal[0]]);
+  assert.notDeepEqual(v.promptGroups,v.equal);
+ }
 });
