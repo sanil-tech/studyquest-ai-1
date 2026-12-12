@@ -15,7 +15,7 @@ export function KenaliWaktuScene({index,description}){
  if(!scene)return null;
  return <div className="mx-auto aspect-[11/5] w-full max-w-[42rem] rounded-xl border border-emerald-100 bg-teal-100 bg-no-repeat shadow-sm"
   role="img" aria-label={description??scene.cue} data-time-scene={scene.id}
-  style={{backgroundImage:"url('/kenali-waktu/pantai-empat-waktu.svg')",backgroundSize:"100% 400%",backgroundPosition:"center "+(100*index/(count-1))+"%"}}/>;
+  style={{backgroundImage:"url('/kenali-waktu/pantai-empat-waktu-v2.svg')",backgroundSize:"100% 400%",backgroundPosition:"center "+(100*index/(count-1))+"%"}}/>;
 }
 
 function ClockFace({period,caption}){

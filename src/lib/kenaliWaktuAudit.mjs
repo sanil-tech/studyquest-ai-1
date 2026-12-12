@@ -32,3 +32,8 @@ export function narratedCue({slot,status,voice}){
 
 const RATE={opening:.95,"siang-malam":.97,ingat:.82,"ingat-1":.90,"cerita-gambar":.88,"soalan-5":.70,"soalan-8":.80};
 export function kwNarrationRate(slot){return RATE[slot]??1;}
+
+export const KW_COMPARE_ART=[
+ {label:"Siang",url:"https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/a793d488f9192d953d3cfe0018551606_Pantai_Siang_Banding.jpg",alt:"Matahari menerangi pantai. Langit berwarna biru cerah."},
+ {label:"Malam",url:"https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/a4c0e30a155b0ec2a7bc49d6850d1f29_Pantai_Malam_Banding.jpg",alt:"Bulan dan bintang kelihatan di pantai yang sama. Langit lebih gelap."},
+];

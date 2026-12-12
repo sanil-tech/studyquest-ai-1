@@ -20,7 +20,7 @@ test('Every time choice changes the scene and can replay; only the four in order
  assert.strictEqual(selectTimeDial(s,-1),s);
 });
 test('All four images map to the same scene set and have distinct Leda clips',()=>{
- const sprite=readFileSync('public/kenali-waktu/pantai-empat-waktu.svg','utf8');
+ const sprite=readFileSync('public/kenali-waktu/pantai-empat-waktu-v2.svg','utf8');
  assert.match(sprite,/viewBox="0 0 1100 2000"/);
  TIME_PERIODS.forEach((p,i)=>{
   assert.equal(panelIndexForImage('/kenali-waktu/'+p.id+'.svg'),i);

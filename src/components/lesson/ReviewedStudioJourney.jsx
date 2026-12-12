@@ -1,7 +1,7 @@
 import React,{useRef,useState} from "react";
 import sukuPortrait from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
 import {KENALI_WAKTU_GREETING,KENALI_WAKTU_STORY,KENALI_WAKTU_MISSION,KENALI_WAKTU_OPENING_CLIP,KENALI_WAKTU_NOON_TEXT,KENALI_WAKTU_NOON_CLIP} from "@/lib/kenaliWaktuOpening.mjs";
-import {KW_AUDIT_CLIPS,KW_DAY_TEXT,KW_NIGHT_COMPARE,KW_NIGHT_TEXT,KW_MIDNIGHT_TEXT,KW_ORAL_IMAGE,KW_ORAL_ALT,KW_ORAL_PROMPT,KW_ORAL_RESPONSE,KW_ORAL_CLUE,KW_BONUS_INTRO,kwNarrationRate} from "@/lib/kenaliWaktuAudit.mjs";
+import {KW_AUDIT_CLIPS,KW_DAY_TEXT,KW_NIGHT_COMPARE,KW_NIGHT_TEXT,KW_MIDNIGHT_TEXT,KW_ORAL_IMAGE,KW_ORAL_ALT,KW_ORAL_PROMPT,KW_ORAL_RESPONSE,KW_ORAL_CLUE,KW_COMPARE_ART,KW_BONUS_INTRO,kwNarrationRate} from "@/lib/kenaliWaktuAudit.mjs";
 import useKenaliWaktuCue from "@/components/lesson/useKenaliWaktuCue";
 import StudyQuestPreviewTrail from "@/components/StudyQuestPreviewTrail";
 import KenaliWaktuDial,{KenaliWaktuScene} from "@/components/lesson/KenaliWaktuDial";
@@ -34,6 +34,7 @@ export default function ReviewedStudioJourney({lesson,onFinish,onMap,preview}){
  const phase=trail.stop;
  const last=entries.length-1;
  const compare=media.siangMalam||[KW_DAY_TEXT,KW_NIGHT_COMPARE];
+ const compareArt=media.compareArt||KW_COMPARE_ART;
  const oral=media.sayPicture||{image:KW_ORAL_IMAGE,prompt:KW_ORAL_PROMPT,response:KW_ORAL_RESPONSE,clue:KW_ORAL_CLUE};
  const canContinueMemory=remembered.includes(memory);
  const clip=page==="bonus-intro"?"bonus-intro":page==="bonus-done"?"bonus-done":trail.done&&page!=="bonus"?"closing":
@@ -81,9 +82,11 @@ export default function ReviewedStudioJourney({lesson,onFinish,onMap,preview}){
     <p>{KENALI_WAKTU_STORY}</p><p>{KENALI_WAKTU_MISSION}</p>
     <button className={WANG_PRIMARY} data-suku-next={cue} onClick={go}>Mulakan Pengembaraan</button></>:
    phase===1&&look<0?<><h3 className={title}>Siang dan Malam</h3>
-    <div className="grid grid-cols-2 gap-2 sm:gap-4">
-     <figure><KenaliWaktuScene index={1}/><figcaption className="mt-1 font-bold text-emerald-950">Siang</figcaption></figure>
-     <figure><KenaliWaktuScene index={3}/><figcaption className="mt-1 font-bold text-emerald-950">Malam</figcaption></figure>
+    <div className="mx-auto grid w-full max-w-xl grid-cols-2 items-start gap-2 sm:gap-4" data-compare-pair>
+     {compareArt.map((item,i)=><figure key={item.label} data-compare-panel className={"min-w-0 overflow-hidden rounded-xl border "+(i===0?"border-sky-200 bg-sky-50":"border-indigo-200 bg-indigo-50")}>
+       <img src={item.url} width="768" height="576" alt={item.alt} loading="eager" className="block h-auto w-full"/>
+       <figcaption className="py-2 text-base font-extrabold text-emerald-950 sm:text-lg">{item.label}</figcaption>
+      </figure>)}
     </div>
     <p>{compare[0]}</p><p>{compare[1]}</p>
     <button type="button" className={WANG_PRIMARY} data-suku-next={cue} onClick={()=>setLook(0)}>Lihat waktu pagi</button></>:

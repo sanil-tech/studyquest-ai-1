@@ -37,3 +37,11 @@ test('Setiap muka depan Kad Ingat ada suara, dan bonus membezakan siang serta te
  assert.equal(d.questions[8].options[d.questions[8].correct_index],"Malam");
  assert.deepEqual(d.questions.map(q=>q.round),[...Array(5).fill("core"),...Array(5).fill("practice")]);
 });
+
+test('Perbandingan siang dan malam menggunakan gambar khas, berasingan daripada babak cerita',()=>{
+ const pics=d.story.sukuJourney.compareArt;
+ assert.deepEqual(pics.map(p=>p.label),["Siang","Malam"]);
+ assert.notEqual(pics[0].url,pics[1].url);
+ assert.match(pics[0].alt,/Matahari/); assert.match(pics[1].alt,/Bulan dan bintang/);
+ assert.ok(pics.every(p=>p.url.startsWith("https://media.base44.com/images/public/")));
+});

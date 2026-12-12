@@ -1,7 +1,7 @@
 // Modul Studio: waktu dalam sehari dan urutan peristiwa.
 import {KENALI_WAKTU_GREETING,KENALI_WAKTU_STORY,KENALI_WAKTU_MISSION,KENALI_WAKTU_OPENING_CLIP,KENALI_WAKTU_NOON_TEXT,KENALI_WAKTU_NOON_CLIP} from "../../lib/kenaliWaktuOpening.mjs";
 
-import {KW_AUDIT_CLIPS,KW_DAY_TEXT,KW_NIGHT_COMPARE,KW_NIGHT_TEXT,KW_MIDNIGHT_TEXT,KW_ORAL_IMAGE,KW_ORAL_PROMPT,KW_ORAL_RESPONSE,KW_ORAL_CLUE} from "../../lib/kenaliWaktuAudit.mjs";
+import {KW_AUDIT_CLIPS,KW_DAY_TEXT,KW_NIGHT_COMPARE,KW_NIGHT_TEXT,KW_MIDNIGHT_TEXT,KW_ORAL_IMAGE,KW_ORAL_PROMPT,KW_ORAL_RESPONSE,KW_ORAL_CLUE,KW_COMPARE_ART} from "../../lib/kenaliWaktuAudit.mjs";
 import {TIME_DIAL_CLIPS} from "../../lib/kenaliWaktuDial.mjs";
 
 export const KENALI_WAKTU_DRAFT = {
@@ -18,8 +18,9 @@ export const KENALI_WAKTU_DRAFT = {
   "story": {
     "sukuJourney": {
       "format": "studio-suku-v1",
-      "closingArt": "/kenali-waktu/misi-berjaya.svg",
+      "closingArt": "/kenali-waktu/misi-berjaya-suku-v2.svg",
       "siangMalam": [KW_DAY_TEXT,KW_NIGHT_COMPARE],
+      "compareArt": KW_COMPARE_ART,
       "sayPicture": { "image": KW_ORAL_IMAGE, "prompt": KW_ORAL_PROMPT, "response": KW_ORAL_RESPONSE, "clue": KW_ORAL_CLUE },
       "explore": [
         "Waktu pagi. Suku bangun tidur. Cahaya pagi masuk melalui tingkap.",
@@ -73,7 +74,7 @@ export const KENALI_WAKTU_DRAFT = {
         "betul-9": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5984fe2e7f2d6669a2393db40c5bac93_speech_921ba381.audio"
       }
     },
-    "imageUrl": "/kenali-waktu/misi.svg",
+    "imageUrl": "/kenali-waktu/misi-suku-v2.svg",
     "text": KENALI_WAKTU_STORY,
     "helpContinuation": KENALI_WAKTU_MISSION,
     "dialogue": KENALI_WAKTU_GREETING
