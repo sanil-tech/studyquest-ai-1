@@ -2,6 +2,8 @@
 
 This document outlines the step-by-step workflow for administrators and educators creating content in StudyQuest AI.
 
+For new or revised lessons, use the [StudyQuest lesson-generation guide](docs/studyquest/panduan-penjanaan-nota.md) as the content, pupil experience and release checklist. This workflow remains the admin production process.
+
 ---
 
 ## 1. TOPIC-FIRST PRODUCTION STAGES
