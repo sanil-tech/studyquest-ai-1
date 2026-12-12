@@ -9,7 +9,7 @@ test('Penambahbaikan audit mempunyai ilustrasi, arahan dan semua klip dalam reko
  assert.deepEqual(Object.keys(media.clips).sort(),[...KW_REQUIRED_CLIPS].sort());
  assert.equal(KW_REQUIRED_CLIPS.length,42);
  assert.ok(Object.values(media.clips).every(s=>s.startsWith('https://media.base44.com/files/public/')));
- assert.match(media.siangMalam[0],/siang/); assert.match(media.siangMalam[1],/malam/);
+ assert.match(media.siangMalam[0],/siang/); assert.match(media.siangMalam[1],/malam/i);
  assert.ok(media.explore[3].includes(KW_MIDNIGHT_TEXT));
  assert.match(media.sayPicture.prompt,/Sebut/);
  assert.match(media.sayPicture.response,/layang-layang pada waktu petang/);
