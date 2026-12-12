@@ -24,7 +24,7 @@ function fixture(){
   },
  }]));
  const apply=(params,pupil=qa)=>run(db,pupil,{mission:first,...params});
- return {rows,apply};
+ return {rows,apply,db};
 }
 test("all question indices match the five reviewed banks",()=>{
  assert.equal(WANG_MISSIONS.length,5);
@@ -66,4 +66,42 @@ test("wrong version or duplicate progress records are rejected without awarding"
  rows.LessonProgress.push({...rows.LessonProgress[0],id:"duplicate"});
  assert.equal((await apply({mode:"complete",answers:keys[first].core})).status,409);
  assert.equal(rows.CoinTransaction.length,0);
+});
+
+test("Selesaikan: Ingat ke Pengukuhan survives temporary read and write errors",async()=>{
+ const {apply,db,rows}=fixture(), mission="selesaikan";
+ for(const stage of [1,2,3])assert.equal((await apply({mode:"save",mission,stage})).status,200);
+ const filter=db.Lesson.filter, get=db.LessonVersion.get, update=db.LessonProgress.update;
+ let attempts=0, updates=0;const versions=[];
+ db.Lesson.filter=(q,...args)=>{if(++attempts===1)throw Object.assign(Error("temporary service failure"),{status:503});assert.equal(q.topic_name,"Selesaikan");return filter(q,...args);};
+ db.LessonVersion.get=id=>{versions.push(id);return get(id);};
+ db.LessonProgress.update=(id,data)=>{if(++updates===1)throw Object.assign(Error("write timed out"),{status:503});return update(id,data);};
+ const res=await apply({mode:"save",mission,stage:4});
+ assert.equal(res.status,200);
+ assert.deepEqual(res.body.status.checkpoint,{stage:4,furthest:4});
+ assert.deepEqual(versions,[pins[mission].versionId]);
+ assert.equal(attempts,2);
+ assert.equal(updates,2);
+ assert.equal(rows.LessonProgress.length,1);
+ assert.equal(rows.CoinTransaction.length,0);
+});
+
+test("a timeout after checkpoint commit is confirmed without a second write",async()=>{
+ const {apply,db,rows}=fixture();
+ await apply({mode:"save",stage:1});
+ const update=db.LessonProgress.update;let writes=0;
+ db.LessonProgress.update=async (id,data)=>{writes++;await update(id,data);throw Object.assign(Error("lost response"),{status:503});};
+ const res=await apply({mode:"save",stage:2});
+ assert.equal(res.status,200);
+ assert.deepEqual(res.body.status.checkpoint,{stage:2,furthest:2});
+ assert.equal(writes,1);
+ assert.equal(rows.LessonProgress.length,1);
+});
+
+test("ambiguous checkpoint create is not replayed or duplicated",async()=>{
+ const {apply,db,rows}=fixture();const create=db.LessonProgress.create;let writes=0;
+ db.LessonProgress.create=async data=>{writes++;await create(data);throw Object.assign(Error("lost response"),{status:503});};
+ assert.equal((await apply({mode:"save",stage:1})).status,200);
+ assert.equal(writes,1);
+ assert.equal(rows.LessonProgress.length,1);
 });
