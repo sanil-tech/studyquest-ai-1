@@ -73,7 +73,7 @@ function CompareJourney({lesson,title,onMap,onCoreComplete,onBonusComplete,onRev
   {stage===0&&<div className={card}><MissionPersonalGreeting/>
    <MissionStoryFrame src={story.image_url} alt="Aina dan Adam membandingkan buah di kebun." />
    <h3 className="text-xl font-bold">Misi Suku Penyu</h3><p>{story.story_text}</p><p>{story.help_continuation}</p>
-   <button type="button" className={button} onClick={()=>go(1)}>Mula pengembaraan</button>
+   <button type="button" className={button} data-suku-next={answerCue} onClick={()=>go(1)}>Mula pengembaraan</button>
   </div>}
   {stage>=1&&stage<=3&&<PadananPilot learningStage={stage} onLearningStageChange={go} soundEnabled={Boolean(voice?.enabled)}/>}
   {stage===4&&!done&&!offer&&<PracticeSoundSwitch celebration={celebration}/>}

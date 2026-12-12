@@ -126,7 +126,7 @@ export function CuratedNumberJourney({kind,lesson,title,onMap,trialClips,student
    <MissionPersonalGreeting/>
    {comparison?<MissionStoryFrame src={story.image_url} alt="Aina dan Adam membandingkan buah di kebun." />:<MissionStoryFrame src={bundarStory} width={1536} height={1024} alt="Haris dan Suku Penyu melihat kereta mainan yang berhenti di antara dua stesen kayu." />}
    <h3 className="text-xl font-bold">Misi Suku Penyu</h3><p>{comparison?story.story_text:"Kereta mainan Haris berhenti di nombor 27. Ada satu stesen di kiri dan satu lagi di kanan."}</p><p>{comparison?story.help_continuation:"Bantu Haris cari stesen yang lebih dekat. Suku akan tunjuk cara mengira jaraknya di Teroka."}</p>
-   <button type="button" className={button} onClick={()=>go(1)}>Mula pengembaraan</button>
+   <button type="button" className={button} data-suku-next={comparison?(!voice?.enabled||!voice?.urls?.[slot]?"quiet":heardSlot===slot?"ready":undefined):undefined} onClick={()=>go(1)}>Mula pengembaraan</button>
   </div>}
   {comparison&&stage>=1&&stage<=3&&<PadananPilot learningStage={stage} onLearningStageChange={go} soundEnabled={Boolean(voice?.enabled)}/>}
   {!comparison&&stage===1&&<div className={card}><p className="text-sm font-semibold">Contoh {sample+1} daripada 4</p>
