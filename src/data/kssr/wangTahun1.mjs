@@ -1,6 +1,10 @@
 // Draf guru: foto mata wang menggunakan sumber Bank Negara Malaysia.
 const q=(ask,show,choices,answer,hint,why)=>({ask,show,choices,answer,hint,why});
 const frame=(say,...groups)=>({say,groups});
+const labelled=(say,labels,...groups)=>({say,groups,labels});
+const catat=(ask,field,choices,answer,hint,why,entries={})=>({
+ ...q(ask,[],choices,answer,hint,why), ledger:{field,entries}
+});
 export const WANG_STOPS=["Misi","Teroka","Cuba","Ingat","Pengukuhan"];
 export const WANG_SOURCES=[
  ["Dokumen Penjajaran KSSR Edisi 3 · Wang Tahun 1","https://ecentral.my/wp-content/uploads/2024/09/DOKUMEN-PENJAJARAN_KSSR-MATEMATIK-TAHAP-1_EDISI-3-compressed.pdf#page=13"],
@@ -24,28 +28,28 @@ export const WANG_MISSIONS=[
  teach:[
  frame("Ini duit syiling. Lihat nombornya: lima, sepuluh, dua puluh dan lima puluh sen.",S(5,10,20,50)),
  frame("Ini wang kertas. RM dibaca ringgit. Ini satu, lima dan sepuluh ringgit.",R(1,5,10)),
- frame("Kedua-duanya ada nombor 5. Satu ialah lima sen. Satu lagi ialah lima ringgit. Baca unitnya.",S(5),R(5))],
- practice:q("Sentuh nilai duit syiling ini.",[S(20)],["20 sen","RM10","10 sen"],"20 sen","Cari nombor 20 dan unit sen.","Betul. Ini duit syiling dua puluh sen."),
+ frame("Kedua-duanya ada nombor 5. Satu ialah lima sen. Satu lagi ialah lima ringgit. Lihat tanda RM atau perkataan sen.",S(5),R(5))],
+ practice:q("Sentuh nilai duit syiling ini.",[S(20)],["20 sen","RM10","10 sen"],"20 sen","Cari nombor 20 dan perkataan sen.","Betul. Ini duit syiling dua puluh sen."),
  cards:[["Duit syiling","Baca nilai 5, 10, 20 atau 50 sen.",S(5,10,20,50)],["Wang kertas","Baca nilai RM1, RM5 atau RM10.",R(1,5,10)],["Nombor sama?","Nombor 5 sama, tetapi 5 sen dan RM5 berlainan nilai.",[...S(5),...R(5)]]],
  core:[
  q("Apakah nilai wang ini?",[S(5)],["5 sen","50 sen","RM5"],"5 sen","Baca nombor 5 dan perkataan sen.","Ini 5 sen."),
  q("Apakah nilai wang ini?",[R(1)],["RM5","RM1","5 sen"],"RM1","RM dibaca ringgit. Cari nombor 1.","Ini satu ringgit."),
- q("Ini duit syiling atau wang kertas?",[S(50)],["Wang kertas","Duit syiling"],"Duit syiling","Wang berbentuk bulat ini ada unit sen.","Ini duit syiling 50 sen."),
+ q("Ini duit syiling atau wang kertas?",[S(50)],["Wang kertas","Duit syiling"],"Duit syiling","Wang berbentuk bulat ini ada perkataan sen.","Ini duit syiling 50 sen."),
  q("Apakah nilai wang ini?",[R(10)],["10 sen","RM1","RM10"],"RM10","Baca tanda RM dan nombor 10.","Ini sepuluh ringgit."),
  q("Mana satu wang kertas?",[S(10),R(5)],["A","B"],"B","Cari wang yang ada tanda RM.","Wang B ialah wang kertas RM5.")],
  bonus:[
- q("Apakah nilai wang ini?",[S(10)],["RM10","10 sen","20 sen"],"10 sen","Baca nombor dan unit.","Ini sepuluh sen."),
- q("Mana satu duit syiling?",[R(1),S(5)],["A","B"],"B","Cari wang bulat yang ada unit sen.","Wang B ialah duit syiling 5 sen."),
+ q("Apakah nilai wang ini?",[S(10)],["RM10","10 sen","20 sen"],"10 sen","Baca nombor dan lihat tanda RM atau perkataan sen.","Ini sepuluh sen."),
+ q("Mana satu duit syiling?",[R(1),S(5)],["A","B"],"B","Cari wang bulat yang ada perkataan sen.","Wang B ialah duit syiling 5 sen."),
  q("Mana satu bernilai RM5?",[S(5),R(5),R(10)],["A","B","C"],"B","Cari tanda RM bersama nombor 5.","Wang B ialah RM5."),
- q("Apakah maksud RM?",[R(10)],["Sen","Ringgit"],"Ringgit","RM ialah tanda untuk nama unit wang kertas ini.","RM dibaca ringgit."),
- q("Adakah 5 sen sama nilai dengan RM5?",[S(5),R(5)],["Ya","Tidak"],"Tidak","Baca kedua-dua unit.","Lima sen dan lima ringgit berlainan nilai.")]
+ q("Apakah maksud RM?",[R(10)],["Sen","Ringgit"],"Ringgit","Cari tanda RM pada wang kertas.","RM dibaca ringgit."),
+ q("Adakah 5 sen sama nilai dengan RM5?",[S(5),R(5)],["Ya","Tidak"],"Tidak","Bandingkan perkataan sen dengan tanda RM.","Lima sen dan lima ringgit berlainan nilai.")]
 },{
  id:"nilai-wang",title:"Nilai Wang",sp:"3.1.2",scene:"Sediakan wang yang cukup",item:"Pemadam dan buku nota",
  story:"Aina hendak membeli pemadam berharga 40 sen. Adam pula mahu membeli buku nota berharga RM6. Mereka perlu sediakan wang yang cukup.",
  challenge:"Bantu Aina kumpulkan 40 sen. Kemudian, bantu Adam kumpulkan RM6.",
  result:"Aina menunjukkan dua syiling 20 sen. Adam menunjukkan sekeping RM5 dan sekeping RM1. Wang mereka cukup untuk membayar.",
  skill:"Kamu boleh menunjukkan nilai dengan beberapa keping wang. Kira sen dan ringgit secara berasingan.",
- open:[...S(10,20,50),...R(1,5,10)],end:S(20,20),endExtra:R(5,1),
+ open:[...S(10,20,20,50),...R(1,5,10)],end:S(20,20),endExtra:R(5,1),
  teach:[
  frame("Mulakan dengan satu syiling dua puluh sen.",S(20)),
  frame("Tambah satu lagi syiling dua puluh sen. Jumlahnya empat puluh sen.",S(20,20)),
@@ -62,7 +66,7 @@ export const WANG_MISSIONS=[
  result:"Adam dapat dua syiling 10 sen untuk satu syiling 20 sen. Bilangan keping berubah, tetapi nilainya sama.",
  skill:"Kamu boleh menukar wang tanpa mengubah jumlah nilainya.",
  open:S(20),end:S(10,10),
- teach:[frame("Adam bermula dengan satu syiling dua puluh sen.",S(20)),frame("Dua syiling sepuluh sen juga berjumlah dua puluh sen.",S(20),S(10,10)),frame("Untuk wang kertas, sekeping sepuluh ringgit boleh ditukar dengan dua keping lima ringgit.",R(10),R(5,5))],
+ teach:[frame("Adam bermula dengan satu syiling dua puluh sen.",S(20)),labelled("Dua syiling sepuluh sen juga berjumlah dua puluh sen.",["Sebelum","Selepas"],S(20),S(10,10)),labelled("Sekeping sepuluh ringgit boleh ditukar dengan dua keping lima ringgit.",["Sebelum","Selepas"],R(10),R(5,5))],
  practice:trade(S(20),S(5,10),S(10,10),"sen"),
  cards:[["Bilangan keping","Satu syiling 20 sen boleh ditukar dengan dua syiling 10 sen.",[...S(20),...S(10,10)]],["Wang kertas","RM10 sama nilai dengan dua keping RM5.",[...R(10),...R(5,5)]],["Nilai kekal","Kira kedua-dua kumpulan. Jumlahnya mesti sama.",S(10,5,5)]],
  core:[trade(S(10),S(5,5),S(5,10),"sen"),trade(S(50),S(20,20),S(20,20,10),"sen"),trade(R(5),R(1,1,1,1,1),R(1,1,1),"RM"),trade(R(10),R(5,1,1),R(5,5),"RM"),trade(S(20,20),S(20,10,10),S(20,20,10),"sen")],
@@ -74,9 +78,14 @@ export const WANG_MISSIONS=[
  result:"Aina catat RM5 masuk dan RM1 dibelanjakan. Kini dia tahu baki RM4 boleh disimpan.",
  skill:"Kamu boleh catat wang yang diterima, wang yang dibelanjakan dan baki.",
  open:R(5),end:R(1,1,1,1),
- teach:[frame("Aina terima lima ringgit sebagai hadiah. Catat lima ringgit sebagai wang masuk.",R(5)),frame("Dia belanja satu ringgit. Tulis satu ringgit pada ruangan belanja.",R(1)),frame("Lima ringgit tolak satu ringgit ialah empat ringgit. Itulah baki yang boleh disimpan.",R(1,1,1,1))],
- practice:op("Aina membeli penanda buku RM1. Dia perlu catat RM1 di ruangan mana?",R(1),["Wang masuk","Belanja"],"Belanja","Apabila membeli, wang keluar.","RM1 ialah wang yang dibelanjakan."),
- cards:[["Wang masuk","Wang yang diterima. Contoh: hadiah RM5.",R(5)],["Belanja","Wang yang dibayar untuk membeli barang.",R(1)],["Baki","Wang yang masih ada selepas berbelanja.",R(1,1,1,1)]],
+ teach:[
+ frame("Aina dapat lima ringgit sebagai hadiah. Wang saku juga ialah contoh wang yang kita dapat.",R(5)),
+ {...labelled("Aina terima lima ringgit. Catat lima ringgit di ruang Dapat.",["Hadiah"],R(5)),ledger:{entries:{dapat:"RM5"},field:"dapat"}},
+ {...labelled("Aina bayar satu ringgit untuk penanda buku. Catat satu ringgit di ruang Belanja.",["Harga penanda buku"],R(1)),ledger:{entries:{dapat:"RM5",belanja:"RM1"},field:"belanja"}},
+ {...labelled("Lima ringgit tolak satu ringgit ialah empat ringgit. Aina boleh simpan empat ringgit.",["Wang yang tinggal"],R(1,1,1,1)),ledger:{entries:{dapat:"RM5",belanja:"RM1",simpan:"RM4"},field:"simpan"}}
+ ],
+ practice:op("Aina membeli penanda buku RM1. Dia perlu catat RM1 di ruangan mana?",R(1),["Dapat","Belanja"],"Belanja","Apabila membeli, wang keluar.","RM1 ialah wang yang dibelanjakan."),
+ cards:[["Wang masuk","Wang yang diterima. Contoh: hadiah RM5.",R(5)],["Belanja","Wang yang dibayar untuk membeli barang.",R(1)],["Wang yang tinggal dipanggil apa?","Baki. Aina boleh simpan baki itu.",R(1,1,1,1)],["Dari mana Aina dapat wang?","Aina dapat wang daripada hadiah. Wang saku juga satu sumber.",R(5)]],
  core:[
  op("Ibu memberi Adam RM1. Catat di ruangan mana?",R(1),["Belanja","Wang masuk"],"Wang masuk","Adam menerima wang.","RM1 dicatat sebagai wang masuk."),
  op("Adam membeli pensel 50 sen. Catat di ruangan mana?",S(50),["Wang masuk","Belanja"],"Belanja","Adam membayar kepada kedai.","50 sen dicatat sebagai belanja."),
@@ -96,9 +105,9 @@ export const WANG_MISSIONS=[
  result:"Harga kedua-dua barang ialah 70 sen. Daripada 80 sen, Adam masih ada 10 sen.",
  skill:"Kamu boleh tambah harga barang dan tolak wang yang dibayar untuk mencari baki.",
  open:S(50,20,10),end:S(10),
- teach:[frame("Pensel berharga lima puluh sen. Pemadam berharga dua puluh sen.",S(50),S(20)),frame("Tambah kedua-dua harga. Lima puluh sen tambah dua puluh sen ialah tujuh puluh sen.",S(50,20)),frame("Adam ada lapan puluh sen. Dia bayar tujuh puluh sen. Bakinya sepuluh sen.",S(50,20,10),S(50,20),S(10))],
+ teach:[frame("Pensel berharga lima puluh sen. Pemadam berharga dua puluh sen.",S(50),S(20)),frame("Tambah kedua-dua harga. Lima puluh sen tambah dua puluh sen ialah tujuh puluh sen.",S(50,20)),labelled("Adam ada lapan puluh sen. Dia bayar tujuh puluh sen. Bakinya sepuluh sen.",["Wang yang ada","Wang dibayar","Baki"],S(50,20,10),S(50,20),S(10))],
  practice:op("Pensel 50 sen dan pemadam 20 sen. Berapa jumlah harga?",S(50,20),["30 sen","60 sen","70 sen"],"70 sen","Tambah harga pensel dan pemadam.","50 sen + 20 sen = 70 sen."),
- cards:[["Jumlah harga","Tambah harga setiap barang.",S(50,20)],["Baki","Tolak jumlah harga daripada wang yang ada.",S(10)],["Pilih operasi","Tambah untuk jumlah. Tolak untuk tahu baki.",[...R(5),...R(1)]]],
+ cards:[["Jumlah harga","Tambah harga setiap barang.",S(50,20)],["Baki","Tolak jumlah harga daripada wang yang ada.",S(10)],["Tambah atau tolak?","Tambah untuk jumlah harga. Tolak untuk tahu baki.",[...R(5),...R(1)]]],
  core:[
  op("Adam ada 50 sen. Dia bayar 10 sen. Berapa baki?",S(50,10),["40 sen","60 sen","10 sen"],"40 sen","Wang dikeluarkan. Gunakan tolak.","50 sen − 10 sen = 40 sen."),
  op("Pensel 20 sen. Pemadam 10 sen. Berapa jumlah harga?",S(20,10),["10 sen","20 sen","30 sen"],"30 sen","Tambahkan harga kedua-dua barang.","20 sen + 10 sen = 30 sen."),
@@ -112,3 +121,25 @@ export const WANG_MISSIONS=[
  op("Adam beli pemadam 20 sen dan pembaris 20 sen. Dia ada 50 sen. Berapa baki?",S(20,20),["30 sen","10 sen","20 sen"],"10 sen","Tambah kedua-dua harga dahulu, kemudian tolak daripada 50 sen.","20 sen + 20 sen = 40 sen. 50 sen − 40 sen = 10 sen."),
  op("Aina membeli buku RM5 dan pemadam RM1. Dia ada RM10. Berapa baki?",R(5,1),["RM4","RM5","RM6"],"RM4","Tambah harga kedua-duanya dahulu. Kemudian tolak daripada RM10.","RM5 + RM1 = RM6. RM10 − RM6 = RM4.")]
 }];
+
+// Short, guided attempts before the separate five-question Pengukuhan.
+export const WANG_CUBA=Object.fromEntries(WANG_MISSIONS.map(m=>[m.id,[
+ ...(m.id==="dapat-dan-catat-wang"?[]:[m.practice]),
+ ...({
+ "kenali-wang":[
+ q("Sentuh nilai wang kertas ini.",[R(5)],["5 sen","RM5","RM1"],"RM5","Lihat tanda RM dan nombor 5.","Ini wang kertas lima ringgit."),
+ q("Yang mana satu wang kertas?",[S(5),R(5)],["A","B"],"B","Cari wang yang panjang dan ada tanda RM.","Wang B ialah wang kertas RM5. Wang A ialah syiling 5 sen.")],
+ "nilai-wang":[
+ count(R(5,1),"RM",["RM5","RM6","RM10"]),
+ count(S(50,50),"sen",["50 sen","100 sen","10 sen"])],
+ "tukar-wang":[
+ trade(R(10),R(5,1),R(5,5),"RM")],
+ "dapat-dan-catat-wang":[
+ catat("Aina dapat hadiah RM5. Sentuh nilai untuk ruang Dapat.","dapat",["RM1","RM5"],"RM5","Hadiah ialah wang yang Aina dapat.","Catat RM5 di ruang Dapat."),
+ catat("Aina bayar RM1. Sentuh nilai untuk ruang Belanja.","belanja",["RM5","RM1"],"RM1","Aina bayar satu ringgit.","Catat RM1 di ruang Belanja.",{dapat:"RM5"}),
+ catat("Aina dapat RM5 dan belanja RM1. Berapa yang boleh disimpan?","simpan",["RM3","RM4","RM5"],"RM4","Tolak satu ringgit daripada lima ringgit.","Catat RM4 di ruang Simpan.",{dapat:"RM5",belanja:"RM1"})],
+ "selesaikan":[
+ {...q("Adam ada 80 sen. Dia bayar 70 sen. Berapa wang yang tinggal?",[S(50,20,10),S(50,20)],["10 sen","70 sen","80 sen"],"10 sen","Tolak 70 sen daripada 80 sen.","Baki Adam ialah 10 sen."),labels:["Wang yang ada","Wang dibayar"]},
+ {...q("Buku RM5 dan pemadam RM1. Adam ada RM5. Cukupkah wang Adam?",[R(5),R(5,1)],["Cukup","Tidak cukup"],"Tidak cukup","Kira harga dahulu, kemudian bandingkan dengan RM5.","Harga semuanya RM6. Adam hanya ada RM5."),labels:["Wang yang ada","Harga barang"]}]
+ })[m.id]
+]]));

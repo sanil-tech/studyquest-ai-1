@@ -1,6 +1,7 @@
 import React,{useEffect,useState} from "react";
 import {Play,Pause} from "lucide-react";
 import WangVisual from "./WangVisual";
+import WangLedger from "./WangLedger";
 export default function WangTeach({frames,onFinish,button}){
  const [index,setIndex]=useState(0),[visited,setVisited]=useState(0),[play,setPlay]=useState(false);
  const move=(i)=>{setIndex(i);setVisited(v=>Math.max(v,i));};
@@ -9,11 +10,12 @@ export default function WangTeach({frames,onFinish,button}){
   const timer=setTimeout(()=>{if(index===frames.length-1)setPlay(false);else move(index+1);},Math.max(4500,frames[index].say.length*69));
   return()=>clearTimeout(timer);
  },[index,play,frames]);
- const labels=frames[index].groups.length===3?["Wang Adam","Harga barang","Baki"]:[];
+ const labels=frames[index].labels||[];
  return <section className="mx-auto max-w-2xl space-y-3 text-center">
  <h2 className="text-xl font-black">Lihat cara Suku</h2>
  <p className="text-sm font-bold">Langkah {index+1} / {frames.length}</p>
  <WangVisual groups={frames[index].groups} labels={labels}/>
+ {frames[index].ledger&&<WangLedger {...frames[index].ledger}/>}
  <p className="py-2 text-lg font-bold" aria-live="polite">{frames[index].say}</p>
  <div className="flex flex-wrap justify-center gap-2"><button className={button} onClick={()=>{if(!play&&index===frames.length-1)move(0);setPlay(v=>!v);}}>{play?<Pause size={17}/>:<Play size={17}/>} {play?"Jeda":"Main demo"}</button>
  <button className={button} disabled={index===0} onClick={()=>{setPlay(false);move(index-1);}}>Sebelumnya</button>

@@ -4,7 +4,7 @@ import {ArrowLeft,ArrowRight,Coins} from "lucide-react";
 import StudyQuestPreviewTrail from "@/components/StudyQuestPreviewTrail";
 import MissionEndReward from "@/components/lesson/MissionEndReward";
 import {previewMissionAward} from "@/lib/missionClosingFlow.mjs";
-import {WANG_MISSIONS,WANG_SOURCES} from "@/data/kssr/wangTahun1.mjs";
+import {WANG_MISSIONS,WANG_SOURCES,WANG_CUBA} from "@/data/kssr/wangTahun1.mjs";
 import WangQuestion from "@/components/wang/WangQuestion";
 import WangStory from "@/components/wang/WangStory";
 import WangTeach from "@/components/wang/WangTeach";
@@ -13,10 +13,12 @@ const btn="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bor
 const primary=btn+" bg-emerald-900 text-white";
 export default function AdminWangPreview(){
  const [index,setIndex]=useState(0),[stage,setStage]=useState(0),[furthest,setFurthest]=useState(0),[review,setReview]=useState(true),[question,setQuestion]=useState(0),[done,setDone]=useState(false),[bonus,setBonus]=useState(false),[bonusDone,setBonusDone]=useState(false);
+ const [cubaIndex,setCubaIndex]=useState(0);
  const active=WANG_MISSIONS[index];
+ const cuba=WANG_CUBA[active.id];
  const questionSet=bonus?active.bonus:active.core;
  const go=(to)=>{setStage(to);setFurthest(v=>Math.max(v,to));setQuestion(0);setDone(false);setBonus(false);setBonusDone(false);};
- const select=(to)=>{setIndex(to);setFurthest(0);setStage(0);setQuestion(0);setDone(false);setBonus(false);setBonusDone(false);};
+ const select=(to)=>{setIndex(to);setCubaIndex(0);setFurthest(0);setStage(0);setQuestion(0);setDone(false);setBonus(false);setBonusDone(false);};
  const advancing=()=>{if(question<questionSet.length-1)setQuestion(v=>v+1);else if(bonus)setBonusDone(true);else setDone(true);};
  return <main className="min-h-screen bg-[#F3F8F3] text-emerald-950"><div className="mx-auto max-w-5xl space-y-3 p-3 sm:p-5">
  <header className="rounded-2xl bg-white p-4 shadow-sm">
@@ -32,7 +34,11 @@ export default function AdminWangPreview(){
  <article key={active.id+":"+stage} className="rounded-3xl border border-emerald-800/15 bg-white p-3 shadow-sm sm:p-5">
  {stage===0&&<><WangStory lesson={active}/><div className="mt-3 flex justify-center"><button className={primary} onClick={()=>go(1)}>Mulakan Pengembaraan <ArrowRight size={16} aria-hidden/></button></div></>}
  {stage===1&&<WangTeach frames={active.teach} onFinish={()=>go(2)} button={btn}/>}
- {stage===2&&<WangQuestion data={active.practice} primaryText="Pergi ke Ingat" onSuccess={()=>go(3)}/>}
+ {stage===2&&<>
+  <p className="mb-2 text-center text-sm font-bold">Cuba · Latihan {cubaIndex+1} / {cuba.length}</p>
+  <WangQuestion key={cubaIndex} data={cuba[cubaIndex]} primaryText={cubaIndex===cuba.length-1?"Pergi ke Ingat":"Latihan seterusnya"}
+    onSuccess={()=>cubaIndex===cuba.length-1?go(3):setCubaIndex(i=>i+1)}/>
+ </>}
  {stage===3&&<WangFlashcards cards={active.cards} onFinish={()=>go(4)} button={btn}/>}
  {stage===4&&(done&&!bonus?<><WangStory lesson={active} ending/><div className="mt-4 flex flex-wrap justify-center gap-3"><MissionEndReward reward={previewMissionAward(active.id)} preview={true} hasClip={false} voiceEnabled={false} sound={false} onMap={()=>select(0)} onNext={index<WANG_MISSIONS.length-1?()=>select(index+1):undefined} onBonus={()=>{setQuestion(0);setBonus(true);}}/></div></>:bonusDone?<div className="space-y-3 text-center"><h2 className="text-xl font-black">Syabas! Bonus selesai.</h2><p>Ini pratonton, jadi syiling tidak disimpan.</p><button className={primary} onClick={()=>{setBonus(false);setBonusDone(false);}}>Kembali ke Misi Berjaya</button></div>:<><p className="mb-2 text-center text-sm font-black">{bonus?"Bonus":"Pengukuhan"} · Soalan {question+1} / {questionSet.length}</p><WangQuestion key={String(bonus)+":"+question} data={questionSet[question]} primaryText={question===questionSet.length-1?"Selesai":"Soalan seterusnya"} onSuccess={advancing}/></>)}
  </article>
