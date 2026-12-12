@@ -864,11 +864,26 @@ export default function AdminContentStudio() {
       const spCode = meta.sp_code || "1.1.1";
       const targetTp = meta.tp_level || meta.target_tp || "TP3";
 
-      const existingPublishedManifest = await fetchExistingPublishedManifest(base44, spCode);
+      const sukuStudio = activeLesson.blocks?.find(b => b.block_type === "STORY_HOOK")?.content?.suku_journey;
+      const useSukuStudio = sukuStudio?.format === "studio-suku-v1" &&
+        yearLevel === "Tahun 1" && subjectName === "Matematik" && topicName === "Masa dan Waktu" &&
+        subtopicName === "Kenali Waktu" && spCode === "5.1.1";
+      if (useSukuStudio) {
+        const audio = sukuStudio.clips || {};
+        const slots = ["opening","cuba","ingat","retry","closing","bonus-intro","bonus-done",
+          ...Array.from({length:4},(_,i)=>["teroka-"+i,"ingat-"+i]).flat(),
+          ...Array.from({length:10},(_,i)=>["soalan-"+i,"betul-"+i]).flat()];
+        if (!slots.every(k => typeof audio[k] === "string" && audio[k].startsWith("https://media.base44.com/files/public/"))) {
+          throw new Error("Audio Suku belum lengkap. Uji semua klip sebelum terbit.");
+        }
+      }
+      const existingPublishedManifest = useSukuStudio ? {} : await fetchExistingPublishedManifest(base44, spCode);
       const targetVoices =
         publishVoiceScope === "both" ? ["cikgu_aisyah", "cikgu_hakim"] : ["cikgu_aisyah"];
 
-      const { enrichedLesson, stats } = await pregenerateAndUploadLessonAudio({
+      const { enrichedLesson, stats } = useSukuStudio
+        ? {enrichedLesson:activeLesson,stats:{total:35,reused:35,generated:0,synced:35,ttsUnavailable:false}}
+        : await pregenerateAndUploadLessonAudio({
         base44,
         lesson: activeLesson,
         voices: targetVoices,
@@ -896,6 +911,7 @@ export default function AdminContentStudio() {
         sk_code: skCode,
         sp_code: spCode,
         target_tp: targetTp,
+        ...(useSukuStudio?{topic_id:"6a67751abb108f8219842e86"}:{}),
         package: {
           version: "2.0",
           subject: subjectName,
@@ -938,7 +954,7 @@ export default function AdminContentStudio() {
       });
       const pubData = pubRes?.data;
 
-      if (pubData?.success === false) {
+      if (pubData?.success === false || (useSukuStudio && pubData?.success !== true)) {
         throw new Error(pubData?.error || "Gagal menerbitkan versi pelajaran.");
       }
 

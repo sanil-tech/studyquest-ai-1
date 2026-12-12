@@ -733,8 +733,11 @@ function LessonPageContent() {
                 }
               }
             }
-            setShowCelebration(true);
-            confetti({ particleCount: 300, spread: 120, origin: { y: 0.5 } });
+            const usesSukuStudio = v2LessonData?.blocks?.some(b => b.block_type === "STORY_HOOK" && b.content?.suku_journey?.format === "studio-suku-v1");
+            if (!usesSukuStudio) {
+              setShowCelebration(true);
+              confetti({ particleCount: 300, spread: 120, origin: { y: 0.5 } });
+            }
           }}
           onNavigateBack={() => navigate(`/study/${subjectId || ''}`)}
           onMistake={handleMistake}
