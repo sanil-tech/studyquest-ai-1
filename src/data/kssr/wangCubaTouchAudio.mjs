@@ -1,5 +1,7 @@
 // One displayed and spoken source for each pre-recorded Leda teaching cue.
 export const WANG_CUBA_SCRIPT=Object.freeze({
+ "exchange100Note": "Betul! Dua syiling lima puluh sen sama nilai dengan satu ringgit. Syiling bertukar menjadi wang kertas, tetapi nilainya tetap sama. Jom cari cara lain dengan syiling dua puluh sen.",
+ "exchange100Coins": "Betul! Dua syiling lima puluh sen sama nilai dengan lima syiling dua puluh sen. Bilangan syiling berubah, tetapi nilainya tetap sama. Jom bandingkan dua kumpulan syiling.",
  "target40": "Aina perlukan empat puluh sen. Pilih syiling satu demi satu. Untuk keluarkan syiling, sentuh syiling itu di dalam dulang.",
  "targetTooMuch": "Jumlah melebihi empat puluh sen. Sentuh satu syiling di dalam dulang untuk mengeluarkannya.",
  "total10": "Jumlah di dulang: sepuluh sen.",
@@ -28,6 +30,8 @@ export const WANG_CUBA_SCRIPT=Object.freeze({
  "done": "Syabas! Sekarang jawab soalan."
 });
 export const WANG_CUBA_AUDIO=Object.freeze({
+ "exchange100Note": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/221be75cd5ef276ff01c84ce3129c6b2_speech_23c92ea1.audio",
+ "exchange100Coins": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0e6e891a6b6fa98775746c1781158ed0_speech_8d497749.audio",
  "target40": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/dde1df157685d35119e3c107fe899e7a_speech_db3786e4.audio",
  "targetTooMuch": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a9daf33ceb783951bbb2dbd5c198965a_speech_d9a6d0c8.audio",
  "total10": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e03edc5246fce49f6e888a9026aa0b6d_speech_b83fc94d.audio",
