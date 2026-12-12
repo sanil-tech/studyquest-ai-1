@@ -1,14 +1,14 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {WANG_MISSIONS as m,WANG_STOPS} from "../src/data/kssr/wangTahun1.mjs";
+import {WANG_MISSIONS as m,WANG_STOPS,WANG_CUBA} from "../src/data/kssr/wangTahun1.mjs";
 const valid=new Set(["5 sen","10 sen","20 sen","50 sen","RM1","RM5","RM10"]);
 const amount=g=>g.reduce((s,v)=>s+parseInt(v.replace("RM","")),0);
 test("lima misi mengikut katalog dan aliran Jejak Suku",()=>{
  assert.deepEqual(m.map(l=>l.title),["Kenali Wang","Nilai Wang","Tukar Wang","Dapat Wang dan Catat Wang","Selesaikan"]);
  assert.deepEqual(WANG_STOPS,["Misi","Teroka","Cuba","Ingat","Pengukuhan"]);
 });
-for(const l of m)test(l.title+" · 5 teras, 5 bonus, dan satu Cuba",()=>{
+for(const l of m)test(l.title+" · 5 teras, 5 bonus, dan Cuba berpandu",()=>{
  assert.equal(l.core.length,5);assert.equal(l.bonus.length,5);assert.ok(l.teach.length>=3);
  assert.ok(l.open.every(v=>valid.has(v))&&l.end.every(v=>valid.has(v)));
  assert.ok(l.story&&l.challenge&&l.result&&l.skill&&l.cards.length>=3);
@@ -47,4 +47,44 @@ test("pembukaan ringkas, watak sejajar dengan gambar, penutup tidak guna semula 
  }
  const story=readFileSync("src/components/wang/WangStory.jsx","utf8");
  assert.match(story,/!ending&&lesson\.openingArt/);
+});
+test("Cuba berpandu meliputi kelima-lima misi, berbeza daripada Pengukuhan",()=>{
+ assert.deepEqual(m.map(x=>WANG_CUBA[x.id].length),[3,3,2,3,3]);
+ for(const x of m) for(const q of WANG_CUBA[x.id]){
+  assert.ok(q.ask&&q.hint&&q.why&&q.show.flat().every(v=>valid.has(v)));
+  assert.equal(q.choices.filter(v=>v===q.answer).length,1);
+  if(q.ask==="Berapa nilai wang ini?") assert.equal(Number(q.answer.match(/\d+/)[0]),amount(q.show[0]));
+  if(q.choices[0]==="Kumpulan A") {
+    const [a,b,c]=q.show.map(amount);
+    assert.equal(q.answer==="Kumpulan A"?b:c,a);
+    assert.notEqual(q.answer==="Kumpulan A"?c:b,a);
+  }
+ }
+ const [syiling,kertas,banding]=WANG_CUBA["kenali-wang"];
+ assert.equal(syiling.answer,"20 sen");
+ assert.equal(kertas.answer,"RM5");
+ assert.deepEqual(banding.show,[["5 sen"],["RM5"]]);
+ assert.equal(banding.answer,"B");
+});
+test("Wang tersedia membolehkan kumpulan 40 sen; pertukaran tunjuk kedua-dua sisi",()=>{
+ const nilai=m.find(x=>x.id==="nilai-wang");
+ assert.equal(nilai.open.filter(x=>x==="20 sen").length,2);
+ const tukar=m.find(x=>x.id==="tukar-wang");
+ for(const step of tukar.teach.slice(1)){
+  assert.deepEqual(step.labels,["Sebelum","Selepas"]);
+  assert.equal(amount(step.groups[0]),amount(step.groups[1]));
+ }
+});
+test("Contoh dan Cuba mencatat Dapat, Belanja dan Simpan tanpa bocor kotak semasa",()=>{
+ const catat=m.find(x=>x.id==="dapat-dan-catat-wang");
+ assert.deepEqual(catat.teach.at(-1).ledger.entries,{dapat:"RM5",belanja:"RM1",simpan:"RM4"});
+ const items=WANG_CUBA[catat.id];
+ assert.deepEqual(items.map(q=>[q.ledger.field,q.answer]),[["dapat","RM5"],["belanja","RM1"],["simpan","RM4"]]);
+ assert.ok(items.every(q=>!(q.ledger.field in q.ledger.entries)));
+});
+test("Pratonton mengikuti semua latihan Cuba sebelum Ingat",()=>{
+ const page=readFileSync("src/pages/AdminWangPreview.jsx","utf8");
+ assert.match(page,/data=\{cuba\[cubaIndex\]\}/);
+ assert.match(page,/cubaIndex===cuba\.length-1\?go\(3\):setCubaIndex/);
+ assert.match(readFileSync("src/components/wang/WangQuestion.jsx","utf8"),/data\.ledger.*WangLedger/);
 });
