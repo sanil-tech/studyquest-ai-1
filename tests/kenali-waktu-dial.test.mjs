@@ -38,3 +38,12 @@ test('Tombol menunjukkan waktu contoh pada kedudukan jarum jam yang betul',()=>{
  ]);
  assert.deepEqual(clockHandAngles(3,30),{hour:105,minute:180});
 });
+
+test('Petunjuk Kad Ingat tidak membocorkan perkataan jawapan pada muka kad',()=>{
+ assert.equal(TIME_PERIODS.length,4);
+ const pattern=/\b(?:pagi|tengah hari|petang|malam)\b/i;
+ for(const p of TIME_PERIODS) assert.doesNotMatch(p.frontCue,pattern);
+ const ui=readFileSync('src/components/lesson/ReviewedStudioJourney.jsx','utf8');
+ assert.match(ui,/shown\?<><span[^\n]*data-memory-answer/);
+ assert.match(ui,/Waktu apakah ini\?/);
+});

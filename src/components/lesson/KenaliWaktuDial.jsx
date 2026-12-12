@@ -8,11 +8,11 @@ const tones=["text-orange-800","text-amber-800","text-rose-800","text-indigo-800
 const hours=[12,1,2,3,4,5,6,7,8,9,10,11];
 const count=TIME_PERIODS.length;
 
-export function KenaliWaktuScene({index}){
+export function KenaliWaktuScene({index,description}){
  const scene=TIME_PERIODS[index];
  if(!scene)return null;
  return <div className="mx-auto aspect-[11/5] w-full max-w-[42rem] rounded-xl border border-emerald-100 bg-teal-100 bg-no-repeat shadow-sm"
-  role="img" aria-label={scene.cue} data-time-scene={scene.id}
+  role="img" aria-label={description??scene.cue} data-time-scene={scene.id}
   style={{backgroundImage:"url('/kenali-waktu/pantai-empat-waktu.svg')",backgroundSize:"100% 400%",backgroundPosition:"center "+(100*index/(count-1))+"%"}}/>;
 }
 

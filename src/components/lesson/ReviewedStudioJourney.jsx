@@ -30,7 +30,7 @@ export default function ReviewedStudioJourney({lesson,onFinish,onMap,preview}){
  const right=q&&answer===q.correct_index;
  const phase=trail.stop;
  const last=entries.length-1;
- const clip=page==="bonus-intro"?"bonus-intro":page==="bonus-done"?"bonus-done":trail.done&&page!=="bonus"?"closing":phase===0?"opening":phase===1?"teroka-"+look:phase===2?null:phase===3?(shown?"ingat-"+memory:"ingat"):!q?null:answer===null?"soalan-"+bankIndex:right?"betul-"+bankIndex:"retry";
+ const clip=page==="bonus-intro"?"bonus-intro":page==="bonus-done"?"bonus-done":trail.done&&page!=="bonus"?"closing":phase===0?"opening":phase===1?"teroka-"+look:phase===2?null:phase===3?(shown?"ingat-"+memory:memory===0&&!remembered.includes(0)?"ingat":null):!q?null:answer===null?"soalan-"+bankIndex:right?"betul-"+bankIndex:"retry";
  function choose(i){
   if(right||!q)return;
   if(i===q.correct_index){if(!mistake&&page==="core")setFirstTry(x=>x+1);}
@@ -77,7 +77,15 @@ export default function ReviewedStudioJourney({lesson,onFinish,onMap,preview}){
    phase===2?<><h3 className={title}>Cuba: Tombol waktu</h3><KenaliWaktuDial value={dial} onChoose={index=>setDial(current=>selectTimeDial(current,index))}/>
     <button className={WANG_PRIMARY} disabled={dial.ordered!==TIME_PERIODS.length} onClick={go}>Pergi ke Ingat</button></>:
    phase===3?<><h3 className={title}>Kad Ingat {memory+1} / {recap.length}</h3>
-    <button className={WANG_BUTTON+" min-h-24 w-full flex-col"} aria-pressed={shown} onClick={reveal}><span>{recap[memory].term}</span>{shown?<span>{recap[memory].definition}</span>:<span>Sentuh kad untuk lihat jawapan</span>}</button>
+    <p className="text-sm text-emerald-950">Lihat gambar dan teka waktunya.</p>
+    <button type="button" data-memory-card data-memory-revealed={shown}
+     className={WANG_BUTTON+" min-h-24 w-full flex-col gap-2 px-3 py-3 sm:px-4"} aria-pressed={shown}
+     aria-label={shown?recap[memory].term+". "+recap[memory].definition+" Sentuh untuk tutup jawapan.":TIME_PERIODS[memory].frontCue+" Waktu apakah ini? Sentuh untuk semak jawapan."}
+     onClick={reveal}>
+     <KenaliWaktuScene index={memory} description={TIME_PERIODS[memory].frontCue}/>
+     {shown?<><span className="text-2xl font-black text-emerald-950" data-memory-answer>{recap[memory].term}</span><span>{recap[memory].definition}</span><span className="text-xs">Sentuh untuk tutup jawapan</span></>:<><span className="text-lg font-black text-emerald-950">Waktu apakah ini?</span><span className="text-sm">Sentuh kad untuk semak jawapan</span></>}
+    </button>
+    <span className="sr-only" role="status">{shown?recap[memory].term+". "+recap[memory].definition:""}</span>
     {memory<recap.length-1?<button className={WANG_PRIMARY} disabled={!remembered.includes(memory)} onClick={()=>{setMemory(i=>i+1);setShown(false)}}>Kad seterusnya</button>:
     <button className={WANG_PRIMARY} disabled={remembered.length!==recap.length} onClick={go}>Pergi ke Pengukuhan</button>}</>:
    q?<><h3 className={title}>{page==="bonus"?"Bonus":"Pengukuhan"} · Soalan {qIndex+1} / {entries.length}</h3>

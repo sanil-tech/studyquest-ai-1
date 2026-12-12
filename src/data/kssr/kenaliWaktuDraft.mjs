@@ -29,15 +29,15 @@ export const KENALI_WAKTU_DRAFT = {
         "teroka-2": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f66960047241134816f89b5c11c8fe3b_speech_c40e3edf.audio",
         "teroka-3": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8e3c39db27f74f2babbcc6694f679fc7_speech_c338ea70.audio",
         "cuba": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5827adf152d692467911c38000f3b841_speech_5daf38fd.audio",
-        "ingat": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ed390b7f38658f03e72b62fc270cefff_speech_1b23c6a0.audio",
+        "ingat": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/54147717cad798c717951954374f5942_speech_c64391b7.audio",
         "retry": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/47ce9bdebc3782e11fc8ccdedfa2f43d_speech_288c8677.audio",
         "closing": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ae5627d627864248627fdcc0ac9d8764_speech_2acfac5a.audio",
         "bonus-intro": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1ab999c8b4bb38e8f34ced1de5db8fa5_speech_dd06d688.audio",
         "bonus-done": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d08c24e06c2c3fdb42f518cb86af285e_speech_0e97f278.audio",
-        "ingat-0": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a1a7bfbf8ea8b021629982086b29a545_speech_c918769a.audio",
-        "ingat-1": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/285d040611aac69642e5691d1712a3f2_speech_58e7b6d8.audio",
-        "ingat-2": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/dcacbf16fc1fe1d46e7180b15734ebd5_speech_de711730.audio",
-        "ingat-3": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f82ab178fd44b88875577a551852a570_speech_06255496.audio",
+        "ingat-0": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/af1269b53122a6617d517ac95cc85959_speech_00beeb78.audio",
+        "ingat-1": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d832d85fd7493d3218652a7b1fbe4931_speech_5ca05a11.audio",
+        "ingat-2": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/291ea10645b409d83788ad00780cae84_speech_2d2c7c3d.audio",
+        "ingat-3": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d1ec9d863976b9cda09fa202cb560302_speech_475c5350.audio",
         "soalan-0": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9d2a4ca2a70e9d98ce84e2586c4130f4_speech_ddfd8599.audio",
         "betul-0": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0493455bbf47ab35f29bd22122dc5e42_speech_6456b70a.audio",
         "soalan-1": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/243e9611a1eac9cdb8e24830def9a6ff_speech_6f9cb5fd.audio",
@@ -301,19 +301,19 @@ export const KENALI_WAKTU_DRAFT = {
     "flashcards": [
       {
         "term": "Pagi",
-        "definition": "Dalam cerita ini, Suku bangun tidur pada waktu pagi."
+        "definition": "Suku bangun tidur."
       },
       {
         "term": "Tengah hari",
-        "definition": "Dalam cerita ini, Suku makan bersama Kawan Ketam."
+        "definition": "Suku makan bersama Kawan Ketam."
       },
       {
         "term": "Petang",
-        "definition": "Dalam cerita ini, matahari hampir terbenam."
+        "definition": "Suku melihat matahari hampir terbenam."
       },
       {
         "term": "Malam",
-        "definition": "Dalam cerita ini, Suku melihat bintang."
+        "definition": "Suku mendongak melihat bintang."
       }
     ]
   },
