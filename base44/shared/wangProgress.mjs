@@ -1,7 +1,7 @@
 import {finishValidatedSubtopic,finishValidatedSubtopicBonus,withSubtopicPupilLock} from "./subtopicCompletionReward.mjs";
 
 export const WANG_TOPIC="6a67751abb108f8219842e85";
-export const WANG_BANK=Object.freeze({"kenali-wang":{"title":"Kenali Wang","sp":"3.1.1","core":[0,1,1,2,1],"bonus":[1,1,1,1,1]},"nilai-wang":{"title":"Nilai Wang","sp":"3.1.2","core":[1,2,0,2,1],"bonus":[0,2,1,2,2]},"tukar-wang":{"title":"Tukar Wang","sp":"3.1.3","core":[0,1,0,1,0],"bonus":[0,1,1,0,0]},"dapat-dan-catat-wang":{"title":"Dapat Wang dan Catat Wang","sp":"3.2.1","core":[1,1,1,0,2],"bonus":[1,1,2,0,0]},"selesaikan":{"title":"Selesaikan","sp":"3.2.1","core":[0,2,1,0,2],"bonus":[0,2,1,1,0]}});
+export const WANG_BANK=Object.freeze({"kenali-wang":{"title":"Kenali Wang","sp":"4.1.1","core":[0,1,1,2,1],"bonus":[1,1,1,1,1]},"nilai-wang":{"title":"Nilai Wang","sp":"4.1.2","core":[1,2,0,2,1],"bonus":[0,2,1,2,2]},"tukar-wang":{"title":"Tukar Wang","sp":"4.1.3","core":[0,1,0,1,0],"bonus":[0,1,1,0,0]},"dapat-dan-catat-wang":{"title":"Dapat Wang dan Catat Wang","sp":"4.2.2","core":[1,1,1,0,2],"bonus":[1,1,2,0,0]},"selesaikan":{"title":"Selesaikan","sp":"4.3.1","core":[0,2,1,0,2],"bonus":[0,2,1,1,0]}});
 const REVISION="wang-tahun1-leda-1";
 async function loadPinned(db){
  const lessons=await db.Lesson.filter({topic_id:WANG_TOPIC,source_textbook_version:REVISION,content_status:"published"},"topic_name",6);
