@@ -135,7 +135,7 @@
         ],
         "answer": "Kubus",
         "hint": "Lihat muka dadu yang berbentuk segi empat sama.",
-        "why": "Jawapannya kubus. Lihat muka dadu yang berbentuk segi empat sama.",
+        "why": "Bentuk keseluruhan dadu ialah kubus.",
         "visual": {
           "kind": "diagram-brief",
           "label": "Dadu geometri"
@@ -150,7 +150,7 @@
         ],
         "answer": "Kuboid",
         "hint": "Lihat kotak yang memanjang.",
-        "why": "Jawapannya kuboid. Lihat kotak yang memanjang.",
+        "why": "Kotak ini berbentuk kuboid. Ia memanjang dan mempunyai permukaan rata.",
         "visual": {
           "kind": "diagram-brief",
           "label": "Kotak kasut memanjang"
@@ -165,7 +165,7 @@
         ],
         "answer": "Silinder",
         "hint": "Perhatikan bentuk tin dan kedua-dua hujungnya.",
-        "why": "Jawapannya silinder. Perhatikan bentuk tin dan kedua-dua hujungnya.",
+        "why": "Silinder mempunyai dua hujung rata berbentuk bulatan.",
         "visual": {
           "kind": "diagram-brief",
           "label": "Tin lurus tanpa rim menonjol"
@@ -180,7 +180,7 @@
         ],
         "answer": "Sfera",
         "hint": "Lihat bentuk bola dari semua arah.",
-        "why": "Jawapannya sfera. Lihat bentuk bola dari semua arah.",
+        "why": "Sfera membulat dari semua arah, seperti bola.",
         "visual": {
           "kind": "diagram-brief",
           "label": "Bola polos"
@@ -195,7 +195,7 @@
         ],
         "answer": "Piramid tapak segi empat sama",
         "hint": "Perhatikan tapak dan muka tepinya.",
-        "why": "Jawapannya piramid tapak segi empat sama. Perhatikan tapak dan muka tepinya.",
+        "why": "Piramid ini mempunyai empat permukaan segi tiga yang bertemu di puncak dan satu tapak segi empat sama.",
         "visual": {
           "kind": "diagram-brief",
           "label": "Piramid 3D dipusing; tapak segi empat sama diasingkan sebagai inset"
@@ -212,7 +212,7 @@
         ],
         "answer": "Kon",
         "hint": "Lihat hujung yang tirus dan tapak bulat.",
-        "why": "Jawapannya kon. Lihat hujung yang tirus dan tapak bulat.",
+        "why": "Kon menjadi semakin tirus hingga ke satu bucu.",
         "visual": {
           "kind": "diagram-brief",
           "label": "Kon geometri berwarna hijau"
@@ -227,7 +227,7 @@
         ],
         "answer": "Silinder",
         "hint": "Lihat kedua-dua hujung batang.",
-        "why": "Jawapannya silinder. Lihat kedua-dua hujung batang.",
+        "why": "Batang kapur model ini mempunyai dua hujung rata berbentuk bulatan.",
         "visual": {
           "kind": "diagram-brief",
           "label": "Model batang kapur ideal silinder"
@@ -242,7 +242,7 @@
         ],
         "answer": "Sfera",
         "hint": "Fikir sama ada objek itu mempunyai ruang atau hanya gambar rata.",
-        "why": "Jawapannya sfera. Fikir sama ada objek itu mempunyai ruang atau hanya gambar rata.",
+        "why": "Manik memenuhi ruang. Ia sfera, bukan bulatan rata.",
         "visual": {
           "kind": "diagram-brief",
           "label": "Manik sfera polos dengan bayang lembut"
@@ -257,7 +257,7 @@
         ],
         "answer": "Kubus",
         "hint": "Lihat sama ada bentuk muka berubah apabila dipusing.",
-        "why": "Jawapannya kubus. Lihat sama ada bentuk muka berubah apabila dipusing.",
+        "why": "Apabila dadu dipusing, semua muka dadu kekal segi empat sama.",
         "visual": {
           "kind": "diagram-brief",
           "label": "Dua sudut pandangan dadu yang sama"
@@ -272,7 +272,7 @@
         ],
         "answer": "Kotak pensel panjang",
         "hint": "Cari objek memanjang dengan permukaan rata seperti kotak kasut.",
-        "why": "Jawapannya kotak pensel panjang. Cari objek memanjang dengan permukaan rata seperti kotak kasut.",
+        "why": "Kotak pensel panjang menyerupai kotak kasut: kedua-duanya berbentuk kuboid.",
         "visual": {
           "kind": "diagram-brief",
           "label": "Kotak pensel segi empat memanjang, bola dan tin"
@@ -330,6 +330,30 @@
         "visual": {
           "kind": "diagram-brief",
           "label": "Silinder dengan dua permukaan rata yang dapat dilihat melalui putaran"
+        }
+      },
+      {
+        "title": "Bandingkan kubus dan kuboid",
+        "say": "Pusing kedua-dua blok. Setiap blok ada enam permukaan rata, dua belas sisi dan lapan bucu. Kira setiap bahagian sekali sahaja.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Kubus dan kuboid memanjang; pandangan boleh dipusing. Kira 6 muka satu demi satu, 12 sisi (4 atas, 4 bawah, 4 tegak), kemudian 8 bucu (4 atas, 4 bawah)."
+        }
+      },
+      {
+        "title": "Jejak piramid tapak segi empat sama",
+        "say": "Piramid ini ada satu tapak segi empat sama. Empat permukaan segi tiga bertemu di puncak. Kira bucu di tapak, kemudian tambah satu di puncak.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Piramid tapak segi empat sama; pusing untuk nampak tapak, sorot empat muka segi tiga, letakkan titik pada empat bucu tapak dan satu puncak."
+        }
+      },
+      {
+        "title": "Bandingkan kon, silinder dan sfera",
+        "say": "Kon ada satu tapak rata dan bahagian melengkung serta satu bucu. Silinder ada dua tapak rata dan bahagian melengkung. Sfera hanya ada permukaan melengkung.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Kon, silinder dan sfera pada tiga petak dengan sorotan permukaan individu dan titik hanya pada puncak kon."
         }
       }
     ],
@@ -414,6 +438,14 @@
       {
         "front": "Berapa permukaan rata pada silinder?",
         "back": "Dua: satu di atas dan satu di bawah."
+      },
+      {
+        "front": "Berapa bucu kuboid dan kubus?",
+        "back": "Lapan bucu pada setiap bentuk."
+      },
+      {
+        "front": "Berapa bucu piramid tapak segi empat sama?",
+        "back": "Lima: empat di tapak dan satu di puncak."
       }
     ],
     "core": [
@@ -426,7 +458,7 @@
         ],
         "answer": "Permukaan rata",
         "hint": "Lihat sama ada kawasan yang ditunjuk luas atau hanya satu garisan.",
-        "why": "Jawapannya permukaan rata. Lihat sama ada kawasan yang ditunjuk luas atau hanya satu garisan.",
+        "why": "Sorotan menutupi kawasan leper, bukan garisan atau titik.",
         "visual": {
           "kind": "diagram-brief",
           "label": "Satu muka kubus disorot"
@@ -441,7 +473,7 @@
         ],
         "answer": "Sisi",
         "hint": "Jejak garisan dengan jari.",
-        "why": "Jawapannya sisi. Jejak garisan dengan jari.",
+        "why": "Sisi ialah garisan tempat dua permukaan rata kubus bertemu.",
         "visual": {
           "kind": "diagram-brief",
           "label": "Satu sisi kubus disorot"
@@ -456,7 +488,7 @@
         ],
         "answer": "Bucu",
         "hint": "Lihat bahagian paling runcing.",
-        "why": "Jawapannya bucu. Lihat bahagian paling runcing.",
+        "why": "Hujung runcing kon ialah bucunya.",
         "visual": {
           "kind": "diagram-brief",
           "label": "Hujung kon ditandakan satu titik"
@@ -471,7 +503,7 @@
         ],
         "answer": "Sfera",
         "hint": "Cari bentuk yang tiada bahagian leper.",
-        "why": "Jawapannya sfera. Cari bentuk yang tiada bahagian leper.",
+        "why": "Sfera melengkung di seluruh bahagian luar; tiada bahagian leper.",
         "visual": {
           "kind": "diagram-brief",
           "label": "Ketiga-tiga bentuk 3D dipaparkan"
@@ -486,7 +518,7 @@
         ],
         "answer": "2",
         "hint": "Kira bahagian atas dan bawah.",
-        "why": "Jawapannya 2. Kira bahagian atas dan bawah.",
+        "why": "Dua permukaan rata silinder ialah atas dan bawah.",
         "visual": {
           "kind": "diagram-brief",
           "label": "Silinder dipusing untuk menunjukkan bahagian atas dan bawah"
@@ -503,7 +535,7 @@
         ],
         "answer": "Bahagian di sekeliling",
         "hint": "Bezakan kawasan leper dengan kawasan yang membulat.",
-        "why": "Jawapannya bahagian di sekeliling. Bezakan kawasan leper dengan kawasan yang membulat.",
+        "why": "Permukaan silinder di sekelilingnya membulat.",
         "visual": {
           "kind": "diagram-brief",
           "label": "Paparan silinder 3D; tiga zon neutral"
@@ -518,7 +550,7 @@
         ],
         "answer": "8",
         "hint": "Kira empat di atas dan empat di bawah.",
-        "why": "Jawapannya 8. Kira empat di atas dan empat di bawah.",
+        "why": "Empat bucu di atas dan empat di bawah menjadikan lapan.",
         "visual": {
           "kind": "diagram-brief",
           "label": "Kubus dalam dua pandangan dengan bucu belakang ditanda putus-putus"
@@ -533,7 +565,7 @@
         ],
         "answer": "6",
         "hint": "Kira atas, bawah, depan, belakang, kiri dan kanan.",
-        "why": "Jawapannya 6. Kira atas, bawah, depan, belakang, kiri dan kanan.",
+        "why": "Kubus mempunyai enam permukaan rata: atas, bawah, depan, belakang, kiri dan kanan.",
         "visual": {
           "kind": "diagram-brief",
           "label": "Kubus boleh dipusing; satu permukaan cerah setiap langkah"
@@ -548,7 +580,7 @@
         ],
         "answer": "Tapak bulat",
         "hint": "Lihat kawasan yang boleh diletakkan rata di meja.",
-        "why": "Jawapannya tapak bulat. Lihat kawasan yang boleh diletakkan rata di meja.",
+        "why": "Tapak yang boleh menyentuh meja dengan rata ialah tapak bulat kon.",
         "visual": {
           "kind": "diagram-brief",
           "label": "Kon tanpa hiasan dengan pandangan tapak"
@@ -563,7 +595,7 @@
         ],
         "answer": "Kubus dengan satu titik di penjuru",
         "hint": "Cari tanda yang hanya menunjukkan satu titik.",
-        "why": "Jawapannya kubus dengan satu titik di penjuru. Cari tanda yang hanya menunjukkan satu titik.",
+        "why": "Satu titik di penjuru menanda satu bucu.",
         "visual": {
           "kind": "diagram-brief",
           "label": "Tiga kubus berlabel A, B dan C dengan tanda seperti pilihan"
