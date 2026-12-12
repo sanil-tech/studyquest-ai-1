@@ -118,9 +118,9 @@ export function CuratedNumberJourney({kind,lesson,title,onMap,trialClips,student
  const flash=comparison?{front:"Lihat dua baris buah. Ada buah yang tidak berpasangan?",back:<>Tiada buah berbaki. Kedua-dua kumpulan <strong>sama banyak</strong>.</>}:{front:"Antara 20 dan 30, ke mana kita bundarkan 25?",back:"30. Apabila jaraknya sama, pilih nombor puluh yang lebih besar."};
  const slot=done?null:stage===0?"misi":stage===1?"teroka-"+sample:stage===2?(choice?(choice===tryAnswer?"cuba-jawapan":"cuba-petunjuk"):"cuba"):stage===3?(reveal?"ingat-jawapan":"ingat"):offer?null:(choice?(choice===q.answer?"jawapan-":"petunjuk-"):"soalan-")+index;
  return <section aria-label={(student?"Pengembaraan ":"Pratonton ")+title} className="mx-auto w-full max-w-2xl min-w-0 space-y-4 text-teal-950">
-  <h2 className="break-words text-2xl font-extrabold">{title}</h2>
+  <div className="flex items-center justify-between gap-3"><h2 className="min-w-0 break-words text-2xl font-extrabold">{title}</h2><ReviewNarrationSwitch/></div>
   <SukuTrail stage={stage} furthest={furthest} complete={done||(comparison?(offer||index>=5):roundSolved)} onGoTo={done||offer||index>=5?undefined:go}/>
-  <ReviewNarrationSwitch/><ReviewNarration slot={comparison&&stage>=1&&stage<=3?null:slot} waiting={waitingAudio} onPlayback={setHeardSlot}/>
+  <ReviewNarration slot={comparison&&stage>=1&&stage<=3?null:slot} waiting={waitingAudio} onPlayback={setHeardSlot}/>
   {done?<SukuMissionSuccess mission={kind} onMap={onMap} scene={endingScene} clips={trialClips} audioEnabled={!!voice?.enabled}/>:<>
   {stage===0&&<div className={card}>
    <MissionPersonalGreeting/>

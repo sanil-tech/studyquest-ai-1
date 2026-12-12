@@ -1,3 +1,4 @@
+import SukuVoiceToggle from "@/components/lesson/SukuVoiceToggle";
 import React,{useCallback,useEffect,useRef,useState} from "react";
 import {Link,useSearchParams} from "react-router-dom";
 import {base44} from "@/api/base44Client";
@@ -154,7 +155,7 @@ function WangLessons({studentId,child,nickname}){
   <header className="flex flex-wrap items-start justify-between gap-3">
    <div>{lesson?<button type="button" onClick={()=>select(null)} className={button}>Peta Wang</button>:<Link to={mapPath} className={button}>Peta Pengembaraan</Link>}
    {lesson&&<><p className="mt-2 text-sm font-bold">Bab 4 · Tahun 1</p><h1 className="text-3xl font-black">{lesson.title}</h1></>}</div>
-   {lesson&&<button type="button" className={button} aria-pressed={enabled} onClick={()=>{const v=!enabled;setEnabled(v);try{localStorage.setItem(key,v?"on":"off");}catch{}}}>Suara Suku: {enabled?"Hidup":"Mati"}</button>}
+   {lesson&&<SukuVoiceToggle enabled={enabled} onToggle={()=>{const v=!enabled;setEnabled(v);try{localStorage.setItem(key,v?"on":"off");}catch{}}}/>}
   </header>
   {!lesson&&<WangMapHero/>}
   {error?.session?<Session child={child} reload={load}/>:error?<p role="alert">{error.message} <button onClick={load} className={button}>Cuba lagi</button></p>:!statuses?<p role="status">Memuatkan rekod misi…</p>:

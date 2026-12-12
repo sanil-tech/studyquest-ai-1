@@ -1,3 +1,4 @@
+import SukuVoiceToggle from "@/components/lesson/SukuVoiceToggle";
 import {getAddSubDemoVoice} from "@/data/kssr/tambahTolakDemoLedaAssets.mjs";
 import StudyQuestLedaNotePlayer from "@/components/StudyQuestLedaNotePlayer.jsx";
 import { ADD_SUB_NOTE_LEDA, noteLedaClip } from "@/data/kssr/tambahTolakLedaHentianAssets.mjs";
@@ -11,7 +12,7 @@ import {missionClosingGate,previewMissionAward} from "@/lib/missionClosingFlow.m
 import {sukuGreeting,sukuMissionChallenge} from "@/lib/sukuMissionCopy.mjs";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronDown, ClipboardList, Volume2, VolumeX } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronDown, ClipboardList } from "lucide-react";
 import { ADD_SUB_CHAPTER, ADD_SUB_PROJECTS, ADD_SUB_SOURCES, ADD_SUB_STOPS } from "@/data/kssr/tambahTolakTahun1.mjs";
 import StudyQuestTeachingCount,{TeachingToken} from "@/components/StudyQuestTeachingCount.jsx";
 import {countNarration} from "@/data/kssr/tambahTolakLedaCueAssets.mjs";
@@ -441,22 +442,14 @@ function AddSubPreviewContent({student}) {
             onClick={()=>start(item.id)} className={btn+" w-full justify-start text-left "+(topic.id===item.id?"!bg-[#E1F0E3]":"")}>{n+1}. {item.title}</button></li>)}</ol>
         </aside>}
         <section className={surface+" min-w-0 space-y-4 p-4 sm:p-6"}>
-          <div>
-            {testFlow&&<div className="mb-3 flex">
-              <button type="button" className={btn+(autoLeda?" !bg-[#EAF5E9]":"")} aria-label="Suara Suku" aria-pressed={autoLeda}
-                onClick={toggleVoice}>
-                {autoLeda?<Volume2 className="size-4" aria-hidden="true"/>:<VolumeX className="size-4" aria-hidden="true"/>}
-                Suara Suku: {autoLeda?"Hidup":"Mati"}
-              </button>
-            </div>}
-            <p className="text-xs font-bold uppercase tracking-wider text-[#4F715F]">Misi {i+1} · {topic.place}</p>
+          <div className="flex items-center justify-between gap-3">
+            <div className="min-w-0"><p className="text-xs font-bold uppercase tracking-wider text-[#4F715F]">Misi {i+1} · {topic.place}</p>
             <h2 className="mt-1 font-heading text-2xl font-black">{topic.title}</h2></div>
+            <SukuVoiceToggle enabled={autoLeda} onToggle={toggleVoice}/>
+          </div>
           {review&&<p className="rounded-xl bg-[#EAF5E9] px-3 py-2 text-sm font-bold">Ulang Kaji · Rekod misi asal kekal.</p>}
           <StudyQuestPreviewTrail stage={stage} furthest={furthest} onSelect={go} done={stage===4&&complete&&!bonus&&!review}/>
           {!testFlow&&<div className="flex flex-wrap items-center gap-2 text-sm">
-            <button type="button" className={btn} aria-pressed={autoLeda} onClick={toggleVoice}>
-              Audio Leda automatik: {autoLeda?"Hidup":"Mati"}
-            </button>
             <span className="text-[#42604E]">{audioCount} bacaan nota dan latihan.</span>
           </div>}
           {ledaClip?<>{live&&student.studentId&&nickname

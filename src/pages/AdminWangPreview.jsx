@@ -1,3 +1,4 @@
+import SukuVoiceToggle from "@/components/lesson/SukuVoiceToggle";
 import React,{useState} from "react";
 import {Link,useSearchParams} from "react-router-dom";
 import WangMissionMap,{WangMapHero} from "@/components/wang/WangMissionMap";
@@ -47,11 +48,10 @@ export default function AdminWangPreview(){
  <Link to="?paparan=peta" className={btn+" mt-2"}>Pratonton Peta Murid</Link>
  </header>
  <nav aria-label="Misi Wang" className="grid grid-cols-2 gap-2 md:grid-cols-5">{WANG_MISSIONS.map((mission,i)=><button key={mission.id} className={i===index?primary:btn} aria-pressed={i===index} onClick={()=>select(i)}>{mission.title}</button>)}</nav>
- <div className="flex flex-wrap items-center justify-between gap-2"><h2 className="text-lg font-black">{active.title}</h2>
+ <div className="flex flex-wrap items-center justify-between gap-2"><div className="flex flex-1 items-center justify-between gap-3"><h2 className="text-lg font-black">{active.title}</h2><SukuVoiceToggle enabled={voice} onToggle={()=>setVoice(v=>!v)}/></div>
  <label className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-emerald-800/30 bg-white px-3 text-sm font-semibold"><input type="checkbox" checked={!review} onChange={e=>{setReview(!e.target.checked);select(index);}}/> Uji aliran murid</label></div>
  <label className="flex min-h-11 items-center gap-2 text-sm font-semibold"><input type="checkbox" checked={sampleName} onChange={e=>setSampleName(e.target.checked)} /> Tunjuk nama contoh (Nisa)</label>
  <label className="flex min-h-11 items-center gap-2 text-sm font-semibold"><input type="checkbox" checked={reviewEnding} onChange={e=>setReviewEnding(e.target.checked)} /> Pratonton penutup ulang kaji</label>
- <button className={btn} type="button" aria-pressed={voice} onClick={()=>setVoice(v=>!v)}>Suara Suku: {voice?"Hidup":"Mati"}</button>
  <WangVoice.Provider value={{enabled:voice,mission:active.id,clips}}>
  <StudyQuestPreviewTrail stage={stage} done={done} onSelect={go} furthest={review?4:furthest}/>
  <article key={active.id+":"+stage} className="rounded-3xl border border-emerald-800/15 bg-white p-3 shadow-sm sm:p-5">

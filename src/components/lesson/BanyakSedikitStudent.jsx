@@ -65,10 +65,10 @@ function CompareJourney({lesson,title,onMap,onCoreComplete,onBonusComplete,onRev
  const slot=done?null:stage===0?"misi":stage!==4||offer?null:(choice?(choice===q.answer?"jawapan-":"petunjuk-"):"soalan-")+index;
  const answerCue=sukuActionCue({key:slot,endedKey:heard,enabled:voice?.enabled,hasAudio:Boolean(voice?.urls?.[slot])});
  return <section aria-label={"Pengembaraan "+title} className="mx-auto w-full max-w-2xl min-w-0 space-y-4 text-teal-950">
-  <h2 className="break-words text-2xl font-extrabold">{title}</h2>
+  <div className="flex items-center justify-between gap-3"><h2 className="min-w-0 break-words text-2xl font-extrabold">{title}</h2><ReviewNarrationSwitch/></div>
   <SukuTrail stage={stage} furthest={furthest} complete={done||offer||index>=5} onGoTo={done||offer||index>=5?undefined:go}/>
   <NumberClosingRewardContext.Provider value={{reward:offer||done?reward:null,preview:!onCoreComplete,sound:celebration.sound,onNext}}>
-  <ReviewNarrationSwitch/><ReviewNarration slot={slot} waiting={waitingAudio} onPlayback={setHeard}/>
+  <ReviewNarration slot={slot} waiting={waitingAudio} onPlayback={setHeard}/>
   {done?<CompareFinish onMap={onMap}/>:<>
   {stage===0&&<div className={card}><MissionPersonalGreeting/>
    <MissionStoryFrame src={story.image_url} alt="Aina dan Adam membandingkan buah di kebun." />

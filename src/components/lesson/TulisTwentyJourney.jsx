@@ -1,3 +1,4 @@
+import SukuVoiceToggle from "@/components/lesson/SukuVoiceToggle";
 import {MissionPersonalGreeting,NumberMissionPraise} from "./SukuMissionPersonal";
 import SubtopicRewardNotice from "./SubtopicRewardNotice";
 import SukuMissionSuccess from "./SukuMissionSuccess";
@@ -204,10 +205,11 @@ export default function TulisTwentyJourney({blocks,sukuAudio,preview=true,onCore
   return <section aria-label={preview?"Pratonton Tulis 11 hingga 20":"Tulis 11 hingga 20"} className="sq-tulis min-w-0 rounded-3xl border border-teal-200 bg-[#f9faf1] text-slate-950">
     <audio ref={voice.player} preload="none" onError={voice.mediaError}/>
     <header className="sq-tulis-header space-y-2 rounded-t-3xl bg-teal-950 p-4 text-white">
+    <div className="flex items-center justify-between gap-3"><div className="min-w-0">
     <p className="text-sm font-semibold text-teal-100">Tulis 11 hingga 20 · Suku Penyu</p>
     <h2 tabIndex={-1} ref={heading} className="break-words text-2xl font-extrabold">{step===-1?data(0).title:done?"Pengembaraan selesai":titles[stages[step]]}</h2>
+    </div>{Object.keys(voice.urls).length>0&&<SukuVoiceToggle enabled={voice.enabled} onToggle={voice.toggle} dark/>}</div>
     {Object.keys(voice.urls).length>0&&<div className="flex flex-wrap gap-2">
-      <button type="button" onClick={voice.toggle} className="min-h-11 rounded-xl border border-teal-100 px-3 font-semibold">Suara Suku: {voice.enabled?"hidup":"senyap"}</button>
       {step>=0&&voice.enabled&&voice.urls[voice.last]&&<button type="button" onClick={voice.replay} className="min-h-11 rounded-xl border border-teal-100 px-3 font-semibold">Dengar lagi</button>}
     </div>}
     </header>

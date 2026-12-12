@@ -13,3 +13,6 @@ Gunakan `sukuActionCue` dan `suku-next-cue.css`. Lepas klip semasa benar-benar t
 
 ## Rujukan pelaksanaan
 Banyak dan Sedikit ialah contoh pertama: padanan 4–7, 4–4 dan 6–3. Untuk subtopik lain pilih tindakan yang menepati objektif (contohnya sentuh bahagian sama besar bagi pecahan, pilih wang sebenar bagi wang), bukan salin latihan rambutan. Sebelum penerbitan subtopik, semak audio dan sentuhan pada telefon, kesinambungan cerita dan pilihan, serta tiada rekod atau ganjaran berganda. Ujian paling penting: murid boleh buat tindakan pertama selepas mendengar Suku tanpa dibacakan arahan oleh orang dewasa.
+
+## Suara Suku
+Letak ikon hidup/mati di kanan tajuk misi, dengan label akses yang menyatakan tindakannya. Dengar semula kekal berdekatan arahan semasa; jangan jadikan ikon hidup/mati sebagai pemain audio.

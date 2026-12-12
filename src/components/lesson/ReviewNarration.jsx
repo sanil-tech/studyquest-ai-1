@@ -1,11 +1,12 @@
 import React,{useContext,useEffect,useRef,useState} from "react";
 import {ReviewNarrationContext} from "@/lib/reviewNarrationContext";
 import "./suku-next-cue.css";
+import SukuVoiceToggle from "./SukuVoiceToggle";
 
 const smallButton="min-h-11 rounded-lg border border-teal-700 bg-white px-3 py-1.5 text-sm font-bold text-teal-950";
 export function ReviewNarrationSwitch(){
  const ctx=useContext(ReviewNarrationContext);
- return ctx&&<button className={smallButton} type="button" aria-pressed={ctx.enabled} onClick={ctx.toggle}>Suara Suku: {ctx.enabled?"hidup":"senyap"}</button>;
+ return ctx&&<SukuVoiceToggle enabled={ctx.enabled} onToggle={ctx.toggle}/>;
 }
 export default function ReviewNarration({slot,waiting=false,overrideUrl,onPlayback}){
  const ctx=useContext(ReviewNarrationContext);

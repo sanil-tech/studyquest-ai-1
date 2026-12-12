@@ -1,3 +1,4 @@
+import SukuVoiceToggle from "@/components/lesson/SukuVoiceToggle";
 import {MissionPersonalGreeting,NumberMissionPraise} from "./SukuMissionPersonal";
 import SubtopicRewardNotice from "./SubtopicRewardNotice";
 import SukuMissionSuccess from "./SukuMissionSuccess";
@@ -180,8 +181,8 @@ export default function KenaliTenJourney({lesson, isPreview = true, onCoreComple
     <div className="flex flex-wrap items-start justify-between gap-3">
       <div><p className="text-sm font-bold uppercase tracking-wide text-teal-800">Kenali 1 hingga 10 · Suku Penyu</p>
         <h2 ref={title} tabIndex={-1} className="mt-1 text-2xl font-extrabold leading-tight sm:text-3xl">{ZERO_STAGES[stage]}</h2></div>
-      {stage>0&&Object.keys(urls).length>0&&<div className="flex flex-wrap gap-2" aria-label="Kawalan suara">
-        <button className={outline} type="button" onClick={toggleVoice}>Suara: {enabled?"hidup":"senyap"}</button>
+      {Object.keys(urls).length>0&&<div className="flex flex-wrap justify-end gap-2" aria-label="Kawalan suara">
+        <SukuVoiceToggle enabled={enabled} onToggle={toggleVoice}/>
         {enabled&&urls[last]&&last!=="mission"&&<button className={outline} type="button" onClick={()=>play(last,false,undefined,stage===1&&/^(number|total)-/.test(last))}>Dengar lagi</button>}
       </div>}
     </div>

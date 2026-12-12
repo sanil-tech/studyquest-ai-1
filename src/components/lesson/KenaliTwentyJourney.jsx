@@ -1,3 +1,4 @@
+import SukuVoiceToggle from "@/components/lesson/SukuVoiceToggle";
 import {MissionPersonalGreeting,NumberMissionPraise} from "./SukuMissionPersonal";
 import SubtopicRewardNotice from "./SubtopicRewardNotice";
 import SukuMissionSuccess from "./SukuMissionSuccess";
@@ -108,10 +109,11 @@ export default function KenaliTwentyJourney({lesson, preview=true, onCoreComplet
     {stage===5&&finished&&index>=9&&<SubtopicRewardNotice audioEnabled={voice.enabled} reward={reward} onMap={onMap}/>}
     {bonusError&&<p role="alert">{bonusError}</p>}
     <audio ref={voice.player} preload="none" onError={voice.mediaError}/>
+    <div className="flex items-center justify-between gap-3"><div className="min-w-0">
     <p className="text-sm font-bold uppercase text-teal-800">Kenali 11 hingga 20 · Suku Penyu</p>
     <h2 ref={heading} tabIndex={-1} className="text-2xl font-extrabold">{stage<0?"Jom susun guli!":ZERO_STAGES[stageTrail[stage]]}</h2>
+    </div>{Object.keys(voice.urls).length>0&&<SukuVoiceToggle enabled={voice.enabled} onToggle={voice.toggle}/>}</div>
     {Object.keys(voice.urls).length>0&&<div className="flex flex-wrap gap-2">
-      <button type="button" className={optStyle} onClick={voice.toggle}>Suara: {voice.enabled?"hidup":"senyap"}</button>
       {voice.enabled&&voice.urls[voice.last]&&<button type="button" className={optStyle} onClick={voice.replay}>Dengar lagi</button>}
     </div>}
     {voice.failed&&<p role="status">Bacaan belum dapat dimainkan. Kamu masih boleh ikut arahan pada kad.</p>}
