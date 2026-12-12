@@ -21,7 +21,7 @@ export function WangNarration({slot,waitForArt=false,onStatus,clipUrl}){
  },[url,slot,waitForArt]);
  if(!url)return null;
  return <>
-  <audio key={url} ref={ref} src={url} preload="auto"
+  <audio data-suku-voice key={url} ref={ref} src={url} preload="auto"
    onPlaying={()=>{setBlocked(false);notify.current?.("playing");}}
    onError={()=>{setBlocked(true);notify.current?.("blocked");}}
    onEnded={()=>notify.current?.("ended")}/>

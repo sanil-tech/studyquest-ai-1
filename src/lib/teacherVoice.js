@@ -1,3 +1,4 @@
+import {signalSukuNarration} from "./sukuActionTarget.mjs";
 // src/lib/teacherVoice.js
 // Pengurus Audio Suara Guru Sebenar (Gemini Audio Generation via /api/tts + Storan Kekal Base44)
 // Menggunakan Gemini Audio (Aoede/Kore/Charon) secara eksklusif — TIADA lagi suara robotik pelayar (speechSynthesis).
@@ -431,6 +432,7 @@ export async function replayTeacherVoice(params) {
 }
 
 export function stopTeacherVoice() {
+  if(currentClipId?.startsWith("kenali-sifar-pilot-"))signalSukuNarration("error",currentClipId);
   requestSeq += 1;
   usingBrowserSpeech = false;
 
@@ -970,7 +972,12 @@ export async function playSukuPenyuClip(clip, _script = "", playback, manifest) 
     if (seq !== requestSeq) return "cancelled";
     currentAbortController = null;
     rememberCachedAudio(key, entry);
-    await playAudioBytes(entry.bytes, entry.mimeType, seq, id, playback);
+    await playAudioBytes(entry.bytes, entry.mimeType, seq, id, {
+      ...playback,
+      onPlaying:()=>{signalSukuNarration("playing",id);playback?.onPlaying?.();},
+      onEnded:()=>{signalSukuNarration("ended",id);playback?.onEnded?.();},
+      onError:()=>{signalSukuNarration("error",id);playback?.onError?.();},
+    });
     return seq === requestSeq ? "playing" : "cancelled";
   } catch {
     if (seq !== requestSeq) return "cancelled";

@@ -177,7 +177,7 @@ export default function KenaliTenJourney({lesson, isPreview = true, onCoreComple
   return <section className={panel+" space-y-4"} aria-label="Pengembaraan Kenali 1 hingga 10">
     {stage===4&&part===1&&(result||finished)&&<SubtopicRewardNotice audioEnabled={enabled} reward={reward} onMap={onMap}/>}
     {part===1&&saveMessage&&<p role="alert">{saveMessage}</p>}
-    <audio ref={player} preload="none" onError={()=>setAudioError(true)}/>
+    <audio data-suku-voice ref={player} preload="none" onError={()=>setAudioError(true)}/>
     <div className="flex flex-wrap items-start justify-between gap-3">
       <div><p className="text-sm font-bold uppercase tracking-wide text-teal-800">Kenali 1 hingga 10 · Suku Penyu</p>
         <h2 ref={title} tabIndex={-1} className="mt-1 text-2xl font-extrabold leading-tight sm:text-3xl">{ZERO_STAGES[stage]}</h2></div>

@@ -36,7 +36,7 @@ export default function StudyQuestMemoryCard({card,count,index,flipped,onFlip,on
           {visual||given}
         </div>}
         <div className="mt-3 flex justify-center">
-          <button type="button" className={flipped?secondary:primary} aria-expanded={flipped} aria-controls={flipped?"sq-flashcard-answer":undefined} onClick={onFlip}>
+          <button type="button" data-suku-required={!flipped||undefined} className={flipped?secondary:primary} aria-expanded={flipped} aria-controls={flipped?"sq-flashcard-answer":undefined} onClick={onFlip}>
             {flipped?<RotateCcw size={17} aria-hidden="true"/>:<Eye size={18} aria-hidden="true"/>}{flipped?"Kembali ke soalan":"Lihat jawapan"}
           </button>
         </div>

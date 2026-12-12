@@ -108,7 +108,7 @@ export default function KenaliTwentyJourney({lesson, preview=true, onCoreComplet
   return <section aria-label={preview?"Pratonton Kenali 11 hingga 20":"Kenali 11 hingga 20"} className="space-y-4 rounded-2xl border border-teal-100 bg-white p-4 text-slate-950 sm:p-6">
     {stage===5&&finished&&index>=9&&<SubtopicRewardNotice audioEnabled={voice.enabled} reward={reward} onMap={onMap}/>}
     {bonusError&&<p role="alert">{bonusError}</p>}
-    <audio ref={voice.player} preload="none" onError={voice.mediaError}/>
+    <audio data-suku-voice ref={voice.player} preload="none" onError={voice.mediaError}/>
     <div className="flex items-center justify-between gap-3"><div className="min-w-0">
     <p className="text-sm font-bold uppercase text-teal-800">Kenali 11 hingga 20 · Suku Penyu</p>
     <h2 ref={heading} tabIndex={-1} className="text-2xl font-extrabold">{stage<0?"Jom susun guli!":ZERO_STAGES[stageTrail[stage]]}</h2>

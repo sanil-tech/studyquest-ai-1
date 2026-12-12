@@ -39,7 +39,7 @@ export default function WangQuestion({data,primaryText,onSuccess,audioSlot}){
       <WangVisual groups={data.show.slice(1)} labels={labels.slice(1)}/>
     </div>
   : showStationery ? null : <WangVisual groups={data.show} labels={labels}/>}
- <div className={showStationery?"mx-auto grid max-w-sm grid-cols-2 gap-2 sm:gap-3":threeLedgerChoices?"grid grid-cols-1 gap-2 sm:grid-cols-3":"grid grid-cols-1 gap-2 sm:grid-cols-2"}>{options.map(({value},i)=><button key={value} type="button" onClick={()=>choose(value)} disabled={correct} aria-pressed={choice===value} data-reading={!choice&&enabled&&reading===i?"true":undefined}
+ <div data-suku-choice-group className={showStationery?"mx-auto grid max-w-sm grid-cols-2 gap-2 sm:gap-3":threeLedgerChoices?"grid grid-cols-1 gap-2 sm:grid-cols-3":"grid grid-cols-1 gap-2 sm:grid-cols-2"}>{options.map(({value},i)=><button key={value} type="button" onClick={()=>choose(value)} disabled={correct} aria-pressed={choice===value} data-reading={!choice&&enabled&&reading===i?"true":undefined}
  className={control+" wang-answer-focus text-lg "+(choice===value?(correct?"bg-emerald-100 text-emerald-950":"border-amber-700 bg-amber-100 text-amber-950"):"bg-white text-emerald-950 disabled:opacity-65")+(showStationery?" !px-2":"")}>
  {showStationery&&<span className="mx-auto mb-2 block aspect-[688/768] max-w-28 overflow-hidden rounded-lg bg-amber-50">
   <img src={stationery} alt="" width={1376} height={768} draggable={false}

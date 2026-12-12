@@ -84,7 +84,7 @@ export default function AddSubTouchPractice({mission,voice,onFinish}){
  });
  return <section aria-label="Latihan sentuhan" className="grid min-w-0 justify-items-center gap-3 rounded-2xl border border-emerald-200 bg-white p-3 text-center sm:p-4">
   <h3 className="text-xl font-black">{round===0?"Cuba bersama Suku":"Cuba sendiri"} · {round+1}/2</h3>
-  {voice&&clip&&<><audio key={key} ref={player} src={clip} preload="auto" onPlaying={()=>setHeard(null)} onEnded={()=>{setHeard(key);if(state.wrong)update(v=>({...v,wrong:false}));}}/><button type="button" onClick={replay} aria-label="Dengar semula arahan Suku" className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-emerald-50 px-3 font-bold"><Volume2 size={17} aria-hidden="true"/> Dengar semula</button></>}
+  {voice&&clip&&<><audio data-suku-voice key={key} ref={player} src={clip} preload="auto" onPlaying={()=>setHeard(null)} onEnded={()=>{setHeard(key);if(state.wrong)update(v=>({...v,wrong:false}));}}/><button type="button" onClick={replay} aria-label="Dengar semula arahan Suku" className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-emerald-50 px-3 font-bold"><Volume2 size={17} aria-hidden="true"/> Dengar semula</button></>}
   <p className="max-w-md text-lg" role={state.wrong?"status":undefined}>{words}</p>
   {!started?<button type="button" className={action} data-suku-next={cue} onClick={()=>start(true)}>Mula latihan <ArrowRight size={17} aria-hidden="true"/></button>:
    !done?<TouchBoard model={model} sequence={sequence} index={state.steps} takenBy={state.takenBy} move={touch} cue={cue} guide={round===0||state.wrong}/>:

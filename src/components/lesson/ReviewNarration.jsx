@@ -23,7 +23,7 @@ export default function ReviewNarration({slot,waiting=false,overrideUrl,onPlayba
  },[url,slot,enabled,waiting]);
  if(!url||!enabled||waiting)return null;
  return <>
-   <audio key={slot} ref={player} src={url} preload="auto" aria-hidden="true" data-review-narration={slot} onPlaying={()=>{setFailure(null);onPlayback?.(null);}} onEnded={()=>onPlayback?.(slot)} onError={()=>setFailure(slot)}/>
+   <audio data-suku-voice key={slot} ref={player} src={url} preload="auto" aria-hidden="true" data-review-narration={slot} onPlaying={()=>{setFailure(null);onPlayback?.(null);}} onEnded={()=>onPlayback?.(slot)} onError={()=>setFailure(slot)}/>
    {failure===slot&&<button type="button" className={smallButton} onClick={()=>{const el=player.current;if(!el)return;if(el.readyState<2)el.load();void el.play().then(()=>setFailure(null)).catch(()=>setFailure(slot));}}>Dengar bacaan Suku</button>}
  </>;
 }

@@ -1,3 +1,4 @@
+import SukuActionGuide from "@/components/lesson/SukuActionGuide";
 // src/App.jsx
 import React, { Suspense } from 'react';
 import { Toaster } from "@/components/ui/toaster";
@@ -131,10 +132,10 @@ const AuthenticatedApp = () => {
             <Route path="/admin/edit-lesson" element={<Navigate to="/admin/content-studio" replace />} />
             <Route path="/admin/premium-access" element={<AdminPremiumAccess />} />
             <Route path="/admin/content-studio" element={<AdminContentStudio />} />
-            <Route path="/admin/content-studio/banyak-sedikit-pilot" element={<AdminPadananPreview />} />
+            <Route path="/admin/content-studio/banyak-sedikit-pilot" element={<SukuActionGuide><AdminPadananPreview /></SukuActionGuide>} />
             <Route path="/admin/content-studio/peta-pulau" element={<AdminIslandPreview />} />
-            <Route path="/admin/content-studio/wang" element={<AdminWangPreview />} />
-            <Route path="/admin/content-studio/tambah-dan-tolak" element={<AdminAddSubPreview />} />
+            <Route path="/admin/content-studio/wang" element={<SukuActionGuide><AdminWangPreview /></SukuActionGuide>} />
+            <Route path="/admin/content-studio/tambah-dan-tolak" element={<SukuActionGuide><AdminAddSubPreview /></SukuActionGuide>} />
             <Route path="/adventure-sandbox" element={<AdventurePreviewPage />} />
           </Route>
 
@@ -152,15 +153,15 @@ const AuthenticatedApp = () => {
 
                 {/* Canonical Study Routes */}
                 <Route path="/study" element={<StudyPage />} />
-                <Route path="/study/pecahan" element={<PecahanStudent />} />
-                <Route path="/study/wang" element={<WangStudent />} />
+                <Route path="/study/pecahan" element={<SukuActionGuide><PecahanStudent /></SukuActionGuide>} />
+                <Route path="/study/wang" element={<SukuActionGuide><WangStudent /></SukuActionGuide>} />
                 <Route path="/study/:subjectId" element={<StudyPage />} />
-                <Route path="/study/:subjectId/:topicId" element={<LessonPage />} />
+                <Route path="/study/:subjectId/:topicId" element={<SukuActionGuide><LessonPage /></SukuActionGuide>} />
 
                 {/* Legacy Route Redirects / Aliases */}
                 <Route path="/lessons" element={<Navigate to="/study" replace />} />
                 <Route path="/lessons/:subjectId" element={<StudyPage />} />
-                <Route path="/lesson/:subjectId/:topicId" element={<LessonPage />} />
+                <Route path="/lesson/:subjectId/:topicId" element={<SukuActionGuide><LessonPage /></SukuActionGuide>} />
                 <Route path="/home" element={<Navigate to="/dashboard" replace />} />
                 <Route path="/adventure" element={<Navigate to="/dashboard" replace />} />
                 <Route path="/adventure-home" element={<Navigate to="/dashboard" replace />} />

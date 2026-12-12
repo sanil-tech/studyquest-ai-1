@@ -207,7 +207,7 @@ export default function TulisTwentyJourney({blocks,sukuAudio,preview=true,onCore
   const card=step===4?data(6).cards[index]:null;
   const q=step===5?data(5).questions[index]:null;
   return <section aria-label={preview?"Pratonton Tulis 11 hingga 20":"Tulis 11 hingga 20"} className="sq-tulis min-w-0 rounded-3xl border border-teal-200 bg-[#f9faf1] text-slate-950">
-    <audio ref={voice.player} preload="none" onError={voice.mediaError}/>
+    <audio data-suku-voice ref={voice.player} preload="none" onError={voice.mediaError}/>
     <header className="sq-tulis-header space-y-2 rounded-t-3xl bg-teal-950 p-4 text-white">
     <div className="flex items-center justify-between gap-3"><div className="min-w-0">
     <p className="text-sm font-semibold text-teal-100">Tulis 11 hingga 20 · Suku Penyu</p>

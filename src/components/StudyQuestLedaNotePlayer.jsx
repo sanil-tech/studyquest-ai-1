@@ -23,7 +23,7 @@ export default function StudyQuestLedaNotePlayer({clip,label,auto=false,pupil=fa
   },[url,auto,canPlay,pupil]);
   if(!canPlay)return null;
   if(pupil)return <>
-    <audio ref={player} hidden aria-hidden="true" data-leda-note-slot={label} preload={auto?"auto":"none"} src={url} data-leda-review-player=""
+    <audio data-suku-voice ref={player} hidden aria-hidden="true" data-leda-note-slot={label} preload={auto?"auto":"none"} src={url} data-leda-review-player=""
       onPlaying={e=>{stopOtherNarration(e.currentTarget);setIssue("");setFinished(false);}}
       onEnded={()=>setFinished(true)} onError={()=>{setIssue("Audio belum dimainkan.");onBlocked?.();}}/>
     {(issue||(repeat&&finished))&&<button type="button"
@@ -34,7 +34,7 @@ export default function StudyQuestLedaNotePlayer({clip,label,auto=false,pupil=fa
   </>;
   return <div data-leda-note-slot={label} className="my-2 min-w-0 space-y-1.5 rounded-xl border border-[#D2E5D5] bg-[#F4FAF2] p-2.5">
     <p className="text-sm font-extrabold text-[#174E37]">{label} · Leda</p>
-    <audio ref={player} controls preload={auto?"auto":"none"} className="block w-full min-w-0 max-w-sm"
+    <audio data-suku-voice ref={player} controls preload={auto?"auto":"none"} className="block w-full min-w-0 max-w-sm"
       src={url} data-leda-review-player="" aria-label={"Dengar "+label+" · Leda"}
       onPlay={e=>{
         stopOtherNarration(e.currentTarget);

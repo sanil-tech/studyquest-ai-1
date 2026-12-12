@@ -195,7 +195,7 @@ function StageNarration({slot,story=false,onEnded,fallback,onStatus,replay=false
   return ()=>{window.clearTimeout(watchdog);stop();};
  },[url,enabled,story,slot]);
  if(!url||!enabled)return fallback??null;
- return <><audio key={url} ref={audio} src={url} preload="auto" onError={()=>setBlocked(true)} onPlaying={()=>{setBlocked(false);onStatus?.("playing");}} onEnded={()=>{onStatus?.("ended");if(onEnded){onEnded();setBlocked(true);}}}/>
+ return <><audio data-suku-voice key={url} ref={audio} src={url} preload="auto" onError={()=>setBlocked(true)} onPlaying={()=>{setBlocked(false);onStatus?.("playing");}} onEnded={()=>{onStatus?.("ended");if(onEnded){onEnded();setBlocked(true);}}}/>
   {(blocked||replay)&&<div className="fp-actions"><button type="button" className={button} onClick={()=>{const node=audio.current;if(!node)return;if(replay)node.currentTime=0;node.play().then(()=>setBlocked(false)).catch(()=>setBlocked(true));}}>{blocked?"Dengar suara Suku":"Dengar semula"}</button>{blocked&&fallback}</div>}
  </>;
 }

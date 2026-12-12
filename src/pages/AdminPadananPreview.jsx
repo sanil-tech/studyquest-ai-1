@@ -32,7 +32,7 @@ function Voice({cue,enabled,onClock,onEnd,onStart,audioRef}) {
     return ()=>{current=false;el.pause();};
   },[cue,url,enabled,audioRef]);
   if(!url||!enabled)return null;
-  return <><audio key={cue} src={url} ref={audioRef} preload="auto"
+  return <><audio data-suku-voice key={cue} src={url} ref={audioRef} preload="auto"
     onPlaying={()=>{setBlocked(false);onStart?.();}} onError={()=>setBlocked(true)}
     onEnded={()=>onEnd?.()} onTimeUpdate={e=>onClock?.(e.currentTarget.currentTime,e.currentTarget.duration)}/>
     {blocked&&<button type="button" className="pd-action pd-alt" onClick={()=>audioRef.current?.play().catch(()=>{})}>
