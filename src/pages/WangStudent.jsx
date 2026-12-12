@@ -19,7 +19,8 @@ import SubtopicRewardNotice from "@/components/lesson/SubtopicRewardNotice";
 const clips={
  ...(Object.values(import.meta.glob("../data/kssr/wangLiveAudio.mjs",{eager:true}))[0]?.WANG_LIVE_AUDIO||{}),
  ...(Object.values(import.meta.glob("../data/kssr/wangCueAudio.mjs",{eager:true}))[0]?.WANG_CUE_AUDIO||{}),
- ...(Object.values(import.meta.glob("../data/kssr/wangAnswerCueAudio.mjs",{eager:true}))[0]?.WANG_ANSWER_AUDIO||{})
+ ...(Object.values(import.meta.glob("../data/kssr/wangAnswerCueAudio.mjs",{eager:true}))[0]?.WANG_ANSWER_AUDIO||{}),
+ ...(Object.values(import.meta.glob("../data/kssr/wangAudioCorrections.mjs",{eager:true}))[0]?.WANG_AUDIO_CORRECTIONS||{})
 };
 const safe=url=>typeof url==="string"&&url.startsWith("https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/");
 export const WANG_AUDIO_READY=WANG_LEDA_PLAN.every(x=>safe(clips[x.id]));
