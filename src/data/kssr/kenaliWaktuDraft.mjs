@@ -1,5 +1,5 @@
 // Modul Studio: waktu dalam sehari dan urutan peristiwa.
-import {KENALI_WAKTU_GREETING,KENALI_WAKTU_STORY,KENALI_WAKTU_MISSION,KENALI_WAKTU_OPENING_CLIP} from "../../lib/kenaliWaktuOpening.mjs";
+import {KENALI_WAKTU_GREETING,KENALI_WAKTU_STORY,KENALI_WAKTU_MISSION,KENALI_WAKTU_OPENING_CLIP,KENALI_WAKTU_NOON_TEXT,KENALI_WAKTU_NOON_CLIP} from "../../lib/kenaliWaktuOpening.mjs";
 
 export const KENALI_WAKTU_DRAFT = {
   "id": "kssr-m1-t5-kenali-waktu",
@@ -18,14 +18,14 @@ export const KENALI_WAKTU_DRAFT = {
       "closingArt": "/kenali-waktu/misi-berjaya.svg",
       "explore": [
         "Waktu pagi. Dalam cerita ini, Suku melihat matahari terbit.",
-        "Waktu tengah hari. Matahari tinggi. Suku makan bersama Kawan Ketam.",
+        KENALI_WAKTU_NOON_TEXT,
         "Waktu petang. Suku melihat matahari hampir terbenam.",
         "Waktu malam. Langit gelap dan Suku melihat bintang."
       ],
       "clips": {
         "opening": KENALI_WAKTU_OPENING_CLIP,
         "teroka-0": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fba2826f3f381463a973f9391dba5682_speech_882a57d0.audio",
-        "teroka-1": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/71bff56c535e2bd4899e458a1d463e2e_speech_dd6bfce1.audio",
+        "teroka-1": KENALI_WAKTU_NOON_CLIP,
         "teroka-2": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f66960047241134816f89b5c11c8fe3b_speech_c40e3edf.audio",
         "teroka-3": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8e3c39db27f74f2babbcc6694f679fc7_speech_c338ea70.audio",
         "cuba": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5827adf152d692467911c38000f3b841_speech_5daf38fd.audio",

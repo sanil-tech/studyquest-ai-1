@@ -1,6 +1,6 @@
 import React,{useRef,useState} from "react";
 import sukuPortrait from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
-import {KENALI_WAKTU_GREETING,KENALI_WAKTU_STORY,KENALI_WAKTU_MISSION,KENALI_WAKTU_OPENING_CLIP} from "@/lib/kenaliWaktuOpening.mjs";
+import {KENALI_WAKTU_GREETING,KENALI_WAKTU_STORY,KENALI_WAKTU_MISSION,KENALI_WAKTU_OPENING_CLIP,KENALI_WAKTU_NOON_TEXT,KENALI_WAKTU_NOON_CLIP} from "@/lib/kenaliWaktuOpening.mjs";
 import StudyQuestPreviewTrail from "@/components/StudyQuestPreviewTrail";
 import KenaliWaktuDial,{KenaliWaktuScene} from "@/components/lesson/KenaliWaktuDial";
 import {INITIAL_TIME_DIAL,TIME_PERIODS,panelIndexForImage,selectTimeDial} from "@/lib/kenaliWaktuDial.mjs";
@@ -56,7 +56,7 @@ export default function ReviewedStudioJourney({lesson,onFinish,onMap,preview}){
    <button type="button" aria-pressed={voice} className={WANG_BUTTON} onClick={()=>setVoice(x=>!x)}>Suara Suku: {voice?"Hidup":"Mati"}</button></header>
   {page==="core"&&<StudyQuestPreviewTrail stage={phase} furthest={trail.furthest} done={trail.done} onSelect={select}/>}
   <article className={card}>
-  {clip&&<WangNarration key={clip+":"+attempt} slot={clip} clipUrl={clip==="opening"?KENALI_WAKTU_OPENING_CLIP:media.clips[clip]} waitForArt={clip==="closing"}/>}
+  {clip&&<WangNarration key={clip+":"+attempt} slot={clip} clipUrl={clip==="opening"?KENALI_WAKTU_OPENING_CLIP:clip==="teroka-1"?KENALI_WAKTU_NOON_CLIP:media.clips[clip]} waitForArt={clip==="closing"}/>}
   {page==="bonus-intro"?<><h3 className={title}>Latihan Bonus</h3><p>Lima soalan bonus tentang urutan waktu.</p><button className={WANG_PRIMARY} onClick={()=>resetQuiz("bonus")}>Mula Bonus</button></>:
    page==="bonus-done"?<><h3 className={title}>Syabas! Bonus selesai.</h3><button className={WANG_PRIMARY} onClick={()=>setPage("core")}>Kembali ke Misi Berjaya</button></>:
    trail.done&&page==="core"?<><h3 className={title}>Misi Berjaya!</h3><img data-story-panel src={media.closingArt} alt="Suku melihat kad jadual yang sudah tersusun" className="mx-auto w-full rounded-xl"/><p>{wrap.celebration_message}</p>
@@ -69,7 +69,7 @@ export default function ReviewedStudioJourney({lesson,onFinish,onMap,preview}){
     <p>{KENALI_WAKTU_STORY}</p><p>{KENALI_WAKTU_MISSION}</p>
     <button className={WANG_PRIMARY} onClick={go}>Mulakan Pengembaraan</button></>:
    phase===1?<><h3 className={title}>{periods[look]}</h3><KenaliWaktuScene index={look}/>
-    <p>{media.explore[look]}</p><p className="text-sm font-semibold">Waktu {look+1} daripada 4</p>
+    <p>{look===1?KENALI_WAKTU_NOON_TEXT:media.explore[look]}</p><p className="text-sm font-semibold">Waktu {look+1} daripada 4</p>
     <div className="flex flex-wrap justify-center gap-2">
     <button className={WANG_BUTTON} disabled={look===0} onClick={()=>setLook(i=>i-1)}>Sebelumnya</button>
     {look<3?<button className={WANG_PRIMARY} onClick={()=>{setSeen(a=>[...new Set([...a,look])]);setLook(i=>i+1)}}>Waktu seterusnya</button>:
