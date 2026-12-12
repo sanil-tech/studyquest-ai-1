@@ -8,7 +8,7 @@ const rows=[
  ["tambah-lagi","carry",[28,4],[26,8]],["kenali-tolak","remove",[5,2],[8,3]],["tolak-cepat","back",[9,2],[13,4]],
  ["tolak-mudah","place-sub",[46,23],[58,24]],["tolak-lagi","borrow",[42,7],[52,6]],
  ["cerita-tambah-tolak","story",[3,2],[6,2]],["selesaikan","borrow",[31,4],[43,5]],
- ["tambah-berulang","groups",[2,3],[3,4]],["tolak-berturut","take-groups",[12,3,2],[15,5,2]]
+ ["tambah-berulang","groups",[2,3],[3,5]],["tolak-berturut","take-groups",[12,3,2],[15,5,2]]
 ];
 export const ADD_SUB_TOUCH=Object.freeze(Object.fromEntries(rows.map(([id,type,x,y])=>[
  id,[make(id,type,...x),make(id,id==="cerita-tambah-tolak"?"story-sub":type,...y)]
