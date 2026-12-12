@@ -13,6 +13,7 @@ import {WANG_ANSWER_PLAN} from "@/data/kssr/wangAnswerCuePlan.mjs";
 import {WANG_TEROKA_CUES} from "@/data/kssr/wangCuePlan.mjs";
 import {WangVoice,WangNarration} from "@/components/wang/WangNarration";
 import WangQuestion from "@/components/wang/WangQuestion";
+import WangReviewEnding from "@/components/wang/WangReviewEnding";
 import WangStory from "@/components/wang/WangStory";
 import WangMissionMap,{WangMapHero} from "@/components/wang/WangMissionMap";
 import WangTeach from "@/components/wang/WangTeach";
@@ -109,7 +110,7 @@ function Journey({lesson,status,mode,enabled,nickname,run,onMap,onNext,startingS
    {!done&&stage===3&&<WangFlashcards cards={lesson.cards} onFinish={()=>go(4)}/>}
    {stage===4&&(!done||bonus)&&!bonusDone&&<><p className="text-center">{bonus?"Bonus":"Pengukuhan"} · Soalan {question+1} / {items.length}</p>
     <WangQuestion key={(bonus?"b":"q")+question} data={items[question]} audioSlot={(bonus?"bonus":"core")+"-"+question} primaryText={question===items.length-1?"Selesai":"Soalan seterusnya"} onSuccess={answer}/></>}
-   {done&&!bonus&&review&&<><h2 className="text-xl font-extrabold">Bagus, kamu sudah ulang kaji!</h2><p>Ganjaran asal kamu kekal.</p><button className={primary} onClick={onMap}>Kembali ke peta</button></>}
+   {done&&!bonus&&review&&<WangReviewEnding lesson={lesson} nickname={nickname} enabled={enabled} onMap={onMap}/>}
    {done&&!bonus&&!review&&<><WangStory lesson={lesson} ending name={nickname}/><WangNarration slot="closing" waitForArt onStatus={setVoiceStatus}/>
     <div className="flex flex-wrap justify-center gap-2"><MissionEndReward reward={award} hasClip={!!clips[lesson.id+"--closing"]} voiceEnabled={enabled} voiceStatus={voiceStatus}
      sound={enabled} onMap={onMap} onNext={onNext} onBonus={!status?.bonusClaimed?openBonus:undefined}/>

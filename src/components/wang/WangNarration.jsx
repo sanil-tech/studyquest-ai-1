@@ -1,8 +1,8 @@
 import React,{createContext,useContext,useEffect,useRef,useState} from "react";
 export const WangVoice=createContext({enabled:false,mission:"",clips:{}});
-export function WangNarration({slot,waitForArt=false,onStatus}){
+export function WangNarration({slot,waitForArt=false,onStatus,clipUrl}){
  const {enabled,mission,clips}=useContext(WangVoice);
- const url=enabled?clips[mission+"--"+slot]:null;
+ const url=enabled?(clipUrl||clips[mission+"--"+slot]):null;
  const ref=useRef(null),notify=useRef(onStatus),[blocked,setBlocked]=useState(false);
  notify.current=onStatus;
  useEffect(()=>{

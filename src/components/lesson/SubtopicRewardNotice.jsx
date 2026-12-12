@@ -6,6 +6,7 @@ import suku from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
 import { getCreatureById, getCreatureStageProgress } from "@/lib/avatarSystem";
 import { rewardPresentation } from "@/lib/subtopicRewardPresentation.mjs";
 import { getTeacherVoiceState, subscribeTeacherVoice } from "@/lib/teacherVoice";
+import {cleanMissionNickname} from "@/lib/sukuMissionCopy.mjs";
 import {waitForRewardSound} from "@/lib/subtopicRewardSound.mjs";
 import coinSound from "@/assets/audio/studyquest-syiling-ting.wav";
 import adventureSound from "@/assets/audio/studyquest-sambutan-ceria.mp3";
@@ -115,6 +116,21 @@ function AdventureConfetti() {
     }}/>;
   });
   return <span className="sq-celebrate-confetti" aria-hidden="true">{shapes}</span>;
+}
+
+export function ReviewCongratulations({nickname=""}) {
+ const name=cleanMissionNickname(nickname);
+ return <section className="sq-celebrate" data-variant="review" data-motion="yes" data-pace="adventure">
+  <AdventureConfetti/>
+  <div className="sq-celebrate-heading">
+   <img src={suku} alt="Suku Penyu" width="64" height="64"/>
+   <div className="min-w-0">
+    <h3 className="break-words text-2xl font-black sm:text-3xl">{name?"Tahniah, "+name+"!":"Tahniah!"}</h3>
+    <p className="font-semibold">Kamu sudah selesai ulang kaji.</p>
+   </div>
+   <Sparkles aria-hidden="true" className="sq-celebrate-spark"/>
+  </div>
+ </section>;
 }
 
 function AdventureXpFlight({card,source,egg}) {
