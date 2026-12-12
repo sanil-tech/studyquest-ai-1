@@ -66,35 +66,67 @@ function Tiles({step,bundleIcon,countCue,counted}) {
   </svg>;
 }
 
-function JumpPath({step}) {
+const BOOK_SUBTRACTION = Array.from({length:10},(_,i)=>25-i);
+
+function JumpPath({step,unitExample=false,scaled=false}) {
   const {path,at}=step;
   const backwards=path[1]<path[0];
   const displayed=backwards?[...path].reverse():path;
-  const xp=(n)=>42+(384/(displayed.length-1))*displayed.indexOf(n);
+  const low=Math.min(...path), high=Math.max(...path);
+  const xp=(n)=>42+384*(scaled?(n-low)/(high-low):displayed.indexOf(n)/(displayed.length-1));
   const uneven=new Set(path.slice(1).map((n,i)=>Math.abs(n-path[i]))).size>1;
   return <div>
     <svg viewBox="0 0 468 125" className="block w-full" role="img" aria-label={"Mula pada "+path[0]+". Kini di "+path[at]}>
       <path d="M42 79H426" stroke="#668774" strokeWidth="3" strokeLinecap="round"/>
+      {scaled&&BOOK_SUBTRACTION.map(n=><path key={n} d={"M"+xp(n)+" 75v8"} stroke="#668774" strokeWidth="2"/>)}
       {displayed.map(n=><g key={n}><circle cx={xp(n)} cy="79" r="4" fill="#125A3B"/>
-        <text x={xp(n)} y="108" textAnchor="middle" fontSize="18" fill="#1A4D38" fontWeight="700">{n}</text></g>)}
+        <text x={xp(n)} y="108" textAnchor="middle" fontSize={unitExample?"22":"18"} fill="#1A4D38" fontWeight="700">{n}</text></g>)}
       {path.slice(1,at+1).map((n,i)=>{
         const from=xp(path[i]), end=xp(n), mid=(from+end)/2, dir=backwards?-1:1;
         return <g key={n}><path d={"M"+from+" 69 Q"+mid+" 19 "+(end-dir*5)+" 66"} fill="none" stroke="#2C7D55" strokeWidth="3"/>
           <path d={"M"+(end-dir*14)+" 63 L"+(end-dir*4)+" 68 L"+(end-dir*6)+" 58"} fill="#2C7D55"/>
-          <text x={mid} y="40" textAnchor="middle" fontSize="15" fill="#1A4D38" fontWeight="700">{Math.abs(n-path[i])}</text></g>;
+          {!unitExample&&<text x={mid} y="40" textAnchor="middle" fontSize="15" fill="#1A4D38" fontWeight="700">{Math.abs(n-path[i])}</text>}</g>;
       })}
       <g style={{transform:"translate("+xp(path[at])+"px, 0px)"}} className="motion-safe:transition-transform motion-safe:duration-500">
         <circle cy="79" r="13" fill="#1A4D38" stroke="white" strokeWidth="3"/><circle cy="79" r="4" fill="#FFDB78"/>
         {at>0&&<circle key={at} cx="0" cy="79" r="16" fill="none" stroke="#A36D20" strokeWidth="3"/>}
       </g>
     </svg>
-    {uneven&&<p className="text-center text-xs text-[#345745]">Jejak langkah. Jarak pada gambar bukan mengikut skala.</p>}
+    {uneven&&!scaled&&<p className="text-center text-xs text-[#345745]">Jejak langkah. Jarak pada gambar bukan mengikut skala.</p>}
   </div>;
 }
 
 export const DEMO_VISUAL_SETTLE_MS=550;
 
-export default function AddSubDemonstration({steps,completeVisual,bundleIcon,clipForStep,audioEnabled=false,listenOnOpen=false,onFinished,pupil=false,cueKey="",autoStart=false}) {
+function BookSubtractionLesson({demo}) {
+  const [count,setCount]=useState(0);
+  const [alternative,setAlternative]=useState(false);
+  if(alternative)return <section aria-label="Cara kedua">
+    <p className="mt-3 text-base font-bold text-[#19472F]">Cara kedua: undur 5 langkah untuk sampai di 20. Masih ada 4 langkah lagi untuk cukup 9.</p>
+    <AddSubStepDemo {...demo} autoStart={false} scaledPath/>
+    <button type="button" className={stepButton} onClick={()=>setAlternative(false)}>Kembali ke cara satu demi satu</button>
+  </section>;
+  return <figure aria-label="Undur sembilan langkah satu demi satu" className="my-4 rounded-2xl border border-[#BFD9C4] bg-[#F5FAF3] p-3 sm:p-4">
+    <h4 className="font-black">Cara pertama: Undur satu demi satu</h4>
+    <p className="mt-2 font-bold text-[#19472F]" aria-live="polite" aria-atomic="true">
+      {count===0?"Mula di 25. Belum ada lompatan.":"Lompatan "+count+" daripada 9. Suku sampai di "+BOOK_SUBTRACTION[count]+"."}
+    </p>
+    <JumpPath step={{path:BOOK_SUBTRACTION,at:count}} unitExample/>
+    {count===9&&<p role="status" className="rounded-lg bg-[#DBEFE0] py-2 text-center text-xl font-black">25 − 9 = 16</p>}
+    <div className="mt-3 flex flex-wrap justify-center gap-2">
+      <button type="button" className={playButton} disabled={count===9} onClick={()=>setCount(n=>Math.min(n+1,9))}>Undur satu langkah</button>
+      {count>0&&<button type="button" className={stepButton} onClick={()=>setCount(0)}>Mula semula</button>}
+      {count===9&&<button type="button" className={stepButton} onClick={()=>setAlternative(true)}>Cuba cara kedua</button>}
+    </div>
+  </figure>;
+}
+
+export default function AddSubDemonstration(props) {
+  if(props.cueKey==="selesaikan:teroka-2"&&props.steps?.[0]?.path?.join(",")==="25,20,16")return <BookSubtractionLesson demo={props}/>;
+  return <AddSubStepDemo {...props}/>;
+}
+
+function AddSubStepDemo({steps,completeVisual,bundleIcon,clipForStep,audioEnabled=false,listenOnOpen=false,onFinished,pupil=false,cueKey="",autoStart=false,scaledPath=false}) {
   const [index,setIndex]=useState(0);
   const [playing,setPlaying]=useState(autoStart);
   const autoStarted=useRef(autoStart);
@@ -191,7 +223,7 @@ export default function AddSubDemonstration({steps,completeVisual,bundleIcon,cli
     </div>
     <div className="mt-2"><div aria-live="polite" aria-atomic="true">
       <p className="min-h-[2.75rem] text-base font-bold leading-snug text-[#19472F]">{step.lead}</p>
-      {step.path?<JumpPath step={step}/>:<Tiles step={step} bundleIcon={bundleIcon} countCue={countCue} counted={counted}/>}
+      {step.path?<JumpPath step={step} scaled={scaledPath}/>:<Tiles step={step} bundleIcon={bundleIcon} countCue={countCue} counted={counted}/>}
       {!!sequence.length&&engaged&&<p aria-live="off" className="mt-1 min-h-8 text-center text-lg font-black tabular-nums text-[#245C40]">
         {countCue?<span className="inline-block rounded-lg bg-[#FFF0C4] px-3" data-demo-count={countCue.number}>{countCue.number}</span>:null}
       </p>}
