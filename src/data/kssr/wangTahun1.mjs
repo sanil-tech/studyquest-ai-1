@@ -144,7 +144,7 @@ export const WANG_CUBA=Object.fromEntries(WANG_MISSIONS.map(m=>[m.id,[
  ...({
  "kenali-wang":[
  q("Sentuh nilai wang kertas ini.",[R(5)],["5 sen","RM5","RM1"],"RM5","Lihat tanda RM dan nombor 5.","Ini wang kertas lima ringgit."),
- q("Yang mana satu wang kertas?",[S(5),R(5)],["A","B"],"B","Cari wang berbentuk segi empat tepat dan ada tanda RM.","Wang B ialah wang kertas RM5. Wang A ialah syiling 5 sen.")],
+ q("Yang mana satu wang kertas?",[S(10),R(10)],["A","B"],"B","Cari wang berbentuk segi empat tepat dan ada tanda RM.","Wang B ialah wang kertas RM10. Wang A ialah duit syiling 10 sen.")],
  "nilai-wang":[
  count(R(5,1),"RM",["RM5","RM6","RM10"]),
  count(S(50,50),"sen",["50 sen","100 sen","10 sen"])],
