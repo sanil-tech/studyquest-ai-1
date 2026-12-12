@@ -49,6 +49,7 @@ export const KENALI_WAKTU_DRAFT = {
     "widget_type": "drag_and_drop",
     "instruction": "Sentuh satu kad gambar. Kemudian sentuh petak waktu yang sepadan. Susun semua kad jadual Suku dari pagi hingga malam.",
     "seed_data": {
+      "target_style": "schedule",
       "items": [
         {
           "id": "petang",

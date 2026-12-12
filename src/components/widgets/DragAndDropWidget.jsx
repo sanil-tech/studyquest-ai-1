@@ -53,6 +53,8 @@ export default function DragAndDropWidget({
   isCompleted = false,
   onMistake = () => {}
 }) {
+  const isSchedule = payload.target_style === "schedule";
+  const targetNoun = isSchedule ? "petak" : "bakul";
   const itemsList = payload.items || [
     { id: "1", label: "50 sen", category: "emas" },
     { id: "2", label: "10 sen", category: "perak" },
@@ -116,7 +118,7 @@ export default function DragAndDropWidget({
     if (!selectedItemId) {
       setFeedback({
         type: "warning",
-        message: "Ketik satu kad jawapan di atas dahulu, kemudian ketik bakul ini."
+        message: `Ketik satu kad di atas dahulu, kemudian ketik ${targetNoun} ini.`
       });
       return;
     }
@@ -139,7 +141,7 @@ export default function DragAndDropWidget({
       <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#EAE5D8]">
         <div>
           <h4 className="text-sm sm:text-base font-bold text-[#14261D]">
-            Papan Pengisihan Interaktif
+            {isSchedule ? "Susun Jadual Suku" : "Papan Pengisihan Interaktif"}
           </h4>
           <p className="text-xs text-[#5C6F64] mt-0.5">
             {payload.instruction || instruction}
@@ -215,7 +217,7 @@ export default function DragAndDropWidget({
       {activeItem && !isAllPlaced && (
         <div className="flex items-center justify-center gap-2 py-1.5 text-xs font-bold text-[#0F5132]">
           <ArrowDown className="w-4 h-4 animate-bounce" />
-          <span>Masukkan &ldquo;{activeItem.label}&rdquo; ke bakul yang betul di bawah</span>
+          <span>Masukkan &ldquo;{activeItem.label}&rdquo; ke {targetNoun} yang betul di bawah</span>
         </div>
       )}
 
@@ -225,7 +227,7 @@ export default function DragAndDropWidget({
           <span className="w-5 h-5 rounded-md bg-[#C27814] text-white flex items-center justify-center text-[11px]">
             2
           </span>
-          <span>Ketik atau lepaskan ke dalam bakul yang betul:</span>
+          <span>Ketik atau lepaskan ke dalam {targetNoun} yang betul:</span>
         </div>
 
         <div
@@ -284,7 +286,7 @@ export default function DragAndDropWidget({
                     <span className="text-xs text-[#6B7E73] italic">
                       {selectedItemId
                         ? "Ketik sini untuk masukkan kad"
-                        : "Bakul masih kosong..."}
+                        : isSchedule ? "Petak masih kosong..." : "Bakul masih kosong..."}
                     </span>
                   )}
                 </div>
