@@ -1819,6 +1819,13 @@ function buildFallbackContent(metadata) {
   };
 }
 
+export function openReviewedWangSample() {
+  const metadata = { subject:"Matematik", grade:"Tahun 1", topic:"Wang", subtopic:"Kenali Wang",
+    sk_code:"4.1", sk_title:"Wang kertas dan duit syiling", sp_code:"4.1.1",
+    sp_description:"Mengenal pasti mata wang Malaysia dalam bentuk syiling dan wang kertas", target_tp:"TP2" };
+  return fillKenaliWangPilot(buildLessonShell(metadata), null);
+}
+
 /**
  * Main entry point: Generates a complete, Pustaka-aligned, validated 8-block lesson.
  */

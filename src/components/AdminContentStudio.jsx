@@ -39,6 +39,7 @@ import {
 } from "@/services/dskpRegistry";
 import {
   generateLesson,
+  openReviewedWangSample,
   previewPrompt,
   regenerateKenaliSifarQuestionBankOnly
 } from "@/services/aiContentFiller";
@@ -1682,6 +1683,14 @@ export default function AdminContentStudio() {
                       ? "Semakan automatik lulus: nilai, rajah, jawapan dan penerangan bagi 5 soalan utama + 5 bonus."
                       : "Bank soalan berubah. Semak semula sebelum simpan."
                     : "Ini nota lama. Pilih Jana Variasi AI untuk draf berpandukan fakta yang disahkan."}</p>
+                  {!activeLesson.studio_pilot && selectedSubtopic && <button type="button"
+                    className="rounded-lg border px-3 py-2"
+                    onClick={() => {
+                      const lesson = openReviewedWangSample();
+                      const sample = normalizeGeneratedLesson({lesson}, {...selectedSubtopic, target_tp:libraryTargetTp});
+                      handleActiveLessonChange(sample);
+                      setWorkspaceView("preview");
+                    }}>Buka sampel disemak</button>}
                   <p>Semak secara manual: bahasa murid Tahun 1, cerita dan ilustrasi. Leda dijana berasingan selepas kelulusan kandungan; audio belum dijana dalam draf ini.</p>
                 </section>
               )}
