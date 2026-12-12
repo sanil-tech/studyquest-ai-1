@@ -5,7 +5,7 @@ import {ADD_SUB_TOUCH,ADD_SUB_TOUCH_COPY,addSubTouchIntro,addSubTouchStart,addSu
 import {ADD_SUB_TOUCH_AUDIO} from "../src/data/kssr/tambahTolakLatihanSentuhAudio.mjs";
 test("every taught operation has a guided and a fresh independent touch exercise; the scored bank stays 5+5",()=>{
  assert.deepEqual(Object.keys(ADD_SUB_TOUCH),ADD_SUB_CHAPTER.map(x=>x.id));
- const results=[[5,7],[8,11],[37,47],[32,34],[3,5],[7,9],[23,34],[35,46],[5,4],[27,38],[6,15],[6,5]];
+ const results=[[5,7],[8,11],[37,47],[32,34],[3,5],[7,9],[23,34],[35,46],[5,4],[27,38],[6,15],[8,5]];
  for(const [i,m] of ADD_SUB_CHAPTER.entries()){
   assert.equal(m.core.length,5);assert.equal(m.bonus.length,5);
   const examples=ADD_SUB_TOUCH[m.id];
@@ -29,6 +29,14 @@ test("the required repeated-addition example counts three groups of five; groups
  assert.equal(addSubTouchResult(exercise),15);
  const topic=ADD_SUB_CHAPTER.find(m=>m.id==="tambah-berulang");
  assert.ok(topic.bonus.some(q=>q.proof?.mode==="repeat+"&&q.proof.values.length===3&&q.proof.values.every(n=>n===4)));
+});
+test("successive subtraction teaches groups of two and follows with a fresh five-by-five question",()=>{
+ const [guided,solo]=ADD_SUB_TOUCH["tolak-berturut"];
+ assert.deepEqual([guided.a,guided.b,guided.n],[12,2,2]);
+ assert.deepEqual([solo.a,solo.b,solo.n],[15,5,2]);
+ const {practice}=ADD_SUB_CHAPTER.find(m=>m.id==="tolak-berturut");
+ assert.deepEqual(practice.proof.values,[20,5,5]);
+ assert.equal(practice.answer,"10");
 });
 test("tens carry and borrowing are actual actions, not labels",()=>{
  const carry=addSubTouchSequence(ADD_SUB_TOUCH["tambah-lagi"][0]);

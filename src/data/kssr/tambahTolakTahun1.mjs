@@ -241,7 +241,7 @@ const notes=[
   W("Isi piring seterusnya","Alihkan dua lagi ke piring kedua. Tinggal dua di atas dulang. Alihkan dua terakhir ke piring ketiga. Dulang kini kosong.",V("line",[6,4,2,0])),
   W("Baca ayat tolak berturut-turut","Baca, ‘Enam tolak dua, tolak dua, tolak dua, sama dengan sifar.’ Tiga kali kita ambil, dua kek cawan setiap kali.",V("repeat",["−",6,2,2,2])),
  ],
- practice:successive(15,5,2),
+ practice:{...successive(20,5,2),stem:"Ada 20 kek cawan. Ambil 5 setiap kali. Selepas 2 kali, berapakah baki?"},
  cards:[["Dalam contoh kek tadi, apa yang sama setiap kali?","Bilangan kek yang diambil setiap kali."],["10 − 5 − 5 ada berapa kali pengambilan?","Dua kali."],["Perlu berhenti jika baki kurang daripada saiz kumpulan?","Ya. Dari baki itu kita tidak boleh ambil satu kumpulan penuh lagi."]],
  core:[successive(8,2,3),successive(20,5,3),successive(30,10,2),successive(12,2,4),pick("Ada 15 kek cawan. Ambil 5 setiap kali hingga habis. Pilih ayat matematik.", "15 − 5 − 5 − 5 = 0",["15 − 5 − 5 = 5","15 + 5 + 5 = 25"],"Berhenti apabila tiada yang tinggal.","Tiga kali ambil lima dan baki menjadi sifar.")],
  bonus:[successive(25,5,4),successive(50,10,5),successive(14,2,5),successive(16,4,3),successive(20,4,5)],

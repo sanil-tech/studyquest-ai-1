@@ -149,8 +149,8 @@ export const ADD_SUB_TOUCH_AUDIO=Object.freeze({
     "Ada tiga dulang. Setiap dulang berisi lima kek cawan. Sentuh satu dulang bagi setiap kumpulan."
   ],
   "tolak-berturut-0": [
-    "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/adac78af0b4ec989203d09b268623726_speech_79ed1785.audio",
-    "Ada dua belas kek cawan. Ambil tiga setiap kali, sebanyak dua kali. Sentuh satu kumpulan pada satu masa."
+    "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c9873b1b27bb2c9b56d799ddd52d893f_speech_85785dfa.audio",
+    "Ada dua belas kek cawan. Ambil dua setiap kali, sebanyak dua kali. Sentuh satu kumpulan pada satu masa."
   ],
   "tolak-berturut-1": [
     "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8d804d32dfdbfe9e5322bdb52aa8b3bd_speech_d8f2e147.audio",
