@@ -30,3 +30,12 @@ test("this pilot has no student submission or wallet path, and the launch route 
  const app=read("../src/App.jsx");
  assert.match(app,/<Route element=\{<AdminRoute \/>\}>[\s\S]*?path="\/admin\/content-studio\/banyak-sedikit-pilot"[\s\S]*?\n\s*<\/Route>/);
 });
+
+test("every instruction and adaptive feedback slot has an app-owned Leda WAV clip",async()=>{
+ const {PADANAN_COPY}=await import("../src/data/kssr/padananPilotCopy.mjs");
+ const {PADANAN_AUDIO}=await import("../src/data/kssr/padananPilotAudio.mjs");
+ assert.deepEqual(Object.keys(PADANAN_COPY).sort(),Object.keys(PADANAN_AUDIO).sort());
+ assert.equal(Object.keys(PADANAN_COPY).length,18);
+ assert.equal(new Set(Object.values(PADANAN_AUDIO)).size,18);
+ for(const url of Object.values(PADANAN_AUDIO))assert.match(url,/^https:\/\/media\.base44\.com\/files\/public\/6a3f271e41dc4ee0d0d5abdf\/[\w.]+\.audio$/);
+});

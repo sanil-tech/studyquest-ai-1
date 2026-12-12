@@ -1,6 +1,5 @@
 export const PADANAN_COPY = Object.freeze({
   "mula": "Aina dan Adam bawa rambutan ke pondok. Bakul siapa lebih banyak? Cuba teka dalam hati. Jom kita lihat bersama.",
-  "demo": "Lihat Suku. Satu rambutan Aina. Satu rambutan Adam. Ini satu pasangan. Kita padankan buah yang lain juga.",
   "tanya": "Lihat kedua-dua bakul. Bakul siapa masih ada buah yang tidak berpasangan?",
   "jelas": "Tiga rambutan Aina belum berpasangan. Aina ada lebih banyak. Adam ada lebih sedikit.",
   "cuba-a": "Giliran kamu! Sentuh satu rambutan di atas. Kemudian sentuh satu rambutan di bawah. Buat lagi sampai satu baris habis.",
@@ -10,5 +9,12 @@ export const PADANAN_COPY = Object.freeze({
   "sama": "Semua buah ada pasangan. Tiada buah yang tinggal. Kedua-dua kumpulan sama banyak.",
   "jarak": "Lihat dua baris penutup botol. Satu baris nampak lebih panjang. Adakah kedua-duanya sama banyak atau tidak sama banyak?",
   "semak": "Betul, sama banyak! Semua penutup botol ada pasangan. Jarak antara penutup tidak menukar bilangannya.",
-  "hint": "Cuba cari satu pasangan. Sentuh objek yang berkelip."
+  "hint": "Cuba cari satu pasangan. Sentuh objek yang berkelip.",
+  "demo-aina": "Lihat Suku. Ini satu rambutan Aina.",
+  "demo-adam": "Ini satu rambutan Adam.",
+  "demo-pasangan": "Satu buah dari setiap bakul. Ini satu pasangan.",
+  "demo-sambung": "Sekarang, Suku padankan buah yang lain, satu demi satu.",
+  "kad": "Fikir dahulu. Sentuh kad untuk pusing dan dengar jawapannya.",
+  "jarak-petunjuk": "Baris yang panjang tidak semestinya lebih banyak. Cuba cari satu pasangan bagi setiap penutup.",
+  "tamat": "Syabas! Kamu sudah pandai padankan dua kumpulan, satu demi satu."
 });
