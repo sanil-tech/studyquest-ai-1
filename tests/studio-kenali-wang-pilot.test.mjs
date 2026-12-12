@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {registerHooks} from 'node:module';
-registerHooks({resolve(specifier,context,next){
+registerHooks({load(url,ctx,next){ if(url.endsWith('/src/api/base44Client.js')) return {format:'module',source:'export const base44 = {}; export default base44;',shortCircuit:true}; return next(url,ctx); },resolve(specifier,context,next){
  if(specifier.startsWith('@/')) return next(new URL('../src/'+specifier.slice(2)+(specifier.endsWith('.js')?'':'.js'), import.meta.url).href,context);
  return next(specifier,context);
 }});
