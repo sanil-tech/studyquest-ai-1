@@ -1,99 +1,139 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Check, Compass, Flag, FlagTriangleRight, Footprints, Leaf, Mountain, RotateCcw, Waves } from "lucide-react";
-import {ADD_SUB_RELEASE_ORDER,addSubTitle,reviewedAddSubMission} from "../../../base44/shared/reviewedAddSubRelease.mjs";
-import { NUMBER_LESSON_TOTAL, numberTextbookStop } from "@/lib/numberLiveCatalog.mjs";
+import { ArrowLeft, ArrowRight, Compass } from "lucide-react";
+import { islandMissionAction, islandMissionStops } from "@/lib/adventureIslandMaps.mjs";
+import { ADD_SUB_STORY_MEDIA } from "@/data/kssr/tambahTolakCeritaMedia.mjs";
+import { ADD_SUB_STORIES } from "@/data/kssr/tambahTolakCeritaTahun1.mjs";
+import { NUMBER_BOOK_ART } from "@/data/numberBookArt.mjs";
 import sukuPortrait from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
-import islandArt from "@/assets/images/subject_matematik_art_1796042293773.jpg";
+import rambutan from "@/assets/images/story_t1_kebun_rambutan_1796045542756.jpg";
+import guli from "@/assets/images/story_guli_bakul_bilik_1796077480061.jpg";
+import zero from "@/assets/images/kenali-sifar-storybook.webp";
+import write from "@/assets/images/tulis-0-10-papan-siap.webp";
+import twenty from "@/assets/images/kenali-11-20-storybook.webp";
+import writeTwenty from "@/assets/images/tulis-11-20-storybook.webp";
+import hundred from "@/assets/images/kenali-21-100-bekalan-benih.webp";
+import twoBaskets from "@/assets/images/dua-bakul-suku.webp";
+import fractions from "@/assets/images/pecahan-babak-roti-bakar.webp";
+import money from "@/assets/images/story_t4_kedai_buku_wang_1796045546674.jpg";
+import "@/components/pecahanMissionCards.css";
+import "./adventureIslands.css";
 
-const ROUTE = [
-  { min: 1, max: 5, name: "Jejak Nombor", hint: "Kenal, tulis dan gabung nombor kecil.", Icon: Leaf, tint: "bg-[#E9F3E5] text-[#1F532E] border-[#C2DBBD]" },
-  { min: 6, max: 10, name: "Jambatan Nombor", hint: "Kenali nombor hingga 100 dan bandingkan.", Icon: Waves, tint: "bg-[#E4F3F2] text-[#164F56] border-[#B9DAD6]" },
-  { min: 11, max: 14, name: "Puncak Nombor", hint: "Susun nombor, cari pola, anggar dan bundarkan.", Icon: Mountain, tint: "bg-[#FFF1DB] text-[#784519] border-[#EAD0A9]" },
+const NUMBER_ART = [
+  [rambutan,"Bandingkan dua bakul rambutan.","8 · 5"],
+  [guli,"Bilang guli satu demi satu.","1–10"],
+  [zero,"Cari bakul yang kosong.","0"],
+  [write,"Tulis nombor pada label.","0–10"],
+  [NUMBER_BOOK_ART.combine,"Gabungkan dua kumpulan.","Gabung"],
+  [twenty,"Bilang guli hingga dua puluh.","11–20"],
+  [writeTwenty,"Tulis nombor dan nama nombor.","11–20"],
+  [hundred,"Bilang bekalan benih Suku.","21–100"],
+  [NUMBER_BOOK_ART.place,"Kenal rumah puluh dan sa.","Puluh · sa"],
+  [twoBaskets,"Cari nombor yang lebih atau kurang.","< >"],
+  [NUMBER_BOOK_ART.order,"Cari nombor di sepanjang laluan.","Susun"],
+  [NUMBER_BOOK_ART.pattern,"Sambung pola pada papan tanda.","Pola"],
+  [NUMBER_BOOK_ART.estimate,"Teka lebih kurang berapa banyak.","Anggar"],
+  ["https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/f6ffe2882b6785cb940a296818168b25_kenali-bundar-haris-suku-dua-stesen.png","Bantu Haris pilih stesen terdekat.","Bundar"],
 ];
 
-const ADD_SUB_ROUTE=[
-  {min:1,max:4,name:"Jejak Tambah",hint:"Satukan kumpulan dan cari jumlah.",Icon:Leaf,tint:"bg-[#E9F3E5] text-[#1F532E] border-[#C2DBBD]"},
-  {min:5,max:8,name:"Jejak Tolak",hint:"Ambil sebahagian dan kira baki.",Icon:Waves,tint:"bg-[#E4F3F2] text-[#164F56] border-[#B9DAD6]"},
-  {min:9,max:12,name:"Cabaran Suku",hint:"Guna tambah dan tolak dalam cerita.",Icon:Mountain,tint:"bg-[#FFF1DB] text-[#784519] border-[#EAD0A9]"},
+const GROUPS = {
+  number: [[5,"Jejak Nombor"],[10,"Jambatan Nombor"],[14,"Puncak Nombor"]],
+  "add-sub": [[4,"Jejak Tambah"],[8,"Jejak Tolak"],[12,"Cabaran Suku"]],
+};
+const TONES = ["gold","mint","violet"];
+const ISLANDS = [
+  ["Pulau Nombor","Nombor hingga 100",rambutan,"0–100","number"],
+  ["Pulau Tambah dan Tolak","Tambah dan Tolak (Asas)",ADD_SUB_STORY_MEDIA["kenali-tambah"].opening,"+ −","add-sub"],
+  ["Pulau Pecahan","Pecahan",fractions,"½","fraction"],
+  ["Pulau Wang","Wang",money,"RM","money"],
 ];
-export default function NumberAdventureTrail({ lessons, subjectId, topicId, statusForLesson, chapter="number" }) {
-  const addSub=chapter==="add-sub";
-  const title=addSub?"Tambah dan Tolak (Asas)":"Nombor hingga 100";
-  const waypoints=addSub?ADD_SUB_ROUTE:ROUTE;
-  const total=addSub?ADD_SUB_RELEASE_ORDER.length:NUMBER_LESSON_TOTAL;
-  const stops = lessons.flatMap((lesson) => {
-    const mission=addSub?reviewedAddSubMission(lesson):null;
-    const place=addSub?mission?{stop:ADD_SUB_RELEASE_ORDER.indexOf(mission)+1,name:addSubTitle(mission).split(" — ")[1]}:null:numberTextbookStop(lesson);
-    return place ? [{ ...place, lesson, status: statusForLesson(lesson) }] : [];
-  });
-  const complete = stops.filter((s) => s.status === "completed").length;
+const chapterInfo = chapter => ISLANDS[chapter === "add-sub" ? 1 : 0];
 
-  return (
-    <div className="bg-[#F6F8EE] p-3 text-[#1A382B] sm:p-5">
-      <header className="relative isolate grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 overflow-hidden rounded-2xl bg-[#163D30] p-4 text-white sm:p-6">
-        <img src={islandArt} alt="" className="absolute inset-0 -z-20 h-full w-full object-cover object-center opacity-45" />
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-[#102F25] via-[#102F25]/95 to-[#163D30]/70" />
-        <div className="min-w-0">
-          <p className="flex flex-wrap items-center gap-x-2 text-sm font-bold text-[#FFE39A]">
-            <Compass aria-hidden="true" className="size-4 shrink-0" /> Pulau Nombor · Bab {addSub?2:1}
-          </p>
-          <h2 className="mt-1 font-heading text-2xl font-extrabold leading-tight sm:text-3xl">{title}</h2>
-          <p className="mt-2 text-sm text-[#F1F9EF] sm:text-base">{addSub?"Bantu Suku kira jumlah dan baki. Pilih satu hentian untuk mula!":"Ikut jejak Suku. Pilih satu hentian untuk mula!"}</p>
-          <p className="mt-2 flex flex-wrap items-center gap-x-2 text-sm font-semibold text-[#FFE39A]">
-            <Flag aria-hidden="true" className="size-4 shrink-0" />
-            {stops.length === total ? `${total} hentian` : `${stops.length} daripada ${total} hentian tersedia`}
-            {complete > 0 && <span>· {complete} selesai</span>}
-          </p>
-        </div>
-        <img src={sukuPortrait} alt="Suku Penyu" className="size-16 rounded-2xl border-2 border-[#FFE39A] bg-[#204732] object-cover sm:size-24" />
-      </header>
-
-      <div className="mt-5 space-y-6 sm:space-y-7">
-        {waypoints.map(({ min, max, name, hint, Icon, tint }) => {
-          const segment = stops.filter(({ stop }) => stop >= min && stop <= max);
-          if (!segment.length) return null;
-          return (
-            <section key={min} aria-labelledby={`${chapter}-trail-${min}`}>
-              <div className={`mb-3 flex items-center gap-3 rounded-xl border p-3 sm:px-4 ${tint}`}>
-                <Icon aria-hidden="true" className="size-6 shrink-0" />
-                <div>
-                  <h3 id={`${chapter}-trail-${min}`} className="font-heading text-base font-extrabold sm:text-lg">{name}</h3>
-                  <p className="text-sm leading-snug">{hint}</p>
-                </div>
-              </div>
-
-              <ol start={min} className="relative space-y-2.5 before:absolute before:bottom-8 before:left-[19px] before:top-7 before:w-px before:border-l-2 before:border-dashed before:border-[#A9BFA7] sm:before:left-[23px]">
-                {segment.map(({ lesson, stop, name: title, status }) => {
-                  const done = status === "completed";
-                  const resume = status === "in_progress";
-                  const action=done?(addSub?"Ulang Kaji":"Buka semula"):resume?"Sambung Pengembaraan":addSub&&(status==="loading"||status==="unknown")?"Buka Pengembaraan":"Mulakan Pengembaraan";
-                  return (
-                    <li key={lesson.id} value={stop} className="relative grid grid-cols-[40px_minmax(0,1fr)] items-center gap-2.5 sm:grid-cols-[48px_minmax(0,1fr)] sm:gap-4">
-                      <span aria-hidden="true" className={`mx-auto grid size-9 place-items-center rounded-full border-2 border-white text-sm font-extrabold tabular-nums shadow-sm sm:size-10 ${done ? "bg-[#245839] text-white" : "bg-[#F5CD7D] text-[#442A15]"}`}>{stop}</span>
-                      <Link to={`/study/${subjectId}/${topicId}?lessonId=${encodeURIComponent(lesson.id)}${addSub&&done?"&ulang=1":""}`}
-                        className={`group grid min-h-16 min-w-0 items-center gap-2.5 rounded-xl border px-3 py-2.5 shadow-sm transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#245839] sm:grid-cols-[minmax(0,1fr)_auto] sm:px-4 ${resume ? "border-[#B38527] bg-[#FFFBED]" : "border-[#CFE0CC] bg-white hover:bg-[#F0F7ED]"}`}>
-                        <div className="min-w-0">
-                          <span className="sr-only">Hentian {stop}: </span>
-                          <p className="break-words font-heading text-base font-bold leading-snug text-[#17382A]">{title}</p>
-                          {done && <span className="mt-0.5 inline-flex items-center gap-1 text-xs font-semibold text-[#205C3D]">
-                            <Check aria-hidden="true" className="size-4" /> Selesai
-                          </span>}
-                        </div>
-                        <span className={`flex min-h-10 w-fit max-w-full items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-bold ${done ? "bg-[#E8F2E8] text-[#22513B]" : "bg-[#17523D] text-white group-hover:bg-[#1D6249]"}`}>
-                          {done?(addSub?<RotateCcw aria-hidden="true" className="size-4 shrink-0"/>:<FlagTriangleRight aria-hidden="true" className="size-4 shrink-0"/>):<Footprints aria-hidden="true" className="size-4 shrink-0"/>}
-                          {action}
-                          <ArrowRight aria-hidden="true" className="hidden size-4 shrink-0 sm:block" />
-                        </span>
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ol>
-            </section>
-          );
-        })}
-      </div>
+export function AdventureIslandPicker({links}) {
+  return <section className="ai-picker" aria-labelledby="ai-picker-title">
+    <div className="ai-picker-heading">
+      <p>Matematik · Tahun 1</p>
+      <h1 id="ai-picker-title">Peta Pengembaraan</h1>
+      <div>Pilih pulau untuk mula mengembara bersama Suku.</div>
+      <img src={sukuPortrait} alt="" width="96" height="96" />
     </div>
-  );
+    <ul className="ai-island-grid">
+      {ISLANDS.map(([name,title,art,mark,key],i)=>links[key]&&<li key={key} data-island={key}>
+        <Link to={links[key]} className="ai-island-card" aria-label={`${name}, Bab ${i+1}: ${title}`}>
+          <div className="ai-island-sea" aria-hidden="true">
+            <div className="ai-island-shore"><img src={art} alt="" /></div>
+            <span className="ai-island-mark">{mark}</span>
+          </div>
+          <div className="ai-island-caption">
+            <span>Bab {i+1}</span>
+            <h2>{name}</h2>
+            <p>{title}</p>
+            <strong>Teroka pulau <ArrowRight size={16} aria-hidden="true"/></strong>
+          </div>
+        </Link>
+      </li>)}
+    </ul>
+  </section>;
+}
+
+function MissionPicture({src}) {
+  const [failed,setFailed]=React.useState(false);
+  return <img className="ai-mission-img" src={failed?sukuPortrait:src} alt="" loading="eager"
+    decoding="async" onError={()=>setFailed(true)} />;
+}
+
+export default function NumberAdventureTrail({lessons,subjectId,topicId,statusForLesson,chapter="number"}) {
+  const addSub=chapter==="add-sub";
+  const [island,title]=chapterInfo(chapter);
+  const stops=islandMissionStops(lessons,chapter).map(s=>({...s,status:statusForLesson(s.lesson)}));
+  const complete=stops.filter(s=>s.status==="completed").length;
+  const loading=stops.length>0&&stops.every(s=>s.status==="loading"||s.status==="unknown");
+  return <div className="ai-chapter">
+    <div className="ai-topbar">
+      <Link to={`/study/${subjectId}`}><ArrowLeft size={18} aria-hidden="true"/> Peta Pengembaraan</Link>
+      <span>Bab {addSub?2:1} · Tahun 1</span>
+    </div>
+    <header className="ai-chapter-hero">
+      <div><p><Compass size={17} aria-hidden="true"/>{island} · Matematik</p>
+      <h1>{title}</h1>
+      <div>{addSub?"Bantu Suku cari jumlah dan baki.":"Ikut Suku kenal nombor dari 0 hingga 100."}</div></div>
+      <img src={sukuPortrait} alt="Suku Penyu" width="104" height="104" />
+    </header>
+    <section className="pm-missions ai-missions" aria-labelledby="ai-missions-title">
+      <div className="pm-missions-heading">
+        <div><p className="pm-missions-kicker">Jejak Suku</p><h2 id="ai-missions-title">Pilih misi</h2></div>
+        <span className="pm-missions-count" aria-live="polite">{loading?`${stops.length} misi`:`${complete}/${stops.length} selesai`}</span>
+      </div>
+      {GROUPS[chapter].map(([end,group],index)=>{
+        const start=index===0?0:GROUPS[chapter][index-1][0];
+        const segment=stops.filter(({stop})=>stop>start&&stop<=end);
+        if(!segment.length)return null;
+        return <section className="ai-mission-group" key={group} aria-labelledby={`ai-jejak-${index}`}>
+          <h3 id={`ai-jejak-${index}`} data-tone={TONES[index]}>{group}</h3>
+          <ol className="pm-mission-grid" start={start+1}>
+            {segment.map(({lesson,stop,name,mission,status})=>{
+              const [art,hint,mark] = addSub
+                ? [ADD_SUB_STORY_MEDIA[mission].opening,ADD_SUB_STORIES[mission].title,index===0?"+":index===1?"−":"+ −"]
+                : NUMBER_ART[stop-1];
+              const action=islandMissionAction(subjectId,topicId,lesson.id,status,chapter);
+              return <li key={lesson.id} value={stop} className="pm-mission-card" data-tone={TONES[(stop-1)%TONES.length]}>
+                <div className="pm-mission-art">
+                  <MissionPicture src={art}/>
+                  <span className="pm-mission-index">Misi {stop}</span>
+                  <span className="pm-mission-medallion" aria-hidden="true">{mark}</span>
+                </div>
+                <div className="pm-mission-content">
+                  <div className="pm-mission-status" data-state={action.state}><i aria-hidden="true">{action.state==="done"?"✓":""}</i>{action.label}</div>
+                  <h4>{name}</h4><p>{hint}</p>
+                  <div className="pm-mission-actions">
+                    <Link className="pm-mission-primary" to={action.to} aria-label={action.verb+": "+name}>{action.verb}<ArrowRight size={16} aria-hidden="true"/></Link>
+                  </div>
+                </div>
+              </li>;
+            })}
+          </ol>
+        </section>;
+      })}
+    </section>
+  </div>;
 }

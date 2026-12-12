@@ -5,8 +5,9 @@ import { base44 } from "@/api/base44Client";
 import { useParams, useSearchParams, Link } from "react-router-dom";
 import { numberLiveCatalog } from "@/lib/numberLiveCatalog.mjs";
 import { NUMBER_PRODUCTION_TOPIC, reviewedNumberMissionForLesson } from "../../base44/shared/reviewedNumberRelease.mjs";
-import NumberAdventureTrail from "@/components/student/NumberAdventureTrail";
-import { matchingMissionMapChapter } from "@/lib/missionMapNavigation.mjs";
+import NumberAdventureTrail, { AdventureIslandPicker } from "@/components/student/NumberAdventureTrail";
+import { isFirstIsland } from "@/lib/adventureIslandMaps.mjs";
+import { matchingMissionMapChapter, missionMapPath } from "@/lib/missionMapNavigation.mjs";
 import { getStudentEducationLevel } from "@/lib/childUtils";
 import { schoolGrade, mathTopicForGrade, openedStudentSubject, studentSubjectCatalog } from "@/lib/studentSubjectCatalog.mjs";
 import { useStudentData } from "@/hooks/useStudentData";
@@ -329,7 +330,7 @@ export default function StudyPage() {
       marker.focus({preventScroll:true});
       marker.scrollIntoView({block:"start"});
     }
-  },[loading,mapChapter]);
+  },[loading,hookLoading,mapChapter]);
 
   if (loading || hookLoading) {
     return (
@@ -473,6 +474,35 @@ export default function StudyPage() {
   const wangVersions = (publishedLessonsByTopic[wangTopicId] || []).filter(x=>x.source_textbook_version==="wang-tahun1-leda-1"&&x.published_version_id);
   const showWangChapter = showPecahanChapter && wangVersions.length === 5;
   const heroBroken = Boolean(failedImages[selectedSubject.id]);
+  // The main Year 1 map only lists islands. A valid chapter URL opens its own map.
+  if (showPecahanChapter) {
+    const islandTopic=adventureChapters.find(({id})=>id===mapChapter);
+    if (islandTopic) return <section ref={returnMarker} tabIndex={-1} data-map-chapter="current"
+      className="pb-8 scroll-mt-20 rounded-xl focus-visible:outline focus-visible:outline-emerald-700">
+      <NumberAdventureTrail chapter={islandTopic.id===ADD_SUB_TOPIC?"add-sub":"number"}
+        lessons={publishedLessonsByTopic[islandTopic.id]} subjectId={selectedSubject.id}
+        topicId={islandTopic.id} statusForLesson={statusForLesson} />
+    </section>;
+
+    const links={fraction:"/study/pecahan"};
+    for (const {id} of adventureChapters) links[id===ADD_SUB_TOPIC?"add-sub":"number"]=missionMapPath(selectedSubject.id,id);
+    if (showWangChapter) links.money="/study/wang";
+    // Keep any separately published topic reachable without repeating the main chapter maps.
+    const extra=filteredTopics.filter(({id})=>!isFirstIsland(id)&&id!==wangTopicId&&(publishedLessonsByTopic[id]?.length??0)>0);
+    return <div className="max-w-5xl mx-auto space-y-3 pb-8">
+      <Link to="/study" className="inline-flex min-h-11 items-center gap-2 font-bold text-[#245541]">
+        <ArrowLeft size={18} aria-hidden="true"/> Peta Dunia
+      </Link>
+      <AdventureIslandPicker links={links}/>
+      {extra.length>0&&<details className="rounded-xl border border-[#CFE0CC] bg-white px-3">
+        <summary className="cursor-pointer py-3 font-bold text-[#245541]">Bab lain</summary>
+        {extra.map(({id,name})=><div key={id} ref={id===mapChapter?returnMarker:undefined} tabIndex={id===mapChapter?-1:undefined} className="pb-3">
+          <h2 className="font-bold">{name}</h2>
+          {publishedLessonsByTopic[id].map(lesson=><Link className="flex min-h-11 items-center text-[#245541] underline" key={lesson.id} to={`/study/${selectedSubject.id}/${id}?lessonId=${encodeURIComponent(lesson.id)}`}>{lesson.topic_name||lesson.title||name}</Link>)}
+        </div>)}
+      </details>}
+    </div>;
+  }
 
   return (
     <div className="max-w-4xl mx-auto space-y-6 pb-8">
@@ -508,52 +538,13 @@ export default function StudyPage() {
                 {selectedSubject.name}
               </h1>
               <p className="text-sm text-[#D6E6DE] mt-1.5 max-w-xl">
-                {(adventureChapters.length > 0 || showPecahanChapter)
-                  ? "Jom jelajah Pulau Nombor bersama Suku Penyu! Pilih satu bab untuk lihat hentian misi."
-                  : filteredTopics.length ? "Pilih satu bab untuk mula meneroka." : "Lihat tempat yang boleh kamu terokai nanti."}
+                {filteredTopics.length ? "Pilih satu bab untuk mula meneroka." : "Lihat tempat yang boleh kamu terokai nanti."}
               </p>
             </div>
 
           </div>
         </div>
       </div>
-
-      {(adventureChapters.length > 0 || showPecahanChapter) && (
-        <nav aria-label="Pilih bab pengembaraan" className="space-y-2 rounded-2xl border border-[#DBE6D8] bg-[#F5F9F0] p-3 sm:p-4">
-          <h2 className="font-heading text-base font-extrabold text-[#174632]">Pilih Bab</h2>
-          <div className="grid gap-2 sm:grid-cols-2">
-            {adventureChapters.map(({ id }) => {
-              const addSub = id === ADD_SUB_TOPIC;
-              return (
-                <a key={id} href={`#bab-${id}`}
-                  className="flex min-h-12 items-center justify-between gap-3 rounded-xl border border-[#C9DDC8] bg-white px-3 py-2 text-[#1C4935] hover:bg-[#EAF4E7] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#245839]">
-                  <div className="min-w-0">
-                    <span className="block text-xs font-bold text-[#625324]">Bab {addSub ? 2 : 1}</span>
-                    <span className="block font-heading text-sm font-extrabold leading-snug sm:text-base">{addSub ? "Tambah dan Tolak (Asas)" : "Nombor hingga 100"}</span>
-                  </div>
-                  <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
-                </a>
-              );
-            })}
-            {showPecahanChapter && (
-              <Link to="/study/pecahan"
-                className="flex min-h-12 items-center justify-between gap-3 rounded-xl border border-[#C9DDC8] bg-white px-3 py-2 text-[#1C4935] hover:bg-[#EAF4E7] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#245839]">
-                <div className="min-w-0">
-                  <span className="block text-xs font-bold text-[#625324]">Bab 3</span>
-                  <span className="block font-heading text-sm font-extrabold leading-snug sm:text-base">Pecahan</span>
-                </div>
-                <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
-              </Link>
-            )}
-            {showWangChapter && (
-              <Link to="/study/wang" className="flex min-h-12 items-center justify-between gap-3 rounded-xl border border-[#C9DDC8] bg-white px-3 py-2 text-[#1C4935] hover:bg-[#EAF4E7] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#245839]">
-                <span><span className="block text-xs font-bold text-[#625324]">Bab 4</span><span className="block font-heading text-sm font-extrabold">Wang</span></span>
-                <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
-              </Link>
-            )}
-          </div>
-        </nav>
-      )}
 
       {/* Topic Chapter Roadmap */}
       {filteredTopics.length === 0 ? (
@@ -592,22 +583,6 @@ export default function StudyPage() {
             const topicLessons = publishedLessonsByTopic[topic.id] || [];
             const singleLesson = topicLessons.length === 1 ? topicLessons[0] : null;
             const hasMultipleSubtopics = topicLessons.length > 1;
-
-            if ((topic.id === NUMBER_PRODUCTION_TOPIC || topic.id === ADD_SUB_TOPIC) && topicLessons.length > 0) {
-              return (
-                <section
-                  key={topic.id}
-                  id={`bab-${topic.id}`}
-                  ref={topic.id === mapChapter ? returnMarker : undefined}
-                  tabIndex={-1}
-                  data-map-chapter={topic.id === mapChapter ? "current" : undefined}
-                  className="scroll-mt-24 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700"
-                >
-                  <NumberAdventureTrail chapter={topic.id===ADD_SUB_TOPIC?"add-sub":"number"} lessons={topicLessons} subjectId={selectedSubject.id}
-                    topicId={topic.id} statusForLesson={statusForLesson} />
-                </section>
-              );
-            }
 
             if (hasMultipleSubtopics) {
               return (

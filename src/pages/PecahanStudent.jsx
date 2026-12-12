@@ -465,7 +465,7 @@ function PecahanLessons({studentId,child}){
     <div><p className="fp-kicker">Pecahan · Misi {missionNumber}/{FRAC_CHAPTER.length}</p><h1>{lesson.title}</h1></div>
     <button className={button+" fp-test-toggle"} aria-pressed={voice} type="button" onClick={()=>{const next=!voice;setVoice(next);savePecahanVoice(studentId,next);}}>Suara Suku: {voice?"Hidup":"Mati"}</button>
    </header>:<header className="fp-hero">
-    <div><p>Pulau Nombor · Matematik</p><h1>Peta Pecahan</h1><p>Ikut Suku dan bahagi satu benda kepada bahagian sama besar.</p></div>
+    <div><p>Pulau Pecahan · Matematik</p><h1>Peta Pecahan</h1><p>Ikut Suku dan bahagi satu benda kepada bahagian sama besar.</p></div>
     <img src={portrait} alt="Suku Penyu"/>
    </header>}
    {issue?.code==="CHILD_SESSION_REQUIRED"?<PecahanSession key={studentId} child={child} studentId={studentId} onRenew={reload}/>:

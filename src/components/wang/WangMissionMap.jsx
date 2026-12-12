@@ -20,7 +20,7 @@ const scenes={
 export function WangMapHero(){
  return <header className="wm-hero">
   <div className="wm-hero-content">
-   <p className="wm-kicker">Bab 4 · Matematik Tahun 1</p>
+   <p className="wm-kicker">Pulau Wang · Bab 4</p>
    <h1>Peta Pengembaraan Wang</h1>
    <p>Ikut Suku ke kedai buku. Kenal wang, tukar syiling dan kira baki!</p>
   </div>
