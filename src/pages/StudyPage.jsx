@@ -469,6 +469,9 @@ export default function StudyPage() {
   );
   const grade = schoolGrade(studentLevel);
   const showPecahanChapter = selectedSubject.key === "math" && grade?.stage === "primary" && grade.number === 1;
+  const wangTopicId = "6a67751abb108f8219842e85";
+  const wangVersions = (publishedLessonsByTopic[wangTopicId] || []).filter(x=>x.source_textbook_version==="wang-tahun1-leda-1"&&x.published_version_id);
+  const showWangChapter = showPecahanChapter && wangVersions.length === 5;
   const heroBroken = Boolean(failedImages[selectedSubject.id]);
 
   return (
@@ -542,6 +545,12 @@ export default function StudyPage() {
                 <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
               </Link>
             )}
+            {showWangChapter && (
+              <Link to="/study/wang" className="flex min-h-12 items-center justify-between gap-3 rounded-xl border border-[#C9DDC8] bg-white px-3 py-2 text-[#1C4935] hover:bg-[#EAF4E7] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#245839]">
+                <span><span className="block text-xs font-bold text-[#625324]">Bab 4</span><span className="block font-heading text-sm font-extrabold">Wang</span></span>
+                <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
+              </Link>
+            )}
           </div>
         </nav>
       )}
@@ -579,7 +588,7 @@ export default function StudyPage() {
         </div>
       ) : (
         <div className="bg-white rounded-2xl border border-[#DEE3D8] divide-y divide-[#EDF1EA] overflow-hidden">
-          {filteredTopics.map((topic, i) => {
+          {filteredTopics.filter(topic=>!showWangChapter||topic.id!==wangTopicId).map((topic, i) => {
             const topicLessons = publishedLessonsByTopic[topic.id] || [];
             const singleLesson = topicLessons.length === 1 ? topicLessons[0] : null;
             const hasMultipleSubtopics = topicLessons.length > 1;

@@ -36,6 +36,8 @@ const PremiumPage = React.lazy(() => import('@/pages/PremiumPage'));
 // Lazy-loaded Student & Learning Pages
 const StudentDashboard = React.lazy(() => import('@/pages/StudentDashboard'));
 const PecahanStudent = React.lazy(() => import("@/pages/PecahanStudent"));
+const WangStudent = React.lazy(() => import("@/pages/WangStudent"));
+const AdminWangPreview = React.lazy(() => import("@/pages/AdminWangPreview"));
 const StudyPage = React.lazy(() => import('@/pages/StudyPage'));
 const LessonPage = React.lazy(() => import('@/pages/LessonPage'));
 const AdventurePreviewPage = React.lazy(() => import('@/pages/AdventurePreviewPage'));
@@ -127,6 +129,7 @@ const AuthenticatedApp = () => {
             <Route path="/admin/edit-lesson" element={<Navigate to="/admin/content-studio" replace />} />
             <Route path="/admin/premium-access" element={<AdminPremiumAccess />} />
             <Route path="/admin/content-studio" element={<AdminContentStudio />} />
+            <Route path="/admin/content-studio/wang" element={<AdminWangPreview />} />
             <Route path="/admin/content-studio/tambah-dan-tolak" element={<AdminAddSubPreview />} />
             <Route path="/adventure-sandbox" element={<AdventurePreviewPage />} />
           </Route>
@@ -146,6 +149,7 @@ const AuthenticatedApp = () => {
                 {/* Canonical Study Routes */}
                 <Route path="/study" element={<StudyPage />} />
                 <Route path="/study/pecahan" element={<PecahanStudent />} />
+                <Route path="/study/wang" element={<WangStudent />} />
                 <Route path="/study/:subjectId" element={<StudyPage />} />
                 <Route path="/study/:subjectId/:topicId" element={<LessonPage />} />
 
