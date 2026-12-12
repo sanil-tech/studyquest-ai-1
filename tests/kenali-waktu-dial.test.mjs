@@ -1,0 +1,32 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {INITIAL_TIME_DIAL,selectTimeDial,TIME_PERIODS,TIME_DIAL_CLIPS,panelIndexForImage} from '../src/lib/kenaliWaktuDial.mjs';
+
+test('Every time choice changes the scene and can replay; only the four in order pass',()=>{
+ let s=selectTimeDial(INITIAL_TIME_DIAL,3);
+ assert.deepEqual(s,{chosen:3,ordered:0,pick:1});
+ s=selectTimeDial(s,0);
+ assert.deepEqual(s,{chosen:0,ordered:1,pick:2});
+ s=selectTimeDial(s,0);
+ assert.equal(s.ordered,1);
+ assert.equal(s.pick,3);
+ s=selectTimeDial(s,2);
+ assert.equal(s.chosen,2);
+ assert.equal(s.ordered,1);
+ for(const i of [1,2,3])s=selectTimeDial(s,i);
+ assert.equal(s.ordered,4);
+ assert.equal(selectTimeDial(s,0).ordered,4);
+ assert.strictEqual(selectTimeDial(s,-1),s);
+});
+test('All four images map to the same scene set and have distinct Leda clips',()=>{
+ const sprite=readFileSync('public/kenali-waktu/pantai-empat-waktu.svg','utf8');
+ assert.match(sprite,/viewBox="0 0 1100 2000"/);
+ TIME_PERIODS.forEach((p,i)=>{
+  assert.equal(panelIndexForImage('/kenali-waktu/'+p.id+'.svg'),i);
+  assert.ok(sprite.includes('href="#scene-'+i+'" y="'+(500*i)+'"'));
+  assert.match(TIME_DIAL_CLIPS[p.id],/^https:\/\/media\.base44\.com\//);
+ });
+ assert.equal(new Set(Object.values(TIME_DIAL_CLIPS)).size,5);
+ assert.equal(panelIndexForImage('/kenali-waktu/misi.svg'),-1);
+});

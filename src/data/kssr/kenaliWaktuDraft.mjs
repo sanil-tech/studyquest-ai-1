@@ -1,4 +1,4 @@
-// Semakan draf Studio: fokus waktu dalam sehari dan urutan peristiwa; tiada audio atau penerbitan.
+// Modul Studio: waktu dalam sehari dan urutan peristiwa.
 export const KENALI_WAKTU_DRAFT = {
   "id": "kssr-m1-t5-kenali-waktu",
   "topicNumber": 5,
