@@ -92,6 +92,7 @@ export default function AddSubTouchPractice({mission,voice,onFinish}){
     <div role="status" className="grid gap-1 rounded-xl bg-emerald-50 px-4 py-2 text-xl font-black">
       <span><Check className="mr-2 inline" size={20} aria-hidden="true"/> {model.type==="forward"||model.type==="back"?"Nombor terakhir":model.type==="borrow"||model.type==="remove"||model.type==="place-sub"||model.type==="story-sub"||model.type==="take-groups"?"Baki":"Jumlah"}: {addSubTouchResult(model)}</span>
       {model.type==="groups"&&round===1&&<p className="tabular-nums">{Array(model.a).fill(model.b).join(" + ")} = {addSubTouchResult(model)}</p>}
+      {model.type==="take-groups"&&mission==="tolak-berturut"&&<p className="tabular-nums">{[model.a,...Array(model.n).fill(model.b)].join(" − ")} = {addSubTouchResult(model)}</p>}
       {!["forward","back"].includes(model.type)&&<span aria-hidden="true" className="max-w-56 break-all">{addSubTouchResult(model)<20?model.icon.repeat(addSubTouchResult(model)):"📦".repeat(Math.floor(addSubTouchResult(model)/10))+model.icon.repeat(addSubTouchResult(model)%10)}</span>}
     </div>
     <button className={action} type="button" data-suku-next={cue} onClick={()=>{if(round===1){onFinish();return;}setRound(1);start(false);update(addSubTouchStart());setHeard(null);}}>{round===0?"Cuba contoh baharu":"Jawab satu soalan"} <ArrowRight size={17} aria-hidden="true"/></button>
