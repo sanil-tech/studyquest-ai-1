@@ -30,5 +30,5 @@ export function narratedCue({slot,status,voice}){
  return status==="ended"?"ready":undefined;
 }
 
-const RATE={opening:.95,"siang-malam":.97,ingat:.82,"ingat-1":.90,"cerita-gambar":.88};
+const RATE={opening:.95,"siang-malam":.97,ingat:.82,"ingat-1":.90,"cerita-gambar":.88,"soalan-5":.70,"soalan-8":.80};
 export function kwNarrationRate(slot){return RATE[slot]??1;}

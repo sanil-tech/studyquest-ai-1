@@ -25,7 +25,7 @@ test('Sorotan bergerak hanya selepas narasi semasa tamat; senyap kekal statik',(
 });
 
 test('Arahan yang lebih padat dibaca lebih perlahan tanpa mengubah klip sebutan waktu',()=>{
- for(const slot of ['opening','siang-malam','ingat','ingat-1','cerita-gambar'])assert.ok(kwNarrationRate(slot)<1);
+ for(const slot of ['opening','siang-malam','ingat','ingat-1','cerita-gambar','soalan-5','soalan-8'])assert.ok(kwNarrationRate(slot)<1);
  for(const slot of ['cuba','dial-petang','teroka-0','teroka-1'])assert.equal(kwNarrationRate(slot),1);
 });
 
