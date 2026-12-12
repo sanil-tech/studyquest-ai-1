@@ -9,7 +9,7 @@ function number(n){
 }
 export function spokenWang(text){
  return text.replace(/\bRM\s*(\d+)\b/g,(_,value)=>number(Number(value))+" ringgit")
- .replace(/\bRM\b/g,"ringgit")
+ .replace(/\bRM\b/g,"R M")
  .replace(/\b(\d+)\b/g,(_,value)=>number(Number(value)))
  .replace(/\s*\+\s*/g," tambah ").replace(/\s*[−–]\s*/g," tolak ").replace(/\s*=\s*/g," sama dengan ")
  .replace(/\s*[·→]\s*/g,". ").replace(/\s+/g," ").trim();
