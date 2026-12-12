@@ -92,7 +92,7 @@ test("Tukar Wang explains each valid replacement before comparing twenty-sen coi
  assert.equal(state.done,false);assert.equal(assertCue(spec,state),"wrongExchange");
  state=stepWangTouch(spec,state,piece(1));
  assert.equal(assertCue(spec,state),"exchange100Note");
- assert.equal(WANG_CUBA["tukar-wang"][2].ask,undefined);
+ assert.equal(WANG_CUBA["tukar-wang"][2].ask,"Kumpulan syiling dua puluh sen yang manakah sama nilai dengan Wang asal?");
  assert.equal(WANG_CUBA["tukar-wang"][2].answer,"Kumpulan A");
 });
 test("a ringgit can substitute two 50 sen, and an overpayment can be undone",()=>{
