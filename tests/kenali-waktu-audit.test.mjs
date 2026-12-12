@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {KENALI_WAKTU_DRAFT as d} from '../src/data/kssr/kenaliWaktuDraft.mjs';
-import {KW_REQUIRED_CLIPS,KW_MIDNIGHT_TEXT,KW_SHORT_CUBA,narratedCue} from '../src/lib/kenaliWaktuAudit.mjs';
+import {KW_REQUIRED_CLIPS,KW_MIDNIGHT_TEXT,KW_SHORT_CUBA,narratedCue,kwNarrationRate} from '../src/lib/kenaliWaktuAudit.mjs';
 import {TIME_PERIODS,TIME_DIAL_INTRO} from '../src/lib/kenaliWaktuDial.mjs';
 
 test('Penambahbaikan audit mempunyai ilustrasi, arahan dan semua klip dalam rekod versi',()=>{
@@ -22,4 +22,9 @@ test('Sorotan bergerak hanya selepas narasi semasa tamat; senyap kekal statik',(
  assert.equal(narratedCue({voice:true,slot:'pagi',status:'blocked'}),'quiet');
  assert.equal(narratedCue({voice:true,slot:'pagi',status:undefined}),undefined);
  assert.equal(narratedCue({voice:false,slot:'pagi',status:'ended'}),'quiet');
+});
+
+test('Arahan yang lebih padat dibaca lebih perlahan tanpa mengubah klip sebutan waktu',()=>{
+ for(const slot of ['opening','siang-malam','ingat','ingat-1','cerita-gambar'])assert.ok(kwNarrationRate(slot)<1);
+ for(const slot of ['cuba','dial-petang','teroka-0','teroka-1'])assert.equal(kwNarrationRate(slot),1);
 });

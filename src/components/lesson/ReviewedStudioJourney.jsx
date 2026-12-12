@@ -1,7 +1,7 @@
 import React,{useRef,useState} from "react";
 import sukuPortrait from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
 import {KENALI_WAKTU_GREETING,KENALI_WAKTU_STORY,KENALI_WAKTU_MISSION,KENALI_WAKTU_OPENING_CLIP,KENALI_WAKTU_NOON_TEXT,KENALI_WAKTU_NOON_CLIP} from "@/lib/kenaliWaktuOpening.mjs";
-import {KW_AUDIT_CLIPS,KW_DAY_TEXT,KW_NIGHT_COMPARE,KW_NIGHT_TEXT,KW_MIDNIGHT_TEXT,KW_ORAL_IMAGE,KW_ORAL_ALT,KW_ORAL_PROMPT,KW_ORAL_RESPONSE,KW_ORAL_CLUE} from "@/lib/kenaliWaktuAudit.mjs";
+import {KW_AUDIT_CLIPS,KW_DAY_TEXT,KW_NIGHT_COMPARE,KW_NIGHT_TEXT,KW_MIDNIGHT_TEXT,KW_ORAL_IMAGE,KW_ORAL_ALT,KW_ORAL_PROMPT,KW_ORAL_RESPONSE,KW_ORAL_CLUE,kwNarrationRate} from "@/lib/kenaliWaktuAudit.mjs";
 import useKenaliWaktuCue from "@/components/lesson/useKenaliWaktuCue";
 import StudyQuestPreviewTrail from "@/components/StudyQuestPreviewTrail";
 import KenaliWaktuDial,{KenaliWaktuScene} from "@/components/lesson/KenaliWaktuDial";
@@ -68,7 +68,7 @@ export default function ReviewedStudioJourney({lesson,onFinish,onMap,preview}){
    <button type="button" aria-pressed={voice} className={WANG_BUTTON} onClick={()=>setVoice(x=>!x)}>Suara Suku: {voice?"Hidup":"Mati"}</button></header>
   {page==="core"&&<StudyQuestPreviewTrail stage={phase} furthest={trail.furthest} done={trail.done} onSelect={select}/>}
   <article className={card}>
-  {cueKey&&<WangNarration key={cueKey} slot={clip} clipUrl={narrationUrl} onStatus={onStatus} waitForArt={clip==="closing"||clip==="cerita-gambar"}/>}
+  {cueKey&&<WangNarration key={cueKey} slot={clip} clipUrl={narrationUrl} playbackRate={kwNarrationRate(clip)} onStatus={onStatus} waitForArt={clip==="closing"||clip==="cerita-gambar"}/>}
   {page==="bonus-intro"?<><h3 className={title}>Latihan Bonus</h3><p>Lima soalan bonus tentang urutan waktu.</p><button className={WANG_PRIMARY} data-suku-next={cue} onClick={()=>resetQuiz("bonus")}>Mula Bonus</button></>:
    page==="bonus-done"?<><h3 className={title}>Syabas! Bonus selesai.</h3><button className={WANG_PRIMARY} data-suku-next={cue} onClick={()=>setPage("core")}>Kembali ke Misi Berjaya</button></>:
    trail.done&&page==="core"?<><h3 className={title}>Misi Berjaya!</h3><img data-story-panel src={media.closingArt} alt="Suku melihat kad jadual yang sudah tersusun" className="mx-auto w-full rounded-xl"/><p>{wrap.celebration_message}</p>

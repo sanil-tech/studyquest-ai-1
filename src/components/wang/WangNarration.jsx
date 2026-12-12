@@ -1,6 +1,6 @@
 import React,{createContext,useContext,useEffect,useRef,useState} from "react";
 export const WangVoice=createContext({enabled:false,mission:"",clips:{}});
-export function WangNarration({slot,waitForArt=false,onStatus,clipUrl}){
+export function WangNarration({slot,waitForArt=false,onStatus,clipUrl,playbackRate=1}){
  const {enabled,mission,clips}=useContext(WangVoice);
  const url=enabled?(clipUrl||clips[mission+"--"+slot]):null;
  const ref=useRef(null),notify=useRef(onStatus),[blocked,setBlocked]=useState(false);
@@ -9,6 +9,8 @@ export function WangNarration({slot,waitForArt=false,onStatus,clipUrl}){
   setBlocked(false);
   const node=ref.current;
   if(!url||!node){notify.current?.("disabled");return;}
+  node.defaultPlaybackRate=playbackRate;
+  node.playbackRate=playbackRate;
   const art=waitForArt?node.closest("article")?.querySelector("img[data-story-panel]"):null;
   let active=true;
   const refused=()=>{if(active){setBlocked(true);notify.current?.("blocked");}};
@@ -18,7 +20,7 @@ export function WangNarration({slot,waitForArt=false,onStatus,clipUrl}){
   else play();
   const timeout=window.setTimeout(()=>{if(!node.ended&&node.paused)refused();},6000);
   return ()=>{active=false;window.clearTimeout(timeout);art?.removeEventListener("load",play);art?.removeEventListener("error",play);node.pause();};
- },[url,slot,waitForArt]);
+ },[url,slot,waitForArt,playbackRate]);
  if(!url)return null;
  return <>
   <audio data-suku-voice key={url} ref={ref} src={url} preload="auto"

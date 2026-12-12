@@ -1,5 +1,5 @@
-export const KW_DAY_TEXT="Pada waktu siang, langit biasanya cerah. Pagi, tengah hari dan petang dalam cerita Suku berlaku pada waktu siang.";
-export const KW_NIGHT_COMPARE="Pada waktu malam, langit biasanya gelap.";
+export const KW_DAY_TEXT="Siang biasanya cerah. Pagi, tengah hari dan petang dalam cerita ini ialah waktu siang.";
+export const KW_NIGHT_COMPARE="Malam pula biasanya gelap.";
 export const KW_NIGHT_TEXT="Waktu malam. Langit gelap dan Suku melihat bintang.";
 export const KW_MIDNIGHT_TEXT="Tengah malam juga sebahagian daripada waktu malam.";
 export const KW_ORAL_PROMPT="Lihat gambar. Sebut apa yang mereka buat dan waktunya.";
@@ -9,7 +9,7 @@ export const KW_ORAL_IMAGE="https://media.base44.com/images/public/6a3f271e41dc4
 export const KW_ORAL_ALT="Dua orang murid bermain layang-layang di padang. Matahari kelihatan rendah di kaki langit.";
 export const KW_SHORT_CUBA="Sentuh Pagi. Kemudian, pilih waktu seterusnya hingga Malam.";
 export const KW_AUDIT_CLIPS={
-  "siang-malam": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0e53d4327b574060cefc72f73df16760_speech_b431ab4b.audio",
+  "siang-malam": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3a686d46a2c4dbb2b77b87655a96f622_speech_59273936.audio",
   "teroka-3": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d2899f2fce30cbbb2a7e6dd9d003f7bf_speech_8b0495f0.audio",
   "cuba-tombol": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2fc4512f6d17141fd473c69afd9d45af_speech_6aecab74.audio",
   "cerita-gambar": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6f27ffbb9a1a46d14e24d7ea24fae5e5_speech_6ce7fb74.audio",
@@ -26,3 +26,6 @@ export function narratedCue({slot,status,voice}){
  if(!voice||!slot||status==="blocked"||status==="disabled")return "quiet";
  return status==="ended"?"ready":undefined;
 }
+
+const RATE={opening:.95,"siang-malam":.97,ingat:.82,"ingat-1":.90,"cerita-gambar":.88};
+export function kwNarrationRate(slot){return RATE[slot]??1;}

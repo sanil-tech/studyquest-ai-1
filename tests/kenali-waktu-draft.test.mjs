@@ -25,7 +25,7 @@ test('Sapaan Suku arrives before the mission and uses the same updated Leda clip
  assert.match(d.story.text,/empat kad gambar yang bercampur/);
  assert.doesNotMatch(d.story.text,/Kawan Ketam/);
  assert.doesNotMatch(d.story.text+" "+d.story.helpContinuation,/tengah hari/i);
- assert.match(d.story.helpContinuation,/Bilakah Suku berjumpa dan makan bersama Kawan Ketam/);
+ assert.match(d.story.helpContinuation,/Bilakah Suku makan bersama Kawan Ketam/);
  assert.ok(renderer.includes('clip==="opening"?KENALI_WAKTU_OPENING_CLIP'));
  assert.equal(Object.keys(d.story.sukuJourney.clips).length,42);
 });
