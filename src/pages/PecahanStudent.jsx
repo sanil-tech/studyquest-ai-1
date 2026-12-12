@@ -2,9 +2,9 @@ import SukuVoiceToggle from "@/components/lesson/SukuVoiceToggle";
 import {readPecahanVoice,savePecahanVoice,startPecahanNarration} from "@/lib/pecahanVoicePreference.mjs";
 import React,{createContext,useCallback,useContext,useEffect,useId,useMemo,useRef,useState} from "react";
 import {Link,useSearchParams} from "react-router-dom";
-import {ArrowLeft,ArrowRight,Compass,Flag} from "lucide-react";
-import {FRAC_CHAPTER,FRAC_STOPS,figureTitle,fracNames,lessonLocation,sceneReading,square} from "@/data/kssr/pecahanTahun1.mjs";
-import {PECAHAN_CUBA_KENDIRI,togglePecahanPart} from "@/data/kssr/pecahanCuba.mjs";
+import {ArrowLeft,ArrowRight,Compass} from "lucide-react";
+import {FRAC_CHAPTER,figureTitle,fracNames,sceneReading,square} from "@/data/kssr/pecahanTahun1.mjs";
+import {PECAHAN_CUBA_KENDIRI,describePecahanCompareCard,togglePecahanPart} from "@/data/kssr/pecahanCuba.mjs";
 import {sukuActionCue} from "@/lib/sukuActionCue.mjs";
 import "@/components/lesson/suku-next-cue.css";
 import {PECAHAN_LIVE_AUDIO} from "@/data/kssr/pecahanLiveAudio.mjs";
@@ -59,7 +59,7 @@ export function parts(v){
 function Sprout({x,y}){
  return <g transform={"translate("+x+" "+y+")"} pointerEvents="none"><path d="M0 10V-6 M0 2Q-14 3-16-7Q-4-12 0-3 M0 0Q6-11 16-9Q13 4 0 2" stroke="#234e2b" strokeWidth="2" fill="#76a53e"/></g>;
 }
-function ToastDiagram({model,story=false}){
+function ToastDiagram({model,story=false,showFractionLabels=true}){
  const cut=model.n===2, selected=model.paint.includes(0)?"left":model.paint.includes(1)?"right":"";
  const alt=cut?"Sekeping roti bakar dibahagi tepat di tengah menjadi dua bahagian sama besar."+(selected?" Satu bahagian ditandakan.":""):"Sekeping roti bakar yang belum dipotong.";
  return <div className="fp-toast" role="img" aria-label={alt} data-toast-state={cut?(selected?"selected":"halves"):"whole"} data-story={story||undefined}>
@@ -71,8 +71,8 @@ function ToastDiagram({model,story=false}){
    {cut&&<span className="fp-toast-cut" aria-hidden="true"/>}
   </div>
   {cut&&!story&&<div className="fp-toast-labels" aria-hidden="true">
-    <span className={selected==="left"?"fp-selected-label":""}>{selected==="left"?"1/2":"Bahagian 1"}</span>
-    <span className={selected==="right"?"fp-selected-label":""}>{selected==="right"?"1/2":"Bahagian 2"}</span>
+    <span className={selected==="left"?"fp-selected-label":""}>{selected==="left"&&showFractionLabels?"1/2":"Bahagian 1"}</span>
+    <span className={selected==="right"?"fp-selected-label":""}>{selected==="right"&&showFractionLabels?"1/2":"Bahagian 2"}</span>
   </div>}
  </div>;
 }
@@ -84,10 +84,10 @@ function KuihDiagram({model}){
   </div>
  </div>;
 }
-function Figure({model,onPick,fresh=[]}){
+function Figure({model,onPick,fresh=[],showFractionLabels=true}){
  const uid=useId(), warm=["roti","piza","kuih","sandwic"].includes(model.skin), land=model.form==="beds", alt=figureTitle(model);
  const nodes=parts(model);
- if(model.skin==="roti"&&!onPick&&!model.unequal&&model.n<=2)return <ToastDiagram model={model}/>;
+ if(model.skin==="roti"&&!onPick&&!model.unequal&&model.n<=2)return <ToastDiagram model={model} showFractionLabels={showFractionLabels}/>;
  if(model.skin==="kuih"&&!onPick)return <KuihDiagram model={model}/>;
  const viewport=warm?"0 0 240 152":model.form==="round"?"55 10 130 132":model.form==="square"?"48 4 144 144":"10 4 220 144";
  return <svg className="fp-figure" viewBox={viewport} role={onPick?"group":"img"} aria-label={onPick?"Sentuh bahagian pada rajah. "+alt:alt}>
@@ -116,10 +116,10 @@ function Figure({model,onPick,fresh=[]}){
   })}
  </svg>;
 }
-function Figures({list,teaching=false,fresh=[],showZero=false}){
+function Figures({list,teaching=false,fresh=[],showZero=false,showFractionLabels=true}){
  return <div className={"fp-figs"+(list.length>1?" fp-figs-multi":"")}>{list.map((model,i)=><figure key={i}>
   {list.length>1&&<figcaption>{marks[i]??i+1}</figcaption>}
-  <Figure model={model} fresh={fresh}/>
+  <Figure model={model} fresh={fresh} showFractionLabels={showFractionLabels}/>
   {teaching&&list.length===1&&model.n>1&&(showZero||model.paint.length>0)&&!model.unequal&&<span className="fp-figure-count">{model.paint.length} daripada {model.n} bahagian</span>}
  </figure>)}</div>;
 }
@@ -213,6 +213,7 @@ function Demonstration({item,previewTitle="Lihat cara membahagi",autoStart=false
     demoTitle={item.shading?"Lihat cara melorek":previewTitle} autoStart={autoStart} onFinished={onFinished}/>;
 }
 function Practice({lesson,onNext}){
+ const cardDescriptionId=useId();
  const model=lesson.practice, independent=PECAHAN_CUBA_KENDIRI[lesson.id]??[];
  const [picked,set]=useState([]),[phase,setPhase]=useState(0),[demo,setDemo]=useState(false);
  const [choice,setChoice]=useState(null),[heard,setHeard]=useState(null);
@@ -244,9 +245,9 @@ function Practice({lesson,onNext}){
   <h2>{fresh?"Cuba sendiri":"Cuba bersama Suku"}</h2><VoiceText>{prompt}</VoiceText>
   {!demo&&<StageNarration slot={slot} onStatus={status=>setHeard(status==="ended"?slot:null)} replay/>}
   {contrast?<div className="fp-contrast" aria-label="Pilih satu kad" data-suku-actions={!success?cue:undefined}>
-   {fresh.options.map((option,index)=><button key={index} type="button" aria-pressed={choice===index} aria-label={"Kad "+marks[index]}
+   {fresh.options.map((option,index)=><button key={index} type="button" aria-pressed={choice===index} aria-label={"Kad "+marks[index]} aria-describedby={cardDescriptionId+"-"+index}
     disabled={success} data-answer-state={choice===index?(success?"correct":"retry"):undefined} onClick={()=>setChoice(index)}>
-    <span>Kad {marks[index]}</span><span aria-hidden="true"><Figure model={option}/></span>
+    <span>Kad {marks[index]}</span><span id={cardDescriptionId+"-"+index} className="sr-only">{describePecahanCompareCard(option)}</span><span aria-hidden="true"><Figure model={option}/></span>
    </button>)}
   </div>:<>
    <div className="fp-lorek" data-fp-touch-cue={!success?cue:undefined}><Figure model={{...board,paint:picked}} onPick={i=>{
@@ -287,7 +288,7 @@ function CheckQuestions({items,bonus=false,onDone,busy}){
  }
  return <>
   <div className="fp-subline"><span>{bonus?"Bonus pilihan":"Soalan teras"} {i+1}/{items.length}</span></div>
-  <h2>{q.prompt}</h2><Figures list={q.diagram}/>
+  <h2>{q.prompt}</h2><Figures list={q.diagram} showFractionLabels={correct}/>
   <StageNarration slot={(bonus?"bonus-":"teras-")+(i+1)+(correct?"-betul":choice?"-petunjuk":"")}/>
   <fieldset data-suku-choice-group className="fp-options-group">
    <legend>Pilih satu jawapan.</legend>

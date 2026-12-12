@@ -33,6 +33,9 @@ export const PECAHAN_CUBA_KENDIRI=Object.freeze({
 export const pecahanCubaScripts=Object.freeze(Object.entries(PECAHAN_CUBA_KENDIRI).flatMap(([mission,cards])=>
  cards.flatMap(card=>[card.prompt,card.retry,card.correct].filter(Boolean).map(clip=>({mission,id:mission+"--"+clip.slot,...clip})))
 ));
+export function describePecahanCompareCard({unequal}){
+ return unequal?"Garisan tegak lebih dekat dengan tepi kiri kad.":"Garisan tegak berada di tengah kad.";
+}
 export function togglePecahanPart(selected,index,total){
  if(!Number.isInteger(index)||index<0||index>=total)return selected;
  return selected.includes(index)?selected.filter(value=>value!==index):[...selected,index];
