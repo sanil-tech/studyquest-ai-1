@@ -4,6 +4,20 @@ import { isAdminOrTeacher } from '../../shared/authGuard.ts';
 import { NUMBER_PRODUCTION_TOPIC, readReviewedNumberRelease, reviewedNumberMissionForLesson } from '../../shared/reviewedNumberRelease.mjs';
 import { readRequiredReviewedBlocks } from '../../shared/readRequiredReviewedBlocks.mjs';
 
+// Immutable Story Hook IDs for the original, verified release versions. New versions still query by version.
+const numberPublishedHooks: Record<string,string> = {
+  "6b1a1581482e64ce711cfda3": "6b1a158127f94b1c29e9df88",
+  "6b1a157e1bef3050b319c430": "6b1a157eba186ce96bf2cc70",
+  "6b1a157b5b68abbf7e9efd47": "6b1a157b2b7cbc9c4525baac",
+  "6b1a1578bbca31cb8deb9e1d": "6b1a15787d8c04b617b93b18",
+  "6b1a15758595406d71c6a2ac": "6b1a15751401b1750e889492",
+  "6b1a1572988987d9d74cfe46": "6b1a1572dff28039432bdd58",
+  "6b1a156f06521cf79313dbef": "6b1a156fb85109bc50467cdf",
+  "6b1a156bdcc738a5eb31922f": "6b1a156c7c82c7aaa3c6491a",
+  "6b1a156847bf2ba4ecaebd2e": "6b1a1568a49e8f0009dd6209",
+  "6b1a0942efc56884caf1c349": "6b1a094591b17bdcb453513e"
+};
+
 Deno.serve(async (req) => {
   const resHeaders = {
     "content-type": "application/json",
@@ -135,9 +149,15 @@ Deno.serve(async (req) => {
         return Response.json({success:false,error:"Versi terbit misi ini belum dapat disahkan.",code:"number_version_unavailable"},{status:503,headers:resHeaders});
       const accepts = (row:any) => row?.lesson_version_id === pinnedId && row.status === "published" && row.block_type === "STORY_HOOK" &&
          readReviewedNumberRelease(row.payload,{title:lesson.topic_name,sp:lesson.sp_code})?.mission === reviewedExact;
+      const verifiedHookId = Object.hasOwn(numberPublishedHooks,pinnedId) ? numberPublishedHooks[pinnedId] : null;
       const rows = await readRequiredReviewedBlocks(
-        () => db.entities.LessonBlock.filter({lesson_version_id:pinnedId,block_type:"STORY_HOOK",status:"published"}),
-        accepts,
+        async () => {
+          if(verifiedHookId){
+            const direct = await db.entities.LessonBlock.get(verifiedHookId).catch(() => null);
+            if(accepts(direct))return [direct];
+          }
+          return db.entities.LessonBlock.filter({lesson_version_id:pinnedId,block_type:"STORY_HOOK",status:"published"});
+        }, accepts,
       );
       const hook = rows?.find(accepts);
       if (!hook) return Response.json({success:false,error:"Pengembaraan belum dapat dimuatkan. Sila cuba lagi.",code:"number_hook_unavailable"},{status:503,headers:resHeaders});
