@@ -7,7 +7,7 @@ export const TIME_PERIODS=[
 export const TIME_DIAL_CLIPS={
  "pagi": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4e8971865ddc47a4762b2ed00764630e_speech_4b851a82.audio",
  "tengah-hari": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6fea8d66fdc3d1a5ab61d9fa26acf30e_speech_6c3a6e54.audio",
- "petang": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4f166200775be68a2ca1fa30fa4cac3f_speech_377e88a0.audio",
+ "petang": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/723680cf7eafc77772b1d770923eeb66_speech_600a5ac6.audio",
  "malam": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/872edb95456e7927b9fd417b4691c57a_speech_e26c7725.audio",
  "intro": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a6258adab0c231fb39c4a009af243ca5_speech_0fe9340a.audio"
 };
