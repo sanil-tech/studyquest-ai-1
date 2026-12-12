@@ -1,4 +1,4 @@
-// Draf guru: wang sebenar dirujuk melalui BNM; rajah menggunakan wang latihan.
+// Draf guru: foto mata wang menggunakan sumber Bank Negara Malaysia.
 const q=(ask,show,choices,answer,hint,why)=>({ask,show,choices,answer,hint,why});
 const frame=(say,...groups)=>({say,groups});
 export const WANG_STOPS=["Misi","Teroka","Cuba","Ingat","Pengukuhan"];
@@ -15,10 +15,10 @@ const trade=(from,y,z,unit)=>{const right=total(from,unit)===total(y,unit);retur
 const op=(ask,items,opts,answer,hint,why)=>q(ask,[items],opts,answer,hint,why);
 export const WANG_MISSIONS=[
 {
- id:"kenali-wang",title:"Kenali Wang",sp:"3.1.1",scene:"Buka kedai buku",item:"Kedai buku",
- story:"Aina dan Adam membantu Suku di kedai buku. Di kaunter ada duit syiling dan wang kertas.",
- challenge:"Lihat nombor dan unit pada setiap keping. Bantu mereka asingkan wang.",
- result:"Aina menyusun syiling. Adam menyusun wang kertas. Kaunter sedia dibuka!",
+ id:"kenali-wang",title:"Kenali Wang",sp:"3.1.1",scene:"Asingkan wang",item:"Kedai buku",openingArt:"school-bookshop",
+ story:"Aina hendak membeli buku dan pensel. Di kaunter, duit syiling dan wang kertas bercampur.",
+ challenge:"Jom bantu mak cik! Yang mana duit syiling? Yang mana wang kertas?",
+ result:"Aina dan mak cik sudah mengasingkan wang. Duit syiling di satu tempat. Wang kertas di tempat lain.",
  skill:"Kamu boleh kenal duit syiling dalam sen dan wang kertas dalam ringgit.",
  open:[...S(5,10,20,50),...R(1,5,10)],end:S(5,10,20,50),endExtra:R(1,5,10),
  teach:[
@@ -40,12 +40,12 @@ export const WANG_MISSIONS=[
  q("Apakah maksud RM?",[R(10)],["Sen","Ringgit"],"Ringgit","RM ialah tanda untuk nama unit wang kertas ini.","RM dibaca ringgit."),
  q("Adakah 5 sen sama nilai dengan RM5?",[S(5),R(5)],["Ya","Tidak"],"Tidak","Baca kedua-dua unit.","Lima sen dan lima ringgit berlainan nilai.")]
 },{
- id:"nilai-wang",title:"Nilai Wang",sp:"3.1.2",scene:"Letak tanda harga",item:"Pemadam dan buku nota",
- story:"Suku mahu letak dua tanda harga di kedai buku. Pemadam berharga 40 sen. Buku nota besar berharga RM6.",
- challenge:"Gabungkan syiling untuk 40 sen. Gabungkan wang kertas untuk RM6.",
- result:"Aina menunjukkan dua syiling 20 sen. Adam menunjukkan sekeping RM5 dan sekeping RM1. Tanda harga mereka sepadan!",
+ id:"nilai-wang",title:"Nilai Wang",sp:"3.1.2",scene:"Sediakan wang yang cukup",item:"Pemadam dan buku nota",
+ story:"Aina hendak membeli pemadam berharga 40 sen. Adam pula mahu membeli buku nota berharga RM6. Mereka perlu sediakan wang yang cukup.",
+ challenge:"Bantu Aina kumpulkan 40 sen. Kemudian, bantu Adam kumpulkan RM6.",
+ result:"Aina menunjukkan dua syiling 20 sen. Adam menunjukkan sekeping RM5 dan sekeping RM1. Wang mereka cukup untuk membayar.",
  skill:"Kamu boleh menunjukkan nilai dengan beberapa keping wang. Kira sen dan ringgit secara berasingan.",
- open:[...S(20,20),...R(5,1)],end:S(20,20),endExtra:R(5,1),
+ open:[...S(10,20,50),...R(1,5,10)],end:S(20,20),endExtra:R(5,1),
  teach:[
  frame("Mulakan dengan satu syiling dua puluh sen.",S(20)),
  frame("Tambah satu lagi syiling dua puluh sen. Jumlahnya empat puluh sen.",S(20,20)),
@@ -57,8 +57,8 @@ export const WANG_MISSIONS=[
  bonus:[count(S(50,20),"sen",["70 sen","60 sen","80 sen"]),count(S(20,20,10),"sen",["30 sen","40 sen","50 sen"]),count(R(5,5),"RM",["RM5","RM10","RM1"]),count(R(1,1,1,1),"RM",["RM5","RM3","RM4"]),q("100 sen sama nilai dengan wang yang mana?",[S(50,50)],["RM10","RM5","RM1"],"RM1","Lima puluh sen dan lima puluh sen ialah seratus sen.","100 sen sama nilai dengan RM1.")]
 },{
  id:"tukar-wang",title:"Tukar Wang",sp:"3.1.3",scene:"Kaunter tukar wang",item:"Dulang tukaran",
- story:"Adam ada satu syiling 20 sen untuk kaunter. Aina ada dua syiling 10 sen. Suku mahu mereka bandingkan jumlah.",
- challenge:"Cari tukaran sama nilai. Tukar syiling dengan syiling dan wang kertas dengan wang kertas.",
+ story:"Adam ada satu syiling 20 sen. Dia mahu menukarnya dengan beberapa syiling kecil. Adam tidak mahu nilai wangnya berubah.",
+ challenge:"Syiling manakah yang boleh Adam pilih supaya jumlahnya masih 20 sen?",
  result:"Adam dapat dua syiling 10 sen untuk satu syiling 20 sen. Bilangan keping berubah, tetapi nilainya sama.",
  skill:"Kamu boleh menukar wang tanpa mengubah jumlah nilainya.",
  open:S(20),end:S(10,10),
@@ -69,8 +69,8 @@ export const WANG_MISSIONS=[
  bonus:[trade(S(20),S(10,5,5),S(5,5,5),"sen"),trade(S(50,20),S(50,10),S(50,10,10),"sen"),trade(R(5,1,1),R(5,1),R(1,1,1,1,1,1,1),"RM"),trade(S(50,50),S(50,20,20,10),S(50,20,10),"sen"),trade(R(10),R(5,1,1,1,1,1),R(5,1,1,1,1),"RM")]
 },{
  id:"dapat-dan-catat-wang",title:"Dapat Wang dan Catat Wang",sp:"3.2.1",scene:"Buku catatan Aina",item:"Buku catatan dan tabung",
- story:"Aina menerima RM5 sebagai hadiah. Dia membeli penanda buku RM1. Dia menyimpan wang yang masih ada.",
- challenge:"Bantu Aina catat wang masuk dan wang dibelanjakan. Cari jumlah yang tinggal.",
+ story:"Aina dapat RM5 sebagai hadiah. Dia guna RM1 untuk membeli penanda buku. Sekarang dia mahu tahu berapa yang boleh disimpan.",
+ challenge:"Bantu Aina catat wang yang dia dapat dan wang yang dia belanja. Berapa wang yang tinggal?",
  result:"Aina catat RM5 masuk dan RM1 dibelanjakan. Kini dia tahu baki RM4 boleh disimpan.",
  skill:"Kamu boleh catat wang yang diterima, wang yang dibelanjakan dan baki.",
  open:R(5),end:R(1,1,1,1),
@@ -91,8 +91,8 @@ export const WANG_MISSIONS=[
  q("Mana satu cara menyimpan wang untuk kemudian?",[S(20)],["Catat dan masukkan ke dalam tabung","Belanjakan semua wang"],"Catat dan masukkan ke dalam tabung","Cari cara yang meninggalkan wang untuk digunakan kelak.","Menyimpan membantu kamu menyediakan wang untuk kemudian.") ]
 },{
  id:"selesaikan",title:"Selesaikan",sp:"3.2.1",scene:"Beli di kedai buku",item:"Pensel dan pemadam",
- story:"Adam mahu membeli pensel dan pemadam. Pensel berharga 50 sen. Pemadam berharga 20 sen. Adam ada 80 sen.",
- challenge:"Tambah kedua-dua harga. Kemudian cari berapa wang Adam yang masih ada.",
+ story:"Adam hendak membeli pensel 50 sen dan pemadam 20 sen. Dia ada 80 sen. Cukupkah wang Adam untuk membeli kedua-duanya?",
+ challenge:"Kira harga pensel dan pemadam. Selepas Adam bayar, berapa wang yang tinggal?",
  result:"Harga kedua-dua barang ialah 70 sen. Daripada 80 sen, Adam masih ada 10 sen.",
  skill:"Kamu boleh tambah harga barang dan tolak wang yang dibayar untuk mencari baki.",
  open:S(50,20,10),end:S(10),

@@ -31,3 +31,20 @@ test("laluan admin dan ganjaran hanyalah pratonton",()=>{
  assert.match(page,/previewMissionAward/);assert.match(page,/preview=\{true\}/);
  assert.doesNotMatch(page,/base44\.entities|base44\.functions/);
 });
+test("pembukaan ringkas, watak sejajar dengan gambar, penutup tidak guna semula babak pembukaan",()=>{
+ const [kenali,nilai,tukar,catat,selesaikan]=m;
+ assert.match(kenali.story,/Aina.*buku dan pensel.*kaunter.*bercampur/);
+ assert.doesNotMatch(kenali.story+kenali.result,/Adam|\bunit\b/);
+ assert.deepEqual(m.filter(x=>x.openingArt).map(x=>x.id),["kenali-wang"]);
+ assert.match(nilai.story,/pemadam.*40 sen.*buku nota.*RM6/);
+ assert.match(tukar.story,/20 sen.*syiling kecil.*nilai wangnya/);
+ assert.doesNotMatch(tukar.story,/10 sen/);
+ assert.match(catat.story,/RM5.*hadiah.*RM1.*penanda buku/);
+ assert.match(selesaikan.story,/pensel 50 sen.*pemadam 20 sen.*80 sen/);
+ for (const x of m) {
+  assert.ok(x.story.split(/\s+/).length <= 25,x.id);
+  assert.ok(x.challenge.split(/\s+/).length <= 21,x.id);
+ }
+ const story=readFileSync("src/components/wang/WangStory.jsx","utf8");
+ assert.match(story,/!ending&&lesson\.openingArt/);
+});
