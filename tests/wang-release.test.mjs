@@ -187,3 +187,14 @@ test("ulang kaji Wang has animated congratulations without claiming or showing r
  assert.match(simple,/Kamu sudah selesai ulang kaji/);
  assert.doesNotMatch(simple,/CoinBalance|Companion|receipt|\.xp|\.coins|RewardSound/);
 });
+
+test("artwork for all five Wang cards loads at map entry, including Tukar and Catat",async()=>{
+ const {readFileSync}=await import("node:fs");
+ const map=readFileSync("src/components/wang/WangMissionMap.jsx","utf8");
+ assert.match(map,/<img src=\{s\.art\} alt="" loading="eager"/);
+ assert.doesNotMatch(map,/loading=[^\n]*lazy/);
+ for(const [id,file] of [["tukar-wang","tukar-wang-babak-pasang.webp"],["dapat-dan-catat-wang","catat-wang-babak-pasang.webp"]]){
+  assert.ok(map.includes('"'+id+'":{art:'),id);
+  assert.equal(readFileSync("src/assets/images/"+file).subarray(8,12).toString(),"WEBP");
+ }
+});

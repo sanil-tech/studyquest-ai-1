@@ -46,8 +46,10 @@ export default function WangMissionMap({statuses={},onSelect}){
     const state=done?"done":resume?"resume":"new";
     const action=done?"Ulang kaji":resume?"Sambung misi":"Mulakan Pengembaraan";
     return <li key={mission.id} className="wm-card" data-tone={s.tone}>
+     {/* Fetch every map illustration when the chapter opens, even inside a scrolled view. */}
      <div className="wm-art">
-      <div className="wm-shot" data-pair={s.pair?"true":"false"} aria-hidden="true"><img src={s.art} alt="" loading={i>1?"lazy":"eager"} /></div>
+      <div className="wm-shot" data-pair={s.pair?"true":"false"} aria-hidden="true"><img src={s.art} alt="" loading="eager"
+       width={s.pair?1800:1376} height={s.pair?600:768} /></div>
       <span className="wm-index"><b>{String(i+1).padStart(2,"0")}</b><span>Misi {i+1}</span></span>
       <div className="wm-coin" aria-hidden="true"><MoneyPhoto value={s.coin}/></div>
      </div>
