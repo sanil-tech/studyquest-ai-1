@@ -42,6 +42,14 @@ test("a quiz does not reveal the half label before a correct response; teaching 
  for(const side of ["left","right"]) assert.ok(source.includes('selected==="'+side+'"&&showFractionLabels?"1/2"'));
  assert.ok(source.includes('function ToastDiagram({model,story=false,showFractionLabels=true})'));
 });
+test("quarter teaching shows the first cut, the second cut, then the selected quarter and unequal fourths",()=>{
+ const {teach}=FRAC_CHAPTER.find(m=>m.id==="satu-perempat");
+ assert.deepEqual(teach[0].steps.map(s=>s.diagram[0].n),[1,2,4,4]);
+ assert.deepEqual(teach[0].steps.map(s=>s.diagram[0].paint.length),[0,0,0,1]);
+ assert.equal(teach[0].steps[1].diagram[0].cut,"vertical");
+ for(const s of teach[3].steps)assert.deepEqual(s.diagram.map(d=>[d.n,d.unequal]),[[4,true],[4,false]]);
+ assert.deepEqual(teach[3].steps.map(s=>s.diagram.map(d=>d.paint.length)),[[0,0],[1,0],[0,1]]);
+});
 test("a quarter is marked once on a new shape and the two-to-three challenge keeps the same board and two selected parts",()=>{
  const [single]=PECAHAN_CUBA_KENDIRI["satu-perempat"];
  assert.equal(single.target,1);
