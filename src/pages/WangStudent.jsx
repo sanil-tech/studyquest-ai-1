@@ -16,7 +16,10 @@ import WangFlashcards from "@/components/wang/WangFlashcards";
 import StudyQuestPreviewTrail from "@/components/StudyQuestPreviewTrail";
 import MissionEndReward from "@/components/lesson/MissionEndReward";
 import SubtopicRewardNotice from "@/components/lesson/SubtopicRewardNotice";
-const clips=Object.values(import.meta.glob("../data/kssr/wangLiveAudio.mjs",{eager:true}))[0]?.WANG_LIVE_AUDIO||{};
+const clips={
+ ...(Object.values(import.meta.glob("../data/kssr/wangLiveAudio.mjs",{eager:true}))[0]?.WANG_LIVE_AUDIO||{}),
+ ...(Object.values(import.meta.glob("../data/kssr/wangCueAudio.mjs",{eager:true}))[0]?.WANG_CUE_AUDIO||{})
+};
 const safe=url=>typeof url==="string"&&url.startsWith("https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/");
 export const WANG_AUDIO_READY=WANG_LEDA_PLAN.every(x=>safe(clips[x.id]));
 const button="min-h-11 rounded-xl border border-emerald-800 bg-white px-3 py-2 text-sm font-bold text-emerald-950";
