@@ -1,3 +1,4 @@
+import { isKenaliWang, WANG_STORY_PROMPT, fillKenaliWangPilot, checkWangQuestions } from "./studyQuestKenaliWangPilot.mjs";
 import { ZERO_CAPSTONE, ZERO_PRACTICE_R2, ZERO_FLASH_R2, ZERO_SUMMARY, ZERO_MISSION_QUESTION, ZERO_QUESTIONS_R2 } from "../../base44/shared/kenaliSifarLessonReview.mjs";
 import { KENALI_SIFAR_TEROKA } from "../../base44/shared/kenaliSifarTerokaReview.mjs";
 import { validateKenaliSifarDraft, validateKenaliSifarQuestionBank } from "../lib/kenaliSifarDraftValidation.js";
@@ -1846,6 +1847,14 @@ export async function generateLesson({
   });
 
   if (isKenaliSifarStory(shell.metadata)) return generateValidatedKenaliSifar(shell);
+  if (isKenaliWang(shell.metadata)) {
+    const { content, provider, error } = await callLLMForContent(shell.metadata, WANG_STORY_PROMPT);
+    const lesson = fillKenaliWangPilot(shell, content);
+    const valid = checkWangQuestions(lesson.blocks[5].content.questions);
+    return { success: valid, lesson, validation:{valid}, prompt_used:WANG_STORY_PROMPT, ai_provider:provider,
+      ai_error:error, ai_content_received:lesson.studio_pilot.aiStoryAccepted, is_fallback:!lesson.studio_pilot.aiStoryAccepted, metadata:shell.metadata };
+  }
+
 
   // PHASE 2: AI Content Fill via Gemini 4 Hydrogen (/api/generate-lesson-draft)
   const { content: aiContentRaw, provider, error: llmError } = await callLLMForContent(shell.metadata);
@@ -2079,5 +2088,5 @@ export async function retryFailedBlocks(lesson, failedFields = []) {
  */
 export function previewPrompt(params) {
   const shell = buildLessonShell(params);
-  return buildContentFillPrompt(shell.metadata);
+  return isKenaliWang(shell.metadata) ? WANG_STORY_PROMPT : buildContentFillPrompt(shell.metadata);
 }
