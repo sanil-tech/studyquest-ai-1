@@ -199,9 +199,9 @@ function StageNarration({slot,story=false,onEnded,fallback,onStatus,replay=false
   {(blocked||replay)&&<div className="fp-actions"><button type="button" className={button} onClick={()=>{const node=audio.current;if(!node)return;if(replay)node.currentTime=0;node.play().then(()=>setBlocked(false)).catch(()=>setBlocked(true));}}>{blocked?"Dengar suara Suku":"Dengar semula"}</button>{blocked&&fallback}</div>}
  </>;
 }
-function Demonstration({item,previewTitle="Lihat cara membahagi",autoStart=false,onFinished,cardIndex}){
+function Demonstration({item,previewTitle="Lihat cara membahagi",autoStart=false,onFinished,cardIndex,practiceSlots}){
  const {enabled,get}=useContext(PecahanVoice);
- const clipForStep=cardIndex==null?undefined:i=>{const url=get("teroka-"+(cardIndex+1)+"-"+(i+1));return url?{url}:undefined;};
+ const clipForStep=cardIndex==null&&!practiceSlots?undefined:i=>{const url=get(practiceSlots?.[i]??("teroka-"+(cardIndex+1)+"-"+(i+1)));return url?{url}:undefined;};
  const steps=useMemo(()=>item.steps.map(frame=>({...frame,lead:frame.say,previewMs:Math.max(2700,frame.say.split(/\s+/).length*245)})),[item]);
  return <AddSubDemonstration steps={steps} clipForStep={clipForStep} audioEnabled={enabled&&Boolean(clipForStep)} listenOnOpen={enabled&&Boolean(clipForStep)} pupil renderStepVisual={(step,i)=>{
     const previous=i>0?steps[i-1].diagram[0].paint:[];
@@ -249,7 +249,6 @@ function Practice({lesson,onNext}){
     <span>Kad {marks[index]}</span><span aria-hidden="true"><Figure model={option}/></span>
    </button>)}
   </div>:<>
-   <p className="fp-touch-hint">Sentuh lagi pada bahagian yang sama untuk buang warna.</p>
    <div className="fp-lorek" data-fp-touch-cue={!success?cue:undefined}><Figure model={{...board,paint:picked}} onPick={i=>{
     set(value=>togglePecahanPart(value,i,board.n));setDemo(false);
    }}/></div>
@@ -261,8 +260,8 @@ function Practice({lesson,onNext}){
    {success&&!fresh&&<button className={button} type="button" aria-expanded={demo} onClick={()=>{setHeard(null);setDemo(!demo);}}>{demo?"Tutup tunjuk cara":"Lihat cara"}</button>}
    {success&&<button className={action} data-suku-next={!demo?cue:undefined} type="button" onClick={advance}>{nextText} <ArrowRight size={17}/></button>}
   </div>
-  {demo&&success&&<Demonstration previewTitle="Lihat cara memilih bahagian" autoStart item={{steps:[
-   {say:"Bilang semua bahagian sama besar.",diagram:[board]},{say:explanation,diagram:[{...board,paint:picked}]}]}}/>}
+  {demo&&success&&<Demonstration previewTitle="Lihat cara memilih bahagian" autoStart practiceSlots={["cuba-demo-bilang",slot]} item={{steps:[
+   {say:"Bilang semua bahagian sama besar.",diagram:[board]},{say:feedback,diagram:[{...board,paint:picked}]}]}}/>}
  </>;
 }
 function Memory({cards,onNext}){

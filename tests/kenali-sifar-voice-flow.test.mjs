@@ -39,7 +39,7 @@ test("all fixed feedback clips are allowlisted and obsolete per-card control is 
     assert.ok(server.includes(JSON.stringify(key) + ":"), key);
   }
   assert.ok(!source.includes("Dengar penerangan Suku Penyu"));
-  assert.equal((source.match(/aria-label="Senyapkan audio Suku Penyu"/g) || []).length, 1);
+  assert.equal((source.match(/<SukuVoiceToggle enabled=\{!feedbackMuted\}/g) || []).length, 1);
 });
 
 import { getKenaliSifarWorkedGuide, startKenaliSifarWorkedVoice } from "../src/lib/kenaliSifarJourney.js";

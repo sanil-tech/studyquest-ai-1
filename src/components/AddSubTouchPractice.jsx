@@ -29,7 +29,7 @@ function TouchBoard({model,sequence,index,move,cue,guide}){
   // Ascending layout ensures left and right match the words in the recording.
   const values=Array.from({length:b+3},(_,i)=>Math.min(a,a+(type==="forward"?b:-b))-1+i);
   return <><p className="font-bold">Mula: {a} · Lompatan: {index}/{b}</p>
-   <div className="flex flex-wrap justify-center gap-1.5" role="group" aria-label="Garis nombor" data-suku-actions={!guide?cue:undefined}>{values.map(v=><button type="button" key={v} aria-pressed={v===pos} data-suku-next={guide&&current==="number-"+v?cue:undefined} onClick={()=>move("number-"+v)} className={tile+(v===pos?" !bg-emerald-200":"")}>{v}</button>)}</div></>;
+   <div className="flex max-w-full items-center gap-1 overflow-x-auto p-1" role="group" aria-label="Garis nombor" data-suku-actions={!guide?cue:undefined}>{values.map(v=><button type="button" key={v} aria-pressed={v===pos} data-suku-next={guide&&current==="number-"+v?cue:undefined} onClick={()=>move("number-"+v)} className={tile+" shrink-0"+(v===pos?" !bg-emerald-200":"")}>{v}</button>)}</div></>;
  }
  if((type==="story"||type==="story-sub")&&index===0)return <>
   <div className="flex flex-wrap items-center justify-center gap-3" aria-label="Boneka di pentas">
@@ -65,8 +65,8 @@ export default function AddSubTouchPractice({mission,voice,onFinish}){
  const done=state.steps>=sequence.length;
  const stepKey=state.wrong?"again":done?"done":addSubTouchCue(model,sequence[state.steps]);
  const slot=!started?mission+"-"+round:stepKey;
- const clip=ADD_SUB_TOUCH_AUDIO[slot];
  const words=!started&&model?addSubTouchIntro(model):ADD_SUB_TOUCH_COPY[stepKey];
+ const clip=ADD_SUB_TOUCH_AUDIO[slot]?.[1]===words?ADD_SUB_TOUCH_AUDIO[slot][0]:null;
  const key=round+":"+started+":"+slot;
  const cue=sukuActionCue({key,endedKey:heard,enabled:voice,hasAudio:Boolean(clip)});
  const replay=()=>{const node=player.current;if(!node)return;node.currentTime=0;void node.play().catch(()=>{});};
@@ -79,12 +79,15 @@ export default function AddSubTouchPractice({mission,voice,onFinish}){
  const touch=token=>update(v=>addSubTouchMove(model,v,token));
  return <section aria-label="Latihan sentuhan" className="grid min-w-0 justify-items-center gap-3 rounded-2xl border border-emerald-200 bg-white p-3 text-center sm:p-4">
   <h3 className="text-xl font-black">{round===0?"Cuba bersama Suku":"Cuba sendiri"} · {round+1}/2</h3>
-  {voice&&clip&&<><audio key={key} ref={player} src={clip} preload="auto" onPlaying={()=>setHeard(null)} onEnded={()=>setHeard(key)}/><button type="button" onClick={replay} aria-label="Dengar semula arahan Suku" className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-emerald-50 px-3 font-bold"><Volume2 size={17} aria-hidden="true"/> Dengar semula</button></>}
+  {voice&&clip&&<><audio key={key} ref={player} src={clip} preload="auto" onPlaying={()=>setHeard(null)} onEnded={()=>{setHeard(key);if(state.wrong)update(v=>({...v,wrong:false}));}}/><button type="button" onClick={replay} aria-label="Dengar semula arahan Suku" className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-emerald-50 px-3 font-bold"><Volume2 size={17} aria-hidden="true"/> Dengar semula</button></>}
   <p className="max-w-md text-lg" role={state.wrong?"status":undefined}>{words}</p>
   {!started?<button type="button" className={action} data-suku-next={cue} onClick={()=>start(true)}>Mula latihan <ArrowRight size={17} aria-hidden="true"/></button>:
    !done?<TouchBoard model={model} sequence={sequence} index={state.steps} move={touch} cue={cue} guide={round===0||state.wrong}/>:
    <>
-    <div role="status" className="rounded-xl bg-emerald-50 px-4 py-2 text-xl font-black"><Check className="mr-2 inline" size={20} aria-hidden="true"/> {addSubTouchResult(model)}</div>
+    <div role="status" className="grid gap-1 rounded-xl bg-emerald-50 px-4 py-2 text-xl font-black">
+      <span><Check className="mr-2 inline" size={20} aria-hidden="true"/> {model.type==="forward"||model.type==="back"?"Nombor terakhir":model.type==="borrow"||model.type==="remove"||model.type==="place-sub"||model.type==="story-sub"||model.type==="take-groups"?"Baki":"Jumlah"}: {addSubTouchResult(model)}</span>
+      {!["forward","back"].includes(model.type)&&<span aria-hidden="true" className="max-w-56 break-all">{addSubTouchResult(model)<20?model.icon.repeat(addSubTouchResult(model)):"📦".repeat(Math.floor(addSubTouchResult(model)/10))+model.icon.repeat(addSubTouchResult(model)%10)}</span>}
+    </div>
     <button className={action} type="button" data-suku-next={cue} onClick={()=>{if(round===1){onFinish();return;}setRound(1);start(false);update(addSubTouchStart());setHeard(null);}}>{round===0?"Cuba contoh baharu":"Jawab satu soalan"} <ArrowRight size={17} aria-hidden="true"/></button>
    </>}
  </section>;

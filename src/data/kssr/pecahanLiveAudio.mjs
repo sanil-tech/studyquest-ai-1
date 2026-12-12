@@ -176,5 +176,8 @@ export const PECAHAN_LIVE_AUDIO=Object.freeze({
   "dua-tiga-perempat--cuba-quarter-pair-transfer": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fd3fd39dd17b96685d35b0f24316f69f_speech_cac999d3.audio",
   "dua-tiga-perempat--cuba-quarter-pair-transfer-correct": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6643cfecf16a105bcb85e101e1237cce_speech_3feca7c0.audio",
   "dua-tiga-perempat--cuba-quarter-three-transfer": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/410f10312bdb9edab55d6aa916244f4e_speech_a2d9450a.audio",
-  "dua-tiga-perempat--cuba-quarter-three-transfer-correct": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d488f7c4ca22e84c99eeedd9ce8bb1a0_speech_5d029606.audio"
+  "dua-tiga-perempat--cuba-quarter-three-transfer-correct": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d488f7c4ca22e84c99eeedd9ce8bb1a0_speech_5d029606.audio",
+  "satu-perdua--cuba-demo-bilang": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ed5fe3ee18d506ab89811da22a28362c_speech_b5cb490a.audio",
+  "satu-perempat--cuba-demo-bilang": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ed5fe3ee18d506ab89811da22a28362c_speech_b5cb490a.audio",
+  "dua-tiga-perempat--cuba-demo-bilang": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ed5fe3ee18d506ab89811da22a28362c_speech_b5cb490a.audio"
 });
