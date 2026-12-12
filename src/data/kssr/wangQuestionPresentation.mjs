@@ -15,3 +15,8 @@ export function wangQuestionPresentation(mission,slot,choices){
  const reordered=order.some((x,i)=>x!==i);
  return {reordered,options:order.map(i=>({value:choices[i],audioSlot:slot+"-choice-"+i}))};
 }
+
+export function wangStationeryPanel(mission,slot,choice){
+ if(mission!=="dapat-dan-catat-wang"||slot!=="cuba-3")return null;
+ return choice==="Pensel"?0:choice==="Pelekat"?1:null;
+}

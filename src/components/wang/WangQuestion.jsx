@@ -4,13 +4,15 @@ import WangVisual from "./WangVisual";
 import {WangNarration,WangVoice} from "./WangNarration";
 import "./wangFocus.css";
 import WangLedger from "./WangLedger";
-import {wangQuestionPresentation} from "@/data/kssr/wangQuestionPresentation.mjs";
+import {wangQuestionPresentation,wangStationeryPanel} from "@/data/kssr/wangQuestionPresentation.mjs";
+import stationery from "@/assets/images/catat-wang-pensel-pelekat.jpg";
 const control="min-h-11 rounded-xl border border-emerald-700 px-4 py-2 font-bold focus-visible:ring-2 focus-visible:ring-emerald-600";
 const nextClass=control+" bg-emerald-900 text-white disabled:opacity-40";
 export default function WangQuestion({data,primaryText,onSuccess,audioSlot}){
  const {enabled,mission,clips}=useContext(WangVoice);
  const [choice,setChoice]=useState(null),[sequence,setSequence]=useState(-1),[reading,setReading]=useState(null);
  const {options,reordered}=wangQuestionPresentation(mission,audioSlot,data.choices);
+ const showStationery=options.length===2&&options.every(({value})=>wangStationeryPanel(mission,audioSlot,value)!==null);
  const stem=audioSlot+"-stem";
  const segmented=Boolean(enabled&&audioSlot&&clips[mission+"--"+stem]&&options.every(x=>clips[mission+"--"+x.audioSlot]));
  const phrasing=sequence<0?stem:options[sequence]?.audioSlot;
@@ -34,9 +36,14 @@ export default function WangQuestion({data,primaryText,onSuccess,audioSlot}){
       <WangVisual groups={[data.show[0]]} labels={[labels[0]]}/>
       <WangVisual groups={data.show.slice(1)} labels={labels.slice(1)}/>
     </div>
-  : <WangVisual groups={data.show} labels={labels}/>}
- <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">{options.map(({value},i)=><button key={value} type="button" onClick={()=>choose(value)} disabled={correct} aria-pressed={choice===value} data-reading={!choice&&enabled&&reading===i?"true":undefined}
- className={control+" wang-answer-focus text-lg "+(choice===value?(correct?"bg-emerald-100 text-emerald-950":"border-amber-700 bg-amber-100 text-amber-950"):"bg-white text-emerald-950 disabled:opacity-65")}>{value}</button>)}</div>
+  : showStationery ? null : <WangVisual groups={data.show} labels={labels}/>}
+ <div className={showStationery?"mx-auto grid max-w-sm grid-cols-2 gap-2 sm:gap-3":"grid grid-cols-1 gap-2 sm:grid-cols-2"}>{options.map(({value},i)=><button key={value} type="button" onClick={()=>choose(value)} disabled={correct} aria-pressed={choice===value} data-reading={!choice&&enabled&&reading===i?"true":undefined}
+ className={control+" wang-answer-focus text-lg "+(choice===value?(correct?"bg-emerald-100 text-emerald-950":"border-amber-700 bg-amber-100 text-amber-950"):"bg-white text-emerald-950 disabled:opacity-65")+(showStationery?" !px-2":"")}>
+ {showStationery&&<span className="mx-auto mb-2 block aspect-[688/768] max-w-28 overflow-hidden rounded-lg bg-amber-50">
+  <img src={stationery} alt="" width={1376} height={768} draggable={false}
+   className="block h-auto w-[200%] max-w-none" style={{marginLeft:wangStationeryPanel(mission,audioSlot,value)===1?"-100%":"0"}}/>
+ </span>}
+ {value}</button>)}</div>
  <p aria-live="polite" className="min-h-[2.5rem] rounded-xl bg-emerald-50 p-2 text-base font-bold text-emerald-950">{choice?(correct?"Betul! "+data.why:"Cuba lagi. "+data.hint):"Sentuh satu jawapan."}</p>
  <button disabled={!correct} onClick={()=>onSuccess(choice)} className={nextClass+" inline-flex items-center justify-center gap-2"}>{correct&&<Check size={18} aria-hidden/>}{primaryText}<ArrowRight size={18} aria-hidden/></button>
  </div>;

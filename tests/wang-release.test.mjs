@@ -53,3 +53,16 @@ test("bonus Kenali Wang: susunan pelbagai, audio dan markah kekal padan",async()
  const q=WANG_MISSIONS[1].bonus[0];
  assert.deepEqual(wangQuestionPresentation(WANG_MISSIONS[1].id,"bonus-0",q.choices).options.map(x=>x.value),q.choices);
 });
+
+test("latihan keperluan dan kehendak: gambar dua pilihan mengikut objek sebenar",async()=>{
+ const {readFileSync}=await import("node:fs");
+ const {WANG_CUBA}=await import("../src/data/kssr/wangTahun1.mjs");
+ const {wangStationeryPanel}=await import("../src/data/kssr/wangQuestionPresentation.mjs");
+ const mission="dapat-dan-catat-wang", q=WANG_CUBA[mission][3];
+ assert.deepEqual(q.choices.map(x=>wangStationeryPanel(mission,"cuba-3",x)),[0,1]);
+ assert.equal(wangStationeryPanel(mission,"cuba-2","Pensel"),null);
+ assert.equal(wangStationeryPanel("kenali-wang","cuba-3","Pensel"),null);
+ const asset=readFileSync("src/assets/images/catat-wang-pensel-pelekat.jpg");
+ assert.deepEqual([...asset.subarray(0,3)],[255,216,255]);
+ assert.equal(q.answer,"Pensel");
+});
