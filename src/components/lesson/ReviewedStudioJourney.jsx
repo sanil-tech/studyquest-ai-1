@@ -1,6 +1,6 @@
 import React,{useRef,useState} from "react";
 import sukuPortrait from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
-import {KENALI_WAKTU_GREETING,KENALI_WAKTU_OPENING_CLIP} from "@/lib/kenaliWaktuOpening.mjs";
+import {KENALI_WAKTU_GREETING,KENALI_WAKTU_STORY,KENALI_WAKTU_MISSION,KENALI_WAKTU_OPENING_CLIP} from "@/lib/kenaliWaktuOpening.mjs";
 import StudyQuestPreviewTrail from "@/components/StudyQuestPreviewTrail";
 import KenaliWaktuDial,{KenaliWaktuScene} from "@/components/lesson/KenaliWaktuDial";
 import {INITIAL_TIME_DIAL,TIME_PERIODS,panelIndexForImage,selectTimeDial} from "@/lib/kenaliWaktuDial.mjs";
@@ -66,7 +66,7 @@ export default function ReviewedStudioJourney({lesson,onFinish,onMap,preview}){
      <img src={sukuPortrait} width="56" height="56" alt="" className="size-12 shrink-0 rounded-full object-cover sm:size-14"/>
      <div><p className="text-sm font-bold text-emerald-800">Suku Penyu</p><p className="text-base font-semibold text-emerald-950 sm:text-lg">{KENALI_WAKTU_GREETING}</p></div>
     </div><h3 className={title}>Misi: Susun jadual Suku</h3><img data-story-panel src={story.image_url} alt="Suku dan Kawan Ketam menjumpai kad jadual bercampur di pantai" className="mx-auto w-full rounded-xl"/>
-    <p>{story.story_text}</p><p>{story.help_continuation}</p>
+    <p>{KENALI_WAKTU_STORY}</p><p>{KENALI_WAKTU_MISSION}</p>
     <button className={WANG_PRIMARY} onClick={go}>Mulakan Pengembaraan</button></>:
    phase===1?<><h3 className={title}>{periods[look]}</h3><KenaliWaktuScene index={look}/>
     <p>{media.explore[look]}</p><p className="text-sm font-semibold">Waktu {look+1} daripada 4</p>

@@ -1,5 +1,5 @@
 // Modul Studio: waktu dalam sehari dan urutan peristiwa.
-import {KENALI_WAKTU_GREETING,KENALI_WAKTU_OPENING_CLIP} from "../../lib/kenaliWaktuOpening.mjs";
+import {KENALI_WAKTU_GREETING,KENALI_WAKTU_STORY,KENALI_WAKTU_MISSION,KENALI_WAKTU_OPENING_CLIP} from "../../lib/kenaliWaktuOpening.mjs";
 
 export const KENALI_WAKTU_DRAFT = {
   "id": "kssr-m1-t5-kenali-waktu",
@@ -61,8 +61,8 @@ export const KENALI_WAKTU_DRAFT = {
       }
     },
     "imageUrl": "/kenali-waktu/misi.svg",
-    "text": "Di tepi pantai, Suku terjumpa empat kad jadualnya yang bercampur. Suku berjanji hendak makan tengah hari bersama Kawan Ketam.",
-    "helpContinuation": "Bantu Suku susun empat kad dari pagi hingga malam. Bilakah mereka akan makan bersama?",
+    "text": KENALI_WAKTU_STORY,
+    "helpContinuation": KENALI_WAKTU_MISSION,
     "dialogue": KENALI_WAKTU_GREETING
   },
   "iCanStatement": "Saya boleh menyatakan pagi, tengah hari, petang dan malam serta menyusun peristiwa dalam sehari.",
