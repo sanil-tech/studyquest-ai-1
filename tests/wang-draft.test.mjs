@@ -49,7 +49,7 @@ test("pembukaan ringkas, watak sejajar dengan gambar, penutup tidak guna semula 
  assert.match(story,/!ending&&lesson\.openingArt/);
 });
 test("Cuba berpandu meliputi kelima-lima misi, berbeza daripada Pengukuhan",()=>{
- assert.deepEqual(m.map(x=>WANG_CUBA[x.id].length),[3,3,2,3,3]);
+ assert.deepEqual(m.map(x=>WANG_CUBA[x.id].length),[3,3,3,4,3]);
  for(const x of m) for(const q of WANG_CUBA[x.id]){
   assert.ok(q.ask&&q.hint&&q.why&&q.show.flat().every(v=>valid.has(v)));
   assert.equal(q.choices.filter(v=>v===q.answer).length,1);
@@ -77,8 +77,8 @@ test("Wang tersedia membolehkan kumpulan 40 sen; pertukaran tunjuk kedua-dua sis
 });
 test("Contoh dan Cuba mencatat Dapat, Belanja dan Simpan tanpa bocor kotak semasa",()=>{
  const catat=m.find(x=>x.id==="dapat-dan-catat-wang");
- assert.deepEqual(catat.teach.at(-1).ledger.entries,{dapat:"RM5",belanja:"RM1",simpan:"RM4"});
- const items=WANG_CUBA[catat.id];
+ assert.deepEqual(catat.teach.findLast(x=>x.ledger).ledger.entries,{dapat:"RM5",belanja:"RM1",simpan:"RM4"});
+ const items=WANG_CUBA[catat.id].filter(x=>x.ledger);
  assert.deepEqual(items.map(q=>[q.ledger.field,q.answer]),[["dapat","RM5"],["belanja","RM1"],["simpan","RM4"]]);
  assert.ok(items.every(q=>!(q.ledger.field in q.ledger.entries)));
 });
@@ -87,4 +87,13 @@ test("Pratonton mengikuti semua latihan Cuba sebelum Ingat",()=>{
  assert.match(page,/data=\{cuba\[cubaIndex\]\}/);
  assert.match(page,/cubaIndex===cuba\.length-1\?go\(3\):setCubaIndex/);
  assert.match(readFileSync("src/components/wang/WangQuestion.jsx","utf8"),/data\.ledger.*WangLedger/);
+});
+test("Kad Ingat bukan tiga tetap; semak liputan khusus dan foto ketujuh-tujuh nilai",()=>{
+ assert.deepEqual(m.map(x=>x.cards.length),[6,4,4,5,4]);
+ assert.equal(new Set(m[0].cards.flatMap(c=>c[2])).size,7);
+ assert.match(m[1].cards.map(c=>c[1]).join(" "),/100 sen.*satu ringgit/);
+ assert.ok(m[2].teach.some(s=>s.labels?.[0]==="Sebelum"&&amount(s.groups[0])===100&&amount(s.groups[1])===100));
+ assert.ok(m[3].cards.some(c=>c[1].includes("wang saku")||c[1].includes("Wang saku")));
+ assert.ok(WANG_CUBA[m[3].id].some(q=>q.answer==="Pensel"));
+ assert.ok(m[4].cards.some(c=>c[1].includes("sama atau lebih")));
 });

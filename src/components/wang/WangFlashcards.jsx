@@ -11,7 +11,7 @@ export default function WangFlashcards({cards,button,onFinish}){
  <span className="block text-xl font-black"> {flipped?"Ingat!":title}</span>
  <WangVisual groups={[values]} />
  {flipped&&<span className="block text-lg font-bold">{back}</span>}
- <span className="inline-flex items-center gap-2 pt-2 text-sm font-bold"><RotateCcw size={16} aria-hidden/>{flipped?"Sentuh untuk balik semula":"Sentuh kad untuk pusing"}</span></button>
+ <span className="inline-flex items-center gap-2 pt-2 text-sm font-bold"><RotateCcw size={16} aria-hidden/>{flipped?"Sentuh untuk balik semula":"Sentuh kad untuk lihat jawapan"}</span></button>
  <div className="flex flex-wrap justify-center gap-2">
  <button className={button} disabled={index===0} onClick={()=>{setIndex(index-1);setFlipped(false);}}>Kad sebelumnya</button>
  <button className={button+" bg-emerald-900 text-white"} disabled={!flipped} onClick={()=>{if(last)onFinish();else{setIndex(index+1);setFlipped(false);}}}>{last?"Pergi ke Pengukuhan":"Kad seterusnya"}</button>
