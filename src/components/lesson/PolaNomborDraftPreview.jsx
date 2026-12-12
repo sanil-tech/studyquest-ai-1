@@ -10,6 +10,7 @@ import SukuMissionBrief from "./SukuMissionBrief";
 import PatternNumberLine from "./PatternNumberLine";
 import PatternMissionChoice from "./PatternMissionChoice";
 import React, { useEffect, useRef, useState } from "react";
+import {NumberTouchPrompt} from "./NumberTouchPrompt";
 import { Leaf, Flower2, Footprints } from "lucide-react";
 import { patternDraft, patternQuestions, patternCore, patternBonus } from "../../../base44/shared/polaNomborDraft.mjs";
 
@@ -49,14 +50,17 @@ function NumberGrid({values}){
     </div>
   </details>;
 }
-function Task({q,next,label,onCorrect}){
+function Task({q,next,label,onCorrect,touchFirst=false}){
   const [answer,setAnswer]=useState(null);
   const correct=answer===q.answer;
+  const [target,setTarget]=useState(false);
+  const mayAnswer=!touchFirst||target||!q.shown.includes(null);
   const voice=useReviewAnswerAudio();
   return <section className="space-y-3">
-    <ReviewNarration slot={reviewQuestionSlot(audioQuestionIds.indexOf(q.id),correct?"correct":answer!==null?"retry":"ask")} waiting={voice.waiting}/>
-    <p className="text-lg font-bold">{q.prompt}</p><Signs values={correct?q.terms:q.shown} continuous={q.id==="guided-step"}/>
-    <div className="sq-choice-row" role="group" aria-label="Pilihan jawapan">{q.options.map(v=><button type="button" key={v} onClick={()=>{if(correct)return;setAnswer(v);if(v===q.answer)voice.reward(onCorrect);}} disabled={correct} className={button}>{v}</button>)}</div>
+    {mayAnswer?<ReviewNarration slot={reviewQuestionSlot(audioQuestionIds.indexOf(q.id),correct?"correct":answer!==null?"retry":"ask")} waiting={voice.waiting}/>:<NumberTouchPrompt name="blank"/>}
+    {mayAnswer&&<p className="text-lg font-bold">{q.prompt}</p>}
+    {!mayAnswer?<div className="flex flex-wrap justify-center gap-2" role="group" aria-label="Papan tanda pola">{q.shown.map((part,i)=>part==null?<button key={i} type="button" className={slot+" border-teal-700 bg-white"} aria-label="Papan kosong" onClick={()=>setTarget(true)}>?</button>:<span key={i} className={slot+" border-teal-100 bg-teal-50"}>{part}</span>)}</div>:<Signs values={correct?q.terms:q.shown} continuous={q.id==="guided-step"}/>}
+    <div className="sq-choice-row" role="group" aria-label="Pilihan jawapan">{q.options.map(v=><button type="button" key={v} onClick={()=>{if(correct)return;setAnswer(v);if(v===q.answer)voice.reward(onCorrect);}} disabled={correct||!mayAnswer} className={button}>{v}</button>)}</div>
     {answer!==null&&<p role="status" className="rounded-xl bg-emerald-50 p-3">{correct?"Betul! "+q.explanation:q.hint}</p>}
     {correct&&<button type="button" className={button} onClick={()=>next(answer)}>{label}</button>}
   </section>;
@@ -128,7 +132,7 @@ export default function PolaNomborDraftPreview({onMap}){
         {stage===2&&<NumberGrid values={lesson.visual}/>}
         <button type="button" className={button} onClick={go}>{lesson.action}</button>
       </>}
-      {stage===4&&<><Task key={index} q={getQuestion(lesson.questionIds[index])} next={()=>advance(2)} label={index===0?"Lihat label batas":"Imbas kembali"}/></>}
+      {stage===4&&<><Task touchFirst key={index} q={getQuestion(lesson.questionIds[index])} next={()=>advance(2)} label={index===0?"Lihat label batas":"Imbas kembali"}/></>}
       {stage===5&&<><p>Kad {index+1} daripada 2.</p><Flash key={index} q={getQuestion(lesson.questionIds[index])} next={()=>advance(2)} label={index===0?"Kad seterusnya":"Mula latihan pengukuhan"}/></>}
       {stage===6&&(q?<><p>{bonus?"Pilihan":"Teras"} · Soalan {index+1} daripada 5</p><PracticeSoundSwitch celebration={celebration}/><Task key={q.id} q={q} onCorrect={celebration.reward} next={answer=>progress.take((bonus?5:0)+index,answer,()=>bonus&&index===4?go():setIndex(i=>i+1))} label={index===4?(bonus?"Tamat misi":"Isi label terakhir"):"Soalan seterusnya"}/></>:
         atMissionEnd&&!missionSolved?<PatternMissionChoice renderNarration={cue=><ReviewNarration slot={cue}/>} solution={missionQuestion.answer} choices={[27,29,28]} onSolved={()=>progress.finish(()=>{if(!celebration.reward(()=>setMissionSolved(true)))setMissionSolved(true);})}>

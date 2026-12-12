@@ -11,6 +11,7 @@ import NumberNeighborsRecall from "./NumberNeighborsRecall";
 import NumberBoardTrack from "./NumberBoardTrack";
 import {numberBoardState} from "@/lib/numberBoardTrack.mjs";
 import React,{useState} from "react";
+import {NumberTouchPrompt} from "./NumberTouchPrompt";
 import {susunan,demo,core,bonus} from "@/data/susunanNombor.mjs";
 
 const missionIllustration = "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/b413876d5be2fdff233a278f1d168695_pembukaan-susunan-nombor-29-31.webp";
@@ -37,6 +38,18 @@ function JumpDiagram({n,up,down}){
  <p className="text-sm">Atas: menaik ke kanan. Bawah: menurun ke kiri.</p>
  </figure>;
 }
+function TapNumberLine({onNext}){
+ const [place,setPlace]=useState(33),[retry,setRetry]=useState(false);
+ const complete=place===29;
+ return <div className={panel}>
+  <NumberTouchPrompt name="jump"/>
+  <div className="flex flex-wrap gap-2 justify-center" role="group" aria-label="Petak pada garis nombor">
+   {[29,30,31,32,33,34].map(n=><button type="button" key={n} className={tile+(n===place?" !bg-emerald-100":"")} aria-pressed={n===place} disabled={complete} onClick={()=>{if(n===place-1){setPlace(n);setRetry(false);}else setRetry(true);}}>{n}</button>)}
+  </div>
+  <p role="status">{retry?"Sentuh petak betul-betul di kiri nombor sekarang.":complete?"Dua lompatan siap.":place===31?"Satu lompatan siap. Ulang sekali lagi.":(33-place)%2+" daripada 2 petak."}</p>
+  {complete&&<button type="button" className={action} onClick={onNext}>Cuba isi nombor</button>}
+ </div>;
+}
 function Question({q,next,lastLabel,onCorrect,audioIndex}){
  const voice=useReviewAnswerAudio();
  const [chosen,C]=useState([]),[wrong,W]=useState(false);
@@ -54,7 +67,7 @@ function Question({q,next,lastLabel,onCorrect,audioIndex}){
 }
 export default function SusunanNomborPreview({onMap,student=false}){
  const progress=useReviewNumberProgress();
- const [step,S]=useState(0),[index,I]=useState(0),[model,M]=useState(0),[practice,R]=useState(false),[hint,H]=useState(false);
+ const [step,S]=useState(0),[index,I]=useState(0),[model,M]=useState(0),[practice,R]=useState(false),[hint,H]=useState(false),[stepped,setStepped]=useState(false);
  const celebration=useDraftPracticeCelebration(step===4||step===6?step+":"+index:null);
  const [n,up,down]=susunan.stages[2].models[model];
  const phase=step===0?0:step<3||step===3&&!practice?1:step===3?2:step===8?3:4;
@@ -69,7 +82,8 @@ export default function SusunanNomborPreview({onMap,student=false}){
  {step===1&&<><div className="grid gap-2 sm:grid-cols-2"><NumberBoardTrack values={[14,15,16]} caption="Menaik: kecil ke besar"/><NumberBoardTrack values={[16,15,14]} tone="gold" caption="Menurun: besar ke kecil"/></div><Question key="demo-1" audioIndex={0} q={demo[0]} next={()=>S(2)} lastLabel="Cari nombor jiran"/></>}
  {step===2&&<NumberNeighborsCard renderAudio={slot=><ReviewNarration slot={slot}/>} onNext={()=>S(3)}/>}
  {step===3&&!practice&&<div className={panel}><p>Lihat satu jenis lompatan pada satu masa.</p><div className="sq-choice-row" role="group" aria-label="Pilih saiz lompatan">{susunan.stages[2].models.slice(0,4).map(([size],i)=><button type="button" key={size} className={tile} aria-pressed={i===model} style={i===model?{backgroundColor:"#a7f3d0"}:undefined} onClick={()=>M(i)}>{size} petak</button>)}</div><JumpDiagram n={n} up={up} down={down}/><button type="button" className={action} onClick={()=>R(true)}>Cuba satu lompatan</button></div>}
- {step===3&&practice&&<Question key="demo-2" audioIndex={1} q={demo[1]} next={()=>S(8)} lastLabel="Buka kad imbas"/>}
+ {step===3&&practice&&!stepped&&<TapNumberLine onNext={()=>setStepped(true)}/>}
+ {step===3&&practice&&stepped&&<Question key="demo-2" audioIndex={1} q={demo[1]} next={()=>S(8)} lastLabel="Buka kad imbas"/>}
  {step===8&&<RecallReveal prompt="Nombor manakah yang betul-betul sebelum 30?" answer="29 betul-betul sebelum 30. Lihat papan di sebelah kiri 30." revealed={hint} onReveal={()=>H(v=>!v)} onNext={()=>S(4)}><NumberNeighborsRecall revealed={hint}/></RecallReveal>}
  {step===4&&<><p className="font-bold">Latihan {index+1} daripada 5</p><PracticeSoundSwitch celebration={celebration}/><Question key={core[index].id} audioIndex={index+2} q={core[index]} onCorrect={celebration.reward} next={answer=>progress.take(index,answer,()=>index===4?(I(0),S(5)):I(index+1))}/></>}
  {step===5&&<SukuMissionSuccess mission="order" onMap={onMap} onBonus={()=>S(6)}/>}

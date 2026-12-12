@@ -8,6 +8,7 @@ import SukuTrail from "./SukuTrail";
 import SukuWelcome from "./SukuWelcome";
 import SukuMissionBrief from "./SukuMissionBrief";
 import AnggaranJars from "./AnggaranJars";
+import {NumberTouchPrompt,numberTouchTile} from "./NumberTouchPrompt";
 import AnggaranPile from "./AnggaranPile";
 import AnggaranCapCompare from "./AnggaranCapCompare";
 import { BOTTLE_CAP_ART, WOODEN_BLOCK_ART } from "@/data/anggaranCapArt.mjs";
@@ -130,7 +131,7 @@ export default function KenaliAnggaranDraftPreview({onMap,student=false}){
       <p ref={focus} tabIndex={-1} className="sr-only">Peringkat {phase+1} daripada 5</p>
     </header>
     <SukuTrail stage={phase} furthest={phase} complete={finalDone}/>
-    <ReviewNarrationSwitch/><ReviewNarration waiting={stage===5&&voice.waiting} slot={stage<0?"greeting":stage===0?"mission":stage===2?ANGGARAN_STEPS[step].id:stage===3?(revealed?"practiceReveal":mark?"practice-"+mark:"practice"):stage===4?flash.id+(revealed?"-back":"-front"):stage===5?q.id+(choice===null?"-ask":correct?"-feedback":"-hint"):null}/>
+    <ReviewNarrationSwitch/><ReviewNarration waiting={stage===5&&voice.waiting} slot={stage<0?"greeting":stage===0?"mission":stage===2?ANGGARAN_STEPS[step].id:stage===3?(revealed?"practiceReveal":mark?"practice-"+mark:null):stage===4?flash.id+(revealed?"-back":"-front"):stage===5?q.id+(choice===null?"-ask":correct?"-feedback":"-hint"):null}/>
     {stage<0&&<SukuWelcome action={<button type="button" className={primary} onClick={()=>S(0)}>Mula pengembaraan</button>}>{ANGGARAN_STORY.greeting}</SukuWelcome>}
     {stage===0&&<section className={panel} aria-label="Misi Kit Kraf">
       <MissionStoryFrame src={storyArt} width={1200} height={800}
@@ -148,11 +149,15 @@ export default function KenaliAnggaranDraftPreview({onMap,student=false}){
         <p>Jika ada penutup yang sama saiz di rumah, asingkan satu kumpulan rujukan. Anggarkan kumpulan lain sebelum membilangnya.</p>
       </div>}
       <button type="button" className={primary} onClick={()=>step===3?S(3):D(step+1)}>{["Bandingkan kumpulan","Sebut anggaran","Semak dengan membilang","Cuba sendiri"][step]}</button></section>}
-    {stage===3&&<section className={panel}><h2 className="text-xl font-bold">Cuba sendiri</h2><p>{ANGGARAN_PRACTICE.stem}</p>
+    {stage===3&&<section className={panel}><h2 className="text-xl font-bold">Cuba sendiri</h2>{!mark&&<NumberTouchPrompt name="estimate"/>}
       <Trays anchors={ANGGARAN_PRACTICE.anchors} actual={ANGGARAN_PRACTICE.actual} object={ANGGARAN_PRACTICE.object} reveal={revealed}/>
       <form className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end" onSubmit={check}><label className="grid gap-1 font-bold">Lebih kurang berapa?
         <input inputMode="numeric" autoComplete="off" maxLength={2} value={raw} onChange={e=>{V(e.target.value);M(null);R(false)}} className="min-h-12 rounded-lg border-2 border-teal-700 p-2"/></label>
-        <button className={secondary} type="submit">Semak anggaran</button></form>
+        <div className="col-span-full grid grid-cols-5 gap-2" role="group" aria-label="Papan angka anggaran">
+          {Array.from({length:10},(_,n)=><button type="button" className={numberTouchTile} key={n} disabled={revealed||raw.length>=2} onClick={()=>{V(raw+String(n));M(null);}}>{n}</button>)}
+          <button type="button" className={numberTouchTile+" col-span-2"} disabled={!raw||revealed} onClick={()=>{V(raw.slice(0,-1));M(null);}}>Padam</button>
+          <button className={secondary+" col-span-3"} disabled={!raw||revealed} type="submit">Semak anggaran</button>
+        </div></form>
       {mark&&<p role="status">{{invalid:"Tulis satu nombor bulat.",retry:`Cuba lagi. Pilih nombor antara ${ANGGARAN_PRACTICE.anchors[0]} dan ${ANGGARAN_PRACTICE.anchors[1]}.`,reasonable:"Anggaran ini munasabah. Cuba sebut sebabnya."}[mark]}</p>}
       {mark==="reasonable"&&!revealed&&<button type="button" className={secondary} onClick={()=>R(true)}>Bandingkan dengan kiraan</button>}
       {revealed&&<><p role="status"><strong>Anggaran kamu: {Number(raw)} blok.</strong> {ANGGARAN_PRACTICE.reveal}</p><button type="button" className={primary} onClick={()=>{R(false);S(4)}}>Buka kad imbas</button></>}</section>}
