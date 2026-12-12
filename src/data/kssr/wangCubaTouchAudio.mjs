@@ -1,5 +1,10 @@
 // One displayed and spoken source for each pre-recorded Leda teaching cue.
 export const WANG_CUBA_SCRIPT=Object.freeze({
+ "target40": "Aina perlukan empat puluh sen. Pilih syiling satu demi satu. Untuk keluarkan syiling, sentuh syiling itu di dalam dulang.",
+ "targetTooMuch": "Jumlah melebihi empat puluh sen. Sentuh satu syiling di dalam dulang untuk mengeluarkannya.",
+ "total10": "Jumlah di dulang: sepuluh sen.",
+ "total30": "Jumlah di dulang: tiga puluh sen.",
+ "target40Done": "Cukup! Jumlah di dulang ialah empat puluh sen.",
  "sort": "Sentuh satu keping wang. Pilih tempatnya: duit syiling atau wang kertas.",
  "count": "Sentuh wang satu demi satu untuk pindahkannya ke dulang. Jika tersilap, sentuh wang di dulang untuk mengembalikannya.",
  "exchange": "Lihat wang asal. Sentuh wang yang boleh menggantikannya. Jumlahnya mesti sama. Jika tersilap, sentuh wang di dulang untuk mengembalikannya.",
@@ -23,6 +28,11 @@ export const WANG_CUBA_SCRIPT=Object.freeze({
  "done": "Syabas! Sekarang jawab soalan."
 });
 export const WANG_CUBA_AUDIO=Object.freeze({
+ "target40": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/dde1df157685d35119e3c107fe899e7a_speech_db3786e4.audio",
+ "targetTooMuch": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a9daf33ceb783951bbb2dbd5c198965a_speech_d9a6d0c8.audio",
+ "total10": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e03edc5246fce49f6e888a9026aa0b6d_speech_b83fc94d.audio",
+ "total30": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0ec00f13f462e02eb38dfd4ad9b3411c_speech_76fb8896.audio",
+ "target40Done": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a0e3e9ba92f2cbb3ce4207cacdaab103_speech_1fcda164.audio",
  "sort": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/dd931a2b2f84b6d4a13a5ea13f493a34_speech_021eb47f.audio",
  "count": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d2c86bd5d768286a3035c798bab34d99_speech_cf23019e.audio",
  "exchange": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b1bdcaee2249014b90bb94d68623df03_speech_3aa57d07.audio",

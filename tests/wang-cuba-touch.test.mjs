@@ -11,7 +11,7 @@ const field=value=>({type:"field",value});
 const assertCue=(spec,state)=>{const cue=wangTouchCue(spec,state);assert.ok(WANG_CUBA_SCRIPT[cue],cue);assert.match(WANG_CUBA_AUDIO[cue],/^https:\/\/media\.base44\.com\/files\/public\/6a3f271e41dc4ee0d0d5abdf\/.*\.audio$/);return cue};
 test("every one of the 17 hands-on prompts is solvable and has matching Leda instructions",()=>{
  assert.deepEqual(Object.keys(WANG_CUBA_AUDIO).sort(),Object.keys(WANG_CUBA_SCRIPT).sort());
- const matches={"tukar-wang":[[1,2],[1,2],[0]],selesaikan:[null,[0,1],null]};
+ const matches={"nilai-wang":[[0,1,2]],"tukar-wang":[[1,2],[1,2],[0]],selesaikan:[null,[0,1],null]};
  for(const m of WANG_MISSIONS){
   const specs=WANG_CUBA_TOUCH[m.id];
   assert.equal(specs.length,WANG_CUBA[m.id].length);
@@ -41,6 +41,24 @@ test("Kenali Wang asks pupils to transfer the same distinction to new denominati
  assert.deepEqual(question.choices,["A","B"]);
  assert.equal(question.answer,"B");
  assert.match(question.why,/wang kertas RM10.*duit syiling 10 sen/);
+});
+test("Nilai Wang chooses coins to make 40 sen, with cumulative Leda cues and a recoverable overshoot",()=>{
+ const spec=WANG_CUBA_TOUCH["nilai-wang"][0];
+ assert.deepEqual(spec.pieces,["20 sen","10 sen","10 sen","50 sen"]);
+ let s=newWangTouch();
+ assert.equal(assertCue(spec,s),"target40");
+ const play=(i,total,cue,done=false)=>{
+  s=stepWangTouch(spec,s,piece(i));
+  assert.equal(wangTouchTotal(spec,s),total);assert.equal(assertCue(spec,s),cue);assert.equal(s.done,done);
+ };
+ play(3,50,"targetTooMuch");play(3,0,"target40");
+ play(0,20,"total20");play(1,30,"total30");play(2,40,"target40Done",true);
+ for(const order of [[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]]){
+  let trial=newWangTouch();
+  for(const i of order){trial=stepWangTouch(spec,trial,piece(i));assertCue(spec,trial);}
+  assert.equal(trial.done,true);
+ }
+ s=newWangTouch();play(1,10,"total10");
 });
 test("wrong sort and ledger entries remain retryable without losing touched items",()=>{
  const sort=WANG_CUBA_TOUCH["kenali-wang"][2];

@@ -7,7 +7,7 @@ import {WangVoice,WangNarration} from "./WangNarration";
 import WangQuestion from "./WangQuestion";
 import WangVisual from "./WangVisual";
 import {WANG_BUTTON,WANG_PRIMARY} from "./wangButtons.mjs";
-import {WANG_CUBA_TOUCH,newWangTouch,stepWangTouch,wangTouchCue,WANG_LEDGER_FIELDS} from "@/data/kssr/wangCubaTouch.mjs";
+import {WANG_CUBA_TOUCH,newWangTouch,stepWangTouch,wangTouchCue,wangTouchTotal,WANG_LEDGER_FIELDS} from "@/data/kssr/wangCubaTouch.mjs";
 import {WANG_CUBA_SCRIPT,WANG_CUBA_AUDIO} from "@/data/kssr/wangCubaTouchAudio.mjs";
 
 const label={dapat:"Dapat",belanja:"Belanja",simpan:"Simpan"};
@@ -51,7 +51,7 @@ function MoveBoard({spec,state,dispatch,cue}){
   {spec.source?.length>0&&<WangVisual groups={[spec.source]} labels={[spec.kind==="exchange"?"Wang asal":"Dalam dompet"]}/>}
   <div className="grid gap-3 sm:grid-cols-2">
    <div className={well}><h3 className="mb-2 font-bold">{orig}</h3><PhotoLine spec={spec} indices={left} state={state} onPick={handle} cue={!state.done?cue:undefined}/></div>
-   <div className={well}><h3 className="mb-2 font-bold">{dest}</h3><PhotoLine spec={spec} indices={state.moved} state={state} onPick={handle}
+   <div className={well}><h3 className="mb-2 font-bold">{dest}</h3>{spec.kind==="target40"&&<p className="mb-2 font-bold">Jumlah di dulang: {wangTouchTotal(spec,state)} sen</p>}<PhotoLine spec={spec} indices={state.moved} state={state} onPick={handle}
     cue={state.notice==="wrongExchange"?cue:undefined}/></div>
   </div>
  </>;
@@ -72,7 +72,7 @@ export default function WangCuba({index,data,primaryText,onSuccess}){
  </div>;
  const Board=spec.kind==="sort"?SortBoard:spec.kind==="ledger"?LedgerBoard:MoveBoard;
  return <section aria-label="Latihan sentuh wang" className="mx-auto max-w-2xl space-y-3 text-center">
-  <h2 className="text-xl font-black">Cuba dengan wang</h2>
+  <h2 className="text-xl font-black">{spec.kind==="target40"?"Cukupkan 40 sen":"Cuba dengan wang"}</h2>
   {cue&&<WangNarration key={audioKey} slot={cue} clipUrl={clip} onStatus={status=>{
    if(status==="ended")setEnded(audioKey);else if(status==="playing")setEnded(null);
   }}/>}
@@ -80,8 +80,8 @@ export default function WangCuba({index,data,primaryText,onSuccess}){
   {enabled&&clip&&<button type="button" className={WANG_BUTTON} onClick={()=>setReplay(v=>v+1)}>Dengar semula</button>}
   <Board spec={spec} state={state} dispatch={dispatch} cue={glow}/>
   <p className="text-xs">Foto wang Malaysia: Bank Negara Malaysia</p>
-  {state.done&&<button type="button" className={WANG_PRIMARY} data-suku-next={glow} onClick={()=>setQuestion(true)}>
-   <Check size={18} aria-hidden="true"/>Jawab soalan<ArrowRight size={18} aria-hidden="true"/>
+  {state.done&&<button type="button" className={WANG_PRIMARY} data-suku-next={glow} onClick={()=>spec.kind==="target40"?onSuccess(data.answer):setQuestion(true)}>
+   <Check size={18} aria-hidden="true"/>{spec.kind==="target40"?primaryText:"Jawab soalan"}<ArrowRight size={18} aria-hidden="true"/>
   </button>}
  </section>;
 }

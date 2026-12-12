@@ -9,7 +9,7 @@ const match=(kind,target,pieces,source=[])=>({kind,target,pieces,source});
 const ledger=(field,entries={})=>({kind:"ledger",field,entries});
 export const WANG_CUBA_TOUCH=Object.freeze({
  "kenali-wang":[sort("20 sen"),sort("RM5"),sort("5 sen","RM5")],
- "nilai-wang":[move("count","20 sen","20 sen"),move("count","RM5","RM1"),move("count","50 sen","50 sen")],
+ "nilai-wang":[match("target40",40,["20 sen","10 sen","10 sen","50 sen"]),move("count","RM5","RM1"),move("count","50 sen","50 sen")],
  "tukar-wang":[
   match("exchange",20,["5 sen","10 sen","10 sen","50 sen"],["20 sen"]),
   match("exchange",1000,["RM1","RM5","RM5"],["RM10"]),
@@ -51,6 +51,11 @@ export function stepWangTouch(spec,state,action){
  return next;
 }
 export function wangTouchCue(spec,state){
+ if(spec.kind==="target40"){
+  if(state.notice==="wrongExchange")return "targetTooMuch";
+  if(state.done)return "target40Done";
+  return state.moved.length?"total"+wangTouchTotal(spec,state):"target40";
+ }
  if(state.notice)return state.notice;
  if(spec.kind==="count"&&state.moved.length){
   const sum=wangTouchTotal(spec,state);
