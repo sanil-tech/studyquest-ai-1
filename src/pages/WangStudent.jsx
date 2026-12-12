@@ -14,6 +14,7 @@ import {WANG_ANSWER_PLAN} from "@/data/kssr/wangAnswerCuePlan.mjs";
 import {WANG_TEROKA_CUES} from "@/data/kssr/wangCuePlan.mjs";
 import {WangVoice,WangNarration} from "@/components/wang/WangNarration";
 import WangQuestion from "@/components/wang/WangQuestion";
+import WangCuba from "@/components/wang/WangCuba";
 import WangReviewEnding from "@/components/wang/WangReviewEnding";
 import WangStory from "@/components/wang/WangStory";
 import WangMissionMap,{WangMapHero} from "@/components/wang/WangMissionMap";
@@ -106,7 +107,7 @@ function Journey({lesson,status,mode,enabled,nickname,run,onMap,onNext,startingS
    {error&&<p className="rounded-lg bg-amber-50 p-2" role="alert">{error}</p>}
    {!done&&stage===0&&<><WangStory lesson={lesson} name={nickname}/><WangNarration slot="opening" waitForArt/><div className="text-center"><button className={primary} disabled={busy} onClick={()=>go(1)}>Mulakan Pengembaraan</button></div></>}
    {!done&&stage===1&&<WangTeach frames={lesson.teach} onFinish={()=>go(2)}/>}
-   {!done&&stage===2&&<><p className="text-center">Latihan {cuba+1} / {practice.length}</p><WangQuestion key={"cuba-"+cuba} data={practice[cuba]} audioSlot={"cuba-"+cuba}
+   {!done&&stage===2&&<><p className="text-center">Latihan {cuba+1} / {practice.length}</p><WangCuba key={lesson.id+":"+cuba} index={cuba} data={practice[cuba]}
     primaryText={cuba===practice.length-1?"Pergi ke Ingat":"Latihan seterusnya"} onSuccess={()=>cuba===practice.length-1?go(3):cubaSet(cuba+1)}/></>}
    {!done&&stage===3&&<WangFlashcards cards={lesson.cards} onFinish={()=>go(4)}/>}
    {stage===4&&(!done||bonus)&&!bonusDone&&<><p className="text-center">{bonus?"Bonus":"Pengukuhan"} · Soalan {question+1} / {items.length}</p>

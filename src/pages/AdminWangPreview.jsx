@@ -9,6 +9,7 @@ import {previewMissionAward} from "@/lib/missionClosingFlow.mjs";
 import {WANG_MISSIONS,WANG_SOURCES,WANG_CUBA} from "@/data/kssr/wangTahun1.mjs";
 import {WangNarration,WangVoice} from "@/components/wang/WangNarration";
 import WangQuestion from "@/components/wang/WangQuestion";
+import WangCuba from "@/components/wang/WangCuba";
 import WangReviewEnding from "@/components/wang/WangReviewEnding";
 import WangStory from "@/components/wang/WangStory";
 import WangTeach from "@/components/wang/WangTeach";
@@ -59,7 +60,7 @@ export default function AdminWangPreview(){
  {stage===1&&<WangTeach frames={active.teach} onFinish={()=>go(2)}/>}
  {stage===2&&<>
   <p className="mb-2 text-center text-sm font-bold">Cuba · Latihan {cubaIndex+1} / {cuba.length}</p>
-  <WangQuestion key={cubaIndex} data={cuba[cubaIndex]} audioSlot={"cuba-"+cubaIndex} primaryText={cubaIndex===cuba.length-1?"Pergi ke Ingat":"Latihan seterusnya"}
+  <WangCuba key={active.id+":"+cubaIndex} index={cubaIndex} data={cuba[cubaIndex]} primaryText={cubaIndex===cuba.length-1?"Pergi ke Ingat":"Latihan seterusnya"}
     onSuccess={()=>cubaIndex===cuba.length-1?go(3):setCubaIndex(i=>i+1)}/>
  </>}
  {stage===3&&<WangFlashcards cards={active.cards} onFinish={()=>go(4)}/>}
