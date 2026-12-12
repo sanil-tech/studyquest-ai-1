@@ -7,7 +7,7 @@ import ReviewNarration,{ReviewNarrationSwitch} from "./ReviewNarration";
 import {ReviewNarrationContext} from "@/lib/reviewNarrationContext";
 import RambutanMissionOutcome from "./RambutanMissionOutcome";
 import {PracticeSoundSwitch,useDraftPracticeCelebration} from "./PracticeCelebration";
-import {RecallReveal,RambutanPairs} from "./RecallCard";
+import {PadananPilot} from "@/pages/AdminPadananPreview";
 import MissionStoryFrame from "./MissionStoryFrame";
 import SukuTrail from "./SukuTrail";
 import MathVisualDiagram from "./MathVisualDiagram";
@@ -33,8 +33,7 @@ function MobileVisual({visual}){
 function CompareJourney({lesson,title,onMap,onCoreComplete,onBonusComplete,onReviewComplete,onNext}){
  const kind="compare";
  const voice=React.useContext(ReviewNarrationContext);
- const [heardSlot,setHeardSlot]=useState(null);
- const [stage,setStage]=useState(0),[furthest,setFurthest]=useState(0),[sample,setSample]=useState(0),[choice,setChoice]=useState(""),[reveal,setReveal]=useState(false),[index,setIndex]=useState(0),[offer,setOffer]=useState(false),[done,setDone]=useState(false);
+ const [stage,setStage]=useState(0),[furthest,setFurthest]=useState(0),[choice,setChoice]=useState(""),[index,setIndex]=useState(0),[offer,setOffer]=useState(false),[done,setDone]=useState(false);
  const [reward,setReward]=useState(null);
  const [savedAnswers,setSavedAnswers]=useState([]);
  const [saving,setSaving]=useState(false),[saveError,setSaveError]=useState("");
@@ -57,39 +56,22 @@ function CompareJourney({lesson,title,onMap,onCoreComplete,onBonusComplete,onRev
  const [waitingAudio,setWaitingAudio]=useState(false);
  const blocks=Object.fromEntries((lesson?.blocks??[]).map(b=>[b.block_type,b.content]));
  const story=blocks.STORY_HOOK;
- if(!story||!blocks.CONCEPT_CPA||!blocks.WORKED_EXAMPLE)return <p role="alert">Modul asal tidak dapat dimuatkan.</p>;
- const concept=blocks.CONCEPT_CPA, example=blocks.WORKED_EXAMPLE;
+ if(!story)return <p role="alert">Modul asal tidak dapat dimuatkan.</p>;
  const q=practiceQuestions(kind)[index];
- const c=[concept.concrete,concept.pictorial,{...concept.abstract,title:"Banyak, sedikit atau sama banyak"},{
-  title:"Contoh padanan",explanation:example.correct_reasoning||example.problem_statement,visual:example.visual
- }][sample];
- const go=s=>{if(s===stage)return;setWaitingAudio(false);setStage(s);setFurthest(prev=>Math.max(prev,s));setChoice("");setReveal(false);};
- const tryStem="Bandingkan kumpulan 4 buah dengan kumpulan 7 buah. Kumpulan 4 buah …";
- const tryAnswer="lebih sedikit";
- const choices=["lebih sedikit","sama banyak","lebih banyak"];
- const flash={front:"Lihat dua baris buah. Ada buah yang tidak berpasangan?",back:<>Tiada buah berbaki. Kedua-dua kumpulan <strong>sama banyak</strong>.</>};
- const slot=done?null:stage===0?"misi":stage===1?"teroka-"+sample:stage===2?(choice?(choice===tryAnswer?"cuba-jawapan":"cuba-petunjuk"):"cuba"):stage===3?(reveal?"ingat-jawapan":"ingat"):offer?null:(choice?(choice===q.answer?"jawapan-":"petunjuk-"):"soalan-")+index;
+ const go=s=>{if(s===stage)return;setWaitingAudio(false);setStage(s);setFurthest(prev=>Math.max(prev,s));setChoice("");};
+ const slot=done?null:stage===0?"misi":stage!==4||offer?null:(choice?(choice===q.answer?"jawapan-":"petunjuk-"):"soalan-")+index;
  return <section aria-label={"Pengembaraan "+title} className="mx-auto w-full max-w-2xl min-w-0 space-y-4 text-teal-950">
   <h2 className="break-words text-2xl font-extrabold">{title}</h2>
   <SukuTrail stage={stage} furthest={furthest} complete={done||offer||index>=5} onGoTo={done||offer||index>=5?undefined:go}/>
   <NumberClosingRewardContext.Provider value={{reward:offer||done?reward:null,preview:!onCoreComplete,sound:celebration.sound,onNext}}>
-  <ReviewNarrationSwitch/><ReviewNarration slot={slot} waiting={waitingAudio} onPlayback={setHeardSlot}/>
+  <ReviewNarrationSwitch/><ReviewNarration slot={slot} waiting={waitingAudio}/>
   {done?<CompareFinish onMap={onMap}/>:<>
   {stage===0&&<div className={card}><MissionPersonalGreeting/>
    <MissionStoryFrame src={story.image_url} alt="Aina dan Adam membandingkan buah di kebun." />
    <h3 className="text-xl font-bold">Misi Suku Penyu</h3><p>{story.story_text}</p><p>{story.help_continuation}</p>
    <button type="button" className={button} onClick={()=>go(1)}>Mula pengembaraan</button>
   </div>}
-  {stage===1&&<div className={card}><p className="text-sm font-semibold">Contoh {sample+1} daripada 4</p>
-   <h3 className="text-xl font-bold">{c.title}</h3>
-   <MobileVisual visual={c.visual}/><p className="whitespace-pre-line">{c.explanation}</p>
-   <button type="button" className={button} data-suku-next={!voice?.enabled||!voice?.urls?.[slot]?"quiet":heardSlot===slot?"ready":undefined} onClick={()=>{setHeardSlot(null);if(sample===3)go(2);else setSample(i=>i+1);}}>{sample===3?"Cuba sendiri":"Contoh seterusnya"}</button></div>}
-  {stage===2&&<div className={card}><h3 className="text-xl font-bold">Cuba bersama Suku</h3><p>{tryStem}</p><MobileVisual visual={{type:"compare_groups",topLabel:"Kumpulan A",topCount:4,topItem:"rambutan",bottomLabel:"Kumpulan B",bottomCount:7,bottomItem:"rambutan",showPairing:false}}/>
-   <div className="mx-auto grid w-full max-w-md gap-2 sm:grid-cols-3" role="group" aria-label="Pilihan jawapan">{choices.map(c=><button type="button" className={neutral} aria-pressed={choice===c} disabled={choice===tryAnswer} key={c} onClick={()=>setChoice(c)}>{c}</button>)}</div>
-   {choice&&<p role="status">{choice===tryAnswer?"Betul! Kumpulan 7 ada tiga buah berbaki. Jadi kumpulan 4 lebih sedikit.":"Cuba padankan dua kumpulan itu satu dengan satu."}</p>}
-   {choice===tryAnswer&&<button type="button" className={button} onClick={()=>go(3)}>Buka kad imbas</button>}
-  </div>}
-  {stage===3&&<RecallReveal prompt={flash.front} answer={flash.back} revealed={reveal} onReveal={()=>setReveal(v=>!v)} onNext={()=>go(4)}><RambutanPairs revealed={reveal}/></RecallReveal>}
+  {stage>=1&&stage<=3&&<PadananPilot learningStage={stage} onLearningStageChange={go} soundEnabled={Boolean(voice?.enabled)}/>}
   {stage===4&&!done&&!offer&&<PracticeSoundSwitch celebration={celebration}/>}
   {stage===4&&(offer?<CompareFinish onMap={onMap} onBonus={()=>{setIndex(5);setChoice("");setOffer(false);}}/>:<div className={card}><p>{index<5?"Teras":"Pilihan"} · Soalan {index%5+1} daripada 5</p><h3 className="text-xl font-bold">{q.stem}</h3><MobileVisual visual={q.visual}/>
     <div className="mx-auto grid w-full max-w-md gap-2 sm:grid-cols-3" role="group" aria-label="Pilihan jawapan">{q.choices.map(c=><button type="button" className={neutral} key={c} aria-pressed={choice===c} disabled={choice===q.answer} onClick={()=>{if(choice===q.answer)return;setChoice(c);if(c===q.answer){setWaitingAudio(true);if(!celebration.reward(()=>setWaitingAudio(false)))setWaitingAudio(false);}}}>{c}</button>)}</div>

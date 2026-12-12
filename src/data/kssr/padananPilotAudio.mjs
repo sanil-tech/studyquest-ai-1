@@ -31,5 +31,11 @@ export const PADANAN_AUDIO = Object.freeze({
   "quiz-betul-sama": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/be8c2d4a6ee303e7eb38a6f1ea0d1df2_speech_774337d5.audio",
   "quiz-betul-atas": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/927bd46b5b8eb3a2f28ba4c7f8752400_speech_ecadaeda.audio",
   "quiz-betul-bawah": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/bff25861b8c723d98dc87e3e65d258fe_speech_cfee369e.audio",
-  "quiz-pilih-bonus": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/62313dbe025a00c37e5a1e1e2d3f8855_speech_70e1f805.audio"
+  "quiz-pilih-bonus": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/62313dbe025a00c37e5a1e1e2d3f8855_speech_70e1f805.audio",
+  "cuba-atas": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/eafeb09ba471576480dca88632096be4_speech_7e43a72b.audio",
+  "cuba-bawah": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/369b0bfbe6bc0897df4b34834363a623_speech_86adae37.audio",
+  "cuba-sendiri": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/254e26d6fb5ee89f9b25964b8b953097_speech_2b7cc0d8.audio",
+  "cuba-selesai-bawah": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1ce19bd2bae88f85fee301d75fc2bda0_speech_60a4b2b7.audio",
+  "cuba-selesai-sama": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/704e0c6406f099971fc9cd93bd4ab135_speech_9d4eb5fa.audio",
+  "cuba-selesai-atas": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a17ec169170bbe0e2f4acaba1760f8c0_speech_706fb067.audio"
 });

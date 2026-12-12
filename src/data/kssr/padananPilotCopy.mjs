@@ -30,5 +30,11 @@ export const PADANAN_COPY = Object.freeze({
   "quiz-betul-sama": "Betul! Setiap objek ada pasangan. Kedua-dua baris sama banyak.",
   "quiz-betul-atas": "Betul! Baris atas ada objek yang tiada pasangan. Jadi, baris atas lebih banyak dan baris bawah lebih sedikit.",
   "quiz-betul-bawah": "Betul! Baris bawah ada objek yang tiada pasangan. Jadi, baris bawah lebih banyak dan baris atas lebih sedikit.",
-  "quiz-pilih-bonus": "Syabas! Kamu sudah jawab lima soalan. Mahu cuba soalan bonus? Kamu juga boleh tamatkan misi sekarang."
+  "quiz-pilih-bonus": "Syabas! Kamu sudah jawab lima soalan. Mahu cuba soalan bonus? Kamu juga boleh tamatkan misi sekarang.",
+  "cuba-atas": "Sentuh satu rambutan di baris atas.",
+  "cuba-bawah": "Sekarang, sentuh satu rambutan di baris bawah.",
+  "cuba-sendiri": "Sekarang giliran kamu. Padankan rambutan satu demi satu. Lihat baris mana masih ada buah.",
+  "cuba-selesai-bawah": "Tiga rambutan di baris bawah tiada pasangan. Jadi, baris atas ada lebih sedikit rambutan.",
+  "cuba-selesai-sama": "Setiap rambutan ada pasangan. Tiada rambutan yang tinggal. Kedua-dua baris sama banyak.",
+  "cuba-selesai-atas": "Tiga rambutan di baris atas tiada pasangan. Jadi, baris atas ada lebih banyak rambutan."
 });

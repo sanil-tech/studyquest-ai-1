@@ -87,16 +87,23 @@ export default function AdminPadananPreview(){
   </div>;
 }
 
-export function PadananPilot({onRestart}){
-  const [stage,setStage]=useState(0),[enabled,setEnabled]=useState(true);
+export function PadananPilot({onRestart,learningStage,onLearningStageChange,soundEnabled}){
+  const [ownStage,setStage]=useState(0),[ownEnabled,setEnabled]=useState(true);
+  const embedded=Number.isInteger(learningStage);
+  const stage=embedded?learningStage:ownStage;
+  const enabled=embedded?soundEnabled:ownEnabled;
   const [demo,setDemo]=useState("main"),[demoBeat,setDemoBeat]=useState(0),[clock,setClock]=useState(0);
   const [openingReady,setOpeningReady]=useState(false);
   const [trial,setTrial]=useState(0),[pairs,setPairs]=useState(mulaPadanan),[hint,setHint]=useState(null),[helpVoice,setHelpVoice]=useState(false);
   const [recall,setRecall]=useState(0),[flipped,setFlipped]=useState(false);
   const [heard,setHeard]=useState(null);
   const [answer,setAnswer]=useState(null),[question,setQuestion]=useState(0),[quizPart,setQuizPart]=useState("core");
-  const audioRef=useRef(null), panel=useRef(null), previousStage=useRef(0);
+  const audioRef=useRef(null), panel=useRef(null), previousStage=useRef(stage);
   const model=PADANAN_LATIHAN[trial], ready=padananSelesai(pairs,model);
+  const independent=trial===PADANAN_LATIHAN.length-1;
+  const practiceCue=ready?(model.atas===model.bawah?"cuba-selesai-sama":model.atas>model.bawah?"cuba-selesai-atas":"cuba-selesai-bawah"):
+    helpVoice?(pairs.dipilih===null?"cuba-atas":"cuba-bawah"):
+    independent?"cuba-sendiri":pairs.dipilih!==null?"cuba-bawah":"cuba-atas";
   const flash=RECALL[recall];
   const quizSet=quizPart==="bonus"?PADANAN_BONUS:PADANAN_CORE;
   const quiz=quizSet[question];
@@ -104,12 +111,13 @@ export function PadananPilot({onRestart}){
   const questionCue="quiz-"+quiz.type;
   const nextQuestion=()=>{setAnswer(null);if(question<quizSet.length-1)setQuestion(i=>i+1);else if(quizPart==="bonus")go(5);else setQuizPart("offer");};
   const cue=stage===0?(openingReady?"mula":null):stage===1?(demo==="main"?DEMO_CUES[demoBeat]:demo==="tanya"?"tanya":"jelas"):
-    stage===2?(ready?(trial===0?"kurang":"sama"):helpVoice?"hint":trial===0?"cuba-a":"cuba-b"):
+    stage===2?practiceCue:
     stage===3?(flipped?"jawab-"+flash.key:"kad-"+flash.key):stage===4?(quizPart==="offer"?"quiz-pilih-bonus":correct?quiz.feedback:answer?"quiz-cuba":questionCue):"tamat";
   const voiceKey=stage+":"+quizPart+":"+question+":"+cue;
   const nextCue=!enabled?"quiet":heard===voiceKey?"ready":undefined;
   function go(n){
-    setHelpVoice(false);setHint(null);setStage(n);
+    setHelpVoice(false);setHint(null);
+    if(embedded)onLearningStageChange(n);else setStage(n);
   }
   useEffect(()=>{
     if(previousStage.current===stage)return;
@@ -129,7 +137,7 @@ export function PadananPilot({onRestart}){
   },[stage,demo,demoBeat,enabled]);
   const demoComplete=demo!=="main"?5:demoBeat<2?0:demoBeat===2?1:Math.min(5,1+Math.floor(clock*5));
   const demoHint=demo!=="main"?null:demoBeat===0?{baris:"atas",index:0}:demoBeat===1?{baris:"bawah",index:0}:{baris:"dua",index:Math.max(0,demoComplete-1)};
-  const nextVisualCue=hint||((pairs.pasangan.length===0&&!ready)?beriPetunjuk(pairs,model):null);
+  const nextVisualCue=hint||(!independent&&!ready?beriPetunjuk(pairs,model):null);
   function finishVoice(){
     setHeard(voiceKey);
     if(stage!==1||demo!=="main")return;
@@ -145,15 +153,15 @@ export function PadananPilot({onRestart}){
     setPairs(next);setHint(next.pesan?beriPetunjuk(next,model):null);setHelpVoice(Boolean(next.pesan));
   }
   return <section className="pd-lesson" aria-label="Banyak dan Sedikit">
-    <header className="pd-header"><div><p>Bab 1 · Jejak Nombor</p><h1>Banyak dan Sedikit</h1></div>
+    {!embedded&&<><header className="pd-header"><div><p>Bab 1 · Jejak Nombor</p><h1>Banyak dan Sedikit</h1></div>
       <button type="button" className="pd-sound" aria-label={enabled?"Senyapkan suara Suku":"Hidupkan suara Suku"} aria-pressed={enabled} onClick={()=>setEnabled(v=>!v)}>
         {enabled?<Volume2 aria-hidden="true"/>:<VolumeX aria-hidden="true"/>}
       </button>
     </header>
     <ol className="pd-trail" aria-label="Hentian misi">{STEP_NAMES.map((name,i)=><li key={name} aria-current={stage===i?"step":undefined} data-passed={stage>i}>
       <span aria-hidden="true">{stage>i?"✓":i+1}</span><span>{name}</span>
-    </li>)}</ol>
-    <NextCueContext.Provider value={nextCue}><section className="pd-card" ref={panel} tabIndex={-1} aria-label={STEP_NAMES[stage]||"Misi selesai"}>
+    </li>)}</ol></>}
+    <NextCueContext.Provider value={nextCue}><section className={embedded?"pd-card pd-embedded": "pd-card"} ref={panel} tabIndex={-1} aria-label={STEP_NAMES[stage]||"Misi selesai"}>
       {cue&&<Voice key={stage===4?quizPart+"-"+question+"-"+cue:cue} cue={cue} enabled={enabled} audioRef={audioRef}
         onClock={(t,d)=>{if(cue==="demo-sambung"&&Number.isFinite(d)&&d>0)setClock(t/d);}}
         onStart={()=>setHeard(null)} onEnd={finishVoice}/>}
@@ -171,13 +179,12 @@ export function PadananPilot({onRestart}){
         {demo==="jelas"&&<Next onClick={()=>go(2)}>Cuba sendiri</Next>}
       </>}
       {stage===2&&<>
-        <h2>Cuba bersama Suku · {trial+1}/2</h2>
-        <p>{ready?(trial===0?"Tiga buah di bawah tiada pasangan. Baris atas lebih sedikit.":"Semua buah ada pasangan. Sama banyak!"):
-          pairs.dipilih===null?"Sentuh satu rambutan di baris atas.":"Sekarang sentuh satu rambutan di baris bawah."}</p>
+        <h2>{independent?"Cuba sendiri":"Cuba bersama Suku"} · {trial+1}/{PADANAN_LATIHAN.length}</h2>
+        <p>{COPY[practiceCue]}</p>
         <Board model={model} pairs={pairs.pasangan} pick={pairs.dipilih} onPick={select} highlight={nextVisualCue} showLeft={ready} labels={["Baris atas","Baris bawah"]}/>
         <div className="pd-feedback" role="status">{pairs.pesan?"Mula dengan rambutan di baris atas.":pairs.pasangan.length>0?pairs.pasangan.length+" pasangan":""}</div>
         {!ready&&<button type="button" className="pd-action pd-alt" onClick={()=>{setHint(beriPetunjuk(pairs,model));setHelpVoice(true);}}><HelpCircle size={20} aria-hidden="true"/> Bantu saya</button>}
-        {ready&&<Next onClick={()=>{if(trial===0){setTrial(1);setPairs(mulaPadanan());setHint(null);setHelpVoice(false);}else go(3);}}>{trial===0?"Cuba lagi":"Kad Ingat"}</Next>}
+        {ready&&<Next onClick={()=>{if(!independent){setTrial(i=>i+1);setPairs(mulaPadanan());setHint(null);setHelpVoice(false);}else go(3);}}>{independent?"Kad Ingat":trial===0?"Cuba lagi":"Cuba sendiri"}</Next>}
       </>}
       {stage===3&&<>
         <h2>Kad Ingat · {recall+1}/3</h2>

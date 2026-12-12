@@ -1,4 +1,4 @@
-export const PADANAN_LATIHAN = Object.freeze([{atas:4,bawah:7},{atas:4,bawah:4}]);
+export const PADANAN_LATIHAN = Object.freeze([{atas:4,bawah:7},{atas:4,bawah:4},{atas:6,bawah:3}]);
 export const PADANAN_JARAK = Object.freeze({atas:4,bawah:4});
 export const mulaPadanan = () => ({dipilih:null,pasangan:[],pesan:null});
 export const padananSelesai = (state,{atas,bawah}) => state.pasangan.length===Math.min(atas,bawah);
