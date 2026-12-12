@@ -948,6 +948,22 @@ export default function AdminContentStudio() {
         throw new Error(saveData?.error || "Gagal menyimpan versi pelajaran ke pangkalan data.");
       }
 
+      if (useSukuStudio) {
+        const version = saveData.lesson_version_id;
+        const [rows, bank] = await Promise.all([
+          base44.entities.LessonBlock.filter({lesson_version_id:version}),
+          base44.entities.QuestionBank.filter({lesson_version_id:version}),
+        ]);
+        const storedAudio = rows.find(b => b.block_type === "STORY_HOOK")?.payload?.suku_journey?.clips || {};
+        const questions = enrichedLesson.blocks.find(b => b.block_type === "KNOWLEDGE_CHECK")?.content?.questions || [];
+        if (rows.length !== 8 || bank.length !== 10 || questions.length !== 10 ||
+          !Object.entries(sukuStudio.clips).every(([k,url]) => storedAudio[k] === url) ||
+          !questions.every(q => bank.some(row => row.question === q.stem &&
+            row.correct_answer === String.fromCharCode(65 + q.correct_index) &&
+            row.options_json === JSON.stringify(q.options)))) {
+          throw new Error("Penerbitan ditahan: salinan draf, soalan atau audio tidak sepadan.");
+        }
+      }
       const pubRes = await base44.functions.invoke("publishLessonVersion", {
         lesson_version_id: saveData.lesson_version_id,
         force_publish: true
