@@ -15,9 +15,16 @@ function make({target=lesson}={}) {
  let handler, writes=0, rows=[];
  const collection=()=>{
    const values=[];
-   return {filter:async q=>values.filter(row=>Object.keys(q).every(k=>q[k]===row[k])),
+   const matches=(row,query)=>Object.keys(query).every(key=>query[key]===row[key]);
+   return {filter:async query=>values.filter(row=>matches(row,query)),
+     get:async id=>values.find(row=>row.id===id),
      create:async row=>{const saved={id:String(values.length),...row};values.push(saved);return saved},
-     update:async (id,patch)=>Object.assign(values.find(r=>r.id===id),patch)};
+     update:async (id,patch)=>Object.assign(values.find(row=>row.id===id),patch),
+     updateMany:async (query,{$inc})=>{
+       const found=values.filter(row=>matches(row,query));
+       for(const row of found)for(const [key,delta] of Object.entries($inc))row[key]+=delta;
+       return {success:true,updated:found.length};
+     }};
  };
  const db={Wallet:collection(),Progress:collection(),CoinTransaction:collection(),
   User:{get:async id=>({id,app_role:"student",school_year:"Tahun 1",is_child_account:true,status:"active"})},
@@ -57,6 +64,21 @@ test("core and bonus settle once and persist to the correct pupil",async()=>{
  assert.equal((await t.db.Wallet.filter(query))[0].balance,10);
  assert.equal((await t.db.Progress.filter(query))[0].total_xp,15);
  assert.equal((await t.db.CoinTransaction.filter(query)).length,2);
+});
+test("core and bonus add coins to an existing wallet without losing its balance",async()=>{
+ const t=make(), query={student_id:"pupil-a"};
+ const original=await t.db.Wallet.create({...query,balance:11});
+ const other=await t.db.Wallet.create({student_id:"pupil-b",balance:7});
+ const core=await (await t.call("complete","pupil-a",{answers})).json();
+ assert.deepEqual(core.reward,{status:"awarded",xp:15,coins:5});
+ assert.equal(core.celebration.coinsBefore,11);
+ assert.equal(core.celebration.coinsAfter,16);
+ const round=await (await t.call("bonus","pupil-a",{answers:bonus})).json();
+ assert.deepEqual(round.reward,{status:"awarded",xp:0,coins:5});
+ assert.equal(round.celebration.coinsAfter,21);
+ assert.equal((await t.db.Wallet.get(original.id)).balance,21);
+ assert.equal((await t.db.Wallet.get(other.id)).balance,7);
+ assert.equal((await t.db.Wallet.filter(query)).length,1);
 });
 test("incomplete or wrong core, invalid session and other same-SP lesson are rejected",async()=>{
  const t=make();
