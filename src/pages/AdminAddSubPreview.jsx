@@ -1,3 +1,4 @@
+import AddSubTouchPractice from "@/components/AddSubTouchPractice.jsx";
 import SukuVoiceToggle from "@/components/lesson/SukuVoiceToggle";
 import {getAddSubDemoVoice} from "@/data/kssr/tambahTolakDemoLedaAssets.mjs";
 import StudyQuestLedaNotePlayer from "@/components/StudyQuestLedaNotePlayer.jsx";
@@ -12,7 +13,7 @@ import {missionClosingGate,previewMissionAward} from "@/lib/missionClosingFlow.m
 import {sukuGreeting,sukuMissionChallenge} from "@/lib/sukuMissionCopy.mjs";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronDown, ClipboardList } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronDown, ClipboardList, Volume2 } from "lucide-react";
 import { ADD_SUB_CHAPTER, ADD_SUB_PROJECTS, ADD_SUB_SOURCES, ADD_SUB_STOPS } from "@/data/kssr/tambahTolakTahun1.mjs";
 import StudyQuestTeachingCount,{TeachingToken} from "@/components/StudyQuestTeachingCount.jsx";
 import {countNarration} from "@/data/kssr/tambahTolakLedaCueAssets.mjs";
@@ -256,6 +257,7 @@ function AddSubPreviewContent({student}) {
   const art=ADD_SUB_STORY_MEDIA[topic.id];
   const transfer=ADD_SUB_TRANSFER[topic.id];
   const memoryCards=ADD_SUB_MEMORY_CARDS[topic.id];
+  const [touchDone,setTouchDone]=useState(false);
   const [stage,setStage]=useState(()=>{
     if(review)return 0;
     if(live)return student.completed&&!saved?.bonus?4:saved?.stage??0;
@@ -321,7 +323,7 @@ function AddSubPreviewContent({student}) {
   function start(id) {
     resetCelebration();
     setReward(null);
-    setStage(0);setExample(0);setCard(0);setFlip(false);setQuiz(0);setCorrect(false);setBonus(false);setComplete(false);setAudioMessage("");
+    setTouchDone(false);setStage(0);setExample(0);setCard(0);setFlip(false);setQuiz(0);setCorrect(false);setBonus(false);setComplete(false);setAudioMessage("");
     setCubaCorrect(false);setFurthest(testFlow?0:4);
     setParams(testFlow?{misi:id,"ujian-murid":"1"}:{misi:id},{replace:true});
   }
@@ -338,6 +340,7 @@ function AddSubPreviewContent({student}) {
     resetCelebration();
     setReward(null);
     setAnswers([]);setPicked("");setSaveError("");
+    if(next===2)setTouchDone(false);
     setStage(next);setExample(0);setCard(0);setFlip(false);setQuiz(0);setCorrect(false);setBonus(false);setComplete(false);setAudioMessage("");
   }
   useEffect(()=>{
@@ -500,7 +503,8 @@ function AddSubPreviewContent({student}) {
             <div className="mt-3 flex gap-2"><button type="button" className={btn} disabled={example===0} onClick={()=>setExample(n=>n-1)}>Kad sebelumnya</button>
               <button type="button" className={strong} onClick={()=>example+1<topic.worked.length?setExample(n=>n+1):go(2,true)}>{example+1<topic.worked.length?"Kad seterusnya":"Pergi ke Cuba"}</button></div>
           </div>}
-          {stage===2&&<Question key={topic.id+"-practice"} question={topic.practice} pupil={testFlow} topicId={topic.id} narrationSlot="cuba" autoLeda={autoLeda} onCorrect={()=>setCubaCorrect(true)}
+          {stage===2&&!touchDone&&<AddSubTouchPractice key={topic.id+"-touch"} mission={topic.id} voice={autoLeda} onFinish={()=>setTouchDone(true)}/>}
+          {stage===2&&touchDone&&<Question key={topic.id+"-practice"} question={topic.practice} pupil={testFlow} topicId={topic.id} narrationSlot="cuba" autoLeda={autoLeda} onCorrect={()=>setCubaCorrect(true)}
             showAfterCorrect={practiceDemo?<AddSubDemonstration autoStart={testFlow} cueKey={topic.id+":cuba"} pupil={testFlow} steps={practiceDemo} clipForStep={step=>countNarration(topic.id+":cuba:"+step,getAddSubDemoVoice(topic.id,"cuba",step))} audioEnabled={autoLeda} listenOnOpen bundleIcon={topic.practice.proof?.show?.icon}/>:null}/>}
           {stage===3&&<StudyQuestMemoryCard card={memory} count={memoryCards.length} index={card} flipped={flip} requireAnswer={testFlow}
             onFlip={()=>{if(flip)window.speechSynthesis?.cancel();else if(memoryAudio&&!noteLedaClip(topic.id,"ingat-"+(card+1)+"-jawapan"))readNote(memory.back,setAudioMessage);setFlip(!flip);}}
@@ -554,7 +558,7 @@ function AddSubPreviewContent({student}) {
            {live?student.renderReward?.(coreAward,autoLeda&&(!ledaClip||closingVoiceStatus==="ended")):
              <SubtopicRewardNotice preview pace="adventure" reward={coreAward} audioEnabled={autoLeda&&(!ledaClip||closingVoiceStatus==="ended")}/>}
           </MissionCelebrationDialog>
-          {(stage===0||stage===2)&&<button type="button" className={strong} disabled={testFlow&&stage===2&&!cubaCorrect} onClick={()=>go(stage+1,true)}>{stage===0?"Jom Teroka":"Pergi ke Ingat"} <ArrowRight aria-hidden="true" className="size-4"/></button>}
+          {(stage===0||stage===2)&&<button type="button" className={strong} disabled={stage===2&&(!touchDone||testFlow&&!cubaCorrect)} onClick={()=>go(stage+1,true)}>{stage===0?"Jom Teroka":"Pergi ke Ingat"} <ArrowRight aria-hidden="true" className="size-4"/></button>}
           {!testFlow&&<details className="rounded-2xl border border-[#DCEEDE] px-3 py-2 text-sm">
             <summary className="flex min-h-10 cursor-pointer items-center gap-2 font-bold"><ClipboardList aria-hidden="true" className="size-4"/> Catatan semakan guru <ChevronDown aria-hidden="true" className="ml-auto size-4"/></summary>
             <div className="space-y-2 pb-2">

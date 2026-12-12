@@ -59,8 +59,8 @@ export function addSubTouchSequence({type,a,b,n}){
   case "remove":return repeat("remove",b);
   case "carry":case "place-add":return [...repeat("sa-add",sa+sb),...(sa+sb>=10?["make-ten"]:[]),...repeat("ten-add",ta+tb)];
   case "borrow":case "place-sub":return [...(sa<sb?["open-ten"]:[]),...repeat("sa-sub",sb),...repeat("ten-sub",tb)];
-  case "story":return ["plus"];
-  case "story-sub":return ["minus"];
+  case "story":return ["plus",...repeat("group-a",a),...repeat("group-b",b)];
+  case "story-sub":return ["minus",...repeat("remove",b)];
   case "groups":return repeat("group-add",a);
   case "take-groups":return repeat("group-sub",n);
   default:return [];
@@ -79,7 +79,7 @@ export function addSubTouchCue(model,key){
 export function addSubTouchResult({type,a,b,n}){
  if(type==="groups")return a*b;
  if(type==="take-groups")return a-b*n;
- if(type==="story")return "+";
- if(type==="story-sub")return "−";
+ if(type==="story")return a+b;
+ if(type==="story-sub")return a-b;
  return ["back","remove","place-sub","borrow"].includes(type)?a-b:a+b;
 }

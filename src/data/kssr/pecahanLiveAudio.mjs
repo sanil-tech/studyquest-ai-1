@@ -165,5 +165,16 @@ export const PECAHAN_LIVE_AUDIO=Object.freeze({
   "dua-tiga-perempat--bonus-5": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/4ab3a0cf1197bc5951f6d7f7c94ea178_dua-tiga-perempat--bonus-5.wav",
   "dua-tiga-perempat--bonus-5-betul": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/14ec4426ba6a59965f1f699f3f28ab4f_dua-tiga-perempat--bonus-5-betul.wav",
   "dua-tiga-perempat--bonus-5-petunjuk": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/ba8f738f5653eddbea7f11f6a5623dc9_dua-tiga-perempat--bonus-5-petunjuk.wav",
-  "dua-tiga-perempat--closing": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/e4417cf74fe53e5bcd018eac2702d299_dua-tiga-perempat--closing.wav"
+  "dua-tiga-perempat--closing": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/e4417cf74fe53e5bcd018eac2702d299_dua-tiga-perempat--closing.wav",
+  "satu-perdua--cuba-half-compare": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c0ee842d8e44978e37693ba3f3371049_speech_36fdee83.audio",
+  "satu-perdua--cuba-half-compare-retry": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/44c971c5022ed08d3f548a5d5fcb8446_speech_ae41b805.audio",
+  "satu-perdua--cuba-half-compare-correct": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8bfe33b21025a0f03750a399b0f38fae_speech_04ab0e21.audio",
+  "satu-perdua--cuba-half-transfer": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ee4baa80db67779348d79fe0ea51dbdc_speech_575bce22.audio",
+  "satu-perdua--cuba-half-transfer-correct": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f32d267fe47fa7c6b2e18656c5952c0b_speech_981f4412.audio",
+  "satu-perempat--cuba-quarter-transfer": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f73c5050c636d5c232b078d811ea2eb0_speech_a7f7e616.audio",
+  "satu-perempat--cuba-quarter-transfer-correct": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c7274dd723c521362f60c85960e12ef3_speech_d065d64e.audio",
+  "dua-tiga-perempat--cuba-quarter-pair-transfer": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fd3fd39dd17b96685d35b0f24316f69f_speech_cac999d3.audio",
+  "dua-tiga-perempat--cuba-quarter-pair-transfer-correct": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6643cfecf16a105bcb85e101e1237cce_speech_3feca7c0.audio",
+  "dua-tiga-perempat--cuba-quarter-three-transfer": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/410f10312bdb9edab55d6aa916244f4e_speech_a2d9450a.audio",
+  "dua-tiga-perempat--cuba-quarter-three-transfer-correct": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d488f7c4ca22e84c99eeedd9ce8bb1a0_speech_5d029606.audio"
 });
