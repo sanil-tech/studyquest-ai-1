@@ -17,6 +17,6 @@ export function wangQuestionPresentation(mission,slot,choices){
 }
 
 export function wangStationeryPanel(mission,slot,choice){
- if(mission!=="dapat-dan-catat-wang"||slot!=="cuba-3")return null;
+ if(mission!=="dapat-dan-catat-wang"||slot!=="cuba-4")return null;
  return choice==="Pensel"?0:choice==="Pelekat"?1:null;
 }
