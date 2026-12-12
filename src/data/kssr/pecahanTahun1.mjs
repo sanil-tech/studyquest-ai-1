@@ -94,7 +94,8 @@ export const FRAC_CHAPTER=[
  teach:[
   learn("Bahagi menjadi empat",
    step("Mula dengan satu kuih seri muka berbentuk petak.",food("kuih",square())),
-   step("Potong di tengah, kemudian potong melintang. Sekarang ada empat bahagian sama besar.",food("kuih",square(4))),
+   step("Potong tegak di tengah. Kini ada dua bahagian sama besar.",food("kuih",square(2,[],"vertical"))),
+   step("Potong melintang di tengah. Kini ada empat bahagian sama besar.",food("kuih",square(4))),
    step("Lihat satu bahagian. Satu daripada empat bahagian sama besar ialah satu perempat.",food("kuih",square(4,[0])))),
   learn("Suku boleh kelihatan berbeza",
    step("Kad pertama dibahagi kepada empat jalur sama besar.",square(4,[3],"vertical")),
@@ -103,6 +104,10 @@ export const FRAC_CHAPTER=[
   learn("Empat bahagian jadi satu bentuk penuh",
    step("Lihat satu bahagian berwarna: ini satu perempat.",round(4,[2])),
    step("Cantum keempat-empat bahagian. Kita dapat satu bulatan penuh.",round(4,[0,1,2,3]))),
+  learn("Empat bahagian belum tentu sama besar",
+   step("Lihat Kad A dan Kad B. Setiap kad ada empat bahagian.",shape("strip",4,[],"vertical",true),strip(4)),
+   step("Kad A: bahagian berwarna lebih kecil. Empat bahagiannya tidak sama besar. Bahagian berwarna bukan satu perempat.",shape("strip",4,[0],"vertical",true),strip(4)),
+   step("Kad B: empat bahagiannya sama besar. Satu bahagian berwarna ialah satu perempat.",shape("strip",4,[],"vertical",true),strip(4,[0]))),
  ],
  practice:{prompt:"Sentuh satu bahagian pada kad bulat untuk menunjukkan satu perempat.",board:round(4),target:1,fraction:"1/4",hint:"Sentuh satu daripada empat bahagian sama besar.",explain:"Ada empat bahagian sama besar. Kamu sentuh satu. Itulah satu perempat, atau suku."},
  cards:[
@@ -260,7 +265,7 @@ export const FRAC_ARCHIVED_ACTIVITIES=[
 ];
 export const CORE_FRAC_CHAPTER=FRAC_CHAPTER.filter(l=>!l.optional);
 export const figureTitle=(v)=>{
- if(v.unequal)return "Dua bahagian tidak sama besar; satu bahagian berwarna.";
+ if(v.unequal)return (v.n===4?"Empat":"Dua")+" bahagian tidak sama besar; "+(v.paint.length?v.paint.length+" bahagian berwarna.":"tiada bahagian berwarna.");
  if(v.n===1)return "Satu bentuk penuh.";
  return v.n+" bahagian sama besar; "+v.paint.length+" bahagian berwarna.";
 };

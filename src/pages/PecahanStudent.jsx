@@ -46,7 +46,10 @@ export function parts(v){
  const box=(x1,y1,x2,y2)=>({d:"M "+x1+","+y1+" H "+x2+" V "+y2+" H "+x1+" Z",x:(x1+x2)/2,y:(y1+y2)/2});
  const polygon=(p)=>({d:"M "+p.map(k=>k.join(",")).join(" L ")+" Z",x:p.reduce((s,k)=>s+k[0],0)/p.length,y:p.reduce((s,k)=>s+k[1],0)/p.length});
  if(v.n===1)return [box(l,t,r,b)];
- if(v.unequal){const h=l+.29*(r-l);return [box(l,t,h,b),box(h,t,r,b)];}
+ if(v.unequal){
+  const edges=v.n===4?[0,.17,.5,.71,1]:[0,.29,1];
+  return edges.slice(1).map((end,i)=>box(l+edges[i]*(r-l),t,l+end*(r-l),b));
+ }
  if(v.cut==="diagonal"){
   return v.n===2?[polygon([[l,t],[r,t],[r,b]]),polygon([[l,t],[r,b],[l,b]])]:
    [polygon([[l,t],[r,t],[c,y]]),polygon([[r,t],[r,b],[c,y]]),polygon([[r,b],[l,b],[c,y]]),polygon([[l,b],[l,t],[c,y]])];
@@ -77,10 +80,11 @@ function ToastDiagram({model,story=false,showFractionLabels=true}){
  </div>;
 }
 function KuihDiagram({model}){
- const cut=model.n===4;
- return <div className="fp-kuih" role="img" aria-label={cut?"Empat potongan kuih petak sama besar."+(model.paint.length?" Satu bahagian ditandakan.":""):"Satu kuih petak yang belum dibahagi."}>
-  <div className={"fp-kuih-grid"+(cut?" fp-kuih-cut":"")} aria-hidden="true">
-    {Array.from({length:cut?4:1},(_,i)=><span key={i} className={model.paint.includes(i)?"fp-kuih-selected":undefined}/>)}
+ const count=model.n===2||model.n===4?model.n:1;
+ const alt=count===1?"Satu kuih petak yang belum dibahagi.":(count===2?"Dua":"Empat")+" potongan kuih petak sama besar."+(model.paint.length?" Satu bahagian ditandakan.":"");
+ return <div className="fp-kuih" role="img" aria-label={alt} data-kuih-pieces={count}>
+  <div className={"fp-kuih-grid"+(count>1?" fp-kuih-cut":"")+(count===2?" fp-kuih-half":"")} aria-hidden="true">
+    {Array.from({length:count},(_,i)=><span key={i} className={model.paint.includes(i)?"fp-kuih-selected":undefined}/>)}
   </div>
  </div>;
 }
