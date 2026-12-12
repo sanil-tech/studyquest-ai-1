@@ -20,7 +20,7 @@ export function islandMissionStops(lessons, chapter) {
 
 export function islandMissionAction(subjectId, topicId, lessonId, status, chapter) {
   const done = status === "completed", resume = status === "in_progress";
-  const unknown = status === "unknown" || status === "loading";
+  const unknown = status == null || status === "unknown" || status === "loading";
   return {
     state: done ? "done" : resume ? "resume" : unknown ? "unknown" : "new",
     label: done ? "Selesai" : resume ? "Sedang belajar" : unknown ? "Status belum tersedia" : "Belum mula",
