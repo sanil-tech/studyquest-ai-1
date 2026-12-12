@@ -145,7 +145,7 @@ function WangLessons({studentId,child,nickname}){
  const lesson=WANG_MISSIONS.find(x=>x.id===params.get("misi"));
  const status=lesson?statuses?.[lesson.id]:null;
  const inferredMode=status?.completed?(params.get("mod")==="bonus"&&!status.bonusClaimed?"bonus":"ulang"):"";
- const mode=startedMode?.mission===lesson?.id?startedMode.mode:inferredMode;
+ const mode=lesson&&startedMode?.mission===lesson.id?startedMode.mode:inferredMode;
  const select=(id,mod)=>{setStartedMode(id?{mission:id,mode:statuses?.[id]?.completed?(mod==="bonus"?"bonus":"ulang"):""}:null);setParams(id?{misi:id,...(mod?{mod}:{})}:{});window.scrollTo(0,0);};
  const next=lesson?WANG_MISSIONS[WANG_MISSIONS.indexOf(lesson)+1]:undefined;
  return <main className="mx-auto max-w-4xl space-y-4 p-3 text-emerald-950" lang="ms-MY">
