@@ -4,6 +4,9 @@ import React,{createContext,useCallback,useContext,useEffect,useId,useMemo,useRe
 import {Link,useSearchParams} from "react-router-dom";
 import {ArrowLeft,ArrowRight,Compass,Flag} from "lucide-react";
 import {FRAC_CHAPTER,FRAC_STOPS,figureTitle,fracNames,lessonLocation,sceneReading,square} from "@/data/kssr/pecahanTahun1.mjs";
+import {PECAHAN_CUBA_KENDIRI,togglePecahanPart} from "@/data/kssr/pecahanCuba.mjs";
+import {sukuActionCue} from "@/lib/sukuActionCue.mjs";
+import "@/components/lesson/suku-next-cue.css";
 import {PECAHAN_LIVE_AUDIO} from "@/data/kssr/pecahanLiveAudio.mjs";
 import {useStudentData} from "@/hooks/useStudentData";
 import {getStudentEducationLevel} from "@/lib/childUtils";
@@ -178,7 +181,7 @@ function FractionText({value}){
 }
 function ChoiceLabel({value}){return fracNames[value]?<FractionText value={value}/>:value;}
 const PecahanVoice=createContext({enabled:false,get:()=>""});
-function StageNarration({slot,story=false,onEnded,fallback}){
+function StageNarration({slot,story=false,onEnded,fallback,onStatus,replay=false}){
  const {enabled,get}=useContext(PecahanVoice), url=get(slot);
  const audio=useRef(null), [blocked,setBlocked]=useState(false);
  useEffect(()=>{
@@ -192,8 +195,8 @@ function StageNarration({slot,story=false,onEnded,fallback}){
   return ()=>{window.clearTimeout(watchdog);stop();};
  },[url,enabled,story,slot]);
  if(!url||!enabled)return fallback??null;
- return <><audio key={url} ref={audio} src={url} preload="auto" onError={()=>setBlocked(true)} onPlaying={()=>setBlocked(false)} onEnded={onEnded?()=>{onEnded();setBlocked(true);}:undefined}/>
-  {blocked&&<div className="fp-actions"><button type="button" className={button} onClick={()=>audio.current?.play().then(()=>setBlocked(false)).catch(()=>{})}>Dengar suara Suku</button>{fallback}</div>}
+ return <><audio key={url} ref={audio} src={url} preload="auto" onError={()=>setBlocked(true)} onPlaying={()=>{setBlocked(false);onStatus?.("playing");}} onEnded={()=>{onStatus?.("ended");if(onEnded){onEnded();setBlocked(true);}}}/>
+  {(blocked||replay)&&<div className="fp-actions"><button type="button" className={button} onClick={()=>{const node=audio.current;if(!node)return;if(replay)node.currentTime=0;node.play().then(()=>setBlocked(false)).catch(()=>setBlocked(true));}}>{blocked?"Dengar suara Suku":"Dengar semula"}</button>{blocked&&fallback}</div>}
  </>;
 }
 function Demonstration({item,previewTitle="Lihat cara membahagi",autoStart=false,onFinished,cardIndex}){
@@ -209,27 +212,57 @@ function Demonstration({item,previewTitle="Lihat cara membahagi",autoStart=false
   }}
     demoTitle={item.shading?"Lihat cara melorek":previewTitle} autoStart={autoStart} onFinished={onFinished}/>;
 }
-function Practice({model,onNext}){
+function Practice({lesson,onNext}){
+ const model=lesson.practice, independent=PECAHAN_CUBA_KENDIRI[lesson.id]??[];
  const [picked,set]=useState([]),[phase,setPhase]=useState(0),[demo,setDemo]=useState(false);
- const first=Boolean(model.startTarget)&&phase===0;
- const target=first?model.startTarget:model.target, success=picked.length===target;
- const explain=first?model.startExplain:model.explain;
- const toggle=i=>{set(p=>p.includes(i)?p.filter(x=>x!==i):[...p,i]);setDemo(false);};
- const count=picked.length;
+ const [choice,setChoice]=useState(null),[heard,setHeard]=useState(null);
+ const {enabled,get}=useContext(PecahanVoice);
+ const guidedCount=model.startTarget?2:1, first=Boolean(model.startTarget)&&phase===0;
+ const fresh=independent[phase-guidedCount], contrast=fresh?.kind==="compare";
+ const board=fresh?.board??model.board, target=fresh?.target??(first?model.startTarget:model.target);
+ const count=picked.length, excess=!contrast&&count>target;
+ const success=contrast?choice===fresh.answer:count===target;
+ const explanation=first?model.startExplain:model.explain;
+ const prompt=fresh?.prompt.text??(first?model.startPrompt:model.prompt);
+ const retry=contrast&&choice!==null&&!success;
+ const over="Terlalu banyak. Sentuh satu bahagian berwarna untuk buang warna.";
+ const feedback=success?(fresh?.correct.text??("Betul! "+explanation)):retry?fresh.retry.text:excess?over:null;
+ const slot=success?(fresh?.correct.slot??(first?"cuba-awal-betul":"cuba-betul")):retry?fresh.retry.slot:
+  excess?"cuba-kurang":fresh?.prompt.slot??(first?"cuba-awal":"cuba");
+ const cue=sukuActionCue({key:slot,endedKey:heard,enabled,hasAudio:Boolean(get(slot))});
+ const nextCard=fresh?independent[phase-guidedCount+1]:independent[0];
+ const hasNext=first||Boolean(nextCard);
+ function advance(){
+  if(!hasNext){onNext();return;}
+  // Preserve the two coloured parts only for a deliberate add-one sequence.
+  if(!first&&!nextCard?.retain)set([]);
+  setDemo(false);setChoice(null);setHeard(null);setPhase(phase+1);
+ }
+ const nextText=first||nextCard?.retain?"Cuba tambah satu lagi":hasNext?"Cuba contoh baharu":"Pergi ke Ingat";
  return <>
-  <h2>Cuba sendiri</h2><VoiceText>{first?model.startPrompt:model.prompt}</VoiceText>
-  {!demo&&<StageNarration slot={success?(first?"cuba-awal-betul":"cuba-betul"):count>target?"cuba-kurang":first?"cuba-awal":"cuba"}/>}
-  <p className="fp-touch-hint">Sentuh lagi pada bahagian yang sama untuk buang warna.</p>
-  <div className="fp-lorek"><Figure model={{...model.board,paint:picked}} onPick={toggle}/></div>
-  <p role="status" className={success?"fp-right":count>target?"fp-try":"fp-picked"}>
-   {success?"Betul! "+explain:count>target?"Terlalu banyak. Sentuh satu bahagian berwarna untuk buang warna.":"Bahagian dipilih: "+count}
+  <div className="fp-subline"><span>Latihan {phase+1} / {guidedCount+independent.length}</span></div>
+  <h2>{fresh?"Cuba sendiri":"Cuba bersama Suku"}</h2><VoiceText>{prompt}</VoiceText>
+  {!demo&&<StageNarration slot={slot} onStatus={status=>setHeard(status==="ended"?slot:null)} replay/>}
+  {contrast?<div className="fp-contrast" aria-label="Pilih satu kad" data-suku-actions={!success?cue:undefined}>
+   {fresh.options.map((option,index)=><button key={index} type="button" aria-pressed={choice===index} aria-label={"Kad "+marks[index]}
+    disabled={success} data-answer-state={choice===index?(success?"correct":"retry"):undefined} onClick={()=>setChoice(index)}>
+    <span>Kad {marks[index]}</span><span aria-hidden="true"><Figure model={option}/></span>
+   </button>)}
+  </div>:<>
+   <p className="fp-touch-hint">Sentuh lagi pada bahagian yang sama untuk buang warna.</p>
+   <div className="fp-lorek" data-fp-touch-cue={!success?cue:undefined}><Figure model={{...board,paint:picked}} onPick={i=>{
+    set(value=>togglePecahanPart(value,i,board.n));setDemo(false);
+   }}/></div>
+  </>}
+  <p role="status" className={success?"fp-right":retry||excess?"fp-try":"fp-picked"}>
+   {feedback??(contrast?null:"Bahagian dipilih: "+count)}
   </p>
   <div className="fp-actions">
-   {success&&<><button className={button} type="button" onClick={()=>setDemo(!demo)}>{demo?"Tutup tunjuk cara":"Lihat cara"}</button>
-    <button className={action} type="button" onClick={first?()=>{setDemo(false);setPhase(1);}:onNext}>{first?"Cuba tambah satu lagi":"Pergi ke Ingat"} <ArrowRight size={17}/></button></>}
+   {success&&!fresh&&<button className={button} type="button" aria-expanded={demo} onClick={()=>{setHeard(null);setDemo(!demo);}}>{demo?"Tutup tunjuk cara":"Lihat cara"}</button>}
+   {success&&<button className={action} data-suku-next={!demo?cue:undefined} type="button" onClick={advance}>{nextText} <ArrowRight size={17}/></button>}
   </div>
   {demo&&success&&<Demonstration previewTitle="Lihat cara memilih bahagian" autoStart item={{steps:[
-   {say:"Bilang semua bahagian sama besar.",diagram:[model.board]},{say:explain,diagram:[{...model.board,paint:picked}]}]}}/>}
+   {say:"Bilang semua bahagian sama besar.",diagram:[board]},{say:explanation,diagram:[{...board,paint:picked}]}]}}/>}
  </>;
 }
 function Memory({cards,onNext}){
@@ -308,7 +341,7 @@ function LessonPreview({lesson,test,stage,go,advance,done,bonus,onDone,onBonus,b
   <div className="fp-actions"><button className={button} type="button" disabled={card===0} onClick={()=>setCard(card-1)}>Kad sebelumnya</button>
    <button className={action} type="button" disabled={test&&halfComparison&&!comparisonDone} onClick={()=>card+1===lesson.teach.length?advance(2):setCard(card+1)}>{card+1===lesson.teach.length?"Pergi ke Cuba":"Kad seterusnya"} <ArrowRight size={17}/></button></div>
  </>;
- if(stage===2)return <Practice model={lesson.practice} onNext={()=>advance(3)}/>;
+ if(stage===2)return <Practice lesson={lesson} onNext={()=>advance(3)}/>;
  if(stage===3)return <Memory cards={lesson.cards} onNext={()=>advance(4)}/>;
  return <CheckQuestions key={bonus?"bonus":"core"} items={bonus?lesson.bonus:lesson.core} bonus={bonus} onDone={onDone} busy={busy}/>;
 }
