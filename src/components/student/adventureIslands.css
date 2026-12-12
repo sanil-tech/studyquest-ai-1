@@ -14,11 +14,9 @@
 .ai-island-grid [data-island=fraction]{--ai-sea:#dceefb;--ai-band:#e7f3ff;--ai-sand:#ffe6a1;--ai-pop:#216287}
 .ai-island-grid [data-island=money]{--ai-sea:#f6e9dc;--ai-band:#fff2d5;--ai-sand:#ffecb5;--ai-pop:#80511c}
 .ai-island-card{height:100%;display:flex;flex-direction:column;overflow:hidden;text-align:center;border:1px solid color-mix(in srgb,var(--ai-pop) 30%,white);border-radius:19px;background:linear-gradient(var(--ai-band),#fff 72%);box-shadow:0 3px 10px #123f2814}
-.ai-island-sea{position:relative;display:grid;place-items:center;height:clamp(100px,20vw,167px);background:repeating-radial-gradient(ellipse at center,#fff5 0 1px,transparent 2px 16px),var(--ai-sea)}
-.ai-island-shore{display:grid;place-items:center;width:73%;height:76%;padding:5px;overflow:hidden;background:var(--ai-sand);border-radius:52% 45% 49% 39% / 47% 58% 39% 49%;box-shadow:0 7px 0 color-mix(in srgb,var(--ai-pop) 67%,#264651),0 10px 0 #fff8}
-.ai-island-shore img{width:100%;height:100%;min-height:0;object-fit:cover;border-radius:inherit}
-.ai-island-grid [data-island=fraction] .ai-island-shore img{object-position:center 23%}
-.ai-island-mark{position:absolute;right:10%;bottom:9%;z-index:1;min-width:2.4em;padding:.35em .6em;border-radius:13px;background:var(--ai-sand);border:2px solid #fff9;color:#203525;font-size:clamp(.86rem,2.2vw,1.18rem);font-weight:950;box-shadow:0 2px 0 #21413048}
+.ai-island-sea{position:relative;isolation:isolate;aspect-ratio:1.81;overflow:hidden;background:#216b79;border-bottom:3px solid var(--ai-sand)}
+.ai-island-sea img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.ai-island-mark{position:absolute;right:7%;bottom:7%;z-index:1;min-width:2.4em;padding:.35em .6em;border-radius:13px;background:var(--ai-sand);border:2px solid #fff9;color:#203525;font-size:clamp(.86rem,2.2vw,1.18rem);font-weight:950;box-shadow:0 2px 0 #21413048}
 .ai-island-caption{padding:10px 6px 13px;flex:1;display:flex;flex-direction:column;align-items:center}
 .ai-island-caption>span{color:var(--ai-pop);font-size:.79rem;font-weight:850}
 .ai-island-caption h2{font-size:clamp(.98rem,2.5vw,1.39rem);line-height:1.15;font-weight:900;text-wrap:balance;margin:.23rem 0}

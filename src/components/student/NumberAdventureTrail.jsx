@@ -14,8 +14,10 @@ import twenty from "@/assets/images/kenali-11-20-storybook.webp";
 import writeTwenty from "@/assets/images/tulis-11-20-storybook.webp";
 import hundred from "@/assets/images/kenali-21-100-bekalan-benih.webp";
 import twoBaskets from "@/assets/images/dua-bakul-suku.webp";
-import fractions from "@/assets/images/pecahan-babak-roti-bakar.webp";
-import money from "@/assets/images/story_t4_kedai_buku_wang_1796045546674.jpg";
+import pulauGaya from "@/assets/images/pulau-nombor-gaya.webp";
+import pulauManukan from "@/assets/images/pulau-operasi-manukan.webp";
+import pulauMamutik from "@/assets/images/pulau-pecahan-mamutik.webp";
+import pulauSapi from "@/assets/images/pulau-wang-sapi.webp";
 import "@/components/pecahanMissionCards.css";
 import "./adventureIslands.css";
 
@@ -41,11 +43,12 @@ const GROUPS = {
   "add-sub": [[4,"Jejak Tambah"],[8,"Jejak Tolak"],[12,"Cabaran Suku"]],
 };
 const TONES = ["gold","mint","violet"];
+// Original 3D illustrations inspired by Sabah’s Tunku Abdul Rahman Park, not maps or site photos.
 const ISLANDS = [
-  ["Pulau Nombor","Nombor hingga 100",rambutan,"0–100","number"],
-  ["Pulau Tambah dan Tolak","Tambah dan Tolak (Asas)",ADD_SUB_STORY_MEDIA["kenali-tambah"].opening,"+ −","add-sub"],
-  ["Pulau Pecahan","Pecahan",fractions,"½","fraction"],
-  ["Pulau Wang","Wang",money,"RM","money"],
+  ["Pulau Nombor","Nombor hingga 100",pulauGaya,"0–100","number"],
+  ["Pulau Tambah dan Tolak","Tambah dan Tolak (Asas)",pulauManukan,"+ −","add-sub"],
+  ["Pulau Pecahan","Pecahan",pulauMamutik,"½","fraction"],
+  ["Pulau Wang","Wang",pulauSapi,"RM","money"],
 ];
 const chapterInfo = chapter => ISLANDS[chapter === "add-sub" ? 1 : 0];
 
@@ -61,7 +64,7 @@ export function AdventureIslandPicker({links}) {
       {ISLANDS.map(([name,title,art,mark,key],i)=>links[key]&&<li key={key} data-island={key}>
         <Link to={links[key]} className="ai-island-card" aria-label={`${name}, Bab ${i+1}: ${title}`}>
           <div className="ai-island-sea" aria-hidden="true">
-            <div className="ai-island-shore"><img src={art} alt="" /></div>
+            <img src={art} alt="" width="960" height="529" loading="eager" decoding="async" />
             <span className="ai-island-mark">{mark}</span>
           </div>
           <div className="ai-island-caption">
