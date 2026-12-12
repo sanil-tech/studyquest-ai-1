@@ -63,6 +63,16 @@ test("a quarter is marked once on a new shape and the two-to-three challenge kee
  assert.deepEqual(togglePecahanPart(marked,2,4),[0]);
  assert.equal(togglePecahanPart(marked,4,4),marked);
 });
+test("halves and fourths hold their coloured region steady before the equivalent-fractions summary",()=>{
+ const lesson=FRAC_CHAPTER.find(m=>m.id==="dua-tiga-perempat");
+ const demo=lesson.teach[3];
+ assert.equal(demo.steady,true);
+ assert.deepEqual(demo.steps.map(s=>[s.diagram[0].form,s.diagram[0].n,s.diagram[0].paint]),[["square",2,[0]],["square",4,[0,2]],["square",4,[0,2]]]);
+ assert.equal(demo.steps[0].equalParts,undefined);
+ assert.equal(demo.steps[1].equalParts,undefined);
+ assert.deepEqual(demo.steps[2].equalParts,["1/2","2/4"]);
+ assert.equal(lesson.bonus[0].answer,"Ya");
+});
 test("every new instruction and feedback has a fixed Leda asset; previous slots still exist",()=>{
  const planned=new Set(pecahanLedaPlan.map(row=>row.id));
  assert.equal(pecahanCubaScripts.length,11);
