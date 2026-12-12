@@ -9,7 +9,7 @@ button[data-suku-next="quiet"]:not(:disabled),
   box-shadow: 0 0 0 3px #d9f4df;
 }
 @media (prefers-reduced-motion: no-preference) {
-  button[data-suku-next="ready"]:not(:disabled), [data-suku-auto-cue], [data-suku-actions="ready"] {
+  button[data-suku-next="ready"]:not(:disabled), [data-suku-auto-cue="action"], [data-suku-auto-cue="group"], [data-suku-actions="ready"] {
     animation: sq-suku-nudge .68s ease-in-out 1;
   }
 }

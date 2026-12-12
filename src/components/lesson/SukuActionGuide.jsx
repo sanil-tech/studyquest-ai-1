@@ -24,6 +24,10 @@ function targetIn(root,anchor){
    if(group)return {node:group,kind:"group"};
    const required=Array.from(scope.querySelectorAll('[data-suku-required]')).find(actionable);
    if(required)return {node:required,kind:"action"};
+   // When a writing task is blank, the first thing to do is enter an answer.
+   const emptyField=Array.from(scope.querySelectorAll('input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]),textarea'))
+      .find(el=>actionable(el)&&!el.readOnly&&!el.value.trim());
+   if(emptyField)return {node:emptyField,kind:"input"};
    const options=Array.from(scope.querySelectorAll(CONTROL)).map(el=>[el,sukuActionPriority(el.getAttribute("aria-label")||el.textContent)]);
    const eligible=options.filter(([el,p])=>p>0&&actionable(el)&&!el.closest(CHOICES));
    // If a panel offers several taps with no neutral grouping, cue the onward button only.
