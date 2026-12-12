@@ -32,6 +32,8 @@ function MobileVisual({visual}){
 }
 function CompareJourney({lesson,title,onMap,onCoreComplete,onBonusComplete,onReviewComplete,onNext}){
  const kind="compare";
+ const voice=React.useContext(ReviewNarrationContext);
+ const [heardSlot,setHeardSlot]=useState(null);
  const [stage,setStage]=useState(0),[furthest,setFurthest]=useState(0),[sample,setSample]=useState(0),[choice,setChoice]=useState(""),[reveal,setReveal]=useState(false),[index,setIndex]=useState(0),[offer,setOffer]=useState(false),[done,setDone]=useState(false);
  const [reward,setReward]=useState(null);
  const [savedAnswers,setSavedAnswers]=useState([]);
@@ -71,7 +73,7 @@ function CompareJourney({lesson,title,onMap,onCoreComplete,onBonusComplete,onRev
   <h2 className="break-words text-2xl font-extrabold">{title}</h2>
   <SukuTrail stage={stage} furthest={furthest} complete={done||offer||index>=5} onGoTo={done||offer||index>=5?undefined:go}/>
   <NumberClosingRewardContext.Provider value={{reward:offer||done?reward:null,preview:!onCoreComplete,sound:celebration.sound,onNext}}>
-  <ReviewNarrationSwitch/><ReviewNarration slot={slot} waiting={waitingAudio}/>
+  <ReviewNarrationSwitch/><ReviewNarration slot={slot} waiting={waitingAudio} onPlayback={setHeardSlot}/>
   {done?<CompareFinish onMap={onMap}/>:<>
   {stage===0&&<div className={card}><MissionPersonalGreeting/>
    <MissionStoryFrame src={story.image_url} alt="Aina dan Adam membandingkan buah di kebun." />
@@ -81,7 +83,7 @@ function CompareJourney({lesson,title,onMap,onCoreComplete,onBonusComplete,onRev
   {stage===1&&<div className={card}><p className="text-sm font-semibold">Contoh {sample+1} daripada 4</p>
    <h3 className="text-xl font-bold">{c.title}</h3>
    <MobileVisual visual={c.visual}/><p className="whitespace-pre-line">{c.explanation}</p>
-   <button type="button" className={button} onClick={()=>sample===3?go(2):setSample(i=>i+1)}>{sample===3?"Cuba sendiri":"Contoh seterusnya"}</button></div>}
+   <button type="button" className={button} data-suku-next={!voice?.enabled||!voice?.urls?.[slot]?"quiet":heardSlot===slot?"ready":undefined} onClick={()=>{setHeardSlot(null);if(sample===3)go(2);else setSample(i=>i+1);}}>{sample===3?"Cuba sendiri":"Contoh seterusnya"}</button></div>}
   {stage===2&&<div className={card}><h3 className="text-xl font-bold">Cuba bersama Suku</h3><p>{tryStem}</p><MobileVisual visual={{type:"compare_groups",topLabel:"Kumpulan A",topCount:4,topItem:"rambutan",bottomLabel:"Kumpulan B",bottomCount:7,bottomItem:"rambutan",showPairing:false}}/>
    <div className="mx-auto grid w-full max-w-md gap-2 sm:grid-cols-3" role="group" aria-label="Pilihan jawapan">{choices.map(c=><button type="button" className={neutral} aria-pressed={choice===c} disabled={choice===tryAnswer} key={c} onClick={()=>setChoice(c)}>{c}</button>)}</div>
    {choice&&<p role="status">{choice===tryAnswer?"Betul! Kumpulan 7 ada tiga buah berbaki. Jadi kumpulan 4 lebih sedikit.":"Cuba padankan dua kumpulan itu satu dengan satu."}</p>}

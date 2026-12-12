@@ -1,4 +1,4 @@
-import React,{useEffect,useId,useRef,useState} from "react";
+import React,{createContext,useContext,useEffect,useId,useRef,useState} from "react";
 import {Link} from "react-router-dom";
 import {ArrowDown,ArrowRight,ArrowUp,Check,Hand,HelpCircle,RotateCcw,Volume2,VolumeX} from "lucide-react";
 import {PADANAN_COPY as COPY} from "@/data/kssr/padananPilotCopy.mjs";
@@ -7,6 +7,7 @@ import {PADANAN_CORE,PADANAN_BONUS} from "@/data/kssr/padananPilotQuiz.mjs";
 import {PADANAN_LATIHAN,mulaPadanan,padananSelesai,sentuhObjek,beriPetunjuk} from "@/lib/padananSatuSatu.mjs";
 import kebun from "@/assets/images/story_t1_kebun_rambutan_1796045542756.jpg";
 import "./padananPilot.css";
+import "@/components/lesson/suku-next-cue.css";
 
 const TEACH={atas:8,bawah:5};
 const DEMO_CUES=["demo-aina","demo-adam","demo-pasangan","demo-sambung"];
@@ -18,7 +19,7 @@ const RECALL=[
 ];
 const makePairs=n=>Array.from({length:n},(_,i)=>({atas:i,bawah:i}));
 
-function Voice({cue,enabled,onClock,onEnd,audioRef}) {
+function Voice({cue,enabled,onClock,onEnd,onStart,audioRef}) {
   const [blocked,setBlocked]=useState(false);
   const url=cue&&AUDIO[cue];
   useEffect(()=>{
@@ -30,7 +31,7 @@ function Voice({cue,enabled,onClock,onEnd,audioRef}) {
   },[cue,url,enabled,audioRef]);
   if(!url||!enabled)return null;
   return <><audio key={cue} src={url} ref={audioRef} preload="auto"
-    onPlaying={()=>setBlocked(false)} onError={()=>setBlocked(true)}
+    onPlaying={()=>{setBlocked(false);onStart?.();}} onError={()=>setBlocked(true)}
     onEnded={()=>onEnd?.()} onTimeUpdate={e=>onClock?.(e.currentTarget.currentTime,e.currentTarget.duration)}/>
     {blocked&&<button type="button" className="pd-action pd-alt" onClick={()=>audioRef.current?.play().catch(()=>{})}>
       <Volume2 size={19} aria-hidden="true"/> Dengar Suku
@@ -73,8 +74,9 @@ function Board({model,pairs=[],pick=null,onPick,highlight,showLeft=false,kind="f
     {row("bawah")}
   </div>;
 }
+const NextCueContext=createContext(undefined);
 function Next({children,onClick,disabled}){
-  return <button type="button" className="pd-action" disabled={disabled} onClick={onClick}>{children}<ArrowRight size={20} aria-hidden="true"/></button>;
+  return <button type="button" className="pd-action" disabled={disabled} onClick={onClick} data-suku-next={useContext(NextCueContext)}>{children}<ArrowRight size={20} aria-hidden="true"/></button>;
 }
 
 export default function AdminPadananPreview(){
@@ -91,6 +93,7 @@ export function PadananPilot({onRestart}){
   const [openingReady,setOpeningReady]=useState(false);
   const [trial,setTrial]=useState(0),[pairs,setPairs]=useState(mulaPadanan),[hint,setHint]=useState(null),[helpVoice,setHelpVoice]=useState(false);
   const [recall,setRecall]=useState(0),[flipped,setFlipped]=useState(false);
+  const [heard,setHeard]=useState(null);
   const [answer,setAnswer]=useState(null),[question,setQuestion]=useState(0),[quizPart,setQuizPart]=useState("core");
   const audioRef=useRef(null), panel=useRef(null), previousStage=useRef(0);
   const model=PADANAN_LATIHAN[trial], ready=padananSelesai(pairs,model);
@@ -103,6 +106,8 @@ export function PadananPilot({onRestart}){
   const cue=stage===0?(openingReady?"mula":null):stage===1?(demo==="main"?DEMO_CUES[demoBeat]:demo==="tanya"?"tanya":"jelas"):
     stage===2?(ready?(trial===0?"kurang":"sama"):helpVoice?"hint":trial===0?"cuba-a":"cuba-b"):
     stage===3?(flipped?"jawab-"+flash.key:"kad-"+flash.key):stage===4?(quizPart==="offer"?"quiz-pilih-bonus":correct?quiz.feedback:answer?"quiz-cuba":questionCue):"tamat";
+  const voiceKey=stage+":"+quizPart+":"+question+":"+cue;
+  const nextCue=!enabled?"quiet":heard===voiceKey?"ready":undefined;
   function go(n){
     setHelpVoice(false);setHint(null);setStage(n);
   }
@@ -126,6 +131,7 @@ export function PadananPilot({onRestart}){
   const demoHint=demo!=="main"?null:demoBeat===0?{baris:"atas",index:0}:demoBeat===1?{baris:"bawah",index:0}:{baris:"dua",index:Math.max(0,demoComplete-1)};
   const nextVisualCue=hint||((pairs.pasangan.length===0&&!ready)?beriPetunjuk(pairs,model):null);
   function finishVoice(){
+    setHeard(voiceKey);
     if(stage!==1||demo!=="main")return;
     if(demoBeat<3)setDemoBeat(v=>v+1);
     else {setClock(1);setDemo("tanya");}
@@ -147,10 +153,10 @@ export function PadananPilot({onRestart}){
     <ol className="pd-trail" aria-label="Hentian misi">{STEP_NAMES.map((name,i)=><li key={name} aria-current={stage===i?"step":undefined} data-passed={stage>i}>
       <span aria-hidden="true">{stage>i?"✓":i+1}</span><span>{name}</span>
     </li>)}</ol>
-    <section className="pd-card" ref={panel} tabIndex={-1} aria-label={STEP_NAMES[stage]||"Misi selesai"}>
+    <NextCueContext.Provider value={nextCue}><section className="pd-card" ref={panel} tabIndex={-1} aria-label={STEP_NAMES[stage]||"Misi selesai"}>
       {cue&&<Voice key={stage===4?quizPart+"-"+question+"-"+cue:cue} cue={cue} enabled={enabled} audioRef={audioRef}
         onClock={(t,d)=>{if(cue==="demo-sambung"&&Number.isFinite(d)&&d>0)setClock(t/d);}}
-        onEnd={finishVoice}/>}
+        onStart={()=>setHeard(null)} onEnd={finishVoice}/>}
       {cue&&AUDIO[cue]&&enabled&&<button type="button" className="pd-repeat" aria-label="Dengar semula arahan Suku" onClick={playAgain}><RotateCcw size={16} aria-hidden="true"/> Dengar semula</button>}
       {stage===0&&<>
         <img className="pd-hero" src={kebun} alt="Aina dan Adam membawa rambutan di kebun." onLoad={()=>setOpeningReady(true)} onError={()=>setOpeningReady(true)}/>
@@ -210,6 +216,6 @@ export function PadananPilot({onRestart}){
         <p>{COPY.tamat}</p>
         <button type="button" className="pd-action" onClick={onRestart}><RotateCcw size={19} aria-hidden="true"/> Cuba semula</button>
       </>}
-    </section>
+    </section></NextCueContext.Provider>
   </section>;
 }
