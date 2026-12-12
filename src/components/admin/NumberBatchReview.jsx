@@ -6,7 +6,8 @@ import SukuMissionSuccess from "@/components/lesson/SukuMissionSuccess";
 import { PracticeSoundSwitch, useDraftPracticeCelebration } from "@/components/lesson/PracticeCelebration";
 import { RecallReveal } from "@/components/lesson/RecallCard";
 import MissionStoryFrame from "@/components/lesson/MissionStoryFrame";
-import React,{useEffect,useId,useState} from "react";
+import React,{useContext,useEffect,useId,useState} from "react";
+import {ReviewNarrationContext} from "@/lib/reviewNarrationContext";
 import notes from "@/data/nombor-100-kelompok-disemak.json";
 import {makeNumberTask,numberWord,splitTen,validNumberReview} from "../../../base44/shared/numberBatchReview.mjs";
 
@@ -73,9 +74,10 @@ function DigitGuide({n}){
 }
 function WriteTraceNote({clip}){
  const [replay,setReplay]=useState(0);
+ const narration=useContext(ReviewNarrationContext);
  return <div className="space-y-2"><p className="font-semibold">{clip.text}</p>
   <ReviewNarration key={replay} slot="jejak-angka" overrideUrl={clip.url}/>
-  <button type="button" className={secondary} onClick={()=>setReplay(i=>i+1)}>Dengar semula arahan</button>
+  {narration?.enabled&&<button type="button" className={secondary} onClick={()=>setReplay(i=>i+1)}>Dengar semula arahan</button>}
  </div>;
 }
 function WriteTouchTrace({onDone}){
@@ -156,7 +158,7 @@ export default function NumberBatchReview({kind,onMap,student=false}){
    {stage===0&&<article className={card+" space-y-3"}><MissionPersonalGreeting/>{kind==="write"?<MissionStoryFrame src={writeMissionArt} width={1536} height={1024} onReady={()=>setWriteArtReady(true)} alt="Suku Penyu memegang sebatang pensel sambil melihat papan tanda kosong di tepi laluan."/>:kind==="combine"?<MissionStoryFrame src={combineMissionArt} width={1536} height={1024} alt="Suku Penyu melihat dua bekas bekal kosong, satu jingga dan satu hijau, di atas meja."/>:<MissionStoryFrame><Story type={kind}/></MissionStoryFrame>}<h3 className="text-xl font-extrabold">{l.missionTitle}</h3><p className="max-w-prose text-base leading-relaxed sm:text-lg">{kind==="write"?TULIS_ZERO_STORY.intro:l.call}</p><button className={button} onClick={()=>go(1)}>Mula pengembaraan</button></article>}
    {stage===1&&<article className={card+" space-y-3"}><p>Contoh {step+1} / {l.explore.length}</p><h3 className="text-xl font-bold">{kind==="combine"?["Kira dalam dua bekas","Alih satu snek","Bila satu bekas kosong"][step]:model.title}</h3>{kind!=="combine"&&<p>{model.say}</p>}
     {kind==="write"?<><DigitGuide n={model.numbers[0]}/><details key={step} onToggle={e=>{setWriteExamples(e.currentTarget.open);if(!e.currentTarget.open)N(null);}}><summary className="min-h-11 cursor-pointer py-2 font-bold">Lihat contoh 0 hingga 10</summary><div className="flex flex-wrap gap-1">{Array.from({length:11},(_,i)=><button key={i} aria-pressed={sample===i} className={secondary} onClick={()=>N(i)}>{i}</button>)}</div>{sample!==null&&<DigitGuide n={sample}/>}</details></>:kind==="combine"?<><CombineExploreCard key={step} pair={model.numbers} showMove={step===1} narrate={!extraExample}/>{step===2&&<details className="rounded-xl bg-teal-50 p-2" onToggle={e=>setExtraExample(e.currentTarget.open)}><summary className="min-h-11 cursor-pointer py-2 font-bold">Cuba satu lagi: hingga sepuluh</summary>{extraExample&&<CombineExploreCard pair={[5,5]}/>} </details>}</>:<div className="grid gap-2 sm:grid-cols-2">{model.numbers.map((n,i)=><Tens key={n} n={n} label={model.numbers.length===2?(i===0?"Koleksi A":"Koleksi B"):"Koleksi benih"}/>)}</div>}
-    <button className={button} onClick={()=>step+1<l.explore.length?nextExample():go(2)}>{step+1<l.explore.length?"Contoh seterusnya":"Cuba sendiri"}</button></article>}
+    <button className={button} data-suku-required={kind==="write"?"":undefined} onClick={()=>step+1<l.explore.length?nextExample():go(2)}>{step+1<l.explore.length?"Contoh seterusnya":"Cuba sendiri"}</button></article>}
    {stage===2&&<article className={card+" space-y-3"}><h3 className="text-xl font-bold">Cuba bersama Suku</h3>{kind==="solve"&&<p>{l.try}</p>}
     {kind==="combine"?<>{!movedInCuba&&<NumberTouchPrompt name="combine"/>}<Parts a={left} b={6-left} onLeft={()=>{setSentuhKiri(true);moveCuba(-1);}} onRight={()=>{setSentuhKanan(true);moveCuba(1);}}/>{movedInCuba&&<p aria-live="polite">{numberWord(left)} dan {numberWord(6-left)}. Semuanya enam.</p>}</>:kind==="solve"?<Tens n={31} label="Koleksi benih"/>:<WriteTouchTrace onDone={()=>setTraced(true)}/>}
     <button type="button" className={button} disabled={kind==="write"&&!traced||kind==="combine"&&!(sentuhKiri&&sentuhKanan)} data-suku-required={kind==="write"&&traced?"":undefined} onClick={()=>go(3)}>Teruskan ke Ingat</button></article>}
