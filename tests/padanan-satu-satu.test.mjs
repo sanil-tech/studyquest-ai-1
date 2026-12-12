@@ -67,3 +67,12 @@ test("only the three interior stops of the published comparison use the interact
  const studio=readFileSync(new URL("../src/services/aiContentFiller.js",import.meta.url),"utf8");
  assert.match(studio,/CUBA: gunakan widget sedia ada untuk murid menyentuh/);
 });
+
+test("next action only pulses after the current clip and stays still without sound",async()=>{
+ const {sukuActionCue}=await import("../src/lib/sukuActionCue.mjs");
+ assert.equal(sukuActionCue({key:"second",endedKey:"first",enabled:true}),undefined);
+ assert.equal(sukuActionCue({key:"second",endedKey:null,enabled:true}),undefined);
+ assert.equal(sukuActionCue({key:"second",endedKey:"second",enabled:true}),"ready");
+ assert.equal(sukuActionCue({key:"second",endedKey:"second",enabled:false}),"quiet");
+ assert.equal(sukuActionCue({key:"second",endedKey:null,enabled:true,hasAudio:false}),"quiet");
+});
