@@ -1,6 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {buildLessonShell} from '../src/services/lessonShellBuilder.js';
+import {registerHooks} from 'node:module';
+registerHooks({resolve(specifier,context,next){
+ if(specifier.startsWith('@/')) return next(new URL('../src/'+specifier.slice(2)+(specifier.endsWith('.js')?'':'.js'), import.meta.url).href,context);
+ return next(specifier,context);
+}});
+const {buildLessonShell}=await import('../src/services/lessonShellBuilder.js');
 import {fillKenaliWangPilot, wangQuestions, checkWangQuestions, isKenaliWang, WANG_VOICE} from '../src/services/studyQuestKenaliWangPilot.mjs';
 const metadata={subject:'Matematik',grade:'Tahun 1',topic:'Wang',subtopic:'Kenali Wang',sk_code:'4.1',sp_code:'4.1.1'};
 const draft=(raw)=>fillKenaliWangPilot(buildLessonShell(metadata),raw);
