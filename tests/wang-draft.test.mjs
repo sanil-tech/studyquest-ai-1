@@ -119,3 +119,39 @@ test("Empat misi tambahan ada dua panel berasingan dan menggunakan foto sebenar 
  assert.match(story,/groups=\{money.groups\}/);
  assert.match(readFileSync("src/components/wang/WangVisual.jsx","utf8"),/<MoneyPhoto/);
 });
+test("Semak semua 66 latihan dan soalan: rujukan visual, pembahagian kumpulan dan jawapan",()=>{
+ let totalCount=0, tradeCount=0;
+ const token="(?:RM[0-9]+|[0-9]+ sen)";
+ const equation=new RegExp("("+token+"(?:\\s*[+−-]\\s*"+token+")+)\\s*=\\s*("+token+")","g");
+ for(const lesson of m) for(const q of [...WANG_CUBA[lesson.id],...lesson.core,...lesson.bonus]){
+  totalCount++;
+  assert.doesNotMatch([q.ask,q.hint,q.why].join(" "),/wang di atas|seperti di bawah|seperti di atas|\bunit\b/i);
+  assert.ok(q.ledger || q.show.length>0&&q.show.every(g=>g.length&&g.every(v=>valid.has(v))),q.ask);
+  assert.equal(q.choices.filter(v=>v===q.answer).length,1);
+  if(q.labels) assert.equal(q.labels.length,q.show.length,q.ask);
+  if(q.type==="wang-exchange"){
+   tradeCount++;
+   assert.match(q.ask,/Wang asal/);
+   assert.deepEqual(q.labels,["Wang asal","Kumpulan A","Kumpulan B"]);
+   const [source,a,b]=q.show.map(amount);
+   assert.equal(q.answer==="Kumpulan A"?a:b,source);
+   assert.notEqual(q.answer==="Kumpulan A"?b:a,source);
+  }
+  for(const [,lhs,rhs] of q.why.matchAll(equation)){
+   const ts=lhs.split(/[+−-]/).map(x=>x.trim());
+   const number=s=>parseInt(s.replace("RM",""));
+   assert.ok(ts.every(x=>x.startsWith("RM")===rhs.startsWith("RM")));
+   let t=number(ts[0]);[...lhs.matchAll(/[+−-]/g)].forEach(([x],i)=>t+=(x==="+"?1:-1)*number(ts[i+1]));
+   assert.equal(t,number(rhs),q.why);
+  }
+ }
+ assert.equal(totalCount,66);
+ assert.equal(tradeCount,13);
+});
+test("Soalan baki dan harga mempunyai foto sumber, bukan syiling bercampur tanpa label",()=>{
+ const s=m[4], c=m[3];
+ assert.deepEqual(s.core.find(q=>q.ask.includes("80 sen")).show.map(amount),[80,70]);
+ assert.deepEqual(s.bonus.find(q=>q.ask.includes("60 sen")).show.map(amount),[60,70]);
+ assert.deepEqual(s.bonus.find(q=>q.ask.includes("RM10. Berapa baki")).show.map(amount),[10,6]);
+ assert.deepEqual(c.bonus.find(q=>q.ask.includes("ruang Dapat")).show.map(amount),[5,2]);
+});
