@@ -26,6 +26,8 @@ import InteractivePracticeBlock from "./blocks/InteractivePracticeBlock";
 import KnowledgeCheckBlock from "./blocks/KnowledgeCheckBlock";
 import KeyTakeawayBlock from "./blocks/KeyTakeawayBlock";
 import MissionCompleteBlock from "./blocks/MissionCompleteBlock";
+import ReviewedStudioJourney from "./ReviewedStudioJourney";
+import {isReviewedStudioLesson} from "@/lib/reviewedStudioJourney.mjs";
 
 const BLOCK_COMPONENTS = {
   STORY_HOOK: StoryHookBlock,
@@ -112,7 +114,13 @@ function KenaliSifarSavedStatus({ versionId }) {
   );
 }
 
-export default function LessonShellRenderer({
+export default function LessonShellRenderer(props) {
+  const candidate=props.lessonShell || props.lesson;
+  if(isReviewedStudioLesson(candidate))return <ReviewedStudioJourney lesson={candidate} onFinish={props.onLessonComplete} onMap={props.onJourneyMap} preview={props.enableVisualDiagnostics}/>;
+  return <LegacyLessonShellRenderer {...props}/>;
+}
+
+function LegacyLessonShellRenderer({
   lessonShell: lessonShellProp,
   lesson,
   studentName = "Adik",
