@@ -19,7 +19,7 @@ const trade=(from,y,z,unit)=>{const right=total(from,unit)===total(y,unit);retur
 const op=(ask,items,opts,answer,hint,why)=>q(ask,[items],opts,answer,hint,why);
 export const WANG_MISSIONS=[
 {
- id:"kenali-wang",title:"Kenali Wang",sp:"3.1.1",scene:"Asingkan wang",item:"Kedai buku",openingArt:"school-bookshop",
+ id:"kenali-wang",title:"Kenali Wang",sp:"3.1.1",scene:"Asingkan wang",item:"Kedai buku",openingArt:"school-bookshop",closingArt:"school-bookshop-sorted",
  story:"Aina hendak membeli buku dan pensel. Di kaunter, duit syiling dan wang kertas bercampur.",
  challenge:"Jom bantu mak cik! Yang mana duit syiling? Yang mana wang kertas?",
  result:"Aina dan mak cik sudah mengasingkan wang. Duit syiling di satu tempat. Wang kertas di tempat lain.",

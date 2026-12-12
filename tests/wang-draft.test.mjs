@@ -97,3 +97,14 @@ test("Kad Ingat bukan tiga tetap; semak liputan khusus dan foto ketujuh-tujuh ni
  assert.ok(WANG_CUBA[m[3].id].some(q=>q.answer==="Pensel"));
  assert.ok(m[4].cards.some(c=>c[1].includes("sama atau lebih")));
 });
+test("Kenali Wang menutup cerita dengan ilustrasi baharu, dan foto wang sebenar kekal",()=>{
+ const kenali=m[0];
+ assert.equal(kenali.closingArt,"school-bookshop-sorted");
+ assert.equal(m.filter(lesson=>lesson.closingArt).length,1);
+ const story=readFileSync("src/components/wang/WangStory.jsx","utf8");
+ assert.match(story,/ending&&lesson\.closingArt/);
+ assert.match(story,/useClosingArt\?closingBookshop:useShopArt\?shop/);
+ assert.match(story,/<WangVisual/);
+ const art=readFileSync("src/assets/images/kenali-wang-babak-penutup.webp");
+ assert.equal(art.subarray(8,12).toString(),"WEBP");
+});
