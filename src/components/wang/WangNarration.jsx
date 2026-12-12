@@ -1,0 +1,31 @@
+import React,{createContext,useContext,useEffect,useRef,useState} from "react";
+export const WangVoice=createContext({enabled:false,mission:"",clips:{}});
+export function WangNarration({slot,waitForArt=false,onStatus}){
+ const {enabled,mission,clips}=useContext(WangVoice);
+ const url=enabled?clips[mission+"--"+slot]:null;
+ const ref=useRef(null),notify=useRef(onStatus),[blocked,setBlocked]=useState(false);
+ notify.current=onStatus;
+ useEffect(()=>{
+  setBlocked(false);
+  const node=ref.current;
+  if(!url||!node){notify.current?.("disabled");return;}
+  const art=waitForArt?node.closest("article")?.querySelector("img[data-story-panel]"):null;
+  let active=true;
+  const refused=()=>{if(active){setBlocked(true);notify.current?.("blocked");}};
+  const play=()=>{if(active)node.play().catch(refused);};
+  notify.current?.("loading");
+  if(art&&!art.complete){art.addEventListener("load",play,{once:true});art.addEventListener("error",play,{once:true});}
+  else play();
+  const timeout=window.setTimeout(()=>{if(!node.ended&&node.paused)refused();},6000);
+  return ()=>{active=false;window.clearTimeout(timeout);art?.removeEventListener("load",play);art?.removeEventListener("error",play);node.pause();};
+ },[url,slot,waitForArt]);
+ if(!url)return null;
+ return <>
+  <audio key={url} ref={ref} src={url} preload="auto"
+   onPlaying={()=>{setBlocked(false);notify.current?.("playing");}}
+   onError={()=>{setBlocked(true);notify.current?.("blocked");}}
+   onEnded={()=>notify.current?.("ended")}/>
+  {blocked&&<div className="text-center"><button type="button" className="rounded-xl border border-emerald-800 px-3 py-2 text-sm font-semibold"
+   onClick={()=>ref.current?.play().catch(()=>notify.current?.("blocked"))}>Dengar suara Suku</button></div>}
+ </>;
+}

@@ -76,6 +76,12 @@ export default function LessonPage() {
     const entry=Object.entries(PECAHAN_MISSIONS).find(([,m])=>m.lessonId===selected||m.versionId===version);
     return <Navigate replace to={entry?"/study/pecahan?misi="+entry[0]:"/study/pecahan"}/>;
   }
+  if(topicId==="6a67751abb108f8219842e85"&&params.get("preview")!=="true"&&params.get("published_preview")!=="1"){
+    const ids={"6b1c9e2270eeefeff72c9606":"kenali-wang","6b1c9e596146ee93b129f564":"kenali-wang","6b1c9e2270eeefeff72c9607":"nilai-wang","6b1c9e596146ee93b129f565":"nilai-wang","6b1c9e2270eeefeff72c9608":"tukar-wang","6b1c9e596146ee93b129f566":"tukar-wang","6b1c9e2270eeefeff72c9609":"dapat-dan-catat-wang","6b1c9e596146ee93b129f567":"dapat-dan-catat-wang","6b1c9e2270eeefeff72c960a":"selesaikan","6b1c9e596146ee93b129f568":"selesaikan"};
+    const selected=params.get("lessonId")||params.get("lesson_id")||params.get("lesson_version_id")||params.get("versionId")||"";
+    const mission=Object.hasOwn(ids,selected)?ids[selected]:null;
+    return <Navigate replace to={mission?"/study/wang?misi="+mission:"/study/wang"}/>;
+  }
   const explicitlySelected=params.get("lessonId")||params.get("lesson_id")||params.get("lesson_version_id")||params.get("versionId")||params.get("devSample");
   if((topicId===NUMBER_PRODUCTION_TOPIC||topicId===ADD_SUB_TOPIC)&&!explicitlySelected){
     return <Navigate replace to={missionMapPath(subjectId,topicId)}/>;
