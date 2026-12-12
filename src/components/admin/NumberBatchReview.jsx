@@ -1,6 +1,7 @@
 import {MissionPersonalGreeting} from "@/components/lesson/SukuMissionPersonal";
 import {useReviewNumberProgress} from "@/lib/reviewNumberProgress";
 import ReviewNarration,{ReviewNarrationSwitch} from "@/components/lesson/ReviewNarration";
+import {NumberTouchPrompt,numberTouchTile} from "@/components/lesson/NumberTouchPrompt";
 import SukuMissionSuccess from "@/components/lesson/SukuMissionSuccess";
 import { PracticeSoundSwitch, useDraftPracticeCelebration } from "@/components/lesson/PracticeCelebration";
 import { RecallReveal } from "@/components/lesson/RecallCard";
@@ -69,13 +70,25 @@ function DigitGuide({n}){
   </svg><figcaption className="break-words text-lg font-bold">{n} · {numberWord(n)}</figcaption>
  </figure>
 }
-function Tray({n,label,green=false}){
+function SevenTouchTrace({onDone}){
+ const [step,setStep]=useState(0),[wrong,setWrong]=useState(false);
+ const locations=[[22,20],[74,20],[44,80]];
+ return <div className="space-y-3">
+  <NumberTouchPrompt name="trace"/>
+  <div className="relative mx-auto aspect-square w-full max-w-[15rem] rounded-xl border border-amber-300 bg-amber-50" aria-label="Jejak angka tujuh">
+   <svg viewBox="0 0 100 100" aria-hidden="true" className="absolute inset-0 h-full w-full"><path d="M22 20H74L44 80" fill="none" stroke="#0f766e" strokeWidth="3" strokeLinecap="round"/></svg>
+   {locations.map(([x,y],index)=><button className={numberTouchTile+" absolute -translate-x-1/2 -translate-y-1/2 "+(index===step?"!border-amber-700 !bg-amber-100":"")} style={{left:x+"%",top:y+"%"}} key={index} type="button" disabled={index<step} aria-label={"Titik "+(index+1)} onClick={()=>{if(index!==step){setWrong(true);return;}setWrong(false);setStep(index+1);if(index===locations.length-1)onDone();}}>{index<step?"✓":index+1}</button>)}
+  </div>
+  <p role="status">{wrong?"Ikut titik yang disorot dahulu.":step===locations.length?"Bagus! Kamu sudah ikut bentuk angka 7.":""}</p>
+ </div>;
+}
+function Tray({n,label,green=false,onPick}){
  return <div className={"min-w-0 rounded-xl border-2 p-2 "+(green?"border-teal-600 bg-teal-50":"border-amber-600 bg-amber-50")}><p className="font-bold">{label}</p>
- <div role="img" aria-label={n===0?"Bekas kosong":n+" snek"} className="flex min-h-11 flex-wrap items-start gap-1">{Array.from({length:n},(_,i)=><SnackCracker key={i} className="size-7 shrink-0 sm:size-8"/>)}
+ <div role={onPick?"group":"img"} aria-label={n===0?"Bekas kosong":n+" snek"} className="flex min-h-11 flex-wrap items-start gap-1">{Array.from({length:n},(_,i)=>onPick?<button type="button" key={i} onClick={onPick} aria-label={"Alih satu snek dari "+label.toLowerCase()+", snek "+(i+1)} className={numberTouchTile}><SnackCracker className="size-7"/></button>:<SnackCracker key={i} className="size-7 shrink-0 sm:size-8"/>)}
  {!n&&<span aria-hidden="true" className="text-sm">Kosong</span>}</div></div>;
 }
-function Parts({a,b}){
- return <div className="grid grid-cols-2 gap-2"><Tray n={a} label="Bekas kiri"/><Tray n={b} label="Bekas kanan" green/></div>;
+function Parts({a,b,onLeft,onRight}){
+ return <div className="grid grid-cols-2 gap-2"><Tray n={a} label="Bekas kiri" onPick={onLeft}/><Tray n={b} label="Bekas kanan" onPick={onRight} green/></div>;
 }
 function Tens({n,label,object="benih"}){
  const [a,b]=splitTen(n);
@@ -98,15 +111,16 @@ export default function NumberBatchReview({kind,onMap,student=false}){
  const [writeArtReady,setWriteArtReady]=useState(false),[writeFinaleReady,setWriteFinaleReady]=useState(false);
  const writeStory=kind==="write"?{speech:TULIS_ZERO_STORY.ending,ready:writeFinaleReady,audioUrl:done?"":TULIS_ZERO_STORY.endingAudio}:undefined;
  const writeScene=writeStory?<WriteFinale onReady={()=>setWriteFinaleReady(true)}/>:undefined;
+ const [traced,setTraced]=useState(false),[sentuhKiri,setSentuhKiri]=useState(false),[sentuhKanan,setSentuhKanan]=useState(false);
  const [extraExample,setExtraExample]=useState(false),[movedInCuba,setMovedInCuba]=useState(false),[writeExamples,setWriteExamples]=useState(false);
  const nextExample=()=>{setExtraExample(false);setWriteExamples(false);N(null);P(step+1);};
  const moveCuba=delta=>{L(n=>Math.max(0,Math.min(6,n+delta)));setMovedInCuba(true);};
- const go=s=>{if(s===stage)return;setWaitingAudio(false);setExtraExample(false);setWriteExamples(false);N(null);setMovedInCuba(false);L(2);S(s);setFurthest(prev=>Math.max(prev,s));P(0);V(false);F(null);R("");};
+ const go=s=>{if(s===stage)return;setWaitingAudio(false);setExtraExample(false);setWriteExamples(false);N(null);setMovedInCuba(false);setTraced(false);setSentuhKiri(false);setSentuhKanan(false);L(2);S(s);setFurthest(prev=>Math.max(prev,s));P(0);V(false);F(null);R("");};
  if(!l||!showable)return <p role="alert">Draf perlu disemak; data pembelajaran belum sah.</p>;
  const q=l.items[idx],task=makeNumberTask(kind,q,idx),model=l.explore[step];
  const submit=value=>{if(feedback===true)return;const typed=String(value).trim().toLowerCase();const correct=typed===task.answer;setSelected(correct?typed:null);F(correct);if(correct){setWaitingAudio(true);if(!celebration.reward(()=>setWaitingAudio(false)))setWaitingAudio(false);}};
  const advance=()=>{setWaitingAudio(false);if(idx===9){D(true);return;}Q(idx+1);R("");F(null);};
- const slot=done?null:stage===0?"misi":stage===1?(kind==="combine"?null:kind==="write"&&writeExamples&&sample!==null?"teroka-contoh-"+sample:"teroka-"+step):stage===2?(kind==="combine"&&movedInCuba?"cuba-bahagian-"+left:"cuba"):stage===3?(revealed?"ingat-jawapan":"ingat"):idx===5&&!bonus?null:(feedback===null?"soalan-":feedback?"jawapan-":"petunjuk-")+idx;
+ const slot=done?null:stage===0?"misi":stage===1?(kind==="combine"?null:kind==="write"&&writeExamples&&sample!==null?"teroka-contoh-"+sample:"teroka-"+step):stage===2?(kind==="combine"?(movedInCuba?"cuba-bahagian-"+left:null):kind==="write"?null:"cuba"):stage===3?(revealed?"ingat-jawapan":"ingat"):idx===5&&!bonus?null:(feedback===null?"soalan-":feedback?"jawapan-":"petunjuk-")+idx;
  return <section aria-label={(student?"Pengembaraan ":"Pratonton ")+l.name} className="sq-lesson-frame space-y-3 overflow-hidden rounded-3xl border-2 border-teal-200 bg-emerald-50/40 p-3 text-teal-950 sm:p-5">
   <header>{!student&&<p className="text-sm font-bold">Draf semakan · Skrip narasi belum diluluskan</p>}<div className="flex items-center justify-between gap-3"><h2 className="break-words text-2xl font-extrabold">{l.name}</h2><ReviewNarrationSwitch/></div></header>
   <SukuTrail stage={stage} furthest={furthest} complete={done||idx>=5} onGoTo={done||idx>=5?undefined:go}/>
@@ -116,9 +130,9 @@ export default function NumberBatchReview({kind,onMap,student=false}){
    {stage===1&&<article className={card+" space-y-3"}><p>Contoh {step+1} / {l.explore.length}</p><h3 className="text-xl font-bold">{kind==="combine"?["Kira dalam dua bekas","Alih satu snek","Bila satu bekas kosong"][step]:model.title}</h3>{kind!=="combine"&&<p>{model.say}</p>}
     {kind==="write"?<><DigitGuide n={model.numbers[0]}/><details key={step} onToggle={e=>setWriteExamples(e.currentTarget.open)}><summary className="min-h-11 cursor-pointer py-2 font-bold">Lihat contoh 0 hingga 10</summary><div className="flex flex-wrap gap-1">{Array.from({length:11},(_,i)=><button key={i} aria-pressed={sample===i} className={secondary} onClick={()=>N(i)}>{i}</button>)}</div>{sample!==null&&<DigitGuide n={sample}/>}</details></>:kind==="combine"?<><CombineExploreCard key={step} pair={model.numbers} showMove={step===1} narrate={!extraExample}/>{step===2&&<details className="rounded-xl bg-teal-50 p-2" onToggle={e=>setExtraExample(e.currentTarget.open)}><summary className="min-h-11 cursor-pointer py-2 font-bold">Cuba satu lagi: hingga sepuluh</summary>{extraExample&&<CombineExploreCard pair={[5,5]}/>} </details>}</>:<div className="grid gap-2 sm:grid-cols-2">{model.numbers.map((n,i)=><Tens key={n} n={n} label={model.numbers.length===2?(i===0?"Koleksi A":"Koleksi B"):"Koleksi benih"}/>)}</div>}
     <button className={button} onClick={()=>step+1<l.explore.length?nextExample():go(2)}>{step+1<l.explore.length?"Contoh seterusnya":"Cuba sendiri"}</button></article>}
-   {stage===2&&<article className={card+" space-y-3"}><h3 className="text-xl font-bold">Cuba bersama Suku</h3><p>{l.try}</p>
-    {kind==="combine"?<><Parts a={left} b={6-left}/><div className="flex flex-wrap gap-2"><button className={secondary} disabled={left===6} onClick={()=>moveCuba(1)}>Pindah satu ke kiri</button><button className={secondary} disabled={left===0} onClick={()=>moveCuba(-1)}>Pindah satu ke kanan</button></div><p aria-live="polite">{numberWord(left)} dan {numberWord(6-left)}. Semuanya enam.</p></>:kind==="solve"?<Tens n={31} label="Koleksi benih"/>:<DigitGuide n={7}/>}
-    <button className={button} onClick={()=>go(3)}>Teruskan ke Ingat</button></article>}
+   {stage===2&&<article className={card+" space-y-3"}><h3 className="text-xl font-bold">Cuba bersama Suku</h3>{kind==="solve"&&<p>{l.try}</p>}
+    {kind==="combine"?<>{!movedInCuba&&<NumberTouchPrompt name="combine"/>}<Parts a={left} b={6-left} onLeft={()=>{setSentuhKiri(true);moveCuba(-1);}} onRight={()=>{setSentuhKanan(true);moveCuba(1);}}/>{movedInCuba&&<p aria-live="polite">{numberWord(left)} dan {numberWord(6-left)}. Semuanya enam.</p>}</>:kind==="solve"?<Tens n={31} label="Koleksi benih"/>:<SevenTouchTrace onDone={()=>setTraced(true)}/>}
+    <button type="button" className={button} disabled={kind==="write"&&!traced||kind==="combine"&&!(sentuhKiri&&sentuhKanan)} onClick={()=>go(3)}>Teruskan ke Ingat</button></article>}
    {stage===3&&<RecallReveal prompt={l.remember} answer={kind==="write"?"8 · lapan":kind==="combine"?"Dua dan tiga ialah lima.":"Empat puluh dan lima ialah empat puluh lima."}
     revealed={revealed} onReveal={()=>V(v=>!v)} onNext={()=>go(4)}>
     {kind==="write"?<p className="text-3xl font-extrabold">8</p>:kind==="combine"?<Parts a={2} b={3}/>:<Tens n={45} label="Koleksi benih"/>}

@@ -116,7 +116,7 @@ function WritingTrail({stage,done}){
 }
 
 
-function WritingBox({question,onNext,onFeedback,nextLabel="Seterusnya",saving=false}){
+function WritingBox({question,onNext,onFeedback,nextLabel="Seterusnya",saving=false,touchDigits=false}){
   const id=useId();
   const nextRef=useRef(null);
   const [draft,setDraft]=useState("");
@@ -129,6 +129,10 @@ function WritingBox({question,onNext,onFeedback,nextLabel="Seterusnya",saving=fa
     <input id={id} aria-describedby={id+"prompt "+id+"cue"} value={draft} onChange={e=>{setDraft(e.target.value);setResult(null);}}
       inputMode={question.format==="angka"?"numeric":"text"} enterKeyHint="done" autoCapitalize="off" autoCorrect="off" autoComplete="off" spellCheck={false}
       maxLength={40} readOnly={Boolean(result?.correct)} className="block min-h-12 w-full rounded-xl border border-teal-800 px-3 text-lg focus:outline focus:outline-2"/>
+    {touchDigits&&question.format==="angka"&&!result?.correct&&<div className="grid grid-cols-5 gap-2" role="group" aria-label="Papan digit">
+      {Array.from({length:10},(_,i)=><button type="button" className={secondary} key={i} disabled={draft.length>=2} onClick={()=>{setDraft(v=>v+String(i));setResult(null);}}>{i}</button>)}
+      <button type="button" className={secondary+" col-span-5"} disabled={!draft} onClick={()=>{setDraft(v=>v.slice(0,-1));setResult(null);}}>Padam digit terakhir</button>
+    </div>}
     {!result?.correct&&<button type="submit" className={primary}>Semak jawapan</button>}
     <p role="status" aria-atomic="true" className="min-h-6 font-medium">{result?.message}</p>
     {result?.correct&&<button type="button" className={primary} ref={nextRef} onClick={()=>onNext(draft)} disabled={saving}>{nextLabel}</button>}
@@ -261,7 +265,7 @@ export default function TulisTwentyJourney({blocks,sukuAudio,preview=true,onCore
       </details>
       {next(index<2?"Contoh seterusnya":"Cuba sendiri",()=>index<2?go(1,index+1):go(2))}
     </>}
-    {step===2&&<WritingBox key={"try"+index} question={data(4).examples[index]} onFeedback={result=>feedback(data(4).examples[index],result)} onNext={()=>index===0?go(2,1):go(3)} nextLabel={index===0?"Latihan seterusnya":"Tulis di kertas"}/>}
+    {step===2&&<WritingBox touchDigits key={"try"+index} question={data(4).examples[index]} onFeedback={result=>feedback(data(4).examples[index],result)} onNext={()=>index===0?go(2,1):go(3)} nextLabel={index===0?"Latihan seterusnya":"Tulis di kertas"}/>}
     {step===3&&<div className="space-y-3">
       <h3 className="text-lg font-bold">Cuba di kertas</h3>
       <p>Latihan {index+1} / {guidedPaper.length}</p>

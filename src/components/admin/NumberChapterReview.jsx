@@ -1,6 +1,7 @@
 import {MissionPersonalGreeting} from "@/components/lesson/SukuMissionPersonal";
 import {useReviewNumberProgress} from "@/lib/reviewNumberProgress";
 import ReviewNarration,{ReviewNarrationSwitch} from "@/components/lesson/ReviewNarration";
+import {NumberTouchPrompt,numberTouchTile} from "@/components/lesson/NumberTouchPrompt";
 import {ReviewNarrationContext} from "@/lib/reviewNarrationContext";
 import {findNarration,narrationKeys,readNumberNarration} from "@/lib/reviewedNumberNarration";
 import {base44} from "@/api/base44Client";
@@ -72,6 +73,20 @@ const card="min-w-0 space-y-4 break-words rounded-2xl border border-emerald-200 
 function MobileVisual({visual}){
  return visual?<div className="mx-auto w-full min-w-0 max-w-xl overflow-x-auto"><MathVisualDiagram visual={visual}/></div>:null;
 }
+function BundarTouchDistance({onDone}){
+ const [kiri,K]=useState(0),[kanan,N]=useState(0);
+ return <div className="space-y-3"><NumberTouchPrompt name="route"/>
+  <div className="grid grid-cols-2 gap-2" role="group" aria-label="Bawa kereta ke kedua-dua stesen">
+   <button type="button" className={numberTouchTile} disabled={kiri===6} onClick={()=>K(kiri+1)}>← Stesen 70</button>
+   <button type="button" className={numberTouchTile} disabled={kiri!==6||kanan===4} onClick={()=>N(kanan+1)}>Stesen 80 →</button>
+  </div>
+  <div className="grid grid-cols-2 gap-2 rounded-xl bg-emerald-50 p-3 text-center font-bold" role="status">
+   <p>{kiri} langkah ke 70<br/><span aria-hidden="true">🚗</span> di {76-kiri}</p>
+   <p>{kanan} langkah ke 80<br/><span aria-hidden="true">🚗</span> di {76+kanan}</p>
+  </div>
+  {kiri===6&&kanan===4&&<button type="button" className={numberTouchTile} onClick={onDone}>Bandingkan kedua-dua jarak</button>}
+ </div>;
+}
 export function CuratedNumberJourney({kind,lesson,title,onMap,trialClips,student=false,onCoreComplete}){
  const progress=useReviewNumberProgress();
  const [stage,setStage]=useState(0),[furthest,setFurthest]=useState(0),[sample,setSample]=useState(0),[choice,setChoice]=useState(""),[reveal,setReveal]=useState(false),[index,setIndex]=useState(0),[offer,setOffer]=useState(false),[done,setDone]=useState(false);
@@ -93,7 +108,7 @@ export function CuratedNumberJourney({kind,lesson,title,onMap,trialClips,student
    if(index===9){setDone(true);return;}
    setChoice("");setIndex(i=>i+1);
  }
- const [roundSolved,setRoundSolved]=useState(false);
+ const [roundSolved,setRoundSolved]=useState(false),[roundTried,setRoundTried]=useState(false);
  const celebration=useDraftPracticeCelebration(stage===4&&!done?(offer&&kind==="round"?"bundar-mission":!offer?index:null):null);
  const syncEffects=progress.onEffectsChange;
  useEffect(()=>{syncEffects?.(celebration.sound);},[syncEffects,celebration.sound]);
@@ -111,7 +126,7 @@ export function CuratedNumberJourney({kind,lesson,title,onMap,trialClips,student
   title:comparison?"Contoh padanan":"Contoh bundar",explanation:example.correct_reasoning||example.problem_statement,visual:example.visual
  }][sample];
  const roundExample=bundarExamples[sample];
- const go=s=>{if(s===stage)return;setWaitingAudio(false);setStage(s);setFurthest(prev=>Math.max(prev,s));setChoice("");setReveal(false);};
+ const go=s=>{if(s===stage)return;setWaitingAudio(false);setRoundTried(false);setStage(s);setFurthest(prev=>Math.max(prev,s));setChoice("");setReveal(false);};
  const tryStem=comparison?"Bandingkan kumpulan 4 buah dengan kumpulan 7 buah. Kumpulan 4 buah …":"Bundarkan 76 kepada puluh terdekat.";
  const tryAnswer=comparison?"lebih sedikit":"80";
  const choices=comparison?["lebih sedikit","sama banyak","lebih banyak"]:["70","80","76"];
@@ -120,7 +135,7 @@ export function CuratedNumberJourney({kind,lesson,title,onMap,trialClips,student
  return <section aria-label={(student?"Pengembaraan ":"Pratonton ")+title} className="mx-auto w-full max-w-2xl min-w-0 space-y-4 text-teal-950">
   <div className="flex items-center justify-between gap-3"><h2 className="min-w-0 break-words text-2xl font-extrabold">{title}</h2><ReviewNarrationSwitch/></div>
   <SukuTrail stage={stage} furthest={furthest} complete={done||(comparison?(offer||index>=5):roundSolved)} onGoTo={done||offer||index>=5?undefined:go}/>
-  <ReviewNarration slot={comparison&&stage>=1&&stage<=3?null:slot} waiting={waitingAudio} onPlayback={setHeardSlot}/>
+  <ReviewNarration slot={(comparison&&stage>=1&&stage<=3||!comparison&&stage===2&&!roundTried)?null:slot} waiting={waitingAudio} onPlayback={setHeardSlot}/>
   {done?<SukuMissionSuccess mission={kind} onMap={onMap} scene={endingScene} clips={trialClips} audioEnabled={!!voice?.enabled}/>:<>
   {stage===0&&<div className={card}>
    <MissionPersonalGreeting/>
@@ -133,7 +148,8 @@ export function CuratedNumberJourney({kind,lesson,title,onMap,trialClips,student
    <h3 className="text-xl font-bold">{comparison?c.title:roundExample.title}</h3>
    {comparison?<><MobileVisual visual={c.visual}/><p className="whitespace-pre-line">{c.explanation}</p></>:<BundarDistanceGuide {...roundExample} reveal/>}
    <button type="button" className={button} data-suku-next={!voice?.enabled||!voice?.urls?.[slot]?"quiet":heardSlot===slot?"ready":undefined} onClick={()=>{setHeardSlot(null);if(sample===3)go(2);else setSample(i=>i+1);}}>{sample===3?"Cuba sendiri":"Contoh seterusnya"}</button></div>}
-  {!comparison&&stage===2&&<div className={card}><h3 className="text-xl font-bold">Cuba bersama Suku</h3><p>{tryStem}</p>{comparison?<MobileVisual visual={{type:"compare_groups",topLabel:"Kumpulan A",topCount:4,topItem:"rambutan",bottomLabel:"Kumpulan B",bottomCount:7,bottomItem:"rambutan",showPairing:false}}/>:<BundarDistanceGuide start={70} number={76} reveal={choice===tryAnswer}/>}
+  {!comparison&&stage===2&&!roundTried&&<div className={card}><BundarTouchDistance onDone={()=>setRoundTried(true)}/></div>}
+  {!comparison&&stage===2&&roundTried&&<div className={card}><h3 className="text-xl font-bold">Cuba bersama Suku</h3><p>{tryStem}</p>{comparison?<MobileVisual visual={{type:"compare_groups",topLabel:"Kumpulan A",topCount:4,topItem:"rambutan",bottomLabel:"Kumpulan B",bottomCount:7,bottomItem:"rambutan",showPairing:false}}/>:<BundarDistanceGuide start={70} number={76} reveal={choice===tryAnswer}/>}
    <div className="sq-choice-stack" role="group" aria-label="Pilihan jawapan">{choices.map(c=><button type="button" className={neutral} aria-pressed={choice===c} disabled={choice===tryAnswer} key={c} onClick={()=>setChoice(c)}>{c}</button>)}</div>
    {choice&&<p role="status">{choice===tryAnswer?(comparison?"Betul! Kumpulan 7 ada tiga buah berbaki. Jadi kumpulan 4 lebih sedikit.":"Betul! 76 lebih dekat dengan 80."):(comparison?"Cuba padankan dua kumpulan itu satu dengan satu.":"Kira jarak dari 76 ke 70 dan ke 80.")}</p>}
    {choice===tryAnswer&&<button type="button" className={button} onClick={()=>go(3)}>Buka kad imbas</button>}
