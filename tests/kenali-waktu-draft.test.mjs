@@ -15,3 +15,13 @@ test('Kenali Waktu stays within time in a day and sequences four separate events
  for(const q of d.questions){assert.equal(new Set(q.options).size,4);assert.ok(q.options[q.correct_index]);assert.ok(q.explanation);}
  assert.equal(new Set(d.questions.map(x=>x.correct_index)).size,4);
 });
+
+test('Sapaan Suku arrives before the mission and uses the same updated Leda clip in Studio',()=>{
+ const renderer=readFileSync('src/components/lesson/ReviewedStudioJourney.jsx','utf8');
+ assert.ok(renderer.indexOf('data-suku-greeting')>=0);
+ assert.ok(renderer.indexOf('data-suku-greeting')<renderer.indexOf('Misi: Susun jadual Suku'));
+ assert.equal(d.story.dialogue,'Hai, apa khabar? Dah sedia untuk mulakan pengembaraan hari ini?');
+ assert.equal(d.story.sukuJourney.clips.opening,'https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7d95e6df82dde4c9931c9697dd1ca4fa_speech_f9db27d3.audio');
+ assert.ok(renderer.includes('clip==="opening"?KENALI_WAKTU_OPENING_CLIP'));
+ assert.equal(Object.keys(d.story.sukuJourney.clips).length,35);
+});

@@ -1,4 +1,6 @@
 // Modul Studio: waktu dalam sehari dan urutan peristiwa.
+import {KENALI_WAKTU_GREETING,KENALI_WAKTU_OPENING_CLIP} from "../../lib/kenaliWaktuOpening.mjs";
+
 export const KENALI_WAKTU_DRAFT = {
   "id": "kssr-m1-t5-kenali-waktu",
   "topicNumber": 5,
@@ -21,7 +23,7 @@ export const KENALI_WAKTU_DRAFT = {
         "Waktu malam. Langit gelap dan Suku melihat bintang."
       ],
       "clips": {
-        "opening": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/25bcad62e87a1ffcef1587426854332c_speech_0480fef8.audio",
+        "opening": KENALI_WAKTU_OPENING_CLIP,
         "teroka-0": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fba2826f3f381463a973f9391dba5682_speech_882a57d0.audio",
         "teroka-1": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/71bff56c535e2bd4899e458a1d463e2e_speech_dd6bfce1.audio",
         "teroka-2": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f66960047241134816f89b5c11c8fe3b_speech_c40e3edf.audio",
@@ -61,7 +63,7 @@ export const KENALI_WAKTU_DRAFT = {
     "imageUrl": "/kenali-waktu/misi.svg",
     "text": "Di tepi pantai, Suku terjumpa empat kad jadualnya yang bercampur. Suku berjanji hendak makan tengah hari bersama Kawan Ketam.",
     "helpContinuation": "Bantu Suku susun empat kad dari pagi hingga malam. Bilakah mereka akan makan bersama?",
-    "dialogue": "Hai, apa khabar? Jom bantu Suku susun jadualnya!"
+    "dialogue": KENALI_WAKTU_GREETING
   },
   "iCanStatement": "Saya boleh menyatakan pagi, tengah hari, petang dan malam serta menyusun peristiwa dalam sehari.",
   "cpa": {

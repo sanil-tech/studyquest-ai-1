@@ -1,4 +1,6 @@
 import React,{useRef,useState} from "react";
+import sukuPortrait from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
+import {KENALI_WAKTU_GREETING,KENALI_WAKTU_OPENING_CLIP} from "@/lib/kenaliWaktuOpening.mjs";
 import StudyQuestPreviewTrail from "@/components/StudyQuestPreviewTrail";
 import KenaliWaktuDial,{KenaliWaktuScene} from "@/components/lesson/KenaliWaktuDial";
 import {INITIAL_TIME_DIAL,TIME_PERIODS,panelIndexForImage,selectTimeDial} from "@/lib/kenaliWaktuDial.mjs";
@@ -54,14 +56,17 @@ export default function ReviewedStudioJourney({lesson,onFinish,onMap,preview}){
    <button type="button" aria-pressed={voice} className={WANG_BUTTON} onClick={()=>setVoice(x=>!x)}>Suara Suku: {voice?"Hidup":"Mati"}</button></header>
   {page==="core"&&<StudyQuestPreviewTrail stage={phase} furthest={trail.furthest} done={trail.done} onSelect={select}/>}
   <article className={card}>
-  {clip&&<WangNarration key={clip+":"+attempt} slot={clip} clipUrl={media.clips[clip]} waitForArt={clip==="opening"||clip==="closing"}/>}
+  {clip&&<WangNarration key={clip+":"+attempt} slot={clip} clipUrl={clip==="opening"?KENALI_WAKTU_OPENING_CLIP:media.clips[clip]} waitForArt={clip==="closing"}/>}
   {page==="bonus-intro"?<><h3 className={title}>Latihan Bonus</h3><p>Lima soalan bonus tentang urutan waktu.</p><button className={WANG_PRIMARY} onClick={()=>resetQuiz("bonus")}>Mula Bonus</button></>:
    page==="bonus-done"?<><h3 className={title}>Syabas! Bonus selesai.</h3><button className={WANG_PRIMARY} onClick={()=>setPage("core")}>Kembali ke Misi Berjaya</button></>:
    trail.done&&page==="core"?<><h3 className={title}>Misi Berjaya!</h3><img data-story-panel src={media.closingArt} alt="Suku dan Kawan Ketam dengan jadual yang sudah tersusun" className="mx-auto w-full rounded-xl"/><p>{wrap.celebration_message}</p>
     <div className="flex flex-wrap justify-center gap-2"><button className={WANG_PRIMARY} onClick={()=>resetQuiz("bonus-intro")}>Cuba Bonus</button>
     {!preview&&onMap&&<button className={WANG_BUTTON} onClick={onMap}>Kembali ke Peta</button>}</div></>:
-   phase===0?<><h3 className={title}>Misi: Susun jadual Suku</h3><img data-story-panel src={story.image_url} alt="Suku dan Kawan Ketam menjumpai kad jadual bercampur di pantai" className="mx-auto w-full rounded-xl"/>
-    <p>{story.story_text}</p><p>{story.help_continuation}</p><p>{story.mascot_dialogue}</p>
+   phase===0?<><div className="flex items-center gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-left sm:p-4" data-suku-greeting>
+     <img src={sukuPortrait} width="56" height="56" alt="" className="size-12 shrink-0 rounded-full object-cover sm:size-14"/>
+     <div><p className="text-sm font-bold text-emerald-800">Suku Penyu</p><p className="text-base font-semibold text-emerald-950 sm:text-lg">{KENALI_WAKTU_GREETING}</p></div>
+    </div><h3 className={title}>Misi: Susun jadual Suku</h3><img data-story-panel src={story.image_url} alt="Suku dan Kawan Ketam menjumpai kad jadual bercampur di pantai" className="mx-auto w-full rounded-xl"/>
+    <p>{story.story_text}</p><p>{story.help_continuation}</p>
     <button className={WANG_PRIMARY} onClick={go}>Mulakan Pengembaraan</button></>:
    phase===1?<><h3 className={title}>{periods[look]}</h3><KenaliWaktuScene index={look}/>
     <p>{media.explore[look]}</p><p className="text-sm font-semibold">Waktu {look+1} daripada 4</p>
