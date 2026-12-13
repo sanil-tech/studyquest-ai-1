@@ -388,7 +388,8 @@
     },
     "bonus-intro": {
       "text": "Nak cuba lagi? Jom jawab lima soalan bonus.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5ec706805ce2d7869cf6f5986daf8fef_speech_f7786c9b.audio"
+      "pronunciation_input": "Nak cuba lagi? Jom jawab li-ma soalan bonus.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/867cfc00b573042fe43a215080b9ad08_speech_2f1cbb3f.audio"
     },
     "bonus-done": {
       "text": "Syabas! Semua soalan bonus selesai.",
@@ -400,7 +401,8 @@
     },
     "teroka-1": {
       "text": "Kuning empat klip. Biru lima klip. Jalur biru lebih panjang. Tekan Lihat contoh seterusnya.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8a54982febc0875e5eec9df8250209dc_speech_80ed48b0.audio"
+      "pronunciation_input": "Kuning empat klip. Biru li-ma klip. Jalur biru lebih panjang. Tekan Lihat contoh seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4c953a89bcfb46b1dcb6afbc1d58bff4_speech_78e6c046.audio"
     },
     "teroka-2": {
       "text": "Ini tiga cara mengukur: jengkal, langkah dan depa. Lihat cara Suku mengukur. Jengkal dari ibu jari ke jari kelingking. Langkah dari satu pijakan ke pijakan seterusnya. Depa dari hujung jari ke hujung jari dengan tangan lurus ke sisi. Tekan Lihat contoh seterusnya.",
@@ -543,32 +545,32 @@
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/176c11f63ec82f598a8651791a7e0532_speech_59795998.audio"
     },
     "ingat-0-teka": {
-      "text": "Di mana letak klip pertama? Sentuh kad untuk semak.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e6101c9c18a56c095bb369d68a1040d9_speech_1c59bae5.audio"
+      "text": "Di mana letak klip pertama? Sentuh gambar untuk semak.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/bb0d17b96d5ed49eb95b0e98dc0df3b8_speech_f608d3e2.audio"
     },
     "ingat-0-jawapan": {
       "text": "Tepat pada pangkal objek. Tekan Kad seterusnya.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/026c54dd8e75a4bb6cd1947d352b4572_speech_c97351b8.audio"
     },
     "ingat-1-teka": {
-      "text": "Bagaimana susun klip? Sentuh kad untuk semak.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6fe4b5d0f50e5ab58658739cf6f5f46a_speech_3d3a178a.audio"
+      "text": "Bagaimana susun klip? Sentuh gambar untuk semak.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fc0ffc43f8078cf187b791594d21e2ac_speech_3e3e7b67.audio"
     },
     "ingat-1-jawapan": {
       "text": "Rapat tanpa ruang dan tanpa tindih. Tekan Kad seterusnya.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4a005e7e2bc6cab555fc3eb6fe5937b5_speech_e2d426d0.audio"
     },
     "ingat-2-teka": {
-      "text": "Bolehkah guna klip berlainan saiz untuk membanding? Sentuh kad untuk semak.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9d8af04c406c5b4e7c8c442add4040e0_speech_3a339eed.audio"
+      "text": "Bolehkah guna klip berlainan saiz untuk membanding? Sentuh gambar untuk semak.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2a4bfb854673938990d5a760818b5059_speech_0a1b79af.audio"
     },
     "ingat-2-jawapan": {
       "text": "Tidak. Guna klip yang sama saiz. Tekan Kad seterusnya.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4b8919a3117cb02e8b9de13dbdc69da3_speech_04068a6a.audio"
     },
     "ingat-3-teka": {
-      "text": "Mengapa meja yang sama boleh dapat bilangan jengkal berbeza? Sentuh kad untuk semak.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4be7d4afd5aba7692422399955280ad2_speech_06faf523.audio"
+      "text": "Mengapa meja yang sama boleh dapat bilangan jengkal berbeza? Sentuh gambar untuk semak.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d2734667b71ee005164c56225f269792_speech_0efbcc3b.audio"
     },
     "ingat-3-jawapan": {
       "text": "Saiz jengkal boleh berbeza. Tekan Pergi ke Pengukuhan.",
@@ -584,7 +586,8 @@
     },
     "soalan-0-pilihan-1": {
       "text": "lima klip.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8156e5eddb70747a2f60c808f26171de_speech_cec5e501.audio"
+      "pronunciation_input": "Li-ma klip.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/defd1535766e4db8b092d6175701a8ca_speech_fcf5462a.audio"
     },
     "soalan-0-pilihan-2": {
       "text": "enam klip.",
@@ -596,7 +599,8 @@
     },
     "soalan-0-betul": {
       "text": "Betul! Ada lima klip tanpa ruang atau tindih.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a82a7a1520ac8b87b671caf0f52a7eff_speech_6edbd01e.audio"
+      "pronunciation_input": "Betul! Ada li-ma klip tanpa ruang atau tindih.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8cbfc0b59424b554670774df75d051c2_speech_bbdbcbda.audio"
     },
     "soalan-1-stem": {
       "text": "Yang mana lebih panjang? Sentuh satu jawapan.",
@@ -720,11 +724,13 @@
     },
     "soalan-6-stem": {
       "text": "Bolehkah terus banding lima klip kecil dengan empat klip besar? Sentuh satu jawapan.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2ddf437059fc176b5ec1c8c19bf17084_speech_f587ceee.audio"
+      "pronunciation_input": "Bolehkah terus banding li-ma klip kecil dengan empat klip besar? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/aae05632d2ae6ed665483e488c72e474_speech_7b2e40bb.audio"
     },
     "soalan-6-pilihan-0": {
       "text": "Ya, lima lebih besar.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/08c87523c698326fe944464d41e1971d_speech_31ff3d56.audio"
+      "pronunciation_input": "Ya, li-ma lebih besar.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e34313f72a7e727cce995aa31af2247a_speech_7454c571.audio"
     },
     "soalan-6-pilihan-1": {
       "text": "Belum, ukur dengan klip sama saiz.",
@@ -792,7 +798,8 @@
     },
     "soalan-9-stem": {
       "text": "Jarak jambatan lima batang aiskrim. Jalur mana tepat? Sentuh satu jawapan.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/eb6475b3f6cb908c6e39860155ff700b_speech_9b9a99df.audio"
+      "pronunciation_input": "Jarak jambatan li-ma batang aiskrim. Jalur mana tepat? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/69ff674cd3e0bdaa08502685b644251d_speech_9e0f4484.audio"
     },
     "soalan-9-pilihan-0": {
       "text": "A, empat batang.",
@@ -800,7 +807,8 @@
     },
     "soalan-9-pilihan-1": {
       "text": "B, lima batang.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/028ae15e48efc234f928218ccffb6ffd_speech_1150a310.audio"
+      "pronunciation_input": "B, li-ma batang.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e429b88a94ce5afc520d93c32a6d60c1_speech_e9a3f9a1.audio"
     },
     "soalan-9-pilihan-2": {
       "text": "C, enam batang.",

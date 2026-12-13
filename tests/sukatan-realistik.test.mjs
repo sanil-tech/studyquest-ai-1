@@ -40,3 +40,18 @@ test("independent practice requires 4 and 6 manual placements before accepting f
  }
  assert.equal(task.steps[2].target,'Jalur hijau');
 });
+
+test("all four memory diagrams in Ukur Panjang are tappable and the audio instructs pupils to touch the picture",()=>{
+ const ui=readFileSync(new URL("../src/components/lesson/StudioDraftJourney.jsx",import.meta.url),"utf8");
+ const clips=JSON.parse(readFileSync(new URL("../src/data/kssr/sukatanLedaClips.json",import.meta.url)))["ukur-panjang"];
+ assert.match(ui,/pictureReveal=media.kind==="ukur-panjang"&&Boolean\(flash.visual\)/);
+ assert.match(ui,/aria-label=\{revealed\?"Sembunyikan jawapan":"Sentuh gambar untuk semak"\}/);
+ assert.match(ui,/aria-expanded=\{revealed\}/);
+ assert.match(ui,/onClick=\{\(\)=>reveal\(value=>!value\)\}/);
+ assert.equal(lesson.ingat.length,4);
+ for(const [i,c] of lesson.ingat.entries()){
+  assert.ok(c.visual);
+  assert.equal(clips["ingat-"+i+"-teka"].text,c.front+" Sentuh gambar untuk semak.");
+ }
+ assert.equal(Object.values(clips).filter(a=>a.pronunciation_input?.includes("i-ma")).length,8);
+});
