@@ -11,7 +11,8 @@ export function spokenChoicePlan(clips,prefix,choices,stemKey=prefix+"-stem"){
 export function spokenChoiceMaster(plan,choices){
  if(!Array.isArray(plan)||!Array.isArray(choices)||plan.length!==choices.length+1)return null;
  const take=masterIndex[plan.map(step=>step.url).join("|")];
- const label=value=>String(value).trim().replace(/[.!?]+$/u,"").replace(/\s+/gu," ").toLocaleLowerCase("ms-MY");
+ const numbers=["sifar","satu","dua","tiga","empat","lima","enam","tujuh","lapan","sembilan","sepuluh","sebelas","dua belas"];
+ const label=value=>String(value).replace(/\b(?:1[0-2]|[0-9])\b/gu,d=>numbers[Number(d)]).trim().replace(/[.!?]+$/u,"").replace(/\s+/gu," ").toLocaleLowerCase("ms-MY");
  return take&&take.labels.every((value,index)=>label(value)===label(choices[index]))?take:null;
 }
 export function spokenChoiceMasterOption(take,time,playing){
