@@ -1,0 +1,542 @@
+{
+  "soalan-1": {
+    "slots": [
+      {
+        "slot": "soalan-1-stem",
+        "text": "Lihat dua beg. Sama berat atau tidak sama berat? Sentuh satu jawapan.",
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1583849f4d1f98c3e29b506861e7de82_speech_f355a237.audio"
+      },
+      {
+        "slot": "soalan-1-pilihan-0",
+        "text": "Beg A lebih berat.",
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1b8958a1ad42bee50f93e995b16ae059_speech_accf99ba.audio"
+      },
+      {
+        "slot": "soalan-1-pilihan-1",
+        "text": "Beg B lebih berat.",
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2cb9a48e11deed292626146f8164c380_speech_b0ed5825.audio"
+      },
+      {
+        "slot": "soalan-1-pilihan-2",
+        "text": "Sama berat.",
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/251bf5e8ec39c096e8baeb1054bf0ef6_speech_7678466a.audio"
+      }
+    ],
+    "source": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/76bef4dc14dd72be1cdcd5f304fed96b_speech_a24cfce1.audio",
+    "pcm_sha256": "06ee6492aef379932919135618db2337b168b6b7a66f2f3730153668cfc27731",
+    "parts": [
+      {
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/68f4b7387b43b8e3c2099fb81b6587c6_studyquest-jisim-q2-take1-soalan.wav",
+        "range": [
+          0,
+          5.655
+        ],
+        "pcm_sha256": "9bb2a57d86bfb617209f2aa9c2e8ea2480c6fd5e24c376ad69e6e5136bcd6810"
+      },
+      {
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e6f370eb3510b42fad7f0f5c6428dd6c_studyquest-jisim-q2-take1-pilihan-1.wav",
+        "range": [
+          5.655,
+          7.61
+        ],
+        "pcm_sha256": "73a7b7e7e0f654f0971eaefed24d9079671c6c9458850e0e14b1e44661cc3909"
+      },
+      {
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/14147944e69ba286ec58b5d1b18c75ea_studyquest-jisim-q2-take1-pilihan-2.wav",
+        "range": [
+          7.61,
+          9.385
+        ],
+        "pcm_sha256": "9edecac563b9abf13268621b666888814b76fd9097d37b97c169da476bbb43c5"
+      },
+      {
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4bbab24fb7dfadd05b1f5a0229f5e77c_studyquest-jisim-q2-take1-pilihan-3.wav",
+        "range": [
+          9.385,
+          10.44
+        ],
+        "pcm_sha256": "0204195f652b4180c2b6caeeefa4be63e37d2a52b0cd2b504deae17ad3c1c2d2"
+      }
+    ]
+  },
+  "soalan-2": {
+    "slots": [
+      {
+        "slot": "soalan-2-stem",
+        "text": "Lihat penimbang. Buah mana lebih berat? Sentuh satu jawapan.",
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5120fc098af8160772d04a7ac0d87b0f_speech_f0585318.audio"
+      },
+      {
+        "slot": "soalan-2-pilihan-0",
+        "text": "Mangga.",
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4c1c781baf011d8e3dadf41c70685c1f_speech_355bfd60.audio"
+      },
+      {
+        "slot": "soalan-2-pilihan-1",
+        "text": "Betik.",
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4c677765edebd25f5aedc2a6aff6b55f_speech_32762e99.audio"
+      },
+      {
+        "slot": "soalan-2-pilihan-2",
+        "text": "Sama berat.",
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/251bf5e8ec39c096e8baeb1054bf0ef6_speech_7678466a.audio"
+      }
+    ],
+    "source": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/16cec7cc2530288ef3aa095b5940b1a5_speech_97b84002.audio",
+    "pcm_sha256": "e06bc03174a13a2b66cf6229789faff6ab735cbdf96a23b45e676f9ab7d611cd",
+    "parts": [
+      {
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/36f803f1ea48524251f85298697633c3_studyquest-jisim-q3-take1-soalan.wav",
+        "range": [
+          0,
+          6.285
+        ],
+        "pcm_sha256": "fd671c8be72eacae95d8769c2fe32a9ab4297c62338500502210756efb5d273a"
+      },
+      {
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/13aaec6112194d2859c90a75c9ba2aa3_studyquest-jisim-q3-take1-pilihan-1.wav",
+        "range": [
+          6.285,
+          7.885
+        ],
+        "pcm_sha256": "c37b1e5a1c75e87f2489e794bb2d2d28bbfb0d8da0de8cef725f714811ef64ac"
+      },
+      {
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3d616b8496c0e1608c77e1d7e84c7000_studyquest-jisim-q3-take1-pilihan-2.wav",
+        "range": [
+          7.885,
+          9.25
+        ],
+        "pcm_sha256": "ebf3f7c10ddc983e2d2e5437dc99669c9ff641383e38b6b3593d4394c0533d93"
+      },
+      {
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2c2489df3096dadc244ec2d0374918f3_studyquest-jisim-q3-take1-pilihan-3.wav",
+        "range": [
+          9.25,
+          10.8
+        ],
+        "pcm_sha256": "a87d079196c5816441a591af73cc0e7802f24b950f6e1dd0bf20d3dd6fad1b6f"
+      }
+    ]
+  },
+  "soalan-3": {
+    "slots": [
+      {
+        "slot": "soalan-3-stem",
+        "text": "Piring mana membawa objek yang lebih berat? Sentuh satu jawapan.",
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8bec067b6fc3923ac31725ed51b96cf2_speech_fa1685a7.audio"
+      },
+      {
+        "slot": "soalan-3-pilihan-0",
+        "text": "Piring yang naik.",
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7d80b261692bc9364e06ee69edaa55e0_speech_c6f1101f.audio"
+      },
+      {
+        "slot": "soalan-3-pilihan-1",
+        "text": "Tiada beza.",
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d485ee95bdf06fff61e7f88f58440a38_speech_9d7723a0.audio"
+      },
+      {
+        "slot": "soalan-3-pilihan-2",
+        "text": "Piring yang turun.",
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/484d3c93a165e0d4d72dd37e9d12e58f_speech_27b1ed5d.audio"
+      }
+    ],
+    "source": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/030ff815c0fc623e98c5d6d382bcf53a_speech_2750f712.audio",
+    "pcm_sha256": "342351fc83e1d1adf8ab2408115769ca44b837b8b4d9bd39c07dde1df3f3bf13",
+    "parts": [
+      {
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fa1c0aa2f6709bab9cc62c111b9f8351_studyquest-jisim-q4-take1-soalan.wav",
+        "range": [
+          0,
+          5.14
+        ],
+        "pcm_sha256": "7fdb8506972d9e02fb2f8c76562f2aa132509512db84f2890bc7d8ef8073fade"
+      },
+      {
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f6d4479eab7c6ec93d130ff8bfe93b1f_studyquest-jisim-q4-take1-pilihan-1.wav",
+        "range": [
+          5.14,
+          6.95
+        ],
+        "pcm_sha256": "47d0396dc9fc5225ef9875c268aa8ca399e1e2ac5691e35592c6d140f87dde64"
+      },
+      {
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e5fd44cadfa6ec0a0acc6ab81b374f66_studyquest-jisim-q4-take1-pilihan-2.wav",
+        "range": [
+          6.95,
+          8.405
+        ],
+        "pcm_sha256": "4962b9e6484dfebfaa563a6320269a4621a84147429733ede26d6fa5c9c19358"
+      },
+      {
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2e44648994503e16bd6e06f9fece7dd3_studyquest-jisim-q4-take1-pilihan-3.wav",
+        "range": [
+          8.405,
+          9.68
+        ],
+        "pcm_sha256": "3567f6bdd7fc112aec13319fe77ac2ec7be338d34115dcfbcbad061f254c9a20"
+      }
+    ]
+  },
+  "soalan-4": {
+    "slots": [
+      {
+        "slot": "soalan-4-stem",
+        "text": "Alat mana digunakan untuk membandingkan jisim? Sentuh satu jawapan.",
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/cbf253d005744afe01a2acd68a40eda3_speech_2d4dd107.audio"
+      },
+      {
+        "slot": "soalan-4-pilihan-0",
+        "text": "Penimbang dua piring.",
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6738258498d1a778b0664bb5b5ac0aa0_speech_1ffbb2fb.audio"
+      },
+      {
+        "slot": "soalan-4-pilihan-1",
+        "text": "Pembaris.",
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6149058db96aa5b6108a25c1f403c7a2_speech_296a55d1.audio"
+      },
+      {
+        "slot": "soalan-4-pilihan-2",
+        "text": "Cawan.",
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0f00d7ae543590425c9230f9a3331dc9_speech_3e087b51.audio"
+      }
+    ],
+    "source": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/30c1cc7f474523b14ee2b76f59e7acf4_speech_78515e8c.audio",
+    "pcm_sha256": "7e16a991a7d14ba72144c51f4cabfe9baaf6476ababc004b4fdd6fd4d3e412df",
+    "parts": [
+      {
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e0486bff20f32c6724c39e99183858bb_studyquest-jisim-q5-take1-soalan.wav",
+        "range": [
+          0,
+          4.79
+        ],
+        "pcm_sha256": "db81dda79cddefab60a723d43f91c9e5e3ae252126be57b507c7691bdfcc231c"
+      },
+      {
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/cf195c4590daed1c425ca1af8203048d_studyquest-jisim-q5-take1-pilihan-1.wav",
+        "range": [
+          4.79,
+          6.755
+        ],
+        "pcm_sha256": "a3aa4f0b3a6dea6b5d7871422aa36c3296a3d7e3d7a86a41ba3abe01539c9210"
+      },
+      {
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/39b2a03e42284f152568062029abb714_studyquest-jisim-q5-take1-pilihan-2.wav",
+        "range": [
+          6.755,
+          8.155
+        ],
+        "pcm_sha256": "15e4cba57c2174b0eb01924cc136b4440e377dea2427e0033f8d222991221c40"
+      },
+      {
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/62e2879773340b6a24c7011fcb0a2260_studyquest-jisim-q5-take1-pilihan-3.wav",
+        "range": [
+          8.155,
+          9.08
+        ],
+        "pcm_sha256": "9dd778cae074ee166dce3405cf276fd744d44c8234c8a6750d6639281797b0b3"
+      }
+    ]
+  },
+  "soalan-5": {
+    "slots": [
+      {
+        "slot": "soalan-5-stem",
+        "text": "Span lebih besar daripada batu. Objek mana lebih berat? Sentuh satu jawapan.",
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/082aa11b2b6e475e5c7613bdef2f41e0_speech_cc9d1386.audio"
+      },
+      {
+        "slot": "soalan-5-pilihan-0",
+        "text": "Span.",
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7615168a03948e4c941a9f95fd7cc0d1_speech_67be790d.audio"
+      },
+      {
+        "slot": "soalan-5-pilihan-1",
+        "text": "Batu.",
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/af84909d6570dcab8a332dfa5bb02166_speech_ec35de38.audio"
+      },
+      {
+        "slot": "soalan-5-pilihan-2",
+        "text": "Sama berat.",
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/251bf5e8ec39c096e8baeb1054bf0ef6_speech_7678466a.audio"
+      }
+    ],
+    "source": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ffcbe50ce1148bfcfdbc4d9ed1b91989_speech_31e26236.audio",
+    "pcm_sha256": "e4aac3fc1ecfe19b471ca38d181b22379b7c3ea88e48e260d93bdef0151c7c49",
+    "parts": [
+      {
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/95edc9e3b3b2e3f7b0374819344f75ed_studyquest-jisim-q6-take1-soalan.wav",
+        "range": [
+          0,
+          5.455
+        ],
+        "pcm_sha256": "d2ecc2d3484da882845d213ac14508cddbcdfc9e5b2059349cf40bef82dd12a5"
+      },
+      {
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/092a224a3a813ae2d02f31b0324fc65a_studyquest-jisim-q6-take1-pilihan-1.wav",
+        "range": [
+          5.455,
+          6.695
+        ],
+        "pcm_sha256": "54e8c70871454e5006003cb6b8980cbbfb1e66ec3f86eb9ebab1048215da2134"
+      },
+      {
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f51df5f9d3021d8fd6201a0a62a3f8ef_studyquest-jisim-q6-take1-pilihan-2.wav",
+        "range": [
+          6.695,
+          7.825
+        ],
+        "pcm_sha256": "fe533c29b9a47951683f24b59adf4e984023105d986ff705c9cac28e75fdbed1"
+      },
+      {
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3ae55a0165ed19cbfc7545d30bed5c33_studyquest-jisim-q6-take1-pilihan-3.wav",
+        "range": [
+          7.825,
+          8.96
+        ],
+        "pcm_sha256": "ee379cc947d76ccd62c64ef7a6e1395caed8cc799e9bf88a6c56cf7141e7c169"
+      }
+    ]
+  },
+  "soalan-6": {
+    "slots": [
+      {
+        "slot": "soalan-6-stem",
+        "text": "Bandingkan dua kotak. Kotak biru bagaimana? Sentuh satu jawapan.",
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4869dc22ae647901a38ec53aef6ae50f_speech_c8ee297d.audio"
+      },
+      {
+        "slot": "soalan-6-pilihan-0",
+        "text": "Lebih berat.",
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c05e4362706262cd3a462faa953cc176_speech_6fa381ed.audio"
+      },
+      {
+        "slot": "soalan-6-pilihan-1",
+        "text": "Sama berat.",
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/251bf5e8ec39c096e8baeb1054bf0ef6_speech_7678466a.audio"
+      },
+      {
+        "slot": "soalan-6-pilihan-2",
+        "text": "Lebih ringan.",
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3ebe5dc7762794daa4c9c1fa6a8e0064_speech_e7507888.audio"
+      }
+    ],
+    "source": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4f82199216cc0eaed8c63eab9b5cd023_speech_1446347b.audio",
+    "pcm_sha256": "8a8fe34aa6489c3f2c96a4ef75879d3e75e03ad4e539971e9409fb82ba73db61",
+    "parts": [
+      {
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c0dba0854fc292751b09dbce396bce82_studyquest-jisim-q7-take1-soalan.wav",
+        "range": [
+          0,
+          6.05
+        ],
+        "pcm_sha256": "a378180202fc5aad0d38cd314b025a20b5d44eaf54f4940fb95daf8bc788f538"
+      },
+      {
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/728a9efe1add4df77b99b61cb2929ab7_studyquest-jisim-q7-take1-pilihan-1.wav",
+        "range": [
+          6.05,
+          7.66
+        ],
+        "pcm_sha256": "31cf8b671969ff87d4e3b1e2cce437d5de79ee96e7e74c5aebc6e932f8d47511"
+      },
+      {
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/dcbeecf867dfa662bf67655a656c7615_studyquest-jisim-q7-take1-pilihan-2.wav",
+        "range": [
+          7.66,
+          9.16
+        ],
+        "pcm_sha256": "98f8e9449c374d2d7858b191f293eca93d0d8d95adab36e7f4d604595bbe5480"
+      },
+      {
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/90bd820ec800c7b841381d60dc3fa974_studyquest-jisim-q7-take1-pilihan-3.wav",
+        "range": [
+          9.16,
+          10.6
+        ],
+        "pcm_sha256": "07ddf44fdb93b17b7fcfedb38d65284d0d9b32b97549b91072ce2f2e9675c595"
+      }
+    ]
+  },
+  "soalan-7": {
+    "slots": [
+      {
+        "slot": "soalan-7-stem",
+        "text": "Sebelum menimbang, apa yang kamu periksa? Sentuh satu jawapan.",
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/36baf953e1105621950f0e8a6801b010_speech_2a948547.audio"
+      },
+      {
+        "slot": "soalan-7-pilihan-0",
+        "text": "Piring kosong seimbang.",
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/74dc714671d5955b75f999d528ab121a_speech_7be41497.audio"
+      },
+      {
+        "slot": "soalan-7-pilihan-1",
+        "text": "Piring kiri lebih tinggi.",
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8fc8913af7b7910a63e24c27065655ec_speech_412d9fcc.audio"
+      },
+      {
+        "slot": "soalan-7-pilihan-2",
+        "text": "Piring kanan lebih tinggi.",
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d0148b641d45e86a6a16a296b00f06df_speech_bdb64451.audio"
+      }
+    ],
+    "source": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fce11dee3f0d25c86ae2d6a954c1fd67_speech_d36adc45.audio",
+    "pcm_sha256": "4643f04ffd09597c46ec8d8e1016a552f9457dc41331cb6153b4c4fdbabc96e8",
+    "parts": [
+      {
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b2f1d1559f3d1381ef1c69646f81d067_studyquest-jisim-q8-take1-soalan.wav",
+        "range": [
+          0,
+          4.865
+        ],
+        "pcm_sha256": "3e26fd10c9ce912f3f9a34a5f46f0646cf599ca3b60c524d8afaadd4e0f95c9e"
+      },
+      {
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e16a604ca2eaaf23b0ba20976a75e77c_studyquest-jisim-q8-take1-pilihan-1.wav",
+        "range": [
+          4.865,
+          6.93
+        ],
+        "pcm_sha256": "430997ba5de100d3d398869bf651534ff7315b3de6f056961f0ef59827aa6a08"
+      },
+      {
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/32cebe686c4df613ecd1cfc47945d0fa_studyquest-jisim-q8-take1-pilihan-2.wav",
+        "range": [
+          6.93,
+          9.115
+        ],
+        "pcm_sha256": "87cb3fa4e400f2a398788ffc398afbe07f86bc447a6f16544d7fd1e233521904"
+      },
+      {
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/aad3f331a0e4da4c1e18989500449837_studyquest-jisim-q8-take1-pilihan-3.wav",
+        "range": [
+          9.115,
+          11
+        ],
+        "pcm_sha256": "063a4799c8ebee66ca519803c8e71dbbb4d8640183f331a4bc554903037fe065"
+      }
+    ]
+  },
+  "soalan-8": {
+    "slots": [
+      {
+        "slot": "soalan-8-stem",
+        "text": "Dua beg berlainan saiz pada piring sama tinggi. Apakah yang sama? Sentuh satu jawapan.",
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7463f70c140938940970cee7c533f2ea_speech_082be55e.audio"
+      },
+      {
+        "slot": "soalan-8-pilihan-0",
+        "text": "Warna.",
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1cf169c221821434eee5640035344e7c_speech_3e191c96.audio"
+      },
+      {
+        "slot": "soalan-8-pilihan-1",
+        "text": "Jisim.",
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/29e8f4f5e64c6dec375ac734807051ea_speech_4b1391ff.audio"
+      },
+      {
+        "slot": "soalan-8-pilihan-2",
+        "text": "Saiz.",
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d24e3150b9d350c605df8b29ac2ab3e2_speech_5eeddd70.audio"
+      }
+    ],
+    "source": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/313fc59079dc2159cdd40be9341889bf_speech_bfedbe1d.audio",
+    "pcm_sha256": "706b86e9c04caa8e2e6bb7024e01805c55b838b8621391ef0108c89bfdcf2a19",
+    "parts": [
+      {
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a639ae3389195eac677df78daba2c39e_studyquest-jisim-q9-take1-soalan.wav",
+        "range": [
+          0,
+          7.78
+        ],
+        "pcm_sha256": "8615f33a4aece434940a05819f3c11d15f94b5c7bc881e283bba823de179190b"
+      },
+      {
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fda6dbe001104b06f77dce4366566b7b_studyquest-jisim-q9-take1-pilihan-1.wav",
+        "range": [
+          7.78,
+          9.23
+        ],
+        "pcm_sha256": "0b8c38f0f682682a53f39e25e6b54501781477ea6c7eff5b24d608a0ec982e09"
+      },
+      {
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f7c35a7443e00ef3650ff052cb3d0783_studyquest-jisim-q9-take1-pilihan-2.wav",
+        "range": [
+          9.23,
+          10.555
+        ],
+        "pcm_sha256": "97cef3d5433d131fa84c76d700d709069fd3e354395209da9ab07e66400d8f82"
+      },
+      {
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e023a05fdc6a0460bad15d59a89683f5_studyquest-jisim-q9-take1-pilihan-3.wav",
+        "range": [
+          10.555,
+          11.92
+        ],
+        "pcm_sha256": "a2fe4b5dabe987405f0bc0cf0b411b487c0bbedcbd262e4d72938bd94c9dff88"
+      }
+    ]
+  },
+  "soalan-9": {
+    "slots": [
+      {
+        "slot": "soalan-9-stem",
+        "text": "Bandingkan buku dan patung. Mana lebih ringan? Sentuh satu jawapan.",
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d4ad47e31420db88908bd26c730c4e04_speech_a1b0f081.audio"
+      },
+      {
+        "slot": "soalan-9-pilihan-0",
+        "text": "Buku.",
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/615e0180d3ff052f56830164b9ed7cc7_speech_4d92da2f.audio"
+      },
+      {
+        "slot": "soalan-9-pilihan-1",
+        "text": "Sama berat.",
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/251bf5e8ec39c096e8baeb1054bf0ef6_speech_7678466a.audio"
+      },
+      {
+        "slot": "soalan-9-pilihan-2",
+        "text": "Patung.",
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/77def140a18a5883303d0a6b8e0f419d_speech_6b5c0907.audio"
+      }
+    ],
+    "source": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/40743afdaec07af52da64024dc7a000f_speech_cae8fd16.audio",
+    "pcm_sha256": "e42e036b2af6a97b223cc4200762499a43eb603a8b09f5d0e27ea260dbb4753c",
+    "parts": [
+      {
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3033e68259e445e2c6f33b5a12d39f1c_studyquest-jisim-q10-take1-soalan.wav",
+        "range": [
+          0,
+          5.855
+        ],
+        "pcm_sha256": "28d12579dbdd335f3a0f690c230d4da578e71fbd477ccd5733433f0bcc1e55d0"
+      },
+      {
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3b4d28a7fa85d88989f3ac49749478d5_studyquest-jisim-q10-take1-pilihan-1.wav",
+        "range": [
+          5.855,
+          7.295
+        ],
+        "pcm_sha256": "de209cc1cc6ac1eb5ca6606971f88584f5584c6d773f04a6f5d855439ca1f489"
+      },
+      {
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7aba62acfa3923dbe8d4a92806844e0a_studyquest-jisim-q10-take1-pilihan-2.wav",
+        "range": [
+          7.295,
+          8.785
+        ],
+        "pcm_sha256": "4b979326434af525d00ec1e6293371dbf9ee2ce967f98a4905b262e57dea35d2"
+      },
+      {
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7bc20eede6c420a669f25279c85d124a_studyquest-jisim-q10-take1-pilihan-3.wav",
+        "range": [
+          8.785,
+          9.8
+        ],
+        "pcm_sha256": "41f53dbf9156af3f08093308ea408f931df20b7521e0b4f9682f1af3c511d5ea"
+      }
+    ]
+  }
+}
