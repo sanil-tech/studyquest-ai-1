@@ -1444,5 +1444,41 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/29e8f4f5e64c6dec375ac734807051ea_speech_4b1391ff.audio",
     "voice": "Leda",
     "model": "gemini_2_5_flash_tts"
+  },
+  "Saiz.": {
+    "text": "Saiz.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d24e3150b9d350c605df8b29ac2ab3e2_speech_5eeddd70.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Betul! Piring sama tinggi. Jisim kedua-dua beg sama.": {
+    "text": "Betul! Piring sama tinggi. Jisim kedua-dua beg sama.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3d57651ef56c6752a2640f871f325f66_speech_7507b6f7.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Bandingkan buku dan patung. Mana lebih ringan? Sentuh satu jawapan.": {
+    "text": "Bandingkan buku dan patung. Mana lebih ringan? Sentuh satu jawapan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d4ad47e31420db88908bd26c730c4e04_speech_a1b0f081.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Buku.": {
+    "text": "Buku.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/615e0180d3ff052f56830164b9ed7cc7_speech_4d92da2f.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Patung.": {
+    "text": "Patung.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/77def140a18a5883303d0a6b8e0f419d_speech_6b5c0907.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Betul! Piring patung lebih tinggi. Patung lebih ringan daripada buku.": {
+    "text": "Betul! Piring patung lebih tinggi. Patung lebih ringan daripada buku.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0a45985219f09dfbdb9019a9598289ac_speech_e85ac15b.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
   }
 }
