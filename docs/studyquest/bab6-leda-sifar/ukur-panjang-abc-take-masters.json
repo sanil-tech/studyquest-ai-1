@@ -194,5 +194,101 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/eb624ad79ac8aef17275f4125dfeec16_speech_6c9b7ecf.audio",
     "model": "gemini_2_5_flash_tts",
     "voice": "Leda"
+  },
+  "soalan-1": {
+    "input": "Yang mana lebih panjang? Sentuh satu jawapan.\n\nPenyepit.\n\nSama panjang.\n\nPensel.",
+    "parts": [
+      {
+        "slot": "soalan-1-stem",
+        "text": "Yang mana lebih panjang? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-1-pilihan-0",
+        "text": "Penyepit."
+      },
+      {
+        "slot": "soalan-1-pilihan-1",
+        "text": "Sama panjang."
+      },
+      {
+        "slot": "soalan-1-pilihan-2",
+        "text": "Pensel."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4926ec4f835266fbb9f1e1e40c4e814e_speech_15ab196a.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "soalan-2": {
+    "input": "Susunan klip mana tepat? Sentuh satu jawapan.\n\nGambar A.\n\nGambar B.\n\nGambar C.",
+    "parts": [
+      {
+        "slot": "soalan-2-stem",
+        "text": "Susunan klip mana tepat? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-2-pilihan-0",
+        "text": "Gambar A."
+      },
+      {
+        "slot": "soalan-2-pilihan-1",
+        "text": "Gambar B."
+      },
+      {
+        "slot": "soalan-2-pilihan-2",
+        "text": "Gambar C."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/85ee3cb9560142711159d1c195d5fe83_speech_3130e493.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "soalan-3": {
+    "input": "Jengkal manakah perlukan lebih banyak untuk meja yang sama? Sentuh satu jawapan.\n\nJengkal besar.\n\nSama banyak.\n\nJengkal kecil.",
+    "parts": [
+      {
+        "slot": "soalan-3-stem",
+        "text": "Jengkal manakah perlukan lebih banyak untuk meja yang sama? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-3-pilihan-0",
+        "text": "Jengkal besar."
+      },
+      {
+        "slot": "soalan-3-pilihan-1",
+        "text": "Sama banyak."
+      },
+      {
+        "slot": "soalan-3-pilihan-2",
+        "text": "Jengkal kecil."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a1239f70074aa1ba338dc205fa355ca2_speech_3980d84c.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "soalan-4": {
+    "input": "Dua reben masing-masing enam klip sama saiz. Bagaimana panjangnya? Sentuh satu jawapan.\n\nBiru lebih panjang.\n\nKuning lebih panjang.\n\nSama panjang.",
+    "parts": [
+      {
+        "slot": "soalan-4-stem",
+        "text": "Dua reben masing-masing enam klip sama saiz. Bagaimana panjangnya? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-4-pilihan-0",
+        "text": "Biru lebih panjang."
+      },
+      {
+        "slot": "soalan-4-pilihan-1",
+        "text": "Kuning lebih panjang."
+      },
+      {
+        "slot": "soalan-4-pilihan-2",
+        "text": "Sama panjang."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/68bff962d8d7ffcb9120e8d1abdb840e_speech_3b818dc0.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
   }
 }
