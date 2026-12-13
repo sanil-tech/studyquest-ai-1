@@ -23,7 +23,7 @@ export function studioAudioUrl(url,appId=STUDIO_VERIFIED_APP_ID){
  if(typeof url!=="string")return false;
  const prefix="https://media.base44.com/files/public/"+appId+"/";
  const file=url.startsWith(prefix)?url.slice(prefix.length):"";
- return /^[a-zA-Z0-9_-]+(?:\.[a-zA-Z0-9_-]+)*\.(?:wav|mp3|ogg)$/i.test(file);
+ return /^[a-zA-Z0-9_-]+(?:\.[a-zA-Z0-9_-]+)*\.(?:wav|mp3|ogg)$/i.test(file)||/^[0-9a-f]{32}_speech_[0-9a-f]{8}\.audio$/i.test(file);
 }
 export function studioClipsFromAssets(scripts,assets,appId=STUDIO_VERIFIED_APP_ID){
  if(!isRecord(scripts)||!isRecord(assets)||!needs.every(k=>Object.hasOwn(scripts,k)))return null;
