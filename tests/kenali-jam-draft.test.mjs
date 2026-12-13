@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {JAM_MISSION,JAM_TASKS,JAM_CARDS,JAM_EXPLORE,JAM_FACE_BEATS,JAM_QUESTIONS,JAM_AUDIO_SCRIPTS,KENALI_JAM_DRAFT} from "../src/data/kssr/kenaliJamDraft.mjs";
-import {CLOCK_NUMBERS,clockMovement,clockTaskResult} from "../src/lib/kenaliJamClock.mjs";
+import {CLOCK_NUMBERS,clockMovement,clockQuarterAt,clockTaskResult} from "../src/lib/kenaliJamClock.mjs";
 import {isReviewedStudioLesson,splitReviewedQuiz} from "../src/lib/reviewedStudioJourney.mjs";
 test("Studio uses the same Jejak Suku shape and five core + five bonus for Kenali Jam dan Masa",()=>{
  const source=readFileSync("src/data/kssr/matematikTahun1.js","utf8");
@@ -34,7 +34,7 @@ test("Cuba saiz jarum dan tempoh menolak cubaan salah; arahan audio siap untuk s
  assert.equal(JAM_CARDS.length,4);
  for(const k of ["opening","teroka-0","cuba-4","cuba-cuba-4","cuba-betul-4","ingat-teka-3","ingat-3","soalan-9","betul-9","closing"])
   assert.ok(JAM_AUDIO_SCRIPTS[k]);
- assert.equal(Object.keys(JAM_AUDIO_SCRIPTS).length,55);
+ assert.equal(Object.keys(JAM_AUDIO_SCRIPTS).length,57);
  assert.equal(Object.keys(KENALI_JAM_DRAFT.story.sukuJourney.clips).length,0);
 });
 
@@ -51,8 +51,8 @@ test("Ilustrasi pembuka dan penutup ialah babak berasingan; rajah jam kekal dija
 });
 
 test("Teroka ties one teaching cue to one narration slot; practice does not reveal answers before a correct attempt",()=>{
- assert.deepEqual(JAM_FACE_BEATS.map(b=>b.target),["numbers","short","long"]);
- assert.equal(new Set(JAM_FACE_BEATS.map(b=>b.slot)).size,3);
+ assert.deepEqual(JAM_FACE_BEATS.map(b=>b.target),["numbers","short","long","long"]);
+ assert.equal(new Set(JAM_FACE_BEATS.map(b=>b.slot)).size,4);
  for(const beat of JAM_FACE_BEATS)assert.equal(JAM_AUDIO_SCRIPTS[beat.slot],beat.copy);
  const panels=readFileSync("src/components/lesson/KenaliJamPanels.jsx","utf8");
  const css=readFileSync("src/components/lesson/kenaliJamVisualCue.css","utf8");
@@ -61,4 +61,13 @@ test("Teroka ties one teaching cue to one narration slot; practice does not reve
  assert.match(panels,/data-clock-object="long"/);
  assert.match(panels,/result==="right"\?task\.hand:undefined/);
  assert.match(css,/prefers-reduced-motion: no-preference/);
+});
+
+test("Jam sentuh memadankan empat titik, mengabaikan pusat dan tidak menukar 1 minit menjadi suku jam",()=>{
+ assert.deepEqual([[0,-.42],[.42,0],[0,.42],[-.42,0],[-.01,-.42],[0,0]].map(([x,y])=>clockQuarterAt(x,y)),[0,1,2,3,0,null]);
+ assert.match(JAM_AUDIO_SCRIPTS["teroka-satu-minit-selesai"],/satu tanda kecil ke tanda seterusnya/);
+ const source=readFileSync("src/components/lesson/KenaliJamPanels.jsx","utf8");
+ assert.match(source,/minuteStep\*6/);
+ assert.match(source,/setPointerCapture/);
+ assert.match(source,/onQuarterChange=\{!task.hand&&result!=="right"\?adjust:undefined\}/);
 });

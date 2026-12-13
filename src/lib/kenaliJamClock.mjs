@@ -8,3 +8,10 @@ export function clockMovement(quarters){
 export function clockTaskResult(task,value){
  return task.hand?value===task.hand:value===task.quarters;
 }
+
+// Snap a touch on the clock face to one of the four quarter stops.
+// The centre is ignored so that grabbing near the axle doesn't jump.
+export function clockQuarterAt(dx,dy){
+ if(!Number.isFinite(dx)||!Number.isFinite(dy)||Math.hypot(dx,dy)<.14)return null;
+ return (Math.round(Math.atan2(dx,-dy)/(Math.PI/2))+4)%4;
+}
