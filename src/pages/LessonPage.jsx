@@ -343,7 +343,7 @@ function LessonPageContent() {
     };
     return {onCoreComplete:answers=>submit("complete",answers),onBonusComplete:answers=>submit("bonus",answers)};
   };
-  const backToMissionMap=()=>navigate(fromAdminIsland?"/admin/content-studio/peta-pulau?bab=1":missionMapPath(subjectId,topicId));
+  const backToMissionMap=()=>navigate(fromAdminIsland?"/admin/content-studio/peta-pulau?bab="+(topicId==="6a67751abb108f8219842e86"?"5":"1"):missionMapPath(subjectId,topicId));
   const totalBlocks = sortedBlocks.length || 1;
   const currentBlock = sortedBlocks[currentBlockIndex] || null;
   const isCurrentBlockCompleted = currentBlock && completedBlockIds.includes(currentBlock.id);

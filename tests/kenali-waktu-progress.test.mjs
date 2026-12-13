@@ -93,3 +93,13 @@ test("Kenali Jam requires its own published release and cannot claim Kenali Wakt
  assert.equal(rows.Progress[0].total_xp,15);
  assert.equal(rows.Wallet[0].balance,10);
 });
+
+test("Time island catalogue reads an authenticated pupil's own status without creating rewards",async()=>{
+ const {rows,apply}=fixture();
+ assert.equal((await apply("read")).body.lesson_status,"not_started");
+ assert.equal(rows.LessonProgress.length,0);
+ await apply("complete");
+ assert.equal((await apply("read")).body.lesson_status,"completed");
+ assert.equal((await apply("read",undefined,other)).body.lesson_status,"not_started");
+ assert.equal(rows.CoinTransaction.length,1);
+});

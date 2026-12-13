@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { islandMissionAction, islandMissionStops, isFirstIsland } from "../src/lib/adventureIslandMaps.mjs";
+import { islandMissionAction, islandMissionStops, isFirstIsland, TIME_ISLAND_TOPIC, timeIslandCatalog, adventureChapterKey } from "../src/lib/adventureIslandMaps.mjs";
 import { missionMapPath, matchingMissionMapChapter } from "../src/lib/missionMapNavigation.mjs";
 import { NUMBER_PRODUCTION_TOPIC } from "../base44/shared/reviewedNumberRelease.mjs";
 import { NUMBER_TEXTBOOK_STOPS } from "../src/lib/numberLiveCatalog.mjs";
@@ -38,9 +38,28 @@ test("returning from a mission keeps that island open, with independent Year 1 g
 
 test("each island has a separate geography fact and opening it is not a navigation",async()=>{
   const {ISLAND_SECRETS}=await import("../src/data/islandSecrets.mjs");
-  assert.deepEqual(Object.values(ISLAND_SECRETS).map(row=>row.name),["Pulau Gaya","Pulau Manukan","Pulau Mamutik","Pulau Sapi"]);
+  assert.deepEqual(Object.values(ISLAND_SECRETS).map(row=>row.name),["Pulau Gaya","Pulau Manukan","Pulau Mamutik","Pulau Sapi","Pulau Sulug"]);
   const component=readFileSync(new URL("../src/components/student/NumberAdventureTrail.jsx",import.meta.url),"utf8");
   assert.match(component,/<button type="button" className="ai-secret-trigger"/);
   assert.match(component,/\.showModal\(\)/);
   assert.match(component,/<form method="dialog">/);
+});
+
+test("Bab 5 maps only named published missions and keeps their textbook order",()=>{
+ const record=(id,name,sp,extra={})=>({id,topic_name:"Masa dan Waktu — "+name,sp_code:sp,topic_id:TIME_ISLAND_TOPIC,
+  published_version_id:"v-"+id,content_status:"published",...extra});
+ const data=[
+  record("future","Sebut dan Tulis Waktu","5.2.3",{content_status:"draft"}),
+  record("jam","Kenali Jam dan Masa","5.2.2"),
+  record("legacy","","",{topic_name:"Masa dan Waktu"}),
+  record("waktu","Kenali Waktu","5.1.1"),
+  record("wrong-topic","Selesaikan","5.3.1",{topic_id:"other"}),
+ ];
+ const stops=islandMissionStops(data,"time");
+ assert.equal(adventureChapterKey(TIME_ISLAND_TOPIC),"time");
+ assert.deepEqual(timeIslandCatalog(data).map(x=>x.stop),[1,2]);
+ assert.deepEqual(stops.map(x=>x.lesson.id),["waktu","jam"]);
+ const url=missionMapPath("math",TIME_ISLAND_TOPIC);
+ assert.match(url,/\?bab=/);
+ assert.match(islandMissionAction("math",TIME_ISLAND_TOPIC,stops[1].lesson.id,"completed","time").to,/\?lessonId=jam$/);
 });

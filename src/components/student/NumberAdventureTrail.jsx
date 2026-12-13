@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft, ArrowRight, Compass, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, Clock3, Compass, Sparkles } from "lucide-react";
 import { islandMissionAction, islandMissionStops } from "@/lib/adventureIslandMaps.mjs";
 import { ISLAND_SECRETS } from "@/data/islandSecrets.mjs";
 import { ADD_SUB_STORY_MEDIA } from "@/data/kssr/tambahTolakCeritaMedia.mjs";
@@ -18,6 +18,8 @@ import twoBaskets from "@/assets/images/dua-bakul-suku.webp";
 import pulauGaya from "@/assets/images/pulau-nombor-gaya.webp";
 import pulauManukan from "@/assets/images/pulau-operasi-manukan.webp";
 import pulauMamutik from "@/assets/images/pulau-pecahan-mamutik.webp";
+import { JAM_STORY_ART } from "@/data/kssr/kenaliJamDraft.mjs";
+import pulauSulug from "@/assets/images/pulau-masa-sulug.webp";
 import pulauSapi from "@/assets/images/pulau-wang-sapi.webp";
 import "@/components/pecahanMissionCards.css";
 import "./adventureIslands.css";
@@ -39,7 +41,16 @@ const NUMBER_ART = [
   ["https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/f6ffe2882b6785cb940a296818168b25_kenali-bundar-haris-suku-dua-stesen.png","Bantu Haris pilih stesen terdekat.","Bundar"],
 ];
 
+const TIME_ART = {
+  "kenali-waktu": ["/kenali-waktu/misi-suku-v2.svg","Kenal pagi, tengah hari, petang dan malam."],
+  "kenali-jam": [JAM_STORY_ART.opening.url,"Kenal dua jarum dan teroka muka jam."],
+  "sebut-tulis-waktu": [pulauSulug,"Sebut dan tulis waktu pada jam."],
+  "hari-minggu-bulan": [pulauSulug,"Susun hari, minggu dan bulan."],
+  "selesaikan-masa": [pulauSulug,"Gunakan masa dan waktu dalam cerita."],
+};
+const CLOCK_MARK=<Clock3 size={20} aria-hidden="true"/>;
 const GROUPS = {
+  time: [[2,"Jejak Waktu"],[5,"Pengembaraan Masa"]],
   number: [[5,"Jejak Nombor"],[10,"Jambatan Nombor"],[14,"Puncak Nombor"]],
   "add-sub": [[4,"Jejak Tambah"],[8,"Jejak Tolak"],[12,"Cabaran Suku"]],
 };
@@ -50,8 +61,9 @@ const ISLANDS = [
   ["Pulau Tambah dan Tolak","Tambah dan Tolak (Asas)",pulauManukan,"+ −","add-sub"],
   ["Pulau Pecahan","Pecahan",pulauMamutik,"½","fraction"],
   ["Pulau Wang","Wang",pulauSapi,"RM","money"],
+  ["Pulau Masa dan Waktu","Masa dan Waktu",pulauSulug,CLOCK_MARK,"time"],
 ];
-const chapterInfo = chapter => ISLANDS[chapter === "add-sub" ? 1 : 0];
+const chapterInfo = chapter => ISLANDS.find(row=>row[4]===chapter)||ISLANDS[0];
 
 export function AdventureIslandPicker({links}) {
   const dialog=React.useRef(null);
@@ -112,20 +124,20 @@ function MissionPicture({src}) {
 }
 
 export default function NumberAdventureTrail({lessons,subjectId,topicId,statusForLesson,chapter="number",mapTo,previewDestination}) {
-  const addSub=chapter==="add-sub";
+  const addSub=chapter==="add-sub", time=chapter==="time";
   const [island,title]=chapterInfo(chapter);
   const stops=islandMissionStops(lessons,chapter).map(s=>({...s,status:statusForLesson(s.lesson)}));
   const complete=stops.filter(s=>s.status==="completed").length;
   const loading=stops.length>0&&stops.every(s=>s.status==null||s.status==="loading"||s.status==="unknown");
-  return <div className="ai-chapter">
+  return <div className="ai-chapter" data-chapter={chapter}>
     <div className="ai-topbar">
       <Link to={mapTo||`/study/${subjectId}`}><ArrowLeft size={18} aria-hidden="true"/> Peta Pengembaraan</Link>
-      <span>Bab {addSub?2:1} · Tahun 1</span>
+      <span>Bab {time?5:addSub?2:1} · Tahun 1</span>
     </div>
     <header className="ai-chapter-hero">
       <div><p><Compass size={17} aria-hidden="true"/>{island} · Matematik</p>
       <h1>{title}</h1>
-      <div>{addSub?"Bantu Suku cari jumlah dan baki.":"Ikut Suku kenal nombor dari 0 hingga 100."}</div></div>
+      <div>{time?"Ikut Suku kenal waktu dalam sehari dan teroka muka jam.":addSub?"Bantu Suku cari jumlah dan baki.":"Ikut Suku kenal nombor dari 0 hingga 100."}</div></div>
       <img src={sukuPortrait} alt="Suku Penyu" width="104" height="104" />
     </header>
     <section className="pm-missions ai-missions" aria-labelledby="ai-missions-title">
@@ -141,7 +153,7 @@ export default function NumberAdventureTrail({lessons,subjectId,topicId,statusFo
           <h3 id={`ai-jejak-${index}`} data-tone={TONES[index]}>{group}</h3>
           <ol className="pm-mission-grid" start={start+1}>
             {segment.map(({lesson,stop,name,mission,status})=>{
-              const [art,hint,mark] = addSub
+              const [art,hint,mark] = time?[...TIME_ART[mission],CLOCK_MARK]:addSub
                 ? [ADD_SUB_STORY_MEDIA[mission].opening,ADD_SUB_STORIES[mission].title,index===0?"+":index===1?"−":"+ −"]
                 : NUMBER_ART[stop-1];
               const action=islandMissionAction(subjectId,topicId,lesson.id,status,chapter);

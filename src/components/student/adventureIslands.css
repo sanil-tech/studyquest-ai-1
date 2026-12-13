@@ -13,6 +13,7 @@
 .ai-island-grid [data-island=add-sub]{--ai-sea:#e9e7fb;--ai-band:#f0e8ff;--ai-sand:#fbe0aa;--ai-pop:#62458c}
 .ai-island-grid [data-island=fraction]{--ai-sea:#dceefb;--ai-band:#e7f3ff;--ai-sand:#ffe6a1;--ai-pop:#216287}
 .ai-island-grid [data-island=money]{--ai-sea:#f6e9dc;--ai-band:#fff2d5;--ai-sand:#ffecb5;--ai-pop:#80511c}
+.ai-island-grid [data-island=time]{--ai-sea:#d9edf7;--ai-band:#e8f3fb;--ai-sand:#ffe4a8;--ai-pop:#1c5772}
 .ai-island-card{position:relative;height:100%;display:flex;flex-direction:column;overflow:hidden;text-align:center;border:1px solid color-mix(in srgb,var(--ai-pop) 30%,white);border-radius:19px;background:linear-gradient(var(--ai-band),#fff 72%);box-shadow:0 3px 10px #123f2814}
 .ai-island-link{display:flex;flex-direction:column;flex:1 1 auto;min-width:0}
 .ai-island-sea{position:relative;isolation:isolate;aspect-ratio:1.81;overflow:hidden;background:#216b79;border-bottom:3px solid var(--ai-sand)}
@@ -41,8 +42,9 @@
 .ai-missions .pm-mission-primary{min-height:44px;max-width:100%;display:inline-flex;align-items:center;justify-content:center;gap:.45rem;padding:.4em .85em;border-radius:12px;background:var(--pm-accent);color:white;box-shadow:0 3px 0 color-mix(in srgb,var(--pm-accent),#071810 35%);font-size:.92rem;font-weight:850}
 .ai-chapter a:focus-visible,.ai-island-link:focus-visible,.ai-secret-trigger:focus-visible,.ai-secret-dialog button:focus-visible{outline:3px solid #216c4d;outline-offset:3px}
 .ai-missions .pm-mission-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ai-chapter[data-chapter=time] .pm-mission-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:800px){.ai-missions .pm-mission-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ai-missions .pm-mission-grid>li:last-child:nth-child(odd){grid-column:auto;width:100%}}
-@media(max-width:559px){.ai-missions .pm-mission-grid{grid-template-columns:minmax(0,1fr)}.ai-missions .pm-mission-art{aspect-ratio:1.9}}
+@media(max-width:559px){.ai-missions .pm-mission-grid,.ai-chapter[data-chapter=time] .pm-mission-grid{grid-template-columns:minmax(0,1fr)}.ai-missions .pm-mission-art{aspect-ratio:1.9}}
 @media(max-width:350px){.ai-topbar{font-size:.78rem}.ai-island-caption strong{font-size:.71rem}.ai-island-caption strong svg{width:12px}}
 @media(hover:hover){.ai-island-card:hover{box-shadow:0 6px 16px #173d2a32}.ai-island-card:hover strong{filter:brightness(1.12)}}
 

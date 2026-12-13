@@ -2,9 +2,27 @@ import { ADD_SUB_RELEASE_ORDER, ADD_SUB_TOPIC, addSubTitle, reviewedAddSubMissio
 import { NUMBER_PRODUCTION_TOPIC } from "../../base44/shared/reviewedNumberRelease.mjs";
 import { numberTextbookStop } from "./numberLiveCatalog.mjs";
 
+export const TIME_ISLAND_TOPIC="6a67751abb108f8219842e86";
+export const TIME_ISLAND_STOPS=Object.freeze([
+  {name:"Kenali Waktu",sp:["5.1.1"],mission:"kenali-waktu"},
+  {name:"Kenali Jam dan Masa",sp:["5.2.1","5.2.2"],mission:"kenali-jam"},
+  {name:"Sebut dan Tulis Waktu",sp:["5.2.3"],mission:"sebut-tulis-waktu"},
+  {name:"Kenali Hari, Minggu dan Bulan",sp:["5.1.3","5.1.4"],mission:"hari-minggu-bulan"},
+  {name:"Selesaikan",sp:["5.3.1"],mission:"selesaikan-masa"},
+]);
+export function timeIslandCatalog(lessons=[]){
+  return TIME_ISLAND_STOPS.flatMap((stop,index)=>{
+    const lesson=lessons.find(row=>row?.id&&row.topic_id===TIME_ISLAND_TOPIC&&row.content_status==="published"&&
+      row.published_version_id&&row.topic_name==="Masa dan Waktu — "+stop.name&&stop.sp.includes(row.sp_code));
+    return lesson?[{...stop,lesson,stop:index+1}]:[];
+  });
+}
+export const adventureChapterKey=id=>id===ADD_SUB_TOPIC?"add-sub":id===TIME_ISLAND_TOPIC?"time":"number";
+
 export const isFirstIsland = id => id === NUMBER_PRODUCTION_TOPIC || id === ADD_SUB_TOPIC;
 
 export function islandMissionStops(lessons, chapter) {
+  if(chapter==="time")return timeIslandCatalog(lessons);
   return lessons.flatMap(lesson => {
     if (chapter !== "add-sub") {
       const place = numberTextbookStop(lesson);
