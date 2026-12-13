@@ -34,6 +34,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import BlockRenderer, { bersihkanTeksUntukSuara } from "@/components/lesson/BlockRenderer";
 import LessonShellRenderer from "@/components/lesson/LessonShellRenderer";
 import TulisTwentyJourney from "@/components/lesson/TulisTwentyJourney";
+import {bab5ReleaseForKind} from "../../base44/shared/bab5Release.mjs";
 import { TULIS_LIVE_NAME, TULIS_LIVE_TOPIC, readTulisRows } from "../../base44/shared/tulisTwentyRelease.mjs";
 import KenaliTwentyJourney from "@/components/lesson/KenaliTwentyJourney";
 import { TWENTY_NAME, twentyPublishedView } from "../../base44/shared/kenaliTwentyLearning.mjs";
@@ -683,9 +684,9 @@ function LessonPageContent() {
             enableVisualDiagnostics={isPreviewMode}
             onJourneyMap={backToMissionMap}
             studioRewardActions={rewardActions(
-              v2LessonData.blocks?.some(b=>b.block_type==="STORY_HOOK"&&b.content?.suku_journey?.kind==="sebut-dan-tulis-waktu")?
+              bab5ReleaseForKind(v2LessonData.blocks?.find(b=>b.block_type==="STORY_HOOK")?.content?.suku_journey?.kind)?.endpoint ?? (v2LessonData.blocks?.some(b=>b.block_type==="STORY_HOOK"&&b.content?.suku_journey?.kind==="sebut-dan-tulis-waktu")?
                 "completeSebutWaktuPractice":v2LessonData.blocks?.some(b=>b.block_type==="STORY_HOOK"&&b.content?.suku_journey?.kind==="kenali-jam-dan-masa")?
-                "completeKenaliJamPractice":"completeKenaliWaktuPractice",v2LessonData.lesson_version_id)}
+                "completeKenaliJamPractice":"completeKenaliWaktuPractice"),v2LessonData.lesson_version_id)}
           onLessonComplete={async (result) => {
             if (isPublishedKenaliSifar && result?.activityType === "lesson_reinforcement") {
               if (isPreviewMode) return;
