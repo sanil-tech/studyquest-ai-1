@@ -1,6 +1,17 @@
 import React from "react";
 import portrait from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
 
+const REBEN_STORY_ART={
+  "opening": {
+    "url": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/d4dccc42aa561908cc6041eaa641ee7b_generated_08c40c6e.jpg",
+    "alt": "Di pondok tepi laut, Suku menunjukkan papan tanda kayu kosong. Aina dan Adam melihat reben biru yang lebih panjang dan reben kuning yang lebih pendek di atas meja."
+  },
+  "ending": {
+    "url": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/2bfcec3a6b439d81411b20cacbbe8ae3_generated_4b83df61.jpg",
+    "alt": "Di pondok yang sama, reben biru sudah dipasang pada papan tanda kayu. Reben kuning masih di atas meja, di hadapan Suku, Aina dan Adam."
+  }
+};
+
 export const SUKATAN_STORY={
  "kenali-panjang":{
   opening:"Papan tanda kosong. Dua reben ada di atas meja.",
@@ -136,9 +147,16 @@ function PropsScene({kind,ending}){
 }
 
 export default function SukatanStoryHero({kind,ending=false}){
+ const [failedUrl,setFailedUrl]=React.useState(null);
+ const illustration=kind==="kenali-panjang"?REBEN_STORY_ART[ending?"ending":"opening"]:null;
  const copy=SUKATAN_STORY[kind];
  if(!copy)return null;
  const caption=ending?copy.ending:copy.opening;
+ if(illustration&&illustration.url!==failedUrl)return <figure className="mx-auto w-full max-w-2xl overflow-hidden rounded-2xl border border-amber-300 bg-[#fff8e7] shadow-sm" data-sukatan-story={kind} data-sukatan-story-phase={ending?"akhir":"mula"}>
+  <img key={illustration.url} data-story-panel src={illustration.url} alt={illustration.alt} width="1376" height="768"
+   className="block h-auto w-full" onError={()=>setFailedUrl(illustration.url)}/>
+  <figcaption className="border-t border-amber-200 px-3 py-2 text-sm font-bold text-emerald-950 sm:text-base">{caption}</figcaption>
+ </figure>;
  return <figure className="mx-auto w-full max-w-2xl overflow-hidden rounded-2xl border border-amber-300 bg-[#fff8e7] shadow-sm" data-sukatan-story={kind} data-sukatan-story-phase={ending?"akhir":"mula"}>
   <div className="relative isolate aspect-[2/1] overflow-hidden" data-sukatan-story-layout>
    <svg viewBox="0 0 576 288" className="absolute inset-0 block h-full w-full" aria-hidden="true">
