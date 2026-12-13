@@ -323,5 +323,70 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/176795032a8032a15b5b54feda9cc309_speech_c04d1052.audio",
     "model": "gemini_2_5_flash_tts",
     "voice": "Leda"
+  },
+  "ingat-teka-1": {
+    "prefix": "ingat-teka-1",
+    "parts": [
+      {
+        "slot": "ingat-teka-1",
+        "text": "Sebut waktu. Lihat jam dan suasana. Sentuh kad untuk semak."
+      }
+    ],
+    "input": "Sebut waktu. Lihat jam dan suasana. Sentuh kad untuk semak.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3ae64185a9360e81b25284bcf4ef38cf_speech_c52e5ce5.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "ingat-teka-2": {
+    "prefix": "ingat-teka-2",
+    "parts": [
+      {
+        "slot": "ingat-teka-2",
+        "text": "Hari ini Sabtu. Lusa hari apa? Sentuh kad untuk semak."
+      }
+    ],
+    "input": "Hari ini Sabtu. Lusa hari apa? Sentuh kad untuk semak.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e1095a66c2e52e33531beba039636941_speech_04913909.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "ingat-2": {
+    "prefix": "ingat-2",
+    "parts": [
+      {
+        "slot": "ingat-2",
+        "text": "Lusa dua hari selepas hari ini. Tekan Kad seterusnya."
+      }
+    ],
+    "input": "Lusa dua hari selepas hari ini. Tekan Kad seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/98cedb90e09febb583edbba3436f9018_speech_20190aba.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "ingat-3": {
+    "prefix": "ingat-3",
+    "parts": [
+      {
+        "slot": "ingat-3",
+        "text": "Gerak sebulan ke hadapan dari Jun. Tekan Pergi ke Pengukuhan."
+      }
+    ],
+    "input": "Gerak sebulan ke hadapan dari Jun. Tekan Pergi ke Pengukuhan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/13ce0b9f13e266b695cfa8b35b9fa6b8_speech_710721f9.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "ingat-teka-3": {
+    "prefix": "ingat-teka-3",
+    "parts": [
+      {
+        "slot": "ingat-teka-3",
+        "text": "Bulan apa selepas Jun? Sentuh kad untuk semak."
+      }
+    ],
+    "input": "Bulan apa selepas Jun? Sentuh kad untuk semak.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d4be3a9ea2b77a4459f210c71ba634d9_speech_2c4a760b.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
   }
 }
