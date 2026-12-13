@@ -4,7 +4,7 @@ import cheerClip from "@/assets/audio/kenali-sifar-kids-yeah.mp3";
 import MissionEndReward from "./MissionEndReward";
 import SubtopicRewardNotice from "./SubtopicRewardNotice";
 import {previewMissionAward} from "@/lib/missionClosingFlow.mjs";
-import {KENALI_WAKTU_COMPLETION} from "../../../base44/shared/kenaliWaktuProgress.mjs";
+import {KENALI_WAKTU_COMPLETION,KENALI_JAM_COMPLETION} from "../../../base44/shared/kenaliWaktuProgress.mjs";
 import sukuPortrait from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
 import {KENALI_WAKTU_GREETING,KENALI_WAKTU_STORY,KENALI_WAKTU_MISSION,KENALI_WAKTU_OPENING_CLIP,KENALI_WAKTU_NOON_TEXT,KENALI_WAKTU_NOON_CLIP} from "@/lib/kenaliWaktuOpening.mjs";
 import {KW_AUDIT_CLIPS,KW_DAY_TEXT,KW_NIGHT_COMPARE,KW_NIGHT_TEXT,KW_MIDNIGHT_TEXT,KW_ORAL_IMAGE,KW_ORAL_ALT,KW_ORAL_PROMPT,KW_ORAL_RESPONSE,KW_ORAL_CLUE,KW_COMPARE_ART,KW_BONUS_INTRO,KW_ROUTINE_INTRO,kwRoutineNarration,KW_ROUTINE_QUESTIONS,KW_ROUTINE_CLIPS,kwNarrationRate} from "@/lib/kenaliWaktuAudit.mjs";
@@ -27,7 +27,7 @@ export default function ReviewedStudioJourney({lesson,onFinish,rewardActions,onM
  const parts=Object.fromEntries(lesson.blocks.map(b=>[b.block_type,b.content]));
  const story=parts.STORY_HOOK, media=story.suku_journey;
  const jam=media.kind===JAM_MISSION;
- const verified=media.completionMode===KENALI_WAKTU_COMPLETION||(jam&&preview);
+ const verified=media.completionMode===(jam?KENALI_JAM_COMPLETION:KENALI_WAKTU_COMPLETION)||(jam&&preview);
  const recap=parts.KEY_TAKEAWAY.flashcards, wrap=parts.MISSION_COMPLETE;
  const {core,bonus}=splitReviewedQuiz(parts.KNOWLEDGE_CHECK.questions);
  const [voice,setVoice]=useState(true),[trail,setTrail]=useState({stop:0,furthest:0,done:false}),[look,setLook]=useState(-1),[seen,setSeen]=useState([]);
@@ -116,7 +116,7 @@ export default function ReviewedStudioJourney({lesson,onFinish,rewardActions,onM
   finally{busy.current=false;setSaving(false);}
  }
  function reveal(){if(!shown)setRemembered(a=>[...new Set([...a,memory])]);setShown(x=>!x);}
- if(jam&&!preview)return <p role="status">Kenali Jam dan Masa belum tersedia untuk murid.</p>;
+ if(jam&&!preview&&(!verified||!rewardActions))return <p role="status">Kenali Jam dan Masa belum tersedia untuk murid.</p>;
  return <WangVoice.Provider value={{enabled:voice,mission:"studio",clips:{}}}>
   <section className="mx-auto max-w-2xl space-y-4" aria-label="Pengembaraan Suku">
   <header className="flex flex-wrap items-center justify-center gap-3"><h2 className={title}>{lesson.meta?.title||"Kenali Waktu"}</h2>

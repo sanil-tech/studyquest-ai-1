@@ -1,3 +1,4 @@
+import {KENALI_JAM_COMPLETION} from "../../../base44/shared/kenaliWaktuProgress.mjs";
 // Matematik Tahun 1 SK Jilid 2, m.s. 33–34: SP 5.2.1–5.2.2.
 // This mission compares durations, not clock readings (SP 5.2.3).
 export const JAM_MISSION="kenali-jam-dan-masa";
@@ -72,7 +73,7 @@ export const KENALI_JAM_DRAFT={
  skCode:"5.2",skTitle:"Muka Jam",spCode:"5.2.2",spTitle:"Kenal jarum jam dan jarum minit; tunjuk suku jam, setengah jam dan tiga suku jam (SP 5.2.1–5.2.2).",
  title:"Kenali Jam dan Masa",tpLevel:"TP2",
  story:{imageUrl:JAM_STORY_ART.opening.url,text:JAM_STORY,helpContinuation:JAM_MISSION_PROMPT,dialogue:JAM_GREETING,
-  sukuJourney:{format:"studio-suku-v1",kind:JAM_MISSION,storyArt:JAM_STORY_ART,explore:JAM_EXPLORE.map(s=>s.copy),clips:JAM_CLIPS,scripts:JAM_AUDIO_SCRIPTS}},
+  sukuJourney:{format:"studio-suku-v1",kind:JAM_MISSION,completionMode:KENALI_JAM_COMPLETION,storyArt:JAM_STORY_ART,explore:JAM_EXPLORE.map(s=>s.copy),clips:JAM_CLIPS,scripts:JAM_AUDIO_SCRIPTS}},
  iCanStatement:"Saya boleh kenal dua jarum dan tunjuk suku jam, setengah jam serta tiga suku jam.",
  cpa:{concrete:{title:"Jam mainan Suku",explanation:"Lihat nombor 1 hingga 12 dan bandingkan kedua-dua jarum."},
   pictorial:{title:"Muka jam dalam empat bahagian",explanation:"Lihat bahagian yang dilalui oleh jarum minit dari nombor 12."},

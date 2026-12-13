@@ -1,3 +1,5 @@
+import {JAM_AUDIO_SCRIPTS,JAM_MISSION} from "@/data/kssr/kenaliJamDraft.mjs";
+import {KENALI_JAM_COMPLETION} from "../../base44/shared/kenaliWaktuProgress.mjs";
 import {KW_REQUIRED_CLIPS} from "@/lib/kenaliWaktuAudit.mjs";
 import { ADD_SUB_CHAPTER } from "@/data/kssr/tambahTolakTahun1.mjs";
 import ReviewedNumberProductionImport from "@/components/admin/ReviewedNumberProductionImport";
@@ -866,15 +868,15 @@ export default function AdminContentStudio() {
       const targetTp = meta.tp_level || meta.target_tp || "TP3";
 
       const sukuStudio = activeLesson.blocks?.find(b => b.block_type === "STORY_HOOK")?.content?.suku_journey;
-      if(sukuStudio?.kind==="kenali-jam-dan-masa"){
-        throw new Error("Kenali Jam dan Masa masih dalam draf. Lengkapkan audio Suku dan sahkan simpanan murid sebelum terbit.");
-      }
+      const isJamStudio=sukuStudio?.kind===JAM_MISSION;
       const useSukuStudio = sukuStudio?.format === "studio-suku-v1" &&
         yearLevel === "Tahun 1" && subjectName === "Matematik" && topicName === "Masa dan Waktu" &&
-        subtopicName === "Kenali Waktu" && spCode === "5.1.1";
+        (isJamStudio ? subtopicName==="Kenali Jam dan Masa"&&spCode==="5.2.2"&&sukuStudio.completionMode===KENALI_JAM_COMPLETION:
+          subtopicName === "Kenali Waktu" && spCode === "5.1.1");
+      if (isJamStudio&&!useSukuStudio) throw new Error("Semak semula profil penerbitan Kenali Jam dan Masa.");
+      const slots=isJamStudio?Object.keys(JAM_AUDIO_SCRIPTS):KW_REQUIRED_CLIPS;
       if (useSukuStudio) {
         const audio = sukuStudio.clips || {};
-        const slots = KW_REQUIRED_CLIPS;
         if (!slots.every(k => typeof audio[k] === "string" && audio[k].startsWith("https://media.base44.com/files/public/"))) {
           throw new Error("Audio Suku belum lengkap. Uji semua klip sebelum terbit.");
         }
@@ -884,7 +886,7 @@ export default function AdminContentStudio() {
         publishVoiceScope === "both" ? ["cikgu_aisyah", "cikgu_hakim"] : ["cikgu_aisyah"];
 
       const { enrichedLesson, stats } = useSukuStudio
-        ? {enrichedLesson:activeLesson,stats:{total:KW_REQUIRED_CLIPS.length,reused:KW_REQUIRED_CLIPS.length,generated:0,synced:KW_REQUIRED_CLIPS.length,ttsUnavailable:false}}
+        ? {enrichedLesson:activeLesson,stats:{total:slots.length,reused:slots.length,generated:0,synced:slots.length,ttsUnavailable:false}}
         : await pregenerateAndUploadLessonAudio({
         base44,
         lesson: activeLesson,

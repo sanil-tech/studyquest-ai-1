@@ -1,6 +1,11 @@
 import {finishValidatedSubtopic,finishValidatedSubtopicBonus,withSubtopicPupilLock} from "./subtopicCompletionReward.mjs";
 export const KENALI_WAKTU_COMPLETION="kenali-waktu-verified-v1";
-const TOPIC="6a67751abb108f8219842e86", SP="5.1.1", TITLE="Kenali Waktu";
+export const KENALI_JAM_COMPLETION="kenali-jam-verified-v1";
+const TOPIC="6a67751abb108f8219842e86";
+const SCOPE=Object.freeze({
+ [KENALI_WAKTU_COMPLETION]:Object.freeze({sp:"5.1.1",title:"Kenali Waktu"}),
+ [KENALI_JAM_COMPLETION]:Object.freeze({sp:"5.2.2",title:"Kenali Jam dan Masa"}),
+});
 const normalize=value=>String(value??"").trim().toLowerCase();
 const failure=(status,error)=>({status,body:{success:false,error}});
 const success=body=>({status:200,body:{success:true,...body}});
@@ -13,7 +18,14 @@ export function validKenaliWaktuAnswers(questions,mode,answers){
   q.correct_index>=0&&q.correct_index<q.options.length&&answers[i]===q.correct_index);
 }
 
-export async function kenaliWaktuProgressOperation(db,studentId,input){
+export function kenaliWaktuProgressOperation(db,studentId,input){
+ return verifiedTimeProgressOperation(db,studentId,input,KENALI_WAKTU_COMPLETION);
+}
+export function kenaliJamProgressOperation(db,studentId,input){
+ return verifiedTimeProgressOperation(db,studentId,input,KENALI_JAM_COMPLETION);
+}
+async function verifiedTimeProgressOperation(db,studentId,input,scope){
+ const {sp:SP,title:TITLE}=SCOPE[scope];
  const {mode,lesson_version_id:versionId,answers}=input;
  if(!["complete","bonus"].includes(mode)||typeof versionId!=="string"||!/^[a-z0-9_-]{1,80}$/i.test(versionId))return failure(400,"Permintaan misi tidak sah.");
  const pupil=await db.User.get(studentId);
@@ -31,7 +43,7 @@ export async function kenaliWaktuProgressOperation(db,studentId,input){
     lesson.topic_id!==TOPIC||lesson.topic_name!=="Masa dan Waktu — "+TITLE||lesson.sp_code!==SP||
     blocks.filter(b=>b.block_type==="STORY_HOOK").length!==1||
     blocks.filter(b=>b.block_type==="KNOWLEDGE_CHECK").length!==1||
-    blocks.find(b=>b.block_type==="STORY_HOOK")?.payload?.suku_journey?.completionMode!==KENALI_WAKTU_COMPLETION)
+    blocks.find(b=>b.block_type==="STORY_HOOK")?.payload?.suku_journey?.completionMode!==scope)
    return failure(404,"Versi misi ini tidak tersedia.");
  if(!validKenaliWaktuAnswers(blocks.find(b=>b.block_type==="KNOWLEDGE_CHECK")?.payload?.questions,mode,answers))
    return failure(422,"Jawab kelima-lima soalan dengan betul dahulu.");

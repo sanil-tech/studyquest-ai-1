@@ -1,7 +1,8 @@
+import {KENALI_JAM_DRAFT} from "../src/data/kssr/kenaliJamDraft.mjs";
 import assert from "node:assert/strict";
 import test from "node:test";
 import {KENALI_WAKTU_DRAFT as draft} from "../src/data/kssr/kenaliWaktuDraft.mjs";
-import {kenaliWaktuProgressOperation,KENALI_WAKTU_COMPLETION} from "../base44/shared/kenaliWaktuProgress.mjs";
+import {kenaliWaktuProgressOperation,kenaliJamProgressOperation,KENALI_JAM_COMPLETION,KENALI_WAKTU_COMPLETION} from "../base44/shared/kenaliWaktuProgress.mjs";
 
 const qa="qa-pupil", other="other-pupil", lessonId="verified-time", version="published-time";
 const options=(round)=>draft.questions.filter(q=>q.round===round).map(q=>q.correct_index);
@@ -34,7 +35,7 @@ function fixture(){
   }
  }]));
  const apply=(mode,answers=options(mode==="bonus"?"practice":"core"),student=qa,id=version)=>kenaliWaktuProgressOperation(db,student,{mode,answers,lesson_version_id:id});
- return {rows,apply,simulateUnconfirmedWrite:()=>{omitCompletion=true;}};
+ return {rows,apply,db,simulateUnconfirmedWrite:()=>{omitCompletion=true;}};
 }
 test("wrong answers, wrong version, draft records and incompatible roles never write progress",async()=>{
  const {rows,apply}=fixture();
@@ -71,4 +72,24 @@ test("verified core and bonus award once, and another pupil is unaffected",async
  assert.equal(rows.CoinTransaction.length,2);
  assert.equal(rows.LessonProgress.length,1);
  assert.equal(rows.LessonProgress[0].student_id,qa);
+});
+
+test("Kenali Jam requires its own published release and cannot claim Kenali Waktu rewards",async()=>{
+ const {rows,apply,db}=fixture();
+ const request={mode:"complete",lesson_version_id:version,answers:KENALI_JAM_DRAFT.questions.filter(q=>q.round==="core").map(q=>q.correct_index)};
+ assert.equal((await kenaliJamProgressOperation(db,qa,request)).status,404);
+ assert.equal(rows.LessonProgress.length,0);
+ rows.Lesson[0].topic_name="Masa dan Waktu — Kenali Jam dan Masa";
+ rows.Lesson[0].sp_code=rows.LessonVersion[0].sp_code="5.2.2";
+ rows.LessonBlock[0].payload.suku_journey.completionMode=KENALI_JAM_COMPLETION;
+ rows.LessonBlock[1].payload.questions=KENALI_JAM_DRAFT.questions;
+ assert.equal((await apply("complete")).status,404);
+ const pending={...request,mode:"bonus",answers:KENALI_JAM_DRAFT.questions.filter(q=>q.round==="practice").map(q=>q.correct_index)};
+ assert.equal((await kenaliJamProgressOperation(db,qa,pending)).status,409);
+ assert.equal((await kenaliJamProgressOperation(db,qa,request)).body.reward.status,"awarded");
+ assert.equal((await kenaliJamProgressOperation(db,qa,request)).body.reward.status,"already_completed");
+ assert.equal((await kenaliJamProgressOperation(db,qa,pending)).body.reward.status,"awarded");
+ assert.equal((await kenaliJamProgressOperation(db,qa,pending)).body.reward.status,"already_claimed");
+ assert.equal(rows.Progress[0].total_xp,15);
+ assert.equal(rows.Wallet[0].balance,10);
 });
