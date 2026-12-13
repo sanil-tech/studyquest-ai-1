@@ -65,6 +65,11 @@ export const JAM_AUDIO_SCRIPTS=Object.freeze({
  "ingat-lihat":JAM_MEMORY_WATCH,
  ...Object.fromEntries(JAM_CARDS.flatMap((s,i)=>[["ingat-teka-"+i,s.front+" Sentuh kad untuk lihat jawapan."],["ingat-"+i,s.term+". "+s.definition]])),
  ...Object.fromEntries(JAM_QUESTIONS.flatMap((s,i)=>[["soalan-"+i,s.stem+" Pilih satu jawapan. "+s.options.join(". ")+"."],["betul-"+i,"Betul! "+s.explanation]])),
+ ...Object.fromEntries(JAM_QUESTIONS.flatMap((q,i)=>[
+  ["soalan-"+i+"-stem",q.stem+" Pilih satu jawapan."],
+  ...q.options.map((choice,j)=>["soalan-"+i+"-pilihan-"+j,choice+"."]),
+ ])),
+ ...Object.fromEntries([0,1].flatMap(i=>["Jarum pendek","Jarum panjang"].map((choice,j)=>["cuba-"+i+"-pilihan-"+j,choice+"."]))),
  retry:"Tak apa. Lihat semula muka jam, kemudian cuba lagi.",
  closing:JAM_CLOSING,"bonus-intro":JAM_BONUS_INTRO,"bonus-done":"Syabas! Kamu sudah habiskan semua soalan bonus."
 });

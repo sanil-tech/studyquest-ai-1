@@ -1,0 +1,13 @@
+/* Same neutral cue for every spoken option: never mark a correct answer. */
+[data-suku-option-speaking="true"] {
+  outline: 2px solid #a16207;
+  outline-offset: 2px;
+  background: #fef3c7;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-suku-option-speaking="true"] { animation: suku-spoken-choice .55s ease-out 1; }
+}
+@keyframes suku-spoken-choice {
+  0%, 100% { box-shadow: 0 0 0 0 #f6dda1; }
+  50% { box-shadow: 0 0 0 5px #f6dda1; }
+}
