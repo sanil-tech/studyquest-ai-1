@@ -55,3 +55,9 @@ Ilustrasi Kenali Panjang Objek menggunakan rujukan visual Kenali Jam dan Masa. P
 
 ### Senarai semak templat peta pulau
 Banding kad baharu sebelah menyebelah dengan kad terbit terakhir: imej udara, nisbah dan potongan imej, nombor bab, tajuk dan keterangan, ikon, warna, butang Teroka pulau, dan butang Rahsia. Buka Rahsia untuk semak tajuk, fakta BM yang sesuai dengan umur dan bersumber, nota ilustrasi, butang Tutup serta fokus kembali ke pencetus. Membuka Rahsia tidak boleh membawa murid keluar dari peta. Ujian templat mesti gagal jika mana-mana kad tiada Rahsia Suku.
+
+### Audit mengajar: Ukur dan Banding Panjang Objek
+- Buku teks KPM/DBP Tahun 1 Jilid 2, m.s. 48–50: [Bab 6](https://anyflip.com/jxgvj/alxq/basic/51-96). Misi menggunakan pembaris sebagai pilihan biasa dan menerangkan sebab mencuba unit bukan piawai. Demo klip bermula pada pangkal; banding hanya jika saiz klip sama.
+- Teroka: jalur empat/lima klip kongsi pangkal dan skala. Jengkal menunjukkan ibu jari dan kelingking, langkah dua pijakan berturutan, dan depa kedua-dua hujung jari. Gunakan visual realistik dengan anak panah tepat, bukan foto semata-mata. Untuk meja yang sama, panjang meja dikunci walaupun bilangan jengkal berbeza.
+- Cuba: sebelum ini sentuh jalur dan sistem terus meletakkan semua klip. Murid kini memindah satu klip pada setiap tindakan; mereka sendiri menentukan bila penuh dan menolak ruang kosong/tindih, kemudian membanding. Latihan pertama kekal sebagai bimbingan.
+- Ingat dan bank teras/bonus: semak bahan rapat/ruang/tindih, satu meja dengan dua saiz jengkal, penolakan beza, dan padanan jarak dengan jalur. Bagi klip tidak sama saiz, bilangan sahaja tidak boleh digunakan. Jawapan dan bank ganjaran kekal.
