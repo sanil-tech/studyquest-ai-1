@@ -21,7 +21,7 @@ export function ReadStoryFrame({ending=false,art,onArtReady}){
     <div className="grid aspect-square w-full max-w-[4.25rem] place-items-center">
      {ending?<JamClock reading={time}/>:<span className="grid h-full w-full place-items-center rounded-full border-2 border-dashed border-emerald-900/25 bg-white/75"><Clock3 aria-hidden="true" size={24} strokeWidth={1.5} className="text-emerald-800"/></span>}
     </div>
-    <div className="grid min-h-10 w-full place-items-center rounded-md bg-white/75 px-1 py-0.5 text-sm leading-tight">
+    <div className="grid min-h-[3.75rem] w-full place-items-center rounded-md sm:min-h-10 bg-white/75 px-1 py-0.5 text-sm leading-tight">
      {ending?<span>{writeTime(time)}</span>:<span aria-label="Belum diisi" className="w-3/5 border-b border-dashed border-emerald-800/45"/>}
     </div>
    </li>)}
