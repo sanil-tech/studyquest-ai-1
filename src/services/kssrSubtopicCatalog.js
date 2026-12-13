@@ -7,9 +7,11 @@
 import officialTaxonomy from "@/data/officialCurriculumTaxonomy.json";
 import { buildKssrLesson, KSSR_MATEMATIK_TAHUN_1_LESSONS } from "@/data/kssr/matematikTahun1";
 import dataDrafts from "@/data/kssr/draf-studio-bab8.json";
-import { buildStudioDraftSpec, getDraftMissionExact } from "@/data/kssr/draftStudioAdapter.mjs";
+import { getDraftMissionExact } from "@/data/kssr/draftStudioAdapter.mjs";
+import {buildDataStudioSpec} from "@/data/kssr/dataStudioSpec.mjs";
+import dataLedaClips from "@/data/kssr/dataLedaClips.json";
 
-const DATA_DRAFTS=dataDrafts.map(draft=>buildKssrLesson(buildStudioDraftSpec(draft,{topicNumber:8,topic:"Data",skTitle:"Pengurusan Data",diagrams:"data-v1"})));
+const DATA_DRAFTS=dataDrafts.map(draft=>buildKssrLesson(buildDataStudioSpec(draft,dataLedaClips[draft.id]||{})));
 import { resolveWidgetType } from "./lessonShellBuilder";
 
 export const KSSR_MATH_YEARS = [
