@@ -94,6 +94,9 @@ export default function StudioDraftJourney({lesson,onExit,onPreviewComplete,live
  const spokenChoice=speaking&&prefix&&visualAudio.key?.startsWith(prefix+"-pilihan-")?optionList?.[visualAudio.option]:null;
  const cueInProgress=speaking&&visualAudio.key===cue;
  const demo=phase===1&&media.explore[example]?.visual?.mode==="align"&&Boolean(media.explore[example].visual.offsets);
+ const weighDemo=phase===1&&media.kind==="kenali-jisim"&&example===1;
+ const weighTime=visualAudio.key===cue?visualAudio.seconds:0;
+ const demoWeigh=weighDemo&&voice&&media.clips?.[cue]?(visualAudio.key===cue&&visualAudio.status==="ended"?2:weighTime>=8.2?2:weighTime>=7?1:0):undefined;
  const firstClipDemo=phase===1&&media.kind==="ukur-panjang"&&example===0;
  const demoUnits=firstClipDemo&&voice&&media.clips?.[cue]&&!(visualAudio.key===cue&&["ended","blocked"].includes(visualAudio.status))?Math.max(0,Math.min(4,Math.floor((visualAudio.key===cue?visualAudio.seconds:0)-.3))):undefined;
  const demoMoved=demo&&(!voice||!media.clips?.[cue]||visualAudio.key===cue&&(["blocked","ended"].includes(visualAudio.status)||visualAudio.seconds>=1.9));
@@ -114,7 +117,7 @@ export default function StudioDraftJourney({lesson,onExit,onPreviewComplete,live
  {page==="core"&&<StudyQuestPreviewTrail stage={Math.min(phase,4)} furthest={Math.min(furthest,4)} done={phase===5} onSelect={pickPhase}/>}
  <article className={card}>
  {!quizPlan&&!taskPlan&&media.clips?.[cue]&&<WangNarration key={cue+":"+replay} slot={cue} clipUrl={media.clips[cue]} playbackRate={.88} waitForArt={cue==="opening"||cue==="closing"}
-  onTime={demo||firstClipDemo?seconds=>visualTime(cue,seconds):undefined} onStatus={x=>{visualStatus(cue,x);if(["ended","blocked","disabled"].includes(x))setClipDone(cue);else setClipDone("");}}/>}
+  onTime={demo||firstClipDemo||weighDemo?seconds=>visualTime(cue,seconds):undefined} onStatus={x=>{visualStatus(cue,x);if(["ended","blocked","disabled"].includes(x))setClipDone(cue);else setClipDone("");}}/>}
  {page==="bonus-intro"?<><h3 className={title}>Latihan Bonus</h3><p>Nak cuba lagi? Jom jawab lima soalan bonus.</p>{action("Mula Bonus",startBonus)}</>:
  page==="bonus-done"?<><h3 className={title}>Syabas! Bonus selesai.</h3>{live?<SubtopicRewardNotice reward={settlement.bonus}/>:<p>Pratonton · +5 syiling contoh</p>}{action("Kembali ke Misi Berjaya",()=>setPage("core"))}</>:
  phase===5&&page==="core"?<><h3 className={title}>Misi Berjaya!</h3>{hero}
@@ -125,7 +128,7 @@ export default function StudioDraftJourney({lesson,onExit,onPreviewComplete,live
  <h3 className={title}>Misi: {opening.title}</h3>{hero}
  <p>{opening.text}</p><p className="font-semibold">{opening.task}</p>{action("Mulakan Pengembaraan",()=>go(1))}</>:
  phase===1?<><p className="text-sm font-bold">Teroka · {example+1} / {media.explore.length}</p><h3 className={title}>{media.explore[example].title}</h3>
- {diagram(media.explore[example].visual,{key:example+":"+replay,demoMoved,demoUnits})}<p>{media.explore[example].say}</p>
+ {diagram(media.explore[example].visual,{key:example+":"+replay,demoMoved,demoUnits,demoWeigh})}<p>{media.explore[example].say}</p>
  <div className="flex flex-wrap justify-center gap-2">{example>0&&<button type="button" className={WANG_BUTTON} onClick={()=>setExample(i=>i-1)}>Contoh sebelumnya</button>}
  {example<media.explore.length-1?action("Lihat contoh seterusnya",()=>setExample(i=>i+1)):action("Pergi ke Cuba",()=>go(2))}</div></>:
  phase===2?<><h3 className={title}>Cuba · {taskIndex+1} / {media.practice.length}</h3>

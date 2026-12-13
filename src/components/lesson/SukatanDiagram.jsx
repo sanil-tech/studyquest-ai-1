@@ -132,27 +132,67 @@ function FruitShape({x,y,label}) {
  const name=label.toLowerCase();
  if(name==="betik")return <g transform={`translate(${x} ${y})`}><ellipse rx="23" ry="12" transform="rotate(12)" fill="#f97316" stroke="#166534" strokeWidth="2"/><ellipse rx="13" ry="6" transform="rotate(12)" fill="#ffedd5"/>{[-8,-3,2,7].map((p,i)=><circle key={p} cx={p} cy={i%2?2:-1} r="1.7" fill="#431407"/>)}</g>;
  if(name==="mangga")return <g transform={`translate(${x} ${y})`}><path d="M-14 4 Q-19 -9 -8 -12 Q3 -17 11 -9 Q17 -2 8 5 Q2 10 -9 10 Z" fill="#fbbf24" stroke="#a16207" strokeWidth="2"/><path d="M3 -11 Q9 -20 16 -16 Q11 -12 3 -11" fill="#15803d"/></g>;
+ if(/kotak|beg|batu|span|pir|jambu|buku|patung/.test(name)){
+  const fill=/merah/.test(name)?"#ce4a45":/hijau/.test(name)?"#41865c":/biru/.test(name)?"#347ab9":"#bd8549";
+  return <g transform={`translate(${x} ${y})`}>
+   {/kotak/.test(name)?<><path d="M-20 -9 L-11 -17 H14 L21 -9 V11 H-20 Z" fill={fill} stroke="#754622" strokeWidth="2"/><path d="M-20 -9 H21 M2 -9 V11" stroke="#fff4d2" strokeWidth="1.4"/>{/berisi/.test(name)&&<path d="M-10 -15v-11h20v11m-17-9h13m-13 3h10" fill="#5aa5bf" stroke="#1d5066" strokeWidth="2"/>}</>:
+   /beg/.test(name)?<g transform={/kecil/.test(name)?"scale(.7)":"scale(1)"}><path d="M-9 -12c0-9 18-9 18 0m-23 2h28l5 22h-38Z" fill={fill} stroke="#553824" strokeWidth="2"/><path d="M-12 0h24l2 8h-28Z" fill="#fff" fillOpacity=".5"/></g>:
+   /batu/.test(name)?<path d="M-10 8l-5-10 7-9 11-2 9 7v13l-10 4Z" fill="#8d95a0" stroke="#475569" strokeWidth="2"/>:
+   /span/.test(name)?<><rect x="-24" y="-11" width="48" height="22" rx="6" fill="#f0c44f" stroke="#825711" strokeWidth="2"/>{[-15,-5,6,15].map(p=><circle key={p} cx={p} cy={p%2?3:-4} r="2" fill="#bc831a"/>)}</>:
+   /pir/.test(name)?<><path d="M-5-10C-4-17 7-17 8-8S20 2 12 10c-6 6-22 4-26-2S-7-4-5-10Z" fill="#b5cc57" stroke="#53743b" strokeWidth="2"/><path d="M1-13l2-8" stroke="#73592d" strokeWidth="2"/></>:
+   /jambu/.test(name)?<><ellipse rx="15" ry="12" fill="#82b750" stroke="#4d7b35" strokeWidth="2"/><path d="M-1-11q9-13 19-8-4 9-19 8Z" fill="#397441"/></>:
+   /buku/.test(name)?<><rect x="-18" y="-12" width="36" height="23" rx="3" fill="#3886ab" stroke="#1d5066" strokeWidth="2"/><path d="M-13-8v15h27" fill="none" stroke="#f1f5f9" strokeWidth="2"/></>:
+   <><circle cy="-5" r="10" fill="#e3ad73" stroke="#7a4a2b" strokeWidth="2"/><circle cy="9" r="9" fill="#e3ad73" stroke="#7a4a2b" strokeWidth="2"/></>}
+  </g>;
+ }
  return <text x={x} y={y+8} fontSize="25" textAnchor="middle">{sukatanIcon(label)||"◉"}</text>
 }
-function Pan({spec,phase=-1,task}){
+function Pan({spec,phase=-1,task,done,onPick,options=[],spokenChoice,cueInProgress,hideFocus,demoWeigh}){
  const unitsMode=spec.mode==="units";
  const count=task?.interaction==="add-weight"?Math.min(phase,spec.total):spec.placed;
- const live=task?.interaction==="weigh"&&phase>=0;
- const xL=85,xR=255;
- const both=live?phase>=2:spec.showObjects;
- const tilt=unitsMode?(count===spec.total?0:-1):live?(both?spec.tilt:phase===1?-1:0):both?spec.tilt:0;
- const yL=68-tilt*15,yR=68+tilt*15;
- const left=unitsMode?spec.object:spec.left;
- return <svg viewBox="0 0 340 158" className="mx-auto block max-h-48 w-full" aria-hidden="true">
- <path d="M170 67 L148 139 H192 Z" fill="#cbd5e1" stroke="#334155" strokeWidth="2"/>
- <path className="sq-sukatan-pivot" d={`M${xL} 68 H${xR}`} style={{transform:`rotate(${tilt*10}deg)`}} stroke="#0f766e" strokeWidth="8" strokeLinecap="round"/>
- {[{x:xL,y:yL,label:left,present:unitsMode||both||(live&&phase>=1)},{x:xR,y:yR,label:unitsMode?spec.unit:spec.right,present:both&& !unitsMode}].map(({x,y,label,present},i)=><g key={x} className="sq-sukatan-shift" style={{transform:`translateY(${y-68}px)`}}>
- <path d={`M${x-60} 93 Q${x} 107 ${x+60} 93`} fill="#cbd5e1" stroke="#334155" strokeWidth="3"/>
- <text x={x} y={146-(y-68)} {...textProps}>{label}</text>
- {present&&<FruitShape {...{x,y:81,label}}/>}
- {unitsMode&&i===1&&units(count||0,spec.unit,8,.53,x-54,74)}
- </g>)}
- </svg>;
+ const practice=task?.interaction==="weigh"&&phase>=0;
+ const place=practice?Math.min(phase,2):demoWeigh??(spec.showObjects?2:0);
+ const left=unitsMode?spec.object:spec.left,right=unitsMode?spec.unit:spec.right;
+ const tilt=unitsMode?(count===spec.total?0:-1):place>=2?(demoWeigh!=null?-1:spec.tilt||0):place===1?-1:0;
+ const xL=85,xR=255, yL=68-tilt*15,yR=68+tilt*15;
+ const focus=!hideFocus?task?.steps?.[phase]?.focus:"";
+ const choose=label=>practice&&!done&&options.includes(label)&&onPick;
+ const keyAction=(e,label)=>{if([" ","Enter"].includes(e.key)){e.preventDefault();onPick?.(label);}};
+ const choices=[left,right];
+ const named=(word,label)=>Boolean(word&&(word.toLowerCase()===label.toLowerCase()||word.toLowerCase().startsWith(label.toLowerCase()+" ")));
+ return <div className="space-y-2">
+ <svg viewBox="0 0 340 160" className="mx-auto block max-h-52 w-full" role={choices.some(choose)&&place>=2?"group":"img"} aria-label="Penimbang dua piring">
+ <path d="M170 67 L147 131 H193 Z" fill="#b5d9d1" stroke="#164e63" strokeWidth="2.5"/>
+ <rect x="133" y="130" width="74" height="8" rx="4" fill="#25776e"/>
+ <path className="sq-sukatan-pivot" d="M85 68 H255" style={{transform:`rotate(${tilt*10}deg)`}} stroke="#0f766e" strokeWidth="8" strokeLinecap="round"/>
+ <circle cx="170" cy="68" r="9" fill="#fbc779" stroke="#634526" strokeWidth="2"/>
+ {[{x:xL,y:yL,label:left,present:unitsMode||place>=1},{x:xR,y:yR,label:right,present:place>=2&&!unitsMode}].map(({x,y,label,present},i)=>{
+  const whole=Boolean(choose(label)&&place>=2);
+  const direct=whole?{role:"button",tabIndex:0,"aria-label":"Pada rajah: "+label,onClick:()=>onPick(label),onKeyDown:e=>keyAction(e,label)}:{};
+  const lit=named(spokenChoice,label)||cueInProgress&&!hideFocus&&(focus==="kedua-dua piring"||focus===label||!practice);
+  return <g key={x}>
+   <g className="sq-sukatan-shift" style={{transform:`translateY(${y-68}px)`}} data-piring={i===0?"kiri":"kanan"}>
+    <path d={`M${x} 71 L${x-51} 101 M${x} 71 L${x+51} 101`} fill="none" stroke="#758b91" strokeWidth="2"/>
+    <g {...direct} className={whole?"sq-sukatan-hit":undefined} data-suku-focus={lit||undefined}>
+     <path d={`M${x-52} 101 Q${x} 116 ${x+52} 101`} fill="#d6e5e9" stroke={lit?"#a16207":"#334155"} strokeWidth={lit?4:3}/>
+     {present&&<g className={practice||demoWeigh!=null?"sq-sukatan-unit":undefined}><FruitShape x={x} y={88} label={label}/></g>}
+     {whole&&<rect className="sq-sukatan-hit-area" x={x-42} y="68" width="84" height="48" rx="9"/>}
+    </g>
+    {unitsMode&&i===1&&units(count||0,spec.unit,8,.53,x-54,86)}
+   </g>
+   <text x={x} y="153" {...textProps}>{label}</text>
+  </g>;
+ })}
+ </svg>
+ {practice&&place<2&&choices.some(choose)&&<div className="flex flex-wrap justify-center gap-2" aria-label="Objek di meja">
+ {choices.filter((label,i)=>i>=place&&choose(label)).map(label=>{
+  const lit=named(spokenChoice,label)||cueInProgress&&focus===label;
+  return <button type="button" key={label} className="min-h-12 min-w-20 rounded-xl border border-teal-200 bg-white px-2 font-bold focus-visible:ring-2" data-suku-diagram-spoken={lit||undefined} aria-label={"Pada rajah: "+label} onClick={()=>onPick(label)}>
+   <svg viewBox="0 0 70 49" className="mx-auto h-10 w-14" aria-hidden="true"><FruitShape x={35} y={25} label={label}/></svg>{label}
+  </button>;
+ })}
+ </div>}
+ </div>;
 }
 function Liquids({spec,task,phase=-1,done,onPick,options}){
  const pouring=spec.mode==="pour";
@@ -200,11 +240,13 @@ export default function SukatanDiagram({spec,phase=-1,task,done=false,onPick,opt
  let body;
  if(mode==="height")body=<Heights spec={spec} {...visualCue}/>;
  else if(mode==="levels"||mode==="different-shapes"||mode==="pour")body=<Liquids {...{spec,phase,task,done,options,onPick:interactive?onPick:null}}/>;
- else if(mode==="two-pans"||(mode==="units"&&spec.kind==="balance"))body=<Pan {...{spec,phase,task,done}}/>;
+ else if(mode==="two-pans"||(mode==="units"&&spec.kind==="balance"))body=<Pan {...visualCue} {...{spec,phase,task,done,onPick,options}}/>;
  else if(mode==="pan-choices")body=<div className="grid gap-1 sm:grid-cols-3">{spec.tilts.map((tilt,i)=><div key={tilt}><span className={labelClass}>Gambar {["A","B","C"][i]}</span><Pan spec={{mode:"two-pans",left:"Piring kiri",right:"Piring kanan",tilt,showObjects:true}}/></div>)}</div>;
  else if(mode==="choices")body=<div className="grid gap-2 sm:grid-cols-3">{spec.variants.map((s,i)=><div key={s} className="rounded-lg border bg-white p-2" data-suku-diagram-spoken={visualCue.spokenChoice===("Gambar "+["A","B","C"][i])||undefined}><span className={labelClass}>Gambar {["A","B","C"][i]}</span><svg viewBox="0 0 135 26" className="h-8 w-full" aria-hidden="true">{units(1,"klip",8,1,15,3)}{units(1,"klip",8,1,s==="rapat"?47:s==="ruang"?65:38,3)}</svg></div>)}</div>;
  else if(mode==="body")body=<div className="flex flex-wrap justify-center gap-2">{spec.symbols.map((s,i)=><div key={s} className="w-full max-w-44 rounded-xl border bg-white p-2" data-suku-diagram-spoken={visualCue.cueInProgress||undefined}><BodyMeasure kind={s}/><span className={labelClass}>{s}</span><p className="text-xs">{spec.spoken[i]}</p></div>)}</div>;
- else if(mode==="lift"||mode==="equipment"||mode==="object")body=<div className="flex flex-wrap justify-center gap-2">{(spec.objects||spec.labels||[spec.name]).map(s=><div key={s} className="max-w-36 rounded-lg border bg-white p-2"><span aria-hidden="true" className="block text-4xl">{sukatanIcon(s)}</span><span className={labelClass}>{s}</span></div>)}</div>;
+ else if(mode==="lift"||mode==="equipment"||mode==="object")body=<div className="flex flex-wrap justify-center gap-2">{(spec.objects||spec.labels||[spec.name]).map(s=><div key={s} className="min-w-24 max-w-36 rounded-lg border bg-white p-2" data-suku-diagram-spoken={visualCue.spokenChoice===s||undefined}>
+ {mode==="lift"?<svg viewBox="0 0 80 62" className="mx-auto h-16 w-20" aria-hidden="true"><g className={visualCue.cueInProgress?"sq-sukatan-unit":undefined}><FruitShape x={40} y={38} label={s}/></g></svg>:<span aria-hidden="true" className="block text-4xl">{sukatanIcon(s)}</span>}<span className={labelClass}>{s}</span>
+ </div>)}</div>;
  else if(mode==="compare-difference")body=<svg viewBox={`0 0 ${spec.total*32+15} 38`} className="mx-auto h-14 w-full" aria-hidden="true">{units(spec.total,spec.unit,8,1,5,1)}{Array.from({length:spec.removed},(_,i)=>{const x=(spec.total-i-1)*32+10;return <path key={i} d={`M${x} 6 l20 21 M${x+20} 6 l-20 21`} stroke="#b91c1c" strokeWidth="3"/>})}</svg>;
  else if(spec.rows)body=<Bars {...visualCue} {...{spec,phase,task,done,options,onPick:interactive?onPick:null}}/>;
  if(!body)return null;
