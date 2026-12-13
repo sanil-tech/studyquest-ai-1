@@ -8,7 +8,7 @@ export function MassObject({label,x=0,y=0,scale=1}) {
  const kind=/betik/.test(n)?"betik":/mangga/.test(n)?"mangga":/kotak/.test(n)?"kotak":/beg/.test(n)?"beg":/batu/.test(n)?"batu":/span/.test(n)?"span":/pir/.test(n)?"pir":/jambu/.test(n)?"jambu":/buku/.test(n)?"buku":/patung/.test(n)?"patung":"other";
  const fills={betik:["#ffcf78","#f28a40","#bb4927"],mangga:["#ffe99b","#f9b748","#d47827"],pir:["#f2e98c","#b9cb64","#658739"],jambu:["#cde8a1","#84ac5f","#547744"],batu:["#c5cbd0","#929da8","#586675"],span:["#ffe58a","#efbd4c","#c28930"],buku:["#9dc8e3","#4e8cad","#2b516d"],patung:["#f4cf9b","#c89461","#896142"]}[kind]||tone;
  const fill="url(#"+id+")";
- const size=kind==="beg"&&/kecil/.test(n)?.73:1;
+ const size=kind==="beg"&&/kecil/.test(n) ? .73 : 1;
  return <g transform={"translate("+x+" "+y+") scale("+scale+")"} aria-hidden="true" data-mass-object={kind}>
   <defs><linearGradient id={id} x1="12%" x2="86%" y1="8%" y2="95%"><stop stopColor={fills[0]}/><stop offset=".58" stopColor={fills[1]}/><stop offset="1" stopColor={fills[2]}/></linearGradient></defs>
   <g transform={"scale("+size+")"}>
@@ -58,7 +58,7 @@ export function MassObject({label,x=0,y=0,scale=1}) {
   </g>
  </g>;
 }
-export function MassLift({spec,cueInProgress,hideFocus}){
+export function MassLift({spec,demoLift,hideFocus}){
  const id=React.useId().replace(/[^a-zA-Z0-9_-]/g,"")+"box";
  return <div className="mx-auto grid grid-cols-2 gap-2 sm:gap-3" data-mass-lift>
  {spec.objects.map((s,i)=><article key={s} className="min-w-0 overflow-hidden rounded-xl border border-[#d9e5d6] bg-[#fffdf8] p-1 text-center sm:p-2">
@@ -66,7 +66,7 @@ export function MassLift({spec,cueInProgress,hideFocus}){
    <defs><linearGradient id={id+i} x1="8%" x2="98%" y2="98%"><stop stopColor="#f2d6a3"/><stop offset=".6" stopColor="#d6a168"/><stop offset="1" stopColor="#c08550"/></linearGradient></defs>
    <rect x="1" y="2" width="152" height="119" rx="13" fill={i===0?"#eef4e6":"#eef5f4"}/>
    <path d="M1 99h152v18a4 4 0 0 1-4 4H5a4 4 0 0 1-4-4Z" fill="#ead7bc"/><ellipse cx="77" cy="103" rx="47" ry="6" fill="#927254" opacity=".17"/>
-   <g className={cueInProgress&&!hideFocus?"sq-mass-lift-up":undefined} data-mass-lift-frame>
+   <g className={demoLift&&!hideFocus?"sq-mass-lift-up":undefined} data-mass-lift-frame>
     <path d="M38 57l16-17h51l14 17-15 13H51Z" fill="#bc8e59" stroke="#8a5635" strokeWidth="1.5"/>
     <path d="M52 58l10-14h38l9 14-10 9H59Z" fill="#805736"/>
     {i===0&&<g data-box-contents="books">

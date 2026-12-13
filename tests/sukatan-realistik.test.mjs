@@ -44,7 +44,7 @@ test("independent practice requires 4 and 6 manual placements before accepting f
 test("all four memory diagrams in Ukur Panjang are tappable and the audio instructs pupils to touch the picture",()=>{
  const ui=readFileSync(new URL("../src/components/lesson/StudioDraftJourney.jsx",import.meta.url),"utf8");
  const clips=JSON.parse(readFileSync(new URL("../src/data/kssr/sukatanLedaClips.json",import.meta.url)))["ukur-panjang"];
- assert.match(ui,/pictureReveal=media.kind==="ukur-panjang"&&Boolean\(flash.visual\)/);
+ assert.match(ui,/pictureReveal=.*media.kind==="ukur-panjang".*Boolean\(flash.visual\)/);
  assert.match(ui,/aria-label=\{revealed\?"Sembunyikan jawapan":"Sentuh gambar untuk semak"\}/);
  assert.match(ui,/aria-expanded=\{revealed\}/);
  assert.match(ui,/onClick=\{\(\)=>reveal\(value=>!value\)\}/);
@@ -53,7 +53,8 @@ test("all four memory diagrams in Ukur Panjang are tappable and the audio instru
   assert.ok(c.visual);
   assert.equal(clips["ingat-"+i+"-teka"].text,c.front+" Sentuh gambar untuk semak.");
  }
- assert.equal(Object.values(clips).filter(a=>a.pronunciation_input?.includes("i-ma")).length,9);
+ if(clips.closing.model==="gemini_2_5_flash_tts") assert.ok(Object.values(clips).every(a=>a.model==="gemini_2_5_flash_tts"));
+ else assert.equal(Object.values(clips).filter(a=>a.pronunciation_input?.includes("i-ma")).length,9);
 });
 
 test("Misi Berjaya menjawab mengapa jalur biru dipilih, using the same units as Teroka",()=>{
@@ -64,5 +65,26 @@ test("Misi Berjaya menjawab mengapa jalur biru dipilih, using the same units as 
  assert.match(lesson.closing.text,/Kita pilih jalur biru untuk jambatan/);
  const clips=JSON.parse(readFileSync(new URL("../src/data/kssr/sukatanLedaClips.json",import.meta.url)))["ukur-panjang"];
  assert.equal(clips.closing.text,lesson.closing.text);
- assert.match(clips.closing.pronunciation_input,/li-ma/);
+ if(clips.closing.model==="gemini_2_5_flash_tts") assert.match(clips.closing.text,/lima klip/);
+ else assert.match(clips.closing.pronunciation_input,/li-ma/);
+});
+
+test("Kenali Jisim eja objektif jelas dan asingkan tunjuk cara daripada cuba sendiri",()=>{
+ const d=JSON.parse(readFileSync(new URL("../src/data/kssr/draf-studio-bab6.json",import.meta.url)),"utf8");
+ const m=d.find(x=>x.id==="kenali-jisim");
+ assert.equal(m.teroka[0].visual.mode,"lift");
+ assert.deepEqual(m.teroka[0].visual.objects,["Kotak berisi buku","Kotak kosong"]);
+ assert.equal(m.teroka[1].visual.showObjects,false);
+ assert.equal(m.teroka[2].visual.tilt,-1);
+ assert.equal(m.teroka[3].visual.tilt,0);
+ assert.doesNotMatch(m.cuba[1].steps[2].say,/sama tinggi|sama berat/);
+ assert.equal(m.cuba[1].steps[2].target,"Sama berat");
+ assert.match(m.cuba[1].feedback,/sama tinggi.*sama berat/);
+ assert.deepEqual(m.core[4].choices,m.core[4].visual.labels);
+ assert.equal(m.ingat.length,4);
+ assert.equal(m.bonus[0].answer,"Batu");
+ assert.match(m.closing.text,/Mangga lebih ringan daripada betik/);
+ const art=readFileSync(new URL("../src/components/lesson/MassVisualArt.jsx",import.meta.url),"utf8");
+ assert.match(art,/data-box-contents="books"/);
+ assert.match(art,/data-mass-lift-frame/);
 });

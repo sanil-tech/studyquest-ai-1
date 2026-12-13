@@ -126,7 +126,7 @@ export default function StudioDraftJourney({lesson,onExit,onPreviewComplete,live
  const measureCounts=task.interaction==="measure-build-compare"?
   task.visual.rows.map((r,i)=>step>i?r.amount:step===i?builtUnits[taskIndex+":"+i]??0:0):undefined;
  const demoMoved=demo&&(!voice||!media.clips?.[cue]||visualAudio.key===cue&&(["blocked","ended"].includes(visualAudio.status)||visualAudio.seconds>=1.9));
- const diagram=(spec,attrs)=> <DraftDiagram media={media} spec={spec} spokenChoice={spokenChoice} cueInProgress={cueInProgress} bodyCue={bodyCue} {...attrs}/>;
+ const diagram=(spec,attrs)=> <DraftDiagram media={media} spec={spec} spokenChoice={spokenChoice} cueInProgress={cueInProgress} bodyCue={bodyCue} demoLift={phase===1} {...attrs}/>;
  const action=(label,onClick)=> <button type="button" className={WANG_PRIMARY} data-suku-next={goodCue} onClick={onClick}>{label}</button>;
  const opening=media.opening,closing=media.closing;
  const closingMeasures=media.kind==="ukur-panjang"?media.explore[1]?.visual:null;
@@ -186,7 +186,7 @@ export default function StudioDraftJourney({lesson,onExit,onPreviewComplete,live
  <>{diagram(flash.visual,{hideFocus:!revealed})}<p className="font-bold">{flash.front}</p>{revealed?<p role="status">{flash.back}</p>:action("Sentuh kad untuk semak",()=>reveal(true))}</>}
  {revealed&&action(memory===media.cards.length-1?"Pergi ke Pengukuhan":"Kad seterusnya",()=>{if(memory===media.cards.length-1){go(4);return;}setMemory(x=>x+1);reveal(false);})}</>:
  <><h3 className={title}>{page==="bonus"?"Bonus":"Pengukuhan"} · Soalan {index+1} / 5</h3>
- <p className="font-bold">{q.stem}</p>{diagram(q.visual,{hideFocus:true,...(q.visual?.massAudit&&q.visual.mode==="equipment"?{options:q.options,onPick:right||saving?undefined:label=>chooseAnswer(q.options.indexOf(label))}:{})})}
+ <p className="font-bold">{q.stem}</p>{diagram(q.visual,{hideFocus:true,...(q.visual?.massAudit&&["equipment","two-pans"].includes(q.visual.mode)?{options:q.options,onPick:right||saving?undefined:label=>chooseAnswer(q.options.indexOf(label))}:{})})}
  <SpokenChoiceButtons key={qIndex+":"+replay} plan={quizPlan} choices={q.options} label="Pilihan jawapan" selected={answer} locked={right||saving} active={answer===null&&!saving} onChoose={chooseAnswer} onRestart={resetQuestion} groupCue={goodCue} rate={.88} onCue={visualStatus}/>
  {answer!==null&&<p role="status">{(right?"Betul! "+feedback:"Cuba lagi. "+(q.retry||"Lihat rajah."))}</p>}
  {serverError&&<p role="alert">{serverError}</p>}{saving?<button type="button" disabled className={WANG_PRIMARY}>Sedang menyemak…</button>:right&&action(index<4?"Soalan seterusnya":page==="bonus"?"Selesai Bonus":"Selesai",nextQuestion)}</>}

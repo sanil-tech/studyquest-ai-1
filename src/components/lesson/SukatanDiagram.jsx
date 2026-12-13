@@ -186,11 +186,12 @@ function Pan({spec,phase=-1,task,done,onPick,options=[],spokenChoice,cueInProgre
  const relation=balanced?"Kedua-dua piring sama tinggi.":tilt>0?"Piring kiri lebih tinggi daripada piring kanan.":"Piring kanan lebih tinggi daripada piring kiri.";
  const panLabel=spec.massAudit?(place>=2?left+" di kiri, "+right+" di kanan. ":place===1?left+" di piring kiri. ":"Dua piring kosong. ")+relation:"Penimbang dua piring";
  const choose=label=>practice&&!done&&options.includes(label)&&onPick;
+ const quizPick=label=>!practice&&spec.massAudit&&onPick&&options.find(o=>label===o||label.startsWith(o+" "));
  const keyAction=(e,label)=>{if([" ","Enter"].includes(e.key)){e.preventDefault();onPick?.(label);}};
  const choices=[left,right];
  const named=(word,label)=>Boolean(word&&(word.toLowerCase()===label.toLowerCase()||word.toLowerCase().startsWith(label.toLowerCase()+" ")));
  return <div className="space-y-2">
- <svg viewBox="0 0 340 160" className="mx-auto block max-h-52 w-full" role={choices.some(choose)&&place>=2?"group":"img"} aria-label={panLabel} data-mass-scale={spec.massAudit||undefined} data-piring-state={spec.massAudit?(balanced?"level":tilt<0?"left-lower":"right-lower"):undefined}>
+ <svg viewBox="0 0 340 160" className="mx-auto block max-h-52 w-full" role={place>=2&&choices.some(label=>choose(label)||quizPick(label))?"group":"img"} aria-label={panLabel} data-mass-scale={spec.massAudit||undefined} data-piring-state={spec.massAudit?(balanced?"level":tilt<0?"left-lower":"right-lower"):undefined}>
  <defs>
   <linearGradient id={defs+"-body"}><stop stopColor="#40877F"/><stop offset=".52" stopColor="#A1D1C0"/><stop offset="1" stopColor="#2D635E"/></linearGradient>
   <linearGradient id={defs+"-dish"} x1="0%" y1="0%" x2="0%" y2="100%"><stop stopColor="#EFF7F8"/><stop offset=".42" stopColor="#C6DAE2"/><stop offset="1" stopColor="#8DAAB7"/></linearGradient>
@@ -202,8 +203,9 @@ function Pan({spec,phase=-1,task,done,onPick,options=[],spokenChoice,cueInProgre
  <path className={spec.animateTilt?"sq-sukatan-pivot sq-mass-tilt-in":"sq-sukatan-pivot"} d="M85 68 H255" style={{transform:`rotate(${tilt*10}deg)`}} stroke="#0f766e" strokeWidth="8" strokeLinecap="round"/>
  <circle cx="170" cy="68" r="9" fill="#fbc779" stroke="#634526" strokeWidth="2"/>
  {[{x:xL,y:yL,label:left,present:unitsMode?placed:place>=1},{x:xR,y:yR,label:right,present:place>=2&&!unitsMode}].map(({x,y,label,present},i)=>{
-  const whole=Boolean(choose(label)&&place>=2);
-  const direct=whole?{role:"button",tabIndex:0,"aria-label":"Pada rajah: "+label,onClick:()=>onPick(label),onKeyDown:e=>keyAction(e,label)}:{};
+  const hit=choose(label)?label:quizPick(label);
+  const whole=Boolean(hit&&place>=2);
+  const direct=whole?{role:"button",tabIndex:0,"aria-label":"Pada rajah: "+hit,onClick:()=>onPick(hit),onKeyDown:e=>keyAction(e,hit)}:{};
   const lit=named(spokenChoice,label)||cueInProgress&&!hideFocus&&((demoWeight&&(!demoWeight.object||i===1))||focus==="kedua-dua piring"||focus==="piring kiub"&&i===1||focus===label||!practice&&!unitsMode&&!spec.massAudit);
   return <g key={x}>
    <g className={spec.animateTilt?"sq-sukatan-shift sq-mass-pan-in":"sq-sukatan-shift"} style={{transform:`translateY(${y-68}px)`}} data-piring={i===0?"kiri":"kanan"}>
