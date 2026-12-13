@@ -59,7 +59,7 @@ export const JAM_AUDIO_SCRIPTS=Object.freeze({
  "teroka-mula":JAM_DEMO_INTRO,
  "teroka-satu-minit-selesai":"Jarum minit bergerak dari satu tanda kecil ke tanda seterusnya. Itu satu minit.",
  ...Object.fromEntries(JAM_TASKS.flatMap((s,i)=>[["cuba-"+i,s.prompt],["cuba-betul-"+i,s.feedback],["cuba-cuba-"+i,s.retry]])),
- ...Object.fromEntries(JAM_CARDS.flatMap((s,i)=>[["ingat-teka-"+i,s.front+" Sentuh kad untuk semak."],["ingat-"+i,s.term+". "+s.definition]])),
+ ...Object.fromEntries(JAM_CARDS.flatMap((s,i)=>[["ingat-teka-"+i,s.front+" Sentuh kad untuk lihat jawapan."],["ingat-"+i,s.term+". "+s.definition]])),
  ...Object.fromEntries(JAM_QUESTIONS.flatMap((s,i)=>[["soalan-"+i,s.stem],["betul-"+i,"Betul! "+s.explanation]])),
  retry:"Lihat muka jam. Cuba sekali lagi.",
  closing:JAM_CLOSING,"bonus-intro":JAM_BONUS_INTRO,"bonus-done":"Syabas! Kamu sudah selesaikan soalan bonus."
