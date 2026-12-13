@@ -7,13 +7,13 @@ import {WANG_BUTTON,WANG_PRIMARY} from "@/components/wang/wangButtons.mjs";
 import useKenaliWaktuCue from "./useKenaliWaktuCue";
 import "./kenaliJamVisualCue.css";
 
-export function JamClock({hands,quarters=0,labels=false,alt,focus}){
+export function JamClock({hands,quarters=0,labels=false,alt,focus,animateCue=true}){
  const {angle,sections}=clockMovement(quarters);
  const faceId=useId(),ringId=useId();
  const desc=alt||(hands?"Muka jam bernombor 1 hingga 12 dengan satu jarum pendek dan satu jarum panjang.":
   "Jarum minit bermula di nombor 12. "+sections.length+" daripada empat bahagian muka jam berwarna.");
  return <div className="mx-auto w-full max-w-[15rem]" data-jam-clock={hands?"dua-jarum":quarters}>
-  <svg viewBox="0 0 200 200" role="img" aria-label={desc} className="block w-full" data-visual-focus={focus||undefined}>
+  <svg viewBox="0 0 200 200" role="img" aria-label={desc} className="block w-full" data-visual-focus={focus||undefined} data-animate-cue={animateCue?"true":undefined}>
    <defs>
     <linearGradient id={ringId} x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stopColor="#448f78"/><stop offset="1" stopColor="#123c35"/></linearGradient>
     <radialGradient id={faceId} r=".75"><stop stopColor="#ffffff"/><stop offset="1" stopColor="#f7f3e6"/></radialGradient>
@@ -78,9 +78,12 @@ export function JamExplore({index,onBack,onNext,clips={}}){
   if(faceBeat&&!lastFace){setFaceIndex(i=>i+1);return;}
   onNext();
  }
- const {cue,onStatus}=useKenaliWaktuCue(clips[slot]?slot:null,enabled);
+ const {cue,onStatus,status}=useKenaliWaktuCue(clips[slot]?slot:null,enabled);
+ const hasNarration=Boolean(clips[slot]&&enabled);
+ const target=faceBeat?.target??"long";
+ const focus=!hasNarration||status==="playing"||status==="blocked"?target:undefined;
  return <><h3 className="text-xl font-black text-emerald-950">{step.title}</h3>
-  <JamClock {...step.view} quarters={played?step.view.quarters:0} focus={faceBeat?.target??"long"} labels/>
+  <JamClock {...step.view} quarters={played?step.view.quarters:0} focus={focus} animateCue={!hasNarration||status==="playing"} labels/>
   {clips[slot]&&<WangNarration key={slot} slot={slot} clipUrl={clips[slot]} playbackRate={.9} onStatus={onStatus}/>}
   <p aria-live={clips[slot]&&enabled?"off":"polite"}>{faceBeat?.copy??(canAdvance?step.copy:JAM_DEMO_INTRO)}</p>
   {isMovement&&<button type="button" className={WANG_BUTTON} data-suku-next={!played?cue:undefined}

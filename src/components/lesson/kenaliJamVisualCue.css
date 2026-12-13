@@ -13,9 +13,15 @@
   0%, 100% { opacity: 1; }
   50% { opacity: .45; }
 }
+@keyframes jam-numeral-outline {
+  0%, 100% { stroke-opacity: 1; }
+  50% { stroke-opacity: .35; }
+}
 @media (prefers-reduced-motion: no-preference) {
-  [data-jam-clock] [data-visual-cue-halo],
-  [data-jam-clock] [data-visual-focus="numbers"] [data-clock-object="numbers"] {
+  [data-jam-clock] [data-animate-cue="true"] [data-visual-cue-halo] {
     animation: jam-object-cue .9s ease-in-out 2;
+  }
+  [data-jam-clock] [data-animate-cue="true"][data-visual-focus="numbers"] [data-clock-object="numbers"] text {
+    animation: jam-numeral-outline .9s ease-in-out 2;
   }
 }

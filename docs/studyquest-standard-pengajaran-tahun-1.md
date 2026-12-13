@@ -8,6 +8,8 @@ Gunakan templat dan laluan murid sedia ada. Standard ini menukar cara mengajar, 
 | Ingat | Sentuh kad untuk pusing: soalan dan rajah di muka depan, jawapan dan sebab di belakang. | Suku membaca kedua-dua muka dan tak membocorkan jawapan awal. |
 | Pengukuhan | Tunjuk kemahiran pada situasi baharu. Kekalkan bank dan sistem pemarkahan versi yang diluluskan jika masih sesuai. | Semua pilihan sama jelas. Jangan bezakan jawapan betul sebelum murid menjawab. |
 
+Rujuk [standard fokus visual mengikut suara](studyquest/standard-fokus-visual-audio.md): “Lihat…” mesti menonjolkan objek yang disebut pada rajah, satu demi satu.
+
 ## Panduan butang
 Gunakan `sukuActionCue` dan `suku-next-cue.css`. Lepas klip semasa benar-benar tamat, tandakan CTA seterusnya dengan `data-suku-next`, atau kumpulan pilihan dengan `data-suku-actions`. Jangan tandakan kawalan sampingan, butang yang belum tersedia, atau jawapan betul seorang diri. Apabila audio dimainkan semula, buang tanda tamat sehingga klip itu habis lagi. Isyarat bukan syarat: murid boleh bertindak lebih awal. Bila suara dimatikan atau tiada klip, guna sorot tetap; peranti dengan kurang gerakan tidak menganimasikannya.
 
