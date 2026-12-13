@@ -1,5 +1,5 @@
 import React,{useContext,useState} from "react";
-import {Eye,Hand,PencilLine} from "lucide-react";
+import {Clock3,Eye,Hand,PencilLine,Sticker} from "lucide-react";
 import {READ_CARDS,READ_DEMOS,READ_TASKS,READING_NEXT,READ_WRITE_BUTTON,readingNextLabel,taskHint,taskFeedback,taskNext,writeTime} from "@/data/kssr/sebutTulisWaktuDraft.mjs";
 import {WangVoice,WangNarration} from "@/components/wang/WangNarration";
 import {WANG_BUTTON,WANG_PRIMARY} from "@/components/wang/wangButtons.mjs";
@@ -11,13 +11,15 @@ const title="text-xl font-black text-emerald-950";
 const rate=.88;
 export function ReadStoryFrame({ending=false,art,onArtReady}){
  const times=[{hour:6,minute:0},{hour:7,minute:15},{hour:9,minute:30}];
+ const styles=["border-amber-200 bg-amber-50","border-emerald-200 bg-emerald-50","border-sky-200 bg-sky-50"];
  return <div className="space-y-3">
   <JamStoryFrame ending={ending} reading={ending?times[2]:{hour:2,minute:0}} art={art} onArtReady={onArtReady}
    caption={ending?"Kad waktu di pondok sudah siap.":"Suku sediakan tiga kad waktu di pondok."}/>
-  <ul aria-label={ending?"Tiga kad waktu yang siap":"Tiga kad waktu kosong"} className="mx-auto grid max-w-lg grid-cols-3 gap-2">
-   {times.map((time,i)=><li key={i} className="flex min-w-0 flex-col items-center gap-1 rounded-xl border border-amber-200 bg-amber-50 px-1.5 py-2 font-bold text-emerald-950">
-    <span className="text-xs">Kad {i+1}</span>
-    {ending?<span className="text-sm">{writeTime(time)}</span>:<span className="h-4 w-3/4 border-b-2 border-dashed border-amber-700" aria-label="Kosong"/>}
+  <ul aria-label={ending?"Tiga kad waktu yang siap":"Tiga kad waktu kosong"} className="mx-auto grid w-full max-w-lg grid-cols-3 gap-2 rounded-2xl border border-amber-200 bg-[#fffaf0] p-2 sm:gap-3 sm:p-3">
+   {times.map((time,i)=><li key={i} className={"relative flex min-w-0 flex-col items-center gap-1.5 rounded-xl border px-1 py-2 font-bold text-emerald-950 shadow-sm "+styles[i]}>
+    <span className="rounded-full bg-white px-2 py-0.5 text-xs">Kad {i+1}</span>
+    {ending?<><div className="w-full max-w-[4.25rem]"><JamClock reading={time}/></div><span className="min-h-9 text-sm leading-tight">{writeTime(time)}</span></>:
+     <><Sticker aria-hidden="true" size={34} strokeWidth={1.5} className="text-emerald-800"/><span className="h-2 w-3/5 border-b border-dashed border-emerald-800/50" aria-label="Kosong"/></>}
    </li>)}
   </ul>
  </div>;
@@ -81,10 +83,10 @@ function ReadingTask({i,clips,next}){
 export function ReadMemory({index,shown,revealed,onReveal,onNext,clips}){
  const c=READ_CARDS[index],{audio,cue}=useReadingVoice(clips,(shown?"ingat-":"ingat-teka-")+index);
  return <><h3 className={title}>Kad Ingat {index+1} / {READ_CARDS.length}</h3>{audio}
- <button className={WANG_BUTTON+" w-full flex-col py-4 text-center"} type="button" aria-pressed={shown} data-suku-next={!revealed?cue:undefined} onClick={onReveal}>
+ <button className={WANG_BUTTON+" mx-auto w-full max-w-lg flex-col gap-3 rounded-2xl border-2 border-emerald-200 !bg-[#fffaf0] px-3 py-4 text-center shadow-sm sm:px-5"} type="button" aria-pressed={shown} data-suku-next={!revealed?cue:undefined} onClick={onReveal}>
+ <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-white px-3 py-1 text-sm font-bold text-emerald-950"><Clock3 size={16} aria-hidden="true"/> Kad Waktu</span>
  <JamClock reading={c.time}/>
- <span>{shown?c.term:c.front}</span>
- {shown&&<span className="text-sm font-normal">Sebut: {c.spoken}</span>}
+ {shown?<><span className="rounded-xl bg-emerald-50 px-3 py-1.5 text-lg font-extrabold">{c.term}</span><span className="text-sm font-semibold">Sebut: {c.spoken}</span></>:<><span className="text-lg font-black">{c.front.split("?")[0]}?</span><span className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-3 py-2 text-sm font-semibold leading-snug"><Hand size={18} className="shrink-0" aria-hidden="true"/>{c.front.split("?")[1]?.trim()}</span></>}
  </button>
  {revealed&&<button type="button" className={WANG_PRIMARY} onClick={onNext} data-suku-next={cue}>{index+1===READ_CARDS.length?"Pergi ke Pengukuhan":"Kad seterusnya"}</button>}</>;
 }
