@@ -1972,5 +1972,41 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2ce40fc9d278bbb40f588c2d9c4f0ccd_speech_5c71fdaa.audio",
     "model": "gemini_2_5_flash_tts",
     "voice": "Leda"
+  },
+  "Jag D penuh. Antara jag yang berisi, jag D paling banyak air. Jag B paling sedikit. Tekan Pergi ke Cuba.": {
+    "text": "Jag D penuh. Antara jag yang berisi, jag D paling banyak air. Jag B paling sedikit. Tekan Pergi ke Cuba.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ead58d8a5c2c0ce242234439640b4c8f_speech_0e470b43.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Setengah ialah dua daripada empat bahagian yang sama besar.": {
+    "text": "Setengah ialah dua daripada empat bahagian yang sama besar.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a8c5febe0e05a534d66c11e446a32863_speech_f1db2a13.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Jag A kini berisi setengah. Tekan Cuba seterusnya.": {
+    "text": "Jag A kini berisi setengah. Tekan Cuba seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/78bc5cc7a9462f59959edc3455dcf715_speech_b4fc5d90.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Botol sama besar. Lihat parasnya.": {
+    "text": "Botol sama besar. Lihat parasnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/abd8fe1e6708de98dda318bd1902b6ba_speech_4053fde1.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Botol C berisi suku. Itu yang paling sedikit. Tekan Pergi ke Ingat.": {
+    "text": "Botol C berisi suku. Itu yang paling sedikit. Tekan Pergi ke Ingat.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/14cd6a73018551555d651151b8ff1edc_speech_61b1bebb.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Jag kosong berisi berapa banyak air? Sentuh kad untuk semak.": {
+    "text": "Jag kosong berisi berapa banyak air? Sentuh kad untuk semak.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1b24140c1d04b445aed092ce0b21f49d_speech_38b6da2f.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
   }
 }
