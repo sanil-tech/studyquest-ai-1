@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 const draft = JSON.parse(readFileSync(new URL('../../src/data/kssr/draf-studio-bab7.json', import.meta.url)));
 const expected = ['7.1.1', '7.1.2', '7.1.3', '7.1.4', '7.2.1', '7.2.2', '7.2.3', '7.2.4', '7.3.1'];
 
-test('kontrak rajah meliputi semua 158 demo, latihan dan soalan', () => {
+test('kontrak rajah meliputi semua 200 demo, latihan, kad dan soalan', () => {
   const catalog = JSON.parse(readFileSync(new URL('../../src/data/kssr/draf-visual-bab7.json', import.meta.url)));
   const types = ['shape-grid','shape-sequence','shape-trace','shape-trace-gallery','shape-zones','shape-choice-bank','shape-composition','shape-pairs'];
   let count = 0;
