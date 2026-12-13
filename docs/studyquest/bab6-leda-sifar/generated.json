@@ -1252,5 +1252,53 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/dac849e70aa4747eb0a3143433e4869e_speech_8d1cd9f5.audio",
     "voice": "Leda",
     "model": "gemini_2_5_flash_tts"
+  },
+  "Beg B lebih berat.": {
+    "text": "Beg B lebih berat.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2cb9a48e11deed292626146f8164c380_speech_b0ed5825.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Lihat kedua-dua piring.": {
+    "text": "Lihat kedua-dua piring.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c48b9a1e673c79c27171942b513b41a8_speech_0f82145a.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Betul! Piring sama tinggi. Kedua-dua beg sama berat.": {
+    "text": "Betul! Piring sama tinggi. Kedua-dua beg sama berat.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d4725e04729c9ab338c957c13762d8eb_speech_3fa07c94.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Bandingkan paras dua piring.": {
+    "text": "Bandingkan paras dua piring.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b9218241549713a258760df3f88e8cc8_speech_50fa3f28.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Lihat penimbang. Buah mana lebih berat? Sentuh satu jawapan.": {
+    "text": "Lihat penimbang. Buah mana lebih berat? Sentuh satu jawapan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5120fc098af8160772d04a7ac0d87b0f_speech_f0585318.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Betul! Piring betik lebih rendah. Betik lebih berat.": {
+    "text": "Betul! Piring betik lebih rendah. Betik lebih berat.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/62f243aa8726867a15989b0de5691667_speech_be18d3a9.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Piring mana membawa objek yang lebih berat? Sentuh satu jawapan.": {
+    "text": "Piring mana membawa objek yang lebih berat? Sentuh satu jawapan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8bec067b6fc3923ac31725ed51b96cf2_speech_fa1685a7.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Piring yang naik.": {
+    "text": "Piring yang naik.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7d80b261692bc9364e06ee69edaa55e0_speech_c6f1101f.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
   }
 }
