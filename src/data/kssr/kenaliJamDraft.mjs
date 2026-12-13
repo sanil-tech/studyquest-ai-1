@@ -24,25 +24,25 @@ export const JAM_EXPLORE=[
  {title:"Tiga suku jam",copy:"Dari nombor 12 hingga nombor 9 mengikut arah jam, jarum minit melalui tiga bahagian. Itu tiga suku jam.",view:{quarters:3},prompt:"Pergi ke Cuba"}
 ];
 export const JAM_TASKS=[
- {prompt:"Pilih jarum jam.",hand:"short",feedback:"Betul! Jarum pendek ialah jarum jam.",retry:"Cari jarum yang lebih pendek."},
- {prompt:"Pilih jarum minit.",hand:"long",feedback:"Betul! Jarum panjang ialah jarum minit.",retry:"Cari jarum yang lebih panjang."},
- {prompt:"Mari buat setengah jam. Seret jarum panjang mengikut arah jam dari nombor 12 hingga separuh muka jam.",quarters:2,guide:true,feedback:"Betul! Dua bahagian daripada empat ialah setengah jam.",retry:"Setengah jam meliputi dua bahagian sama besar."},
- {prompt:"Giliran kamu. Seret jarum panjang supaya bergerak satu suku jam.",quarters:1,feedback:"Betul! Jarum melalui satu bahagian daripada empat.",retry:"Untuk suku jam, jarum melalui satu bahagian sahaja."},
- {prompt:"Sekarang, seret jarum panjang supaya bergerak tiga suku jam.",quarters:3,feedback:"Betul! Jarum melalui tiga bahagian daripada empat.",retry:"Untuk tiga suku jam, gerakkan jarum melalui tiga bahagian."},
+ {prompt:"Sentuh pilihan untuk jarum jam.",hand:"short",feedback:"Betul! Jarum pendek ialah jarum jam.",retry:"Cari jarum yang lebih pendek."},
+ {prompt:"Sentuh pilihan untuk jarum minit.",hand:"long",feedback:"Betul! Jarum panjang ialah jarum minit.",retry:"Cari jarum yang lebih panjang."},
+ {prompt:"Mari buat setengah jam. Gerakkan jarum panjang dua bahagian, kemudian tekan Semak jawapan.",quarters:2,guide:true,feedback:"Betul! Dua bahagian daripada empat ialah setengah jam.",retry:"Cuba lagi. Gerakkan jarum hingga dua bahagian berwarna."},
+ {prompt:"Tunjukkan suku jam. Gerakkan jarum panjang, kemudian tekan Semak jawapan.",quarters:1,feedback:"Betul! Jarum melalui satu bahagian daripada empat.",retry:"Cuba lagi. Gerakkan jarum hingga satu bahagian berwarna."},
+ {prompt:"Tunjukkan tiga suku jam. Gerakkan jarum panjang, kemudian tekan Semak jawapan.",quarters:3,feedback:"Betul! Jarum melalui tiga bahagian daripada empat.",retry:"Cuba lagi. Gerakkan jarum hingga tiga bahagian berwarna."},
 ];
 export const JAM_CARDS=[
  {term:"Dua jarum jam",definition:"Jarum pendek ialah jarum jam. Jarum panjang ialah jarum minit.",front:"Namakan dua jarum ini.",view:{hands:"both"}},
- {term:"Setengah jam",definition:"Jarum minit melalui separuh muka jam.",front:"Berapa lamakah jarum ini bergerak?",view:{quarters:2}},
- {term:"Suku jam",definition:"Jarum minit melalui satu daripada empat bahagian sama besar.",front:"Berapa lamakah jarum ini bergerak?",view:{quarters:1}},
- {term:"Tiga suku jam",definition:"Jarum minit melalui tiga daripada empat bahagian sama besar.",front:"Berapa lamakah jarum ini bergerak?",view:{quarters:3}}
+ {term:"Setengah jam",definition:"Jarum minit melalui separuh muka jam.",front:"Berapa lama jarum ini bergerak?",view:{quarters:2}},
+ {term:"Suku jam",definition:"Jarum minit melalui satu daripada empat bahagian sama besar.",front:"Berapa lama jarum ini bergerak?",view:{quarters:1}},
+ {term:"Tiga suku jam",definition:"Jarum minit melalui tiga daripada empat bahagian sama besar.",front:"Berapa lama jarum ini bergerak?",view:{quarters:3}}
 ];
 const q=(round,stem,options,correct_index,explanation,clock_view)=>({round,stem,options,correct_index,explanation,clock_view,tp_level:round==="core"?"TP2":"TP3",misconception_tag:"muka-jam"});
 export const JAM_QUESTIONS=[
  q("core","Yang manakah jarum jam?",["Jarum panjang","Jarum pendek"],1,"Jarum jam lebih pendek.",{hands:"both"}),
  q("core","Yang manakah jarum minit?",["Jarum panjang","Jarum pendek"],0,"Jarum minit lebih panjang.",{hands:"both"}),
- q("core","Lihat bahagian berwarna. Berapa lamakah jarum minit bergerak?",["Suku jam","Tiga suku jam","Setengah jam"],2,"Jarum minit melalui separuh muka jam.",{quarters:2}),
- q("core","Lihat bahagian berwarna. Berapa lamakah jarum minit bergerak?",["Suku jam","Setengah jam","Tiga suku jam"],0,"Jarum minit melalui satu daripada empat bahagian.",{quarters:1}),
- q("core","Lihat bahagian berwarna. Berapa lamakah jarum minit bergerak?",["Setengah jam","Tiga suku jam","Suku jam"],1,"Jarum minit melalui tiga daripada empat bahagian.",{quarters:3}),
+ q("core","Lihat bahagian berwarna. Berapa lama jarum minit bergerak?",["Suku jam","Tiga suku jam","Setengah jam"],2,"Jarum minit melalui separuh muka jam.",{quarters:2}),
+ q("core","Lihat bahagian berwarna. Berapa lama jarum minit bergerak?",["Suku jam","Setengah jam","Tiga suku jam"],0,"Jarum minit melalui satu daripada empat bahagian.",{quarters:1}),
+ q("core","Lihat bahagian berwarna. Berapa lama jarum minit bergerak?",["Setengah jam","Tiga suku jam","Suku jam"],1,"Jarum minit melalui tiga daripada empat bahagian.",{quarters:3}),
  q("practice","Muka jam dibahagi kepada empat bahagian sama besar. Berapa bahagian dilalui dalam suku jam?",["Dua bahagian","Satu bahagian","Tiga bahagian"],1,"Suku jam ialah satu bahagian daripada empat.",{quarters:0}),
  q("practice","Berapa bahagian dilalui dalam setengah jam?",["Tiga bahagian","Satu bahagian","Dua bahagian"],2,"Setengah jam ialah dua bahagian daripada empat.",{quarters:0}),
  q("practice","Berapa bahagian dilalui dalam tiga suku jam?",["Tiga bahagian","Satu bahagian","Dua bahagian"],0,"Tiga suku jam ialah tiga bahagian daripada empat.",{quarters:0}),

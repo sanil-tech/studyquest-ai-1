@@ -71,3 +71,14 @@ test("Jam sentuh memadankan empat titik, mengabaikan pusat dan tidak menukar 1 m
  assert.match(source,/setPointerCapture/);
  assert.match(source,/onQuarterChange=\{!task.hand&&result!=="right"\?adjust:undefined\}/);
 });
+
+test("Langkah Tahun 1 memaparkan hanya tindakan yang tersedia",()=>{
+ const panels=readFileSync("src/components/lesson/KenaliJamPanels.jsx","utf8");
+ const journey=readFileSync("src/components/lesson/ReviewedStudioJourney.jsx","utf8");
+ assert.match(panels,/canAdvance&&<button/);
+ assert.match(panels,/quarters>0&&result!=="wrong"&&<button/);
+ assert.match(panels,/result==="right"&&<button.*Cuba seterusnya/);
+ assert.match(panels,/revealed&&<button.*Kad seterusnya/);
+ assert.match(journey,/!jam\|\|right\|\|saving/);
+ assert.ok(JAM_TASKS.slice(2).every(t=>t.prompt.includes("Semak jawapan")&&t.retry.startsWith("Cuba lagi.")));
+});
