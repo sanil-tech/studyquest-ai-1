@@ -1864,5 +1864,53 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f00a2b8f8d32414d2fb48bcf4088c7db_speech_227bf0a8.audio",
     "voice": "Leda",
     "model": "gemini_2_5_flash_tts"
+  },
+  "Tolak piring kantung.": {
+    "text": "Tolak piring kantung.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/acb8bcfb8608bb9fe8994508bc90a7ef_speech_4a7e1d50.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Betul! Tambah pada piring yang lebih ringan, kemudian lihat semula.": {
+    "text": "Betul! Tambah pada piring yang lebih ringan, kemudian lihat semula.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2298f1963a975056f7fa66d18c067cca_speech_c4e45676.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "dua kiub.": {
+    "text": "dua kiub.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6454cfd49245d5a7fdc74712231c7c7b_speech_1fcd2825.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Paket A tujuh kiub dan B empat kiub sama jisim. Berapa kiub beza? Sentuh satu jawapan.": {
+    "text": "Paket A tujuh kiub dan B empat kiub sama jisim. Berapa kiub beza? Sentuh satu jawapan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8074bddee9fefcc11644248125f95d5a_speech_b85c2678.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "tiga kiub.": {
+    "text": "tiga kiub.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/db1a8d0cceb17dfe8d4d49e0e8442bc6_speech_ccfc5320.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Tujuh kiub dan empat kiub. Kira bilangan kiub yang lebih.": {
+    "text": "Tujuh kiub dan empat kiub. Kira bilangan kiub yang lebih.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/84291200203ea892553c21f263159ead_speech_e7a30bd9.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Betul! Tujuh tolak empat ialah tiga.": {
+    "text": "Betul! Tujuh tolak empat ialah tiga.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a8923c36640414a01d1bebf6c238750b_speech_5ff2d0df.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Suku mahu paket seberat enam kiub. Pilih mana? Sentuh satu jawapan.": {
+    "text": "Suku mahu paket seberat enam kiub. Pilih mana? Sentuh satu jawapan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a2319ef199dfa906c9c7df37793ede3c_speech_2af81680.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
   }
 }
