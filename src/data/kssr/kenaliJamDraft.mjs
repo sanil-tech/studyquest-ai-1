@@ -20,8 +20,8 @@ export const JAM_FACE_BEATS=Object.freeze([
 export const JAM_EXPLORE=[
  {title:"Kenali muka jam",copy:JAM_FACE_BEATS.map(beat=>beat.copy).join(" "),view:{hands:"both"},prompt:"Lihat Setengah Jam"},
  {title:"Setengah jam",copy:"Mula di nombor 12. Apabila jarum minit bergerak hingga nombor 6 mengikut arah jam, ia melalui separuh muka jam. Itu setengah jam.",view:{quarters:2},prompt:"Lihat Suku Jam"},
- {title:"Suku jam",copy:"Bahagikan muka jam kepada empat bahagian sama besar. Dari nombor 12 hingga nombor 3, jarum minit melalui satu bahagian. Itu suku jam.",view:{quarters:1},prompt:"Lihat Tiga Suku Jam"},
- {title:"Tiga suku jam",copy:"Dari nombor 12 hingga nombor 9 mengikut arah jam, jarum minit melalui tiga bahagian. Itu tiga suku jam.",view:{quarters:3},prompt:"Pergi ke Cuba"}
+ {title:"Suku jam",copy:"Bahagikan muka jam kepada empat bahagian sama besar. Jarum minit bergerak dari nombor 12 ke nombor 3. Ia melalui satu perempat muka jam. Itu suku jam.",view:{quarters:1},prompt:"Lihat Tiga Suku Jam"},
+ {title:"Tiga suku jam",copy:"Jarum minit bergerak dari nombor 12 ke nombor 9. Ia melalui tiga perempat muka jam. Itu tiga suku jam.",view:{quarters:3},prompt:"Pergi ke Cuba"}
 ];
 export const JAM_TASKS=[
  {prompt:"Sentuh pilihan untuk jarum jam.",hand:"short",feedback:"Betul! Jarum pendek ialah jarum jam.",retry:"Cari jarum yang lebih pendek."},
@@ -31,6 +31,7 @@ export const JAM_TASKS=[
  {prompt:"Tunjukkan suku jam. Gerakkan jarum panjang, kemudian tekan Semak jawapan.",quarters:1,feedback:"Betul! Jarum melalui satu bahagian daripada empat.",retry:"Cuba lagi. Gerakkan jarum hingga satu bahagian berwarna."},
  {prompt:"Tunjukkan tiga suku jam. Gerakkan jarum panjang, kemudian tekan Semak jawapan.",quarters:3,feedback:"Betul! Jarum melalui tiga bahagian daripada empat.",retry:"Cuba lagi. Gerakkan jarum hingga tiga bahagian berwarna."},
 ];
+export const JAM_MEMORY_WATCH="Lihat jarum panjang. Jarum bermula di nombor dua belas.";
 export const JAM_CARDS=[
  {term:"Dua jarum jam",definition:"Jarum pendek ialah jarum jam. Jarum panjang ialah jarum minit.",front:"Namakan dua jarum ini.",view:{hands:"both"}},
  {term:"Setengah jam",definition:"Jarum minit melalui separuh muka jam.",front:"Berapa lama jarum ini bergerak?",view:{quarters:2}},
@@ -59,8 +60,9 @@ export const JAM_AUDIO_SCRIPTS=Object.freeze({
  "teroka-mula":JAM_DEMO_INTRO,
  "teroka-satu-minit-selesai":"Jarum minit bergerak dari satu tanda kecil ke tanda seterusnya. Itu satu minit.",
  ...Object.fromEntries(JAM_TASKS.flatMap((s,i)=>[["cuba-"+i,s.prompt],["cuba-betul-"+i,s.feedback],["cuba-cuba-"+i,s.retry]])),
+ "ingat-lihat":JAM_MEMORY_WATCH,
  ...Object.fromEntries(JAM_CARDS.flatMap((s,i)=>[["ingat-teka-"+i,s.front+" Sentuh kad untuk lihat jawapan."],["ingat-"+i,s.term+". "+s.definition]])),
- ...Object.fromEntries(JAM_QUESTIONS.flatMap((s,i)=>[["soalan-"+i,s.stem],["betul-"+i,"Betul! "+s.explanation]])),
+ ...Object.fromEntries(JAM_QUESTIONS.flatMap((s,i)=>[["soalan-"+i,s.stem+" Pilih satu jawapan. "+s.options.join(". ")+"."],["betul-"+i,"Betul! "+s.explanation]])),
  retry:"Lihat muka jam. Cuba sekali lagi.",
  closing:JAM_CLOSING,"bonus-intro":JAM_BONUS_INTRO,"bonus-done":"Syabas! Kamu sudah selesaikan soalan bonus."
 });

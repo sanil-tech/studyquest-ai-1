@@ -68,7 +68,7 @@ export default function ReviewedStudioJourney({lesson,onFinish,rewardActions,onM
  const canContinueMemory=remembered.includes(memory);
  const clip=page==="bonus-intro"?"bonus-intro":page==="bonus-done"?"bonus-done":trail.done&&page!=="bonus"?"closing":
   phase===0?"opening":phase===1?(jam?null:look<0?"siang-malam":"teroka-"+look):phase===2?null:
-  phase===3?(jam?(shown?"ingat-":"ingat-teka-")+memory:oralOpen?(oralChecked?kwRoutineNarration({period:routine.id,introReady:routineIntroReady}):"cerita-gambar"):(shown?"ingat-"+memory:memory===0&&!canContinueMemory?"ingat":"ingat-teka")):
+  phase===3?(jam?null:oralOpen?(oralChecked?kwRoutineNarration({period:routine.id,introReady:routineIntroReady}):"cerita-gambar"):(shown?"ingat-"+memory:memory===0&&!canContinueMemory?"ingat":"ingat-teka")):
   !q?null:answer===null?"soalan-"+bankIndex:right?"betul-"+bankIndex:"retry";
  const narrationUrl=jam?media.clips?.[clip]:clip==="opening"?KENALI_WAKTU_OPENING_CLIP:clip==="teroka-1"?KENALI_WAKTU_NOON_CLIP:KW_AUDIT_CLIPS[clip]||media.clips[clip]||KW_ROUTINE_CLIPS[clip];
  const cueKey=clip&&narrationUrl?clip+":"+attempt+(clip==="ingat-teka"?":"+memory:clip===routineSlot?":"+routine.pick:""):null;
@@ -141,7 +141,7 @@ export default function ReviewedStudioJourney({lesson,onFinish,rewardActions,onM
    jam&&phase===1?<JamExplore key={look} index={Math.max(0,look)} clips={media.clips}
      onBack={()=>setLook(i=>Math.max(0,i-1))} onNext={()=>Math.max(0,look)===3?go():setLook(i=>Math.max(0,i)+1)}/>:
    jam&&phase===2?<JamPractice clips={media.clips} onNext={go}/>:
-   jam&&phase===3?<JamMemory index={memory} shown={shown} revealed={canContinueMemory} cue={cue} onReveal={reveal}
+   jam&&phase===3?<JamMemory index={memory} shown={shown} revealed={canContinueMemory} clips={media.clips} onReveal={reveal}
      onNext={()=>{if(!canContinueMemory)return;if(memory===recap.length-1)go();else{setMemory(i=>i+1);setShown(false);}}}/>:
    phase===1&&look<0?<><h3 className={title}>Siang dan Malam</h3>
     <div className="mx-auto grid w-full max-w-xl grid-cols-2 items-start gap-2 sm:gap-4" data-compare-pair>

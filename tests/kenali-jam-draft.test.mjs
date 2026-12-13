@@ -34,7 +34,7 @@ test("Cuba saiz jarum dan tempoh menolak cubaan salah; arahan audio siap untuk s
  assert.equal(JAM_CARDS.length,4);
  for(const k of ["opening","teroka-0","cuba-4","cuba-cuba-4","cuba-betul-4","ingat-teka-3","ingat-3","soalan-9","betul-9","closing"])
   assert.ok(JAM_AUDIO_SCRIPTS[k]);
- assert.equal(Object.keys(JAM_AUDIO_SCRIPTS).length,60);
+ assert.equal(Object.keys(JAM_AUDIO_SCRIPTS).length,61);
  assert.equal(Object.keys(KENALI_JAM_DRAFT.story.sukuJourney.clips).length,0);
 });
 
@@ -108,4 +108,12 @@ test("Kad Ingat mengisi laluan jarum dari 12 mengikut arah jam, tanpa mendedahka
  assert.match(panels,/prefers-reduced-motion: reduce/);
  assert.match(panels,/onClick=\{\(\)=>setReplay/);
  assert.match(panels,/key=\{index\+":"\+replay\}/);
+});
+
+test("Kad Ingat tunggu arahan selesai; soalan dan pilihan boleh didengar",()=>{
+ const panels=readFileSync("src/components/lesson/KenaliJamPanels.jsx","utf8");
+ assert.match(panels,/duration=quarters\*900/);
+ assert.match(panels,/intro&&\["ended","blocked","disabled"\]\.includes\(status\)/);
+ assert.equal(typeof JAM_AUDIO_SCRIPTS["ingat-lihat"],"string");
+ for(const [i,q] of JAM_QUESTIONS.entries())for(const option of q.options)assert.ok(JAM_AUDIO_SCRIPTS["soalan-"+i].includes(option));
 });

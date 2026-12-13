@@ -1,6 +1,6 @@
-import React,{useContext,useEffect,useId,useRef,useState} from "react";
+import React,{useCallback,useContext,useEffect,useId,useRef,useState} from "react";
 import {ArrowRight,RotateCcw} from "lucide-react";
-import {JAM_CARDS,JAM_DEMO_INTRO,JAM_EXPLORE,JAM_FACE_BEATS,JAM_STORY_ART,JAM_TASKS} from "@/data/kssr/kenaliJamDraft.mjs";
+import {JAM_CARDS,JAM_DEMO_INTRO,JAM_EXPLORE,JAM_FACE_BEATS,JAM_MEMORY_WATCH,JAM_STORY_ART,JAM_TASKS} from "@/data/kssr/kenaliJamDraft.mjs";
 import {clockMovement,clockQuarterAt,clockSweepPath,clockTaskResult,CLOCK_NUMBERS} from "@/lib/kenaliJamClock.mjs";
 import {WangNarration,WangVoice} from "@/components/wang/WangNarration";
 import {WANG_BUTTON,WANG_PRIMARY} from "@/components/wang/wangButtons.mjs";
@@ -176,45 +176,61 @@ export function JamPractice({onNext,clips={}}){
   {result==="right"&&<button type="button" className={WANG_PRIMARY} data-suku-next={cue} onClick={next}>{index===JAM_TASKS.length-1?"Pergi ke Ingat":"Cuba seterusnya"}</button>}
  </>;
 }
-function JamRememberMovement({quarters}){
+function JamRememberMovement({quarters,run,onDone}){
  const [angle,setAngle]=useState(0);
  const end=quarters*90;
  useEffect(()=>{
   const preference=window.matchMedia("(prefers-reduced-motion: reduce)");
   let frame=0;
+  if(!run){setAngle(0);return;}
   function play(){
    window.cancelAnimationFrame(frame);
-   if(preference.matches){setAngle(end);return;}
+   if(preference.matches){setAngle(end);onDone();return;}
    setAngle(0);
-   const start=performance.now()+320;
-   const duration=quarters*480;
+   const start=performance.now()+300;
+   const duration=quarters*900;
    function tick(time){
     const fraction=Math.min(1,Math.max(0,(time-start)/duration));
     setAngle(fraction*end);
-    if(fraction<1)frame=window.requestAnimationFrame(tick);
+    if(fraction<1)frame=window.requestAnimationFrame(tick);else onDone();
    }
    frame=window.requestAnimationFrame(tick);
   }
   play();
   preference.addEventListener("change",play);
   return ()=>{window.cancelAnimationFrame(frame);preference.removeEventListener("change",play);};
- },[end,quarters]);
+ },[end,quarters,run,onDone]);
  return <JamClock quarters={quarters} sweepAngle={angle} alt={"Jarum panjang bergerak dari nombor 12 ke nombor "+(quarters*3)+". Bahagian yang dilalui berwarna."}/>;
 }
-export function JamMemory({index,shown,revealed,onReveal,onNext,cue}){
+export function JamMemory(props){return <JamMemoryCard key={props.index} {...props}/>;}
+function JamMemoryCard({index,shown,revealed,onReveal,onNext,clips={}}){
  const c=JAM_CARDS[index];
  const [replay,setReplay]=useState(0);
  const hasMovement=Number.isInteger(c.view.quarters);
+ const {enabled}=useContext(WangVoice);
+ const [approved,setApproved]=useState(false),[motionDone,setMotionDone]=useState(false);
+ const didMove=useCallback(()=>setMotionDone(true),[]);
+ const intro=hasMovement&&!motionDone&&replay===0;
+ const introHasClip=Boolean(enabled&&clips["ingat-lihat"]);
+ const slot=intro?"ingat-lihat":(shown?"ingat-":"ingat-teka-")+index;
+ const {cue,onStatus}=useKenaliWaktuCue(clips[slot]?slot:null,enabled);
+ function report(status){
+  onStatus(status);
+  if(intro&&["ended","blocked","disabled"].includes(status))setApproved(true);
+ }
+ const canReveal=!intro;
+ const readyToMove=approved||!introHasClip||replay>0;
  return <div data-jam-memory-layout className="mx-auto grid w-full max-w-sm min-w-0 grid-cols-1 justify-items-center gap-4">
   <h3 className="text-xl font-black text-emerald-950">Kad Ingat {index+1} daripada {JAM_CARDS.length}</h3>
-  <button type="button" data-jam-memory aria-pressed={shown} data-suku-next={!revealed?cue:undefined}
-   className={WANG_BUTTON+" w-full min-w-0 flex-col gap-3 rounded-2xl px-4 py-4 sm:px-5"} onClick={onReveal}>
-   {hasMovement?<JamRememberMovement key={index+":"+replay} quarters={c.view.quarters}/>:<JamClock {...c.view} alt="Dua jarum pada muka jam."/>}
+  {clips[slot]&&<WangNarration key={slot} slot={slot} clipUrl={clips[slot]} playbackRate={.9} onStatus={report}/>}
+  <button type="button" data-jam-memory aria-pressed={shown} aria-disabled={!canReveal} data-suku-next={canReveal&&!revealed?cue:undefined}
+   className={WANG_BUTTON+" w-full min-w-0 flex-col gap-3 rounded-2xl px-4 py-4 sm:px-5"} onClick={()=>{if(canReveal)onReveal();}}>
+   {hasMovement?<JamRememberMovement key={index+":"+replay} quarters={c.view.quarters} run={readyToMove} onDone={didMove}/>:<JamClock {...c.view} alt="Dua jarum pada muka jam."/>}
    {hasMovement&&<span className="hidden text-sm motion-reduce:block">Mula di 12. Berhenti di {c.view.quarters*3}.</span>}
-   {shown?<><span className="text-xl font-black" data-memory-answer>{c.term}</span><span className="text-base font-medium">{c.definition}</span></>:<><span className="text-lg font-extrabold">{c.front}</span><span className="text-sm font-semibold text-emerald-800">Sentuh kad untuk lihat jawapan</span></>}
+   {intro?<span className="text-base font-semibold">{JAM_MEMORY_WATCH}</span>:shown?<><span className="text-xl font-black" data-memory-answer>{c.term}</span><span className="text-base font-medium">{c.definition}</span></>:<><span className="text-lg font-extrabold">{c.front}</span><span className="text-sm font-semibold text-emerald-800">Sentuh kad untuk lihat jawapan</span></>}
   </button>
   {revealed&&<button type="button" className={WANG_PRIMARY+" w-full sm:w-auto"} data-jam-memory-next data-suku-next={cue} onClick={onNext}>{index===JAM_CARDS.length-1?"Pergi ke Pengukuhan":"Kad seterusnya"}</button>}
-  {hasMovement&&<button type="button" className={WANG_BUTTON+" motion-reduce:hidden"} onClick={()=>setReplay(n=>n+1)}>
+  {hasMovement&&motionDone&&<button type="button" className={WANG_BUTTON+" motion-reduce:hidden"} onClick={()=>setReplay(n=>n+1)}>
    <RotateCcw size={16} aria-hidden="true"/> Lihat gerakan semula
   </button>}
  </div>;
