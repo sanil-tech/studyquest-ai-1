@@ -401,6 +401,62 @@
     "soalan-7-pilihan-2": {
       "text": "Rapatkan klip.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d33eef86a7c1ee3bd5d9a4985ea3ed7a_speech_dcb0e2af.audio"
+    },
+    "soalan-7-cuba": {
+      "text": "Lihat ruang kosong di antara dua klip.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/43979e37778149a5fd13458749765dcd_speech_772bcb49.audio"
+    },
+    "soalan-7-betul": {
+      "text": "Betul! Klip perlu bersambung dari pangkal.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6b1e5936ad8e347effb3a265b11fb375_speech_10b34e58.audio"
+    },
+    "soalan-8-stem": {
+      "text": "Tali A lapan blok, tali B enam blok. Berapa blok beza? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/532f38267692f0cff792f4e9f9a00a29_speech_29f8f338.audio"
+    },
+    "soalan-8-pilihan-0": {
+      "text": "dua blok.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0b81499eea0e8fd74d828100ad65ba1f_speech_09f584ae.audio"
+    },
+    "soalan-8-pilihan-1": {
+      "text": "tiga blok.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e777b01f3fe75063666862d8fed5fcbe_speech_4bc7cc78.audio"
+    },
+    "soalan-8-pilihan-2": {
+      "text": "satu blok.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8e311750e0513ce4c2e91b76537b2cb9_speech_7e687292.audio"
+    },
+    "soalan-8-cuba": {
+      "text": "Banding lapan blok dengan enam blok. Kira blok yang lebih.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fdc7cb1b1e106ba35cac93c3728229f1_speech_e6a33842.audio"
+    },
+    "soalan-8-betul": {
+      "text": "Betul! Lapan tolak enam ialah dua.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4615a5fa0268357e62bc102c4b7a086d_speech_102d555e.audio"
+    },
+    "soalan-9-stem": {
+      "text": "Jarak jambatan lima batang aiskrim. Jalur mana tepat? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/eb6475b3f6cb908c6e39860155ff700b_speech_9b9a99df.audio"
+    },
+    "soalan-9-pilihan-0": {
+      "text": "A, empat batang.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/31ab7cd209df55d0a016c2c94f0693b7_speech_26cb7354.audio"
+    },
+    "soalan-9-pilihan-1": {
+      "text": "B, lima batang.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/028ae15e48efc234f928218ccffb6ffd_speech_1150a310.audio"
+    },
+    "soalan-9-pilihan-2": {
+      "text": "C, enam batang.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9893df08de2a8804c9ebeed7854366e2_speech_222b717b.audio"
+    },
+    "soalan-9-cuba": {
+      "text": "Cari jalur yang panjangnya sama dengan jarak jambatan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/af724524dc8454b220c189720ad19500_speech_a1f21ee0.audio"
+    },
+    "soalan-9-betul": {
+      "text": "Betul! Panjang B sama dengan jarak jambatan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/13a780a7412f14cf051257b910df3c66_speech_8e44c0b0.audio"
     }
   }
 }
