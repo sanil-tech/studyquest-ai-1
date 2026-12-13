@@ -272,7 +272,7 @@ export default function StudyPage() {
     };
     void go();return ()=>{active=false;};
   },[childToken,studentId,addSubVersions]);
-  const timeVersions=useMemo(()=>timeIslandCatalog(publishedLessonsByTopic[TIME_ISLAND_TOPIC]).filter(({stop})=>stop<=2)
+  const timeVersions=useMemo(()=>timeIslandCatalog(publishedLessonsByTopic[TIME_ISLAND_TOPIC]).filter(({stop})=>stop<=3)
     .map(({lesson,stop})=>[lesson.published_version_id,stop===1?"completeKenaliWaktuPractice":stop===2?"completeKenaliJamPractice":"completeSebutWaktuPractice"]),[publishedLessonsByTopic]);
   const [timeStatus,setTimeStatus]=useState(null);
   useEffect(()=>{
