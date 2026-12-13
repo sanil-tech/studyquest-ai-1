@@ -89,6 +89,9 @@ function Bars({spec,phase=-1,task,onPick,options=[],done=false,spokenChoice,cueI
       {ownHit&&<rect className="sq-sukatan-hit-area" x={end-28} y="4" width="56" height="58" rx="9"/>}
     </g>:<g className={ownHit?"sq-sukatan-shift sq-sukatan-hit":"sq-sukatan-shift"} style={{transform:`translateX(${shift}px)`}} {...hit}>
        {movingBody?<><path d={`M${left} 13 H${end} l-6 ${h/2} 6 ${h/2} H${left} Z`} fill={`url(#${def}-r${i})`} stroke={rcol} strokeWidth="1.5"/><path d={`M${left+4} 17 H${end-8}`} stroke="#fff" strokeOpacity=".72" strokeDasharray="2 3"/></>:
+       /pensel/i.test(r.label)?<><path d={`M${left} 13 H${end-15} L${end} ${13+h/2} L${end-15} ${13+h} H${left} Z`} fill="#efbd4c" stroke="#6b4a20" strokeWidth="1.3"/><path d={`M${end-15} 13 L${end} ${13+h/2} L${end-15} ${13+h} Z`} fill="#f4d7a8"/><path d={`M${end-5} ${13+h*.33} L${end} ${13+h/2} L${end-5} ${13+h*.67} Z`} fill="#26323b"/><rect x={left} y="13" width="14" height={h} fill="#e68a96"/></>:
+       /penyepit/i.test(r.label)?<><rect x={left} y="13" rx="3" width={total} height={h} fill="#dfb077" stroke="#734323" strokeWidth="1.5"/><path d={`M${left+3} ${13+h/2} H${end-5} M${left+total*.45} 13 V${13+h}`} stroke="#734323" strokeWidth="1.4"/></>:
+       /kayu/i.test(r.label)?<><rect x={left} y="13" rx="3" width={total} height={h} fill="#ce9a62" stroke="#734323" strokeWidth="1.5"/><path d={`M${left+6} 17 H${end-6} M${left+16} ${13+h-4} H${end-12}`} stroke="#93603a" strokeWidth="1" strokeLinecap="round"/></>:
        <rect x={left} y="13" rx="4" width={total} height={h} fill={`url(#${def}-r${i})`} stroke={rcol} strokeWidth="1.5"/>}
        {focusStart&&<circle cx={left} cy="24" r="9" fill="#fde68a" stroke="#92400e" strokeWidth="2" data-suku-focus={cueInProgress||undefined}/>}
        {endFocus&&<path d={`M${end} 7 V48`} stroke="#a16207" strokeWidth="3" strokeDasharray="4 2" data-suku-focus={cueInProgress||undefined}/>}
