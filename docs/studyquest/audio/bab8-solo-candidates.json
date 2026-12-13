@@ -332,5 +332,115 @@
       ]
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/036b9b718e32983147acd467e8adf34a_speech_e21c8100.audio"
+  },
+  {
+    "key": "bab8-selesaikan-teroka-2",
+    "input": "Enam lebih banyak daripada dua dan satu. Jadi, paling ramai murid datang dengan bas sekolah. Tekan Lihat contoh seterusnya.",
+    "slots": [
+      [
+        "bab8-selesaikan",
+        "teroka-2"
+      ]
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/520ec0519064d3c1773c2e4ed045ec5c_speech_fbc48995.audio"
+  },
+  {
+    "key": "bab8-selesaikan-teroka-3",
+    "input": "Sekarang lihat papan permainan. Satu gambar mewakili seorang. Empat orang memilih layang-layang. Dua orang memilih gasing. Dua set gasing cukup untuk dua orang. Tekan Lihat contoh seterusnya.",
+    "slots": [
+      [
+        "bab8-selesaikan",
+        "teroka-3"
+      ]
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/08fb0859199e0ec37f432cad988c5df7_speech_b4beefe5.audio"
+  },
+  {
+    "key": "bab8-selesaikan-teroka-4",
+    "input": "Padankan satu gambar gasing dengan satu gambar layang-layang. Ada dua gambar layang-layang yang tidak berpasangan. Layang-layang mendapat dua pilihan lebih. Tekan Pergi ke Cuba.",
+    "slots": [
+      [
+        "bab8-selesaikan",
+        "teroka-4"
+      ]
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3ead8cd676cd0236c717f09afbe471d7_speech_e40af7c7.audio"
+  },
+  {
+    "key": "bab8-selesaikan-cuba-0-cuba",
+    "input": "Empat garis tegak dan satu yang menyilang semuanya lima.",
+    "slots": [
+      [
+        "bab8-selesaikan",
+        "cuba-0-cuba"
+      ]
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b0487e0d24383db467f5299290301371_speech_37b5ece7.audio"
+  },
+  {
+    "key": "bab8-selesaikan-cuba-0-betul",
+    "input": "Betul! Lima murid membawa roti. Tekan Cuba seterusnya.",
+    "slots": [
+      [
+        "bab8-selesaikan",
+        "cuba-0-betul"
+      ]
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/63fc631b7b72577a6b48beb03c5e0577_speech_e849d4f9.audio"
+  },
+  {
+    "key": "bab8-selesaikan-cuba-1-cuba",
+    "input": "Sambung kira selepas tiga. Jangan mula semula pada satu.",
+    "slots": [
+      [
+        "bab8-selesaikan",
+        "cuba-1-cuba"
+      ]
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/329a859e2500b76502638b2c012bbd95_speech_589517b7.audio"
+  },
+  {
+    "key": "bab8-selesaikan-cuba-1-betul",
+    "input": "Lima murid semuanya. Tekan Cuba seterusnya.",
+    "slots": [
+      [
+        "bab8-selesaikan",
+        "cuba-1-betul"
+      ]
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/922ae2a43a92bdb9140e930c60bb3b7c_speech_85070517.audio"
+  },
+  {
+    "key": "bab8-selesaikan-cuba-2-cuba",
+    "input": "Kira gambar pada baris Gasing.",
+    "slots": [
+      [
+        "bab8-selesaikan",
+        "cuba-2-cuba"
+      ]
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a69ec5ad541190bfebc300bda475f2c5_speech_7a9a5e78.audio"
+  },
+  {
+    "key": "bab8-selesaikan-cuba-2-betul",
+    "input": "Betul! Dua murid memilih gasing, jadi sediakan dua set. Tekan Pergi ke Ingat.",
+    "slots": [
+      [
+        "bab8-selesaikan",
+        "cuba-2-betul"
+      ]
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/bd6055b7652f0062258cb0f41f632e41_speech_8a5707a2.audio"
+  },
+  {
+    "key": "bab8-selesaikan-ingat-0-teka",
+    "input": "Bagaimana isi petak Bilangan? Sentuh kad untuk semak.",
+    "slots": [
+      [
+        "bab8-selesaikan",
+        "ingat-0-teka"
+      ]
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a06698a94ad8cb60828c7a4ba5510979_speech_1c4aa316.audio"
   }
 ]
