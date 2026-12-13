@@ -12,6 +12,17 @@ const REBEN_STORY_ART={
   }
 };
 
+const JAMBATAN_STORY_ART={
+  "opening": {
+    "url": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/1bf8ae56438be23a9cfdb63b210deeae_generated_14724313.jpg",
+    "alt": "Suku, Aina dan Adam melihat dua blok kayu yang terpisah. Jalur biru, jalur kuning dan klip kertas ada di atas meja."
+  },
+  "ending": {
+    "url": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/672a6717c5f5e0cbc6dc8032bd8221e1_generated_23f6da8e.jpg",
+    "alt": "Jalur biru merentangi dua blok kayu sebagai jambatan. Jalur kuning dan klip kertas masih di atas meja."
+  }
+};
+
 export const SUKATAN_STORY={
  "kenali-panjang":{
   opening:"Papan tanda kosong. Dua reben ada di atas meja.",
@@ -148,7 +159,7 @@ function PropsScene({kind,ending}){
 
 export default function SukatanStoryHero({kind,ending=false}){
  const [failedUrl,setFailedUrl]=React.useState(null);
- const illustration=kind==="kenali-panjang"?REBEN_STORY_ART[ending?"ending":"opening"]:null;
+ const illustration=(kind==="kenali-panjang"?REBEN_STORY_ART:kind==="ukur-panjang"?JAMBATAN_STORY_ART:null)?.[ending?"ending":"opening"];
  const copy=SUKATAN_STORY[kind];
  if(!copy)return null;
  const caption=ending?copy.ending:copy.opening;
