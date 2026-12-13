@@ -94,5 +94,105 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4a7ad02b861455038ff54a1e51f4f42f_speech_162f1f9d.audio",
     "model": "gemini_2_5_flash_tts",
     "voice": "Leda"
+  },
+  "cuba-0-0": {
+    "input": "Sentuh tempat untuk klip pertama.\n\nTempat satu.\n\nTempat dua.\n\nTempat tiga.\n\nTempat empat.",
+    "parts": [
+      {
+        "slot": "cuba-0-0",
+        "text": "Sentuh tempat untuk klip pertama."
+      },
+      {
+        "slot": "cuba-0-0-pilihan-0",
+        "text": "Tempat satu."
+      },
+      {
+        "slot": "cuba-0-0-pilihan-1",
+        "text": "Tempat dua."
+      },
+      {
+        "slot": "cuba-0-0-pilihan-2",
+        "text": "Tempat tiga."
+      },
+      {
+        "slot": "cuba-0-0-pilihan-3",
+        "text": "Tempat empat."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/06a794258bcf5cca8450f5d1583502c4_speech_227e0747.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "cuba-0-3": {
+    "input": "Sentuh tempat klip yang seterusnya.\n\nTempat satu.\n\nTempat dua.\n\nTempat tiga.\n\nTempat empat.",
+    "parts": [
+      {
+        "slot": "cuba-0-3",
+        "text": "Sentuh tempat klip yang seterusnya."
+      },
+      {
+        "slot": "cuba-0-3-pilihan-0",
+        "text": "Tempat satu."
+      },
+      {
+        "slot": "cuba-0-3-pilihan-1",
+        "text": "Tempat dua."
+      },
+      {
+        "slot": "cuba-0-3-pilihan-2",
+        "text": "Tempat tiga."
+      },
+      {
+        "slot": "cuba-0-3-pilihan-3",
+        "text": "Tempat empat."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/186e0577208de49b50cbfd4ae46bafbd_speech_439cfa01.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "cuba-1-1": {
+    "input": "Sekarang ukur jalur hijau dengan cara yang sama.\n\nTambah satu klip.\n\nSudah penuh.",
+    "parts": [
+      {
+        "slot": "cuba-1-1",
+        "text": "Sekarang ukur jalur hijau dengan cara yang sama."
+      },
+      {
+        "slot": "cuba-1-1-pilihan-0",
+        "text": "Tambah satu klip."
+      },
+      {
+        "slot": "cuba-1-1-pilihan-1",
+        "text": "Sudah penuh."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b271c627dddcb0bb35f4ba4f8d785443_speech_8da2cb67.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "soalan-0": {
+    "input": "Berapa klip memenuhi jalur merah? Sentuh satu jawapan.\n\nempat klip.\n\nlima klip.\n\nenam klip.",
+    "parts": [
+      {
+        "slot": "soalan-0-stem",
+        "text": "Berapa klip memenuhi jalur merah? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-0-pilihan-0",
+        "text": "empat klip."
+      },
+      {
+        "slot": "soalan-0-pilihan-1",
+        "text": "lima klip."
+      },
+      {
+        "slot": "soalan-0-pilihan-2",
+        "text": "enam klip."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/eb624ad79ac8aef17275f4125dfeec16_speech_6c9b7ecf.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
   }
 }
