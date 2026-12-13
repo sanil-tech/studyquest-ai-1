@@ -138,7 +138,7 @@ export default function ReviewedStudioJourney({lesson,onFinish,rewardActions,onM
     </div><h3 className={title}>{jam?"Misi: Jam mainan Suku":"Misi: Susun jadual Suku"}</h3>{jam?<JamStoryFrame/>:<img data-story-panel src={story.image_url} alt="Suku memandang empat kad jadual yang bercampur di pasir" className="mx-auto w-full rounded-xl"/>}
     <p>{jam?JAM_STORY:KENALI_WAKTU_STORY}</p><p>{jam?JAM_MISSION_PROMPT:KENALI_WAKTU_MISSION}</p>
     <button className={WANG_PRIMARY} data-suku-next={cue} onClick={go}>Mulakan Pengembaraan</button></>:
-   jam&&phase===1?<JamExplore index={Math.max(0,look)} cue={cue}
+   jam&&phase===1?<JamExplore key={look} index={Math.max(0,look)} cue={cue}
      onBack={()=>setLook(i=>Math.max(0,i-1))} onNext={()=>Math.max(0,look)===3?go():setLook(i=>Math.max(0,i)+1)}/>:
    jam&&phase===2?<JamPractice clips={media.clips} onNext={go}/>:
    jam&&phase===3?<JamMemory index={memory} shown={shown} revealed={canContinueMemory} cue={cue} onReveal={reveal}

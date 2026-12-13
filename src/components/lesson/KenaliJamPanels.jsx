@@ -47,12 +47,18 @@ export function JamStoryFrame({ending=false}){
 }
 export function JamExplore({index,onBack,onNext,cue}){
  const step=JAM_EXPLORE[index];
+ const [played,setPlayed]=useState(false);
+ const isMovement=Number.isInteger(step.view.quarters);
+ const canAdvance=!isMovement||played;
  return <><h3 className="text-xl font-black text-emerald-950">{step.title}</h3>
-  <JamClock {...step.view} labels/><p>{step.copy}</p>
+  <JamClock {...step.view} quarters={played?step.view.quarters:0} labels/>
+  {canAdvance?<p>{step.copy}</p>:<p>Jarum minit bermula di nombor 12. Lihat jarum itu bergerak.</p>}
+  {isMovement&&<button type="button" className={WANG_BUTTON} data-suku-next={!played?cue:undefined}
+    onClick={()=>setPlayed(v=>!v)}>{played?"Kembali ke nombor 12":"Lihat jarum bergerak"}</button>}
   <p className="text-sm font-bold">Langkah {index+1} daripada {JAM_EXPLORE.length}</p>
   <div className="flex flex-wrap justify-center gap-2">
     {index>0&&<button className={WANG_BUTTON} onClick={onBack}>Sebelumnya</button>}
-    <button className={WANG_PRIMARY} data-suku-next={cue} onClick={onNext}>{step.prompt}</button>
+    <button className={WANG_PRIMARY} disabled={!canAdvance} data-suku-next={canAdvance?cue:undefined} onClick={onNext}>{step.prompt}</button>
   </div></>;
 }
 export function JamPractice({onNext,clips={}}){

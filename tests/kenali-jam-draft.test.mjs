@@ -34,6 +34,6 @@ test("Cuba saiz jarum dan tempoh menolak cubaan salah; arahan audio siap untuk s
  assert.equal(JAM_CARDS.length,4);
  for(const k of ["opening","teroka-0","cuba-4","cuba-cuba-4","cuba-betul-4","ingat-teka-3","ingat-3","soalan-9","betul-9","closing"])
   assert.ok(JAM_AUDIO_SCRIPTS[k]);
- assert.equal(Object.keys(JAM_AUDIO_SCRIPTS).length,51);
+ assert.equal(Object.keys(JAM_AUDIO_SCRIPTS).length,52);
  assert.equal(Object.keys(KENALI_JAM_DRAFT.story.sukuJourney.clips).length,0);
 });
