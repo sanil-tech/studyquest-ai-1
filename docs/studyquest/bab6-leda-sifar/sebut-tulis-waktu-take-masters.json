@@ -406,5 +406,29 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5d2000afeb699f4d8e46e3d207ad151d_speech_cafb1fe8.audio",
     "model": "gemini_2_5_flash_tts",
     "voice": "Leda"
+  },
+  "cuba-3-1": {
+    "input": "Sekarang, pilih angka jam untuk jarum pendek.\n\nlapan\n\nsembilan\n\ndua belas",
+    "parts": [
+      {
+        "slot": "cuba-3-1",
+        "text": "Sekarang, pilih angka jam untuk jarum pendek."
+      },
+      {
+        "slot": "cuba-3-1-pilihan-0",
+        "text": "lapan"
+      },
+      {
+        "slot": "cuba-3-1-pilihan-1",
+        "text": "sembilan"
+      },
+      {
+        "slot": "cuba-3-1-pilihan-2",
+        "text": "dua belas"
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/727ef15ff0cabba4b090bfcc381a37c6_speech_2a8a9692.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
   }
 }
