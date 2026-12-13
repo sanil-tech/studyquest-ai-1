@@ -7,7 +7,7 @@ import {WANG_BUTTON,WANG_PRIMARY} from "@/components/wang/wangButtons.mjs";
 import useKenaliWaktuCue from "./useKenaliWaktuCue";
 import "./kenaliJamVisualCue.css";
 
-export function JamClock({hands,quarters=0,labels=false,alt,focus,animateCue=true,minuteStep,onQuarterChange}){
+export function JamClock({hands,quarters=0,labels=false,alt,focus,animateCue=true,minuteStep,onMinuteStep,onQuarterChange}){
  const {angle,sections}=clockMovement(quarters);
  const faceId=useId(),ringId=useId();
  const pointer=useRef(null);
@@ -80,6 +80,7 @@ export function JamClock({hands,quarters=0,labels=false,alt,focus,animateCue=tru
    </g>
    <circle cx="100" cy="100" r="6" fill="#19493e"/>
    <circle cx="100" cy="100" r="2" fill="#f4cc73"/>
+   {onMinuteStep&&<rect data-minute-tick-target x="103" y="13" width="33" height="38" fill="transparent" aria-hidden="true" className="cursor-pointer" onClick={onMinuteStep}/>}
   </svg>
   {labels&&hands&&<p className="flex flex-wrap justify-center gap-2 text-sm font-bold"><span data-clock-label="short" data-active={focus==="short"||undefined} className="inline-flex items-center gap-1.5 rounded-full border border-orange-200 bg-orange-50 px-2.5 py-1 text-orange-950"><i aria-hidden="true" className="h-[4px] w-3 rounded-full bg-[#a43a21]"/> Pendek: jarum jam</span><span data-clock-label="long" data-active={focus==="long"||undefined} className="inline-flex items-center gap-1.5 rounded-full border border-cyan-200 bg-cyan-50 px-2.5 py-1 text-cyan-950"><i aria-hidden="true" className="h-[3px] w-5 rounded-full bg-[#145c69]"/> Panjang: jarum minit</span></p>}
  </div>;
@@ -120,7 +121,7 @@ export function JamExplore({index,onBack,onNext,clips={}}){
  const target=faceBeat?.target??"long";
  const focus=!hasNarration||status==="playing"||status==="blocked"?target:undefined;
  return <><h3 className="text-xl font-black text-emerald-950">{step.title}</h3>
-  <JamClock {...step.view} hands={minuteDemo?undefined:step.view.hands} minuteStep={minuteDemo?minuteStep:undefined} quarters={played?step.view.quarters:0} focus={focus} animateCue={!hasNarration||status==="playing"} labels/>
+  <JamClock {...step.view} hands={minuteDemo?undefined:step.view.hands} minuteStep={minuteDemo?minuteStep:undefined} onMinuteStep={minuteDemo&&!minuteStep?()=>setMinuteStep(1):undefined} quarters={played?step.view.quarters:0} focus={focus} animateCue={!hasNarration||status==="playing"} labels/>
   {clips[slot]&&<WangNarration key={slot} slot={slot} clipUrl={clips[slot]} playbackRate={.9} onStatus={onStatus}/>}
   <p aria-live={clips[slot]&&enabled?"off":"polite"}>{minuteDemo&&minuteStep?"Jarum minit bergerak dari satu tanda kecil ke tanda seterusnya. Itu satu minit.":faceBeat?.copy??(canAdvance?step.copy:JAM_DEMO_INTRO)}</p>
   {minuteDemo&&<button type="button" className={WANG_BUTTON} data-suku-next={!minuteStep?cue:undefined} onClick={()=>setMinuteStep(n=>1-n)}>{minuteStep?"Kembali ke nombor 12":"Gerak satu minit"}</button>}

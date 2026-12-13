@@ -15,7 +15,7 @@ export const JAM_FACE_BEATS=Object.freeze([
  {target:"numbers",slot:"teroka-0",copy:"Lihat nombor 1 hingga 12 pada muka jam."},
  {target:"short",slot:"teroka-jarum-jam",copy:"Lihat jarum pendek. Ini jarum jam."},
  {target:"long",slot:"teroka-jarum-minit",copy:"Lihat jarum panjang. Ini jarum minit."},
- {target:"long",slot:"teroka-satu-minit",minuteDemo:true,copy:"Lihat tanda kecil selepas nombor 12. Sentuh Gerak satu minit."},
+ {target:"long",slot:"teroka-satu-minit",minuteDemo:true,copy:"Lihat tanda kecil selepas nombor 12. Sentuh tanda itu atau butang Gerak satu minit."},
 ]);
 export const JAM_EXPLORE=[
  {title:"Kenali muka jam",copy:JAM_FACE_BEATS.map(beat=>beat.copy).join(" "),view:{hands:"both"},prompt:"Lihat Setengah Jam"},
