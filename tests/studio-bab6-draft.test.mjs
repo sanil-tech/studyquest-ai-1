@@ -93,3 +93,16 @@ test("Pratonton belum boleh simpan atau terbit ke rekod murid",()=>{
  assert.match(read("../src/components/lesson/LessonShellRenderer.jsx"),/if\(isStudioDraftJourney\(candidate\)\)return props.enableVisualDiagnostics\?/);
  assert.doesNotMatch(read("../src/components/lesson/StudioDraftJourney.jsx"),/base44Client|onLessonComplete|onCoreComplete|onBonusComplete/);
 });
+test("Misi dan Misi Berjaya berkongsi hero yang sama bagi semua tujuh draf",()=>{
+ const read=path=>fs.readFileSync(new URL(path,import.meta.url),"utf8");
+ const hero=read("../src/components/lesson/SukatanStoryHero.jsx");
+ const shell=read("../src/components/lesson/StudioDraftJourney.jsx");
+ for(const m of drafts){
+  assert.ok(hero.includes('"' + m.id + '":{'),'Tiada kapsyen draf: '+m.id);
+  assert.ok(hero.includes('kind==="' + m.id + '"'),'Tiada prop draf: '+m.id);
+ }
+ assert.match(hero,/suku_penyu_mascot/);
+ assert.match(hero,/data-sukatan-story-layout/);
+ assert.match(shell,/media\.diagrams==="sukatan-v1"\?<SukatanStoryHero kind=\{media.kind\} ending=\{ending\}/);
+ assert.equal((shell.match(/\{hero\}/g)||[]).length,2);
+});

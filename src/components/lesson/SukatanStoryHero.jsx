@@ -110,12 +110,12 @@ function PropsScene({kind,ending}){
   <g opacity={ending?1:0}><Sticker x={343} y={133}/></g>
  </>;
  if(kind==="kenali-cecair")return <>
-  {[0,1,2,4].map((n,i)=><Cup key={i} x={91+i*71} y={156} fill={i===0&&ending?.5:n/4} label={String.fromCharCode(65+i)} />)}
+  {[0,1,2,4].map((n,i)=><Cup key={i} x={91+i*71} y={156} fill={i===0&&ending ? .5 : n/4} label={String.fromCharCode(65+i)} />)}
   <g opacity={ending?1:0}><Sticker x={63} y={79}/></g>
  </>;
  if(kind==="sukat-cecair")return <>
-  <Cup x={88} y={159} fill={ending?.25:.70} w={40} h={108} label="A"/>
-  <Cup x={171} y={159} fill={ending?.18:.65} w={83} h={75} label="B"/>
+  <Cup x={88} y={159} fill={ending ? .25 : .70} w={40} h={108} label="A"/>
+  <Cup x={171} y={159} fill={ending ? .18 : .65} w={83} h={75} label="B"/>
   <Cup x={239} y={159} fill={0} w={40} h={45} title="Cawan"/>
   <Plant x={310} y={151} watered={ending}/>
   <g opacity={ending?1:0}><Sticker x={348} y={95}/></g>
@@ -151,7 +151,7 @@ export default function SukatanStoryHero({kind,ending=false}){
     <path d="M0 38h576" stroke="#69412e" strokeWidth="4"/>
     <path d="M208 91H558L571 231H196Z" fill="#fdf4e1" stroke="#b67d50" strokeWidth="3" {...line}/>
     <path d="M226 113H542M218 216H555" stroke="#ead2aa" strokeWidth="2"/>
-    <g transform="translate(164 65) scale(.95)" aria-hidden="true"><PropsScene kind={kind} ending={ending}/></g>
+    <g transform="translate(165 57) scale(.91)" aria-hidden="true"><PropsScene kind={kind} ending={ending}/></g>
    </svg>
    <div className="pointer-events-none absolute left-[6%] top-[26%] flex w-[26%] flex-col items-center gap-1">
     <img data-story-panel src={portrait} alt="Suku Penyu" width="144" height="144" className="aspect-square h-auto w-[85%] rounded-full border-2 border-white object-cover shadow-md sm:border-4"/>
