@@ -2146,5 +2146,53 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/83714789f6eb88d484f9a9abe04c2840_speech_19a4bf2f.audio",
     "model": "gemini_2_5_flash_tts",
     "voice": "Leda"
+  },
+  "Betul! Dari empat: lima, enam. Dua cawan perlu ditambah.": {
+    "text": "Betul! Dari empat: lima, enam. Dua cawan perlu ditambah.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fd4d305d3197674d40ade7a83d904723_speech_2c2fe95e.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Betul! Unit sama membolehkan kita banding bilangan.": {
+    "text": "Betul! Unit sama membolehkan kita banding bilangan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/28b76ba52dc310a3a7aec183daf18d1e_speech_79a6a2c8.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Mengapa guna cawan yang sama? Sentuh kad untuk semak.": {
+    "text": "Mengapa guna cawan yang sama? Sentuh kad untuk semak.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d77d2c251d793c64f1e234f547ddc695_speech_15b122cc.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Betul! Cawan berlainan saiz perlu disukat semula dengan cawan yang sama.": {
+    "text": "Betul! Cawan berlainan saiz perlu disukat semula dengan cawan yang sama.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0f1588322532c530af94b62e077e535a_speech_3ba0e541.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Lihat baki air dalam bekas A.": {
+    "text": "Lihat baki air dalam bekas A.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/52398d34868542b292cac5c9c9e2de8f_speech_26c3beec.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Bilang setiap cawan yang sudah dituang.": {
+    "text": "Bilang setiap cawan yang sudah dituang.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5da17d670611d7c1468be95cfba5492f_speech_43cfb7e6.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Kira setiap cawan yang diisi sampai tanda.": {
+    "text": "Kira setiap cawan yang diisi sampai tanda.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/632768542aa3e4ea8bab0d981b8d1248_speech_e91f6242.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Betul! Cawan sama saiz dan bilangannya sama.": {
+    "text": "Betul! Cawan sama saiz dan bilangannya sama.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2272f1b88c5aec4cc4eb91e09a80315c_speech_88dd7702.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
   }
 }
