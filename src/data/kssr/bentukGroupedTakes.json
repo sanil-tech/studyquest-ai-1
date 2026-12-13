@@ -3876,6 +3876,983 @@
           16
         ]
       ]
+    },
+    "soalan-3": {
+      "parts": [
+        "Pola manakah mengulang segi tiga dan segi empat sama? Sentuh satu jawapan.",
+        "Segi tiga, segi empat sama, segi tiga, segi empat sama.",
+        "Segi empat sama, segi tiga, segi tiga, segi empat sama.",
+        "Segi tiga, segi empat sama, segi empat sama, segi tiga."
+      ],
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "duration": 22.64,
+      "sha256": "b907c465091b46339a5dae67868ea5213f8b816a81a1801495d4a088d15059f9",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2b30dcaa8966888c0c3825a0c3b4fb63_speech_b41c7912.audio",
+      "windows": [
+        [
+          6.08,
+          6.485,
+          11.04,
+          11.57
+        ],
+        [
+          11.57,
+          12.135,
+          16.72,
+          17.245
+        ],
+        [
+          17.245,
+          17.805,
+          22.64,
+          22.64
+        ]
+      ]
+    },
+    "soalan-4": {
+      "parts": [
+        "Segi empat tepat, bulatan, segi empat tepat, kosong. Pilih bentuk yang hilang. Sentuh satu jawapan.",
+        "Segi tiga.",
+        "Segi empat tepat.",
+        "Bulatan."
+      ],
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "duration": 14.32,
+      "sha256": "ed79e900e7bb6f56096a767aa41b50dc2d215bdf72555ca058dcca94caba93ac",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a6617f71cd9d77167c0a2b56afb4235f_speech_2bf97b93.audio",
+      "windows": [
+        [
+          8.87,
+          9.385,
+          10.22,
+          10.835
+        ],
+        [
+          10.835,
+          11.485,
+          12.58,
+          13
+        ],
+        [
+          13,
+          13.455,
+          14.32,
+          14.32
+        ]
+      ]
+    },
+    "soalan-5": {
+      "parts": [
+        "Apakah kumpulan terpendek yang berulang dari kiri: bulatan, bulatan, segi tiga, bulatan, bulatan, segi tiga? Sentuh satu jawapan.",
+        "Bulatan, segi tiga.",
+        "Segi tiga, bulatan, bulatan.",
+        "Bulatan, bulatan, segi tiga."
+      ],
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "duration": 22.68,
+      "sha256": "c6756b932c0ea1ad657c43a710d9f0cb7f7fab6f2e403051854b8ba8e221af89",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7e271d622c195015e9271066eb0e5b6e_speech_27f60611.audio",
+      "windows": [
+        [
+          14.46,
+          14.865,
+          16.35,
+          16.82
+        ],
+        [
+          16.82,
+          17.325,
+          19.57,
+          19.925
+        ],
+        [
+          19.925,
+          20.315,
+          22.68,
+          22.68
+        ]
+      ]
+    },
+    "soalan-6": {
+      "parts": [
+        "Segi empat sama, kosong, bulatan, segi empat sama, segi tiga, bulatan. Pilih bentuk di ruang kosong. Sentuh satu jawapan.",
+        "Segi empat sama.",
+        "Segi tiga.",
+        "Bulatan."
+      ],
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "duration": 18.24,
+      "sha256": "3de06983685a129e13d12e206833594dc02ba48049217bf2590063787fc02525",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/cdcdc5b102d0d0d57823f7f1226864c9_speech_7e90f126.audio",
+      "windows": [
+        [
+          13.465,
+          13.885,
+          15.16,
+          15.47
+        ],
+        [
+          15.47,
+          15.815,
+          16.77,
+          17.055
+        ],
+        [
+          17.055,
+          17.375,
+          18.24,
+          18.24
+        ]
+      ]
+    },
+    "soalan-7": {
+      "parts": [
+        "Bulatan, segi tiga, segi empat sama, bulatan, segi tiga, segi empat sama. Pilih dua bentuk seterusnya. Sentuh satu jawapan.",
+        "Bulatan, segi tiga.",
+        "Segi tiga, bulatan.",
+        "Segi empat sama, segi tiga."
+      ],
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "duration": 20.16,
+      "sha256": "20fa94d0b26f34108dbe7bd4683b62432b6547b658b2ce8cbdd1566df503869d",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3a95e05073df075b771d0e8e1304aa91_speech_f3d9773e.audio",
+      "windows": [
+        [
+          12.555,
+          12.945,
+          14.68,
+          14.985
+        ],
+        [
+          14.985,
+          15.325,
+          17.17,
+          17.47
+        ],
+        [
+          17.47,
+          17.805,
+          20.16,
+          20.16
+        ]
+      ]
+    },
+    "soalan-8": {
+      "parts": [
+        "Pilih baris yang merosakkan pola segi tiga, bulatan. Sentuh satu jawapan.",
+        "Segi tiga, bulatan, segi tiga, bulatan.",
+        "Segi tiga, bulatan, segi tiga, bulatan, segi tiga.",
+        "Segi tiga, bulatan, bulatan, segi tiga."
+      ],
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "duration": 23.32,
+      "sha256": "8cba6763957eb786d2215234bfb06a2090ec2553027bed6c8a8e62fca8e57bc7",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ef5ebdb7a29672f59e28725a680057cf_speech_26d2c734.audio",
+      "windows": [
+        [
+          18.37,
+          18.835,
+          19.74,
+          19.9
+        ],
+        [
+          19.9,
+          20.095,
+          20.91,
+          21.065
+        ],
+        [
+          21.065,
+          21.255,
+          23.32,
+          23.32
+        ]
+      ]
+    },
+    "soalan-9": {
+      "parts": [
+        "Pola menggunakan bulatan, segi tiga, bulatan, segi tiga. Jika semua kad ditukar kepada warna biru, adakah pola bentuk masih sama? Sentuh satu jawapan.",
+        "Tidak, pola berubah kerana warna bertukar.",
+        "Ya, susunan bentuk tidak berubah.",
+        "Tidak, semua bentuk menjadi bulatan."
+      ],
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "duration": 23.4,
+      "sha256": "2529edb323c8ad0de3d7ed0cd35162b2dad2c2ecdf43654b8b29337de8413767",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d762d5427c940d4d897aa739936117f2_speech_89c37b6b.audio",
+      "windows": [
+        [
+          12.87,
+          13.245,
+          16.46,
+          16.775
+        ],
+        [
+          16.775,
+          17.125,
+          19.78,
+          20.09
+        ],
+        [
+          20.09,
+          20.435,
+          23.4,
+          23.4
+        ]
+      ]
+    }
+  },
+  "corak-bentuk-2d": {
+    "cuba-0-0": {
+      "parts": [
+        "Sentuh bentuk untuk layar kapal, kemudian badan kapal.",
+        "Segi tiga.",
+        "Segi empat tepat.",
+        "Segi empat sama."
+      ],
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "duration": 9.76,
+      "sha256": "8e5ac933047a4cc0abf4dfadd473c077e2c683bc4cc6163ddfa04ebca8b037dd",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4548e8c1418b26a4f84db6a7326f7a50_speech_1bfb6c95.audio",
+      "windows": [
+        [
+          4.54,
+          4.965,
+          5.89,
+          6.125
+        ],
+        [
+          6.125,
+          6.395,
+          7.66,
+          7.895
+        ],
+        [
+          7.895,
+          8.165,
+          9.76,
+          9.76
+        ]
+      ]
+    },
+    "cuba-0-1": {
+      "parts": [
+        "Pilih satu lagi.",
+        "Segi tiga.",
+        "Segi empat tepat.",
+        "Segi empat sama."
+      ],
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "duration": 8.64,
+      "sha256": "546e2acbfe3f77fc536759cb0cc1ceddbe505cd35623e4173dbca0cddba5c19e",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/55df7ab5ab07e9f3da9f0e9d830315c3_speech_93b543c2.audio",
+      "windows": [
+        [
+          1.96,
+          2.425,
+          3.52,
+          4.01
+        ],
+        [
+          4.01,
+          4.535,
+          6.32,
+          6.61
+        ],
+        [
+          6.61,
+          6.935,
+          8.64,
+          8.64
+        ]
+      ]
+    },
+    "cuba-1-0": {
+      "parts": [
+        "Sentuh bentuk yang sepadan dengan ruang tingkap bulat.",
+        "Bulatan.",
+        "Segi tiga.",
+        "Segi empat sama."
+      ],
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "duration": 10.72,
+      "sha256": "7cdf1d38f535cebbd1d043b2c2c478c552eeb81cc282d33d297916455a1112b0",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/236c6322885065f72e90ea2d68dc3661_speech_2290f649.audio",
+      "windows": [
+        [
+          4.405,
+          5.135,
+          6.15,
+          6.595
+        ],
+        [
+          6.595,
+          7.075,
+          8.27,
+          8.66
+        ],
+        [
+          8.66,
+          9.085,
+          10.72,
+          10.72
+        ]
+      ]
+    },
+    "cuba-2-0": {
+      "parts": [
+        "Sentuh bulatan tengah. Kemudian, sentuh semua kelopak.",
+        "Bulatan tengah.",
+        "Kelopak atas.",
+        "Kelopak kanan.",
+        "Kelopak bawah.",
+        "Kelopak kiri."
+      ],
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "duration": 13.2,
+      "sha256": "27c57c7001397a57fbdaaba64b186f27e6fa4ba3b4cd0681f23d525eb16a9c9a",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8428bd63c8b597475d68e4b1e1e53a62_speech_166e6d79.audio",
+      "windows": [
+        [
+          4.11,
+          4.625,
+          5.59,
+          6.145
+        ],
+        [
+          6.145,
+          6.735,
+          7.85,
+          8.265
+        ],
+        [
+          8.265,
+          8.715,
+          9.68,
+          10.05
+        ],
+        [
+          10.05,
+          10.455,
+          11.32,
+          11.7
+        ],
+        [
+          11.7,
+          12.115,
+          13.2,
+          13.2
+        ]
+      ]
+    },
+    "cuba-2-1": {
+      "parts": [
+        "Pilih satu lagi.",
+        "Bulatan tengah.",
+        "Kelopak atas.",
+        "Kelopak kanan.",
+        "Kelopak bawah.",
+        "Kelopak kiri."
+      ],
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "duration": 9.72,
+      "sha256": "23181b6ace3c6ba0970269d56d7a88efac3d6682d8113263a68fa616766c550a",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/accd7d6094c10cff255cd7688e203ffe_speech_c17c160c.audio",
+      "windows": [
+        [
+          1.785,
+          2.345,
+          3.19,
+          3.545
+        ],
+        [
+          3.545,
+          3.935,
+          4.94,
+          5.225
+        ],
+        [
+          5.225,
+          5.545,
+          6.43,
+          6.76
+        ],
+        [
+          6.76,
+          7.125,
+          7.95,
+          8.27
+        ],
+        [
+          8.27,
+          8.625,
+          9.72,
+          9.72
+        ]
+      ]
+    },
+    "cuba-2-2": {
+      "parts": [
+        "Pilih satu lagi.",
+        "Bulatan tengah.",
+        "Kelopak atas.",
+        "Kelopak kanan.",
+        "Kelopak bawah.",
+        "Kelopak kiri."
+      ],
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "duration": 9.72,
+      "sha256": "23181b6ace3c6ba0970269d56d7a88efac3d6682d8113263a68fa616766c550a",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/accd7d6094c10cff255cd7688e203ffe_speech_c17c160c.audio",
+      "windows": [
+        [
+          1.785,
+          2.345,
+          3.19,
+          3.545
+        ],
+        [
+          3.545,
+          3.935,
+          4.94,
+          5.225
+        ],
+        [
+          5.225,
+          5.545,
+          6.43,
+          6.76
+        ],
+        [
+          6.76,
+          7.125,
+          7.95,
+          8.27
+        ],
+        [
+          8.27,
+          8.625,
+          9.72,
+          9.72
+        ]
+      ]
+    },
+    "cuba-2-3": {
+      "parts": [
+        "Pilih satu lagi.",
+        "Bulatan tengah.",
+        "Kelopak atas.",
+        "Kelopak kanan.",
+        "Kelopak bawah.",
+        "Kelopak kiri."
+      ],
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "duration": 9.72,
+      "sha256": "23181b6ace3c6ba0970269d56d7a88efac3d6682d8113263a68fa616766c550a",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/accd7d6094c10cff255cd7688e203ffe_speech_c17c160c.audio",
+      "windows": [
+        [
+          1.785,
+          2.345,
+          3.19,
+          3.545
+        ],
+        [
+          3.545,
+          3.935,
+          4.94,
+          5.225
+        ],
+        [
+          5.225,
+          5.545,
+          6.43,
+          6.76
+        ],
+        [
+          6.76,
+          7.125,
+          7.95,
+          8.27
+        ],
+        [
+          8.27,
+          8.625,
+          9.72,
+          9.72
+        ]
+      ]
+    },
+    "cuba-2-4": {
+      "parts": [
+        "Pilih satu lagi.",
+        "Bulatan tengah.",
+        "Kelopak atas.",
+        "Kelopak kanan.",
+        "Kelopak bawah.",
+        "Kelopak kiri."
+      ],
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "duration": 9.72,
+      "sha256": "23181b6ace3c6ba0970269d56d7a88efac3d6682d8113263a68fa616766c550a",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/accd7d6094c10cff255cd7688e203ffe_speech_c17c160c.audio",
+      "windows": [
+        [
+          1.785,
+          2.345,
+          3.19,
+          3.545
+        ],
+        [
+          3.545,
+          3.935,
+          4.94,
+          5.225
+        ],
+        [
+          5.225,
+          5.545,
+          6.43,
+          6.76
+        ],
+        [
+          6.76,
+          7.125,
+          7.95,
+          8.27
+        ],
+        [
+          8.27,
+          8.625,
+          9.72,
+          9.72
+        ]
+      ]
+    },
+    "cuba-3-0": {
+      "parts": [
+        "Cipta corak kamu sendiri. Pilih sekurang-kurangnya dua keping kad.",
+        "Bulatan.",
+        "Segi tiga.",
+        "Segi empat sama.",
+        "Segi empat tepat."
+      ],
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "duration": 10.96,
+      "sha256": "c7f87e8a14160f7546c17f485a69f956d6df9d81e6517f52f567d3ed12e31cda",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/62989b2cee3f079b2fd1bcc014de8ff6_speech_01f7e413.audio",
+      "windows": [
+        [
+          4.51,
+          4.945,
+          5.71,
+          6.03
+        ],
+        [
+          6.03,
+          6.385,
+          7.21,
+          7.54
+        ],
+        [
+          7.54,
+          7.905,
+          9.01,
+          9.345
+        ],
+        [
+          9.345,
+          9.715,
+          10.96,
+          10.96
+        ]
+      ]
+    },
+    "soalan-0": {
+      "parts": [
+        "Apakah bentuk kepingan layar dalam poster? Sentuh satu jawapan.",
+        "Segi empat sama.",
+        "Segi tiga.",
+        "Bulatan."
+      ],
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "duration": 10,
+      "sha256": "49ec799729131c3376ebfff840fc64a8890f6dab33cbda25dec7be34409db686",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f5dfbe96eb51460978deaec7a4da493c_speech_fc5282a5.audio",
+      "windows": [
+        [
+          5.08,
+          5.495,
+          6.72,
+          7.085
+        ],
+        [
+          7.085,
+          7.485,
+          8.4,
+          8.755
+        ],
+        [
+          8.755,
+          9.145,
+          10,
+          10
+        ]
+      ]
+    },
+    "soalan-1": {
+      "parts": [
+        "Pilih bentuk untuk ruang tingkap bulat. Sentuh satu jawapan.",
+        "Bulatan.",
+        "Segi tiga.",
+        "Segi empat tepat."
+      ],
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "duration": 10.36,
+      "sha256": "2991462ded918af4c041e8fb27833ff61c7d9703ad225ee3c1a6ecd71ba77e3d",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b6e3841774b231ec7a14ce6edfacaf16_speech_6cc03aaf.audio",
+      "windows": [
+        [
+          5.14,
+          5.665,
+          6.46,
+          6.9
+        ],
+        [
+          6.9,
+          7.375,
+          8.28,
+          8.645
+        ],
+        [
+          8.645,
+          9.045,
+          10.36,
+          10.36
+        ]
+      ]
+    },
+    "soalan-2": {
+      "parts": [
+        "Apakah bentuk kepingan kepala robot? Sentuh satu jawapan.",
+        "Bulatan.",
+        "Segi tiga.",
+        "Segi empat sama."
+      ],
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "duration": 10.84,
+      "sha256": "cf8effdb38a5bbb613b34164c328133b168c9ead83d985609b4682967e222498",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/984cbfa8f41b182f347068b1a93fc02c_speech_fe33b621.audio",
+      "windows": [
+        [
+          4.635,
+          5.235,
+          5.99,
+          6.585
+        ],
+        [
+          6.585,
+          7.215,
+          8.25,
+          8.705
+        ],
+        [
+          8.705,
+          9.195,
+          10.84,
+          10.84
+        ]
+      ]
+    },
+    "soalan-3": {
+      "parts": [
+        "Berapa kepingan bulatan digunakan sebagai tingkap pada poster kapal? Sentuh satu jawapan.",
+        "dua.",
+        "tiga.",
+        "empat."
+      ],
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "duration": 10.64,
+      "sha256": "c7509d697f907c476f3d4d4f075461c8533a12031a684a4f2857b1d0831b994c",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9254e030c0bab28c627604d67517cb18_speech_751c1685.audio",
+      "windows": [
+        [
+          6.745,
+          7.255,
+          7.74,
+          8.23
+        ],
+        [
+          8.23,
+          8.755,
+          9.22,
+          9.595
+        ],
+        [
+          9.595,
+          10.005,
+          10.64,
+          10.64
+        ]
+      ]
+    },
+    "soalan-4": {
+      "parts": [
+        "Aina mahu menampal kad pada ruang memanjang berbucu empat ini. Pilih bentuknya. Sentuh satu jawapan.",
+        "Segi empat tepat.",
+        "Bulatan.",
+        "Segi tiga."
+      ],
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "duration": 12.76,
+      "sha256": "b446bb5e4001c6cb927d0d4d2cc64c276a864662689a3b1852353849f889b27d",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/382adf903c87fad4e8b1a0561a008bdf_speech_102ed490.audio",
+      "windows": [
+        [
+          8.13,
+          8.425,
+          9.82,
+          10.045
+        ],
+        [
+          10.045,
+          10.305,
+          11.15,
+          11.355
+        ],
+        [
+          11.355,
+          11.595,
+          12.76,
+          12.76
+        ]
+      ]
+    },
+    "soalan-5": {
+      "parts": [
+        "Adam mewarnakan semula layar segi tiga daripada kuning kepada merah. Apakah bentuknya sekarang? Sentuh satu jawapan.",
+        "Segi tiga.",
+        "Segi empat sama.",
+        "Bulatan."
+      ],
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "duration": 13.76,
+      "sha256": "53cad3fb1bdb534acc88819775c4b643935d146504a6abcd1d4df99b9453b2e0",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2a50de3a01412b02902c42a7e7d80172_speech_52ad6ad2.audio",
+      "windows": [
+        [
+          8.96,
+          9.355,
+          10.17,
+          10.535
+        ],
+        [
+          10.535,
+          10.935,
+          12.14,
+          12.49
+        ],
+        [
+          12.49,
+          12.875,
+          13.76,
+          13.76
+        ]
+      ]
+    },
+    "soalan-6": {
+      "parts": [
+        "Poster A ada dua bulatan dan satu segi tiga. Apakah yang perlu ditambah supaya ada tiga bulatan? Sentuh satu jawapan.",
+        "Satu segi tiga.",
+        "Satu segi empat sama.",
+        "Satu bulatan."
+      ],
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "duration": 13.84,
+      "sha256": "79494d382464e3d6dd597f9b2d7aba7acc3717998f376bdbc8a31f11ab0eaf04",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ac4db989e204ae9200cafcfb5788bf15_speech_88ec2f1d.audio",
+      "windows": [
+        [
+          8.525,
+          8.955,
+          10.15,
+          10.38
+        ],
+        [
+          10.38,
+          10.645,
+          12.08,
+          12.27
+        ],
+        [
+          12.27,
+          12.495,
+          13.84,
+          13.84
+        ]
+      ]
+    },
+    "soalan-7": {
+      "parts": [
+        "Kepingan manakah tidak digunakan dalam poster kapal ini? Sentuh satu jawapan.",
+        "Bulatan.",
+        "Segi empat sama.",
+        "Segi tiga."
+      ],
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "duration": 10.2,
+      "sha256": "2bdfee6ba1d0a2c5cd997ea6f175b8c9aef49ef077c002603f07863b43e37223",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/bf862d3d453b47f823acb79a76a989a8_speech_ac2d5047.audio",
+      "windows": [
+        [
+          5.4,
+          5.735,
+          6.44,
+          6.76
+        ],
+        [
+          6.76,
+          7.115,
+          8.47,
+          8.765
+        ],
+        [
+          8.765,
+          9.095,
+          10.2,
+          10.2
+        ]
+      ]
+    },
+    "soalan-8": {
+      "parts": [
+        "Apakah dua kepingan yang boleh mengisi dua ruang yang berlainan ini? Sentuh satu jawapan.",
+        "Segi tiga dan bulatan.",
+        "Dua bulatan.",
+        "Dua segi tiga."
+      ],
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "duration": 10.68,
+      "sha256": "48f827f06c9434b15ccdc708a548f47fa5f3391fb7e3dcda2199ea2ceb7f088b",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/200adc65870bfcb3b387430c35608795_speech_33731cee.audio",
+      "windows": [
+        [
+          5.995,
+          6.205,
+          7.64,
+          7.87
+        ],
+        [
+          7.87,
+          8.135,
+          9.06,
+          9.26
+        ],
+        [
+          9.26,
+          9.495,
+          10.68,
+          10.68
+        ]
+      ]
+    },
+    "soalan-9": {
+      "parts": [
+        "Aina mahu dua poster berbeza daripada kepingan yang sama. Apakah yang boleh dibuat? Sentuh satu jawapan.",
+        "Koyakkan semua kepingan.",
+        "Pilih kepingan yang lain sahaja.",
+        "Susun semula kepingan."
+      ],
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "duration": 14.64,
+      "sha256": "b2bc31b64df9fcd55262da4a54ff2863e5324e67d2759b0670520a5a0321830c",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d4e6338a69804e5b8d440020d7551ddf_speech_72e7d25f.audio",
+      "windows": [
+        [
+          8.26,
+          8.565,
+          10.14,
+          10.38
+        ],
+        [
+          10.38,
+          10.655,
+          12.6,
+          12.84
+        ],
+        [
+          12.84,
+          13.115,
+          14.64,
+          14.64
+        ]
+      ]
+    },
+    "cuba-3-1": {
+      "parts": [
+        "Pilih satu bentuk lagi.",
+        "Bulatan.",
+        "Segi tiga.",
+        "Segi empat sama.",
+        "Segi empat tepat."
+      ],
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "duration": 9.68,
+      "sha256": "8dcbcd8c7d17b07e54ace8d74d7fcdbc99311dff7eb4c86b5ae9807ed95a5ebc",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e5c5da95ddc258667593ecd4d0f5ec89_speech_176f470a.audio",
+      "windows": [
+        [
+          2.22,
+          2.775,
+          3.65,
+          4.055
+        ],
+        [
+          4.055,
+          4.495,
+          5.51,
+          5.85
+        ],
+        [
+          5.85,
+          6.225,
+          7.6,
+          7.93
+        ],
+        [
+          7.93,
+          8.295,
+          9.68,
+          9.68
+        ]
+      ]
     }
   }
 }
