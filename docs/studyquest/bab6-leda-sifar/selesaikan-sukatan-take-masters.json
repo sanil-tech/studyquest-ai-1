@@ -178,5 +178,77 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d16ee2f4afecdbddadcd92acd127600b_speech_71ab7182.audio",
     "model": "gemini_2_5_flash_tts",
     "voice": "Leda"
+  },
+  "soalan-4": {
+    "input": "Bekas A lebih banyak daripada B. Bekas C paling banyak. Mana paling sedikit? Sentuh satu jawapan.\n\nBekas C.\n\nBekas A.\n\nBekas B.",
+    "parts": [
+      {
+        "slot": "soalan-4-stem",
+        "text": "Bekas A lebih banyak daripada B. Bekas C paling banyak. Mana paling sedikit? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-4-pilihan-0",
+        "text": "Bekas C."
+      },
+      {
+        "slot": "soalan-4-pilihan-1",
+        "text": "Bekas A."
+      },
+      {
+        "slot": "soalan-4-pilihan-2",
+        "text": "Bekas B."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f0b2abb19c89df56ff01ecdd1dbd020d_speech_3c0f0cea.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "soalan-6": {
+    "input": "Beg A lima kiub. Beg B lima kiub yang sama jisim. Mana lebih ringan? Sentuh satu jawapan.\n\nBeg A.\n\nSama berat.\n\nBeg B.",
+    "parts": [
+      {
+        "slot": "soalan-6-stem",
+        "text": "Beg A lima kiub. Beg B lima kiub yang sama jisim. Mana lebih ringan? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-6-pilihan-0",
+        "text": "Beg A."
+      },
+      {
+        "slot": "soalan-6-pilihan-1",
+        "text": "Sama berat."
+      },
+      {
+        "slot": "soalan-6-pilihan-2",
+        "text": "Beg B."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c9bf397156b1aa1574e32b580f37ae52_speech_f04516a9.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "soalan-8": {
+    "input": "A empat klip kecil dan B tiga klip besar. Bagaimana memilih tali lebih panjang? Sentuh satu jawapan.\n\nUkur dengan klip sama saiz.\n\nPilih bilangan klip paling banyak.\n\nPilih klip paling besar.",
+    "parts": [
+      {
+        "slot": "soalan-8-stem",
+        "text": "A empat klip kecil dan B tiga klip besar. Bagaimana memilih tali lebih panjang? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-8-pilihan-0",
+        "text": "Ukur dengan klip sama saiz."
+      },
+      {
+        "slot": "soalan-8-pilihan-1",
+        "text": "Pilih bilangan klip paling banyak."
+      },
+      {
+        "slot": "soalan-8-pilihan-2",
+        "text": "Pilih klip paling besar."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4ab8a586020bd0d6cc65d6d6a220b356_speech_cb430413.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
   }
 }
