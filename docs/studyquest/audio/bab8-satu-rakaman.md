@@ -1,0 +1,6 @@
+# Bab 8 Data · satu rakaman Leda untuk setiap soalan dan pilihan
+
+- Inventori semula berpandukan UI draf: 19 kumpulan Kumpul Data, 16 Kenali Piktograf dan 17 Selesaikan, termasuk 30 soalan Pengukuhan/Bonus. Jumlah 52; 45 rakaman unik kerana beberapa arahan dan pilihan benar-benar sama.
+- Leda 2.5 melalui Base44; satu fail WAV tidak disunting bagi setiap kumpulan unik. Padanan skrip dan turutan pilihan disemak semula apabila draf dibina. Masa sorotan ditanda mengikut jeda PCM16 mono 24 kHz, dan ditetapkan supaya tidak menunjukkan jawapan. Bagi Cuba berperingkat, objek/petak yang sudah disentuh tidak disebut semula; audio melangkau bahagian itu di dalam jeda rakaman.
+- Ujian Studio melalui Pratonton Paparan Murid: ketiga-tiga misi dilalui dari sapaan hingga Bonus selesai (5+5 setiap misi, bersama Cuba dan Ingat). Kumpul Data: selepas mangga kedua disentuh dahulu, sorotan mengikuti mangga 1 → pisang 1 → pisang 2 → mangga 3 tanpa mengulang mangga 2; Pengukuhan 1 mengikuti Botol A dan C → Tin B sahaja → Botol A sahaja. Kenali Piktograf: empat petak disorot mengikut turutan.
+- Studio tidak menyimpan kemajuan sebenar; ini bukan ujian live Morry atau semakan sebutan melalui pendengaran. Jangan terbitkan sebelum semakan tersebut.

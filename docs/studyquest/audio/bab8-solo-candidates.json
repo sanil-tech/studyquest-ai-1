@@ -552,5 +552,115 @@
       ]
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d1f22180e5bc94cf80292e23d43ce1ef_speech_a826e3a3.audio"
+  },
+  {
+    "key": "bab8-selesaikan-soalan-3-cuba",
+    "input": "Kira kumpulan lima, kemudian kira garis yang tinggal.",
+    "slots": [
+      [
+        "bab8-selesaikan",
+        "soalan-3-cuba"
+      ]
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/bdcc71ef3521003f5ad18a5a6d26d66d_speech_d1afacfa.audio"
+  },
+  {
+    "key": "bab8-selesaikan-soalan-3-betul",
+    "input": "Betul! Lima dan satu menjadi enam.",
+    "slots": [
+      [
+        "bab8-selesaikan",
+        "soalan-3-betul"
+      ]
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b4de0a7c126a3213c1ab7d127de110fa_speech_88d9beca.audio"
+  },
+  {
+    "key": "bab8-selesaikan-soalan-4-cuba",
+    "input": "Padankan dua set dengan bilangan murid yang memilih gasing.",
+    "slots": [
+      [
+        "bab8-selesaikan",
+        "soalan-4-cuba"
+      ]
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2f62214d5fafe4cb8a3b16dc76479b99_speech_d37924b2.audio"
+  },
+  {
+    "key": "bab8-selesaikan-soalan-4-betul",
+    "input": "Betul! Dua set untuk dua murid cukup tepat.",
+    "slots": [
+      [
+        "bab8-selesaikan",
+        "soalan-4-betul"
+      ]
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/46410513c9ce24e1942d79db9c576035_speech_f4d49f9d.audio"
+  },
+  {
+    "key": "bab8-selesaikan-soalan-5-cuba",
+    "input": "Bandingkan baris Lukisan dan Cerita.",
+    "slots": [
+      [
+        "bab8-selesaikan",
+        "soalan-5-cuba"
+      ]
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f8f61ae536a8bbee84c83f0cde1d13cd_speech_a47b1849.audio"
+  },
+  {
+    "key": "bab8-selesaikan-soalan-5-betul",
+    "input": "Betul! Kedua-duanya ada tiga pilihan.",
+    "slots": [
+      [
+        "bab8-selesaikan",
+        "soalan-5-betul"
+      ]
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/10abf728a89af99e513d6f31b2e92507_speech_5bcbc5f8.audio"
+  },
+  {
+    "key": "bab8-selesaikan-soalan-6-cuba",
+    "input": "Gabungkan tiga, tiga dan dua pilihan.",
+    "slots": [
+      [
+        "bab8-selesaikan",
+        "soalan-6-cuba"
+      ]
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0a09717777638eee7b08c502215691e8_speech_9061b987.audio"
+  },
+  {
+    "key": "bab8-selesaikan-soalan-6-betul",
+    "input": "Betul! Tiga tambah tiga menjadi enam. Enam tambah dua menjadi lapan.",
+    "slots": [
+      [
+        "bab8-selesaikan",
+        "soalan-6-betul"
+      ]
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/04c157c0cdca938b4e2ee7528dd8cad3_speech_4fd9f98e.audio"
+  },
+  {
+    "key": "bab8-selesaikan-soalan-7-cuba",
+    "input": "Tambah satu pilihan pada baris Nyanyian.",
+    "slots": [
+      [
+        "bab8-selesaikan",
+        "soalan-7-cuba"
+      ]
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a8b9b68561205555162c8553fb52ffac_speech_d4aa2a05.audio"
+  },
+  {
+    "key": "bab8-selesaikan-soalan-7-betul",
+    "input": "Betul! Dua tambah satu sama dengan tiga. Baris Cerita pula kehilangan satu pilihan.",
+    "slots": [
+      [
+        "bab8-selesaikan",
+        "soalan-7-betul"
+      ]
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/df579a270263d6dc26e04d9f4ab27320_speech_f5ff0a9a.audio"
   }
 ]
