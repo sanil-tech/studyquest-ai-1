@@ -78,5 +78,85 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b61b02affce3b5928a5a19071556e5d6_speech_9412b720.audio",
     "model": "gemini_2_5_flash_tts",
     "voice": "Leda"
+  },
+  "cuba-0-1": {
+    "input": "Tambah satu kiub lagi.\n\nTambah satu kiub.\n\nSudah seimbang.",
+    "parts": [
+      {
+        "slot": "cuba-0-1",
+        "text": "Tambah satu kiub lagi."
+      },
+      {
+        "slot": "cuba-0-1-pilihan-0",
+        "text": "Tambah satu kiub."
+      },
+      {
+        "slot": "cuba-0-1-pilihan-1",
+        "text": "Sudah seimbang."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8cc853b100f9f5c640867cdd1b98f307_speech_baccf115.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "cuba-0-3": {
+    "input": "Tambah satu kiub lagi.\n\nTambah satu kiub.\n\nSudah seimbang.",
+    "parts": [
+      {
+        "slot": "cuba-0-3",
+        "text": "Tambah satu kiub lagi."
+      },
+      {
+        "slot": "cuba-0-3-pilihan-0",
+        "text": "Tambah satu kiub."
+      },
+      {
+        "slot": "cuba-0-3-pilihan-1",
+        "text": "Sudah seimbang."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e2747bb270c1370ebdc9eaa0ac440221_speech_66aee108.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "cuba-0-5": {
+    "input": "Adakah piring sudah seimbang?\n\nTambah satu kiub.\n\nSudah seimbang.",
+    "parts": [
+      {
+        "slot": "cuba-0-5",
+        "text": "Adakah piring sudah seimbang?"
+      },
+      {
+        "slot": "cuba-0-5-pilihan-0",
+        "text": "Tambah satu kiub."
+      },
+      {
+        "slot": "cuba-0-5-pilihan-1",
+        "text": "Sudah seimbang."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/001c962943233f152144b078f7541898_speech_01fc4159.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "cuba-1-1": {
+    "input": "Sentuh paket B untuk timbang.\n\nTimbang paket A.\n\nTimbang paket B.",
+    "parts": [
+      {
+        "slot": "cuba-1-1",
+        "text": "Sentuh paket B untuk timbang."
+      },
+      {
+        "slot": "cuba-1-1-pilihan-0",
+        "text": "Timbang paket A."
+      },
+      {
+        "slot": "cuba-1-1-pilihan-1",
+        "text": "Timbang paket B."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d83af211a8790ddb874f5275153f47fc_speech_89bd19d7.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
   }
 }
