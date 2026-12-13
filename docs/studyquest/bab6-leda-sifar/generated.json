@@ -1480,5 +1480,53 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0a45985219f09dfbdb9019a9598289ac_speech_e85ac15b.audio",
     "voice": "Leda",
     "model": "gemini_2_5_flash_tts"
+  },
+  "Syabas! Kantung hijau sudah sedia dibawa. Terima kasih kerana membantu Suku!": {
+    "text": "Syabas! Kantung hijau sudah sedia dibawa. Terima kasih kerana membantu Suku!",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a4a0674e4f58379fe5f209e2d20ea17b_speech_134f984d.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Hai, apa khabar? Dah sedia untuk mulakan pengembaraan hari ini? Adam membawa kantung merah dan hijau. Kita mahu bawa kantung yang lebih ringan. Timbang kedua-dua kantung dengan kiub. Tekan Mulakan Pengembaraan.": {
+    "text": "Hai, apa khabar? Dah sedia untuk mulakan pengembaraan hari ini? Adam membawa kantung merah dan hijau. Kita mahu bawa kantung yang lebih ringan. Timbang kedua-dua kantung dengan kiub. Tekan Mulakan Pengembaraan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c220e467b3fbd151fb96b2d60f785dd4_speech_eea405c7.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Piring kosong mesti sama tinggi. Letak kantung pada satu piring. Letak kiub satu demi satu pada piring yang lain. Tekan Lihat contoh seterusnya.": {
+    "text": "Piring kosong mesti sama tinggi. Letak kantung pada satu piring. Letak kiub satu demi satu pada piring yang lain. Tekan Lihat contoh seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/09cb48bc928ff190a4b0b717aebdda05_speech_383d322d.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Lima kiub menjadikan piring seimbang dengan kantung merah. Berhenti menambah kiub. Tekan Lihat contoh seterusnya.": {
+    "text": "Lima kiub menjadikan piring seimbang dengan kantung merah. Berhenti menambah kiub. Tekan Lihat contoh seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/22b39e8e9968ebf99a95ef695513ebf4_speech_1dc171e4.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Kantung merah lima kiub. Kantung hijau tiga kiub. Kiub yang digunakan semuanya sama jisim. Tekan Lihat contoh seterusnya.": {
+    "text": "Kantung merah lima kiub. Kantung hijau tiga kiub. Kiub yang digunakan semuanya sama jisim. Tekan Lihat contoh seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/bbbd76e0150a84fd6f6edb8f4220b74e_speech_783f66fd.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Lihat tiga bilangan. Enam guli paling banyak. Jadi buku C paling berat. Tekan Pergi ke Cuba.": {
+    "text": "Lihat tiga bilangan. Enam guli paling banyak. Jadi buku C paling berat. Tekan Pergi ke Cuba.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d801d3f1d525ba4a4c69d14cdf018fe6_speech_eb99791e.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Tambah satu kiub.": {
+    "text": "Tambah satu kiub.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/83a55ea74a48b850eacc33a62c3258e1_speech_766e70a0.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Sudah seimbang.": {
+    "text": "Sudah seimbang.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1b75988c4834cc875f2941c855f9bd0c_speech_7aba9fda.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
   }
 }
