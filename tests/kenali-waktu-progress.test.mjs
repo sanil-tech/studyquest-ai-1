@@ -8,7 +8,7 @@ const options=(round)=>draft.questions.filter(q=>q.round===round).map(q=>q.corre
 function fixture(){
  const rows={
   User:[qa,other].map(id=>({id,app_role:"student",is_child_account:true,school_year:"Tahun 1"})),
-  Lesson:[{id:lessonId,topic_id:"6a67751abb108f8219842e86",topic_name:"Kenali Waktu",sp_code:"5.1.1",content_status:"published",published_version_id:version}],
+  Lesson:[{id:lessonId,topic_id:"6a67751abb108f8219842e86",topic_name:"Masa dan Waktu — Kenali Waktu",sp_code:"5.1.1",content_status:"published",published_version_id:version}],
   LessonVersion:[{id:version,lesson_id:lessonId,year_level:"Tahun 1",sp_code:"5.1.1",status:"published"}],
   LessonBlock:[
    {lesson_version_id:version,status:"published",block_type:"STORY_HOOK",payload:{suku_journey:{completionMode:KENALI_WAKTU_COMPLETION}}},

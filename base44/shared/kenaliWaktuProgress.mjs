@@ -28,7 +28,7 @@ export async function kenaliWaktuProgressOperation(db,studentId,input){
   db.Lesson.get(version.lesson_id),db.LessonBlock.filter({lesson_version_id:versionId,status:"published"})
  ]);
  if(lesson?.id!==version.lesson_id||lesson.published_version_id!==versionId||lesson.content_status!=="published"||
-    lesson.topic_id!==TOPIC||lesson.topic_name!==TITLE||lesson.sp_code!==SP||
+    lesson.topic_id!==TOPIC||lesson.topic_name!=="Masa dan Waktu — "+TITLE||lesson.sp_code!==SP||
     blocks.filter(b=>b.block_type==="STORY_HOOK").length!==1||
     blocks.filter(b=>b.block_type==="KNOWLEDGE_CHECK").length!==1||
     blocks.find(b=>b.block_type==="STORY_HOOK")?.payload?.suku_journey?.completionMode!==KENALI_WAKTU_COMPLETION)
