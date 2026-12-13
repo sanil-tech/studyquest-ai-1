@@ -110,5 +110,117 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c8919f4aa7a690d2553babbdfcb259e1_speech_5fe0aa6a.audio",
     "model": "gemini_2_5_flash_tts",
     "voice": "Leda"
+  },
+  "soalan-0": {
+    "input": "Suku baru bangun tidur. Cahaya matahari mula masuk melalui tingkap. Apakah waktunya dalam cerita ini? Sentuh satu jawapan.\n\nPagi.\n\nTengah hari.\n\nPetang.\n\nMalam.",
+    "parts": [
+      {
+        "slot": "soalan-0-stem",
+        "text": "Suku baru bangun tidur. Cahaya matahari mula masuk melalui tingkap. Apakah waktunya dalam cerita ini? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-0-pilihan-0",
+        "text": "Pagi."
+      },
+      {
+        "slot": "soalan-0-pilihan-1",
+        "text": "Tengah hari."
+      },
+      {
+        "slot": "soalan-0-pilihan-2",
+        "text": "Petang."
+      },
+      {
+        "slot": "soalan-0-pilihan-3",
+        "text": "Malam."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ed4e33371d4b69ae6cfee8bb2b74d212_speech_6f1f68f0.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "soalan-2": {
+    "input": "Matahari hampir terbenam. Apakah waktunya? Sentuh satu jawapan.\n\nPagi.\n\nTengah hari.\n\nPetang.\n\nMalam.",
+    "parts": [
+      {
+        "slot": "soalan-2-stem",
+        "text": "Matahari hampir terbenam. Apakah waktunya? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-2-pilihan-0",
+        "text": "Pagi."
+      },
+      {
+        "slot": "soalan-2-pilihan-1",
+        "text": "Tengah hari."
+      },
+      {
+        "slot": "soalan-2-pilihan-2",
+        "text": "Petang."
+      },
+      {
+        "slot": "soalan-2-pilihan-3",
+        "text": "Malam."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f98fadc54d2dbb24808a1769df7dd2c3_speech_3b0abcc1.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "soalan-4": {
+    "input": "Dalam jadual Suku, waktu apakah selepas tengah hari? Sentuh satu jawapan.\n\nMalam.\n\nPetang.\n\nPagi.\n\nTengah hari.",
+    "parts": [
+      {
+        "slot": "soalan-4-stem",
+        "text": "Dalam jadual Suku, waktu apakah selepas tengah hari? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-4-pilihan-0",
+        "text": "Malam."
+      },
+      {
+        "slot": "soalan-4-pilihan-1",
+        "text": "Petang."
+      },
+      {
+        "slot": "soalan-4-pilihan-2",
+        "text": "Pagi."
+      },
+      {
+        "slot": "soalan-4-pilihan-3",
+        "text": "Tengah hari."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/76f8dfd5439a73f5bf6d3908cae69765_speech_665f2cfa.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "soalan-6": {
+    "input": "Jadual Suku: pagi, tempat kosong, petang, malam. Apakah yang hilang? Sentuh satu jawapan.\n\nPetang.\n\nPagi.\n\nMalam.\n\nTengah hari.",
+    "parts": [
+      {
+        "slot": "soalan-6-stem",
+        "text": "Jadual Suku: pagi, tempat kosong, petang, malam. Apakah yang hilang? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-6-pilihan-0",
+        "text": "Petang."
+      },
+      {
+        "slot": "soalan-6-pilihan-1",
+        "text": "Pagi."
+      },
+      {
+        "slot": "soalan-6-pilihan-2",
+        "text": "Malam."
+      },
+      {
+        "slot": "soalan-6-pilihan-3",
+        "text": "Tengah hari."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/95a0a3c101fb1cf007667b172f79bb54_speech_32b21238.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
   }
 }
