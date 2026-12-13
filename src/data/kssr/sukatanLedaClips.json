@@ -2002,117 +2002,9 @@
       "voice": "Leda",
       "model": "gemini_2_5_flash_tts"
     },
-    "cuba-0-0": {
-      "text": "Tambah satu kiub.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/83a55ea74a48b850eacc33a62c3258e1_speech_766e70a0.audio",
-      "voice": "Leda",
-      "model": "gemini_2_5_flash_tts"
-    },
-    "cuba-0-0-pilihan-0": {
-      "text": "Tambah satu kiub.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/83a55ea74a48b850eacc33a62c3258e1_speech_766e70a0.audio",
-      "voice": "Leda",
-      "model": "gemini_2_5_flash_tts"
-    },
-    "cuba-0-0-pilihan-1": {
-      "text": "Sudah seimbang.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1b75988c4834cc875f2941c855f9bd0c_speech_7aba9fda.audio",
-      "voice": "Leda",
-      "model": "gemini_2_5_flash_tts"
-    },
-    "cuba-0-1": {
-      "text": "Tambah satu kiub lagi.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/416b36b1752a8ac158c1060eff1e3439_speech_d0f2caa5.audio",
-      "voice": "Leda",
-      "model": "gemini_2_5_flash_tts"
-    },
-    "cuba-0-1-pilihan-0": {
-      "text": "Tambah satu kiub.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/83a55ea74a48b850eacc33a62c3258e1_speech_766e70a0.audio",
-      "voice": "Leda",
-      "model": "gemini_2_5_flash_tts"
-    },
-    "cuba-0-1-pilihan-1": {
-      "text": "Sudah seimbang.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1b75988c4834cc875f2941c855f9bd0c_speech_7aba9fda.audio",
-      "voice": "Leda",
-      "model": "gemini_2_5_flash_tts"
-    },
-    "cuba-0-2": {
-      "text": "Tambah satu kiub lagi.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/416b36b1752a8ac158c1060eff1e3439_speech_d0f2caa5.audio",
-      "voice": "Leda",
-      "model": "gemini_2_5_flash_tts"
-    },
-    "cuba-0-2-pilihan-0": {
-      "text": "Tambah satu kiub.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/83a55ea74a48b850eacc33a62c3258e1_speech_766e70a0.audio",
-      "voice": "Leda",
-      "model": "gemini_2_5_flash_tts"
-    },
-    "cuba-0-2-pilihan-1": {
-      "text": "Sudah seimbang.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1b75988c4834cc875f2941c855f9bd0c_speech_7aba9fda.audio",
-      "voice": "Leda",
-      "model": "gemini_2_5_flash_tts"
-    },
-    "cuba-0-3": {
-      "text": "Tambah satu kiub lagi.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/416b36b1752a8ac158c1060eff1e3439_speech_d0f2caa5.audio",
-      "voice": "Leda",
-      "model": "gemini_2_5_flash_tts"
-    },
-    "cuba-0-3-pilihan-0": {
-      "text": "Tambah satu kiub.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/83a55ea74a48b850eacc33a62c3258e1_speech_766e70a0.audio",
-      "voice": "Leda",
-      "model": "gemini_2_5_flash_tts"
-    },
-    "cuba-0-3-pilihan-1": {
-      "text": "Sudah seimbang.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1b75988c4834cc875f2941c855f9bd0c_speech_7aba9fda.audio",
-      "voice": "Leda",
-      "model": "gemini_2_5_flash_tts"
-    },
-    "cuba-0-4": {
-      "text": "Tambah satu kiub lagi.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/416b36b1752a8ac158c1060eff1e3439_speech_d0f2caa5.audio",
-      "voice": "Leda",
-      "model": "gemini_2_5_flash_tts"
-    },
-    "cuba-0-4-pilihan-0": {
-      "text": "Tambah satu kiub.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/83a55ea74a48b850eacc33a62c3258e1_speech_766e70a0.audio",
-      "voice": "Leda",
-      "model": "gemini_2_5_flash_tts"
-    },
-    "cuba-0-4-pilihan-1": {
-      "text": "Sudah seimbang.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1b75988c4834cc875f2941c855f9bd0c_speech_7aba9fda.audio",
-      "voice": "Leda",
-      "model": "gemini_2_5_flash_tts"
-    },
-    "cuba-0-5": {
-      "text": "Adakah piring sudah seimbang?",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/dc9dc087bfff1adf76cf397ba3637492_speech_26797f9a.audio",
-      "voice": "Leda",
-      "model": "gemini_2_5_flash_tts"
-    },
     "cuba-0-5-cuba": {
       "text": "Kedua-dua piring sama tinggi. Pilih Sudah seimbang.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a74b7de86ed2068b068641dc6427d38b_speech_7631585b.audio",
-      "voice": "Leda",
-      "model": "gemini_2_5_flash_tts"
-    },
-    "cuba-0-5-pilihan-0": {
-      "text": "Tambah satu kiub.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/83a55ea74a48b850eacc33a62c3258e1_speech_766e70a0.audio",
-      "voice": "Leda",
-      "model": "gemini_2_5_flash_tts"
-    },
-    "cuba-0-5-pilihan-1": {
-      "text": "Sudah seimbang.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1b75988c4834cc875f2941c855f9bd0c_speech_7aba9fda.audio",
       "voice": "Leda",
       "model": "gemini_2_5_flash_tts"
     },
@@ -2125,60 +2017,6 @@
     "cuba-0-betul": {
       "text": "Lima kiub menyeimbangkan kantung merah. Tekan Cuba seterusnya.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1e799e6507bb0460bd5491a574cf0665_speech_043acec3.audio",
-      "voice": "Leda",
-      "model": "gemini_2_5_flash_tts"
-    },
-    "cuba-1-0": {
-      "text": "Sentuh paket A untuk timbang.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ab5e51f4cf24bdce86007bfe85bc448a_speech_f3946cb7.audio",
-      "voice": "Leda",
-      "model": "gemini_2_5_flash_tts"
-    },
-    "cuba-1-0-pilihan-0": {
-      "text": "Timbang paket A.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7b5b55ba494422ae16c31ca154a77a38_speech_223ab1e1.audio",
-      "voice": "Leda",
-      "model": "gemini_2_5_flash_tts"
-    },
-    "cuba-1-0-pilihan-1": {
-      "text": "Timbang paket B.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7d106e3fa764d678cb8d9a71a72abbe4_speech_f80600f0.audio",
-      "voice": "Leda",
-      "model": "gemini_2_5_flash_tts"
-    },
-    "cuba-1-1": {
-      "text": "Sentuh paket B untuk timbang.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/836d89d3a630b5b15e44ddd7e52c7bc6_speech_3c6ef232.audio",
-      "voice": "Leda",
-      "model": "gemini_2_5_flash_tts"
-    },
-    "cuba-1-1-pilihan-0": {
-      "text": "Timbang paket A.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7b5b55ba494422ae16c31ca154a77a38_speech_223ab1e1.audio",
-      "voice": "Leda",
-      "model": "gemini_2_5_flash_tts"
-    },
-    "cuba-1-1-pilihan-1": {
-      "text": "Timbang paket B.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7d106e3fa764d678cb8d9a71a72abbe4_speech_f80600f0.audio",
-      "voice": "Leda",
-      "model": "gemini_2_5_flash_tts"
-    },
-    "cuba-1-2": {
-      "text": "Pilih paket yang lebih ringan.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/af33ddacece79fee2d2a92f69db1c852_speech_bc330ef6.audio",
-      "voice": "Leda",
-      "model": "gemini_2_5_flash_tts"
-    },
-    "cuba-1-2-pilihan-0": {
-      "text": "Paket A.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0381c5f013836f8256a460481988c9b1_speech_7aad246f.audio",
-      "voice": "Leda",
-      "model": "gemini_2_5_flash_tts"
-    },
-    "cuba-1-2-pilihan-1": {
-      "text": "Paket B.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5bffd5bb09ecf183a497e73f08bfff4b_speech_b1206789.audio",
       "voice": "Leda",
       "model": "gemini_2_5_flash_tts"
     },
@@ -2242,30 +2080,6 @@
       "voice": "Leda",
       "model": "gemini_2_5_flash_tts"
     },
-    "soalan-0-stem": {
-      "text": "Berapa kiub menyeimbangkan beg biru? Sentuh satu jawapan.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/50874f2fb9ce25942017d168718a0598_speech_b378e8a4.audio",
-      "voice": "Leda",
-      "model": "gemini_2_5_flash_tts"
-    },
-    "soalan-0-pilihan-0": {
-      "text": "empat kiub.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2c8f2536a4d9b547c2a311d4c592b4d8_speech_3a6af88c.audio",
-      "voice": "Leda",
-      "model": "gemini_2_5_flash_tts"
-    },
-    "soalan-0-pilihan-1": {
-      "text": "lima kiub.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f0d2d2ce7de199eb2efc5e9173d3a2cd_speech_ae85481a.audio",
-      "voice": "Leda",
-      "model": "gemini_2_5_flash_tts"
-    },
-    "soalan-0-pilihan-2": {
-      "text": "enam kiub.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/cbcf348baa32bd9cdc7ce5fe1d0ea189_speech_9ce69b49.audio",
-      "voice": "Leda",
-      "model": "gemini_2_5_flash_tts"
-    },
     "soalan-0-cuba": {
       "text": "Bilang kiub di piring.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/deac40a6096d090a399f5f965aacfb2c_speech_86128e6d.audio",
@@ -2275,30 +2089,6 @@
     "soalan-0-betul": {
       "text": "Betul! Beg biru seimbang dengan empat kiub.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/25c1ed0ddc01dacfe61e62ae569c8c77_speech_4ed3427c.audio",
-      "voice": "Leda",
-      "model": "gemini_2_5_flash_tts"
-    },
-    "soalan-1-stem": {
-      "text": "Kantung mana lebih ringan? Sentuh satu jawapan.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f69b3295c5e1b8beca97e1659b88b1c7_speech_0e7ee51a.audio",
-      "voice": "Leda",
-      "model": "gemini_2_5_flash_tts"
-    },
-    "soalan-1-pilihan-0": {
-      "text": "Kantung A.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4f0e61196c23580a468d0b6537b34115_speech_31eeff06.audio",
-      "voice": "Leda",
-      "model": "gemini_2_5_flash_tts"
-    },
-    "soalan-1-pilihan-1": {
-      "text": "Sama berat.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/251bf5e8ec39c096e8baeb1054bf0ef6_speech_7678466a.audio",
-      "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
-    },
-    "soalan-1-pilihan-2": {
-      "text": "Kantung B.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/893ac263b6bd188a63446716f265e366_speech_46fa6ccb.audio",
       "voice": "Leda",
       "model": "gemini_2_5_flash_tts"
     },
@@ -2314,30 +2104,6 @@
       "voice": "Leda",
       "model": "gemini_2_5_flash_tts"
     },
-    "soalan-2-stem": {
-      "text": "Bilakah kamu berhenti menambah kiub? Sentuh satu jawapan.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2137a95dbfd77f94b78b166cda6b3755_speech_16061ba2.audio",
-      "voice": "Leda",
-      "model": "gemini_2_5_flash_tts"
-    },
-    "soalan-2-pilihan-0": {
-      "text": "Gambar A.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6b25aaabbdceb4eab092c9928e232f90_speech_6c8e4ce9.audio",
-      "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
-    },
-    "soalan-2-pilihan-1": {
-      "text": "Gambar B.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4e418f9cff193fd4b377353bd606c538_speech_bccb67ef.audio",
-      "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
-    },
-    "soalan-2-pilihan-2": {
-      "text": "Gambar C.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a87b4e8815a38169c3aa565197df5f38_speech_0481acb0.audio",
-      "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
-    },
     "soalan-2-cuba": {
       "text": "Gunakan kiub yang sama jisim dan lihat bila piring seimbang.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8367b5ada5f53fa4695d77705f7254a7_speech_3bc4c3d8.audio",
@@ -2347,30 +2113,6 @@
     "soalan-2-betul": {
       "text": "Betul! Dalam Gambar B, kedua-dua piring sama tinggi.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/057adabd67a7c2f0022914fcb47a1b09_speech_97df9b6a.audio",
-      "voice": "Leda",
-      "model": "gemini_2_5_flash_tts"
-    },
-    "soalan-3-stem": {
-      "text": "Pemberat mana sesuai? Sentuh satu jawapan.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9fc5181c55aefb3d5b81f927cc8e2bff_speech_74677703.audio",
-      "voice": "Leda",
-      "model": "gemini_2_5_flash_tts"
-    },
-    "soalan-3-pilihan-0": {
-      "text": "Kiub sama jisim.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0efe173cedfdfc4265d1c9f33f273a3c_speech_ae5bffae.audio",
-      "voice": "Leda",
-      "model": "gemini_2_5_flash_tts"
-    },
-    "soalan-3-pilihan-1": {
-      "text": "Kiub berlainan jisim.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/cf7a3d9e4038143cf6b555f934145536_speech_a9edfc72.audio",
-      "voice": "Leda",
-      "model": "gemini_2_5_flash_tts"
-    },
-    "soalan-3-pilihan-2": {
-      "text": "Botol berlainan jisim.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f210890b68faa4a7f3c67a1946b3b864_speech_13ddbb81.audio",
       "voice": "Leda",
       "model": "gemini_2_5_flash_tts"
     },
@@ -2386,30 +2128,6 @@
       "voice": "Leda",
       "model": "gemini_2_5_flash_tts"
     },
-    "soalan-4-stem": {
-      "text": "Beg A dan B masing-masing seimbang dengan empat kiub sama jisim. Apakah yang betul? Sentuh satu jawapan.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2527669b1a3a0fe0e561590c65258d35_speech_cbe53f94.audio",
-      "voice": "Leda",
-      "model": "gemini_2_5_flash_tts"
-    },
-    "soalan-4-pilihan-0": {
-      "text": "Sama berat.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/251bf5e8ec39c096e8baeb1054bf0ef6_speech_7678466a.audio",
-      "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
-    },
-    "soalan-4-pilihan-1": {
-      "text": "A lebih berat.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2173063f10121802e34f7582c17ea1f9_speech_b56efdfa.audio",
-      "voice": "Leda",
-      "model": "gemini_2_5_flash_tts"
-    },
-    "soalan-4-pilihan-2": {
-      "text": "B lebih berat.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/21be90594a864ac780d79c779dcf4ee0_speech_fd488072.audio",
-      "voice": "Leda",
-      "model": "gemini_2_5_flash_tts"
-    },
     "soalan-4-cuba": {
       "text": "Gunakan kiub yang sama jisim dan lihat bila piring seimbang.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8367b5ada5f53fa4695d77705f7254a7_speech_3bc4c3d8.audio",
@@ -2419,30 +2137,6 @@
     "soalan-4-betul": {
       "text": "Betul! Bilangan dan jisim setiap kiub sama.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c148d97d49ff07e8c9e8c957cd0b915e_speech_ecba541e.audio",
-      "voice": "Leda",
-      "model": "gemini_2_5_flash_tts"
-    },
-    "soalan-5-stem": {
-      "text": "Epal tiga kiub, pir empat kiub, oren lima kiub. Mana paling berat? Sentuh satu jawapan.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/bd33945b0446bc6171631b2e6ac18ace_speech_57a06a18.audio",
-      "voice": "Leda",
-      "model": "gemini_2_5_flash_tts"
-    },
-    "soalan-5-pilihan-0": {
-      "text": "Pir.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4346fe3b356a987e36e29d13a4a5f610_speech_1f66d714.audio",
-      "voice": "Leda",
-      "model": "gemini_2_5_flash_tts"
-    },
-    "soalan-5-pilihan-1": {
-      "text": "Epal.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/888bf51973ea04361fad9409b911d901_speech_e640cb38.audio",
-      "voice": "Leda",
-      "model": "gemini_2_5_flash_tts"
-    },
-    "soalan-5-pilihan-2": {
-      "text": "Oren.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/493ea9a97c641e992f60a6653a6782e0_speech_044cba1b.audio",
       "voice": "Leda",
       "model": "gemini_2_5_flash_tts"
     },
@@ -2458,30 +2152,6 @@
       "voice": "Leda",
       "model": "gemini_2_5_flash_tts"
     },
-    "soalan-6-stem": {
-      "text": "Kiub A dan kiub B berlainan jisim. Boleh terus banding bilangan? Sentuh satu jawapan.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/888845269ea98f945f0a5b6e53d36121_speech_e5eb7261.audio",
-      "voice": "Leda",
-      "model": "gemini_2_5_flash_tts"
-    },
-    "soalan-6-pilihan-0": {
-      "text": "Boleh, enam lebih berat.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4a1d19b1f7d2a5a81acaae0398efa8fb_speech_f54a56e0.audio",
-      "voice": "Leda",
-      "model": "gemini_2_5_flash_tts"
-    },
-    "soalan-6-pilihan-1": {
-      "text": "Belum, timbang dengan kiub sama jisim.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a4d07258e199a834d45975d25a6dbf5f_speech_d30f8b90.audio",
-      "voice": "Leda",
-      "model": "gemini_2_5_flash_tts"
-    },
-    "soalan-6-pilihan-2": {
-      "text": "Boleh, empat lebih berat.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f5f3196f183500103252021e3659d4c7_speech_e903517b.audio",
-      "voice": "Leda",
-      "model": "gemini_2_5_flash_tts"
-    },
     "soalan-6-cuba": {
       "text": "Gunakan kiub yang sama jisim dan lihat bila piring seimbang.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8367b5ada5f53fa4695d77705f7254a7_speech_3bc4c3d8.audio",
@@ -2491,30 +2161,6 @@
     "soalan-6-betul": {
       "text": "Betul! Bilangan sahaja tak cukup apabila kiub berlainan jisim.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d847a54a23df1d995a38157b3eb84788_speech_34ae2798.audio",
-      "voice": "Leda",
-      "model": "gemini_2_5_flash_tts"
-    },
-    "soalan-7-stem": {
-      "text": "Piring kantung turun apabila dua kiub ditimbang. Apa langkah seterusnya? Sentuh satu jawapan.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0bd9a601fdedb3c05e0dcfb8daecaad8_speech_6a6a173a.audio",
-      "voice": "Leda",
-      "model": "gemini_2_5_flash_tts"
-    },
-    "soalan-7-pilihan-0": {
-      "text": "Tambah satu kiub.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/83a55ea74a48b850eacc33a62c3258e1_speech_766e70a0.audio",
-      "voice": "Leda",
-      "model": "gemini_2_5_flash_tts"
-    },
-    "soalan-7-pilihan-1": {
-      "text": "Keluarkan kiub.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f00a2b8f8d32414d2fb48bcf4088c7db_speech_227bf0a8.audio",
-      "voice": "Leda",
-      "model": "gemini_2_5_flash_tts"
-    },
-    "soalan-7-pilihan-2": {
-      "text": "Tolak piring kantung.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/acb8bcfb8608bb9fe8994508bc90a7ef_speech_4a7e1d50.audio",
       "voice": "Leda",
       "model": "gemini_2_5_flash_tts"
     },
@@ -2530,30 +2176,6 @@
       "voice": "Leda",
       "model": "gemini_2_5_flash_tts"
     },
-    "soalan-8-stem": {
-      "text": "Paket A tujuh kiub dan B empat kiub sama jisim. Berapa kiub beza? Sentuh satu jawapan.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8074bddee9fefcc11644248125f95d5a_speech_b85c2678.audio",
-      "voice": "Leda",
-      "model": "gemini_2_5_flash_tts"
-    },
-    "soalan-8-pilihan-0": {
-      "text": "empat kiub.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2c8f2536a4d9b547c2a311d4c592b4d8_speech_3a6af88c.audio",
-      "voice": "Leda",
-      "model": "gemini_2_5_flash_tts"
-    },
-    "soalan-8-pilihan-1": {
-      "text": "dua kiub.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6454cfd49245d5a7fdc74712231c7c7b_speech_1fcd2825.audio",
-      "voice": "Leda",
-      "model": "gemini_2_5_flash_tts"
-    },
-    "soalan-8-pilihan-2": {
-      "text": "tiga kiub.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/db1a8d0cceb17dfe8d4d49e0e8442bc6_speech_ccfc5320.audio",
-      "voice": "Leda",
-      "model": "gemini_2_5_flash_tts"
-    },
     "soalan-8-cuba": {
       "text": "Tujuh kiub dan empat kiub. Kira bilangan kiub yang lebih.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/84291200203ea892553c21f263159ead_speech_e7a30bd9.audio",
@@ -2563,30 +2185,6 @@
     "soalan-8-betul": {
       "text": "Betul! Tujuh tolak empat ialah tiga.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a8923c36640414a01d1bebf6c238750b_speech_5ff2d0df.audio",
-      "voice": "Leda",
-      "model": "gemini_2_5_flash_tts"
-    },
-    "soalan-9-stem": {
-      "text": "Suku mahu paket seberat enam kiub. Pilih mana? Sentuh satu jawapan.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a2319ef199dfa906c9c7df37793ede3c_speech_2af81680.audio",
-      "voice": "Leda",
-      "model": "gemini_2_5_flash_tts"
-    },
-    "soalan-9-pilihan-0": {
-      "text": "A, lima kiub.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/054fff151ab0b343d1f9d63a77baf438_speech_15e92f7f.audio",
-      "voice": "Leda",
-      "model": "gemini_2_5_flash_tts"
-    },
-    "soalan-9-pilihan-1": {
-      "text": "B, enam kiub.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/26035f08e769c49b8392627a98f3467f_speech_8989b2fa.audio",
-      "voice": "Leda",
-      "model": "gemini_2_5_flash_tts"
-    },
-    "soalan-9-pilihan-2": {
-      "text": "C, tujuh kiub.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/32541336b3474a7d17a377610d2161ff_speech_068acbab.audio",
       "voice": "Leda",
       "model": "gemini_2_5_flash_tts"
     },
@@ -2601,6 +2199,810 @@
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ddc3f3c97ce432474fb716cb2dad41f3_speech_b6ab6aee.audio",
       "voice": "Leda",
       "model": "gemini_2_5_flash_tts"
+    },
+    "cuba-0-0": {
+      "text": "Tambah satu kiub.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5419f333cf89ef781f30a775d12d9723_studyquest-ukur-jisim-take-cuba-0-0-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-0-0",
+      "range_seconds": [
+        0,
+        1.73
+      ],
+      "master_pcm_sha256": "5be0308a79ae0d0a623d9a1cedcd07eef4d414e4492f89f9449e9ded92b1b718"
+    },
+    "cuba-0-0-pilihan-0": {
+      "text": "Tambah satu kiub.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/bced08a5e7aa0f1d7a3e3c6a88252c63_studyquest-ukur-jisim-take-cuba-0-0-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-0-0",
+      "range_seconds": [
+        1.73,
+        3.67
+      ],
+      "master_pcm_sha256": "5be0308a79ae0d0a623d9a1cedcd07eef4d414e4492f89f9449e9ded92b1b718"
+    },
+    "cuba-0-0-pilihan-1": {
+      "text": "Sudah seimbang.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2455f816bb1235ed208660269e9a52f6_studyquest-ukur-jisim-take-cuba-0-0-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-0-0",
+      "range_seconds": [
+        3.67,
+        5.28
+      ],
+      "master_pcm_sha256": "5be0308a79ae0d0a623d9a1cedcd07eef4d414e4492f89f9449e9ded92b1b718"
+    },
+    "cuba-0-1": {
+      "text": "Tambah satu kiub lagi.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6b086e0d649217faf7f2ea32df15138e_studyquest-ukur-jisim-take-cuba-0-1-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-0-1",
+      "range_seconds": [
+        0,
+        1.945
+      ],
+      "master_pcm_sha256": "c9a6ac7a2dcd32e771573ce3d0451ec392ecb5ee8a2efd651147d866206acaef"
+    },
+    "cuba-0-1-pilihan-0": {
+      "text": "Tambah satu kiub.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/43c5f8f6a6f9f0f3c5d7bff38ac764a5_studyquest-ukur-jisim-take-cuba-0-1-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-0-1",
+      "range_seconds": [
+        1.945,
+        3.96
+      ],
+      "master_pcm_sha256": "c9a6ac7a2dcd32e771573ce3d0451ec392ecb5ee8a2efd651147d866206acaef"
+    },
+    "cuba-0-1-pilihan-1": {
+      "text": "Sudah seimbang.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d88c3d706f8e4d39f854c0e28cdd1a3e_studyquest-ukur-jisim-take-cuba-0-1-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-0-1",
+      "range_seconds": [
+        3.96,
+        5.68
+      ],
+      "master_pcm_sha256": "c9a6ac7a2dcd32e771573ce3d0451ec392ecb5ee8a2efd651147d866206acaef"
+    },
+    "cuba-0-2": {
+      "text": "Tambah satu kiub lagi.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2f01ee994836092c04019ce3c401078e_studyquest-ukur-jisim-take-cuba-0-2-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-0-2",
+      "range_seconds": [
+        0,
+        2.1
+      ],
+      "master_pcm_sha256": "165a3d0a641119407edf428fd9a0b49e580819e159ed67280d6ab3831c74d2bb"
+    },
+    "cuba-0-2-pilihan-0": {
+      "text": "Tambah satu kiub.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3b72e191896dc41328c39ea7878b65af_studyquest-ukur-jisim-take-cuba-0-2-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-0-2",
+      "range_seconds": [
+        2.1,
+        3.485
+      ],
+      "master_pcm_sha256": "165a3d0a641119407edf428fd9a0b49e580819e159ed67280d6ab3831c74d2bb"
+    },
+    "cuba-0-2-pilihan-1": {
+      "text": "Sudah seimbang.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e5ac990004e297c04a35d1ca2acbd781_studyquest-ukur-jisim-take-cuba-0-2-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-0-2",
+      "range_seconds": [
+        3.485,
+        4.8
+      ],
+      "master_pcm_sha256": "165a3d0a641119407edf428fd9a0b49e580819e159ed67280d6ab3831c74d2bb"
+    },
+    "cuba-0-3": {
+      "text": "Tambah satu kiub lagi.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/de16c1bb38c3d7ec8f9aafbd04fd6c7b_studyquest-ukur-jisim-take-cuba-0-3-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-0-3",
+      "range_seconds": [
+        0,
+        1.98
+      ],
+      "master_pcm_sha256": "1c4274a01edd3e0e2ce4ef290438e3bcad65f9af68317c133d26a544a6b78bf2"
+    },
+    "cuba-0-3-pilihan-0": {
+      "text": "Tambah satu kiub.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d83b098e635751c160c54cde7e3b601e_studyquest-ukur-jisim-take-cuba-0-3-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-0-3",
+      "range_seconds": [
+        1.98,
+        3.62
+      ],
+      "master_pcm_sha256": "1c4274a01edd3e0e2ce4ef290438e3bcad65f9af68317c133d26a544a6b78bf2"
+    },
+    "cuba-0-3-pilihan-1": {
+      "text": "Sudah seimbang.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/bb9192e5a1618b9c51fcd27bb4bbda78_studyquest-ukur-jisim-take-cuba-0-3-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-0-3",
+      "range_seconds": [
+        3.62,
+        5.16
+      ],
+      "master_pcm_sha256": "1c4274a01edd3e0e2ce4ef290438e3bcad65f9af68317c133d26a544a6b78bf2"
+    },
+    "cuba-0-4": {
+      "text": "Tambah satu kiub lagi.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3b902c9129bb74257b0002f06cad8d21_studyquest-ukur-jisim-take-cuba-0-4-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-0-4",
+      "range_seconds": [
+        0,
+        1.975
+      ],
+      "master_pcm_sha256": "26a09072d2cf95b3ec1671aba3f8be7927b165fe1f18bcfbc1157e72e71c097d"
+    },
+    "cuba-0-4-pilihan-0": {
+      "text": "Tambah satu kiub.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/120011faa3c4b5a50a86f52377854f24_studyquest-ukur-jisim-take-cuba-0-4-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-0-4",
+      "range_seconds": [
+        1.975,
+        3.505
+      ],
+      "master_pcm_sha256": "26a09072d2cf95b3ec1671aba3f8be7927b165fe1f18bcfbc1157e72e71c097d"
+    },
+    "cuba-0-4-pilihan-1": {
+      "text": "Sudah seimbang.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/76e799842b6f5cfebe5ecb9aade411ee_studyquest-ukur-jisim-take-cuba-0-4-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-0-4",
+      "range_seconds": [
+        3.505,
+        4.92
+      ],
+      "master_pcm_sha256": "26a09072d2cf95b3ec1671aba3f8be7927b165fe1f18bcfbc1157e72e71c097d"
+    },
+    "cuba-0-5": {
+      "text": "Adakah piring sudah seimbang?",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/17c2a46bd034c6387948b009a71f3937_studyquest-ukur-jisim-take-cuba-0-5-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-0-5",
+      "range_seconds": [
+        0,
+        2.71
+      ],
+      "master_pcm_sha256": "f17dac7c6407f4760eff107b6bd7e92319a7e3595abeae379a336a92b9b452ad"
+    },
+    "cuba-0-5-pilihan-0": {
+      "text": "Tambah satu kiub.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7a1c66829c95502a787d32cdb2074bda_studyquest-ukur-jisim-take-cuba-0-5-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-0-5",
+      "range_seconds": [
+        2.71,
+        4.845
+      ],
+      "master_pcm_sha256": "f17dac7c6407f4760eff107b6bd7e92319a7e3595abeae379a336a92b9b452ad"
+    },
+    "cuba-0-5-pilihan-1": {
+      "text": "Sudah seimbang.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/12c2c8e96bc9576ac07fee31a663dd5d_studyquest-ukur-jisim-take-cuba-0-5-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-0-5",
+      "range_seconds": [
+        4.845,
+        6.48
+      ],
+      "master_pcm_sha256": "f17dac7c6407f4760eff107b6bd7e92319a7e3595abeae379a336a92b9b452ad"
+    },
+    "cuba-1-0": {
+      "text": "Sentuh paket A untuk timbang.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fba1b19545b38552c60bdadf88ae98b6_studyquest-ukur-jisim-take-cuba-1-0-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-1-0",
+      "range_seconds": [
+        0,
+        2.8
+      ],
+      "master_pcm_sha256": "d9a262483224abc41924956c6b89c143a4f8803858b74ec8c3fd4d2712b4c2e9"
+    },
+    "cuba-1-0-pilihan-0": {
+      "text": "Timbang paket A.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b2eec27e1cf28819fe9ee97a88898fd1_studyquest-ukur-jisim-take-cuba-1-0-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-1-0",
+      "range_seconds": [
+        2.8,
+        4.875
+      ],
+      "master_pcm_sha256": "d9a262483224abc41924956c6b89c143a4f8803858b74ec8c3fd4d2712b4c2e9"
+    },
+    "cuba-1-0-pilihan-1": {
+      "text": "Timbang paket B.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/004ff7323284dbee27a779b147ec9747_studyquest-ukur-jisim-take-cuba-1-0-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-1-0",
+      "range_seconds": [
+        4.875,
+        6.64
+      ],
+      "master_pcm_sha256": "d9a262483224abc41924956c6b89c143a4f8803858b74ec8c3fd4d2712b4c2e9"
+    },
+    "cuba-1-1": {
+      "text": "Sentuh paket B untuk timbang.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/87262d6880b9880adcc3234cc5b45925_studyquest-ukur-jisim-take-cuba-1-1-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-1-1",
+      "range_seconds": [
+        0,
+        3.125
+      ],
+      "master_pcm_sha256": "4417f6f22ac4cfbfe05b734bc27dbfb1376cc9a35b54eba72053ee6759362af8"
+    },
+    "cuba-1-1-pilihan-0": {
+      "text": "Timbang paket A.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/bf1dbf6429bef5dc77fbe926467888e3_studyquest-ukur-jisim-take-cuba-1-1-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-1-1",
+      "range_seconds": [
+        3.125,
+        5.91
+      ],
+      "master_pcm_sha256": "4417f6f22ac4cfbfe05b734bc27dbfb1376cc9a35b54eba72053ee6759362af8"
+    },
+    "cuba-1-1-pilihan-1": {
+      "text": "Timbang paket B.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1aa7e02303e4de110953206f1ea7d73d_studyquest-ukur-jisim-take-cuba-1-1-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-1-1",
+      "range_seconds": [
+        5.91,
+        8.08
+      ],
+      "master_pcm_sha256": "4417f6f22ac4cfbfe05b734bc27dbfb1376cc9a35b54eba72053ee6759362af8"
+    },
+    "cuba-1-2": {
+      "text": "Pilih paket yang lebih ringan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/bfb8b29c47cabed8fc8a98c40009b093_studyquest-ukur-jisim-take-cuba-1-2-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-1-2",
+      "range_seconds": [
+        0,
+        2.48
+      ],
+      "master_pcm_sha256": "7ef90149772e47ac2b9bfafcabed84b4494e3433c71cf607c14747831fe2e6f9"
+    },
+    "cuba-1-2-pilihan-0": {
+      "text": "Paket A.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f0dc6b6b2128909d212d78e60cfc0091_studyquest-ukur-jisim-take-cuba-1-2-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-1-2",
+      "range_seconds": [
+        2.48,
+        4.35
+      ],
+      "master_pcm_sha256": "7ef90149772e47ac2b9bfafcabed84b4494e3433c71cf607c14747831fe2e6f9"
+    },
+    "cuba-1-2-pilihan-1": {
+      "text": "Paket B.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/04bbcfb7a9cd099eb1e7e36b3eb44077_studyquest-ukur-jisim-take-cuba-1-2-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-1-2",
+      "range_seconds": [
+        4.35,
+        6.04
+      ],
+      "master_pcm_sha256": "7ef90149772e47ac2b9bfafcabed84b4494e3433c71cf607c14747831fe2e6f9"
+    },
+    "soalan-0-stem": {
+      "text": "Berapa kiub menyeimbangkan beg biru? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/30448ffe0d00c327e83152bfee407e61_studyquest-ukur-jisim-take-soalan-0-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-0",
+      "range_seconds": [
+        0,
+        5.2
+      ],
+      "master_pcm_sha256": "eded64b88861b209ec92e3251c5f449937532dc127dac68348d071c3b652df3d"
+    },
+    "soalan-0-pilihan-0": {
+      "text": "empat kiub.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f587194d5fc9d8a38e8e8c7bc014e7ef_studyquest-ukur-jisim-take-soalan-0-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-0",
+      "range_seconds": [
+        5.2,
+        6.83
+      ],
+      "master_pcm_sha256": "eded64b88861b209ec92e3251c5f449937532dc127dac68348d071c3b652df3d"
+    },
+    "soalan-0-pilihan-1": {
+      "text": "lima kiub.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/22c63bb9ee16fc41677de91bc94fa005_studyquest-ukur-jisim-take-soalan-0-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-0",
+      "range_seconds": [
+        6.83,
+        8.44
+      ],
+      "master_pcm_sha256": "eded64b88861b209ec92e3251c5f449937532dc127dac68348d071c3b652df3d"
+    },
+    "soalan-0-pilihan-2": {
+      "text": "enam kiub.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3e36f638bf9954f7b8d18ebd0651e28e_studyquest-ukur-jisim-take-soalan-0-part-3.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-0",
+      "range_seconds": [
+        8.44,
+        9.76
+      ],
+      "master_pcm_sha256": "eded64b88861b209ec92e3251c5f449937532dc127dac68348d071c3b652df3d"
+    },
+    "soalan-1-stem": {
+      "text": "Kantung mana lebih ringan? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0ed557e64167b85957de446be390400a_studyquest-ukur-jisim-take-soalan-1-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-1",
+      "range_seconds": [
+        0,
+        4.24
+      ],
+      "master_pcm_sha256": "a5a8c81fcef1de72d46740dcd9f89607a2ec39e9c86269aff5ce6e0fd313ce9d"
+    },
+    "soalan-1-pilihan-0": {
+      "text": "Kantung A.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0407be3d3af98ca1f8c1014b7eec58fa_studyquest-ukur-jisim-take-soalan-1-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-1",
+      "range_seconds": [
+        4.24,
+        6.17
+      ],
+      "master_pcm_sha256": "a5a8c81fcef1de72d46740dcd9f89607a2ec39e9c86269aff5ce6e0fd313ce9d"
+    },
+    "soalan-1-pilihan-1": {
+      "text": "Sama berat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5cb220975127d0d72d444190b9cbcc1d_studyquest-ukur-jisim-take-soalan-1-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-1",
+      "range_seconds": [
+        6.17,
+        8.065
+      ],
+      "master_pcm_sha256": "a5a8c81fcef1de72d46740dcd9f89607a2ec39e9c86269aff5ce6e0fd313ce9d"
+    },
+    "soalan-1-pilihan-2": {
+      "text": "Kantung B.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1f7e70182b4c4905fab3300ff512f293_studyquest-ukur-jisim-take-soalan-1-part-3.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-1",
+      "range_seconds": [
+        8.065,
+        9.52
+      ],
+      "master_pcm_sha256": "a5a8c81fcef1de72d46740dcd9f89607a2ec39e9c86269aff5ce6e0fd313ce9d"
+    },
+    "soalan-2-stem": {
+      "text": "Bilakah kamu berhenti menambah kiub? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7fc56a2d5b2b0d356f9598e0089bdb8b_studyquest-ukur-jisim-take-soalan-2-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-2",
+      "range_seconds": [
+        0,
+        5.16
+      ],
+      "master_pcm_sha256": "90ae63766866d13065d907d5efa1b0e3b515bade4459967ef9e1fea986a7e47b"
+    },
+    "soalan-2-pilihan-0": {
+      "text": "Gambar A.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/469ddc10c004ed07710a6436490719d3_studyquest-ukur-jisim-take-soalan-2-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-2",
+      "range_seconds": [
+        5.16,
+        7.025
+      ],
+      "master_pcm_sha256": "90ae63766866d13065d907d5efa1b0e3b515bade4459967ef9e1fea986a7e47b"
+    },
+    "soalan-2-pilihan-1": {
+      "text": "Gambar B.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ebb525d6d1d11b9a3c2cd0676efbd26a_studyquest-ukur-jisim-take-soalan-2-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-2",
+      "range_seconds": [
+        7.025,
+        9.485
+      ],
+      "master_pcm_sha256": "90ae63766866d13065d907d5efa1b0e3b515bade4459967ef9e1fea986a7e47b"
+    },
+    "soalan-2-pilihan-2": {
+      "text": "Gambar C.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/942a344056fba47d4d0c31a5ad76b03a_studyquest-ukur-jisim-take-soalan-2-part-3.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-2",
+      "range_seconds": [
+        9.485,
+        11.4
+      ],
+      "master_pcm_sha256": "90ae63766866d13065d907d5efa1b0e3b515bade4459967ef9e1fea986a7e47b"
+    },
+    "soalan-3-stem": {
+      "text": "Pemberat mana sesuai? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7c56cb2c779b36e02e528ce9491a5b6b_studyquest-ukur-jisim-take-soalan-3-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-3",
+      "range_seconds": [
+        0,
+        4.33
+      ],
+      "master_pcm_sha256": "7f2dc9e96942a1e29dc0d721e0e72c3fed4d29e6e2c0cf5ca87a693f96355ca3"
+    },
+    "soalan-3-pilihan-0": {
+      "text": "Kiub sama jisim.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8bbfc7e9c8d03aa178b86625175b5b92_studyquest-ukur-jisim-take-soalan-3-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-3",
+      "range_seconds": [
+        4.33,
+        6.45
+      ],
+      "master_pcm_sha256": "7f2dc9e96942a1e29dc0d721e0e72c3fed4d29e6e2c0cf5ca87a693f96355ca3"
+    },
+    "soalan-3-pilihan-1": {
+      "text": "Kiub berlainan jisim.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a27c68a07b1fe82934e2c7777b3613c1_studyquest-ukur-jisim-take-soalan-3-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-3",
+      "range_seconds": [
+        6.45,
+        8.785
+      ],
+      "master_pcm_sha256": "7f2dc9e96942a1e29dc0d721e0e72c3fed4d29e6e2c0cf5ca87a693f96355ca3"
+    },
+    "soalan-3-pilihan-2": {
+      "text": "Botol berlainan jisim.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/126ab4f535e135a1f114c1296af5afb0_studyquest-ukur-jisim-take-soalan-3-part-3.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-3",
+      "range_seconds": [
+        8.785,
+        11.08
+      ],
+      "master_pcm_sha256": "7f2dc9e96942a1e29dc0d721e0e72c3fed4d29e6e2c0cf5ca87a693f96355ca3"
+    },
+    "soalan-4-stem": {
+      "text": "Beg A dan B masing-masing seimbang dengan empat kiub sama jisim. Apakah yang betul? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a9d33e064af320f8f3a3646571b66f81_studyquest-ukur-jisim-take-soalan-4-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-4",
+      "range_seconds": [
+        0,
+        9.29
+      ],
+      "master_pcm_sha256": "ac6efe42b023a8338ae920f3f5d0b00d2f6774fd58c789c4d7bd889e25ee0ccd"
+    },
+    "soalan-4-pilihan-0": {
+      "text": "Sama berat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/612a68648d87861e6f96a88059c86dae_studyquest-ukur-jisim-take-soalan-4-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-4",
+      "range_seconds": [
+        9.29,
+        10.975
+      ],
+      "master_pcm_sha256": "ac6efe42b023a8338ae920f3f5d0b00d2f6774fd58c789c4d7bd889e25ee0ccd"
+    },
+    "soalan-4-pilihan-1": {
+      "text": "A lebih berat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/966f5c4ef2103840c8df004ce7b1d940_studyquest-ukur-jisim-take-soalan-4-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-4",
+      "range_seconds": [
+        10.975,
+        12.89
+      ],
+      "master_pcm_sha256": "ac6efe42b023a8338ae920f3f5d0b00d2f6774fd58c789c4d7bd889e25ee0ccd"
+    },
+    "soalan-4-pilihan-2": {
+      "text": "B lebih berat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5e92c39f5033f942c0b37c05ad07b27f_studyquest-ukur-jisim-take-soalan-4-part-3.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-4",
+      "range_seconds": [
+        12.89,
+        14.56
+      ],
+      "master_pcm_sha256": "ac6efe42b023a8338ae920f3f5d0b00d2f6774fd58c789c4d7bd889e25ee0ccd"
+    },
+    "soalan-5-stem": {
+      "text": "Epal tiga kiub, pir empat kiub, oren lima kiub. Mana paling berat? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c6eeea26893b88b4f51f0dbb13b7bc72_studyquest-ukur-jisim-take-soalan-5-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-5",
+      "range_seconds": [
+        0,
+        8.575
+      ],
+      "master_pcm_sha256": "9945f507d3f625583ecce33b24dc2246cb4aad2dd28b9ea1f00208f802499a9f"
+    },
+    "soalan-5-pilihan-0": {
+      "text": "Pir.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4491447f494fba27951e5b4f39ea243d_studyquest-ukur-jisim-take-soalan-5-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-5",
+      "range_seconds": [
+        8.575,
+        9.385
+      ],
+      "master_pcm_sha256": "9945f507d3f625583ecce33b24dc2246cb4aad2dd28b9ea1f00208f802499a9f"
+    },
+    "soalan-5-pilihan-1": {
+      "text": "Epal.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3a02f2458251309992a8d9727b9597ad_studyquest-ukur-jisim-take-soalan-5-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-5",
+      "range_seconds": [
+        9.385,
+        10.4
+      ],
+      "master_pcm_sha256": "9945f507d3f625583ecce33b24dc2246cb4aad2dd28b9ea1f00208f802499a9f"
+    },
+    "soalan-5-pilihan-2": {
+      "text": "Oren.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/90d6e90ee0ba0ec69181038b9084c0cb_studyquest-ukur-jisim-take-soalan-5-part-3.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-5",
+      "range_seconds": [
+        10.4,
+        11.36
+      ],
+      "master_pcm_sha256": "9945f507d3f625583ecce33b24dc2246cb4aad2dd28b9ea1f00208f802499a9f"
+    },
+    "soalan-6-stem": {
+      "text": "Kiub A dan kiub B berlainan jisim. Boleh terus banding bilangan? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ba075c7520d96542d26dde42d8e65fe6_studyquest-ukur-jisim-take-soalan-6-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-6",
+      "range_seconds": [
+        0,
+        6.175
+      ],
+      "master_pcm_sha256": "7e28be213b47ffa93e0cd70bbe096dde90fa985f5362825c728e217fc616bd9e"
+    },
+    "soalan-6-pilihan-0": {
+      "text": "Boleh, enam lebih berat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0b0136f4905c52252f482e351b677fa9_studyquest-ukur-jisim-take-soalan-6-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-6",
+      "range_seconds": [
+        6.175,
+        8.74
+      ],
+      "master_pcm_sha256": "7e28be213b47ffa93e0cd70bbe096dde90fa985f5362825c728e217fc616bd9e"
+    },
+    "soalan-6-pilihan-1": {
+      "text": "Belum, timbang dengan kiub sama jisim.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c55f15b362564ac400037ffa5e222aff_studyquest-ukur-jisim-take-soalan-6-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-6",
+      "range_seconds": [
+        8.74,
+        11.895
+      ],
+      "master_pcm_sha256": "7e28be213b47ffa93e0cd70bbe096dde90fa985f5362825c728e217fc616bd9e"
+    },
+    "soalan-6-pilihan-2": {
+      "text": "Boleh, empat lebih berat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6ec419444fdd86be82924aebfa40fc02_studyquest-ukur-jisim-take-soalan-6-part-3.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-6",
+      "range_seconds": [
+        11.895,
+        14.2
+      ],
+      "master_pcm_sha256": "7e28be213b47ffa93e0cd70bbe096dde90fa985f5362825c728e217fc616bd9e"
+    },
+    "soalan-7-stem": {
+      "text": "Piring kantung turun apabila dua kiub ditimbang. Apa langkah seterusnya? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0f9c30e18c04283a1b8acf7a8032caf8_studyquest-ukur-jisim-take-soalan-7-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-7",
+      "range_seconds": [
+        0,
+        7.535
+      ],
+      "master_pcm_sha256": "79ddeea7d0de1475bc8258d4ca706576d76af487c6d59628fbbd1313fd01c92c"
+    },
+    "soalan-7-pilihan-0": {
+      "text": "Tambah satu kiub.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0f78db25c3dd8621a31f844a53ab8ee3_studyquest-ukur-jisim-take-soalan-7-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-7",
+      "range_seconds": [
+        7.535,
+        9.29
+      ],
+      "master_pcm_sha256": "79ddeea7d0de1475bc8258d4ca706576d76af487c6d59628fbbd1313fd01c92c"
+    },
+    "soalan-7-pilihan-1": {
+      "text": "Keluarkan kiub.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/94aa58bbe0e92de5593f9690a837341a_studyquest-ukur-jisim-take-soalan-7-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-7",
+      "range_seconds": [
+        9.29,
+        10.925
+      ],
+      "master_pcm_sha256": "79ddeea7d0de1475bc8258d4ca706576d76af487c6d59628fbbd1313fd01c92c"
+    },
+    "soalan-7-pilihan-2": {
+      "text": "Tolak piring kantung.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7e83545dc1a3d9f617c6fad6bfe66761_studyquest-ukur-jisim-take-soalan-7-part-3.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-7",
+      "range_seconds": [
+        10.925,
+        12.88
+      ],
+      "master_pcm_sha256": "79ddeea7d0de1475bc8258d4ca706576d76af487c6d59628fbbd1313fd01c92c"
+    },
+    "soalan-8-stem": {
+      "text": "Paket A tujuh kiub dan B empat kiub sama jisim. Berapa kiub beza? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/616cd96ae9fa49bd860081affd7fabb8_studyquest-ukur-jisim-take-soalan-8-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-8",
+      "range_seconds": [
+        0,
+        8.41
+      ],
+      "master_pcm_sha256": "ace6b4a6fe17b615cb6115d50816daacd4cef518166d78bbacd4b1bc010ecbbc"
+    },
+    "soalan-8-pilihan-0": {
+      "text": "empat kiub.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0fd66bc5db5f0a240804675db8864d3c_studyquest-ukur-jisim-take-soalan-8-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-8",
+      "range_seconds": [
+        8.41,
+        9.825
+      ],
+      "master_pcm_sha256": "ace6b4a6fe17b615cb6115d50816daacd4cef518166d78bbacd4b1bc010ecbbc"
+    },
+    "soalan-8-pilihan-1": {
+      "text": "dua kiub.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/11e5aee80924860c57b40cd50968b617_studyquest-ukur-jisim-take-soalan-8-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-8",
+      "range_seconds": [
+        9.825,
+        11.14
+      ],
+      "master_pcm_sha256": "ace6b4a6fe17b615cb6115d50816daacd4cef518166d78bbacd4b1bc010ecbbc"
+    },
+    "soalan-8-pilihan-2": {
+      "text": "tiga kiub.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3b3194dc0faa84534ae05b3eaa181d47_studyquest-ukur-jisim-take-soalan-8-part-3.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-8",
+      "range_seconds": [
+        11.14,
+        12.4
+      ],
+      "master_pcm_sha256": "ace6b4a6fe17b615cb6115d50816daacd4cef518166d78bbacd4b1bc010ecbbc"
+    },
+    "soalan-9-stem": {
+      "text": "Suku mahu paket seberat enam kiub. Pilih mana? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c4d9e28e57f18444c2bb1e2833a65723_studyquest-ukur-jisim-take-soalan-9-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-9",
+      "range_seconds": [
+        0,
+        6.035
+      ],
+      "master_pcm_sha256": "a2e1ca03c65b671d94d427254fb1b8b5e2755e043b0aa7933fc41d5c901ee940"
+    },
+    "soalan-9-pilihan-0": {
+      "text": "A, lima kiub.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e1de22f2c7302c18878bdf6439da02b1_studyquest-ukur-jisim-take-soalan-9-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-9",
+      "range_seconds": [
+        6.035,
+        8.035
+      ],
+      "master_pcm_sha256": "a2e1ca03c65b671d94d427254fb1b8b5e2755e043b0aa7933fc41d5c901ee940"
+    },
+    "soalan-9-pilihan-1": {
+      "text": "B, enam kiub.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e015828e73e0fd95c05e180a02ecd188_studyquest-ukur-jisim-take-soalan-9-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-9",
+      "range_seconds": [
+        8.035,
+        10.19
+      ],
+      "master_pcm_sha256": "a2e1ca03c65b671d94d427254fb1b8b5e2755e043b0aa7933fc41d5c901ee940"
+    },
+    "soalan-9-pilihan-2": {
+      "text": "C, tujuh kiub.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2a5a44fd8a3a8677d6e14cc21b1906d7_studyquest-ukur-jisim-take-soalan-9-part-3.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-9",
+      "range_seconds": [
+        10.19,
+        12.4
+      ],
+      "master_pcm_sha256": "a2e1ca03c65b671d94d427254fb1b8b5e2755e043b0aa7933fc41d5c901ee940"
     }
   },
   "kenali-cecair": {

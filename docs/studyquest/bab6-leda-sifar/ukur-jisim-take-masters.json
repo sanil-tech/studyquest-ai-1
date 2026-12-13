@@ -17,7 +17,30 @@
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/bcd786d2434a3b8d5057975cc9bb337f_speech_5d2f45f8.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "5be0308a79ae0d0a623d9a1cedcd07eef4d414e4492f89f9449e9ded92b1b718",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5419f333cf89ef781f30a775d12d9723_studyquest-ukur-jisim-take-cuba-0-0-part-0.wav",
+          "start": 0,
+          "end": 1.73,
+          "pcm_sha256": "b6ba61ba6bc2078147a018c2598c5c67467e36c58cdcd6a705a77efc8b66f698"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/bced08a5e7aa0f1d7a3e3c6a88252c63_studyquest-ukur-jisim-take-cuba-0-0-part-1.wav",
+          "start": 1.73,
+          "end": 3.67,
+          "pcm_sha256": "b8af80d117b80650350e0f58b119df70bdebef97d544a773dfda91d06fe6c443"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2455f816bb1235ed208660269e9a52f6_studyquest-ukur-jisim-take-cuba-0-0-part-2.wav",
+          "start": 3.67,
+          "end": 5.28,
+          "pcm_sha256": "b535f57f8ccd7f696d565b02f08cb45ecf977ea075f08186b485774ed6e2000c"
+        }
+      ]
+    }
   },
   "cuba-0-2": {
     "input": "Tambah satu kiub lagi.\n\nTambah satu kiub.\n\nSudah seimbang.",
@@ -37,7 +60,30 @@
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/739fb4e5b6be276c0794879f3a564f19_speech_0ba06d86.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "165a3d0a641119407edf428fd9a0b49e580819e159ed67280d6ab3831c74d2bb",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2f01ee994836092c04019ce3c401078e_studyquest-ukur-jisim-take-cuba-0-2-part-0.wav",
+          "start": 0,
+          "end": 2.1,
+          "pcm_sha256": "40d331f10f1df6c02c3a762e77e039b6c3b665da45d1c3ba25d10a772b5e17b4"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3b72e191896dc41328c39ea7878b65af_studyquest-ukur-jisim-take-cuba-0-2-part-1.wav",
+          "start": 2.1,
+          "end": 3.485,
+          "pcm_sha256": "11ed45e4d137dd6344bd7680d6b4fd4edb2d2bfe4fd05debb0e0d9ebb03540cf"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e5ac990004e297c04a35d1ca2acbd781_studyquest-ukur-jisim-take-cuba-0-2-part-2.wav",
+          "start": 3.485,
+          "end": 4.8,
+          "pcm_sha256": "4a15dc3a2eeae732ad6d447e331f744bc44f395abd9a4bbf38859d4a818591e5"
+        }
+      ]
+    }
   },
   "cuba-0-4": {
     "input": "Tambah satu kiub lagi.\n\nTambah satu kiub.\n\nSudah seimbang.",
@@ -57,7 +103,30 @@
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d89a3b8fca1ded66810109dd7e165272_speech_e64b780f.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "26a09072d2cf95b3ec1671aba3f8be7927b165fe1f18bcfbc1157e72e71c097d",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3b902c9129bb74257b0002f06cad8d21_studyquest-ukur-jisim-take-cuba-0-4-part-0.wav",
+          "start": 0,
+          "end": 1.975,
+          "pcm_sha256": "99f512da0491c68c9874b50f262f401333a360c746f2e628d22570e2bd4ae7c8"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/120011faa3c4b5a50a86f52377854f24_studyquest-ukur-jisim-take-cuba-0-4-part-1.wav",
+          "start": 1.975,
+          "end": 3.505,
+          "pcm_sha256": "6a3ffafb2b46b92d0b61cb68b599de06bf836cf294ee14de914758afbb257842"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/76e799842b6f5cfebe5ecb9aade411ee_studyquest-ukur-jisim-take-cuba-0-4-part-2.wav",
+          "start": 3.505,
+          "end": 4.92,
+          "pcm_sha256": "faa12ff38db507c990750cb0bc6cc9989d24dce4102c12711d933824b26b4f91"
+        }
+      ]
+    }
   },
   "cuba-1-0": {
     "input": "Sentuh paket A untuk timbang.\n\nTimbang paket A.\n\nTimbang paket B.",
@@ -77,7 +146,30 @@
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b61b02affce3b5928a5a19071556e5d6_speech_9412b720.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "d9a262483224abc41924956c6b89c143a4f8803858b74ec8c3fd4d2712b4c2e9",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fba1b19545b38552c60bdadf88ae98b6_studyquest-ukur-jisim-take-cuba-1-0-part-0.wav",
+          "start": 0,
+          "end": 2.8,
+          "pcm_sha256": "322d23c157ca3499a60948848c2711fce7d86bb309a2644b0cf79161c6f0bd73"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b2eec27e1cf28819fe9ee97a88898fd1_studyquest-ukur-jisim-take-cuba-1-0-part-1.wav",
+          "start": 2.8,
+          "end": 4.875,
+          "pcm_sha256": "3af3aae9986f4a77e076762dbc884b445904900385ea06f508d277e87239760c"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/004ff7323284dbee27a779b147ec9747_studyquest-ukur-jisim-take-cuba-1-0-part-2.wav",
+          "start": 4.875,
+          "end": 6.64,
+          "pcm_sha256": "3978db1a2dbc105c5360f2ec481a39eaf7a2b3361e2ff8149ae75c9374429c09"
+        }
+      ]
+    }
   },
   "cuba-0-1": {
     "input": "Tambah satu kiub lagi.\n\nTambah satu kiub.\n\nSudah seimbang.",
@@ -97,7 +189,30 @@
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8cc853b100f9f5c640867cdd1b98f307_speech_baccf115.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "c9a6ac7a2dcd32e771573ce3d0451ec392ecb5ee8a2efd651147d866206acaef",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6b086e0d649217faf7f2ea32df15138e_studyquest-ukur-jisim-take-cuba-0-1-part-0.wav",
+          "start": 0,
+          "end": 1.945,
+          "pcm_sha256": "57bc49766332e4925b9c76a7cadd93f9460eeb8eef035457d481da91cb23dd36"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/43c5f8f6a6f9f0f3c5d7bff38ac764a5_studyquest-ukur-jisim-take-cuba-0-1-part-1.wav",
+          "start": 1.945,
+          "end": 3.96,
+          "pcm_sha256": "70b953ee3bde559022c5936235ea054d3e80bf61fc8ad8071d7c860bdd6ff3c7"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d88c3d706f8e4d39f854c0e28cdd1a3e_studyquest-ukur-jisim-take-cuba-0-1-part-2.wav",
+          "start": 3.96,
+          "end": 5.68,
+          "pcm_sha256": "1a271e440b5506d359ca6f553bfbc9429bd182693e5573f6737238660a19e3b7"
+        }
+      ]
+    }
   },
   "cuba-0-3": {
     "input": "Tambah satu kiub lagi.\n\nTambah satu kiub.\n\nSudah seimbang.",
@@ -117,7 +232,30 @@
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e2747bb270c1370ebdc9eaa0ac440221_speech_66aee108.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "1c4274a01edd3e0e2ce4ef290438e3bcad65f9af68317c133d26a544a6b78bf2",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/de16c1bb38c3d7ec8f9aafbd04fd6c7b_studyquest-ukur-jisim-take-cuba-0-3-part-0.wav",
+          "start": 0,
+          "end": 1.98,
+          "pcm_sha256": "f06cf9a98d8a39df8b05f93ad9c9e6c316cc45f3194acde05d2bb2427f08f3db"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d83b098e635751c160c54cde7e3b601e_studyquest-ukur-jisim-take-cuba-0-3-part-1.wav",
+          "start": 1.98,
+          "end": 3.62,
+          "pcm_sha256": "7af80939d15553d8ab494e5192df6481a3e77f50d3c97d2d7a56497aa89b305d"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/bb9192e5a1618b9c51fcd27bb4bbda78_studyquest-ukur-jisim-take-cuba-0-3-part-2.wav",
+          "start": 3.62,
+          "end": 5.16,
+          "pcm_sha256": "80aafda951367826e1e314a74f905ed4cf1f69c513110edbe8a63fee61fdd4f6"
+        }
+      ]
+    }
   },
   "cuba-0-5": {
     "input": "Adakah piring sudah seimbang?\n\nTambah satu kiub.\n\nSudah seimbang.",
@@ -137,7 +275,30 @@
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/001c962943233f152144b078f7541898_speech_01fc4159.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "f17dac7c6407f4760eff107b6bd7e92319a7e3595abeae379a336a92b9b452ad",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/17c2a46bd034c6387948b009a71f3937_studyquest-ukur-jisim-take-cuba-0-5-part-0.wav",
+          "start": 0,
+          "end": 2.71,
+          "pcm_sha256": "58a28a2fb6cd14005709c785c8841cc77b6dba9fc2ffaeab050764ada57ef276"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7a1c66829c95502a787d32cdb2074bda_studyquest-ukur-jisim-take-cuba-0-5-part-1.wav",
+          "start": 2.71,
+          "end": 4.845,
+          "pcm_sha256": "c43af8f934fcf0b9b10269e2c9f17e2df3fb3cdfcfa9b1a8ad28775e18e3eebe"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/12c2c8e96bc9576ac07fee31a663dd5d_studyquest-ukur-jisim-take-cuba-0-5-part-2.wav",
+          "start": 4.845,
+          "end": 6.48,
+          "pcm_sha256": "8c50e4e90e697be20f29e7a0e30f947983b6eb541631d3980620e37b138d1a45"
+        }
+      ]
+    }
   },
   "cuba-1-1": {
     "input": "Sentuh paket B untuk timbang.\n\nTimbang paket A.\n\nTimbang paket B.",
@@ -157,7 +318,30 @@
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d83af211a8790ddb874f5275153f47fc_speech_89bd19d7.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "4417f6f22ac4cfbfe05b734bc27dbfb1376cc9a35b54eba72053ee6759362af8",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/87262d6880b9880adcc3234cc5b45925_studyquest-ukur-jisim-take-cuba-1-1-part-0.wav",
+          "start": 0,
+          "end": 3.125,
+          "pcm_sha256": "faa877bb7ee922702b5070f60373b55ebf3d85ccdf0e8ad17f417c255ffa103a"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/bf1dbf6429bef5dc77fbe926467888e3_studyquest-ukur-jisim-take-cuba-1-1-part-1.wav",
+          "start": 3.125,
+          "end": 5.91,
+          "pcm_sha256": "7eed0bf51d71109f2cb2d44d12cd245a0825709b70922b66e4264e7e71876f3a"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1aa7e02303e4de110953206f1ea7d73d_studyquest-ukur-jisim-take-cuba-1-1-part-2.wav",
+          "start": 5.91,
+          "end": 8.08,
+          "pcm_sha256": "04f2d7aff3699d098fbec7e2a067e6b392b7c446ab5d339700db3a2b36b88c97"
+        }
+      ]
+    }
   },
   "cuba-1-2": {
     "input": "Pilih paket yang lebih ringan.\n\nPaket A.\n\nPaket B.",
@@ -177,7 +361,30 @@
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7c10b1d69d8d3920ad773bd950619c19_speech_3afabec7.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "7ef90149772e47ac2b9bfafcabed84b4494e3433c71cf607c14747831fe2e6f9",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/bfb8b29c47cabed8fc8a98c40009b093_studyquest-ukur-jisim-take-cuba-1-2-part-0.wav",
+          "start": 0,
+          "end": 2.48,
+          "pcm_sha256": "fc373bc0fc32d54b3e0fd913bf541bdd0cd22c402c3b73ba85174b60227256e5"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f0dc6b6b2128909d212d78e60cfc0091_studyquest-ukur-jisim-take-cuba-1-2-part-1.wav",
+          "start": 2.48,
+          "end": 4.35,
+          "pcm_sha256": "4a1decce133d989ab38e00b5d5e880d8dc26f12b34ec7be28d3f56eb60f48b87"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/04bbcfb7a9cd099eb1e7e36b3eb44077_studyquest-ukur-jisim-take-cuba-1-2-part-2.wav",
+          "start": 4.35,
+          "end": 6.04,
+          "pcm_sha256": "a219ff4f934026ba8a04fd807d4d2b051a33a296443b67b2bb72c152b304d648"
+        }
+      ]
+    }
   },
   "soalan-0": {
     "input": "Berapa kiub menyeimbangkan beg biru? Sentuh satu jawapan.\n\nempat kiub.\n\nlima kiub.\n\nenam kiub.",
@@ -201,7 +408,36 @@
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/14e89340ff0ca232b1028cea8f0a78f3_speech_0b4f9f29.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "eded64b88861b209ec92e3251c5f449937532dc127dac68348d071c3b652df3d",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/30448ffe0d00c327e83152bfee407e61_studyquest-ukur-jisim-take-soalan-0-part-0.wav",
+          "start": 0,
+          "end": 5.2,
+          "pcm_sha256": "b22e78a8f77b73be1a1a15e808cdb13c0dc9f8dc9aeee2ada4b29f976e60032f"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f587194d5fc9d8a38e8e8c7bc014e7ef_studyquest-ukur-jisim-take-soalan-0-part-1.wav",
+          "start": 5.2,
+          "end": 6.83,
+          "pcm_sha256": "b01ca7d552792eada5f4d525f4c8e42d0531ca1e817742e1a2d3c43be257cdc4"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/22c63bb9ee16fc41677de91bc94fa005_studyquest-ukur-jisim-take-soalan-0-part-2.wav",
+          "start": 6.83,
+          "end": 8.44,
+          "pcm_sha256": "7b6dc909307e5bd025f9094f1fc25d6d9c3bf9835c33fdefc8c7c3b6381a3dbc"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3e36f638bf9954f7b8d18ebd0651e28e_studyquest-ukur-jisim-take-soalan-0-part-3.wav",
+          "start": 8.44,
+          "end": 9.76,
+          "pcm_sha256": "c9ad255d1d7d67a6b6a3eeb9e5635211f5329ac1c59954285a85078697194279"
+        }
+      ]
+    }
   },
   "soalan-3": {
     "input": "Pemberat mana sesuai? Sentuh satu jawapan.\n\nKiub sama jisim.\n\nKiub berlainan jisim.\n\nBotol berlainan jisim.",
@@ -225,7 +461,36 @@
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/61ee7286b7c93da834508fe647776c6f_speech_d63036d9.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "7f2dc9e96942a1e29dc0d721e0e72c3fed4d29e6e2c0cf5ca87a693f96355ca3",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7c56cb2c779b36e02e528ce9491a5b6b_studyquest-ukur-jisim-take-soalan-3-part-0.wav",
+          "start": 0,
+          "end": 4.33,
+          "pcm_sha256": "8dcc34395425dbd639f4db51bea79aed20c492029b95082b5d15f898aee845fe"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8bbfc7e9c8d03aa178b86625175b5b92_studyquest-ukur-jisim-take-soalan-3-part-1.wav",
+          "start": 4.33,
+          "end": 6.45,
+          "pcm_sha256": "df13c83af8ccd2d3ca8aaccc524143a9aa426b75d6354dd24f0cac652c5d1c67"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a27c68a07b1fe82934e2c7777b3613c1_studyquest-ukur-jisim-take-soalan-3-part-2.wav",
+          "start": 6.45,
+          "end": 8.785,
+          "pcm_sha256": "e6c1fe4e3ed324c8e93815c78acabf923ea3a6359b6eecee84719bbcedac8c42"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/126ab4f535e135a1f114c1296af5afb0_studyquest-ukur-jisim-take-soalan-3-part-3.wav",
+          "start": 8.785,
+          "end": 11.08,
+          "pcm_sha256": "8045563eeb164b2243a4b3153a9da3307b627100cb281ba9839768216da0f708"
+        }
+      ]
+    }
   },
   "soalan-5": {
     "input": "Epal tiga kiub, pir empat kiub, oren lima kiub. Mana paling berat? Sentuh satu jawapan.\n\nPir.\n\nEpal.\n\nOren.",
@@ -249,7 +514,36 @@
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f5e1116f662dd540f62f85e698eca6a9_speech_b0360087.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "9945f507d3f625583ecce33b24dc2246cb4aad2dd28b9ea1f00208f802499a9f",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c6eeea26893b88b4f51f0dbb13b7bc72_studyquest-ukur-jisim-take-soalan-5-part-0.wav",
+          "start": 0,
+          "end": 8.575,
+          "pcm_sha256": "693fb3f4a74e9ad8545a1378ffde2b96f678eca0619d0b55438305761d3fb36a"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4491447f494fba27951e5b4f39ea243d_studyquest-ukur-jisim-take-soalan-5-part-1.wav",
+          "start": 8.575,
+          "end": 9.385,
+          "pcm_sha256": "28f5bdae5893a0dfa5bd26778487ae86b3fc47ce4688b5f09b8ad96a245219cc"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3a02f2458251309992a8d9727b9597ad_studyquest-ukur-jisim-take-soalan-5-part-2.wav",
+          "start": 9.385,
+          "end": 10.4,
+          "pcm_sha256": "06e66d158d1351dbe692eb31c348bd43980261bdf345e435eb4e31d6da3af779"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/90d6e90ee0ba0ec69181038b9084c0cb_studyquest-ukur-jisim-take-soalan-5-part-3.wav",
+          "start": 10.4,
+          "end": 11.36,
+          "pcm_sha256": "c77bef95150351278eccd820bad8d183edd5546238ae3eafc2fd1727f843b804"
+        }
+      ]
+    }
   },
   "soalan-1": {
     "input": "Kantung mana lebih ringan? Sentuh satu jawapan.\n\nKantung A.\n\nSama berat.\n\nKantung B.",
@@ -273,7 +567,36 @@
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/be34590f0c8e6892876b3f621547f211_speech_91f74e9f.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "a5a8c81fcef1de72d46740dcd9f89607a2ec39e9c86269aff5ce6e0fd313ce9d",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0ed557e64167b85957de446be390400a_studyquest-ukur-jisim-take-soalan-1-part-0.wav",
+          "start": 0,
+          "end": 4.24,
+          "pcm_sha256": "2b46392e45f26a2f9cba7d4e78db55303d93e89e32966167d13abb93c92c9115"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0407be3d3af98ca1f8c1014b7eec58fa_studyquest-ukur-jisim-take-soalan-1-part-1.wav",
+          "start": 4.24,
+          "end": 6.17,
+          "pcm_sha256": "f140e96020930e75407ec7b6a304c7d65e5c6a8404d599ef6aa0c712f875250e"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5cb220975127d0d72d444190b9cbcc1d_studyquest-ukur-jisim-take-soalan-1-part-2.wav",
+          "start": 6.17,
+          "end": 8.065,
+          "pcm_sha256": "5606646db64e7b5704e6ad1b4b88a4b567d6fd847c9c881b33a4bcd6e6e769d2"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1f7e70182b4c4905fab3300ff512f293_studyquest-ukur-jisim-take-soalan-1-part-3.wav",
+          "start": 8.065,
+          "end": 9.52,
+          "pcm_sha256": "ac768f1f9d32038d274895744ddaef546dc3070e977f181f8651f0ffcdf1bd38"
+        }
+      ]
+    }
   },
   "soalan-2": {
     "input": "Bilakah kamu berhenti menambah kiub? Sentuh satu jawapan.\n\nGambar A.\n\nGambar B.\n\nGambar C.",
@@ -297,7 +620,36 @@
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2d5516cd840aa3adc4d5410f7856b5e1_speech_f6053ef3.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "90ae63766866d13065d907d5efa1b0e3b515bade4459967ef9e1fea986a7e47b",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7fc56a2d5b2b0d356f9598e0089bdb8b_studyquest-ukur-jisim-take-soalan-2-part-0.wav",
+          "start": 0,
+          "end": 5.16,
+          "pcm_sha256": "23319b927a106d585ad4af62578818f513dff201e71a5767add17b20aa609496"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/469ddc10c004ed07710a6436490719d3_studyquest-ukur-jisim-take-soalan-2-part-1.wav",
+          "start": 5.16,
+          "end": 7.025,
+          "pcm_sha256": "73834076b51f8847e33c1d0257d373bf61cfce79308ec3a3b6431cd7a9b48eb4"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ebb525d6d1d11b9a3c2cd0676efbd26a_studyquest-ukur-jisim-take-soalan-2-part-2.wav",
+          "start": 7.025,
+          "end": 9.485,
+          "pcm_sha256": "dec69d92d8acab8295252c289f409879a23999e99bbc701916e5c97e2abc3a9a"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/942a344056fba47d4d0c31a5ad76b03a_studyquest-ukur-jisim-take-soalan-2-part-3.wav",
+          "start": 9.485,
+          "end": 11.4,
+          "pcm_sha256": "b5369a68a4a05d8d4fe09f274e88495d9b9792e4e60d411df03f46c186393722"
+        }
+      ]
+    }
   },
   "soalan-4": {
     "input": "Beg A dan B masing-masing seimbang dengan empat kiub sama jisim. Apakah yang betul? Sentuh satu jawapan.\n\nSama berat.\n\nA lebih berat.\n\nB lebih berat.",
@@ -321,7 +673,36 @@
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b5155dd34fc5b435008ab87f2223bc3e_speech_4a77cf4d.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "ac6efe42b023a8338ae920f3f5d0b00d2f6774fd58c789c4d7bd889e25ee0ccd",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a9d33e064af320f8f3a3646571b66f81_studyquest-ukur-jisim-take-soalan-4-part-0.wav",
+          "start": 0,
+          "end": 9.29,
+          "pcm_sha256": "e3869377abe4b84912d6ff6c223a7b5ee8c87f2aac5c311fd51cfc814088743c"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/612a68648d87861e6f96a88059c86dae_studyquest-ukur-jisim-take-soalan-4-part-1.wav",
+          "start": 9.29,
+          "end": 10.975,
+          "pcm_sha256": "8d09a81bd69997ae8237bfb1a9ba92fbd1bbfd9425d3e0fc2bd5f88ad48919a3"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/966f5c4ef2103840c8df004ce7b1d940_studyquest-ukur-jisim-take-soalan-4-part-2.wav",
+          "start": 10.975,
+          "end": 12.89,
+          "pcm_sha256": "1fba755f4e0d14b1b77248f443b5bbcf39afb81c0eebc9737875daf620477524"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5e92c39f5033f942c0b37c05ad07b27f_studyquest-ukur-jisim-take-soalan-4-part-3.wav",
+          "start": 12.89,
+          "end": 14.56,
+          "pcm_sha256": "51fd61625406e8a880aaf03ef06f945d28c9b5a75057cac9685fda6cede1d29d"
+        }
+      ]
+    }
   },
   "soalan-6": {
     "input": "Kiub A dan kiub B berlainan jisim. Boleh terus banding bilangan? Sentuh satu jawapan.\n\nBoleh, enam lebih berat.\n\nBelum, timbang dengan kiub sama jisim.\n\nBoleh, empat lebih berat.",
@@ -345,7 +726,36 @@
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6df4ce93a0615f451ed549f8dd5567df_speech_ae5fc667.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "7e28be213b47ffa93e0cd70bbe096dde90fa985f5362825c728e217fc616bd9e",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ba075c7520d96542d26dde42d8e65fe6_studyquest-ukur-jisim-take-soalan-6-part-0.wav",
+          "start": 0,
+          "end": 6.175,
+          "pcm_sha256": "da841c861a4d0bfac1b262e9711999acf0ea62ecc1be81747120911c8500594d"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0b0136f4905c52252f482e351b677fa9_studyquest-ukur-jisim-take-soalan-6-part-1.wav",
+          "start": 6.175,
+          "end": 8.74,
+          "pcm_sha256": "ec969c3561b5a1e979a247090c84fde8a2a7784f835d5cca4b074f8cb821e27f"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c55f15b362564ac400037ffa5e222aff_studyquest-ukur-jisim-take-soalan-6-part-2.wav",
+          "start": 8.74,
+          "end": 11.895,
+          "pcm_sha256": "525747003cce7817d9a1d7252238faf5c5ec9f74a8daf0678db482cebe21c593"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6ec419444fdd86be82924aebfa40fc02_studyquest-ukur-jisim-take-soalan-6-part-3.wav",
+          "start": 11.895,
+          "end": 14.2,
+          "pcm_sha256": "6418f08f91f1caa4615c52ee7a37a63c9f2537284db0e02c0077fa5d72b8a568"
+        }
+      ]
+    }
   },
   "soalan-8": {
     "input": "Paket A tujuh kiub dan B empat kiub sama jisim. Berapa kiub beza? Sentuh satu jawapan.\n\nempat kiub.\n\ndua kiub.\n\ntiga kiub.",
@@ -369,7 +779,36 @@
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f21f78ac9b8a8fc26660dc7ed6134652_speech_31dec458.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "ace6b4a6fe17b615cb6115d50816daacd4cef518166d78bbacd4b1bc010ecbbc",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/616cd96ae9fa49bd860081affd7fabb8_studyquest-ukur-jisim-take-soalan-8-part-0.wav",
+          "start": 0,
+          "end": 8.41,
+          "pcm_sha256": "9d6aecd16762a21d90d8f2f6172dc9d3ef26f435cae1d4114ba595ef6b9c8f66"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0fd66bc5db5f0a240804675db8864d3c_studyquest-ukur-jisim-take-soalan-8-part-1.wav",
+          "start": 8.41,
+          "end": 9.825,
+          "pcm_sha256": "042fac6159c5407bdcf252e07f24e0e1f1445b03252eaf3a0450b722cd210b48"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/11e5aee80924860c57b40cd50968b617_studyquest-ukur-jisim-take-soalan-8-part-2.wav",
+          "start": 9.825,
+          "end": 11.14,
+          "pcm_sha256": "d53a44c4fed4d4ba0a66ecfb6acf480f2c89f3c4861f7b5bfc9c6a1e5cae8932"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3b3194dc0faa84534ae05b3eaa181d47_studyquest-ukur-jisim-take-soalan-8-part-3.wav",
+          "start": 11.14,
+          "end": 12.4,
+          "pcm_sha256": "d1ef1f39d8c155452751f95df5d46e00f7d26f0c947e2c4e4e17d665022a2e49"
+        }
+      ]
+    }
   },
   "soalan-7": {
     "input": "Piring kantung turun apabila dua kiub ditimbang. Apa langkah seterusnya? Sentuh satu jawapan.\n\nTambah satu kiub.\n\nKeluarkan kiub.\n\nTolak piring kantung.",
@@ -393,7 +832,36 @@
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/19605eb574a0e2b346f76007139e62aa_speech_dc2378a1.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "79ddeea7d0de1475bc8258d4ca706576d76af487c6d59628fbbd1313fd01c92c",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0f9c30e18c04283a1b8acf7a8032caf8_studyquest-ukur-jisim-take-soalan-7-part-0.wav",
+          "start": 0,
+          "end": 7.535,
+          "pcm_sha256": "a603b912cd82884345856d7c0ae71e836444d7dc08dd8ef976ac2bfb85eddaff"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0f78db25c3dd8621a31f844a53ab8ee3_studyquest-ukur-jisim-take-soalan-7-part-1.wav",
+          "start": 7.535,
+          "end": 9.29,
+          "pcm_sha256": "29b5939c165834e16bf1690b61523601384f31226a75a1880def77b5a047256d"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/94aa58bbe0e92de5593f9690a837341a_studyquest-ukur-jisim-take-soalan-7-part-2.wav",
+          "start": 9.29,
+          "end": 10.925,
+          "pcm_sha256": "1ac3b0c85ad21f8187c1b330315b9d71049a5378090c9301adf9974bcb2a3e15"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7e83545dc1a3d9f617c6fad6bfe66761_studyquest-ukur-jisim-take-soalan-7-part-3.wav",
+          "start": 10.925,
+          "end": 12.88,
+          "pcm_sha256": "b9821d9d414fa9d685c81b2418d7538c939ed3382ae218ac0022ceb08071065e"
+        }
+      ]
+    }
   },
   "soalan-9": {
     "input": "Suku mahu paket seberat enam kiub. Pilih mana? Sentuh satu jawapan.\n\nA, lima kiub.\n\nB, enam kiub.\n\nC, tujuh kiub.",
@@ -417,6 +885,35 @@
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/96bae1d9352aa034def26470d9b6bda5_speech_48c8da42.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "a2e1ca03c65b671d94d427254fb1b8b5e2755e043b0aa7933fc41d5c901ee940",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c4d9e28e57f18444c2bb1e2833a65723_studyquest-ukur-jisim-take-soalan-9-part-0.wav",
+          "start": 0,
+          "end": 6.035,
+          "pcm_sha256": "5b0943f2ba580eeed443eed057d024737c301ac519b6771735e7f2309f48e6c3"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e1de22f2c7302c18878bdf6439da02b1_studyquest-ukur-jisim-take-soalan-9-part-1.wav",
+          "start": 6.035,
+          "end": 8.035,
+          "pcm_sha256": "d9b17074b1df19658b81af64ae0a7a01e02d4f01e0eea229063ca95a3c6367a2"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e015828e73e0fd95c05e180a02ecd188_studyquest-ukur-jisim-take-soalan-9-part-2.wav",
+          "start": 8.035,
+          "end": 10.19,
+          "pcm_sha256": "e302ee2aed79df75297642292df626e7d9c9284a07117d14d2ba84141aaa301a"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2a5a44fd8a3a8677d6e14cc21b1906d7_studyquest-ukur-jisim-take-soalan-9-part-3.wav",
+          "start": 10.19,
+          "end": 12.4,
+          "pcm_sha256": "eb135d6e2b734c0eedaa8de87db1e30400132a6420ce1143ee968ff5f2e97d4d"
+        }
+      ]
+    }
   }
 }
