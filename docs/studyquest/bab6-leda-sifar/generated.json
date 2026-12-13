@@ -1000,5 +1000,53 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5a9125549feebec38c53f8365907c0eb_speech_d228bb95.audio",
     "model": "gemini_2_5_flash_tts",
     "voice": "Leda"
+  },
+  "Syabas! Piring mangga lebih tinggi. Mangga lebih ringan daripada betik. Sebab itu kita pilih mangga untuk bakul kecil. Terima kasih kerana membantu Suku!": {
+    "text": "Syabas! Piring mangga lebih tinggi. Mangga lebih ringan daripada betik. Sebab itu kita pilih mangga untuk bakul kecil. Terima kasih kerana membantu Suku!",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/df1418299834a2b2e92c0361ae11238f_speech_7cf26023.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Hai, apa khabar? Dah sedia untuk mulakan pengembaraan hari ini? Aina membawa betik. Adam membawa mangga. Suku perlukan buah yang lebih ringan untuk bakul kecil. Lihat penimbang. Cari buah yang lebih ringan untuk bakul kecil. Tekan Mulakan Pengembaraan.": {
+    "text": "Hai, apa khabar? Dah sedia untuk mulakan pengembaraan hari ini? Aina membawa betik. Adam membawa mangga. Suku perlukan buah yang lebih ringan untuk bakul kecil. Lihat penimbang. Cari buah yang lebih ringan untuk bakul kecil. Tekan Mulakan Pengembaraan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3e7da972d04506968cfd9ec298d6ac07_speech_cad8c99a.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Lihat dua kotak yang sama saiz. Kotak berisi buku terasa berat. Kotak kosong terasa ringan. Kotak berisi buku lebih berat kerana ada buku. Tekan Lihat contoh seterusnya.": {
+    "text": "Lihat dua kotak yang sama saiz. Kotak berisi buku terasa berat. Kotak kosong terasa ringan. Kotak berisi buku lebih berat kerana ada buku. Tekan Lihat contoh seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ce7cb43bec71adfbcdc1e1cfcf17be75_speech_af4702a9.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Lihat dua piring kosong. Kedua-duanya sama tinggi. Penimbang berada dalam keadaan seimbang. Tekan Lihat contoh seterusnya.": {
+    "text": "Lihat dua piring kosong. Kedua-duanya sama tinggi. Penimbang berada dalam keadaan seimbang. Tekan Lihat contoh seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f4cdd8b064faec06bb1db8d11d750729_speech_a89e4c8c.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Lihat dua beg di atas penimbang. Kedua-dua piring sama tinggi. Dua beg ini sama berat. Tekan Pergi ke Cuba.": {
+    "text": "Lihat dua beg di atas penimbang. Kedua-dua piring sama tinggi. Dua beg ini sama berat. Tekan Pergi ke Cuba.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e164b2017df2d1436a61a907f2b529b5_speech_8a260cdd.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Satu buah pada setiap piring. Piring betik lebih rendah. Betik lebih berat. Piring mangga lebih tinggi. Mangga lebih ringan. Kedua-dua buah tidak sama berat. Tekan Lihat contoh seterusnya.": {
+    "text": "Satu buah pada setiap piring. Piring betik lebih rendah. Betik lebih berat. Piring mangga lebih tinggi. Mangga lebih ringan. Kedua-dua buah tidak sama berat. Tekan Lihat contoh seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/126e9ac1a022beb1e8e7de39c72b5821_speech_7a5ab00e.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Sentuh betik untuk letak di piring kiri.": {
+    "text": "Sentuh betik untuk letak di piring kiri.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b2a68986da3ea816d0a3ab4ebe1358d7_speech_ed84f415.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Cari betik untuk piring kiri.": {
+    "text": "Cari betik untuk piring kiri.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/cacb52d76535fb22acc508bf9ac9c19e_speech_b69b86a6.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
   }
 }
