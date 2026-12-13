@@ -248,5 +248,80 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6c3ec1e52897f99f3b953b675e879f05_speech_fb766a1c.audio",
     "model": "gemini_2_5_flash_tts",
     "voice": "Leda"
+  },
+  "soalan-9": {
+    "prefix": "soalan-9",
+    "parts": [
+      {
+        "slot": "soalan-9-stem",
+        "text": "Lihat jadual. Bilakah kita tanam benih? Isnin: Baca buku. Selasa: Lukis. Rabu: Tanam benih. Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-9-pilihan-0",
+        "text": "Selasa."
+      },
+      {
+        "slot": "soalan-9-pilihan-1",
+        "text": "Rabu."
+      },
+      {
+        "slot": "soalan-9-pilihan-2",
+        "text": "Isnin."
+      }
+    ],
+    "input": "Lihat jadual. Bilakah kita tanam benih? Isnin: Baca buku. Selasa: Lukis. Rabu: Tanam benih. Sentuh satu jawapan.\n\nSelasa.\n\nRabu.\n\nIsnin.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3da171729d188e61e8ff6dae5db2870a_speech_e92b71c7.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "cuba-2": {
+    "prefix": "cuba-2",
+    "parts": [
+      {
+        "slot": "cuba-2-stem",
+        "text": "Sentuh bulan selepas Ogos. Sentuh satu jawapan."
+      },
+      {
+        "slot": "cuba-2-pilihan-0",
+        "text": "Oktober."
+      },
+      {
+        "slot": "cuba-2-pilihan-1",
+        "text": "September."
+      },
+      {
+        "slot": "cuba-2-pilihan-2",
+        "text": "Julai."
+      }
+    ],
+    "input": "Sentuh bulan selepas Ogos. Sentuh satu jawapan.\n\nOktober.\n\nSeptember.\n\nJulai.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/99fa8a2d0ec16aff0012201666b5ebc7_speech_308f2ab7.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "cuba-3": {
+    "prefix": "cuba-3",
+    "parts": [
+      {
+        "slot": "cuba-3-stem",
+        "text": "Lihat jadual. Hari apa kita melukis? Isnin: Baca buku. Selasa: Lukis. Rabu: Tanam benih. Sentuh satu jawapan."
+      },
+      {
+        "slot": "cuba-3-pilihan-0",
+        "text": "Rabu."
+      },
+      {
+        "slot": "cuba-3-pilihan-1",
+        "text": "Isnin."
+      },
+      {
+        "slot": "cuba-3-pilihan-2",
+        "text": "Selasa."
+      }
+    ],
+    "input": "Lihat jadual. Hari apa kita melukis? Isnin: Baca buku. Selasa: Lukis. Rabu: Tanam benih. Sentuh satu jawapan.\n\nRabu.\n\nIsnin.\n\nSelasa.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/23711ca61fed56f84d18f22e9892989e_speech_10aa4b46.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
   }
 }
