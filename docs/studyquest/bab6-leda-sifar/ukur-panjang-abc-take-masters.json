@@ -290,5 +290,101 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/68bff962d8d7ffcb9120e8d1abdb840e_speech_3b818dc0.audio",
     "model": "gemini_2_5_flash_tts",
     "voice": "Leda"
+  },
+  "soalan-8": {
+    "input": "Tali A lapan blok, tali B enam blok. Berapa blok beza? Sentuh satu jawapan.\n\ndua blok.\n\ntiga blok.\n\nsatu blok.",
+    "parts": [
+      {
+        "slot": "soalan-8-stem",
+        "text": "Tali A lapan blok, tali B enam blok. Berapa blok beza? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-8-pilihan-0",
+        "text": "dua blok."
+      },
+      {
+        "slot": "soalan-8-pilihan-1",
+        "text": "tiga blok."
+      },
+      {
+        "slot": "soalan-8-pilihan-2",
+        "text": "satu blok."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d4ecd5ae8c92e27101436b9b036c5d2b_speech_f3b10d0c.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "soalan-6": {
+    "input": "Bolehkah terus banding lima klip kecil dengan empat klip besar? Sentuh satu jawapan.\n\nYa, lima lebih besar.\n\nBelum, ukur dengan klip sama saiz.\n\nYa, saiz tidak penting.",
+    "parts": [
+      {
+        "slot": "soalan-6-stem",
+        "text": "Bolehkah terus banding lima klip kecil dengan empat klip besar? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-6-pilihan-0",
+        "text": "Ya, lima lebih besar."
+      },
+      {
+        "slot": "soalan-6-pilihan-1",
+        "text": "Belum, ukur dengan klip sama saiz."
+      },
+      {
+        "slot": "soalan-6-pilihan-2",
+        "text": "Ya, saiz tidak penting."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/106f6e8af08c04d107e80c1de560916f_speech_8f0481dd.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "soalan-7": {
+    "input": "Ada ruang di antara klip. Apa kamu buat? Sentuh satu jawapan.\n\nTindih klip.\n\nTambah ruang.\n\nRapatkan klip.",
+    "parts": [
+      {
+        "slot": "soalan-7-stem",
+        "text": "Ada ruang di antara klip. Apa kamu buat? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-7-pilihan-0",
+        "text": "Tindih klip."
+      },
+      {
+        "slot": "soalan-7-pilihan-1",
+        "text": "Tambah ruang."
+      },
+      {
+        "slot": "soalan-7-pilihan-2",
+        "text": "Rapatkan klip."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2de935ea26be58cfb1167fe4e0980890_speech_cbd6f8fa.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "soalan-9": {
+    "input": "Jarak jambatan lima batang aiskrim. Jalur mana tepat? Sentuh satu jawapan.\n\nA, empat batang.\n\nB, lima batang.\n\nC, enam batang.",
+    "parts": [
+      {
+        "slot": "soalan-9-stem",
+        "text": "Jarak jambatan lima batang aiskrim. Jalur mana tepat? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-9-pilihan-0",
+        "text": "A, empat batang."
+      },
+      {
+        "slot": "soalan-9-pilihan-1",
+        "text": "B, lima batang."
+      },
+      {
+        "slot": "soalan-9-pilihan-2",
+        "text": "C, enam batang."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/16dde7ea06bae0bfd19427c3096589be_speech_dc1f9f30.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
   }
 }
