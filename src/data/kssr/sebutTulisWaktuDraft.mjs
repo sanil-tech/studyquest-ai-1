@@ -1,4 +1,5 @@
 import {SEBUT_WAKTU_LEDA_CLIPS} from "./sebutTulisWaktuLedaClips.mjs";
+import {SEBUT_WAKTU_COMPLETION} from "../../../base44/shared/kenaliWaktuProgress.mjs";
 import {JAM_GREETING,JAM_STORY_ART} from "./kenaliJamDraft.mjs";
 export const READ_TIME="sebut-dan-tulis-waktu";
 export const READ_STORY="Suku ada tiga kad waktu di pondok. Kad itu masih kosong.";
@@ -84,7 +85,7 @@ export const SEBUT_WAKTU_DRAFT={
  id:"kssr-m1-t5-sebut-dan-tulis-waktu",topicNumber:5,topic:"Masa dan Waktu",subtopic:"Sebut dan Tulis Waktu",
  skCode:"5.2",skTitle:"Muka Jam",spCode:"5.2.3",spTitle:"Menyebut dan menulis waktu.",title:"Sebut dan Tulis Waktu",tpLevel:"TP2",
  story:{imageUrl:JAM_STORY_ART.opening.url,text:READ_STORY,dialogue:JAM_GREETING,helpContinuation:READ_MISSION,
- sukuJourney:{kind:READ_TIME,format:"studio-suku-v1",storyArt:JAM_STORY_ART,explore:READ_DEMOS,clips:READ_CLIPS,scripts:READ_SCRIPTS,reference:"Buku Teks Matematik Tahun 1 SK Jilid 2, m.s. 35–36"}},
+ sukuJourney:{kind:READ_TIME,format:"studio-suku-v1",completionMode:SEBUT_WAKTU_COMPLETION,storyArt:JAM_STORY_ART,explore:READ_DEMOS,clips:READ_CLIPS,scripts:READ_SCRIPTS,reference:"Buku Teks Matematik Tahun 1 SK Jilid 2, m.s. 35–36"}},
  iCanStatement:"Saya boleh menyebut dan menulis waktu pada jam.",
  cpa:{concrete:{title:"Jam mainan di pondok",explanation:"Gerakkan dua jarum ikut waktu yang disebut."},pictorial:{title:"Baca dua jarum",explanation:"Lihat jarum panjang dahulu. Kemudian lihat jarum pendek."},abstract:{title:"Kad waktu",explanation:"Sebut pukul empat setengah. Tulis pukul 4 setengah."}},
  workedExample:{problem:"Bagaimana membaca pukul empat setengah?",steps:["Jarum panjang menunjuk nombor 6.","Jarum pendek di tengah antara 4 dengan 5.","Sebut pukul empat setengah. Tulis pukul 4 setengah."],commonMistake:"Baca pukul 5 setengah kerana jarum menghala ke 5.",correctReasoning:"Jarum pendek sudah melepasi 4 tetapi belum sampai 5."},

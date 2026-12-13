@@ -683,7 +683,8 @@ function LessonPageContent() {
             enableVisualDiagnostics={isPreviewMode}
             onJourneyMap={backToMissionMap}
             studioRewardActions={rewardActions(
-              v2LessonData.blocks?.some(b=>b.block_type==="STORY_HOOK"&&b.content?.suku_journey?.kind==="kenali-jam-dan-masa")?
+              v2LessonData.blocks?.some(b=>b.block_type==="STORY_HOOK"&&b.content?.suku_journey?.kind==="sebut-dan-tulis-waktu")?
+                "completeSebutWaktuPractice":v2LessonData.blocks?.some(b=>b.block_type==="STORY_HOOK"&&b.content?.suku_journey?.kind==="kenali-jam-dan-masa")?
                 "completeKenaliJamPractice":"completeKenaliWaktuPractice",v2LessonData.lesson_version_id)}
           onLessonComplete={async (result) => {
             if (isPublishedKenaliSifar && result?.activityType === "lesson_reinforcement") {

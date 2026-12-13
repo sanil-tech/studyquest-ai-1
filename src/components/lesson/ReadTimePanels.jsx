@@ -6,9 +6,22 @@ import {WANG_BUTTON,WANG_PRIMARY} from "@/components/wang/wangButtons.mjs";
 import useKenaliWaktuCue from "./useKenaliWaktuCue";
 import SpokenChoiceButtons from "./SpokenChoiceButtons";
 import {spokenChoicePlan} from "@/lib/spokenChoicePlan.mjs";
-import {JamClock} from "./KenaliJamPanels";
+import {JamClock,JamStoryFrame} from "./KenaliJamPanels";
 const title="text-xl font-black text-emerald-950";
 const rate=.88;
+export function ReadStoryFrame({ending=false,art,onArtReady}){
+ const times=[{hour:6,minute:0},{hour:7,minute:15},{hour:9,minute:30}];
+ return <div className="space-y-3">
+  <JamStoryFrame ending={ending} reading={ending?times[2]:{hour:2,minute:0}} art={art} onArtReady={onArtReady}
+   caption={ending?"Kad waktu di pondok sudah siap.":"Suku sediakan tiga kad waktu di pondok."}/>
+  <ul aria-label={ending?"Tiga kad waktu yang siap":"Tiga kad waktu kosong"} className="mx-auto grid max-w-lg grid-cols-3 gap-2">
+   {times.map((time,i)=><li key={i} className="flex min-w-0 flex-col items-center gap-1 rounded-xl border border-amber-200 bg-amber-50 px-1.5 py-2 font-bold text-emerald-950">
+    <span className="text-xs">Kad {i+1}</span>
+    {ending?<span className="text-sm">{writeTime(time)}</span>:<span className="h-4 w-3/4 border-b-2 border-dashed border-amber-700" aria-label="Kosong"/>}
+   </li>)}
+  </ul>
+ </div>;
+}
 function ActionHint({icon:Icon,children}){
  return <p className="mx-auto flex max-w-md items-center justify-center gap-2 rounded-xl bg-emerald-50 px-4 py-3 text-base font-semibold text-emerald-950"><Icon size={20} className="shrink-0" aria-hidden="true"/><span>{children}</span></p>;
 }

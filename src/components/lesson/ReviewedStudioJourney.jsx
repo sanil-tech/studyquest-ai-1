@@ -1,5 +1,5 @@
 import {READ_TIME,READ_STORY,READ_MISSION,READ_BONUS,READ_RETRY} from "@/data/kssr/sebutTulisWaktuDraft.mjs";
-import {ReadExplore,ReadPractice,ReadMemory} from "./ReadTimePanels";
+import {ReadExplore,ReadPractice,ReadMemory,ReadStoryFrame} from "./ReadTimePanels";
 import SpokenChoiceButtons from "./SpokenChoiceButtons";
 import {spokenChoicePlan} from "@/lib/spokenChoicePlan.mjs";
 import React,{useEffect,useRef,useState} from "react";
@@ -8,7 +8,7 @@ import cheerClip from "@/assets/audio/kenali-sifar-kids-yeah.mp3";
 import MissionEndReward from "./MissionEndReward";
 import SubtopicRewardNotice from "./SubtopicRewardNotice";
 import {previewMissionAward} from "@/lib/missionClosingFlow.mjs";
-import {KENALI_WAKTU_COMPLETION,KENALI_JAM_COMPLETION} from "../../../base44/shared/kenaliWaktuProgress.mjs";
+import {KENALI_WAKTU_COMPLETION,KENALI_JAM_COMPLETION,SEBUT_WAKTU_COMPLETION} from "../../../base44/shared/kenaliWaktuProgress.mjs";
 import sukuPortrait from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
 import {KENALI_WAKTU_GREETING,KENALI_WAKTU_STORY,KENALI_WAKTU_MISSION,KENALI_WAKTU_OPENING_CLIP,KENALI_WAKTU_NOON_TEXT,KENALI_WAKTU_NOON_CLIP} from "@/lib/kenaliWaktuOpening.mjs";
 import {KW_AUDIT_CLIPS,KW_DAY_TEXT,KW_NIGHT_COMPARE,KW_NIGHT_TEXT,KW_MIDNIGHT_TEXT,KW_ORAL_IMAGE,KW_ORAL_ALT,KW_ORAL_PROMPT,KW_ORAL_RESPONSE,KW_ORAL_CLUE,KW_COMPARE_ART,KW_BONUS_INTRO,KW_ROUTINE_INTRO,kwRoutineNarration,KW_ROUTINE_QUESTIONS,KW_ROUTINE_CLIPS,kwNarrationRate} from "@/lib/kenaliWaktuAudit.mjs";
@@ -33,7 +33,7 @@ export default function ReviewedStudioJourney({lesson,onFinish,rewardActions,onM
  const jam=media.kind===JAM_MISSION;
  const readTime=media.kind===READ_TIME;
  const clockLesson=jam||readTime;
- const verified=media.completionMode===(jam?KENALI_JAM_COMPLETION:KENALI_WAKTU_COMPLETION)||(clockLesson&&preview);
+ const verified=media.completionMode===(readTime?SEBUT_WAKTU_COMPLETION:jam?KENALI_JAM_COMPLETION:KENALI_WAKTU_COMPLETION)||(clockLesson&&preview);
  const recap=parts.KEY_TAKEAWAY.flashcards, wrap=parts.MISSION_COMPLETE;
  const {core,bonus}=splitReviewedQuiz(parts.KNOWLEDGE_CHECK.questions);
  const [voice,setVoice]=useState(true),[trail,setTrail]=useState({stop:0,furthest:0,done:false}),[look,setLook]=useState(-1),[seen,setSeen]=useState([]);
@@ -112,7 +112,7 @@ export default function ReviewedStudioJourney({lesson,onFinish,rewardActions,onM
    }
    if(!saved.current){
     if(verified){
-     const reward=preview?previewMissionAward("kenali-waktu"):await rewardActions?.onCoreComplete?.(core.map(e=>correctAnswers.current[e.index]));
+     const reward=preview?previewMissionAward(readTime?READ_TIME:"kenali-waktu"):await rewardActions?.onCoreComplete?.(core.map(e=>correctAnswers.current[e.index]));
      if(!reward)throw Error("Kemajuan belum disahkan.");
      setCoreReward(reward);
     }else await onFinish?.({score:Math.round(firstTry/core.length*100),completedCount:8,totalBlocks:8,totalXp:0,totalCoins:0});
@@ -123,7 +123,7 @@ export default function ReviewedStudioJourney({lesson,onFinish,rewardActions,onM
   finally{busy.current=false;setSaving(false);}
  }
  function reveal(){if(!shown)setRemembered(a=>[...new Set([...a,memory])]);setShown(x=>!x);}
- if(readTime&&!preview)return <p role="status">Sebut dan Tulis Waktu belum tersedia untuk murid.</p>;
+ if(readTime&&!preview&&(!verified||!rewardActions?.onCoreComplete))return <p role="status">Sebut dan Tulis Waktu belum tersedia untuk murid.</p>;
  if(jam&&!preview&&(!verified||!rewardActions))return <p role="status">Kenali Jam dan Masa belum tersedia untuk murid.</p>;
  return <WangVoice.Provider value={{enabled:voice,mission:"studio",clips:{}}}>
   <section className="mx-auto max-w-2xl space-y-4" aria-label="Pengembaraan Suku">
@@ -134,7 +134,7 @@ export default function ReviewedStudioJourney({lesson,onFinish,rewardActions,onM
   {cueKey&&<WangNarration key={cueKey} slot={clip} clipUrl={narrationUrl} playbackRate={clockLesson ? JAM_NARRATION_RATE : kwNarrationRate(clip)} onStatus={narrationStatus} waitForArt={clip==="closing"||clip==="cerita-gambar"}/>}
   {page==="bonus-intro"?<><h3 className={title}>Latihan Bonus</h3><p>{readTime?READ_BONUS:jam?JAM_BONUS_INTRO:KW_BONUS_INTRO}</p><button className={WANG_PRIMARY} data-suku-next={cue} onClick={()=>resetQuiz("bonus")}>Mula Bonus</button></>:
    page==="bonus-done"?<><h3 className={title}>{jam?JAM_AUDIO_SCRIPTS["bonus-done"]:"Syabas! Bonus selesai."}</h3>{verified&&bonusReward&&<SubtopicRewardNotice reward={bonusReward}/>}<button className={WANG_PRIMARY} data-suku-next={cue} onClick={()=>{setCoreReward(null);setPage("core")}}>Kembali ke Misi Berjaya</button></>:
-   trail.done&&page==="core"?<><h3 className={title}>Misi Berjaya!</h3>{readTime?<JamStoryFrame ending reading={{hour:8,minute:30}} caption="Syabas! Kad waktu di pondok sudah siap." art={media.storyArt} onArtReady={()=>setClosingArtReady(true)}/>:jam?<JamStoryFrame ending art={media.storyArt} onArtReady={()=>setClosingArtReady(true)}/>:<img data-story-panel src={media.closingArt} onLoad={()=>setClosingArtReady(true)} onError={()=>setClosingArtReady(true)} alt="Suku melihat kad jadual yang sudah tersusun" className="mx-auto w-full rounded-xl"/>}<p>{wrap.celebration_message}</p>
+   trail.done&&page==="core"?<><h3 className={title}>Misi Berjaya!</h3>{readTime?<ReadStoryFrame ending art={media.storyArt} onArtReady={()=>setClosingArtReady(true)}/>:jam?<JamStoryFrame ending art={media.storyArt} onArtReady={()=>setClosingArtReady(true)}/>:<img data-story-panel src={media.closingArt} onLoad={()=>setClosingArtReady(true)} onError={()=>setClosingArtReady(true)} alt="Suku melihat kad jadual yang sudah tersusun" className="mx-auto w-full rounded-xl"/>}<p>{wrap.celebration_message}</p>
     {verified&&coreReward&&<MissionEndReward reward={coreReward} preview={preview} artReady={closingArtReady}
      hasClip={Boolean(narrationUrl)} voiceEnabled={voice} voiceStatus={closingStatus} sound={false}
      onMap={!preview?onMap:undefined} onBonus={()=>resetQuiz("bonus-intro")}/>}
@@ -143,7 +143,7 @@ export default function ReviewedStudioJourney({lesson,onFinish,rewardActions,onM
    phase===0?<><div className="flex items-center gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-left sm:p-4" data-suku-greeting>
      <img src={sukuPortrait} width="56" height="56" alt="" className="size-12 shrink-0 rounded-full object-cover sm:size-14"/>
      <div><p className="text-sm font-bold text-emerald-800">Suku Penyu</p><p className="text-base font-semibold text-emerald-950 sm:text-lg">{clockLesson?JAM_GREETING:KENALI_WAKTU_GREETING}</p></div>
-    </div><h3 className={title}>{readTime?"Misi: Kad waktu Suku":jam?"Misi: Jam mainan Suku":"Misi: Susun jadual Suku"}</h3>{readTime?<JamStoryFrame reading={{hour:2,minute:0}} caption="Suku menunjukkan jam mainannya di pondok." art={media.storyArt}/>:jam?<JamStoryFrame art={media.storyArt}/>:<img data-story-panel src={story.image_url} alt="Suku memandang empat kad jadual yang bercampur di pasir" className="mx-auto w-full rounded-xl"/>}
+    </div><h3 className={title}>{readTime?"Misi: Kad waktu Suku":jam?"Misi: Jam mainan Suku":"Misi: Susun jadual Suku"}</h3>{readTime?<ReadStoryFrame art={media.storyArt}/>:jam?<JamStoryFrame art={media.storyArt}/>:<img data-story-panel src={story.image_url} alt="Suku memandang empat kad jadual yang bercampur di pasir" className="mx-auto w-full rounded-xl"/>}
     <p>{readTime?READ_STORY:jam?JAM_STORY:KENALI_WAKTU_STORY}</p><p>{readTime?READ_MISSION:jam?JAM_MISSION_PROMPT:KENALI_WAKTU_MISSION}</p>
     <button className={WANG_PRIMARY} data-suku-next={cue} onClick={go}>Mulakan Pengembaraan</button></>:
    readTime&&phase===1?<ReadExplore key={look} index={Math.max(0,look)} clips={media.clips}
