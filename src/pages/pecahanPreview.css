@@ -138,3 +138,10 @@
 @media(prefers-reduced-motion:no-preference){
  .fp-lorek[data-fp-touch-cue="ready"] .fp-figure{animation:sq-next-glow 1.25s ease-in-out 3}
 }
+
+/* Suku is reading this option. Intentionally distinct from answer feedback. */
+.fp-options button[data-pecahan-spoken="true"] {
+ outline: 3px solid #8e5500;
+ outline-offset: 2px;
+ background-color: #fff2c5;
+}

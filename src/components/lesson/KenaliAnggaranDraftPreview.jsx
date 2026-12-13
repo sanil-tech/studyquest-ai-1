@@ -1,3 +1,4 @@
+import {useReviewedChoices} from "@/components/lesson/useNumberSpokenChoices";
 import {useReviewNumberProgress} from "@/lib/reviewNumberProgress";
 import ReviewNarration,{ReviewNarrationSwitch,useReviewAnswerAudio} from "@/components/lesson/ReviewNarration";
 import SukuMissionSuccess from "@/components/lesson/SukuMissionSuccess";
@@ -80,8 +81,9 @@ function KitKrafFinal({onComplete}) {
   const [guess, setGuess]=useState(null);
   const [counted, setCounted]=useState(false);
   const reasonable=guess===ANGGARAN_FINAL.suggested;
+  const spoken=useReviewedChoices("estimate",!counted&&guess===null?"final-ask":null,ANGGARAN_FINAL.prompt,ANGGARAN_FINAL.options.map(n=>"Lebih kurang "+n));
   return <section className={panel} aria-labelledby="kit-kraf-final">
-    <ReviewNarration slot={counted?"final-count":reasonable?"final-feedback":guess!==null?"final-hint":"final-ask"}/>
+    <ReviewNarration onClock={spoken.onClock} slot={counted?"final-count":reasonable?"final-feedback":guess!==null?"final-hint":"final-ask"}/>
     <div className="text-center">
       <p className="text-sm font-bold text-emerald-900">Misi terakhir</p>
       <h2 id="kit-kraf-final" className="text-xl font-extrabold">Isi kit kraf</h2>
@@ -93,7 +95,7 @@ function KitKrafFinal({onComplete}) {
       <AnggaranJars anchors={ANGGARAN_STORY.anchorCounts} actual={ANGGARAN_STORY.target}/>
     </>}
     {!counted&&<div className="sq-choice-row" role="group" aria-label="Pilih anggaran">
-      {ANGGARAN_FINAL.options.map(n=><button type="button" key={n} className={secondary}
+      {ANGGARAN_FINAL.options.map((n,i)=><button data-suku-option-speaking={spoken.talking===i?"true":undefined} type="button" key={n} className={secondary}
         disabled={reasonable} aria-pressed={guess===n} onClick={()=>setGuess(n)}>Lebih kurang {n}</button>)}
     </div>}
     <p role="status" className="rounded-xl bg-emerald-50 px-3 py-2 font-semibold" hidden={guess===null}>
@@ -116,6 +118,7 @@ export default function KenaliAnggaranDraftPreview({onMap,student=false}){
   const phase=stage<2?0:stage===2?1:stage===3?2:stage===4?3:4;
   useEffect(()=>{if(stage>0)focus.current?.focus()},[stage,step,card,index]);
   const q=ANGGARAN_QUESTIONS[index];
+  const quizSpoken=useReviewedChoices("estimate",stage===5&&choice===null?q.id+"-ask":null,q.stem,q.choices);
   const flash=ANGGARAN_FLASH[card];
   const correct=choice===q.correct;
   const voice=useReviewAnswerAudio();
@@ -131,7 +134,7 @@ export default function KenaliAnggaranDraftPreview({onMap,student=false}){
       <p ref={focus} tabIndex={-1} className="sr-only">Peringkat {phase+1} daripada 5</p>
     </header>
     <SukuTrail stage={phase} furthest={phase} complete={finalDone}/>
-    <ReviewNarrationSwitch/><ReviewNarration waiting={stage===5&&voice.waiting} slot={stage<0?"greeting":stage===0?"mission":stage===2?ANGGARAN_STEPS[step].id:stage===3?(revealed?"practiceReveal":mark?"practice-"+mark:null):stage===4?flash.id+(revealed?"-back":"-front"):stage===5?q.id+(choice===null?"-ask":correct?"-feedback":"-hint"):null}/>
+    <ReviewNarrationSwitch/><ReviewNarration onClock={quizSpoken.onClock} waiting={stage===5&&voice.waiting} slot={stage<0?"greeting":stage===0?"mission":stage===2?ANGGARAN_STEPS[step].id:stage===3?(revealed?"practiceReveal":mark?"practice-"+mark:null):stage===4?flash.id+(revealed?"-back":"-front"):stage===5?q.id+(choice===null?"-ask":correct?"-feedback":"-hint"):null}/>
     {stage<0&&<SukuWelcome action={<button type="button" className={primary} onClick={()=>S(0)}>Mula pengembaraan</button>}>{ANGGARAN_STORY.greeting}</SukuWelcome>}
     {stage===0&&<section className={panel} aria-label="Misi Kit Kraf">
       <MissionStoryFrame src={storyArt} width={1200} height={800}
@@ -174,7 +177,7 @@ export default function KenaliAnggaranDraftPreview({onMap,student=false}){
     </RecallReveal>}
     {stage===5&&<section className={panel}><p>{optional?"Soalan pilihan":"Latihan pengukuhan"} {index%5+1} / 5</p><h2 className="text-xl font-bold">{q.stem}</h2><PracticeSoundSwitch celebration={celebration}/>
       {q.visual&&<Trays {...q.visual}/>}
-      <div className="sq-choice-stack" role="group" aria-label="Pilihan jawapan">{q.choices.map((o,i)=><button className={secondary} key={o} type="button" aria-pressed={choice===i} disabled={correct} onClick={()=>{if(correct)return;B(i);if(i===q.correct)voice.reward(celebration.reward);}}>{o}</button>)}</div>
+      <div className="sq-choice-stack" role="group" aria-label="Pilihan jawapan">{q.choices.map((o,i)=><button data-suku-option-speaking={quizSpoken.talking===i?"true":undefined} className={secondary} key={o} type="button" aria-pressed={choice===i} disabled={correct} onClick={()=>{if(correct)return;B(i);if(i===q.correct)voice.reward(celebration.reward);}}>{o}</button>)}</div>
       {choice!==null&&<p role="status">{correct?q.feedback:q.hint}</p>}
       {correct&&<button type="button" className={primary} onClick={()=>progress.take(index,q.choices[choice],moveQuestion)}>{index===4?"Ke misi terakhir":"Teruskan"}</button>}</section>}
     {stage===6&&!finalDone&&<KitKrafFinal onComplete={()=>progress.finish(()=>{if(!celebration.reward(()=>setFinalDone(true)))setFinalDone(true)})}/>}

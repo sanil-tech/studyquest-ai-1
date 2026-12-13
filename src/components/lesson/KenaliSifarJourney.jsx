@@ -1,4 +1,7 @@
 import SukuVoiceToggle from "./SukuVoiceToggle";
+import zeroChoiceCues from "@/data/kssr/kenaliSifarChoiceCues.json";
+import {matchZeroChoiceCue,zeroChoiceAt} from "@/lib/kenaliSifarChoiceCue.mjs";
+import "./spokenChoiceButtons.css";
 import {NumberTouchPrompt,numberTouchTile} from "./NumberTouchPrompt";
 import {MissionPersonalGreeting} from "./SukuMissionPersonal";
 import {missionInvitation} from "@/lib/sukuMissionCopy.mjs";
@@ -16,7 +19,7 @@ import { requestZeroJourney } from "@/lib/zeroJourneyPersistence";
 import EmptyBowlCheck from "./EmptyBowlCheck";
 import { OpenBoxFront, OpenBoxInterior } from "./OpenBoxArtwork";
 import { isPencilBoxCard } from "@/lib/kenaliSifarPencilBox.mjs";
-import { getSavedSukuPenyuUrl, getTeacherVoiceState, playSukuPenyuClip, preloadSukuPenyuClip, stopTeacherVoice, unlockSukuPenyuAudio, useTeacherVoice } from "@/lib/teacherVoice";
+import { getSavedSukuPenyuUrl, getSavedSukuPenyuClock, subscribeTeacherVoice, getTeacherVoiceState, playSukuPenyuClip, preloadSukuPenyuClip, stopTeacherVoice, unlockSukuPenyuAudio, useTeacherVoice } from "@/lib/teacherVoice";
 
 import { mayContinueZeroTeroka, zeroQuizHint } from "../../../base44/shared/kenaliSifarAccessibleReview.mjs";
 import { KENALI_SIFAR_STORY } from "@/lib/kenaliSifarStory";
@@ -241,13 +244,38 @@ function WorkedGuide({ guide, muted, versionId, inline = false }) {
   );
 }
 
-function Option({ label, selected, onClick, disabled }) {
+function Option({ label, selected, onClick, disabled, speaking=false }) {
   return (
-    <Button type="button" variant="outline" aria-pressed={selected} disabled={disabled} onClick={onClick}
+    <Button type="button" variant="outline" aria-pressed={selected} disabled={disabled} onClick={onClick} data-suku-option-speaking={speaking?"true":undefined}
       className={largeButton + " " + (selected ? "border-[#0F5132] bg-[#DCEFE3] text-[#0F5132]" : "bg-white")}>
       {label}
     </Button>
   );
+}
+
+function ZeroQuizChoices({question,clip,manifest,choice,correct,onChoose,sound}) {
+  const [talking,setTalking]=useState(-1);
+  const cue=sound&&choice===null?matchZeroChoiceCue(zeroChoiceCues,"quiz-"+question.sourceIndex,getSavedSukuPenyuUrl(clip,manifest),question):null;
+  useEffect(()=>{
+    if(!cue)return;
+    const id="kenali-sifar-pilot-"+clip;
+    let frame=0;
+    function update(){
+      frame=0;
+      const voice=getTeacherVoiceState();
+      if(voice.status!=="playing"||voice.activeId!==id){setTalking(-1);return;}
+      setTalking(zeroChoiceAt(cue,getSavedSukuPenyuClock(clip)));
+      frame=requestAnimationFrame(update);
+    }
+    const sync=()=>{cancelAnimationFrame(frame);update();};
+    const unsub=subscribeTeacherVoice(sync);
+    sync();
+    return ()=>{cancelAnimationFrame(frame);unsub();};
+  },[clip,cue]);
+  return <div className="grid gap-2" role="group" aria-label="Pilihan jawapan">
+    {question.choices.map((option,index)=><Option key={option} label={option} selected={choice===index} disabled={correct}
+      speaking={Boolean(cue)&&talking===index} onClick={()=>onChoose(index)}/>)}
+  </div>;
 }
 
 function QuizVisual({ kind }) {
@@ -1111,11 +1139,8 @@ export default function KenaliSifarJourney({ studentName = "Adik", onLessonCompl
           {autoNarration && !coreIntroPending && quizChoice === null && quizVoiceClip && <SukuAuto key={quizVoiceClip} clip={quizVoiceClip}
             text={zeroQuizVoiceText(question.prompt, question.choices)} />}
           {question.visual?.type === "zero_container" ? <ContainerFigure kind={question.visual.container} count={question.visual.count} item={question.visual.item} spaced /> : published ? (question.visual && <MathVisualDiagram visual={question.visual} />) : <QuizVisual kind={question.picture} />}
-          <div className="grid gap-2" role="group" aria-label="Pilihan jawapan">
-            {question.choices.map((option, index) =>
-              <Option key={option} label={option} selected={quizChoice === index} disabled={quizCorrect}
-                onClick={() => chooseQuiz(index)} />)}
-          </div>
+          <ZeroQuizChoices key={quizVoiceClip} question={question} clip={quizVoiceClip} manifest={manifest}
+            choice={quizChoice} correct={quizCorrect} onChoose={chooseQuiz} sound={!feedbackMuted&&!coreIntroPending}/>
           {quizChoice !== null && <p role="status" className={"rounded-xl p-3 " + (quizCorrect ? "bg-[#E6F7E9]" : "bg-[#FFF1D8]")}>
             {quizCorrect ? (published?.accessible ? "Bagus! " : "Betul! ") + question.feedback : zeroQuizHint(question)}
           </p>}

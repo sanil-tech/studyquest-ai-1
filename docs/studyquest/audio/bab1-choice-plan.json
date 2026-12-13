@@ -1,0 +1,2658 @@
+[
+  {
+    "m": "combine",
+    "k": "soalan-0",
+    "version": "6b1a156bdcc738a5eb31922f",
+    "stem": "Berapa jumlah snek dalam kedua-dua bekas?",
+    "choices": [
+      "6",
+      "5",
+      "7"
+    ],
+    "script": "Berapa jumlah snek dalam kedua-dua bekas? Pilihan jawapan. A: enam. B: lima. C: tujuh.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/3f88f3d0e3baab577c84ac280bbd766c_leda-combine-soalan-0.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/3f88f3d0e3baab577c84ac280bbd766c_leda-combine-soalan-0.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "6",
+      "5",
+      "7"
+    ],
+    "input": "Berapa jumlah snek dalam kedua-dua bekas?\n\nenam.\n\nlima.\n\ntujuh."
+  },
+  {
+    "m": "combine",
+    "k": "soalan-1",
+    "version": "6b1a156bdcc738a5eb31922f",
+    "stem": "Berapa jumlah snek dalam kedua-dua bekas?",
+    "choices": [
+      "5",
+      "7",
+      "6"
+    ],
+    "script": "Berapa jumlah snek dalam kedua-dua bekas? Pilihan jawapan. A: lima. B: tujuh. C: enam.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/2b2fe352d68ae804419f456fd29c71ed_leda-combine-soalan-1.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/2b2fe352d68ae804419f456fd29c71ed_leda-combine-soalan-1.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "5",
+      "7",
+      "6"
+    ],
+    "input": "Berapa jumlah snek dalam kedua-dua bekas?\n\nlima.\n\ntujuh.\n\nenam."
+  },
+  {
+    "m": "combine",
+    "k": "soalan-2",
+    "version": "6b1a156bdcc738a5eb31922f",
+    "stem": "Berapa jumlah snek dalam kedua-dua bekas?",
+    "choices": [
+      "7",
+      "6",
+      "5"
+    ],
+    "script": "Berapa jumlah snek dalam kedua-dua bekas? Pilihan jawapan. A: tujuh. B: enam. C: lima.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/090ee6cf2e3f9286b69ce69e11f2c277_leda-combine-soalan-2.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/090ee6cf2e3f9286b69ce69e11f2c277_leda-combine-soalan-2.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "7",
+      "6",
+      "5"
+    ],
+    "input": "Berapa jumlah snek dalam kedua-dua bekas?\n\ntujuh.\n\nenam.\n\nlima."
+  },
+  {
+    "m": "combine",
+    "k": "soalan-3",
+    "version": "6b1a156bdcc738a5eb31922f",
+    "stem": "Berapa jumlah snek dalam kedua-dua bekas?",
+    "choices": [
+      "7",
+      "6",
+      "8"
+    ],
+    "script": "Berapa jumlah snek dalam kedua-dua bekas? Pilihan jawapan. A: tujuh. B: enam. C: lapan.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/a06d2328541363e290149113052209e2_leda-combine-soalan-3.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/a06d2328541363e290149113052209e2_leda-combine-soalan-3.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "7",
+      "6",
+      "8"
+    ],
+    "input": "Berapa jumlah snek dalam kedua-dua bekas?\n\ntujuh.\n\nenam.\n\nlapan."
+  },
+  {
+    "m": "combine",
+    "k": "soalan-4",
+    "version": "6b1a156bdcc738a5eb31922f",
+    "stem": "Berapa jumlah snek dalam kedua-dua bekas?",
+    "choices": [
+      "7",
+      "9",
+      "8"
+    ],
+    "script": "Berapa jumlah snek dalam kedua-dua bekas? Pilihan jawapan. A: tujuh. B: sembilan. C: lapan.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/1e68801626153b9d051f33e425cd4cee_leda-combine-soalan-4.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/1e68801626153b9d051f33e425cd4cee_leda-combine-soalan-4.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "7",
+      "9",
+      "8"
+    ],
+    "input": "Berapa jumlah snek dalam kedua-dua bekas?\n\ntujuh.\n\nsembilan.\n\nlapan."
+  },
+  {
+    "m": "combine",
+    "k": "soalan-5",
+    "version": "6b1a156bdcc738a5eb31922f",
+    "stem": "Berapa jumlah snek dalam kedua-dua bekas?",
+    "choices": [
+      "10",
+      "9",
+      "8"
+    ],
+    "script": "Berapa jumlah snek dalam kedua-dua bekas? Pilihan jawapan. A: sepuluh. B: sembilan. C: lapan.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/1e859a93419deabe3f64438fcb13da6f_leda-combine-soalan-5.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/1e859a93419deabe3f64438fcb13da6f_leda-combine-soalan-5.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "10",
+      "9",
+      "8"
+    ],
+    "input": "Berapa jumlah snek dalam kedua-dua bekas?\n\nsepuluh.\n\nsembilan.\n\nlapan."
+  },
+  {
+    "m": "combine",
+    "k": "soalan-6",
+    "version": "6b1a156bdcc738a5eb31922f",
+    "stem": "Berapa jumlah snek dalam kedua-dua bekas?",
+    "choices": [
+      "7",
+      "6",
+      "8"
+    ],
+    "script": "Berapa jumlah snek dalam kedua-dua bekas? Pilihan jawapan. A: tujuh. B: enam. C: lapan.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/a06d2328541363e290149113052209e2_leda-combine-soalan-3.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/a06d2328541363e290149113052209e2_leda-combine-soalan-3.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "7",
+      "6",
+      "8"
+    ],
+    "input": "Berapa jumlah snek dalam kedua-dua bekas?\n\ntujuh.\n\nenam.\n\nlapan."
+  },
+  {
+    "m": "combine",
+    "k": "soalan-7",
+    "version": "6b1a156bdcc738a5eb31922f",
+    "stem": "Berapa jumlah snek dalam kedua-dua bekas?",
+    "choices": [
+      "3",
+      "5",
+      "4"
+    ],
+    "script": "Berapa jumlah snek dalam kedua-dua bekas? Pilihan jawapan. A: tiga. B: lima. C: empat.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/3e73fc02827c9a4ec1874c2a72232cc7_leda-combine-soalan-7.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/3e73fc02827c9a4ec1874c2a72232cc7_leda-combine-soalan-7.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "3",
+      "5",
+      "4"
+    ],
+    "input": "Berapa jumlah snek dalam kedua-dua bekas?\n\ntiga.\n\nlima.\n\nempat."
+  },
+  {
+    "m": "combine",
+    "k": "soalan-8",
+    "version": "6b1a156bdcc738a5eb31922f",
+    "stem": "Berapa jumlah snek dalam kedua-dua bekas?",
+    "choices": [
+      "5",
+      "4",
+      "3"
+    ],
+    "script": "Berapa jumlah snek dalam kedua-dua bekas? Pilihan jawapan. A: lima. B: empat. C: tiga.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/008ffd1792fad2446380c4cedc307f2b_leda-combine-soalan-8.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/008ffd1792fad2446380c4cedc307f2b_leda-combine-soalan-8.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "5",
+      "4",
+      "3"
+    ],
+    "input": "Berapa jumlah snek dalam kedua-dua bekas?\n\nlima.\n\nempat.\n\ntiga."
+  },
+  {
+    "m": "combine",
+    "k": "soalan-9",
+    "version": "6b1a156bdcc738a5eb31922f",
+    "stem": "Berapa jumlah snek dalam kedua-dua bekas?",
+    "choices": [
+      "5",
+      "4",
+      "6"
+    ],
+    "script": "Berapa jumlah snek dalam kedua-dua bekas? Pilihan jawapan. A: lima. B: empat. C: enam.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/91cb4514372445bf0dac4cd87fe433aa_leda-combine-soalan-9.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/91cb4514372445bf0dac4cd87fe433aa_leda-combine-soalan-9.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "5",
+      "4",
+      "6"
+    ],
+    "input": "Berapa jumlah snek dalam kedua-dua bekas?\n\nlima.\n\nempat.\n\nenam."
+  },
+  {
+    "m": "hundred",
+    "k": "soalan-0",
+    "version": "6b1a156f06521cf79313dbef",
+    "stem": "Bilang benih. Pilih nama nombor yang sepadan.",
+    "choices": [
+      "lima puluh dua",
+      "dua puluh lima",
+      "tiga puluh lima"
+    ],
+    "script": "Bilang benih. Pilih nama nombor yang sepadan. Pilihan jawapan. A: lima puluh dua. B: dua puluh lima. C: tiga puluh lima.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/0419e4ef6c714197ffb52f30497fa340_leda-hundred-soalan-0.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/0419e4ef6c714197ffb52f30497fa340_leda-hundred-soalan-0.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "lima puluh dua",
+      "dua puluh lima",
+      "tiga puluh lima"
+    ],
+    "input": "Bilang benih. Pilih nama nombor yang sepadan.\n\nlima puluh dua.\n\ndua puluh lima.\n\ntiga puluh lima."
+  },
+  {
+    "m": "hundred",
+    "k": "soalan-1",
+    "version": "6b1a156f06521cf79313dbef",
+    "stem": "Bilang benih. Pilih nama nombor yang sepadan.",
+    "choices": [
+      "tujuh puluh lima",
+      "lima puluh",
+      "lima puluh tujuh"
+    ],
+    "script": "Bilang benih. Pilih nama nombor yang sepadan. Pilihan jawapan. A: tujuh puluh lima. B: lima puluh. C: lima puluh tujuh.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/d22ae04780d7b11ca62b70b349da9b7a_leda-hundred-soalan-1.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/d22ae04780d7b11ca62b70b349da9b7a_leda-hundred-soalan-1.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "tujuh puluh lima",
+      "lima puluh",
+      "lima puluh tujuh"
+    ],
+    "input": "Bilang benih. Pilih nama nombor yang sepadan.\n\ntujuh puluh lima.\n\nlima puluh.\n\nlima puluh tujuh."
+  },
+  {
+    "m": "hundred",
+    "k": "soalan-2",
+    "version": "6b1a156f06521cf79313dbef",
+    "stem": "Bilang benih. Pilih angka yang sepadan.",
+    "choices": [
+      "40",
+      "30",
+      "50"
+    ],
+    "script": "Bilang benih. Pilih angka yang sepadan. Pilihan jawapan. A: empat puluh. B: tiga puluh. C: lima puluh.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/ea55e717d1a8f73914a24fcdbc0fe745_leda-hundred-soalan-2.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/ea55e717d1a8f73914a24fcdbc0fe745_leda-hundred-soalan-2.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "40",
+      "30",
+      "50"
+    ],
+    "input": "Bilang benih. Pilih angka yang sepadan.\n\nempat puluh.\n\ntiga puluh.\n\nlima puluh."
+  },
+  {
+    "m": "hundred",
+    "k": "soalan-3",
+    "version": "6b1a156f06521cf79313dbef",
+    "stem": "Bilang benih. Pilih nama nombor yang sepadan.",
+    "choices": [
+      "sembilan puluh sembilan",
+      "seratus",
+      "sembilan puluh"
+    ],
+    "script": "Bilang benih. Pilih nama nombor yang sepadan. Pilihan jawapan. A: sembilan puluh sembilan. B: seratus. C: sembilan puluh.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/31ee24fdf52c60ad74bf7c9b423d412f_leda-hundred-soalan-3.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/31ee24fdf52c60ad74bf7c9b423d412f_leda-hundred-soalan-3.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "sembilan puluh sembilan",
+      "seratus",
+      "sembilan puluh"
+    ],
+    "input": "Bilang benih. Pilih nama nombor yang sepadan.\n\nsembilan puluh sembilan.\n\nseratus.\n\nsembilan puluh."
+  },
+  {
+    "m": "hundred",
+    "k": "soalan-4",
+    "version": "6b1a156f06521cf79313dbef",
+    "stem": "Bilang benih. Pilih angka yang sepadan.",
+    "choices": [
+      "32",
+      "21",
+      "22"
+    ],
+    "script": "Bilang benih. Pilih angka yang sepadan. Pilihan jawapan. A: tiga puluh dua. B: dua puluh satu. C: dua puluh dua.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/5863601ae420343126cfcabde163354c_leda-hundred-soalan-4.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/5863601ae420343126cfcabde163354c_leda-hundred-soalan-4.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "32",
+      "21",
+      "22"
+    ],
+    "input": "Bilang benih. Pilih angka yang sepadan.\n\ntiga puluh dua.\n\ndua puluh satu.\n\ndua puluh dua."
+  },
+  {
+    "m": "hundred",
+    "k": "soalan-5",
+    "version": "6b1a156f06521cf79313dbef",
+    "stem": "Bilang benih. Pilih angka yang sepadan.",
+    "choices": [
+      "28",
+      "82",
+      "38"
+    ],
+    "script": "Bilang benih. Pilih angka yang sepadan. Pilihan jawapan. A: dua puluh lapan. B: lapan puluh dua. C: tiga puluh lapan.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/50707239f2c71b721d023a509c2a7512_leda-hundred-soalan-5.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/50707239f2c71b721d023a509c2a7512_leda-hundred-soalan-5.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "28",
+      "82",
+      "38"
+    ],
+    "input": "Bilang benih. Pilih angka yang sepadan.\n\ndua puluh lapan.\n\nlapan puluh dua.\n\ntiga puluh lapan."
+  },
+  {
+    "m": "hundred",
+    "k": "soalan-6",
+    "version": "6b1a156f06521cf79313dbef",
+    "stem": "Bilang benih. Pilih angka yang sepadan.",
+    "choices": [
+      "38",
+      "83",
+      "80"
+    ],
+    "script": "Bilang benih. Pilih angka yang sepadan. Pilihan jawapan. A: tiga puluh lapan. B: lapan puluh tiga. C: lapan puluh.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/d88e07b33133742c64c1cf31ac200c98_leda-hundred-soalan-6.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/d88e07b33133742c64c1cf31ac200c98_leda-hundred-soalan-6.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "38",
+      "83",
+      "80"
+    ],
+    "input": "Bilang benih. Pilih angka yang sepadan.\n\ntiga puluh lapan.\n\nlapan puluh tiga.\n\nlapan puluh."
+  },
+  {
+    "m": "hundred",
+    "k": "soalan-7",
+    "version": "6b1a156f06521cf79313dbef",
+    "stem": "Bilang benih. Pilih nama nombor yang sepadan.",
+    "choices": [
+      "sembilan puluh",
+      "lapan puluh sembilan",
+      "sembilan puluh sembilan"
+    ],
+    "script": "Bilang benih. Pilih nama nombor yang sepadan. Pilihan jawapan. A: sembilan puluh. B: lapan puluh sembilan. C: sembilan puluh sembilan.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/792f06e93f85af6b5db420e739d31eed_leda-hundred-soalan-7.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/792f06e93f85af6b5db420e739d31eed_leda-hundred-soalan-7.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "sembilan puluh",
+      "lapan puluh sembilan",
+      "sembilan puluh sembilan"
+    ],
+    "input": "Bilang benih. Pilih nama nombor yang sepadan.\n\nsembilan puluh.\n\nlapan puluh sembilan.\n\nsembilan puluh sembilan."
+  },
+  {
+    "m": "hundred",
+    "k": "soalan-8",
+    "version": "6b1a156f06521cf79313dbef",
+    "stem": "Bilang benih. Pilih angka yang sepadan.",
+    "choices": [
+      "36",
+      "63",
+      "30"
+    ],
+    "script": "Bilang benih. Pilih angka yang sepadan. Pilihan jawapan. A: tiga puluh enam. B: enam puluh tiga. C: tiga puluh.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/31935306935e651e04694d95b6e435ea_leda-hundred-soalan-8.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/31935306935e651e04694d95b6e435ea_leda-hundred-soalan-8.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "36",
+      "63",
+      "30"
+    ],
+    "input": "Bilang benih. Pilih angka yang sepadan.\n\ntiga puluh enam.\n\nenam puluh tiga.\n\ntiga puluh."
+  },
+  {
+    "m": "hundred",
+    "k": "soalan-9",
+    "version": "6b1a156f06521cf79313dbef",
+    "stem": "Bilang benih. Pilih nama nombor yang sepadan.",
+    "choices": [
+      "empat puluh tujuh",
+      "tujuh puluh empat",
+      "tujuh puluh"
+    ],
+    "script": "Bilang benih. Pilih nama nombor yang sepadan. Pilihan jawapan. A: empat puluh tujuh. B: tujuh puluh empat. C: tujuh puluh.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/4fd652b6f82c385bdb0a34e4857edaec_leda-hundred-soalan-9.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/4fd652b6f82c385bdb0a34e4857edaec_leda-hundred-soalan-9.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "empat puluh tujuh",
+      "tujuh puluh empat",
+      "tujuh puluh"
+    ],
+    "input": "Bilang benih. Pilih nama nombor yang sepadan.\n\nempat puluh tujuh.\n\ntujuh puluh empat.\n\ntujuh puluh."
+  },
+  {
+    "m": "place",
+    "k": "soalan-0",
+    "version": "6b1a1572988987d9d74cfe46",
+    "stem": "Apakah tempat bagi digit 8 dalam 85?",
+    "choices": [
+      "sa",
+      "puluh"
+    ],
+    "script": "Apakah tempat bagi digit lapan dalam lapan puluh lima? Pilihan jawapan. A: sa. B: puluh.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/5b9b2629f36d82818b122bc96662b59d_leda-place-soalan-0.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/5b9b2629f36d82818b122bc96662b59d_leda-place-soalan-0.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "sa",
+      "puluh"
+    ],
+    "input": "Apakah tempat bagi digit lapan dalam lapan puluh lima?\n\nsa.\n\npuluh."
+  },
+  {
+    "m": "place",
+    "k": "soalan-1",
+    "version": "6b1a1572988987d9d74cfe46",
+    "stem": "Berapakah nilai digit 8 dalam 85?",
+    "choices": [
+      "80",
+      "8",
+      "5"
+    ],
+    "script": "Berapakah nilai digit lapan dalam lapan puluh lima? Pilihan jawapan. A: lapan puluh. B: lapan. C: lima.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/17c8a3e8f459780d5aa66ee3b29a1732_leda-place-soalan-1.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/17c8a3e8f459780d5aa66ee3b29a1732_leda-place-soalan-1.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "80",
+      "8",
+      "5"
+    ],
+    "input": "Berapakah nilai digit lapan dalam lapan puluh lima?\n\nlapan puluh.\n\nlapan.\n\nlima."
+  },
+  {
+    "m": "place",
+    "k": "soalan-2",
+    "version": "6b1a1572988987d9d74cfe46",
+    "stem": "Apakah tempat bagi digit 9 dalam 49?",
+    "choices": [
+      "sa",
+      "puluh"
+    ],
+    "script": "Apakah tempat bagi digit sembilan dalam empat puluh sembilan? Pilihan jawapan. A: sa. B: puluh.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/afd7ce032cdf8d8feae075c7dd7e046a_leda-place-soalan-2.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/afd7ce032cdf8d8feae075c7dd7e046a_leda-place-soalan-2.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "sa",
+      "puluh"
+    ],
+    "input": "Apakah tempat bagi digit sembilan dalam empat puluh sembilan?\n\nsa.\n\npuluh."
+  },
+  {
+    "m": "place",
+    "k": "soalan-3",
+    "version": "6b1a1572988987d9d74cfe46",
+    "stem": "Berapakah nilai digit 0 dalam 70?",
+    "choices": [
+      "7",
+      "0",
+      "70"
+    ],
+    "script": "Berapakah nilai digit sifar dalam tujuh puluh? Pilihan jawapan. A: tujuh. B: sifar. C: tujuh puluh.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/7181108eb611075d58ae122fa2440401_leda-place-soalan-3.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/7181108eb611075d58ae122fa2440401_leda-place-soalan-3.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "7",
+      "0",
+      "70"
+    ],
+    "input": "Berapakah nilai digit sifar dalam tujuh puluh?\n\ntujuh.\n\nsifar.\n\ntujuh puluh."
+  },
+  {
+    "m": "place",
+    "k": "soalan-4",
+    "version": "6b1a1572988987d9d74cfe46",
+    "stem": "Berapakah nilai digit 2 dalam 24?",
+    "choices": [
+      "2",
+      "4",
+      "20"
+    ],
+    "script": "Berapakah nilai digit dua dalam dua puluh empat? Pilihan jawapan. A: dua. B: empat. C: dua puluh.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/bb024e9aac9d6157135fba1adc311171_leda-place-soalan-4.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/bb024e9aac9d6157135fba1adc311171_leda-place-soalan-4.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "2",
+      "4",
+      "20"
+    ],
+    "input": "Berapakah nilai digit dua dalam dua puluh empat?\n\ndua.\n\nempat.\n\ndua puluh."
+  },
+  {
+    "m": "place",
+    "k": "soalan-5",
+    "version": "6b1a1572988987d9d74cfe46",
+    "stem": "Berapakah nilai digit 6 dalam 36?",
+    "choices": [
+      "3",
+      "60",
+      "6"
+    ],
+    "script": "Berapakah nilai digit enam dalam tiga puluh enam? Pilihan jawapan. A: tiga. B: enam puluh. C: enam.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/486210eda2f6ce4554829e639e66cd68_leda-place-soalan-5.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/486210eda2f6ce4554829e639e66cd68_leda-place-soalan-5.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "3",
+      "60",
+      "6"
+    ],
+    "input": "Berapakah nilai digit enam dalam tiga puluh enam?\n\ntiga.\n\nenam puluh.\n\nenam."
+  },
+  {
+    "m": "place",
+    "k": "soalan-6",
+    "version": "6b1a1572988987d9d74cfe46",
+    "stem": "Berapakah nilai digit 6 dalam 63?",
+    "choices": [
+      "6",
+      "60",
+      "3"
+    ],
+    "script": "Berapakah nilai digit enam dalam enam puluh tiga? Pilihan jawapan. A: enam. B: enam puluh. C: tiga.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/c85491e58e885745e47276dfddf45d8b_leda-place-soalan-6.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/c85491e58e885745e47276dfddf45d8b_leda-place-soalan-6.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "6",
+      "60",
+      "3"
+    ],
+    "input": "Berapakah nilai digit enam dalam enam puluh tiga?\n\nenam.\n\nenam puluh.\n\ntiga."
+  },
+  {
+    "m": "place",
+    "k": "soalan-7",
+    "version": "6b1a1572988987d9d74cfe46",
+    "stem": "Apakah tempat bagi digit 2 dalam 32?",
+    "choices": [
+      "puluh",
+      "sa"
+    ],
+    "script": "Apakah tempat bagi digit dua dalam tiga puluh dua? Pilihan jawapan. A: puluh. B: sa.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/f38d521ce476218aa4d713d1abd951d5_leda-place-soalan-7.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/f38d521ce476218aa4d713d1abd951d5_leda-place-soalan-7.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "puluh",
+      "sa"
+    ],
+    "input": "Apakah tempat bagi digit dua dalam tiga puluh dua?\n\npuluh.\n\nsa."
+  },
+  {
+    "m": "place",
+    "k": "soalan-8",
+    "version": "6b1a1572988987d9d74cfe46",
+    "stem": "Apakah tempat bagi digit 1 dalam 100?",
+    "choices": [
+      "puluh",
+      "ratus",
+      "sa"
+    ],
+    "script": "Apakah tempat bagi digit satu dalam seratus? Pilihan jawapan. A: puluh. B: ratus. C: sa.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/32df159c51cb90c871690ad4afa3b472_leda-place-soalan-8.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/32df159c51cb90c871690ad4afa3b472_leda-place-soalan-8.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "puluh",
+      "ratus",
+      "sa"
+    ],
+    "input": "Apakah tempat bagi digit satu dalam seratus?\n\npuluh.\n\nratus.\n\nsa."
+  },
+  {
+    "m": "place",
+    "k": "soalan-9",
+    "version": "6b1a1572988987d9d74cfe46",
+    "stem": "Berapakah nilai digit 1 dalam 100?",
+    "choices": [
+      "1",
+      "0",
+      "100"
+    ],
+    "script": "Berapakah nilai digit satu dalam seratus? Pilihan jawapan. A: satu. B: sifar. C: seratus.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/4702460cf4c2b41cda50e7eeaf1e2803_leda-place-soalan-9.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/4702460cf4c2b41cda50e7eeaf1e2803_leda-place-soalan-9.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "1",
+      "0",
+      "100"
+    ],
+    "input": "Berapakah nilai digit satu dalam seratus?\n\nsatu.\n\nsifar.\n\nseratus."
+  },
+  {
+    "m": "more",
+    "k": "soalan-0",
+    "version": "6b1a15758595406d71c6a2ac",
+    "stem": "Pilih nombor yang lebih besar.",
+    "choices": [
+      "7",
+      "3"
+    ],
+    "script": "Pilih nombor yang lebih besar. Pilihan jawapan. A: tujuh. B: tiga.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/7624081f7944103bdbbcf76c0737f10a_leda-more-soalan-0.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/7624081f7944103bdbbcf76c0737f10a_leda-more-soalan-0.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "7",
+      "3"
+    ],
+    "input": "Pilih nombor yang lebih besar.\n\ntujuh.\n\ntiga."
+  },
+  {
+    "m": "more",
+    "k": "soalan-1",
+    "version": "6b1a15758595406d71c6a2ac",
+    "stem": "Pilih nombor yang lebih kecil.",
+    "choices": [
+      "25",
+      "28"
+    ],
+    "script": "Pilih nombor yang lebih kecil. Pilihan jawapan. A: dua puluh lima. B: dua puluh lapan.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/2cf0e1c329ab28d944d8ebc00814873e_leda-more-soalan-1.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/2cf0e1c329ab28d944d8ebc00814873e_leda-more-soalan-1.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "25",
+      "28"
+    ],
+    "input": "Pilih nombor yang lebih kecil.\n\ndua puluh lima.\n\ndua puluh lapan."
+  },
+  {
+    "m": "more",
+    "k": "soalan-2",
+    "version": "6b1a15758595406d71c6a2ac",
+    "stem": "Lengkapkan ayat: 63 … 59.",
+    "choices": [
+      "lebih daripada",
+      "kurang daripada"
+    ],
+    "script": "Lengkapkan ayat: enam puluh tiga … lima puluh sembilan. Pilihan jawapan. A: lebih daripada. B: kurang daripada.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/045f6608b8e9467b9fb509e936c588f2_leda-more-soalan-2.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/045f6608b8e9467b9fb509e936c588f2_leda-more-soalan-2.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "lebih daripada",
+      "kurang daripada"
+    ],
+    "input": "Lengkapkan ayat: enam puluh tiga … lima puluh sembilan.\n\nlebih daripada.\n\nkurang daripada."
+  },
+  {
+    "m": "more",
+    "k": "soalan-3",
+    "version": "6b1a15758595406d71c6a2ac",
+    "stem": "Pilih nombor yang lebih besar.",
+    "choices": [
+      "15",
+      "42"
+    ],
+    "script": "Pilih nombor yang lebih besar. Pilihan jawapan. A: lima belas. B: empat puluh dua.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/0e17dda7c44d7fbfa2502d53ba28d5b5_leda-more-soalan-3.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/0e17dda7c44d7fbfa2502d53ba28d5b5_leda-more-soalan-3.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "15",
+      "42"
+    ],
+    "input": "Pilih nombor yang lebih besar.\n\nlima belas.\n\nempat puluh dua."
+  },
+  {
+    "m": "more",
+    "k": "soalan-4",
+    "version": "6b1a15758595406d71c6a2ac",
+    "stem": "Pilih nombor yang lebih kecil.",
+    "choices": [
+      "81",
+      "76"
+    ],
+    "script": "Pilih nombor yang lebih kecil. Pilihan jawapan. A: lapan puluh satu. B: tujuh puluh enam.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/f17e1ad77436157bf57e7f22760f5131_leda-more-soalan-4.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/f17e1ad77436157bf57e7f22760f5131_leda-more-soalan-4.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "81",
+      "76"
+    ],
+    "input": "Pilih nombor yang lebih kecil.\n\nlapan puluh satu.\n\ntujuh puluh enam."
+  },
+  {
+    "m": "more",
+    "k": "soalan-5",
+    "version": "6b1a15758595406d71c6a2ac",
+    "stem": "Pilih nombor yang lebih besar.",
+    "choices": [
+      "100",
+      "94"
+    ],
+    "script": "Pilih nombor yang lebih besar. Pilihan jawapan. A: seratus. B: sembilan puluh empat.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/94eb1d2c6aeeb23f09140d710e8ff859_leda-more-soalan-5.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/94eb1d2c6aeeb23f09140d710e8ff859_leda-more-soalan-5.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "100",
+      "94"
+    ],
+    "input": "Pilih nombor yang lebih besar.\n\nseratus.\n\nsembilan puluh empat."
+  },
+  {
+    "m": "more",
+    "k": "soalan-6",
+    "version": "6b1a15758595406d71c6a2ac",
+    "stem": "Pilih nombor yang lebih kecil.",
+    "choices": [
+      "12",
+      "55"
+    ],
+    "script": "Pilih nombor yang lebih kecil. Pilihan jawapan. A: dua belas. B: lima puluh lima.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/9c3b4af0d073c09b10fdf13eee71884a_leda-more-soalan-6.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/9c3b4af0d073c09b10fdf13eee71884a_leda-more-soalan-6.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "12",
+      "55"
+    ],
+    "input": "Pilih nombor yang lebih kecil.\n\ndua belas.\n\nlima puluh lima."
+  },
+  {
+    "m": "more",
+    "k": "soalan-7",
+    "version": "6b1a15758595406d71c6a2ac",
+    "stem": "Lengkapkan ayat: 67 … 33.",
+    "choices": [
+      "kurang daripada",
+      "lebih daripada"
+    ],
+    "script": "Lengkapkan ayat: enam puluh tujuh … tiga puluh tiga. Pilihan jawapan. A: kurang daripada. B: lebih daripada.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/da69eed17259baa9d151569e185a1ecd_leda-more-soalan-7.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/da69eed17259baa9d151569e185a1ecd_leda-more-soalan-7.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "kurang daripada",
+      "lebih daripada"
+    ],
+    "input": "Lengkapkan ayat: enam puluh tujuh … tiga puluh tiga.\n\nkurang daripada.\n\nlebih daripada."
+  },
+  {
+    "m": "more",
+    "k": "soalan-8",
+    "version": "6b1a15758595406d71c6a2ac",
+    "stem": "Pilih nombor yang lebih besar.",
+    "choices": [
+      "40",
+      "19"
+    ],
+    "script": "Pilih nombor yang lebih besar. Pilihan jawapan. A: empat puluh. B: sembilan belas.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/77d5ee83974004b390a2dca610c90e4a_leda-more-soalan-8.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/77d5ee83974004b390a2dca610c90e4a_leda-more-soalan-8.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "40",
+      "19"
+    ],
+    "input": "Pilih nombor yang lebih besar.\n\nempat puluh.\n\nsembilan belas."
+  },
+  {
+    "m": "more",
+    "k": "soalan-9",
+    "version": "6b1a15758595406d71c6a2ac",
+    "stem": "Pilih nombor yang lebih kecil.",
+    "choices": [
+      "92",
+      "98"
+    ],
+    "script": "Pilih nombor yang lebih kecil. Pilihan jawapan. A: sembilan puluh dua. B: sembilan puluh lapan.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/3b9f602cf950dbf02184c6e0d14c8aec_leda-more-soalan-9.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/3b9f602cf950dbf02184c6e0d14c8aec_leda-more-soalan-9.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "92",
+      "98"
+    ],
+    "input": "Pilih nombor yang lebih kecil.\n\nsembilan puluh dua.\n\nsembilan puluh lapan."
+  },
+  {
+    "m": "compare",
+    "k": "soalan-0",
+    "version": "6b1a0942efc56884caf1c349",
+    "stem": "Bandingkan kumpulan A dengan kumpulan B. Kumpulan A …",
+    "choices": [
+      "lebih banyak",
+      "lebih sedikit",
+      "sama banyak"
+    ],
+    "script": "Bandingkan kumpulan A dengan kumpulan B. Kumpulan A … Pilihan jawapan. A: lebih banyak. B: lebih sedikit. C: sama banyak.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/9d9f3b09e8a564886b7f55c57dbf2e82_leda-compare-soalan-0.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/9d9f3b09e8a564886b7f55c57dbf2e82_leda-compare-soalan-0.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "lebih banyak",
+      "lebih sedikit",
+      "sama banyak"
+    ],
+    "input": "Bandingkan kumpulan A dengan kumpulan B. Kumpulan A …\n\nlebih banyak.\n\nlebih sedikit.\n\nsama banyak."
+  },
+  {
+    "m": "compare",
+    "k": "soalan-1",
+    "version": "6b1a0942efc56884caf1c349",
+    "stem": "Bandingkan kumpulan A dengan kumpulan B. Kumpulan A …",
+    "choices": [
+      "lebih sedikit",
+      "sama banyak",
+      "lebih banyak"
+    ],
+    "script": "Bandingkan kumpulan A dengan kumpulan B. Kumpulan A … Pilihan jawapan. A: lebih sedikit. B: sama banyak. C: lebih banyak.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/1180f3e8b782515a71b56dc1156f506c_leda-compare-soalan-1.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/1180f3e8b782515a71b56dc1156f506c_leda-compare-soalan-1.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "lebih sedikit",
+      "sama banyak",
+      "lebih banyak"
+    ],
+    "input": "Bandingkan kumpulan A dengan kumpulan B. Kumpulan A …\n\nlebih sedikit.\n\nsama banyak.\n\nlebih banyak."
+  },
+  {
+    "m": "compare",
+    "k": "soalan-2",
+    "version": "6b1a0942efc56884caf1c349",
+    "stem": "Bandingkan kumpulan A dengan kumpulan B. Kumpulan A …",
+    "choices": [
+      "sama banyak",
+      "lebih banyak",
+      "lebih sedikit"
+    ],
+    "script": "Bandingkan kumpulan A dengan kumpulan B. Kumpulan A … Pilihan jawapan. A: sama banyak. B: lebih banyak. C: lebih sedikit.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/43adbe0cade6a18429c28d6f8e1b449e_leda-compare-soalan-2.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/43adbe0cade6a18429c28d6f8e1b449e_leda-compare-soalan-2.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "sama banyak",
+      "lebih banyak",
+      "lebih sedikit"
+    ],
+    "input": "Bandingkan kumpulan A dengan kumpulan B. Kumpulan A …\n\nsama banyak.\n\nlebih banyak.\n\nlebih sedikit."
+  },
+  {
+    "m": "compare",
+    "k": "soalan-3",
+    "version": "6b1a0942efc56884caf1c349",
+    "stem": "Bandingkan kumpulan A dengan kumpulan B. Kumpulan A …",
+    "choices": [
+      "lebih banyak",
+      "lebih sedikit",
+      "sama banyak"
+    ],
+    "script": "Bandingkan kumpulan A dengan kumpulan B. Kumpulan A … Pilihan jawapan. A: lebih banyak. B: lebih sedikit. C: sama banyak.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/9d9f3b09e8a564886b7f55c57dbf2e82_leda-compare-soalan-0.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/9d9f3b09e8a564886b7f55c57dbf2e82_leda-compare-soalan-0.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "lebih banyak",
+      "lebih sedikit",
+      "sama banyak"
+    ],
+    "input": "Bandingkan kumpulan A dengan kumpulan B. Kumpulan A …\n\nlebih banyak.\n\nlebih sedikit.\n\nsama banyak."
+  },
+  {
+    "m": "compare",
+    "k": "soalan-4",
+    "version": "6b1a0942efc56884caf1c349",
+    "stem": "Bandingkan kumpulan A dengan kumpulan B. Kumpulan A …",
+    "choices": [
+      "lebih sedikit",
+      "sama banyak",
+      "lebih banyak"
+    ],
+    "script": "Bandingkan kumpulan A dengan kumpulan B. Kumpulan A … Pilihan jawapan. A: lebih sedikit. B: sama banyak. C: lebih banyak.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/1180f3e8b782515a71b56dc1156f506c_leda-compare-soalan-1.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/1180f3e8b782515a71b56dc1156f506c_leda-compare-soalan-1.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "lebih sedikit",
+      "sama banyak",
+      "lebih banyak"
+    ],
+    "input": "Bandingkan kumpulan A dengan kumpulan B. Kumpulan A …\n\nlebih sedikit.\n\nsama banyak.\n\nlebih banyak."
+  },
+  {
+    "m": "compare",
+    "k": "soalan-5",
+    "version": "6b1a0942efc56884caf1c349",
+    "stem": "Bandingkan kumpulan A dengan kumpulan B. Kumpulan A …",
+    "choices": [
+      "sama banyak",
+      "lebih banyak",
+      "lebih sedikit"
+    ],
+    "script": "Bandingkan kumpulan A dengan kumpulan B. Kumpulan A … Pilihan jawapan. A: sama banyak. B: lebih banyak. C: lebih sedikit.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/43adbe0cade6a18429c28d6f8e1b449e_leda-compare-soalan-2.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/43adbe0cade6a18429c28d6f8e1b449e_leda-compare-soalan-2.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "sama banyak",
+      "lebih banyak",
+      "lebih sedikit"
+    ],
+    "input": "Bandingkan kumpulan A dengan kumpulan B. Kumpulan A …\n\nsama banyak.\n\nlebih banyak.\n\nlebih sedikit."
+  },
+  {
+    "m": "compare",
+    "k": "soalan-6",
+    "version": "6b1a0942efc56884caf1c349",
+    "stem": "Bandingkan kumpulan B dengan kumpulan A. Kumpulan B …",
+    "choices": [
+      "lebih banyak",
+      "lebih sedikit",
+      "sama banyak"
+    ],
+    "script": "Bandingkan kumpulan B dengan kumpulan A. Kumpulan B … Pilihan jawapan. A: lebih banyak. B: lebih sedikit. C: sama banyak.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/b7ec84ff55c4bd6e5bd54943657227e8_leda-compare-soalan-6.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/b7ec84ff55c4bd6e5bd54943657227e8_leda-compare-soalan-6.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "lebih banyak",
+      "lebih sedikit",
+      "sama banyak"
+    ],
+    "input": "Bandingkan kumpulan B dengan kumpulan A. Kumpulan B …\n\nlebih banyak.\n\nlebih sedikit.\n\nsama banyak."
+  },
+  {
+    "m": "compare",
+    "k": "soalan-7",
+    "version": "6b1a0942efc56884caf1c349",
+    "stem": "Bandingkan kumpulan A dengan kumpulan B. Kumpulan A …",
+    "choices": [
+      "lebih sedikit",
+      "sama banyak",
+      "lebih banyak"
+    ],
+    "script": "Bandingkan kumpulan A dengan kumpulan B. Kumpulan A … Pilihan jawapan. A: lebih sedikit. B: sama banyak. C: lebih banyak.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/1180f3e8b782515a71b56dc1156f506c_leda-compare-soalan-1.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/1180f3e8b782515a71b56dc1156f506c_leda-compare-soalan-1.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "lebih sedikit",
+      "sama banyak",
+      "lebih banyak"
+    ],
+    "input": "Bandingkan kumpulan A dengan kumpulan B. Kumpulan A …\n\nlebih sedikit.\n\nsama banyak.\n\nlebih banyak."
+  },
+  {
+    "m": "compare",
+    "k": "soalan-8",
+    "version": "6b1a0942efc56884caf1c349",
+    "stem": "Bandingkan kumpulan A dengan kumpulan B. Kumpulan A …",
+    "choices": [
+      "sama banyak",
+      "lebih banyak",
+      "lebih sedikit"
+    ],
+    "script": "Bandingkan kumpulan A dengan kumpulan B. Kumpulan A … Pilihan jawapan. A: sama banyak. B: lebih banyak. C: lebih sedikit.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/43adbe0cade6a18429c28d6f8e1b449e_leda-compare-soalan-2.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/43adbe0cade6a18429c28d6f8e1b449e_leda-compare-soalan-2.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "sama banyak",
+      "lebih banyak",
+      "lebih sedikit"
+    ],
+    "input": "Bandingkan kumpulan A dengan kumpulan B. Kumpulan A …\n\nsama banyak.\n\nlebih banyak.\n\nlebih sedikit."
+  },
+  {
+    "m": "compare",
+    "k": "soalan-9",
+    "version": "6b1a0942efc56884caf1c349",
+    "stem": "Bandingkan kumpulan A dengan kumpulan B. Kumpulan A …",
+    "choices": [
+      "lebih banyak",
+      "lebih sedikit",
+      "sama banyak"
+    ],
+    "script": "Bandingkan kumpulan A dengan kumpulan B. Kumpulan A … Pilihan jawapan. A: lebih banyak. B: lebih sedikit. C: sama banyak.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/9d9f3b09e8a564886b7f55c57dbf2e82_leda-compare-soalan-0.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/9d9f3b09e8a564886b7f55c57dbf2e82_leda-compare-soalan-0.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "lebih banyak",
+      "lebih sedikit",
+      "sama banyak"
+    ],
+    "input": "Bandingkan kumpulan A dengan kumpulan B. Kumpulan A …\n\nlebih banyak.\n\nlebih sedikit.\n\nsama banyak."
+  },
+  {
+    "m": "round",
+    "k": "soalan-0",
+    "version": "6b1a1581482e64ce711cfda3",
+    "stem": "Bundarkan 23 kepada puluh terdekat.",
+    "choices": [
+      "20",
+      "30",
+      "10"
+    ],
+    "script": "Bundarkan dua puluh tiga kepada puluh terdekat. Pilihan jawapan. A: dua puluh. B: tiga puluh. C: sepuluh.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/b4fc5c7607ddb23dd711b551cd450a00_leda-round-soalan-0.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/b4fc5c7607ddb23dd711b551cd450a00_leda-round-soalan-0.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "20",
+      "30",
+      "10"
+    ],
+    "input": "Bundarkan dua puluh tiga kepada puluh terdekat.\n\ndua puluh.\n\ntiga puluh.\n\nsepuluh."
+  },
+  {
+    "m": "round",
+    "k": "soalan-1",
+    "version": "6b1a1581482e64ce711cfda3",
+    "stem": "Bundarkan 37 kepada puluh terdekat.",
+    "choices": [
+      "40",
+      "20",
+      "30"
+    ],
+    "script": "Bundarkan tiga puluh tujuh kepada puluh terdekat. Pilihan jawapan. A: empat puluh. B: dua puluh. C: tiga puluh.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/3370ae49d5e33092b7b20f365ab2bfa5_leda-round-soalan-1.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/3370ae49d5e33092b7b20f365ab2bfa5_leda-round-soalan-1.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "40",
+      "20",
+      "30"
+    ],
+    "input": "Bundarkan tiga puluh tujuh kepada puluh terdekat.\n\nempat puluh.\n\ndua puluh.\n\ntiga puluh."
+  },
+  {
+    "m": "round",
+    "k": "soalan-2",
+    "version": "6b1a1581482e64ce711cfda3",
+    "stem": "Bundarkan 45 kepada puluh terdekat.",
+    "choices": [
+      "30",
+      "40",
+      "50"
+    ],
+    "script": "Bundarkan empat puluh lima kepada puluh terdekat. Pilihan jawapan. A: tiga puluh. B: empat puluh. C: lima puluh.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/09a281c37542055d15f5cdb1713bf2bc_leda-round-soalan-2.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/09a281c37542055d15f5cdb1713bf2bc_leda-round-soalan-2.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "30",
+      "40",
+      "50"
+    ],
+    "input": "Bundarkan empat puluh lima kepada puluh terdekat.\n\ntiga puluh.\n\nempat puluh.\n\nlima puluh."
+  },
+  {
+    "m": "round",
+    "k": "soalan-3",
+    "version": "6b1a1581482e64ce711cfda3",
+    "stem": "Bundarkan 60 kepada puluh terdekat.",
+    "choices": [
+      "60",
+      "50",
+      "70"
+    ],
+    "script": "Bundarkan enam puluh kepada puluh terdekat. Pilihan jawapan. A: enam puluh. B: lima puluh. C: tujuh puluh.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/13b3d1dab4c6b16ae64bdca34888716d_leda-round-soalan-3.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/13b3d1dab4c6b16ae64bdca34888716d_leda-round-soalan-3.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "60",
+      "50",
+      "70"
+    ],
+    "input": "Bundarkan enam puluh kepada puluh terdekat.\n\nenam puluh.\n\nlima puluh.\n\ntujuh puluh."
+  },
+  {
+    "m": "round",
+    "k": "soalan-4",
+    "version": "6b1a1581482e64ce711cfda3",
+    "stem": "Bundarkan 95 kepada puluh terdekat.",
+    "choices": [
+      "100",
+      "80",
+      "90"
+    ],
+    "script": "Bundarkan sembilan puluh lima kepada puluh terdekat. Pilihan jawapan. A: seratus. B: lapan puluh. C: sembilan puluh.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/2df40998afee58e6dbf680ad98f69357_leda-round-soalan-4.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/2df40998afee58e6dbf680ad98f69357_leda-round-soalan-4.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "100",
+      "80",
+      "90"
+    ],
+    "input": "Bundarkan sembilan puluh lima kepada puluh terdekat.\n\nseratus.\n\nlapan puluh.\n\nsembilan puluh."
+  },
+  {
+    "m": "round",
+    "k": "soalan-5",
+    "version": "6b1a1581482e64ce711cfda3",
+    "stem": "Bundarkan 12 kepada puluh terdekat.",
+    "choices": [
+      "0",
+      "10",
+      "20"
+    ],
+    "script": "Bundarkan dua belas kepada puluh terdekat. Pilihan jawapan. A: sifar. B: sepuluh. C: dua puluh.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/961e2468e64998bdce0185011d9d75e9_leda-round-soalan-5.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/961e2468e64998bdce0185011d9d75e9_leda-round-soalan-5.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "0",
+      "10",
+      "20"
+    ],
+    "input": "Bundarkan dua belas kepada puluh terdekat.\n\nsifar.\n\nsepuluh.\n\ndua puluh."
+  },
+  {
+    "m": "round",
+    "k": "soalan-6",
+    "version": "6b1a1581482e64ce711cfda3",
+    "stem": "Bundarkan 54 kepada puluh terdekat.",
+    "choices": [
+      "50",
+      "60",
+      "40"
+    ],
+    "script": "Bundarkan lima puluh empat kepada puluh terdekat. Pilihan jawapan. A: lima puluh. B: enam puluh. C: empat puluh.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/ddef9528bb3f413b8f922ed649578e7c_leda-round-soalan-6.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/ddef9528bb3f413b8f922ed649578e7c_leda-round-soalan-6.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "50",
+      "60",
+      "40"
+    ],
+    "input": "Bundarkan lima puluh empat kepada puluh terdekat.\n\nlima puluh.\n\nenam puluh.\n\nempat puluh."
+  },
+  {
+    "m": "round",
+    "k": "soalan-7",
+    "version": "6b1a1581482e64ce711cfda3",
+    "stem": "Bundarkan 72 kepada puluh terdekat.",
+    "choices": [
+      "80",
+      "60",
+      "70"
+    ],
+    "script": "Bundarkan tujuh puluh dua kepada puluh terdekat. Pilihan jawapan. A: lapan puluh. B: enam puluh. C: tujuh puluh.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/e5192be49419eb6f138da747403cb5bd_leda-round-soalan-7.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/e5192be49419eb6f138da747403cb5bd_leda-round-soalan-7.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "80",
+      "60",
+      "70"
+    ],
+    "input": "Bundarkan tujuh puluh dua kepada puluh terdekat.\n\nlapan puluh.\n\nenam puluh.\n\ntujuh puluh."
+  },
+  {
+    "m": "round",
+    "k": "soalan-8",
+    "version": "6b1a1581482e64ce711cfda3",
+    "stem": "Bundarkan 84 kepada puluh terdekat.",
+    "choices": [
+      "70",
+      "80",
+      "90"
+    ],
+    "script": "Bundarkan lapan puluh empat kepada puluh terdekat. Pilihan jawapan. A: tujuh puluh. B: lapan puluh. C: sembilan puluh.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/0b225762c79f982afa9f1aa070e20457_leda-round-soalan-8.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/0b225762c79f982afa9f1aa070e20457_leda-round-soalan-8.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "70",
+      "80",
+      "90"
+    ],
+    "input": "Bundarkan lapan puluh empat kepada puluh terdekat.\n\ntujuh puluh.\n\nlapan puluh.\n\nsembilan puluh."
+  },
+  {
+    "m": "round",
+    "k": "soalan-9",
+    "version": "6b1a1581482e64ce711cfda3",
+    "stem": "Bundarkan 100 kepada puluh terdekat.",
+    "choices": [
+      "100",
+      "90",
+      "80"
+    ],
+    "script": "Bundarkan seratus kepada puluh terdekat. Pilihan jawapan. A: seratus. B: sembilan puluh. C: lapan puluh.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/882b5c4db7dbf8d171fcc943e3e6bec1_leda-round-soalan-9.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/882b5c4db7dbf8d171fcc943e3e6bec1_leda-round-soalan-9.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "100",
+      "90",
+      "80"
+    ],
+    "input": "Bundarkan seratus kepada puluh terdekat.\n\nseratus.\n\nsembilan puluh.\n\nlapan puluh."
+  },
+  {
+    "m": "more",
+    "k": "cuba",
+    "version": "6b1a15758595406d71c6a2ac",
+    "stem": "Pilih nombor yang lebih kecil.",
+    "choices": [
+      "61",
+      "59"
+    ],
+    "script": "Pilih nombor yang lebih kecil. Pilihan jawapan. A: enam puluh satu. B: lima puluh sembilan.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/9e02dcc38d62409b329afeab15d960e7_leda-more-cuba.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/9e02dcc38d62409b329afeab15d960e7_leda-more-cuba.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "61",
+      "59"
+    ],
+    "input": "Pilih nombor yang lebih kecil.\n\nenam puluh satu.\n\nlima puluh sembilan."
+  },
+  {
+    "m": "hundred",
+    "k": "cuba-42",
+    "version": "6b1a156f06521cf79313dbef",
+    "stem": "Bilang dulang penuh, kemudian bilang benih di luar. Pilih angka.",
+    "choices": [
+      "24",
+      "40",
+      "42"
+    ],
+    "script": "Bilang dulang penuh, kemudian bilang benih di luar. Pilih angka. Pilihan jawapan: dua puluh empat, empat puluh, empat puluh dua.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/34a528274e18e4da97e4165a7fdd9720_leda-hundred-cuba-42.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/34a528274e18e4da97e4165a7fdd9720_leda-hundred-cuba-42.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "24",
+      "40",
+      "42"
+    ],
+    "input": "Bilang dulang penuh, kemudian bilang benih di luar. Pilih angka.\n\ndua puluh empat.\n\nempat puluh.\n\nempat puluh dua."
+  },
+  {
+    "m": "place",
+    "k": "cuba-nilai-32-soalan",
+    "version": "6b1a1572988987d9d74cfe46",
+    "stem": "Berapakah nilai digit 3 dalam 32?",
+    "choices": [
+      "3",
+      "30",
+      "2"
+    ],
+    "script": "Berapakah nilai digit tiga dalam tiga puluh dua? Pilihan jawapan: tiga, tiga puluh, dua.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/70ace074dbbc89bede88a2b2db6c562b_leda-place-cuba-nilai-32-soalan.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/70ace074dbbc89bede88a2b2db6c562b_leda-place-cuba-nilai-32-soalan.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "3",
+      "30",
+      "2"
+    ],
+    "input": "Berapakah nilai digit tiga dalam tiga puluh dua?\n\ntiga.\n\ntiga puluh.\n\ndua."
+  },
+  {
+    "m": "order",
+    "k": "soalan-0",
+    "version": "6b1a1578bbca31cb8deb9e1d",
+    "stem": "Ketik nombor satu demi satu, dari kecil ke besar.",
+    "choices": [
+      "20",
+      "18",
+      "19"
+    ],
+    "script": "Ketik nombor satu demi satu, dari kecil ke besar. Kad nombor: dua puluh, lapan belas, sembilan belas.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/60e7b85d4f8288bcc195a27d9e524985_leda-order-soalan-0.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/60e7b85d4f8288bcc195a27d9e524985_leda-order-soalan-0.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "20",
+      "18",
+      "19"
+    ],
+    "input": "Ketik nombor satu demi satu, dari kecil ke besar.\n\ndua puluh.\n\nlapan belas.\n\nsembilan belas."
+  },
+  {
+    "m": "order",
+    "k": "soalan-1",
+    "version": "6b1a1578bbca31cb8deb9e1d",
+    "stem": "Bilang menurun dua-dua. Ketik nombor yang hilang.",
+    "choices": [
+      "31",
+      "29",
+      "30"
+    ],
+    "script": "Bilang menurun dua-dua. Ketik nombor yang hilang. tiga puluh tiga, tiga puluh satu, kosong, dua puluh tujuh. Pilihan jawapan: tiga puluh satu, dua puluh sembilan, tiga puluh.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/a70250668c30316be5c7a047fd1095b7_leda-order-soalan-1.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/a70250668c30316be5c7a047fd1095b7_leda-order-soalan-1.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "31",
+      "29",
+      "30"
+    ],
+    "input": "Bilang menurun dua-dua. Ketik nombor yang hilang. tiga puluh tiga, tiga puluh satu, kosong, dua puluh tujuh.\n\ntiga puluh satu.\n\ndua puluh sembilan.\n\ntiga puluh."
+  },
+  {
+    "m": "order",
+    "k": "soalan-2",
+    "version": "6b1a1578bbca31cb8deb9e1d",
+    "stem": "Ketik nombor satu demi satu, dari kecil ke besar.",
+    "choices": [
+      "22",
+      "19",
+      "21",
+      "20"
+    ],
+    "script": "Ketik nombor satu demi satu, dari kecil ke besar. Kad nombor: dua puluh dua, sembilan belas, dua puluh satu, dua puluh.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/f368034b45c08217e5f4dc290c699455_leda-order-soalan-2.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/f368034b45c08217e5f4dc290c699455_leda-order-soalan-2.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "22",
+      "19",
+      "21",
+      "20"
+    ],
+    "input": "Ketik nombor satu demi satu, dari kecil ke besar.\n\ndua puluh dua.\n\nsembilan belas.\n\ndua puluh satu.\n\ndua puluh."
+  },
+  {
+    "m": "order",
+    "k": "soalan-3",
+    "version": "6b1a1578bbca31cb8deb9e1d",
+    "stem": "Ketik nombor satu demi satu, dari besar ke kecil.",
+    "choices": [
+      "35",
+      "37",
+      "33",
+      "36"
+    ],
+    "script": "Ketik nombor satu demi satu, dari besar ke kecil. Kad nombor: tiga puluh lima, tiga puluh tujuh, tiga puluh tiga, tiga puluh enam.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/cf0953fa967305c4a1df9210cdda2838_leda-order-soalan-3.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/cf0953fa967305c4a1df9210cdda2838_leda-order-soalan-3.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "35",
+      "37",
+      "33",
+      "36"
+    ],
+    "input": "Ketik nombor satu demi satu, dari besar ke kecil.\n\ntiga puluh lima.\n\ntiga puluh tujuh.\n\ntiga puluh tiga.\n\ntiga puluh enam."
+  },
+  {
+    "m": "order",
+    "k": "soalan-4",
+    "version": "6b1a1578bbca31cb8deb9e1d",
+    "stem": "Apakah nombor di antara 69 dengan 71?",
+    "choices": [
+      "71",
+      "70",
+      "69"
+    ],
+    "script": "Apakah nombor di antara enam puluh sembilan dengan tujuh puluh satu? enam puluh lapan, enam puluh sembilan, kosong, tujuh puluh satu. Pilihan jawapan: tujuh puluh satu, tujuh puluh, enam puluh sembilan.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/a1a47c53ecc7f1ada0640164e2c133bc_leda-order-soalan-4.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/a1a47c53ecc7f1ada0640164e2c133bc_leda-order-soalan-4.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "71",
+      "70",
+      "69"
+    ],
+    "input": "Apakah nombor di antara enam puluh sembilan dengan tujuh puluh satu? enam puluh lapan, enam puluh sembilan, kosong, tujuh puluh satu.\n\ntujuh puluh satu.\n\ntujuh puluh.\n\nenam puluh sembilan."
+  },
+  {
+    "m": "order",
+    "k": "soalan-5",
+    "version": "6b1a1578bbca31cb8deb9e1d",
+    "stem": "Bilang menaik dua-dua. Ketik nombor yang hilang.",
+    "choices": [
+      "33",
+      "34",
+      "32"
+    ],
+    "script": "Bilang menaik dua-dua. Ketik nombor yang hilang. dua puluh tujuh, dua puluh sembilan, tiga puluh satu, kosong. Pilihan jawapan: tiga puluh tiga, tiga puluh empat, tiga puluh dua.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/7c11a06921e5513b4b94cc1af0d184d2_leda-order-soalan-5.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/7c11a06921e5513b4b94cc1af0d184d2_leda-order-soalan-5.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "33",
+      "34",
+      "32"
+    ],
+    "input": "Bilang menaik dua-dua. Ketik nombor yang hilang. dua puluh tujuh, dua puluh sembilan, tiga puluh satu, kosong.\n\ntiga puluh tiga.\n\ntiga puluh empat.\n\ntiga puluh dua."
+  },
+  {
+    "m": "order",
+    "k": "soalan-6",
+    "version": "6b1a1578bbca31cb8deb9e1d",
+    "stem": "Bilang menurun lima-lima. Ketik nombor yang hilang.",
+    "choices": [
+      "67",
+      "68",
+      "63"
+    ],
+    "script": "Bilang menurun lima-lima. Ketik nombor yang hilang. tujuh puluh tiga, enam puluh lapan, kosong, lima puluh lapan. Pilihan jawapan: enam puluh tujuh, enam puluh lapan, enam puluh tiga.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/e064747653b491d649186760884f97ba_leda-order-soalan-6.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/e064747653b491d649186760884f97ba_leda-order-soalan-6.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "67",
+      "68",
+      "63"
+    ],
+    "input": "Bilang menurun lima-lima. Ketik nombor yang hilang. tujuh puluh tiga, enam puluh lapan, kosong, lima puluh lapan.\n\nenam puluh tujuh.\n\nenam puluh lapan.\n\nenam puluh tiga."
+  },
+  {
+    "m": "order",
+    "k": "soalan-7",
+    "version": "6b1a1578bbca31cb8deb9e1d",
+    "stem": "Apakah nombor sebelum 21?",
+    "choices": [
+      "19",
+      "21",
+      "20"
+    ],
+    "script": "Apakah nombor sebelum dua puluh satu? lapan belas, sembilan belas, kosong, dua puluh satu. Pilihan jawapan: sembilan belas, dua puluh satu, dua puluh.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/b86f786421f5e4cf66038a139c0ac03b_leda-order-soalan-7.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/b86f786421f5e4cf66038a139c0ac03b_leda-order-soalan-7.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "19",
+      "21",
+      "20"
+    ],
+    "input": "Apakah nombor sebelum dua puluh satu? lapan belas, sembilan belas, kosong, dua puluh satu.\n\nsembilan belas.\n\ndua puluh satu.\n\ndua puluh."
+  },
+  {
+    "m": "order",
+    "k": "soalan-8",
+    "version": "6b1a1578bbca31cb8deb9e1d",
+    "stem": "Apakah nombor selepas 88?",
+    "choices": [
+      "88",
+      "89",
+      "90"
+    ],
+    "script": "Apakah nombor selepas lapan puluh lapan? lapan puluh tujuh, lapan puluh lapan, kosong, sembilan puluh. Pilihan jawapan: lapan puluh lapan, lapan puluh sembilan, sembilan puluh.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/9f67ec0fab3bf1ce8e2f71e11d4aad61_leda-order-soalan-8.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/9f67ec0fab3bf1ce8e2f71e11d4aad61_leda-order-soalan-8.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "88",
+      "89",
+      "90"
+    ],
+    "input": "Apakah nombor selepas lapan puluh lapan? lapan puluh tujuh, lapan puluh lapan, kosong, sembilan puluh.\n\nlapan puluh lapan.\n\nlapan puluh sembilan.\n\nsembilan puluh."
+  },
+  {
+    "m": "order",
+    "k": "soalan-9",
+    "version": "6b1a1578bbca31cb8deb9e1d",
+    "stem": "Bilang menaik empat-empat. Ketik nombor yang hilang.",
+    "choices": [
+      "62",
+      "64",
+      "60"
+    ],
+    "script": "Bilang menaik empat-empat. Ketik nombor yang hilang. lima puluh empat, lima puluh lapan, kosong, enam puluh enam. Pilihan jawapan: enam puluh dua, enam puluh empat, enam puluh.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/8715a06a297c4e61ef4e2076beca9c1f_leda-order-soalan-9.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/8715a06a297c4e61ef4e2076beca9c1f_leda-order-soalan-9.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "62",
+      "64",
+      "60"
+    ],
+    "input": "Bilang menaik empat-empat. Ketik nombor yang hilang. lima puluh empat, lima puluh lapan, kosong, enam puluh enam.\n\nenam puluh dua.\n\nenam puluh empat.\n\nenam puluh."
+  },
+  {
+    "m": "order",
+    "k": "soalan-10",
+    "version": "6b1a1578bbca31cb8deb9e1d",
+    "stem": "Bilang menurun sepuluh-sepuluh. Ketik nombor yang hilang.",
+    "choices": [
+      "85",
+      "84",
+      "74"
+    ],
+    "script": "Bilang menurun sepuluh-sepuluh. Ketik nombor yang hilang. sembilan puluh empat, kosong, tujuh puluh empat, enam puluh empat. Pilihan jawapan: lapan puluh lima, lapan puluh empat, tujuh puluh empat.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/1e9641d24f87c8f6c97751595c51ed3a_leda-order-soalan-10.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/1e9641d24f87c8f6c97751595c51ed3a_leda-order-soalan-10.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "85",
+      "84",
+      "74"
+    ],
+    "input": "Bilang menurun sepuluh-sepuluh. Ketik nombor yang hilang. sembilan puluh empat, kosong, tujuh puluh empat, enam puluh empat.\n\nlapan puluh lima.\n\nlapan puluh empat.\n\ntujuh puluh empat."
+  },
+  {
+    "m": "order",
+    "k": "soalan-11",
+    "version": "6b1a1578bbca31cb8deb9e1d",
+    "stem": "Bilang menaik sepuluh-sepuluh. Ketik nombor yang hilang.",
+    "choices": [
+      "99",
+      "90",
+      "100"
+    ],
+    "script": "Bilang menaik sepuluh-sepuluh. Ketik nombor yang hilang. tujuh puluh, lapan puluh, sembilan puluh, kosong. Pilihan jawapan: sembilan puluh sembilan, sembilan puluh, seratus.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/30a7f2407d3d34cf26233ede29ab3df8_leda-order-soalan-11.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/30a7f2407d3d34cf26233ede29ab3df8_leda-order-soalan-11.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "99",
+      "90",
+      "100"
+    ],
+    "input": "Bilang menaik sepuluh-sepuluh. Ketik nombor yang hilang. tujuh puluh, lapan puluh, sembilan puluh, kosong.\n\nsembilan puluh sembilan.\n\nsembilan puluh.\n\nseratus."
+  },
+  {
+    "m": "pattern",
+    "k": "soalan-0",
+    "version": "6b1a157b5b68abbf7e9efd47",
+    "stem": "Apakah nombor dalam ruang kosong?",
+    "choices": [
+      "8",
+      "9",
+      "5"
+    ],
+    "script": "Apakah nombor dalam ruang kosong? lima. lapan. lima. lapan. lima. lapan. ruang kosong. A. lapan. B. sembilan. C. lima.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/d3c72bf0d0392fa025c5470505dff207_leda-pattern-soalan-0.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/d3c72bf0d0392fa025c5470505dff207_leda-pattern-soalan-0.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "8",
+      "9",
+      "5"
+    ],
+    "input": "Apakah nombor dalam ruang kosong? lima. lapan. lima. lapan. lima. lapan. ruang kosong.\n\nlapan.\n\nsembilan.\n\nlima."
+  },
+  {
+    "m": "pattern",
+    "k": "soalan-1",
+    "version": "6b1a157b5b68abbf7e9efd47",
+    "stem": "Ketik nombor yang hilang.",
+    "choices": [
+      "27",
+      "28",
+      "29"
+    ],
+    "script": "Ketik nombor yang hilang. dua puluh dua. dua puluh empat. dua puluh enam. ruang kosong. tiga puluh. A. dua puluh tujuh. B. dua puluh lapan. C. dua puluh sembilan.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/af00b64261c29f5dbc11a340f8f8d899_leda-pattern-soalan-1.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/af00b64261c29f5dbc11a340f8f8d899_leda-pattern-soalan-1.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "27",
+      "28",
+      "29"
+    ],
+    "input": "Ketik nombor yang hilang. dua puluh dua. dua puluh empat. dua puluh enam. ruang kosong. tiga puluh.\n\ndua puluh tujuh.\n\ndua puluh lapan.\n\ndua puluh sembilan."
+  },
+  {
+    "m": "pattern",
+    "k": "soalan-2",
+    "version": "6b1a157b5b68abbf7e9efd47",
+    "stem": "Kumpulan nombor manakah yang berulang?",
+    "choices": [
+      "5, 2",
+      "2, 5",
+      "2, 2"
+    ],
+    "script": "Kumpulan nombor manakah yang berulang? dua. lima. dua. lima. dua. lima. A. lima, dua. B. dua, lima. C. dua, dua.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/eee57d6328fcf56583267001b768963b_leda-pattern-soalan-2.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/eee57d6328fcf56583267001b768963b_leda-pattern-soalan-2.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "5, 2",
+      "2, 5",
+      "2, 2"
+    ],
+    "input": "Kumpulan nombor manakah yang berulang? dua. lima. dua. lima. dua. lima.\n\nlima, dua.\n\ndua, lima.\n\ndua, dua."
+  },
+  {
+    "m": "pattern",
+    "k": "soalan-3",
+    "version": "6b1a157b5b68abbf7e9efd47",
+    "stem": "Apakah nombor dalam ruang kosong?",
+    "choices": [
+      "8",
+      "4",
+      "9"
+    ],
+    "script": "Apakah nombor dalam ruang kosong? empat. sembilan. empat. sembilan. empat. sembilan. ruang kosong. A. lapan. B. empat. C. sembilan.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/b8879f7afc34bcb2e983d5abc5dbec8a_leda-pattern-soalan-3.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/b8879f7afc34bcb2e983d5abc5dbec8a_leda-pattern-soalan-3.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "8",
+      "4",
+      "9"
+    ],
+    "input": "Apakah nombor dalam ruang kosong? empat. sembilan. empat. sembilan. empat. sembilan. ruang kosong.\n\nlapan.\n\nempat.\n\nsembilan."
+  },
+  {
+    "m": "pattern",
+    "k": "soalan-4",
+    "version": "6b1a157b5b68abbf7e9efd47",
+    "stem": "Apakah langkahnya setiap kali?",
+    "choices": [
+      "Turun dua",
+      "Naik satu",
+      "Naik dua"
+    ],
+    "script": "Apakah langkahnya setiap kali? enam belas. lapan belas. dua puluh. dua puluh dua. A. Turun dua. B. Naik satu. C. Naik dua.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/22403abe87e4f9006d0dd6b1d0325e32_leda-pattern-soalan-4.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/22403abe87e4f9006d0dd6b1d0325e32_leda-pattern-soalan-4.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "Turun dua",
+      "Naik satu",
+      "Naik dua"
+    ],
+    "input": "Apakah langkahnya setiap kali? enam belas. lapan belas. dua puluh. dua puluh dua.\n\nTurun dua.\n\nNaik satu.\n\nNaik dua."
+  },
+  {
+    "m": "pattern",
+    "k": "soalan-5",
+    "version": "6b1a157b5b68abbf7e9efd47",
+    "stem": "Apakah nombor dalam ruang kosong?",
+    "choices": [
+      "38",
+      "37",
+      "39"
+    ],
+    "script": "Apakah nombor dalam ruang kosong? tiga puluh dua. tiga puluh empat. tiga puluh enam. ruang kosong. empat puluh. A. tiga puluh lapan. B. tiga puluh tujuh. C. tiga puluh sembilan.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/20ff1b8bc86adffe56e11e2b409dbdcd_leda-pattern-soalan-5.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/20ff1b8bc86adffe56e11e2b409dbdcd_leda-pattern-soalan-5.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "38",
+      "37",
+      "39"
+    ],
+    "input": "Apakah nombor dalam ruang kosong? tiga puluh dua. tiga puluh empat. tiga puluh enam. ruang kosong. empat puluh.\n\ntiga puluh lapan.\n\ntiga puluh tujuh.\n\ntiga puluh sembilan."
+  },
+  {
+    "m": "pattern",
+    "k": "soalan-6",
+    "version": "6b1a157b5b68abbf7e9efd47",
+    "stem": "Apakah nombor dalam ruang kosong?",
+    "choices": [
+      "45",
+      "41",
+      "42"
+    ],
+    "script": "Apakah nombor dalam ruang kosong? lima puluh tujuh. lima puluh dua. empat puluh tujuh. ruang kosong. tiga puluh tujuh. A. empat puluh lima. B. empat puluh satu. C. empat puluh dua.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/c75d8a6e35a172717968f310c55ec70f_leda-pattern-soalan-6.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/c75d8a6e35a172717968f310c55ec70f_leda-pattern-soalan-6.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "45",
+      "41",
+      "42"
+    ],
+    "input": "Apakah nombor dalam ruang kosong? lima puluh tujuh. lima puluh dua. empat puluh tujuh. ruang kosong. tiga puluh tujuh.\n\nempat puluh lima.\n\nempat puluh satu.\n\nempat puluh dua."
+  },
+  {
+    "m": "pattern",
+    "k": "soalan-7",
+    "version": "6b1a157b5b68abbf7e9efd47",
+    "stem": "Kumpulan nombor manakah yang berulang?",
+    "choices": [
+      "4, 6, 1",
+      "1, 4",
+      "1, 4, 6"
+    ],
+    "script": "Kumpulan nombor manakah yang berulang? satu. empat. enam. satu. empat. enam. satu. empat. enam. A. empat, enam, satu. B. satu, empat. C. satu, empat, enam.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/3e67155af8a3764b6c507762b25e8a94_leda-pattern-soalan-7.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/3e67155af8a3764b6c507762b25e8a94_leda-pattern-soalan-7.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "4, 6, 1",
+      "1, 4",
+      "1, 4, 6"
+    ],
+    "input": "Kumpulan nombor manakah yang berulang? satu. empat. enam. satu. empat. enam. satu. empat. enam.\n\nempat, enam, satu.\n\nsatu, empat.\n\nsatu, empat, enam."
+  },
+  {
+    "m": "pattern",
+    "k": "soalan-8",
+    "version": "6b1a157b5b68abbf7e9efd47",
+    "stem": "Apakah nombor dalam ruang kosong?",
+    "choices": [
+      "2",
+      "6",
+      "9"
+    ],
+    "script": "Apakah nombor dalam ruang kosong? dua. enam. sembilan. dua. enam. sembilan. dua. ruang kosong. sembilan. A. dua. B. enam. C. sembilan.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/43a72e034fe6ad5b70432f13e910088e_leda-pattern-soalan-8.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/43a72e034fe6ad5b70432f13e910088e_leda-pattern-soalan-8.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "2",
+      "6",
+      "9"
+    ],
+    "input": "Apakah nombor dalam ruang kosong? dua. enam. sembilan. dua. enam. sembilan. dua. ruang kosong. sembilan.\n\ndua.\n\nenam.\n\nsembilan."
+  },
+  {
+    "m": "pattern",
+    "k": "soalan-9",
+    "version": "6b1a157b5b68abbf7e9efd47",
+    "stem": "Apakah langkahnya setiap kali?",
+    "choices": [
+      "Naik sepuluh",
+      "Turun lima",
+      "Naik lima"
+    ],
+    "script": "Apakah langkahnya setiap kali? enam puluh tiga. enam puluh lapan. tujuh puluh tiga. tujuh puluh lapan. A. Naik sepuluh. B. Turun lima. C. Naik lima.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/3d4cac4dfbf9c5ee2102e1c980f82270_leda-pattern-soalan-9.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/3d4cac4dfbf9c5ee2102e1c980f82270_leda-pattern-soalan-9.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "Naik sepuluh",
+      "Turun lima",
+      "Naik lima"
+    ],
+    "input": "Apakah langkahnya setiap kali? enam puluh tiga. enam puluh lapan. tujuh puluh tiga. tujuh puluh lapan.\n\nNaik sepuluh.\n\nTurun lima.\n\nNaik lima."
+  },
+  {
+    "m": "pattern",
+    "k": "soalan-10",
+    "version": "6b1a157b5b68abbf7e9efd47",
+    "stem": "Apakah nombor dalam ruang kosong?",
+    "choices": [
+      "86",
+      "76",
+      "75"
+    ],
+    "script": "Apakah nombor dalam ruang kosong? empat puluh enam. lima puluh enam. enam puluh enam. ruang kosong. lapan puluh enam. A. lapan puluh enam. B. tujuh puluh enam. C. tujuh puluh lima.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/085ec762b648720f32348ea040809578_leda-pattern-soalan-10.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/085ec762b648720f32348ea040809578_leda-pattern-soalan-10.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "86",
+      "76",
+      "75"
+    ],
+    "input": "Apakah nombor dalam ruang kosong? empat puluh enam. lima puluh enam. enam puluh enam. ruang kosong. lapan puluh enam.\n\nlapan puluh enam.\n\ntujuh puluh enam.\n\ntujuh puluh lima."
+  },
+  {
+    "m": "pattern",
+    "k": "soalan-11",
+    "version": "6b1a157b5b68abbf7e9efd47",
+    "stem": "Apakah nombor dalam ruang kosong?",
+    "choices": [
+      "53",
+      "63",
+      "54"
+    ],
+    "script": "Apakah nombor dalam ruang kosong? lapan puluh tiga. tujuh puluh tiga. enam puluh tiga. ruang kosong. empat puluh tiga. A. lima puluh tiga. B. enam puluh tiga. C. lima puluh empat.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/ba81f847cbafe1578cbaba1a34bcd0e7_leda-pattern-soalan-11.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/ba81f847cbafe1578cbaba1a34bcd0e7_leda-pattern-soalan-11.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "53",
+      "63",
+      "54"
+    ],
+    "input": "Apakah nombor dalam ruang kosong? lapan puluh tiga. tujuh puluh tiga. enam puluh tiga. ruang kosong. empat puluh tiga.\n\nlima puluh tiga.\n\nenam puluh tiga.\n\nlima puluh empat."
+  },
+  {
+    "m": "estimate",
+    "k": "lebih-ask",
+    "version": "6b1a157e1bef3050b319c430",
+    "stem": "Bandingkan blok dalam kumpulan misi dengan rujukan. Pilih ayat yang munasabah.",
+    "choices": [
+      "Kurang daripada 10",
+      "Lebih daripada 10",
+      "Tepat 10"
+    ],
+    "script": "Bandingkan blok dalam kumpulan misi dengan rujukan. Pilih ayat yang munasabah. Kurang daripada sepuluh. Lebih daripada sepuluh. Tepat sepuluh.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/29e52ee9b757a2933fd0a9c42923e337_leda-estimate-lebih-ask.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/29e52ee9b757a2933fd0a9c42923e337_leda-estimate-lebih-ask.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "Kurang daripada 10",
+      "Lebih daripada 10",
+      "Tepat 10"
+    ],
+    "input": "Bandingkan blok dalam kumpulan misi dengan rujukan. Pilih ayat yang munasabah.\n\nKurang daripada sepuluh.\n\nLebih daripada sepuluh.\n\nTepat sepuluh."
+  },
+  {
+    "m": "estimate",
+    "k": "kurang-ask",
+    "version": "6b1a157e1bef3050b319c430",
+    "stem": "Bandingkan penutup dalam kumpulan misi dengan rujukan 20.",
+    "choices": [
+      "Kurang daripada 20",
+      "Tepat 20",
+      "Lebih daripada 20"
+    ],
+    "script": "Bandingkan penutup dalam kumpulan misi dengan rujukan dua puluh. Kurang daripada dua puluh. Tepat dua puluh. Lebih daripada dua puluh.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/f429ad408c2d65ca9ecf2bcb6ab769a0_leda-estimate-kurang-ask.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/f429ad408c2d65ca9ecf2bcb6ab769a0_leda-estimate-kurang-ask.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "Kurang daripada 20",
+      "Tepat 20",
+      "Lebih daripada 20"
+    ],
+    "input": "Bandingkan penutup dalam kumpulan misi dengan rujukan dua puluh.\n\nKurang daripada dua puluh.\n\nTepat dua puluh.\n\nLebih daripada dua puluh."
+  },
+  {
+    "m": "estimate",
+    "k": "hampir-ask",
+    "version": "6b1a157e1bef3050b319c430",
+    "stem": "Kumpulan misi nampak hampir sama banyak dengan rujukan 10 pemadam. Pilih anggaran terbaik.",
+    "choices": [
+      "Lebih kurang 2",
+      "Lebih kurang 30",
+      "Lebih kurang 10"
+    ],
+    "script": "Kumpulan misi nampak hampir sama banyak dengan rujukan sepuluh pemadam. Pilih anggaran terbaik. Lebih kurang dua. Lebih kurang tiga puluh. Lebih kurang sepuluh.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/fcfbcbbded7251897cc5cade8633fe06_leda-estimate-hampir-ask.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/fcfbcbbded7251897cc5cade8633fe06_leda-estimate-hampir-ask.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "Lebih kurang 2",
+      "Lebih kurang 30",
+      "Lebih kurang 10"
+    ],
+    "input": "Kumpulan misi nampak hampir sama banyak dengan rujukan sepuluh pemadam. Pilih anggaran terbaik.\n\nLebih kurang dua.\n\nLebih kurang tiga puluh.\n\nLebih kurang sepuluh."
+  },
+  {
+    "m": "estimate",
+    "k": "antara-ask",
+    "version": "6b1a157e1bef3050b319c430",
+    "stem": "Kumpulan misi lebih banyak daripada 10 blok, tetapi kurang daripada 20. Pilih anggaran yang munasabah.",
+    "choices": [
+      "Lebih kurang 25",
+      "Lebih kurang 15",
+      "Lebih kurang 5"
+    ],
+    "script": "Kumpulan misi lebih banyak daripada sepuluh blok, tetapi kurang daripada dua puluh. Pilih anggaran yang munasabah. Lebih kurang dua puluh lima. Lebih kurang lima belas. Lebih kurang lima.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/4d4bf315d149c40ade7c5cb39f78fd87_leda-estimate-antara-ask.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/4d4bf315d149c40ade7c5cb39f78fd87_leda-estimate-antara-ask.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "Lebih kurang 25",
+      "Lebih kurang 15",
+      "Lebih kurang 5"
+    ],
+    "input": "Kumpulan misi lebih banyak daripada sepuluh blok, tetapi kurang daripada dua puluh. Pilih anggaran yang munasabah.\n\nLebih kurang dua puluh lima.\n\nLebih kurang lima belas.\n\nLebih kurang lima."
+  },
+  {
+    "m": "estimate",
+    "k": "tepat-ask",
+    "version": "6b1a157e1bef3050b319c430",
+    "stem": "Aina membandingkan dua dulang. Adam membilang satu demi satu. Siapa mendapat bilangan tepat?",
+    "choices": [
+      "Adam",
+      "Aina",
+      "Kedua-duanya mesti tepat"
+    ],
+    "script": "Aina membandingkan dua dulang. Adam membilang satu demi satu. Siapa mendapat bilangan tepat? Adam. Aina. Kedua-duanya mesti tepat.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/ab26a97119ec7033e5dac82e0514f47a_leda-estimate-tepat-ask.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/ab26a97119ec7033e5dac82e0514f47a_leda-estimate-tepat-ask.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "Adam",
+      "Aina",
+      "Kedua-duanya mesti tepat"
+    ],
+    "input": "Aina membandingkan dua dulang. Adam membilang satu demi satu. Siapa mendapat bilangan tepat?\n\nAdam.\n\nAina.\n\nKedua-duanya mesti tepat."
+  },
+  {
+    "m": "estimate",
+    "k": "sama-saiz-ask",
+    "version": "6b1a157e1bef3050b319c430",
+    "stem": "Suku mahu menganggar bilangan penutup kecil. Kumpulan mana paling sesuai dijadikan rujukan?",
+    "choices": [
+      "Penutup besar yang belum dikira",
+      "Bola kecil yang belum dikira",
+      "10 penutup kecil sama saiz"
+    ],
+    "script": "Suku mahu menganggar bilangan penutup kecil. Kumpulan mana paling sesuai dijadikan rujukan? Penutup besar yang belum dikira. Bola kecil yang belum dikira. sepuluh penutup kecil sama saiz.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/42fae222d4ed5cc0391bb098a1dc1c29_leda-estimate-sama-saiz-ask.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/42fae222d4ed5cc0391bb098a1dc1c29_leda-estimate-sama-saiz-ask.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "Penutup besar yang belum dikira",
+      "Bola kecil yang belum dikira",
+      "10 penutup kecil sama saiz"
+    ],
+    "input": "Suku mahu menganggar bilangan penutup kecil. Kumpulan mana paling sesuai dijadikan rujukan?\n\nPenutup besar yang belum dikira.\n\nBola kecil yang belum dikira.\n\nsepuluh penutup kecil sama saiz."
+  },
+  {
+    "m": "estimate",
+    "k": "kurang-baru-ask",
+    "version": "6b1a157e1bef3050b319c430",
+    "stem": "Guli dalam kumpulan misi kurang daripada kumpulan rujukan 30. Pilih anggaran munasabah.",
+    "choices": [
+      "Lebih kurang 25",
+      "Lebih kurang 40",
+      "Lebih kurang 60"
+    ],
+    "script": "Guli dalam kumpulan misi kurang daripada kumpulan rujukan tiga puluh. Pilih anggaran munasabah. Lebih kurang dua puluh lima. Lebih kurang empat puluh. Lebih kurang enam puluh.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/154a999cfa20bc3bc6c567a49fc18b5c_leda-estimate-kurang-baru-ask.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/154a999cfa20bc3bc6c567a49fc18b5c_leda-estimate-kurang-baru-ask.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "Lebih kurang 25",
+      "Lebih kurang 40",
+      "Lebih kurang 60"
+    ],
+    "input": "Guli dalam kumpulan misi kurang daripada kumpulan rujukan tiga puluh. Pilih anggaran munasabah.\n\nLebih kurang dua puluh lima.\n\nLebih kurang empat puluh.\n\nLebih kurang enam puluh."
+  },
+  {
+    "m": "estimate",
+    "k": "antara-baru-ask",
+    "version": "6b1a157e1bef3050b319c430",
+    "stem": "Penutup dalam kumpulan misi lebih daripada 20 tetapi kurang daripada 30. Pilih anggaran terbaik.",
+    "choices": [
+      "Lebih kurang 35",
+      "Lebih kurang 15",
+      "Lebih kurang 25"
+    ],
+    "script": "Penutup dalam kumpulan misi lebih daripada dua puluh tetapi kurang daripada tiga puluh. Pilih anggaran terbaik. Lebih kurang tiga puluh lima. Lebih kurang lima belas. Lebih kurang dua puluh lima.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/4aed549e81e211fd69a7dd9b594bac5b_leda-estimate-antara-baru-ask.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/4aed549e81e211fd69a7dd9b594bac5b_leda-estimate-antara-baru-ask.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "Lebih kurang 35",
+      "Lebih kurang 15",
+      "Lebih kurang 25"
+    ],
+    "input": "Penutup dalam kumpulan misi lebih daripada dua puluh tetapi kurang daripada tiga puluh. Pilih anggaran terbaik.\n\nLebih kurang tiga puluh lima.\n\nLebih kurang lima belas.\n\nLebih kurang dua puluh lima."
+  },
+  {
+    "m": "estimate",
+    "k": "alasan-ask",
+    "version": "6b1a157e1bef3050b319c430",
+    "stem": "Dulang misi lebih banyak daripada 10 tetapi kurang daripada 20. Apakah alasan untuk memilih lebih kurang 15?",
+    "choices": [
+      "Dulang misi berwarna kuning",
+      "15 berada di antara 10 dengan 20",
+      "Semua anggaran mesti nombor genap"
+    ],
+    "script": "Dulang misi lebih banyak daripada sepuluh tetapi kurang daripada dua puluh. Apakah alasan untuk memilih lebih kurang lima belas? Dulang misi berwarna kuning. lima belas berada di antara sepuluh dengan dua puluh. Semua anggaran mesti nombor genap.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/0387fbfc2a818d3cbcd271722ffb6112_leda-estimate-alasan-ask.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/0387fbfc2a818d3cbcd271722ffb6112_leda-estimate-alasan-ask.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "Dulang misi berwarna kuning",
+      "15 berada di antara 10 dengan 20",
+      "Semua anggaran mesti nombor genap"
+    ],
+    "input": "Dulang misi lebih banyak daripada sepuluh tetapi kurang daripada dua puluh. Apakah alasan untuk memilih lebih kurang lima belas?\n\nDulang misi berwarna kuning.\n\nlima belas berada di antara sepuluh dengan dua puluh.\n\nSemua anggaran mesti nombor genap."
+  },
+  {
+    "m": "estimate",
+    "k": "banyak-jawapan-ask",
+    "version": "6b1a157e1bef3050b319c430",
+    "stem": "Ada murid menganggar 15 dan ada yang menganggar 17. Bilangan sebenar ialah 16. Apakah yang boleh kita katakan?",
+    "choices": [
+      "Kedua-duanya hampir dengan 16",
+      "Hanya anggaran yang sama dengan 16 diterima",
+      "Kedua-duanya terlalu jauh"
+    ],
+    "script": "Ada murid menganggar lima belas dan ada yang menganggar tujuh belas. Bilangan sebenar ialah enam belas. Apakah yang boleh kita katakan? Kedua-duanya hampir dengan enam belas. Hanya anggaran yang sama dengan enam belas diterima. Kedua-duanya terlalu jauh.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/f9d490600e2299efeece7a8ca542aff5_leda-estimate-banyak-jawapan-ask.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/f9d490600e2299efeece7a8ca542aff5_leda-estimate-banyak-jawapan-ask.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "Kedua-duanya hampir dengan 16",
+      "Hanya anggaran yang sama dengan 16 diterima",
+      "Kedua-duanya terlalu jauh"
+    ],
+    "input": "Ada murid menganggar lima belas dan ada yang menganggar tujuh belas. Bilangan sebenar ialah enam belas. Apakah yang boleh kita katakan?\n\nKedua-duanya hampir dengan enam belas.\n\nHanya anggaran yang sama dengan enam belas diterima.\n\nKedua-duanya terlalu jauh."
+  },
+  {
+    "m": "round",
+    "k": "cuba",
+    "version": "6b1a1581482e64ce711cfda3",
+    "stem": "Bundarkan 76 kepada puluh terdekat.",
+    "choices": [
+      "70",
+      "80",
+      "76"
+    ],
+    "script": "Bundarkan tujuh puluh enam kepada puluh terdekat.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/10bd14722155f1fff2844fbc8841bae6_leda-round-cuba.wav",
+    "anchor": null,
+    "url": null,
+    "excluded": false,
+    "spokenOptions": [
+      "70",
+      "80",
+      "76"
+    ],
+    "input": "Bundarkan tujuh puluh enam kepada puluh terdekat.\n\ntujuh puluh.\n\nlapan puluh.\n\ntujuh puluh enam."
+  },
+  {
+    "m": "pattern",
+    "k": "misi-akhir",
+    "version": "6b1a157b5b68abbf7e9efd47",
+    "stem": "Isi nombor pada label kosong.",
+    "choices": [
+      "27",
+      "29",
+      "28"
+    ],
+    "script": "Isi nombor pada label yang kosong. Pilihan satu: dua puluh tujuh. Pilihan dua: dua puluh sembilan. Pilihan tiga: dua puluh lapan.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/9905326906e4426ded2499f4a026d809_leda-pattern-misi-akhir.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/9905326906e4426ded2499f4a026d809_leda-pattern-misi-akhir.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "27",
+      "29",
+      "28"
+    ],
+    "input": "Isi nombor pada label kosong.\n\ndua puluh tujuh.\n\ndua puluh sembilan.\n\ndua puluh lapan."
+  },
+  {
+    "m": "estimate",
+    "k": "final-ask",
+    "version": "6b1a157e1bef3050b319c430",
+    "stem": "Lihat balang Suku di tengah. Pilih anggaran yang paling sesuai.",
+    "choices": [
+      "Lebih kurang 5",
+      "Lebih kurang 15",
+      "Lebih kurang 25"
+    ],
+    "script": "Lihat balang Suku di tengah. Pilih anggaran yang paling sesuai. Lebih kurang lima. Lebih kurang lima belas. Lebih kurang dua puluh lima.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/e73f812e7c9e78259fb203373c5bd033_leda-estimate-final-ask.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/e73f812e7c9e78259fb203373c5bd033_leda-estimate-final-ask.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "Lebih kurang 5",
+      "Lebih kurang 15",
+      "Lebih kurang 25"
+    ],
+    "input": "Lihat balang Suku di tengah. Pilih anggaran yang paling sesuai.\n\nLebih kurang lima.\n\nLebih kurang lima belas.\n\nLebih kurang dua puluh lima."
+  },
+  {
+    "m": "ten",
+    "k": "question-0",
+    "version": "6b17fb67591cfd1d95500fdf",
+    "stem": "Berapa biji guli di sini?",
+    "choices": [
+      "4",
+      "5",
+      "6",
+      "3"
+    ],
+    "script": "Jom jawab lima soalan. Ini latihan, bukan ujian. Berapa biji guli di sini? Pilihan jawapan. A. empat. B. lima. C. enam. D. tiga.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/7ee783ab2b93aa54f05ca05d466f9093_suku-ten-6454f8f8b693d37658a4839709d14bb17751af1a4f2301f5137657664310d934.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/7ee783ab2b93aa54f05ca05d466f9093_suku-ten-6454f8f8b693d37658a4839709d14bb17751af1a4f2301f5137657664310d934.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "4",
+      "5",
+      "6",
+      "3"
+    ],
+    "input": "Berapa biji guli di sini?\n\nempat.\n\nlima.\n\nenam.\n\ntiga."
+  },
+  {
+    "m": "ten",
+    "k": "question-1",
+    "version": "6b17fb67591cfd1d95500fdf",
+    "stem": "Lihat angka ini. Apakah sebutannya?",
+    "choices": [
+      "enam",
+      "tujuh",
+      "lapan",
+      "sembilan"
+    ],
+    "script": "Lihat angka ini. Apakah sebutannya? Pilihan jawapan. A. enam. B. tujuh. C. lapan. D. sembilan.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/f842bb74599787c1ebee67a6184274b8_suku-ten-e792ed4b09087b7ee761b3d33b08c67895cd5f7a53bd592a8071164927018657.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/f842bb74599787c1ebee67a6184274b8_suku-ten-e792ed4b09087b7ee761b3d33b08c67895cd5f7a53bd592a8071164927018657.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "enam",
+      "tujuh",
+      "lapan",
+      "sembilan"
+    ],
+    "input": "Lihat angka ini. Apakah sebutannya?\n\nenam.\n\ntujuh.\n\nlapan.\n\nsembilan."
+  },
+  {
+    "m": "ten",
+    "k": "question-2",
+    "version": "6b17fb67591cfd1d95500fdf",
+    "stem": "Pilih angka bagi “lapan”.",
+    "choices": [
+      "1",
+      "8",
+      "9",
+      "10"
+    ],
+    "script": "Pilih angka bagi “lapan”. Pilih satu angka yang sepadan.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/b5c6eeebc1ff5131fee818c08625735d_suku-ten-0169f1aa2b1f6a2128ff8e2c13df2f978fa58307bffd27ac7cc96bbdf1565d0b.wav",
+    "anchor": null,
+    "url": null,
+    "excluded": true,
+    "spokenOptions": [
+      "1",
+      "8",
+      "9",
+      "10"
+    ],
+    "input": "Pilih angka bagi “lapan”.\n\nsatu.\n\nlapan.\n\nsembilan.\n\nsepuluh."
+  },
+  {
+    "m": "ten",
+    "k": "question-3",
+    "version": "6b17fb67591cfd1d95500fdf",
+    "stem": "Pilih angka bagi “satu”.",
+    "choices": [
+      "3",
+      "4",
+      "1",
+      "2"
+    ],
+    "script": "Pilih angka bagi “satu”. Pilih satu angka yang sepadan.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/95b510737dd0870b292581d036bea351_suku-ten-fcce182a1a1e8994ecc699fe50314a413f4d5444f2c1f60cb89387fa6a24748e.wav",
+    "anchor": null,
+    "url": null,
+    "excluded": true,
+    "spokenOptions": [
+      "3",
+      "4",
+      "1",
+      "2"
+    ],
+    "input": "Pilih angka bagi “satu”.\n\ntiga.\n\nempat.\n\nsatu.\n\ndua."
+  },
+  {
+    "m": "ten",
+    "k": "question-4",
+    "version": "6b17fb67591cfd1d95500fdf",
+    "stem": "Berapa biji guli di sini?",
+    "choices": [
+      "1",
+      "2",
+      "3",
+      "10"
+    ],
+    "script": "Berapa biji guli di sini? Pilihan jawapan. A. satu. B. dua. C. tiga. D. sepuluh.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/3cb8531e6f22f91e4ae92714bd7eef5e_suku-ten-774d73035d957eda6099b30106b96ed08f9eff2b2e53d5bea264a7961bb02df3.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/3cb8531e6f22f91e4ae92714bd7eef5e_suku-ten-774d73035d957eda6099b30106b96ed08f9eff2b2e53d5bea264a7961bb02df3.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "1",
+      "2",
+      "3",
+      "10"
+    ],
+    "input": "Berapa biji guli di sini?\n\nsatu.\n\ndua.\n\ntiga.\n\nsepuluh."
+  },
+  {
+    "m": "ten",
+    "k": "question-5",
+    "version": "6b17fb67591cfd1d95500fdf",
+    "stem": "Berapa biji guli di sini? Kira setiap guli sekali.",
+    "choices": [
+      "7",
+      "8",
+      "9",
+      "10"
+    ],
+    "script": "Selamat datang ke Laluan Rahsia. Berapa biji guli di sini? Kira setiap guli sekali. Pilihan jawapan. A. tujuh. B. lapan. C. sembilan. D. sepuluh.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/c41d92ca77286b5e23c01442fbb19c8d_suku-ten-beb857c21a2800517d3f37c1704cf40053d833d12a59766879f9c60bec6cfc22.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/c41d92ca77286b5e23c01442fbb19c8d_suku-ten-beb857c21a2800517d3f37c1704cf40053d833d12a59766879f9c60bec6cfc22.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "7",
+      "8",
+      "9",
+      "10"
+    ],
+    "input": "Berapa biji guli di sini? Kira setiap guli sekali.\n\ntujuh.\n\nlapan.\n\nsembilan.\n\nsepuluh."
+  },
+  {
+    "m": "ten",
+    "k": "question-6",
+    "version": "6b17fb67591cfd1d95500fdf",
+    "stem": "Lihat angka ini. Apakah sebutannya?",
+    "choices": [
+      "lima",
+      "dua",
+      "tiga",
+      "empat"
+    ],
+    "script": "Lihat angka ini. Apakah sebutannya? Pilihan jawapan. A. lima. B. dua. C. tiga. D. empat.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/d4d7a5c3341a647eed16d0d417b46b35_suku-ten-6849e77d803b766fc131f5d8c19b00f2c2a5998596730b51b03a3937fc7cb217.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/d4d7a5c3341a647eed16d0d417b46b35_suku-ten-6849e77d803b766fc131f5d8c19b00f2c2a5998596730b51b03a3937fc7cb217.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "lima",
+      "dua",
+      "tiga",
+      "empat"
+    ],
+    "input": "Lihat angka ini. Apakah sebutannya?\n\nlima.\n\ndua.\n\ntiga.\n\nempat."
+  },
+  {
+    "m": "ten",
+    "k": "question-7",
+    "version": "6b17fb67591cfd1d95500fdf",
+    "stem": "Pilih angka bagi “empat”.",
+    "choices": [
+      "6",
+      "7",
+      "4",
+      "5"
+    ],
+    "script": "Pilih angka bagi “empat”. Pilih satu angka yang sepadan.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/4a995e9be4643e1747e8251d86123ea2_suku-ten-abdb132342db98ffa9e4953c572173d07984fc351c9de3b347902026d21a440d.wav",
+    "anchor": null,
+    "url": null,
+    "excluded": true,
+    "spokenOptions": [
+      "6",
+      "7",
+      "4",
+      "5"
+    ],
+    "input": "Pilih angka bagi “empat”.\n\nenam.\n\ntujuh.\n\nempat.\n\nlima."
+  },
+  {
+    "m": "ten",
+    "k": "question-8",
+    "version": "6b17fb67591cfd1d95500fdf",
+    "stem": "Berapa biji guli di sini? Kira setiap guli sekali.",
+    "choices": [
+      "6",
+      "7",
+      "8",
+      "5"
+    ],
+    "script": "Berapa biji guli di sini? Kira setiap guli sekali. Pilihan jawapan. A. enam. B. tujuh. C. lapan. D. lima.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/ac9b1db18fff68ae2e87fa6111a0c6fd_suku-ten-77906b7907f25678e904061910143f882b8b00ba8d557258a2403de68c0823cd.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/ac9b1db18fff68ae2e87fa6111a0c6fd_suku-ten-77906b7907f25678e904061910143f882b8b00ba8d557258a2403de68c0823cd.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "6",
+      "7",
+      "8",
+      "5"
+    ],
+    "input": "Berapa biji guli di sini? Kira setiap guli sekali.\n\nenam.\n\ntujuh.\n\nlapan.\n\nlima."
+  },
+  {
+    "m": "ten",
+    "k": "question-9",
+    "version": "6b17fb67591cfd1d95500fdf",
+    "stem": "Pilih angka bagi “sembilan”.",
+    "choices": [
+      "9",
+      "10",
+      "1",
+      "2"
+    ],
+    "script": "Pilih angka bagi “sembilan”. Pilih satu angka yang sepadan.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/f178d95ec179a59c87ec3c920ea81c15_suku-ten-0935188583de21de570b1d0dde3cc6d8be874c27caa879c33037614552f1e3f3.wav",
+    "anchor": null,
+    "url": null,
+    "excluded": true,
+    "spokenOptions": [
+      "9",
+      "10",
+      "1",
+      "2"
+    ],
+    "input": "Pilih angka bagi “sembilan”.\n\nsembilan.\n\nsepuluh.\n\nsatu.\n\ndua."
+  },
+  {
+    "m": "twenty",
+    "k": "question-0",
+    "version": "6b1809820c1d087dc462b669",
+    "stem": "Bilang guli dalam kedua-dua bekas. Ketik jumlahnya.",
+    "choices": [
+      "12",
+      "14",
+      "11",
+      "13"
+    ],
+    "script": "Bilang guli dalam kedua-dua bekas. Ketik jumlahnya. Pilihan jawapan. A. dua belas. B. empat belas. C. sebelas. D. tiga belas.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/801a27d04e64d90508c5588ae6bff533_suku-11-20-519abd8843f8149004e79fcba748cb92db8eb3a8ac1c2b9ff5bafb0722f7dd4f.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/801a27d04e64d90508c5588ae6bff533_suku-11-20-519abd8843f8149004e79fcba748cb92db8eb3a8ac1c2b9ff5bafb0722f7dd4f.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "12",
+      "14",
+      "11",
+      "13"
+    ],
+    "input": "Bilang guli dalam kedua-dua bekas. Ketik jumlahnya.\n\ndua belas.\n\nempat belas.\n\nsebelas.\n\ntiga belas."
+  },
+  {
+    "m": "twenty",
+    "k": "question-1",
+    "version": "6b1809820c1d087dc462b669",
+    "stem": "Lihat angka ini. Ketik perkataan yang sepadan.",
+    "choices": [
+      "tiga belas",
+      "empat belas",
+      "sebelas",
+      "dua belas"
+    ],
+    "script": "Lihat angka ini. Ketik perkataan yang sepadan. Pilihan jawapan. A. tiga belas. B. empat belas. C. sebelas. D. dua belas.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/ffdc6bddb9cf1b20498e9f61673528ea_suku-11-20-857543e66a1b7af9bb242899848418c6d76b517dad1ff0cf9d61a31916823093.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/ffdc6bddb9cf1b20498e9f61673528ea_suku-11-20-857543e66a1b7af9bb242899848418c6d76b517dad1ff0cf9d61a31916823093.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "tiga belas",
+      "empat belas",
+      "sebelas",
+      "dua belas"
+    ],
+    "input": "Lihat angka ini. Ketik perkataan yang sepadan.\n\ntiga belas.\n\nempat belas.\n\nsebelas.\n\ndua belas."
+  },
+  {
+    "m": "twenty",
+    "k": "question-2",
+    "version": "6b1809820c1d087dc462b669",
+    "stem": "Dengar atau baca nama nombor. Ketik angka yang sepadan.",
+    "choices": [
+      "14",
+      "12",
+      "11",
+      "13"
+    ],
+    "script": "Dengar atau baca nama nombor. Ketik angka yang sepadan. dua belas.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/f65d5201c41ca8a01bac428965b91cef_suku-11-20-999299873643011be87dc9d01b41f2f6be9a7db092e083213c068beef5007d55.wav",
+    "anchor": null,
+    "url": null,
+    "excluded": true,
+    "spokenOptions": [
+      "14",
+      "12",
+      "11",
+      "13"
+    ],
+    "input": "Dengar atau baca nama nombor. Ketik angka yang sepadan.\n\nempat belas.\n\ndua belas.\n\nsebelas.\n\ntiga belas."
+  },
+  {
+    "m": "twenty",
+    "k": "question-3",
+    "version": "6b1809820c1d087dc462b669",
+    "stem": "Lihat angka ini. Ketik perkataan yang sepadan.",
+    "choices": [
+      "empat belas",
+      "tiga belas",
+      "lima belas",
+      "dua belas"
+    ],
+    "script": "Lihat angka ini. Ketik perkataan yang sepadan. Pilihan jawapan. A. empat belas. B. tiga belas. C. lima belas. D. dua belas.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/23352abcfbaf7dd04fe3694a9c812f75_suku-11-20-d4e7f254a6041d8be7c634b1b4660327a760e0d6c1ac5557ca2099e4fce7aa08.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/23352abcfbaf7dd04fe3694a9c812f75_suku-11-20-d4e7f254a6041d8be7c634b1b4660327a760e0d6c1ac5557ca2099e4fce7aa08.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "empat belas",
+      "tiga belas",
+      "lima belas",
+      "dua belas"
+    ],
+    "input": "Lihat angka ini. Ketik perkataan yang sepadan.\n\nempat belas.\n\ntiga belas.\n\nlima belas.\n\ndua belas."
+  },
+  {
+    "m": "twenty",
+    "k": "question-4",
+    "version": "6b1809820c1d087dc462b669",
+    "stem": "Bilang guli dalam kedua-dua bekas. Ketik jumlahnya.",
+    "choices": [
+      "19",
+      "18",
+      "17",
+      "20"
+    ],
+    "script": "Bilang guli dalam kedua-dua bekas. Ketik jumlahnya. Pilihan jawapan. A. sembilan belas. B. lapan belas. C. tujuh belas. D. dua puluh.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/0c9e3e3d14387ae0e2171a23b29d1ae6_suku-11-20-5860abb59baf2582ad6546800b31616519b415e89190947b48957a8cc54200d1.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/0c9e3e3d14387ae0e2171a23b29d1ae6_suku-11-20-5860abb59baf2582ad6546800b31616519b415e89190947b48957a8cc54200d1.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "19",
+      "18",
+      "17",
+      "20"
+    ],
+    "input": "Bilang guli dalam kedua-dua bekas. Ketik jumlahnya.\n\nsembilan belas.\n\nlapan belas.\n\ntujuh belas.\n\ndua puluh."
+  },
+  {
+    "m": "twenty",
+    "k": "question-5",
+    "version": "6b1809820c1d087dc462b669",
+    "stem": "Dengar atau baca nama nombor. Ketik angka yang sepadan.",
+    "choices": [
+      "16",
+      "13",
+      "15",
+      "14"
+    ],
+    "script": "Dengar atau baca nama nombor. Ketik angka yang sepadan. lima belas.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/8d122018f2aa575d043351855f81d000_suku-11-20-132330f336d1f5bf912c8f8825b6a2c5b9591f11b641f886de57ec3bce457ef8.wav",
+    "anchor": null,
+    "url": null,
+    "excluded": true,
+    "spokenOptions": [
+      "16",
+      "13",
+      "15",
+      "14"
+    ],
+    "input": "Dengar atau baca nama nombor. Ketik angka yang sepadan.\n\nenam belas.\n\ntiga belas.\n\nlima belas.\n\nempat belas."
+  },
+  {
+    "m": "twenty",
+    "k": "question-6",
+    "version": "6b1809820c1d087dc462b669",
+    "stem": "Lihat angka ini. Ketik perkataan yang sepadan.",
+    "choices": [
+      "empat belas",
+      "enam belas",
+      "lima belas",
+      "tujuh belas"
+    ],
+    "script": "Lihat angka ini. Ketik perkataan yang sepadan. Pilihan jawapan. A. empat belas. B. enam belas. C. lima belas. D. tujuh belas.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/2bdbdae2ff5520083ea8045f5ba77159_suku-11-20-03a31e97444bf802d12f1ae5488942ed937e3327659a08801f3808ae4bfb22bc.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/2bdbdae2ff5520083ea8045f5ba77159_suku-11-20-03a31e97444bf802d12f1ae5488942ed937e3327659a08801f3808ae4bfb22bc.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "empat belas",
+      "enam belas",
+      "lima belas",
+      "tujuh belas"
+    ],
+    "input": "Lihat angka ini. Ketik perkataan yang sepadan.\n\nempat belas.\n\nenam belas.\n\nlima belas.\n\ntujuh belas."
+  },
+  {
+    "m": "twenty",
+    "k": "question-7",
+    "version": "6b1809820c1d087dc462b669",
+    "stem": "Bilang guli dalam kedua-dua bekas. Ketik jumlahnya.",
+    "choices": [
+      "17",
+      "16",
+      "18",
+      "15"
+    ],
+    "script": "Bilang guli dalam kedua-dua bekas. Ketik jumlahnya. Pilihan jawapan. A. tujuh belas. B. enam belas. C. lapan belas. D. lima belas.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/1595a28edca264a6fc2ee9fe81e6268f_suku-11-20-3681f9b4c2838cfbdd2e7ba025fb2f28ec4323f5750e3773c547038e91f38013.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/1595a28edca264a6fc2ee9fe81e6268f_suku-11-20-3681f9b4c2838cfbdd2e7ba025fb2f28ec4323f5750e3773c547038e91f38013.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "17",
+      "16",
+      "18",
+      "15"
+    ],
+    "input": "Bilang guli dalam kedua-dua bekas. Ketik jumlahnya.\n\ntujuh belas.\n\nenam belas.\n\nlapan belas.\n\nlima belas."
+  },
+  {
+    "m": "twenty",
+    "k": "question-8",
+    "version": "6b1809820c1d087dc462b669",
+    "stem": "Dengar atau baca nama nombor. Ketik angka yang sepadan.",
+    "choices": [
+      "17",
+      "19",
+      "16",
+      "18"
+    ],
+    "script": "Dengar atau baca nama nombor. Ketik angka yang sepadan. lapan belas.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/3bf377a85735a325707f12440862f1cc_suku-11-20-43fcafe0a8c59bb1fda372f00dd72c0e147e0112de36fc75f15dcf69a6b56235.wav",
+    "anchor": null,
+    "url": null,
+    "excluded": true,
+    "spokenOptions": [
+      "17",
+      "19",
+      "16",
+      "18"
+    ],
+    "input": "Dengar atau baca nama nombor. Ketik angka yang sepadan.\n\ntujuh belas.\n\nsembilan belas.\n\nenam belas.\n\nlapan belas."
+  },
+  {
+    "m": "twenty",
+    "k": "question-9",
+    "version": "6b1809820c1d087dc462b669",
+    "stem": "Lihat angka ini. Ketik perkataan yang sepadan.",
+    "choices": [
+      "dua puluh",
+      "tujuh belas",
+      "sembilan belas",
+      "lapan belas"
+    ],
+    "script": "Lihat angka ini. Ketik perkataan yang sepadan. Pilihan jawapan. A. dua puluh. B. tujuh belas. C. sembilan belas. D. lapan belas.",
+    "sourceUrl": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/66035a92d033a6697fb2bbc8ac7506f0_suku-11-20-f6b75ac2d871776e67d1eebc9891830a50ae102f4850df480cc3d1b74978fcb3.wav",
+    "anchor": null,
+    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/66035a92d033a6697fb2bbc8ac7506f0_suku-11-20-f6b75ac2d871776e67d1eebc9891830a50ae102f4850df480cc3d1b74978fcb3.wav",
+    "excluded": false,
+    "spokenOptions": [
+      "dua puluh",
+      "tujuh belas",
+      "sembilan belas",
+      "lapan belas"
+    ],
+    "input": "Lihat angka ini. Ketik perkataan yang sepadan.\n\ndua puluh.\n\ntujuh belas.\n\nsembilan belas.\n\nlapan belas."
+  }
+]

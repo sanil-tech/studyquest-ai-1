@@ -1,3 +1,4 @@
+import useStudyQuestMediaClock from "@/components/useStudyQuestMediaClock";
 import React,{useContext,useEffect,useRef,useState} from "react";
 import {ReviewNarrationContext} from "@/lib/reviewNarrationContext";
 import "./suku-next-cue.css";
@@ -8,11 +9,12 @@ export function ReviewNarrationSwitch(){
  const ctx=useContext(ReviewNarrationContext);
  return ctx&&<SukuVoiceToggle enabled={ctx.enabled} onToggle={ctx.toggle}/>;
 }
-export default function ReviewNarration({slot,waiting=false,overrideUrl,onPlayback}){
+export default function ReviewNarration({slot,waiting=false,overrideUrl,onPlayback,onClock}){
  const ctx=useContext(ReviewNarrationContext);
  const player=useRef(null);
  const [failure,setFailure]=useState(null);
  const url=overrideUrl ?? ctx?.urls?.[slot],enabled=ctx?.enabled;
+ useStudyQuestMediaClock(player,url&&enabled&&!waiting&&onClock?slot+"|"+url:"",onClock);
  useEffect(()=>{
    const el=player.current;
    if(!el||!url||!enabled||waiting)return;
