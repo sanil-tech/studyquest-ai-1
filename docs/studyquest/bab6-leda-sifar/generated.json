@@ -1396,5 +1396,53 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3ebe5dc7762794daa4c9c1fa6a8e0064_speech_e7507888.audio",
     "voice": "Leda",
     "model": "gemini_2_5_flash_tts"
+  },
+  "Betul! Piring kotak biru lebih tinggi. Kotak biru lebih ringan.": {
+    "text": "Betul! Piring kotak biru lebih tinggi. Kotak biru lebih ringan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3a0066ee7334b9a2463153300a4e9446_speech_da28bca8.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Sebelum menimbang, apa yang kamu periksa? Sentuh satu jawapan.": {
+    "text": "Sebelum menimbang, apa yang kamu periksa? Sentuh satu jawapan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/36baf953e1105621950f0e8a6801b010_speech_2a948547.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Piring kosong seimbang.": {
+    "text": "Piring kosong seimbang.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/74dc714671d5955b75f999d528ab121a_speech_7be41497.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Piring kiri lebih tinggi.": {
+    "text": "Piring kiri lebih tinggi.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8fc8913af7b7910a63e24c27065655ec_speech_412d9fcc.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Piring kanan lebih tinggi.": {
+    "text": "Piring kanan lebih tinggi.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d0148b641d45e86a6a16a296b00f06df_speech_bdb64451.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Betul! Sebelum menimbang, piring kosong mesti sama tinggi.": {
+    "text": "Betul! Sebelum menimbang, piring kosong mesti sama tinggi.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5292ce38d222d90d4544eba588934a06_speech_41df146b.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Dua beg berlainan saiz pada piring sama tinggi. Apakah yang sama? Sentuh satu jawapan.": {
+    "text": "Dua beg berlainan saiz pada piring sama tinggi. Apakah yang sama? Sentuh satu jawapan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7463f70c140938940970cee7c533f2ea_speech_082be55e.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Jisim.": {
+    "text": "Jisim.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/29e8f4f5e64c6dec375ac734807051ea_speech_4b1391ff.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
   }
 }
