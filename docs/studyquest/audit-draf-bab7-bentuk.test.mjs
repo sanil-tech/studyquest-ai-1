@@ -5,6 +5,28 @@ import { readFileSync } from 'node:fs';
 const draft = JSON.parse(readFileSync(new URL('../../src/data/kssr/draf-studio-bab7.json', import.meta.url)));
 const expected = ['7.1.1', '7.1.2', '7.1.3', '7.1.4', '7.2.1', '7.2.2', '7.2.3', '7.2.4', '7.3.1'];
 
+test('kontrak rajah meliputi semua 158 demo, latihan dan soalan', () => {
+  const catalog = JSON.parse(readFileSync(new URL('../../src/data/kssr/draf-visual-bab7.json', import.meta.url)));
+  const types = ['shape-grid','shape-sequence','shape-trace','shape-trace-gallery','shape-zones','shape-choice-bank','shape-composition','shape-pairs'];
+  let count = 0;
+  for (const lesson of draft) {
+    for (const section of ['teroka','cuba','core','bonus']) {
+      const group = catalog[lesson.id][section];
+      assert.equal(group.length, lesson[section].length);
+      for (const entry of group) {
+        count++;
+        assert.ok(types.includes(entry.type));
+        if (section === 'core' || section === 'bonus') {
+          assert.equal(entry.showResult, 'on-feedback');
+          assert.ok(entry.accessibleBrief);
+          if (entry.type === 'shape-trace') assert.equal(entry.stage, 'setup');
+        }
+      }
+    }
+  }
+  assert.equal(count, 158);
+});
+
 test('semua sembilan subtopik ikut urutan buku', () => {
   assert.deepEqual(draft.flatMap(m => m.sp), expected);
   assert.equal(new Set(draft.map(m => m.id)).size, 9);
