@@ -661,6 +661,965 @@
           7.04
         ]
       ]
+    },
+    "cuba-3-0": {
+      "parts": [
+        "Sentuh kedua-dua permukaan rata silinder.",
+        "Permukaan atas.",
+        "Bahagian melengkung.",
+        "Permukaan bawah."
+      ],
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "duration": 8.4,
+      "sha256": "688e9fabc8acad5159ffba0ead12d48b09e1321588bc0f030085f4f5d100de41",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/44a4522908a422c272ac2b3459e62f4c_speech_d29eea49.audio",
+      "windows": [
+        [
+          3.015,
+          3.395,
+          4.69,
+          5.025
+        ],
+        [
+          5.025,
+          5.395,
+          6.58,
+          6.9
+        ],
+        [
+          6.9,
+          7.255,
+          8.4,
+          8.4
+        ]
+      ]
+    },
+    "cuba-3-1": {
+      "parts": [
+        "Pilih satu lagi.",
+        "Permukaan atas.",
+        "Bahagian melengkung.",
+        "Permukaan bawah."
+      ],
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "duration": 7.64,
+      "sha256": "81f3b76b79d360f99c7132822545441ec1b92cb7070515713b753020cb899e02",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/554fea1a6d9524093e6f8538caf5be4b_speech_a8e63b94.audio",
+      "windows": [
+        [
+          1.595,
+          1.875,
+          3.61,
+          3.92
+        ],
+        [
+          3.92,
+          4.265,
+          5.63,
+          5.905
+        ],
+        [
+          5.905,
+          6.215,
+          7.64,
+          7.64
+        ]
+      ]
+    },
+    "soalan-0": {
+      "parts": [
+        "Apakah nama bahagian leper yang disorot pada kubus? Sentuh satu jawapan.",
+        "Sisi.",
+        "Permukaan rata.",
+        "Bucu."
+      ],
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "duration": 10,
+      "sha256": "747c0d4ae1ade5564f7d9214a7ad408942cc41d29115a8265f355a7c443f95fd",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9d8fb3f60806b686a9b56d6ec21ba574_speech_c8787391.audio",
+      "windows": [
+        [
+          5.58,
+          5.875,
+          6.47,
+          6.915
+        ],
+        [
+          6.915,
+          7.395,
+          8.5,
+          8.865
+        ],
+        [
+          8.865,
+          9.265,
+          10,
+          10
+        ]
+      ]
+    },
+    "soalan-1": {
+      "parts": [
+        "Apakah nama garisan tempat dua permukaan rata kubus bertemu? Sentuh satu jawapan.",
+        "Sisi.",
+        "Bucu.",
+        "Permukaan rata."
+      ],
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "duration": 11.32,
+      "sha256": "421f90cde9d141229ea06d174de58f11abba284942295e6a3127f8133173900f",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/bed021639066ea787746cdfc9b8ef554_speech_b74c49e8.audio",
+      "windows": [
+        [
+          6.325,
+          6.855,
+          7.55,
+          8.07
+        ],
+        [
+          8.07,
+          8.625,
+          9.29,
+          9.69
+        ],
+        [
+          9.69,
+          10.125,
+          11.32,
+          11.32
+        ]
+      ]
+    },
+    "soalan-2": {
+      "parts": [
+        "Apakah bahagian yang disorot pada hujung kon? Sentuh satu jawapan.",
+        "Sisi.",
+        "Permukaan rata.",
+        "Bucu."
+      ],
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "duration": 11,
+      "sha256": "e9727754e4bbfb19af3de76b7d99351f674dae21cc0710137f6015e0f1983d3f",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7469a21f43dd66a655baf072b3d037b6_speech_1d943d9f.audio",
+      "windows": [
+        [
+          5.87,
+          6.415,
+          7.3,
+          7.73
+        ],
+        [
+          7.73,
+          8.195,
+          9.4,
+          9.77
+        ],
+        [
+          9.77,
+          10.175,
+          11,
+          11
+        ]
+      ]
+    },
+    "soalan-3": {
+      "parts": [
+        "Bentuk manakah hanya mempunyai permukaan melengkung? Sentuh satu jawapan.",
+        "Silinder.",
+        "Sfera.",
+        "Kubus."
+      ],
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "duration": 10.52,
+      "sha256": "4177ad6c85ea5259517000026713e0e45db2d06ecea07a35adf9568f0e46add5",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/bd8e037fd9f1d67c2c6fdbea51cbaf3e_speech_a25015d1.audio",
+      "windows": [
+        [
+          5.985,
+          6.545,
+          7.26,
+          7.7
+        ],
+        [
+          7.7,
+          8.175,
+          8.8,
+          9.28
+        ],
+        [
+          9.28,
+          9.795,
+          10.52,
+          10.52
+        ]
+      ]
+    },
+    "soalan-4": {
+      "parts": [
+        "Berapa permukaan rata pada silinder? Sentuh satu jawapan.",
+        "dua.",
+        "satu.",
+        "tiga."
+      ],
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "duration": 9.64,
+      "sha256": "d2b8e65bd075cc4f874bcf97c5f37091373609501bc42a28a0e278876a27a130",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/bde970a1a89b541e5c315e40be010645_speech_3ff8fc14.audio",
+      "windows": [
+        [
+          4.905,
+          5.305,
+          5.76,
+          6.435
+        ],
+        [
+          6.435,
+          7.145,
+          7.79,
+          8.325
+        ],
+        [
+          8.325,
+          8.895,
+          9.64,
+          9.64
+        ]
+      ]
+    },
+    "soalan-5": {
+      "parts": [
+        "Bahagian manakah pada silinder yang melengkung? Sentuh satu jawapan.",
+        "Bahagian di sekeliling.",
+        "Permukaan atas.",
+        "Permukaan bawah."
+      ],
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "duration": 9.72,
+      "sha256": "74576706a06239c88f13edc682ab272f01bebe25bc18faf8929d967e7b9ef84c",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3b3014224cd17d5a46595442bde489a9_speech_755f64c5.audio",
+      "windows": [
+        [
+          4.705,
+          5.025,
+          6.34,
+          6.56
+        ],
+        [
+          6.56,
+          6.815,
+          8.04,
+          8.255
+        ],
+        [
+          8.255,
+          8.505,
+          9.72,
+          9.72
+        ]
+      ]
+    },
+    "soalan-6": {
+      "parts": [
+        "Berapa bucu pada kubus ini? Sentuh satu jawapan.",
+        "enam.",
+        "empat.",
+        "lapan."
+      ],
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "duration": 9.4,
+      "sha256": "bc60af97fb53cadae8059ff8151d13b7bdeb3dd762211dcc4663d167987f084e",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9cc3d2f39719f3f0d00e8fc6ae9a39b2_speech_f326ea17.audio",
+      "windows": [
+        [
+          5.335,
+          5.755,
+          6.34,
+          6.66
+        ],
+        [
+          6.66,
+          7.015,
+          7.68,
+          8.035
+        ],
+        [
+          8.035,
+          8.425,
+          9.4,
+          9.4
+        ]
+      ]
+    },
+    "soalan-7": {
+      "parts": [
+        "Berapa sisi lurus pada piramid ini? Sentuh satu jawapan.",
+        "lima.",
+        "lapan.",
+        "dua belas."
+      ],
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "duration": 12.08,
+      "sha256": "202afa0fb5eba4b3d52c769ef6e93fff67041f1c168f9f540e3cb86206903003",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0dc6043a0266dc5645974e8b50bd988d_speech_7b0638fb.audio",
+      "windows": [
+        [
+          5.755,
+          6.845,
+          7.48,
+          8.275
+        ],
+        [
+          8.275,
+          9.105,
+          9.79,
+          10.425
+        ],
+        [
+          10.425,
+          11.095,
+          12.08,
+          12.08
+        ]
+      ]
+    },
+    "soalan-8": {
+      "parts": [
+        "Bahagian manakah pada kon yang rata? Sentuh satu jawapan.",
+        "Tapak bulat.",
+        "Hujung runcing.",
+        "Bahagian di sekeliling."
+      ],
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "duration": 10.08,
+      "sha256": "06d942ae8da9dbc88932304891f26e72d5c98aebea52bd0e203d85bf33931631",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1f5263f82cf6a38ff41189d9eb8965e9_speech_a4aaf9c1.audio",
+      "windows": [
+        [
+          4.68,
+          5.025,
+          5.87,
+          6.295
+        ],
+        [
+          6.295,
+          6.755,
+          7.85,
+          8.18
+        ],
+        [
+          8.18,
+          8.545,
+          10.08,
+          10.08
+        ]
+      ]
+    },
+    "soalan-9": {
+      "parts": [
+        "Kubus manakah yang menandakan bucu, bukan sisi? Sentuh satu jawapan.",
+        "Kubus dengan satu garisan di tepi.",
+        "Kubus dengan satu muka berwarna.",
+        "Kubus dengan satu titik di penjuru."
+      ],
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "duration": 14.48,
+      "sha256": "73e33e575ceb6a140496bc2883f896ec2679991a1a0f322c3036ddf40ca66eb7",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5d359a51424b2d347175bc05c9d11fe8_speech_69e94465.audio",
+      "windows": [
+        [
+          5.74,
+          6.245,
+          8.27,
+          8.725
+        ],
+        [
+          8.725,
+          9.215,
+          11.37,
+          11.755
+        ],
+        [
+          11.755,
+          12.175,
+          14.48,
+          14.48
+        ]
+      ]
+    }
+  },
+  "pola-bentuk-3d": {
+    "cuba-0-0": {
+      "parts": [
+        "Kubus, sfera, kubus, kosong. Sentuh blok yang melengkapkan pola.",
+        "Kubus.",
+        "Sfera.",
+        "Kon."
+      ],
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "duration": 12.72,
+      "sha256": "c1b4bfeb755cb08c969f8c47fca5f8890358e2aa6b71b375c81d3e504c707ce3",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5f8310acdceb199e984beab6c94a8606_speech_9dbedbe6.audio",
+      "windows": [
+        [
+          7.655,
+          7.965,
+          8.62,
+          9.33
+        ],
+        [
+          9.33,
+          10.075,
+          10.73,
+          11.375
+        ],
+        [
+          11.375,
+          12.055,
+          12.72,
+          12.72
+        ]
+      ]
+    },
+    "cuba-1-0": {
+      "parts": [
+        "Silinder, silinder, kubus, kosong, silinder, kubus. Pilih blok yang hilang.",
+        "Silinder.",
+        "Kubus.",
+        "Kon."
+      ],
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "duration": 12.36,
+      "sha256": "55fb1c4107bfcd692c05d1353adf246966ad71ec2f29aed844df8620fbe31ef3",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/33e40ddd57f567f1438c872db112d574_speech_d4f124ab.audio",
+      "windows": [
+        [
+          8.005,
+          8.525,
+          9.25,
+          9.725
+        ],
+        [
+          9.725,
+          10.235,
+          10.86,
+          11.335
+        ],
+        [
+          11.335,
+          11.845,
+          12.36,
+          12.36
+        ]
+      ]
+    },
+    "cuba-2-0": {
+      "parts": [
+        "Isi dua tempat kosong selepas kon, kuboid, kon, kuboid.",
+        "Kon.",
+        "Kuboid.",
+        "Sfera."
+      ],
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "duration": 15,
+      "sha256": "7a186e44f2c6fda246369872dd74b5214c289846169b72d792dc2824e32dff2e",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/46060ada4820c15d6ba95cbe4b888898_speech_97e83a7e.audio",
+      "windows": [
+        [
+          7.915,
+          9.855,
+          10.33,
+          11.19
+        ],
+        [
+          11.19,
+          12.085,
+          12.63,
+          13.415
+        ],
+        [
+          13.415,
+          14.235,
+          15,
+          15
+        ]
+      ]
+    },
+    "cuba-2-1": {
+      "parts": [
+        "Pilih satu lagi.",
+        "Kon.",
+        "Kuboid.",
+        "Sfera."
+      ],
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "duration": 4.88,
+      "sha256": "b4841666685498e543ef3ea80f10cd3c307903fb9c84ee7d92a3c3dde4a05549",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d6f080d0db3e860ef264776f6f894676_speech_95cf75b5.audio",
+      "windows": [
+        [
+          1.58,
+          1.925,
+          2.36,
+          2.6
+        ],
+        [
+          2.6,
+          2.875,
+          3.42,
+          3.66
+        ],
+        [
+          3.66,
+          3.935,
+          4.88,
+          4.88
+        ]
+      ]
+    },
+    "cuba-3-0": {
+      "parts": [
+        "Bina satu kumpulan berulang: sfera, kubus, silinder.",
+        "Kubus.",
+        "Sfera.",
+        "Silinder."
+      ],
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "duration": 10.6,
+      "sha256": "6469c60fe0489d6966b7d25e0d5dc45977e1d41c63727748f341c3282d9abb32",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4f0ab0d2b0ecdf6d6e65127289bed431_speech_5eca6b8b.audio",
+      "windows": [
+        [
+          6.52,
+          6.995,
+          7.62,
+          7.9
+        ],
+        [
+          7.9,
+          8.215,
+          8.91,
+          9.225
+        ],
+        [
+          9.225,
+          9.575,
+          10.6,
+          10.6
+        ]
+      ]
+    },
+    "cuba-3-1": {
+      "parts": [
+        "Pilih satu lagi.",
+        "Kubus.",
+        "Sfera.",
+        "Silinder."
+      ],
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "duration": 6.88,
+      "sha256": "fa7530f7fabb55f0f5961735148543af87686234f23a14e495f7aa21486e6050",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/19d46955998af48b4d6d125ff3d31f61_speech_5d155dac.audio",
+      "windows": [
+        [
+          1.95,
+          2.495,
+          3.24,
+          3.725
+        ],
+        [
+          3.725,
+          4.245,
+          5.02,
+          5.475
+        ],
+        [
+          5.475,
+          5.965,
+          6.88,
+          6.88
+        ]
+      ]
+    },
+    "cuba-3-2": {
+      "parts": [
+        "Pilih satu lagi.",
+        "Kubus.",
+        "Sfera.",
+        "Silinder."
+      ],
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "duration": 6.88,
+      "sha256": "fa7530f7fabb55f0f5961735148543af87686234f23a14e495f7aa21486e6050",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/19d46955998af48b4d6d125ff3d31f61_speech_5d155dac.audio",
+      "windows": [
+        [
+          1.95,
+          2.495,
+          3.24,
+          3.725
+        ],
+        [
+          3.725,
+          4.245,
+          5.02,
+          5.475
+        ],
+        [
+          5.475,
+          5.965,
+          6.88,
+          6.88
+        ]
+      ]
+    },
+    "soalan-0": {
+      "parts": [
+        "Kubus, silinder, kubus, silinder, kosong. Bentuk apakah yang seterusnya? Sentuh satu jawapan.",
+        "Silinder.",
+        "Kon.",
+        "Kubus."
+      ],
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "duration": 13.24,
+      "sha256": "c8e7da20df7389a91dc40778e4ec8fce490fb470497dc59bc05d62d3e6c5ba22",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a784b22d1c38bf4acbb6c136fd5c89cb_speech_0e0f3cf6.audio",
+      "windows": [
+        [
+          9.355,
+          9.715,
+          10.48,
+          10.87
+        ],
+        [
+          10.87,
+          11.295,
+          11.78,
+          12.095
+        ],
+        [
+          12.095,
+          12.445,
+          13.24,
+          13.24
+        ]
+      ]
+    },
+    "soalan-1": {
+      "parts": [
+        "Kon, kon, sfera, kon, kon, kosong. Pilih bentuk yang hilang. Sentuh satu jawapan.",
+        "Kon.",
+        "Sfera.",
+        "Kuboid."
+      ],
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "duration": 14.76,
+      "sha256": "ce7e98469cfd8889af094d5fc6e39780a795f8ebd95cf463abd170c361eaebbf",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b6ab7ea0dd8a29a80e902a8df8744971_speech_1f8d8003.audio",
+      "windows": [
+        [
+          10.955,
+          11.405,
+          12.01,
+          12.35
+        ],
+        [
+          12.35,
+          12.725,
+          13.43,
+          13.7
+        ],
+        [
+          13.7,
+          14.005,
+          14.76,
+          14.76
+        ]
+      ]
+    },
+    "soalan-2": {
+      "parts": [
+        "Sfera, kuboid, sfera, kosong. Pilih bentuk yang hilang. Sentuh satu jawapan.",
+        "Kuboid.",
+        "Sfera.",
+        "Kubus."
+      ],
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "duration": 11.12,
+      "sha256": "6466fa5f0f670a11f6fc0213ca80add4e38ad1bd9c9efa661eb63355c705de28",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/357453edbce7a68371c9cae570b59f83_speech_17c3f7b1.audio",
+      "windows": [
+        [
+          7.29,
+          7.575,
+          8.1,
+          8.495
+        ],
+        [
+          8.495,
+          8.925,
+          9.59,
+          9.845
+        ],
+        [
+          9.845,
+          10.135,
+          11.12,
+          11.12
+        ]
+      ]
+    },
+    "soalan-3": {
+      "parts": [
+        "Kubus, kon, silinder, kubus, kosong, silinder. Apakah yang hilang? Sentuh satu jawapan.",
+        "Silinder.",
+        "Sfera.",
+        "Kon."
+      ],
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "duration": 12.36,
+      "sha256": "68b7f7d1a8ce1cd9dd9fa42c354a05aac4028b8b90dab4e392e64e471659cf7b",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/513dcf78a1adccfc8c0a6517b7074d60_speech_6c7fe436.audio",
+      "windows": [
+        [
+          8.925,
+          9.395,
+          10.04,
+          10.29
+        ],
+        [
+          10.29,
+          10.575,
+          11.29,
+          11.535
+        ],
+        [
+          11.535,
+          11.815,
+          12.36,
+          12.36
+        ]
+      ]
+    },
+    "soalan-4": {
+      "parts": [
+        "Yang manakah mengulang kuboid, sfera? Sentuh satu jawapan.",
+        "Sfera, sfera, kuboid, kuboid.",
+        "Kuboid, sfera, kuboid, sfera.",
+        "Kuboid, sfera, sfera, kuboid."
+      ],
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "duration": 17.8,
+      "sha256": "afc6875025523250365c65e22f1f5c6ec5f27e8871f406c336dd3ca15b07262a",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/bd590f34d018480ea89b283ffa3634cd_speech_6e2ddfb5.audio",
+      "windows": [
+        [
+          5.29,
+          5.555,
+          8.74,
+          9.4
+        ],
+        [
+          9.4,
+          10.095,
+          13.34,
+          13.91
+        ],
+        [
+          13.91,
+          14.515,
+          17.8,
+          17.8
+        ]
+      ]
+    },
+    "soalan-5": {
+      "parts": [
+        "Apakah kumpulan terpendek yang berulang: kon, silinder, silinder, kon, silinder, silinder? Sentuh satu jawapan.",
+        "Kon, silinder.",
+        "Kon, silinder, silinder.",
+        "Silinder, silinder, kon."
+      ],
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "duration": 15.96,
+      "sha256": "722f2e91e7cafb0117021cdd011252c51c5171fa0a5e1dd3e078e7d777e3030b",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0308b239fa7540c961477fda072ef7ae_speech_af2a524d.audio",
+      "windows": [
+        [
+          9.425,
+          9.695,
+          10.92,
+          11.255
+        ],
+        [
+          11.255,
+          11.625,
+          13.24,
+          13.535
+        ],
+        [
+          13.535,
+          13.865,
+          15.96,
+          15.96
+        ]
+      ]
+    },
+    "soalan-6": {
+      "parts": [
+        "Sfera, kosong, kubus, sfera, sfera, kubus. Pilih bentuk yang hilang. Sentuh satu jawapan.",
+        "Sfera.",
+        "Kon.",
+        "Kubus."
+      ],
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "duration": 15.52,
+      "sha256": "725742c0cf0be635b8d8b3fafa049be4aa609eaafc34c0382a1a7b13cb57ecf6",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2d237d9acdca84103667736075f3099e_speech_667b528c.audio",
+      "windows": [
+        [
+          11.28,
+          11.795,
+          12.48,
+          12.875
+        ],
+        [
+          12.875,
+          13.305,
+          13.91,
+          14.31
+        ],
+        [
+          14.31,
+          14.745,
+          15.52,
+          15.52
+        ]
+      ]
+    },
+    "soalan-7": {
+      "parts": [
+        "Kuboid, kon, sfera, kuboid, kon, sfera. Pilih dua bentuk seterusnya. Sentuh satu jawapan.",
+        "Kon, sfera.",
+        "Sfera, kuboid.",
+        "Kuboid, kon."
+      ],
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "duration": 15.8,
+      "sha256": "dc63430ff61126fcc56715746240e654b43214e1a18b3dce3b8884e4ac3ef70a",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/af968e7721c9a6c1f2222d5edbeecda9_speech_eb97a702.audio",
+      "windows": [
+        [
+          9.775,
+          10.175,
+          11.41,
+          11.735
+        ],
+        [
+          11.735,
+          12.095,
+          13.57,
+          13.865
+        ],
+        [
+          13.865,
+          14.195,
+          15.8,
+          15.8
+        ]
+      ]
+    },
+    "soalan-8": {
+      "parts": [
+        "Baris mana yang tidak mengikuti pola kubus, kon? Sentuh satu jawapan.",
+        "Kubus, kon, kubus, kon.",
+        "Kubus, kon, kon, kubus.",
+        "Kubus, kon, kubus, kon, kubus."
+      ],
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "duration": 17.44,
+      "sha256": "384c9d0d3d5a57571debc33fe9d906da426ba1b8c9b65a84d53e8fc33bc401f9",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a2cf32569dfd181f5c2fdfa9f4215840_speech_81a5b7ba.audio",
+      "windows": [
+        [
+          5.77,
+          6.205,
+          9.04,
+          9.38
+        ],
+        [
+          9.38,
+          9.755,
+          12.71,
+          12.995
+        ],
+        [
+          12.995,
+          13.315,
+          17.44,
+          17.44
+        ]
+      ]
+    },
+    "soalan-9": {
+      "parts": [
+        "Kon, silinder, sfera, kosong, silinder, sfera. Pilih bentuk yang hilang. Sentuh satu jawapan.",
+        "Kon.",
+        "Sfera.",
+        "Silinder."
+      ],
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "duration": 13.52,
+      "sha256": "5dc9431192a4b7750a8c902c4481a76c97133b6054b263ac61907331b65d5558",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/adef332a5fa658e3e9862279cc462776_speech_695a3709.audio",
+      "windows": [
+        [
+          9.95,
+          10.325,
+          10.82,
+          11.08
+        ],
+        [
+          11.08,
+          11.375,
+          12.02,
+          12.265
+        ],
+        [
+          12.265,
+          12.545,
+          13.52,
+          13.52
+        ]
+      ]
     }
   }
 }
