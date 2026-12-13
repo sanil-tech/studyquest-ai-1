@@ -222,5 +222,61 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/95a0a3c101fb1cf007667b172f79bb54_speech_32b21238.audio",
     "model": "gemini_2_5_flash_tts",
     "voice": "Leda"
+  },
+  "soalan-8": {
+    "input": "Tengah malam sebahagian daripada waktu apa? Sentuh satu jawapan.\n\nPagi.\n\nMalam.\n\nTengah hari.\n\nPetang.",
+    "parts": [
+      {
+        "slot": "soalan-8-stem",
+        "text": "Tengah malam sebahagian daripada waktu apa? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-8-pilihan-0",
+        "text": "Pagi."
+      },
+      {
+        "slot": "soalan-8-pilihan-1",
+        "text": "Malam."
+      },
+      {
+        "slot": "soalan-8-pilihan-2",
+        "text": "Tengah hari."
+      },
+      {
+        "slot": "soalan-8-pilihan-3",
+        "text": "Petang."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a0499c13012cda512e1df0be34b282ec_speech_5bec7041.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "soalan-9": {
+    "input": "Urutan waktu dalam sehari yang manakah betul? Sentuh satu jawapan.\n\nPagi, petang, tengah hari, malam.\n\nMalam, pagi, petang, tengah hari.\n\nPagi, tengah hari, petang, malam.\n\nTengah hari, pagi, malam, petang.",
+    "parts": [
+      {
+        "slot": "soalan-9-stem",
+        "text": "Urutan waktu dalam sehari yang manakah betul? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-9-pilihan-0",
+        "text": "Pagi, petang, tengah hari, malam."
+      },
+      {
+        "slot": "soalan-9-pilihan-1",
+        "text": "Malam, pagi, petang, tengah hari."
+      },
+      {
+        "slot": "soalan-9-pilihan-2",
+        "text": "Pagi, tengah hari, petang, malam."
+      },
+      {
+        "slot": "soalan-9-pilihan-3",
+        "text": "Tengah hari, pagi, malam, petang."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3256b6c9626fe3e4a859fd41935a7900_speech_ac446472.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
   }
 }
