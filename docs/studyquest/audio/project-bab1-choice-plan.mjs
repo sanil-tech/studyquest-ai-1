@@ -18,7 +18,7 @@ const read=mission=>fs.existsSync(draftDir+mission+'.json')?j(draftDir+mission+'
  mission==='ten'?{version:'6b17fb67591cfd1d95500fdf',blocks:snapshots['6b17fb67591cfd1d95500fdf']}:null;
 const word=s=>String(s).replace(/\b\d{1,3}\b/g,x=>Number(x)<=100?numberWord(Number(x)):x);
 const norm=s=>word(s).toLowerCase().replace(/[.…!?;:“”"'()]/g,' ').replace(/\s*,\s*/g,', ').replace(/\s+/g,' ').trim();
-const labels=s=>s.replace(/\b(?:[A-D])[.:]\s*/g,'');
+const labels=s=>s.replace(/\b(?:[A-D])[.:]\s*/g,'').replace(/\bPilihan (?:satu|dua|tiga|empat):\s*/gi,'');
 const normalizeOptions=(s,choices)=>norm(labels(s)).replace(/,/g,'').endsWith(choices.map(x=>norm(x).replace(/,/g,'')).join(' '));
 const all=[];
 const add=(m,k,stem,choices,opts={})=>{
@@ -48,7 +48,7 @@ const place=makePlaceQuestion(32,'puluh','nilai',1); add('place','cuba-nilai-32-
 [...patternQuestions.filter(q=>q.id.startsWith('guided-')),...patternCore,...patternBonus].forEach((q,i)=>add('pattern','soalan-'+i,q.prompt,q.options,{extraStem:narration.pattern['soalan-'+i]?.split(/\bA[.:] /)[0]?.trim()}));
 ANGGARAN_QUESTIONS.forEach(q=>add('estimate',q.id+'-ask',q.stem,q.choices));
 add('round','cuba','Bundarkan 76 kepada puluh terdekat.',['70','80','76']);
-add('pattern','misi-akhir','Isi nombor pada label kosong.',['27','29','28'],{anchor:'misi'});
+add('pattern','misi-akhir','Isi nombor pada label kosong.',['27','29','28']);
 add('estimate','final-ask',ANGGARAN_FINAL.prompt,ANGGARAN_FINAL.options.map(o=>'Lebih kurang '+o));
 for(const mission of ['ten','twenty']){
  const x=read(mission), blocks=x.blocks.map(b=>({...b,content:b.payload}));
