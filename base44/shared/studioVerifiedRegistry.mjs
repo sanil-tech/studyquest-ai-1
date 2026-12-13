@@ -321,8 +321,9 @@ export const STUDIO_VERIFIED_REGISTRY=Object.freeze({
     ]
   },
   "kenali-jisim": {
-    "scriptHash": "a9825a29e841dccf0d58ba9addb52bfd139a8ee88d79cd17ae407ee3de7dbceb",
-    "packageHash": "62cc336a2a801ed34088213cfa57338aa9a2a666f4389adba51c20633d67ff48",
+    "scriptHash": "6f06942716a732d4475d53dea0eedf3c4fbcc01572eec523a6f303586cb8f0d2",
+    "packageHash": "e30b1be1d903e6b37dff7d6dc6c6f51e2736044b7082f6b71ff117074b7030e4",
+    "previousPublishedVersions": {"6b1e4d9b623a7cb3d1f4dd5f":"62cc336a2a801ed34088213cfa57338aa9a2a666f4389adba51c20633d67ff48"},
     "exactSlots": [
       "opening",
       "closing",
