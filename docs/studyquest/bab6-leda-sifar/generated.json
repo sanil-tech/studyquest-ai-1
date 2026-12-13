@@ -880,5 +880,53 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8e3cd2c02b409cc8b2e0655800cdf45c_speech_222e8434.audio",
     "model": "gemini_2_5_flash_tts",
     "voice": "Leda"
+  },
+  "Tiang mana paling rendah? Sentuh satu jawapan.": {
+    "text": "Tiang mana paling rendah? Sentuh satu jawapan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ea20d7f0f634107988a81baf5e5b62f5_speech_57431589.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Tiang C.": {
+    "text": "Tiang C.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/aeaaca3bff4005759e4bb89b1c411a1a_speech_3ffa9e21.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Tiang A.": {
+    "text": "Tiang A.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c93e21d16cc629f1b92a47626bddffb0_speech_a5c4800f.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Tiang B.": {
+    "text": "Tiang B.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6534f18a937f2520511bb199cfef2918_speech_3447d7bd.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Betul! Puncak tiang C paling rendah.": {
+    "text": "Betul! Puncak tiang C paling rendah.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/dfd49c4dfe0e57e0de3f529db00f5c3f_speech_b1b4167f.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Apakah yang perlu dibetulkan sebelum membanding? Sentuh satu jawapan.": {
+    "text": "Apakah yang perlu dibetulkan sebelum membanding? Sentuh satu jawapan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fc5cb3e14b0cec0b6fc26ed6054d3543_speech_14957c03.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Warna.": {
+    "text": "Warna.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1cf169c221821434eee5640035344e7c_speech_3e191c96.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Lebar.": {
+    "text": "Lebar.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3f7ea7b9bfc08fa2a04b8e93f55c54aa_speech_801517b8.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
   }
 }
