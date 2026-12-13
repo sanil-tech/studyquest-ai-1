@@ -250,5 +250,53 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/38f977f6c9b9a676893603e73d51c6d3_speech_e3430a86.audio",
     "model": "gemini_2_5_flash_tts",
     "voice": "Leda"
+  },
+  "Mejanya sama. Jengkal kecil perlu lebih banyak. Jengkal besar perlu lebih sedikit. Tekan Pergi ke Cuba.": {
+    "text": "Mejanya sama. Jengkal kecil perlu lebih banyak. Jengkal besar perlu lebih sedikit. Tekan Pergi ke Cuba.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7a07747f18d5ff41787418debf3ce085_speech_2aa6ce1d.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Sentuh tempat untuk klip pertama.": {
+    "text": "Sentuh tempat untuk klip pertama.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/35ad800864c5b7c9e64a00196bc17ddb_speech_a79e45a2.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Tempat satu.": {
+    "text": "Tempat satu.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b1b8ae7270e746a5003771bce00d567f_speech_8ee155bb.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Tempat dua.": {
+    "text": "Tempat dua.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fff72d6a76c538730bcf494ff799c2a2_speech_1267b9d1.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Tempat tiga.": {
+    "text": "Tempat tiga.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6cd795c3e6cbe6e124bb554433455edc_speech_4d872c05.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Sentuh tempat klip yang seterusnya.": {
+    "text": "Sentuh tempat klip yang seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1395223bf7ce2c3a548f73fc1607fe2c_speech_48d1e902.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Mula di hujung kiri. Isi tempat kosong yang paling dekat.": {
+    "text": "Mula di hujung kiri. Isi tempat kosong yang paling dekat.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/18202f52a7a4f12b5d2523b894bd1610_speech_cb0e7bcb.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Tempat empat.": {
+    "text": "Tempat empat.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1e638446647d1f6f4e199a687c584421_speech_bf2e56c5.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
   }
 }
