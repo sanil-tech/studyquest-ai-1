@@ -1,0 +1,82 @@
+{
+  "cuba-0-0": {
+    "input": "Tambah satu kiub.\n\nTambah satu kiub.\n\nSudah seimbang.",
+    "parts": [
+      {
+        "slot": "cuba-0-0",
+        "text": "Tambah satu kiub."
+      },
+      {
+        "slot": "cuba-0-0-pilihan-0",
+        "text": "Tambah satu kiub."
+      },
+      {
+        "slot": "cuba-0-0-pilihan-1",
+        "text": "Sudah seimbang."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/bcd786d2434a3b8d5057975cc9bb337f_speech_5d2f45f8.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "cuba-0-2": {
+    "input": "Tambah satu kiub lagi.\n\nTambah satu kiub.\n\nSudah seimbang.",
+    "parts": [
+      {
+        "slot": "cuba-0-2",
+        "text": "Tambah satu kiub lagi."
+      },
+      {
+        "slot": "cuba-0-2-pilihan-0",
+        "text": "Tambah satu kiub."
+      },
+      {
+        "slot": "cuba-0-2-pilihan-1",
+        "text": "Sudah seimbang."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/739fb4e5b6be276c0794879f3a564f19_speech_0ba06d86.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "cuba-0-4": {
+    "input": "Tambah satu kiub lagi.\n\nTambah satu kiub.\n\nSudah seimbang.",
+    "parts": [
+      {
+        "slot": "cuba-0-4",
+        "text": "Tambah satu kiub lagi."
+      },
+      {
+        "slot": "cuba-0-4-pilihan-0",
+        "text": "Tambah satu kiub."
+      },
+      {
+        "slot": "cuba-0-4-pilihan-1",
+        "text": "Sudah seimbang."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d89a3b8fca1ded66810109dd7e165272_speech_e64b780f.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "cuba-1-0": {
+    "input": "Sentuh paket A untuk timbang.\n\nTimbang paket A.\n\nTimbang paket B.",
+    "parts": [
+      {
+        "slot": "cuba-1-0",
+        "text": "Sentuh paket A untuk timbang."
+      },
+      {
+        "slot": "cuba-1-0-pilihan-0",
+        "text": "Timbang paket A."
+      },
+      {
+        "slot": "cuba-1-0-pilihan-1",
+        "text": "Timbang paket B."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b61b02affce3b5928a5a19071556e5d6_speech_9412b720.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  }
+}
