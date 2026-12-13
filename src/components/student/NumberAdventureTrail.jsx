@@ -114,7 +114,7 @@ export function AdventureIslandPicker({links}) {
         <p className="ai-secret-kicker"><Sparkles aria-hidden="true" size={18}/> Rahsia Suku</p>
         <h2 id="ai-secret-title">{secret.name}, Sabah</h2>
         <p>{secret.fact}</p>
-        <small>Ilustrasi 3D diilhamkan oleh pulau ini.</small>
+        <small>{secret.artNote ?? "Ilustrasi 3D diilhamkan oleh pulau ini."}</small>
         <form method="dialog"><button type="submit" autoFocus>Tutup</button></form>
       </>}
     </dialog>
