@@ -36,3 +36,20 @@ test("stale or reordered recordings cannot change which option is highlighted",(
  assert.deepEqual(dataTakeFrame(t,5.01,[2]),{option:null,jump:null});
  assert.deepEqual(dataTakeFrame(t,5.3,[2]),{option:1,jump:null});
 });
+test("all 52 eligible steps and questions are wired, including all 30 core and bonus questions",()=>{
+ const expected=[19,16,17];
+ draft.forEach((m,i)=>{
+  const t=source[m.id]; assert.equal(Object.keys(t).length,expected[i]);
+  for(let i=0;i<10;i++)assert.ok(t["soalan-"+i]);
+  const audit=JSON.parse(fs.readFileSync(new URL("../docs/studyquest/audio/bab8-pcm-inspection.json",import.meta.url)));
+  const files=JSON.parse(fs.readFileSync(new URL("../docs/studyquest/audio/bab8-master-candidates.json",import.meta.url)));
+  for(const [id,row] of Object.entries(t)){
+   const origin=Object.keys(files).find(k=>files[k].url===row.url);
+   const pcm=audit[origin];assert.equal(pcm.sha256,row.sha256,id);
+   row.windows.forEach(([cut,start,end,stop],i)=>{
+    assert.ok(pcm.pauses.some(([a,b])=>a+.025<cut&&cut<b-.025),id+" "+i);
+    assert.equal(row.duration,pcm.duration,id);
+   });
+  }
+ });
+});
