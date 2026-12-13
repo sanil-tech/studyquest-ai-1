@@ -90,7 +90,7 @@ export default function StudioDraftJourney({lesson,onExit}){
  {stepSpec.options.map(o=><button type="button" key={o} className={WANG_BUTTON+" leading-snug"} onClick={()=>doTask(o)}>{o}</button>)}</div>)}
  {taskWrong&&<p role="status">Cuba lagi. {task.hint}</p>}</>}
  {taskDone&&action(task===latestTask?"Pergi ke Ingat":"Cuba seterusnya",nextTask)}</>:
- phase===3?<><h3 className={title}>Kad Ingat {memory+1} / {media.cards.length}</h3>{diagram(flash.visual)}
+ phase===3?<><h3 className={title}>Kad Ingat {memory+1} / {media.cards.length}</h3>{diagram(flash.visual,{reviewed:revealed})}
  <p className="font-bold">{flash.front}</p>{revealed?<p role="status">{flash.back}</p>:action("Sentuh kad untuk semak",()=>reveal(true))}
  {revealed&&action(memory===media.cards.length-1?"Pergi ke Pengukuhan":"Kad seterusnya",()=>{if(memory===media.cards.length-1){go(4);return;}setMemory(x=>x+1);reveal(false);})}</>:
  <><h3 className={title}>{page==="bonus"?"Bonus":"Pengukuhan"} · Soalan {index+1} / 5</h3>
