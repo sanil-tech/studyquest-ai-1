@@ -1,0 +1,182 @@
+{
+  "cuba-1-0": {
+    "input": "Sentuh beg C untuk timbang.\n\nTimbang beg C.\n\nTimbang beg D.",
+    "parts": [
+      {
+        "slot": "cuba-1-0",
+        "text": "Sentuh beg C untuk timbang."
+      },
+      {
+        "slot": "cuba-1-0-pilihan-0",
+        "text": "Timbang beg C."
+      },
+      {
+        "slot": "cuba-1-0-pilihan-1",
+        "text": "Timbang beg D."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/64c98f2740e56b99ad750192a78dafd2_speech_dd1cbfe1.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "cuba-1-1": {
+    "input": "Sentuh beg D untuk timbang.\n\nTimbang beg C.\n\nTimbang beg D.",
+    "parts": [
+      {
+        "slot": "cuba-1-1",
+        "text": "Sentuh beg D untuk timbang."
+      },
+      {
+        "slot": "cuba-1-1-pilihan-0",
+        "text": "Timbang beg C."
+      },
+      {
+        "slot": "cuba-1-1-pilihan-1",
+        "text": "Timbang beg D."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9c9c53554d16274125b576024e000702_speech_62e3d593.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "cuba-2-0": {
+    "input": "Pilih jag yang mengandungi tepat empat cawan.\n\nJag A.\n\nJag B.\n\nJag C.",
+    "parts": [
+      {
+        "slot": "cuba-2-0",
+        "text": "Pilih jag yang mengandungi tepat empat cawan."
+      },
+      {
+        "slot": "cuba-2-0-pilihan-0",
+        "text": "Jag A."
+      },
+      {
+        "slot": "cuba-2-0-pilihan-1",
+        "text": "Jag B."
+      },
+      {
+        "slot": "cuba-2-0-pilihan-2",
+        "text": "Jag C."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/848a205d3274cc209367616c03a91c85_speech_dbe3ecad.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "soalan-1": {
+    "input": "Paket A empat kiub. Paket B tujuh kiub. Mana lebih ringan? Sentuh satu jawapan.\n\nPaket B.\n\nPaket A.\n\nSama berat.",
+    "parts": [
+      {
+        "slot": "soalan-1-stem",
+        "text": "Paket A empat kiub. Paket B tujuh kiub. Mana lebih ringan? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-1-pilihan-0",
+        "text": "Paket B."
+      },
+      {
+        "slot": "soalan-1-pilihan-1",
+        "text": "Paket A."
+      },
+      {
+        "slot": "soalan-1-pilihan-2",
+        "text": "Sama berat."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b24a0ff121ff8362f8fbf63ead99a4b5_speech_3b645374.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "cuba-0-1": {
+    "input": "Jaraknya lima klip. Sentuh tali yang sama panjang.\n\nTali A.\n\nTali B.\n\nTali C.",
+    "parts": [
+      {
+        "slot": "cuba-0-1",
+        "text": "Jaraknya lima klip. Sentuh tali yang sama panjang."
+      },
+      {
+        "slot": "cuba-0-1-pilihan-0",
+        "text": "Tali A."
+      },
+      {
+        "slot": "cuba-0-1-pilihan-1",
+        "text": "Tali B."
+      },
+      {
+        "slot": "cuba-0-1-pilihan-2",
+        "text": "Tali C."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b5645064b20ba9138d68b7850b4ce6c3_speech_bb4bbc4a.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "cuba-1-2": {
+    "input": "Sentuh beg yang lebih ringan.\n\nBeg C.\n\nBeg D.",
+    "parts": [
+      {
+        "slot": "cuba-1-2",
+        "text": "Sentuh beg yang lebih ringan."
+      },
+      {
+        "slot": "cuba-1-2-pilihan-0",
+        "text": "Beg C."
+      },
+      {
+        "slot": "cuba-1-2-pilihan-1",
+        "text": "Beg D."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c024b58ba83e53eb5347ba53bd933e19_speech_2fb29729.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "soalan-0": {
+    "input": "Ruang di dalam bekas pensel sepanjang enam klip. Pensel sepanjang lima klip. Muatkah pensel? Sentuh satu jawapan.\n\nMuat.\n\nTidak muat.\n\nTidak boleh tentukan.",
+    "parts": [
+      {
+        "slot": "soalan-0-stem",
+        "text": "Ruang di dalam bekas pensel sepanjang enam klip. Pensel sepanjang lima klip. Muatkah pensel? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-0-pilihan-0",
+        "text": "Muat."
+      },
+      {
+        "slot": "soalan-0-pilihan-1",
+        "text": "Tidak muat."
+      },
+      {
+        "slot": "soalan-0-pilihan-2",
+        "text": "Tidak boleh tentukan."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9084d466467366cfbaa72fc6269fb8a8_speech_71953635.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "soalan-2": {
+    "input": "Jag merah ada tujuh cawan. Jag biru kurang dua cawan. Berapa cawan dalam jag biru? Sentuh satu jawapan.\n\nempat cawan.\n\nenam cawan.\n\nlima cawan.",
+    "parts": [
+      {
+        "slot": "soalan-2-stem",
+        "text": "Jag merah ada tujuh cawan. Jag biru kurang dua cawan. Berapa cawan dalam jag biru? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-2-pilihan-0",
+        "text": "empat cawan."
+      },
+      {
+        "slot": "soalan-2-pilihan-1",
+        "text": "enam cawan."
+      },
+      {
+        "slot": "soalan-2-pilihan-2",
+        "text": "lima cawan."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d16ee2f4afecdbddadcd92acd127600b_speech_71ab7182.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  }
+}
