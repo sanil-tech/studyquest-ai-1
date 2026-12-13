@@ -2242,5 +2242,53 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2b139f9044100846f7f3a8a3fc2ed314_speech_5a2cdf40.audio",
     "voice": "Leda",
     "model": "gemini_2_5_flash_tts"
+  },
+  "Selepas menyukat, apa yang kita catat? Sentuh kad untuk semak.": {
+    "text": "Selepas menyukat, apa yang kita catat? Sentuh kad untuk semak.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/898d76c30ebb310de0e10b0b264941db_speech_ef62061d.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Betul! Jag B mengandungi lima cawan yang diperlukan.": {
+    "text": "Betul! Jag B mengandungi lima cawan yang diperlukan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/10edd56c692d8617edf17664f3e8f367_speech_e4e11b08.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Hai, apa khabar? Dah sedia untuk mulakan pengembaraan hari ini? Aina dan Adam membawa dua bekas air yang berlainan bentuk. Suku mahu tahu bekas yang berisi lebih banyak air. Sukat air kedua-dua bekas dengan cawan yang sama. Tekan Mulakan Pengembaraan.": {
+    "text": "Hai, apa khabar? Dah sedia untuk mulakan pengembaraan hari ini? Aina dan Adam membawa dua bekas air yang berlainan bentuk. Suku mahu tahu bekas yang berisi lebih banyak air. Sukat air kedua-dua bekas dengan cawan yang sama. Tekan Mulakan Pengembaraan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9131dbd58cbb759d2f0a4998c00d3f33_speech_6fe79f19.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Susu coklat empat cawan: paling banyak. Susu segar dua cawan: paling sedikit. Tekan Pergi ke Cuba.": {
+    "text": "Susu coklat empat cawan: paling banyak. Susu segar dua cawan: paling sedikit. Tekan Pergi ke Cuba.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fd22e38cc291980340cc8673ee8addfb_speech_493753f3.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Suku gunakan satu cawan untuk kedua-dua bekas. Isi cawan sampai tanda yang sama. Tekan Lihat contoh seterusnya.": {
+    "text": "Suku gunakan satu cawan untuk kedua-dua bekas. Isi cawan sampai tanda yang sama. Tekan Lihat contoh seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3e3f9c5a377c20177853dff4cd6d0782_speech_d860d29f.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Betul! Jag itu berisi tiga cawan.": {
+    "text": "Betul! Jag itu berisi tiga cawan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b6ed0a4de40c73ac8bef6b19c5c2ca88_speech_f2186500.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Lihat bilangan cawan.": {
+    "text": "Lihat bilangan cawan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6e999d6fd9ae89492fc1f7eee821ee6b_speech_e2fe8d7c.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Betul! Kira satu sukatan apabila air sampai tanda isi yang dipilih. Dalam gambar, tanda itu di atas.": {
+    "text": "Betul! Kira satu sukatan apabila air sampai tanda isi yang dipilih. Dalam gambar, tanda itu di atas.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/58d58fa7ad35032b46d3f347215044f7_speech_c6efc481.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
   }
 }
