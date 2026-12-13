@@ -58,8 +58,17 @@ export function MassObject({label,x=0,y=0,scale=1}) {
   </g>
  </g>;
 }
+const BOX_LIFT_3D = "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/a8df3c03697541eb876e3bfeee7db10b_studyquest-kenali-jisim-kotak-3d.webp";
 export function MassLift({spec,demoLift,hideFocus}){
  const id=React.useId().replace(/[^a-zA-Z0-9_-]/g,"")+"box";
+ const [photoBroken,setPhotoBroken]=React.useState(false);
+ const matchedBoxes=spec.objects.length===2&&spec.objects[0]==="Kotak berisi buku"&&spec.objects[1]==="Kotak kosong";
+ if(matchedBoxes&&!photoBroken)return <div className="mx-auto w-full overflow-hidden rounded-xl border border-[#d9e5d6] bg-[#fffdf8]" data-mass-lift data-mass-art="3d">
+  <img src={BOX_LIFT_3D} width="1672" height="941" decoding="async" className="block h-auto w-full" alt="Dua kotak yang sama saiz diangkat pada paras yang sama. Kotak di kiri berisi buku; kotak di kanan kosong." onError={()=>setPhotoBroken(true)}/>
+  <div className="grid grid-cols-2 text-center text-sm font-bold leading-tight text-slate-800">
+   {spec.objects.map((label,i)=><p key={label} className={"flex min-h-11 items-center justify-center px-1 py-2 "+(i?"border-l border-[#d9e5d6]":"")}>{label}</p>)}
+  </div>
+ </div>;
  return <div className="mx-auto grid grid-cols-2 gap-2 sm:gap-3" data-mass-lift>
  {spec.objects.map((s,i)=><article key={s} className="min-w-0 overflow-hidden rounded-xl border border-[#d9e5d6] bg-[#fffdf8] p-1 text-center sm:p-2">
   <svg viewBox="0 0 154 122" className="mx-auto block w-full max-w-[210px]" role="img" aria-label={s+" diangkat dengan kedua-dua tangan"}>

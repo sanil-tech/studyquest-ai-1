@@ -15,3 +15,7 @@ Objektif: murid boleh melihat dua piring dan menggunakan **lebih berat, lebih ri
 | Misi Berjaya | Tunjukkan semula penimbang dengan buah yang sama dan sebab mangga dipilih. Ganjaran, rekod murid dan syarat penerbitan tidak diubah. |
 
 Bukti yang perlu diperiksa secara berasingan: visual guru dan murid dalam Studio; 103 slot Leda 2.5 yang sepadan dengan skrip ini; pertuturan Bahasa Melayu Malaysia melalui dengar sampel; paparan murid sebenar selepas penerbitan. Audio versi lama tidak disambung ke ayat yang telah diubah dan draf tidak boleh diterbitkan separuh lengkap.
+
+## Ilustrasi perbandingan 3D
+
+Teroka 1 dan Kad Ingat berkaitan menggunakan imej 3D gaya pondok misi: paras, sudut dan saiz luar kotak sama. Perbezaan hanya pada isi. Label ialah teks sebenar, bukan sebahagian imej. Jika aset tidak dimuatkan, rajah vektor asal menjadi sandaran. Timbangan interaktif kekal dalam SVG agar kedudukan piring tepat dan boleh diakses.
