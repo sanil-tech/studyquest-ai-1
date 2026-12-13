@@ -1,0 +1,264 @@
+{
+  "groups": [
+    {
+      "prefix": "soalan-0",
+      "parts": [
+        {
+          "slot": "soalan-0-stem",
+          "text": "Suku baru bangun tidur. Cahaya matahari mula masuk melalui tingkap. Apakah waktunya dalam cerita ini? Sentuh satu jawapan."
+        },
+        {
+          "slot": "soalan-0-pilihan-0",
+          "text": "Pagi."
+        },
+        {
+          "slot": "soalan-0-pilihan-1",
+          "text": "Tengah hari."
+        },
+        {
+          "slot": "soalan-0-pilihan-2",
+          "text": "Petang."
+        },
+        {
+          "slot": "soalan-0-pilihan-3",
+          "text": "Malam."
+        }
+      ],
+      "input": "Suku baru bangun tidur. Cahaya matahari mula masuk melalui tingkap. Apakah waktunya dalam cerita ini? Sentuh satu jawapan.\n\nPagi.\n\nTengah hari.\n\nPetang.\n\nMalam."
+    },
+    {
+      "prefix": "soalan-1",
+      "parts": [
+        {
+          "slot": "soalan-1-stem",
+          "text": "Matahari tinggi. Suku sedang makan bersama Kawan Ketam. Apakah waktunya dalam cerita ini? Sentuh satu jawapan."
+        },
+        {
+          "slot": "soalan-1-pilihan-0",
+          "text": "Pagi."
+        },
+        {
+          "slot": "soalan-1-pilihan-1",
+          "text": "Tengah hari."
+        },
+        {
+          "slot": "soalan-1-pilihan-2",
+          "text": "Petang."
+        },
+        {
+          "slot": "soalan-1-pilihan-3",
+          "text": "Malam."
+        }
+      ],
+      "input": "Matahari tinggi. Suku sedang makan bersama Kawan Ketam. Apakah waktunya dalam cerita ini? Sentuh satu jawapan.\n\nPagi.\n\nTengah hari.\n\nPetang.\n\nMalam."
+    },
+    {
+      "prefix": "soalan-2",
+      "parts": [
+        {
+          "slot": "soalan-2-stem",
+          "text": "Matahari hampir terbenam. Apakah waktunya? Sentuh satu jawapan."
+        },
+        {
+          "slot": "soalan-2-pilihan-0",
+          "text": "Pagi."
+        },
+        {
+          "slot": "soalan-2-pilihan-1",
+          "text": "Tengah hari."
+        },
+        {
+          "slot": "soalan-2-pilihan-2",
+          "text": "Petang."
+        },
+        {
+          "slot": "soalan-2-pilihan-3",
+          "text": "Malam."
+        }
+      ],
+      "input": "Matahari hampir terbenam. Apakah waktunya? Sentuh satu jawapan.\n\nPagi.\n\nTengah hari.\n\nPetang.\n\nMalam."
+    },
+    {
+      "prefix": "soalan-3",
+      "parts": [
+        {
+          "slot": "soalan-3-stem",
+          "text": "Langit gelap dan Suku nampak bintang. Apakah waktunya? Sentuh satu jawapan."
+        },
+        {
+          "slot": "soalan-3-pilihan-0",
+          "text": "Pagi."
+        },
+        {
+          "slot": "soalan-3-pilihan-1",
+          "text": "Tengah hari."
+        },
+        {
+          "slot": "soalan-3-pilihan-2",
+          "text": "Petang."
+        },
+        {
+          "slot": "soalan-3-pilihan-3",
+          "text": "Malam."
+        }
+      ],
+      "input": "Langit gelap dan Suku nampak bintang. Apakah waktunya? Sentuh satu jawapan.\n\nPagi.\n\nTengah hari.\n\nPetang.\n\nMalam."
+    },
+    {
+      "prefix": "soalan-4",
+      "parts": [
+        {
+          "slot": "soalan-4-stem",
+          "text": "Dalam jadual Suku, waktu apakah selepas tengah hari? Sentuh satu jawapan."
+        },
+        {
+          "slot": "soalan-4-pilihan-0",
+          "text": "Malam."
+        },
+        {
+          "slot": "soalan-4-pilihan-1",
+          "text": "Petang."
+        },
+        {
+          "slot": "soalan-4-pilihan-2",
+          "text": "Pagi."
+        },
+        {
+          "slot": "soalan-4-pilihan-3",
+          "text": "Tengah hari."
+        }
+      ],
+      "input": "Dalam jadual Suku, waktu apakah selepas tengah hari? Sentuh satu jawapan.\n\nMalam.\n\nPetang.\n\nPagi.\n\nTengah hari."
+    },
+    {
+      "prefix": "soalan-5",
+      "parts": [
+        {
+          "slot": "soalan-5-stem",
+          "text": "Pilih dua waktu yang berlaku ketika masih siang dalam cerita Suku. Sentuh satu jawapan."
+        },
+        {
+          "slot": "soalan-5-pilihan-0",
+          "text": "Pagi dan tengah hari."
+        },
+        {
+          "slot": "soalan-5-pilihan-1",
+          "text": "Petang dan malam."
+        },
+        {
+          "slot": "soalan-5-pilihan-2",
+          "text": "Tengah hari dan malam."
+        },
+        {
+          "slot": "soalan-5-pilihan-3",
+          "text": "Malam dan tengah malam."
+        }
+      ],
+      "input": "Pilih dua waktu yang berlaku ketika masih siang dalam cerita Suku. Sentuh satu jawapan.\n\nPagi dan tengah hari.\n\nPetang dan malam.\n\nTengah hari dan malam.\n\nMalam dan tengah malam."
+    },
+    {
+      "prefix": "soalan-6",
+      "parts": [
+        {
+          "slot": "soalan-6-stem",
+          "text": "Jadual Suku: pagi, tempat kosong, petang, malam. Apakah yang hilang? Sentuh satu jawapan."
+        },
+        {
+          "slot": "soalan-6-pilihan-0",
+          "text": "Petang."
+        },
+        {
+          "slot": "soalan-6-pilihan-1",
+          "text": "Pagi."
+        },
+        {
+          "slot": "soalan-6-pilihan-2",
+          "text": "Malam."
+        },
+        {
+          "slot": "soalan-6-pilihan-3",
+          "text": "Tengah hari."
+        }
+      ],
+      "input": "Jadual Suku: pagi, tempat kosong, petang, malam. Apakah yang hilang? Sentuh satu jawapan.\n\nPetang.\n\nPagi.\n\nMalam.\n\nTengah hari."
+    },
+    {
+      "prefix": "soalan-7",
+      "parts": [
+        {
+          "slot": "soalan-7-stem",
+          "text": "Suku bangun tidur dan, selepas itu, melihat bintang. Yang manakah berlaku dahulu? Sentuh satu jawapan."
+        },
+        {
+          "slot": "soalan-7-pilihan-0",
+          "text": "Melihat bintang."
+        },
+        {
+          "slot": "soalan-7-pilihan-1",
+          "text": "Kedua-duanya serentak."
+        },
+        {
+          "slot": "soalan-7-pilihan-2",
+          "text": "Bangun tidur."
+        },
+        {
+          "slot": "soalan-7-pilihan-3",
+          "text": "Tidak dapat ditentukan."
+        }
+      ],
+      "input": "Suku bangun tidur dan, selepas itu, melihat bintang. Yang manakah berlaku dahulu? Sentuh satu jawapan.\n\nMelihat bintang.\n\nKedua-duanya serentak.\n\nBangun tidur.\n\nTidak dapat ditentukan."
+    },
+    {
+      "prefix": "soalan-8",
+      "parts": [
+        {
+          "slot": "soalan-8-stem",
+          "text": "Tengah malam sebahagian daripada waktu apa? Sentuh satu jawapan."
+        },
+        {
+          "slot": "soalan-8-pilihan-0",
+          "text": "Pagi."
+        },
+        {
+          "slot": "soalan-8-pilihan-1",
+          "text": "Malam."
+        },
+        {
+          "slot": "soalan-8-pilihan-2",
+          "text": "Tengah hari."
+        },
+        {
+          "slot": "soalan-8-pilihan-3",
+          "text": "Petang."
+        }
+      ],
+      "input": "Tengah malam sebahagian daripada waktu apa? Sentuh satu jawapan.\n\nPagi.\n\nMalam.\n\nTengah hari.\n\nPetang."
+    },
+    {
+      "prefix": "soalan-9",
+      "parts": [
+        {
+          "slot": "soalan-9-stem",
+          "text": "Urutan waktu dalam sehari yang manakah betul? Sentuh satu jawapan."
+        },
+        {
+          "slot": "soalan-9-pilihan-0",
+          "text": "Pagi, petang, tengah hari, malam."
+        },
+        {
+          "slot": "soalan-9-pilihan-1",
+          "text": "Malam, pagi, petang, tengah hari."
+        },
+        {
+          "slot": "soalan-9-pilihan-2",
+          "text": "Pagi, tengah hari, petang, malam."
+        },
+        {
+          "slot": "soalan-9-pilihan-3",
+          "text": "Tengah hari, pagi, malam, petang."
+        }
+      ],
+      "input": "Urutan waktu dalam sehari yang manakah betul? Sentuh satu jawapan.\n\nPagi, petang, tengah hari, malam.\n\nMalam, pagi, petang, tengah hari.\n\nPagi, tengah hari, petang, malam.\n\nTengah hari, pagi, malam, petang."
+    }
+  ]
+}

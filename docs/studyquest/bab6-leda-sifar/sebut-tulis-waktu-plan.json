@@ -1,0 +1,400 @@
+{
+  "groups": [
+    {
+      "prefix": "soalan-0",
+      "parts": [
+        {
+          "slot": "soalan-0-stem",
+          "text": "Lihat muka jam. Kad waktu yang manakah betul? Sentuh satu jawapan."
+        },
+        {
+          "slot": "soalan-0-pilihan-0",
+          "text": "pukul dua belas."
+        },
+        {
+          "slot": "soalan-0-pilihan-1",
+          "text": "pukul lima."
+        },
+        {
+          "slot": "soalan-0-pilihan-2",
+          "text": "pukul enam."
+        }
+      ],
+      "input": "Lihat muka jam. Kad waktu yang manakah betul? Sentuh satu jawapan.\n\npukul dua belas.\n\npukul lima.\n\npukul enam."
+    },
+    {
+      "prefix": "soalan-1",
+      "parts": [
+        {
+          "slot": "soalan-1-stem",
+          "text": "Lihat muka jam. Pukul berapa? Sentuh satu jawapan."
+        },
+        {
+          "slot": "soalan-1-pilihan-0",
+          "text": "pukul tiga suku."
+        },
+        {
+          "slot": "soalan-1-pilihan-1",
+          "text": "pukul tiga setengah."
+        },
+        {
+          "slot": "soalan-1-pilihan-2",
+          "text": "pukul empat suku."
+        }
+      ],
+      "input": "Lihat muka jam. Pukul berapa? Sentuh satu jawapan.\n\npukul tiga suku.\n\npukul tiga setengah.\n\npukul empat suku."
+    },
+    {
+      "prefix": "soalan-2",
+      "parts": [
+        {
+          "slot": "soalan-2-stem",
+          "text": "Lihat muka jam. Bagaimanakah kamu menulis waktu ini? Sentuh satu jawapan."
+        },
+        {
+          "slot": "soalan-2-pilihan-0",
+          "text": "pukul sembilan setengah."
+        },
+        {
+          "slot": "soalan-2-pilihan-1",
+          "text": "pukul lapan suku."
+        },
+        {
+          "slot": "soalan-2-pilihan-2",
+          "text": "pukul lapan setengah."
+        }
+      ],
+      "input": "Lihat muka jam. Bagaimanakah kamu menulis waktu ini? Sentuh satu jawapan.\n\npukul sembilan setengah.\n\npukul lapan suku.\n\npukul lapan setengah."
+    },
+    {
+      "prefix": "soalan-3",
+      "parts": [
+        {
+          "slot": "soalan-3-stem",
+          "text": "Kedua-dua jarum menunjuk nombor yang sama. Pukul berapa? Sentuh satu jawapan."
+        },
+        {
+          "slot": "soalan-3-pilihan-0",
+          "text": "pukul dua belas."
+        },
+        {
+          "slot": "soalan-3-pilihan-1",
+          "text": "pukul enam."
+        },
+        {
+          "slot": "soalan-3-pilihan-2",
+          "text": "pukul tiga."
+        }
+      ],
+      "input": "Kedua-dua jarum menunjuk nombor yang sama. Pukul berapa? Sentuh satu jawapan.\n\npukul dua belas.\n\npukul enam.\n\npukul tiga."
+    },
+    {
+      "prefix": "soalan-4",
+      "parts": [
+        {
+          "slot": "soalan-4-stem",
+          "text": "Lihat kedua-dua jarum. Pilih cara menyebut waktu ini. Sentuh satu jawapan."
+        },
+        {
+          "slot": "soalan-4-pilihan-0",
+          "text": "pukul sebelas suku."
+        },
+        {
+          "slot": "soalan-4-pilihan-1",
+          "text": "pukul sepuluh suku."
+        },
+        {
+          "slot": "soalan-4-pilihan-2",
+          "text": "pukul sepuluh setengah."
+        }
+      ],
+      "input": "Lihat kedua-dua jarum. Pilih cara menyebut waktu ini. Sentuh satu jawapan.\n\npukul sebelas suku.\n\npukul sepuluh suku.\n\npukul sepuluh setengah."
+    },
+    {
+      "prefix": "soalan-5",
+      "parts": [
+        {
+          "slot": "soalan-5-stem",
+          "text": "Lihat muka jam. Pukul berapa? Sentuh satu jawapan."
+        },
+        {
+          "slot": "soalan-5-pilihan-0",
+          "text": "pukul enam setengah."
+        },
+        {
+          "slot": "soalan-5-pilihan-1",
+          "text": "pukul dua belas."
+        },
+        {
+          "slot": "soalan-5-pilihan-2",
+          "text": "pukul enam."
+        }
+      ],
+      "input": "Lihat muka jam. Pukul berapa? Sentuh satu jawapan.\n\npukul enam setengah.\n\npukul dua belas.\n\npukul enam."
+    },
+    {
+      "prefix": "soalan-6",
+      "parts": [
+        {
+          "slot": "soalan-6-stem",
+          "text": "Lihat muka jam. Pilih kad waktu. Sentuh satu jawapan."
+        },
+        {
+          "slot": "soalan-6-pilihan-0",
+          "text": "pukul sebelas setengah."
+        },
+        {
+          "slot": "soalan-6-pilihan-1",
+          "text": "pukul dua belas setengah."
+        },
+        {
+          "slot": "soalan-6-pilihan-2",
+          "text": "pukul sebelas suku."
+        }
+      ],
+      "input": "Lihat muka jam. Pilih kad waktu. Sentuh satu jawapan.\n\npukul sebelas setengah.\n\npukul dua belas setengah.\n\npukul sebelas suku."
+    },
+    {
+      "prefix": "soalan-7",
+      "parts": [
+        {
+          "slot": "soalan-7-stem",
+          "text": "Lihat muka jam. Bagaimanakah kamu menyebut waktu ini? Sentuh satu jawapan."
+        },
+        {
+          "slot": "soalan-7-pilihan-0",
+          "text": "pukul dua suku."
+        },
+        {
+          "slot": "soalan-7-pilihan-1",
+          "text": "pukul satu suku."
+        },
+        {
+          "slot": "soalan-7-pilihan-2",
+          "text": "pukul satu setengah."
+        }
+      ],
+      "input": "Lihat muka jam. Bagaimanakah kamu menyebut waktu ini? Sentuh satu jawapan.\n\npukul dua suku.\n\npukul satu suku.\n\npukul satu setengah."
+    },
+    {
+      "prefix": "soalan-8",
+      "parts": [
+        {
+          "slot": "soalan-8-stem",
+          "text": "Lihat muka jam. Kad waktu yang manakah betul? Sentuh satu jawapan."
+        },
+        {
+          "slot": "soalan-8-pilihan-0",
+          "text": "pukul satu setengah."
+        },
+        {
+          "slot": "soalan-8-pilihan-1",
+          "text": "pukul dua belas suku."
+        },
+        {
+          "slot": "soalan-8-pilihan-2",
+          "text": "pukul dua belas setengah."
+        }
+      ],
+      "input": "Lihat muka jam. Kad waktu yang manakah betul? Sentuh satu jawapan.\n\npukul satu setengah.\n\npukul dua belas suku.\n\npukul dua belas setengah."
+    },
+    {
+      "prefix": "soalan-9",
+      "parts": [
+        {
+          "slot": "soalan-9-stem",
+          "text": "Lihat muka jam. Pilih cara menyebut waktu ini. Sentuh satu jawapan."
+        },
+        {
+          "slot": "soalan-9-pilihan-0",
+          "text": "pukul tujuh."
+        },
+        {
+          "slot": "soalan-9-pilihan-1",
+          "text": "pukul tujuh suku."
+        },
+        {
+          "slot": "soalan-9-pilihan-2",
+          "text": "pukul dua belas."
+        }
+      ],
+      "input": "Lihat muka jam. Pilih cara menyebut waktu ini. Sentuh satu jawapan.\n\npukul tujuh.\n\npukul tujuh suku.\n\npukul dua belas."
+    },
+    {
+      "prefix": "cuba-0-0",
+      "parts": [
+        {
+          "slot": "cuba-0-0",
+          "text": "Tunjukkan pukul enam. Sentuh nombor untuk jarum panjang dahulu."
+        },
+        {
+          "slot": "cuba-0-0-pilihan-0",
+          "text": "dua belas"
+        },
+        {
+          "slot": "cuba-0-0-pilihan-1",
+          "text": "tiga"
+        },
+        {
+          "slot": "cuba-0-0-pilihan-2",
+          "text": "enam"
+        }
+      ],
+      "input": "Tunjukkan pukul enam. Sentuh nombor untuk jarum panjang dahulu.\n\ndua belas\n\ntiga\n\nenam"
+    },
+    {
+      "prefix": "cuba-0-1",
+      "parts": [
+        {
+          "slot": "cuba-0-1",
+          "text": "Sekarang, pilih angka jam untuk jarum pendek."
+        },
+        {
+          "slot": "cuba-0-1-pilihan-0",
+          "text": "lima"
+        },
+        {
+          "slot": "cuba-0-1-pilihan-1",
+          "text": "enam"
+        },
+        {
+          "slot": "cuba-0-1-pilihan-2",
+          "text": "tujuh"
+        }
+      ],
+      "input": "Sekarang, pilih angka jam untuk jarum pendek.\n\nlima\n\nenam\n\ntujuh"
+    },
+    {
+      "prefix": "cuba-1-0",
+      "parts": [
+        {
+          "slot": "cuba-1-0",
+          "text": "Lihat jam. Sebut waktunya. Kemudian, pilih angka untuk isi kad."
+        },
+        {
+          "slot": "cuba-1-0-pilihan-0",
+          "text": "sepuluh"
+        },
+        {
+          "slot": "cuba-1-0-pilihan-1",
+          "text": "sembilan"
+        },
+        {
+          "slot": "cuba-1-0-pilihan-2",
+          "text": "lapan"
+        }
+      ],
+      "input": "Lihat jam. Sebut waktunya. Kemudian, pilih angka untuk isi kad.\n\nsepuluh\n\nsembilan\n\nlapan"
+    },
+    {
+      "prefix": "cuba-1-1",
+      "parts": [
+        {
+          "slot": "cuba-1-1",
+          "text": "Sekarang, pilih satu perkataan untuk isi kad."
+        },
+        {
+          "slot": "cuba-1-1-pilihan-0",
+          "text": "suku"
+        },
+        {
+          "slot": "cuba-1-1-pilihan-1",
+          "text": "setengah"
+        },
+        {
+          "slot": "cuba-1-1-pilihan-2",
+          "text": "tepat"
+        }
+      ],
+      "input": "Sekarang, pilih satu perkataan untuk isi kad.\n\nsuku\n\nsetengah\n\ntepat"
+    },
+    {
+      "prefix": "cuba-2-0",
+      "parts": [
+        {
+          "slot": "cuba-2-0",
+          "text": "Lihat jam yang baharu. Sebut waktunya. Kemudian, pilih angka untuk isi kad."
+        },
+        {
+          "slot": "cuba-2-0-pilihan-0",
+          "text": "tujuh"
+        },
+        {
+          "slot": "cuba-2-0-pilihan-1",
+          "text": "lapan"
+        },
+        {
+          "slot": "cuba-2-0-pilihan-2",
+          "text": "enam"
+        }
+      ],
+      "input": "Lihat jam yang baharu. Sebut waktunya. Kemudian, pilih angka untuk isi kad.\n\ntujuh\n\nlapan\n\nenam"
+    },
+    {
+      "prefix": "cuba-2-1",
+      "parts": [
+        {
+          "slot": "cuba-2-1",
+          "text": "Sekarang, pilih satu perkataan untuk isi kad."
+        },
+        {
+          "slot": "cuba-2-1-pilihan-0",
+          "text": "tepat"
+        },
+        {
+          "slot": "cuba-2-1-pilihan-1",
+          "text": "setengah"
+        },
+        {
+          "slot": "cuba-2-1-pilihan-2",
+          "text": "suku"
+        }
+      ],
+      "input": "Sekarang, pilih satu perkataan untuk isi kad.\n\ntepat\n\nsetengah\n\nsuku"
+    },
+    {
+      "prefix": "cuba-3-0",
+      "parts": [
+        {
+          "slot": "cuba-3-0",
+          "text": "Tunjukkan pukul lapan setengah. Sentuh nombor untuk jarum panjang dahulu."
+        },
+        {
+          "slot": "cuba-3-0-pilihan-0",
+          "text": "tiga"
+        },
+        {
+          "slot": "cuba-3-0-pilihan-1",
+          "text": "dua belas"
+        },
+        {
+          "slot": "cuba-3-0-pilihan-2",
+          "text": "enam"
+        }
+      ],
+      "input": "Tunjukkan pukul lapan setengah. Sentuh nombor untuk jarum panjang dahulu.\n\ntiga\n\ndua belas\n\nenam"
+    },
+    {
+      "prefix": "cuba-3-1",
+      "parts": [
+        {
+          "slot": "cuba-3-1",
+          "text": "Sekarang, pilih angka jam untuk jarum pendek."
+        },
+        {
+          "slot": "cuba-3-1-pilihan-0",
+          "text": "lapan"
+        },
+        {
+          "slot": "cuba-3-1-pilihan-1",
+          "text": "sembilan"
+        },
+        {
+          "slot": "cuba-3-1-pilihan-2",
+          "text": "dua belas"
+        }
+      ],
+      "input": "Sekarang, pilih angka jam untuk jarum pendek.\n\nlapan\n\nsembilan\n\ndua belas"
+    }
+  ]
+}
