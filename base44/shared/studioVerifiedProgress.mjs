@@ -81,24 +81,20 @@ async function runVerifiedStudio(db,studentId,input,proof){
  const prepared=await withSubtopicPupilLock(studentId,async()=>{
   const rows=await load();
   if(!validRows(rows))return false;
-  if(rows[0]?.completion_status==="completed")return true;
-  if(rows[0])return rows[0].completion_status==="in_progress"&&!rows[0].completion_reward_state;
-  const created=await db.LessonProgress.create({student_id:studentId,lesson_id:lessonId,sp_code:scope.sp,completion_status:"in_progress"});
-  return created?.id&&created.student_id===studentId&&created.lesson_id===lessonId;
+  if(rows[0]?.completion_status==="completed")return hasCoreReceipt(rows[0]);
+  if(rows[0]&&(rows[0].completion_status!=="in_progress"||rows[0].completion_reward_state))return false;
+  const row=rows[0]||await db.LessonProgress.create({student_id:studentId,lesson_id:lessonId,sp_code:scope.sp,completion_status:"in_progress"});
+  if(!row?.id||row.student_id!==studentId||row.lesson_id!==lessonId)return false;
+  if(row.journey_checkpoint_version===STUDIO_VERIFIED_COMPLETION&&await proof.verify(receiptScope(row),row.journey_checkpoint_json))return true;
+  const seal=await proof.sign(receiptScope(row));
+  const saved=await db.LessonProgress.update(row.id,{journey_checkpoint_version:STUDIO_VERIFIED_COMPLETION,journey_checkpoint_json:seal});
+  return saved?.id===row.id&&saved.journey_checkpoint_version===STUDIO_VERIFIED_COMPLETION&&await proof.verify(receiptScope(saved),saved.journey_checkpoint_json);
  });
  if(!prepared)return failure(409,"Rekod misi belum dapat disahkan. Cuba lagi.");
  const result=await finishValidatedSubtopic({db,studentId,lessonId,sp:scope.sp,title:scope.title,requireAtomicClaim:true,confirmCompletion:true});
  const confirmed=await load();
  if(result.completed!==true||!validRows(confirmed)||confirmed[0]?.completion_status!=="completed")
   return failure(503,"Kemajuan belum disahkan. Cuba lagi.");
- const row=confirmed[0];
- if(result.reward?.status==="awarded"){
-  if(row.completion_reward_state!=="settled")return failure(503,"Ganjaran belum disahkan.");
-  const seal=await proof.sign(receiptScope(row));
-  const updated=await db.LessonProgress.update(row.id,{journey_checkpoint_version:STUDIO_VERIFIED_COMPLETION,journey_checkpoint_json:seal});
-  if(!await hasCoreReceipt(updated))return failure(503,"Ganjaran belum disahkan.");
- }else if(!await hasCoreReceipt(row)){
-  return failure(503,"Rekod ganjaran belum dapat disahkan.");
- }
+ if(!await hasCoreReceipt(confirmed[0]))return failure(503,"Rekod ganjaran belum dapat disahkan.");
  return success(result);
 }
