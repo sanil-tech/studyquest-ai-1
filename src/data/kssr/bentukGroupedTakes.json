@@ -4854,5 +4854,502 @@
         ]
       ]
     }
+  },
+  "selesaikan-bentuk": {
+    "cuba-0-0": {
+      "parts": [
+        "Sentuh bentuk yang boleh disurih daripada muka kubus.",
+        "Segi empat sama.",
+        "Bulatan.",
+        "Segi tiga."
+      ],
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "duration": 10.12,
+      "sha256": "79e8446fc221cad0ae36325dcf7514d5780544460c681f293493ce27624c87d0",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/30adf496e3b323d95dab588011dc84b2_speech_1db2746a.audio",
+      "windows": [
+        [
+          4.445,
+          5.125,
+          6.29,
+          6.76
+        ],
+        [
+          6.76,
+          7.265,
+          8.04,
+          8.545
+        ],
+        [
+          8.545,
+          9.085,
+          10.12,
+          10.12
+        ]
+      ]
+    },
+    "cuba-1-0": {
+      "parts": [
+        "Sentuh blok yang ada satu bucu dan satu permukaan rata.",
+        "Kon.",
+        "Piramid tapak segi empat sama.",
+        "Sfera."
+      ],
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "duration": 10.24,
+      "sha256": "abe4474d400b53c5fa5d49242a8df6e211ac66bfef5ebf73282be5e2160fabb9",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3b34fc950a350fbf5470f7a53841abf3_speech_77cbaac0.audio",
+      "windows": [
+        [
+          5.015,
+          5.445,
+          5.83,
+          6.18
+        ],
+        [
+          6.18,
+          6.565,
+          8.65,
+          9.005
+        ],
+        [
+          9.005,
+          9.395,
+          10.24,
+          10.24
+        ]
+      ]
+    },
+    "cuba-2-0": {
+      "parts": [
+        "Lihat pola. Sentuh bentuk di tempat kelapan.",
+        "Segi empat sama.",
+        "Bulatan.",
+        "Segi tiga."
+      ],
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "duration": 10.6,
+      "sha256": "dce24f639d8a2f31ac4b5d0ad10b67c803934138538bbb7098977a6806732da1",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/953ecf2f6fda7a88073f346be43df215_speech_60f41582.audio",
+      "windows": [
+        [
+          4.98,
+          5.335,
+          6.84,
+          7.22
+        ],
+        [
+          7.22,
+          7.635,
+          8.5,
+          8.845
+        ],
+        [
+          8.845,
+          9.225,
+          10.6,
+          10.6
+        ]
+      ]
+    },
+    "cuba-3-0": {
+      "parts": [
+        "Pilih dua kad. Jumlah sisi lurus mesti tujuh.",
+        "Segi empat sama.",
+        "Segi empat tepat.",
+        "Segi tiga."
+      ],
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "duration": 8.6,
+      "sha256": "d091d1b7f8e2b9b6a5a94c2ff233c10b6ab60bd4ec312bb1d8113c1f8e5f7cbe",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/496a5760e9a8368161c2564e6e15e019_speech_77d1da1a.audio",
+      "windows": [
+        [
+          3.685,
+          4.025,
+          5.13,
+          5.51
+        ],
+        [
+          5.51,
+          5.925,
+          6.95,
+          7.295
+        ],
+        [
+          7.295,
+          7.675,
+          8.6,
+          8.6
+        ]
+      ]
+    },
+    "soalan-0": {
+      "parts": [
+        "Apakah bentuk rata yang terhasil jika Aina menyurih tapak silinder? Sentuh satu jawapan.",
+        "Segi tiga.",
+        "Silinder.",
+        "Bulatan."
+      ],
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "duration": 11.68,
+      "sha256": "e35245faacf2fcb840acd516ce197a08aac4719714d33ef61176358ddef9b037",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1fbdff62401171682c2b20c433ac01f2_speech_947f691f.audio",
+      "windows": [
+        [
+          7.185,
+          7.635,
+          8.41,
+          8.79
+        ],
+        [
+          8.79,
+          9.205,
+          9.94,
+          10.335
+        ],
+        [
+          10.335,
+          10.765,
+          11.68,
+          11.68
+        ]
+      ]
+    },
+    "soalan-1": {
+      "parts": [
+        "Adam cari blok yang ada satu bucu dan satu permukaan rata. Blok mana? Sentuh satu jawapan.",
+        "Piramid.",
+        "Kon.",
+        "Sfera."
+      ],
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "duration": 11.08,
+      "sha256": "983de44ff81d4114f3536e84fabc70bf62ba113d0598fef5ac38131749a4b4d2",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f03a3fbfa708d7f3125a3c809e8ce988_speech_1bc52e62.audio",
+      "windows": [
+        [
+          7.67,
+          8.025,
+          8.53,
+          8.83
+        ],
+        [
+          8.83,
+          9.165,
+          9.6,
+          9.875
+        ],
+        [
+          9.875,
+          10.185,
+          11.08,
+          11.08
+        ]
+      ]
+    },
+    "soalan-2": {
+      "parts": [
+        "Aina susun pola ini. Apakah bentuk di tempat kelapan? Sentuh satu jawapan.",
+        "Bulatan.",
+        "Segi tiga.",
+        "Segi empat sama."
+      ],
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "duration": 11.56,
+      "sha256": "c52c56bfb66b0a1d2fb11afbcafe23ed4336cc4a92c108106afb3472fb3cdcb8",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/834ca8069bffa3e7dd2b521841dd20d2_speech_44fb2bc7.audio",
+      "windows": [
+        [
+          6.62,
+          7.115,
+          7.88,
+          8.205
+        ],
+        [
+          8.205,
+          8.565,
+          9.5,
+          9.79
+        ],
+        [
+          9.79,
+          10.115,
+          11.56,
+          11.56
+        ]
+      ]
+    },
+    "soalan-3": {
+      "parts": [
+        "Adam perlukan kepingan rata dengan tiga bucu untuk layar poster. Pilih kepingan. Sentuh satu jawapan.",
+        "Bulatan.",
+        "Segi empat sama.",
+        "Segi tiga."
+      ],
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "duration": 12.72,
+      "sha256": "27fb2a9f7b64be8fafba75a11d098d123de63ed87335dd19776d8373e1da7332",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d25db0c50d21a16275d40e70b3b3b4cb_speech_e99d1511.audio",
+      "windows": [
+        [
+          7.81,
+          8.315,
+          9.07,
+          9.415
+        ],
+        [
+          9.415,
+          9.795,
+          11.03,
+          11.4
+        ],
+        [
+          11.4,
+          11.805,
+          12.72,
+          12.72
+        ]
+      ]
+    },
+    "soalan-4": {
+      "parts": [
+        "Adam mahu dua kad dengan jumlah tujuh sisi lurus. Pilih satu pasangan yang sesuai. Sentuh satu jawapan.",
+        "Dua segi empat sama.",
+        "Segi tiga dan segi empat tepat.",
+        "Dua segi tiga."
+      ],
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "duration": 15.36,
+      "sha256": "e073bde88638b7284af211f896c61a0d195c23baf2c6a4ab84a138a6aee558c8",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0b477c7f652bc092e9c675be82fb6ce2_speech_199f92ac.audio",
+      "windows": [
+        [
+          8.595,
+          9.055,
+          10.56,
+          10.925
+        ],
+        [
+          10.925,
+          11.325,
+          13.34,
+          13.69
+        ],
+        [
+          13.69,
+          14.075,
+          15.36,
+          15.36
+        ]
+      ]
+    },
+    "soalan-5": {
+      "parts": [
+        "Aina surih satu muka kubus. Apakah bentuk pada kertas? Sentuh satu jawapan.",
+        "Segi tiga.",
+        "Segi empat sama.",
+        "Bulatan."
+      ],
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "duration": 13.6,
+      "sha256": "099e9f0d15babfdd664bb58140a662fddf77def1b72d0a1b8635c6ad5a3c6cfd",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a62c85a01b09ba44193ce95359064a17_speech_6fc32c24.audio",
+      "windows": [
+        [
+          7.65,
+          8.225,
+          8.99,
+          9.605
+        ],
+        [
+          9.605,
+          10.255,
+          11.51,
+          12.105
+        ],
+        [
+          12.105,
+          12.735,
+          13.6,
+          13.6
+        ]
+      ]
+    },
+    "soalan-6": {
+      "parts": [
+        "Aina mahu memilih kad yang tidak mempunyai sisi lurus untuk roda poster. Bentuk apa sesuai? Sentuh satu jawapan.",
+        "Bulatan.",
+        "Segi tiga.",
+        "Segi empat tepat."
+      ],
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "duration": 12.8,
+      "sha256": "9668604ee94e1a1a4863333436d57d10d428439d766ae8ba5d51b8b2322cffc5",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2345c8a94bcaf92bfe08f2209aab4f9a_speech_78ea78dc.audio",
+      "windows": [
+        [
+          8,
+          8.435,
+          9.13,
+          9.48
+        ],
+        [
+          9.48,
+          9.865,
+          10.73,
+          11.07
+        ],
+        [
+          11.07,
+          11.445,
+          12.8,
+          12.8
+        ]
+      ]
+    },
+    "soalan-7": {
+      "parts": [
+        "Pola hiasan ialah bulatan, segi empat sama, segi tiga. Pilih dua bentuk pertama untuk kumpulan baharu. Sentuh satu jawapan.",
+        "Segi empat sama dan segi tiga.",
+        "Segi tiga dan bulatan.",
+        "Bulatan dan segi empat sama."
+      ],
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "duration": 16.8,
+      "sha256": "f312daaef8572658c7cf9d6bbd24f89b66d69d454483b5ee3c0f3bcf7ded95d9",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4b3c355f6c6378e7e1a31aa65c2a6a43_speech_3d26ed81.audio",
+      "windows": [
+        [
+          9.87,
+          10.235,
+          12.27,
+          12.525
+        ],
+        [
+          12.525,
+          12.815,
+          14.3,
+          14.505
+        ],
+        [
+          14.505,
+          14.745,
+          16.8,
+          16.8
+        ]
+      ]
+    },
+    "soalan-8": {
+      "parts": [
+        "Apakah bentuk kepala dan badan robot dalam gambar? Sentuh satu jawapan.",
+        "Sfera dan kon.",
+        "Kubus dan kuboid.",
+        "Silinder dan sfera."
+      ],
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "duration": 10.52,
+      "sha256": "9c54760536e3d761cfd25b83b2a7cbc37b293432cd4ccba059a39b27cdc8f6a9",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fef6d25993b2cbb5551dde889de448c9_speech_c81df386.audio",
+      "windows": [
+        [
+          5.115,
+          5.445,
+          6.67,
+          6.955
+        ],
+        [
+          6.955,
+          7.275,
+          8.53,
+          8.78
+        ],
+        [
+          8.78,
+          9.065,
+          10.52,
+          10.52
+        ]
+      ]
+    },
+    "soalan-9": {
+      "parts": [
+        "Kad A berbentuk bulatan. Kad B berbentuk segi tiga. Kad manakah sesuai untuk satu tanda dengan tiga sisi lurus? Sentuh satu jawapan.",
+        "Kad B.",
+        "Kad A.",
+        "Kedua-dua kad."
+      ],
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "duration": 16.08,
+      "sha256": "3d6c4f46267c998c3210b734b0fca06e3d5196719cbe0fcfde1f9f829857f8aa",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7ac022075093f59c1a0dce4bd37f48bf_speech_11e54da5.audio",
+      "windows": [
+        [
+          12.085,
+          12.415,
+          13.04,
+          13.315
+        ],
+        [
+          13.315,
+          13.625,
+          14.36,
+          14.635
+        ],
+        [
+          14.635,
+          14.945,
+          16.08,
+          16.08
+        ]
+      ]
+    },
+    "cuba-3-1": {
+      "parts": [
+        "Sekarang, pilih satu kad lagi.",
+        "Segi empat sama.",
+        "Segi empat tepat.",
+        "Segi tiga."
+      ],
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "duration": 8.64,
+      "sha256": "b393d18493ecef1ea3d1572df904820e0d254ec3c4d258ec93ee31a6e9bf640b",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/69a9f49d338234883bfa7a2c0ba6f670_speech_2f43f974.audio",
+      "windows": [
+        [
+          2.755,
+          3.265,
+          4.59,
+          5.02
+        ],
+        [
+          5.02,
+          5.485,
+          6.65,
+          7.135
+        ],
+        [
+          7.135,
+          7.655,
+          8.64,
+          8.64
+        ]
+      ]
+    }
   }
 }
