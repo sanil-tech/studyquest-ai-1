@@ -2524,5 +2524,41 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a56c63e83f5c70ea69eb1b6a8bbada69_speech_6987f0b7.audio",
     "voice": "Leda",
     "model": "gemini_2_5_flash_tts"
+  },
+  "Susun dari pangkal hingga hujung tanpa ruang atau tindih. Tekan Kad seterusnya.": {
+    "text": "Susun dari pangkal hingga hujung tanpa ruang atau tindih. Tekan Kad seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6fbe59e5453649718f01e538fc850df8_speech_dc5d9b24.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Syabas! Tali sudah dipasang, beg ringan sudah dipilih dan pokok sudah disiram. Terima kasih kerana membantu Suku!": {
+    "text": "Syabas! Tali sudah dipasang, beg ringan sudah dipilih dan pokok sudah disiram. Terima kasih kerana membantu Suku!",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/396ea315b53c9e87ca8119711d30b95c_speech_2935ca82.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Tambah kiub yang sama jisim sehingga piring seimbang. Tekan Kad seterusnya.": {
+    "text": "Tambah kiub yang sama jisim sehingga piring seimbang. Tekan Kad seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/43dfb368c2173e3463693469ac34f8a0_speech_f86519c3.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Tengok jarak dua tiang dahulu. Ukur dengan klip. Cari tali yang sama panjang dengan jarak itu. Tekan Lihat contoh seterusnya.": {
+    "text": "Tengok jarak dua tiang dahulu. Ukur dengan klip. Cari tali yang sama panjang dengan jarak itu. Tekan Lihat contoh seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/11190aa3f17370aeb95fd52bde121a50_speech_2eb45a49.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Ukur jarak tiang.": {
+    "text": "Ukur jarak tiang.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3e1707ed89512d37fb83f06991c19054_speech_c7ecb340.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Timbang beg dengan kiub yang sama jisim. Empat kurang daripada enam. Beg A lebih ringan. Tekan Lihat contoh seterusnya.": {
+    "text": "Timbang beg dengan kiub yang sama jisim. Empat kurang daripada enam. Beg A lebih ringan. Tekan Lihat contoh seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2099347b65ccec8a3759ef76e363f93a_speech_02e06ece.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
   }
 }
