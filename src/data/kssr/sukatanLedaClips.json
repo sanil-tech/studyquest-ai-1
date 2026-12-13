@@ -4178,5 +4178,955 @@
       ],
       "master_pcm_sha256": "2339c190ff66c7a0dd5d884c261c97a12a46a9acc9ab88d236c624878223e2fe"
     }
+  },
+  "selesaikan-sukatan": {
+    "opening": {
+      "text": "Hai, apa khabar? Dah sedia untuk mulakan pengembaraan hari ini? Pondok perlukan tali yang sesuai, beg yang mudah dibawa dan air untuk pokok. Bantu ukur tali, timbang beg dan sukat air. Tekan Mulakan Pengembaraan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/babb2fd4e89be2c30ea753efe1e67ee5_speech_bbf443d7.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "closing": {
+      "text": "Syabas! Tali sudah dipasang, beg ringan sudah dipilih dan pokok sudah disiram. Terima kasih kerana membantu Suku!",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/396ea315b53c9e87ca8119711d30b95c_speech_2935ca82.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "bonus-intro": {
+      "text": "Nak cuba lagi? Jom jawab lima soalan bonus.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/489c63821ef597af6d9394b255c0d211_speech_25ff4984.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "bonus-done": {
+      "text": "Syabas! Semua soalan bonus selesai.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/25af752acd8b8bbbcf642bf62580cedd_speech_013fe7e0.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "teroka-0": {
+      "text": "Tengok jarak dua tiang dahulu. Ukur dengan klip. Cari tali yang sama panjang dengan jarak itu. Tekan Lihat contoh seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/11190aa3f17370aeb95fd52bde121a50_speech_2eb45a49.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "teroka-1": {
+      "text": "Timbang beg dengan kiub yang sama jisim. Empat kurang daripada enam. Beg A lebih ringan. Tekan Lihat contoh seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2099347b65ccec8a3759ef76e363f93a_speech_02e06ece.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "teroka-2": {
+      "text": "Pokok perlukan tiga cawan. Lihat rekod. Jag C mengandungi tepat tiga cawan. Tekan Lihat contoh seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5ba49b87497eaffbaf09390c0e8453b0_speech_4d2eb0c2.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "teroka-3": {
+      "text": "Bermula dengan enam cawan. Ambil dua cawan. Sekarang tinggal empat. Tekan Pergi ke Cuba.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/14d7b871a93faf546d20cd1f17cc4355_speech_45376be9.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "cuba-0-0": {
+      "text": "Sentuh garisan antara tiang untuk ukur.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a56c63e83f5c70ea69eb1b6a8bbada69_speech_6987f0b7.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "cuba-0-0-pilihan-0": {
+      "text": "Ukur jarak tiang.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3e1707ed89512d37fb83f06991c19054_speech_c7ecb340.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "cuba-0-cuba": {
+      "text": "Pilih tali dengan bilangan klip yang sama.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ce7dbd3ad4bcd94daae5fec441b54d72_speech_d34b6f67.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "cuba-0-betul": {
+      "text": "Jarak dan tali A masing-masing lima klip. Tekan Cuba seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a73c451a3a3d10d53e833500a77ee612_speech_a87754ef.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "cuba-1-cuba": {
+      "text": "Banding bilangan kiub.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e4ba84e21c0cf740253870f8de07a371_speech_cf45fae4.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "cuba-1-betul": {
+      "text": "Beg D seimbang dengan tiga kiub. Beg C dengan lima. Tekan Cuba seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9f7ed9727b34e904e1315594335bf646_speech_43aa4742.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "cuba-2-cuba": {
+      "text": "Cari rekod yang menunjukkan empat cawan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/03093a0f1b73a1f81bb93775b7ff31d7_speech_b58c1e39.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "cuba-2-betul": {
+      "text": "Jag B mengandungi tepat empat cawan. Tekan Pergi ke Ingat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1d9e1a505fce6b0f1cc6cc6eedddee1b_speech_8190a199.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "ingat-0-teka": {
+      "text": "Bagaimana guna klip untuk mengukur tali? Sentuh kad untuk semak.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/25eb70a07745230f1fe98e2b1aaef656_speech_a6426940.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "ingat-0-jawapan": {
+      "text": "Susun dari pangkal hingga hujung tanpa ruang atau tindih. Tekan Kad seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6fbe59e5453649718f01e538fc850df8_speech_dc5d9b24.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "ingat-1-teka": {
+      "text": "Bagaimana guna kiub untuk menimbang beg? Sentuh kad untuk semak.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b5a54a030a7a9e4be1c2467aaf01d9b7_speech_63652814.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "ingat-1-jawapan": {
+      "text": "Tambah kiub yang sama jisim sehingga piring seimbang. Tekan Kad seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/43dfb368c2173e3463693469ac34f8a0_speech_f86519c3.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "ingat-2-teka": {
+      "text": "Bagaimana guna cawan untuk menyukat air? Sentuh kad untuk semak.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3ad1bb93e692f67026ca9b9f3533750a_speech_66c1124b.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "ingat-2-jawapan": {
+      "text": "Isi sampai tanda yang sama, tuang dan kira setiap cawan. Tekan Kad seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c96a5d5aaecc8b4acaca760b58b35ecd_speech_5051d05c.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "ingat-3-teka": {
+      "text": "Enam cawan. Ambil dua. Berapa tinggal? Sentuh kad untuk semak.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b36a1cc3732769ba92182da109548bc3_speech_ccb838ab.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "ingat-3-jawapan": {
+      "text": "Empat cawan. Tekan Pergi ke Pengukuhan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1735e0a216a6c62a4c5dfe967c2242bf_speech_0575a568.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-0-cuba": {
+      "text": "Banding dari hujung mula yang sama.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e97e095e7fddddf7bc01f5805452f7a5_speech_06b1e7c9.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-0-betul": {
+      "text": "Betul! Lima kurang daripada enam, jadi pensel muat. Rajah menunjukkan panjang ruang di dalam bekas.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c3986f5a17be2f663e4781297e303a49_speech_760512c2.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-1-cuba": {
+      "text": "Pilih paket dengan bilangan kiub lebih sedikit.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0a83e0308e14fb168c063b6070c66d3c_speech_527e76dc.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-1-betul": {
+      "text": "Betul! Empat kiub kurang daripada tujuh kiub.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1b648899a55c137e84acae1a7c62fa45_speech_bc0615d8.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-2-cuba": {
+      "text": "Mula dengan tujuh, kemudian ambil dua.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4a42c42b3e89c8ca764785f662519053_speech_2f67c975.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-2-betul": {
+      "text": "Betul! Tujuh tolak dua tinggal lima.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/86bdaaa26a95225ab22446bd73db36eb_speech_09955ffa.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-3-cuba": {
+      "text": "Satukan satu dengan empat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3753aad7afafee86de8acfe5f0fce6ce_speech_14233611.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-3-betul": {
+      "text": "Betul! Satu tambah empat sama dengan lima.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3307ce2724e2b601caa88be671abd3a3_speech_9fa50212.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-4-cuba": {
+      "text": "C paling banyak. Banding A dengan B.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/03864f1416f4a5ff0ca04f9e734c18dc_speech_8af72315.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-4-betul": {
+      "text": "Betul! A lebih banyak daripada B, jadi B paling sedikit.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d73c44501ec8945981158186342e5f10_speech_6ca99127.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-5-cuba": {
+      "text": "Lihat apa yang hendak diukur, ditimbang atau disukat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/55a7b7531e20166b65820bab140b4553_speech_5a24d52d.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-5-betul": {
+      "text": "Betul! Tujuh tolak lima ialah dua.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8dd4974d133b7b66c130826b9ed5a188_speech_e2ddbeec.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-6-cuba": {
+      "text": "Lihat apa yang hendak diukur, ditimbang atau disukat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/55a7b7531e20166b65820bab140b4553_speech_5a24d52d.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-6-betul": {
+      "text": "Betul! Kedua-dua beg seimbang dengan lima kiub yang sama.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/08390bcff40727f592171cc812e5162c_speech_c5aea369.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-7-cuba": {
+      "text": "Lihat apa yang hendak diukur, ditimbang atau disukat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/55a7b7531e20166b65820bab140b4553_speech_5a24d52d.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-7-betul": {
+      "text": "Betul! Dua tambah dua ialah empat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b1eb0faaf79d1a5430f2d6ff5e8f4a09_speech_17feca1a.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-8-cuba": {
+      "text": "Lihat apa yang hendak diukur, ditimbang atau disukat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/55a7b7531e20166b65820bab140b4553_speech_5a24d52d.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-8-betul": {
+      "text": "Betul! Ukuran dengan unit berlainan saiz tidak boleh terus dibandingkan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5ea39c8c6efed3b4485b614707b2f379_speech_a115ed29.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-9-cuba": {
+      "text": "Lihat apa yang hendak diukur, ditimbang atau disukat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/55a7b7531e20166b65820bab140b4553_speech_5a24d52d.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-9-betul": {
+      "text": "Betul! Klip untuk panjang, penimbang dengan kiub untuk jisim, cawan untuk isi padu.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d269e6d7c62ae828c1ddc3841bffd0f4_speech_64f6660a.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "cuba-0-1": {
+      "text": "Jaraknya lima klip. Sentuh tali yang sama panjang.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a4e4f9c1eba87a1cf7e61be8ab89417b_studyquest-selesaikan-sukatan-take-cuba-0-1-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-0-1",
+      "range_seconds": [
+        0,
+        4.11
+      ],
+      "master_pcm_sha256": "22b1a632750914a20cc55767b4db91e6bc528b1d873f359e563b4b20928d6ad7"
+    },
+    "cuba-0-1-pilihan-0": {
+      "text": "Tali A.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/eb4d1dcdeaee2629733e3edbadff9c8f_studyquest-selesaikan-sukatan-take-cuba-0-1-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-0-1",
+      "range_seconds": [
+        4.11,
+        5.215
+      ],
+      "master_pcm_sha256": "22b1a632750914a20cc55767b4db91e6bc528b1d873f359e563b4b20928d6ad7"
+    },
+    "cuba-0-1-pilihan-1": {
+      "text": "Tali B.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6a6ac1aaf623125ee728c95695d3141b_studyquest-selesaikan-sukatan-take-cuba-0-1-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-0-1",
+      "range_seconds": [
+        5.215,
+        6.29
+      ],
+      "master_pcm_sha256": "22b1a632750914a20cc55767b4db91e6bc528b1d873f359e563b4b20928d6ad7"
+    },
+    "cuba-0-1-pilihan-2": {
+      "text": "Tali C.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/40679f73e1c39d4281b751bae97536fc_studyquest-selesaikan-sukatan-take-cuba-0-1-part-3.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-0-1",
+      "range_seconds": [
+        6.29,
+        7.2
+      ],
+      "master_pcm_sha256": "22b1a632750914a20cc55767b4db91e6bc528b1d873f359e563b4b20928d6ad7"
+    },
+    "cuba-1-0": {
+      "text": "Sentuh beg C untuk timbang.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/901bef12484e75092fba55444e43321c_studyquest-selesaikan-sukatan-take-cuba-1-0-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-1-0",
+      "range_seconds": [
+        0,
+        2.805
+      ],
+      "master_pcm_sha256": "92603af6164abf698ddbf910ba6da46574be3f986bb45aa3cb65713f4e421e3c"
+    },
+    "cuba-1-0-pilihan-0": {
+      "text": "Timbang beg C.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/51dd6493e7712f97ae63f03f0ca834fc_studyquest-selesaikan-sukatan-take-cuba-1-0-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-1-0",
+      "range_seconds": [
+        2.805,
+        4.73
+      ],
+      "master_pcm_sha256": "92603af6164abf698ddbf910ba6da46574be3f986bb45aa3cb65713f4e421e3c"
+    },
+    "cuba-1-0-pilihan-1": {
+      "text": "Timbang beg D.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/38d1ea4ba5465f3aeb9b5fcacf4413d2_studyquest-selesaikan-sukatan-take-cuba-1-0-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-1-0",
+      "range_seconds": [
+        4.73,
+        6.48
+      ],
+      "master_pcm_sha256": "92603af6164abf698ddbf910ba6da46574be3f986bb45aa3cb65713f4e421e3c"
+    },
+    "cuba-1-1": {
+      "text": "Sentuh beg D untuk timbang.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/af2ac6491e634b4d16330a75514e0abe_studyquest-selesaikan-sukatan-take-cuba-1-1-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-1-1",
+      "range_seconds": [
+        0,
+        2.695
+      ],
+      "master_pcm_sha256": "8c6545287844989e3e8314c7c4715440fc69c6c94355df60e8670079a1a96b10"
+    },
+    "cuba-1-1-pilihan-0": {
+      "text": "Timbang beg C.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b008932df097e24883b3dce1e38a1a44_studyquest-selesaikan-sukatan-take-cuba-1-1-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-1-1",
+      "range_seconds": [
+        2.695,
+        4.9
+      ],
+      "master_pcm_sha256": "8c6545287844989e3e8314c7c4715440fc69c6c94355df60e8670079a1a96b10"
+    },
+    "cuba-1-1-pilihan-1": {
+      "text": "Timbang beg D.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b80694435cc366ebb22f1a50c045d097_studyquest-selesaikan-sukatan-take-cuba-1-1-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-1-1",
+      "range_seconds": [
+        4.9,
+        6.8
+      ],
+      "master_pcm_sha256": "8c6545287844989e3e8314c7c4715440fc69c6c94355df60e8670079a1a96b10"
+    },
+    "cuba-1-2": {
+      "text": "Sentuh beg yang lebih ringan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ee1adf6eb6b5c5d6ee3ca5dedf5d6dc8_studyquest-selesaikan-sukatan-take-cuba-1-2-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-1-2",
+      "range_seconds": [
+        0,
+        2.7
+      ],
+      "master_pcm_sha256": "1b938b19e8b0d35ea5ebd9893babaf60387c4a2f04be3ddb34a503f0859a23c2"
+    },
+    "cuba-1-2-pilihan-0": {
+      "text": "Beg C.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/07becadebc770aed7925ae74c734c8d2_studyquest-selesaikan-sukatan-take-cuba-1-2-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-1-2",
+      "range_seconds": [
+        2.7,
+        4.71
+      ],
+      "master_pcm_sha256": "1b938b19e8b0d35ea5ebd9893babaf60387c4a2f04be3ddb34a503f0859a23c2"
+    },
+    "cuba-1-2-pilihan-1": {
+      "text": "Beg D.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e070c31642ea27469f286047418a615e_studyquest-selesaikan-sukatan-take-cuba-1-2-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-1-2",
+      "range_seconds": [
+        4.71,
+        6.24
+      ],
+      "master_pcm_sha256": "1b938b19e8b0d35ea5ebd9893babaf60387c4a2f04be3ddb34a503f0859a23c2"
+    },
+    "cuba-2-0": {
+      "text": "Pilih jag yang mengandungi tepat empat cawan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b58d18fae4a62698467f4021ca2c62a9_studyquest-selesaikan-sukatan-take-cuba-2-0-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-2-0",
+      "range_seconds": [
+        0,
+        3.325
+      ],
+      "master_pcm_sha256": "0dbccafc540c9c10f4998c9797571fca777fa2d3a968cfc31346083b9f05f4cc"
+    },
+    "cuba-2-0-pilihan-0": {
+      "text": "Jag A.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/97c462754555360906b48eb3d8af5c72_studyquest-selesaikan-sukatan-take-cuba-2-0-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-2-0",
+      "range_seconds": [
+        3.325,
+        4.715
+      ],
+      "master_pcm_sha256": "0dbccafc540c9c10f4998c9797571fca777fa2d3a968cfc31346083b9f05f4cc"
+    },
+    "cuba-2-0-pilihan-1": {
+      "text": "Jag B.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/21b4e31e3afa01e8c979a4a0b8c4a6b8_studyquest-selesaikan-sukatan-take-cuba-2-0-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-2-0",
+      "range_seconds": [
+        4.715,
+        6.045
+      ],
+      "master_pcm_sha256": "0dbccafc540c9c10f4998c9797571fca777fa2d3a968cfc31346083b9f05f4cc"
+    },
+    "cuba-2-0-pilihan-2": {
+      "text": "Jag C.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4b8cf8e66136e1f2700b29213a43f6cb_studyquest-selesaikan-sukatan-take-cuba-2-0-part-3.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-2-0",
+      "range_seconds": [
+        6.045,
+        7.24
+      ],
+      "master_pcm_sha256": "0dbccafc540c9c10f4998c9797571fca777fa2d3a968cfc31346083b9f05f4cc"
+    },
+    "soalan-0-stem": {
+      "text": "Ruang di dalam bekas pensel sepanjang enam klip. Pensel sepanjang lima klip. Muatkah pensel? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/471568fe60463c8af463560eedf03eb8_studyquest-selesaikan-sukatan-take-soalan-0-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-0",
+      "range_seconds": [
+        0,
+        10.405
+      ],
+      "master_pcm_sha256": "3c7415c13aff0acc7229ec16ff63c2ed708d221701f93c3675b0132cb52cb8a1"
+    },
+    "soalan-0-pilihan-0": {
+      "text": "Muat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d76b7f439c9ad2fddd6590047788de70_studyquest-selesaikan-sukatan-take-soalan-0-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-0",
+      "range_seconds": [
+        10.405,
+        11.535
+      ],
+      "master_pcm_sha256": "3c7415c13aff0acc7229ec16ff63c2ed708d221701f93c3675b0132cb52cb8a1"
+    },
+    "soalan-0-pilihan-1": {
+      "text": "Tidak muat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/dcff8992c620e65306b1c40c1aa008fc_studyquest-selesaikan-sukatan-take-soalan-0-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-0",
+      "range_seconds": [
+        11.535,
+        12.95
+      ],
+      "master_pcm_sha256": "3c7415c13aff0acc7229ec16ff63c2ed708d221701f93c3675b0132cb52cb8a1"
+    },
+    "soalan-0-pilihan-2": {
+      "text": "Tidak boleh tentukan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/33d78370ee3074b770aa37023ea0f2a7_studyquest-selesaikan-sukatan-take-soalan-0-part-3.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-0",
+      "range_seconds": [
+        12.95,
+        14.88
+      ],
+      "master_pcm_sha256": "3c7415c13aff0acc7229ec16ff63c2ed708d221701f93c3675b0132cb52cb8a1"
+    },
+    "soalan-1-stem": {
+      "text": "Paket A empat kiub. Paket B tujuh kiub. Mana lebih ringan? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d010a3ec3be7c53b19f478132c6a01ed_studyquest-selesaikan-sukatan-take-soalan-1-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-1",
+      "range_seconds": [
+        0,
+        7.635
+      ],
+      "master_pcm_sha256": "ee3080f87c8ea33f1f10e62720268431c2d3ff1948bd4385f07784b8e53d9e11"
+    },
+    "soalan-1-pilihan-0": {
+      "text": "Paket B.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/90767389d61928c66ebfe5a461369e67_studyquest-selesaikan-sukatan-take-soalan-1-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-1",
+      "range_seconds": [
+        7.635,
+        10.78
+      ],
+      "master_pcm_sha256": "ee3080f87c8ea33f1f10e62720268431c2d3ff1948bd4385f07784b8e53d9e11"
+    },
+    "soalan-1-pilihan-1": {
+      "text": "Paket A.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4c2a22b7ebfc27ca7bf59ab82e9e459d_studyquest-selesaikan-sukatan-take-soalan-1-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-1",
+      "range_seconds": [
+        10.78,
+        13.835
+      ],
+      "master_pcm_sha256": "ee3080f87c8ea33f1f10e62720268431c2d3ff1948bd4385f07784b8e53d9e11"
+    },
+    "soalan-1-pilihan-2": {
+      "text": "Sama berat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b3d3613c8a3387262ea80475b89e2b5e_studyquest-selesaikan-sukatan-take-soalan-1-part-3.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-1",
+      "range_seconds": [
+        13.835,
+        15.88
+      ],
+      "master_pcm_sha256": "ee3080f87c8ea33f1f10e62720268431c2d3ff1948bd4385f07784b8e53d9e11"
+    },
+    "soalan-2-stem": {
+      "text": "Jag merah ada tujuh cawan. Jag biru kurang dua cawan. Berapa cawan dalam jag biru? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/472b61737a0f746e27e7eaf1ad5ab22c_studyquest-selesaikan-sukatan-take-soalan-2-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-2",
+      "range_seconds": [
+        0,
+        9.95
+      ],
+      "master_pcm_sha256": "c5473ac9dd2dd75df66829f4ec5b4936ad8686a4d3d646544ef0b0e7bc9929bd"
+    },
+    "soalan-2-pilihan-0": {
+      "text": "empat cawan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9f0f763da933dca8269737356d5709ee_studyquest-selesaikan-sukatan-take-soalan-2-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-2",
+      "range_seconds": [
+        9.95,
+        11.675
+      ],
+      "master_pcm_sha256": "c5473ac9dd2dd75df66829f4ec5b4936ad8686a4d3d646544ef0b0e7bc9929bd"
+    },
+    "soalan-2-pilihan-1": {
+      "text": "enam cawan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d4ce3370b71d812faace0a381a869447_studyquest-selesaikan-sukatan-take-soalan-2-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-2",
+      "range_seconds": [
+        11.675,
+        13.45
+      ],
+      "master_pcm_sha256": "c5473ac9dd2dd75df66829f4ec5b4936ad8686a4d3d646544ef0b0e7bc9929bd"
+    },
+    "soalan-2-pilihan-2": {
+      "text": "lima cawan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5c666ee1516aa129d49b8a697b106840_studyquest-selesaikan-sukatan-take-soalan-2-part-3.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-2",
+      "range_seconds": [
+        13.45,
+        15.04
+      ],
+      "master_pcm_sha256": "c5473ac9dd2dd75df66829f4ec5b4936ad8686a4d3d646544ef0b0e7bc9929bd"
+    },
+    "soalan-3-stem": {
+      "text": "Aina minum satu gelas. Rakan minum empat gelas. Berapa gelas semuanya? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e21914b7ea199c52c5ec46cf409b9d1a_studyquest-selesaikan-sukatan-take-soalan-3-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-3",
+      "range_seconds": [
+        0,
+        8
+      ],
+      "master_pcm_sha256": "2b8b991bdc001e202a652827af2c2e72b0ae14fec38f9a60fa8b614598fbc350"
+    },
+    "soalan-3-pilihan-0": {
+      "text": "lima gelas.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b525af153565d2ba9faeef12cd2ffd33_studyquest-selesaikan-sukatan-take-soalan-3-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-3",
+      "range_seconds": [
+        8,
+        9.55
+      ],
+      "master_pcm_sha256": "2b8b991bdc001e202a652827af2c2e72b0ae14fec38f9a60fa8b614598fbc350"
+    },
+    "soalan-3-pilihan-1": {
+      "text": "empat gelas.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/bd928659128304099bfa6eed5228f52d_studyquest-selesaikan-sukatan-take-soalan-3-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-3",
+      "range_seconds": [
+        9.55,
+        11.055
+      ],
+      "master_pcm_sha256": "2b8b991bdc001e202a652827af2c2e72b0ae14fec38f9a60fa8b614598fbc350"
+    },
+    "soalan-3-pilihan-2": {
+      "text": "tiga gelas.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/86d7dc34295569e55339d5bef11a3c58_studyquest-selesaikan-sukatan-take-soalan-3-part-3.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-3",
+      "range_seconds": [
+        11.055,
+        12.4
+      ],
+      "master_pcm_sha256": "2b8b991bdc001e202a652827af2c2e72b0ae14fec38f9a60fa8b614598fbc350"
+    },
+    "soalan-4-stem": {
+      "text": "Bekas A lebih banyak daripada B. Bekas C paling banyak. Mana paling sedikit? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7cbc74c0904f264700aa30f37aa62208_studyquest-selesaikan-sukatan-take-soalan-4-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-4",
+      "range_seconds": [
+        0,
+        7.895
+      ],
+      "master_pcm_sha256": "a283651419343d88031c78f5318bc9db4ece42cde5fd0fc5d1bf36a63e01b8e9"
+    },
+    "soalan-4-pilihan-0": {
+      "text": "Bekas C.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d8dd6d76d7028f225d21656006e2f3ab_studyquest-selesaikan-sukatan-take-soalan-4-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-4",
+      "range_seconds": [
+        7.895,
+        9.785
+      ],
+      "master_pcm_sha256": "a283651419343d88031c78f5318bc9db4ece42cde5fd0fc5d1bf36a63e01b8e9"
+    },
+    "soalan-4-pilihan-1": {
+      "text": "Bekas A.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3218a275c35f8259b90ea728f8e89635_studyquest-selesaikan-sukatan-take-soalan-4-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-4",
+      "range_seconds": [
+        9.785,
+        11.505
+      ],
+      "master_pcm_sha256": "a283651419343d88031c78f5318bc9db4ece42cde5fd0fc5d1bf36a63e01b8e9"
+    },
+    "soalan-4-pilihan-2": {
+      "text": "Bekas B.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/597340109cfef218085ff61730c083e8_studyquest-selesaikan-sukatan-take-soalan-4-part-3.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-4",
+      "range_seconds": [
+        11.505,
+        13.04
+      ],
+      "master_pcm_sha256": "a283651419343d88031c78f5318bc9db4ece42cde5fd0fc5d1bf36a63e01b8e9"
+    },
+    "soalan-5-stem": {
+      "text": "Tali tujuh klip, Adam perlu lima klip. Berapa klip lebih panjang? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d15c36db9388743cd1cbcfbe1147e3c9_studyquest-selesaikan-sukatan-take-soalan-5-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-5",
+      "range_seconds": [
+        0,
+        7.825
+      ],
+      "master_pcm_sha256": "7f01b335bb1a4db8ad54eb08cadd5a7ff85ab94cd75fc929edaa136d7003ca73"
+    },
+    "soalan-5-pilihan-0": {
+      "text": "dua klip.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/cfaaa5ffa022954978f690eada183e98_studyquest-selesaikan-sukatan-take-soalan-5-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-5",
+      "range_seconds": [
+        7.825,
+        10.07
+      ],
+      "master_pcm_sha256": "7f01b335bb1a4db8ad54eb08cadd5a7ff85ab94cd75fc929edaa136d7003ca73"
+    },
+    "soalan-5-pilihan-1": {
+      "text": "tiga klip.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e40d16e9f61193887c40f6693f15357c_studyquest-selesaikan-sukatan-take-soalan-5-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-5",
+      "range_seconds": [
+        10.07,
+        12.105
+      ],
+      "master_pcm_sha256": "7f01b335bb1a4db8ad54eb08cadd5a7ff85ab94cd75fc929edaa136d7003ca73"
+    },
+    "soalan-5-pilihan-2": {
+      "text": "satu klip.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/16065bdc870e9cda7bee2db054304f37_studyquest-selesaikan-sukatan-take-soalan-5-part-3.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-5",
+      "range_seconds": [
+        12.105,
+        13.96
+      ],
+      "master_pcm_sha256": "7f01b335bb1a4db8ad54eb08cadd5a7ff85ab94cd75fc929edaa136d7003ca73"
+    },
+    "soalan-6-stem": {
+      "text": "Beg A lima kiub. Beg B lima kiub yang sama jisim. Mana lebih ringan? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/56a36d578f602ec929b936066064aca5_studyquest-selesaikan-sukatan-take-soalan-6-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-6",
+      "range_seconds": [
+        0,
+        8.89
+      ],
+      "master_pcm_sha256": "5c999fad5ca97b803360daf7aadd76718a167343eab1e96a3d27c7672b8d69bd"
+    },
+    "soalan-6-pilihan-0": {
+      "text": "Beg A.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/25b4ec8cff2bf0ab7913a7ab44421d1d_studyquest-selesaikan-sukatan-take-soalan-6-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-6",
+      "range_seconds": [
+        8.89,
+        11.005
+      ],
+      "master_pcm_sha256": "5c999fad5ca97b803360daf7aadd76718a167343eab1e96a3d27c7672b8d69bd"
+    },
+    "soalan-6-pilihan-1": {
+      "text": "Sama berat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6409afeb6091bcbdcff9873d85771cee_studyquest-selesaikan-sukatan-take-soalan-6-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-6",
+      "range_seconds": [
+        11.005,
+        12.86
+      ],
+      "master_pcm_sha256": "5c999fad5ca97b803360daf7aadd76718a167343eab1e96a3d27c7672b8d69bd"
+    },
+    "soalan-6-pilihan-2": {
+      "text": "Beg B.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a3a0f721367e3b0d04a97491cd3887ad_studyquest-selesaikan-sukatan-take-soalan-6-part-3.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-6",
+      "range_seconds": [
+        12.86,
+        14.36
+      ],
+      "master_pcm_sha256": "5c999fad5ca97b803360daf7aadd76718a167343eab1e96a3d27c7672b8d69bd"
+    },
+    "soalan-7-stem": {
+      "text": "Dua pokok perlukan dua cawan setiap pokok. Jag mana cukup tepat? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f6e86833b09d78eb7ab3feb8ad9c7995_studyquest-selesaikan-sukatan-take-soalan-7-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-7",
+      "range_seconds": [
+        0,
+        6.51
+      ],
+      "master_pcm_sha256": "f754ff47ab11cd61cab909282334344aad5e41ae3f1ffc617b6e56cd5540ecc3"
+    },
+    "soalan-7-pilihan-0": {
+      "text": "A, tiga cawan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d3c824a607879fd8051838b204b1ec3c_studyquest-selesaikan-sukatan-take-soalan-7-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-7",
+      "range_seconds": [
+        6.51,
+        8.52
+      ],
+      "master_pcm_sha256": "f754ff47ab11cd61cab909282334344aad5e41ae3f1ffc617b6e56cd5540ecc3"
+    },
+    "soalan-7-pilihan-1": {
+      "text": "B, empat cawan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6f969f5b8c338e31abdbd44e4f67dcf7_studyquest-selesaikan-sukatan-take-soalan-7-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-7",
+      "range_seconds": [
+        8.52,
+        10.745
+      ],
+      "master_pcm_sha256": "f754ff47ab11cd61cab909282334344aad5e41ae3f1ffc617b6e56cd5540ecc3"
+    },
+    "soalan-7-pilihan-2": {
+      "text": "C, lima cawan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/01cdaa4ba7496fe488b0935cf78ab3f7_studyquest-selesaikan-sukatan-take-soalan-7-part-3.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-7",
+      "range_seconds": [
+        10.745,
+        12.84
+      ],
+      "master_pcm_sha256": "f754ff47ab11cd61cab909282334344aad5e41ae3f1ffc617b6e56cd5540ecc3"
+    },
+    "soalan-8-stem": {
+      "text": "A empat klip kecil dan B tiga klip besar. Bagaimana memilih tali lebih panjang? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ffb58e807804c45858c14fa663a70c11_studyquest-selesaikan-sukatan-take-soalan-8-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-8",
+      "range_seconds": [
+        0,
+        9.77
+      ],
+      "master_pcm_sha256": "1fea2b5b429b38ba1d8bc5efaeace95806ff5009d8a3146bdab54b6af9ad504d"
+    },
+    "soalan-8-pilihan-0": {
+      "text": "Ukur dengan klip sama saiz.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2c6949ed1d63677609a937153426ac06_studyquest-selesaikan-sukatan-take-soalan-8-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-8",
+      "range_seconds": [
+        9.77,
+        12.405
+      ],
+      "master_pcm_sha256": "1fea2b5b429b38ba1d8bc5efaeace95806ff5009d8a3146bdab54b6af9ad504d"
+    },
+    "soalan-8-pilihan-1": {
+      "text": "Pilih bilangan klip paling banyak.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2b6a726da425701698e1ffa7390911e3_studyquest-selesaikan-sukatan-take-soalan-8-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-8",
+      "range_seconds": [
+        12.405,
+        15.005
+      ],
+      "master_pcm_sha256": "1fea2b5b429b38ba1d8bc5efaeace95806ff5009d8a3146bdab54b6af9ad504d"
+    },
+    "soalan-8-pilihan-2": {
+      "text": "Pilih klip paling besar.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ca23a812c6d8e53fefa3abbbb24cd706_studyquest-selesaikan-sukatan-take-soalan-8-part-3.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-8",
+      "range_seconds": [
+        15.005,
+        17.12
+      ],
+      "master_pcm_sha256": "1fea2b5b429b38ba1d8bc5efaeace95806ff5009d8a3146bdab54b6af9ad504d"
+    },
+    "soalan-9-stem": {
+      "text": "Mana padanan alat yang betul? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a214a1f27bbac9897eb0e7509829ebe7_studyquest-selesaikan-sukatan-take-soalan-9-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-9",
+      "range_seconds": [
+        0,
+        4.27
+      ],
+      "master_pcm_sha256": "00d162c79d8b9320b46700f59fda6f9298dc4e4ad088985fa84889434cf9c0ec"
+    },
+    "soalan-9-pilihan-0": {
+      "text": "Tali: cawan; beg: klip; air: kiub.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6b324384b4af2c509e3d43c5b8e02602_studyquest-selesaikan-sukatan-take-soalan-9-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-9",
+      "range_seconds": [
+        4.27,
+        9.24
+      ],
+      "master_pcm_sha256": "00d162c79d8b9320b46700f59fda6f9298dc4e4ad088985fa84889434cf9c0ec"
+    },
+    "soalan-9-pilihan-1": {
+      "text": "Tali: kiub; beg: cawan; air: klip.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3601952968894c688cf5a6db34e2dbee_studyquest-selesaikan-sukatan-take-soalan-9-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-9",
+      "range_seconds": [
+        9.24,
+        14.16
+      ],
+      "master_pcm_sha256": "00d162c79d8b9320b46700f59fda6f9298dc4e4ad088985fa84889434cf9c0ec"
+    },
+    "soalan-9-pilihan-2": {
+      "text": "Tali: klip; beg: kiub; air: cawan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3b3b1c8361f5117183835a14e604d54c_studyquest-selesaikan-sukatan-take-soalan-9-part-3.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-9",
+      "range_seconds": [
+        14.16,
+        18.88
+      ],
+      "master_pcm_sha256": "00d162c79d8b9320b46700f59fda6f9298dc4e4ad088985fa84889434cf9c0ec"
+    }
   }
 }
