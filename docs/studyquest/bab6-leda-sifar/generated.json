@@ -604,5 +604,53 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/145393e587cdb49de2a6d591b86fe499_speech_5831f962.audio",
     "model": "gemini_2_5_flash_tts",
     "voice": "Leda"
+  },
+  "Hujung kiri reben biru.": {
+    "text": "Hujung kiri reben biru.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/58a9750a1fe7fdd1b8233979775256dc_speech_db5c67b2.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Hujung kiri reben kuning.": {
+    "text": "Hujung kiri reben kuning.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f457f1879e5bcd3bc1ad26a8f5c2ca05_speech_3f6a603a.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Sekarang, sentuh hujung kiri reben kuning.": {
+    "text": "Sekarang, sentuh hujung kiri reben kuning.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/081a96893df7ef87752e7c4419b7199c_speech_f55a0a92.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Cari hujung kiri reben kuning.": {
+    "text": "Cari hujung kiri reben kuning.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/08633e9f75600c565b0a9bde2f9a023c_speech_f3a2e225.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Reben biru.": {
+    "text": "Reben biru.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f537aee57ed2ed15b40ba4b59191d7c4_speech_94b82b6d.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Kedua-dua reben bermula pada garisan yang sama. Sentuh reben yang lebih pendek.": {
+    "text": "Kedua-dua reben bermula pada garisan yang sama. Sentuh reben yang lebih pendek.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e1abf0edf1d8ba4fc1cf8d727585adfb_speech_b40de4d1.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Reben kuning.": {
+    "text": "Reben kuning.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6072cc6f481418dfb452b14db91d6840_speech_72324e8c.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Banding hujung kanan selepas hujung kiri sama baris.": {
+    "text": "Banding hujung kanan selepas hujung kiri sama baris.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d1e0b01151ee0b059df47b3173e5b3ad_speech_835a0e80.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
   }
 }
