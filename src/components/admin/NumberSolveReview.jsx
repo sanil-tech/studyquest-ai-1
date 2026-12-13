@@ -98,7 +98,7 @@ export default function NumberSolveReview({onMap}){
   const readSlot=playing===null?null:"pilihan-"+question?.key+"-"+playing;
   const defaultSlot=end?null:stage===0?(intro?"sapaan":"misi"):stage===1?"demo-"+i+"-"+j:
     stage===3?(reveal?"ingat-jawapan-":"ingat-")+i:question?(result==="right"?"jawapan-":result==="retry"?"petunjuk-":"soalan-")+question.key:null;
-  const activeSlot=readSlot??defaultSlot;
+  const activeSlot=readSlot??(question&&read&&!result?null:defaultSlot);
   const url=(slot)=>audio?.urls?.["solve-"+slot];
   const profile="Draf semakan · Belum diterbitkan";
   const readAvailable=Boolean(audio?.enabled&&question?.choices.every((_,k)=>url("pilihan-"+question.key+"-"+k)));
@@ -135,9 +135,9 @@ export default function NumberSolveReview({onMap}){
     {question&&<article className={panel}>
       <PracticeSoundSwitch celebration={celebration}/>
       <p className="text-sm font-bold">{stage===2?"Cuba · Kad "+(i+1)+" / 5":(group==="bonus"?"Bonus":"Pengukuhan")+" · Soalan "+(i+1)+" / 5"}</p><h3 className="text-xl font-black">{question.prompt}</h3>
-      <Visual kind={question.kind} visual={question.visual}/>
+      {question.key==="ca1"?<div className={frame}><div className={row}><strong className="rounded-lg border border-teal-300 bg-white px-3 py-2">Puluh: 1</strong><strong className="rounded-lg border-2 border-amber-600 bg-amber-50 px-3 py-2">Sa: ?</strong></div></div>:<Visual kind={question.kind} visual={question.visual}/>}
       <div className="mx-auto grid max-w-xl grid-cols-1 gap-2 sm:grid-cols-3" role="group" aria-label="Pilihan jawapan" data-suku-choice-group>
-        {question.choices.map((label,k)=><button type="button" key={label} className={option+(playing===k&&speaking?" outline outline-2 outline-offset-2 outline-amber-700 ring-2 ring-amber-200":"")} aria-pressed={response===k} disabled={result==="right"} onClick={()=>choose(k)}>{label}</button>)}
+        {question.choices.map((label,k)=><button type="button" key={label} className={option+(playing===k&&speaking?" outline outline-2 outline-offset-2 outline-amber-700 ring-2 ring-amber-200":"")} aria-pressed={response===k} disabled={result==="right"} onClick={()=>choose(k)}>{question.kind==="pattern"&&<span aria-hidden="true" className="mb-1 flex justify-center gap-1">{Array.from({length:Number(label)},(_,m)=><span className="size-2.5 rounded-full bg-emerald-800" key={m}/>)}</span>}{label}</button>)}
       </div>
       {readAvailable&&!result&&<div className={row}><button type="button" className={option} onClick={()=>{setRead(false);setPlaying(0);}}>Dengar pilihan jawapan</button></div>}
       {result&&<p role="status" className={"rounded-xl border p-3 font-bold "+(result==="right"?"border-emerald-300 bg-emerald-50":"border-amber-300 bg-amber-50")}>{result==="right"?question.feedback:question.hint}</p>}
