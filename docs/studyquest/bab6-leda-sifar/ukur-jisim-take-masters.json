@@ -158,5 +158,193 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d83af211a8790ddb874f5275153f47fc_speech_89bd19d7.audio",
     "model": "gemini_2_5_flash_tts",
     "voice": "Leda"
+  },
+  "cuba-1-2": {
+    "input": "Pilih paket yang lebih ringan.\n\nPaket A.\n\nPaket B.",
+    "parts": [
+      {
+        "slot": "cuba-1-2",
+        "text": "Pilih paket yang lebih ringan."
+      },
+      {
+        "slot": "cuba-1-2-pilihan-0",
+        "text": "Paket A."
+      },
+      {
+        "slot": "cuba-1-2-pilihan-1",
+        "text": "Paket B."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7c10b1d69d8d3920ad773bd950619c19_speech_3afabec7.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "soalan-0": {
+    "input": "Berapa kiub menyeimbangkan beg biru? Sentuh satu jawapan.\n\nempat kiub.\n\nlima kiub.\n\nenam kiub.",
+    "parts": [
+      {
+        "slot": "soalan-0-stem",
+        "text": "Berapa kiub menyeimbangkan beg biru? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-0-pilihan-0",
+        "text": "empat kiub."
+      },
+      {
+        "slot": "soalan-0-pilihan-1",
+        "text": "lima kiub."
+      },
+      {
+        "slot": "soalan-0-pilihan-2",
+        "text": "enam kiub."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/14e89340ff0ca232b1028cea8f0a78f3_speech_0b4f9f29.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "soalan-3": {
+    "input": "Pemberat mana sesuai? Sentuh satu jawapan.\n\nKiub sama jisim.\n\nKiub berlainan jisim.\n\nBotol berlainan jisim.",
+    "parts": [
+      {
+        "slot": "soalan-3-stem",
+        "text": "Pemberat mana sesuai? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-3-pilihan-0",
+        "text": "Kiub sama jisim."
+      },
+      {
+        "slot": "soalan-3-pilihan-1",
+        "text": "Kiub berlainan jisim."
+      },
+      {
+        "slot": "soalan-3-pilihan-2",
+        "text": "Botol berlainan jisim."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/61ee7286b7c93da834508fe647776c6f_speech_d63036d9.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "soalan-5": {
+    "input": "Epal tiga kiub, pir empat kiub, oren lima kiub. Mana paling berat? Sentuh satu jawapan.\n\nPir.\n\nEpal.\n\nOren.",
+    "parts": [
+      {
+        "slot": "soalan-5-stem",
+        "text": "Epal tiga kiub, pir empat kiub, oren lima kiub. Mana paling berat? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-5-pilihan-0",
+        "text": "Pir."
+      },
+      {
+        "slot": "soalan-5-pilihan-1",
+        "text": "Epal."
+      },
+      {
+        "slot": "soalan-5-pilihan-2",
+        "text": "Oren."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f5e1116f662dd540f62f85e698eca6a9_speech_b0360087.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "soalan-1": {
+    "input": "Kantung mana lebih ringan? Sentuh satu jawapan.\n\nKantung A.\n\nSama berat.\n\nKantung B.",
+    "parts": [
+      {
+        "slot": "soalan-1-stem",
+        "text": "Kantung mana lebih ringan? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-1-pilihan-0",
+        "text": "Kantung A."
+      },
+      {
+        "slot": "soalan-1-pilihan-1",
+        "text": "Sama berat."
+      },
+      {
+        "slot": "soalan-1-pilihan-2",
+        "text": "Kantung B."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/be34590f0c8e6892876b3f621547f211_speech_91f74e9f.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "soalan-2": {
+    "input": "Bilakah kamu berhenti menambah kiub? Sentuh satu jawapan.\n\nGambar A.\n\nGambar B.\n\nGambar C.",
+    "parts": [
+      {
+        "slot": "soalan-2-stem",
+        "text": "Bilakah kamu berhenti menambah kiub? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-2-pilihan-0",
+        "text": "Gambar A."
+      },
+      {
+        "slot": "soalan-2-pilihan-1",
+        "text": "Gambar B."
+      },
+      {
+        "slot": "soalan-2-pilihan-2",
+        "text": "Gambar C."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2d5516cd840aa3adc4d5410f7856b5e1_speech_f6053ef3.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "soalan-4": {
+    "input": "Beg A dan B masing-masing seimbang dengan empat kiub sama jisim. Apakah yang betul? Sentuh satu jawapan.\n\nSama berat.\n\nA lebih berat.\n\nB lebih berat.",
+    "parts": [
+      {
+        "slot": "soalan-4-stem",
+        "text": "Beg A dan B masing-masing seimbang dengan empat kiub sama jisim. Apakah yang betul? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-4-pilihan-0",
+        "text": "Sama berat."
+      },
+      {
+        "slot": "soalan-4-pilihan-1",
+        "text": "A lebih berat."
+      },
+      {
+        "slot": "soalan-4-pilihan-2",
+        "text": "B lebih berat."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b5155dd34fc5b435008ab87f2223bc3e_speech_4a77cf4d.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "soalan-6": {
+    "input": "Kiub A dan kiub B berlainan jisim. Boleh terus banding bilangan? Sentuh satu jawapan.\n\nBoleh, enam lebih berat.\n\nBelum, timbang dengan kiub sama jisim.\n\nBoleh, empat lebih berat.",
+    "parts": [
+      {
+        "slot": "soalan-6-stem",
+        "text": "Kiub A dan kiub B berlainan jisim. Boleh terus banding bilangan? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-6-pilihan-0",
+        "text": "Boleh, enam lebih berat."
+      },
+      {
+        "slot": "soalan-6-pilihan-1",
+        "text": "Belum, timbang dengan kiub sama jisim."
+      },
+      {
+        "slot": "soalan-6-pilihan-2",
+        "text": "Boleh, empat lebih berat."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6df4ce93a0615f451ed549f8dd5567df_speech_ae5fc667.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
   }
 }
