@@ -748,5 +748,41 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fecc20c625add34469757815c5d0967b_speech_e29a2962.audio",
     "model": "gemini_2_5_flash_tts",
     "voice": "Leda"
+  },
+  "Betul! Biru sampai lebih jauh.": {
+    "text": "Betul! Biru sampai lebih jauh.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/84e01345a6a70986dcb8cfe1f6d48a68_speech_9c5658d3.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Jalur mana lebih pendek? Sentuh satu jawapan.": {
+    "text": "Jalur mana lebih pendek? Sentuh satu jawapan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1eb39786913ba9d695eecf5c4a268b40_speech_c4321161.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Lihat hujung kanan.": {
+    "text": "Lihat hujung kanan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f1129b25a95bba7c641487ecbf036fcf_speech_01ffb32c.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Betul! Jalur hijau berhenti dahulu.": {
+    "text": "Betul! Jalur hijau berhenti dahulu.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a3a6625425ae7d2e917e152ef7d14690_speech_88cb7943.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Pokok mana lebih tinggi? Sentuh satu jawapan.": {
+    "text": "Pokok mana lebih tinggi? Sentuh satu jawapan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b36c2298358b0a9ece24dedb26e47dc7_speech_9fe266ff.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Kelapa.": {
+    "text": "Kelapa.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/194bff7186d88b71648a3c0a7afaa755_speech_72f63745.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
   }
 }
