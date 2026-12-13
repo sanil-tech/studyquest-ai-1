@@ -139,9 +139,10 @@
         "text": "pukul tiga."
       }
     ],
-    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4e8a6eb10a0893a659131265591663a5_speech_68535773.audio",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8eddc09204cfd928d91bacebc421d3ea_speech_5bbcd7b6.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "initial_master_url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4e8a6eb10a0893a659131265591663a5_speech_68535773.audio"
   },
   "soalan-5": {
     "input": "Lihat muka jam. Pukul berapa? Sentuh satu jawapan.\n\npukul enam setengah.\n\npukul dua belas.\n\npukul enam.",
