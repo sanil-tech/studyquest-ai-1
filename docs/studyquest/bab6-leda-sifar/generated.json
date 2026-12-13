@@ -1816,5 +1816,53 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/493ea9a97c641e992f60a6653a6782e0_speech_044cba1b.audio",
     "voice": "Leda",
     "model": "gemini_2_5_flash_tts"
+  },
+  "Betul! Lima ialah bilangan kiub paling banyak.": {
+    "text": "Betul! Lima ialah bilangan kiub paling banyak.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8c2767b227edd08e0e4d368cc2e64be9_speech_bf3c0020.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Kiub A dan kiub B berlainan jisim. Boleh terus banding bilangan? Sentuh satu jawapan.": {
+    "text": "Kiub A dan kiub B berlainan jisim. Boleh terus banding bilangan? Sentuh satu jawapan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/888845269ea98f945f0a5b6e53d36121_speech_e5eb7261.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Boleh, enam lebih berat.": {
+    "text": "Boleh, enam lebih berat.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4a1d19b1f7d2a5a81acaae0398efa8fb_speech_f54a56e0.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Belum, timbang dengan kiub sama jisim.": {
+    "text": "Belum, timbang dengan kiub sama jisim.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a4d07258e199a834d45975d25a6dbf5f_speech_d30f8b90.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Boleh, empat lebih berat.": {
+    "text": "Boleh, empat lebih berat.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f5f3196f183500103252021e3659d4c7_speech_e903517b.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Betul! Bilangan sahaja tak cukup apabila kiub berlainan jisim.": {
+    "text": "Betul! Bilangan sahaja tak cukup apabila kiub berlainan jisim.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d847a54a23df1d995a38157b3eb84788_speech_34ae2798.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Piring kantung turun apabila dua kiub ditimbang. Apa langkah seterusnya? Sentuh satu jawapan.": {
+    "text": "Piring kantung turun apabila dua kiub ditimbang. Apa langkah seterusnya? Sentuh satu jawapan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0bd9a601fdedb3c05e0dcfb8daecaad8_speech_6a6a173a.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Keluarkan kiub.": {
+    "text": "Keluarkan kiub.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f00a2b8f8d32414d2fb48bcf4088c7db_speech_227bf0a8.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
   }
 }
