@@ -47,24 +47,59 @@ export function CalendarStory({ending=false,media,onArtReady}){
 export function CalendarExplore({media,onNext}){
  const [index,setIndex]=useState(0),[beat,setBeat]=useState(0);
  const demo=media.explore[index],item=demo.beats[beat],last=beat===demo.beats.length-1,all=index===media.explore.length-1;
- const {cue,audio}=useCalendarVoice(media.clips,`teroka-${index}-${beat}`);
+ const slot=`teroka-${index}-${beat}`;
  const label=last?(all?"Pergi ke Cuba":"Contoh seterusnya"):"Lihat langkah seterusnya";
  function next(){if(!last)setBeat(beat+1);else if(all)onNext();else {setIndex(index+1);setBeat(0);}}
  function back(){if(beat>0)setBeat(beat-1);else if(index>0){setBeat(media.explore[index-1].beats.length-1);setIndex(index-1);}}
- return <><h3 className={title}>{demo.title}</h3>{audio}<CalendarVisual model={item.visual}/><p>{item.copy}</p>
- <p className="text-sm font-bold">Contoh {index+1} daripada {media.explore.length}</p>
+ return <><h3 className={title}>{demo.title}</h3><ExploreBeat key={slot} item={item} slot={slot} clips={media.clips}>
+ {cue=><><p className="text-sm font-bold">Contoh {index+1} daripada {media.explore.length}</p>
  <div className="flex flex-wrap justify-center gap-2">{(index>0||beat>0)&&<button className={WANG_BUTTON} onClick={back}>Sebelumnya</button>}
- <button className={WANG_PRIMARY} data-suku-next={cue} onClick={next}>{label}</button></div></>;
+ <button className={WANG_PRIMARY} data-suku-next={cue} onClick={next}>{label}</button></div></>}
+ </ExploreBeat></>;
 }
-function useCalendarVoice(clips,slot,attempt=0){
+function ExploreBeat({item,slot,clips,children}){
+ const {enabled}=useContext(WangVoice);
+ const [step,setStep]=useState(0);
+ const positions=Array.isArray(item.visual.focus)?item.visual.focus:[];
+ const sequence=positions.length?[slot+"-mula",...positions.map((_,i)=>slot+"-sebut-"+i),slot+"-akhir"]:[];
+ const byWord=enabled&&sequence.length>0&&sequence.every(key=>clips[key]);
+ const current=byWord?sequence[step]:slot;
+ const {cue,audio,status}=useCalendarVoice(clips,current,0,(audioStatus)=>{
+  if(byWord&&audioStatus==="ended"&&step<sequence.length-1)setStep(step+1);
+ });
+ const focus=byWord?(status==="playing"?positions[step-1]??null:null):item.visual.focus;
+ return <>{audio}<CalendarVisual model={{...item.visual,focus}}/><p>{item.copy}</p>{children(byWord&&step<sequence.length-1&&status!=="blocked"?undefined:cue)}</>;
+}
+function useCalendarVoice(clips,slot,attempt=0,afterStatus){
  const {enabled}=useContext(WangVoice), clip=slot&&clips[slot];
  const key=clip?slot+":"+attempt:null;
- const {cue,onStatus}=useKenaliWaktuCue(key,enabled);
- return {cue,audio:clip&&<WangNarration key={key} slot={slot} clipUrl={clip} playbackRate={.88} onStatus={onStatus}/>};
+ const {cue,onStatus,status}=useKenaliWaktuCue(key,enabled);
+ return {cue,status,audio:clip&&<WangNarration key={key} slot={slot} clipUrl={clip} playbackRate={.88} onStatus={value=>{onStatus(value);afterStatus?.(value);}}/>};
 }
 export function CalendarPractice({media,tasks,onNext}){
  const [i,setI]=useState(0);
- return <PracticeItem key={i} index={i} task={tasks[i]} last={i===tasks.length-1} clips={media.clips} next={()=>i===tasks.length-1?onNext():setI(i+1)}/>;
+ const Item=tasks[i].steps?MovingPracticeItem:PracticeItem;
+ return <Item key={i} index={i} task={tasks[i]} last={i===tasks.length-1} clips={media.clips} next={()=>i===tasks.length-1?onNext():setI(i+1)}/>;
+}
+function MovingPracticeItem({index,task,clips,last,next}){
+ const [cursor,setCursor]=useState(0),[wrong,setWrong]=useState(false),[attempt,setAttempt]=useState(0);
+ const complete=cursor===task.steps.length;
+ const slot=complete?"cuba-betul-"+index:wrong?"cuba-cuba-"+index:"cuba-"+index+(cursor===0?"-stem":"-langkah");
+ const {audio,cue}=useCalendarVoice(clips,slot,attempt);
+ function touch(i){
+  if(complete)return;
+  setAttempt(a=>a+1);
+  if(i!==cursor+1){setWrong(true);return;}
+  setWrong(false);setCursor(i);
+ }
+ return <><h3 className={title}>Cuba {index+1}</h3>{audio}<p className="font-bold">{task.prompt}</p>
+  <div className="grid grid-cols-3 gap-2" role="group" aria-label="Gerakkan penanda dari hari ini ke lusa">
+   {task.visual.items.map((day,i)=><button key={day} className={WANG_BUTTON+" min-h-16 flex-col "+(i===cursor?focusStyle:"")} aria-pressed={i===cursor} disabled={complete} onClick={()=>touch(i)}>
+    <span>{task.visual.labels[i]}</span><span>{day}</span>
+   </button>)}
+  </div><p role="status">{complete?task.feedback:wrong?"Cuba lagi. Gerak satu petak sahaja dahulu.":task.steps[cursor]}</p>
+  {complete&&<button className={WANG_PRIMARY} data-suku-next={cue} onClick={next}>{last?"Pergi ke Ingat":"Cuba seterusnya"}</button>}
+ </>;
 }
 function PracticeItem({index,task,clips,last,next}){
  const [choice,setChoice]=useState(null),[attempt,setAttempt]=useState(0);
