@@ -22,7 +22,7 @@ Rujukan: [Buku Teks Matematik Tahun 1 SK KSSR, Jilid 2](https://fliphtml5.com/bf
 - Sebelum audio, bekukan skrip BM Malaysia. Klip pilihan perlu menyerlahkan tepat satu pilihan ketika disebut, sama rata tanpa menunjukkan jawapan. Uji tempo, jeda, sorotan objek dan butang peralihan; kurangkan animasi jika pengguna memilih gerakan dikurangkan.
 
 ## Kontrak yang perlu disambung dalam template sedia ada
-- Fail `src/data/kssr/draf-studio-bab7.json` belum diimport oleh Studio semasa audit. Data audit ialah 9 misi, 32 demo, 36 aktiviti, 42 Kad Ingat dan 90 soalan. Label visual ialah **brief**, belum gambar sebenar.
+- Fail `src/data/kssr/draf-studio-bab7.json` kini dipadankan dengan katalog Studio dalam cabang draf. Data audit ialah 9 misi, 32 demo, 36 aktiviti, 42 Kad Ingat dan 90 soalan. Fail `src/data/kssr/draf-visual-bab7.json` memetakan rajah SVG dan pilihan interaktif. Bahagian yang masih menunggu: penjajaran audio, semakan dalam pelayar dan ujian akaun murid selepas terbit.
 - Aktiviti biasa: `tapOrder`; `tapMode: "unordered"` terima mana-mana urutan. `first-then-unordered` kunci langkah pertama kemudian terima baki bebas urutan. Setiap pilihan mesti berupa objek/rajah dan label pendek.
 - `creative-model-3d` dan `creative-pattern-2d`: murid pilih bentuk → sentuh slot kosong → papar bentuk. Sekurang-kurangnya `minPlaced` sebelum lengkap; had `maxPlaced`; tiada jawapan tunggal.
 - `accepted-pairs`: terima tepat pasangan dalam `completion.acceptedPairs`; semak songsangan jika `orderIndependent`. `sequence` memberi kad/baris sebenar dengan ruang kosong `null`.
