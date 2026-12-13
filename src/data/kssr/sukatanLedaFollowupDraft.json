@@ -850,5 +850,167 @@
       "text": "Betul! Panjang B sama dengan jarak jambatan.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/13a780a7412f14cf051257b910df3c66_speech_8e44c0b0.audio"
     }
+  },
+  "ukur-jisim": {
+    "opening": {
+      "text": "Hai, apa khabar? Dah sedia untuk mulakan pengembaraan hari ini? Adam membawa kantung merah dan hijau. Kita mahu bawa kantung yang lebih ringan. Timbang kedua-dua kantung dengan kiub. Tekan Mulakan Pengembaraan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e51a3e5659cc2ba642f40052ff044b7b_speech_db8d0dad.audio"
+    },
+    "closing": {
+      "text": "Syabas! Kantung hijau sudah sedia dibawa. Terima kasih kerana membantu Suku!",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2c30497ba1ea6877308e11c8907a0f4a_speech_76be9713.audio"
+    },
+    "bonus-intro": {
+      "text": "Nak cuba lagi? Jom jawab lima soalan bonus.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5ec706805ce2d7869cf6f5986daf8fef_speech_f7786c9b.audio"
+    },
+    "bonus-done": {
+      "text": "Syabas! Semua soalan bonus selesai.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ebe0ed161c43e0a77e52f81cec1acfab_speech_b9dff582.audio"
+    },
+    "teroka-0": {
+      "text": "Piring kosong mesti sama tinggi. Letak kantung pada satu piring. Letak kiub satu demi satu pada piring yang lain. Tekan Lihat contoh seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5b7c0fb6d3300f5ce08a3573dc9c017e_speech_29efeb57.audio"
+    },
+    "teroka-1": {
+      "text": "Lima kiub menjadikan piring seimbang dengan kantung merah. Berhenti menambah kiub. Tekan Lihat contoh seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2b45fa9e001ed09076fcc5cbd6090239_speech_00afb7e5.audio"
+    },
+    "teroka-2": {
+      "text": "Kantung merah lima kiub. Kantung hijau tiga kiub. Kiub yang digunakan semuanya sama jisim. Tekan Lihat contoh seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/22e6115ac2211e7d6ddb6434536ba866_speech_9671f2f6.audio"
+    },
+    "teroka-3": {
+      "text": "Lihat tiga bilangan. Enam guli paling banyak. Jadi buku C paling berat. Tekan Pergi ke Cuba.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e0c42e353803852e461d6468bc2845aa_speech_ac6cd96a.audio"
+    },
+    "cuba-0-0": {
+      "text": "Tambah satu kiub.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/452611b509ad34e7b03ae48e6cc6f21f_speech_6dcf9aa9.audio"
+    },
+    "cuba-0-0-pilihan-0": {
+      "text": "Tambah satu kiub.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/452611b509ad34e7b03ae48e6cc6f21f_speech_6dcf9aa9.audio"
+    },
+    "cuba-0-0-pilihan-1": {
+      "text": "Sudah seimbang.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8919eee5d09381f49fc44fe6e98ae3e5_speech_e36eb65e.audio"
+    },
+    "cuba-0-1": {
+      "text": "Tambah satu kiub lagi.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/af120598f495bd71379192719d8d4ff8_speech_e8fc5832.audio"
+    },
+    "cuba-0-1-pilihan-0": {
+      "text": "Tambah satu kiub.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/452611b509ad34e7b03ae48e6cc6f21f_speech_6dcf9aa9.audio"
+    },
+    "cuba-0-1-pilihan-1": {
+      "text": "Sudah seimbang.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8919eee5d09381f49fc44fe6e98ae3e5_speech_e36eb65e.audio"
+    },
+    "cuba-0-2": {
+      "text": "Tambah satu kiub lagi.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/af120598f495bd71379192719d8d4ff8_speech_e8fc5832.audio"
+    },
+    "cuba-0-2-pilihan-0": {
+      "text": "Tambah satu kiub.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/452611b509ad34e7b03ae48e6cc6f21f_speech_6dcf9aa9.audio"
+    },
+    "cuba-0-2-pilihan-1": {
+      "text": "Sudah seimbang.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8919eee5d09381f49fc44fe6e98ae3e5_speech_e36eb65e.audio"
+    },
+    "cuba-0-3": {
+      "text": "Tambah satu kiub lagi.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/af120598f495bd71379192719d8d4ff8_speech_e8fc5832.audio"
+    },
+    "cuba-0-3-pilihan-0": {
+      "text": "Tambah satu kiub.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/452611b509ad34e7b03ae48e6cc6f21f_speech_6dcf9aa9.audio"
+    },
+    "cuba-0-3-pilihan-1": {
+      "text": "Sudah seimbang.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8919eee5d09381f49fc44fe6e98ae3e5_speech_e36eb65e.audio"
+    },
+    "cuba-0-4": {
+      "text": "Tambah satu kiub lagi.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/af120598f495bd71379192719d8d4ff8_speech_e8fc5832.audio"
+    },
+    "cuba-0-4-pilihan-0": {
+      "text": "Tambah satu kiub.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/452611b509ad34e7b03ae48e6cc6f21f_speech_6dcf9aa9.audio"
+    },
+    "cuba-0-4-pilihan-1": {
+      "text": "Sudah seimbang.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8919eee5d09381f49fc44fe6e98ae3e5_speech_e36eb65e.audio"
+    },
+    "cuba-0-5": {
+      "text": "Adakah piring sudah seimbang?",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/79673da343e4ed5b44d24ea3416f9463_speech_12e5922b.audio"
+    },
+    "cuba-0-5-pilihan-0": {
+      "text": "Tambah satu kiub.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/452611b509ad34e7b03ae48e6cc6f21f_speech_6dcf9aa9.audio"
+    },
+    "cuba-0-5-pilihan-1": {
+      "text": "Sudah seimbang.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8919eee5d09381f49fc44fe6e98ae3e5_speech_e36eb65e.audio"
+    },
+    "cuba-0-cuba": {
+      "text": "Jika piring kantung masih rendah, tambah satu kiub.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d53b20056448bb4d49a758ece09d3e37_speech_426a7d1d.audio"
+    },
+    "cuba-0-betul": {
+      "text": "Lima kiub menyeimbangkan kantung merah. Tekan Cuba seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/98324d827e42405291434c6da27b44ba_speech_69e18b65.audio"
+    },
+    "cuba-1-0": {
+      "text": "Sentuh paket A untuk timbang.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3c59857f63469ec5f2de266b2a603b8e_speech_38203c12.audio"
+    },
+    "cuba-1-0-pilihan-0": {
+      "text": "Timbang paket A.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/aa05dda1aca2b61fddc787809db5bdde_speech_ce2f5650.audio"
+    },
+    "cuba-1-0-pilihan-1": {
+      "text": "Timbang paket B.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/872ccebdb97010cef9d1caeb9c49a49e_speech_d4f28912.audio"
+    },
+    "cuba-1-1-pilihan-0": {
+      "text": "Timbang paket A.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/aa05dda1aca2b61fddc787809db5bdde_speech_ce2f5650.audio"
+    },
+    "cuba-1-1-pilihan-1": {
+      "text": "Timbang paket B.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/872ccebdb97010cef9d1caeb9c49a49e_speech_d4f28912.audio"
+    },
+    "soalan-1-pilihan-1": {
+      "text": "Sama berat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/365ca8d8a001e42139cd521d2ad0f6cf_speech_8518b8c4.audio"
+    },
+    "soalan-2-pilihan-0": {
+      "text": "Gambar A.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7f173b976774e30b3f620632acd92cd4_speech_5282619c.audio"
+    },
+    "soalan-2-pilihan-1": {
+      "text": "Gambar B.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/950da6ff474a3147224be7c0cfbb3c7c_speech_a709b16b.audio"
+    },
+    "soalan-2-pilihan-2": {
+      "text": "Gambar C.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2fa40f92fd3cc967724a66f5ced51650_speech_76933e69.audio"
+    },
+    "soalan-4-pilihan-0": {
+      "text": "Sama berat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/365ca8d8a001e42139cd521d2ad0f6cf_speech_8518b8c4.audio"
+    },
+    "soalan-5-pilihan-0": {
+      "text": "Pir.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d409556c7f759340f8ee4a2bcb199c20_speech_89f25df7.audio"
+    },
+    "soalan-7-pilihan-0": {
+      "text": "Tambah satu kiub.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/452611b509ad34e7b03ae48e6cc6f21f_speech_6dcf9aa9.audio"
+    }
   }
 }
