@@ -1768,5 +1768,53 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f210890b68faa4a7f3c67a1946b3b864_speech_13ddbb81.audio",
     "voice": "Leda",
     "model": "gemini_2_5_flash_tts"
+  },
+  "Betul! Gunakan pemberat sama jisim untuk perbandingan yang adil.": {
+    "text": "Betul! Gunakan pemberat sama jisim untuk perbandingan yang adil.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f12bf224660773656c3ac5fcf25b2a2c_speech_fc53d463.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Beg A dan B masing-masing seimbang dengan empat kiub sama jisim. Apakah yang betul? Sentuh satu jawapan.": {
+    "text": "Beg A dan B masing-masing seimbang dengan empat kiub sama jisim. Apakah yang betul? Sentuh satu jawapan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2527669b1a3a0fe0e561590c65258d35_speech_cbe53f94.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "A lebih berat.": {
+    "text": "A lebih berat.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2173063f10121802e34f7582c17ea1f9_speech_b56efdfa.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "B lebih berat.": {
+    "text": "B lebih berat.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/21be90594a864ac780d79c779dcf4ee0_speech_fd488072.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Betul! Bilangan dan jisim setiap kiub sama.": {
+    "text": "Betul! Bilangan dan jisim setiap kiub sama.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c148d97d49ff07e8c9e8c957cd0b915e_speech_ecba541e.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Epal tiga kiub, pir empat kiub, oren lima kiub. Mana paling berat? Sentuh satu jawapan.": {
+    "text": "Epal tiga kiub, pir empat kiub, oren lima kiub. Mana paling berat? Sentuh satu jawapan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/bd33945b0446bc6171631b2e6ac18ace_speech_57a06a18.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Epal.": {
+    "text": "Epal.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/888bf51973ea04361fad9409b911d901_speech_e640cb38.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Oren.": {
+    "text": "Oren.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/493ea9a97c641e992f60a6653a6782e0_speech_044cba1b.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
   }
 }
