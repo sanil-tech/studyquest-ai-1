@@ -346,5 +346,29 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6df4ce93a0615f451ed549f8dd5567df_speech_ae5fc667.audio",
     "model": "gemini_2_5_flash_tts",
     "voice": "Leda"
+  },
+  "soalan-8": {
+    "input": "Paket A tujuh kiub dan B empat kiub sama jisim. Berapa kiub beza? Sentuh satu jawapan.\n\nempat kiub.\n\ndua kiub.\n\ntiga kiub.",
+    "parts": [
+      {
+        "slot": "soalan-8-stem",
+        "text": "Paket A tujuh kiub dan B empat kiub sama jisim. Berapa kiub beza? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-8-pilihan-0",
+        "text": "empat kiub."
+      },
+      {
+        "slot": "soalan-8-pilihan-1",
+        "text": "dua kiub."
+      },
+      {
+        "slot": "soalan-8-pilihan-2",
+        "text": "tiga kiub."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f21f78ac9b8a8fc26660dc7ed6134652_speech_31dec458.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
   }
 }
