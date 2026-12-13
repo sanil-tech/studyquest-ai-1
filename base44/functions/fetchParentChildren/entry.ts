@@ -1,5 +1,5 @@
 import { childProfileUpdateResult } from '../../shared/childProfileSettings.mjs';
-import { isParentOfStudent } from '../../shared/authGuard.ts';
+import { extractChildToken } from '../../shared/authGuard.ts';
 import { latestParentActivity } from '../../shared/latestParentActivity.mjs';
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.31';
 
@@ -37,11 +37,23 @@ Deno.serve(async (req) => {
         { status: 403, headers }
       );
       if (!requested || String(authUser.app_role || authUser.role || "").toLowerCase() !== "parent") return deny();
-      if (req.headers.get("X-Child-Session-Token")) return deny();
+      if (extractChildToken(req, body)) return deny();
 
       const child = await db.entities.User.get(requested).catch(() => null)
         || (await db.entities.User.filter({ student_id: requested }).catch(() => []))[0];
-      if (!child?.id || !await isParentOfStudent(db, authUser, child.id)) return deny();
+      if (!child?.id) return deny();
+      const [parent, relationships, approvedLinks] = await Promise.all([
+        db.entities.User.get(authUser.id).catch(() => authUser),
+        db.entities.ParentChildRelationship.filter({
+          parent_id: authUser.id, child_id: child.id, status: "active"
+        }).catch(() => []),
+        db.entities.LinkRequest.filter({
+          parent_id: authUser.id, student_id: child.id, status: "approved"
+        }).catch(() => [])
+      ]);
+      const linkedIds = Array.isArray(parent?.linked_student_ids) ? parent.linked_student_ids : [];
+      if (!linkedIds.includes(child.id) && child.linked_parent_id !== authUser.id &&
+          !relationships.length && !approvedLinks.length) return deny();
       return Response.json(
         { success: true, profile: childProfileUpdateResult(child, true) },
         { headers }

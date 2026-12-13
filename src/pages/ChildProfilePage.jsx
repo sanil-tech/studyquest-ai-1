@@ -147,10 +147,9 @@ export default function ChildProfilePage() {
     try {
       const resolvedGrade = formData.school_year || formData.education_level || "";
       const saved = await saveGuardianChildProfile(base44, targetId, {
-        nickname: formData.nickname,
-        full_name: formData.full_name,
-        education_level: resolvedGrade,
-        school_year: resolvedGrade,
+        ...(formData.nickname.trim() ? { nickname: formData.nickname } : {}),
+        ...(formData.full_name.trim() ? { full_name: formData.full_name } : {}),
+        ...(resolvedGrade ? { education_level: resolvedGrade, school_year: resolvedGrade } : {}),
         school_name: formData.school_name,
         gender: formData.gender,
         date_of_birth: formData.date_of_birth,
@@ -159,9 +158,8 @@ export default function ChildProfilePage() {
         class_name: formData.class_name || "",
         country: formData.country || "Malaysia",
       });
-      const confirmed = { ...childUser, ...saved };
-      setChildUser(prev => prev?.id === targetId ? { ...prev, ...saved } : prev);
-      syncFormDataFromUser(confirmed);
+      setChildUser(prev => prev?.id === targetId ? saved : prev);
+      syncFormDataFromUser(saved);
       if (saved.nickname !== childUser?.nickname) void prepareStudentNameVoice(targetId);
       setEditing(false);
       toast({ title: "Profil Disimpan!", description: "Maklumat anak telah dikemas kini di pangkalan data." });
