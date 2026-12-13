@@ -550,5 +550,11 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5ea29923a334a8852f1d89bd25f3228f_speech_d8f10f89.audio",
     "model": "gemini_2_5_flash_tts",
     "voice": "Leda"
+  },
+  "Betul! Bilangan dan saiz klip sama.": {
+    "text": "Betul! Bilangan dan saiz klip sama.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c8436f7f568c47cf2c10d3a3baaf93e3_speech_700d050f.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
   }
 }
