@@ -182,5 +182,93 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/03c8e97df987cfdcdf81849097222b30_speech_7bf648a5.audio",
     "model": "gemini_2_5_flash_tts",
     "voice": "Leda"
+  },
+  "soalan-8": {
+    "input": "Dari nombor dua belas, jarum minit bergerak mengikut arah jam. Di manakah jarum berhenti selepas suku jam? Pilih satu jawapan.\n\nNombor enam.\n\nNombor sembilan.\n\nNombor tiga.",
+    "parts": [
+      {
+        "slot": "soalan-8-stem",
+        "text": "Dari nombor dua belas, jarum minit bergerak mengikut arah jam. Di manakah jarum berhenti selepas suku jam? Pilih satu jawapan."
+      },
+      {
+        "slot": "soalan-8-pilihan-0",
+        "text": "Nombor enam."
+      },
+      {
+        "slot": "soalan-8-pilihan-1",
+        "text": "Nombor sembilan."
+      },
+      {
+        "slot": "soalan-8-pilihan-2",
+        "text": "Nombor tiga."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3941cc7f92c2dd4089d09ed4c71e579b_speech_3a3406aa.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "soalan-9": {
+    "input": "Jarum minit bergerak setengah jam. Kemudian jarum bergerak satu suku jam lagi. Berapa lama semuanya? Pilih satu jawapan.\n\nSuku jam.\n\nTiga suku jam.\n\nSetengah jam.",
+    "parts": [
+      {
+        "slot": "soalan-9-stem",
+        "text": "Jarum minit bergerak setengah jam. Kemudian jarum bergerak satu suku jam lagi. Berapa lama semuanya? Pilih satu jawapan."
+      },
+      {
+        "slot": "soalan-9-pilihan-0",
+        "text": "Suku jam."
+      },
+      {
+        "slot": "soalan-9-pilihan-1",
+        "text": "Tiga suku jam."
+      },
+      {
+        "slot": "soalan-9-pilihan-2",
+        "text": "Setengah jam."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1d5c3651ed98bd8276ef4c1e0d908207_speech_1a36eb30.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "cuba-0": {
+    "input": "Jom cuba! Yang mana satu jarum jam?\n\nJarum pendek.\n\nJarum panjang.",
+    "parts": [
+      {
+        "slot": "cuba-0",
+        "text": "Jom cuba! Yang mana satu jarum jam?"
+      },
+      {
+        "slot": "cuba-0-pilihan-0",
+        "text": "Jarum pendek."
+      },
+      {
+        "slot": "cuba-0-pilihan-1",
+        "text": "Jarum panjang."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5cc4dc34e1a284cff815c3207a49e26d_speech_9895bd8c.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "cuba-1": {
+    "input": "Sekarang, yang mana satu jarum minit?\n\nJarum pendek.\n\nJarum panjang.",
+    "parts": [
+      {
+        "slot": "cuba-1",
+        "text": "Sekarang, yang mana satu jarum minit?"
+      },
+      {
+        "slot": "cuba-1-pilihan-0",
+        "text": "Jarum pendek."
+      },
+      {
+        "slot": "cuba-1-pilihan-1",
+        "text": "Jarum panjang."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/06037d066166f81ac3c843dc88468a78_speech_5d85ea8d.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
   }
 }
