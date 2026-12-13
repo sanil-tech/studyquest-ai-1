@@ -53,3 +53,14 @@ test("all 52 eligible steps and questions are wired, including all 30 core and b
   }
  });
 });
+test("all scripted Data slots have an exact standalone clip or a verified grouped take",()=>{
+ for(const m of draft){
+  const j=buildDataStudioSpec(m,solo[m.id],source[m.id]).story.sukuJourney;
+  const covered=new Set(Object.keys(j.clips));
+  for(const [k,t] of Object.entries(j.groupedTakes)){
+   covered.add(k.startsWith("soalan-")?k+"-stem":k);
+   t.windows.forEach((_,i)=>covered.add(k+"-pilihan-"+i));
+  }
+  assert.deepEqual(Object.keys(j.scripts).filter(k=>!covered.has(k)),[],m.id);
+ }
+});
