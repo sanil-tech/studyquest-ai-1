@@ -2008,5 +2008,41 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1b24140c1d04b445aed092ce0b21f49d_speech_38b6da2f.audio",
     "model": "gemini_2_5_flash_tts",
     "voice": "Leda"
+  },
+  "Tiada air di dalamnya. Tekan Kad seterusnya.": {
+    "text": "Tiada air di dalamnya. Tekan Kad seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fc3cbdb1c949114576fec2ab1f567fbf_speech_72616906.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Apakah maksud suku? Sentuh kad untuk semak.": {
+    "text": "Apakah maksud suku? Sentuh kad untuk semak.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/80bd726133744cdd3222e55f2b96aa80_speech_33b35c14.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Isi satu daripada empat bahagian yang sama besar. Tekan Kad seterusnya.": {
+    "text": "Isi satu daripada empat bahagian yang sama besar. Tekan Kad seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/76231fa4e8b00cc8aaf56dc6ff6a0c9f_speech_4076541a.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Apakah maksud setengah? Sentuh kad untuk semak.": {
+    "text": "Apakah maksud setengah? Sentuh kad untuk semak.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9a3668df0097ca3cd9d0435a52c6ba9c_speech_9e47696e.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Isi satu daripada dua bahagian yang sama besar. Tekan Kad seterusnya.": {
+    "text": "Isi satu daripada dua bahagian yang sama besar. Tekan Kad seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/35821015d0769cee94d7bd2ce993f5f0_speech_88c69511.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Gelas tinggi dan mangkuk lebar. Boleh terus banding paras? Sentuh kad untuk semak.": {
+    "text": "Gelas tinggi dan mangkuk lebar. Boleh terus banding paras? Sentuh kad untuk semak.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a8e7d60b894c7a6305f58011eb52370a_speech_56f8d7d7.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
   }
 }
