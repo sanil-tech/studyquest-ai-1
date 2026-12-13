@@ -784,5 +784,53 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/194bff7186d88b71648a3c0a7afaa755_speech_72f63745.audio",
     "model": "gemini_2_5_flash_tts",
     "voice": "Leda"
+  },
+  "Sama tinggi.": {
+    "text": "Sama tinggi.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/dc9a688224670908dc0300a726c82b67_speech_354b54d8.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Pisang.": {
+    "text": "Pisang.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/757fd43041efd0838889d432b56f6a48_speech_fc75ef72.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Betul! Puncak kelapa lebih tinggi.": {
+    "text": "Betul! Puncak kelapa lebih tinggi.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/53ba31553f4d94f589ab40d3fab0d900_speech_6e1754c2.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Jingga lebih panjang.": {
+    "text": "Jingga lebih panjang.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/37ebf2854714eca8a089a4be02a749e1_speech_3e766033.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Bagaimana panjang dua pensel? Sentuh satu jawapan.": {
+    "text": "Bagaimana panjang dua pensel? Sentuh satu jawapan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b868ded84422ce791759a4a23c160674_speech_d76b6bcc.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Ungu lebih panjang.": {
+    "text": "Ungu lebih panjang.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/cfa356e7f22981d2ab431b4e3daba5c6_speech_94e1ae46.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Betul! Kedua-dua pangkal dan hujung sejajar.": {
+    "text": "Betul! Kedua-dua pangkal dan hujung sejajar.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/47ddf4334f46899611a840193d54e102_speech_279d467f.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Bakul mana lebih dekat dengan pondok? Sentuh satu jawapan.": {
+    "text": "Bakul mana lebih dekat dengan pondok? Sentuh satu jawapan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e9ed3de5bf765aef0f0591ca480db2fc_speech_a8a17fa1.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
   }
 }
