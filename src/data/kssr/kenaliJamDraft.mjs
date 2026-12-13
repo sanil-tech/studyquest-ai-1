@@ -26,7 +26,7 @@ export const JAM_EXPLORE=[
 export const JAM_TASKS=[
  {prompt:"Sentuh pilihan untuk jarum jam.",hand:"short",feedback:"Betul! Jarum pendek ialah jarum jam.",retry:"Cari jarum yang lebih pendek."},
  {prompt:"Sentuh pilihan untuk jarum minit.",hand:"long",feedback:"Betul! Jarum panjang ialah jarum minit.",retry:"Cari jarum yang lebih panjang."},
- {prompt:"Sentuh tanda kecil selepas nombor 12 atau tekan Gerak satu minit.",minute:1,feedback:"Betul! Satu tanda kecil ialah satu minit.",retry:"Cari tanda kecil selepas nombor 12."},
+ {prompt:"Sentuh tanda kecil selepas nombor 12 atau tekan Gerak satu minit.",minute:1,feedback:"Betul! Jarum bergerak satu tanda kecil. Itu satu minit.",retry:"Cari tanda kecil selepas nombor 12."},
  {prompt:"Mari buat setengah jam. Gerakkan jarum panjang dua bahagian, kemudian tekan Semak jawapan.",quarters:2,guide:true,feedback:"Betul! Dua bahagian daripada empat ialah setengah jam.",retry:"Cuba lagi. Gerakkan jarum hingga dua bahagian berwarna."},
  {prompt:"Tunjukkan suku jam. Gerakkan jarum panjang, kemudian tekan Semak jawapan.",quarters:1,feedback:"Betul! Jarum melalui satu bahagian daripada empat.",retry:"Cuba lagi. Gerakkan jarum hingga satu bahagian berwarna."},
  {prompt:"Tunjukkan tiga suku jam. Gerakkan jarum panjang, kemudian tekan Semak jawapan.",quarters:3,feedback:"Betul! Jarum melalui tiga bahagian daripada empat.",retry:"Cuba lagi. Gerakkan jarum hingga tiga bahagian berwarna."},

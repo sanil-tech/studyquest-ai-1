@@ -15,5 +15,5 @@ export function isReviewedStudioLesson(lesson){
  const {core,bonus}=splitReviewedQuiz(blocks.KNOWLEDGE_CHECK?.questions);
  const jam=media.kind==="kenali-jam-dan-masa";
  return core.length===5&&bonus.length===5&&media.explore?.length===4&&(jam||media.closingArt)&&
-  blocks.INTERACTIVE_PRACTICE?.seed_data?.items?.length===(jam?5:4)&&blocks.KEY_TAKEAWAY?.flashcards?.length===4;
+  blocks.INTERACTIVE_PRACTICE?.seed_data?.items?.length===(jam?6:4)&&blocks.KEY_TAKEAWAY?.flashcards?.length===4;
 }
