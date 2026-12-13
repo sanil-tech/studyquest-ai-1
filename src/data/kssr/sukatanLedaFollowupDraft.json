@@ -19,6 +19,102 @@
     "teroka-0": {
       "text": "Dua kotak sama besar. Kotak berisi buku lebih berat daripada kotak kosong. Tekan Lihat contoh seterusnya.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e2ec2b964cf9dda3460065bc8d0008ef_speech_59386ecc.audio"
+    },
+    "teroka-1": {
+      "text": "Suku periksa penimbang kosong dahulu. Kedua-dua piring sama tinggi. Mari letak satu buah pada setiap piring. Tekan Lihat contoh seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b2c1ca60fd4e5c3e7e6b7e293721ebce_speech_36d38845.audio"
+    },
+    "teroka-2": {
+      "text": "Piring betik turun. Betik lebih berat. Piring mangga naik. Mangga lebih ringan. Tekan Lihat contoh seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/34daebbf76e1b4f9490772bf5842eed2_speech_a2bc38e0.audio"
+    },
+    "teroka-3": {
+      "text": "Dua beg berada di atas piring. Kedua-dua piring sama tinggi. Dua beg itu sama berat. Tekan Pergi ke Cuba.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f262411475ec68b36438da090750cb66_speech_9b670fa2.audio"
+    },
+    "cuba-0-0": {
+      "text": "Sentuh betik untuk letak di piring kiri.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/01edb1d7448f4d368db7a126c9e2360a_speech_19d50fac.audio"
+    },
+    "cuba-0-0-pilihan-0": {
+      "text": "Betik.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4ab9c2f55f196216ce234d64f26f91ce_speech_e7f60cd9.audio"
+    },
+    "cuba-0-0-pilihan-1": {
+      "text": "Mangga.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/55b5964045cdbca67f6e59b11350d037_speech_84ab1290.audio"
+    },
+    "cuba-0-1": {
+      "text": "Sentuh mangga untuk letak di piring kanan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d1b981fa3328814b7a2f282f7c8bafb0_speech_847581c1.audio"
+    },
+    "cuba-0-1-pilihan-0": {
+      "text": "Betik.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4ab9c2f55f196216ce234d64f26f91ce_speech_e7f60cd9.audio"
+    },
+    "cuba-0-1-pilihan-1": {
+      "text": "Mangga.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/55b5964045cdbca67f6e59b11350d037_speech_84ab1290.audio"
+    },
+    "cuba-0-2": {
+      "text": "Sentuh buah yang lebih ringan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/12fc9f83ee77cae38fbde150676af40c_speech_45ad273c.audio"
+    },
+    "cuba-0-2-pilihan-0": {
+      "text": "Mangga.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/55b5964045cdbca67f6e59b11350d037_speech_84ab1290.audio"
+    },
+    "cuba-0-2-pilihan-1": {
+      "text": "Betik.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4ab9c2f55f196216ce234d64f26f91ce_speech_e7f60cd9.audio"
+    },
+    "cuba-0-cuba": {
+      "text": "Buah yang naik lebih ringan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/91e455948048a70cf030d22b87aa7643_speech_1b248500.audio"
+    },
+    "cuba-0-betul": {
+      "text": "Mangga lebih ringan daripada betik. Tekan Cuba seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/363710d7da45f6c9c47c4d93162d6279_speech_24923999.audio"
+    },
+    "cuba-1-0": {
+      "text": "Sentuh kotak merah.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/00f65bfcb655db7b874492a93e674778_speech_e0150d83.audio"
+    },
+    "cuba-1-0-pilihan-0": {
+      "text": "Kotak merah.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/80fdc4e1f349320c56a599afb7e32204_speech_33440618.audio"
+    },
+    "cuba-1-0-pilihan-1": {
+      "text": "Kotak hijau.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9e9b26a3e455a5da4f800f9cc6003d75_speech_31ee04a0.audio"
+    },
+    "cuba-1-1": {
+      "text": "Sekarang, sentuh kotak hijau.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1ea7b4055abc1ee295b421912267f54b_speech_7b5fac52.audio"
+    },
+    "cuba-1-1-pilihan-0": {
+      "text": "Kotak merah.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/80fdc4e1f349320c56a599afb7e32204_speech_33440618.audio"
+    },
+    "cuba-1-1-pilihan-1": {
+      "text": "Kotak hijau.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9e9b26a3e455a5da4f800f9cc6003d75_speech_31ee04a0.audio"
+    },
+    "soalan-2-pilihan-0": {
+      "text": "Mangga.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/55b5964045cdbca67f6e59b11350d037_speech_84ab1290.audio"
+    },
+    "soalan-2-pilihan-1": {
+      "text": "Betik.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4ab9c2f55f196216ce234d64f26f91ce_speech_e7f60cd9.audio"
+    },
+    "soalan-6-pilihan-0": {
+      "text": "Lebih berat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/30bc1fc28462ca9e10c6ed47b3076631_speech_3dd37d3f.audio"
+    },
+    "soalan-8-pilihan-0": {
+      "text": "Warna.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/63de04527182d74f27018662fa4b09a1_speech_2c8d49a7.audio"
     }
   },
   "ukur-panjang": {
