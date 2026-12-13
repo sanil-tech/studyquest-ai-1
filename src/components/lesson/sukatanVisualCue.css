@@ -9,3 +9,5 @@
 .sq-sukatan [data-suku-focus=true]{animation:sq-see .85s ease-out 1}
 }
 @keyframes sq-see{50%{filter:drop-shadow(0 0 4px #fbbf24)}}
+
+.sq-sukatan-named{filter:drop-shadow(0 0 3px #c18100)}

@@ -98,13 +98,19 @@ function Bars({spec,phase=-1,task,onPick,options=[],done=false,spokenChoice,cueI
   </div>;
  })}</div>;
 }
-function Heights({spec}){
- return <svg viewBox="0 0 340 130" className="mx-auto block max-h-44 w-full" aria-hidden="true">
- <path d="M15 105 H325" stroke="#334155" strokeWidth="3"/>{spec.rows.map(({label,amount},i)=>{const x=(i+1)*340/(spec.rows.length+1),y=105-amount*11;return <g key={label}>
- <path d={`M${x} 105 V${y}`} stroke={color(label,i)} strokeWidth="11" strokeLinecap="round"/>
- <path d={`M${x-15} ${y} H${x+15}`} stroke="#334155" strokeWidth="2" strokeDasharray="2 1"/>
- {sukatanIcon(label)&&<text x={x} y={y+5} textAnchor="middle" fontSize="27">{sukatanIcon(label)}</text>}
- <text x={x} y="124" {...textProps}>{label}</text>
+function Heights({spec,spokenChoice,cueInProgress,hideFocus}){
+ const named=label=>spokenChoice&&label.toLowerCase().split(" ").at(-1)===spokenChoice.toLowerCase().split(" ").at(-1);
+ const focus=hideFocus?"":spec.focus;
+ return <svg viewBox="0 0 340 156" className="mx-auto block max-h-48 w-full" role="img" aria-label="Kedua-dua objek bermula pada tanah yang sama">
+ <path d="M15 111 H325 V136 H15 Z" fill="#ebddb4"/>
+ <path d="M15 111 H325" stroke="#5b3a19" strokeWidth="3" data-suku-focus={cueInProgress&&!hideFocus||undefined}/>
+ {spec.rows.map(({label,amount},i)=>{const x=(i+1)*340/(spec.rows.length+1),y=111-amount*11,tropical=/kelapa|pisang/i.test(label),pisang=/pisang/i.test(label);return <g key={label} data-suku-focus={named(label)||undefined} className={named(label)?"sq-sukatan-named":undefined}>
+ {tropical?<><path d={`M${x-6} 111 Q${x+2} ${(y+111)/2} ${x-2} ${y+7} H${x+4} Q${x+6} ${(y+111)/2} ${x+7} 111 Z`} fill={pisang?"#88a33c":"#b8854e"} stroke="#6b512b" strokeWidth="1.5"/>
+ <path d={pisang?`M${x} ${y+16} q-23 -1 -34 -15 q24 -3 34 12 q9 -17 35 -11 q-10 15 -35 14 Z`:`M${x} ${y+9} Q${x-20} ${y-1} ${x-35} ${y+16} Q${x-15} ${y+7} ${x} ${y+13} Q${x+16} ${y+4} ${x+33} ${y+18} Q${x+23} ${y-1} ${x} ${y+9} Z`} fill={pisang?"#4c8e2e":"#287351"} stroke="#20543a" strokeWidth="1.5"/>
+ <path d={`M${x} 111 H${x+42} M${x+42} 109 V${y+1} H${x+16}`} fill="none" stroke="#64748b" strokeWidth="1.5" strokeDasharray="4 3"/></>:
+ <path d={`M${x} 111 V${y}`} stroke={color(label,i)} strokeWidth="12" strokeLinecap="round"/>}
+ <path d={`M${x-16} ${y} H${x+16}`} stroke={focus==="puncak"?"#a16207":"#334155"} strokeWidth="2" strokeDasharray="3 2" data-suku-focus={focus==="puncak"&&cueInProgress||undefined}/>
+ <text x={x} y="150" {...textProps}>{label}</text>
  </g>})}</svg>;
 }
 function FruitShape({x,y,label}) {
@@ -158,7 +164,7 @@ export default function SukatanDiagram({spec,phase=-1,task,done=false,onPick,opt
  const {mode}=spec;
  const interactive=Boolean(onPick)&&(["align","units","record","match","levels","pour","distance"].includes(mode));
  let body;
- if(mode==="height")body=<Heights spec={spec}/>;
+ if(mode==="height")body=<Heights spec={spec} {...visualCue}/>;
  else if(mode==="levels"||mode==="different-shapes"||mode==="pour")body=<Liquids {...{spec,phase,task,done,options,onPick:interactive?onPick:null}}/>;
  else if(mode==="two-pans"||(mode==="units"&&spec.kind==="balance"))body=<Pan {...{spec,phase,task,done}}/>;
  else if(mode==="pan-choices")body=<div className="grid gap-1 sm:grid-cols-3">{spec.tilts.map((tilt,i)=><div key={tilt}><span className={labelClass}>Gambar {["A","B","C"][i]}</span><Pan spec={{mode:"two-pans",left:"Piring kiri",right:"Piring kanan",tilt,showObjects:true}}/></div>)}</div>;
