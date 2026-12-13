@@ -406,5 +406,53 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1cb800917151d21d5228a557820a0635_speech_0c7d19be.audio",
     "model": "gemini_2_5_flash_tts",
     "voice": "Leda"
+  },
+  "empat klip.": {
+    "text": "empat klip.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/dce0032b3c3da2678447615ecb00d7bf_speech_75d277a4.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "lima klip.": {
+    "text": "lima klip.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ee6e3a6175a08e425838bfe8c65eadfb_speech_1de92616.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "enam klip.": {
+    "text": "enam klip.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/700d8a4ff6396e6e693c8448f1f3ff60_speech_e6c4261e.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Bilang dari kiri ke kanan, satu demi satu.": {
+    "text": "Bilang dari kiri ke kanan, satu demi satu.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/97a057b411809c0cc4adb6509ed8e2fb_speech_d1a0ae19.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Yang mana lebih panjang? Sentuh satu jawapan.": {
+    "text": "Yang mana lebih panjang? Sentuh satu jawapan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5827b07a22fc76edf98be947e83694da_speech_5d0e02cf.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Penyepit.": {
+    "text": "Penyepit.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/280bb327078886e0bca5e10e4fd76bc2_speech_94e728b9.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Sama panjang.": {
+    "text": "Sama panjang.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/73f20b50018058c83978ecf7875c1b14_speech_51ade581.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Pensel.": {
+    "text": "Pensel.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/cdf45ecfb63d94db44a0de0baf3db82c_speech_fb21a6e2.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
   }
 }
