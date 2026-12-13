@@ -50,7 +50,8 @@ function units(n,unit,_max=8,size=1,x=0,y=0){
 function Bars({spec,phase=-1,task,onPick,options=[],done=false,spokenChoice,cueInProgress,demoMoved,hideFocus}){
  const def=React.useId().replaceAll(":","");
  const rows=spec.rows||[];
- const max=Math.max(8,...rows.map(r=>r.amount+(spec.offsets?.[rows.indexOf(r)]||0)));
+ const unitScale=r=>spec.mode==="body-compare"?r.unitSize/20:spec.mode==="different-units"?r.unitSize/16:1;
+ const max=Math.max(8,...rows.map((r,i)=>(spec.mode==="body-compare"?5:r.amount*unitScale(r))+(spec.offsets?.[i]||0)));
  const showUnits=Boolean(spec.unit);
  const placements=task?.interaction==="place";
  const measures=task?.interaction==="measure-compare"&&spec.initialCount===0;
@@ -58,7 +59,7 @@ function Bars({spec,phase=-1,task,onPick,options=[],done=false,spokenChoice,cueI
   const offset=(task?.interaction==="align"?(phase>i?0:spec.offsets?.[i]):spec.offsets?.[i])||0;
   const show=placements?Math.min(phase,r.amount):measures?(done||phase>i?r.amount:0):r.amount;
   const visualChoice=options.includes(r.label)?r.label:options.find(v=>v.toLowerCase()===("ukur "+r.label).toLowerCase()||v.toLowerCase()===("sukat "+r.label).toLowerCase()||v.toLowerCase()===("timbang "+r.label).toLowerCase());
-  const measureSize=spec.mode==="body-compare"?r.unitSize/20:spec.mode==="different-units"?r.unitSize/16:1;
+  const measureSize=unitScale(r);
   const left=30;
   const shift=spec.mode==="distance"||demoMoved?0:offset*32;
   const total=spec.mode==="body-compare"?160:r.amount*measureSize*32;
@@ -81,6 +82,7 @@ function Bars({spec,phase=-1,task,onPick,options=[],done=false,spokenChoice,cueI
     {spec.mode==="distance"?<g {...hit} className={ownHit?"sq-sukatan-hit":undefined}>
       <path d={`M${left} 37 H${end}`} stroke="#e7d8ac" strokeWidth="15" strokeLinecap="round"/>
       <path d={`M${left} 37 H${end}`} stroke={rcol} strokeWidth="3" strokeDasharray="5 5"/>
+      {cueInProgress&&!hideFocus&&!task&&<path className="sq-sukatan-distance-guide" pathLength="100" d={`M${left} 37 H${end}`} stroke={rcol} strokeWidth="4" strokeLinecap="round" fill="none"/>}
       <g transform={`translate(${left} 35)`} data-suku-focus={cueInProgress&&focusStart||undefined}><path d="M-16 -3 L0 -18 L16 -3 Z" fill="#a43b19" stroke="#7c2d12" strokeWidth="2"/><path d="M-12 -3 H12 V11 H-12 Z" fill="#fde68a" stroke="#92400e" strokeWidth="2"/><path d="M-3 11 V2 H3 V11" fill="#78350f"/></g>
       {/bakul/i.test(r.label)?<g transform={`translate(${end} 35)`}><path d="M-9 0 Q0 -16 9 0" fill="none" stroke="#92400e" strokeWidth="3"/><path d="M-15 0 H15 L11 13 H-11 Z" fill="#eab96d" stroke="#78350f" strokeWidth="2"/><path d="M-9 3 l2 8 M0 2 v10 M9 3 l-2 8" stroke="#a16207" strokeWidth="1.5"/></g>:<text x={end} y="37" fontSize="23" textAnchor="middle">{sukatanIcon(r.label)||"●"}</text>}
       {ownHit&&<rect className="sq-sukatan-hit-area" x={end-28} y="4" width="56" height="58" rx="9"/>}

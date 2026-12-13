@@ -11,3 +11,8 @@
 @keyframes sq-see{50%{filter:drop-shadow(0 0 4px #fbbf24)}}
 
 .sq-sukatan-named{filter:drop-shadow(0 0 3px #c18100)}
+
+@media(prefers-reduced-motion:no-preference){
+.sq-sukatan-distance-guide{stroke-dasharray:100;animation:sq-distance 1.6s ease-out both}
+}
+@keyframes sq-distance{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}

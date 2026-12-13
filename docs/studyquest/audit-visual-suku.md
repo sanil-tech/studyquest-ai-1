@@ -1,0 +1,21 @@
+# Audit rajah dan bantuan visual Suku
+
+Skop pusingan ini: pembaikan pertama pada renderer sukatan dan ujian Kenali Panjang Objek di Studio. Misi live yang sedia ada belum berubah. Ini bukan laporan bahawa semua gambar atau bab telah diaudit secara visual.
+
+## Cara semak satu demi satu
+- **Teroka:** “Lihat” menunjuk ciri yang disebut; demonstrasi bergerak perlahan selepas arahan mula dimainkan. Kekalkan garis mula dan skala. Perbandingan jarak perlu menunjukkan titik asal yang sama; jangan ubah panjang objek untuk menerangkan penjajaran.
+- **Cuba:** “Sentuh” mesti merujuk objek atau kawasan sentuh sebenar, dengan butang pilihan berlabel sebagai sandaran. Langkah mudah boleh ditunjuk; apabila murid diminta membanding, tunjuk kedua-dua hujung atau titik mula, bukan jawapannya.
+- **Ingat:** Sembunyikan petunjuk yang terlalu jelas hingga murid membuka kad. Tunjukkan hasil akhir dengan cara yang sama seperti demonstrasi.
+- **Pengukuhan:** Sorot semua pilihan dengan gaya neutral satu demi satu semasa dibaca; jangan mengikat sorotan pada jawapan betul. Label, kontras dan sorotan statik kekal jika animasi dikurangkan. Semak skrin kecil, audio mati, dan jawapan salah.
+- Gunakan ilustrasi cerita untuk konteks; gunakan rajah tepat tanpa perspektif untuk kiraan, perbandingan, arah atau ukuran. Geometri tidak boleh berubah kerana hiasan.
+
+## Semakan seterusnya mengikut bab
+- Bab 5: kad waktu, siri hari/bulan, jam dan sektor. Semak jarum yang disebut, dan animasi yang tidak mendahului arahan.
+- Bab 6: reben dan garis mula, tinggi dari tapak, laluan dari pondok, unit rapat tanpa ruang atau tindih, piring penimbang, aras dan tuangan cecair, banding dan beza.
+- Bab 7: setiap bentuk 3D perlu menunjukkan ciri sebenar; muka 2D tidak boleh menyerupai bentuk 3D dengan perspektif. Sentuhan ikut permukaan/objek yang disebut. Semak pola dan bina model tanpa mendedahkan jawapan.
+- Bab 8: objek → satu gundalan → satu gambar; tanda kelima melintang empat tanda. Pastikan satu padanan pada setiap gerakan, dan petunjuk menyatakan satu gambar untuk satu unit.
+
+## Bukti pratonton pusingan pertama
+- Teroka pertama: alihan reben daripada 16 dan 86.4 unit paparan kepada 0 bersama, tanpa mengubah panjang reben.
+- Cuba: jawapan salah memberi “Cari hujung kiri reben biru”; sasaran reben biru dan kuning boleh dipilih dari rajah, satu gerakan pada setiap langkah. Bakul boleh dipilih dari rajah.
+- Pengukuhan pertama: semasa label biru disebut, hanya rajah dan butang biru disorot; selepas itu rajah dan butang kuning pula. Lima soalan teras dan lima bonus diselesaikan dalam pratonton.
