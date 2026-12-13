@@ -1048,5 +1048,53 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/cacb52d76535fb22acc508bf9ac9c19e_speech_b69b86a6.audio",
     "model": "gemini_2_5_flash_tts",
     "voice": "Leda"
+  },
+  "Betik.": {
+    "text": "Betik.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4c677765edebd25f5aedc2a6aff6b55f_speech_32762e99.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Mangga.": {
+    "text": "Mangga.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4c1c781baf011d8e3dadf41c70685c1f_speech_355bfd60.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Sentuh mangga untuk letak di piring kanan.": {
+    "text": "Sentuh mangga untuk letak di piring kanan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/cdc8a023c1e104d947465502ef700e95_speech_644fc85d.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Cari mangga untuk piring kanan.": {
+    "text": "Cari mangga untuk piring kanan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/316c11e0b2548e6db71d1475071d8106_speech_a28a4a40.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Lihat kedua-dua piring. Sentuh buah yang lebih ringan.": {
+    "text": "Lihat kedua-dua piring. Sentuh buah yang lebih ringan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ead44d3821fc71f3b06b4b16986501aa_speech_8dc2b518.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Lihat buah pada piring yang lebih tinggi.": {
+    "text": "Lihat buah pada piring yang lebih tinggi.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/14673447b220166ccd3f4c23fa2ba740_speech_01942a91.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Piring mangga lebih tinggi. Jadi, mangga lebih ringan daripada betik. Tekan Cuba seterusnya.": {
+    "text": "Piring mangga lebih tinggi. Jadi, mangga lebih ringan daripada betik. Tekan Cuba seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/edade0658574bbe56d8c5086a4040e2f_speech_c5be7aae.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Sentuh kotak merah untuk letak di piring kiri.": {
+    "text": "Sentuh kotak merah untuk letak di piring kiri.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6b57eb7b890acaa0119acf855e5b9681_speech_f84f4b73.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
   }
 }
