@@ -7,7 +7,8 @@ import {TIME_PERIODS,TIME_DIAL_INTRO} from '../src/lib/kenaliWaktuDial.mjs';
 test('Penambahbaikan audit mempunyai ilustrasi, arahan dan semua klip dalam rekod versi',()=>{
  const media=d.story.sukuJourney;
  assert.deepEqual(Object.keys(media.clips).sort(),[...KW_REQUIRED_CLIPS].sort());
- assert.equal(KW_REQUIRED_CLIPS.length,48);
+ assert.equal(KW_REQUIRED_CLIPS.filter(k=>/^soalan-\d+-(stem|pilihan-\d+)$/.test(k)).length,50);
+ assert.equal(KW_REQUIRED_CLIPS.filter(k=>!/^soalan-\d+-(stem|pilihan-\d+)$/.test(k)).length,48);
  assert.ok(Object.values(media.clips).every(s=>s.startsWith('https://media.base44.com/files/public/')));
  assert.match(media.siangMalam[0],/siang/); assert.match(media.siangMalam[1],/malam/i);
  assert.ok(media.explore[3].includes(KW_MIDNIGHT_TEXT));
