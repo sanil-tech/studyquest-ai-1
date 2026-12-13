@@ -7,6 +7,7 @@ import ReviewNarration, { ReviewNarrationSwitch } from "@/components/lesson/Revi
 import { ReviewNarrationContext } from "@/lib/reviewNarrationContext";
 import { PracticeSoundSwitch, useDraftPracticeCelebration } from "@/components/lesson/PracticeCelebration";
 import SukuMissionSuccess from "@/components/lesson/SukuMissionSuccess";
+import { previewMissionAward } from "@/lib/missionClosingFlow.mjs";
 import SukuTrail from "@/components/lesson/SukuTrail";
 import mascot from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
 
@@ -19,7 +20,7 @@ const frame="min-w-0 space-y-2 rounded-xl border border-emerald-200 bg-[#f7fbf3]
 const titles=["Bina nombor","Banding","Bundar","Pola","Teka nombor"];
 const focusClass=(on)=>on?"border-amber-700 bg-amber-100 ring-2 ring-amber-300":"border-teal-200 bg-white";
 
-function VillageScene({filled=false}){
+export function VillageScene({filled=false}){
   return <MissionStoryFrame>
     <svg viewBox="0 0 600 170" role="img" aria-label="Pondok kayu di taman sekolah dengan papan pameran" className="block h-auto w-full">
       <rect width="600" height="170" fill="#e0f5ee"/>
@@ -58,12 +59,12 @@ function Visual({kind,visual:v,show=""}){
   if(kind==="compare")return <div className={frame}>
     <figure aria-label="Rajah perbandingan bilangan guli">
       <div className="grid grid-cols-[3rem_1fr] items-center gap-1 text-center text-sm font-bold">
-        <span>Aina</span><span className={"rounded border p-1 "+focusClass(show==="bar")}>{v.start}</span>
-        <span>Adam</span><div className="grid grid-cols-5 gap-1"><span className="col-span-4 rounded border border-teal-300 bg-white p-1">{show==="back"?v.start-v.delta:"?"}</span><span className="rounded border border-amber-500 bg-amber-50 p-1" aria-label={v.delta+" guli beza"}>{v.delta}</span></div>
+        <span>{v.more??"Aina"}</span><span className={"rounded border p-1 "+focusClass(show==="bar")}>{v.start}</span>
+        <span>{v.less??"Adam"}</span><div className="grid grid-cols-5 gap-1"><span className="col-span-4 rounded border border-teal-300 bg-white p-1">{show==="back"?v.start-v.delta:"?"}</span><span className="rounded border border-amber-500 bg-amber-50 p-1" aria-label={v.delta+" guli beza"}>{v.delta}</span></div>
       </div>
-      <figcaption className="mt-2 text-sm">Baris Adam lebih pendek sebanyak {v.delta} guli.</figcaption>
+      <figcaption className="mt-2 text-sm">Baris {v.less??"Adam"} lebih pendek sebanyak {v.delta} guli.</figcaption>
     </figure>
-    {show==="back"&&<ol aria-label="Undur pada garis nombor" className={row+" tabular-nums"}>{Array.from({length:v.delta+1},(_,i)=><li className="rounded-lg border border-amber-600 bg-amber-50 px-2 py-1 font-bold" key={i}>{i>0?"← ":""}{v.start-i}</li>)}</ol>}
+    {show==="back"&&<div aria-label="Undur pada garis nombor dari kanan ke kiri"><p className="text-center text-sm font-bold">← Undur {v.delta} langkah</p><ol className={row+" tabular-nums"}>{Array.from({length:v.delta+1},(_,i)=><li className={"rounded-lg border px-2 py-1 font-bold "+focusClass(i===0||i===v.delta)} key={i}>{v.start-v.delta+i}</li>)}</ol></div>}
   </div>;
   if(kind==="round")return <figure className={frame}>
     <figcaption className="text-center font-bold">Puluh terdekat</figcaption>
@@ -89,7 +90,7 @@ export default function NumberSolveReview({onMap}){
   const [intro,setIntro]=useState(true),[i,setI]=useState(0),[j,setJ]=useState(0);
   const [reveal,setReveal]=useState(false),[response,setResponse]=useState(null);
   const [playing,setPlaying]=useState(null),[group,setGroup]=useState("core"),[end,setEnd]=useState("");
-  const [read,setRead]=useState(false);
+  const [read,setRead]=useState(false),[speaking,setSpeaking]=useState(false),[waiting,setWaiting]=useState(false);
   const ref=useRef(null);
   const model=d.demos[i], question=stage===2?d.practice[i]?.[j]:stage===4&&!end?d[group][i]:null;
   const result=response===null?null:response===question?.answer?"right":"retry";
@@ -102,9 +103,9 @@ export default function NumberSolveReview({onMap}){
   const profile="Draf semakan · Belum diterbitkan";
   const readAvailable=Boolean(audio?.enabled&&question?.choices.every((_,k)=>url("pilihan-"+question.key+"-"+k)));
   useEffect(()=>{ref.current?.focus();},[stage,i,j,intro,end]);
-  function clear(){setReveal(false);setResponse(null);setPlaying(null);setRead(false);}
+  function clear(){setReveal(false);setResponse(null);setPlaying(null);setRead(false);setSpeaking(false);setWaiting(false);}
   function go(next){clear();setI(0);setJ(0);setStage(next);setFurthest(f=>Math.max(f,next));setEnd("");}
-  function choose(k){if(result==="right")return;setPlaying(null);setRead(true);setResponse(k);if(k===question.answer)celebration.reward();}
+  function choose(k){if(result==="right")return;setPlaying(null);setRead(true);setResponse(k);if(k===question.answer){setWaiting(true);if(!celebration.reward(()=>setWaiting(false)))setWaiting(false);}}
   function nextExample(){if(j+1<model.steps.length)setJ(j+1);else if(i<4){setI(i+1);setJ(0);}else go(2);}
   function nextQuestion(){
     if(result!=="right")return;
@@ -113,6 +114,7 @@ export default function NumberSolveReview({onMap}){
     else if(i<4)setI(i+1);else setEnd(group);
   }
   function voiceEnded(){
+    setSpeaking(false);
     if(playing!==null){if(playing<2)setPlaying(playing+1);else{setPlaying(null);setRead(true);}}
     else if(readAvailable&&!read&&!result&&question)setPlaying(0);
   }
@@ -122,7 +124,7 @@ export default function NumberSolveReview({onMap}){
   return <section aria-label="Pratonton Selesaikan" className="sq-lesson-frame mx-auto max-w-3xl space-y-3 rounded-3xl border-2 border-teal-200 bg-emerald-50/40 p-3 text-teal-950 sm:p-5">
     <header className="flex flex-wrap items-center justify-between gap-2"><div><p className="text-sm font-bold">{profile}</p><h2 className="text-2xl font-black">Nombor hingga 100: Selesaikan</h2></div><ReviewNarrationSwitch/></header>
     <SukuTrail stage={stage} furthest={furthest} complete={Boolean(end)} onGoTo={end||group==="bonus"?undefined:go}/>
-    {activeSlot&&allNarration[activeSlot]&&<ReviewNarration key={activeSlot} slot={"solve-"+activeSlot} onPlayback={event=>{if(event)voiceEnded();}}/>}
+    {activeSlot&&allNarration[activeSlot]&&<ReviewNarration key={activeSlot} slot={"solve-"+activeSlot} waiting={waiting} onPlayback={event=>{if(event)voiceEnded();else if(playing!==null)setSpeaking(true);}}/>}
     {!end&&<span ref={ref} tabIndex={-1} className="sr-only">Langkah pembelajaran semasa</span>}
     {stage===0&&(intro?<article className={panel}><img src={mascot} alt="Suku Penyu" width="96" height="96" className="mx-auto size-24 rounded-full object-cover"/><MissionPersonalGreeting invitation="Dah sedia untuk mulakan pengembaraan hari ini?"/><div className={row}><button type="button" className={primary} data-suku-required onClick={()=>setIntro(false)}>Lihat misi</button></div></article>:
       <article className={panel}><VillageScene/><h3 className="text-xl font-black">{d.title}</h3><p>{d.mission}</p><div className={row}><button type="button" className={primary} data-suku-required onClick={()=>go(1)}>Mulakan Pengembaraan</button></div></article>)}
@@ -135,13 +137,13 @@ export default function NumberSolveReview({onMap}){
       <p className="text-sm font-bold">{stage===2?"Cuba · Kad "+(i+1)+" / 5":(group==="bonus"?"Bonus":"Pengukuhan")+" · Soalan "+(i+1)+" / 5"}</p><h3 className="text-xl font-black">{question.prompt}</h3>
       <Visual kind={question.kind} visual={question.visual}/>
       <div className="mx-auto grid max-w-xl grid-cols-1 gap-2 sm:grid-cols-3" role="group" aria-label="Pilihan jawapan" data-suku-choice-group>
-        {question.choices.map((label,k)=><button type="button" key={label} className={option+(playing===k?" outline outline-2 outline-offset-2 outline-amber-700 ring-2 ring-amber-200":"")} aria-pressed={response===k} disabled={result==="right"} onClick={()=>choose(k)}>{label}</button>)}
+        {question.choices.map((label,k)=><button type="button" key={label} className={option+(playing===k&&speaking?" outline outline-2 outline-offset-2 outline-amber-700 ring-2 ring-amber-200":"")} aria-pressed={response===k} disabled={result==="right"} onClick={()=>choose(k)}>{label}</button>)}
       </div>
       {readAvailable&&!result&&<div className={row}><button type="button" className={option} onClick={()=>{setRead(false);setPlaying(0);}}>Dengar pilihan jawapan</button></div>}
       {result&&<p role="status" className={"rounded-xl border p-3 font-bold "+(result==="right"?"border-emerald-300 bg-emerald-50":"border-amber-300 bg-amber-50")}>{result==="right"?question.feedback:question.hint}</p>}
       {result==="right"&&<div className={row}><button type="button" className={primary} data-suku-required onClick={nextQuestion}>{nextLabel}</button></div>}
     </article>}
-    {end==="core"&&<SukuMissionSuccess mission="solve" onMap={onMap} onBonus={startBonus} scene={<VillageScene filled/>} story={{speech:d.ending,ready:true,audioUrl:url("penutup")}} previewReward/>}
+    {end==="core"&&<SukuMissionSuccess mission="solve" onMap={onMap} onBonus={startBonus} scene={<VillageScene filled/>} story={{speech:d.ending,ready:true,audioUrl:url("penutup")}} reward={previewMissionAward("solve")} previewReward/>}
     {end==="bonus"&&<article className={panel}><h3 className="text-xl font-black">Syabas! Bonus selesai.</h3><p>Ini pratonton. Tiada kemajuan atau ganjaran sebenar disimpan.</p><div className={row}><button type="button" className={primary} onClick={()=>setEnd("core")}>Kembali ke Misi Berjaya</button></div></article>}
   </section>;
 }
