@@ -24,7 +24,7 @@ test('kontrak rajah meliputi semua 200 demo, latihan, kad dan soalan', () => {
       }
     }
   }
-  assert.equal(count, 158);
+  assert.equal(count, 200);
 });
 
 test('semua sembilan subtopik ikut urutan buku', () => {
