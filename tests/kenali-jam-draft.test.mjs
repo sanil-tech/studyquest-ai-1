@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {JAM_MISSION,JAM_TASKS,JAM_CARDS,JAM_EXPLORE,JAM_QUESTIONS,JAM_AUDIO_SCRIPTS,KENALI_JAM_DRAFT} from "../src/data/kssr/kenaliJamDraft.mjs";
+import {JAM_MISSION,JAM_TASKS,JAM_CARDS,JAM_EXPLORE,JAM_FACE_BEATS,JAM_QUESTIONS,JAM_AUDIO_SCRIPTS,KENALI_JAM_DRAFT} from "../src/data/kssr/kenaliJamDraft.mjs";
 import {CLOCK_NUMBERS,clockMovement,clockTaskResult} from "../src/lib/kenaliJamClock.mjs";
 import {isReviewedStudioLesson,splitReviewedQuiz} from "../src/lib/reviewedStudioJourney.mjs";
 test("Studio uses the same Jejak Suku shape and five core + five bonus for Kenali Jam dan Masa",()=>{
@@ -34,7 +34,7 @@ test("Cuba saiz jarum dan tempoh menolak cubaan salah; arahan audio siap untuk s
  assert.equal(JAM_CARDS.length,4);
  for(const k of ["opening","teroka-0","cuba-4","cuba-cuba-4","cuba-betul-4","ingat-teka-3","ingat-3","soalan-9","betul-9","closing"])
   assert.ok(JAM_AUDIO_SCRIPTS[k]);
- assert.equal(Object.keys(JAM_AUDIO_SCRIPTS).length,53);
+ assert.equal(Object.keys(JAM_AUDIO_SCRIPTS).length,55);
  assert.equal(Object.keys(KENALI_JAM_DRAFT.story.sukuJourney.clips).length,0);
 });
 
@@ -48,4 +48,17 @@ test("Ilustrasi pembuka dan penutup ialah babak berasingan; rajah jam kekal dija
  assert.match(panels,/ending\?\{quarters:3\}:\{hands:"both"\}/);
  assert.match(c.story.text,/Suku akan tunjuk/);
  assert.doesNotMatch(c.story.text,/mahu belajar/);
+});
+
+test("Teroka ties one teaching cue to one narration slot; practice does not reveal answers before a correct attempt",()=>{
+ assert.deepEqual(JAM_FACE_BEATS.map(b=>b.target),["numbers","short","long"]);
+ assert.equal(new Set(JAM_FACE_BEATS.map(b=>b.slot)).size,3);
+ for(const beat of JAM_FACE_BEATS)assert.equal(JAM_AUDIO_SCRIPTS[beat.slot],beat.copy);
+ const panels=readFileSync("src/components/lesson/KenaliJamPanels.jsx","utf8");
+ const css=readFileSync("src/components/lesson/kenaliJamVisualCue.css","utf8");
+ assert.match(panels,/faceBeat\?\.target/);
+ assert.match(panels,/data-clock-object="short"/);
+ assert.match(panels,/data-clock-object="long"/);
+ assert.match(panels,/result==="right"\?task\.hand:undefined/);
+ assert.match(css,/prefers-reduced-motion: no-preference/);
 });

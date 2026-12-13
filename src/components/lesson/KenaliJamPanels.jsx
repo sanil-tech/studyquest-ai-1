@@ -1,18 +1,19 @@
 import React,{useContext,useId,useState} from "react";
 import {ArrowRight,RotateCcw} from "lucide-react";
-import {JAM_CARDS,JAM_DEMO_INTRO,JAM_EXPLORE,JAM_STORY_ART,JAM_TASKS} from "@/data/kssr/kenaliJamDraft.mjs";
+import {JAM_CARDS,JAM_DEMO_INTRO,JAM_EXPLORE,JAM_FACE_BEATS,JAM_STORY_ART,JAM_TASKS} from "@/data/kssr/kenaliJamDraft.mjs";
 import {clockMovement,clockTaskResult,CLOCK_NUMBERS} from "@/lib/kenaliJamClock.mjs";
 import {WangNarration,WangVoice} from "@/components/wang/WangNarration";
 import {WANG_BUTTON,WANG_PRIMARY} from "@/components/wang/wangButtons.mjs";
 import useKenaliWaktuCue from "./useKenaliWaktuCue";
+import "./kenaliJamVisualCue.css";
 
-export function JamClock({hands,quarters=0,labels=false,alt}){
+export function JamClock({hands,quarters=0,labels=false,alt,focus}){
  const {angle,sections}=clockMovement(quarters);
  const faceId=useId(),ringId=useId();
  const desc=alt||(hands?"Muka jam bernombor 1 hingga 12 dengan satu jarum pendek dan satu jarum panjang.":
   "Jarum minit bermula di nombor 12. "+sections.length+" daripada empat bahagian muka jam berwarna.");
  return <div className="mx-auto w-full max-w-[15rem]" data-jam-clock={hands?"dua-jarum":quarters}>
-  <svg viewBox="0 0 200 200" role="img" aria-label={desc} className="block w-full">
+  <svg viewBox="0 0 200 200" role="img" aria-label={desc} className="block w-full" data-visual-focus={focus||undefined}>
    <defs>
     <linearGradient id={ringId} x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stopColor="#448f78"/><stop offset="1" stopColor="#123c35"/></linearGradient>
     <radialGradient id={faceId} r=".75"><stop stopColor="#ffffff"/><stop offset="1" stopColor="#f7f3e6"/></radialGradient>
@@ -30,17 +31,23 @@ export function JamClock({hands,quarters=0,labels=false,alt}){
     return <line key={i} x1={100+Math.sin(a)*inner} y1={100-Math.cos(a)*inner}
      x2={100+Math.sin(a)*75} y2={100-Math.cos(a)*75} stroke={major?"#315d52":"#85a096"} strokeWidth={major?1.7:.75} aria-hidden="true"/>;
    })}
+   <g data-clock-object="numbers">
    {CLOCK_NUMBERS.map((n,i)=>{
     const t=i*Math.PI/6;return <text key={n} x={100+Math.sin(t)*84} y={101-Math.cos(t)*84} dominantBaseline="middle" textAnchor="middle" fontSize={[12,3,6,9].includes(n)?"14.5":"12.5"} fontWeight="800" fill="#173c35">{n}</text>;
    })}
-   {hands&&<g transform="rotate(120 100 100)" stroke="#a43a21" strokeWidth="9" strokeLinecap="round"><line x1="100" y1="101" x2="100" y2="68"/></g>}
-   <g className="origin-center motion-safe:transition-transform motion-safe:duration-500" style={{transform:"rotate("+(hands?300:angle)+"deg)",transformBox:"view-box"}}>
+   </g>
+   {hands&&<g data-clock-object="short" transform="rotate(120 100 100)" stroke="#a43a21" strokeWidth="9" strokeLinecap="round">
+    {focus==="short"&&<line data-visual-cue-halo aria-hidden="true" x1="100" y1="101" x2="100" y2="68" stroke="#f8be66" strokeWidth="17"/>}
+    <line x1="100" y1="101" x2="100" y2="68"/>
+   </g>}
+   <g data-clock-object="long" className="origin-center motion-safe:transition-transform motion-safe:duration-500" style={{transform:"rotate("+(hands?300:angle)+"deg)",transformBox:"view-box"}}>
+    {focus==="long"&&<path data-visual-cue-halo aria-hidden="true" d="M100 104V41 M94 47L100 40L106 47" fill="none" stroke="#67dace" strokeWidth="13" strokeLinecap="round" strokeLinejoin="round"/>}
     <path d="M100 104V41 M94 47L100 40L106 47" fill="none" stroke="#145c69" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round"/>
    </g>
    <circle cx="100" cy="100" r="6" fill="#19493e"/>
    <circle cx="100" cy="100" r="2" fill="#f4cc73"/>
   </svg>
-  {labels&&hands&&<p className="flex flex-wrap justify-center gap-2 text-sm font-bold"><span className="inline-flex items-center gap-1.5 rounded-full border border-orange-200 bg-orange-50 px-2.5 py-1 text-orange-950"><i aria-hidden="true" className="h-[4px] w-3 rounded-full bg-[#a43a21]"/> Pendek: jarum jam</span><span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-200 bg-cyan-50 px-2.5 py-1 text-cyan-950"><i aria-hidden="true" className="h-[3px] w-5 rounded-full bg-[#145c69]"/> Panjang: jarum minit</span></p>}
+  {labels&&hands&&<p className="flex flex-wrap justify-center gap-2 text-sm font-bold"><span data-clock-label="short" data-active={focus==="short"||undefined} className="inline-flex items-center gap-1.5 rounded-full border border-orange-200 bg-orange-50 px-2.5 py-1 text-orange-950"><i aria-hidden="true" className="h-[4px] w-3 rounded-full bg-[#a43a21]"/> Pendek: jarum jam</span><span data-clock-label="long" data-active={focus==="long"||undefined} className="inline-flex items-center gap-1.5 rounded-full border border-cyan-200 bg-cyan-50 px-2.5 py-1 text-cyan-950"><i aria-hidden="true" className="h-[3px] w-5 rounded-full bg-[#145c69]"/> Panjang: jarum minit</span></p>}
  </div>;
 }
 export function JamStoryFrame({ending=false,art=JAM_STORY_ART,onArtReady}){
@@ -60,21 +67,28 @@ export function JamStoryFrame({ending=false,art=JAM_STORY_ART,onArtReady}){
 export function JamExplore({index,onBack,onNext,clips={}}){
  const step=JAM_EXPLORE[index];
  const [played,setPlayed]=useState(false);
+ const [faceIndex,setFaceIndex]=useState(0);
  const isMovement=Number.isInteger(step.view.quarters);
  const canAdvance=!isMovement||played;
  const {enabled}=useContext(WangVoice);
- const slot=canAdvance?"teroka-"+index:"teroka-mula";
+ const faceBeat=isMovement?null:JAM_FACE_BEATS[faceIndex];
+ const lastFace=faceIndex===JAM_FACE_BEATS.length-1;
+ const slot=faceBeat?.slot??(canAdvance?"teroka-"+index:"teroka-mula");
+ function advance(){
+  if(faceBeat&&!lastFace){setFaceIndex(i=>i+1);return;}
+  onNext();
+ }
  const {cue,onStatus}=useKenaliWaktuCue(clips[slot]?slot:null,enabled);
  return <><h3 className="text-xl font-black text-emerald-950">{step.title}</h3>
-  <JamClock {...step.view} quarters={played?step.view.quarters:0} labels/>
+  <JamClock {...step.view} quarters={played?step.view.quarters:0} focus={faceBeat?.target??"long"} labels/>
   {clips[slot]&&<WangNarration key={slot} slot={slot} clipUrl={clips[slot]} playbackRate={.9} onStatus={onStatus}/>}
-  {canAdvance?<p>{step.copy}</p>:<p>{JAM_DEMO_INTRO}</p>}
+  <p aria-live={clips[slot]&&enabled?"off":"polite"}>{faceBeat?.copy??(canAdvance?step.copy:JAM_DEMO_INTRO)}</p>
   {isMovement&&<button type="button" className={WANG_BUTTON} data-suku-next={!played?cue:undefined}
     onClick={()=>setPlayed(v=>!v)}>{played?"Kembali ke nombor 12":"Lihat jarum bergerak"}</button>}
   <p className="text-sm font-bold">Langkah {index+1} daripada {JAM_EXPLORE.length}</p>
   <div className="flex flex-wrap justify-center gap-2">
-    {index>0&&<button className={WANG_BUTTON} onClick={onBack}>Sebelumnya</button>}
-    <button className={WANG_PRIMARY} disabled={!canAdvance} data-suku-next={canAdvance?cue:undefined} onClick={onNext}>{step.prompt}</button>
+    {(index>0||faceIndex>0)&&<button className={WANG_BUTTON} onClick={faceBeat?()=>setFaceIndex(i=>i-1):onBack}>Sebelumnya</button>}
+    <button className={WANG_PRIMARY} disabled={!canAdvance} data-suku-next={canAdvance?cue:undefined} onClick={advance}>{faceBeat&&!lastFace?(faceIndex===0?"Lihat jarum pendek":"Lihat jarum panjang"):step.prompt}</button>
   </div></>;
 }
 export function JamPractice({onNext,clips={}}){
@@ -95,7 +109,7 @@ export function JamPractice({onNext,clips={}}){
   {cueKey&&<WangNarration key={cueKey} slot={slot} clipUrl={clips[slot]} playbackRate={.9} onStatus={onStatus}/>}
   <p className="text-sm font-bold">Cuba {index+1} daripada {JAM_TASKS.length}</p>
   <p className="font-semibold">{task.prompt}</p>
-  <JamClock {...(task.hand?{hands:"both"}:{quarters})}/>
+  <JamClock {...(task.hand?{hands:"both"}:{quarters})} focus={task.hand?(result==="right"?task.hand:undefined):"long"}/>
   {task.hand?<div role="group" aria-label="Pilih jarum" data-suku-actions={result!=="right"?cue:undefined} className="flex flex-wrap justify-center gap-2">
    <button type="button" disabled={result==="right"} className={WANG_BUTTON} onClick={()=>check("short")}>Jarum pendek</button>
    <button type="button" disabled={result==="right"} className={WANG_BUTTON} onClick={()=>check("long")}>Jarum panjang</button>

@@ -10,8 +10,14 @@ export const JAM_STORY_ART={
 };
 export const JAM_LABELS=["Mula", "Suku jam", "Setengah jam", "Tiga suku jam"];
 export const JAM_DEMO_INTRO="Jarum minit bermula di nombor 12. Sentuh Lihat jarum bergerak.";
+// One visual target per narration clip; keep each cue active for the whole explanation.
+export const JAM_FACE_BEATS=Object.freeze([
+ {target:"numbers",slot:"teroka-0",copy:"Lihat nombor 1 hingga 12 pada muka jam."},
+ {target:"short",slot:"teroka-jarum-jam",copy:"Lihat jarum pendek. Ini jarum jam."},
+ {target:"long",slot:"teroka-jarum-minit",copy:"Lihat jarum panjang. Ini jarum minit."},
+]);
 export const JAM_EXPLORE=[
- {title:"Kenali muka jam",copy:"Lihat nombor 1 hingga 12. Jarum pendek ialah jarum jam. Jarum panjang ialah jarum minit.",view:{hands:"both"},prompt:"Lihat Setengah Jam"},
+ {title:"Kenali muka jam",copy:JAM_FACE_BEATS.map(beat=>beat.copy).join(" "),view:{hands:"both"},prompt:"Lihat Setengah Jam"},
  {title:"Setengah jam",copy:"Mula di nombor 12. Apabila jarum minit bergerak hingga nombor 6 mengikut arah jam, ia melalui separuh muka jam. Itu setengah jam.",view:{quarters:2},prompt:"Lihat Suku Jam"},
  {title:"Suku jam",copy:"Bahagikan muka jam kepada empat bahagian sama besar. Dari nombor 12 hingga nombor 3, jarum minit melalui satu bahagian. Itu suku jam.",view:{quarters:1},prompt:"Lihat Tiga Suku Jam"},
  {title:"Tiga suku jam",copy:"Dari nombor 12 hingga nombor 9 mengikut arah jam, jarum minit melalui tiga bahagian. Itu tiga suku jam.",view:{quarters:3},prompt:"Pergi ke Cuba"}
@@ -47,6 +53,7 @@ export const JAM_BONUS_INTRO="Jom cuba lima soalan bonus tentang pergerakan jaru
 export const JAM_AUDIO_SCRIPTS=Object.freeze({
  opening:[JAM_GREETING,JAM_STORY,JAM_MISSION_PROMPT].join(" "),
  ...Object.fromEntries(JAM_EXPLORE.map((s,i)=>["teroka-"+i,s.copy])),
+ ...Object.fromEntries(JAM_FACE_BEATS.map(beat=>[beat.slot,beat.copy])),
  "teroka-mula":JAM_DEMO_INTRO,
  ...Object.fromEntries(JAM_TASKS.flatMap((s,i)=>[["cuba-"+i,s.prompt],["cuba-betul-"+i,s.feedback],["cuba-cuba-"+i,s.retry]])),
  ...Object.fromEntries(JAM_CARDS.flatMap((s,i)=>[["ingat-teka-"+i,s.front+" Sentuh kad untuk semak."],["ingat-"+i,s.term+". "+s.definition]])),
