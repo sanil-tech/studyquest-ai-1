@@ -1,0 +1,54 @@
+import React,{useState} from "react";
+import ShapeMark,{shapeToken} from "./BentukShapeMark";
+const names={kubus:"Blok dengan muka-muka persegi",kuboid:"Blok memanjang",kon:"Model dengan tapak bulat dan hujung tirus",silinder:"Model dengan dua hujung bulat dan rata",sfera:"Model bulat seperti bola","piramid-persegi":"Model dengan tapak persegi dan puncak runcing",bulatan:"Kad bulat", "segi-tiga":"Kad tiga sisi","segi-empat-sama":"Kad empat sisi sama panjang","segi-empat-tepat":"Kad memanjang empat sisi",dadu:"Dadu",tin:"Tin",bola:"Bola","kotak-kasut":"Kotak kasut",kapur:"Kapur","topi-pesta":"Topi pesta",manik:"Manik","kotak-pensel":"Kotak pensel"};
+const base=x=>x?.split("@")[0];
+const descriptor=x=>!x?"Ruang kosong":names[base(x)]??"Kepingan atau blok";
+const group="flex min-w-0 flex-wrap items-end justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 p-3";
+const placement={
+ "kepala":[1,0],"badan":[1,1],"layar":[1,0],"bumbung":[1,0],"tengah":[1,1],"atas":[1,0],"bawah":[1,1],"bawah-terbalik":[1,1],
+ "kaki-kiri":[0,2],"kaki-kanan":[2,2],"roda-kiri":[0,2],"roda-kanan":[2,2],"tingkap-kiri":[0,2],"tingkap-tengah":[1,2],"tingkap-kanan":[2,2],"tingkap":[1,1],
+ "kelopak-atas":[1,0],"kelopak-kanan":[2,1],"kelopak-bawah":[1,2],"kelopak-kiri":[0,1]
+};
+const afterLabels=(parts,after)=>parts.map((token,index)=><ShapeMark key={index} token={token} label={descriptor(token)} tone={index}/>);
+function Sequence({spec,placed}){
+ let k=0;const tokens=spec.tokens.map(x=>x??placed[k++]??null);
+ return <div className={group} aria-label="Barisan dari kiri ke kanan">{tokens.map((x,i)=><div className="flex w-[57px] shrink-0 flex-col items-center" key={i}>{spec.numbered&&<small className="font-semibold">{i+1}</small>}<ShapeMark label={descriptor(x)} token={x} tone={x?Object.keys(names).indexOf(base(x))%6:0} width={55}/></div>)}</div>;
+}
+function Trace({form,result,reveal}){
+ return <div className={group} aria-label="Surihan dari model ke atas kertas"><ShapeMark token={form} label={descriptor(form)}/><span aria-hidden="true">→</span><div className="rounded border border-slate-300 bg-white p-3"><ShapeMark token={reveal?result:null} label={reveal?descriptor(result):"Kertas untuk surihan"}/></div></div>;
+}
+function Composite({spec,placed,targetChoices,onPick}){
+ let fill=0;
+ const points=spec.parts.map((token,i)=>{
+  const tag=token?.split("@")[1]||"", clean=tag.replace("slot-","");
+  const [x,y]=placement[clean]||[i%3,Math.floor(i/3)];
+  const pending=tag.startsWith("slot-")||token===null;
+  return {token:pending&&placed[fill]?placed[fill++]:token,x,y};
+ });
+ if(!points.length)return null;
+ return <div className={group+" !items-center"} aria-label={"Pelan "+spec.name.replaceAll("-"," ")}>{points.map(({token,x,y},i)=><div key={i} style={{order:y*3+x}}><ShapeMark token={token} label={descriptor(token)} tone={i}/></div>)}</div>;
+}
+export default function BentukDiagram({spec,done=false,reviewed=false,placed=[],story=false}){
+ const [trace,setTrace]=useState(0);
+ if(!spec)return null;
+ const reveal=spec.showResult!=="on-feedback"||reviewed;
+ const s=spec.type;
+ if(s==="shape-grid")return <div className="space-y-2">{spec.rows.map((row,i)=><div key={i} className={group}>{row.map((t,j)=><ShapeMark key={j} token={t} label={spec.labels?.[j]??descriptor(t)} tone={j}/>)}</div>)}</div>;
+ if(s==="shape-sequence")return <Sequence spec={spec} placed={placed}/>;
+ if(s==="shape-pairs")return <div className={group}>{spec.pairs.map((pair,i)=><div key={i} className="flex items-center rounded-lg border bg-white p-1" aria-label={"Pasangan "+(i+1)}>{afterLabels(pair,reveal)}</div>)}</div>;
+ if(s==="shape-zones")return <div className={group}><ShapeMark token={spec.form+(spec.targets?.length===1?"@"+spec.targets[0]:"")} label={descriptor(spec.form)} width={150}/></div>;
+ if(s==="shape-trace")return <Trace {...spec} reveal={reveal&&(done||spec.stage!=="setup"||reviewed)}/>;
+ if(s==="shape-trace-gallery")return <div className="space-y-2"><Trace {...spec.examples[trace]} reveal/><button type="button" className="rounded-lg border border-emerald-600 px-4 py-2 font-bold" onClick={()=>setTrace((trace+1)%spec.examples.length)}>Lihat surihan lain ({trace+1}/{spec.examples.length})</button></div>;
+ if(s==="shape-composition")return <Composite spec={spec} placed={placed}/>;
+ return null;
+}
+const storyLabels=["dadu","tin","bola","topi-pesta","kuboid","piramid-persegi"];
+const flatStory=["bulatan","segi-tiga","segi-empat-sama","segi-empat-tepat"];
+export function BentukStory({completed=false,flat=false}){
+ const tokens=flat?flatStory:storyLabels;
+ return <figure aria-label={"Pondok Bentuk. "+(completed?"Semua bentuk telah disusun.":"Papan pameran masih kosong.")} className="m-0 overflow-hidden rounded-xl border border-emerald-200 bg-teal-50">
+ <svg viewBox="0 0 440 112" aria-hidden="true" className="w-full bg-teal-100"><path d="M0 101Q92 73 184 99t256-4v17H0z" fill="#90d6a1"/><path d="M0 87Q132 61 219 87t221-8v33H0z" fill="#b1e0b8"/><path d="M108 57l111-44 111 44z" fill="#c27648" stroke="#603b41" strokeWidth="3"/><path d="M124 57h190v47H124z" fill="#e5c186" stroke="#603b41" strokeWidth="3"/><path d="M166 64h104v39H166z" fill="#fdf4d9" stroke="#8f6150" strokeWidth="3"/><circle cx="385" cy="26" r="14" fill="#ffe087"/></svg>
+ <div className="flex justify-center gap-1 bg-amber-50 px-2 py-1">{tokens.map((t,i)=><ShapeMark key={t} token={completed?t:null} tone={i} width={44}/>)}</div>
+ {!completed&&<div className="flex justify-center gap-1 bg-emerald-50 px-2 py-1">{tokens.map((t,i)=><ShapeMark key={t} token={t} tone={i} width={36}/>)}</div>}
+ </figure>;
+}
