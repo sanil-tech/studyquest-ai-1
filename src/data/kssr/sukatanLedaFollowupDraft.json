@@ -337,6 +337,70 @@
     "soalan-4-betul": {
       "text": "Betul! Bilangan dan saiz klip sama.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0b6c06c9879969cd0ab107f9460b05de_speech_cba2c329.audio"
+    },
+    "soalan-5-stem": {
+      "text": "Kayu A tujuh kiub, B empat kiub, C enam kiub. Mana paling panjang? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/baeab0de87e3d174c9568afa37624a91_speech_cd9d4169.audio"
+    },
+    "soalan-5-pilihan-0": {
+      "text": "Kayu A.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/378c9d834bede96360a7e513f099d6d8_speech_ad1868e3.audio"
+    },
+    "soalan-5-pilihan-1": {
+      "text": "Kayu C.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/45a01618d9189517b1e49d6c747ad7e8_speech_22da86a7.audio"
+    },
+    "soalan-5-pilihan-2": {
+      "text": "Kayu B.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d89019814641aa33fed2521b4b8a458d_speech_b75b0ef5.audio"
+    },
+    "soalan-5-cuba": {
+      "text": "Bilang kiub pada setiap kayu. Semua kiub sama saiz.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/20d651db4fc1df97037e042cab785fc5_speech_97678179.audio"
+    },
+    "soalan-5-betul": {
+      "text": "Betul! Tujuh paling banyak dan semua kiub sama panjang.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/38d82ca924a5fbf5217a63df0bc379a3_speech_52f6e71a.audio"
+    },
+    "soalan-6-stem": {
+      "text": "Bolehkah terus banding lima klip kecil dengan empat klip besar? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2ddf437059fc176b5ec1c8c19bf17084_speech_f587ceee.audio"
+    },
+    "soalan-6-pilihan-0": {
+      "text": "Ya, lima lebih besar.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/08c87523c698326fe944464d41e1971d_speech_31ff3d56.audio"
+    },
+    "soalan-6-pilihan-1": {
+      "text": "Belum, ukur dengan klip sama saiz.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/59fb0e8dff61596b46d1dd3c863009ee_speech_fa8b5676.audio"
+    },
+    "soalan-6-pilihan-2": {
+      "text": "Ya, saiz tidak penting.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/285e9ba071c85570e72bbb7beb8d1fa6_speech_1c028225.audio"
+    },
+    "soalan-6-cuba": {
+      "text": "Lihat saiz klip. Adakah klip sama saiz?",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/62e7161aef887f9b1953460527fe4aad_speech_47e5cbeb.audio"
+    },
+    "soalan-6-betul": {
+      "text": "Betul! Saiz unit berbeza, jadi bilangan tak boleh terus dibanding.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b68d506538cefdb7ead7daa92f8d3534_speech_03e3884b.audio"
+    },
+    "soalan-7-stem": {
+      "text": "Ada ruang di antara klip. Apa kamu buat? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0fe4856ee2399b246634441a12b445e9_speech_602e761f.audio"
+    },
+    "soalan-7-pilihan-0": {
+      "text": "Tindih klip.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/16e8ba159ed7612b68b5c6892a98197c_speech_ede9c7f5.audio"
+    },
+    "soalan-7-pilihan-1": {
+      "text": "Tambah ruang.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1251f78f614db0a5738c883cdd3155a1_speech_c3db4fdb.audio"
+    },
+    "soalan-7-pilihan-2": {
+      "text": "Rapatkan klip.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d33eef86a7c1ee3bd5d9a4985ea3ed7a_speech_dcb0e2af.audio"
     }
   }
 }
