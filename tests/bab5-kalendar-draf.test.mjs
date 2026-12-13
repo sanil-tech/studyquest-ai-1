@@ -65,7 +65,11 @@ test("calendar draft includes all verified Base44 Leda assets, reusing exact tex
  const {scripts,clips}=content(KALENDAR_DRAFT);
  assert.deepEqual(Object.keys(clips).sort(),Object.keys(scripts).sort());
  assert.equal(Object.keys(clips).length,141);
- assert.equal(new Set(Object.values(clips)).size,99);
+ const e=JSON.parse(fs.readFileSync("docs/studyquest/bab5-leda/hari-minggu-bulan-take-masters.json","utf8"));
+ const selected=Object.values(e).flatMap(g=>g.parts.map(p=>p.slot));
+ assert.equal(selected.length,52);
+ assert.equal(new Set(selected.map(k=>clips[k])).size,52);
+ for(const g of Object.values(e))assert.deepEqual(g.parts.map(p=>clips[p.slot]),g.verified_slices.parts.map(p=>p.url));
  const captions=new Map();
  for(const [key,clip] of Object.entries(clips)){
   assert.match(clip,/^https:\/\/media\.base44\.com\/files\/public\//);

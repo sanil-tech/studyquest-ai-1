@@ -22,7 +22,36 @@
     "input": "Hari ini Isnin. Semalam hari apa? Sentuh satu jawapan.\n\nAhad.\n\nSelasa.\n\nSabtu.",
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/90c1bb321994b7534e0a8ef7a95d5706_speech_14ac3f3a.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "0acee22dec11039464e56ea082cc4b8d6666c6a5ab44ac396b9fa435ebda093a",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0046a979445a61168db9e2c5c2aeee05_studyquest-hari-minggu-bulan-take-soalan-1-part-0.wav",
+          "start": 0,
+          "end": 4.805,
+          "pcm_sha256": "409bc2f2ecb9ff51da2912d295d47e921a3d278ab9b6b270ba1bef53d2b41190"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3df5258eb6932dafc396301dde0be388_studyquest-hari-minggu-bulan-take-soalan-1-part-1.wav",
+          "start": 4.805,
+          "end": 6.235,
+          "pcm_sha256": "d9e59d45bf8b1747a61ab0823d9c51d17658fe898a69ff5d0d819b13e1f24d3b"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/81d69dd0c41063c141fe138c2fd8c91a_studyquest-hari-minggu-bulan-take-soalan-1-part-2.wav",
+          "start": 6.235,
+          "end": 7.645,
+          "pcm_sha256": "cda8e3dbc2d1be49ae0457fc7cc252536ac8abacda96aa7b3aeb9850bd99a36d"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/bb99c365fb7e56fc3a97804a5204d720_studyquest-hari-minggu-bulan-take-soalan-1-part-3.wav",
+          "start": 7.645,
+          "end": 8.88,
+          "pcm_sha256": "3dc56bcd03a114e0494dcbed45f863ab56072f0e1945040ae4cf8f7f8aeaf012"
+        }
+      ]
+    }
   },
   "soalan-0": {
     "prefix": "soalan-0",
@@ -47,7 +76,36 @@
     "input": "Berapa hari dalam satu minggu? Sentuh satu jawapan.\n\nEnam.\n\nTujuh.\n\nLapan.",
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b1bc7fdcfb7afac385e6264184390a9b_speech_517e96e3.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "a3d8e9cd2f5d89da4e1d06452792d968aa3c545fa5fcfdbae71f6445421b90c9",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/35cb6eb9be204661face028a36067b12_studyquest-hari-minggu-bulan-take-soalan-0-part-0.wav",
+          "start": 0,
+          "end": 4.19,
+          "pcm_sha256": "ffaf1a95e8689ef6f8c971ff488c64d7ca558786411a17e5c0ecce92b9f9b80d"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/18a183e456df88a59ac82cdf9e399dac_studyquest-hari-minggu-bulan-take-soalan-0-part-1.wav",
+          "start": 4.19,
+          "end": 5.35,
+          "pcm_sha256": "fbf536538477e845275511cbde462b54ff94cb700f5822fbf15ed8aefbe39f41"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/be6c29699a559517ed833535cc5a1436_studyquest-hari-minggu-bulan-take-soalan-0-part-2.wav",
+          "start": 5.35,
+          "end": 6.59,
+          "pcm_sha256": "889edd34bf4e0597ea45dda9b4f9580b7d47d05f1bd3e7ff5c68edaea524c4db"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5605538dee58e4d0863ef5594e138481_studyquest-hari-minggu-bulan-take-soalan-0-part-3.wav",
+          "start": 6.59,
+          "end": 7.64,
+          "pcm_sha256": "c82eb98be98aff8361c2724b0373971eba49cf67be88ff69b0778b3056f04777"
+        }
+      ]
+    }
   },
   "soalan-2": {
     "prefix": "soalan-2",
@@ -72,7 +130,36 @@
     "input": "Hari manakah di antara Rabu dengan Jumaat? Sentuh satu jawapan.\n\nSabtu.\n\nSelasa.\n\nKhamis.",
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2857c158bd0c977aa24acce23f184580_speech_75528234.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "dd32472c2f4f6e01483e267246fcc7183233d6593c255f24df009b557651af9d",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4637e6359f9e0b7e1efbf2a4cabfb9aa_studyquest-hari-minggu-bulan-take-soalan-2-part-0.wav",
+          "start": 0,
+          "end": 5.1,
+          "pcm_sha256": "4685057d0f6f4572cb26ad586fcf5a24f4756d9fa21867e9fd4e6af2b00bc035"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d86d52955e6afd6c7358fae13bddd592_studyquest-hari-minggu-bulan-take-soalan-2-part-1.wav",
+          "start": 5.1,
+          "end": 6.395,
+          "pcm_sha256": "4c49174388fb35fc424fffdece986c7552e167d5c7d95c4b28e1f6492e88d422"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/35387ead8c5360423d032822405a5151_studyquest-hari-minggu-bulan-take-soalan-2-part-2.wav",
+          "start": 6.395,
+          "end": 7.87,
+          "pcm_sha256": "985022c59c7b45eee73b50622a7e7faa6b3859f26821cb0e801d803e0946569a"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4385f49f5e694a505277b1ba3c3ac3fc_studyquest-hari-minggu-bulan-take-soalan-2-part-3.wav",
+          "start": 7.87,
+          "end": 9.04,
+          "pcm_sha256": "836fb1ca65faa675210fe825cd2a091fc80c941d11bcf85cb921914839cbb8fa"
+        }
+      ]
+    }
   },
   "soalan-3": {
     "prefix": "soalan-3",
@@ -97,7 +184,36 @@
     "input": "Berapakah bilangan bulan dalam satu tahun? Sentuh satu jawapan.\n\nTujuh.\n\nDua belas.\n\nSepuluh.",
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b230faeae3d5fb3c4c57742830296df7_speech_5f6a580b.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "f7c49bdbd596c4b886a51ef3033287032eb673adcda11c4cbe36ee3ca66dd5e5",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/49392cbe8067d89f8aacbbc51c292732_studyquest-hari-minggu-bulan-take-soalan-3-part-0.wav",
+          "start": 0,
+          "end": 4.85,
+          "pcm_sha256": "2006d4eead81098344dbc8379d225511375f687e38fed13cdc0333ef954aa05e"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/be7f717e3cc4e5b78e3efab1aa153602_studyquest-hari-minggu-bulan-take-soalan-3-part-1.wav",
+          "start": 4.85,
+          "end": 6.235,
+          "pcm_sha256": "274bac23d9c34383bfa8b52797e3903808c7af604ea7e8cd204493bb347d02d0"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a0ef88dca9d95f1b993d0dc61c034707_studyquest-hari-minggu-bulan-take-soalan-3-part-2.wav",
+          "start": 6.235,
+          "end": 7.82,
+          "pcm_sha256": "bad8be6a145ca1ecf45ae467ca12cb07be340ceb635df63ab667454fa40a346f"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/76b5c40c6045e8af508e907f910fad58_studyquest-hari-minggu-bulan-take-soalan-3-part-3.wav",
+          "start": 7.82,
+          "end": 8.96,
+          "pcm_sha256": "cfdcdf110d00edd1d6fc1632dc597903ebfdeeacf102611ff2267083afdd7e63"
+        }
+      ]
+    }
   },
   "soalan-4": {
     "prefix": "soalan-4",
@@ -122,7 +238,36 @@
     "input": "Apakah bulan sebelum Ogos? Sentuh satu jawapan.\n\nJun.\n\nOktober.\n\nJulai.",
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/482840e3203db3f69b3d308b1f48725b_speech_4e3dd6a2.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "3477a7ed26bc407308c6e866e46040242f21ce906a0a76d7e8d012a209131e76",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5c7e91e7a9df256683abf92ab49ba00f_studyquest-hari-minggu-bulan-take-soalan-4-part-0.wav",
+          "start": 0,
+          "end": 4.335,
+          "pcm_sha256": "bcf333a6cf42f464d4855035577b66eaf4727e31c5e8ab4628eeccb090485ba3"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/bcf8b0a5aa366be4acbe02a878ca0273_studyquest-hari-minggu-bulan-take-soalan-4-part-1.wav",
+          "start": 4.335,
+          "end": 5.755,
+          "pcm_sha256": "d63293e3b13faa7474d04895088cc7c9244d84d8fbfb606acd98007693f0156c"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/45261ac63831cd787c773e31aa2d2073_studyquest-hari-minggu-bulan-take-soalan-4-part-2.wav",
+          "start": 5.755,
+          "end": 7.19,
+          "pcm_sha256": "bcee0884f5ae4c34ef40fdca39586361898e01cbc487682cbbc0cfa0ba853b51"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d4aa0830512fb51b8f3193a092a6f00e_studyquest-hari-minggu-bulan-take-soalan-4-part-3.wav",
+          "start": 7.19,
+          "end": 8.32,
+          "pcm_sha256": "d66dd88005dbb100b1a9676b4dff2c71125b3d67bec1c630469fcb6c41549328"
+        }
+      ]
+    }
   },
   "soalan-5": {
     "prefix": "soalan-5",
@@ -147,7 +292,36 @@
     "input": "Hari ini Rabu. Lusa hari apa? Sentuh satu jawapan.\n\nSabtu.\n\nJumaat.\n\nKhamis.",
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8433089e4977404f153a27ebcbf9f6d4_speech_a8dad7e5.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "5056f6543fc22db54128a56a6b997686663820b0a2ae007027509ff5455ba967",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9e9925bdb73d40f44a2893cce2dc9c35_studyquest-hari-minggu-bulan-take-soalan-5-part-0.wav",
+          "start": 0,
+          "end": 4.755,
+          "pcm_sha256": "67b51c1aceeabe4ce9f0bf0ad20186244bdfe6307886cf13a3d370533fd5abcc"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e6c03c93e8458baedf5e6506e027bcdd_studyquest-hari-minggu-bulan-take-soalan-5-part-1.wav",
+          "start": 4.755,
+          "end": 6.26,
+          "pcm_sha256": "09d23a5d37d1a0f43c5f1680d9416d8d9335fd721b7d66679b01c543972d790c"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a6e929686a3e9fa07454748e30928c7d_studyquest-hari-minggu-bulan-take-soalan-5-part-2.wav",
+          "start": 6.26,
+          "end": 7.76,
+          "pcm_sha256": "8b163047aaabe31551136b5739996a5f318af333e9bdd64c7fba3ce629957f92"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/78b2cae66ab7d283e0ce863c3487d014_studyquest-hari-minggu-bulan-take-soalan-5-part-3.wav",
+          "start": 7.76,
+          "end": 9.24,
+          "pcm_sha256": "faba6dcda3654fb499b8015ebd17aaab1d15c664067e420d1b73e022f47a027a"
+        }
+      ]
+    }
   },
   "soalan-6": {
     "prefix": "soalan-6",
@@ -172,7 +346,36 @@
     "input": "Hari ini Ahad. Esok hari apa? Sentuh satu jawapan.\n\nIsnin.\n\nSabtu.\n\nRabu.",
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8854838de2bd7b7f6c99ba2998745233_speech_4ebc27a4.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "cbf525a9871bf493641070067e21b90e1d9b1927ce3e9655251d76ef48427435",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4cc6882bebb2f368e2cd7dea68312967_studyquest-hari-minggu-bulan-take-soalan-6-part-0.wav",
+          "start": 0,
+          "end": 4.685,
+          "pcm_sha256": "25acda85690687ff7a2918d6f7cbacd3cc9d63d7c3098f13e256312b5f43e7ba"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/03c08a2fa1897eb1bf277c4ab485dae3_studyquest-hari-minggu-bulan-take-soalan-6-part-1.wav",
+          "start": 4.685,
+          "end": 5.855,
+          "pcm_sha256": "c4071dd77055ba17a872567e3ac3f9cb4dfad9b1256d3073433c8a691e5e338b"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/93ed8e40db5592ff8f9b0b78872b065b_studyquest-hari-minggu-bulan-take-soalan-6-part-2.wav",
+          "start": 5.855,
+          "end": 7.09,
+          "pcm_sha256": "7fa62a4faace831a840378d48cd2836009b3cc255beb7f1a6b33feaf92100802"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/25e220cf9c94c843e2dee46d90326f08_studyquest-hari-minggu-bulan-take-soalan-6-part-3.wav",
+          "start": 7.09,
+          "end": 8.08,
+          "pcm_sha256": "c6d80804e344783bfa6272190d85a2a78886d30117d0b9367ec2836d9478c036"
+        }
+      ]
+    }
   },
   "soalan-7": {
     "prefix": "soalan-7",
@@ -197,7 +400,36 @@
     "input": "Bulan ketiga namanya apa? Sentuh satu jawapan.\n\nApril.\n\nFebruari.\n\nMac.",
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/897ed3fbb3ff790c9bcf1289e570a915_speech_8a0a5151.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "3e25925bf8ae33b9dc2331ce3d51e11428f11cb8de2a725cf408c5f5fc0b7251",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ec8b1b3634b5d51d6d066174a5241963_studyquest-hari-minggu-bulan-take-soalan-7-part-0.wav",
+          "start": 0,
+          "end": 5.165,
+          "pcm_sha256": "fbcd816b19cf86e2e43557a12f6ea498b5e02f589a00b99f7a78d73df66fd81f"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9709834b9faca9e3b74a8c9dfb873f61_studyquest-hari-minggu-bulan-take-soalan-7-part-1.wav",
+          "start": 5.165,
+          "end": 6.975,
+          "pcm_sha256": "a4fb05b800d0adb66d466d43a5bfcf25ca0e1d0e501f355debda0965b097814f"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/55bec106237a765a3408e0a6044ffced_studyquest-hari-minggu-bulan-take-soalan-7-part-2.wav",
+          "start": 6.975,
+          "end": 8.93,
+          "pcm_sha256": "89dc5fd7903a09b4222435cd2f39afa86af11435fa37f0f7198003e357fc0304"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8ec9df87749c53504794f67498088ad0_studyquest-hari-minggu-bulan-take-soalan-7-part-3.wav",
+          "start": 8.93,
+          "end": 10.32,
+          "pcm_sha256": "a645800b01a5a715548c46766d6cbe58a3575f7ef42a10b4e10f13c5fb67f391"
+        }
+      ]
+    }
   },
   "soalan-8": {
     "prefix": "soalan-8",
@@ -222,7 +454,36 @@
     "input": "Apakah bulan selepas Disember? Sentuh satu jawapan.\n\nJanuari.\n\nFebruari.\n\nNovember.",
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e4cc1f974ce1edc16e221d6c555d7255_speech_fd618f91.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "65d99eed13b732bbec7ed9c21b7ccba17ad875256d9ae7ae4253f9b8a80ffaca",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/88e973299888e433f8ef2ea1f6bbeda3_studyquest-hari-minggu-bulan-take-soalan-8-part-0.wav",
+          "start": 0,
+          "end": 4.245,
+          "pcm_sha256": "dc49042656a0d0e072a3d72ffbefbd18f57933593ba747c47eeec8622fd81ce3"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d7f939e9f22c4798b9514368b186dea5_studyquest-hari-minggu-bulan-take-soalan-8-part-1.wav",
+          "start": 4.245,
+          "end": 5.62,
+          "pcm_sha256": "6bb734607747a6e7de7668fedafad9212be883ba844a2c554b2ca7792a18c1ce"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/656bdd6989620c759dfdb66b6b3b9a00_studyquest-hari-minggu-bulan-take-soalan-8-part-2.wav",
+          "start": 5.62,
+          "end": 7.065,
+          "pcm_sha256": "42b2782978b6705e32af9ad9e349c487612eaae85091ba19ebdc7f896f7f0c12"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9be4e77683979b0528dc4d8e5df679c6_studyquest-hari-minggu-bulan-take-soalan-8-part-3.wav",
+          "start": 7.065,
+          "end": 8.36,
+          "pcm_sha256": "75ef46341b791cc8be73de94945870e3c9587e09d7f9bae2489d234ab0559883"
+        }
+      ]
+    }
   },
   "cuba-0": {
     "prefix": "cuba-0",
@@ -247,7 +508,36 @@
     "input": "Sentuh hari selepas Ahad. Sentuh satu jawapan.\n\nIsnin.\n\nSabtu.\n\nSelasa.",
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6c3ec1e52897f99f3b953b675e879f05_speech_fb766a1c.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "cef18b0a26f688ab5c80646f3aba0f9d9dd36a94d7d42500aed37aea5a33d792",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/74fdf38226bf6fd6f4ef7ce29b0903ee_studyquest-hari-minggu-bulan-take-cuba-0-part-0.wav",
+          "start": 0,
+          "end": 3.905,
+          "pcm_sha256": "72e6bcdb68c11ec2f40f49cc41128a68fcd7803e5b093b0fb76eab24acb1c8ff"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3d2dcef8ec24d92757f54bcb098ea2f2_studyquest-hari-minggu-bulan-take-cuba-0-part-1.wav",
+          "start": 3.905,
+          "end": 5.47,
+          "pcm_sha256": "1d286be521bb61ab8a260d517c42c582e2b1ebc31a02a3419cd8d8b1e8d1ac57"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4d60ed1f3144b397ac74e31a25f61b86_studyquest-hari-minggu-bulan-take-cuba-0-part-2.wav",
+          "start": 5.47,
+          "end": 7.2,
+          "pcm_sha256": "ae6a1b910686e7c105ec1359b0c95606627050bf46d9b4df19d65f9f38387967"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4b6fe860359310d82fea512130e06ed1_studyquest-hari-minggu-bulan-take-cuba-0-part-3.wav",
+          "start": 7.2,
+          "end": 8.52,
+          "pcm_sha256": "6e2497b64e85745c6b4c1a48a74503a1424185ad17611a476bd7848cf21aecf7"
+        }
+      ]
+    }
   },
   "soalan-9": {
     "prefix": "soalan-9",
@@ -272,7 +562,36 @@
     "input": "Lihat jadual. Bilakah kita tanam benih? Isnin: Baca buku. Selasa: Lukis. Rabu: Tanam benih. Sentuh satu jawapan.\n\nSelasa.\n\nRabu.\n\nIsnin.",
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3da171729d188e61e8ff6dae5db2870a_speech_e92b71c7.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "65bbdbcdc4d5ce8cc7d1ee0bf618c8c3790e9c18e2bd30fbcff99b170490def3",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/47666bc52e2127834fa9de1519f38e4c_studyquest-hari-minggu-bulan-take-soalan-9-part-0.wav",
+          "start": 0,
+          "end": 10.94,
+          "pcm_sha256": "b30defb6cc90eefcff9fbe1d0f606fe4de133ca55f228dd8f556cda700f92043"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/93f13158aabe5bd16888bb25f47c4028_studyquest-hari-minggu-bulan-take-soalan-9-part-1.wav",
+          "start": 10.94,
+          "end": 12.08,
+          "pcm_sha256": "4954c81a6a00861f230eedcbb75d9b4a80d54b364a4f3e1448179931d58fc97f"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/be183fb541f5eef23bf0a3159a052ec4_studyquest-hari-minggu-bulan-take-soalan-9-part-2.wav",
+          "start": 12.08,
+          "end": 13.025,
+          "pcm_sha256": "06ca669853a4e618d0c7e2fd4a2c466e7133e5702fc1cb38dc9d2a28c4610a45"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/983a436fb0e8dc068ec298ceb05347ba_studyquest-hari-minggu-bulan-take-soalan-9-part-3.wav",
+          "start": 13.025,
+          "end": 14.12,
+          "pcm_sha256": "617de0a99e938f9e529c982c7ecfb76ae68349f15531af59eeac147e307a5676"
+        }
+      ]
+    }
   },
   "cuba-2": {
     "prefix": "cuba-2",
@@ -297,7 +616,36 @@
     "input": "Sentuh bulan selepas Ogos. Sentuh satu jawapan.\n\nOktober.\n\nSeptember.\n\nJulai.",
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/99fa8a2d0ec16aff0012201666b5ebc7_speech_308f2ab7.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "f0f67b4399050e66cf373bbe3b8e13b7fd51c21e342f6be4e38c070cd4fdd70a",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/92b0e96d7bf70487442cd5116aa8243b_studyquest-hari-minggu-bulan-take-cuba-2-part-0.wav",
+          "start": 0,
+          "end": 4.415,
+          "pcm_sha256": "55f1109d7f257dad7e43fc8a2030769e5ecf18ffd964107190bf3e103af6ee53"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d3081301da5f0d126709d7fe2f5ebe3d_studyquest-hari-minggu-bulan-take-cuba-2-part-1.wav",
+          "start": 4.415,
+          "end": 6.555,
+          "pcm_sha256": "e6465a0c70bb97da971f6ed22e0b28be6164051787f9ea8cb8aaf66b64b0aa2f"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9872d3b696d8479f39eb3fe2b4aec13e_studyquest-hari-minggu-bulan-take-cuba-2-part-2.wav",
+          "start": 6.555,
+          "end": 8.65,
+          "pcm_sha256": "abe9c755b13b66004b918712ecabd1e6ddfb53d99978334d300fb55f522c37fe"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f472d40d72862e03fc5f983e8a5c5aba_studyquest-hari-minggu-bulan-take-cuba-2-part-3.wav",
+          "start": 8.65,
+          "end": 10.16,
+          "pcm_sha256": "400f50e309adb698639b09a2e07bf4281ed921db7e54efc5480e239f43bb6d38"
+        }
+      ]
+    }
   },
   "cuba-3": {
     "prefix": "cuba-3",
@@ -322,6 +670,35 @@
     "input": "Lihat jadual. Hari apa kita melukis? Isnin: Baca buku. Selasa: Lukis. Rabu: Tanam benih. Sentuh satu jawapan.\n\nRabu.\n\nIsnin.\n\nSelasa.",
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/23711ca61fed56f84d18f22e9892989e_speech_10aa4b46.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "29f5aed6aa687837efc6796240172a7b62af4d164acb882adf2954eaad679b3c",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/098e5914e87d99bc7c2ed613791c245a_studyquest-hari-minggu-bulan-take-cuba-3-part-0.wav",
+          "start": 0,
+          "end": 12.21,
+          "pcm_sha256": "ea6094238876ffd65d1775ce90ac519ebb2f7a65f13c301636f673bb1a74c40f"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/851379af6e62df7d0a93b4fd3efffafe_studyquest-hari-minggu-bulan-take-cuba-3-part-1.wav",
+          "start": 12.21,
+          "end": 13.46,
+          "pcm_sha256": "c4310efbd15f5fbee043a2919414204bbfa46c79e27d64d12542b26e83796bb7"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b9de6fd7e1cf17618034b8e82952100f_studyquest-hari-minggu-bulan-take-cuba-3-part-2.wav",
+          "start": 13.46,
+          "end": 14.8,
+          "pcm_sha256": "98fe83b00d18b8d201fc1dc05015a2437b5a7a5c0683f36ce2a424490a5020cf"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1fd23788beec55ed3b4d329a5d72dee2_studyquest-hari-minggu-bulan-take-cuba-3-part-3.wav",
+          "start": 14.8,
+          "end": 16.08,
+          "pcm_sha256": "e64c594ea74c815ffe70f6f74b6c9a66cd9d5ffd2767f9d93cc088c42963acdc"
+        }
+      ]
+    }
   }
 }

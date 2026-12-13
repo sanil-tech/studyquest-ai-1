@@ -193,5 +193,70 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d322f84d6aaee78c87461f13ba19a456_speech_c1b965c3.audio",
     "model": "gemini_2_5_flash_tts",
     "voice": "Leda"
+  },
+  "cuba-cuba-0": {
+    "prefix": "cuba-cuba-0",
+    "parts": [
+      {
+        "slot": "cuba-cuba-0",
+        "text": "Cuba lagi. Lihat jarum panjang dahulu, kemudian jarum pendek."
+      }
+    ],
+    "input": "Cuba lagi. Lihat jarum panjang dahulu, kemudian jarum pendek.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2e403a6611c8888726cac80da2eb7195_speech_59cd0899.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "cuba-betul-1": {
+    "prefix": "cuba-betul-1",
+    "parts": [
+      {
+        "slot": "cuba-betul-1",
+        "text": "Bagus! Jam menunjukkan pukul sembilan setengah dan gambar menunjukkan malam. Tekan Cuba seterusnya."
+      }
+    ],
+    "input": "Bagus! Jam menunjukkan pukul sembilan setengah dan gambar menunjukkan malam. Tekan Cuba seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f20c96a0bf6cb60fab95ef34fc17adb2_speech_4f824b61.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "cuba-cuba-1": {
+    "prefix": "cuba-cuba-1",
+    "parts": [
+      {
+        "slot": "cuba-cuba-1",
+        "text": "Cuba lagi. Lihat jam. Kemudian lihat bulan di luar tingkap."
+      }
+    ],
+    "input": "Cuba lagi. Lihat jam. Kemudian lihat bulan di luar tingkap.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e1deb5c15c06c8c84c0ba30ae79cf2b7_speech_94634ef3.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "cuba-betul-2": {
+    "prefix": "cuba-betul-2",
+    "parts": [
+      {
+        "slot": "cuba-betul-2",
+        "text": "Bagus! Lusa ialah Ahad. Selepas Jumaat ialah Sabtu, kemudian Ahad. Tekan Cuba seterusnya."
+      }
+    ],
+    "input": "Bagus! Lusa ialah Ahad. Selepas Jumaat ialah Sabtu, kemudian Ahad. Tekan Cuba seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/794373ebea287d5c1f389dae86ee7296_speech_7e25eb6c.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "cuba-cuba-2": {
+    "prefix": "cuba-cuba-2",
+    "parts": [
+      {
+        "slot": "cuba-cuba-2",
+        "text": "Cuba lagi. Gerak dua petak dari Jumaat."
+      }
+    ],
+    "input": "Cuba lagi. Gerak dua petak dari Jumaat.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/afe42667101c4c04596443cc3136f428_speech_d2eca151.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
   }
 }
