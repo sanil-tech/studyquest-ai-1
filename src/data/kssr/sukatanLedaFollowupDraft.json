@@ -22,6 +22,14 @@
     }
   },
   "ukur-panjang": {
+    "opening": {
+      "text": "Hai, apa khabar? Dah sedia untuk mulakan pengembaraan hari ini? Adam membawa dua jalur kad untuk membuat jambatan mainan. Aina membawa klip kertas. Ukur dua jalur. Cari jalur yang lebih panjang. Tekan Mulakan Pengembaraan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/573454dd6b38b1d06015b59edfb19d43_speech_20c5a286.audio"
+    },
+    "closing": {
+      "text": "Syabas! Jalur biru sudah menjadi jambatan mainan. Terima kasih kerana membantu Suku!",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/85e67591847d7b3f0df40df4a2809b7d_speech_4f2f7c33.audio"
+    },
     "bonus-intro": {
       "text": "Nak cuba lagi? Jom jawab lima soalan bonus.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5ec706805ce2d7869cf6f5986daf8fef_speech_f7786c9b.audio"
@@ -29,6 +37,178 @@
     "bonus-done": {
       "text": "Syabas! Semua soalan bonus selesai.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ebe0ed161c43e0a77e52f81cec1acfab_speech_b9dff582.audio"
+    },
+    "teroka-0": {
+      "text": "Suku letak klip pertama tepat di hujung kiri. Semua klip sama saiz. Susun rapat dan jangan tindih. Tekan Lihat contoh seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d3da64a3dec496617e3446acb65a5165_speech_08f1614c.audio"
+    },
+    "teroka-1": {
+      "text": "Kuning empat klip. Biru lima klip. Jalur biru lebih panjang. Tekan Lihat contoh seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8a54982febc0875e5eec9df8250209dc_speech_80ed48b0.audio"
+    },
+    "teroka-2": {
+      "text": "Ini tiga cara mengukur: jengkal, langkah dan depa. Lihat cara Suku mengukur. Jengkal dari ibu jari ke jari kelingking. Langkah dari satu pijakan ke pijakan seterusnya. Depa dari hujung jari ke hujung jari dengan tangan lurus ke sisi. Tekan Lihat contoh seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2504493bac81639f3878c887c757db92_speech_90d995c3.audio"
+    },
+    "teroka-3": {
+      "text": "Mejanya sama. Jengkal kecil perlu lebih banyak. Jengkal besar perlu lebih sedikit. Tekan Pergi ke Cuba.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/656a367ef9d9b61bc4d2ca64bd39c72d_speech_b5561e65.audio"
+    },
+    "cuba-0-0": {
+      "text": "Sentuh tempat untuk klip pertama.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6c1a960bdb6825cbc6c66c184521d7ea_speech_08b9ac00.audio"
+    },
+    "cuba-0-0-pilihan-0": {
+      "text": "Tempat satu.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/af15290d4d51e3c5c04c11bb2aca1f5a_speech_6475299a.audio"
+    },
+    "cuba-0-0-pilihan-1": {
+      "text": "Tempat dua.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9dd3af631ea983cabbf5aa41324280d5_speech_854964f9.audio"
+    },
+    "cuba-0-0-pilihan-2": {
+      "text": "Tempat tiga.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/36dfb954fe4b0186d5c64515b21f6634_speech_dbaad937.audio"
+    },
+    "cuba-0-0-pilihan-3": {
+      "text": "Tempat empat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ba429809280f40356f76a0db0f30fd57_speech_7cdd4012.audio"
+    },
+    "cuba-0-1": {
+      "text": "Sentuh tempat klip yang seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/dee57bfa33bfabe142cd44a35d0dd72d_speech_75d97a09.audio"
+    },
+    "cuba-0-1-pilihan-0": {
+      "text": "Tempat satu.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/af15290d4d51e3c5c04c11bb2aca1f5a_speech_6475299a.audio"
+    },
+    "cuba-0-1-pilihan-1": {
+      "text": "Tempat dua.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9dd3af631ea983cabbf5aa41324280d5_speech_854964f9.audio"
+    },
+    "cuba-0-1-pilihan-2": {
+      "text": "Tempat tiga.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/36dfb954fe4b0186d5c64515b21f6634_speech_dbaad937.audio"
+    },
+    "cuba-0-1-pilihan-3": {
+      "text": "Tempat empat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ba429809280f40356f76a0db0f30fd57_speech_7cdd4012.audio"
+    },
+    "cuba-0-2": {
+      "text": "Sentuh tempat klip yang seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/dee57bfa33bfabe142cd44a35d0dd72d_speech_75d97a09.audio"
+    },
+    "cuba-0-2-pilihan-0": {
+      "text": "Tempat satu.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/af15290d4d51e3c5c04c11bb2aca1f5a_speech_6475299a.audio"
+    },
+    "cuba-0-2-pilihan-1": {
+      "text": "Tempat dua.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9dd3af631ea983cabbf5aa41324280d5_speech_854964f9.audio"
+    },
+    "cuba-0-2-pilihan-2": {
+      "text": "Tempat tiga.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/36dfb954fe4b0186d5c64515b21f6634_speech_dbaad937.audio"
+    },
+    "cuba-0-2-pilihan-3": {
+      "text": "Tempat empat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ba429809280f40356f76a0db0f30fd57_speech_7cdd4012.audio"
+    },
+    "cuba-0-3": {
+      "text": "Sentuh tempat klip yang seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/dee57bfa33bfabe142cd44a35d0dd72d_speech_75d97a09.audio"
+    },
+    "cuba-0-3-pilihan-0": {
+      "text": "Tempat satu.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/af15290d4d51e3c5c04c11bb2aca1f5a_speech_6475299a.audio"
+    },
+    "cuba-0-3-pilihan-1": {
+      "text": "Tempat dua.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9dd3af631ea983cabbf5aa41324280d5_speech_854964f9.audio"
+    },
+    "cuba-0-3-pilihan-2": {
+      "text": "Tempat tiga.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/36dfb954fe4b0186d5c64515b21f6634_speech_dbaad937.audio"
+    },
+    "cuba-0-3-pilihan-3": {
+      "text": "Tempat empat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ba429809280f40356f76a0db0f30fd57_speech_7cdd4012.audio"
+    },
+    "cuba-0-cuba": {
+      "text": "Mula di hujung kiri. Isi tempat kosong yang paling dekat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/448e88dbf9534d8812476040190019ed_speech_6942b7a9.audio"
+    },
+    "cuba-0-betul": {
+      "text": "Empat klip memenuhi jalur dari hujung ke hujung. Tekan Cuba seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5eaa971228ad88b78e2bc0687289f4dd_speech_52660cf2.audio"
+    },
+    "cuba-1-0": {
+      "text": "Sentuh jalur ungu untuk ukur.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5fe59cb052ed9e2571b18b5da82cb3a7_speech_9ffa3cf1.audio"
+    },
+    "cuba-1-0-pilihan-0": {
+      "text": "Ukur jalur ungu.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/84463146e27546cb39fb01b759c017d5_speech_4740bd7f.audio"
+    },
+    "cuba-1-0-pilihan-1": {
+      "text": "Ukur jalur hijau.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5234d8be77d061a8d9fdb9ab56ab0f16_speech_4349c4a2.audio"
+    },
+    "cuba-1-1": {
+      "text": "Sekarang, sentuh jalur hijau.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4f18b68cdca33c3712800f6160f401ce_speech_9c6cab9c.audio"
+    },
+    "cuba-1-1-pilihan-0": {
+      "text": "Ukur jalur ungu.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/84463146e27546cb39fb01b759c017d5_speech_4740bd7f.audio"
+    },
+    "cuba-1-1-pilihan-1": {
+      "text": "Ukur jalur hijau.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5234d8be77d061a8d9fdb9ab56ab0f16_speech_4349c4a2.audio"
+    },
+    "cuba-1-2": {
+      "text": "Sentuh jalur yang lebih panjang.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a514b2a803bb939c538fa7cd974c65f7_speech_830af1c0.audio"
+    },
+    "cuba-1-2-pilihan-0": {
+      "text": "Jalur hijau.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/025293dafabfdc7159c1d38d3463cb76_speech_15266c4a.audio"
+    },
+    "cuba-1-2-pilihan-1": {
+      "text": "Jalur ungu.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/bf2e83f3cff6260cca9183c49feb34c0_speech_b3ba217c.audio"
+    },
+    "cuba-1-cuba": {
+      "text": "Kira klip bagi setiap jalur.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6f245bd59674b43b2004be689a752cbc_speech_9f864c8e.audio"
+    },
+    "cuba-1-betul": {
+      "text": "Enam klip lebih daripada empat klip. Jalur hijau lebih panjang. Tekan Pergi ke Ingat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/176c11f63ec82f598a8651791a7e0532_speech_59795998.audio"
+    },
+    "ingat-0-teka": {
+      "text": "Di mana letak klip pertama? Sentuh kad untuk semak.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e6101c9c18a56c095bb369d68a1040d9_speech_1c59bae5.audio"
+    },
+    "ingat-0-jawapan": {
+      "text": "Tepat pada pangkal objek. Tekan Kad seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/026c54dd8e75a4bb6cd1947d352b4572_speech_c97351b8.audio"
+    },
+    "ingat-1-teka": {
+      "text": "Bagaimana susun klip? Sentuh kad untuk semak.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6fe4b5d0f50e5ab58658739cf6f5f46a_speech_3d3a178a.audio"
+    },
+    "ingat-1-jawapan": {
+      "text": "Rapat tanpa ruang dan tanpa tindih. Tekan Kad seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4a005e7e2bc6cab555fc3eb6fe5937b5_speech_e2d426d0.audio"
+    },
+    "soalan-1-pilihan-1": {
+      "text": "Sama panjang.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5c0ad2eadac89881c0d0a53f76781690_speech_9392f945.audio"
+    },
+    "soalan-4-pilihan-2": {
+      "text": "Sama panjang.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5c0ad2eadac89881c0d0a53f76781690_speech_9392f945.audio"
     }
   }
 }
