@@ -31,7 +31,13 @@ test("Latihan set jam dan lengkapkan tulisan, empat kad, lima teras dan lima bon
   for(let j=0;j<q.options.length;j++)assert.ok(READ_SCRIPTS["soalan-"+i+"-pilihan-"+j]);
  }
  assert.deepEqual(Object.keys(READ_CLIPS).sort(),Object.keys(READ_SCRIPTS).sort());
- assert.equal(new Set(Object.values(READ_CLIPS)).size,new Set(Object.values(READ_SCRIPTS)).size);
+ // Grouped stems/options are independently cut from their own question or task, not cached across questions.
+ const grouped=Object.keys(READ_SCRIPTS).filter(k=>/^soalan-\d+-(stem|pilihan-\d+)$|^cuba-\d+-\d+(-pilihan-\d+)?$/.test(k));
+ assert.equal(grouped.length,72);
+ assert.equal(new Set(grouped.map(k=>READ_CLIPS[k])).size,grouped.length);
+ const solo=Object.keys(READ_SCRIPTS).filter(k=>!grouped.includes(k));
+ assert.equal(new Set(solo.map(k=>READ_CLIPS[k])).size,new Set(solo.map(k=>READ_SCRIPTS[k])).size);
+ for(const url of Object.values(READ_CLIPS))assert.match(url,/^https:\/\/media\.base44\.com\/files\/public\/[^/]+\/[^/]+\.(wav|audio)$/);
 });
 
 test("Skrip audio membezakan cara sebut daripada cara tulis dan meliputi tindakan murid",()=>{
