@@ -10,7 +10,7 @@ test('kontrak rajah meliputi semua 200 demo, latihan, kad dan soalan', () => {
   const types = ['shape-grid','shape-sequence','shape-trace','shape-trace-gallery','shape-zones','shape-choice-bank','shape-composition','shape-pairs'];
   let count = 0;
   for (const lesson of draft) {
-    for (const section of ['teroka','cuba','core','bonus']) {
+    for (const section of ['teroka','cuba','ingat','core','bonus']) {
       const group = catalog[lesson.id][section];
       assert.equal(group.length, lesson[section].length);
       for (const entry of group) {
