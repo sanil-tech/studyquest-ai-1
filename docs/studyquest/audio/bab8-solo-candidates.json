@@ -218,5 +218,119 @@
       ]
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/174df0f9e2517a3223dbadd8e88f2d3f_speech_dbf33b81.audio"
+  },
+  {
+    "key": "bab8-piktograf-soalan-7-cuba",
+    "input": "Kira tiga gambar epal dan sambung kira dua gambar pisang.",
+    "slots": [
+      [
+        "bab8-piktograf",
+        "soalan-7-cuba"
+      ]
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b3bcd44ae5a35f6503da9b2f03759507_speech_29bd4937.audio"
+  },
+  {
+    "key": "bab8-piktograf-soalan-7-betul",
+    "input": "Betul! Tiga tambah dua sama dengan lima.",
+    "slots": [
+      [
+        "bab8-piktograf",
+        "soalan-7-betul"
+      ],
+      [
+        "bab8-selesaikan",
+        "soalan-1-betul"
+      ]
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1a9857dc9e2949856acd0ee65d8c6f17_speech_ddee4a0a.audio"
+  },
+  {
+    "key": "bab8-piktograf-soalan-8-cuba",
+    "input": "Tambah satu gambar pada dua gambar hijau.",
+    "slots": [
+      [
+        "bab8-piktograf",
+        "soalan-8-cuba"
+      ]
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/979f75cfb7603156bdd0a08aea2aa3ac_speech_d02755c0.audio"
+  },
+  {
+    "key": "bab8-piktograf-soalan-8-betul",
+    "input": "Betul! Dua tambah satu sama dengan tiga.",
+    "slots": [
+      [
+        "bab8-piktograf",
+        "soalan-8-betul"
+      ]
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/eda692a9bf3f7931772465a6c288bb98_speech_ea707ec3.audio"
+  },
+  {
+    "key": "bab8-piktograf-soalan-9-cuba",
+    "input": "Sediakan satu gambar bagi setiap orang.",
+    "slots": [
+      [
+        "bab8-piktograf",
+        "soalan-9-cuba"
+      ]
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/31d5041956825d0b0b15a868ed1344a9_speech_1be40ade.audio"
+  },
+  {
+    "key": "bab8-piktograf-soalan-9-betul",
+    "input": "Betul! Dua orang memerlukan dua gambar murid.",
+    "slots": [
+      [
+        "bab8-piktograf",
+        "soalan-9-betul"
+      ]
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/225c279af73da0ffa6bcd00c677a68e0_speech_a64bbe79.audio"
+  },
+  {
+    "key": "bab8-selesaikan-opening",
+    "input": "Hai, apa khabar? Dah sedia untuk mulakan pengembaraan hari ini? Aina dan Adam mengumpul maklumat tentang cara rakan datang ke sekolah. Suku ada kad gambar dan jadual kosong. Jom isi jadual. Cari cara yang digunakan oleh paling ramai murid. Tekan Mulakan Pengembaraan.",
+    "slots": [
+      [
+        "bab8-selesaikan",
+        "opening"
+      ]
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0df93c3949b5dd5e236db6885c2557fa_speech_56626fe4.audio"
+  },
+  {
+    "key": "bab8-selesaikan-closing",
+    "input": "Syabas! Jadual cara ke sekolah sudah siap. Paling ramai murid datang dengan bas sekolah. Terima kasih membantu Suku!",
+    "slots": [
+      [
+        "bab8-selesaikan",
+        "closing"
+      ]
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/edbfcd829b6112bbfad56dc74d54ea35_speech_edb3d6b5.audio"
+  },
+  {
+    "key": "bab8-selesaikan-teroka-0",
+    "input": "Lihat kad cara ke sekolah. Suku asingkan kad bas sekolah, basikal dan jalan kaki. Tekan Lihat contoh seterusnya.",
+    "slots": [
+      [
+        "bab8-selesaikan",
+        "teroka-0"
+      ]
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/277fc192ccee0bdabe992b138c09a361_speech_8c389f41.audio"
+  },
+  {
+    "key": "bab8-selesaikan-teroka-1",
+    "input": "Suku buat satu gundal untuk setiap kad. Kira gundal bas sekolah: lima dan satu lagi, jadi enam. Tulis enam pada baris Bas sekolah. Tekan Lihat contoh seterusnya.",
+    "slots": [
+      [
+        "bab8-selesaikan",
+        "teroka-1"
+      ]
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/036b9b718e32983147acd467e8adf34a_speech_e21c8100.audio"
   }
 ]
