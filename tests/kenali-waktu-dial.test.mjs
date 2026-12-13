@@ -47,3 +47,14 @@ test('Petunjuk Kad Ingat tidak membocorkan perkataan jawapan pada muka kad',()=>
  assert.match(ui,/shown\?<><span[^\n]*data-memory-answer/);
  assert.match(ui,/Waktu apakah ini\?/);
 });
+
+test('Cuba puts the scene and time choices before the example clock at all widths',()=>{
+ const ui=readFileSync('src/components/lesson/KenaliWaktuDial.jsx','utf8');
+ const ordered=['<KenaliWaktuScene index={chosen??0}', 'data-time-dial-value', 'aria-label="Tombol waktu"', 'role="status"', '<ClockFace period={active}', 'Pergi ke Ingat'];
+ let cursor=-1;
+ for(const key of ordered){
+  const at=ui.indexOf(key);
+  assert.ok(at>cursor,key+' is missing or out of order');
+  cursor=at;
+ }
+});

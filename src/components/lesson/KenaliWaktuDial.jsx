@@ -50,11 +50,6 @@ export default function KenaliWaktuDial({value,onChoose,onAdvance,clips={}}){
   <p>{TIME_DIAL_INTRO}</p>
   <KenaliWaktuScene index={chosen??0}/>
   <p className="text-lg font-black text-emerald-950" data-time-dial-value>{chosen===null?"Jadual Suku":active.title}</p>
-  <figure className="mx-auto max-w-xs space-y-1 rounded-2xl border border-emerald-100 bg-emerald-50/60 px-3 py-3">
-   <ClockFace period={active} caption={"Muka jam: "+clockLabel}/>
-   <figcaption className="text-sm font-semibold text-emerald-950"><span className="font-medium">Contoh:</span> {clockLabel}</figcaption>
-   <p className="text-xs text-emerald-900">Ini satu contoh bagi setiap waktu.</p>
-  </figure>
   <div className="mx-auto grid w-full max-w-md grid-cols-2 gap-2 sm:gap-3" role="group" aria-label="Tombol waktu">
    {TIME_PERIODS.map((p,i)=>{
      const Icon=icons[i], selected=chosen===i, visited=ordered>i;
@@ -68,6 +63,11 @@ export default function KenaliWaktuDial({value,onChoose,onAdvance,clips={}}){
   <p role="status" className="mx-auto min-h-6 text-sm font-semibold text-emerald-900">
    {complete?"Syabas! Kamu sudah susun keempat-empat waktu.":(ordered>0?ordered+" daripada 4 waktu. ":"")+"Sentuh "+next.title+"."}
   </p>
+  <figure className="mx-auto max-w-xs space-y-1 rounded-2xl border border-emerald-100 bg-emerald-50/60 px-3 py-3">
+   <ClockFace period={active} caption={"Muka jam: "+clockLabel}/>
+   <figcaption className="text-sm font-semibold text-emerald-950"><span className="font-medium">Contoh:</span> {clockLabel}</figcaption>
+   <p className="text-xs text-emerald-900">Ini satu contoh bagi setiap waktu.</p>
+  </figure>
   <button type="button" className={WANG_PRIMARY} disabled={!complete} data-suku-next={complete?cue:undefined} onClick={onAdvance}>Pergi ke Ingat</button>
  </div>;
 }
