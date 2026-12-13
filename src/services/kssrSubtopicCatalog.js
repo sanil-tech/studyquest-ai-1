@@ -5,7 +5,12 @@
 // dan status kandungan (Modul Kurasi Rasmi vs Perlu Jana Kandungan AI).
 
 import officialTaxonomy from "@/data/officialCurriculumTaxonomy.json";
-import { KSSR_MATEMATIK_TAHUN_1_LESSONS } from "@/data/kssr/matematikTahun1";
+import { buildKssrLesson, KSSR_MATEMATIK_TAHUN_1_LESSONS } from "@/data/kssr/matematikTahun1";
+import bentukDrafts from "@/data/kssr/draf-studio-bab7.json";
+import bentukVisuals from "@/data/kssr/draf-visual-bab7.json";
+import { buildStudioDraftSpec, getDraftMissionExact } from "@/data/kssr/draftStudioAdapter.mjs";
+
+const BENTUK_DRAFTS=bentukDrafts.map(draft=>{const visual=bentukVisuals[draft.id];const augmented={...draft,...Object.fromEntries(["teroka","cuba","core","bonus"].map(key=>[key,draft[key].map((entry,i)=>({...entry,visual:visual[key][i]}))]))};return buildKssrLesson(buildStudioDraftSpec(augmented,{topicNumber:7,topic:"Bentuk",skTitle:"Bentuk 2D dan 3D",diagrams:"bentuk-v1"}));});
 import { resolveWidgetType } from "./lessonShellBuilder";
 
 export const KSSR_MATH_YEARS = [
@@ -33,6 +38,9 @@ function findCuratedLessonMatch(year, topicName, subtopicName, spList = []) {
 
   const targetSub = String(subtopicName || "").trim().toLowerCase();
   const targetTopic = String(topicName || "").trim().toLowerCase();
+
+  const draft = getDraftMissionExact(BENTUK_DRAFTS,{topicName,subtopic:subtopicName,spCode:spList[0]?.sp_code});
+  if (draft) return draft;
 
   const exactBySubtopic = KSSR_MATEMATIK_TAHUN_1_LESSONS.find(
     (lesson) =>
