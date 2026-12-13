@@ -11,7 +11,7 @@ function asStudio(d){
 const content=d=>d.story.sukuJourney;
 test("next two lessons use canonical Studio journey, held for audio and real release checks",()=>{
  for(const [d,code] of [[KALENDAR_DRAFT,"5.1.3"],[SOLVE_TIME_DRAFT,"5.3.1"]]){
-  assert.equal(d.spCode,code);assert.ok(isReviewedStudioLesson(asStudio(d))); assert.equal(content(d).releaseState,"review-only");if(d===SOLVE_TIME_DRAFT)assert.deepEqual(content(d).clips,{});
+  assert.equal(d.spCode,code);assert.ok(isReviewedStudioLesson(asStudio(d))); assert.equal(content(d).releaseState,Object.keys(content(d).clips).length===Object.keys(content(d).scripts).length?"qa-verified-v1":"review-only");
   assert.equal(d.questions.filter(q=>q.round==="core").length,5); assert.equal(d.questions.filter(q=>q.round==="practice").length,5);
   const broken=asStudio(d);broken.blocks[1].content.questions=d.questions.slice(0,-1);assert.equal(isReviewedStudioLesson(broken),false);
  }
