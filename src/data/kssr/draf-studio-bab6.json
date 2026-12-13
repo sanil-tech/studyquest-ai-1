@@ -1293,7 +1293,8 @@
               "Betik",
               "Mangga"
             ],
-            "focus": "Betik"
+            "focus": "Betik",
+            "hint": "Cari betik untuk piring kiri."
           },
           {
             "say": "Sentuh mangga untuk letak di piring kanan.",
@@ -1302,7 +1303,8 @@
               "Betik",
               "Mangga"
             ],
-            "focus": "Mangga"
+            "focus": "Mangga",
+            "hint": "Cari mangga untuk piring kanan."
           },
           {
             "say": "Sentuh buah yang lebih ringan.",
@@ -1347,7 +1349,8 @@
               "Kotak merah",
               "Kotak hijau"
             ],
-            "focus": "Kotak merah"
+            "focus": "Kotak merah",
+            "hint": "Cari kotak merah di atas meja."
           },
           {
             "say": "Sekarang, sentuh kotak hijau.",
@@ -1356,7 +1359,8 @@
               "Kotak merah",
               "Kotak hijau"
             ],
-            "focus": "Kotak hijau"
+            "focus": "Kotak hijau",
+            "hint": "Cari kotak hijau di atas meja."
           },
           {
             "say": "Piring sama tinggi. Bagaimana jisim dua kotak?",
@@ -1440,8 +1444,8 @@
         }
       },
       {
-        "front": "Kotak besar mesti lebih berat?",
-        "back": "Tidak. Lihat apa yang ada di dalamnya, atau timbang dahulu.",
+        "front": "Dua kotak sama besar. Bolehkah jisimnya berbeza?",
+        "back": "Boleh. Kotak berisi buku lebih berat daripada kotak kosong.",
         "visual": {
           "kind": "balance",
           "caption": "Dua kotak sama besar. Kotak berisi buku lebih berat daripada kotak kosong.",
@@ -1544,7 +1548,7 @@
           "Pembaris"
         ],
         "answer": "Penimbang dua piring",
-        "hint": "Bandingkan paras dua piring.",
+        "hint": "Cari alat untuk menimbang, bukan alat untuk mengukur panjang atau menyukat air.",
         "why": "Penimbang dua piring membanding jisim.",
         "visual": {
           "kind": "choices",
