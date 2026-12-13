@@ -700,5 +700,53 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f196cdacef694ba65d2b64fa034355e0_speech_2e0abaf2.audio",
     "model": "gemini_2_5_flash_tts",
     "voice": "Leda"
+  },
+  "Sama panjang? Sentuh kad untuk semak.": {
+    "text": "Sama panjang? Sentuh kad untuk semak.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0ace7442a85336e8c09e853778cc0021_speech_47be4afe.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Jika hujung kiri dan hujung kanan sebaris, kedua-dua objek sama panjang. Tekan Kad seterusnya.": {
+    "text": "Jika hujung kiri dan hujung kanan sebaris, kedua-dua objek sama panjang. Tekan Kad seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2190794d93a3acfc6831200d143681e3_speech_4d999cdf.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Pokok mana lebih rendah? Sentuh kad untuk semak.": {
+    "text": "Pokok mana lebih rendah? Sentuh kad untuk semak.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ecfa69b155a0312a8e434c19262468d7_speech_67e7b993.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Lihat puncaknya. Tapak kedua-dua pokok di atas tanah pada aras yang sama. Tekan Kad seterusnya.": {
+    "text": "Lihat puncaknya. Tapak kedua-dua pokok di atas tanah pada aras yang sama. Tekan Kad seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9d31c50c3652b299896921e92de434a7_speech_91c6fd1c.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Jauh atau dekat dari mana? Sentuh kad untuk semak.": {
+    "text": "Jauh atau dekat dari mana? Sentuh kad untuk semak.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f9bc1195fb3c83c86a904093d81fd4f8_speech_455f6129.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Banding dari tempat mula yang sama. Tekan Pergi ke Pengukuhan.": {
+    "text": "Banding dari tempat mula yang sama. Tekan Pergi ke Pengukuhan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2002cd21abe458400b2a1801b608ae59_speech_a6bb6cbe.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Sentuh reben yang lebih panjang. Sentuh satu jawapan.": {
+    "text": "Sentuh reben yang lebih panjang. Sentuh satu jawapan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fad65a691947007bcf06d3b82e81e4a3_speech_0e75833a.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Lihat dari garisan mula yang sama.": {
+    "text": "Lihat dari garisan mula yang sama.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fecc20c625add34469757815c5d0967b_speech_e29a2962.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
   }
 }
