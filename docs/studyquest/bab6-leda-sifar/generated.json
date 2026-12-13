@@ -832,5 +832,53 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e9ed3de5bf765aef0f0591ca480db2fc_speech_a8a17fa1.audio",
     "model": "gemini_2_5_flash_tts",
     "voice": "Leda"
+  },
+  "Sama jauh.": {
+    "text": "Sama jauh.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/661e210ba3a35dbdbc5da48ee4dfe4e1_speech_21f1c83e.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Lihat dari pondok.": {
+    "text": "Lihat dari pondok.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d54caa2dff1da0d18f8b6b5d1e271532_speech_8b7667e9.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Betul! Laluan ke Bakul B lebih pendek.": {
+    "text": "Betul! Laluan ke Bakul B lebih pendek.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a92ccf19ddfc8110f2677890ea82b48e_speech_38db0ba5.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Tali mana paling panjang? Sentuh satu jawapan.": {
+    "text": "Tali mana paling panjang? Sentuh satu jawapan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/505a7cb3225676010e1469bc46438fcb_speech_758da9a3.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Tali C.": {
+    "text": "Tali C.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4df2020c89dbebe95d4baf646019a1f3_speech_603181b7.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Tali B.": {
+    "text": "Tali B.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f32bab80676c871fd3871a81d5cce084_speech_10ab1dce.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Tali A.": {
+    "text": "Tali A.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b5e420e7759e3a3861ab9f1249c0a1f6_speech_70a74e90.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Betul! Tali B sampai paling jauh.": {
+    "text": "Betul! Tali B sampai paling jauh.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8e3cd2c02b409cc8b2e0655800cdf45c_speech_222e8434.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
   }
 }
