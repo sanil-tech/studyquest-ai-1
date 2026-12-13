@@ -442,5 +442,115 @@
       ]
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a06698a94ad8cb60828c7a4ba5510979_speech_1c4aa316.audio"
+  },
+  {
+    "key": "bab8-selesaikan-ingat-0-jawapan",
+    "input": "Kira gundal pada baris itu. Tulis bilangannya. Tekan Kad seterusnya.",
+    "slots": [
+      [
+        "bab8-selesaikan",
+        "ingat-0-jawapan"
+      ]
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/02100ed7821e7030b9cefa5b8df0c549_speech_eec44b7f.audio"
+  },
+  {
+    "key": "bab8-selesaikan-ingat-1-teka",
+    "input": "Apa maksud beza bilangan dua kumpulan? Sentuh kad untuk semak.",
+    "slots": [
+      [
+        "bab8-selesaikan",
+        "ingat-1-teka"
+      ]
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e8dfde5bdd313c19efe2811ad450922a_speech_10e2ef9c.audio"
+  },
+  {
+    "key": "bab8-selesaikan-ingat-1-jawapan",
+    "input": "Selepas dipadankan satu demi satu, kira yang tidak berpasangan dalam kumpulan lebih besar. Tekan Kad seterusnya.",
+    "slots": [
+      [
+        "bab8-selesaikan",
+        "ingat-1-jawapan"
+      ]
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fbfdff0d23e4b40cc70f2e5d05567df0_speech_b3be1fbe.audio"
+  },
+  {
+    "key": "bab8-selesaikan-ingat-2-teka",
+    "input": "Apa perlu dibaca sebelum menggunakan piktograf? Sentuh kad untuk semak.",
+    "slots": [
+      [
+        "bab8-selesaikan",
+        "ingat-2-teka"
+      ]
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3feffee75d6bc5ee077599c6d7303983_speech_d71420e7.audio"
+  },
+  {
+    "key": "bab8-selesaikan-ingat-2-jawapan",
+    "input": "Baca tajuk dan petunjuk. Lihat baris yang ditanya. Tekan Pergi ke Pengukuhan.",
+    "slots": [
+      [
+        "bab8-selesaikan",
+        "ingat-2-jawapan"
+      ]
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/61119bee3adc2aebd3eca9352805bacb_speech_39eb5c7d.audio"
+  },
+  {
+    "key": "bab8-selesaikan-soalan-0-cuba",
+    "input": "Cari bilangan paling besar dalam jadual.",
+    "slots": [
+      [
+        "bab8-selesaikan",
+        "soalan-0-cuba"
+      ]
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9a19cc633d3f0d5e7b2735beb325ce7b_speech_22f6c10f.audio"
+  },
+  {
+    "key": "bab8-selesaikan-soalan-0-betul",
+    "input": "Betul! Enam murid naik bas sekolah. Itulah bilangan paling besar.",
+    "slots": [
+      [
+        "bab8-selesaikan",
+        "soalan-0-betul"
+      ]
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1ca7e124cca70d6b21aeb49c45ff60f7_speech_ac4d5171.audio"
+  },
+  {
+    "key": "bab8-selesaikan-soalan-1-cuba",
+    "input": "Gabungkan tiga pilihan bola dengan dua pilihan gasing.",
+    "slots": [
+      [
+        "bab8-selesaikan",
+        "soalan-1-cuba"
+      ]
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/75a2d22ccdf09e9a347ed6f8467754bf_speech_4c43a64e.audio"
+  },
+  {
+    "key": "bab8-selesaikan-soalan-2-cuba",
+    "input": "Padankan dua gambar gasing dengan dua gambar layang-layang. Kira yang tidak berpasangan.",
+    "slots": [
+      [
+        "bab8-selesaikan",
+        "soalan-2-cuba"
+      ]
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f64e5d707fb22e5e90b79482a94613f9_speech_e5577004.audio"
+  },
+  {
+    "key": "bab8-selesaikan-soalan-2-betul",
+    "input": "Betul! Empat tolak dua sama dengan dua.",
+    "slots": [
+      [
+        "bab8-selesaikan",
+        "soalan-2-betul"
+      ]
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d1f22180e5bc94cf80292e23d43ce1ef_speech_a826e3a3.audio"
   }
 ]
