@@ -27,9 +27,9 @@ for(const draft of drafts)test(draft.id+' keeps the actual quiz and practice ord
  }
  for(const [i,task] of j.practice.entries()){
   const key='cuba-'+i;
-  assert.equal(bentukTaskAudioState(task,emptyBentukTask,key).optionsPrefix,key+'-0');
-  assert.equal(bentukTaskAudioState(task,{...emptyBentukTask,wrong:true},key).optionsPrefix,null);
-  assert.equal(bentukTaskAudioState(task,{...emptyBentukTask,done:true},key).optionsPrefix,null);
+  assert.equal(bentukTaskAudioState(task,emptyBentukTask(),key).optionsPrefix,key+'-0');
+  assert.equal(bentukTaskAudioState(task,{...emptyBentukTask(),wrong:true},key).optionsPrefix,null);
+  assert.equal(bentukTaskAudioState(task,{...emptyBentukTask(),done:true},key).optionsPrefix,null);
  }
 });
 test('there are 90 core/bonus groups and 67 guided practice groups',()=>{
