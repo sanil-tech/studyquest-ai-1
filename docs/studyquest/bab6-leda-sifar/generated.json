@@ -1672,5 +1672,53 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2c8f2536a4d9b547c2a311d4c592b4d8_speech_3a6af88c.audio",
     "voice": "Leda",
     "model": "gemini_2_5_flash_tts"
+  },
+  "lima kiub.": {
+    "text": "lima kiub.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f0d2d2ce7de199eb2efc5e9173d3a2cd_speech_ae85481a.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "enam kiub.": {
+    "text": "enam kiub.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/cbcf348baa32bd9cdc7ce5fe1d0ea189_speech_9ce69b49.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Bilang kiub di piring.": {
+    "text": "Bilang kiub di piring.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/deac40a6096d090a399f5f965aacfb2c_speech_86128e6d.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Betul! Beg biru seimbang dengan empat kiub.": {
+    "text": "Betul! Beg biru seimbang dengan empat kiub.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/25c1ed0ddc01dacfe61e62ae569c8c77_speech_4ed3427c.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Kantung mana lebih ringan? Sentuh satu jawapan.": {
+    "text": "Kantung mana lebih ringan? Sentuh satu jawapan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f69b3295c5e1b8beca97e1659b88b1c7_speech_0e7ee51a.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Kantung A.": {
+    "text": "Kantung A.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4f0e61196c23580a468d0b6537b34115_speech_31eeff06.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Kantung B.": {
+    "text": "Kantung B.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/893ac263b6bd188a63446716f265e366_speech_46fa6ccb.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Banding bilangan pemberat.": {
+    "text": "Banding bilangan pemberat.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/11dbacfb3ccbe8ef0afe1af162358bae_speech_6dfb1aee.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
   }
 }
