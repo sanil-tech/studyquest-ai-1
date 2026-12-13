@@ -1,0 +1,10 @@
+# Nombor hingga 100: padanan audio Leda daripada versi sebenar
+
+## Kenali Sifar
+Pin sumber murid: `6b17f273a2491551259fb410`. Kesemua 10 rakaman asal Leda (5 teras, 5 Laluan Rahsia) memainkan soalan bersama pilihan mengikut turutan sebenar. Jangan jana semula 10 fail ini. Draf menambah sorotan neutral dengan jam sumber audio sebenar (WebAudio atau elemen media), hanya apabila URL, arahan dan semua pilihan sepadan. Sempadan disahkan daripada jeda WAV mono PCM16 pada 24 kHz. Teks, kelajuan, sumber audio, markah dan ganjaran kekal. 43 ujian Kenali Sifar dan binaan Vite lulus; aliran pelayar dan loghat belum diuji pada draf ini.
+
+## Baki 13 subtopik
+- Jangan anggap sifar item dalam payload generik bermakna tiada soalan. Sepuluh laluan kurasi menggunakan komponen tersendiri dan bank dijana dalam kod (`ReviewedNumberStudent` → `NumberChapterReview`, `NumberBatchReview`, komponen misi lain). Rekod `STORY_HOOK.suku_audio` menyimpan skrip dan URL, lalu `readReviewedNumberRelease` buat pemeriksaan tepat. Turutan audio biasa ada “Pilihan jawapan. A: … B: … C: …”, bukan klip berasingan.
+- Calon yang menyebut semua pilihan: Bundar, Lebih atau Kurang, Nilai Tempat dan Nilai Digit, 21 hingga 100, Kombinasi: 10 setiap misi; Susunan: sembilan daripada 12 arahan soalan; Banyak dan Sedikit: 10 dalam sumber, perlu sahkan semula selepas HTTP 503 semasa ambil pakej. Semak teks sebenar dan tindakan sebelum tetapkan kelompok, bukan sekadar mengira token.
+- Tulis 0–10 dan Tulis 11–20 menggunakan input menulis/menaip; jangan jadikan MCQ. Pola dan Anggaran perlu lihat jenis interaksi sebenar dan sama ada pilihan disebut. Tiga laluan lama 1–10, 11–20, Tulis 11–20 menggunakan `KenaliTenJourney`, `KenaliTwentyJourney`, `TulisTwentyJourney`. Ada perbezaan antara pelan audio kod dan hasil endpoint generik; ambil secara berurutan per misi dan sahkan versi.
+- Cuba yang berinteraksi terus dengan rajah tidak dipaksa membaca senarai. Jika stimulus/rajah memang perlukan fokus khusus, kekalkan kaedah visual sedia ada.
