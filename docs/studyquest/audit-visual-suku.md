@@ -34,3 +34,9 @@ Ilustrasi Kenali Panjang Objek menggunakan rujukan visual Kenali Jam dan Masa. P
 - Pemilihan buah/kotak dibuat terus pada objek bergambar; butang berlabel kekal sebagai alternatif. Pilihan salah sebelum penimbangan tidak mengubah rajah dan mendapat petunjuk khusus objek.
 - Kad Ingat mengaitkan dua kotak sama besar dengan kandungan berbeza. Pengukuhan alat menimbang mendapat petunjuk yang tepat tanpa menukar jawapan.
 - Ilustrasi buku cerita guna rujukan pondok dan watak yang sama. Dalam penutup, mangga berpindah ke dalam bakul; betik kekal. Jangan gunakan perspektif gambar sebagai bukti jisim.
+
+## Timbang dan Banding Jisim Objek
+- Demonstrasi mula dengan dua piring sama tinggi. Piring bergerak beransur setiap kiub ditambah; kiub kelima menyebabkan piring sama tinggi. Pilihan salah tidak menambah kiub.
+- Murid boleh menyentuh gambar kiub dan paket; rekod menunjukkan bilangan pemberat tanpa menggambarkan jisim melalui panjang jalur.
+- Bonus akhir: rajah paket A/B/C menunjukkan 5/6/7 kiub, tepat seperti pilihan. Petunjuk apabila tiba pada imbangan, beza dan padanan enam kiub menepati tugasan.
+- Gambar cerita mengekalkan pondok, watak, neraca dan kiub; kantung hijau berpindah ke dulang, merah kekal. Gambar cerita bukan rajah kiraan.
