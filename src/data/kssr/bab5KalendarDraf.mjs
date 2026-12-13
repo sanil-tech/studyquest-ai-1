@@ -63,9 +63,12 @@ export const SELESAI_EXPLORE=[
 ];
 const wh=["Hari ini","Esok","Lusa"];
 const today=["Semalam","Hari ini","Esok"];
+export function moveCalendarCursor(cursor,picked,stepLength){
+ return picked===cursor+1&&picked<=stepLength?picked:cursor;
+}
 export const KALENDAR_CUBA=[
  choices("Sentuh hari selepas Ahad.",strip(["Sabtu","Ahad","?"],[],1),["Isnin","Sabtu","Selasa"],"Isnin","Selepas Ahad ialah Isnin.","Ikut urutan satu petak ke hadapan."),
- {...choices("Hari ini Sabtu. Lusa hari apa?",strip(["Sabtu","Ahad","Isnin"],wh,0),["Jumaat","Ahad","Isnin"],"Isnin","Esok Ahad. Lusa Isnin.","Gerak dua petak dari Sabtu."),steps:["Sentuh petak esok.","Sekarang sentuh petak lusa."]},
+ {...choices("Hari ini Sabtu. Lusa hari apa?",strip(["Sabtu","Ahad","Isnin"],wh,0),["Jumaat","Ahad","Isnin"],"Isnin","Esok Ahad. Lusa Isnin.","Gerak satu petak sahaja dahulu."),steps:["Sentuh petak esok.","Sekarang sentuh petak lusa."]},
  choices("Sentuh bulan selepas Ogos.",strip(["Julai","Ogos","?"],[],1),["Oktober","September","Julai"],"September","Selepas Ogos ialah September.","Pilih bulan yang datang satu petak selepas Ogos."),
  choices("Lihat jadual. Hari apa kita melukis?",weekly,["Rabu","Isnin","Selasa"],"Selasa","Aktiviti melukis ada pada baris Selasa.","Cari Lukis, kemudian lihat nama hari pada baris yang sama.")
 ];
