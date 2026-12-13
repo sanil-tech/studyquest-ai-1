@@ -5,6 +5,7 @@ export const JAM_GREETING="Hai, apa khabar? Dah sedia untuk mulakan pengembaraan
 export const JAM_STORY="Suku membawa jam mainan ke pondok. Jam itu ada dua jarum. Suku mahu belajar cara jarumnya bergerak.";
 export const JAM_MISSION_PROMPT="Bantu Suku kenal dua jarum dan gerakkan jarum panjang.";
 export const JAM_LABELS=["Mula", "Suku jam", "Setengah jam", "Tiga suku jam"];
+export const JAM_DEMO_INTRO="Jarum minit bermula di nombor 12. Sentuh Lihat jarum bergerak.";
 export const JAM_EXPLORE=[
  {title:"Kenali muka jam",copy:"Lihat nombor 1 hingga 12. Jarum pendek ialah jarum jam. Jarum panjang ialah jarum minit.",view:{hands:"both"},prompt:"Lihat Setengah Jam"},
  {title:"Setengah jam",copy:"Mula di nombor 12. Apabila jarum minit bergerak hingga nombor 6 mengikut arah jam, ia melalui separuh muka jam. Itu setengah jam.",view:{quarters:2},prompt:"Lihat Suku Jam"},
@@ -42,6 +43,7 @@ export const JAM_BONUS_INTRO="Jom cuba lima soalan bonus tentang pergerakan jaru
 export const JAM_AUDIO_SCRIPTS=Object.freeze({
  opening:[JAM_GREETING,JAM_STORY,JAM_MISSION_PROMPT].join(" "),
  ...Object.fromEntries(JAM_EXPLORE.map((s,i)=>["teroka-"+i,s.copy])),
+ "teroka-mula":JAM_DEMO_INTRO,
  ...Object.fromEntries(JAM_TASKS.flatMap((s,i)=>[["cuba-"+i,s.prompt],["cuba-betul-"+i,s.feedback],["cuba-cuba-"+i,s.retry]])),
  ...Object.fromEntries(JAM_CARDS.flatMap((s,i)=>[["ingat-teka-"+i,s.front+" Sentuh kad untuk semak."],["ingat-"+i,s.term+". "+s.definition]])),
  ...Object.fromEntries(JAM_QUESTIONS.flatMap((s,i)=>[["soalan-"+i,s.stem],["betul-"+i,"Betul! "+s.explanation]])),

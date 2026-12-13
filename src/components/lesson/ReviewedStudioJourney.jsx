@@ -67,7 +67,7 @@ export default function ReviewedStudioJourney({lesson,onFinish,rewardActions,onM
  const routineQuestion=routineQuestions[routine.id];
  const canContinueMemory=remembered.includes(memory);
  const clip=page==="bonus-intro"?"bonus-intro":page==="bonus-done"?"bonus-done":trail.done&&page!=="bonus"?"closing":
-  phase===0?"opening":phase===1?(jam?"teroka-"+Math.max(0,look):look<0?"siang-malam":"teroka-"+look):phase===2?null:
+  phase===0?"opening":phase===1?(jam?null:look<0?"siang-malam":"teroka-"+look):phase===2?null:
   phase===3?(jam?(shown?"ingat-":"ingat-teka-")+memory:oralOpen?(oralChecked?kwRoutineNarration({period:routine.id,introReady:routineIntroReady}):"cerita-gambar"):(shown?"ingat-"+memory:memory===0&&!canContinueMemory?"ingat":"ingat-teka")):
   !q?null:answer===null?"soalan-"+bankIndex:right?"betul-"+bankIndex:"retry";
  const narrationUrl=jam?media.clips?.[clip]:clip==="opening"?KENALI_WAKTU_OPENING_CLIP:clip==="teroka-1"?KENALI_WAKTU_NOON_CLIP:KW_AUDIT_CLIPS[clip]||media.clips[clip]||KW_ROUTINE_CLIPS[clip];
@@ -138,7 +138,7 @@ export default function ReviewedStudioJourney({lesson,onFinish,rewardActions,onM
     </div><h3 className={title}>{jam?"Misi: Jam mainan Suku":"Misi: Susun jadual Suku"}</h3>{jam?<JamStoryFrame/>:<img data-story-panel src={story.image_url} alt="Suku memandang empat kad jadual yang bercampur di pasir" className="mx-auto w-full rounded-xl"/>}
     <p>{jam?JAM_STORY:KENALI_WAKTU_STORY}</p><p>{jam?JAM_MISSION_PROMPT:KENALI_WAKTU_MISSION}</p>
     <button className={WANG_PRIMARY} data-suku-next={cue} onClick={go}>Mulakan Pengembaraan</button></>:
-   jam&&phase===1?<JamExplore key={look} index={Math.max(0,look)} cue={cue}
+   jam&&phase===1?<JamExplore key={look} index={Math.max(0,look)} clips={media.clips}
      onBack={()=>setLook(i=>Math.max(0,i-1))} onNext={()=>Math.max(0,look)===3?go():setLook(i=>Math.max(0,i)+1)}/>:
    jam&&phase===2?<JamPractice clips={media.clips} onNext={go}/>:
    jam&&phase===3?<JamMemory index={memory} shown={shown} revealed={canContinueMemory} cue={cue} onReveal={reveal}

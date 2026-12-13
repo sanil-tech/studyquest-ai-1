@@ -1,7 +1,7 @@
 import React,{useContext,useState} from "react";
 import {ArrowRight,RotateCcw} from "lucide-react";
 import suku from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
-import {JAM_CARDS,JAM_EXPLORE,JAM_TASKS} from "@/data/kssr/kenaliJamDraft.mjs";
+import {JAM_CARDS,JAM_DEMO_INTRO,JAM_EXPLORE,JAM_TASKS} from "@/data/kssr/kenaliJamDraft.mjs";
 import {clockMovement,clockTaskResult,CLOCK_NUMBERS} from "@/lib/kenaliJamClock.mjs";
 import {WangNarration,WangVoice} from "@/components/wang/WangNarration";
 import {WANG_BUTTON,WANG_PRIMARY} from "@/components/wang/wangButtons.mjs";
@@ -45,14 +45,18 @@ export function JamStoryFrame({ending=false}){
   <figcaption className="w-full text-sm font-bold text-emerald-950">{ending?"Suku sudah boleh menggerakkan jarum minit.":"Jam mainan Suku di pondok"}</figcaption>
  </figure>;
 }
-export function JamExplore({index,onBack,onNext,cue}){
+export function JamExplore({index,onBack,onNext,clips={}}){
  const step=JAM_EXPLORE[index];
  const [played,setPlayed]=useState(false);
  const isMovement=Number.isInteger(step.view.quarters);
  const canAdvance=!isMovement||played;
+ const {enabled}=useContext(WangVoice);
+ const slot=canAdvance?"teroka-"+index:"teroka-mula";
+ const {cue,onStatus}=useKenaliWaktuCue(clips[slot]?slot:null,enabled);
  return <><h3 className="text-xl font-black text-emerald-950">{step.title}</h3>
   <JamClock {...step.view} quarters={played?step.view.quarters:0} labels/>
-  {canAdvance?<p>{step.copy}</p>:<p>Jarum minit bermula di nombor 12. Lihat jarum itu bergerak.</p>}
+  {clips[slot]&&<WangNarration key={slot} slot={slot} clipUrl={clips[slot]} playbackRate={.9} onStatus={onStatus}/>}
+  {canAdvance?<p>{step.copy}</p>:<p>{JAM_DEMO_INTRO}</p>}
   {isMovement&&<button type="button" className={WANG_BUTTON} data-suku-next={!played?cue:undefined}
     onClick={()=>setPlayed(v=>!v)}>{played?"Kembali ke nombor 12":"Lihat jarum bergerak"}</button>}
   <p className="text-sm font-bold">Langkah {index+1} daripada {JAM_EXPLORE.length}</p>
