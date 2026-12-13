@@ -90,5 +90,97 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b873c86cf1472cf165ee3cf49c499d5f_speech_03dceeb5.audio",
     "model": "gemini_2_5_flash_tts",
     "voice": "Leda"
+  },
+  "soalan-0": {
+    "input": "Yang manakah jarum jam? Pilih satu jawapan.\n\nJarum panjang.\n\nJarum pendek.",
+    "parts": [
+      {
+        "slot": "soalan-0-stem",
+        "text": "Yang manakah jarum jam? Pilih satu jawapan."
+      },
+      {
+        "slot": "soalan-0-pilihan-0",
+        "text": "Jarum panjang."
+      },
+      {
+        "slot": "soalan-0-pilihan-1",
+        "text": "Jarum pendek."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1785bf2346dcfa4e0e9848a4e275b4de_speech_6da5a726.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "soalan-3": {
+    "input": "Lihat bahagian berwarna. Berapa lama jarum minit bergerak? Pilih satu jawapan.\n\nSuku jam.\n\nSetengah jam.\n\nTiga suku jam.",
+    "parts": [
+      {
+        "slot": "soalan-3-stem",
+        "text": "Lihat bahagian berwarna. Berapa lama jarum minit bergerak? Pilih satu jawapan."
+      },
+      {
+        "slot": "soalan-3-pilihan-0",
+        "text": "Suku jam."
+      },
+      {
+        "slot": "soalan-3-pilihan-1",
+        "text": "Setengah jam."
+      },
+      {
+        "slot": "soalan-3-pilihan-2",
+        "text": "Tiga suku jam."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8a1cd5dab6f9055b5fb6e354ea6546e5_speech_6c373082.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "soalan-5": {
+    "input": "Muka jam dibahagi kepada empat bahagian sama besar. Berapa bahagian dilalui dalam suku jam? Pilih satu jawapan.\n\nDua bahagian.\n\nSatu bahagian.\n\nTiga bahagian.",
+    "parts": [
+      {
+        "slot": "soalan-5-stem",
+        "text": "Muka jam dibahagi kepada empat bahagian sama besar. Berapa bahagian dilalui dalam suku jam? Pilih satu jawapan."
+      },
+      {
+        "slot": "soalan-5-pilihan-0",
+        "text": "Dua bahagian."
+      },
+      {
+        "slot": "soalan-5-pilihan-1",
+        "text": "Satu bahagian."
+      },
+      {
+        "slot": "soalan-5-pilihan-2",
+        "text": "Tiga bahagian."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5f6aa906ec6f8e8b3c2199acbd3768bc_speech_3f786fb3.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "soalan-7": {
+    "input": "Berapa bahagian dilalui dalam tiga suku jam? Pilih satu jawapan.\n\nTiga bahagian.\n\nSatu bahagian.\n\nDua bahagian.",
+    "parts": [
+      {
+        "slot": "soalan-7-stem",
+        "text": "Berapa bahagian dilalui dalam tiga suku jam? Pilih satu jawapan."
+      },
+      {
+        "slot": "soalan-7-pilihan-0",
+        "text": "Tiga bahagian."
+      },
+      {
+        "slot": "soalan-7-pilihan-1",
+        "text": "Satu bahagian."
+      },
+      {
+        "slot": "soalan-7-pilihan-2",
+        "text": "Dua bahagian."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/03c8e97df987cfdcdf81849097222b30_speech_7bf648a5.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
   }
 }
