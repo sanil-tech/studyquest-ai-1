@@ -46,7 +46,11 @@ async function runVerifiedStudio(db,studentId,input,proof){
  !lessonMatchesStudioScope(lesson,scope)||!versionMatchesStudioScope(version,scope,"published",lessonId))
    return failure(404,"Versi misi ini tidak tersedia.");
  const blocks=await db.LessonBlock.filter({lesson_version_id:versionId,status:"published"});
- if(!await validateStudioPublishedBlocks(blocks,scope,rule))return failure(404,"Versi misi ini tidak tersedia.");
+ // The currently pinned old version keeps working during rollout. New publications
+ // still require the latest trusted digest. Never accept an old ID after the pointer moves.
+ const previousHash=rule.previousPublishedVersions?.[versionId];
+ const pinnedRule=previousHash?{...rule,packageHash:previousHash}:rule;
+ if(!await validateStudioPublishedBlocks(blocks,scope,pinnedRule))return failure(404,"Versi misi ini tidak tersedia.");
  const load=()=>db.LessonProgress.filter({student_id:studentId,lesson_id:lessonId},undefined,2);
  const validRows=rows=>Array.isArray(rows)&&rows.length<=1&&rows.every(row=>row.id&&row.student_id===studentId&&row.lesson_id===lessonId);
  const receiptScope=row=>[studentId,lessonId,scope.key,row?.id];
