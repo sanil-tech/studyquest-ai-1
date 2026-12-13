@@ -1,0 +1,1740 @@
+{
+  "kenali-bentuk-3d": {
+    "teroka": [
+      {
+        "type": "shape-grid",
+        "rows": [
+          [
+            "dadu",
+            "kotak-kasut"
+          ]
+        ]
+      },
+      {
+        "type": "shape-grid",
+        "rows": [
+          [
+            "tin",
+            "topi-pesta"
+          ]
+        ]
+      },
+      {
+        "type": "shape-grid",
+        "rows": [
+          [
+            "bola",
+            "piramid-persegi"
+          ]
+        ]
+      }
+    ],
+    "cuba": [
+      {
+        "type": "shape-grid",
+        "rows": [
+          [
+            "dadu",
+            "tin",
+            "bola"
+          ]
+        ]
+      },
+      {
+        "type": "shape-grid",
+        "rows": [
+          [
+            "dadu",
+            "kotak-kasut",
+            "bola"
+          ]
+        ]
+      },
+      {
+        "type": "shape-grid",
+        "rows": [
+          [
+            "tin",
+            "topi-pesta",
+            "dadu"
+          ]
+        ]
+      },
+      {
+        "type": "shape-grid",
+        "rows": [
+          [
+            "bola",
+            "piramid-persegi",
+            "tin"
+          ]
+        ]
+      }
+    ],
+    "core": [
+      {
+        "type": "shape-grid",
+        "rows": [
+          [
+            "dadu"
+          ]
+        ],
+        "accessibleBrief": "Dadu geometri",
+        "showResult": "on-feedback"
+      },
+      {
+        "type": "shape-grid",
+        "rows": [
+          [
+            "kotak-kasut"
+          ]
+        ],
+        "accessibleBrief": "Kotak kasut memanjang",
+        "showResult": "on-feedback"
+      },
+      {
+        "type": "shape-grid",
+        "rows": [
+          [
+            "tin"
+          ]
+        ],
+        "accessibleBrief": "Tin lurus tanpa rim menonjol",
+        "showResult": "on-feedback"
+      },
+      {
+        "type": "shape-grid",
+        "rows": [
+          [
+            "bola"
+          ]
+        ],
+        "accessibleBrief": "Bola polos",
+        "showResult": "on-feedback"
+      },
+      {
+        "type": "shape-zones",
+        "form": "piramid-persegi",
+        "targets": [
+          "tapak"
+        ],
+        "accessibleBrief": "Piramid 3D dipusing; tapak segi empat sama diasingkan sebagai inset",
+        "showResult": "on-feedback"
+      }
+    ],
+    "bonus": [
+      {
+        "type": "shape-grid",
+        "rows": [
+          [
+            "topi-pesta"
+          ]
+        ],
+        "accessibleBrief": "Topi pesta betul-betul tirus, tanpa brim atau hiasan yang menutup puncak.",
+        "showResult": "on-feedback"
+      },
+      {
+        "type": "shape-grid",
+        "rows": [
+          [
+            "kapur"
+          ]
+        ],
+        "accessibleBrief": "Model batang kapur ideal silinder",
+        "showResult": "on-feedback"
+      },
+      {
+        "type": "shape-grid",
+        "rows": [
+          [
+            "manik"
+          ]
+        ],
+        "accessibleBrief": "Manik sfera polos dengan bayang lembut",
+        "showResult": "on-feedback"
+      },
+      {
+        "type": "shape-grid",
+        "rows": [
+          [
+            "dadu",
+            "dadu@pusing"
+          ]
+        ],
+        "accessibleBrief": "Dua sudut pandangan dadu yang sama",
+        "showResult": "on-feedback"
+      },
+      {
+        "type": "shape-grid",
+        "rows": [
+          [
+            "kotak-pensel",
+            "bola",
+            "tin"
+          ]
+        ],
+        "accessibleBrief": "Kotak pensel segi empat memanjang, bola dan tin",
+        "showResult": "on-feedback"
+      }
+    ]
+  },
+  "ciri-bentuk-3d": {
+    "teroka": [
+      {
+        "type": "shape-zones",
+        "form": "kubus",
+        "targets": [
+          "muka-atas"
+        ]
+      },
+      {
+        "type": "shape-zones",
+        "form": "kubus",
+        "targets": [
+          "sisi-depan"
+        ]
+      },
+      {
+        "type": "shape-grid",
+        "rows": [
+          [
+            "kubus@bucu-depan",
+            "kon@bucu-puncak"
+          ]
+        ]
+      },
+      {
+        "type": "shape-zones",
+        "form": "silinder",
+        "targets": [
+          "tapak-atas",
+          "tapak-bawah",
+          "lengkung"
+        ]
+      },
+      {
+        "type": "shape-grid",
+        "rows": [
+          [
+            "kubus@putar",
+            "kuboid@putar"
+          ]
+        ]
+      },
+      {
+        "type": "shape-zones",
+        "form": "piramid-persegi",
+        "targets": [
+          "putar"
+        ]
+      },
+      {
+        "type": "shape-grid",
+        "rows": [
+          [
+            "kon",
+            "silinder",
+            "sfera"
+          ]
+        ]
+      }
+    ],
+    "cuba": [
+      {
+        "type": "shape-zones",
+        "form": "kubus",
+        "targets": [
+          "muka-atas",
+          "sisi-kanan",
+          "bucu-depan"
+        ]
+      },
+      {
+        "type": "shape-zones",
+        "form": "silinder",
+        "targets": [
+          "tapak-atas",
+          "tapak-bawah",
+          "lengkung"
+        ]
+      },
+      {
+        "type": "shape-zones",
+        "form": "kubus",
+        "targets": [
+          "sisi-depan",
+          "bucu-depan",
+          "muka-depan"
+        ]
+      },
+      {
+        "type": "shape-zones",
+        "form": "silinder",
+        "targets": [
+          "tapak-atas",
+          "lengkung",
+          "tapak-bawah"
+        ]
+      }
+    ],
+    "core": [
+      {
+        "type": "shape-zones",
+        "form": "kubus",
+        "targets": [
+          "muka-atas"
+        ],
+        "accessibleBrief": "Satu muka kubus disorot",
+        "showResult": "on-feedback"
+      },
+      {
+        "type": "shape-zones",
+        "form": "kubus",
+        "targets": [
+          "sisi-depan"
+        ],
+        "accessibleBrief": "Satu sisi kubus disorot",
+        "showResult": "on-feedback"
+      },
+      {
+        "type": "shape-zones",
+        "form": "kon",
+        "targets": [
+          "bucu-puncak"
+        ],
+        "accessibleBrief": "Hujung kon ditandakan satu titik",
+        "showResult": "on-feedback"
+      },
+      {
+        "type": "shape-grid",
+        "rows": [
+          [
+            "kubus",
+            "sfera",
+            "silinder"
+          ]
+        ],
+        "accessibleBrief": "Ketiga-tiga bentuk 3D dipaparkan",
+        "showResult": "on-feedback"
+      },
+      {
+        "type": "shape-zones",
+        "form": "silinder",
+        "targets": [
+          "putar"
+        ],
+        "accessibleBrief": "Silinder dipusing untuk menunjukkan bahagian atas dan bawah",
+        "showResult": "on-feedback"
+      }
+    ],
+    "bonus": [
+      {
+        "type": "shape-zones",
+        "form": "silinder",
+        "targets": [],
+        "accessibleBrief": "Paparan silinder 3D; tiga zon neutral",
+        "showResult": "on-feedback"
+      },
+      {
+        "type": "shape-zones",
+        "form": "kubus",
+        "targets": [
+          "putar"
+        ],
+        "accessibleBrief": "Kubus dalam dua pandangan dengan bucu belakang ditanda putus-putus",
+        "showResult": "on-feedback"
+      },
+      {
+        "type": "shape-zones",
+        "form": "piramid-persegi",
+        "targets": [
+          "putar"
+        ],
+        "accessibleBrief": "Piramid bertapak persegi, pusingan atau tiga pandangan berlabel sehingga semua lapan sisi boleh dikira.",
+        "showResult": "on-feedback"
+      },
+      {
+        "type": "shape-zones",
+        "form": "kon",
+        "targets": [
+          "putar-tapak"
+        ],
+        "accessibleBrief": "Kon tanpa hiasan dengan pandangan tapak",
+        "showResult": "on-feedback"
+      },
+      {
+        "type": "shape-grid",
+        "rows": [
+          [
+            "kubus@muka-atas",
+            "kubus@sisi-depan",
+            "kubus@bucu-depan"
+          ]
+        ],
+        "accessibleBrief": "Tiga kubus berlabel A, B dan C dengan tanda seperti pilihan",
+        "showResult": "on-feedback"
+      }
+    ]
+  },
+  "pola-bentuk-3d": {
+    "teroka": [
+      {
+        "type": "shape-sequence",
+        "tokens": [
+          "kubus",
+          "silinder",
+          "kubus",
+          "silinder"
+        ]
+      },
+      {
+        "type": "shape-sequence",
+        "tokens": [
+          "kon",
+          "kon",
+          "sfera",
+          "kon",
+          "kon",
+          "sfera"
+        ]
+      },
+      {
+        "type": "shape-sequence",
+        "tokens": [
+          "kubus",
+          "kon",
+          "sfera",
+          "kubus",
+          null,
+          "sfera"
+        ]
+      }
+    ],
+    "cuba": [
+      {
+        "type": "shape-sequence",
+        "tokens": [
+          "kubus",
+          "sfera",
+          "kubus",
+          null
+        ]
+      },
+      {
+        "type": "shape-sequence",
+        "tokens": [
+          "silinder",
+          "silinder",
+          "kubus",
+          null,
+          "silinder",
+          "kubus"
+        ]
+      },
+      {
+        "type": "shape-sequence",
+        "tokens": [
+          "kon",
+          "kuboid",
+          "kon",
+          "kuboid",
+          null,
+          null
+        ]
+      },
+      {
+        "type": "shape-sequence",
+        "tokens": [
+          "sfera",
+          "kubus",
+          "silinder",
+          null,
+          null,
+          null
+        ]
+      }
+    ],
+    "core": [
+      {
+        "type": "shape-sequence",
+        "tokens": [
+          "kubus",
+          "silinder",
+          "kubus",
+          "silinder",
+          null
+        ],
+        "accessibleBrief": "Lima slot dengan pola yang disebut",
+        "showResult": "on-feedback"
+      },
+      {
+        "type": "shape-sequence",
+        "tokens": [
+          "kon",
+          "kon",
+          "sfera",
+          "kon",
+          "kon",
+          null
+        ],
+        "accessibleBrief": "Enam slot dengan dua unit",
+        "showResult": "on-feedback"
+      },
+      {
+        "type": "shape-sequence",
+        "tokens": [
+          "sfera",
+          "kuboid",
+          "sfera",
+          null
+        ],
+        "accessibleBrief": "Empat slot dengan pola AB",
+        "showResult": "on-feedback"
+      },
+      {
+        "type": "shape-sequence",
+        "tokens": [
+          "kubus",
+          "kon",
+          "silinder",
+          "kubus",
+          null,
+          "silinder"
+        ],
+        "accessibleBrief": "Enam slot dengan tempat kelima kosong",
+        "showResult": "on-feedback"
+      },
+      {
+        "type": "shape-choice-bank",
+        "source": "choices",
+        "accessibleBrief": "Tiga barisan model seperti pilihan",
+        "showResult": "on-feedback"
+      }
+    ],
+    "bonus": [
+      {
+        "type": "shape-sequence",
+        "tokens": [
+          "kon",
+          "silinder",
+          "silinder",
+          "kon",
+          "silinder",
+          "silinder"
+        ],
+        "accessibleBrief": "Enam objek, dibaca dari kiri",
+        "showResult": "on-feedback"
+      },
+      {
+        "type": "shape-sequence",
+        "tokens": [
+          "sfera",
+          null,
+          "kubus",
+          "sfera",
+          "sfera",
+          "kubus"
+        ],
+        "accessibleBrief": "Enam slot dengan slot kedua kosong",
+        "showResult": "on-feedback"
+      },
+      {
+        "type": "shape-sequence",
+        "tokens": [
+          "kuboid",
+          "kon",
+          "sfera",
+          "kuboid",
+          "kon",
+          "sfera",
+          null,
+          null
+        ],
+        "accessibleBrief": "Enam model dan dua slot sambungan",
+        "showResult": "on-feedback"
+      },
+      {
+        "type": "shape-choice-bank",
+        "source": "choices",
+        "accessibleBrief": "Tiga baris objek sebenar maya",
+        "showResult": "on-feedback"
+      },
+      {
+        "type": "shape-sequence",
+        "tokens": [
+          "kon",
+          "silinder",
+          "sfera",
+          null,
+          "silinder",
+          "sfera"
+        ],
+        "accessibleBrief": "Enam slot dengan slot keempat kosong",
+        "showResult": "on-feedback"
+      }
+    ]
+  },
+  "bina-bentuk-3d": {
+    "teroka": [
+      {
+        "type": "shape-composition",
+        "name": "pondok-pelan",
+        "parts": [
+          "kuboid@slot-badan",
+          "piramid-persegi@slot-bumbung"
+        ]
+      },
+      {
+        "type": "shape-composition",
+        "name": "pondok",
+        "parts": [
+          "kuboid@badan",
+          "piramid-persegi@bumbung"
+        ]
+      },
+      {
+        "type": "shape-composition",
+        "name": "menara",
+        "parts": [
+          "kubus@bawah",
+          "silinder@atas"
+        ]
+      }
+    ],
+    "cuba": [
+      {
+        "type": "shape-composition",
+        "name": "pondok-pelan",
+        "parts": [
+          "kuboid@slot-badan",
+          "piramid-persegi@slot-bumbung"
+        ]
+      },
+      {
+        "type": "shape-composition",
+        "name": "robot",
+        "parts": [
+          "kuboid@slot-badan",
+          "kubus@slot-kepala"
+        ]
+      },
+      {
+        "type": "shape-composition",
+        "name": "aiskrim",
+        "parts": [
+          "kon@slot-bawah-terbalik",
+          "sfera@slot-atas"
+        ]
+      },
+      {
+        "type": "shape-composition",
+        "name": "kanvas-3d",
+        "parts": []
+      }
+    ],
+    "core": [
+      {
+        "type": "shape-composition",
+        "name": "pondok-pelan",
+        "parts": [
+          "kuboid@slot-badan",
+          "piramid-persegi@slot-bumbung"
+        ],
+        "accessibleBrief": "Pelan pondok dengan slot badan panjang",
+        "showResult": "on-feedback"
+      },
+      {
+        "type": "shape-composition",
+        "name": "pondok-pelan",
+        "parts": [
+          "kuboid",
+          "piramid-persegi@slot-bumbung"
+        ],
+        "accessibleBrief": "Slot bumbung segi tiga dalam dua pandangan, tapak persegi jelas",
+        "showResult": "on-feedback"
+      },
+      {
+        "type": "shape-choice-bank",
+        "source": "choices",
+        "accessibleBrief": "Tiga menara seperti pilihan",
+        "showResult": "on-feedback"
+      },
+      {
+        "type": "shape-composition",
+        "name": "robot",
+        "parts": [
+          "kubus@kepala",
+          "kuboid@badan",
+          "silinder@kaki-kiri",
+          "silinder@kaki-kanan"
+        ],
+        "accessibleBrief": "Robot dengan kepala kubus, badan kuboid, anggota silinder",
+        "showResult": "on-feedback"
+      },
+      {
+        "type": "shape-composition",
+        "name": "robot",
+        "parts": [
+          "kubus@kepala",
+          "kuboid@badan",
+          "silinder@kaki-kiri",
+          "silinder@kaki-kanan"
+        ],
+        "accessibleBrief": "Robot dengan dua kaki silinder tegak",
+        "showResult": "on-feedback"
+      }
+    ],
+    "bonus": [
+      {
+        "type": "shape-composition",
+        "name": "aiskrim",
+        "parts": [
+          "kon@bawah-terbalik",
+          "sfera@atas"
+        ],
+        "accessibleBrief": "Model aiskrim daripada sfera penuh yang diletakkan atas kon terbalik",
+        "showResult": "on-feedback"
+      },
+      {
+        "type": "shape-pairs",
+        "pairs": [
+          [
+            "kubus",
+            "kubus"
+          ],
+          [
+            "kubus",
+            "silinder"
+          ],
+          [
+            "silinder",
+            "silinder"
+          ]
+        ],
+        "accessibleBrief": "Tiga pasangan blok",
+        "showResult": "on-feedback"
+      },
+      {
+        "type": "shape-composition",
+        "name": "pondok-banding",
+        "parts": [
+          "kuboid@badan",
+          "piramid-persegi@asal",
+          "kon@ganti"
+        ],
+        "accessibleBrief": "Pondok sebelum dan selepas dengan badan memanjang sama",
+        "showResult": "on-feedback"
+      },
+      {
+        "type": "shape-grid",
+        "rows": [
+          [
+            "sfera",
+            "kon@terbalik",
+            "kuboid"
+          ]
+        ],
+        "accessibleBrief": "Tiga pilihan dasar pada meja sama",
+        "showResult": "on-feedback"
+      },
+      {
+        "type": "shape-composition",
+        "name": "kereta",
+        "parts": [
+          "kuboid@badan",
+          "silinder@roda-kiri",
+          "silinder@roda-kanan"
+        ],
+        "accessibleBrief": "Kenderaan stilis: satu kuboid dan dua silinder mendatar sebagai penggelek yang kelihatan sepenuhnya",
+        "showResult": "on-feedback"
+      }
+    ]
+  },
+  "kenali-bentuk-2d": {
+    "teroka": [
+      {
+        "type": "shape-trace-gallery",
+        "examples": [
+          {
+            "type": "shape-trace",
+            "form": "kubus",
+            "result": "segi-empat-sama",
+            "stage": "trace"
+          },
+          {
+            "type": "shape-trace",
+            "form": "silinder",
+            "result": "bulatan",
+            "stage": "trace"
+          },
+          {
+            "type": "shape-trace",
+            "form": "kuboid",
+            "result": "segi-empat-tepat",
+            "stage": "trace"
+          },
+          {
+            "type": "shape-trace",
+            "form": "piramid-persegi",
+            "result": "segi-tiga",
+            "stage": "trace"
+          }
+        ]
+      },
+      {
+        "type": "shape-grid",
+        "rows": [
+          [
+            "bulatan",
+            "segi-tiga"
+          ]
+        ]
+      },
+      {
+        "type": "shape-grid",
+        "rows": [
+          [
+            "segi-empat-sama",
+            "segi-empat-tepat"
+          ]
+        ]
+      },
+      {
+        "type": "shape-grid",
+        "rows": [
+          [
+            "segi-tiga",
+            "segi-tiga@pusing"
+          ]
+        ]
+      }
+    ],
+    "cuba": [
+      {
+        "type": "shape-trace",
+        "form": "silinder",
+        "result": "bulatan",
+        "stage": "trace"
+      },
+      {
+        "type": "shape-grid",
+        "rows": [
+          [
+            "segi-tiga@besar",
+            "bulatan@kecil",
+            "segi-tiga@kecil"
+          ]
+        ]
+      },
+      {
+        "type": "shape-grid",
+        "rows": [
+          [
+            "segi-empat-tepat",
+            "segi-empat-sama",
+            "segi-tiga"
+          ]
+        ]
+      },
+      {
+        "type": "shape-grid",
+        "rows": [
+          [
+            "segi-tiga",
+            "segi-tiga@pusing"
+          ]
+        ]
+      }
+    ],
+    "core": [
+      {
+        "type": "shape-grid",
+        "rows": [
+          [
+            "bulatan"
+          ]
+        ],
+        "accessibleBrief": "Kad bulatan pandangan atas",
+        "showResult": "on-feedback"
+      },
+      {
+        "type": "shape-grid",
+        "rows": [
+          [
+            "segi-tiga"
+          ]
+        ],
+        "accessibleBrief": "Rajah segi tiga",
+        "showResult": "on-feedback"
+      },
+      {
+        "type": "shape-grid",
+        "rows": [
+          [
+            "segi-empat-sama"
+          ]
+        ],
+        "accessibleBrief": "Kad persegi",
+        "showResult": "on-feedback"
+      },
+      {
+        "type": "shape-grid",
+        "rows": [
+          [
+            "segi-tiga",
+            "segi-empat-tepat",
+            "bulatan"
+          ]
+        ],
+        "accessibleBrief": "Tiga papan seperti pilihan",
+        "showResult": "on-feedback"
+      },
+      {
+        "type": "shape-grid",
+        "rows": [
+          [
+            "segi-tiga@pusing"
+          ]
+        ],
+        "accessibleBrief": "Segi tiga condong",
+        "showResult": "on-feedback"
+      }
+    ],
+    "bonus": [
+      {
+        "type": "shape-trace",
+        "form": "silinder",
+        "result": "bulatan",
+        "stage": "setup",
+        "accessibleBrief": "Tin dan kesan surihan tapak",
+        "showResult": "on-feedback"
+      },
+      {
+        "type": "shape-trace",
+        "form": "kubus",
+        "result": "segi-empat-sama",
+        "stage": "setup",
+        "accessibleBrief": "Dadu dan kesan surihan satu muka",
+        "showResult": "on-feedback"
+      },
+      {
+        "type": "shape-pairs",
+        "pairs": [
+          [
+            "segi-tiga",
+            "bulatan"
+          ],
+          [
+            "bulatan@besar",
+            "bulatan@kecil"
+          ],
+          [
+            "segi-empat-tepat",
+            "segi-empat-sama"
+          ]
+        ],
+        "accessibleBrief": "Tiga pasangan kepingan seperti pilihan",
+        "showResult": "on-feedback"
+      },
+      {
+        "type": "shape-grid",
+        "rows": [
+          [
+            "segi-empat-tepat@tegak"
+          ]
+        ],
+        "accessibleBrief": "Pandangan hadapan papan pintu rata dan memanjang",
+        "showResult": "on-feedback"
+      },
+      {
+        "type": "shape-pairs",
+        "pairs": [
+          [
+            "bulatan",
+            "segi-tiga"
+          ],
+          [
+            "segi-tiga",
+            "segi-empat-sama"
+          ],
+          [
+            "segi-empat-sama",
+            "segi-empat-tepat"
+          ]
+        ],
+        "accessibleBrief": "Tiga pasangan bentuk rata",
+        "showResult": "on-feedback"
+      }
+    ]
+  },
+  "ciri-bentuk-2d": {
+    "teroka": [
+      {
+        "type": "shape-grid",
+        "rows": [
+          [
+            "segi-tiga@sisi-bawah",
+            "bulatan@lengkung"
+          ]
+        ]
+      },
+      {
+        "type": "shape-zones",
+        "form": "segi-tiga",
+        "targets": [
+          "bucu-atas",
+          "bucu-kiri",
+          "bucu-kanan"
+        ]
+      },
+      {
+        "type": "shape-grid",
+        "rows": [
+          [
+            "segi-empat-sama@bucu-semua",
+            "segi-empat-tepat@bucu-semua"
+          ]
+        ]
+      }
+    ],
+    "cuba": [
+      {
+        "type": "shape-grid",
+        "rows": [
+          [
+            "bulatan@lengkung",
+            "segi-tiga@sisi-bawah",
+            "segi-empat-sama@sisi-kanan"
+          ]
+        ]
+      },
+      {
+        "type": "shape-zones",
+        "form": "segi-tiga",
+        "targets": [
+          "bucu-atas",
+          "bucu-kiri",
+          "bucu-kanan"
+        ]
+      },
+      {
+        "type": "shape-zones",
+        "form": "segi-empat-sama",
+        "targets": [
+          "sisi-atas",
+          "sisi-kanan",
+          "sisi-bawah",
+          "sisi-kiri"
+        ]
+      },
+      {
+        "type": "shape-zones",
+        "form": "segi-tiga",
+        "targets": [
+          "sisi-bawah",
+          "bucu-atas",
+          "muka-tengah"
+        ]
+      }
+    ],
+    "core": [
+      {
+        "type": "shape-zones",
+        "form": "segi-tiga",
+        "targets": [
+          "bucu-atas"
+        ],
+        "accessibleBrief": "Segi tiga dengan satu penjuru bertitik",
+        "showResult": "on-feedback"
+      },
+      {
+        "type": "shape-zones",
+        "form": "bulatan",
+        "targets": [
+          "lengkung-separa"
+        ],
+        "accessibleBrief": "Bulatan dengan jejak luar separa bermula",
+        "showResult": "on-feedback"
+      },
+      {
+        "type": "shape-zones",
+        "form": "segi-tiga",
+        "targets": [],
+        "accessibleBrief": "Segi tiga dengan sisi boleh disentuh",
+        "showResult": "on-feedback"
+      },
+      {
+        "type": "shape-zones",
+        "form": "segi-empat-sama",
+        "targets": [],
+        "accessibleBrief": "Persegi sederhana",
+        "showResult": "on-feedback"
+      },
+      {
+        "type": "shape-grid",
+        "rows": [
+          [
+            "bulatan",
+            "segi-tiga",
+            "segi-empat-sama"
+          ]
+        ],
+        "accessibleBrief": "Tiga kepingan seperti pilihan",
+        "showResult": "on-feedback"
+      }
+    ],
+    "bonus": [
+      {
+        "type": "shape-zones",
+        "form": "bulatan",
+        "targets": [],
+        "accessibleBrief": "Bulatan tanpa garis lain",
+        "showResult": "on-feedback"
+      },
+      {
+        "type": "shape-grid",
+        "rows": [
+          [
+            "segi-empat-tepat@tegak",
+            "segi-empat-tepat@pusing"
+          ]
+        ],
+        "accessibleBrief": "Kad memanjang tegak dan kad sama dipusing",
+        "showResult": "on-feedback"
+      },
+      {
+        "type": "shape-grid",
+        "rows": [
+          [
+            "segi-empat-sama",
+            "segi-empat-tepat"
+          ]
+        ],
+        "accessibleBrief": "Dua kad jelas terpisah",
+        "showResult": "on-feedback"
+      },
+      {
+        "type": "shape-grid",
+        "rows": [
+          [
+            "segi-tiga@bucu-atas",
+            "segi-tiga@sisi-bawah",
+            "segi-tiga@muka-tengah"
+          ]
+        ],
+        "accessibleBrief": "Tiga rajah segi tiga seperti pilihan",
+        "showResult": "on-feedback"
+      },
+      {
+        "type": "shape-grid",
+        "rows": [
+          [
+            "segi-tiga",
+            "segi-empat-sama",
+            "bulatan"
+          ]
+        ],
+        "accessibleBrief": "Tiga pilihan kad tanpa jawapan ditanda",
+        "showResult": "on-feedback"
+      }
+    ]
+  },
+  "pola-bentuk-2d": {
+    "teroka": [
+      {
+        "type": "shape-sequence",
+        "tokens": [
+          "bulatan",
+          "segi-tiga",
+          "bulatan",
+          "segi-tiga"
+        ]
+      },
+      {
+        "type": "shape-sequence",
+        "tokens": [
+          "bulatan",
+          "segi-empat-sama",
+          "segi-tiga",
+          "bulatan",
+          null,
+          "segi-tiga"
+        ]
+      },
+      {
+        "type": "shape-sequence",
+        "tokens": [
+          "bulatan",
+          "segi-tiga",
+          null,
+          null
+        ]
+      }
+    ],
+    "cuba": [
+      {
+        "type": "shape-sequence",
+        "tokens": [
+          "segi-tiga",
+          "bulatan",
+          "segi-tiga",
+          null
+        ]
+      },
+      {
+        "type": "shape-sequence",
+        "tokens": [
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "type": "shape-sequence",
+        "tokens": [
+          "bulatan",
+          "segi-tiga",
+          "segi-empat-tepat",
+          "bulatan",
+          null,
+          "segi-empat-tepat"
+        ]
+      },
+      {
+        "type": "shape-sequence",
+        "tokens": [
+          "segi-tiga",
+          "segi-tiga",
+          "bulatan",
+          null,
+          null,
+          null
+        ]
+      }
+    ],
+    "core": [
+      {
+        "type": "shape-sequence",
+        "tokens": [
+          "bulatan",
+          "segi-tiga",
+          "bulatan",
+          "segi-tiga",
+          null
+        ],
+        "accessibleBrief": "Lima klip bendera",
+        "showResult": "on-feedback"
+      },
+      {
+        "type": "shape-sequence",
+        "tokens": [
+          "segi-empat-sama",
+          "segi-empat-sama",
+          "bulatan",
+          "segi-empat-sama",
+          "segi-empat-sama",
+          null
+        ],
+        "accessibleBrief": "Enam keping kad; slot terakhir kosong",
+        "showResult": "on-feedback"
+      },
+      {
+        "type": "shape-sequence",
+        "tokens": [
+          "segi-tiga",
+          "bulatan",
+          "segi-empat-tepat",
+          "segi-tiga",
+          null,
+          "segi-empat-tepat"
+        ],
+        "accessibleBrief": "Enam slot; slot kelima kosong",
+        "showResult": "on-feedback"
+      },
+      {
+        "type": "shape-choice-bank",
+        "source": "choices",
+        "accessibleBrief": "Tiga barisan kad seperti pilihan",
+        "showResult": "on-feedback"
+      },
+      {
+        "type": "shape-sequence",
+        "tokens": [
+          "segi-empat-tepat",
+          "bulatan",
+          "segi-empat-tepat",
+          null
+        ],
+        "accessibleBrief": "Empat slot AB",
+        "showResult": "on-feedback"
+      }
+    ],
+    "bonus": [
+      {
+        "type": "shape-sequence",
+        "tokens": [
+          "bulatan",
+          "bulatan",
+          "segi-tiga",
+          "bulatan",
+          "bulatan",
+          "segi-tiga"
+        ],
+        "accessibleBrief": "Enam bentuk seperti soalan",
+        "showResult": "on-feedback"
+      },
+      {
+        "type": "shape-sequence",
+        "tokens": [
+          "segi-empat-sama",
+          null,
+          "bulatan",
+          "segi-empat-sama",
+          "segi-tiga",
+          "bulatan"
+        ],
+        "accessibleBrief": "Enam slot; slot kedua kosong",
+        "showResult": "on-feedback"
+      },
+      {
+        "type": "shape-sequence",
+        "tokens": [
+          "bulatan",
+          "segi-tiga",
+          "segi-empat-sama",
+          "bulatan",
+          "segi-tiga",
+          "segi-empat-sama",
+          null,
+          null
+        ],
+        "accessibleBrief": "Dua unit lengkap dipaparkan diikuti dua tempat kosong",
+        "showResult": "on-feedback"
+      },
+      {
+        "type": "shape-choice-bank",
+        "source": "choices",
+        "accessibleBrief": "Tiga baris bentuk seperti pilihan",
+        "showResult": "on-feedback"
+      },
+      {
+        "type": "shape-grid",
+        "rows": [
+          [
+            "bulatan",
+            "segi-tiga",
+            "bulatan",
+            "segi-tiga"
+          ],
+          [
+            "bulatan@biru",
+            "segi-tiga@biru",
+            "bulatan@biru",
+            "segi-tiga@biru"
+          ]
+        ],
+        "accessibleBrief": "Dua baris sama dengan warna berbeza",
+        "showResult": "on-feedback"
+      }
+    ]
+  },
+  "corak-bentuk-2d": {
+    "teroka": [
+      {
+        "type": "shape-composition",
+        "name": "poster-kapal",
+        "parts": [
+          "segi-tiga@layar",
+          "segi-empat-tepat@badan",
+          "bulatan@tingkap-kiri",
+          "bulatan@tingkap-tengah",
+          "bulatan@tingkap-kanan"
+        ]
+      },
+      {
+        "type": "shape-composition",
+        "name": "poster-kapal",
+        "parts": [
+          "segi-tiga@slot-layar",
+          "segi-empat-tepat@slot-badan",
+          "bulatan@slot-tingkap"
+        ]
+      },
+      {
+        "type": "shape-composition",
+        "name": "poster-bunga",
+        "parts": [
+          "bulatan@tengah",
+          "bulatan@kelopak-atas",
+          "bulatan@kelopak-kanan",
+          "bulatan@kelopak-bawah",
+          "bulatan@kelopak-kiri"
+        ]
+      }
+    ],
+    "cuba": [
+      {
+        "type": "shape-composition",
+        "name": "poster-kapal",
+        "parts": [
+          "segi-tiga@slot-layar",
+          "segi-empat-tepat@slot-badan"
+        ]
+      },
+      {
+        "type": "shape-composition",
+        "name": "poster-kapal",
+        "parts": [
+          "bulatan@slot-tingkap"
+        ]
+      },
+      {
+        "type": "shape-composition",
+        "name": "poster-bunga",
+        "parts": [
+          "bulatan@slot-tengah",
+          "bulatan@slot-kelopak-atas",
+          "bulatan@slot-kelopak-kanan",
+          "bulatan@slot-kelopak-bawah",
+          "bulatan@slot-kelopak-kiri"
+        ]
+      },
+      {
+        "type": "shape-composition",
+        "name": "kanvas-2d",
+        "parts": []
+      }
+    ],
+    "core": [
+      {
+        "type": "shape-composition",
+        "name": "poster-kapal",
+        "parts": [
+          "segi-tiga@layar",
+          "segi-empat-tepat@badan",
+          "bulatan@tingkap-kiri",
+          "bulatan@tingkap-tengah",
+          "bulatan@tingkap-kanan"
+        ],
+        "accessibleBrief": "Poster kapal rata",
+        "showResult": "on-feedback"
+      },
+      {
+        "type": "shape-composition",
+        "name": "poster-kapal",
+        "parts": [
+          "bulatan@slot-tingkap"
+        ],
+        "accessibleBrief": "Papan dengan ruang tingkap bulat",
+        "showResult": "on-feedback"
+      },
+      {
+        "type": "shape-composition",
+        "name": "poster-robot",
+        "parts": [
+          "segi-empat-sama@kepala",
+          "segi-empat-tepat@badan"
+        ],
+        "accessibleBrief": "Poster robot dengan kepala persegi",
+        "showResult": "on-feedback"
+      },
+      {
+        "type": "shape-composition",
+        "name": "poster-kapal",
+        "parts": [
+          "segi-tiga@layar",
+          "segi-empat-tepat@badan",
+          "bulatan@tingkap-kiri",
+          "bulatan@tingkap-tengah",
+          "bulatan@tingkap-kanan"
+        ],
+        "accessibleBrief": "Poster kapal dengan tepat tiga tingkap sama saiz",
+        "showResult": "on-feedback"
+      },
+      {
+        "type": "shape-composition",
+        "name": "poster-kapal",
+        "parts": [
+          "segi-empat-tepat@slot-badan"
+        ],
+        "accessibleBrief": "Bingkai segi empat tepat memanjang",
+        "showResult": "on-feedback"
+      }
+    ],
+    "bonus": [
+      {
+        "type": "shape-grid",
+        "rows": [
+          [
+            "segi-tiga@kuning",
+            "segi-tiga@merah"
+          ]
+        ],
+        "accessibleBrief": "Layar sebelum dan selepas diwarnakan",
+        "showResult": "on-feedback"
+      },
+      {
+        "type": "shape-grid",
+        "rows": [
+          [
+            "bulatan",
+            "bulatan",
+            "segi-tiga"
+          ]
+        ],
+        "accessibleBrief": "Poster dengan dua bulatan dan satu segi tiga; tunjuk bilangan yang diminta secara visual",
+        "showResult": "on-feedback"
+      },
+      {
+        "type": "shape-composition",
+        "name": "poster-kapal",
+        "parts": [
+          "segi-tiga@layar",
+          "segi-empat-tepat@badan",
+          "bulatan@tingkap-kiri",
+          "bulatan@tingkap-tengah",
+          "bulatan@tingkap-kanan"
+        ],
+        "accessibleBrief": "Poster diperbuat hanya daripada segi tiga, segi empat tepat bukan persegi, dan bulatan",
+        "showResult": "on-feedback"
+      },
+      {
+        "type": "shape-composition",
+        "name": "poster-kapal",
+        "parts": [
+          "segi-tiga@slot-layar",
+          "bulatan@slot-tingkap"
+        ],
+        "accessibleBrief": "Satu slot segi tiga dan satu slot bulatan",
+        "showResult": "on-feedback"
+      },
+      {
+        "type": "shape-grid",
+        "rows": [
+          [
+            "bulatan",
+            "segi-tiga",
+            "segi-empat-sama",
+            "segi-empat-tepat"
+          ]
+        ],
+        "accessibleBrief": "Dua susun atur contoh dengan inventori kepingan ditunjukkan",
+        "showResult": "on-feedback"
+      }
+    ]
+  },
+  "selesaikan-bentuk": {
+    "teroka": [
+      {
+        "type": "shape-grid",
+        "rows": [
+          [
+            "piramid-persegi@kira-bucu",
+            "kon@kira-bucu"
+          ]
+        ]
+      },
+      {
+        "type": "shape-sequence",
+        "tokens": [
+          "segi-tiga",
+          "bulatan",
+          "segi-tiga",
+          "bulatan",
+          "segi-tiga",
+          "bulatan",
+          "segi-tiga",
+          null
+        ],
+        "numbered": true
+      },
+      {
+        "type": "shape-pairs",
+        "pairs": [
+          [
+            "segi-empat-sama",
+            "segi-empat-tepat"
+          ],
+          [
+            "segi-empat-sama",
+            "segi-tiga"
+          ],
+          [
+            "segi-empat-tepat",
+            "segi-tiga"
+          ]
+        ]
+      }
+    ],
+    "cuba": [
+      {
+        "type": "shape-trace",
+        "form": "kubus",
+        "result": "segi-empat-sama",
+        "stage": "trace"
+      },
+      {
+        "type": "shape-grid",
+        "rows": [
+          [
+            "kon",
+            "piramid-persegi",
+            "sfera"
+          ]
+        ]
+      },
+      {
+        "type": "shape-sequence",
+        "tokens": [
+          "bulatan",
+          "segi-tiga",
+          "bulatan",
+          "segi-tiga",
+          "bulatan",
+          "segi-tiga",
+          "bulatan",
+          null
+        ],
+        "numbered": true
+      },
+      {
+        "type": "shape-composition",
+        "name": "kira-sisi",
+        "parts": [
+          null,
+          null
+        ]
+      }
+    ],
+    "core": [
+      {
+        "type": "shape-trace",
+        "form": "silinder",
+        "result": "bulatan",
+        "stage": "setup",
+        "accessibleBrief": "Silinder dan kertas kosong",
+        "showResult": "on-feedback"
+      },
+      {
+        "type": "shape-grid",
+        "rows": [
+          [
+            "piramid-persegi",
+            "kon",
+            "sfera"
+          ]
+        ],
+        "accessibleBrief": "Tiga model sebenar tanpa label jawapan; tanda ciri hanya selepas pilihan.",
+        "showResult": "on-feedback"
+      },
+      {
+        "type": "shape-sequence",
+        "tokens": [
+          "bulatan",
+          "segi-empat-sama",
+          "bulatan",
+          "segi-empat-sama",
+          "bulatan",
+          "segi-empat-sama",
+          "bulatan",
+          null
+        ],
+        "numbered": true,
+        "accessibleBrief": "Lapan slot bernombor; bulatan, segi empat sama, bulatan, segi empat sama, bulatan, segi empat sama, bulatan, kosong.",
+        "showResult": "on-feedback"
+      },
+      {
+        "type": "shape-grid",
+        "rows": [
+          [
+            "bulatan",
+            "segi-empat-sama",
+            "segi-tiga"
+          ]
+        ],
+        "accessibleBrief": "Tiga kad untuk layar, setara saiz",
+        "showResult": "on-feedback"
+      },
+      {
+        "type": "shape-pairs",
+        "pairs": [
+          [
+            "segi-empat-sama",
+            "segi-empat-sama"
+          ],
+          [
+            "segi-tiga",
+            "segi-empat-tepat"
+          ],
+          [
+            "segi-tiga",
+            "segi-tiga"
+          ]
+        ],
+        "accessibleBrief": "Lukis tiga pasangan kad mengikut pilihan, tanpa jumlah sisi sehingga murid menjawab.",
+        "showResult": "on-feedback"
+      }
+    ],
+    "bonus": [
+      {
+        "type": "shape-trace",
+        "form": "kubus",
+        "result": "segi-empat-sama",
+        "stage": "setup",
+        "accessibleBrief": "Satu muka kubus menyentuh kertas, hasil surihan tidak ditanda",
+        "showResult": "on-feedback"
+      },
+      {
+        "type": "shape-composition",
+        "name": "poster-kereta",
+        "parts": [
+          "segi-empat-tepat@badan",
+          "bulatan@slot-roda"
+        ],
+        "accessibleBrief": "Slot roda pada poster dan tiga kepingan",
+        "showResult": "on-feedback"
+      },
+      {
+        "type": "shape-sequence",
+        "tokens": [
+          "bulatan",
+          "segi-empat-sama",
+          "segi-tiga",
+          "bulatan",
+          "segi-empat-sama",
+          "segi-tiga",
+          null,
+          null
+        ],
+        "accessibleBrief": "Dua unit lengkap dan dua slot kosong selepasnya",
+        "showResult": "on-feedback"
+      },
+      {
+        "type": "shape-composition",
+        "name": "robot",
+        "parts": [
+          "kubus@kepala",
+          "kuboid@badan"
+        ],
+        "accessibleBrief": "Robot kepala kubus dan badan kuboid memanjang",
+        "showResult": "on-feedback"
+      },
+      {
+        "type": "shape-grid",
+        "rows": [
+          [
+            "bulatan",
+            "segi-tiga"
+          ]
+        ],
+        "labels": [
+          "Kad A",
+          "Kad B"
+        ],
+        "accessibleBrief": "Kad A bulatan dan Kad B segi tiga dengan label jelas",
+        "showResult": "on-feedback"
+      }
+    ]
+  }
+}
