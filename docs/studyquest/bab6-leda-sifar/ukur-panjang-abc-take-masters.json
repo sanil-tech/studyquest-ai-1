@@ -386,5 +386,29 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/16dde7ea06bae0bfd19427c3096589be_speech_dc1f9f30.audio",
     "model": "gemini_2_5_flash_tts",
     "voice": "Leda"
+  },
+  "soalan-5-artikulasi": {
+    "input": "Kayu A: tujuh kiub. B: empat kiub. C: enam kiub. Mana paling panjang? Sentuh satu jawapan.\n\nKayu, A.\n\nKayu, B.\n\nKayu, C.",
+    "parts": [
+      {
+        "slot": "soalan-5-stem",
+        "text": "Kayu A tujuh kiub, B empat kiub, C enam kiub. Mana paling panjang? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-5-pilihan-0",
+        "text": "Kayu A."
+      },
+      {
+        "slot": "soalan-5-pilihan-1",
+        "text": "Kayu B."
+      },
+      {
+        "slot": "soalan-5-pilihan-2",
+        "text": "Kayu C."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/bf08938067ec4228ec8e04ac127ca257_speech_245b9727.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
   }
 }
