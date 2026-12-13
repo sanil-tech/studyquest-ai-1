@@ -976,6 +976,10 @@
       "text": "Timbang paket B.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/872ccebdb97010cef9d1caeb9c49a49e_speech_d4f28912.audio"
     },
+    "cuba-1-1": {
+      "text": "Sentuh paket B untuk timbang.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/deb75b4f49e1c560bfd991f89aed27aa_speech_37925747.audio"
+    },
     "cuba-1-1-pilihan-0": {
       "text": "Timbang paket A.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/aa05dda1aca2b61fddc787809db5bdde_speech_ce2f5650.audio"
@@ -983,6 +987,62 @@
     "cuba-1-1-pilihan-1": {
       "text": "Timbang paket B.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/872ccebdb97010cef9d1caeb9c49a49e_speech_d4f28912.audio"
+    },
+    "cuba-1-2": {
+      "text": "Pilih paket yang lebih ringan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6e68f46b5e011bc0622cbaec23cf6fdc_speech_253a7061.audio"
+    },
+    "cuba-1-2-pilihan-0": {
+      "text": "Paket A.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c803e1854f1dad0a24f04f66c287cecd_speech_269a8463.audio"
+    },
+    "cuba-1-2-pilihan-1": {
+      "text": "Paket B.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/15297756f2a6af01d4ba9700abd61d59_speech_b658eefc.audio"
+    },
+    "cuba-1-cuba": {
+      "text": "Banding bilangan kiub yang sama jisim.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/85a9c407e0fcef155b708d4c7453dd80_speech_a01ca925.audio"
+    },
+    "cuba-1-betul": {
+      "text": "Paket B seimbang dengan dua kiub. Dua kurang daripada empat. Tekan Pergi ke Ingat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/56ce6ac8819f4f9f4182726d2c77eb93_speech_54bd478c.audio"
+    },
+    "ingat-0-teka": {
+      "text": "Bilakah kamu berhenti menambah kiub? Sentuh kad untuk semak.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5ac8dfb057a5533d610d194e308059a7_speech_3d3b8895.audio"
+    },
+    "ingat-0-jawapan": {
+      "text": "Apabila kedua-dua piring sama tinggi. Tekan Kad seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a14330c617553a7a11ef99ec8b28db5a_speech_d2d6d03f.audio"
+    },
+    "ingat-1-teka": {
+      "text": "Kiub apa digunakan untuk banding jisim? Sentuh kad untuk semak.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5581135d112ef5151bb0abe956011aff_speech_99ca060c.audio"
+    },
+    "ingat-1-jawapan": {
+      "text": "Kiub yang sama jisim. Tekan Kad seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/54f6a5559c1f50f1e932bd4bc18ed6e5_speech_5a6ca00f.audio"
+    },
+    "ingat-2-teka": {
+      "text": "Dua objek seimbang dengan tiga dan lima kiub. Yang mana lebih ringan? Sentuh kad untuk semak.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/69f43d8bb3c17dee1c05aee93a1270b0_speech_392d1206.audio"
+    },
+    "ingat-2-jawapan": {
+      "text": "Objek yang seimbang dengan tiga kiub, jika setiap kiub sama jisim. Tekan Kad seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f772512882f456cac373def1e278b0b0_speech_b1d1f570.audio"
+    },
+    "ingat-3-teka": {
+      "text": "Mengapa kedua-dua objek mesti ditimbang dengan pemberat yang sama jisim? Sentuh kad untuk semak.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3c9209ca7431f1f53405d9cb53b32356_speech_d5390953.audio"
+    },
+    "ingat-3-jawapan": {
+      "text": "Supaya kita boleh banding bilangan pemberat dengan adil. Tekan Pergi ke Pengukuhan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b41a8127b5078e8ac0cb11070d4bc469_speech_01b7b226.audio"
+    },
+    "soalan-0-stem": {
+      "text": "Berapa kiub menyeimbangkan beg biru? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f4fb5e4b80ef8bbd998d479f42813824_speech_0a044088.audio"
     },
     "soalan-1-pilihan-1": {
       "text": "Sama berat.",
