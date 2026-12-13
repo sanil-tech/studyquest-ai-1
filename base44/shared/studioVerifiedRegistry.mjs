@@ -153,8 +153,8 @@ export const STUDIO_VERIFIED_REGISTRY=Object.freeze({
     ]
   },
   "ukur-panjang": {
-    "scriptHash": "d15b96bf6f58b154c852332bcf75bef00c0aefaf551e73c66d97e1d1bcf7a8d2",
-    "packageHash": "420a60c9e7072a3298d7b1168486e0edf2118ab2a2812b37029027e18a05890d",
+    "scriptHash": "3b1cd71b9a297377890333977c9d56b9108f20854f4e775fc6cdb15aa5aa7ff1",
+    "packageHash": "a5435bda52142fe7e923136c791e3c0d3dbf43feffe0a3d80329677c0dfb15c8",
     "exactSlots": [
       "opening",
       "closing",
