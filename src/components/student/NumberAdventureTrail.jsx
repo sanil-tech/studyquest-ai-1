@@ -22,6 +22,7 @@ import pulauMamutik from "@/assets/images/pulau-pecahan-mamutik.webp";
 import { JAM_STORY_ART } from "@/data/kssr/kenaliJamDraft.mjs";
 import pulauSulug from "@/assets/images/pulau-masa-sulug.webp";
 import pulauSapi from "@/assets/images/pulau-wang-sapi.webp";
+import pulauSukatan from "@/assets/images/pulau-sukatan-peta.jpg";
 import "@/components/pecahanMissionCards.css";
 import "./adventureIslands.css";
 
@@ -57,14 +58,14 @@ const GROUPS = {
   "add-sub": [[4,"Jejak Tambah"],[8,"Jejak Tolak"],[12,"Cabaran Suku"]],
 };
 const TONES = ["gold","mint","violet"];
-// Original 3D illustrations inspired by Sabah’s Tunku Abdul Rahman Park, not maps or site photos.
+// Original aerial island illustrations inspired by Sabah, not maps or site photos.
 const ISLANDS = [
   ["Pulau Nombor","Nombor hingga 100",pulauGaya,"0–100","number"],
   ["Pulau Tambah dan Tolak","Tambah dan Tolak (Asas)",pulauManukan,"+ −","add-sub"],
   ["Pulau Pecahan","Pecahan",pulauMamutik,"½","fraction"],
   ["Pulau Wang","Wang",pulauSapi,"RM","money"],
   ["Pulau Masa dan Waktu","Masa dan Waktu",pulauSulug,CLOCK_MARK,"time"],
-  ["Pulau Sukatan","Panjang, Jisim dan Isi Padu Cecair","/pulau-sukatan.svg",<Ruler size={20} aria-hidden="true"/>,"sukatan"],
+  ["Pulau Sukatan","Panjang, Jisim dan Isi Padu Cecair",pulauSukatan,<Ruler size={20} aria-hidden="true"/>,"sukatan"],
 ];
 const chapterInfo = chapter => ISLANDS.find(row=>row[4]===chapter)||ISLANDS[0];
 

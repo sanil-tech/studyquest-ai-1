@@ -63,3 +63,13 @@ test("Bab 5 maps only named published missions and keeps their textbook order",(
  assert.match(url,/\?bab=/);
  assert.match(islandMissionAction("math",TIME_ISLAND_TOPIC,stops[1].lesson.id,"completed","time").to,/\?lessonId=jam$/);
 });
+
+test("Pulau Sukatan uses its own aerial art, not the temporary flat map placeholder",()=>{
+  const src=readFileSync(new URL("../src/components/student/NumberAdventureTrail.jsx",import.meta.url),"utf8");
+  assert.match(src,/import pulauSukatan from "@\/assets\/images\/pulau-sukatan-peta\.jpg"/);
+  assert.match(src,/\["Pulau Sukatan","Panjang, Jisim dan Isi Padu Cecair",pulauSukatan,/);
+  assert.doesNotMatch(src,/pulau-sukatan\.svg/);
+  const art=readFileSync(new URL("../src/assets/images/pulau-sukatan-peta.jpg",import.meta.url));
+  assert.ok(art.length>30000&&art.length<400000);
+  assert.deepEqual([...art.subarray(0,3)],[255,216,255]);
+});
