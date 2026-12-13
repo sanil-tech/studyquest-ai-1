@@ -15,3 +15,26 @@ test('Kenali Waktu stays within time in a day and sequences four separate events
  for(const q of d.questions){assert.equal(new Set(q.options).size,4);assert.ok(q.options[q.correct_index]);assert.ok(q.explanation);}
  assert.equal(new Set(d.questions.map(x=>x.correct_index)).size,4);
 });
+
+test('Sapaan Suku arrives before the mission and uses the same updated Leda clip in Studio',()=>{
+ const renderer=readFileSync('src/components/lesson/ReviewedStudioJourney.jsx','utf8');
+ assert.ok(renderer.indexOf('data-suku-greeting')>=0);
+ assert.ok(renderer.indexOf('data-suku-greeting')<renderer.indexOf('Misi: Susun jadual Suku'));
+ assert.equal(d.story.dialogue,'Hai, apa khabar? Dah sedia untuk mulakan pengembaraan hari ini?');
+ assert.match(d.story.sukuJourney.clips.opening,/^https:\/\/media\.base44\.com\//);
+ assert.match(d.story.text,/empat kad gambar yang bercampur/);
+ assert.doesNotMatch(d.story.text,/Kawan Ketam/);
+ assert.doesNotMatch(d.story.text+" "+d.story.helpContinuation,/tengah hari/i);
+ assert.match(d.story.helpContinuation,/Bilakah Suku makan bersama Kawan Ketam/);
+ assert.ok(renderer.includes('clip==="opening"?KENALI_WAKTU_OPENING_CLIP'));
+ assert.equal(Object.keys(d.story.sukuJourney.clips).length,48);
+});
+
+test('Contoh pagi menggunakan rutin bangun tidur, termasuk latihan dan jawapan',()=>{
+ assert.match(d.story.sukuJourney.explore[0],/bangun tidur/);
+ assert.match(d.practice.seed_data.items.find(x=>x.category==='pagi').label,/bangun tidur/);
+ assert.match(d.questions[0].stem,/bangun tidur/);
+ assert.equal(d.questions[0].options[d.questions[0].correct_index],'Pagi');
+ assert.equal(d.questions[7].options[d.questions[7].correct_index],'Bangun tidur');
+ assert.match(d.takeaway.flashcards[0].definition,/bangun tidur/);
+});

@@ -1,0 +1,74 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import {KENALI_WAKTU_DRAFT as draft} from "../src/data/kssr/kenaliWaktuDraft.mjs";
+import {kenaliWaktuProgressOperation,KENALI_WAKTU_COMPLETION} from "../base44/shared/kenaliWaktuProgress.mjs";
+
+const qa="qa-pupil", other="other-pupil", lessonId="verified-time", version="published-time";
+const options=(round)=>draft.questions.filter(q=>q.round===round).map(q=>q.correct_index);
+function fixture(){
+ const rows={
+  User:[qa,other].map(id=>({id,app_role:"student",is_child_account:true,school_year:"Tahun 1"})),
+  Lesson:[{id:lessonId,topic_id:"6a67751abb108f8219842e86",topic_name:"Kenali Waktu",sp_code:"5.1.1",content_status:"published",published_version_id:version}],
+  LessonVersion:[{id:version,lesson_id:lessonId,year_level:"Tahun 1",sp_code:"5.1.1",status:"published"}],
+  LessonBlock:[
+   {lesson_version_id:version,status:"published",block_type:"STORY_HOOK",payload:{suku_journey:{completionMode:KENALI_WAKTU_COMPLETION}}},
+   {lesson_version_id:version,status:"published",block_type:"KNOWLEDGE_CHECK",payload:{questions:draft.questions}},
+  ],
+  LessonProgress:[],Progress:[],Wallet:[],CoinTransaction:[],
+ };
+ let id=0, omitCompletion=false;
+ const match=(row,q)=>Object.entries(q).every(([k,v])=>v===null?row[k]==null:row[k]===v);
+ const db=Object.fromEntries(Object.entries(rows).map(([key,table])=>[key,{
+  async get(id){return structuredClone(table.find(r=>r.id===id));},
+  async filter(q){return structuredClone(table.filter(row=>match(row,q)));},
+  async create(data){const x={id:"fixture-"+ ++id,...data};table.push(x);return structuredClone(x);},
+  async update(id,data){
+   const x=table.find(r=>r.id===id);
+   if(key==="LessonProgress"&&omitCompletion&&data.completion_status==="completed")return {...x,...data};
+   Object.assign(x,data);return structuredClone(x);
+  },
+  async updateMany(q,data){
+   const hits=table.filter(r=>match(r,q));
+   for(const x of hits){Object.assign(x,data.$set);for(const [k,n] of Object.entries(data.$inc||{}))x[k]=(x[k]||0)+n;}
+   return {success:true,updated:hits.length};
+  }
+ }]));
+ const apply=(mode,answers=options(mode==="bonus"?"practice":"core"),student=qa,id=version)=>kenaliWaktuProgressOperation(db,student,{mode,answers,lesson_version_id:id});
+ return {rows,apply,simulateUnconfirmedWrite:()=>{omitCompletion=true;}};
+}
+test("wrong answers, wrong version, draft records and incompatible roles never write progress",async()=>{
+ const {rows,apply}=fixture();
+ assert.equal((await apply("complete",[3,3,3,3,3])).status,422);
+ assert.equal((await apply("complete",undefined,qa,"stale")).status,404);
+ rows.LessonVersion[0].status="draft";
+ assert.equal((await apply("complete")).status,404);
+ rows.LessonVersion[0].status="published";
+ rows.LessonBlock[0].payload.suku_journey={};
+ assert.equal((await apply("complete")).status,404);
+ rows.User[0].app_role="parent";
+ assert.equal((await apply("complete")).status,403);
+ assert.equal(rows.LessonProgress.length,0);
+});
+test("an unconfirmed write cannot report completion or award coins and XP",async()=>{
+ const {rows,apply,simulateUnconfirmedWrite}=fixture();
+ simulateUnconfirmedWrite();
+ await assert.rejects(apply("complete"),/belum disahkan/);
+ assert.equal(rows.LessonProgress[0].completion_status,"in_progress");
+ assert.equal(rows.CoinTransaction.length,0);
+ assert.equal(rows.Progress.length,0);
+});
+test("verified core and bonus award once, and another pupil is unaffected",async()=>{
+ const {rows,apply}=fixture();
+ assert.equal((await apply("bonus")).status,409);
+ const core=await Promise.all([apply("complete"),apply("complete")]);
+ assert.deepEqual(core.map(x=>x.body.reward.status).sort(),["already_completed","awarded"]);
+ assert.ok(core.every(x=>x.body.completed));
+ const bonus=await Promise.all([apply("bonus"),apply("bonus")]);
+ assert.deepEqual(bonus.map(x=>x.body.reward.status).sort(),["already_claimed","awarded"]);
+ assert.equal((await apply("bonus",undefined,other)).status,409);
+ assert.equal(rows.Progress[0].total_xp,15);
+ assert.equal(rows.Wallet[0].balance,10);
+ assert.equal(rows.CoinTransaction.length,2);
+ assert.equal(rows.LessonProgress.length,1);
+ assert.equal(rows.LessonProgress[0].student_id,qa);
+});

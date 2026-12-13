@@ -27,7 +27,7 @@ export async function withSubtopicPupilLock(studentId, work) {
 }
 
 /** Only callable after the route has verified the pupil, lesson and all five core answers. */
-export async function finishValidatedSubtopic({ db, studentId, lessonId, sp, title, requireAtomicClaim = false }) {
+export async function finishValidatedSubtopic({ db, studentId, lessonId, sp, title, requireAtomicClaim = false, confirmCompletion = false }) {
   return withSubtopicPupilLock(studentId, async () => {
     const rows = await db.LessonProgress.filter({ student_id: studentId, lesson_id: lessonId });
     const completed = rows.find((row) => row.completion_status === "completed");
@@ -64,6 +64,12 @@ export async function finishValidatedSubtopic({ db, studentId, lessonId, sp, tit
       ? await db.LessonProgress.update(rows[0].id, patch)
       : await db.LessonProgress.create({ student_id: studentId, lesson_id: lessonId, sp_code: sp, ...patch });
     if (!progress?.id) throw new Error("Simpanan kemajuan belum disahkan.");
+    if (confirmCompletion) {
+      const confirmed=await db.LessonProgress.filter({student_id:studentId,lesson_id:lessonId},undefined,2);
+      if(!Array.isArray(confirmed)||confirmed.length!==1||confirmed[0]?.id!==progress.id||
+         confirmed[0]?.student_id!==studentId||confirmed[0]?.lesson_id!==lessonId||confirmed[0]?.completion_status!=="completed")
+        throw new Error("Simpanan kemajuan belum disahkan.");
+    }
     if (progress.completion_reward_state !== "processing") {
       return { success: true, completed: true, reward: { status: "pending_review", xp: 0, coins: 0 } };
     }
