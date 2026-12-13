@@ -1,5 +1,7 @@
 import {JAM_GREETING,JAM_STORY_ART} from "./kenaliJamDraft.mjs";
 import {KALENDAR_LEDA_CLIPS} from "./bab5KalendarLeda.mjs";
+import {SELESAI_LEDA_CLIPS} from "./bab5SelesaikanLeda.mjs";
+import {BAB5_RELEASE_READY,bab5ReleaseForKind} from "../../../base44/shared/bab5Release.mjs";
 export const CALENDAR="hari-minggu-bulan", TIME_PROBLEMS="selesaikan-masa";
 export const DAYS=["Isnin","Selasa","Rabu","Khamis","Jumaat","Sabtu","Ahad"];
 export const MONTHS=["Januari","Februari","Mac","April","Mei","Jun","Julai","Ogos","September","Oktober","November","Disember"];
@@ -152,9 +154,11 @@ export function dayMonthScripts({storyText,mission,closing,explore,tasks,recap,q
 }
 export function timeChapterDraft({kind,subtopic,spCode,spTitle,skCode,skTitle,storyText,mission,closing,storyTitle,missionCards,explore,tasks,recap,questions,reference,spCodes,badgeName,iCanStatement}){
  const bundle={storyText,mission,closing,explore,tasks,recap,questions};
+ const scripts=dayMonthScripts(bundle),clips=kind===CALENDAR?KALENDAR_LEDA_CLIPS:SELESAI_LEDA_CLIPS;
+ const profile=bab5ReleaseForKind(kind), releaseState=Object.keys(clips).length===profile.slots?BAB5_RELEASE_READY:"review-only";
  return {id:"kssr-m1-t5-"+kind,topicNumber:5,topic:"Masa dan Waktu",subtopic,skCode,skTitle,spCode,spTitle,title:subtopic,tpLevel:kind===CALENDAR?"TP2":"TP3",
  story:{text:storyText,dialogue:JAM_GREETING,helpContinuation:mission,imageUrl:JAM_STORY_ART.opening.url,
- sukuJourney:{format:"studio-suku-v1",kind,releaseState:"review-only",storyArt:JAM_STORY_ART,storyTitle,missionCards,spCodes,explore,clips:kind===CALENDAR?KALENDAR_LEDA_CLIPS:{},scripts:dayMonthScripts(bundle),bonusIntro:BONUS,reference}},
+ sukuJourney:{format:"studio-suku-v1",kind,releaseState,completionMode:profile.scope,storyArt:JAM_STORY_ART,storyTitle,missionCards,spCodes,explore,clips,scripts,bonusIntro:BONUS,reference}},
  iCanStatement,cpa:{concrete:{title:"Kad di pondok",explanation:mission},pictorial:{title:"Lihat rajah",explanation:explore[0].beats[0].copy},abstract:{title:"Ingat semula",explanation:recap[0].definition}},
  workedExample:{problem:explore[2].beats[0].copy,steps:explore[2].beats.map(x=>x.copy),commonMistake:"Pilih petunjuk pada petak yang salah.",correctReasoning:recap[2].definition},
  practice:{widget_type:"tap-choice",instruction:"Sentuh satu jawapan.",seed_data:{items:tasks}},questions,
