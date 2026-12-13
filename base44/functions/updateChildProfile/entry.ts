@@ -36,7 +36,7 @@ Deno.serve(async (req) => {
       const matchByUsername = await db.entities.User.filter({ username: requestedId }).catch(() => []);
       if (matchByUsername && matchByUsername.length > 0) targetUser = matchByUsername[0];
     }
-    if (!targetUser && authUser && authUser.app_role === "parent") {
+    if (!targetUser && !requestedId && authUser && authUser.app_role === "parent") {
       const rels = await db.entities.ParentChildRelationship.filter({
         parent_id: authUser.id,
         status: "active"
@@ -123,8 +123,8 @@ Deno.serve(async (req) => {
       updateFields.education_level = eduLevel;
       updateFields.school_year = eduLevel;
     }
-    if (body.school_name || body.school) {
-      updateFields.school_name = String(body.school_name || body.school).trim();
+    if (Object.hasOwn(body, "school_name") || Object.hasOwn(body, "school")) {
+      updateFields.school_name = String(body.school_name ?? body.school ?? "").trim();
     }
     if (body.selected_avatar || body.selectedAvatar) {
       const avatarVal = body.selected_avatar || body.selectedAvatar;
@@ -149,8 +149,8 @@ Deno.serve(async (req) => {
     if (body.gender !== undefined && body.gender !== null) {
       updateFields.gender = String(body.gender);
     }
-    if (body.date_of_birth || body.dateOfBirth) {
-      updateFields.date_of_birth = String(body.date_of_birth || body.dateOfBirth);
+    if (Object.hasOwn(body, "date_of_birth") || Object.hasOwn(body, "dateOfBirth")) {
+      updateFields.date_of_birth = String(body.date_of_birth ?? body.dateOfBirth ?? "").trim();
     }
     if (body.state !== undefined && body.state !== null) {
       updateFields.state = String(body.state).trim();

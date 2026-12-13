@@ -1,3 +1,5 @@
+import { childProfileUpdateResult } from '../../shared/childProfileSettings.mjs';
+import { isParentOfStudent } from '../../shared/authGuard.ts';
 import { latestParentActivity } from '../../shared/latestParentActivity.mjs';
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.31';
 
@@ -23,6 +25,26 @@ Deno.serve(async (req) => {
       return Response.json(
         { success: false, error: 'Akses dinafikan - Sesi log masuk ibu bapa tidak ditemui.' },
         { status: 401, headers: resHeaders }
+      );
+    }
+
+    const body = await req.json().catch(() => ({}));
+    if (Object.hasOwn(body ?? {}, "profile_child_id")) {
+      const headers = { ...resHeaders, "Cache-Control": "private, no-store" };
+      const requested = typeof body.profile_child_id === "string" ? body.profile_child_id.trim() : "";
+      const deny = () => Response.json(
+        { success: false, error: "Profil tidak dapat dimuatkan. Pastikan akaun anak masih dipautkan kepada penjaga." },
+        { status: 403, headers }
+      );
+      if (!requested || String(authUser.app_role || authUser.role || "").toLowerCase() !== "parent") return deny();
+      if (req.headers.get("X-Child-Session-Token")) return deny();
+
+      const child = await db.entities.User.get(requested).catch(() => null)
+        || (await db.entities.User.filter({ student_id: requested }).catch(() => []))[0];
+      if (!child?.id || !await isParentOfStudent(db, authUser, child.id)) return deny();
+      return Response.json(
+        { success: true, profile: childProfileUpdateResult(child, true) },
+        { headers }
       );
     }
 
