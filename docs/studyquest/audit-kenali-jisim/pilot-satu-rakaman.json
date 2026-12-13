@@ -1,0 +1,58 @@
+{
+  "stem": "soalan-0-stem",
+  "source": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ed6311944462d41180da70510146ca0a_speech_d467dec7.audio",
+  "source_pcm_sha256": "59aaf9ca43caccc54b3f75a52c3c4e71fcf98a2871eeba595e835746deeca561",
+  "originals": {
+    "soalan-0-stem": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3f08f52eb193fb7e3ee0ee53c7f15560_speech_ee2d53ae.audio",
+    "soalan-0-pilihan-0": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8cfb8677fd4089a9f87e8ad31329ea65_speech_e5252b23.audio",
+    "soalan-0-pilihan-1": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4346fe3b356a987e36e29d13a4a5f610_speech_1f66d714.audio",
+    "soalan-0-pilihan-2": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/251bf5e8ec39c096e8baeb1054bf0ef6_speech_7678466a.audio"
+  },
+  "new_clips": {
+    "soalan-0-stem": {
+      "text": "Buah mana lebih ringan? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e421268cd20c3b2756f1e94dcbd761be_studyquest-jisim-satu-rakaman-q1-soalan.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "kenali-jisim-q1-leda25-one-take",
+      "range_seconds": [
+        0,
+        3.965
+      ]
+    },
+    "soalan-0-pilihan-0": {
+      "text": "Jambu.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7afbd219822f5e0d972fd09e614348a1_studyquest-jisim-satu-rakaman-q1-jambu.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "kenali-jisim-q1-leda25-one-take",
+      "range_seconds": [
+        3.965,
+        5.425
+      ]
+    },
+    "soalan-0-pilihan-1": {
+      "text": "Pir.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2ad7884cbb4cffd6da375f33d1bb7506_studyquest-jisim-satu-rakaman-q1-pir.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "kenali-jisim-q1-leda25-one-take",
+      "range_seconds": [
+        5.425,
+        6.495
+      ]
+    },
+    "soalan-0-pilihan-2": {
+      "text": "Sama berat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f5aa727a6719c905db62b17cf4446847_studyquest-jisim-satu-rakaman-q1-sama-berat.wav",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "recording_group": "kenali-jisim-q1-leda25-one-take",
+      "range_seconds": [
+        6.495,
+        7.76
+      ]
+    }
+  },
+  "verified": "same PCM before and after concatenation; cuts in pauses; no pupil data; not published"
+}
