@@ -1,7 +1,7 @@
 import {READ_TIME,READ_STORY,READ_MISSION,READ_BONUS,READ_RETRY} from "@/data/kssr/sebutTulisWaktuDraft.mjs";
 import {ReadExplore,ReadPractice,ReadMemory,ReadStoryFrame} from "./ReadTimePanels";
 import {CalendarExplore,CalendarPractice,CalendarMemory,CalendarStory,CalendarVisual} from "./CalendarTimePanels";
-import {CALENDAR,TIME_PROBLEMS} from "@/data/kssr/bab5KalendarDraf.mjs";
+import {BAB5_RELEASE_READY,bab5ReleaseForKind} from "../../../base44/shared/bab5Release.mjs";
 import SpokenChoiceButtons from "./SpokenChoiceButtons";
 import {spokenChoicePlan} from "@/lib/spokenChoicePlan.mjs";
 import React,{useEffect,useRef,useState} from "react";
@@ -34,10 +34,10 @@ export default function ReviewedStudioJourney({lesson,onFinish,rewardActions,onM
  const story=parts.STORY_HOOK, media=story.suku_journey;
  const jam=media.kind===JAM_MISSION;
  const readTime=media.kind===READ_TIME;
- const calendar=[CALENDAR,TIME_PROBLEMS].includes(media.kind);
+ const calendarProfile=bab5ReleaseForKind(media.kind), calendar=Boolean(calendarProfile);
  const clockLesson=jam||readTime;
  const newer=clockLesson||calendar;
- const verified=media.completionMode===(readTime?SEBUT_WAKTU_COMPLETION:jam?KENALI_JAM_COMPLETION:KENALI_WAKTU_COMPLETION)||(newer&&preview);
+ const verified=(calendar&&media.releaseState===BAB5_RELEASE_READY&&media.completionMode===calendarProfile.scope)||media.completionMode===(readTime?SEBUT_WAKTU_COMPLETION:jam?KENALI_JAM_COMPLETION:KENALI_WAKTU_COMPLETION)||(newer&&preview);
  const recap=parts.KEY_TAKEAWAY.flashcards, wrap=parts.MISSION_COMPLETE;
  const {core,bonus}=splitReviewedQuiz(parts.KNOWLEDGE_CHECK.questions);
  const [voice,setVoice]=useState(true),[trail,setTrail]=useState({stop:0,furthest:0,done:false}),[look,setLook]=useState(-1),[seen,setSeen]=useState([]);
@@ -127,7 +127,7 @@ export default function ReviewedStudioJourney({lesson,onFinish,rewardActions,onM
   finally{busy.current=false;setSaving(false);}
  }
  function reveal(){if(!shown)setRemembered(a=>[...new Set([...a,memory])]);setShown(x=>!x);}
- if(calendar&&!preview)return <p role="status">Misi ini belum tersedia untuk murid.</p>;
+ if(calendar&&!preview&&(!verified||!rewardActions?.onCoreComplete||!rewardActions?.onBonusComplete))return <p role="status">Misi ini belum tersedia untuk murid.</p>;
  if(readTime&&!preview&&(!verified||!rewardActions?.onCoreComplete))return <p role="status">Sebut dan Tulis Waktu belum tersedia untuk murid.</p>;
  if(jam&&!preview&&(!verified||!rewardActions))return <p role="status">Kenali Jam dan Masa belum tersedia untuk murid.</p>;
  return <WangVoice.Provider value={{enabled:voice,mission:"studio",clips:{}}}>
