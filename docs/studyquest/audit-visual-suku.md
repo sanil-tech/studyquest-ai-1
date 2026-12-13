@@ -40,3 +40,9 @@ Ilustrasi Kenali Panjang Objek menggunakan rujukan visual Kenali Jam dan Masa. P
 - Murid boleh menyentuh gambar kiub dan paket; rekod menunjukkan bilangan pemberat tanpa menggambarkan jisim melalui panjang jalur.
 - Bonus akhir: rajah paket A/B/C menunjukkan 5/6/7 kiub, tepat seperti pilihan. Petunjuk apabila tiba pada imbangan, beza dan padanan enam kiub menepati tugasan.
 - Gambar cerita mengekalkan pondok, watak, neraca dan kiub; kantung hijau berpindah ke dulang, merah kekal. Gambar cerita bukan rajah kiraan.
+
+## Bezakan babak antara misi
+- Kekalkan identiti Suku, Aina dan Adam, bukan sudut kamera, pose atau meja yang sama. Rujuk potret watak sahaja untuk pembukaan baru.
+- Pembukaan dan Misi Berjaya dalam misi yang sama kekalkan tempat dan objek; semak satu perubahan utama yang menyelesaikan misi. Banding setiap pembukaan dengan misi jiran sebelum terbit.
+- Kenali Panjang: papan tanda reben di pondok tepi laut. Ukur Panjang: kerja kraf jambatan dalam kelas cerah. Kenali Jisim: penimbang dan buah di pondok kebun. Timbang Jisim: tikar ekspedisi di tepi denai dengan kiub, dua kantung dan dulang.
+- Ilustrasi naratif tidak digunakan untuk menentukan ukuran. Audio, rajah kiraan, soalan, ganjaran dan versi pelajaran tidak diubah.
