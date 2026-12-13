@@ -453,5 +453,70 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4982ab4ccd060e76b47151ec26264d4a_speech_890e455b.audio",
     "model": "gemini_2_5_flash_tts",
     "voice": "Leda"
+  },
+  "cuba-soalan-2": {
+    "prefix": "cuba-soalan-2",
+    "parts": [
+      {
+        "slot": "cuba-soalan-2",
+        "text": "Cuba lagi. Gerak dua petak dari Selasa."
+      }
+    ],
+    "input": "Cuba lagi. Gerak dua petak dari Selasa.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/510ee30c885112802ccd7f358edde60a_speech_ac49ac37.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "betul-3": {
+    "prefix": "betul-3",
+    "parts": [
+      {
+        "slot": "betul-3",
+        "text": "Betul! Satu bulan selepas September ialah Oktober. Tekan Soalan seterusnya."
+      }
+    ],
+    "input": "Betul! Satu bulan selepas September ialah Oktober. Tekan Soalan seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/17af72ffa2b476814eda07c71c48671c_speech_4deba496.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "cuba-soalan-3": {
+    "prefix": "cuba-soalan-3",
+    "parts": [
+      {
+        "slot": "cuba-soalan-3",
+        "text": "Cuba lagi. Gerak satu petak dari September."
+      }
+    ],
+    "input": "Cuba lagi. Gerak satu petak dari September.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/796bf5a31758ffcc5d157a4b02aea771_speech_6e02bd6a.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "betul-4": {
+    "prefix": "betul-4",
+    "parts": [
+      {
+        "slot": "betul-4",
+        "text": "Betul! Baris Mula menunjukkan pukul sembilan pagi. Tekan Selesai."
+      }
+    ],
+    "input": "Betul! Baris Mula menunjukkan pukul sembilan pagi. Tekan Selesai.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d4ff1eb6a9dec14daf8c1bd07f443ace_speech_ea554b0c.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "cuba-soalan-4": {
+    "prefix": "cuba-soalan-4",
+    "parts": [
+      {
+        "slot": "cuba-soalan-4",
+        "text": "Cuba lagi. Cari baris Mula."
+      }
+    ],
+    "input": "Cuba lagi. Cari baris Mula.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2615cdd4018bdce160ea2aff04b4b400_speech_7d31a03b.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
   }
 }
