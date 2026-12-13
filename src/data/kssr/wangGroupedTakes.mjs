@@ -61,6 +61,30 @@ export const WANG_GROUPED_TAKES=Object.freeze({
  "selesaikan--cuba-0":{"ask":"Pensel 50 sen dan pemadam 20 sen. Berapa jumlah harga?","choices":["30 sen","60 sen","70 sen"],"url":"https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ec8bd3232b6b89db0ee6f35bbc32dacd_speech_d7c31855.audio","script":"Pensel lima puluh sen dan pemadam dua puluh sen. Berapa jumlah harga? Pilihan A: tiga puluh sen. Pilihan B: enam puluh sen. Pilihan C: tujuh puluh sen.","provenance":"published-master","duration":11.92,"windows":[[5.56,7.43],[7.73,9.69],[9.97,11.68]]},
  "selesaikan--cuba-1":{"ask":"Adam ada 80 sen. Dia bayar 70 sen. Berapa wang yang tinggal?","choices":["10 sen","70 sen","80 sen"],"url":"https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/83068ebe746c75920266004a1bae9a7b_speech_9c755eca.audio","script":"Adam ada lapan puluh sen. Dia bayar tujuh puluh sen. Berapa wang yang tinggal? Pilihan A: sepuluh sen. Pilihan B: tujuh puluh sen. Pilihan C: lapan puluh sen.","provenance":"published-master","duration":13.08,"windows":[[6.44,8.23],[8.63,10.52],[10.96,12.81]]},
  "selesaikan--cuba-2":{"ask":"Buku RM5 dan pemadam RM1. Adam ada RM5. Cukupkah wang Adam?","choices":["Cukup","Tidak cukup"],"url":"https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f2b4cb87b491a3d5463f0326a229b372_speech_7ebdabfc.audio","script":"Buku lima ringgit dan pemadam satu ringgit. Adam ada lima ringgit. Cukupkah wang Adam? Pilihan A: Cukup. Pilihan B: Tidak cukup.","provenance":"published-master","duration":11.88,"windows":[[7.84,9.37],[9.88,11.66]]},
+ "kenali-wang--bonus-0":{"ask":"Apakah nilai wang ini?","choices":["10 sen","RM10","20 sen"],"url":"https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2366ee609b32abe229a9a5ab97c41715_speech_a10f51f1.audio","script":"Apakah nilai wang ini? Pilihan jawapan.
+
+sepuluh sen.
+
+sepuluh ringgit.
+
+dua puluh sen.","provenance":"base44-leda-2.5","duration":8.52,"windows":[[4.02,4.93],[5.75,6.64],[7.37,8.33]]},
+ "kenali-wang--bonus-2":{"ask":"Mana satu bernilai RM5?","choices":["A","C","B"],"url":"https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3677c9274c48bee3f9e0761d916fe203_speech_e0b14956.audio","script":"Mana satu bernilai lima ringgit? Pilihan jawapan.
+
+Rajah A.
+
+Rajah C.
+
+Rajah B.","provenance":"base44-leda-2.5","duration":9.72,"windows":[[5.1,5.96],[6.95,7.85],[8.78,9.51]]},
+ "kenali-wang--bonus-3":{"ask":"Apakah maksud RM?","choices":["Ringgit","Sen"],"url":"https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0025126fa673e47ddf59695e14ff91a6_speech_f679d1ad.audio","script":"Apakah maksud R M? Pilihan jawapan.
+
+Ringgit.
+
+Sen.","provenance":"base44-leda-2.5","duration":6.44,"windows":[[4.24,4.87],[5.63,6.21]]},
+ "tukar-wang--cuba-2":{"ask":"Kumpulan syiling dua puluh sen yang manakah sama nilai dengan Wang asal?","choices":["Kumpulan A","Kumpulan B"],"url":"https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f5808b3c0262dad653991f530b4f180e_speech_27b522b3.audio","script":"Kumpulan syiling dua puluh sen yang manakah sama nilai dengan Wang asal? Pilihan jawapan.
+
+Kumpulan A.
+
+Kumpulan B.","provenance":"base44-leda-2.5","duration":9.12,"windows":[[6.73,7.69],[8.17,8.95]]},
 });
 
 export function wangGroupedTake(mission,slot,ask,choices){
