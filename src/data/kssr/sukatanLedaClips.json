@@ -48,69 +48,15 @@
       "model": "gemini_2_5_flash_tts",
       "voice": "Leda"
     },
-    "cuba-0-0": {
-      "text": "Sentuh hujung kiri reben biru.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b3e05b0afdf60743168c9b1925e72651_speech_56407b37.audio",
-      "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
-    },
     "cuba-0-0-cuba": {
       "text": "Cari hujung kiri reben biru.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/145393e587cdb49de2a6d591b86fe499_speech_5831f962.audio",
       "model": "gemini_2_5_flash_tts",
       "voice": "Leda"
     },
-    "cuba-0-0-pilihan-0": {
-      "text": "Hujung kiri reben biru.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/58a9750a1fe7fdd1b8233979775256dc_speech_db5c67b2.audio",
-      "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
-    },
-    "cuba-0-0-pilihan-1": {
-      "text": "Hujung kiri reben kuning.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f457f1879e5bcd3bc1ad26a8f5c2ca05_speech_3f6a603a.audio",
-      "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
-    },
-    "cuba-0-1": {
-      "text": "Sekarang, sentuh hujung kiri reben kuning.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/081a96893df7ef87752e7c4419b7199c_speech_f55a0a92.audio",
-      "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
-    },
     "cuba-0-1-cuba": {
       "text": "Cari hujung kiri reben kuning.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/08633e9f75600c565b0a9bde2f9a023c_speech_f3a2e225.audio",
-      "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
-    },
-    "cuba-0-1-pilihan-0": {
-      "text": "Hujung kiri reben biru.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/58a9750a1fe7fdd1b8233979775256dc_speech_db5c67b2.audio",
-      "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
-    },
-    "cuba-0-1-pilihan-1": {
-      "text": "Hujung kiri reben kuning.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f457f1879e5bcd3bc1ad26a8f5c2ca05_speech_3f6a603a.audio",
-      "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
-    },
-    "cuba-0-2": {
-      "text": "Kedua-dua reben bermula pada garisan yang sama. Sentuh reben yang lebih pendek.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e1abf0edf1d8ba4fc1cf8d727585adfb_speech_b40de4d1.audio",
-      "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
-    },
-    "cuba-0-2-pilihan-0": {
-      "text": "Reben biru.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f537aee57ed2ed15b40ba4b59191d7c4_speech_94b82b6d.audio",
-      "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
-    },
-    "cuba-0-2-pilihan-1": {
-      "text": "Reben kuning.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6072cc6f481418dfb452b14db91d6840_speech_72324e8c.audio",
       "model": "gemini_2_5_flash_tts",
       "voice": "Leda"
     },
@@ -123,24 +69,6 @@
     "cuba-0-betul": {
       "text": "Reben kuning lebih pendek. Tekan Cuba seterusnya.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6bed8ca0def3ab2e966619ae31bf2d7c_speech_244884c7.audio",
-      "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
-    },
-    "cuba-1-0": {
-      "text": "Lihat dari pondok. Sentuh bakul yang lebih jauh.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/23b12fb9d378c39649a70d1727c45945_speech_dd7bcee0.audio",
-      "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
-    },
-    "cuba-1-0-pilihan-0": {
-      "text": "Bakul A.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5e8f8bf3cbddceafd83815f0c95b365e_speech_f886c619.audio",
-      "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
-    },
-    "cuba-1-0-pilihan-1": {
-      "text": "Bakul B.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/cfb21062741f87d48ea17e445aa37262_speech_239ec571.audio",
       "model": "gemini_2_5_flash_tts",
       "voice": "Leda"
     },
@@ -204,30 +132,6 @@
       "model": "gemini_2_5_flash_tts",
       "voice": "Leda"
     },
-    "soalan-0-stem": {
-      "text": "Sentuh reben yang lebih panjang. Sentuh satu jawapan.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fad65a691947007bcf06d3b82e81e4a3_speech_0e75833a.audio",
-      "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
-    },
-    "soalan-0-pilihan-0": {
-      "text": "Reben biru.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f537aee57ed2ed15b40ba4b59191d7c4_speech_94b82b6d.audio",
-      "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
-    },
-    "soalan-0-pilihan-1": {
-      "text": "Reben kuning.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6072cc6f481418dfb452b14db91d6840_speech_72324e8c.audio",
-      "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
-    },
-    "soalan-0-pilihan-2": {
-      "text": "Sama panjang.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/73f20b50018058c83978ecf7875c1b14_speech_51ade581.audio",
-      "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
-    },
     "soalan-0-cuba": {
       "text": "Lihat dari garisan mula yang sama.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fecc20c625add34469757815c5d0967b_speech_e29a2962.audio",
@@ -237,30 +141,6 @@
     "soalan-0-betul": {
       "text": "Betul! Biru sampai lebih jauh.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/84e01345a6a70986dcb8cfe1f6d48a68_speech_9c5658d3.audio",
-      "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
-    },
-    "soalan-1-stem": {
-      "text": "Jalur mana lebih pendek? Sentuh satu jawapan.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1eb39786913ba9d695eecf5c4a268b40_speech_c4321161.audio",
-      "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
-    },
-    "soalan-1-pilihan-0": {
-      "text": "Jalur hijau.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ca8f0a4db4933cc2694787afd30f20d9_speech_8bca5461.audio",
-      "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
-    },
-    "soalan-1-pilihan-1": {
-      "text": "Jalur ungu.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/39f4e1bc868722dd544ffb099c3f05b1_speech_b11ca3cb.audio",
-      "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
-    },
-    "soalan-1-pilihan-2": {
-      "text": "Sama panjang.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/73f20b50018058c83978ecf7875c1b14_speech_51ade581.audio",
       "model": "gemini_2_5_flash_tts",
       "voice": "Leda"
     },
@@ -276,30 +156,6 @@
       "model": "gemini_2_5_flash_tts",
       "voice": "Leda"
     },
-    "soalan-2-stem": {
-      "text": "Pokok mana lebih tinggi? Sentuh satu jawapan.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b36c2298358b0a9ece24dedb26e47dc7_speech_9fe266ff.audio",
-      "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
-    },
-    "soalan-2-pilihan-0": {
-      "text": "Kelapa.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/194bff7186d88b71648a3c0a7afaa755_speech_72f63745.audio",
-      "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
-    },
-    "soalan-2-pilihan-1": {
-      "text": "Pisang.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/757fd43041efd0838889d432b56f6a48_speech_fc75ef72.audio",
-      "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
-    },
-    "soalan-2-pilihan-2": {
-      "text": "Sama tinggi.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/dc9a688224670908dc0300a726c82b67_speech_354b54d8.audio",
-      "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
-    },
     "soalan-2-cuba": {
       "text": "Lihat dari garisan mula yang sama.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fecc20c625add34469757815c5d0967b_speech_e29a2962.audio",
@@ -309,30 +165,6 @@
     "soalan-2-betul": {
       "text": "Betul! Puncak kelapa lebih tinggi.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/53ba31553f4d94f589ab40d3fab0d900_speech_6e1754c2.audio",
-      "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
-    },
-    "soalan-3-stem": {
-      "text": "Bagaimana panjang dua pensel? Sentuh satu jawapan.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b868ded84422ce791759a4a23c160674_speech_d76b6bcc.audio",
-      "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
-    },
-    "soalan-3-pilihan-0": {
-      "text": "Jingga lebih panjang.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/37ebf2854714eca8a089a4be02a749e1_speech_3e766033.audio",
-      "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
-    },
-    "soalan-3-pilihan-1": {
-      "text": "Ungu lebih panjang.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/cfa356e7f22981d2ab431b4e3daba5c6_speech_94e1ae46.audio",
-      "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
-    },
-    "soalan-3-pilihan-2": {
-      "text": "Sama panjang.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/73f20b50018058c83978ecf7875c1b14_speech_51ade581.audio",
       "model": "gemini_2_5_flash_tts",
       "voice": "Leda"
     },
@@ -348,30 +180,6 @@
       "model": "gemini_2_5_flash_tts",
       "voice": "Leda"
     },
-    "soalan-4-stem": {
-      "text": "Bakul mana lebih dekat dengan pondok? Sentuh satu jawapan.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e9ed3de5bf765aef0f0591ca480db2fc_speech_a8a17fa1.audio",
-      "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
-    },
-    "soalan-4-pilihan-0": {
-      "text": "Bakul B.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/cfb21062741f87d48ea17e445aa37262_speech_239ec571.audio",
-      "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
-    },
-    "soalan-4-pilihan-1": {
-      "text": "Bakul A.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5e8f8bf3cbddceafd83815f0c95b365e_speech_f886c619.audio",
-      "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
-    },
-    "soalan-4-pilihan-2": {
-      "text": "Sama jauh.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/661e210ba3a35dbdbc5da48ee4dfe4e1_speech_21f1c83e.audio",
-      "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
-    },
     "soalan-4-cuba": {
       "text": "Lihat dari pondok.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d54caa2dff1da0d18f8b6b5d1e271532_speech_8b7667e9.audio",
@@ -381,30 +189,6 @@
     "soalan-4-betul": {
       "text": "Betul! Laluan ke Bakul B lebih pendek.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a92ccf19ddfc8110f2677890ea82b48e_speech_38db0ba5.audio",
-      "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
-    },
-    "soalan-5-stem": {
-      "text": "Tali mana paling panjang? Sentuh satu jawapan.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/505a7cb3225676010e1469bc46438fcb_speech_758da9a3.audio",
-      "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
-    },
-    "soalan-5-pilihan-0": {
-      "text": "Tali C.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4df2020c89dbebe95d4baf646019a1f3_speech_603181b7.audio",
-      "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
-    },
-    "soalan-5-pilihan-1": {
-      "text": "Tali B.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f32bab80676c871fd3871a81d5cce084_speech_10ab1dce.audio",
-      "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
-    },
-    "soalan-5-pilihan-2": {
-      "text": "Tali A.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b5e420e7759e3a3861ab9f1249c0a1f6_speech_70a74e90.audio",
       "model": "gemini_2_5_flash_tts",
       "voice": "Leda"
     },
@@ -420,30 +204,6 @@
       "model": "gemini_2_5_flash_tts",
       "voice": "Leda"
     },
-    "soalan-6-stem": {
-      "text": "Tiang mana paling rendah? Sentuh satu jawapan.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ea20d7f0f634107988a81baf5e5b62f5_speech_57431589.audio",
-      "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
-    },
-    "soalan-6-pilihan-0": {
-      "text": "Tiang C.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/aeaaca3bff4005759e4bb89b1c411a1a_speech_3ffa9e21.audio",
-      "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
-    },
-    "soalan-6-pilihan-1": {
-      "text": "Tiang A.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c93e21d16cc629f1b92a47626bddffb0_speech_a5c4800f.audio",
-      "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
-    },
-    "soalan-6-pilihan-2": {
-      "text": "Tiang B.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6534f18a937f2520511bb199cfef2918_speech_3447d7bd.audio",
-      "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
-    },
     "soalan-6-cuba": {
       "text": "Lihat dari garisan mula yang sama.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fecc20c625add34469757815c5d0967b_speech_e29a2962.audio",
@@ -453,30 +213,6 @@
     "soalan-6-betul": {
       "text": "Betul! Puncak tiang C paling rendah.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/dfd49c4dfe0e57e0de3f529db00f5c3f_speech_b1b4167f.audio",
-      "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
-    },
-    "soalan-7-stem": {
-      "text": "Apakah yang perlu dibetulkan sebelum membanding? Sentuh satu jawapan.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fc5cb3e14b0cec0b6fc26ed6054d3543_speech_14957c03.audio",
-      "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
-    },
-    "soalan-7-pilihan-0": {
-      "text": "Warna.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1cf169c221821434eee5640035344e7c_speech_3e191c96.audio",
-      "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
-    },
-    "soalan-7-pilihan-1": {
-      "text": "Lebar.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3f7ea7b9bfc08fa2a04b8e93f55c54aa_speech_801517b8.audio",
-      "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
-    },
-    "soalan-7-pilihan-2": {
-      "text": "Hujung kiri belum sebaris.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4e7a5924a163d6f3a4b2b25ac412c535_speech_4ba2b1b3.audio",
       "model": "gemini_2_5_flash_tts",
       "voice": "Leda"
     },
@@ -492,30 +228,6 @@
       "model": "gemini_2_5_flash_tts",
       "voice": "Leda"
     },
-    "soalan-8-stem": {
-      "text": "Pintu mana lebih jauh dari bangku? Sentuh satu jawapan.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1dbd85a8a7adccc0b38553c6f5777f82_speech_ad74f155.audio",
-      "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
-    },
-    "soalan-8-pilihan-0": {
-      "text": "Pintu A.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/04fe12e531bdaaab42aece41fa3a6fe8_speech_f635c8d5.audio",
-      "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
-    },
-    "soalan-8-pilihan-1": {
-      "text": "Sama jauh.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/661e210ba3a35dbdbc5da48ee4dfe4e1_speech_21f1c83e.audio",
-      "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
-    },
-    "soalan-8-pilihan-2": {
-      "text": "Pintu B.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ce5924f0714f2782f4265a47fd31381c_speech_9394d3b2.audio",
-      "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
-    },
     "soalan-8-cuba": {
       "text": "Mula lihat dari bangku.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d41f75ae36357a33de141492ce864a67_speech_511797f1.audio",
@@ -525,30 +237,6 @@
     "soalan-8-betul": {
       "text": "Betul! Pintu A lebih jauh dari bangku.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3facc2a2070422213ff41cfd6f756e4f_speech_0b863364.audio",
-      "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
-    },
-    "soalan-9-stem": {
-      "text": "Apakah perkataan yang sesuai untuk tiang yang puncaknya lebih ke atas? Sentuh satu jawapan.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9afecc107dc602ede3df288d5d3659cd_speech_0a9b733d.audio",
-      "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
-    },
-    "soalan-9-pilihan-0": {
-      "text": "Lebih tinggi.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/dfad5cb2d6901afb9a3a151ded8cddde_speech_11c817af.audio",
-      "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
-    },
-    "soalan-9-pilihan-1": {
-      "text": "Lebih berat.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c05e4362706262cd3a462faa953cc176_speech_6fa381ed.audio",
-      "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
-    },
-    "soalan-9-pilihan-2": {
-      "text": "Lebih penuh.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e5d2685eb6c6b88c9cf62a705ce5da80_speech_71ce8a79.audio",
       "model": "gemini_2_5_flash_tts",
       "voice": "Leda"
     },
@@ -563,6 +251,630 @@
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5a9125549feebec38c53f8365907c0eb_speech_d228bb95.audio",
       "model": "gemini_2_5_flash_tts",
       "voice": "Leda"
+    },
+    "cuba-0-0": {
+      "text": "Sentuh hujung kiri reben biru.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7e58d785663d5e8d1f24b838abeaedb2_studyquest-kenali-panjang-take-cuba-0-0-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-0-0",
+      "range_seconds": [
+        0,
+        2.835
+      ],
+      "master_pcm_sha256": "759a7fe374692e4a505063d961c6b770eb74cbfec867c1331d55cfba6ea08720"
+    },
+    "cuba-0-0-pilihan-0": {
+      "text": "Hujung kiri reben biru.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0d579eea607ab63b1b3decd572ebb05e_studyquest-kenali-panjang-take-cuba-0-0-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-0-0",
+      "range_seconds": [
+        2.835,
+        5.37
+      ],
+      "master_pcm_sha256": "759a7fe374692e4a505063d961c6b770eb74cbfec867c1331d55cfba6ea08720"
+    },
+    "cuba-0-0-pilihan-1": {
+      "text": "Hujung kiri reben kuning.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2c083af989fe52a6697734580bef4483_studyquest-kenali-panjang-take-cuba-0-0-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-0-0",
+      "range_seconds": [
+        5.37,
+        7.64
+      ],
+      "master_pcm_sha256": "759a7fe374692e4a505063d961c6b770eb74cbfec867c1331d55cfba6ea08720"
+    },
+    "cuba-0-1": {
+      "text": "Sekarang, sentuh hujung kiri reben kuning.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/db37c3e13b41a933820d7683b28b402a_studyquest-kenali-panjang-take-cuba-0-1-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-0-1",
+      "range_seconds": [
+        0,
+        4.26
+      ],
+      "master_pcm_sha256": "f6efe7bf3a8155b9b329083903816523c55c1cd0557afdfe430c26c288de9ae9"
+    },
+    "cuba-0-1-pilihan-0": {
+      "text": "Hujung kiri reben biru.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/cbd4bebb2f76b04d587828eeecbc5c19_studyquest-kenali-panjang-take-cuba-0-1-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-0-1",
+      "range_seconds": [
+        4.26,
+        6.92
+      ],
+      "master_pcm_sha256": "f6efe7bf3a8155b9b329083903816523c55c1cd0557afdfe430c26c288de9ae9"
+    },
+    "cuba-0-1-pilihan-1": {
+      "text": "Hujung kiri reben kuning.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e19f29a321ad65f0dce8ee75e81217d2_studyquest-kenali-panjang-take-cuba-0-1-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-0-1",
+      "range_seconds": [
+        6.92,
+        9.4
+      ],
+      "master_pcm_sha256": "f6efe7bf3a8155b9b329083903816523c55c1cd0557afdfe430c26c288de9ae9"
+    },
+    "cuba-0-2": {
+      "text": "Kedua-dua reben bermula pada garisan yang sama. Sentuh reben yang lebih pendek.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6b0bd3f6d140cc926bc9a1ad8bb81311_studyquest-kenali-panjang-take-cuba-0-2-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-0-2",
+      "range_seconds": [
+        0,
+        5.45
+      ],
+      "master_pcm_sha256": "5306e67ca53b4560f00cbd7ce87d39aa96103fac6967e6cbdd7487b7bec2b061"
+    },
+    "cuba-0-2-pilihan-0": {
+      "text": "Reben biru.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c88a132de9c7bfbde518abb1e6e6fc46_studyquest-kenali-panjang-take-cuba-0-2-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-0-2",
+      "range_seconds": [
+        5.45,
+        7.015
+      ],
+      "master_pcm_sha256": "5306e67ca53b4560f00cbd7ce87d39aa96103fac6967e6cbdd7487b7bec2b061"
+    },
+    "cuba-0-2-pilihan-1": {
+      "text": "Reben kuning.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/aa0beef67e3107359b5cfcddab33dcc4_studyquest-kenali-panjang-take-cuba-0-2-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-0-2",
+      "range_seconds": [
+        7.015,
+        8.4
+      ],
+      "master_pcm_sha256": "5306e67ca53b4560f00cbd7ce87d39aa96103fac6967e6cbdd7487b7bec2b061"
+    },
+    "cuba-1-0": {
+      "text": "Lihat dari pondok. Sentuh bakul yang lebih jauh.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f433564e6dbb6d3f9696f50c424fdff1_studyquest-kenali-panjang-take-cuba-1-0-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-1-0",
+      "range_seconds": [
+        0,
+        4.695
+      ],
+      "master_pcm_sha256": "f517a696b0117ca948d108ae8027052d712197723074681780a72a56fa121e68"
+    },
+    "cuba-1-0-pilihan-0": {
+      "text": "Bakul A.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7cf4c5acb26ab9b54b9a4c47fbc0d97a_studyquest-kenali-panjang-take-cuba-1-0-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-1-0",
+      "range_seconds": [
+        4.695,
+        6.27
+      ],
+      "master_pcm_sha256": "f517a696b0117ca948d108ae8027052d712197723074681780a72a56fa121e68"
+    },
+    "cuba-1-0-pilihan-1": {
+      "text": "Bakul B.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/94280e06f1a2886f6938cf958604cca0_studyquest-kenali-panjang-take-cuba-1-0-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-1-0",
+      "range_seconds": [
+        6.27,
+        7.68
+      ],
+      "master_pcm_sha256": "f517a696b0117ca948d108ae8027052d712197723074681780a72a56fa121e68"
+    },
+    "soalan-0-stem": {
+      "text": "Sentuh reben yang lebih panjang. Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5d1d7af60b06741a0a72173776bef30c_studyquest-kenali-panjang-take-soalan-0-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-0",
+      "range_seconds": [
+        0,
+        4.605
+      ],
+      "master_pcm_sha256": "df3fb56fe63abe5e6e6eb9fdb3b57a6e19c5e26a92bba37bce7f1162064893c5"
+    },
+    "soalan-0-pilihan-0": {
+      "text": "Reben biru.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9d1cc21fea7af7310d64438d8a433be2_studyquest-kenali-panjang-take-soalan-0-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-0",
+      "range_seconds": [
+        4.605,
+        6.485
+      ],
+      "master_pcm_sha256": "df3fb56fe63abe5e6e6eb9fdb3b57a6e19c5e26a92bba37bce7f1162064893c5"
+    },
+    "soalan-0-pilihan-1": {
+      "text": "Reben kuning.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/40d5670403a4ba495729d74943934c7a_studyquest-kenali-panjang-take-soalan-0-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-0",
+      "range_seconds": [
+        6.485,
+        8.25
+      ],
+      "master_pcm_sha256": "df3fb56fe63abe5e6e6eb9fdb3b57a6e19c5e26a92bba37bce7f1162064893c5"
+    },
+    "soalan-0-pilihan-2": {
+      "text": "Sama panjang.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/33feeae386794c236315041ebef8fa35_studyquest-kenali-panjang-take-soalan-0-part-3.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-0",
+      "range_seconds": [
+        8.25,
+        9.76
+      ],
+      "master_pcm_sha256": "df3fb56fe63abe5e6e6eb9fdb3b57a6e19c5e26a92bba37bce7f1162064893c5"
+    },
+    "soalan-1-stem": {
+      "text": "Jalur mana lebih pendek? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/32a2aa54e543a954a6987109f5dca930_studyquest-kenali-panjang-take-soalan-1-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-1",
+      "range_seconds": [
+        0,
+        3.77
+      ],
+      "master_pcm_sha256": "59ba3412cb1267b29f9a79ae82b0c2ed787956294b1661b376bdd6026feace87"
+    },
+    "soalan-1-pilihan-0": {
+      "text": "Jalur hijau.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a51377745e02482545dc1f2db6deae2b_studyquest-kenali-panjang-take-soalan-1-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-1",
+      "range_seconds": [
+        3.77,
+        5.5
+      ],
+      "master_pcm_sha256": "59ba3412cb1267b29f9a79ae82b0c2ed787956294b1661b376bdd6026feace87"
+    },
+    "soalan-1-pilihan-1": {
+      "text": "Jalur ungu.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c8e6d6fb00fe8d8742700bafd27364d0_studyquest-kenali-panjang-take-soalan-1-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-1",
+      "range_seconds": [
+        5.5,
+        7.17
+      ],
+      "master_pcm_sha256": "59ba3412cb1267b29f9a79ae82b0c2ed787956294b1661b376bdd6026feace87"
+    },
+    "soalan-1-pilihan-2": {
+      "text": "Sama panjang.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/eecb1f42d74c47a7fb29cc8e19c5a7d7_studyquest-kenali-panjang-take-soalan-1-part-3.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-1",
+      "range_seconds": [
+        7.17,
+        8.68
+      ],
+      "master_pcm_sha256": "59ba3412cb1267b29f9a79ae82b0c2ed787956294b1661b376bdd6026feace87"
+    },
+    "soalan-2-stem": {
+      "text": "Pokok mana lebih tinggi? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8fe7509e364b5ee807f5f3b9c96b1e35_studyquest-kenali-panjang-take-soalan-2-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-2",
+      "range_seconds": [
+        0,
+        3.72
+      ],
+      "master_pcm_sha256": "df7fe76571f86ff0f67d537106d53f3433db6eaa1a2c756b46f40754ea5b3ff8"
+    },
+    "soalan-2-pilihan-0": {
+      "text": "Kelapa.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/53b4e721e18ce29a471575e8338b9d36_studyquest-kenali-panjang-take-soalan-2-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-2",
+      "range_seconds": [
+        3.72,
+        4.855
+      ],
+      "master_pcm_sha256": "df7fe76571f86ff0f67d537106d53f3433db6eaa1a2c756b46f40754ea5b3ff8"
+    },
+    "soalan-2-pilihan-1": {
+      "text": "Pisang.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/977aac856a74585b5778c63f5edd1def_studyquest-kenali-panjang-take-soalan-2-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-2",
+      "range_seconds": [
+        4.855,
+        5.96
+      ],
+      "master_pcm_sha256": "df7fe76571f86ff0f67d537106d53f3433db6eaa1a2c756b46f40754ea5b3ff8"
+    },
+    "soalan-2-pilihan-2": {
+      "text": "Sama tinggi.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9da4a59480a71ecd9a9cc920196a7037_studyquest-kenali-panjang-take-soalan-2-part-3.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-2",
+      "range_seconds": [
+        5.96,
+        7.12
+      ],
+      "master_pcm_sha256": "df7fe76571f86ff0f67d537106d53f3433db6eaa1a2c756b46f40754ea5b3ff8"
+    },
+    "soalan-3-stem": {
+      "text": "Bagaimana panjang dua pensel? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/802db453f364e6547585ec6ed3dfa092_studyquest-kenali-panjang-take-soalan-3-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-3",
+      "range_seconds": [
+        0,
+        4.295
+      ],
+      "master_pcm_sha256": "4cfdf4d7e2fa667af2ef8a5dc5c7d792fa4516837509e1608e58a8273f03f19e"
+    },
+    "soalan-3-pilihan-0": {
+      "text": "Jingga lebih panjang.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1f428bd94ecca87c08baa03ec51b4124_studyquest-kenali-panjang-take-soalan-3-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-3",
+      "range_seconds": [
+        4.295,
+        6.44
+      ],
+      "master_pcm_sha256": "4cfdf4d7e2fa667af2ef8a5dc5c7d792fa4516837509e1608e58a8273f03f19e"
+    },
+    "soalan-3-pilihan-1": {
+      "text": "Ungu lebih panjang.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/78efff2758cc250a81f436849282f3ef_studyquest-kenali-panjang-take-soalan-3-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-3",
+      "range_seconds": [
+        6.44,
+        8.37
+      ],
+      "master_pcm_sha256": "4cfdf4d7e2fa667af2ef8a5dc5c7d792fa4516837509e1608e58a8273f03f19e"
+    },
+    "soalan-3-pilihan-2": {
+      "text": "Sama panjang.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e7d299626e5da8e1b1c3c61279b2c87f_studyquest-kenali-panjang-take-soalan-3-part-3.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-3",
+      "range_seconds": [
+        8.37,
+        9.96
+      ],
+      "master_pcm_sha256": "4cfdf4d7e2fa667af2ef8a5dc5c7d792fa4516837509e1608e58a8273f03f19e"
+    },
+    "soalan-4-stem": {
+      "text": "Bakul mana lebih dekat dengan pondok? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1c264b5ad43f2a5b24728b68b2064dca_studyquest-kenali-panjang-take-soalan-4-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-4",
+      "range_seconds": [
+        0,
+        4.545
+      ],
+      "master_pcm_sha256": "f74f7be72e41a97cacf7d3fc51583cc09029bea876296e0f333f70699770d397"
+    },
+    "soalan-4-pilihan-0": {
+      "text": "Bakul B.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f2879b3aecaf97110e0b3a40a2a3ee55_studyquest-kenali-panjang-take-soalan-4-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-4",
+      "range_seconds": [
+        4.545,
+        5.95
+      ],
+      "master_pcm_sha256": "f74f7be72e41a97cacf7d3fc51583cc09029bea876296e0f333f70699770d397"
+    },
+    "soalan-4-pilihan-1": {
+      "text": "Bakul A.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ce0919ec9dab042829b34919572cce97_studyquest-kenali-panjang-take-soalan-4-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-4",
+      "range_seconds": [
+        5.95,
+        7.385
+      ],
+      "master_pcm_sha256": "f74f7be72e41a97cacf7d3fc51583cc09029bea876296e0f333f70699770d397"
+    },
+    "soalan-4-pilihan-2": {
+      "text": "Sama jauh.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/342bc26f963af52dae7c85838113a9aa_studyquest-kenali-panjang-take-soalan-4-part-3.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-4",
+      "range_seconds": [
+        7.385,
+        8.64
+      ],
+      "master_pcm_sha256": "f74f7be72e41a97cacf7d3fc51583cc09029bea876296e0f333f70699770d397"
+    },
+    "soalan-5-stem": {
+      "text": "Tali mana paling panjang? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e344839a2faad858d729243caef08566_studyquest-kenali-panjang-take-soalan-5-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-5",
+      "range_seconds": [
+        0,
+        3.83
+      ],
+      "master_pcm_sha256": "bf5642934ba146122f4eabb33e1ec1344392136dc84a08d56c8365002112b4fa"
+    },
+    "soalan-5-pilihan-0": {
+      "text": "Tali C.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1acee318f79ed8e5abb60cd0790da241_studyquest-kenali-panjang-take-soalan-5-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-5",
+      "range_seconds": [
+        3.83,
+        4.97
+      ],
+      "master_pcm_sha256": "bf5642934ba146122f4eabb33e1ec1344392136dc84a08d56c8365002112b4fa"
+    },
+    "soalan-5-pilihan-1": {
+      "text": "Tali B.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e74f21812aae1f9e81c2070bad4b6444_studyquest-kenali-panjang-take-soalan-5-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-5",
+      "range_seconds": [
+        4.97,
+        6.09
+      ],
+      "master_pcm_sha256": "bf5642934ba146122f4eabb33e1ec1344392136dc84a08d56c8365002112b4fa"
+    },
+    "soalan-5-pilihan-2": {
+      "text": "Tali A.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d1ecf932360f6af98f8291a91598694c_studyquest-kenali-panjang-take-soalan-5-part-3.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-5",
+      "range_seconds": [
+        6.09,
+        7.28
+      ],
+      "master_pcm_sha256": "bf5642934ba146122f4eabb33e1ec1344392136dc84a08d56c8365002112b4fa"
+    },
+    "soalan-6-stem": {
+      "text": "Tiang mana paling rendah? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d3d824dbed9f44cf96fab656095909b4_studyquest-kenali-panjang-take-soalan-6-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-6",
+      "range_seconds": [
+        0,
+        4.17
+      ],
+      "master_pcm_sha256": "1607c78932ea870bc2fa9081fd9148f1dd70b587666143007b17b69a1e34a4a2"
+    },
+    "soalan-6-pilihan-0": {
+      "text": "Tiang C.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/28b0638d3d3195e633db8cba17abb26b_studyquest-kenali-panjang-take-soalan-6-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-6",
+      "range_seconds": [
+        4.17,
+        5.745
+      ],
+      "master_pcm_sha256": "1607c78932ea870bc2fa9081fd9148f1dd70b587666143007b17b69a1e34a4a2"
+    },
+    "soalan-6-pilihan-1": {
+      "text": "Tiang A.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/66a6ecf5d26a267a66a4b4bbc282b10a_studyquest-kenali-panjang-take-soalan-6-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-6",
+      "range_seconds": [
+        5.745,
+        7.275
+      ],
+      "master_pcm_sha256": "1607c78932ea870bc2fa9081fd9148f1dd70b587666143007b17b69a1e34a4a2"
+    },
+    "soalan-6-pilihan-2": {
+      "text": "Tiang B.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b101184e2d562c813fc5445926f10c31_studyquest-kenali-panjang-take-soalan-6-part-3.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-6",
+      "range_seconds": [
+        7.275,
+        8.6
+      ],
+      "master_pcm_sha256": "1607c78932ea870bc2fa9081fd9148f1dd70b587666143007b17b69a1e34a4a2"
+    },
+    "soalan-7-stem": {
+      "text": "Apakah yang perlu dibetulkan sebelum membanding? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ae434349213e3e469f583f77a2800857_studyquest-kenali-panjang-take-soalan-7-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-7",
+      "range_seconds": [
+        0,
+        5.015
+      ],
+      "master_pcm_sha256": "26e2ca9b3e3b7e5b1a41a9f22442fca91363c83a613e148af0f15e4d5d58cffd"
+    },
+    "soalan-7-pilihan-0": {
+      "text": "Warna.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/132a08a2b955d609cef3ed72946feb83_studyquest-kenali-panjang-take-soalan-7-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-7",
+      "range_seconds": [
+        5.015,
+        6.435
+      ],
+      "master_pcm_sha256": "26e2ca9b3e3b7e5b1a41a9f22442fca91363c83a613e148af0f15e4d5d58cffd"
+    },
+    "soalan-7-pilihan-1": {
+      "text": "Lebar.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/cf51232ce52159eaf2b557aed244cd6c_studyquest-kenali-panjang-take-soalan-7-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-7",
+      "range_seconds": [
+        6.435,
+        7.755
+      ],
+      "master_pcm_sha256": "26e2ca9b3e3b7e5b1a41a9f22442fca91363c83a613e148af0f15e4d5d58cffd"
+    },
+    "soalan-7-pilihan-2": {
+      "text": "Hujung kiri belum sebaris.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/aceab1d6de435ec51cdf30445ee20de3_studyquest-kenali-panjang-take-soalan-7-part-3.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-7",
+      "range_seconds": [
+        7.755,
+        10.08
+      ],
+      "master_pcm_sha256": "26e2ca9b3e3b7e5b1a41a9f22442fca91363c83a613e148af0f15e4d5d58cffd"
+    },
+    "soalan-8-stem": {
+      "text": "Pintu mana lebih jauh dari bangku? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/77b1cde82f9656d10daee307c609af41_studyquest-kenali-panjang-take-soalan-8-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-8",
+      "range_seconds": [
+        0,
+        4.65
+      ],
+      "master_pcm_sha256": "56ba593efca189b2d976d1dc0c517e8e0942928b6260c2c7f387ef6388aa2d10"
+    },
+    "soalan-8-pilihan-0": {
+      "text": "Pintu A.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/161809953ee4b8ee311890f9d8b442e3_studyquest-kenali-panjang-take-soalan-8-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-8",
+      "range_seconds": [
+        4.65,
+        6.035
+      ],
+      "master_pcm_sha256": "56ba593efca189b2d976d1dc0c517e8e0942928b6260c2c7f387ef6388aa2d10"
+    },
+    "soalan-8-pilihan-1": {
+      "text": "Sama jauh.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5e0e37467ad591215337e9aedba56a13_studyquest-kenali-panjang-take-soalan-8-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-8",
+      "range_seconds": [
+        6.035,
+        7.48
+      ],
+      "master_pcm_sha256": "56ba593efca189b2d976d1dc0c517e8e0942928b6260c2c7f387ef6388aa2d10"
+    },
+    "soalan-8-pilihan-2": {
+      "text": "Pintu B.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4ac114b4f350eb596d9fb7c276b08de2_studyquest-kenali-panjang-take-soalan-8-part-3.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-8",
+      "range_seconds": [
+        7.48,
+        8.68
+      ],
+      "master_pcm_sha256": "56ba593efca189b2d976d1dc0c517e8e0942928b6260c2c7f387ef6388aa2d10"
+    },
+    "soalan-9-stem": {
+      "text": "Apakah perkataan yang sesuai untuk tiang yang puncaknya lebih ke atas? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/261702ca48d72871f614f7c8c3c77086_studyquest-kenali-panjang-take-soalan-9-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-9",
+      "range_seconds": [
+        0,
+        7.15
+      ],
+      "master_pcm_sha256": "1583ea5c81452a11c9300ed8b497bc16877d72046516fe2eaddbe45b2416320a"
+    },
+    "soalan-9-pilihan-0": {
+      "text": "Lebih tinggi.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f36321038040f27b0927eb3fcaa14ebb_studyquest-kenali-panjang-take-soalan-9-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-9",
+      "range_seconds": [
+        7.15,
+        9.41
+      ],
+      "master_pcm_sha256": "1583ea5c81452a11c9300ed8b497bc16877d72046516fe2eaddbe45b2416320a"
+    },
+    "soalan-9-pilihan-1": {
+      "text": "Lebih berat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b9030978773a0b95618faf042fdec621_studyquest-kenali-panjang-take-soalan-9-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-9",
+      "range_seconds": [
+        9.41,
+        10.955
+      ],
+      "master_pcm_sha256": "1583ea5c81452a11c9300ed8b497bc16877d72046516fe2eaddbe45b2416320a"
+    },
+    "soalan-9-pilihan-2": {
+      "text": "Lebih penuh.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/aeb07d21c28718f0b4ddb88650f77d06_studyquest-kenali-panjang-take-soalan-9-part-3.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-9",
+      "range_seconds": [
+        10.955,
+        12.32
+      ],
+      "master_pcm_sha256": "1583ea5c81452a11c9300ed8b497bc16877d72046516fe2eaddbe45b2416320a"
     }
   },
   "ukur-panjang": {

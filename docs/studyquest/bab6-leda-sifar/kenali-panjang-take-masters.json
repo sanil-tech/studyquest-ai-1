@@ -17,7 +17,30 @@
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/bbb64de05c98d4ce588d0d8eec18d277_speech_cc138e45.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "759a7fe374692e4a505063d961c6b770eb74cbfec867c1331d55cfba6ea08720",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7e58d785663d5e8d1f24b838abeaedb2_studyquest-kenali-panjang-take-cuba-0-0-part-0.wav",
+          "start": 0,
+          "end": 2.835,
+          "pcm_sha256": "effe5338649a5bf9dda2b9c9d6469da191545c830c86aa8c12d440a832caba85"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0d579eea607ab63b1b3decd572ebb05e_studyquest-kenali-panjang-take-cuba-0-0-part-1.wav",
+          "start": 2.835,
+          "end": 5.37,
+          "pcm_sha256": "2fc3dc238625b40ee9dcd32163d7786f910d1b514d4165772fa92aec0a4eeebc"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2c083af989fe52a6697734580bef4483_studyquest-kenali-panjang-take-cuba-0-0-part-2.wav",
+          "start": 5.37,
+          "end": 7.64,
+          "pcm_sha256": "78bb241c06c4666d02f7c1dbc0161a76b58235f4f006c67180f4e4467024922c"
+        }
+      ]
+    }
   },
   "cuba-0-2": {
     "input": "Kedua-dua reben bermula pada garisan yang sama. Sentuh reben yang lebih pendek.\n\nReben biru.\n\nReben kuning.",
@@ -37,7 +60,30 @@
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/967de565f70b455ac65058724db4980c_speech_3ac783c6.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "5306e67ca53b4560f00cbd7ce87d39aa96103fac6967e6cbdd7487b7bec2b061",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6b0bd3f6d140cc926bc9a1ad8bb81311_studyquest-kenali-panjang-take-cuba-0-2-part-0.wav",
+          "start": 0,
+          "end": 5.45,
+          "pcm_sha256": "6bcba3e013db0eea9054908878fdeb4f0b2818f84e8edaaa92367e7b6aee9a37"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c88a132de9c7bfbde518abb1e6e6fc46_studyquest-kenali-panjang-take-cuba-0-2-part-1.wav",
+          "start": 5.45,
+          "end": 7.015,
+          "pcm_sha256": "31c3811c7783d99aab7f2f5ff304be32989bf052f5a05ea4e51f943bb3c576f3"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/aa0beef67e3107359b5cfcddab33dcc4_studyquest-kenali-panjang-take-cuba-0-2-part-2.wav",
+          "start": 7.015,
+          "end": 8.4,
+          "pcm_sha256": "36202fdf7aae123846dfd9bff78cfd76a8e40e94f3190bafb8c3bdaf0d79de4f"
+        }
+      ]
+    }
   },
   "soalan-0": {
     "input": "Sentuh reben yang lebih panjang. Sentuh satu jawapan.\n\nReben biru.\n\nReben kuning.\n\nSama panjang.",
@@ -61,7 +107,36 @@
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2c3dfa036d5035f10edc0e317069c441_speech_de0be4f7.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "df3fb56fe63abe5e6e6eb9fdb3b57a6e19c5e26a92bba37bce7f1162064893c5",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5d1d7af60b06741a0a72173776bef30c_studyquest-kenali-panjang-take-soalan-0-part-0.wav",
+          "start": 0,
+          "end": 4.605,
+          "pcm_sha256": "d21dca3d56eecc81c0a2bf97263adf7cf5b0c99d765f048e38757c07ae97a3a5"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9d1cc21fea7af7310d64438d8a433be2_studyquest-kenali-panjang-take-soalan-0-part-1.wav",
+          "start": 4.605,
+          "end": 6.485,
+          "pcm_sha256": "3ba51c346f5a260916dabf333a87da5d8c34f9a490d60ca20506a5ae4d504674"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/40d5670403a4ba495729d74943934c7a_studyquest-kenali-panjang-take-soalan-0-part-2.wav",
+          "start": 6.485,
+          "end": 8.25,
+          "pcm_sha256": "c35d8a1340814e31ba0141a394ee3be8de6946997d2ebbf5c5150181ba8840f1"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/33feeae386794c236315041ebef8fa35_studyquest-kenali-panjang-take-soalan-0-part-3.wav",
+          "start": 8.25,
+          "end": 9.76,
+          "pcm_sha256": "9235db619a7f847bc2a62cb6e3bad5ec81ce332f91bc324cd71e976aaa01441b"
+        }
+      ]
+    }
   },
   "soalan-2": {
     "input": "Pokok mana lebih tinggi? Sentuh satu jawapan.\n\nKelapa.\n\nPisang.\n\nSama tinggi.",
@@ -85,7 +160,36 @@
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/568d8be68a0fd702b7a09bcb2eb2dfb1_speech_f6484efd.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "df7fe76571f86ff0f67d537106d53f3433db6eaa1a2c756b46f40754ea5b3ff8",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8fe7509e364b5ee807f5f3b9c96b1e35_studyquest-kenali-panjang-take-soalan-2-part-0.wav",
+          "start": 0,
+          "end": 3.72,
+          "pcm_sha256": "c9e8b2d2c4e7fd321390fa4fb0a4e8d11cfe97b9eef022f1b3a8e262bfa42e83"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/53b4e721e18ce29a471575e8338b9d36_studyquest-kenali-panjang-take-soalan-2-part-1.wav",
+          "start": 3.72,
+          "end": 4.855,
+          "pcm_sha256": "ef938581b945740e7d0eeb00ab86564233877dd1be15c47770387c45ae11fc2c"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/977aac856a74585b5778c63f5edd1def_studyquest-kenali-panjang-take-soalan-2-part-2.wav",
+          "start": 4.855,
+          "end": 5.96,
+          "pcm_sha256": "f0809a0c9375a44fe7781e9d61ca61dab70b8c43765809c3fdcc6b3d180278a7"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9da4a59480a71ecd9a9cc920196a7037_studyquest-kenali-panjang-take-soalan-2-part-3.wav",
+          "start": 5.96,
+          "end": 7.12,
+          "pcm_sha256": "fe4983dfb5fae00b755c90b9c015bfa7c07be2d989148755911b9ad28ac52c15"
+        }
+      ]
+    }
   },
   "cuba-0-1": {
     "input": "Sekarang, sentuh hujung kiri reben kuning.\n\nHujung kiri reben biru.\n\nHujung kiri reben kuning.",
@@ -105,7 +209,30 @@
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f3c6570caa88c6153e4eb47621dccd2a_speech_4a276bf0.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "f6efe7bf3a8155b9b329083903816523c55c1cd0557afdfe430c26c288de9ae9",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/db37c3e13b41a933820d7683b28b402a_studyquest-kenali-panjang-take-cuba-0-1-part-0.wav",
+          "start": 0,
+          "end": 4.26,
+          "pcm_sha256": "f8088bf0797d8ab58484f50168b59351ef54189f2562da6a24c9c9cba9315df3"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/cbd4bebb2f76b04d587828eeecbc5c19_studyquest-kenali-panjang-take-cuba-0-1-part-1.wav",
+          "start": 4.26,
+          "end": 6.92,
+          "pcm_sha256": "03acfdb23e3bb6e4a17d75cac82a5a60780cbe23b5965b5e5b6eccb3b204ab44"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e19f29a321ad65f0dce8ee75e81217d2_studyquest-kenali-panjang-take-cuba-0-1-part-2.wav",
+          "start": 6.92,
+          "end": 9.4,
+          "pcm_sha256": "ad33bd1fb53de45c564a1cc23430a8f885f621be3643bca83c15e6baae7a5fee"
+        }
+      ]
+    }
   },
   "cuba-1-0": {
     "input": "Lihat dari pondok. Sentuh bakul yang lebih jauh.\n\nBakul A.\n\nBakul B.",
@@ -125,7 +252,30 @@
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b8d040ef20be4b19297159a52913ffeb_speech_3be90f73.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "f517a696b0117ca948d108ae8027052d712197723074681780a72a56fa121e68",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f433564e6dbb6d3f9696f50c424fdff1_studyquest-kenali-panjang-take-cuba-1-0-part-0.wav",
+          "start": 0,
+          "end": 4.695,
+          "pcm_sha256": "b018af7e60cfcec7f97e33a32054fecb354259d1c8ce8b7ca49e641840f81a8d"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7cf4c5acb26ab9b54b9a4c47fbc0d97a_studyquest-kenali-panjang-take-cuba-1-0-part-1.wav",
+          "start": 4.695,
+          "end": 6.27,
+          "pcm_sha256": "f1fd579134e320381f372f62391a0866cc0a433363127f3fd1c9dde67d40e26a"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/94280e06f1a2886f6938cf958604cca0_studyquest-kenali-panjang-take-cuba-1-0-part-2.wav",
+          "start": 6.27,
+          "end": 7.68,
+          "pcm_sha256": "43421e9f0204b96233f1b155d2e634c85c533cf71b7704dc79c1628727f870ba"
+        }
+      ]
+    }
   },
   "soalan-1": {
     "input": "Jalur mana lebih pendek? Sentuh satu jawapan.\n\nJalur hijau.\n\nJalur ungu.\n\nSama panjang.",
@@ -149,7 +299,36 @@
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3ad3f413f5bb0cbe361ec8c7f1ab9e03_speech_69b7828b.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "59ba3412cb1267b29f9a79ae82b0c2ed787956294b1661b376bdd6026feace87",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/32a2aa54e543a954a6987109f5dca930_studyquest-kenali-panjang-take-soalan-1-part-0.wav",
+          "start": 0,
+          "end": 3.77,
+          "pcm_sha256": "e0eba125ccbeee6b666108c41a6e206fc4d6db9e9678ec3a485ea1e23863971a"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a51377745e02482545dc1f2db6deae2b_studyquest-kenali-panjang-take-soalan-1-part-1.wav",
+          "start": 3.77,
+          "end": 5.5,
+          "pcm_sha256": "d834548f1ea3c9e7a11034c2edb2e6b46b0cd7e3f3c53165e3f0c22c7cba6cb8"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c8e6d6fb00fe8d8742700bafd27364d0_studyquest-kenali-panjang-take-soalan-1-part-2.wav",
+          "start": 5.5,
+          "end": 7.17,
+          "pcm_sha256": "2f93f615fe4087a04c48f0b85834ac8da109631c20d2903e6bb48336f09febda"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/eecb1f42d74c47a7fb29cc8e19c5a7d7_studyquest-kenali-panjang-take-soalan-1-part-3.wav",
+          "start": 7.17,
+          "end": 8.68,
+          "pcm_sha256": "19fb7c91bcab8c07f65a6600bca6c787a3d61a45cc079402df4f7c72da84e97a"
+        }
+      ]
+    }
   },
   "soalan-3": {
     "input": "Bagaimana panjang dua pensel? Sentuh satu jawapan.\n\nJingga lebih panjang.\n\nUngu lebih panjang.\n\nSama panjang.",
@@ -173,7 +352,36 @@
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f6f869a0474741a20bebdb87e6c478b2_speech_61f9cc08.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "4cfdf4d7e2fa667af2ef8a5dc5c7d792fa4516837509e1608e58a8273f03f19e",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/802db453f364e6547585ec6ed3dfa092_studyquest-kenali-panjang-take-soalan-3-part-0.wav",
+          "start": 0,
+          "end": 4.295,
+          "pcm_sha256": "60953fa93a7ee0b59779141d610004eb93c7b00e9a06f0f2e5163189d3ea5fae"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1f428bd94ecca87c08baa03ec51b4124_studyquest-kenali-panjang-take-soalan-3-part-1.wav",
+          "start": 4.295,
+          "end": 6.44,
+          "pcm_sha256": "24b755cff0710a8304c073ed5d19bc548c3bb0450495c423e46b20d5de94adca"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/78efff2758cc250a81f436849282f3ef_studyquest-kenali-panjang-take-soalan-3-part-2.wav",
+          "start": 6.44,
+          "end": 8.37,
+          "pcm_sha256": "23bd2f032568144e60e530284e9995a2ceeef656b20c71c0d0fbc485d572063a"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e7d299626e5da8e1b1c3c61279b2c87f_studyquest-kenali-panjang-take-soalan-3-part-3.wav",
+          "start": 8.37,
+          "end": 9.96,
+          "pcm_sha256": "c0df3c72efe509f76de9f5127d6036cc1d4c1f3579e5651ce8f8809950229972"
+        }
+      ]
+    }
   },
   "soalan-6": {
     "input": "Tiang mana paling rendah? Sentuh satu jawapan.\n\nTiang C.\n\nTiang A.\n\nTiang B.",
@@ -197,7 +405,36 @@
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8e7d46a4fb8d437bb7988fec76a5507e_speech_9ee7b6bb.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "1607c78932ea870bc2fa9081fd9148f1dd70b587666143007b17b69a1e34a4a2",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d3d824dbed9f44cf96fab656095909b4_studyquest-kenali-panjang-take-soalan-6-part-0.wav",
+          "start": 0,
+          "end": 4.17,
+          "pcm_sha256": "dc141fd8536486ec55748561f712dc796c2cdd1848efdbb7c868ea6adf05332a"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/28b0638d3d3195e633db8cba17abb26b_studyquest-kenali-panjang-take-soalan-6-part-1.wav",
+          "start": 4.17,
+          "end": 5.745,
+          "pcm_sha256": "e68503b9668d0736f235b210a35a481fe7e0d65533c09efafffbcb022e4c89cb"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/66a6ecf5d26a267a66a4b4bbc282b10a_studyquest-kenali-panjang-take-soalan-6-part-2.wav",
+          "start": 5.745,
+          "end": 7.275,
+          "pcm_sha256": "78179a88a376e9a10f1ade0ba42b5c5b0b383d722e4648be32f49155b68eb6b2"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b101184e2d562c813fc5445926f10c31_studyquest-kenali-panjang-take-soalan-6-part-3.wav",
+          "start": 7.275,
+          "end": 8.6,
+          "pcm_sha256": "f7636e0f2c5507bf8f700141af64bb2a98cf604736f854f10dc7235f66f54912"
+        }
+      ]
+    }
   },
   "soalan-8": {
     "input": "Pintu mana lebih jauh dari bangku? Sentuh satu jawapan.\n\nPintu A.\n\nSama jauh.\n\nPintu B.",
@@ -221,7 +458,36 @@
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e42a4e22987571cb44dd01362c9ef547_speech_b9260617.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "56ba593efca189b2d976d1dc0c517e8e0942928b6260c2c7f387ef6388aa2d10",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/77b1cde82f9656d10daee307c609af41_studyquest-kenali-panjang-take-soalan-8-part-0.wav",
+          "start": 0,
+          "end": 4.65,
+          "pcm_sha256": "54560cbdbdff5d8061aa623ae44674b7e3d851f9130dbeb1e67cd5efc136b364"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/161809953ee4b8ee311890f9d8b442e3_studyquest-kenali-panjang-take-soalan-8-part-1.wav",
+          "start": 4.65,
+          "end": 6.035,
+          "pcm_sha256": "36d70554a0d612589aef989fd4ef312a3e607e577537122f47082249a045e683"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5e0e37467ad591215337e9aedba56a13_studyquest-kenali-panjang-take-soalan-8-part-2.wav",
+          "start": 6.035,
+          "end": 7.48,
+          "pcm_sha256": "4c130ca2209e8c4b5e09f2eb1162e7bd0eb2e5b5ce6be39f716d607a824c441b"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4ac114b4f350eb596d9fb7c276b08de2_studyquest-kenali-panjang-take-soalan-8-part-3.wav",
+          "start": 7.48,
+          "end": 8.68,
+          "pcm_sha256": "b3603da6343987c1b649025b603d6a7092e1678bff51583a7362b434c88dd4b5"
+        }
+      ]
+    }
   },
   "soalan-4": {
     "input": "Bakul mana lebih dekat dengan pondok? Sentuh satu jawapan.\n\nBakul B.\n\nBakul A.\n\nSama jauh.",
@@ -245,7 +511,36 @@
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5c68ddea5361c96d0ce1be90c46d7048_speech_e07e02b9.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "f74f7be72e41a97cacf7d3fc51583cc09029bea876296e0f333f70699770d397",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1c264b5ad43f2a5b24728b68b2064dca_studyquest-kenali-panjang-take-soalan-4-part-0.wav",
+          "start": 0,
+          "end": 4.545,
+          "pcm_sha256": "4677f24984f9f4979de7dbe8b7cb024784e506b0127192482d22091b6860cbce"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f2879b3aecaf97110e0b3a40a2a3ee55_studyquest-kenali-panjang-take-soalan-4-part-1.wav",
+          "start": 4.545,
+          "end": 5.95,
+          "pcm_sha256": "379cc854b00146a4b97f2a30b5e1015b0133c9e1ad2fc03b9b81235e1b904839"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ce0919ec9dab042829b34919572cce97_studyquest-kenali-panjang-take-soalan-4-part-2.wav",
+          "start": 5.95,
+          "end": 7.385,
+          "pcm_sha256": "6a19d4a879a0f3e56591358737091069e9c1ebd10c82b07a061a1a8a1de4a787"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/342bc26f963af52dae7c85838113a9aa_studyquest-kenali-panjang-take-soalan-4-part-3.wav",
+          "start": 7.385,
+          "end": 8.64,
+          "pcm_sha256": "d3794271d6f3c11b7d0a76487623ac2a308faffcd14cf68c94a59255af9bf2ab"
+        }
+      ]
+    }
   },
   "soalan-5": {
     "input": "Tali mana paling panjang? Sentuh satu jawapan.\n\nTali C.\n\nTali B.\n\nTali A.",
@@ -269,7 +564,36 @@
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0cdd381fc8c3fb5f39db5a17a369f5eb_speech_3f5d4433.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "bf5642934ba146122f4eabb33e1ec1344392136dc84a08d56c8365002112b4fa",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e344839a2faad858d729243caef08566_studyquest-kenali-panjang-take-soalan-5-part-0.wav",
+          "start": 0,
+          "end": 3.83,
+          "pcm_sha256": "719966766feacaea35569a111a75fde8857b65a9bc72bf238fc527db5dd25acd"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1acee318f79ed8e5abb60cd0790da241_studyquest-kenali-panjang-take-soalan-5-part-1.wav",
+          "start": 3.83,
+          "end": 4.97,
+          "pcm_sha256": "8a30d089240de7e4c11fcf64ad2354144d9a905aecfe1566602492a989cfbf28"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e74f21812aae1f9e81c2070bad4b6444_studyquest-kenali-panjang-take-soalan-5-part-2.wav",
+          "start": 4.97,
+          "end": 6.09,
+          "pcm_sha256": "0e6a3139ff38305af0dd69f680ca917ef67b9913cdb40e4e916a59f61ae4c6bf"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d1ecf932360f6af98f8291a91598694c_studyquest-kenali-panjang-take-soalan-5-part-3.wav",
+          "start": 6.09,
+          "end": 7.28,
+          "pcm_sha256": "29f0a116f61cde7412367c821a5db2fd0709ab4d5ce095e31418f6b7c626b56f"
+        }
+      ]
+    }
   },
   "soalan-7": {
     "input": "Apakah yang perlu dibetulkan sebelum membanding? Sentuh satu jawapan.\n\nWarna.\n\nLebar.\n\nHujung kiri belum sebaris.",
@@ -293,7 +617,36 @@
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/00fce8c6ecba87d8af114940c4c3f7a4_speech_e92f5781.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "26e2ca9b3e3b7e5b1a41a9f22442fca91363c83a613e148af0f15e4d5d58cffd",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ae434349213e3e469f583f77a2800857_studyquest-kenali-panjang-take-soalan-7-part-0.wav",
+          "start": 0,
+          "end": 5.015,
+          "pcm_sha256": "4dcbe84a5864dddf231a5f9c1952104d1bcf7b1046b4b2fce01f154b0caa7dfa"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/132a08a2b955d609cef3ed72946feb83_studyquest-kenali-panjang-take-soalan-7-part-1.wav",
+          "start": 5.015,
+          "end": 6.435,
+          "pcm_sha256": "778c9aa1f8de5ce43e34afecf084caf4c4c0ffa3d1bd3416e477be0ec294a746"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/cf51232ce52159eaf2b557aed244cd6c_studyquest-kenali-panjang-take-soalan-7-part-2.wav",
+          "start": 6.435,
+          "end": 7.755,
+          "pcm_sha256": "c62dcb771f29a642cf3fc163536f71d6591238fe252ea819a645da0a978e69af"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/aceab1d6de435ec51cdf30445ee20de3_studyquest-kenali-panjang-take-soalan-7-part-3.wav",
+          "start": 7.755,
+          "end": 10.08,
+          "pcm_sha256": "e525b490ab32a557492542c1d14ece9f4655f522b0f397a14a7f4e9d58379bed"
+        }
+      ]
+    }
   },
   "soalan-9": {
     "input": "Apakah perkataan yang sesuai untuk tiang yang puncaknya lebih ke atas? Sentuh satu jawapan.\n\nLebih tinggi.\n\nLebih berat.\n\nLebih penuh.",
@@ -317,6 +670,35 @@
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2e66cef65f170581d3cb197c69c68f57_speech_2318b089.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "1583ea5c81452a11c9300ed8b497bc16877d72046516fe2eaddbe45b2416320a",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/261702ca48d72871f614f7c8c3c77086_studyquest-kenali-panjang-take-soalan-9-part-0.wav",
+          "start": 0,
+          "end": 7.15,
+          "pcm_sha256": "af50165cef513b21566723647141ad4a4d17491029fdd5ab9434ee77a1bcd462"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f36321038040f27b0927eb3fcaa14ebb_studyquest-kenali-panjang-take-soalan-9-part-1.wav",
+          "start": 7.15,
+          "end": 9.41,
+          "pcm_sha256": "05d367e5bc52e648f55b0ce93de3f784a77a70295cf6ce5eb176d3c1cf87b407"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b9030978773a0b95618faf042fdec621_studyquest-kenali-panjang-take-soalan-9-part-2.wav",
+          "start": 9.41,
+          "end": 10.955,
+          "pcm_sha256": "a308c5ab67e8d99cdd89b52f57a3b66f17e72ee4ce95a73a1f4b87fcdfc52852"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/aeb07d21c28718f0b4ddb88650f77d06_studyquest-kenali-panjang-take-soalan-9-part-3.wav",
+          "start": 10.955,
+          "end": 12.32,
+          "pcm_sha256": "c412ea66732dea9abcf2a9cd6ca498ac9df7865fad8ce04ace46aca3f5b725c9"
+        }
+      ]
+    }
   }
 }
