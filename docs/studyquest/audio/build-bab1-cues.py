@@ -22,7 +22,7 @@ for q in plans:
         lens=[(gaps[i+1][0] if i+1<n else trailing)-b for i,(_,b) in enumerate(gaps)]
         if not all(.19<=length<=limits[i] for i,length in enumerate(lens)):continue
         times=[[round(b-.032,3),round((gaps[i+1][0]+.055 if i+1<n else last),3)] for i,(a,b) in enumerate(gaps)]
-        out.setdefault(m,{})[k]={**{c:q[c] for c in ('stem','choices','version')},'url':replacement.get('url') or q['url'],'baseUrl':q['sourceUrl'],'duration':round(d,3),'times':times,'sha':data['sha256'],'replacement':bool(replacement)}
+        out.setdefault(m,{})[k]={**{c:q[c] for c in ('stem','choices','version')},'url':replacement.get('url') or q['url'],'baseUrl':q['sourceUrl'],'anchor':q['anchor'],'duration':round(d,3),'times':times,'sha':data['sha256'],'replacement':bool(replacement)}
         thresholds[threshold]+=1
         break
     else: omitted.append({**q,'pcm':data})

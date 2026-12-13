@@ -34,7 +34,7 @@ const add=(m,k,stem,choices,opts={})=>{
  const url=conform&&valid?original.url:null;
  const prompt=opts.extraStem??stem;
  const replacement=opts.pausedIntro?opts.pausedIntro+' '+prompt:prompt;
- all.push({m,k,version:x.version,stem,choices:choices.map(String),script,sourceUrl:valid?original.url:null,url,
+ all.push({m,k,version:x.version,stem,choices:choices.map(String),script,sourceUrl:valid?original.url:opts.anchor?assets[opts.anchor]?.url:null,anchor:opts.anchor??null,url,
   excluded:opts.excluded??false, spokenOptions:spokenOptions.map(String),input:[word(replacement),...spokenOptions.map(word).map(s=>/[.?!]$/.test(s)?s:s+'.')].join('\n\n')});
 };
 for(const mission of ['combine','hundred','place','more','compare','round']){
@@ -47,6 +47,8 @@ const place=makePlaceQuestion(32,'puluh','nilai',1); add('place','cuba-nilai-32-
 [...demo,...core,...bonus].forEach((q,i)=>add('order','soalan-'+i,q.prompt,q.choices,{extraStem:narration.order['soalan-'+i]?.split(/(?:Pilihan jawapan|Kad nombor)\s*[:.]/)[0]?.trim()}));
 [...patternQuestions.filter(q=>q.id.startsWith('guided-')),...patternCore,...patternBonus].forEach((q,i)=>add('pattern','soalan-'+i,q.prompt,q.options,{extraStem:narration.pattern['soalan-'+i]?.split(/\bA[.:] /)[0]?.trim()}));
 ANGGARAN_QUESTIONS.forEach(q=>add('estimate',q.id+'-ask',q.stem,q.choices));
+add('round','cuba','Bundarkan 76 kepada puluh terdekat.',['70','80','76']);
+add('pattern','misi-akhir','Isi nombor pada label kosong.',['27','29','28'],{anchor:'misi'});
 add('estimate','final-ask',ANGGARAN_FINAL.prompt,ANGGARAN_FINAL.options.map(o=>'Lebih kurang '+o));
 for(const mission of ['ten','twenty']){
  const x=read(mission), blocks=x.blocks.map(b=>({...b,content:b.payload}));
