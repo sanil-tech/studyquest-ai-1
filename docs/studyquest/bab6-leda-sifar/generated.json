@@ -1144,5 +1144,53 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/251bf5e8ec39c096e8baeb1054bf0ef6_speech_7678466a.audio",
     "model": "gemini_2_5_flash_tts",
     "voice": "Leda"
+  },
+  "Kotak hijau lebih berat.": {
+    "text": "Kotak hijau lebih berat.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6e2a890185e691983f2d251283d2079e_speech_212684da.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Banding tinggi kedua-dua piring.": {
+    "text": "Banding tinggi kedua-dua piring.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c17ce208a599364f420a5ec6f9ccf2a8_speech_dfffa82c.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Kedua-dua piring sama tinggi. Jadi, dua kotak ini sama berat. Tekan Pergi ke Ingat.": {
+    "text": "Kedua-dua piring sama tinggi. Jadi, dua kotak ini sama berat. Tekan Pergi ke Ingat.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e976a269ea1f73cd970f7a0dfffaaa41_speech_69aed61d.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Objek yang lebih berat. Tekan Kad seterusnya.": {
+    "text": "Objek yang lebih berat. Tekan Kad seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/69a693cdf08c07403848c0de22c3fa4d_speech_3d79ab39.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Objek pada piring lebih rendah: lebih berat atau lebih ringan? Sentuh gambar untuk semak.": {
+    "text": "Objek pada piring lebih rendah: lebih berat atau lebih ringan? Sentuh gambar untuk semak.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9b55874df84df41c4d6ca6ff517b86d0_speech_5fb60fff.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Objek pada piring lebih tinggi: lebih berat atau lebih ringan? Sentuh gambar untuk semak.": {
+    "text": "Objek pada piring lebih tinggi: lebih berat atau lebih ringan? Sentuh gambar untuk semak.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/76a2021a9f3aa159cddb58ffb6bdbe7d_speech_421d1d35.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Objek yang lebih ringan. Tekan Kad seterusnya.": {
+    "text": "Objek yang lebih ringan. Tekan Kad seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/df476430cd6b7f149cf48766303c0ede_speech_dad63116.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Jika dua piring sama tinggi selepas diisi, bagaimana berat objeknya? Sentuh gambar untuk semak.": {
+    "text": "Jika dua piring sama tinggi selepas diisi, bagaimana berat objeknya? Sentuh gambar untuk semak.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4146ef164e9873a12f7d3d59ccafeff4_speech_4c99e83c.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
   }
 }
