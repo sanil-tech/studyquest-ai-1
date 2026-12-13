@@ -5,7 +5,11 @@
 // dan status kandungan (Modul Kurasi Rasmi vs Perlu Jana Kandungan AI).
 
 import officialTaxonomy from "@/data/officialCurriculumTaxonomy.json";
-import { KSSR_MATEMATIK_TAHUN_1_LESSONS } from "@/data/kssr/matematikTahun1";
+import { buildKssrLesson, KSSR_MATEMATIK_TAHUN_1_LESSONS } from "@/data/kssr/matematikTahun1";
+import sukatanDrafts from "@/data/kssr/draf-studio-bab6.json";
+import { buildStudioDraftSpec, getDraftMissionExact } from "@/data/kssr/draftStudioAdapter.mjs";
+
+const SUKATAN_DRAFTS=sukatanDrafts.map(draft=>buildKssrLesson(buildStudioDraftSpec(draft,{topicNumber:6,topic:"Panjang, Jisim dan Isi Padu Cecair",skTitle:"Unit Bukan Piawai",diagrams:"sukatan-v1"})));
 import { resolveWidgetType } from "./lessonShellBuilder";
 
 export const KSSR_MATH_YEARS = [
@@ -33,6 +37,9 @@ function findCuratedLessonMatch(year, topicName, subtopicName, spList = []) {
 
   const targetSub = String(subtopicName || "").trim().toLowerCase();
   const targetTopic = String(topicName || "").trim().toLowerCase();
+
+  const draft = getDraftMissionExact(SUKATAN_DRAFTS,{topicName,subtopic:subtopicName,spCode:spList[0]?.sp_code});
+  if (draft) return draft;
 
   const exactBySubtopic = KSSR_MATEMATIK_TAHUN_1_LESSONS.find(
     (lesson) =>

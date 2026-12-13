@@ -12,7 +12,7 @@ import {spokenChoicePlan} from "@/lib/spokenChoicePlan.mjs";
 const title="text-xl font-black text-emerald-950 sm:text-2xl";
 const card="mx-auto max-w-2xl space-y-4 rounded-2xl border border-emerald-200 bg-white p-4 text-center sm:p-6";
 const sectionName="Pengembaraan Suku";
-const sampleReward={coins_awarded:5,xp_awarded:15};
+import {previewMissionAward} from "@/lib/missionClosingFlow.mjs";
 
 function DraftDiagram({media,spec,...attrs}){
  if(media.diagrams==="sukatan-v1")return <SukatanDiagram spec={spec} {...attrs}/>;
@@ -68,7 +68,7 @@ export default function StudioDraftJourney({lesson,onExit}){
  {page==="bonus-intro"?<><h3 className={title}>Latihan Bonus</h3><p>Nak cuba lagi? Jom jawab lima soalan bonus.</p>{action("Mula Bonus",startBonus)}</>:
  page==="bonus-done"?<><h3 className={title}>Syabas! Bonus selesai.</h3><p>Pratonton · +5 syiling contoh</p>{action("Kembali ke Misi Berjaya",()=>setPage("core"))}</>:
  phase===5&&page==="core"?<><h3 className={title}>Misi Berjaya!</h3>{scene?.url?<img src={scene.url} alt={scene.alt||""} className="mx-auto aspect-[2/1] w-full rounded-xl object-cover" data-story-panel/>:<small>Ilustrasi akhir belum dipasang.</small>}
- <p>{closing.text}</p><p className="text-sm font-bold">Pratonton · Ganjaran contoh: 5 syiling dan 15 XP</p>
+ <p>{closing.text}</p><MissionEndReward reward={previewMissionAward(media.kind)} preview hasClip={Boolean(media.clips?.closing)} voiceEnabled={voice} voiceStatus={narrated?"ended":"loading"} sound={false} onBonus={()=>setPage("bonus-intro")}/>
  <div className="flex flex-wrap justify-center gap-2">{action("Cuba Bonus",()=>setPage("bonus-intro"))}{onExit&&<button type="button" className={WANG_BUTTON} onClick={onExit}>Kembali ke Studio</button>}</div></>:
  phase===0?<><div className="flex items-center gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-left" data-suku-greeting>
  <img src={portrait} width="56" height="56" alt="" className="size-12 shrink-0 rounded-full object-cover sm:size-14"/><div><p className="text-sm font-bold">Suku Penyu</p><p className="font-semibold">{opening.greeting}</p></div></div>
