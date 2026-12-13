@@ -1912,5 +1912,35 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a2319ef199dfa906c9c7df37793ede3c_speech_2af81680.audio",
     "voice": "Leda",
     "model": "gemini_2_5_flash_tts"
+  },
+  "A, lima kiub.": {
+    "text": "A, lima kiub.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/054fff151ab0b343d1f9d63a77baf438_speech_15e92f7f.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "B, enam kiub.": {
+    "text": "B, enam kiub.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/26035f08e769c49b8392627a98f3467f_speech_8989b2fa.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "C, tujuh kiub.": {
+    "text": "C, tujuh kiub.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/32541336b3474a7d17a377610d2161ff_speech_068acbab.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Cari paket yang seimbang dengan enam kiub.": {
+    "text": "Cari paket yang seimbang dengan enam kiub.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/41f17b881653a6d89eaa91e9f96b5e2b_speech_31597e03.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Betul! Paket B tepat seimbang dengan enam kiub.": {
+    "text": "Betul! Paket B tepat seimbang dengan enam kiub.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ddc3f3c97ce432474fb716cb2dad41f3_speech_b6ab6aee.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
   }
 }
