@@ -156,13 +156,57 @@
       "text": "Tidak. Lihat apa yang ada di dalamnya, atau timbang dahulu. Tekan Pergi ke Pengukuhan.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b4a977b0645890af1ad7cbb27dc2e1e5_speech_c2c94d41.audio"
     },
+    "soalan-0-stem": {
+      "text": "Buah mana lebih ringan? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5b41bed9c7f6d92ec3f4d24bc7777ee2_speech_1f0071bb.audio"
+    },
+    "soalan-0-pilihan-0": {
+      "text": "Jambu.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/67af857c8a589906f6502c7b7d0eeac2_speech_8c7fe75a.audio"
+    },
+    "soalan-0-pilihan-1": {
+      "text": "Pir.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d409556c7f759340f8ee4a2bcb199c20_speech_89f25df7.audio"
+    },
     "soalan-0-pilihan-2": {
       "text": "Sama berat.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/365ca8d8a001e42139cd521d2ad0f6cf_speech_8518b8c4.audio"
     },
+    "soalan-0-cuba": {
+      "text": "Lihat buah pada piring yang naik.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f3ba9ed093bd1de6d5c0d436bfd77536_speech_efc71f5b.audio"
+    },
+    "soalan-0-betul": {
+      "text": "Betul! Piring jambu lebih tinggi. Jambu lebih ringan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d41f8b99440a2c9424ccae271c82d10a_speech_f88091f8.audio"
+    },
+    "soalan-1-stem": {
+      "text": "Bagaimana jisim dua beg ini? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/dcbf42637304be7d1214a92f9e8e28dd_speech_1a95de39.audio"
+    },
+    "soalan-1-pilihan-0": {
+      "text": "Beg A lebih berat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0aed363b03ba06d9b4f8f6d0955c5795_speech_c8500bbc.audio"
+    },
+    "soalan-1-pilihan-1": {
+      "text": "Beg B lebih berat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/89ba376802d531955aa0f58f8e6238c8_speech_9e1ea48c.audio"
+    },
     "soalan-1-pilihan-2": {
       "text": "Sama berat.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/365ca8d8a001e42139cd521d2ad0f6cf_speech_8518b8c4.audio"
+    },
+    "soalan-1-cuba": {
+      "text": "Lihat kedua-dua piring.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2e734aa7eb492310f73167e6ea5b8d4a_speech_537aed87.audio"
+    },
+    "soalan-1-betul": {
+      "text": "Betul! Piring sama tinggi. Kedua-dua beg sama berat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1e72850cf568121231f0b342b720974e_speech_d732ee90.audio"
+    },
+    "soalan-2-stem": {
+      "text": "Piring betik turun. Buah mana lebih berat? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/365aad68f75566c10ca69d44999b57e4_speech_5638c731.audio"
     },
     "soalan-2-pilihan-0": {
       "text": "Mangga.",
@@ -176,9 +220,33 @@
       "text": "Sama berat.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/365ca8d8a001e42139cd521d2ad0f6cf_speech_8518b8c4.audio"
     },
+    "soalan-2-cuba": {
+      "text": "Bandingkan paras dua piring.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5fb5de8540af8a43454376733bcbf6f0_speech_c3dcdfb6.audio"
+    },
+    "soalan-2-betul": {
+      "text": "Betul! Piring yang lebih berat turun.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4c99c5aee98caea71d07295da37093bb_speech_ed0a569a.audio"
+    },
+    "soalan-3-stem": {
+      "text": "Bahagian mana memegang objek lebih berat? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5822760297d9dc9a81c275ec9e1c43e3_speech_5f1fae75.audio"
+    },
+    "soalan-3-cuba": {
+      "text": "Bandingkan paras dua piring.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5fb5de8540af8a43454376733bcbf6f0_speech_c3dcdfb6.audio"
+    },
+    "soalan-4-cuba": {
+      "text": "Bandingkan paras dua piring.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5fb5de8540af8a43454376733bcbf6f0_speech_c3dcdfb6.audio"
+    },
     "soalan-5-pilihan-2": {
       "text": "Sama berat.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/365ca8d8a001e42139cd521d2ad0f6cf_speech_8518b8c4.audio"
+    },
+    "soalan-5-cuba": {
+      "text": "Bandingkan paras dua piring.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5fb5de8540af8a43454376733bcbf6f0_speech_c3dcdfb6.audio"
     },
     "soalan-6-pilihan-0": {
       "text": "Lebih berat.",
@@ -188,13 +256,29 @@
       "text": "Sama berat.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/365ca8d8a001e42139cd521d2ad0f6cf_speech_8518b8c4.audio"
     },
+    "soalan-6-cuba": {
+      "text": "Bandingkan paras dua piring.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5fb5de8540af8a43454376733bcbf6f0_speech_c3dcdfb6.audio"
+    },
+    "soalan-7-cuba": {
+      "text": "Bandingkan paras dua piring.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5fb5de8540af8a43454376733bcbf6f0_speech_c3dcdfb6.audio"
+    },
     "soalan-8-pilihan-0": {
       "text": "Warna.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/63de04527182d74f27018662fa4b09a1_speech_2c8d49a7.audio"
     },
+    "soalan-8-cuba": {
+      "text": "Bandingkan paras dua piring.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5fb5de8540af8a43454376733bcbf6f0_speech_c3dcdfb6.audio"
+    },
     "soalan-9-pilihan-1": {
       "text": "Sama berat.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/365ca8d8a001e42139cd521d2ad0f6cf_speech_8518b8c4.audio"
+    },
+    "soalan-9-cuba": {
+      "text": "Bandingkan paras dua piring.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5fb5de8540af8a43454376733bcbf6f0_speech_c3dcdfb6.audio"
     }
   },
   "ukur-panjang": {
