@@ -1,0 +1,127 @@
+{
+  "soalan-1": {
+    "prefix": "soalan-1",
+    "parts": [
+      {
+        "slot": "soalan-1-stem",
+        "text": "Hari ini Isnin. Semalam hari apa? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-1-pilihan-0",
+        "text": "Ahad."
+      },
+      {
+        "slot": "soalan-1-pilihan-1",
+        "text": "Selasa."
+      },
+      {
+        "slot": "soalan-1-pilihan-2",
+        "text": "Sabtu."
+      }
+    ],
+    "input": "Hari ini Isnin. Semalam hari apa? Sentuh satu jawapan.\n\nAhad.\n\nSelasa.\n\nSabtu.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/90c1bb321994b7534e0a8ef7a95d5706_speech_14ac3f3a.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "soalan-0": {
+    "prefix": "soalan-0",
+    "parts": [
+      {
+        "slot": "soalan-0-stem",
+        "text": "Berapa hari dalam satu minggu? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-0-pilihan-0",
+        "text": "Enam."
+      },
+      {
+        "slot": "soalan-0-pilihan-1",
+        "text": "Tujuh."
+      },
+      {
+        "slot": "soalan-0-pilihan-2",
+        "text": "Lapan."
+      }
+    ],
+    "input": "Berapa hari dalam satu minggu? Sentuh satu jawapan.\n\nEnam.\n\nTujuh.\n\nLapan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b1bc7fdcfb7afac385e6264184390a9b_speech_517e96e3.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "soalan-2": {
+    "prefix": "soalan-2",
+    "parts": [
+      {
+        "slot": "soalan-2-stem",
+        "text": "Hari manakah di antara Rabu dengan Jumaat? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-2-pilihan-0",
+        "text": "Sabtu."
+      },
+      {
+        "slot": "soalan-2-pilihan-1",
+        "text": "Selasa."
+      },
+      {
+        "slot": "soalan-2-pilihan-2",
+        "text": "Khamis."
+      }
+    ],
+    "input": "Hari manakah di antara Rabu dengan Jumaat? Sentuh satu jawapan.\n\nSabtu.\n\nSelasa.\n\nKhamis.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2857c158bd0c977aa24acce23f184580_speech_75528234.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "soalan-3": {
+    "prefix": "soalan-3",
+    "parts": [
+      {
+        "slot": "soalan-3-stem",
+        "text": "Berapakah bilangan bulan dalam satu tahun? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-3-pilihan-0",
+        "text": "Tujuh."
+      },
+      {
+        "slot": "soalan-3-pilihan-1",
+        "text": "Dua belas."
+      },
+      {
+        "slot": "soalan-3-pilihan-2",
+        "text": "Sepuluh."
+      }
+    ],
+    "input": "Berapakah bilangan bulan dalam satu tahun? Sentuh satu jawapan.\n\nTujuh.\n\nDua belas.\n\nSepuluh.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b230faeae3d5fb3c4c57742830296df7_speech_5f6a580b.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "soalan-4": {
+    "prefix": "soalan-4",
+    "parts": [
+      {
+        "slot": "soalan-4-stem",
+        "text": "Apakah bulan sebelum Ogos? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-4-pilihan-0",
+        "text": "Jun."
+      },
+      {
+        "slot": "soalan-4-pilihan-1",
+        "text": "Oktober."
+      },
+      {
+        "slot": "soalan-4-pilihan-2",
+        "text": "Julai."
+      }
+    ],
+    "input": "Apakah bulan sebelum Ogos? Sentuh satu jawapan.\n\nJun.\n\nOktober.\n\nJulai.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/482840e3203db3f69b3d308b1f48725b_speech_4e3dd6a2.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  }
+}
