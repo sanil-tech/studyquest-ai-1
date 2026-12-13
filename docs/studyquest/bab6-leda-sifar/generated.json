@@ -928,5 +928,53 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3f7ea7b9bfc08fa2a04b8e93f55c54aa_speech_801517b8.audio",
     "model": "gemini_2_5_flash_tts",
     "voice": "Leda"
+  },
+  "Hujung kiri belum sebaris.": {
+    "text": "Hujung kiri belum sebaris.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4e7a5924a163d6f3a4b2b25ac412c535_speech_4ba2b1b3.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Betul! Sejajarkan pangkal.": {
+    "text": "Betul! Sejajarkan pangkal.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fdaf0423277504c1748fad6dd86da0e0_speech_b105a652.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Pintu mana lebih jauh dari bangku? Sentuh satu jawapan.": {
+    "text": "Pintu mana lebih jauh dari bangku? Sentuh satu jawapan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1dbd85a8a7adccc0b38553c6f5777f82_speech_ad74f155.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Pintu A.": {
+    "text": "Pintu A.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/04fe12e531bdaaab42aece41fa3a6fe8_speech_f635c8d5.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Pintu B.": {
+    "text": "Pintu B.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ce5924f0714f2782f4265a47fd31381c_speech_9394d3b2.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Mula lihat dari bangku.": {
+    "text": "Mula lihat dari bangku.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d41f75ae36357a33de141492ce864a67_speech_511797f1.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Betul! Pintu A lebih jauh dari bangku.": {
+    "text": "Betul! Pintu A lebih jauh dari bangku.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3facc2a2070422213ff41cfd6f756e4f_speech_0b863364.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Lebih tinggi.": {
+    "text": "Lebih tinggi.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/dfad5cb2d6901afb9a3a151ded8cddde_speech_11c817af.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
   }
 }
