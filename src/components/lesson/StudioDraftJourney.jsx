@@ -100,7 +100,7 @@ export default function StudioDraftJourney({lesson,onExit,onPreviewComplete,live
  const weightDemo=phase===1&&media.kind==="ukur-jisim"&&example===0;
  const wt=visualAudio.key===cue?visualAudio.seconds:0;
  const weightEnd=visualAudio.key===cue&&visualAudio.status==="ended";
- const demoWeight=weightDemo&&voice&&media.clips?.[cue]?{object:weightEnd||wt>=4,count:weightEnd?5:Math.max(0,Math.min(5,Math.floor((wt-6.4)/1.1)))}:undefined;
+ const demoWeight=weightDemo&&voice&&media.clips?.[cue]?{object:weightEnd||wt>=4,count:weightEnd?5:Math.max(0,Math.min(5,Math.floor((wt-6.3)/.85)))}:undefined;
  const firstClipDemo=phase===1&&media.kind==="ukur-panjang"&&example===0;
  const demoUnits=firstClipDemo&&voice&&media.clips?.[cue]&&!(visualAudio.key===cue&&["ended","blocked"].includes(visualAudio.status))?Math.max(0,Math.min(4,Math.floor((visualAudio.key===cue?visualAudio.seconds:0)-.3))):undefined;
  const demoMoved=demo&&(!voice||!media.clips?.[cue]||visualAudio.key===cue&&(["blocked","ended"].includes(visualAudio.status)||visualAudio.seconds>=1.9));

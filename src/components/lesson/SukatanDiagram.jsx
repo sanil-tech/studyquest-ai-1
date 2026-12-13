@@ -170,7 +170,7 @@ function Pan({spec,phase=-1,task,done,onPick,options=[],spokenChoice,cueInProgre
  {[{x:xL,y:yL,label:left,present:unitsMode?placed:place>=1},{x:xR,y:yR,label:right,present:place>=2&&!unitsMode}].map(({x,y,label,present},i)=>{
   const whole=Boolean(choose(label)&&place>=2);
   const direct=whole?{role:"button",tabIndex:0,"aria-label":"Pada rajah: "+label,onClick:()=>onPick(label),onKeyDown:e=>keyAction(e,label)}:{};
-  const lit=named(spokenChoice,label)||cueInProgress&&!hideFocus&&(focus==="kedua-dua piring"||focus==="piring kiub"&&i===1||focus===label||!practice&&!unitsMode);
+  const lit=named(spokenChoice,label)||cueInProgress&&!hideFocus&&((demoWeight&&(!demoWeight.object||i===1))||focus==="kedua-dua piring"||focus==="piring kiub"&&i===1||focus===label||!practice&&!unitsMode);
   return <g key={x}>
    <g className="sq-sukatan-shift" style={{transform:`translateY(${y-68}px)`}} data-piring={i===0?"kiri":"kanan"}>
     <path d={`M${x} 71 L${x-51} 101 M${x} 71 L${x+51} 101`} fill="none" stroke="#758b91" strokeWidth="2"/>
