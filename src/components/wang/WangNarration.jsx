@@ -1,6 +1,6 @@
 import React,{createContext,useContext,useEffect,useRef,useState} from "react";
 export const WangVoice=createContext({enabled:false,mission:"",clips:{}});
-export function WangNarration({slot,waitForArt=false,onStatus,clipUrl,playbackRate=1}){
+export function WangNarration({slot,waitForArt=false,onStatus,clipUrl,playbackRate=1,reportPauses=false}){
  const {enabled,mission,clips}=useContext(WangVoice);
  const url=enabled?(clipUrl||clips[mission+"--"+slot]):null;
  const ref=useRef(null),notify=useRef(onStatus),[blocked,setBlocked]=useState(false);
@@ -26,6 +26,8 @@ export function WangNarration({slot,waitForArt=false,onStatus,clipUrl,playbackRa
   <audio data-suku-voice key={url} ref={ref} src={url} preload="auto"
    onPlaying={()=>{setBlocked(false);notify.current?.("playing");}}
    onError={()=>{setBlocked(true);notify.current?.("blocked");}}
+   onWaiting={reportPauses?()=>notify.current?.("loading"):undefined}
+   onPause={reportPauses?()=>{if(!ref.current?.ended)notify.current?.("loading");}:undefined}
    onEnded={()=>notify.current?.("ended")}/>
   {blocked&&<div className="text-center"><button type="button" className="rounded-xl border border-emerald-800 px-3 py-2 text-sm font-semibold"
    onClick={()=>ref.current?.play().catch(()=>notify.current?.("blocked"))}>Dengar suara Suku</button></div>}

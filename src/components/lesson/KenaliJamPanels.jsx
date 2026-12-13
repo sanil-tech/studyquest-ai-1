@@ -1,3 +1,5 @@
+import SpokenChoiceButtons from "./SpokenChoiceButtons";
+import {spokenChoicePlan} from "@/lib/spokenChoicePlan.mjs";
 import React,{useCallback,useContext,useEffect,useId,useRef,useState} from "react";
 import {ArrowRight,RotateCcw} from "lucide-react";
 import {JAM_CARDS,JAM_DEMO_INTRO,JAM_EXPLORE,JAM_FACE_BEATS,JAM_MEMORY_WATCH,JAM_NARRATION_RATE,JAM_STORY_ART,JAM_TASKS} from "@/data/kssr/kenaliJamDraft.mjs";
@@ -141,7 +143,9 @@ export function JamPractice({onNext,clips={}}){
  const {enabled}=useContext(WangVoice);
  const task=JAM_TASKS[index];
  const slot=(result==="right"?"cuba-betul-":result==="wrong"?"cuba-cuba-":"cuba-")+index;
- const cueKey=clips[slot]?slot+":"+attempt:null;
+ const handChoices=["Jarum pendek","Jarum panjang"];
+ const handPlan=task.hand?spokenChoicePlan(clips,"cuba-"+index,handChoices,"cuba-"+index):null;
+ const cueKey=clips[slot]&&(!handPlan||result)?slot+":"+attempt:null;
  const {cue,onStatus}=useKenaliWaktuCue(cueKey,enabled);
  function check(value){setResult(clockTaskResult(task,value)?"right":"wrong");setAttempt(x=>x+1);}
  function adjust(value){if(value!==quarters){setQuarters(value);setResult(null);}}
@@ -158,10 +162,12 @@ export function JamPractice({onNext,clips={}}){
   <JamClock {...(task.hand?{hands:"both"}:{quarters})} focus={task.hand?(result==="right"?task.hand:undefined):"long"}
    minuteStep={task.minute?quarters:undefined} onMinuteStep={task.minute&&result!=="right"?moveMinute:undefined}
    onQuarterChange={!task.hand&&!task.minute&&result!=="right"?adjust:undefined}/>
-  {result!=="right"&&(task.hand?<div role="group" aria-label="Pilih jarum" data-suku-actions={cue} className="flex flex-wrap justify-center gap-2">
+  {result!=="right"&&(task.hand?(handPlan?<SpokenChoiceButtons key={index+":"+enabled} plan={handPlan} choices={handChoices}
+   label="Pilih jarum" selected={null} active={!result} onChoose={i=>check(i===0?"short":"long")} onRestart={()=>setResult(null)} rate={JAM_NARRATION_RATE}/>:
+  <div role="group" aria-label="Pilih jarum" data-suku-actions={cue} className="flex flex-wrap justify-center gap-2">
    <button type="button" className={WANG_BUTTON} onClick={()=>check("short")}>Jarum pendek</button>
    <button type="button" className={WANG_BUTTON} onClick={()=>check("long")}>Jarum panjang</button>
-  </div>:task.minute?<button type="button" className={WANG_PRIMARY} data-suku-next={cue} onClick={moveMinute}>Gerak satu minit</button>:<>
+  </div>):task.minute?<button type="button" className={WANG_PRIMARY} data-suku-next={cue} onClick={moveMinute}>Gerak satu minit</button>:<>
    <p className="text-sm">{quarters===0?"Seret jarum panjang, sentuh muka jam atau guna butang di bawah.":result==="wrong"?"Gerakkan jarum sekali lagi.":"Tekan Semak jawapan bila kamu sudah bersedia."}</p>
    <p className="text-sm font-semibold" aria-live="polite">Bahagian dilalui: {quarters} daripada 4</p>
    <div className="flex flex-wrap justify-center gap-2">
