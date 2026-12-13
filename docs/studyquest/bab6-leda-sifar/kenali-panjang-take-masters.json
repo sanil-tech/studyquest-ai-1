@@ -222,5 +222,101 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e42a4e22987571cb44dd01362c9ef547_speech_b9260617.audio",
     "model": "gemini_2_5_flash_tts",
     "voice": "Leda"
+  },
+  "soalan-4": {
+    "input": "Bakul mana lebih dekat dengan pondok? Sentuh satu jawapan.\n\nBakul B.\n\nBakul A.\n\nSama jauh.",
+    "parts": [
+      {
+        "slot": "soalan-4-stem",
+        "text": "Bakul mana lebih dekat dengan pondok? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-4-pilihan-0",
+        "text": "Bakul B."
+      },
+      {
+        "slot": "soalan-4-pilihan-1",
+        "text": "Bakul A."
+      },
+      {
+        "slot": "soalan-4-pilihan-2",
+        "text": "Sama jauh."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5c68ddea5361c96d0ce1be90c46d7048_speech_e07e02b9.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "soalan-5": {
+    "input": "Tali mana paling panjang? Sentuh satu jawapan.\n\nTali C.\n\nTali B.\n\nTali A.",
+    "parts": [
+      {
+        "slot": "soalan-5-stem",
+        "text": "Tali mana paling panjang? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-5-pilihan-0",
+        "text": "Tali C."
+      },
+      {
+        "slot": "soalan-5-pilihan-1",
+        "text": "Tali B."
+      },
+      {
+        "slot": "soalan-5-pilihan-2",
+        "text": "Tali A."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0cdd381fc8c3fb5f39db5a17a369f5eb_speech_3f5d4433.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "soalan-7": {
+    "input": "Apakah yang perlu dibetulkan sebelum membanding? Sentuh satu jawapan.\n\nWarna.\n\nLebar.\n\nHujung kiri belum sebaris.",
+    "parts": [
+      {
+        "slot": "soalan-7-stem",
+        "text": "Apakah yang perlu dibetulkan sebelum membanding? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-7-pilihan-0",
+        "text": "Warna."
+      },
+      {
+        "slot": "soalan-7-pilihan-1",
+        "text": "Lebar."
+      },
+      {
+        "slot": "soalan-7-pilihan-2",
+        "text": "Hujung kiri belum sebaris."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/00fce8c6ecba87d8af114940c4c3f7a4_speech_e92f5781.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "soalan-9": {
+    "input": "Apakah perkataan yang sesuai untuk tiang yang puncaknya lebih ke atas? Sentuh satu jawapan.\n\nLebih tinggi.\n\nLebih berat.\n\nLebih penuh.",
+    "parts": [
+      {
+        "slot": "soalan-9-stem",
+        "text": "Apakah perkataan yang sesuai untuk tiang yang puncaknya lebih ke atas? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-9-pilihan-0",
+        "text": "Lebih tinggi."
+      },
+      {
+        "slot": "soalan-9-pilihan-1",
+        "text": "Lebih berat."
+      },
+      {
+        "slot": "soalan-9-pilihan-2",
+        "text": "Lebih penuh."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2e66cef65f170581d3cb197c69c68f57_speech_2318b089.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
   }
 }
