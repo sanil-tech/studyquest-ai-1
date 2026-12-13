@@ -2116,5 +2116,35 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/33690cd919fee74088004c49a0fd0cfb_speech_0e6efaef.audio",
     "model": "gemini_2_5_flash_tts",
     "voice": "Leda"
+  },
+  "Betul! Satu bahagian paling sedikit.": {
+    "text": "Betul! Satu bahagian paling sedikit.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9b94e1543b464a3b278501d392016b6c_speech_90946084.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Betul! Paras air sahaja tidak cukup jika bentuk berbeza.": {
+    "text": "Betul! Paras air sahaja tidak cukup jika bentuk berbeza.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/54abad9e3a6b8b4a5d49a893c0c5f218_speech_04fdc09b.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Betul! Jag A penuh dengan air.": {
+    "text": "Betul! Jag A penuh dengan air.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ec3daa37f0dd2c99c0034e4b6faa3513_speech_0d518bc5.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Betul! Menambah air menjadikan isi padu lebih banyak.": {
+    "text": "Betul! Menambah air menjadikan isi padu lebih banyak.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1889dcc93f865ce1c4c83b1bcb1b3d1e_speech_20011b6a.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Betul! Botol kanan masih penuh.": {
+    "text": "Betul! Botol kanan masih penuh.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/83714789f6eb88d484f9a9abe04c2840_speech_19a4bf2f.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
   }
 }
