@@ -428,123 +428,243 @@
     },
     "cuba-0-0": {
       "text": "Sentuh tempat untuk klip pertama.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/35ad800864c5b7c9e64a00196bc17ddb_speech_a79e45a2.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4cb1dfcb096d93c1f3b320f3ed1b6a21_studyquest-ukur-panjang-abc-take-cuba-0-0-part-0.wav",
+      "voice": "Leda",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "recording_group": "cuba-0-0",
+      "range_seconds": [
+        0,
+        2.295
+      ],
+      "master_pcm_sha256": "8b3227d9deeffe470e596be3aa66cfa5c1eca6831d6878cb9606f7577d9563a7"
     },
     "cuba-0-0-pilihan-0": {
       "text": "Tempat satu.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b1b8ae7270e746a5003771bce00d567f_speech_8ee155bb.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/498cb1ae7a28da95b4484ad6a7307ec4_studyquest-ukur-panjang-abc-take-cuba-0-0-part-1.wav",
+      "voice": "Leda",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "recording_group": "cuba-0-0",
+      "range_seconds": [
+        2.295,
+        3.865
+      ],
+      "master_pcm_sha256": "8b3227d9deeffe470e596be3aa66cfa5c1eca6831d6878cb9606f7577d9563a7"
     },
     "cuba-0-0-pilihan-1": {
       "text": "Tempat dua.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fff72d6a76c538730bcf494ff799c2a2_speech_1267b9d1.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9f37cc99591d3dd77c58af11e257ccae_studyquest-ukur-panjang-abc-take-cuba-0-0-part-2.wav",
+      "voice": "Leda",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "recording_group": "cuba-0-0",
+      "range_seconds": [
+        3.865,
+        5.4
+      ],
+      "master_pcm_sha256": "8b3227d9deeffe470e596be3aa66cfa5c1eca6831d6878cb9606f7577d9563a7"
     },
     "cuba-0-0-pilihan-2": {
       "text": "Tempat tiga.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6cd795c3e6cbe6e124bb554433455edc_speech_4d872c05.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a00af2c43ee7d380bbfc2e4e99a541cb_studyquest-ukur-panjang-abc-take-cuba-0-0-part-3.wav",
+      "voice": "Leda",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "recording_group": "cuba-0-0",
+      "range_seconds": [
+        5.4,
+        6.905
+      ],
+      "master_pcm_sha256": "8b3227d9deeffe470e596be3aa66cfa5c1eca6831d6878cb9606f7577d9563a7"
     },
     "cuba-0-0-pilihan-3": {
       "text": "Tempat empat.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1e638446647d1f6f4e199a687c584421_speech_bf2e56c5.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/46a6148e246af9f12a03faae18d59de1_studyquest-ukur-panjang-abc-take-cuba-0-0-part-4.wav",
+      "voice": "Leda",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "recording_group": "cuba-0-0",
+      "range_seconds": [
+        6.905,
+        8.2
+      ],
+      "master_pcm_sha256": "8b3227d9deeffe470e596be3aa66cfa5c1eca6831d6878cb9606f7577d9563a7"
     },
     "cuba-0-1": {
       "text": "Sentuh tempat klip yang seterusnya.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1395223bf7ce2c3a548f73fc1607fe2c_speech_48d1e902.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2f441a42418366a6c077982d6462e759_studyquest-ukur-panjang-abc-take-cuba-0-1-part-0.wav",
+      "voice": "Leda",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "recording_group": "cuba-0-1",
+      "range_seconds": [
+        0,
+        2.845
+      ],
+      "master_pcm_sha256": "0b536a68e442fe3c61b5c2eb0cba701d3644cf8ece402f2e9f6edebd0bdcc797"
     },
     "cuba-0-1-pilihan-0": {
       "text": "Tempat satu.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b1b8ae7270e746a5003771bce00d567f_speech_8ee155bb.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1c81cd8c407c3c9aa48671e07e815c15_studyquest-ukur-panjang-abc-take-cuba-0-1-part-1.wav",
+      "voice": "Leda",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "recording_group": "cuba-0-1",
+      "range_seconds": [
+        2.845,
+        4.73
+      ],
+      "master_pcm_sha256": "0b536a68e442fe3c61b5c2eb0cba701d3644cf8ece402f2e9f6edebd0bdcc797"
     },
     "cuba-0-1-pilihan-1": {
       "text": "Tempat dua.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fff72d6a76c538730bcf494ff799c2a2_speech_1267b9d1.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5c142b952e378eddfdaa69fff1d3d32c_studyquest-ukur-panjang-abc-take-cuba-0-1-part-2.wav",
+      "voice": "Leda",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "recording_group": "cuba-0-1",
+      "range_seconds": [
+        4.73,
+        6.44
+      ],
+      "master_pcm_sha256": "0b536a68e442fe3c61b5c2eb0cba701d3644cf8ece402f2e9f6edebd0bdcc797"
     },
     "cuba-0-1-pilihan-2": {
       "text": "Tempat tiga.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6cd795c3e6cbe6e124bb554433455edc_speech_4d872c05.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/bd030321bc59b26f99064e74334ba38f_studyquest-ukur-panjang-abc-take-cuba-0-1-part-3.wav",
+      "voice": "Leda",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "recording_group": "cuba-0-1",
+      "range_seconds": [
+        6.44,
+        8.16
+      ],
+      "master_pcm_sha256": "0b536a68e442fe3c61b5c2eb0cba701d3644cf8ece402f2e9f6edebd0bdcc797"
     },
     "cuba-0-1-pilihan-3": {
       "text": "Tempat empat.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1e638446647d1f6f4e199a687c584421_speech_bf2e56c5.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/728301ca84917222e2fc7bfc03888b48_studyquest-ukur-panjang-abc-take-cuba-0-1-part-4.wav",
+      "voice": "Leda",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "recording_group": "cuba-0-1",
+      "range_seconds": [
+        8.16,
+        9.6
+      ],
+      "master_pcm_sha256": "0b536a68e442fe3c61b5c2eb0cba701d3644cf8ece402f2e9f6edebd0bdcc797"
     },
     "cuba-0-2": {
       "text": "Sentuh tempat klip yang seterusnya.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1395223bf7ce2c3a548f73fc1607fe2c_speech_48d1e902.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f7a42a9a788ce50d0398a349f165e429_studyquest-ukur-panjang-abc-take-cuba-0-2-part-0.wav",
+      "voice": "Leda",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "recording_group": "cuba-0-2",
+      "range_seconds": [
+        0,
+        3.035
+      ],
+      "master_pcm_sha256": "9ca26cba5f59040c0b292482912b0f18f1b71c4d0a71142581a0ebad4be1448e"
     },
     "cuba-0-2-pilihan-0": {
       "text": "Tempat satu.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b1b8ae7270e746a5003771bce00d567f_speech_8ee155bb.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/276c8ed75f9731e060151f09eab3822b_studyquest-ukur-panjang-abc-take-cuba-0-2-part-1.wav",
+      "voice": "Leda",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "recording_group": "cuba-0-2",
+      "range_seconds": [
+        3.035,
+        5.34
+      ],
+      "master_pcm_sha256": "9ca26cba5f59040c0b292482912b0f18f1b71c4d0a71142581a0ebad4be1448e"
     },
     "cuba-0-2-pilihan-1": {
       "text": "Tempat dua.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fff72d6a76c538730bcf494ff799c2a2_speech_1267b9d1.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e871d01bc2ad4694ed65940190ff0197_studyquest-ukur-panjang-abc-take-cuba-0-2-part-2.wav",
+      "voice": "Leda",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "recording_group": "cuba-0-2",
+      "range_seconds": [
+        5.34,
+        7.405
+      ],
+      "master_pcm_sha256": "9ca26cba5f59040c0b292482912b0f18f1b71c4d0a71142581a0ebad4be1448e"
     },
     "cuba-0-2-pilihan-2": {
       "text": "Tempat tiga.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6cd795c3e6cbe6e124bb554433455edc_speech_4d872c05.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/159f70aff9fa8f81acb888c813e673b3_studyquest-ukur-panjang-abc-take-cuba-0-2-part-3.wav",
+      "voice": "Leda",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "recording_group": "cuba-0-2",
+      "range_seconds": [
+        7.405,
+        9.41
+      ],
+      "master_pcm_sha256": "9ca26cba5f59040c0b292482912b0f18f1b71c4d0a71142581a0ebad4be1448e"
     },
     "cuba-0-2-pilihan-3": {
       "text": "Tempat empat.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1e638446647d1f6f4e199a687c584421_speech_bf2e56c5.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d5a302e94b01c3d9807f2a450979402e_studyquest-ukur-panjang-abc-take-cuba-0-2-part-4.wav",
+      "voice": "Leda",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "recording_group": "cuba-0-2",
+      "range_seconds": [
+        9.41,
+        10.96
+      ],
+      "master_pcm_sha256": "9ca26cba5f59040c0b292482912b0f18f1b71c4d0a71142581a0ebad4be1448e"
     },
     "cuba-0-3": {
       "text": "Sentuh tempat klip yang seterusnya.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1395223bf7ce2c3a548f73fc1607fe2c_speech_48d1e902.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4ce6a553a48f293af2fe0d137ff8ac0a_studyquest-ukur-panjang-abc-take-cuba-0-3-part-0.wav",
+      "voice": "Leda",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "recording_group": "cuba-0-3",
+      "range_seconds": [
+        0,
+        2.72
+      ],
+      "master_pcm_sha256": "ba84dd4a6d9682f12ee04118dc66a4e70debf99c258c57f272bde826295cc6e0"
     },
     "cuba-0-3-pilihan-0": {
       "text": "Tempat satu.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b1b8ae7270e746a5003771bce00d567f_speech_8ee155bb.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a9d423b414b5452bb640e26b49fadd65_studyquest-ukur-panjang-abc-take-cuba-0-3-part-1.wav",
+      "voice": "Leda",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "recording_group": "cuba-0-3",
+      "range_seconds": [
+        2.72,
+        4.285
+      ],
+      "master_pcm_sha256": "ba84dd4a6d9682f12ee04118dc66a4e70debf99c258c57f272bde826295cc6e0"
     },
     "cuba-0-3-pilihan-1": {
       "text": "Tempat dua.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fff72d6a76c538730bcf494ff799c2a2_speech_1267b9d1.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8964574e6e45197303a2ea9f6cf6654f_studyquest-ukur-panjang-abc-take-cuba-0-3-part-2.wav",
+      "voice": "Leda",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "recording_group": "cuba-0-3",
+      "range_seconds": [
+        4.285,
+        5.985
+      ],
+      "master_pcm_sha256": "ba84dd4a6d9682f12ee04118dc66a4e70debf99c258c57f272bde826295cc6e0"
     },
     "cuba-0-3-pilihan-2": {
       "text": "Tempat tiga.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6cd795c3e6cbe6e124bb554433455edc_speech_4d872c05.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8729b613632dae394b1cbcf2c759b219_studyquest-ukur-panjang-abc-take-cuba-0-3-part-3.wav",
+      "voice": "Leda",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "recording_group": "cuba-0-3",
+      "range_seconds": [
+        5.985,
+        7.71
+      ],
+      "master_pcm_sha256": "ba84dd4a6d9682f12ee04118dc66a4e70debf99c258c57f272bde826295cc6e0"
     },
     "cuba-0-3-pilihan-3": {
       "text": "Tempat empat.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1e638446647d1f6f4e199a687c584421_speech_bf2e56c5.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/601424be400dc0bdc159c8ac5751759d_studyquest-ukur-panjang-abc-take-cuba-0-3-part-4.wav",
+      "voice": "Leda",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "recording_group": "cuba-0-3",
+      "range_seconds": [
+        7.71,
+        8.92
+      ],
+      "master_pcm_sha256": "ba84dd4a6d9682f12ee04118dc66a4e70debf99c258c57f272bde826295cc6e0"
     },
     "cuba-0-cuba": {
       "text": "Mula di hujung kiri. Isi tempat kosong yang paling dekat.",
@@ -560,57 +680,111 @@
     },
     "cuba-1-0": {
       "text": "Ukur sendiri. Susun klip pada jalur ungu, satu demi satu. Pilih Sudah penuh apabila klip sampai ke hujung jalur.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f6b9199606ea39a050ff596ae243ecdd_speech_fe70aaa5.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5381d5cd24a44b3c8d97d9117d8dddae_studyquest-ukur-panjang-abc-take-cuba-1-0-part-0.wav",
+      "voice": "Leda",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "recording_group": "cuba-1-0",
+      "range_seconds": [
+        0,
+        10.315
+      ],
+      "master_pcm_sha256": "41b2ca6bf67591c2f67f7fe76f2df14df32878bc12cd53cb17fbfd8e780d870f"
     },
     "cuba-1-0-pilihan-0": {
       "text": "Tambah satu klip.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c4777dc84a9a777e11ba8d1e6006dca6_speech_ffca99b9.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4e1046f5a7fd5f5c21623b39cde22b4f_studyquest-ukur-panjang-abc-take-cuba-1-0-part-1.wav",
+      "voice": "Leda",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "recording_group": "cuba-1-0",
+      "range_seconds": [
+        10.315,
+        12.195
+      ],
+      "master_pcm_sha256": "41b2ca6bf67591c2f67f7fe76f2df14df32878bc12cd53cb17fbfd8e780d870f"
     },
     "cuba-1-0-pilihan-1": {
       "text": "Sudah penuh.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f19f0a14a51625ecdc2e43e560a1d76c_speech_5a6070b8.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9b6a7033a416ef313c759e6eef09a27b_studyquest-ukur-panjang-abc-take-cuba-1-0-part-2.wav",
+      "voice": "Leda",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "recording_group": "cuba-1-0",
+      "range_seconds": [
+        12.195,
+        13.48
+      ],
+      "master_pcm_sha256": "41b2ca6bf67591c2f67f7fe76f2df14df32878bc12cd53cb17fbfd8e780d870f"
     },
     "cuba-1-1": {
       "text": "Sekarang ukur jalur hijau dengan cara yang sama.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/61184cf0d83660c628aaee816bb9463d_speech_25a0819c.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9eb502ee76a45b788214f4ccf829973e_studyquest-ukur-panjang-abc-take-cuba-1-1-part-0.wav",
+      "voice": "Leda",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "recording_group": "cuba-1-1",
+      "range_seconds": [
+        0,
+        3.48
+      ],
+      "master_pcm_sha256": "1039a06246f6f97a082e1ab89ea747356414e75718ed5386dcac692a17496254"
     },
     "cuba-1-1-pilihan-0": {
       "text": "Tambah satu klip.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c4777dc84a9a777e11ba8d1e6006dca6_speech_ffca99b9.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/12fc1c7e6c35df338f205bd1018feaa1_studyquest-ukur-panjang-abc-take-cuba-1-1-part-1.wav",
+      "voice": "Leda",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "recording_group": "cuba-1-1",
+      "range_seconds": [
+        3.48,
+        5.365
+      ],
+      "master_pcm_sha256": "1039a06246f6f97a082e1ab89ea747356414e75718ed5386dcac692a17496254"
     },
     "cuba-1-1-pilihan-1": {
       "text": "Sudah penuh.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f19f0a14a51625ecdc2e43e560a1d76c_speech_5a6070b8.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0e1916b9023e2e8cd510a682f3a3376b_studyquest-ukur-panjang-abc-take-cuba-1-1-part-2.wav",
+      "voice": "Leda",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "recording_group": "cuba-1-1",
+      "range_seconds": [
+        5.365,
+        6.72
+      ],
+      "master_pcm_sha256": "1039a06246f6f97a082e1ab89ea747356414e75718ed5386dcac692a17496254"
     },
     "cuba-1-2": {
       "text": "Sentuh jalur yang lebih panjang.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/33db9c227b2e6a0aff821ab70bf17181_speech_2949f64b.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/72e25fefc7a3075e7625c85bfbcbee77_studyquest-ukur-panjang-abc-take-cuba-1-2-part-0.wav",
+      "voice": "Leda",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "recording_group": "cuba-1-2",
+      "range_seconds": [
+        0,
+        2.815
+      ],
+      "master_pcm_sha256": "d22427f04dafbde993282289621c257c2afc05c41922e5840a84eb891787f068"
     },
     "cuba-1-2-pilihan-0": {
       "text": "Jalur hijau.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ca8f0a4db4933cc2694787afd30f20d9_speech_8bca5461.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/40e7e073d69277f0a8f7b33ac06a12ad_studyquest-ukur-panjang-abc-take-cuba-1-2-part-1.wav",
+      "voice": "Leda",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "recording_group": "cuba-1-2",
+      "range_seconds": [
+        2.815,
+        4.94
+      ],
+      "master_pcm_sha256": "d22427f04dafbde993282289621c257c2afc05c41922e5840a84eb891787f068"
     },
     "cuba-1-2-pilihan-1": {
       "text": "Jalur ungu.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/39f4e1bc868722dd544ffb099c3f05b1_speech_b11ca3cb.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b0e85d8a6c2d22442399e73fde0b9eb8_studyquest-ukur-panjang-abc-take-cuba-1-2-part-2.wav",
+      "voice": "Leda",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "recording_group": "cuba-1-2",
+      "range_seconds": [
+        4.94,
+        6.44
+      ],
+      "master_pcm_sha256": "d22427f04dafbde993282289621c257c2afc05c41922e5840a84eb891787f068"
     },
     "cuba-1-cuba": {
       "text": "Lihat hujung jalur. Kalau masih ada ruang, tambah satu klip. Kalau klip sudah sampai ke hujung, pilih Sudah penuh.",
@@ -674,27 +848,51 @@
     },
     "soalan-0-stem": {
       "text": "Berapa klip memenuhi jalur merah? Sentuh satu jawapan.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1cb800917151d21d5228a557820a0635_speech_0c7d19be.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7ae369c12fcb4284c4d2d34c4cc5eaf6_studyquest-ukur-panjang-abc-take-soalan-0-part-0.wav",
+      "voice": "Leda",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "recording_group": "soalan-0",
+      "range_seconds": [
+        0,
+        4.81
+      ],
+      "master_pcm_sha256": "547cc307758c425a22f17c36c2180c496d0453e173fed60eb167eb8b00891d22"
     },
     "soalan-0-pilihan-0": {
       "text": "empat klip.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/dce0032b3c3da2678447615ecb00d7bf_speech_75d277a4.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/388bb52d477195e0c6a35075456f1656_studyquest-ukur-panjang-abc-take-soalan-0-part-1.wav",
+      "voice": "Leda",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "recording_group": "soalan-0",
+      "range_seconds": [
+        4.81,
+        6.57
+      ],
+      "master_pcm_sha256": "547cc307758c425a22f17c36c2180c496d0453e173fed60eb167eb8b00891d22"
     },
     "soalan-0-pilihan-1": {
       "text": "lima klip.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ee6e3a6175a08e425838bfe8c65eadfb_speech_1de92616.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/35b4bf2307c73027ac4ed75474b7347e_studyquest-ukur-panjang-abc-take-soalan-0-part-2.wav",
+      "voice": "Leda",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "recording_group": "soalan-0",
+      "range_seconds": [
+        6.57,
+        8.29
+      ],
+      "master_pcm_sha256": "547cc307758c425a22f17c36c2180c496d0453e173fed60eb167eb8b00891d22"
     },
     "soalan-0-pilihan-2": {
       "text": "enam klip.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/700d8a4ff6396e6e693c8448f1f3ff60_speech_e6c4261e.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1a458a160e4e3d332f4f78fc327c031b_studyquest-ukur-panjang-abc-take-soalan-0-part-3.wav",
+      "voice": "Leda",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "recording_group": "soalan-0",
+      "range_seconds": [
+        8.29,
+        9.76
+      ],
+      "master_pcm_sha256": "547cc307758c425a22f17c36c2180c496d0453e173fed60eb167eb8b00891d22"
     },
     "soalan-0-cuba": {
       "text": "Bilang dari kiri ke kanan, satu demi satu.",
@@ -710,27 +908,51 @@
     },
     "soalan-1-stem": {
       "text": "Yang mana lebih panjang? Sentuh satu jawapan.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5827b07a22fc76edf98be947e83694da_speech_5d0e02cf.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/bbe493ed68618354f89f2cbe98432dad_studyquest-ukur-panjang-abc-take-soalan-1-part-0.wav",
+      "voice": "Leda",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "recording_group": "soalan-1",
+      "range_seconds": [
+        0,
+        3.74
+      ],
+      "master_pcm_sha256": "da9eb5cda75773027422ad5f70acf4def4e2ac1db58362b3be5b54ef779d48fb"
     },
     "soalan-1-pilihan-0": {
       "text": "Penyepit.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/280bb327078886e0bca5e10e4fd76bc2_speech_94e728b9.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8c3ddc74ec205dd73396883769cf03ec_studyquest-ukur-panjang-abc-take-soalan-1-part-1.wav",
+      "voice": "Leda",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "recording_group": "soalan-1",
+      "range_seconds": [
+        3.74,
+        4.965
+      ],
+      "master_pcm_sha256": "da9eb5cda75773027422ad5f70acf4def4e2ac1db58362b3be5b54ef779d48fb"
     },
     "soalan-1-pilihan-1": {
       "text": "Sama panjang.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/73f20b50018058c83978ecf7875c1b14_speech_51ade581.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/cac6421e24ca6bb6f2cc50c138013695_studyquest-ukur-panjang-abc-take-soalan-1-part-2.wav",
+      "voice": "Leda",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "recording_group": "soalan-1",
+      "range_seconds": [
+        4.965,
+        6.495
+      ],
+      "master_pcm_sha256": "da9eb5cda75773027422ad5f70acf4def4e2ac1db58362b3be5b54ef779d48fb"
     },
     "soalan-1-pilihan-2": {
       "text": "Pensel.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/cdf45ecfb63d94db44a0de0baf3db82c_speech_fb21a6e2.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3171de76efc8e9a07521fbc28da741d2_studyquest-ukur-panjang-abc-take-soalan-1-part-3.wav",
+      "voice": "Leda",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "recording_group": "soalan-1",
+      "range_seconds": [
+        6.495,
+        7.68
+      ],
+      "master_pcm_sha256": "da9eb5cda75773027422ad5f70acf4def4e2ac1db58362b3be5b54ef779d48fb"
     },
     "soalan-1-cuba": {
       "text": "Bilang klip bagi setiap objek.",
@@ -746,27 +968,51 @@
     },
     "soalan-2-stem": {
       "text": "Susunan klip mana tepat? Sentuh satu jawapan.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a7b2565aba80fe1e3a89f9aed4da9f0d_speech_501d867e.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/88f7cde359315de31348ae0036c80c7d_studyquest-ukur-panjang-abc-take-soalan-2-part-0.wav",
+      "voice": "Leda",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "recording_group": "soalan-2",
+      "range_seconds": [
+        0,
+        4.01
+      ],
+      "master_pcm_sha256": "fe199c889761fe8ea84a8e951e066a7bac90eb4da72f53dc17bf1be0c7ed414c"
     },
     "soalan-2-pilihan-0": {
       "text": "Gambar A.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6b25aaabbdceb4eab092c9928e232f90_speech_6c8e4ce9.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b6e99f2bf281827ea12add30911d18e6_studyquest-ukur-panjang-abc-take-soalan-2-part-1.wav",
+      "voice": "Leda",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "recording_group": "soalan-2",
+      "range_seconds": [
+        4.01,
+        5.835
+      ],
+      "master_pcm_sha256": "fe199c889761fe8ea84a8e951e066a7bac90eb4da72f53dc17bf1be0c7ed414c"
     },
     "soalan-2-pilihan-1": {
       "text": "Gambar B.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4e418f9cff193fd4b377353bd606c538_speech_bccb67ef.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a3fb8e81e989710ad24ce0eb218d639f_studyquest-ukur-panjang-abc-take-soalan-2-part-2.wav",
+      "voice": "Leda",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "recording_group": "soalan-2",
+      "range_seconds": [
+        5.835,
+        8.045
+      ],
+      "master_pcm_sha256": "fe199c889761fe8ea84a8e951e066a7bac90eb4da72f53dc17bf1be0c7ed414c"
     },
     "soalan-2-pilihan-2": {
       "text": "Gambar C.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a87b4e8815a38169c3aa565197df5f38_speech_0481acb0.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d67b27f58dd5c25bd62fb395494c3c41_studyquest-ukur-panjang-abc-take-soalan-2-part-3.wav",
+      "voice": "Leda",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "recording_group": "soalan-2",
+      "range_seconds": [
+        8.045,
+        9.84
+      ],
+      "master_pcm_sha256": "fe199c889761fe8ea84a8e951e066a7bac90eb4da72f53dc17bf1be0c7ed414c"
     },
     "soalan-2-cuba": {
       "text": "Susun klip dari pangkal, rapat tanpa tindih.",
@@ -782,27 +1028,51 @@
     },
     "soalan-3-stem": {
       "text": "Jengkal manakah perlukan lebih banyak untuk meja yang sama? Sentuh satu jawapan.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/11669501fb9463a8a40de145323ba4c4_speech_e14383ca.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7a4c870fd44ead2b4d999dff9cee749a_studyquest-ukur-panjang-abc-take-soalan-3-part-0.wav",
+      "voice": "Leda",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "recording_group": "soalan-3",
+      "range_seconds": [
+        0,
+        5.69
+      ],
+      "master_pcm_sha256": "9840c94c99fa0dfe22d935078bf5ab2695b7024dd6e65485b83301a59f26f56d"
     },
     "soalan-3-pilihan-0": {
       "text": "Jengkal besar.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/25f4939a2da637df70365aa28d4f2220_speech_6df763b7.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/77dbc22049cf765f8027dc5249bbb918_studyquest-ukur-panjang-abc-take-soalan-3-part-1.wav",
+      "voice": "Leda",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "recording_group": "soalan-3",
+      "range_seconds": [
+        5.69,
+        7.445
+      ],
+      "master_pcm_sha256": "9840c94c99fa0dfe22d935078bf5ab2695b7024dd6e65485b83301a59f26f56d"
     },
     "soalan-3-pilihan-1": {
       "text": "Sama banyak.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/07abee39d8efb6d930c4180b37dda7f3_speech_6b606d2a.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/00b00ca61e8ae94c58e3e984dbce445f_studyquest-ukur-panjang-abc-take-soalan-3-part-2.wav",
+      "voice": "Leda",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "recording_group": "soalan-3",
+      "range_seconds": [
+        7.445,
+        9
+      ],
+      "master_pcm_sha256": "9840c94c99fa0dfe22d935078bf5ab2695b7024dd6e65485b83301a59f26f56d"
     },
     "soalan-3-pilihan-2": {
       "text": "Jengkal kecil.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4a7d18315637ea71b0fdf221bb93a38d_speech_ccb615c1.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1dad787dc24d9c86b40f3bf4d9c56b53_studyquest-ukur-panjang-abc-take-soalan-3-part-3.wav",
+      "voice": "Leda",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "recording_group": "soalan-3",
+      "range_seconds": [
+        9,
+        10.48
+      ],
+      "master_pcm_sha256": "9840c94c99fa0dfe22d935078bf5ab2695b7024dd6e65485b83301a59f26f56d"
     },
     "soalan-3-cuba": {
       "text": "Lihat berapa banyak jengkal meliputi meja.",
@@ -818,27 +1088,51 @@
     },
     "soalan-4-stem": {
       "text": "Dua reben masing-masing enam klip sama saiz. Bagaimana panjangnya? Sentuh satu jawapan.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4289287902862b7cad30ee16a3840ebc_speech_2bfcc6c1.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/25510047bf22582b58b3e7200adf00f7_studyquest-ukur-panjang-abc-take-soalan-4-part-0.wav",
+      "voice": "Leda",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "recording_group": "soalan-4",
+      "range_seconds": [
+        0,
+        7.06
+      ],
+      "master_pcm_sha256": "762a8fa716b255f6f98b41b8e7cf02853605279291c61945420efc286884acaa"
     },
     "soalan-4-pilihan-0": {
       "text": "Biru lebih panjang.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5a42c7285f1dc1677ae8a472cad0516b_speech_a5954f14.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5d804992f3ec19ecb1c3dc2eb761f7fb_studyquest-ukur-panjang-abc-take-soalan-4-part-1.wav",
+      "voice": "Leda",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "recording_group": "soalan-4",
+      "range_seconds": [
+        7.06,
+        9.13
+      ],
+      "master_pcm_sha256": "762a8fa716b255f6f98b41b8e7cf02853605279291c61945420efc286884acaa"
     },
     "soalan-4-pilihan-1": {
       "text": "Kuning lebih panjang.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f7c73479eb4b22f521dde377a89f66d2_speech_78183b0e.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c5e78673d762bedfdba01b0cefbb8e17_studyquest-ukur-panjang-abc-take-soalan-4-part-2.wav",
+      "voice": "Leda",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "recording_group": "soalan-4",
+      "range_seconds": [
+        9.13,
+        11.145
+      ],
+      "master_pcm_sha256": "762a8fa716b255f6f98b41b8e7cf02853605279291c61945420efc286884acaa"
     },
     "soalan-4-pilihan-2": {
       "text": "Sama panjang.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/73f20b50018058c83978ecf7875c1b14_speech_51ade581.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/54207595cfd513348e75d30f4c5c994f_studyquest-ukur-panjang-abc-take-soalan-4-part-3.wav",
+      "voice": "Leda",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "recording_group": "soalan-4",
+      "range_seconds": [
+        11.145,
+        12.6
+      ],
+      "master_pcm_sha256": "762a8fa716b255f6f98b41b8e7cf02853605279291c61945420efc286884acaa"
     },
     "soalan-4-cuba": {
       "text": "Bandingkan bilangan klip dan saiz setiap klip.",
@@ -854,33 +1148,51 @@
     },
     "soalan-5-stem": {
       "text": "Kayu A tujuh kiub, B empat kiub, C enam kiub. Mana paling panjang? Sentuh satu jawapan.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2c05c26b899d2f55e65fdf8189e0e231_speech_7a625ac6.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f63741a0fc5bc45f15ebc98fdb14c960_studyquest-ukur-panjang-abc-calon-artikulasi-soalan-5-artikulasi-part-0.wav",
+      "voice": "Leda",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "recording_group": "soalan-5",
+      "range_seconds": [
+        0,
+        10.775
+      ],
+      "master_pcm_sha256": "92a7dfdf52e563b469e82e7d44673115ed63a2ba0ece9e0051e6733ee9083031"
     },
     "soalan-5-pilihan-0": {
       "text": "Kayu A.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4d78a0c9611126a713d21c65ddef267c_studyquest-bab6-kayu-a-leda25-jeda.wav",
-      "model": "gemini_2_5_flash_tts",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/efba3616a95250c3753556c4ad76c6e3_studyquest-ukur-panjang-abc-calon-artikulasi-soalan-5-artikulasi-part-1.wav",
       "voice": "Leda",
-      "pause_ms": 220,
-      "letter": "A"
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-5",
+      "range_seconds": [
+        10.775,
+        12.575
+      ],
+      "master_pcm_sha256": "92a7dfdf52e563b469e82e7d44673115ed63a2ba0ece9e0051e6733ee9083031"
     },
     "soalan-5-pilihan-1": {
       "text": "Kayu B.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/19bb5dd466e665eb43b03e8ef0e2fc97_studyquest-bab6-kayu-b-leda25-jeda.wav",
-      "model": "gemini_2_5_flash_tts",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6ce04e1ba85ca0af4b7045c4a3e173c7_studyquest-ukur-panjang-abc-calon-artikulasi-soalan-5-artikulasi-part-2.wav",
       "voice": "Leda",
-      "pause_ms": 220,
-      "letter": "B"
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-5",
+      "range_seconds": [
+        12.575,
+        14.48
+      ],
+      "master_pcm_sha256": "92a7dfdf52e563b469e82e7d44673115ed63a2ba0ece9e0051e6733ee9083031"
     },
     "soalan-5-pilihan-2": {
       "text": "Kayu C.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fb0c0f4e66b7fa9c42081e1034277f25_studyquest-bab6-kayu-c-leda25-jeda.wav",
-      "model": "gemini_2_5_flash_tts",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fab449816f1b8c7b9dedf87a52f4625e_studyquest-ukur-panjang-abc-calon-artikulasi-soalan-5-artikulasi-part-3.wav",
       "voice": "Leda",
-      "pause_ms": 220,
-      "letter": "C"
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-5",
+      "range_seconds": [
+        14.48,
+        16.24
+      ],
+      "master_pcm_sha256": "92a7dfdf52e563b469e82e7d44673115ed63a2ba0ece9e0051e6733ee9083031"
     },
     "soalan-5-cuba": {
       "text": "Bilang kiub pada setiap kayu. Semua kiub sama saiz.",
@@ -896,27 +1208,51 @@
     },
     "soalan-6-stem": {
       "text": "Bolehkah terus banding lima klip kecil dengan empat klip besar? Sentuh satu jawapan.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8e096e8e809f822cb73c08cbee251800_speech_28af6277.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3f9acbcfae22c4987c9a81f0802ed9ae_studyquest-ukur-panjang-abc-take-soalan-6-part-0.wav",
+      "voice": "Leda",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "recording_group": "soalan-6",
+      "range_seconds": [
+        0,
+        5.99
+      ],
+      "master_pcm_sha256": "6501d1fc33430307dfd2ff4e052fb327cb5f54f46b63e8e9724a46a075941dc3"
     },
     "soalan-6-pilihan-0": {
       "text": "Ya, lima lebih besar.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fae224ef00b5069d2bba99838bb01892_speech_0c540b4b.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0a7db441e5523fea31efe9c8b08a3236_studyquest-ukur-panjang-abc-take-soalan-6-part-1.wav",
+      "voice": "Leda",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "recording_group": "soalan-6",
+      "range_seconds": [
+        5.99,
+        8.165
+      ],
+      "master_pcm_sha256": "6501d1fc33430307dfd2ff4e052fb327cb5f54f46b63e8e9724a46a075941dc3"
     },
     "soalan-6-pilihan-1": {
       "text": "Belum, ukur dengan klip sama saiz.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/aa95355aec67d3912a17fd50f06d3856_speech_102de9f5.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/14aed72ef9f94ad9d53b951603dcb2fc_studyquest-ukur-panjang-abc-take-soalan-6-part-2.wav",
+      "voice": "Leda",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "recording_group": "soalan-6",
+      "range_seconds": [
+        8.165,
+        11.325
+      ],
+      "master_pcm_sha256": "6501d1fc33430307dfd2ff4e052fb327cb5f54f46b63e8e9724a46a075941dc3"
     },
     "soalan-6-pilihan-2": {
       "text": "Ya, saiz tidak penting.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a61eec7abe5b5d0959314b19da4745eb_speech_4b81b084.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b976293b60b4b653e513cac54bacec59_studyquest-ukur-panjang-abc-take-soalan-6-part-3.wav",
+      "voice": "Leda",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "recording_group": "soalan-6",
+      "range_seconds": [
+        11.325,
+        13.56
+      ],
+      "master_pcm_sha256": "6501d1fc33430307dfd2ff4e052fb327cb5f54f46b63e8e9724a46a075941dc3"
     },
     "soalan-6-cuba": {
       "text": "Lihat saiz klip. Adakah klip sama saiz?",
@@ -932,27 +1268,51 @@
     },
     "soalan-7-stem": {
       "text": "Ada ruang di antara klip. Apa kamu buat? Sentuh satu jawapan.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c05589e06ad22d8a854ad55ef357789f_speech_6f45f732.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6ff36e56b8abdfd562ee6b4ce357695a_studyquest-ukur-panjang-abc-take-soalan-7-part-0.wav",
+      "voice": "Leda",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "recording_group": "soalan-7",
+      "range_seconds": [
+        0,
+        5.175
+      ],
+      "master_pcm_sha256": "9dfd6552c0871e2fd91e38dd28e515ec25b708e6692c0f1bbe27d9edd6453b6f"
     },
     "soalan-7-pilihan-0": {
       "text": "Tindih klip.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/365336bd0bbdddf2118ecf8008814b2f_speech_8ffdc029.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c38d080a6b6e2a496c73c3d6fa0b5db6_studyquest-ukur-panjang-abc-take-soalan-7-part-1.wav",
+      "voice": "Leda",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "recording_group": "soalan-7",
+      "range_seconds": [
+        5.175,
+        6.61
+      ],
+      "master_pcm_sha256": "9dfd6552c0871e2fd91e38dd28e515ec25b708e6692c0f1bbe27d9edd6453b6f"
     },
     "soalan-7-pilihan-1": {
       "text": "Tambah ruang.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/016e9394a5c4c5d44f467f109561f855_speech_f7541368.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6f07ada66bc5f187aaaf399a36c971bc_studyquest-ukur-panjang-abc-take-soalan-7-part-2.wav",
+      "voice": "Leda",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "recording_group": "soalan-7",
+      "range_seconds": [
+        6.61,
+        7.925
+      ],
+      "master_pcm_sha256": "9dfd6552c0871e2fd91e38dd28e515ec25b708e6692c0f1bbe27d9edd6453b6f"
     },
     "soalan-7-pilihan-2": {
       "text": "Rapatkan klip.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/48e203248e1a4ea1fa8cb1d7cb06fb42_speech_4a33e4fc.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b5d386e78c863fec74e41a116fed1cff_studyquest-ukur-panjang-abc-take-soalan-7-part-3.wav",
+      "voice": "Leda",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "recording_group": "soalan-7",
+      "range_seconds": [
+        7.925,
+        9.2
+      ],
+      "master_pcm_sha256": "9dfd6552c0871e2fd91e38dd28e515ec25b708e6692c0f1bbe27d9edd6453b6f"
     },
     "soalan-7-cuba": {
       "text": "Lihat ruang kosong di antara dua klip.",
@@ -968,27 +1328,51 @@
     },
     "soalan-8-stem": {
       "text": "Tali A lapan blok, tali B enam blok. Berapa blok beza? Sentuh satu jawapan.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b873c81a014e7c93f6b12f00c56db5c1_speech_b05d24e4.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/408e9e3aac787c9189b922602a784d3f_studyquest-ukur-panjang-abc-take-soalan-8-part-0.wav",
+      "voice": "Leda",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "recording_group": "soalan-8",
+      "range_seconds": [
+        0,
+        8.235
+      ],
+      "master_pcm_sha256": "b5567310b618d23faa68a11a104994e37a692cdf3ea839a2fe778b8feb41fe87"
     },
     "soalan-8-pilihan-0": {
       "text": "dua blok.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e2fec408129db6ea28e5ca48bae2c853_speech_90aa88c4.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2507331d62c57d954747550a21fac3ea_studyquest-ukur-panjang-abc-take-soalan-8-part-1.wav",
+      "voice": "Leda",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "recording_group": "soalan-8",
+      "range_seconds": [
+        8.235,
+        9.71
+      ],
+      "master_pcm_sha256": "b5567310b618d23faa68a11a104994e37a692cdf3ea839a2fe778b8feb41fe87"
     },
     "soalan-8-pilihan-1": {
       "text": "tiga blok.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2653946c72de284751bd6cf17e22614b_speech_e1d1eadb.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/97b570e663a7225f63f385a83a7a088b_studyquest-ukur-panjang-abc-take-soalan-8-part-2.wav",
+      "voice": "Leda",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "recording_group": "soalan-8",
+      "range_seconds": [
+        9.71,
+        11.095
+      ],
+      "master_pcm_sha256": "b5567310b618d23faa68a11a104994e37a692cdf3ea839a2fe778b8feb41fe87"
     },
     "soalan-8-pilihan-2": {
       "text": "satu blok.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3bd341b47d4a38c39a85886602c83e36_speech_f29a49f4.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c4e9c1ea4d8fc7229b1e815d6ab2298e_studyquest-ukur-panjang-abc-take-soalan-8-part-3.wav",
+      "voice": "Leda",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "recording_group": "soalan-8",
+      "range_seconds": [
+        11.095,
+        12.36
+      ],
+      "master_pcm_sha256": "b5567310b618d23faa68a11a104994e37a692cdf3ea839a2fe778b8feb41fe87"
     },
     "soalan-8-cuba": {
       "text": "Banding lapan blok dengan enam blok. Kira blok yang lebih.",
@@ -1004,27 +1388,51 @@
     },
     "soalan-9-stem": {
       "text": "Jarak jambatan lima batang aiskrim. Jalur mana tepat? Sentuh satu jawapan.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6e8e41d8c2f3c1df2074b0a178ed17c8_speech_d107c4cd.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ed4f68aa74c53590493a1e4effed6bbd_studyquest-ukur-panjang-abc-take-soalan-9-part-0.wav",
+      "voice": "Leda",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "recording_group": "soalan-9",
+      "range_seconds": [
+        0,
+        5.715
+      ],
+      "master_pcm_sha256": "d2fbee0064ae21710c27fc45721aa1ef7183d4a37dc88fc3571209deb3044a8c"
     },
     "soalan-9-pilihan-0": {
       "text": "A, empat batang.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/94fa1494673077a6db665dd5eed32b5c_speech_71d01f32.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5aa8bc3ebb1314805abbce863112b117_studyquest-ukur-panjang-abc-take-soalan-9-part-1.wav",
+      "voice": "Leda",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "recording_group": "soalan-9",
+      "range_seconds": [
+        5.715,
+        7.765
+      ],
+      "master_pcm_sha256": "d2fbee0064ae21710c27fc45721aa1ef7183d4a37dc88fc3571209deb3044a8c"
     },
     "soalan-9-pilihan-1": {
       "text": "B, lima batang.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/03c6d705be576f061303e5fac8c29506_speech_f075567e.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9275e37121508cb86d35a25a5ce3f667_studyquest-ukur-panjang-abc-take-soalan-9-part-2.wav",
+      "voice": "Leda",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "recording_group": "soalan-9",
+      "range_seconds": [
+        7.765,
+        9.865
+      ],
+      "master_pcm_sha256": "d2fbee0064ae21710c27fc45721aa1ef7183d4a37dc88fc3571209deb3044a8c"
     },
     "soalan-9-pilihan-2": {
       "text": "C, enam batang.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/20f0b94f2dacec83a763a4ad13fde122_speech_0dfcaa7d.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/361dfc64d4337b14621b93d556988ffc_studyquest-ukur-panjang-abc-take-soalan-9-part-3.wav",
+      "voice": "Leda",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "recording_group": "soalan-9",
+      "range_seconds": [
+        9.865,
+        11.68
+      ],
+      "master_pcm_sha256": "d2fbee0064ae21710c27fc45721aa1ef7183d4a37dc88fc3571209deb3044a8c"
     },
     "soalan-9-cuba": {
       "text": "Cari jalur yang panjangnya sama dengan jarak jambatan.",
