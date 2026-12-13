@@ -1,0 +1,114 @@
+{
+  "soalan-1": {
+    "input": "Matahari tinggi. Suku sedang makan bersama Kawan Ketam. Apakah waktunya dalam cerita ini? Sentuh satu jawapan.\n\nPagi.\n\nTengah hari.\n\nPetang.\n\nMalam.",
+    "parts": [
+      {
+        "slot": "soalan-1-stem",
+        "text": "Matahari tinggi. Suku sedang makan bersama Kawan Ketam. Apakah waktunya dalam cerita ini? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-1-pilihan-0",
+        "text": "Pagi."
+      },
+      {
+        "slot": "soalan-1-pilihan-1",
+        "text": "Tengah hari."
+      },
+      {
+        "slot": "soalan-1-pilihan-2",
+        "text": "Petang."
+      },
+      {
+        "slot": "soalan-1-pilihan-3",
+        "text": "Malam."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/538b90d44ff9fd1feeda564416b76012_speech_a4b4c9c4.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "soalan-3": {
+    "input": "Langit gelap dan Suku nampak bintang. Apakah waktunya? Sentuh satu jawapan.\n\nPagi.\n\nTengah hari.\n\nPetang.\n\nMalam.",
+    "parts": [
+      {
+        "slot": "soalan-3-stem",
+        "text": "Langit gelap dan Suku nampak bintang. Apakah waktunya? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-3-pilihan-0",
+        "text": "Pagi."
+      },
+      {
+        "slot": "soalan-3-pilihan-1",
+        "text": "Tengah hari."
+      },
+      {
+        "slot": "soalan-3-pilihan-2",
+        "text": "Petang."
+      },
+      {
+        "slot": "soalan-3-pilihan-3",
+        "text": "Malam."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/49492dfad0a12a62a5248fc61b1c15d9_speech_9bf8bf07.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "soalan-5": {
+    "input": "Pilih dua waktu yang berlaku ketika masih siang dalam cerita Suku. Sentuh satu jawapan.\n\nPagi dan tengah hari.\n\nPetang dan malam.\n\nTengah hari dan malam.\n\nMalam dan tengah malam.",
+    "parts": [
+      {
+        "slot": "soalan-5-stem",
+        "text": "Pilih dua waktu yang berlaku ketika masih siang dalam cerita Suku. Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-5-pilihan-0",
+        "text": "Pagi dan tengah hari."
+      },
+      {
+        "slot": "soalan-5-pilihan-1",
+        "text": "Petang dan malam."
+      },
+      {
+        "slot": "soalan-5-pilihan-2",
+        "text": "Tengah hari dan malam."
+      },
+      {
+        "slot": "soalan-5-pilihan-3",
+        "text": "Malam dan tengah malam."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/07b8fcbf80fb4dc8bbc9c9e820c6aa02_speech_9e9c8e23.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "soalan-7": {
+    "input": "Suku bangun tidur dan, selepas itu, melihat bintang. Yang manakah berlaku dahulu? Sentuh satu jawapan.\n\nMelihat bintang.\n\nKedua-duanya serentak.\n\nBangun tidur.\n\nTidak dapat ditentukan.",
+    "parts": [
+      {
+        "slot": "soalan-7-stem",
+        "text": "Suku bangun tidur dan, selepas itu, melihat bintang. Yang manakah berlaku dahulu? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-7-pilihan-0",
+        "text": "Melihat bintang."
+      },
+      {
+        "slot": "soalan-7-pilihan-1",
+        "text": "Kedua-duanya serentak."
+      },
+      {
+        "slot": "soalan-7-pilihan-2",
+        "text": "Bangun tidur."
+      },
+      {
+        "slot": "soalan-7-pilihan-3",
+        "text": "Tidak dapat ditentukan."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c8919f4aa7a690d2553babbdfcb259e1_speech_5fe0aa6a.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  }
+}

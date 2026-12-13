@@ -177,8 +177,8 @@ export const JAM_CLIPS=Object.freeze({
  "cuba-0-pilihan-0": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2ad861bf9c49770e0568461c0e2a9814_speech_1fb3b86c.audio",
  "cuba-0-pilihan-1": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ea9c87a87829980a2afb89812edd4b1e_speech_9b88c87a.audio",
  "cuba-1-pilihan-0": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2ad861bf9c49770e0568461c0e2a9814_speech_1fb3b86c.audio",
- "cuba-1-pilihan-1": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ea9c87a87829980a2afb89812edd4b1e_speech_9b88c87a.audio"
-...GROUPED_LEDA_CLIPS,
+ "cuba-1-pilihan-1": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ea9c87a87829980a2afb89812edd4b1e_speech_9b88c87a.audio",
+ ...GROUPED_LEDA_CLIPS,
 });
 export const KENALI_JAM_DRAFT={
  id:"kssr-m1-t5-kenali-jam-dan-masa",topicNumber:5,topic:"Masa dan Waktu",subtopic:"Kenali Jam dan Masa",
