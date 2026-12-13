@@ -29,14 +29,19 @@ function Composite({spec,placed,targetChoices,onPick}){
  return <div className="mx-auto grid max-w-xs grid-cols-3 grid-rows-3 justify-items-center rounded-xl border border-slate-200 bg-slate-50 p-2" aria-label={"Pelan "+spec.name.replaceAll("-"," ")}>{points.map(({token,x,y},i)=><div key={i} className="grid place-items-center" style={{gridColumn:x+1,gridRow:y+1}}><ShapeMark token={token} label={descriptor(token)} tone={i} width={58}/></div>)}</div>;
 }
 export default function BentukDiagram({spec,done=false,reviewed=false,placed=[],story=false}){
- const [trace,setTrace]=useState(0);
+ const [trace,setTrace]=useState(0),[showBase,setShowBase]=useState(false);
  if(!spec)return null;
  const reveal=spec.showResult!=="on-feedback"||reviewed;
  const s=spec.type;
  if(s==="shape-grid")return <div className="space-y-2">{spec.rows.map((row,i)=><div key={i} className={group}>{row.map((t,j)=><ShapeMark key={j} token={t} label={spec.labels?.[j]??descriptor(t)} tone={j}/>)}</div>)}</div>;
  if(s==="shape-sequence")return <Sequence spec={spec} placed={placed}/>;
  if(s==="shape-pairs")return <div className={group}>{spec.pairs.map((pair,i)=><div key={i} className="flex items-center rounded-lg border bg-white p-1" aria-label={"Pasangan "+(i+1)}>{afterLabels(pair,reveal)}</div>)}</div>;
- if(s==="shape-zones")return <div className={group}><ShapeMark token={spec.form+(spec.targets?.length===1?"@"+spec.targets[0]:"")} label={descriptor(spec.form)} width={150}/></div>;
+ if(s==="shape-zones"){
+  const turns=spec.targets?.some(t=>t.startsWith("putar"));
+  const underside=({kubus:"segi-empat-sama",kuboid:"segi-empat-tepat",kon:"bulatan",silinder:"bulatan","piramid-persegi":"segi-empat-sama"})[spec.form];
+  return <div className="space-y-2"><div className={group}><ShapeMark token={spec.form+(spec.targets?.length===1?"@"+spec.targets[0]:"")} label={descriptor(spec.form)} width={130}/>{showBase&&underside&&<div className="flex flex-col items-center rounded-lg bg-white p-2"><ShapeMark token={underside} label="Pandangan bawah model" width={72}/><small>Pandangan bawah</small></div>}</div>
+  {turns&&underside&&<button type="button" aria-pressed={showBase} onClick={()=>setShowBase(v=>!v)} className="rounded-lg border border-emerald-700 px-3 py-2 font-bold">{showBase?"Sembunyikan pandangan bawah":"Lihat dari bawah"}</button>}</div>;
+ }
  if(s==="shape-trace")return <Trace {...spec} reveal={reveal&&(done||spec.stage!=="setup"||reviewed)}/>;
  if(s==="shape-trace-gallery")return <div className="space-y-2"><Trace {...spec.examples[trace]} reveal/><button type="button" className="rounded-lg border border-emerald-600 px-4 py-2 font-bold" onClick={()=>setTrace((trace+1)%spec.examples.length)}>Lihat surihan lain ({trace+1}/{spec.examples.length})</button></div>;
  if(s==="shape-composition")return <Composite spec={spec} placed={placed}/>;
