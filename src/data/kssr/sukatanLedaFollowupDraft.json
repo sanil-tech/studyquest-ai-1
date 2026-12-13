@@ -1044,9 +1044,53 @@
       "text": "Berapa kiub menyeimbangkan beg biru? Sentuh satu jawapan.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f4fb5e4b80ef8bbd998d479f42813824_speech_0a044088.audio"
     },
+    "soalan-0-pilihan-0": {
+      "text": "empat kiub.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/647b62745fa3d4cddf3817052ac9f9fe_speech_9c55c5e5.audio"
+    },
+    "soalan-0-pilihan-1": {
+      "text": "lima kiub.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f40b120d061cf6c45f3491896e8d01b0_speech_1af4d48f.audio"
+    },
+    "soalan-0-pilihan-2": {
+      "text": "enam kiub.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a206a073b6953444d38a1897789c7bcf_speech_1903f0fa.audio"
+    },
+    "soalan-0-cuba": {
+      "text": "Bilang kiub di piring.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0f8482328efc8e5b02a1335ac969bd83_speech_40239c61.audio"
+    },
+    "soalan-0-betul": {
+      "text": "Betul! Beg biru seimbang dengan empat kiub.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1983b2129c5c067a30a1af773028da6b_speech_65e3a45f.audio"
+    },
+    "soalan-1-stem": {
+      "text": "Kantung mana lebih ringan? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/087ec69b9ac2bed3e87d3230db1f84f6_speech_f75b8cd4.audio"
+    },
+    "soalan-1-pilihan-0": {
+      "text": "Kantung A.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6f1e15dd1edc98d4d5f28ce4c69c73d2_speech_09579285.audio"
+    },
     "soalan-1-pilihan-1": {
       "text": "Sama berat.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/365ca8d8a001e42139cd521d2ad0f6cf_speech_8518b8c4.audio"
+    },
+    "soalan-1-pilihan-2": {
+      "text": "Kantung B.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/316aefe3584316ffa893c3cfdb4358fe_speech_16e5f72a.audio"
+    },
+    "soalan-1-cuba": {
+      "text": "Banding bilangan pemberat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ef5e1f4682db141ffe93893b9b2cd722_speech_f354f283.audio"
+    },
+    "soalan-1-betul": {
+      "text": "Betul! Kantung B menggunakan tiga kiub, kurang daripada enam.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3ceee0f7f5f61cdd86cfe00ea755074a_speech_f2bddde5.audio"
+    },
+    "soalan-2-stem": {
+      "text": "Bilakah kamu berhenti menambah kiub? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/481bbe9dd8d3a303ab7e83be5fd8aced_speech_2b2513d1.audio"
     },
     "soalan-2-pilihan-0": {
       "text": "Gambar A.",
@@ -1060,17 +1104,65 @@
       "text": "Gambar C.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2fa40f92fd3cc967724a66f5ced51650_speech_76933e69.audio"
     },
+    "soalan-2-cuba": {
+      "text": "Gunakan kiub yang sama jisim dan lihat bila piring seimbang.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/93fc56c21505f1e69f8bea1e1514b7ae_speech_26577084.audio"
+    },
+    "soalan-2-betul": {
+      "text": "Betul! Dalam Gambar B, kedua-dua piring sama tinggi.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d9b9f2f411766e5f8f1adbaeceeb3e5c_speech_e35d2783.audio"
+    },
+    "soalan-3-stem": {
+      "text": "Pemberat mana sesuai? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c85375a7c10dfb44b5b66e0aa7816a56_speech_283f6ff0.audio"
+    },
+    "soalan-3-pilihan-0": {
+      "text": "Kiub sama jisim.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1738c9198f4eefd550cafaa8f178e3b6_speech_486fa147.audio"
+    },
+    "soalan-3-cuba": {
+      "text": "Gunakan kiub yang sama jisim dan lihat bila piring seimbang.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/93fc56c21505f1e69f8bea1e1514b7ae_speech_26577084.audio"
+    },
     "soalan-4-pilihan-0": {
       "text": "Sama berat.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/365ca8d8a001e42139cd521d2ad0f6cf_speech_8518b8c4.audio"
+    },
+    "soalan-4-cuba": {
+      "text": "Gunakan kiub yang sama jisim dan lihat bila piring seimbang.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/93fc56c21505f1e69f8bea1e1514b7ae_speech_26577084.audio"
     },
     "soalan-5-pilihan-0": {
       "text": "Pir.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d409556c7f759340f8ee4a2bcb199c20_speech_89f25df7.audio"
     },
+    "soalan-5-cuba": {
+      "text": "Gunakan kiub yang sama jisim dan lihat bila piring seimbang.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/93fc56c21505f1e69f8bea1e1514b7ae_speech_26577084.audio"
+    },
+    "soalan-6-cuba": {
+      "text": "Gunakan kiub yang sama jisim dan lihat bila piring seimbang.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/93fc56c21505f1e69f8bea1e1514b7ae_speech_26577084.audio"
+    },
     "soalan-7-pilihan-0": {
       "text": "Tambah satu kiub.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/452611b509ad34e7b03ae48e6cc6f21f_speech_6dcf9aa9.audio"
+    },
+    "soalan-7-cuba": {
+      "text": "Gunakan kiub yang sama jisim dan lihat bila piring seimbang.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/93fc56c21505f1e69f8bea1e1514b7ae_speech_26577084.audio"
+    },
+    "soalan-8-pilihan-0": {
+      "text": "empat kiub.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/647b62745fa3d4cddf3817052ac9f9fe_speech_9c55c5e5.audio"
+    },
+    "soalan-8-cuba": {
+      "text": "Gunakan kiub yang sama jisim dan lihat bila piring seimbang.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/93fc56c21505f1e69f8bea1e1514b7ae_speech_26577084.audio"
+    },
+    "soalan-9-cuba": {
+      "text": "Gunakan kiub yang sama jisim dan lihat bila piring seimbang.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/93fc56c21505f1e69f8bea1e1514b7ae_speech_26577084.audio"
     }
   }
 }
