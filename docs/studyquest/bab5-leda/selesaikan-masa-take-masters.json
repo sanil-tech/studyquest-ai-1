@@ -1,0 +1,127 @@
+{
+  "soalan-1": {
+    "prefix": "soalan-1",
+    "parts": [
+      {
+        "slot": "soalan-1-stem",
+        "text": "Bilakah Adam membaca buku? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-1-pilihan-0",
+        "text": "pukul lapan setengah pagi."
+      },
+      {
+        "slot": "soalan-1-pilihan-1",
+        "text": "pukul lapan setengah malam."
+      },
+      {
+        "slot": "soalan-1-pilihan-2",
+        "text": "pukul sembilan setengah malam."
+      }
+    ],
+    "input": "Bilakah Adam membaca buku? Sentuh satu jawapan.\n\npukul lapan setengah pagi.\n\npukul lapan setengah malam.\n\npukul sembilan setengah malam.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7fc61ba7d8c753f130da2e66693bf19f_speech_62ce3ce4.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "soalan-0": {
+    "prefix": "soalan-0",
+    "parts": [
+      {
+        "slot": "soalan-0-stem",
+        "text": "Bilakah Aina menyiram bunga? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-0-pilihan-0",
+        "text": "pukul sepuluh suku pagi."
+      },
+      {
+        "slot": "soalan-0-pilihan-1",
+        "text": "pukul sepuluh setengah pagi."
+      },
+      {
+        "slot": "soalan-0-pilihan-2",
+        "text": "pukul sebelas suku pagi."
+      }
+    ],
+    "input": "Bilakah Aina menyiram bunga? Sentuh satu jawapan.\n\npukul sepuluh suku pagi.\n\npukul sepuluh setengah pagi.\n\npukul sebelas suku pagi.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8860b7fd90192368b5c0bc558e2bda9d_speech_36113ff4.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "soalan-2": {
+    "prefix": "soalan-2",
+    "parts": [
+      {
+        "slot": "soalan-2-stem",
+        "text": "Hari ini Selasa. Lusa, Aina melawat nenek. Hari apa? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-2-pilihan-0",
+        "text": "Jumaat."
+      },
+      {
+        "slot": "soalan-2-pilihan-1",
+        "text": "Rabu."
+      },
+      {
+        "slot": "soalan-2-pilihan-2",
+        "text": "Khamis."
+      }
+    ],
+    "input": "Hari ini Selasa. Lusa, Aina melawat nenek. Hari apa? Sentuh satu jawapan.\n\nJumaat.\n\nRabu.\n\nKhamis.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/75f1aa3408a2f6887e481bfee5eaacfc_speech_9a084ca6.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "soalan-3": {
+    "prefix": "soalan-3",
+    "parts": [
+      {
+        "slot": "soalan-3-stem",
+        "text": "Persembahan selepas bulan September. Bulan apa? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-3-pilihan-0",
+        "text": "Oktober."
+      },
+      {
+        "slot": "soalan-3-pilihan-1",
+        "text": "Ogos."
+      },
+      {
+        "slot": "soalan-3-pilihan-2",
+        "text": "November."
+      }
+    ],
+    "input": "Persembahan selepas bulan September. Bulan apa? Sentuh satu jawapan.\n\nOktober.\n\nOgos.\n\nNovember.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4c6be52aebe260a88b000b14773ffb08_speech_0ce8fe77.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "soalan-4": {
+    "prefix": "soalan-4",
+    "parts": [
+      {
+        "slot": "soalan-4-stem",
+        "text": "Lihat jadual. Pukul berapa pondok dibuka? Hari: Selasa hingga Khamis. Mula: Pukul sembilan pagi. Tutup: Pukul lima petang. Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-4-pilihan-0",
+        "text": "pukul lima petang."
+      },
+      {
+        "slot": "soalan-4-pilihan-1",
+        "text": "pukul sembilan pagi."
+      },
+      {
+        "slot": "soalan-4-pilihan-2",
+        "text": "pukul sembilan malam."
+      }
+    ],
+    "input": "Lihat jadual. Pukul berapa pondok dibuka? Hari: Selasa hingga Khamis. Mula: Pukul sembilan pagi. Tutup: Pukul lima petang. Sentuh satu jawapan.\n\npukul lima petang.\n\npukul sembilan pagi.\n\npukul sembilan malam.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/99999c2733a03f0cdb96e37829713700_speech_d2a51122.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  }
+}
