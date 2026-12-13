@@ -202,5 +202,53 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3316cf80a4c47575bb166b4bb2d8ddc1_speech_5c062f8c.audio",
     "model": "gemini_2_5_flash_tts",
     "voice": "Leda"
+  },
+  "A.": {
+    "text": "A.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b03e079a64627a9986bded2f1f6d7133_speech_8ced6cd7.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Kayu.": {
+    "text": "Kayu.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d837784bda5f7c62a8cd001b21a6f551_speech_53898ea4.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "B.": {
+    "text": "B.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c5b8b10610cb408e8b47d98523cdd69a_speech_f5885fbd.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "C.": {
+    "text": "C.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/09d994b8fa8dbb224ebfca081475939b_speech_86376829.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Syabas! Jalur biru panjangnya lima klip. Jalur kuning empat klip. Semua klip sama saiz. Jadi jalur biru lebih panjang. Kita pilih jalur biru untuk jambatan. Terima kasih kerana membantu Suku!": {
+    "text": "Syabas! Jalur biru panjangnya lima klip. Jalur kuning empat klip. Semua klip sama saiz. Jadi jalur biru lebih panjang. Kita pilih jalur biru untuk jambatan. Terima kasih kerana membantu Suku!",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ff6f7ac12aece59e2121da740135ea35_speech_9c77ef99.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Hai, apa khabar? Dah sedia untuk mulakan pengembaraan hari ini? Adam mahu pilih jalur kad yang lebih panjang untuk jambatan mainan. Kalau ada pembaris, kita boleh guna pembaris. Hari ini tiada pembaris. Jadi, Aina guna klip kertas yang sama saiz untuk mengukur kedua-dua jalur. Ukur dua jalur. Cari jalur yang lebih panjang. Tekan Mulakan Pengembaraan.": {
+    "text": "Hai, apa khabar? Dah sedia untuk mulakan pengembaraan hari ini? Adam mahu pilih jalur kad yang lebih panjang untuk jambatan mainan. Kalau ada pembaris, kita boleh guna pembaris. Hari ini tiada pembaris. Jadi, Aina guna klip kertas yang sama saiz untuk mengukur kedua-dua jalur. Ukur dua jalur. Cari jalur yang lebih panjang. Tekan Mulakan Pengembaraan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a19fec59da4566596fe0521f24152caf_speech_ff769cf4.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Kuning empat klip. Biru lima klip. Jalur biru lebih panjang. Tekan Lihat contoh seterusnya.": {
+    "text": "Kuning empat klip. Biru lima klip. Jalur biru lebih panjang. Tekan Lihat contoh seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1ef19ee4dbef3420a52636740fb59ec6_speech_b7873574.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Ini tiga cara mengukur: jengkal, langkah dan depa. Lihat cara Suku mengukur. Jengkal dari ibu jari ke jari kelingking. Langkah dari satu pijakan ke pijakan seterusnya. Depa dari hujung jari ke hujung jari dengan tangan lurus ke sisi. Tekan Lihat contoh seterusnya.": {
+    "text": "Ini tiga cara mengukur: jengkal, langkah dan depa. Lihat cara Suku mengukur. Jengkal dari ibu jari ke jari kelingking. Langkah dari satu pijakan ke pijakan seterusnya. Depa dari hujung jari ke hujung jari dengan tangan lurus ke sisi. Tekan Lihat contoh seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/38f977f6c9b9a676893603e73d51c6d3_speech_e3430a86.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
   }
 }
