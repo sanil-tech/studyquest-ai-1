@@ -13,6 +13,7 @@ export function isReviewedStudioLesson(lesson){
  const story=blocks.STORY_HOOK,media=story?.suku_journey;
  if(media?.format!==REVIEWED_STUDIO_FORMAT)return false;
  const {core,bonus}=splitReviewedQuiz(blocks.KNOWLEDGE_CHECK?.questions);
- return core.length===5&&bonus.length===5&&media.explore?.length===4&&media.closingArt&&
-  blocks.INTERACTIVE_PRACTICE?.seed_data?.items?.length===4&&blocks.KEY_TAKEAWAY?.flashcards?.length===4;
+ const jam=media.kind==="kenali-jam-dan-masa";
+ return core.length===5&&bonus.length===5&&media.explore?.length===4&&(jam||media.closingArt)&&
+  blocks.INTERACTIVE_PRACTICE?.seed_data?.items?.length===(jam?5:4)&&blocks.KEY_TAKEAWAY?.flashcards?.length===4;
 }

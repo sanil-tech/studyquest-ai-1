@@ -866,6 +866,9 @@ export default function AdminContentStudio() {
       const targetTp = meta.tp_level || meta.target_tp || "TP3";
 
       const sukuStudio = activeLesson.blocks?.find(b => b.block_type === "STORY_HOOK")?.content?.suku_journey;
+      if(sukuStudio?.kind==="kenali-jam-dan-masa"){
+        throw new Error("Kenali Jam dan Masa masih dalam draf. Lengkapkan audio Suku dan sahkan simpanan murid sebelum terbit.");
+      }
       const useSukuStudio = sukuStudio?.format === "studio-suku-v1" &&
         yearLevel === "Tahun 1" && subjectName === "Matematik" && topicName === "Masa dan Waktu" &&
         subtopicName === "Kenali Waktu" && spCode === "5.1.1";
