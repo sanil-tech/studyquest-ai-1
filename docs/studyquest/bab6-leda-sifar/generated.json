@@ -454,5 +454,53 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/cdf45ecfb63d94db44a0de0baf3db82c_speech_fb21a6e2.audio",
     "model": "gemini_2_5_flash_tts",
     "voice": "Leda"
+  },
+  "Betul! Pensel ada enam klip. Penyepit ada empat klip.": {
+    "text": "Betul! Pensel ada enam klip. Penyepit ada empat klip.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c04629f0665e7defe0670b566efa21e0_speech_89dbbf87.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Susunan klip mana tepat? Sentuh satu jawapan.": {
+    "text": "Susunan klip mana tepat? Sentuh satu jawapan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a7b2565aba80fe1e3a89f9aed4da9f0d_speech_501d867e.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Bilang klip bagi setiap objek.": {
+    "text": "Bilang klip bagi setiap objek.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b1b4bf09e6a888bf7bbc996a98b78619_speech_09a62417.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Gambar A.": {
+    "text": "Gambar A.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6b25aaabbdceb4eab092c9928e232f90_speech_6c8e4ce9.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Gambar B.": {
+    "text": "Gambar B.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4e418f9cff193fd4b377353bd606c538_speech_bccb67ef.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Gambar C.": {
+    "text": "Gambar C.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a87b4e8815a38169c3aa565197df5f38_speech_0481acb0.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Jengkal besar.": {
+    "text": "Jengkal besar.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/25f4939a2da637df70365aa28d4f2220_speech_6df763b7.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Jengkal manakah perlukan lebih banyak untuk meja yang sama? Sentuh satu jawapan.": {
+    "text": "Jengkal manakah perlukan lebih banyak untuk meja yang sama? Sentuh satu jawapan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/11669501fb9463a8a40de145323ba4c4_speech_e14383ca.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
   }
 }
