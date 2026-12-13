@@ -53,5 +53,16 @@ test("all four memory diagrams in Ukur Panjang are tappable and the audio instru
   assert.ok(c.visual);
   assert.equal(clips["ingat-"+i+"-teka"].text,c.front+" Sentuh gambar untuk semak.");
  }
- assert.equal(Object.values(clips).filter(a=>a.pronunciation_input?.includes("i-ma")).length,8);
+ assert.equal(Object.values(clips).filter(a=>a.pronunciation_input?.includes("i-ma")).length,9);
+});
+
+test("Misi Berjaya menjawab mengapa jalur biru dipilih, using the same units as Teroka",()=>{
+ const proof=lesson.teroka[1].visual;
+ assert.equal(proof.unit,"klip");
+ assert.deepEqual(Object.fromEntries(proof.rows.map(r=>[r.label,r.amount])),{"Jalur kuning":4,"Jalur biru":5});
+ assert.match(lesson.closing.text,/Jalur biru panjangnya lima klip\. Jalur kuning empat klip\. Semua klip sama saiz\. Jadi jalur biru lebih panjang\./);
+ assert.match(lesson.closing.text,/Kita pilih jalur biru untuk jambatan/);
+ const clips=JSON.parse(readFileSync(new URL("../src/data/kssr/sukatanLedaClips.json",import.meta.url)))["ukur-panjang"];
+ assert.equal(clips.closing.text,lesson.closing.text);
+ assert.match(clips.closing.pronunciation_input,/li-ma/);
 });
