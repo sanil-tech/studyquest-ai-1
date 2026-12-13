@@ -14,6 +14,7 @@ import imgKelasJamBentuk from "@/assets/images/story_t5_kelas_jam_bentuk_1796045
 import { MATEMATIK_TAHUN1_EXTRA_QUIZ_BANK } from "./matematikTahun1QuizBank";
 import { MATEMATIK_TAHUN1_POSTERS } from "./matematikTahun1Posters";
 import { getSPDetail } from "@/services/dskpRegistry";
+import { SEBUT_WAKTU_DRAFT } from "./sebutTulisWaktuDraft.mjs";
 import { KENALI_JAM_DRAFT } from "./kenaliJamDraft.mjs";
 import { KENALI_WAKTU_DRAFT } from "./kenaliWaktuDraft.mjs";
 
@@ -1256,6 +1257,7 @@ export const KSSR_MATEMATIK_TAHUN_1_LESSONS = [
   // ===========================================================================
   buildKssrLesson(KENALI_WAKTU_DRAFT),
   buildKssrLesson(KENALI_JAM_DRAFT),
+  buildKssrLesson(SEBUT_WAKTU_DRAFT),
 
   // ===========================================================================
   // TOPIK 6: PANJANG, JISIM & ISI PADU CECAIR — UNIT BUKAN PIAWAI (SP 6.1.1 & 6.1.2)

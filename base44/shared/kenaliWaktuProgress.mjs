@@ -1,10 +1,12 @@
 import {finishValidatedSubtopic,finishValidatedSubtopicBonus,withSubtopicPupilLock} from "./subtopicCompletionReward.mjs";
 export const KENALI_WAKTU_COMPLETION="kenali-waktu-verified-v1";
 export const KENALI_JAM_COMPLETION="kenali-jam-verified-v1";
+export const SEBUT_WAKTU_COMPLETION="sebut-tulis-waktu-verified-v1";
 const TOPIC="6a67751abb108f8219842e86";
 const SCOPE=Object.freeze({
  [KENALI_WAKTU_COMPLETION]:Object.freeze({sp:"5.1.1",title:"Kenali Waktu"}),
  [KENALI_JAM_COMPLETION]:Object.freeze({sp:"5.2.2",title:"Kenali Jam dan Masa"}),
+ [SEBUT_WAKTU_COMPLETION]:Object.freeze({sp:"5.2.3",title:"Sebut dan Tulis Waktu"}),
 });
 const normalize=value=>String(value??"").trim().toLowerCase();
 const failure=(status,error)=>({status,body:{success:false,error}});
@@ -23,6 +25,9 @@ export function kenaliWaktuProgressOperation(db,studentId,input){
 }
 export function kenaliJamProgressOperation(db,studentId,input){
  return verifiedTimeProgressOperation(db,studentId,input,KENALI_JAM_COMPLETION);
+}
+export function sebutWaktuProgressOperation(db,studentId,input){
+ return verifiedTimeProgressOperation(db,studentId,input,SEBUT_WAKTU_COMPLETION);
 }
 async function verifiedTimeProgressOperation(db,studentId,input,scope){
  const {sp:SP,title:TITLE}=SCOPE[scope];

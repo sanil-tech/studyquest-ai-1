@@ -1,5 +1,7 @@
 import {JAM_AUDIO_SCRIPTS,JAM_MISSION} from "@/data/kssr/kenaliJamDraft.mjs";
-import {KENALI_JAM_COMPLETION} from "../../base44/shared/kenaliWaktuProgress.mjs";
+import {READ_TIME,READ_SCRIPTS} from "@/data/kssr/sebutTulisWaktuDraft.mjs";
+import {publicMissionAudioUrl} from "../../base44/shared/numberMissionSuccess.mjs";
+import {KENALI_JAM_COMPLETION,SEBUT_WAKTU_COMPLETION} from "../../base44/shared/kenaliWaktuProgress.mjs";
 import {KW_REQUIRED_CLIPS} from "@/lib/kenaliWaktuAudit.mjs";
 import { ADD_SUB_CHAPTER } from "@/data/kssr/tambahTolakTahun1.mjs";
 import ReviewedNumberProductionImport from "@/components/admin/ReviewedNumberProductionImport";
@@ -869,15 +871,17 @@ export default function AdminContentStudio() {
 
       const sukuStudio = activeLesson.blocks?.find(b => b.block_type === "STORY_HOOK")?.content?.suku_journey;
       const isJamStudio=sukuStudio?.kind===JAM_MISSION;
+      const isReadStudio=sukuStudio?.kind===READ_TIME;
       const useSukuStudio = sukuStudio?.format === "studio-suku-v1" &&
         yearLevel === "Tahun 1" && subjectName === "Matematik" && topicName === "Masa dan Waktu" &&
-        (isJamStudio ? subtopicName==="Kenali Jam dan Masa"&&spCode==="5.2.2"&&sukuStudio.completionMode===KENALI_JAM_COMPLETION:
+        (isReadStudio ? subtopicName==="Sebut dan Tulis Waktu"&&spCode==="5.2.3"&&sukuStudio.completionMode===SEBUT_WAKTU_COMPLETION : isJamStudio ? subtopicName==="Kenali Jam dan Masa"&&spCode==="5.2.2"&&sukuStudio.completionMode===KENALI_JAM_COMPLETION:
           subtopicName === "Kenali Waktu" && spCode === "5.1.1");
       if (isJamStudio&&!useSukuStudio) throw new Error("Semak semula profil penerbitan Kenali Jam dan Masa.");
-      const slots=isJamStudio?Object.keys(JAM_AUDIO_SCRIPTS):KW_REQUIRED_CLIPS;
+      if (isReadStudio&&!useSukuStudio) throw new Error("Semak profil penerbitan Sebut dan Tulis Waktu.");
+      const slots=isReadStudio?Object.keys(READ_SCRIPTS):isJamStudio?Object.keys(JAM_AUDIO_SCRIPTS):KW_REQUIRED_CLIPS;
       if (useSukuStudio) {
         const audio = sukuStudio.clips || {};
-        if (!slots.every(k => typeof audio[k] === "string" && audio[k].startsWith("https://media.base44.com/files/public/"))) {
+        if (!slots.every(k => isReadStudio?publicMissionAudioUrl(audio[k],"6a3f271e41dc4ee0d0d5abdf"):typeof audio[k] === "string" && audio[k].startsWith("https://media.base44.com/files/public/"))) {
           throw new Error("Audio Suku belum lengkap. Uji semua klip sebelum terbit.");
         }
       }

@@ -1,0 +1,7 @@
+# Laluan audio Leda untuk Bab 5
+Semakan 13 Disember 2026, tanpa perubahan production.
+
+- Lesson `Kenali Waktu` diterbitkan dengan 48 padanan dalam `STORY_HOOK.payload.suku_journey.clips`; `Kenali Jam dan Masa` mempunyai 103. Sampel daripada setiap versi memberi HTTP 200 dan data RIFF/WAVE. URL fail tidak membuktikan model atau jenis token asal; metadata versi tidak menyimpannya.
+- Bukti laluan Base44 yang pernah berjaya: `ledaGatewaySample` menggunakan token di pelayan melalui `base44.asServiceRole.aiGateway.connection()` dan `/audio/speech`, model `gemini_2_5_flash_tts`, suara `Leda`. `preparePecahanLedaDraft` menyemak peranan, menerima skrip tetap sahaja, menyimpan WAV dan merekod versi, slot, skrip, bahasa serta model. Ini ialah rujukan kepada langkah jana, bukan bukti bahawa semua aset Bab 5 menggunakan model ini.
+- Laluan Studio Jejak Suku Kenali Waktu/Jam menerima klip siap. Ia mengesahkan klip lengkap, menyimpan draf, membaca balik manifest, dan baru menerbitkan. Ia tidak menjana klip melalui pelayar murid. Butang audio umum untuk Cikgu Aisyah/Hakim bukan generator Leda.
+- Sebut dan Tulis Waktu: 119 slot, 87 skrip unik, 0 klip. Ujian fungsi baharu dalam pratonton draf mendapat HTTP 404 sebelum suara dijana; bukan bukti kuota, token asas, atau model gagal. Untuk cuba lagi, utamakan fungsi admin khusus yang benar-benar tersedia di persekitaran ujian, bermula dengan satu klip. Jangan sambungkan kembali mana-mana laluan penjanaan kepada murid dan jangan gunakan data murid.

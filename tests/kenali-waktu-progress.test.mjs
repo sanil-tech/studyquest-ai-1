@@ -103,3 +103,32 @@ test("Time island catalogue reads an authenticated pupil's own status without cr
  assert.equal((await apply("read",undefined,other)).body.lesson_status,"not_started");
  assert.equal(rows.CoinTransaction.length,1);
 });
+
+test("Sebut dan Tulis Waktu has an independent authenticated award and cannot claim from an older mission",async()=>{
+ const {sebutWaktuProgressOperation,SEBUT_WAKTU_COMPLETION}=await import("../base44/shared/kenaliWaktuProgress.mjs");
+ const {READ_QUESTIONS}=await import("../src/data/kssr/sebutTulisWaktuDraft.mjs");
+ const {rows,db}=fixture();
+ const call=(mode,student=qa,answers=READ_QUESTIONS.filter(q=>q.round===(mode==="bonus"?"practice":"core")).map(q=>q.correct_index))=>
+  sebutWaktuProgressOperation(db,student,{mode,lesson_version_id:version,answers});
+ assert.equal((await call("complete")).status,404);
+ rows.Lesson[0].topic_name="Masa dan Waktu — Sebut dan Tulis Waktu";
+ rows.Lesson[0].sp_code=rows.LessonVersion[0].sp_code="5.2.3";
+ rows.LessonBlock[0].payload.suku_journey.completionMode=SEBUT_WAKTU_COMPLETION;
+ rows.LessonBlock[1].payload.questions=READ_QUESTIONS;
+ assert.equal((await call("read")).body.lesson_status,"not_started");
+ assert.equal((await call("complete",qa,[9,9,9,9,9])).status,422);
+ rows.User[1].is_child_account=false;
+ assert.equal((await call("complete",other)).status,403);
+ rows.User[1].is_child_account=true;
+ assert.equal((await call("bonus")).status,409);
+ const core=await Promise.all([call("complete"),call("complete")]);
+ assert.deepEqual(core.map(r=>r.body.reward.status).sort(),["already_completed","awarded"]);
+ assert.equal((await call("read")).body.lesson_status,"completed");
+ assert.equal((await call("read",other)).body.lesson_status,"not_started");
+ const bonus=await Promise.all([call("bonus"),call("bonus")]);
+ assert.deepEqual(bonus.map(r=>r.body.reward.status).sort(),["already_claimed","awarded"]);
+ assert.equal(rows.Progress[0].total_xp,15);
+ assert.equal(rows.Wallet[0].balance,10);
+ assert.equal(rows.CoinTransaction.length,2);
+ assert.equal(rows.LessonProgress.length,1);
+});

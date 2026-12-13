@@ -14,6 +14,7 @@ export function isReviewedStudioLesson(lesson){
  if(media?.format!==REVIEWED_STUDIO_FORMAT)return false;
  const {core,bonus}=splitReviewedQuiz(blocks.KNOWLEDGE_CHECK?.questions);
  const jam=media.kind==="kenali-jam-dan-masa";
- return core.length===5&&bonus.length===5&&media.explore?.length===4&&(jam||media.closingArt)&&
+ const readTime=media.kind==="sebut-dan-tulis-waktu";
+ return core.length===5&&bonus.length===5&&media.explore?.length===4&&(jam||(readTime&&media.storyArt?.opening?.url&&media.storyArt?.ending?.url)||media.closingArt)&&
   blocks.INTERACTIVE_PRACTICE?.seed_data?.items?.length===(jam?6:4)&&blocks.KEY_TAKEAWAY?.flashcards?.length===4;
 }
