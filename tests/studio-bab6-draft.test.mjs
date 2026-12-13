@@ -39,6 +39,7 @@ for(const [i,d] of drafts.entries()){
    for(const [n,s] of task.steps.entries()){
     assert.equal(s.options.filter(x=>x===s.target).length,1);
     assert.equal(j.scripts[`cuba-${k}-${n}`],standaloneDigitsToMalay(s.say));
+   if(s.hint)assert.equal(j.scripts[`cuba-${k}-${n}-cuba`],standaloneDigitsToMalay(s.hint));
    }
    assert.ok(validModes.has(task.visual.mode));
   }

@@ -41,7 +41,7 @@ export default function StudioDraftJourney({lesson,onExit,onPreviewComplete,live
  const task=media.practice[taskIndex], stepSpec=task.steps[step];
  const taskDone=step>=task.steps.length;
  const flash=media.cards[memory];
- const cue=page==="bonus-intro"?"bonus-intro":page==="bonus-done"?"bonus-done":phase===5&&page==="core"?"closing":phase===0?"opening":phase===1?"teroka-"+example:phase===2?taskDone?"cuba-"+taskIndex+"-betul":taskWrong?"cuba-"+taskIndex+"-cuba":"cuba-"+taskIndex+"-"+step:phase===3?"ingat-"+memory+(revealed?"-jawapan":"-teka"):answer===null?"soalan-"+qIndex+"-stem":right?"soalan-"+qIndex+"-betul":"soalan-"+qIndex+"-cuba";
+ const cue=page==="bonus-intro"?"bonus-intro":page==="bonus-done"?"bonus-done":phase===5&&page==="core"?"closing":phase===0?"opening":phase===1?"teroka-"+example:phase===2?taskDone?"cuba-"+taskIndex+"-betul":taskWrong?(stepSpec?.hint?"cuba-"+taskIndex+"-"+step+"-cuba":"cuba-"+taskIndex+"-cuba"):"cuba-"+taskIndex+"-"+step:phase===3?"ingat-"+memory+(revealed?"-jawapan":"-teka"):answer===null?"soalan-"+qIndex+"-stem":right?"soalan-"+qIndex+"-betul":"soalan-"+qIndex+"-cuba";
  const [clipDone,setClipDone]=useState("");
  const narrated=clipDone===cue||!media.clips?.[cue]||!voice;
  const taskPlan=phase===2&&!taskDone&&!taskWrong?spokenChoicePlan(media.clips,"cuba-"+taskIndex+"-"+step,stepSpec.options,"cuba-"+taskIndex+"-"+step):null;
@@ -121,7 +121,7 @@ export default function StudioDraftJourney({lesson,onExit,onPreviewComplete,live
  {!taskDone&&(taskPlan?<SpokenChoiceButtons key={"task-"+taskIndex+"-"+step} plan={taskPlan} choices={stepSpec.options} label="Pilihan tindakan" active locked={false} selected={null} onChoose={i=>doTask(stepSpec.options[i])} rate={.88}/>:
  <div role="group" aria-label="Pilihan tindakan" className="grid gap-2 sm:grid-cols-2" data-suku-actions={goodCue}>
  {stepSpec.options.map(o=><button type="button" key={o} className={WANG_BUTTON+" leading-snug"} onClick={()=>doTask(o)}><span aria-hidden="true">{sukatanIcon(o)}</span>{o}</button>)}</div>)}
- {taskWrong&&<p role="status">Cuba lagi. {task.hint}</p>}
+ {taskWrong&&<p role="status">Cuba lagi. {stepSpec?.hint||task.hint}</p>}
  {taskDone&&action(task===latestTask?"Pergi ke Ingat":"Cuba seterusnya",nextTask)}</>:
  phase===3?<><h3 className={title}>Kad Ingat {memory+1} / {media.cards.length}</h3>{diagram(flash.visual)}
  <p className="font-bold">{flash.front}</p>{revealed?<p role="status">{flash.back}</p>:action("Sentuh kad untuk semak",()=>reveal(true))}

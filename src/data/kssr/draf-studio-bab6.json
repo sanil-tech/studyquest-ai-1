@@ -116,7 +116,8 @@
               "Hujung kiri reben biru",
               "Hujung kiri reben kuning"
             ],
-            "focus": "pangkal biru"
+            "focus": "pangkal biru",
+            "hint": "Cari hujung kiri reben biru."
           },
           {
             "say": "Sekarang, sentuh hujung kiri reben kuning.",
@@ -125,7 +126,8 @@
               "Hujung kiri reben biru",
               "Hujung kiri reben kuning"
             ],
-            "focus": "pangkal kuning"
+            "focus": "pangkal kuning",
+            "hint": "Cari hujung kiri reben kuning."
           },
           {
             "say": "Kedua-dua reben bermula pada garisan yang sama. Sentuh reben yang lebih pendek.",

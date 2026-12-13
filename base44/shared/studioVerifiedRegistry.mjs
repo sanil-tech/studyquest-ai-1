@@ -1,8 +1,8 @@
 // Generated trusted teacher keys and content fingerprints. Do not import from browser code.
 export const STUDIO_VERIFIED_REGISTRY=Object.freeze({
   "kenali-panjang": {
-    "scriptHash": "a832dafd2464a2a65b799976c3a0c7b49d23bb3a2a068660fcdcf0218064b186",
-    "packageHash": "c82b07972fa6ebdc46443eb8ea175c3674cbce33204094d552da8b403d503be8",
+    "scriptHash": "b9760c3070fc653f255fc7bd60dbe77ef442362b16a8313c233392d16b5dfa44",
+    "packageHash": "d986b35faf42c3cddb80da30c3ef9fdc1ab3df05e6ab51aca335fe825a560a1d",
     "exactSlots": [
       "opening",
       "closing",
@@ -13,9 +13,11 @@ export const STUDIO_VERIFIED_REGISTRY=Object.freeze({
       "teroka-2",
       "teroka-3",
       "cuba-0-0",
+      "cuba-0-0-cuba",
       "cuba-0-0-pilihan-0",
       "cuba-0-0-pilihan-1",
       "cuba-0-1",
+      "cuba-0-1-cuba",
       "cuba-0-1-pilihan-0",
       "cuba-0-1-pilihan-1",
       "cuba-0-2",
