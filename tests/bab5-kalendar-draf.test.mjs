@@ -11,7 +11,7 @@ function asStudio(d){
 const content=d=>d.story.sukuJourney;
 test("next two lessons use canonical Studio journey, held for audio and real release checks",()=>{
  for(const [d,code] of [[KALENDAR_DRAFT,"5.1.3"],[SOLVE_TIME_DRAFT,"5.3.1"]]){
-  assert.equal(d.spCode,code);assert.ok(isReviewedStudioLesson(asStudio(d))); assert.equal(content(d).releaseState,"review-only");assert.deepEqual(content(d).clips,{});
+  assert.equal(d.spCode,code);assert.ok(isReviewedStudioLesson(asStudio(d))); assert.equal(content(d).releaseState,"review-only");if(d===SOLVE_TIME_DRAFT)assert.deepEqual(content(d).clips,{});
   assert.equal(d.questions.filter(q=>q.round==="core").length,5); assert.equal(d.questions.filter(q=>q.round==="practice").length,5);
   const broken=asStudio(d);broken.blocks[1].content.questions=d.questions.slice(0,-1);assert.equal(isReviewedStudioLesson(broken),false);
  }
@@ -60,4 +60,17 @@ test("full script manifest includes synchronized names, options, retry cues and 
 test("Misi Berjaya cannot activate before core questions complete",()=>{
  const s={stop:4,furthest:4,done:false};assert.equal(advanceReviewedStop(s),s);
  assert.equal(advanceReviewedStop(s,{coreSolved:true}).done,true);
+});
+test("calendar draft includes all verified Base44 Leda assets, reusing exact text only",()=>{
+ const {scripts,clips}=content(KALENDAR_DRAFT);
+ assert.deepEqual(Object.keys(clips).sort(),Object.keys(scripts).sort());
+ assert.equal(Object.keys(clips).length,141);
+ assert.equal(new Set(Object.values(clips)).size,99);
+ const captions=new Map();
+ for(const [key,clip] of Object.entries(clips)){
+  assert.match(clip,/^https:\/\/media\.base44\.com\/files\/public\//);
+  assert.equal(captions.get(clip)??scripts[key],scripts[key]);
+  captions.set(clip,scripts[key]);
+ }
+ KALENDAR_DRAFT.questions.forEach((q,i)=>assert.equal(spokenChoicePlan(clips,"soalan-"+i,q.options).length,4));
 });
