@@ -174,5 +174,53 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f6f869a0474741a20bebdb87e6c478b2_speech_61f9cc08.audio",
     "model": "gemini_2_5_flash_tts",
     "voice": "Leda"
+  },
+  "soalan-6": {
+    "input": "Tiang mana paling rendah? Sentuh satu jawapan.\n\nTiang C.\n\nTiang A.\n\nTiang B.",
+    "parts": [
+      {
+        "slot": "soalan-6-stem",
+        "text": "Tiang mana paling rendah? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-6-pilihan-0",
+        "text": "Tiang C."
+      },
+      {
+        "slot": "soalan-6-pilihan-1",
+        "text": "Tiang A."
+      },
+      {
+        "slot": "soalan-6-pilihan-2",
+        "text": "Tiang B."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8e7d46a4fb8d437bb7988fec76a5507e_speech_9ee7b6bb.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "soalan-8": {
+    "input": "Pintu mana lebih jauh dari bangku? Sentuh satu jawapan.\n\nPintu A.\n\nSama jauh.\n\nPintu B.",
+    "parts": [
+      {
+        "slot": "soalan-8-stem",
+        "text": "Pintu mana lebih jauh dari bangku? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-8-pilihan-0",
+        "text": "Pintu A."
+      },
+      {
+        "slot": "soalan-8-pilihan-1",
+        "text": "Sama jauh."
+      },
+      {
+        "slot": "soalan-8-pilihan-2",
+        "text": "Pintu B."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e42a4e22987571cb44dd01362c9ef547_speech_b9260617.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
   }
 }
