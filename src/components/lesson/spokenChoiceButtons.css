@@ -1,4 +1,8 @@
-/* Same neutral cue for every spoken option: never mark a correct answer. */
+/* Neutral focus for diagrams and each spoken option, not a correctness signal. */
+[data-suku-object-speaking="true"] {
+  outline: 2px solid #a16207;
+  outline-offset: 3px;
+}
 [data-suku-option-speaking="true"] {
   outline: 2px solid #a16207;
   outline-offset: 2px;
