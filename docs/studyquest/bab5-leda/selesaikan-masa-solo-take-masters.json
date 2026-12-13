@@ -583,5 +583,70 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/72835de45d892eb1642b1446d96056e4_speech_329367e5.audio",
     "model": "gemini_2_5_flash_tts",
     "voice": "Leda"
+  },
+  "cuba-soalan-7": {
+    "prefix": "cuba-soalan-7",
+    "parts": [
+      {
+        "slot": "cuba-soalan-7",
+        "text": "Cuba lagi. Gerak satu petak dari Jumaat."
+      }
+    ],
+    "input": "Cuba lagi. Gerak satu petak dari Jumaat.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1ee18d4fd02a2e79cb3283ba98d562b6_speech_7ad7c8b6.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "cuba-soalan-8": {
+    "prefix": "cuba-soalan-8",
+    "parts": [
+      {
+        "slot": "cuba-soalan-8",
+        "text": "Cuba lagi. Ingat bulan sebelum Januari dalam tahun baharu."
+      }
+    ],
+    "input": "Cuba lagi. Ingat bulan sebelum Januari dalam tahun baharu.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0ff54d7ac248e775abba2b6745f1ded7_speech_073d371c.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "betul-9": {
+    "prefix": "betul-9",
+    "parts": [
+      {
+        "slot": "betul-9",
+        "text": "Betul! Baris Tutup menunjukkan pukul lima petang. Tekan Selesai Bonus."
+      }
+    ],
+    "input": "Betul! Baris Tutup menunjukkan pukul lima petang. Tekan Selesai Bonus.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d67cb1d5809d9e92c3d9324aa509b536_speech_66d0aa1d.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "cuba-soalan-9": {
+    "prefix": "cuba-soalan-9",
+    "parts": [
+      {
+        "slot": "cuba-soalan-9",
+        "text": "Cuba lagi. Cari baris Tutup."
+      }
+    ],
+    "input": "Cuba lagi. Cari baris Tutup.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/de412e384117c116026f6fdb73ef653c_speech_4a5dd35d.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "betul-8": {
+    "prefix": "betul-8",
+    "parts": [
+      {
+        "slot": "betul-8",
+        "text": "Betul! Disember ialah bulan terakhir dalam setahun. Tekan Soalan seterusnya."
+      }
+    ],
+    "input": "Betul! Disember ialah bulan terakhir dalam setahun. Tekan Soalan seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6a85cae5d8b1864f1251e56e4254aebb_speech_0b661758.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
   }
 }
