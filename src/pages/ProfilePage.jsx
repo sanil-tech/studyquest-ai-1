@@ -273,9 +273,6 @@ export default function ProfilePage() {
 
         if (resPayload?.user) {
           setUser(resPayload.user);
-          const cachedChildren = JSON.parse(localStorage.getItem("cached_children") || "{}");
-          cachedChildren[childId] = { ...cachedChildren[childId], ...resPayload.user };
-          localStorage.setItem("cached_children", JSON.stringify(cachedChildren));
         }
       } else {
         await base44.auth.updateMe({

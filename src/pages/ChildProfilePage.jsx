@@ -3,6 +3,7 @@ import StudentPortrait from "@/components/avatar/StudentPortrait";
 // src/pages/ChildProfilePage.jsx
 import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
+import { fetchGuardianChildProfile, saveGuardianChildProfile } from "@/lib/guardianChildProfile.mjs";
 import { prepareStudentNameVoice } from "@/lib/studentNameVoice";
 import { Link, useLocation, useParams, useNavigate } from "react-router-dom";
 import {
@@ -73,7 +74,7 @@ export default function ChildProfilePage() {
     });
   };
 
-  const loadChildData = async () => {
+  const loadChildData = async (isCurrent) => {
     try {
       setLoading(true);
 
@@ -89,43 +90,9 @@ export default function ChildProfilePage() {
         return;
       }
 
-      let fetchedUser = null;
-      fetchedUser = await base44.entities.User.get(targetId).catch(() => null);
-
-      if (!fetchedUser) {
-        const matches = await base44.entities.User.filter({ student_id: targetId }).catch(() => []);
-        if (matches && matches.length > 0) {
-          fetchedUser = matches[0];
-        }
-      }
-
-      if (!fetchedUser) {
-        try {
-          const res = await base44.functions.invoke("fetchParentChildren");
-          const children = res?.data?.children || [];
-          fetchedUser = children.find((c) => c.id === targetId || c.student_id === targetId);
-        } catch (e) {
-          console.warn("Edge function child fetch fallback skipped:", e);
-        }
-      }
-
-      if (!fetchedUser) {
-        try {
-          const cachedMap = JSON.parse(localStorage.getItem("cached_children") || "{}");
-          fetchedUser = cachedMap[targetId] || null;
-        } catch {}
-      }
-
-      if (!fetchedUser) {
-        toast({
-          title: "Profil Tidak Ditemui",
-          description: "Data murid tidak dapat dimuat turun dari pangkalan data.",
-          variant: "destructive"
-        });
-        return;
-      }
-
-      const confirmedPkId = fetchedUser.id || targetId;
+      const fetchedUser = await fetchGuardianChildProfile(base44, targetId);
+      if (!isCurrent()) return;
+      const confirmedPkId = fetchedUser.id;
       setActiveChildId(confirmedPkId);
       setChildUser(fetchedUser);
       syncFormDataFromUser(fetchedUser);
@@ -136,19 +103,26 @@ export default function ChildProfilePage() {
         base44.entities.QuizAttempt.filter({ student_id: confirmedPkId }).catch(() => []),
       ]);
 
+      if (!isCurrent()) return;
       setProgress(progs?.[0] || { level: 1, total_xp: 0 });
       setWallet(wallets?.[0] || { balance: 0 });
       setTotalQuizzes(attempts?.length || 0);
     } catch (err) {
-      console.error("Error loading child profile:", err);
-      toast({ title: "Ralat Sistem", description: "Gagal memuat turun profil murid.", variant: "destructive" });
+      if (isCurrent()) toast({ title: "Profil Tidak Dapat Dimuatkan", description: "Gagal memuatkan profil daripada pelayan. Cuba muat semula halaman.", variant: "destructive" });
     } finally {
-      setLoading(false);
+      if (isCurrent()) setLoading(false);
     }
   };
 
   useEffect(() => {
-    loadChildData();
+    let active = true;
+    // Older versions kept a full profile in browser storage. Do not use that copy.
+    try { localStorage.removeItem("cached_children"); } catch {}
+    setChildUser(null);
+    setActiveChildId(null);
+    setEditing(false);
+    loadChildData(() => active);
+    return () => { active = false; };
   }, [routeChildId]);
 
   useEffect(() => {
@@ -172,12 +146,10 @@ export default function ChildProfilePage() {
     setSaving(true);
     try {
       const resolvedGrade = formData.school_year || formData.education_level || "";
-      const response = await base44.functions.invoke("updateChildProfile", {
-        child_id: targetId,
-        nickname: formData.nickname,
-        full_name: formData.full_name,
-        education_level: resolvedGrade,
-        school_year: resolvedGrade,
+      const saved = await saveGuardianChildProfile(base44, targetId, {
+        ...(formData.nickname.trim() ? { nickname: formData.nickname } : {}),
+        ...(formData.full_name.trim() ? { full_name: formData.full_name } : {}),
+        ...(resolvedGrade ? { education_level: resolvedGrade, school_year: resolvedGrade } : {}),
         school_name: formData.school_name,
         gender: formData.gender,
         date_of_birth: formData.date_of_birth,
@@ -186,21 +158,9 @@ export default function ChildProfilePage() {
         class_name: formData.class_name || "",
         country: formData.country || "Malaysia",
       });
-
-      const resPayload = response?.data || response;
-      if (resPayload?.success !== true || resPayload?.user?.id !== targetId) {
-        throw new Error(resPayload?.error || "Gagal mengemaskini profil anak.");
-      }
-
-      if (resPayload?.user) {
-        void prepareStudentNameVoice(targetId);
-        setChildUser(resPayload.user);
-        syncFormDataFromUser(resPayload.user);
-        const cachedChildren = JSON.parse(localStorage.getItem("cached_children") || "{}");
-        cachedChildren[targetId] = { ...cachedChildren[targetId], ...resPayload.user };
-        localStorage.setItem("cached_children", JSON.stringify(cachedChildren));
-      }
-
+      setChildUser(prev => prev?.id === targetId ? saved : prev);
+      syncFormDataFromUser(saved);
+      if (saved.nickname !== childUser?.nickname) void prepareStudentNameVoice(targetId);
       setEditing(false);
       toast({ title: "Profil Disimpan!", description: "Maklumat anak telah dikemas kini di pangkalan data." });
     } catch (err) {
@@ -272,11 +232,8 @@ export default function ChildProfilePage() {
     setUploading(true);
     try {
       const targetId = activeChildId || childUser?.id;
-      await base44.functions.invoke("updateChildProfile", {
-        child_id: targetId,
-        selected_creature: creatureId,
-      });
-      setChildUser((prev) => ({ ...prev, selected_creature: creatureId }));
+      const saved = await saveGuardianChildProfile(base44, targetId, { selected_creature: creatureId });
+      setChildUser(prev => prev?.id === targetId ? { ...prev, ...saved } : prev);
       toast({ title: "Makhluk Teman Ditukar!", description: "Teman belajar anak berjaya dikemas kini." });
     } catch {
       toast({ title: "Gagal", description: "Tidak dapat menukar teman belajar.", variant: "destructive" });

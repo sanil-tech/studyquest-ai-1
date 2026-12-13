@@ -1,3 +1,5 @@
+import { childProfileUpdateResult } from '../../shared/childProfileSettings.mjs';
+import { extractChildToken } from '../../shared/authGuard.ts';
 import { latestParentActivity } from '../../shared/latestParentActivity.mjs';
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.31';
 
@@ -23,6 +25,38 @@ Deno.serve(async (req) => {
       return Response.json(
         { success: false, error: 'Akses dinafikan - Sesi log masuk ibu bapa tidak ditemui.' },
         { status: 401, headers: resHeaders }
+      );
+    }
+
+    const body = await req.json().catch(() => ({}));
+    if (Object.hasOwn(body ?? {}, "profile_child_id")) {
+      const headers = { ...resHeaders, "Cache-Control": "private, no-store" };
+      const requested = typeof body.profile_child_id === "string" ? body.profile_child_id.trim() : "";
+      const deny = () => Response.json(
+        { success: false, error: "Profil tidak dapat dimuatkan. Pastikan akaun anak masih dipautkan kepada penjaga." },
+        { status: 403, headers }
+      );
+      if (!requested || String(authUser.app_role || authUser.role || "").toLowerCase() !== "parent") return deny();
+      if (extractChildToken(req, body)) return deny();
+
+      const child = await db.entities.User.get(requested).catch(() => null)
+        || (await db.entities.User.filter({ student_id: requested }).catch(() => []))[0];
+      if (!child?.id) return deny();
+      const [parent, relationships, approvedLinks] = await Promise.all([
+        db.entities.User.get(authUser.id).catch(() => authUser),
+        db.entities.ParentChildRelationship.filter({
+          parent_id: authUser.id, child_id: child.id, status: "active"
+        }).catch(() => []),
+        db.entities.LinkRequest.filter({
+          parent_id: authUser.id, student_id: child.id, status: "approved"
+        }).catch(() => [])
+      ]);
+      const linkedIds = Array.isArray(parent?.linked_student_ids) ? parent.linked_student_ids : [];
+      if (!linkedIds.includes(child.id) && child.linked_parent_id !== authUser.id &&
+          !relationships.length && !approvedLinks.length) return deny();
+      return Response.json(
+        { success: true, profile: childProfileUpdateResult(child, true) },
+        { headers }
       );
     }
 
