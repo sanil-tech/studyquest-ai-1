@@ -17,7 +17,30 @@
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/65041c8c0736e6c048106cf0bd99f13c_speech_ad16b648.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "3919da85985fd0427d2fa516519ce8ca110264dba5ead57b59227f9bfcb41ac8",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/103efdb07473a80b9ba0e9c9288239d2_studyquest-kenali-jam-take-soalan-1-part-0.wav",
+          "start": 0,
+          "end": 3.98,
+          "pcm_sha256": "2f48bab9843fdab090cb967cef62d026d08ab860cb933943525df1ddc42db68f"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5673adc38a38dd2fcba6d7229691e2ef_studyquest-kenali-jam-take-soalan-1-part-1.wav",
+          "start": 3.98,
+          "end": 6,
+          "pcm_sha256": "28d83e5bf35e66e7654e2031c26d947a4ac8ebdc863a8b16cf8bc969f0afbbb7"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a479d05f16904721aff1077a54f75b01_studyquest-kenali-jam-take-soalan-1-part-2.wav",
+          "start": 6,
+          "end": 7.6,
+          "pcm_sha256": "1a59540803cc7bc7c2d47b3adea6f6ae5b3e033b4c17f1aaf6d5b7364c641cc3"
+        }
+      ]
+    }
   },
   "soalan-2": {
     "input": "Lihat bahagian berwarna. Berapa lama jarum minit bergerak? Pilih satu jawapan.\n\nSuku jam.\n\nTiga suku jam.\n\nSetengah jam.",
@@ -41,7 +64,36 @@
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a0f4d4bc20511e65e837befd9f51e8eb_speech_af6bc3e1.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "9edf20ee251c10c2b879396d9cb41c752c18253ce84774b1a1584be61b9f6a69",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f12bbe55fe703e8fc50e3c60bd699057_studyquest-kenali-jam-take-soalan-2-part-0.wav",
+          "start": 0,
+          "end": 5.78,
+          "pcm_sha256": "9f388c19dd082d5dfb65683b7285fec43d0d4ca08f90e88ec5dd6501fca09412"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/90dd5060cc7938bf70a134fe04eaec94_studyquest-kenali-jam-take-soalan-2-part-1.wav",
+          "start": 5.78,
+          "end": 7.57,
+          "pcm_sha256": "9e94d05573ab38f4e2e171d5944775cacb1010603fcaf33e00e6b299f4e0488c"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/596faf08149aaeb89ef7d6d3f71e53c3_studyquest-kenali-jam-take-soalan-2-part-2.wav",
+          "start": 7.57,
+          "end": 9.455,
+          "pcm_sha256": "0e3e2ad6dc49caca403c63893a9edd503d485dc4458886599d699e6a50c8a5aa"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/062c912839defe04d7d87b3742cf7006_studyquest-kenali-jam-take-soalan-2-part-3.wav",
+          "start": 9.455,
+          "end": 10.96,
+          "pcm_sha256": "b03e1eca77f6500138e493313644d3db17bfda48183e2b64bcda095adaf7b18c"
+        }
+      ]
+    }
   },
   "soalan-4": {
     "input": "Lihat bahagian berwarna. Berapa lama jarum minit bergerak? Pilih satu jawapan.\n\nSetengah jam.\n\nTiga suku jam.\n\nSuku jam.",
@@ -65,7 +117,36 @@
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9369286dec0e73b000ad4e2eb815ee22_speech_c8f0bf18.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "b173b164679ff6917722be448b9f16798c72305f5704d1e0d23887567f910c37",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/32714b75b55df6046d042496965c338e_studyquest-kenali-jam-take-soalan-4-part-0.wav",
+          "start": 0,
+          "end": 6.735,
+          "pcm_sha256": "6f96c8dcf768f26690eff01f57c5621b6859ed684a179a09d379f7fc4528baf4"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/11aa278d6931e336f8cb5c9684d01a55_studyquest-kenali-jam-take-soalan-4-part-1.wav",
+          "start": 6.735,
+          "end": 8.64,
+          "pcm_sha256": "29a0961c3a63a75d6ce36d3ec5a71649e22c59be3d4eef686e5256ff097d27e2"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8009b4adf2f254cd0fe88d6bcf9d8ab8_studyquest-kenali-jam-take-soalan-4-part-2.wav",
+          "start": 8.64,
+          "end": 10.695,
+          "pcm_sha256": "f6e4a5f84f75220b3fffc034caf3bb47510d94d0267fcdfe8945f4d992a0b133"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b67d3c33a4cadabced0af61611bbec0d_studyquest-kenali-jam-take-soalan-4-part-3.wav",
+          "start": 10.695,
+          "end": 12.28,
+          "pcm_sha256": "0af948c7df0ad5a01b4c8ff130f3067b13bdb0d5193faa827d12a7999037d023"
+        }
+      ]
+    }
   },
   "soalan-6": {
     "input": "Berapa bahagian dilalui dalam setengah jam? Pilih satu jawapan.\n\nTiga bahagian.\n\nSatu bahagian.\n\nDua bahagian.",
@@ -89,7 +170,36 @@
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b873c86cf1472cf165ee3cf49c499d5f_speech_03dceeb5.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "af187aa9def466f9d12a92e0a1ec92639d50d102fb6a73a449c6f431a3cc5b9a",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/64f2fcae87129770afa01a5bf9c3b32c_studyquest-kenali-jam-take-soalan-6-part-0.wav",
+          "start": 0,
+          "end": 4.795,
+          "pcm_sha256": "fb957865338d7a37802c1e1b287645cf9246b1580fbbfc7fa0304b56596d0563"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/da0ea851e8f7d12cf520b7084d071338_studyquest-kenali-jam-take-soalan-6-part-1.wav",
+          "start": 4.795,
+          "end": 6.33,
+          "pcm_sha256": "1909f155610775e8fa362def8d1055499ce0ef7f7ad1d4663edcd959097eb526"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/12bf510a0f73771d722bdfc2194ceb27_studyquest-kenali-jam-take-soalan-6-part-2.wav",
+          "start": 6.33,
+          "end": 8.015,
+          "pcm_sha256": "d82d0b57a75702fff3fa93bb80b2b1403a4640e8a253e218aae2c2cf6cf68945"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d1710b3e636bee9d6b170b89ab3f9a13_studyquest-kenali-jam-take-soalan-6-part-3.wav",
+          "start": 8.015,
+          "end": 9.56,
+          "pcm_sha256": "89fadcabde3687f493974276f2f835bc29c3a91f4bdf3a90613c823fcc0128f2"
+        }
+      ]
+    }
   },
   "soalan-0": {
     "input": "Yang manakah jarum jam? Pilih satu jawapan.\n\nJarum panjang.\n\nJarum pendek.",
@@ -109,7 +219,30 @@
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1785bf2346dcfa4e0e9848a4e275b4de_speech_6da5a726.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "d14d335a1fa8d978b6ba6016642bdb257c8a2ad832acaea08a2974af90e8cf1e",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3cea91f5879ac35aad0e74c85419a71d_studyquest-kenali-jam-take-soalan-0-part-0.wav",
+          "start": 0,
+          "end": 3.99,
+          "pcm_sha256": "9ad80cba69d54496330657086c653ba2dfff890caa86dc658dbc3d9ba72acda7"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d5b2d810c565543f4769826222d7422e_studyquest-kenali-jam-take-soalan-0-part-1.wav",
+          "start": 3.99,
+          "end": 6.12,
+          "pcm_sha256": "2cb1091af9ed6527c15bdd8c29070493cd24aa5c4f75bf60bd31a4e69c315b20"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/618eaf0adaafba6b4e9a7760bbd854f8_studyquest-kenali-jam-take-soalan-0-part-2.wav",
+          "start": 6.12,
+          "end": 7.72,
+          "pcm_sha256": "16a9dee0ea9e0d8fcbe44572b8f373757f9118dc5bdd1c196b28a410d373ec99"
+        }
+      ]
+    }
   },
   "soalan-3": {
     "input": "Lihat bahagian berwarna. Berapa lama jarum minit bergerak? Pilih satu jawapan.\n\nSuku jam.\n\nSetengah jam.\n\nTiga suku jam.",
@@ -133,7 +266,36 @@
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8a1cd5dab6f9055b5fb6e354ea6546e5_speech_6c373082.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "6d2f22d403f97da337c2062a612f32b83cb7124f18f431450020f4e8d70873a2",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/49cf76a525ce9dba8acb4d9e5891d320_studyquest-kenali-jam-take-soalan-3-part-0.wav",
+          "start": 0,
+          "end": 6.395,
+          "pcm_sha256": "5b98fa596013abd50c4073a3819d04773ad933ab346edf2e59241b0baea3cb12"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1a22f19c7f04c3576f762aefe325406a_studyquest-kenali-jam-take-soalan-3-part-1.wav",
+          "start": 6.395,
+          "end": 7.725,
+          "pcm_sha256": "dec446e40846585d21f42e7eedbc0121aa6fae9ef84c29f6b5d74409f37f055d"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8e80406c241d3016a162cc97abeb35ad_studyquest-kenali-jam-take-soalan-3-part-2.wav",
+          "start": 7.725,
+          "end": 9.185,
+          "pcm_sha256": "54ce02a6a54f6d9f823edce36aa9db8a1c71236bdc4d575326526c7cd23711a7"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e48e38a09dcc40143e569019153e3626_studyquest-kenali-jam-take-soalan-3-part-3.wav",
+          "start": 9.185,
+          "end": 10.64,
+          "pcm_sha256": "e37639eaeab1743788b2c1cd2f901a0b5ac50f21ae6fa219aaf119864ec99120"
+        }
+      ]
+    }
   },
   "soalan-5": {
     "input": "Muka jam dibahagi kepada empat bahagian sama besar. Berapa bahagian dilalui dalam suku jam? Pilih satu jawapan.\n\nDua bahagian.\n\nSatu bahagian.\n\nTiga bahagian.",
@@ -157,7 +319,36 @@
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5f6aa906ec6f8e8b3c2199acbd3768bc_speech_3f786fb3.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "f56511b2747c148c5a0433b2fe1ea1798e1c3e3a9f832e9a0c096c05cc8203c4",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/bd1e028e5944cb2210b0145ace804e2d_studyquest-kenali-jam-take-soalan-5-part-0.wav",
+          "start": 0,
+          "end": 8.48,
+          "pcm_sha256": "e7e3b53c991551e2a4809c55174e5bce5336c81d57bdb3b77ec3c21ea1d7a20b"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/09dbaedecbb2f578714fa9e51d7abd02_studyquest-kenali-jam-take-soalan-5-part-1.wav",
+          "start": 8.48,
+          "end": 10.625,
+          "pcm_sha256": "db73012307948519dea094a823bdc144c99df01030ddfa19c5365c1874e4d853"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8a98ff3e39ef654467b74d70798e817d_studyquest-kenali-jam-take-soalan-5-part-2.wav",
+          "start": 10.625,
+          "end": 13.32,
+          "pcm_sha256": "8d14cb0bdc72bd0d9c469dd1451624248420058a1b459861400ae5ea178e4c49"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/bb020a8da6e5050666a2d95da811cde7_studyquest-kenali-jam-take-soalan-5-part-3.wav",
+          "start": 13.32,
+          "end": 15.32,
+          "pcm_sha256": "dc5a0d0f85272fee09a43b21d4b056bd3d4b9fe092d0724dc62973c5a8eb22df"
+        }
+      ]
+    }
   },
   "soalan-7": {
     "input": "Berapa bahagian dilalui dalam tiga suku jam? Pilih satu jawapan.\n\nTiga bahagian.\n\nSatu bahagian.\n\nDua bahagian.",
@@ -181,7 +372,36 @@
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/03c8e97df987cfdcdf81849097222b30_speech_7bf648a5.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "867e0022481257b95881464d436ff0d6140655707974a5bfe05a98f9c912ef39",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/769a5246a2b5ce7f789b14a386774927_studyquest-kenali-jam-take-soalan-7-part-0.wav",
+          "start": 0,
+          "end": 5.24,
+          "pcm_sha256": "33a0b1a70c88426a768dd9adaa9faa77120a80799f145cf188baea39363c7cd8"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/62fe344f417311c88a44a0509addd245_studyquest-kenali-jam-take-soalan-7-part-1.wav",
+          "start": 5.24,
+          "end": 6.675,
+          "pcm_sha256": "feb1fd288560656cd91903d647862853266a2e374ea850a0cb3aea3dc819c794"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d40ae0b386624074c0fd0170ee6f81c2_studyquest-kenali-jam-take-soalan-7-part-2.wav",
+          "start": 6.675,
+          "end": 8.2,
+          "pcm_sha256": "ba2b5a62787ef535ea7395b0aa185e87af8c767860c09e0171c45eddc980e01f"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7e96756f46921630562742c7bf037add_studyquest-kenali-jam-take-soalan-7-part-3.wav",
+          "start": 8.2,
+          "end": 9.56,
+          "pcm_sha256": "5bc5f09d9e5ba4ed534490cc592143149c28316355887d79851282c1b0976ae4"
+        }
+      ]
+    }
   },
   "soalan-8": {
     "input": "Dari nombor dua belas, jarum minit bergerak mengikut arah jam. Di manakah jarum berhenti selepas suku jam? Pilih satu jawapan.\n\nNombor enam.\n\nNombor sembilan.\n\nNombor tiga.",
@@ -205,7 +425,36 @@
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3941cc7f92c2dd4089d09ed4c71e579b_speech_3a3406aa.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "809d52be49598e41edaa894b870a76785a7a3e68d9996c4cf044398625b1fffa",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/da137554540fa5632b3151dbd695b77b_studyquest-kenali-jam-take-soalan-8-part-0.wav",
+          "start": 0,
+          "end": 8.665,
+          "pcm_sha256": "2509dfe7a559f3d7c530c3488acb3c4baf2d7137038a472fee6fb137337008a6"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/afb3c4c8084626e141e22070f2ec4096_studyquest-kenali-jam-take-soalan-8-part-1.wav",
+          "start": 8.665,
+          "end": 9.995,
+          "pcm_sha256": "a2bff41da1c8224c3c2a63c7681eccdcbb80b6588993f65daacd7d857428ea05"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7bd07e23f127d232bfb09bcc8d05fda8_studyquest-kenali-jam-take-soalan-8-part-2.wav",
+          "start": 9.995,
+          "end": 11.455,
+          "pcm_sha256": "96426f57a820c541c18afebd9e49562b7edd6eb2e0ce255a51c99f8930adcdfc"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/aea2bd5c2e41ddbea784555d58b34f19_studyquest-kenali-jam-take-soalan-8-part-3.wav",
+          "start": 11.455,
+          "end": 12.68,
+          "pcm_sha256": "f1123fc818eab09f51d25fa46bd518d0847dbe8e3f4f1e1b2238f2b5e17bf19d"
+        }
+      ]
+    }
   },
   "soalan-9": {
     "input": "Jarum minit bergerak setengah jam. Kemudian jarum bergerak satu suku jam lagi. Berapa lama semuanya? Pilih satu jawapan.\n\nSuku jam.\n\nTiga suku jam.\n\nSetengah jam.",
@@ -229,7 +478,36 @@
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1d5c3651ed98bd8276ef4c1e0d908207_speech_1a36eb30.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "0bd7563845b6600814a6b9f431cc082516d44f5379c530cb313cddbd721cd78d",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/58175a747128eef262cc9cb9f4fe5ede_studyquest-kenali-jam-take-soalan-9-part-0.wav",
+          "start": 0,
+          "end": 9.335,
+          "pcm_sha256": "7a5104ba78311de379f827d2ff46a13c221c2dc2580d391e71807ee19507beba"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f92b6f0b5ccc43fd518d19549b938d39_studyquest-kenali-jam-take-soalan-9-part-1.wav",
+          "start": 9.335,
+          "end": 10.98,
+          "pcm_sha256": "d2e0dbf303e5c0d986de4ea96b46dce3af498f502bcf7357d77aaa67431c7b86"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/bd0df2b862a6e945d37ccb142df9aef6_studyquest-kenali-jam-take-soalan-9-part-2.wav",
+          "start": 10.98,
+          "end": 12.85,
+          "pcm_sha256": "73466743e5c17ce237290f5d5d32a4c027023cba832b0d512132c0091a6c6edb"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d1b3dc6857638b8af55a35f5023fbb89_studyquest-kenali-jam-take-soalan-9-part-3.wav",
+          "start": 12.85,
+          "end": 14.2,
+          "pcm_sha256": "432b6e3531e9cd1841672de9763a436ffa9f49e5c26bde2e023c880006009730"
+        }
+      ]
+    }
   },
   "cuba-0": {
     "input": "Jom cuba! Yang mana satu jarum jam?\n\nJarum pendek.\n\nJarum panjang.",
@@ -249,7 +527,30 @@
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5cc4dc34e1a284cff815c3207a49e26d_speech_9895bd8c.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "670bbd3aa3d686bc77ca020ad63e7e61f143e3e06caf8a103723d0843a91aac9",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7b8f6c6115c0fb0f0f65e6a464dedafb_studyquest-kenali-jam-take-cuba-0-part-0.wav",
+          "start": 0,
+          "end": 3.725,
+          "pcm_sha256": "e217917a6e7b152bd65b88eef38955deee692bb64c63f4c473dee051d328c759"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/79897ad37d5e30bb38e39ae2fff8862b_studyquest-kenali-jam-take-cuba-0-part-1.wav",
+          "start": 3.725,
+          "end": 5.77,
+          "pcm_sha256": "824d1760f75f5683eee2698ac68dd4ce3f7b71f300f04a5f9d0a8d9b0e412b9f"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ebeca976c4551bcdadcd30ac8eab1670_studyquest-kenali-jam-take-cuba-0-part-2.wav",
+          "start": 5.77,
+          "end": 7.48,
+          "pcm_sha256": "43cb4c122c5b5e533571eadc9fddd3039947e0f9a35cc8d86867177ee2bf397c"
+        }
+      ]
+    }
   },
   "cuba-1": {
     "input": "Sekarang, yang mana satu jarum minit?\n\nJarum pendek.\n\nJarum panjang.",
@@ -269,6 +570,29 @@
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/06037d066166f81ac3c843dc88468a78_speech_5d85ea8d.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "4eed4a3767b5fdbcb7df20ac4e69b860327fca863c5c2be3015bc63c4a3e09ba",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3700ff46566b80b595ce809f4ea0d609_studyquest-kenali-jam-take-cuba-1-part-0.wav",
+          "start": 0,
+          "end": 2.87,
+          "pcm_sha256": "077ccdad1d0c44e0637c7fcf9c8e4acdc842a55305263bdb935fb78fd5d3be16"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e984b9008905eb3d12521764ca104736_studyquest-kenali-jam-take-cuba-1-part-1.wav",
+          "start": 2.87,
+          "end": 4.76,
+          "pcm_sha256": "16c55c55fc00b251b6bb91845666119021ce8111212e6ddb8f59bd8bc5306adb"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/05bf923ca0aeac5146bd2571c26bad92_studyquest-kenali-jam-take-cuba-1-part-2.wav",
+          "start": 4.76,
+          "end": 6.36,
+          "pcm_sha256": "320b1045f14304ea37f52dc431f4ed2d743cdfaea85afb0b891708c79a7cc6e8"
+        }
+      ]
+    }
   }
 }
