@@ -1,0 +1,18 @@
+.sq-sukatan [data-suku-diagram-spoken=true]{outline:2px solid #a16207;outline-offset:2px}
+.sq-sukatan-hit{cursor:pointer;touch-action:manipulation}
+.sq-sukatan-hit-area{fill:transparent;stroke:transparent}
+.sq-sukatan-hit:focus-visible .sq-sukatan-hit-area{stroke:#92400e;stroke-width:3}
+.sq-sukatan-pivot{transform-origin:170px 68px}
+@media(prefers-reduced-motion:no-preference){
+.sq-sukatan-shift{transition:transform 1050ms cubic-bezier(.22,.66,.25,1)}
+.sq-sukatan-pivot,.sq-sukatan-water{transition:transform 850ms ease,y 850ms ease,height 850ms ease}
+.sq-sukatan [data-suku-focus=true]{animation:sq-see .85s ease-out 1}
+}
+@keyframes sq-see{50%{filter:drop-shadow(0 0 4px #fbbf24)}}
+
+.sq-sukatan-named{filter:drop-shadow(0 0 3px #c18100)}
+
+@media(prefers-reduced-motion:no-preference){
+.sq-sukatan-distance-guide{stroke-dasharray:100;animation:sq-distance 1.6s ease-out both}
+}
+@keyframes sq-distance{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
