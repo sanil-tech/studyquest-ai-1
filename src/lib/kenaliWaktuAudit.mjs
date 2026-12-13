@@ -19,6 +19,10 @@ export const KW_AUDIT_CLIPS={
   "cerita-jawapan": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8a4fe42088aac01168365ecacd6af6d3_speech_36ce5b16.audio"
 };
 
+export const KW_ROUTINE_INTRO="Pilih satu waktu. Ceritakan apa yang kamu biasa buat.";
+export function kwRoutineNarration({period,introReady}){
+ return period?"rutin-"+period:introReady?"rutin-arahan":"cerita-jawapan";
+}
 export const KW_ROUTINE_QUESTIONS={
   "pagi": "Waktu pagi. Apa yang biasa kamu buat?",
   "tengah-hari": "Waktu tengah hari. Apa yang biasa kamu buat?",
@@ -26,6 +30,7 @@ export const KW_ROUTINE_QUESTIONS={
   "malam": "Waktu malam. Apa yang biasa kamu buat?"
 };
 export const KW_ROUTINE_CLIPS={
+  "rutin-arahan": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b27ebe328ee46ebc16bc7ea9e70beabf_speech_1dbc9864.audio",
   "rutin-pagi": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5f543f300dca500619d24f99d25ade67_speech_f6ea0e00.audio",
   "rutin-tengah-hari": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/38dfa82403c979a2f9e0535cabfd906d_speech_6de43fc8.audio",
   "rutin-petang": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a888c4745100d5cadd368e1833e558a2_speech_701f8e53.audio",

@@ -1,13 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {KENALI_WAKTU_DRAFT as d} from '../src/data/kssr/kenaliWaktuDraft.mjs';
-import {KW_REQUIRED_CLIPS,KW_MIDNIGHT_TEXT,KW_SHORT_CUBA,narratedCue,kwNarrationRate} from '../src/lib/kenaliWaktuAudit.mjs';
+import {KW_REQUIRED_CLIPS,KW_MIDNIGHT_TEXT,KW_SHORT_CUBA,KW_ROUTINE_INTRO,kwRoutineNarration,narratedCue,kwNarrationRate} from '../src/lib/kenaliWaktuAudit.mjs';
 import {TIME_PERIODS,TIME_DIAL_INTRO} from '../src/lib/kenaliWaktuDial.mjs';
 
 test('Penambahbaikan audit mempunyai ilustrasi, arahan dan semua klip dalam rekod versi',()=>{
  const media=d.story.sukuJourney;
  assert.deepEqual(Object.keys(media.clips).sort(),[...KW_REQUIRED_CLIPS].sort());
- assert.equal(KW_REQUIRED_CLIPS.length,47);
+ assert.equal(KW_REQUIRED_CLIPS.length,48);
  assert.ok(Object.values(media.clips).every(s=>s.startsWith('https://media.base44.com/files/public/')));
  assert.match(media.siangMalam[0],/siang/); assert.match(media.siangMalam[1],/malam/i);
  assert.ok(media.explore[3].includes(KW_MIDNIGHT_TEXT));
@@ -44,6 +44,16 @@ test('Perbandingan siang dan malam menggunakan gambar khas, berasingan daripada 
  assert.notEqual(pics[0].url,pics[1].url);
  assert.match(pics[0].alt,/Matahari/); assert.match(pics[1].alt,/Bulan dan bintang/);
  assert.ok(pics.every(p=>p.url.startsWith("https://media.base44.com/images/public/")));
+});
+
+test('Arahan rutin berbunyi selepas contoh jawapan dan sebelum pilihan murid',()=>{
+ const media=d.story.sukuJourney;
+ assert.equal(media.routineIntro,KW_ROUTINE_INTRO);
+ assert.equal(kwRoutineNarration({period:null,introReady:false}),"cerita-jawapan");
+ assert.equal(kwRoutineNarration({period:null,introReady:true}),"rutin-arahan");
+ assert.ok(media.clips["rutin-arahan"]);
+ assert.equal(kwRoutineNarration({period:"petang",introReady:true}),"rutin-petang");
+ assert.ok(kwNarrationRate("rutin-arahan")<1);
 });
 
 test('Soalan rutin ikut pilihan empat waktu dengan audio, tanpa menambah soalan bermarkah',()=>{
