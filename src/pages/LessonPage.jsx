@@ -43,7 +43,7 @@ import { TEN_LESSON_NAME, studioBlockContent } from "../../base44/shared/studioS
 import { isKenaliSifarStory } from "@/lib/kenaliSifarStory";
 import { getSampleKSSRLesson } from "@/services/generateKSSRContent";
 import { findCuratedMathYear1Lesson } from "@/data/kssr/matematikTahun1";
-import { studioMedia, STUDIO_VERIFIED_FORMAT } from "../../base44/shared/studioVerifiedContracts.mjs";
+import { studioMedia, STUDIO_VERIFIED_FORMAT, STUDIO_SUKATAN_TOPIC } from "../../base44/shared/studioVerifiedContracts.mjs";
 import AITutorPanel from "@/components/tutor/AITutorPanel";
 import { initializeTutorContext } from "@/services/aiTutorService";
 import { logTutorInteraction } from "@/services/database/tutorRepository";
@@ -82,6 +82,10 @@ export default function LessonPage() {
     const selected=params.get("lessonId")||params.get("lesson_id")||params.get("lesson_version_id")||params.get("versionId")||"";
     const mission=Object.hasOwn(ids,selected)?ids[selected]:null;
     return <Navigate replace to={mission?"/study/wang?misi="+mission:"/study/wang"}/>;
+  }
+  if(topicId===STUDIO_SUKATAN_TOPIC){
+    const exactLink=params.get("lessonId")||params.get("lesson_id")||params.get("lesson_version_id")||params.get("versionId");
+    if(!exactLink&&params.get("preview")!=="true")return <Navigate replace to={missionMapPath(subjectId,topicId)}/>;
   }
   const explicitlySelected=params.get("lessonId")||params.get("lesson_id")||params.get("lesson_version_id")||params.get("versionId")||params.get("devSample");
   if((topicId===NUMBER_PRODUCTION_TOPIC||topicId===ADD_SUB_TOPIC)&&!explicitlySelected){
@@ -237,6 +241,7 @@ function LessonPageContent() {
 
   // Curated KSSR Semakan Matematik Tahun 1 fallback when a Tahun 1 Math topic has no published DB version yet
   const curatedMathYear1Fallback = useMemo(() => {
+    if (topicId === STUDIO_SUKATAN_TOPIC) return null;
     const subjName = String(packageData?.curriculum_context?.subject_name || "").toLowerCase();
     const formLevel = String(packageData?.curriculum_context?.form_level || "").toLowerCase();
     const topicName = packageData?.curriculum_context?.topic_name || "";
@@ -250,7 +255,7 @@ function LessonPageContent() {
       subtopic: packageData?.lesson?.topic_name || "",
       spCode: packageData?.lesson?.sp_code || ""
     });
-  }, [packageData, subjectId]);
+  }, [packageData, subjectId, topicId]);
 
   // V2 detection: based on data structure (block_type names), NOT version string.
   const isV2Lesson = useMemo(() => {
