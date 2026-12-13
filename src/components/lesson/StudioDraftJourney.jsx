@@ -42,6 +42,8 @@ export default function StudioDraftJourney({lesson,onExit,onPreviewComplete,live
  const task=media.practice[taskIndex], stepSpec=task.steps[step];
  const taskDone=step>=task.steps.length;
  const flash=media.cards[memory];
+ const pictureReveal=media.kind==="ukur-panjang"&&Boolean(flash.visual);
+ const memoryAnswerId=React.useId();
  const cue=page==="bonus-intro"?"bonus-intro":page==="bonus-done"?"bonus-done":phase===5&&page==="core"?"closing":phase===0?"opening":phase===1?"teroka-"+example:phase===2?taskDone?"cuba-"+taskIndex+"-betul":taskWrong?(stepSpec?.hint?"cuba-"+taskIndex+"-"+step+"-cuba":"cuba-"+taskIndex+"-cuba"):"cuba-"+taskIndex+"-"+step:phase===3?"ingat-"+memory+(revealed?"-jawapan":"-teka"):answer===null?"soalan-"+qIndex+"-stem":right?"soalan-"+qIndex+"-betul":"soalan-"+qIndex+"-cuba";
  const [clipDone,setClipDone]=useState("");
  const [builtUnits,setBuiltUnits]=useState({});
@@ -162,8 +164,18 @@ export default function StudioDraftJourney({lesson,onExit,onPreviewComplete,live
  {stepSpec.options.map(o=><button type="button" key={o} className={WANG_BUTTON+" leading-snug"} onClick={()=>doTask(o)}><span aria-hidden="true">{sukatanIcon(o)}</span>{o}</button>)}</div>)}
  {taskWrong&&<p role="status">Cuba lagi. {stepSpec?.hint||task.hint}</p>}
  {taskDone&&action(task===latestTask?"Pergi ke Ingat":"Cuba seterusnya",nextTask)}</>:
- phase===3?<><h3 className={title}>Kad Ingat {memory+1} / {media.cards.length}</h3>{diagram(flash.visual,{hideFocus:!revealed})}
- <p className="font-bold">{flash.front}</p>{revealed?<p role="status">{flash.back}</p>:action("Sentuh kad untuk semak",()=>reveal(true))}
+ phase===3?<><h3 className={title}>Kad Ingat {memory+1} / {media.cards.length}</h3>
+ {pictureReveal?<><p className="font-bold">{flash.front}</p>
+  <div className="relative mx-auto w-full max-w-lg rounded-2xl">
+   {diagram(flash.visual,{hideFocus:!revealed})}
+   <button type="button" aria-label={revealed?"Sembunyikan jawapan":"Sentuh gambar untuk semak"}
+    aria-controls={memoryAnswerId} aria-expanded={revealed}
+    className="absolute inset-0 z-10 w-full cursor-pointer rounded-2xl border-2 border-[#08765A] bg-transparent focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-[#08765A]"
+    onClick={()=>reveal(value=>!value)}/>
+  </div>
+  {!revealed&&<p aria-hidden="true" className="text-sm font-semibold text-[#174D3E]">Sentuh gambar untuk semak</p>}
+  <p id={memoryAnswerId} role="status" hidden={!revealed}>{revealed?flash.back:""}</p></>:
+ <>{diagram(flash.visual,{hideFocus:!revealed})}<p className="font-bold">{flash.front}</p>{revealed?<p role="status">{flash.back}</p>:action("Sentuh kad untuk semak",()=>reveal(true))}</>}
  {revealed&&action(memory===media.cards.length-1?"Pergi ke Pengukuhan":"Kad seterusnya",()=>{if(memory===media.cards.length-1){go(4);return;}setMemory(x=>x+1);reveal(false);})}</>:
  <><h3 className={title}>{page==="bonus"?"Bonus":"Pengukuhan"} · Soalan {index+1} / 5</h3>
  <p className="font-bold">{q.stem}</p>{diagram(q.visual,{hideFocus:true})}
