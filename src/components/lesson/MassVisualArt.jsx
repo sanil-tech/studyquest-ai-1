@@ -1,14 +1,44 @@
 import React from "react";
 
-// Purpose-drawn orthographic classroom art; counterweights and portion sizes stay exact.
+const PROP_SHEET = "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/a507134424dc5768be67fba76458c38e_studyquest-kenali-jisim-prop-3d.webp";
+// Exact viewboxes crop the texture atlas in the browser without resampling the parts separately.
+const PROP_RECTS = [
+ [43,70,244,228],[364,76,234,218],[677,61,215,237],[1006,36,182,268],
+ [49,408,227,163],[340,395,262,174],[654,371,260,227],[972,336,250,284],
+ [46,672,223,224],[359,671,224,225],[671,671,224,225],[973,650,243,256],
+ [35,962,244,259],[327,1051,286,90],[655,988,262,215],[945,950,305,292]
+];
+const PROP_STYLE = {
+ betik:[0,49,27], mangga:[1,38,26], jambu:[2,37,29], pir:[3,35,32],
+ batu:[4,24,18], span:[5,52,29], buku:[6,42,25], patung:[7,37,32]
+};
+function Prop3D({index,cx,bottom,maxWidth,maxHeight,onError}) {
+ const crop=PROP_RECTS[index];
+ const factor=Math.min(maxWidth/crop[2],maxHeight/crop[3]);
+ const w=crop[2]*factor,h=crop[3]*factor;
+ return <svg x={cx-w/2} y={bottom-h} width={w} height={h} viewBox={crop.join(" ")}
+  preserveAspectRatio="none" overflow="hidden" aria-hidden="true" data-mass-prop-3d={index}>
+  <image href={PROP_SHEET} width="1254" height="1254" onError={onError}/>
+ </svg>;
+}
+
+// Renderer geometry stays deterministic; 3D art never drives the answers.
+
 export function MassObject({label,x=0,y=0,scale=1}) {
  const n=label.toLowerCase();
+ const [spriteBroken,setSpriteBroken]=React.useState(false);
  const id=React.useId().replace(/[^a-zA-Z0-9_-]/g,"")+"mass";
  const tone=/merah/.test(n)?["#ef9a7e","#c84943","#91342d"]:/hijau/.test(n)?["#b3d38d","#509365","#2f664a"]:/biru/.test(n)?["#a6cbea","#4687b6","#2c577e"]:["#f3d3a2","#d69d64","#8f5935"];
  const kind=/betik/.test(n)?"betik":/mangga/.test(n)?"mangga":/kotak/.test(n)?"kotak":/beg/.test(n)?"beg":/batu/.test(n)?"batu":/span/.test(n)?"span":/pir/.test(n)?"pir":/jambu/.test(n)?"jambu":/buku/.test(n)?"buku":/patung/.test(n)?"patung":"other";
  const fills={betik:["#ffcf78","#f28a40","#bb4927"],mangga:["#ffe99b","#f9b748","#d47827"],pir:["#f2e98c","#b9cb64","#658739"],jambu:["#cde8a1","#84ac5f","#547744"],batu:["#c5cbd0","#929da8","#586675"],span:["#ffe58a","#efbd4c","#c28930"],buku:["#9dc8e3","#4e8cad","#2b516d"],patung:["#f4cf9b","#c89461","#896142"]}[kind]||tone;
  const fill="url(#"+id+")";
  const size=kind==="beg"&&/kecil/.test(n) ? .73 : 1;
+ const render=PROP_STYLE[kind]||(kind==="kotak"?[/hijau/.test(n)?9:/biru/.test(n)?10:8,38,31]:
+  kind==="beg"?[/merah|besar|beg a$/.test(n)?12:11,39*size,35*size]:null);
+ if(render&&!spriteBroken)return <g transform={"translate("+x+" "+y+") scale("+scale+")"} aria-hidden="true" data-mass-object={kind}>
+  <ellipse cy="11" rx={render[1]*.39} ry="2.5" fill="#443428" opacity=".14"/>
+  <Prop3D index={render[0]} cx={0} bottom={11} maxWidth={render[1]} maxHeight={render[2]} onError={()=>setSpriteBroken(true)}/>
+ </g>;
  return <g transform={"translate("+x+" "+y+") scale("+scale+")"} aria-hidden="true" data-mass-object={kind}>
   <defs><linearGradient id={id} x1="12%" x2="86%" y1="8%" y2="95%"><stop stopColor={fills[0]}/><stop offset=".58" stopColor={fills[1]}/><stop offset="1" stopColor={fills[2]}/></linearGradient></defs>
   <g transform={"scale("+size+")"}>
@@ -96,12 +126,13 @@ export function MassLift({spec,demoLift,hideFocus}){
  </div>;
 }
 export function MassEquipment({labels,options=[],onPick,spokenChoice}){
+ const [spriteBroken,setSpriteBroken]=React.useState(false);
  return <div className="grid grid-cols-3 gap-2" aria-label="Alat di atas meja">{labels.map(s=>{
  const mark=spokenChoice===s;
  const can=onPick&&options.includes(s);
  const body=<><svg aria-hidden="true" viewBox="0 0 98 62" className="mx-auto h-14 w-full max-w-24">
   <ellipse cx="49" cy="53" rx="33" ry="3" fill="#325b61" opacity=".13"/>
-  {/penimbang/i.test(s)?<><path d="M49 18L38 52h22Z" fill="#6ea996" stroke="#2d675f" strokeWidth="2"/><path d="M22 20h54" stroke="#397b75" strokeWidth="5" strokeLinecap="round"/><circle cx="49" cy="20" r="4" fill="#f6c778"/><path d="M22 22L8 36h28Zm54 0L62 36h28Z" fill="none" stroke="#6d8186" strokeWidth="1.5"/><path d="M8 36h28q-5 10-14 10T8 36Zm54 0h28q-5 10-14 10t-14-10Z" fill="#b5d3d9" stroke="#6d8186"/></>:
+  {!spriteBroken?<Prop3D index={/penimbang/i.test(s)?15:/pembaris/i.test(s)?13:14} cx={49} bottom={54} maxWidth={/pembaris/i.test(s)?76:61} maxHeight={50} onError={()=>setSpriteBroken(true)}/>: /penimbang/i.test(s)?<><path d="M49 18L38 52h22Z" fill="#6ea996" stroke="#2d675f" strokeWidth="2"/><path d="M22 20h54" stroke="#397b75" strokeWidth="5" strokeLinecap="round"/><circle cx="49" cy="20" r="4" fill="#f6c778"/><path d="M22 22L8 36h28Zm54 0L62 36h28Z" fill="none" stroke="#6d8186" strokeWidth="1.5"/><path d="M8 36h28q-5 10-14 10T8 36Zm54 0h28q-5 10-14 10t-14-10Z" fill="#b5d3d9" stroke="#6d8186"/></>:
   /pembaris/i.test(s)?<g transform="rotate(-15 49 34)"><rect x="11" y="25" width="76" height="17" rx="3" fill="#f3c374" stroke="#926427" strokeWidth="1.7"/>{[19,27,35,43,51,59,67,75].map((p,i)=><path key={p} d={"M"+p+" 26v"+(i%2?5:9)} stroke="#765423" strokeWidth="1.2"/>)}</g>:
   <><path d="M62 18h8q12 1 9 12-2 10-15 10" fill="none" stroke="#2784a5" strokeWidth="4"/><path d="M24 15h43l-5 32q-14 9-33 0Z" fill="#9ad3ec" stroke="#287fa2" strokeWidth="2"/><ellipse cx="45.5" cy="15" rx="21.5" ry="5" fill="#e7f7ff" stroke="#287fa2" strokeWidth="2"/><path d="M31 22l3 17" stroke="#fff" strokeWidth="2" strokeLinecap="round"/></>}
  </svg><span className="block text-xs font-bold leading-tight sm:text-sm">{s}</span></>;

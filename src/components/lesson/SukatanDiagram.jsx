@@ -182,6 +182,7 @@ function Pan({spec,phase=-1,task,done,onPick,options=[],spokenChoice,cueInProgre
  const xL=85,xR=255, yL=68-tilt*15,yR=68+tilt*15;
  const focus=!hideFocus?task?.steps?.[phase]?.focus:"";
  const ObjectArt=spec.massAudit?MassObject:FruitShape;
+ const copper=spec.massAudit===true;
  const balanced=Math.abs(tilt)<.001;
  const relation=balanced?"Kedua-dua piring sama tinggi.":tilt>0?"Piring kiri lebih tinggi daripada piring kanan.":"Piring kanan lebih tinggi daripada piring kiri.";
  const panLabel=spec.massAudit?(place>=2?left+" di kiri, "+right+" di kanan. ":place===1?left+" di piring kiri. ":"Dua piring kosong. ")+relation:"Penimbang dua piring";
@@ -193,14 +194,15 @@ function Pan({spec,phase=-1,task,done,onPick,options=[],spokenChoice,cueInProgre
  return <div className="space-y-2">
  <svg viewBox="0 0 340 160" className="mx-auto block max-h-52 w-full" role={place>=2&&choices.some(label=>choose(label)||quizPick(label))?"group":"img"} aria-label={panLabel} data-mass-scale={spec.massAudit||undefined} data-piring-state={spec.massAudit?(balanced?"level":tilt<0?"left-lower":"right-lower"):undefined}>
  <defs>
-  <linearGradient id={defs+"-body"}><stop stopColor="#40877F"/><stop offset=".52" stopColor="#A1D1C0"/><stop offset="1" stopColor="#2D635E"/></linearGradient>
-  <linearGradient id={defs+"-dish"} x1="0%" y1="0%" x2="0%" y2="100%"><stop stopColor="#EFF7F8"/><stop offset=".42" stopColor="#C6DAE2"/><stop offset="1" stopColor="#8DAAB7"/></linearGradient>
+  <linearGradient id={defs+"-body"}><stop stopColor={copper?"#7c4325":"#40877F"}/><stop offset=".38" stopColor={copper?"#dda065":"#A1D1C0"}/><stop offset=".61" stopColor={copper?"#f5cea0":"#a0cabb"}/><stop offset="1" stopColor={copper?"#925638":"#2D635E"}/></linearGradient>
+  <linearGradient id={defs+"-dish"} x1="0%" y1="0%" x2="0%" y2="100%"><stop stopColor={copper?"#f8d2a5":"#EFF7F8"}/><stop offset=".42" stopColor={copper?"#cc8b53":"#C6DAE2"}/><stop offset="1" stopColor={copper?"#8d4e30":"#8DAAB7"}/></linearGradient>
  </defs>
- <ellipse cx="170" cy="138" rx="51" ry="5" fill="#203A40" opacity=".09"/>
- <path d="M170 67 L147 131 H193 Z" fill={`url(#${defs}-body)`} stroke="#164e63" strokeWidth="2.5"/>
- <rect x="133" y="130" width="74" height="8" rx="4" fill="#25776e"/>
+ {copper&&<><rect x="8" y="119" width="324" height="26" rx="9" fill="#efe1c9"/><path d="M24 125h66m144 0h79m-287 11h79m135 0h68" stroke="#af8966" strokeOpacity=".25" strokeLinecap="round"/></>}
+ <ellipse cx="170" cy="138" rx="51" ry="5" fill={copper?"#533323":"#203A40"} opacity={copper?".22":".09"}/>
+ <path d="M170 67 L147 131 H193 Z" fill={`url(#${defs}-body)`} stroke={copper?"#774225":"#164e63"} strokeWidth="2.5"/>
+ <rect x="133" y="130" width="74" height="8" rx="4" fill={copper?"#a96b43":"#25776e"}/>
  {spec.showGuides&&balanced&&<path d="M32 101H308" stroke="#66917f" strokeDasharray="4 4" strokeWidth="1.5" vectorEffect="non-scaling-stroke"/>}
- <path className={spec.animateTilt?"sq-sukatan-pivot sq-mass-tilt-in":"sq-sukatan-pivot"} d="M85 68 H255" style={{transform:`rotate(${tilt*10}deg)`}} stroke="#0f766e" strokeWidth="8" strokeLinecap="round"/>
+ <path className={spec.animateTilt?"sq-sukatan-pivot sq-mass-tilt-in":"sq-sukatan-pivot"} d="M85 68 H255" style={{transform:`rotate(${tilt*10}deg)`}} stroke={copper?"#885637":"#0f766e"} strokeWidth="8" strokeLinecap="round"/>
  <circle cx="170" cy="68" r="9" fill="#fbc779" stroke="#634526" strokeWidth="2"/>
  {[{x:xL,y:yL,label:left,present:unitsMode?placed:place>=1},{x:xR,y:yR,label:right,present:place>=2&&!unitsMode}].map(({x,y,label,present},i)=>{
   const hit=choose(label)?label:quizPick(label);
@@ -209,9 +211,9 @@ function Pan({spec,phase=-1,task,done,onPick,options=[],spokenChoice,cueInProgre
   const lit=named(spokenChoice,label)||cueInProgress&&!hideFocus&&((demoWeight&&(!demoWeight.object||i===1))||focus==="kedua-dua piring"||focus==="piring kiub"&&i===1||focus===label||!practice&&!unitsMode&&!spec.massAudit);
   return <g key={x}>
    <g className={spec.animateTilt?"sq-sukatan-shift sq-mass-pan-in":"sq-sukatan-shift"} style={{transform:`translateY(${y-68}px)`}} data-piring={i===0?"kiri":"kanan"}>
-    <path d={`M${x} 71 L${x-51} 101 M${x} 71 L${x+51} 101`} fill="none" stroke="#758b91" strokeWidth="2"/>
+    <path d={`M${x} 71 L${x-51} 101 M${x} 71 L${x+51} 101`} fill="none" stroke={copper?"#967155":"#758b91"} strokeWidth="2"/>
     <g {...direct} className={whole?"sq-sukatan-hit":undefined} data-suku-focus={lit||undefined}>
-     <path d={`M${x-52} 101 H${x+52} Q${x+38} 114 ${x} 114 Q${x-38} 114 ${x-52} 101 Z`} fill={`url(#${defs}-dish)`} stroke={lit?"#a16207":"#334155"} strokeWidth={lit?3:2}/>
+     <path d={`M${x-52} 101 H${x+52} Q${x+38} 114 ${x} 114 Q${x-38} 114 ${x-52} 101 Z`} fill={`url(#${defs}-dish)`} stroke={lit?"#a16207":copper?"#784324":"#334155"} strokeWidth={lit?3:2}/>
      <path d={`M${x-43} 105 H${x+43}`} fill="none" stroke="#F9FEFF" strokeWidth="1.3" opacity=".9"/>
      {present&&<g className={practice||demoWeigh!=null?"sq-sukatan-unit":undefined}><ObjectArt x={x} y={spec.massAudit?89:88} label={label}/></g>}
      {whole&&<rect className="sq-sukatan-hit-area" x={x-42} y="68" width="84" height="48" rx="9"/>}

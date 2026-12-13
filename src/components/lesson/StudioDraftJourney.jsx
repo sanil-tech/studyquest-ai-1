@@ -169,7 +169,7 @@ export default function StudioDraftJourney({lesson,onExit,onPreviewComplete,live
  <p className="font-bold">{taskDone?task.feedback:stepSpec.say}</p>{diagram(task.visual,{phase:step,task,done:taskDone,onPick:taskDone?undefined:doTask,options:taskDone?[]:stepSpec.options,measureCounts})}
  {!taskDone&&(taskPlan?<SpokenChoiceButtons key={"task-"+taskIndex+"-"+step} plan={taskPlan} choices={stepSpec.options} label="Pilihan tindakan" active={!taskWrong} locked={false} selected={null} onChoose={i=>doTask(stepSpec.options[i])} onRestart={repeatedMeasure?()=>setTaskWrong(false):undefined} retainAudioOnAction={repeatedMeasure} rate={.88} onCue={visualStatus}/>:
  <div role="group" aria-label="Pilihan tindakan" className="grid gap-2 sm:grid-cols-2" data-suku-actions={goodCue}>
- {stepSpec.options.map(o=><button type="button" key={o} className={WANG_BUTTON+" leading-snug"} onClick={()=>doTask(o)}><span aria-hidden="true">{sukatanIcon(o)}</span>{o}</button>)}</div>)}
+ {stepSpec.options.map(o=><button type="button" key={o} className={WANG_BUTTON+" leading-snug"} onClick={()=>doTask(o)}>{!task.visual?.massAudit&&<span aria-hidden="true">{sukatanIcon(o)}</span>}{o}</button>)}</div>)}
  {taskWrong&&<p role="status">Cuba lagi. {stepSpec?.hint||task.hint}</p>}
  {taskDone&&action(task===latestTask?"Pergi ke Ingat":"Cuba seterusnya",nextTask)}</>:
  phase===3?<><h3 className={title}>Kad Ingat {memory+1} / {media.cards.length}</h3>

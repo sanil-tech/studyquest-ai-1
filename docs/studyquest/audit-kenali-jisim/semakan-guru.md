@@ -19,3 +19,5 @@ Bukti yang perlu diperiksa secara berasingan: visual guru dan murid dalam Studio
 ## Ilustrasi perbandingan 3D
 
 Teroka 1 dan Kad Ingat berkaitan menggunakan imej 3D gaya pondok misi: paras, sudut dan saiz luar kotak sama. Perbezaan hanya pada isi. Label ialah teks sebenar, bukan sebahagian imej. Jika aset tidak dimuatkan, rajah vektor asal menjadi sandaran. Timbangan interaktif kekal dalam SVG agar kedudukan piring tepat dan boleh diakses.
+
+Gaya 3D bersama turut digunakan pada betik, mangga, jambu, pir, beg, kotak, batu, span, buku, patung, pembaris, cawan dan ikon penimbang. Piring interaktif dikekalkan tepat dalam SVG dengan kemasan tembaga dan alas seperti babak misi. Saiz perbandingan bahan dikawal pada rajah, bukan oleh perspektif imej.
