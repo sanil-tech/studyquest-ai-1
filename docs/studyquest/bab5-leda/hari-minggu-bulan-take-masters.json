@@ -123,5 +123,130 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/482840e3203db3f69b3d308b1f48725b_speech_4e3dd6a2.audio",
     "model": "gemini_2_5_flash_tts",
     "voice": "Leda"
+  },
+  "soalan-5": {
+    "prefix": "soalan-5",
+    "parts": [
+      {
+        "slot": "soalan-5-stem",
+        "text": "Hari ini Rabu. Lusa hari apa? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-5-pilihan-0",
+        "text": "Sabtu."
+      },
+      {
+        "slot": "soalan-5-pilihan-1",
+        "text": "Jumaat."
+      },
+      {
+        "slot": "soalan-5-pilihan-2",
+        "text": "Khamis."
+      }
+    ],
+    "input": "Hari ini Rabu. Lusa hari apa? Sentuh satu jawapan.\n\nSabtu.\n\nJumaat.\n\nKhamis.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8433089e4977404f153a27ebcbf9f6d4_speech_a8dad7e5.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "soalan-6": {
+    "prefix": "soalan-6",
+    "parts": [
+      {
+        "slot": "soalan-6-stem",
+        "text": "Hari ini Ahad. Esok hari apa? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-6-pilihan-0",
+        "text": "Isnin."
+      },
+      {
+        "slot": "soalan-6-pilihan-1",
+        "text": "Sabtu."
+      },
+      {
+        "slot": "soalan-6-pilihan-2",
+        "text": "Rabu."
+      }
+    ],
+    "input": "Hari ini Ahad. Esok hari apa? Sentuh satu jawapan.\n\nIsnin.\n\nSabtu.\n\nRabu.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8854838de2bd7b7f6c99ba2998745233_speech_4ebc27a4.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "soalan-7": {
+    "prefix": "soalan-7",
+    "parts": [
+      {
+        "slot": "soalan-7-stem",
+        "text": "Bulan ketiga namanya apa? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-7-pilihan-0",
+        "text": "April."
+      },
+      {
+        "slot": "soalan-7-pilihan-1",
+        "text": "Februari."
+      },
+      {
+        "slot": "soalan-7-pilihan-2",
+        "text": "Mac."
+      }
+    ],
+    "input": "Bulan ketiga namanya apa? Sentuh satu jawapan.\n\nApril.\n\nFebruari.\n\nMac.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/897ed3fbb3ff790c9bcf1289e570a915_speech_8a0a5151.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "soalan-8": {
+    "prefix": "soalan-8",
+    "parts": [
+      {
+        "slot": "soalan-8-stem",
+        "text": "Apakah bulan selepas Disember? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-8-pilihan-0",
+        "text": "Januari."
+      },
+      {
+        "slot": "soalan-8-pilihan-1",
+        "text": "Februari."
+      },
+      {
+        "slot": "soalan-8-pilihan-2",
+        "text": "November."
+      }
+    ],
+    "input": "Apakah bulan selepas Disember? Sentuh satu jawapan.\n\nJanuari.\n\nFebruari.\n\nNovember.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e4cc1f974ce1edc16e221d6c555d7255_speech_fd618f91.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "cuba-0": {
+    "prefix": "cuba-0",
+    "parts": [
+      {
+        "slot": "cuba-0-stem",
+        "text": "Sentuh hari selepas Ahad. Sentuh satu jawapan."
+      },
+      {
+        "slot": "cuba-0-pilihan-0",
+        "text": "Isnin."
+      },
+      {
+        "slot": "cuba-0-pilihan-1",
+        "text": "Sabtu."
+      },
+      {
+        "slot": "cuba-0-pilihan-2",
+        "text": "Selasa."
+      }
+    ],
+    "input": "Sentuh hari selepas Ahad. Sentuh satu jawapan.\n\nIsnin.\n\nSabtu.\n\nSelasa.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6c3ec1e52897f99f3b953b675e879f05_speech_fb766a1c.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
   }
 }
