@@ -1942,5 +1942,35 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ddc3f3c97ce432474fb716cb2dad41f3_speech_b6ab6aee.audio",
     "voice": "Leda",
     "model": "gemini_2_5_flash_tts"
+  },
+  "Hai, apa khabar? Dah sedia untuk mulakan pengembaraan hari ini? Aina dan Adam membawa jag air yang serupa. Satu jag masih kosong. Cari jag kosong. Isikan hingga setengah. Tekan Mulakan Pengembaraan.": {
+    "text": "Hai, apa khabar? Dah sedia untuk mulakan pengembaraan hari ini? Aina dan Adam membawa jag air yang serupa. Satu jag masih kosong. Cari jag kosong. Isikan hingga setengah. Tekan Mulakan Pengembaraan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/beeca617638b7c25a3ad182ca0ac57b2_speech_dcea7d23.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Syabas! Jag A sudah berisi setengah. Terima kasih kerana membantu Suku!": {
+    "text": "Syabas! Jag A sudah berisi setengah. Terima kasih kerana membantu Suku!",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3ab24ef157905714b8a651b095fa5754_speech_e239f811.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Jag A tiada air. Jag A kosong. Tekan Lihat contoh seterusnya.": {
+    "text": "Jag A tiada air. Jag A kosong. Tekan Lihat contoh seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5c915de2860afde8fa925aedfe61893c_speech_372e643c.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Air memenuhi satu daripada empat bahagian sama besar. Jag B berisi suku. Tekan Lihat contoh seterusnya.": {
+    "text": "Air memenuhi satu daripada empat bahagian sama besar. Jag B berisi suku. Tekan Lihat contoh seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/729c54461926b248fd9636f3ec032c27_speech_7f974c42.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Air mengisi dua daripada empat bahagian sama besar. Jag C berisi setengah. Tekan Lihat contoh seterusnya.": {
+    "text": "Air mengisi dua daripada empat bahagian sama besar. Jag C berisi setengah. Tekan Lihat contoh seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2ce40fc9d278bbb40f588c2d9c4f0ccd_speech_5c71fdaa.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
   }
 }

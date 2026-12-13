@@ -290,5 +290,29 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/419990a96190ade80196f0b6b35d8df3_speech_d62972f8.audio",
     "voice": "Leda",
     "model": "gemini_2_5_flash_tts"
+  },
+  "soalan-9": {
+    "input": "Dua botol serupa penuh. Aina minum sedikit dari botol kiri. Mana kini lebih banyak air? Sentuh satu jawapan.\n\nBotol kanan.\n\nBotol kiri.\n\nSama banyak.",
+    "parts": [
+      {
+        "slot": "soalan-9-stem",
+        "text": "Dua botol serupa penuh. Aina minum sedikit dari botol kiri. Mana kini lebih banyak air? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-9-pilihan-0",
+        "text": "Botol kanan."
+      },
+      {
+        "slot": "soalan-9-pilihan-1",
+        "text": "Botol kiri."
+      },
+      {
+        "slot": "soalan-9-pilihan-2",
+        "text": "Sama banyak."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/abcbd7d80af63e2b98613eb7b6ce7277_speech_f6b5b3e6.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
   }
 }
