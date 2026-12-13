@@ -47,3 +47,28 @@ test('Misi and Misi Berjaya keep the same visual context with visible changes',(
   assert.match(opening,/data-story-panel/);assert.match(closing,/data-story-panel/);
  }
 });
+
+import {buildDataStudioSpec} from '../src/data/kssr/dataStudioSpec.mjs';
+test('Bab8 script slots use Malay number speech and exact-text public WAV binding only',()=>{
+ const m=data[1], scripts=buildDataStudioSpec(m).story.sukuJourney.scripts;
+ assert.match(scripts["cuba-0-0-pilihan-0"],/^petak pertama\.$/);
+ assert.match(scripts["cuba-0-2"],/petak kosong/);
+ const url="https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/sample.wav";
+ const clips=buildDataStudioSpec(m,{
+  opening:{text:scripts.opening,url},
+  closing:{text:scripts.closing+" stale",url},
+  "bonus-intro":{text:scripts["bonus-intro"],url:url.replace("media.base44.com","other.example")},
+  "bonus-done":{text:scripts["bonus-done"],url:url.replace(".wav",".mp3")},
+  "soalan-1-stem":url, unknown:{text:"x",url}
+ }).story.sukuJourney.clips;
+ assert.deepEqual(clips,{opening:url});
+});
+test('visual choice cue follows spoken option, not correct answer',()=>{
+ const a=data[1].cuba[0], opts={spec:a.visual,task:a,onPick:()=>{},selected:[],groupCue:"ready"};
+ for(const current of a.items){
+  const html=render(DataDiagram,{...opts,talking:current});
+  assert.ok(html.includes('aria-label="'+current+'" data-suku-option-speaking="true"'));
+  assert.equal((html.match(/data-suku-option-speaking="true"/g)||[]).length,1);
+  assert.match(html,/data-suku-actions="ready"/);
+ }
+});
