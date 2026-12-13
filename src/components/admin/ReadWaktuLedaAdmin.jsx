@@ -26,7 +26,18 @@ function initial(){
  return Object.fromEntries(Object.entries({...READ_CLIPS,...cached}).filter(([slot,url])=>Object.hasOwn(READ_SCRIPTS,slot)&&allowed(url)));
 }
 export default function ReadWaktuLedaAdmin(){
- const [clips,setClips]=useState(initial),[working,setWorking]=useState(false),[error,setError]=useState("");
+ const [clips,setClips]=useState(initial),[working,setWorking]=useState(false),[error,setError]=useState(""),[manifestUrl,setManifestUrl]=useState("");
+ async function saveManifest(){
+  if(working||manifestUrl)return;setWorking(true);setError("");
+  try{
+   const file=new File([JSON.stringify(clips)],"studyquest-sebut-waktu-leda.json",{type:"application/json"});
+   const core=base44.integrations.Core;const asset=await (core.UploadPublicFile||core.UploadFile).call(core,{file});
+   const url=asset?.file_url||asset?.url;
+   if(!allowed(url))throw Error("Manifest tidak dipulangkan oleh storan.");
+   setManifestUrl(url);
+  }catch(e){setError(e?.message||"Manifest gagal disimpan.");}
+  finally{setWorking(false);}
+ }
  function save(next){setClips(next);try{localStorage.setItem(storageKey,JSON.stringify(next));}catch{}}
  async function run(all){
   if(working)return;
@@ -57,6 +68,8 @@ export default function ReadWaktuLedaAdmin(){
   <p role="status">{Object.keys(clips).length} daripada {Object.keys(READ_SCRIPTS).length} slot ada fail{working?" · sedang menjana":""}</p>
   <button type="button" onClick={()=>run(false)} disabled={working||!!clips[sample]}>Jana sampel Leda</button>
   <button type="button" onClick={()=>run(true)} disabled={working||!clips[sample]||Object.keys(clips).length===Object.keys(READ_SCRIPTS).length}>Jana baki klip Leda</button>
+  {!!Object.keys(clips).length&&<button disabled={working||Boolean(manifestUrl)} onClick={saveManifest}>Simpan manifest draf</button>}
+  {manifestUrl&&<a href={manifestUrl}>Manifest draf tersimpan</a>}
   {error&&<p role="alert">{error}</p>}
   {clips[sample]&&<><audio src={clips[sample]} controls preload="metadata"/><a href={clips[sample]}>Sampel Leda WAV</a></>}
   {!!Object.keys(clips).length&&<details><summary>Rekod fail audio</summary><a download="studyquest-sebut-waktu-leda.json" href={"data:application/json;charset=utf-8,"+encodeURIComponent(JSON.stringify(clips))}>Muat turun manifest Leda</a><label>Manifest Leda<textarea readOnly value={JSON.stringify(clips)}/></label></details>}
