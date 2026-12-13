@@ -1,6 +1,6 @@
 import {createClientFromRequest} from "npm:@base44/sdk@0.8.65";
 import {verifyChildSessionToken} from "../../shared/authGuard.ts";
-import {studioVerifiedProgressOperation} from "../../shared/studioVerifiedProgress.mjs";
+import {studioCoreProofSigner,studioVerifiedProgressOperation} from "../../shared/studioVerifiedProgress.mjs";
 const reply=(body:unknown,status:number)=>Response.json(body,{status,headers:{"Cache-Control":"no-store","X-StudyQuest-Revision":"studio-reviewed-verified-v1"}});
 Deno.serve(async req=>{
  if(req.method!=="POST")return reply({success:false},405);
@@ -11,11 +11,13 @@ Deno.serve(async req=>{
   if(!input||!["check","complete","bonus","read"].includes(input.mode))return reply({success:false},400);
   const token=input.child_session_token;
   if(typeof token!=="string"||!token||token.length>1024)return reply({success:false,error:"Sahkan sesi murid."},401);
-  if((Deno.env.get("CHILD_SESSION_SECRET")?.trim().length??0)<32)return reply({success:false,error:"Sesi murid belum tersedia."},503);
+  const secret=Deno.env.get("CHILD_SESSION_SECRET");
+  if((secret?.trim().length??0)<32)return reply({success:false,error:"Sesi murid belum tersedia."},503);
   const session=await verifyChildSessionToken(token);
   if(!session||session.role!=="student"||typeof session.sub!=="string"||!/^[a-z0-9_-]{1,80}$/i.test(session.sub))
    return reply({success:false,error:"Sahkan sesi murid."},401);
-  const result=await studioVerifiedProgressOperation(createClientFromRequest(req).asServiceRole.entities,session.sub,input);
+  const proof=await studioCoreProofSigner(secret);
+  const result=await studioVerifiedProgressOperation(createClientFromRequest(req).asServiceRole.entities,session.sub,input,proof);
   return reply(result.body,result.status);
  }catch{
   return reply({success:false,error:"Kemajuan belum dapat disahkan. Cuba lagi."},503);

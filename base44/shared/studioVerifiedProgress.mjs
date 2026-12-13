@@ -1,4 +1,5 @@
 import {finishValidatedSubtopic,finishValidatedSubtopicBonus,withSubtopicPupilLock} from "./subtopicCompletionReward.mjs";
+import {STUDIO_VERIFIED_COMPLETION} from "./studioVerifiedContracts.mjs";
 import {exactId,lessonMatchesStudioScope,validateStudioPublishedBlocks,verifiedRule,verifiedScope,versionMatchesStudioScope} from "./studioVerifiedAuthority.mjs";
 const normalize=value=>String(value??"").trim().toLowerCase();
 const failure=(status,error)=>({status,body:{success:false,error}});
@@ -11,7 +12,27 @@ export function validStudioAnswers(rule,mode,answers){
  if(!Array.isArray(answers)||answers.length!==5||!["complete","bonus"].includes(mode))return false;
  return answers.every((choice,i)=>checkedStudioSelection(rule,i+(mode==="bonus"?5:0),choice)===true);
 }
-export async function studioVerifiedProgressOperation(db,studentId,input){
+export async function studioCoreProofSigner(secret){
+ if(typeof secret!=="string"||secret.trim().length<32)throw Error("Tandatangan kemajuan belum tersedia.");
+ const encoder=new TextEncoder();
+ const key=await crypto.subtle.importKey("raw",encoder.encode(secret),{name:"HMAC",hash:"SHA-256"},false,["sign","verify"]);
+ const message=args=>encoder.encode(JSON.stringify([STUDIO_VERIFIED_COMPLETION,...args]));
+ return {
+  async sign(args){
+   const bytes=await crypto.subtle.sign("HMAC",key,message(args));
+   return Array.from(new Uint8Array(bytes),x=>x.toString(16).padStart(2,"0")).join("");
+  },
+  async verify(args,seal){
+   if(typeof seal!=="string"||!/^[a-f0-9]{64}$/.test(seal))return false;
+   return crypto.subtle.verify("HMAC",key,Uint8Array.from(seal.match(/../g),x=>parseInt(x,16)),message(args));
+  },
+ };
+}
+export async function studioVerifiedProgressOperation(db,studentId,input,proof){
+ if(!proof?.sign||!proof?.verify)return failure(503,"Kemajuan belum dapat disahkan.");
+ return withSubtopicPupilLock("studio-operation:"+studentId,()=>runVerifiedStudio(db,studentId,input,proof));
+}
+async function runVerifiedStudio(db,studentId,input,proof){
  const {mode,lesson_version_id:versionId,lesson_id:lessonId,mission_key:key,answers,index,choice}=input;
  const scope=verifiedScope(key), rule=verifiedRule(key);
  if(!scope||!rule||!["check","complete","bonus","read"].includes(mode)||!exactId(versionId)||!exactId(lessonId))
@@ -28,17 +49,20 @@ export async function studioVerifiedProgressOperation(db,studentId,input){
  if(!await validateStudioPublishedBlocks(blocks,scope,rule))return failure(404,"Versi misi ini tidak tersedia.");
  const load=()=>db.LessonProgress.filter({student_id:studentId,lesson_id:lessonId},undefined,2);
  const validRows=rows=>Array.isArray(rows)&&rows.length<=1&&rows.every(row=>row.id&&row.student_id===studentId&&row.lesson_id===lessonId);
+ const receiptScope=row=>[studentId,lessonId,scope.key,row?.id];
+ const hasCoreReceipt=row=>row?.completion_status==="completed"&&row?.completion_reward_state==="settled"&&
+  row?.journey_checkpoint_version===STUDIO_VERIFIED_COMPLETION&&proof.verify(receiptScope(row),row?.journey_checkpoint_json);
  if(mode==="read"){
   const rows=await load();
   if(!validRows(rows))return failure(409,"Rekod misi belum dapat disahkan.");
   const current=rows[0]?.completion_status;
-  return success({lesson_status:["completed","in_progress"].includes(current)?current:"not_started"});
+  return success({lesson_status:await hasCoreReceipt(rows[0])?"completed":current==="in_progress"?"in_progress":"not_started"});
  }
  if(mode==="check"){
   if(!Number.isInteger(index)||index<0||index>=10)return failure(400,"Soalan misi tidak sah.");
   if(index>=5){
    const rows=await load();
-   if(!validRows(rows)||rows[0]?.completion_status!=="completed")return failure(409,"Selesaikan misi utama dahulu.");
+   if(!validRows(rows)||!await hasCoreReceipt(rows[0]))return failure(409,"Selesaikan misi utama dahulu.");
   }
   const right=checkedStudioSelection(rule,index,choice);
   if(right===null)return failure(400,"Pilihan jawapan tidak sah.");
@@ -47,7 +71,9 @@ export async function studioVerifiedProgressOperation(db,studentId,input){
  if(!validStudioAnswers(rule,mode,answers))return failure(422,"Jawab kelima-lima soalan dengan betul dahulu.");
  if(mode==="bonus"){
   const rows=await load();
-  if(!validRows(rows)||rows[0]?.completion_status!=="completed")return failure(409,"Selesaikan misi utama dahulu.");
+  if(!validRows(rows)||!await hasCoreReceipt(rows[0]))return failure(409,"Selesaikan misi utama dahulu.");
+  const bonusTx=await db.CoinTransaction.filter({student_id:studentId,type:"earn",amount:5,reference_id:"subtopic-bonus:"+rows[0].id},undefined,2);
+  if(bonusTx.length)return success({reward:{status:"already_claimed",coins:0,xp:0}});
   const {celebration,...reward}=await finishValidatedSubtopicBonus({db,studentId,lessonId,title:scope.title,requireAtomicClaim:true});
   if(reward.status==="core_required")return failure(409,"Selesaikan misi utama dahulu.");
   return success({reward,celebration});
@@ -65,5 +91,14 @@ export async function studioVerifiedProgressOperation(db,studentId,input){
  const confirmed=await load();
  if(result.completed!==true||!validRows(confirmed)||confirmed[0]?.completion_status!=="completed")
   return failure(503,"Kemajuan belum disahkan. Cuba lagi.");
+ const row=confirmed[0];
+ if(result.reward?.status==="awarded"){
+  if(row.completion_reward_state!=="settled")return failure(503,"Ganjaran belum disahkan.");
+  const seal=await proof.sign(receiptScope(row));
+  const updated=await db.LessonProgress.update(row.id,{journey_checkpoint_version:STUDIO_VERIFIED_COMPLETION,journey_checkpoint_json:seal});
+  if(!await hasCoreReceipt(updated))return failure(503,"Ganjaran belum disahkan.");
+ }else if(!await hasCoreReceipt(row)){
+  return failure(503,"Rekod ganjaran belum dapat disahkan.");
+ }
  return success(result);
 }
