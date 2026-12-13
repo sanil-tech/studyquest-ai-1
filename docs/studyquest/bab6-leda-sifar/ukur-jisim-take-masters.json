@@ -370,5 +370,53 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f21f78ac9b8a8fc26660dc7ed6134652_speech_31dec458.audio",
     "model": "gemini_2_5_flash_tts",
     "voice": "Leda"
+  },
+  "soalan-7": {
+    "input": "Piring kantung turun apabila dua kiub ditimbang. Apa langkah seterusnya? Sentuh satu jawapan.\n\nTambah satu kiub.\n\nKeluarkan kiub.\n\nTolak piring kantung.",
+    "parts": [
+      {
+        "slot": "soalan-7-stem",
+        "text": "Piring kantung turun apabila dua kiub ditimbang. Apa langkah seterusnya? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-7-pilihan-0",
+        "text": "Tambah satu kiub."
+      },
+      {
+        "slot": "soalan-7-pilihan-1",
+        "text": "Keluarkan kiub."
+      },
+      {
+        "slot": "soalan-7-pilihan-2",
+        "text": "Tolak piring kantung."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/19605eb574a0e2b346f76007139e62aa_speech_dc2378a1.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "soalan-9": {
+    "input": "Suku mahu paket seberat enam kiub. Pilih mana? Sentuh satu jawapan.\n\nA, lima kiub.\n\nB, enam kiub.\n\nC, tujuh kiub.",
+    "parts": [
+      {
+        "slot": "soalan-9-stem",
+        "text": "Suku mahu paket seberat enam kiub. Pilih mana? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-9-pilihan-0",
+        "text": "A, lima kiub."
+      },
+      {
+        "slot": "soalan-9-pilihan-1",
+        "text": "B, enam kiub."
+      },
+      {
+        "slot": "soalan-9-pilihan-2",
+        "text": "C, tujuh kiub."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/96bae1d9352aa034def26470d9b6bda5_speech_48c8da42.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
   }
 }
