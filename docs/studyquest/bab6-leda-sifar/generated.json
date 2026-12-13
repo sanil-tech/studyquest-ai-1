@@ -2332,5 +2332,53 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/248fb63c2d9eb87d847d77850597d0c2_speech_b77c39b2.audio",
     "voice": "Leda",
     "model": "gemini_2_5_flash_tts"
+  },
+  "Bagaimana guna cawan untuk menyukat air? Sentuh kad untuk semak.": {
+    "text": "Bagaimana guna cawan untuk menyukat air? Sentuh kad untuk semak.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3ad1bb93e692f67026ca9b9f3533750a_speech_66c1124b.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Bagaimana guna kiub untuk menimbang beg? Sentuh kad untuk semak.": {
+    "text": "Bagaimana guna kiub untuk menimbang beg? Sentuh kad untuk semak.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b5a54a030a7a9e4be1c2467aaf01d9b7_speech_63652814.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Bagaimana guna klip untuk mengukur tali? Sentuh kad untuk semak.": {
+    "text": "Bagaimana guna klip untuk mengukur tali? Sentuh kad untuk semak.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/25eb70a07745230f1fe98e2b1aaef656_speech_a6426940.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Banding bilangan kiub.": {
+    "text": "Banding bilangan kiub.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e4ba84e21c0cf740253870f8de07a371_speech_cf45fae4.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Banding dari hujung mula yang sama.": {
+    "text": "Banding dari hujung mula yang sama.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e97e095e7fddddf7bc01f5805452f7a5_speech_06b1e7c9.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Beg D seimbang dengan tiga kiub. Beg C dengan lima. Tekan Cuba seterusnya.": {
+    "text": "Beg D seimbang dengan tiga kiub. Beg C dengan lima. Tekan Cuba seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9f7ed9727b34e904e1315594335bf646_speech_43aa4742.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Bermula dengan enam cawan. Ambil dua cawan. Sekarang tinggal empat. Tekan Pergi ke Cuba.": {
+    "text": "Bermula dengan enam cawan. Ambil dua cawan. Sekarang tinggal empat. Tekan Pergi ke Cuba.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/14d7b871a93faf546d20cd1f17cc4355_speech_45376be9.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Betul! Dua tambah dua ialah empat.": {
+    "text": "Betul! Dua tambah dua ialah empat.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b1eb0faaf79d1a5430f2d6ff5e8f4a09_speech_17feca1a.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
   }
 }
