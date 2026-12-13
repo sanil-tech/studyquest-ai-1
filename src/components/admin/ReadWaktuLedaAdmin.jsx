@@ -1,3 +1,4 @@
+import {publicMissionAudioUrl} from "../../../base44/shared/numberMissionSuccess.mjs";
 import React,{useState} from "react";
 import {base44} from "@/api/base44Client";
 import {READ_SCRIPTS,READ_CLIPS} from "@/data/kssr/sebutTulisWaktuDraft.mjs";
@@ -5,7 +6,21 @@ const storageKey="studyquest-leda-sebut-waktu-v1-20261213";
 const primary=new Map();
 for(const [key,script] of Object.entries(READ_SCRIPTS))if(!primary.has(script))primary.set(script,key);
 const sample="teroka-1-2";
-const allowed=url=>typeof url==="string"&&url.startsWith("https://media.base44.com/files/public/");
+const appId="6a3f271e41dc4ee0d0d5abdf";
+const allowed=url=>publicMissionAudioUrl(url,appId);
+async function clipUrl(item){
+ if(allowed(item.url))return item.url;
+ if(typeof item.audioBase64!=="string")throw Error(item.error||"Tiada fail WAV.");
+ const data=Uint8Array.from(atob(item.audioBase64),x=>x.charCodeAt(0));
+ const header=new TextDecoder().decode(data.slice(0,12));
+ if(data.length<=44||!header.startsWith("RIFF")||header.slice(8,12)!=="WAVE")throw Error("Fail WAV tidak sah.");
+ const file=new File([data],"studyquest-leda-"+item.key+".wav",{type:"audio/wav"});
+ const core=base44.integrations.Core;
+ const asset=await (core.UploadPublicFile||core.UploadFile).call(core,{file});
+ const url=asset?.file_url||asset?.url;
+ if(!allowed(url))throw Error("Muat naik tidak memulangkan pautan fail StudyQuest.");
+ return url;
+}
 function initial(){
  let cached={};try{cached=JSON.parse(localStorage.getItem(storageKey)||"{}");}catch{}
  return Object.fromEntries(Object.entries({...READ_CLIPS,...cached}).filter(([slot,url])=>Object.hasOwn(READ_SCRIPTS,slot)&&allowed(url)));
@@ -23,13 +38,16 @@ export default function ReadWaktuLedaAdmin(){
     const raw=await base44.functions.invoke("prepareSebutWaktuLeda",{slots:todo.slice(i,i+4)});
     const body=raw?.data;
     if(body?.voice!=="Leda"||!Array.isArray(body?.rows))throw Error(body?.error||"Tiada hasil daripada Base44.");
+    const failed=[];
     for(const item of body.rows){
-     if(!allowed(item.url)||!Object.hasOwn(READ_SCRIPTS,item.key))continue;
-     for(const [k,script] of Object.entries(READ_SCRIPTS))if(script===READ_SCRIPTS[item.key])next[k]=item.url;
+     if(!Object.hasOwn(READ_SCRIPTS,item.key))continue;
+     try{
+       const url=await clipUrl(item);
+       for(const [k,script] of Object.entries(READ_SCRIPTS))if(script===READ_SCRIPTS[item.key])next[k]=url;
+     }catch(e){failed.push(e.message);}
     }
     save({...next});
-    const failed=body.rows.filter(x=>!allowed(x.url));
-    if(failed.length)throw Error(failed.map(f=>f.error||"Klip gagal").join("; "));
+    if(failed.length)throw Error(failed.join("; "));
    }
   }catch(e){setError(e?.response?.data?.error||e?.message||"Penjanaan gagal.");}
   finally{setWorking(false);}
