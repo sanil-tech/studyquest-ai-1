@@ -976,5 +976,29 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/dfad5cb2d6901afb9a3a151ded8cddde_speech_11c817af.audio",
     "model": "gemini_2_5_flash_tts",
     "voice": "Leda"
+  },
+  "Apakah perkataan yang sesuai untuk tiang yang puncaknya lebih ke atas? Sentuh satu jawapan.": {
+    "text": "Apakah perkataan yang sesuai untuk tiang yang puncaknya lebih ke atas? Sentuh satu jawapan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9afecc107dc602ede3df288d5d3659cd_speech_0a9b733d.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Lebih berat.": {
+    "text": "Lebih berat.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c05e4362706262cd3a462faa953cc176_speech_6fa381ed.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Lebih penuh.": {
+    "text": "Lebih penuh.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e5d2685eb6c6b88c9cf62a705ce5da80_speech_71ce8a79.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Betul! Tinggi dilihat dari tapak hingga ke puncak.": {
+    "text": "Betul! Tinggi dilihat dari tapak hingga ke puncak.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5a9125549feebec38c53f8365907c0eb_speech_d228bb95.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
   }
 }
