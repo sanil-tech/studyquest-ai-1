@@ -776,23 +776,23 @@
         ]
       },
       {
-        "prompt": "Sentuh jalur ungu untuk ukur.",
+        "prompt": "Ukur sendiri. Susun klip pada jalur ungu, satu demi satu. Pilih Sudah penuh apabila klip sampai ke hujung jalur.",
         "steps": [
           {
-            "say": "Sentuh jalur ungu untuk ukur.",
-            "target": "Ukur jalur ungu",
+            "say": "Ukur sendiri. Susun klip pada jalur ungu, satu demi satu. Pilih Sudah penuh apabila klip sampai ke hujung jalur.",
+            "target": "Sudah penuh",
             "options": [
-              "Ukur jalur ungu",
-              "Ukur jalur hijau"
+              "Tambah satu klip",
+              "Sudah penuh"
             ],
             "focus": "Jalur ungu"
           },
           {
-            "say": "Sekarang, sentuh jalur hijau.",
-            "target": "Ukur jalur hijau",
+            "say": "Sekarang ukur jalur hijau dengan cara yang sama.",
+            "target": "Sudah penuh",
             "options": [
-              "Ukur jalur ungu",
-              "Ukur jalur hijau"
+              "Tambah satu klip",
+              "Sudah penuh"
             ],
             "focus": "Jalur hijau"
           },
@@ -807,17 +807,17 @@
           }
         ],
         "items": [
-          "Ukur jalur ungu",
-          "Ukur jalur hijau",
+          "Tambah satu klip",
+          "Sudah penuh",
           "Jalur hijau",
           "Jalur ungu"
         ],
         "answer": "Jalur hijau",
-        "hint": "Kira klip bagi setiap jalur.",
+        "hint": "Lihat hujung jalur. Kalau masih ada ruang, tambah satu klip. Kalau klip sudah sampai ke hujung, pilih Sudah penuh.",
         "feedback": "Enam klip lebih daripada empat klip. Jalur hijau lebih panjang.",
         "visual": {
           "kind": "length",
-          "description": "Klip muncul selepas murid ukur.",
+          "description": "Murid tambah sendiri satu klip pada satu masa. Pilih Sudah penuh apabila klip menyentuh hujung jalur.",
           "mode": "units",
           "rows": [
             {
@@ -832,10 +832,10 @@
           "unit": "klip",
           "initialCount": 0
         },
-        "interaction": "measure-compare",
+        "interaction": "measure-build-compare",
         "tapOrder": [
-          "Ukur jalur ungu",
-          "Ukur jalur hijau",
+          "Sudah penuh",
+          "Sudah penuh",
           "Jalur hijau"
         ]
       }

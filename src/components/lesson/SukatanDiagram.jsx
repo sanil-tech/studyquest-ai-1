@@ -63,7 +63,7 @@ function units(n,unit,_max=8,size=1,x=0,y=0){
  });
 }
 const showARealLength=spec=>spec.mode!=="distance"&&spec.mode!=="align"&&!spec.offsets?.some(Boolean);
-function Bars({spec,phase=-1,task,onPick,options=[],done=false,spokenChoice,cueInProgress,demoMoved,demoUnits,hideFocus}){
+function Bars({spec,phase=-1,task,onPick,options=[],done=false,spokenChoice,cueInProgress,demoMoved,demoUnits,hideFocus,measureCounts}){
  const def=React.useId().replaceAll(":","");
  const rows=spec.rows||[];
  const unitScale=r=>spec.mode==="body-compare"?r.unitSize/20:spec.mode==="different-units"?r.unitSize/16:1;
@@ -76,7 +76,7 @@ function Bars({spec,phase=-1,task,onPick,options=[],done=false,spokenChoice,cueI
  const measures=task?.interaction==="measure-compare"&&spec.initialCount===0;
  return <div className="space-y-3">{rows.map((r,i)=>{
   const offset=(task?.interaction==="align"?(phase>i?0:spec.offsets?.[i]):spec.offsets?.[i])||0;
-  const show=placements?Math.min(phase,r.amount):measures?(done||phase>i?r.amount:0):demoUnits==null?r.amount:Math.min(demoUnits,r.amount);
+  const show=measureCounts?.[i]??(placements?Math.min(phase,r.amount):measures?(done||phase>i?r.amount:0):demoUnits==null?r.amount:Math.min(demoUnits,r.amount));
   const visualChoice=options.includes(r.label)?r.label:options.find(v=>v.toLowerCase()===("ukur "+r.label).toLowerCase()||v.toLowerCase()===("sukat "+r.label).toLowerCase()||v.toLowerCase()===("timbang "+r.label).toLowerCase());
   const measureSize=unitScale(r);
   const shift=spec.mode==="distance"||demoMoved?0:offset*32;
@@ -98,6 +98,7 @@ function Bars({spec,phase=-1,task,onPick,options=[],done=false,spokenChoice,cueI
     <defs><linearGradient id={def+"-r"+i} x1="0%" x2="0%" y1="0%" y2="100%"><stop stopColor="#fff"/><stop offset=".48" stopColor={rcol}/><stop offset="1" stopColor={rcol} stopOpacity=".78"/></linearGradient></defs>
     <path d={`M${left} 51 H${Math.min(width-12,left+total+shift)}`} stroke="#EDF3F0" strokeWidth="3" strokeLinecap="round" />
     <path d={`M${left} 5 V60`} stroke={focusStart?"#a16207":"#64748b"} strokeWidth={focusStart?3:2} strokeDasharray="4 3" data-suku-focus={focusStart&&cueInProgress||undefined}/>
+    {measureCounts&&phase===i&&show<r.amount&&<path d={`M${left+show*32+2} 36 h28 v17 h-28z`} fill="none" stroke="#879D91" strokeWidth="1.5" strokeDasharray="3 3"/>}
     {spec.mode==="distance"?<g {...hit} className={ownHit?"sq-sukatan-hit":undefined}>
       <path d={`M${left} 37 H${end}`} stroke="#e7d8ac" strokeWidth="15" strokeLinecap="round"/>
       <path d={`M${left} 37 H${end}`} stroke={rcol} strokeWidth="3" strokeDasharray="5 5"/>

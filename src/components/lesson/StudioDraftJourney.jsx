@@ -1,3 +1,4 @@
+import { independentMeasureMove } from "@/lib/sukatanIndependentMeasure.mjs";
 import React,{useState} from "react";
 import confetti from "canvas-confetti";
 import StudyQuestPreviewTrail from "@/components/StudyQuestPreviewTrail";
@@ -43,6 +44,7 @@ export default function StudioDraftJourney({lesson,onExit,onPreviewComplete,live
  const flash=media.cards[memory];
  const cue=page==="bonus-intro"?"bonus-intro":page==="bonus-done"?"bonus-done":phase===5&&page==="core"?"closing":phase===0?"opening":phase===1?"teroka-"+example:phase===2?taskDone?"cuba-"+taskIndex+"-betul":taskWrong?(stepSpec?.hint?"cuba-"+taskIndex+"-"+step+"-cuba":"cuba-"+taskIndex+"-cuba"):"cuba-"+taskIndex+"-"+step:phase===3?"ingat-"+memory+(revealed?"-jawapan":"-teka"):answer===null?"soalan-"+qIndex+"-stem":right?"soalan-"+qIndex+"-betul":"soalan-"+qIndex+"-cuba";
  const [clipDone,setClipDone]=useState("");
+ const [builtUnits,setBuiltUnits]=useState({});
  const [visualAudio,setVisualAudio]=useState({});
  const visualStatus=(key,status,option=null)=>setVisualAudio({key,status,option,seconds:0});
  const visualTime=(key,seconds)=>setVisualAudio(v=>v.key===key?{...v,seconds}:v);
@@ -84,6 +86,16 @@ export default function StudioDraftJourney({lesson,onExit,onPreviewComplete,live
  }
  function doTask(option){
   if(taskDone)return;
+  if(task.interaction==="measure-build-compare"&&step<task.visual.rows.length){
+   const key=taskIndex+":"+step;
+   const move=independentMeasureMove(builtUnits[key]??0,task.visual.rows[step].amount,option);
+   if(move.result==="retry"){setTaskWrong(true);setReplay(r=>r+1);return;}
+   if(move.result==="place"){
+    setBuiltUnits(prev=>({...prev,[key]:move.next}));
+    setTaskWrong(false);
+    return;
+   }
+  }
   if(option!==stepSpec.target){setTaskWrong(true);setReplay(r=>r+1);return;}
   setTaskWrong(false);setStep(s=>s+1);
  }
@@ -103,8 +115,15 @@ export default function StudioDraftJourney({lesson,onExit,onPreviewComplete,live
  const demoWeight=weightDemo&&voice&&media.clips?.[cue]?{object:weightEnd||wt>=4,count:weightEnd?5:Math.max(0,Math.min(5,Math.floor((wt-6.3)/.85)))}:undefined;
  const firstClipDemo=phase===1&&media.kind==="ukur-panjang"&&example===0;
  const demoUnits=firstClipDemo&&voice&&media.clips?.[cue]&&!(visualAudio.key===cue&&["ended","blocked"].includes(visualAudio.status))?Math.max(0,Math.min(4,Math.floor((visualAudio.key===cue?visualAudio.seconds:0)-.3))):undefined;
+ // Time ranges use this exact teroka-2 asset's pause boundaries, in audio time.
+ const bodyDemo=phase===1&&media.kind==="ukur-panjang"&&example===2&&
+  media.clips?.[cue]?.endsWith("_speech_90d995c3.audio");
+ const sec=visualAudio.seconds??0;
+ const bodyCue=bodyDemo&&cueInProgress?(sec>=13.12&&sec<17.22?"depa":sec>=9.54&&sec<12.56?"langkah":sec>=6.60&&sec<9.24?"jengkal":null):null;
+ const measureCounts=task.interaction==="measure-build-compare"?
+  task.visual.rows.map((r,i)=>step>i?r.amount:step===i?builtUnits[taskIndex+":"+i]??0:0):undefined;
  const demoMoved=demo&&(!voice||!media.clips?.[cue]||visualAudio.key===cue&&(["blocked","ended"].includes(visualAudio.status)||visualAudio.seconds>=1.9));
- const diagram=(spec,attrs)=> <DraftDiagram media={media} spec={spec} spokenChoice={spokenChoice} cueInProgress={cueInProgress} {...attrs}/>;
+ const diagram=(spec,attrs)=> <DraftDiagram media={media} spec={spec} spokenChoice={spokenChoice} cueInProgress={cueInProgress} bodyCue={bodyCue} {...attrs}/>;
  const action=(label,onClick)=> <button type="button" className={WANG_PRIMARY} data-suku-next={goodCue} onClick={onClick}>{label}</button>;
  const opening=media.opening,closing=media.closing;
  const latestTask=media.practice[media.practice.length-1];
@@ -121,7 +140,7 @@ export default function StudioDraftJourney({lesson,onExit,onPreviewComplete,live
  {page==="core"&&<StudyQuestPreviewTrail stage={Math.min(phase,4)} furthest={Math.min(furthest,4)} done={phase===5} onSelect={pickPhase}/>}
  <article className={card}>
  {!quizPlan&&!taskPlan&&media.clips?.[cue]&&<WangNarration key={cue+":"+replay} slot={cue} clipUrl={media.clips[cue]} playbackRate={.88} waitForArt={cue==="opening"||cue==="closing"}
-  onTime={demo||firstClipDemo||weighDemo||weightDemo?seconds=>visualTime(cue,seconds):undefined} onStatus={x=>{visualStatus(cue,x);if(["ended","blocked","disabled"].includes(x))setClipDone(cue);else setClipDone("");}}/>}
+  onTime={demo||firstClipDemo||weighDemo||weightDemo||bodyDemo?seconds=>visualTime(cue,seconds):undefined} onStatus={x=>{visualStatus(cue,x);if(["ended","blocked","disabled"].includes(x))setClipDone(cue);else setClipDone("");}}/>}
  {page==="bonus-intro"?<><h3 className={title}>Latihan Bonus</h3><p>Nak cuba lagi? Jom jawab lima soalan bonus.</p>{action("Mula Bonus",startBonus)}</>:
  page==="bonus-done"?<><h3 className={title}>Syabas! Bonus selesai.</h3>{live?<SubtopicRewardNotice reward={settlement.bonus}/>:<p>Pratonton · +5 syiling contoh</p>}{action("Kembali ke Misi Berjaya",()=>setPage("core"))}</>:
  phase===5&&page==="core"?<><h3 className={title}>Misi Berjaya!</h3>{hero}
@@ -136,7 +155,7 @@ export default function StudioDraftJourney({lesson,onExit,onPreviewComplete,live
  <div className="flex flex-wrap justify-center gap-2">{example>0&&<button type="button" className={WANG_BUTTON} onClick={()=>setExample(i=>i-1)}>Contoh sebelumnya</button>}
  {example<media.explore.length-1?action("Lihat contoh seterusnya",()=>setExample(i=>i+1)):action("Pergi ke Cuba",()=>go(2))}</div></>:
  phase===2?<><h3 className={title}>Cuba · {taskIndex+1} / {media.practice.length}</h3>
- <p className="font-bold">{taskDone?task.feedback:stepSpec.say}</p>{diagram(task.visual,{phase:step,task,done:taskDone,onPick:taskDone?undefined:doTask,options:taskDone?[]:stepSpec.options})}
+ <p className="font-bold">{taskDone?task.feedback:stepSpec.say}</p>{diagram(task.visual,{phase:step,task,done:taskDone,onPick:taskDone?undefined:doTask,options:taskDone?[]:stepSpec.options,measureCounts})}
  {!taskDone&&(taskPlan?<SpokenChoiceButtons key={"task-"+taskIndex+"-"+step} plan={taskPlan} choices={stepSpec.options} label="Pilihan tindakan" active locked={false} selected={null} onChoose={i=>doTask(stepSpec.options[i])} rate={.88} onCue={visualStatus}/>:
  <div role="group" aria-label="Pilihan tindakan" className="grid gap-2 sm:grid-cols-2" data-suku-actions={goodCue}>
  {stepSpec.options.map(o=><button type="button" key={o} className={WANG_BUTTON+" leading-snug"} onClick={()=>doTask(o)}><span aria-hidden="true">{sukatanIcon(o)}</span>{o}</button>)}</div>)}
