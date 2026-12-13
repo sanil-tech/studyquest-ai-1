@@ -3168,5 +3168,1015 @@
       ],
       "master_pcm_sha256": "2ddac864b5433b5afa0954897b2d98f3e2ed7e38eaa353e10dd2b21e300977b0"
     }
+  },
+  "sukat-cecair": {
+    "opening": {
+      "text": "Hai, apa khabar? Dah sedia untuk mulakan pengembaraan hari ini? Aina dan Adam membawa dua bekas air yang berlainan bentuk. Suku mahu tahu bekas yang berisi lebih banyak air. Sukat air kedua-dua bekas dengan cawan yang sama. Tekan Mulakan Pengembaraan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9131dbd58cbb759d2f0a4998c00d3f33_speech_6fe79f19.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "closing": {
+      "text": "Syabas! Bekas B ada lebih banyak air. Pokok sudah disiram. Terima kasih kerana membantu Suku!",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8ff176409552eba2fdf36bbbb173f533_speech_e611bd69.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "bonus-intro": {
+      "text": "Nak cuba lagi? Jom jawab lima soalan bonus.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/489c63821ef597af6d9394b255c0d211_speech_25ff4984.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "bonus-done": {
+      "text": "Syabas! Semua soalan bonus selesai.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/25af752acd8b8bbbcf642bf62580cedd_speech_013fe7e0.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "teroka-0": {
+      "text": "Suku gunakan satu cawan untuk kedua-dua bekas. Isi cawan sampai tanda yang sama. Tekan Lihat contoh seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3e3f9c5a377c20177853dff4cd6d0782_speech_d860d29f.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "teroka-1": {
+      "text": "Tuang ke dalam jag kosong. Kira satu demi satu. Bekas A mengisi empat cawan. Tekan Lihat contoh seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/218c10ea82b4ea79843c1b0b0c0fc472_speech_da7c965f.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "teroka-2": {
+      "text": "Bekas B mengisi enam cawan. Enam lebih daripada empat. Bekas B lebih banyak air. Tekan Lihat contoh seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1466b13afff9f4b59b7e00a582c99f98_speech_4f4c68e8.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "teroka-3": {
+      "text": "Susu coklat empat cawan: paling banyak. Susu segar dua cawan: paling sedikit. Tekan Pergi ke Cuba.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fd22e38cc291980340cc8673ee8addfb_speech_493753f3.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "cuba-0-cuba": {
+      "text": "Lihat baki air dalam bekas A.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/52398d34868542b292cac5c9c9e2de8f_speech_26c3beec.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "cuba-0-betul": {
+      "text": "Bekas A berisi empat cawan. Tekan Cuba seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/731aaa43e1ef12f1b90750eb2cb826af_speech_0599a59a.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "cuba-1-cuba": {
+      "text": "Lihat rekod bilangan cawan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/248fb63c2d9eb87d847d77850597d0c2_speech_b77c39b2.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "cuba-1-betul": {
+      "text": "Jag merah mengisi lima cawan. Jag kuning mengisi tiga cawan. Tekan Pergi ke Ingat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/80a0cf2457ba9071729f46fa8077ee2d_speech_569baa88.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "ingat-0-teka": {
+      "text": "Bagaimana guna cawan untuk menyukat? Sentuh kad untuk semak.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fc612c5dd45979d14caaae2c2b78cae8_speech_8da10e7a.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "ingat-0-jawapan": {
+      "text": "Isi sampai tanda yang sama setiap kali. Tuang dan kira satu demi satu. Tekan Kad seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f832f0ed65ef7ddcd511b8cb38048c73_speech_044a74bb.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "ingat-1-teka": {
+      "text": "Mengapa guna cawan yang sama? Sentuh kad untuk semak.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d77d2c251d793c64f1e234f547ddc695_speech_15b122cc.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "ingat-1-jawapan": {
+      "text": "Supaya setiap cawan mewakili kuantiti air yang sama. Tekan Kad seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3e493039a370fa1a6532d1175df0fb6c_speech_6c7af211.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "ingat-2-teka": {
+      "text": "Dua jag mempunyai empat cawan dan enam cawan. Yang mana lebih banyak? Sentuh kad untuk semak.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/794ec9a952c9939165a230ec51de97e6_speech_9eff8b9d.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "ingat-2-jawapan": {
+      "text": "Jag dengan enam cawan, apabila cawan sama saiz dan diisi sama paras. Tekan Kad seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5abe953bd3f356b6068b8360b1a9acd6_speech_f9896b38.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "ingat-3-teka": {
+      "text": "Selepas menyukat, apa yang kita catat? Sentuh kad untuk semak.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/898d76c30ebb310de0e10b0b264941db_speech_ef62061d.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "ingat-3-jawapan": {
+      "text": "Catat bilangan cawan bagi setiap bekas. Kemudian, bandingkan. Tekan Pergi ke Pengukuhan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2b139f9044100846f7f3a8a3fc2ed314_speech_5a2cdf40.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-0-cuba": {
+      "text": "Bilang setiap cawan yang sudah dituang.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5da17d670611d7c1468be95cfba5492f_speech_43cfb7e6.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-0-betul": {
+      "text": "Betul! Jag itu berisi tiga cawan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b6ed0a4de40c73ac8bef6b19c5c2ca88_speech_f2186500.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-1-cuba": {
+      "text": "Lihat bilangan cawan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6e999d6fd9ae89492fc1f7eee821ee6b_speech_e2fe8d7c.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-1-betul": {
+      "text": "Betul! Bekas C lima cawan. Bekas D dua cawan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/636a31c27b005f6118b299564510bc2e_speech_e267c4c0.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-2-cuba": {
+      "text": "Kira setiap cawan yang diisi sampai tanda.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/632768542aa3e4ea8bab0d981b8d1248_speech_e91f6242.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-2-betul": {
+      "text": "Betul! Unit sama membolehkan kita banding bilangan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/28b76ba52dc310a3a7aec183daf18d1e_speech_79a6a2c8.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-3-cuba": {
+      "text": "Kira setiap cawan yang diisi sampai tanda.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/632768542aa3e4ea8bab0d981b8d1248_speech_e91f6242.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-3-betul": {
+      "text": "Betul! Kira satu sukatan apabila air sampai tanda isi yang dipilih. Dalam gambar, tanda itu di atas.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/58d58fa7ad35032b46d3f347215044f7_speech_c6efc481.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-4-cuba": {
+      "text": "Kira setiap cawan yang diisi sampai tanda.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/632768542aa3e4ea8bab0d981b8d1248_speech_e91f6242.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-4-betul": {
+      "text": "Betul! Cawan sama saiz dan bilangannya sama.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2272f1b88c5aec4cc4eb91e09a80315c_speech_88dd7702.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-5-cuba": {
+      "text": "Kira setiap cawan yang diisi sampai tanda.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/632768542aa3e4ea8bab0d981b8d1248_speech_e91f6242.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-5-betul": {
+      "text": "Betul! Dari empat: lima, enam. Dua cawan perlu ditambah.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fd4d305d3197674d40ade7a83d904723_speech_2c2fe95e.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-6-cuba": {
+      "text": "Kira setiap cawan yang diisi sampai tanda.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/632768542aa3e4ea8bab0d981b8d1248_speech_e91f6242.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-6-betul": {
+      "text": "Betul! Cawan berlainan saiz perlu disukat semula dengan cawan yang sama.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0f1588322532c530af94b62e077e535a_speech_3ba0e541.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-7-cuba": {
+      "text": "Kira setiap cawan yang diisi sampai tanda.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/632768542aa3e4ea8bab0d981b8d1248_speech_e91f6242.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-7-betul": {
+      "text": "Betul! Dua ialah bilangan paling sedikit.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/88ea0d3bc4f043a25a518739a098ff61_speech_a95813e9.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-8-cuba": {
+      "text": "Kira setiap cawan yang diisi sampai tanda.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/632768542aa3e4ea8bab0d981b8d1248_speech_e91f6242.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-8-betul": {
+      "text": "Betul! Kira semua cawan sehingga bekas kosong.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5706d4dd2238fdb85a99d577f333c480_speech_a0fb3df9.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-9-cuba": {
+      "text": "Kira setiap cawan yang diisi sampai tanda.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/632768542aa3e4ea8bab0d981b8d1248_speech_e91f6242.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-9-betul": {
+      "text": "Betul! Jag B mengandungi lima cawan yang diperlukan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/10edd56c692d8617edf17664f3e8f367_speech_e4e11b08.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "cuba-0-0": {
+      "text": "Sentuh cawan untuk tuang sukatan pertama.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/18a806fd72d4d62b6f00bb922c35423c_studyquest-sukat-cecair-take-cuba-0-0-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-0-0",
+      "range_seconds": [
+        0,
+        3.075
+      ],
+      "master_pcm_sha256": "fa95d12dfe42ea7455ac3d450a2a10c67d10059070cc43155a7a4f63928d801e"
+    },
+    "cuba-0-0-pilihan-0": {
+      "text": "Tuang satu cawan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a6fc138c677c0411fca94dbb6265f910_studyquest-sukat-cecair-take-cuba-0-0-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-0-0",
+      "range_seconds": [
+        3.075,
+        4.87
+      ],
+      "master_pcm_sha256": "fa95d12dfe42ea7455ac3d450a2a10c67d10059070cc43155a7a4f63928d801e"
+    },
+    "cuba-0-0-pilihan-1": {
+      "text": "Sudah kosong.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/aa22ee016dd15cd4dea8dff318c0ce49_studyquest-sukat-cecair-take-cuba-0-0-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-0-0",
+      "range_seconds": [
+        4.87,
+        6.2
+      ],
+      "master_pcm_sha256": "fa95d12dfe42ea7455ac3d450a2a10c67d10059070cc43155a7a4f63928d801e"
+    },
+    "cuba-0-1": {
+      "text": "Sentuh cawan untuk tuang satu sukatan lagi.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/07ac856a8c47ed87ae2c0eca68dfddfe_studyquest-sukat-cecair-take-cuba-0-1-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-0-1",
+      "range_seconds": [
+        0,
+        3.725
+      ],
+      "master_pcm_sha256": "c1d198aef89516c4a115a4f5e70cb39d8edeb07cd7816b4d8c3c15322faf2fdb"
+    },
+    "cuba-0-1-pilihan-0": {
+      "text": "Tuang satu cawan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5dd90017794b7d7653da113f7f579282_studyquest-sukat-cecair-take-cuba-0-1-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-0-1",
+      "range_seconds": [
+        3.725,
+        5.905
+      ],
+      "master_pcm_sha256": "c1d198aef89516c4a115a4f5e70cb39d8edeb07cd7816b4d8c3c15322faf2fdb"
+    },
+    "cuba-0-1-pilihan-1": {
+      "text": "Sudah kosong.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/efc7964291b596830e53fb30dfbd111a_studyquest-sukat-cecair-take-cuba-0-1-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-0-1",
+      "range_seconds": [
+        5.905,
+        7.36
+      ],
+      "master_pcm_sha256": "c1d198aef89516c4a115a4f5e70cb39d8edeb07cd7816b4d8c3c15322faf2fdb"
+    },
+    "cuba-0-2": {
+      "text": "Sentuh cawan untuk tuang satu sukatan lagi.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f353a7da56ab5029f3a1fa3f09b11e37_studyquest-sukat-cecair-take-cuba-0-2-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-0-2",
+      "range_seconds": [
+        0,
+        4.115
+      ],
+      "master_pcm_sha256": "4c3bf3abe9e64fffaff60e624fa8f7c62fd35486e63698aa785e7af106eb7963"
+    },
+    "cuba-0-2-pilihan-0": {
+      "text": "Tuang satu cawan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f117567f87cc312ff62a048376053663_studyquest-sukat-cecair-take-cuba-0-2-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-0-2",
+      "range_seconds": [
+        4.115,
+        6.37
+      ],
+      "master_pcm_sha256": "4c3bf3abe9e64fffaff60e624fa8f7c62fd35486e63698aa785e7af106eb7963"
+    },
+    "cuba-0-2-pilihan-1": {
+      "text": "Sudah kosong.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/34db08e29ba884478cdba96770d70736_studyquest-sukat-cecair-take-cuba-0-2-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-0-2",
+      "range_seconds": [
+        6.37,
+        7.92
+      ],
+      "master_pcm_sha256": "4c3bf3abe9e64fffaff60e624fa8f7c62fd35486e63698aa785e7af106eb7963"
+    },
+    "cuba-0-3": {
+      "text": "Sentuh cawan untuk tuang satu sukatan lagi.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ceb7935c69ba84eaa16e04c2f87b76f0_studyquest-sukat-cecair-take-cuba-0-3-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-0-3",
+      "range_seconds": [
+        0,
+        3.665
+      ],
+      "master_pcm_sha256": "713e50c62226d0b26a79e74b8d0039bf6bf0819e6e3cd5e1723cdfbc2b850378"
+    },
+    "cuba-0-3-pilihan-0": {
+      "text": "Tuang satu cawan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7793bfe6054663ca1544e8aa5b3a7a4a_studyquest-sukat-cecair-take-cuba-0-3-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-0-3",
+      "range_seconds": [
+        3.665,
+        5.905
+      ],
+      "master_pcm_sha256": "713e50c62226d0b26a79e74b8d0039bf6bf0819e6e3cd5e1723cdfbc2b850378"
+    },
+    "cuba-0-3-pilihan-1": {
+      "text": "Sudah kosong.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/67fdd605cd669909bb38adf02df9833b_studyquest-sukat-cecair-take-cuba-0-3-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-0-3",
+      "range_seconds": [
+        5.905,
+        7.6
+      ],
+      "master_pcm_sha256": "713e50c62226d0b26a79e74b8d0039bf6bf0819e6e3cd5e1723cdfbc2b850378"
+    },
+    "cuba-0-4": {
+      "text": "Bekas sudah kosong. Tekan Sudah kosong.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9622bc89cebeef8325c6ac3f7b8891cb_studyquest-sukat-cecair-take-cuba-0-4-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-0-4",
+      "range_seconds": [
+        0,
+        4.425
+      ],
+      "master_pcm_sha256": "0c9ac428491b30f55f85bf2763105bf919120432571d7c1c80ea997310075b81"
+    },
+    "cuba-0-4-pilihan-0": {
+      "text": "Tuang satu cawan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d470ee96a88667c822cc5d6d5b08d39a_studyquest-sukat-cecair-take-cuba-0-4-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-0-4",
+      "range_seconds": [
+        4.425,
+        6.365
+      ],
+      "master_pcm_sha256": "0c9ac428491b30f55f85bf2763105bf919120432571d7c1c80ea997310075b81"
+    },
+    "cuba-0-4-pilihan-1": {
+      "text": "Sudah kosong.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4ab4c8e9b20c2b3f07d17b4bd23296e0_studyquest-sukat-cecair-take-cuba-0-4-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-0-4",
+      "range_seconds": [
+        6.365,
+        8.08
+      ],
+      "master_pcm_sha256": "0c9ac428491b30f55f85bf2763105bf919120432571d7c1c80ea997310075b81"
+    },
+    "cuba-1-0": {
+      "text": "Sentuh jag merah untuk menyukat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ed9aeb1b17031cbe1388851b351ba600_studyquest-sukat-cecair-take-cuba-1-0-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-1-0",
+      "range_seconds": [
+        0,
+        2.865
+      ],
+      "master_pcm_sha256": "730e377586c6f24c64179247cc698aafa3365bb0ec34e354398ea0cee27c207a"
+    },
+    "cuba-1-0-pilihan-0": {
+      "text": "Sukat jag merah.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/154c71f1ec30953a40498500e2845f76_studyquest-sukat-cecair-take-cuba-1-0-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-1-0",
+      "range_seconds": [
+        2.865,
+        5.11
+      ],
+      "master_pcm_sha256": "730e377586c6f24c64179247cc698aafa3365bb0ec34e354398ea0cee27c207a"
+    },
+    "cuba-1-0-pilihan-1": {
+      "text": "Sukat jag kuning.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a025cb4d27bcb65ae7ad2e1cf5a21de2_studyquest-sukat-cecair-take-cuba-1-0-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-1-0",
+      "range_seconds": [
+        5.11,
+        7.08
+      ],
+      "master_pcm_sha256": "730e377586c6f24c64179247cc698aafa3365bb0ec34e354398ea0cee27c207a"
+    },
+    "cuba-1-1": {
+      "text": "Sentuh jag kuning untuk menyukat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/338980782f2edfdc5acef9fe31255b38_studyquest-sukat-cecair-take-cuba-1-1-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-1-1",
+      "range_seconds": [
+        0,
+        2.935
+      ],
+      "master_pcm_sha256": "32071f314d731c03bedd7a496913ed8b3a9bea3bbe2514cb1c2246bea91c76ad"
+    },
+    "cuba-1-1-pilihan-0": {
+      "text": "Sukat jag merah.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a191a8c1ac32d76fa1e3700e854d60bd_studyquest-sukat-cecair-take-cuba-1-1-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-1-1",
+      "range_seconds": [
+        2.935,
+        5.31
+      ],
+      "master_pcm_sha256": "32071f314d731c03bedd7a496913ed8b3a9bea3bbe2514cb1c2246bea91c76ad"
+    },
+    "cuba-1-1-pilihan-1": {
+      "text": "Sukat jag kuning.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/575f68da589c88048400acff47b97f58_studyquest-sukat-cecair-take-cuba-1-1-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-1-1",
+      "range_seconds": [
+        5.31,
+        7.4
+      ],
+      "master_pcm_sha256": "32071f314d731c03bedd7a496913ed8b3a9bea3bbe2514cb1c2246bea91c76ad"
+    },
+    "cuba-1-2": {
+      "text": "Sentuh jag yang mengandungi lebih banyak air.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ac4f40812dc058a4952e44df2692dca8_studyquest-sukat-cecair-take-cuba-1-2-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-1-2",
+      "range_seconds": [
+        0,
+        3.695
+      ],
+      "master_pcm_sha256": "3650cb7b7da61f15e1b2d728368b53b590201fea120cb5d58cbecec009921539"
+    },
+    "cuba-1-2-pilihan-0": {
+      "text": "Jag kuning.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f66fda840024d3cd5f4b46e8783e7fb0_studyquest-sukat-cecair-take-cuba-1-2-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-1-2",
+      "range_seconds": [
+        3.695,
+        5.505
+      ],
+      "master_pcm_sha256": "3650cb7b7da61f15e1b2d728368b53b590201fea120cb5d58cbecec009921539"
+    },
+    "cuba-1-2-pilihan-1": {
+      "text": "Jag merah.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8719c5470ca23d9155e7255fd9cc4aa4_studyquest-sukat-cecair-take-cuba-1-2-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "cuba-1-2",
+      "range_seconds": [
+        5.505,
+        7.08
+      ],
+      "master_pcm_sha256": "3650cb7b7da61f15e1b2d728368b53b590201fea120cb5d58cbecec009921539"
+    },
+    "soalan-0-stem": {
+      "text": "Berapa cawan air dari jag? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f835339a6c174d7e544e0c2da7816573_studyquest-sukat-cecair-take-soalan-0-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-0",
+      "range_seconds": [
+        0,
+        4.09
+      ],
+      "master_pcm_sha256": "9e4b6136677046ff5c707e8ba9efc19f4b243d390c98e079b4d68a18ce42fe0f"
+    },
+    "soalan-0-pilihan-0": {
+      "text": "lima cawan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4b255aa28ed057e7c4c96937552fb6cc_studyquest-sukat-cecair-take-soalan-0-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-0",
+      "range_seconds": [
+        4.09,
+        5.795
+      ],
+      "master_pcm_sha256": "9e4b6136677046ff5c707e8ba9efc19f4b243d390c98e079b4d68a18ce42fe0f"
+    },
+    "soalan-0-pilihan-1": {
+      "text": "tiga cawan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6a9a7eb3fdc87e4bf2241772487940a2_studyquest-sukat-cecair-take-soalan-0-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-0",
+      "range_seconds": [
+        5.795,
+        7.325
+      ],
+      "master_pcm_sha256": "9e4b6136677046ff5c707e8ba9efc19f4b243d390c98e079b4d68a18ce42fe0f"
+    },
+    "soalan-0-pilihan-2": {
+      "text": "empat cawan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c535e940cbc9d7317d745ee959d9a111_studyquest-sukat-cecair-take-soalan-0-part-3.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-0",
+      "range_seconds": [
+        7.325,
+        8.72
+      ],
+      "master_pcm_sha256": "9e4b6136677046ff5c707e8ba9efc19f4b243d390c98e079b4d68a18ce42fe0f"
+    },
+    "soalan-1-stem": {
+      "text": "Bekas mana lebih banyak air? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/066b6f175df10f45abe45309599d041d_studyquest-sukat-cecair-take-soalan-1-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-1",
+      "range_seconds": [
+        0,
+        4.16
+      ],
+      "master_pcm_sha256": "04482967fae84764258ed4681a2ac3cfd74454d4f6c0090b9fa695563e4af12d"
+    },
+    "soalan-1-pilihan-0": {
+      "text": "Bekas C.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/09c487fb497ee375130639d6e184bc79_studyquest-sukat-cecair-take-soalan-1-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-1",
+      "range_seconds": [
+        4.16,
+        5.77
+      ],
+      "master_pcm_sha256": "04482967fae84764258ed4681a2ac3cfd74454d4f6c0090b9fa695563e4af12d"
+    },
+    "soalan-1-pilihan-1": {
+      "text": "Bekas D.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4715f576ffae2e08141ff9a9ffb02501_studyquest-sukat-cecair-take-soalan-1-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-1",
+      "range_seconds": [
+        5.77,
+        7.295
+      ],
+      "master_pcm_sha256": "04482967fae84764258ed4681a2ac3cfd74454d4f6c0090b9fa695563e4af12d"
+    },
+    "soalan-1-pilihan-2": {
+      "text": "Sama banyak.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/63d67acf469e8571e7d4f2da5bf71108_studyquest-sukat-cecair-take-soalan-1-part-3.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-1",
+      "range_seconds": [
+        7.295,
+        8.56
+      ],
+      "master_pcm_sha256": "04482967fae84764258ed4681a2ac3cfd74454d4f6c0090b9fa695563e4af12d"
+    },
+    "soalan-2-stem": {
+      "text": "Sukat bekas A dan B. Cawan mana patut digunakan? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4bb9cf65f20125b4dec362dbe30dbfb1_studyquest-sukat-cecair-take-soalan-2-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-2",
+      "range_seconds": [
+        0,
+        6.24
+      ],
+      "master_pcm_sha256": "5e2425626849d8f3c1abca38c1357c8dfadc338e7fe08df9adee798e8fb79e31"
+    },
+    "soalan-2-pilihan-0": {
+      "text": "Cawan yang sama.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9607bae2dcbecae6c39dabb11f4a455d_studyquest-sukat-cecair-take-soalan-2-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-2",
+      "range_seconds": [
+        6.24,
+        7.98
+      ],
+      "master_pcm_sha256": "5e2425626849d8f3c1abca38c1357c8dfadc338e7fe08df9adee798e8fb79e31"
+    },
+    "soalan-2-pilihan-1": {
+      "text": "Cawan berlainan saiz.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/471583b11dd571e5869e337b862e004d_studyquest-sukat-cecair-take-soalan-2-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-2",
+      "range_seconds": [
+        7.98,
+        10.07
+      ],
+      "master_pcm_sha256": "5e2425626849d8f3c1abca38c1357c8dfadc338e7fe08df9adee798e8fb79e31"
+    },
+    "soalan-2-pilihan-2": {
+      "text": "Tukar cawan setiap kali.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c9758e4f4960161eca6214ae6215349f_studyquest-sukat-cecair-take-soalan-2-part-3.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-2",
+      "range_seconds": [
+        10.07,
+        11.92
+      ],
+      "master_pcm_sha256": "5e2425626849d8f3c1abca38c1357c8dfadc338e7fe08df9adee798e8fb79e31"
+    },
+    "soalan-3-stem": {
+      "text": "Cawan mana diisi sampai tanda paling atas? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/60b34fc05090bec99af805810734081f_studyquest-sukat-cecair-take-soalan-3-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-3",
+      "range_seconds": [
+        0,
+        5.195
+      ],
+      "master_pcm_sha256": "deedc8d64ebfe023a122ca9c183704289bdcabe4ad6fcd3176fb47a57cfee6f0"
+    },
+    "soalan-3-pilihan-0": {
+      "text": "Cawan A.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e0f724d9156a4d4cf7b63802aba08f5d_studyquest-sukat-cecair-take-soalan-3-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-3",
+      "range_seconds": [
+        5.195,
+        6.61
+      ],
+      "master_pcm_sha256": "deedc8d64ebfe023a122ca9c183704289bdcabe4ad6fcd3176fb47a57cfee6f0"
+    },
+    "soalan-3-pilihan-1": {
+      "text": "Cawan B.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/48ec0d8db20544e305fad0f8baa8e8fe_studyquest-sukat-cecair-take-soalan-3-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-3",
+      "range_seconds": [
+        6.61,
+        8.06
+      ],
+      "master_pcm_sha256": "deedc8d64ebfe023a122ca9c183704289bdcabe4ad6fcd3176fb47a57cfee6f0"
+    },
+    "soalan-3-pilihan-2": {
+      "text": "Cawan C.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ca06e015618b8d757a79435b22bc5c94_studyquest-sukat-cecair-take-soalan-3-part-3.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-3",
+      "range_seconds": [
+        8.06,
+        9.4
+      ],
+      "master_pcm_sha256": "deedc8d64ebfe023a122ca9c183704289bdcabe4ad6fcd3176fb47a57cfee6f0"
+    },
+    "soalan-4-stem": {
+      "text": "Dua jag masing-masing tiga cawan sama saiz. Bagaimana isi padunya? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e861c09f58e79b0e683d021a47f68bdd_studyquest-sukat-cecair-take-soalan-4-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-4",
+      "range_seconds": [
+        0,
+        7.33
+      ],
+      "master_pcm_sha256": "55869449cf98ef0c3536d1ec792bf4b123f20a7717464d45b810907b8eb379b2"
+    },
+    "soalan-4-pilihan-0": {
+      "text": "Sama banyak.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/cd1a2935a599f994c628e799c9187743_studyquest-sukat-cecair-take-soalan-4-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-4",
+      "range_seconds": [
+        7.33,
+        8.775
+      ],
+      "master_pcm_sha256": "55869449cf98ef0c3536d1ec792bf4b123f20a7717464d45b810907b8eb379b2"
+    },
+    "soalan-4-pilihan-1": {
+      "text": "Kiri lebih banyak.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0729d794fc7bd059c0dbf7a6b4b76b18_studyquest-sukat-cecair-take-soalan-4-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-4",
+      "range_seconds": [
+        8.775,
+        10.48
+      ],
+      "master_pcm_sha256": "55869449cf98ef0c3536d1ec792bf4b123f20a7717464d45b810907b8eb379b2"
+    },
+    "soalan-4-pilihan-2": {
+      "text": "Kanan lebih banyak.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/56be1be3c94eec48bfc9139c26e8b331_studyquest-sukat-cecair-take-soalan-4-part-3.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-4",
+      "range_seconds": [
+        10.48,
+        12.12
+      ],
+      "master_pcm_sha256": "55869449cf98ef0c3536d1ec792bf4b123f20a7717464d45b810907b8eb379b2"
+    },
+    "soalan-5-stem": {
+      "text": "A empat cawan, B enam cawan. Berapa cawan tambahan diperlukan oleh A supaya sama dengan B? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/be8018b5401bb50722975fcb1e9546e6_studyquest-sukat-cecair-take-soalan-5-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-5",
+      "range_seconds": [
+        0,
+        11.2
+      ],
+      "master_pcm_sha256": "c08b004618f1f5b5316d8e8942e2af517c89f123a43fd47ae774a3f2e439c9d0"
+    },
+    "soalan-5-pilihan-0": {
+      "text": "satu cawan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/575657f8327b99f916aebfa0600411b2_studyquest-sukat-cecair-take-soalan-5-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-5",
+      "range_seconds": [
+        11.2,
+        13.1
+      ],
+      "master_pcm_sha256": "c08b004618f1f5b5316d8e8942e2af517c89f123a43fd47ae774a3f2e439c9d0"
+    },
+    "soalan-5-pilihan-1": {
+      "text": "tiga cawan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0fca8e88a300726f3a12eb72a5fdae30_studyquest-sukat-cecair-take-soalan-5-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-5",
+      "range_seconds": [
+        13.1,
+        14.77
+      ],
+      "master_pcm_sha256": "c08b004618f1f5b5316d8e8942e2af517c89f123a43fd47ae774a3f2e439c9d0"
+    },
+    "soalan-5-pilihan-2": {
+      "text": "dua cawan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9814f80c8c442a490a57e495fb5465fa_studyquest-sukat-cecair-take-soalan-5-part-3.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-5",
+      "range_seconds": [
+        14.77,
+        16.28
+      ],
+      "master_pcm_sha256": "c08b004618f1f5b5316d8e8942e2af517c89f123a43fd47ae774a3f2e439c9d0"
+    },
+    "soalan-6-stem": {
+      "text": "A tiga cawan kecil dan B dua cawan besar. Boleh terus pilih A sebagai paling banyak? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ea0f8274184a08b5d2c9269d2956ca61_studyquest-sukat-cecair-take-soalan-6-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-6",
+      "range_seconds": [
+        0,
+        6.64
+      ],
+      "master_pcm_sha256": "4214e77974f0431b9f4e838f00a707c0196d821ebb923e7862aee64e295cd9cc"
+    },
+    "soalan-6-pilihan-0": {
+      "text": "Ya, tiga lebih daripada dua.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e4eea4dbda5700e3bfbd71dd13649eb6_studyquest-sukat-cecair-take-soalan-6-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-6",
+      "range_seconds": [
+        6.64,
+        9.48
+      ],
+      "master_pcm_sha256": "4214e77974f0431b9f4e838f00a707c0196d821ebb923e7862aee64e295cd9cc"
+    },
+    "soalan-6-pilihan-1": {
+      "text": "Belum, sukat dengan cawan yang sama.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2032e1662cf8e6b8612e502a2401d834_studyquest-sukat-cecair-take-soalan-6-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-6",
+      "range_seconds": [
+        9.48,
+        12.205
+      ],
+      "master_pcm_sha256": "4214e77974f0431b9f4e838f00a707c0196d821ebb923e7862aee64e295cd9cc"
+    },
+    "soalan-6-pilihan-2": {
+      "text": "Tidak, dua lebih daripada tiga.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b683f114729b7a45ebeb4d517f0b534e_studyquest-sukat-cecair-take-soalan-6-part-3.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-6",
+      "range_seconds": [
+        12.205,
+        14.4
+      ],
+      "master_pcm_sha256": "4214e77974f0431b9f4e838f00a707c0196d821ebb923e7862aee64e295cd9cc"
+    },
+    "soalan-7-stem": {
+      "text": "Bekas A ada dua cawan, B lima, C empat. Mana paling sedikit? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/55dfbb40c90a6eab9ffd7d3bc468f8b9_studyquest-sukat-cecair-take-soalan-7-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-7",
+      "range_seconds": [
+        0,
+        8.685
+      ],
+      "master_pcm_sha256": "e1c4d54b12c1206510974f03a36cc95a6fdc71debee4be7d5d64217c4da00868"
+    },
+    "soalan-7-pilihan-0": {
+      "text": "A.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/edbebceba9d2dbced3a26a4dafb82946_studyquest-sukat-cecair-take-soalan-7-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-7",
+      "range_seconds": [
+        8.685,
+        9.8
+      ],
+      "master_pcm_sha256": "e1c4d54b12c1206510974f03a36cc95a6fdc71debee4be7d5d64217c4da00868"
+    },
+    "soalan-7-pilihan-1": {
+      "text": "B.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d0225377f3bad1858f7270936771188d_studyquest-sukat-cecair-take-soalan-7-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-7",
+      "range_seconds": [
+        9.8,
+        10.98
+      ],
+      "master_pcm_sha256": "e1c4d54b12c1206510974f03a36cc95a6fdc71debee4be7d5d64217c4da00868"
+    },
+    "soalan-7-pilihan-2": {
+      "text": "C.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/bf58dcd1cf1cea263713f46a077269c9_studyquest-sukat-cecair-take-soalan-7-part-3.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-7",
+      "range_seconds": [
+        10.98,
+        12
+      ],
+      "master_pcm_sha256": "e1c4d54b12c1206510974f03a36cc95a6fdc71debee4be7d5d64217c4da00868"
+    },
+    "soalan-8-stem": {
+      "text": "Air masih ada selepas satu cawan dituang. Apa langkah seterusnya? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7cef72cda2a89f6c9e4929f93b701556_studyquest-sukat-cecair-take-soalan-8-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-8",
+      "range_seconds": [
+        0,
+        6.775
+      ],
+      "master_pcm_sha256": "c84a1963cab016e9ca7559209e65cb2e858d0eea3e917097d403c30e8e630667"
+    },
+    "soalan-8-pilihan-0": {
+      "text": "Berhenti.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9cfa6fe27e96a6d9c552165c584c619c_studyquest-sukat-cecair-take-soalan-8-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-8",
+      "range_seconds": [
+        6.775,
+        8.245
+      ],
+      "master_pcm_sha256": "c84a1963cab016e9ca7559209e65cb2e858d0eea3e917097d403c30e8e630667"
+    },
+    "soalan-8-pilihan-1": {
+      "text": "Banding terus.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0a85bc3870f502017e3637d172592980_studyquest-sukat-cecair-take-soalan-8-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-8",
+      "range_seconds": [
+        8.245,
+        10.09
+      ],
+      "master_pcm_sha256": "c84a1963cab016e9ca7559209e65cb2e858d0eea3e917097d403c30e8e630667"
+    },
+    "soalan-8-pilihan-2": {
+      "text": "Terus sukat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6791149b590bb9f603ae6797ee8b48b9_studyquest-sukat-cecair-take-soalan-8-part-3.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-8",
+      "range_seconds": [
+        10.09,
+        11.36
+      ],
+      "master_pcm_sha256": "c84a1963cab016e9ca7559209e65cb2e858d0eea3e917097d403c30e8e630667"
+    },
+    "soalan-9-stem": {
+      "text": "Pokok perlu tepat lima cawan. Jag mana sesuai? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/93db3b3e63170a6a43cabeddcf220227_studyquest-sukat-cecair-take-soalan-9-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-9",
+      "range_seconds": [
+        0,
+        5.38
+      ],
+      "master_pcm_sha256": "2339c190ff66c7a0dd5d884c261c97a12a46a9acc9ab88d236c624878223e2fe"
+    },
+    "soalan-9-pilihan-0": {
+      "text": "A, empat cawan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/16e3e1e8ca507f1a4899b29fa3d7e719_studyquest-sukat-cecair-take-soalan-9-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-9",
+      "range_seconds": [
+        5.38,
+        6.985
+      ],
+      "master_pcm_sha256": "2339c190ff66c7a0dd5d884c261c97a12a46a9acc9ab88d236c624878223e2fe"
+    },
+    "soalan-9-pilihan-1": {
+      "text": "B, lima cawan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5f96b82bea108cc604ebb462cec2a54e_studyquest-sukat-cecair-take-soalan-9-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-9",
+      "range_seconds": [
+        6.985,
+        8.585
+      ],
+      "master_pcm_sha256": "2339c190ff66c7a0dd5d884c261c97a12a46a9acc9ab88d236c624878223e2fe"
+    },
+    "soalan-9-pilihan-2": {
+      "text": "C, enam cawan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2a6f7e1d940d5d0c426994cdb9350885_studyquest-sukat-cecair-take-soalan-9-part-3.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "soalan-9",
+      "range_seconds": [
+        8.585,
+        10.24
+      ],
+      "master_pcm_sha256": "2339c190ff66c7a0dd5d884c261c97a12a46a9acc9ab88d236c624878223e2fe"
+    }
   }
 }
