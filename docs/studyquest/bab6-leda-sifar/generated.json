@@ -1,0 +1,206 @@
+{
+  "Tindih klip.": {
+    "text": "Tindih klip.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/365336bd0bbdddf2118ecf8008814b2f_speech_8ffdc029.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Nak cuba lagi? Jom jawab lima soalan bonus.": {
+    "text": "Nak cuba lagi? Jom jawab lima soalan bonus.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/489c63821ef597af6d9394b255c0d211_speech_25ff4984.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Syabas! Semua soalan bonus selesai.": {
+    "text": "Syabas! Semua soalan bonus selesai.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/25af752acd8b8bbbcf642bf62580cedd_speech_013fe7e0.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Suku letak klip pertama tepat di hujung kiri. Semua klip sama saiz. Susun rapat dan jangan tindih. Tekan Lihat contoh seterusnya.": {
+    "text": "Suku letak klip pertama tepat di hujung kiri. Semua klip sama saiz. Susun rapat dan jangan tindih. Tekan Lihat contoh seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4b7c19720b6e8a0d73fc2106cbe6ebb5_speech_905c8cb2.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Rapat tanpa ruang dan tanpa tindih. Tekan Kad seterusnya.": {
+    "text": "Rapat tanpa ruang dan tanpa tindih. Tekan Kad seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/76c306ee9e1f2627252ee2d0ed0716cd_speech_dbd07fe1.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Betul! Ada lima klip tanpa ruang atau tindih.": {
+    "text": "Betul! Ada lima klip tanpa ruang atau tindih.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/468e2cb71ce1ac906020ea9a8d1d3b89_speech_cf35cfd2.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Susun klip dari pangkal, rapat tanpa tindih.": {
+    "text": "Susun klip dari pangkal, rapat tanpa tindih.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ae5b7323dc7ce4687e87dbaed3a8a753_speech_9488559b.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Betul! Gambar A: klip rapat, tanpa ruang dan tanpa tindih.": {
+    "text": "Betul! Gambar A: klip rapat, tanpa ruang dan tanpa tindih.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a79398cbf55f9be7067bd214f8079df6_speech_508fd24a.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Bilang kiub pada setiap kayu. Semua kiub sama saiz.": {
+    "text": "Bilang kiub pada setiap kayu. Semua kiub sama saiz.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c6abc1ea9bb043fd727ecf0f646303b8_speech_ac88b2a9.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Betul! Tujuh paling banyak dan semua kiub sama panjang.": {
+    "text": "Betul! Tujuh paling banyak dan semua kiub sama panjang.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/bab5fa6da3ab43dfd627c58ea8ba0346_speech_043fe8cd.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Bolehkah terus banding lima klip kecil dengan empat klip besar? Sentuh satu jawapan.": {
+    "text": "Bolehkah terus banding lima klip kecil dengan empat klip besar? Sentuh satu jawapan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8e096e8e809f822cb73c08cbee251800_speech_28af6277.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Ya, lima lebih besar.": {
+    "text": "Ya, lima lebih besar.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fae224ef00b5069d2bba99838bb01892_speech_0c540b4b.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Belum, ukur dengan klip sama saiz.": {
+    "text": "Belum, ukur dengan klip sama saiz.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/aa95355aec67d3912a17fd50f06d3856_speech_102de9f5.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Ya, saiz tidak penting.": {
+    "text": "Ya, saiz tidak penting.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a61eec7abe5b5d0959314b19da4745eb_speech_4b81b084.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Kayu A tujuh kiub, B empat kiub, C enam kiub. Mana paling panjang? Sentuh satu jawapan.": {
+    "text": "Kayu A tujuh kiub, B empat kiub, C enam kiub. Mana paling panjang? Sentuh satu jawapan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2c05c26b899d2f55e65fdf8189e0e231_speech_7a625ac6.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Lihat saiz klip. Adakah klip sama saiz?": {
+    "text": "Lihat saiz klip. Adakah klip sama saiz?",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3c153ab1bf529fb31f7e5b6222e4b1df_speech_570e6171.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Betul! Saiz unit berbeza, jadi bilangan tak boleh terus dibanding.": {
+    "text": "Betul! Saiz unit berbeza, jadi bilangan tak boleh terus dibanding.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0157eb2e3571c74ac53638aad69fd47a_speech_68f40c4b.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Tambah ruang.": {
+    "text": "Tambah ruang.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/016e9394a5c4c5d44f467f109561f855_speech_f7541368.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Ada ruang di antara klip. Apa kamu buat? Sentuh satu jawapan.": {
+    "text": "Ada ruang di antara klip. Apa kamu buat? Sentuh satu jawapan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c05589e06ad22d8a854ad55ef357789f_speech_6f45f732.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Rapatkan klip.": {
+    "text": "Rapatkan klip.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/48e203248e1a4ea1fa8cb1d7cb06fb42_speech_4a33e4fc.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Lihat ruang kosong di antara dua klip.": {
+    "text": "Lihat ruang kosong di antara dua klip.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6af87ef473e59e6c4fff35d5fbfb847f_speech_26580041.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Betul! Klip perlu bersambung dari pangkal.": {
+    "text": "Betul! Klip perlu bersambung dari pangkal.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4be4d5ee77bba3f5c3fe1682d962ded1_speech_9eefa46f.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Tali A lapan blok, tali B enam blok. Berapa blok beza? Sentuh satu jawapan.": {
+    "text": "Tali A lapan blok, tali B enam blok. Berapa blok beza? Sentuh satu jawapan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b873c81a014e7c93f6b12f00c56db5c1_speech_b05d24e4.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "dua blok.": {
+    "text": "dua blok.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e2fec408129db6ea28e5ca48bae2c853_speech_90aa88c4.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "tiga blok.": {
+    "text": "tiga blok.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2653946c72de284751bd6cf17e22614b_speech_e1d1eadb.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "satu blok.": {
+    "text": "satu blok.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3bd341b47d4a38c39a85886602c83e36_speech_f29a49f4.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Banding lapan blok dengan enam blok. Kira blok yang lebih.": {
+    "text": "Banding lapan blok dengan enam blok. Kira blok yang lebih.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/16a783b22330857fbe833ab9a8e8f673_speech_eb59ef0b.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Jarak jambatan lima batang aiskrim. Jalur mana tepat? Sentuh satu jawapan.": {
+    "text": "Jarak jambatan lima batang aiskrim. Jalur mana tepat? Sentuh satu jawapan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6e8e41d8c2f3c1df2074b0a178ed17c8_speech_d107c4cd.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Betul! Lapan tolak enam ialah dua.": {
+    "text": "Betul! Lapan tolak enam ialah dua.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ab72475fbe1e7a4895c0f6bbccc24eba_speech_9870dba6.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "A, empat batang.": {
+    "text": "A, empat batang.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/94fa1494673077a6db665dd5eed32b5c_speech_71d01f32.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "B, lima batang.": {
+    "text": "B, lima batang.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/03c6d705be576f061303e5fac8c29506_speech_f075567e.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Cari jalur yang panjangnya sama dengan jarak jambatan.": {
+    "text": "Cari jalur yang panjangnya sama dengan jarak jambatan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a9da19354c6384754f7965610dfcdb59_speech_73567a13.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "C, enam batang.": {
+    "text": "C, enam batang.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/20f0b94f2dacec83a763a4ad13fde122_speech_0dfcaa7d.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Betul! Panjang B sama dengan jarak jambatan.": {
+    "text": "Betul! Panjang B sama dengan jarak jambatan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3316cf80a4c47575bb166b4bb2d8ddc1_speech_5c062f8c.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  }
+}
