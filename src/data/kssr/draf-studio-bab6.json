@@ -1214,21 +1214,21 @@
       "6.1.1",
       "6.1.3"
     ],
-    "objective": "Saya boleh menyebut lebih berat, lebih ringan dan sama berat.",
+    "objective": "Saya boleh melihat dua piring dan menyebut lebih berat, lebih ringan atau sama berat.",
     "opening": {
       "title": "Bakul buah di pondok",
       "greeting": "Hai, apa khabar? Dah sedia untuk mulakan pengembaraan hari ini?",
       "text": "Aina membawa betik. Adam membawa mangga. Suku perlukan buah yang lebih ringan untuk bakul kecil.",
-      "task": "Bandingkan betik dan mangga.",
+      "task": "Lihat penimbang. Cari buah yang lebih ringan untuk bakul kecil.",
       "artPrompt": "Ilustrasi 3D laluan Pulau Sukatan Sabah; guna Suku Penyu rasmi sebagai pembimbing di sisi. Watak cerita Aina dan Adam, latar pondok, sudut pandang, prop, cahaya dan palet konsisten antara dua kad. Tiada teks tercetak. Jangan gunakan lukisan perspektif sebagai rajah pengukuran. Bakul kecil, betik, mangga dan penimbang dua piring di pondok; mula: bakul kosong, buah di meja; akhir: mangga yang sama di bakul, betik masih di meja."
     },
     "teroka": [
       {
-        "title": "Rasa berat dan ringan",
-        "say": "Dua kotak sama besar. Kotak berisi buku lebih berat daripada kotak kosong.",
+        "title": "Angkat dua kotak",
+        "say": "Lihat dua kotak yang sama saiz. Kotak berisi buku terasa berat. Kotak kosong terasa ringan. Kotak berisi buku lebih berat kerana ada buku.",
         "visual": {
           "kind": "balance",
-          "caption": "Dua kotak sama besar. Kotak berisi buku lebih berat daripada kotak kosong.",
+          "caption": "Lihat dua kotak yang sama saiz. Kotak berisi buku terasa berat. Kotak kosong terasa ringan. Kotak berisi buku lebih berat kerana ada buku.",
           "mode": "lift",
           "objects": [
             "Kotak berisi buku",
@@ -1236,49 +1236,57 @@
           ],
           "tall": 0,
           "showContents": true,
-          "step": 1
+          "step": 1,
+          "massAudit": true
         }
       },
       {
-        "title": "Letak buah",
-        "say": "Suku periksa penimbang kosong dahulu. Kedua-dua piring sama tinggi. Mari letak satu buah pada setiap piring.",
+        "title": "Periksa penimbang kosong",
+        "say": "Lihat dua piring kosong. Kedua-duanya sama tinggi. Penimbang berada dalam keadaan seimbang.",
         "visual": {
           "kind": "balance",
-          "caption": "Suku periksa penimbang kosong dahulu. Kedua-dua piring sama tinggi. Mari letak satu buah pada setiap piring.",
+          "caption": "Lihat dua piring kosong. Kedua-duanya sama tinggi. Penimbang berada dalam keadaan seimbang.",
           "mode": "two-pans",
           "left": "Betik",
           "right": "Mangga",
           "tilt": 0,
           "showObjects": false,
-          "step": 2
+          "step": 2,
+          "showGuides": true,
+          "massAudit": true
         }
       },
       {
-        "title": "Piring mana turun?",
-        "say": "Piring betik turun. Betik lebih berat. Piring mangga naik. Mangga lebih ringan.",
+        "title": "Lihat piring turun dan naik",
+        "say": "Satu buah pada setiap piring. Piring betik lebih rendah. Betik lebih berat. Piring mangga lebih tinggi. Mangga lebih ringan. Kedua-dua buah tidak sama berat.",
         "visual": {
           "kind": "balance",
-          "caption": "Piring betik turun. Betik lebih berat. Piring mangga naik. Mangga lebih ringan.",
+          "caption": "Satu buah pada setiap piring. Piring betik lebih rendah. Betik lebih berat. Piring mangga lebih tinggi. Mangga lebih ringan. Kedua-dua buah tidak sama berat.",
           "mode": "two-pans",
           "left": "Betik",
           "right": "Mangga",
           "tilt": -1,
           "showObjects": true,
-          "step": 3
+          "step": 3,
+          "showGuides": true,
+          "animateTilt": true,
+          "massAudit": true
         }
       },
       {
         "title": "Sama berat",
-        "say": "Dua beg berada di atas piring. Kedua-dua piring sama tinggi. Dua beg itu sama berat.",
+        "say": "Lihat dua beg di atas penimbang. Kedua-dua piring sama tinggi. Dua beg ini sama berat.",
         "visual": {
           "kind": "balance",
-          "caption": "Dua beg berada di atas piring. Kedua-dua piring sama tinggi. Dua beg itu sama berat.",
+          "caption": "Lihat dua beg di atas penimbang. Kedua-dua piring sama tinggi. Dua beg ini sama berat.",
           "mode": "two-pans",
           "left": "Beg merah",
           "right": "Beg biru",
           "tilt": 0,
           "showObjects": true,
-          "step": 4
+          "step": 4,
+          "showGuides": true,
+          "massAudit": true
         }
       }
     ],
@@ -1307,7 +1315,7 @@
             "hint": "Cari mangga untuk piring kanan."
           },
           {
-            "say": "Sentuh buah yang lebih ringan.",
+            "say": "Lihat kedua-dua piring. Sentuh buah yang lebih ringan.",
             "target": "Mangga",
             "options": [
               "Mangga",
@@ -1321,8 +1329,8 @@
           "Mangga"
         ],
         "answer": "Mangga",
-        "hint": "Buah yang naik lebih ringan.",
-        "feedback": "Mangga lebih ringan daripada betik.",
+        "hint": "Lihat buah pada piring yang lebih tinggi.",
+        "feedback": "Piring mangga lebih tinggi. Jadi, mangga lebih ringan daripada betik.",
         "visual": {
           "kind": "balance",
           "description": "Betik dan mangga di sebelah penimbang; piring bergerak selepas buah diletak.",
@@ -1330,7 +1338,8 @@
           "left": "Betik",
           "right": "Mangga",
           "tilt": -1,
-          "showObjects": false
+          "showObjects": false,
+          "massAudit": true
         },
         "interaction": "weigh",
         "tapOrder": [
@@ -1340,10 +1349,10 @@
         ]
       },
       {
-        "prompt": "Sentuh kotak merah.",
+        "prompt": "Sentuh kotak merah untuk letak di piring kiri.",
         "steps": [
           {
-            "say": "Sentuh kotak merah.",
+            "say": "Sentuh kotak merah untuk letak di piring kiri.",
             "target": "Kotak merah",
             "options": [
               "Kotak merah",
@@ -1353,7 +1362,7 @@
             "hint": "Cari kotak merah di atas meja."
           },
           {
-            "say": "Sekarang, sentuh kotak hijau.",
+            "say": "Sentuh kotak hijau untuk letak di piring kanan.",
             "target": "Kotak hijau",
             "options": [
               "Kotak merah",
@@ -1363,7 +1372,7 @@
             "hint": "Cari kotak hijau di atas meja."
           },
           {
-            "say": "Piring sama tinggi. Bagaimana jisim dua kotak?",
+            "say": "Lihat kedua-dua piring. Bagaimana jisim dua kotak ini?",
             "target": "Sama berat",
             "options": [
               "Kotak merah lebih berat",
@@ -1382,15 +1391,16 @@
         ],
         "answer": "Sama berat",
         "hint": "Banding tinggi kedua-dua piring.",
-        "feedback": "Dua kotak sama berat.",
+        "feedback": "Kedua-dua piring sama tinggi. Jadi, dua kotak ini sama berat.",
         "visual": {
           "kind": "balance",
-          "description": "Kedua-dua kotak diletak. Piring akhirnya sama tinggi.",
+          "description": "Dua kotak diletakkan, satu pada setiap piring.",
           "mode": "two-pans",
           "left": "Kotak merah",
           "right": "Kotak hijau",
           "tilt": 0,
-          "showObjects": false
+          "showObjects": false,
+          "massAudit": true
         },
         "interaction": "weigh",
         "tapOrder": [
@@ -1402,60 +1412,61 @@
     ],
     "ingat": [
       {
-        "front": "Piring lebih rendah membawa objek yang bagaimana?",
+        "front": "Objek pada piring lebih rendah: lebih berat atau lebih ringan?",
         "back": "Objek yang lebih berat.",
         "visual": {
           "kind": "balance",
-          "caption": "Piring betik turun. Betik lebih berat. Piring mangga naik. Mangga lebih ringan.",
           "mode": "two-pans",
           "left": "Betik",
           "right": "Mangga",
           "tilt": -1,
           "showObjects": true,
-          "step": 3
+          "step": 3,
+          "massAudit": true
         }
       },
       {
-        "front": "Piring lebih tinggi membawa objek yang bagaimana?",
+        "front": "Objek pada piring lebih tinggi: lebih berat atau lebih ringan?",
         "back": "Objek yang lebih ringan.",
         "visual": {
           "kind": "balance",
-          "caption": "Piring betik turun. Betik lebih berat. Piring mangga naik. Mangga lebih ringan.",
           "mode": "two-pans",
           "left": "Betik",
           "right": "Mangga",
           "tilt": -1,
           "showObjects": true,
-          "step": 3
+          "step": 3,
+          "massAudit": true
         }
       },
       {
-        "front": "Apakah maksud dua piring sama tinggi?",
+        "front": "Jika dua piring sama tinggi selepas diisi, bagaimana berat objeknya?",
         "back": "Objek pada kedua-dua piring sama berat.",
         "visual": {
           "kind": "balance",
-          "caption": "Dua beg berada di atas piring. Kedua-dua piring sama tinggi. Dua beg itu sama berat.",
           "mode": "two-pans",
           "left": "Beg merah",
           "right": "Beg biru",
           "tilt": 0,
           "showObjects": true,
-          "step": 4
+          "step": 4,
+          "massAudit": true
         }
       },
       {
-        "front": "Dua kotak sama besar. Bolehkah jisimnya berbeza?",
-        "back": "Boleh. Kotak berisi buku lebih berat daripada kotak kosong.",
+        "front": "Dua kotak sama saiz. Mesti sama berat?",
+        "back": "Tidak semestinya. Kotak berisi buku lebih berat kerana muatannya.",
         "visual": {
           "kind": "balance",
-          "caption": "Dua kotak sama besar. Kotak berisi buku lebih berat daripada kotak kosong.",
           "mode": "lift",
           "objects": [
             "Kotak berisi buku",
             "Kotak kosong"
           ],
           "tall": 0,
-          "showContents": true
+          "showContents": true,
+          "step": 1,
+          "massAudit": true
         }
       }
     ],
@@ -1477,11 +1488,12 @@
           "left": "Jambu",
           "right": "Pir",
           "tilt": 1,
-          "showObjects": true
+          "showObjects": true,
+          "massAudit": true
         }
       },
       {
-        "ask": "Bagaimana jisim dua beg ini?",
+        "ask": "Lihat dua beg. Sama berat atau tidak sama berat?",
         "choices": [
           "Beg A lebih berat",
           "Beg B lebih berat",
@@ -1497,11 +1509,12 @@
           "left": "Beg A",
           "right": "Beg B",
           "tilt": 0,
-          "showObjects": true
+          "showObjects": true,
+          "massAudit": true
         }
       },
       {
-        "ask": "Piring betik turun. Buah mana lebih berat?",
+        "ask": "Lihat penimbang. Buah mana lebih berat?",
         "choices": [
           "Mangga",
           "Betik",
@@ -1509,7 +1522,7 @@
         ],
         "answer": "Betik",
         "hint": "Bandingkan paras dua piring.",
-        "why": "Piring yang lebih berat turun.",
+        "why": "Piring betik lebih rendah. Betik lebih berat.",
         "visual": {
           "kind": "balance",
           "description": "betik turun dan mangga naik",
@@ -1517,11 +1530,12 @@
           "left": "Betik",
           "right": "Mangga",
           "tilt": -1,
-          "showObjects": true
+          "showObjects": true,
+          "massAudit": true
         }
       },
       {
-        "ask": "Bahagian mana memegang objek lebih berat?",
+        "ask": "Piring mana membawa objek yang lebih berat?",
         "choices": [
           "Piring yang naik",
           "Tiada beza",
@@ -1529,7 +1543,7 @@
         ],
         "answer": "Piring yang turun",
         "hint": "Bandingkan paras dua piring.",
-        "why": "Bahagian yang memegang objek lebih berat turun.",
+        "why": "Piring yang lebih rendah membawa objek yang lebih berat.",
         "visual": {
           "kind": "balance",
           "description": "penimbang condong",
@@ -1537,19 +1551,20 @@
           "left": "Buku",
           "right": "Patung",
           "tilt": -1,
-          "showObjects": true
+          "showObjects": true,
+          "massAudit": true
         }
       },
       {
         "ask": "Alat mana digunakan untuk membandingkan jisim?",
         "choices": [
           "Penimbang dua piring",
-          "Cawan",
-          "Pembaris"
+          "Pembaris",
+          "Cawan"
         ],
         "answer": "Penimbang dua piring",
-        "hint": "Cari alat untuk menimbang, bukan alat untuk mengukur panjang atau menyukat air.",
-        "why": "Penimbang dua piring membanding jisim.",
+        "hint": "Cari alat yang mempunyai dua piring.",
+        "why": "Kita guna penimbang dua piring untuk membandingkan jisim.",
         "visual": {
           "kind": "choices",
           "description": "tiga alat",
@@ -1558,21 +1573,22 @@
             "Penimbang dua piring",
             "Pembaris",
             "Cawan"
-          ]
+          ],
+          "massAudit": true
         }
       }
     ],
     "bonus": [
       {
-        "ask": "Batu kecil turun, span besar naik. Mana lebih berat?",
+        "ask": "Span lebih besar daripada batu. Objek mana lebih berat?",
         "choices": [
           "Span",
           "Batu",
           "Sama berat"
         ],
         "answer": "Batu",
-        "hint": "Bandingkan paras dua piring.",
-        "why": "Batu lebih berat walaupun span lebih besar.",
+        "hint": "Jangan teka daripada saiz. Lihat piring yang lebih rendah.",
+        "why": "Piring batu lebih rendah. Batu lebih berat walaupun lebih kecil.",
         "visual": {
           "kind": "balance",
           "description": "batu rendah, span besar tinggi",
@@ -1580,11 +1596,12 @@
           "left": "Batu kecil",
           "right": "Span besar",
           "tilt": -1,
-          "showObjects": true
+          "showObjects": true,
+          "massAudit": true
         }
       },
       {
-        "ask": "Piring kotak merah turun. Kotak biru bagaimana?",
+        "ask": "Bandingkan dua kotak. Kotak biru bagaimana?",
         "choices": [
           "Lebih berat",
           "Sama berat",
@@ -1592,7 +1609,7 @@
         ],
         "answer": "Lebih ringan",
         "hint": "Bandingkan paras dua piring.",
-        "why": "Piring kotak biru naik.",
+        "why": "Piring kotak biru lebih tinggi. Kotak biru lebih ringan.",
         "visual": {
           "kind": "balance",
           "description": "kotak merah rendah dan biru tinggi",
@@ -1600,7 +1617,8 @@
           "left": "Kotak merah",
           "right": "Kotak biru",
           "tilt": -1,
-          "showObjects": true
+          "showObjects": true,
+          "massAudit": true
         }
       },
       {
@@ -1612,7 +1630,7 @@
         ],
         "answer": "Piring kosong seimbang",
         "hint": "Bandingkan paras dua piring.",
-        "why": "Penimbang perlu bermula daripada keadaan seimbang.",
+        "why": "Sebelum menimbang, piring kosong mesti sama tinggi.",
         "visual": {
           "kind": "balance",
           "description": "penimbang kosong atas meja rata",
@@ -1620,11 +1638,12 @@
           "left": "Kiri",
           "right": "Kanan",
           "tilt": 0,
-          "showObjects": false
+          "showObjects": false,
+          "massAudit": true
         }
       },
       {
-        "ask": "Dua objek berlainan saiz pada piring sama tinggi. Apakah yang sama?",
+        "ask": "Dua beg berlainan saiz pada piring sama tinggi. Apakah yang sama?",
         "choices": [
           "Warna",
           "Jisim",
@@ -1632,7 +1651,7 @@
         ],
         "answer": "Jisim",
         "hint": "Bandingkan paras dua piring.",
-        "why": "Penimbang menunjukkan jisimnya sama.",
+        "why": "Piring sama tinggi. Jisim kedua-dua beg sama.",
         "visual": {
           "kind": "balance",
           "description": "dua objek saiz berbeza dan seimbang",
@@ -1640,11 +1659,12 @@
           "left": "Beg besar",
           "right": "Beg kecil",
           "tilt": 0,
-          "showObjects": true
+          "showObjects": true,
+          "massAudit": true
         }
       },
       {
-        "ask": "Piring buku turun apabila ditimbang dengan patung. Yang lebih ringan ialah?",
+        "ask": "Bandingkan buku dan patung. Mana lebih ringan?",
         "choices": [
           "Buku",
           "Sama berat",
@@ -1652,7 +1672,7 @@
         ],
         "answer": "Patung",
         "hint": "Bandingkan paras dua piring.",
-        "why": "Piring patung naik.",
+        "why": "Piring patung lebih tinggi. Patung lebih ringan daripada buku.",
         "visual": {
           "kind": "balance",
           "description": "buku rendah dan patung tinggi",
@@ -1660,16 +1680,30 @@
           "left": "Buku",
           "right": "Patung",
           "tilt": -1,
-          "showObjects": true
+          "showObjects": true,
+          "massAudit": true
         }
       }
     ],
     "closing": {
       "title": "Misi Berjaya!",
-      "text": "Syabas! Mangga sudah masuk ke dalam bakul kecil. Terima kasih kerana membantu Suku!",
+      "text": "Syabas! Piring mangga lebih tinggi. Mangga lebih ringan daripada betik. Sebab itu kita pilih mangga untuk bakul kecil. Terima kasih kerana membantu Suku!",
       "skill": "menyebut lebih berat, lebih ringan dan sama berat.",
       "artPrompt": "Ilustrasi 3D laluan Pulau Sukatan Sabah; guna Suku Penyu rasmi sebagai pembimbing di sisi. Watak cerita Aina dan Adam, latar pondok, sudut pandang, prop, cahaya dan palet konsisten antara dua kad. Tiada teks tercetak. Jangan gunakan lukisan perspektif sebagai rajah pengukuran. Bakul kecil, betik, mangga dan penimbang dua piring di pondok; mula: bakul kosong, buah di meja; akhir: mangga yang sama di bakul, betik masih di meja.",
-      "action": "Kembali ke Peta"
+      "action": "Kembali ke Peta",
+      "balanceEvidence": {
+        "kind": "balance",
+        "caption": "Satu buah pada setiap piring. Piring betik lebih rendah. Betik lebih berat. Piring mangga lebih tinggi. Mangga lebih ringan. Kedua-dua buah tidak sama berat.",
+        "mode": "two-pans",
+        "left": "Betik",
+        "right": "Mangga",
+        "tilt": -1,
+        "showObjects": true,
+        "step": 3,
+        "showGuides": true,
+        "animateTilt": false,
+        "massAudit": true
+      }
     },
     "reference": {
       "textbookPages": [

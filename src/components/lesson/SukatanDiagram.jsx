@@ -1,6 +1,7 @@
 import React from "react";
 import "./sukatanVisualCue.css";
 import { BodyCompare, BodyMeasurePhoto } from "./SukatanBodyVisual";
+import { MassEquipment, MassLift, MassObject } from "./MassVisualArt";
 
 const COLORS={biru:"#2563eb",kuning:"#cb8100",jingga:"#ea580c",ungu:"#7e22ce",hijau:"#15803d",merah:"#dc2626"};
 const color=(label,i)=>Object.keys(COLORS).find(c=>label?.toLowerCase().includes(c)) ? COLORS[Object.keys(COLORS).find(c=>label.toLowerCase().includes(c))] : ["#0369a1","#a16207","#15803d","#7e22ce"][i%4];
@@ -180,12 +181,16 @@ function Pan({spec,phase=-1,task,done,onPick,options=[],spokenChoice,cueInProgre
  const tilt=unitsMode?(placed?Math.min(0,(count||0)/Math.max(1,spec.total)-1):0):place>=2?(demoWeigh!=null?-1:spec.tilt||0):place===1?-1:0;
  const xL=85,xR=255, yL=68-tilt*15,yR=68+tilt*15;
  const focus=!hideFocus?task?.steps?.[phase]?.focus:"";
+ const ObjectArt=spec.massAudit?MassObject:FruitShape;
+ const balanced=Math.abs(tilt)<.001;
+ const relation=balanced?"Kedua-dua piring sama tinggi.":tilt>0?"Piring kiri lebih tinggi daripada piring kanan.":"Piring kanan lebih tinggi daripada piring kiri.";
+ const panLabel=spec.massAudit?(place>=2?left+" di kiri, "+right+" di kanan. ":place===1?left+" di piring kiri. ":"Dua piring kosong. ")+relation:"Penimbang dua piring";
  const choose=label=>practice&&!done&&options.includes(label)&&onPick;
  const keyAction=(e,label)=>{if([" ","Enter"].includes(e.key)){e.preventDefault();onPick?.(label);}};
  const choices=[left,right];
  const named=(word,label)=>Boolean(word&&(word.toLowerCase()===label.toLowerCase()||word.toLowerCase().startsWith(label.toLowerCase()+" ")));
  return <div className="space-y-2">
- <svg viewBox="0 0 340 160" className="mx-auto block max-h-52 w-full" role={choices.some(choose)&&place>=2?"group":"img"} aria-label="Penimbang dua piring">
+ <svg viewBox="0 0 340 160" className="mx-auto block max-h-52 w-full" role={choices.some(choose)&&place>=2?"group":"img"} aria-label={panLabel} data-mass-scale={spec.massAudit||undefined} data-piring-state={spec.massAudit?(balanced?"level":tilt<0?"left-lower":"right-lower"):undefined}>
  <defs>
   <linearGradient id={defs+"-body"}><stop stopColor="#40877F"/><stop offset=".52" stopColor="#A1D1C0"/><stop offset="1" stopColor="#2D635E"/></linearGradient>
   <linearGradient id={defs+"-dish"} x1="0%" y1="0%" x2="0%" y2="100%"><stop stopColor="#EFF7F8"/><stop offset=".42" stopColor="#C6DAE2"/><stop offset="1" stopColor="#8DAAB7"/></linearGradient>
@@ -193,21 +198,23 @@ function Pan({spec,phase=-1,task,done,onPick,options=[],spokenChoice,cueInProgre
  <ellipse cx="170" cy="138" rx="51" ry="5" fill="#203A40" opacity=".09"/>
  <path d="M170 67 L147 131 H193 Z" fill={`url(#${defs}-body)`} stroke="#164e63" strokeWidth="2.5"/>
  <rect x="133" y="130" width="74" height="8" rx="4" fill="#25776e"/>
- <path className="sq-sukatan-pivot" d="M85 68 H255" style={{transform:`rotate(${tilt*10}deg)`}} stroke="#0f766e" strokeWidth="8" strokeLinecap="round"/>
+ {spec.showGuides&&balanced&&<path d="M32 101H308" stroke="#66917f" strokeDasharray="4 4" strokeWidth="1.5" vectorEffect="non-scaling-stroke"/>}
+ <path className={spec.animateTilt?"sq-sukatan-pivot sq-mass-tilt-in":"sq-sukatan-pivot"} d="M85 68 H255" style={{transform:`rotate(${tilt*10}deg)`}} stroke="#0f766e" strokeWidth="8" strokeLinecap="round"/>
  <circle cx="170" cy="68" r="9" fill="#fbc779" stroke="#634526" strokeWidth="2"/>
  {[{x:xL,y:yL,label:left,present:unitsMode?placed:place>=1},{x:xR,y:yR,label:right,present:place>=2&&!unitsMode}].map(({x,y,label,present},i)=>{
   const whole=Boolean(choose(label)&&place>=2);
   const direct=whole?{role:"button",tabIndex:0,"aria-label":"Pada rajah: "+label,onClick:()=>onPick(label),onKeyDown:e=>keyAction(e,label)}:{};
-  const lit=named(spokenChoice,label)||cueInProgress&&!hideFocus&&((demoWeight&&(!demoWeight.object||i===1))||focus==="kedua-dua piring"||focus==="piring kiub"&&i===1||focus===label||!practice&&!unitsMode);
+  const lit=named(spokenChoice,label)||cueInProgress&&!hideFocus&&((demoWeight&&(!demoWeight.object||i===1))||focus==="kedua-dua piring"||focus==="piring kiub"&&i===1||focus===label||!practice&&!unitsMode&&!spec.massAudit);
   return <g key={x}>
-   <g className="sq-sukatan-shift" style={{transform:`translateY(${y-68}px)`}} data-piring={i===0?"kiri":"kanan"}>
+   <g className={spec.animateTilt?"sq-sukatan-shift sq-mass-pan-in":"sq-sukatan-shift"} style={{transform:`translateY(${y-68}px)`}} data-piring={i===0?"kiri":"kanan"}>
     <path d={`M${x} 71 L${x-51} 101 M${x} 71 L${x+51} 101`} fill="none" stroke="#758b91" strokeWidth="2"/>
     <g {...direct} className={whole?"sq-sukatan-hit":undefined} data-suku-focus={lit||undefined}>
      <path d={`M${x-52} 101 H${x+52} Q${x+38} 114 ${x} 114 Q${x-38} 114 ${x-52} 101 Z`} fill={`url(#${defs}-dish)`} stroke={lit?"#a16207":"#334155"} strokeWidth={lit?3:2}/>
      <path d={`M${x-43} 105 H${x+43}`} fill="none" stroke="#F9FEFF" strokeWidth="1.3" opacity=".9"/>
-     {present&&<g className={practice||demoWeigh!=null?"sq-sukatan-unit":undefined}><FruitShape x={x} y={88} label={label}/></g>}
+     {present&&<g className={practice||demoWeigh!=null?"sq-sukatan-unit":undefined}><ObjectArt x={x} y={spec.massAudit?89:88} label={label}/></g>}
      {whole&&<rect className="sq-sukatan-hit-area" x={x-42} y="68" width="84" height="48" rx="9"/>}
     </g>
+    {spec.showGuides&&!balanced&&<path d={i===0&&tilt<0||i===1&&tilt>0?`M${x+62} 77v24m-5-5 5 5 5-5`:`M${x+62} 102V78m-5 5 5-5 5 5`} fill="none" stroke="#276152" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/>}
     {unitsMode&&i===1&&units(count||0,spec.unit,8,.53,x-54,86)}
    </g>
    <text x={x} y="153" {...textProps}>{label}</text>
@@ -222,7 +229,7 @@ function Pan({spec,phase=-1,task,done,onPick,options=[],spokenChoice,cueInProgre
  {choices.filter((label,i)=>i>=place&&choose(label)).map(label=>{
   const lit=named(spokenChoice,label)||cueInProgress&&focus===label;
   return <button type="button" key={label} className="min-h-12 min-w-20 rounded-xl border border-teal-200 bg-white px-2 font-bold focus-visible:ring-2" data-suku-diagram-spoken={lit||undefined} aria-label={"Pada rajah: "+label} onClick={()=>onPick(label)}>
-   <svg viewBox="0 0 70 49" className="mx-auto h-10 w-14" aria-hidden="true"><FruitShape x={35} y={25} label={label}/></svg>{label}
+   <svg viewBox="0 0 70 49" className="mx-auto h-10 w-14" aria-hidden="true"><ObjectArt x={35} y={27} label={label}/></svg>{label}
   </button>;
  })}
  </div>}
@@ -306,6 +313,8 @@ export default function SukatanDiagram({spec,phase=-1,task,done=false,onPick,opt
   </article>;
  })}</div>;
  else if(mode==="body-compare")body=<BodyCompare spec={spec}/>;
+ else if(mode==="lift"&&spec.massAudit)body=<MassLift spec={spec} {...visualCue}/>;
+ else if(mode==="equipment"&&spec.massAudit)body=<MassEquipment labels={spec.labels} {...{options,onPick}} spokenChoice={visualCue.spokenChoice}/>;
  else if(mode==="lift"||mode==="equipment"||mode==="object")body=<div className="flex flex-wrap justify-center gap-2">{(spec.objects||spec.labels||[spec.name]).map(s=><div key={s} className="min-w-24 max-w-36 rounded-lg border bg-white p-2" data-suku-diagram-spoken={visualCue.spokenChoice===s||undefined}>
  {mode==="lift"?<svg viewBox="0 0 80 62" className="mx-auto h-16 w-20" aria-hidden="true"><g className={visualCue.cueInProgress?"sq-sukatan-unit":undefined}><FruitShape x={40} y={38} label={s}/></g></svg>:<span aria-hidden="true" className="block text-4xl">{sukatanIcon(s)}</span>}<span className={labelClass}>{s}</span>
  </div>)}</div>;

@@ -27,3 +27,11 @@
  .sq-body-photo [data-body-focus=true]{animation:sq-body-highlight 780ms ease-out 1}
 }
 @keyframes sq-body-highlight{0%{opacity:.78}100%{opacity:1}}
+
+/* The comparison stays legible when animation is off. Both boxes lift equally far. */
+@media (prefers-reduced-motion:no-preference) {
+ .sq-mass-lift-up{animation:sq-mass-lift 1150ms ease-in-out 1}
+ .sq-mass-tilt-in,.sq-mass-pan-in{animation:sq-mass-level-to-result 1050ms cubic-bezier(.22,.66,.25,1) 1}
+}
+@keyframes sq-mass-lift{0%,18%,100%{transform:translateY(0)}53%,72%{transform:translateY(-9px)}}
+@keyframes sq-mass-level-to-result{from{transform:none}}

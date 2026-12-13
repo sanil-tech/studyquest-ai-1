@@ -42,7 +42,7 @@ export default function StudioDraftJourney({lesson,onExit,onPreviewComplete,live
  const task=media.practice[taskIndex], stepSpec=task.steps[step];
  const taskDone=step>=task.steps.length;
  const flash=media.cards[memory];
- const pictureReveal=media.kind==="ukur-panjang"&&Boolean(flash.visual);
+ const pictureReveal=(media.kind==="ukur-panjang"||flash.visual?.massAudit===true)&&Boolean(flash.visual);
  const memoryAnswerId=React.useId();
  const cue=page==="bonus-intro"?"bonus-intro":page==="bonus-done"?"bonus-done":phase===5&&page==="core"?"closing":phase===0?"opening":phase===1?"teroka-"+example:phase===2?taskDone?"cuba-"+taskIndex+"-betul":taskWrong?(stepSpec?.hint?"cuba-"+taskIndex+"-"+step+"-cuba":"cuba-"+taskIndex+"-cuba"):"cuba-"+taskIndex+"-"+step:phase===3?"ingat-"+memory+(revealed?"-jawapan":"-teka"):answer===null?"soalan-"+qIndex+"-stem":right?"soalan-"+qIndex+"-betul":"soalan-"+qIndex+"-cuba";
  const [clipDone,setClipDone]=useState("");
@@ -109,7 +109,7 @@ export default function StudioDraftJourney({lesson,onExit,onPreviewComplete,live
  const spokenChoice=speaking&&prefix&&visualAudio.key?.startsWith(prefix+"-pilihan-")?optionList?.[visualAudio.option]:null;
  const cueInProgress=speaking&&visualAudio.key===cue;
  const demo=phase===1&&media.explore[example]?.visual?.mode==="align"&&Boolean(media.explore[example].visual.offsets);
- const weighDemo=phase===1&&media.kind==="kenali-jisim"&&example===1;
+ const weighDemo=phase===1&&media.kind==="kenali-jisim"&&example===1&&!media.explore[example]?.visual?.massAudit;
  const weighTime=visualAudio.key===cue?visualAudio.seconds:0;
  const demoWeigh=weighDemo&&voice&&media.clips?.[cue]?(visualAudio.key===cue&&visualAudio.status==="ended"?2:weighTime>=8.2?2:weighTime>=7?1:0):undefined;
  const weightDemo=phase===1&&media.kind==="ukur-jisim"&&example===0;
@@ -155,7 +155,7 @@ export default function StudioDraftJourney({lesson,onExit,onPreviewComplete,live
    <span className="block">{row.label}</span><span className="block text-base">{row.amount} {closingMeasures.unit}</span>
   </div>)}
  </div>}
- <p>{closing.text}</p><MissionEndReward reward={live?settlement.core:previewMissionAward(media.kind)} preview={!live} onMap={live?onMap:undefined} hasClip={Boolean(media.clips?.closing)} voiceEnabled={voice} voiceStatus={narrated?"ended":"loading"} sound={false} onBonus={()=>setPage("bonus-intro")}/>
+ {closing.balanceEvidence&&diagram(closing.balanceEvidence,{hideFocus:true})}<p>{closing.text}</p><MissionEndReward reward={live?settlement.core:previewMissionAward(media.kind)} preview={!live} onMap={live?onMap:undefined} hasClip={Boolean(media.clips?.closing)} voiceEnabled={voice} voiceStatus={narrated?"ended":"loading"} sound={false} onBonus={()=>setPage("bonus-intro")}/>
  <div className="flex flex-wrap justify-center gap-2">{action("Cuba Bonus",()=>setPage("bonus-intro"))}{live&&onMap?<button type="button" className={WANG_BUTTON} onClick={onMap}>Kembali ke Peta</button>:onExit&&<button type="button" className={WANG_BUTTON} onClick={onExit}>Kembali ke Studio</button>}</div></>:
  phase===0?<><div className="flex items-center gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-left" data-suku-greeting>
  <img src={portrait} width="56" height="56" alt="" className="size-12 shrink-0 rounded-full object-cover sm:size-14"/><div><p className="text-sm font-bold">Suku Penyu</p><p className="font-semibold">{opening.greeting}</p></div></div>
@@ -186,7 +186,7 @@ export default function StudioDraftJourney({lesson,onExit,onPreviewComplete,live
  <>{diagram(flash.visual,{hideFocus:!revealed})}<p className="font-bold">{flash.front}</p>{revealed?<p role="status">{flash.back}</p>:action("Sentuh kad untuk semak",()=>reveal(true))}</>}
  {revealed&&action(memory===media.cards.length-1?"Pergi ke Pengukuhan":"Kad seterusnya",()=>{if(memory===media.cards.length-1){go(4);return;}setMemory(x=>x+1);reveal(false);})}</>:
  <><h3 className={title}>{page==="bonus"?"Bonus":"Pengukuhan"} · Soalan {index+1} / 5</h3>
- <p className="font-bold">{q.stem}</p>{diagram(q.visual,{hideFocus:true})}
+ <p className="font-bold">{q.stem}</p>{diagram(q.visual,{hideFocus:true,...(q.visual?.massAudit&&q.visual.mode==="equipment"?{options:q.options,onPick:right||saving?undefined:label=>chooseAnswer(q.options.indexOf(label))}:{})})}
  <SpokenChoiceButtons key={qIndex+":"+replay} plan={quizPlan} choices={q.options} label="Pilihan jawapan" selected={answer} locked={right||saving} active={answer===null&&!saving} onChoose={chooseAnswer} onRestart={resetQuestion} groupCue={goodCue} rate={.88} onCue={visualStatus}/>
  {answer!==null&&<p role="status">{(right?"Betul! "+feedback:"Cuba lagi. "+(q.retry||"Lihat rajah."))}</p>}
  {serverError&&<p role="alert">{serverError}</p>}{saving?<button type="button" disabled className={WANG_PRIMARY}>Sedang menyemak…</button>:right&&action(index<4?"Soalan seterusnya":page==="bonus"?"Selesai Bonus":"Selesai",nextQuestion)}</>}
