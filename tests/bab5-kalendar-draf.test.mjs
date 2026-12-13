@@ -1,0 +1,63 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import {DAYS,MONTHS,KALENDAR_DRAFT,SOLVE_TIME_DRAFT,moveCalendarCursor} from "../src/data/kssr/bab5KalendarDraf.mjs";
+import {isReviewedStudioLesson,advanceReviewedStop} from "../src/lib/reviewedStudioJourney.mjs";
+import {spokenChoicePlan} from "../src/lib/spokenChoicePlan.mjs";
+function asStudio(d){
+ const pair=(block_type,content)=>({block_type,content});
+ return {blocks:[pair("STORY_HOOK",{suku_journey:d.story.sukuJourney}),pair("KNOWLEDGE_CHECK",{questions:d.questions}),pair("INTERACTIVE_PRACTICE",{seed_data:d.practice.seed_data}),pair("KEY_TAKEAWAY",{flashcards:d.takeaway.flashcards})]};
+}
+const content=d=>d.story.sukuJourney;
+test("next two lessons use canonical Studio journey, held for audio and real release checks",()=>{
+ for(const [d,code] of [[KALENDAR_DRAFT,"5.1.3"],[SOLVE_TIME_DRAFT,"5.3.1"]]){
+  assert.equal(d.spCode,code);assert.ok(isReviewedStudioLesson(asStudio(d))); assert.equal(content(d).releaseState,"review-only");assert.deepEqual(content(d).clips,{});
+  assert.equal(d.questions.filter(q=>q.round==="core").length,5); assert.equal(d.questions.filter(q=>q.round==="practice").length,5);
+  const broken=asStudio(d);broken.blocks[1].content.questions=d.questions.slice(0,-1);assert.equal(isReviewedStudioLesson(broken),false);
+ }
+ const registry=fs.readFileSync(new URL("../src/data/kssr/matematikTahun1.js",import.meta.url),"utf8");
+ for(const name of ["KALENDAR_DRAFT","SOLVE_TIME_DRAFT"])assert.ok(registry.includes("buildKssrLesson("+name+")"));
+});
+test("canonical calendar and solve-time key banks have unique choices and exact intended answer",()=>{
+ const expected1=["Tujuh","Ahad","Khamis","Dua belas","Julai","Jumaat","Isnin","Mac","Januari","Rabu"];
+ const expected2=["pukul 10 suku pagi","pukul 8 setengah malam","Khamis","Oktober","pukul 9 pagi","pukul 7 setengah","Selasa, Rabu dan Khamis","Sabtu","Disember","pukul 5 petang"];
+ for(const [d,expected] of [[KALENDAR_DRAFT,expected1],[SOLVE_TIME_DRAFT,expected2]]){
+  assert.deepEqual(d.questions.map(q=>q.options[q.correct_index]),expected);
+  for(const q of d.questions){assert.equal(new Set(q.options).size,3);assert.ok(q.visual&&q.retry);}
+  for(const x of d.practice.seed_data.items)assert.ok(x.correct>=0&&x.correct<x.options.length);
+ }
+});
+test("Tahun 1 calendar supports boundary and follows a two-step touch, not a jump",()=>{
+ assert.deepEqual(DAYS,["Isnin","Selasa","Rabu","Khamis","Jumaat","Sabtu","Ahad"]);
+ assert.equal(MONTHS.length,12);assert.equal(MONTHS[0],"Januari");assert.equal(MONTHS.at(-1),"Disember");
+ const x=KALENDAR_DRAFT.practice.seed_data.items[1];
+ assert.deepEqual(x.visual.items,["Sabtu","Ahad","Isnin"]);
+ let cursor=0;cursor=moveCalendarCursor(cursor,2,2);assert.equal(cursor,0);
+ cursor=moveCalendarCursor(cursor,1,2);assert.equal(cursor,1);
+ cursor=moveCalendarCursor(cursor,0,2);assert.equal(cursor,1);
+ cursor=moveCalendarCursor(cursor,2,2);assert.equal(cursor,2);
+ assert.equal(moveCalendarCursor(cursor,3,2),2);
+});
+test("full script manifest includes synchronized names, options, retry cues and timed next actions",()=>{
+ for(const d of [KALENDAR_DRAFT,SOLVE_TIME_DRAFT]){
+  const journey=content(d), scripts=journey.scripts;
+  assert.match(scripts.opening,/Hai, apa khabar/);assert.match(scripts.closing,/Terima kasih/);
+  journey.explore.forEach((demo,i)=>demo.beats.forEach((beat,j)=>{
+   const prefix="teroka-"+i+"-"+j;assert.ok(scripts[prefix]);
+   if(Array.isArray(beat.visual.focus))beat.visual.focus.forEach((k,z)=>assert.equal(scripts[prefix+"-sebut-"+z],beat.visual.items[k]+"."));
+  }));
+  const mockClips=Object.fromEntries(Object.keys(scripts).map(key=>[key,"test://"+key]));
+  d.questions.forEach((q,i)=>{assert.equal(spokenChoicePlan(mockClips,"soalan-"+i,q.options).length,4);assert.ok(scripts["cuba-soalan-"+i]);assert.ok(scripts["betul-"+i]);});
+  d.practice.seed_data.items.forEach((x,i)=>{
+   assert.equal(spokenChoicePlan(mockClips,"cuba-"+i,x.options).length,4);assert.ok(scripts["cuba-cuba-"+i]);assert.ok(scripts["cuba-betul-"+i]);
+   if(x.steps)assert.ok(scripts["cuba-"+i+"-langkah"]);
+  });
+  assert.match(scripts["betul-4"],/Tekan Selesai/);
+  assert.match(scripts["betul-9"],/Tekan Selesai Bonus/);
+  assert.ok(!Object.values(scripts).some(x=>/\d/.test(x)));
+ }
+});
+test("Misi Berjaya cannot activate before core questions complete",()=>{
+ const s={stop:4,furthest:4,done:false};assert.equal(advanceReviewedStop(s),s);
+ assert.equal(advanceReviewedStop(s,{coreSolved:true}).done,true);
+});
