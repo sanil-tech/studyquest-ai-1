@@ -270,9 +270,73 @@
       "text": "Susunan klip mana tepat? Sentuh satu jawapan.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/90f0c8e98a0eb050347119ab49a8ace3_speech_06dfe2f9.audio"
     },
+    "soalan-2-pilihan-0": {
+      "text": "Gambar A.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7f173b976774e30b3f620632acd92cd4_speech_5282619c.audio"
+    },
+    "soalan-2-pilihan-1": {
+      "text": "Gambar B.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/950da6ff474a3147224be7c0cfbb3c7c_speech_a709b16b.audio"
+    },
+    "soalan-2-pilihan-2": {
+      "text": "Gambar C.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2fa40f92fd3cc967724a66f5ced51650_speech_76933e69.audio"
+    },
+    "soalan-2-cuba": {
+      "text": "Susun klip dari pangkal, rapat tanpa tindih.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/67c9f7c2016ed74b7f94856ac22060d4_speech_6230e48f.audio"
+    },
+    "soalan-2-betul": {
+      "text": "Betul! Gambar A: klip rapat, tanpa ruang dan tanpa tindih.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/09339cf4bd778e41ca9a0f2a3dbb6030_speech_9e454d68.audio"
+    },
+    "soalan-3-stem": {
+      "text": "Jengkal manakah perlukan lebih banyak untuk meja yang sama? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0a3e7a114682a623e236337ed116dffb_speech_3627c93b.audio"
+    },
+    "soalan-3-pilihan-0": {
+      "text": "Jengkal besar.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c6364152065b08658818e6391abcdda2_speech_229fc746.audio"
+    },
+    "soalan-3-pilihan-1": {
+      "text": "Sama banyak.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/039e327d78c25645e4725a2668843cbd_speech_1032b05f.audio"
+    },
+    "soalan-3-pilihan-2": {
+      "text": "Jengkal kecil.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7917cd898a43a69f70239bbf2b251beb_speech_be075ade.audio"
+    },
+    "soalan-3-cuba": {
+      "text": "Lihat berapa banyak jengkal meliputi meja.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/86e05d9772d5adb4dc44ff8e692007ba_speech_3019a5a6.audio"
+    },
+    "soalan-3-betul": {
+      "text": "Betul! Lebih banyak jengkal kecil diperlukan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e441e99074ce77551511a7beb6f09bd0_speech_2be70a52.audio"
+    },
+    "soalan-4-stem": {
+      "text": "Dua reben masing-masing enam klip sama saiz. Bagaimana panjangnya? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/301060872c26785e2a1c22bc67bd5907_speech_f686e450.audio"
+    },
+    "soalan-4-pilihan-0": {
+      "text": "Biru lebih panjang.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/48450fa1bdb385bf3015098ac807f32d_speech_3ae82f94.audio"
+    },
+    "soalan-4-pilihan-1": {
+      "text": "Kuning lebih panjang.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8050745588392dd967c07c5fc807d7dd_speech_327317d6.audio"
+    },
     "soalan-4-pilihan-2": {
       "text": "Sama panjang.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5c0ad2eadac89881c0d0a53f76781690_speech_9392f945.audio"
+    },
+    "soalan-4-cuba": {
+      "text": "Bandingkan bilangan klip dan saiz setiap klip.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ce00fad7ff20b45e97dac831ef39e910_speech_5b782371.audio"
+    },
+    "soalan-4-betul": {
+      "text": "Betul! Bilangan dan saiz klip sama.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0b6c06c9879969cd0ab107f9460b05de_speech_cba2c329.audio"
     }
   }
 }

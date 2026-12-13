@@ -21,3 +21,10 @@ Skop pusingan ini: pembaikan pertama pada renderer sukatan dan ujian Kenali Panj
 - Pengukuhan pertama: semasa label biru disebut, hanya rajah dan butang biru disorot; selepas itu rajah dan butang kuning pula. Lima soalan teras dan lima bonus diselesaikan dalam pratonton.
 
 Ilustrasi Kenali Panjang Objek menggunakan rujukan visual Kenali Jam dan Masa. Pondok, papan tanda, reben kuning, Suku, Aina dan Adam kekal; reben biru berpindah dari meja ke papan tanda. Ini tidak menggantikan rajah ukuran.
+
+## Ukur dan Banding Panjang Objek
+- Konsep: ukur dari hujung kiri, guna klip sama saiz, rapat tanpa ruang atau tindih. Jengkal, langkah dan depa masing-masing menunjukkan titik mula dan akhir ukuran.
+- Cuba: sentuh ruang pada rajah, bukan sekadar butang teks. Cubaan salah pada ruang ketiga tidak menambah klip; empat sentuhan ikut urutan menambah klip satu demi satu. Dua jalur boleh disentuh untuk diukur, kemudian murid membanding.
+- Lima soalan teras dan lima soalan bonus diselesaikan dalam pratonton tanpa audio. Enam petunjuk disesuaikan supaya menyebut unit/objek yang ditanya. Jawapan dan indeks kekal.
+- Ilustrasi jambatan dirujuk kepada Kenali Panjang Objek: pondok, watak, blok, jalur kuning dan klip konsisten. Jalur biru berpindah dari meja ke atas blok. Rajah pembelajaran, bukan perspektif ilustrasi, menjadi asas ukuran.
+- Selepas audio lengkap, ulang pratonton dan sahkan timing dengan audio hidup; barulah terbit dan uji lawatan live pada Morry.
