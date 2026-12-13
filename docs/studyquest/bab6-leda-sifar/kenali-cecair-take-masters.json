@@ -146,5 +146,149 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4df3db34686465746569e62d497b725f_speech_6e168614.audio",
     "voice": "Leda",
     "model": "gemini_2_5_flash_tts"
+  },
+  "soalan-3": {
+    "input": "Gelas mana berisi setengah? Sentuh satu jawapan.\n\nGelas A.\n\nGelas D.\n\nGelas C.",
+    "parts": [
+      {
+        "slot": "soalan-3-stem",
+        "text": "Gelas mana berisi setengah? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-3-pilihan-0",
+        "text": "Gelas A."
+      },
+      {
+        "slot": "soalan-3-pilihan-1",
+        "text": "Gelas D."
+      },
+      {
+        "slot": "soalan-3-pilihan-2",
+        "text": "Gelas C."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b8e54d7606a44a424076c1ddf9d71010_speech_55bfd5ff.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "soalan-4": {
+    "input": "Dua jag serupa sama-sama berisi setengah. Bagaimana isi padunya? Sentuh satu jawapan.\n\nJag A lebih banyak.\n\nJag B lebih banyak.\n\nSama banyak.",
+    "parts": [
+      {
+        "slot": "soalan-4-stem",
+        "text": "Dua jag serupa sama-sama berisi setengah. Bagaimana isi padunya? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-4-pilihan-0",
+        "text": "Jag A lebih banyak."
+      },
+      {
+        "slot": "soalan-4-pilihan-1",
+        "text": "Jag B lebih banyak."
+      },
+      {
+        "slot": "soalan-4-pilihan-2",
+        "text": "Sama banyak."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ea96cf164008175dc16e9511c57853e0_speech_fb89cf4f.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "soalan-5": {
+    "input": "Bekas mana paling sedikit air? Sentuh satu jawapan.\n\nBekas A.\n\nBekas B.\n\nBekas C.",
+    "parts": [
+      {
+        "slot": "soalan-5-stem",
+        "text": "Bekas mana paling sedikit air? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-5-pilihan-0",
+        "text": "Bekas A."
+      },
+      {
+        "slot": "soalan-5-pilihan-1",
+        "text": "Bekas B."
+      },
+      {
+        "slot": "soalan-5-pilihan-2",
+        "text": "Bekas C."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/67b473daef2e81545b27356b325300a9_speech_b7659258.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "soalan-6": {
+    "input": "Gelas tinggi dan mangkuk lebar sukar dibandingkan. Apa boleh kamu buat? Sentuh satu jawapan.\n\nSukat dengan cawan sama.\n\nPilih yang tinggi.\n\nPilih yang lebar.",
+    "parts": [
+      {
+        "slot": "soalan-6-stem",
+        "text": "Gelas tinggi dan mangkuk lebar sukar dibandingkan. Apa boleh kamu buat? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-6-pilihan-0",
+        "text": "Sukat dengan cawan sama."
+      },
+      {
+        "slot": "soalan-6-pilihan-1",
+        "text": "Pilih yang tinggi."
+      },
+      {
+        "slot": "soalan-6-pilihan-2",
+        "text": "Pilih yang lebar."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3c374e71af111b3cdba0f62a532e8f21_speech_b4e1ad82.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "soalan-7": {
+    "input": "Botol diisi daripada separuh hingga penuh. Apakah perubahan air? Sentuh satu jawapan.\n\nBerkurang.\n\nTidak berubah.\n\nBertambah.",
+    "parts": [
+      {
+        "slot": "soalan-7-stem",
+        "text": "Botol diisi daripada separuh hingga penuh. Apakah perubahan air? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-7-pilihan-0",
+        "text": "Berkurang."
+      },
+      {
+        "slot": "soalan-7-pilihan-1",
+        "text": "Tidak berubah."
+      },
+      {
+        "slot": "soalan-7-pilihan-2",
+        "text": "Bertambah."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0dfe7c99d8e904e3d50826f652a5c321_speech_c2950c4a.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "soalan-8": {
+    "input": "Jag A penuh, jag B kosong. Jag mana ada air? Sentuh satu jawapan.\n\nJag B.\n\nJag A.\n\nKedua-duanya.",
+    "parts": [
+      {
+        "slot": "soalan-8-stem",
+        "text": "Jag A penuh, jag B kosong. Jag mana ada air? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-8-pilihan-0",
+        "text": "Jag B."
+      },
+      {
+        "slot": "soalan-8-pilihan-1",
+        "text": "Jag A."
+      },
+      {
+        "slot": "soalan-8-pilihan-2",
+        "text": "Kedua-duanya."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/419990a96190ade80196f0b6b35d8df3_speech_d62972f8.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
   }
 }
