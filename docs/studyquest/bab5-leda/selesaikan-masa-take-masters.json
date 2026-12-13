@@ -123,5 +123,130 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/99999c2733a03f0cdb96e37829713700_speech_d2a51122.audio",
     "model": "gemini_2_5_flash_tts",
     "voice": "Leda"
+  },
+  "soalan-5": {
+    "prefix": "soalan-5",
+    "parts": [
+      {
+        "slot": "soalan-5-stem",
+        "text": "Aina berjalan pada waktu pagi. Pukul berapa? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-5-pilihan-0",
+        "text": "pukul tujuh suku."
+      },
+      {
+        "slot": "soalan-5-pilihan-1",
+        "text": "pukul lapan setengah."
+      },
+      {
+        "slot": "soalan-5-pilihan-2",
+        "text": "pukul tujuh setengah."
+      }
+    ],
+    "input": "Aina berjalan pada waktu pagi. Pukul berapa? Sentuh satu jawapan.\n\npukul tujuh suku.\n\npukul lapan setengah.\n\npukul tujuh setengah.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0c648fdd767245651594c5332c28717a_speech_a61e52d9.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "soalan-6": {
+    "prefix": "soalan-6",
+    "parts": [
+      {
+        "slot": "soalan-6-stem",
+        "text": "Lihat jadual. Apakah semua hari pondok dibuka? Hari: Selasa hingga Khamis. Mula: Pukul sembilan pagi. Tutup: Pukul lima petang. Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-6-pilihan-0",
+        "text": "Selasa, Rabu dan Khamis."
+      },
+      {
+        "slot": "soalan-6-pilihan-1",
+        "text": "Selasa dan Khamis."
+      },
+      {
+        "slot": "soalan-6-pilihan-2",
+        "text": "Rabu dan Khamis."
+      }
+    ],
+    "input": "Lihat jadual. Apakah semua hari pondok dibuka? Hari: Selasa hingga Khamis. Mula: Pukul sembilan pagi. Tutup: Pukul lima petang. Sentuh satu jawapan.\n\nSelasa, Rabu dan Khamis.\n\nSelasa dan Khamis.\n\nRabu dan Khamis.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/18fc054608cc7dc4a546d1b9ec142a01_speech_ae3c516d.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "soalan-7": {
+    "prefix": "soalan-7",
+    "parts": [
+      {
+        "slot": "soalan-7-stem",
+        "text": "Hari ini Jumaat. Esok, Adam ke perpustakaan. Hari apa? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-7-pilihan-0",
+        "text": "Khamis."
+      },
+      {
+        "slot": "soalan-7-pilihan-1",
+        "text": "Sabtu."
+      },
+      {
+        "slot": "soalan-7-pilihan-2",
+        "text": "Ahad."
+      }
+    ],
+    "input": "Hari ini Jumaat. Esok, Adam ke perpustakaan. Hari apa? Sentuh satu jawapan.\n\nKhamis.\n\nSabtu.\n\nAhad.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/91a95161fd8cc901b550cad53d3d6424_speech_43bae026.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "soalan-8": {
+    "prefix": "soalan-8",
+    "parts": [
+      {
+        "slot": "soalan-8-stem",
+        "text": "Keluarga Aina bercuti pada bulan terakhir tahun ini. Bulan apa? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-8-pilihan-0",
+        "text": "November."
+      },
+      {
+        "slot": "soalan-8-pilihan-1",
+        "text": "Januari."
+      },
+      {
+        "slot": "soalan-8-pilihan-2",
+        "text": "Disember."
+      }
+    ],
+    "input": "Keluarga Aina bercuti pada bulan terakhir tahun ini. Bulan apa? Sentuh satu jawapan.\n\nNovember.\n\nJanuari.\n\nDisember.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/68e084f9304997eba0ff60487a7e9b65_speech_a0231352.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "cuba-0": {
+    "prefix": "cuba-0",
+    "parts": [
+      {
+        "slot": "cuba-0-stem",
+        "text": "Bilakah Aina menyiram bunga? Sentuh satu jawapan."
+      },
+      {
+        "slot": "cuba-0-pilihan-0",
+        "text": "pukul lapan suku pagi."
+      },
+      {
+        "slot": "cuba-0-pilihan-1",
+        "text": "pukul tujuh suku pagi."
+      },
+      {
+        "slot": "cuba-0-pilihan-2",
+        "text": "pukul tujuh setengah pagi."
+      }
+    ],
+    "input": "Bilakah Aina menyiram bunga? Sentuh satu jawapan.\n\npukul lapan suku pagi.\n\npukul tujuh suku pagi.\n\npukul tujuh setengah pagi.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/20423b174e5c5eec056623b838c61747_speech_8af05473.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
   }
 }
