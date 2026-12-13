@@ -2194,5 +2194,53 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2272f1b88c5aec4cc4eb91e09a80315c_speech_88dd7702.audio",
     "voice": "Leda",
     "model": "gemini_2_5_flash_tts"
+  },
+  "Tuang ke dalam jag kosong. Kira satu demi satu. Bekas A mengisi empat cawan. Tekan Lihat contoh seterusnya.": {
+    "text": "Tuang ke dalam jag kosong. Kira satu demi satu. Bekas A mengisi empat cawan. Tekan Lihat contoh seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/218c10ea82b4ea79843c1b0b0c0fc472_speech_da7c965f.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Bekas A berisi empat cawan. Tekan Cuba seterusnya.": {
+    "text": "Bekas A berisi empat cawan. Tekan Cuba seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/731aaa43e1ef12f1b90750eb2cb826af_speech_0599a59a.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Dua jag mempunyai empat cawan dan enam cawan. Yang mana lebih banyak? Sentuh kad untuk semak.": {
+    "text": "Dua jag mempunyai empat cawan dan enam cawan. Yang mana lebih banyak? Sentuh kad untuk semak.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/794ec9a952c9939165a230ec51de97e6_speech_9eff8b9d.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Supaya setiap cawan mewakili kuantiti air yang sama. Tekan Kad seterusnya.": {
+    "text": "Supaya setiap cawan mewakili kuantiti air yang sama. Tekan Kad seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3e493039a370fa1a6532d1175df0fb6c_speech_6c7af211.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Bagaimana guna cawan untuk menyukat? Sentuh kad untuk semak.": {
+    "text": "Bagaimana guna cawan untuk menyukat? Sentuh kad untuk semak.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fc612c5dd45979d14caaae2c2b78cae8_speech_8da10e7a.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Bekas B mengisi enam cawan. Enam lebih daripada empat. Bekas B lebih banyak air. Tekan Lihat contoh seterusnya.": {
+    "text": "Bekas B mengisi enam cawan. Enam lebih daripada empat. Bekas B lebih banyak air. Tekan Lihat contoh seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1466b13afff9f4b59b7e00a582c99f98_speech_4f4c68e8.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Syabas! Bekas B ada lebih banyak air. Pokok sudah disiram. Terima kasih kerana membantu Suku!": {
+    "text": "Syabas! Bekas B ada lebih banyak air. Pokok sudah disiram. Terima kasih kerana membantu Suku!",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8ff176409552eba2fdf36bbbb173f533_speech_e611bd69.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Catat bilangan cawan bagi setiap bekas. Kemudian, bandingkan. Tekan Pergi ke Pengukuhan.": {
+    "text": "Catat bilangan cawan bagi setiap bekas. Kemudian, bandingkan. Tekan Pergi ke Pengukuhan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2b139f9044100846f7f3a8a3fc2ed314_speech_5a2cdf40.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
   }
 }
