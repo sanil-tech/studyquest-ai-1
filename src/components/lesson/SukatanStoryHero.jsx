@@ -14,34 +14,34 @@ const REBEN_STORY_ART={
 
 const JAMBATAN_STORY_ART={
   "opening": {
-    "url": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/1bf8ae56438be23a9cfdb63b210deeae_generated_14724313.jpg",
-    "alt": "Suku, Aina dan Adam melihat dua blok kayu yang terpisah. Jalur biru, jalur kuning dan klip kertas ada di atas meja."
+    "url": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/d71182fd82b1f37edc42abbeaacd0785_generated_f2afbf6a.jpg",
+    "alt": "Di ruang kraf, Aina dan Adam menyediakan dua jalur kad, klip kertas dan blok kayu untuk membuat jambatan."
   },
   "ending": {
-    "url": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/672a6717c5f5e0cbc6dc8032bd8221e1_generated_23f6da8e.jpg",
-    "alt": "Jalur biru merentangi dua blok kayu sebagai jambatan. Jalur kuning dan klip kertas masih di atas meja."
+    "url": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/472b03b35be7412be828eea309802fa2_generated_bdf7443d.jpg",
+    "alt": "Jalur biru kini merentangi blok kayu. Jalur kuning dan klip kertas masih di tempat yang sama."
   }
 };
 
 const BAKUL_STORY_ART={
   "opening": {
-    "url": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/b60cdbfd8db8647cd4bce9b29b99b68f_generated_7aa8ca58.jpg",
-    "alt": "Di pondok, Suku menunjukkan penimbang dua piring kosong. Ada betik, mangga dan sebuah bakul kecil yang masih kosong."
+    "url": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/acdeade70b8e4b8f57257e52e6750737_generated_c9724509.jpg",
+    "alt": "Di pondok kebun buah, Aina membawa betik dan Adam membawa mangga. Bakul kecil dan penimbang dua piring tersedia."
   },
   "ending": {
-    "url": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/633b316669410b47b7f7e9667a4c2fbc_generated_9fce9ed9.jpg",
-    "alt": "Di pondok yang sama, mangga sudah dimasukkan ke dalam bakul kecil. Betik masih di sebelah bakul."
+    "url": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/090842a996bf36453f547e6073509617_generated_b1b7471b.jpg",
+    "alt": "Di pondok kebun yang sama, mangga kini di dalam bakul kecil. Betik masih di atas alas rotan."
   }
 };
 
 const KANTUNG_STORY_ART={
   "opening": {
-    "url": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/ed3e78a6ceeebbcd86898ee66f76e3d1_generated_ed981f89.jpg",
-    "alt": "Di pondok, kantung merah dan kantung hijau ada di atas meja bersama penimbang, kiub dan dulang kosong."
+    "url": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/547faedccfe74eaa577f30d649254db2_generated_01c43e93.jpg",
+    "alt": "Di tepi denai, kantung merah dan hijau ada di atas tikar bersama penimbang, kiub dan dulang kosong."
   },
   "ending": {
-    "url": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/991c834a69e573cff0627b19c5a5e2d6_generated_69710f34.jpg",
-    "alt": "Di pondok yang sama, kantung hijau sudah berada di dalam dulang dan kantung merah masih di meja."
+    "url": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/230c8bc82060442f191ab2c645c5c21c_generated_8cefb41c.jpg",
+    "alt": "Kantung hijau kini di dalam dulang bawa. Kantung merah dan kiub masih di atas tikar di tepi denai."
   }
 };
 
@@ -59,8 +59,8 @@ export const SUKATAN_STORY={
   ending:"Mangga sudah dimasukkan ke dalam bakul."
  },
  "ukur-jisim":{
-  opening:"Kantung merah dan hijau belum dipilih. Kiub dan penimbang sudah tersedia.",
-  ending:"Kantung hijau sudah diletakkan di dalam dulang bawa."
+  opening:"Di tepi denai, dua kantung belum dipilih. Kiub dan penimbang sudah tersedia.",
+  ending:"Kantung hijau berada di dalam dulang. Kantung merah masih di atas tikar."
  },
  "kenali-cecair":{
   opening:"Empat jag serupa di atas meja. Jag A masih kosong.",
