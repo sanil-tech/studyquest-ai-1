@@ -1,46 +1,57 @@
-import React,{useState} from "react";
+import React,{useContext,useState} from "react";
+import {WangNarration,WangVoice} from "@/components/wang/WangNarration";
+import {spokenChoicePlan} from "@/lib/spokenChoicePlan.mjs";
+import SpokenChoiceButtons from "./SpokenChoiceButtons";
+import {bentukPlacePrompt,bentukSavePrompt,bentukStepPrompt,bentukTaskAudioState,bentukRetry} from "@/data/kssr/bentukStudioSpec.mjs";
 import {WANG_BUTTON} from "@/components/wang/wangButtons.mjs";
 import BentukDiagram from "./BentukDiagram";
 import ShapeMark,{shapeToken} from "./BentukShapeMark";
 import {bentukTaskReducer,emptyBentukTask,isCreativeBentuk} from "@/data/kssr/bentukTask.mjs";
 const btn=WANG_BUTTON+" flex min-h-14 flex-col items-center justify-center leading-tight";
 const markers={"Muka atas":"muka-atas","Sisi kanan bertanda":"sisi-kanan","Bucu depan bertanda":"bucu-depan","Tapak atas":"tapak-atas","Tapak bawah":"tapak-bawah","Bahagian sekeliling silinder":"lengkung","Sisi depan":"sisi-depan","Bucu depan":"bucu-depan","Muka depan":"muka-depan","Permukaan atas":"tapak-atas","Bahagian melengkung":"lengkung","Permukaan bawah":"tapak-bawah","Lengkung bulatan":"lengkung","Sisi segi tiga":"sisi-bawah","Sisi segi empat sama":"sisi-kanan","Bucu atas":"bucu-atas","Bucu kiri bawah":"bucu-kiri","Bucu kanan bawah":"bucu-kanan","Sisi atas":"sisi-atas","Sisi kanan":"sisi-kanan","Sisi bawah":"sisi-bawah","Sisi kiri":"sisi-kiri","Garisan bawah":"sisi-bawah","Titik atas":"bucu-atas","Bahagian tengah":"muka-tengah"};
-const childPrompts={ "draf-bentuk-kenali-2d":"Sentuh satu bahagian." };
-const chosenWords=(task,state)=>{
- if(task.mode==="accepted-pairs"&&state.picked.length===1)return "Sekarang, pilih satu kad lagi.";
- if(state.picked.length&&state.picked.length<task.tapOrder?.length)return "Pilihan "+state.picked.length+" sudah diambil. Pilih lagi.";
- return task.prompt;
-};
 function optionToken(task,o){
  const name=shapeToken(o)||task.visual?.form;
  return name&&markers[o]?name+"@"+markers[o]:name;
 }
-export default function BentukPractice({task,onFinish}){
+export default function BentukPractice({task,onFinish,clips={},taskIndex=0}){
  const [state,set]=useState(emptyBentukTask);
  const creative=isCreativeBentuk(task);
+ const {enabled:voice}=useContext(WangVoice);
+ const [replay,setReplay]=useState(0),[completion,setCompletion]=useState("");
+ const key="cuba-"+taskIndex;
+ const {stem,optionsPrefix}=bentukTaskAudioState(task,state,key);
+ const plan=optionsPrefix?spokenChoicePlan(clips,optionsPrefix,task.items,stem):null;
+ const spoken=Boolean(voice&&clips[stem]);
+ const focused=!spoken||completion===stem+":"+replay;
+ const creativeCount=Object.keys(state.placed).length;
+ const highlight=(active)=>active&&focused?"ready":undefined;
+ const renderOption=(o,i)=><span className="flex items-center justify-center gap-1">{optionToken(task,o)&&<ShapeMark token={optionToken(task,o)} width={48} tone={i}/>}<span>{o}</span></span>;
+ const instruction=state.done?task.feedback:state.wrong?bentukRetry(task):creative&&state.held?bentukPlacePrompt:
+  creative&&creativeCount>=task.completion.minPlaced?bentukSavePrompt:bentukStepPrompt(task,creative?creativeCount:state.picked.length);
  function act(type,value){
-  const next=bentukTaskReducer(task,state,{type,value});set(next);
+  const next=bentukTaskReducer(task,state,{type,value});set(next);if(next!==state)setReplay(v=>v+1);
   if(next.done&&!state.done)onFinish();
  }
  const pieces=state.picked.map(shapeToken).filter(Boolean);
  return <div className="space-y-3">
- <p className="font-bold">{state.done?task.feedback:chosenWords(task,state)}</p>
+ {!state.done&&!plan&&clips[stem]&&<WangNarration key={stem+":"+replay} slot={stem} clipUrl={clips[stem]} playbackRate={.88}
+  onStatus={status=>{if(["ended","blocked","disabled"].includes(status))setCompletion(stem+":"+replay);else setCompletion("");}}/>}
+ <p className="font-bold" role={state.wrong?"status":undefined}>{instruction}</p>
  <BentukDiagram spec={task.visual} done={state.done} placed={pieces}/>
  {creative?<div className="space-y-3">
-  {!state.done&&<p role="status">{state.held?"Dipilih: "+state.held+". Sentuh tempat kosong.":"Pilih bentuk, kemudian letak di tempat kosong."}</p>}
+  {!state.done&&state.held&&<p role="status">Dipilih: {state.held}</p>}
   <div role="group" aria-label="Ruang susunan" className="grid grid-cols-3 gap-2">{Array.from({length:task.completion.maxPlaced},(_,i)=>{
    const item=state.placed[i];
    const label=item?"Tempat "+(i+1)+": "+item+(state.done?"":". Sentuh untuk keluarkan."):"Letak di tempat "+(i+1);
-   return <button type="button" className={btn} key={i} disabled={state.done||!item&&!state.held} aria-label={label} onClick={()=>act(item?"remove":"place",i)}>
+   return <button type="button" className={btn} key={i} disabled={state.done||!item&&!state.held} data-suku-next={highlight(!item&&Boolean(state.held))} aria-label={label} onClick={()=>act(item?"remove":"place",i)}>
    <ShapeMark width={58} token={item?shapeToken(item):null}/><span>{item||"Tempat "+(i+1)}</span></button>;
   })}</div>
  </div>:state.picked.length>0&&<p role="status">Dipilih: {state.picked.join(" · ")}</p>}
- {!state.done&&<div role="group" aria-label="Pilihan tindakan" className="grid grid-cols-2 gap-2 sm:grid-cols-3" data-suku-actions="ready">
+ {!state.done&&(plan?<SpokenChoiceButtons key={stem+":"+replay} plan={plan} choices={task.items} label="Pilihan tindakan" active locked={false} selected={null} onChoose={i=>act("pick",task.items[i])} renderChoice={renderOption} replayLabel="Dengar arahan dan pilihan semula" rate={.88}/>:<div role="group" aria-label="Pilihan tindakan" className="grid grid-cols-2 gap-2 sm:grid-cols-3" data-suku-actions={highlight(!state.held)}>
  {task.items.map((o,i)=><button type="button" key={o} className={btn} aria-pressed={creative?state.held===o:undefined} onClick={()=>act("pick",o)}>
- {optionToken(task,o)&&<ShapeMark token={optionToken(task,o)} width={55} tone={i}/>}<span>{o}</span></button>)}
- </div>}
- {state.wrong&&<p role="status">Cuba lagi. {task.hint}</p>}
- {creative&&!state.done&&Object.keys(state.placed).length>=task.completion.minPlaced&&<button type="button" className={WANG_BUTTON} data-suku-next="ready" onClick={()=>act("finish")}>Simpan reka bentuk</button>}
+ {renderOption(o,i)}</button>)}
+ </div>)}
+ {creative&&!state.done&&Object.keys(state.placed).length>=task.completion.minPlaced&&<button type="button" className={WANG_BUTTON} data-suku-next={highlight(true)} onClick={()=>act("finish")}>Simpan reka bentuk</button>}
  {creative&&!state.done&&Object.keys(state.placed).length>0&&<button type="button" className={WANG_BUTTON} onClick={()=>act("reset")}>Susun semula</button>}
  </div>;
 }
