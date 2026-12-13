@@ -358,5 +358,53 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f01c53404864429ecaf9b1fc41c8f7b2_speech_6d7e4982.audio",
     "model": "gemini_2_5_flash_tts",
     "voice": "Leda"
+  },
+  "Di mana letak klip pertama? Sentuh gambar untuk semak.": {
+    "text": "Di mana letak klip pertama? Sentuh gambar untuk semak.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9ea407241d2c95ecbb897bf541b27463_speech_37e18976.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Tepat pada pangkal objek. Tekan Kad seterusnya.": {
+    "text": "Tepat pada pangkal objek. Tekan Kad seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/bd40012e3d9a1b9fd473feae5314a148_speech_e1f7c75c.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Bagaimana susun klip? Sentuh gambar untuk semak.": {
+    "text": "Bagaimana susun klip? Sentuh gambar untuk semak.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1e7e3cc89790c82bd1226d4ddd093b41_speech_6c063ab9.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Bolehkah guna klip berlainan saiz untuk membanding? Sentuh gambar untuk semak.": {
+    "text": "Bolehkah guna klip berlainan saiz untuk membanding? Sentuh gambar untuk semak.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6eae6281e311ac1456bb007fc9176100_speech_228d1dcb.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Tidak. Guna klip yang sama saiz. Tekan Kad seterusnya.": {
+    "text": "Tidak. Guna klip yang sama saiz. Tekan Kad seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fbd9a4f4e9c1388e9f7ad213fd15ccc6_speech_973edb93.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Saiz jengkal boleh berbeza. Tekan Pergi ke Pengukuhan.": {
+    "text": "Saiz jengkal boleh berbeza. Tekan Pergi ke Pengukuhan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/18109981863ec447ed177e0c260a13a9_speech_62f99daa.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Mengapa meja yang sama boleh dapat bilangan jengkal berbeza? Sentuh gambar untuk semak.": {
+    "text": "Mengapa meja yang sama boleh dapat bilangan jengkal berbeza? Sentuh gambar untuk semak.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c5e955c4ae851c6f18d50fbe5d5dc949_speech_1ae6b24d.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Berapa klip memenuhi jalur merah? Sentuh satu jawapan.": {
+    "text": "Berapa klip memenuhi jalur merah? Sentuh satu jawapan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1cb800917151d21d5228a557820a0635_speech_0c7d19be.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
   }
 }
