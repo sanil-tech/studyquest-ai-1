@@ -16,10 +16,14 @@ function Prop3D({index,cx,bottom,maxWidth,maxHeight,onError}) {
  const crop=PROP_RECTS[index];
  const factor=Math.min(maxWidth/crop[2],maxHeight/crop[3]);
  const w=crop[2]*factor,h=crop[3]*factor;
- return <svg x={cx-w/2} y={bottom-h} width={w} height={h} viewBox={crop.join(" ")}
-  preserveAspectRatio="none" overflow="hidden" aria-hidden="true" data-mass-prop-3d={index}>
-  <image href={PROP_SHEET} width="1254" height="1254" onError={onError}/>
- </svg>;
+ // A fixed viewport avoids the full atlas expanding an SVG button hit box.
+ return <foreignObject x={cx-w/2} y={bottom-h} width={w} height={h} pointerEvents="none"
+  aria-hidden="true" data-mass-prop-3d={index}>
+  <div xmlns="http://www.w3.org/1999/xhtml" style={{position:"relative",width:w,height:h,overflow:"hidden",pointerEvents:"none"}}>
+   <img src={PROP_SHEET} alt="" draggable={false} onError={onError}
+    style={{position:"absolute",display:"block",maxWidth:"none",width:1254*factor,height:1254*factor,left:-crop[0]*factor,top:-crop[1]*factor,pointerEvents:"none"}}/>
+  </div>
+ </foreignObject>;
 }
 
 // Renderer geometry stays deterministic; 3D art never drives the answers.
