@@ -1528,5 +1528,53 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1b75988c4834cc875f2941c855f9bd0c_speech_7aba9fda.audio",
     "voice": "Leda",
     "model": "gemini_2_5_flash_tts"
+  },
+  "Tambah satu kiub lagi.": {
+    "text": "Tambah satu kiub lagi.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/416b36b1752a8ac158c1060eff1e3439_speech_d0f2caa5.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Adakah piring sudah seimbang?": {
+    "text": "Adakah piring sudah seimbang?",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/dc9dc087bfff1adf76cf397ba3637492_speech_26797f9a.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Kedua-dua piring sama tinggi. Pilih Sudah seimbang.": {
+    "text": "Kedua-dua piring sama tinggi. Pilih Sudah seimbang.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a74b7de86ed2068b068641dc6427d38b_speech_7631585b.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Jika piring kantung masih rendah, tambah satu kiub.": {
+    "text": "Jika piring kantung masih rendah, tambah satu kiub.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a3e6a2d84d2a987d28b34ae354873a9b_speech_af18500b.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Lima kiub menyeimbangkan kantung merah. Tekan Cuba seterusnya.": {
+    "text": "Lima kiub menyeimbangkan kantung merah. Tekan Cuba seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1e799e6507bb0460bd5491a574cf0665_speech_043acec3.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Sentuh paket A untuk timbang.": {
+    "text": "Sentuh paket A untuk timbang.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ab5e51f4cf24bdce86007bfe85bc448a_speech_f3946cb7.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Timbang paket A.": {
+    "text": "Timbang paket A.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7b5b55ba494422ae16c31ca154a77a38_speech_223ab1e1.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Timbang paket B.": {
+    "text": "Timbang paket B.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7d106e3fa764d678cb8d9a71a72abbe4_speech_f80600f0.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
   }
 }
