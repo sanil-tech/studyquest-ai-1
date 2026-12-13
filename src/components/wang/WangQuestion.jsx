@@ -6,6 +6,7 @@ import "./wangFocus.css";
 import WangLedger from "./WangLedger";
 import {WANG_PRIMARY} from "./wangButtons.mjs";
 import {wangQuestionPresentation,wangStationeryPanel} from "@/data/kssr/wangQuestionPresentation.mjs";
+import {wangGroupedTake,wangSpokenChoice} from "@/data/kssr/wangGroupedTakes.mjs";
 import stationery from "@/assets/images/catat-wang-pensel-pelekat.jpg";
 const control="min-h-11 rounded-xl border border-emerald-700 px-4 py-2 font-bold focus-visible:ring-2 focus-visible:ring-emerald-600";
 
@@ -14,12 +15,14 @@ export default function WangQuestion({data,primaryText,onSuccess,audioSlot}){
  const [choice,setChoice]=useState(null),[sequence,setSequence]=useState(-1),[reading,setReading]=useState(null);
  const {options,reordered}=wangQuestionPresentation(mission,audioSlot,data.choices);
  const showStationery=options.length===2&&options.every(({value})=>wangStationeryPanel(mission,audioSlot,value)!==null);
+ const take=enabled&&!choice?wangGroupedTake(mission,audioSlot,data.ask,options.map(x=>x.value)):null;
  const stem=audioSlot+"-stem";
- const segmented=Boolean(enabled&&audioSlot&&clips[mission+"--"+stem]&&options.every(x=>clips[mission+"--"+x.audioSlot]));
+ const segmented=Boolean(!take&&enabled&&audioSlot&&clips[mission+"--"+stem]&&options.every(x=>clips[mission+"--"+x.audioSlot]));
  const phrasing=sequence<0?stem:options[sequence]?.audioSlot;
  // If a segmented option is unavailable, never read a combined clip in the old order.
- const narrating=choice?audioSlot+(choice===data.answer?"-betul":"-hint"):segmented?phrasing:reordered?stem:audioSlot;
+ const narrating=choice?audioSlot+(choice===data.answer?"-betul":"-hint"):take?audioSlot:segmented?phrasing:reordered?stem:audioSlot;
  function narrationStatus(state){
+  if(take){if(state!=="playing")setReading(null);return;}
   if(!segmented||choice){setReading(null);return;}
   if(state==="playing"){setReading(sequence<0?null:sequence);return;}
   setReading(null);
@@ -31,7 +34,8 @@ export default function WangQuestion({data,primaryText,onSuccess,audioSlot}){
  const exchange=data.type==="wang-exchange";
  const threeLedgerChoices=options.length===3&&["Dapat","Belanja","Simpan"].every(label=>options.some(x=>x.value===label));
  return <div className="mx-auto max-w-2xl space-y-3 text-center">
- {audioSlot&&<WangNarration slot={narrating} onStatus={narrationStatus}/>}
+ {audioSlot&&<WangNarration slot={narrating} clipUrl={take?.url} onStatus={narrationStatus}
+   reportPauses={Boolean(take)} replay={Boolean(take)} onTime={take?time=>setReading(wangSpokenChoice(take,time)):undefined}/>}
  <h2 className="text-xl font-black">{data.ask}</h2>
  {data.ledger ? <WangLedger field={data.ledger.field} entries={{...data.ledger.entries,...(correct?{[data.ledger.field]:data.answer}:{})}}/> : exchange
   ? <div className="space-y-3" aria-label="Bandingkan nilai wang">
