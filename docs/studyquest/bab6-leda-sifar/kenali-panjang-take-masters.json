@@ -1,0 +1,90 @@
+{
+  "cuba-0-0": {
+    "input": "Sentuh hujung kiri reben biru.\n\nHujung kiri reben biru.\n\nHujung kiri reben kuning.",
+    "parts": [
+      {
+        "slot": "cuba-0-0",
+        "text": "Sentuh hujung kiri reben biru."
+      },
+      {
+        "slot": "cuba-0-0-pilihan-0",
+        "text": "Hujung kiri reben biru."
+      },
+      {
+        "slot": "cuba-0-0-pilihan-1",
+        "text": "Hujung kiri reben kuning."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/bbb64de05c98d4ce588d0d8eec18d277_speech_cc138e45.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "cuba-0-2": {
+    "input": "Kedua-dua reben bermula pada garisan yang sama. Sentuh reben yang lebih pendek.\n\nReben biru.\n\nReben kuning.",
+    "parts": [
+      {
+        "slot": "cuba-0-2",
+        "text": "Kedua-dua reben bermula pada garisan yang sama. Sentuh reben yang lebih pendek."
+      },
+      {
+        "slot": "cuba-0-2-pilihan-0",
+        "text": "Reben biru."
+      },
+      {
+        "slot": "cuba-0-2-pilihan-1",
+        "text": "Reben kuning."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/967de565f70b455ac65058724db4980c_speech_3ac783c6.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "soalan-0": {
+    "input": "Sentuh reben yang lebih panjang. Sentuh satu jawapan.\n\nReben biru.\n\nReben kuning.\n\nSama panjang.",
+    "parts": [
+      {
+        "slot": "soalan-0-stem",
+        "text": "Sentuh reben yang lebih panjang. Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-0-pilihan-0",
+        "text": "Reben biru."
+      },
+      {
+        "slot": "soalan-0-pilihan-1",
+        "text": "Reben kuning."
+      },
+      {
+        "slot": "soalan-0-pilihan-2",
+        "text": "Sama panjang."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2c3dfa036d5035f10edc0e317069c441_speech_de0be4f7.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "soalan-2": {
+    "input": "Pokok mana lebih tinggi? Sentuh satu jawapan.\n\nKelapa.\n\nPisang.\n\nSama tinggi.",
+    "parts": [
+      {
+        "slot": "soalan-2-stem",
+        "text": "Pokok mana lebih tinggi? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-2-pilihan-0",
+        "text": "Kelapa."
+      },
+      {
+        "slot": "soalan-2-pilihan-1",
+        "text": "Pisang."
+      },
+      {
+        "slot": "soalan-2-pilihan-2",
+        "text": "Sama tinggi."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/568d8be68a0fd702b7a09bcb2eb2dfb1_speech_f6484efd.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  }
+}
