@@ -1300,5 +1300,53 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7d80b261692bc9364e06ee69edaa55e0_speech_c6f1101f.audio",
     "voice": "Leda",
     "model": "gemini_2_5_flash_tts"
+  },
+  "Tiada beza.": {
+    "text": "Tiada beza.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d485ee95bdf06fff61e7f88f58440a38_speech_9d7723a0.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Piring yang turun.": {
+    "text": "Piring yang turun.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/484d3c93a165e0d4d72dd37e9d12e58f_speech_27b1ed5d.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Betul! Piring yang lebih rendah membawa objek yang lebih berat.": {
+    "text": "Betul! Piring yang lebih rendah membawa objek yang lebih berat.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/cb848f919e012ff29f98fdb7162dd01b_speech_6e9595ea.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Alat mana digunakan untuk membandingkan jisim? Sentuh satu jawapan.": {
+    "text": "Alat mana digunakan untuk membandingkan jisim? Sentuh satu jawapan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/cbf253d005744afe01a2acd68a40eda3_speech_2d4dd107.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Penimbang dua piring.": {
+    "text": "Penimbang dua piring.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6738258498d1a778b0664bb5b5ac0aa0_speech_1ffbb2fb.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Pembaris.": {
+    "text": "Pembaris.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6149058db96aa5b6108a25c1f403c7a2_speech_296a55d1.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Cawan.": {
+    "text": "Cawan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0f00d7ae543590425c9230f9a3331dc9_speech_3e087b51.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Cari alat yang mempunyai dua piring.": {
+    "text": "Cari alat yang mempunyai dua piring.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1ff90d90e31022b460cd082d3d096290_speech_f9715a02.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
   }
 }
