@@ -10,8 +10,9 @@ import {JamClock} from "./KenaliJamPanels";
 
 const title="text-xl font-black text-emerald-950";
 const focusStyle="border-emerald-800 bg-emerald-100 ring-2 ring-emerald-800 font-black";
-export function CalendarVisual({model}){
+export function CalendarVisual({model,showFocus=true}){
  if(!model)return null;
+ const active=i=>showFocus&&(Array.isArray(model.focus)?model.focus.includes(i):model.focus===i);
  if(model.kind==="clock")return <div className={model.scene?"mx-auto grid max-w-md gap-3 sm:grid-cols-2 sm:items-center":""}>
   {model.scene&&<figure className={"mx-auto flex w-full max-w-52 flex-col gap-2 rounded-2xl border p-3 text-center "+(model.scene==="malam"?"border-indigo-200 bg-indigo-50 text-indigo-950":"border-amber-200 bg-amber-50 text-amber-950")}>
    <div className={"flex h-16 items-center justify-center rounded-xl border-4 border-white "+(model.scene==="malam"?"bg-indigo-900 text-indigo-50":"bg-sky-100 text-amber-700")}>
@@ -19,13 +20,13 @@ export function CalendarVisual({model}){
    </div>
    {model.scene==="malam"?<BookOpen className="mx-auto" size={32} aria-hidden="true"/>:<Droplets className="mx-auto" size={32} aria-hidden="true"/>}
   </figure>}
-  <JamClock reading={model.reading}/>
+  <JamClock reading={model.reading} focus={model.focus}/>
  </div>;
  if(model.kind==="timetable")return <table aria-label="Jadual" className="mx-auto w-full max-w-sm border-separate border-spacing-1 text-left">
   <tbody>{model.items.map(([term,value])=><tr key={term}><th scope="row" className="rounded-lg bg-emerald-100 p-2 text-emerald-950">{term}</th><td className="rounded-lg border border-emerald-200 p-2">{value}</td></tr>)}</tbody>
  </table>;
  return <ol aria-label="Jalur urutan" className="mx-auto flex max-w-xl flex-wrap justify-center gap-2">
- {model.items.map((label,i)=><li key={i} data-calendar-focus={model.focus===i||undefined} className={"flex min-h-14 min-w-[4rem] flex-col justify-center rounded-lg border px-2 py-1 text-center text-emerald-950 "+(model.focus===i?focusStyle:"border-emerald-200 bg-white font-semibold")}>
+ {model.items.map((label,i)=><li key={i} data-calendar-focus={active(i)||undefined} className={"flex min-h-14 min-w-[4rem] flex-col justify-center rounded-lg border px-2 py-1 text-center text-emerald-950 "+(active(i)?focusStyle:"border-emerald-200 bg-white font-semibold")}>
  {model.labels?.[i]&&<span className="text-xs font-semibold">{model.labels[i]}</span>}<span aria-label={label==="?"?"Tempat kosong":undefined}>{label}</span>
  </li>)}
  </ol>;
