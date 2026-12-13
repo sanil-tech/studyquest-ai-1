@@ -2428,5 +2428,53 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8dd4974d133b7b66c130826b9ed5a188_speech_e2ddbeec.audio",
     "voice": "Leda",
     "model": "gemini_2_5_flash_tts"
+  },
+  "Betul! Ukuran dengan unit berlainan saiz tidak boleh terus dibandingkan.": {
+    "text": "Betul! Ukuran dengan unit berlainan saiz tidak boleh terus dibandingkan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5ea39c8c6efed3b4485b614707b2f379_speech_a115ed29.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "C paling banyak. Banding A dengan B.": {
+    "text": "C paling banyak. Banding A dengan B.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/03864f1416f4a5ff0ca04f9e734c18dc_speech_8af72315.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Empat cawan. Tekan Pergi ke Pengukuhan.": {
+    "text": "Empat cawan. Tekan Pergi ke Pengukuhan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1735e0a216a6c62a4c5dfe967c2242bf_speech_0575a568.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Cari rekod yang menunjukkan empat cawan.": {
+    "text": "Cari rekod yang menunjukkan empat cawan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/03093a0f1b73a1f81bb93775b7ff31d7_speech_b58c1e39.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Enam cawan. Ambil dua. Berapa tinggal? Sentuh kad untuk semak.": {
+    "text": "Enam cawan. Ambil dua. Berapa tinggal? Sentuh kad untuk semak.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b36a1cc3732769ba92182da109548bc3_speech_ccb838ab.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Isi sampai tanda yang sama, tuang dan kira setiap cawan. Tekan Kad seterusnya.": {
+    "text": "Isi sampai tanda yang sama, tuang dan kira setiap cawan. Tekan Kad seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c96a5d5aaecc8b4acaca760b58b35ecd_speech_5051d05c.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Hai, apa khabar? Dah sedia untuk mulakan pengembaraan hari ini? Pondok perlukan tali yang sesuai, beg yang mudah dibawa dan air untuk pokok. Bantu ukur tali, timbang beg dan sukat air. Tekan Mulakan Pengembaraan.": {
+    "text": "Hai, apa khabar? Dah sedia untuk mulakan pengembaraan hari ini? Pondok perlukan tali yang sesuai, beg yang mudah dibawa dan air untuk pokok. Bantu ukur tali, timbang beg dan sukat air. Tekan Mulakan Pengembaraan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/babb2fd4e89be2c30ea753efe1e67ee5_speech_bbf443d7.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Jag B mengandungi tepat empat cawan. Tekan Pergi ke Ingat.": {
+    "text": "Jag B mengandungi tepat empat cawan. Tekan Pergi ke Ingat.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1d9e1a505fce6b0f1cc6cc6eedddee1b_speech_8190a199.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
   }
 }
