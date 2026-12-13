@@ -1,1 +1,372 @@
-{}
+{
+  "kenali-panjang": {
+    "opening": {
+      "text": "Hai, apa khabar? Dah sedia untuk mulakan pengembaraan hari ini? Aina dan Adam membawa dua reben ke pondok. Kita perlukan reben yang lebih panjang untuk papan tanda. Mari pilih reben yang sesuai. Tekan Mulakan Pengembaraan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3da8a0a63dd699545682459c23bb31fe_speech_55481145.audio"
+    },
+    "closing": {
+      "text": "Syabas! Papan tanda sudah berhias dengan reben biru. Terima kasih kerana membantu Suku!",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/af72c2642d7d8f638fcd4a3321963d1e_speech_af4cf1d1.audio"
+    },
+    "bonus-intro": {
+      "text": "Nak cuba lagi? Jom jawab lima soalan bonus.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/88c748ab486a56a0732e3f5d477fe0f6_speech_3afc66f9.audio"
+    },
+    "bonus-done": {
+      "text": "Syabas! Semua soalan bonus selesai.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/88bf25584aab255f853ba03edc5962fa_speech_ef96cc93.audio"
+    },
+    "teroka-0": {
+      "text": "Lihat dua reben. Suku rapatkan hujung kiri pada garisan yang sama. Tekan Lihat contoh seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/90d2283c38a4f2698d8e4c3d50b59d15_speech_4a10c704.audio"
+    },
+    "teroka-1": {
+      "text": "Lihat hujung kanan. Reben biru lebih panjang. Reben kuning lebih pendek. Tekan Lihat contoh seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/836cbdd8c9fef94abc98f8e2b9f698ad_speech_6d1cccf7.audio"
+    },
+    "teroka-2": {
+      "text": "Tapak dua pokok di atas tanah yang sama. Pokok kelapa lebih tinggi. Pokok pisang lebih rendah. Tekan Lihat contoh seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6629d3d14bcd28a4ac4eb0de352ab5e6_speech_1f0e5971.audio"
+    },
+    "teroka-3": {
+      "text": "Lihat dari pondok. Bakul A lebih dekat. Bakul B lebih jauh. Tekan Pergi ke Cuba.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/92e3df8726adacc8040f2ec065f341e9_speech_2e0874f7.audio"
+    },
+    "cuba-0-0": {
+      "text": "Sentuh hujung kiri reben biru.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6ae2e31a22839723ac0240486ec039cf_speech_f203f5c7.audio"
+    },
+    "cuba-0-0-pilihan-0": {
+      "text": "Hujung kiri reben biru.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c1fe6ccea938d2ee7acd0dab20d18faf_speech_1df6e231.audio"
+    },
+    "cuba-0-0-pilihan-1": {
+      "text": "Hujung kiri reben kuning.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5d06540e06a05cee8b44fa040c9867a7_speech_f26a776c.audio"
+    },
+    "cuba-0-1": {
+      "text": "Sekarang, sentuh hujung kiri reben kuning.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/be85f7a0dab60dabd9b8fbfa1f29eb69_speech_d28ac92a.audio"
+    },
+    "cuba-0-1-pilihan-0": {
+      "text": "Hujung kiri reben biru.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c1fe6ccea938d2ee7acd0dab20d18faf_speech_1df6e231.audio"
+    },
+    "cuba-0-1-pilihan-1": {
+      "text": "Hujung kiri reben kuning.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5d06540e06a05cee8b44fa040c9867a7_speech_f26a776c.audio"
+    },
+    "cuba-0-2": {
+      "text": "Kedua-dua reben bermula pada garisan yang sama. Sentuh reben yang lebih pendek.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9f4a8ccee10278215f8adbe3e5b97b39_speech_e6a54085.audio"
+    },
+    "cuba-0-2-pilihan-0": {
+      "text": "Reben biru.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/080158eb46994a0c592d33c7b0a3efcc_speech_1e50135a.audio"
+    },
+    "cuba-0-2-pilihan-1": {
+      "text": "Reben kuning.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7ee365bd789ebc6e1efbe019dffa4644_speech_e92b3bf1.audio"
+    },
+    "cuba-0-cuba": {
+      "text": "Banding hujung kanan selepas hujung kiri sama baris.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d9db84226b5c702825fba373d8af4bd5_speech_d9868096.audio"
+    },
+    "cuba-0-betul": {
+      "text": "Reben kuning lebih pendek. Tekan Cuba seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7b71f276983de02de00e65d65add0c09_speech_d0f973a6.audio"
+    },
+    "cuba-1-0": {
+      "text": "Lihat dari pondok. Sentuh bakul yang lebih jauh.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b9fd3be47bc515f832196087a4a11825_speech_19c40642.audio"
+    },
+    "cuba-1-0-pilihan-0": {
+      "text": "Bakul A.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0cb983a7153166d33e1f7b52d2a794a9_speech_c81a6cd3.audio"
+    },
+    "cuba-1-0-pilihan-1": {
+      "text": "Bakul B.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/65e55c19fe0d3bd55236a1d44ab98ed7_speech_aa608a0c.audio"
+    },
+    "cuba-1-cuba": {
+      "text": "Mula lihat dari pondok.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/542911bf8b16f426a0d3ce83ac2e6a9e_speech_9ee34196.audio"
+    },
+    "cuba-1-betul": {
+      "text": "Bakul A lebih jauh dari pondok. Tekan Pergi ke Ingat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/94fc4e69b5b17cbfa17c604c118b2ff2_speech_e3dbb3f5.audio"
+    },
+    "ingat-0-teka": {
+      "text": "Sebelum banding panjang, apa perlu dibuat? Sentuh kad untuk semak.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/656ff4564274bf5bebfb22884f0b333a_speech_57b78da5.audio"
+    },
+    "ingat-0-jawapan": {
+      "text": "Letak hujung kiri pada garisan mula yang sama. Tekan Kad seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/93a00dfb33d70a51baf7d30ece948303_speech_4800c974.audio"
+    },
+    "ingat-1-teka": {
+      "text": "Sama panjang? Sentuh kad untuk semak.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1c01d467adc59d6d044e19fb72d97c68_speech_a4b1d8ac.audio"
+    },
+    "ingat-1-jawapan": {
+      "text": "Jika hujung kiri dan hujung kanan sebaris, kedua-dua objek sama panjang. Tekan Kad seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e3cce8beede590d89fd8abddb3e770fe_speech_26bdf574.audio"
+    },
+    "ingat-2-teka": {
+      "text": "Pokok mana lebih rendah? Sentuh kad untuk semak.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e219deddca3bb1eef422f22b78afe411_speech_58a17a8d.audio"
+    },
+    "ingat-2-jawapan": {
+      "text": "Lihat puncaknya. Tapak kedua-dua pokok di atas tanah pada aras yang sama. Tekan Kad seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/bd351d540cfa3c1d8b226bfac6899fdf_speech_2f4dde5f.audio"
+    },
+    "ingat-3-teka": {
+      "text": "Jauh atau dekat dari mana? Sentuh kad untuk semak.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0f821a5ade79ef98b89ac0dc6759cab7_speech_f772d0ef.audio"
+    },
+    "ingat-3-jawapan": {
+      "text": "Banding dari tempat mula yang sama. Tekan Pergi ke Pengukuhan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2d3661f12abe661f997d19d83405a8dc_speech_92d8bb0a.audio"
+    },
+    "soalan-0-stem": {
+      "text": "Sentuh reben yang lebih panjang. Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e5785f127bcfe90b3c3161756f2fbc10_speech_566d7c56.audio"
+    },
+    "soalan-0-pilihan-0": {
+      "text": "Reben biru.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/080158eb46994a0c592d33c7b0a3efcc_speech_1e50135a.audio"
+    },
+    "soalan-0-pilihan-1": {
+      "text": "Reben kuning.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7ee365bd789ebc6e1efbe019dffa4644_speech_e92b3bf1.audio"
+    },
+    "soalan-0-pilihan-2": {
+      "text": "Sama panjang.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5c0ad2eadac89881c0d0a53f76781690_speech_9392f945.audio"
+    },
+    "soalan-0-cuba": {
+      "text": "Lihat dari garisan mula yang sama.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/510147b2e8b9571483c301a545750b93_speech_00f91b8c.audio"
+    },
+    "soalan-0-betul": {
+      "text": "Betul! Biru sampai lebih jauh.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/cd9b678f2bd8c1a956c4cb72a5792506_speech_fd53c97c.audio"
+    },
+    "soalan-1-stem": {
+      "text": "Jalur mana lebih pendek? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/61da177ac72b2f1e10cdc34db5720e3b_speech_dde99a3d.audio"
+    },
+    "soalan-1-pilihan-0": {
+      "text": "Jalur hijau.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/025293dafabfdc7159c1d38d3463cb76_speech_15266c4a.audio"
+    },
+    "soalan-1-pilihan-1": {
+      "text": "Jalur ungu.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/bf2e83f3cff6260cca9183c49feb34c0_speech_b3ba217c.audio"
+    },
+    "soalan-1-pilihan-2": {
+      "text": "Sama panjang.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5c0ad2eadac89881c0d0a53f76781690_speech_9392f945.audio"
+    },
+    "soalan-1-cuba": {
+      "text": "Lihat hujung kanan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3d093ccd8d2f08a59c50562aec7b7269_speech_0a70b70e.audio"
+    },
+    "soalan-1-betul": {
+      "text": "Betul! Jalur hijau berhenti dahulu.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4844f885886f943804b010d25d6a5e8e_speech_23c597a4.audio"
+    },
+    "soalan-2-stem": {
+      "text": "Pokok mana lebih tinggi? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ca02312465058896d20e75c687b78ceb_speech_b0a19158.audio"
+    },
+    "soalan-2-pilihan-0": {
+      "text": "Kelapa.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/536bbf13b442941351799a5da010c01f_speech_459eaeec.audio"
+    },
+    "soalan-2-pilihan-1": {
+      "text": "Pisang.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a7b82f256f897087a0a5a4939af18592_speech_19450bfc.audio"
+    },
+    "soalan-2-pilihan-2": {
+      "text": "Sama tinggi.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4e1b5c5ae629b565c3e2e5aee1060e82_speech_6f5e9431.audio"
+    },
+    "soalan-2-cuba": {
+      "text": "Lihat dari garisan mula yang sama.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/510147b2e8b9571483c301a545750b93_speech_00f91b8c.audio"
+    },
+    "soalan-2-betul": {
+      "text": "Betul! Puncak kelapa lebih tinggi.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/67f9c181f1a94044115b8cee406ac9fe_speech_865b7eab.audio"
+    },
+    "soalan-3-stem": {
+      "text": "Bagaimana panjang dua pensel? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0dd512a3b778201b2344a151326d2f9c_speech_fa2e3616.audio"
+    },
+    "soalan-3-pilihan-0": {
+      "text": "Jingga lebih panjang.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/97abcd9d9a5f91b5c0eb3ca0a242b6f5_speech_7a7c0b2a.audio"
+    },
+    "soalan-3-pilihan-1": {
+      "text": "Ungu lebih panjang.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/dd07b319f9bee8f4577261179659a288_speech_259ef0fd.audio"
+    },
+    "soalan-3-pilihan-2": {
+      "text": "Sama panjang.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5c0ad2eadac89881c0d0a53f76781690_speech_9392f945.audio"
+    },
+    "soalan-3-cuba": {
+      "text": "Lihat dari garisan mula yang sama.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/510147b2e8b9571483c301a545750b93_speech_00f91b8c.audio"
+    },
+    "soalan-3-betul": {
+      "text": "Betul! Kedua-dua pangkal dan hujung sejajar.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/07f0ab7647349c777bdc6ab6280b60e1_speech_68557e7e.audio"
+    },
+    "soalan-4-stem": {
+      "text": "Bakul mana lebih dekat dengan pondok? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/897b173e618119ace4d412126f792af0_speech_d4bd4552.audio"
+    },
+    "soalan-4-pilihan-0": {
+      "text": "Bakul B.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/65e55c19fe0d3bd55236a1d44ab98ed7_speech_aa608a0c.audio"
+    },
+    "soalan-4-pilihan-1": {
+      "text": "Bakul A.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0cb983a7153166d33e1f7b52d2a794a9_speech_c81a6cd3.audio"
+    },
+    "soalan-4-pilihan-2": {
+      "text": "Sama jauh.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c4c4e409291171d0ccc5ddb446961994_speech_77ba71f8.audio"
+    },
+    "soalan-4-cuba": {
+      "text": "Lihat dari pondok.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3fa0dd621e4955d50065fdffdb893399_speech_7d008758.audio"
+    },
+    "soalan-4-betul": {
+      "text": "Betul! Laluan ke Bakul B lebih pendek.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/877b10430a78ad70fa62966ee7c9ce55_speech_018d2255.audio"
+    },
+    "soalan-5-stem": {
+      "text": "Tali mana paling panjang? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/caa5329ce7678571b9d7c1d3cfb3187b_speech_0f9797bd.audio"
+    },
+    "soalan-5-pilihan-0": {
+      "text": "Tali C.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/34d3b340a8a1c3178baa89c62913d33b_speech_83eb8d08.audio"
+    },
+    "soalan-5-pilihan-1": {
+      "text": "Tali B.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1833e1073c6afb5efd7d0386a99e3519_speech_deb51c4e.audio"
+    },
+    "soalan-5-pilihan-2": {
+      "text": "Tali A.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7670c58b5974517918c85518ae532776_speech_c4b749ef.audio"
+    },
+    "soalan-5-cuba": {
+      "text": "Lihat dari garisan mula yang sama.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/510147b2e8b9571483c301a545750b93_speech_00f91b8c.audio"
+    },
+    "soalan-5-betul": {
+      "text": "Betul! Tali B sampai paling jauh.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2de03c52caea23df37ccb6e0c7a3b0a6_speech_d236a20b.audio"
+    },
+    "soalan-6-stem": {
+      "text": "Tiang mana paling rendah? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/64c3aada187c469d32f9ac19145f802b_speech_f3a5ee35.audio"
+    },
+    "soalan-6-pilihan-0": {
+      "text": "Tiang C.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7136066ba412e95aad5bf723681086d2_speech_7088881b.audio"
+    },
+    "soalan-6-pilihan-1": {
+      "text": "Tiang A.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9727042339c1d9b45043a2bffc1b3a82_speech_4c3e592c.audio"
+    },
+    "soalan-6-pilihan-2": {
+      "text": "Tiang B.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/387dff315100a8d5dc44432d9140dd0d_speech_84dfae4a.audio"
+    },
+    "soalan-6-cuba": {
+      "text": "Lihat dari garisan mula yang sama.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/510147b2e8b9571483c301a545750b93_speech_00f91b8c.audio"
+    },
+    "soalan-6-betul": {
+      "text": "Betul! Puncak tiang C paling rendah.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3268c2433cb59ce450be4be31cc753d7_speech_56bbc8fe.audio"
+    },
+    "soalan-7-stem": {
+      "text": "Apakah yang perlu dibetulkan sebelum membanding? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/33345201db59aa9a8eaedcc30d8093e1_speech_fc3f495e.audio"
+    },
+    "soalan-7-pilihan-0": {
+      "text": "Warna.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/63de04527182d74f27018662fa4b09a1_speech_2c8d49a7.audio"
+    },
+    "soalan-7-pilihan-1": {
+      "text": "Lebar.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a93fb98bf68d72da16e59945257a2e8c_speech_d91a6185.audio"
+    },
+    "soalan-7-pilihan-2": {
+      "text": "Hujung kiri belum sebaris.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/69ba0019856070a67f7e6340b8d66f05_speech_1140fe27.audio"
+    },
+    "soalan-7-cuba": {
+      "text": "Lihat dari garisan mula yang sama.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/510147b2e8b9571483c301a545750b93_speech_00f91b8c.audio"
+    },
+    "soalan-7-betul": {
+      "text": "Betul! Sejajarkan pangkal.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/aa71ae49f47004ba5187321c6e205e58_speech_ea7329cf.audio"
+    },
+    "soalan-8-stem": {
+      "text": "Pintu mana lebih jauh dari bangku? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c621765b5d190a313158cf462d4c03e1_speech_afad1fe9.audio"
+    },
+    "soalan-8-pilihan-0": {
+      "text": "Pintu A.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d7f1b0c5193990e5577aac997c101f87_speech_8a79cf0b.audio"
+    },
+    "soalan-8-pilihan-1": {
+      "text": "Sama jauh.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c4c4e409291171d0ccc5ddb446961994_speech_77ba71f8.audio"
+    },
+    "soalan-8-pilihan-2": {
+      "text": "Pintu B.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e1e56fb22271eb06e4b83eb4301f90a4_speech_e2a65255.audio"
+    },
+    "soalan-8-cuba": {
+      "text": "Mula lihat dari bangku.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/88745f15650fe4c410f6052116d48922_speech_99048d19.audio"
+    },
+    "soalan-8-betul": {
+      "text": "Betul! Pintu A lebih jauh dari bangku.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/615fae7b8d467870ad4c25e9ec2ca3f2_speech_beb8e353.audio"
+    },
+    "soalan-9-stem": {
+      "text": "Apakah perkataan yang sesuai untuk tiang yang puncaknya lebih ke atas? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d2867c73188ed4375d3f541b1504d57e_speech_c65b55ce.audio"
+    },
+    "soalan-9-pilihan-0": {
+      "text": "Lebih tinggi.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/03ffa7fa0976423f9c40c922d0137fda_speech_c93d11b4.audio"
+    },
+    "soalan-9-pilihan-1": {
+      "text": "Lebih berat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/30bc1fc28462ca9e10c6ed47b3076631_speech_3dd37d3f.audio"
+    },
+    "soalan-9-pilihan-2": {
+      "text": "Lebih penuh.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/483afb414746ea7a9c443e8f0112b0d4_speech_6fc15a29.audio"
+    },
+    "soalan-9-cuba": {
+      "text": "Lihat dari garisan mula yang sama.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/510147b2e8b9571483c301a545750b93_speech_00f91b8c.audio"
+    },
+    "soalan-9-betul": {
+      "text": "Betul! Tinggi dilihat dari tapak hingga ke puncak.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/25fe05e4b3267e0d34a44ebccd7eca0a_speech_1d8207a0.audio"
+    }
+  }
+}
