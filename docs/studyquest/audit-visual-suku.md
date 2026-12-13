@@ -19,3 +19,5 @@ Skop pusingan ini: pembaikan pertama pada renderer sukatan dan ujian Kenali Panj
 - Teroka pertama: alihan reben daripada 16 dan 86.4 unit paparan kepada 0 bersama, tanpa mengubah panjang reben.
 - Cuba: jawapan salah memberi “Cari hujung kiri reben biru”; sasaran reben biru dan kuning boleh dipilih dari rajah, satu gerakan pada setiap langkah. Bakul boleh dipilih dari rajah.
 - Pengukuhan pertama: semasa label biru disebut, hanya rajah dan butang biru disorot; selepas itu rajah dan butang kuning pula. Lima soalan teras dan lima bonus diselesaikan dalam pratonton.
+
+Ilustrasi Kenali Panjang Objek menggunakan rujukan visual Kenali Jam dan Masa. Pondok, papan tanda, reben kuning, Suku, Aina dan Adam kekal; reben biru berpindah dari meja ke papan tanda. Ini tidak menggantikan rajah ukuran.
