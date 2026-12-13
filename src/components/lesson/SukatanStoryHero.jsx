@@ -23,6 +23,17 @@ const JAMBATAN_STORY_ART={
   }
 };
 
+const BAKUL_STORY_ART={
+  "opening": {
+    "url": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/b60cdbfd8db8647cd4bce9b29b99b68f_generated_7aa8ca58.jpg",
+    "alt": "Di pondok, Suku menunjukkan penimbang dua piring kosong. Ada betik, mangga dan sebuah bakul kecil yang masih kosong."
+  },
+  "ending": {
+    "url": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/633b316669410b47b7f7e9667a4c2fbc_generated_9fce9ed9.jpg",
+    "alt": "Di pondok yang sama, mangga sudah dimasukkan ke dalam bakul kecil. Betik masih di sebelah bakul."
+  }
+};
+
 export const SUKATAN_STORY={
  "kenali-panjang":{
   opening:"Papan tanda kosong. Dua reben ada di atas meja.",
@@ -159,7 +170,7 @@ function PropsScene({kind,ending}){
 
 export default function SukatanStoryHero({kind,ending=false}){
  const [failedUrl,setFailedUrl]=React.useState(null);
- const illustration=(kind==="kenali-panjang"?REBEN_STORY_ART:kind==="ukur-panjang"?JAMBATAN_STORY_ART:null)?.[ending?"ending":"opening"];
+ const illustration=(kind==="kenali-panjang"?REBEN_STORY_ART:kind==="ukur-panjang"?JAMBATAN_STORY_ART:kind==="kenali-jisim"?BAKUL_STORY_ART:null)?.[ending?"ending":"opening"];
  const copy=SUKATAN_STORY[kind];
  if(!copy)return null;
  const caption=ending?copy.ending:copy.opening;

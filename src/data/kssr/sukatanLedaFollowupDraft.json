@@ -100,6 +100,70 @@
       "text": "Kotak hijau.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9e9b26a3e455a5da4f800f9cc6003d75_speech_31ee04a0.audio"
     },
+    "cuba-1-2": {
+      "text": "Piring sama tinggi. Bagaimana jisim dua kotak?",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8346d6db66d3f9ca8c859c4beb2e7a25_speech_4eea9b57.audio"
+    },
+    "cuba-1-2-pilihan-0": {
+      "text": "Kotak merah lebih berat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7beda62ed135b2f24a680a5afdaadb48_speech_2b3ded74.audio"
+    },
+    "cuba-1-2-pilihan-1": {
+      "text": "Sama berat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/365ca8d8a001e42139cd521d2ad0f6cf_speech_8518b8c4.audio"
+    },
+    "cuba-1-2-pilihan-2": {
+      "text": "Kotak hijau lebih berat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6f5913aef9c8aefe5792182587cb707e_speech_750c5c80.audio"
+    },
+    "cuba-1-cuba": {
+      "text": "Banding tinggi kedua-dua piring.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/30ec22d4584c44264c7d4cd4aa0facbe_speech_150126f1.audio"
+    },
+    "cuba-1-betul": {
+      "text": "Dua kotak sama berat. Tekan Pergi ke Ingat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7abf465d89b75f1c39dd6ac3085cf48b_speech_ac69b8b9.audio"
+    },
+    "ingat-0-teka": {
+      "text": "Piring lebih rendah membawa objek yang bagaimana? Sentuh kad untuk semak.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/193872e2bfb549b8989f4c8b1045431a_speech_5e9791ef.audio"
+    },
+    "ingat-0-jawapan": {
+      "text": "Objek yang lebih berat. Tekan Kad seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/659a408d31b4abc83a951cc8a3a40eb8_speech_ddb94c06.audio"
+    },
+    "ingat-1-teka": {
+      "text": "Piring lebih tinggi membawa objek yang bagaimana? Sentuh kad untuk semak.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/70abbd0f0581c350f39e11f8e24bebea_speech_b734e231.audio"
+    },
+    "ingat-1-jawapan": {
+      "text": "Objek yang lebih ringan. Tekan Kad seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1f9bf9013aa50fbc1a623bdb54b25baf_speech_51baa3fa.audio"
+    },
+    "ingat-2-teka": {
+      "text": "Apakah maksud dua piring sama tinggi? Sentuh kad untuk semak.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0c0f5e9d8a8688fb735409617e329ae3_speech_2b958f1a.audio"
+    },
+    "ingat-2-jawapan": {
+      "text": "Objek pada kedua-dua piring sama berat. Tekan Kad seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/73a4448ea144f0553d4f141c08b36f20_speech_004e71a5.audio"
+    },
+    "ingat-3-teka": {
+      "text": "Kotak besar mesti lebih berat? Sentuh kad untuk semak.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f27b395f0f559a2dc6ec80b04fd19c55_speech_8bd83937.audio"
+    },
+    "ingat-3-jawapan": {
+      "text": "Tidak. Lihat apa yang ada di dalamnya, atau timbang dahulu. Tekan Pergi ke Pengukuhan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b4a977b0645890af1ad7cbb27dc2e1e5_speech_c2c94d41.audio"
+    },
+    "soalan-0-pilihan-2": {
+      "text": "Sama berat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/365ca8d8a001e42139cd521d2ad0f6cf_speech_8518b8c4.audio"
+    },
+    "soalan-1-pilihan-2": {
+      "text": "Sama berat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/365ca8d8a001e42139cd521d2ad0f6cf_speech_8518b8c4.audio"
+    },
     "soalan-2-pilihan-0": {
       "text": "Mangga.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/55b5964045cdbca67f6e59b11350d037_speech_84ab1290.audio"
@@ -108,13 +172,29 @@
       "text": "Betik.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4ab9c2f55f196216ce234d64f26f91ce_speech_e7f60cd9.audio"
     },
+    "soalan-2-pilihan-2": {
+      "text": "Sama berat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/365ca8d8a001e42139cd521d2ad0f6cf_speech_8518b8c4.audio"
+    },
+    "soalan-5-pilihan-2": {
+      "text": "Sama berat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/365ca8d8a001e42139cd521d2ad0f6cf_speech_8518b8c4.audio"
+    },
     "soalan-6-pilihan-0": {
       "text": "Lebih berat.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/30bc1fc28462ca9e10c6ed47b3076631_speech_3dd37d3f.audio"
     },
+    "soalan-6-pilihan-1": {
+      "text": "Sama berat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/365ca8d8a001e42139cd521d2ad0f6cf_speech_8518b8c4.audio"
+    },
     "soalan-8-pilihan-0": {
       "text": "Warna.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/63de04527182d74f27018662fa4b09a1_speech_2c8d49a7.audio"
+    },
+    "soalan-9-pilihan-1": {
+      "text": "Sama berat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/365ca8d8a001e42139cd521d2ad0f6cf_speech_8518b8c4.audio"
     }
   },
   "ukur-panjang": {
