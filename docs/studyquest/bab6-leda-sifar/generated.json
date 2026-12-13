@@ -2380,5 +2380,53 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b1eb0faaf79d1a5430f2d6ff5e8f4a09_speech_17feca1a.audio",
     "voice": "Leda",
     "model": "gemini_2_5_flash_tts"
+  },
+  "Betul! A lebih banyak daripada B, jadi B paling sedikit.": {
+    "text": "Betul! A lebih banyak daripada B, jadi B paling sedikit.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d73c44501ec8945981158186342e5f10_speech_6ca99127.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Betul! Empat kiub kurang daripada tujuh kiub.": {
+    "text": "Betul! Empat kiub kurang daripada tujuh kiub.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1b648899a55c137e84acae1a7c62fa45_speech_bc0615d8.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Betul! Kedua-dua beg seimbang dengan lima kiub yang sama.": {
+    "text": "Betul! Kedua-dua beg seimbang dengan lima kiub yang sama.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/08390bcff40727f592171cc812e5162c_speech_c5aea369.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Betul! Klip untuk panjang, penimbang dengan kiub untuk jisim, cawan untuk isi padu.": {
+    "text": "Betul! Klip untuk panjang, penimbang dengan kiub untuk jisim, cawan untuk isi padu.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d269e6d7c62ae828c1ddc3841bffd0f4_speech_64f6660a.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Betul! Lima kurang daripada enam, jadi pensel muat. Rajah menunjukkan panjang ruang di dalam bekas.": {
+    "text": "Betul! Lima kurang daripada enam, jadi pensel muat. Rajah menunjukkan panjang ruang di dalam bekas.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c3986f5a17be2f663e4781297e303a49_speech_760512c2.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Betul! Tujuh tolak dua tinggal lima.": {
+    "text": "Betul! Tujuh tolak dua tinggal lima.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/86bdaaa26a95225ab22446bd73db36eb_speech_09955ffa.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Betul! Satu tambah empat sama dengan lima.": {
+    "text": "Betul! Satu tambah empat sama dengan lima.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3307ce2724e2b601caa88be671abd3a3_speech_9fa50212.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Betul! Tujuh tolak lima ialah dua.": {
+    "text": "Betul! Tujuh tolak lima ialah dua.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8dd4974d133b7b66c130826b9ed5a188_speech_e2ddbeec.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
   }
 }
