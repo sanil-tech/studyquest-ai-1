@@ -1,0 +1,29 @@
+# Bab 7 Bentuk · Audit draf untuk Studio
+
+Rujukan: [Buku Teks Matematik Tahun 1 SK KSSR, Jilid 2](https://fliphtml5.com/bfbbh/cons/Matematik_Tahun_1_SK_Jilid_2_BT/), m.s. 61–74; [DSKP Matematik Tahun 1](https://asiemodel.net/wp-content/uploads/2022/08/34-DSKP-KSSR-Semakan-Matematik-Tahun-1.pdf#page=70), m.s. 58. Cerdas Ria m.s. 74 boleh menjadi aktiviti pengayaan padanan, bukan misi kesepuluh.
+
+| Misi | M.s. | SP | Bukti pembelajaran dalam draf |
+|---|---:|---|---|
+| Bentuk 3D | 62–63 | 7.1.1 | Keenam-enam nama dan objek konkrit; murid pilih objek berdasarkan nama, bukan sekadar mengulang nama objek. |
+| Kenali Bentuk 3D | 64–65 | 7.1.2 | Sorotan memenuhi kawasan/garis/titik menurut istilah; piramid 5 permukaan rata, 8 sisi lurus, 5 bucu; permukaan kubus sama besar. |
+| Pola Bentuk 3D | 66 | 7.1.3 | Murid cari unit dua atau tiga, isi slot kosong dan ulang mengikut susunan. |
+| Bina Model | 67 | 7.1.4 | Model berpandukan pelan, kemudian bina sendiri daripada pilihan blok yang sah. |
+| Bentuk 2D | 68 | 7.2.1 | Tunjuk kaitan surihan satu muka 3D kepada hasil 2D, dan empat nama bentuk. |
+| Kenali Bentuk 2D | 69 | 7.2.2 | Beza sisi lurus, satu sisi melengkung pada bulatan dan bucu; tanda boleh disentuh terus pada rajah. |
+| Pola Bentuk 2D | 70 | 7.2.3 | Pilih dan ulang kad; kekalkan pilihan terdahulu serta kedudukan slot. |
+| Buat Corak | 71 | 7.2.4 | Beza pola berulang daripada corak gambar; tampal corak contoh, kemudian cipta corak sendiri. |
+| Selesaikan | 72–73 | 7.3.1 | Teka dan uji ciri, cari bentuk ke-8, gabung dua kad untuk 7 sisi; terima kedua-dua pasangan yang sah. |
+
+## Guru + murid Tahun 1 yang belum lancar membaca
+- Suku beri satu tugasan pada satu masa. Teroka: Suku demonstrasi, murid hanya tekan untuk teruskan. Cuba: murid sentuh objek, sisi, bucu, kad dan ruang, bukan hanya nama dalam butang. Kekalkan pelan dan objek di skrin sewaktu murid memilih.
+- Pada rajah 3D, paparkan muka tersembunyi melalui pandangan kedua atau pusingan terkawal agar kiraan tidak berdasarkan tekaan. Jangan kira tepi bulat sebagai sisi **lurus**. Pada 2D, bulatan mempunyai satu sisi melengkung, sifar sisi lurus dan sifar bucu.
+- Bina Model dan Buat Corak bukan kuiz pilihan jawapan sahaja. Alat sentuh sebenar perlu simpan hasil penempatan, ada pilihan undur, dan tidak menghukum hasil rekaan yang berbeza. Untuk corak bunga, pilih bulatan tengah dahulu; kelopak selepasnya bebas urutan. Cabaran tujuh sisi menerima segi tiga dengan sama ada segi empat sama atau segi empat tepat, dalam kedua-dua urutan.
+- Pada pembukaan, guna aset Suku yang sedia ada sebagai pembimbing. Pada penutup, guna pondok, sudut pandang, blok dan kad yang sama dalam keadaan selesai; audio pujian/terima kasih diikuti animasi ganjaran standard dan butang **Kembali ke Peta**.
+- Sebelum audio, bekukan skrip BM Malaysia. Klip pilihan perlu menyerlahkan tepat satu pilihan ketika disebut, sama rata tanpa menunjukkan jawapan. Uji tempo, jeda, sorotan objek dan butang peralihan; kurangkan animasi jika pengguna memilih gerakan dikurangkan.
+
+## Kontrak yang perlu disambung dalam template sedia ada
+- Fail `src/data/kssr/draf-studio-bab7.json` belum diimport oleh Studio semasa audit. Data audit ialah 9 misi, 32 demo, 36 aktiviti, 42 Kad Ingat dan 90 soalan. Label visual ialah **brief**, belum gambar sebenar.
+- Aktiviti biasa: `tapOrder`; `tapMode: "unordered"` terima mana-mana urutan. `first-then-unordered` kunci langkah pertama kemudian terima baki bebas urutan. Setiap pilihan mesti berupa objek/rajah dan label pendek.
+- `creative-model-3d` dan `creative-pattern-2d`: murid pilih bentuk → sentuh slot kosong → papar bentuk. Sekurang-kurangnya `minPlaced` sebelum lengkap; had `maxPlaced`; tiada jawapan tunggal.
+- `accepted-pairs`: terima tepat pasangan dalam `completion.acceptedPairs`; semak songsangan jika `orderIndependent`. `sequence` memberi kad/baris sebenar dengan ruang kosong `null`.
+- Gerbang penerbitan: hubungkan Studio → rekod draf tersimpan → rajah/kad sebenar + audio yang dibenarkan → pratonton murid/5 pengukuhan + 5 bonus → terbit → uji Murid QA T1, semak tanda Selesai dan ganjaran pada peta. Belum terbit dan belum diuji dalam akaun murid.
