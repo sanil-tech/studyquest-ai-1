@@ -39,7 +39,7 @@ function units(n,unit,_max=8,size=1,x=0,y=0){
  const w=32*size;
  return Array.from({length:n},(_,i)=>{
   const start=x+i*w;
-  return <g key={i} aria-hidden="true">
+  return <g key={i} className="sq-sukatan-unit" aria-hidden="true">
   {/klip/.test(unit)?<><rect x={start+0.8} y={y+2} rx={6} width={w-1.6} height={14*size} stroke={stroke} fill="#fff" strokeWidth="1.6"/><path d={`M${start+w*.72} ${y+6*size} h-${w*.48} q-${w*.26} 0 -${w*.13} ${3*size} H${start+w*.72}`} fill="none" stroke={stroke} strokeWidth="1.1"/></>:
   /cawan|gelas/.test(unit)?<><path d={`M${start+4} ${y+2} H${start+w-4} L${start+w-8} ${y+25} H${start+8} Z`} fill="#bae6fd" stroke={stroke}/><path d={`M${start+6} ${y+9} H${start+w-6}`} stroke="#0ea5e9" strokeWidth="2"/></>:
   /guli/.test(unit)?<circle cx={start+w/2} cy={y+11} r={size*9} fill="#0ea5e9" stroke={stroke}/>:
@@ -47,7 +47,7 @@ function units(n,unit,_max=8,size=1,x=0,y=0){
   </g>;
  });
 }
-function Bars({spec,phase=-1,task,onPick,options=[],done=false,spokenChoice,cueInProgress,demoMoved,hideFocus}){
+function Bars({spec,phase=-1,task,onPick,options=[],done=false,spokenChoice,cueInProgress,demoMoved,demoUnits,hideFocus}){
  const def=React.useId().replaceAll(":","");
  const rows=spec.rows||[];
  const unitScale=r=>spec.mode==="body-compare"?r.unitSize/20:spec.mode==="different-units"?r.unitSize/16:1;
@@ -57,7 +57,7 @@ function Bars({spec,phase=-1,task,onPick,options=[],done=false,spokenChoice,cueI
  const measures=task?.interaction==="measure-compare"&&spec.initialCount===0;
  return <div className="space-y-3">{rows.map((r,i)=>{
   const offset=(task?.interaction==="align"?(phase>i?0:spec.offsets?.[i]):spec.offsets?.[i])||0;
-  const show=placements?Math.min(phase,r.amount):measures?(done||phase>i?r.amount:0):r.amount;
+  const show=placements?Math.min(phase,r.amount):measures?(done||phase>i?r.amount:0):demoUnits==null?r.amount:Math.min(demoUnits,r.amount);
   const visualChoice=options.includes(r.label)?r.label:options.find(v=>v.toLowerCase()===("ukur "+r.label).toLowerCase()||v.toLowerCase()===("sukat "+r.label).toLowerCase()||v.toLowerCase()===("timbang "+r.label).toLowerCase());
   const measureSize=unitScale(r);
   const left=30;
@@ -69,6 +69,7 @@ function Bars({spec,phase=-1,task,onPick,options=[],done=false,spokenChoice,cueI
   const tapChoice=options.find(v=>v.toLowerCase()==="hujung kiri "+r.label.toLowerCase())||visualChoice;
   const named=Boolean(spokenChoice&&(tapChoice===spokenChoice||r.label===spokenChoice));
   const ownHit=Boolean(tapChoice&&onPick);
+  const slotHits=placements&&Boolean(onPick)&&options.length>0;
   const hit=ownHit?{role:"button",tabIndex:0,"aria-label":"Pada rajah: "+tapChoice,onClick:()=>onPick(tapChoice),onKeyDown:e=>{if([" ","Enter"].includes(e.key)){e.preventDefault();onPick(tapChoice);}}}:{};
   const end=left+total, h=showUnits?13:24, rcol=color(r.label,i);
   const width=max*32+68;
@@ -76,7 +77,7 @@ function Bars({spec,phase=-1,task,onPick,options=[],done=false,spokenChoice,cueI
   const endFocus=["hujung","hujung kanan"].includes(focus);
   return <div key={r.label} className={`rounded-xl border border-teal-100 bg-white p-2 ${boundary(focus&&focus===r.label.toLowerCase())}`} data-suku-diagram-spoken={named||undefined}>
    <p className={labelClass}>{spec.mode==="distance"&&spec.origin?spec.origin+" → ":""}{r.label}</p>
-   <svg viewBox={`0 0 ${width} 68`} className="mx-auto block w-full" role={ownHit?"group":"img"} aria-label={r.label}>
+   <svg viewBox={`0 0 ${width} 68`} className="mx-auto block w-full" role={ownHit||slotHits?"group":"img"} aria-label={r.label}>
     <defs><linearGradient id={def+"-r"+i} x1="0%" x2="0%" y1="0%" y2="100%"><stop stopColor="#fff"/><stop offset=".48" stopColor={rcol}/><stop offset="1" stopColor={rcol} stopOpacity=".78"/></linearGradient></defs>
     <path d={`M${left} 5 V60`} stroke={focusStart?"#a16207":"#64748b"} strokeWidth={focusStart?3:2} strokeDasharray="4 3" data-suku-focus={focusStart&&cueInProgress||undefined}/>
     {spec.mode==="distance"?<g {...hit} className={ownHit?"sq-sukatan-hit":undefined}>
@@ -92,7 +93,16 @@ function Bars({spec,phase=-1,task,onPick,options=[],done=false,spokenChoice,cueI
        {focusStart&&<circle cx={left} cy="24" r="9" fill="#fde68a" stroke="#92400e" strokeWidth="2" data-suku-focus={cueInProgress||undefined}/>}
        {endFocus&&<path d={`M${end} 7 V48`} stroke="#a16207" strokeWidth="3" strokeDasharray="4 2" data-suku-focus={cueInProgress||undefined}/>}
        {displayed&&units(show,spec.unit||"blok",8,measureSize,left,33)}
-       {placements&&Array.from({length:r.amount},(_,j)=><rect key={j} x={left+j*32} y="32" width="32" height="20" fill="none" stroke="#64748b" strokeDasharray="3 2"/>)}
+       {placements&&Array.from({length:r.amount},(_,j)=>{
+         const option=options.find(v=>v.toLowerCase()===("Tempat "+(j+1)).toLowerCase());
+         const spoken=Boolean(option&&option===spokenChoice);
+         const active=slotHits&&option;
+         return <g key={j} {...(active?{role:"button",tabIndex:0,"aria-label":"Pada rajah: "+option,onClick:()=>onPick(option),onKeyDown:e=>{if([" ","Enter"].includes(e.key)){e.preventDefault();onPick(option);}}}:{})} className={active?"sq-sukatan-hit":undefined}>
+           <rect x={left+j*32} y="31" width="32" height="23" rx="3" fill="none" stroke={spoken?"#a16207":"#64748b"} strokeWidth={spoken?3:1.5} strokeDasharray="3 2"/>
+           {j>=show&&<text x={left+j*32+16} y="47" {...textProps}>{j+1}</text>}
+           {active&&<rect className="sq-sukatan-hit-area" x={left+j*32} y="25" width="32" height="39" rx="3"/>}
+         </g>;
+       })}
        {ownHit&&<rect className="sq-sukatan-hit-area" x={left-(tapChoice===visualChoice?0:28)} y="1" width={tapChoice===visualChoice?Math.max(56,total):56} height="60" rx="9"/>}
     </g>}
    </svg>
