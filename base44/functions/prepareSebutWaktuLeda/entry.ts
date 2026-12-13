@@ -14,9 +14,19 @@ async function makeClip(base44:any,key:string){
   body:JSON.stringify({model,voice:"Leda",input:scripts[key],response_format:"wav"}),signal:AbortSignal.timeout(24000)
  });
  if(!res.ok)throw Error("Gateway Base44: HTTP "+res.status);
- const bytes=new Uint8Array(await res.arrayBuffer());
+ let bytes=new Uint8Array(await res.arrayBuffer());
  const h=new TextDecoder().decode(bytes.slice(0,12));
- if(bytes.length<=44||!h.startsWith("RIFF")||h.slice(8,12)!=="WAVE")throw Error("Gateway tidak memulangkan fail WAV.");
+ if(bytes.length<48||bytes.length>8000000)throw Error("Saiz klip tidak sah.");
+ if(!h.startsWith("RIFF")||h.slice(8,12)!=="WAVE"){
+   const mime=res.headers.get("Content-Type")||"";
+   if(!/^audio\/(l16|pcm|raw)(;|$)/i.test(mime)||bytes.length%2)throw Error("Format Gateway belum dapat disahkan ("+(mime||"tiada MIME")+", "+bytes.length+" bait).");
+   const rate=Number(/\brate=(\d+)/i.exec(mime)?.[1]||24000);
+   const out=new Uint8Array(bytes.length+44),v=new DataView(out.buffer),enc=new TextEncoder();
+   for(const [i,s] of [[0,"RIFF"],[8,"WAVE"],[12,"fmt "],[36,"data"]] as const)out.set(enc.encode(s),i);
+   v.setUint32(4,36+bytes.length,true);v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+   v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);v.setUint32(40,bytes.length,true);
+   out.set(bytes,44);bytes=out;
+ }
  try{
  const core=service.integrations.Core;
  const asset=await (core.UploadPublicFile||core.UploadFile).call(core,{file:new File([bytes],"sebut-waktu-leda-"+key+".wav",{type:"audio/wav"})});
