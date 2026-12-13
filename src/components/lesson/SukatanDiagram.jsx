@@ -1,5 +1,6 @@
 import React from "react";
 import "./sukatanVisualCue.css";
+import { BodyCompare, BodyMeasurePhoto } from "./SukatanBodyVisual";
 
 const COLORS={biru:"#2563eb",kuning:"#cb8100",jingga:"#ea580c",ungu:"#7e22ce",hijau:"#15803d",merah:"#dc2626"};
 const color=(label,i)=>Object.keys(COLORS).find(c=>label?.toLowerCase().includes(c)) ? COLORS[Object.keys(COLORS).find(c=>label.toLowerCase().includes(c))] : ["#0369a1","#a16207","#15803d","#7e22ce"][i%4];
@@ -263,25 +264,6 @@ function Liquids({spec,task,phase=-1,done,onPick,options,spokenChoice,cueInProgr
   return options?.includes(r.label)&&onPick?<button key={r.label} type="button" onClick={()=>onPick(r.label)} className="rounded-xl border bg-white px-2 font-bold focus-visible:ring-2" data-suku-diagram-spoken={lit||undefined}>{svg}{r.label}</button>:<div key={r.label} className="min-w-20 rounded-xl border border-[#D8E5DF] bg-white px-2 pb-1" data-suku-diagram-spoken={lit||undefined}>{svg}<p className={labelClass}>{pouring&&i===1&&n>0?"Jag sukatan":r.label}</p>{pouring&&i===1&&<p>{n} cawan</p>}</div>;
  })}</div>;
 }
-function BodyMeasure({kind}) {
- const line={stroke:"#175f67",strokeWidth:3,strokeLinecap:"round",strokeLinejoin:"round"};
- const g={stroke:"#a15e14",strokeWidth:2.5,strokeLinecap:"round",fill:"none"};
- return <svg viewBox="0 0 140 92" className="mx-auto h-20 w-full" aria-hidden="true">
- {kind==="jengkal"?<>
-   <path d="M42 64c-10-11-12-20-23-26-5-3-7-8-2-11 7-5 21 6 26 11l5-21c2-6 8-4 9 1l1 14 8-23c2-5 8-3 8 2l-1 21 9-18c3-5 8-2 7 3l-3 19 13-12c5-3 8 1 5 5L94 48c-3 12-10 15-16 22v10H47V71Z" fill="#f1bc81" stroke="#8f4f26" strokeWidth="2"/>
-   <path d="M17 23V12M105 24V12M18 12h86M18 12l7-4m-7 4 7 4m79-4-7-4m7 4-7 4" {...g}/>
-   <circle cx="17" cy="27" r="3" fill="#a15e14"/><circle cx="105" cy="25" r="3" fill="#a15e14"/>
- </>:kind==="langkah"?<>
-   <g fill="#579489" stroke="#175f67" strokeWidth="2"><path d="M33 61c-6-1-9-8-7-12l7-18c3-8 13-8 15-2 3 7-2 13-4 18l-2 10c-1 4-4 5-9 4Z"/><path d="M87 50c-6-3-5-10-2-14l10-16c5-7 13-6 15 0 1 7-5 12-7 17l-5 9c-2 4-6 6-11 4Z"/></g>
-   <path d="M35 65v13m56-23v23M35 76h56m-56 0 7-4m-7 4 7 4m49-4-7-4m7 4-7 4" {...g}/>
- </>:<>
-   <circle cx="70" cy="29" r="9" fill="#f1bc81" stroke="#8f4f26" strokeWidth="2"/>
-   <path d="M22 44h96m-48-3v25m0 0-11 16m11-16 11 16" {...line} strokeWidth="7"/>
-   <circle cx="19" cy="44" r="4" fill="#f1bc81"/><circle cx="121" cy="44" r="4" fill="#f1bc81"/>
-   <path d="M19 37V14m102 23V14M19 15h102m-102 0 7-4m-7 4 7 4m95-4-7-4m7 4-7 4" {...g}/>
- </>}
- </svg>;
-}
 function MassRecord({spec,done,task,phase,options,onPick,spokenChoice,cueInProgress}){
  const comparable=spec.mode!=="different-units";
  const unit=spec.unit||"kiub";
@@ -314,7 +296,15 @@ export default function SukatanDiagram({spec,phase=-1,task,done=false,onPick,opt
  else if(mode==="two-pans"||(mode==="units"&&spec.kind==="balance"))body=<Pan {...visualCue} {...{spec,phase,task,done,onPick,options}}/>;
  else if(mode==="pan-choices")body=<div className="grid gap-1 sm:grid-cols-3">{spec.tilts.map((tilt,i)=><div key={tilt} className="rounded-lg border bg-white p-2" data-suku-diagram-spoken={visualCue.spokenChoice===("Gambar "+["A","B","C"][i])||undefined}><span className={labelClass}>Gambar {["A","B","C"][i]}</span><Pan spec={{mode:"two-pans",left:"Piring kiri",right:"Piring kanan",tilt,showObjects:true}}/></div>)}</div>;
  else if(mode==="choices")body=<div className="grid gap-2 sm:grid-cols-3">{spec.variants.map((s,i)=><div key={s} className="rounded-lg border bg-white p-2" data-suku-diagram-spoken={visualCue.spokenChoice===("Gambar "+["A","B","C"][i])||undefined}><span className={labelClass}>Gambar {["A","B","C"][i]}</span><svg viewBox="0 0 135 26" className="h-8 w-full" aria-hidden="true">{units(1,"klip",8,1,15,3)}{units(1,"klip",8,1,s==="rapat"?47:s==="ruang"?65:38,3)}</svg></div>)}</div>;
- else if(mode==="body")body=<div className="flex flex-wrap justify-center gap-2">{spec.symbols.map((s,i)=><div key={s} className="w-full max-w-44 rounded-xl border bg-white p-2" data-suku-diagram-spoken={visualCue.cueInProgress||undefined}><BodyMeasure kind={s}/><span className={labelClass}>{s}</span><p className="text-xs">{spec.spoken[i]}</p></div>)}</div>;
+ else if(mode==="body")body=<div className="sq-body-grid">{spec.symbols.map((s,i)=>{
+  const active=visualCue.bodyCue===s;
+  return <article key={s} className="overflow-hidden rounded-xl border border-[#D7E4DA] bg-white p-2 text-center" data-suku-diagram-spoken={active||undefined}>
+   <BodyMeasurePhoto kind={s} active={active}/>
+   <p className="mt-2 text-base font-extrabold capitalize text-[#163B31]">{s}</p>
+   <p className="mx-auto max-w-64 px-1 pb-2 text-sm leading-snug text-slate-800">{spec.spoken[i]}</p>
+  </article>;
+ })}</div>;
+ else if(mode==="body-compare")body=<BodyCompare spec={spec}/>;
  else if(mode==="lift"||mode==="equipment"||mode==="object")body=<div className="flex flex-wrap justify-center gap-2">{(spec.objects||spec.labels||[spec.name]).map(s=><div key={s} className="min-w-24 max-w-36 rounded-lg border bg-white p-2" data-suku-diagram-spoken={visualCue.spokenChoice===s||undefined}>
  {mode==="lift"?<svg viewBox="0 0 80 62" className="mx-auto h-16 w-20" aria-hidden="true"><g className={visualCue.cueInProgress?"sq-sukatan-unit":undefined}><FruitShape x={40} y={38} label={s}/></g></svg>:<span aria-hidden="true" className="block text-4xl">{sukatanIcon(s)}</span>}<span className={labelClass}>{s}</span>
  </div>)}</div>;
