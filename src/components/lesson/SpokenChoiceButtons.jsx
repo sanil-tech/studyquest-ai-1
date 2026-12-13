@@ -26,7 +26,7 @@ export default function SpokenChoiceButtons({plan,choices,label,selected,locked,
     aria-pressed={selected===i} disabled={locked} data-suku-option-speaking={talking===i?"true":undefined}
     onClick={()=>{setNow(initial);onChoose(i);}}>{choice}</button>)}
   </div>
-  {plan&&enabled&&!locked&&(!active||["ended","blocked"].includes(now.status))&&
+  {plan&&enabled&&!locked&&(!active||now.status==="ended")&&
    <button type="button" className={WANG_BUTTON} onClick={replayChoices}>Dengar soalan dan pilihan semula</button>}
  </>;
 }

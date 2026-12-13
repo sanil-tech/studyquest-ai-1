@@ -14,3 +14,5 @@
 - Baca soalan dahulu. Apabila pilihan disebut, gunakan zum kecil dan bingkai neutral pada pilihan itu sahaja. Jangan guna warna betul/salah, menggerakkan fokus papan kekunci atau menukar kedudukan pilihan.
 - Pautkan giliran pada klip sebutan masing-masing dan ikut urutan paparan. Sentuhan untuk menjawab menghentikan bacaan pilihan terus, kemudian maklum balas dibaca berasingan.
 - Hanya guna animasi jika semua petikan soalan dan pilihan tersedia; jika tiada, gunakan klip penuh tanpa animasi anggaran. Mod kurang gerakan gunakan bingkai tetap.
+
+Gunakan piawaian ini untuk setiap soalan pilihan jawapan Tahun 1, termasuk pilihan terbimbing dalam Cuba serta teras dan bonus. Kenali Jam dan Masa menggunakan pemain pilihan bersegmen dalam templat Jejak Suku. Padan klip dengan turutan paparan, bukan dengan indeks jawapan betul. Bagi pelajaran terbitan terdahulu, tambah klip bersegmen dan semak semula sebelum menggantikan versi live; jangan cuba meneka masa daripada klip gabungan.

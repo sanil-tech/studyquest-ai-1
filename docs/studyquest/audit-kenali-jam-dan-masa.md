@@ -13,3 +13,5 @@ Audio Leda: 61 padanan daripada 59 fail WAV, dijana terlebih dahulu daripada skr
 32 ujian sasaran lulus. Pratonton Studio diuji hingga Misi Berjaya dan penutup Bonus. Ujian ganjaran menggunakan data simulasi dan tidak menggantikan akaun Murid QA T1 pada versi live. Penerbitan belum dilakukan.
 
 Kemasan suara selepas audit: 20 klip (sapaan, arahan, pembetulan dan penutup) dijana semula dengan skrip mesra dan jeda semula jadi. Suara kekal Leda, pada kadar main 0.88. Jumlah 61 padanan tidak berubah.
+
+Keperluan akhir sebelum terbit: sorotan neutral pada kotak yang sedang dibaca, satu pilihan pada satu masa. Dipasang pada kedua-dua latihan pilih jarum di Cuba dan kesemua 5 soalan teras serta 5 bonus. 42 padanan bersegmen (19 klip unik) menambah jumlah kepada 103 padanan. Mod kurang gerakan menggunakan bingkai tanpa animasi. Klip bersambung bagi pelajaran lama dikekalkan tanpa denyut yang dianggarkan; penjanaan klip berasingan diperlukan untuk peluasan.
