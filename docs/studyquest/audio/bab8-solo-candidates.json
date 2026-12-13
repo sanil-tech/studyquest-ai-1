@@ -662,5 +662,49 @@
       ]
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/df579a270263d6dc26e04d9f4ab27320_speech_f5ff0a9a.audio"
+  },
+  {
+    "key": "bab8-selesaikan-soalan-8-cuba",
+    "input": "Murid yang sama hanya bertukar baris.",
+    "slots": [
+      [
+        "bab8-selesaikan",
+        "soalan-8-cuba"
+      ]
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a614183168b0c72ab98aa901b6bd60d5_speech_5983885c.audio"
+  },
+  {
+    "key": "bab8-selesaikan-soalan-8-betul",
+    "input": "Betul! Satu pilihan keluar dari Cerita dan masuk ke Nyanyian. Jumlah kekal lapan.",
+    "slots": [
+      [
+        "bab8-selesaikan",
+        "soalan-8-betul"
+      ]
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/afa2cc82ea39ba4ffab6ab05365ed9c6_speech_11315408.audio"
+  },
+  {
+    "key": "bab8-selesaikan-soalan-9-cuba",
+    "input": "Kira tiga buku dan tiga set. Murid nyanyian tidak termasuk.",
+    "slots": [
+      [
+        "bab8-selesaikan",
+        "soalan-9-cuba"
+      ]
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/94db2f52832fcd65921d350623df2a8c_speech_2a45be3d.audio"
+  },
+  {
+    "key": "bab8-selesaikan-soalan-9-betul",
+    "input": "Betul! Tiga buku dan tiga set menjadikan enam barang.",
+    "slots": [
+      [
+        "bab8-selesaikan",
+        "soalan-9-betul"
+      ]
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1aa6db3b7dca596e998fa39d67c56020_speech_227279c4.audio"
   }
 ]
