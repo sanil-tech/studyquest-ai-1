@@ -58,3 +58,14 @@ test('Cuba puts the scene and time choices before the example clock at all width
   cursor=at;
  }
 });
+
+test('Giliran kamu has a neutral illustrated background per period and keeps labelled selection',()=>{
+ const ui=readFileSync('src/components/lesson/KenaliWaktuRoutineChoice.jsx','utf8');
+ const parent=readFileSync('src/components/lesson/ReviewedStudioJourney.jsx','utf8');
+ for(const period of TIME_PERIODS) assert.ok(ui.includes(period.id+':{sky:')||ui.includes('"'+period.id+'":{sky:'));
+ assert.match(ui,/aria-pressed=\{selected\}/);
+ assert.match(ui,/<svg aria-hidden="true"/);
+ assert.match(ui,/\{period.title\}<\/span>/);
+ assert.match(parent,/TIME_PERIODS.map\(p=><KenaliWaktuRoutineChoice/);
+ assert.match(parent,/onChoose=\{\(\)=>setRoutine\(s=>\(\{id:p.id,pick:s.pick\+1\}\)\)\}/);
+});

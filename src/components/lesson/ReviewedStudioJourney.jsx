@@ -4,6 +4,7 @@ import {KENALI_WAKTU_GREETING,KENALI_WAKTU_STORY,KENALI_WAKTU_MISSION,KENALI_WAK
 import {KW_AUDIT_CLIPS,KW_DAY_TEXT,KW_NIGHT_COMPARE,KW_NIGHT_TEXT,KW_MIDNIGHT_TEXT,KW_ORAL_IMAGE,KW_ORAL_ALT,KW_ORAL_PROMPT,KW_ORAL_RESPONSE,KW_ORAL_CLUE,KW_COMPARE_ART,KW_BONUS_INTRO,KW_ROUTINE_INTRO,kwRoutineNarration,KW_ROUTINE_QUESTIONS,KW_ROUTINE_CLIPS,kwNarrationRate} from "@/lib/kenaliWaktuAudit.mjs";
 import useKenaliWaktuCue from "@/components/lesson/useKenaliWaktuCue";
 import StudyQuestPreviewTrail from "@/components/StudyQuestPreviewTrail";
+import KenaliWaktuRoutineChoice from "@/components/lesson/KenaliWaktuRoutineChoice";
 import KenaliWaktuDial,{KenaliWaktuScene} from "@/components/lesson/KenaliWaktuDial";
 import {INITIAL_TIME_DIAL,TIME_PERIODS,panelIndexForImage,selectTimeDial} from "@/lib/kenaliWaktuDial.mjs";
 import {WangVoice,WangNarration} from "@/components/wang/WangNarration";
@@ -118,8 +119,8 @@ export default function ReviewedStudioJourney({lesson,onFinish,onMap,preview}){
       <h4 id="kenali-rutin-title" className="text-lg font-extrabold text-emerald-950">Giliran kamu</h4>
       <p className="text-sm">{media.routineIntro||KW_ROUTINE_INTRO}</p>
       <div className="grid grid-cols-2 gap-2" role="group" aria-label="Pilih waktu untuk bercerita" data-suku-actions={clip==="rutin-arahan"?cue:undefined}>
-       {TIME_PERIODS.map(p=><button key={p.id} type="button" className={WANG_BUTTON+" w-full min-w-0 justify-center"} aria-pressed={routine.id===p.id}
-          onClick={()=>setRoutine(s=>({id:p.id,pick:s.pick+1}))}>{p.title}</button>)}
+       {TIME_PERIODS.map(p=><KenaliWaktuRoutineChoice key={p.id} period={p} selected={routine.id===p.id}
+          onChoose={()=>setRoutine(s=>({id:p.id,pick:s.pick+1}))}/>)}
       </div>
       {routineQuestion&&<p role="status" className="rounded-lg bg-emerald-50 px-3 py-2 text-base font-semibold text-emerald-950" data-routine-question>{routineQuestion}</p>}
       <p className="text-sm text-emerald-900">Jawapan kamu boleh berbeza daripada jawapan kawan.</p>
