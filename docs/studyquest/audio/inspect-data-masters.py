@@ -2,6 +2,7 @@
 import array, hashlib, io, json, sys, urllib.request, wave, importlib.util
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+sys.dont_write_bytecode=True
 spec=importlib.util.spec_from_file_location("split_take",Path(__file__).with_name("split-take.py"))
 module=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(module)
