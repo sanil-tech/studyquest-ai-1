@@ -34,6 +34,7 @@ import { useToast } from "@/components/ui/use-toast";
 import BrandMark from "@/components/BrandMark";
 import InteractiveLessonEditor from "@/components/admin/InteractiveLessonEditor";
 import LessonShellRenderer from "@/components/lesson/LessonShellRenderer";
+import {isStudioDraftJourney} from "@/data/kssr/draftStudioAdapter.mjs";
 import {
   getTaxonomyYears,
   getTaxonomySubjects,
@@ -611,6 +612,10 @@ export default function AdminContentStudio() {
 
   const handleSaveDraftToBase44 = async (lessonToSave = activeLesson) => {
     if (!lessonToSave || savingDraftToDb) return;
+    if (isStudioDraftJourney(lessonToSave)) {
+      toast({title:"Draf dalam cawangan semakan",description:"Uji rajah dan klip audio dahulu. Draf ini belum disalinkan ke rekod live.",variant:"destructive"});
+      return;
+    }
     const meta = lessonToSave.meta || lessonToSave.metadata || {};
     setSavingDraftToDb(true);
     try {
@@ -817,6 +822,10 @@ export default function AdminContentStudio() {
 
   const handlePublishLesson = async () => {
     if (!activeLesson) return;
+    if (isStudioDraftJourney(activeLesson)) {
+      toast({title:"Draf belum sedia diterbitkan",description:"Ilustrasi, audio Suku dan simpanan ganjaran perlu lulus semakan terlebih dahulu.",variant:"destructive"});
+      return;
+    }
 
     if (activeLesson.is_fallback) {
       toast({
