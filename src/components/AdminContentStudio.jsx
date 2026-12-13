@@ -870,6 +870,7 @@ export default function AdminContentStudio() {
       const targetTp = meta.tp_level || meta.target_tp || "TP3";
 
       const sukuStudio = activeLesson.blocks?.find(b => b.block_type === "STORY_HOOK")?.content?.suku_journey;
+      if(sukuStudio?.releaseState==="review-only") throw new Error("Draf Bab 5: sahkan klip Suku dan laluan ganjaran sebelum terbit.");
       const isJamStudio=sukuStudio?.kind===JAM_MISSION;
       const isReadStudio=sukuStudio?.kind===READ_TIME;
       const useSukuStudio = sukuStudio?.format === "studio-suku-v1" &&
