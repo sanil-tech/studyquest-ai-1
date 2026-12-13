@@ -1,5 +1,5 @@
 import React,{useContext,useState} from "react";
-import {Clock3,Eye,Hand,PencilLine,Sticker} from "lucide-react";
+import {Clock3,Eye,Hand,PencilLine} from "lucide-react";
 import {READ_CARDS,READ_DEMOS,READ_TASKS,READING_NEXT,READ_WRITE_BUTTON,readingNextLabel,taskHint,taskFeedback,taskNext,writeTime} from "@/data/kssr/sebutTulisWaktuDraft.mjs";
 import {WangVoice,WangNarration} from "@/components/wang/WangNarration";
 import {WANG_BUTTON,WANG_PRIMARY} from "@/components/wang/wangButtons.mjs";
@@ -18,8 +18,12 @@ export function ReadStoryFrame({ending=false,art,onArtReady}){
   <ul aria-label={ending?"Tiga kad waktu yang siap":"Tiga kad waktu kosong"} className="mx-auto grid w-full max-w-lg grid-cols-3 gap-2 rounded-2xl border border-amber-200 bg-[#fffaf0] p-2 sm:gap-3 sm:p-3">
    {times.map((time,i)=><li key={i} className={"relative flex min-w-0 flex-col items-center gap-1.5 rounded-xl border px-1 py-2 font-bold text-emerald-950 shadow-sm "+styles[i]}>
     <span className="rounded-full bg-white px-2 py-0.5 text-xs">Kad {i+1}</span>
-    {ending?<><div className="w-full max-w-[4.25rem]"><JamClock reading={time}/></div><span className="min-h-9 text-sm leading-tight">{writeTime(time)}</span></>:
-     <><Sticker aria-hidden="true" size={34} strokeWidth={1.5} className="text-emerald-800"/><span className="h-2 w-3/5 border-b border-dashed border-emerald-800/50" aria-label="Kosong"/></>}
+    <div className="grid aspect-square w-full max-w-[4.25rem] place-items-center">
+     {ending?<JamClock reading={time}/>:<span className="grid h-full w-full place-items-center rounded-full border-2 border-dashed border-emerald-900/25 bg-white/75"><Clock3 aria-hidden="true" size={24} strokeWidth={1.5} className="text-emerald-800"/></span>}
+    </div>
+    <div className="grid min-h-10 w-full place-items-center rounded-md bg-white/75 px-1 py-0.5 text-sm leading-tight">
+     {ending?<span>{writeTime(time)}</span>:<span aria-label="Belum diisi" className="w-3/5 border-b border-dashed border-emerald-800/45"/>}
+    </div>
    </li>)}
   </ul>
  </div>;
