@@ -188,7 +188,7 @@
         }
       },
       {
-        "ask": "Apakah nama bentuk yang tapaknya segi empat sama dan muka tepinya segi tiga?",
+        "ask": "Lihat tapaknya. Apakah nama bentuk ini?",
         "choices": [
           "Kon",
           "Kuboid",
@@ -205,7 +205,7 @@
     ],
     "bonus": [
       {
-        "ask": "Kon mainan ini berbentuk apa?",
+        "ask": "Apakah bentuk topi pesta ini?",
         "choices": [
           "Sfera",
           "Silinder",
@@ -216,7 +216,7 @@
         "why": "Kon menjadi semakin tirus hingga ke satu bucu.",
         "visual": {
           "kind": "diagram-brief",
-          "label": "Kon geometri berwarna hijau"
+          "label": "Topi pesta betul-betul tirus, tanpa brim atau hiasan yang menutup puncak."
         }
       },
       {
@@ -1338,7 +1338,7 @@
         }
       },
       {
-        "ask": "Apakah nama paling khusus bagi kad empat sisi lurus yang sama panjang dan empat sudut tegak ini?",
+        "ask": "Apakah nama bentuk kad ini?",
         "choices": [
           "Segi tiga",
           "Bulatan",
@@ -1355,13 +1355,13 @@
       {
         "ask": "Pilih papan tanda segi empat tepat yang memanjang.",
         "choices": [
-          "Papan dengan tiga sisi lurus",
-          "Papan dengan dua sisi panjang dan dua sisi pendek",
+          "Papan segi tiga",
+          "Papan memanjang",
           "Papan bulat"
         ],
-        "answer": "Papan dengan dua sisi panjang dan dua sisi pendek",
-        "hint": "Cari papan empat sisi dengan panjang yang berbeza antara sisi bersebelahan.",
-        "why": "Jawapannya papan dengan dua sisi panjang dan dua sisi pendek. Cari papan empat sisi dengan panjang yang berbeza antara sisi bersebelahan.",
+        "answer": "Papan memanjang",
+        "hint": "Cari papan dengan dua sisi panjang dan dua sisi pendek.",
+        "why": "Papan yang memanjang itu berbentuk segi empat tepat.",
         "visual": {
           "kind": "diagram-brief",
           "label": "Tiga papan seperti pilihan"
@@ -1400,7 +1400,7 @@
         }
       },
       {
-        "ask": "Jejak satu muka dadu kubus pada kertas. Apakah nama paling khusus bagi bentuk yang terhasil?",
+        "ask": "Surih satu muka dadu. Apakah bentuk yang terhasil?",
         "choices": [
           "Segi tiga",
           "Bulatan",
@@ -2193,7 +2193,7 @@
         }
       },
       {
-        "ask": "Corak robot menggunakan petak di kepala. Apakah bentuk paling khusus bagi petak itu?",
+        "ask": "Apakah bentuk kepingan kepala robot?",
         "choices": [
           "Bulatan",
           "Segi tiga",
@@ -2537,7 +2537,7 @@
     ],
     "bonus": [
       {
-        "ask": "Apakah bentuk pada label yang paling khusus jika satu muka kubus disurih?",
+        "ask": "Aina surih satu muka kubus. Apakah bentuk pada kertas?",
         "choices": [
           "Segi tiga",
           "Segi empat sama",
