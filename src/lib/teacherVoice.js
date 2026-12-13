@@ -303,6 +303,18 @@ export function getTeacherVoiceState() {
   return { ...state };
 }
 
+export function getSavedSukuPenyuClock(clip) {
+  const id="kenali-sifar-pilot-"+clip;
+  if (state.status!=="playing"||state.activeId!==id||currentClipId!==id) return null;
+  if (currentSourceNode&&currentAudioBuffer&&sharedAudioCtx?.state==="running") {
+    return {time:Math.max(0,sharedAudioCtx.currentTime-currentStartedAt),duration:currentAudioBuffer.duration};
+  }
+  if (currentAudio&&!currentAudio.paused&&!currentAudio.seeking&&!currentAudio.ended&&currentAudio.readyState>=3) {
+    return {time:currentAudio.currentTime,duration:currentAudio.duration};
+  }
+  return null;
+}
+
 export function subscribeTeacherVoice(listener) {
   listeners.add(listener);
   return () => listeners.delete(listener);
