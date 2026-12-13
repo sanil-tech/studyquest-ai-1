@@ -12,6 +12,7 @@ import { evaluateLessonCompleteness } from "../../shared/lessonCompletenessEvalu
 import { zeroAudioPlan, readZeroAudioManifest, validZeroAudioAsset } from "../../shared/kenaliSifarAudioPlan.mjs";
 import { reviewedNumberMissionForLesson, reviewedNumberPublishProblems } from "../../shared/reviewedNumberRelease.mjs";
 import { requireRole } from "../../shared/authGuard.ts";
+import { bab5ReleaseForLesson, bab5PublishProblems } from "../../shared/bab5Release.mjs";
 import { TWENTY_NAME, readTwentyJourney } from "../../shared/kenaliTwentyLearning.mjs";
 import { twentyAudioPlan, twentyAsset } from "../../shared/kenaliTwentyAudio.mjs";
 import { TULIS_LIVE_NAME, TULIS_LIVE_TOPIC, readTulisRows, completeTulisAudio, tulisBankRows } from "../../shared/tulisTwentyRelease.mjs";
@@ -222,10 +223,19 @@ export default async function(req: Request): Promise<Response> {
         return Response.json({success:false,error:"Tulis 11 hingga 20 memerlukan 8 blok, 10 soalan tulisan dan 51 klip Leda yang sepadan."},{status:422});
       }
     }
-    const allowForce = !!body.force_publish && !reviewedNumberMission && !strictZero && !strictTen && !strictTwenty && !strictTulis;
+    const bab5Profile=bab5ReleaseForLesson(parent);
+    if(bab5Profile){
+      const [blocks,bank]=await Promise.all([
+        base44.asServiceRole.entities.LessonBlock.filter({lesson_version_id,status:"draft"}),
+        base44.asServiceRole.entities.QuestionBank.filter({lesson_version_id,status:"draft"})
+      ]);
+      const problems=await bab5PublishProblems(bab5Profile,{lesson:parent,version:lessonVersion,blocks,bank});
+      if(problems.length)return Response.json({success:false,error:"Penerbitan Bab 5 disekat: "+problems.join(" ")},{status:422});
+    }
+    const allowForce = !!body.force_publish && !reviewedNumberMission && !strictZero && !strictTen && !strictTwenty && !strictTulis && !bab5Profile;
 
     // 3. Validate publishing readiness
-    if (!strictZero && !strictTen && !strictTwenty && !strictTulis && !publishingReadiness.isReadyToPublish && !allowForce) {
+    if (!strictZero && !strictTen && !strictTwenty && !strictTulis && !bab5Profile && !publishingReadiness.isReadyToPublish && !allowForce) {
       return Response.json(
         {
           success: false,
