@@ -1,0 +1,194 @@
+{
+  "soalan-0": {
+    "input": "Lihat muka jam. Kad waktu yang manakah betul? Sentuh satu jawapan.\n\npukul dua belas.\n\npukul lima.\n\npukul enam.",
+    "parts": [
+      {
+        "slot": "soalan-0-stem",
+        "text": "Lihat muka jam. Kad waktu yang manakah betul? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-0-pilihan-0",
+        "text": "pukul dua belas."
+      },
+      {
+        "slot": "soalan-0-pilihan-1",
+        "text": "pukul lima."
+      },
+      {
+        "slot": "soalan-0-pilihan-2",
+        "text": "pukul enam."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a1bb6004298e0d0f76bdcc13a1933b08_speech_87148bb4.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "soalan-2": {
+    "input": "Lihat muka jam. Bagaimanakah kamu menulis waktu ini? Sentuh satu jawapan.\n\npukul sembilan setengah.\n\npukul lapan suku.\n\npukul lapan setengah.",
+    "parts": [
+      {
+        "slot": "soalan-2-stem",
+        "text": "Lihat muka jam. Bagaimanakah kamu menulis waktu ini? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-2-pilihan-0",
+        "text": "pukul sembilan setengah."
+      },
+      {
+        "slot": "soalan-2-pilihan-1",
+        "text": "pukul lapan suku."
+      },
+      {
+        "slot": "soalan-2-pilihan-2",
+        "text": "pukul lapan setengah."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e9c724381416dd0c5cdb4f692f87c567_speech_1dce5fbf.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "soalan-4": {
+    "input": "Lihat kedua-dua jarum. Pilih cara menyebut waktu ini. Sentuh satu jawapan.\n\npukul sebelas suku.\n\npukul sepuluh suku.\n\npukul sepuluh setengah.",
+    "parts": [
+      {
+        "slot": "soalan-4-stem",
+        "text": "Lihat kedua-dua jarum. Pilih cara menyebut waktu ini. Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-4-pilihan-0",
+        "text": "pukul sebelas suku."
+      },
+      {
+        "slot": "soalan-4-pilihan-1",
+        "text": "pukul sepuluh suku."
+      },
+      {
+        "slot": "soalan-4-pilihan-2",
+        "text": "pukul sepuluh setengah."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/20cd5749479e855f7c86f2e8989237c1_speech_906a6d89.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "soalan-6": {
+    "input": "Lihat muka jam. Pilih kad waktu. Sentuh satu jawapan.\n\npukul sebelas setengah.\n\npukul dua belas setengah.\n\npukul sebelas suku.",
+    "parts": [
+      {
+        "slot": "soalan-6-stem",
+        "text": "Lihat muka jam. Pilih kad waktu. Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-6-pilihan-0",
+        "text": "pukul sebelas setengah."
+      },
+      {
+        "slot": "soalan-6-pilihan-1",
+        "text": "pukul dua belas setengah."
+      },
+      {
+        "slot": "soalan-6-pilihan-2",
+        "text": "pukul sebelas suku."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9e592054b20727210ce34a2060e6fe48_speech_3a49107e.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "soalan-1": {
+    "input": "Lihat muka jam. Pukul berapa? Sentuh satu jawapan.\n\npukul tiga suku.\n\npukul tiga setengah.\n\npukul empat suku.",
+    "parts": [
+      {
+        "slot": "soalan-1-stem",
+        "text": "Lihat muka jam. Pukul berapa? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-1-pilihan-0",
+        "text": "pukul tiga suku."
+      },
+      {
+        "slot": "soalan-1-pilihan-1",
+        "text": "pukul tiga setengah."
+      },
+      {
+        "slot": "soalan-1-pilihan-2",
+        "text": "pukul empat suku."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/601b14fea46bf92a94f68bab9fcc4a3d_speech_2fd850e6.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "soalan-3": {
+    "input": "Kedua-dua jarum menunjuk nombor yang sama. Pukul berapa? Sentuh satu jawapan.\n\npukul dua belas.\n\npukul enam.\n\npukul tiga.",
+    "parts": [
+      {
+        "slot": "soalan-3-stem",
+        "text": "Kedua-dua jarum menunjuk nombor yang sama. Pukul berapa? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-3-pilihan-0",
+        "text": "pukul dua belas."
+      },
+      {
+        "slot": "soalan-3-pilihan-1",
+        "text": "pukul enam."
+      },
+      {
+        "slot": "soalan-3-pilihan-2",
+        "text": "pukul tiga."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4e8a6eb10a0893a659131265591663a5_speech_68535773.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "soalan-5": {
+    "input": "Lihat muka jam. Pukul berapa? Sentuh satu jawapan.\n\npukul enam setengah.\n\npukul dua belas.\n\npukul enam.",
+    "parts": [
+      {
+        "slot": "soalan-5-stem",
+        "text": "Lihat muka jam. Pukul berapa? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-5-pilihan-0",
+        "text": "pukul enam setengah."
+      },
+      {
+        "slot": "soalan-5-pilihan-1",
+        "text": "pukul dua belas."
+      },
+      {
+        "slot": "soalan-5-pilihan-2",
+        "text": "pukul enam."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a4b7cc272d76a897b2f818c9f84910a4_speech_6952518e.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "soalan-7": {
+    "input": "Lihat muka jam. Bagaimanakah kamu menyebut waktu ini? Sentuh satu jawapan.\n\npukul dua suku.\n\npukul satu suku.\n\npukul satu setengah.",
+    "parts": [
+      {
+        "slot": "soalan-7-stem",
+        "text": "Lihat muka jam. Bagaimanakah kamu menyebut waktu ini? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-7-pilihan-0",
+        "text": "pukul dua suku."
+      },
+      {
+        "slot": "soalan-7-pilihan-1",
+        "text": "pukul satu suku."
+      },
+      {
+        "slot": "soalan-7-pilihan-2",
+        "text": "pukul satu setengah."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b7c611990fde80a7db5c0a81bf3476f5_speech_97626897.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  }
+}
