@@ -19,6 +19,7 @@ import pulauGaya from "@/assets/images/pulau-nombor-gaya.webp";
 import pulauManukan from "@/assets/images/pulau-operasi-manukan.webp";
 import pulauMamutik from "@/assets/images/pulau-pecahan-mamutik.webp";
 import { JAM_STORY_ART } from "@/data/kssr/kenaliJamDraft.mjs";
+import pulauSulug from "@/assets/images/pulau-masa-sulug.webp";
 import pulauSapi from "@/assets/images/pulau-wang-sapi.webp";
 import "@/components/pecahanMissionCards.css";
 import "./adventureIslands.css";
@@ -40,7 +41,6 @@ const NUMBER_ART = [
   ["https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/f6ffe2882b6785cb940a296818168b25_kenali-bundar-haris-suku-dua-stesen.png","Bantu Haris pilih stesen terdekat.","Bundar"],
 ];
 
-const pulauSulug = pulauSapi; // Replaced with the approved Sulug illustration before release.
 const TIME_ART = {
   "kenali-waktu": ["/kenali-waktu/misi-suku-v2.svg","Kenal pagi, tengah hari, petang dan malam."],
   "kenali-jam": [JAM_STORY_ART.opening.url,"Kenal dua jarum dan teroka muka jam."],
@@ -129,7 +129,7 @@ export default function NumberAdventureTrail({lessons,subjectId,topicId,statusFo
   const stops=islandMissionStops(lessons,chapter).map(s=>({...s,status:statusForLesson(s.lesson)}));
   const complete=stops.filter(s=>s.status==="completed").length;
   const loading=stops.length>0&&stops.every(s=>s.status==null||s.status==="loading"||s.status==="unknown");
-  return <div className="ai-chapter">
+  return <div className="ai-chapter" data-chapter={chapter}>
     <div className="ai-topbar">
       <Link to={mapTo||`/study/${subjectId}`}><ArrowLeft size={18} aria-hidden="true"/> Peta Pengembaraan</Link>
       <span>Bab {time?5:addSub?2:1} · Tahun 1</span>

@@ -1,7 +1,7 @@
 import {createClientFromRequest} from "npm:@base44/sdk@0.8.65";
 import {verifyChildSessionToken} from "../../shared/authGuard.ts";
 import {kenaliWaktuProgressOperation} from "../../shared/kenaliWaktuProgress.mjs";
-const reply=(body:unknown,status:number)=>Response.json(body,{status,headers:{"Cache-Control":"no-store","X-StudyQuest-Revision":"kenali-waktu-verified-r2"}});
+const reply=(body:unknown,status:number)=>Response.json(body,{status,headers:{"Cache-Control":"no-store","X-StudyQuest-Revision":"kenali-waktu-verified-r3"}});
 Deno.serve(async req=>{
  if(req.method!=="POST")return reply({success:false},405);
  try{
