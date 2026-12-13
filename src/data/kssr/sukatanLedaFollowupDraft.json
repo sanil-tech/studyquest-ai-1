@@ -1120,25 +1120,85 @@
       "text": "Kiub sama jisim.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1738c9198f4eefd550cafaa8f178e3b6_speech_486fa147.audio"
     },
+    "soalan-3-pilihan-1": {
+      "text": "Kiub berlainan jisim.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d5505214830661ce3ccc49aa9dc2f6f7_speech_b5040830.audio"
+    },
+    "soalan-3-pilihan-2": {
+      "text": "Botol berlainan jisim.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/49d1ba1ac24ab176c82b98069a77d2ff_speech_77db1042.audio"
+    },
     "soalan-3-cuba": {
       "text": "Gunakan kiub yang sama jisim dan lihat bila piring seimbang.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/93fc56c21505f1e69f8bea1e1514b7ae_speech_26577084.audio"
+    },
+    "soalan-3-betul": {
+      "text": "Betul! Gunakan pemberat sama jisim untuk perbandingan yang adil.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/31f8f1d30df618eb8ee32ac3e625c768_speech_d2107f5a.audio"
+    },
+    "soalan-4-stem": {
+      "text": "Beg A dan B masing-masing seimbang dengan empat kiub sama jisim. Apakah yang betul? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2f2c35ebe299659d28bf9373f8bc3df8_speech_b042ba31.audio"
     },
     "soalan-4-pilihan-0": {
       "text": "Sama berat.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/365ca8d8a001e42139cd521d2ad0f6cf_speech_8518b8c4.audio"
     },
+    "soalan-4-pilihan-1": {
+      "text": "A lebih berat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/005fbe4616ef0eb3b14fe08dfafadc40_speech_bc95126a.audio"
+    },
+    "soalan-4-pilihan-2": {
+      "text": "B lebih berat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4435e1059fe6b202657fade5f2dbea1b_speech_486bdb0a.audio"
+    },
     "soalan-4-cuba": {
       "text": "Gunakan kiub yang sama jisim dan lihat bila piring seimbang.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/93fc56c21505f1e69f8bea1e1514b7ae_speech_26577084.audio"
+    },
+    "soalan-4-betul": {
+      "text": "Betul! Bilangan dan jisim setiap kiub sama.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a0222129d5c7a6cd7c679c78b2cb463e_speech_0d36238e.audio"
+    },
+    "soalan-5-stem": {
+      "text": "Epal tiga kiub, pir empat kiub, oren lima kiub. Mana paling berat? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/91f4e3c54c5b377aecd9d821e11edc57_speech_758add4d.audio"
     },
     "soalan-5-pilihan-0": {
       "text": "Pir.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d409556c7f759340f8ee4a2bcb199c20_speech_89f25df7.audio"
     },
+    "soalan-5-pilihan-1": {
+      "text": "Epal.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c4af24a703b9d283635a4de971507400_speech_86f20d77.audio"
+    },
+    "soalan-5-pilihan-2": {
+      "text": "Oren.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/25ac904b8a814d11aaa7d1389de26669_speech_16296bc7.audio"
+    },
     "soalan-5-cuba": {
       "text": "Gunakan kiub yang sama jisim dan lihat bila piring seimbang.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/93fc56c21505f1e69f8bea1e1514b7ae_speech_26577084.audio"
+    },
+    "soalan-5-betul": {
+      "text": "Betul! Lima ialah bilangan kiub paling banyak.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c031ec6b7735c187f1a946b1336455e8_speech_2c6d2f97.audio"
+    },
+    "soalan-6-stem": {
+      "text": "Kiub A dan kiub B berlainan jisim. Boleh terus banding bilangan? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/63e56b954aa4db1eb824a459a330d531_speech_266bc166.audio"
+    },
+    "soalan-6-pilihan-0": {
+      "text": "Boleh, enam lebih berat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ccb6a51103dbf49dd6a9e11105debc9d_speech_2a284d2f.audio"
+    },
+    "soalan-6-pilihan-1": {
+      "text": "Belum, timbang dengan kiub sama jisim.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c1fc4ad0cb295963bbf7dd80969d9e20_speech_af66db37.audio"
+    },
+    "soalan-6-pilihan-2": {
+      "text": "Boleh, empat lebih berat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/864665b551561851ad3bb6b0ca35ac4e_speech_b74e393d.audio"
     },
     "soalan-6-cuba": {
       "text": "Gunakan kiub yang sama jisim dan lihat bila piring seimbang.",
