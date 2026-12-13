@@ -1096,5 +1096,53 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6b57eb7b890acaa0119acf855e5b9681_speech_f84f4b73.audio",
     "model": "gemini_2_5_flash_tts",
     "voice": "Leda"
+  },
+  "Cari kotak merah di atas meja.": {
+    "text": "Cari kotak merah di atas meja.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/399e3002cc4723337e53edc55d1d6c6b_speech_309cc78e.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Kotak merah.": {
+    "text": "Kotak merah.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/31519ec8fe35d1397818cd16cb98bbc2_speech_9b2dac88.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Kotak hijau.": {
+    "text": "Kotak hijau.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b4464d2eb23b0b1cdd184bf00cfec380_speech_e03f3f5f.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Sentuh kotak hijau untuk letak di piring kanan.": {
+    "text": "Sentuh kotak hijau untuk letak di piring kanan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/83e42a7b110b5ca7b35b723dff204629_speech_26b4a26b.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Cari kotak hijau di atas meja.": {
+    "text": "Cari kotak hijau di atas meja.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2eeb52f478692fe954064c9c4dfab6fa_speech_540a6b9f.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Lihat kedua-dua piring. Bagaimana jisim dua kotak ini?": {
+    "text": "Lihat kedua-dua piring. Bagaimana jisim dua kotak ini?",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5adbf56800f69eda48bddcde8c9be5ac_speech_aebfc799.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Kotak merah lebih berat.": {
+    "text": "Kotak merah lebih berat.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/20dffc9ad710e254a1f73abdc2552570_speech_e4198bcd.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Sama berat.": {
+    "text": "Sama berat.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/251bf5e8ec39c096e8baeb1054bf0ef6_speech_7678466a.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
   }
 }
