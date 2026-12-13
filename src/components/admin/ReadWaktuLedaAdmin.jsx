@@ -59,7 +59,7 @@ export default function ReadWaktuLedaAdmin(){
   <button type="button" onClick={()=>run(true)} disabled={working||!clips[sample]||Object.keys(clips).length===Object.keys(READ_SCRIPTS).length}>Jana baki klip Leda</button>
   {error&&<p role="alert">{error}</p>}
   {clips[sample]&&<><audio src={clips[sample]} controls preload="metadata"/><a href={clips[sample]}>Sampel Leda WAV</a></>}
-  {!!Object.keys(clips).length&&<details><summary>Rekod fail audio</summary><label>Manifest Leda<textarea readOnly value={JSON.stringify(clips)}/></label></details>}
+  {!!Object.keys(clips).length&&<details><summary>Rekod fail audio</summary><a download="studyquest-sebut-waktu-leda.json" href={"data:application/json;charset=utf-8,"+encodeURIComponent(JSON.stringify(clips))}>Muat turun manifest Leda</a><label>Manifest Leda<textarea readOnly value={JSON.stringify(clips)}/></label></details>}
  </section>
 }
 
