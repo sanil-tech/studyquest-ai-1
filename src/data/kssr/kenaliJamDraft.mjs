@@ -1,0 +1,68 @@
+// Matematik Tahun 1 SK Jilid 2, m.s. 33–34: SP 5.2.1–5.2.2.
+// This mission compares durations, not clock readings (SP 5.2.3).
+export const JAM_MISSION="kenali-jam-dan-masa";
+export const JAM_GREETING="Hai, apa khabar? Dah sedia untuk mulakan pengembaraan hari ini?";
+export const JAM_STORY="Suku membawa jam mainan ke pondok. Jam itu ada dua jarum. Suku mahu belajar cara jarumnya bergerak.";
+export const JAM_MISSION_PROMPT="Bantu Suku kenal dua jarum dan gerakkan jarum panjang.";
+export const JAM_LABELS=["Mula", "Suku jam", "Setengah jam", "Tiga suku jam"];
+export const JAM_EXPLORE=[
+ {title:"Kenali muka jam",copy:"Lihat nombor 1 hingga 12. Jarum pendek ialah jarum jam. Jarum panjang ialah jarum minit.",view:{hands:"both"},prompt:"Lihat Setengah Jam"},
+ {title:"Setengah jam",copy:"Mula di nombor 12. Apabila jarum minit bergerak hingga nombor 6 mengikut arah jam, ia melalui separuh muka jam. Itu setengah jam.",view:{quarters:2},prompt:"Lihat Suku Jam"},
+ {title:"Suku jam",copy:"Bahagikan muka jam kepada empat bahagian sama besar. Dari nombor 12 hingga nombor 3, jarum minit melalui satu bahagian. Itu suku jam.",view:{quarters:1},prompt:"Lihat Tiga Suku Jam"},
+ {title:"Tiga suku jam",copy:"Dari nombor 12 hingga nombor 9 mengikut arah jam, jarum minit melalui tiga bahagian. Itu tiga suku jam.",view:{quarters:3},prompt:"Pergi ke Cuba"}
+];
+export const JAM_TASKS=[
+ {prompt:"Sentuh jarum jam.",hand:"short",feedback:"Betul! Jarum pendek ialah jarum jam.",retry:"Cari jarum yang lebih pendek."},
+ {prompt:"Sentuh jarum minit.",hand:"long",feedback:"Betul! Jarum panjang ialah jarum minit.",retry:"Cari jarum yang lebih panjang."},
+ {prompt:"Mari buat setengah jam. Gerakkan jarum minit dari nombor 12 hingga separuh muka jam.",quarters:2,guide:true,feedback:"Betul! Dua bahagian daripada empat ialah setengah jam.",retry:"Setengah jam meliputi dua bahagian sama besar."},
+ {prompt:"Giliran kamu. Gerakkan jarum minit satu suku jam.",quarters:1,feedback:"Betul! Jarum melalui satu bahagian daripada empat.",retry:"Untuk suku jam, jarum melalui satu bahagian sahaja."},
+ {prompt:"Sekarang, gerakkan jarum minit tiga suku jam.",quarters:3,feedback:"Betul! Jarum melalui tiga bahagian daripada empat.",retry:"Untuk tiga suku jam, gerakkan jarum melalui tiga bahagian."},
+];
+export const JAM_CARDS=[
+ {term:"Dua jarum jam",definition:"Jarum pendek ialah jarum jam. Jarum panjang ialah jarum minit.",front:"Namakan dua jarum ini.",view:{hands:"both"}},
+ {term:"Setengah jam",definition:"Jarum minit melalui separuh muka jam.",front:"Berapa lamakah jarum ini bergerak?",view:{quarters:2}},
+ {term:"Suku jam",definition:"Jarum minit melalui satu daripada empat bahagian sama besar.",front:"Berapa lamakah jarum ini bergerak?",view:{quarters:1}},
+ {term:"Tiga suku jam",definition:"Jarum minit melalui tiga daripada empat bahagian sama besar.",front:"Berapa lamakah jarum ini bergerak?",view:{quarters:3}}
+];
+const q=(round,stem,options,correct_index,explanation,clock_view)=>({round,stem,options,correct_index,explanation,clock_view,tp_level:round==="core"?"TP2":"TP3",misconception_tag:"muka-jam"});
+export const JAM_QUESTIONS=[
+ q("core","Yang manakah jarum jam?",["Jarum panjang","Jarum pendek"],1,"Jarum jam lebih pendek.",{hands:"both"}),
+ q("core","Yang manakah jarum minit?",["Jarum panjang","Jarum pendek"],0,"Jarum minit lebih panjang.",{hands:"both"}),
+ q("core","Lihat bahagian berwarna. Berapa lamakah jarum minit bergerak?",["Suku jam","Tiga suku jam","Setengah jam"],2,"Jarum minit melalui separuh muka jam.",{quarters:2}),
+ q("core","Lihat bahagian berwarna. Berapa lamakah jarum minit bergerak?",["Suku jam","Setengah jam","Tiga suku jam"],0,"Jarum minit melalui satu daripada empat bahagian.",{quarters:1}),
+ q("core","Lihat bahagian berwarna. Berapa lamakah jarum minit bergerak?",["Setengah jam","Tiga suku jam","Suku jam"],1,"Jarum minit melalui tiga daripada empat bahagian.",{quarters:3}),
+ q("practice","Muka jam dibahagi kepada empat bahagian sama besar. Berapa bahagian dilalui dalam suku jam?",["Dua bahagian","Satu bahagian","Tiga bahagian"],1,"Suku jam ialah satu bahagian daripada empat.",{quarters:0}),
+ q("practice","Berapa bahagian dilalui dalam setengah jam?",["Tiga bahagian","Satu bahagian","Dua bahagian"],2,"Setengah jam ialah dua bahagian daripada empat.",{quarters:0}),
+ q("practice","Berapa bahagian dilalui dalam tiga suku jam?",["Tiga bahagian","Satu bahagian","Dua bahagian"],0,"Tiga suku jam ialah tiga bahagian daripada empat.",{quarters:0}),
+ q("practice","Dari nombor 12, jarum minit bergerak mengikut arah jam. Di manakah jarum berhenti selepas suku jam?",["Nombor 6","Nombor 9","Nombor 3"],2,"Satu bahagian dari nombor 12 berakhir pada nombor 3.",{quarters:0}),
+ q("practice","Jarum minit bergerak setengah jam. Kemudian jarum bergerak satu suku jam lagi. Berapa lama semuanya?",["Suku jam","Tiga suku jam","Setengah jam"],1,"Dua bahagian ditambah satu bahagian menjadi tiga bahagian.",{quarters:2})
+];
+export const JAM_CLOSING="Syabas! Kamu sudah kenal dua jarum dan dapat menunjukkan suku jam, setengah jam serta tiga suku jam. Terima kasih kerana membantu Suku!";
+export const JAM_BONUS_INTRO="Jom cuba lima soalan bonus tentang pergerakan jarum minit.";
+export const JAM_AUDIO_SCRIPTS=Object.freeze({
+ opening:[JAM_GREETING,JAM_STORY,JAM_MISSION_PROMPT].join(" "),
+ ...Object.fromEntries(JAM_EXPLORE.map((s,i)=>["teroka-"+i,s.copy])),
+ ...Object.fromEntries(JAM_TASKS.flatMap((s,i)=>[["cuba-"+i,s.prompt],["cuba-betul-"+i,s.feedback],["cuba-cuba-"+i,s.retry]])),
+ ...Object.fromEntries(JAM_CARDS.flatMap((s,i)=>[["ingat-teka-"+i,s.front+" Sentuh kad untuk semak."],["ingat-"+i,s.term+". "+s.definition]])),
+ ...Object.fromEntries(JAM_QUESTIONS.flatMap((s,i)=>[["soalan-"+i,s.stem],["betul-"+i,"Betul! "+s.explanation]])),
+ retry:"Cuba lagi. Lihat muka jam dan dengar soalan.",
+ closing:JAM_CLOSING,"bonus-intro":JAM_BONUS_INTRO,"bonus-done":"Syabas! Kamu sudah selesaikan soalan bonus."
+});
+export const JAM_CLIPS={}; // Fill with approved Suku clips before release.
+export const KENALI_JAM_DRAFT={
+ id:"kssr-m1-t5-kenali-jam-dan-masa",topicNumber:5,topic:"Masa dan Waktu",subtopic:"Kenali Jam dan Masa",
+ skCode:"5.2",skTitle:"Muka Jam",spCode:"5.2.2",spTitle:"Kenal jarum jam dan jarum minit; tunjuk suku jam, setengah jam dan tiga suku jam (SP 5.2.1–5.2.2).",
+ title:"Kenali Jam dan Masa",tpLevel:"TP2",
+ story:{text:JAM_STORY,helpContinuation:JAM_MISSION_PROMPT,dialogue:JAM_GREETING,
+  sukuJourney:{format:"studio-suku-v1",kind:JAM_MISSION,explore:JAM_EXPLORE.map(s=>s.copy),clips:JAM_CLIPS,scripts:JAM_AUDIO_SCRIPTS}},
+ iCanStatement:"Saya boleh kenal dua jarum dan tunjuk suku jam, setengah jam serta tiga suku jam.",
+ cpa:{concrete:{title:"Jam mainan Suku",explanation:"Lihat nombor 1 hingga 12 dan bandingkan kedua-dua jarum."},
+  pictorial:{title:"Muka jam dalam empat bahagian",explanation:"Lihat bahagian yang dilalui oleh jarum minit dari nombor 12."},
+  abstract:{title:"Sebut tempoh",explanation:"Satu bahagian: suku jam. Dua bahagian: setengah jam. Tiga bahagian: tiga suku jam."}},
+ workedExample:{problem:"Bagaimanakah Suku menunjukkan setengah jam?",steps:["Mula di nombor 12.","Gerakkan jarum minit mengikut arah jam.","Berhenti di nombor 6 selepas melalui dua bahagian."],
+  commonMistake:"Murid memilih nombor akhir tanpa melihat dari mana jarum bermula.",correctReasoning:"Lihat jarak dari nombor 12 yang dilalui oleh jarum minit."},
+ practice:{widget_type:"clock_segments",instruction:"Kenal pasti dua jarum. Kemudian gerakkan jarum minit.",seed_data:{items:JAM_TASKS}},
+ questions:JAM_QUESTIONS,
+ takeaway:{summaryPoints:JAM_CARDS.map(x=>x.definition),memoryTip:"Mula di nombor 12. Lihat berapa bahagian yang dilalui.",flashcards:JAM_CARDS},
+ badgeName:"Rakan Jam Suku",celebrationMessage:JAM_CLOSING
+};
