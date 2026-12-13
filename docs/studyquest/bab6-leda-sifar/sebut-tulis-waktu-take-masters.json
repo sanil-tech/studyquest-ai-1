@@ -190,5 +190,197 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b7c611990fde80a7db5c0a81bf3476f5_speech_97626897.audio",
     "model": "gemini_2_5_flash_tts",
     "voice": "Leda"
+  },
+  "soalan-9": {
+    "input": "Lihat muka jam. Pilih cara menyebut waktu ini. Sentuh satu jawapan.\n\npukul tujuh.\n\npukul tujuh suku.\n\npukul dua belas.",
+    "parts": [
+      {
+        "slot": "soalan-9-stem",
+        "text": "Lihat muka jam. Pilih cara menyebut waktu ini. Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-9-pilihan-0",
+        "text": "pukul tujuh."
+      },
+      {
+        "slot": "soalan-9-pilihan-1",
+        "text": "pukul tujuh suku."
+      },
+      {
+        "slot": "soalan-9-pilihan-2",
+        "text": "pukul dua belas."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d64f00d0497b42823aa3370b2c2cd6d0_speech_06fafd7d.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "cuba-0-1": {
+    "input": "Sekarang, pilih angka jam untuk jarum pendek.\n\nlima\n\nenam\n\ntujuh",
+    "parts": [
+      {
+        "slot": "cuba-0-1",
+        "text": "Sekarang, pilih angka jam untuk jarum pendek."
+      },
+      {
+        "slot": "cuba-0-1-pilihan-0",
+        "text": "lima"
+      },
+      {
+        "slot": "cuba-0-1-pilihan-1",
+        "text": "enam"
+      },
+      {
+        "slot": "cuba-0-1-pilihan-2",
+        "text": "tujuh"
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a2819a2c409266fabe421e0902d7b23d_speech_1c60f9d5.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "cuba-1-1": {
+    "input": "Sekarang, pilih satu perkataan untuk isi kad.\n\nsuku\n\nsetengah\n\ntepat",
+    "parts": [
+      {
+        "slot": "cuba-1-1",
+        "text": "Sekarang, pilih satu perkataan untuk isi kad."
+      },
+      {
+        "slot": "cuba-1-1-pilihan-0",
+        "text": "suku"
+      },
+      {
+        "slot": "cuba-1-1-pilihan-1",
+        "text": "setengah"
+      },
+      {
+        "slot": "cuba-1-1-pilihan-2",
+        "text": "tepat"
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/98191778cb4366d9bb69b35b6db160e3_speech_10e2a9a3.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "cuba-2-1": {
+    "input": "Sekarang, pilih satu perkataan untuk isi kad.\n\ntepat\n\nsetengah\n\nsuku",
+    "parts": [
+      {
+        "slot": "cuba-2-1",
+        "text": "Sekarang, pilih satu perkataan untuk isi kad."
+      },
+      {
+        "slot": "cuba-2-1-pilihan-0",
+        "text": "tepat"
+      },
+      {
+        "slot": "cuba-2-1-pilihan-1",
+        "text": "setengah"
+      },
+      {
+        "slot": "cuba-2-1-pilihan-2",
+        "text": "suku"
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2b76a36bc8704f1870867a086fac49fd_speech_ba25989e.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "soalan-8": {
+    "input": "Lihat muka jam. Kad waktu yang manakah betul? Sentuh satu jawapan.\n\npukul satu setengah.\n\npukul dua belas suku.\n\npukul dua belas setengah.",
+    "parts": [
+      {
+        "slot": "soalan-8-stem",
+        "text": "Lihat muka jam. Kad waktu yang manakah betul? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-8-pilihan-0",
+        "text": "pukul satu setengah."
+      },
+      {
+        "slot": "soalan-8-pilihan-1",
+        "text": "pukul dua belas suku."
+      },
+      {
+        "slot": "soalan-8-pilihan-2",
+        "text": "pukul dua belas setengah."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/43eed973fe7925aab001a494675847fe_speech_9a02e194.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "cuba-0-0": {
+    "input": "Tunjukkan pukul enam. Sentuh nombor untuk jarum panjang dahulu.\n\ndua belas\n\ntiga\n\nenam",
+    "parts": [
+      {
+        "slot": "cuba-0-0",
+        "text": "Tunjukkan pukul enam. Sentuh nombor untuk jarum panjang dahulu."
+      },
+      {
+        "slot": "cuba-0-0-pilihan-0",
+        "text": "dua belas"
+      },
+      {
+        "slot": "cuba-0-0-pilihan-1",
+        "text": "tiga"
+      },
+      {
+        "slot": "cuba-0-0-pilihan-2",
+        "text": "enam"
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/392252058d9c87f49b7a958242517213_speech_c95141a1.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "cuba-1-0": {
+    "input": "Lihat jam. Sebut waktunya. Kemudian, pilih angka untuk isi kad.\n\nsepuluh\n\nsembilan\n\nlapan",
+    "parts": [
+      {
+        "slot": "cuba-1-0",
+        "text": "Lihat jam. Sebut waktunya. Kemudian, pilih angka untuk isi kad."
+      },
+      {
+        "slot": "cuba-1-0-pilihan-0",
+        "text": "sepuluh"
+      },
+      {
+        "slot": "cuba-1-0-pilihan-1",
+        "text": "sembilan"
+      },
+      {
+        "slot": "cuba-1-0-pilihan-2",
+        "text": "lapan"
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f34566d6096395b99eb1ff729ae169a4_speech_237fcbca.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "cuba-2-0": {
+    "input": "Lihat jam yang baharu. Sebut waktunya. Kemudian, pilih angka untuk isi kad.\n\ntujuh\n\nlapan\n\nenam",
+    "parts": [
+      {
+        "slot": "cuba-2-0",
+        "text": "Lihat jam yang baharu. Sebut waktunya. Kemudian, pilih angka untuk isi kad."
+      },
+      {
+        "slot": "cuba-2-0-pilihan-0",
+        "text": "tujuh"
+      },
+      {
+        "slot": "cuba-2-0-pilihan-1",
+        "text": "lapan"
+      },
+      {
+        "slot": "cuba-2-0-pilihan-2",
+        "text": "enam"
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d98dd1a0b52f6fda230b5643fc64acab_speech_e9bc9350.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
   }
 }
