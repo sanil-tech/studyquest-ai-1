@@ -7,6 +7,7 @@ import portrait from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
 import BentukDiagram,{BentukStory} from "./BentukDiagram";
 import BentukPractice from "./BentukPractice";
 import ShapeMark,{shapeToken} from "./BentukShapeMark";
+import DataTakeNarrator from "./DataTakeNarrator";
 import SpokenChoiceButtons from "./SpokenChoiceButtons";
 import MissionEndReward from "./MissionEndReward";
 import {spokenChoicePlan} from "@/lib/spokenChoicePlan.mjs";
@@ -42,11 +43,17 @@ export default function StudioDraftJourney({lesson,onExit}){
  const [clipDone,setClipDone]=useState(""),[clipPlaying,setClipPlaying]=useState("");
  const narrated=clipDone===cue||!media.clips?.[cue]||!voice;
  const taskPlan=phase===2&&!taskDone&&!taskWrong&&!isBentuk?spokenChoicePlan(media.clips,"cuba-"+taskIndex+"-"+step,stepSpec.options,"cuba-"+taskIndex+"-"+step):null;
- const quizPlan=(phase===4||page==="bonus")?spokenChoicePlan(media.clips,"soalan-"+qIndex,q.options):null;
- const countAudio=Object.keys(media.clips||{}).length;
+ const quizTake=(phase===4||page==="bonus")?media.groupedTakes?.["soalan-"+qIndex]:null;
+ const quizPlan=!quizTake&&(phase===4||page==="bonus")?spokenChoicePlan(media.clips,"soalan-"+qIndex,q.options):null;
+ const groupedSlots=Object.entries(media.groupedTakes||{}).flatMap(([k,t])=>[k.startsWith("soalan-")?k+"-stem":k,...t.windows.map((_,i)=>k+"-pilihan-"+i)]);
+ const countAudio=new Set([...Object.keys(media.clips||{}),...groupedSlots]).size;
  const noAudio=countAudio===0;
  const partialAudio=isBentuk&&countAudio>0&&countAudio<Object.keys(media.scripts||{}).length;
  const goodCue=narrated?"ready":undefined;
+ function choices(talking=null,ready=goodCue){
+  return <SpokenChoiceButtons key={qIndex+":"+replay} plan={quizPlan} choices={q.options} label="Pilihan jawapan" selected={answer} locked={right} active={answer===null} onChoose={setAnswer} onRestart={resetQuestion} groupCue={ready} externalTalking={talking} rate={.88}
+   renderChoice={!isBentuk?undefined:(name,i)=><span className="flex flex-col items-center">{q.visual?.type==="shape-choice-bank"&&name.split(", ").length>1?<span className="flex justify-center flex-wrap">{name.split(", ").map((v,j)=>shapeToken(v)&&<ShapeMark key={j} token={shapeToken(v)} width={34} tone={j}/>)}</span>:shapeToken(name)&&<ShapeMark token={shapeToken(name)} width={42} tone={i}/>}<span>{name}</span></span>}/>;
+ }
  const resetQuestion=()=>{setAnswer(null);setReplay(x=>x+1);};
  function startBonus(){setQuestion(0);resetQuestion();setPage("bonus");}
  function endQuiz(){if(page==="bonus"){setPage("bonus-done");return;}go(5);void confetti({particleCount:50,disableForReducedMotion:true,zIndex:160});}
@@ -70,7 +77,7 @@ export default function StudioDraftJourney({lesson,onExit}){
  {partialAudio&&<small>Draf · audio Suku belum lengkap</small>}{noAudio?<small>Draf · audio Suku belum dijana</small>:<button type="button" aria-pressed={voice} className={WANG_BUTTON} onClick={()=>setVoice(x=>!x)}>Suara Suku: {voice?"Hidup":"Mati"}</button>}</header>
  {page==="core"&&<StudyQuestPreviewTrail stage={Math.min(phase,4)} furthest={Math.min(furthest,4)} done={phase===5} onSelect={pickPhase}/>}
  <article className={card}>
- {!(quizPlan&&answer===null)&&!taskPlan&&!(isBentuk&&phase===2&&!taskDone)&&media.clips?.[cue]&&<WangNarration key={cue+":"+replay} slot={cue} clipUrl={media.clips[cue]} playbackRate={.88} waitForArt={cue==="opening"||cue==="closing"}
+ {!((quizPlan||quizTake)&&answer===null)&&!taskPlan&&!(isBentuk&&phase===2&&!taskDone)&&media.clips?.[cue]&&<WangNarration key={cue+":"+replay} slot={cue} clipUrl={media.clips[cue]} playbackRate={.88} waitForArt={cue==="opening"||cue==="closing"}
   onStatus={x=>{setClipPlaying(x==="playing"?cue:"");if(["ended","blocked","disabled"].includes(x))setClipDone(cue);else setClipDone("");}}/>}
  {page==="bonus-intro"?<><h3 className={title}>Latihan Bonus</h3><p>Nak cuba lagi? Jom jawab lima soalan bonus.</p>{action("Mula Bonus",startBonus)}</>:
  page==="bonus-done"?<><h3 className={title}>Syabas! Bonus selesai.</h3><p>Pratonton · +5 syiling contoh</p>{action("Kembali ke Misi Berjaya",()=>setPage("core"))}</>:
@@ -86,7 +93,7 @@ export default function StudioDraftJourney({lesson,onExit}){
  <div className="flex flex-wrap justify-center gap-2">{example>0&&<button type="button" className={WANG_BUTTON} onClick={()=>setExample(i=>i-1)}>Contoh sebelumnya</button>}
  {example<media.explore.length-1?action("Lihat contoh seterusnya",()=>setExample(i=>i+1)):action("Pergi ke Cuba",()=>go(2))}</div></>:
  phase===2?<><h3 className={title}>Cuba · {taskIndex+1} / {media.practice.length}</h3>
- {isBentuk?<BentukPractice key={taskIndex} task={task} taskIndex={taskIndex} clips={media.clips} onFinish={()=>setStep(task.steps.length)}/>:<><p className="font-bold">{taskDone?task.feedback:stepSpec.say}</p>{diagram(task.visual,{phase:step,task,done:taskDone})}
+ {isBentuk?<BentukPractice key={taskIndex} task={task} taskIndex={taskIndex} clips={media.clips} groupedTakes={media.groupedTakes} onFinish={()=>setStep(task.steps.length)}/>:<><p className="font-bold">{taskDone?task.feedback:stepSpec.say}</p>{diagram(task.visual,{phase:step,task,done:taskDone})}
  {!taskDone&&(taskPlan?<SpokenChoiceButtons key={"task-"+taskIndex+"-"+step} plan={taskPlan} choices={stepSpec.options} label="Pilihan tindakan" active locked={false} selected={null} onChoose={i=>doTask(stepSpec.options[i])} rate={.88}/>:
  <div role="group" aria-label="Pilihan tindakan" className="grid gap-2 sm:grid-cols-2" data-suku-actions={goodCue}>
  {stepSpec.options.map(o=><button type="button" key={o} className={WANG_BUTTON+" leading-snug"} onClick={()=>doTask(o)}>{o}</button>)}</div>)}
@@ -97,8 +104,7 @@ export default function StudioDraftJourney({lesson,onExit}){
  {revealed&&action(memory===media.cards.length-1?"Pergi ke Pengukuhan":"Kad seterusnya",()=>{if(memory===media.cards.length-1){go(4);return;}setMemory(x=>x+1);reveal(false);})}</>:
  <><h3 className={title}>{page==="bonus"?"Bonus":"Pengukuhan"} · Soalan {index+1} / 5</h3>
  <p className="font-bold">{q.stem}</p>{diagram(q.visual,{reviewed:right})}
- <SpokenChoiceButtons key={qIndex+":"+replay} plan={quizPlan} choices={q.options} label="Pilihan jawapan" selected={answer} locked={right} active={answer===null} onChoose={setAnswer} onRestart={resetQuestion} groupCue={goodCue} rate={.88}
- renderChoice={!isBentuk?undefined:(name,i)=><span className="flex flex-col items-center">{q.visual?.type==="shape-choice-bank"&&name.split(", ").length>1?<span className="flex justify-center flex-wrap">{name.split(", ").map((v,j)=>shapeToken(v)&&<ShapeMark key={j} token={shapeToken(v)} width={34} tone={j}/>)}</span>:shapeToken(name)&&<ShapeMark token={shapeToken(name)} width={42} tone={i}/>}<span>{name}</span></span>}/>
+ {quizTake?<><DataTakeNarrator key={qIndex+":"+replay} take={quizTake} active={answer===null}>{({talking,groupCue})=>choices(talking,groupCue)}</DataTakeNarrator>{answer!==null&&!right&&voice&&<button type="button" className={WANG_BUTTON} onClick={resetQuestion}>Dengar soalan dan pilihan semula</button>}</>:choices()}
 
  {answer!==null&&<p role="status">{(right?"Betul! "+q.explanation:"Cuba lagi. "+(q.retry||"Lihat rajah."))}</p>}
  {right&&action(index<4?"Soalan seterusnya":page==="bonus"?"Selesai Bonus":"Selesai",nextQuestion)}</>}

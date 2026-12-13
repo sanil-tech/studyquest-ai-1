@@ -9,10 +9,11 @@ import { buildKssrLesson, KSSR_MATEMATIK_TAHUN_1_LESSONS } from "@/data/kssr/mat
 import bentukDrafts from "@/data/kssr/draf-studio-bab7.json";
 import bentukVisuals from "@/data/kssr/draf-visual-bab7.json";
 import { getDraftMissionExact } from "@/data/kssr/draftStudioAdapter.mjs";
+import bentukGroupedTakes from "@/data/kssr/bentukGroupedTakes.json";
 import { buildBentukStudioSpec } from "@/data/kssr/bentukStudioSpec.mjs";
 import bentukLedaClips from "@/data/kssr/bentukLedaClips.json";
 
-const BENTUK_DRAFTS=bentukDrafts.map(draft=>buildKssrLesson(buildBentukStudioSpec(draft,bentukVisuals[draft.id],bentukLedaClips[draft.id])));
+const BENTUK_DRAFTS=bentukDrafts.map(draft=>buildKssrLesson(buildBentukStudioSpec(draft,bentukVisuals[draft.id],bentukLedaClips[draft.id],bentukGroupedTakes[draft.id])));
 import { resolveWidgetType } from "./lessonShellBuilder";
 
 export const KSSR_MATH_YEARS = [

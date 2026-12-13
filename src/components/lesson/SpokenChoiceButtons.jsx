@@ -6,12 +6,12 @@ import "./spokenChoiceButtons.css";
 
 const initial={step:0,status:"loading"};
 
-export default function SpokenChoiceButtons({plan,choices,label,selected,locked,active,onChoose,onRestart,groupCue,rate=.9,renderChoice,replayLabel="Dengar soalan dan pilihan semula"}){
+export default function SpokenChoiceButtons({plan,choices,label,selected,locked,active,onChoose,onRestart,groupCue,rate=.9,renderChoice,externalTalking=null,replayLabel="Dengar soalan dan pilihan semula"}){
  const {enabled}=useContext(WangVoice);
  const [now,setNow]=useState(initial),[replay,setReplay]=useState(0);
  const step=plan?.[now.step];
  const reading=Boolean(enabled&&active&&step);
- const talking=reading&&now.status==="playing"?step.option:null;
+ const talking=reading&&now.status==="playing"?step.option:externalTalking;
  function replayChoices(){
   onRestart?.();
   setNow(initial);

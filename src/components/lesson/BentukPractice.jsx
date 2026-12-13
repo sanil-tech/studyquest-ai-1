@@ -1,6 +1,7 @@
 import React,{useContext,useState} from "react";
 import {WangNarration,WangVoice} from "@/components/wang/WangNarration";
 import {spokenChoicePlan} from "@/lib/spokenChoicePlan.mjs";
+import DataTakeNarrator from "./DataTakeNarrator";
 import SpokenChoiceButtons from "./SpokenChoiceButtons";
 import {bentukPlacePrompt,bentukSavePrompt,bentukStepPrompt,bentukTaskAudioState,bentukRetry} from "@/data/kssr/bentukStudioSpec.mjs";
 import {WANG_BUTTON} from "@/components/wang/wangButtons.mjs";
@@ -13,14 +14,15 @@ function optionToken(task,o){
  const name=shapeToken(o)||task.visual?.form;
  return name&&markers[o]?name+"@"+markers[o]:name;
 }
-export default function BentukPractice({task,onFinish,clips={},taskIndex=0}){
+export default function BentukPractice({task,onFinish,clips={},groupedTakes={},taskIndex=0}){
  const [state,set]=useState(emptyBentukTask);
  const creative=isCreativeBentuk(task);
  const {enabled:voice}=useContext(WangVoice);
  const [replay,setReplay]=useState(0),[completion,setCompletion]=useState("");
  const key="cuba-"+taskIndex;
  const {stem,optionsPrefix}=bentukTaskAudioState(task,state,key);
- const plan=optionsPrefix?spokenChoicePlan(clips,optionsPrefix,task.items,stem):null;
+ const take=optionsPrefix?groupedTakes[optionsPrefix]:null;
+ const plan=!take&&optionsPrefix?spokenChoicePlan(clips,optionsPrefix,task.items,stem):null;
  const spoken=Boolean(voice&&clips[stem]);
  const focused=!spoken||completion===stem+":"+replay;
  const creativeCount=Object.keys(state.placed).length;
@@ -34,7 +36,7 @@ export default function BentukPractice({task,onFinish,clips={},taskIndex=0}){
  }
  const pieces=state.picked.map(shapeToken).filter(Boolean);
  return <div className="space-y-3">
- {!state.done&&!plan&&clips[stem]&&<WangNarration key={stem+":"+replay} slot={stem} clipUrl={clips[stem]} playbackRate={.88}
+ {!state.done&&!take&&!plan&&clips[stem]&&<WangNarration key={stem+":"+replay} slot={stem} clipUrl={clips[stem]} playbackRate={.88}
   onStatus={status=>{if(["ended","blocked","disabled"].includes(status))setCompletion(stem+":"+replay);else setCompletion("");}}/>}
  <p className="font-bold" role={state.wrong?"status":undefined}>{instruction}</p>
  <BentukDiagram spec={task.visual} done={state.done} placed={pieces}/>
@@ -47,7 +49,7 @@ export default function BentukPractice({task,onFinish,clips={},taskIndex=0}){
    <ShapeMark width={58} token={item?shapeToken(item):null}/><span>{item||"Tempat "+(i+1)}</span></button>;
   })}</div>
  </div>:state.picked.length>0&&<p role="status">Dipilih: {state.picked.join(" · ")}</p>}
- {!state.done&&(plan?<SpokenChoiceButtons key={stem+":"+replay} plan={plan} choices={task.items} label="Pilihan tindakan" active locked={false} selected={null} onChoose={i=>act("pick",task.items[i])} renderChoice={renderOption} replayLabel="Dengar arahan dan pilihan semula" rate={.88}/>:<div role="group" aria-label="Pilihan tindakan" className="grid grid-cols-2 gap-2 sm:grid-cols-3" data-suku-actions={highlight(!state.held)}>
+ {!state.done&&(take?<DataTakeNarrator key={stem+":"+replay} take={take}>{({talking,groupCue})=><SpokenChoiceButtons choices={task.items} label="Pilihan tindakan" active locked={false} selected={null} onChoose={i=>act("pick",task.items[i])} renderChoice={renderOption} groupCue={groupCue} externalTalking={talking}/>}</DataTakeNarrator>:plan?<SpokenChoiceButtons key={stem+":"+replay} plan={plan} choices={task.items} label="Pilihan tindakan" active locked={false} selected={null} onChoose={i=>act("pick",task.items[i])} renderChoice={renderOption} replayLabel="Dengar arahan dan pilihan semula" rate={.88}/>:<div role="group" aria-label="Pilihan tindakan" className="grid grid-cols-2 gap-2 sm:grid-cols-3" data-suku-actions={highlight(!state.held)}>
  {task.items.map((o,i)=><button type="button" key={o} className={btn} aria-pressed={creative?state.held===o:undefined} onClick={()=>act("pick",o)}>
  {renderOption(o,i)}</button>)}
  </div>)}

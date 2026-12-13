@@ -1,4 +1,5 @@
 import {buildStudioDraftSpec} from "./draftStudioAdapter.mjs";
+import {validateDataTakes} from "../../lib/dataGroupedTake.mjs";
 import {isCreativeBentuk} from "./bentukTask.mjs";
 
 const units=["sifar","satu","dua","tiga","empat","lima","enam","tujuh","lapan","sembilan"];
@@ -51,7 +52,7 @@ export function exactBentukDraftClips(scripts,records={}){
  }
  return out;
 }
-export function buildBentukStudioSpec(draft,visual,records={}){
+export function buildBentukStudioSpec(draft,visual,records={},masters={}){
  const withVisual={...draft,...Object.fromEntries(["teroka","cuba","ingat","core","bonus"].map(key=>[key,draft[key].map((entry,i)=>({...entry,visual:visual[key][i]}))]))};
  const spec=buildStudioDraftSpec(withVisual,{topicNumber:7,topic:"Bentuk",skTitle:"Bentuk 2D dan 3D",diagrams:"bentuk-v1"});
  const j=spec.story.sukuJourney, scripts={...j.scripts};
@@ -71,5 +72,6 @@ export function buildBentukStudioSpec(draft,visual,records={}){
  spec.questions.forEach((q,i)=>{scripts["soalan-"+i+"-cuba"]="Cuba lagi. "+q.retry;});
  j.scripts=Object.fromEntries(Object.entries(scripts).map(([key,text])=>[key,bentukSpeech(text)]));
  j.clips=exactBentukDraftClips(j.scripts,records);
+ j.groupedTakes=validateDataTakes(masters,j.scripts);
  return spec;
 }
