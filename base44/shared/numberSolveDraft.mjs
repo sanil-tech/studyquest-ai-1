@@ -468,7 +468,9 @@ export const SOLVE_DRAFT = {
       "kind": "compare",
       "visual": {
         "start": 61,
-        "delta": 4
+        "delta": 4,
+        "more": "Adam",
+        "less": "Aina"
       },
       "prompt": "Adam ada 61 guli. Adam ada 4 guli lebih daripada Aina. Berapa guli Aina?",
       "choices": [
