@@ -1204,5 +1204,53 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a828f2a8e2c35b0f2581057b7415e6d5_speech_77e58de1.audio",
     "model": "gemini_2_5_flash_tts",
     "voice": "Leda"
+  },
+  "Buah mana lebih ringan? Sentuh satu jawapan.": {
+    "text": "Buah mana lebih ringan? Sentuh satu jawapan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3f08f52eb193fb7e3ee0ee53c7f15560_speech_ee2d53ae.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Jambu.": {
+    "text": "Jambu.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8cfb8677fd4089a9f87e8ad31329ea65_speech_e5252b23.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Tidak semestinya. Kotak berisi buku lebih berat kerana muatannya. Tekan Pergi ke Pengukuhan.": {
+    "text": "Tidak semestinya. Kotak berisi buku lebih berat kerana muatannya. Tekan Pergi ke Pengukuhan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/74873ca3ea74c06159310b5ec0eaff07_speech_39cb3184.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Pir.": {
+    "text": "Pir.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4346fe3b356a987e36e29d13a4a5f610_speech_1f66d714.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Lihat buah pada piring yang naik.": {
+    "text": "Lihat buah pada piring yang naik.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0b4172745936247be39af16a56151054_speech_525e28d2.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Lihat dua beg. Sama berat atau tidak sama berat? Sentuh satu jawapan.": {
+    "text": "Lihat dua beg. Sama berat atau tidak sama berat? Sentuh satu jawapan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1583849f4d1f98c3e29b506861e7de82_speech_f355a237.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Beg A lebih berat.": {
+    "text": "Beg A lebih berat.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1b8958a1ad42bee50f93e995b16ae059_speech_accf99ba.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Betul! Piring jambu lebih tinggi. Jambu lebih ringan.": {
+    "text": "Betul! Piring jambu lebih tinggi. Jambu lebih ringan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/dac849e70aa4747eb0a3143433e4869e_speech_8d1cd9f5.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
   }
 }
