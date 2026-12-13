@@ -4,7 +4,7 @@ import fs from "node:fs";
 import {KENALI_WAKTU_DRAFT} from "../src/data/kssr/kenaliWaktuDraft.mjs";
 import {JAM_CLIPS, JAM_QUESTIONS, JAM_TASKS} from "../src/data/kssr/kenaliJamDraft.mjs";
 import {READ_CLIPS, READ_QUESTIONS, READ_TASKS} from "../src/data/kssr/sebutTulisWaktuDraft.mjs";
-import {spokenChoicePlan} from "../src/lib/spokenChoicePlan.mjs";
+import {spokenChoicePlan,spokenChoiceMaster,spokenChoiceMasterOption} from "../src/lib/spokenChoicePlan.mjs";
 const KW=KENALI_WAKTU_DRAFT;
 const cases=[
  ["kenali-waktu",KW.story.sukuJourney.clips,KW.questions,[]],
@@ -22,6 +22,16 @@ for(const [slug,clips,questions,steps] of cases)test(slug+" only emphasizes the 
   assert.deepEqual(p.map(x=>x.option),[null,...options.map((_,i)=>i)]);
   assert.deepEqual(p.map(x=>x.key),group.parts.map(t=>t.slot));
   assert.deepEqual(p.map(x=>x.url),group.verified_slices.parts.map(t=>t.url));
+  const take=spokenChoiceMaster(p,options);
+  assert.equal(take?.url,group.url, k+" must play the continuous master");
+  assert.equal(spokenChoiceMasterOption(take,0,true),null,k);
+  assert.equal(spokenChoiceMaster(p,[...options].reverse()),null,k+" order verified");
+  assert.equal(spokenChoiceMaster(p.map((s,i)=>i?s:{...s,url:"different.wav"}),options),null,k+" original fallback");
+  for(const [i,[start,end]] of take.windows.entries()){
+   assert.equal(spokenChoiceMasterOption(take,(start+end)/2,true),i);
+   assert.equal(spokenChoiceMasterOption(take,(start+end)/2,false),null);
+  }
+  assert.equal(spokenChoiceMasterOption(take,take.windows.at(-1)[1],true),null);
   assert.ok(p.every(x=>!Object.hasOwn(x,"correct_index")));
  }
 });
