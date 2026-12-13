@@ -8,9 +8,11 @@ import officialTaxonomy from "@/data/officialCurriculumTaxonomy.json";
 import { buildKssrLesson, KSSR_MATEMATIK_TAHUN_1_LESSONS } from "@/data/kssr/matematikTahun1";
 import bentukDrafts from "@/data/kssr/draf-studio-bab7.json";
 import bentukVisuals from "@/data/kssr/draf-visual-bab7.json";
-import { buildStudioDraftSpec, getDraftMissionExact } from "@/data/kssr/draftStudioAdapter.mjs";
+import { getDraftMissionExact } from "@/data/kssr/draftStudioAdapter.mjs";
+import { buildBentukStudioSpec } from "@/data/kssr/bentukStudioSpec.mjs";
+import bentukLedaClips from "@/data/kssr/bentukLedaClips.json";
 
-const BENTUK_DRAFTS=bentukDrafts.map(draft=>{const visual=bentukVisuals[draft.id];const augmented={...draft,...Object.fromEntries(["teroka","cuba","ingat","core","bonus"].map(key=>[key,draft[key].map((entry,i)=>({...entry,visual:visual[key][i]}))]))};return buildKssrLesson(buildStudioDraftSpec(augmented,{topicNumber:7,topic:"Bentuk",skTitle:"Bentuk 2D dan 3D",diagrams:"bentuk-v1"}));});
+const BENTUK_DRAFTS=bentukDrafts.map(draft=>buildKssrLesson(buildBentukStudioSpec(draft,bentukVisuals[draft.id],bentukLedaClips[draft.id])));
 import { resolveWidgetType } from "./lessonShellBuilder";
 
 export const KSSR_MATH_YEARS = [
