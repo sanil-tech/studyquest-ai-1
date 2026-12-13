@@ -1576,5 +1576,53 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7d106e3fa764d678cb8d9a71a72abbe4_speech_f80600f0.audio",
     "voice": "Leda",
     "model": "gemini_2_5_flash_tts"
+  },
+  "Sentuh paket B untuk timbang.": {
+    "text": "Sentuh paket B untuk timbang.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/836d89d3a630b5b15e44ddd7e52c7bc6_speech_3c6ef232.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Pilih paket yang lebih ringan.": {
+    "text": "Pilih paket yang lebih ringan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/af33ddacece79fee2d2a92f69db1c852_speech_bc330ef6.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Paket A.": {
+    "text": "Paket A.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0381c5f013836f8256a460481988c9b1_speech_7aad246f.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Paket B.": {
+    "text": "Paket B.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5bffd5bb09ecf183a497e73f08bfff4b_speech_b1206789.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Banding bilangan kiub yang sama jisim.": {
+    "text": "Banding bilangan kiub yang sama jisim.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/020850a958957d9f4db76c69a6377ce9_speech_fc9f8f7d.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Paket B seimbang dengan dua kiub. Dua kurang daripada empat. Tekan Pergi ke Ingat.": {
+    "text": "Paket B seimbang dengan dua kiub. Dua kurang daripada empat. Tekan Pergi ke Ingat.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0e42e5b950d35ee9f4291d0f9d74c0fd_speech_29c457ea.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Apabila kedua-dua piring sama tinggi. Tekan Kad seterusnya.": {
+    "text": "Apabila kedua-dua piring sama tinggi. Tekan Kad seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d3deab463475163f47e493f5d0de07cc_speech_73a37811.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Bilakah kamu berhenti menambah kiub? Sentuh kad untuk semak.": {
+    "text": "Bilakah kamu berhenti menambah kiub? Sentuh kad untuk semak.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/31c3c562e3439467d15d6afe58310649_speech_f6970a54.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
   }
 }
