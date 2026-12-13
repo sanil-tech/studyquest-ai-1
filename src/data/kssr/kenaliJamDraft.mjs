@@ -12,8 +12,8 @@ export const JAM_EXPLORE=[
  {title:"Tiga suku jam",copy:"Dari nombor 12 hingga nombor 9 mengikut arah jam, jarum minit melalui tiga bahagian. Itu tiga suku jam.",view:{quarters:3},prompt:"Pergi ke Cuba"}
 ];
 export const JAM_TASKS=[
- {prompt:"Sentuh jarum jam.",hand:"short",feedback:"Betul! Jarum pendek ialah jarum jam.",retry:"Cari jarum yang lebih pendek."},
- {prompt:"Sentuh jarum minit.",hand:"long",feedback:"Betul! Jarum panjang ialah jarum minit.",retry:"Cari jarum yang lebih panjang."},
+ {prompt:"Pilih jarum jam.",hand:"short",feedback:"Betul! Jarum pendek ialah jarum jam.",retry:"Cari jarum yang lebih pendek."},
+ {prompt:"Pilih jarum minit.",hand:"long",feedback:"Betul! Jarum panjang ialah jarum minit.",retry:"Cari jarum yang lebih panjang."},
  {prompt:"Mari buat setengah jam. Gerakkan jarum minit dari nombor 12 hingga separuh muka jam.",quarters:2,guide:true,feedback:"Betul! Dua bahagian daripada empat ialah setengah jam.",retry:"Setengah jam meliputi dua bahagian sama besar."},
  {prompt:"Giliran kamu. Gerakkan jarum minit satu suku jam.",quarters:1,feedback:"Betul! Jarum melalui satu bahagian daripada empat.",retry:"Untuk suku jam, jarum melalui satu bahagian sahaja."},
  {prompt:"Sekarang, gerakkan jarum minit tiga suku jam.",quarters:3,feedback:"Betul! Jarum melalui tiga bahagian daripada empat.",retry:"Untuk tiga suku jam, gerakkan jarum melalui tiga bahagian."},
@@ -45,7 +45,7 @@ export const JAM_AUDIO_SCRIPTS=Object.freeze({
  ...Object.fromEntries(JAM_TASKS.flatMap((s,i)=>[["cuba-"+i,s.prompt],["cuba-betul-"+i,s.feedback],["cuba-cuba-"+i,s.retry]])),
  ...Object.fromEntries(JAM_CARDS.flatMap((s,i)=>[["ingat-teka-"+i,s.front+" Sentuh kad untuk semak."],["ingat-"+i,s.term+". "+s.definition]])),
  ...Object.fromEntries(JAM_QUESTIONS.flatMap((s,i)=>[["soalan-"+i,s.stem],["betul-"+i,"Betul! "+s.explanation]])),
- retry:"Cuba lagi. Lihat muka jam dan dengar soalan.",
+ retry:"Lihat muka jam. Cuba sekali lagi.",
  closing:JAM_CLOSING,"bonus-intro":JAM_BONUS_INTRO,"bonus-done":"Syabas! Kamu sudah selesaikan soalan bonus."
 });
 export const JAM_CLIPS={}; // Fill with approved Suku clips before release.

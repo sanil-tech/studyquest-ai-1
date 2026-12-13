@@ -1,0 +1,39 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {JAM_MISSION,JAM_TASKS,JAM_CARDS,JAM_EXPLORE,JAM_QUESTIONS,JAM_AUDIO_SCRIPTS,KENALI_JAM_DRAFT} from "../src/data/kssr/kenaliJamDraft.mjs";
+import {CLOCK_NUMBERS,clockMovement,clockTaskResult} from "../src/lib/kenaliJamClock.mjs";
+import {isReviewedStudioLesson,splitReviewedQuiz} from "../src/lib/reviewedStudioJourney.mjs";
+test("Studio uses the same Jejak Suku shape and five core + five bonus for Kenali Jam dan Masa",()=>{
+ const source=readFileSync("src/data/kssr/matematikTahun1.js","utf8");
+ assert.match(source,/buildKssrLesson\(KENALI_JAM_DRAFT\)/);
+ const c=KENALI_JAM_DRAFT;
+ const part=(block_type,content)=>({block_type,content});
+ assert.equal(isReviewedStudioLesson({blocks:[part("STORY_HOOK",{suku_journey:c.story.sukuJourney}),
+  part("INTERACTIVE_PRACTICE",c.practice),part("KNOWLEDGE_CHECK",{questions:c.questions}),part("KEY_TAKEAWAY",c.takeaway)]}),true);
+ assert.equal(c.story.sukuJourney.kind,JAM_MISSION);
+ const {core,bonus}=splitReviewedQuiz(JAM_QUESTIONS);
+ assert.equal(core.length,5);assert.equal(bonus.length,5);
+ assert.ok(JAM_QUESTIONS.every(q=>!(/pukul|bulan|minggu|Jumaat/i.test(q.stem))&&q.options[q.correct_index]));
+ assert.deepEqual(core.map(x=>x.question.options[x.question.correct_index]),["Jarum pendek","Jarum panjang","Setengah jam","Suku jam","Tiga suku jam"]);
+});
+test("Jarum minit bergerak ikut arah jam: satu, dua atau tiga daripada empat sektor",()=>{
+ assert.equal(CLOCK_NUMBERS.length,12);
+ assert.deepEqual([0,1,2,3,4].map(n=>[clockMovement(n).angle,clockMovement(n).sections.length]),[[0,0],[90,1],[180,2],[270,3],[360,4]]);
+ for(const i of [1,2,3,4])assert.ok(clockMovement(i).sections.at(-1).includes("A 77 77 0 0 1"));
+ assert.throws(()=>clockMovement(-1));assert.throws(()=>clockMovement(5));
+ assert.deepEqual(JAM_EXPLORE.map(s=>s.view.quarters??null),[null,2,1,3]);
+});
+test("Cuba saiz jarum dan tempoh menolak cubaan salah; arahan audio siap untuk semakan",()=>{
+ assert.deepEqual(JAM_TASKS.map(x=>x.hand??x.quarters),["short","long",2,1,3]);
+ for(const x of JAM_TASKS){
+  const expected=x.hand??x.quarters;
+  assert.equal(clockTaskResult(x,expected),true);
+  assert.equal(clockTaskResult(x,x.hand==="short"?"long":x.hand?"short":4),false);
+ }
+ assert.equal(JAM_CARDS.length,4);
+ for(const k of ["opening","teroka-0","cuba-4","cuba-cuba-4","cuba-betul-4","ingat-teka-3","ingat-3","soalan-9","betul-9","closing"])
+  assert.ok(JAM_AUDIO_SCRIPTS[k]);
+ assert.equal(Object.keys(JAM_AUDIO_SCRIPTS).length,51);
+ assert.equal(Object.keys(KENALI_JAM_DRAFT.story.sukuJourney.clips).length,0);
+});

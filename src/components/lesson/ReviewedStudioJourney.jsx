@@ -120,7 +120,7 @@ export default function ReviewedStudioJourney({lesson,onFinish,rewardActions,onM
  return <WangVoice.Provider value={{enabled:voice,mission:"studio",clips:{}}}>
   <section className="mx-auto max-w-2xl space-y-4" aria-label="Pengembaraan Suku">
   <header className="flex flex-wrap items-center justify-center gap-3"><h2 className={title}>{lesson.meta?.title||"Kenali Waktu"}</h2>
-   <button type="button" aria-pressed={voice} className={WANG_BUTTON} onClick={()=>setVoice(x=>!x)}>Suara Suku: {voice?"Hidup":"Mati"}</button></header>
+   {jam&&!Object.keys(media.clips||{}).length?<small className="rounded-lg bg-amber-50 px-2 py-1 text-amber-950">Draf · audio Suku belum dijana</small>:<button type="button" aria-pressed={voice} className={WANG_BUTTON} onClick={()=>setVoice(x=>!x)}>Suara Suku: {voice?"Hidup":"Mati"}</button>}</header>
   {page==="core"&&<StudyQuestPreviewTrail stage={phase} furthest={trail.furthest} done={trail.done} onSelect={select}/>}
   <article className={card}>
   {cueKey&&<WangNarration key={cueKey} slot={clip} clipUrl={narrationUrl} playbackRate={kwNarrationRate(clip)} onStatus={narrationStatus} waitForArt={clip==="closing"||clip==="cerita-gambar"}/>}
@@ -195,7 +195,7 @@ export default function ReviewedStudioJourney({lesson,onFinish,rewardActions,onM
    q?<><h3 className={title}>{page==="bonus"?"Bonus":"Pengukuhan"} · Soalan {qIndex+1} / {entries.length}</h3>
      <p className="font-bold">{q.stem}</p>{jam&&q.clock_view?<JamClock {...q.clock_view}/>:qScene>=0?<KenaliWaktuScene index={qScene}/>:q.custom_image_url&&<img className="mx-auto w-full max-w-xs rounded-xl" src={q.custom_image_url} alt="Rajah berdasarkan petunjuk dalam soalan"/>}
      <div className="grid gap-2 sm:grid-cols-2" role="group" aria-label="Pilihan jawapan" data-suku-actions={!right?cue:undefined}>{q.options.map((v,i)=><button className={WANG_BUTTON+" w-full"} key={v} aria-pressed={answer===i} disabled={right} onClick={()=>choose(i)}>{v}</button>)}</div>
-     <p role="status" className="min-h-8">{answer===null?"Sentuh satu jawapan.":right?"Betul! "+q.explanation:jam?"Cuba lagi. Lihat muka jam dan dengar soalan.":"Cuba lagi. Lihat gambar atau baca petunjuk dalam soalan. Kamu boleh cuba lagi."}</p>
+     <p role="status" className="min-h-8">{answer===null?"Sentuh satu jawapan.":right?"Betul! "+q.explanation:jam?"Lihat muka jam. Cuba sekali lagi.":"Cuba lagi. Lihat gambar atau baca petunjuk dalam soalan. Kamu boleh cuba lagi."}</p>
      {error&&<p role="alert">{error}</p>}<button className={WANG_PRIMARY} disabled={!right||saving} data-suku-next={right&&!saving?cue:undefined} onClick={nextQuestion}>{saving?"Sedang menyimpan…":qIndex<last?"Soalan seterusnya":page==="bonus"?"Selesai Bonus":"Selesai"}</button></>:null}
   </article>
   </section></WangVoice.Provider>;

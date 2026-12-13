@@ -32,7 +32,14 @@ export function JamClock({hands,quarters=0,labels=false,alt}){
  </div>;
 }
 export function JamStoryFrame({ending=false}){
- return <figure data-story-panel className="mx-auto flex w-full max-w-xl flex-wrap items-center justify-center gap-3 overflow-hidden rounded-2xl border border-amber-200 bg-gradient-to-b from-amber-50 to-orange-100 px-3 py-4">
+ return <figure data-story-panel className="relative isolate mx-auto flex w-full max-w-xl flex-wrap items-center justify-center gap-3 overflow-hidden rounded-2xl border border-amber-200 bg-amber-50 px-3 py-4">
+  <svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 h-full w-full">
+   <path d="M0 0h400v170H0z" fill="#f6d7aa"/>
+   <path d="M0 32 54 0h292l54 32v17H0z" fill="#7b492e"/>
+   <path d="M16 49h18v80H16zM366 49h18v80h-18z" fill="#9f613e"/>
+   <path d="M0 115h400v55H0z" fill="#c98e58"/>
+   <path d="M0 140h400M0 158h400" stroke="#aa714a" strokeWidth="2"/>
+  </svg>
   <img src={suku} width="100" height="100" alt="Suku Penyu" className="h-24 w-24 shrink-0 rounded-full border-4 border-white object-cover shadow-sm sm:h-28 sm:w-28"/>
   <div className="w-36 sm:w-44"><JamClock {...(ending?{quarters:3}:{hands:"both"})}/></div>
   <figcaption className="w-full text-sm font-bold text-emerald-950">{ending?"Suku sudah boleh menggerakkan jarum minit.":"Jam mainan Suku di pondok"}</figcaption>
