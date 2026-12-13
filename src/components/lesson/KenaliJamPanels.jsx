@@ -1,3 +1,4 @@
+import {clockReadingAngles,readingDescription} from "@/data/kssr/sebutTulisWaktuDraft.mjs";
 import SpokenChoiceButtons from "./SpokenChoiceButtons";
 import {spokenChoicePlan} from "@/lib/spokenChoicePlan.mjs";
 import React,{useCallback,useContext,useEffect,useId,useRef,useState} from "react";
@@ -9,7 +10,9 @@ import {WANG_BUTTON,WANG_PRIMARY} from "@/components/wang/wangButtons.mjs";
 import useKenaliWaktuCue from "./useKenaliWaktuCue";
 import "./kenaliJamVisualCue.css";
 
-export function JamClock({hands,quarters=0,labels=false,alt,focus,animateCue=true,minuteStep,onMinuteStep,onQuarterChange,sweepAngle}){
+export function JamClock({hands,quarters=0,labels=false,alt,focus,animateCue=true,minuteStep,onMinuteStep,onQuarterChange,sweepAngle,reading}){
+ hands=reading?"both":hands;
+ const readingAngles=reading?clockReadingAngles(reading):null;
  const {angle,sections}=clockMovement(quarters);
  const sweeping=typeof sweepAngle==="number";
  const trail=sweeping?clockSweepPath(sweepAngle):null;
@@ -46,7 +49,7 @@ export function JamClock({hands,quarters=0,labels=false,alt,focus,animateCue=tru
    onQuarterChange(Math.min(3,Math.max(0,value)));
   }
  }:{};
- const desc=alt||(minuteDemo?(minuteStep?"Jarum minit bergerak satu tanda kecil dari nombor 12.":"Jarum minit menunjuk nombor 12."):hands?"Muka jam bernombor 1 hingga 12 dengan satu jarum pendek dan satu jarum panjang.":
+ const desc=alt||(reading&&readingDescription(reading))||(minuteDemo?(minuteStep?"Jarum minit bergerak satu tanda kecil dari nombor 12.":"Jarum minit menunjuk nombor 12."):hands?"Muka jam bernombor 1 hingga 12 dengan satu jarum pendek dan satu jarum panjang.":
   "Jarum minit bermula di nombor 12. "+sections.length+" daripada empat bahagian muka jam berwarna.");
  return <div className="mx-auto w-full max-w-[15rem]" data-jam-clock={hands?"dua-jarum":quarters}>
   <svg {...interaction} viewBox="0 0 200 200" role={interactive?"slider":"img"} aria-label={interactive?"Gerakkan jarum panjang":desc}
@@ -75,11 +78,11 @@ export function JamClock({hands,quarters=0,labels=false,alt,focus,animateCue=tru
     const t=i*Math.PI/6;return <text key={n} x={100+Math.sin(t)*84} y={101-Math.cos(t)*84} dominantBaseline="middle" textAnchor="middle" fontSize={[12,3,6,9].includes(n)?"14.5":"12.5"} fontWeight="800" fill="#173c35">{n}</text>;
    })}
    </g>
-   {hands&&<g data-clock-object="short" transform="rotate(120 100 100)" stroke="#a43a21" strokeWidth="9" strokeLinecap="round">
+   {hands&&<g data-clock-object="short" transform={"rotate("+(readingAngles?.short??120)+" 100 100)"} stroke="#a43a21" strokeWidth="9" strokeLinecap="round">
     {focus==="short"&&<line data-visual-cue-halo aria-hidden="true" x1="100" y1="101" x2="100" y2="68" stroke="#f8be66" strokeWidth="17"/>}
     <line x1="100" y1="101" x2="100" y2="68"/>
    </g>}
-   <g data-clock-object="long" className={"origin-center "+(dragging||sweeping?"":"motion-safe:transition-transform motion-safe:duration-500")} style={{transform:"rotate("+(minuteDemo?minuteStep*6:hands?300:sweepAngle??angle)+"deg)",transformBox:"view-box"}}>
+   <g data-clock-object="long" className={"origin-center "+(dragging||sweeping?"":"motion-safe:transition-transform motion-safe:duration-500")} style={{transform:"rotate("+(minuteDemo?minuteStep*6:hands?(readingAngles?.long??300):sweepAngle??angle)+"deg)",transformBox:"view-box"}}>
     {focus==="long"&&<path data-visual-cue-halo aria-hidden="true" d="M100 104V41 M94 47L100 40L106 47" fill="none" stroke="#67dace" strokeWidth="13" strokeLinecap="round" strokeLinejoin="round"/>}
     <path d="M100 104V41 M94 47L100 40L106 47" fill="none" stroke="#145c69" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round"/>
    </g>
@@ -90,7 +93,7 @@ export function JamClock({hands,quarters=0,labels=false,alt,focus,animateCue=tru
   {labels&&hands&&<p className="flex flex-wrap justify-center gap-2 text-sm font-bold"><span data-clock-label="short" data-active={focus==="short"||undefined} className="inline-flex items-center gap-1.5 rounded-full border border-orange-200 bg-orange-50 px-2.5 py-1 text-orange-950"><i aria-hidden="true" className="h-[4px] w-3 rounded-full bg-[#a43a21]"/> Pendek: jarum jam</span><span data-clock-label="long" data-active={focus==="long"||undefined} className="inline-flex items-center gap-1.5 rounded-full border border-cyan-200 bg-cyan-50 px-2.5 py-1 text-cyan-950"><i aria-hidden="true" className="h-[3px] w-5 rounded-full bg-[#145c69]"/> Panjang: jarum minit</span></p>}
  </div>;
 }
-export function JamStoryFrame({ending=false,art=JAM_STORY_ART,onArtReady}){
+export function JamStoryFrame({ending=false,art=JAM_STORY_ART,onArtReady,reading,caption}){
  const scene=ending?art.ending:art.opening;
  return <figure className="mx-auto w-full max-w-2xl overflow-hidden rounded-2xl border border-amber-200 bg-amber-50 shadow-sm">
   <div className="relative isolate aspect-[2/1]">
@@ -98,10 +101,10 @@ export function JamStoryFrame({ending=false,art=JAM_STORY_ART,onArtReady}){
     className="block h-full w-full object-contain"/>
    <div className="pointer-events-none absolute bottom-[14%] left-[54%] w-[29%]" data-jam-story-prop>
     <div aria-hidden="true" className="absolute -bottom-[3%] left-[7%] right-[7%] h-[10%] rounded-full bg-amber-950/50 blur-[3px]"/>
-    <div className="relative drop-shadow-md"><JamClock {...(ending?{quarters:3}:{hands:"both"})}/></div>
+    <div className="relative drop-shadow-md"><JamClock {...(ending?{quarters:3}:{hands:"both"})} reading={reading}/></div>
    </div>
   </div>
-  <figcaption className="border-t border-amber-200 px-3 py-2 text-sm font-bold text-emerald-950">{ending?"Syabas! Kamu berjaya menggerakkan jarum minit.":"Suku menunjukkan jam mainannya di pondok."}</figcaption>
+  <figcaption className="border-t border-amber-200 px-3 py-2 text-sm font-bold text-emerald-950">{caption||(ending?"Syabas! Kamu berjaya menggerakkan jarum minit.":"Suku menunjukkan jam mainannya di pondok.")}</figcaption>
  </figure>;
 }
 export function JamExplore({index,onBack,onNext,clips={}}){

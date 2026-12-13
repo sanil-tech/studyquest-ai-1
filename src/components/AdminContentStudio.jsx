@@ -869,6 +869,7 @@ export default function AdminContentStudio() {
 
       const sukuStudio = activeLesson.blocks?.find(b => b.block_type === "STORY_HOOK")?.content?.suku_journey;
       const isJamStudio=sukuStudio?.kind===JAM_MISSION;
+      if (sukuStudio?.kind==="sebut-dan-tulis-waktu") throw new Error("Draf Sebut dan Tulis Waktu belum boleh diterbitkan. Uji audio dan paparan murid dahulu.");
       const useSukuStudio = sukuStudio?.format === "studio-suku-v1" &&
         yearLevel === "Tahun 1" && subjectName === "Matematik" && topicName === "Masa dan Waktu" &&
         (isJamStudio ? subtopicName==="Kenali Jam dan Masa"&&spCode==="5.2.2"&&sukuStudio.completionMode===KENALI_JAM_COMPLETION:
