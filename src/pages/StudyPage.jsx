@@ -6,7 +6,7 @@ import { useParams, useSearchParams, useLocation, Link } from "react-router-dom"
 import { numberLiveCatalog } from "@/lib/numberLiveCatalog.mjs";
 import { NUMBER_PRODUCTION_TOPIC, reviewedNumberMissionForLesson } from "../../base44/shared/reviewedNumberRelease.mjs";
 import NumberAdventureTrail, { AdventureIslandPicker } from "@/components/student/NumberAdventureTrail";
-import { isFirstIsland } from "@/lib/adventureIslandMaps.mjs";
+import { adventureChapterKey,isFirstIsland,timeIslandCatalog,TIME_ISLAND_TOPIC } from "@/lib/adventureIslandMaps.mjs";
 import { matchingMissionMapChapter, missionMapPath } from "@/lib/missionMapNavigation.mjs";
 import { getStudentEducationLevel } from "@/lib/childUtils";
 import { schoolGrade, mathTopicForGrade, openedStudentSubject, studentSubjectCatalog } from "@/lib/studentSubjectCatalog.mjs";
@@ -272,7 +272,26 @@ export default function StudyPage() {
     };
     void go();return ()=>{active=false;};
   },[childToken,studentId,addSubVersions]);
+  const timeVersions=useMemo(()=>timeIslandCatalog(publishedLessonsByTopic[TIME_ISLAND_TOPIC]).filter(({stop})=>stop<=2)
+    .map(({lesson,stop})=>[lesson.published_version_id,stop===1?"completeKenaliWaktuPractice":"completeKenaliJamPractice"]),[publishedLessonsByTopic]);
+  const [timeStatus,setTimeStatus]=useState(null);
+  useEffect(()=>{
+    if(!childToken||!timeVersions.length)return;
+    let active=true;
+    void Promise.all(timeVersions.map(async ([version,endpoint])=>{
+      try {
+        const {data}=await base44.functions.invoke(endpoint,{mode:"read",child_session_token:childToken,lesson_version_id:version});
+        return [version,data?.success?data.lesson_status:"unknown"];
+      } catch { return [version,"unknown"]; }
+    })).then(rows=>{if(active)setTimeStatus({studentId,token:childToken,values:Object.fromEntries(rows)});});
+    return ()=>{active=false;};
+  },[childToken,studentId,timeVersions]);
   const statusForLesson = (lesson) => {
+    if(lesson?.topic_id===TIME_ISLAND_TOPIC){
+      if(!childToken)return "unknown";
+      if(timeStatus?.studentId!==studentId||timeStatus?.token!==childToken)return "loading";
+      return timeStatus.values[lesson.published_version_id]||"unknown";
+    }
     if (!lesson) return null;
     if(lesson.topic_id===ADD_SUB_TOPIC){
       if(!childToken)return "unknown";
@@ -467,7 +486,8 @@ export default function StudyPage() {
   // =====================================================================
   const worldConfig = getWorldConfig(selectedSubject);
   const adventureChapters = filteredTopics.filter(({ id }) =>
-    (id === NUMBER_PRODUCTION_TOPIC || id === ADD_SUB_TOPIC) && (publishedLessonsByTopic[id]?.length ?? 0) > 0
+    id===TIME_ISLAND_TOPIC ? timeIslandCatalog(publishedLessonsByTopic[id]).length>0 :
+    isFirstIsland(id) && (publishedLessonsByTopic[id]?.length ?? 0) > 0
   );
   const grade = schoolGrade(studentLevel);
   const showPecahanChapter = selectedSubject.key === "math" && grade?.stage === "primary" && grade.number === 1;
@@ -480,16 +500,16 @@ export default function StudyPage() {
     const islandTopic=adventureChapters.find(({id})=>id===mapChapter);
     if (islandTopic) return <section ref={returnMarker} tabIndex={-1} data-map-chapter="current"
       className="pb-8 scroll-mt-20 rounded-xl focus-visible:outline focus-visible:outline-emerald-700">
-      <NumberAdventureTrail chapter={islandTopic.id===ADD_SUB_TOPIC?"add-sub":"number"}
+      <NumberAdventureTrail chapter={adventureChapterKey(islandTopic.id)}
         lessons={publishedLessonsByTopic[islandTopic.id]} subjectId={selectedSubject.id}
         topicId={islandTopic.id} statusForLesson={statusForLesson} />
     </section>;
 
     const links={fraction:"/study/pecahan"};
-    for (const {id} of adventureChapters) links[id===ADD_SUB_TOPIC?"add-sub":"number"]=missionMapPath(selectedSubject.id,id);
+    for (const {id} of adventureChapters) links[adventureChapterKey(id)]=missionMapPath(selectedSubject.id,id);
     if (showWangChapter) links.money="/study/wang";
     // Keep any separately published topic reachable without repeating the main chapter maps.
-    const extra=filteredTopics.filter(({id})=>!isFirstIsland(id)&&id!==wangTopicId&&(publishedLessonsByTopic[id]?.length??0)>0);
+    const extra=filteredTopics.filter(({id})=>!isFirstIsland(id)&&!(id===TIME_ISLAND_TOPIC&&links.time)&&id!==wangTopicId&&(publishedLessonsByTopic[id]?.length??0)>0);
     return <div className="max-w-5xl mx-auto space-y-3 pb-8">
       <Link to="/study" className="inline-flex min-h-11 items-center gap-2 font-bold text-[#245541]">
         <ArrowLeft size={18} aria-hidden="true"/> Peta Dunia

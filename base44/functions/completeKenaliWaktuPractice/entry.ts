@@ -8,7 +8,7 @@ Deno.serve(async req=>{
   const raw=await req.text();
   if(raw.length>1800)return reply({success:false},413);
   const input=JSON.parse(raw);
-  if(!input||!["complete","bonus"].includes(input.mode))return reply({success:false},400);
+  if(!input||!["complete","bonus","read"].includes(input.mode))return reply({success:false},400);
   const token=input.child_session_token;
   if(typeof token!=="string"||!token||token.length>1024)return reply({success:false,error:"Sahkan sesi murid."},401);
   if((Deno.env.get("CHILD_SESSION_SECRET")?.trim().length??0)<32)return reply({success:false,error:"Sesi murid belum tersedia."},503);

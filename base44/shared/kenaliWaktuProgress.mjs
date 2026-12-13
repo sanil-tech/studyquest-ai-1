@@ -27,7 +27,7 @@ export function kenaliJamProgressOperation(db,studentId,input){
 async function verifiedTimeProgressOperation(db,studentId,input,scope){
  const {sp:SP,title:TITLE}=SCOPE[scope];
  const {mode,lesson_version_id:versionId,answers}=input;
- if(!["complete","bonus"].includes(mode)||typeof versionId!=="string"||!/^[a-z0-9_-]{1,80}$/i.test(versionId))return failure(400,"Permintaan misi tidak sah.");
+ if(!["complete","bonus","read"].includes(mode)||typeof versionId!=="string"||!/^[a-z0-9_-]{1,80}$/i.test(versionId))return failure(400,"Permintaan misi tidak sah.");
  const pupil=await db.User.get(studentId);
  if(pupil?.id!==studentId||pupil.is_child_account!==true||normalize(pupil.app_role)!=="student"||
     pupil.account_locked||["inactive","disabled","suspended"].includes(normalize(pupil.status))||
@@ -45,12 +45,18 @@ async function verifiedTimeProgressOperation(db,studentId,input,scope){
     blocks.filter(b=>b.block_type==="KNOWLEDGE_CHECK").length!==1||
     blocks.find(b=>b.block_type==="STORY_HOOK")?.payload?.suku_journey?.completionMode!==scope)
    return failure(404,"Versi misi ini tidak tersedia.");
- if(!validKenaliWaktuAnswers(blocks.find(b=>b.block_type==="KNOWLEDGE_CHECK")?.payload?.questions,mode,answers))
-   return failure(422,"Jawab kelima-lima soalan dengan betul dahulu.");
-
  const lessonId=lesson.id;
  const load=()=>db.LessonProgress.filter({student_id:studentId,lesson_id:lessonId},undefined,2);
  const validRows=rows=>Array.isArray(rows)&&rows.length<=1&&rows.every(row=>row.id&&row.student_id===studentId&&row.lesson_id===lessonId);
+ if(mode==="read"){
+  const rows=await load();
+  if(!validRows(rows))return failure(409,"Rekod misi belum dapat disahkan.");
+  const current=rows[0]?.completion_status;
+  return success({lesson_status:["completed","in_progress"].includes(current)?current:"not_started"});
+ }
+ if(!validKenaliWaktuAnswers(blocks.find(b=>b.block_type==="KNOWLEDGE_CHECK")?.payload?.questions,mode,answers))
+   return failure(422,"Jawab kelima-lima soalan dengan betul dahulu.");
+
  if(mode==="bonus"){
   const rows=await load();
   if(!validRows(rows)||rows[0]?.completion_status!=="completed")return failure(409,"Selesaikan misi utama dahulu.");
