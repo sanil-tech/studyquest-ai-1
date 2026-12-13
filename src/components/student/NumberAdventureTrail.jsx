@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft, ArrowRight, Clock3, Compass, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, Clock3, Compass, Ruler, Sparkles } from "lucide-react";
+import SukatanStoryHero,{SUKATAN_STORY} from "@/components/lesson/SukatanStoryHero";
 import { islandMissionAction, islandMissionStops } from "@/lib/adventureIslandMaps.mjs";
 import { ISLAND_SECRETS } from "@/data/islandSecrets.mjs";
 import { ADD_SUB_STORY_MEDIA } from "@/data/kssr/tambahTolakCeritaMedia.mjs";
@@ -50,6 +51,7 @@ const TIME_ART = {
 };
 const CLOCK_MARK=<Clock3 size={20} aria-hidden="true"/>;
 const GROUPS = {
+  sukatan: [[2,"Jejak Panjang"],[4,"Jejak Jisim"],[7,"Jejak Isi Padu Cecair"]],
   time: [[2,"Jejak Waktu"],[5,"Pengembaraan Masa"]],
   number: [[5,"Jejak Nombor"],[10,"Jambatan Nombor"],[14,"Puncak Nombor"]],
   "add-sub": [[4,"Jejak Tambah"],[8,"Jejak Tolak"],[12,"Cabaran Suku"]],
@@ -62,6 +64,7 @@ const ISLANDS = [
   ["Pulau Pecahan","Pecahan",pulauMamutik,"½","fraction"],
   ["Pulau Wang","Wang",pulauSapi,"RM","money"],
   ["Pulau Masa dan Waktu","Masa dan Waktu",pulauSulug,CLOCK_MARK,"time"],
+  ["Pulau Sukatan","Panjang, Jisim dan Isi Padu Cecair","/pulau-sukatan.svg",<Ruler size={20} aria-hidden="true"/>,"sukatan"],
 ];
 const chapterInfo = chapter => ISLANDS.find(row=>row[4]===chapter)||ISLANDS[0];
 
@@ -98,9 +101,9 @@ export function AdventureIslandPicker({links}) {
             <strong>Teroka pulau <ArrowRight size={16} aria-hidden="true"/></strong>
           </div>
         </Link>
-        <button type="button" className="ai-secret-trigger" aria-haspopup="dialog" aria-label={`Rahsia ${ISLAND_SECRETS[key].name}`} onClick={event=>openSecret(key,event)}>
+        {ISLAND_SECRETS[key]&&<button type="button" className="ai-secret-trigger" aria-haspopup="dialog" aria-label={`Rahsia ${ISLAND_SECRETS[key].name}`} onClick={event=>openSecret(key,event)}>
           <Sparkles aria-hidden="true" size={15}/> Rahsia
-        </button>
+        </button>}
         </div>
       </li>)}
     </ul>
@@ -124,7 +127,7 @@ function MissionPicture({src}) {
 }
 
 export default function NumberAdventureTrail({lessons,subjectId,topicId,statusForLesson,chapter="number",mapTo,previewDestination}) {
-  const addSub=chapter==="add-sub", time=chapter==="time";
+  const addSub=chapter==="add-sub", time=chapter==="time", sukatan=chapter==="sukatan";
   const [island,title]=chapterInfo(chapter);
   const stops=islandMissionStops(lessons,chapter).map(s=>({...s,status:statusForLesson(s.lesson)}));
   const complete=stops.filter(s=>s.status==="completed").length;
@@ -132,12 +135,12 @@ export default function NumberAdventureTrail({lessons,subjectId,topicId,statusFo
   return <div className="ai-chapter" data-chapter={chapter}>
     <div className="ai-topbar">
       <Link to={mapTo||`/study/${subjectId}`}><ArrowLeft size={18} aria-hidden="true"/> Peta Pengembaraan</Link>
-      <span>Bab {time?5:addSub?2:1} · Tahun 1</span>
+      <span>Bab {sukatan?6:time?5:addSub?2:1} · Tahun 1</span>
     </div>
     <header className="ai-chapter-hero">
       <div><p><Compass size={17} aria-hidden="true"/>{island} · Matematik</p>
       <h1>{title}</h1>
-      <div>{time?"Ikut Suku kenal waktu dalam sehari dan teroka muka jam.":addSub?"Bantu Suku cari jumlah dan baki.":"Ikut Suku kenal nombor dari 0 hingga 100."}</div></div>
+      <div>{sukatan?"Mari ukur, timbang dan sukat bersama Suku.":time?"Ikut Suku kenal waktu dalam sehari dan teroka muka jam.":addSub?"Bantu Suku cari jumlah dan baki.":"Ikut Suku kenal nombor dari 0 hingga 100."}</div></div>
       <img src={sukuPortrait} alt="Suku Penyu" width="104" height="104" />
     </header>
     <section className="pm-missions ai-missions" aria-labelledby="ai-missions-title">
@@ -153,13 +156,13 @@ export default function NumberAdventureTrail({lessons,subjectId,topicId,statusFo
           <h3 id={`ai-jejak-${index}`} data-tone={TONES[index]}>{group}</h3>
           <ol className="pm-mission-grid" start={start+1}>
             {segment.map(({lesson,stop,name,mission,status})=>{
-              const [art,hint,mark] = time?[...TIME_ART[mission],CLOCK_MARK]:addSub
+              const [art,hint,mark] = sukatan?[null,SUKATAN_STORY[mission]?.opening,<Ruler size={18} aria-hidden="true"/>]:time?[...TIME_ART[mission],CLOCK_MARK]:addSub
                 ? [ADD_SUB_STORY_MEDIA[mission].opening,ADD_SUB_STORIES[mission].title,index===0?"+":index===1?"−":"+ −"]
                 : NUMBER_ART[stop-1];
               const action=islandMissionAction(subjectId,topicId,lesson.id,status,chapter);
               return <li key={lesson.id} value={stop} className="pm-mission-card" data-tone={TONES[(stop-1)%TONES.length]}>
                 <div className="pm-mission-art">
-                  <MissionPicture src={art}/>
+                  {sukatan?<div className="pointer-events-none" aria-hidden="true"><SukatanStoryHero kind={mission}/></div>:<MissionPicture src={art}/>}
                   <span className="pm-mission-index">Misi {stop}</span>
                   <span className="pm-mission-medallion" aria-hidden="true">{mark}</span>
                 </div>

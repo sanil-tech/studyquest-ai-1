@@ -40,7 +40,7 @@ Deno.serve(async req=>{
    status:"draft",review_status:"draft",curriculum_type:"KSSR_SEMAKAN",education_stage:"PRIMARY",year_level:"Tahun 1",
    sk_code:scope.sp.split(".").slice(0,2).join("."),sp_code:scope.sp,quality_score:98,preview_status:"NOT_VIEWED",created_by:user.id});
   if(!version?.id)return reply({success:false,error:"Versi draf belum disimpan."},503);
-  const phases=["INDUCTION","OBJECTIVE","CONCEPT","CONCEPT","PRACTICE","PBD_ASSESSMENT","REFLECTION","REFLECTION"];
+  const phases=["INDUCTION","CONCEPT","CONCEPT","WORKED_EXAMPLE","CONCEPT","PBD_ASSESSMENT","REFLECTION","REFLECTION"];
   for(const [i,b] of body.package.blocks.entries()){
    await db.LessonBlock.create({lesson_version_id:version.id,sp_code:scope.sp,block_type:b.block_type,
     title:b.title,order_number:i+1,payload:dataOf(b),pedagogical_phase:phases[i],cognitive_level:"understand",status:"draft"});

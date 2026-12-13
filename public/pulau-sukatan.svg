@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="529" viewBox="0 0 960 529">
+ <defs><linearGradient id="sea" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#c2f0e7"/><stop offset="1" stop-color="#249cb7"/></linearGradient></defs>
+ <rect width="960" height="529" fill="url(#sea)"/>
+ <circle cx="747" cy="88" r="50" fill="#ffeab0"/>
+ <ellipse cx="475" cy="347" rx="352" ry="98" fill="#6addd4"/><ellipse cx="475" cy="329" rx="282" ry="105" fill="#f9d48e"/><ellipse cx="475" cy="305" rx="262" ry="95" fill="#489462"/>
+ <path d="M257 305c90-105 256-119 375-39-96-45-212-29-301 44Z" fill="#65ab6a"/>
+ <path d="M615 311q-92-37-164 7t-99 51" fill="none" stroke="#edb979" stroke-width="16" stroke-linecap="round"/>
+ <path d="M398 299v-94h138v94z" fill="#f9d68f" stroke="#72432d" stroke-width="9"/><path d="M373 218l94-71 94 71z" fill="#b1633c" stroke="#72432d" stroke-width="9"/>
+ <path d="M457 297v-49h26v49" fill="#985d37"/><path d="M430 246h-13m100 0h-13" stroke="#326b72" stroke-width="12"/>
+ <path d="M283 300q12-59 3-96m356 111q-12-53 4-86" fill="none" stroke="#855a36" stroke-width="11" stroke-linecap="round"/>
+ <path d="M286 207q-49 4-61-25q40-10 61 25-9-48 17-65q26 41-17 65 34-42 68-26q-16 36-68 26zM646 232q-41-5-47-36q35-5 47 36 5-43 34-50q5 42-34 50 30-25 56-4-28 24-56 4z" fill="#197e56"/>
+ <path d="M211 433h143m316-24h130m-359 69h147M95 308h83" fill="none" stroke="#b7f4ea" stroke-width="5" opacity=".7" stroke-linecap="round"/>
+</svg>
