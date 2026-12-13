@@ -1,14 +1,16 @@
-import React,{useContext,useId,useRef,useState} from "react";
+import React,{useContext,useEffect,useId,useRef,useState} from "react";
 import {ArrowRight,RotateCcw} from "lucide-react";
 import {JAM_CARDS,JAM_DEMO_INTRO,JAM_EXPLORE,JAM_FACE_BEATS,JAM_STORY_ART,JAM_TASKS} from "@/data/kssr/kenaliJamDraft.mjs";
-import {clockMovement,clockQuarterAt,clockTaskResult,CLOCK_NUMBERS} from "@/lib/kenaliJamClock.mjs";
+import {clockMovement,clockQuarterAt,clockSweepPath,clockTaskResult,CLOCK_NUMBERS} from "@/lib/kenaliJamClock.mjs";
 import {WangNarration,WangVoice} from "@/components/wang/WangNarration";
 import {WANG_BUTTON,WANG_PRIMARY} from "@/components/wang/wangButtons.mjs";
 import useKenaliWaktuCue from "./useKenaliWaktuCue";
 import "./kenaliJamVisualCue.css";
 
-export function JamClock({hands,quarters=0,labels=false,alt,focus,animateCue=true,minuteStep,onMinuteStep,onQuarterChange}){
+export function JamClock({hands,quarters=0,labels=false,alt,focus,animateCue=true,minuteStep,onMinuteStep,onQuarterChange,sweepAngle}){
  const {angle,sections}=clockMovement(quarters);
+ const sweeping=typeof sweepAngle==="number";
+ const trail=sweeping?clockSweepPath(sweepAngle):null;
  const faceId=useId(),ringId=useId();
  const pointer=useRef(null);
  const [dragging,setDragging]=useState(false);
@@ -55,7 +57,8 @@ export function JamClock({hands,quarters=0,labels=false,alt,focus,animateCue=tru
    <circle cx="100" cy="99" r="96" fill={"url(#"+ringId+")"}/>
    <circle cx="100" cy="100" r="92" fill={"url(#"+faceId+")"} stroke="#a6c9b4" strokeWidth="1.5"/>
    {!hands&&!minuteDemo&&<g>
-    {sections.map(d=><path key={d} d={d} fill="#8bd8c7" stroke="#328976" strokeWidth="1.15"/>)}
+    {sweeping?(trail&&<path data-clock-sweep d={trail} fill="#8bd8c7" stroke="#328976" strokeWidth="1.15"/>):
+     sections.map(d=><path key={d} d={d} fill="#8bd8c7" stroke="#328976" strokeWidth="1.15"/>)}
     <path d="M100 24V176 M24 100H176" stroke="#42776a" strokeWidth="1.4" strokeDasharray="3 3"/>
     <path d="M100 100V26" stroke="#626a73" strokeWidth="2" strokeDasharray="4 4"/>
    </g>}
@@ -74,7 +77,7 @@ export function JamClock({hands,quarters=0,labels=false,alt,focus,animateCue=tru
     {focus==="short"&&<line data-visual-cue-halo aria-hidden="true" x1="100" y1="101" x2="100" y2="68" stroke="#f8be66" strokeWidth="17"/>}
     <line x1="100" y1="101" x2="100" y2="68"/>
    </g>}
-   <g data-clock-object="long" className={"origin-center "+(dragging?"":"motion-safe:transition-transform motion-safe:duration-500")} style={{transform:"rotate("+(minuteDemo?minuteStep*6:hands?300:angle)+"deg)",transformBox:"view-box"}}>
+   <g data-clock-object="long" className={"origin-center "+(dragging||sweeping?"":"motion-safe:transition-transform motion-safe:duration-500")} style={{transform:"rotate("+(minuteDemo?minuteStep*6:hands?300:sweepAngle??angle)+"deg)",transformBox:"view-box"}}>
     {focus==="long"&&<path data-visual-cue-halo aria-hidden="true" d="M100 104V41 M94 47L100 40L106 47" fill="none" stroke="#67dace" strokeWidth="13" strokeLinecap="round" strokeLinejoin="round"/>}
     <path d="M100 104V41 M94 47L100 40L106 47" fill="none" stroke="#145c69" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round"/>
    </g>
@@ -173,15 +176,46 @@ export function JamPractice({onNext,clips={}}){
   {result==="right"&&<button type="button" className={WANG_PRIMARY} data-suku-next={cue} onClick={next}>{index===JAM_TASKS.length-1?"Pergi ke Ingat":"Cuba seterusnya"}</button>}
  </>;
 }
+function JamRememberMovement({quarters}){
+ const [angle,setAngle]=useState(0);
+ const end=quarters*90;
+ useEffect(()=>{
+  const preference=window.matchMedia("(prefers-reduced-motion: reduce)");
+  let frame=0;
+  function play(){
+   window.cancelAnimationFrame(frame);
+   if(preference.matches){setAngle(end);return;}
+   setAngle(0);
+   const start=performance.now()+320;
+   const duration=quarters*480;
+   function tick(time){
+    const fraction=Math.min(1,Math.max(0,(time-start)/duration));
+    setAngle(fraction*end);
+    if(fraction<1)frame=window.requestAnimationFrame(tick);
+   }
+   frame=window.requestAnimationFrame(tick);
+  }
+  play();
+  preference.addEventListener("change",play);
+  return ()=>{window.cancelAnimationFrame(frame);preference.removeEventListener("change",play);};
+ },[end,quarters]);
+ return <JamClock quarters={quarters} sweepAngle={angle} alt={"Jarum panjang bergerak dari nombor 12 ke nombor "+(quarters*3)+". Bahagian yang dilalui berwarna."}/>;
+}
 export function JamMemory({index,shown,revealed,onReveal,onNext,cue}){
  const c=JAM_CARDS[index];
+ const [replay,setReplay]=useState(0);
+ const hasMovement=Number.isInteger(c.view.quarters);
  return <div data-jam-memory-layout className="mx-auto grid w-full max-w-sm min-w-0 grid-cols-1 justify-items-center gap-4">
   <h3 className="text-xl font-black text-emerald-950">Kad Ingat {index+1} daripada {JAM_CARDS.length}</h3>
   <button type="button" data-jam-memory aria-pressed={shown} data-suku-next={!revealed?cue:undefined}
    className={WANG_BUTTON+" w-full min-w-0 flex-col gap-3 rounded-2xl px-4 py-4 sm:px-5"} onClick={onReveal}>
-   <JamClock {...c.view} alt={c.view.hands?"Dua jarum pada muka jam.":undefined}/>
+   {hasMovement?<JamRememberMovement key={index+":"+replay} quarters={c.view.quarters}/>:<JamClock {...c.view} alt="Dua jarum pada muka jam."/>}
+   {hasMovement&&<span className="hidden text-sm motion-reduce:block">Mula di 12. Berhenti di {c.view.quarters*3}.</span>}
    {shown?<><span className="text-xl font-black" data-memory-answer>{c.term}</span><span className="text-base font-medium">{c.definition}</span></>:<><span className="text-lg font-extrabold">{c.front}</span><span className="text-sm font-semibold text-emerald-800">Sentuh kad untuk lihat jawapan</span></>}
   </button>
   {revealed&&<button type="button" className={WANG_PRIMARY+" w-full sm:w-auto"} data-jam-memory-next data-suku-next={cue} onClick={onNext}>{index===JAM_CARDS.length-1?"Pergi ke Pengukuhan":"Kad seterusnya"}</button>}
+  {hasMovement&&<button type="button" className={WANG_BUTTON+" motion-reduce:hidden"} onClick={()=>setReplay(n=>n+1)}>
+   <RotateCcw size={16} aria-hidden="true"/> Lihat gerakan semula
+  </button>}
  </div>;
 }

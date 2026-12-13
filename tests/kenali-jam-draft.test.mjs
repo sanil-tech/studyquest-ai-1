@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {JAM_MISSION,JAM_TASKS,JAM_CARDS,JAM_EXPLORE,JAM_FACE_BEATS,JAM_QUESTIONS,JAM_AUDIO_SCRIPTS,KENALI_JAM_DRAFT} from "../src/data/kssr/kenaliJamDraft.mjs";
-import {CLOCK_NUMBERS,clockMovement,clockQuarterAt,clockTaskResult} from "../src/lib/kenaliJamClock.mjs";
+import {CLOCK_NUMBERS,clockMovement,clockQuarterAt,clockSweepPath,clockTaskResult} from "../src/lib/kenaliJamClock.mjs";
 import {isReviewedStudioLesson,splitReviewedQuiz} from "../src/lib/reviewedStudioJourney.mjs";
 test("Studio uses the same Jejak Suku shape and five core + five bonus for Kenali Jam dan Masa",()=>{
  const source=readFileSync("src/data/kssr/matematikTahun1.js","utf8");
@@ -97,4 +97,15 @@ test("Kad Ingat: kad dan butang navigasi berada dalam satu lajur",()=>{
  const memory=panels.split("export function JamMemory")[1];
  assert.match(memory,/data-jam-memory-layout[^\n]*grid-cols-1/);
  assert.match(memory,/data-jam-memory[\s\S]+<\/button>[\s\S]+revealed&&<button[^\n]*data-jam-memory-next/);
+});
+
+test("Kad Ingat mengisi laluan jarum dari 12 mengikut arah jam, tanpa mendedahkan jawapan",()=>{
+ assert.equal(clockSweepPath(0),null);
+ assert.match(clockSweepPath(90),/0 0 1 177.000 100.000 Z$/);
+ assert.match(clockSweepPath(180),/0 0 1 100.000 177.000 Z$/);
+ assert.match(clockSweepPath(270),/0 1 1 23.000 100.000 Z$/);
+ const panels=readFileSync("src/components/lesson/KenaliJamPanels.jsx","utf8");
+ assert.match(panels,/prefers-reduced-motion: reduce/);
+ assert.match(panels,/onClick=\{\(\)=>setReplay/);
+ assert.match(panels,/key=\{index\+":"\+replay\}/);
 });
