@@ -1348,5 +1348,53 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1ff90d90e31022b460cd082d3d096290_speech_f9715a02.audio",
     "voice": "Leda",
     "model": "gemini_2_5_flash_tts"
+  },
+  "Betul! Kita guna penimbang dua piring untuk membandingkan jisim.": {
+    "text": "Betul! Kita guna penimbang dua piring untuk membandingkan jisim.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2e6f872eed1f146496779bbcb22b6068_speech_07f797dd.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Span lebih besar daripada batu. Objek mana lebih berat? Sentuh satu jawapan.": {
+    "text": "Span lebih besar daripada batu. Objek mana lebih berat? Sentuh satu jawapan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/082aa11b2b6e475e5c7613bdef2f41e0_speech_cc9d1386.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Span.": {
+    "text": "Span.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7615168a03948e4c941a9f95fd7cc0d1_speech_67be790d.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Batu.": {
+    "text": "Batu.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/af84909d6570dcab8a332dfa5bb02166_speech_ec35de38.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Jangan teka daripada saiz. Lihat piring yang lebih rendah.": {
+    "text": "Jangan teka daripada saiz. Lihat piring yang lebih rendah.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5f5dffe1a7e560ff6d67c894f3220d5e_speech_7bfb60e7.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Betul! Piring batu lebih rendah. Batu lebih berat walaupun lebih kecil.": {
+    "text": "Betul! Piring batu lebih rendah. Batu lebih berat walaupun lebih kecil.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2320664dc97cb4743f11c8de5ec6badd_speech_35a50c91.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Bandingkan dua kotak. Kotak biru bagaimana? Sentuh satu jawapan.": {
+    "text": "Bandingkan dua kotak. Kotak biru bagaimana? Sentuh satu jawapan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4869dc22ae647901a38ec53aef6ae50f_speech_c8ee297d.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Lebih ringan.": {
+    "text": "Lebih ringan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3ebe5dc7762794daa4c9c1fa6a8e0064_speech_e7507888.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
   }
 }
