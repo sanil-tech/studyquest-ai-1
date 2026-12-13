@@ -48,6 +48,7 @@ function normalizeBlockType(rawType?: string): string {
   return VALID_BLOCK_TYPES.has(bt) ? bt : "TEXT_MARKDOWN";
 }
 
+import {SUKATAN_SCOPE,STUDIO_VERIFIED_FORMAT,STUDIO_VERIFIED_COMPLETION} from "../../shared/studioVerifiedContracts.mjs";
 export default async function(req: Request): Promise<Response> {
   let step = "INITIALIZATION";
   try {
@@ -91,6 +92,12 @@ export default async function(req: Request): Promise<Response> {
     const db = base44.asServiceRole;
     const incomingBlocks = pkg.lesson?.blocks || pkg.blocks;
     const incomingStory = Array.isArray(incomingBlocks) && incomingBlocks.find((b: any) => b.block_type === "STORY_HOOK");
+    const incomingFormat=(incomingStory?.content||incomingStory?.payload)?.suku_journey?.format;
+    const declaredDisplay=String(topic||pkg.topic||"")+" — "+String(subtopic||"");
+    if(incomingFormat===STUDIO_VERIFIED_FORMAT||incomingFormat==="studio-suku-draft-v1"||
+      Object.values(SUKATAN_SCOPE).some(s=>s.displayName===declaredDisplay)) {
+      return Response.json({success:false,error:"Gunakan laluan semakan dan audio misi yang disahkan."},{status:422});
+    }
     const accessCopy = (incomingStory?.content || incomingStory?.payload)?.zero_access_revision === ZERO_ACCESS_REVIEW;
     if (accessCopy) {
       const original = await db.entities.Lesson.get("6b0f56ff80badfbfdf2a8fbf").catch(() => null);
@@ -175,7 +182,7 @@ export default async function(req: Request): Promise<Response> {
       const exactMatch = accessCopy ? existingLessons.find((l: any) => l.id === "6b0f56ff80badfbfdf2a8fbf") : existingLessons.find((l: any) => {
         const sameName = String(l.topic_name || "").toLowerCase() === targetDisplayName.toLowerCase();
         const sameSp = spCode && String(l.sp_code || "") === String(spCode);
-        return sameSp || sameName;
+        return l.source_textbook_version!==STUDIO_VERIFIED_COMPLETION && (sameSp || sameName);
       });
       if (exactMatch) {
         lessonId = exactMatch.id;
