@@ -1,7 +1,6 @@
-import React,{useContext,useState} from "react";
+import React,{useContext,useId,useState} from "react";
 import {ArrowRight,RotateCcw} from "lucide-react";
-import suku from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
-import {JAM_CARDS,JAM_DEMO_INTRO,JAM_EXPLORE,JAM_TASKS} from "@/data/kssr/kenaliJamDraft.mjs";
+import {JAM_CARDS,JAM_DEMO_INTRO,JAM_EXPLORE,JAM_STORY_ART,JAM_TASKS} from "@/data/kssr/kenaliJamDraft.mjs";
 import {clockMovement,clockTaskResult,CLOCK_NUMBERS} from "@/lib/kenaliJamClock.mjs";
 import {WangNarration,WangVoice} from "@/components/wang/WangNarration";
 import {WANG_BUTTON,WANG_PRIMARY} from "@/components/wang/wangButtons.mjs";
@@ -9,40 +8,53 @@ import useKenaliWaktuCue from "./useKenaliWaktuCue";
 
 export function JamClock({hands,quarters=0,labels=false,alt}){
  const {angle,sections}=clockMovement(quarters);
+ const faceId=useId(),ringId=useId();
  const desc=alt||(hands?"Muka jam bernombor 1 hingga 12 dengan satu jarum pendek dan satu jarum panjang.":
   "Jarum minit bermula di nombor 12. "+sections.length+" daripada empat bahagian muka jam berwarna.");
  return <div className="mx-auto w-full max-w-[15rem]" data-jam-clock={hands?"dua-jarum":quarters}>
   <svg viewBox="0 0 200 200" role="img" aria-label={desc} className="block w-full">
-   <circle cx="100" cy="100" r="95" fill="#fffdf5" stroke="#22584c" strokeWidth="4"/>
+   <defs>
+    <linearGradient id={ringId} x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stopColor="#448f78"/><stop offset="1" stopColor="#123c35"/></linearGradient>
+    <radialGradient id={faceId} r=".75"><stop stopColor="#ffffff"/><stop offset="1" stopColor="#f7f3e6"/></radialGradient>
+   </defs>
+   <circle cx="100" cy="101" r="98" fill="#153e35"/>
+   <circle cx="100" cy="99" r="96" fill={"url(#"+ringId+")"}/>
+   <circle cx="100" cy="100" r="92" fill={"url(#"+faceId+")"} stroke="#a6c9b4" strokeWidth="1.5"/>
    {!hands&&<g>
-    {sections.map(d=><path key={d} d={d} fill="#93dfd3"/>)}
-    <path d="M100 24V176 M24 100H176" stroke="#498475" strokeWidth="1.4" strokeDasharray="3 3"/>
+    {sections.map(d=><path key={d} d={d} fill="#8bd8c7" stroke="#328976" strokeWidth="1.15"/>)}
+    <path d="M100 24V176 M24 100H176" stroke="#42776a" strokeWidth="1.4" strokeDasharray="3 3"/>
     <path d="M100 100V26" stroke="#626a73" strokeWidth="2" strokeDasharray="4 4"/>
    </g>}
+   {Array.from({length:60},(_,i)=>{
+    const a=i*Math.PI/30, major=i%5===0, inner=major?69:72;
+    return <line key={i} x1={100+Math.sin(a)*inner} y1={100-Math.cos(a)*inner}
+     x2={100+Math.sin(a)*75} y2={100-Math.cos(a)*75} stroke={major?"#315d52":"#85a096"} strokeWidth={major?1.7:.75} aria-hidden="true"/>;
+   })}
    {CLOCK_NUMBERS.map((n,i)=>{
-    const t=i*Math.PI/6;return <text key={n} x={100+Math.sin(t)*84} y={101-Math.cos(t)*84} dominantBaseline="middle" textAnchor="middle" fontSize="13" fontWeight="750" fill="#163c35">{n}</text>;
+    const t=i*Math.PI/6;return <text key={n} x={100+Math.sin(t)*84} y={101-Math.cos(t)*84} dominantBaseline="middle" textAnchor="middle" fontSize={[12,3,6,9].includes(n)?"14.5":"12.5"} fontWeight="800" fill="#173c35">{n}</text>;
    })}
    {hands&&<g transform="rotate(120 100 100)" stroke="#a43a21" strokeWidth="9" strokeLinecap="round"><line x1="100" y1="101" x2="100" y2="68"/></g>}
    <g className="origin-center motion-safe:transition-transform motion-safe:duration-500" style={{transform:"rotate("+(hands?300:angle)+"deg)",transformBox:"view-box"}}>
     <path d="M100 104V41 M94 47L100 40L106 47" fill="none" stroke="#145c69" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round"/>
    </g>
    <circle cx="100" cy="100" r="6" fill="#19493e"/>
+   <circle cx="100" cy="100" r="2" fill="#f4cc73"/>
   </svg>
-  {labels&&hands&&<p className="flex flex-wrap justify-center gap-2 text-sm font-bold"><span className="rounded-lg bg-orange-50 px-2 py-1 text-orange-950">Pendek: jarum jam</span><span className="rounded-lg bg-cyan-50 px-2 py-1 text-cyan-950">Panjang: jarum minit</span></p>}
+  {labels&&hands&&<p className="flex flex-wrap justify-center gap-2 text-sm font-bold"><span className="inline-flex items-center gap-1.5 rounded-full border border-orange-200 bg-orange-50 px-2.5 py-1 text-orange-950"><i aria-hidden="true" className="h-[4px] w-3 rounded-full bg-[#a43a21]"/> Pendek: jarum jam</span><span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-200 bg-cyan-50 px-2.5 py-1 text-cyan-950"><i aria-hidden="true" className="h-[3px] w-5 rounded-full bg-[#145c69]"/> Panjang: jarum minit</span></p>}
  </div>;
 }
-export function JamStoryFrame({ending=false}){
- return <figure data-story-panel className="relative isolate mx-auto flex w-full max-w-xl flex-wrap items-center justify-center gap-3 overflow-hidden rounded-2xl border border-amber-200 bg-amber-50 px-3 py-4">
-  <svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 h-full w-full">
-   <path d="M0 0h400v170H0z" fill="#f6d7aa"/>
-   <path d="M0 32 54 0h292l54 32v17H0z" fill="#7b492e"/>
-   <path d="M16 49h18v80H16zM366 49h18v80h-18z" fill="#9f613e"/>
-   <path d="M0 115h400v55H0z" fill="#c98e58"/>
-   <path d="M0 140h400M0 158h400" stroke="#aa714a" strokeWidth="2"/>
-  </svg>
-  <img src={suku} width="100" height="100" alt="Suku Penyu" className="h-24 w-24 shrink-0 rounded-full border-4 border-white object-cover shadow-sm sm:h-28 sm:w-28"/>
-  <div className="w-36 sm:w-44"><JamClock {...(ending?{quarters:3}:{hands:"both"})}/></div>
-  <figcaption className="w-full text-sm font-bold text-emerald-950">{ending?"Suku sudah boleh menggerakkan jarum minit.":"Jam mainan Suku di pondok"}</figcaption>
+export function JamStoryFrame({ending=false,art=JAM_STORY_ART,onArtReady}){
+ const scene=ending?art.ending:art.opening;
+ return <figure className="mx-auto w-full max-w-2xl overflow-hidden rounded-2xl border border-amber-200 bg-amber-50 shadow-sm">
+  <div className="relative isolate aspect-[2/1]">
+   <img data-story-panel src={scene.url} alt={scene.alt} width="1440" height="720" onLoad={onArtReady} onError={onArtReady}
+    className="block h-full w-full object-contain"/>
+   <div className="pointer-events-none absolute bottom-[14%] left-[54%] w-[29%]" data-jam-story-prop>
+    <div aria-hidden="true" className="absolute -bottom-[3%] left-[7%] right-[7%] h-[10%] rounded-full bg-amber-950/50 blur-[3px]"/>
+    <div className="relative drop-shadow-md"><JamClock {...(ending?{quarters:3}:{hands:"both"})}/></div>
+   </div>
+  </div>
+  <figcaption className="border-t border-amber-200 px-3 py-2 text-sm font-bold text-emerald-950">{ending?"Syabas! Kamu berjaya menggerakkan jarum minit.":"Suku menunjukkan jam mainannya di pondok."}</figcaption>
  </figure>;
 }
 export function JamExplore({index,onBack,onNext,clips={}}){

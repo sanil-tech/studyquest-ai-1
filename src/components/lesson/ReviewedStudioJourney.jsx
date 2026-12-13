@@ -126,8 +126,8 @@ export default function ReviewedStudioJourney({lesson,onFinish,rewardActions,onM
   {cueKey&&<WangNarration key={cueKey} slot={clip} clipUrl={narrationUrl} playbackRate={kwNarrationRate(clip)} onStatus={narrationStatus} waitForArt={clip==="closing"||clip==="cerita-gambar"}/>}
   {page==="bonus-intro"?<><h3 className={title}>Latihan Bonus</h3><p>{jam?JAM_BONUS_INTRO:KW_BONUS_INTRO}</p><button className={WANG_PRIMARY} data-suku-next={cue} onClick={()=>resetQuiz("bonus")}>Mula Bonus</button></>:
    page==="bonus-done"?<><h3 className={title}>Syabas! Bonus selesai.</h3>{verified&&bonusReward&&<SubtopicRewardNotice reward={bonusReward}/>}<button className={WANG_PRIMARY} data-suku-next={cue} onClick={()=>{setCoreReward(null);setPage("core")}}>Kembali ke Misi Berjaya</button></>:
-   trail.done&&page==="core"?<><h3 className={title}>Misi Berjaya!</h3>{jam?<JamStoryFrame ending/>:<img data-story-panel src={media.closingArt} onLoad={()=>setClosingArtReady(true)} onError={()=>setClosingArtReady(true)} alt="Suku melihat kad jadual yang sudah tersusun" className="mx-auto w-full rounded-xl"/>}<p>{wrap.celebration_message}</p>
-    {verified&&coreReward&&<MissionEndReward reward={coreReward} preview={preview} artReady={jam||closingArtReady}
+   trail.done&&page==="core"?<><h3 className={title}>Misi Berjaya!</h3>{jam?<JamStoryFrame ending art={media.storyArt} onArtReady={()=>setClosingArtReady(true)}/>:<img data-story-panel src={media.closingArt} onLoad={()=>setClosingArtReady(true)} onError={()=>setClosingArtReady(true)} alt="Suku melihat kad jadual yang sudah tersusun" className="mx-auto w-full rounded-xl"/>}<p>{wrap.celebration_message}</p>
+    {verified&&coreReward&&<MissionEndReward reward={coreReward} preview={preview} artReady={closingArtReady}
      hasClip={Boolean(narrationUrl)} voiceEnabled={voice} voiceStatus={closingStatus} sound={false}
      onMap={!preview?onMap:undefined} onBonus={()=>resetQuiz("bonus-intro")}/>}
     <div className="flex flex-wrap justify-center gap-2"><button className={WANG_PRIMARY} data-suku-next={preview||!onMap?cue:undefined} onClick={()=>resetQuiz("bonus-intro")}>Cuba Bonus</button>
@@ -135,7 +135,7 @@ export default function ReviewedStudioJourney({lesson,onFinish,rewardActions,onM
    phase===0?<><div className="flex items-center gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-left sm:p-4" data-suku-greeting>
      <img src={sukuPortrait} width="56" height="56" alt="" className="size-12 shrink-0 rounded-full object-cover sm:size-14"/>
      <div><p className="text-sm font-bold text-emerald-800">Suku Penyu</p><p className="text-base font-semibold text-emerald-950 sm:text-lg">{jam?JAM_GREETING:KENALI_WAKTU_GREETING}</p></div>
-    </div><h3 className={title}>{jam?"Misi: Jam mainan Suku":"Misi: Susun jadual Suku"}</h3>{jam?<JamStoryFrame/>:<img data-story-panel src={story.image_url} alt="Suku memandang empat kad jadual yang bercampur di pasir" className="mx-auto w-full rounded-xl"/>}
+    </div><h3 className={title}>{jam?"Misi: Jam mainan Suku":"Misi: Susun jadual Suku"}</h3>{jam?<JamStoryFrame art={media.storyArt}/>:<img data-story-panel src={story.image_url} alt="Suku memandang empat kad jadual yang bercampur di pasir" className="mx-auto w-full rounded-xl"/>}
     <p>{jam?JAM_STORY:KENALI_WAKTU_STORY}</p><p>{jam?JAM_MISSION_PROMPT:KENALI_WAKTU_MISSION}</p>
     <button className={WANG_PRIMARY} data-suku-next={cue} onClick={go}>Mulakan Pengembaraan</button></>:
    jam&&phase===1?<JamExplore key={look} index={Math.max(0,look)} clips={media.clips}

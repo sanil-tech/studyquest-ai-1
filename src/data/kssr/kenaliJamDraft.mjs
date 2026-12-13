@@ -2,8 +2,12 @@
 // This mission compares durations, not clock readings (SP 5.2.3).
 export const JAM_MISSION="kenali-jam-dan-masa";
 export const JAM_GREETING="Hai, apa khabar? Dah sedia untuk mulakan pengembaraan hari ini?";
-export const JAM_STORY="Suku membawa jam mainan ke pondok. Jam itu ada dua jarum. Suku mahu belajar cara jarumnya bergerak.";
-export const JAM_MISSION_PROMPT="Bantu Suku kenal dua jarum dan gerakkan jarum panjang.";
+export const JAM_STORY="Suku membawa jam mainan ke pondok. Jam itu ada dua jarum. Suku akan tunjuk cara jarum panjang bergerak.";
+export const JAM_MISSION_PROMPT="Lihat cara Suku dahulu. Selepas itu, giliran kamu gerakkan jarum panjang.";
+export const JAM_STORY_ART={
+ opening:{url:"https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/8b1d42eeea074a019454be7f96c70617_Kenali_Jam_Pondok_Suku.webp",alt:"Suku Penyu menunjukkan jam mainan di atas meja di pondok tepi laut."},
+ ending:{url:"https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/369e516bea4ea55dcb7ae4b41597f8ca_Kenali_Jam_Suku_Syabas.webp",alt:"Di pondok yang sama, Suku Penyu tersenyum dan menunjukkan ibu jari tanda syabas."}
+};
 export const JAM_LABELS=["Mula", "Suku jam", "Setengah jam", "Tiga suku jam"];
 export const JAM_DEMO_INTRO="Jarum minit bermula di nombor 12. Sentuh Lihat jarum bergerak.";
 export const JAM_EXPLORE=[
@@ -55,8 +59,8 @@ export const KENALI_JAM_DRAFT={
  id:"kssr-m1-t5-kenali-jam-dan-masa",topicNumber:5,topic:"Masa dan Waktu",subtopic:"Kenali Jam dan Masa",
  skCode:"5.2",skTitle:"Muka Jam",spCode:"5.2.2",spTitle:"Kenal jarum jam dan jarum minit; tunjuk suku jam, setengah jam dan tiga suku jam (SP 5.2.1–5.2.2).",
  title:"Kenali Jam dan Masa",tpLevel:"TP2",
- story:{text:JAM_STORY,helpContinuation:JAM_MISSION_PROMPT,dialogue:JAM_GREETING,
-  sukuJourney:{format:"studio-suku-v1",kind:JAM_MISSION,explore:JAM_EXPLORE.map(s=>s.copy),clips:JAM_CLIPS,scripts:JAM_AUDIO_SCRIPTS}},
+ story:{imageUrl:JAM_STORY_ART.opening.url,text:JAM_STORY,helpContinuation:JAM_MISSION_PROMPT,dialogue:JAM_GREETING,
+  sukuJourney:{format:"studio-suku-v1",kind:JAM_MISSION,storyArt:JAM_STORY_ART,explore:JAM_EXPLORE.map(s=>s.copy),clips:JAM_CLIPS,scripts:JAM_AUDIO_SCRIPTS}},
  iCanStatement:"Saya boleh kenal dua jarum dan tunjuk suku jam, setengah jam serta tiga suku jam.",
  cpa:{concrete:{title:"Jam mainan Suku",explanation:"Lihat nombor 1 hingga 12 dan bandingkan kedua-dua jarum."},
   pictorial:{title:"Muka jam dalam empat bahagian",explanation:"Lihat bahagian yang dilalui oleh jarum minit dari nombor 12."},

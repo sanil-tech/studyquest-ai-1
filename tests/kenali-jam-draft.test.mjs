@@ -37,3 +37,15 @@ test("Cuba saiz jarum dan tempoh menolak cubaan salah; arahan audio siap untuk s
  assert.equal(Object.keys(JAM_AUDIO_SCRIPTS).length,53);
  assert.equal(Object.keys(KENALI_JAM_DRAFT.story.sukuJourney.clips).length,0);
 });
+
+test("Ilustrasi pembuka dan penutup ialah babak berasingan; rajah jam kekal dijana oleh kod",()=>{
+ const c=KENALI_JAM_DRAFT, art=c.story.sukuJourney.storyArt;
+ assert.equal(c.story.imageUrl,art.opening.url);
+ assert.notEqual(art.opening.url,art.ending.url);
+ for(const scene of Object.values(art))assert.match(scene.url,/^https:\/\/media\.base44\.com\/images\/public\//);
+ const panels=readFileSync("src/components/lesson/KenaliJamPanels.jsx","utf8");
+ assert.match(panels,/data-jam-story-prop/);
+ assert.match(panels,/ending\?\{quarters:3\}:\{hands:"both"\}/);
+ assert.match(c.story.text,/Suku akan tunjuk/);
+ assert.doesNotMatch(c.story.text,/mahu belajar/);
+});
