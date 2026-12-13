@@ -2290,5 +2290,883 @@
       "voice": "Leda",
       "model": "gemini_2_5_flash_tts"
     }
+  },
+  "kenali-cecair": {
+    "opening": {
+      "text": "Hai, apa khabar? Dah sedia untuk mulakan pengembaraan hari ini? Aina dan Adam membawa jag air yang serupa. Satu jag masih kosong. Cari jag kosong. Isikan hingga setengah. Tekan Mulakan Pengembaraan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/beeca617638b7c25a3ad182ca0ac57b2_speech_dcea7d23.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "closing": {
+      "text": "Syabas! Jag A sudah berisi setengah. Terima kasih kerana membantu Suku!",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3ab24ef157905714b8a651b095fa5754_speech_e239f811.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "bonus-intro": {
+      "text": "Nak cuba lagi? Jom jawab lima soalan bonus.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/489c63821ef597af6d9394b255c0d211_speech_25ff4984.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "bonus-done": {
+      "text": "Syabas! Semua soalan bonus selesai.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/25af752acd8b8bbbcf642bf62580cedd_speech_013fe7e0.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "teroka-0": {
+      "text": "Jag A tiada air. Jag A kosong. Tekan Lihat contoh seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5c915de2860afde8fa925aedfe61893c_speech_372e643c.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "teroka-1": {
+      "text": "Air memenuhi satu daripada empat bahagian sama besar. Jag B berisi suku. Tekan Lihat contoh seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/729c54461926b248fd9636f3ec032c27_speech_7f974c42.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "teroka-2": {
+      "text": "Air mengisi dua daripada empat bahagian sama besar. Jag C berisi setengah. Tekan Lihat contoh seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2ce40fc9d278bbb40f588c2d9c4f0ccd_speech_5c71fdaa.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "teroka-3": {
+      "text": "Jag D penuh. Antara jag yang berisi, jag D paling banyak air. Jag B paling sedikit. Tekan Pergi ke Cuba.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ead58d8a5c2c0ce242234439640b4c8f_speech_0e470b43.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "cuba-0-cuba": {
+      "text": "Setengah ialah dua daripada empat bahagian yang sama besar.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a8c5febe0e05a534d66c11e446a32863_speech_f1db2a13.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "cuba-0-betul": {
+      "text": "Jag A kini berisi setengah. Tekan Cuba seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/78bc5cc7a9462f59959edc3455dcf715_speech_b4fc5d90.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "cuba-1-cuba": {
+      "text": "Botol sama besar. Lihat parasnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/abd8fe1e6708de98dda318bd1902b6ba_speech_4053fde1.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "cuba-1-betul": {
+      "text": "Botol C berisi suku. Itu yang paling sedikit. Tekan Pergi ke Ingat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/14cd6a73018551555d651151b8ff1edc_speech_61b1bebb.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "ingat-0-teka": {
+      "text": "Jag kosong berisi berapa banyak air? Sentuh kad untuk semak.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1b24140c1d04b445aed092ce0b21f49d_speech_38b6da2f.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "ingat-0-jawapan": {
+      "text": "Tiada air di dalamnya. Tekan Kad seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fc3cbdb1c949114576fec2ab1f567fbf_speech_72616906.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "ingat-1-teka": {
+      "text": "Apakah maksud suku? Sentuh kad untuk semak.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/80bd726133744cdd3222e55f2b96aa80_speech_33b35c14.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "ingat-1-jawapan": {
+      "text": "Isi satu daripada empat bahagian yang sama besar. Tekan Kad seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/76231fa4e8b00cc8aaf56dc6ff6a0c9f_speech_4076541a.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "ingat-2-teka": {
+      "text": "Apakah maksud setengah? Sentuh kad untuk semak.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9a3668df0097ca3cd9d0435a52c6ba9c_speech_9e47696e.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "ingat-2-jawapan": {
+      "text": "Isi satu daripada dua bahagian yang sama besar. Tekan Kad seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/35821015d0769cee94d7bd2ce993f5f0_speech_88c69511.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "ingat-3-teka": {
+      "text": "Gelas tinggi dan mangkuk lebar. Boleh terus banding paras? Sentuh kad untuk semak.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a8e7d60b894c7a6305f58011eb52370a_speech_56f8d7d7.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "ingat-3-jawapan": {
+      "text": "Tidak semestinya. Bekas berlainan bentuk perlu disukat dengan cawan yang sama. Tekan Pergi ke Pengukuhan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5ab55ab0f6569d43a23466c0be72ce92_speech_96c41599.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "soalan-0-cuba": {
+      "text": "Cari gelas yang tiada air.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/54fbe36dc1002639c2a04035e4c6b255_speech_6cec360c.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "soalan-0-betul": {
+      "text": "Betul! Gelas B kosong.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/41a37c8d20aba0b5fd5cb7bc6f9e2bc0_speech_154d6bbe.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "soalan-1-cuba": {
+      "text": "Cari satu daripada empat bahagian yang sama.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d5c8a80240c4d0c16af34c11129e7740_speech_8f4d5f09.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "soalan-1-betul": {
+      "text": "Betul! Gelas C berisi suku.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d949bd16b1782fd7a65427148ef62853_speech_18c84e2c.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "soalan-2-cuba": {
+      "text": "Lihat tanda paling atas.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d89fd51a6685fea38fd394adb3d74efd_speech_cb7904c2.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "soalan-2-betul": {
+      "text": "Betul! Gelas A penuh.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e589cd815ab59fd53639cb7f82af5d64_speech_9678f6d3.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "soalan-3-cuba": {
+      "text": "Lihat tanda di tengah.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/54203d305c3e65bacff7878c5bd7c9d0_speech_72c488c8.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "soalan-3-betul": {
+      "text": "Betul! Gelas D berisi setengah.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c04e91c58852d1a622562bbcdbafab40_speech_217deafc.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "soalan-4-pilihan-2": {
+      "text": "Sama banyak.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b6cf4aa25dfa87be588ca5fce4e9fe6f_studyquest-cecair-kenali-soalan-4-part-3.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "kenali-cecair-soalan-4",
+      "range_seconds": [
+        10.78,
+        12
+      ],
+      "master_pcm_sha256": "ee5178ba5e40a4a2f26944fcf7852a0dc258e7a0ce42e6cff4479b392b2492f3"
+    },
+    "soalan-4-cuba": {
+      "text": "Jag sama besar dan paras air sama.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f53b9b6d7bd533ca2bd1616ba699317d_speech_4926a479.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "soalan-4-betul": {
+      "text": "Betul! Kedua-dua jag berisi air sama banyak.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/248a2557d499108ccc15a4e36fec5f2c_speech_5693ed39.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "soalan-5-cuba": {
+      "text": "Lihat paras air dan bentuk bekas.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/33690cd919fee74088004c49a0fd0cfb_speech_0e6efaef.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "soalan-5-betul": {
+      "text": "Betul! Satu bahagian paling sedikit.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9b94e1543b464a3b278501d392016b6c_speech_90946084.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "soalan-6-cuba": {
+      "text": "Lihat paras air dan bentuk bekas.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/33690cd919fee74088004c49a0fd0cfb_speech_0e6efaef.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "soalan-6-betul": {
+      "text": "Betul! Paras air sahaja tidak cukup jika bentuk berbeza.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/54abad9e3a6b8b4a5d49a893c0c5f218_speech_04fdc09b.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "soalan-7-cuba": {
+      "text": "Lihat paras air dan bentuk bekas.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/33690cd919fee74088004c49a0fd0cfb_speech_0e6efaef.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "soalan-7-betul": {
+      "text": "Betul! Menambah air menjadikan isi padu lebih banyak.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1889dcc93f865ce1c4c83b1bcb1b3d1e_speech_20011b6a.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "soalan-8-cuba": {
+      "text": "Lihat paras air dan bentuk bekas.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/33690cd919fee74088004c49a0fd0cfb_speech_0e6efaef.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "soalan-8-betul": {
+      "text": "Betul! Jag A penuh dengan air.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ec3daa37f0dd2c99c0034e4b6faa3513_speech_0d518bc5.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "soalan-9-pilihan-2": {
+      "text": "Sama banyak.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/23a33696d0fa01fa7ffe820dd8c23387_studyquest-cecair-kenali-soalan-9-part-3.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "kenali-cecair-soalan-9",
+      "range_seconds": [
+        12.85,
+        14.36
+      ],
+      "master_pcm_sha256": "2ddac864b5433b5afa0954897b2d98f3e2ed7e38eaa353e10dd2b21e300977b0"
+    },
+    "soalan-9-cuba": {
+      "text": "Lihat paras air dan bentuk bekas.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/33690cd919fee74088004c49a0fd0cfb_speech_0e6efaef.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "soalan-9-betul": {
+      "text": "Betul! Botol kanan masih penuh.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/83714789f6eb88d484f9a9abe04c2840_speech_19a4bf2f.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "cuba-0-0": {
+      "text": "Sentuh jag kosong.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/dc417355a21a845d4ca78f82c49cf040_studyquest-cecair-kenali-cuba-0-0-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "kenali-cecair-cuba-0-0",
+      "range_seconds": [
+        0,
+        2.205
+      ],
+      "master_pcm_sha256": "1fa258635c9685ca50c8ef904438682175df19d6286360f5f55d0b0345ff5d99"
+    },
+    "cuba-0-0-pilihan-0": {
+      "text": "Jag A.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7d0413274742d016464404e475699543_studyquest-cecair-kenali-cuba-0-0-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "kenali-cecair-cuba-0-0",
+      "range_seconds": [
+        2.205,
+        3.87
+      ],
+      "master_pcm_sha256": "1fa258635c9685ca50c8ef904438682175df19d6286360f5f55d0b0345ff5d99"
+    },
+    "cuba-0-0-pilihan-1": {
+      "text": "Jag B.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/eadbda74fc54455711ca53c18a332760_studyquest-cecair-kenali-cuba-0-0-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "kenali-cecair-cuba-0-0",
+      "range_seconds": [
+        3.87,
+        5.535
+      ],
+      "master_pcm_sha256": "1fa258635c9685ca50c8ef904438682175df19d6286360f5f55d0b0345ff5d99"
+    },
+    "cuba-0-0-pilihan-2": {
+      "text": "Jag C.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5f29cbc668bda1432e86e657fd1d243f_studyquest-cecair-kenali-cuba-0-0-part-3.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "kenali-cecair-cuba-0-0",
+      "range_seconds": [
+        5.535,
+        7.19
+      ],
+      "master_pcm_sha256": "1fa258635c9685ca50c8ef904438682175df19d6286360f5f55d0b0345ff5d99"
+    },
+    "cuba-0-0-pilihan-3": {
+      "text": "Jag D.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/70f34bad688556e59a45e210f626bfa2_studyquest-cecair-kenali-cuba-0-0-part-4.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "kenali-cecair-cuba-0-0",
+      "range_seconds": [
+        7.19,
+        8.6
+      ],
+      "master_pcm_sha256": "1fa258635c9685ca50c8ef904438682175df19d6286360f5f55d0b0345ff5d99"
+    },
+    "cuba-0-1": {
+      "text": "Sentuh tanda setengah untuk isi air.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/87711cc9ffceb8829c6c707249bfb155_studyquest-cecair-kenali-cuba-0-1-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "kenali-cecair-cuba-0-1",
+      "range_seconds": [
+        0,
+        3.195
+      ],
+      "master_pcm_sha256": "622dd1cbabacb179f93595035258f751418297b5cdcbf99ebeb6169fbd444e8a"
+    },
+    "cuba-0-1-pilihan-0": {
+      "text": "Tanda suku.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6eed093849331de85fa0e93b6acac43f_studyquest-cecair-kenali-cuba-0-1-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "kenali-cecair-cuba-0-1",
+      "range_seconds": [
+        3.195,
+        5.205
+      ],
+      "master_pcm_sha256": "622dd1cbabacb179f93595035258f751418297b5cdcbf99ebeb6169fbd444e8a"
+    },
+    "cuba-0-1-pilihan-1": {
+      "text": "Tanda setengah.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a8cb7652a3dc295cd19b376ee1dd9f24_studyquest-cecair-kenali-cuba-0-1-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "kenali-cecair-cuba-0-1",
+      "range_seconds": [
+        5.205,
+        7.27
+      ],
+      "master_pcm_sha256": "622dd1cbabacb179f93595035258f751418297b5cdcbf99ebeb6169fbd444e8a"
+    },
+    "cuba-0-1-pilihan-2": {
+      "text": "Tanda penuh.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1de64fad0f44ddbe67d668df6f3274c9_studyquest-cecair-kenali-cuba-0-1-part-3.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "kenali-cecair-cuba-0-1",
+      "range_seconds": [
+        7.27,
+        8.84
+      ],
+      "master_pcm_sha256": "622dd1cbabacb179f93595035258f751418297b5cdcbf99ebeb6169fbd444e8a"
+    },
+    "cuba-1-0": {
+      "text": "Sentuh botol yang berisi paling sedikit air.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2964b2f5b852a19b49e4fbabd3d77e41_studyquest-cecair-kenali-cuba-1-0-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "kenali-cecair-cuba-1-0",
+      "range_seconds": [
+        0,
+        3.335
+      ],
+      "master_pcm_sha256": "d1d2acb22a6c4b5bab5dff977a931045a4f8be6a8600902d2903012e84de84b2"
+    },
+    "cuba-1-0-pilihan-0": {
+      "text": "Botol A.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9a360a27c867201b73c9bb7c5d885486_studyquest-cecair-kenali-cuba-1-0-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "kenali-cecair-cuba-1-0",
+      "range_seconds": [
+        3.335,
+        5.145
+      ],
+      "master_pcm_sha256": "d1d2acb22a6c4b5bab5dff977a931045a4f8be6a8600902d2903012e84de84b2"
+    },
+    "cuba-1-0-pilihan-1": {
+      "text": "Botol B.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ff2eb1c45d3e357438f2d9b104e78ec0_studyquest-cecair-kenali-cuba-1-0-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "kenali-cecair-cuba-1-0",
+      "range_seconds": [
+        5.145,
+        6.755
+      ],
+      "master_pcm_sha256": "d1d2acb22a6c4b5bab5dff977a931045a4f8be6a8600902d2903012e84de84b2"
+    },
+    "cuba-1-0-pilihan-2": {
+      "text": "Botol C.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3a7e1ececbe4fcd39b673d96b68b18f9_studyquest-cecair-kenali-cuba-1-0-part-3.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "kenali-cecair-cuba-1-0",
+      "range_seconds": [
+        6.755,
+        7.96
+      ],
+      "master_pcm_sha256": "d1d2acb22a6c4b5bab5dff977a931045a4f8be6a8600902d2903012e84de84b2"
+    },
+    "soalan-0-stem": {
+      "text": "Gelas mana kosong? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/40a2e7983d6282e3e4ce495ee038dc9c_studyquest-cecair-kenali-soalan-0-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "kenali-cecair-soalan-0",
+      "range_seconds": [
+        0,
+        3.845
+      ],
+      "master_pcm_sha256": "0dc1cb815455f7cc6f28e94c9aa6654516c7166bd3ec106ebbc0a364331c0646"
+    },
+    "soalan-0-pilihan-0": {
+      "text": "Gelas D.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b563b17b513103e7a9af367ef9abdac2_studyquest-cecair-kenali-soalan-0-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "kenali-cecair-soalan-0",
+      "range_seconds": [
+        3.845,
+        5.49
+      ],
+      "master_pcm_sha256": "0dc1cb815455f7cc6f28e94c9aa6654516c7166bd3ec106ebbc0a364331c0646"
+    },
+    "soalan-0-pilihan-1": {
+      "text": "Gelas B.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7cd0d1dcb7d58e96d76fedf803d164b9_studyquest-cecair-kenali-soalan-0-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "kenali-cecair-soalan-0",
+      "range_seconds": [
+        5.49,
+        7.27
+      ],
+      "master_pcm_sha256": "0dc1cb815455f7cc6f28e94c9aa6654516c7166bd3ec106ebbc0a364331c0646"
+    },
+    "soalan-0-pilihan-2": {
+      "text": "Gelas A.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6e89344842860e395022d5586e1d9afd_studyquest-cecair-kenali-soalan-0-part-3.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "kenali-cecair-soalan-0",
+      "range_seconds": [
+        7.27,
+        8.84
+      ],
+      "master_pcm_sha256": "0dc1cb815455f7cc6f28e94c9aa6654516c7166bd3ec106ebbc0a364331c0646"
+    },
+    "soalan-1-stem": {
+      "text": "Gelas mana berisi suku? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/65bedb44dae09af981c1344236bcc605_studyquest-cecair-kenali-soalan-1-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "kenali-cecair-soalan-1",
+      "range_seconds": [
+        0,
+        4.355
+      ],
+      "master_pcm_sha256": "45ed4ab649fc18db014db29313a8d9b3b7cda0933a2d9488b56fdb9a8323c501"
+    },
+    "soalan-1-pilihan-0": {
+      "text": "Gelas C.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a1ec875fa75342d4b3ef0de953d33840_studyquest-cecair-kenali-soalan-1-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "kenali-cecair-soalan-1",
+      "range_seconds": [
+        4.355,
+        5.84
+      ],
+      "master_pcm_sha256": "45ed4ab649fc18db014db29313a8d9b3b7cda0933a2d9488b56fdb9a8323c501"
+    },
+    "soalan-1-pilihan-1": {
+      "text": "Gelas A.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fc44c9f6d132ac988ab2ba12d05e783c_studyquest-cecair-kenali-soalan-1-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "kenali-cecair-soalan-1",
+      "range_seconds": [
+        5.84,
+        7.285
+      ],
+      "master_pcm_sha256": "45ed4ab649fc18db014db29313a8d9b3b7cda0933a2d9488b56fdb9a8323c501"
+    },
+    "soalan-1-pilihan-2": {
+      "text": "Gelas D.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8ca71a1a51e5d087c32be73ffe83aca0_studyquest-cecair-kenali-soalan-1-part-3.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "kenali-cecair-soalan-1",
+      "range_seconds": [
+        7.285,
+        8.48
+      ],
+      "master_pcm_sha256": "45ed4ab649fc18db014db29313a8d9b3b7cda0933a2d9488b56fdb9a8323c501"
+    },
+    "soalan-2-stem": {
+      "text": "Gelas mana penuh? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6172574d5df23d7d9a87f3ff1c10e07f_studyquest-cecair-kenali-soalan-2-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "kenali-cecair-soalan-2",
+      "range_seconds": [
+        0,
+        3.35
+      ],
+      "master_pcm_sha256": "54a1bf59868a3dae665e10bc519051c475e302c47022104a9eb70c23c88704ad"
+    },
+    "soalan-2-pilihan-0": {
+      "text": "Gelas D.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5429713a2dc17ee0e54eeb84ca363abb_studyquest-cecair-kenali-soalan-2-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "kenali-cecair-soalan-2",
+      "range_seconds": [
+        3.35,
+        4.82
+      ],
+      "master_pcm_sha256": "54a1bf59868a3dae665e10bc519051c475e302c47022104a9eb70c23c88704ad"
+    },
+    "soalan-2-pilihan-1": {
+      "text": "Gelas C.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f05e769bb45b009aca1513dcc9615dd2_studyquest-cecair-kenali-soalan-2-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "kenali-cecair-soalan-2",
+      "range_seconds": [
+        4.82,
+        6.295
+      ],
+      "master_pcm_sha256": "54a1bf59868a3dae665e10bc519051c475e302c47022104a9eb70c23c88704ad"
+    },
+    "soalan-2-pilihan-2": {
+      "text": "Gelas A.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2fa1b3f62b6774f0dc31286a5c54d280_studyquest-cecair-kenali-soalan-2-part-3.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "kenali-cecair-soalan-2",
+      "range_seconds": [
+        6.295,
+        7.76
+      ],
+      "master_pcm_sha256": "54a1bf59868a3dae665e10bc519051c475e302c47022104a9eb70c23c88704ad"
+    },
+    "soalan-3-stem": {
+      "text": "Gelas mana berisi setengah? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/24b820eb18d06262c21aaa60f9d47171_studyquest-cecair-kenali-soalan-3-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "kenali-cecair-soalan-3",
+      "range_seconds": [
+        0,
+        4.575
+      ],
+      "master_pcm_sha256": "65d89cba117f4c57677457d62cc3a815240e8c5e880e559e4595062316f47733"
+    },
+    "soalan-3-pilihan-0": {
+      "text": "Gelas A.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9a725cbfb03e7b08dba986044bdfe1a6_studyquest-cecair-kenali-soalan-3-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "kenali-cecair-soalan-3",
+      "range_seconds": [
+        4.575,
+        6.31
+      ],
+      "master_pcm_sha256": "65d89cba117f4c57677457d62cc3a815240e8c5e880e559e4595062316f47733"
+    },
+    "soalan-3-pilihan-1": {
+      "text": "Gelas D.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c39a5fbbb45aab1402da1d16facf6e57_studyquest-cecair-kenali-soalan-3-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "kenali-cecair-soalan-3",
+      "range_seconds": [
+        6.31,
+        7.955
+      ],
+      "master_pcm_sha256": "65d89cba117f4c57677457d62cc3a815240e8c5e880e559e4595062316f47733"
+    },
+    "soalan-3-pilihan-2": {
+      "text": "Gelas C.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0a8cb92fb3ecf34c0253fa0d9d0480ea_studyquest-cecair-kenali-soalan-3-part-3.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "kenali-cecair-soalan-3",
+      "range_seconds": [
+        7.955,
+        9.36
+      ],
+      "master_pcm_sha256": "65d89cba117f4c57677457d62cc3a815240e8c5e880e559e4595062316f47733"
+    },
+    "soalan-4-stem": {
+      "text": "Dua jag serupa sama-sama berisi setengah. Bagaimana isi padunya? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7f37f99554b0e4bb050d3ffa24347741_studyquest-cecair-kenali-soalan-4-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "kenali-cecair-soalan-4",
+      "range_seconds": [
+        0,
+        6.92
+      ],
+      "master_pcm_sha256": "ee5178ba5e40a4a2f26944fcf7852a0dc258e7a0ce42e6cff4479b392b2492f3"
+    },
+    "soalan-4-pilihan-0": {
+      "text": "Jag A lebih banyak.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/faae6e3caf8af4a2bab9539f0aebeaff_studyquest-cecair-kenali-soalan-4-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "kenali-cecair-soalan-4",
+      "range_seconds": [
+        6.92,
+        8.845
+      ],
+      "master_pcm_sha256": "ee5178ba5e40a4a2f26944fcf7852a0dc258e7a0ce42e6cff4479b392b2492f3"
+    },
+    "soalan-4-pilihan-1": {
+      "text": "Jag B lebih banyak.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/717787553f1ee73f1e480adf520e8540_studyquest-cecair-kenali-soalan-4-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "kenali-cecair-soalan-4",
+      "range_seconds": [
+        8.845,
+        10.78
+      ],
+      "master_pcm_sha256": "ee5178ba5e40a4a2f26944fcf7852a0dc258e7a0ce42e6cff4479b392b2492f3"
+    },
+    "soalan-5-stem": {
+      "text": "Bekas mana paling sedikit air? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/18e9efda07546ddd813cbc65acd52031_studyquest-cecair-kenali-soalan-5-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "kenali-cecair-soalan-5",
+      "range_seconds": [
+        0,
+        4.83
+      ],
+      "master_pcm_sha256": "c70a80b8e663b37ee5c6e8f09bec9b51b6200b76ca922895881bdddf115631f4"
+    },
+    "soalan-5-pilihan-0": {
+      "text": "Bekas A.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/64a2f016dc56bbfa3ae251f4d475a975_studyquest-cecair-kenali-soalan-5-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "kenali-cecair-soalan-5",
+      "range_seconds": [
+        4.83,
+        6.395
+      ],
+      "master_pcm_sha256": "c70a80b8e663b37ee5c6e8f09bec9b51b6200b76ca922895881bdddf115631f4"
+    },
+    "soalan-5-pilihan-1": {
+      "text": "Bekas B.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f8defa911dafe34b38749e3b17017e28_studyquest-cecair-kenali-soalan-5-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "kenali-cecair-soalan-5",
+      "range_seconds": [
+        6.395,
+        7.855
+      ],
+      "master_pcm_sha256": "c70a80b8e663b37ee5c6e8f09bec9b51b6200b76ca922895881bdddf115631f4"
+    },
+    "soalan-5-pilihan-2": {
+      "text": "Bekas C.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/06ddad8d35dd57752eea6ce6e0833dba_studyquest-cecair-kenali-soalan-5-part-3.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "kenali-cecair-soalan-5",
+      "range_seconds": [
+        7.855,
+        9.16
+      ],
+      "master_pcm_sha256": "c70a80b8e663b37ee5c6e8f09bec9b51b6200b76ca922895881bdddf115631f4"
+    },
+    "soalan-6-stem": {
+      "text": "Gelas tinggi dan mangkuk lebar sukar dibandingkan. Apa boleh kamu buat? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8eb1a31420d07d8486b760ea6ace9d12_studyquest-cecair-kenali-soalan-6-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "kenali-cecair-soalan-6",
+      "range_seconds": [
+        0,
+        7.41
+      ],
+      "master_pcm_sha256": "3df7b9067be2ab702398ab5e4efdbf16cfcaeaff2f335138f737732660804904"
+    },
+    "soalan-6-pilihan-0": {
+      "text": "Sukat dengan cawan sama.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/27131f75424be643f1e7e10818b74a40_studyquest-cecair-kenali-soalan-6-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "kenali-cecair-soalan-6",
+      "range_seconds": [
+        7.41,
+        10
+      ],
+      "master_pcm_sha256": "3df7b9067be2ab702398ab5e4efdbf16cfcaeaff2f335138f737732660804904"
+    },
+    "soalan-6-pilihan-1": {
+      "text": "Pilih yang tinggi.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fcdeaa3404ded86411761a364291c1e8_studyquest-cecair-kenali-soalan-6-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "kenali-cecair-soalan-6",
+      "range_seconds": [
+        10,
+        11.87
+      ],
+      "master_pcm_sha256": "3df7b9067be2ab702398ab5e4efdbf16cfcaeaff2f335138f737732660804904"
+    },
+    "soalan-6-pilihan-2": {
+      "text": "Pilih yang lebar.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/378e511fc990493167433277023706a3_studyquest-cecair-kenali-soalan-6-part-3.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "kenali-cecair-soalan-6",
+      "range_seconds": [
+        11.87,
+        13.52
+      ],
+      "master_pcm_sha256": "3df7b9067be2ab702398ab5e4efdbf16cfcaeaff2f335138f737732660804904"
+    },
+    "soalan-7-stem": {
+      "text": "Botol diisi daripada separuh hingga penuh. Apakah perubahan air? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1eda187dc8b96e85dd7793f3baee753a_studyquest-cecair-kenali-soalan-7-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "kenali-cecair-soalan-7",
+      "range_seconds": [
+        0,
+        7.215
+      ],
+      "master_pcm_sha256": "2f40e460f390c8acf6c3bf1f89c293173085e01972bc6304daddd79ddb7a449b"
+    },
+    "soalan-7-pilihan-0": {
+      "text": "Berkurang.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2969bffa44f4196ac60872846fc2c645_studyquest-cecair-kenali-soalan-7-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "kenali-cecair-soalan-7",
+      "range_seconds": [
+        7.215,
+        8.74
+      ],
+      "master_pcm_sha256": "2f40e460f390c8acf6c3bf1f89c293173085e01972bc6304daddd79ddb7a449b"
+    },
+    "soalan-7-pilihan-1": {
+      "text": "Tidak berubah.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5ea7fbb3e5daa178a822035dc42d79a0_studyquest-cecair-kenali-soalan-7-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "kenali-cecair-soalan-7",
+      "range_seconds": [
+        8.74,
+        10.26
+      ],
+      "master_pcm_sha256": "2f40e460f390c8acf6c3bf1f89c293173085e01972bc6304daddd79ddb7a449b"
+    },
+    "soalan-7-pilihan-2": {
+      "text": "Bertambah.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d39cabef109dfc18cc15471eed9f3ead_studyquest-cecair-kenali-soalan-7-part-3.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "kenali-cecair-soalan-7",
+      "range_seconds": [
+        10.26,
+        11.56
+      ],
+      "master_pcm_sha256": "2f40e460f390c8acf6c3bf1f89c293173085e01972bc6304daddd79ddb7a449b"
+    },
+    "soalan-8-stem": {
+      "text": "Jag A penuh, jag B kosong. Jag mana ada air? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7c82a13f4d7e18c6fc2c1c16ea6af1ca_studyquest-cecair-kenali-soalan-8-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "kenali-cecair-soalan-8",
+      "range_seconds": [
+        0,
+        7.19
+      ],
+      "master_pcm_sha256": "b494e5e0f69a5eb3d46433b7cf8a95b8b08e6d5a769286e40c380817a319cdaa"
+    },
+    "soalan-8-pilihan-0": {
+      "text": "Jag B.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/96390b4ad8735434dce8bfe14c46ff6a_studyquest-cecair-kenali-soalan-8-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "kenali-cecair-soalan-8",
+      "range_seconds": [
+        7.19,
+        8.825
+      ],
+      "master_pcm_sha256": "b494e5e0f69a5eb3d46433b7cf8a95b8b08e6d5a769286e40c380817a319cdaa"
+    },
+    "soalan-8-pilihan-1": {
+      "text": "Jag A.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/42d6f4ad5339d0b148445067173a89b8_studyquest-cecair-kenali-soalan-8-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "kenali-cecair-soalan-8",
+      "range_seconds": [
+        8.825,
+        10.375
+      ],
+      "master_pcm_sha256": "b494e5e0f69a5eb3d46433b7cf8a95b8b08e6d5a769286e40c380817a319cdaa"
+    },
+    "soalan-8-pilihan-2": {
+      "text": "Kedua-duanya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5d23ffcf094fccb10b8a59a1d94c9d14_studyquest-cecair-kenali-soalan-8-part-3.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "kenali-cecair-soalan-8",
+      "range_seconds": [
+        10.375,
+        11.88
+      ],
+      "master_pcm_sha256": "b494e5e0f69a5eb3d46433b7cf8a95b8b08e6d5a769286e40c380817a319cdaa"
+    },
+    "soalan-9-stem": {
+      "text": "Dua botol serupa penuh. Aina minum sedikit dari botol kiri. Mana kini lebih banyak air? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/469665c279e2335e0b6a83568bb75a52_studyquest-cecair-kenali-soalan-9-part-0.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "kenali-cecair-soalan-9",
+      "range_seconds": [
+        0,
+        9.18
+      ],
+      "master_pcm_sha256": "2ddac864b5433b5afa0954897b2d98f3e2ed7e38eaa353e10dd2b21e300977b0"
+    },
+    "soalan-9-pilihan-0": {
+      "text": "Botol kanan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/994535acc9102f7bff36ed3973e95aa5_studyquest-cecair-kenali-soalan-9-part-1.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "kenali-cecair-soalan-9",
+      "range_seconds": [
+        9.18,
+        11.03
+      ],
+      "master_pcm_sha256": "2ddac864b5433b5afa0954897b2d98f3e2ed7e38eaa353e10dd2b21e300977b0"
+    },
+    "soalan-9-pilihan-1": {
+      "text": "Botol kiri.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/be228f6a78ab16c4f66162ad4c922c75_studyquest-cecair-kenali-soalan-9-part-2.wav",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts",
+      "recording_group": "kenali-cecair-soalan-9",
+      "range_seconds": [
+        11.03,
+        12.85
+      ],
+      "master_pcm_sha256": "2ddac864b5433b5afa0954897b2d98f3e2ed7e38eaa353e10dd2b21e300977b0"
+    }
   }
 }
