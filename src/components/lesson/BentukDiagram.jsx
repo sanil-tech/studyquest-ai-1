@@ -26,7 +26,7 @@ function Composite({spec,placed,targetChoices,onPick}){
   return {token:pending&&placed[fill]?placed[fill++]:token,x,y};
  });
  if(!points.length)return null;
- return <div className={group+" !items-center"} aria-label={"Pelan "+spec.name.replaceAll("-"," ")}>{points.map(({token,x,y},i)=><div key={i} style={{order:y*3+x}}><ShapeMark token={token} label={descriptor(token)} tone={i}/></div>)}</div>;
+ return <div className="mx-auto grid max-w-xs grid-cols-3 grid-rows-3 justify-items-center rounded-xl border border-slate-200 bg-slate-50 p-2" aria-label={"Pelan "+spec.name.replaceAll("-"," ")}>{points.map(({token,x,y},i)=><div key={i} className="grid place-items-center" style={{gridColumn:x+1,gridRow:y+1}}><ShapeMark token={token} label={descriptor(token)} tone={i} width={58}/></div>)}</div>;
 }
 export default function BentukDiagram({spec,done=false,reviewed=false,placed=[],story=false}){
  const [trace,setTrace]=useState(0);
