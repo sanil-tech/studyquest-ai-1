@@ -1,6 +1,9 @@
 import {NUMBER_NARRATION_REPAIRS} from "./reviewedNumberNarrationRepairs.mjs";
+import {solveNarration} from "./numberSolveDraft.mjs";
+import {numberWord} from "./numberBatchReview.mjs";
 // Scripts from the reviewed number journeys. No free-text requests.
 const ORIGINAL_REVIEWED_NARRATION = {
+  solve:Object.fromEntries(Object.entries(solveNarration()).map(([slot,script])=>["solve-"+slot,script.replace(/\b\d{1,3}\b/g,s=>numberWord(Number(s)))])),
   "write": {
     "misi": "Papan tanda laluan Suku masih kosong. Jom tulis nombor!",
     "teroka-0": "Mula pada titik jingga. Ikut anak panah hingga bentuknya tertutup.",
