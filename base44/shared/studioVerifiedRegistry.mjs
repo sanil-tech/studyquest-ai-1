@@ -153,9 +153,9 @@ export const STUDIO_VERIFIED_REGISTRY=Object.freeze({
     ]
   },
   "ukur-panjang": {
-    "scriptHash": "eb77013ba781953457943134f570e024cfae6a04bd13a095de3efb89d9fc2989",
-    "packageHash": "0e237e138a5a5719e5a3b1795e1d9578b451a8f0b38cbd9843b61aadb91c4b7b",
-    "previousPublishedVersions": { "6b1e38e6b5cde665745de571": "a5435bda52142fe7e923136c791e3c0d3dbf43feffe0a3d80329677c0dfb15c8" },
+    "scriptHash": "60855ed730fc803c6aa0a5f692411fd1a818e87ef01fc2fcc5b4677eea97806a",
+    "packageHash": "bba4983d40c5621ea100f1e4bdd0679c5d59043ddde76d158dbb7c349269974f",
+    "previousPublishedVersions": {"6b1e38e6b5cde665745de571":"a5435bda52142fe7e923136c791e3c0d3dbf43feffe0a3d80329677c0dfb15c8","6b1e7a5af2e3979f1dba3e53":"0e237e138a5a5719e5a3b1795e1d9578b451a8f0b38cbd9843b61aadb91c4b7b"},
     "exactSlots": [
       "opening",
       "closing",
