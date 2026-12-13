@@ -1,3 +1,4 @@
+import {SEBUT_WAKTU_LEDA_CLIPS} from "./sebutTulisWaktuLedaClips.mjs";
 import {JAM_GREETING,JAM_STORY_ART} from "./kenaliJamDraft.mjs";
 export const READ_TIME="sebut-dan-tulis-waktu";
 export const READ_STORY="Suku ada tiga kad waktu di pondok. Kad itu masih kosong.";
@@ -68,7 +69,7 @@ export const READ_QUESTIONS=[
 ];
 const aloud=s=>String(s).replace(/pukul (\d+)/gi,(_,n)=>"pukul "+words[Number(n)]).replace(/nombor (\d+)/gi,(_,n)=>"nombor "+words[Number(n)]);
 export const READ_RETRY="Cuba lagi. Lihat jarum panjang dahulu, kemudian lihat jarum pendek.";
-export const READ_CLIPS={};
+export const READ_CLIPS=SEBUT_WAKTU_LEDA_CLIPS;
 export const READ_SCRIPTS={
  opening:[JAM_GREETING,READ_STORY,READ_MISSION].join("\n\n"),
  closing:READ_CLOSING,"bonus-intro":READ_BONUS,"bonus-done":"Syabas! Semua soalan bonus selesai.",retry:READ_RETRY,

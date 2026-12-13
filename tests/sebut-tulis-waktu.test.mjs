@@ -30,7 +30,8 @@ test("Latihan set jam dan lengkapkan tulisan, empat kad, lima teras dan lima bon
   assert.ok([writeTime(time),sayTime(time)].includes(q.options[q.correct_index]));
   for(let j=0;j<q.options.length;j++)assert.ok(READ_SCRIPTS["soalan-"+i+"-pilihan-"+j]);
  }
- assert.equal(Object.keys(READ_CLIPS).length,0);
+ assert.deepEqual(Object.keys(READ_CLIPS).sort(),Object.keys(READ_SCRIPTS).sort());
+ assert.equal(new Set(Object.values(READ_CLIPS)).size,new Set(Object.values(READ_SCRIPTS)).size);
 });
 
 test("Skrip audio membezakan cara sebut daripada cara tulis dan meliputi tindakan murid",()=>{
