@@ -86,5 +86,93 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/568d8be68a0fd702b7a09bcb2eb2dfb1_speech_f6484efd.audio",
     "model": "gemini_2_5_flash_tts",
     "voice": "Leda"
+  },
+  "cuba-0-1": {
+    "input": "Sekarang, sentuh hujung kiri reben kuning.\n\nHujung kiri reben biru.\n\nHujung kiri reben kuning.",
+    "parts": [
+      {
+        "slot": "cuba-0-1",
+        "text": "Sekarang, sentuh hujung kiri reben kuning."
+      },
+      {
+        "slot": "cuba-0-1-pilihan-0",
+        "text": "Hujung kiri reben biru."
+      },
+      {
+        "slot": "cuba-0-1-pilihan-1",
+        "text": "Hujung kiri reben kuning."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f3c6570caa88c6153e4eb47621dccd2a_speech_4a276bf0.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "cuba-1-0": {
+    "input": "Lihat dari pondok. Sentuh bakul yang lebih jauh.\n\nBakul A.\n\nBakul B.",
+    "parts": [
+      {
+        "slot": "cuba-1-0",
+        "text": "Lihat dari pondok. Sentuh bakul yang lebih jauh."
+      },
+      {
+        "slot": "cuba-1-0-pilihan-0",
+        "text": "Bakul A."
+      },
+      {
+        "slot": "cuba-1-0-pilihan-1",
+        "text": "Bakul B."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b8d040ef20be4b19297159a52913ffeb_speech_3be90f73.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "soalan-1": {
+    "input": "Jalur mana lebih pendek? Sentuh satu jawapan.\n\nJalur hijau.\n\nJalur ungu.\n\nSama panjang.",
+    "parts": [
+      {
+        "slot": "soalan-1-stem",
+        "text": "Jalur mana lebih pendek? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-1-pilihan-0",
+        "text": "Jalur hijau."
+      },
+      {
+        "slot": "soalan-1-pilihan-1",
+        "text": "Jalur ungu."
+      },
+      {
+        "slot": "soalan-1-pilihan-2",
+        "text": "Sama panjang."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3ad3f413f5bb0cbe361ec8c7f1ab9e03_speech_69b7828b.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "soalan-3": {
+    "input": "Bagaimana panjang dua pensel? Sentuh satu jawapan.\n\nJingga lebih panjang.\n\nUngu lebih panjang.\n\nSama panjang.",
+    "parts": [
+      {
+        "slot": "soalan-3-stem",
+        "text": "Bagaimana panjang dua pensel? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-3-pilihan-0",
+        "text": "Jingga lebih panjang."
+      },
+      {
+        "slot": "soalan-3-pilihan-1",
+        "text": "Ungu lebih panjang."
+      },
+      {
+        "slot": "soalan-3-pilihan-2",
+        "text": "Sama panjang."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f6f869a0474741a20bebdb87e6c478b2_speech_61f9cc08.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
   }
 }
