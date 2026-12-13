@@ -1,0 +1,312 @@
+{
+  "bab8-kumpul-data": {
+    "opening": {
+      "text": "Hai, apa khabar? Dah sedia untuk mulakan pengembaraan hari ini? Aina dan Adam ada mangga dan pisang di pondok. Buah itu masih bercampur. Jom asingkan buah. Kemudian, buat satu tanda bagi setiap biji. Tekan Mulakan Pengembaraan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/660c35c2685a5fef05d3c8e94d26989b_speech_46a10c8b.audio"
+    },
+    "closing": {
+      "text": "Syabas! Kamu sudah asingkan buah dan buat gundal. Ada enam mangga dan dua biji pisang. Terima kasih membantu Suku!",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6a1f210f727a0811c713b267868bec7c_speech_ac34f1da.audio"
+    },
+    "bonus-intro": {
+      "text": "Nak cuba lagi? Jom jawab lima soalan bonus. Tekan Mula Bonus.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fdabd8e94bcafe7b7870d497bda246c1_speech_9e95cf9b.audio"
+    },
+    "bonus-done": {
+      "text": "Syabas! Semua soalan bonus selesai. Tekan Kembali ke Misi Berjaya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4f5c8f3c0b80dcd0cfb41cad36b5549b_speech_11872a02.audio"
+    },
+    "teroka-0": {
+      "text": "Lihat. Suku asingkan mangga daripada pisang. Tekan Lihat contoh seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e13f5573fedc6878424f2e9c06993e7f_speech_b3ca602b.audio"
+    },
+    "teroka-1": {
+      "text": "Suku ambil satu mangga. Suku buat satu gundal. Satu gundal mewakili satu buah. Tekan Lihat contoh seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/450edf964a91239bf02c62eda80584fd_speech_17541370.audio"
+    },
+    "teroka-2": {
+      "text": "Lihat empat garis tegak. Tanda kelima menyilang empat garis itu. Satu kumpulan ini bermaksud lima. Tekan Lihat contoh seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/05af1ff5595650b847bd642cd5ae9c7b_speech_b47db969.audio"
+    },
+    "teroka-3": {
+      "text": "Lima dan satu lagi jadi enam. Tulis angka enam di baris Mangga. Ada dua gundal di baris Pisang. Tulis angka dua. Tekan Pergi ke Cuba.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/bf6cc4b711b505d7a8f5d0b4681765f5_speech_25437c8b.audio"
+    },
+    "cuba-0-0": {
+      "text": "Sentuh setiap mangga.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fecc56a6a041795cf685325cacd68f7a_speech_a23d3de3.audio"
+    },
+    "cuba-0-0-pilihan-0": {
+      "text": "mangga pertama.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/017fbd5504b1040103695dee34e9b113_speech_1ad37a0d.audio"
+    },
+    "cuba-0-0-pilihan-1": {
+      "text": "pisang pertama.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/682ad2bafe758dd9a31e86cb019a4cd8_speech_788c5e0d.audio"
+    },
+    "cuba-0-0-pilihan-2": {
+      "text": "mangga kedua.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c8ec61bba52b555d232b891fbd75e5ac_speech_312a8fa4.audio"
+    },
+    "cuba-0-0-pilihan-3": {
+      "text": "pisang kedua.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/64568357f62c1e41310cc48dfb6da37b_speech_34a21694.audio"
+    },
+    "cuba-0-0-pilihan-4": {
+      "text": "mangga ketiga.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8ef94edc0bf7d16189ea8c7cf73d6130_speech_0ea1a950.audio"
+    },
+    "cuba-0-1": {
+      "text": "Sentuh mangga yang belum dimasukkan ke bakul.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/09d30fe9fe5bf0756d1d0f65bbe69b07_speech_e8253294.audio"
+    },
+    "cuba-0-1-pilihan-0": {
+      "text": "mangga pertama.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/017fbd5504b1040103695dee34e9b113_speech_1ad37a0d.audio"
+    },
+    "cuba-0-1-pilihan-1": {
+      "text": "pisang pertama.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/682ad2bafe758dd9a31e86cb019a4cd8_speech_788c5e0d.audio"
+    },
+    "cuba-0-1-pilihan-2": {
+      "text": "mangga kedua.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c8ec61bba52b555d232b891fbd75e5ac_speech_312a8fa4.audio"
+    },
+    "cuba-0-1-pilihan-3": {
+      "text": "pisang kedua.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/64568357f62c1e41310cc48dfb6da37b_speech_34a21694.audio"
+    },
+    "cuba-0-1-pilihan-4": {
+      "text": "mangga ketiga.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8ef94edc0bf7d16189ea8c7cf73d6130_speech_0ea1a950.audio"
+    },
+    "cuba-0-2": {
+      "text": "Sentuh mangga yang belum dimasukkan ke bakul.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/09d30fe9fe5bf0756d1d0f65bbe69b07_speech_e8253294.audio"
+    },
+    "cuba-0-2-pilihan-0": {
+      "text": "mangga pertama.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/017fbd5504b1040103695dee34e9b113_speech_1ad37a0d.audio"
+    },
+    "cuba-0-2-pilihan-1": {
+      "text": "pisang pertama.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/682ad2bafe758dd9a31e86cb019a4cd8_speech_788c5e0d.audio"
+    },
+    "cuba-0-2-pilihan-2": {
+      "text": "mangga kedua.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c8ec61bba52b555d232b891fbd75e5ac_speech_312a8fa4.audio"
+    },
+    "cuba-0-2-pilihan-3": {
+      "text": "pisang kedua.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/64568357f62c1e41310cc48dfb6da37b_speech_34a21694.audio"
+    },
+    "cuba-0-2-pilihan-4": {
+      "text": "mangga ketiga.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8ef94edc0bf7d16189ea8c7cf73d6130_speech_0ea1a950.audio"
+    },
+    "cuba-0-cuba": {
+      "text": "Lihat bentuk mangga. Sentuh mangga yang belum bertanda.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/21628b5f74c7431770836c76e396bd99_speech_54f9f0c4.audio"
+    },
+    "cuba-0-betul": {
+      "text": "Bagus! Tiga mangga sudah diasingkan. Tekan Cuba seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c1cd71b1a4b867975f5149db1c0bf1ed_speech_b606b5e7.audio"
+    },
+    "cuba-1-0": {
+      "text": "Sentuh setiap bola sekali. Perhatikan gundal kelima.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/29fc6f83451edf7e60b0a20b80c3e1ec_speech_a03f0890.audio"
+    },
+    "cuba-1-0-pilihan-0": {
+      "text": "bola pertama.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2d55e86165848c8972672a7b0dd7017c_speech_822d7008.audio"
+    },
+    "cuba-1-0-pilihan-1": {
+      "text": "bola kedua.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8852151a5eacc36db8e3ca472f8e8698_speech_bdfbb2e7.audio"
+    },
+    "cuba-1-0-pilihan-2": {
+      "text": "bola ketiga.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1c68500248d4e49392d385e7ae7b77d8_speech_1367eeb1.audio"
+    },
+    "cuba-1-0-pilihan-3": {
+      "text": "bola keempat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e6b95592c5b88c449846305997f51af3_speech_2660a3a6.audio"
+    },
+    "cuba-1-0-pilihan-4": {
+      "text": "bola kelima.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ae09c70c6cd9d05d2ededa08417e3d4b_speech_2e1aa6ca.audio"
+    },
+    "cuba-1-1": {
+      "text": "Sentuh bola yang belum bertanda.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/cd72d1c05da6c972112a8d35e146eaac_speech_ec9bb45b.audio"
+    },
+    "cuba-1-1-pilihan-0": {
+      "text": "bola pertama.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2d55e86165848c8972672a7b0dd7017c_speech_822d7008.audio"
+    },
+    "cuba-1-1-pilihan-1": {
+      "text": "bola kedua.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8852151a5eacc36db8e3ca472f8e8698_speech_bdfbb2e7.audio"
+    },
+    "cuba-1-1-pilihan-2": {
+      "text": "bola ketiga.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1c68500248d4e49392d385e7ae7b77d8_speech_1367eeb1.audio"
+    },
+    "cuba-1-1-pilihan-3": {
+      "text": "bola keempat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e6b95592c5b88c449846305997f51af3_speech_2660a3a6.audio"
+    },
+    "cuba-1-1-pilihan-4": {
+      "text": "bola kelima.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ae09c70c6cd9d05d2ededa08417e3d4b_speech_2e1aa6ca.audio"
+    },
+    "cuba-1-2": {
+      "text": "Sentuh bola yang belum bertanda.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/cd72d1c05da6c972112a8d35e146eaac_speech_ec9bb45b.audio"
+    },
+    "cuba-1-2-pilihan-0": {
+      "text": "bola pertama.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2d55e86165848c8972672a7b0dd7017c_speech_822d7008.audio"
+    },
+    "cuba-1-2-pilihan-1": {
+      "text": "bola kedua.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8852151a5eacc36db8e3ca472f8e8698_speech_bdfbb2e7.audio"
+    },
+    "cuba-1-2-pilihan-2": {
+      "text": "bola ketiga.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1c68500248d4e49392d385e7ae7b77d8_speech_1367eeb1.audio"
+    },
+    "cuba-1-2-pilihan-3": {
+      "text": "bola keempat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e6b95592c5b88c449846305997f51af3_speech_2660a3a6.audio"
+    },
+    "cuba-1-2-pilihan-4": {
+      "text": "bola kelima.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ae09c70c6cd9d05d2ededa08417e3d4b_speech_2e1aa6ca.audio"
+    },
+    "cuba-1-3": {
+      "text": "Sentuh bola yang belum bertanda.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/cd72d1c05da6c972112a8d35e146eaac_speech_ec9bb45b.audio"
+    },
+    "cuba-1-3-pilihan-0": {
+      "text": "bola pertama.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2d55e86165848c8972672a7b0dd7017c_speech_822d7008.audio"
+    },
+    "cuba-1-3-pilihan-1": {
+      "text": "bola kedua.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8852151a5eacc36db8e3ca472f8e8698_speech_bdfbb2e7.audio"
+    },
+    "cuba-1-3-pilihan-2": {
+      "text": "bola ketiga.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1c68500248d4e49392d385e7ae7b77d8_speech_1367eeb1.audio"
+    },
+    "cuba-1-3-pilihan-3": {
+      "text": "bola keempat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e6b95592c5b88c449846305997f51af3_speech_2660a3a6.audio"
+    },
+    "cuba-1-3-pilihan-4": {
+      "text": "bola kelima.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ae09c70c6cd9d05d2ededa08417e3d4b_speech_2e1aa6ca.audio"
+    },
+    "cuba-1-4": {
+      "text": "Sentuh bola yang belum bertanda.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/cd72d1c05da6c972112a8d35e146eaac_speech_ec9bb45b.audio"
+    },
+    "cuba-1-4-pilihan-0": {
+      "text": "bola pertama.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2d55e86165848c8972672a7b0dd7017c_speech_822d7008.audio"
+    },
+    "cuba-1-4-pilihan-1": {
+      "text": "bola kedua.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8852151a5eacc36db8e3ca472f8e8698_speech_bdfbb2e7.audio"
+    },
+    "cuba-1-4-pilihan-2": {
+      "text": "bola ketiga.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1c68500248d4e49392d385e7ae7b77d8_speech_1367eeb1.audio"
+    },
+    "cuba-1-4-pilihan-3": {
+      "text": "bola keempat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e6b95592c5b88c449846305997f51af3_speech_2660a3a6.audio"
+    },
+    "cuba-1-4-pilihan-4": {
+      "text": "bola kelima.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ae09c70c6cd9d05d2ededa08417e3d4b_speech_2e1aa6ca.audio"
+    },
+    "cuba-1-cuba": {
+      "text": "Sentuh bola yang belum bertanda.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/cd72d1c05da6c972112a8d35e146eaac_speech_ec9bb45b.audio"
+    },
+    "cuba-1-betul": {
+      "text": "Bagus! Tanda kelima menyilang empat garis tegak. Tekan Cuba seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0084b3e3ef870c7f7d4b5442d9b6b2b2_speech_86b41c11.audio"
+    },
+    "cuba-2-0": {
+      "text": "Lihat gundal pada baris Kucing. Pilih bilangannya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/632e0bee5ae2967ec189b1337e56e8d0_speech_9fb2fcab.audio"
+    },
+    "cuba-2-0-pilihan-0": {
+      "text": "dua.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/db12b0a8d844b0f9f6383b6be14736ec_speech_d2efd198.audio"
+    },
+    "cuba-2-0-pilihan-1": {
+      "text": "tiga.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8844f6ad9ef03e7b73ff4987e0ce6611_speech_8b6f52d2.audio"
+    },
+    "cuba-2-0-pilihan-2": {
+      "text": "empat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d58ba2430f9576073214f2a3605ba4f2_speech_df7c5c1a.audio"
+    },
+    "cuba-2-cuba": {
+      "text": "Kira semua garis pada baris Kucing.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fd026c5dba3b8ea4dbfb7a09f1d63106_speech_44a84134.audio"
+    },
+    "cuba-2-betul": {
+      "text": "Betul! Tiga rakan memilih kucing. Tekan Pergi ke Ingat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/677fb25f7c71afc45a8f2cd7fab40246_speech_f0fff91f.audio"
+    },
+    "ingat-0-teka": {
+      "text": "Satu benda, berapa gundal? Sentuh kad untuk semak.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/295bc33c2cd05288100ce8c37ef6467b_speech_25ca430d.audio"
+    },
+    "ingat-0-jawapan": {
+      "text": "Satu benda, satu gundal. Tekan Kad seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e96a9ea24f4db1405f73074b2d1eb2a2_speech_4f770ff0.audio"
+    },
+    "ingat-1-teka": {
+      "text": "Bagaimana buat gundal kelima? Sentuh kad untuk semak.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/396559555a657abd669d08cee238c0be_speech_4f19adb1.audio"
+    },
+    "ingat-1-jawapan": {
+      "text": "Tanda kelima menyilang empat garis tegak. Semuanya lima. Tekan Kad seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4dfbd377b1ac61cfe2e88d6861187c4e_speech_3716afee.audio"
+    },
+    "ingat-2-teka": {
+      "text": "Apa ditulis dalam petak Bilangan? Sentuh kad untuk semak.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e57f3139a16fe782f156d36fb13db76c_speech_83658414.audio"
+    },
+    "soalan-0-pilihan-2": {
+      "text": "Botol A sahaja.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9526b25814acc01fb82b2f423da15f14_speech_e388be32.audio"
+    },
+    "soalan-1-pilihan-0": {
+      "text": "dua.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/db12b0a8d844b0f9f6383b6be14736ec_speech_d2efd198.audio"
+    },
+    "soalan-1-pilihan-2": {
+      "text": "tiga.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8844f6ad9ef03e7b73ff4987e0ce6611_speech_8b6f52d2.audio"
+    },
+    "soalan-4-pilihan-2": {
+      "text": "empat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d58ba2430f9576073214f2a3605ba4f2_speech_df7c5c1a.audio"
+    },
+    "soalan-7-pilihan-1": {
+      "text": "dua.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/db12b0a8d844b0f9f6383b6be14736ec_speech_d2efd198.audio"
+    },
+    "soalan-7-pilihan-2": {
+      "text": "tiga.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8844f6ad9ef03e7b73ff4987e0ce6611_speech_8b6f52d2.audio"
+    }
+  }
+}
