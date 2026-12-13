@@ -254,5 +254,77 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/bab82ed6e9c146acafc43f1046f6d687_speech_0f5d5487.audio",
     "model": "gemini_2_5_flash_tts",
     "voice": "Leda"
+  },
+  "soalan-0": {
+    "input": "Berapa cawan air dari jag? Sentuh satu jawapan.\n\nlima cawan.\n\ntiga cawan.\n\nempat cawan.",
+    "parts": [
+      {
+        "slot": "soalan-0-stem",
+        "text": "Berapa cawan air dari jag? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-0-pilihan-0",
+        "text": "lima cawan."
+      },
+      {
+        "slot": "soalan-0-pilihan-1",
+        "text": "tiga cawan."
+      },
+      {
+        "slot": "soalan-0-pilihan-2",
+        "text": "empat cawan."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ead0b2b9e115852b8bd791c4352af684_speech_3fcecea4.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "soalan-6": {
+    "input": "A tiga cawan kecil dan B dua cawan besar. Boleh terus pilih A sebagai paling banyak? Sentuh satu jawapan.\n\nYa, tiga lebih daripada dua.\n\nBelum, sukat dengan cawan yang sama.\n\nTidak, dua lebih daripada tiga.",
+    "parts": [
+      {
+        "slot": "soalan-6-stem",
+        "text": "A tiga cawan kecil dan B dua cawan besar. Boleh terus pilih A sebagai paling banyak? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-6-pilihan-0",
+        "text": "Ya, tiga lebih daripada dua."
+      },
+      {
+        "slot": "soalan-6-pilihan-1",
+        "text": "Belum, sukat dengan cawan yang sama."
+      },
+      {
+        "slot": "soalan-6-pilihan-2",
+        "text": "Tidak, dua lebih daripada tiga."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/70b417c98fea8ef477fb123fccde69ce_speech_0f2ca058.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "soalan-9": {
+    "input": "Pokok perlu tepat lima cawan. Jag mana sesuai? Sentuh satu jawapan.\n\nA, empat cawan.\n\nB, lima cawan.\n\nC, enam cawan.",
+    "parts": [
+      {
+        "slot": "soalan-9-stem",
+        "text": "Pokok perlu tepat lima cawan. Jag mana sesuai? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-9-pilihan-0",
+        "text": "A, empat cawan."
+      },
+      {
+        "slot": "soalan-9-pilihan-1",
+        "text": "B, lima cawan."
+      },
+      {
+        "slot": "soalan-9-pilihan-2",
+        "text": "C, enam cawan."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ad79268d6bb68c35b8064393a3576e74_speech_92d48c49.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
   }
 }
