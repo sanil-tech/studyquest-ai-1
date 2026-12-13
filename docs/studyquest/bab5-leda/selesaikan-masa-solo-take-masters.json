@@ -128,5 +128,70 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/16aee7ca86edfd96da2cd479344b7a19_speech_a0266fd2.audio",
     "model": "gemini_2_5_flash_tts",
     "voice": "Leda"
+  },
+  "teroka-3-0": {
+    "prefix": "teroka-3-0",
+    "parts": [
+      {
+        "slot": "teroka-3-0",
+        "text": "Hari Sukan diadakan selepas bulan Jun. Lihat jalur bulan. Tekan Lihat langkah seterusnya."
+      }
+    ],
+    "input": "Hari Sukan diadakan selepas bulan Jun. Lihat jalur bulan. Tekan Lihat langkah seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fa27217fb2447980f7d33f0f02b32839_speech_0de31dd5.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "teroka-3-1": {
+    "prefix": "teroka-3-1",
+    "parts": [
+      {
+        "slot": "teroka-3-1",
+        "text": "Selepas Jun ialah Julai. Hari Sukan diadakan pada bulan Julai. Tekan Lihat langkah seterusnya."
+      }
+    ],
+    "input": "Selepas Jun ialah Julai. Hari Sukan diadakan pada bulan Julai. Tekan Lihat langkah seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d46640c0032ce9eab752b32652a2a719_speech_db2c0eda.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "teroka-3-2": {
+    "prefix": "teroka-3-2",
+    "parts": [
+      {
+        "slot": "teroka-3-2",
+        "text": "Pondok dibuka dari Selasa hingga Khamis. Senaraikan Selasa, Rabu dan Khamis. Tekan Lihat langkah seterusnya."
+      }
+    ],
+    "input": "Pondok dibuka dari Selasa hingga Khamis. Senaraikan Selasa, Rabu dan Khamis. Tekan Lihat langkah seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0e70e4993e666cb63ae22e7ce0b6c9a4_speech_6fafe688.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "teroka-3-3": {
+    "prefix": "teroka-3-3",
+    "parts": [
+      {
+        "slot": "teroka-3-3",
+        "text": "Pada baris Mula, tertulis pukul sembilan pagi. Itulah waktu pondok dibuka. Tekan Pergi ke Cuba."
+      }
+    ],
+    "input": "Pada baris Mula, tertulis pukul sembilan pagi. Itulah waktu pondok dibuka. Tekan Pergi ke Cuba.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ca758b130450649766947bc99dd521e5_speech_5152fd64.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "cuba-betul-0": {
+    "prefix": "cuba-betul-0",
+    "parts": [
+      {
+        "slot": "cuba-betul-0",
+        "text": "Bagus! Jam menunjukkan pukul tujuh suku. Gambar menunjukkan pagi. Tekan Cuba seterusnya."
+      }
+    ],
+    "input": "Bagus! Jam menunjukkan pukul tujuh suku. Gambar menunjukkan pagi. Tekan Cuba seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d322f84d6aaee78c87461f13ba19a456_speech_c1b965c3.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
   }
 }
