@@ -5,7 +5,7 @@ export const MONTHS=["Januari","Februari","Mac","April","Mei","Jun","Julai","Ogo
 const d=(i,n=3)=>Array.from({length:n},(_,j)=>DAYS[(i+j+7)%7]);
 const m=(i,n=3)=>Array.from({length:n},(_,j)=>MONTHS[(i+j+12)%12]);
 const strip=(items,labels=[],focus=null)=>({kind:"strip",items,labels,focus});
-const clock=(hour,minute,scene)=>({kind:"clock",reading:{hour,minute},scene});
+const clock=(hour,minute,scene,focus)=>({kind:"clock",reading:{hour,minute},scene,focus});
 const timetable=(items)=>({kind:"timetable",items});
 const ex=(title,beats)=>({title,beats:beats.map(([copy,visual])=>({copy,visual}))});
 const choices=(prompt,visual,options,answer,feedback,hint)=>({prompt,visual,options,correct:options.indexOf(answer),feedback,hint});
@@ -15,7 +15,8 @@ const open=timetable([["Hari","Selasa hingga Khamis"],["Mula","Pukul 9 pagi"],["
 export const KALENDAR_EXPLORE=[
  ex("Hari dalam seminggu",[
   ["Satu minggu ada tujuh hari.",strip(DAYS)],
-  ...DAYS.map((name,i)=>[name+".",strip(DAYS,[],i)]),
+  ["Sebut bersama Suku: Isnin, Selasa, Rabu, Khamis.",strip(DAYS,[],[0,1,2,3])],
+  ["Sambung: Jumaat, Sabtu, Ahad.",strip(DAYS,[],[4,5,6])],
   ["Selepas Ahad, kita kembali ke Isnin.",strip(d(5,4),[],2)],
   ["Tujuh hari berturut-turut juga satu minggu, walaupun kita mula pada Khamis.",strip(d(3,7))]
  ]),
@@ -28,7 +29,8 @@ export const KALENDAR_EXPLORE=[
  ]),
  ex("Bulan dalam setahun",[
   ["Satu tahun ada dua belas bulan. Januari bulan pertama.",strip(m(0,6),["1","2","3","4","5","6"],0)],
-  ...MONTHS.map((name,i)=>[name+".",strip(m(i<6?0:6,6),i<6?["1","2","3","4","5","6"]:["7","8","9","10","11","12"],i%6)]),
+  ["Sebut bersama Suku: Januari, Februari, Mac, April, Mei, Jun.",strip(m(0,6),["1","2","3","4","5","6"],[0,1,2,3,4,5])],
+  ["Sambung: Julai, Ogos, September, Oktober, November, Disember.",strip(m(6,6),["7","8","9","10","11","12"],[0,1,2,3,4,5])],
   ["Sebelum Mei ialah April. Selepas Mei ialah Jun.",strip(m(3),[],1)],
   ["Selepas Disember ialah Januari dalam tahun baharu.",strip(m(10),[],2)]
  ]),
@@ -40,8 +42,8 @@ export const KALENDAR_EXPLORE=[
 export const SELESAI_EXPLORE=[
  ex("Lihat jam pada kad",[
   ["Aina menyiram bunga. Apakah waktu pada jam?",clock(8,15,"pagi")],
-  ["Jarum panjang di nombor tiga. Itu suku.",clock(8,15,"pagi")],
-  ["Jarum pendek sudah melepasi lapan. Sebut pukul lapan suku.",clock(8,15,"pagi")]
+  ["Jarum panjang di nombor tiga. Itu suku.",clock(8,15,"pagi","long")],
+  ["Jarum pendek sudah melepasi lapan. Sebut pukul lapan suku.",clock(8,15,"pagi","short")]
  ]),
  ex("Lihat gambar dan jam",[
   ["Adam membaca buku. Di luar gelap dan ada bulan. Waktu itu malam.",clock(8,30,"malam")],
@@ -59,7 +61,6 @@ export const SELESAI_EXPLORE=[
   ["Pada baris Mula, tertulis pukul sembilan pagi. Itulah waktu pondok dibuka.",open]
  ])
 ];
-const day=(i,labels,focus)=>strip(d(i,labels.length),labels,focus);
 const wh=["Hari ini","Esok","Lusa"];
 const today=["Semalam","Hari ini","Esok"];
 export const KALENDAR_CUBA=[
@@ -115,18 +116,20 @@ export const SELESAI_QUIZ=[
 export const NEXT_DEMO="Contoh seterusnya";
 const NEXT_CUBA="Cuba seterusnya", NEXT_CARD="Kad seterusnya", BONUS="Nak cuba lagi? Jom jawab lima soalan bonus.";
 function spoken(text){return text.replace(/\b(\d+)\b/g,(n)=>["sifar","satu","dua","tiga","empat","lima","enam","tujuh","lapan","sembilan","sepuluh","sebelas","dua belas"][+n]??n)}
+const readAid=model=>model?.kind==="timetable"?model.items.map(row=>row.join(": ")+".").join(" "):"";
+const promptWithAid=(copy,visual)=>[copy,readAid(visual),"Sentuh satu jawapan."].filter(Boolean).join(" ");
 export function dayMonthScripts({storyText,mission,closing,explore,tasks,recap,questions}){
  const s={opening:[JAM_GREETING,storyText,mission].join(" "),closing,"bonus-intro":BONUS,"bonus-done":"Syabas! Semua soalan bonus selesai."};
  explore.forEach((e,i)=>e.beats.forEach((x,j)=>s[`teroka-${i}-${j}`]=x.copy+" Tekan "+(j<e.beats.length-1?"Lihat langkah seterusnya":i<explore.length-1?NEXT_DEMO:"Pergi ke Cuba")+"."));
  tasks.forEach((x,i)=>{
-  s[`cuba-${i}-stem`]=x.prompt+" Sentuh satu jawapan.";
+  s[`cuba-${i}-stem`]=promptWithAid(x.prompt,x.visual);
   x.options.forEach((o,j)=>s[`cuba-${i}-pilihan-${j}`]=o+".");
   s[`cuba-betul-${i}`]="Bagus! "+x.feedback+" Tekan "+(i<tasks.length-1?NEXT_CUBA:"Pergi ke Ingat")+".";
   s[`cuba-cuba-${i}`]="Cuba lagi. "+x.hint;
  });
  recap.forEach((x,i)=>{s[`ingat-teka-${i}`]=x.front+" Sentuh kad untuk semak.";s[`ingat-${i}`]=x.definition+" Tekan "+(i<recap.length-1?NEXT_CARD:"Pergi ke Pengukuhan")+".";});
  questions.forEach((x,i)=>{
-  s[`soalan-${i}-stem`]=x.stem+" Sentuh satu jawapan.";
+  s[`soalan-${i}-stem`]=promptWithAid(x.stem,x.visual);
   x.options.forEach((o,j)=>s[`soalan-${i}-pilihan-${j}`]=o+".");
   s[`betul-${i}`]="Betul! "+x.explanation+" Tekan "+(i===4?"Selesai":i===9?"Selesai Bonus":"Soalan seterusnya")+".";
   s[`cuba-soalan-${i}`]="Cuba lagi. "+x.retry;
