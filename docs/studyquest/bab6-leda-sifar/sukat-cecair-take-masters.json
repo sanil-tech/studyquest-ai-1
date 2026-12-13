@@ -1,0 +1,162 @@
+{
+  "cuba-0-0": {
+    "input": "Sentuh cawan untuk tuang sukatan pertama.\n\nTuang satu cawan.\n\nSudah kosong.",
+    "parts": [
+      {
+        "slot": "cuba-0-0",
+        "text": "Sentuh cawan untuk tuang sukatan pertama."
+      },
+      {
+        "slot": "cuba-0-0-pilihan-0",
+        "text": "Tuang satu cawan."
+      },
+      {
+        "slot": "cuba-0-0-pilihan-1",
+        "text": "Sudah kosong."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/70475986780a19fd6e1df345763a483f_speech_a512eff1.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "cuba-0-3": {
+    "input": "Sentuh cawan untuk tuang satu sukatan lagi.\n\nTuang satu cawan.\n\nSudah kosong.",
+    "parts": [
+      {
+        "slot": "cuba-0-3",
+        "text": "Sentuh cawan untuk tuang satu sukatan lagi."
+      },
+      {
+        "slot": "cuba-0-3-pilihan-0",
+        "text": "Tuang satu cawan."
+      },
+      {
+        "slot": "cuba-0-3-pilihan-1",
+        "text": "Sudah kosong."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e37c4d3473ce760843c8a1d3edff9d4e_speech_a00d6a2d.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "cuba-1-0": {
+    "input": "Sentuh jag merah untuk menyukat.\n\nSukat jag merah.\n\nSukat jag kuning.",
+    "parts": [
+      {
+        "slot": "cuba-1-0",
+        "text": "Sentuh jag merah untuk menyukat."
+      },
+      {
+        "slot": "cuba-1-0-pilihan-0",
+        "text": "Sukat jag merah."
+      },
+      {
+        "slot": "cuba-1-0-pilihan-1",
+        "text": "Sukat jag kuning."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/014752db907e19632e6098baaa8d7b8e_speech_13705af0.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "cuba-1-1": {
+    "input": "Sentuh jag kuning untuk menyukat.\n\nSukat jag merah.\n\nSukat jag kuning.",
+    "parts": [
+      {
+        "slot": "cuba-1-1",
+        "text": "Sentuh jag kuning untuk menyukat."
+      },
+      {
+        "slot": "cuba-1-1-pilihan-0",
+        "text": "Sukat jag merah."
+      },
+      {
+        "slot": "cuba-1-1-pilihan-1",
+        "text": "Sukat jag kuning."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/41dd3a0464ad21c9d9052ba2e26b4466_speech_55f6cdf6.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "cuba-0-1": {
+    "input": "Sentuh cawan untuk tuang satu sukatan lagi.\n\nTuang satu cawan.\n\nSudah kosong.",
+    "parts": [
+      {
+        "slot": "cuba-0-1",
+        "text": "Sentuh cawan untuk tuang satu sukatan lagi."
+      },
+      {
+        "slot": "cuba-0-1-pilihan-0",
+        "text": "Tuang satu cawan."
+      },
+      {
+        "slot": "cuba-0-1-pilihan-1",
+        "text": "Sudah kosong."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4cc1a3d5710b161c699f3b3d6b81c2e3_speech_edcaf736.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "cuba-0-2": {
+    "input": "Sentuh cawan untuk tuang satu sukatan lagi.\n\nTuang satu cawan.\n\nSudah kosong.",
+    "parts": [
+      {
+        "slot": "cuba-0-2",
+        "text": "Sentuh cawan untuk tuang satu sukatan lagi."
+      },
+      {
+        "slot": "cuba-0-2-pilihan-0",
+        "text": "Tuang satu cawan."
+      },
+      {
+        "slot": "cuba-0-2-pilihan-1",
+        "text": "Sudah kosong."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f1a88ca3791dbfaa42a90d52f2e48527_speech_e2ab94f7.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "cuba-0-4": {
+    "input": "Bekas sudah kosong. Tekan Sudah kosong.\n\nTuang satu cawan.\n\nSudah kosong.",
+    "parts": [
+      {
+        "slot": "cuba-0-4",
+        "text": "Bekas sudah kosong. Tekan Sudah kosong."
+      },
+      {
+        "slot": "cuba-0-4-pilihan-0",
+        "text": "Tuang satu cawan."
+      },
+      {
+        "slot": "cuba-0-4-pilihan-1",
+        "text": "Sudah kosong."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2682428631ff6dfa5725dc4cdf607076_speech_67a872d1.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "cuba-1-2": {
+    "input": "Sentuh jag yang mengandungi lebih banyak air.\n\nJag kuning.\n\nJag merah.",
+    "parts": [
+      {
+        "slot": "cuba-1-2",
+        "text": "Sentuh jag yang mengandungi lebih banyak air."
+      },
+      {
+        "slot": "cuba-1-2-pilihan-0",
+        "text": "Jag kuning."
+      },
+      {
+        "slot": "cuba-1-2-pilihan-1",
+        "text": "Jag merah."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f5ce85e41658dd11bbd8eb23087b8f80_speech_bf5077a5.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  }
+}
