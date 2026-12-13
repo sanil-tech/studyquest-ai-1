@@ -248,5 +248,105 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/20423b174e5c5eec056623b838c61747_speech_8af05473.audio",
     "model": "gemini_2_5_flash_tts",
     "voice": "Leda"
+  },
+  "soalan-9": {
+    "prefix": "soalan-9",
+    "parts": [
+      {
+        "slot": "soalan-9-stem",
+        "text": "Lihat jadual. Pukul berapa pondok ditutup? Hari: Selasa hingga Khamis. Mula: Pukul sembilan pagi. Tutup: Pukul lima petang. Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-9-pilihan-0",
+        "text": "pukul lima petang."
+      },
+      {
+        "slot": "soalan-9-pilihan-1",
+        "text": "pukul sembilan pagi."
+      },
+      {
+        "slot": "soalan-9-pilihan-2",
+        "text": "pukul lima pagi."
+      }
+    ],
+    "input": "Lihat jadual. Pukul berapa pondok ditutup? Hari: Selasa hingga Khamis. Mula: Pukul sembilan pagi. Tutup: Pukul lima petang. Sentuh satu jawapan.\n\npukul lima petang.\n\npukul sembilan pagi.\n\npukul lima pagi.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6234c021559d9dd56b8567153fa544b7_speech_29665159.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "cuba-1": {
+    "prefix": "cuba-1",
+    "parts": [
+      {
+        "slot": "cuba-1-stem",
+        "text": "Bilakah Adam membaca buku? Sentuh satu jawapan."
+      },
+      {
+        "slot": "cuba-1-pilihan-0",
+        "text": "pukul sembilan setengah pagi."
+      },
+      {
+        "slot": "cuba-1-pilihan-1",
+        "text": "pukul sembilan suku malam."
+      },
+      {
+        "slot": "cuba-1-pilihan-2",
+        "text": "pukul sembilan setengah malam."
+      }
+    ],
+    "input": "Bilakah Adam membaca buku? Sentuh satu jawapan.\n\npukul sembilan setengah pagi.\n\npukul sembilan suku malam.\n\npukul sembilan setengah malam.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e4111900f5027aa3dd0ce3d26bf80246_speech_4fdc6aad.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "cuba-3": {
+    "prefix": "cuba-3",
+    "parts": [
+      {
+        "slot": "cuba-3-stem",
+        "text": "Hari Sukan selepas bulan Mac. Bulan apakah itu? Sentuh satu jawapan."
+      },
+      {
+        "slot": "cuba-3-pilihan-0",
+        "text": "Mei."
+      },
+      {
+        "slot": "cuba-3-pilihan-1",
+        "text": "Februari."
+      },
+      {
+        "slot": "cuba-3-pilihan-2",
+        "text": "April."
+      }
+    ],
+    "input": "Hari Sukan selepas bulan Mac. Bulan apakah itu? Sentuh satu jawapan.\n\nMei.\n\nFebruari.\n\nApril.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/26e0edd1a4bb41d71a5d563bffb77eaa_speech_8356df10.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "cuba-2": {
+    "prefix": "cuba-2",
+    "parts": [
+      {
+        "slot": "cuba-2-stem",
+        "text": "Hari ini Jumaat. Lusa, Aina ke pondok. Hari apa? Sentuh satu jawapan."
+      },
+      {
+        "slot": "cuba-2-pilihan-0",
+        "text": "Ahad."
+      },
+      {
+        "slot": "cuba-2-pilihan-1",
+        "text": "Sabtu."
+      },
+      {
+        "slot": "cuba-2-pilihan-2",
+        "text": "Isnin."
+      }
+    ],
+    "input": "Hari ini Jumaat. Lusa, Aina ke pondok. Hari apa? Sentuh satu jawapan.\n\nAhad.\n\nSabtu.\n\nIsnin.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e271e1cec25cc4719e70400ddf170d49_speech_a0fcade9.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
   }
 }
