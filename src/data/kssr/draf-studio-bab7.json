@@ -10,12 +10,13 @@
       "title": "Kotak alat Pameran Bentuk",
       "text": "Aina dan Adam membawa enam objek ke Pondok Bentuk. Kad nama mereka tercampur.",
       "task": "Padankan setiap objek dengan nama bentuknya.",
-      "artPrompt": "Ilustrasi cerita 3D realistik mesra murid Tahun 1 Malaysia, cahaya lembut, pulau tropika Sabah, format 2:1; objek utama mudah dilihat tanpa teks AI. Enam model mudah: dadu, kotak kasut, tin, kon trafik tanpa tapak tambahan, bola dan piramid dengan tapak empat segi sama."
+      "artPrompt": "Ilustrasi cerita 3D realistik mesra murid Tahun 1 Malaysia, cahaya lembut, pulau tropika Sabah, format 2:1; objek utama mudah dilihat tanpa teks AI. Enam model mudah: dadu, kotak kasut, tin, topi pesta berbentuk kon tanpa brim, bola dan piramid dengan tapak empat segi sama.",
+      "greeting": "Hai, apa khabar? Dah sedia untuk mulakan pengembaraan hari ini?"
     },
     "teroka": [
       {
         "title": "Kubus dan kuboid",
-        "say": "Pusing dadu dan kotak kasut. Dadu menyerupai kubus. Kotak kasut menyerupai kuboid.",
+        "say": "Lihat Suku pusing dadu dan kotak kasut. Dadu berbentuk kubus. Kotak kasut berbentuk kuboid.",
         "visual": {
           "kind": "diagram-brief",
           "label": "Dadu dan kotak kasut"
@@ -23,15 +24,15 @@
       },
       {
         "title": "Silinder dan kon",
-        "say": "Lihat tin dan kon. Tin menyerupai silinder. Kon ini tirus ke satu hujung.",
+        "say": "Tin berbentuk silinder. Topi pesta ini berbentuk kon.",
         "visual": {
           "kind": "diagram-brief",
-          "label": "Tin dan kon geometri"
+          "label": "Tin dan topi pesta berbentuk kon, tanpa brim"
         }
       },
       {
         "title": "Sfera dan piramid",
-        "say": "Bola menyerupai sfera. Piramid ini ada tapak segi empat sama. Mari pusing dan lihat tapaknya.",
+        "say": "Bola berbentuk sfera. Ini piramid. Lihat tapaknya: segi empat sama.",
         "visual": {
           "kind": "diagram-brief",
           "label": "Bola dan piramid bertapak segi empat sama"
@@ -40,35 +41,35 @@
     ],
     "cuba": [
       {
-        "prompt": "Lihat dan sentuh dadu.",
+        "prompt": "Sentuh objek berbentuk kubus.",
         "items": [
           "Dadu",
           "Tin",
           "Bola"
         ],
         "answer": "Dadu",
-        "hint": "Cari objek seperti kotak kecil dengan muka persegi.",
-        "feedback": "Dadu menyerupai kubus.",
+        "hint": "Cari objek seperti kotak kecil. Mukanya segi empat sama.",
+        "feedback": "Dadu berbentuk kubus.",
         "tapOrder": [
           "Dadu"
         ]
       },
       {
-        "prompt": "Sentuh model kotak yang memanjang.",
+        "prompt": "Sentuh objek berbentuk kuboid.",
         "items": [
           "Dadu",
           "Kotak kasut",
           "Bola"
         ],
         "answer": "Kotak kasut",
-        "hint": "Bandingkan bentuk dua kotak.",
-        "feedback": "Kotak kasut menyerupai kuboid.",
+        "hint": "Cari kotak yang memanjang.",
+        "feedback": "Kotak kasut berbentuk kuboid.",
         "tapOrder": [
           "Kotak kasut"
         ]
       },
       {
-        "prompt": "Dengar: kon, kemudian silinder. Sentuh kedua-duanya mengikut urutan itu.",
+        "prompt": "Sentuh kon dahulu. Kemudian, sentuh silinder.",
         "items": [
           "Tin lurus",
           "Topi pesta berbentuk kon",
@@ -83,7 +84,7 @@
         ]
       },
       {
-        "prompt": "Sentuh model bola dan piramid bertapak segi empat sama.",
+        "prompt": "Sentuh sfera dan piramid.",
         "items": [
           "Bola",
           "Piramid bertapak segi empat sama",
@@ -281,9 +282,9 @@
     ],
     "closing": {
       "title": "Misi Berjaya",
-      "text": "Syabas! Suku, Aina dan Adam meletakkan enam objek pada dulang pameran yang betul.",
+      "text": "Syabas! Suku, Aina dan Adam meletakkan enam objek pada dulang pameran yang betul. Terima kasih kerana belajar dengan Suku!",
       "skill": "Menamakan kubus, kuboid, silinder, kon, sfera dan piramid bertapak segi empat sama.",
-      "artPrompt": "Babak penutup menyambung gambar pembukaan, watak dan rupa objek kekal, format 2:1, tanpa teks AI. Enam model mudah: dadu, kotak kasut, tin, kon trafik tanpa tapak tambahan, bola dan piramid dengan tapak empat segi sama. Perubahan selepas misi: Suku, Aina dan Adam meletakkan enam objek pada dulang pameran yang betul."
+      "artPrompt": "Babak penutup menyambung gambar pembukaan, watak dan rupa objek kekal, format 2:1, tanpa teks AI. Enam model mudah: dadu, kotak kasut, tin, topi pesta berbentuk kon tanpa brim, bola dan piramid dengan tapak empat segi sama. Perubahan selepas misi: Suku, Aina dan Adam meletakkan enam objek pada dulang pameran yang betul."
     }
   },
   {
@@ -295,9 +296,10 @@
     "objective": "Membezakan permukaan rata, permukaan melengkung, sisi dan bucu pada bentuk tiga dimensi.",
     "opening": {
       "title": "Jejak Jari Suku",
-      "text": "Pada meja pameran, Suku meletakkan model kubus, kon dan bola. Adam mahu tahu bahagian yang boleh disentuh.",
+      "text": "Suku susun enam bentuk di meja Pameran Bentuk. Adam mahu tahu bahagian setiap bentuk.",
       "task": "Cari dan tunjuk permukaan, sisi dan bucu.",
-      "artPrompt": "Ilustrasi cerita 3D realistik mesra murid Tahun 1 Malaysia, cahaya lembut, pulau tropika Sabah, format 2:1; objek utama mudah dilihat tanpa teks AI. Suku menunjukkan kubus, kon dan sfera pada meja kayu; setiap model tanpa corak yang menyerupai label."
+      "artPrompt": "Pondok Bentuk yang sama; meja kayu dengan kubus, kuboid, piramid bertapak segi empat sama, kon, silinder dan sfera; Suku pembimbing di sisi. Kekalkan susunan dan warna objek untuk penutup.",
+      "greeting": "Hai, apa khabar? Dah sedia untuk mulakan pengembaraan hari ini?"
     },
     "teroka": [
       {
@@ -318,7 +320,7 @@
       },
       {
         "title": "Bucu",
-        "say": "Sentuh hujung runcing kubus. Bahagian itu ialah bucu. Lihat juga bucu kon.",
+        "say": "Lihat titik di penjuru kubus. Itu bucu. Kon juga ada satu bucu.",
         "visual": {
           "kind": "diagram-brief",
           "label": "Kubus dan kon; sorot bucu satu demi satu"
@@ -334,7 +336,7 @@
       },
       {
         "title": "Bandingkan kubus dan kuboid",
-        "say": "Pusing kedua-dua blok. Setiap blok ada enam permukaan rata, dua belas sisi dan lapan bucu. Kira setiap bahagian sekali sahaja.",
+        "say": "Kubus dan kuboid masing-masing ada enam permukaan rata, dua belas sisi lurus dan lapan bucu. Semua permukaan kubus sama besar.",
         "visual": {
           "kind": "diagram-brief",
           "label": "Kubus dan kuboid memanjang; pandangan boleh dipusing. Kira 6 muka satu demi satu, 12 sisi (4 atas, 4 bawah, 4 tegak), kemudian 8 bucu (4 atas, 4 bawah)."
@@ -342,10 +344,10 @@
       },
       {
         "title": "Jejak piramid tapak segi empat sama",
-        "say": "Piramid ini ada satu tapak segi empat sama. Empat permukaan segi tiga bertemu di puncak. Kira bucu di tapak, kemudian tambah satu di puncak.",
+        "say": "Piramid ini ada lima permukaan rata: satu tapak dan empat permukaan segi tiga. Ada lapan sisi lurus dan lima bucu.",
         "visual": {
           "kind": "diagram-brief",
-          "label": "Piramid tapak segi empat sama; pusing untuk nampak tapak, sorot empat muka segi tiga, letakkan titik pada empat bucu tapak dan satu puncak."
+          "label": "Putar piramid bertapak persegi. Tunjuk satu muka demi satu (5), satu sisi lurus demi satu (8), satu bucu demi satu (5). Bezakan garis tapak dan garis ke puncak."
         }
       },
       {
@@ -359,7 +361,7 @@
     ],
     "cuba": [
       {
-        "prompt": "Sentuh satu permukaan rata pada kubus: muka atas.",
+        "prompt": "Sentuh satu permukaan rata pada kubus.",
         "items": [
           "Muka atas",
           "Sisi kanan bertanda",
@@ -446,6 +448,10 @@
       {
         "front": "Berapa bucu piramid tapak segi empat sama?",
         "back": "Lima: empat di tapak dan satu di puncak."
+      },
+      {
+        "front": "Berapa sisi lurus pada piramid ini?",
+        "back": "Lapan. Empat di tapak dan empat menuju puncak."
       }
     ],
     "core": [
@@ -557,18 +563,18 @@
         }
       },
       {
-        "ask": "Berapa permukaan rata pada kubus?",
+        "ask": "Berapa sisi lurus pada piramid ini?",
         "choices": [
+          "5",
           "8",
-          "6",
-          "4"
+          "12"
         ],
-        "answer": "6",
-        "hint": "Kira atas, bawah, depan, belakang, kiri dan kanan.",
-        "why": "Kubus mempunyai enam permukaan rata: atas, bawah, depan, belakang, kiri dan kanan.",
+        "answer": "8",
+        "hint": "Kira empat sisi di tapak. Kemudian, kira sisi menuju puncak.",
+        "why": "Empat tambah empat jadi lapan sisi lurus.",
         "visual": {
           "kind": "diagram-brief",
-          "label": "Kubus boleh dipusing; satu permukaan cerah setiap langkah"
+          "label": "Piramid bertapak persegi, pusingan atau tiga pandangan berlabel sehingga semua lapan sisi boleh dikira."
         }
       },
       {
@@ -604,9 +610,9 @@
     ],
     "closing": {
       "title": "Misi Berjaya",
-      "text": "Syabas! Adam menunjukkan permukaan rata dan bucu pada kubus. Suku menunjukkan permukaan melengkung pada bola.",
+      "text": "Syabas! Adam menunjukkan permukaan rata dan bucu pada kubus. Suku menunjukkan permukaan melengkung pada bola. Terima kasih kerana belajar dengan Suku!",
       "skill": "Membezakan permukaan rata, permukaan melengkung, sisi dan bucu pada bentuk tiga dimensi.",
-      "artPrompt": "Babak penutup menyambung gambar pembukaan, watak dan rupa objek kekal, format 2:1, tanpa teks AI. Suku menunjukkan kubus, kon dan sfera pada meja kayu; setiap model tanpa corak yang menyerupai label. Perubahan selepas misi: Adam menunjukkan permukaan rata dan bucu pada kubus. Suku menunjukkan permukaan melengkung pada bola."
+      "artPrompt": "Pondok Bentuk yang sama; meja kayu dengan kubus, kuboid, piramid bertapak segi empat sama, kon, silinder dan sfera; Suku pembimbing di sisi. Kekalkan susunan dan warna objek untuk penutup. Pada penutup, muka rata kubus disorot sebagai kawasan, satu sisi sebagai garisan, dan satu bucu sebagai titik."
     }
   },
   {
@@ -620,7 +626,8 @@
       "title": "Laluan ke Pondok Bentuk",
       "text": "Adam menyusun blok di tepi laluan. Sebahagian blok belum diletakkan dan corak perlu berulang.",
       "task": "Sentuh blok yang melengkapkan ruang kosong.",
-      "artPrompt": "Ilustrasi cerita 3D realistik mesra murid Tahun 1 Malaysia, cahaya lembut, pulau tropika Sabah, format 2:1; objek utama mudah dilihat tanpa teks AI. Laluan taman dengan blok sebenar, jelas terpisah; dua barisan contoh tanpa ruang palsu."
+      "artPrompt": "Ilustrasi cerita 3D realistik mesra murid Tahun 1 Malaysia, cahaya lembut, pulau tropika Sabah, format 2:1; objek utama mudah dilihat tanpa teks AI. Laluan taman dengan blok sebenar, jelas terpisah; dua barisan contoh tanpa ruang palsu.",
+      "greeting": "Hai, apa khabar? Dah sedia untuk mulakan pengembaraan hari ini?"
     },
     "teroka": [
       {
@@ -711,7 +718,7 @@
     ],
     "ingat": [
       {
-        "front": "Kubus, kon. Apa yang berulang dalam pola itu?",
+        "front": "Kubus, kon, kubus, kon. Apakah kumpulan yang berulang?",
         "back": "Satu kumpulan kubus, kon."
       },
       {
@@ -879,7 +886,7 @@
     ],
     "closing": {
       "title": "Misi Berjaya",
-      "text": "Syabas! Barisan blok kini lengkap. Adam menjemput Suku berjalan menuju pondok.",
+      "text": "Syabas! Barisan blok kini lengkap. Adam menjemput Suku berjalan menuju pondok. Terima kasih kerana belajar dengan Suku!",
       "skill": "Mengenal unit yang berulang dan melengkapkan pola objek tiga dimensi.",
       "artPrompt": "Babak penutup menyambung gambar pembukaan, watak dan rupa objek kekal, format 2:1, tanpa teks AI. Laluan taman dengan blok sebenar, jelas terpisah; dua barisan contoh tanpa ruang palsu. Perubahan selepas misi: Barisan blok kini lengkap. Adam menjemput Suku berjalan menuju pondok."
     }
@@ -894,8 +901,9 @@
     "opening": {
       "title": "Bengkel Pulau Bentuk",
       "text": "Aina mahu membina pondok kecil untuk Suku. Di atas meja ada blok untuk badan, bumbung dan tiang.",
-      "task": "Bengkel cerah; batu blok kuboid bertapak persegi, kubus, silinder, kon dan piramid jelas di tepi ruang kerja.",
-      "artPrompt": "Ilustrasi cerita 3D realistik mesra murid Tahun 1 Malaysia, cahaya lembut, pulau tropika Sabah, format 2:1; objek utama mudah dilihat tanpa teks AI. Bengkel cerah; batu blok kuboid, kubus, silinder, kon dan piramid jelas di tepi ruang kerja."
+      "task": "Pilih blok dan bina pondok kecil.",
+      "artPrompt": "Ilustrasi cerita 3D realistik mesra murid Tahun 1 Malaysia, cahaya lembut, pulau tropika Sabah, format 2:1; objek utama mudah dilihat tanpa teks AI. Bengkel cerah; batu blok kuboid, kubus, silinder, kon dan piramid jelas di tepi ruang kerja.",
+      "greeting": "Hai, apa khabar? Dah sedia untuk mulakan pengembaraan hari ini?"
     },
     "teroka": [
       {
@@ -916,7 +924,7 @@
       },
       {
         "title": "Bina model sendiri",
-        "say": "Pilih dua atau tiga blok. Letakkannya di tempat yang kamu mahu. Ceritakan bentuk yang kamu pilih.",
+        "say": "Ini model Suku. Suku pilih dua blok. Satu di bawah dan satu di atas. Kamu boleh bina model lain di Cuba.",
         "visual": {
           "kind": "diagram-brief",
           "label": "Papan bina bebas tanpa jawapan tunggal; kawalan sentuh dan butang set semula"
@@ -970,19 +978,22 @@
         ]
       },
       {
-        "prompt": "Bina model kecil ikut contoh: tapak kubus dan satu silinder di atas.",
+        "prompt": "Bina model kamu sendiri. Pilih dua atau tiga blok.",
+        "mode": "creative-model-3d",
         "items": [
           "Kubus",
+          "Kuboid",
           "Silinder",
-          "Kon"
+          "Kon",
+          "Piramid tapak segi empat sama",
+          "Sfera"
         ],
-        "answer": "Kubus, Silinder",
-        "hint": "Mula daripada bawah. Selepas itu, pilih blok di atas.",
-        "feedback": "Ini satu contoh. Cuba ceritakan model lain yang boleh kamu bina.",
-        "tapOrder": [
-          "Kubus",
-          "Silinder"
-        ]
+        "completion": {
+          "minPlaced": 2,
+          "maxPlaced": 3
+        },
+        "hint": "Sentuh satu blok. Kemudian, sentuh tempat yang kosong.",
+        "feedback": "Syabas! Sebut nama bentuk yang kamu gunakan."
       }
     ],
     "ingat": [
@@ -1159,7 +1170,7 @@
     ],
     "closing": {
       "title": "Misi Berjaya",
-      "text": "Syabas! Suku melihat pondok siap: badan kuboid dan bumbung piramid bertapak segi empat sama.",
+      "text": "Syabas! Suku melihat pondok siap: badan kuboid dan bumbung piramid bertapak segi empat sama. Terima kasih kerana belajar dengan Suku!",
       "skill": "Menggabungkan bentuk tiga dimensi mengikut pelan dan menghasilkan model baharu.",
       "artPrompt": "Babak penutup menyambung gambar pembukaan, watak dan rupa objek kekal, format 2:1, tanpa teks AI. Bengkel cerah; batu blok kuboid, kubus, silinder, kon dan piramid jelas di tepi ruang kerja. Perubahan selepas misi: Suku melihat pondok siap: badan kuboid dan bumbung piramid bertapak segi empat sama."
     }
@@ -1173,14 +1184,23 @@
     "objective": "Menamakan bulatan, segi tiga, segi empat sama dan segi empat tepat daripada gambar dan objek rata.",
     "opening": {
       "title": "Kotak Kepingan Tanda",
-      "text": "Jess membawa kepingan kad untuk papan tanda Pulau Bentuk. Suku mahu menyusunnya supaya Aina mudah memilih.",
+      "text": "Adam membawa kepingan kad untuk papan tanda Pulau Bentuk. Suku mahu menyusunnya supaya Aina mudah memilih.",
       "task": "Padankan setiap kepingan dengan nama bentuknya.",
-      "artPrompt": "Ilustrasi cerita 3D realistik mesra murid Tahun 1 Malaysia, cahaya lembut, pulau tropika Sabah, format 2:1; objek utama mudah dilihat tanpa teks AI. Empat keping kad rata: bulatan, segi tiga, segi empat sama, segi empat tepat bukan segi empat sama."
+      "artPrompt": "Ilustrasi cerita 3D realistik mesra murid Tahun 1 Malaysia, cahaya lembut, pulau tropika Sabah, format 2:1; objek utama mudah dilihat tanpa teks AI. Empat keping kad rata: bulatan, segi tiga, segi empat sama, segi empat tepat bukan segi empat sama.",
+      "greeting": "Hai, apa khabar? Dah sedia untuk mulakan pengembaraan hari ini?"
     },
     "teroka": [
       {
+        "title": "Dari blok ke kad rata",
+        "say": "Lihat Suku surih tepi satu permukaan rata pada blok. Surihan muka kubus ialah segi empat sama. Surihan tapak tin ialah bulatan.",
+        "visual": {
+          "kind": "diagram-brief",
+          "label": "Jujukan tiga langkah: objek 3D, jejak keliling satu muka rata, hasil 2D terasing. Ulang untuk muka kubus, tapak silinder, muka panjang kuboid dan muka segi tiga piramid."
+        }
+      },
+      {
         "title": "Bulatan dan segi tiga",
-        "say": "Jejak tepi kepingan bulatan. Tepi itu melengkung. Jejak kepingan segi tiga. Ada tiga sisi lurus.",
+        "say": "Ini kad bulatan. Ini kad segi tiga. Kad ini rata. Bentuknya tidak tebal seperti blok.",
         "visual": {
           "kind": "diagram-brief",
           "label": "Kepingan bulatan dan segi tiga"
@@ -1205,17 +1225,17 @@
     ],
     "cuba": [
       {
-        "prompt": "Sentuh kepingan bulat yang rata.",
+        "prompt": "Lihat Suku surih tapak tin. Sentuh bentuk yang terhasil.",
         "items": [
-          "Kad bulatan",
-          "Kad segi tiga",
-          "Kad segi empat sama"
+          "Bulatan",
+          "Segi tiga",
+          "Segi empat sama"
         ],
-        "answer": "Kad bulatan",
-        "hint": "Cari kad tanpa penjuru.",
-        "feedback": "Kad ini berbentuk bulatan.",
+        "answer": "Bulatan",
+        "hint": "Ikut garisan di sekeliling tapak sahaja.",
+        "feedback": "Surihan tapak tin berbentuk bulatan.",
         "tapOrder": [
-          "Kad bulatan"
+          "Bulatan"
         ]
       },
       {
@@ -1442,7 +1462,7 @@
     ],
     "closing": {
       "title": "Misi Berjaya",
-      "text": "Syabas! Jess dan Aina sudah menyusun empat kepingan pada papan tanda.",
+      "text": "Syabas! Adam dan Aina sudah menyusun empat kepingan pada papan tanda. Terima kasih kerana belajar dengan Suku!",
       "skill": "Menamakan bulatan, segi tiga, segi empat sama dan segi empat tepat daripada gambar dan objek rata.",
       "artPrompt": "Babak penutup menyambung gambar pembukaan, watak dan rupa objek kekal, format 2:1, tanpa teks AI. Empat keping kad rata: bulatan, segi tiga, segi empat sama, segi empat tepat bukan segi empat sama. Perubahan selepas misi: Jess dan Aina sudah menyusun empat kepingan pada papan tanda."
     }
@@ -1458,12 +1478,13 @@
       "title": "Jejak di Papan Tanda",
       "text": "Warna papan tanda sudah siap. Suku mahu Aina menjejak garisan tepi sebelum melekatkan pita.",
       "task": "Sentuh atau jejak bahagian yang disebut Suku.",
-      "artPrompt": "Ilustrasi cerita 3D realistik mesra murid Tahun 1 Malaysia, cahaya lembut, pulau tropika Sabah, format 2:1; objek utama mudah dilihat tanpa teks AI. Kad segi tiga, petak, segi empat tepat dan bulatan pada satu papan; beri ruang untuk tangan menunjuk."
+      "artPrompt": "Ilustrasi cerita 3D realistik mesra murid Tahun 1 Malaysia, cahaya lembut, pulau tropika Sabah, format 2:1; objek utama mudah dilihat tanpa teks AI. Kad segi tiga, petak, segi empat tepat dan bulatan pada satu papan; beri ruang untuk tangan menunjuk.",
+      "greeting": "Hai, apa khabar? Dah sedia untuk mulakan pengembaraan hari ini?"
     },
     "teroka": [
       {
         "title": "Garis dan lengkung",
-        "say": "Jejak satu sisi lurus segi tiga. Sekarang jejak tepi bulatan. Tepi bulatan melengkung.",
+        "say": "Sisi segi tiga ini lurus. Bulatan pula ada satu sisi melengkung.",
         "visual": {
           "kind": "diagram-brief",
           "label": "Segi tiga dan bulatan; animasi jejak mengikut sebutan"
@@ -1479,7 +1500,7 @@
       },
       {
         "title": "Dua bentuk, empat bucu",
-        "say": "Kira bucu segi empat sama dan segi empat tepat. Kedua-duanya ada empat bucu.",
+        "say": "Kira satu demi satu. Segi empat sama dan segi empat tepat masing-masing ada empat sisi lurus dan empat bucu.",
         "visual": {
           "kind": "diagram-brief",
           "label": "Petak dan bentuk segi empat tepat memanjang"
@@ -1556,7 +1577,7 @@
     "ingat": [
       {
         "front": "Garis tepi bulatan?",
-        "back": "Lengkung."
+        "back": "Bulatan ada satu sisi melengkung dan tiada bucu."
       },
       {
         "front": "Tempat dua sisi lurus bertemu?",
@@ -1731,7 +1752,7 @@
     ],
     "closing": {
       "title": "Misi Berjaya",
-      "text": "Syabas! Aina siap menjejak pita di tepi kad dan menunjuk satu bucu segi tiga kepada Suku.",
+      "text": "Syabas! Aina siap menjejak pita di tepi kad dan menunjuk satu bucu segi tiga kepada Suku. Terima kasih kerana belajar dengan Suku!",
       "skill": "Membezakan garis lurus dengan lengkung serta mengira sisi dan bucu bentuk rata.",
       "artPrompt": "Babak penutup menyambung gambar pembukaan, watak dan rupa objek kekal, format 2:1, tanpa teks AI. Kad segi tiga, petak, segi empat tepat dan bulatan pada satu papan; beri ruang untuk tangan menunjuk. Perubahan selepas misi: Aina siap menjejak pita di tepi kad dan menunjuk satu bucu segi tiga kepada Suku."
     }
@@ -1747,7 +1768,8 @@
       "title": "Bendera Mini Pulau Bentuk",
       "text": "Aina menggantung kad di pintu pameran. Kad di salah satu tempat tercabut ditiup angin.",
       "task": "Cari kumpulan bentuk yang berulang dan isi ruang kosong.",
-      "artPrompt": "Ilustrasi cerita 3D realistik mesra murid Tahun 1 Malaysia, cahaya lembut, pulau tropika Sabah, format 2:1; objek utama mudah dilihat tanpa teks AI. Bendera kad rata disusun dari kiri ke kanan; satu klip kosong."
+      "artPrompt": "Ilustrasi cerita 3D realistik mesra murid Tahun 1 Malaysia, cahaya lembut, pulau tropika Sabah, format 2:1; objek utama mudah dilihat tanpa teks AI. Bendera kad rata disusun dari kiri ke kanan; satu klip kosong.",
+      "greeting": "Hai, apa khabar? Dah sedia untuk mulakan pengembaraan hari ini?"
     },
     "teroka": [
       {
@@ -1760,7 +1782,7 @@
       },
       {
         "title": "Lihat tempat kosong",
-        "say": "Cari posisi kosong. Semak bentuk pada tempat yang sama dalam kumpulan sebelumnya.",
+        "say": "Lihat tempat kosong. Cari bentuk di tempat yang sama dalam kumpulan sebelumnya.",
         "visual": {
           "kind": "diagram-brief",
           "label": "Bulatan, segi empat sama, segi tiga, bulatan, ruang kosong, segi tiga"
@@ -1768,7 +1790,7 @@
       },
       {
         "title": "Bina pola mudah",
-        "say": "Sentuh bentuk untuk satu kumpulan. Ulang kumpulan itu dalam susunan yang sama.",
+        "say": "Lihat Suku susun satu kumpulan. Sekarang Suku ulang kumpulan itu dalam susunan yang sama.",
         "visual": {
           "kind": "diagram-brief",
           "label": "Dua kumpulan kosong, dua slot bagi setiap kumpulan; tiga bentuk boleh dipilih"
@@ -2008,7 +2030,7 @@
     ],
     "closing": {
       "title": "Misi Berjaya",
-      "text": "Syabas! Klip yang kosong telah diisi. Bendera kad kembali membentuk pola yang sama.",
+      "text": "Syabas! Klip yang kosong telah diisi. Bendera kad kembali membentuk pola yang sama. Terima kasih kerana belajar dengan Suku!",
       "skill": "Melengkapkan dan membina urutan berulang menggunakan bentuk dua dimensi.",
       "artPrompt": "Babak penutup menyambung gambar pembukaan, watak dan rupa objek kekal, format 2:1, tanpa teks AI. Bendera kad rata disusun dari kiri ke kanan; satu klip kosong. Perubahan selepas misi: Klip yang kosong telah diisi. Bendera kad kembali membentuk pola yang sama."
     }
@@ -2024,7 +2046,8 @@
       "title": "Poster Pulau Bentuk",
       "text": "Suku menunjukkan poster kapal daripada kad bentuk rata. Adam mahu mencipta poster untuk hiasan pondok.",
       "task": "Padankan kepingan dengan pelan dan cipta corak sendiri.",
-      "artPrompt": "Ilustrasi cerita 3D realistik mesra murid Tahun 1 Malaysia, cahaya lembut, pulau tropika Sabah, format 2:1; objek utama mudah dilihat tanpa teks AI. Poster kapal dari sisi: layar segi tiga, badan segi empat tepat, tiga tingkap bulatan; kepingan rata terpisah."
+      "artPrompt": "Ilustrasi cerita 3D realistik mesra murid Tahun 1 Malaysia, cahaya lembut, pulau tropika Sabah, format 2:1; objek utama mudah dilihat tanpa teks AI. Poster kapal dari sisi: layar segi tiga, badan segi empat tepat, tiga tingkap bulatan; kepingan rata terpisah.",
+      "greeting": "Hai, apa khabar? Dah sedia untuk mulakan pengembaraan hari ini?"
     },
     "teroka": [
       {
@@ -2045,7 +2068,7 @@
       },
       {
         "title": "Cipta corak sendiri",
-        "say": "Susun kepingan dan pilih warna yang kamu suka. Corak sendiri tidak perlu sama dengan contoh.",
+        "say": "Pola mengulang kumpulan yang sama. Corak boleh disusun menjadi gambar seperti kapal ini. Kamu boleh cipta corak sendiri.",
         "visual": {
           "kind": "diagram-brief",
           "label": "Kanvas bebas dengan empat jenis kepingan, pilihan warna dan butang set semula"
@@ -2083,7 +2106,7 @@
         ]
       },
       {
-        "prompt": "Susun corak contoh bunga: pilih satu bulatan sebagai tengah, kemudian empat kelopak bulatan.",
+        "prompt": "Sentuh bulatan tengah. Kemudian, sentuh semua kelopak.",
         "items": [
           "Bulatan tengah",
           "Kelopak atas",
@@ -2092,7 +2115,7 @@
           "Kelopak kiri"
         ],
         "answer": "Bulatan tengah, Kelopak atas, Kelopak kanan, Kelopak bawah, Kelopak kiri",
-        "hint": "Mula di tengah. Sentuh kelopak ikut urutan: atas, kanan, bawah, kiri.",
+        "hint": "Mula di tengah. Pilih kelopak dalam sebarang susunan.",
         "feedback": "Lima bulatan membentuk corak bunga ini.",
         "tapOrder": [
           "Bulatan tengah",
@@ -2100,23 +2123,24 @@
           "Kelopak kanan",
           "Kelopak bawah",
           "Kelopak kiri"
-        ]
+        ],
+        "tapMode": "first-then-unordered"
       },
       {
-        "prompt": "Cuba corak contoh: sentuh bulatan dan segi tiga untuk poster.",
+        "prompt": "Cipta corak kamu sendiri. Pilih sekurang-kurangnya dua keping kad.",
+        "mode": "creative-pattern-2d",
         "items": [
           "Bulatan",
           "Segi tiga",
           "Segi empat sama",
           "Segi empat tepat"
         ],
-        "answer": "Bulatan, Segi tiga",
-        "hint": "Pilih bulatan dahulu. Kemudian pilih segi tiga.",
-        "feedback": "Ini satu contoh. Ceritakan corak lain yang kamu mahu bina.",
-        "tapOrder": [
-          "Bulatan",
-          "Segi tiga"
-        ]
+        "completion": {
+          "minPlaced": 2,
+          "maxPlaced": 6
+        },
+        "hint": "Sentuh kad. Kemudian, sentuh tempat kosong pada poster.",
+        "feedback": "Syabas! Ceritakan bentuk yang kamu pilih."
       }
     ],
     "ingat": [
@@ -2293,7 +2317,7 @@
     ],
     "closing": {
       "title": "Misi Berjaya",
-      "text": "Syabas! Poster kapal siap ditampal. Aina dan Adam menggantung corak mereka di sebelah poster contoh.",
+      "text": "Syabas! Poster kapal siap ditampal. Aina dan Adam menggantung corak mereka di sebelah poster contoh. Terima kasih kerana belajar dengan Suku!",
       "skill": "Menyusun, menampal secara maya atau mewarnakan beberapa kepingan bentuk 2D untuk menghasilkan corak.",
       "artPrompt": "Babak penutup menyambung gambar pembukaan, watak dan rupa objek kekal, format 2:1, tanpa teks AI. Poster kapal dari sisi: layar segi tiga, badan segi empat tepat, tiga tingkap bulatan; kepingan rata terpisah. Perubahan selepas misi: Poster kapal siap ditampal. Aina dan Adam menggantung corak mereka di sebelah poster contoh. Jadikan layar kekal segi tiga, badan segi empat tepat bukan persegi, dan tepat tiga tingkap bulatan."
     }
@@ -2309,31 +2333,32 @@
       "title": "Hari Pameran Pulau Bentuk",
       "text": "Pondok Bentuk hampir dibuka. Papan tanda, laluan dan model masih perlu disemak oleh Aina, Adam dan Suku.",
       "task": "Gunakan apa yang kamu tahu untuk bantu membuka pameran.",
-      "artPrompt": "Ilustrasi cerita 3D realistik mesra murid Tahun 1 Malaysia, cahaya lembut, pulau tropika Sabah, format 2:1; objek utama mudah dilihat tanpa teks AI. Pondok pameran dengan papan bentuk rata dan model blok tiga dimensi di meja berasingan."
+      "artPrompt": "Ilustrasi cerita 3D realistik mesra murid Tahun 1 Malaysia, cahaya lembut, pulau tropika Sabah, format 2:1; objek utama mudah dilihat tanpa teks AI. Pondok pameran dengan papan bentuk rata dan model blok tiga dimensi di meja berasingan.",
+      "greeting": "Hai, apa khabar? Dah sedia untuk mulakan pengembaraan hari ini?"
     },
     "teroka": [
       {
-        "title": "Pilih bentuk mengikut kegunaan",
-        "say": "Model blok berbentuk silinder boleh disurih pada tapak. Hasil surihannya bulatan.",
+        "title": "Teka dan uji",
+        "say": "Adam cari blok yang ada satu bucu dan satu permukaan rata. Suku uji piramid dahulu. Bukan, ada lima bucu. Sekarang uji kon. Kon ada satu bucu dan satu permukaan rata.",
         "visual": {
           "kind": "diagram-brief",
-          "label": "Silinder, anak panah dan jejak bulatan"
+          "label": "Sorot dan kira bucu/muka pada piramid dan kon, revealkan pilihan selepas kedua-dua ciri diuji."
         }
       },
       {
-        "title": "Cari corak laluan",
-        "say": "Sebut nama dua blok pertama dan lihat sama ada susunan itu berulang.",
+        "title": "Cari bentuk di tempat kelapan",
+        "say": "Aina susun segi tiga, bulatan. Suku ulang kumpulan itu. Kira kad dari kiri hingga tempat kelapan. Bentuknya bulatan.",
         "visual": {
           "kind": "diagram-brief",
-          "label": "Laluan kuboid, sfera, kuboid, slot kosong"
+          "label": "Lapan petak bernombor, ulang segi tiga dan bulatan; petak 8 kosong sehingga demo mengisinya."
         }
       },
       {
-        "title": "Semak pembinaan",
-        "say": "Padankan setiap blok dengan ruang yang ditunjukkan dalam pelan. Terangkan satu sebab pilihan kamu.",
+        "title": "Kira jumlah sisi",
+        "say": "Adam mahu tujuh sisi lurus. Dua kad empat sisi jadi lapan, terlalu banyak. Cuba satu kad empat sisi dan satu kad tiga sisi. Empat tambah tiga jadi tujuh.",
         "visual": {
           "kind": "diagram-brief",
-          "label": "Model menara dan pelan silinder di bawah, kon di atas"
+          "label": "Dua slot kad; tunjuk pasangan 4+4 kemudian 4+3. Segi empat sama dan segi empat tepat kedua-duanya sah dengan segi tiga."
         }
       }
     ],
@@ -2353,47 +2378,66 @@
         ]
       },
       {
-        "prompt": "Sentuh satu bentuk yang boleh menjadi tapak rata model.",
+        "prompt": "Sentuh blok yang ada satu bucu dan satu permukaan rata.",
         "items": [
-          "Kuboid",
-          "Sfera",
-          "Kon pada bucu"
-        ],
-        "answer": "Kuboid",
-        "hint": "Cari permukaan leper yang menyentuh meja.",
-        "feedback": "Permukaan rata kuboid sesuai menjadi tapak.",
-        "tapOrder": [
-          "Kuboid"
-        ]
-      },
-      {
-        "prompt": "Untuk pola bulatan, segi empat tepat, bulatan, kosong, sentuh bentuk yang hilang.",
-        "items": [
-          "Segi empat tepat",
-          "Segi tiga",
-          "Bulatan"
-        ],
-        "answer": "Segi empat tepat",
-        "hint": "Padankan tempat kosong dengan tempat kedua.",
-        "feedback": "Segi empat tepat melengkapkan pola.",
-        "tapOrder": [
-          "Segi empat tepat"
-        ]
-      },
-      {
-        "prompt": "Sentuh blok bawah, kemudian blok atas: silinder di bawah dan kon di atas.",
-        "items": [
-          "Silinder",
           "Kon",
-          "Kubus"
+          "Piramid tapak segi empat sama",
+          "Sfera"
         ],
-        "answer": "Silinder, Kon",
-        "hint": "Lihat kedudukan bawah dahulu.",
-        "feedback": "Silinder ialah dasar dan kon diletakkan di atas.",
+        "answer": "Kon",
+        "hint": "Semak kedua-dua ciri. Bandingkan bucu dan muka rata.",
+        "feedback": "Kon ada satu bucu dan satu permukaan rata.",
         "tapOrder": [
-          "Silinder",
           "Kon"
         ]
+      },
+      {
+        "prompt": "Lihat pola. Sentuh bentuk di tempat kelapan.",
+        "items": [
+          "Segi empat sama",
+          "Bulatan",
+          "Segi tiga"
+        ],
+        "answer": "Segi tiga",
+        "hint": "Ulang kumpulan dua. Kemudian, kira dari kiri.",
+        "feedback": "Tempat kelapan ialah segi tiga.",
+        "tapOrder": [
+          "Segi tiga"
+        ],
+        "sequence": [
+          "Bulatan",
+          "Segi tiga",
+          "Bulatan",
+          "Segi tiga",
+          "Bulatan",
+          "Segi tiga",
+          "Bulatan",
+          null
+        ]
+      },
+      {
+        "prompt": "Pilih dua kad. Jumlah sisi lurus mesti tujuh.",
+        "mode": "accepted-pairs",
+        "items": [
+          "Segi empat sama",
+          "Segi empat tepat",
+          "Segi tiga"
+        ],
+        "completion": {
+          "acceptedPairs": [
+            [
+              "Segi empat sama",
+              "Segi tiga"
+            ],
+            [
+              "Segi empat tepat",
+              "Segi tiga"
+            ]
+          ],
+          "orderIndependent": true
+        },
+        "hint": "Cari satu kad empat sisi dan satu kad tiga sisi.",
+        "feedback": "Betul. Empat sisi tambah tiga sisi jadi tujuh sisi."
       }
     ],
     "ingat": [
@@ -2431,33 +2475,33 @@
         }
       },
       {
-        "ask": "Suku mahu model yang tidak mempunyai permukaan rata. Pilih model.",
+        "ask": "Adam cari blok yang ada satu bucu dan satu permukaan rata. Blok mana?",
         "choices": [
-          "Kubus",
-          "Sfera",
-          "Silinder"
+          "Piramid",
+          "Kon",
+          "Sfera"
         ],
-        "answer": "Sfera",
-        "hint": "Cari objek yang melengkung dari semua arah.",
-        "why": "Jawapannya sfera. Cari objek yang melengkung dari semua arah.",
+        "answer": "Kon",
+        "hint": "Semak kedua-dua ciri.",
+        "why": "Kon ada satu bucu dan satu permukaan rata.",
         "visual": {
           "kind": "diagram-brief",
-          "label": "Tiga blok model seperti pilihan"
+          "label": "Tiga model sebenar tanpa label jawapan; tanda ciri hanya selepas pilihan."
         }
       },
       {
-        "ask": "Jejak laluan: kuboid, sfera, kuboid, kosong. Pilih blok yang hilang.",
+        "ask": "Aina susun pola ini. Apakah bentuk di tempat kelapan?",
         "choices": [
-          "Sfera",
-          "Kubus",
-          "Kon"
+          "Bulatan",
+          "Segi tiga",
+          "Segi empat sama"
         ],
-        "answer": "Sfera",
-        "hint": "Bandingkan kedudukan kedua dan keempat.",
-        "why": "Jawapannya sfera. Bandingkan kedudukan kedua dan keempat.",
+        "answer": "Segi empat sama",
+        "hint": "Baca kumpulan dari kiri. Ulang dan kira hingga lapan.",
+        "why": "Segi empat sama muncul di tempat 2, 4, 6 dan 8.",
         "visual": {
           "kind": "diagram-brief",
-          "label": "Tiga blok dan satu slot kosong"
+          "label": "Lapan slot bernombor; bulatan, segi empat sama, bulatan, segi empat sama, bulatan, segi empat sama, bulatan, kosong."
         }
       },
       {
@@ -2476,18 +2520,18 @@
         }
       },
       {
-        "ask": "Pelan menara meminta silinder di bawah dan kon di atas. Pilih model yang sepadan.",
+        "ask": "Adam mahu dua kad dengan jumlah tujuh sisi lurus. Pilih satu pasangan yang sesuai.",
         "choices": [
-          "Kon di bawah, silinder di atas",
-          "Silinder di bawah, kon di atas",
-          "Kubus di bawah, kon di atas"
+          "Dua segi empat sama",
+          "Segi tiga dan segi empat tepat",
+          "Dua segi tiga"
         ],
-        "answer": "Silinder di bawah, kon di atas",
-        "hint": "Lihat blok bawah dahulu, kemudian blok atas.",
-        "why": "Jawapannya silinder di bawah, kon di atas. Lihat blok bawah dahulu, kemudian blok atas.",
+        "answer": "Segi tiga dan segi empat tepat",
+        "hint": "Kira sisi pada setiap kad dahulu.",
+        "why": "Tiga tambah empat jadi tujuh sisi lurus.",
         "visual": {
           "kind": "diagram-brief",
-          "label": "Tiga model dipaparkan seperti pilihan"
+          "label": "Lukis tiga pasangan kad mengikut pilihan, tanpa jumlah sisi sehingga murid menjawab."
         }
       }
     ],
@@ -2570,7 +2614,7 @@
     ],
     "closing": {
       "title": "Misi Berjaya",
-      "text": "Syabas! Semua model, papan tanda dan pola laluan sudah disemak. Pintu pondok dibuka.",
+      "text": "Syabas! Semua model, papan tanda dan pola laluan sudah disemak. Pintu pondok dibuka. Terima kasih kerana belajar dengan Suku!",
       "skill": "Menggunakan nama, ciri, pola dan gabungan bentuk dalam situasi harian.",
       "artPrompt": "Babak penutup menyambung gambar pembukaan, watak dan rupa objek kekal, format 2:1, tanpa teks AI. Pondok pameran dengan papan bentuk rata dan model blok tiga dimensi di meja berasingan. Perubahan selepas misi: Semua model, papan tanda dan pola laluan sudah disemak. Pintu pondok dibuka."
     }
