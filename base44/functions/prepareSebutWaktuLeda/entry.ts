@@ -15,11 +15,20 @@ async function makeClip(base44:any,key:string){
  });
  if(!res.ok)throw Error("Gateway Base44: HTTP "+res.status);
  let bytes=new Uint8Array(await res.arrayBuffer());
- const h=new TextDecoder().decode(bytes.slice(0,12));
+ const decoder=new TextDecoder();
+ let h=decoder.decode(bytes.slice(0,12));
+ if(!h.startsWith("RIFF")&&h.startsWith("UklGR")){
+  bytes=Uint8Array.from(atob(decoder.decode(bytes).trim()),x=>x.charCodeAt(0));
+  h=decoder.decode(bytes.slice(0,12));
+ }
  if(bytes.length<48||bytes.length>8000000)throw Error("Saiz klip tidak sah.");
  if(!h.startsWith("RIFF")||h.slice(8,12)!=="WAVE"){
    const mime=res.headers.get("Content-Type")||"";
-   if(!/^audio\/(l16|pcm|raw)(;|$)/i.test(mime)||bytes.length%2)throw Error("Format Gateway belum dapat disahkan ("+(mime||"tiada MIME")+", "+bytes.length+" bait).");
+   const chunk=bytes.slice(0,384);
+   const signal=new Set(chunk).size>12&&chunk.filter(x=>x>127).length>5;
+   const foreign=/^(ID3|OggS|fLaC|RF64|RIFX|[<{])/i.test(h);
+   const unheaded=/^audio\/(l16|pcm|raw)(;|$)/i.test(mime)||(/^audio\/(wav|wave|x-wav)(;|$)/i.test(mime)&&signal&&!foreign);
+   if(!unheaded||bytes.length%2)throw Error("Format Gateway belum dapat disahkan ("+(mime||"tiada MIME")+", "+bytes.length+" bait, awalan "+Array.from(bytes.slice(0,8),b=>b.toString(16).padStart(2,"0")).join("")+").");
    const rate=Number(/\brate=(\d+)/i.exec(mime)?.[1]||24000);
    const out=new Uint8Array(bytes.length+44),v=new DataView(out.buffer),enc=new TextEncoder();
    for(const [i,s] of [[0,"RIFF"],[8,"WAVE"],[12,"fmt "],[36,"data"]] as const)out.set(enc.encode(s),i);
