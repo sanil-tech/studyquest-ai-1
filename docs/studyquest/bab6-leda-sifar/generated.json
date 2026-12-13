@@ -2290,5 +2290,47 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/58d58fa7ad35032b46d3f347215044f7_speech_c6efc481.audio",
     "voice": "Leda",
     "model": "gemini_2_5_flash_tts"
+  },
+  "Betul! Kira semua cawan sehingga bekas kosong.": {
+    "text": "Betul! Kira semua cawan sehingga bekas kosong.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5706d4dd2238fdb85a99d577f333c480_speech_a0fb3df9.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Betul! Dua ialah bilangan paling sedikit.": {
+    "text": "Betul! Dua ialah bilangan paling sedikit.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/88ea0d3bc4f043a25a518739a098ff61_speech_a95813e9.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Jag merah mengisi lima cawan. Jag kuning mengisi tiga cawan. Tekan Pergi ke Ingat.": {
+    "text": "Jag merah mengisi lima cawan. Jag kuning mengisi tiga cawan. Tekan Pergi ke Ingat.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/80a0cf2457ba9071729f46fa8077ee2d_speech_569baa88.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Betul! Bekas C lima cawan. Bekas D dua cawan.": {
+    "text": "Betul! Bekas C lima cawan. Bekas D dua cawan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/636a31c27b005f6118b299564510bc2e_speech_e267c4c0.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Jag dengan enam cawan, apabila cawan sama saiz dan diisi sama paras. Tekan Kad seterusnya.": {
+    "text": "Jag dengan enam cawan, apabila cawan sama saiz dan diisi sama paras. Tekan Kad seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5abe953bd3f356b6068b8360b1a9acd6_speech_f9896b38.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Isi sampai tanda yang sama setiap kali. Tuang dan kira satu demi satu. Tekan Kad seterusnya.": {
+    "text": "Isi sampai tanda yang sama setiap kali. Tuang dan kira satu demi satu. Tekan Kad seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f832f0ed65ef7ddcd511b8cb38048c73_speech_044a74bb.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Lihat rekod bilangan cawan.": {
+    "text": "Lihat rekod bilangan cawan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/248fb63c2d9eb87d847d77850597d0c2_speech_b77c39b2.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
   }
 }
