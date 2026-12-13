@@ -1,6 +1,6 @@
 import {JAM_GREETING,JAM_STORY_ART} from "./kenaliJamDraft.mjs";
 export const READ_TIME="sebut-dan-tulis-waktu";
-export const READ_STORY="Suku sedang sediakan papan waktu di pondok. Tiga kad belum berlabel.";
+export const READ_STORY="Suku ada tiga kad waktu di pondok. Kad itu masih kosong.";
 export const READ_MISSION="Mari belajar baca jam. Kemudian, bantu Suku isi kad waktu.";
 export const READ_CLOSING="Syabas! Kamu dah boleh sebut dan tulis waktu. Kad waktu Suku sudah siap. Terima kasih kerana belajar dengan Suku!";
 export const READ_BONUS="Nak cuba lagi? Jom jawab lima soalan bonus.";
@@ -14,19 +14,22 @@ export function readingDescription({hour,minute}){
  const next=hour%12+1;
  return "Jarum panjang di nombor "+(minute===0?12:minute/5)+". Jarum pendek "+(minute===0?"di nombor "+hour:minute===15?"sedikit selepas nombor "+hour:"di tengah antara nombor "+hour+" dengan "+next)+".";
 }
-const demo=(hour,minute,title,first)=> {
+export const READING_NEXT="Lihat jarum pendek";
+export const READ_WRITE_BUTTON="Sebut dan tulis";
+const minuteMeaning={0:"Itu waktu tepat.",15:"Itu suku.",30:"Itu setengah."};
+const demo=(hour,minute,title)=> {
  const time=reading(hour,minute); const [long,short]=readingDescription(time).split(". ");
  return {time,title,beats:[
- {target:"long",copy:first?"Lihat jarum panjang. "+long+". Selepas ini, tekan Lihat jarum pendek.":long+". Tekan Lihat jarum pendek."},
- {target:"short",copy:short.replace(/\.$/,"")+". Sekarang, tekan Sebut dan tulis."},
+ {target:"long",copy:long+". "+minuteMeaning[minute]+" Tekan "+READING_NEXT+"."},
+ {target:"short",copy:short.replace(/\.$/,"")+". Tekan "+READ_WRITE_BUTTON+"."},
  {target:null,copy:"Sebut: "+sayTime(time)+".",written:writeTime(time)}
  ]};
 };
 export const READ_DEMOS=[
- demo(2,0,"Pukul berapa?",true),
- demo(4,30,"Setengah",false),
- demo(10,15,"Suku",false),
- demo(12,0,"Dua jarum bertindih",false),
+ demo(2,0,"Pukul berapa?"),
+ demo(4,30,"Setengah"),
+ demo(10,15,"Suku"),
+ demo(12,0,"Dua jarum bertindih"),
 ];
 export const READ_TASKS=[
  {mode:"set",time:reading(6,0),choices:[12,3,6],hours:[5,6,7],prompt:"Tunjukkan pukul enam. Sentuh nombor untuk jarum panjang dahulu."},
@@ -34,7 +37,13 @@ export const READ_TASKS=[
  {mode:"write",time:reading(7,15),choices:["tepat","setengah","suku"],hours:[7,8,6],prompt:"Lihat jam yang baharu. Sebut waktunya. Kemudian, pilih angka untuk isi kad."},
  {mode:"set",time:reading(8,30),choices:[3,12,6],hours:[8,9,12],prompt:"Tunjukkan pukul lapan setengah. Sentuh nombor untuk jarum panjang dahulu."}
 ];
-export const taskNext=t=>t.mode==="set"?"Sekarang, pilih angka jam untuk jarum pendek.":"Sekarang, pilih perkataan yang melengkapkan kad.";
+export const taskNext=t=>t.mode==="set"?"Sekarang, pilih angka jam untuk jarum pendek.":"Sekarang, pilih satu perkataan untuk isi kad.";
+export function taskHint(t,phase){
+ if(t.mode==="set")return phase===0?(t.time.minute===0?"Cuba lagi. Untuk waktu tepat, pilih nombor 12.":t.time.minute===15?"Cuba lagi. Untuk suku, pilih nombor 3.":"Cuba lagi. Untuk setengah, pilih nombor 6."):"Cuba lagi. Pilih angka yang Suku sebut selepas perkataan pukul.";
+ if(phase===0)return "Cuba lagi. Ambil angka yang baru dilepasi jarum pendek.";
+ return "Cuba lagi. Jarum panjang di 12: tepat. Di 3: suku. Di 6: setengah.";
+}
+export const readingNextLabel=index=>index===READ_DEMOS.length-1?"Pergi ke Cuba":"Lihat contoh seterusnya";
 export const taskFeedback=t=>t.mode==="set"?"Bagus! Jam menunjukkan "+sayTime(t.time)+".":"Bagus! Sebut "+sayTime(t.time)+". Kad kamu betul.";
 export const READ_CARDS=[[5,0],[3,15],[11,30],[12,0]].map(([h,m])=>{
  const time=reading(h,m);return {time,term:writeTime(time),front:"Pukul berapa? Sebut dahulu. Kemudian, sentuh kad untuk semak.",definition:readingDescription(time),spoken:sayTime(time)};
@@ -62,11 +71,11 @@ export const READ_CLIPS={};
 export const READ_SCRIPTS={
  opening:[JAM_GREETING,READ_STORY,READ_MISSION].join("\n\n"),
  closing:READ_CLOSING,"bonus-intro":READ_BONUS,"bonus-done":"Syabas! Semua soalan bonus selesai.",retry:READ_RETRY,
- ...Object.fromEntries(READ_DEMOS.flatMap((d,i)=>d.beats.map((s,j)=>["teroka-"+i+"-"+j,aloud(s.copy)+(s.written?" Cara tulisnya ditunjukkan pada kad.":"")]))),
+ ...Object.fromEntries(READ_DEMOS.flatMap((d,i)=>d.beats.map((s,j)=>["teroka-"+i+"-"+j,aloud(s.copy)+(s.written?" Lihat cara tulisnya pada kad. Tekan "+readingNextLabel(i)+".":"")]))),
  ...Object.fromEntries(READ_TASKS.flatMap((t,i)=>[
- ["cuba-"+i+"-0",t.prompt],["cuba-"+i+"-1",taskNext(t)],["cuba-betul-"+i,taskFeedback(t)],["cuba-cuba-"+i,"Tak apa. Lihat petunjuk dan cuba lagi."],
+ ["cuba-"+i+"-0",t.prompt],["cuba-"+i+"-1",taskNext(t)],["cuba-betul-"+i,taskFeedback(t)],["cuba-cuba-"+i+"-0",aloud(taskHint(t,0))],["cuba-cuba-"+i+"-1",aloud(taskHint(t,1))],
  ...[t.mode==="set"?t.choices:t.hours,t.mode==="set"?t.hours:t.choices].flatMap((options,k)=>options.map((v,j)=>["cuba-"+i+"-"+k+"-pilihan-"+j,words[v]||v]))])),
- ...Object.fromEntries(READ_CARDS.flatMap((c,i)=>[["ingat-teka-"+i,c.front],["ingat-"+i,aloud(c.definition)+" Sebut "+c.spoken+"."]])),
+ ...Object.fromEntries(READ_CARDS.flatMap((c,i)=>[["ingat-teka-"+i,c.front],["ingat-"+i,aloud(c.definition)+" Sebut "+c.spoken+". Tekan "+(i===READ_CARDS.length-1?"Pergi ke Pengukuhan":"Kad seterusnya")+"."]])),
  ...Object.fromEntries(READ_QUESTIONS.flatMap((q,i)=>[["soalan-"+i+"-stem",q.stem+" Sentuh satu jawapan."],["betul-"+i,"Betul! "+aloud(q.explanation)],...q.options.map((x,j)=>["soalan-"+i+"-pilihan-"+j,aloud(x)+"."])]))
 };
 export const SEBUT_WAKTU_DRAFT={

@@ -1,5 +1,6 @@
 import React,{useContext,useState} from "react";
-import {READ_CARDS,READ_DEMOS,READ_TASKS,sayTime,taskFeedback,taskNext,writeTime} from "@/data/kssr/sebutTulisWaktuDraft.mjs";
+import {Eye,Hand,PencilLine} from "lucide-react";
+import {READ_CARDS,READ_DEMOS,READ_TASKS,READING_NEXT,READ_WRITE_BUTTON,readingNextLabel,taskHint,taskFeedback,taskNext,writeTime} from "@/data/kssr/sebutTulisWaktuDraft.mjs";
 import {WangVoice,WangNarration} from "@/components/wang/WangNarration";
 import {WANG_BUTTON,WANG_PRIMARY} from "@/components/wang/wangButtons.mjs";
 import useKenaliWaktuCue from "./useKenaliWaktuCue";
@@ -8,6 +9,9 @@ import {spokenChoicePlan} from "@/lib/spokenChoicePlan.mjs";
 import {JamClock} from "./KenaliJamPanels";
 const title="text-xl font-black text-emerald-950";
 const rate=.88;
+function ActionHint({icon:Icon,children}){
+ return <p className="mx-auto flex max-w-md items-center justify-center gap-2 rounded-xl bg-emerald-50 px-4 py-3 text-base font-semibold text-emerald-950"><Icon size={20} className="shrink-0" aria-hidden="true"/><span>{children}</span></p>;
+}
 function useReadingVoice(clips,slot){
  const {enabled}=useContext(WangVoice);
  const {cue,status,onStatus}=useKenaliWaktuCue(clips[slot]?slot:null,enabled);
@@ -18,10 +22,10 @@ export function ReadExplore({index,onNext,onBack,clips}){
  const demo=READ_DEMOS[index],row=demo.beats[beat];
  const slot="teroka-"+index+"-"+beat;
  const {audio,cue,status}=useReadingVoice(clips,slot);
- const label=beat===0?"Lihat jarum pendek":beat===1?"Sebut dan tulis":index===READ_DEMOS.length-1?"Pergi ke Cuba":"Lihat contoh seterusnya";
+ const label=beat===0?READING_NEXT:beat===1?READ_WRITE_BUTTON:readingNextLabel(index);
  return <><h3 className={title}>{demo.title}</h3>{audio}
-  <JamClock reading={demo.time} labels focus={row.target} animateCue={!clips[slot]||status==="playing"}/>
-  <p className="text-base font-semibold">{row.copy}</p>
+  <JamClock reading={demo.time} labels focus={row.target} animateCue={!clips[slot]||status==="playing"||status==="blocked"}/>
+  <ActionHint icon={row.written?PencilLine:Eye}>{row.copy}</ActionHint>
   {row.written&&<p className="mx-auto w-fit rounded-xl bg-emerald-50 px-5 py-2 text-xl font-extrabold">Tulis: {row.written}</p>}
   <p className="text-sm font-bold">Contoh {index+1} daripada {READ_DEMOS.length}</p>
   <div className="flex flex-wrap justify-center gap-2">
@@ -35,29 +39,30 @@ export function ReadPractice({onNext,clips}){
 }
 function ReadingTask({i,clips,next}){
  const t=READ_TASKS[i],setting=t.mode==="set";
- const [phase,setPhase]=useState(0),[wrong,setWrong]=useState(false),[candidate,setCandidate]=useState(null);
+ const [phase,setPhase]=useState(0),[wrong,setWrong]=useState(false),[candidate,setCandidate]=useState(null),[attemptHour,setAttemptHour]=useState(null);
  const choices=(phase===0?(setting?t.choices:t.hours):(setting?t.hours:t.choices)).map(String);
  const answer=String(phase===0?(setting?(t.time.minute/5||12):t.time.hour):(setting?t.time.hour:term(t.time.minute)));
  const prompt=phase===0?t.prompt:taskNext(t);
  const voiceKey="cuba-"+i+"-"+phase;
  const plan=phase<2?spokenChoicePlan(clips,voiceKey,choices,voiceKey):null;
- const {cue,audio}=useReadingVoice(clips,phase===2?"cuba-betul-"+i:wrong?"cuba-cuba-"+i:plan?null:voiceKey);
- const clock=setting?{hour:phase===2?t.time.hour:1,minute:phase===0?(candidate===12||candidate===null?0:candidate*5):t.time.minute}:t.time;
+ const {cue,audio}=useReadingVoice(clips,phase===2?"cuba-betul-"+i:wrong?"cuba-cuba-"+i+"-"+phase:plan?null:voiceKey);
+ const clock=setting?{hour:phase===2?t.time.hour:attemptHour??1,minute:phase===0?(candidate===12||candidate===null?0:candidate*5):t.time.minute}:t.time;
  function choose(index){
   const value=choices[index];
   if(setting&&phase===0)setCandidate(Number(value));
+  if(setting&&phase===1)setAttemptHour(Number(value));
   if(value!==answer){setWrong(true);return;}
   setWrong(false);setPhase(p=>p+1);
  }
  return <><h3 className={title}>Cuba: {setting?"Tetapkan jam":"Lengkapkan kad"}</h3>{audio}
   <p className="text-sm font-bold">Cuba {i+1} daripada {READ_TASKS.length}</p>
-  <p className="font-semibold">{phase===2?taskFeedback(t):prompt}</p>
-  <JamClock reading={clock} focus={setting&&phase<2?(phase===0?"long":"short"):undefined}/>
+  <ActionHint icon={phase===2?Eye:Hand}>{phase===2?taskFeedback(t):prompt}</ActionHint>
+  <JamClock reading={clock} focus={phase<2?(setting?(phase===0?"long":"short"):(phase===0?"short":"long")):undefined}/>
   {!setting&&<p className="mx-auto w-fit rounded-xl bg-emerald-50 px-4 py-3 text-xl font-bold">{phase===2?writeTime(t.time):phase===1?"pukul "+t.time.hour+" ___":"pukul ___"}</p>}
   {phase<2&&(plan?<SpokenChoiceButtons key={voiceKey} plan={plan} choices={choices} label="Pilihan" selected={null} active={!wrong} onChoose={choose} onRestart={()=>setWrong(false)} rate={rate}/>:
   <div role="group" aria-label="Pilihan" className="flex flex-wrap justify-center gap-2" data-suku-actions={cue}>
     {choices.map((v,j)=><button className={WANG_BUTTON} type="button" key={v} onClick={()=>choose(j)}>{v}</button>)}</div>)}
-  {wrong&&<p role="status" className="text-amber-950">{setting?(phase===0?"Cuba lagi. Tepat: 12, suku: 3, setengah: 6.":"Cuba lagi. Dengar semula angka selepas perkataan pukul."):(phase===0?"Cuba lagi. Lihat angka yang baru dilalui oleh jarum pendek, atau angka yang ditunjukkannya.":"Cuba lagi. Di 3 ialah suku, di 6 ialah setengah.")}</p>}
+  {wrong&&<p role="status" className="mx-auto max-w-md rounded-xl bg-amber-50 px-3 py-2 font-semibold text-amber-950">{taskHint(t,phase)}</p>}
   {phase===2&&<button type="button" className={WANG_PRIMARY} data-suku-next={cue} onClick={next}>{i+1===READ_TASKS.length?"Pergi ke Ingat":"Cuba seterusnya"}</button>}</>;
 }
 export function ReadMemory({index,shown,revealed,onReveal,onNext,clips}){
