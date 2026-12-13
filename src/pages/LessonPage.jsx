@@ -682,6 +682,7 @@ function LessonPageContent() {
             studentName={studentName}
             enableVisualDiagnostics={isPreviewMode}
             onJourneyMap={backToMissionMap}
+            studioRewardActions={rewardActions("completeKenaliWaktuPractice",v2LessonData.lesson_version_id)}
           onLessonComplete={async (result) => {
             if (isPublishedKenaliSifar && result?.activityType === "lesson_reinforcement") {
               if (isPreviewMode) return;

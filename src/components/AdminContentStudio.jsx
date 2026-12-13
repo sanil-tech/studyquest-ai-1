@@ -953,9 +953,11 @@ export default function AdminContentStudio() {
           base44.entities.LessonBlock.filter({lesson_version_id:version}),
           base44.entities.QuestionBank.filter({lesson_version_id:version}),
         ]);
-        const storedAudio = rows.find(b => b.block_type === "STORY_HOOK")?.payload?.suku_journey?.clips || {};
+        const storedStudio = rows.find(b => b.block_type === "STORY_HOOK")?.payload?.suku_journey;
+        const storedAudio = storedStudio?.clips || {};
         const questions = enrichedLesson.blocks.find(b => b.block_type === "KNOWLEDGE_CHECK")?.content?.questions || [];
         if (rows.length !== 8 || bank.length !== 10 || questions.length !== 10 ||
+          storedStudio?.completionMode !== sukuStudio.completionMode ||
           !Object.entries(sukuStudio.clips).every(([k,url]) => storedAudio[k] === url) ||
           !questions.every(q => bank.some(row => row.question === q.stem &&
             row.correct_answer === String.fromCharCode(65 + q.correct_index) &&

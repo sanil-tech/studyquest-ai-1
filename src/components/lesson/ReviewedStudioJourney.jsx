@@ -1,4 +1,10 @@
-import React,{useRef,useState} from "react";
+import React,{useEffect,useRef,useState} from "react";
+import confetti from "canvas-confetti";
+import cheerClip from "@/assets/audio/kenali-sifar-kids-yeah.mp3";
+import MissionEndReward from "./MissionEndReward";
+import SubtopicRewardNotice from "./SubtopicRewardNotice";
+import {previewMissionAward} from "@/lib/missionClosingFlow.mjs";
+import {KENALI_WAKTU_COMPLETION} from "../../../base44/shared/kenaliWaktuProgress.mjs";
 import sukuPortrait from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
 import {KENALI_WAKTU_GREETING,KENALI_WAKTU_STORY,KENALI_WAKTU_MISSION,KENALI_WAKTU_OPENING_CLIP,KENALI_WAKTU_NOON_TEXT,KENALI_WAKTU_NOON_CLIP} from "@/lib/kenaliWaktuOpening.mjs";
 import {KW_AUDIT_CLIPS,KW_DAY_TEXT,KW_NIGHT_COMPARE,KW_NIGHT_TEXT,KW_MIDNIGHT_TEXT,KW_ORAL_IMAGE,KW_ORAL_ALT,KW_ORAL_PROMPT,KW_ORAL_RESPONSE,KW_ORAL_CLUE,KW_COMPARE_ART,KW_BONUS_INTRO,KW_ROUTINE_INTRO,kwRoutineNarration,KW_ROUTINE_QUESTIONS,KW_ROUTINE_CLIPS,kwNarrationRate} from "@/lib/kenaliWaktuAudit.mjs";
@@ -15,9 +21,10 @@ const periods=TIME_PERIODS.map(p=>p.title);
 const card="mx-auto max-w-2xl rounded-2xl border border-emerald-200 bg-white p-4 text-center sm:p-6 space-y-4";
 const title="text-xl font-black text-emerald-950 sm:text-2xl";
 
-export default function ReviewedStudioJourney({lesson,onFinish,onMap,preview}){
+export default function ReviewedStudioJourney({lesson,onFinish,rewardActions,onMap,preview}){
  const parts=Object.fromEntries(lesson.blocks.map(b=>[b.block_type,b.content]));
  const story=parts.STORY_HOOK, media=story.suku_journey;
+ const verified=media.completionMode===KENALI_WAKTU_COMPLETION;
  const recap=parts.KEY_TAKEAWAY.flashcards, wrap=parts.MISSION_COMPLETE;
  const {core,bonus}=splitReviewedQuiz(parts.KNOWLEDGE_CHECK.questions);
  const [voice,setVoice]=useState(true),[trail,setTrail]=useState({stop:0,furthest:0,done:false}),[look,setLook]=useState(-1),[seen,setSeen]=useState([]);
@@ -27,7 +34,20 @@ export default function ReviewedStudioJourney({lesson,onFinish,onMap,preview}){
  const [routineIntroReady,setRoutineIntroReady]=useState(false);
  const [page,setPage]=useState("core"),[qIndex,setQIndex]=useState(0),[answer,setAnswer]=useState(null),[attempt,setAttempt]=useState(0);
  const [firstTry,setFirstTry]=useState(0),[mistake,setMistake]=useState(false),[saving,setSaving]=useState(false),[error,setError]=useState("");
- const busy=useRef(false),saved=useRef(false);
+ const busy=useRef(false),saved=useRef(false),correctAnswers=useRef({});
+ const [coreReward,setCoreReward]=useState(null),[bonusReward,setBonusReward]=useState(null);
+ const [closingStatus,setClosingStatus]=useState("loading"),[closingArtReady,setClosingArtReady]=useState(false);
+ const celebrated=useRef(false),cheerPlayer=useRef(null);
+ useEffect(()=>{
+  if(!voice)cheerPlayer.current?.pause();
+  return ()=>cheerPlayer.current?.pause();
+ },[voice,page]);
+ function celebrate(audio){
+  if(celebrated.current)return;
+  celebrated.current=true;
+  if(audio){const cheer=new Audio(cheerClip);cheerPlayer.current=cheer;cheer.volume=.45;void cheer.play().catch(()=>{});}
+  void confetti({particleCount:55,spread:60,origin:{y:.66},zIndex:160,disableForReducedMotion:true});
+ }
  const go=()=>setTrail(t=>advanceReviewedStop(t));
  const select=(index)=>{if(page==="core"&&!trail.done)setTrail(t=>({...t,stop:Math.min(t.furthest,index)}))};
  const entries=page==="bonus"?bonus:core, entry=entries[qIndex];
@@ -52,11 +72,15 @@ export default function ReviewedStudioJourney({lesson,onFinish,onMap,preview}){
  const {cue,onStatus}=useKenaliWaktuCue(cueKey,voice);
  function narrationStatus(status){
   onStatus(status);
+  if(verified&&clip==="closing"){
+   setClosingStatus(status);
+   if(["ended","blocked","disabled"].includes(status))celebrate(status==="ended");
+  }
   if(clip==="cerita-jawapan" && ["ended","blocked","disabled"].includes(status))setRoutineIntroReady(true);
  }
  function choose(i){
   if(right||!q)return;
-  if(i===q.correct_index){if(!mistake&&page==="core")setFirstTry(x=>x+1);}
+  if(i===q.correct_index){correctAnswers.current[bankIndex]=i;if(!mistake&&page==="core")setFirstTry(x=>x+1);}
   else setMistake(true);
   setAnswer(i);setAttempt(x=>x+1);
  }
@@ -64,10 +88,25 @@ export default function ReviewedStudioJourney({lesson,onFinish,onMap,preview}){
  async function nextQuestion(){
   if(!right||busy.current)return;
   if(qIndex<last){setQIndex(x=>x+1);setAnswer(null);setMistake(false);return;}
-  if(page==="bonus"){setPage("bonus-done");return;}
   busy.current=true;setSaving(true);setError("");
   try{
-   if(!saved.current){await onFinish?.({score:Math.round(firstTry/core.length*100),completedCount:8,totalBlocks:8,totalXp:0,totalCoins:0});saved.current=true;}
+   if(page==="bonus"){
+    if(verified&&!preview){
+     const reward=await rewardActions?.onBonusComplete?.(entries.map(e=>correctAnswers.current[e.index]));
+     if(!reward)throw Error("Bonus belum disahkan.");
+     setBonusReward(reward);
+    }
+    setPage("bonus-done");
+    return;
+   }
+   if(!saved.current){
+    if(verified){
+     const reward=preview?previewMissionAward("kenali-waktu"):await rewardActions?.onCoreComplete?.(core.map(e=>correctAnswers.current[e.index]));
+     if(!reward)throw Error("Kemajuan belum disahkan.");
+     setCoreReward(reward);
+    }else await onFinish?.({score:Math.round(firstTry/core.length*100),completedCount:8,totalBlocks:8,totalXp:0,totalCoins:0});
+    saved.current=true;
+   }
    setTrail(t=>advanceReviewedStop(t,{coreSolved:true}));
   }catch{setError("Kemajuan belum dapat disimpan. Cuba tekan Selesai semula.");}
   finally{busy.current=false;setSaving(false);}
@@ -81,8 +120,11 @@ export default function ReviewedStudioJourney({lesson,onFinish,onMap,preview}){
   <article className={card}>
   {cueKey&&<WangNarration key={cueKey} slot={clip} clipUrl={narrationUrl} playbackRate={kwNarrationRate(clip)} onStatus={narrationStatus} waitForArt={clip==="closing"||clip==="cerita-gambar"}/>}
   {page==="bonus-intro"?<><h3 className={title}>Latihan Bonus</h3><p>{KW_BONUS_INTRO}</p><button className={WANG_PRIMARY} data-suku-next={cue} onClick={()=>resetQuiz("bonus")}>Mula Bonus</button></>:
-   page==="bonus-done"?<><h3 className={title}>Syabas! Bonus selesai.</h3><button className={WANG_PRIMARY} data-suku-next={cue} onClick={()=>setPage("core")}>Kembali ke Misi Berjaya</button></>:
-   trail.done&&page==="core"?<><h3 className={title}>Misi Berjaya!</h3><img data-story-panel src={media.closingArt} alt="Suku melihat kad jadual yang sudah tersusun" className="mx-auto w-full rounded-xl"/><p>{wrap.celebration_message}</p>
+   page==="bonus-done"?<><h3 className={title}>Syabas! Bonus selesai.</h3>{verified&&bonusReward&&<SubtopicRewardNotice reward={bonusReward}/>}<button className={WANG_PRIMARY} data-suku-next={cue} onClick={()=>{setCoreReward(null);setPage("core")}}>Kembali ke Misi Berjaya</button></>:
+   trail.done&&page==="core"?<><h3 className={title}>Misi Berjaya!</h3><img data-story-panel src={media.closingArt} onLoad={()=>setClosingArtReady(true)} onError={()=>setClosingArtReady(true)} alt="Suku melihat kad jadual yang sudah tersusun" className="mx-auto w-full rounded-xl"/><p>{wrap.celebration_message}</p>
+    {verified&&coreReward&&<MissionEndReward reward={coreReward} preview={preview} artReady={closingArtReady}
+     hasClip={Boolean(narrationUrl)} voiceEnabled={voice} voiceStatus={closingStatus} sound={false}
+     onMap={!preview?onMap:undefined} onBonus={()=>resetQuiz("bonus-intro")}/>}
     <div className="flex flex-wrap justify-center gap-2"><button className={WANG_PRIMARY} data-suku-next={preview||!onMap?cue:undefined} onClick={()=>resetQuiz("bonus-intro")}>Cuba Bonus</button>
     {!preview&&onMap&&<button className={WANG_BUTTON} data-suku-next={cue} onClick={onMap}>Kembali ke Peta</button>}</div></>:
    phase===0?<><div className="flex items-center gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-left sm:p-4" data-suku-greeting>

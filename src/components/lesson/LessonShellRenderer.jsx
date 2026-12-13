@@ -116,7 +116,7 @@ function KenaliSifarSavedStatus({ versionId }) {
 
 export default function LessonShellRenderer(props) {
   const candidate=props.lessonShell || props.lesson;
-  if(isReviewedStudioLesson(candidate))return <ReviewedStudioJourney lesson={candidate} onFinish={props.onLessonComplete} onMap={props.onJourneyMap} preview={props.enableVisualDiagnostics}/>;
+  if(isReviewedStudioLesson(candidate))return <ReviewedStudioJourney lesson={candidate} onFinish={props.onLessonComplete} rewardActions={props.studioRewardActions} onMap={props.onJourneyMap} preview={props.enableVisualDiagnostics}/>;
   return <LegacyLessonShellRenderer {...props}/>;
 }
 
