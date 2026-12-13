@@ -1,0 +1,54 @@
+export const STUDIO_DRAFT_JOURNEY="studio-suku-draft-v1";
+export const draftGreeting="Hai, apa khabar? Dah sedia untuk mulakan pengembaraan hari ini?";
+const required=(s,label)=>{if(typeof s!=="string"||!s.trim())throw new Error("Draf Studio: "+label);return s;};
+export function buildStudioDraftSpec(draft,{topicNumber,topic,skTitle,diagrams}){
+ const m=draft, id="kssr-m1-t"+topicNumber+"-"+m.id;
+ if(!m.sp?.length||!m.teroka?.length||!m.cuba?.length||!m.ingat?.length||m.core?.length!==5||m.bonus?.length!==5)throw new Error("Draf Studio belum lengkap: "+id);
+ const opening=m.opening, closing=m.closing;
+ const practice=m.cuba.map((task)=>{
+  const steps=task.steps||((task.tapOrder?.length?task.tapOrder:[task.answer]).map(target=>({say:task.prompt,target,options:task.items})));
+  for(const step of steps){
+   required(step.say,"arahan "+id);
+   if(!step.options?.length||step.options.filter(x=>x===step.target).length!==1)throw new Error("Pilihan latihan tidak sah "+id);
+  }
+  return {...task,steps};
+ });
+ const bank=(list,round)=>list.map((q)=>{
+  required(q.ask,"soalan "+id);
+  if(q.choices.filter(x=>x===q.answer).length!==1)throw new Error("Skema soalan tidak sah "+id);
+  return {round,stem:q.ask,options:q.choices,correct_index:q.choices.indexOf(q.answer),explanation:q.why,
+   retry:q.hint,visual:q.visual||null,tp_level:round==="core"?"TP2":"TP3"};
+ });
+ const questions=[...bank(m.core,"core"),...bank(m.bonus,"practice")];
+ const scripts={
+  opening:[opening.greeting||draftGreeting,opening.text,opening.task,"Tekan Mulakan Pengembaraan."].join(" "),
+  closing:closing.text,
+  "bonus-intro":"Nak cuba lagi? Jom jawab lima soalan bonus.",
+  "bonus-done":"Syabas! Semua soalan bonus selesai.",
+  ...Object.fromEntries(m.teroka.map((s,i)=>["teroka-"+i,s.say+" Tekan "+(i+1===m.teroka.length?"Pergi ke Cuba.":"Lihat contoh seterusnya.")])),
+  ...Object.fromEntries(practice.flatMap((c,i)=>[...c.steps.flatMap((x,j)=>[["cuba-"+i+"-"+j,x.say],...x.options.map((o,k)=>["cuba-"+i+"-"+j+"-pilihan-"+k,o+"."])]),
+   ["cuba-"+i+"-cuba",c.hint],["cuba-"+i+"-betul",c.feedback+" Tekan "+(i+1===practice.length?"Pergi ke Ingat.":"Cuba seterusnya.")]])),
+  ...Object.fromEntries(m.ingat.flatMap((c,i)=>[["ingat-"+i+"-teka",c.front+" Sentuh kad untuk semak."],["ingat-"+i+"-jawapan",c.back+" Tekan "+(i+1===m.ingat.length?"Pergi ke Pengukuhan.":"Kad seterusnya.")]])),
+  ...Object.fromEntries(questions.flatMap((q,i)=>[["soalan-"+i+"-stem",q.stem+" Sentuh satu jawapan."],...q.options.map((o,j)=>["soalan-"+i+"-pilihan-"+j,o+"."]),["soalan-"+i+"-cuba",q.retry],["soalan-"+i+"-betul","Betul! "+q.explanation]]))
+ };
+ const journey={format:STUDIO_DRAFT_JOURNEY,kind:m.id,diagrams,releaseReady:false,opening,closing,reference:m.reference,
+  spCodes:m.sp,explore:m.teroka,practice,cards:m.ingat,clips:{},scripts};
+ return {id,topicNumber,topic,subtopic:m.title,skCode:m.sp[0].split(".").slice(0,2).join("."),skTitle,spCode:m.sp[0],spTitle:m.objective,title:m.title,tpLevel:topicNumber===6&&m.id==="selesaikan-sukatan"?"TP4":"TP2",
+  story:{text:required(opening.text,"misi "+id),dialogue:opening.greeting||draftGreeting,helpContinuation:opening.task,sukuJourney:journey},
+  iCanStatement:m.objective,
+  cpa:{concrete:{title:m.teroka[0].title,explanation:m.teroka[0].say},pictorial:{title:m.teroka[1].title,explanation:m.teroka[1].say},abstract:{title:m.teroka.at(-1).title,explanation:m.teroka.at(-1).say}},
+  workedExample:{problem:m.teroka[0].title,steps:m.teroka.map(x=>x.say),commonMistake:practice[0].hint,correctReasoning:practice[0].feedback},
+  practice:{widget_type:"tap_order",instruction:practice[0].prompt,seed_data:{items:practice}},
+  questions,takeaway:{summaryPoints:m.ingat.map(c=>c.back),memoryTip:m.ingat[0].back,flashcards:m.ingat.map(c=>({term:c.front,definition:c.back,visual:c.visual}))},
+  badgeName:"Penjelajah StudyQuest",celebrationMessage:required(closing.text,"penutup "+id)};
+}
+export function isStudioDraftJourney(lesson){
+ return lesson?.blocks?.some(b=>b.block_type==="STORY_HOOK"&&b.content?.suku_journey?.format===STUDIO_DRAFT_JOURNEY)===true;
+}
+export function getDraftMissionExact(lessons,{topicName="",subtopic="",spCode=""}={}){
+ const normalize=x=>String(x||"").normalize("NFKC").trim().toLowerCase().replace(/\s+/g," ");
+ const topic=normalize(topicName), name=normalize(subtopic), sp=normalize(spCode);
+ if(!topic||!name)return null;
+ return lessons.find(l=>isStudioDraftJourney(l)&&normalize(l.meta?.topic)===topic&&normalize(l.meta?.subtopic)===name&&(!sp||
+  l.blocks[0].content.suku_journey.spCodes.includes(sp)))||null;
+}
