@@ -502,5 +502,53 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/11669501fb9463a8a40de145323ba4c4_speech_e14383ca.audio",
     "model": "gemini_2_5_flash_tts",
     "voice": "Leda"
+  },
+  "Sama banyak.": {
+    "text": "Sama banyak.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/07abee39d8efb6d930c4180b37dda7f3_speech_6b606d2a.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Jengkal kecil.": {
+    "text": "Jengkal kecil.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4a7d18315637ea71b0fdf221bb93a38d_speech_ccb615c1.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Lihat berapa banyak jengkal meliputi meja.": {
+    "text": "Lihat berapa banyak jengkal meliputi meja.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/aa762faf3698ebb1127cc4866ee39db7_speech_161f0ec5.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Betul! Lebih banyak jengkal kecil diperlukan.": {
+    "text": "Betul! Lebih banyak jengkal kecil diperlukan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ef256d5ae04443701937ca34529419df_speech_69ab3ef0.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Dua reben masing-masing enam klip sama saiz. Bagaimana panjangnya? Sentuh satu jawapan.": {
+    "text": "Dua reben masing-masing enam klip sama saiz. Bagaimana panjangnya? Sentuh satu jawapan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4289287902862b7cad30ee16a3840ebc_speech_2bfcc6c1.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Biru lebih panjang.": {
+    "text": "Biru lebih panjang.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5a42c7285f1dc1677ae8a472cad0516b_speech_a5954f14.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Kuning lebih panjang.": {
+    "text": "Kuning lebih panjang.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f7c73479eb4b22f521dde377a89f66d2_speech_78183b0e.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Bandingkan bilangan klip dan saiz setiap klip.": {
+    "text": "Bandingkan bilangan klip dan saiz setiap klip.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5ea29923a334a8852f1d89bd25f3228f_speech_d8f10f89.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
   }
 }
