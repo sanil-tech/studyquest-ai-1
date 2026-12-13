@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import fs from "node:fs";
-import {buildStudioDraftSpec, getDraftMissionExact, isStudioDraftJourney} from "../src/data/kssr/draftStudioAdapter.mjs";
+import {buildStudioDraftSpec, getDraftMissionExact, isStudioDraftJourney, standaloneDigitsToMalay} from "../src/data/kssr/draftStudioAdapter.mjs";
 const path=new URL("../src/data/kssr/draf-studio-bab6.json",import.meta.url);
 const drafts=JSON.parse(fs.readFileSync(path,"utf8"));
 const t={topicNumber:6,topic:"Panjang, Jisim dan Isi Padu Cecair",skTitle:"Unit Bukan Piawai",diagrams:"sukatan-v1"};
@@ -29,7 +29,7 @@ for(const [i,d] of drafts.entries()){
    assert.equal(new Set(x.choices).size,x.choices.length);
    assert.equal(q.options[q.correct_index],x.answer);
    assert.ok(validModes.has(q.visual.mode),q.stem);
-   for(const [k2,o] of q.options.entries())assert.equal(j.scripts["soalan-"+k+"-pilihan-"+k2],o+".");
+   for(const [k2,o] of q.options.entries())assert.equal(j.scripts["soalan-"+k+"-pilihan-"+k2],standaloneDigitsToMalay(o+"."));
    assert.ok(q.retry&&q.explanation);
   }
   for(const [k,task] of d.cuba.entries()){
@@ -38,7 +38,7 @@ for(const [i,d] of drafts.entries()){
    assert.deepEqual(task.tapOrder,task.steps.map(x=>x.target));
    for(const [n,s] of task.steps.entries()){
     assert.equal(s.options.filter(x=>x===s.target).length,1);
-    assert.equal(j.scripts[`cuba-${k}-${n}`],s.say);
+    assert.equal(j.scripts[`cuba-${k}-${n}`],standaloneDigitsToMalay(s.say));
    }
    assert.ok(validModes.has(task.visual.mode));
   }
@@ -91,7 +91,8 @@ test("Pratonton belum boleh simpan atau terbit ke rekod murid",()=>{
  assert.match(admin,/if \(isStudioDraftJourney\(activeLesson\)\)/);
  assert.match(admin,/if \(isStudioDraftJourney\(lessonToSave\)\)/);
  assert.match(read("../src/components/lesson/LessonShellRenderer.jsx"),/if\(isStudioDraftJourney\(candidate\)\)return props.enableVisualDiagnostics\?/);
- assert.doesNotMatch(read("../src/components/lesson/StudioDraftJourney.jsx"),/base44Client|onLessonComplete|onCoreComplete|onBonusComplete/);
+ assert.doesNotMatch(read("../src/components/lesson/StudioDraftJourney.jsx"),/base44Client|onLessonComplete/);
+ assert.match(read("../src/components/lesson/StudioDraftJourney.jsx"),/if\(live\)\{[\s\S]+rewardActions.onBonusComplete:rewardActions.onCoreComplete/);
 });
 test("Misi dan Misi Berjaya berkongsi hero yang sama bagi semua tujuh draf",()=>{
  const read=path=>fs.readFileSync(new URL(path,import.meta.url),"utf8");
