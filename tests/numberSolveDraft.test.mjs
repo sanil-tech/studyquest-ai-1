@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { SOLVE_DRAFT as d, roundingUpSet, solveNarration, solveSets, twoDigitRows, validateSolveDraft } from "../base44/shared/numberSolveDraft.mjs";
+import { REVIEWED_NARRATION, narrationScript } from "../base44/shared/reviewedNumberNarration.mjs";
 import { NUMBER_MISSION_SUCCESS } from "../base44/shared/numberMissionSuccess.mjs";
 
 const answers=xs=>xs.map(q=>q.choices[q.answer]);
@@ -51,6 +52,9 @@ test("speech plan preserves exact visible prompts and three neutral answer label
   assert.deepEqual(q.choices.map((_,i)=>manifest["pilihan-"+q.key+"-"+i]),q.choices);
  }
  assert.equal(Object.keys(manifest).length,132);
+ assert.equal(Object.keys(REVIEWED_NARRATION.solve).length,132);
+ assert.equal(narrationScript("solve:solve-pilihan-b3-2"),"lapan puluh satu dan lapan puluh empat");
+ assert.ok(!/[0-9]/.test(narrationScript("solve:solve-soalan-t2")));
 });
 test("validation rejects absent textbook skill and malformed answer key",()=>{
  const bad=structuredClone(d);bad.reference.sp="1.2.1";bad.core[3].answer=5;bad.core[4].kind="digits";
