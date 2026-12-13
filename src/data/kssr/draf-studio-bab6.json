@@ -1054,8 +1054,8 @@
         "ask": "Kayu A 7 kiub, B 4 kiub, C 6 kiub. Mana paling panjang?",
         "choices": [
           "Kayu A",
-          "Kayu C",
-          "Kayu B"
+          "Kayu B",
+          "Kayu C"
         ],
         "answer": "Kayu A",
         "hint": "Bilang kiub pada setiap kayu. Semua kiub sama saiz.",
