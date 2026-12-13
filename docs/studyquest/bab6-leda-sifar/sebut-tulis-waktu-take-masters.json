@@ -382,5 +382,29 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d98dd1a0b52f6fda230b5643fc64acab_speech_e9bc9350.audio",
     "model": "gemini_2_5_flash_tts",
     "voice": "Leda"
+  },
+  "cuba-3-0": {
+    "input": "Tunjukkan pukul lapan setengah. Sentuh nombor untuk jarum panjang dahulu.\n\ntiga\n\ndua belas\n\nenam",
+    "parts": [
+      {
+        "slot": "cuba-3-0",
+        "text": "Tunjukkan pukul lapan setengah. Sentuh nombor untuk jarum panjang dahulu."
+      },
+      {
+        "slot": "cuba-3-0-pilihan-0",
+        "text": "tiga"
+      },
+      {
+        "slot": "cuba-3-0-pilihan-1",
+        "text": "dua belas"
+      },
+      {
+        "slot": "cuba-3-0-pilihan-2",
+        "text": "enam"
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5d2000afeb699f4d8e46e3d207ad151d_speech_cafb1fe8.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
   }
 }
