@@ -21,7 +21,36 @@
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a1bb6004298e0d0f76bdcc13a1933b08_speech_87148bb4.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "8e21e9596b3d70b74f46c80ef656694cd1c46a305c3221ede6e63d4dcaaad4c5",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ec4866c3e808cdc69ab460c1c11ec869_studyquest-sebut-tulis-waktu-take-soalan-0-part-0.wav",
+          "start": 0,
+          "end": 6,
+          "pcm_sha256": "dcd71e1c21e93286d5a170d12c09c78d54e06ea182a910fd73944962855bd8ae"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/73851fa1652f876ff9a346a19a98e962_studyquest-sebut-tulis-waktu-take-soalan-0-part-1.wav",
+          "start": 6,
+          "end": 7.935,
+          "pcm_sha256": "77d733247efbdc3e83062b8424e1d6184b49c3fb39896a7c93eb482e92e1cbc1"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/87f518d66e94c542a520c9585b214b36_studyquest-sebut-tulis-waktu-take-soalan-0-part-2.wav",
+          "start": 7.935,
+          "end": 9.495,
+          "pcm_sha256": "5d2d87d4c81fc4456a938bef13857b06be95621d223f4efb8c8ba37f9f9026ac"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6026062e5edd6b70ae5cf55e6e0c4877_studyquest-sebut-tulis-waktu-take-soalan-0-part-3.wav",
+          "start": 9.495,
+          "end": 10.88,
+          "pcm_sha256": "86c79581606307af5d0070dd171e4283808322744dfb4144b176287fe0fa9902"
+        }
+      ]
+    }
   },
   "soalan-2": {
     "input": "Lihat muka jam. Bagaimanakah kamu menulis waktu ini? Sentuh satu jawapan.\n\npukul sembilan setengah.\n\npukul lapan suku.\n\npukul lapan setengah.",
@@ -45,7 +74,36 @@
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e9c724381416dd0c5cdb4f692f87c567_speech_1dce5fbf.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "58dd5c903d2f722fa1c3f63c73c316ee06c9ffe347cb3dbb7ae083ab2335cb04",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ce8ba01981cdecef304ef5d8d720e639_studyquest-sebut-tulis-waktu-take-soalan-2-part-0.wav",
+          "start": 0,
+          "end": 6.33,
+          "pcm_sha256": "098e618b0fbd11e580cdeb5875c8be4702228f4359cf8ce8cb8c6721f33385a0"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b8f1c9ee39824d49ea6ada390fc32625_studyquest-sebut-tulis-waktu-take-soalan-2-part-1.wav",
+          "start": 6.33,
+          "end": 8.61,
+          "pcm_sha256": "ec320778fbaecffa352c44fc055bcaa3e029523985280a66ebe76a46bda31698"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ce0410c6b5ea2f9f987fe0ea756dd1fd_studyquest-sebut-tulis-waktu-take-soalan-2-part-2.wav",
+          "start": 8.61,
+          "end": 10.765,
+          "pcm_sha256": "3051697b6074415655c43110b98375720eaabe5cf894729000a6999ed6d75959"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fbeb776b00035aaba0a2030ac199036c_studyquest-sebut-tulis-waktu-take-soalan-2-part-3.wav",
+          "start": 10.765,
+          "end": 12.76,
+          "pcm_sha256": "9c854b1c746cf89a94d3f9a755e545fef65a2bcb706e970f01f0f43f24d0e611"
+        }
+      ]
+    }
   },
   "soalan-4": {
     "input": "Lihat kedua-dua jarum. Pilih cara menyebut waktu ini. Sentuh satu jawapan.\n\npukul sebelas suku.\n\npukul sepuluh suku.\n\npukul sepuluh setengah.",
@@ -69,7 +127,36 @@
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/20cd5749479e855f7c86f2e8989237c1_speech_906a6d89.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "dbe74024adce8f92cffb9bd0de8381e415a0a854af9c962c567f2ed829830aed",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/05fb664da3ca419f714c4efb45b2e78c_studyquest-sebut-tulis-waktu-take-soalan-4-part-0.wav",
+          "start": 0,
+          "end": 6.46,
+          "pcm_sha256": "c0939183ee8b7ec0467ba53748ab75cc74d2ef33b628e4a9f1e42e4a700d49cf"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a7a1b4930423f549f8ca95ccb074834b_studyquest-sebut-tulis-waktu-take-soalan-4-part-1.wav",
+          "start": 6.46,
+          "end": 8.54,
+          "pcm_sha256": "00e4ede53a4bc86006b0272d9862131e263502ce31b30e7647524b63559f95ca"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c9f6a7a50b79334a86aba3749a6bfbf1_studyquest-sebut-tulis-waktu-take-soalan-4-part-2.wav",
+          "start": 8.54,
+          "end": 10.545,
+          "pcm_sha256": "74b0e67504e65c291b1ed23898f678deb565bb52f385496aca1f7bcb53ad6633"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/dec7e2a704bb2259017b7f178687da78_studyquest-sebut-tulis-waktu-take-soalan-4-part-3.wav",
+          "start": 10.545,
+          "end": 12.28,
+          "pcm_sha256": "17051eaff262ce333779b3f83474fbef1b9e7a146560378dc453f0b51b7ff388"
+        }
+      ]
+    }
   },
   "soalan-6": {
     "input": "Lihat muka jam. Pilih kad waktu. Sentuh satu jawapan.\n\npukul sebelas setengah.\n\npukul dua belas setengah.\n\npukul sebelas suku.",
@@ -93,7 +180,36 @@
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9e592054b20727210ce34a2060e6fe48_speech_3a49107e.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "6cadd836fa98736a6398595849246d2f6bf5bb99e06ee0b7a3e4036328e40ee3",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b037f4cbe316f2c51c3aecc0dccf503a_studyquest-sebut-tulis-waktu-take-soalan-6-part-0.wav",
+          "start": 0,
+          "end": 5.105,
+          "pcm_sha256": "bb77d7236613b50f4da56aa95fa4744bae9daa59d4a4621e357760ca8907501e"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0cf08f066fdd282958066aff9bba8628_studyquest-sebut-tulis-waktu-take-soalan-6-part-1.wav",
+          "start": 5.105,
+          "end": 7.24,
+          "pcm_sha256": "13ac95b5e1f9b77069a451e5f1687574423389e0f49a79c7515def88479e74ec"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/850505a6e800858141e6f1c6645fa330_studyquest-sebut-tulis-waktu-take-soalan-6-part-2.wav",
+          "start": 7.24,
+          "end": 9.41,
+          "pcm_sha256": "c8b3839b89940113071de8ebc72c190f34083c317075590f7d996c526e5d0871"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/70a8dc613edcab93e897fdb1bbb74dbc_studyquest-sebut-tulis-waktu-take-soalan-6-part-3.wav",
+          "start": 9.41,
+          "end": 11.2,
+          "pcm_sha256": "c901265241e53b4dbba16e24f48ed6e6ff572fde3a8641dc25442be5bde48650"
+        }
+      ]
+    }
   },
   "soalan-1": {
     "input": "Lihat muka jam. Pukul berapa? Sentuh satu jawapan.\n\npukul tiga suku.\n\npukul tiga setengah.\n\npukul empat suku.",
@@ -117,7 +233,36 @@
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/601b14fea46bf92a94f68bab9fcc4a3d_speech_2fd850e6.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "e1ea3517ace6b1d4064a222021e33b8f487000a6b45599252101465c8a3ca714",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/53b3533c8ecc162c624d683efe980bf6_studyquest-sebut-tulis-waktu-take-soalan-1-part-0.wav",
+          "start": 0,
+          "end": 5.7,
+          "pcm_sha256": "e74abbeb5207be171d0f4868623a20a9ba2c694d5c5bc088f89e61b69f287265"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8fad85983260c49d445997d88c0bd135_studyquest-sebut-tulis-waktu-take-soalan-1-part-1.wav",
+          "start": 5.7,
+          "end": 7.87,
+          "pcm_sha256": "acd81f36938d47bf1e58423467aa7b45d7f2141c7a13a84fce31a17a1b58b8ca"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1bc2af78616f4acdbb7e0d7f05a216b3_studyquest-sebut-tulis-waktu-take-soalan-1-part-2.wav",
+          "start": 7.87,
+          "end": 10.015,
+          "pcm_sha256": "5280d86a1e954f8be4fd62b0514aa507dbd080834aa5b25ac2b3fe02903d9745"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f6e170433722e3af3497675079645889_studyquest-sebut-tulis-waktu-take-soalan-1-part-3.wav",
+          "start": 10.015,
+          "end": 12.04,
+          "pcm_sha256": "8118ff4da7b802206314bc2f4859686c9de55bb94911ece481fd58bd1a00d4b4"
+        }
+      ]
+    }
   },
   "soalan-3": {
     "input": "Kedua-dua jarum menunjuk nombor yang sama. Pukul berapa? Sentuh satu jawapan.\n\npukul dua belas.\n\npukul enam.\n\npukul tiga.",
@@ -142,7 +287,36 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8eddc09204cfd928d91bacebc421d3ea_speech_5bbcd7b6.audio",
     "model": "gemini_2_5_flash_tts",
     "voice": "Leda",
-    "initial_master_url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4e8a6eb10a0893a659131265591663a5_speech_68535773.audio"
+    "initial_master_url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4e8a6eb10a0893a659131265591663a5_speech_68535773.audio",
+    "verified_slices": {
+      "master_pcm_sha256": "78e52b3233ffe6cdd14dcd3ac5506d92f535b9a0e70115da016cf37f76a22d89",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c85bc299b5da138068559d7d14a23166_studyquest-sebut-tulis-waktu-take-v2-soalan-3-part-0.wav",
+          "start": 0,
+          "end": 5.925,
+          "pcm_sha256": "da42756cf5ead7dcd6f28b14eabad6d5d5aac2d7a316d4ca8d10a223d4aa536b"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6f1d31bd3755f19eec661e6ea5acb5f9_studyquest-sebut-tulis-waktu-take-v2-soalan-3-part-1.wav",
+          "start": 5.925,
+          "end": 7.8,
+          "pcm_sha256": "0d37052b6c01ec10b7b08f22c3d5dc71722fe7ff92a90f42fe0ff32424f3f5cb"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/938e195c296226a9023615c4eae9db72_studyquest-sebut-tulis-waktu-take-v2-soalan-3-part-2.wav",
+          "start": 7.8,
+          "end": 9.31,
+          "pcm_sha256": "92e4e521d4ec5fac4b40bb8ee0a13feed502f5d307e5fdffabba62f6e6c17668"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ceceb96ae72e0b46cf0e0831e5aa21ce_studyquest-sebut-tulis-waktu-take-v2-soalan-3-part-3.wav",
+          "start": 9.31,
+          "end": 10.64,
+          "pcm_sha256": "3266960530f86f55fe23b2689b0a189b032d22aaa6440c7778658437f164ed55"
+        }
+      ]
+    }
   },
   "soalan-5": {
     "input": "Lihat muka jam. Pukul berapa? Sentuh satu jawapan.\n\npukul enam setengah.\n\npukul dua belas.\n\npukul enam.",
@@ -166,7 +340,36 @@
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a4b7cc272d76a897b2f818c9f84910a4_speech_6952518e.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "f7b66c5a55cb50671258f2c81761a38182ccfc82e0b74e51d3aa154577c755f2",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/596f7538d8dceb7a9ad75c9575234e10_studyquest-sebut-tulis-waktu-take-soalan-5-part-0.wav",
+          "start": 0,
+          "end": 4.755,
+          "pcm_sha256": "9eec0d009421b827b4d043e6863ef9ad17620c0771391e3183088608a732702f"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/855eab45d86fb8d69822f7225fd01f77_studyquest-sebut-tulis-waktu-take-soalan-5-part-1.wav",
+          "start": 4.755,
+          "end": 6.9,
+          "pcm_sha256": "c7a147323e3ccfbb95b9a51c0896af7daf3a15a73afab0f890935cd9d9dbea41"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3235b59e5dd71649b8a44ebad4b2ef55_studyquest-sebut-tulis-waktu-take-soalan-5-part-2.wav",
+          "start": 6.9,
+          "end": 8.615,
+          "pcm_sha256": "9d96d1b24d1ba9c63df29a3cc18d0562c855f9f6062717dccb4e4ca2b2e70292"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4c35bb164cb9b5b0c52fef8fc58397fe_studyquest-sebut-tulis-waktu-take-soalan-5-part-3.wav",
+          "start": 8.615,
+          "end": 10,
+          "pcm_sha256": "935ebac6755b0b4823c28f926223c12f3aa6544c13639d773d92d218b253a7b1"
+        }
+      ]
+    }
   },
   "soalan-7": {
     "input": "Lihat muka jam. Bagaimanakah kamu menyebut waktu ini? Sentuh satu jawapan.\n\npukul dua suku.\n\npukul satu suku.\n\npukul satu setengah.",
@@ -190,7 +393,36 @@
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b7c611990fde80a7db5c0a81bf3476f5_speech_97626897.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "feb9a99ccdd8b62ee49a57c628ab412007e9db674340a975bcada52186d056bf",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e0d37936b90d75781ec892614ec4d7ec_studyquest-sebut-tulis-waktu-take-soalan-7-part-0.wav",
+          "start": 0,
+          "end": 6.775,
+          "pcm_sha256": "73fa9b6a16a1f8b0fb02229ddae0977d54eaeab58ddbc86cdbf1dc23bf20aa23"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7b5da75a421736010eb3458822dc3447_studyquest-sebut-tulis-waktu-take-soalan-7-part-1.wav",
+          "start": 6.775,
+          "end": 8.705,
+          "pcm_sha256": "54d29e616b3094a4b98f29f44cda01d18dcf330987ebcf60251558558101660a"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/edc75fd1fd05d59bb61155f42e6ec662_studyquest-sebut-tulis-waktu-take-soalan-7-part-2.wav",
+          "start": 8.705,
+          "end": 10.72,
+          "pcm_sha256": "9b02ba6cea1fd9037e33acb9ddfebf1eb0fae6e85a7a51e82043a56f8498bcef"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/904e6bf0b0cc47b0bb0abafed8d01812_studyquest-sebut-tulis-waktu-take-soalan-7-part-3.wav",
+          "start": 10.72,
+          "end": 12.48,
+          "pcm_sha256": "e50764310fe78126ac0b4c68b769f640c566e4b75a7556c10e381d42d2669297"
+        }
+      ]
+    }
   },
   "soalan-9": {
     "input": "Lihat muka jam. Pilih cara menyebut waktu ini. Sentuh satu jawapan.\n\npukul tujuh.\n\npukul tujuh suku.\n\npukul dua belas.",
@@ -214,7 +446,36 @@
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d64f00d0497b42823aa3370b2c2cd6d0_speech_06fafd7d.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "cfc70c7ca3384574272614b45dec0491a71e59ba29a4f73cbe7c1dd9d0d9dd50",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9746929b4261af63e8260385b2f4447a_studyquest-sebut-tulis-waktu-take-soalan-9-part-0.wav",
+          "start": 0,
+          "end": 6.48,
+          "pcm_sha256": "f650e7d47db0263693a0fc492965d43ccf79d7aecc4bc5ce6b8551c972d2a053"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d5eb5ce07ba03b6ac258cfe5c0554e7e_studyquest-sebut-tulis-waktu-take-soalan-9-part-1.wav",
+          "start": 6.48,
+          "end": 8.305,
+          "pcm_sha256": "63d7aceea23d06e61e2c43c5400c598e8b14f491a5231d95a7c82c5827ea41a8"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/14dd0edb944d1c93ddc6ba9ac77b1406_studyquest-sebut-tulis-waktu-take-soalan-9-part-2.wav",
+          "start": 8.305,
+          "end": 10.25,
+          "pcm_sha256": "5d4b2d442d6894c81a42712c02d583f2a65e87ccbdb1c5a8bf5bb276ad84f80d"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2dc39feeeccd03ffd6048ca6497e7bb1_studyquest-sebut-tulis-waktu-take-soalan-9-part-3.wav",
+          "start": 10.25,
+          "end": 11.8,
+          "pcm_sha256": "c80b12b721c3f612ed6a210a2af0e152d3271271f6891838e549cdb126c98ba1"
+        }
+      ]
+    }
   },
   "cuba-0-1": {
     "input": "Sekarang, pilih angka jam untuk jarum pendek.\n\nlima\n\nenam\n\ntujuh",
@@ -238,7 +499,36 @@
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a2819a2c409266fabe421e0902d7b23d_speech_1c60f9d5.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "463232ae4f32d78fe561a1cdb50e6a6f64e9b337436efb576dcf1111a06c3cb7",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/50a608e09e6ea9a1a5dfdc60321af636_studyquest-sebut-tulis-waktu-take-cuba-0-1-part-0.wav",
+          "start": 0,
+          "end": 3.525,
+          "pcm_sha256": "79afbf6ed39b6180fbe3d1a7ee7430fa12c94c7290de777e599763751fb08be6"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/91b311acbc6110b79548f65b795ca8da_studyquest-sebut-tulis-waktu-take-cuba-0-1-part-1.wav",
+          "start": 3.525,
+          "end": 5.445,
+          "pcm_sha256": "4557701112dbb0c3f8304db03e62463b89261bdf795ff50d133dcc6bbaa493ec"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/cee87c00051579797840e4f06662814e_studyquest-sebut-tulis-waktu-take-cuba-0-1-part-2.wav",
+          "start": 5.445,
+          "end": 7.47,
+          "pcm_sha256": "6542105639c55890c0a3910fc34933c1d7ab7cf21f3276fe7061de9405e3107e"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/693b9e2ce99393d1971c3ecc9e2d16c1_studyquest-sebut-tulis-waktu-take-cuba-0-1-part-3.wav",
+          "start": 7.47,
+          "end": 8.92,
+          "pcm_sha256": "d4f7e319bed5a49b2caa99124a185a9bd0067824c2ca4c59b0ace0cb6a42ebfc"
+        }
+      ]
+    }
   },
   "cuba-1-1": {
     "input": "Sekarang, pilih satu perkataan untuk isi kad.\n\nsuku\n\nsetengah\n\ntepat",
@@ -262,7 +552,36 @@
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/98191778cb4366d9bb69b35b6db160e3_speech_10e2a9a3.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "8e0a8594ead2c7eec2dec4c23b5e7aa428cfb6a4f10ad5a83c65df3c9e97100c",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8d915e516e8e8d930ad9423d2b54ccb5_studyquest-sebut-tulis-waktu-take-cuba-1-1-part-0.wav",
+          "start": 0,
+          "end": 3.96,
+          "pcm_sha256": "40b0c984f8437587834e29fcf0c0ba8a28a61033c1485fae75b4e1006b0ce0bb"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0b876c37341eba74d5f9a8bc33c6f424_studyquest-sebut-tulis-waktu-take-cuba-1-1-part-1.wav",
+          "start": 3.96,
+          "end": 5.9,
+          "pcm_sha256": "f294b27f2c8b200176e7e784d535dd478e3b78b981ce1aa136e90d9b0f57ace4"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/85e9915ce4ca3107af0441764d4b4e8f_studyquest-sebut-tulis-waktu-take-cuba-1-1-part-2.wav",
+          "start": 5.9,
+          "end": 7.795,
+          "pcm_sha256": "b4ff5dfa919bbdf7b2cb241587a2741a7e168bf358c372bafa574b2373489799"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/12fb862847c0f3017c74116f984a6d71_studyquest-sebut-tulis-waktu-take-cuba-1-1-part-3.wav",
+          "start": 7.795,
+          "end": 9.04,
+          "pcm_sha256": "a6a9c5dd074471a4f47352ff574f3dc79907a4c6727d475331b0a13e00aa5fca"
+        }
+      ]
+    }
   },
   "cuba-2-1": {
     "input": "Sekarang, pilih satu perkataan untuk isi kad.\n\ntepat\n\nsetengah\n\nsuku",
@@ -286,7 +605,36 @@
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2b76a36bc8704f1870867a086fac49fd_speech_ba25989e.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "29dd18713cef17ded6f3c20d78df67aebe00a838216eb321b24b92e5be2e0196",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5315136396f050f48bc517936d5dd83d_studyquest-sebut-tulis-waktu-take-cuba-2-1-part-0.wav",
+          "start": 0,
+          "end": 3.685,
+          "pcm_sha256": "6268f1f8d91ee5fc5a5ce478c75f036aef1f6948fa2567ca7fa4ac3a907c72c2"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/967835b94d76502328e71f5982459c25_studyquest-sebut-tulis-waktu-take-cuba-2-1-part-1.wav",
+          "start": 3.685,
+          "end": 5,
+          "pcm_sha256": "edfc4ddaeb6abf08639bf611f62f820f76bd26c1ec383200d64867d364d41f69"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/64b8d90e82dd921068df704fd97f072f_studyquest-sebut-tulis-waktu-take-cuba-2-1-part-2.wav",
+          "start": 5,
+          "end": 6.39,
+          "pcm_sha256": "3b734853ae6e779ce01fb17f3159e13949017e984c7c7f057c1a29ab6ec7919e"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/888a85bccc178442b28035e5835e315a_studyquest-sebut-tulis-waktu-take-cuba-2-1-part-3.wav",
+          "start": 6.39,
+          "end": 7.48,
+          "pcm_sha256": "612838f386012bb91338b83f8e27f64efa18b34fddbb4826eb76a0f40a9bbcd7"
+        }
+      ]
+    }
   },
   "soalan-8": {
     "input": "Lihat muka jam. Kad waktu yang manakah betul? Sentuh satu jawapan.\n\npukul satu setengah.\n\npukul dua belas suku.\n\npukul dua belas setengah.",
@@ -310,7 +658,36 @@
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/43eed973fe7925aab001a494675847fe_speech_9a02e194.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "84225a267dc89839ffef2a8b1409aa7ded25528c55943cdb67daeff60c6c04fd",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0e149c1b521df6c54df637aaad7fc287_studyquest-sebut-tulis-waktu-take-soalan-8-part-0.wav",
+          "start": 0,
+          "end": 5.235,
+          "pcm_sha256": "6feebeb6fe39d2100626cf5c73b80928a019310fddb32470f7d4ca4d8001676a"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1503e67133fc1a01433559fbe878f912_studyquest-sebut-tulis-waktu-take-soalan-8-part-1.wav",
+          "start": 5.235,
+          "end": 7.425,
+          "pcm_sha256": "4602341afa695ae58251f9693631104adbfa07357390cd84dbea4b64e7c1aedb"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9295698b0d88b126b46eb5f8c9afc1c9_studyquest-sebut-tulis-waktu-take-soalan-8-part-2.wav",
+          "start": 7.425,
+          "end": 9.59,
+          "pcm_sha256": "af46834d12d95451395c5bfdff27b8ea08b1faaa27aedd73347ce915c4c51ac7"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2be386594a8e588ce3c5708bc8492861_studyquest-sebut-tulis-waktu-take-soalan-8-part-3.wav",
+          "start": 9.59,
+          "end": 11.28,
+          "pcm_sha256": "9b56b559b51620d75bff4cf2aee90ee35ae19cac223be62ea9ce43786363a51d"
+        }
+      ]
+    }
   },
   "cuba-0-0": {
     "input": "Tunjukkan pukul enam. Sentuh nombor untuk jarum panjang dahulu.\n\ndua belas\n\ntiga\n\nenam",
@@ -334,7 +711,36 @@
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/392252058d9c87f49b7a958242517213_speech_c95141a1.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "a162481c7a2891165a8f348c9c895c88cb136a11899990f65cacde1e80d66b16",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/06921905da48066bd32f8397b71edb15_studyquest-sebut-tulis-waktu-take-cuba-0-0-part-0.wav",
+          "start": 0,
+          "end": 4.775,
+          "pcm_sha256": "698e8d808b98061372c435b36139a347d5e12001a94b09db1b78608eaf9e3a50"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/64c565567c8bef67380922db6d7b8d16_studyquest-sebut-tulis-waktu-take-cuba-0-0-part-1.wav",
+          "start": 4.775,
+          "end": 6.32,
+          "pcm_sha256": "b76c46d12d9a21f3a1dcc2affbdcb4144876a0578b439b39c78aa5b89cfcd5d3"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2759bdd8b0ffcc3960cff12c7728ad0c_studyquest-sebut-tulis-waktu-take-cuba-0-0-part-2.wav",
+          "start": 6.32,
+          "end": 7.42,
+          "pcm_sha256": "92f895ddcd56ee7ad440a332541ef6ba46492457deba7ba8e16792114236b6a5"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d4bb4f787822890e7d2392467e8904e2_studyquest-sebut-tulis-waktu-take-cuba-0-0-part-3.wav",
+          "start": 7.42,
+          "end": 8.24,
+          "pcm_sha256": "2cf61a5e4b8c0075d837f737d2f78f1d7ece7203f47edb1cd1ad1988770166c0"
+        }
+      ]
+    }
   },
   "cuba-1-0": {
     "input": "Lihat jam. Sebut waktunya. Kemudian, pilih angka untuk isi kad.\n\nsepuluh\n\nsembilan\n\nlapan",
@@ -358,7 +764,36 @@
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f34566d6096395b99eb1ff729ae169a4_speech_237fcbca.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "37ea631f70bf75d248185b94ae0c061f1b2b6348048d9878623e546e7f52464e",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/803058a506af6fc7f2d823425d98948c_studyquest-sebut-tulis-waktu-take-cuba-1-0-part-0.wav",
+          "start": 0,
+          "end": 7.165,
+          "pcm_sha256": "816ed2ac20ca0089a309f8f6145529d7ba2e8429fb4c2439f004c5b48df5fbc0"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7eb629cb2544cb1b3add2b2a0e4ebc02_studyquest-sebut-tulis-waktu-take-cuba-1-0-part-1.wav",
+          "start": 7.165,
+          "end": 8.84,
+          "pcm_sha256": "6668df489984980c65d6f9e4a608b05f4732c41ec3a53f8d9a531b5da21a21d9"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2023736113c0053618b692a650701f87_studyquest-sebut-tulis-waktu-take-cuba-1-0-part-2.wav",
+          "start": 8.84,
+          "end": 10.42,
+          "pcm_sha256": "0ec74a388fe5f123887b12fad23368964ebfd64e4f65299db34b842405a98b4f"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/846615d2e60069546469e1b6f1b53909_studyquest-sebut-tulis-waktu-take-cuba-1-0-part-3.wav",
+          "start": 10.42,
+          "end": 11.68,
+          "pcm_sha256": "d323bb832c429a39780c4beb38193515ccafc03573a6ee1f1ea153dd09830dd9"
+        }
+      ]
+    }
   },
   "cuba-2-0": {
     "input": "Lihat jam yang baharu. Sebut waktunya. Kemudian, pilih angka untuk isi kad.\n\ntujuh\n\nlapan\n\nenam",
@@ -382,7 +817,36 @@
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d98dd1a0b52f6fda230b5643fc64acab_speech_e9bc9350.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "9b2271c9179514d16fa6668a93ceb93504f4f2f580bbb5542facb6161771b17b",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/87d53662cd2631888f7c3b191ee904c6_studyquest-sebut-tulis-waktu-take-cuba-2-0-part-0.wav",
+          "start": 0,
+          "end": 7.035,
+          "pcm_sha256": "7427d0c037b6d3ebff53f743764d68d2b1e38db775f2abbe7ba495c1a1dcee7c"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/22578e60d6ca6b6dcd952c36c0b22bee_studyquest-sebut-tulis-waktu-take-cuba-2-0-part-1.wav",
+          "start": 7.035,
+          "end": 8.375,
+          "pcm_sha256": "68107b114f1c84836949de6d026714fc570ec7c3c963c571ef8296ab8597375f"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0249e383e185b2b04d6d6f0ea8da1106_studyquest-sebut-tulis-waktu-take-cuba-2-0-part-2.wav",
+          "start": 8.375,
+          "end": 10.01,
+          "pcm_sha256": "1613466685aca1068078f28612c716406aad0f88c9e596097e9950e3c94e5068"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3d9e4f0d1f57f0065b18b6f1a869041e_studyquest-sebut-tulis-waktu-take-cuba-2-0-part-3.wav",
+          "start": 10.01,
+          "end": 11.28,
+          "pcm_sha256": "77ef82eba292f494db45a561e44b20f81e7e9c3ca2f879af40bc167d755519d0"
+        }
+      ]
+    }
   },
   "cuba-3-0": {
     "input": "Tunjukkan pukul lapan setengah. Sentuh nombor untuk jarum panjang dahulu.\n\ntiga\n\ndua belas\n\nenam",
@@ -406,7 +870,36 @@
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5d2000afeb699f4d8e46e3d207ad151d_speech_cafb1fe8.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "8c7518eed0cc32f16e32ef1a62b1cde96ccdd2393ebabb101355f350cfde61ad",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1dd0c15f822e42fccb40e2871222a508_studyquest-sebut-tulis-waktu-take-cuba-3-0-part-0.wav",
+          "start": 0,
+          "end": 5.6,
+          "pcm_sha256": "95069f0074cf0c42c8b558afbb29dbc5aa991e2cb6b9c16586e62617719e42e1"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b379acd69d222057d170efef781ecfbc_studyquest-sebut-tulis-waktu-take-cuba-3-0-part-1.wav",
+          "start": 5.6,
+          "end": 6.955,
+          "pcm_sha256": "99210750fd2901fb220ca663c39a7e3320ed476c347b101214151c2d11bb4ed7"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/29698523221040425461b443969276d5_studyquest-sebut-tulis-waktu-take-cuba-3-0-part-2.wav",
+          "start": 6.955,
+          "end": 8.47,
+          "pcm_sha256": "31373cd2cb1119297aafac8b1c9d34843f79e7b003df9e87e99156fa0ed633df"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/829c820da18835f87618bb9823b80c69_studyquest-sebut-tulis-waktu-take-cuba-3-0-part-3.wav",
+          "start": 8.47,
+          "end": 9.44,
+          "pcm_sha256": "b052acda3bcd9dd9536b184e891dace23cd6199e47253ec7f6eef04a45e79344"
+        }
+      ]
+    }
   },
   "cuba-3-1": {
     "input": "Sekarang, pilih angka jam untuk jarum pendek.\n\nlapan\n\nsembilan\n\ndua belas",
@@ -430,6 +923,35 @@
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/727ef15ff0cabba4b090bfcc381a37c6_speech_2a8a9692.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "12524eca54d4c0a5e5ddb5dcb44e013d213e6f2ea1c14ee03f8405e7dcfcd5d7",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3ac2fa2ad3d7a1783b0a89f9d76dc620_studyquest-sebut-tulis-waktu-take-cuba-3-1-part-0.wav",
+          "start": 0,
+          "end": 3.705,
+          "pcm_sha256": "a077d9e7d6a0054dab4295188be5ffab1dc0945bdde07bbb49a94a002cf51887"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/621e45b73dcf89ade53770a956b62010_studyquest-sebut-tulis-waktu-take-cuba-3-1-part-1.wav",
+          "start": 3.705,
+          "end": 5.225,
+          "pcm_sha256": "f4d0bc4ece32e6757fa012093b22e50a1d6d027272d8afb125b8dbf7410f769d"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/34d443d9f279e2e50f76f42e66ddd7ac_studyquest-sebut-tulis-waktu-take-cuba-3-1-part-2.wav",
+          "start": 5.225,
+          "end": 6.79,
+          "pcm_sha256": "71589ac4c2a119562c940372234617931a92678bae0c5ae014f9011ac4689ee9"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4eb3e7be2803fd8a3bc04aeef3d53142_studyquest-sebut-tulis-waktu-take-cuba-3-1-part-3.wav",
+          "start": 6.79,
+          "end": 8.4,
+          "pcm_sha256": "e79d982add3bc1b17498f5bfd63a9557ec34f16ffdefa9273641c19cbdda8577"
+        }
+      ]
+    }
   }
 }

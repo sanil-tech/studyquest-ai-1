@@ -1,3 +1,4 @@
+import {GROUPED_LEDA_CLIPS} from "./sebutTulisWaktuGroupedLeda.mjs";
 // Recorded via Base44 AI Gateway; Malay (Malaysia) editorial draft.
 export const SEBUT_WAKTU_LEDA_CLIPS=Object.freeze({
   "teroka-1-2": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d733765cca02eee93c6258205de08e50_sebut-waktu-leda-teroka-1-2.wav",
@@ -118,5 +119,6 @@ export const SEBUT_WAKTU_LEDA_CLIPS=Object.freeze({
   "soalan-9-stem": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3438d52dc38fa75d7426e99e443cb615_sebut-waktu-leda-soalan-9-stem.wav",
   "betul-9": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9e0872b7b126c8f4731cb0f702ff5560_sebut-waktu-leda-betul-9.wav",
   "soalan-9-pilihan-0": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/63a4ff89967b84ce0496190c1df16d63_sebut-waktu-leda-soalan-9-pilihan-0.wav",
-  "soalan-9-pilihan-1": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9ee890cc5f342a2fca06047c6604c8fb_sebut-waktu-leda-soalan-9-pilihan-1.wav"
+  "soalan-9-pilihan-1": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9ee890cc5f342a2fca06047c6604c8fb_sebut-waktu-leda-soalan-9-pilihan-1.wav",
+    ...GROUPED_LEDA_CLIPS,
 });
