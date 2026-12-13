@@ -55,7 +55,7 @@ export async function kenaliWaktuProgressOperation(db,studentId,input){
   return created?.id&&created.student_id===studentId&&created.lesson_id===lessonId;
  });
  if(!prepared)return failure(409,"Rekod misi belum dapat disahkan. Cuba lagi.");
- const result=await finishValidatedSubtopic({db,studentId,lessonId,sp:SP,title:TITLE,requireAtomicClaim:true});
+ const result=await finishValidatedSubtopic({db,studentId,lessonId,sp:SP,title:TITLE,requireAtomicClaim:true,confirmCompletion:true});
  const confirmed=await load();
  if(result.completed!==true||!validRows(confirmed)||confirmed[0]?.completion_status!=="completed")
   return failure(503,"Kemajuan belum disahkan. Cuba lagi.");
