@@ -258,5 +258,70 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/afe42667101c4c04596443cc3136f428_speech_d2eca151.audio",
     "model": "gemini_2_5_flash_tts",
     "voice": "Leda"
+  },
+  "cuba-betul-3": {
+    "prefix": "cuba-betul-3",
+    "parts": [
+      {
+        "slot": "cuba-betul-3",
+        "text": "Bagus! Selepas Mac ialah April. Tekan Pergi ke Ingat."
+      }
+    ],
+    "input": "Bagus! Selepas Mac ialah April. Tekan Pergi ke Ingat.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e393457b0bc0706934226fd44df7c6a1_speech_ee3b80ec.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "cuba-cuba-3": {
+    "prefix": "cuba-cuba-3",
+    "parts": [
+      {
+        "slot": "cuba-cuba-3",
+        "text": "Cuba lagi. Ikut jalur sebulan ke hadapan."
+      }
+    ],
+    "input": "Cuba lagi. Ikut jalur sebulan ke hadapan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3bafbc264a2df19d9421a2adcdb7524a_speech_d3fc0b86.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "ingat-teka-0": {
+    "prefix": "ingat-teka-0",
+    "parts": [
+      {
+        "slot": "ingat-teka-0",
+        "text": "Sebut waktu pada jam. Sentuh kad untuk semak."
+      }
+    ],
+    "input": "Sebut waktu pada jam. Sentuh kad untuk semak.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d76423316c3d8c18367addfb70f341fa_speech_86e81029.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "ingat-0": {
+    "prefix": "ingat-0",
+    "parts": [
+      {
+        "slot": "ingat-0",
+        "text": "Jarum panjang di tiga. Jarum pendek baru melepasi empat. Tekan Kad seterusnya."
+      }
+    ],
+    "input": "Jarum panjang di tiga. Jarum pendek baru melepasi empat. Tekan Kad seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/99ecf48b8fef926a1231d911ad87d5f9_speech_5b592f4b.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "ingat-1": {
+    "prefix": "ingat-1",
+    "parts": [
+      {
+        "slot": "ingat-1",
+        "text": "Jarum panjang di enam. Jarum pendek di tengah antara lapan dengan sembilan. Gambar menunjukkan malam. Tekan Kad seterusnya."
+      }
+    ],
+    "input": "Jarum panjang di enam. Jarum pendek di tengah antara lapan dengan sembilan. Gambar menunjukkan malam. Tekan Kad seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/176795032a8032a15b5b54feda9cc309_speech_c04d1052.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
   }
 }
