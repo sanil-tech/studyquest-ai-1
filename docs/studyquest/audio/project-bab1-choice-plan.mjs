@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import {practiceQuestions} from '../../../base44/shared/numberCuratedQuestions.mjs';
 import b from '../../../base44/shared/reviewedNumberBankSnapshot.mjs';
 import {REVIEWED_NARRATION as narration} from '../../../base44/shared/reviewedNumberNarration.mjs';
 import {tenQuestionPresentation,tenAudioPlan,tenAudioScripts} from '../../../base44/shared/kenaliTenAudio.mjs';
@@ -37,7 +38,7 @@ const add=(m,k,stem,choices,opts={})=>{
   excluded:opts.excluded??false, spokenOptions:spokenOptions.map(String),input:[word(replacement),...spokenOptions.map(word).map(s=>/[.?!]$/.test(s)?s:s+'.')].join('\n\n')});
 };
 for(const mission of ['combine','hundred','place','more','compare','round']){
- for(const [i,q] of b[mission].entries()) add(mission,'soalan-'+i,q.prompt,q.visibleOptions);
+ for(const [i,q] of (b[mission]??practiceQuestions(mission).map(q=>({prompt:q.stem,visibleOptions:q.choices}))).entries()) add(mission,'soalan-'+i,q.prompt,q.visibleOptions);
 }
 const band=buildBandingDraft(j('src/data/lebih-atau-kurang-pelan-disemak.json'))?.find(x=>x.block_type==='INTERACTIVE_PRACTICE')?.content?.question;
 if(band)add('more','cuba',band.instruction,band.options);
