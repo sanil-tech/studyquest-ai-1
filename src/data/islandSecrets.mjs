@@ -6,4 +6,11 @@ export const ISLAND_SECRETS = Object.freeze({
   fraction: {name:"Pulau Mamutik", fact:"Nama Mamutik dikaitkan dengan kegiatan mengumpul kulit kerang."},
   money: {name:"Pulau Sapi", fact:"Nama Sapi dikaitkan dengan bunyi kerbau."},
   time: {name:"Pulau Sulug", fact:"Antara lima pulau di Taman Tunku Abdul Rahman, Sulug paling jauh dari tanah besar. Pesisirnya berbatu."},
+  // Sumber: DBKK, Program Pembangunan Laluan Eko-Hiking Pulau Sepanggar.
+  // https://dbkk.sabah.gov.my/news/1292
+  sukatan: {
+    name:"Pulau Sepanggar",
+    fact:"Pulau Sepanggar dekat dengan Kota Kinabalu. Laluan berjalan kaki di pulau ini dinamakan Trail of Life. Kalau Suku mahu ukur panjang laluan, lebih mudah guna klip kertas atau langkah?",
+    artNote:"Gambar Pulau Sukatan ialah ilustrasi rekaan yang diilhamkan oleh pulau-pulau Sabah."
+  },
 });

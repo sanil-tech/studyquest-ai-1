@@ -46,3 +46,12 @@ Ilustrasi Kenali Panjang Objek menggunakan rujukan visual Kenali Jam dan Masa. P
 - Pembukaan dan Misi Berjaya dalam misi yang sama kekalkan tempat dan objek; semak satu perubahan utama yang menyelesaikan misi. Banding setiap pembukaan dengan misi jiran sebelum terbit.
 - Kenali Panjang: papan tanda reben di pondok tepi laut. Ukur Panjang: kerja kraf jambatan dalam kelas cerah. Kenali Jisim: penimbang dan buah di pondok kebun. Timbang Jisim: tikar ekspedisi di tepi denai dengan kiub, dua kantung dan dulang.
 - Ilustrasi naratif tidak digunakan untuk menentukan ukuran. Audio, rajah kiraan, soalan, ganjaran dan versi pelajaran tidak diubah.
+
+## Piawaian visual untuk semua bab
+- **Peta dan cerita:** tiada lakaran sementara pada paparan murid. Kad pulau menggunakan ilustrasi udara gaya Sabah dalam siri yang sama. Ilustrasi cerita mesti menggambarkan kata kerja, objek dan urutan sebenar; banding setiap babak dengan subtopik yang sudah terbit. Misi dan Misi Berjaya berkongsi babak, dengan perubahan yang menunjukkan tugasan selesai.
+- **Rajah pengajaran:** bukan gambar hiasan. Objek dikenali tanpa membaca label, tetapi bilangan, ukuran, imbangan dan aras dilukis dalam pandangan lurus. Warna, tekstur dan bayang tidak boleh mengubah jawapan. Elakkan emoji generik apabila bentuk objek menentukan konsep.
+- **Pandu perhatian:** “lihat” menyuluh ciri yang disebut; “sentuh” menunjuk sasaran sebenar. Demo selepas arahan bermula, gerakan perlahan dan satu perubahan pada satu masa. Label dan sorotan tetap jelas tanpa bunyi atau apabila gerakan dikurangkan.
+- **Syarat sebelum terbit:** semak rajah dan audio di Teroka, Cuba, Ingat dan Pengukuhan dengan paparan telefon serta paparan lebar. Semak sebagai guru (ketepatan buku teks) dan murid belum lancar membaca (fokus dan tindakan seterusnya). Ulang dalam paparan murid live; catat dengan jelas jika ujian langsung belum dibuat.
+
+### Senarai semak templat peta pulau
+Banding kad baharu sebelah menyebelah dengan kad terbit terakhir: imej udara, nisbah dan potongan imej, nombor bab, tajuk dan keterangan, ikon, warna, butang Teroka pulau, dan butang Rahsia. Buka Rahsia untuk semak tajuk, fakta BM yang sesuai dengan umur dan bersumber, nota ilustrasi, butang Tutup serta fokus kembali ke pencetus. Membuka Rahsia tidak boleh membawa murid keluar dari peta. Ujian templat mesti gagal jika mana-mana kad tiada Rahsia Suku.
