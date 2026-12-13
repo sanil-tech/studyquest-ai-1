@@ -1524,9 +1524,15 @@
     },
     "cuba-0-0": {
       "text": "Sentuh betik untuk letak di piring kiri.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b2a68986da3ea816d0a3ab4ebe1358d7_speech_ed84f415.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f4de302bd88c46ef16ae4762d1c8d4ef_studyquest-jisim-kenali-cuba-0-0-part-0.wav",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "voice": "Leda",
+      "recording_group": "kenali-jisim-cuba-0-0",
+      "range_seconds": [
+        0,
+        3.53
+      ],
+      "master_pcm_sha256": "3649c578b0cf4025ed48b4731fd43887f449d533fd811656bf697482b232e7f1"
     },
     "cuba-0-0-cuba": {
       "text": "Cari betik untuk piring kiri.",
@@ -1536,21 +1542,39 @@
     },
     "cuba-0-0-pilihan-0": {
       "text": "Betik.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4c677765edebd25f5aedc2a6aff6b55f_speech_32762e99.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3dba1305956a9f104e7f735fc4467a4a_studyquest-jisim-kenali-cuba-0-0-part-1.wav",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "voice": "Leda",
+      "recording_group": "kenali-jisim-cuba-0-0",
+      "range_seconds": [
+        3.53,
+        5.53
+      ],
+      "master_pcm_sha256": "3649c578b0cf4025ed48b4731fd43887f449d533fd811656bf697482b232e7f1"
     },
     "cuba-0-0-pilihan-1": {
       "text": "Mangga.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4c1c781baf011d8e3dadf41c70685c1f_speech_355bfd60.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/70a7bf1d1139d28d1bbc104ef23564d5_studyquest-jisim-kenali-cuba-0-0-part-2.wav",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "voice": "Leda",
+      "recording_group": "kenali-jisim-cuba-0-0",
+      "range_seconds": [
+        5.53,
+        7.36
+      ],
+      "master_pcm_sha256": "3649c578b0cf4025ed48b4731fd43887f449d533fd811656bf697482b232e7f1"
     },
     "cuba-0-1": {
       "text": "Sentuh mangga untuk letak di piring kanan.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/cdc8a023c1e104d947465502ef700e95_speech_644fc85d.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/89d7020346a41f16c890441ce2f9fc15_studyquest-jisim-kenali-cuba-0-1-part-0.wav",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "voice": "Leda",
+      "recording_group": "kenali-jisim-cuba-0-1",
+      "range_seconds": [
+        0,
+        3.745
+      ],
+      "master_pcm_sha256": "ff150c00e9679db0ede322316bfc8f8c07b82a1af46d6e8b7ba01857827b50f5"
     },
     "cuba-0-1-cuba": {
       "text": "Cari mangga untuk piring kanan.",
@@ -1560,33 +1584,63 @@
     },
     "cuba-0-1-pilihan-0": {
       "text": "Betik.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4c677765edebd25f5aedc2a6aff6b55f_speech_32762e99.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/de0ff1a543ef6742e289e5fb1bb18431_studyquest-jisim-kenali-cuba-0-1-part-1.wav",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "voice": "Leda",
+      "recording_group": "kenali-jisim-cuba-0-1",
+      "range_seconds": [
+        3.745,
+        5.435
+      ],
+      "master_pcm_sha256": "ff150c00e9679db0ede322316bfc8f8c07b82a1af46d6e8b7ba01857827b50f5"
     },
     "cuba-0-1-pilihan-1": {
       "text": "Mangga.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4c1c781baf011d8e3dadf41c70685c1f_speech_355bfd60.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7b1bd1b4b7a67b131a5a75789fc8bd87_studyquest-jisim-kenali-cuba-0-1-part-2.wav",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "voice": "Leda",
+      "recording_group": "kenali-jisim-cuba-0-1",
+      "range_seconds": [
+        5.435,
+        6.92
+      ],
+      "master_pcm_sha256": "ff150c00e9679db0ede322316bfc8f8c07b82a1af46d6e8b7ba01857827b50f5"
     },
     "cuba-0-2": {
       "text": "Lihat kedua-dua piring. Sentuh buah yang lebih ringan.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ead44d3821fc71f3b06b4b16986501aa_speech_8dc2b518.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4693f678028a8967d8bd4271ad420219_studyquest-jisim-kenali-cuba-0-2-part-0.wav",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "voice": "Leda",
+      "recording_group": "kenali-jisim-cuba-0-2",
+      "range_seconds": [
+        0,
+        4.46
+      ],
+      "master_pcm_sha256": "206c87be57ae592cef17b7786ee11b4a706221c32e830a0753f306cdcefc8f15"
     },
     "cuba-0-2-pilihan-0": {
       "text": "Mangga.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4c1c781baf011d8e3dadf41c70685c1f_speech_355bfd60.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/193cf36716f74ed2905fb702a65fe47f_studyquest-jisim-kenali-cuba-0-2-part-1.wav",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "voice": "Leda",
+      "recording_group": "kenali-jisim-cuba-0-2",
+      "range_seconds": [
+        4.46,
+        6.31
+      ],
+      "master_pcm_sha256": "206c87be57ae592cef17b7786ee11b4a706221c32e830a0753f306cdcefc8f15"
     },
     "cuba-0-2-pilihan-1": {
       "text": "Betik.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4c677765edebd25f5aedc2a6aff6b55f_speech_32762e99.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b0f0f6d153d0e3fccbe5d058859c3902_studyquest-jisim-kenali-cuba-0-2-part-2.wav",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "voice": "Leda",
+      "recording_group": "kenali-jisim-cuba-0-2",
+      "range_seconds": [
+        6.31,
+        7.6
+      ],
+      "master_pcm_sha256": "206c87be57ae592cef17b7786ee11b4a706221c32e830a0753f306cdcefc8f15"
     },
     "cuba-0-cuba": {
       "text": "Lihat buah pada piring yang lebih tinggi.",
@@ -1602,9 +1656,15 @@
     },
     "cuba-1-0": {
       "text": "Sentuh kotak merah untuk letak di piring kiri.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6b57eb7b890acaa0119acf855e5b9681_speech_f84f4b73.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/36c47ecbb39209611ee219341c31df61_studyquest-jisim-kenali-cuba-1-0-part-0.wav",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "voice": "Leda",
+      "recording_group": "kenali-jisim-cuba-1-0",
+      "range_seconds": [
+        0,
+        3.53
+      ],
+      "master_pcm_sha256": "8b3d933ba79f8505d9dfe88cc7594c9dcd2e4fd5be26c1f2f88ce47e8d1a3f9a"
     },
     "cuba-1-0-cuba": {
       "text": "Cari kotak merah di atas meja.",
@@ -1614,21 +1674,39 @@
     },
     "cuba-1-0-pilihan-0": {
       "text": "Kotak merah.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/31519ec8fe35d1397818cd16cb98bbc2_speech_9b2dac88.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d4c224574abbae230d227b0e9e937640_studyquest-jisim-kenali-cuba-1-0-part-1.wav",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "voice": "Leda",
+      "recording_group": "kenali-jisim-cuba-1-0",
+      "range_seconds": [
+        3.53,
+        5.195
+      ],
+      "master_pcm_sha256": "8b3d933ba79f8505d9dfe88cc7594c9dcd2e4fd5be26c1f2f88ce47e8d1a3f9a"
     },
     "cuba-1-0-pilihan-1": {
       "text": "Kotak hijau.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b4464d2eb23b0b1cdd184bf00cfec380_speech_e03f3f5f.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6fa774bfcd67110a3877388aae45d7e6_studyquest-jisim-kenali-cuba-1-0-part-2.wav",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "voice": "Leda",
+      "recording_group": "kenali-jisim-cuba-1-0",
+      "range_seconds": [
+        5.195,
+        6.72
+      ],
+      "master_pcm_sha256": "8b3d933ba79f8505d9dfe88cc7594c9dcd2e4fd5be26c1f2f88ce47e8d1a3f9a"
     },
     "cuba-1-1": {
       "text": "Sentuh kotak hijau untuk letak di piring kanan.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/83e42a7b110b5ca7b35b723dff204629_speech_26b4a26b.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/daae04070ed5dea54bdce28abe2740dd_studyquest-jisim-kenali-cuba-1-1-part-0.wav",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "voice": "Leda",
+      "recording_group": "kenali-jisim-cuba-1-1",
+      "range_seconds": [
+        0,
+        3.945
+      ],
+      "master_pcm_sha256": "6c6c8c2073095e5789487e182a21f94fae57d0c9a63261162bffab296fed697d"
     },
     "cuba-1-1-cuba": {
       "text": "Cari kotak hijau di atas meja.",
@@ -1638,39 +1716,75 @@
     },
     "cuba-1-1-pilihan-0": {
       "text": "Kotak merah.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/31519ec8fe35d1397818cd16cb98bbc2_speech_9b2dac88.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ed726d2f190191ff2e2d16dfd395c51f_studyquest-jisim-kenali-cuba-1-1-part-1.wav",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "voice": "Leda",
+      "recording_group": "kenali-jisim-cuba-1-1",
+      "range_seconds": [
+        3.945,
+        5.575
+      ],
+      "master_pcm_sha256": "6c6c8c2073095e5789487e182a21f94fae57d0c9a63261162bffab296fed697d"
     },
     "cuba-1-1-pilihan-1": {
       "text": "Kotak hijau.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b4464d2eb23b0b1cdd184bf00cfec380_speech_e03f3f5f.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/721f201ee2be5a17ae0eb02157988566_studyquest-jisim-kenali-cuba-1-1-part-2.wav",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "voice": "Leda",
+      "recording_group": "kenali-jisim-cuba-1-1",
+      "range_seconds": [
+        5.575,
+        6.92
+      ],
+      "master_pcm_sha256": "6c6c8c2073095e5789487e182a21f94fae57d0c9a63261162bffab296fed697d"
     },
     "cuba-1-2": {
       "text": "Lihat kedua-dua piring. Bagaimana jisim dua kotak ini?",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5adbf56800f69eda48bddcde8c9be5ac_speech_aebfc799.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/055a832ed99c1b6678bfa4be47a55b1e_studyquest-jisim-kenali-cuba-1-2-part-0.wav",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "voice": "Leda",
+      "recording_group": "kenali-jisim-cuba-1-2",
+      "range_seconds": [
+        0,
+        4.915
+      ],
+      "master_pcm_sha256": "ebdba1c52a0e7e241c43dea9aa203be62eb62d1918189c80ae3ac3df98c0faef"
     },
     "cuba-1-2-pilihan-0": {
       "text": "Kotak merah lebih berat.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/20dffc9ad710e254a1f73abdc2552570_speech_e4198bcd.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b9dab95068b792e65ce0715a51fea8b8_studyquest-jisim-kenali-cuba-1-2-part-1.wav",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "voice": "Leda",
+      "recording_group": "kenali-jisim-cuba-1-2",
+      "range_seconds": [
+        4.915,
+        7.345
+      ],
+      "master_pcm_sha256": "ebdba1c52a0e7e241c43dea9aa203be62eb62d1918189c80ae3ac3df98c0faef"
     },
     "cuba-1-2-pilihan-1": {
       "text": "Sama berat.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/251bf5e8ec39c096e8baeb1054bf0ef6_speech_7678466a.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fa994364cfcdc27dc2362a59a6dc1897_studyquest-jisim-kenali-cuba-1-2-part-2.wav",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "voice": "Leda",
+      "recording_group": "kenali-jisim-cuba-1-2",
+      "range_seconds": [
+        7.345,
+        9.09
+      ],
+      "master_pcm_sha256": "ebdba1c52a0e7e241c43dea9aa203be62eb62d1918189c80ae3ac3df98c0faef"
     },
     "cuba-1-2-pilihan-2": {
       "text": "Kotak hijau lebih berat.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6e2a890185e691983f2d251283d2079e_speech_212684da.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4e078db315543a509089d53ae86f0d7f_studyquest-jisim-kenali-cuba-1-2-part-3.wav",
       "model": "gemini_2_5_flash_tts",
-      "voice": "Leda"
+      "voice": "Leda",
+      "recording_group": "kenali-jisim-cuba-1-2",
+      "range_seconds": [
+        9.09,
+        11.2
+      ],
+      "master_pcm_sha256": "ebdba1c52a0e7e241c43dea9aa203be62eb62d1918189c80ae3ac3df98c0faef"
     },
     "cuba-1-cuba": {
       "text": "Banding tinggi kedua-dua piring.",
@@ -1741,7 +1855,8 @@
       "range_seconds": [
         0,
         3.965
-      ]
+      ],
+      "master_pcm_sha256": "59aaf9ca43caccc54b3f75a52c3c4e71fcf98a2871eeba595e835746deeca561"
     },
     "soalan-0-pilihan-0": {
       "text": "Jambu.",
@@ -1752,7 +1867,8 @@
       "range_seconds": [
         3.965,
         5.425
-      ]
+      ],
+      "master_pcm_sha256": "59aaf9ca43caccc54b3f75a52c3c4e71fcf98a2871eeba595e835746deeca561"
     },
     "soalan-0-pilihan-1": {
       "text": "Pir.",
@@ -1763,7 +1879,8 @@
       "range_seconds": [
         5.425,
         6.495
-      ]
+      ],
+      "master_pcm_sha256": "59aaf9ca43caccc54b3f75a52c3c4e71fcf98a2871eeba595e835746deeca561"
     },
     "soalan-0-pilihan-2": {
       "text": "Sama berat.",
@@ -1774,7 +1891,8 @@
       "range_seconds": [
         6.495,
         7.76
-      ]
+      ],
+      "master_pcm_sha256": "59aaf9ca43caccc54b3f75a52c3c4e71fcf98a2871eeba595e835746deeca561"
     },
     "soalan-0-cuba": {
       "text": "Lihat buah pada piring yang naik.",
@@ -1797,7 +1915,8 @@
       "range_seconds": [
         0,
         5.655
-      ]
+      ],
+      "master_pcm_sha256": "06ee6492aef379932919135618db2337b168b6b7a66f2f3730153668cfc27731"
     },
     "soalan-1-pilihan-0": {
       "text": "Beg A lebih berat.",
@@ -1808,7 +1927,8 @@
       "range_seconds": [
         5.655,
         7.61
-      ]
+      ],
+      "master_pcm_sha256": "06ee6492aef379932919135618db2337b168b6b7a66f2f3730153668cfc27731"
     },
     "soalan-1-pilihan-1": {
       "text": "Beg B lebih berat.",
@@ -1819,7 +1939,8 @@
       "range_seconds": [
         7.61,
         9.385
-      ]
+      ],
+      "master_pcm_sha256": "06ee6492aef379932919135618db2337b168b6b7a66f2f3730153668cfc27731"
     },
     "soalan-1-pilihan-2": {
       "text": "Sama berat.",
@@ -1830,7 +1951,8 @@
       "range_seconds": [
         9.385,
         10.44
-      ]
+      ],
+      "master_pcm_sha256": "06ee6492aef379932919135618db2337b168b6b7a66f2f3730153668cfc27731"
     },
     "soalan-1-cuba": {
       "text": "Lihat kedua-dua piring.",
@@ -1853,7 +1975,8 @@
       "range_seconds": [
         0,
         6.285
-      ]
+      ],
+      "master_pcm_sha256": "e06bc03174a13a2b66cf6229789faff6ab735cbdf96a23b45e676f9ab7d611cd"
     },
     "soalan-2-pilihan-0": {
       "text": "Mangga.",
@@ -1864,7 +1987,8 @@
       "range_seconds": [
         6.285,
         7.885
-      ]
+      ],
+      "master_pcm_sha256": "e06bc03174a13a2b66cf6229789faff6ab735cbdf96a23b45e676f9ab7d611cd"
     },
     "soalan-2-pilihan-1": {
       "text": "Betik.",
@@ -1875,7 +1999,8 @@
       "range_seconds": [
         7.885,
         9.25
-      ]
+      ],
+      "master_pcm_sha256": "e06bc03174a13a2b66cf6229789faff6ab735cbdf96a23b45e676f9ab7d611cd"
     },
     "soalan-2-pilihan-2": {
       "text": "Sama berat.",
@@ -1886,7 +2011,8 @@
       "range_seconds": [
         9.25,
         10.8
-      ]
+      ],
+      "master_pcm_sha256": "e06bc03174a13a2b66cf6229789faff6ab735cbdf96a23b45e676f9ab7d611cd"
     },
     "soalan-2-cuba": {
       "text": "Bandingkan paras dua piring.",
@@ -1909,7 +2035,8 @@
       "range_seconds": [
         0,
         5.14
-      ]
+      ],
+      "master_pcm_sha256": "342351fc83e1d1adf8ab2408115769ca44b837b8b4d9bd39c07dde1df3f3bf13"
     },
     "soalan-3-pilihan-0": {
       "text": "Piring yang naik.",
@@ -1920,7 +2047,8 @@
       "range_seconds": [
         5.14,
         6.95
-      ]
+      ],
+      "master_pcm_sha256": "342351fc83e1d1adf8ab2408115769ca44b837b8b4d9bd39c07dde1df3f3bf13"
     },
     "soalan-3-pilihan-1": {
       "text": "Tiada beza.",
@@ -1931,7 +2059,8 @@
       "range_seconds": [
         6.95,
         8.405
-      ]
+      ],
+      "master_pcm_sha256": "342351fc83e1d1adf8ab2408115769ca44b837b8b4d9bd39c07dde1df3f3bf13"
     },
     "soalan-3-pilihan-2": {
       "text": "Piring yang turun.",
@@ -1942,7 +2071,8 @@
       "range_seconds": [
         8.405,
         9.68
-      ]
+      ],
+      "master_pcm_sha256": "342351fc83e1d1adf8ab2408115769ca44b837b8b4d9bd39c07dde1df3f3bf13"
     },
     "soalan-3-cuba": {
       "text": "Bandingkan paras dua piring.",
@@ -1965,7 +2095,8 @@
       "range_seconds": [
         0,
         4.79
-      ]
+      ],
+      "master_pcm_sha256": "7e16a991a7d14ba72144c51f4cabfe9baaf6476ababc004b4fdd6fd4d3e412df"
     },
     "soalan-4-pilihan-0": {
       "text": "Penimbang dua piring.",
@@ -1976,7 +2107,8 @@
       "range_seconds": [
         4.79,
         6.755
-      ]
+      ],
+      "master_pcm_sha256": "7e16a991a7d14ba72144c51f4cabfe9baaf6476ababc004b4fdd6fd4d3e412df"
     },
     "soalan-4-pilihan-1": {
       "text": "Pembaris.",
@@ -1987,7 +2119,8 @@
       "range_seconds": [
         6.755,
         8.155
-      ]
+      ],
+      "master_pcm_sha256": "7e16a991a7d14ba72144c51f4cabfe9baaf6476ababc004b4fdd6fd4d3e412df"
     },
     "soalan-4-pilihan-2": {
       "text": "Cawan.",
@@ -1998,7 +2131,8 @@
       "range_seconds": [
         8.155,
         9.08
-      ]
+      ],
+      "master_pcm_sha256": "7e16a991a7d14ba72144c51f4cabfe9baaf6476ababc004b4fdd6fd4d3e412df"
     },
     "soalan-4-cuba": {
       "text": "Cari alat yang mempunyai dua piring.",
@@ -2021,7 +2155,8 @@
       "range_seconds": [
         0,
         5.455
-      ]
+      ],
+      "master_pcm_sha256": "e4aac3fc1ecfe19b471ca38d181b22379b7c3ea88e48e260d93bdef0151c7c49"
     },
     "soalan-5-pilihan-0": {
       "text": "Span.",
@@ -2032,7 +2167,8 @@
       "range_seconds": [
         5.455,
         6.695
-      ]
+      ],
+      "master_pcm_sha256": "e4aac3fc1ecfe19b471ca38d181b22379b7c3ea88e48e260d93bdef0151c7c49"
     },
     "soalan-5-pilihan-1": {
       "text": "Batu.",
@@ -2043,7 +2179,8 @@
       "range_seconds": [
         6.695,
         7.825
-      ]
+      ],
+      "master_pcm_sha256": "e4aac3fc1ecfe19b471ca38d181b22379b7c3ea88e48e260d93bdef0151c7c49"
     },
     "soalan-5-pilihan-2": {
       "text": "Sama berat.",
@@ -2054,7 +2191,8 @@
       "range_seconds": [
         7.825,
         8.96
-      ]
+      ],
+      "master_pcm_sha256": "e4aac3fc1ecfe19b471ca38d181b22379b7c3ea88e48e260d93bdef0151c7c49"
     },
     "soalan-5-cuba": {
       "text": "Jangan teka daripada saiz. Lihat piring yang lebih rendah.",
@@ -2077,7 +2215,8 @@
       "range_seconds": [
         0,
         6.05
-      ]
+      ],
+      "master_pcm_sha256": "8a8fe34aa6489c3f2c96a4ef75879d3e75e03ad4e539971e9409fb82ba73db61"
     },
     "soalan-6-pilihan-0": {
       "text": "Lebih berat.",
@@ -2088,7 +2227,8 @@
       "range_seconds": [
         6.05,
         7.66
-      ]
+      ],
+      "master_pcm_sha256": "8a8fe34aa6489c3f2c96a4ef75879d3e75e03ad4e539971e9409fb82ba73db61"
     },
     "soalan-6-pilihan-1": {
       "text": "Sama berat.",
@@ -2099,7 +2239,8 @@
       "range_seconds": [
         7.66,
         9.16
-      ]
+      ],
+      "master_pcm_sha256": "8a8fe34aa6489c3f2c96a4ef75879d3e75e03ad4e539971e9409fb82ba73db61"
     },
     "soalan-6-pilihan-2": {
       "text": "Lebih ringan.",
@@ -2110,7 +2251,8 @@
       "range_seconds": [
         9.16,
         10.6
-      ]
+      ],
+      "master_pcm_sha256": "8a8fe34aa6489c3f2c96a4ef75879d3e75e03ad4e539971e9409fb82ba73db61"
     },
     "soalan-6-cuba": {
       "text": "Bandingkan paras dua piring.",
@@ -2133,7 +2275,8 @@
       "range_seconds": [
         0,
         4.865
-      ]
+      ],
+      "master_pcm_sha256": "4643f04ffd09597c46ec8d8e1016a552f9457dc41331cb6153b4c4fdbabc96e8"
     },
     "soalan-7-pilihan-0": {
       "text": "Piring kosong seimbang.",
@@ -2144,7 +2287,8 @@
       "range_seconds": [
         4.865,
         6.93
-      ]
+      ],
+      "master_pcm_sha256": "4643f04ffd09597c46ec8d8e1016a552f9457dc41331cb6153b4c4fdbabc96e8"
     },
     "soalan-7-pilihan-1": {
       "text": "Piring kiri lebih tinggi.",
@@ -2155,7 +2299,8 @@
       "range_seconds": [
         6.93,
         9.115
-      ]
+      ],
+      "master_pcm_sha256": "4643f04ffd09597c46ec8d8e1016a552f9457dc41331cb6153b4c4fdbabc96e8"
     },
     "soalan-7-pilihan-2": {
       "text": "Piring kanan lebih tinggi.",
@@ -2166,7 +2311,8 @@
       "range_seconds": [
         9.115,
         11
-      ]
+      ],
+      "master_pcm_sha256": "4643f04ffd09597c46ec8d8e1016a552f9457dc41331cb6153b4c4fdbabc96e8"
     },
     "soalan-7-cuba": {
       "text": "Bandingkan paras dua piring.",
@@ -2189,7 +2335,8 @@
       "range_seconds": [
         0,
         7.78
-      ]
+      ],
+      "master_pcm_sha256": "706b86e9c04caa8e2e6bb7024e01805c55b838b8621391ef0108c89bfdcf2a19"
     },
     "soalan-8-pilihan-0": {
       "text": "Warna.",
@@ -2200,7 +2347,8 @@
       "range_seconds": [
         7.78,
         9.23
-      ]
+      ],
+      "master_pcm_sha256": "706b86e9c04caa8e2e6bb7024e01805c55b838b8621391ef0108c89bfdcf2a19"
     },
     "soalan-8-pilihan-1": {
       "text": "Jisim.",
@@ -2211,7 +2359,8 @@
       "range_seconds": [
         9.23,
         10.555
-      ]
+      ],
+      "master_pcm_sha256": "706b86e9c04caa8e2e6bb7024e01805c55b838b8621391ef0108c89bfdcf2a19"
     },
     "soalan-8-pilihan-2": {
       "text": "Saiz.",
@@ -2222,7 +2371,8 @@
       "range_seconds": [
         10.555,
         11.92
-      ]
+      ],
+      "master_pcm_sha256": "706b86e9c04caa8e2e6bb7024e01805c55b838b8621391ef0108c89bfdcf2a19"
     },
     "soalan-8-cuba": {
       "text": "Bandingkan paras dua piring.",
@@ -2245,7 +2395,8 @@
       "range_seconds": [
         0,
         5.855
-      ]
+      ],
+      "master_pcm_sha256": "e42e036b2af6a97b223cc4200762499a43eb603a8b09f5d0e27ea260dbb4753c"
     },
     "soalan-9-pilihan-0": {
       "text": "Buku.",
@@ -2256,7 +2407,8 @@
       "range_seconds": [
         5.855,
         7.295
-      ]
+      ],
+      "master_pcm_sha256": "e42e036b2af6a97b223cc4200762499a43eb603a8b09f5d0e27ea260dbb4753c"
     },
     "soalan-9-pilihan-1": {
       "text": "Sama berat.",
@@ -2267,7 +2419,8 @@
       "range_seconds": [
         7.295,
         8.785
-      ]
+      ],
+      "master_pcm_sha256": "e42e036b2af6a97b223cc4200762499a43eb603a8b09f5d0e27ea260dbb4753c"
     },
     "soalan-9-pilihan-2": {
       "text": "Patung.",
@@ -2278,7 +2431,8 @@
       "range_seconds": [
         8.785,
         9.8
-      ]
+      ],
+      "master_pcm_sha256": "e42e036b2af6a97b223cc4200762499a43eb603a8b09f5d0e27ea260dbb4753c"
     },
     "soalan-9-cuba": {
       "text": "Bandingkan paras dua piring.",

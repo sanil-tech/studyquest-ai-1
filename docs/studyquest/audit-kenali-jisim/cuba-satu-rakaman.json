@@ -1,0 +1,271 @@
+{
+  "cuba-0-0": {
+    "source": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6cf4135a4ad9b47584d9be16bd6b58b0_speech_75a605bf.audio",
+    "slots": [
+      {
+        "slot": "cuba-0-0",
+        "text": "Sentuh betik untuk letak di piring kiri.",
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b2a68986da3ea816d0a3ab4ebe1358d7_speech_ed84f415.audio"
+      },
+      {
+        "slot": "cuba-0-0-pilihan-0",
+        "text": "Betik.",
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4c677765edebd25f5aedc2a6aff6b55f_speech_32762e99.audio"
+      },
+      {
+        "slot": "cuba-0-0-pilihan-1",
+        "text": "Mangga.",
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4c1c781baf011d8e3dadf41c70685c1f_speech_355bfd60.audio"
+      }
+    ],
+    "group": {
+      "master_pcm_sha256": "3649c578b0cf4025ed48b4731fd43887f449d533fd811656bf697482b232e7f1",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f4de302bd88c46ef16ae4762d1c8d4ef_studyquest-jisim-kenali-cuba-0-0-part-0.wav",
+          "start": 0,
+          "end": 3.53,
+          "pcm_sha256": "3ae85532ab756a5d09619850fdeafbfb85a72bcf8ab6a9cc78fc1a00c1cc80f6"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3dba1305956a9f104e7f735fc4467a4a_studyquest-jisim-kenali-cuba-0-0-part-1.wav",
+          "start": 3.53,
+          "end": 5.53,
+          "pcm_sha256": "ec135eea0c78dfe1e3065475e15c58a466e948be824c0437a916f618e9e76a44"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/70a7bf1d1139d28d1bbc104ef23564d5_studyquest-jisim-kenali-cuba-0-0-part-2.wav",
+          "start": 5.53,
+          "end": 7.36,
+          "pcm_sha256": "56178c43721f553a9fb78f7dae16097c821033155db3565c0896561161463705"
+        }
+      ]
+    }
+  },
+  "cuba-0-1": {
+    "source": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4d7eb1393c1342a228ed19643ba4e56c_speech_818601a6.audio",
+    "slots": [
+      {
+        "slot": "cuba-0-1",
+        "text": "Sentuh mangga untuk letak di piring kanan.",
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/cdc8a023c1e104d947465502ef700e95_speech_644fc85d.audio"
+      },
+      {
+        "slot": "cuba-0-1-pilihan-0",
+        "text": "Betik.",
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4c677765edebd25f5aedc2a6aff6b55f_speech_32762e99.audio"
+      },
+      {
+        "slot": "cuba-0-1-pilihan-1",
+        "text": "Mangga.",
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4c1c781baf011d8e3dadf41c70685c1f_speech_355bfd60.audio"
+      }
+    ],
+    "group": {
+      "master_pcm_sha256": "ff150c00e9679db0ede322316bfc8f8c07b82a1af46d6e8b7ba01857827b50f5",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/89d7020346a41f16c890441ce2f9fc15_studyquest-jisim-kenali-cuba-0-1-part-0.wav",
+          "start": 0,
+          "end": 3.745,
+          "pcm_sha256": "f2b4e0a65c8c150492753c4fe276b9c8d666af5975dc6cf11430066ac4ba6622"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/de0ff1a543ef6742e289e5fb1bb18431_studyquest-jisim-kenali-cuba-0-1-part-1.wav",
+          "start": 3.745,
+          "end": 5.435,
+          "pcm_sha256": "82f8633847778d7260e1828a8cb7ded55f9a116cfb847c72db8898b5950dacf3"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7b1bd1b4b7a67b131a5a75789fc8bd87_studyquest-jisim-kenali-cuba-0-1-part-2.wav",
+          "start": 5.435,
+          "end": 6.92,
+          "pcm_sha256": "340c643cff21f2a53e7259343b918a1769ee5854fc752ea79835a685eee20a9b"
+        }
+      ]
+    }
+  },
+  "cuba-0-2": {
+    "source": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/60af09af8970371c837ebdb758b994f1_speech_95a7547a.audio",
+    "slots": [
+      {
+        "slot": "cuba-0-2",
+        "text": "Lihat kedua-dua piring. Sentuh buah yang lebih ringan.",
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ead44d3821fc71f3b06b4b16986501aa_speech_8dc2b518.audio"
+      },
+      {
+        "slot": "cuba-0-2-pilihan-0",
+        "text": "Mangga.",
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4c1c781baf011d8e3dadf41c70685c1f_speech_355bfd60.audio"
+      },
+      {
+        "slot": "cuba-0-2-pilihan-1",
+        "text": "Betik.",
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4c677765edebd25f5aedc2a6aff6b55f_speech_32762e99.audio"
+      }
+    ],
+    "group": {
+      "master_pcm_sha256": "206c87be57ae592cef17b7786ee11b4a706221c32e830a0753f306cdcefc8f15",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4693f678028a8967d8bd4271ad420219_studyquest-jisim-kenali-cuba-0-2-part-0.wav",
+          "start": 0,
+          "end": 4.46,
+          "pcm_sha256": "f9cefb1b3dcdcf96d2f585d445b38516f124cfb2d97283a542a4969d6d076249"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/193cf36716f74ed2905fb702a65fe47f_studyquest-jisim-kenali-cuba-0-2-part-1.wav",
+          "start": 4.46,
+          "end": 6.31,
+          "pcm_sha256": "2de21b135d7313560bb50abb8440e023a4739b46396a3861e4c213e55b2f536e"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b0f0f6d153d0e3fccbe5d058859c3902_studyquest-jisim-kenali-cuba-0-2-part-2.wav",
+          "start": 6.31,
+          "end": 7.6,
+          "pcm_sha256": "c27a3b30bdd5e17a6d2ceeda162b46a63c38803e1140b6ecb121c789454f608a"
+        }
+      ]
+    }
+  },
+  "cuba-1-0": {
+    "source": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1293323b02eaf659e89bfa3f6d5b133b_speech_0045c284.audio",
+    "slots": [
+      {
+        "slot": "cuba-1-0",
+        "text": "Sentuh kotak merah untuk letak di piring kiri.",
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6b57eb7b890acaa0119acf855e5b9681_speech_f84f4b73.audio"
+      },
+      {
+        "slot": "cuba-1-0-pilihan-0",
+        "text": "Kotak merah.",
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/31519ec8fe35d1397818cd16cb98bbc2_speech_9b2dac88.audio"
+      },
+      {
+        "slot": "cuba-1-0-pilihan-1",
+        "text": "Kotak hijau.",
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b4464d2eb23b0b1cdd184bf00cfec380_speech_e03f3f5f.audio"
+      }
+    ],
+    "group": {
+      "master_pcm_sha256": "8b3d933ba79f8505d9dfe88cc7594c9dcd2e4fd5be26c1f2f88ce47e8d1a3f9a",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/36c47ecbb39209611ee219341c31df61_studyquest-jisim-kenali-cuba-1-0-part-0.wav",
+          "start": 0,
+          "end": 3.53,
+          "pcm_sha256": "ec088c7b1d63c5a0bdf34b7b558790962d98f5e6639a78556fbe7b72044e2972"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d4c224574abbae230d227b0e9e937640_studyquest-jisim-kenali-cuba-1-0-part-1.wav",
+          "start": 3.53,
+          "end": 5.195,
+          "pcm_sha256": "bba45b213ce9223ae3bbd5f456695b6dd6009a59d528e4bf2f4c102c73111612"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6fa774bfcd67110a3877388aae45d7e6_studyquest-jisim-kenali-cuba-1-0-part-2.wav",
+          "start": 5.195,
+          "end": 6.72,
+          "pcm_sha256": "fc29b3975ec76428aa5cdfea2d441199f1398913e1a61ff14a3a368722bc54ae"
+        }
+      ]
+    }
+  },
+  "cuba-1-1": {
+    "source": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3c371123178669110a8503b48e2d9a33_speech_c752ef28.audio",
+    "slots": [
+      {
+        "slot": "cuba-1-1",
+        "text": "Sentuh kotak hijau untuk letak di piring kanan.",
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/83e42a7b110b5ca7b35b723dff204629_speech_26b4a26b.audio"
+      },
+      {
+        "slot": "cuba-1-1-pilihan-0",
+        "text": "Kotak merah.",
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/31519ec8fe35d1397818cd16cb98bbc2_speech_9b2dac88.audio"
+      },
+      {
+        "slot": "cuba-1-1-pilihan-1",
+        "text": "Kotak hijau.",
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b4464d2eb23b0b1cdd184bf00cfec380_speech_e03f3f5f.audio"
+      }
+    ],
+    "group": {
+      "master_pcm_sha256": "6c6c8c2073095e5789487e182a21f94fae57d0c9a63261162bffab296fed697d",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/daae04070ed5dea54bdce28abe2740dd_studyquest-jisim-kenali-cuba-1-1-part-0.wav",
+          "start": 0,
+          "end": 3.945,
+          "pcm_sha256": "b6b616eb2498e506f206d1a501b41e0f8d7d7c48bc5b28287c4a821d07c4fbd7"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ed726d2f190191ff2e2d16dfd395c51f_studyquest-jisim-kenali-cuba-1-1-part-1.wav",
+          "start": 3.945,
+          "end": 5.575,
+          "pcm_sha256": "d88ce2f8c52ac0140b63292f002607ee3ddd6b61517d07de550b2d61d550f1ab"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/721f201ee2be5a17ae0eb02157988566_studyquest-jisim-kenali-cuba-1-1-part-2.wav",
+          "start": 5.575,
+          "end": 6.92,
+          "pcm_sha256": "b10dd935d103e7c7b1226c36e354f8a91c312c95d64b6496d7e302f2dfcff9f9"
+        }
+      ]
+    }
+  },
+  "cuba-1-2": {
+    "source": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b5b70bbaf3729d23fb44db29a6710999_speech_860a761c.audio",
+    "slots": [
+      {
+        "slot": "cuba-1-2",
+        "text": "Lihat kedua-dua piring. Bagaimana jisim dua kotak ini?",
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5adbf56800f69eda48bddcde8c9be5ac_speech_aebfc799.audio"
+      },
+      {
+        "slot": "cuba-1-2-pilihan-0",
+        "text": "Kotak merah lebih berat.",
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/20dffc9ad710e254a1f73abdc2552570_speech_e4198bcd.audio"
+      },
+      {
+        "slot": "cuba-1-2-pilihan-1",
+        "text": "Sama berat.",
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/251bf5e8ec39c096e8baeb1054bf0ef6_speech_7678466a.audio"
+      },
+      {
+        "slot": "cuba-1-2-pilihan-2",
+        "text": "Kotak hijau lebih berat.",
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6e2a890185e691983f2d251283d2079e_speech_212684da.audio"
+      }
+    ],
+    "group": {
+      "master_pcm_sha256": "ebdba1c52a0e7e241c43dea9aa203be62eb62d1918189c80ae3ac3df98c0faef",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/055a832ed99c1b6678bfa4be47a55b1e_studyquest-jisim-kenali-cuba-1-2-part-0.wav",
+          "start": 0,
+          "end": 4.915,
+          "pcm_sha256": "a6eaa2206675665f50b9dcba60b66123e0deec42410ca00d2019b83c55586973"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b9dab95068b792e65ce0715a51fea8b8_studyquest-jisim-kenali-cuba-1-2-part-1.wav",
+          "start": 4.915,
+          "end": 7.345,
+          "pcm_sha256": "d08d8af2d941f1cbe6e0023c80a07de009c97e6d43bfd75a400b5ee923b044ae"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fa994364cfcdc27dc2362a59a6dc1897_studyquest-jisim-kenali-cuba-1-2-part-2.wav",
+          "start": 7.345,
+          "end": 9.09,
+          "pcm_sha256": "b006c86b5fe4fac3448db56d68b28c94e90aaa57dadf99401a4ae709693b97d7"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4e078db315543a509089d53ae86f0d7f_studyquest-jisim-kenali-cuba-1-2-part-3.wav",
+          "start": 9.09,
+          "end": 11.2,
+          "pcm_sha256": "6c84a92c26d720bfa221a1396f3d403899b1a0b5f9b6b0043824bd61784b3222"
+        }
+      ]
+    }
+  }
+}
