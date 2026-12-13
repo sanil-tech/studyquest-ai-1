@@ -1,0 +1,78 @@
+import React,{useContext,useState} from "react";
+import {CalendarDays} from "lucide-react";
+import {WangVoice,WangNarration} from "@/components/wang/WangNarration";
+import {WANG_BUTTON,WANG_PRIMARY} from "@/components/wang/wangButtons.mjs";
+import SpokenChoiceButtons from "./SpokenChoiceButtons";
+import useKenaliWaktuCue from "./useKenaliWaktuCue";
+import {spokenChoicePlan} from "@/lib/spokenChoicePlan.mjs";
+import {JamClock,JamStoryFrame} from "./KenaliJamPanels";
+import {KenaliWaktuScene} from "./KenaliWaktuDial";
+
+const title="text-xl font-black text-emerald-950";
+const focusStyle="border-emerald-800 bg-emerald-100 ring-2 ring-emerald-800 font-black";
+export function CalendarVisual({model}){
+ if(!model)return null;
+ if(model.kind==="clock")return <div className={model.scene?"mx-auto grid max-w-md gap-3 sm:grid-cols-2 sm:items-center":""}>
+  {model.scene&&<KenaliWaktuScene index={model.scene==="malam"?3:0}/>}
+  <JamClock reading={model.reading}/>
+ </div>;
+ if(model.kind==="timetable")return <table aria-label="Jadual" className="mx-auto w-full max-w-sm border-separate border-spacing-1 text-left">
+  <tbody>{model.items.map(([term,value])=><tr key={term}><th scope="row" className="rounded-lg bg-emerald-100 p-2 text-emerald-950">{term}</th><td className="rounded-lg border border-emerald-200 p-2">{value}</td></tr>)}</tbody>
+ </table>;
+ return <ol aria-label="Jalur urutan" className="mx-auto flex max-w-xl flex-wrap justify-center gap-2">
+ {model.items.map((label,i)=><li key={i} data-calendar-focus={model.focus===i||undefined} className={"flex min-h-14 min-w-[4rem] flex-col justify-center rounded-lg border px-2 py-1 text-center text-emerald-950 "+(model.focus===i?focusStyle:"border-emerald-200 bg-white font-semibold")}>
+ {model.labels?.[i]&&<span className="text-xs font-semibold">{model.labels[i]}</span>}<span aria-label={label==="?"?"Tempat kosong":undefined}>{label}</span>
+ </li>)}
+ </ol>;
+}
+export function CalendarStory({ending=false,media,onArtReady}){
+ return <div className="space-y-3"><JamStoryFrame ending={ending} art={media.storyArt} onArtReady={onArtReady}
+  caption={ending?"Tiga kad di pondok sudah lengkap.":"Tiga kad di pondok belum diisi."}/>
+  <ul aria-label={ending?"Tiga kad siap":"Tiga kad kosong"} className="mx-auto grid w-full max-w-lg grid-cols-3 gap-2">
+  {media.missionCards.map(([label,value],i)=><li key={label} className={"flex min-w-0 flex-col items-center gap-2 rounded-xl border p-1 text-center font-bold text-emerald-950 sm:p-2 "+["border-amber-200 bg-amber-50","border-emerald-200 bg-emerald-50","border-sky-200 bg-sky-50"][i]}>
+  <span className="text-sm">{label}</span><CalendarDays className="size-7" aria-hidden="true"/>
+  <span className="grid min-h-14 w-full place-items-center rounded-md bg-white text-sm">{ending?value:<span aria-label="Belum diisi" className="w-3/5 border-b border-dashed border-emerald-800"/>}</span>
+  </li>)}
+  </ul></div>;
+}
+export function CalendarExplore({media,onNext}){
+ const [index,setIndex]=useState(0),[beat,setBeat]=useState(0);
+ const demo=media.explore[index],item=demo.beats[beat],last=beat===demo.beats.length-1,all=index===media.explore.length-1;
+ const {cue,audio}=useCalendarVoice(media.clips,`teroka-${index}-${beat}`);
+ const label=last?(all?"Pergi ke Cuba":"Contoh seterusnya"):"Lihat langkah seterusnya";
+ function next(){if(!last)setBeat(beat+1);else if(all)onNext();else {setIndex(index+1);setBeat(0);}}
+ function back(){if(beat>0)setBeat(beat-1);else if(index>0){setBeat(media.explore[index-1].beats.length-1);setIndex(index-1);}}
+ return <><h3 className={title}>{demo.title}</h3>{audio}<CalendarVisual model={item.visual}/><p>{item.copy}</p>
+ <p className="text-sm font-bold">Contoh {index+1} daripada {media.explore.length}</p>
+ <div className="flex flex-wrap justify-center gap-2">{(index>0||beat>0)&&<button className={WANG_BUTTON} onClick={back}>Sebelumnya</button>}
+ <button className={WANG_PRIMARY} data-suku-next={cue} onClick={next}>{label}</button></div></>;
+}
+function useCalendarVoice(clips,slot,attempt=0){
+ const {enabled}=useContext(WangVoice), clip=slot&&clips[slot];
+ const key=clip?slot+":"+attempt:null;
+ const {cue,onStatus}=useKenaliWaktuCue(key,enabled);
+ return {cue,audio:clip&&<WangNarration key={key} slot={slot} clipUrl={clip} playbackRate={.88} onStatus={onStatus}/>};
+}
+export function CalendarPractice({media,tasks,onNext}){
+ const [i,setI]=useState(0);
+ return <PracticeItem key={i} index={i} task={tasks[i]} last={i===tasks.length-1} clips={media.clips} next={()=>i===tasks.length-1?onNext():setI(i+1)}/>;
+}
+function PracticeItem({index,task,clips,last,next}){
+ const [choice,setChoice]=useState(null),[attempt,setAttempt]=useState(0);
+ const right=choice===task.correct,retry=choice!==null&&!right,stem="cuba-"+index;
+ const plan=spokenChoicePlan(clips,stem,task.options);
+ const {audio,cue}=useCalendarVoice(clips,right?"cuba-betul-"+index:retry?"cuba-cuba-"+index:plan?null:stem+"-stem",attempt);
+ const choose=i=>{setChoice(i);setAttempt(a=>a+1);};
+ return <><h3 className={title}>Cuba {index+1}</h3>{audio}<p className="font-bold">{task.prompt}</p><CalendarVisual model={task.visual}/>
+ {plan?<SpokenChoiceButtons plan={plan} choices={task.options} label="Pilihan jawapan" selected={choice} locked={right} active={choice===null} onChoose={choose} onRestart={()=>setChoice(null)} rate={.88}/>:
+ <div className="grid gap-2" role="group" aria-label="Pilihan jawapan">{task.options.map((v,i)=><button key={v} aria-pressed={choice===i} className={WANG_BUTTON} disabled={right} onClick={()=>choose(i)}>{v}</button>)}</div>}
+ <p role="status">{right?"Bagus! "+task.feedback:retry?"Cuba lagi. "+task.hint:"Sentuh satu jawapan."}</p>
+ {right&&<button className={WANG_PRIMARY} data-suku-next={cue} onClick={next}>{last?"Pergi ke Ingat":"Cuba seterusnya"}</button>}</>;
+}
+export function CalendarMemory({media,index,item,last,shown,revealed,onReveal,onNext}){
+ const {audio,cue}=useCalendarVoice(media.clips,(shown?"ingat-":"ingat-teka-")+index);
+ return <><h3 className={title}>Kad Ingat {index+1}</h3>{audio}<p>{item.front}</p><CalendarVisual model={item.visual}/>
+ <button aria-pressed={shown} className={WANG_BUTTON+" w-full min-h-14"} data-suku-next={!revealed?cue:undefined} onClick={onReveal}>{shown?"Tutup jawapan":"Semak jawapan"}</button>
+ {shown&&<div role="status" className="rounded-lg bg-emerald-50 p-3 text-emerald-950"><b>{item.term}</b><p>{item.definition}</p></div>}
+ {revealed&&<button className={WANG_PRIMARY} data-suku-next={cue} onClick={onNext}>{last?"Pergi ke Pengukuhan":"Kad seterusnya"}</button>}</>;
+}
