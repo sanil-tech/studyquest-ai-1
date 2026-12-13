@@ -108,5 +108,115 @@
       ]
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2d840fc0260cc6d61b8a67264c1b7675_speech_bbcdb5ea.audio"
+  },
+  {
+    "key": "bab8-piktograf-soalan-2-cuba",
+    "input": "Cari baris yang mempunyai paling banyak gambar.",
+    "slots": [
+      [
+        "bab8-piktograf",
+        "soalan-2-cuba"
+      ]
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/167c3b982c5618ecf46d3452a0966dca_speech_e3956332.audio"
+  },
+  {
+    "key": "bab8-piktograf-soalan-2-betul",
+    "input": "Betul! Epal ada tiga pilihan. Tiga lebih banyak daripada dua dan satu.",
+    "slots": [
+      [
+        "bab8-piktograf",
+        "soalan-2-betul"
+      ]
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4a40788ed701ec5c1ca4999159c58325_speech_2431c1e9.audio"
+  },
+  {
+    "key": "bab8-piktograf-soalan-3-cuba",
+    "input": "Cari baris dengan gambar paling sedikit.",
+    "slots": [
+      [
+        "bab8-piktograf",
+        "soalan-3-cuba"
+      ]
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/658af1a0fc60a8d28b55ccedacd55e7b_speech_9c11456a.audio"
+  },
+  {
+    "key": "bab8-piktograf-soalan-3-betul",
+    "input": "Betul! Mangga cuma ada satu pilihan.",
+    "slots": [
+      [
+        "bab8-piktograf",
+        "soalan-3-betul"
+      ]
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7fae7d3b39ad6386da945b41d9378890_speech_09f80b46.audio"
+  },
+  {
+    "key": "bab8-piktograf-soalan-4-cuba",
+    "input": "Tiada gambar bererti tiada pilihan.",
+    "slots": [
+      [
+        "bab8-piktograf",
+        "soalan-4-cuba"
+      ]
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f89e5be251bd7023aec78e912e723440_speech_1acf8f56.audio"
+  },
+  {
+    "key": "bab8-piktograf-soalan-4-betul",
+    "input": "Betul! Tiada pilihan untuk biru, jadi bilangannya sifar.",
+    "slots": [
+      [
+        "bab8-piktograf",
+        "soalan-4-betul"
+      ]
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/74b5a7aba0c4ef043a580bf6e3762257_speech_b32a73c3.audio"
+  },
+  {
+    "key": "bab8-piktograf-soalan-5-cuba",
+    "input": "Cari dua baris yang sama banyak gambar.",
+    "slots": [
+      [
+        "bab8-piktograf",
+        "soalan-5-cuba"
+      ]
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7cb826691f0d00bf2c66bc8a1a961ea7_speech_8ccd8265.audio"
+  },
+  {
+    "key": "bab8-piktograf-soalan-5-betul",
+    "input": "Betul! Merah dan hijau masing-masing ada dua gambar.",
+    "slots": [
+      [
+        "bab8-piktograf",
+        "soalan-5-betul"
+      ]
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7cbb5274566f6d47a4c3e35f7576ef1f_speech_bc6bfa2e.audio"
+  },
+  {
+    "key": "bab8-piktograf-soalan-6-cuba",
+    "input": "Mangga ada satu. Pisang ada dua.",
+    "slots": [
+      [
+        "bab8-piktograf",
+        "soalan-6-cuba"
+      ]
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/07a8bf7c90246c7444d9f51c6d8c16a5_speech_c21153de.audio"
+  },
+  {
+    "key": "bab8-piktograf-soalan-6-betul",
+    "input": "Betul! Tambah satu pada satu supaya menjadi dua.",
+    "slots": [
+      [
+        "bab8-piktograf",
+        "soalan-6-betul"
+      ]
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/174df0f9e2517a3223dbadd8e88f2d3f_speech_dbf33b81.audio"
   }
 ]
