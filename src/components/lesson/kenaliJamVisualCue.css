@@ -1,0 +1,27 @@
+/* Highlight the actual SVG object without moving it or relying on colour alone. */
+[data-jam-clock] [data-visual-focus="numbers"] [data-clock-object="numbers"] text {
+  paint-order: stroke fill;
+  stroke: #c3e8d0;
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+[data-jam-clock] [data-clock-label][data-active="true"] {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+@keyframes jam-object-cue {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .45; }
+}
+@keyframes jam-numeral-outline {
+  0%, 100% { stroke-opacity: 1; }
+  50% { stroke-opacity: .35; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-jam-clock] [data-animate-cue="true"] [data-visual-cue-halo] {
+    animation: jam-object-cue .9s ease-in-out 2;
+  }
+  [data-jam-clock] [data-animate-cue="true"][data-visual-focus="numbers"] [data-clock-object="numbers"] text {
+    animation: jam-numeral-outline .9s ease-in-out 2;
+  }
+}

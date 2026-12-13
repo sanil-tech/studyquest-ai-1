@@ -14,6 +14,7 @@ import imgKelasJamBentuk from "@/assets/images/story_t5_kelas_jam_bentuk_1796045
 import { MATEMATIK_TAHUN1_EXTRA_QUIZ_BANK } from "./matematikTahun1QuizBank";
 import { MATEMATIK_TAHUN1_POSTERS } from "./matematikTahun1Posters";
 import { getSPDetail } from "@/services/dskpRegistry";
+import { KENALI_JAM_DRAFT } from "./kenaliJamDraft.mjs";
 import { KENALI_WAKTU_DRAFT } from "./kenaliWaktuDraft.mjs";
 
 function buildKssrLesson({
@@ -1254,134 +1255,7 @@ export const KSSR_MATEMATIK_TAHUN_1_LESSONS = [
   // TOPIK 5: MASA DAN WAKTU — HARI, BULAN & MUKA JAM
   // ===========================================================================
   buildKssrLesson(KENALI_WAKTU_DRAFT),
-  buildKssrLesson({
-    id: "kssr-m1-t5-sp522",
-    topicNumber: 5,
-    topic: "Masa dan Waktu",
-    subtopic: "Kenali Jam dan Masa",
-    skCode: "5.2",
-    skTitle: "Muka Jam",
-    spCode: "5.2.2",
-    spTitle: "Mengenal pasti dan menyatakan 'setengah', 'suku' dan 'tiga suku' berdasarkan muka jam",
-    title: "Kenali Waktu Sehari, Hari, Bulan dan Muka Jam",
-    tpLevel: "TP3",
-    story: {
-      imageUrl: imgKelasJamBentuk,
-      text: "Loceng sekolah berbunyi tepat pukul 7 pagi! Cuba tengok jam dinding besar di dalam kelas Tahun 1 — jarum pendek di 7 dan jarum panjang di 12.",
-      helpContinuation: "Mari belajar membaca jarum pendek (Jam) dan jarum panjang (Minit) dengan tepat!",
-      dialogue: "Tik, tok! Hai {student_name}, jom jadi pakar membaca jam analog bersama-sama!"
-    },
-    iCanStatement: "Saya boleh menyebut waktu pukul tepat, suku, setengah dan tiga suku pada muka jam serta urutan hari dan bulan.",
-    cpa: {
-      concrete: {
-        title: "Kenali Jarum Pendek & Jarum Panjang",
-        explanation: "Jarum PENDEK (merah) menunjuk JAM. Jarum PANJANG (hijau) menunjuk MINIT. Pada jam di bawah, pukul 7 tepat!",
-        visual: {
-          type: "analog_clock",
-          clocks: [{ hour: 7, minute: 0, label: "Pukul 7 (Tepat)" }]
-        }
-      },
-      pictorial: {
-        title: "4 Kedudukan Utama Jarum Panjang (Tahun 1)",
-        explanation: "Perhatikan kawasan berwarna hijau pada 4 muka jam di bawah: 12 = Tepat, 3 = Suku, 6 = Setengah, 9 = Tiga suku.",
-        visual: {
-          type: "analog_clock",
-          clocks: [
-            { hour: 3, minute: 0, label: "Di 12 · Tepat" },
-            { hour: 3, minute: 15, label: "Di 3 · Suku" },
-            { hour: 3, minute: 30, label: "Di 6 · Setengah" },
-            { hour: 3, minute: 45, label: "Di 9 · Tiga Suku" }
-          ]
-        }
-      },
-      abstract: {
-        title: "Hari dalam Seminggu & Bulan dalam Setahun",
-        explanation: "• 7 hari seminggu: Ahad, Isnin, Selasa, Rabu, Khamis, Jumaat, Sabtu.\n• 12 bulan setahun: Januari hingga Disember.",
-        key_term: "Jarum Jam & Jarum Minit",
-        key_definition: "Jarum pendek tunjuk jam; jarum panjang di 12 (tepat), 3 (suku), 6 (setengah), 9 (tiga suku)."
-      }
-    },
-    workedExample: {
-      problem: "Lihat muka jam ini: jarum pendek antara 8 dan 9, jarum panjang di 6. Pukul berapakah sekarang?",
-      visual: {
-        type: "analog_clock",
-        clocks: [{ hour: 8, minute: 30, label: "Pukul Lapan Setengah" }]
-      },
-      steps: [
-        "Lihat jarum pendek (merah): sudah melepasi 8 → pukul 8.",
-        "Lihat jarum panjang (hijau): tepat di nombor 6 → setengah.",
-        "Gabungkan bacaan: PUKUL LAPAN SETENGAH."
-      ],
-      commonMistake: "Murid membaca nombor 9 apabila jarum pendek berada di tengah antara 8 dan 9.",
-      correctReasoning: "Sentiasa baca nombor yang telah dilepasi (8), bukan nombor di hadapan (9)."
-    },
-    practice: {
-      widget_type: "matching_cards",
-      instruction: "Padankan kedudukan jarum jam dengan maksud yang betul.",
-      seed_data: {
-        instruction: "Pilih kad kiri dan padankan dengan maksud di kanan!",
-        pairs: [
-          { left: "Jarum pendek", right: "Menunjukkan jam" },
-          { left: "Jarum panjang di 12", right: "Pukul tepat" },
-          { left: "Jarum panjang di 3", right: "Suku jam" },
-          { left: "Jarum panjang di 6", right: "Setengah jam" }
-        ]
-      }
-    },
-    questions: [
-      {
-        stem: "Lihat muka jam di bawah. Apakah yang ditunjukkan oleh jarum PENDEK (merah)?",
-        visual: { type: "analog_clock", clocks: [{ hour: 2, minute: 0, label: "Perhatikan jarum merah" }] },
-        options: ["Minit", "Jam", "Saat", "Hari"],
-        correct_index: 1,
-        explanation: "Jarum pendek (merah) menunjukkan jam.",
-        tp_level: "TP1",
-        misconception_tag: "clock_hands"
-      },
-      {
-        stem: "Pukul berapakah yang ditunjukkan oleh muka jam ini?",
-        visual: { type: "analog_clock", clocks: [{ hour: 4, minute: 0, label: "Pukul berapa?" }] },
-        options: ["Pukul 4", "Pukul 12", "Pukul 4 setengah", "Pukul 4 suku"],
-        correct_index: 0,
-        explanation: "Jarum pendek di 4 dan jarum panjang di 12 bermaksud Pukul 4 tepat.",
-        tp_level: "TP2",
-        misconception_tag: "clock_oclock"
-      },
-      {
-        stem: "Isnin → Selasa → Rabu → Khamis → [ ? ]. Apakah hari selepas Khamis?",
-        visual: { type: "analog_clock", clocks: [{ hour: 7, minute: 0, label: "7 Hari dalam Seminggu" }], caption: "Ahad · Isnin · Selasa · Rabu · Khamis · ___ · Sabtu" },
-        options: ["Rabu", "Sabtu", "Jumaat", "Ahad"],
-        correct_index: 2,
-        explanation: "Selepas hari Khamis ialah hari Jumaat.",
-        tp_level: "TP2",
-        misconception_tag: "days_of_week"
-      },
-      {
-        stem: "Jarum panjang menunjuk tepat ke nombor 9 seperti rajah di bawah. Ini pecahan jam apa?",
-        visual: { type: "analog_clock", clocks: [{ hour: 1, minute: 45, label: "Jarum panjang di 9" }] },
-        options: ["Suku jam", "Setengah jam", "Tepat jam", "Tiga suku jam"],
-        correct_index: 3,
-        explanation: "Kawasan hijau merangkumi 3 daripada 4 bahagian jam, iaitu tiga suku jam.",
-        tp_level: "TP3",
-        misconception_tag: "three_quarters_hour"
-      }
-    ],
-    takeaway: {
-      summaryPoints: [
-        "Jarum pendek tunjuk JAM, jarum panjang tunjuk MINIT.",
-        "12 = Tepat, 3 = Suku, 6 = Setengah, 9 = Tiga suku.",
-        "Seminggu ada 7 hari dan setahun ada 12 bulan."
-      ],
-      memoryTip: "12 Tepat, 3 Suku, 6 Setengah, 9 Tiga Suku!",
-      flashcards: [
-        { term: "Setengah Jam", definition: "Jarum panjang menunjuk tepat ke nombor 6." },
-        { term: "Suku Jam", definition: "Jarum panjang menunjuk tepat ke nombor 3." },
-        { term: "Bulan Ke-12", definition: "Disember (bulan terakhir dalam setahun)." }
-      ]
-    },
-    badgeName: "Penjaga Masa Tepati Janji",
-    celebrationMessage: "Tahniah {student_name}! Kamu kini pandai membaca muka jam dan urutan hari serta bulan."
-  }),
+  buildKssrLesson(KENALI_JAM_DRAFT),
 
   // ===========================================================================
   // TOPIK 6: PANJANG, JISIM & ISI PADU CECAIR — UNIT BUKAN PIAWAI (SP 6.1.1 & 6.1.2)
