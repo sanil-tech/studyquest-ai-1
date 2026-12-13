@@ -10,7 +10,7 @@ import bentukDrafts from "@/data/kssr/draf-studio-bab7.json";
 import bentukVisuals from "@/data/kssr/draf-visual-bab7.json";
 import { buildStudioDraftSpec, getDraftMissionExact } from "@/data/kssr/draftStudioAdapter.mjs";
 
-const BENTUK_DRAFTS=bentukDrafts.map(draft=>{const visual=bentukVisuals[draft.id];const augmented={...draft,...Object.fromEntries(["teroka","cuba","core","bonus"].map(key=>[key,draft[key].map((entry,i)=>({...entry,visual:visual[key][i]}))]))};return buildKssrLesson(buildStudioDraftSpec(augmented,{topicNumber:7,topic:"Bentuk",skTitle:"Bentuk 2D dan 3D",diagrams:"bentuk-v1"}));});
+const BENTUK_DRAFTS=bentukDrafts.map(draft=>{const visual=bentukVisuals[draft.id];const augmented={...draft,...Object.fromEntries(["teroka","cuba","ingat","core","bonus"].map(key=>[key,draft[key].map((entry,i)=>({...entry,visual:visual[key][i]}))]))};return buildKssrLesson(buildStudioDraftSpec(augmented,{topicNumber:7,topic:"Bentuk",skTitle:"Bentuk 2D dan 3D",diagrams:"bentuk-v1"}));});
 import { resolveWidgetType } from "./lessonShellBuilder";
 
 export const KSSR_MATH_YEARS = [
