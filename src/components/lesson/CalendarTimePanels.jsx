@@ -7,6 +7,7 @@ import SpokenChoiceButtons from "./SpokenChoiceButtons";
 import useKenaliWaktuCue from "./useKenaliWaktuCue";
 import {spokenChoicePlan} from "@/lib/spokenChoicePlan.mjs";
 import {JamClock} from "./KenaliJamPanels";
+import {moveCalendarCursor} from "@/data/kssr/bab5KalendarDraf.mjs";
 
 const title="text-xl font-black text-emerald-950";
 const focusStyle="border-emerald-800 bg-emerald-100 ring-2 ring-emerald-800 font-black";
@@ -89,8 +90,9 @@ function MovingPracticeItem({index,task,clips,last,next}){
  function touch(i){
   if(complete)return;
   setAttempt(a=>a+1);
-  if(i!==cursor+1){setWrong(true);return;}
-  setWrong(false);setCursor(i);
+  const nextPosition=moveCalendarCursor(cursor,i,task.steps.length);
+  if(nextPosition===cursor){setWrong(true);return;}
+  setWrong(false);setCursor(nextPosition);
  }
  return <><h3 className={title}>Cuba {index+1}</h3>{audio}<p className="font-bold">{task.prompt}</p>
   <div className="grid grid-cols-3 gap-2" role="group" aria-label="Gerakkan penanda dari hari ini ke lusa">
