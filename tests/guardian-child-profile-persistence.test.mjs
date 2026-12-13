@@ -62,7 +62,7 @@ test("the actual read handler returns school fields without credentials and bloc
   let handler;
   const register = { serve: fn => { handler = fn; } };
   const createClient = () => ({ auth: { me: async () => user }, asServiceRole: db });
-  const extractToken = req => req.headers.get("X-Child-Session-Token");
+  const extractToken = req => req.headers.get("X-Child-Session");
   new Function("Deno", "createClientFromRequest", "childProfileUpdateResult", "extractChildToken", code)(
     register, createClient, childProfileUpdateResult, extractToken
   );
@@ -77,7 +77,7 @@ test("the actual read handler returns school fields without credentials and bloc
     assert.equal(data[key], initial[key]);
   }
   assert.equal("pin_hash" in data || "email" in data || "linked_parent_id" in data, false);
-  assert.equal((await call({ "X-Child-Session-Token": "not-a-guardian-mode" })).status, 403);
+  assert.equal((await call({ "X-Child-Session": "not-a-guardian-mode" })).status, 403);
   user = { id: "other-parent", app_role: "parent" };
   assert.equal((await call()).status, 403);
   linkSets.add(user.id);
