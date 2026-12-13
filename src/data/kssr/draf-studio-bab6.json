@@ -1029,7 +1029,7 @@
           "Sama panjang"
         ],
         "answer": "Sama panjang",
-        "hint": "Susun klip dari pangkal, rapat tanpa tindih.",
+        "hint": "Bandingkan bilangan klip dan saiz setiap klip.",
         "why": "Bilangan dan saiz klip sama.",
         "visual": {
           "kind": "length",
@@ -1037,11 +1037,11 @@
           "mode": "record",
           "rows": [
             {
-              "label": "Reben A",
+              "label": "Reben biru",
               "amount": 6
             },
             {
-              "label": "Reben B",
+              "label": "Reben kuning",
               "amount": 6
             }
           ],
@@ -1058,7 +1058,7 @@
           "Kayu B"
         ],
         "answer": "Kayu A",
-        "hint": "Susun klip dari pangkal, rapat tanpa tindih.",
+        "hint": "Bilang kiub pada setiap kayu. Semua kiub sama saiz.",
         "why": "Tujuh paling banyak dan semua kiub sama panjang.",
         "visual": {
           "kind": "length",
@@ -1089,7 +1089,7 @@
           "Ya, saiz tidak penting"
         ],
         "answer": "Belum, ukur dengan klip sama saiz",
-        "hint": "Susun klip dari pangkal, rapat tanpa tindih.",
+        "hint": "Lihat saiz klip. Adakah klip sama saiz?",
         "why": "Saiz unit berbeza, jadi bilangan tak boleh terus dibanding.",
         "visual": {
           "kind": "length",
@@ -1118,7 +1118,7 @@
           "Rapatkan klip"
         ],
         "answer": "Rapatkan klip",
-        "hint": "Susun klip dari pangkal, rapat tanpa tindih.",
+        "hint": "Lihat ruang kosong di antara dua klip.",
         "why": "Klip perlu bersambung dari pangkal.",
         "visual": {
           "kind": "choices",
@@ -1137,7 +1137,7 @@
           "1 blok"
         ],
         "answer": "2 blok",
-        "hint": "Susun klip dari pangkal, rapat tanpa tindih.",
+        "hint": "Banding lapan blok dengan enam blok. Kira blok yang lebih.",
         "why": "Lapan tolak enam ialah dua.",
         "visual": {
           "kind": "length",
@@ -1164,7 +1164,7 @@
           "C, 6 batang"
         ],
         "answer": "B, 5 batang",
-        "hint": "Susun klip dari pangkal, rapat tanpa tindih.",
+        "hint": "Cari jalur yang panjangnya sama dengan jarak jambatan.",
         "why": "Panjang B sama dengan jarak jambatan.",
         "visual": {
           "kind": "length",

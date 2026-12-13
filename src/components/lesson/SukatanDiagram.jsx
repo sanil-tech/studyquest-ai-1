@@ -39,7 +39,7 @@ function units(n,unit,_max=8,size=1,x=0,y=0){
  const w=32*size;
  return Array.from({length:n},(_,i)=>{
   const start=x+i*w;
-  return <g key={i} aria-hidden="true">
+  return <g key={i} className="sq-sukatan-unit" aria-hidden="true">
   {/klip/.test(unit)?<><rect x={start+0.8} y={y+2} rx={6} width={w-1.6} height={14*size} stroke={stroke} fill="#fff" strokeWidth="1.6"/><path d={`M${start+w*.72} ${y+6*size} h-${w*.48} q-${w*.26} 0 -${w*.13} ${3*size} H${start+w*.72}`} fill="none" stroke={stroke} strokeWidth="1.1"/></>:
   /cawan|gelas/.test(unit)?<><path d={`M${start+4} ${y+2} H${start+w-4} L${start+w-8} ${y+25} H${start+8} Z`} fill="#bae6fd" stroke={stroke}/><path d={`M${start+6} ${y+9} H${start+w-6}`} stroke="#0ea5e9" strokeWidth="2"/></>:
   /guli/.test(unit)?<circle cx={start+w/2} cy={y+11} r={size*9} fill="#0ea5e9" stroke={stroke}/>:
@@ -47,7 +47,7 @@ function units(n,unit,_max=8,size=1,x=0,y=0){
   </g>;
  });
 }
-function Bars({spec,phase=-1,task,onPick,options=[],done=false,spokenChoice,cueInProgress,demoMoved,hideFocus}){
+function Bars({spec,phase=-1,task,onPick,options=[],done=false,spokenChoice,cueInProgress,demoMoved,demoUnits,hideFocus}){
  const def=React.useId().replaceAll(":","");
  const rows=spec.rows||[];
  const unitScale=r=>spec.mode==="body-compare"?r.unitSize/20:spec.mode==="different-units"?r.unitSize/16:1;
@@ -57,7 +57,7 @@ function Bars({spec,phase=-1,task,onPick,options=[],done=false,spokenChoice,cueI
  const measures=task?.interaction==="measure-compare"&&spec.initialCount===0;
  return <div className="space-y-3">{rows.map((r,i)=>{
   const offset=(task?.interaction==="align"?(phase>i?0:spec.offsets?.[i]):spec.offsets?.[i])||0;
-  const show=placements?Math.min(phase,r.amount):measures?(done||phase>i?r.amount:0):r.amount;
+  const show=placements?Math.min(phase,r.amount):measures?(done||phase>i?r.amount:0):demoUnits==null?r.amount:Math.min(demoUnits,r.amount);
   const visualChoice=options.includes(r.label)?r.label:options.find(v=>v.toLowerCase()===("ukur "+r.label).toLowerCase()||v.toLowerCase()===("sukat "+r.label).toLowerCase()||v.toLowerCase()===("timbang "+r.label).toLowerCase());
   const measureSize=unitScale(r);
   const left=30;
@@ -69,6 +69,7 @@ function Bars({spec,phase=-1,task,onPick,options=[],done=false,spokenChoice,cueI
   const tapChoice=options.find(v=>v.toLowerCase()==="hujung kiri "+r.label.toLowerCase())||visualChoice;
   const named=Boolean(spokenChoice&&(tapChoice===spokenChoice||r.label===spokenChoice));
   const ownHit=Boolean(tapChoice&&onPick);
+  const slotHits=placements&&Boolean(onPick)&&options.length>0;
   const hit=ownHit?{role:"button",tabIndex:0,"aria-label":"Pada rajah: "+tapChoice,onClick:()=>onPick(tapChoice),onKeyDown:e=>{if([" ","Enter"].includes(e.key)){e.preventDefault();onPick(tapChoice);}}}:{};
   const end=left+total, h=showUnits?13:24, rcol=color(r.label,i);
   const width=max*32+68;
@@ -76,7 +77,7 @@ function Bars({spec,phase=-1,task,onPick,options=[],done=false,spokenChoice,cueI
   const endFocus=["hujung","hujung kanan"].includes(focus);
   return <div key={r.label} className={`rounded-xl border border-teal-100 bg-white p-2 ${boundary(focus&&focus===r.label.toLowerCase())}`} data-suku-diagram-spoken={named||undefined}>
    <p className={labelClass}>{spec.mode==="distance"&&spec.origin?spec.origin+" → ":""}{r.label}</p>
-   <svg viewBox={`0 0 ${width} 68`} className="mx-auto block w-full" role={ownHit?"group":"img"} aria-label={r.label}>
+   <svg viewBox={`0 0 ${width} 68`} className="mx-auto block w-full" role={ownHit||slotHits?"group":"img"} aria-label={r.label}>
     <defs><linearGradient id={def+"-r"+i} x1="0%" x2="0%" y1="0%" y2="100%"><stop stopColor="#fff"/><stop offset=".48" stopColor={rcol}/><stop offset="1" stopColor={rcol} stopOpacity=".78"/></linearGradient></defs>
     <path d={`M${left} 5 V60`} stroke={focusStart?"#a16207":"#64748b"} strokeWidth={focusStart?3:2} strokeDasharray="4 3" data-suku-focus={focusStart&&cueInProgress||undefined}/>
     {spec.mode==="distance"?<g {...hit} className={ownHit?"sq-sukatan-hit":undefined}>
@@ -88,11 +89,23 @@ function Bars({spec,phase=-1,task,onPick,options=[],done=false,spokenChoice,cueI
       {ownHit&&<rect className="sq-sukatan-hit-area" x={end-28} y="4" width="56" height="58" rx="9"/>}
     </g>:<g className={ownHit?"sq-sukatan-shift sq-sukatan-hit":"sq-sukatan-shift"} style={{transform:`translateX(${shift}px)`}} {...hit}>
        {movingBody?<><path d={`M${left} 13 H${end} l-6 ${h/2} 6 ${h/2} H${left} Z`} fill={`url(#${def}-r${i})`} stroke={rcol} strokeWidth="1.5"/><path d={`M${left+4} 17 H${end-8}`} stroke="#fff" strokeOpacity=".72" strokeDasharray="2 3"/></>:
+       /pensel/i.test(r.label)?<><path d={`M${left} 13 H${end-15} L${end} ${13+h/2} L${end-15} ${13+h} H${left} Z`} fill="#efbd4c" stroke="#6b4a20" strokeWidth="1.3"/><path d={`M${end-15} 13 L${end} ${13+h/2} L${end-15} ${13+h} Z`} fill="#f4d7a8"/><path d={`M${end-5} ${13+h*.33} L${end} ${13+h/2} L${end-5} ${13+h*.67} Z`} fill="#26323b"/><rect x={left} y="13" width="14" height={h} fill="#e68a96"/></>:
+       /penyepit/i.test(r.label)?<><rect x={left} y="13" rx="3" width={total} height={h} fill="#dfb077" stroke="#734323" strokeWidth="1.5"/><path d={`M${left+3} ${13+h/2} H${end-5} M${left+total*.45} 13 V${13+h}`} stroke="#734323" strokeWidth="1.4"/></>:
+       /kayu/i.test(r.label)?<><rect x={left} y="13" rx="3" width={total} height={h} fill="#ce9a62" stroke="#734323" strokeWidth="1.5"/><path d={`M${left+6} 17 H${end-6} M${left+16} ${13+h-4} H${end-12}`} stroke="#93603a" strokeWidth="1" strokeLinecap="round"/></>:
        <rect x={left} y="13" rx="4" width={total} height={h} fill={`url(#${def}-r${i})`} stroke={rcol} strokeWidth="1.5"/>}
        {focusStart&&<circle cx={left} cy="24" r="9" fill="#fde68a" stroke="#92400e" strokeWidth="2" data-suku-focus={cueInProgress||undefined}/>}
        {endFocus&&<path d={`M${end} 7 V48`} stroke="#a16207" strokeWidth="3" strokeDasharray="4 2" data-suku-focus={cueInProgress||undefined}/>}
        {displayed&&units(show,spec.unit||"blok",8,measureSize,left,33)}
-       {placements&&Array.from({length:r.amount},(_,j)=><rect key={j} x={left+j*32} y="32" width="32" height="20" fill="none" stroke="#64748b" strokeDasharray="3 2"/>)}
+       {placements&&Array.from({length:r.amount},(_,j)=>{
+         const option=options.find(v=>v.toLowerCase()===("Tempat "+(j+1)).toLowerCase());
+         const spoken=Boolean(option&&option===spokenChoice);
+         const active=slotHits&&option;
+         return <g key={j} {...(active?{role:"button",tabIndex:0,"aria-label":"Pada rajah: "+option,onClick:()=>onPick(option),onKeyDown:e=>{if([" ","Enter"].includes(e.key)){e.preventDefault();onPick(option);}}}:{})} className={active?"sq-sukatan-hit":undefined}>
+           <rect x={left+j*32} y="31" width="32" height="23" rx="3" fill="none" stroke={spoken?"#a16207":"#64748b"} strokeWidth={spoken?3:1.5} strokeDasharray="3 2"/>
+           {j>=show&&<text x={left+j*32+16} y="47" {...textProps}>{j+1}</text>}
+           {active&&<rect className="sq-sukatan-hit-area" x={left+j*32} y="25" width="32" height="39" rx="3"/>}
+         </g>;
+       })}
        {ownHit&&<rect className="sq-sukatan-hit-area" x={left-(tapChoice===visualChoice?0:28)} y="1" width={tapChoice===visualChoice?Math.max(56,total):56} height="60" rx="9"/>}
     </g>}
    </svg>
@@ -161,6 +174,25 @@ function Liquids({spec,task,phase=-1,done,onPick,options}){
   return options?.includes(r.label)&&onPick?<button key={r.label} type="button" onClick={()=>onPick(r.label)} className="rounded-xl border bg-white px-2 font-bold focus-visible:ring-2">{svg}{r.label}</button>:<div key={r.label} className={`min-w-20 rounded-xl border bg-white px-2 pb-1 ${boundary(focus)}`}>{svg}<p className={labelClass}>{pouring&&i===1&&n>0?"Jag sukatan":r.label}</p>{pouring&&i===1&&<p>{n} cawan</p>}</div>;
  })}</div>;
 }
+function BodyMeasure({kind}) {
+ const line={stroke:"#175f67",strokeWidth:3,strokeLinecap:"round",strokeLinejoin:"round"};
+ const g={stroke:"#a15e14",strokeWidth:2.5,strokeLinecap:"round",fill:"none"};
+ return <svg viewBox="0 0 140 92" className="mx-auto h-20 w-full" aria-hidden="true">
+ {kind==="jengkal"?<>
+   <path d="M42 64c-10-11-12-20-23-26-5-3-7-8-2-11 7-5 21 6 26 11l5-21c2-6 8-4 9 1l1 14 8-23c2-5 8-3 8 2l-1 21 9-18c3-5 8-2 7 3l-3 19 13-12c5-3 8 1 5 5L94 48c-3 12-10 15-16 22v10H47V71Z" fill="#f1bc81" stroke="#8f4f26" strokeWidth="2"/>
+   <path d="M17 23V12M105 24V12M18 12h86M18 12l7-4m-7 4 7 4m79-4-7-4m7 4-7 4" {...g}/>
+   <circle cx="17" cy="27" r="3" fill="#a15e14"/><circle cx="105" cy="25" r="3" fill="#a15e14"/>
+ </>:kind==="langkah"?<>
+   <g fill="#579489" stroke="#175f67" strokeWidth="2"><path d="M33 61c-6-1-9-8-7-12l7-18c3-8 13-8 15-2 3 7-2 13-4 18l-2 10c-1 4-4 5-9 4Z"/><path d="M87 50c-6-3-5-10-2-14l10-16c5-7 13-6 15 0 1 7-5 12-7 17l-5 9c-2 4-6 6-11 4Z"/></g>
+   <path d="M35 65v13m56-23v23M35 76h56m-56 0 7-4m-7 4 7 4m49-4-7-4m7 4-7 4" {...g}/>
+ </>:<>
+   <circle cx="70" cy="29" r="9" fill="#f1bc81" stroke="#8f4f26" strokeWidth="2"/>
+   <path d="M22 44h96m-48-3v25m0 0-11 16m11-16 11 16" {...line} strokeWidth="7"/>
+   <circle cx="19" cy="44" r="4" fill="#f1bc81"/><circle cx="121" cy="44" r="4" fill="#f1bc81"/>
+   <path d="M19 37V14m102 23V14M19 15h102m-102 0 7-4m-7 4 7 4m95-4-7-4m7 4-7 4" {...g}/>
+ </>}
+ </svg>;
+}
 export default function SukatanDiagram({spec,phase=-1,task,done=false,onPick,options=[],...visualCue}){
  if(!spec)return null;
  const {mode}=spec;
@@ -170,8 +202,8 @@ export default function SukatanDiagram({spec,phase=-1,task,done=false,onPick,opt
  else if(mode==="levels"||mode==="different-shapes"||mode==="pour")body=<Liquids {...{spec,phase,task,done,options,onPick:interactive?onPick:null}}/>;
  else if(mode==="two-pans"||(mode==="units"&&spec.kind==="balance"))body=<Pan {...{spec,phase,task,done}}/>;
  else if(mode==="pan-choices")body=<div className="grid gap-1 sm:grid-cols-3">{spec.tilts.map((tilt,i)=><div key={tilt}><span className={labelClass}>Gambar {["A","B","C"][i]}</span><Pan spec={{mode:"two-pans",left:"Piring kiri",right:"Piring kanan",tilt,showObjects:true}}/></div>)}</div>;
- else if(mode==="choices")body=<div className="grid gap-2 sm:grid-cols-3">{spec.variants.map((s,i)=><div key={s}><span className={labelClass}>Gambar {["A","B","C"][i]}</span><svg viewBox="0 0 135 26" className="h-8 w-full" aria-hidden="true">{units(1,"klip",8,1,15,3)}{units(1,"klip",8,1,s==="rapat"?47:s==="ruang"?65:38,3)}</svg></div>)}</div>;
- else if(mode==="body")body=<div className="flex flex-wrap justify-center gap-2">{spec.symbols.map((s,i)=><div key={s} className="max-w-32 rounded-lg border bg-white p-2"><span aria-hidden="true" className="block text-4xl">{sukatanIcon(s)}</span><span className={labelClass}>{s}</span><p className="text-xs">{spec.spoken[i]}</p></div>)}</div>;
+ else if(mode==="choices")body=<div className="grid gap-2 sm:grid-cols-3">{spec.variants.map((s,i)=><div key={s} className="rounded-lg border bg-white p-2" data-suku-diagram-spoken={visualCue.spokenChoice===("Gambar "+["A","B","C"][i])||undefined}><span className={labelClass}>Gambar {["A","B","C"][i]}</span><svg viewBox="0 0 135 26" className="h-8 w-full" aria-hidden="true">{units(1,"klip",8,1,15,3)}{units(1,"klip",8,1,s==="rapat"?47:s==="ruang"?65:38,3)}</svg></div>)}</div>;
+ else if(mode==="body")body=<div className="flex flex-wrap justify-center gap-2">{spec.symbols.map((s,i)=><div key={s} className="w-full max-w-44 rounded-xl border bg-white p-2" data-suku-diagram-spoken={visualCue.cueInProgress||undefined}><BodyMeasure kind={s}/><span className={labelClass}>{s}</span><p className="text-xs">{spec.spoken[i]}</p></div>)}</div>;
  else if(mode==="lift"||mode==="equipment"||mode==="object")body=<div className="flex flex-wrap justify-center gap-2">{(spec.objects||spec.labels||[spec.name]).map(s=><div key={s} className="max-w-36 rounded-lg border bg-white p-2"><span aria-hidden="true" className="block text-4xl">{sukatanIcon(s)}</span><span className={labelClass}>{s}</span></div>)}</div>;
  else if(mode==="compare-difference")body=<svg viewBox={`0 0 ${spec.total*32+15} 38`} className="mx-auto h-14 w-full" aria-hidden="true">{units(spec.total,spec.unit,8,1,5,1)}{Array.from({length:spec.removed},(_,i)=>{const x=(spec.total-i-1)*32+10;return <path key={i} d={`M${x} 6 l20 21 M${x+20} 6 l-20 21`} stroke="#b91c1c" strokeWidth="3"/>})}</svg>;
  else if(spec.rows)body=<Bars {...visualCue} {...{spec,phase,task,done,options,onPick:interactive?onPick:null}}/>;
