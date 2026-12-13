@@ -2080,5 +2080,41 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e589cd815ab59fd53639cb7f82af5d64_speech_9678f6d3.audio",
     "model": "gemini_2_5_flash_tts",
     "voice": "Leda"
+  },
+  "Lihat tanda paling atas.": {
+    "text": "Lihat tanda paling atas.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d89fd51a6685fea38fd394adb3d74efd_speech_cb7904c2.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Lihat tanda di tengah.": {
+    "text": "Lihat tanda di tengah.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/54203d305c3e65bacff7878c5bd7c9d0_speech_72c488c8.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Betul! Gelas D berisi setengah.": {
+    "text": "Betul! Gelas D berisi setengah.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c04e91c58852d1a622562bbcdbafab40_speech_217deafc.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Jag sama besar dan paras air sama.": {
+    "text": "Jag sama besar dan paras air sama.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f53b9b6d7bd533ca2bd1616ba699317d_speech_4926a479.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Betul! Kedua-dua jag berisi air sama banyak.": {
+    "text": "Betul! Kedua-dua jag berisi air sama banyak.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/248a2557d499108ccc15a4e36fec5f2c_speech_5693ed39.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Lihat paras air dan bentuk bekas.": {
+    "text": "Lihat paras air dan bentuk bekas.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/33690cd919fee74088004c49a0fd0cfb_speech_0e6efaef.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
   }
 }
