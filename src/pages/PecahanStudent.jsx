@@ -7,6 +7,7 @@ import {FRAC_CHAPTER,figureTitle,fracNames,sceneReading,square} from "@/data/kss
 import {PECAHAN_CUBA_KENDIRI,describePecahanCompareCard,togglePecahanPart} from "@/data/kssr/pecahanCuba.mjs";
 import {sukuActionCue} from "@/lib/sukuActionCue.mjs";
 import "@/components/lesson/suku-next-cue.css";
+import {pecahanChoiceWindows,pecahanSpokenChoice} from "@/data/kssr/pecahanChoiceCues.mjs";
 import {PECAHAN_LIVE_AUDIO} from "@/data/kssr/pecahanLiveAudio.mjs";
 import {useStudentData} from "@/hooks/useStudentData";
 import {getStudentEducationLevel} from "@/lib/childUtils";
@@ -185,7 +186,7 @@ function FractionText({value}){
 }
 function ChoiceLabel({value}){return fracNames[value]?<FractionText value={value}/>:value;}
 const PecahanVoice=createContext({enabled:false,get:()=>""});
-function StageNarration({slot,story=false,onEnded,fallback,onStatus,replay=false}){
+function StageNarration({slot,story=false,onEnded,fallback,onStatus,replay=false,choiceWindows,onSpokenChoice}){
  const {enabled,get}=useContext(PecahanVoice), url=get(slot);
  const audio=useRef(null), [blocked,setBlocked]=useState(false);
  useEffect(()=>{
@@ -198,6 +199,23 @@ function StageNarration({slot,story=false,onEnded,fallback,onStatus,replay=false
   const stop=startPecahanNarration({node,artwork,scope,onBlocked:()=>setBlocked(true),retryOnGesture:slot==="opening"});
   return ()=>{window.clearTimeout(watchdog);stop();};
  },[url,enabled,story,slot]);
+ useEffect(()=>{
+  const node=audio.current;
+  if(!enabled||!url||!node||!choiceWindows||!onSpokenChoice)return;
+  let raf=0, last=-1;
+  function sync(playing){
+   const index=pecahanSpokenChoice(choiceWindows,node.currentTime,playing);
+   if(index!==last){last=index;onSpokenChoice(index);}
+  }
+  function stop(){window.cancelAnimationFrame(raf);raf=0;sync(false);}
+  function frame(){raf=0;if(node.paused||node.ended)return stop();sync(true);raf=window.requestAnimationFrame(frame);}
+  function play(){if(!raf)frame();}
+  const endEvents=["pause","ended","waiting","seeking","emptied","error"];
+  node.addEventListener("playing",play);
+  for(const name of endEvents)node.addEventListener(name,stop);
+  if(!node.paused && node.readyState>=3)play();
+  return ()=>{stop();node.removeEventListener("playing",play);for(const name of endEvents)node.removeEventListener(name,stop);};
+ },[url,enabled,choiceWindows,onSpokenChoice]);
  if(!url||!enabled)return fallback??null;
  return <><audio data-suku-voice key={url} ref={audio} src={url} preload="auto" onError={()=>setBlocked(true)} onPlaying={()=>{setBlocked(false);onStatus?.("playing");}} onEnded={()=>{onStatus?.("ended");if(onEnded){onEnded();setBlocked(true);}}}/>
   {(blocked||replay)&&<div className="fp-actions"><button type="button" className={button} onClick={()=>{const node=audio.current;if(!node)return;if(replay)node.currentTime=0;node.play().then(()=>setBlocked(false)).catch(()=>setBlocked(true));}}>{blocked?"Dengar suara Suku":"Dengar semula"}</button>{blocked&&fallback}</div>}
@@ -282,10 +300,16 @@ function Memory({cards,onNext}){
    given={<Figure model={card.diagram}/>} onFlip={()=>reveal(!show)}
    onBack={()=>{reveal(false);set(i-1);}} onNext={()=>{if(i+1===cards.length){onNext();return;}reveal(false);set(i+1);}}/></>;
 }
-function CheckQuestions({items,bonus=false,onDone,busy}){
+function CheckQuestions({mission,items,bonus=false,onDone,busy}){
  const answers=useRef([]);
  const [i,set]=useState(0),[choice,pick]=useState(null);
  const q=items[i],correct=choice===q.answer;
+ const {enabled,get}=useContext(PecahanVoice);
+ const [spoken,setSpoken]=useState({slot:null,index:-1});
+ const baseSlot=(bonus?"bonus-":"teras-")+(i+1);
+ const slot=baseSlot+(correct?"-betul":choice?"-petunjuk":"");
+ const windows=pecahanChoiceWindows(mission,slot,get(slot),q.options.length);
+ const onSpokenChoice=useCallback(index=>setSpoken({slot,index}),[slot]);
  const compact=q.options.every(v=>fracNames[v]||["A","B","C"].includes(v));
  const pickAnswer=v=>{if(!correct)pick(v);};
  function next(){
@@ -297,11 +321,12 @@ function CheckQuestions({items,bonus=false,onDone,busy}){
  return <>
   <div className="fp-subline"><span>{bonus?"Bonus pilihan":"Soalan teras"} {i+1}/{items.length}</span></div>
   <h2>{q.prompt}</h2><Figures list={q.diagram} showFractionLabels={correct}/>
-  <StageNarration slot={(bonus?"bonus-":"teras-")+(i+1)+(correct?"-betul":choice?"-petunjuk":"")}/>
+  <StageNarration slot={slot} choiceWindows={windows} onSpokenChoice={onSpokenChoice} replay={Boolean(windows)}/>
   <fieldset data-suku-choice-group className="fp-options-group">
    <legend>Pilih satu jawapan.</legend>
-   <div className="fp-options" data-compact={compact}>{q.options.map(v=>
+   <div className="fp-options" data-compact={compact}>{q.options.map((v,index)=>
     <button type="button" key={v} aria-label={fracNames[v]??undefined} aria-pressed={choice===v} disabled={correct}
+     data-pecahan-spoken={enabled&&windows&&spoken.slot===slot&&spoken.index===index?"true":undefined}
      data-answer-state={choice===v?(correct?"correct":"retry"):undefined} onClick={()=>pickAnswer(v)}><ChoiceLabel value={v}/></button>
    )}</div>
   </fieldset>
@@ -351,7 +376,7 @@ function LessonPreview({lesson,test,stage,go,advance,done,bonus,onDone,onBonus,b
  </>;
  if(stage===2)return <Practice lesson={lesson} onNext={()=>advance(3)}/>;
  if(stage===3)return <Memory cards={lesson.cards} onNext={()=>advance(4)}/>;
- return <CheckQuestions key={bonus?"bonus":"core"} items={bonus?lesson.bonus:lesson.core} bonus={bonus} onDone={onDone} busy={busy}/>;
+ return <CheckQuestions mission={lesson.id} key={bonus?"bonus":"core"} items={bonus?lesson.bonus:lesson.core} bonus={bonus} onDone={onDone} busy={busy}/>;
 }
 function WorkArea({lesson,nickname,onMap,onNextMission,clips,enabled,status,review:reviewRequested,launchBonus,mutate}) {
  const [review]=useState(()=>Boolean(reviewRequested||status?.completed&&!launchBonus));
