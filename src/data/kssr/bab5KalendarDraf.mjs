@@ -65,7 +65,7 @@ const wh=["Hari ini","Esok","Lusa"];
 const today=["Semalam","Hari ini","Esok"];
 export const KALENDAR_CUBA=[
  choices("Sentuh hari selepas Ahad.",strip(["Sabtu","Ahad","?"],[],1),["Isnin","Sabtu","Selasa"],"Isnin","Selepas Ahad ialah Isnin.","Ikut urutan satu petak ke hadapan."),
- choices("Hari ini Sabtu. Lusa hari apa?",strip(["Sabtu","Ahad","?"],wh,0),["Jumaat","Ahad","Isnin"],"Isnin","Esok Ahad. Lusa Isnin.","Gerak dua petak dari Sabtu."),
+ {...choices("Hari ini Sabtu. Lusa hari apa?",strip(["Sabtu","Ahad","Isnin"],wh,0),["Jumaat","Ahad","Isnin"],"Isnin","Esok Ahad. Lusa Isnin.","Gerak dua petak dari Sabtu."),steps:["Sentuh petak esok.","Sekarang sentuh petak lusa."]},
  choices("Sentuh bulan selepas Ogos.",strip(["Julai","Ogos","?"],[],1),["Oktober","September","Julai"],"September","Selepas Ogos ialah September.","Pilih bulan yang datang satu petak selepas Ogos."),
  choices("Lihat jadual. Hari apa kita melukis?",weekly,["Rabu","Isnin","Selasa"],"Selasa","Aktiviti melukis ada pada baris Selasa.","Cari Lukis, kemudian lihat nama hari pada baris yang sama.")
 ];
@@ -78,7 +78,7 @@ export const SELESAI_CUBA=[
 export const KALENDAR_RECAP=[
  recall("Berapa hari dalam satu minggu?",strip(DAYS),"Tujuh hari","Ada tujuh hari dalam satu minggu."),
  recall("Hari ini Rabu. Apakah hari esok dan lusa?",strip(["Rabu","?","?"],wh,0),"Esok Khamis. Lusa Jumaat.","Esok satu hari selepas hari ini. Lusa dua hari selepas hari ini."),
- recall("Berapa bulan dalam setahun?",strip(["Januari","…","Disember"]),"Dua belas bulan","Januari bulan pertama. Disember bulan kedua belas."),
+ recall("Berapa bulan dalam setahun?",strip(MONTHS,MONTHS.map((_,i)=>String(i+1))),"Dua belas bulan","Januari bulan pertama. Disember bulan kedua belas."),
  recall("Bulan selepas Disember?",strip(["November","Disember","?"],[],1),"Januari","Januari ialah bulan pertama dalam tahun baharu.")
 ];
 export const SELESAI_RECAP=[
@@ -93,7 +93,7 @@ export const KALENDAR_QUIZ=[
  c("Berapa hari dalam satu minggu?",strip(DAYS),["Enam","Tujuh","Lapan"],"Tujuh","Satu minggu ada tujuh hari.","Kira kad hari satu demi satu."),
  c("Hari ini Isnin. Semalam hari apa?",strip(["?","Isnin","Selasa"],today,1),["Ahad","Selasa","Sabtu"],"Ahad","Hari sebelum Isnin ialah Ahad.","Semalam ialah satu hari sebelum hari ini."),
  c("Hari manakah di antara Rabu dengan Jumaat?",strip(["Rabu","?","Jumaat"]),["Sabtu","Selasa","Khamis"],"Khamis","Selepas Rabu dan sebelum Jumaat ialah Khamis.","Pilih hari pada petak tengah."),
- c("Berapakah bilangan bulan dalam satu tahun?",strip(["Januari","…","Disember"]),["Tujuh","Dua belas","Sepuluh"],"Dua belas","Satu tahun ada dua belas bulan.","Ingat bilangan bulan dari Januari hingga Disember."),
+ c("Berapakah bilangan bulan dalam satu tahun?",strip(MONTHS,MONTHS.map((_,i)=>String(i+1))),["Tujuh","Dua belas","Sepuluh"],"Dua belas","Satu tahun ada dua belas bulan.","Ingat bilangan bulan dari Januari hingga Disember."),
  c("Apakah bulan sebelum Ogos?",strip(["?","Ogos","September"],[],1),["Jun","Oktober","Julai"],"Julai","Satu bulan sebelum Ogos ialah Julai.","Gerak satu petak ke belakang."),
  b("Hari ini Rabu. Lusa hari apa?",strip(["Rabu","Khamis","?"],wh,0),["Sabtu","Jumaat","Khamis"],"Jumaat","Esok Khamis. Lusa Jumaat.","Gerak dua petak dari Rabu."),
  b("Hari ini Ahad. Esok hari apa?",strip(["Ahad","?","Selasa"],wh,0),["Isnin","Sabtu","Rabu"],"Isnin","Hari selepas Ahad ialah Isnin.","Gerak satu petak dari Ahad."),
@@ -120,9 +120,19 @@ const readAid=model=>model?.kind==="timetable"?model.items.map(row=>row.join(": 
 const promptWithAid=(copy,visual)=>[copy,readAid(visual),"Sentuh satu jawapan."].filter(Boolean).join(" ");
 export function dayMonthScripts({storyText,mission,closing,explore,tasks,recap,questions}){
  const s={opening:[JAM_GREETING,storyText,mission].join(" "),closing,"bonus-intro":BONUS,"bonus-done":"Syabas! Semua soalan bonus selesai."};
- explore.forEach((e,i)=>e.beats.forEach((x,j)=>s[`teroka-${i}-${j}`]=x.copy+" Tekan "+(j<e.beats.length-1?"Lihat langkah seterusnya":i<explore.length-1?NEXT_DEMO:"Pergi ke Cuba")+"."));
+ explore.forEach((e,i)=>e.beats.forEach((x,j)=>{
+  const slot=`teroka-${i}-${j}`;
+  const next="Tekan "+(j<e.beats.length-1?"Lihat langkah seterusnya":i<explore.length-1?NEXT_DEMO:"Pergi ke Cuba")+".";
+  s[slot]=x.copy+" "+next;
+  if(Array.isArray(x.visual.focus)){
+   s[slot+"-mula"]=x.copy.split(":")[0]+".";
+   x.visual.focus.forEach((k,z)=>s[slot+"-sebut-"+z]=x.visual.items[k]+".");
+   s[slot+"-akhir"]=next;
+  }
+ }));
  tasks.forEach((x,i)=>{
-  s[`cuba-${i}-stem`]=promptWithAid(x.prompt,x.visual);
+  s[`cuba-${i}-stem`]=x.steps?x.prompt+" "+x.steps[0]:promptWithAid(x.prompt,x.visual);
+  if(x.steps)s[`cuba-${i}-langkah`]=x.steps[1];
   x.options.forEach((o,j)=>s[`cuba-${i}-pilihan-${j}`]=o+".");
   s[`cuba-betul-${i}`]="Bagus! "+x.feedback+" Tekan "+(i<tasks.length-1?NEXT_CUBA:"Pergi ke Ingat")+".";
   s[`cuba-cuba-${i}`]="Cuba lagi. "+x.hint;
