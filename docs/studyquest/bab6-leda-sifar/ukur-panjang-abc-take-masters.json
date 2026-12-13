@@ -1,0 +1,98 @@
+{
+  "cuba-0-1": {
+    "input": "Sentuh tempat klip yang seterusnya.\n\nTempat satu.\n\nTempat dua.\n\nTempat tiga.\n\nTempat empat.",
+    "parts": [
+      {
+        "slot": "cuba-0-1",
+        "text": "Sentuh tempat klip yang seterusnya."
+      },
+      {
+        "slot": "cuba-0-1-pilihan-0",
+        "text": "Tempat satu."
+      },
+      {
+        "slot": "cuba-0-1-pilihan-1",
+        "text": "Tempat dua."
+      },
+      {
+        "slot": "cuba-0-1-pilihan-2",
+        "text": "Tempat tiga."
+      },
+      {
+        "slot": "cuba-0-1-pilihan-3",
+        "text": "Tempat empat."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fb1364c42bae7a9104d672de4640c657_speech_0fcfa551.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "cuba-0-2": {
+    "input": "Sentuh tempat klip yang seterusnya.\n\nTempat satu.\n\nTempat dua.\n\nTempat tiga.\n\nTempat empat.",
+    "parts": [
+      {
+        "slot": "cuba-0-2",
+        "text": "Sentuh tempat klip yang seterusnya."
+      },
+      {
+        "slot": "cuba-0-2-pilihan-0",
+        "text": "Tempat satu."
+      },
+      {
+        "slot": "cuba-0-2-pilihan-1",
+        "text": "Tempat dua."
+      },
+      {
+        "slot": "cuba-0-2-pilihan-2",
+        "text": "Tempat tiga."
+      },
+      {
+        "slot": "cuba-0-2-pilihan-3",
+        "text": "Tempat empat."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/79c09dd17c7b2f7a176ea6b432ba123c_speech_ea97d676.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "cuba-1-0": {
+    "input": "Ukur sendiri. Susun klip pada jalur ungu, satu demi satu. Pilih Sudah penuh apabila klip sampai ke hujung jalur.\n\nTambah satu klip.\n\nSudah penuh.",
+    "parts": [
+      {
+        "slot": "cuba-1-0",
+        "text": "Ukur sendiri. Susun klip pada jalur ungu, satu demi satu. Pilih Sudah penuh apabila klip sampai ke hujung jalur."
+      },
+      {
+        "slot": "cuba-1-0-pilihan-0",
+        "text": "Tambah satu klip."
+      },
+      {
+        "slot": "cuba-1-0-pilihan-1",
+        "text": "Sudah penuh."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d18ff6019ee28cf6182220edb6ddfebe_speech_df4fde72.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "cuba-1-2": {
+    "input": "Sentuh jalur yang lebih panjang.\n\nJalur hijau.\n\nJalur ungu.",
+    "parts": [
+      {
+        "slot": "cuba-1-2",
+        "text": "Sentuh jalur yang lebih panjang."
+      },
+      {
+        "slot": "cuba-1-2-pilihan-0",
+        "text": "Jalur hijau."
+      },
+      {
+        "slot": "cuba-1-2-pilihan-1",
+        "text": "Jalur ungu."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4a7ad02b861455038ff54a1e51f4f42f_speech_162f1f9d.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  }
+}
