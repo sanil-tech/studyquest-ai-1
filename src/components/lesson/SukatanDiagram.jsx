@@ -7,7 +7,7 @@ const labelClass="text-sm font-bold text-slate-800";
 export const sukatanIcon=(obj="")=>{const name=obj.toLowerCase();
  if(/pokok kelapa|kelapa/.test(name))return "🌴";
  if(/pisang/.test(name))return "🌿";
- if(/betik/.test(name))return "🍈";
+ if(/betik/.test(name))return "🟠";
  if(/mangga/.test(name))return "🥭";
  if(/kotak|paket/.test(name))return "📦";
  if(/buku/.test(name))return "📚";
@@ -86,6 +86,12 @@ function Heights({spec}){
  <text x={x} y="124" {...textProps}>{label}</text>
  </g>})}</svg>;
 }
+function FruitShape({x,y,label}) {
+ const name=label.toLowerCase();
+ if(name==="betik")return <g transform={`translate(${x} ${y})`}><ellipse rx="23" ry="12" transform="rotate(12)" fill="#f97316" stroke="#166534" strokeWidth="2"/><ellipse rx="13" ry="6" transform="rotate(12)" fill="#ffedd5"/>{[-8,-3,2,7].map((p,i)=><circle key={p} cx={p} cy={i%2?2:-1} r="1.7" fill="#431407"/>)}</g>;
+ if(name==="mangga")return <g transform={`translate(${x} ${y})`}><path d="M-14 4 Q-19 -9 -8 -12 Q3 -17 11 -9 Q17 -2 8 5 Q2 10 -9 10 Z" fill="#fbbf24" stroke="#a16207" strokeWidth="2"/><path d="M3 -11 Q9 -20 16 -16 Q11 -12 3 -11" fill="#15803d"/></g>;
+ return <text x={x} y={y+8} fontSize="25" textAnchor="middle">{sukatanIcon(label)||"◉"}</text>
+}
 function Pan({spec,phase=-1,task}){
  const unitsMode=spec.mode==="units";
  const count=task?.interaction==="add-weight"?Math.min(phase,spec.total):spec.placed;
@@ -101,7 +107,7 @@ function Pan({spec,phase=-1,task}){
  {[{x:xL,y:yL,label:left,present:unitsMode||both||(live&&phase>=1)},{x:xR,y:yR,label:unitsMode?spec.unit:spec.right,present:both&& !unitsMode}].map(({x,y,label,present},i)=><g key={x}>
  <path d={`M${x-60} ${y+25} Q${x} ${y+39} ${x+60} ${y+25}`} fill="#cbd5e1" stroke="#334155" strokeWidth="3"/>
  <text x={x} y={146} {...textProps}>{label}</text>
- {present&&<><rect x={x-30} y={y+5} width={60} height={20} rx="5" fill={color(label,i)} /><text x={x} y={y+24} fontSize="25" textAnchor="middle">{sukatanIcon(label)||"◉"}</text></>}
+ {present&&<FruitShape {...{x,y:y+13,label}}/>}
  {unitsMode&&i===1&&units(count||0,spec.unit,8,.53,x-54,y+6)}
  </g>)}
  </svg>;

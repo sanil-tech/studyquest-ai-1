@@ -25,7 +25,7 @@ export function buildStudioDraftSpec(draft,{topicNumber,topic,skTitle,diagrams})
   closing:closing.text,
   "bonus-intro":"Nak cuba lagi? Jom jawab lima soalan bonus.",
   "bonus-done":"Syabas! Semua soalan bonus selesai.",
-  ...Object.fromEntries(m.teroka.map((s,i)=>["teroka-"+i,s.say+" Tekan "+(i+1===m.teroka.length?"Pergi ke Cuba.":"Lihat contoh seterusnya.")])),
+  ...Object.fromEntries(m.teroka.map((s,i)=>["teroka-"+i,[s.say,...Array.isArray(s.visual?.spoken)?s.visual.spoken:[], "Tekan "+(i+1===m.teroka.length?"Pergi ke Cuba.":"Lihat contoh seterusnya.")].join(" ")])),
   ...Object.fromEntries(practice.flatMap((c,i)=>[...c.steps.flatMap((x,j)=>[["cuba-"+i+"-"+j,x.say],...x.options.map((o,k)=>["cuba-"+i+"-"+j+"-pilihan-"+k,o+"."])]),
    ["cuba-"+i+"-cuba",c.hint],["cuba-"+i+"-betul",c.feedback+" Tekan "+(i+1===practice.length?"Pergi ke Ingat.":"Cuba seterusnya.")]])),
   ...Object.fromEntries(m.ingat.flatMap((c,i)=>[["ingat-"+i+"-teka",c.front+" Sentuh kad untuk semak."],["ingat-"+i+"-jawapan",c.back+" Tekan "+(i+1===m.ingat.length?"Pergi ke Pengukuhan.":"Kad seterusnya.")]])),
