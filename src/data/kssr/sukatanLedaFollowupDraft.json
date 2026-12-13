@@ -1249,8 +1249,8 @@
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9ebb4e9a035af815840a1cb5dee567fc_speech_681a485a.audio"
     },
     "soalan-8-cuba": {
-      "text": "Gunakan kiub yang sama jisim dan lihat bila piring seimbang.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/93fc56c21505f1e69f8bea1e1514b7ae_speech_26577084.audio"
+      "text": "Tujuh kiub dan empat kiub. Kira bilangan kiub yang lebih.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/dbc4ab33b5d4040da486b5983aa15b4f_speech_954e163f.audio"
     },
     "soalan-8-betul": {
       "text": "Betul! Tujuh tolak empat ialah tiga.",
@@ -1273,12 +1273,16 @@
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/52fc78cf1677352efd69aa8196cb5e69_speech_5ceb545e.audio"
     },
     "soalan-9-cuba": {
-      "text": "Gunakan kiub yang sama jisim dan lihat bila piring seimbang.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/93fc56c21505f1e69f8bea1e1514b7ae_speech_26577084.audio"
+      "text": "Cari paket yang seimbang dengan enam kiub.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3bf2cb1e19884f11e1d21e31881fdb9b_speech_f7c4f724.audio"
     },
     "soalan-9-betul": {
       "text": "Betul! Paket B tepat seimbang dengan enam kiub.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7e1a7632800363bfb5adc23ea0b7487c_speech_41300dc9.audio"
+    },
+    "cuba-0-5-cuba": {
+      "text": "Kedua-dua piring sama tinggi. Pilih Sudah seimbang.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1ed0c6f971f8f19fe519aaead7d6afa3_speech_e1210610.audio"
     }
   }
 }
