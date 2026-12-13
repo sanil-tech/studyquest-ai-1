@@ -29,6 +29,7 @@ import publishedSnapshots from "@/data/numberPublishedReviewSnapshots.json";
 import { readTwentyJourney } from "../../../base44/shared/kenaliTwentyLearning.mjs";
 import { readTulisRows } from "../../../base44/shared/tulisTwentyRelease.mjs";
 import NumberBatchReview from "./NumberBatchReview";
+import NumberSolveReview from "./NumberSolveReview";
 import SukuTrail from "@/components/lesson/SukuTrail";
 import {PadananPilot} from "@/pages/AdminPadananPreview";
 import MathVisualDiagram from "@/components/lesson/MathVisualDiagram";
@@ -229,6 +230,6 @@ export default function NumberChapterReview({entry,subtopic,legacyLesson,onMap})
   {audioCtx&&voiceState?.mission!==mission&&<p role="status">Memuatkan klip Leda untuk ujian…</p>}
   {audioCtx&&voiceState?.mission===mission&&voiceState.error&&<p role="alert">Klip Leda tidak dapat dimuatkan.</p>}
   {!trialEnding&&entry.mode!=="published"&&<details className="rounded-xl border border-emerald-100 bg-white p-3"><summary className="min-h-11 cursor-pointer font-bold">Pratonton kad penutup</summary><p className="mb-2 text-sm">Contoh untuk semakan guru. Murid melihatnya selepas latihan teras.</p><SukuMissionSuccess mission={entry.mission||entry.id} scene={entry.id==="compare"?<RambutanMissionOutcome art={rambutanFinishArt}/>:entry.id==="round"?<BundarMissionOutcome art={bundarEndArt}/>:undefined}/></details>}
-  {entry.mode==="batch"?<NumberBatchReview key={trial?"trial":"review"} kind={entry.id} onMap={onMap}/>:entry.mode==="curated"?<CuratedNumberJourney key={trial?"trial":"review"} title={subtopic} kind={entry.id} lesson={legacyLesson} onMap={onMap} trialClips={trialEnding?withReviewedMissionEnding({},[trialEnding],mission,appId):null}/>:entry.mode==="published"?<PublishedReview key={trial?"trial":"review"} entry={entry} subtopic={subtopic} onMap={onMap} trialEnding={trialEnding} appId={appId}/>:<Branch onMap={onMap}/>}
+  {entry.id==="solve"?<NumberSolveReview key={trial?"trial":"review"} onMap={onMap}/>:entry.mode==="batch"?<NumberBatchReview key={trial?"trial":"review"} kind={entry.id} onMap={onMap}/>:entry.mode==="curated"?<CuratedNumberJourney key={trial?"trial":"review"} title={subtopic} kind={entry.id} lesson={legacyLesson} onMap={onMap} trialClips={trialEnding?withReviewedMissionEnding({},[trialEnding],mission,appId):null}/>:entry.mode==="published"?<PublishedReview key={trial?"trial":"review"} entry={entry} subtopic={subtopic} onMap={onMap} trialEnding={trialEnding} appId={appId}/>:<Branch onMap={onMap}/>}
  </section></ReviewLedaPreviewContext.Provider></ReviewNarrationContext.Provider>;
 }
