@@ -1,0 +1,112 @@
+[
+  {
+    "key": "bab8-piktograf-cuba-2-cuba",
+    "input": "Kira gambar setiap baris.",
+    "slots": [
+      [
+        "bab8-piktograf",
+        "cuba-2-cuba"
+      ]
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0e01114abb40de68f57494ba920ed50e_speech_d5243911.audio"
+  },
+  {
+    "key": "bab8-piktograf-ingat-0-jawapan",
+    "input": "Satu gambar murid mewakili seorang. Tekan Kad seterusnya.",
+    "slots": [
+      [
+        "bab8-piktograf",
+        "ingat-0-jawapan"
+      ]
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/00cf7db105fc183fcb9dab26f5079dd9_speech_d60c28d9.audio"
+  },
+  {
+    "key": "bab8-piktograf-ingat-1-teka",
+    "input": "Bagaimana mencari pilihan paling banyak? Sentuh kad untuk semak.",
+    "slots": [
+      [
+        "bab8-piktograf",
+        "ingat-1-teka"
+      ]
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8f1ea5ea1eea41fcf9b261fd67179214_speech_4a08c120.audio"
+  },
+  {
+    "key": "bab8-piktograf-ingat-1-jawapan",
+    "input": "Kira gambar setiap baris. Pilih baris yang bilangannya paling besar. Tekan Kad seterusnya.",
+    "slots": [
+      [
+        "bab8-piktograf",
+        "ingat-1-jawapan"
+      ]
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d4462ddee71e958cd2aec7df8ceaa490_speech_fd62b803.audio"
+  },
+  {
+    "key": "bab8-piktograf-ingat-2-teka",
+    "input": "Apa maksud baris tanpa gambar? Sentuh kad untuk semak.",
+    "slots": [
+      [
+        "bab8-piktograf",
+        "ingat-2-teka"
+      ]
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8521e158ccc94d39e614383fd3a018ef_speech_cc370b98.audio"
+  },
+  {
+    "key": "bab8-piktograf-ingat-2-jawapan",
+    "input": "Bilangannya sifar. Tiada pilihan dalam kumpulan itu. Tekan Pergi ke Pengukuhan.",
+    "slots": [
+      [
+        "bab8-piktograf",
+        "ingat-2-jawapan"
+      ]
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d53c624bd4d0618974c429aa366e1df0_speech_36746ff3.audio"
+  },
+  {
+    "key": "bab8-piktograf-soalan-0-cuba",
+    "input": "Lihat petunjuk di bawah piktograf.",
+    "slots": [
+      [
+        "bab8-piktograf",
+        "soalan-0-cuba"
+      ]
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/be3507c743540e0a229b5999802120c1_speech_4a5ad6bc.audio"
+  },
+  {
+    "key": "bab8-piktograf-soalan-0-betul",
+    "input": "Betul! Petunjuk menunjukkan satu gambar murid mewakili seorang.",
+    "slots": [
+      [
+        "bab8-piktograf",
+        "soalan-0-betul"
+      ]
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0f26cfcacdb847c950120ba7369ed7cd_speech_7d1ac674.audio"
+  },
+  {
+    "key": "bab8-piktograf-soalan-1-cuba",
+    "input": "Kira gambar pada baris Pisang.",
+    "slots": [
+      [
+        "bab8-piktograf",
+        "soalan-1-cuba"
+      ]
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/64b85f551561be06316f8a3e4046eda1_speech_e53f4a10.audio"
+  },
+  {
+    "key": "bab8-piktograf-soalan-1-betul",
+    "input": "Betul! Dua gambar pisang menunjukkan dua pilihan.",
+    "slots": [
+      [
+        "bab8-piktograf",
+        "soalan-1-betul"
+      ]
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2d840fc0260cc6d61b8a67264c1b7675_speech_bbcdb5ea.audio"
+  }
+]
