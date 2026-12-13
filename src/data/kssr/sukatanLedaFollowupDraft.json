@@ -202,9 +202,73 @@
       "text": "Rapat tanpa ruang dan tanpa tindih. Tekan Kad seterusnya.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4a005e7e2bc6cab555fc3eb6fe5937b5_speech_e2d426d0.audio"
     },
+    "ingat-2-teka": {
+      "text": "Bolehkah guna klip berlainan saiz untuk membanding? Sentuh kad untuk semak.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9d8af04c406c5b4e7c8c442add4040e0_speech_3a339eed.audio"
+    },
+    "ingat-2-jawapan": {
+      "text": "Tidak. Guna klip yang sama saiz. Tekan Kad seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4b8919a3117cb02e8b9de13dbdc69da3_speech_04068a6a.audio"
+    },
+    "ingat-3-teka": {
+      "text": "Mengapa meja yang sama boleh dapat bilangan jengkal berbeza? Sentuh kad untuk semak.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4be7d4afd5aba7692422399955280ad2_speech_06faf523.audio"
+    },
+    "ingat-3-jawapan": {
+      "text": "Saiz jengkal boleh berbeza. Tekan Pergi ke Pengukuhan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/61b633babc871e0b40726bc41f9d8e2c_speech_d8c5baec.audio"
+    },
+    "soalan-0-stem": {
+      "text": "Berapa klip memenuhi jalur merah? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4fc27699b1d63a96ded64c3d1faa0d8c_speech_ef7beeba.audio"
+    },
+    "soalan-0-pilihan-0": {
+      "text": "empat klip.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/be4ef179836bce862f8b31226cda9eba_speech_59fd2fb6.audio"
+    },
+    "soalan-0-pilihan-1": {
+      "text": "lima klip.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8156e5eddb70747a2f60c808f26171de_speech_cec5e501.audio"
+    },
+    "soalan-0-pilihan-2": {
+      "text": "enam klip.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b43b624e3bf3210b1db7e9eb2b651d3d_speech_7ec16512.audio"
+    },
+    "soalan-0-cuba": {
+      "text": "Bilang dari kiri ke kanan, satu demi satu.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e22641d87788d36b3e1abe655fdaa036_speech_f0688089.audio"
+    },
+    "soalan-0-betul": {
+      "text": "Betul! Ada lima klip tanpa ruang atau tindih.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a82a7a1520ac8b87b671caf0f52a7eff_speech_6edbd01e.audio"
+    },
+    "soalan-1-stem": {
+      "text": "Yang mana lebih panjang? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4bbd6876428fdefc10d91ed2f2af140d_speech_1dc32762.audio"
+    },
+    "soalan-1-pilihan-0": {
+      "text": "Penyepit.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9417efa183a64627ade6dee8dd39635d_speech_5aede571.audio"
+    },
     "soalan-1-pilihan-1": {
       "text": "Sama panjang.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5c0ad2eadac89881c0d0a53f76781690_speech_9392f945.audio"
+    },
+    "soalan-1-pilihan-2": {
+      "text": "Pensel.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/518bea9dd7b10a8e9976d88ffff1cda6_speech_b5dea34a.audio"
+    },
+    "soalan-1-cuba": {
+      "text": "Bilang klip bagi setiap objek.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/66c05ee2b01d3d589433754aa3c6e791_speech_35abc7c3.audio"
+    },
+    "soalan-1-betul": {
+      "text": "Betul! Pensel ada enam klip. Penyepit ada empat klip.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d95a236d3a6967f507907c8c576d413a_speech_0dd726d7.audio"
+    },
+    "soalan-2-stem": {
+      "text": "Susunan klip mana tepat? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/90f0c8e98a0eb050347119ab49a8ace3_speech_06dfe2f9.audio"
     },
     "soalan-4-pilihan-2": {
       "text": "Sama panjang.",
