@@ -48,7 +48,7 @@ test("Ilustrasi pembuka dan penutup ialah babak berasingan; rajah jam kekal dija
  const panels=readFileSync("src/components/lesson/KenaliJamPanels.jsx","utf8");
  assert.match(panels,/data-jam-story-prop/);
  assert.match(panels,/ending\?\{quarters:3\}:\{hands:"both"\}/);
- assert.match(c.story.text,/Suku akan tunjuk/);
+ assert.match(c.story.text,/Suku (?:akan|nak) tunjuk/);
  assert.doesNotMatch(c.story.text,/mahu belajar/);
 });
 

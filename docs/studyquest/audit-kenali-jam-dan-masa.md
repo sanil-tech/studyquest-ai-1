@@ -11,3 +11,5 @@ Rujukan Matematik Tahun 1 SK, Jilid 2: [m.s. 33](https://fliphtml5.com/bbsbl/oam
 Audio Leda: 61 padanan daripada 59 fail WAV, dijana terlebih dahulu daripada skrip pelajaran sahaja. Semua fail disahkan boleh dimuat dan mempunyai kandungan PCM. Pratonton Studio mengesahkan main balik dan turutan visual pada Kad Ingat; penilaian bebas sebutan setiap fail belum dibuat.
 
 32 ujian sasaran lulus. Pratonton Studio diuji hingga Misi Berjaya dan penutup Bonus. Ujian ganjaran menggunakan data simulasi dan tidak menggantikan akaun Murid QA T1 pada versi live. Penerbitan belum dilakukan.
+
+Kemasan suara selepas audit: 20 klip (sapaan, arahan, pembetulan dan penutup) dijana semula dengan skrip mesra dan jeda semula jadi. Suara kekal Leda, pada kadar main 0.88. Jumlah 61 padanan tidak berubah.

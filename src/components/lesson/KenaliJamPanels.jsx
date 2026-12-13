@@ -1,6 +1,6 @@
 import React,{useCallback,useContext,useEffect,useId,useRef,useState} from "react";
 import {ArrowRight,RotateCcw} from "lucide-react";
-import {JAM_CARDS,JAM_DEMO_INTRO,JAM_EXPLORE,JAM_FACE_BEATS,JAM_MEMORY_WATCH,JAM_STORY_ART,JAM_TASKS} from "@/data/kssr/kenaliJamDraft.mjs";
+import {JAM_CARDS,JAM_DEMO_INTRO,JAM_EXPLORE,JAM_FACE_BEATS,JAM_MEMORY_WATCH,JAM_NARRATION_RATE,JAM_STORY_ART,JAM_TASKS} from "@/data/kssr/kenaliJamDraft.mjs";
 import {clockMovement,clockQuarterAt,clockSweepPath,clockTaskResult,CLOCK_NUMBERS} from "@/lib/kenaliJamClock.mjs";
 import {WangNarration,WangVoice} from "@/components/wang/WangNarration";
 import {WANG_BUTTON,WANG_PRIMARY} from "@/components/wang/wangButtons.mjs";
@@ -125,7 +125,7 @@ export function JamExplore({index,onBack,onNext,clips={}}){
  const focus=!hasNarration||status==="playing"||status==="blocked"?target:undefined;
  return <><h3 className="text-xl font-black text-emerald-950">{step.title}</h3>
   <JamClock {...step.view} hands={minuteDemo?undefined:step.view.hands} minuteStep={minuteDemo?minuteStep:undefined} quarters={played?step.view.quarters:0} focus={focus} animateCue={!hasNarration||status==="playing"} labels/>
-  {clips[slot]&&<WangNarration key={slot} slot={slot} clipUrl={clips[slot]} playbackRate={.9} onStatus={onStatus}/>}
+  {clips[slot]&&<WangNarration key={slot} slot={slot} clipUrl={clips[slot]} playbackRate={JAM_NARRATION_RATE} onStatus={onStatus}/>}
   <p aria-live={clips[slot]&&enabled?"off":"polite"}>{minuteDemo&&minuteStep?"Jarum minit bergerak dari satu tanda kecil ke tanda seterusnya. Itu satu minit.":faceBeat?.copy??(canAdvance?step.copy:JAM_DEMO_INTRO)}</p>
   {minuteDemo&&<button type="button" className={minuteStep?WANG_BUTTON:WANG_PRIMARY} data-suku-next={!minuteStep?cue:undefined} onClick={()=>setMinuteStep(n=>1-n)}>{minuteStep?"Kembali ke nombor 12":"Lihat jarum bergerak satu minit"}</button>}
   {isMovement&&<button type="button" className={played?WANG_BUTTON:WANG_PRIMARY} data-suku-next={!played?cue:undefined}
@@ -152,7 +152,7 @@ export function JamPractice({onNext,clips={}}){
   setIndex(x=>x+1);setQuarters(0);setResult(null);setAttempt(0);
  }
  return <><h3 className="text-xl font-black text-emerald-950">Cuba: Jam mainan Suku</h3>
-  {cueKey&&<WangNarration key={cueKey} slot={slot} clipUrl={clips[slot]} playbackRate={.9} onStatus={onStatus}/>}
+  {cueKey&&<WangNarration key={cueKey} slot={slot} clipUrl={clips[slot]} playbackRate={JAM_NARRATION_RATE} onStatus={onStatus}/>}
   <p className="text-sm font-bold">Cuba {index+1} daripada {JAM_TASKS.length}</p>
   <p className="font-semibold">{task.prompt}</p>
   <JamClock {...(task.hand?{hands:"both"}:{quarters})} focus={task.hand?(result==="right"?task.hand:undefined):"long"}
@@ -222,7 +222,7 @@ function JamMemoryCard({index,shown,revealed,onReveal,onNext,clips={}}){
  const readyToMove=approved||!introHasClip||replay>0;
  return <div data-jam-memory-layout className="mx-auto grid w-full max-w-sm min-w-0 grid-cols-1 justify-items-center gap-4">
   <h3 className="text-xl font-black text-emerald-950">Kad Ingat {index+1} daripada {JAM_CARDS.length}</h3>
-  {clips[slot]&&<WangNarration key={slot} slot={slot} clipUrl={clips[slot]} playbackRate={.9} onStatus={report}/>}
+  {clips[slot]&&<WangNarration key={slot} slot={slot} clipUrl={clips[slot]} playbackRate={JAM_NARRATION_RATE} onStatus={report}/>}
   <button type="button" data-jam-memory aria-pressed={shown} aria-disabled={!canReveal} data-suku-next={canReveal&&!revealed?cue:undefined}
    className={WANG_BUTTON+" w-full min-w-0 flex-col gap-3 rounded-2xl px-4 py-4 sm:px-5"} onClick={()=>{if(canReveal)onReveal();}}>
    {hasMovement?<JamRememberMovement key={index+":"+replay} quarters={c.view.quarters} run={readyToMove} onDone={didMove}/>:<JamClock {...c.view} alt="Dua jarum pada muka jam."/>}
