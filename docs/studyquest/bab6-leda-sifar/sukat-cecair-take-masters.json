@@ -326,5 +326,77 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ad79268d6bb68c35b8064393a3576e74_speech_92d48c49.audio",
     "model": "gemini_2_5_flash_tts",
     "voice": "Leda"
+  },
+  "soalan-5": {
+    "input": "A empat cawan, B enam cawan. Berapa cawan tambahan diperlukan oleh A supaya sama dengan B? Sentuh satu jawapan.\n\nsatu cawan.\n\ntiga cawan.\n\ndua cawan.",
+    "parts": [
+      {
+        "slot": "soalan-5-stem",
+        "text": "A empat cawan, B enam cawan. Berapa cawan tambahan diperlukan oleh A supaya sama dengan B? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-5-pilihan-0",
+        "text": "satu cawan."
+      },
+      {
+        "slot": "soalan-5-pilihan-1",
+        "text": "tiga cawan."
+      },
+      {
+        "slot": "soalan-5-pilihan-2",
+        "text": "dua cawan."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9c6434b3c4a214b45d46a8af0cc451f9_speech_ad4dfaeb.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "soalan-7": {
+    "input": "Bekas A ada dua cawan, B lima, C empat. Mana paling sedikit? Sentuh satu jawapan.\n\nA.\n\nB.\n\nC.",
+    "parts": [
+      {
+        "slot": "soalan-7-stem",
+        "text": "Bekas A ada dua cawan, B lima, C empat. Mana paling sedikit? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-7-pilihan-0",
+        "text": "A."
+      },
+      {
+        "slot": "soalan-7-pilihan-1",
+        "text": "B."
+      },
+      {
+        "slot": "soalan-7-pilihan-2",
+        "text": "C."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/02d49f3874761b8503d7db705e301bfd_speech_2317265e.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "soalan-8": {
+    "input": "Air masih ada selepas satu cawan dituang. Apa langkah seterusnya? Sentuh satu jawapan.\n\nBerhenti.\n\nBanding terus.\n\nTerus sukat.",
+    "parts": [
+      {
+        "slot": "soalan-8-stem",
+        "text": "Air masih ada selepas satu cawan dituang. Apa langkah seterusnya? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-8-pilihan-0",
+        "text": "Berhenti."
+      },
+      {
+        "slot": "soalan-8-pilihan-1",
+        "text": "Banding terus."
+      },
+      {
+        "slot": "soalan-8-pilihan-2",
+        "text": "Terus sukat."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f3ffc3cf3edc9ed3f2d2ab3092db21de_speech_27c457b5.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
   }
 }
