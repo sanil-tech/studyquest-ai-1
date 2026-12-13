@@ -312,25 +312,81 @@
       "text": "Sama berat.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/365ca8d8a001e42139cd521d2ad0f6cf_speech_8518b8c4.audio"
     },
+    "soalan-6-pilihan-2": {
+      "text": "Lebih ringan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f36e08c058c1267b2532539cd819dbfb_speech_1053183c.audio"
+    },
     "soalan-6-cuba": {
       "text": "Bandingkan paras dua piring.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5fb5de8540af8a43454376733bcbf6f0_speech_c3dcdfb6.audio"
+    },
+    "soalan-6-betul": {
+      "text": "Betul! Piring kotak biru naik.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2902d17088d1e84c730e243a18526898_speech_6f5553be.audio"
+    },
+    "soalan-7-stem": {
+      "text": "Sebelum menimbang, apa yang kamu periksa? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a2ffe5be35a034cb75da13e59539b3d6_speech_758ead7b.audio"
+    },
+    "soalan-7-pilihan-0": {
+      "text": "Piring kosong seimbang.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/57077fb90832cefe9c59d42b9664cfc0_speech_1b12b64b.audio"
+    },
+    "soalan-7-pilihan-1": {
+      "text": "Piring kiri lebih tinggi.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7bf057e205185752f52637d5364b029a_speech_371596fb.audio"
+    },
+    "soalan-7-pilihan-2": {
+      "text": "Piring kanan lebih tinggi.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ca7a8528f67dd97c796cf2e348a74e1c_speech_974625e0.audio"
     },
     "soalan-7-cuba": {
       "text": "Bandingkan paras dua piring.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5fb5de8540af8a43454376733bcbf6f0_speech_c3dcdfb6.audio"
     },
+    "soalan-7-betul": {
+      "text": "Betul! Penimbang perlu bermula daripada keadaan seimbang.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8bb4235c3eeb747235ff7a8dc7ca2e0d_speech_e57c66dd.audio"
+    },
+    "soalan-8-stem": {
+      "text": "Dua objek berlainan saiz pada piring sama tinggi. Apakah yang sama? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d9dba52c45263307bb413dae0ac93729_speech_fb85fca4.audio"
+    },
     "soalan-8-pilihan-0": {
       "text": "Warna.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/63de04527182d74f27018662fa4b09a1_speech_2c8d49a7.audio"
+    },
+    "soalan-8-pilihan-1": {
+      "text": "Jisim.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/bbfb9f9cbf847ac57ae18c8a9928476a_speech_33c159ad.audio"
+    },
+    "soalan-8-pilihan-2": {
+      "text": "Saiz.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/052dd8b2d68816154c9d3008b7dc10b8_speech_1f414049.audio"
     },
     "soalan-8-cuba": {
       "text": "Bandingkan paras dua piring.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5fb5de8540af8a43454376733bcbf6f0_speech_c3dcdfb6.audio"
     },
+    "soalan-8-betul": {
+      "text": "Betul! Penimbang menunjukkan jisimnya sama.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5805041374afbe2f61b17d9d9bb1097d_speech_1755eee4.audio"
+    },
+    "soalan-9-stem": {
+      "text": "Piring buku turun apabila ditimbang dengan patung. Yang lebih ringan ialah? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/513b0221ecc76d56a0765055cf0994a1_speech_f7359f76.audio"
+    },
+    "soalan-9-pilihan-0": {
+      "text": "Buku.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/91efdd52e9c58cb71019e11a0c2074a0_speech_c406dc31.audio"
+    },
     "soalan-9-pilihan-1": {
       "text": "Sama berat.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/365ca8d8a001e42139cd521d2ad0f6cf_speech_8518b8c4.audio"
+    },
+    "soalan-9-pilihan-2": {
+      "text": "Patung.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/da5973179505e460c6454daf88780577_speech_d2605c1c.audio"
     },
     "soalan-9-cuba": {
       "text": "Bandingkan paras dua piring.",
