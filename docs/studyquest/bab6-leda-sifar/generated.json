@@ -1624,5 +1624,53 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/31c3c562e3439467d15d6afe58310649_speech_f6970a54.audio",
     "voice": "Leda",
     "model": "gemini_2_5_flash_tts"
+  },
+  "Kiub apa digunakan untuk banding jisim? Sentuh kad untuk semak.": {
+    "text": "Kiub apa digunakan untuk banding jisim? Sentuh kad untuk semak.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5c9d126047a7ec00711c11043deb9107_speech_1b5b4e71.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Kiub yang sama jisim. Tekan Kad seterusnya.": {
+    "text": "Kiub yang sama jisim. Tekan Kad seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/88507ad16e911f21b9b20c056f0238c7_speech_0d1f04c9.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Dua objek seimbang dengan tiga dan lima kiub. Yang mana lebih ringan? Sentuh kad untuk semak.": {
+    "text": "Dua objek seimbang dengan tiga dan lima kiub. Yang mana lebih ringan? Sentuh kad untuk semak.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/84d717d4abb389840211b677ce76c19b_speech_295fea09.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Objek yang seimbang dengan tiga kiub, jika setiap kiub sama jisim. Tekan Kad seterusnya.": {
+    "text": "Objek yang seimbang dengan tiga kiub, jika setiap kiub sama jisim. Tekan Kad seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a2c0902a6df1621589ba002967292887_speech_0945ddbf.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Mengapa kedua-dua objek mesti ditimbang dengan pemberat yang sama jisim? Sentuh kad untuk semak.": {
+    "text": "Mengapa kedua-dua objek mesti ditimbang dengan pemberat yang sama jisim? Sentuh kad untuk semak.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/eee451ee065365fa2de0c3f889bc942d_speech_f7aaa90b.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Supaya kita boleh banding bilangan pemberat dengan adil. Tekan Pergi ke Pengukuhan.": {
+    "text": "Supaya kita boleh banding bilangan pemberat dengan adil. Tekan Pergi ke Pengukuhan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f66ded0d5cf1d06b29263bb2c392e63d_speech_92a26033.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Berapa kiub menyeimbangkan beg biru? Sentuh satu jawapan.": {
+    "text": "Berapa kiub menyeimbangkan beg biru? Sentuh satu jawapan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/50874f2fb9ce25942017d168718a0598_speech_b378e8a4.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "empat kiub.": {
+    "text": "empat kiub.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2c8f2536a4d9b547c2a311d4c592b4d8_speech_3a6af88c.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
   }
 }
