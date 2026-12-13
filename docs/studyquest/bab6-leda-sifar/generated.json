@@ -556,5 +556,53 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c8436f7f568c47cf2c10d3a3baaf93e3_speech_700d050f.audio",
     "model": "gemini_2_5_flash_tts",
     "voice": "Leda"
+  },
+  "Hai, apa khabar? Dah sedia untuk mulakan pengembaraan hari ini? Aina dan Adam membawa dua reben ke pondok. Kita perlukan reben yang lebih panjang untuk papan tanda. Mari pilih reben yang sesuai. Tekan Mulakan Pengembaraan.": {
+    "text": "Hai, apa khabar? Dah sedia untuk mulakan pengembaraan hari ini? Aina dan Adam membawa dua reben ke pondok. Kita perlukan reben yang lebih panjang untuk papan tanda. Mari pilih reben yang sesuai. Tekan Mulakan Pengembaraan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/587093c6283a01e97cb50d0d7cccb516_speech_420d0d9f.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Syabas! Papan tanda sudah berhias dengan reben biru. Terima kasih kerana membantu Suku!": {
+    "text": "Syabas! Papan tanda sudah berhias dengan reben biru. Terima kasih kerana membantu Suku!",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2702c83430c5b05bc18c88440442a2df_speech_87e61a78.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Lihat dua reben. Suku rapatkan hujung kiri pada garisan yang sama. Tekan Lihat contoh seterusnya.": {
+    "text": "Lihat dua reben. Suku rapatkan hujung kiri pada garisan yang sama. Tekan Lihat contoh seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1e467c6f0fe54d9c002d345630e25621_speech_1a313ba8.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Lihat hujung kanan. Reben biru lebih panjang. Reben kuning lebih pendek. Tekan Lihat contoh seterusnya.": {
+    "text": "Lihat hujung kanan. Reben biru lebih panjang. Reben kuning lebih pendek. Tekan Lihat contoh seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c6bf78e287d1f4818eb418661b51df53_speech_5b48aad4.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Tapak dua pokok di atas tanah yang sama. Pokok kelapa lebih tinggi. Pokok pisang lebih rendah. Tekan Lihat contoh seterusnya.": {
+    "text": "Tapak dua pokok di atas tanah yang sama. Pokok kelapa lebih tinggi. Pokok pisang lebih rendah. Tekan Lihat contoh seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5852c67e0d13ae96476d96185ec79ac1_speech_abe123ef.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Lihat dari pondok. Bakul A lebih dekat. Bakul B lebih jauh. Tekan Pergi ke Cuba.": {
+    "text": "Lihat dari pondok. Bakul A lebih dekat. Bakul B lebih jauh. Tekan Pergi ke Cuba.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/eaa47dc719078046024adbc7d47489b3_speech_93ac6f32.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Sentuh hujung kiri reben biru.": {
+    "text": "Sentuh hujung kiri reben biru.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b3e05b0afdf60743168c9b1925e72651_speech_56407b37.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Cari hujung kiri reben biru.": {
+    "text": "Cari hujung kiri reben biru.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/145393e587cdb49de2a6d591b86fe499_speech_5831f962.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
   }
 }
