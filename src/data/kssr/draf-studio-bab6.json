@@ -841,15 +841,57 @@
     "ingat": [
       {
         "front": "Di mana letak klip pertama?",
-        "back": "Tepat pada pangkal objek."
+        "back": "Tepat pada pangkal objek.",
+        "visual": {
+          "kind": "length",
+          "caption": "Suku letak klip pertama tepat di hujung kiri. Semua klip sama saiz. Susun rapat dan jangan tindih.",
+          "mode": "units",
+          "rows": [
+            {
+              "label": "Jalur kuning",
+              "amount": 4
+            }
+          ],
+          "unit": "klip",
+          "focus": "mula",
+          "step": 1
+        }
       },
       {
         "front": "Bagaimana susun klip?",
-        "back": "Rapat tanpa ruang dan tanpa tindih."
+        "back": "Rapat tanpa ruang dan tanpa tindih.",
+        "visual": {
+          "kind": "choices",
+          "description": "tiga gambar pilihan susunan",
+          "mode": "choices",
+          "variants": [
+            "rapat",
+            "ruang",
+            "tindih"
+          ]
+        }
       },
       {
         "front": "Bolehkah guna klip berlainan saiz untuk membanding?",
-        "back": "Tidak. Guna klip yang sama saiz."
+        "back": "Tidak. Guna klip yang sama saiz.",
+        "visual": {
+          "kind": "length",
+          "description": "dua saiz klip",
+          "mode": "different-units",
+          "unit": "klip",
+          "rows": [
+            {
+              "label": "Klip kecil",
+              "amount": 5,
+              "unitSize": 14
+            },
+            {
+              "label": "Klip besar",
+              "amount": 4,
+              "unitSize": 25
+            }
+          ]
+        }
       },
       {
         "front": "Mengapa meja yang sama boleh dapat bilangan jengkal berbeza?",
@@ -1355,15 +1397,45 @@
     "ingat": [
       {
         "front": "Piring lebih rendah membawa objek yang bagaimana?",
-        "back": "Objek yang lebih berat."
+        "back": "Objek yang lebih berat.",
+        "visual": {
+          "kind": "balance",
+          "caption": "Piring betik turun. Betik lebih berat. Piring mangga naik. Mangga lebih ringan.",
+          "mode": "two-pans",
+          "left": "Betik",
+          "right": "Mangga",
+          "tilt": -1,
+          "showObjects": true,
+          "step": 3
+        }
       },
       {
         "front": "Piring lebih tinggi membawa objek yang bagaimana?",
-        "back": "Objek yang lebih ringan."
+        "back": "Objek yang lebih ringan.",
+        "visual": {
+          "kind": "balance",
+          "caption": "Piring betik turun. Betik lebih berat. Piring mangga naik. Mangga lebih ringan.",
+          "mode": "two-pans",
+          "left": "Betik",
+          "right": "Mangga",
+          "tilt": -1,
+          "showObjects": true,
+          "step": 3
+        }
       },
       {
         "front": "Apakah maksud dua piring sama tinggi?",
-        "back": "Objek pada kedua-dua piring sama berat."
+        "back": "Objek pada kedua-dua piring sama berat.",
+        "visual": {
+          "kind": "balance",
+          "caption": "Dua beg berada di atas piring. Kedua-dua piring sama tinggi. Dua beg itu sama berat.",
+          "mode": "two-pans",
+          "left": "Beg merah",
+          "right": "Beg biru",
+          "tilt": 0,
+          "showObjects": true,
+          "step": 4
+        }
       },
       {
         "front": "Kotak besar mesti lebih berat?",
@@ -1846,15 +1918,59 @@
     "ingat": [
       {
         "front": "Bilakah kamu berhenti menambah kiub?",
-        "back": "Apabila kedua-dua piring sama tinggi."
+        "back": "Apabila kedua-dua piring sama tinggi.",
+        "visual": {
+          "kind": "balance",
+          "caption": "Lima kiub menjadikan piring seimbang dengan kantung merah. Berhenti menambah kiub.",
+          "mode": "units",
+          "object": "Kantung merah",
+          "unit": "kiub",
+          "total": 5,
+          "placed": 5,
+          "step": 2
+        }
       },
       {
         "front": "Kiub apa digunakan untuk banding jisim?",
-        "back": "Kiub yang sama jisim."
+        "back": "Kiub yang sama jisim.",
+        "visual": {
+          "kind": "balance",
+          "caption": "Kantung merah lima kiub. Kantung hijau tiga kiub. Kiub yang digunakan semuanya sama jisim.",
+          "mode": "record",
+          "rows": [
+            {
+              "label": "Kantung merah",
+              "amount": 5
+            },
+            {
+              "label": "Kantung hijau",
+              "amount": 3
+            }
+          ],
+          "unit": "kiub",
+          "step": 3
+        }
       },
       {
         "front": "Dua objek seimbang dengan 3 dan 5 kiub. Yang mana lebih ringan?",
-        "back": "Objek yang seimbang dengan 3 kiub, jika setiap kiub sama jisim."
+        "back": "Objek yang seimbang dengan 3 kiub, jika setiap kiub sama jisim.",
+        "visual": {
+          "kind": "balance",
+          "caption": "Kantung merah lima kiub. Kantung hijau tiga kiub. Kiub yang digunakan semuanya sama jisim.",
+          "mode": "record",
+          "rows": [
+            {
+              "label": "Kantung merah",
+              "amount": 5
+            },
+            {
+              "label": "Kantung hijau",
+              "amount": 3
+            }
+          ],
+          "unit": "kiub",
+          "step": 3
+        }
       },
       {
         "front": "Mengapa kedua-dua objek mesti ditimbang dengan pemberat yang sama jisim?",
@@ -3082,15 +3198,50 @@
     "ingat": [
       {
         "front": "Bagaimana guna cawan untuk menyukat?",
-        "back": "Isi sampai tanda yang sama setiap kali. Tuang dan kira satu demi satu."
+        "back": "Isi sampai tanda yang sama setiap kali. Tuang dan kira satu demi satu.",
+        "visual": {
+          "kind": "volume",
+          "caption": "Suku gunakan satu cawan untuk kedua-dua bekas. Isi cawan sampai tanda yang sama.",
+          "mode": "pour",
+          "source": "Bekas A",
+          "total": 4,
+          "placed": 0,
+          "step": 1
+        }
       },
       {
         "front": "Mengapa guna cawan yang sama?",
-        "back": "Supaya setiap cawan mewakili kuantiti air yang sama."
+        "back": "Supaya setiap cawan mewakili kuantiti air yang sama.",
+        "visual": {
+          "kind": "volume",
+          "caption": "Suku gunakan satu cawan untuk kedua-dua bekas. Isi cawan sampai tanda yang sama.",
+          "mode": "pour",
+          "source": "Bekas A",
+          "total": 4,
+          "placed": 0,
+          "step": 1
+        }
       },
       {
         "front": "Dua jag mempunyai 4 cawan dan 6 cawan. Yang mana lebih banyak?",
-        "back": "Jag dengan 6 cawan, apabila cawan sama saiz dan diisi sama paras."
+        "back": "Jag dengan 6 cawan, apabila cawan sama saiz dan diisi sama paras.",
+        "visual": {
+          "kind": "volume",
+          "caption": "Bekas B mengisi enam cawan. Enam lebih daripada empat. Bekas B lebih banyak air.",
+          "mode": "record",
+          "rows": [
+            {
+              "label": "Bekas A",
+              "amount": 4
+            },
+            {
+              "label": "Bekas B",
+              "amount": 6
+            }
+          ],
+          "unit": "cawan",
+          "step": 3
+        }
       },
       {
         "front": "Selepas menyukat, apa yang kita catat?",
@@ -3692,15 +3843,82 @@
     "ingat": [
       {
         "front": "Bagaimana guna klip untuk mengukur tali?",
-        "back": "Susun dari pangkal hingga hujung tanpa ruang atau tindih."
+        "back": "Susun dari pangkal hingga hujung tanpa ruang atau tindih.",
+        "visual": {
+          "kind": "length",
+          "caption": "Tengok jarak dua tiang dahulu. Ukur dengan klip. Cari tali yang sama panjang dengan jarak itu.",
+          "mode": "match",
+          "rows": [
+            {
+              "label": "Jarak dua tiang",
+              "amount": 6
+            },
+            {
+              "label": "Tali A",
+              "amount": 5
+            },
+            {
+              "label": "Tali B",
+              "amount": 6
+            },
+            {
+              "label": "Tali C",
+              "amount": 7
+            }
+          ],
+          "unit": "klip",
+          "step": 1
+        }
       },
       {
         "front": "Bagaimana guna kiub untuk menimbang beg?",
-        "back": "Tambah kiub yang sama jisim sehingga piring seimbang."
+        "back": "Tambah kiub yang sama jisim sehingga piring seimbang.",
+        "visual": {
+          "kind": "balance",
+          "caption": "Timbang beg dengan kiub yang sama jisim. Empat kurang daripada enam. Beg A lebih ringan.",
+          "mode": "record",
+          "rows": [
+            {
+              "label": "Beg A",
+              "amount": 4
+            },
+            {
+              "label": "Beg B",
+              "amount": 6
+            }
+          ],
+          "unit": "kiub",
+          "step": 2
+        }
       },
       {
         "front": "Bagaimana guna cawan untuk menyukat air?",
-        "back": "Isi sampai tanda yang sama, tuang dan kira setiap cawan."
+        "back": "Isi sampai tanda yang sama, tuang dan kira setiap cawan.",
+        "visual": {
+          "kind": "volume",
+          "caption": "Pokok perlukan tiga cawan. Lihat rekod. Jag C mengandungi tepat tiga cawan.",
+          "mode": "match",
+          "rows": [
+            {
+              "label": "Perlu",
+              "amount": 3
+            },
+            {
+              "label": "Jag A",
+              "amount": 2
+            },
+            {
+              "label": "Jag B",
+              "amount": 4
+            },
+            {
+              "label": "Jag C",
+              "amount": 3
+            }
+          ],
+          "unit": "cawan",
+          "step": 3
+        }
       },
       {
         "front": "Enam cawan. Ambil dua. Berapa tinggal?",

@@ -13,6 +13,8 @@ for(const [i,d] of drafts.entries()){
   const c=config[i],j=c.story.sukuJourney;
   assert.equal(d.teroka.length,4);
   assert.equal(d.ingat.length,4);
+  assert.ok(d.ingat.every(c=>validModes.has(c.visual?.mode)));
+  assert.ok(d.teroka.every(c=>validModes.has(c.visual?.mode)));
   assert.equal(j.releaseReady,false);
   assert.equal(Object.keys(j.clips).length,0);
   assert.equal(c.questions.filter(x=>x.round==="core").length,5);
