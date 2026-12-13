@@ -1827,7 +1827,8 @@
               "Tambah satu kiub",
               "Sudah seimbang"
             ],
-            "focus": "kedua-dua piring"
+            "focus": "kedua-dua piring",
+            "hint": "Kedua-dua piring sama tinggi. Pilih Sudah seimbang."
           }
         ],
         "items": [
@@ -2206,7 +2207,7 @@
           "3 kiub"
         ],
         "answer": "3 kiub",
-        "hint": "Gunakan kiub yang sama jisim dan lihat bila piring seimbang.",
+        "hint": "Tujuh kiub dan empat kiub. Kira bilangan kiub yang lebih.",
         "why": "Tujuh tolak empat ialah tiga.",
         "visual": {
           "kind": "balance",
@@ -2233,7 +2234,7 @@
           "C, 7 kiub"
         ],
         "answer": "B, 6 kiub",
-        "hint": "Gunakan kiub yang sama jisim dan lihat bila piring seimbang.",
+        "hint": "Cari paket yang seimbang dengan enam kiub.",
         "why": "Paket B tepat seimbang dengan enam kiub.",
         "visual": {
           "kind": "balance",
@@ -2242,7 +2243,7 @@
           "rows": [
             {
               "label": "A",
-              "amount": 4
+              "amount": 5
             },
             {
               "label": "B",
@@ -2250,7 +2251,7 @@
             },
             {
               "label": "C",
-              "amount": 5
+              "amount": 7
             }
           ],
           "unit": "kiub"
