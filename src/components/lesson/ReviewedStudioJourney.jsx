@@ -114,16 +114,16 @@ export default function ReviewedStudioJourney({lesson,onFinish,onMap,preview}){
     {oralChecked?<><div role="status" className="space-y-1 rounded-xl bg-emerald-50 p-3 text-emerald-950" data-oral-answer>
       <p className="text-sm font-bold">Contoh jawapan</p><p>{oral.response}</p><p>{oral.clue}</p>
      </div>
-    <section className="mx-auto w-full max-w-md space-y-3 rounded-xl border border-emerald-200 bg-white p-3 sm:p-4" aria-labelledby="kenali-rutin-title" data-routine-reflection>
+    {(routineIntroReady||!voice)&&<section className="mx-auto w-full max-w-md space-y-3 rounded-xl border border-emerald-200 bg-white p-3 sm:p-4" aria-labelledby="kenali-rutin-title" data-routine-reflection>
       <h4 id="kenali-rutin-title" className="text-lg font-extrabold text-emerald-950">Giliran kamu</h4>
       <p className="text-sm">{media.routineIntro||KW_ROUTINE_INTRO}</p>
-      <div className="grid grid-cols-2 gap-2" role="group" aria-label="Pilih waktu untuk bercerita" data-suku-choice-group={clip==="rutin-arahan"?cue:undefined}>
+      <div className="grid grid-cols-2 gap-2" role="group" aria-label="Pilih waktu untuk bercerita" data-suku-actions={clip==="rutin-arahan"?cue:undefined}>
        {TIME_PERIODS.map(p=><button key={p.id} type="button" className={WANG_BUTTON+" w-full min-w-0 justify-center"} aria-pressed={routine.id===p.id}
           onClick={()=>setRoutine(s=>({id:p.id,pick:s.pick+1}))}>{p.title}</button>)}
       </div>
       {routineQuestion&&<p role="status" className="rounded-lg bg-emerald-50 px-3 py-2 text-base font-semibold text-emerald-950" data-routine-question>{routineQuestion}</p>}
       <p className="text-sm text-emerald-900">Jawapan kamu boleh berbeza daripada jawapan kawan.</p>
-    </section>
+    </section>}
     <button type="button" className={WANG_PRIMARY} data-suku-next={routineSlot?cue:undefined} onClick={go}>Pergi ke Pengukuhan</button></>:
     <button type="button" className={WANG_PRIMARY} data-suku-next={cue} onClick={()=>setOralChecked(true)}>Semak jawapan</button>}
     <button type="button" className={WANG_BUTTON} onClick={()=>setOralOpen(false)}>Kembali ke Kad Ingat</button></>:
