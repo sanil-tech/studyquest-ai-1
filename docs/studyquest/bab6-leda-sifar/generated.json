@@ -1720,5 +1720,53 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/11dbacfb3ccbe8ef0afe1af162358bae_speech_6dfb1aee.audio",
     "voice": "Leda",
     "model": "gemini_2_5_flash_tts"
+  },
+  "Betul! Kantung B menggunakan tiga kiub, kurang daripada enam.": {
+    "text": "Betul! Kantung B menggunakan tiga kiub, kurang daripada enam.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/60a18daf2a012e4f262372672a6704bb_speech_d4591887.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Bilakah kamu berhenti menambah kiub? Sentuh satu jawapan.": {
+    "text": "Bilakah kamu berhenti menambah kiub? Sentuh satu jawapan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2137a95dbfd77f94b78b166cda6b3755_speech_16061ba2.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Gunakan kiub yang sama jisim dan lihat bila piring seimbang.": {
+    "text": "Gunakan kiub yang sama jisim dan lihat bila piring seimbang.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8367b5ada5f53fa4695d77705f7254a7_speech_3bc4c3d8.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Betul! Dalam Gambar B, kedua-dua piring sama tinggi.": {
+    "text": "Betul! Dalam Gambar B, kedua-dua piring sama tinggi.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/057adabd67a7c2f0022914fcb47a1b09_speech_97df9b6a.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Pemberat mana sesuai? Sentuh satu jawapan.": {
+    "text": "Pemberat mana sesuai? Sentuh satu jawapan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9fc5181c55aefb3d5b81f927cc8e2bff_speech_74677703.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Kiub sama jisim.": {
+    "text": "Kiub sama jisim.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0efe173cedfdfc4265d1c9f33f273a3c_speech_ae5bffae.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Kiub berlainan jisim.": {
+    "text": "Kiub berlainan jisim.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/cf7a3d9e4038143cf6b555f934145536_speech_a9edfc72.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "Botol berlainan jisim.": {
+    "text": "Botol berlainan jisim.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f210890b68faa4a7f3c67a1946b3b864_speech_13ddbb81.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
   }
 }
