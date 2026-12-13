@@ -1192,5 +1192,17 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4146ef164e9873a12f7d3d59ccafeff4_speech_4c99e83c.audio",
     "model": "gemini_2_5_flash_tts",
     "voice": "Leda"
+  },
+  "Objek pada kedua-dua piring sama berat. Tekan Kad seterusnya.": {
+    "text": "Objek pada kedua-dua piring sama berat. Tekan Kad seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c5ba6ed510725a3b513f71c7ca864ad6_speech_a736c888.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Dua kotak sama saiz. Mesti sama berat? Sentuh gambar untuk semak.": {
+    "text": "Dua kotak sama saiz. Mesti sama berat? Sentuh gambar untuk semak.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a828f2a8e2c35b0f2581057b7415e6d5_speech_77e58de1.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
   }
 }
