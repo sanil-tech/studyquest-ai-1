@@ -652,5 +652,53 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d1e0b01151ee0b059df47b3173e5b3ad_speech_835a0e80.audio",
     "model": "gemini_2_5_flash_tts",
     "voice": "Leda"
+  },
+  "Reben kuning lebih pendek. Tekan Cuba seterusnya.": {
+    "text": "Reben kuning lebih pendek. Tekan Cuba seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6bed8ca0def3ab2e966619ae31bf2d7c_speech_244884c7.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Bakul A.": {
+    "text": "Bakul A.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5e8f8bf3cbddceafd83815f0c95b365e_speech_f886c619.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Bakul B.": {
+    "text": "Bakul B.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/cfb21062741f87d48ea17e445aa37262_speech_239ec571.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Mula lihat dari pondok.": {
+    "text": "Mula lihat dari pondok.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/aac72f8ea1db5c56629f25c87374ce2f_speech_50022a62.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Bakul A lebih jauh dari pondok. Tekan Pergi ke Ingat.": {
+    "text": "Bakul A lebih jauh dari pondok. Tekan Pergi ke Ingat.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6e82312d79bb1b780d9ed1603033c989_speech_8e8c088f.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Sebelum banding panjang, apa perlu dibuat? Sentuh kad untuk semak.": {
+    "text": "Sebelum banding panjang, apa perlu dibuat? Sentuh kad untuk semak.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/25230effc0feac791589cc8e1a38362b_speech_07ddeceb.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Lihat dari pondok. Sentuh bakul yang lebih jauh.": {
+    "text": "Lihat dari pondok. Sentuh bakul yang lebih jauh.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/23b12fb9d378c39649a70d1727c45945_speech_dd7bcee0.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Letak hujung kiri pada garisan mula yang sama. Tekan Kad seterusnya.": {
+    "text": "Letak hujung kiri pada garisan mula yang sama. Tekan Kad seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f196cdacef694ba65d2b64fa034355e0_speech_2e0abaf2.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
   }
 }
