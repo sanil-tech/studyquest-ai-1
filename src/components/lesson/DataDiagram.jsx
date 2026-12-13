@@ -5,10 +5,10 @@ const icons={"mangga":"🥭","pisang":"🍌","epal":"🍎","bola":"⚽","gasing"
 const base=x=>String(x).toLowerCase().replace(/^[a-z]:\s*/i,"").replace(/ [a-z0-9]$/i,"");
 export const dataIcon=x=>icons[base(x)]||"";
 function Pupil(){return <svg aria-hidden="true" viewBox="0 0 24 24" className="inline-block size-5 text-sky-800 sm:size-6"><circle cx="12" cy="6.5" r="4" fill="currentColor"/><path d="M4 22v-3a8 8 0 0 1 16 0v3z" fill="currentColor"/></svg>;}
-function Objects({items,onPick,selected=[]}){
+function Objects({items,onPick,selected=[],talking}){
  return <ul className="flex flex-wrap justify-center gap-2" aria-label="Gambar dalam rajah">{items.map((item,i)=>{const icon=dataIcon(item);
  const render=<><span className="block text-2xl" aria-hidden="true">{icon||"●"}</span><span className="block text-xs font-semibold">{onPick?base(item):item}</span></>;
- return <li key={item+"-"+i}>{onPick?<button type="button" aria-label={item} aria-pressed={selected.includes(item)} disabled={selected.includes(item)} className={touch+" disabled:bg-emerald-100"} onClick={()=>onPick(item)}>{render}{selected.includes(item)&&<span aria-hidden="true"> ✓</span>}</button>:<span className="block rounded-lg border border-sky-100 bg-white p-2">{render}</span>}</li>;})}</ul>;
+ return <li key={item+"-"+i}>{onPick?<button type="button" aria-label={item} data-suku-option-speaking={talking===item?"true":undefined} aria-pressed={selected.includes(item)} disabled={selected.includes(item)} className={touch+" disabled:bg-emerald-100"} onClick={()=>onPick(item)}>{render}{selected.includes(item)&&<span aria-hidden="true"> ✓</span>}</button>:<span className="block rounded-lg border border-sky-100 bg-white p-2">{render}</span>}</li>;})}</ul>;
 }
 function Tally({n}){
  const groups=Math.ceil(n/5),w=Math.max(60,groups*60);
@@ -25,7 +25,7 @@ function Table({spec,override}){
  <thead><tr>{["Kumpulan","Gundal","Bilangan"].map(x=><th key={x} scope="col" className="border border-sky-100 px-1 py-2 text-center">{x}</th>)}</tr></thead>
  <tbody>{Object.entries(override||spec.groups).map(([label,n])=><tr key={label}><th scope="row" className="break-words border border-sky-100 p-2">{label}</th><td className="border border-sky-100 p-1"><Tally n={n}/></td><td className="border border-sky-100 p-1 text-center font-bold">{spec.revealCounts?String(n):<span aria-label="Belum diisi">—</span>}</td></tr>)}</tbody></table></div>;
 }
-function Pictograph({spec,onPick,task,selected=[],done}){
+function Pictograph({spec,onPick,task,selected=[],done,talking}){
  const assemble=spec.kind==="assemble-pictograph", unitControls=Boolean(onPick&&task&&!assemble);
  const same=(item,label)=>base(item)===label.toLowerCase();
  return <div className="space-y-2">
@@ -37,11 +37,11 @@ function Pictograph({spec,onPick,task,selected=[],done}){
  const units=assemble?(task?.items||Array.from({length:spec.total},(_,j)=>"petak "+(j+1))):Array.from({length:n},(_,i)=>task?.items.filter(x=>!task.items.includes(label)&&same(x,label))[i]||"");
  const row=<><span className="w-20 shrink-0 break-words text-left text-sm font-bold sm:w-28">{label}</span><span className="flex min-h-9 flex-wrap items-center gap-1" aria-label={n===0&&!assemble?"Tiada gambar":undefined}>
  {units.map((id,i)=>{const fill=!assemble||selected.includes(id)||done&&task?.tapOrder.includes(id),active=onPick&&!rowControl&&id;
- return active?<button key={i} type="button" aria-label={id} aria-pressed={selected.includes(id)} disabled={selected.includes(id)} onClick={()=>onPick(id)} className={touch+" !p-1 disabled:bg-emerald-100"}>{fill?<Pupil/>:<span aria-hidden="true">□</span>}</button>:
+ return active?<button key={i} type="button" aria-label={id} data-suku-option-speaking={talking===id?"true":undefined} aria-pressed={selected.includes(id)} disabled={selected.includes(id)} onClick={()=>onPick(id)} className={touch+" !p-1 disabled:bg-emerald-100"}>{fill?<Pupil/>:<span aria-hidden="true">□</span>}</button>:
  <span key={i} role="img" aria-label={fill?"Gambar murid":"Petak kosong"} className={selected.includes(id)?"rounded-md bg-emerald-100":undefined}>{fill?<Pupil/>:<span aria-hidden="true">□</span>}</span>;
  })}{n===0&&!assemble&&<span className="text-slate-500">—</span>}</span></>;
  const cls="flex min-h-11 w-full items-center gap-1 rounded-lg border bg-white p-1 sm:gap-3 sm:p-2";
- return rowControl?<button key={label} type="button" className={cls+" "+touch} aria-pressed={selected.includes(label)} disabled={selected.includes(label)} onClick={()=>onPick(label)}>{row}</button>:<div key={label} className={cls}>{row}</div>;
+ return rowControl?<button key={label} type="button" className={cls+" "+touch} data-suku-option-speaking={talking===label?"true":undefined} aria-pressed={selected.includes(label)} disabled={selected.includes(label)} onClick={()=>onPick(label)}>{row}</button>:<div key={label} className={cls}>{row}</div>;
  })}
  </div></div>;
 }
@@ -50,24 +50,24 @@ function Pair({spec}){
  return <div className="grid grid-cols-[minmax(0,1fr)_2rem_minmax(0,1fr)] gap-1 text-sm"><b>{left.label}</b><span/><b>{right.label}</b>
  {Array.from({length:n},(_,i)=><React.Fragment key={i}><span aria-label={i<left.count?left.label:"Tiada gambar"}>{i<left.count?<span aria-hidden="true">{dataIcon(left.label)||"●"}</span>:"—"}</span><span aria-label={i<left.count&&i<right.count?"Ada pasangan":"Tiada pasangan"}>{i<left.count&&i<right.count?"↔":"—"}</span><span aria-label={i<right.count?right.label:"Tiada gambar"}>{i<right.count?<span aria-hidden="true">{dataIcon(right.label)||"●"}</span>:"—"}</span></React.Fragment>)}</div>;
 }
-export default function DataDiagram({spec,task,onPick,selected=[],done=false}){
+export default function DataDiagram({spec,task,onPick,selected=[],done=false,talking,groupCue}){
  if(!spec)return null;
  const progressive=task&&spec.kind==="tally-table"&&task.tapOrder.length>1;
  let body;
  if(spec.kind==="objects")body=<Objects items={spec.objects}/>;
  else if(spec.kind==="sort"){
   const remaining=(task?task.items:spec.objects).filter(x=>!selected.includes(x));
-  body=<><Objects items={remaining} onPick={onPick}/><div className="flex flex-wrap justify-center gap-2">{spec.categories.map(k=>{
+  body=<><Objects items={remaining} onPick={onPick} talking={talking}/><div className="flex flex-wrap justify-center gap-2">{spec.categories.map(k=>{
    const inside=selected.filter(x=>base(x)===k.toLowerCase());
    return <div key={k} className="rounded-lg bg-amber-100 p-2 font-bold"><p><span aria-hidden="true">🧺 {dataIcon(k)} </span>{k}</p>{inside.length>0&&<Objects items={inside.map(base)}/>}</div>;
   })}</div></>;
  }
  else if(spec.kind==="tally")body=<Table spec={{title:spec.category,groups:{[spec.category]:spec.total},revealCounts:false}}/>;
- else if(spec.kind==="tally-table")body=<>{progressive&&<Objects items={task.items} onPick={onPick} selected={selected}/>}<Table spec={spec} override={progressive?{[Object.keys(spec.groups)[0]]:selected.length}:null}/></>;
- else if(spec.kind==="pictograph"||spec.kind==="assemble-pictograph")body=<Pictograph {...{spec,onPick,task,selected,done}}/>;
+ else if(spec.kind==="tally-table")body=<>{progressive&&<Objects items={task.items} onPick={onPick} selected={selected} talking={talking}/>}<Table spec={spec} override={progressive?{[Object.keys(spec.groups)[0]]:selected.length}:null}/></>;
+ else if(spec.kind==="pictograph"||spec.kind==="assemble-pictograph")body=<Pictograph {...{spec,onPick,task,selected,done,talking}}/>;
  else if(spec.kind==="one-to-one")body=<Pair spec={spec}/>;
  if(!body)return null;
- return <div className={panel}>{body}</div>;
+ return <div className={panel} data-suku-actions={onPick?groupCue:undefined}>{body}</div>;
 }
 const stories={
  "bab8-kumpul-data":{name:"Pondok Kebun",title:"Buah di pondok",groups:{Mangga:6,Pisang:2},loose:["mangga","pisang","mangga","mangga","pisang","mangga","mangga","mangga"]},

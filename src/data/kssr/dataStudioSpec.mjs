@@ -26,9 +26,9 @@ export function buildDataStudioSpec(draft,clips={}){
  // No local environment credentials or external URLs are read to locate clips.
  // The legacy draft adapter has no clip option; retain trusted imported assets for preview.
  journey.clips=Object.fromEntries(Object.entries(clips).filter(([k,url])=>{
-  if(!Object.hasOwn(journey.scripts,k)||typeof url!=="string")return false;
-  try {const u=new URL(url);return u.protocol==="https:"&&["base44.com","base44.app"].some(d=>u.hostname===d||u.hostname.endsWith("."+d))&&u.pathname.endsWith(".wav");}
+  if(!Object.hasOwn(journey.scripts,k)||url?.text!==journey.scripts[k]||typeof url?.url!=="string")return false;
+  try {const u=new URL(url.url);return u.protocol==="https:"&&u.hostname==="media.base44.com"&&u.pathname.startsWith("/files/public/6a3f271e41dc4ee0d0d5abdf/")&&u.pathname.endsWith(".wav")&&!u.search&&!u.hash&&!u.username&&!u.password;}
   catch {return false;}
- }));
+ }).map(([k,v])=>[k,v.url]));
  return spec;
 }

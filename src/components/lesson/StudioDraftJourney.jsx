@@ -5,6 +5,7 @@ import {WANG_BUTTON,WANG_PRIMARY} from "@/components/wang/wangButtons.mjs";
 import {WangVoice,WangNarration} from "@/components/wang/WangNarration";
 import portrait from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
 import DataDiagram,{DataStoryFrame,dataIcon} from "./DataDiagram";
+import DataPracticeNarrator from "./DataPracticeNarrator";
 import SpokenChoiceButtons from "./SpokenChoiceButtons";
 import MissionEndReward from "./MissionEndReward";
 import {spokenChoicePlan} from "@/lib/spokenChoicePlan.mjs";
@@ -83,8 +84,10 @@ export default function StudioDraftJourney({lesson,onExit}){
  <div className="flex flex-wrap justify-center gap-2">{example>0&&<button type="button" className={WANG_BUTTON} onClick={()=>setExample(i=>i-1)}>Contoh sebelumnya</button>}
  {example<media.explore.length-1?action("Lihat contoh seterusnya",()=>setExample(i=>i+1)):action("Pergi ke Cuba",()=>go(2))}</div></>:
  phase===2?<><h3 className={title}>Cuba · {taskIndex+1} / {media.practice.length}</h3>
- <p className="font-bold">{taskDone?task.feedback:stepSpec.say}</p>{diagram(task.visual,{phase:step,task,done:taskDone,selected,onPick:direct&&!taskDone?doTask:undefined})}
- {!taskDone&&(!direct||taskPlan)&&(taskPlan?<SpokenChoiceButtons key={"task-"+taskIndex+"-"+step} plan={taskPlan} choices={stepSpec.options} label="Pilihan tindakan" active locked={false} selected={null} onChoose={i=>doTask(stepSpec.options[i])} rate={.88}/>:
+ <p className="font-bold">{taskDone?task.feedback:stepSpec.say}</p>{direct&&!taskDone?<DataPracticeNarrator key={"data-task-"+taskIndex+"-"+step+":"+replay} plan={taskPlan} options={stepSpec.options} selected={selected}>
+ {({talking,groupCue})=>diagram(task.visual,{phase:step,task,selected,talking,groupCue:taskWrong?undefined:groupCue,onPick:doTask})}</DataPracticeNarrator>:
+ diagram(task.visual,{phase:step,task,done:taskDone,selected})}
+ {!taskDone&&!direct&&(taskPlan?<SpokenChoiceButtons key={"task-"+taskIndex+"-"+step} plan={taskPlan} choices={stepSpec.options} label="Pilihan tindakan" active locked={false} selected={null} onChoose={i=>doTask(stepSpec.options[i])} rate={.88}/>:
  <div role="group" aria-label="Pilihan tindakan" className="grid gap-2 sm:grid-cols-2" data-suku-actions={goodCue}>
  {stepSpec.options.map(o=><button type="button" key={o} className={WANG_BUTTON+" leading-snug"} onClick={()=>doTask(o)}><span aria-hidden="true">{dataIcon(o)}</span>{o}</button>)}</div>)}
  {taskWrong&&<p role="status">Cuba lagi. {task.hint}</p>}
