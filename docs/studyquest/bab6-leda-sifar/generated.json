@@ -298,5 +298,65 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1e638446647d1f6f4e199a687c584421_speech_bf2e56c5.audio",
     "model": "gemini_2_5_flash_tts",
     "voice": "Leda"
+  },
+  "Empat klip memenuhi jalur dari hujung ke hujung. Tekan Cuba seterusnya.": {
+    "text": "Empat klip memenuhi jalur dari hujung ke hujung. Tekan Cuba seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/828d0cf3923cf0a08253d07a110d279c_speech_88d672f6.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Ukur sendiri. Susun klip pada jalur ungu, satu demi satu. Pilih Sudah penuh apabila klip sampai ke hujung jalur.": {
+    "text": "Ukur sendiri. Susun klip pada jalur ungu, satu demi satu. Pilih Sudah penuh apabila klip sampai ke hujung jalur.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f6b9199606ea39a050ff596ae243ecdd_speech_fe70aaa5.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Tambah satu klip.": {
+    "text": "Tambah satu klip.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c4777dc84a9a777e11ba8d1e6006dca6_speech_ffca99b9.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Sudah penuh.": {
+    "text": "Sudah penuh.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f19f0a14a51625ecdc2e43e560a1d76c_speech_5a6070b8.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Sekarang ukur jalur hijau dengan cara yang sama.": {
+    "text": "Sekarang ukur jalur hijau dengan cara yang sama.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/61184cf0d83660c628aaee816bb9463d_speech_25a0819c.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Sentuh jalur yang lebih panjang.": {
+    "text": "Sentuh jalur yang lebih panjang.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/33db9c227b2e6a0aff821ab70bf17181_speech_2949f64b.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Jalur hijau.": {
+    "text": "Jalur hijau.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ca8f0a4db4933cc2694787afd30f20d9_speech_8bca5461.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Jalur ungu.": {
+    "text": "Jalur ungu.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/39f4e1bc868722dd544ffb099c3f05b1_speech_b11ca3cb.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Lihat hujung jalur. Kalau masih ada ruang, tambah satu klip. Kalau klip sudah sampai ke hujung, pilih Sudah penuh.": {
+    "text": "Lihat hujung jalur. Kalau masih ada ruang, tambah satu klip. Kalau klip sudah sampai ke hujung, pilih Sudah penuh.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/bd957a9563165a61b87d571677a85f4e_speech_af30df53.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Enam klip lebih daripada empat klip. Jalur hijau lebih panjang. Tekan Pergi ke Ingat.": {
+    "text": "Enam klip lebih daripada empat klip. Jalur hijau lebih panjang. Tekan Pergi ke Ingat.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f01c53404864429ecaf9b1fc41c8f7b2_speech_6d7e4982.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
   }
 }
