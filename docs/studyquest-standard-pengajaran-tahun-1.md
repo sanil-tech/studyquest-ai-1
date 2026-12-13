@@ -3,7 +3,7 @@ Gunakan templat dan laluan murid sedia ada. Standard ini menukar cara mengajar, 
 
 | Hentian | Cara mengajar | Semakan |
 | --- | --- | --- |
-| Teroka | Suku tunjuk satu langkah dan sebut objek yang jelas. Sorot tindakan yang sedang ditunjuk. | Arahan suara dan rajah merujuk item yang sama. Beri masa untuk melihat. |
+| Teroka | Suku tunjuk satu langkah dan sebut objek yang jelas. Sorot bahagian yang sedang diterangkan. Butang “Lihat” boleh memainkan demonstrasi; manipulasi objek dan latihan murid dibuat di Cuba. | Arahan suara dan rajah merujuk item yang sama. Beri masa untuk melihat. |
 | Cuba | Murid melakukan kemahiran melalui sentuhan: padan, susun, pilih atau alih mengikut widget yang benar-benar tersedia. Mulakan terbimbing, ulang bila perlu, kemudian beri contoh baharu tanpa petunjuk awal. | Selepas tersalah, beri satu petunjuk tindakan dan benarkan cuba semula. Tidak perlu membaca ayat untuk tahu tindakan pertama. |
 | Ingat | Sentuh kad untuk pusing: soalan dan rajah di muka depan, jawapan dan sebab di belakang. | Suku membaca kedua-dua muka dan tak membocorkan jawapan awal. |
 | Pengukuhan | Tunjuk kemahiran pada situasi baharu. Kekalkan bank dan sistem pemarkahan versi yang diluluskan jika masih sesuai. | Semua pilihan sama jelas. Jangan bezakan jawapan betul sebelum murid menjawab. |

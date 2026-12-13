@@ -25,16 +25,16 @@ test("Jarum minit bergerak ikut arah jam: satu, dua atau tiga daripada empat sek
  assert.deepEqual(JAM_EXPLORE.map(s=>s.view.quarters??null),[null,2,1,3]);
 });
 test("Cuba saiz jarum dan tempoh menolak cubaan salah; arahan audio siap untuk semakan",()=>{
- assert.deepEqual(JAM_TASKS.map(x=>x.hand??x.quarters),["short","long",2,1,3]);
+ assert.deepEqual(JAM_TASKS.map(x=>x.hand??x.minute??x.quarters),["short","long",1,2,1,3]);
  for(const x of JAM_TASKS){
-  const expected=x.hand??x.quarters;
+  const expected=x.hand??x.minute??x.quarters;
   assert.equal(clockTaskResult(x,expected),true);
   assert.equal(clockTaskResult(x,x.hand==="short"?"long":x.hand?"short":4),false);
  }
  assert.equal(JAM_CARDS.length,4);
  for(const k of ["opening","teroka-0","cuba-4","cuba-cuba-4","cuba-betul-4","ingat-teka-3","ingat-3","soalan-9","betul-9","closing"])
   assert.ok(JAM_AUDIO_SCRIPTS[k]);
- assert.equal(Object.keys(JAM_AUDIO_SCRIPTS).length,57);
+ assert.equal(Object.keys(JAM_AUDIO_SCRIPTS).length,60);
  assert.equal(Object.keys(KENALI_JAM_DRAFT.story.sukuJourney.clips).length,0);
 });
 
@@ -69,7 +69,7 @@ test("Jam sentuh memadankan empat titik, mengabaikan pusat dan tidak menukar 1 m
  const source=readFileSync("src/components/lesson/KenaliJamPanels.jsx","utf8");
  assert.match(source,/minuteStep\*6/);
  assert.match(source,/setPointerCapture/);
- assert.match(source,/onQuarterChange=\{!task.hand&&result!=="right"\?adjust:undefined\}/);
+ assert.match(source,/onQuarterChange=\{!task.hand&&!task.minute&&result!=="right"\?adjust:undefined\}/);
 });
 
 test("Langkah Tahun 1 memaparkan hanya tindakan yang tersedia",()=>{
@@ -80,5 +80,14 @@ test("Langkah Tahun 1 memaparkan hanya tindakan yang tersedia",()=>{
  assert.match(panels,/result==="right"&&<button.*Cuba seterusnya/);
  assert.match(panels,/revealed&&<button.*Kad seterusnya/);
  assert.match(journey,/!jam\|\|right\|\|saving/);
- assert.ok(JAM_TASKS.slice(2).every(t=>t.prompt.includes("Semak jawapan")&&t.retry.startsWith("Cuba lagi.")));
+ assert.ok(JAM_TASKS.filter(t=>Number.isInteger(t.quarters)).every(t=>t.prompt.includes("Semak jawapan")&&t.retry.startsWith("Cuba lagi.")));
+});
+
+test("Teroka menunjukkan contoh; hanya Cuba memberi kawalan langsung kepada murid",()=>{
+ const panels=readFileSync("src/components/lesson/KenaliJamPanels.jsx","utf8");
+ const [explore,practice]=panels.split("export function JamExplore")[1].split("export function JamPractice");
+ assert.doesNotMatch(explore,/onMinuteStep=|onQuarterChange=/);
+ assert.match(explore,/Lihat jarum bergerak satu minit/);
+ assert.match(practice,/onMinuteStep=\{task.minute&&result!=="right"/);
+ assert.equal(JAM_TASKS[2].minute,1);
 });

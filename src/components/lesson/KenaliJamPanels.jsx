@@ -121,16 +121,16 @@ export function JamExplore({index,onBack,onNext,clips={}}){
  const target=faceBeat?.target??"long";
  const focus=!hasNarration||status==="playing"||status==="blocked"?target:undefined;
  return <><h3 className="text-xl font-black text-emerald-950">{step.title}</h3>
-  <JamClock {...step.view} hands={minuteDemo?undefined:step.view.hands} minuteStep={minuteDemo?minuteStep:undefined} onMinuteStep={minuteDemo&&!minuteStep?()=>setMinuteStep(1):undefined} quarters={played?step.view.quarters:0} focus={focus} animateCue={!hasNarration||status==="playing"} labels/>
+  <JamClock {...step.view} hands={minuteDemo?undefined:step.view.hands} minuteStep={minuteDemo?minuteStep:undefined} quarters={played?step.view.quarters:0} focus={focus} animateCue={!hasNarration||status==="playing"} labels/>
   {clips[slot]&&<WangNarration key={slot} slot={slot} clipUrl={clips[slot]} playbackRate={.9} onStatus={onStatus}/>}
   <p aria-live={clips[slot]&&enabled?"off":"polite"}>{minuteDemo&&minuteStep?"Jarum minit bergerak dari satu tanda kecil ke tanda seterusnya. Itu satu minit.":faceBeat?.copy??(canAdvance?step.copy:JAM_DEMO_INTRO)}</p>
-  {minuteDemo&&<button type="button" className={minuteStep?WANG_BUTTON:WANG_PRIMARY} data-suku-next={!minuteStep?cue:undefined} onClick={()=>setMinuteStep(n=>1-n)}>{minuteStep?"Kembali ke nombor 12":"Gerak satu minit"}</button>}
+  {minuteDemo&&<button type="button" className={minuteStep?WANG_BUTTON:WANG_PRIMARY} data-suku-next={!minuteStep?cue:undefined} onClick={()=>setMinuteStep(n=>1-n)}>{minuteStep?"Kembali ke nombor 12":"Lihat jarum bergerak satu minit"}</button>}
   {isMovement&&<button type="button" className={played?WANG_BUTTON:WANG_PRIMARY} data-suku-next={!played?cue:undefined}
     onClick={()=>setPlayed(v=>!v)}>{played?"Kembali ke nombor 12":"Lihat jarum bergerak"}</button>}
   <p className="text-sm font-bold">Langkah {index+1} daripada {JAM_EXPLORE.length}</p>
   <div className="flex flex-wrap justify-center gap-2">
     {(index>0||faceIndex>0)&&<button className={WANG_BUTTON} onClick={faceBeat?()=>{setMinuteStep(0);setFaceIndex(i=>i-1);}:onBack}>Sebelumnya</button>}
-    {canAdvance&&<button type="button" className={WANG_PRIMARY} data-suku-next={cue} onClick={advance}>{faceBeat&&!lastFace?(["Lihat jarum pendek","Lihat jarum panjang","Cuba satu minit"][faceIndex]):step.prompt}</button>}
+    {canAdvance&&<button type="button" className={WANG_PRIMARY} data-suku-next={cue} onClick={advance}>{faceBeat&&!lastFace?(["Lihat jarum pendek","Lihat jarum panjang","Lihat contoh satu minit"][faceIndex]):step.prompt}</button>}
   </div></>;
 }
 export function JamPractice({onNext,clips={}}){
@@ -142,6 +142,7 @@ export function JamPractice({onNext,clips={}}){
  const {cue,onStatus}=useKenaliWaktuCue(cueKey,enabled);
  function check(value){setResult(clockTaskResult(task,value)?"right":"wrong");setAttempt(x=>x+1);}
  function adjust(value){if(value!==quarters){setQuarters(value);setResult(null);}}
+ function moveMinute(){setQuarters(1);check(1);}
  function next(){
   if(result!=="right")return;
   if(index===JAM_TASKS.length-1){onNext();return;}
@@ -151,11 +152,13 @@ export function JamPractice({onNext,clips={}}){
   {cueKey&&<WangNarration key={cueKey} slot={slot} clipUrl={clips[slot]} playbackRate={.9} onStatus={onStatus}/>}
   <p className="text-sm font-bold">Cuba {index+1} daripada {JAM_TASKS.length}</p>
   <p className="font-semibold">{task.prompt}</p>
-  <JamClock {...(task.hand?{hands:"both"}:{quarters})} focus={task.hand?(result==="right"?task.hand:undefined):"long"} onQuarterChange={!task.hand&&result!=="right"?adjust:undefined}/>
+  <JamClock {...(task.hand?{hands:"both"}:{quarters})} focus={task.hand?(result==="right"?task.hand:undefined):"long"}
+   minuteStep={task.minute?quarters:undefined} onMinuteStep={task.minute&&result!=="right"?moveMinute:undefined}
+   onQuarterChange={!task.hand&&!task.minute&&result!=="right"?adjust:undefined}/>
   {result!=="right"&&(task.hand?<div role="group" aria-label="Pilih jarum" data-suku-actions={cue} className="flex flex-wrap justify-center gap-2">
    <button type="button" className={WANG_BUTTON} onClick={()=>check("short")}>Jarum pendek</button>
    <button type="button" className={WANG_BUTTON} onClick={()=>check("long")}>Jarum panjang</button>
-  </div>:<>
+  </div>:task.minute?<button type="button" className={WANG_PRIMARY} data-suku-next={cue} onClick={moveMinute}>Gerak satu minit</button>:<>
    <p className="text-sm">{quarters===0?"Seret jarum panjang, sentuh muka jam atau guna butang di bawah.":result==="wrong"?"Gerakkan jarum sekali lagi.":"Tekan Semak jawapan bila kamu sudah bersedia."}</p>
    <p className="text-sm font-semibold" aria-live="polite">Bahagian dilalui: {quarters} daripada 4</p>
    <div className="flex flex-wrap justify-center gap-2">

@@ -6,7 +6,7 @@ export function clockMovement(quarters){
  return {angle:90*quarters,sections:CLOCK_QUARTERS.slice(0,quarters)};
 }
 export function clockTaskResult(task,value){
- return task.hand?value===task.hand:value===task.quarters;
+ return task.hand?value===task.hand:value===(task.minute??task.quarters);
 }
 
 // Snap a touch on the clock face to one of the four quarter stops.
