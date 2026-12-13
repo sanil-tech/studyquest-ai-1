@@ -388,5 +388,70 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d4be3a9ea2b77a4459f210c71ba634d9_speech_2c4a760b.audio",
     "model": "gemini_2_5_flash_tts",
     "voice": "Leda"
+  },
+  "betul-0": {
+    "prefix": "betul-0",
+    "parts": [
+      {
+        "slot": "betul-0",
+        "text": "Betul! Jarum panjang di tiga dan jarum pendek baru melepasi sepuluh. Tekan Soalan seterusnya."
+      }
+    ],
+    "input": "Betul! Jarum panjang di tiga dan jarum pendek baru melepasi sepuluh. Tekan Soalan seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/39e8d15b648ef0f00dd0e32058290250_speech_b4e7607f.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "cuba-soalan-0": {
+    "prefix": "cuba-soalan-0",
+    "parts": [
+      {
+        "slot": "cuba-soalan-0",
+        "text": "Cuba lagi. Lihat kedua-dua jarum jam."
+      }
+    ],
+    "input": "Cuba lagi. Lihat kedua-dua jarum jam.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/99e0b082d5950ab7f02cf360420caabc_speech_7801c96c.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "cuba-soalan-1": {
+    "prefix": "cuba-soalan-1",
+    "parts": [
+      {
+        "slot": "cuba-soalan-1",
+        "text": "Cuba lagi. Lihat jam, kemudian lihat suasana di luar."
+      }
+    ],
+    "input": "Cuba lagi. Lihat jam, kemudian lihat suasana di luar.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/44571adc15cbd210acedd8023d587beb_speech_52c89540.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "betul-1": {
+    "prefix": "betul-1",
+    "parts": [
+      {
+        "slot": "betul-1",
+        "text": "Betul! Jam menunjukkan pukul lapan setengah. Di luar sudah malam. Tekan Soalan seterusnya."
+      }
+    ],
+    "input": "Betul! Jam menunjukkan pukul lapan setengah. Di luar sudah malam. Tekan Soalan seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c43ad9cf37d1ea72c7e8f9f7e28a746f_speech_d383252f.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "betul-2": {
+    "prefix": "betul-2",
+    "parts": [
+      {
+        "slot": "betul-2",
+        "text": "Betul! Esok Rabu. Lusa Khamis. Tekan Soalan seterusnya."
+      }
+    ],
+    "input": "Betul! Esok Rabu. Lusa Khamis. Tekan Soalan seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4982ab4ccd060e76b47151ec26264d4a_speech_890e455b.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
   }
 }
