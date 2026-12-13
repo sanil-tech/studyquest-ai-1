@@ -1,4 +1,5 @@
 import {JAM_GREETING,JAM_STORY_ART} from "./kenaliJamDraft.mjs";
+import {KALENDAR_LEDA_CLIPS} from "./bab5KalendarLeda.mjs";
 export const CALENDAR="hari-minggu-bulan", TIME_PROBLEMS="selesaikan-masa";
 export const DAYS=["Isnin","Selasa","Rabu","Khamis","Jumaat","Sabtu","Ahad"];
 export const MONTHS=["Januari","Februari","Mac","April","Mei","Jun","Julai","Ogos","September","Oktober","November","Disember"];
@@ -153,7 +154,7 @@ export function timeChapterDraft({kind,subtopic,spCode,spTitle,skCode,skTitle,st
  const bundle={storyText,mission,closing,explore,tasks,recap,questions};
  return {id:"kssr-m1-t5-"+kind,topicNumber:5,topic:"Masa dan Waktu",subtopic,skCode,skTitle,spCode,spTitle,title:subtopic,tpLevel:kind===CALENDAR?"TP2":"TP3",
  story:{text:storyText,dialogue:JAM_GREETING,helpContinuation:mission,imageUrl:JAM_STORY_ART.opening.url,
- sukuJourney:{format:"studio-suku-v1",kind,releaseState:"review-only",storyArt:JAM_STORY_ART,storyTitle,missionCards,spCodes,explore,clips:{},scripts:dayMonthScripts(bundle),bonusIntro:BONUS,reference}},
+ sukuJourney:{format:"studio-suku-v1",kind,releaseState:"review-only",storyArt:JAM_STORY_ART,storyTitle,missionCards,spCodes,explore,clips:kind===CALENDAR?KALENDAR_LEDA_CLIPS:{},scripts:dayMonthScripts(bundle),bonusIntro:BONUS,reference}},
  iCanStatement,cpa:{concrete:{title:"Kad di pondok",explanation:mission},pictorial:{title:"Lihat rajah",explanation:explore[0].beats[0].copy},abstract:{title:"Ingat semula",explanation:recap[0].definition}},
  workedExample:{problem:explore[2].beats[0].copy,steps:explore[2].beats.map(x=>x.copy),commonMistake:"Pilih petunjuk pada petak yang salah.",correctReasoning:recap[2].definition},
  practice:{widget_type:"tap-choice",instruction:"Sentuh satu jawapan.",seed_data:{items:tasks}},questions,
