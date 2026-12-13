@@ -1,3 +1,4 @@
+import {validateDataTakes} from "../../lib/dataGroupedTake.mjs";
 import {buildStudioDraftSpec} from './draftStudioAdapter.mjs';
 const numbers=["sifar","satu","dua","tiga","empat","lima","enam","tujuh","lapan","sembilan","sepuluh"];
 const ordinal=["","pertama","kedua","ketiga","keempat","kelima","keenam","ketujuh","kelapan","kesembilan","kesepuluh"];
@@ -10,7 +11,7 @@ const nextTask={
  "bab8-selesaikan":[null,n=>n===3?"Sekarang, sentuh gambar gasing pertama.":"Sentuh gambar seterusnya dari kiri."]
 };
 export const DATA_STUDIO_OPTIONS={topicNumber:8,topic:"Data",skTitle:"Pengurusan Data",diagrams:"data-v1"};
-export function buildDataStudioSpec(draft,clips={}){
+export function buildDataStudioSpec(draft,clips={},takes={}){
  const prompts=nextTask[draft.id]||[];
  const spec=buildStudioDraftSpec({...draft,cuba:draft.cuba.map((t,i)=>({...t,steps:t.tapOrder.map((target,j)=>({say:j===0?t.prompt:prompts[i]?.(j)||t.prompt,target,options:t.items}))}))},{...DATA_STUDIO_OPTIONS,clips});
  const journey=spec.story.sukuJourney;
@@ -30,5 +31,6 @@ export function buildDataStudioSpec(draft,clips={}){
   try {const u=new URL(url.url);return u.protocol==="https:"&&u.hostname==="media.base44.com"&&u.pathname.startsWith("/files/public/6a3f271e41dc4ee0d0d5abdf/")&&/\.(wav|audio)$/.test(u.pathname)&&!u.search&&!u.hash&&!u.username&&!u.password;}
   catch {return false;}
  }).map(([k,v])=>[k,v.url]));
+ journey.groupedTakes=validateDataTakes(takes,journey.scripts);
  return spec;
 }
