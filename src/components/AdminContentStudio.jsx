@@ -99,6 +99,26 @@ function ZeroAudioCoverage({ coverage }) {
   );
 }
 
+function SebutWaktuLedaPilot(){
+  const [busy,setBusy]=useState(false),[result,setResult]=useState(null),[message,setMessage]=useState("");
+  async function generate(){
+    if(busy||result)return;
+    setBusy(true);setMessage("");
+    try{
+      const raw=await base44.functions.invoke("prepareSebutWaktuLeda",{});
+      const out=raw?.data;
+      if(out?.clip!=="teroka-1-2"||!String(out?.url||"").startsWith("https://"))throw Error(out?.error||"Tiada klip WAV.");
+      setResult(out.url);
+    }catch(e){setMessage(e?.response?.data?.error||e.message||"Audio tidak dapat dijana.");}
+    finally{setBusy(false);}
+  }
+  return <div className="my-2 flex flex-wrap items-center gap-3" data-leda-admin-pilot>
+   <button className="rounded-lg border border-emerald-700 px-3 py-2 text-xs font-bold" type="button" onClick={generate} disabled={busy||Boolean(result)}>{busy?"Menjana sampel…":"Jana satu klip Leda (draf)"}</button>
+   {message&&<span role="alert">{message}</span>}
+   {result&&<><audio controls src={result}/><a href={result}>Klip Leda WAV</a></>}
+  </div>;
+}
+
 export default function AdminContentStudio() {
   const navigate = useNavigate();
   const [publishedZeroVersion, setPublishedZeroVersion] = useState(null);
@@ -1635,6 +1655,7 @@ export default function AdminContentStudio() {
             </div>
           ) : activeLesson ? (
             <>
+              {activeMeta.sp_code==="5.2.3"&&workspaceView==="editor"&&<SebutWaktuLedaPilot/>}
               {/* Bar Penukar Editor / Pratonton + Butang Jana Semula AI */}
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="inline-flex items-center gap-1 p-1 bg-[#EFF4F0] border border-[#DEE3D8] rounded-xl">
