@@ -1,3 +1,4 @@
+import {useReviewedChoices} from "@/components/lesson/useNumberSpokenChoices";
 import {useReviewNumberProgress} from "@/lib/reviewNumberProgress";
 import ReviewNarration,{ReviewNarrationSwitch,reviewQuestionSlot,useReviewAnswerAudio} from "@/components/lesson/ReviewNarration";
 import SukuMissionSuccess from "@/components/lesson/SukuMissionSuccess";
@@ -56,11 +57,12 @@ function Task({q,next,label,onCorrect,touchFirst=false}){
   const [target,setTarget]=useState(false);
   const mayAnswer=!touchFirst||target||!q.shown.includes(null);
   const voice=useReviewAnswerAudio();
+  const spoken=useReviewedChoices("pattern",mayAnswer&&answer===null?reviewQuestionSlot(audioQuestionIds.indexOf(q.id),"ask"):null,q.prompt,q.options);
   return <section className="space-y-3">
-    {mayAnswer?<ReviewNarration slot={reviewQuestionSlot(audioQuestionIds.indexOf(q.id),correct?"correct":answer!==null?"retry":"ask")} waiting={voice.waiting}/>:<NumberTouchPrompt name="blank"/>}
+    {mayAnswer?<ReviewNarration slot={reviewQuestionSlot(audioQuestionIds.indexOf(q.id),correct?"correct":answer!==null?"retry":"ask")} waiting={voice.waiting} onClock={spoken.onClock}/>:<NumberTouchPrompt name="blank"/>}
     {mayAnswer&&<p className="text-lg font-bold">{q.prompt}</p>}
     {!mayAnswer?<div className="flex flex-wrap justify-center gap-2" role="group" aria-label="Papan tanda pola">{q.shown.map((part,i)=>part==null?<button key={i} type="button" className={slot+" border-teal-700 bg-white"} aria-label="Papan kosong" onClick={()=>setTarget(true)}>?</button>:<span key={i} className={slot+" border-teal-100 bg-teal-50"}>{part}</span>)}</div>:<Signs values={correct?q.terms:q.shown} continuous={q.id==="guided-step"}/>}
-    <div className="sq-choice-row" role="group" aria-label="Pilihan jawapan">{q.options.map(v=><button type="button" key={v} onClick={()=>{if(correct)return;setAnswer(v);if(v===q.answer)voice.reward(onCorrect);}} disabled={correct||!mayAnswer} className={button}>{v}</button>)}</div>
+    <div className="sq-choice-row" role="group" aria-label="Pilihan jawapan">{q.options.map((v,i)=><button data-suku-option-speaking={spoken.talking===i?"true":undefined} type="button" key={v} onClick={()=>{if(correct)return;setAnswer(v);if(v===q.answer)voice.reward(onCorrect);}} disabled={correct||!mayAnswer} className={button}>{v}</button>)}</div>
     {answer!==null&&<p role="status" className="rounded-xl bg-emerald-50 p-3">{correct?"Betul! "+q.explanation:q.hint}</p>}
     {correct&&<button type="button" className={button} onClick={()=>next(answer)}>{label}</button>}
   </section>;

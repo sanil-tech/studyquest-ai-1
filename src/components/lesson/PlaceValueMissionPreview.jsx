@@ -1,3 +1,4 @@
+import {useReviewedChoices} from "@/components/lesson/useNumberSpokenChoices";
 import {NumberTouchPrompt} from "./NumberTouchPrompt";
 import {MissionPersonalGreeting} from "./SukuMissionPersonal";
 import {useReviewNumberProgress} from "@/lib/reviewNumberProgress";
@@ -73,14 +74,15 @@ function Prompt({question,next,nextLabel="Seterusnya",onCorrect,audioIndex,audio
   const [answer,setAnswer]=useState("");
   const correct=answer===question.answer;
   const askPlace=question.kind==="tempat";
+  const spoken=useReviewedChoices("place",!answer?(audioStem?audioStem+"-soalan":reviewQuestionSlot(audioIndex,"ask")):null,question.prompt,question.options);
   return <div className="space-y-4">
-    <ReviewNarration slot={audioStem?audioStem+"-"+(!answer?"soalan":correct?"jawapan":"petunjuk"):reviewQuestionSlot(audioIndex,!answer?"ask":correct?"correct":"retry")} waiting={voice.waiting}/>
+    <ReviewNarration slot={audioStem?audioStem+"-"+(!answer?"soalan":correct?"jawapan":"petunjuk"):reviewQuestionSlot(audioIndex,!answer?"ask":correct?"correct":"retry")} waiting={voice.waiting} onClock={spoken.onClock}/>
     <div className="rounded-2xl bg-emerald-50 p-4">
       <p className="mb-3 text-lg font-extrabold">{question.prompt}</p>
       <Tiles number={question.number} markedPlace={question.place} labels={false}/>
     </div>
     <div className="sq-choice-row" role="group" aria-label={askPlace?"Pilih nama tempat":"Pilih nilai"}>
-      {question.options.map(v=><button key={v} type="button" disabled={correct} onClick={()=>{if(correct)return;setAnswer(v);if(v===question.answer)voice.reward(onCorrect);}} className={tile+" "+(answer===v?(correct?"border-emerald-700 bg-emerald-100 text-emerald-950":"border-amber-600 bg-amber-50 text-amber-950"):"border-slate-300 bg-white text-slate-900 hover:bg-slate-50")}>{v}</button>)}
+      {question.options.map((v,i)=><button data-suku-option-speaking={spoken.talking===i?"true":undefined} key={v} type="button" disabled={correct} onClick={()=>{if(correct)return;setAnswer(v);if(v===question.answer)voice.reward(onCorrect);}} className={tile+" "+(answer===v?(correct?"border-emerald-700 bg-emerald-100 text-emerald-950":"border-amber-600 bg-amber-50 text-amber-950"):"border-slate-300 bg-white text-slate-900 hover:bg-slate-50")}>{v}</button>)}
     </div>
     {answer&&<p role="status" className="rounded-xl bg-slate-50 px-3 py-2">{correct?`Betul! ${question.feedback}`:question.hint}</p>}
     {correct&&next&&<button className={button} onClick={()=>next(answer)}>{nextLabel}</button>}

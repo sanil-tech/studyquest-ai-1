@@ -1,3 +1,4 @@
+import {useReviewedChoices} from "@/components/lesson/useNumberSpokenChoices";
 import {useReviewNumberProgress} from "@/lib/reviewNumberProgress";
 import ReviewNarration,{ReviewNarrationSwitch,reviewQuestionSlot,useReviewAnswerAudio} from "@/components/lesson/ReviewNarration";
 import SukuMissionSuccess from "@/components/lesson/SukuMissionSuccess";
@@ -102,9 +103,10 @@ function Question({q,onNext,next,onCorrect,audioIndex,practiceAudio}){
  const [choice,C]=useState(null),ref=useRef(null);
  const right=q.correctIndex===choice;
  useEffect(()=>{if(right)ref.current?.focus();},[right]);
- return <div className="lk-section"><ReviewNarration waiting={voice.waiting} slot={practiceAudio?(choice===null?"cuba":right?"cuba-jawapan":"cuba-petunjuk"):reviewQuestionSlot(audioIndex,choice===null?"ask":right?"correct":"retry")}/><p className="lk-prompt">{q.instruction}</p>
+ const spoken=useReviewedChoices("more",choice===null?(practiceAudio?"cuba":reviewQuestionSlot(audioIndex,"ask")):null,q.instruction,q.options);
+ return <div className="lk-section"><ReviewNarration onClock={spoken.onClock} waiting={voice.waiting} slot={practiceAudio?(choice===null?"cuba":right?"cuba-jawapan":"cuba-petunjuk"):reviewQuestionSlot(audioIndex,choice===null?"ask":right?"correct":"retry")}/><p className="lk-prompt">{q.instruction}</p>
  <div className="lk-baskets"><Quantities n={q.a} label="Bekalan A"/><Quantities n={q.b} label="Bekalan B"/></div>
- <div className="sq-choice-row" role="group" aria-label="Pilihan jawapan">{q.options.map((val,i)=><button type="button" key={val} className="lk-option" aria-pressed={i===choice} disabled={right} onClick={()=>{if(right)return;C(i);if(i===q.correctIndex)voice.reward(onCorrect);}}>{val}</button>)}</div>
+ <div className="sq-choice-row" role="group" aria-label="Pilihan jawapan">{q.options.map((val,i)=><button data-suku-option-speaking={spoken.talking===i?"true":undefined} type="button" key={val} className="lk-option" aria-pressed={i===choice} disabled={right} onClick={()=>{if(right)return;C(i);if(i===q.correctIndex)voice.reward(onCorrect);}}>{val}</button>)}</div>
  {choice!==null&&<p className="lk-feedback" role="status">{right?"Betul! "+q.explanation:q.hint}</p>}
  {right&&<button type="button" ref={ref} className={button} onClick={()=>onNext(q.options[choice])}>{next}</button>}</div>;
 }

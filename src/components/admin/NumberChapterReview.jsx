@@ -1,3 +1,4 @@
+import {useReviewedChoices} from "@/components/lesson/useNumberSpokenChoices";
 import {MissionPersonalGreeting} from "@/components/lesson/SukuMissionPersonal";
 import {useReviewNumberProgress} from "@/lib/reviewNumberProgress";
 import ReviewNarration,{ReviewNarrationSwitch} from "@/components/lesson/ReviewNarration";
@@ -122,6 +123,7 @@ export function CuratedNumberJourney({kind,lesson,title,onMap,trialClips,student
  const comparison=kind==="compare";
  const endingScene=comparison?<RambutanMissionOutcome art={rambutanFinishArt}/>:<BundarMissionOutcome art={bundarEndArt}/>;
  const q=practiceQuestions(kind)[index];
+ const quizSpoken=useReviewedChoices(kind,stage===4&&!offer&&!choice&&!done?"soalan-"+index:null,q?.stem,q?.choices);
  const c=[concept.concrete,concept.pictorial,{...concept.abstract,title:comparison?"Banyak, sedikit atau sama banyak":"Petua puluh terdekat"},{
   title:comparison?"Contoh padanan":"Contoh bundar",explanation:example.correct_reasoning||example.problem_statement,visual:example.visual
  }][sample];
@@ -135,7 +137,7 @@ export function CuratedNumberJourney({kind,lesson,title,onMap,trialClips,student
  return <section aria-label={(student?"Pengembaraan ":"Pratonton ")+title} className="mx-auto w-full max-w-2xl min-w-0 space-y-4 text-teal-950">
   <div className="flex items-center justify-between gap-3"><h2 className="min-w-0 break-words text-2xl font-extrabold">{title}</h2><ReviewNarrationSwitch/></div>
   <SukuTrail stage={stage} furthest={furthest} complete={done||(comparison?(offer||index>=5):roundSolved)} onGoTo={done||offer||index>=5?undefined:go}/>
-  <ReviewNarration slot={(comparison&&stage>=1&&stage<=3||!comparison&&stage===2&&!roundTried)?null:slot} waiting={waitingAudio} onPlayback={setHeardSlot}/>
+  <ReviewNarration slot={(comparison&&stage>=1&&stage<=3||!comparison&&stage===2&&!roundTried)?null:slot} waiting={waitingAudio} onClock={quizSpoken.onClock} onPlayback={setHeardSlot}/>
   {done?<SukuMissionSuccess mission={kind} onMap={onMap} scene={endingScene} clips={trialClips} audioEnabled={!!voice?.enabled}/>:<>
   {stage===0&&<div className={card}>
    <MissionPersonalGreeting/>
@@ -157,7 +159,7 @@ export function CuratedNumberJourney({kind,lesson,title,onMap,trialClips,student
   {!comparison&&stage===3&&<RecallReveal prompt={flash.front} answer={flash.back} revealed={reveal} onReveal={()=>setReveal(v=>!v)} onNext={()=>go(4)}>{comparison?<RambutanPairs revealed={reveal}/>:<BundarDistanceGuide start={20} number={25} reveal={reveal}/>}</RecallReveal>}
   {stage===4&&!done&&(!offer||(!comparison&&!roundSolved))&&<PracticeSoundSwitch celebration={celebration}/>}
   {stage===4&&(offer?(!comparison&&!roundSolved?<BundarMissionDrive renderNarration={cue=><ReviewNarration slot={cue}/>} onArrive={()=>progress.finish(()=>{if(!trialClips)celebration.reward();setRoundSolved(true);})}/>:<SukuMissionSuccess mission={kind} onMap={onMap} scene={endingScene} clips={trialClips} audioEnabled={!!trialClips&&!!voice?.enabled} onBonus={()=>{progress.onBonusStart?.();setIndex(5);setChoice("");setOffer(false);}}/>):<div className={card}><p>{index<5?"Teras":"Pilihan"} · Soalan {index%5+1} daripada 5</p><h3 className="text-xl font-bold">{q.stem}</h3><MobileVisual visual={q.visual}/>
-    <div className="sq-choice-stack" role="group" aria-label="Pilihan jawapan">{q.choices.map(c=><button type="button" className={neutral} key={c} aria-pressed={choice===c} disabled={choice===q.answer} onClick={()=>{if(choice===q.answer)return;setChoice(c);if(c===q.answer){setWaitingAudio(true);if(!celebration.reward(()=>setWaitingAudio(false)))setWaitingAudio(false);}}}>{c}</button>)}</div>
+    <div className="sq-choice-stack" role="group" aria-label="Pilihan jawapan">{q.choices.map((c,i)=><button data-suku-option-speaking={quizSpoken.talking===i?"true":undefined} type="button" className={neutral} key={c} aria-pressed={choice===c} disabled={choice===q.answer} onClick={()=>{if(choice===q.answer)return;setChoice(c);if(c===q.answer){setWaitingAudio(true);if(!celebration.reward(()=>setWaitingAudio(false)))setWaitingAudio(false);}}}>{c}</button>)}</div>
     {choice&&<p role="status">{choice===q.answer?q.explanation:q.hint}</p>}
     {saveError&&<p role="alert">{saveError}</p>}{choice===q.answer&&<button type="button" className={button} disabled={saving} onClick={()=>progress.take(index,choice,advance)}>{index===9?"Tamat pengembaraan":index===4?(comparison?"Selesai latihan teras":"Gerakkan kereta Haris"):"Soalan seterusnya"}</button>}
   </div>)}

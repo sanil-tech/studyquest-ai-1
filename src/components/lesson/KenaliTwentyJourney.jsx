@@ -1,3 +1,4 @@
+import {useNumberPlayerChoices} from "@/components/lesson/useNumberSpokenChoices";
 import SukuVoiceToggle from "@/components/lesson/SukuVoiceToggle";
 import {MissionPersonalGreeting,NumberMissionPraise} from "./SukuMissionPersonal";
 import SubtopicRewardNotice from "./SubtopicRewardNotice";
@@ -79,6 +80,8 @@ export default function KenaliTwentyJourney({lesson, preview=true, onCoreComplet
   const go=(n,i=0,clip)=>{S(n);I(i);P([]);C(null);R(false);voice.play(clip,{hold:clip==="guide"})};
   const current=stage===1?guide[index]:stage===2?practice[index]:stage===4?flash[index]:null;
   const q=bank[index];
+  const askSlot=stage===5&&choice===null&&!finished?"question-"+index:null;
+  const talking=useNumberPlayerChoices(voice.player,"twenty",askSlot,voice.enabled&&voice.last===askSlot?voice.urls[askSlot]:null,twentyQuizPrompt[q?.skill]??q?.stem,q?.options);
   const name=(n,word)=><p className="text-xl font-bold text-teal-950"><strong className="text-3xl">{n}</strong> · {word}</p>;
   const button=(label,action,disabled=false)=><button type="button" className={nextStyle+" disabled:opacity-60"} disabled={disabled} onClick={action}>{label}</button>;
   const mark=i=>{
@@ -164,7 +167,7 @@ export default function KenaliTwentyJourney({lesson, preview=true, onCoreComplet
       <p>{index<5?"Latihan":"Pilihan"} · Soalan {1+index%5} / 5</p><h3 className="text-xl font-bold">{twentyQuizPrompt[q.skill]||q.stem}</h3>
       {q.cue&&<p className="text-3xl font-extrabold">{q.cue}</p>}
       {q.visual&&<Trays groups={q.visual} challenge/>}
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">{q.options.map((v,i)=><button key={v} type="button" className={optStyle} disabled={choice===q.correct_index} onClick={()=>{
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">{q.options.map((v,i)=><button data-suku-option-speaking={talking===i?"true":undefined} key={v} type="button" className={optStyle} disabled={choice===q.correct_index} onClick={()=>{
         C(i);const correct=i===q.correct_index;
         if(correct){if(index<5)coreAnswers.current[index]=i;else bonusAnswers.current[index-5]=i;}
         const auto=correct&&index!==4&&index!==9&&!!voice.urls["question-"+(index+1)];

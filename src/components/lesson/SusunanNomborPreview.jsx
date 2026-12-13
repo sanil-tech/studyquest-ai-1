@@ -1,3 +1,4 @@
+import {useReviewedChoices} from "@/components/lesson/useNumberSpokenChoices";
 import {MissionPersonalGreeting} from "./SukuMissionPersonal";
 import {useReviewNumberProgress} from "@/lib/reviewNumberProgress";
 import ReviewNarration,{ReviewNarrationSwitch,reviewQuestionSlot,useReviewAnswerAudio} from "@/components/lesson/ReviewNarration";
@@ -56,11 +57,12 @@ function Question({q,next,lastLabel,onCorrect,audioIndex}){
  const sorted=q.kind==="sort",length=sorted?q.answer.length:1,done=chosen.length===length;
  const pick=n=>{if(done)return;const expected=sorted?q.answer[chosen.length]:q.answer;if(n===expected){C([...chosen,n]);W(false);if(chosen.length+1===length)voice.reward(onCorrect);}else W(true);};
  const board=numberBoardState(q,chosen);
+ const spoken=useReviewedChoices("order",!done&&!wrong?reviewQuestionSlot(audioIndex,"ask"):null,q.prompt,q.choices);
  return <div className={panel}>
- <ReviewNarration slot={reviewQuestionSlot(audioIndex,done?"correct":wrong?"retry":"ask")} waiting={voice.waiting}/>
+ <ReviewNarration slot={reviewQuestionSlot(audioIndex,done?"correct":wrong?"retry":"ask")} waiting={voice.waiting} onClock={spoken.onClock}/>
  <p className="text-xl font-bold leading-snug">{q.prompt}</p>
  <NumberBoardTrack {...board}/>
- <div className="sq-choice-row sq-choice-row--numbers" role="group" aria-label="Pilihan nombor">{q.choices.map(n=><button type="button" className={tile} key={n} disabled={done||chosen.includes(n)} onClick={()=>pick(n)}>{n}</button>)}</div>
+ <div className="sq-choice-row sq-choice-row--numbers" role="group" aria-label="Pilihan nombor">{q.choices.map((n,i)=><button data-suku-option-speaking={!chosen.includes(n)&&spoken.talking===i?"true":undefined} type="button" className={tile} key={n} disabled={done||chosen.includes(n)} onClick={()=>pick(n)}>{n}</button>)}</div>
  <p role="status" className={`rounded-lg text-base ${done?"bg-emerald-100 p-2":wrong?"bg-amber-100 p-2":""}`}>{done?q.explanation:wrong?q.hint:sorted&&chosen.length?`${chosen.length} daripada ${length} papan sudah disusun.`:""}</p>
  {done&&<button type="button" className={action} onClick={()=>next(sorted?chosen:chosen[0])}>{lastLabel||"Seterusnya"}</button>}
  </div>;

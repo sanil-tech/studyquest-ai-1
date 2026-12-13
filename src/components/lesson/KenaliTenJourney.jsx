@@ -1,3 +1,4 @@
+import {useNumberPlayerChoices} from "@/components/lesson/useNumberSpokenChoices";
 import SukuVoiceToggle from "@/components/lesson/SukuVoiceToggle";
 import {MissionPersonalGreeting,NumberMissionPraise} from "./SukuMissionPersonal";
 import SubtopicRewardNotice from "./SubtopicRewardNotice";
@@ -38,9 +39,9 @@ function Marbles({count, marks=[], onMark, ordered=false, showLabels=false, scat
   </div>;
 }
 
-function Answers({options, selected, correct, onSelect}) {
+function Answers({options, selected, correct, onSelect, talking=-1}) {
   return <div className="grid grid-cols-2 gap-2 sm:grid-cols-4" aria-label="Pilihan jawapan">
-    {options.map((option,i)=><button key={option} type="button" aria-pressed={selected===i} disabled={selected===correct}
+    {options.map((option,i)=><button data-suku-option-speaking={talking===i?"true":undefined} key={option} type="button" aria-pressed={selected===i} disabled={selected===correct}
       className={outline+" flex min-w-0 items-center justify-center gap-2 "+(selected===i?(i===correct?"bg-emerald-100":"bg-amber-50"):"bg-white")}
       onClick={()=>onSelect(i)}><span className="text-sm font-medium text-slate-600">{["A","B","C","D"][i]}.</span><span className="text-xl">{option}</span></button>)}
   </div>;
@@ -73,6 +74,8 @@ export default function KenaliTenJourney({lesson, isPreview = true, onCoreComple
   const [countSpeaking,setCountSpeaking]=useState(false);
   const count=steps[step], example=step===0, done=marks.length===count;
   const q=bank[part*5+index], qc=q&&tenQuestionPresentation(q);
+  const askSlot=stage===4&&choice===null&&!result&&!finished?"question-"+(part*5+index):null;
+  const talking=useNumberPlayerChoices(player,"ten",askSlot,enabled&&last===askSlot?urls[askSlot]:null,qc?.prompt,q?.options);
   const practiceCount=practiceCards[practice]?.count;
   const flashCount=flashes[flash]?.count;
   const practiceCorrect=practice%3;
@@ -249,7 +252,7 @@ export default function KenaliTenJourney({lesson, isPreview = true, onCoreComple
       <h3 ref={quizQuestion} tabIndex={-1} className="text-xl font-extrabold">{qc.prompt}</h3>
       {qc.digit&&<p className="w-fit rounded-2xl bg-teal-50 px-5 py-2 text-5xl font-black">{qc.digit}</p>}
       {q.visual&&<Marbles count={q.visual.count} scatter={q.visual.layout==="scatter"}/>}
-      <Answers options={q.options} selected={choice} correct={q.correct_index} onSelect={chooseQuiz}/>
+      <Answers talking={talking} options={q.options} selected={choice} correct={q.correct_index} onSelect={chooseQuiz}/>
       {choice!==null&&<p role="status" className="rounded-xl bg-teal-50 p-3 text-lg">{choice===q.correct_index?"Betul! "+q.explanation:(q.visual?TEN_COPY["practice-retry"]:TEN_COPY.retry)}</p>}
       {choice===q.correct_index&&<button className={forward} onClick={()=>nextQuiz(choice)}>{index===4?"Lihat ringkasan":"Soalan seterusnya"}</button>}
       {part===1&&<button className={outline} onClick={()=>{setFinished(true);play("finish")}}>Tamat latihan pilihan</button>}

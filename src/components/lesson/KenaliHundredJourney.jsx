@@ -1,3 +1,4 @@
+import {useReviewedChoices} from "@/components/lesson/useNumberSpokenChoices";
 import {useReviewNumberProgress} from "@/lib/reviewNumberProgress";
 import ReviewNarration,{ReviewNarrationSwitch,reviewQuestionSlot,useReviewAnswerAudio} from "@/components/lesson/ReviewNarration";
 import SukuMissionSuccess from "@/components/lesson/SukuMissionSuccess";
@@ -98,14 +99,15 @@ function PickNumber({q,onNext,nextLabel,onCorrect,audioIndex,audioPrefix,touchFi
   const correct=selected===q.correctIndex;
   const [trays,T]=useState(0),[loose,L]=useState(0),[hint,H]=useState("");
   const counted=!touchFirst||trays===q.trays&&loose===q.loose;
+  const spoken=useReviewedChoices("hundred",selected===null&&counted?(audioPrefix??reviewQuestionSlot(audioIndex,"ask")):null,q.instruction,q.options);
   return <div className="space-y-3">
-    <ReviewNarration slot={audioPrefix?(touchFirst&&selected===null?null:audioPrefix+(selected===null?"":correct?"-jawapan":"-petunjuk")):reviewQuestionSlot(audioIndex,selected===null?"ask":correct?"correct":"retry")} waiting={voice.waiting}/>
+    <ReviewNarration slot={audioPrefix?(touchFirst&&selected===null&&!counted?null:audioPrefix+(selected===null?"":correct?"-jawapan":"-petunjuk")):reviewQuestionSlot(audioIndex,selected===null?"ask":correct?"correct":"retry")} waiting={voice.waiting} onClock={spoken.onClock}/>
     {touchFirst&&selected===null?<NumberTouchPrompt name="count42"/>:<p className="font-semibold">{q.instruction}</p>}
     {touchFirst?<Board {...q} interactive trayCount={trays} seedCount={loose}
       onTray={i=>{if(i===trays){T(i+1);H("");}else if(i>trays)H("Sentuh dulang bertanda anak panah dahulu.");}}
       onSeed={i=>{if(trays<q.trays){H("Sentuh semua dulang penuh dahulu.");return;}if(i===loose){L(i+1);H("");}else if(i>loose)H("Sentuh benih bertanda anak panah dahulu.");}}/>:<Board {...q}/>}
     {touchFirst&&<p role="status">{hint||(!counted?(trays<q.trays?"Kira dulang sepuluh-sepuluh dahulu.":"Sekarang bilang benih satu-satu."):"Sekarang pilih jumlah.")}</p>}
-    <div className="sq-choice-row" role="group" aria-label="Pilihan jawapan">{q.options.map((o,i)=><button key={o} type="button" className={selected===i&&correct?main:soft} disabled={correct||!counted} onClick={()=>{if(correct||!counted)return;S(i);if(i===q.correctIndex)voice.reward(onCorrect);}}>{o}</button>)}</div>
+    <div className="sq-choice-row" role="group" aria-label="Pilihan jawapan">{q.options.map((o,i)=><button data-suku-option-speaking={spoken.talking===i?"true":undefined} key={o} type="button" className={selected===i&&correct?main:soft} disabled={correct||!counted} onClick={()=>{if(correct||!counted)return;S(i);if(i===q.correctIndex)voice.reward(onCorrect);}}>{o}</button>)}</div>
     <p role="status" className="min-h-6">{selected!==null&&(correct?"Betul! "+q.number+" ialah "+q.word+".":q.hint)}</p>
     {correct&&<button className={main} onClick={()=>onNext(q.options[selected])}>{nextLabel}</button>}
   </div>;
