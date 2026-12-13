@@ -8,6 +8,7 @@ import SukatanDiagram,{sukatanIcon} from "./SukatanDiagram";
 import SukatanStoryHero from "./SukatanStoryHero";
 import SpokenChoiceButtons from "./SpokenChoiceButtons";
 import MissionEndReward from "./MissionEndReward";
+import SubtopicRewardNotice from "./SubtopicRewardNotice";
 import {spokenChoicePlan} from "@/lib/spokenChoicePlan.mjs";
 
 const title="text-xl font-black text-emerald-950 sm:text-2xl";
@@ -21,18 +22,22 @@ function DraftDiagram({media,spec,...attrs}){
  return <aside className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm" role="note">Rajah draf belum dipasang.</aside>;
 }
 
-export default function StudioDraftJourney({lesson,onExit}){
+export default function StudioDraftJourney({lesson,onExit,onPreviewComplete,live=false,rewardActions,onMap}){
  const parts=Object.fromEntries(lesson.blocks.map(b=>[b.block_type,b.content]));
  const media=parts.STORY_HOOK.suku_journey, all=parts.KNOWLEDGE_CHECK.questions;
  const [voice,setVoice]=useState(true),[phase,setPhase]=useState(0),[furthest,setFurthest]=useState(0);
  const [example,setExample]=useState(0),[taskIndex,setTask]=useState(0),[step,setStep]=useState(0),[taskWrong,setTaskWrong]=useState(false);
  const [memory,setMemory]=useState(0),[revealed,reveal]=useState(false);
+ const [settlement,setSettlement]=useState({core:null,bonus:null});
+ const [saving,setSaving]=useState(false),[serverError,setError]=useState(""),[checked,setChecked]=useState(null);
+ const actionBusy=React.useRef(false), selections=React.useRef({});
  const [page,setPage]=useState("core"),[index,setQuestion]=useState(0),[answer,setAnswer]=useState(null),[replay,setReplay]=useState(0);
  const go=n=>{setPhase(n);setFurthest(f=>Math.max(f,n));};
  const pickPhase=n=>{if(page==="core"&&phase<5&&n<=furthest)go(n);};
  const qIndex=page==="bonus"?index+5:index;
  const q=all[qIndex];
- const right=answer===q?.correct_index;
+ const right=live?checked?.index===qIndex&&checked?.choice===answer&&checked?.correct===true:answer===q?.correct_index;
+ const feedback=live?checked?.feedback:q?.explanation;
  const task=media.practice[taskIndex], stepSpec=task.steps[step];
  const taskDone=step>=task.steps.length;
  const flash=media.cards[memory];
@@ -43,10 +48,37 @@ export default function StudioDraftJourney({lesson,onExit}){
  const quizPlan=(phase===4||page==="bonus")&&answer===null?spokenChoicePlan(media.clips,"soalan-"+qIndex,q.options):null;
  const noAudio=Object.keys(media.clips||{}).length===0;
  const goodCue=narrated?"ready":undefined;
- const resetQuestion=()=>{setAnswer(null);setReplay(x=>x+1);};
+ const resetQuestion=()=>{setAnswer(null);setChecked(null);setError("");setReplay(x=>x+1);};
  function startBonus(){setQuestion(0);resetQuestion();setPage("bonus");}
- function endQuiz(){if(page==="bonus"){setPage("bonus-done");return;}go(5);void confetti({particleCount:50,disableForReducedMotion:true,zIndex:160});}
- function nextQuestion(){if(!right)return;if(index<4){setQuestion(n=>n+1);resetQuestion();}else endQuiz();}
+ async function chooseAnswer(i){
+  if(actionBusy.current||right)return;
+  if(!live){setAnswer(i);return;}
+  actionBusy.current=true;setSaving(true);setError("");
+  try {
+   const result=await rewardActions.onCheck(qIndex,i);
+   setChecked({index:qIndex,choice:i,...result});setAnswer(i);
+   if(result.correct===true)selections.current[qIndex]=i;
+  }catch{setError("Pilihan belum disemak. Sentuh jawapan sekali lagi.");}
+  finally{actionBusy.current=false;setSaving(false);}
+ }
+ async function nextQuestion(){
+  if(!right||actionBusy.current)return;
+  if(index<4){setQuestion(n=>n+1);resetQuestion();return;}
+  actionBusy.current=true;setSaving(true);setError("");
+  try{
+   if(live){
+    const bonus=page==="bonus";
+    const indexes=Array.from({length:5},(_,i)=>selections.current[i+(bonus?5:0)]);
+    const reward=await (bonus?rewardActions.onBonusComplete:rewardActions.onCoreComplete)(indexes);
+    if(!reward)throw Error("Ganjaran belum disahkan.");
+    setSettlement(s=>({...s,[bonus?"bonus":"core"]:reward}));
+   }
+   if(page==="bonus"){setPage("bonus-done");if(!live)onPreviewComplete?.();return;}
+   go(5);
+   void confetti({particleCount:50,disableForReducedMotion:true,zIndex:160});
+  }catch{setError("Kemajuan belum disimpan. Cuba tekan Selesai semula.");}
+  finally{actionBusy.current=false;setSaving(false);}
+ }
  function doTask(option){
   if(taskDone)return;
   if(option!==stepSpec.target){setTaskWrong(true);setReplay(r=>r+1);return;}
@@ -65,17 +97,17 @@ export default function StudioDraftJourney({lesson,onExit}){
  return <WangVoice.Provider value={{enabled:voice,mission:"studio-draft",clips:{}}}>
  <section className="mx-auto max-w-2xl space-y-4" aria-label={sectionName}>
  <header className="flex flex-wrap items-center justify-center gap-3"><h2 className={title}>{lesson.meta?.title||lesson.metadata?.title}</h2>
- <small className="rounded-lg bg-amber-100 px-2 py-1 font-semibold text-amber-950">Pratonton draf · Tidak menyimpan kemajuan</small>
+ {!live&&<small className="rounded-lg bg-amber-100 px-2 py-1 font-semibold text-amber-950">Pratonton draf · Tidak menyimpan kemajuan</small>}
  {noAudio?<small>Draf · audio Suku belum dijana</small>:<button type="button" aria-pressed={voice} className={WANG_BUTTON} onClick={()=>setVoice(x=>!x)}>Suara Suku: {voice?"Hidup":"Mati"}</button>}</header>
  {page==="core"&&<StudyQuestPreviewTrail stage={Math.min(phase,4)} furthest={Math.min(furthest,4)} done={phase===5} onSelect={pickPhase}/>}
  <article className={card}>
  {!quizPlan&&!taskPlan&&media.clips?.[cue]&&<WangNarration key={cue+":"+replay} slot={cue} clipUrl={media.clips[cue]} playbackRate={.88} waitForArt={cue==="opening"||cue==="closing"}
   onStatus={x=>{if(["ended","blocked","disabled"].includes(x))setClipDone(cue);else setClipDone("");}}/>}
  {page==="bonus-intro"?<><h3 className={title}>Latihan Bonus</h3><p>Nak cuba lagi? Jom jawab lima soalan bonus.</p>{action("Mula Bonus",startBonus)}</>:
- page==="bonus-done"?<><h3 className={title}>Syabas! Bonus selesai.</h3><p>Pratonton · +5 syiling contoh</p>{action("Kembali ke Misi Berjaya",()=>setPage("core"))}</>:
+ page==="bonus-done"?<><h3 className={title}>Syabas! Bonus selesai.</h3>{live?<SubtopicRewardNotice reward={settlement.bonus}/>:<p>Pratonton · +5 syiling contoh</p>}{action("Kembali ke Misi Berjaya",()=>setPage("core"))}</>:
  phase===5&&page==="core"?<><h3 className={title}>Misi Berjaya!</h3>{hero}
- <p>{closing.text}</p><MissionEndReward reward={previewMissionAward(media.kind)} preview hasClip={Boolean(media.clips?.closing)} voiceEnabled={voice} voiceStatus={narrated?"ended":"loading"} sound={false} onBonus={()=>setPage("bonus-intro")}/>
- <div className="flex flex-wrap justify-center gap-2">{action("Cuba Bonus",()=>setPage("bonus-intro"))}{onExit&&<button type="button" className={WANG_BUTTON} onClick={onExit}>Kembali ke Studio</button>}</div></>:
+ <p>{closing.text}</p><MissionEndReward reward={live?settlement.core:previewMissionAward(media.kind)} preview={!live} onMap={live?onMap:undefined} hasClip={Boolean(media.clips?.closing)} voiceEnabled={voice} voiceStatus={narrated?"ended":"loading"} sound={false} onBonus={()=>setPage("bonus-intro")}/>
+ <div className="flex flex-wrap justify-center gap-2">{action("Cuba Bonus",()=>setPage("bonus-intro"))}{live&&onMap?<button type="button" className={WANG_BUTTON} onClick={onMap}>Kembali ke Peta</button>:onExit&&<button type="button" className={WANG_BUTTON} onClick={onExit}>Kembali ke Studio</button>}</div></>:
  phase===0?<><div className="flex items-center gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-left" data-suku-greeting>
  <img src={portrait} width="56" height="56" alt="" className="size-12 shrink-0 rounded-full object-cover sm:size-14"/><div><p className="text-sm font-bold">Suku Penyu</p><p className="font-semibold">{opening.greeting}</p></div></div>
  <h3 className={title}>Misi: {opening.title}</h3>{hero}
@@ -96,9 +128,9 @@ export default function StudioDraftJourney({lesson,onExit}){
  {revealed&&action(memory===media.cards.length-1?"Pergi ke Pengukuhan":"Kad seterusnya",()=>{if(memory===media.cards.length-1){go(4);return;}setMemory(x=>x+1);reveal(false);})}</>:
  <><h3 className={title}>{page==="bonus"?"Bonus":"Pengukuhan"} · Soalan {index+1} / 5</h3>
  <p className="font-bold">{q.stem}</p>{diagram(q.visual)}
- <SpokenChoiceButtons key={qIndex+":"+replay} plan={quizPlan} choices={q.options} label="Pilihan jawapan" selected={answer} locked={right} active={answer===null} onChoose={setAnswer} onRestart={resetQuestion} groupCue={goodCue} rate={.88}/>
- {answer!==null&&<p role="status">{(right?"Betul! "+q.explanation:"Cuba lagi. "+(q.retry||"Lihat rajah."))}</p>}
- {right&&action(index<4?"Soalan seterusnya":page==="bonus"?"Selesai Bonus":"Selesai",nextQuestion)}</>}
+ <SpokenChoiceButtons key={qIndex+":"+replay} plan={quizPlan} choices={q.options} label="Pilihan jawapan" selected={answer} locked={right||saving} active={answer===null&&!saving} onChoose={chooseAnswer} onRestart={resetQuestion} groupCue={goodCue} rate={.88}/>
+ {answer!==null&&<p role="status">{(right?"Betul! "+feedback:"Cuba lagi. "+(q.retry||"Lihat rajah."))}</p>}
+ {serverError&&<p role="alert">{serverError}</p>}{saving?<button type="button" disabled className={WANG_PRIMARY}>Sedang menyemak…</button>:right&&action(index<4?"Soalan seterusnya":page==="bonus"?"Selesai Bonus":"Selesai",nextQuestion)}</>}
  </article>
  </section></WangVoice.Provider>;
 }

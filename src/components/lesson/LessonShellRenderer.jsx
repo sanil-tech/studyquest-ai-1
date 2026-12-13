@@ -29,6 +29,7 @@ import MissionCompleteBlock from "./blocks/MissionCompleteBlock";
 import ReviewedStudioJourney from "./ReviewedStudioJourney";
 import StudioDraftJourney from "./StudioDraftJourney";
 import {isStudioDraftJourney} from "@/data/kssr/draftStudioAdapter.mjs";
+import {isStudioVerifiedPackage,studioMedia,STUDIO_VERIFIED_FORMAT} from "../../../base44/shared/studioVerifiedContracts.mjs";
 import {isReviewedStudioLesson} from "@/lib/reviewedStudioJourney.mjs";
 
 const BLOCK_COMPONENTS = {
@@ -118,7 +119,10 @@ function KenaliSifarSavedStatus({ versionId }) {
 
 export default function LessonShellRenderer(props) {
   const candidate=props.lessonShell || props.lesson;
-  if(isStudioDraftJourney(candidate))return props.enableVisualDiagnostics?<StudioDraftJourney lesson={candidate}/>:<p role="status">Misi belum tersedia untuk murid.</p>;
+  if(isStudioDraftJourney(candidate))return props.enableVisualDiagnostics?<StudioDraftJourney lesson={candidate} onPreviewComplete={props.onVerifiedStudioPreviewComplete}/>:<p role="status">Misi belum tersedia untuk murid.</p>;
+  if(studioMedia(candidate)?.format===STUDIO_VERIFIED_FORMAT)return isStudioVerifiedPackage(candidate)&&props.studioRewardActions?.onCheck?
+    <StudioDraftJourney key={candidate.lesson_version_id} lesson={candidate} live rewardActions={props.studioRewardActions} onMap={props.onJourneyMap}/>:
+    <p role="status">Versi misi belum dapat disahkan.</p>;
   if(isReviewedStudioLesson(candidate))return <ReviewedStudioJourney lesson={candidate} onFinish={props.onLessonComplete} rewardActions={props.studioRewardActions} onMap={props.onJourneyMap} preview={props.enableVisualDiagnostics}/>;
   return <LegacyLessonShellRenderer {...props}/>;
 }

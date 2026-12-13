@@ -43,6 +43,7 @@ import { TEN_LESSON_NAME, studioBlockContent } from "../../base44/shared/studioS
 import { isKenaliSifarStory } from "@/lib/kenaliSifarStory";
 import { getSampleKSSRLesson } from "@/services/generateKSSRContent";
 import { findCuratedMathYear1Lesson } from "@/data/kssr/matematikTahun1";
+import { studioMedia, STUDIO_VERIFIED_FORMAT } from "../../base44/shared/studioVerifiedContracts.mjs";
 import AITutorPanel from "@/components/tutor/AITutorPanel";
 import { initializeTutorContext } from "@/services/aiTutorService";
 import { logTutorInteraction } from "@/services/database/tutorRepository";
@@ -342,6 +343,23 @@ function LessonPageContent() {
       return data.reward ? {...data.reward,celebration:data.celebration} : undefined;
     };
     return {onCoreComplete:answers=>submit("complete",answers),onBonusComplete:answers=>submit("bonus",answers)};
+  };
+  const studioRewardActions = (candidate) => {
+    const media=studioMedia(candidate);
+    if(media?.format!==STUDIO_VERIFIED_FORMAT)return rewardActions(media?.kind==="sebut-dan-tulis-waktu"?
+      "completeSebutWaktuPractice":media?.kind==="kenali-jam-dan-masa"?"completeKenaliJamPractice":"completeKenaliWaktuPractice",candidate.lesson_version_id);
+    if(isPreviewMode)return {};
+    const submit=async(mode,data)=>{
+      const child_session_token=getChildSessionToken();
+      if(!child_session_token)throw Error("Sahkan sesi murid.");
+      const res=await base44.functions.invoke("completeVerifiedStudioPractice",{mode,child_session_token,lesson_id:candidate.lesson_id,
+      lesson_version_id:candidate.lesson_version_id,mission_key:media.kind,...data});
+      if(res.data?.success!==true||mode==="complete"&&res.data?.completed!==true)throw Error("Kemajuan belum disahkan.");
+      if(mode==="check")return {correct:res.data.correct,feedback:res.data.feedback};
+      return res.data.reward?{...res.data.reward,celebration:res.data.celebration}:null;
+    };
+    return {onCheck:(index,choice)=>submit("check",{index,choice}),onCoreComplete:answers=>submit("complete",{answers}),
+      onBonusComplete:answers=>submit("bonus",{answers})};
   };
   const backToMissionMap=()=>navigate(fromAdminIsland?"/admin/content-studio/peta-pulau?bab="+(topicId==="6a67751abb108f8219842e86"?"5":"1"):missionMapPath(subjectId,topicId));
   const totalBlocks = sortedBlocks.length || 1;
@@ -682,10 +700,7 @@ function LessonPageContent() {
             studentName={studentName}
             enableVisualDiagnostics={isPreviewMode}
             onJourneyMap={backToMissionMap}
-            studioRewardActions={rewardActions(
-              v2LessonData.blocks?.some(b=>b.block_type==="STORY_HOOK"&&b.content?.suku_journey?.kind==="sebut-dan-tulis-waktu")?
-                "completeSebutWaktuPractice":v2LessonData.blocks?.some(b=>b.block_type==="STORY_HOOK"&&b.content?.suku_journey?.kind==="kenali-jam-dan-masa")?
-                "completeKenaliJamPractice":"completeKenaliWaktuPractice",v2LessonData.lesson_version_id)}
+            studioRewardActions={studioRewardActions(v2LessonData)}
           onLessonComplete={async (result) => {
             if (isPublishedKenaliSifar && result?.activityType === "lesson_reinforcement") {
               if (isPreviewMode) return;
