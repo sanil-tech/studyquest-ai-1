@@ -1,3 +1,4 @@
+import ReadWaktuLedaAdmin from "./admin/ReadWaktuLedaAdmin";
 import {JAM_AUDIO_SCRIPTS,JAM_MISSION} from "@/data/kssr/kenaliJamDraft.mjs";
 import {KENALI_JAM_COMPLETION} from "../../base44/shared/kenaliWaktuProgress.mjs";
 import {KW_REQUIRED_CLIPS} from "@/lib/kenaliWaktuAudit.mjs";
@@ -1635,6 +1636,7 @@ export default function AdminContentStudio() {
             </div>
           ) : activeLesson ? (
             <>
+              {activeMeta.sp_code==="5.2.3"&&workspaceView==="editor"&&<ReadWaktuLedaAdmin/>}
               {/* Bar Penukar Editor / Pratonton + Butang Jana Semula AI */}
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="inline-flex items-center gap-1 p-1 bg-[#EFF4F0] border border-[#DEE3D8] rounded-xl">
