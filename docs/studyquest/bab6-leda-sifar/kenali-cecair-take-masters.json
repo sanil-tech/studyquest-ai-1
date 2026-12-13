@@ -1,0 +1,150 @@
+{
+  "cuba-0-0": {
+    "input": "Sentuh jag kosong.\n\nJag A.\n\nJag B.\n\nJag C.\n\nJag D.",
+    "parts": [
+      {
+        "slot": "cuba-0-0",
+        "text": "Sentuh jag kosong."
+      },
+      {
+        "slot": "cuba-0-0-pilihan-0",
+        "text": "Jag A."
+      },
+      {
+        "slot": "cuba-0-0-pilihan-1",
+        "text": "Jag B."
+      },
+      {
+        "slot": "cuba-0-0-pilihan-2",
+        "text": "Jag C."
+      },
+      {
+        "slot": "cuba-0-0-pilihan-3",
+        "text": "Jag D."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3c6428f1ab65c8f2ae00768bad83257a_speech_41ffb95a.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "cuba-0-1": {
+    "input": "Sentuh tanda setengah untuk isi air.\n\nTanda suku.\n\nTanda setengah.\n\nTanda penuh.",
+    "parts": [
+      {
+        "slot": "cuba-0-1",
+        "text": "Sentuh tanda setengah untuk isi air."
+      },
+      {
+        "slot": "cuba-0-1-pilihan-0",
+        "text": "Tanda suku."
+      },
+      {
+        "slot": "cuba-0-1-pilihan-1",
+        "text": "Tanda setengah."
+      },
+      {
+        "slot": "cuba-0-1-pilihan-2",
+        "text": "Tanda penuh."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/00d73e869ec5ecf79a547240cf179b99_speech_1c310ad5.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "cuba-1-0": {
+    "input": "Sentuh botol yang berisi paling sedikit air.\n\nBotol A.\n\nBotol B.\n\nBotol C.",
+    "parts": [
+      {
+        "slot": "cuba-1-0",
+        "text": "Sentuh botol yang berisi paling sedikit air."
+      },
+      {
+        "slot": "cuba-1-0-pilihan-0",
+        "text": "Botol A."
+      },
+      {
+        "slot": "cuba-1-0-pilihan-1",
+        "text": "Botol B."
+      },
+      {
+        "slot": "cuba-1-0-pilihan-2",
+        "text": "Botol C."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/89724b22ef38f52e3af4975722f2eb1c_speech_864c88a4.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "soalan-0": {
+    "input": "Gelas mana kosong? Sentuh satu jawapan.\n\nGelas D.\n\nGelas B.\n\nGelas A.",
+    "parts": [
+      {
+        "slot": "soalan-0-stem",
+        "text": "Gelas mana kosong? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-0-pilihan-0",
+        "text": "Gelas D."
+      },
+      {
+        "slot": "soalan-0-pilihan-1",
+        "text": "Gelas B."
+      },
+      {
+        "slot": "soalan-0-pilihan-2",
+        "text": "Gelas A."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/96ef4610d6fbbb98a325f1f206d7ca21_speech_eafe06d5.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "soalan-1": {
+    "input": "Gelas mana berisi suku? Sentuh satu jawapan.\n\nGelas C.\n\nGelas A.\n\nGelas D.",
+    "parts": [
+      {
+        "slot": "soalan-1-stem",
+        "text": "Gelas mana berisi suku? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-1-pilihan-0",
+        "text": "Gelas C."
+      },
+      {
+        "slot": "soalan-1-pilihan-1",
+        "text": "Gelas A."
+      },
+      {
+        "slot": "soalan-1-pilihan-2",
+        "text": "Gelas D."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8370058c0f87e2b82daadc5562610b42_speech_98b1e846.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  },
+  "soalan-2": {
+    "input": "Gelas mana penuh? Sentuh satu jawapan.\n\nGelas D.\n\nGelas C.\n\nGelas A.",
+    "parts": [
+      {
+        "slot": "soalan-2-stem",
+        "text": "Gelas mana penuh? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-2-pilihan-0",
+        "text": "Gelas D."
+      },
+      {
+        "slot": "soalan-2-pilihan-1",
+        "text": "Gelas C."
+      },
+      {
+        "slot": "soalan-2-pilihan-2",
+        "text": "Gelas A."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4df3db34686465746569e62d497b725f_speech_6e168614.audio",
+    "voice": "Leda",
+    "model": "gemini_2_5_flash_tts"
+  }
+}
