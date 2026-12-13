@@ -175,11 +175,13 @@ export function JamPractice({onNext,clips={}}){
 }
 export function JamMemory({index,shown,revealed,onReveal,onNext,cue}){
  const c=JAM_CARDS[index];
- return <><h3 className="text-xl font-black text-emerald-950">Kad Ingat {index+1} / {JAM_CARDS.length}</h3>
-  <button type="button" data-jam-memory aria-pressed={shown} data-suku-next={!revealed?cue:undefined} className={WANG_BUTTON+" mx-auto flex w-full max-w-sm flex-col"} onClick={onReveal}>
+ return <div data-jam-memory-layout className="mx-auto grid w-full max-w-sm min-w-0 grid-cols-1 justify-items-center gap-4">
+  <h3 className="text-xl font-black text-emerald-950">Kad Ingat {index+1} daripada {JAM_CARDS.length}</h3>
+  <button type="button" data-jam-memory aria-pressed={shown} data-suku-next={!revealed?cue:undefined}
+   className={WANG_BUTTON+" w-full min-w-0 flex-col gap-3 rounded-2xl px-4 py-4 sm:px-5"} onClick={onReveal}>
    <JamClock {...c.view} alt={c.view.hands?"Dua jarum pada muka jam.":undefined}/>
-   {shown?<><span className="text-xl font-black" data-memory-answer>{c.term}</span><span>{c.definition}</span></>:<><span>{c.front}</span><span className="text-xs">Sentuh kad untuk semak</span></>}
+   {shown?<><span className="text-xl font-black" data-memory-answer>{c.term}</span><span className="text-base font-medium">{c.definition}</span></>:<><span className="text-lg font-extrabold">{c.front}</span><span className="text-sm font-semibold text-emerald-800">Sentuh kad untuk lihat jawapan</span></>}
   </button>
-  {revealed&&<button type="button" className={WANG_PRIMARY} data-suku-next={cue} onClick={onNext}>{index===JAM_CARDS.length-1?"Pergi ke Pengukuhan":"Kad seterusnya"}</button>}
- </>;
+  {revealed&&<button type="button" className={WANG_PRIMARY+" w-full sm:w-auto"} data-jam-memory-next data-suku-next={cue} onClick={onNext}>{index===JAM_CARDS.length-1?"Pergi ke Pengukuhan":"Kad seterusnya"}</button>}
+ </div>;
 }

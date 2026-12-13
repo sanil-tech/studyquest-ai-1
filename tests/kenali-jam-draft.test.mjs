@@ -91,3 +91,10 @@ test("Teroka menunjukkan contoh; hanya Cuba memberi kawalan langsung kepada muri
  assert.match(practice,/onMinuteStep=\{task.minute&&result!=="right"/);
  assert.equal(JAM_TASKS[2].minute,1);
 });
+
+test("Kad Ingat: kad dan butang navigasi berada dalam satu lajur",()=>{
+ const panels=readFileSync("src/components/lesson/KenaliJamPanels.jsx","utf8");
+ const memory=panels.split("export function JamMemory")[1];
+ assert.match(memory,/data-jam-memory-layout[^\n]*grid-cols-1/);
+ assert.match(memory,/data-jam-memory[\s\S]+<\/button>[\s\S]+revealed&&<button[^\n]*data-jam-memory-next/);
+});
