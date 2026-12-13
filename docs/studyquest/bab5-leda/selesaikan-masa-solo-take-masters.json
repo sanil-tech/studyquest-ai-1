@@ -518,5 +518,70 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2615cdd4018bdce160ea2aff04b4b400_speech_7d31a03b.audio",
     "model": "gemini_2_5_flash_tts",
     "voice": "Leda"
+  },
+  "betul-5": {
+    "prefix": "betul-5",
+    "parts": [
+      {
+        "slot": "betul-5",
+        "text": "Betul! Jarum panjang di enam. Jarum pendek di antara tujuh dengan lapan. Tekan Soalan seterusnya."
+      }
+    ],
+    "input": "Betul! Jarum panjang di enam. Jarum pendek di antara tujuh dengan lapan. Tekan Soalan seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fe856470cb6f62d860ea99567b6624b2_speech_dcfd0ef7.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "cuba-soalan-5": {
+    "prefix": "cuba-soalan-5",
+    "parts": [
+      {
+        "slot": "cuba-soalan-5",
+        "text": "Cuba lagi. Lihat jarum panjang, kemudian jarum pendek."
+      }
+    ],
+    "input": "Cuba lagi. Lihat jarum panjang, kemudian jarum pendek.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8c8a19f397bebf9a4e5a8be963d0113b_speech_0efe58cd.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "betul-6": {
+    "prefix": "betul-6",
+    "parts": [
+      {
+        "slot": "betul-6",
+        "text": "Betul! Dari Selasa hingga Khamis termasuk Rabu. Tekan Soalan seterusnya."
+      }
+    ],
+    "input": "Betul! Dari Selasa hingga Khamis termasuk Rabu. Tekan Soalan seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fac6600e8de4cae6b14b770f2c4fe212_speech_bc8d1c92.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "cuba-soalan-6": {
+    "prefix": "cuba-soalan-6",
+    "parts": [
+      {
+        "slot": "cuba-soalan-6",
+        "text": "Cuba lagi. Sebut setiap hari dari mula hingga akhir."
+      }
+    ],
+    "input": "Cuba lagi. Sebut setiap hari dari mula hingga akhir.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3ad385c868281a3086ad7e494def6521_speech_c48fc0ab.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "betul-7": {
+    "prefix": "betul-7",
+    "parts": [
+      {
+        "slot": "betul-7",
+        "text": "Betul! Esok ialah satu hari selepas Jumaat. Tekan Soalan seterusnya."
+      }
+    ],
+    "input": "Betul! Esok ialah satu hari selepas Jumaat. Tekan Soalan seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/72835de45d892eb1642b1446d96056e4_speech_329367e5.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
   }
 }
