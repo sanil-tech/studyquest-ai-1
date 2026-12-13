@@ -129,6 +129,9 @@ export default function StudioDraftJourney({lesson,onExit,onPreviewComplete,live
  const diagram=(spec,attrs)=> <DraftDiagram media={media} spec={spec} spokenChoice={spokenChoice} cueInProgress={cueInProgress} bodyCue={bodyCue} {...attrs}/>;
  const action=(label,onClick)=> <button type="button" className={WANG_PRIMARY} data-suku-next={goodCue} onClick={onClick}>{label}</button>;
  const opening=media.opening,closing=media.closing;
+ const closingMeasures=media.kind==="ukur-panjang"?media.explore[1]?.visual:null;
+ const bridgeRows=closingMeasures?.unit==="klip"?[...closingMeasures.rows].sort((a,b)=>b.amount-a.amount):[];
+
  const latestTask=media.practice[media.practice.length-1];
  const ending=phase===5;
  const scene=media.storyArt?.[ending?"ending":"opening"];
@@ -147,6 +150,11 @@ export default function StudioDraftJourney({lesson,onExit,onPreviewComplete,live
  {page==="bonus-intro"?<><h3 className={title}>Latihan Bonus</h3><p>Nak cuba lagi? Jom jawab lima soalan bonus.</p>{action("Mula Bonus",startBonus)}</>:
  page==="bonus-done"?<><h3 className={title}>Syabas! Bonus selesai.</h3>{live?<SubtopicRewardNotice reward={settlement.bonus}/>:<p>Pratonton · +5 syiling contoh</p>}{action("Kembali ke Misi Berjaya",()=>setPage("core"))}</>:
  phase===5&&page==="core"?<><h3 className={title}>Misi Berjaya!</h3>{hero}
+ {bridgeRows.length===2&&<div className="mx-auto grid w-full max-w-sm grid-cols-2 gap-2" aria-label="Ukuran jalur jambatan">
+  {bridgeRows.map((row,i)=><div key={row.label} className={`rounded-xl border p-2 text-sm font-bold ${i===0?"border-[#AACCF0] bg-[#EAF4FF] text-[#173D6C]":"border-[#E6C981] bg-[#FFF5D9] text-[#5F4018]"}`}>
+   <span className="block">{row.label}</span><span className="block text-base">{row.amount} {closingMeasures.unit}</span>
+  </div>)}
+ </div>}
  <p>{closing.text}</p><MissionEndReward reward={live?settlement.core:previewMissionAward(media.kind)} preview={!live} onMap={live?onMap:undefined} hasClip={Boolean(media.clips?.closing)} voiceEnabled={voice} voiceStatus={narrated?"ended":"loading"} sound={false} onBonus={()=>setPage("bonus-intro")}/>
  <div className="flex flex-wrap justify-center gap-2">{action("Cuba Bonus",()=>setPage("bonus-intro"))}{live&&onMap?<button type="button" className={WANG_BUTTON} onClick={onMap}>Kembali ke Peta</button>:onExit&&<button type="button" className={WANG_BUTTON} onClick={onExit}>Kembali ke Studio</button>}</div></>:
  phase===0?<><div className="flex items-center gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-left" data-suku-greeting>

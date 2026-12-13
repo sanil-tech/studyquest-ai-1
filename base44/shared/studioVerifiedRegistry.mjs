@@ -153,9 +153,9 @@ export const STUDIO_VERIFIED_REGISTRY=Object.freeze({
     ]
   },
   "ukur-panjang": {
-    "scriptHash": "b39d8a3b0e8ea007917d617fd33e47b35429cff3cbaddb33a6b135d83c1728c2",
-    "packageHash": "bba4983d40c5621ea100f1e4bdd0679c5d59043ddde76d158dbb7c349269974f",
-    "previousPublishedVersions": {"6b1e38e6b5cde665745de571":"a5435bda52142fe7e923136c791e3c0d3dbf43feffe0a3d80329677c0dfb15c8","6b1e7a5af2e3979f1dba3e53":"0e237e138a5a5719e5a3b1795e1d9578b451a8f0b38cbd9843b61aadb91c4b7b"},
+    "scriptHash": "290065fa500dc42dde8b6ca6e71b4cc29540c42164b700d0661276edba4b8f84",
+    "packageHash": "78a62148cb08794f0c8ccc0d2a7b05652e878efb6bd39128cee8a9b41b3738fa",
+    "previousPublishedVersions": {"6b1e38e6b5cde665745de571":"a5435bda52142fe7e923136c791e3c0d3dbf43feffe0a3d80329677c0dfb15c8","6b1e7a5af2e3979f1dba3e53":"0e237e138a5a5719e5a3b1795e1d9578b451a8f0b38cbd9843b61aadb91c4b7b","6b1e807a3f2a0f3b52ffc9fb":"bba4983d40c5621ea100f1e4bdd0679c5d59043ddde76d158dbb7c349269974f"},
     "exactSlots": [
       "opening",
       "closing",
