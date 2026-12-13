@@ -241,16 +241,15 @@ function BodyMeasure({kind}) {
 function MassRecord({spec,done,task,phase,options,onPick,spokenChoice,cueInProgress}){
  const comparable=spec.mode!=="different-units";
  const unit=spec.unit||"kiub";
- const unitWord=unit.toLowerCase();
  const steps=task?.steps;
  const focus=cueInProgress?steps?.[phase]?.focus:null;
  return <div className="space-y-2" aria-label="Rekod timbangan">
  {spec.rows.map((row,i)=>{
   const pick=options?.find(v=>[row.label,"Timbang "+row.label].some(x=>x.toLowerCase()===v.toLowerCase()));
   const measured=task?.interaction==="measure-compare"?done||phase>i:true;
-  const named=spokenChoice&&(spokenChoice.toLowerCase()===row.label.toLowerCase()||spokenChoice===pick);
+  const named=spokenChoice&&(spokenChoice.toLowerCase()===row.label.toLowerCase()||spokenChoice.startsWith(row.label+", ")||spokenChoice===pick);
   const count=measured?row.amount:0;
-  const body=<><svg viewBox="0 0 72 48" className="h-11 w-16 shrink-0" aria-hidden="true"><FruitShape x={36} y={28} label={row.label}/></svg>
+  const body=<><svg viewBox="0 0 72 48" className="h-11 w-16 shrink-0" aria-hidden="true"><FruitShape x={36} y={28} label={/^[ABC]$/.test(row.label)?"Paket "+row.label:row.label}/></svg>
     <span className="text-left"><span className="block font-bold">{row.label}</span>
      {measured&&comparable&&<span className="block text-sm">{row.amount} {unit}</span>}</span>
     {count>0&&<svg aria-hidden="true" viewBox={`0 0 ${count*17+3} 25`} className="ml-auto max-w-[48%] shrink h-8 w-36">

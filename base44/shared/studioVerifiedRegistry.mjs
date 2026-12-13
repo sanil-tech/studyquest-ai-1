@@ -481,8 +481,8 @@ export const STUDIO_VERIFIED_REGISTRY=Object.freeze({
     ]
   },
   "ukur-jisim": {
-    "scriptHash": "867beb95f3f9005a8211692347f5c51e753718127905b60250bc035e5f5b63ec",
-    "packageHash": "22bf95c3faca54bf51b02e6f6df8db52ea568a2d901cd6abf1a41a3ef7ebecc2",
+    "scriptHash": "4d98d88cf476ffec5cfd279e1fee705465a187b2f455c55d8e7d5de5642ad26a",
+    "packageHash": "bbaa51d2ac7fdeb890b9e4e2e0194c8fc09db5832f542536e1436938a2536ec4",
     "exactSlots": [
       "opening",
       "closing",
@@ -508,6 +508,7 @@ export const STUDIO_VERIFIED_REGISTRY=Object.freeze({
       "cuba-0-4-pilihan-0",
       "cuba-0-4-pilihan-1",
       "cuba-0-5",
+      "cuba-0-5-cuba",
       "cuba-0-5-pilihan-0",
       "cuba-0-5-pilihan-1",
       "cuba-0-cuba",
