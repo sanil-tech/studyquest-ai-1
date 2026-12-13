@@ -1,6 +1,5 @@
 // Annotated pause windows from the unchanged published master WAVs.
 // Cue rows bind to the exact audio URL, and never contain a correct-answer index.
-import {PECAHAN_LIVE_AUDIO} from "./pecahanLiveAudio.mjs";
 export const PECAHAN_CHOICE_CUES=Object.freeze({
   "satu-perdua--teras-1": {
     "script": "Apakah pecahan bahagian berwarna? Pilihan jawapan. satu perdua. Satu bulatan penuh.",
@@ -495,7 +494,38 @@ export const PECAHAN_CHOICE_CUES=Object.freeze({
     ]
   }
 });
-const cueSources=Object.fromEntries(Object.keys(PECAHAN_CHOICE_CUES).map(id=>[id,PECAHAN_LIVE_AUDIO[id]]));
+const cueSources={
+  "satu-perdua--teras-1": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/c45d07605433bc5291ac35bd7d769044_satu-perdua--teras-1.wav",
+  "satu-perdua--teras-2": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/71325ad891bc756933b3ac9dd900000d_satu-perdua--teras-2.wav",
+  "satu-perdua--teras-3": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/9ac3a26b4264a8197cbd69178c3b559f_satu-perdua--teras-3.wav",
+  "satu-perdua--teras-4": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/6e084069574f5fa4066ea749ec868aaa_satu-perdua--teras-4.wav",
+  "satu-perdua--teras-5": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/9506de858487e6641f10e96c9f806622_satu-perdua--teras-5.wav",
+  "satu-perdua--bonus-1": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/cbc152a899d3b851a86b2b25443e5878_satu-perdua--bonus-1.wav",
+  "satu-perdua--bonus-2": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/3afb28d7a22707c3d389ca609add35c5_satu-perdua--bonus-2.wav",
+  "satu-perdua--bonus-3": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/a057c575fd09bf648894e48b5d158888_satu-perdua--bonus-3.wav",
+  "satu-perdua--bonus-4": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/68651520f2e0c54b4a0267a8cf80b5f2_satu-perdua--bonus-4.wav",
+  "satu-perdua--bonus-5": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/d9c4fdd8eb2f9ae730fd440b804d05c7_satu-perdua--bonus-5.wav",
+  "satu-perempat--teras-1": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/d1dea29c247d4745eb220c21020e648d_satu-perempat--teras-1.wav",
+  "satu-perempat--teras-2": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/8264409594a46a9e1d0f399a217b17ec_satu-perempat--teras-2.wav",
+  "satu-perempat--teras-3": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/20cc8d2b8f39b11553074b2133ec7af2_satu-perempat--teras-3.wav",
+  "satu-perempat--teras-4": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/5530302fdb5711138decc69cf224f00f_satu-perempat--teras-4.wav",
+  "satu-perempat--teras-5": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/ff4f6a70a0a3301b6396973de73afb50_satu-perempat--teras-5.wav",
+  "satu-perempat--bonus-1": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/f255eecf0fc7399caa249b7108b8be8d_satu-perempat--bonus-1.wav",
+  "satu-perempat--bonus-2": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/7a95709dc6bd1bc9de6f86ff450ad50b_satu-perempat--bonus-2.wav",
+  "satu-perempat--bonus-3": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/e8e547fd00ce05cf2ed4dd1db50f4d98_satu-perempat--bonus-3.wav",
+  "satu-perempat--bonus-4": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/4fa4052f923495a793f7399d9bc7bcbb_satu-perempat--bonus-4.wav",
+  "satu-perempat--bonus-5": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/a8bdf97f0977e5f3d346070f12538489_satu-perempat--bonus-5.wav",
+  "dua-tiga-perempat--teras-1": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/8299d8d499687829c56ecda73d4ce1d4_dua-tiga-perempat--teras-1.wav",
+  "dua-tiga-perempat--teras-2": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/1fcd9e349aee531f8a327e6cb665629a_dua-tiga-perempat--teras-2.wav",
+  "dua-tiga-perempat--teras-3": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/3ac6f19079cc7ec13782762947abf2c5_dua-tiga-perempat--teras-3.wav",
+  "dua-tiga-perempat--teras-4": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/96916556bbb55797ed544b9262b7dc19_dua-tiga-perempat--teras-4.wav",
+  "dua-tiga-perempat--teras-5": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/ed175a55e8b48d1852013de6c59954cc_dua-tiga-perempat--teras-5.wav",
+  "dua-tiga-perempat--bonus-1": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/cc533763eb9b826209bf8c6217c38f2b_dua-tiga-perempat--bonus-1.wav",
+  "dua-tiga-perempat--bonus-2": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/487b627c2a51dce9d2040c59c6d0cbdc_dua-tiga-perempat--bonus-2.wav",
+  "dua-tiga-perempat--bonus-3": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/a2799c0bea18b4448517818c23823c48_dua-tiga-perempat--bonus-3.wav",
+  "dua-tiga-perempat--bonus-4": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/772e0f6a6e61aae51272b38f8ee96dec_dua-tiga-perempat--bonus-4.wav",
+  "dua-tiga-perempat--bonus-5": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/4ab3a0cf1197bc5951f6d7f7c94ea178_dua-tiga-perempat--bonus-5.wav"
+};
 export function pecahanChoiceWindows(mission,slot,url,count){
  const id=mission+"--"+slot;
  const cue=PECAHAN_CHOICE_CUES[id];

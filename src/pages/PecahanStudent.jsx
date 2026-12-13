@@ -209,12 +209,13 @@ function StageNarration({slot,story=false,onEnded,fallback,onStatus,replay=false
   }
   function stop(){window.cancelAnimationFrame(raf);raf=0;sync(false);}
   function frame(){raf=0;if(node.paused||node.ended)return stop();sync(true);raf=window.requestAnimationFrame(frame);}
-  function play(){if(!raf)frame();}
+  function play(){if(!raf&&node.readyState>=3)frame();}
   const endEvents=["pause","ended","waiting","seeking","emptied","error"];
   node.addEventListener("playing",play);
+  node.addEventListener("seeked",play);
   for(const name of endEvents)node.addEventListener(name,stop);
   if(!node.paused && node.readyState>=3)play();
-  return ()=>{stop();node.removeEventListener("playing",play);for(const name of endEvents)node.removeEventListener(name,stop);};
+  return ()=>{stop();node.removeEventListener("playing",play);node.removeEventListener("seeked",play);for(const name of endEvents)node.removeEventListener(name,stop);};
  },[url,enabled,choiceWindows,onSpokenChoice]);
  if(!url||!enabled)return fallback??null;
  return <><audio data-suku-voice key={url} ref={audio} src={url} preload="auto" onError={()=>setBlocked(true)} onPlaying={()=>{setBlocked(false);onStatus?.("playing");}} onEnded={()=>{onStatus?.("ended");if(onEnded){onEnded();setBlocked(true);}}}/>
