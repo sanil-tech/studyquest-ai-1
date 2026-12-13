@@ -1,7 +1,7 @@
 import React,{useRef,useState} from "react";
 import sukuPortrait from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
 import {KENALI_WAKTU_GREETING,KENALI_WAKTU_STORY,KENALI_WAKTU_MISSION,KENALI_WAKTU_OPENING_CLIP,KENALI_WAKTU_NOON_TEXT,KENALI_WAKTU_NOON_CLIP} from "@/lib/kenaliWaktuOpening.mjs";
-import {KW_AUDIT_CLIPS,KW_DAY_TEXT,KW_NIGHT_COMPARE,KW_NIGHT_TEXT,KW_MIDNIGHT_TEXT,KW_ORAL_IMAGE,KW_ORAL_ALT,KW_ORAL_PROMPT,KW_ORAL_RESPONSE,KW_ORAL_CLUE,KW_COMPARE_ART,KW_BONUS_INTRO,kwNarrationRate} from "@/lib/kenaliWaktuAudit.mjs";
+import {KW_AUDIT_CLIPS,KW_DAY_TEXT,KW_NIGHT_COMPARE,KW_NIGHT_TEXT,KW_MIDNIGHT_TEXT,KW_ORAL_IMAGE,KW_ORAL_ALT,KW_ORAL_PROMPT,KW_ORAL_RESPONSE,KW_ORAL_CLUE,KW_COMPARE_ART,KW_BONUS_INTRO,KW_ROUTINE_QUESTIONS,KW_ROUTINE_CLIPS,kwNarrationRate} from "@/lib/kenaliWaktuAudit.mjs";
 import useKenaliWaktuCue from "@/components/lesson/useKenaliWaktuCue";
 import StudyQuestPreviewTrail from "@/components/StudyQuestPreviewTrail";
 import KenaliWaktuDial,{KenaliWaktuScene} from "@/components/lesson/KenaliWaktuDial";
@@ -22,6 +22,7 @@ export default function ReviewedStudioJourney({lesson,onFinish,onMap,preview}){
  const [voice,setVoice]=useState(true),[trail,setTrail]=useState({stop:0,furthest:0,done:false}),[look,setLook]=useState(-1),[seen,setSeen]=useState([]);
  const [shown,setShown]=useState(false),[memory,setMemory]=useState(0),[remembered,setRemembered]=useState([]),[dial,setDial]=useState(INITIAL_TIME_DIAL);
  const [oralOpen,setOralOpen]=useState(false),[oralChecked,setOralChecked]=useState(false);
+ const [routine,setRoutine]=useState({id:null,pick:0});
  const [page,setPage]=useState("core"),[qIndex,setQIndex]=useState(0),[answer,setAnswer]=useState(null),[attempt,setAttempt]=useState(0);
  const [firstTry,setFirstTry]=useState(0),[mistake,setMistake]=useState(false),[saving,setSaving]=useState(false),[error,setError]=useState("");
  const busy=useRef(false),saved=useRef(false);
@@ -36,13 +37,16 @@ export default function ReviewedStudioJourney({lesson,onFinish,onMap,preview}){
  const compare=media.siangMalam||[KW_DAY_TEXT,KW_NIGHT_COMPARE];
  const compareArt=media.compareArt||KW_COMPARE_ART;
  const oral=media.sayPicture||{image:KW_ORAL_IMAGE,prompt:KW_ORAL_PROMPT,response:KW_ORAL_RESPONSE,clue:KW_ORAL_CLUE};
+ const routineQuestions=media.routineQuestions||KW_ROUTINE_QUESTIONS;
+ const routineSlot=routine.id?"rutin-"+routine.id:null;
+ const routineQuestion=routineQuestions[routine.id];
  const canContinueMemory=remembered.includes(memory);
  const clip=page==="bonus-intro"?"bonus-intro":page==="bonus-done"?"bonus-done":trail.done&&page!=="bonus"?"closing":
   phase===0?"opening":phase===1?(look<0?"siang-malam":"teroka-"+look):phase===2?null:
-  phase===3?(oralOpen?(oralChecked?"cerita-jawapan":"cerita-gambar"):(shown?"ingat-"+memory:memory===0&&!canContinueMemory?"ingat":"ingat-teka")):
+  phase===3?(oralOpen?(oralChecked?(routineSlot||"cerita-jawapan"):"cerita-gambar"):(shown?"ingat-"+memory:memory===0&&!canContinueMemory?"ingat":"ingat-teka")):
   !q?null:answer===null?"soalan-"+bankIndex:right?"betul-"+bankIndex:"retry";
- const narrationUrl=clip==="opening"?KENALI_WAKTU_OPENING_CLIP:clip==="teroka-1"?KENALI_WAKTU_NOON_CLIP:KW_AUDIT_CLIPS[clip]||media.clips[clip];
- const cueKey=clip&&narrationUrl?clip+":"+attempt+(clip==="ingat-teka"?":"+memory:""):null;
+ const narrationUrl=clip==="opening"?KENALI_WAKTU_OPENING_CLIP:clip==="teroka-1"?KENALI_WAKTU_NOON_CLIP:KW_AUDIT_CLIPS[clip]||media.clips[clip]||KW_ROUTINE_CLIPS[clip];
+ const cueKey=clip&&narrationUrl?clip+":"+attempt+(clip==="ingat-teka"?":"+memory:clip===routineSlot?":"+routine.pick:""):null;
  const {cue,onStatus}=useKenaliWaktuCue(cueKey,voice);
  function choose(i){
   if(right||!q)return;
@@ -104,7 +108,18 @@ export default function ReviewedStudioJourney({lesson,onFinish,onMap,preview}){
     <p className="font-semibold">{oral.prompt}</p>
     {oralChecked?<><div role="status" className="space-y-1 rounded-xl bg-emerald-50 p-3 text-emerald-950" data-oral-answer>
       <p className="text-sm font-bold">Contoh jawapan</p><p>{oral.response}</p><p>{oral.clue}</p>
-     </div><button type="button" className={WANG_PRIMARY} data-suku-next={cue} onClick={go}>Pergi ke Pengukuhan</button></>:
+     </div>
+    <section className="mx-auto w-full max-w-md space-y-3 rounded-xl border border-emerald-200 bg-white p-3 sm:p-4" aria-labelledby="kenali-rutin-title" data-routine-reflection>
+      <h4 id="kenali-rutin-title" className="text-lg font-extrabold text-emerald-950">Giliran kamu</h4>
+      <p className="text-sm">Pilih satu waktu. Ceritakan apa yang kamu biasa buat.</p>
+      <div className="grid grid-cols-2 gap-2" role="group" aria-label="Pilih waktu untuk bercerita">
+       {TIME_PERIODS.map(p=><button key={p.id} type="button" className={WANG_BUTTON+" w-full min-w-0 justify-center"} aria-pressed={routine.id===p.id}
+          onClick={()=>setRoutine(s=>({id:p.id,pick:s.pick+1}))}>{p.title}</button>)}
+      </div>
+      {routineQuestion&&<p role="status" className="rounded-lg bg-emerald-50 px-3 py-2 text-base font-semibold text-emerald-950" data-routine-question>{routineQuestion}</p>}
+      <p className="text-sm text-emerald-900">Jawapan kamu boleh berbeza daripada jawapan kawan.</p>
+    </section>
+    <button type="button" className={WANG_PRIMARY} data-suku-next={cue} onClick={go}>Pergi ke Pengukuhan</button></>:
     <button type="button" className={WANG_PRIMARY} data-suku-next={cue} onClick={()=>setOralChecked(true)}>Semak jawapan</button>}
     <button type="button" className={WANG_BUTTON} onClick={()=>setOralOpen(false)}>Kembali ke Kad Ingat</button></>:
    phase===3?<><h3 className={title}>Kad Ingat {memory+1} / {recap.length}</h3>
@@ -118,7 +133,7 @@ export default function ReviewedStudioJourney({lesson,onFinish,onMap,preview}){
     </button>
     <span className="sr-only" role="status">{shown?recap[memory].term+". "+recap[memory].definition:""}</span>
     {memory<recap.length-1?<button className={WANG_PRIMARY} disabled={!canContinueMemory} data-suku-next={canContinueMemory?cue:undefined} onClick={()=>{setMemory(i=>i+1);setShown(false)}}>Kad seterusnya</button>:
-    <button type="button" className={WANG_PRIMARY} disabled={remembered.length!==recap.length} data-suku-next={remembered.length===recap.length?cue:undefined} onClick={()=>{setOralChecked(false);setOralOpen(true)}}>Ceritakan gambar</button>}</>:
+    <button type="button" className={WANG_PRIMARY} disabled={remembered.length!==recap.length} data-suku-next={remembered.length===recap.length?cue:undefined} onClick={()=>{setOralChecked(false);setRoutine({id:null,pick:0});setOralOpen(true)}}>Ceritakan gambar</button>}</>:
    q?<><h3 className={title}>{page==="bonus"?"Bonus":"Pengukuhan"} · Soalan {qIndex+1} / {entries.length}</h3>
      <p className="font-bold">{q.stem}</p>{qScene>=0?<KenaliWaktuScene index={qScene}/>:q.custom_image_url&&<img className="mx-auto w-full max-w-xs rounded-xl" src={q.custom_image_url} alt="Rajah berdasarkan petunjuk dalam soalan"/>}
      <div className="grid gap-2 sm:grid-cols-2" role="group" aria-label="Pilihan jawapan" data-suku-actions={!right?cue:undefined}>{q.options.map((v,i)=><button className={WANG_BUTTON+" w-full"} key={v} aria-pressed={answer===i} disabled={right} onClick={()=>choose(i)}>{v}</button>)}</div>

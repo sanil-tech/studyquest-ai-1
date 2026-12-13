@@ -7,7 +7,7 @@ import {TIME_PERIODS,TIME_DIAL_INTRO} from '../src/lib/kenaliWaktuDial.mjs';
 test('Penambahbaikan audit mempunyai ilustrasi, arahan dan semua klip dalam rekod versi',()=>{
  const media=d.story.sukuJourney;
  assert.deepEqual(Object.keys(media.clips).sort(),[...KW_REQUIRED_CLIPS].sort());
- assert.equal(KW_REQUIRED_CLIPS.length,43);
+ assert.equal(KW_REQUIRED_CLIPS.length,47);
  assert.ok(Object.values(media.clips).every(s=>s.startsWith('https://media.base44.com/files/public/')));
  assert.match(media.siangMalam[0],/siang/); assert.match(media.siangMalam[1],/malam/i);
  assert.ok(media.explore[3].includes(KW_MIDNIGHT_TEXT));
@@ -44,4 +44,15 @@ test('Perbandingan siang dan malam menggunakan gambar khas, berasingan daripada 
  assert.notEqual(pics[0].url,pics[1].url);
  assert.match(pics[0].alt,/Matahari/); assert.match(pics[1].alt,/Bulan dan bintang/);
  assert.ok(pics.every(p=>p.url.startsWith("https://media.base44.com/images/public/")));
+});
+
+test('Soalan rutin ikut pilihan empat waktu dengan audio, tanpa menambah soalan bermarkah',()=>{
+ const media=d.story.sukuJourney;
+ assert.deepEqual(Object.keys(media.routineQuestions),TIME_PERIODS.map(p=>p.id));
+ for(const period of TIME_PERIODS){
+   assert.equal(media.routineQuestions[period.id],"Waktu "+period.title.toLowerCase()+". Apa yang biasa kamu buat?");
+   assert.ok(media.clips["rutin-"+period.id]);
+   assert.equal(kwNarrationRate("rutin-"+period.id),.88);
+ }
+ assert.equal(d.questions.length,10);
 });
