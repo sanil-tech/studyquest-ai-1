@@ -1,0 +1,39 @@
+import React from "react";
+
+const fills=["#f9aa66","#69d5c3","#aaadfc","#f8d87d","#f298b5","#77c6f0"];
+const ink="#17384c";
+const targetAt={"muka-atas":[35,24],"muka-depan":[33,48],"sisi-kanan":[59,41],"sisi-depan":[36,31],"bucu-depan":[21,32],"bucu-atas":[36,11],"bucu-puncak":[35,10],"tapak-atas":[35,20],"tapak-bawah":[35,60],lengkung:[55,43],"bucu-kiri":[10,63],"bucu-kanan":[62,63],"sisi-atas":[36,12],"sisi-bawah":[36,63],"sisi-kiri":[10,36],"muka-tengah":[36,39]};
+function name(token){return String(token??"").split("@")[0];}
+export function ShapeMark({token,tone=0,label,showCue=true,width=74}){
+ const kind=name(token), tag=String(token??"").split("@")[1],fill=fills[tone%fills.length],dark="#177f8b",stroke=ink;
+ const front={fill,stroke,strokeWidth:2.5,strokeLinejoin:"round"};
+ const box=["kubus","kuboid","dadu","kotak-kasut","kotak-pensel"].includes(kind);
+ const cylinder=["silinder","tin","kapur"].includes(kind);
+ const sphere=["sfera","bola","manik"].includes(kind);
+ const cone=["kon","topi-pesta"].includes(kind);
+ const pyramid=kind==="piramid-persegi";
+ const rect=kind==="segi-empat-sama"||kind==="segi-empat-tepat";
+ const cube=kind==="kubus"||kind==="dadu";
+ const layout=tag?.startsWith("slot-")?{opacity:.48,strokeDasharray:"4 3"}:{};
+ const pos=targetAt[tag];
+ return <svg role={label?"img":undefined} aria-label={label} aria-hidden={label?undefined:true} width={width} height={width} viewBox="0 0 74 74" className="max-w-full shrink-0" style={layout}>
+ {token==null?<rect x="8" y="10" width="58" height="54" rx="8" fill="#fff" stroke="#71849c" strokeWidth="2" strokeDasharray="5 3"/>:
+ <g transform={tag==="pusing"?"rotate(31 37 37)":tag==="tegak"?"rotate(90 37 37)":tag?.includes("terbalik")?"rotate(180 37 37)":tag==="kecil"?"translate(10 10) scale(.72)":undefined}>
+ {box&&<><path d={cube?"M21 32l13-13h25l-13 13z":"M10 35l13-14h42L53 35z"} {...front} fill={fill}/><path d={cube?"M46 32l13-13v23L46 58z":"M53 35l12-14v24L53 59z"} {...front} fill={dark}/><path d={cube?"M21 32h25v26H21z":"M10 35h43v24H10z"} {...front}/>{kind==="dadu"&&<><circle cx="27" cy="38" r="2.6" fill={ink}/><circle cx="39" cy="50" r="2.6" fill={ink}/></>}{kind==="kotak-kasut"&&<path d="M10 41h43l12-14" fill="none" stroke={stroke} strokeWidth="2"/>}</>}
+ {cylinder&&<><path d="M17 20v36c0 12 40 12 40 0V20" {...front}/><ellipse cx="37" cy="20" rx="20" ry="8" {...front} fill="#fdfcf3"/>{kind==="tin"&&<path d="M17 33q20 11 40 0M17 46q20 11 40 0" fill="none" stroke={stroke} strokeWidth="2"/>}</>}
+ {sphere&&<><circle cx="37" cy="37" r="26" {...front}/><path d="M45 15a26 26 0 0 1-21 45c16 2 26-10 26-26 0-7-2-13-5-19" fill={dark} opacity=".4"/><path d="M24 27q3-6 10-6" fill="none" stroke="#fff" strokeWidth="3" opacity=".85" strokeLinecap="round"/></>}
+ {cone&&<path d="M35 10L13 57C13 69 61 69 61 57Z M13 57C18 49 56 49 61 57" {...front}/>}
+ {pyramid&&<><path d="M36 10L9 54l39 12 17-17Z" {...front}/><path d="M36 10l12 56 17-17Z" {...front} fill={dark}/></>}
+ {rect&&<rect x={kind==="segi-empat-sama"?13:7} y={kind==="segi-empat-sama"?13:20} width={kind==="segi-empat-sama"?48:60} height={kind==="segi-empat-sama"?48:36} {...front}/>}
+ {kind==="segi-tiga"&&<path d="M36 11L10 63h52Z" {...front}/>}
+ {kind==="bulatan"&&<circle cx="37" cy="37" r="26" {...front} fill={tag==="biru"?"#8fd4ff":fill}/>}
+ {showCue&&pos&&<circle cx={pos[0]} cy={pos[1]} r={tag?.startsWith("bucu")?4.5:6} fill="#ed2870" stroke="white" strokeWidth="2"/>}
+ {showCue&&tag==="lengkung"&&<path d="M37 11a26 26 0 0 1 26 26" fill="none" stroke="#ed2870" strokeWidth="4" strokeLinecap="round"/>}
+ </g>}
+ </svg>;
+}
+export function shapeToken(label){
+ const n=String(label).toLowerCase();
+ return [["piramid","piramid-persegi"],["kotak kasut","kotak-kasut"],["kotak pensel","kotak-pensel"],["topi pesta","topi-pesta"],["segi empat tepat","segi-empat-tepat"],["segi empat sama","segi-empat-sama"],["segi tiga","segi-tiga"],["bulatan","bulatan"],["kelopak","bulatan"],["dadu","dadu"],["kuboid","kuboid"],["kubus","kubus"],["silinder","silinder"],["sfera","sfera"],["bola","bola"],["tin","tin"],["kon","kon"]].find(([word])=>n.includes(word))?.[1];
+}
+export default ShapeMark;
