@@ -1,0 +1,67 @@
+{
+  "opening": {
+    "prefix": "opening",
+    "parts": [
+      {
+        "slot": "opening",
+        "text": "Hai, apa khabar? Dah sedia untuk mulakan pengembaraan hari ini? Aina dan Adam hendak menjemput kawan ke pesta benih. Tiga kad jemputan masih kosong. Mari baca jam dan jalur hari atau bulan. Kemudian bantu siapkan kad jemputan."
+      }
+    ],
+    "input": "Hai, apa khabar? Dah sedia untuk mulakan pengembaraan hari ini? Aina dan Adam hendak menjemput kawan ke pesta benih. Tiga kad jemputan masih kosong. Mari baca jam dan jalur hari atau bulan. Kemudian bantu siapkan kad jemputan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7acbcad2938f0b1113dddd93dd1aee13_speech_3d69bd6d.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "closing": {
+    "prefix": "closing",
+    "parts": [
+      {
+        "slot": "closing",
+        "text": "Syabas! Kad jemputan sudah siap. Kamu sudah boleh membaca petunjuk masa dan waktu. Terima kasih!"
+      }
+    ],
+    "input": "Syabas! Kad jemputan sudah siap. Kamu sudah boleh membaca petunjuk masa dan waktu. Terima kasih!",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8f35694d13a74a0111f46151373f998a_speech_366e7eb4.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "teroka-0-0": {
+    "prefix": "teroka-0-0",
+    "parts": [
+      {
+        "slot": "teroka-0-0",
+        "text": "Aina menyiram bunga. Apakah waktu pada jam? Tekan Lihat langkah seterusnya."
+      }
+    ],
+    "input": "Aina menyiram bunga. Apakah waktu pada jam? Tekan Lihat langkah seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/61c5f73a1cf83be4e26ae428cf0aea52_speech_b4eabd1b.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "teroka-0-1": {
+    "prefix": "teroka-0-1",
+    "parts": [
+      {
+        "slot": "teroka-0-1",
+        "text": "Jarum panjang di nombor tiga. Itu suku. Tekan Lihat langkah seterusnya."
+      }
+    ],
+    "input": "Jarum panjang di nombor tiga. Itu suku. Tekan Lihat langkah seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/13bea992c3ead1fbd5b4a35ec3793dc5_speech_c075886b.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "teroka-0-2": {
+    "prefix": "teroka-0-2",
+    "parts": [
+      {
+        "slot": "teroka-0-2",
+        "text": "Jarum pendek sudah melepasi lapan. Sebut pukul lapan suku. Tekan Contoh seterusnya."
+      }
+    ],
+    "input": "Jarum pendek sudah melepasi lapan. Sebut pukul lapan suku. Tekan Contoh seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0dd54c6b524eb8a5ed1ce35ffcc92b50_speech_ce132c13.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  }
+}
