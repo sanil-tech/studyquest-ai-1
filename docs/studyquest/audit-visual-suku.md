@@ -28,3 +28,9 @@ Ilustrasi Kenali Panjang Objek menggunakan rujukan visual Kenali Jam dan Masa. P
 - Lima soalan teras dan lima soalan bonus diselesaikan dalam pratonton tanpa audio. Enam petunjuk disesuaikan supaya menyebut unit/objek yang ditanya. Jawapan dan indeks kekal.
 - Ilustrasi jambatan dirujuk kepada Kenali Panjang Objek: pondok, watak, blok, jalur kuning dan klip konsisten. Jalur biru berpindah dari meja ke atas blok. Rajah pembelajaran, bukan perspektif ilustrasi, menjadi asas ukuran.
 - Selepas audio lengkap, ulang pratonton dan sahkan timing dengan audio hidup; barulah terbit dan uji lawatan live pada Morry.
+
+## Kenali Jisim Objek
+- Mulakan penimbang kosong dan seimbang. Piring bergerak apabila buah diletak: betik di kiri turun, mangga di kanan naik; dua kotak sama berat menyamakan tinggi piring.
+- Pemilihan buah/kotak dibuat terus pada objek bergambar; butang berlabel kekal sebagai alternatif. Pilihan salah sebelum penimbangan tidak mengubah rajah dan mendapat petunjuk khusus objek.
+- Kad Ingat mengaitkan dua kotak sama besar dengan kandungan berbeza. Pengukuhan alat menimbang mendapat petunjuk yang tepat tanpa menukar jawapan.
+- Ilustrasi buku cerita guna rujukan pondok dan watak yang sama. Dalam penutup, mangga berpindah ke dalam bakul; betik kekal. Jangan gunakan perspektif gambar sebagai bukti jisim.
