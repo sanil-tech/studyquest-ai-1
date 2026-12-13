@@ -55,7 +55,13 @@ export default function DataDiagram({spec,task,onPick,selected=[],done=false}){
  const progressive=task&&spec.kind==="tally-table"&&task.tapOrder.length>1;
  let body;
  if(spec.kind==="objects")body=<Objects items={spec.objects}/>;
- else if(spec.kind==="sort")body=<><Objects items={task?task.items:spec.objects} onPick={onPick} selected={selected}/><div className="flex justify-center gap-2">{spec.categories.map(k=><span key={k} className="rounded-lg bg-amber-100 p-2 font-bold"><span aria-hidden="true">🧺 {dataIcon(k)} </span>{k}</span>)}</div></>;
+ else if(spec.kind==="sort"){
+  const remaining=(task?task.items:spec.objects).filter(x=>!selected.includes(x));
+  body=<><Objects items={remaining} onPick={onPick}/><div className="flex flex-wrap justify-center gap-2">{spec.categories.map(k=>{
+   const inside=selected.filter(x=>base(x)===k.toLowerCase());
+   return <div key={k} className="rounded-lg bg-amber-100 p-2 font-bold"><p><span aria-hidden="true">🧺 {dataIcon(k)} </span>{k}</p>{inside.length>0&&<Objects items={inside.map(base)}/>}</div>;
+  })}</div></>;
+ }
  else if(spec.kind==="tally")body=<Table spec={{title:spec.category,groups:{[spec.category]:spec.total},revealCounts:false}}/>;
  else if(spec.kind==="tally-table")body=<>{progressive&&<Objects items={task.items} onPick={onPick} selected={selected}/>}<Table spec={spec} override={progressive?{[Object.keys(spec.groups)[0]]:selected.length}:null}/></>;
  else if(spec.kind==="pictograph"||spec.kind==="assemble-pictograph")body=<Pictograph {...{spec,onPick,task,selected,done}}/>;
