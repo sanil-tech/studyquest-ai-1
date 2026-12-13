@@ -1,3 +1,4 @@
+import { STUDIO_SUKATAN_TOPIC, publishedSukatanMission, verifiedSukatanBlocks } from "../../shared/studioVerifiedContracts.mjs";
 import {reviewedAddSubMission,verifiedAddSubMarker} from "../../shared/reviewedAddSubRelease.mjs";
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.40';
 import { isAdminOrTeacher } from '../../shared/authGuard.ts';
@@ -96,6 +97,10 @@ Deno.serve(async (req) => {
         topicLessons = await db.entities.Lesson.filter({ topic_id: lesson.topic_id }).catch(() => []);
       }
     } else if (topicIdParam) {
+      if (topicIdParam === STUDIO_SUKATAN_TOPIC && !(isPreviewParam && canPreviewDrafts)) {
+        return Response.json({success:false,error:"Pilih satu misi daripada Pulau Sukatan.",code:"subtopic_required"},
+          {status:409,headers:resHeaders});
+      }
       if (topicIdParam === NUMBER_PRODUCTION_TOPIC && !isPreviewParam) {
         return Response.json({
           success: false, error: "Pilih satu subtopik daripada peta Nombor hingga 100.",
@@ -135,6 +140,39 @@ Deno.serve(async (req) => {
     const topicId = lesson?.topic_id;
     if (topicIdParam && lesson?.topic_id && topicIdParam !== lesson.topic_id && (lessonIdToFetch || lessonVersionIdParam)) {
       return Response.json({success:false,error:"Bab dalam pautan ini tidak sepadan dengan misi.",code:"lesson_topic_mismatch"},{status:409,headers:resHeaders});
+    }
+
+    // The live island serves only the requested verified mission, never the generic chapter shell.
+    if ((topicIdParam === STUDIO_SUKATAN_TOPIC || lesson?.topic_id === STUDIO_SUKATAN_TOPIC) &&
+        !(isPreviewParam && canPreviewDrafts)) {
+      const mission = publishedSukatanMission(lesson);
+      const versionId = lesson?.published_version_id;
+      if (!mission || (lessonVersionIdParam && lessonVersionIdParam !== versionId)) {
+        return Response.json({success:false,error:"Misi ini belum tersedia. Pilih misi di Pulau Sukatan.",code:"sukatan_mission_unavailable"},
+          {status:404,headers:resHeaders});
+      }
+      const version = targetVersionObj || await db.entities.LessonVersion.get(versionId).catch(() => null);
+      if (!version) return Response.json({success:false,error:"Versi misi belum dapat dimuatkan. Sila cuba lagi."},
+        {status:503,headers:resHeaders});
+      if (version.id!==versionId || version.lesson_id!==lesson.id || version.status!=="published" || version.year_level!=="Tahun 1") {
+        return Response.json({success:false,error:"Versi misi yang betul tidak tersedia."},{status:404,headers:resHeaders});
+      }
+      let blocks;
+      for (const delay of [0, 180, 420]) {
+        if (delay) await new Promise(resolve => setTimeout(resolve, delay));
+        const rows = await db.entities.LessonBlock.filter({lesson_version_id:versionId,status:"published"}).catch(() => []);
+        blocks = verifiedSukatanBlocks(rows, versionId, mission);
+        if (blocks) break;
+      }
+      if (!blocks) return Response.json({success:false,error:"Misi belum dapat dimuatkan. Sila cuba lagi."},
+        {status:503,headers:resHeaders});
+      return Response.json({
+        success:true,package_type:"REVIEWED_SUKATAN_JOURNEY",
+        curriculum_context:{topic_id:mission.topicId,topic_name:mission.topic,subject_id:"6a3f275441dc4ee0d0d5abe9",subject_name:"Matematik",form_level:"Tahun 1"},
+        lesson:{id:lesson.id,title:mission.displayName,topic_name:mission.displayName,sp_code:mission.sp,year_level:"Tahun 1",status:"published"},
+        version:{id:versionId,version_number:version.version_number,published_at:version.published_at},
+        content_blocks:blocks,
+      },{headers:resHeaders});
     }
 
     // Reviewed Year 1 number journeys use versioned Story Hook metadata and their

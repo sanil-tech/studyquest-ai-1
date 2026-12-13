@@ -13,6 +13,23 @@ export const sukatanTitles=[
 export const SUKATAN_SCOPE=Object.freeze(Object.fromEntries(sukatanTitles.map(([key,title,sp])=>[key,Object.freeze({
  key,title,sp,topic:STUDIO_SUKATAN_NAME,topicId:STUDIO_SUKATAN_TOPIC,diagrams:"sukatan-v1",displayName:STUDIO_SUKATAN_NAME+" — "+title
 })])));
+export function publishedSukatanMission(lesson){
+ if(lesson?.topic_id!==STUDIO_SUKATAN_TOPIC||!lesson.id||lesson.content_status!=="published"||
+  !lesson.published_version_id||lesson.source_textbook_version!==STUDIO_VERIFIED_COMPLETION)return null;
+ return Object.values(SUKATAN_SCOPE).find(scope=>lesson.topic_name===scope.displayName&&lesson.sp_code===scope.sp)??null;
+}
+export function verifiedSukatanBlocks(rows,versionId,mission){
+ if(!mission)return null;
+ const blocks=(Array.isArray(rows)?rows:[]).filter(row=>row?.status==="published"&&row.lesson_version_id===versionId)
+  .map(row=>{
+   let payload=row.payload;
+   if(typeof payload==="string")try{payload=JSON.parse(payload);}catch{payload=null;}
+   return {id:row.id,block_type:row.block_type,order_number:row.order_number,title:row.title,payload};
+  });
+ if(studioMedia({blocks})?.kind!==mission.key||!isStudioVerifiedPackage({blocks})||
+  !blocks.every(block=>block.payload&&typeof block.payload==="object"&&!Array.isArray(block.payload)))return null;
+ return blocks.sort((a,b)=>a.order_number-b.order_number);
+}
 const isRecord=x=>x!==null&&typeof x==="object"&&!Array.isArray(x);
 export const dataOf=b=>b?.payload??b?.content;
 const needs=["opening","closing","bonus-intro","bonus-done"];
