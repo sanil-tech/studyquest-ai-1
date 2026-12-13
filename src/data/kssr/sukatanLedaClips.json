@@ -380,448 +380,663 @@
   "ukur-panjang": {
     "opening": {
       "text": "Hai, apa khabar? Dah sedia untuk mulakan pengembaraan hari ini? Adam mahu pilih jalur kad yang lebih panjang untuk jambatan mainan. Kalau ada pembaris, kita boleh guna pembaris. Hari ini tiada pembaris. Jadi, Aina guna klip kertas yang sama saiz untuk mengukur kedua-dua jalur. Ukur dua jalur. Cari jalur yang lebih panjang. Tekan Mulakan Pengembaraan.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/cb5b9da33ee016b26b729125d62749b9_speech_180d52f6.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a19fec59da4566596fe0521f24152caf_speech_ff769cf4.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "closing": {
       "text": "Syabas! Jalur biru panjangnya lima klip. Jalur kuning empat klip. Semua klip sama saiz. Jadi jalur biru lebih panjang. Kita pilih jalur biru untuk jambatan. Terima kasih kerana membantu Suku!",
-      "pronunciation_input": "Syabas! Jalur biru panjangnya li-ma klip. Jalur kuning empat klip. Semua klip sama saiz. Jadi jalur biru lebih panjang. Kita pilih jalur biru untuk jambatan. Terima kasih kerana membantu Suku!",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6e4e4d766e95aa4026bb8af161a1f50c_speech_90731aae.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ff6f7ac12aece59e2121da740135ea35_speech_9c77ef99.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "bonus-intro": {
       "text": "Nak cuba lagi? Jom jawab lima soalan bonus.",
-      "pronunciation_input": "Nak cuba lagi? Jom jawab li-ma soalan bonus.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/867cfc00b573042fe43a215080b9ad08_speech_2f1cbb3f.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/489c63821ef597af6d9394b255c0d211_speech_25ff4984.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "bonus-done": {
       "text": "Syabas! Semua soalan bonus selesai.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ebe0ed161c43e0a77e52f81cec1acfab_speech_b9dff582.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/25af752acd8b8bbbcf642bf62580cedd_speech_013fe7e0.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "teroka-0": {
       "text": "Suku letak klip pertama tepat di hujung kiri. Semua klip sama saiz. Susun rapat dan jangan tindih. Tekan Lihat contoh seterusnya.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d3da64a3dec496617e3446acb65a5165_speech_08f1614c.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4b7c19720b6e8a0d73fc2106cbe6ebb5_speech_905c8cb2.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "teroka-1": {
       "text": "Kuning empat klip. Biru lima klip. Jalur biru lebih panjang. Tekan Lihat contoh seterusnya.",
-      "pronunciation_input": "Kuning empat klip. Biru li-ma klip. Jalur biru lebih panjang. Tekan Lihat contoh seterusnya.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4c953a89bcfb46b1dcb6afbc1d58bff4_speech_78e6c046.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1ef19ee4dbef3420a52636740fb59ec6_speech_b7873574.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "teroka-2": {
       "text": "Ini tiga cara mengukur: jengkal, langkah dan depa. Lihat cara Suku mengukur. Jengkal dari ibu jari ke jari kelingking. Langkah dari satu pijakan ke pijakan seterusnya. Depa dari hujung jari ke hujung jari dengan tangan lurus ke sisi. Tekan Lihat contoh seterusnya.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2504493bac81639f3878c887c757db92_speech_90d995c3.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/38f977f6c9b9a676893603e73d51c6d3_speech_e3430a86.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "teroka-3": {
       "text": "Mejanya sama. Jengkal kecil perlu lebih banyak. Jengkal besar perlu lebih sedikit. Tekan Pergi ke Cuba.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/656a367ef9d9b61bc4d2ca64bd39c72d_speech_b5561e65.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7a07747f18d5ff41787418debf3ce085_speech_2aa6ce1d.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "cuba-0-0": {
       "text": "Sentuh tempat untuk klip pertama.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6c1a960bdb6825cbc6c66c184521d7ea_speech_08b9ac00.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/35ad800864c5b7c9e64a00196bc17ddb_speech_a79e45a2.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "cuba-0-0-pilihan-0": {
       "text": "Tempat satu.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/af15290d4d51e3c5c04c11bb2aca1f5a_speech_6475299a.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b1b8ae7270e746a5003771bce00d567f_speech_8ee155bb.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "cuba-0-0-pilihan-1": {
       "text": "Tempat dua.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9dd3af631ea983cabbf5aa41324280d5_speech_854964f9.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fff72d6a76c538730bcf494ff799c2a2_speech_1267b9d1.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "cuba-0-0-pilihan-2": {
       "text": "Tempat tiga.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/36dfb954fe4b0186d5c64515b21f6634_speech_dbaad937.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6cd795c3e6cbe6e124bb554433455edc_speech_4d872c05.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "cuba-0-0-pilihan-3": {
       "text": "Tempat empat.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ba429809280f40356f76a0db0f30fd57_speech_7cdd4012.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1e638446647d1f6f4e199a687c584421_speech_bf2e56c5.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "cuba-0-1": {
       "text": "Sentuh tempat klip yang seterusnya.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/dee57bfa33bfabe142cd44a35d0dd72d_speech_75d97a09.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1395223bf7ce2c3a548f73fc1607fe2c_speech_48d1e902.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "cuba-0-1-pilihan-0": {
       "text": "Tempat satu.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/af15290d4d51e3c5c04c11bb2aca1f5a_speech_6475299a.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b1b8ae7270e746a5003771bce00d567f_speech_8ee155bb.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "cuba-0-1-pilihan-1": {
       "text": "Tempat dua.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9dd3af631ea983cabbf5aa41324280d5_speech_854964f9.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fff72d6a76c538730bcf494ff799c2a2_speech_1267b9d1.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "cuba-0-1-pilihan-2": {
       "text": "Tempat tiga.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/36dfb954fe4b0186d5c64515b21f6634_speech_dbaad937.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6cd795c3e6cbe6e124bb554433455edc_speech_4d872c05.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "cuba-0-1-pilihan-3": {
       "text": "Tempat empat.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ba429809280f40356f76a0db0f30fd57_speech_7cdd4012.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1e638446647d1f6f4e199a687c584421_speech_bf2e56c5.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "cuba-0-2": {
       "text": "Sentuh tempat klip yang seterusnya.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/dee57bfa33bfabe142cd44a35d0dd72d_speech_75d97a09.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1395223bf7ce2c3a548f73fc1607fe2c_speech_48d1e902.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "cuba-0-2-pilihan-0": {
       "text": "Tempat satu.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/af15290d4d51e3c5c04c11bb2aca1f5a_speech_6475299a.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b1b8ae7270e746a5003771bce00d567f_speech_8ee155bb.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "cuba-0-2-pilihan-1": {
       "text": "Tempat dua.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9dd3af631ea983cabbf5aa41324280d5_speech_854964f9.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fff72d6a76c538730bcf494ff799c2a2_speech_1267b9d1.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "cuba-0-2-pilihan-2": {
       "text": "Tempat tiga.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/36dfb954fe4b0186d5c64515b21f6634_speech_dbaad937.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6cd795c3e6cbe6e124bb554433455edc_speech_4d872c05.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "cuba-0-2-pilihan-3": {
       "text": "Tempat empat.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ba429809280f40356f76a0db0f30fd57_speech_7cdd4012.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1e638446647d1f6f4e199a687c584421_speech_bf2e56c5.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "cuba-0-3": {
       "text": "Sentuh tempat klip yang seterusnya.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/dee57bfa33bfabe142cd44a35d0dd72d_speech_75d97a09.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1395223bf7ce2c3a548f73fc1607fe2c_speech_48d1e902.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "cuba-0-3-pilihan-0": {
       "text": "Tempat satu.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/af15290d4d51e3c5c04c11bb2aca1f5a_speech_6475299a.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b1b8ae7270e746a5003771bce00d567f_speech_8ee155bb.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "cuba-0-3-pilihan-1": {
       "text": "Tempat dua.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9dd3af631ea983cabbf5aa41324280d5_speech_854964f9.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fff72d6a76c538730bcf494ff799c2a2_speech_1267b9d1.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "cuba-0-3-pilihan-2": {
       "text": "Tempat tiga.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/36dfb954fe4b0186d5c64515b21f6634_speech_dbaad937.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6cd795c3e6cbe6e124bb554433455edc_speech_4d872c05.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "cuba-0-3-pilihan-3": {
       "text": "Tempat empat.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ba429809280f40356f76a0db0f30fd57_speech_7cdd4012.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1e638446647d1f6f4e199a687c584421_speech_bf2e56c5.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "cuba-0-cuba": {
       "text": "Mula di hujung kiri. Isi tempat kosong yang paling dekat.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/448e88dbf9534d8812476040190019ed_speech_6942b7a9.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/18202f52a7a4f12b5d2523b894bd1610_speech_cb0e7bcb.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "cuba-0-betul": {
       "text": "Empat klip memenuhi jalur dari hujung ke hujung. Tekan Cuba seterusnya.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5eaa971228ad88b78e2bc0687289f4dd_speech_52660cf2.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/828d0cf3923cf0a08253d07a110d279c_speech_88d672f6.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "cuba-1-0": {
       "text": "Ukur sendiri. Susun klip pada jalur ungu, satu demi satu. Pilih Sudah penuh apabila klip sampai ke hujung jalur.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e40e14a48e2799dbba42200508b5ac18_speech_4461ee97.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f6b9199606ea39a050ff596ae243ecdd_speech_fe70aaa5.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "cuba-1-0-pilihan-0": {
       "text": "Tambah satu klip.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/90ba26aef032ee50951bcaf166778693_speech_4ffc22a9.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c4777dc84a9a777e11ba8d1e6006dca6_speech_ffca99b9.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "cuba-1-0-pilihan-1": {
       "text": "Sudah penuh.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e8e4909a234a941243aa93e5de8765c7_speech_c6fda96a.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f19f0a14a51625ecdc2e43e560a1d76c_speech_5a6070b8.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "cuba-1-1": {
       "text": "Sekarang ukur jalur hijau dengan cara yang sama.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1773b1d25d18e2e0c54ecaa5d7b5ba9e_speech_4d6f579e.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/61184cf0d83660c628aaee816bb9463d_speech_25a0819c.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "cuba-1-1-pilihan-0": {
       "text": "Tambah satu klip.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/90ba26aef032ee50951bcaf166778693_speech_4ffc22a9.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c4777dc84a9a777e11ba8d1e6006dca6_speech_ffca99b9.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "cuba-1-1-pilihan-1": {
       "text": "Sudah penuh.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e8e4909a234a941243aa93e5de8765c7_speech_c6fda96a.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f19f0a14a51625ecdc2e43e560a1d76c_speech_5a6070b8.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "cuba-1-2": {
       "text": "Sentuh jalur yang lebih panjang.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a514b2a803bb939c538fa7cd974c65f7_speech_830af1c0.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/33db9c227b2e6a0aff821ab70bf17181_speech_2949f64b.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "cuba-1-2-pilihan-0": {
       "text": "Jalur hijau.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/025293dafabfdc7159c1d38d3463cb76_speech_15266c4a.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ca8f0a4db4933cc2694787afd30f20d9_speech_8bca5461.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "cuba-1-2-pilihan-1": {
       "text": "Jalur ungu.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/bf2e83f3cff6260cca9183c49feb34c0_speech_b3ba217c.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/39f4e1bc868722dd544ffb099c3f05b1_speech_b11ca3cb.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "cuba-1-cuba": {
       "text": "Lihat hujung jalur. Kalau masih ada ruang, tambah satu klip. Kalau klip sudah sampai ke hujung, pilih Sudah penuh.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6b7d2357aa397b6dcb52b0e7fe1d5eb4_speech_1121a5de.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/bd957a9563165a61b87d571677a85f4e_speech_af30df53.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "cuba-1-betul": {
       "text": "Enam klip lebih daripada empat klip. Jalur hijau lebih panjang. Tekan Pergi ke Ingat.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/176c11f63ec82f598a8651791a7e0532_speech_59795998.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f01c53404864429ecaf9b1fc41c8f7b2_speech_6d7e4982.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "ingat-0-teka": {
       "text": "Di mana letak klip pertama? Sentuh gambar untuk semak.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/bb0d17b96d5ed49eb95b0e98dc0df3b8_speech_f608d3e2.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9ea407241d2c95ecbb897bf541b27463_speech_37e18976.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "ingat-0-jawapan": {
       "text": "Tepat pada pangkal objek. Tekan Kad seterusnya.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/026c54dd8e75a4bb6cd1947d352b4572_speech_c97351b8.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/bd40012e3d9a1b9fd473feae5314a148_speech_e1f7c75c.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "ingat-1-teka": {
       "text": "Bagaimana susun klip? Sentuh gambar untuk semak.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fc0ffc43f8078cf187b791594d21e2ac_speech_3e3e7b67.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1e7e3cc89790c82bd1226d4ddd093b41_speech_6c063ab9.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "ingat-1-jawapan": {
       "text": "Rapat tanpa ruang dan tanpa tindih. Tekan Kad seterusnya.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4a005e7e2bc6cab555fc3eb6fe5937b5_speech_e2d426d0.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/76c306ee9e1f2627252ee2d0ed0716cd_speech_dbd07fe1.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "ingat-2-teka": {
       "text": "Bolehkah guna klip berlainan saiz untuk membanding? Sentuh gambar untuk semak.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2a4bfb854673938990d5a760818b5059_speech_0a1b79af.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6eae6281e311ac1456bb007fc9176100_speech_228d1dcb.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "ingat-2-jawapan": {
       "text": "Tidak. Guna klip yang sama saiz. Tekan Kad seterusnya.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4b8919a3117cb02e8b9de13dbdc69da3_speech_04068a6a.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fbd9a4f4e9c1388e9f7ad213fd15ccc6_speech_973edb93.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "ingat-3-teka": {
       "text": "Mengapa meja yang sama boleh dapat bilangan jengkal berbeza? Sentuh gambar untuk semak.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d2734667b71ee005164c56225f269792_speech_0efbcc3b.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c5e955c4ae851c6f18d50fbe5d5dc949_speech_1ae6b24d.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "ingat-3-jawapan": {
       "text": "Saiz jengkal boleh berbeza. Tekan Pergi ke Pengukuhan.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/61b633babc871e0b40726bc41f9d8e2c_speech_d8c5baec.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/18109981863ec447ed177e0c260a13a9_speech_62f99daa.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "soalan-0-stem": {
       "text": "Berapa klip memenuhi jalur merah? Sentuh satu jawapan.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4fc27699b1d63a96ded64c3d1faa0d8c_speech_ef7beeba.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1cb800917151d21d5228a557820a0635_speech_0c7d19be.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "soalan-0-pilihan-0": {
       "text": "empat klip.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/be4ef179836bce862f8b31226cda9eba_speech_59fd2fb6.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/dce0032b3c3da2678447615ecb00d7bf_speech_75d277a4.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "soalan-0-pilihan-1": {
       "text": "lima klip.",
-      "pronunciation_input": "Li-ma klip.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/defd1535766e4db8b092d6175701a8ca_speech_fcf5462a.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ee6e3a6175a08e425838bfe8c65eadfb_speech_1de92616.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "soalan-0-pilihan-2": {
       "text": "enam klip.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b43b624e3bf3210b1db7e9eb2b651d3d_speech_7ec16512.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/700d8a4ff6396e6e693c8448f1f3ff60_speech_e6c4261e.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "soalan-0-cuba": {
       "text": "Bilang dari kiri ke kanan, satu demi satu.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e22641d87788d36b3e1abe655fdaa036_speech_f0688089.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/97a057b411809c0cc4adb6509ed8e2fb_speech_d1a0ae19.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "soalan-0-betul": {
       "text": "Betul! Ada lima klip tanpa ruang atau tindih.",
-      "pronunciation_input": "Betul! Ada li-ma klip tanpa ruang atau tindih.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8cbfc0b59424b554670774df75d051c2_speech_bbdbcbda.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/468e2cb71ce1ac906020ea9a8d1d3b89_speech_cf35cfd2.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "soalan-1-stem": {
       "text": "Yang mana lebih panjang? Sentuh satu jawapan.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4bbd6876428fdefc10d91ed2f2af140d_speech_1dc32762.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5827b07a22fc76edf98be947e83694da_speech_5d0e02cf.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "soalan-1-pilihan-0": {
       "text": "Penyepit.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9417efa183a64627ade6dee8dd39635d_speech_5aede571.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/280bb327078886e0bca5e10e4fd76bc2_speech_94e728b9.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "soalan-1-pilihan-1": {
       "text": "Sama panjang.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5c0ad2eadac89881c0d0a53f76781690_speech_9392f945.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/73f20b50018058c83978ecf7875c1b14_speech_51ade581.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "soalan-1-pilihan-2": {
       "text": "Pensel.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/518bea9dd7b10a8e9976d88ffff1cda6_speech_b5dea34a.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/cdf45ecfb63d94db44a0de0baf3db82c_speech_fb21a6e2.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "soalan-1-cuba": {
       "text": "Bilang klip bagi setiap objek.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/66c05ee2b01d3d589433754aa3c6e791_speech_35abc7c3.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b1b4bf09e6a888bf7bbc996a98b78619_speech_09a62417.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "soalan-1-betul": {
       "text": "Betul! Pensel ada enam klip. Penyepit ada empat klip.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d95a236d3a6967f507907c8c576d413a_speech_0dd726d7.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c04629f0665e7defe0670b566efa21e0_speech_89dbbf87.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "soalan-2-stem": {
       "text": "Susunan klip mana tepat? Sentuh satu jawapan.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/90f0c8e98a0eb050347119ab49a8ace3_speech_06dfe2f9.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a7b2565aba80fe1e3a89f9aed4da9f0d_speech_501d867e.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "soalan-2-pilihan-0": {
       "text": "Gambar A.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7f173b976774e30b3f620632acd92cd4_speech_5282619c.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6b25aaabbdceb4eab092c9928e232f90_speech_6c8e4ce9.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "soalan-2-pilihan-1": {
       "text": "Gambar B.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/950da6ff474a3147224be7c0cfbb3c7c_speech_a709b16b.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4e418f9cff193fd4b377353bd606c538_speech_bccb67ef.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "soalan-2-pilihan-2": {
       "text": "Gambar C.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2fa40f92fd3cc967724a66f5ced51650_speech_76933e69.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a87b4e8815a38169c3aa565197df5f38_speech_0481acb0.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "soalan-2-cuba": {
       "text": "Susun klip dari pangkal, rapat tanpa tindih.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/67c9f7c2016ed74b7f94856ac22060d4_speech_6230e48f.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ae5b7323dc7ce4687e87dbaed3a8a753_speech_9488559b.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "soalan-2-betul": {
       "text": "Betul! Gambar A: klip rapat, tanpa ruang dan tanpa tindih.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/09339cf4bd778e41ca9a0f2a3dbb6030_speech_9e454d68.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a79398cbf55f9be7067bd214f8079df6_speech_508fd24a.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "soalan-3-stem": {
       "text": "Jengkal manakah perlukan lebih banyak untuk meja yang sama? Sentuh satu jawapan.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0a3e7a114682a623e236337ed116dffb_speech_3627c93b.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/11669501fb9463a8a40de145323ba4c4_speech_e14383ca.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "soalan-3-pilihan-0": {
       "text": "Jengkal besar.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c6364152065b08658818e6391abcdda2_speech_229fc746.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/25f4939a2da637df70365aa28d4f2220_speech_6df763b7.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "soalan-3-pilihan-1": {
       "text": "Sama banyak.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/039e327d78c25645e4725a2668843cbd_speech_1032b05f.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/07abee39d8efb6d930c4180b37dda7f3_speech_6b606d2a.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "soalan-3-pilihan-2": {
       "text": "Jengkal kecil.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7917cd898a43a69f70239bbf2b251beb_speech_be075ade.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4a7d18315637ea71b0fdf221bb93a38d_speech_ccb615c1.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "soalan-3-cuba": {
       "text": "Lihat berapa banyak jengkal meliputi meja.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/86e05d9772d5adb4dc44ff8e692007ba_speech_3019a5a6.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/aa762faf3698ebb1127cc4866ee39db7_speech_161f0ec5.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "soalan-3-betul": {
       "text": "Betul! Lebih banyak jengkal kecil diperlukan.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e441e99074ce77551511a7beb6f09bd0_speech_2be70a52.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ef256d5ae04443701937ca34529419df_speech_69ab3ef0.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "soalan-4-stem": {
       "text": "Dua reben masing-masing enam klip sama saiz. Bagaimana panjangnya? Sentuh satu jawapan.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/301060872c26785e2a1c22bc67bd5907_speech_f686e450.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4289287902862b7cad30ee16a3840ebc_speech_2bfcc6c1.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "soalan-4-pilihan-0": {
       "text": "Biru lebih panjang.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/48450fa1bdb385bf3015098ac807f32d_speech_3ae82f94.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5a42c7285f1dc1677ae8a472cad0516b_speech_a5954f14.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "soalan-4-pilihan-1": {
       "text": "Kuning lebih panjang.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8050745588392dd967c07c5fc807d7dd_speech_327317d6.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f7c73479eb4b22f521dde377a89f66d2_speech_78183b0e.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "soalan-4-pilihan-2": {
       "text": "Sama panjang.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5c0ad2eadac89881c0d0a53f76781690_speech_9392f945.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/73f20b50018058c83978ecf7875c1b14_speech_51ade581.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "soalan-4-cuba": {
       "text": "Bandingkan bilangan klip dan saiz setiap klip.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ce00fad7ff20b45e97dac831ef39e910_speech_5b782371.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5ea29923a334a8852f1d89bd25f3228f_speech_d8f10f89.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "soalan-4-betul": {
       "text": "Betul! Bilangan dan saiz klip sama.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0b6c06c9879969cd0ab107f9460b05de_speech_cba2c329.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c8436f7f568c47cf2c10d3a3baaf93e3_speech_700d050f.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "soalan-5-stem": {
       "text": "Kayu A tujuh kiub, B empat kiub, C enam kiub. Mana paling panjang? Sentuh satu jawapan.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/baeab0de87e3d174c9568afa37624a91_speech_cd9d4169.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2c05c26b899d2f55e65fdf8189e0e231_speech_7a625ac6.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "soalan-5-pilihan-0": {
       "text": "Kayu A.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/65d5f08b72b527fca8203399e195ce84_studyquest-ukur-bonus-kayu-a-leda-jeda.wav"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4d78a0c9611126a713d21c65ddef267c_studyquest-bab6-kayu-a-leda25-jeda.wav",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "pause_ms": 220,
+      "letter": "A"
     },
     "soalan-5-pilihan-1": {
       "text": "Kayu C.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4a4d4831300e790d4e6a5b428ff61ad0_studyquest-ukur-bonus-kayu-c-leda-jeda.wav"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fb0c0f4e66b7fa9c42081e1034277f25_studyquest-bab6-kayu-c-leda25-jeda.wav",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "pause_ms": 220,
+      "letter": "C"
     },
     "soalan-5-pilihan-2": {
       "text": "Kayu B.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0613a6b16a691b10806705a430220c78_studyquest-ukur-bonus-kayu-b-leda-jeda.wav"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/19bb5dd466e665eb43b03e8ef0e2fc97_studyquest-bab6-kayu-b-leda25-jeda.wav",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "pause_ms": 220,
+      "letter": "B"
     },
     "soalan-5-cuba": {
       "text": "Bilang kiub pada setiap kayu. Semua kiub sama saiz.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/20d651db4fc1df97037e042cab785fc5_speech_97678179.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c6abc1ea9bb043fd727ecf0f646303b8_speech_ac88b2a9.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "soalan-5-betul": {
       "text": "Betul! Tujuh paling banyak dan semua kiub sama panjang.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/38d82ca924a5fbf5217a63df0bc379a3_speech_52f6e71a.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/bab5fa6da3ab43dfd627c58ea8ba0346_speech_043fe8cd.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "soalan-6-stem": {
       "text": "Bolehkah terus banding lima klip kecil dengan empat klip besar? Sentuh satu jawapan.",
-      "pronunciation_input": "Bolehkah terus banding li-ma klip kecil dengan empat klip besar? Sentuh satu jawapan.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/aae05632d2ae6ed665483e488c72e474_speech_7b2e40bb.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8e096e8e809f822cb73c08cbee251800_speech_28af6277.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "soalan-6-pilihan-0": {
       "text": "Ya, lima lebih besar.",
-      "pronunciation_input": "Ya, li-ma lebih besar.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e34313f72a7e727cce995aa31af2247a_speech_7454c571.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fae224ef00b5069d2bba99838bb01892_speech_0c540b4b.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "soalan-6-pilihan-1": {
       "text": "Belum, ukur dengan klip sama saiz.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/59fb0e8dff61596b46d1dd3c863009ee_speech_fa8b5676.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/aa95355aec67d3912a17fd50f06d3856_speech_102de9f5.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "soalan-6-pilihan-2": {
       "text": "Ya, saiz tidak penting.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/285e9ba071c85570e72bbb7beb8d1fa6_speech_1c028225.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a61eec7abe5b5d0959314b19da4745eb_speech_4b81b084.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "soalan-6-cuba": {
       "text": "Lihat saiz klip. Adakah klip sama saiz?",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/62e7161aef887f9b1953460527fe4aad_speech_47e5cbeb.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3c153ab1bf529fb31f7e5b6222e4b1df_speech_570e6171.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "soalan-6-betul": {
       "text": "Betul! Saiz unit berbeza, jadi bilangan tak boleh terus dibanding.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b68d506538cefdb7ead7daa92f8d3534_speech_03e3884b.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0157eb2e3571c74ac53638aad69fd47a_speech_68f40c4b.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "soalan-7-stem": {
       "text": "Ada ruang di antara klip. Apa kamu buat? Sentuh satu jawapan.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0fe4856ee2399b246634441a12b445e9_speech_602e761f.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c05589e06ad22d8a854ad55ef357789f_speech_6f45f732.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "soalan-7-pilihan-0": {
       "text": "Tindih klip.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/16e8ba159ed7612b68b5c6892a98197c_speech_ede9c7f5.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/365336bd0bbdddf2118ecf8008814b2f_speech_8ffdc029.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "soalan-7-pilihan-1": {
       "text": "Tambah ruang.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1251f78f614db0a5738c883cdd3155a1_speech_c3db4fdb.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/016e9394a5c4c5d44f467f109561f855_speech_f7541368.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "soalan-7-pilihan-2": {
       "text": "Rapatkan klip.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d33eef86a7c1ee3bd5d9a4985ea3ed7a_speech_dcb0e2af.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/48e203248e1a4ea1fa8cb1d7cb06fb42_speech_4a33e4fc.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "soalan-7-cuba": {
       "text": "Lihat ruang kosong di antara dua klip.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/43979e37778149a5fd13458749765dcd_speech_772bcb49.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6af87ef473e59e6c4fff35d5fbfb847f_speech_26580041.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "soalan-7-betul": {
       "text": "Betul! Klip perlu bersambung dari pangkal.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6b1e5936ad8e347effb3a265b11fb375_speech_10b34e58.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4be4d5ee77bba3f5c3fe1682d962ded1_speech_9eefa46f.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "soalan-8-stem": {
       "text": "Tali A lapan blok, tali B enam blok. Berapa blok beza? Sentuh satu jawapan.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/532f38267692f0cff792f4e9f9a00a29_speech_29f8f338.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b873c81a014e7c93f6b12f00c56db5c1_speech_b05d24e4.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "soalan-8-pilihan-0": {
       "text": "dua blok.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0b81499eea0e8fd74d828100ad65ba1f_speech_09f584ae.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e2fec408129db6ea28e5ca48bae2c853_speech_90aa88c4.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "soalan-8-pilihan-1": {
       "text": "tiga blok.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e777b01f3fe75063666862d8fed5fcbe_speech_4bc7cc78.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2653946c72de284751bd6cf17e22614b_speech_e1d1eadb.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "soalan-8-pilihan-2": {
       "text": "satu blok.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8e311750e0513ce4c2e91b76537b2cb9_speech_7e687292.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3bd341b47d4a38c39a85886602c83e36_speech_f29a49f4.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "soalan-8-cuba": {
       "text": "Banding lapan blok dengan enam blok. Kira blok yang lebih.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fdc7cb1b1e106ba35cac93c3728229f1_speech_e6a33842.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/16a783b22330857fbe833ab9a8e8f673_speech_eb59ef0b.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "soalan-8-betul": {
       "text": "Betul! Lapan tolak enam ialah dua.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4615a5fa0268357e62bc102c4b7a086d_speech_102d555e.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ab72475fbe1e7a4895c0f6bbccc24eba_speech_9870dba6.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "soalan-9-stem": {
       "text": "Jarak jambatan lima batang aiskrim. Jalur mana tepat? Sentuh satu jawapan.",
-      "pronunciation_input": "Jarak jambatan li-ma batang aiskrim. Jalur mana tepat? Sentuh satu jawapan.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/69ff674cd3e0bdaa08502685b644251d_speech_9e0f4484.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6e8e41d8c2f3c1df2074b0a178ed17c8_speech_d107c4cd.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "soalan-9-pilihan-0": {
       "text": "A, empat batang.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/31ab7cd209df55d0a016c2c94f0693b7_speech_26cb7354.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/94fa1494673077a6db665dd5eed32b5c_speech_71d01f32.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "soalan-9-pilihan-1": {
       "text": "B, lima batang.",
-      "pronunciation_input": "B, li-ma batang.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e429b88a94ce5afc520d93c32a6d60c1_speech_e9a3f9a1.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/03c6d705be576f061303e5fac8c29506_speech_f075567e.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "soalan-9-pilihan-2": {
       "text": "C, enam batang.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9893df08de2a8804c9ebeed7854366e2_speech_222b717b.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/20f0b94f2dacec83a763a4ad13fde122_speech_0dfcaa7d.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "soalan-9-cuba": {
       "text": "Cari jalur yang panjangnya sama dengan jarak jambatan.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/af724524dc8454b220c189720ad19500_speech_a1f21ee0.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a9da19354c6384754f7965610dfcdb59_speech_73567a13.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     },
     "soalan-9-betul": {
       "text": "Betul! Panjang B sama dengan jarak jambatan.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/13a780a7412f14cf051257b910df3c66_speech_8e44c0b0.audio"
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3316cf80a4c47575bb166b4bb2d8ddc1_speech_5c062f8c.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
     }
   },
   "kenali-jisim": {
