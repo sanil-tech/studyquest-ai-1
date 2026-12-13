@@ -1,0 +1,253 @@
+{
+  "groups": [
+    {
+      "prefix": "soalan-0",
+      "parts": [
+        {
+          "slot": "soalan-0-stem",
+          "text": "Yang manakah jarum jam? Pilih satu jawapan."
+        },
+        {
+          "slot": "soalan-0-pilihan-0",
+          "text": "Jarum panjang."
+        },
+        {
+          "slot": "soalan-0-pilihan-1",
+          "text": "Jarum pendek."
+        }
+      ],
+      "input": "Yang manakah jarum jam? Pilih satu jawapan.\n\nJarum panjang.\n\nJarum pendek."
+    },
+    {
+      "prefix": "soalan-1",
+      "parts": [
+        {
+          "slot": "soalan-1-stem",
+          "text": "Yang manakah jarum minit? Pilih satu jawapan."
+        },
+        {
+          "slot": "soalan-1-pilihan-0",
+          "text": "Jarum panjang."
+        },
+        {
+          "slot": "soalan-1-pilihan-1",
+          "text": "Jarum pendek."
+        }
+      ],
+      "input": "Yang manakah jarum minit? Pilih satu jawapan.\n\nJarum panjang.\n\nJarum pendek."
+    },
+    {
+      "prefix": "soalan-2",
+      "parts": [
+        {
+          "slot": "soalan-2-stem",
+          "text": "Lihat bahagian berwarna. Berapa lama jarum minit bergerak? Pilih satu jawapan."
+        },
+        {
+          "slot": "soalan-2-pilihan-0",
+          "text": "Suku jam."
+        },
+        {
+          "slot": "soalan-2-pilihan-1",
+          "text": "Tiga suku jam."
+        },
+        {
+          "slot": "soalan-2-pilihan-2",
+          "text": "Setengah jam."
+        }
+      ],
+      "input": "Lihat bahagian berwarna. Berapa lama jarum minit bergerak? Pilih satu jawapan.\n\nSuku jam.\n\nTiga suku jam.\n\nSetengah jam."
+    },
+    {
+      "prefix": "soalan-3",
+      "parts": [
+        {
+          "slot": "soalan-3-stem",
+          "text": "Lihat bahagian berwarna. Berapa lama jarum minit bergerak? Pilih satu jawapan."
+        },
+        {
+          "slot": "soalan-3-pilihan-0",
+          "text": "Suku jam."
+        },
+        {
+          "slot": "soalan-3-pilihan-1",
+          "text": "Setengah jam."
+        },
+        {
+          "slot": "soalan-3-pilihan-2",
+          "text": "Tiga suku jam."
+        }
+      ],
+      "input": "Lihat bahagian berwarna. Berapa lama jarum minit bergerak? Pilih satu jawapan.\n\nSuku jam.\n\nSetengah jam.\n\nTiga suku jam."
+    },
+    {
+      "prefix": "soalan-4",
+      "parts": [
+        {
+          "slot": "soalan-4-stem",
+          "text": "Lihat bahagian berwarna. Berapa lama jarum minit bergerak? Pilih satu jawapan."
+        },
+        {
+          "slot": "soalan-4-pilihan-0",
+          "text": "Setengah jam."
+        },
+        {
+          "slot": "soalan-4-pilihan-1",
+          "text": "Tiga suku jam."
+        },
+        {
+          "slot": "soalan-4-pilihan-2",
+          "text": "Suku jam."
+        }
+      ],
+      "input": "Lihat bahagian berwarna. Berapa lama jarum minit bergerak? Pilih satu jawapan.\n\nSetengah jam.\n\nTiga suku jam.\n\nSuku jam."
+    },
+    {
+      "prefix": "soalan-5",
+      "parts": [
+        {
+          "slot": "soalan-5-stem",
+          "text": "Muka jam dibahagi kepada empat bahagian sama besar. Berapa bahagian dilalui dalam suku jam? Pilih satu jawapan."
+        },
+        {
+          "slot": "soalan-5-pilihan-0",
+          "text": "Dua bahagian."
+        },
+        {
+          "slot": "soalan-5-pilihan-1",
+          "text": "Satu bahagian."
+        },
+        {
+          "slot": "soalan-5-pilihan-2",
+          "text": "Tiga bahagian."
+        }
+      ],
+      "input": "Muka jam dibahagi kepada empat bahagian sama besar. Berapa bahagian dilalui dalam suku jam? Pilih satu jawapan.\n\nDua bahagian.\n\nSatu bahagian.\n\nTiga bahagian."
+    },
+    {
+      "prefix": "soalan-6",
+      "parts": [
+        {
+          "slot": "soalan-6-stem",
+          "text": "Berapa bahagian dilalui dalam setengah jam? Pilih satu jawapan."
+        },
+        {
+          "slot": "soalan-6-pilihan-0",
+          "text": "Tiga bahagian."
+        },
+        {
+          "slot": "soalan-6-pilihan-1",
+          "text": "Satu bahagian."
+        },
+        {
+          "slot": "soalan-6-pilihan-2",
+          "text": "Dua bahagian."
+        }
+      ],
+      "input": "Berapa bahagian dilalui dalam setengah jam? Pilih satu jawapan.\n\nTiga bahagian.\n\nSatu bahagian.\n\nDua bahagian."
+    },
+    {
+      "prefix": "soalan-7",
+      "parts": [
+        {
+          "slot": "soalan-7-stem",
+          "text": "Berapa bahagian dilalui dalam tiga suku jam? Pilih satu jawapan."
+        },
+        {
+          "slot": "soalan-7-pilihan-0",
+          "text": "Tiga bahagian."
+        },
+        {
+          "slot": "soalan-7-pilihan-1",
+          "text": "Satu bahagian."
+        },
+        {
+          "slot": "soalan-7-pilihan-2",
+          "text": "Dua bahagian."
+        }
+      ],
+      "input": "Berapa bahagian dilalui dalam tiga suku jam? Pilih satu jawapan.\n\nTiga bahagian.\n\nSatu bahagian.\n\nDua bahagian."
+    },
+    {
+      "prefix": "soalan-8",
+      "parts": [
+        {
+          "slot": "soalan-8-stem",
+          "text": "Dari nombor dua belas, jarum minit bergerak mengikut arah jam. Di manakah jarum berhenti selepas suku jam? Pilih satu jawapan."
+        },
+        {
+          "slot": "soalan-8-pilihan-0",
+          "text": "Nombor enam."
+        },
+        {
+          "slot": "soalan-8-pilihan-1",
+          "text": "Nombor sembilan."
+        },
+        {
+          "slot": "soalan-8-pilihan-2",
+          "text": "Nombor tiga."
+        }
+      ],
+      "input": "Dari nombor dua belas, jarum minit bergerak mengikut arah jam. Di manakah jarum berhenti selepas suku jam? Pilih satu jawapan.\n\nNombor enam.\n\nNombor sembilan.\n\nNombor tiga."
+    },
+    {
+      "prefix": "soalan-9",
+      "parts": [
+        {
+          "slot": "soalan-9-stem",
+          "text": "Jarum minit bergerak setengah jam. Kemudian jarum bergerak satu suku jam lagi. Berapa lama semuanya? Pilih satu jawapan."
+        },
+        {
+          "slot": "soalan-9-pilihan-0",
+          "text": "Suku jam."
+        },
+        {
+          "slot": "soalan-9-pilihan-1",
+          "text": "Tiga suku jam."
+        },
+        {
+          "slot": "soalan-9-pilihan-2",
+          "text": "Setengah jam."
+        }
+      ],
+      "input": "Jarum minit bergerak setengah jam. Kemudian jarum bergerak satu suku jam lagi. Berapa lama semuanya? Pilih satu jawapan.\n\nSuku jam.\n\nTiga suku jam.\n\nSetengah jam."
+    },
+    {
+      "prefix": "cuba-0",
+      "parts": [
+        {
+          "slot": "cuba-0",
+          "text": "Jom cuba! Yang mana satu jarum jam?"
+        },
+        {
+          "slot": "cuba-0-pilihan-0",
+          "text": "Jarum pendek."
+        },
+        {
+          "slot": "cuba-0-pilihan-1",
+          "text": "Jarum panjang."
+        }
+      ],
+      "input": "Jom cuba! Yang mana satu jarum jam?\n\nJarum pendek.\n\nJarum panjang."
+    },
+    {
+      "prefix": "cuba-1",
+      "parts": [
+        {
+          "slot": "cuba-1",
+          "text": "Sekarang, yang mana satu jarum minit?"
+        },
+        {
+          "slot": "cuba-1-pilihan-0",
+          "text": "Jarum pendek."
+        },
+        {
+          "slot": "cuba-1-pilihan-1",
+          "text": "Jarum panjang."
+        }
+      ],
+      "input": "Sekarang, yang mana satu jarum minit?\n\nJarum pendek.\n\nJarum panjang."
+    }
+  ],
+  "source": "KenaliJamPanels.jsx and kenaliJamDraft.mjs"
+}
