@@ -1,3 +1,4 @@
+import {GROUPED_LEDA_CLIPS} from "./kenaliWaktuGroupedLeda.mjs";
 // Modul Studio: waktu dalam sehari dan urutan peristiwa.
 import {KENALI_WAKTU_GREETING,KENALI_WAKTU_STORY,KENALI_WAKTU_MISSION,KENALI_WAKTU_OPENING_CLIP,KENALI_WAKTU_NOON_TEXT,KENALI_WAKTU_NOON_CLIP} from "../../lib/kenaliWaktuOpening.mjs";
 
@@ -57,6 +58,7 @@ export const KENALI_WAKTU_DRAFT = {
         "ingat-1": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d832d85fd7493d3218652a7b1fbe4931_speech_5ca05a11.audio",
         "ingat-2": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/aede5086754fbfbcec6437d858fb01c0_Petang_Leda_Kad_Ingat_Baku.wav",
         "ingat-3": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d1ec9d863976b9cda09fa202cb560302_speech_475c5350.audio",
+    ...GROUPED_LEDA_CLIPS,
         "soalan-0": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9d2a4ca2a70e9d98ce84e2586c4130f4_speech_ddfd8599.audio",
         "betul-0": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0493455bbf47ab35f29bd22122dc5e42_speech_6456b70a.audio",
         "soalan-1": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/09d43b7a2088dd3168cdb5d72eddab83_speech_ef83d38f.audio",

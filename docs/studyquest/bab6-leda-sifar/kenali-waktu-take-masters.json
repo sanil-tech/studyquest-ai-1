@@ -25,7 +25,42 @@
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/538b90d44ff9fd1feeda564416b76012_speech_a4b4c9c4.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "160233048a41c8decc5d9f33bb0631044c3f396fb033c8193756d0f6044018f6",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3d54197d47f0e31f80b15e670d39eda9_studyquest-kenali-waktu-take-soalan-1-part-0.wav",
+          "start": 0,
+          "end": 9.135,
+          "pcm_sha256": "d03d8310901a0b8342eb8280c88b444e0e1d60673e4e6a2e024007eb1086f552"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/22b302a09fdf45ee7a76bed3c3910ec6_studyquest-kenali-waktu-take-soalan-1-part-1.wav",
+          "start": 9.135,
+          "end": 10.42,
+          "pcm_sha256": "1b8b0fa736e0bed749f37e4b714f5e03b8c6102cc5c9d91f310a9f52155d48ed"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/bff1a2a8526c8c4e611179d63e2b1cc5_studyquest-kenali-waktu-take-soalan-1-part-2.wav",
+          "start": 10.42,
+          "end": 11.92,
+          "pcm_sha256": "c866f0049b8e760fe318d6a0ceece7df45924b46871b9189af33a73494ce6460"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fac97041a7f734df86876d2096fe927f_studyquest-kenali-waktu-take-soalan-1-part-3.wav",
+          "start": 11.92,
+          "end": 13.2,
+          "pcm_sha256": "1f1c8c3f452fae061c88fe9ef33fe96ec8dad9ef2c22650ec1825822f51d23c9"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/89f16eaa1dc2e174b94b4bfc0996f546_studyquest-kenali-waktu-take-soalan-1-part-4.wav",
+          "start": 13.2,
+          "end": 14.4,
+          "pcm_sha256": "ae20ac24d2aeacc38fba49d0cbd16a41e2a6799e3e9a85fd5d91e7292158a1fa"
+        }
+      ]
+    }
   },
   "soalan-3": {
     "input": "Langit gelap dan Suku nampak bintang. Apakah waktunya? Sentuh satu jawapan.\n\nPagi.\n\nTengah hari.\n\nPetang.\n\nMalam.",
@@ -53,7 +88,42 @@
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/49492dfad0a12a62a5248fc61b1c15d9_speech_9bf8bf07.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "bcfc80017e50baea1c456d6409b44fd530e1fe18ab448ebffeb5a3536db2eeb8",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f9434d3174a3ee55a1cfdd4a45cc011c_studyquest-kenali-waktu-take-soalan-3-part-0.wav",
+          "start": 0,
+          "end": 6.575,
+          "pcm_sha256": "3a1d521194a072184e0a4fa2f30d3d4a5927acfda5982327ee300129390bf54d"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5d7f18e21c7c58a6f450969b65b20cfc_studyquest-kenali-waktu-take-soalan-3-part-1.wav",
+          "start": 6.575,
+          "end": 8.075,
+          "pcm_sha256": "c262f932bb949be3cb222e420f8a484482a227f1b6edcae5fd366fc92699bd8c"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0eafb8aba0fc8225642e9661a53e0cb1_studyquest-kenali-waktu-take-soalan-3-part-2.wav",
+          "start": 8.075,
+          "end": 9.96,
+          "pcm_sha256": "7dde9c4e811156b82e97e3a43be9aac2d5e9d8c6f74b67afe910235002209aaa"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/31a73d47863dc8d3a35551bb95bc2a64_studyquest-kenali-waktu-take-soalan-3-part-3.wav",
+          "start": 9.96,
+          "end": 11.39,
+          "pcm_sha256": "13ae7db0b0a701921a5264999d621684becbd06e17e1761ad9f175749245a771"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/05e9c041154c3ce351adc93e2d7096bb_studyquest-kenali-waktu-take-soalan-3-part-4.wav",
+          "start": 11.39,
+          "end": 12.6,
+          "pcm_sha256": "357d284744a7f5eaa9e4dbd81ff3ac75b3a1d2389d017cbe28be2a1dedcc4f95"
+        }
+      ]
+    }
   },
   "soalan-5": {
     "input": "Pilih dua waktu yang berlaku ketika masih siang dalam cerita Suku. Sentuh satu jawapan.\n\nPagi dan tengah hari.\n\nPetang dan malam.\n\nTengah hari dan malam.\n\nMalam dan tengah malam.",
@@ -81,7 +151,42 @@
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/07b8fcbf80fb4dc8bbc9c9e820c6aa02_speech_9e9c8e23.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "c3e95b26f2c355129b36e67fa49b4ab6d90596e0f18ae33d7008c0828178dab4",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3b54e566ea136c86ca7333db1926faf3_studyquest-kenali-waktu-take-soalan-5-part-0.wav",
+          "start": 0,
+          "end": 7.54,
+          "pcm_sha256": "b228489a984420ac19e5e46b411ff1756822b379777d2c3d373f32d83feaf705"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/78ca5fb4e98a987ebb4087ee9d3b3ff0_studyquest-kenali-waktu-take-soalan-5-part-1.wav",
+          "start": 7.54,
+          "end": 10.245,
+          "pcm_sha256": "0c0a1552ea49cfd7b9ed030989f3b537dc3aa19e3a9618d7806366b2337466a1"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/02965b5cc1cbed0b2844eb1f31655d55_studyquest-kenali-waktu-take-soalan-5-part-2.wav",
+          "start": 10.245,
+          "end": 12.625,
+          "pcm_sha256": "99d7d8d760ae2d3a555d83a62ffc7a14f3d9fe31d5fa221bb44b741b71203e3b"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7f4b1fd56e3aed14b243ede97b6fed2d_studyquest-kenali-waktu-take-soalan-5-part-3.wav",
+          "start": 12.625,
+          "end": 14.955,
+          "pcm_sha256": "99cf7c1fcb1cd4eac66f4cb024c8eae30b30f54a39e29d81f9880e08d19e381e"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/53e7cac8606912ec47deb475727e4f6d_studyquest-kenali-waktu-take-soalan-5-part-4.wav",
+          "start": 14.955,
+          "end": 17.44,
+          "pcm_sha256": "1a1e1946ef7b5433148ff43cfb3db7629d0682202da63840a854b03e1897aae1"
+        }
+      ]
+    }
   },
   "soalan-7": {
     "input": "Suku bangun tidur dan, selepas itu, melihat bintang. Yang manakah berlaku dahulu? Sentuh satu jawapan.\n\nMelihat bintang.\n\nKedua-duanya serentak.\n\nBangun tidur.\n\nTidak dapat ditentukan.",
@@ -109,7 +214,42 @@
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c8919f4aa7a690d2553babbdfcb259e1_speech_5fe0aa6a.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "ec8853e7a6844f2f1b23df8800766362ee260d1ae54e55696f9e28a554a71069",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e938834df1d0977e8c4e0dadbcf4cfbe_studyquest-kenali-waktu-take-soalan-7-part-0.wav",
+          "start": 0,
+          "end": 7.54,
+          "pcm_sha256": "2be08e3b0d08bcd051fefae93724bce068f6cf96a669ca883f23ed1e56b7eb0a"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8e935981699d82f41fb8162e3baa8f29_studyquest-kenali-waktu-take-soalan-7-part-1.wav",
+          "start": 7.54,
+          "end": 9.205,
+          "pcm_sha256": "c510a0de91ac696cb8b1143402c65d1901868b41b2fbd93e8b6dc371b14c718d"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/be3feebb569d95e6d6fcc2d9d107240d_studyquest-kenali-waktu-take-soalan-7-part-2.wav",
+          "start": 9.205,
+          "end": 11.195,
+          "pcm_sha256": "653b9a99b07ae9bb16b99f3b838d6201b4d85916f7d30cce85b5a8c931f0f73a"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b7b3169d8daf1357d2c43c2b56a22f57_studyquest-kenali-waktu-take-soalan-7-part-3.wav",
+          "start": 11.195,
+          "end": 12.66,
+          "pcm_sha256": "a975f27e85faf42a5f7c8bd09488300940323e05e24c8148d16176be7151166a"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/41fdfd3845a8107fc9122aa5bab22317_studyquest-kenali-waktu-take-soalan-7-part-4.wav",
+          "start": 12.66,
+          "end": 14.48,
+          "pcm_sha256": "94b67d298b1dabebb4c511acca3d01b7d9fcb19eaa7e8cf5ebee725e57f62dae"
+        }
+      ]
+    }
   },
   "soalan-0": {
     "input": "Suku baru bangun tidur. Cahaya matahari mula masuk melalui tingkap. Apakah waktunya dalam cerita ini? Sentuh satu jawapan.\n\nPagi.\n\nTengah hari.\n\nPetang.\n\nMalam.",
@@ -137,7 +277,42 @@
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ed4e33371d4b69ae6cfee8bb2b74d212_speech_6f1f68f0.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "432e9c407da747c88ef3054c295a5d1292cf44d88ad445b4dde58148e86c7323",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b90f88fc69213d766564983f24d6e5f0_studyquest-kenali-waktu-take-soalan-0-part-0.wav",
+          "start": 0,
+          "end": 9.755,
+          "pcm_sha256": "f5368f093bd3a69453eb671cf4bf141e3c98de5143c7ac3bc98e5e977c808981"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/19ed5e2d7c3fa99ff4cf2769119ebe3e_studyquest-kenali-waktu-take-soalan-0-part-1.wav",
+          "start": 9.755,
+          "end": 11.035,
+          "pcm_sha256": "f84ffdb7de3d38cc65a08a6b827dbe42635205a903a997f28a72c5a2bca2ea02"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/938f8e9ed3d7b272225f9fe8208dac0c_studyquest-kenali-waktu-take-soalan-0-part-2.wav",
+          "start": 11.035,
+          "end": 12.42,
+          "pcm_sha256": "00e2ceff082af7405d40117b9f1162baaddf8fed05aa39de567e9e9b85191db9"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5ff5773aa54d695071d6ca07bf1a6412_studyquest-kenali-waktu-take-soalan-0-part-3.wav",
+          "start": 12.42,
+          "end": 13.625,
+          "pcm_sha256": "dbb209335c63d586dc5705e0362dcc8b13cb0bcf852366472e36d61c04544a21"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/cedd5a5db1cf1c7346c188a4f17ce755_studyquest-kenali-waktu-take-soalan-0-part-4.wav",
+          "start": 13.625,
+          "end": 14.6,
+          "pcm_sha256": "8ff1a3e998dc0d9195af4869633b6ed28a2727dd986159400577793cc6e206a7"
+        }
+      ]
+    }
   },
   "soalan-2": {
     "input": "Matahari hampir terbenam. Apakah waktunya? Sentuh satu jawapan.\n\nPagi.\n\nTengah hari.\n\nPetang.\n\nMalam.",
@@ -165,7 +340,42 @@
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f98fadc54d2dbb24808a1769df7dd2c3_speech_3b0abcc1.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "bd0304df6567fcf8d63a404f279304041eb5c72dff2e1068765b3f9cf88c0e09",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/87997503ccad790b857ac235cfb4b866_studyquest-kenali-waktu-take-soalan-2-part-0.wav",
+          "start": 0,
+          "end": 5.125,
+          "pcm_sha256": "eeb82798f6bba58bba3d7f1202b06fbcdb558d9aa0c6f473e21c4e80bc2c2413"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3123e7deef13e64f0e66c9aa1fd221be_studyquest-kenali-waktu-take-soalan-2-part-1.wav",
+          "start": 5.125,
+          "end": 6.545,
+          "pcm_sha256": "b3bafdabb68257a541ef5f71cc660c033f8106514a1219431376c565f65839e8"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/07fd5e2bd77519982891cbd7447a75ee_studyquest-kenali-waktu-take-soalan-2-part-2.wav",
+          "start": 6.545,
+          "end": 8.055,
+          "pcm_sha256": "38ca57c4ea0a58d32ae806a308acd15fe6621ee8f233332b8a78d463223e90b7"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/15490601cb5e533237cb25f3cf001b1c_studyquest-kenali-waktu-take-soalan-2-part-3.wav",
+          "start": 8.055,
+          "end": 9.455,
+          "pcm_sha256": "4f7a36430802f7e4b2696e235a194c6522a4f32514fc5e5838ec8a4c32ec06b8"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ac10a50b870f0978702dd5c430119665_studyquest-kenali-waktu-take-soalan-2-part-4.wav",
+          "start": 9.455,
+          "end": 10.56,
+          "pcm_sha256": "7666e1de4dbfd8ec117434857b1e2b64c67f477a9b51d941f93ad1efdbf45535"
+        }
+      ]
+    }
   },
   "soalan-4": {
     "input": "Dalam jadual Suku, waktu apakah selepas tengah hari? Sentuh satu jawapan.\n\nMalam.\n\nPetang.\n\nPagi.\n\nTengah hari.",
@@ -193,7 +403,42 @@
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/76f8dfd5439a73f5bf6d3908cae69765_speech_665f2cfa.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "95d47c25455a6fead977da26d6375dd842b3ecb5f217e702c97b5e189e4c87d4",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/dc4603cbdad8350bd836fbaa6413fd25_studyquest-kenali-waktu-take-soalan-4-part-0.wav",
+          "start": 0,
+          "end": 5.82,
+          "pcm_sha256": "87d48a72df018b8d3e792f73e30c53d943f9e6eb44c85dcc0c7252094bb1e742"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/76f17f61cf118572992b046a67b8855d_studyquest-kenali-waktu-take-soalan-4-part-1.wav",
+          "start": 5.82,
+          "end": 7.075,
+          "pcm_sha256": "d908a7cf1ab3e406211044a7f60a5eb764513cbf07207ded4f9c5b3d6e1746d7"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/dfb67629278010cd7a71c0a977a5ff9f_studyquest-kenali-waktu-take-soalan-4-part-2.wav",
+          "start": 7.075,
+          "end": 8.31,
+          "pcm_sha256": "cc318d8b285c76aa32d069949ed4fb485997c2a01c71d2caa0f882fb73be55f3"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/bdfaeb85deb5cc941dbe73dbfd3dbb2e_studyquest-kenali-waktu-take-soalan-4-part-3.wav",
+          "start": 8.31,
+          "end": 9.475,
+          "pcm_sha256": "225962caf5f36eefe68c6324b2bd6994f33d665a4c55f9383f53695258a76069"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d8de02244b5a721e13baee50b9fc2636_studyquest-kenali-waktu-take-soalan-4-part-4.wav",
+          "start": 9.475,
+          "end": 10.68,
+          "pcm_sha256": "c8927e45b61906b450c799f80be2628714e40729b92f2051ce296096b28607be"
+        }
+      ]
+    }
   },
   "soalan-6": {
     "input": "Jadual Suku: pagi, tempat kosong, petang, malam. Apakah yang hilang? Sentuh satu jawapan.\n\nPetang.\n\nPagi.\n\nMalam.\n\nTengah hari.",
@@ -221,7 +466,42 @@
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/95a0a3c101fb1cf007667b172f79bb54_speech_32b21238.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "f7443e29796c1a8b3f578ab133b16313ace56afceb9fee6d0b284955af70442b",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ee28f556c1aed05800e75b101094e007_studyquest-kenali-waktu-take-soalan-6-part-0.wav",
+          "start": 0,
+          "end": 9.89,
+          "pcm_sha256": "4d0e3bcd8113a3bdf36563856327edb1d1fbaa807c66a6412296ff1b38eb5b0f"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9c62232a8bae70b13cc1aaa0ada335e3_studyquest-kenali-waktu-take-soalan-6-part-1.wav",
+          "start": 9.89,
+          "end": 11.22,
+          "pcm_sha256": "2e5bf7086788e4a6b77cf493381ff5ba087f3f04ed92955ee45edb5b8dfd9ed5"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c9e28301913501b15adf50d04f801d88_studyquest-kenali-waktu-take-soalan-6-part-2.wav",
+          "start": 11.22,
+          "end": 12.73,
+          "pcm_sha256": "62f2ca2ee09794651cc094915467c7501abb08c3a7c0af693a145a1abd0447de"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d18c5093c9bf535670f4e5d779c406b2_studyquest-kenali-waktu-take-soalan-6-part-3.wav",
+          "start": 12.73,
+          "end": 14.18,
+          "pcm_sha256": "99ca28c53fa11ad9f488322277c62a2528a9fa7fe9041fa4397c4307e2addaff"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3c67bf8ae7a6c8ee77161b9aef1126fc_studyquest-kenali-waktu-take-soalan-6-part-4.wav",
+          "start": 14.18,
+          "end": 15.52,
+          "pcm_sha256": "899f5e45b10317cc0b8895c0c46868bff197785cb15b71737598651e1805dd71"
+        }
+      ]
+    }
   },
   "soalan-8": {
     "input": "Tengah malam sebahagian daripada waktu apa? Sentuh satu jawapan.\n\nPagi.\n\nMalam.\n\nTengah hari.\n\nPetang.",
@@ -249,7 +529,42 @@
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a0499c13012cda512e1df0be34b282ec_speech_5bec7041.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "22e67682d71c7ebff24b811fbfbb5d1f5e2314d2679cc5d2e0fa574f12b85ff5",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/cc1765abfc0521ac0011245ef4775ddf_studyquest-kenali-waktu-take-soalan-8-part-0.wav",
+          "start": 0,
+          "end": 5.13,
+          "pcm_sha256": "2e448e3d61ac11c14355375a0dc657c8010f9774e58f31190f82ccd11abb0040"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/23e329d9832c59c31f938adccff7f70b_studyquest-kenali-waktu-take-soalan-8-part-1.wav",
+          "start": 5.13,
+          "end": 6.43,
+          "pcm_sha256": "050607f2716aadba537b366b9271a0a4718baaf8411db72947edd6ee6bf6ca15"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ff677fb4cf925a082c5edec7988d4e73_studyquest-kenali-waktu-take-soalan-8-part-2.wav",
+          "start": 6.43,
+          "end": 7.845,
+          "pcm_sha256": "590c7ea68efd22245969e7272e3b67683dd6160caee96d63fa2d858059798a67"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b796c608554d99bd12ce36772eca2c28_studyquest-kenali-waktu-take-soalan-8-part-3.wav",
+          "start": 7.845,
+          "end": 9.385,
+          "pcm_sha256": "2a9e5ec71c59397f9b710b6a21c41d6887855f8d4303aa1760821145b83dab7e"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c3544badd35ff4e317becbf916bb1ad5_studyquest-kenali-waktu-take-soalan-8-part-4.wav",
+          "start": 9.385,
+          "end": 10.44,
+          "pcm_sha256": "a658a8423de974882b34f4228225e3035c0c0429c6b7f3949e290c0e61680c13"
+        }
+      ]
+    }
   },
   "soalan-9": {
     "input": "Urutan waktu dalam sehari yang manakah betul? Sentuh satu jawapan.\n\nPagi, petang, tengah hari, malam.\n\nMalam, pagi, petang, tengah hari.\n\nPagi, tengah hari, petang, malam.\n\nTengah hari, pagi, malam, petang.",
@@ -277,6 +592,41 @@
     ],
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3256b6c9626fe3e4a859fd41935a7900_speech_ac446472.audio",
     "model": "gemini_2_5_flash_tts",
-    "voice": "Leda"
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "1aaddf7619e7bc3c9f434fc34b87d46f0ae08f9cee52f797d7ce207df1780646",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/33970f93dd76347311841436ef738763_studyquest-kenali-waktu-take-soalan-9-part-0.wav",
+          "start": 0,
+          "end": 5.17,
+          "pcm_sha256": "5878e2980fe40e8800f3991f0d79a462364f1bdaadac936b3cd5ff9ea5f9f5ee"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c025fd3fe12d7c8ade36587f2858b0ee_studyquest-kenali-waktu-take-soalan-9-part-1.wav",
+          "start": 5.17,
+          "end": 9.545,
+          "pcm_sha256": "1f4c46832a9f48ecace422de96c254b2aadecfb2794244f33cf7803130b5cb8a"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c04378e8c382fa54b0057d3115f6f1dc_studyquest-kenali-waktu-take-soalan-9-part-2.wav",
+          "start": 9.545,
+          "end": 14.055,
+          "pcm_sha256": "64f367011c96361c7120ac5f2cdc34a126f45cfed5ca769990c536ae3d3bf064"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/00700c5ee24f2d3a096cfb1a5dc6bda4_studyquest-kenali-waktu-take-soalan-9-part-3.wav",
+          "start": 14.055,
+          "end": 18.4,
+          "pcm_sha256": "735000f06829106b8a59bf6f785de6f4eb93d3312964d004cf96177d8db3c189"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6f562961c8ebb5faf7c52f2ce9828436_studyquest-kenali-waktu-take-soalan-9-part-4.wav",
+          "start": 18.4,
+          "end": 22.24,
+          "pcm_sha256": "8e7b5ee562b913d682b07dd361a3f84d539d5de105a490bbd38920bc2ae7ed61"
+        }
+      ]
+    }
   }
 }
