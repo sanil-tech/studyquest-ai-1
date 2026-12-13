@@ -2044,5 +2044,41 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a8e7d60b894c7a6305f58011eb52370a_speech_56f8d7d7.audio",
     "model": "gemini_2_5_flash_tts",
     "voice": "Leda"
+  },
+  "Tidak semestinya. Bekas berlainan bentuk perlu disukat dengan cawan yang sama. Tekan Pergi ke Pengukuhan.": {
+    "text": "Tidak semestinya. Bekas berlainan bentuk perlu disukat dengan cawan yang sama. Tekan Pergi ke Pengukuhan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5ab55ab0f6569d43a23466c0be72ce92_speech_96c41599.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Cari gelas yang tiada air.": {
+    "text": "Cari gelas yang tiada air.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/54fbe36dc1002639c2a04035e4c6b255_speech_6cec360c.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Betul! Gelas B kosong.": {
+    "text": "Betul! Gelas B kosong.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/41a37c8d20aba0b5fd5cb7bc6f9e2bc0_speech_154d6bbe.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Cari satu daripada empat bahagian yang sama.": {
+    "text": "Cari satu daripada empat bahagian yang sama.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d5c8a80240c4d0c16af34c11129e7740_speech_8f4d5f09.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Betul! Gelas C berisi suku.": {
+    "text": "Betul! Gelas C berisi suku.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d949bd16b1782fd7a65427148ef62853_speech_18c84e2c.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "Betul! Gelas A penuh.": {
+    "text": "Betul! Gelas A penuh.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e589cd815ab59fd53639cb7f82af5d64_speech_9678f6d3.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
   }
 }
