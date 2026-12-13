@@ -149,12 +149,12 @@
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/73a4448ea144f0553d4f141c08b36f20_speech_004e71a5.audio"
     },
     "ingat-3-teka": {
-      "text": "Kotak besar mesti lebih berat? Sentuh kad untuk semak.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f27b395f0f559a2dc6ec80b04fd19c55_speech_8bd83937.audio"
+      "text": "Dua kotak sama besar. Bolehkah jisimnya berbeza? Sentuh kad untuk semak.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/78fe149c4b0f23db008d2a69e9d8bbb3_speech_b99c2582.audio"
     },
     "ingat-3-jawapan": {
-      "text": "Tidak. Lihat apa yang ada di dalamnya, atau timbang dahulu. Tekan Pergi ke Pengukuhan.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b4a977b0645890af1ad7cbb27dc2e1e5_speech_c2c94d41.audio"
+      "text": "Boleh. Kotak berisi buku lebih berat daripada kotak kosong. Tekan Pergi ke Pengukuhan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5ad7dc3e78021a672e19ac2689c31e06_speech_8d11dc3d.audio"
     },
     "soalan-0-stem": {
       "text": "Buah mana lebih ringan? Sentuh satu jawapan.",
@@ -269,8 +269,8 @@
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/362a8358ce1dca92141dd662dfbfaa35_speech_fe3a3bf4.audio"
     },
     "soalan-4-cuba": {
-      "text": "Bandingkan paras dua piring.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5fb5de8540af8a43454376733bcbf6f0_speech_c3dcdfb6.audio"
+      "text": "Cari alat untuk menimbang, bukan alat untuk mengukur panjang atau menyukat air.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/917c63ee8aa8ace260195dff0415bf5d_speech_6f6e4d2e.audio"
     },
     "soalan-4-betul": {
       "text": "Betul! Penimbang dua piring membanding jisim.",
@@ -395,6 +395,22 @@
     "soalan-9-betul": {
       "text": "Betul! Piring patung naik.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/123255c8fe64e5be358b91435161808e_speech_5d38f757.audio"
+    },
+    "cuba-0-0-cuba": {
+      "text": "Cari betik untuk piring kiri.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/73bd232455c15ba32ecdb937dd30e234_speech_84b95377.audio"
+    },
+    "cuba-0-1-cuba": {
+      "text": "Cari mangga untuk piring kanan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0cdc5999925dfdd44e09f9711cb8af86_speech_ee12e353.audio"
+    },
+    "cuba-1-0-cuba": {
+      "text": "Cari kotak merah di atas meja.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d5a771addf31d93b8b00a47ffa96a423_speech_bcdfcf3d.audio"
+    },
+    "cuba-1-1-cuba": {
+      "text": "Cari kotak hijau di atas meja.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0e24b260463eaf374f87deb23c13b405_speech_9ed23025.audio"
     }
   },
   "ukur-panjang": {
