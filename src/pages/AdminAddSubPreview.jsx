@@ -2,6 +2,9 @@ import AddSubTouchPractice from "@/components/AddSubTouchPractice.jsx";
 import SukuVoiceToggle from "@/components/lesson/SukuVoiceToggle";
 import {getAddSubDemoVoice} from "@/data/kssr/tambahTolakDemoLedaAssets.mjs";
 import StudyQuestLedaNotePlayer from "@/components/StudyQuestLedaNotePlayer.jsx";
+import addSubAnswerCueLedger from "@/data/kssr/tambahTolakPilihanCues.json";
+import {matchingAddSubChoiceCue,addSubSpokenChoice} from "@/data/kssr/tambahTolakPilihanCue.mjs";
+import "@/components/lesson/spokenChoiceButtons.css";
 import { ADD_SUB_NOTE_LEDA, noteLedaClip } from "@/data/kssr/tambahTolakLedaHentianAssets.mjs";
 import StudyQuestLedaReview,{onLedaReviewPlay} from "@/components/StudyQuestLedaReview.jsx";
 import {ADD_SUB_LEDA_AUDIO} from "@/data/kssr/tambahTolakLedaAudio.mjs";
@@ -174,6 +177,8 @@ function Question({question,onCorrect,showAfterCorrect,topicId,narrationSlot,aut
   const [answer,setAnswer]=useState("");
   const done=answer===question.answer;
   const promptClip=noteLedaClip(topicId,narrationSlot);
+  const cue=matchingAddSubChoiceCue(addSubAnswerCueLedger,topicId,narrationSlot,promptClip,question.choices);
+  const [speaking,setSpeaking]=useState(-1);
   const feedbackClip=answer?noteLedaClip(topicId,narrationSlot+(done?"-jawapan":"-petunjuk")):null;
   const symbolic=question.choices.every(choice=>["+","−","="].includes(choice));
   const numerical=question.choices.every(choice=>/^\d+$/.test(choice));
@@ -185,11 +190,11 @@ function Question({question,onCorrect,showAfterCorrect,topicId,narrationSlot,aut
   return <div>
     <h3 className="text-xl font-extrabold leading-snug text-[#163D2B] sm:text-2xl">{question.stem}</h3>
     <StudyQuestQuestionDiagram diagram={buildQuestionDiagram(question,topicId)} confirmedAnswer={done?answer:undefined} answerKind={choiceType==="text"?"operation":choiceType}/>
-    {promptClip&&(!pupil||!answer)&&<StudyQuestLedaNotePlayer pupil={pupil} enabled={autoLeda} key={promptClip.url} clip={promptClip} label="Soalan dan pilihan" auto={autoLeda&&!answer}/>}
+    {promptClip&&(!pupil||!answer)&&<StudyQuestLedaNotePlayer pupil={pupil} enabled={autoLeda} key={promptClip.url} clip={promptClip} label="Soalan dan pilihan" auto={autoLeda&&!answer} onClock={clock=>setSpeaking(addSubSpokenChoice(cue,clock))}/>}
     <fieldset data-suku-choice-group className="mt-4 min-w-0">
       <legend className="mb-2 text-base font-black text-[#214F36]">{instruction}</legend>
-      <div className={"grid gap-2 "+(compact?"grid-cols-3":"grid-cols-1 lg:grid-cols-3")}>{question.choices.map(choice=>
-        <button key={choice} type="button" data-choice-size={choiceType} aria-label={signNames[choice]} disabled={done} aria-pressed={answer===choice}
+      <div className={"grid gap-2 "+(compact?"grid-cols-3":"grid-cols-1 lg:grid-cols-3")}>{question.choices.map((choice,i)=>
+        <button key={choice} type="button" data-suku-option-speaking={!answer&&(!pupil||autoLeda)&&speaking===i?"true":undefined} data-choice-size={choiceType} aria-label={signNames[choice]} disabled={done} aria-pressed={answer===choice}
           className={choiceClass+(compact?"text-[2rem] leading-none sm:text-[2.4rem] ":"text-lg leading-snug sm:text-xl ")+(answer===choice?(done?"!border-[#3B8151] !bg-[#DDF2E2]":"!border-[#A56F16] !bg-[#FFF4CF]"):(done?"opacity-60":"hover:border-[#418360] hover:bg-[#F1F8EE]"))}
           onClick={()=>{setAnswer(choice);if(choice===question.answer)onCorrect?.(choice);}}>{choice}</button>)}</div>
     </fieldset>
