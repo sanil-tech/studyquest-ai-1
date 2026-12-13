@@ -32,3 +32,23 @@ test("Latihan set jam dan lengkapkan tulisan, empat kad, lima teras dan lima bon
  }
  assert.equal(Object.keys(READ_CLIPS).length,0);
 });
+
+test("Skrip audio membezakan cara sebut daripada cara tulis dan meliputi tindakan murid",()=>{
+ const expected=["opening","closing","bonus-intro","bonus-done","retry"];
+ READ_DEMOS.forEach((d,i)=>d.beats.forEach((_,j)=>expected.push("teroka-"+i+"-"+j)));
+ READ_CARDS.forEach((_,i)=>expected.push("ingat-teka-"+i,"ingat-"+i));
+ READ_TASKS.forEach((t,i)=>{
+  expected.push("cuba-betul-"+i);
+  for(let phase=0;phase<2;phase++){
+   expected.push("cuba-"+i+"-"+phase,"cuba-cuba-"+i+"-"+phase);
+   (phase===0?(t.mode==="set"?t.choices:t.hours):(t.mode==="set"?t.hours:t.choices)).forEach((_,j)=>expected.push("cuba-"+i+"-"+phase+"-pilihan-"+j));
+  }
+ });
+ READ_QUESTIONS.forEach((q,i)=>{
+  expected.push("soalan-"+i+"-stem","betul-"+i);
+  q.options.forEach((_,j)=>expected.push("soalan-"+i+"-pilihan-"+j));
+ });
+ assert.deepEqual(Object.keys(READ_SCRIPTS).sort(),expected.sort());
+ assert.match(READ_SCRIPTS["teroka-1-2"],/Sebut: pukul empat setengah. Tulis perkataan pukul, kemudian angka empat dan perkataan setengah/);
+ assert.match(READ_SCRIPTS["teroka-0-2"],/Tulis perkataan pukul, kemudian angka dua\./);
+});

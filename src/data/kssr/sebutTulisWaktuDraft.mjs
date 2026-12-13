@@ -9,6 +9,7 @@ const suffix={0:"",15:" suku",30:" setengah"};
 export const reading=(hour,minute)=>({hour,minute});
 export const writeTime=({hour,minute})=>"pukul "+hour+suffix[minute];
 export const sayTime=({hour,minute})=>"pukul "+words[hour]+suffix[minute];
+export const sayHowToWrite=({hour,minute})=>"Tulis perkataan pukul, kemudian angka "+words[hour]+(minute?" dan perkataan "+suffix[minute].trim():"")+".";
 export const clockReadingAngles=({hour,minute})=>({short:(hour%12)*30+minute/2,long:minute*6});
 export function readingDescription({hour,minute}){
  const next=hour%12+1;
@@ -71,12 +72,12 @@ export const READ_CLIPS={};
 export const READ_SCRIPTS={
  opening:[JAM_GREETING,READ_STORY,READ_MISSION].join("\n\n"),
  closing:READ_CLOSING,"bonus-intro":READ_BONUS,"bonus-done":"Syabas! Semua soalan bonus selesai.",retry:READ_RETRY,
- ...Object.fromEntries(READ_DEMOS.flatMap((d,i)=>d.beats.map((s,j)=>["teroka-"+i+"-"+j,aloud(s.copy)+(s.written?" Lihat cara tulisnya pada kad. Tekan "+readingNextLabel(i)+".":"")]))),
+ ...Object.fromEntries(READ_DEMOS.flatMap((d,i)=>d.beats.map((s,j)=>["teroka-"+i+"-"+j,aloud(s.copy)+(s.written?" "+sayHowToWrite(d.time)+" Tekan "+readingNextLabel(i)+".":"")]))),
  ...Object.fromEntries(READ_TASKS.flatMap((t,i)=>[
  ["cuba-"+i+"-0",t.prompt],["cuba-"+i+"-1",taskNext(t)],["cuba-betul-"+i,taskFeedback(t)],["cuba-cuba-"+i+"-0",aloud(taskHint(t,0))],["cuba-cuba-"+i+"-1",aloud(taskHint(t,1))],
  ...[t.mode==="set"?t.choices:t.hours,t.mode==="set"?t.hours:t.choices].flatMap((options,k)=>options.map((v,j)=>["cuba-"+i+"-"+k+"-pilihan-"+j,words[v]||v]))])),
- ...Object.fromEntries(READ_CARDS.flatMap((c,i)=>[["ingat-teka-"+i,c.front],["ingat-"+i,aloud(c.definition)+" Sebut "+c.spoken+". Tekan "+(i===READ_CARDS.length-1?"Pergi ke Pengukuhan":"Kad seterusnya")+"."]])),
- ...Object.fromEntries(READ_QUESTIONS.flatMap((q,i)=>[["soalan-"+i+"-stem",q.stem+" Sentuh satu jawapan."],["betul-"+i,"Betul! "+aloud(q.explanation)],...q.options.map((x,j)=>["soalan-"+i+"-pilihan-"+j,aloud(x)+"."])]))
+ ...Object.fromEntries(READ_CARDS.flatMap((c,i)=>[["ingat-teka-"+i,c.front],["ingat-"+i,aloud(c.definition)+" Sebut "+c.spoken+". "+sayHowToWrite(c.time)+" Tekan "+(i===READ_CARDS.length-1?"Pergi ke Pengukuhan":"Kad seterusnya")+"."]])),
+ ...Object.fromEntries(READ_QUESTIONS.flatMap((q,i)=>[["soalan-"+i+"-stem",q.stem+" Sentuh satu jawapan."],["betul-"+i,"Betul! Sebut "+sayTime(q.clock_view.reading)+". "+sayHowToWrite(q.clock_view.reading)],...q.options.map((x,j)=>["soalan-"+i+"-pilihan-"+j,aloud(x)+"."])]))
 };
 export const SEBUT_WAKTU_DRAFT={
  id:"kssr-m1-t5-sebut-dan-tulis-waktu",topicNumber:5,topic:"Masa dan Waktu",subtopic:"Sebut dan Tulis Waktu",
