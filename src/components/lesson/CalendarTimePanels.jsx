@@ -116,8 +116,14 @@ function PracticeItem({index,task,clips,last,next}){
 }
 export function CalendarMemory({media,index,item,last,shown,revealed,onReveal,onNext}){
  const {audio,cue}=useCalendarVoice(media.clips,(shown?"ingat-":"ingat-teka-")+index);
- return <><h3 className={title}>Kad Ingat {index+1}</h3>{audio}<p>{item.front}</p><CalendarVisual model={item.visual}/>
- <button aria-pressed={shown} className={WANG_BUTTON+" w-full min-h-14"} data-suku-next={!revealed?cue:undefined} onClick={onReveal}>{shown?"Tutup jawapan":"Semak jawapan"}</button>
- {shown&&<div role="status" className="rounded-lg bg-emerald-50 p-3 text-emerald-950"><b>{item.term}</b><p>{item.definition}</p></div>}
+ return <><h3 className={title}>Kad Ingat {index+1}</h3>{audio}
+ <div className="relative space-y-3 rounded-xl border border-emerald-200 p-3" data-calendar-memory>
+  <p>{item.front}</p><CalendarVisual model={item.visual}/>
+  {shown&&<div role="status" className="rounded-lg bg-emerald-50 p-3 text-emerald-950"><b>{item.term}</b><p>{item.definition}</p></div>}
+  <p aria-hidden="true" className="text-sm font-bold text-emerald-950">{shown?"Sentuh kad untuk tutup":"Sentuh kad untuk semak"}</p>
+  <button type="button" aria-label={shown?"Tutup jawapan":"Semak jawapan"} aria-pressed={shown}
+   className="absolute inset-0 !m-0 w-full rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-900"
+   data-suku-next={!revealed?cue:undefined} onClick={onReveal}/>
+ </div>
  {revealed&&<button className={WANG_PRIMARY} data-suku-next={cue} onClick={onNext}>{last?"Pergi ke Pengukuhan":"Kad seterusnya"}</button>}</>;
 }
