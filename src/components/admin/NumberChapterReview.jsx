@@ -116,14 +116,15 @@ export function CuratedNumberJourney({kind,lesson,title,onMap,trialClips,student
  const [waitingAudio,setWaitingAudio]=useState(false);
  const voice=React.useContext(ReviewNarrationContext);
  const [heardSlot,setHeardSlot]=useState(null);
+ const q=practiceQuestions(kind)[index];
+ const quizSpoken=useReviewedChoices(kind,stage===4&&!offer&&!choice&&!done?"soalan-"+index:null,q?.stem,q?.choices);
+ const roundSpoken=useReviewedChoices("round",kind==="round"&&stage===2&&roundTried&&!choice?"cuba":null,"Bundarkan 76 kepada puluh terdekat.",["70","80","76"]);
  const blocks=Object.fromEntries((lesson?.blocks??[]).map(b=>[b.block_type,b.content]));
  const story=blocks.STORY_HOOK;
  if(!story||!blocks.CONCEPT_CPA||!blocks.WORKED_EXAMPLE)return <p role="alert">Modul asal tidak dapat dimuatkan.</p>;
  const concept=blocks.CONCEPT_CPA, example=blocks.WORKED_EXAMPLE;
  const comparison=kind==="compare";
  const endingScene=comparison?<RambutanMissionOutcome art={rambutanFinishArt}/>:<BundarMissionOutcome art={bundarEndArt}/>;
- const q=practiceQuestions(kind)[index];
- const quizSpoken=useReviewedChoices(kind,stage===4&&!offer&&!choice&&!done?"soalan-"+index:null,q?.stem,q?.choices);
  const c=[concept.concrete,concept.pictorial,{...concept.abstract,title:comparison?"Banyak, sedikit atau sama banyak":"Petua puluh terdekat"},{
   title:comparison?"Contoh padanan":"Contoh bundar",explanation:example.correct_reasoning||example.problem_statement,visual:example.visual
  }][sample];
@@ -137,7 +138,7 @@ export function CuratedNumberJourney({kind,lesson,title,onMap,trialClips,student
  return <section aria-label={(student?"Pengembaraan ":"Pratonton ")+title} className="mx-auto w-full max-w-2xl min-w-0 space-y-4 text-teal-950">
   <div className="flex items-center justify-between gap-3"><h2 className="min-w-0 break-words text-2xl font-extrabold">{title}</h2><ReviewNarrationSwitch/></div>
   <SukuTrail stage={stage} furthest={furthest} complete={done||(comparison?(offer||index>=5):roundSolved)} onGoTo={done||offer||index>=5?undefined:go}/>
-  <ReviewNarration slot={(comparison&&stage>=1&&stage<=3||!comparison&&stage===2&&!roundTried)?null:slot} waiting={waitingAudio} onClock={quizSpoken.onClock} onPlayback={setHeardSlot}/>
+  <ReviewNarration slot={(comparison&&stage>=1&&stage<=3||!comparison&&stage===2&&!roundTried)?null:slot} waiting={waitingAudio} onClock={quizSpoken.onClock??roundSpoken.onClock} overrideUrl={roundSpoken.overrideUrl} onPlayback={setHeardSlot}/>
   {done?<SukuMissionSuccess mission={kind} onMap={onMap} scene={endingScene} clips={trialClips} audioEnabled={!!voice?.enabled}/>:<>
   {stage===0&&<div className={card}>
    <MissionPersonalGreeting/>
@@ -152,7 +153,7 @@ export function CuratedNumberJourney({kind,lesson,title,onMap,trialClips,student
    <button type="button" className={button} data-suku-next={!voice?.enabled||!voice?.urls?.[slot]?"quiet":heardSlot===slot?"ready":undefined} onClick={()=>{setHeardSlot(null);if(sample===3)go(2);else setSample(i=>i+1);}}>{sample===3?"Cuba sendiri":"Contoh seterusnya"}</button></div>}
   {!comparison&&stage===2&&!roundTried&&<div className={card}><BundarTouchDistance onDone={()=>setRoundTried(true)}/></div>}
   {!comparison&&stage===2&&roundTried&&<div className={card}><h3 className="text-xl font-bold">Cuba bersama Suku</h3><p>{tryStem}</p>{comparison?<MobileVisual visual={{type:"compare_groups",topLabel:"Kumpulan A",topCount:4,topItem:"rambutan",bottomLabel:"Kumpulan B",bottomCount:7,bottomItem:"rambutan",showPairing:false}}/>:<BundarDistanceGuide start={70} number={76} reveal={choice===tryAnswer}/>}
-   <div className="sq-choice-stack" role="group" aria-label="Pilihan jawapan">{choices.map(c=><button type="button" className={neutral} aria-pressed={choice===c} disabled={choice===tryAnswer} key={c} onClick={()=>setChoice(c)}>{c}</button>)}</div>
+   <div className="sq-choice-stack" role="group" aria-label="Pilihan jawapan">{choices.map((c,i)=><button data-suku-option-speaking={roundSpoken.talking===i?"true":undefined} type="button" className={neutral} aria-pressed={choice===c} disabled={choice===tryAnswer} key={c} onClick={()=>setChoice(c)}>{c}</button>)}</div>
    {choice&&<p role="status">{choice===tryAnswer?(comparison?"Betul! Kumpulan 7 ada tiga buah berbaki. Jadi kumpulan 4 lebih sedikit.":"Betul! 76 lebih dekat dengan 80."):(comparison?"Cuba padankan dua kumpulan itu satu dengan satu.":"Kira jarak dari 76 ke 70 dan ke 80.")}</p>}
    {choice===tryAnswer&&<button type="button" className={button} onClick={()=>go(3)}>Buka kad imbas</button>}
   </div>}

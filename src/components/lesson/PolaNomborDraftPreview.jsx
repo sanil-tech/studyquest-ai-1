@@ -137,7 +137,7 @@ export default function PolaNomborDraftPreview({onMap}){
       {stage===4&&<><Task touchFirst key={index} q={getQuestion(lesson.questionIds[index])} next={()=>advance(2)} label={index===0?"Lihat label batas":"Imbas kembali"}/></>}
       {stage===5&&<><p>Kad {index+1} daripada 2.</p><Flash key={index} q={getQuestion(lesson.questionIds[index])} next={()=>advance(2)} label={index===0?"Kad seterusnya":"Mula latihan pengukuhan"}/></>}
       {stage===6&&(q?<><p>{bonus?"Pilihan":"Teras"} · Soalan {index+1} daripada 5</p><PracticeSoundSwitch celebration={celebration}/><Task key={q.id} q={q} onCorrect={celebration.reward} next={answer=>progress.take((bonus?5:0)+index,answer,()=>bonus&&index===4?go():setIndex(i=>i+1))} label={index===4?(bonus?"Tamat misi":"Isi label terakhir"):"Soalan seterusnya"}/></>:
-        atMissionEnd&&!missionSolved?<PatternMissionChoice renderNarration={cue=><ReviewNarration slot={cue}/>} solution={missionQuestion.answer} choices={[27,29,28]} onSolved={()=>progress.finish(()=>{if(!celebration.reward(()=>setMissionSolved(true)))setMissionSolved(true);})}>
+        atMissionEnd&&!missionSolved?<PatternMissionChoice renderNarration={(cue,onClock)=><ReviewNarration slot={cue} onClock={onClock}/>} solution={missionQuestion.answer} choices={[27,29,28]} onSolved={()=>progress.finish(()=>{if(!celebration.reward(()=>setMissionSolved(true)))setMissionSolved(true);})}>
           <MissionStoryFrame><StoryIllustration highlightBlank/></MissionStoryFrame>
         </PatternMissionChoice>:missionSolved&&<div ref={successHeading} tabIndex={-1} className="outline-none">
           <SukuMissionSuccess mission="pattern" onMap={onMap} onBonus={()=>{setBonus(true);setIndex(0);}}/>
