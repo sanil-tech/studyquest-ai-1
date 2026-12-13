@@ -1,0 +1,5 @@
+# Laluan audio bab awal — inventori awal, bukan keputusan live
+- Bab 3 Pecahan: sumber pecahanLedaPlan.mjs membuat satu skrip berterusan untuk setiap soalan teras/bonus, termasuk pilihan tetapi tidak maklum balas. Utamakan guna rakaman induk sedia ada jika versi pin live sepadan. Periksa sempadan bacaan dan sokongan sorotan sebelum menjana semula. Bab ini bukan keluaran baru untuk semua kumpulan.
+- Bab 4 Wang: wangLedaPlan.mjs ada rakaman penuh soalan dan pilihan, tetapi WangQuestion.jsx juga ada laluan cue klip pilihan. Sahkan laluan yang betul-betul digunakan oleh versi murid. Jangan tukar label A/B/C atau cuba memaksa kelompok ke tindakan sentuh yang tidak membaca pilihan secara berurutan.
+- Bab 2 Tambah dan Tolak: fungsi dalam tambahTolakLedaPlan.mjs menjana pembukaan/penutup, bukan semua soalan. Cari laluan quiz live dan rekod klip lain sebelum mengelaskan.
+- Bab 1 Nombor: audit setiap misi berasingan. Kenali Sifar ialah contoh suara Leda 2.5 yang diluluskan; itu bukan bukti kesemua soalan dalam bab sudah dirakam sebagai satu kumpulan. Kekalkan kaedah yang sudah baik.

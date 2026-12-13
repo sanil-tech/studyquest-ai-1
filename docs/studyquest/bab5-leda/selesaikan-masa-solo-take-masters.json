@@ -63,5 +63,70 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0dd54c6b524eb8a5ed1ce35ffcc92b50_speech_ce132c13.audio",
     "model": "gemini_2_5_flash_tts",
     "voice": "Leda"
+  },
+  "teroka-1-0": {
+    "prefix": "teroka-1-0",
+    "parts": [
+      {
+        "slot": "teroka-1-0",
+        "text": "Adam membaca buku. Di luar gelap dan ada bulan. Waktu itu malam. Tekan Lihat langkah seterusnya."
+      }
+    ],
+    "input": "Adam membaca buku. Di luar gelap dan ada bulan. Waktu itu malam. Tekan Lihat langkah seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b1625deea5533abb57517671991f1391_speech_1b049e67.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "teroka-1-1": {
+    "prefix": "teroka-1-1",
+    "parts": [
+      {
+        "slot": "teroka-1-1",
+        "text": "Jam menunjukkan pukul lapan setengah. Adam membaca pada pukul lapan setengah malam. Tekan Contoh seterusnya."
+      }
+    ],
+    "input": "Jam menunjukkan pukul lapan setengah. Adam membaca pada pukul lapan setengah malam. Tekan Contoh seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/cb9082508b77caea5e1ac4a753d97d9a_speech_ff5bba4c.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "teroka-2-0": {
+    "prefix": "teroka-2-0",
+    "parts": [
+      {
+        "slot": "teroka-2-0",
+        "text": "Hari ini Khamis. Lusa, Aina menanam benih. Hari apakah itu? Tekan Lihat langkah seterusnya."
+      }
+    ],
+    "input": "Hari ini Khamis. Lusa, Aina menanam benih. Hari apakah itu? Tekan Lihat langkah seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/28b041fb3d5498d02a3dfc2625773742_speech_fabe89c1.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "teroka-2-1": {
+    "prefix": "teroka-2-1",
+    "parts": [
+      {
+        "slot": "teroka-2-1",
+        "text": "Mula pada Khamis. Gerak satu petak ke Jumaat. Itu esok. Tekan Lihat langkah seterusnya."
+      }
+    ],
+    "input": "Mula pada Khamis. Gerak satu petak ke Jumaat. Itu esok. Tekan Lihat langkah seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3f17ad44bd7d70f11c15f086e0e476e1_speech_20fd9600.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "teroka-2-2": {
+    "prefix": "teroka-2-2",
+    "parts": [
+      {
+        "slot": "teroka-2-2",
+        "text": "Gerak satu petak lagi ke Sabtu. Lusa ialah Sabtu. Tekan Contoh seterusnya."
+      }
+    ],
+    "input": "Gerak satu petak lagi ke Sabtu. Lusa ialah Sabtu. Tekan Contoh seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/16aee7ca86edfd96da2cd479344b7a19_speech_a0266fd2.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
   }
 }
