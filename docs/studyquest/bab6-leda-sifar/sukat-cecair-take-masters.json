@@ -158,5 +158,101 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f5ce85e41658dd11bbd8eb23087b8f80_speech_bf5077a5.audio",
     "model": "gemini_2_5_flash_tts",
     "voice": "Leda"
+  },
+  "soalan-1": {
+    "input": "Bekas mana lebih banyak air? Sentuh satu jawapan.\n\nBekas C.\n\nBekas D.\n\nSama banyak.",
+    "parts": [
+      {
+        "slot": "soalan-1-stem",
+        "text": "Bekas mana lebih banyak air? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-1-pilihan-0",
+        "text": "Bekas C."
+      },
+      {
+        "slot": "soalan-1-pilihan-1",
+        "text": "Bekas D."
+      },
+      {
+        "slot": "soalan-1-pilihan-2",
+        "text": "Sama banyak."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ae2028bf86384e5f385731921405ef45_speech_e141dac2.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "soalan-2": {
+    "input": "Sukat bekas A dan B. Cawan mana patut digunakan? Sentuh satu jawapan.\n\nCawan yang sama.\n\nCawan berlainan saiz.\n\nTukar cawan setiap kali.",
+    "parts": [
+      {
+        "slot": "soalan-2-stem",
+        "text": "Sukat bekas A dan B. Cawan mana patut digunakan? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-2-pilihan-0",
+        "text": "Cawan yang sama."
+      },
+      {
+        "slot": "soalan-2-pilihan-1",
+        "text": "Cawan berlainan saiz."
+      },
+      {
+        "slot": "soalan-2-pilihan-2",
+        "text": "Tukar cawan setiap kali."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/40da8e6ccec651ee6b551c3b3f009841_speech_581e25d6.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "soalan-3": {
+    "input": "Cawan mana diisi sampai tanda paling atas? Sentuh satu jawapan.\n\nCawan A.\n\nCawan B.\n\nCawan C.",
+    "parts": [
+      {
+        "slot": "soalan-3-stem",
+        "text": "Cawan mana diisi sampai tanda paling atas? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-3-pilihan-0",
+        "text": "Cawan A."
+      },
+      {
+        "slot": "soalan-3-pilihan-1",
+        "text": "Cawan B."
+      },
+      {
+        "slot": "soalan-3-pilihan-2",
+        "text": "Cawan C."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2587f7ab02bb3579cbba8ec4eda94ea5_speech_19acad2e.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "soalan-4": {
+    "input": "Dua jag masing-masing tiga cawan sama saiz. Bagaimana isi padunya? Sentuh satu jawapan.\n\nSama banyak.\n\nKiri lebih banyak.\n\nKanan lebih banyak.",
+    "parts": [
+      {
+        "slot": "soalan-4-stem",
+        "text": "Dua jag masing-masing tiga cawan sama saiz. Bagaimana isi padunya? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-4-pilihan-0",
+        "text": "Sama banyak."
+      },
+      {
+        "slot": "soalan-4-pilihan-1",
+        "text": "Kiri lebih banyak."
+      },
+      {
+        "slot": "soalan-4-pilihan-2",
+        "text": "Kanan lebih banyak."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/bab82ed6e9c146acafc43f1046f6d687_speech_0f5d5487.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
   }
 }
