@@ -3,7 +3,7 @@ import {WangVoice} from "@/components/wang/WangNarration";
 import {WANG_BUTTON} from "@/components/wang/wangButtons.mjs";
 import {dataTakeFrame} from "@/lib/dataGroupedTake.mjs";
 
-export default function DataTakeNarrator({take,active=true,skipping=[],children}){
+export default function DataTakeNarrator({take,active=true,skipping=[],replayLabel="Dengar arahan dan pilihan semula",children}){
  const {enabled}=useContext(WangVoice);
  const audio=useRef(null), skip=useRef(skipping);
  const [status,setStatus]=useState("loading"),[option,setOption]=useState(null);
@@ -38,7 +38,7 @@ export default function DataTakeNarrator({take,active=true,skipping=[],children}
  return <>
  {reading&&<audio data-suku-voice src={take.url} preload="auto" ref={audio}/>}
  {children({talking:reading&&status==="playing"?option:null,groupCue:!reading||status==="ended"||status==="blocked"?"ready":undefined})}
- {reading&&["ended","blocked"].includes(status)&&<button type="button" className={WANG_BUTTON} onClick={replay}>{status==="blocked"?"Dengar suara Suku":"Dengar arahan dan pilihan semula"}</button>}
+ {reading&&["ended","blocked"].includes(status)&&<button type="button" className={WANG_BUTTON} onClick={replay}>{status==="blocked"?"Dengar suara Suku":replayLabel}</button>}
  </>;
 }
 

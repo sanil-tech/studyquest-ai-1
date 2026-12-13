@@ -104,7 +104,7 @@ export default function StudioDraftJourney({lesson,onExit}){
  {revealed&&action(memory===media.cards.length-1?"Pergi ke Pengukuhan":"Kad seterusnya",()=>{if(memory===media.cards.length-1){go(4);return;}setMemory(x=>x+1);reveal(false);})}</>:
  <><h3 className={title}>{page==="bonus"?"Bonus":"Pengukuhan"} · Soalan {index+1} / 5</h3>
  <p className="font-bold">{q.stem}</p>{diagram(q.visual,{reviewed:right})}
- {quizTake?<><DataTakeNarrator key={qIndex+":"+replay} take={quizTake} active={answer===null}>{({talking,groupCue})=>choices(talking,groupCue)}</DataTakeNarrator>{answer!==null&&!right&&voice&&<button type="button" className={WANG_BUTTON} onClick={resetQuestion}>Dengar soalan dan pilihan semula</button>}</>:choices()}
+ {quizTake?<><DataTakeNarrator key={qIndex+":"+replay} take={quizTake} active={answer===null} replayLabel="Dengar soalan dan pilihan semula">{({talking,groupCue})=>choices(talking,groupCue)}</DataTakeNarrator>{answer!==null&&!right&&voice&&<button type="button" className={WANG_BUTTON} onClick={resetQuestion}>Dengar soalan dan pilihan semula</button>}</>:choices()}
 
  {answer!==null&&<p role="status">{(right?"Betul! "+q.explanation:"Cuba lagi. "+(q.retry||"Lihat rajah."))}</p>}
  {right&&action(index<4?"Soalan seterusnya":page==="bonus"?"Selesai Bonus":"Selesai",nextQuestion)}</>}
