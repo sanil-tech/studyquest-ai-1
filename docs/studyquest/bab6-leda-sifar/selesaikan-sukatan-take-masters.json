@@ -250,5 +250,101 @@
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4ab8a586020bd0d6cc65d6d6a220b356_speech_cb430413.audio",
     "model": "gemini_2_5_flash_tts",
     "voice": "Leda"
+  },
+  "soalan-3": {
+    "input": "Aina minum satu gelas. Rakan minum empat gelas. Berapa gelas semuanya? Sentuh satu jawapan.\n\nlima gelas.\n\nempat gelas.\n\ntiga gelas.",
+    "parts": [
+      {
+        "slot": "soalan-3-stem",
+        "text": "Aina minum satu gelas. Rakan minum empat gelas. Berapa gelas semuanya? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-3-pilihan-0",
+        "text": "lima gelas."
+      },
+      {
+        "slot": "soalan-3-pilihan-1",
+        "text": "empat gelas."
+      },
+      {
+        "slot": "soalan-3-pilihan-2",
+        "text": "tiga gelas."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9005fb49190d6823e6c38deb0819b759_speech_b426af6b.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "soalan-5": {
+    "input": "Tali tujuh klip, Adam perlu lima klip. Berapa klip lebih panjang? Sentuh satu jawapan.\n\ndua klip.\n\ntiga klip.\n\nsatu klip.",
+    "parts": [
+      {
+        "slot": "soalan-5-stem",
+        "text": "Tali tujuh klip, Adam perlu lima klip. Berapa klip lebih panjang? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-5-pilihan-0",
+        "text": "dua klip."
+      },
+      {
+        "slot": "soalan-5-pilihan-1",
+        "text": "tiga klip."
+      },
+      {
+        "slot": "soalan-5-pilihan-2",
+        "text": "satu klip."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fc06effb1a636e169b6d28df8ea82214_speech_0881966d.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "soalan-7": {
+    "input": "Dua pokok perlukan dua cawan setiap pokok. Jag mana cukup tepat? Sentuh satu jawapan.\n\nA, tiga cawan.\n\nB, empat cawan.\n\nC, lima cawan.",
+    "parts": [
+      {
+        "slot": "soalan-7-stem",
+        "text": "Dua pokok perlukan dua cawan setiap pokok. Jag mana cukup tepat? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-7-pilihan-0",
+        "text": "A, tiga cawan."
+      },
+      {
+        "slot": "soalan-7-pilihan-1",
+        "text": "B, empat cawan."
+      },
+      {
+        "slot": "soalan-7-pilihan-2",
+        "text": "C, lima cawan."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e01ee281c178a258c49dd3bc441e7842_speech_0d22a8a8.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "soalan-9": {
+    "input": "Mana padanan alat yang betul? Sentuh satu jawapan.\n\nTali: cawan; beg: klip; air: kiub.\n\nTali: kiub; beg: cawan; air: klip.\n\nTali: klip; beg: kiub; air: cawan.",
+    "parts": [
+      {
+        "slot": "soalan-9-stem",
+        "text": "Mana padanan alat yang betul? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-9-pilihan-0",
+        "text": "Tali: cawan; beg: klip; air: kiub."
+      },
+      {
+        "slot": "soalan-9-pilihan-1",
+        "text": "Tali: kiub; beg: cawan; air: klip."
+      },
+      {
+        "slot": "soalan-9-pilihan-2",
+        "text": "Tali: klip; beg: kiub; air: cawan."
+      }
+    ],
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/013be0cd2bd48cc1fb752bdd1db08392_speech_9661130f.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
   }
 }
