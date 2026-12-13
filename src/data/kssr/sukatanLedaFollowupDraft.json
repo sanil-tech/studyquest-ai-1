@@ -1,0 +1,34 @@
+{
+  "kenali-jisim": {
+    "opening": {
+      "text": "Hai, apa khabar? Dah sedia untuk mulakan pengembaraan hari ini? Aina membawa betik. Adam membawa mangga. Suku perlukan buah yang lebih ringan untuk bakul kecil. Bandingkan betik dan mangga. Tekan Mulakan Pengembaraan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8169a7a3fc5443134246d8f21e7b569d_speech_4b06bdeb.audio"
+    },
+    "closing": {
+      "text": "Syabas! Mangga sudah masuk ke dalam bakul kecil. Terima kasih kerana membantu Suku!",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7a1aa9e4aba304967c944cb3d87087ab_speech_a345c8f5.audio"
+    },
+    "bonus-intro": {
+      "text": "Nak cuba lagi? Jom jawab lima soalan bonus.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5ec706805ce2d7869cf6f5986daf8fef_speech_f7786c9b.audio"
+    },
+    "bonus-done": {
+      "text": "Syabas! Semua soalan bonus selesai.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ebe0ed161c43e0a77e52f81cec1acfab_speech_b9dff582.audio"
+    },
+    "teroka-0": {
+      "text": "Dua kotak sama besar. Kotak berisi buku lebih berat daripada kotak kosong. Tekan Lihat contoh seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e2ec2b964cf9dda3460065bc8d0008ef_speech_59386ecc.audio"
+    }
+  },
+  "ukur-panjang": {
+    "bonus-intro": {
+      "text": "Nak cuba lagi? Jom jawab lima soalan bonus.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5ec706805ce2d7869cf6f5986daf8fef_speech_f7786c9b.audio"
+    },
+    "bonus-done": {
+      "text": "Syabas! Semua soalan bonus selesai.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ebe0ed161c43e0a77e52f81cec1acfab_speech_b9dff582.audio"
+    }
+  }
+}

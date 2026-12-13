@@ -18,7 +18,7 @@ import { SEBUT_WAKTU_DRAFT } from "./sebutTulisWaktuDraft.mjs";
 import { KENALI_JAM_DRAFT } from "./kenaliJamDraft.mjs";
 import { KENALI_WAKTU_DRAFT } from "./kenaliWaktuDraft.mjs";
 
-function buildKssrLesson({
+export function buildKssrLesson({
   id,
   topicNumber,
   topic,

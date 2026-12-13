@@ -6,7 +6,8 @@ import { useParams, useSearchParams, useLocation, Link } from "react-router-dom"
 import { numberLiveCatalog } from "@/lib/numberLiveCatalog.mjs";
 import { NUMBER_PRODUCTION_TOPIC, reviewedNumberMissionForLesson } from "../../base44/shared/reviewedNumberRelease.mjs";
 import NumberAdventureTrail, { AdventureIslandPicker } from "@/components/student/NumberAdventureTrail";
-import { adventureChapterKey,isFirstIsland,timeIslandCatalog,TIME_ISLAND_TOPIC } from "@/lib/adventureIslandMaps.mjs";
+import { adventureChapterKey,isFirstIsland,timeIslandCatalog,sukatanIslandCatalog,TIME_ISLAND_TOPIC } from "@/lib/adventureIslandMaps.mjs";
+import {STUDIO_SUKATAN_TOPIC} from "../../base44/shared/studioVerifiedContracts.mjs";
 import { matchingMissionMapChapter, missionMapPath } from "@/lib/missionMapNavigation.mjs";
 import { getStudentEducationLevel } from "@/lib/childUtils";
 import { schoolGrade, mathTopicForGrade, openedStudentSubject, studentSubjectCatalog } from "@/lib/studentSubjectCatalog.mjs";
@@ -286,7 +287,32 @@ export default function StudyPage() {
     })).then(rows=>{if(active)setTimeStatus({studentId,token:childToken,values:Object.fromEntries(rows)});});
     return ()=>{active=false;};
   },[childToken,studentId,timeVersions]);
+  const sukatanVersions=useMemo(()=>sukatanIslandCatalog(publishedLessonsByTopic[STUDIO_SUKATAN_TOPIC]),[publishedLessonsByTopic]);
+  const [sukatanStatus,setSukatanStatus]=useState(null);
+  useEffect(()=>{
+    if(!childToken||!sukatanVersions.length)return;
+    let active=true;
+    async function read(){
+      const rows=[];
+      for(const {lesson,mission} of sukatanVersions){
+        if(!active)return;
+        try{
+          const {data}=await base44.functions.invoke("completeVerifiedStudioPractice",{mode:"read",child_session_token:childToken,
+            lesson_id:lesson.id,lesson_version_id:lesson.published_version_id,mission_key:mission});
+          rows.push([lesson.published_version_id,data?.success?data.lesson_status:"unknown"]);
+        }catch{rows.push([lesson.published_version_id,"unknown"]);}
+      }
+      if(active)setSukatanStatus({studentId,token:childToken,values:Object.fromEntries(rows)});
+    }
+    void read();
+    return()=>{active=false;};
+  },[childToken,sukatanVersions,studentId]);
   const statusForLesson = (lesson) => {
+    if(lesson?.topic_id===STUDIO_SUKATAN_TOPIC){
+      if(!childToken)return "unknown";
+      if(sukatanStatus?.studentId!==studentId||sukatanStatus?.token!==childToken)return "loading";
+      return sukatanStatus.values[lesson.published_version_id]||"unknown";
+    }
     if(lesson?.topic_id===TIME_ISLAND_TOPIC){
       if(!childToken)return "unknown";
       if(timeStatus?.studentId!==studentId||timeStatus?.token!==childToken)return "loading";
@@ -486,7 +512,7 @@ export default function StudyPage() {
   // =====================================================================
   const worldConfig = getWorldConfig(selectedSubject);
   const adventureChapters = filteredTopics.filter(({ id }) =>
-    id===TIME_ISLAND_TOPIC ? timeIslandCatalog(publishedLessonsByTopic[id]).length>0 :
+    id===STUDIO_SUKATAN_TOPIC ? sukatanVersions.length>0 : id===TIME_ISLAND_TOPIC ? timeIslandCatalog(publishedLessonsByTopic[id]).length>0 :
     isFirstIsland(id) && (publishedLessonsByTopic[id]?.length ?? 0) > 0
   );
   const grade = schoolGrade(studentLevel);
@@ -509,7 +535,7 @@ export default function StudyPage() {
     for (const {id} of adventureChapters) links[adventureChapterKey(id)]=missionMapPath(selectedSubject.id,id);
     if (showWangChapter) links.money="/study/wang";
     // Keep any separately published topic reachable without repeating the main chapter maps.
-    const extra=filteredTopics.filter(({id})=>!isFirstIsland(id)&&!(id===TIME_ISLAND_TOPIC&&links.time)&&id!==wangTopicId&&(publishedLessonsByTopic[id]?.length??0)>0);
+    const extra=filteredTopics.filter(({id})=>!isFirstIsland(id)&&!(id===TIME_ISLAND_TOPIC&&links.time)&&!(id===STUDIO_SUKATAN_TOPIC&&links.sukatan)&&id!==wangTopicId&&(publishedLessonsByTopic[id]?.length??0)>0);
     return <div className="max-w-5xl mx-auto space-y-3 pb-8">
       <Link to="/study" className="inline-flex min-h-11 items-center gap-2 font-bold text-[#245541]">
         <ArrowLeft size={18} aria-hidden="true"/> Peta Dunia

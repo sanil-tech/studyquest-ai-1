@@ -34,6 +34,10 @@ import { useToast } from "@/components/ui/use-toast";
 import BrandMark from "@/components/BrandMark";
 import InteractiveLessonEditor from "@/components/admin/InteractiveLessonEditor";
 import LessonShellRenderer from "@/components/lesson/LessonShellRenderer";
+import {isStudioDraftJourney} from "@/data/kssr/draftStudioAdapter.mjs";
+import sukatanLeda from "@/data/kssr/sukatanLedaClips.json";
+import {buildVerifiedStudioAuthorPayload} from "@/lib/studioVerifiedAuthor.mjs";
+import {studioMedia} from "../../base44/shared/studioVerifiedContracts.mjs";
 import {
   getTaxonomyYears,
   getTaxonomySubjects,
@@ -150,6 +154,7 @@ export default function AdminContentStudio() {
   const [publishProgress, setPublishProgress] = useState(null);
   const [publishVoiceScope, setPublishVoiceScope] = useState("cikgu_aisyah"); // "cikgu_aisyah" | "both"
   const [publishedIds, setPublishedIds] = useState({});
+  const auditedStudio = useRef(null);
 
   // Penjana AI Umum (Semua Subjek & Tingkatan)
   const [aiYear, setAiYear] = useState("Tahun 1");
@@ -611,6 +616,10 @@ export default function AdminContentStudio() {
 
   const handleSaveDraftToBase44 = async (lessonToSave = activeLesson) => {
     if (!lessonToSave || savingDraftToDb) return;
+    if (isStudioDraftJourney(lessonToSave)) {
+      toast({title:"Draf dalam cawangan semakan",description:"Uji rajah dan klip audio dahulu. Draf ini belum disalinkan ke rekod live.",variant:"destructive"});
+      return;
+    }
     const meta = lessonToSave.meta || lessonToSave.metadata || {};
     setSavingDraftToDb(true);
     try {
@@ -817,6 +826,33 @@ export default function AdminContentStudio() {
 
   const handlePublishLesson = async () => {
     if (!activeLesson) return;
+    if (isStudioDraftJourney(activeLesson)) {
+      const media=studioMedia(activeLesson);
+      const candidate=buildVerifiedStudioAuthorPayload(activeLesson,sukatanLeda[media?.kind]);
+      if(!candidate||auditedStudio.current!==activeLesson){
+        toast({title:"Draf belum sedia diterbitkan",description:"Lengkapkan klip Leda yang sepadan dan tamatkan prakajian Pengukuhan serta Bonus bagi versi ini.",variant:"destructive"});
+        return;
+      }
+      setIsPublishing(true);
+      try{
+        const staged=await base44.functions.invoke("stageVerifiedStudioLesson",candidate);
+        const versionId=staged.data?.lesson_version_id,lessonId=staged.data?.lesson_id;
+        if(staged.data?.success!==true||!versionId||!lessonId)throw Error(staged.data?.error||"Draf belum disahkan.");
+        const reviewer=await base44.auth.me();
+        if(!reviewer?.id)throw Error("Kelulusan admin diperlukan.");
+        await base44.entities.LessonVersion.update(versionId,{preview_status:"APPROVED",preview_checklist_completed:true,
+          review_status:"approved",previewed_by:reviewer.id,previewed_at:new Date().toISOString()});
+        const pub=await base44.functions.invoke("publishLessonVersion",{lesson_version_id:versionId});
+        if(pub.data?.success!==true||pub.data?.lesson_id!==lessonId)throw Error(pub.data?.error||"Penerbitan belum disahkan.");
+        const [version,lesson]=await Promise.all([base44.entities.LessonVersion.get(versionId),base44.entities.Lesson.get(lessonId)]);
+        if(version.status!=="published"||lesson.published_version_id!==versionId)throw Error("Paparan murid belum mengesahkan versi ini.");
+        const key=buildSubtopicKey("Tahun 1",candidate.topic,candidate.subtopic);
+        setPublishedIds(p=>({...p,[key]:true}));
+        toast({title:candidate.subtopic+" diterbitkan",description:"Sahkan sekali lagi pada akaun murid ujian."});
+      }catch(error){toast({title:"Penerbitan ditahan",description:error?.response?.data?.error||error?.message,variant:"destructive"});}
+      finally{setIsPublishing(false);}
+      return;
+    }
 
     if (activeLesson.is_fallback) {
       toast({
@@ -1797,6 +1833,7 @@ export default function AdminContentStudio() {
                     lessonShell={activeLesson}
                     studentName="Aiman"
                     enableVisualDiagnostics={true}
+                    onVerifiedStudioPreviewComplete={()=>{if(isStudioDraftJourney(activeLesson))auditedStudio.current=activeLesson;}}
                     onUpdateLesson={handleActiveLessonChange}
                     onLessonComplete={() => {
                       if (matchingZeroDraft && savedDraftMeta?.audio?.complete) setAuditedZeroVersion(savedDraftMeta.versionId);

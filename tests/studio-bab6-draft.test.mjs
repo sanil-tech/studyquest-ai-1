@@ -1,0 +1,110 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import fs from "node:fs";
+import {buildStudioDraftSpec, getDraftMissionExact, isStudioDraftJourney, standaloneDigitsToMalay} from "../src/data/kssr/draftStudioAdapter.mjs";
+const path=new URL("../src/data/kssr/draf-studio-bab6.json",import.meta.url);
+const drafts=JSON.parse(fs.readFileSync(path,"utf8"));
+const t={topicNumber:6,topic:"Panjang, Jisim dan Isi Padu Cecair",skTitle:"Unit Bukan Piawai",diagrams:"sukatan-v1"};
+const config=drafts.map(d=>buildStudioDraftSpec(d,t));
+const pseudo=config.map(d=>({meta:{topic:d.topic,subtopic:d.subtopic},blocks:[{block_type:"STORY_HOOK",content:{suku_journey:d.story.sukuJourney}}]}));
+const validModes=new Set(["align","height","distance","units","body","body-compare","choices","two-pans","lift","record","pan-choices","equipment","different-units","levels","different-shapes","pour","match","compare-difference","add"]);
+for(const [i,d] of drafts.entries()){
+ test(d.title+" · empat Teroka dan Ingat, pilihan tunggal, 5+5 dan draf dikunci",()=>{
+  const c=config[i],j=c.story.sukuJourney;
+  assert.equal(d.teroka.length,4);
+  assert.equal(d.ingat.length,4);
+  assert.ok(d.ingat.every(c=>validModes.has(c.visual?.mode)));
+  assert.ok(d.teroka.every(c=>validModes.has(c.visual?.mode)));
+  assert.equal(j.releaseReady,false);
+  assert.equal(Object.keys(j.clips).length,0);
+  assert.equal(c.questions.filter(x=>x.round==="core").length,5);
+  assert.equal(c.questions.filter(x=>x.round==="practice").length,5);
+  assert.match(j.scripts.opening,/^Hai, apa khabar/);
+  assert.match(j.scripts.closing,/Syabas!.+Terima kasih/);
+  assert.equal(j.closing.action,"Kembali ke Peta");
+  assert.equal(j.opening.artPrompt,j.closing.artPrompt);
+  assert.equal(j.scripts.opening.includes("{{"),false);
+  for(const [k,x] of [...d.core,...d.bonus].entries()){
+   const q=c.questions[k];
+   assert.equal(new Set(x.choices).size,x.choices.length);
+   assert.equal(q.options[q.correct_index],x.answer);
+   assert.ok(validModes.has(q.visual.mode),q.stem);
+   for(const [k2,o] of q.options.entries())assert.equal(j.scripts["soalan-"+k+"-pilihan-"+k2],standaloneDigitsToMalay(o+"."));
+   assert.ok(q.retry&&q.explanation);
+  }
+  for(const [k,task] of d.cuba.entries()){
+   assert.equal(task.steps.at(-1).target,task.answer);
+   assert.ok(task.steps.length>0);
+   assert.deepEqual(task.tapOrder,task.steps.map(x=>x.target));
+   for(const [n,s] of task.steps.entries()){
+    assert.equal(s.options.filter(x=>x===s.target).length,1);
+    assert.equal(j.scripts[`cuba-${k}-${n}`],standaloneDigitsToMalay(s.say));
+   if(s.hint)assert.equal(j.scripts[`cuba-${k}-${n}-cuba`],standaloneDigitsToMalay(s.hint));
+   }
+   assert.ok(validModes.has(task.visual.mode));
+  }
+  assert.equal(getDraftMissionExact(pseudo,{topicName:d.topic||t.topic,subtopic:d.title,spCode:d.sp[0]}),pseudo[i]);
+ });
+}
+test("Tiada pelajaran disamakan hanya kerana SP atau nama berulang",()=>{
+ assert.equal(getDraftMissionExact(pseudo,{topicName:"Wang",subtopic:"Selesaikan",spCode:"6.2.1"}),null);
+ assert.equal(getDraftMissionExact(pseudo,{topicName:t.topic,subtopic:"Selesaikan",spCode:"6.1.1"}),null);
+ assert.equal(getDraftMissionExact(pseudo,{topicName:t.topic,subtopic:"",spCode:"6.1.1"}),null);
+ assert.equal(new Set(config.map(x=>x.id)).size,7);
+ assert(pseudo.every(isStudioDraftJourney));
+});
+test("Panjang: jarak berkongsi titik mula; saiz unit dan bilangan saling seimbang",()=>{
+ const [l,m]=drafts;
+ const distance=l.core.find(q=>q.visual.mode==="distance");
+ assert.equal(distance.visual.origin,"Pondok");
+ assert.equal(distance.visual.rows.reduce((a,b)=>a.amount<b.amount?a:b).label,distance.answer);
+ assert.equal(l.teroka[0].visual.offsets.length,2);
+ const hand=m.teroka.find(x=>x.visual.mode==="body-compare").visual;
+ assert.equal(new Set(hand.rows.map(x=>x.amount*x.unitSize)).size,1);
+ assert(hand.rows[0].unitSize<hand.rows[1].unitSize&&hand.rows[0].amount>hand.rows[1].amount);
+ assert.deepEqual(m.teroka.find(x=>x.visual.mode==="body").visual.symbols,["jengkal","langkah","depa"]);
+});
+test("Neraca: tanda condong betul; berhenti selepas bilangan kiub yang menyeimbangkan",()=>{
+ const j=drafts[2],m=drafts[3]; const q=j.core[0];
+ assert.equal(q.visual.tilt,1);assert.equal(q.visual.left,q.answer);
+ const task=m.cuba[0]; const count=task.tapOrder.filter(x=>x==="Tambah satu kiub").length;
+ assert.equal(task.visual.total,count);assert.equal(task.tapOrder.at(-1),"Sudah seimbang");
+});
+test("Isi padu: suku hingga penuh; banding paras hanya pada bekas sama",()=>{
+ const c=drafts[4],v=drafts[5];
+ assert.deepEqual(c.teroka.map(x=>x.visual.rows.find(row=>row.label===x.visual.focus).amount),[0,1,2,4]);
+ for(const question of c.core)assert.equal(question.visual.identical,true);
+ assert.match(v.teroka[0].say,/satu cawan/);
+ const task=v.cuba[0], count=task.tapOrder.filter(x=>x==="Tuang satu cawan").length;
+ assert.equal(task.visual.total,count);assert.equal(task.tapOrder.at(-1),"Sudah kosong");
+});
+test("Selesaikan: beza dan jumlah dikira dengan unit yang sama",()=>{
+ const c=drafts[6];
+ const q=c.core.find(x=>x.visual.mode==="compare-difference");
+ assert.equal(q.visual.total-q.visual.removed,q.visual.remaining);
+ assert.match(q.answer,new RegExp(String(q.visual.remaining)));
+ const add=c.core.find(x=>x.visual.mode==="add");
+ assert.equal(add.visual.rows.reduce((a,b)=>a+b.amount,0),Number(add.answer.split(" ")[0]));
+});
+test("Pratonton belum boleh simpan atau terbit ke rekod murid",()=>{
+ const read=path=>fs.readFileSync(new URL(path,import.meta.url),"utf8");
+ const admin=read("../src/components/AdminContentStudio.jsx");
+ assert.match(admin,/if \(isStudioDraftJourney\(activeLesson\)\)/);
+ assert.match(admin,/if \(isStudioDraftJourney\(lessonToSave\)\)/);
+ assert.match(read("../src/components/lesson/LessonShellRenderer.jsx"),/if\(isStudioDraftJourney\(candidate\)\)return props.enableVisualDiagnostics\?/);
+ assert.doesNotMatch(read("../src/components/lesson/StudioDraftJourney.jsx"),/base44Client|onLessonComplete/);
+ assert.match(read("../src/components/lesson/StudioDraftJourney.jsx"),/if\(live\)\{[\s\S]+rewardActions.onBonusComplete:rewardActions.onCoreComplete/);
+});
+test("Misi dan Misi Berjaya berkongsi hero yang sama bagi semua tujuh draf",()=>{
+ const read=path=>fs.readFileSync(new URL(path,import.meta.url),"utf8");
+ const hero=read("../src/components/lesson/SukatanStoryHero.jsx");
+ const shell=read("../src/components/lesson/StudioDraftJourney.jsx");
+ for(const m of drafts){
+  assert.ok(hero.includes('"' + m.id + '":{'),'Tiada kapsyen draf: '+m.id);
+  assert.ok(hero.includes('kind==="' + m.id + '"'),'Tiada prop draf: '+m.id);
+ }
+ assert.match(hero,/suku_penyu_mascot/);
+ assert.match(hero,/data-sukatan-story-layout/);
+ assert.match(shell,/media\.diagrams==="sukatan-v1"\?<SukatanStoryHero kind=\{media.kind\} ending=\{ending\}/);
+ assert.equal((shell.match(/\{hero\}/g)||[]).length,2);
+});

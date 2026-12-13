@@ -12,6 +12,8 @@ import { evaluateLessonCompleteness } from "../../shared/lessonCompletenessEvalu
 import { zeroAudioPlan, readZeroAudioManifest, validZeroAudioAsset } from "../../shared/kenaliSifarAudioPlan.mjs";
 import { reviewedNumberMissionForLesson, reviewedNumberPublishProblems } from "../../shared/reviewedNumberRelease.mjs";
 import { requireRole } from "../../shared/authGuard.ts";
+import {lessonMatchesStudioScope,validateStudioPublishedBlocks,verifiedRule,verifiedScopeByDisplay,versionMatchesStudioScope} from "../../shared/studioVerifiedAuthority.mjs";
+import {STUDIO_VERIFIED_COMPLETION} from "../../shared/studioVerifiedContracts.mjs";
 import { TWENTY_NAME, readTwentyJourney } from "../../shared/kenaliTwentyLearning.mjs";
 import { twentyAudioPlan, twentyAsset } from "../../shared/kenaliTwentyAudio.mjs";
 import { TULIS_LIVE_NAME, TULIS_LIVE_TOPIC, readTulisRows, completeTulisAudio, tulisBankRows } from "../../shared/tulisTwentyRelease.mjs";
@@ -150,6 +152,24 @@ export default async function(req: Request): Promise<Response> {
       }
     }
     const parent = !strictZero ? await base44.asServiceRole.entities.Lesson.get(lessonId).catch(() => null) : null;
+    const strictStudio = verifiedScopeByDisplay(parent?.topic_name);
+    if (strictStudio) {
+      const publishedId=parent?.published_version_id;
+      if (!user?.id || (user?.role!=="admin"&&user?.app_role!=="admin") ||
+          !lessonMatchesStudioScope(parent,strictStudio)||!versionMatchesStudioScope(lessonVersion,strictStudio,"draft",lessonId)||
+          lessonVersion.id!==lesson_version_id||publishedId===lesson_version_id||
+          lessonVersion.preview_status!=="APPROVED"||lessonVersion.preview_checklist_completed!==true||!lessonVersion.previewed_by) {
+        return Response.json({success:false,error:"Kelulusan admin dan identiti versi misi diperlukan."},{status:422});
+      }
+      const db=base44.asServiceRole.entities;
+      const [blocks,exposedBank]=await Promise.all([
+        db.LessonBlock.filter({lesson_version_id,status:"draft"}),
+        db.QuestionBank.filter({lesson_version_id}),
+      ]);
+      if(exposedBank.length!==0||!await validateStudioPublishedBlocks(blocks,strictStudio,verifiedRule(strictStudio.key))) {
+        return Response.json({success:false,error:"Skrip, rajah, audio atau soalan misi tidak sepadan."},{status:422});
+      }
+    }
     const reviewedNumberMission = reviewedNumberMissionForLesson(parent);
     if (reviewedNumberMission) {
       const [blocks,bank] = await Promise.all([
@@ -222,10 +242,10 @@ export default async function(req: Request): Promise<Response> {
         return Response.json({success:false,error:"Tulis 11 hingga 20 memerlukan 8 blok, 10 soalan tulisan dan 51 klip Leda yang sepadan."},{status:422});
       }
     }
-    const allowForce = !!body.force_publish && !reviewedNumberMission && !strictZero && !strictTen && !strictTwenty && !strictTulis;
+    const allowForce = !!body.force_publish && !reviewedNumberMission && !strictZero && !strictTen && !strictTwenty && !strictTulis && !strictStudio;
 
     // 3. Validate publishing readiness
-    if (!strictZero && !strictTen && !strictTwenty && !strictTulis && !publishingReadiness.isReadyToPublish && !allowForce) {
+    if (!strictZero && !strictTen && !strictTwenty && !strictTulis && !strictStudio && !publishingReadiness.isReadyToPublish && !allowForce) {
       return Response.json(
         {
           success: false,
@@ -297,7 +317,7 @@ export default async function(req: Request): Promise<Response> {
       "CommonMistake",
     ] as const;
 
-    for (const entityName of entityNames) {
+    for (const entityName of strictStudio ? [] : entityNames) {
       try {
         const unassignedRecords = await base44.asServiceRole.entities[entityName].filter({ lesson_id: lessonId });
         const eligibleLegacy = unassignedRecords.filter(
@@ -429,10 +449,19 @@ export default async function(req: Request): Promise<Response> {
         content_status: "published",
         published_version_id: lesson_version_id,
         published_version: lessonVersion.version_number,
+        ...(strictStudio ? {source_textbook_version:STUDIO_VERIFIED_COMPLETION} : {}),
         video_url: lessonVersion.video_url || "",
       }).catch((err: any) => console.warn("Error updating parent Lesson:", err));
     }
 
+    if(strictStudio){
+      const db=base44.asServiceRole.entities;
+      const [current,blocks]=await Promise.all([db.Lesson.get(lessonId),db.LessonBlock.filter({lesson_version_id,status:"published"})]);
+      if(current?.published_version_id!==lesson_version_id||current?.content_status!=="published"||
+        !await validateStudioPublishedBlocks(blocks,strictStudio,verifiedRule(strictStudio.key))) {
+        return Response.json({success:false,error:"Versi tidak dapat disahkan pada paparan murid."},{status:503});
+      }
+    }
     // 9. Return structured response with defensive logging breakdown
     return Response.json({
       success: true,
