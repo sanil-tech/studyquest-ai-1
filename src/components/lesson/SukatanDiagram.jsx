@@ -4,13 +4,15 @@ const COLORS={biru:"#2563eb",kuning:"#cb8100",jingga:"#ea580c",ungu:"#7e22ce",hi
 const color=(label,i)=>Object.keys(COLORS).find(c=>label?.toLowerCase().includes(c)) ? COLORS[Object.keys(COLORS).find(c=>label.toLowerCase().includes(c))] : ["#0369a1","#a16207","#15803d","#7e22ce"][i%4];
 const chart="mx-auto mb-2 max-w-lg rounded-2xl border bg-slate-50 p-3 sm:p-5";
 const labelClass="text-sm font-bold text-slate-800";
-const mark=(obj="")=>{const name=obj.toLowerCase();
+export const sukatanIcon=(obj="")=>{const name=obj.toLowerCase();
  if(/pokok kelapa|kelapa/.test(name))return "🌴";
  if(/pisang/.test(name))return "🌿";
  if(/betik/.test(name))return "🍈";
  if(/mangga/.test(name))return "🥭";
  if(/kotak|paket/.test(name))return "📦";
  if(/buku/.test(name))return "📚";
+ if(/jarak|pintu/.test(name))return "🚪";
+ if(/bakul/.test(name))return "🧺";
  if(/beg|kantung/.test(name))return "🎒";
  if(/guli/.test(name))return "🔵";
  if(/penimbang/.test(name))return "⚖️";
@@ -32,7 +34,7 @@ const mark=(obj="")=>{const name=obj.toLowerCase();
 const stroke="#155e75";
 const textProps={fontSize:13,fontWeight:700,fill:"#0f172a",textAnchor:"middle"};
 const boundary=show=>show?"ring-2 ring-sky-500 ring-offset-2":"";
-function units(n,unit,max=8,size=1,x=0,y=0){
+function units(n,unit,_max=8,size=1,x=0,y=0){
  const w=32*size;
  return Array.from({length:n},(_,i)=>{
   const start=x+i*w;
@@ -59,13 +61,15 @@ function Bars({spec,phase=-1,task,onPick,options=[],done=false}){
   const total=spec.mode==="body-compare"?160:r.amount*measureSize*32;
   const displayed=spec.mode==="body-compare"||spec.mode==="different-units"?true:showUnits;
   const focus=(task?.steps?.[phase]?.focus||spec.focus||"").toLowerCase();
+ const focusStart=(focus==="mula"||focus.startsWith("pangkal")&&r.label.toLowerCase().includes(focus.replace("pangkal ","")));
   return <div key={r.label} className={`rounded-xl border bg-white p-2 ${boundary(focus&&focus===r.label.toLowerCase())}`}>
    {visualChoice&&onPick?<button className="min-h-11 w-full rounded border p-1 font-bold focus-visible:ring-2" onClick={()=>onPick(visualChoice)}>{visualChoice}</button>:<p className={labelClass}>{spec.mode==="distance"&&spec.origin?spec.origin+" → ":""}{r.label}</p>}
    <svg viewBox={`0 0 ${max*32+35} 58`} className="mx-auto block max-h-20 w-full" aria-hidden="true">
-    <path d="M15 0 V56" stroke={focus==="mula"?"#f59e0b":"#64748b"} strokeWidth="2" strokeDasharray="4 3"/>
-    {spec.mode==="distance"?<><path d={`M15 29 H${15+total}`} stroke={color(r.label,i)} strokeWidth="5" strokeDasharray="6 5"/><circle cx={15+total} cy="29" r="8" fill={color(r.label,i)}/></>:
+    <path d="M15 0 V56" stroke={focusStart?"#f59e0b":"#64748b"} strokeWidth="2" strokeDasharray="4 3"/>
+    {spec.mode==="distance"?<><path d={`M15 29 H${15+total}`} stroke={color(r.label,i)} strokeWidth="5" strokeDasharray="6 5"/><circle cx={15+total} cy="29" r="8" fill={color(r.label,i)}/><text x={15+total} y="25" textAnchor="middle" fontSize="22">{sukatanIcon(r.label)||"●"}</text></>:
      <><rect x={left} y="12" rx="4" width={total} height={showUnits?"13":"24"} fill={color(r.label,i)} />
-       {focus==="hujung"&&<path d={`M${left+total} 6 V42`} stroke="#0f172a" strokeWidth="2" strokeDasharray="4 2"/>}
+       {focusStart&&<circle cx={left} cy="23" r="8" fill="#fde68a" stroke="#92400e" strokeWidth="2"/>}
+       {(focus==="hujung"||focus==="hujung kanan")&&<path d={`M${left+total} 6 V42`} stroke="#0f172a" strokeWidth="2" strokeDasharray="4 2"/>}
        {displayed&&units(show,spec.unit||"blok",8,measureSize,left,28)}
        {placements&&Array.from({length:r.amount},(_,j)=><rect key={j} x={left+j*32} y="27" width="32" height="20" fill="none" stroke="#64748b" strokeDasharray="3 2"/>)}</>}
    </svg>
@@ -78,11 +82,11 @@ function Heights({spec}){
  <path d="M15 105 H325" stroke="#334155" strokeWidth="3"/>{spec.rows.map(({label,amount},i)=>{const x=(i+1)*340/(spec.rows.length+1),y=105-amount*11;return <g key={label}>
  <path d={`M${x} 105 V${y}`} stroke={color(label,i)} strokeWidth="11" strokeLinecap="round"/>
  <path d={`M${x-15} ${y} H${x+15}`} stroke="#334155" strokeWidth="2" strokeDasharray="2 1"/>
- {mark(label)&&<text x={x} y={y+5} textAnchor="middle" fontSize="27">{mark(label)}</text>}
+ {sukatanIcon(label)&&<text x={x} y={y+5} textAnchor="middle" fontSize="27">{sukatanIcon(label)}</text>}
  <text x={x} y="124" {...textProps}>{label}</text>
  </g>})}</svg>;
 }
-function Pan({spec,phase=-1,task,done=false}){
+function Pan({spec,phase=-1,task}){
  const unitsMode=spec.mode==="units";
  const count=task?.interaction==="add-weight"?Math.min(phase,spec.total):spec.placed;
  const live=task?.interaction==="weigh"&&phase>=0;
@@ -97,7 +101,7 @@ function Pan({spec,phase=-1,task,done=false}){
  {[{x:xL,y:yL,label:left,present:unitsMode||both||(live&&phase>=1)},{x:xR,y:yR,label:unitsMode?spec.unit:spec.right,present:both&& !unitsMode}].map(({x,y,label,present},i)=><g key={x}>
  <path d={`M${x-60} ${y+25} Q${x} ${y+39} ${x+60} ${y+25}`} fill="#cbd5e1" stroke="#334155" strokeWidth="3"/>
  <text x={x} y={146} {...textProps}>{label}</text>
- {present&&<><rect x={x-30} y={y+5} width={60} height={20} rx="5" fill={color(label,i)} /><text x={x} y={y+24} fontSize="25" textAnchor="middle">{mark(label)||"◉"}</text></>}
+ {present&&<><rect x={x-30} y={y+5} width={60} height={20} rx="5" fill={color(label,i)} /><text x={x} y={y+24} fontSize="25" textAnchor="middle">{sukatanIcon(label)||"◉"}</text></>}
  {unitsMode&&i===1&&units(count||0,spec.unit,8,.53,x-54,y+6)}
  </g>)}
  </svg>;
@@ -132,8 +136,8 @@ export default function SukatanDiagram({spec,phase=-1,task,done=false,onPick,opt
  else if(mode==="two-pans"||(mode==="units"&&spec.kind==="balance"))body=<Pan {...{spec,phase,task,done}}/>;
  else if(mode==="pan-choices")body=<div className="grid gap-1 sm:grid-cols-3">{spec.tilts.map((tilt,i)=><div key={tilt}><span className={labelClass}>Gambar {["A","B","C"][i]}</span><Pan spec={{mode:"two-pans",left:"Piring kiri",right:"Piring kanan",tilt,showObjects:true}}/></div>)}</div>;
  else if(mode==="choices")body=<div className="grid gap-2 sm:grid-cols-3">{spec.variants.map((s,i)=><div key={s}><span className={labelClass}>Gambar {["A","B","C"][i]}</span><svg viewBox="0 0 135 26" className="h-8 w-full" aria-hidden="true">{units(1,"klip",8,1,15,3)}{units(1,"klip",8,1,s==="rapat"?47:s==="ruang"?65:38,3)}</svg></div>)}</div>;
- else if(mode==="body")body=<div className="flex flex-wrap justify-center gap-2">{spec.symbols.map((s,i)=><div key={s} className="max-w-32 rounded-lg border bg-white p-2"><span aria-hidden="true" className="block text-4xl">{mark(s)}</span><span className={labelClass}>{s}</span><p className="text-xs">{spec.spoken[i]}</p></div>)}</div>;
- else if(mode==="lift"||mode==="equipment"||mode==="object")body=<div className="flex flex-wrap justify-center gap-2">{(spec.objects||spec.labels||[spec.name]).map(s=><div key={s} className="max-w-36 rounded-lg border bg-white p-2"><span aria-hidden="true" className="block text-4xl">{mark(s)}</span><span className={labelClass}>{s}</span></div>)}</div>;
+ else if(mode==="body")body=<div className="flex flex-wrap justify-center gap-2">{spec.symbols.map((s,i)=><div key={s} className="max-w-32 rounded-lg border bg-white p-2"><span aria-hidden="true" className="block text-4xl">{sukatanIcon(s)}</span><span className={labelClass}>{s}</span><p className="text-xs">{spec.spoken[i]}</p></div>)}</div>;
+ else if(mode==="lift"||mode==="equipment"||mode==="object")body=<div className="flex flex-wrap justify-center gap-2">{(spec.objects||spec.labels||[spec.name]).map(s=><div key={s} className="max-w-36 rounded-lg border bg-white p-2"><span aria-hidden="true" className="block text-4xl">{sukatanIcon(s)}</span><span className={labelClass}>{s}</span></div>)}</div>;
  else if(mode==="compare-difference")body=<svg viewBox={`0 0 ${spec.total*32+15} 38`} className="mx-auto h-14 w-full" aria-hidden="true">{units(spec.total,spec.unit,8,1,5,1)}{Array.from({length:spec.removed},(_,i)=>{const x=(spec.total-i-1)*32+10;return <path key={i} d={`M${x} 6 l20 21 M${x+20} 6 l-20 21`} stroke="#b91c1c" strokeWidth="3"/>})}</svg>;
  else if(spec.rows)body=<Bars {...{spec,phase,task,done,options,onPick:interactive?onPick:null}}/>;
  if(!body)return null;

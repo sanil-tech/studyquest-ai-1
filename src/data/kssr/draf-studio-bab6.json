@@ -646,10 +646,10 @@
       },
       {
         "title": "Jengkal, langkah dan depa",
-        "say": "Jengkal diukur dari ibu jari ke jari kelingking. Langkah dari satu pijakan ke pijakan seterusnya. Depa dari hujung jari ke hujung jari apabila tangan diluruskan.",
+        "say": "Ini tiga cara mengukur: jengkal, langkah dan depa. Lihat cara Suku mengukur.",
         "visual": {
           "kind": "body",
-          "caption": "Jengkal diukur dari ibu jari ke jari kelingking. Langkah dari satu pijakan ke pijakan seterusnya. Depa dari hujung jari ke hujung jari apabila tangan diluruskan.",
+          "caption": "Ini tiga cara mengukur: jengkal, langkah dan depa. Lihat cara Suku mengukur.",
           "mode": "body",
           "symbols": [
             "jengkal",
@@ -2028,7 +2028,7 @@
         }
       },
       {
-        "ask": "Bolehkah banding 4 kiub berat dengan 6 kiub ringan?",
+        "ask": "Kiub A dan kiub B berlainan jisim. Boleh terus banding bilangan?",
         "choices": [
           "Boleh, 6 lebih berat",
           "Belum, timbang dengan kiub sama jisim",
@@ -2039,19 +2039,19 @@
         "why": "Bilangan sahaja tak cukup apabila kiub berlainan jisim.",
         "visual": {
           "kind": "balance",
-          "description": "dua set kiub berlainan jisim",
+          "description": "Dua kumpulan kiub sama saiz yang berlainan bahan dan jisim.",
           "mode": "different-units",
           "unit": "kiub",
           "rows": [
             {
-              "label": "Kiub berat",
+              "label": "Kiub A · lebih berat",
               "amount": 4,
-              "unitSize": 23
+              "unitSize": 17
             },
             {
-              "label": "Kiub ringan",
+              "label": "Kiub B · lebih ringan",
               "amount": 6,
-              "unitSize": 13
+              "unitSize": 17
             }
           ]
         }
@@ -3718,7 +3718,7 @@
     ],
     "core": [
       {
-        "ask": "Bekas pensel sepanjang enam klip. Pensel sepanjang lima klip. Muatkah pensel?",
+        "ask": "Ruang di dalam bekas pensel sepanjang enam klip. Pensel sepanjang lima klip. Muatkah pensel?",
         "choices": [
           "Muat",
           "Tidak muat",
