@@ -11,7 +11,7 @@ export default function SpokenChoiceButtons({plan,choices,label,selected,locked,
  const [now,setNow]=useState(initial),[replay,setReplay]=useState(0);
  const [clock,setClock]=useState(0);
  const master=spokenChoiceMaster(plan,choices);
- const step=master?{key:plan[0].key,option:null,url:master.url}:plan?.[now.step];
+ const step=master?(now.step===0?{key:plan[0].key,option:null,url:master.url}:null):plan?.[now.step];
  const reading=Boolean(enabled&&active&&step);
  const playing=reading&&now.status==="playing";
  const talking=master?spokenChoiceMasterOption(master,clock,playing):playing?step.option:null;
