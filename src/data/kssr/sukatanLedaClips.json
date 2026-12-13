@@ -1472,5 +1472,625 @@
       "text": "Kedua-dua piring sama tinggi. Pilih Sudah seimbang.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1ed0c6f971f8f19fe519aaead7d6afa3_speech_e1210610.audio"
     }
+  },
+  "kenali-jisim": {
+    "opening": {
+      "text": "Hai, apa khabar? Dah sedia untuk mulakan pengembaraan hari ini? Aina membawa betik. Adam membawa mangga. Suku perlukan buah yang lebih ringan untuk bakul kecil. Lihat penimbang. Cari buah yang lebih ringan untuk bakul kecil. Tekan Mulakan Pengembaraan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3e7da972d04506968cfd9ec298d6ac07_speech_cad8c99a.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "closing": {
+      "text": "Syabas! Piring mangga lebih tinggi. Mangga lebih ringan daripada betik. Sebab itu kita pilih mangga untuk bakul kecil. Terima kasih kerana membantu Suku!",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/df1418299834a2b2e92c0361ae11238f_speech_7cf26023.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "bonus-intro": {
+      "text": "Nak cuba lagi? Jom jawab lima soalan bonus.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/489c63821ef597af6d9394b255c0d211_speech_25ff4984.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "bonus-done": {
+      "text": "Syabas! Semua soalan bonus selesai.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/25af752acd8b8bbbcf642bf62580cedd_speech_013fe7e0.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "teroka-0": {
+      "text": "Lihat dua kotak yang sama saiz. Kotak berisi buku terasa berat. Kotak kosong terasa ringan. Kotak berisi buku lebih berat kerana ada buku. Tekan Lihat contoh seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ce7cb43bec71adfbcdc1e1cfcf17be75_speech_af4702a9.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "teroka-1": {
+      "text": "Lihat dua piring kosong. Kedua-duanya sama tinggi. Penimbang berada dalam keadaan seimbang. Tekan Lihat contoh seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f4cdd8b064faec06bb1db8d11d750729_speech_a89e4c8c.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "teroka-2": {
+      "text": "Satu buah pada setiap piring. Piring betik lebih rendah. Betik lebih berat. Piring mangga lebih tinggi. Mangga lebih ringan. Kedua-dua buah tidak sama berat. Tekan Lihat contoh seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/126e9ac1a022beb1e8e7de39c72b5821_speech_7a5ab00e.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "teroka-3": {
+      "text": "Lihat dua beg di atas penimbang. Kedua-dua piring sama tinggi. Dua beg ini sama berat. Tekan Pergi ke Cuba.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e164b2017df2d1436a61a907f2b529b5_speech_8a260cdd.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "cuba-0-0": {
+      "text": "Sentuh betik untuk letak di piring kiri.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b2a68986da3ea816d0a3ab4ebe1358d7_speech_ed84f415.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "cuba-0-0-cuba": {
+      "text": "Cari betik untuk piring kiri.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/cacb52d76535fb22acc508bf9ac9c19e_speech_b69b86a6.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "cuba-0-0-pilihan-0": {
+      "text": "Betik.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4c677765edebd25f5aedc2a6aff6b55f_speech_32762e99.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "cuba-0-0-pilihan-1": {
+      "text": "Mangga.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4c1c781baf011d8e3dadf41c70685c1f_speech_355bfd60.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "cuba-0-1": {
+      "text": "Sentuh mangga untuk letak di piring kanan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/cdc8a023c1e104d947465502ef700e95_speech_644fc85d.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "cuba-0-1-cuba": {
+      "text": "Cari mangga untuk piring kanan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/316c11e0b2548e6db71d1475071d8106_speech_a28a4a40.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "cuba-0-1-pilihan-0": {
+      "text": "Betik.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4c677765edebd25f5aedc2a6aff6b55f_speech_32762e99.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "cuba-0-1-pilihan-1": {
+      "text": "Mangga.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4c1c781baf011d8e3dadf41c70685c1f_speech_355bfd60.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "cuba-0-2": {
+      "text": "Lihat kedua-dua piring. Sentuh buah yang lebih ringan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ead44d3821fc71f3b06b4b16986501aa_speech_8dc2b518.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "cuba-0-2-pilihan-0": {
+      "text": "Mangga.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4c1c781baf011d8e3dadf41c70685c1f_speech_355bfd60.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "cuba-0-2-pilihan-1": {
+      "text": "Betik.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4c677765edebd25f5aedc2a6aff6b55f_speech_32762e99.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "cuba-0-cuba": {
+      "text": "Lihat buah pada piring yang lebih tinggi.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/14673447b220166ccd3f4c23fa2ba740_speech_01942a91.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "cuba-0-betul": {
+      "text": "Piring mangga lebih tinggi. Jadi, mangga lebih ringan daripada betik. Tekan Cuba seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/edade0658574bbe56d8c5086a4040e2f_speech_c5be7aae.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "cuba-1-0": {
+      "text": "Sentuh kotak merah untuk letak di piring kiri.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6b57eb7b890acaa0119acf855e5b9681_speech_f84f4b73.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "cuba-1-0-cuba": {
+      "text": "Cari kotak merah di atas meja.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/399e3002cc4723337e53edc55d1d6c6b_speech_309cc78e.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "cuba-1-0-pilihan-0": {
+      "text": "Kotak merah.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/31519ec8fe35d1397818cd16cb98bbc2_speech_9b2dac88.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "cuba-1-0-pilihan-1": {
+      "text": "Kotak hijau.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b4464d2eb23b0b1cdd184bf00cfec380_speech_e03f3f5f.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "cuba-1-1": {
+      "text": "Sentuh kotak hijau untuk letak di piring kanan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/83e42a7b110b5ca7b35b723dff204629_speech_26b4a26b.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "cuba-1-1-cuba": {
+      "text": "Cari kotak hijau di atas meja.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2eeb52f478692fe954064c9c4dfab6fa_speech_540a6b9f.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "cuba-1-1-pilihan-0": {
+      "text": "Kotak merah.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/31519ec8fe35d1397818cd16cb98bbc2_speech_9b2dac88.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "cuba-1-1-pilihan-1": {
+      "text": "Kotak hijau.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b4464d2eb23b0b1cdd184bf00cfec380_speech_e03f3f5f.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "cuba-1-2": {
+      "text": "Lihat kedua-dua piring. Bagaimana jisim dua kotak ini?",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5adbf56800f69eda48bddcde8c9be5ac_speech_aebfc799.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "cuba-1-2-pilihan-0": {
+      "text": "Kotak merah lebih berat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/20dffc9ad710e254a1f73abdc2552570_speech_e4198bcd.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "cuba-1-2-pilihan-1": {
+      "text": "Sama berat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/251bf5e8ec39c096e8baeb1054bf0ef6_speech_7678466a.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "cuba-1-2-pilihan-2": {
+      "text": "Kotak hijau lebih berat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6e2a890185e691983f2d251283d2079e_speech_212684da.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "cuba-1-cuba": {
+      "text": "Banding tinggi kedua-dua piring.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c17ce208a599364f420a5ec6f9ccf2a8_speech_dfffa82c.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "cuba-1-betul": {
+      "text": "Kedua-dua piring sama tinggi. Jadi, dua kotak ini sama berat. Tekan Pergi ke Ingat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e976a269ea1f73cd970f7a0dfffaaa41_speech_69aed61d.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "ingat-0-teka": {
+      "text": "Objek pada piring lebih rendah: lebih berat atau lebih ringan? Sentuh gambar untuk semak.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9b55874df84df41c4d6ca6ff517b86d0_speech_5fb60fff.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "ingat-0-jawapan": {
+      "text": "Objek yang lebih berat. Tekan Kad seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/69a693cdf08c07403848c0de22c3fa4d_speech_3d79ab39.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "ingat-1-teka": {
+      "text": "Objek pada piring lebih tinggi: lebih berat atau lebih ringan? Sentuh gambar untuk semak.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/76a2021a9f3aa159cddb58ffb6bdbe7d_speech_421d1d35.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "ingat-1-jawapan": {
+      "text": "Objek yang lebih ringan. Tekan Kad seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/df476430cd6b7f149cf48766303c0ede_speech_dad63116.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "ingat-2-teka": {
+      "text": "Jika dua piring sama tinggi selepas diisi, bagaimana berat objeknya? Sentuh gambar untuk semak.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4146ef164e9873a12f7d3d59ccafeff4_speech_4c99e83c.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "ingat-2-jawapan": {
+      "text": "Objek pada kedua-dua piring sama berat. Tekan Kad seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c5ba6ed510725a3b513f71c7ca864ad6_speech_a736c888.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "ingat-3-teka": {
+      "text": "Dua kotak sama saiz. Mesti sama berat? Sentuh gambar untuk semak.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a828f2a8e2c35b0f2581057b7415e6d5_speech_77e58de1.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "ingat-3-jawapan": {
+      "text": "Tidak semestinya. Kotak berisi buku lebih berat kerana muatannya. Tekan Pergi ke Pengukuhan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/74873ca3ea74c06159310b5ec0eaff07_speech_39cb3184.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-0-stem": {
+      "text": "Buah mana lebih ringan? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3f08f52eb193fb7e3ee0ee53c7f15560_speech_ee2d53ae.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-0-pilihan-0": {
+      "text": "Jambu.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8cfb8677fd4089a9f87e8ad31329ea65_speech_e5252b23.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-0-pilihan-1": {
+      "text": "Pir.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4346fe3b356a987e36e29d13a4a5f610_speech_1f66d714.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-0-pilihan-2": {
+      "text": "Sama berat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/251bf5e8ec39c096e8baeb1054bf0ef6_speech_7678466a.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "soalan-0-cuba": {
+      "text": "Lihat buah pada piring yang naik.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0b4172745936247be39af16a56151054_speech_525e28d2.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-0-betul": {
+      "text": "Betul! Piring jambu lebih tinggi. Jambu lebih ringan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/dac849e70aa4747eb0a3143433e4869e_speech_8d1cd9f5.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-1-stem": {
+      "text": "Lihat dua beg. Sama berat atau tidak sama berat? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1583849f4d1f98c3e29b506861e7de82_speech_f355a237.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-1-pilihan-0": {
+      "text": "Beg A lebih berat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1b8958a1ad42bee50f93e995b16ae059_speech_accf99ba.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-1-pilihan-1": {
+      "text": "Beg B lebih berat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2cb9a48e11deed292626146f8164c380_speech_b0ed5825.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-1-pilihan-2": {
+      "text": "Sama berat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/251bf5e8ec39c096e8baeb1054bf0ef6_speech_7678466a.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "soalan-1-cuba": {
+      "text": "Lihat kedua-dua piring.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c48b9a1e673c79c27171942b513b41a8_speech_0f82145a.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-1-betul": {
+      "text": "Betul! Piring sama tinggi. Kedua-dua beg sama berat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d4725e04729c9ab338c957c13762d8eb_speech_3fa07c94.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-2-stem": {
+      "text": "Lihat penimbang. Buah mana lebih berat? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5120fc098af8160772d04a7ac0d87b0f_speech_f0585318.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-2-pilihan-0": {
+      "text": "Mangga.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4c1c781baf011d8e3dadf41c70685c1f_speech_355bfd60.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "soalan-2-pilihan-1": {
+      "text": "Betik.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4c677765edebd25f5aedc2a6aff6b55f_speech_32762e99.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "soalan-2-pilihan-2": {
+      "text": "Sama berat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/251bf5e8ec39c096e8baeb1054bf0ef6_speech_7678466a.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "soalan-2-cuba": {
+      "text": "Bandingkan paras dua piring.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b9218241549713a258760df3f88e8cc8_speech_50fa3f28.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-2-betul": {
+      "text": "Betul! Piring betik lebih rendah. Betik lebih berat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/62f243aa8726867a15989b0de5691667_speech_be18d3a9.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-3-stem": {
+      "text": "Piring mana membawa objek yang lebih berat? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8bec067b6fc3923ac31725ed51b96cf2_speech_fa1685a7.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-3-pilihan-0": {
+      "text": "Piring yang naik.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7d80b261692bc9364e06ee69edaa55e0_speech_c6f1101f.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-3-pilihan-1": {
+      "text": "Tiada beza.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d485ee95bdf06fff61e7f88f58440a38_speech_9d7723a0.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-3-pilihan-2": {
+      "text": "Piring yang turun.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/484d3c93a165e0d4d72dd37e9d12e58f_speech_27b1ed5d.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-3-cuba": {
+      "text": "Bandingkan paras dua piring.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b9218241549713a258760df3f88e8cc8_speech_50fa3f28.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-3-betul": {
+      "text": "Betul! Piring yang lebih rendah membawa objek yang lebih berat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/cb848f919e012ff29f98fdb7162dd01b_speech_6e9595ea.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-4-stem": {
+      "text": "Alat mana digunakan untuk membandingkan jisim? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/cbf253d005744afe01a2acd68a40eda3_speech_2d4dd107.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-4-pilihan-0": {
+      "text": "Penimbang dua piring.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6738258498d1a778b0664bb5b5ac0aa0_speech_1ffbb2fb.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-4-pilihan-1": {
+      "text": "Pembaris.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6149058db96aa5b6108a25c1f403c7a2_speech_296a55d1.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-4-pilihan-2": {
+      "text": "Cawan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0f00d7ae543590425c9230f9a3331dc9_speech_3e087b51.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-4-cuba": {
+      "text": "Cari alat yang mempunyai dua piring.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1ff90d90e31022b460cd082d3d096290_speech_f9715a02.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-4-betul": {
+      "text": "Betul! Kita guna penimbang dua piring untuk membandingkan jisim.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2e6f872eed1f146496779bbcb22b6068_speech_07f797dd.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-5-stem": {
+      "text": "Span lebih besar daripada batu. Objek mana lebih berat? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/082aa11b2b6e475e5c7613bdef2f41e0_speech_cc9d1386.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-5-pilihan-0": {
+      "text": "Span.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7615168a03948e4c941a9f95fd7cc0d1_speech_67be790d.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-5-pilihan-1": {
+      "text": "Batu.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/af84909d6570dcab8a332dfa5bb02166_speech_ec35de38.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-5-pilihan-2": {
+      "text": "Sama berat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/251bf5e8ec39c096e8baeb1054bf0ef6_speech_7678466a.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "soalan-5-cuba": {
+      "text": "Jangan teka daripada saiz. Lihat piring yang lebih rendah.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5f5dffe1a7e560ff6d67c894f3220d5e_speech_7bfb60e7.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-5-betul": {
+      "text": "Betul! Piring batu lebih rendah. Batu lebih berat walaupun lebih kecil.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2320664dc97cb4743f11c8de5ec6badd_speech_35a50c91.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-6-stem": {
+      "text": "Bandingkan dua kotak. Kotak biru bagaimana? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4869dc22ae647901a38ec53aef6ae50f_speech_c8ee297d.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-6-pilihan-0": {
+      "text": "Lebih berat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c05e4362706262cd3a462faa953cc176_speech_6fa381ed.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "soalan-6-pilihan-1": {
+      "text": "Sama berat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/251bf5e8ec39c096e8baeb1054bf0ef6_speech_7678466a.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "soalan-6-pilihan-2": {
+      "text": "Lebih ringan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3ebe5dc7762794daa4c9c1fa6a8e0064_speech_e7507888.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-6-cuba": {
+      "text": "Bandingkan paras dua piring.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b9218241549713a258760df3f88e8cc8_speech_50fa3f28.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-6-betul": {
+      "text": "Betul! Piring kotak biru lebih tinggi. Kotak biru lebih ringan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3a0066ee7334b9a2463153300a4e9446_speech_da28bca8.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-7-stem": {
+      "text": "Sebelum menimbang, apa yang kamu periksa? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/36baf953e1105621950f0e8a6801b010_speech_2a948547.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-7-pilihan-0": {
+      "text": "Piring kosong seimbang.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/74dc714671d5955b75f999d528ab121a_speech_7be41497.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-7-pilihan-1": {
+      "text": "Piring kiri lebih tinggi.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8fc8913af7b7910a63e24c27065655ec_speech_412d9fcc.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-7-pilihan-2": {
+      "text": "Piring kanan lebih tinggi.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d0148b641d45e86a6a16a296b00f06df_speech_bdb64451.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-7-cuba": {
+      "text": "Bandingkan paras dua piring.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b9218241549713a258760df3f88e8cc8_speech_50fa3f28.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-7-betul": {
+      "text": "Betul! Sebelum menimbang, piring kosong mesti sama tinggi.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5292ce38d222d90d4544eba588934a06_speech_41df146b.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-8-stem": {
+      "text": "Dua beg berlainan saiz pada piring sama tinggi. Apakah yang sama? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7463f70c140938940970cee7c533f2ea_speech_082be55e.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-8-pilihan-0": {
+      "text": "Warna.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1cf169c221821434eee5640035344e7c_speech_3e191c96.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "soalan-8-pilihan-1": {
+      "text": "Jisim.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/29e8f4f5e64c6dec375ac734807051ea_speech_4b1391ff.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-8-pilihan-2": {
+      "text": "Saiz.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d24e3150b9d350c605df8b29ac2ab3e2_speech_5eeddd70.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-8-cuba": {
+      "text": "Bandingkan paras dua piring.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b9218241549713a258760df3f88e8cc8_speech_50fa3f28.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-8-betul": {
+      "text": "Betul! Piring sama tinggi. Jisim kedua-dua beg sama.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3d57651ef56c6752a2640f871f325f66_speech_7507b6f7.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-9-stem": {
+      "text": "Bandingkan buku dan patung. Mana lebih ringan? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d4ad47e31420db88908bd26c730c4e04_speech_a1b0f081.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-9-pilihan-0": {
+      "text": "Buku.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/615e0180d3ff052f56830164b9ed7cc7_speech_4d92da2f.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-9-pilihan-1": {
+      "text": "Sama berat.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/251bf5e8ec39c096e8baeb1054bf0ef6_speech_7678466a.audio",
+      "model": "gemini_2_5_flash_tts",
+      "voice": "Leda"
+    },
+    "soalan-9-pilihan-2": {
+      "text": "Patung.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/77def140a18a5883303d0a6b8e0f419d_speech_6b5c0907.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-9-cuba": {
+      "text": "Bandingkan paras dua piring.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b9218241549713a258760df3f88e8cc8_speech_50fa3f28.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    },
+    "soalan-9-betul": {
+      "text": "Betul! Piring patung lebih tinggi. Patung lebih ringan daripada buku.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0a45985219f09dfbdb9019a9598289ac_speech_e85ac15b.audio",
+      "voice": "Leda",
+      "model": "gemini_2_5_flash_tts"
+    }
   }
 }
