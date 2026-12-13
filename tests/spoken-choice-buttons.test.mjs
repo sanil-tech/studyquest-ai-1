@@ -23,3 +23,16 @@ test("only current audio events move the sequence forward; blocking and bufferin
  s=reduce(s,1,"ended");assert.deepEqual(s,{step:2,status:"loading"});
  s=reduce(s,2,"ended");assert.deepEqual(s,{step:2,status:"ended"});
 });
+
+test("repeated clip placement retains the narration player, while explicit replay and feedback stay available",async()=>{
+ const {readFile}=await import("node:fs/promises");
+ const button=await readFile(new URL("../src/components/lesson/SpokenChoiceButtons.jsx",import.meta.url),"utf8");
+ const journey=await readFile(new URL("../src/components/lesson/StudioDraftJourney.jsx",import.meta.url),"utf8");
+ assert.match(button,/if\(!retainAudioOnAction\)\{setNow\(initial\);onChoose\(i\);return;\}/);
+ assert.match(button,/if\(onChoose\(i\)==="retry"\)setNow\(\{step:plan\?\.length\?\?0,status:"ended"\}\)/);
+ assert.match(button,/function replayChoices\(\)\{[\s\S]*?setNow\(initial\);[\s\S]*?setReplay/);
+ assert.match(journey,/repeatedMeasure=.*measure-build-compare.*step<task\.visual\.rows\.length/);
+ assert.match(journey,/!taskWrong\|\|repeatedMeasure/);
+ assert.match(journey,/active=\{!taskWrong\}[^\n]+retainAudioOnAction=\{repeatedMeasure\}/);
+ assert.match(journey,/\(!taskPlan\|\|repeatedMeasure&&taskWrong\)&&media\.clips/);
+});
