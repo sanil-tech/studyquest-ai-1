@@ -1,6 +1,5 @@
 import React,{useContext,useState} from "react";
 import {BookOpen,CalendarDays,CloudMoon,Droplets,Sun} from "lucide-react";
-import {Image} from "@/components/ui/image";
 import {WangVoice,WangNarration} from "@/components/wang/WangNarration";
 import {WANG_BUTTON,WANG_PRIMARY} from "@/components/wang/wangButtons.mjs";
 import SpokenChoiceButtons from "./SpokenChoiceButtons";
@@ -35,7 +34,7 @@ export function CalendarVisual({model,showFocus=true}){
 export function CalendarStory({ending=false,media,onArtReady}){
  const scene=media.storyArt.opening;
  return <div className="space-y-3"><figure className="overflow-hidden rounded-2xl border border-amber-200 bg-amber-50">
-  <Image data-story-panel src={scene.url} alt="Suku Penyu di pondok kayu" width="1440" height="720" fittingType="fit" onLoad={onArtReady} onError={onArtReady} className="aspect-[2/1] w-full"/>
+  <img data-story-panel src={scene.url} alt="Suku Penyu di pondok kayu" width="1440" height="720" onLoad={onArtReady} onError={onArtReady} className="block aspect-[2/1] w-full object-contain"/>
   <figcaption className="p-2 font-bold">{ending?"Tiga kad di pondok sudah lengkap.":"Tiga kad di pondok belum diisi."}</figcaption>
  </figure>
   <ul aria-label={ending?"Tiga kad siap":"Tiga kad kosong"} className="mx-auto grid w-full max-w-lg grid-cols-3 gap-2">
