@@ -232,13 +232,61 @@
       "text": "Bahagian mana memegang objek lebih berat? Sentuh satu jawapan.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5822760297d9dc9a81c275ec9e1c43e3_speech_5f1fae75.audio"
     },
+    "soalan-3-pilihan-0": {
+      "text": "Piring yang naik.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c5cf7ce2afb01ef4305f9162d913d79b_speech_d800ed44.audio"
+    },
+    "soalan-3-pilihan-1": {
+      "text": "Tiada beza.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ed8b780f4a0935b236ed8b25086ed454_speech_be92ef5f.audio"
+    },
+    "soalan-3-pilihan-2": {
+      "text": "Piring yang turun.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/33a00118266d9401d636136e063ee7a2_speech_5bb28884.audio"
+    },
     "soalan-3-cuba": {
       "text": "Bandingkan paras dua piring.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5fb5de8540af8a43454376733bcbf6f0_speech_c3dcdfb6.audio"
     },
+    "soalan-3-betul": {
+      "text": "Betul! Bahagian yang memegang objek lebih berat turun.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2696c1cb0f921e0123b1495eaae14c1c_speech_2176821e.audio"
+    },
+    "soalan-4-stem": {
+      "text": "Alat mana digunakan untuk membandingkan jisim? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a9eb9e8cf8221f337fc887a77ef5ed43_speech_29d0d295.audio"
+    },
+    "soalan-4-pilihan-0": {
+      "text": "Penimbang dua piring.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fbbb94a60699cdacb1a50d10fdef04a6_speech_c3bb459b.audio"
+    },
+    "soalan-4-pilihan-1": {
+      "text": "Cawan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1cbdf9da83528763e709f19d8254e872_speech_2fbfd564.audio"
+    },
+    "soalan-4-pilihan-2": {
+      "text": "Pembaris.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/362a8358ce1dca92141dd662dfbfaa35_speech_fe3a3bf4.audio"
+    },
     "soalan-4-cuba": {
       "text": "Bandingkan paras dua piring.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5fb5de8540af8a43454376733bcbf6f0_speech_c3dcdfb6.audio"
+    },
+    "soalan-4-betul": {
+      "text": "Betul! Penimbang dua piring membanding jisim.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/45a3d22e5364ba16e908a95ac7547625_speech_74b4617d.audio"
+    },
+    "soalan-5-stem": {
+      "text": "Batu kecil turun, span besar naik. Mana lebih berat? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0d989e4d2960fe1c862b82bd88b00a7b_speech_222d1362.audio"
+    },
+    "soalan-5-pilihan-0": {
+      "text": "Span.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/54657945d06fe3fcb9ae71c68c5baefb_speech_d7ab3d2b.audio"
+    },
+    "soalan-5-pilihan-1": {
+      "text": "Batu.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/118d81dc742516d4ff344ef526d2e6cd_speech_6bef39ab.audio"
     },
     "soalan-5-pilihan-2": {
       "text": "Sama berat.",
@@ -247,6 +295,14 @@
     "soalan-5-cuba": {
       "text": "Bandingkan paras dua piring.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5fb5de8540af8a43454376733bcbf6f0_speech_c3dcdfb6.audio"
+    },
+    "soalan-5-betul": {
+      "text": "Betul! Batu lebih berat walaupun span lebih besar.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a15a5c23b72f39d9faf0d4845f2bdba8_speech_3f053dc0.audio"
+    },
+    "soalan-6-stem": {
+      "text": "Piring kotak merah turun. Kotak biru bagaimana? Sentuh satu jawapan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ef063756759ff15246a0e05eccddc5b1_speech_c0924b7c.audio"
     },
     "soalan-6-pilihan-0": {
       "text": "Lebih berat.",
