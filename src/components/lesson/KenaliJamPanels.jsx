@@ -1,3 +1,4 @@
+import {kenaliJamMasterAudio} from "@/lib/kenaliJamMasterAudio.mjs";
 import {clockReadingAngles,readingDescription} from "@/data/kssr/sebutTulisWaktuDraft.mjs";
 import SpokenChoiceButtons from "./SpokenChoiceButtons";
 import {spokenChoicePlan} from "@/lib/spokenChoicePlan.mjs";
@@ -148,7 +149,8 @@ export function JamPractice({onNext,clips={}}){
  const slot=(result==="right"?"cuba-betul-":result==="wrong"?"cuba-cuba-":"cuba-")+index;
  const handChoices=["Jarum pendek","Jarum panjang"];
  const handPlan=task.hand?spokenChoicePlan(clips,"cuba-"+index,handChoices,"cuba-"+index):null;
- const cueKey=clips[slot]&&(!handPlan||result)?slot+":"+attempt:null;
+ const handTake=task.hand?kenaliJamMasterAudio(clips,"cuba-"+index,task.prompt,handChoices):null;
+ const cueKey=clips[slot]&&(!(handPlan||handTake)||result)?slot+":"+attempt:null;
  const {cue,onStatus}=useKenaliWaktuCue(cueKey,enabled);
  function check(value){setResult(clockTaskResult(task,value)?"right":"wrong");setAttempt(x=>x+1);}
  function adjust(value){if(value!==quarters){setQuarters(value);setResult(null);}}
@@ -165,7 +167,7 @@ export function JamPractice({onNext,clips={}}){
   <JamClock {...(task.hand?{hands:"both"}:{quarters})} focus={task.hand?(result==="right"?task.hand:undefined):"long"}
    minuteStep={task.minute?quarters:undefined} onMinuteStep={task.minute&&result!=="right"?moveMinute:undefined}
    onQuarterChange={!task.hand&&!task.minute&&result!=="right"?adjust:undefined}/>
-  {result!=="right"&&(task.hand?(handPlan?<SpokenChoiceButtons key={index+":"+enabled} plan={handPlan} choices={handChoices}
+  {result!=="right"&&(task.hand?((handPlan||handTake)?<SpokenChoiceButtons key={index+":"+enabled} plan={handPlan} continuousTake={handTake} choices={handChoices}
    label="Pilih jarum" selected={null} active={!result} onChoose={i=>check(i===0?"short":"long")} onRestart={()=>setResult(null)} rate={JAM_NARRATION_RATE}/>:
   <div role="group" aria-label="Pilih jarum" data-suku-actions={cue} className="flex flex-wrap justify-center gap-2">
    <button type="button" className={WANG_BUTTON} onClick={()=>check("short")}>Jarum pendek</button>

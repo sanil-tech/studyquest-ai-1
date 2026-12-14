@@ -1,0 +1,389 @@
+{
+  "version": "6b1e028e72475714669cc605",
+  "takes": {
+    "soalan-1": {
+      "stem": "Yang manakah jarum minit?",
+      "options": [
+        "Jarum panjang",
+        "Jarum pendek"
+      ],
+      "old": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/59728a3624be7fa82b1d400b8f99e17e_speech_6420b46f.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/65041c8c0736e6c048106cf0bd99f13c_speech_ad16b648.audio",
+      "modelRequested": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "parts": [
+        "Yang manakah jarum minit? Pilih satu jawapan.",
+        "Jarum panjang.",
+        "Jarum pendek."
+      ],
+      "windows": [
+        [
+          3.98,
+          6
+        ],
+        [
+          6,
+          7.6
+        ]
+      ],
+      "duration": 7.6,
+      "pcmSha256": "3919da85985fd0427d2fa516519ce8ca110264dba5ead57b59227f9bfcb41ac8"
+    },
+    "soalan-2": {
+      "stem": "Lihat bahagian berwarna. Berapa lama jarum minit bergerak?",
+      "options": [
+        "Suku jam",
+        "Tiga suku jam",
+        "Setengah jam"
+      ],
+      "old": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0694ddd4c50fc04cf42aa412c30f9b2d_speech_5318828c.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a0f4d4bc20511e65e837befd9f51e8eb_speech_af6bc3e1.audio",
+      "modelRequested": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "parts": [
+        "Lihat bahagian berwarna. Berapa lama jarum minit bergerak? Pilih satu jawapan.",
+        "Suku jam.",
+        "Tiga suku jam.",
+        "Setengah jam."
+      ],
+      "windows": [
+        [
+          5.78,
+          7.57
+        ],
+        [
+          7.57,
+          9.455
+        ],
+        [
+          9.455,
+          10.96
+        ]
+      ],
+      "duration": 10.96,
+      "pcmSha256": "9edf20ee251c10c2b879396d9cb41c752c18253ce84774b1a1584be61b9f6a69"
+    },
+    "soalan-4": {
+      "stem": "Lihat bahagian berwarna. Berapa lama jarum minit bergerak?",
+      "options": [
+        "Setengah jam",
+        "Tiga suku jam",
+        "Suku jam"
+      ],
+      "old": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0694ddd4c50fc04cf42aa412c30f9b2d_speech_5318828c.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9369286dec0e73b000ad4e2eb815ee22_speech_c8f0bf18.audio",
+      "modelRequested": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "parts": [
+        "Lihat bahagian berwarna. Berapa lama jarum minit bergerak? Pilih satu jawapan.",
+        "Setengah jam.",
+        "Tiga suku jam.",
+        "Suku jam."
+      ],
+      "windows": [
+        [
+          6.735,
+          8.64
+        ],
+        [
+          8.64,
+          10.695
+        ],
+        [
+          10.695,
+          12.28
+        ]
+      ],
+      "duration": 12.28,
+      "pcmSha256": "b173b164679ff6917722be448b9f16798c72305f5704d1e0d23887567f910c37"
+    },
+    "soalan-6": {
+      "stem": "Berapa bahagian dilalui dalam setengah jam?",
+      "options": [
+        "Tiga bahagian",
+        "Satu bahagian",
+        "Dua bahagian"
+      ],
+      "old": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4be4114532079f049fff53c016b585fc_speech_ca8dde0c.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b873c86cf1472cf165ee3cf49c499d5f_speech_03dceeb5.audio",
+      "modelRequested": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "parts": [
+        "Berapa bahagian dilalui dalam setengah jam? Pilih satu jawapan.",
+        "Tiga bahagian.",
+        "Satu bahagian.",
+        "Dua bahagian."
+      ],
+      "windows": [
+        [
+          4.795,
+          6.33
+        ],
+        [
+          6.33,
+          8.015
+        ],
+        [
+          8.015,
+          9.56
+        ]
+      ],
+      "duration": 9.56,
+      "pcmSha256": "af187aa9def466f9d12a92e0a1ec92639d50d102fb6a73a449c6f431a3cc5b9a"
+    },
+    "soalan-0": {
+      "stem": "Yang manakah jarum jam?",
+      "options": [
+        "Jarum panjang",
+        "Jarum pendek"
+      ],
+      "old": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/526c1aebcdcf12dbf6327414171b49d5_speech_7b522f6c.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1785bf2346dcfa4e0e9848a4e275b4de_speech_6da5a726.audio",
+      "modelRequested": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "parts": [
+        "Yang manakah jarum jam? Pilih satu jawapan.",
+        "Jarum panjang.",
+        "Jarum pendek."
+      ],
+      "windows": [
+        [
+          3.99,
+          6.12
+        ],
+        [
+          6.12,
+          7.72
+        ]
+      ],
+      "duration": 7.72,
+      "pcmSha256": "d14d335a1fa8d978b6ba6016642bdb257c8a2ad832acaea08a2974af90e8cf1e"
+    },
+    "soalan-3": {
+      "stem": "Lihat bahagian berwarna. Berapa lama jarum minit bergerak?",
+      "options": [
+        "Suku jam",
+        "Setengah jam",
+        "Tiga suku jam"
+      ],
+      "old": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0694ddd4c50fc04cf42aa412c30f9b2d_speech_5318828c.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8a1cd5dab6f9055b5fb6e354ea6546e5_speech_6c373082.audio",
+      "modelRequested": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "parts": [
+        "Lihat bahagian berwarna. Berapa lama jarum minit bergerak? Pilih satu jawapan.",
+        "Suku jam.",
+        "Setengah jam.",
+        "Tiga suku jam."
+      ],
+      "windows": [
+        [
+          6.395,
+          7.725
+        ],
+        [
+          7.725,
+          9.185
+        ],
+        [
+          9.185,
+          10.64
+        ]
+      ],
+      "duration": 10.64,
+      "pcmSha256": "6d2f22d403f97da337c2062a612f32b83cb7124f18f431450020f4e8d70873a2"
+    },
+    "soalan-5": {
+      "stem": "Muka jam dibahagi kepada empat bahagian sama besar. Berapa bahagian dilalui dalam suku jam?",
+      "options": [
+        "Dua bahagian",
+        "Satu bahagian",
+        "Tiga bahagian"
+      ],
+      "old": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/194f38108837e440fc314cda9631a913_speech_14cfb3ea.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5f6aa906ec6f8e8b3c2199acbd3768bc_speech_3f786fb3.audio",
+      "modelRequested": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "parts": [
+        "Muka jam dibahagi kepada empat bahagian sama besar. Berapa bahagian dilalui dalam suku jam? Pilih satu jawapan.",
+        "Dua bahagian.",
+        "Satu bahagian.",
+        "Tiga bahagian."
+      ],
+      "windows": [
+        [
+          8.48,
+          10.625
+        ],
+        [
+          10.625,
+          13.32
+        ],
+        [
+          13.32,
+          15.32
+        ]
+      ],
+      "duration": 15.32,
+      "pcmSha256": "f56511b2747c148c5a0433b2fe1ea1798e1c3e3a9f832e9a0c096c05cc8203c4"
+    },
+    "soalan-7": {
+      "stem": "Berapa bahagian dilalui dalam tiga suku jam?",
+      "options": [
+        "Tiga bahagian",
+        "Satu bahagian",
+        "Dua bahagian"
+      ],
+      "old": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d5a4faf6e13f9e9b457a5156e034fdd1_speech_3205aa26.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/03c8e97df987cfdcdf81849097222b30_speech_7bf648a5.audio",
+      "modelRequested": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "parts": [
+        "Berapa bahagian dilalui dalam tiga suku jam? Pilih satu jawapan.",
+        "Tiga bahagian.",
+        "Satu bahagian.",
+        "Dua bahagian."
+      ],
+      "windows": [
+        [
+          5.24,
+          6.675
+        ],
+        [
+          6.675,
+          8.2
+        ],
+        [
+          8.2,
+          9.56
+        ]
+      ],
+      "duration": 9.56,
+      "pcmSha256": "867e0022481257b95881464d436ff0d6140655707974a5bfe05a98f9c912ef39"
+    },
+    "soalan-8": {
+      "stem": "Dari nombor 12, jarum minit bergerak mengikut arah jam. Di manakah jarum berhenti selepas suku jam?",
+      "options": [
+        "Nombor 6",
+        "Nombor 9",
+        "Nombor 3"
+      ],
+      "old": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0f2c459654b42d1e5a004ae1288d97ea_speech_3ab44c45.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3941cc7f92c2dd4089d09ed4c71e579b_speech_3a3406aa.audio",
+      "modelRequested": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "parts": [
+        "Dari nombor dua belas, jarum minit bergerak mengikut arah jam. Di manakah jarum berhenti selepas suku jam? Pilih satu jawapan.",
+        "Nombor enam.",
+        "Nombor sembilan.",
+        "Nombor tiga."
+      ],
+      "windows": [
+        [
+          8.665,
+          9.995
+        ],
+        [
+          9.995,
+          11.455
+        ],
+        [
+          11.455,
+          12.68
+        ]
+      ],
+      "duration": 12.68,
+      "pcmSha256": "809d52be49598e41edaa894b870a76785a7a3e68d9996c4cf044398625b1fffa"
+    },
+    "soalan-9": {
+      "stem": "Jarum minit bergerak setengah jam. Kemudian jarum bergerak satu suku jam lagi. Berapa lama semuanya?",
+      "options": [
+        "Suku jam",
+        "Tiga suku jam",
+        "Setengah jam"
+      ],
+      "old": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f0991e47a55d4f8bc69cf4885557114f_speech_d5e87c1c.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1d5c3651ed98bd8276ef4c1e0d908207_speech_1a36eb30.audio",
+      "modelRequested": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "parts": [
+        "Jarum minit bergerak setengah jam. Kemudian jarum bergerak satu suku jam lagi. Berapa lama semuanya? Pilih satu jawapan.",
+        "Suku jam.",
+        "Tiga suku jam.",
+        "Setengah jam."
+      ],
+      "windows": [
+        [
+          9.335,
+          10.98
+        ],
+        [
+          10.98,
+          12.85
+        ],
+        [
+          12.85,
+          14.2
+        ]
+      ],
+      "duration": 14.2,
+      "pcmSha256": "0bd7563845b6600814a6b9f431cc082516d44f5379c530cb313cddbd721cd78d"
+    },
+    "cuba-0": {
+      "stem": "Jom cuba! Yang mana satu jarum jam?",
+      "options": [
+        "Jarum pendek",
+        "Jarum panjang"
+      ],
+      "old": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/10be803eca674e318023dd60a688dbf3_speech_dffb2384.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5cc4dc34e1a284cff815c3207a49e26d_speech_9895bd8c.audio",
+      "modelRequested": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "parts": [
+        "Jom cuba! Yang mana satu jarum jam?",
+        "Jarum pendek.",
+        "Jarum panjang."
+      ],
+      "windows": [
+        [
+          3.725,
+          5.77
+        ],
+        [
+          5.77,
+          7.48
+        ]
+      ],
+      "duration": 7.48,
+      "pcmSha256": "670bbd3aa3d686bc77ca020ad63e7e61f143e3e06caf8a103723d0843a91aac9"
+    },
+    "cuba-1": {
+      "stem": "Sekarang, yang mana satu jarum minit?",
+      "options": [
+        "Jarum pendek",
+        "Jarum panjang"
+      ],
+      "old": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7c94ee38e18786c4e4fa7d7ddcca71a4_speech_eee36ed7.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/06037d066166f81ac3c843dc88468a78_speech_5d85ea8d.audio",
+      "modelRequested": "gemini_2_5_flash_tts",
+      "voice": "Leda",
+      "parts": [
+        "Sekarang, yang mana satu jarum minit?",
+        "Jarum pendek.",
+        "Jarum panjang."
+      ],
+      "windows": [
+        [
+          2.87,
+          4.76
+        ],
+        [
+          4.76,
+          6.36
+        ]
+      ],
+      "duration": 6.36,
+      "pcmSha256": "4eed4a3767b5fdbcb7df20ac4e69b860327fca863c5c2be3015bc63c4a3e09ba"
+    }
+  }
+}
