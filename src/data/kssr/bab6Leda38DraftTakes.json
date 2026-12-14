@@ -71,7 +71,7 @@
       "review": "technical-timing-validated"
     },
     "cuba-1-0": {
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b977c65fd9aaac2e5d1d97a5ceec142d_speech_73093601.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c39a18d98273c4accf26f84d3513d1e7_speech_20aebde0.audio",
       "source": "base44-media-speech",
       "model": "gemini_3_8_flash_tts",
       "voice": "Leda",
@@ -84,23 +84,24 @@
       "pilot_stem": false,
       "windows": [
         [
-          7.04,
-          8.07
+          6.61,
+          7.46
         ],
         [
-          9.09,
-          9.93
+          8.48,
+          9.34
         ],
         [
-          11.03,
-          11.81
+          10.36,
+          11.07
         ]
       ],
-      "duration_seconds": 11.96,
-      "integration_credits": 0.5412999999999999,
-      "sha256": "60ce2c94ce84cd41cf29674e44b20f2ef1ce4b8001d6746dbe5f34953c2b48e6",
-      "peak_pct": 0.015,
-      "review": "technical-timing-validated"
+      "duration_seconds": 11.32,
+      "integration_credits": 0.5127,
+      "sha256": "5a1a806c5b6632b5c40c48fd4f0449b8998f67d306b40b4ddf22c5a509b4e82a",
+      "peak_pct": 0.0931,
+      "review": "owner-selected-with-suku-intonation-reservation",
+      "pronunciation_input": "Tiga botol ini sama besar. Sentuh gambar botol yang berisi paling sedikit air.\n\nBotol, ei.\n\nBotol, bi.\n\nBotol, si."
     },
     "soalan-0": {
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/45492bcbec79b19bac2b3d3d4ac4aeb7_speech_b5f89af2.audio",
