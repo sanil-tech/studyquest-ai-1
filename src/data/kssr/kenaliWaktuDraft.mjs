@@ -2,7 +2,7 @@ import transferTakes from "./kenaliWaktuTransferTakes.json" with {type:"json"};
 import transfer from "./kenaliWaktuTransferCore.json" with {type:"json"};
 import {GROUPED_LEDA_CLIPS} from "./kenaliWaktuGroupedLeda.mjs";
 // Modul Studio: waktu dalam sehari dan urutan peristiwa.
-import {KENALI_WAKTU_GREETING,KENALI_WAKTU_STORY,KENALI_WAKTU_MISSION,KENALI_WAKTU_OPENING_CLIP,KENALI_WAKTU_NOON_TEXT,KENALI_WAKTU_NOON_CLIP} from "../../lib/kenaliWaktuOpening.mjs";
+import {KENALI_WAKTU_GREETING,KENALI_WAKTU_STORY,KENALI_WAKTU_MISSION,KENALI_WAKTU_OPENING_CLIP,KENALI_WAKTU_NOON_TEXT,KENALI_WAKTU_NOON_CLIP,KENALI_WAKTU_CLOSING_CLIP,KENALI_WAKTU_CLOSING_TEXT} from "../../lib/kenaliWaktuOpening.mjs";
 
 import {KW_AUDIT_CLIPS,KW_DAY_TEXT,KW_NIGHT_COMPARE,KW_NIGHT_TEXT,KW_MIDNIGHT_TEXT,KW_ORAL_IMAGE,KW_ORAL_PROMPT,KW_ORAL_RESPONSE,KW_ORAL_CLUE,KW_COMPARE_ART,KW_ROUTINE_INTRO,KW_ROUTINE_QUESTIONS,KW_ROUTINE_CLIPS} from "../../lib/kenaliWaktuAudit.mjs";
 import {KENALI_WAKTU_COMPLETION} from "../../../base44/shared/kenaliWaktuProgress.mjs";
@@ -54,7 +54,7 @@ export const KENALI_WAKTU_DRAFT = {
         "ingat": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/54147717cad798c717951954374f5942_speech_c64391b7.audio",
         "ingat-teka": KW_AUDIT_CLIPS["ingat-teka"],
         "retry": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/47ce9bdebc3782e11fc8ccdedfa2f43d_speech_288c8677.audio",
-        "closing": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ae5627d627864248627fdcc0ac9d8764_speech_2acfac5a.audio",
+        "closing": KENALI_WAKTU_CLOSING_CLIP,
         "bonus-intro": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e16f344c715f8e79d563b95afe10c234_speech_6fbc338d.audio",
         "bonus-done": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d08c24e06c2c3fdb42f518cb86af285e_speech_0e97f278.audio",
         "ingat-0": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/af1269b53122a6617d517ac95cc85959_speech_00beeb78.audio",
@@ -266,5 +266,5 @@ export const KENALI_WAKTU_DRAFT = {
     ]
   },
   "badgeName": "Penyusun Jadual Suku",
-  "celebrationMessage": "Syabas! Jadual Suku sudah tersusun dari pagi hingga malam. Terima kasih kerana membantu Suku dan Kawan Ketam!"
+  "celebrationMessage": KENALI_WAKTU_CLOSING_TEXT
 };
