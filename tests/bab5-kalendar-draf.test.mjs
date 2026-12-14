@@ -20,7 +20,7 @@ test("next two lessons use canonical Studio journey, held for audio and real rel
  for(const name of ["KALENDAR_DRAFT","SOLVE_TIME_DRAFT"])assert.ok(registry.includes("buildKssrLesson("+name+")"));
 });
 test("canonical calendar and solve-time key banks have unique choices and exact intended answer",()=>{
- const expected1=["Tujuh","Ahad","Khamis","Dua belas","Julai","Jumaat","Isnin","Mac","Januari","Rabu"];
+ const expected1=["Jumaat","Ahad","Khamis","Dua belas","Julai","Jumaat","Isnin","Mac","Januari","Sabtu"];
  const expected2=["pukul 10 suku pagi","pukul 8 setengah malam","Khamis","Oktober","pukul 9 pagi","pukul 7 setengah","Selasa, Rabu dan Khamis","Sabtu","Disember","pukul 5 petang"];
  for(const [d,expected] of [[KALENDAR_DRAFT,expected1],[SOLVE_TIME_DRAFT,expected2]]){
   assert.deepEqual(d.questions.map(q=>q.options[q.correct_index]),expected);
@@ -93,10 +93,11 @@ test("calendar draft includes all verified Base44 Leda assets, reusing exact tex
  assert.deepEqual(Object.keys(clips).sort(),Object.keys(scripts).sort());
  assert.equal(Object.keys(clips).length,141);
  const e=JSON.parse(fs.readFileSync("docs/studyquest/bab5-leda/hari-minggu-bulan-take-masters.json","utf8"));
- const selected=Object.values(e).flatMap(g=>g.parts.map(p=>p.slot));
- assert.equal(selected.length,52);
- assert.equal(new Set(selected.map(k=>clips[k])).size,52);
- for(const g of Object.values(e))assert.deepEqual(g.parts.map(p=>clips[p.slot]),g.verified_slices.parts.map(p=>p.url));
+ const preserved=Object.values(e).filter(g=>!["soalan-0","soalan-9"].includes(g.prefix));
+ const selected=preserved.flatMap(g=>g.parts.map(p=>p.slot));
+ assert.equal(selected.length,44);
+ assert.equal(new Set(selected.map(k=>clips[k])).size,44);
+ for(const g of preserved)assert.deepEqual(g.parts.map(p=>clips[p.slot]),g.verified_slices.parts.map(p=>p.url));
  const captions=new Map();
  for(const [key,clip] of Object.entries(clips)){
   assert.match(clip,/^https:\/\/media\.base44\.com\/files\/public\//);

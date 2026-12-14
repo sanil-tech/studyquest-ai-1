@@ -1,6 +1,7 @@
 import {JAM_GREETING,JAM_STORY_ART} from "./kenaliJamDraft.mjs";
 import {KALENDAR_LEDA_CLIPS} from "./bab5KalendarLeda.mjs";
 import {SELESAI_LEDA_CLIPS} from "./bab5SelesaikanLeda.mjs";
+import {calendarAuditPresentation} from "./calendarAuditPresentation.mjs";
 import {BAB5_RELEASE_READY,bab5ReleaseForKind} from "../../../base44/shared/bab5Release.mjs";
 export const CALENDAR="hari-minggu-bulan", TIME_PROBLEMS="selesaikan-masa";
 const CALENDAR_STORY_ART=Object.freeze({
@@ -100,7 +101,7 @@ export const SELESAI_RECAP=[
 const q=(round, ...args)=>{const t=choices(...args);return {round,stem:t.prompt,options:t.options,correct_index:t.correct,explanation:t.feedback,visual:t.visual,retry:t.hint,tp_level:round==="core"?"TP2":"TP3"}};
 const c=(...args)=>q("core",...args),b=(...args)=>q("practice",...args);
 export const KALENDAR_QUIZ=[
- c("Berapa hari dalam satu minggu?",strip(DAYS),["Enam","Tujuh","Lapan"],"Tujuh","Satu minggu ada tujuh hari.","Kira kad hari satu demi satu."),
+ c("Aina mula mengira tujuh hari pada hari Sabtu. Apakah hari yang ketujuh?",strip(["Sabtu","Ahad","Isnin","Selasa","Rabu","Khamis","?"]),["Ahad","Jumaat","Sabtu"],"Jumaat","Sabtu ialah hari pertama. Jika dikira tujuh hari berturut-turut, hari ketujuh ialah Jumaat.","Kira dari Sabtu sebagai hari pertama. Gerak satu petak bagi setiap hari."),
  c("Hari ini Isnin. Semalam hari apa?",strip(["?","Isnin","Selasa"],today,1),["Ahad","Selasa","Sabtu"],"Ahad","Hari sebelum Isnin ialah Ahad.","Semalam ialah satu hari sebelum hari ini."),
  c("Hari manakah di antara Rabu dengan Jumaat?",strip(["Rabu","?","Jumaat"]),["Sabtu","Selasa","Khamis"],"Khamis","Selepas Rabu dan sebelum Jumaat ialah Khamis.","Pilih hari pada petak tengah."),
  c("Berapakah bilangan bulan dalam satu tahun?",strip(MONTHS,MONTHS.map((_,i)=>String(i+1))),["Tujuh","Dua belas","Sepuluh"],"Dua belas","Satu tahun ada dua belas bulan.","Ingat bilangan bulan dari Januari hingga Disember."),
@@ -109,7 +110,7 @@ export const KALENDAR_QUIZ=[
  b("Hari ini Ahad. Esok hari apa?",strip(["Ahad","?","Selasa"],wh,0),["Isnin","Sabtu","Rabu"],"Isnin","Hari selepas Ahad ialah Isnin.","Gerak satu petak dari Ahad."),
  b("Bulan ketiga namanya apa?",strip(["Januari","Februari","?"],["1","2","3"],2),["April","Februari","Mac"],"Mac","Januari pertama, Februari kedua dan Mac ketiga.","Sebut bulan satu demi satu dari Januari."),
  b("Apakah bulan selepas Disember?",strip(["November","Disember","?"],[],1),["Januari","Februari","November"],"Januari","Tahun baharu bermula dengan Januari.","Lihat bulan selepas bulan terakhir."),
- b("Lihat jadual. Bilakah kita tanam benih?",weekly,["Selasa","Rabu","Isnin"],"Rabu","Aktiviti tanam benih ada pada hari Rabu.","Cari Tanam benih dan lihat nama hari pada baris yang sama.")
+ b("Lengkapkan jadual. Hari apa kita melakar peta?",timetable([["Jumaat","Kumpul daun"],["Hari belum diisi","Lakar peta"],["Ahad","Baca cerita"]]),["Sabtu","Khamis","Ahad"],"Sabtu","Sabtu berada selepas Jumaat dan sebelum Ahad. Jadi, kita melakar peta pada hari Sabtu.","Lihat petak kosong yang berada di antara Jumaat dengan Ahad.")
 ];
 export const SELESAI_QUIZ=[
  c("Bilakah Aina menyiram bunga?",clock(10,15,"pagi"),["pukul 10 suku pagi","pukul 10 setengah pagi","pukul 11 suku pagi"],"pukul 10 suku pagi","Jarum panjang di 3 dan jarum pendek baru melepasi 10.","Lihat kedua-dua jarum jam."),
@@ -163,7 +164,7 @@ export function timeChapterDraft({kind,subtopic,spCode,spTitle,skCode,skTitle,st
  const profile=bab5ReleaseForKind(kind), releaseState=Object.keys(clips).length===profile.slots?BAB5_RELEASE_READY:"review-only";
  return {id:"kssr-m1-t5-"+kind,topicNumber:5,topic:"Masa dan Waktu",subtopic,skCode,skTitle,spCode,spTitle,title:subtopic,tpLevel:kind===CALENDAR?"TP2":"TP3",
  story:{text:storyText,dialogue:JAM_GREETING,helpContinuation:mission,imageUrl:storyArt.opening.url,
- sukuJourney:{format:"studio-suku-v1",kind,releaseState,completionMode:profile.scope,storyArt,storyTitle,missionCards,spCodes,explore,clips,scripts,bonusIntro:BONUS,reference}},
+ sukuJourney:{format:"studio-suku-v1",kind,releaseState,completionMode:profile.scope,storyArt,storyTitle,missionCards,spCodes,explore,clips,scripts,bonusIntro:BONUS,reference,...(kind===CALENDAR?{calendarPresentation:calendarAuditPresentation}:{})}},
  iCanStatement,cpa:{concrete:{title:"Kad di pondok",explanation:mission},pictorial:{title:"Lihat rajah",explanation:explore[0].beats[0].copy},abstract:{title:"Ingat semula",explanation:recap[0].definition}},
  workedExample:{problem:explore[2].beats[0].copy,steps:explore[2].beats.map(x=>x.copy),commonMistake:"Pilih petunjuk pada petak yang salah.",correctReasoning:recap[2].definition},
  practice:{widget_type:"tap-choice",instruction:"Sentuh satu jawapan.",seed_data:{items:tasks}},questions,

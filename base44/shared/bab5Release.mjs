@@ -6,7 +6,7 @@ export const CALENDAR_COMPLETION="hari-minggu-bulan-verified-v1";
 export const SOLVE_TIME_COMPLETION="selesaikan-masa-verified-v1";
 export const BAB5_RELEASE_READY="qa-verified-v1";
 const calendar=Object.freeze({kind:"hari-minggu-bulan",sp:"5.1.3",title:"Kenali Hari, Minggu dan Bulan",stop:4,scope:CALENDAR_COMPLETION,endpoint:"completeCalendarPractice",
- questionDigest:"8e3b9bd2adc241408ef790c989a2f593214813829fb30fb9f3d3c66e3b1f659f",scriptDigest:"be26696dee1f1b049414ff8103e9e6c905b37aa5dca68c00cd18edc005a83936",slots:141});
+ questionDigest:"02ed0500efdf987d342c7592cf60419d1940fc1dff4cbaa8c862141e3dd9aa61",scriptDigest:"db62f17f486f9bb82916d6d8272c42050cff5768206a788e523f3e64c6ed85a7",slots:141});
 const solve=Object.freeze({kind:"selesaikan-masa",sp:"5.3.1",title:"Selesaikan",stop:5,scope:SOLVE_TIME_COMPLETION,endpoint:"completeSolveTimePractice",
  questionDigest:"01b58f2dc9d3878b0a3dd9185962ef991a8153f6bf9ef4a85a98dcb30e4b445b",scriptDigest:"7dcc7f8aa82c3eb5186ab2b4c6151a7886b4961b0fc84f9d215f85fe8f1077d4",slots:108});
 const profiles=[calendar,solve];

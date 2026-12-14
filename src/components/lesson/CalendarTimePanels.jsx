@@ -7,7 +7,8 @@ import useKenaliWaktuCue from "./useKenaliWaktuCue";
 import {spokenChoicePlan} from "@/lib/spokenChoicePlan.mjs";
 import {calendarTrailVoice} from "@/lib/calendarTrailVoice.mjs";
 import {JamClock} from "./KenaliJamPanels";
-import {CALENDAR,moveCalendarCursor} from "@/data/kssr/bab5KalendarDraf.mjs";
+import {CALENDAR,DAYS,MONTHS,moveCalendarCursor} from "@/data/kssr/bab5KalendarDraf.mjs";
+import {calendarFrameAt,calendarMasterFor} from "@/lib/calendarAuditTiming.mjs";
 
 const title="text-xl font-black text-emerald-950";
 const focusStyle="border-emerald-800 bg-emerald-100 ring-2 ring-emerald-800 font-black";
@@ -67,7 +68,48 @@ export function CalendarStory({ending=false,media,onArtReady}){
   </li>)}
   </ul></div>;
 }
+const tourButtons=["Kenali Esok dan Lusa","Teroka Bulan","Cuba sendiri"];
+function TourLesson({presentation,onNext}){
+ const [index,setIndex]=useState(0);
+ return <TourStop key={index} scene={presentation.scenes[index]} index={index}
+  onBack={index?()=>setIndex(index-1):null}
+  onNext={index===presentation.scenes.length-1?onNext:()=>setIndex(index+1)}/>;
+}
+function TourStop({scene,index,onBack,onNext}){
+ const {enabled}=useContext(WangVoice);
+ const [time,setTime]=useState(0),[status,setStatus]=useState("loading"),[take,setTake]=useState(0);
+ const run=enabled&&status!=="blocked"&&status!=="ended";
+ const frame=run?calendarFrameAt(scene.starts,time):0;
+ const replay=()=>{setTime(0);setStatus("loading");setTake(n=>n+1)};
+ const day=[...DAYS], months=[...MONTHS], relative=["Isnin","Selasa","Rabu","Khamis"];
+ const strip=(items,labels=[],focus=null)=>({kind:"strip",items,labels,focus});
+ const stamp=scene.id==="bulan"?"bulan":"hari";
+ const highlight=run&&status==="playing";
+ const visual=scene.id==="hari"?
+  (frame===9?strip(["Khamis","Jumaat","Sabtu","Ahad","Isnin","Selasa","Rabu"]):strip(day,[],highlight?(frame>=1&&frame<=7?frame-1:frame===8?0:null):null)):
+  scene.id==="relatif"?(frame===4?strip(relative.slice(0,3),[],highlight?1:null):strip(relative,["Semalam","Hari ini","Esok","Lusa"],highlight?[1,0,2,3,1][frame]:null)):
+  strip(months,months.map((_,i)=>String(i+1)),highlight?(frame>=1&&frame<=12?frame-1:frame===14?0:null):null);
+ const shown=run?scene.parts[frame]:[
+  "Satu minggu ada tujuh hari berturut-turut. Selepas Ahad, kita kembali ke Isnin.",
+  "Semalam: satu hari sebelum hari ini. Esok: satu hari selepas hari ini. Lusa: dua hari selepas hari ini. Selasa di antara Isnin dengan Rabu.",
+  "Satu tahun ada dua belas bulan. Selepas Disember ialah Januari dalam tahun baharu."
+ ][index];
+ return <>
+  <p className="text-sm font-bold text-emerald-800">Petunjuk {index+1} daripada 3</p><h3 className={title}>{scene.title}</h3>
+  {(enabled&&status!=="ended")&&<WangNarration key={scene.id+":"+take} slot={scene.id} clipUrl={scene.url} playbackRate={.88} onStatus={setStatus} onTime={setTime} compactControls reportPauses/>}
+  <CalendarVisual model={visual} trail={stamp}/><p className="mx-auto min-h-14 max-w-xl text-center font-semibold text-emerald-950">{shown}</p>
+  <div className="flex flex-wrap justify-center gap-2">
+   {onBack&&<button type="button" className={WANG_BUTTON} onClick={onBack}>Sebelumnya</button>}
+   {enabled&&status==="ended"&&<button type="button" className={WANG_BUTTON} onClick={replay}>Dengar semula</button>}
+   <button type="button" className={WANG_PRIMARY} data-suku-next={!enabled||status==="ended"?"ready":undefined} onClick={onNext}>{tourButtons[index]}</button>
+  </div>
+ </>;
+}
 export function CalendarExplore({media,onNext}){
+ if(media.kind===CALENDAR&&media.calendarPresentation?.scenes?.length===3)return <TourLesson presentation={media.calendarPresentation} onNext={onNext}/>;
+ return <CalendarExploreLegacy media={media} onNext={onNext}/>;
+}
+function CalendarExploreLegacy({media,onNext}){
  const [index,setIndex]=useState(0),[beat,setBeat]=useState(0);
  const demo=media.explore[index],item=demo.beats[beat],last=beat===demo.beats.length-1,all=index===media.explore.length-1;
  const slot=`teroka-${index}-${beat}`;
@@ -135,7 +177,7 @@ function PracticeItem({index,task,clips,last,next}){
  const {audio,cue}=useCalendarVoice(clips,right?"cuba-betul-"+index:retry?"cuba-cuba-"+index:plan?null:stem+"-stem",attempt);
  const choose=i=>{setChoice(i);setAttempt(a=>a+1);};
  return <><h3 className={title}>Cuba {index+1}</h3>{audio}<p className="font-bold">{task.prompt}</p><CalendarVisual model={task.visual}/>
- {plan?<SpokenChoiceButtons plan={plan} choices={task.options} label="Pilihan jawapan" selected={choice} locked={right} active={choice===null} onChoose={choose} onRestart={()=>setChoice(null)} rate={.88}/>:
+ {plan?<SpokenChoiceButtons plan={plan} choices={task.options} label="Pilihan jawapan" selected={choice} locked={right} active={choice===null} onChoose={choose} onRestart={()=>setChoice(null)} rate={.88} master={calendarMasterFor(media.calendarPresentation,media.clips,stem)}/>:
  <div className="grid gap-2" role="group" aria-label="Pilihan jawapan">{task.options.map((v,i)=><button key={v} aria-pressed={choice===i} className={WANG_BUTTON} disabled={right} onClick={()=>choose(i)}>{v}</button>)}</div>}
  <p role="status">{right?"Bagus! "+task.feedback:retry?"Cuba lagi. "+task.hint:"Sentuh satu jawapan."}</p>
  {right&&<button className={WANG_PRIMARY} data-suku-next={cue} onClick={next}>{last?"Pergi ke Ingat":"Cuba seterusnya"}</button>}</>;
