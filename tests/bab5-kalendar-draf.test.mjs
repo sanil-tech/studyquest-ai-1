@@ -60,10 +60,15 @@ test("full script manifest includes synchronized names, options, retry cues and 
 test("calendar mission foregrounds day, week and month and keeps the timetable as application",()=>{
  const m=content(KALENDAR_DRAFT);
  assert.deepEqual(m.missionCards,[["Hari","Isnin hingga Ahad"],["Minggu","7 hari"],["Bulan","12 bulan"]]);
- assert.match(m.scripts.opening,/urutan hari, kira hari dalam seminggu dan susun bulan/);
+ assert.equal(m.storyTitle,"Rahsia Peta Kalendar");
+ assert.match(m.scripts.opening,/tiga kad ini: hari, minggu dan bulan/);
+ assert.match(m.scripts.opening,/peta akan tunjukkan jalan/);
+ assert.match(m.scripts.closing,/peta sudah menunjukkan jalan ke pondok seterusnya/);
  assert.match(m.scripts.closing,/Satu minggu ada tujuh hari. Satu tahun ada dua belas bulan/);
  assert.match(m.storyArt.opening.alt,/Hari, Minggu dan Bulan/);
  assert.notEqual(m.storyArt.opening.url,m.storyArt.ending.url);
+ assert.match(m.storyArt.opening.alt,/masih berlipat/);
+ assert.match(m.storyArt.ending.alt,/Peta terbuka/);
  assert.equal(KALENDAR_DRAFT.practice.seed_data.items.at(-1).visual.kind,"timetable");
 });
 test("Misi Berjaya cannot activate before core questions complete",()=>{

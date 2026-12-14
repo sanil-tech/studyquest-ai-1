@@ -35,7 +35,7 @@ export function CalendarStory({ending=false,media,onArtReady}){
  const scene=ending&&media.kind===CALENDAR?(media.storyArt.ending??media.storyArt.opening):media.storyArt.opening;
  return <div className="space-y-3"><figure className="overflow-hidden rounded-2xl border border-amber-200 bg-amber-50">
   <img data-story-panel src={scene.url} alt={scene.alt??"Suku Penyu di pondok kayu"} width="1440" height="720" onLoad={onArtReady} onError={onArtReady} className="block aspect-[2/1] w-full object-contain"/>
-  <figcaption className="p-2 font-bold">{ending?"Tiga kad di pondok sudah lengkap.":"Tiga kad di pondok belum diisi."}</figcaption>
+  <figcaption className="p-2 font-bold">{media.kind===CALENDAR?(ending?"Laluan ke pondok seterusnya sudah kelihatan.":"Peta rahsia belum menunjukkan jalan."):(ending?"Tiga kad di pondok sudah lengkap.":"Tiga kad di pondok belum diisi.")}</figcaption>
  </figure>
   <ul aria-label={ending?"Tiga kad siap":"Tiga kad kosong"} className="mx-auto grid w-full max-w-lg grid-cols-3 gap-2">
   {media.missionCards.map(([label,value],i)=><li key={label} className={"flex min-w-0 flex-col items-center gap-2 rounded-xl border p-1 text-center font-bold text-emerald-950 sm:p-2 "+["border-amber-200 bg-amber-50","border-emerald-200 bg-emerald-50","border-sky-200 bg-sky-50"][i]}>
