@@ -118,6 +118,20 @@ test("Misi dan Misi Berjaya berkongsi hero yang sama bagi semua tujuh draf",()=>
  }
  assert.match(hero,/suku_penyu_mascot/);
  assert.match(hero,/data-sukatan-story-layout/);
- assert.match(shell,/media\.diagrams==="sukatan-v1"\?<SukatanStoryHero kind=\{media.kind\} ending=\{ending\}/);
+ assert.match(shell,/media\.diagrams==="sukatan-v1"\?<SukatanStoryHero kind=\{media\.kind\} ending=\{ending\}/);
+ assert.match(shell,/draftChoices=\{!live\?closing\.visualChoices:undefined\}/);
  assert.equal((shell.match(/\{hero\}/g)||[]).length,2);
+});
+
+test("Visual tuang ialah opt-in draf sahaja; label keputusan ikut pilihan Cuba",()=>{
+ const liquids=drafts[5], solved=drafts[6];
+ assert.deepEqual(liquids.teroka.filter(x=>x.visual.pourDemo).map(x=>[x.visual.pourDemo,x.visual.source,x.visual.placed]),
+  [["tall","Bekas A",1],["wide","Bekas B",1]]);
+ assert.equal(drafts.filter(m=>m.teroka.some(x=>x.visual.pourDemo)).length,1);
+ assert.equal(liquids.cuba[0].visual.pourDemo,undefined);
+ assert.deepEqual(solved.closing.visualChoices.map(x=>x.object),solved.cuba.map(x=>x.answer));
+ assert.deepEqual(solved.closing.visualChoices.map(x=>x.measure),solved.cuba.map((p,i)=>{
+  const qty=p.visual.rows.find(x=>x.label===solved.closing.visualChoices[i].object).amount;
+  return qty+' '+p.visual.unit;
+ }));
 });
