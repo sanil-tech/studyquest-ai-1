@@ -7,3 +7,5 @@ Keputusan 14 Disember 2026: gunakan **Leda, Gemini 2.5 Flash TTS melalui integra
 - Satu rakaman bagi satu soalan dan semua pilihannya mengikut turutan paparan; sorot pilihan berasaskan masa pemain itu. Maklum balas jawapan kekal klip berasingan. Tiada nama atau data murid dihantar.
 - Rujukan gaya: Bahasa Melayu Malaysia, nada guru mesra dan lembut, kadar sesuai Tahun 1, jeda semula jadi. Semak sebutan pada sampel selain padanan skrip dan ujian teknikal.
 - Kenali Waktu: draf soalan Pengukuhan baharu kekal tidak diterbitkan sementara audio tepat untuk soalan baharu belum tersedia; versi murid dan klip sedia ada kekal.
+
+Untuk pengendali penjanaan: jalankan `node scripts/studyquest/require-leda25-preflight.mjs anggaran.json` sebelum setiap permintaan sebenar. Masukkan keputusan dry run bagi skrip/parameter yang sama. Jika skrip berhenti, jangan jana atau terbit fail ganti. Pada 14 Disember 2026, dua alias 2.5 awam menghasilkan 3.8 dan ID vendor tepat tidak ditemui. Laluan khas Kenali Sifar meminta alias 2.5 untuk skrip tertentu, tetapi bukan bukti bahawa model asal masih tersedia untuk Kenali Waktu.
