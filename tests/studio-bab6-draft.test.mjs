@@ -158,3 +158,25 @@ test("Klip Leda 3.8 yang sepadan tersedia untuk draf Bab 6 sahaja; kelulusan ter
  }
  assert.deepEqual(buildStudioDraftSpec(drafts[4],{...t,topicNumber:5,draftPreviewAssets:assets["kenali-cecair"]}).story.sukuJourney.clips,{});
 });
+test("Kumpulan pilihan draf mesti sah pada turutan dan masa; arahan pilot kekal berasingan",async()=>{
+ const {spokenChoiceMasterOption,spokenChoiceState}=await import("../src/lib/spokenChoicePlan.mjs");
+ const assets=JSON.parse(fs.readFileSync(new URL("../src/data/kssr/bab6Leda38DraftClips.json",import.meta.url)))["kenali-cecair"];
+ const m=drafts[4], prefix="cuba-0-1", original=buildStudioDraftSpec(m,t).story.sukuJourney;
+ const segments=[0,1,2].map(i=>original.scripts[prefix+"-pilihan-"+i]);
+ const url=assets[prefix].url;
+ const take={voice:"Leda",model:"gemini_3_8_flash_tts",url,pilot_stem:true,segments,windows:[[.1,.9],[1,2],[2.2,3]],duration_seconds:3.2};
+ const get=(x,v=assets)=>buildStudioDraftSpec(m,{...t,draftPreviewAssets:v,draftPreviewTakes:{[prefix]:x}}).story.sukuJourney;
+ const accepted=get(take).choiceTakes[prefix];
+ assert.equal(accepted.intro,url);
+ assert.equal(accepted.stemKey,prefix);
+ assert.equal(spokenChoiceMasterOption(accepted,.5,true),0);
+ assert.equal(spokenChoiceMasterOption(accepted,.95,true),null);
+ assert.equal(spokenChoiceMasterOption(accepted,1.2,true),1);
+ assert.equal(spokenChoiceMasterOption(accepted,2.4,true),2);
+ assert.equal(spokenChoiceMasterOption(accepted,2.4,false),null);
+ assert.deepEqual(spokenChoiceState({step:0,status:"playing"},{step:0,status:"ended"},2),{step:1,status:"loading"});
+ assert.equal(get({...take,segments:segments.slice().reverse()}).choiceTakes,undefined);
+ assert.equal(get({...take,windows:[[.1,1.5],[1,2],[2.2,3]]}).choiceTakes,undefined);
+ assert.equal(get({...take,windows:[[.1,.9],[1,2],[2.2,4]]}).choiceTakes,undefined);
+ assert.equal(get(take,{}).choiceTakes,undefined);
+});
