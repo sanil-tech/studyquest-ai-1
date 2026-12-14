@@ -3679,10 +3679,10 @@
     ],
     "cuba": [
       {
-        "prompt": "Sentuh gambar Jarak dua tiang untuk membuka ukuran.",
+        "prompt": "Sentuh gambar Jarak dua tiang. Kemudian bilang klip pada rajah.",
         "steps": [
           {
-            "say": "Sentuh gambar Jarak dua tiang untuk membuka ukuran.",
+            "say": "Sentuh gambar Jarak dua tiang. Kemudian bilang klip pada rajah.",
             "target": "Ukur jarak tiang",
             "options": [
               "Ukur jarak tiang"
@@ -3745,8 +3745,7 @@
               "amount": 6
             }
           ],
-          "unit": "klip",
-          "initialCount": 0
+          "unit": "klip"
         },
         "interaction": "measure-compare",
         "tapOrder": [

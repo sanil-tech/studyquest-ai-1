@@ -75,7 +75,15 @@ test("Isi padu: suku hingga penuh; banding paras hanya pada bekas sama",()=>{
  assert.deepEqual(c.teroka.map(x=>x.visual.rows.find(row=>row.label===x.visual.focus).amount),[0,1,2,4]);
  for(const question of c.core)assert.equal(question.visual.identical,true);
  assert.match(v.teroka[0].say,/satu cawan/);
- const task=v.cuba[0], count=task.tapOrder.filter(x=>x==="Tuang satu cawan").length;
+ const task=v.cuba[0], count=task.tapOrder.filter(x=>x===task.visual.source).length;
+ assert.deepEqual(v.teroka.slice(0,2).map(x=>[x.visual.source,x.visual.placed]),[["Bekas A",1],["Bekas B",1]]);
+ assert.match(v.teroka[1].say,/cawan yang sama.+tanda yang sama/);
+ assert.deepEqual(v.teroka[2].visual.rows.map(x=>x.amount),[4,6]);
+ assert.deepEqual(v.core[2].visual.labels,v.core[2].choices);
+ assert.equal(v.core[3].ask,"Cawan manakah penuh?");
+ assert.equal(v.core[3].visual.rows.find(x=>x.amount===v.core[3].visual.quarters).label,v.core[3].answer);
+ assert.match(c.cuba[0].steps[1].say,/butang Tanda setengah/);
+ assert.match(v.closing.text,/Enam cawan lebih daripada empat cawan/);
  assert.equal(task.visual.total,count);assert.equal(task.tapOrder.at(-1),"Sudah kosong");
 });
 test("Selesaikan: beza dan jumlah dikira dengan unit yang sama",()=>{
@@ -85,6 +93,11 @@ test("Selesaikan: beza dan jumlah dikira dengan unit yang sama",()=>{
  assert.match(q.answer,new RegExp(String(q.visual.remaining)));
  const add=c.core.find(x=>x.visual.mode==="add");
  assert.equal(add.visual.rows.reduce((a,b)=>a+b.amount,0),Number(add.answer.split(" ")[0]));
+ assert.match(add.ask,/sama saiz/);
+ assert.equal(c.cuba[0].steps[1].target,"Lima klip");
+ for(const [label,amount] of [["Tali A","lima klip"],["Beg D","tiga kiub"],["Jag B","empat cawan"]]){
+  assert.match(c.closing.text,new RegExp(label+"[^.]*"+amount));
+ }
 });
 test("Pratonton belum boleh simpan atau terbit ke rekod murid",()=>{
  const read=path=>fs.readFileSync(new URL(path,import.meta.url),"utf8");
