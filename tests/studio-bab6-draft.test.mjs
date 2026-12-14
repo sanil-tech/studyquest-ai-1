@@ -128,10 +128,33 @@ test("Visual tuang ialah opt-in draf sahaja; label keputusan ikut pilihan Cuba",
  assert.deepEqual(liquids.teroka.filter(x=>x.visual.pourDemo).map(x=>[x.visual.pourDemo,x.visual.source,x.visual.placed]),
   [["tall","Bekas A",1],["wide","Bekas B",1]]);
  assert.equal(drafts.filter(m=>m.teroka.some(x=>x.visual.pourDemo)).length,1);
+ const renderer=fs.readFileSync(new URL("../src/components/lesson/SukatanDiagram.jsx",import.meta.url),"utf8");
+ assert.match(renderer,/const receivingJugCapacity=6;/);
+ assert.match(renderer,/const capacity=demonstration&&i===1\?receivingJugCapacity:max/);
+ assert.match(renderer,/const rise=\(r\.amount\/capacity\)\*h;/);
+ assert.deepEqual(liquids.teroka.slice(0,2).map(({visual})=>visual.total),[4,6]);
  assert.equal(liquids.cuba[0].visual.pourDemo,undefined);
  assert.deepEqual(solved.closing.visualChoices.map(x=>x.object),solved.cuba.map(x=>x.answer));
  assert.deepEqual(solved.closing.visualChoices.map(x=>x.measure),solved.cuba.map((p,i)=>{
   const qty=p.visual.rows.find(x=>x.label===solved.closing.visualChoices[i].object).amount;
   return qty+' '+p.visual.unit;
  }));
+});
+
+test("Klip Leda 3.8 yang sepadan tersedia untuk draf Bab 6 sahaja; kelulusan terbit tidak berubah",()=>{
+ const assets=JSON.parse(fs.readFileSync(new URL("../src/data/kssr/bab6Leda38DraftClips.json",import.meta.url)));
+ for(const m of drafts.slice(4)){
+  const original=assets[m.id], accepted=Object.entries(original).filter(([,a])=>a.review==="owner-listening-pass");
+  const j=buildStudioDraftSpec(m,{...t,draftPreviewAssets:original}).story.sukuJourney;
+  assert.equal(j.releaseReady,false);
+  assert(accepted.length>0);
+  for(const [k,a] of accepted){assert.equal(j.clips[k],a.url);assert.equal(j.scripts[k],a.text);}
+  const [k,a]=accepted[0];
+  for(const bad of [{text:"Teks tidak sama"},{voice:"Swara"},{model:"gemini_2_5_flash_tts"},{url:"https://example.org/clip.wav"}]){
+   const jj=buildStudioDraftSpec(m,{...t,draftPreviewAssets:{[k]:{...a,...bad}}}).story.sukuJourney;
+   assert.equal(jj.clips[k],undefined);
+  }
+  assert.deepEqual(buildStudioDraftSpec(m,{...t,clips:{[k]:a}}).story.sukuJourney.clips,{});
+ }
+ assert.deepEqual(buildStudioDraftSpec(drafts[4],{...t,topicNumber:5,draftPreviewAssets:assets["kenali-cecair"]}).story.sukuJourney.clips,{});
 });
