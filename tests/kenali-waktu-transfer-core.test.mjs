@@ -30,3 +30,19 @@ test("Pending narration never plays replaced question or old success feedback",(
  assert.match(figures,/backgroundSize:"200% 300%"/);
  assert.match(figures,/aria-label="Bandingkan gambar A dan B"/);
 });
+
+test("New core audio is one continuous Leda 3.8 master and feedback is separate",async()=>{
+ const {kenaliWaktuAudioGaps,kenaliWaktuTransferTake}=await import("../src/lib/kenaliWaktuTransferAudio.mjs");
+ const media=lesson.story.sukuJourney;
+ assert.deepEqual(kenaliWaktuAudioGaps(lesson.questions,media),[]);
+ for(const [i,q] of lesson.questions.slice(0,5).entries()){
+  const take=media.transferTakes["soalan-"+i];
+  assert.equal(kenaliWaktuTransferTake(q,take),take);
+  assert.notEqual(take.url,take.feedback.url);
+  assert.equal(take.windows.length,q.options.length);
+  assert.equal(kenaliWaktuTransferTake({...q,options:[...q.options].reverse()},take),null);
+  assert.equal(kenaliWaktuTransferTake(q,{...take,feedback:{...take.feedback,input:"Maklum balas soalan lama."}}),null);
+ }
+ const {["soalan-4"]:ignored,...missing}=media.transferTakes;
+ assert.deepEqual(kenaliWaktuAudioGaps(lesson.questions,{...media,transferTakes:missing}),["soalan-4-rakaman-induk"]);
+});
