@@ -1,0 +1,652 @@
+{
+  "opening": {
+    "prefix": "opening",
+    "parts": [
+      {
+        "slot": "opening",
+        "text": "Hai, apa khabar? Dah sedia untuk mulakan pengembaraan hari ini? Aina dan Adam hendak menjemput kawan ke pesta benih. Tiga kad jemputan masih kosong. Mari baca jam dan jalur hari atau bulan. Kemudian bantu siapkan kad jemputan."
+      }
+    ],
+    "input": "Hai, apa khabar? Dah sedia untuk mulakan pengembaraan hari ini? Aina dan Adam hendak menjemput kawan ke pesta benih. Tiga kad jemputan masih kosong. Mari baca jam dan jalur hari atau bulan. Kemudian bantu siapkan kad jemputan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7acbcad2938f0b1113dddd93dd1aee13_speech_3d69bd6d.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "closing": {
+    "prefix": "closing",
+    "parts": [
+      {
+        "slot": "closing",
+        "text": "Syabas! Kad jemputan sudah siap. Kamu sudah boleh membaca petunjuk masa dan waktu. Terima kasih!"
+      }
+    ],
+    "input": "Syabas! Kad jemputan sudah siap. Kamu sudah boleh membaca petunjuk masa dan waktu. Terima kasih!",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8f35694d13a74a0111f46151373f998a_speech_366e7eb4.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "teroka-0-0": {
+    "prefix": "teroka-0-0",
+    "parts": [
+      {
+        "slot": "teroka-0-0",
+        "text": "Aina menyiram bunga. Apakah waktu pada jam? Tekan Lihat langkah seterusnya."
+      }
+    ],
+    "input": "Aina menyiram bunga. Apakah waktu pada jam? Tekan Lihat langkah seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/61c5f73a1cf83be4e26ae428cf0aea52_speech_b4eabd1b.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "teroka-0-1": {
+    "prefix": "teroka-0-1",
+    "parts": [
+      {
+        "slot": "teroka-0-1",
+        "text": "Jarum panjang di nombor tiga. Itu suku. Tekan Lihat langkah seterusnya."
+      }
+    ],
+    "input": "Jarum panjang di nombor tiga. Itu suku. Tekan Lihat langkah seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/13bea992c3ead1fbd5b4a35ec3793dc5_speech_c075886b.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "teroka-0-2": {
+    "prefix": "teroka-0-2",
+    "parts": [
+      {
+        "slot": "teroka-0-2",
+        "text": "Jarum pendek sudah melepasi lapan. Sebut pukul lapan suku. Tekan Contoh seterusnya."
+      }
+    ],
+    "input": "Jarum pendek sudah melepasi lapan. Sebut pukul lapan suku. Tekan Contoh seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0dd54c6b524eb8a5ed1ce35ffcc92b50_speech_ce132c13.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "teroka-1-0": {
+    "prefix": "teroka-1-0",
+    "parts": [
+      {
+        "slot": "teroka-1-0",
+        "text": "Adam membaca buku. Di luar gelap dan ada bulan. Waktu itu malam. Tekan Lihat langkah seterusnya."
+      }
+    ],
+    "input": "Adam membaca buku. Di luar gelap dan ada bulan. Waktu itu malam. Tekan Lihat langkah seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b1625deea5533abb57517671991f1391_speech_1b049e67.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "teroka-1-1": {
+    "prefix": "teroka-1-1",
+    "parts": [
+      {
+        "slot": "teroka-1-1",
+        "text": "Jam menunjukkan pukul lapan setengah. Adam membaca pada pukul lapan setengah malam. Tekan Contoh seterusnya."
+      }
+    ],
+    "input": "Jam menunjukkan pukul lapan setengah. Adam membaca pada pukul lapan setengah malam. Tekan Contoh seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/cb9082508b77caea5e1ac4a753d97d9a_speech_ff5bba4c.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "teroka-2-0": {
+    "prefix": "teroka-2-0",
+    "parts": [
+      {
+        "slot": "teroka-2-0",
+        "text": "Hari ini Khamis. Lusa, Aina menanam benih. Hari apakah itu? Tekan Lihat langkah seterusnya."
+      }
+    ],
+    "input": "Hari ini Khamis. Lusa, Aina menanam benih. Hari apakah itu? Tekan Lihat langkah seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/28b041fb3d5498d02a3dfc2625773742_speech_fabe89c1.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "teroka-2-1": {
+    "prefix": "teroka-2-1",
+    "parts": [
+      {
+        "slot": "teroka-2-1",
+        "text": "Mula pada Khamis. Gerak satu petak ke Jumaat. Itu esok. Tekan Lihat langkah seterusnya."
+      }
+    ],
+    "input": "Mula pada Khamis. Gerak satu petak ke Jumaat. Itu esok. Tekan Lihat langkah seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3f17ad44bd7d70f11c15f086e0e476e1_speech_20fd9600.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "teroka-2-2": {
+    "prefix": "teroka-2-2",
+    "parts": [
+      {
+        "slot": "teroka-2-2",
+        "text": "Gerak satu petak lagi ke Sabtu. Lusa ialah Sabtu. Tekan Contoh seterusnya."
+      }
+    ],
+    "input": "Gerak satu petak lagi ke Sabtu. Lusa ialah Sabtu. Tekan Contoh seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/16aee7ca86edfd96da2cd479344b7a19_speech_a0266fd2.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "teroka-3-0": {
+    "prefix": "teroka-3-0",
+    "parts": [
+      {
+        "slot": "teroka-3-0",
+        "text": "Hari Sukan diadakan selepas bulan Jun. Lihat jalur bulan. Tekan Lihat langkah seterusnya."
+      }
+    ],
+    "input": "Hari Sukan diadakan selepas bulan Jun. Lihat jalur bulan. Tekan Lihat langkah seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fa27217fb2447980f7d33f0f02b32839_speech_0de31dd5.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "teroka-3-1": {
+    "prefix": "teroka-3-1",
+    "parts": [
+      {
+        "slot": "teroka-3-1",
+        "text": "Selepas Jun ialah Julai. Hari Sukan diadakan pada bulan Julai. Tekan Lihat langkah seterusnya."
+      }
+    ],
+    "input": "Selepas Jun ialah Julai. Hari Sukan diadakan pada bulan Julai. Tekan Lihat langkah seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d46640c0032ce9eab752b32652a2a719_speech_db2c0eda.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "teroka-3-2": {
+    "prefix": "teroka-3-2",
+    "parts": [
+      {
+        "slot": "teroka-3-2",
+        "text": "Pondok dibuka dari Selasa hingga Khamis. Senaraikan Selasa, Rabu dan Khamis. Tekan Lihat langkah seterusnya."
+      }
+    ],
+    "input": "Pondok dibuka dari Selasa hingga Khamis. Senaraikan Selasa, Rabu dan Khamis. Tekan Lihat langkah seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0e70e4993e666cb63ae22e7ce0b6c9a4_speech_6fafe688.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "teroka-3-3": {
+    "prefix": "teroka-3-3",
+    "parts": [
+      {
+        "slot": "teroka-3-3",
+        "text": "Pada baris Mula, tertulis pukul sembilan pagi. Itulah waktu pondok dibuka. Tekan Pergi ke Cuba."
+      }
+    ],
+    "input": "Pada baris Mula, tertulis pukul sembilan pagi. Itulah waktu pondok dibuka. Tekan Pergi ke Cuba.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ca758b130450649766947bc99dd521e5_speech_5152fd64.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "cuba-betul-0": {
+    "prefix": "cuba-betul-0",
+    "parts": [
+      {
+        "slot": "cuba-betul-0",
+        "text": "Bagus! Jam menunjukkan pukul tujuh suku. Gambar menunjukkan pagi. Tekan Cuba seterusnya."
+      }
+    ],
+    "input": "Bagus! Jam menunjukkan pukul tujuh suku. Gambar menunjukkan pagi. Tekan Cuba seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d322f84d6aaee78c87461f13ba19a456_speech_c1b965c3.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "cuba-cuba-0": {
+    "prefix": "cuba-cuba-0",
+    "parts": [
+      {
+        "slot": "cuba-cuba-0",
+        "text": "Cuba lagi. Lihat jarum panjang dahulu, kemudian jarum pendek."
+      }
+    ],
+    "input": "Cuba lagi. Lihat jarum panjang dahulu, kemudian jarum pendek.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2e403a6611c8888726cac80da2eb7195_speech_59cd0899.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "cuba-betul-1": {
+    "prefix": "cuba-betul-1",
+    "parts": [
+      {
+        "slot": "cuba-betul-1",
+        "text": "Bagus! Jam menunjukkan pukul sembilan setengah dan gambar menunjukkan malam. Tekan Cuba seterusnya."
+      }
+    ],
+    "input": "Bagus! Jam menunjukkan pukul sembilan setengah dan gambar menunjukkan malam. Tekan Cuba seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f20c96a0bf6cb60fab95ef34fc17adb2_speech_4f824b61.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "cuba-cuba-1": {
+    "prefix": "cuba-cuba-1",
+    "parts": [
+      {
+        "slot": "cuba-cuba-1",
+        "text": "Cuba lagi. Lihat jam. Kemudian lihat bulan di luar tingkap."
+      }
+    ],
+    "input": "Cuba lagi. Lihat jam. Kemudian lihat bulan di luar tingkap.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e1deb5c15c06c8c84c0ba30ae79cf2b7_speech_94634ef3.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "cuba-betul-2": {
+    "prefix": "cuba-betul-2",
+    "parts": [
+      {
+        "slot": "cuba-betul-2",
+        "text": "Bagus! Lusa ialah Ahad. Selepas Jumaat ialah Sabtu, kemudian Ahad. Tekan Cuba seterusnya."
+      }
+    ],
+    "input": "Bagus! Lusa ialah Ahad. Selepas Jumaat ialah Sabtu, kemudian Ahad. Tekan Cuba seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/794373ebea287d5c1f389dae86ee7296_speech_7e25eb6c.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "cuba-cuba-2": {
+    "prefix": "cuba-cuba-2",
+    "parts": [
+      {
+        "slot": "cuba-cuba-2",
+        "text": "Cuba lagi. Gerak dua petak dari Jumaat."
+      }
+    ],
+    "input": "Cuba lagi. Gerak dua petak dari Jumaat.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/afe42667101c4c04596443cc3136f428_speech_d2eca151.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "cuba-betul-3": {
+    "prefix": "cuba-betul-3",
+    "parts": [
+      {
+        "slot": "cuba-betul-3",
+        "text": "Bagus! Selepas Mac ialah April. Tekan Pergi ke Ingat."
+      }
+    ],
+    "input": "Bagus! Selepas Mac ialah April. Tekan Pergi ke Ingat.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e393457b0bc0706934226fd44df7c6a1_speech_ee3b80ec.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "cuba-cuba-3": {
+    "prefix": "cuba-cuba-3",
+    "parts": [
+      {
+        "slot": "cuba-cuba-3",
+        "text": "Cuba lagi. Ikut jalur sebulan ke hadapan."
+      }
+    ],
+    "input": "Cuba lagi. Ikut jalur sebulan ke hadapan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3bafbc264a2df19d9421a2adcdb7524a_speech_d3fc0b86.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "ingat-teka-0": {
+    "prefix": "ingat-teka-0",
+    "parts": [
+      {
+        "slot": "ingat-teka-0",
+        "text": "Sebut waktu pada jam. Sentuh kad untuk semak."
+      }
+    ],
+    "input": "Sebut waktu pada jam. Sentuh kad untuk semak.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d76423316c3d8c18367addfb70f341fa_speech_86e81029.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "ingat-0": {
+    "prefix": "ingat-0",
+    "parts": [
+      {
+        "slot": "ingat-0",
+        "text": "Jarum panjang di tiga. Jarum pendek baru melepasi empat. Tekan Kad seterusnya."
+      }
+    ],
+    "input": "Jarum panjang di tiga. Jarum pendek baru melepasi empat. Tekan Kad seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/99ecf48b8fef926a1231d911ad87d5f9_speech_5b592f4b.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "ingat-1": {
+    "prefix": "ingat-1",
+    "parts": [
+      {
+        "slot": "ingat-1",
+        "text": "Jarum panjang di enam. Jarum pendek di tengah antara lapan dengan sembilan. Gambar menunjukkan malam. Tekan Kad seterusnya."
+      }
+    ],
+    "input": "Jarum panjang di enam. Jarum pendek di tengah antara lapan dengan sembilan. Gambar menunjukkan malam. Tekan Kad seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/176795032a8032a15b5b54feda9cc309_speech_c04d1052.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "ingat-teka-1": {
+    "prefix": "ingat-teka-1",
+    "parts": [
+      {
+        "slot": "ingat-teka-1",
+        "text": "Sebut waktu. Lihat jam dan suasana. Sentuh kad untuk semak."
+      }
+    ],
+    "input": "Sebut waktu. Lihat jam dan suasana. Sentuh kad untuk semak.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3ae64185a9360e81b25284bcf4ef38cf_speech_c52e5ce5.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "ingat-teka-2": {
+    "prefix": "ingat-teka-2",
+    "parts": [
+      {
+        "slot": "ingat-teka-2",
+        "text": "Hari ini Sabtu. Lusa hari apa? Sentuh kad untuk semak."
+      }
+    ],
+    "input": "Hari ini Sabtu. Lusa hari apa? Sentuh kad untuk semak.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e1095a66c2e52e33531beba039636941_speech_04913909.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "ingat-2": {
+    "prefix": "ingat-2",
+    "parts": [
+      {
+        "slot": "ingat-2",
+        "text": "Lusa dua hari selepas hari ini. Tekan Kad seterusnya."
+      }
+    ],
+    "input": "Lusa dua hari selepas hari ini. Tekan Kad seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/98cedb90e09febb583edbba3436f9018_speech_20190aba.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "ingat-3": {
+    "prefix": "ingat-3",
+    "parts": [
+      {
+        "slot": "ingat-3",
+        "text": "Gerak sebulan ke hadapan dari Jun. Tekan Pergi ke Pengukuhan."
+      }
+    ],
+    "input": "Gerak sebulan ke hadapan dari Jun. Tekan Pergi ke Pengukuhan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/13ce0b9f13e266b695cfa8b35b9fa6b8_speech_710721f9.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "ingat-teka-3": {
+    "prefix": "ingat-teka-3",
+    "parts": [
+      {
+        "slot": "ingat-teka-3",
+        "text": "Bulan apa selepas Jun? Sentuh kad untuk semak."
+      }
+    ],
+    "input": "Bulan apa selepas Jun? Sentuh kad untuk semak.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d4be3a9ea2b77a4459f210c71ba634d9_speech_2c4a760b.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "betul-0": {
+    "prefix": "betul-0",
+    "parts": [
+      {
+        "slot": "betul-0",
+        "text": "Betul! Jarum panjang di tiga dan jarum pendek baru melepasi sepuluh. Tekan Soalan seterusnya."
+      }
+    ],
+    "input": "Betul! Jarum panjang di tiga dan jarum pendek baru melepasi sepuluh. Tekan Soalan seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/39e8d15b648ef0f00dd0e32058290250_speech_b4e7607f.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "cuba-soalan-0": {
+    "prefix": "cuba-soalan-0",
+    "parts": [
+      {
+        "slot": "cuba-soalan-0",
+        "text": "Cuba lagi. Lihat kedua-dua jarum jam."
+      }
+    ],
+    "input": "Cuba lagi. Lihat kedua-dua jarum jam.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/99e0b082d5950ab7f02cf360420caabc_speech_7801c96c.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "cuba-soalan-1": {
+    "prefix": "cuba-soalan-1",
+    "parts": [
+      {
+        "slot": "cuba-soalan-1",
+        "text": "Cuba lagi. Lihat jam, kemudian lihat suasana di luar."
+      }
+    ],
+    "input": "Cuba lagi. Lihat jam, kemudian lihat suasana di luar.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/44571adc15cbd210acedd8023d587beb_speech_52c89540.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "betul-1": {
+    "prefix": "betul-1",
+    "parts": [
+      {
+        "slot": "betul-1",
+        "text": "Betul! Jam menunjukkan pukul lapan setengah. Di luar sudah malam. Tekan Soalan seterusnya."
+      }
+    ],
+    "input": "Betul! Jam menunjukkan pukul lapan setengah. Di luar sudah malam. Tekan Soalan seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c43ad9cf37d1ea72c7e8f9f7e28a746f_speech_d383252f.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "betul-2": {
+    "prefix": "betul-2",
+    "parts": [
+      {
+        "slot": "betul-2",
+        "text": "Betul! Esok Rabu. Lusa Khamis. Tekan Soalan seterusnya."
+      }
+    ],
+    "input": "Betul! Esok Rabu. Lusa Khamis. Tekan Soalan seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4982ab4ccd060e76b47151ec26264d4a_speech_890e455b.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "cuba-soalan-2": {
+    "prefix": "cuba-soalan-2",
+    "parts": [
+      {
+        "slot": "cuba-soalan-2",
+        "text": "Cuba lagi. Gerak dua petak dari Selasa."
+      }
+    ],
+    "input": "Cuba lagi. Gerak dua petak dari Selasa.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/510ee30c885112802ccd7f358edde60a_speech_ac49ac37.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "betul-3": {
+    "prefix": "betul-3",
+    "parts": [
+      {
+        "slot": "betul-3",
+        "text": "Betul! Satu bulan selepas September ialah Oktober. Tekan Soalan seterusnya."
+      }
+    ],
+    "input": "Betul! Satu bulan selepas September ialah Oktober. Tekan Soalan seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/17af72ffa2b476814eda07c71c48671c_speech_4deba496.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "cuba-soalan-3": {
+    "prefix": "cuba-soalan-3",
+    "parts": [
+      {
+        "slot": "cuba-soalan-3",
+        "text": "Cuba lagi. Gerak satu petak dari September."
+      }
+    ],
+    "input": "Cuba lagi. Gerak satu petak dari September.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/796bf5a31758ffcc5d157a4b02aea771_speech_6e02bd6a.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "betul-4": {
+    "prefix": "betul-4",
+    "parts": [
+      {
+        "slot": "betul-4",
+        "text": "Betul! Baris Mula menunjukkan pukul sembilan pagi. Tekan Selesai."
+      }
+    ],
+    "input": "Betul! Baris Mula menunjukkan pukul sembilan pagi. Tekan Selesai.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d4ff1eb6a9dec14daf8c1bd07f443ace_speech_ea554b0c.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "cuba-soalan-4": {
+    "prefix": "cuba-soalan-4",
+    "parts": [
+      {
+        "slot": "cuba-soalan-4",
+        "text": "Cuba lagi. Cari baris Mula."
+      }
+    ],
+    "input": "Cuba lagi. Cari baris Mula.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2615cdd4018bdce160ea2aff04b4b400_speech_7d31a03b.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "betul-5": {
+    "prefix": "betul-5",
+    "parts": [
+      {
+        "slot": "betul-5",
+        "text": "Betul! Jarum panjang di enam. Jarum pendek di antara tujuh dengan lapan. Tekan Soalan seterusnya."
+      }
+    ],
+    "input": "Betul! Jarum panjang di enam. Jarum pendek di antara tujuh dengan lapan. Tekan Soalan seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fe856470cb6f62d860ea99567b6624b2_speech_dcfd0ef7.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "cuba-soalan-5": {
+    "prefix": "cuba-soalan-5",
+    "parts": [
+      {
+        "slot": "cuba-soalan-5",
+        "text": "Cuba lagi. Lihat jarum panjang, kemudian jarum pendek."
+      }
+    ],
+    "input": "Cuba lagi. Lihat jarum panjang, kemudian jarum pendek.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8c8a19f397bebf9a4e5a8be963d0113b_speech_0efe58cd.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "betul-6": {
+    "prefix": "betul-6",
+    "parts": [
+      {
+        "slot": "betul-6",
+        "text": "Betul! Dari Selasa hingga Khamis termasuk Rabu. Tekan Soalan seterusnya."
+      }
+    ],
+    "input": "Betul! Dari Selasa hingga Khamis termasuk Rabu. Tekan Soalan seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fac6600e8de4cae6b14b770f2c4fe212_speech_bc8d1c92.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "cuba-soalan-6": {
+    "prefix": "cuba-soalan-6",
+    "parts": [
+      {
+        "slot": "cuba-soalan-6",
+        "text": "Cuba lagi. Sebut setiap hari dari mula hingga akhir."
+      }
+    ],
+    "input": "Cuba lagi. Sebut setiap hari dari mula hingga akhir.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3ad385c868281a3086ad7e494def6521_speech_c48fc0ab.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "betul-7": {
+    "prefix": "betul-7",
+    "parts": [
+      {
+        "slot": "betul-7",
+        "text": "Betul! Esok ialah satu hari selepas Jumaat. Tekan Soalan seterusnya."
+      }
+    ],
+    "input": "Betul! Esok ialah satu hari selepas Jumaat. Tekan Soalan seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/72835de45d892eb1642b1446d96056e4_speech_329367e5.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "cuba-soalan-7": {
+    "prefix": "cuba-soalan-7",
+    "parts": [
+      {
+        "slot": "cuba-soalan-7",
+        "text": "Cuba lagi. Gerak satu petak dari Jumaat."
+      }
+    ],
+    "input": "Cuba lagi. Gerak satu petak dari Jumaat.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1ee18d4fd02a2e79cb3283ba98d562b6_speech_7ad7c8b6.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "cuba-soalan-8": {
+    "prefix": "cuba-soalan-8",
+    "parts": [
+      {
+        "slot": "cuba-soalan-8",
+        "text": "Cuba lagi. Ingat bulan sebelum Januari dalam tahun baharu."
+      }
+    ],
+    "input": "Cuba lagi. Ingat bulan sebelum Januari dalam tahun baharu.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0ff54d7ac248e775abba2b6745f1ded7_speech_073d371c.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "betul-9": {
+    "prefix": "betul-9",
+    "parts": [
+      {
+        "slot": "betul-9",
+        "text": "Betul! Baris Tutup menunjukkan pukul lima petang. Tekan Selesai Bonus."
+      }
+    ],
+    "input": "Betul! Baris Tutup menunjukkan pukul lima petang. Tekan Selesai Bonus.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d67cb1d5809d9e92c3d9324aa509b536_speech_66d0aa1d.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "cuba-soalan-9": {
+    "prefix": "cuba-soalan-9",
+    "parts": [
+      {
+        "slot": "cuba-soalan-9",
+        "text": "Cuba lagi. Cari baris Tutup."
+      }
+    ],
+    "input": "Cuba lagi. Cari baris Tutup.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/de412e384117c116026f6fdb73ef653c_speech_4a5dd35d.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  },
+  "betul-8": {
+    "prefix": "betul-8",
+    "parts": [
+      {
+        "slot": "betul-8",
+        "text": "Betul! Disember ialah bulan terakhir dalam setahun. Tekan Soalan seterusnya."
+      }
+    ],
+    "input": "Betul! Disember ialah bulan terakhir dalam setahun. Tekan Soalan seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6a85cae5d8b1864f1251e56e4254aebb_speech_0b661758.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda"
+  }
+}

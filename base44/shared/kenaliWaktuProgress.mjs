@@ -1,4 +1,5 @@
 import {finishValidatedSubtopic,finishValidatedSubtopicBonus,withSubtopicPupilLock} from "./subtopicCompletionReward.mjs";
+import {CALENDAR_COMPLETION,SOLVE_TIME_COMPLETION,bab5ReleaseForScope,approvedBab5Media,approvedBab5Questions} from "./bab5Release.mjs";
 export const KENALI_WAKTU_COMPLETION="kenali-waktu-verified-v1";
 export const KENALI_JAM_COMPLETION="kenali-jam-verified-v1";
 export const SEBUT_WAKTU_COMPLETION="sebut-tulis-waktu-verified-v1";
@@ -7,6 +8,8 @@ const SCOPE=Object.freeze({
  [KENALI_WAKTU_COMPLETION]:Object.freeze({sp:"5.1.1",title:"Kenali Waktu"}),
  [KENALI_JAM_COMPLETION]:Object.freeze({sp:"5.2.2",title:"Kenali Jam dan Masa"}),
  [SEBUT_WAKTU_COMPLETION]:Object.freeze({sp:"5.2.3",title:"Sebut dan Tulis Waktu"}),
+ [CALENDAR_COMPLETION]:bab5ReleaseForScope(CALENDAR_COMPLETION),
+ [SOLVE_TIME_COMPLETION]:bab5ReleaseForScope(SOLVE_TIME_COMPLETION),
 });
 const normalize=value=>String(value??"").trim().toLowerCase();
 const failure=(status,error)=>({status,body:{success:false,error}});
@@ -29,6 +32,8 @@ export function kenaliJamProgressOperation(db,studentId,input){
 export function sebutWaktuProgressOperation(db,studentId,input){
  return verifiedTimeProgressOperation(db,studentId,input,SEBUT_WAKTU_COMPLETION);
 }
+export const calendarProgressOperation=(db,studentId,input)=>verifiedTimeProgressOperation(db,studentId,input,CALENDAR_COMPLETION);
+export const solveTimeProgressOperation=(db,studentId,input)=>verifiedTimeProgressOperation(db,studentId,input,SOLVE_TIME_COMPLETION);
 async function verifiedTimeProgressOperation(db,studentId,input,scope){
  const {sp:SP,title:TITLE}=SCOPE[scope];
  const {mode,lesson_version_id:versionId,answers}=input;
@@ -50,6 +55,13 @@ async function verifiedTimeProgressOperation(db,studentId,input,scope){
     blocks.filter(b=>b.block_type==="KNOWLEDGE_CHECK").length!==1||
     blocks.find(b=>b.block_type==="STORY_HOOK")?.payload?.suku_journey?.completionMode!==scope)
    return failure(404,"Versi misi ini tidak tersedia.");
+ const profile=bab5ReleaseForScope(scope);
+ const questions=blocks.find(b=>b.block_type==="KNOWLEDGE_CHECK")?.payload?.questions;
+ if(profile&&(lesson.subject_name!=="Matematik"||blocks.length!==8||
+    blocks.some(b=>b.lesson_version_id!==versionId||b.status!=="published")||
+    !await approvedBab5Questions(profile,questions)||
+    !await approvedBab5Media(profile,blocks.find(b=>b.block_type==="STORY_HOOK")?.payload?.suku_journey)))
+  return failure(404,"Versi misi ini tidak tersedia.");
  const lessonId=lesson.id;
  const load=()=>db.LessonProgress.filter({student_id:studentId,lesson_id:lessonId},undefined,2);
  const validRows=rows=>Array.isArray(rows)&&rows.length<=1&&rows.every(row=>row.id&&row.student_id===studentId&&row.lesson_id===lessonId);
@@ -59,7 +71,7 @@ async function verifiedTimeProgressOperation(db,studentId,input,scope){
   const current=rows[0]?.completion_status;
   return success({lesson_status:["completed","in_progress"].includes(current)?current:"not_started"});
  }
- if(!validKenaliWaktuAnswers(blocks.find(b=>b.block_type==="KNOWLEDGE_CHECK")?.payload?.questions,mode,answers))
+ if(!validKenaliWaktuAnswers(questions,mode,answers))
    return failure(422,"Jawab kelima-lima soalan dengan betul dahulu.");
 
  if(mode==="bonus"){

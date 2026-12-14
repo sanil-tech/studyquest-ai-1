@@ -34,6 +34,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import BlockRenderer, { bersihkanTeksUntukSuara } from "@/components/lesson/BlockRenderer";
 import LessonShellRenderer from "@/components/lesson/LessonShellRenderer";
 import TulisTwentyJourney from "@/components/lesson/TulisTwentyJourney";
+import {bab5ReleaseForKind} from "../../base44/shared/bab5Release.mjs";
 import { TULIS_LIVE_NAME, TULIS_LIVE_TOPIC, readTulisRows } from "../../base44/shared/tulisTwentyRelease.mjs";
 import KenaliTwentyJourney from "@/components/lesson/KenaliTwentyJourney";
 import { TWENTY_NAME, twentyPublishedView } from "../../base44/shared/kenaliTwentyLearning.mjs";
@@ -351,8 +352,8 @@ function LessonPageContent() {
   };
   const studioRewardActions = (candidate) => {
     const media=studioMedia(candidate);
-    if(media?.format!==STUDIO_VERIFIED_FORMAT)return rewardActions(media?.kind==="sebut-dan-tulis-waktu"?
-      "completeSebutWaktuPractice":media?.kind==="kenali-jam-dan-masa"?"completeKenaliJamPractice":"completeKenaliWaktuPractice",candidate.lesson_version_id);
+    if(media?.format!==STUDIO_VERIFIED_FORMAT)return rewardActions(bab5ReleaseForKind(media?.kind)?.endpoint ?? (media?.kind==="sebut-dan-tulis-waktu"?
+      "completeSebutWaktuPractice":media?.kind==="kenali-jam-dan-masa"?"completeKenaliJamPractice":"completeKenaliWaktuPractice"),candidate.lesson_version_id);
     if(isPreviewMode)return {};
     const submit=async(mode,data)=>{
       const child_session_token=getChildSessionToken();

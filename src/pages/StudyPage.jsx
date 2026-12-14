@@ -1,4 +1,5 @@
 import {PECAHAN_TOPIC} from "../../base44/shared/pecahanProgress.mjs";
+import {bab5ReleaseForStop} from "../../base44/shared/bab5Release.mjs";
 import {ADD_SUB_TOPIC,addSubLiveCatalog} from "../../base44/shared/reviewedAddSubRelease.mjs";
 import React, { useState, useEffect, useMemo, useRef } from "react";
 import { base44 } from "@/api/base44Client";
@@ -273,8 +274,8 @@ export default function StudyPage() {
     };
     void go();return ()=>{active=false;};
   },[childToken,studentId,addSubVersions]);
-  const timeVersions=useMemo(()=>timeIslandCatalog(publishedLessonsByTopic[TIME_ISLAND_TOPIC]).filter(({stop})=>stop<=3)
-    .map(({lesson,stop})=>[lesson.published_version_id,stop===1?"completeKenaliWaktuPractice":stop===2?"completeKenaliJamPractice":"completeSebutWaktuPractice"]),[publishedLessonsByTopic]);
+  const timeVersions=useMemo(()=>timeIslandCatalog(publishedLessonsByTopic[TIME_ISLAND_TOPIC])
+    .map(({lesson,stop})=>[lesson.published_version_id,bab5ReleaseForStop(stop)?.endpoint ?? (stop===1?"completeKenaliWaktuPractice":stop===2?"completeKenaliJamPractice":"completeSebutWaktuPractice")]),[publishedLessonsByTopic]);
   const [timeStatus,setTimeStatus]=useState(null);
   useEffect(()=>{
     if(!childToken||!timeVersions.length)return;

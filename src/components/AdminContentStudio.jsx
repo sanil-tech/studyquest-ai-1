@@ -1,6 +1,7 @@
 import {kenaliWaktuAudioGaps} from "@/lib/kenaliWaktuTransferAudio.mjs";
 import {JAM_AUDIO_SCRIPTS,JAM_MISSION} from "@/data/kssr/kenaliJamDraft.mjs";
 import {READ_TIME,READ_SCRIPTS} from "@/data/kssr/sebutTulisWaktuDraft.mjs";
+import {bab5ReleaseForKind,approvedBab5Media,approvedBab5Questions} from "../../base44/shared/bab5Release.mjs";
 import {publicMissionAudioUrl} from "../../base44/shared/numberMissionSuccess.mjs";
 import {KENALI_JAM_COMPLETION,SEBUT_WAKTU_COMPLETION} from "../../base44/shared/kenaliWaktuProgress.mjs";
 import {KW_REQUIRED_CLIPS} from "@/lib/kenaliWaktuAudit.mjs";
@@ -907,19 +908,24 @@ export default function AdminContentStudio() {
       const targetTp = meta.tp_level || meta.target_tp || "TP3";
 
       const sukuStudio = activeLesson.blocks?.find(b => b.block_type === "STORY_HOOK")?.content?.suku_journey;
+      if(sukuStudio?.releaseState==="review-only") throw new Error("Draf Bab 5: sahkan klip Suku dan laluan ganjaran sebelum terbit.");
       const isJamStudio=sukuStudio?.kind===JAM_MISSION;
       const isReadStudio=sukuStudio?.kind===READ_TIME;
+      const bab5Profile=bab5ReleaseForKind(sukuStudio?.kind);
       const useSukuStudio = sukuStudio?.format === "studio-suku-v1" &&
         yearLevel === "Tahun 1" && subjectName === "Matematik" && topicName === "Masa dan Waktu" &&
-        (isReadStudio ? subtopicName==="Sebut dan Tulis Waktu"&&spCode==="5.2.3"&&sukuStudio.completionMode===SEBUT_WAKTU_COMPLETION : isJamStudio ? subtopicName==="Kenali Jam dan Masa"&&spCode==="5.2.2"&&sukuStudio.completionMode===KENALI_JAM_COMPLETION:
+        (bab5Profile ? subtopicName===bab5Profile.title&&spCode===bab5Profile.sp&&sukuStudio.completionMode===bab5Profile.scope : isReadStudio ? subtopicName==="Sebut dan Tulis Waktu"&&spCode==="5.2.3"&&sukuStudio.completionMode===SEBUT_WAKTU_COMPLETION : isJamStudio ? subtopicName==="Kenali Jam dan Masa"&&spCode==="5.2.2"&&sukuStudio.completionMode===KENALI_JAM_COMPLETION:
           subtopicName === "Kenali Waktu" && spCode === "5.1.1");
       if (isJamStudio&&!useSukuStudio) throw new Error("Semak semula profil penerbitan Kenali Jam dan Masa.");
       if (isReadStudio&&!useSukuStudio) throw new Error("Semak profil penerbitan Sebut dan Tulis Waktu.");
-      const slots=isReadStudio?Object.keys(READ_SCRIPTS):isJamStudio?Object.keys(JAM_AUDIO_SCRIPTS):KW_REQUIRED_CLIPS;
+      if(bab5Profile&&(!useSukuStudio||!await approvedBab5Media(bab5Profile,sukuStudio)||
+        !await approvedBab5Questions(bab5Profile,activeLesson.blocks.find(b=>b.block_type==="KNOWLEDGE_CHECK")?.content?.questions)))
+        throw new Error("Semak skrip, audio Suku dan bank soalan untuk misi Bab 5 ini.");
+      const slots=bab5Profile?Object.keys(sukuStudio.scripts):isReadStudio?Object.keys(READ_SCRIPTS):isJamStudio?Object.keys(JAM_AUDIO_SCRIPTS):KW_REQUIRED_CLIPS;
       if (useSukuStudio) {
         const audio = sukuStudio.clips || {};
         const assessment = activeLesson.blocks?.find(b=>b.block_type==="KNOWLEDGE_CHECK")?.content?.questions;
-        const incomplete = !isReadStudio&&!isJamStudio
+        const incomplete = bab5Profile ? !slots.every(k=>publicMissionAudioUrl(audio[k],"6a3f271e41dc4ee0d0d5abdf")) : !isReadStudio&&!isJamStudio
           ? kenaliWaktuAudioGaps(assessment,sukuStudio).length>0
           : !slots.every(k => isReadStudio?publicMissionAudioUrl(audio[k],"6a3f271e41dc4ee0d0d5abdf"):typeof audio[k] === "string" && audio[k].startsWith("https://media.base44.com/files/public/"));
         if (incomplete) {
@@ -1016,6 +1022,7 @@ export default function AdminContentStudio() {
             JSON.stringify(q.options)!==JSON.stringify(storedQuestions[i]?.options)));
         if (transferMismatch || rows.length !== 8 || bank.length !== 10 || questions.length !== 10 ||
           storedStudio?.completionMode !== sukuStudio.completionMode ||
+          (bab5Profile&&(!await approvedBab5Media(bab5Profile,storedStudio)||!await approvedBab5Questions(bab5Profile,rows.find(b=>b.block_type==="KNOWLEDGE_CHECK")?.payload?.questions))) ||
           !Object.entries(sukuStudio.clips).every(([k,url]) => storedAudio[k] === url) ||
           !questions.every(q => bank.some(row => row.question === q.stem &&
             row.correct_answer === String.fromCharCode(65 + q.correct_index) &&

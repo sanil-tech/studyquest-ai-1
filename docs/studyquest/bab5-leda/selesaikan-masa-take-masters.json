@@ -1,0 +1,758 @@
+{
+  "soalan-1": {
+    "prefix": "soalan-1",
+    "parts": [
+      {
+        "slot": "soalan-1-stem",
+        "text": "Bilakah Adam membaca buku? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-1-pilihan-0",
+        "text": "pukul lapan setengah pagi."
+      },
+      {
+        "slot": "soalan-1-pilihan-1",
+        "text": "pukul lapan setengah malam."
+      },
+      {
+        "slot": "soalan-1-pilihan-2",
+        "text": "pukul sembilan setengah malam."
+      }
+    ],
+    "input": "Bilakah Adam membaca buku? Sentuh satu jawapan.\n\npukul lapan setengah pagi.\n\npukul lapan setengah malam.\n\npukul sembilan setengah malam.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7fc61ba7d8c753f130da2e66693bf19f_speech_62ce3ce4.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "6f4a830e438d9d714295b0c35664dd2c6ccfc129854c9d9749fd76a4a21d9dee",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b093630018fb73f9db6e5f7851750cd7_studyquest-selesaikan-masa-take-soalan-1-part-0.wav",
+          "start": 0,
+          "end": 4.29,
+          "pcm_sha256": "58ec20d4c509bbd3a23eb69a5babfa49b2a1bc7dfa1f659a490e699bc770eff9"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/56ba050dafc3a8e60bb622171e6f5066_studyquest-selesaikan-masa-take-soalan-1-part-1.wav",
+          "start": 4.29,
+          "end": 6.67,
+          "pcm_sha256": "c992284dfbcad09a8c27b2a8b62940a56aefb8c7b19622606f88f97625ce0d61"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/129945d78c51b5b66dbcc35e3855db51_studyquest-selesaikan-masa-take-soalan-1-part-2.wav",
+          "start": 6.67,
+          "end": 8.99,
+          "pcm_sha256": "56498d83a7981e2313f889f944b4972ea2f23355334d56e3685183bdb101d969"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/045a5badde7616f27cbaad6fb92209ec_studyquest-selesaikan-masa-take-soalan-1-part-3.wav",
+          "start": 8.99,
+          "end": 11.24,
+          "pcm_sha256": "4ee44ffd226c59763b4f1aea292b1a511cb0eef24cc6b5f0f41a1f36b8922e0d"
+        }
+      ]
+    }
+  },
+  "soalan-0": {
+    "prefix": "soalan-0",
+    "parts": [
+      {
+        "slot": "soalan-0-stem",
+        "text": "Bilakah Aina menyiram bunga? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-0-pilihan-0",
+        "text": "pukul sepuluh suku pagi."
+      },
+      {
+        "slot": "soalan-0-pilihan-1",
+        "text": "pukul sepuluh setengah pagi."
+      },
+      {
+        "slot": "soalan-0-pilihan-2",
+        "text": "pukul sebelas suku pagi."
+      }
+    ],
+    "input": "Bilakah Aina menyiram bunga? Sentuh satu jawapan.\n\npukul sepuluh suku pagi.\n\npukul sepuluh setengah pagi.\n\npukul sebelas suku pagi.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8860b7fd90192368b5c0bc558e2bda9d_speech_36113ff4.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "bc35295351eb498ea4d93ae8158522c3e6e1823dd72d155736168b8d78074ae7",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4b56e9ccf032687696f1b72f05fdd9ad_studyquest-selesaikan-masa-take-soalan-0-part-0.wav",
+          "start": 0,
+          "end": 4.485,
+          "pcm_sha256": "70c9fa29b66784166dc9810cd06c0d3432bd4ceabb13e000f5a124442795968c"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/db5b0d5c1cf5d047ee05eb3154693356_studyquest-selesaikan-masa-take-soalan-0-part-1.wav",
+          "start": 4.485,
+          "end": 6.85,
+          "pcm_sha256": "3acafd3d9660660206b6131e9f6036274ae3b0b52dc64c0e4986b025afd06b74"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/69bfb77abbf7b29da93f59b701cd0205_studyquest-selesaikan-masa-take-soalan-0-part-2.wav",
+          "start": 6.85,
+          "end": 9.23,
+          "pcm_sha256": "d98a545254617e1a9659a1af093bd3ce9a3de45a7000ee7fdd04059c989321a3"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/df5d98c6abdc3c1a851842ae8b887695_studyquest-selesaikan-masa-take-soalan-0-part-3.wav",
+          "start": 9.23,
+          "end": 11.44,
+          "pcm_sha256": "abe843058fad5325275d42aa475d082c6432309da74f74f762d3e7a63cfff3ab"
+        }
+      ]
+    }
+  },
+  "soalan-2": {
+    "prefix": "soalan-2",
+    "parts": [
+      {
+        "slot": "soalan-2-stem",
+        "text": "Hari ini Selasa. Lusa, Aina melawat nenek. Hari apa? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-2-pilihan-0",
+        "text": "Jumaat."
+      },
+      {
+        "slot": "soalan-2-pilihan-1",
+        "text": "Rabu."
+      },
+      {
+        "slot": "soalan-2-pilihan-2",
+        "text": "Khamis."
+      }
+    ],
+    "input": "Hari ini Selasa. Lusa, Aina melawat nenek. Hari apa? Sentuh satu jawapan.\n\nJumaat.\n\nRabu.\n\nKhamis.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/75f1aa3408a2f6887e481bfee5eaacfc_speech_9a084ca6.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "e2f752a846c0140f493fa34a6467fac436ef7ccd85c230ca0af309c390dcbb26",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c98f6252f8cdc74076a0813c07f0cfe9_studyquest-selesaikan-masa-take-soalan-2-part-0.wav",
+          "start": 0,
+          "end": 8.11,
+          "pcm_sha256": "0bff29d72c1f3f9db4a5c00f83f1f798aa9b949ee581f31308ca114f3cd927d2"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7dcf5a8a745eede0182de07dac29208b_studyquest-selesaikan-masa-take-soalan-2-part-1.wav",
+          "start": 8.11,
+          "end": 9.82,
+          "pcm_sha256": "2907c3660391f95c49302e20547170e6302e30ca572c4dacde7a1f57a77d241f"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/21260e22c7195f0181147449bade02c4_studyquest-selesaikan-masa-take-soalan-2-part-2.wav",
+          "start": 9.82,
+          "end": 11.545,
+          "pcm_sha256": "b54bc10af8ecad5249f1ff61b3fb505fb9718b081c4c4127e1f58f3be8db1614"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2ed672111be33e7529531832b1b5ef72_studyquest-selesaikan-masa-take-soalan-2-part-3.wav",
+          "start": 11.545,
+          "end": 12.92,
+          "pcm_sha256": "8a99c29be58930775a2aca7bb66c97cc0b86eff776c3584ad405a89008d0c686"
+        }
+      ]
+    }
+  },
+  "soalan-3": {
+    "prefix": "soalan-3",
+    "parts": [
+      {
+        "slot": "soalan-3-stem",
+        "text": "Persembahan selepas bulan September. Bulan apa? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-3-pilihan-0",
+        "text": "Oktober."
+      },
+      {
+        "slot": "soalan-3-pilihan-1",
+        "text": "Ogos."
+      },
+      {
+        "slot": "soalan-3-pilihan-2",
+        "text": "November."
+      }
+    ],
+    "input": "Persembahan selepas bulan September. Bulan apa? Sentuh satu jawapan.\n\nOktober.\n\nOgos.\n\nNovember.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4c6be52aebe260a88b000b14773ffb08_speech_0ce8fe77.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "70eb156269f605883e7d58716649dc3d0caa7060003daa2df170f7d996f4194c",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/66098f30d21e428059ff7d92a35f477c_studyquest-selesaikan-masa-take-soalan-3-part-0.wav",
+          "start": 0,
+          "end": 5.63,
+          "pcm_sha256": "bff7f507c9c59ca25e5baa38d1dde1bd8f190ca929776fe24040d00ba3207390"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b9dfbe67bb1effac654349e0d32423c8_studyquest-selesaikan-masa-take-soalan-3-part-1.wav",
+          "start": 5.63,
+          "end": 7.225,
+          "pcm_sha256": "e569f46dca2970fcf45a86bfb0da6d113cc52982c4bdc99ac1481fc193b05f77"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/55d76f0abf21d59831726c7b25328342_studyquest-selesaikan-masa-take-soalan-3-part-2.wav",
+          "start": 7.225,
+          "end": 8.755,
+          "pcm_sha256": "1210c911e2a1fef66667b629f1a7e3692c5e993024e733a9bdd891b9489a0bd4"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d72b0dfde839634910a0f6e5a6bbf07e_studyquest-selesaikan-masa-take-soalan-3-part-3.wav",
+          "start": 8.755,
+          "end": 10,
+          "pcm_sha256": "9ddc92e2fd79bbdf7756ae34deca2e05c4f40e8a4bcba6e0d4b43983f478a922"
+        }
+      ]
+    }
+  },
+  "soalan-4": {
+    "prefix": "soalan-4",
+    "parts": [
+      {
+        "slot": "soalan-4-stem",
+        "text": "Lihat jadual. Pukul berapa pondok dibuka? Hari: Selasa hingga Khamis. Mula: Pukul sembilan pagi. Tutup: Pukul lima petang. Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-4-pilihan-0",
+        "text": "pukul lima petang."
+      },
+      {
+        "slot": "soalan-4-pilihan-1",
+        "text": "pukul sembilan pagi."
+      },
+      {
+        "slot": "soalan-4-pilihan-2",
+        "text": "pukul sembilan malam."
+      }
+    ],
+    "input": "Lihat jadual. Pukul berapa pondok dibuka? Hari: Selasa hingga Khamis. Mula: Pukul sembilan pagi. Tutup: Pukul lima petang. Sentuh satu jawapan.\n\npukul lima petang.\n\npukul sembilan pagi.\n\npukul sembilan malam.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/99999c2733a03f0cdb96e37829713700_speech_d2a51122.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "012efc77f1fa01c8eb4ae0b762e6f4f587a108c9dd63b2b90debe42cab364419",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/52afabe7f61199e31f1a3fe3589eb96a_studyquest-selesaikan-masa-take-soalan-4-part-0.wav",
+          "start": 0,
+          "end": 13.165,
+          "pcm_sha256": "ccf1ee73210270ad3b65bee31ee0127e1af17751a6f8475ae0827bd4c9a56605"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/88120485c6883dbf3b89cac5432684ac_studyquest-selesaikan-masa-take-soalan-4-part-1.wav",
+          "start": 13.165,
+          "end": 14.905,
+          "pcm_sha256": "6068cca7da5ff44d6bb46e73ed257a331f572a297f681c4abb74b4098efc79af"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7b44e8fd49a4171f3738c03cc5d5a6f9_studyquest-selesaikan-masa-take-soalan-4-part-2.wav",
+          "start": 14.905,
+          "end": 16.8,
+          "pcm_sha256": "8276cebf73cc0a063eebbf693850a333796991a411e40fde2867933cea6ea196"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/65a17a7c8c31d374f1d33c064fd612e1_studyquest-selesaikan-masa-take-soalan-4-part-3.wav",
+          "start": 16.8,
+          "end": 18.6,
+          "pcm_sha256": "edbf5d5cc5f26c27f8ec0e61ce9fa72bd2359b33bda7c4b3f109eaecc3fa6039"
+        }
+      ]
+    }
+  },
+  "soalan-5": {
+    "prefix": "soalan-5",
+    "parts": [
+      {
+        "slot": "soalan-5-stem",
+        "text": "Aina berjalan pada waktu pagi. Pukul berapa? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-5-pilihan-0",
+        "text": "pukul tujuh suku."
+      },
+      {
+        "slot": "soalan-5-pilihan-1",
+        "text": "pukul lapan setengah."
+      },
+      {
+        "slot": "soalan-5-pilihan-2",
+        "text": "pukul tujuh setengah."
+      }
+    ],
+    "input": "Aina berjalan pada waktu pagi. Pukul berapa? Sentuh satu jawapan.\n\npukul tujuh suku.\n\npukul lapan setengah.\n\npukul tujuh setengah.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0c648fdd767245651594c5332c28717a_speech_a61e52d9.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "a19cf09e97e330c0e3fafed61d5ad5a6f198e95890e85cfecfdb7497cf517e30",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2e9cfb9138d57920fab2db5b2b0fdd3a_studyquest-selesaikan-masa-take-soalan-5-part-0.wav",
+          "start": 0,
+          "end": 5.74,
+          "pcm_sha256": "59dcf0fb5d8dffacafc2dd059a60647f7fe613403512faeb63f8bfaadd9c8dd1"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b9c38f94db43676f8d62e19502caa981_studyquest-selesaikan-masa-take-soalan-5-part-1.wav",
+          "start": 5.74,
+          "end": 7.81,
+          "pcm_sha256": "38ca0091e6276593b9a2949cf88b7bce28bd7f98e8dab66981776ebf608a70f6"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1f041690c57aa26d16b0264b8942377c_studyquest-selesaikan-masa-take-soalan-5-part-2.wav",
+          "start": 7.81,
+          "end": 10.07,
+          "pcm_sha256": "014c47143314d306ed87acf2b632dd7c08db7db84fce63e775ea7e098facc494"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1ed62e202ea81cefa1638c153ac55807_studyquest-selesaikan-masa-take-soalan-5-part-3.wav",
+          "start": 10.07,
+          "end": 12.04,
+          "pcm_sha256": "03df032ff5e5c072111c5d184e478bff52dc9b47d5d698a2d1fe5a34edd6fe62"
+        }
+      ]
+    }
+  },
+  "soalan-6": {
+    "prefix": "soalan-6",
+    "parts": [
+      {
+        "slot": "soalan-6-stem",
+        "text": "Lihat jadual. Apakah semua hari pondok dibuka? Hari: Selasa hingga Khamis. Mula: Pukul sembilan pagi. Tutup: Pukul lima petang. Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-6-pilihan-0",
+        "text": "Selasa, Rabu dan Khamis."
+      },
+      {
+        "slot": "soalan-6-pilihan-1",
+        "text": "Selasa dan Khamis."
+      },
+      {
+        "slot": "soalan-6-pilihan-2",
+        "text": "Rabu dan Khamis."
+      }
+    ],
+    "input": "Lihat jadual. Apakah semua hari pondok dibuka? Hari: Selasa hingga Khamis. Mula: Pukul sembilan pagi. Tutup: Pukul lima petang. Sentuh satu jawapan.\n\nSelasa, Rabu dan Khamis.\n\nSelasa dan Khamis.\n\nRabu dan Khamis.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/18fc054608cc7dc4a546d1b9ec142a01_speech_ae3c516d.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "ac7ade0f75834309eac42cbadbb50a0d716464179911317c8db5e0224389fc66",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7b2747a7b1e6fcded83ba67519cae329_studyquest-selesaikan-masa-take-soalan-6-part-0.wav",
+          "start": 0,
+          "end": 14.6,
+          "pcm_sha256": "ef6fc2e4381402c5ad04c6ea74ae76b04bff0b201241701046b2dd9f002f635b"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/837e6fd586169273ffa10ae1c0fe3f9e_studyquest-selesaikan-masa-take-soalan-6-part-1.wav",
+          "start": 14.6,
+          "end": 17.04,
+          "pcm_sha256": "52333d13e42119367342a5f257a3e2c016674449118c67ac912a523e461c10b1"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3a226e66c9dfe160f239237b8608bcfa_studyquest-selesaikan-masa-take-soalan-6-part-2.wav",
+          "start": 17.04,
+          "end": 19.245,
+          "pcm_sha256": "e19a8ec8c69c2351f4a9ce78af1ec3d7b5212b2567318b0b3c2f8ee9c97be319"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e43f88474a1f4cf4c245d215e1f73c81_studyquest-selesaikan-masa-take-soalan-6-part-3.wav",
+          "start": 19.245,
+          "end": 21.08,
+          "pcm_sha256": "6ce759e71c09cc793db4a5d82d957c2573fb40c428df65b380231c038bdcd878"
+        }
+      ]
+    }
+  },
+  "soalan-7": {
+    "prefix": "soalan-7",
+    "parts": [
+      {
+        "slot": "soalan-7-stem",
+        "text": "Hari ini Jumaat. Esok, Adam ke perpustakaan. Hari apa? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-7-pilihan-0",
+        "text": "Khamis."
+      },
+      {
+        "slot": "soalan-7-pilihan-1",
+        "text": "Sabtu."
+      },
+      {
+        "slot": "soalan-7-pilihan-2",
+        "text": "Ahad."
+      }
+    ],
+    "input": "Hari ini Jumaat. Esok, Adam ke perpustakaan. Hari apa? Sentuh satu jawapan.\n\nKhamis.\n\nSabtu.\n\nAhad.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/91a95161fd8cc901b550cad53d3d6424_speech_43bae026.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "e79332261a14f9d693520861d9e6a8fcf8ca9a260d861d2e9899854415b95608",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/43a6242a1a5b8db1fa1cf1754395f523_studyquest-selesaikan-masa-take-soalan-7-part-0.wav",
+          "start": 0,
+          "end": 7.29,
+          "pcm_sha256": "ee44620506d6f11f2ba709965f5e06ebe50554cb31030e2b37283880f7da56df"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/db692294584c56e3ea75c1591db76858_studyquest-selesaikan-masa-take-soalan-7-part-1.wav",
+          "start": 7.29,
+          "end": 8.625,
+          "pcm_sha256": "45a3186e8ccf425e3cb97d4e01e9fddb89bf2fdf3519f04776a553c069da819c"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e4bd8acbefd5e24de42a78aad4c53d35_studyquest-selesaikan-masa-take-soalan-7-part-2.wav",
+          "start": 8.625,
+          "end": 9.95,
+          "pcm_sha256": "30dcf95d2dbb86f45ed9c80dd556b3a143a878a379eb98712436d5509c739265"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/757b7649bf24f2b881e59f282e4e44c4_studyquest-selesaikan-masa-take-soalan-7-part-3.wav",
+          "start": 9.95,
+          "end": 10.84,
+          "pcm_sha256": "cc05bc519338250d001d4a6703e173773e0ccca30b48b105413b49ce3a4e99ac"
+        }
+      ]
+    }
+  },
+  "soalan-8": {
+    "prefix": "soalan-8",
+    "parts": [
+      {
+        "slot": "soalan-8-stem",
+        "text": "Keluarga Aina bercuti pada bulan terakhir tahun ini. Bulan apa? Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-8-pilihan-0",
+        "text": "November."
+      },
+      {
+        "slot": "soalan-8-pilihan-1",
+        "text": "Januari."
+      },
+      {
+        "slot": "soalan-8-pilihan-2",
+        "text": "Disember."
+      }
+    ],
+    "input": "Keluarga Aina bercuti pada bulan terakhir tahun ini. Bulan apa? Sentuh satu jawapan.\n\nNovember.\n\nJanuari.\n\nDisember.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/68e084f9304997eba0ff60487a7e9b65_speech_a0231352.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "dff8096ec2cbf8860fb32dc37ee2b10e2c6fbaa79f76d1e98f008e4b922a7f91",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/65ec7b4ad7e72c50215fa0134d010e17_studyquest-selesaikan-masa-take-soalan-8-part-0.wav",
+          "start": 0,
+          "end": 7.1,
+          "pcm_sha256": "ce41f592a4b6ed058bd7938b97aea64c01f2732b8feb4c7b4a55b8be30e70b02"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/81fd85191554c7522f3a5fa5b7332c4c_studyquest-selesaikan-masa-take-soalan-8-part-1.wav",
+          "start": 7.1,
+          "end": 8.415,
+          "pcm_sha256": "bcf348dabf5adccc8fe4c1c67c7b71b08f00ec916525c8b0f4b188c4c62352ea"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1477c2ad08094c739c2b7817d78092eb_studyquest-selesaikan-masa-take-soalan-8-part-2.wav",
+          "start": 8.415,
+          "end": 9.7,
+          "pcm_sha256": "eb3c353e997e7658de0739fefd0b1e44aefc535109a8181917e04f68f3b10b5b"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a1be7bb5790085bd1b0708cac0e48ef8_studyquest-selesaikan-masa-take-soalan-8-part-3.wav",
+          "start": 9.7,
+          "end": 10.84,
+          "pcm_sha256": "5abdee5b0aad92f9158ec035ced60ad96299dd343d0c674d7cfa26ab9636a27b"
+        }
+      ]
+    }
+  },
+  "cuba-0": {
+    "prefix": "cuba-0",
+    "parts": [
+      {
+        "slot": "cuba-0-stem",
+        "text": "Bilakah Aina menyiram bunga? Sentuh satu jawapan."
+      },
+      {
+        "slot": "cuba-0-pilihan-0",
+        "text": "pukul lapan suku pagi."
+      },
+      {
+        "slot": "cuba-0-pilihan-1",
+        "text": "pukul tujuh suku pagi."
+      },
+      {
+        "slot": "cuba-0-pilihan-2",
+        "text": "pukul tujuh setengah pagi."
+      }
+    ],
+    "input": "Bilakah Aina menyiram bunga? Sentuh satu jawapan.\n\npukul lapan suku pagi.\n\npukul tujuh suku pagi.\n\npukul tujuh setengah pagi.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/20423b174e5c5eec056623b838c61747_speech_8af05473.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "6eddba2ad162c4df7688bf3ae9e7a6bb9ad289a3570a4b22691388d4ec6de620",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/330c643f9ac84cc86ce30fc7ba3f17be_studyquest-selesaikan-masa-take-cuba-0-part-0.wav",
+          "start": 0,
+          "end": 4.395,
+          "pcm_sha256": "fe5cae0fa521673b100139578d4f4d8117ebea6a204861cf7514b1391e9608bb"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8c2568388b1422167c22bbbc5d0036a9_studyquest-selesaikan-masa-take-cuba-0-part-1.wav",
+          "start": 4.395,
+          "end": 6.735,
+          "pcm_sha256": "2e2b7b643c1f1a3b2358add3872d3bb596539c4febd01d8b6377c5c6ee52271d"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/801509e872520ca083a644f5395a8139_studyquest-selesaikan-masa-take-cuba-0-part-2.wav",
+          "start": 6.735,
+          "end": 8.885,
+          "pcm_sha256": "e00b04ff97b1e7b5f478c6f67c7b061a0ff117e8562a3caf2ea357a4bb0d2a6f"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fdbdbf334fdafdd2a66a9d5621ceeae6_studyquest-selesaikan-masa-take-cuba-0-part-3.wav",
+          "start": 8.885,
+          "end": 11.08,
+          "pcm_sha256": "6b223b6a2f9538d8b8a810ce437fa230c49b6b050e38a931b92391a25ad12a85"
+        }
+      ]
+    }
+  },
+  "soalan-9": {
+    "prefix": "soalan-9",
+    "parts": [
+      {
+        "slot": "soalan-9-stem",
+        "text": "Lihat jadual. Pukul berapa pondok ditutup? Hari: Selasa hingga Khamis. Mula: Pukul sembilan pagi. Tutup: Pukul lima petang. Sentuh satu jawapan."
+      },
+      {
+        "slot": "soalan-9-pilihan-0",
+        "text": "pukul lima petang."
+      },
+      {
+        "slot": "soalan-9-pilihan-1",
+        "text": "pukul sembilan pagi."
+      },
+      {
+        "slot": "soalan-9-pilihan-2",
+        "text": "pukul lima pagi."
+      }
+    ],
+    "input": "Lihat jadual. Pukul berapa pondok ditutup? Hari: Selasa hingga Khamis. Mula: Pukul sembilan pagi. Tutup: Pukul lima petang. Sentuh satu jawapan.\n\npukul lima petang.\n\npukul sembilan pagi.\n\npukul lima pagi.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6234c021559d9dd56b8567153fa544b7_speech_29665159.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "77be02e02bfd37409df78663010d3411a17c2cca736584788dd1fc787f27d48e",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/087737921f9eeabfa928695e4ac44b55_studyquest-selesaikan-masa-take-soalan-9-part-0.wav",
+          "start": 0,
+          "end": 11.505,
+          "pcm_sha256": "0a45d9a015dd6dd06af59a09308aeb0c9332a36d504f03f67768126e15b7a6ec"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7a77dfcb646972f5f6d7e98f78f53b06_studyquest-selesaikan-masa-take-soalan-9-part-1.wav",
+          "start": 11.505,
+          "end": 12.96,
+          "pcm_sha256": "8e053f44b7fe4c1fc0a4e19c1ff774cab0df41f490dcb253579215a632dc973d"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f2371779bacef6e8c1cbeb1af7b9fc52_studyquest-selesaikan-masa-take-soalan-9-part-2.wav",
+          "start": 12.96,
+          "end": 14.58,
+          "pcm_sha256": "e51fc94af2c259842aa316fae8bfc82aabfefb98b7b17a0e4a7a6f417b3dfe28"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7c80c25864786c0481e93f511c7f4f6c_studyquest-selesaikan-masa-take-soalan-9-part-3.wav",
+          "start": 14.58,
+          "end": 16.04,
+          "pcm_sha256": "30f6381a5c57ecef32c4123c0e7a6d541dfd333c04271d3f69b1af9ff88421df"
+        }
+      ]
+    }
+  },
+  "cuba-1": {
+    "prefix": "cuba-1",
+    "parts": [
+      {
+        "slot": "cuba-1-stem",
+        "text": "Bilakah Adam membaca buku? Sentuh satu jawapan."
+      },
+      {
+        "slot": "cuba-1-pilihan-0",
+        "text": "pukul sembilan setengah pagi."
+      },
+      {
+        "slot": "cuba-1-pilihan-1",
+        "text": "pukul sembilan suku malam."
+      },
+      {
+        "slot": "cuba-1-pilihan-2",
+        "text": "pukul sembilan setengah malam."
+      }
+    ],
+    "input": "Bilakah Adam membaca buku? Sentuh satu jawapan.\n\npukul sembilan setengah pagi.\n\npukul sembilan suku malam.\n\npukul sembilan setengah malam.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e4111900f5027aa3dd0ce3d26bf80246_speech_4fdc6aad.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "1daeef97144a81c51a40a82d123b3b914a5070dbdcd1b205438ab36ae48b763a",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b5a5098d8b7f3203639c9379cae321c6_studyquest-selesaikan-masa-take-cuba-1-part-0.wav",
+          "start": 0,
+          "end": 5.03,
+          "pcm_sha256": "000b9ead4459aad4c948f5ac68b6cad33047f9ac461b985bde0f73a902ba5daf"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/aecf409bc313f17813ee2bdfe5a2bd86_studyquest-selesaikan-masa-take-cuba-1-part-1.wav",
+          "start": 5.03,
+          "end": 7.86,
+          "pcm_sha256": "ec81c32ac10a007fbf80a603b6b958f5a0884dd210d3a964bb2ebb8d8b0f8c1b"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/dc606148f0e11da87802d9381a221627_studyquest-selesaikan-masa-take-cuba-1-part-2.wav",
+          "start": 7.86,
+          "end": 10.63,
+          "pcm_sha256": "189fa18af8db99a6cf2eda2ab87b33e2b365091c1a2a50af48b849fcb8f32de0"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2899ab67dd626e9681e08d305f7b13dc_studyquest-selesaikan-masa-take-cuba-1-part-3.wav",
+          "start": 10.63,
+          "end": 13.28,
+          "pcm_sha256": "b888d2a6c1f511532cd60bf2cd554a4dea7d29243f373a943f14b5165564ad8d"
+        }
+      ]
+    }
+  },
+  "cuba-3": {
+    "prefix": "cuba-3",
+    "parts": [
+      {
+        "slot": "cuba-3-stem",
+        "text": "Hari Sukan selepas bulan Mac. Bulan apakah itu? Sentuh satu jawapan."
+      },
+      {
+        "slot": "cuba-3-pilihan-0",
+        "text": "Mei."
+      },
+      {
+        "slot": "cuba-3-pilihan-1",
+        "text": "Februari."
+      },
+      {
+        "slot": "cuba-3-pilihan-2",
+        "text": "April."
+      }
+    ],
+    "input": "Hari Sukan selepas bulan Mac. Bulan apakah itu? Sentuh satu jawapan.\n\nMei.\n\nFebruari.\n\nApril.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/26e0edd1a4bb41d71a5d563bffb77eaa_speech_8356df10.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "e991038f373e5ecb7db0d2e2ff4a96ec3a4eed2feeeef48370a516965559e327",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5ed7f7d85d277461fc5348820ea98c43_studyquest-selesaikan-masa-take-cuba-3-part-0.wav",
+          "start": 0,
+          "end": 6.325,
+          "pcm_sha256": "1fa92e1d561836767ab85e8f7f80a4382ded3994ea0a3acbbfb54c87b90253a7"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2cd5c1d3d26a5ad45cbe5ff892133aae_studyquest-selesaikan-masa-take-cuba-3-part-1.wav",
+          "start": 6.325,
+          "end": 7.36,
+          "pcm_sha256": "644e8eeeaa8feb0a461c2b0ebdf703dd768728e28dfafb31943083071790f111"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/511ce94ce0762af8d9bcb1f4989fd9de_studyquest-selesaikan-masa-take-cuba-3-part-2.wav",
+          "start": 7.36,
+          "end": 8.745,
+          "pcm_sha256": "86a94754859ca1ec6ed3a4479126fde7e1e23c7eb0b08e0f4b3fcfea6b4e4818"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6f71cd2e34d5ef3d87b79c813186a68f_studyquest-selesaikan-masa-take-cuba-3-part-3.wav",
+          "start": 8.745,
+          "end": 9.76,
+          "pcm_sha256": "2f0aa18a9be1d1c5f4f5d655842b26e4e79fef80f62b73da3aea32f0dfa737e3"
+        }
+      ]
+    }
+  },
+  "cuba-2": {
+    "prefix": "cuba-2",
+    "parts": [
+      {
+        "slot": "cuba-2-stem",
+        "text": "Hari ini Jumaat. Lusa, Aina ke pondok. Hari apa? Sentuh satu jawapan."
+      },
+      {
+        "slot": "cuba-2-pilihan-0",
+        "text": "Ahad."
+      },
+      {
+        "slot": "cuba-2-pilihan-1",
+        "text": "Sabtu."
+      },
+      {
+        "slot": "cuba-2-pilihan-2",
+        "text": "Isnin."
+      }
+    ],
+    "input": "Hari ini Jumaat. Lusa, Aina ke pondok. Hari apa? Sentuh satu jawapan.\n\nAhad.\n\nSabtu.\n\nIsnin.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e271e1cec25cc4719e70400ddf170d49_speech_a0fcade9.audio",
+    "model": "gemini_2_5_flash_tts",
+    "voice": "Leda",
+    "verified_slices": {
+      "master_pcm_sha256": "6cdf35df7a9deb4202a9476423ccae360d5d3c28b75da1aa3090758513887411",
+      "parts": [
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f073f3589077723bf20999c1ed5d9d4a_studyquest-selesaikan-masa-take-cuba-2-part-0.wav",
+          "start": 0,
+          "end": 6.94,
+          "pcm_sha256": "9d2c6a4605e6285431adafa31d02cfbe243c08218b52c2ac52e5e9e5600cb501"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/41fdb3272b02f0a53023f6c1a70d0737_studyquest-selesaikan-masa-take-cuba-2-part-1.wav",
+          "start": 6.94,
+          "end": 8.195,
+          "pcm_sha256": "35781814979fffa129921604224c9a5f1dc6703f5a1a850fc17fc3bee6b1610c"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b87ce4f90f990d1d8bb6bb2604d77a90_studyquest-selesaikan-masa-take-cuba-2-part-2.wav",
+          "start": 8.195,
+          "end": 9.55,
+          "pcm_sha256": "38f4e1859be15e36ecd4597602e08270b8e30ffeceab790c61de577b99daaf72"
+        },
+        {
+          "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/24c7220cae9c706ac2eed60b3fe342ef_studyquest-selesaikan-masa-take-cuba-2-part-3.wav",
+          "start": 9.55,
+          "end": 10.6,
+          "pcm_sha256": "1b074277a9b4fdb10fb3c7606fd6f43d05979ff218a0ad3cdfdf04f2d359a295"
+        }
+      ]
+    }
+  }
+}

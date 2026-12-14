@@ -1,0 +1,423 @@
+{
+  "groups": [
+    {
+      "prefix": "soalan-0",
+      "parts": [
+        {
+          "slot": "soalan-0-stem",
+          "text": "Bilakah Aina menyiram bunga? Sentuh satu jawapan."
+        },
+        {
+          "slot": "soalan-0-pilihan-0",
+          "text": "pukul sepuluh suku pagi."
+        },
+        {
+          "slot": "soalan-0-pilihan-1",
+          "text": "pukul sepuluh setengah pagi."
+        },
+        {
+          "slot": "soalan-0-pilihan-2",
+          "text": "pukul sebelas suku pagi."
+        }
+      ],
+      "input": "Bilakah Aina menyiram bunga? Sentuh satu jawapan.\n\npukul sepuluh suku pagi.\n\npukul sepuluh setengah pagi.\n\npukul sebelas suku pagi."
+    },
+    {
+      "prefix": "soalan-1",
+      "parts": [
+        {
+          "slot": "soalan-1-stem",
+          "text": "Bilakah Adam membaca buku? Sentuh satu jawapan."
+        },
+        {
+          "slot": "soalan-1-pilihan-0",
+          "text": "pukul lapan setengah pagi."
+        },
+        {
+          "slot": "soalan-1-pilihan-1",
+          "text": "pukul lapan setengah malam."
+        },
+        {
+          "slot": "soalan-1-pilihan-2",
+          "text": "pukul sembilan setengah malam."
+        }
+      ],
+      "input": "Bilakah Adam membaca buku? Sentuh satu jawapan.\n\npukul lapan setengah pagi.\n\npukul lapan setengah malam.\n\npukul sembilan setengah malam."
+    },
+    {
+      "prefix": "soalan-2",
+      "parts": [
+        {
+          "slot": "soalan-2-stem",
+          "text": "Hari ini Selasa. Lusa, Aina melawat nenek. Hari apa? Sentuh satu jawapan."
+        },
+        {
+          "slot": "soalan-2-pilihan-0",
+          "text": "Jumaat."
+        },
+        {
+          "slot": "soalan-2-pilihan-1",
+          "text": "Rabu."
+        },
+        {
+          "slot": "soalan-2-pilihan-2",
+          "text": "Khamis."
+        }
+      ],
+      "input": "Hari ini Selasa. Lusa, Aina melawat nenek. Hari apa? Sentuh satu jawapan.\n\nJumaat.\n\nRabu.\n\nKhamis."
+    },
+    {
+      "prefix": "soalan-3",
+      "parts": [
+        {
+          "slot": "soalan-3-stem",
+          "text": "Persembahan selepas bulan September. Bulan apa? Sentuh satu jawapan."
+        },
+        {
+          "slot": "soalan-3-pilihan-0",
+          "text": "Oktober."
+        },
+        {
+          "slot": "soalan-3-pilihan-1",
+          "text": "Ogos."
+        },
+        {
+          "slot": "soalan-3-pilihan-2",
+          "text": "November."
+        }
+      ],
+      "input": "Persembahan selepas bulan September. Bulan apa? Sentuh satu jawapan.\n\nOktober.\n\nOgos.\n\nNovember."
+    },
+    {
+      "prefix": "soalan-4",
+      "parts": [
+        {
+          "slot": "soalan-4-stem",
+          "text": "Lihat jadual. Pukul berapa pondok dibuka? Hari: Selasa hingga Khamis. Mula: Pukul sembilan pagi. Tutup: Pukul lima petang. Sentuh satu jawapan."
+        },
+        {
+          "slot": "soalan-4-pilihan-0",
+          "text": "pukul lima petang."
+        },
+        {
+          "slot": "soalan-4-pilihan-1",
+          "text": "pukul sembilan pagi."
+        },
+        {
+          "slot": "soalan-4-pilihan-2",
+          "text": "pukul sembilan malam."
+        }
+      ],
+      "input": "Lihat jadual. Pukul berapa pondok dibuka? Hari: Selasa hingga Khamis. Mula: Pukul sembilan pagi. Tutup: Pukul lima petang. Sentuh satu jawapan.\n\npukul lima petang.\n\npukul sembilan pagi.\n\npukul sembilan malam."
+    },
+    {
+      "prefix": "soalan-5",
+      "parts": [
+        {
+          "slot": "soalan-5-stem",
+          "text": "Aina berjalan pada waktu pagi. Pukul berapa? Sentuh satu jawapan."
+        },
+        {
+          "slot": "soalan-5-pilihan-0",
+          "text": "pukul tujuh suku."
+        },
+        {
+          "slot": "soalan-5-pilihan-1",
+          "text": "pukul lapan setengah."
+        },
+        {
+          "slot": "soalan-5-pilihan-2",
+          "text": "pukul tujuh setengah."
+        }
+      ],
+      "input": "Aina berjalan pada waktu pagi. Pukul berapa? Sentuh satu jawapan.\n\npukul tujuh suku.\n\npukul lapan setengah.\n\npukul tujuh setengah."
+    },
+    {
+      "prefix": "soalan-6",
+      "parts": [
+        {
+          "slot": "soalan-6-stem",
+          "text": "Lihat jadual. Apakah semua hari pondok dibuka? Hari: Selasa hingga Khamis. Mula: Pukul sembilan pagi. Tutup: Pukul lima petang. Sentuh satu jawapan."
+        },
+        {
+          "slot": "soalan-6-pilihan-0",
+          "text": "Selasa, Rabu dan Khamis."
+        },
+        {
+          "slot": "soalan-6-pilihan-1",
+          "text": "Selasa dan Khamis."
+        },
+        {
+          "slot": "soalan-6-pilihan-2",
+          "text": "Rabu dan Khamis."
+        }
+      ],
+      "input": "Lihat jadual. Apakah semua hari pondok dibuka? Hari: Selasa hingga Khamis. Mula: Pukul sembilan pagi. Tutup: Pukul lima petang. Sentuh satu jawapan.\n\nSelasa, Rabu dan Khamis.\n\nSelasa dan Khamis.\n\nRabu dan Khamis."
+    },
+    {
+      "prefix": "soalan-7",
+      "parts": [
+        {
+          "slot": "soalan-7-stem",
+          "text": "Hari ini Jumaat. Esok, Adam ke perpustakaan. Hari apa? Sentuh satu jawapan."
+        },
+        {
+          "slot": "soalan-7-pilihan-0",
+          "text": "Khamis."
+        },
+        {
+          "slot": "soalan-7-pilihan-1",
+          "text": "Sabtu."
+        },
+        {
+          "slot": "soalan-7-pilihan-2",
+          "text": "Ahad."
+        }
+      ],
+      "input": "Hari ini Jumaat. Esok, Adam ke perpustakaan. Hari apa? Sentuh satu jawapan.\n\nKhamis.\n\nSabtu.\n\nAhad."
+    },
+    {
+      "prefix": "soalan-8",
+      "parts": [
+        {
+          "slot": "soalan-8-stem",
+          "text": "Keluarga Aina bercuti pada bulan terakhir tahun ini. Bulan apa? Sentuh satu jawapan."
+        },
+        {
+          "slot": "soalan-8-pilihan-0",
+          "text": "November."
+        },
+        {
+          "slot": "soalan-8-pilihan-1",
+          "text": "Januari."
+        },
+        {
+          "slot": "soalan-8-pilihan-2",
+          "text": "Disember."
+        }
+      ],
+      "input": "Keluarga Aina bercuti pada bulan terakhir tahun ini. Bulan apa? Sentuh satu jawapan.\n\nNovember.\n\nJanuari.\n\nDisember."
+    },
+    {
+      "prefix": "soalan-9",
+      "parts": [
+        {
+          "slot": "soalan-9-stem",
+          "text": "Lihat jadual. Pukul berapa pondok ditutup? Hari: Selasa hingga Khamis. Mula: Pukul sembilan pagi. Tutup: Pukul lima petang. Sentuh satu jawapan."
+        },
+        {
+          "slot": "soalan-9-pilihan-0",
+          "text": "pukul lima petang."
+        },
+        {
+          "slot": "soalan-9-pilihan-1",
+          "text": "pukul sembilan pagi."
+        },
+        {
+          "slot": "soalan-9-pilihan-2",
+          "text": "pukul lima pagi."
+        }
+      ],
+      "input": "Lihat jadual. Pukul berapa pondok ditutup? Hari: Selasa hingga Khamis. Mula: Pukul sembilan pagi. Tutup: Pukul lima petang. Sentuh satu jawapan.\n\npukul lima petang.\n\npukul sembilan pagi.\n\npukul lima pagi."
+    },
+    {
+      "prefix": "cuba-0",
+      "parts": [
+        {
+          "slot": "cuba-0-stem",
+          "text": "Bilakah Aina menyiram bunga? Sentuh satu jawapan."
+        },
+        {
+          "slot": "cuba-0-pilihan-0",
+          "text": "pukul lapan suku pagi."
+        },
+        {
+          "slot": "cuba-0-pilihan-1",
+          "text": "pukul tujuh suku pagi."
+        },
+        {
+          "slot": "cuba-0-pilihan-2",
+          "text": "pukul tujuh setengah pagi."
+        }
+      ],
+      "input": "Bilakah Aina menyiram bunga? Sentuh satu jawapan.\n\npukul lapan suku pagi.\n\npukul tujuh suku pagi.\n\npukul tujuh setengah pagi."
+    },
+    {
+      "prefix": "cuba-1",
+      "parts": [
+        {
+          "slot": "cuba-1-stem",
+          "text": "Bilakah Adam membaca buku? Sentuh satu jawapan."
+        },
+        {
+          "slot": "cuba-1-pilihan-0",
+          "text": "pukul sembilan setengah pagi."
+        },
+        {
+          "slot": "cuba-1-pilihan-1",
+          "text": "pukul sembilan suku malam."
+        },
+        {
+          "slot": "cuba-1-pilihan-2",
+          "text": "pukul sembilan setengah malam."
+        }
+      ],
+      "input": "Bilakah Adam membaca buku? Sentuh satu jawapan.\n\npukul sembilan setengah pagi.\n\npukul sembilan suku malam.\n\npukul sembilan setengah malam."
+    },
+    {
+      "prefix": "cuba-2",
+      "parts": [
+        {
+          "slot": "cuba-2-stem",
+          "text": "Hari ini Jumaat. Lusa, Aina ke pondok. Hari apa? Sentuh satu jawapan."
+        },
+        {
+          "slot": "cuba-2-pilihan-0",
+          "text": "Ahad."
+        },
+        {
+          "slot": "cuba-2-pilihan-1",
+          "text": "Sabtu."
+        },
+        {
+          "slot": "cuba-2-pilihan-2",
+          "text": "Isnin."
+        }
+      ],
+      "input": "Hari ini Jumaat. Lusa, Aina ke pondok. Hari apa? Sentuh satu jawapan.\n\nAhad.\n\nSabtu.\n\nIsnin."
+    },
+    {
+      "prefix": "cuba-3",
+      "parts": [
+        {
+          "slot": "cuba-3-stem",
+          "text": "Hari Sukan selepas bulan Mac. Bulan apakah itu? Sentuh satu jawapan."
+        },
+        {
+          "slot": "cuba-3-pilihan-0",
+          "text": "Mei."
+        },
+        {
+          "slot": "cuba-3-pilihan-1",
+          "text": "Februari."
+        },
+        {
+          "slot": "cuba-3-pilihan-2",
+          "text": "April."
+        }
+      ],
+      "input": "Hari Sukan selepas bulan Mac. Bulan apakah itu? Sentuh satu jawapan.\n\nMei.\n\nFebruari.\n\nApril."
+    }
+  ],
+  "solo": {
+    "opening": "Hai, apa khabar? Dah sedia untuk mulakan pengembaraan hari ini? Aina dan Adam hendak menjemput kawan ke pesta benih. Tiga kad jemputan masih kosong. Mari baca jam dan jalur hari atau bulan. Kemudian bantu siapkan kad jemputan.",
+    "closing": "Syabas! Kad jemputan sudah siap. Kamu sudah boleh membaca petunjuk masa dan waktu. Terima kasih!",
+    "bonus-intro": "Nak cuba lagi? Jom jawab lima soalan bonus.",
+    "bonus-done": "Syabas! Semua soalan bonus selesai.",
+    "teroka-0-0": "Aina menyiram bunga. Apakah waktu pada jam? Tekan Lihat langkah seterusnya.",
+    "teroka-0-1": "Jarum panjang di nombor tiga. Itu suku. Tekan Lihat langkah seterusnya.",
+    "teroka-0-2": "Jarum pendek sudah melepasi lapan. Sebut pukul lapan suku. Tekan Contoh seterusnya.",
+    "teroka-1-0": "Adam membaca buku. Di luar gelap dan ada bulan. Waktu itu malam. Tekan Lihat langkah seterusnya.",
+    "teroka-1-1": "Jam menunjukkan pukul lapan setengah. Adam membaca pada pukul lapan setengah malam. Tekan Contoh seterusnya.",
+    "teroka-2-0": "Hari ini Khamis. Lusa, Aina menanam benih. Hari apakah itu? Tekan Lihat langkah seterusnya.",
+    "teroka-2-1": "Mula pada Khamis. Gerak satu petak ke Jumaat. Itu esok. Tekan Lihat langkah seterusnya.",
+    "teroka-2-2": "Gerak satu petak lagi ke Sabtu. Lusa ialah Sabtu. Tekan Contoh seterusnya.",
+    "teroka-3-0": "Hari Sukan diadakan selepas bulan Jun. Lihat jalur bulan. Tekan Lihat langkah seterusnya.",
+    "teroka-3-1": "Selepas Jun ialah Julai. Hari Sukan diadakan pada bulan Julai. Tekan Lihat langkah seterusnya.",
+    "teroka-3-2": "Pondok dibuka dari Selasa hingga Khamis. Senaraikan Selasa, Rabu dan Khamis. Tekan Lihat langkah seterusnya.",
+    "teroka-3-3": "Pada baris Mula, tertulis pukul sembilan pagi. Itulah waktu pondok dibuka. Tekan Pergi ke Cuba.",
+    "cuba-betul-0": "Bagus! Jam menunjukkan pukul tujuh suku. Gambar menunjukkan pagi. Tekan Cuba seterusnya.",
+    "cuba-cuba-0": "Cuba lagi. Lihat jarum panjang dahulu, kemudian jarum pendek.",
+    "cuba-betul-1": "Bagus! Jam menunjukkan pukul sembilan setengah dan gambar menunjukkan malam. Tekan Cuba seterusnya.",
+    "cuba-cuba-1": "Cuba lagi. Lihat jam. Kemudian lihat bulan di luar tingkap.",
+    "cuba-betul-2": "Bagus! Lusa ialah Ahad. Selepas Jumaat ialah Sabtu, kemudian Ahad. Tekan Cuba seterusnya.",
+    "cuba-cuba-2": "Cuba lagi. Gerak dua petak dari Jumaat.",
+    "cuba-betul-3": "Bagus! Selepas Mac ialah April. Tekan Pergi ke Ingat.",
+    "cuba-cuba-3": "Cuba lagi. Ikut jalur sebulan ke hadapan.",
+    "ingat-teka-0": "Sebut waktu pada jam. Sentuh kad untuk semak.",
+    "ingat-0": "Jarum panjang di tiga. Jarum pendek baru melepasi empat. Tekan Kad seterusnya.",
+    "ingat-teka-1": "Sebut waktu. Lihat jam dan suasana. Sentuh kad untuk semak.",
+    "ingat-1": "Jarum panjang di enam. Jarum pendek di tengah antara lapan dengan sembilan. Gambar menunjukkan malam. Tekan Kad seterusnya.",
+    "ingat-teka-2": "Hari ini Sabtu. Lusa hari apa? Sentuh kad untuk semak.",
+    "ingat-2": "Lusa dua hari selepas hari ini. Tekan Kad seterusnya.",
+    "ingat-teka-3": "Bulan apa selepas Jun? Sentuh kad untuk semak.",
+    "ingat-3": "Gerak sebulan ke hadapan dari Jun. Tekan Pergi ke Pengukuhan.",
+    "betul-0": "Betul! Jarum panjang di tiga dan jarum pendek baru melepasi sepuluh. Tekan Soalan seterusnya.",
+    "cuba-soalan-0": "Cuba lagi. Lihat kedua-dua jarum jam.",
+    "betul-1": "Betul! Jam menunjukkan pukul lapan setengah. Di luar sudah malam. Tekan Soalan seterusnya.",
+    "cuba-soalan-1": "Cuba lagi. Lihat jam, kemudian lihat suasana di luar.",
+    "betul-2": "Betul! Esok Rabu. Lusa Khamis. Tekan Soalan seterusnya.",
+    "cuba-soalan-2": "Cuba lagi. Gerak dua petak dari Selasa.",
+    "betul-3": "Betul! Satu bulan selepas September ialah Oktober. Tekan Soalan seterusnya.",
+    "cuba-soalan-3": "Cuba lagi. Gerak satu petak dari September.",
+    "betul-4": "Betul! Baris Mula menunjukkan pukul sembilan pagi. Tekan Selesai.",
+    "cuba-soalan-4": "Cuba lagi. Cari baris Mula.",
+    "betul-5": "Betul! Jarum panjang di enam. Jarum pendek di antara tujuh dengan lapan. Tekan Soalan seterusnya.",
+    "cuba-soalan-5": "Cuba lagi. Lihat jarum panjang, kemudian jarum pendek.",
+    "betul-6": "Betul! Dari Selasa hingga Khamis termasuk Rabu. Tekan Soalan seterusnya.",
+    "cuba-soalan-6": "Cuba lagi. Sebut setiap hari dari mula hingga akhir.",
+    "betul-7": "Betul! Esok ialah satu hari selepas Jumaat. Tekan Soalan seterusnya.",
+    "cuba-soalan-7": "Cuba lagi. Gerak satu petak dari Jumaat.",
+    "betul-8": "Betul! Disember ialah bulan terakhir dalam setahun. Tekan Soalan seterusnya.",
+    "cuba-soalan-8": "Cuba lagi. Ingat bulan sebelum Januari dalam tahun baharu.",
+    "betul-9": "Betul! Baris Tutup menunjukkan pukul lima petang. Tekan Selesai Bonus.",
+    "cuba-soalan-9": "Cuba lagi. Cari baris Tutup."
+  },
+  "unfilled": [
+    "opening",
+    "closing",
+    "teroka-0-0",
+    "teroka-0-1",
+    "teroka-0-2",
+    "teroka-1-0",
+    "teroka-1-1",
+    "teroka-2-0",
+    "teroka-2-1",
+    "teroka-2-2",
+    "teroka-3-0",
+    "teroka-3-1",
+    "teroka-3-2",
+    "teroka-3-3",
+    "cuba-betul-0",
+    "cuba-cuba-0",
+    "cuba-betul-1",
+    "cuba-cuba-1",
+    "cuba-betul-2",
+    "cuba-cuba-2",
+    "cuba-betul-3",
+    "cuba-cuba-3",
+    "ingat-teka-0",
+    "ingat-0",
+    "ingat-teka-1",
+    "ingat-1",
+    "ingat-teka-2",
+    "ingat-2",
+    "ingat-teka-3",
+    "ingat-3",
+    "betul-0",
+    "cuba-soalan-0",
+    "betul-1",
+    "cuba-soalan-1",
+    "betul-2",
+    "cuba-soalan-2",
+    "betul-3",
+    "cuba-soalan-3",
+    "betul-4",
+    "cuba-soalan-4",
+    "betul-5",
+    "cuba-soalan-5",
+    "betul-6",
+    "cuba-soalan-6",
+    "betul-7",
+    "cuba-soalan-7",
+    "betul-8",
+    "cuba-soalan-8",
+    "betul-9",
+    "cuba-soalan-9"
+  ],
+  "reuse": {
+    "bonus-intro": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/88c748ab486a56a0732e3f5d477fe0f6_speech_3afc66f9.audio",
+    "bonus-done": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/88bf25584aab255f853ba03edc5962fa_speech_ef96cc93.audio"
+  },
+  "existing": {}
+}
