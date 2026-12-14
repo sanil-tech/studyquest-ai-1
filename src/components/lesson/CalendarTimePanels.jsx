@@ -1,5 +1,5 @@
 import React,{useContext,useState} from "react";
-import {BookOpen,CalendarDays,Check,CloudMoon,Compass,Droplets,MapPin,RotateCcw,Sun} from "lucide-react";
+import {BookOpen,CalendarDays,Check,Clock3,CloudMoon,Compass,Droplets,MapPin,RotateCcw,Sun} from "lucide-react";
 import {WangVoice,WangNarration} from "@/components/wang/WangNarration";
 import {WANG_BUTTON,WANG_PRIMARY} from "@/components/wang/wangButtons.mjs";
 import SpokenChoiceButtons from "./SpokenChoiceButtons";
@@ -7,7 +7,7 @@ import useKenaliWaktuCue from "./useKenaliWaktuCue";
 import {spokenChoicePlan} from "@/lib/spokenChoicePlan.mjs";
 import {calendarTrailVoice} from "@/lib/calendarTrailVoice.mjs";
 import {JamClock} from "./KenaliJamPanels";
-import {CALENDAR,DAYS,MONTHS,moveCalendarCursor} from "@/data/kssr/bab5KalendarDraf.mjs";
+import {CALENDAR,DAYS,MONTHS,TIME_PROBLEMS,moveCalendarCursor} from "@/data/kssr/bab5KalendarDraf.mjs";
 import {calendarFrameAt,calendarMasterFor} from "@/lib/calendarAuditTiming.mjs";
 
 const title="text-xl font-black text-emerald-950";
@@ -55,7 +55,32 @@ export function CalendarVisual({model,showFocus=true,trail,heard=[]}){
  </li>)}
  </ol>;
 }
+const invitationCardStyles=[
+ "border-amber-300 border-b-amber-500 bg-gradient-to-b from-[#fffcef] to-[#ffe6aa]",
+ "border-emerald-300 border-b-emerald-500 bg-gradient-to-b from-[#f0fff3] to-[#b9e8cc]",
+ "border-sky-300 border-b-sky-500 bg-gradient-to-b from-[#f1faff] to-[#bfe4f5]"
+];
+function InvitationStory({ending,media,onArtReady}){
+ const scene=media.storyArt.opening;
+ return <figure data-invitation-story={ending?"complete":"empty"} className="mx-auto w-full max-w-2xl overflow-hidden rounded-2xl border border-amber-200 bg-amber-50">
+  <div className="relative isolate aspect-[2/1]">
+   <img data-story-panel src={scene.url} alt={scene.alt} width="1440" height="720" onLoad={onArtReady} onError={onArtReady} className="absolute inset-0 block h-full w-full object-contain"/>
+   <ul aria-label={ending?"Tiga kad siap":"Tiga kad kosong"} className="absolute bottom-[7%] left-[43%] right-[3%] z-10 grid list-none grid-cols-3 gap-[3%] p-0">
+    {media.missionCards.map(([label,value],i)=>{
+     const Icon=i===0?Clock3:CalendarDays;
+     return <li key={label} data-invitation-card={label} className={"flex min-h-[3.25rem] min-w-0 flex-col items-center justify-center gap-0.5 rounded-md border border-b-[3px] px-[2px] py-1 text-center font-black leading-tight text-emerald-950 shadow-[1px_4px_4px_#3f220f70] sm:min-h-[4rem] sm:rounded-lg "+invitationCardStyles[i]}>
+      <span className="flex max-w-full items-center gap-0.5 text-[11px] sm:text-sm"><Icon className="hidden size-3 shrink-0 sm:block" aria-hidden="true"/>{label}</span>
+      {ending?<span className="text-[11px] sm:text-sm">{value}</span>:
+       <span aria-label="Belum diisi" className="mt-2 w-3/5 border-b border-dashed border-emerald-800"/>}
+     </li>;
+    })}
+   </ul>
+  </div>
+  <figcaption className="p-2 text-center font-bold">{ending?"Tiga kad jemputan sudah lengkap.":"Tiga kad jemputan belum diisi."}</figcaption>
+ </figure>;
+}
 export function CalendarStory({ending=false,media,onArtReady}){
+ if(media.kind===TIME_PROBLEMS)return <InvitationStory ending={ending} media={media} onArtReady={onArtReady}/>;
  const scene=ending?(media.storyArt.ending??media.storyArt.opening):media.storyArt.opening;
  return <div className="space-y-3"><figure className="overflow-hidden rounded-2xl border border-amber-200 bg-amber-50">
   <img data-story-panel src={scene.url} alt={scene.alt??"Suku Penyu di pondok kayu"} width="1440" height="720" onLoad={onArtReady} onError={onArtReady} className="block aspect-[2/1] w-full object-contain"/>

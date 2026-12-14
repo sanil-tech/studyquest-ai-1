@@ -8,6 +8,9 @@ const CALENDAR_STORY_ART=Object.freeze({
  opening:{url:"https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/d0de2d769d898df55164d1cbf8b88934_StudyQuest_Rahsia_Peta_Kalendar_Misi.png",alt:"Suku menunjuk tiga kad kosong di pondok: Hari, Minggu dan Bulan. Peta rahsia masih berlipat di atas meja."},
  ending:{url:"https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/d0d861c00efb30fcedc1575209582925_StudyQuest_Rahsia_Peta_Kalendar_Berjaya.png",alt:"Kad Hari: Isnin hingga Ahad. Kad Minggu: 7 hari. Kad Bulan: 12 bulan. Peta terbuka dan menunjukkan jalan ke pondok seterusnya."}
 });
+// Use the same pondok/table shot in both states; the cards are real, legible UI.
+const INVITATION_SCENE=Object.freeze({url:JAM_STORY_ART.ending.url,alt:"Suku menunjuk ke meja kayu di pondok tepi laut."});
+const INVITATION_STORY_ART=Object.freeze({opening:INVITATION_SCENE,ending:INVITATION_SCENE});
 export const DAYS=["Isnin","Selasa","Rabu","Khamis","Jumaat","Sabtu","Ahad"];
 export const MONTHS=["Januari","Februari","Mac","April","Mei","Jun","Julai","Ogos","September","Oktober","November","Disember"];
 const d=(i,n=3)=>Array.from({length:n},(_,j)=>DAYS[(i+j+7)%7]);
@@ -159,7 +162,7 @@ export function dayMonthScripts({storyText,mission,closing,explore,tasks,recap,q
 }
 export function timeChapterDraft({kind,subtopic,spCode,spTitle,skCode,skTitle,storyText,mission,closing,storyTitle,missionCards,explore,tasks,recap,questions,reference,spCodes,badgeName,iCanStatement}){
  const bundle={storyText,mission,closing,explore,tasks,recap,questions};
- const storyArt=kind===CALENDAR?CALENDAR_STORY_ART:JAM_STORY_ART;
+ const storyArt=kind===CALENDAR?CALENDAR_STORY_ART:INVITATION_STORY_ART;
  const scripts=dayMonthScripts(bundle),clips=kind===CALENDAR?KALENDAR_LEDA_CLIPS:SELESAI_LEDA_CLIPS;
  const profile=bab5ReleaseForKind(kind), releaseState=Object.keys(clips).length===profile.slots?BAB5_RELEASE_READY:"review-only";
  return {id:"kssr-m1-t5-"+kind,topicNumber:5,topic:"Masa dan Waktu",subtopic,skCode,skTitle,spCode,spTitle,title:subtopic,tpLevel:kind===CALENDAR?"TP2":"TP3",
