@@ -523,6 +523,237 @@
         ]
       ],
       "pronunciation_input": "Bekas ei ada dua cawan, bi lima, si empat. Mana paling sedikit? Sentuh satu jawapan.\n\nei.\n\nbi.\n\nsi."
+    },
+    "soalan-0": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7a3ba48cbcbb6ce66c522f7320356bec_speech_8fbeec4f.audio",
+      "source": "base44-media-speech",
+      "model": "gemini_3_8_flash_tts",
+      "voice": "Leda",
+      "duration_seconds": 9.72,
+      "integration_credits": 0.4399,
+      "sha256": "e4aa379e4af454822269ad211d80dae96daebfcf317d7f0fd0c0c151e690e504",
+      "peak_pct": 0.0369,
+      "review": "technical-timing-validated",
+      "segments": [
+        "Berapa cawan air dari jag? Sentuh satu jawapan.",
+        "lima cawan.",
+        "tiga cawan.",
+        "empat cawan."
+      ],
+      "pilot_stem": false,
+      "windows": [
+        [
+          5.03,
+          5.94
+        ],
+        [
+          6.95,
+          7.88
+        ],
+        [
+          8.57,
+          9.51
+        ]
+      ],
+      "pronunciation_input": "Berapa cawan air dari jag? Sentuh satu jawapan.\n\nlima cawan.\n\ntiga cawan.\n\nempat cawan."
+    },
+    "soalan-2": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/31577e96cd7e184ec4e72b5220123efc_speech_98888acc.audio",
+      "source": "base44-media-speech",
+      "model": "gemini_3_8_flash_tts",
+      "voice": "Leda",
+      "duration_seconds": 12.84,
+      "integration_credits": 0.5821999999999999,
+      "sha256": "d107c8019284c90cf21c7cd45d51c29bd063a7c3e552be3b87386291028b2b8a",
+      "peak_pct": 0.0114,
+      "review": "technical-timing-validated",
+      "segments": [
+        "Pilihan manakah sesuai untuk menyukat air Bekas A dan Bekas B? Sentuh satu jawapan.",
+        "Cawan yang sama.",
+        "Cawan berlainan saiz.",
+        "Tukar cawan setiap kali."
+      ],
+      "pilot_stem": false,
+      "windows": [
+        [
+          7.14,
+          8.11
+        ],
+        [
+          8.94,
+          10.24
+        ],
+        [
+          10.98,
+          12.6
+        ]
+      ],
+      "pronunciation_input": "Pilihan manakah sesuai untuk menyukat air Bekas ei dan Bekas bi? Sentuh satu jawapan.\n\nCawan yang sama.\n\nCawan berlainan saiz.\n\nTukar cawan setiap kali."
+    },
+    "soalan-4": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/dc3087271f05e29a4c310126a00e5fe7_speech_f689a435.audio",
+      "source": "base44-media-speech",
+      "model": "gemini_3_8_flash_tts",
+      "voice": "Leda",
+      "duration_seconds": 12.16,
+      "integration_credits": 0.5513,
+      "sha256": "917d9ba92b8ec54636a541681b5cde7f39d70cd35622d60e0939ff864882c358",
+      "peak_pct": 0.0709,
+      "review": "technical-timing-validated",
+      "segments": [
+        "Dua jag masing-masing tiga cawan sama saiz. Bagaimana isi padunya? Sentuh satu jawapan.",
+        "Sama banyak.",
+        "Kiri lebih banyak.",
+        "Kanan lebih banyak."
+      ],
+      "pilot_stem": false,
+      "windows": [
+        [
+          7.58,
+          8.63
+        ],
+        [
+          9.14,
+          10.37
+        ],
+        [
+          10.86,
+          11.93
+        ]
+      ],
+      "pronunciation_input": "Dua jag masing-masing tiga cawan sama saiz. Bagaimana isi padunya? Sentuh satu jawapan.\n\nSama banyak.\n\nKiri lebih banyak.\n\nKanan lebih banyak."
+    },
+    "soalan-5": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/adeecb362b2b358b7676ed3dd43e2ff6_speech_f7e327cc.audio",
+      "source": "base44-media-speech",
+      "model": "gemini_3_8_flash_tts",
+      "voice": "Leda",
+      "duration_seconds": 14.84,
+      "integration_credits": 0.6722,
+      "sha256": "80cf442b402fdcc16ee289b6994680cdbfce14ab73b4dc9d4fe908eaf2b09dec",
+      "peak_pct": 0.0244,
+      "review": "technical-timing-validated",
+      "segments": [
+        "A empat cawan, B enam cawan. Berapa cawan tambahan diperlukan oleh A supaya sama dengan B? Sentuh satu jawapan.",
+        "satu cawan.",
+        "tiga cawan.",
+        "dua cawan."
+      ],
+      "pilot_stem": false,
+      "windows": [
+        [
+          10.69,
+          11.6
+        ],
+        [
+          12.34,
+          13.24
+        ],
+        [
+          13.76,
+          14.68
+        ]
+      ],
+      "pronunciation_input": "ei empat cawan, bi enam cawan. Berapa cawan tambahan diperlukan oleh ei supaya sama dengan bi? Sentuh satu jawapan.\n\nsatu cawan.\n\ntiga cawan.\n\ndua cawan."
+    },
+    "soalan-6": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/784d8a5ec625f55ef0143b28cb9e63c5_speech_90033cd3.audio",
+      "source": "base44-media-speech",
+      "model": "gemini_3_8_flash_tts",
+      "voice": "Leda",
+      "duration_seconds": 21.72,
+      "integration_credits": 0.9833999999999999,
+      "sha256": "bffde36418fea87eb3b6cd17e5d05a5934c7ff8eac5b088df2beac7924aafd55",
+      "peak_pct": 0.0063,
+      "review": "technical-timing-validated",
+      "segments": [
+        "A tiga cawan kecil dan B dua cawan besar. Boleh terus pilih A sebagai paling banyak? Sentuh satu jawapan.",
+        "Ya, tiga lebih daripada dua.",
+        "Belum, sukat dengan cawan yang sama.",
+        "Tidak, dua lebih daripada tiga."
+      ],
+      "pilot_stem": false,
+      "windows": [
+        [
+          10.23,
+          12.4
+        ],
+        [
+          14.57,
+          16.92
+        ],
+        [
+          19.31,
+          21.55
+        ]
+      ],
+      "pronunciation_input": "ei tiga cawan kecil dan bi dua cawan besar. Boleh terus pilih ei sebagai paling banyak? Sentuh satu jawapan.\n\nYa, tiga lebih daripada dua.\n\nBelum, sukat dengan cawan yang sama.\n\nTidak, dua lebih daripada tiga."
+    },
+    "soalan-9": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fdde2b7617ca03e806867a23b95a1b13_speech_95adf523.audio",
+      "source": "base44-media-speech",
+      "model": "gemini_3_8_flash_tts",
+      "voice": "Leda",
+      "duration_seconds": 13.16,
+      "integration_credits": 0.5956,
+      "sha256": "22d9bb9e0e7aff8ae1f0587bcacd81356eaca2a26b5a66e619eb45dbafddc9b5",
+      "peak_pct": 0.0092,
+      "review": "technical-timing-validated",
+      "segments": [
+        "Pokok perlu tepat lima cawan. Jag mana sesuai? Sentuh satu jawapan.",
+        "A, empat cawan.",
+        "B, lima cawan.",
+        "C, enam cawan."
+      ],
+      "pilot_stem": false,
+      "windows": [
+        [
+          6.73,
+          8.36
+        ],
+        [
+          8.87,
+          10.68
+        ],
+        [
+          11.14,
+          12.96
+        ]
+      ],
+      "pronunciation_input": "Pokok perlu tepat lima cawan. Jag mana sesuai? Sentuh satu jawapan.\n\nei, empat cawan.\n\nbi, lima cawan.\n\nsi, enam cawan."
+    },
+    "soalan-8": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8f3f0fdb8ca2414c9e34f5db50a54530_speech_9d7aeba4.audio",
+      "source": "base44-media-speech",
+      "model": "gemini_3_8_flash_tts",
+      "voice": "Leda",
+      "duration_seconds": 11.08,
+      "integration_credits": 0.5022,
+      "sha256": "fcb2c5f5144f418aa8f3c96e848784233a3320a271713b01a310ded60458466b",
+      "peak_pct": 0.0256,
+      "review": "technical-timing-validated",
+      "segments": [
+        "Air masih ada selepas satu cawan dituang. Apa langkah seterusnya? Sentuh satu jawapan.",
+        "Berhenti.",
+        "Banding terus.",
+        "Terus sukat."
+      ],
+      "pilot_stem": false,
+      "windows": [
+        [
+          7.3,
+          8.14
+        ],
+        [
+          8.72,
+          9.91
+        ],
+        [
+          10.32,
+          11.02
+        ]
+      ],
+      "pronunciation_input": "Air masih ada selepas satu cawan dituang. Apa langkah seterusnya? Sentuh satu jawapan.\n\nBerhenti.\n\nBanding terus.\n\nTerus sukat."
     }
   }
 }
