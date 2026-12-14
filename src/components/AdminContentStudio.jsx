@@ -1,3 +1,4 @@
+import {kenaliWaktuAudioGaps} from "@/lib/kenaliWaktuTransferAudio.mjs";
 import {JAM_AUDIO_SCRIPTS,JAM_MISSION} from "@/data/kssr/kenaliJamDraft.mjs";
 import {READ_TIME,READ_SCRIPTS} from "@/data/kssr/sebutTulisWaktuDraft.mjs";
 import {publicMissionAudioUrl} from "../../base44/shared/numberMissionSuccess.mjs";
@@ -917,7 +918,11 @@ export default function AdminContentStudio() {
       const slots=isReadStudio?Object.keys(READ_SCRIPTS):isJamStudio?Object.keys(JAM_AUDIO_SCRIPTS):KW_REQUIRED_CLIPS;
       if (useSukuStudio) {
         const audio = sukuStudio.clips || {};
-        if (!slots.every(k => isReadStudio?publicMissionAudioUrl(audio[k],"6a3f271e41dc4ee0d0d5abdf"):typeof audio[k] === "string" && audio[k].startsWith("https://media.base44.com/files/public/"))) {
+        const assessment = activeLesson.blocks?.find(b=>b.block_type==="KNOWLEDGE_CHECK")?.content?.questions;
+        const incomplete = !isReadStudio&&!isJamStudio
+          ? kenaliWaktuAudioGaps(assessment,sukuStudio).length>0
+          : !slots.every(k => isReadStudio?publicMissionAudioUrl(audio[k],"6a3f271e41dc4ee0d0d5abdf"):typeof audio[k] === "string" && audio[k].startsWith("https://media.base44.com/files/public/"));
+        if (incomplete) {
           throw new Error("Audio Suku belum lengkap. Uji semua klip sebelum terbit.");
         }
       }

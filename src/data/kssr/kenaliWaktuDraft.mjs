@@ -1,3 +1,4 @@
+import transferTakes from "./kenaliWaktuTransferTakes.json" with {type:"json"};
 import transfer from "./kenaliWaktuTransferCore.json" with {type:"json"};
 import {GROUPED_LEDA_CLIPS} from "./kenaliWaktuGroupedLeda.mjs";
 // Modul Studio: waktu dalam sehari dan urutan peristiwa.
@@ -22,6 +23,7 @@ export const KENALI_WAKTU_DRAFT = {
     "sukuJourney": {
       "format": "studio-suku-v1",
       "completionMode": KENALI_WAKTU_COMPLETION,
+      transferTakes,
       "closingArt": "/kenali-waktu/misi-berjaya-suku-v2.svg",
       "siangMalam": [KW_DAY_TEXT,KW_NIGHT_COMPARE],
       "compareArt": KW_COMPARE_ART,
