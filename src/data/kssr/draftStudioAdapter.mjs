@@ -1,11 +1,11 @@
-import {studioClipsFromAssets} from "../../../base44/shared/studioVerifiedContracts.mjs";
+import {studioAudioUrl,studioClipsFromAssets} from "../../../base44/shared/studioVerifiedContracts.mjs";
 export const STUDIO_DRAFT_JOURNEY="studio-suku-draft-v1";
 export const draftGreeting="Hai, apa khabar? Dah sedia untuk mulakan pengembaraan hari ini?";
 const digitWords=["sifar","satu","dua","tiga","empat","lima","enam","tujuh","lapan","sembilan","sepuluh","sebelas"];
 const bmInteger=n=>n<12?digitWords[n]:n<20?digitWords[n-10]+" belas":n<100?digitWords[Math.floor(n/10)]+" puluh"+(n%10?" "+digitWords[n%10]:""):String(n);
 export const standaloneDigitsToMalay=text=>typeof text==="string"?text.replace(/\b\d+\b/g,m=>bmInteger(Number(m))):text;
 const required=(s,label)=>{if(typeof s!=="string"||!s.trim())throw new Error("Draf Studio: "+label);return s;};
-export function buildStudioDraftSpec(draft,{topicNumber,topic,skTitle,diagrams,clips={}}){
+export function buildStudioDraftSpec(draft,{topicNumber,topic,skTitle,diagrams,clips={},draftPreviewAssets={}}){
  const m=draft, id="kssr-m1-t"+topicNumber+"-"+m.id;
  if(!m.sp?.length||!m.teroka?.length||!m.cuba?.length||!m.ingat?.length||m.core?.length!==5||m.bonus?.length!==5)throw new Error("Draf Studio belum lengkap: "+id);
  const opening=m.opening, closing=m.closing;
@@ -36,8 +36,14 @@ export function buildStudioDraftSpec(draft,{topicNumber,topic,skTitle,diagrams,c
   ...Object.fromEntries(questions.flatMap((q,i)=>[["soalan-"+i+"-stem",q.stem+" Sentuh satu jawapan."],...q.options.map((o,j)=>["soalan-"+i+"-pilihan-"+j,o+"."]),["soalan-"+i+"-cuba",q.retry],["soalan-"+i+"-betul","Betul! "+q.explanation]]))
  };
  for(const k of Object.keys(scripts))scripts[k]=standaloneDigitsToMalay(scripts[k]);
+ // Partial Leda 3.8 assets are only available to Studio drafts. Publication
+ // still uses the separate complete-manifest contract on the server.
+ const previewClips=Object.fromEntries(Object.entries(draftPreviewAssets).filter(([k,a])=>
+  topicNumber===6&&["kenali-cecair","sukat-cecair","selesaikan-sukatan"].includes(m.id)&&
+  typeof scripts[k]==="string"&&a?.text===scripts[k]&&a.model==="gemini_3_8_flash_tts"&&
+  a.voice==="Leda"&&studioAudioUrl(a.url)).map(([k,a])=>[k,a.url]));
  const journey={format:STUDIO_DRAFT_JOURNEY,kind:m.id,diagrams,releaseReady:false,opening,closing,reference:m.reference,
-  spCodes:m.sp,explore:m.teroka,practice,cards:m.ingat,clips:studioClipsFromAssets(scripts,clips)||{},scripts};
+  spCodes:m.sp,explore:m.teroka,practice,cards:m.ingat,clips:studioClipsFromAssets(scripts,clips)||previewClips,scripts};
  return {id,topicNumber,topic,subtopic:m.title,skCode:m.sp[0].split(".").slice(0,2).join("."),skTitle,spCode:m.sp[0],spTitle:m.objective,title:m.title,tpLevel:topicNumber===6&&m.id==="selesaikan-sukatan"?"TP4":"TP2",
   story:{text:required(opening.text,"misi "+id),dialogue:opening.greeting||draftGreeting,helpContinuation:opening.task,sukuJourney:journey},
   iCanStatement:m.objective,

@@ -8,9 +8,10 @@ import officialTaxonomy from "@/data/officialCurriculumTaxonomy.json";
 import { buildKssrLesson, KSSR_MATEMATIK_TAHUN_1_LESSONS } from "@/data/kssr/matematikTahun1";
 import sukatanDrafts from "@/data/kssr/draf-studio-bab6.json";
 import sukatanLeda from "@/data/kssr/sukatanLedaClips.json";
+import bab6Leda38Draft from "@/data/kssr/bab6Leda38DraftClips.json";
 import { buildStudioDraftSpec, getDraftMissionExact } from "@/data/kssr/draftStudioAdapter.mjs";
 
-const SUKATAN_DRAFTS=sukatanDrafts.map(draft=>buildKssrLesson(buildStudioDraftSpec(draft,{topicNumber:6,topic:"Panjang, Jisim dan Isi Padu Cecair",skTitle:"Unit Bukan Piawai",diagrams:"sukatan-v1",clips:sukatanLeda[draft.id]||{}})));
+const SUKATAN_DRAFTS=sukatanDrafts.map(draft=>buildKssrLesson(buildStudioDraftSpec(draft,{topicNumber:6,topic:"Panjang, Jisim dan Isi Padu Cecair",skTitle:"Unit Bukan Piawai",diagrams:"sukatan-v1",clips:sukatanLeda[draft.id]||{},draftPreviewAssets:bab6Leda38Draft[draft.id]||{}})));
 import { resolveWidgetType } from "./lessonShellBuilder";
 
 export const KSSR_MATH_YEARS = [

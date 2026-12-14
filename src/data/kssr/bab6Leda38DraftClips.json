@@ -1,0 +1,56 @@
+{
+  "kenali-cecair": {
+    "cuba-0-1": {
+      "text": "Pilih butang Tanda setengah untuk isi Jag A.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b1f9462e29796803c56cf8eb0862de45_speech_2bdb16f5.audio",
+      "model": "gemini_3_8_flash_tts",
+      "voice": "Leda",
+      "source": "base44-media-speech",
+      "sha256": "0e86553b8e57e9df824aab5b1abcd46e1dd5a38d04281a0731bc0f8497683264",
+      "duration_seconds": 3.6,
+      "integration_credits": 0.1632,
+      "review": "owner-listening-pass",
+      "reviewed_at": "2026-12-14T05:16:52Z"
+    }
+  },
+  "sukat-cecair": {
+    "teroka-1": {
+      "text": "Bekas B rendah dan lebar. Gunakan cawan yang sama. Isi hingga tanda yang sama. Tuang ke dalam jag kosong yang lain. Ini satu cawan. Tekan Lihat contoh seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f44b9e8d765d66a2e079e8b129e150d1_speech_b9ec4e63.audio",
+      "model": "gemini_3_8_flash_tts",
+      "voice": "Leda",
+      "source": "base44-media-speech",
+      "sha256": "433ab2f0cd3fc973f4baa8e4c896d82c0e34db100236aef6bada662a87d8f5fb",
+      "duration_seconds": 13.28,
+      "integration_credits": 0.6022000000000001,
+      "review": "owner-listening-pass",
+      "reviewed_at": "2026-12-14T05:16:52Z"
+    },
+    "closing": {
+      "text": "Syabas! Bekas B ada lebih banyak air. Enam cawan lebih daripada empat cawan. Kedua-duanya disukat dengan cawan yang sama. Pokok pun sudah disiram. Terima kasih kerana membantu Suku!",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/85525928f25886ed3e42d1ea7a9dd5c4_speech_bf610a02.audio",
+      "model": "gemini_3_8_flash_tts",
+      "voice": "Leda",
+      "source": "base44-media-speech",
+      "sha256": "641e2586c114cf7aaa8e8328fbba6aa55e1a17f68088d0054a6ed2e316b12cff",
+      "duration_seconds": 13.76,
+      "integration_credits": 0.6244,
+      "review": "owner-listening-pass",
+      "reviewed_at": "2026-12-14T05:16:52Z"
+    }
+  },
+  "selesaikan-sukatan": {
+    "closing": {
+      "text": "Syabas! Tali A muat kerana panjangnya lima klip. Beg D lebih ringan kerana timbangannya tiga kiub. Jag B cukup tepat, empat cawan. Terima kasih kerana membantu Suku!",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1d36f99d39d4ea900e223a834768ac65_speech_98af446e.audio",
+      "model": "gemini_3_8_flash_tts",
+      "voice": "Leda",
+      "source": "base44-media-speech",
+      "sha256": "4e854bc8feeb6fef894be539f2c7307a4be9ed290838f275b3c72f7c6f05a66d",
+      "duration_seconds": 13.32,
+      "integration_credits": 0.6041000000000001,
+      "review": "owner-listening-pass",
+      "reviewed_at": "2026-12-14T05:16:52Z"
+    }
+  }
+}
