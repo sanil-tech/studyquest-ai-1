@@ -3,6 +3,13 @@ import transfer from "@/data/kssr/kenaliWaktuTransferCore.json";
 
 function Scene({tile}){
  if(!Number.isInteger(tile)||tile<0||tile>=transfer.tiles.length)return null;
+ if(tile===4||tile===5){
+  const {image,width,panelHeight}=transfer.directionPair;
+  return <div role="img" aria-label={transfer.tiles[tile]}
+   className="w-full rounded-xl border border-emerald-900/30 bg-no-repeat"
+   style={{aspectRatio:width+"/"+panelHeight,backgroundImage:'url("'+image+'")',
+    backgroundSize:"100% 200%",backgroundPosition:tile===4?"center top":"center bottom"}}/>;
+ }
  return <div role="img" aria-label={transfer.tiles[tile]}
   className="aspect-[3/2] w-full rounded-xl border border-emerald-900/30 bg-no-repeat"
   style={{backgroundImage:`url("${transfer.image}")`,backgroundSize:"200% 300%",
