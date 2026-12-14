@@ -131,7 +131,7 @@ export default function ReviewedStudioJourney({lesson,onFinish,rewardActions,onM
  if(calendar&&!preview&&(!verified||!rewardActions?.onCoreComplete||!rewardActions?.onBonusComplete))return <p role="status">Misi ini belum tersedia untuk murid.</p>;
  if(readTime&&!preview&&(!verified||!rewardActions?.onCoreComplete))return <p role="status">Sebut dan Tulis Waktu belum tersedia untuk murid.</p>;
  if(jam&&!preview&&(!verified||!rewardActions))return <p role="status">Kenali Jam dan Masa belum tersedia untuk murid.</p>;
- return <WangVoice.Provider value={{enabled:voice,mission:"studio",clips:{}}}>
+ return <WangVoice.Provider value={{enabled:voice,mission:"studio",clips:{},levels:media.calendarPresentation?.levels}}>
   <section className="mx-auto max-w-2xl space-y-4" aria-label="Pengembaraan Suku">
   <header className="flex flex-wrap items-center justify-center gap-3"><h2 className={title}>{lesson.meta?.title||"Kenali Waktu"}</h2>
    {newer&&!Object.keys(media.clips||{}).length?<small className="rounded-lg bg-amber-50 px-2 py-1 text-amber-950">Draf · audio Suku belum dijana</small>:<button type="button" aria-pressed={voice} className={WANG_BUTTON} onClick={()=>setVoice(x=>!x)}>Suara Suku: {voice?"Hidup":"Mati"}</button>}</header>
