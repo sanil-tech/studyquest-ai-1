@@ -21,7 +21,7 @@ test("Cuba renders for both Bab 5 Studio missions with and without a timed audio
  new Function("module","exports","require",code.outputFiles[0].text)(m,m.exports,createRequire(import.meta.url));
  for(const key of ["calendar","solve"]){
   const html=m.exports.render(key);
-  assert.match(html,/Cuba 1/);
+  assert.match(html.replaceAll("<!-- -->",""),/Cuba 1/);
   assert.match(html,/Pilihan jawapan/);
  }
 });
