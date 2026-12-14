@@ -5,7 +5,7 @@ const digitWords=["sifar","satu","dua","tiga","empat","lima","enam","tujuh","lap
 const bmInteger=n=>n<12?digitWords[n]:n<20?digitWords[n-10]+" belas":n<100?digitWords[Math.floor(n/10)]+" puluh"+(n%10?" "+digitWords[n%10]:""):String(n);
 export const standaloneDigitsToMalay=text=>typeof text==="string"?text.replace(/\b\d+\b/g,m=>bmInteger(Number(m))):text;
 const required=(s,label)=>{if(typeof s!=="string"||!s.trim())throw new Error("Draf Studio: "+label);return s;};
-export function buildStudioDraftSpec(draft,{topicNumber,topic,skTitle,diagrams,clips={},draftPreviewAssets={}}){
+export function buildStudioDraftSpec(draft,{topicNumber,topic,skTitle,diagrams,clips={},draftPreviewAssets={},draftPreviewTakes={}}){
  const m=draft, id="kssr-m1-t"+topicNumber+"-"+m.id;
  if(!m.sp?.length||!m.teroka?.length||!m.cuba?.length||!m.ingat?.length||m.core?.length!==5||m.bonus?.length!==5)throw new Error("Draf Studio belum lengkap: "+id);
  const opening=m.opening, closing=m.closing;
@@ -42,8 +42,25 @@ export function buildStudioDraftSpec(draft,{topicNumber,topic,skTitle,diagrams,c
   topicNumber===6&&["kenali-cecair","sukat-cecair","selesaikan-sukatan"].includes(m.id)&&
   typeof scripts[k]==="string"&&a?.text===scripts[k]&&a.model==="gemini_3_8_flash_tts"&&
   a.voice==="Leda"&&studioAudioUrl(a.url)).map(([k,a])=>[k,a.url]));
+ const choiceTakes={};
+ if(topicNumber===6&&m.id==="kenali-cecair")for(const [prefix,take] of Object.entries(draftPreviewTakes)){
+  if(!take||!Array.isArray(take.segments)||!Array.isArray(take.windows)||
+   take.voice!=="Leda"||take.model!=="gemini_3_8_flash_tts"||!studioAudioUrl(take.url)||
+   !Number.isFinite(take.duration_seconds)||take.duration_seconds<=0)continue;
+  const stemKey=prefix.startsWith("soalan-")?prefix+"-stem":prefix;
+  if(typeof scripts[stemKey]!=="string")continue;
+  const optionKeys=Object.keys(scripts).filter(k=>k.startsWith(prefix+"-pilihan-"));
+  if(optionKeys.length<2||take.windows.length!==optionKeys.length)continue;
+  const intro=take.pilot_stem===true?previewClips[stemKey]:null;
+  if(take.pilot_stem&&!intro)continue;
+  const texts=(intro?optionKeys:[stemKey,...optionKeys]).map(k=>scripts[k]);
+  if(take.segments.length!==texts.length||!texts.every((t,i)=>t===take.segments[i])||
+    !take.windows.every((w,i)=>Array.isArray(w)&&w.length===2&&w.every(Number.isFinite)&&
+      w[0]>=0&&w[1]>w[0]&&w[1]<=take.duration_seconds&&(!i||take.windows[i-1][1]<=w[0])))continue;
+  choiceTakes[prefix]={url:take.url,windows:take.windows,stemKey,intro};
+ }
  const journey={format:STUDIO_DRAFT_JOURNEY,kind:m.id,diagrams,releaseReady:false,opening,closing,reference:m.reference,
-  spCodes:m.sp,explore:m.teroka,practice,cards:m.ingat,clips:studioClipsFromAssets(scripts,clips)||previewClips,scripts};
+  spCodes:m.sp,explore:m.teroka,practice,cards:m.ingat,clips:studioClipsFromAssets(scripts,clips)||previewClips,...(Object.keys(choiceTakes).length?{choiceTakes}:{}),scripts};
  return {id,topicNumber,topic,subtopic:m.title,skCode:m.sp[0].split(".").slice(0,2).join("."),skTitle,spCode:m.sp[0],spTitle:m.objective,title:m.title,tpLevel:topicNumber===6&&m.id==="selesaikan-sukatan"?"TP4":"TP2",
   story:{text:required(opening.text,"misi "+id),dialogue:opening.greeting||draftGreeting,helpContinuation:opening.task,sukuJourney:journey},
   iCanStatement:m.objective,

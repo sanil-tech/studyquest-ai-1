@@ -54,6 +54,8 @@ export default function StudioDraftJourney({lesson,onExit,onPreviewComplete,live
  const repeatedMeasure=phase===2&&!taskDone&&task.interaction==="measure-build-compare"&&step<task.visual.rows.length;
  const taskPlan=phase===2&&!taskDone&&(!taskWrong||repeatedMeasure)?spokenChoicePlan(media.clips,"cuba-"+taskIndex+"-"+step,stepSpec.options,"cuba-"+taskIndex+"-"+step):null;
  const quizPlan=(phase===4||page==="bonus")&&answer===null?spokenChoicePlan(media.clips,"soalan-"+qIndex,q.options):null;
+ const taskTake=!live&&phase===2&&!taskDone&&!taskWrong?media.choiceTakes?.["cuba-"+taskIndex+"-"+step]:null;
+ const quizTake=!live&&(phase===4||page==="bonus")&&answer===null?media.choiceTakes?.["soalan-"+qIndex]:null;
  const noAudio=Object.keys(media.clips||{}).length===0;
  const goodCue=narrated?"ready":undefined;
  const resetQuestion=()=>{setAnswer(null);setChecked(null);setError("");setReplay(x=>x+1);};
@@ -145,7 +147,7 @@ export default function StudioDraftJourney({lesson,onExit,onPreviewComplete,live
  {noAudio?<small>Draf · audio Suku belum dijana</small>:<button type="button" aria-pressed={voice} className={WANG_BUTTON} onClick={()=>setVoice(x=>!x)}>Suara Suku: {voice?"Hidup":"Mati"}</button>}</header>
  {page==="core"&&<StudyQuestPreviewTrail stage={Math.min(phase,4)} furthest={Math.min(furthest,4)} done={phase===5} onSelect={pickPhase}/>}
  <article className={card}>
- {!quizPlan&&(!taskPlan||repeatedMeasure&&taskWrong)&&media.clips?.[cue]&&<WangNarration key={cue+":"+replay} slot={cue} clipUrl={media.clips[cue]} playbackRate={.88} waitForArt={cue==="opening"||cue==="closing"}
+ {!quizPlan&&!quizTake&&!taskTake&&(!taskPlan||repeatedMeasure&&taskWrong)&&media.clips?.[cue]&&<WangNarration key={cue+":"+replay} slot={cue} clipUrl={media.clips[cue]} playbackRate={.88} waitForArt={cue==="opening"||cue==="closing"}
   onTime={demo||firstClipDemo||weighDemo||weightDemo||bodyDemo?seconds=>visualTime(cue,seconds):undefined} onStatus={x=>{visualStatus(cue,x);if(["ended","blocked","disabled"].includes(x))setClipDone(cue);else setClipDone("");}}/>}
  {page==="bonus-intro"?<><h3 className={title}>Latihan Bonus</h3><p>Nak cuba lagi? Jom jawab lima soalan bonus.</p>{action("Mula Bonus",startBonus)}</>:
  page==="bonus-done"?<><h3 className={title}>Syabas! Bonus selesai.</h3>{live?<SubtopicRewardNotice reward={settlement.bonus}/>:<p>Pratonton · +5 syiling contoh</p>}{action("Kembali ke Misi Berjaya",()=>setPage("core"))}</>:
@@ -167,7 +169,7 @@ export default function StudioDraftJourney({lesson,onExit,onPreviewComplete,live
  {example<media.explore.length-1?action("Lihat contoh seterusnya",()=>setExample(i=>i+1)):action("Pergi ke Cuba",()=>go(2))}</div></>:
  phase===2?<><h3 className={title}>Cuba · {taskIndex+1} / {media.practice.length}</h3>
  <p className="font-bold">{taskDone?task.feedback:stepSpec.say}</p>{diagram(task.visual,{phase:step,task,done:taskDone,onPick:taskDone?undefined:doTask,options:taskDone?[]:stepSpec.options,measureCounts})}
- {!taskDone&&(taskPlan?<SpokenChoiceButtons key={"task-"+taskIndex+"-"+step} plan={taskPlan} choices={stepSpec.options} label="Pilihan tindakan" active={!taskWrong} locked={false} selected={null} onChoose={i=>doTask(stepSpec.options[i])} onRestart={repeatedMeasure?()=>setTaskWrong(false):undefined} retainAudioOnAction={repeatedMeasure} rate={.88} onCue={visualStatus}/>:
+ {!taskDone&&(taskPlan||taskTake?<SpokenChoiceButtons key={"task-"+taskIndex+"-"+step} plan={taskPlan} continuousTake={taskTake} choices={stepSpec.options} label="Pilihan tindakan" active={!taskWrong} locked={false} selected={null} onChoose={i=>doTask(stepSpec.options[i])} onRestart={repeatedMeasure?()=>setTaskWrong(false):undefined} retainAudioOnAction={repeatedMeasure} rate={.88} onCue={visualStatus}/>:
  <div role="group" aria-label="Pilihan tindakan" className="grid gap-2 sm:grid-cols-2" data-suku-actions={goodCue}>
  {stepSpec.options.map(o=><button type="button" key={o} className={WANG_BUTTON+" leading-snug"} onClick={()=>doTask(o)}><span aria-hidden="true">{sukatanIcon(o)}</span>{o}</button>)}</div>)}
  {taskWrong&&<p role="status">Cuba lagi. {stepSpec?.hint||task.hint}</p>}
@@ -187,7 +189,7 @@ export default function StudioDraftJourney({lesson,onExit,onPreviewComplete,live
  {revealed&&action(memory===media.cards.length-1?"Pergi ke Pengukuhan":"Kad seterusnya",()=>{if(memory===media.cards.length-1){go(4);return;}setMemory(x=>x+1);reveal(false);})}</>:
  <><h3 className={title}>{page==="bonus"?"Bonus":"Pengukuhan"} · Soalan {index+1} / 5</h3>
  <p className="font-bold">{q.stem}</p>{diagram(q.visual,{hideFocus:true})}
- <SpokenChoiceButtons key={qIndex+":"+replay} plan={quizPlan} choices={q.options} label="Pilihan jawapan" selected={answer} locked={right||saving} active={answer===null&&!saving} onChoose={chooseAnswer} onRestart={resetQuestion} groupCue={goodCue} rate={.88} onCue={visualStatus}/>
+ <SpokenChoiceButtons key={qIndex+":"+replay} plan={quizPlan} continuousTake={quizTake} choices={q.options} label="Pilihan jawapan" selected={answer} locked={right||saving} active={answer===null&&!saving} onChoose={chooseAnswer} onRestart={resetQuestion} groupCue={goodCue} rate={.88} onCue={visualStatus}/>
  {answer!==null&&<p role="status">{(right?"Betul! "+feedback:"Cuba lagi. "+(q.retry||"Lihat rajah."))}</p>}
  {serverError&&<p role="alert">{serverError}</p>}{saving?<button type="button" disabled className={WANG_PRIMARY}>Sedang menyemak…</button>:right&&action(index<4?"Soalan seterusnya":page==="bonus"?"Selesai Bonus":"Selesai",nextQuestion)}</>}
  </article>
