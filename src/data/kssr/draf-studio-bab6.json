@@ -3683,9 +3683,9 @@
         "steps": [
           {
             "say": "Sentuh gambar Jarak dua tiang. Kemudian bilang klip pada rajah.",
-            "target": "Ukur jarak tiang",
+            "target": "Ukur jarak dua tiang",
             "options": [
-              "Ukur jarak tiang"
+              "Ukur jarak dua tiang"
             ],
             "focus": "Jarak dua tiang"
           },
@@ -3712,7 +3712,7 @@
           }
         ],
         "items": [
-          "Ukur jarak tiang",
+          "Ukur jarak dua tiang",
           "Empat klip",
           "Lima klip",
           "Enam klip",
@@ -3749,7 +3749,7 @@
         },
         "interaction": "measure-compare",
         "tapOrder": [
-          "Ukur jarak tiang",
+          "Ukur jarak dua tiang",
           "Lima klip",
           "Tali A"
         ]
