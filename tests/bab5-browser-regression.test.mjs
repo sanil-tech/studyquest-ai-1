@@ -15,7 +15,7 @@ test("Cuba renders for both Bab 5 Studio missions with and without a timed audio
      media:d.story.sukuJourney,tasks:d.practice.seed_data.items,
    }));
  }
- `},bundle:true,write:false,platform:"node",format:"cjs",jsx:"automatic",
+ `},bundle:true,write:false,platform:"node",format:"cjs",jsx:"automatic",loader:{".css":"empty"},
  alias:{"@/components":"./src/components","@/data":"./src/data","@/lib":"./src/lib"},logLevel:"silent"});
  const m={exports:{}};
  new Function("module","exports","require",code.outputFiles[0].text)(m,m.exports,createRequire(import.meta.url));
