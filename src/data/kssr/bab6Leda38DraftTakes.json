@@ -1,1 +1,424 @@
-{}
+{
+  "kenali-cecair": {
+    "cuba-0-0": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5377889197c4bbe7fb84415ba346e778_speech_a86c615c.audio",
+      "source": "base44-media-speech",
+      "model": "gemini_3_8_flash_tts",
+      "voice": "Leda",
+      "segments": [
+        "Sentuh gambar jag yang kosong.",
+        "Jag A.",
+        "Jag B.",
+        "Jag C.",
+        "Jag D."
+      ],
+      "pilot_stem": false,
+      "windows": [
+        [
+          2.73,
+          3.52
+        ],
+        [
+          4.11,
+          4.94
+        ],
+        [
+          5.46,
+          6.31
+        ],
+        [
+          6.81,
+          7.52
+        ]
+      ],
+      "duration_seconds": 7.72,
+      "integration_credits": 0.3491,
+      "sha256": "fbb14b4ecce339cc7cecc033ebc10571bdf1cb8cdcd8078c14c86a6cab2c68ea",
+      "peak_pct": 0.0135,
+      "review": "technical-timing-validated"
+    },
+    "cuba-0-1": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/61155f6e7e74850a9e992ced1efff798_speech_50b50242.audio",
+      "source": "base44-media-speech",
+      "model": "gemini_3_8_flash_tts",
+      "voice": "Leda",
+      "segments": [
+        "Tanda suku.",
+        "Tanda setengah.",
+        "Tanda penuh."
+      ],
+      "pilot_stem": true,
+      "windows": [
+        [
+          0.14,
+          1.3
+        ],
+        [
+          2.04,
+          3.27
+        ],
+        [
+          3.94,
+          4.97
+        ]
+      ],
+      "duration_seconds": 5.16,
+      "integration_credits": 0.23339999999999997,
+      "sha256": "2474e0b4b6e2c13f9bad2df859d58f0385a3520472432d9472795c330be60164",
+      "peak_pct": 0.0436,
+      "review": "technical-timing-validated"
+    },
+    "cuba-1-0": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b977c65fd9aaac2e5d1d97a5ceec142d_speech_73093601.audio",
+      "source": "base44-media-speech",
+      "model": "gemini_3_8_flash_tts",
+      "voice": "Leda",
+      "segments": [
+        "Tiga botol ini sama besar. Sentuh gambar botol yang berisi paling sedikit air.",
+        "Botol A.",
+        "Botol B.",
+        "Botol C."
+      ],
+      "pilot_stem": false,
+      "windows": [
+        [
+          7.04,
+          8.07
+        ],
+        [
+          9.09,
+          9.93
+        ],
+        [
+          11.03,
+          11.81
+        ]
+      ],
+      "duration_seconds": 11.96,
+      "integration_credits": 0.5412999999999999,
+      "sha256": "60ce2c94ce84cd41cf29674e44b20f2ef1ce4b8001d6746dbe5f34953c2b48e6",
+      "peak_pct": 0.015,
+      "review": "technical-timing-validated"
+    },
+    "soalan-0": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/45492bcbec79b19bac2b3d3d4ac4aeb7_speech_b5f89af2.audio",
+      "source": "base44-media-speech",
+      "model": "gemini_3_8_flash_tts",
+      "voice": "Leda",
+      "segments": [
+        "Gelas mana kosong? Sentuh satu jawapan.",
+        "Gelas D.",
+        "Gelas B.",
+        "Gelas A."
+      ],
+      "pilot_stem": false,
+      "windows": [
+        [
+          4.39,
+          5.35
+        ],
+        [
+          6.24,
+          7.18
+        ],
+        [
+          8.03,
+          8.92
+        ]
+      ],
+      "duration_seconds": 9,
+      "integration_credits": 0.4069,
+      "sha256": "fb81d02f10d2ff7fd5281600cb31de5f30b1151933c9606c943c5aea80f8cb7d",
+      "peak_pct": 0.0065,
+      "review": "technical-timing-validated"
+    },
+    "soalan-1": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b1c4d2ae5aac899f0f563e94bce4ec02_speech_488f5072.audio",
+      "source": "base44-media-speech",
+      "model": "gemini_3_8_flash_tts",
+      "voice": "Leda",
+      "segments": [
+        "Gelas mana berisi suku? Sentuh satu jawapan.",
+        "Gelas C.",
+        "Gelas A.",
+        "Gelas D."
+      ],
+      "pilot_stem": false,
+      "windows": [
+        [
+          4.63,
+          5.56
+        ],
+        [
+          6.3,
+          7.29
+        ],
+        [
+          8.08,
+          9.05
+        ]
+      ],
+      "duration_seconds": 9.28,
+      "integration_credits": 0.4197,
+      "sha256": "f165ee092aed5c50d20d0ac452fe60f0928e7458bc94cf639012d1bcf6080d79",
+      "peak_pct": 0.0992,
+      "review": "technical-timing-validated"
+    },
+    "soalan-2": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8bee466cff8eebaca103982091dc3f52_speech_851efc72.audio",
+      "source": "base44-media-speech",
+      "model": "gemini_3_8_flash_tts",
+      "voice": "Leda",
+      "segments": [
+        "Gelas mana penuh? Sentuh satu jawapan.",
+        "Gelas D.",
+        "Gelas C.",
+        "Gelas A."
+      ],
+      "pilot_stem": false,
+      "windows": [
+        [
+          4.21,
+          5.25
+        ],
+        [
+          6.2,
+          7.18
+        ],
+        [
+          8.11,
+          9.09
+        ]
+      ],
+      "duration_seconds": 9.2,
+      "integration_credits": 0.41589999999999994,
+      "sha256": "13511e07254411bc3e5d2f9c1d4623aae13c06108415f16092243420e4813871",
+      "peak_pct": 0.0448,
+      "review": "technical-timing-validated"
+    },
+    "soalan-3": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1b456a6724b47425734b85ce7d4a2d33_speech_8654be7e.audio",
+      "source": "base44-media-speech",
+      "model": "gemini_3_8_flash_tts",
+      "voice": "Leda",
+      "segments": [
+        "Gelas mana berisi setengah? Sentuh satu jawapan.",
+        "Gelas A.",
+        "Gelas D.",
+        "Gelas C."
+      ],
+      "pilot_stem": false,
+      "windows": [
+        [
+          4.29,
+          5.28
+        ],
+        [
+          5.89,
+          6.92
+        ],
+        [
+          7.49,
+          8.36
+        ]
+      ],
+      "duration_seconds": 8.56,
+      "integration_credits": 0.38739999999999997,
+      "sha256": "14544ba9fd49d88c0696d730246a2599b08d63f753a8002c3f1d6ac24018e443",
+      "peak_pct": 0.0394,
+      "review": "technical-timing-validated"
+    },
+    "soalan-4": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6e8ec491a564ffe1c91088f19cfc8caf_speech_c2c4b8eb.audio",
+      "source": "base44-media-speech",
+      "model": "gemini_3_8_flash_tts",
+      "voice": "Leda",
+      "segments": [
+        "Dua jag serupa sama-sama berisi setengah. Bagaimana isi padunya? Sentuh satu jawapan.",
+        "Jag A lebih banyak.",
+        "Jag B lebih banyak.",
+        "Sama banyak."
+      ],
+      "pilot_stem": false,
+      "windows": [
+        [
+          8.32,
+          9.61
+        ],
+        [
+          10.51,
+          11.83
+        ],
+        [
+          12.48,
+          13.28
+        ]
+      ],
+      "duration_seconds": 13.52,
+      "integration_credits": 0.6124,
+      "sha256": "34c0084f4a06f8486c9b5098041d57bc3b4b5b5517c965fd0d5b55de9df74fed",
+      "peak_pct": 0.0308,
+      "review": "technical-timing-validated"
+    },
+    "soalan-5": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/57e5298238a22cbce3038d09956a873d_speech_520d8888.audio",
+      "source": "base44-media-speech",
+      "model": "gemini_3_8_flash_tts",
+      "voice": "Leda",
+      "segments": [
+        "Bekas mana paling sedikit air? Sentuh satu jawapan.",
+        "Bekas A.",
+        "Bekas B.",
+        "Bekas C."
+      ],
+      "pilot_stem": false,
+      "windows": [
+        [
+          4.86,
+          5.85
+        ],
+        [
+          6.53,
+          7.46
+        ],
+        [
+          8.03,
+          8.91
+        ]
+      ],
+      "duration_seconds": 9.12,
+      "integration_credits": 0.41269999999999996,
+      "sha256": "df080f9d393d803e61fb8549236601791e7d5e21c4cee21e65317c5ae8de2d86",
+      "peak_pct": 0.0215,
+      "review": "technical-timing-validated"
+    },
+    "soalan-6": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2e65582aead5f472df7056a063a3e7e7_speech_89fecf70.audio",
+      "source": "base44-media-speech",
+      "model": "gemini_3_8_flash_tts",
+      "voice": "Leda",
+      "segments": [
+        "Gelas tinggi dan mangkuk lebar sukar dibandingkan. Apa boleh kamu buat? Sentuh satu jawapan.",
+        "Sukat dengan cawan sama.",
+        "Pilih yang tinggi.",
+        "Pilih yang lebar."
+      ],
+      "pilot_stem": false,
+      "windows": [
+        [
+          7.58,
+          9.5
+        ],
+        [
+          10.04,
+          11.33
+        ],
+        [
+          11.74,
+          12.79
+        ]
+      ],
+      "duration_seconds": 13.04,
+      "integration_credits": 0.5912999999999999,
+      "sha256": "6962ad323adc65454a3311635c699b6efb41665fdc6595f7a6e62d09e9a8e1a9",
+      "peak_pct": 0.0336,
+      "review": "technical-timing-validated"
+    },
+    "soalan-7": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/81052bd3fc0ec955f56ad5433df667ea_speech_35868d24.audio",
+      "source": "base44-media-speech",
+      "model": "gemini_3_8_flash_tts",
+      "voice": "Leda",
+      "segments": [
+        "Botol diisi daripada separuh hingga penuh. Apakah perubahan air? Sentuh satu jawapan.",
+        "Berkurang.",
+        "Tidak berubah.",
+        "Bertambah."
+      ],
+      "pilot_stem": false,
+      "windows": [
+        [
+          7.01,
+          7.83
+        ],
+        [
+          8.56,
+          9.47
+        ],
+        [
+          10.18,
+          10.99
+        ]
+      ],
+      "duration_seconds": 11.16,
+      "integration_credits": 0.5058,
+      "sha256": "c583b63fa00d45be11595fef60771ebbb78e04a2074656a1de445c9b97228a07",
+      "peak_pct": 0.0127,
+      "review": "technical-timing-validated"
+    },
+    "soalan-8": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b85d89c298cc7919912c93c16488aa1b_speech_a5be1084.audio",
+      "source": "base44-media-speech",
+      "model": "gemini_3_8_flash_tts",
+      "voice": "Leda",
+      "segments": [
+        "Jag A penuh, jag B kosong. Jag mana ada air? Sentuh satu jawapan.",
+        "Jag B.",
+        "Jag A.",
+        "Kedua-duanya."
+      ],
+      "pilot_stem": false,
+      "windows": [
+        [
+          7.31,
+          8.08
+        ],
+        [
+          8.52,
+          9.29
+        ],
+        [
+          9.81,
+          10.74
+        ]
+      ],
+      "duration_seconds": 10.96,
+      "integration_credits": 0.4959,
+      "sha256": "6e6a1c9ecd1aa8b6dbf277ee965f86eb1c231fc56de23cdd9a1f17ca43ca0f53",
+      "peak_pct": 0.0163,
+      "review": "technical-timing-validated"
+    },
+    "soalan-9": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a3f0f61a3b6c3f7d1914409847bc4bf6_speech_c588cce1.audio",
+      "source": "base44-media-speech",
+      "model": "gemini_3_8_flash_tts",
+      "voice": "Leda",
+      "segments": [
+        "Dua botol serupa penuh. Aina minum sedikit dari botol kiri. Mana kini lebih banyak air? Sentuh satu jawapan.",
+        "Botol kanan.",
+        "Botol kiri.",
+        "Sama banyak."
+      ],
+      "pilot_stem": false,
+      "windows": [
+        [
+          9.13,
+          10.03
+        ],
+        [
+          10.66,
+          11.53
+        ],
+        [
+          12.1,
+          12.93
+        ]
+      ],
+      "duration_seconds": 13.2,
+      "integration_credits": 0.5982999999999999,
+      "sha256": "2d2b582552061b122872fe6f2a9f682942aca1c00a18977789aba98bb5d0570a",
+      "peak_pct": 0.0161,
+      "review": "technical-timing-validated"
+    }
+  }
+}
