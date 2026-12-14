@@ -1,5 +1,5 @@
 import React,{useContext,useState} from "react";
-import {BookOpen,CalendarDays,Check,Clock3,CloudMoon,Compass,Droplets,MapPin,RotateCcw,Sun} from "lucide-react";
+import {BookOpen,CalendarDays,CalendarRange,Check,Clock3,CloudMoon,Compass,Droplets,MapPin,RotateCcw,Sun} from "lucide-react";
 import {WangVoice,WangNarration} from "@/components/wang/WangNarration";
 import {WANG_BUTTON,WANG_PRIMARY} from "@/components/wang/wangButtons.mjs";
 import SpokenChoiceButtons from "./SpokenChoiceButtons";
@@ -67,7 +67,7 @@ function InvitationStory({ending,media,onArtReady}){
    <img data-story-panel src={scene.url} alt={scene.alt} width="1440" height="720" onLoad={onArtReady} onError={onArtReady} className="block aspect-[2/1] h-auto w-full object-contain"/>
    <ul aria-label={ending?"Tiga kad siap":"Tiga kad kosong"} className="relative z-10 m-0 grid list-none grid-cols-3 items-stretch gap-2 bg-amber-50 px-2 pb-2 pt-2 sm:absolute sm:bottom-[5%] sm:left-[42%] sm:right-[3%] sm:gap-2 sm:bg-transparent sm:p-0">
     {media.missionCards.map(([label,value],i)=>{
-     const Icon=i===0?Clock3:i===1?CalendarDays:Sun;
+     const Icon=i===0?Clock3:i===1?CalendarDays:CalendarRange;
      return <li key={label} data-invitation-card={label} className={"relative flex min-h-[7rem] min-w-0 flex-col items-center gap-1 rounded-xl border border-b-[5px] px-1 pb-2 pt-4 text-center leading-tight text-emerald-950 shadow-[0_5px_7px_#3f220f45] sm:px-2 "+invitationCardStyles[i]}>
       <span aria-hidden="true" className="absolute inset-x-0.5 bottom-0.5 top-0.5 rounded-[0.55rem] border border-white/80"/>
       {ending&&<span aria-hidden="true" className="absolute -top-1.5 right-1.5 grid size-5 place-items-center rounded-full border border-white bg-emerald-800 text-white shadow-sm"><Check className="size-3"/></span>}
