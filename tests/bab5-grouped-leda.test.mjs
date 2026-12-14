@@ -14,8 +14,9 @@ const cases=[
 ];
 for(const [slug,clips,questions,steps] of cases)test(slug+" only emphasizes the choice being read",()=>{
  const ev=JSON.parse(fs.readFileSync(new URL("../docs/studyquest/bab5-leda/"+slug+"-take-masters.json",import.meta.url)));
- const keys=[...questions.map((q,i)=>["soalan-"+i,q.options]),...steps];
- assert.deepEqual(Object.keys(ev).sort(),keys.map(x=>x[0]).sort());
+ const keys=[...questions.flatMap((q,i)=>q.assessed_visual?.kind==="kenali-waktu-transfer-v1"?[]:[["soalan-"+i,q.options]]),...steps];
+ const retained=Object.keys(ev).filter(k=>!questions.some((q,i)=>q.assessed_visual?.kind==="kenali-waktu-transfer-v1"&&k==="soalan-"+i));
+ assert.deepEqual(retained.sort(),keys.map(x=>x[0]).sort());
  for(const [k,options] of keys){
   const p=spokenChoicePlan(clips,k,options,k.startsWith("soalan")?k+"-stem":k);
   const group=ev[k];

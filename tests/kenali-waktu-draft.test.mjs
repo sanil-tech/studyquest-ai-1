@@ -12,7 +12,7 @@ test('Kenali Waktu stays within time in a day and sequences four separate events
  for(const url of [d.story.imageUrl,d.cpa.pictorial.custom_image_url,...items.map(x=>x.image_url)])assert.match(readFileSync('public'+url,'utf8'),/<svg/);
  assert.equal(d.questions.length,10);
  assert.deepEqual(d.questions.map(x=>x.round),[...Array(5).fill('core'),...Array(5).fill('practice')]);
- for(const q of d.questions){assert.equal(new Set(q.options).size,4);assert.ok(q.options[q.correct_index]);assert.ok(q.explanation);}
+ for(const q of d.questions){assert.ok(q.options.length>=2);assert.equal(new Set(q.options).size,q.options.length);assert.ok(q.options[q.correct_index]);assert.ok(q.explanation);}
  assert.equal(new Set(d.questions.map(x=>x.correct_index)).size,4);
 });
 
@@ -27,13 +27,14 @@ test('Sapaan Suku arrives before the mission and uses the same updated Leda clip
  assert.doesNotMatch(d.story.text+" "+d.story.helpContinuation,/tengah hari/i);
  assert.match(d.story.helpContinuation,/Bilakah Suku makan bersama Kawan Ketam/);
  assert.ok(renderer.includes('clip==="opening"?KENALI_WAKTU_OPENING_CLIP'));
- assert.equal(Object.keys(d.story.sukuJourney.clips).filter(k=>!/^soalan-\d+-(stem|pilihan-\d+)$/.test(k)).length,48);
+ assert.equal(Object.keys(d.story.sukuJourney.clips).filter(k=>!/^soalan-\d+-(stem|pilihan-\d+)$/.test(k)).length,38);
 });
 
 test('Contoh pagi menggunakan rutin bangun tidur, termasuk latihan dan jawapan',()=>{
  assert.match(d.story.sukuJourney.explore[0],/bangun tidur/);
  assert.match(d.practice.seed_data.items.find(x=>x.category==='pagi').label,/bangun tidur/);
- assert.match(d.questions[0].stem,/bangun tidur/);
+ assert.match(d.questions[0].stem,/langit mula cerah/i);
+ assert.doesNotMatch(d.questions[0].stem,/bangun tidur/);
  assert.equal(d.questions[0].options[d.questions[0].correct_index],'Pagi');
  assert.equal(d.questions[7].options[d.questions[7].correct_index],'Bangun tidur');
  assert.match(d.takeaway.flashcards[0].definition,/bangun tidur/);

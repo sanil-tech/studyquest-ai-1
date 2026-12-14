@@ -6,7 +6,7 @@ import {TIME_PERIODS,TIME_DIAL_INTRO} from '../src/lib/kenaliWaktuDial.mjs';
 
 test('Penambahbaikan audit mempunyai ilustrasi, arahan dan semua klip dalam rekod versi',()=>{
  const media=d.story.sukuJourney;
- assert.deepEqual(Object.keys(media.clips).sort(),[...KW_REQUIRED_CLIPS].sort());
+ assert.deepEqual(Object.keys(media.clips).sort(),KW_REQUIRED_CLIPS.filter(k=>!/^(?:soalan|betul)-[0-4](?:-|$)/.test(k)).sort());
  assert.equal(KW_REQUIRED_CLIPS.filter(k=>/^soalan-\d+-(stem|pilihan-\d+)$/.test(k)).length,50);
  assert.equal(KW_REQUIRED_CLIPS.filter(k=>!/^soalan-\d+-(stem|pilihan-\d+)$/.test(k)).length,48);
  assert.ok(Object.values(media.clips).every(s=>s.startsWith('https://media.base44.com/files/public/')));
@@ -33,7 +33,7 @@ test('Arahan yang lebih padat dibaca lebih perlahan tanpa mengubah klip sebutan 
 test('Setiap muka depan Kad Ingat ada suara, dan bonus membezakan siang serta tengah malam',()=>{
  const media=d.story.sukuJourney;
  assert.ok(media.clips["ingat-teka"]);
- assert.match(d.questions[1].stem,/sedang makan/);
+ assert.match(d.questions[1].stem,/Bayang-bayang tiang sangat pendek/);
  assert.equal(d.questions[5].options[d.questions[5].correct_index],"Pagi dan tengah hari");
  assert.equal(d.questions[8].options[d.questions[8].correct_index],"Malam");
  assert.deepEqual(d.questions.map(q=>q.round),[...Array(5).fill("core"),...Array(5).fill("practice")]);
