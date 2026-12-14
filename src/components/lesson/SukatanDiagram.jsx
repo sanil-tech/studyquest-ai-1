@@ -236,6 +236,8 @@ function Liquids({spec,task,phase=-1,done,onPick,options,spokenChoice,cueInProgr
  const n=pouring?(task?.interaction==="pour"?Math.min(phase,spec.total):spec.placed):0;
  const rows=pouring?[{label:spec.source,amount:spec.total-n},{label:"Jag kosong",amount:n}]:spec.mode==="different-shapes"?[{label:"Gelas tinggi",amount:3},{label:"Mangkuk lebar",amount:2}]:spec.rows.map((r,i)=>({...r,amount:task?.interaction==="fill"&&i===0&&done?2:r.amount}));
  const max=pouring?spec.total:spec.quarters||4;
+ // Both worked examples use the same six-cup receiving jug; source levels keep their own capacity.
+ const receivingJugCapacity=6;
  return <div className={demonstration?"grid grid-cols-3 items-stretch gap-1.5 sm:gap-3":"flex flex-wrap justify-center gap-2"}>{rows.flatMap((r,i)=>{
   const focus=spec.focus===r.label;
   const isDifferent=spec.mode==="different-shapes";
@@ -244,7 +246,8 @@ function Liquids({spec,task,phase=-1,done,onPick,options,spokenChoice,cueInProgr
   const x=sourceShape?(84-width)/2:isDifferent?(i===0?26:9):22;
   const bottom=95;
   const h=sourceShape==="tall"?78:sourceShape==="wide"?49:isDifferent&&i===1?43:66;
-  const rise=(r.amount/max)*h;
+  const capacity=demonstration&&i===1?receivingJugCapacity:max;
+  const rise=(r.amount/capacity)*h;
   const mark=defs+"-"+i;
   const top=bottom-h;
   const lit=Boolean(spokenChoice===r.label||cueInProgress&&!hideFocus&&focus);
