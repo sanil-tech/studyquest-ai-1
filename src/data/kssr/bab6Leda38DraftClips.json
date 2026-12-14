@@ -170,16 +170,17 @@
     },
     "cuba-1-betul": {
       "text": "Botol C berisi suku. Itu yang paling sedikit. Tekan Pergi ke Ingat.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b349bbc0f3c8590823ac76518614bab1_speech_56168fa4.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ada308c6aee22b9b138415c1d82436d7_speech_02260177.audio",
       "voice": "Leda",
       "model": "gemini_3_8_flash_tts",
       "source": "base44-media-speech",
-      "sha256": "362a566d490b9b4bad1839cca5745df4cc22c001cf011d319f3b9c0ffa3a01b3",
-      "duration_seconds": 5.76,
-      "integration_credits": 0.2611,
+      "sha256": "8b78014a5e9cc49603b41c40e90823bbdd49de0bd9274ea3e7c8567d276c39f9",
+      "duration_seconds": 8.0,
+      "integration_credits": 0.3619,
       "shared_asset_id": "cuba-1-betul",
-      "peak_pct": 0.0318,
-      "review": "technical-validated"
+      "peak_pct": 0.0328,
+      "review": "owner-selected-for-draft",
+      "pronunciation_input": "Botol… si berisi suku. Itu yang paling sedikit. Tekan Pergi ke Ingat."
     },
     "ingat-0-teka": {
       "text": "Jag kosong berisi berapa banyak air? Sentuh kad untuk semak.",
