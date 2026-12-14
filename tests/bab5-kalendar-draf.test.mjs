@@ -4,6 +4,7 @@ import fs from "node:fs";
 import {DAYS,MONTHS,KALENDAR_DRAFT,SOLVE_TIME_DRAFT,moveCalendarCursor} from "../src/data/kssr/bab5KalendarDraf.mjs";
 import {isReviewedStudioLesson,advanceReviewedStop} from "../src/lib/reviewedStudioJourney.mjs";
 import {spokenChoicePlan} from "../src/lib/spokenChoicePlan.mjs";
+import {calendarTrailVoice} from "../src/lib/calendarTrailVoice.mjs";
 function asStudio(d){
  const pair=(block_type,content)=>({block_type,content});
  return {blocks:[pair("STORY_HOOK",{suku_journey:d.story.sukuJourney}),pair("KNOWLEDGE_CHECK",{questions:d.questions}),pair("INTERACTIVE_PRACTICE",{seed_data:d.practice.seed_data}),pair("KEY_TAKEAWAY",{flashcards:d.takeaway.flashcards})]};
@@ -70,6 +71,18 @@ test("calendar mission foregrounds day, week and month and keeps the timetable a
  assert.match(m.storyArt.opening.alt,/masih berlipat/);
  assert.match(m.storyArt.ending.alt,/Peta terbuka/);
  assert.equal(KALENDAR_DRAFT.practice.seed_data.items.at(-1).visual.kind,"timetable");
+});
+test("Teroka trail follows only the ordered spoken day, marks what pupils heard and can restart",()=>{
+ const positions=[4,5,6], run=(step,status,byWord=true)=>calendarTrailVoice({positions,step,status,byWord,fallback:positions});
+ assert.deepEqual(run(0,"playing"),{focus:null,heard:[]});
+ assert.deepEqual(run(1,"playing"),{focus:4,heard:[]});
+ assert.deepEqual(run(2,"loading"),{focus:null,heard:[4]});
+ assert.deepEqual(run(2,"playing"),{focus:5,heard:[4]});
+ assert.deepEqual(run(3,"playing"),{focus:6,heard:[4,5]});
+ assert.deepEqual(run(4,"ended"),{focus:null,heard:positions});
+ assert.deepEqual(run(0,"loading"),{focus:null,heard:[]});
+ assert.deepEqual(run(2,"blocked"),{focus:positions,heard:[]});
+ assert.deepEqual(run(0,"disabled",false),{focus:positions,heard:[]});
 });
 test("Misi Berjaya cannot activate before core questions complete",()=>{
  const s={stop:4,furthest:4,done:false};assert.equal(advanceReviewedStop(s),s);

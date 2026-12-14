@@ -1,16 +1,34 @@
 import React,{useContext,useState} from "react";
-import {BookOpen,CalendarDays,CloudMoon,Droplets,Sun} from "lucide-react";
+import {BookOpen,CalendarDays,Check,CloudMoon,Compass,Droplets,MapPin,RotateCcw,Sun} from "lucide-react";
 import {WangVoice,WangNarration} from "@/components/wang/WangNarration";
 import {WANG_BUTTON,WANG_PRIMARY} from "@/components/wang/wangButtons.mjs";
 import SpokenChoiceButtons from "./SpokenChoiceButtons";
 import useKenaliWaktuCue from "./useKenaliWaktuCue";
 import {spokenChoicePlan} from "@/lib/spokenChoicePlan.mjs";
+import {calendarTrailVoice} from "@/lib/calendarTrailVoice.mjs";
 import {JamClock} from "./KenaliJamPanels";
 import {CALENDAR,moveCalendarCursor} from "@/data/kssr/bab5KalendarDraf.mjs";
 
 const title="text-xl font-black text-emerald-950";
 const focusStyle="border-emerald-800 bg-emerald-100 ring-2 ring-emerald-800 font-black";
-export function CalendarVisual({model,showFocus=true}){
+const trailTile=["border-amber-200 bg-[#fff9e6] text-amber-950","border-teal-200 bg-[#edf9f1] text-emerald-950","border-sky-200 bg-[#eef8ff] text-sky-950"];
+function CalendarTrail({model,trail,heard,active}){
+ const name=trail==="bulan"?"Jejak Bulan":"Jejak Hari";
+ return <div className="mx-auto w-full max-w-xl rounded-3xl border border-amber-200 bg-gradient-to-br from-[#fff7df] via-[#fffcf2] to-[#e9f8ee] p-3 shadow-sm sm:p-4" data-calendar-trail={trail}>
+  <div className="mb-3 flex items-center justify-center gap-2 text-[0.9rem] font-black text-emerald-950"><Compass className="size-5 text-amber-800" aria-hidden="true"/>{name}</div>
+  <ol aria-label={name} className="m-0 flex list-none flex-wrap justify-center gap-2 p-0">
+   {model.items.map((label,i)=>{
+    const focus=active(i),visited=heard.includes(i),singleFocus=model.focus===i;
+    return <li key={i} aria-current={singleFocus?"step":undefined} data-calendar-focus={focus||undefined} data-calendar-visited={visited||undefined}
+     className={"flex min-h-[4.6rem] min-w-[4.4rem] max-w-full flex-col items-center justify-center gap-1 rounded-xl border px-2 py-2 text-center font-extrabold leading-tight shadow-sm motion-safe:transition-transform motion-safe:duration-150 sm:min-w-[5.1rem] "+(focus?"border-emerald-900 bg-[#ffe29a] text-emerald-950 ring-2 ring-emerald-800 motion-safe:-translate-y-0.5":trailTile[i%trailTile.length])}>
+     {visited&&!focus?<Check className="size-4 text-emerald-800" aria-hidden="true"/>:<MapPin className={"size-4 "+(focus?"fill-amber-300 text-emerald-900":"text-emerald-700")} aria-hidden="true"/>}
+     {model.labels?.[i]&&<span className="text-xs font-semibold">{model.labels[i]}</span>}<span aria-label={label==="?"?"Tempat kosong":undefined}>{label}</span>
+    </li>;
+   })}
+  </ol>
+ </div>;
+}
+export function CalendarVisual({model,showFocus=true,trail,heard=[]}){
  if(!model)return null;
  const active=i=>showFocus&&(Array.isArray(model.focus)?model.focus.includes(i):model.focus===i);
  if(model.kind==="clock")return <div className={model.scene?"mx-auto grid max-w-md gap-3 sm:grid-cols-2 sm:items-center":""}>
@@ -25,6 +43,7 @@ export function CalendarVisual({model,showFocus=true}){
  if(model.kind==="timetable")return <table aria-label="Jadual" className="mx-auto w-full max-w-sm border-separate border-spacing-1 text-left">
   <tbody>{model.items.map(([term,value])=><tr key={term}><th scope="row" className="rounded-lg bg-emerald-100 p-2 text-emerald-950">{term}</th><td className="rounded-lg border border-emerald-200 p-2">{value}</td></tr>)}</tbody>
  </table>;
+ if(trail&&model.kind==="strip")return <CalendarTrail model={model} trail={trail} heard={heard} active={active}/>;
  return <ol aria-label="Jalur urutan" className="mx-auto flex max-w-xl flex-wrap justify-center gap-2">
  {model.items.map((label,i)=><li key={i} data-calendar-focus={active(i)||undefined} className={"flex min-h-14 min-w-[4rem] flex-col justify-center rounded-lg border px-2 py-1 text-center text-emerald-950 "+(active(i)?focusStyle:"border-emerald-200 bg-white font-semibold")}>
  {model.labels?.[i]&&<span className="text-xs font-semibold">{model.labels[i]}</span>}<span aria-label={label==="?"?"Tempat kosong":undefined}>{label}</span>
@@ -51,24 +70,27 @@ export function CalendarExplore({media,onNext}){
  const label=last?(all?"Pergi ke Cuba":"Contoh seterusnya"):"Lihat langkah seterusnya";
  function next(){if(!last)setBeat(beat+1);else if(all)onNext();else {setIndex(index+1);setBeat(0);}}
  function back(){if(beat>0)setBeat(beat-1);else if(index>0){setBeat(media.explore[index-1].beats.length-1);setIndex(index-1);}}
- return <><h3 className={title}>{demo.title}</h3><ExploreBeat key={slot} item={item} slot={slot} clips={media.clips}>
+ return <><h3 className={title}>{demo.title}</h3><ExploreBeat key={slot} item={item} slot={slot} clips={media.clips} trail={media.kind===CALENDAR&&item.visual.kind==="strip"?(index===2?"bulan":"hari"):undefined}>
  {cue=><><p className="text-sm font-bold">Contoh {index+1} daripada {media.explore.length}</p>
  <div className="flex flex-wrap justify-center gap-2">{(index>0||beat>0)&&<button className={WANG_BUTTON} onClick={back}>Sebelumnya</button>}
  <button className={WANG_PRIMARY} data-suku-next={cue} onClick={next}>{label}</button></div></>}
  </ExploreBeat></>;
 }
-function ExploreBeat({item,slot,clips,children}){
+function ExploreBeat({item,slot,clips,children,trail}){
  const {enabled}=useContext(WangVoice);
- const [step,setStep]=useState(0);
+ const [step,setStep]=useState(0),[attempt,setAttempt]=useState(0);
  const positions=Array.isArray(item.visual.focus)?item.visual.focus:[];
  const sequence=positions.length?[slot+"-mula",...positions.map((_,i)=>slot+"-sebut-"+i),slot+"-akhir"]:[];
  const byWord=enabled&&sequence.length>0&&sequence.every(key=>clips[key]);
  const current=byWord?sequence[step]:slot;
- const {cue,audio,status}=useCalendarVoice(clips,current,0,(audioStatus)=>{
+ const {cue,audio,status}=useCalendarVoice(clips,current,attempt,(audioStatus)=>{
   if(byWord&&audioStatus==="ended"&&step<sequence.length-1)setStep(step+1);
  });
- const focus=byWord?(status==="playing"?positions[step-1]??null:null):item.visual.focus;
- return <>{audio}<CalendarVisual model={{...item.visual,focus}}/><p>{item.copy}</p>{children(byWord&&step<sequence.length-1&&status!=="blocked"?undefined:cue)}</>;
+ const {focus,heard}=calendarTrailVoice({positions,step,status,byWord,fallback:item.visual.focus});
+ const replay=trail&&byWord&&step===sequence.length-1&&status==="ended";
+ return <>{audio}<CalendarVisual model={{...item.visual,focus}} trail={trail} heard={heard}/><p>{item.copy}</p>
+ {replay&&<button type="button" className={WANG_BUTTON+" mx-auto flex items-center gap-2"} onClick={()=>{setStep(0);setAttempt(n=>n+1)}}><RotateCcw className="size-4" aria-hidden="true"/> Dengar semula</button>}
+ {children(byWord&&step<sequence.length-1&&status!=="blocked"?undefined:cue)}</>;
 }
 function useCalendarVoice(clips,slot,attempt=0,afterStatus){
  const {enabled}=useContext(WangVoice), clip=slot&&clips[slot];
