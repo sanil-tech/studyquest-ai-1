@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {KALENDAR_DRAFT,SOLVE_TIME_DRAFT} from '../src/data/kssr/bab5KalendarDraf.mjs';
-import {calendarFrameAt,calendarOptionAt,calendarMasterFor} from '../src/lib/calendarAuditTiming.mjs';
+import {calendarFrameAt,calendarOptionAt,calendarMasterFor,calendarContinuousTake} from '../src/lib/calendarAuditTiming.mjs';
 import {approvedBab5Media,bab5ReleaseForKind} from '../base44/shared/bab5Release.mjs';
 const m=KALENDAR_DRAFT.story.sukuJourney,P=m.calendarPresentation;
 test("Teroka has exactly three timed scenes; date and month narration advances by audio clock",()=>{
@@ -36,4 +36,12 @@ test("release gate rejects a shifted cue or unrelated narration master",async()=
  assert.equal(await approvedBab5Media(p,m),true);
  copy.calendarPresentation.deck["soalan-0"].cues[0][0]+=1;
  assert.equal(await approvedBab5Media(p,copy),false);
+});
+
+test("Calendar narration adapts to the shared production choice player without changing cue windows",()=>{
+ for(const [key,record] of Object.entries(P.deck)){
+  assert.deepEqual(calendarContinuousTake(P,m.scripts,key),{url:record.url,windows:record.cues});
+ }
+ assert.equal(calendarContinuousTake(P,{...m.scripts,"soalan-0-stem":"changed"},"soalan-0"),undefined);
+ assert.equal(calendarContinuousTake(undefined,m.scripts,"soalan-0"),undefined);
 });
