@@ -28,7 +28,7 @@ test("repeated clip placement retains the narration player, while explicit repla
  const {readFile}=await import("node:fs/promises");
  const button=await readFile(new URL("../src/components/lesson/SpokenChoiceButtons.jsx",import.meta.url),"utf8");
  const journey=await readFile(new URL("../src/components/lesson/StudioDraftJourney.jsx",import.meta.url),"utf8");
- assert.match(button,/if\(!retainAudioOnAction\)\{setNow\(initial\);onChoose\(i\);return;\}/);
+ assert.match(button,/if\(!retainAudioOnAction\)\{setClock\(0\);setNow\(initial\);onChoose\(i\);return;\}/);
  assert.match(button,/if\(onChoose\(i\)==="retry"\)setNow\(\{step:plan\?\.length\?\?0,status:"ended"\}\)/);
  assert.match(button,/function replayChoices\(\)\{[\s\S]*?setNow\(initial\);[\s\S]*?setReplay/);
  assert.match(journey,/repeatedMeasure=.*measure-build-compare.*step<task\.visual\.rows\.length/);
