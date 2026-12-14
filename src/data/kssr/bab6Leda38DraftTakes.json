@@ -1,7 +1,7 @@
 {
   "kenali-cecair": {
     "cuba-0-0": {
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5377889197c4bbe7fb84415ba346e778_speech_a86c615c.audio",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d8c47eb44faeccf8151c96a6b264ac94_speech_359bcb78.audio",
       "source": "base44-media-speech",
       "model": "gemini_3_8_flash_tts",
       "voice": "Leda",
@@ -15,27 +15,29 @@
       "pilot_stem": false,
       "windows": [
         [
-          2.73,
-          3.52
+          3.08,
+          4.44
         ],
         [
-          4.11,
-          4.94
+          5.09,
+          6.47
         ],
         [
-          5.46,
-          6.31
+          7.03,
+          8.44
         ],
         [
-          6.81,
-          7.52
+          8.95,
+          10.18
         ]
       ],
-      "duration_seconds": 7.72,
-      "integration_credits": 0.3491,
-      "sha256": "fbb14b4ecce339cc7cecc033ebc10571bdf1cb8cdcd8078c14c86a6cab2c68ea",
-      "peak_pct": 0.0135,
-      "review": "technical-timing-validated"
+      "duration_seconds": 10.4,
+      "integration_credits": 0.47000000000000003,
+      "sha256": "aca35e9d2fb50dcdc323e7cdf4e9c09c09a004297e34f1e9922a64c3706fac16",
+      "peak_pct": 0.0124,
+      "review": "owner-selected-with-accent-reservation",
+      "pronunciation_input": "Sentuh gambar jag yang kosong.\n\nJag, ei.\n\nJag, bi.\n\nJag, si.\n\nJag, di.",
+      "reviewed_at": "2026-12-14T05:36:18Z"
     },
     "cuba-0-1": {
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/61155f6e7e74850a9e992ced1efff798_speech_50b50242.audio",
