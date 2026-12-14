@@ -43,6 +43,7 @@ export const KW_REQUIRED_CLIPS=[
  "siang-malam","cerita-gambar","cerita-jawapan","dial-pagi","dial-tengah-hari","dial-petang","dial-malam",
  ...Array.from({length:4},(_,i)=>["teroka-"+i,"ingat-"+i]).flat(),
  ...Array.from({length:10},(_,i)=>["soalan-"+i,"betul-"+i]).flat(),
+ ...Array.from({length:10},(_,i)=>["soalan-"+i+"-stem",...Array.from({length:4},(_,j)=>"soalan-"+i+"-pilihan-"+j)]).flat(),
 ];
 export function narratedCue({slot,status,voice}){
  if(!voice||!slot||status==="blocked"||status==="disabled")return "quiet";

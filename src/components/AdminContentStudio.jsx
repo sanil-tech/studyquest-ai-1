@@ -1,3 +1,4 @@
+import {kenaliWaktuAudioGaps} from "@/lib/kenaliWaktuTransferAudio.mjs";
 import {JAM_AUDIO_SCRIPTS,JAM_MISSION} from "@/data/kssr/kenaliJamDraft.mjs";
 import {READ_TIME,READ_SCRIPTS} from "@/data/kssr/sebutTulisWaktuDraft.mjs";
 import {publicMissionAudioUrl} from "../../base44/shared/numberMissionSuccess.mjs";
@@ -917,7 +918,11 @@ export default function AdminContentStudio() {
       const slots=isReadStudio?Object.keys(READ_SCRIPTS):isJamStudio?Object.keys(JAM_AUDIO_SCRIPTS):KW_REQUIRED_CLIPS;
       if (useSukuStudio) {
         const audio = sukuStudio.clips || {};
-        if (!slots.every(k => isReadStudio?publicMissionAudioUrl(audio[k],"6a3f271e41dc4ee0d0d5abdf"):typeof audio[k] === "string" && audio[k].startsWith("https://media.base44.com/files/public/"))) {
+        const assessment = activeLesson.blocks?.find(b=>b.block_type==="KNOWLEDGE_CHECK")?.content?.questions;
+        const incomplete = !isReadStudio&&!isJamStudio
+          ? kenaliWaktuAudioGaps(assessment,sukuStudio).length>0
+          : !slots.every(k => isReadStudio?publicMissionAudioUrl(audio[k],"6a3f271e41dc4ee0d0d5abdf"):typeof audio[k] === "string" && audio[k].startsWith("https://media.base44.com/files/public/"));
+        if (incomplete) {
           throw new Error("Audio Suku belum lengkap. Uji semua klip sebelum terbit.");
         }
       }
@@ -1001,7 +1006,15 @@ export default function AdminContentStudio() {
         const storedStudio = rows.find(b => b.block_type === "STORY_HOOK")?.payload?.suku_journey;
         const storedAudio = storedStudio?.clips || {};
         const questions = enrichedLesson.blocks.find(b => b.block_type === "KNOWLEDGE_CHECK")?.content?.questions || [];
-        if (rows.length !== 8 || bank.length !== 10 || questions.length !== 10 ||
+        const storedQuestions=rows.find(b=>b.block_type==="KNOWLEDGE_CHECK")?.payload?.questions ?? [];
+        const transferUsed=!isReadStudio&&!isJamStudio&&questions.some(q=>q.assessed_visual?.kind==="kenali-waktu-transfer-v1");
+        const transferMismatch=transferUsed&&(kenaliWaktuAudioGaps(storedQuestions,storedStudio).length!==0||
+          questions.some((q,i)=>q.stem!==storedQuestions[i]?.stem||
+            q.correct_index!==storedQuestions[i]?.correct_index||
+            q.explanation!==storedQuestions[i]?.explanation||
+            JSON.stringify(q.assessed_visual)!==JSON.stringify(storedQuestions[i]?.assessed_visual)||
+            JSON.stringify(q.options)!==JSON.stringify(storedQuestions[i]?.options)));
+        if (transferMismatch || rows.length !== 8 || bank.length !== 10 || questions.length !== 10 ||
           storedStudio?.completionMode !== sukuStudio.completionMode ||
           !Object.entries(sukuStudio.clips).every(([k,url]) => storedAudio[k] === url) ||
           !questions.every(q => bank.some(row => row.question === q.stem &&

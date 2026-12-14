@@ -1,3 +1,6 @@
+import transferTakes from "./kenaliWaktuTransferTakes.json" with {type:"json"};
+import transfer from "./kenaliWaktuTransferCore.json" with {type:"json"};
+import {GROUPED_LEDA_CLIPS} from "./kenaliWaktuGroupedLeda.mjs";
 // Modul Studio: waktu dalam sehari dan urutan peristiwa.
 import {KENALI_WAKTU_GREETING,KENALI_WAKTU_STORY,KENALI_WAKTU_MISSION,KENALI_WAKTU_OPENING_CLIP,KENALI_WAKTU_NOON_TEXT,KENALI_WAKTU_NOON_CLIP} from "../../lib/kenaliWaktuOpening.mjs";
 
@@ -20,6 +23,7 @@ export const KENALI_WAKTU_DRAFT = {
     "sukuJourney": {
       "format": "studio-suku-v1",
       "completionMode": KENALI_WAKTU_COMPLETION,
+      transferTakes,
       "closingArt": "/kenali-waktu/misi-berjaya-suku-v2.svg",
       "siangMalam": [KW_DAY_TEXT,KW_NIGHT_COMPARE],
       "compareArt": KW_COMPARE_ART,
@@ -57,16 +61,8 @@ export const KENALI_WAKTU_DRAFT = {
         "ingat-1": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d832d85fd7493d3218652a7b1fbe4931_speech_5ca05a11.audio",
         "ingat-2": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/aede5086754fbfbcec6437d858fb01c0_Petang_Leda_Kad_Ingat_Baku.wav",
         "ingat-3": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d1ec9d863976b9cda09fa202cb560302_speech_475c5350.audio",
-        "soalan-0": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9d2a4ca2a70e9d98ce84e2586c4130f4_speech_ddfd8599.audio",
-        "betul-0": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0493455bbf47ab35f29bd22122dc5e42_speech_6456b70a.audio",
-        "soalan-1": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/09d43b7a2088dd3168cdb5d72eddab83_speech_ef83d38f.audio",
-        "betul-1": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/813dbf41bdc0c843b0c8ae585dc87bcc_speech_0ed5804d.audio",
-        "soalan-2": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/50522c87ffbd24af8bbb79c209f97afb_speech_cbc14bcd.audio",
-        "betul-2": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/bb8c22fafe0c389e819555053da140de_speech_eea89bb3.audio",
-        "soalan-3": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/16c5690b723519440f5d4955482aad5c_speech_d1bc8d2e.audio",
-        "betul-3": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/84779de1c11f02c6f21bb1d972987bea_speech_2f966191.audio",
-        "soalan-4": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c4d83a70b36a1ee3a14b9bcc7e312bcc_speech_f54291d3.audio",
-        "betul-4": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5effad2743aeb9b4311cdc7d8f5e7fd3_speech_6e1cf97e.audio",
+        // Only retain the existing master parts for the unchanged bonus questions.
+        ...Object.fromEntries(Object.entries(GROUPED_LEDA_CLIPS).filter(([slot])=>!/^soalan-[0-4]-/.test(slot))),
         "soalan-5": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/778a0c4d51c921b67631791f0f8fd434_speech_56af556f.audio",
         "betul-5": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d68c785283dc1bbf4dfd58bc57712bbf_speech_f29d0f5e.audio",
         "soalan-6": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7a47265a9460d728c34a07171938ad65_speech_750e0f05.audio",
@@ -165,80 +161,13 @@ export const KENALI_WAKTU_DRAFT = {
     }
   },
   "questions": [
-    {
-      "stem": "Suku baru bangun tidur. Cahaya matahari mula masuk melalui tingkap. Apakah waktunya dalam cerita ini?",
-      "options": [
-        "Pagi",
-        "Tengah hari",
-        "Petang",
-        "Malam"
-      ],
-      "correct_index": 0,
-      "explanation": "Dalam cerita ini, Suku bangun tidur pada waktu pagi.",
-      "custom_image_url": "/kenali-waktu/pagi.svg",
-      "round": "core",
-      "tp_level": "TP1",
-      "misconception_tag": "waktu_dalam_sehari"
-    },
-    {
-      "stem": "Matahari tinggi. Suku sedang makan bersama Kawan Ketam. Apakah waktunya dalam cerita ini?",
-      "options": [
-        "Pagi",
-        "Tengah hari",
-        "Petang",
-        "Malam"
-      ],
-      "correct_index": 1,
-      "explanation": "Mereka makan bersama pada waktu tengah hari.",
-      "custom_image_url": "/kenali-waktu/tengah-hari.svg",
-      "round": "core",
-      "tp_level": "TP1",
-      "misconception_tag": "waktu_dalam_sehari"
-    },
-    {
-      "stem": "Matahari hampir terbenam. Apakah waktunya?",
-      "options": [
-        "Pagi",
-        "Tengah hari",
-        "Petang",
-        "Malam"
-      ],
-      "correct_index": 2,
-      "explanation": "Dalam cerita Suku, matahari hampir terbenam pada waktu petang.",
-      "custom_image_url": "/kenali-waktu/petang.svg",
-      "round": "core",
-      "tp_level": "TP1",
-      "misconception_tag": "waktu_dalam_sehari"
-    },
-    {
-      "stem": "Langit gelap dan Suku nampak bintang. Apakah waktunya?",
-      "options": [
-        "Pagi",
-        "Tengah hari",
-        "Petang",
-        "Malam"
-      ],
-      "correct_index": 3,
-      "explanation": "Suku melihat bintang pada waktu malam.",
-      "custom_image_url": "/kenali-waktu/malam.svg",
-      "round": "core",
-      "tp_level": "TP1",
-      "misconception_tag": "waktu_dalam_sehari"
-    },
-    {
-      "stem": "Dalam jadual Suku, waktu apakah selepas tengah hari?",
-      "options": [
-        "Malam",
-        "Petang",
-        "Pagi",
-        "Tengah hari"
-      ],
-      "correct_index": 1,
-      "explanation": "Selepas tengah hari ialah petang.",
-      "round": "core",
-      "tp_level": "TP2",
-      "misconception_tag": "urutan_peristiwa"
-    },
+    ...transfer.questions.map(({tiles, ...question},i)=>({
+      ...question,
+      assessed_visual: {kind:"kenali-waktu-transfer-v1", tiles},
+      round:"core",
+      tp_level:i===4?"TP2":"TP1",
+      misconception_tag:i===4?"pagi_atau_petang":"waktu_dalam_sehari"
+    })),
     {
       "stem": "Pilih dua waktu yang berlaku ketika masih siang dalam cerita Suku.",
       "options": [

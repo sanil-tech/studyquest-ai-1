@@ -1,0 +1,82 @@
+{
+  "image": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/3221884320c6a80a1f3767566328a2b4_kenali-waktu-pengukuhan-adegan-baharu.png",
+  "tiles": [
+    "Jeti kayu dan rumah kampung. Matahari rendah di kaki langit di seberang air.",
+    "Tiang di halaman sekolah. Bayang-bayang tiang pendek pada lantai.",
+    "Gelongsor dan buaian. Matahari rendah, dan langit masih cerah.",
+    "Gelongsor dan buaian yang sama. Langit gelap dengan bintang.",
+    "Pondok di sawah. Matahari rendah di kaki langit.",
+    "Pondok di sawah yang sama. Matahari rendah di kaki langit."
+  ],
+  "questions": [
+    {
+      "stem": "Langit tadi gelap. Sekarang langit mula cerah. Waktu apakah ini?",
+      "correct_index": 0,
+      "explanation": "Ini waktu pagi. Langit mula cerah selepas malam.",
+      "tiles": [
+        0
+      ],
+      "options": [
+        "Pagi",
+        "Tengah hari",
+        "Petang",
+        "Malam"
+      ]
+    },
+    {
+      "stem": "Matahari tinggi. Bayang-bayang tiang sangat pendek. Waktu apakah ini?",
+      "correct_index": 1,
+      "explanation": "Ini waktu tengah hari. Dalam gambar ini, matahari tinggi dan bayang-bayang tiang pendek.",
+      "tiles": [
+        1
+      ],
+      "options": [
+        "Pagi",
+        "Tengah hari",
+        "Petang",
+        "Malam"
+      ]
+    },
+    {
+      "stem": "Matahari semakin rendah dan hampir terbenam. Langit masih cerah. Waktu apakah ini?",
+      "correct_index": 2,
+      "explanation": "Ini waktu petang. Matahari hampir terbenam, tetapi langit masih cerah.",
+      "tiles": [
+        2
+      ],
+      "options": [
+        "Pagi",
+        "Tengah hari",
+        "Petang",
+        "Malam"
+      ]
+    },
+    {
+      "stem": "Matahari sudah terbenam. Langit gelap dan bintang mula kelihatan. Waktu apakah ini?",
+      "correct_index": 3,
+      "explanation": "Ini waktu malam. Matahari sudah terbenam dan langit gelap.",
+      "tiles": [
+        3
+      ],
+      "options": [
+        "Pagi",
+        "Tengah hari",
+        "Petang",
+        "Malam"
+      ]
+    },
+    {
+      "stem": "Matahari rendah dalam kedua-dua gambar. Di gambar A, langit makin gelap. Di gambar B, langit makin cerah. Yang manakah menunjukkan waktu pagi?",
+      "correct_index": 1,
+      "explanation": "Gambar B menunjukkan waktu pagi kerana langit makin cerah. Di gambar A, langit makin gelap menjelang malam.",
+      "tiles": [
+        4,
+        5
+      ],
+      "options": [
+        "Gambar A",
+        "Gambar B"
+      ]
+    }
+  ]
+}

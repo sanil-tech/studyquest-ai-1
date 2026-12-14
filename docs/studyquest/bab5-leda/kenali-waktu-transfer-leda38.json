@@ -1,0 +1,103 @@
+{
+  "soalan-0": {
+    "slot": "soalan-0",
+    "input": "Langit tadi gelap. Sekarang langit mula cerah. Waktu apakah ini? Sentuh satu jawapan.\n\nPagi.\n\nTengah hari.\n\nPetang.\n\nMalam.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ffd5838199b5d475c610e47de4188bb6_speech_3f6e4dc7.audio",
+    "credits": 0,
+    "mode": "reused-sample",
+    "model": "gemini_3_8_flash_tts",
+    "duration": 12.88,
+    "sha256": "4fa6effda070e2fce2373de6a5e0b57a50b0f0e066cfccdef665b4f9cfd82c61",
+    "peak": 32768
+  },
+  "betul-0": {
+    "slot": "betul-0",
+    "input": "Betul! Ini waktu pagi. Langit mula cerah selepas malam.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1ca0e9fcb002c34128f4b64ca3e080ca_speech_4a115fc4.audio",
+    "credits": 0.20309999999999997,
+    "model": "gemini_3_8_flash_tts",
+    "duration": 4.48,
+    "sha256": "2c81809f6cbe293c57e31bd72fe2ada724a7ffc37e40115385803eb9c954743c",
+    "peak": 32768
+  },
+  "soalan-1": {
+    "slot": "soalan-1",
+    "input": "Matahari tinggi. Bayang-bayang tiang sangat pendek. Waktu apakah ini? Sentuh satu jawapan.\n\nPagi.\n\nTengah hari.\n\nPetang.\n\nMalam.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a450cbccdc9d2cad8a5afbfd96dbd5fc_speech_0c780e32.audio",
+    "credits": 0.5257,
+    "model": "gemini_3_8_flash_tts",
+    "duration": 11.6,
+    "sha256": "41f77dfc3430fdb71fabc9d2763fec3ea2e250bebb47b07efd02a55cadde8edb",
+    "peak": 32768
+  },
+  "betul-1": {
+    "slot": "betul-1",
+    "input": "Betul! Ini waktu tengah hari. Dalam gambar ini, matahari tinggi dan bayang-bayang tiang pendek.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e670c9d7620c298d7716e3f456c3e1d2_speech_7b450a89.audio",
+    "credits": 0.31770000000000004,
+    "model": "gemini_3_8_flash_tts",
+    "duration": 7.0,
+    "sha256": "c5811d00ad45b8d4c9a004e21cf2c4f16121ec6a742adf939e870de5e331d80f",
+    "peak": 32768
+  },
+  "soalan-2": {
+    "slot": "soalan-2",
+    "input": "Matahari semakin rendah dan hampir terbenam. Langit masih cerah. Waktu apakah ini? Sentuh satu jawapan.\n\nPagi.\n\nTengah hari.\n\nPetang.\n\nMalam.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2e2e3827bfbc630abcec739bf7d69583_speech_4b7f0877.audio",
+    "credits": 0.6556000000000001,
+    "model": "gemini_3_8_flash_tts",
+    "duration": 14.48,
+    "sha256": "10393e395deaf869f0e3396b4e4d4e24282a588ed0b86773834390c4616dfc2b",
+    "peak": 32768
+  },
+  "betul-2": {
+    "slot": "betul-2",
+    "input": "Betul! Ini waktu petang. Matahari hampir terbenam, tetapi langit masih cerah.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/142611c1dee6c700d1404f2bad7fa787_speech_c9a0e1b6.audio",
+    "credits": 0.2884,
+    "model": "gemini_3_8_flash_tts",
+    "duration": 6.36,
+    "sha256": "08870d3ba4079d2a9880643e52ba4049c1c5b48eed8dfbc1bc83155c5f1f3db7",
+    "peak": 32768
+  },
+  "soalan-3": {
+    "slot": "soalan-3",
+    "input": "Matahari sudah terbenam. Langit gelap dan bintang mula kelihatan. Waktu apakah ini? Sentuh satu jawapan.\n\nPagi.\n\nTengah hari.\n\nPetang.\n\nMalam.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e988b5cfed0a7379db98c1aa72fdfb96_speech_74bdfb33.audio",
+    "credits": 0.6701,
+    "model": "gemini_3_8_flash_tts",
+    "duration": 14.8,
+    "sha256": "9ae51c8d2aec27479462c014f3705201fba23e8c6d308d6d260083904274e5d3",
+    "peak": 32768
+  },
+  "betul-3": {
+    "slot": "betul-3",
+    "input": "Betul! Ini waktu malam. Matahari sudah terbenam dan langit gelap.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3b253ef2b4a42df635582824db27daa7_speech_84a07fbf.audio",
+    "credits": 0.2862,
+    "model": "gemini_3_8_flash_tts",
+    "duration": 6.32,
+    "sha256": "dcaebcd840f18a702b3c8694b78e54ca1aa4399241f9c40eab699e219a70230b",
+    "peak": 32768
+  },
+  "soalan-4": {
+    "slot": "soalan-4",
+    "input": "Matahari rendah dalam kedua-dua gambar. Di gambar A, langit makin gelap. Di gambar B, langit makin cerah. Yang manakah menunjukkan waktu pagi? Sentuh satu jawapan.\n\nGambar A.\n\nGambar B.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/45f0c967f5b8be4386d0f05e69234e89_speech_8ecc887b.audio",
+    "credits": 0.8170999999999999,
+    "model": "gemini_3_8_flash_tts",
+    "duration": 18.04,
+    "sha256": "8dcca27d4084632d647f12f7512b7294a0ac28826f0ac6d5efdb08072ab2bf3a",
+    "peak": 32768
+  },
+  "betul-4": {
+    "slot": "betul-4",
+    "input": "Betul! Gambar B menunjukkan waktu pagi kerana langit makin cerah. Di gambar A, langit makin gelap menjelang malam.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6dd7b8ef9002ce4f9ed8d406a8b698d8_speech_1c9fe566.audio",
+    "credits": 0.35609999999999997,
+    "model": "gemini_3_8_flash_tts",
+    "duration": 7.84,
+    "sha256": "ca321d31b0b1d51bf43330d6161d8183fd0ed3f760af1b1d3750ca7bb574972d",
+    "peak": 32768
+  }
+}

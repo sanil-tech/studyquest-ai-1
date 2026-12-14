@@ -1,3 +1,5 @@
+import {kenaliWaktuTransferTake} from "@/lib/kenaliWaktuTransferAudio.mjs";
+import KenaliWaktuAssessmentVisual from "./KenaliWaktuAssessmentVisual";
 import {READ_TIME,READ_STORY,READ_MISSION,READ_BONUS,READ_RETRY} from "@/data/kssr/sebutTulisWaktuDraft.mjs";
 import {ReadExplore,ReadPractice,ReadMemory,ReadStoryFrame} from "./ReadTimePanels";
 import SpokenChoiceButtons from "./SpokenChoiceButtons";
@@ -63,6 +65,7 @@ export default function ReviewedStudioJourney({lesson,onFinish,rewardActions,onM
  const q=entry?.question, bankIndex=entry?.index;
  const qScene=panelIndexForImage(q?.custom_image_url);
  const right=q&&answer===q.correct_index;
+ const transferTake=!clockLesson&&q?kenaliWaktuTransferTake(q,media.transferTakes?.["soalan-"+bankIndex]):null;
  const selectionPlan=q?spokenChoicePlan(media.clips,"soalan-"+bankIndex,q.options):null;
  const phase=trail.stop;
  const last=entries.length-1;
@@ -76,8 +79,8 @@ export default function ReviewedStudioJourney({lesson,onFinish,rewardActions,onM
  const clip=page==="bonus-intro"?"bonus-intro":page==="bonus-done"?"bonus-done":trail.done&&page!=="bonus"?"closing":
   phase===0?"opening":phase===1?(clockLesson?null:look<0?"siang-malam":"teroka-"+look):phase===2?null:
   phase===3?(clockLesson?null:oralOpen?(oralChecked?kwRoutineNarration({period:routine.id,introReady:routineIntroReady}):"cerita-gambar"):(shown?"ingat-"+memory:memory===0&&!canContinueMemory?"ingat":"ingat-teka")):
-  !q?null:answer===null?(selectionPlan?null:"soalan-"+bankIndex):right?"betul-"+bankIndex:"retry";
- const narrationUrl=clockLesson?media.clips?.[clip]:clip==="opening"?KENALI_WAKTU_OPENING_CLIP:clip==="teroka-1"?KENALI_WAKTU_NOON_CLIP:KW_AUDIT_CLIPS[clip]||media.clips[clip]||KW_ROUTINE_CLIPS[clip];
+  !q?null:answer===null?(selectionPlan||transferTake?null:"soalan-"+bankIndex):right?"betul-"+bankIndex:"retry";
+ const narrationUrl=transferTake&&clip==="betul-"+bankIndex?transferTake.feedback.url:clockLesson?media.clips?.[clip]:clip==="opening"?KENALI_WAKTU_OPENING_CLIP:clip==="teroka-1"?KENALI_WAKTU_NOON_CLIP:KW_AUDIT_CLIPS[clip]||media.clips[clip]||KW_ROUTINE_CLIPS[clip];
  const cueKey=clip&&narrationUrl?clip+":"+attempt+(clip==="ingat-teka"?":"+memory:clip===routineSlot?":"+routine.pick:""):null;
  const {cue,onStatus}=useKenaliWaktuCue(cueKey,voice);
  useEffect(()=>{if(clockLesson&&trail.done&&page==="core"&&!narrationUrl)celebrate(false);},[clockLesson,trail.done,page,narrationUrl]);
@@ -206,10 +209,10 @@ export default function ReviewedStudioJourney({lesson,onFinish,rewardActions,onM
     {memory<recap.length-1?<button className={WANG_PRIMARY} disabled={!canContinueMemory} data-suku-next={canContinueMemory?cue:undefined} onClick={()=>{setMemory(i=>i+1);setShown(false)}}>Kad seterusnya</button>:
     <button type="button" className={WANG_PRIMARY} disabled={remembered.length!==recap.length} data-suku-next={remembered.length===recap.length?cue:undefined} onClick={()=>{setOralChecked(false);setRoutineIntroReady(false);setRoutine({id:null,pick:0});setOralOpen(true)}}>Ceritakan gambar</button>}</>:
    q?<><h3 className={title}>{page==="bonus"?"Bonus":"Pengukuhan"} · Soalan {qIndex+1} / {entries.length}</h3>
-     <p className="font-bold">{q.stem}</p>{clockLesson&&q.clock_view?<JamClock {...q.clock_view} focus={readTime&&answer!==null&&!right?"long":undefined}/>:qScene>=0?<KenaliWaktuScene index={qScene}/>:q.custom_image_url&&<img className="mx-auto w-full max-w-xs rounded-xl" src={q.custom_image_url} alt="Rajah berdasarkan petunjuk dalam soalan"/>}
-     {selectionPlan?<SpokenChoiceButtons key={page+":"+bankIndex+":"+voice} plan={selectionPlan} choices={q.options}
+     <p className="font-bold">{q.stem}</p>{clockLesson&&q.clock_view?<JamClock {...q.clock_view} focus={readTime&&answer!==null&&!right?"long":undefined}/>:q.assessed_visual?.kind==="kenali-waktu-transfer-v1"?<KenaliWaktuAssessmentVisual tiles={q.assessed_visual.tiles}/>:qScene>=0?<KenaliWaktuScene index={qScene}/>:q.custom_image_url&&<img className="mx-auto w-full max-w-xs rounded-xl" src={q.custom_image_url} alt="Rajah berdasarkan petunjuk dalam soalan"/>}
+     {(selectionPlan||transferTake)?<SpokenChoiceButtons key={page+":"+bankIndex+":"+voice} plan={selectionPlan} continuousTake={transferTake} choices={q.options}
        label="Pilihan jawapan" selected={answer} locked={right} active={answer===null} onChoose={choose}
-       onRestart={()=>setAnswer(null)} rate={clockLesson?JAM_NARRATION_RATE:1}/>:
+       onRestart={()=>setAnswer(null)} rate={JAM_NARRATION_RATE}/>:
        <div className="grid gap-2 sm:grid-cols-2" role="group" aria-label="Pilihan jawapan" data-suku-actions={!right?cue:undefined}>{q.options.map((v,i)=><button className={WANG_BUTTON+" w-full"} key={v} aria-pressed={answer===i} disabled={right} onClick={()=>choose(i)}>{v}</button>)}</div>}
      <p role="status" className="min-h-8">{answer===null?"Sentuh satu jawapan.":right?"Betul! "+q.explanation:readTime?READ_RETRY:jam?JAM_AUDIO_SCRIPTS.retry:"Cuba lagi. Lihat gambar atau baca petunjuk dalam soalan. Kamu boleh cuba lagi."}</p>
      {error&&<p role="alert">{error}</p>}{((!readTime||right||saving)&&(!jam||right||saving))&&<button className={WANG_PRIMARY} disabled={!right||saving} data-suku-next={right&&!saving?cue:undefined} onClick={nextQuestion}>{saving?"Sedang menyimpan…":qIndex<last?"Soalan seterusnya":page==="bonus"?"Selesai Bonus":"Selesai"}</button>}</>:null}
