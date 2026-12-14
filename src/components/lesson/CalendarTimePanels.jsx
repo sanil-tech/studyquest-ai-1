@@ -177,7 +177,7 @@ function PracticeItem({index,task,clips,last,next}){
  const {audio,cue}=useCalendarVoice(clips,right?"cuba-betul-"+index:retry?"cuba-cuba-"+index:plan?null:stem+"-stem",attempt);
  const choose=i=>{setChoice(i);setAttempt(a=>a+1);};
  return <><h3 className={title}>Cuba {index+1}</h3>{audio}<p className="font-bold">{task.prompt}</p><CalendarVisual model={task.visual}/>
- {plan?<SpokenChoiceButtons plan={plan} choices={task.options} label="Pilihan jawapan" selected={choice} locked={right} active={choice===null} onChoose={choose} onRestart={()=>setChoice(null)} rate={.88} master={calendarMasterFor(media.calendarPresentation,media.clips,stem)}/>:
+ {plan?<SpokenChoiceButtons plan={plan} choices={task.options} label="Pilihan jawapan" selected={choice} locked={right} active={choice===null} onChoose={choose} onRestart={()=>setChoice(null)} rate={.88} master={calendarMasterFor(media.calendarPresentation,media.scripts,stem)}/>:
  <div className="grid gap-2" role="group" aria-label="Pilihan jawapan">{task.options.map((v,i)=><button key={v} aria-pressed={choice===i} className={WANG_BUTTON} disabled={right} onClick={()=>choose(i)}>{v}</button>)}</div>}
  <p role="status">{right?"Bagus! "+task.feedback:retry?"Cuba lagi. "+task.hint:"Sentuh satu jawapan."}</p>
  {right&&<button className={WANG_PRIMARY} data-suku-next={cue} onClick={next}>{last?"Pergi ke Ingat":"Cuba seterusnya"}</button>}</>;

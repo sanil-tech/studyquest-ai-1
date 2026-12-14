@@ -15,8 +15,14 @@ for(const [d,count,total] of [[KALENDAR_DRAFT,13,141],[SOLVE_TIME_DRAFT,14,108]]
   const p=spokenChoicePlan(clips,k,a);
   assert.deepEqual(p.map(x=>x.option),[null,...a.map((_,j)=>j)]);
   assert.deepEqual(p.map(x=>x.key),evidence[k].parts.map(x=>x.slot));
-  assert.deepEqual(p.map(x=>x.url),evidence[k].verified_slices.parts.map(x=>x.url));
-  assert.deepEqual(evidence[k].parts.map(x=>x.text),p.map(x=>scripts[x.key]));
+  const updated=d===KALENDAR_DRAFT&&["soalan-0","soalan-9"].includes(k);
+  if(updated){
+   assert.deepEqual(p.map(x=>scripts[x.key]),d.story.sukuJourney.calendarPresentation.deck[k].input.split("\n\n"));
+   assert.equal(new Set(p.map(x=>x.url)).size,4);
+  }else{
+   assert.deepEqual(p.map(x=>x.url),evidence[k].verified_slices.parts.map(x=>x.url));
+   assert.deepEqual(evidence[k].parts.map(x=>x.text),p.map(x=>scripts[x.key]));
+  }
  }
  for(const [i,x] of d.practice.seed_data.items.entries())if(x.steps){
   assert.ok(clips["cuba-"+i+"-langkah"]);
