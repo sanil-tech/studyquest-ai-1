@@ -1,6 +1,7 @@
 import {READ_TIME,READ_STORY,READ_MISSION,READ_BONUS,READ_RETRY} from "@/data/kssr/sebutTulisWaktuDraft.mjs";
 import {ReadExplore,ReadPractice,ReadMemory,ReadStoryFrame} from "./ReadTimePanels";
 import {CalendarExplore,CalendarPractice,CalendarMemory,CalendarStory,CalendarVisual} from "./CalendarTimePanels";
+import {calendarMasterFor} from "@/lib/calendarAuditTiming.mjs";
 import {BAB5_RELEASE_READY,bab5ReleaseForKind} from "../../../base44/shared/bab5Release.mjs";
 import SpokenChoiceButtons from "./SpokenChoiceButtons";
 import {spokenChoicePlan} from "@/lib/spokenChoicePlan.mjs";
@@ -218,7 +219,7 @@ export default function ReviewedStudioJourney({lesson,onFinish,rewardActions,onM
      <p className="font-bold">{q.stem}</p>{calendar?<CalendarVisual model={q.visual}/>:clockLesson&&q.clock_view?<JamClock {...q.clock_view} focus={readTime&&answer!==null&&!right?"long":undefined}/>:qScene>=0?<KenaliWaktuScene index={qScene}/>:q.custom_image_url&&<img className="mx-auto w-full max-w-xs rounded-xl" src={q.custom_image_url} alt="Rajah berdasarkan petunjuk dalam soalan"/>}
      {selectionPlan?<SpokenChoiceButtons key={page+":"+bankIndex+":"+voice} plan={selectionPlan} choices={q.options}
        label="Pilihan jawapan" selected={answer} locked={right} active={answer===null} onChoose={choose}
-       onRestart={()=>setAnswer(null)} rate={newer?JAM_NARRATION_RATE:1}/>:
+       onRestart={()=>setAnswer(null)} rate={newer?JAM_NARRATION_RATE:1} master={calendarMasterFor(media.calendarPresentation,media.clips,"soalan-"+bankIndex)}/>:
        <div className="grid gap-2 sm:grid-cols-2" role="group" aria-label="Pilihan jawapan" data-suku-actions={!right?cue:undefined}>{q.options.map((v,i)=><button className={WANG_BUTTON+" w-full"} key={v} aria-pressed={answer===i} disabled={right} onClick={()=>choose(i)}>{v}</button>)}</div>}
      <p role="status" className="min-h-8">{answer===null?"Sentuh satu jawapan.":right?"Betul! "+q.explanation:calendar?"Cuba lagi. "+q.retry:readTime?READ_RETRY:jam?JAM_AUDIO_SCRIPTS.retry:"Cuba lagi. Lihat gambar atau baca petunjuk dalam soalan. Kamu boleh cuba lagi."}</p>
      {error&&<p role="alert">{error}</p>}{((!(readTime||calendar)||right||saving)&&(!jam||right||saving))&&<button className={WANG_PRIMARY} disabled={!right||saving} data-suku-next={right&&!saving?cue:undefined} onClick={nextQuestion}>{saving?"Sedang menyimpan…":qIndex<last?"Soalan seterusnya":page==="bonus"?"Selesai Bonus":"Selesai"}</button>}</>:null}

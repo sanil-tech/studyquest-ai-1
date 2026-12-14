@@ -1,12 +1,12 @@
 import React,{createContext,useContext,useEffect,useRef,useState} from "react";
 export const WangVoice=createContext({enabled:false,mission:"",clips:{}});
-export function WangNarration({slot,waitForArt=false,onStatus,clipUrl,playbackRate=1,reportPauses=false}){
+export function WangNarration({slot,waitForArt=false,onStatus,clipUrl,playbackRate=1,reportPauses=false,onTime,compactControls=false}){
  const {enabled,mission,clips}=useContext(WangVoice);
  const url=enabled?(clipUrl||clips[mission+"--"+slot]):null;
- const ref=useRef(null),notify=useRef(onStatus),[blocked,setBlocked]=useState(false);
+ const ref=useRef(null),notify=useRef(onStatus),[blocked,setBlocked]=useState(false),[paused,setPaused]=useState(false),[finished,setFinished]=useState(false);
  notify.current=onStatus;
  useEffect(()=>{
-  setBlocked(false);
+  setBlocked(false);setPaused(false);setFinished(false);
   const node=ref.current;
   if(!url||!node){notify.current?.("disabled");return;}
   node.defaultPlaybackRate=playbackRate;
@@ -24,11 +24,13 @@ export function WangNarration({slot,waitForArt=false,onStatus,clipUrl,playbackRa
  if(!url)return null;
  return <>
   <audio data-suku-voice key={url} ref={ref} src={url} preload="auto"
-   onPlaying={()=>{setBlocked(false);notify.current?.("playing");}}
+   onTimeUpdate={onTime?e=>onTime(e.currentTarget.currentTime):undefined}
+   onPlaying={()=>{setBlocked(false);setPaused(false);notify.current?.("playing");}}
    onError={()=>{setBlocked(true);notify.current?.("blocked");}}
    onWaiting={reportPauses?()=>notify.current?.("loading"):undefined}
-   onPause={reportPauses?()=>{if(!ref.current?.ended)notify.current?.("loading");}:undefined}
-   onEnded={()=>notify.current?.("ended")}/>
+   onPause={reportPauses||compactControls?()=>{if(!ref.current?.ended){setPaused(true);notify.current?.("loading");}}:undefined}
+   onEnded={()=>{setFinished(true);notify.current?.("ended");}}/>
+  {compactControls&&!blocked&&!finished&&<button type="button" className="mx-auto min-h-11 rounded-xl border border-emerald-700 px-3 text-sm font-bold text-emerald-950" onClick={()=>{const node=ref.current;if(!node)return;if(node.paused)node.play().catch(()=>{setBlocked(true);notify.current?.("blocked")});else node.pause();}}>{paused?"Sambung suara":"Jeda suara"}</button>}
   {blocked&&<div className="text-center"><button type="button" className="rounded-xl border border-emerald-800 px-3 py-2 text-sm font-semibold"
    onClick={()=>ref.current?.play().catch(()=>notify.current?.("blocked"))}>Dengar suara Suku</button></div>}
  </>;
