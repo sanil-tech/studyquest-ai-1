@@ -147,7 +147,7 @@ function useCalendarVoice(clips,slot,attempt=0,afterStatus){
 export function CalendarPractice({media,tasks,onNext}){
  const [i,setI]=useState(0);
  const Item=tasks[i].steps?MovingPracticeItem:PracticeItem;
- return <Item key={i} index={i} task={tasks[i]} last={i===tasks.length-1} clips={media.clips} next={()=>i===tasks.length-1?onNext():setI(i+1)}/>;
+ return <Item key={i} index={i} task={tasks[i]} last={i===tasks.length-1} clips={media.clips} presentation={media.calendarPresentation} scripts={media.scripts} next={()=>i===tasks.length-1?onNext():setI(i+1)}/>;
 }
 function MovingPracticeItem({index,task,clips,last,next}){
  const [cursor,setCursor]=useState(0),[wrong,setWrong]=useState(false),[attempt,setAttempt]=useState(0);
@@ -170,14 +170,14 @@ function MovingPracticeItem({index,task,clips,last,next}){
   {complete&&<button className={WANG_PRIMARY} data-suku-next={cue} onClick={next}>{last?"Pergi ke Ingat":"Cuba seterusnya"}</button>}
  </>;
 }
-function PracticeItem({index,task,clips,last,next}){
+function PracticeItem({index,task,clips,presentation,scripts,last,next}){
  const [choice,setChoice]=useState(null),[attempt,setAttempt]=useState(0);
  const right=choice===task.correct,retry=choice!==null&&!right,stem="cuba-"+index;
  const plan=spokenChoicePlan(clips,stem,task.options);
  const {audio,cue}=useCalendarVoice(clips,right?"cuba-betul-"+index:retry?"cuba-cuba-"+index:plan?null:stem+"-stem",attempt);
  const choose=i=>{setChoice(i);setAttempt(a=>a+1);};
  return <><h3 className={title}>Cuba {index+1}</h3>{audio}<p className="font-bold">{task.prompt}</p><CalendarVisual model={task.visual}/>
- {plan?<SpokenChoiceButtons plan={plan} choices={task.options} label="Pilihan jawapan" selected={choice} locked={right} active={choice===null} onChoose={choose} onRestart={()=>setChoice(null)} rate={.88} master={calendarMasterFor(media.calendarPresentation,media.scripts,stem)}/>:
+ {plan?<SpokenChoiceButtons plan={plan} choices={task.options} label="Pilihan jawapan" selected={choice} locked={right} active={choice===null} onChoose={choose} onRestart={()=>setChoice(null)} rate={.88} master={calendarMasterFor(presentation,scripts,stem)}/>:
  <div className="grid gap-2" role="group" aria-label="Pilihan jawapan">{task.options.map((v,i)=><button key={v} aria-pressed={choice===i} className={WANG_BUTTON} disabled={right} onClick={()=>choose(i)}>{v}</button>)}</div>}
  <p role="status">{right?"Bagus! "+task.feedback:retry?"Cuba lagi. "+task.hint:"Sentuh satu jawapan."}</p>
  {right&&<button className={WANG_PRIMARY} data-suku-next={cue} onClick={next}>{last?"Pergi ke Ingat":"Cuba seterusnya"}</button>}</>;
