@@ -136,7 +136,7 @@ export default function StudioDraftJourney({lesson,onExit,onPreviewComplete,live
  const ending=phase===5;
  const scene=media.storyArt?.[ending?"ending":"opening"];
  const hero=scene?.url?<img src={scene.url} alt={scene.alt||""} className="mx-auto aspect-[2/1] w-full rounded-xl object-cover" data-story-panel/>:
-  media.diagrams==="sukatan-v1"?<SukatanStoryHero kind={media.kind} ending={ending}/>:
+  media.diagrams==="sukatan-v1"?<SukatanStoryHero kind={media.kind} ending={ending} draftChoices={!live?closing.visualChoices:undefined}/>:
   <small>{ending?"Ilustrasi akhir belum dipasang.":"Ilustrasi misi belum dipasang."}</small>;
  return <WangVoice.Provider value={{enabled:voice,mission:"studio-draft",clips:{}}}>
  <section className="mx-auto max-w-2xl space-y-4" aria-label={sectionName}>

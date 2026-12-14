@@ -179,12 +179,13 @@ function PropsScene({kind,ending}){
  return null;
 }
 
-export default function SukatanStoryHero({kind,ending=false}){
+export default function SukatanStoryHero({kind,ending=false,draftChoices}){
  const [failedUrl,setFailedUrl]=React.useState(null);
  const illustration=(kind==="kenali-panjang"?REBEN_STORY_ART:kind==="ukur-panjang"?JAMBATAN_STORY_ART:kind==="kenali-jisim"?BAKUL_STORY_ART:kind==="ukur-jisim"?KANTUNG_STORY_ART:null)?.[ending?"ending":"opening"];
  const copy=SUKATAN_STORY[kind];
  if(!copy)return null;
  const caption=ending?copy.ending:copy.opening;
+ const choices=kind==="selesaikan-sukatan"&&ending&&draftChoices?.length===3?draftChoices:null;
  if(illustration&&illustration.url!==failedUrl)return <figure className="mx-auto w-full max-w-2xl overflow-hidden rounded-2xl border border-amber-300 bg-[#fff8e7] shadow-sm" data-sukatan-story={kind} data-sukatan-story-phase={ending?"akhir":"mula"}>
   <img key={illustration.url} data-story-panel src={illustration.url} alt={illustration.alt} width="1376" height="768"
    className="block h-auto w-full" onError={()=>setFailedUrl(illustration.url)}/>
@@ -202,13 +203,21 @@ export default function SukatanStoryHero({kind,ending=false}){
     <path d="M0 38h576" stroke="#69412e" strokeWidth="4"/>
     <path d="M208 91H558L571 231H196Z" fill="#fdf4e1" stroke="#b67d50" strokeWidth="3" {...line}/>
     <path d="M226 113H542M218 216H555" stroke="#ead2aa" strokeWidth="2"/>
-    <g transform="translate(165 57) scale(.91)" aria-hidden="true"><PropsScene kind={kind} ending={ending}/></g>
+    <g transform="translate(165 57) scale(.91)" aria-hidden="true"><PropsScene kind={kind} ending={ending}/>
+     {choices?.map(({object},i)=>{const [x,y]=[[176,49],[141,130],[254,141]][i];return <g key={object} transform={`translate(${x} ${y})`}>
+      <path d={i===2?"M0 10l-18 18":"M0 10v12"} stroke="#164e63" strokeWidth="2"/>
+      <rect x="-32" y="-10" width="64" height="20" rx="6" fill="white" stroke="#164e63"/>
+      <text textAnchor="middle" y="5" fill="#164e63" fontSize="13" fontWeight="700">{object}</text>
+     </g>})}
+    </g>
    </svg>
    <div className="pointer-events-none absolute left-[6%] top-[26%] flex w-[26%] flex-col items-center gap-1">
     <img data-story-panel src={portrait} alt="Suku Penyu" width="144" height="144" className="aspect-square h-auto w-[85%] rounded-full border-2 border-white object-cover shadow-md sm:border-4"/>
     <span className="rounded-full border border-emerald-200 bg-white px-2 py-0.5 text-[clamp(.56rem,2.2vw,.83rem)] font-extrabold text-emerald-950 shadow-sm">Suku Penyu</span>
    </div>
   </div>
-  <figcaption className="border-t border-amber-200 px-3 py-2 text-sm font-bold text-emerald-950 sm:text-base">{caption}</figcaption>
+  <figcaption className="border-t border-amber-200 px-3 py-2 text-sm font-bold text-emerald-950 sm:text-base">{caption}
+   {choices&&<ul aria-label="Pilihan dalam Cuba" className="mt-2 flex flex-wrap justify-center gap-1.5">{choices.map(({object,measure})=><li key={object} className="rounded-md border border-emerald-200 bg-white px-2 py-1">{object}: {measure}</li>)}</ul>}
+  </figcaption>
  </figure>;
 }

@@ -231,22 +231,26 @@ function Pan({spec,phase=-1,task,done,onPick,options=[],spokenChoice,cueInProgre
 function Liquids({spec,task,phase=-1,done,onPick,options,spokenChoice,cueInProgress,hideFocus}){
  const defs=React.useId().replaceAll(":","")+"-liquid";
  const pouring=spec.mode==="pour";
+ // Only the two worked liquid examples opt in. Preserve geometry in existing lessons.
+ const demonstration=pouring&&!task&&["tall","wide"].includes(spec.pourDemo)?spec.pourDemo:null;
  const n=pouring?(task?.interaction==="pour"?Math.min(phase,spec.total):spec.placed):0;
  const rows=pouring?[{label:spec.source,amount:spec.total-n},{label:"Jag kosong",amount:n}]:spec.mode==="different-shapes"?[{label:"Gelas tinggi",amount:3},{label:"Mangkuk lebar",amount:2}]:spec.rows.map((r,i)=>({...r,amount:task?.interaction==="fill"&&i===0&&done?2:r.amount}));
  const max=pouring?spec.total:spec.quarters||4;
- return <div className="flex flex-wrap justify-center gap-2">{rows.map((r,i)=>{
+ return <div className={demonstration?"grid grid-cols-3 items-stretch gap-1.5 sm:gap-3":"flex flex-wrap justify-center gap-2"}>{rows.flatMap((r,i)=>{
   const focus=spec.focus===r.label;
   const isDifferent=spec.mode==="different-shapes";
-  const x=isDifferent?(i===0?26:9):22, width=isDifferent?(i===0?30:64):40;
+  const sourceShape=i===0?demonstration:null;
+  const width=sourceShape==="tall"?29:sourceShape==="wide"?60:isDifferent?(i===0?30:64):40;
+  const x=sourceShape?(84-width)/2:isDifferent?(i===0?26:9):22;
   const bottom=95;
-  const h=isDifferent&&i===1?43:66;
+  const h=sourceShape==="tall"?78:sourceShape==="wide"?49:isDifferent&&i===1?43:66;
   const rise=(r.amount/max)*h;
   const mark=defs+"-"+i;
   const top=bottom-h;
   const lit=Boolean(spokenChoice===r.label||cueInProgress&&!hideFocus&&focus);
   const glass=`M${x} ${top} H${x+width} V${bottom-4} Q${x+width} ${bottom} ${x+width-4} ${bottom} H${x+4} Q${x} ${bottom} ${x} ${bottom-4} Z`;
   const isJug=/jag/i.test(r.label);
-  const svg=<svg viewBox="0 0 84 106" className="mx-auto block h-28 w-20" aria-hidden="true">
+  const svg=<svg viewBox="0 0 84 106" className={demonstration?"mx-auto block h-28 w-full max-w-20":"mx-auto block h-28 w-20"} aria-hidden="true">
    <defs>
     <clipPath id={mark+"-clip"}><path d={glass}/></clipPath>
     <linearGradient id={mark+"-water"} x1="0%" y1="0%" x2="0%" y2="100%"><stop stopColor="#62C9EB"/><stop offset="1" stopColor="#1685B8"/></linearGradient>
@@ -262,7 +266,17 @@ function Liquids({spec,task,phase=-1,done,onPick,options,spokenChoice,cueInProgr
    <path d={glass} fill="none" stroke={stroke} strokeWidth="1.8" data-suku-focus={lit||undefined}/>
    {[1,2,3].map(k=><path key={k} d={`M${x+width-10} ${bottom-k*h/4} h9`} stroke="#23485B" strokeWidth="1.25"/>)}
    </svg>;
-  return options?.includes(r.label)&&onPick?<button key={r.label} type="button" onClick={()=>onPick(r.label)} className="rounded-xl border bg-white px-2 font-bold focus-visible:ring-2" data-suku-diagram-spoken={lit||undefined}>{svg}{r.label}</button>:<div key={r.label} className="min-w-20 rounded-xl border border-[#D8E5DF] bg-white px-2 pb-1" data-suku-diagram-spoken={lit||undefined}>{svg}<p className={labelClass}>{pouring&&i===1&&n>0?"Jag sukatan":r.label}</p>{pouring&&i===1&&<p>{n} cawan</p>}</div>;
+  const vessel=options?.includes(r.label)&&onPick?<button key={r.label} type="button" onClick={()=>onPick(r.label)} className="rounded-xl border bg-white px-2 font-bold focus-visible:ring-2" data-suku-diagram-spoken={lit||undefined}>{svg}{r.label}</button>:<div key={r.label} className={demonstration?"min-w-0 rounded-xl border border-[#D8E5DF] bg-white px-1 pb-1 text-center":"min-w-20 rounded-xl border border-[#D8E5DF] bg-white px-2 pb-1"} data-pour-source={sourceShape||undefined} data-suku-diagram-spoken={lit||undefined}>{svg}<p className={labelClass}>{pouring&&i===1&&n>0?"Jag sukatan":r.label}</p>{pouring&&i===1&&<p>{n} cawan</p>}</div>;
+  if(!demonstration||i!==0)return [vessel];
+  return [vessel,<div key="cawan-sukatan" className="min-w-0 rounded-xl border border-teal-300 bg-[#EFFAF8] px-1 pb-1 text-center" data-pour-measuring-cup>
+   <svg viewBox="0 0 84 106" role="img" aria-label="Cawan sukatan yang sama, air hingga tanda isi" className="mx-auto block h-28 w-full max-w-20">
+    <path d="M19 32h46l-6 55H25Z" fill="#DDF5F6" stroke={stroke} strokeWidth="2"/>
+    <path d="M22 56h40l-3 31H25Z" fill="#62C9EB"/>
+    <path d="M18 56h48" stroke="#92400E" strokeWidth="3" strokeDasharray="5 3" data-pour-fill-mark/>
+    <path d="M3 70h11m-5-4 5 4-5 4m61-4h11m-5-4 5 4-5 4" fill="none" stroke="#0F766E" strokeWidth="2" aria-hidden="true"/>
+   </svg>
+   <p className={labelClass}>Cawan sukatan</p><p className="text-xs text-[#713F12]">Tanda isi</p>
+  </div>];
  })}</div>;
 }
 function MassRecord({spec,done,task,phase,options,onPick,spokenChoice,cueInProgress}){

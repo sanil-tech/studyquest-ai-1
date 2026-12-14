@@ -3000,7 +3000,8 @@
           "source": "Bekas A",
           "total": 4,
           "placed": 1,
-          "caption": "Bekas A tinggi dan sempit. Isi cawan hingga tanda isi. Tuang ke dalam jag sukatan. Ini satu cawan."
+          "caption": "Bekas A tinggi dan sempit. Isi cawan hingga tanda isi. Tuang ke dalam jag sukatan. Ini satu cawan.",
+          "pourDemo": "tall"
         }
       },
       {
@@ -3012,7 +3013,8 @@
           "source": "Bekas B",
           "total": 6,
           "placed": 1,
-          "caption": "Bekas B rendah dan lebar. Gunakan cawan yang sama. Isi hingga tanda yang sama. Tuang ke dalam jag kosong yang lain. Ini satu cawan."
+          "caption": "Bekas B rendah dan lebar. Gunakan cawan yang sama. Isi hingga tanda yang sama. Tuang ke dalam jag kosong yang lain. Ini satu cawan.",
+          "pourDemo": "wide"
         }
       },
       {
@@ -4249,7 +4251,21 @@
       "text": "Syabas! Tali A muat kerana panjangnya lima klip. Beg D lebih ringan kerana timbangannya tiga kiub. Jag B cukup tepat, empat cawan. Terima kasih kerana membantu Suku!",
       "skill": "Selesaikan masalah harian menggunakan panjang, jisim dan isi padu.",
       "artPrompt": "Ilustrasi 3D laluan Pulau Sukatan Sabah; guna Suku Penyu rasmi sebagai pembimbing di sisi. Watak cerita Aina dan Adam, latar pondok, sudut pandang, prop, cahaya dan palet konsisten antara dua kad. Tiada teks tercetak. Jangan gunakan lukisan perspektif sebagai rajah pengukuran. Dua tiang pondok, tiga tali, dua beg, tiga jag dan satu pokok; mula: tali belum dipasang, beg dan jag belum dipilih; akhir: Tali A biru terpasang, Beg D hijau di dulang bawa dan Jag B di tengah digunakan untuk menyiram pokok. Kekalkan objek dan komposisi.",
-      "action": "Kembali ke Peta"
+      "action": "Kembali ke Peta",
+      "visualChoices": [
+        {
+          "object": "Tali A",
+          "measure": "5 klip"
+        },
+        {
+          "object": "Beg D",
+          "measure": "3 kiub"
+        },
+        {
+          "object": "Jag B",
+          "measure": "4 cawan"
+        }
+      ]
     },
     "reference": {
       "textbookPages": [
