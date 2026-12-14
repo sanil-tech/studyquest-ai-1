@@ -7,8 +7,9 @@ test("Cuba renders for both Bab 5 Studio missions with and without a timed audio
  const code=await build({stdin:{resolveDir:process.cwd(),contents:`
  import React from "react";
  import {renderToString} from "react-dom/server";
- import {CalendarPractice} from "./src/components/lesson/CalendarTimePanels.jsx";
+ import {CalendarPractice,CalendarStory} from "./src/components/lesson/CalendarTimePanels.jsx";
  import {KALENDAR_DRAFT,SOLVE_TIME_DRAFT} from "./src/data/kssr/bab5KalendarDraf.mjs";
+ export function ending(){return renderToString(React.createElement(CalendarStory,{ending:true,media:SOLVE_TIME_DRAFT.story.sukuJourney}));}
  export function render(key){
    const d=key==="calendar"?KALENDAR_DRAFT:SOLVE_TIME_DRAFT;
    return renderToString(React.createElement(CalendarPractice,{
@@ -24,4 +25,8 @@ test("Cuba renders for both Bab 5 Studio missions with and without a timed audio
   assert.match(html.replaceAll("<!-- -->",""),/Cuba 1/);
   assert.match(html,/Pilihan jawapan/);
  }
+ const ending=m.exports.ending();
+ assert.match(ending,/Kenali_Jam_Suku_Syabas/);
+ assert.doesNotMatch(ending,/Kenali_Jam_Pondok_Suku/);
+ for(const value of ["Tiga kad siap","pukul 7 suku pagi","Ahad","April"])assert.ok(ending.includes(value),value);
 });

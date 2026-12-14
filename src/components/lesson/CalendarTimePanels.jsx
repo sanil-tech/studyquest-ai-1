@@ -56,7 +56,7 @@ export function CalendarVisual({model,showFocus=true,trail,heard=[]}){
  </ol>;
 }
 export function CalendarStory({ending=false,media,onArtReady}){
- const scene=ending&&media.kind===CALENDAR?(media.storyArt.ending??media.storyArt.opening):media.storyArt.opening;
+ const scene=ending?(media.storyArt.ending??media.storyArt.opening):media.storyArt.opening;
  return <div className="space-y-3"><figure className="overflow-hidden rounded-2xl border border-amber-200 bg-amber-50">
   <img data-story-panel src={scene.url} alt={scene.alt??"Suku Penyu di pondok kayu"} width="1440" height="720" onLoad={onArtReady} onError={onArtReady} className="block aspect-[2/1] w-full object-contain"/>
   <figcaption className="p-2 font-bold">{media.kind===CALENDAR?(ending?"Laluan ke pondok seterusnya sudah kelihatan.":"Peta rahsia belum menunjukkan jalan."):(ending?"Tiga kad di pondok sudah lengkap.":"Tiga kad di pondok belum diisi.")}</figcaption>
