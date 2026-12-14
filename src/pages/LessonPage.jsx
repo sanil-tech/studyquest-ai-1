@@ -251,11 +251,13 @@ function LessonPageContent() {
       (!formLevel || formLevel.includes("tahun 1") || formLevel === "1");
 
     if (!isMathYear1) return null;
-    return findCuratedMathYear1Lesson({
+    const fallback=findCuratedMathYear1Lesson({
       topicName,
       subtopic: packageData?.lesson?.topic_name || "",
       spCode: packageData?.lesson?.sp_code || ""
     });
+    const media=fallback?.blocks?.find(b=>b.block_type==="STORY_HOOK")?.content?.suku_journey;
+    return bab5ReleaseForKind(media?.kind)?null:fallback;
   }, [packageData, subjectId, topicId]);
 
   // V2 detection: based on data structure (block_type names), NOT version string.

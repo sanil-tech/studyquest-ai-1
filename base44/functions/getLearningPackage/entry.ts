@@ -1,3 +1,4 @@
+import { bab5ReleaseForLesson, isBab5PublishedVersion, matchesBab5Package } from "../../shared/bab5Release.mjs";
 import { STUDIO_SUKATAN_TOPIC, publishedSukatanMission, verifiedSukatanBlocks } from "../../shared/studioVerifiedContracts.mjs";
 import {reviewedAddSubMission,verifiedAddSubMarker} from "../../shared/reviewedAddSubRelease.mjs";
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.40';
@@ -170,6 +171,25 @@ Deno.serve(async (req) => {
         success:true,package_type:"REVIEWED_SUKATAN_JOURNEY",
         curriculum_context:{topic_id:mission.topicId,topic_name:mission.topic,subject_id:"6a3f275441dc4ee0d0d5abe9",subject_name:"Matematik",form_level:"Tahun 1"},
         lesson:{id:lesson.id,title:mission.displayName,topic_name:mission.displayName,sp_code:mission.sp,year_level:"Tahun 1",status:"published"},
+        version:{id:versionId,version_number:version.version_number,published_at:version.published_at},
+        content_blocks:blocks,
+      },{headers:resHeaders});
+    }
+
+    const bab5Profile=bab5ReleaseForLesson(lesson);
+    if(bab5Profile&&!(isPreviewParam&&canPreviewDrafts)){
+      const versionId=lesson?.published_version_id;
+      const unavailable=()=>Response.json({success:false,error:"Misi belum tersedia.",code:"lesson_version_unavailable"},{status:404,headers:resHeaders});
+      if(!versionId||lesson.content_status!=="published"||assessmentIdParam||
+         (lessonVersionIdParam&&lessonVersionIdParam!==versionId)) return unavailable();
+      const version=targetVersionObj||await db.entities.LessonVersion.get(versionId).catch(()=>null);
+      if(!isBab5PublishedVersion(bab5Profile,lesson,version))return unavailable();
+      const blocks=await db.entities.LessonBlock.filter({lesson_version_id:versionId,status:"published"}).catch(()=>[]);
+      if(!await matchesBab5Package(bab5Profile,blocks,versionId,"published"))return unavailable();
+      return Response.json({
+        success:true,package_type:"REVIEWED_BAB5_JOURNEY",
+        curriculum_context:{topic_id:lesson.topic_id,topic_name:"Masa dan Waktu",subject_name:"Matematik",form_level:"Tahun 1"},
+        lesson:{id:lesson.id,title:lesson.topic_name,topic_name:lesson.topic_name,sp_code:lesson.sp_code,year_level:"Tahun 1",status:"published"},
         version:{id:versionId,version_number:version.version_number,published_at:version.published_at},
         content_blocks:blocks,
       },{headers:resHeaders});

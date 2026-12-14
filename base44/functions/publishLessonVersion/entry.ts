@@ -15,6 +15,8 @@ import { requireRole } from "../../shared/authGuard.ts";
 import {lessonMatchesStudioScope,validateStudioPublishedBlocks,verifiedRule,verifiedScopeByDisplay,versionMatchesStudioScope} from "../../shared/studioVerifiedAuthority.mjs";
 import {STUDIO_VERIFIED_COMPLETION} from "../../shared/studioVerifiedContracts.mjs";
 import { bab5ReleaseForLesson, bab5PublishProblems } from "../../shared/bab5Release.mjs";
+import { BAB5_HUMAN_REVIEWS, approvedBab5Preview } from "../../shared/bab5HumanReview.mjs";
+import { isAdminOrTeacher } from "../../shared/authGuard.ts";
 import { TWENTY_NAME, readTwentyJourney } from "../../shared/kenaliTwentyLearning.mjs";
 import { twentyAudioPlan, twentyAsset } from "../../shared/kenaliTwentyAudio.mjs";
 import { TULIS_LIVE_NAME, TULIS_LIVE_TOPIC, readTulisRows, completeTulisAudio, tulisBankRows } from "../../shared/tulisTwentyRelease.mjs";
@@ -245,6 +247,12 @@ export default async function(req: Request): Promise<Response> {
     }
     const bab5Profile=bab5ReleaseForLesson(parent);
     if(bab5Profile){
+      if(body.force_publish) return Response.json({success:false,error:"Bab 5 tidak boleh diterbitkan secara paksa."},{status:422});
+      const evidence=BAB5_HUMAN_REVIEWS[lesson_version_id];
+      const reviewer=evidence&&lessonVersion.previewed_by
+        ? await base44.asServiceRole.entities.User.get(lessonVersion.previewed_by).catch(()=>null) : null;
+      if(!isAdminOrTeacher(reviewer)||!approvedBab5Preview(bab5Profile,lessonVersion,reviewer,evidence))
+        return Response.json({success:false,error:"Bab 5 memerlukan kelulusan pratonton, senarai semak dan bukti QA penyemak yang sah untuk versi ini."},{status:422});
       const [blocks,bank]=await Promise.all([
         base44.asServiceRole.entities.LessonBlock.filter({lesson_version_id,status:"draft"}),
         base44.asServiceRole.entities.QuestionBank.filter({lesson_version_id,status:"draft"})

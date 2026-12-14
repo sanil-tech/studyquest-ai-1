@@ -1,3 +1,4 @@
+import { bab5ReleaseForKind, bab5ReleaseForName } from "../../shared/bab5Release.mjs";
 // base44/functions/saveGeneratedLesson/entry.ts
 // Converts AI generated lesson package from AdminContentStudio into schema-compliant database records
 // (Subject, Topic, Lesson, LessonVersion, LessonBlock, Assessment, QuestionBank, QuestionOption).
@@ -93,7 +94,11 @@ export default async function(req: Request): Promise<Response> {
     const incomingBlocks = pkg.lesson?.blocks || pkg.blocks;
     const incomingStory = Array.isArray(incomingBlocks) && incomingBlocks.find((b: any) => b.block_type === "STORY_HOOK");
     const incomingFormat=(incomingStory?.content||incomingStory?.payload)?.suku_journey?.format;
-    const declaredDisplay=String(topic||pkg.topic||"")+" — "+String(subtopic||"");
+    const declaredDisplay=String(topic||pkg.topic||"").trim()+" — "+String(subtopic||"").trim();
+    const incomingKind=(incomingStory?.content||incomingStory?.payload)?.suku_journey?.kind;
+    // These drafts stay in isolated Studio preview until an approved private staging path exists.
+    if (bab5ReleaseForKind(incomingKind)||bab5ReleaseForName(declaredDisplay))
+      return Response.json({success:false,error:"Draf Bab 5 kekal di Studio sementara akses data pratonton disahkan."},{status:422});
     if(incomingFormat===STUDIO_VERIFIED_FORMAT||incomingFormat==="studio-suku-draft-v1"||
       Object.values(SUKATAN_SCOPE).some(s=>s.displayName===declaredDisplay)) {
       return Response.json({success:false,error:"Gunakan laluan semakan dan audio misi yang disahkan."},{status:422});

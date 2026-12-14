@@ -2,7 +2,7 @@ import {JAM_GREETING,JAM_STORY_ART} from "./kenaliJamDraft.mjs";
 import {KALENDAR_LEDA_CLIPS} from "./bab5KalendarLeda.mjs";
 import {SELESAI_LEDA_CLIPS} from "./bab5SelesaikanLeda.mjs";
 import {calendarAuditPresentation} from "./calendarAuditPresentation.mjs";
-import {BAB5_RELEASE_READY,bab5ReleaseForKind} from "../../../base44/shared/bab5Release.mjs";
+import {BAB5_MEDIA_COMPLETE,bab5ReleaseForKind} from "../../../base44/shared/bab5Release.mjs";
 export const CALENDAR="hari-minggu-bulan", TIME_PROBLEMS="selesaikan-masa";
 const CALENDAR_STORY_ART=Object.freeze({
  opening:{url:"https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/d0de2d769d898df55164d1cbf8b88934_StudyQuest_Rahsia_Peta_Kalendar_Misi.png",alt:"Suku menunjuk tiga kad kosong di pondok: Hari, Minggu dan Bulan. Peta rahsia masih berlipat di atas meja."},
@@ -164,7 +164,7 @@ export function timeChapterDraft({kind,subtopic,spCode,spTitle,skCode,skTitle,st
  const bundle={storyText,mission,closing,explore,tasks,recap,questions};
  const storyArt=kind===CALENDAR?CALENDAR_STORY_ART:INVITATION_STORY_ART;
  const scripts=dayMonthScripts(bundle),clips=kind===CALENDAR?KALENDAR_LEDA_CLIPS:SELESAI_LEDA_CLIPS;
- const profile=bab5ReleaseForKind(kind), releaseState=Object.keys(clips).length===profile.slots?BAB5_RELEASE_READY:"review-only";
+ const profile=bab5ReleaseForKind(kind), releaseState=Object.keys(clips).length===profile.slots?BAB5_MEDIA_COMPLETE:"review-only";
  return {id:"kssr-m1-t5-"+kind,topicNumber:5,topic:"Masa dan Waktu",subtopic,skCode,skTitle,spCode,spTitle,title:subtopic,tpLevel:kind===CALENDAR?"TP2":"TP3",
  story:{text:storyText,dialogue:JAM_GREETING,helpContinuation:mission,imageUrl:storyArt.opening.url,
  sukuJourney:{format:"studio-suku-v1",kind,releaseState,completionMode:profile.scope,storyArt,storyTitle,missionCards,spCodes,explore,clips,scripts,bonusIntro:BONUS,reference,...(kind===CALENDAR?{calendarPresentation:calendarAuditPresentation}:{})}},

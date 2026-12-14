@@ -4,7 +4,7 @@ import {READ_TIME,READ_STORY,READ_MISSION,READ_BONUS,READ_RETRY} from "@/data/ks
 import {ReadExplore,ReadPractice,ReadMemory,ReadStoryFrame} from "./ReadTimePanels";
 import {CalendarExplore,CalendarPractice,CalendarMemory,CalendarStory,CalendarVisual} from "./CalendarTimePanels";
 import {calendarContinuousTake} from "@/lib/calendarAuditTiming.mjs";
-import {BAB5_RELEASE_READY,bab5ReleaseForKind} from "../../../base44/shared/bab5Release.mjs";
+import {BAB5_MEDIA_COMPLETE,bab5ReleaseForKind} from "../../../base44/shared/bab5Release.mjs";
 import SpokenChoiceButtons from "./SpokenChoiceButtons";
 import {spokenChoicePlan} from "@/lib/spokenChoicePlan.mjs";
 import React,{useEffect,useRef,useState} from "react";
@@ -41,7 +41,7 @@ export default function ReviewedStudioJourney({lesson,onFinish,rewardActions,onM
  const clockLesson=jam||readTime;
  const closesMealMission=!clockLesson&&media.completionMode===KENALI_WAKTU_COMPLETION;
  const newer=clockLesson||calendar;
- const verified=(calendar&&media.releaseState===BAB5_RELEASE_READY&&media.completionMode===calendarProfile.scope)||media.completionMode===(readTime?SEBUT_WAKTU_COMPLETION:jam?KENALI_JAM_COMPLETION:KENALI_WAKTU_COMPLETION)||(newer&&preview);
+ const verified=(calendar&&media.releaseState===BAB5_MEDIA_COMPLETE&&media.completionMode===calendarProfile.scope)||media.completionMode===(readTime?SEBUT_WAKTU_COMPLETION:jam?KENALI_JAM_COMPLETION:KENALI_WAKTU_COMPLETION)||(newer&&preview);
  const recap=parts.KEY_TAKEAWAY.flashcards, wrap=parts.MISSION_COMPLETE;
  const {core,bonus}=splitReviewedQuiz(parts.KNOWLEDGE_CHECK.questions);
  const [voice,setVoice]=useState(true),[trail,setTrail]=useState({stop:0,furthest:0,done:false}),[look,setLook]=useState(-1),[seen,setSeen]=useState([]);

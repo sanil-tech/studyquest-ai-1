@@ -918,9 +918,7 @@ export default function AdminContentStudio() {
           subtopicName === "Kenali Waktu" && spCode === "5.1.1");
       if (isJamStudio&&!useSukuStudio) throw new Error("Semak semula profil penerbitan Kenali Jam dan Masa.");
       if (isReadStudio&&!useSukuStudio) throw new Error("Semak profil penerbitan Sebut dan Tulis Waktu.");
-      if(bab5Profile&&(!useSukuStudio||!await approvedBab5Media(bab5Profile,sukuStudio)||
-        !await approvedBab5Questions(bab5Profile,activeLesson.blocks.find(b=>b.block_type==="KNOWLEDGE_CHECK")?.content?.questions)))
-        throw new Error("Semak skrip, audio Suku dan bank soalan untuk misi Bab 5 ini.");
+      if(bab5Profile) throw new Error("Draf Bab 5 kekal di pratonton Studio. Pendengaran manusia, senarai semak QA dan laluan simpanan tertutup mesti diluluskan dahulu.");
       const slots=bab5Profile?Object.keys(sukuStudio.scripts):isReadStudio?Object.keys(READ_SCRIPTS):isJamStudio?Object.keys(JAM_AUDIO_SCRIPTS):KW_REQUIRED_CLIPS;
       if (useSukuStudio) {
         const audio = sukuStudio.clips || {};
@@ -1032,7 +1030,7 @@ export default function AdminContentStudio() {
       }
       const pubRes = await base44.functions.invoke("publishLessonVersion", {
         lesson_version_id: saveData.lesson_version_id,
-        force_publish: true
+        force_publish: !bab5Profile
       });
       const pubData = pubRes?.data;
 

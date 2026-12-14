@@ -1,5 +1,5 @@
 import {finishValidatedSubtopic,finishValidatedSubtopicBonus,withSubtopicPupilLock} from "./subtopicCompletionReward.mjs";
-import {CALENDAR_COMPLETION,SOLVE_TIME_COMPLETION,bab5ReleaseForScope,approvedBab5Media,approvedBab5Questions} from "./bab5Release.mjs";
+import {CALENDAR_COMPLETION,SOLVE_TIME_COMPLETION,bab5ReleaseForScope,approvedBab5Media,approvedBab5Questions,matchesBab5Package} from "./bab5Release.mjs";
 export const KENALI_WAKTU_COMPLETION="kenali-waktu-verified-v1";
 export const KENALI_JAM_COMPLETION="kenali-jam-verified-v1";
 export const SEBUT_WAKTU_COMPLETION="sebut-tulis-waktu-verified-v1";
@@ -57,7 +57,7 @@ async function verifiedTimeProgressOperation(db,studentId,input,scope){
    return failure(404,"Versi misi ini tidak tersedia.");
  const profile=bab5ReleaseForScope(scope);
  const questions=blocks.find(b=>b.block_type==="KNOWLEDGE_CHECK")?.payload?.questions;
- if(profile&&(lesson.subject_name!=="Matematik"||blocks.length!==8||
+ if(profile&&(lesson.subject_name!=="Matematik"||!await matchesBab5Package(profile,blocks,versionId,"published")||
     blocks.some(b=>b.lesson_version_id!==versionId||b.status!=="published")||
     !await approvedBab5Questions(profile,questions)||
     !await approvedBab5Media(profile,blocks.find(b=>b.block_type==="STORY_HOOK")?.payload?.suku_journey)))
