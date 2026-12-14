@@ -9,8 +9,9 @@ test("New contexts replace only the five core prompts; sequence remains tested i
  const bonus=lesson.questions.filter(q=>q.round==="practice");
  assert.equal(core.length,5);
  assert.equal(bonus.length,5);
- assert.deepEqual(core.map(q=>q.assessed_visual.tiles),[[0],[1],[2],[3],[4,5]]);
- assert.deepEqual(core.map(q=>q.options[q.correct_index]),["Pagi","Tengah hari","Petang","Malam","Gambar B"]);
+ assert.notDeepEqual(core.slice(0,4).map(q=>q.correct_index),[0,1,2,3]);
+ assert.deepEqual(core.map(q=>q.assessed_visual.tiles),[[0],[2],[3],[1],[4,5]]);
+ assert.deepEqual(core.map(q=>q.options[q.correct_index]),["Pagi","Petang","Malam","Tengah hari","Gambar B"]);
  assert.ok(core.every(q=>q.explanation&&!q.custom_image_url&&!q.stem.includes("Suku")));
  assert.ok(bonus.some(q=>q.stem.includes("Urutan waktu")));
  assert.match(lesson.story.sukuJourney.explore[0],/Suku bangun tidur/);

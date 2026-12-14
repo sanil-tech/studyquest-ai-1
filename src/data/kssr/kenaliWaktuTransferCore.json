@@ -24,20 +24,6 @@
       ]
     },
     {
-      "stem": "Matahari tinggi. Bayang-bayang tiang sangat pendek. Waktu apakah ini?",
-      "correct_index": 1,
-      "explanation": "Ini waktu tengah hari. Dalam gambar ini, matahari tinggi dan bayang-bayang tiang pendek.",
-      "tiles": [
-        1
-      ],
-      "options": [
-        "Pagi",
-        "Tengah hari",
-        "Petang",
-        "Malam"
-      ]
-    },
-    {
       "stem": "Matahari semakin rendah dan hampir terbenam. Langit masih cerah. Waktu apakah ini?",
       "correct_index": 2,
       "explanation": "Ini waktu petang. Matahari hampir terbenam, tetapi langit masih cerah.",
@@ -57,6 +43,20 @@
       "explanation": "Ini waktu malam. Matahari sudah terbenam dan langit gelap.",
       "tiles": [
         3
+      ],
+      "options": [
+        "Pagi",
+        "Tengah hari",
+        "Petang",
+        "Malam"
+      ]
+    },
+    {
+      "stem": "Matahari tinggi. Bayang-bayang tiang sangat pendek. Waktu apakah ini?",
+      "correct_index": 1,
+      "explanation": "Ini waktu tengah hari. Dalam gambar ini, matahari tinggi dan bayang-bayang tiang pendek.",
+      "tiles": [
+        1
       ],
       "options": [
         "Pagi",

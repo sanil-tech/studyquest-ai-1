@@ -31,35 +31,6 @@
   "soalan-1": {
     "model": "gemini_3_8_flash_tts",
     "voice": "Leda",
-    "input": "Matahari tinggi. Bayang-bayang tiang sangat pendek. Waktu apakah ini? Sentuh satu jawapan.\n\nPagi.\n\nTengah hari.\n\nPetang.\n\nMalam.",
-    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a450cbccdc9d2cad8a5afbfd96dbd5fc_speech_0c780e32.audio",
-    "duration": 11.6,
-    "windows": [
-      [
-        7.47,
-        8.0
-      ],
-      [
-        8.58,
-        9.22
-      ],
-      [
-        9.83,
-        10.35
-      ],
-      [
-        10.9,
-        11.4
-      ]
-    ],
-    "feedback": {
-      "input": "Betul! Ini waktu tengah hari. Dalam gambar ini, matahari tinggi dan bayang-bayang tiang pendek.",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e670c9d7620c298d7716e3f456c3e1d2_speech_7b450a89.audio"
-    }
-  },
-  "soalan-2": {
-    "model": "gemini_3_8_flash_tts",
-    "voice": "Leda",
     "input": "Matahari semakin rendah dan hampir terbenam. Langit masih cerah. Waktu apakah ini? Sentuh satu jawapan.\n\nPagi.\n\nTengah hari.\n\nPetang.\n\nMalam.",
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2e2e3827bfbc630abcec739bf7d69583_speech_4b7f0877.audio",
     "duration": 14.48,
@@ -86,7 +57,7 @@
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/142611c1dee6c700d1404f2bad7fa787_speech_c9a0e1b6.audio"
     }
   },
-  "soalan-3": {
+  "soalan-2": {
     "model": "gemini_3_8_flash_tts",
     "voice": "Leda",
     "input": "Matahari sudah terbenam. Langit gelap dan bintang mula kelihatan. Waktu apakah ini? Sentuh satu jawapan.\n\nPagi.\n\nTengah hari.\n\nPetang.\n\nMalam.",
@@ -113,6 +84,35 @@
     "feedback": {
       "input": "Betul! Ini waktu malam. Matahari sudah terbenam dan langit gelap.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3b253ef2b4a42df635582824db27daa7_speech_84a07fbf.audio"
+    }
+  },
+  "soalan-3": {
+    "model": "gemini_3_8_flash_tts",
+    "voice": "Leda",
+    "input": "Matahari tinggi. Bayang-bayang tiang sangat pendek. Waktu apakah ini? Sentuh satu jawapan.\n\nPagi.\n\nTengah hari.\n\nPetang.\n\nMalam.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a450cbccdc9d2cad8a5afbfd96dbd5fc_speech_0c780e32.audio",
+    "duration": 11.6,
+    "windows": [
+      [
+        7.47,
+        8.0
+      ],
+      [
+        8.58,
+        9.22
+      ],
+      [
+        9.83,
+        10.35
+      ],
+      [
+        10.9,
+        11.4
+      ]
+    ],
+    "feedback": {
+      "input": "Betul! Ini waktu tengah hari. Dalam gambar ini, matahari tinggi dan bayang-bayang tiang pendek.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e670c9d7620c298d7716e3f456c3e1d2_speech_7b450a89.audio"
     }
   },
   "soalan-4": {
