@@ -46,3 +46,13 @@ test("New core audio is one continuous Leda 3.8 master and feedback is separate"
  const {["soalan-4"]:ignored,...missing}=media.transferTakes;
  assert.deepEqual(kenaliWaktuAudioGaps(lesson.questions,{...media,transferTakes:missing}),["soalan-4-rakaman-induk"]);
 });
+
+test("The low-sun comparison depicts the opposite horizons from one rice field",()=>{
+ assert.match(transfer.tiles[4],/Pandangan ke barat/);
+ assert.match(transfer.tiles[5],/Pandangan ke timur/);
+ assert.notEqual(transfer.image,transfer.directionPair.image);
+ assert.ok(transfer.directionPair.width>transfer.directionPair.panelHeight);
+ const n=readFileSync("src/components/lesson/KenaliWaktuAssessmentVisual.jsx","utf8");
+ assert.match(n,/tile===4\|\|tile===5/);
+ assert.match(n,/backgroundPosition:tile===4\?"center top":"center bottom"/);
+});

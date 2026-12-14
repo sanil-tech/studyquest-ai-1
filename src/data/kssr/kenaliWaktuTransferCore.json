@@ -5,8 +5,8 @@
     "Tiang di halaman sekolah. Bayang-bayang tiang pendek pada lantai.",
     "Gelongsor dan buaian. Matahari rendah, dan langit masih cerah.",
     "Gelongsor dan buaian yang sama. Langit gelap dengan bintang.",
-    "Pondok di sawah. Matahari rendah di kaki langit.",
-    "Pondok di sawah yang sama. Matahari rendah di kaki langit."
+    "Pandangan ke barat merentasi sawah. Matahari rendah dekat bukit dan sebuah pondok di pinggir sawah.",
+    "Pandangan ke timur dari sawah yang sama. Matahari rendah di atas bukit yang berbeza, dengan pokok pisang di tepi laluan."
   ],
   "questions": [
     {
@@ -78,5 +78,10 @@
         "Gambar B"
       ]
     }
-  ]
+  ],
+  "directionPair": {
+    "image": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/ea0bb60f06cdc78c4fd3757d80aba702_kenali-waktu-sawah-pandang-barat-dan-timur.png",
+    "width": 1199,
+    "panelHeight": 656
+  }
 }
