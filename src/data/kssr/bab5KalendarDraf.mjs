@@ -3,6 +3,10 @@ import {KALENDAR_LEDA_CLIPS} from "./bab5KalendarLeda.mjs";
 import {SELESAI_LEDA_CLIPS} from "./bab5SelesaikanLeda.mjs";
 import {BAB5_RELEASE_READY,bab5ReleaseForKind} from "../../../base44/shared/bab5Release.mjs";
 export const CALENDAR="hari-minggu-bulan", TIME_PROBLEMS="selesaikan-masa";
+const CALENDAR_STORY_ART=Object.freeze({
+ opening:{url:"https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/cdc96c144102c3bdf0f75491c15fabfa_StudyQuest_Tiga_Kad_Misi_Suku.png",alt:"Suku menunjuk tiga kad kosong di pondok: Hari, Bulan dan Aktiviti."},
+ ending:{url:"https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/bafb19eb4011c6d3556b5109ee731926_StudyQuest_Tiga_Kad_Misi_Berjaya.png",alt:"Tiga kad Suku sudah diisi: Hari Isnin, Bulan Januari, Aktiviti baca buku."}
+});
 export const DAYS=["Isnin","Selasa","Rabu","Khamis","Jumaat","Sabtu","Ahad"];
 export const MONTHS=["Januari","Februari","Mac","April","Mei","Jun","Julai","Ogos","September","Oktober","November","Disember"];
 const d=(i,n=3)=>Array.from({length:n},(_,j)=>DAYS[(i+j+7)%7]);
@@ -154,11 +158,12 @@ export function dayMonthScripts({storyText,mission,closing,explore,tasks,recap,q
 }
 export function timeChapterDraft({kind,subtopic,spCode,spTitle,skCode,skTitle,storyText,mission,closing,storyTitle,missionCards,explore,tasks,recap,questions,reference,spCodes,badgeName,iCanStatement}){
  const bundle={storyText,mission,closing,explore,tasks,recap,questions};
+ const storyArt=kind===CALENDAR?CALENDAR_STORY_ART:JAM_STORY_ART;
  const scripts=dayMonthScripts(bundle),clips=kind===CALENDAR?KALENDAR_LEDA_CLIPS:SELESAI_LEDA_CLIPS;
  const profile=bab5ReleaseForKind(kind), releaseState=Object.keys(clips).length===profile.slots?BAB5_RELEASE_READY:"review-only";
  return {id:"kssr-m1-t5-"+kind,topicNumber:5,topic:"Masa dan Waktu",subtopic,skCode,skTitle,spCode,spTitle,title:subtopic,tpLevel:kind===CALENDAR?"TP2":"TP3",
- story:{text:storyText,dialogue:JAM_GREETING,helpContinuation:mission,imageUrl:JAM_STORY_ART.opening.url,
- sukuJourney:{format:"studio-suku-v1",kind,releaseState,completionMode:profile.scope,storyArt:JAM_STORY_ART,storyTitle,missionCards,spCodes,explore,clips,scripts,bonusIntro:BONUS,reference}},
+ story:{text:storyText,dialogue:JAM_GREETING,helpContinuation:mission,imageUrl:storyArt.opening.url,
+ sukuJourney:{format:"studio-suku-v1",kind,releaseState,completionMode:profile.scope,storyArt,storyTitle,missionCards,spCodes,explore,clips,scripts,bonusIntro:BONUS,reference}},
  iCanStatement,cpa:{concrete:{title:"Kad di pondok",explanation:mission},pictorial:{title:"Lihat rajah",explanation:explore[0].beats[0].copy},abstract:{title:"Ingat semula",explanation:recap[0].definition}},
  workedExample:{problem:explore[2].beats[0].copy,steps:explore[2].beats.map(x=>x.copy),commonMistake:"Pilih petunjuk pada petak yang salah.",correctReasoning:recap[2].definition},
  practice:{widget_type:"tap-choice",instruction:"Sentuh satu jawapan.",seed_data:{items:tasks}},questions,
