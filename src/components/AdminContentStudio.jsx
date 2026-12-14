@@ -618,6 +618,11 @@ export default function AdminContentStudio() {
 
   const handleSaveDraftToBase44 = async (lessonToSave = activeLesson) => {
     if (!lessonToSave || savingDraftToDb) return;
+    const media=lessonToSave.blocks?.find(b=>b.block_type==="STORY_HOOK")?.content?.suku_journey;
+    if (bab5ReleaseForKind(media?.kind)) {
+      toast({title:"Pratonton Bab 5 sahaja",description:"Draf ini belum boleh disalin ke pangkalan data produksi.",variant:"destructive"});
+      return;
+    }
     if (isStudioDraftJourney(lessonToSave)) {
       toast({title:"Draf dalam cawangan semakan",description:"Uji rajah dan klip audio dahulu. Draf ini belum disalinkan ke rekod live.",variant:"destructive"});
       return;
@@ -1725,6 +1730,10 @@ export default function AdminContentStudio() {
                     {activeLesson?.blocks?.length || 0} blok ·{" "}
                     {activeLesson?.is_curated_kssr ? "Modul Kurasi" : "Draf AI"}
                   </span>
+
+                  {bab5ReleaseForKind(activeLesson?.blocks?.find(b=>b.block_type==="STORY_HOOK")?.content?.suku_journey?.kind) && (
+                    <span className="rounded-full bg-amber-50 px-2.5 py-1 font-semibold text-amber-900">Pratonton sahaja · Belum lulus QA</span>
+                  )}
 
                   {isZeroDraft && (
                     <button

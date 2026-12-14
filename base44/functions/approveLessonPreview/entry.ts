@@ -33,7 +33,7 @@ export default async function(req: Request): Promise<Response> {
         if(preview_checklist_completed!==true||!matchingBab5HumanReview(profile,version.id,user.id,evidence))
           return Response.json({success:false,error:"Bukti pendengaran dan semakan Bab 5 untuk versi ini belum disahkan."},{status:422});
         const [blocks,bank]=await Promise.all([
-          db.LessonBlock.filter({lesson_version_id,status:"draft"}),db.QuestionBank.filter({lesson_version_id,status:"draft"})
+          db.LessonBlock.filter({lesson_version_id}),db.QuestionBank.filter({lesson_version_id})
         ]);
         const problems=await bab5PublishProblems(profile,{lesson:parent,version,blocks,bank});
         if(problems.length) return Response.json({success:false,error:problems.join(" ")},{status:422});

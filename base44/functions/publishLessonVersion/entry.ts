@@ -11,12 +11,11 @@ import { createClientFromRequest } from "npm:@base44/sdk@0.8.40";
 import { evaluateLessonCompleteness } from "../../shared/lessonCompletenessEvaluator.ts";
 import { zeroAudioPlan, readZeroAudioManifest, validZeroAudioAsset } from "../../shared/kenaliSifarAudioPlan.mjs";
 import { reviewedNumberMissionForLesson, reviewedNumberPublishProblems } from "../../shared/reviewedNumberRelease.mjs";
-import { requireRole } from "../../shared/authGuard.ts";
+import { isAdminOrTeacher, requireRole } from "../../shared/authGuard.ts";
 import {lessonMatchesStudioScope,validateStudioPublishedBlocks,verifiedRule,verifiedScopeByDisplay,versionMatchesStudioScope} from "../../shared/studioVerifiedAuthority.mjs";
 import {STUDIO_VERIFIED_COMPLETION} from "../../shared/studioVerifiedContracts.mjs";
 import { bab5ReleaseForLesson, bab5PublishProblems } from "../../shared/bab5Release.mjs";
 import { BAB5_HUMAN_REVIEWS, approvedBab5Preview } from "../../shared/bab5HumanReview.mjs";
-import { isAdminOrTeacher } from "../../shared/authGuard.ts";
 import { TWENTY_NAME, readTwentyJourney } from "../../shared/kenaliTwentyLearning.mjs";
 import { twentyAudioPlan, twentyAsset } from "../../shared/kenaliTwentyAudio.mjs";
 import { TULIS_LIVE_NAME, TULIS_LIVE_TOPIC, readTulisRows, completeTulisAudio, tulisBankRows } from "../../shared/tulisTwentyRelease.mjs";
@@ -254,8 +253,8 @@ export default async function(req: Request): Promise<Response> {
       if(!isAdminOrTeacher(reviewer)||!approvedBab5Preview(bab5Profile,lessonVersion,reviewer,evidence))
         return Response.json({success:false,error:"Bab 5 memerlukan kelulusan pratonton, senarai semak dan bukti QA penyemak yang sah untuk versi ini."},{status:422});
       const [blocks,bank]=await Promise.all([
-        base44.asServiceRole.entities.LessonBlock.filter({lesson_version_id,status:"draft"}),
-        base44.asServiceRole.entities.QuestionBank.filter({lesson_version_id,status:"draft"})
+        base44.asServiceRole.entities.LessonBlock.filter({lesson_version_id}),
+        base44.asServiceRole.entities.QuestionBank.filter({lesson_version_id})
       ]);
       const problems=await bab5PublishProblems(bab5Profile,{lesson:parent,version:lessonVersion,blocks,bank});
       if(problems.length)return Response.json({success:false,error:"Penerbitan Bab 5 disekat: "+problems.join(" ")},{status:422});
