@@ -1,7 +1,7 @@
 // Leda, Base44 authoring media API. Static clips for the Studio draft only.
 export const KALENDAR_LEDA_CLIPS=Object.freeze({
-  "opening": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/93440c962cc1538aa0e18e172f9467dc_speech_32295ca6.audio",
-  "closing": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/cc3439a21fd991fa32c91f4f5634a172_speech_5ecef98b.audio",
+  "opening": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c3d6ed7a10bec88fb164240ff12f88ec_speech_f3b681a2.audio",
+  "closing": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/967637c549970a9a6a5ab7507999912a_speech_52666b35.audio",
   "bonus-intro": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/88c748ab486a56a0732e3f5d477fe0f6_speech_3afc66f9.audio",
   "bonus-done": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/88bf25584aab255f853ba03edc5962fa_speech_ef96cc93.audio",
   "teroka-0-0": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/41a055dfe2054d073e677e699a1d8585_speech_a06010a9.audio",

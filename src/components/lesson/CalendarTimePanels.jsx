@@ -6,7 +6,7 @@ import SpokenChoiceButtons from "./SpokenChoiceButtons";
 import useKenaliWaktuCue from "./useKenaliWaktuCue";
 import {spokenChoicePlan} from "@/lib/spokenChoicePlan.mjs";
 import {JamClock} from "./KenaliJamPanels";
-import {moveCalendarCursor} from "@/data/kssr/bab5KalendarDraf.mjs";
+import {CALENDAR,moveCalendarCursor} from "@/data/kssr/bab5KalendarDraf.mjs";
 
 const title="text-xl font-black text-emerald-950";
 const focusStyle="border-emerald-800 bg-emerald-100 ring-2 ring-emerald-800 font-black";
@@ -32,9 +32,9 @@ export function CalendarVisual({model,showFocus=true}){
  </ol>;
 }
 export function CalendarStory({ending=false,media,onArtReady}){
- const scene=media.storyArt.opening;
+ const scene=ending&&media.kind===CALENDAR?(media.storyArt.ending??media.storyArt.opening):media.storyArt.opening;
  return <div className="space-y-3"><figure className="overflow-hidden rounded-2xl border border-amber-200 bg-amber-50">
-  <img data-story-panel src={scene.url} alt="Suku Penyu di pondok kayu" width="1440" height="720" onLoad={onArtReady} onError={onArtReady} className="block aspect-[2/1] w-full object-contain"/>
+  <img data-story-panel src={scene.url} alt={scene.alt??"Suku Penyu di pondok kayu"} width="1440" height="720" onLoad={onArtReady} onError={onArtReady} className="block aspect-[2/1] w-full object-contain"/>
   <figcaption className="p-2 font-bold">{ending?"Tiga kad di pondok sudah lengkap.":"Tiga kad di pondok belum diisi."}</figcaption>
  </figure>
   <ul aria-label={ending?"Tiga kad siap":"Tiga kad kosong"} className="mx-auto grid w-full max-w-lg grid-cols-3 gap-2">

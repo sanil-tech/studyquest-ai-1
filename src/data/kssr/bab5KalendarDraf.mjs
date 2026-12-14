@@ -4,8 +4,8 @@ import {SELESAI_LEDA_CLIPS} from "./bab5SelesaikanLeda.mjs";
 import {BAB5_RELEASE_READY,bab5ReleaseForKind} from "../../../base44/shared/bab5Release.mjs";
 export const CALENDAR="hari-minggu-bulan", TIME_PROBLEMS="selesaikan-masa";
 const CALENDAR_STORY_ART=Object.freeze({
- opening:{url:"https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/cdc96c144102c3bdf0f75491c15fabfa_StudyQuest_Tiga_Kad_Misi_Suku.png",alt:"Suku menunjuk tiga kad kosong di pondok: Hari, Bulan dan Aktiviti."},
- ending:{url:"https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/bafb19eb4011c6d3556b5109ee731926_StudyQuest_Tiga_Kad_Misi_Berjaya.png",alt:"Tiga kad Suku sudah diisi: Hari Isnin, Bulan Januari, Aktiviti baca buku."}
+ opening:{url:"https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/5724c1a8e6c22d57ab75a38dd7521532_StudyQuest_Hari_Minggu_Bulan_Misi.png",alt:"Suku menunjuk tiga kad kosong di pondok: Hari, Minggu dan Bulan."},
+ ending:{url:"https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/fcae949f1f1b6c6fefcad7e318a1e713_StudyQuest_Hari_Minggu_Bulan_Berjaya.png",alt:"Kad Hari: Isnin hingga Ahad. Kad Minggu: 7 hari. Kad Bulan: 12 bulan."}
 });
 export const DAYS=["Isnin","Selasa","Rabu","Khamis","Jumaat","Sabtu","Ahad"];
 export const MONTHS=["Januari","Februari","Mac","April","Mei","Jun","Julai","Ogos","September","Oktober","November","Disember"];
@@ -20,7 +20,7 @@ const recall=(front,visual,term,definition)=>({front,visual,term,definition});
 const weekly=timetable([["Isnin","Baca buku"],["Selasa","Lukis"],["Rabu","Tanam benih"]]);
 const open=timetable([["Hari","Selasa hingga Khamis"],["Mula","Pukul 9 pagi"],["Tutup","Pukul 5 petang"]]);
 export const KALENDAR_EXPLORE=[
- ex("Hari dalam seminggu",[
+ ex("Hari dan minggu",[
   ["Satu minggu ada tujuh hari.",strip(DAYS)],
   ["Sebut bersama Suku: Isnin, Selasa, Rabu, Khamis.",strip(DAYS,[],[0,1,2,3])],
   ["Sambung: Jumaat, Sabtu, Ahad.",strip(DAYS,[],[4,5,6])],
@@ -169,5 +169,5 @@ export function timeChapterDraft({kind,subtopic,spCode,spTitle,skCode,skTitle,st
  practice:{widget_type:"tap-choice",instruction:"Sentuh satu jawapan.",seed_data:{items:tasks}},questions,
  takeaway:{summaryPoints:recap.map(x=>x.definition),memoryTip:recap[0].definition,flashcards:recap},badgeName,celebrationMessage:closing};
 }
-export const KALENDAR_DRAFT=timeChapterDraft({kind:CALENDAR,subtopic:"Kenali Hari, Minggu dan Bulan",spCode:"5.1.3",spCodes:["5.1.3","5.1.4"],spTitle:"Menyatakan nama hari dalam seminggu mengikut urutan.",skCode:"5.1",skTitle:"Hari dan bulan",storyTitle:"Kalendar kelab di pondok",storyText:"Suku jumpa tiga kad jadual yang belum siap di pondok.",mission:"Bantu Suku susun hari, bulan dan aktiviti pada kad jadual.",closing:"Syabas! Kad jadual Suku sudah lengkap. Terima kasih kerana bantu Suku!",missionCards:[["Hari","Tujuh hari"],["Bulan","Dua belas bulan"],["Aktiviti","Jadual siap"]],explore:KALENDAR_EXPLORE,tasks:KALENDAR_CUBA,recap:KALENDAR_RECAP,questions:KALENDAR_QUIZ,reference:"Buku Teks Matematik Tahun 1 SK Jilid 2, m.s. 38–40",badgeName:"Penyusun Kalendar Suku",iCanStatement:"Saya boleh menyebut hari dan bulan mengikut urutan serta membaca jadual mudah."});
+export const KALENDAR_DRAFT=timeChapterDraft({kind:CALENDAR,subtopic:"Kenali Hari, Minggu dan Bulan",spCode:"5.1.3",spCodes:["5.1.3","5.1.4"],spTitle:"Menyatakan nama hari dalam seminggu mengikut urutan.",skCode:"5.1",skTitle:"Hari dan bulan",storyTitle:"Kalendar kelab di pondok",storyText:"Suku jumpa tiga kad kalendar yang belum diisi di pondok.",mission:"Bantu Suku kenal urutan hari, kira hari dalam seminggu dan susun bulan mengikut turutan.",closing:"Syabas! Kamu sudah susun hari dan bulan. Satu minggu ada tujuh hari. Satu tahun ada dua belas bulan. Terima kasih kerana membantu Suku!",missionCards:[["Hari","Isnin hingga Ahad"],["Minggu","7 hari"],["Bulan","12 bulan"]],explore:KALENDAR_EXPLORE,tasks:KALENDAR_CUBA,recap:KALENDAR_RECAP,questions:KALENDAR_QUIZ,reference:"Buku Teks Matematik Tahun 1 SK Jilid 2, m.s. 38–40",badgeName:"Penyusun Kalendar Suku",iCanStatement:"Saya boleh menyebut hari dan bulan mengikut turutan. Saya tahu satu minggu ada tujuh hari dan satu tahun ada dua belas bulan."});
 export const SOLVE_TIME_DRAFT=timeChapterDraft({kind:TIME_PROBLEMS,subtopic:"Selesaikan",spCode:"5.3.1",spCodes:["5.3.1"],spTitle:"Menyelesaikan masalah melibatkan masa dan waktu.",skCode:"5.3",skTitle:"Penyelesaian masalah",storyTitle:"Jemputan pesta di pondok",storyText:"Aina dan Adam hendak menjemput kawan ke pesta benih. Tiga kad jemputan masih kosong.",mission:"Mari baca jam dan jalur hari atau bulan. Kemudian bantu siapkan kad jemputan.",closing:"Syabas! Kad jemputan sudah siap. Kamu sudah boleh membaca petunjuk masa dan waktu. Terima kasih!",missionCards:[["Waktu","pukul 7 suku pagi"],["Hari","Ahad"],["Bulan","April"]],explore:SELESAI_EXPLORE,tasks:SELESAI_CUBA,recap:SELESAI_RECAP,questions:SELESAI_QUIZ,reference:"Buku Teks Matematik Tahun 1 SK Jilid 2, m.s. 41–44",badgeName:"Penyiasat Masa Suku",iCanStatement:"Saya boleh menyelesaikan masalah mudah menggunakan jam, urutan hari dan bulan serta jadual."});

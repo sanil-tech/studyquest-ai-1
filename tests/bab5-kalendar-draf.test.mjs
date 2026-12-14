@@ -57,6 +57,15 @@ test("full script manifest includes synchronized names, options, retry cues and 
   assert.ok(!Object.values(scripts).some(x=>/\d/.test(x)));
  }
 });
+test("calendar mission foregrounds day, week and month and keeps the timetable as application",()=>{
+ const m=content(KALENDAR_DRAFT);
+ assert.deepEqual(m.missionCards,[["Hari","Isnin hingga Ahad"],["Minggu","7 hari"],["Bulan","12 bulan"]]);
+ assert.match(m.scripts.opening,/urutan hari, kira hari dalam seminggu dan susun bulan/);
+ assert.match(m.scripts.closing,/Satu minggu ada tujuh hari. Satu tahun ada dua belas bulan/);
+ assert.match(m.storyArt.opening.alt,/Hari, Minggu dan Bulan/);
+ assert.notEqual(m.storyArt.opening.url,m.storyArt.ending.url);
+ assert.equal(KALENDAR_DRAFT.practice.seed_data.items.at(-1).visual.kind,"timetable");
+});
 test("Misi Berjaya cannot activate before core questions complete",()=>{
  const s={stop:4,furthest:4,done:false};assert.equal(advanceReviewedStop(s),s);
  assert.equal(advanceReviewedStop(s,{coreSolved:true}).done,true);
