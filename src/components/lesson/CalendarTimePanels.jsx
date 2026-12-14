@@ -11,7 +11,8 @@ import {CALENDAR,moveCalendarCursor} from "@/data/kssr/bab5KalendarDraf.mjs";
 
 const title="text-xl font-black text-emerald-950";
 const focusStyle="border-emerald-800 bg-emerald-100 ring-2 ring-emerald-800 font-black";
-const trailTile=["border-amber-200 bg-[#fff9e6] text-amber-950","border-teal-200 bg-[#edf9f1] text-emerald-950","border-sky-200 bg-[#eef8ff] text-sky-950"];
+const CALENDAR_TRAIL_CARD_3D="https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/adf13739bb7f6cbfb29bd21e6fb112c8_StudyQuest_Jejak_Kad_Kayu_3D.webp";
+const trailMarker=["bg-amber-100 text-amber-900","bg-teal-100 text-emerald-900","bg-sky-100 text-sky-900"];
 function CalendarTrail({model,trail,heard,active}){
  const name=trail==="bulan"?"Jejak Bulan":"Jejak Hari";
  return <div className="mx-auto w-full max-w-xl rounded-3xl border border-amber-200 bg-gradient-to-br from-[#fff7df] via-[#fffcf2] to-[#e9f8ee] p-3 shadow-sm sm:p-4" data-calendar-trail={trail}>
@@ -20,9 +21,12 @@ function CalendarTrail({model,trail,heard,active}){
    {model.items.map((label,i)=>{
     const focus=active(i),visited=heard.includes(i),singleFocus=model.focus===i;
     return <li key={i} aria-current={singleFocus?"step":undefined} data-calendar-focus={focus||undefined} data-calendar-visited={visited||undefined}
-     className={"flex min-h-[4.6rem] min-w-[4.4rem] max-w-full flex-col items-center justify-center gap-1 rounded-xl border px-2 py-2 text-center font-extrabold leading-tight shadow-sm motion-safe:transition-transform motion-safe:duration-150 sm:min-w-[5.1rem] "+(focus?"border-emerald-900 bg-[#ffe29a] text-emerald-950 ring-2 ring-emerald-800 motion-safe:-translate-y-0.5":trailTile[i%trailTile.length])}>
-     {visited&&!focus?<Check className="size-4 text-emerald-800" aria-hidden="true"/>:<MapPin className={"size-4 "+(focus?"fill-amber-300 text-emerald-900":"text-emerald-700")} aria-hidden="true"/>}
-     {model.labels?.[i]&&<span className="text-xs font-semibold">{model.labels[i]}</span>}<span aria-label={label==="?"?"Tempat kosong":undefined}>{label}</span>
+     className={"relative isolate flex aspect-square w-[5.25rem] max-w-full flex-col items-center justify-center gap-0.5 rounded-[0.9rem] px-1 pb-3 pt-1 text-center text-[0.8rem] font-extrabold leading-tight text-emerald-950 motion-safe:transition-transform motion-safe:duration-150 sm:w-[6.2rem] sm:text-base "+(focus?"bg-amber-100 ring-2 ring-emerald-800 ring-offset-1 ring-offset-amber-50 motion-safe:-translate-y-0.5":"bg-[#fff8e9]")}>
+     <img src={CALENDAR_TRAIL_CARD_3D} alt="" aria-hidden="true" width="288" height="288" draggable={false} className="pointer-events-none absolute inset-0 z-0 h-full w-full object-contain" />
+     <span className={"relative z-10 grid size-5 shrink-0 place-items-center rounded-full "+(focus?"bg-amber-200 text-emerald-950":trailMarker[i%trailMarker.length])}>
+      {visited&&!focus?<Check className="size-3.5" aria-hidden="true"/>:<MapPin className="size-3.5" aria-hidden="true"/>}
+     </span>
+     {model.labels?.[i]&&<span className="relative z-10 text-[0.65rem] font-semibold sm:text-xs">{model.labels[i]}</span>}<span className="relative z-10" aria-label={label==="?"?"Tempat kosong":undefined}>{label}</span>
     </li>;
    })}
   </ol>
