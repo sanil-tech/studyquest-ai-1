@@ -43,7 +43,7 @@ export function buildStudioDraftSpec(draft,{topicNumber,topic,skTitle,diagrams,c
   typeof scripts[k]==="string"&&a?.text===scripts[k]&&a.model==="gemini_3_8_flash_tts"&&
   a.voice==="Leda"&&studioAudioUrl(a.url)).map(([k,a])=>[k,a.url]));
  const choiceTakes={};
- if(topicNumber===6&&["kenali-cecair","sukat-cecair"].includes(m.id))for(const [prefix,take] of Object.entries(draftPreviewTakes)){
+ if(topicNumber===6&&["kenali-cecair","sukat-cecair","selesaikan-sukatan"].includes(m.id))for(const [prefix,take] of Object.entries(draftPreviewTakes)){
   if(!take||!Array.isArray(take.segments)||!Array.isArray(take.windows)||
    take.voice!=="Leda"||take.model!=="gemini_3_8_flash_tts"||!studioAudioUrl(take.url)||
    !Number.isFinite(take.duration_seconds)||take.duration_seconds<=0)continue;

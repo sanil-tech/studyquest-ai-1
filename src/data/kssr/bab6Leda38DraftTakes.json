@@ -755,5 +755,337 @@
       ],
       "pronunciation_input": "Air masih ada selepas satu cawan dituang. Apa langkah seterusnya? Sentuh satu jawapan.\n\nBerhenti.\n\nBanding terus.\n\nTerus sukat."
     }
+  },
+  "selesaikan-sukatan": {
+    "soalan-1": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a50545aa406e5f06f7e1b72992398ad8_speech_5dbf7167.audio",
+      "source": "base44-media-speech",
+      "model": "gemini_3_8_flash_tts",
+      "voice": "Leda",
+      "duration_seconds": 10.48,
+      "integration_credits": 0.4749,
+      "sha256": "97e54b6975ffa4f41a9b75205d8ee33bd28b6703548928bb3dffd458b76dafa1",
+      "peak_pct": 0.0223,
+      "review": "technical-timing-validated",
+      "segments": [
+        "Paket A empat kiub. Paket B tujuh kiub. Mana lebih ringan? Sentuh satu jawapan.",
+        "Paket B.",
+        "Paket A.",
+        "Sama berat."
+      ],
+      "pilot_stem": false,
+      "windows": [
+        [
+          6.8,
+          7.68
+        ],
+        [
+          8.32,
+          9.06
+        ],
+        [
+          9.56,
+          10.26
+        ]
+      ],
+      "pronunciation_input": "Paket ei empat kiub. Paket bi tujuh kiub. Mana lebih ringan? Sentuh satu jawapan.\n\nPaket bi.\n\nPaket ei.\n\nSama berat."
+    },
+    "soalan-4": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/244c482bd112f6abf09d1e589b0dfeeb_speech_545bb328.audio",
+      "source": "base44-media-speech",
+      "model": "gemini_3_8_flash_tts",
+      "voice": "Leda",
+      "duration_seconds": 12.12,
+      "integration_credits": 0.5491999999999999,
+      "sha256": "a7b6442bccddc05f88be3232df2484c10fa4de403c36a4eb7ee053cb422f62b6",
+      "peak_pct": 0.0619,
+      "review": "technical-timing-validated",
+      "segments": [
+        "Bekas A lebih banyak daripada B. Bekas C paling banyak. Mana paling sedikit? Sentuh satu jawapan.",
+        "Bekas C.",
+        "Bekas A.",
+        "Bekas B."
+      ],
+      "pilot_stem": false,
+      "windows": [
+        [
+          8.2,
+          9.16
+        ],
+        [
+          9.66,
+          10.6
+        ],
+        [
+          11.05,
+          11.95
+        ]
+      ],
+      "pronunciation_input": "Bekas ei lebih banyak daripada bi. Bekas si paling banyak. Mana paling sedikit? Sentuh satu jawapan.\n\nBekas si.\n\nBekas ei.\n\nBekas bi."
+    },
+    "soalan-7": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1f68ac88604e725c8ad8c72a2b092d7c_speech_9f9a0b4f.audio",
+      "source": "base44-media-speech",
+      "model": "gemini_3_8_flash_tts",
+      "voice": "Leda",
+      "duration_seconds": 12.56,
+      "integration_credits": 0.5690999999999999,
+      "sha256": "b09c0235042ed42a82c4620e7758fdf47c2a0138d190a2aa2f4fac22c00cc32b",
+      "peak_pct": 0.0216,
+      "review": "technical-timing-validated",
+      "segments": [
+        "Dua pokok perlukan dua cawan setiap pokok. Jag mana cukup tepat? Sentuh satu jawapan.",
+        "A, tiga cawan.",
+        "B, empat cawan.",
+        "C, lima cawan."
+      ],
+      "pilot_stem": false,
+      "windows": [
+        [
+          6.72,
+          8.23
+        ],
+        [
+          8.76,
+          10.48
+        ],
+        [
+          10.82,
+          12.44
+        ]
+      ],
+      "pronunciation_input": "Dua pokok perlukan dua cawan setiap pokok. Jag mana cukup tepat? Sentuh satu jawapan.\n\nei, tiga cawan.\n\nbi, empat cawan.\n\nsi, lima cawan."
+    },
+    "soalan-0": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/12fc85c33e088f6f466054ed4b1288e2_speech_dc85fc78.audio",
+      "source": "base44-media-speech",
+      "model": "gemini_3_8_flash_tts",
+      "voice": "Leda",
+      "duration_seconds": 14.36,
+      "integration_credits": 0.6507,
+      "sha256": "df588709d32a8a09898834572b393de12a7f491c23f09b68a4f3d0e65ee5b9d5",
+      "peak_pct": 0.0081,
+      "review": "technical-timing-validated",
+      "segments": [
+        "Ruang di dalam bekas pensel sepanjang enam klip. Pensel sepanjang lima klip. Muatkah pensel? Sentuh satu jawapan.",
+        "Muat.",
+        "Tidak muat.",
+        "Tidak boleh tentukan."
+      ],
+      "pilot_stem": false,
+      "windows": [
+        [
+          10.17,
+          10.67
+        ],
+        [
+          11.51,
+          12.23
+        ],
+        [
+          13,
+          14.18
+        ]
+      ],
+      "pronunciation_input": "Ruang di dalam bekas pensel sepanjang enam klip. Pensel sepanjang lima klip. Muatkah pensel? Sentuh satu jawapan.\n\nMuat.\n\nTidak muat.\n\nTidak boleh tentukan."
+    },
+    "soalan-3": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c693a57cb62f134872838d6844716c1b_speech_01ef8d57.audio",
+      "source": "base44-media-speech",
+      "model": "gemini_3_8_flash_tts",
+      "voice": "Leda",
+      "duration_seconds": 12.84,
+      "integration_credits": 0.5818,
+      "sha256": "0085254643e47d45715be57d7336409074bdab488676f4c208f8f84120ece0af",
+      "peak_pct": 0.0156,
+      "review": "technical-timing-validated",
+      "segments": [
+        "Aina minum satu gelas. Rakan minum empat gelas sama saiz. Berapa gelas semuanya? Sentuh satu jawapan.",
+        "lima gelas.",
+        "empat gelas.",
+        "tiga gelas."
+      ],
+      "pilot_stem": false,
+      "windows": [
+        [
+          8.64,
+          9.73
+        ],
+        [
+          10.17,
+          11.29
+        ],
+        [
+          11.7,
+          12.69
+        ]
+      ],
+      "pronunciation_input": "Aina minum satu gelas. Rakan minum empat gelas sama saiz. Berapa gelas semuanya? Sentuh satu jawapan.\n\nlima gelas.\n\nempat gelas.\n\ntiga gelas."
+    },
+    "soalan-2": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0660510a9a80b2ef9db38a7e0cb8102e_speech_31909f00.audio",
+      "source": "base44-media-speech",
+      "model": "gemini_3_8_flash_tts",
+      "voice": "Leda",
+      "duration_seconds": 15.72,
+      "integration_credits": 0.7115,
+      "sha256": "665171047fda1f586ee3c82f5bf61ffbaaba50f11ffa5ed6f5eac38c25524503",
+      "peak_pct": 0.0122,
+      "review": "technical-timing-validated",
+      "segments": [
+        "Jag merah ada tujuh cawan. Jag biru kurang dua cawan. Berapa cawan dalam jag biru? Sentuh satu jawapan.",
+        "empat cawan.",
+        "enam cawan.",
+        "lima cawan."
+      ],
+      "pilot_stem": false,
+      "windows": [
+        [
+          10.58,
+          11.79
+        ],
+        [
+          12.56,
+          13.63
+        ],
+        [
+          14.49,
+          15.51
+        ]
+      ],
+      "pronunciation_input": "Jag merah ada tujuh cawan. Jag biru kurang dua cawan. Berapa cawan dalam jag biru? Sentuh satu jawapan.\n\nempat cawan.\n\nenam cawan.\n\nlima cawan."
+    },
+    "soalan-5": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e5db7a7bcee947b6f917da50ed502763_speech_99bef9b1.audio",
+      "source": "base44-media-speech",
+      "model": "gemini_3_8_flash_tts",
+      "voice": "Leda",
+      "duration_seconds": 11.2,
+      "integration_credits": 0.5075000000000001,
+      "sha256": "19e761cf66e525f0dec3634df8dd5c09c9ce9dd89fe974381af44107a1fb5a64",
+      "peak_pct": 0.016,
+      "review": "technical-timing-validated",
+      "segments": [
+        "Tali tujuh klip, Adam perlu lima klip. Berapa klip lebih panjang? Sentuh satu jawapan.",
+        "dua klip.",
+        "tiga klip.",
+        "satu klip."
+      ],
+      "pilot_stem": false,
+      "windows": [
+        [
+          7.86,
+          8.7
+        ],
+        [
+          8.99,
+          9.79
+        ],
+        [
+          10.12,
+          10.94
+        ]
+      ],
+      "pronunciation_input": "Tali tujuh klip, Adam perlu lima klip. Berapa klip lebih panjang? Sentuh satu jawapan.\n\ndua klip.\n\ntiga klip.\n\nsatu klip."
+    },
+    "soalan-6": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/231965381a15e7cfcf68dc98553f5624_speech_e82c05f1.audio",
+      "source": "base44-media-speech",
+      "model": "gemini_3_8_flash_tts",
+      "voice": "Leda",
+      "duration_seconds": 13.64,
+      "integration_credits": 0.6173000000000001,
+      "sha256": "87a23d4a8f09f2fb76e451217116150ba8a5dd8df0f9ccbcbf22cc1c03aa6268",
+      "peak_pct": 0.0196,
+      "review": "technical-timing-validated",
+      "segments": [
+        "Beg A lima kiub. Beg B lima kiub yang sama jisim. Mana lebih ringan? Sentuh satu jawapan.",
+        "Beg A.",
+        "Sama berat.",
+        "Beg B."
+      ],
+      "pilot_stem": false,
+      "windows": [
+        [
+          9.77,
+          10.52
+        ],
+        [
+          11.06,
+          11.96
+        ],
+        [
+          12.68,
+          13.39
+        ]
+      ],
+      "pronunciation_input": "Beg ei lima kiub. Beg bi lima kiub yang sama jisim. Mana lebih ringan? Sentuh satu jawapan.\n\nBeg ei.\n\nSama berat.\n\nBeg bi."
+    },
+    "soalan-8": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/dc77a47671ba73b0981e45f67f0b00cb_speech_495582a4.audio",
+      "source": "base44-media-speech",
+      "model": "gemini_3_8_flash_tts",
+      "voice": "Leda",
+      "duration_seconds": 17.6,
+      "integration_credits": 0.7975,
+      "sha256": "a3184943d0ce24bb1b6ca5ea1cdef7c1e5bdbd33b9deee952d9b3c279c177c49",
+      "peak_pct": 0.008,
+      "review": "technical-timing-validated",
+      "segments": [
+        "A empat klip kecil dan B tiga klip besar. Bagaimana memilih tali lebih panjang? Sentuh satu jawapan.",
+        "Ukur dengan klip sama saiz.",
+        "Pilih bilangan klip paling banyak.",
+        "Pilih klip paling besar."
+      ],
+      "pilot_stem": false,
+      "windows": [
+        [
+          10.43,
+          12.46
+        ],
+        [
+          13.13,
+          15.14
+        ],
+        [
+          15.9,
+          17.39
+        ]
+      ],
+      "pronunciation_input": "ei empat klip kecil dan bi tiga klip besar. Bagaimana memilih tali lebih panjang? Sentuh satu jawapan.\n\nUkur dengan klip sama saiz.\n\nPilih bilangan klip paling banyak.\n\nPilih klip paling besar."
+    },
+    "soalan-9": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fc4038c60e42ec8b143cdeb24a0d5e8a_speech_feed4d64.audio",
+      "source": "base44-media-speech",
+      "model": "gemini_3_8_flash_tts",
+      "voice": "Leda",
+      "duration_seconds": 19.28,
+      "integration_credits": 0.8721,
+      "sha256": "9076ef29fb3ce543b61d76b136984cb6f3580e0c8599944de51e54458aad90fd",
+      "peak_pct": 0.0203,
+      "review": "technical-timing-validated",
+      "segments": [
+        "Mana padanan alat yang betul? Sentuh satu jawapan.",
+        "Tali: cawan; beg: klip; air: kiub.",
+        "Tali: kiub; beg: cawan; air: klip.",
+        "Tali: klip; beg: kiub; air: cawan."
+      ],
+      "pilot_stem": false,
+      "windows": [
+        [
+          4.72,
+          8.99
+        ],
+        [
+          9.71,
+          14.15
+        ],
+        [
+          14.8,
+          19
+        ]
+      ],
+      "pronunciation_input": "Mana padanan alat yang betul? Sentuh satu jawapan.\n\nTali: cawan; beg: klip; air: kiub.\n\nTali: kiub; beg: cawan; air: klip.\n\nTali: klip; beg: kiub; air: cawan."
+    }
   }
 }
