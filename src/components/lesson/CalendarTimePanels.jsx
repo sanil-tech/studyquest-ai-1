@@ -1,5 +1,5 @@
 import React,{useContext,useState} from "react";
-import {BookOpen,CalendarDays,Check,Clock3,CloudMoon,Compass,Droplets,MapPin,RotateCcw,Sun} from "lucide-react";
+import {BookOpen,CalendarDays,CalendarRange,Check,Clock3,CloudMoon,Compass,Droplets,MapPin,RotateCcw,Sun} from "lucide-react";
 import {WangVoice,WangNarration} from "@/components/wang/WangNarration";
 import {WANG_BUTTON,WANG_PRIMARY} from "@/components/wang/wangButtons.mjs";
 import SpokenChoiceButtons from "./SpokenChoiceButtons";
@@ -62,21 +62,24 @@ const invitationCardStyles=[
 ];
 function InvitationStory({ending,media,onArtReady}){
  const scene=media.storyArt.opening;
- return <figure data-invitation-story={ending?"complete":"empty"} className="mx-auto w-full max-w-2xl overflow-hidden rounded-2xl border border-amber-200 bg-amber-50">
-  <div className="relative isolate aspect-[2/1]">
-   <img data-story-panel src={scene.url} alt={scene.alt} width="1440" height="720" onLoad={onArtReady} onError={onArtReady} className="absolute inset-0 block h-full w-full object-contain"/>
-   <ul aria-label={ending?"Tiga kad siap":"Tiga kad kosong"} className="absolute bottom-[7%] left-[43%] right-[3%] z-10 grid list-none grid-cols-3 gap-[3%] p-0">
+ return <figure data-invitation-story={ending?"complete":"empty"} className="mx-auto w-full max-w-2xl overflow-hidden rounded-3xl border border-amber-200 bg-amber-50 shadow-lg">
+  <div className="relative isolate">
+   <img data-story-panel src={scene.url} alt={scene.alt} width="1440" height="720" onLoad={onArtReady} onError={onArtReady} className="block aspect-[2/1] h-auto w-full object-contain"/>
+   <ul aria-label={ending?"Tiga kad siap":"Tiga kad kosong"} className="relative z-10 m-0 grid list-none grid-cols-3 items-stretch gap-2 bg-amber-50 px-2 pb-2 pt-2 sm:absolute sm:bottom-[5%] sm:left-[42%] sm:right-[3%] sm:gap-2 sm:bg-transparent sm:p-0">
     {media.missionCards.map(([label,value],i)=>{
-     const Icon=i===0?Clock3:CalendarDays;
-     return <li key={label} data-invitation-card={label} className={"flex min-h-[3.25rem] min-w-0 flex-col items-center justify-center gap-0.5 rounded-md border border-b-[3px] px-[2px] py-1 text-center font-black leading-tight text-emerald-950 shadow-[1px_4px_4px_#3f220f70] sm:min-h-[4rem] sm:rounded-lg "+invitationCardStyles[i]}>
-      <span className="flex max-w-full items-center gap-0.5 text-[11px] sm:text-sm"><Icon className="hidden size-3 shrink-0 sm:block" aria-hidden="true"/>{label}</span>
-      {ending?<span className="text-[11px] sm:text-sm">{value}</span>:
-       <span aria-label="Belum diisi" className="mt-2 w-3/5 border-b border-dashed border-emerald-800"/>}
+     const Icon=i===0?Clock3:i===1?CalendarDays:CalendarRange;
+     return <li key={label} data-invitation-card={label} className={"relative flex min-h-[7rem] min-w-0 flex-col items-center gap-1 rounded-xl border border-b-[5px] px-1 pb-2 pt-4 text-center leading-tight text-emerald-950 shadow-[0_5px_7px_#3f220f45] sm:px-2 "+invitationCardStyles[i]}>
+      <span aria-hidden="true" className="absolute inset-x-0.5 bottom-0.5 top-0.5 rounded-[0.55rem] border border-white/80"/>
+      {ending&&<span aria-hidden="true" className="absolute -top-1.5 right-1.5 grid size-5 place-items-center rounded-full border border-white bg-emerald-800 text-white shadow-sm"><Check className="size-3"/></span>}
+      <span className="relative grid size-7 shrink-0 place-items-center rounded-lg border border-white/80 bg-white/75 shadow-sm"><Icon className="size-4" aria-hidden="true"/></span>
+      <span className="relative text-xs font-bold">{label}</span>
+      {ending?<span className="relative grid min-h-[2.25rem] w-full flex-1 place-items-center rounded-md bg-white/65 px-0.5 text-sm font-black leading-tight [overflow-wrap:anywhere]">{value}</span>:
+       <span aria-label="Belum diisi" className="relative flex min-h-[2.25rem] w-full flex-1 items-center justify-center rounded-md bg-white/65"><span className="w-3/5 border-b border-dashed border-emerald-800"/></span>}
      </li>;
     })}
    </ul>
   </div>
-  <figcaption className="p-2 text-center font-bold">{ending?"Tiga kad jemputan sudah lengkap.":"Tiga kad jemputan belum diisi."}</figcaption>
+  <figcaption className="border-t border-amber-200 px-3 py-2 text-center font-bold">{ending?"Tiga kad jemputan sudah lengkap.":"Tiga kad jemputan belum diisi."}</figcaption>
  </figure>;
 }
 export function CalendarStory({ending=false,media,onArtReady}){
