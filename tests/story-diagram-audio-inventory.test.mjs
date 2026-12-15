@@ -41,7 +41,7 @@ test("the 13 current Ukur Panjang receipts bind exact archived proof; stale URL/
  let changed=structuredClone(length);
  changed.slots.closing.scriptSha256="0".repeat(64);
  assert.equal((await auditStoryDiagramAudio(read("ukur-panjang"),{singleton:changed})).verifiedAudioSlots,12);
- changed=structuredClone(length);changed.slots.closing.url=mass.slots.bonusInt?.url??"https://media.base44.com/files/public/old.audio";
+ changed=structuredClone(length);changed.slots.closing.url="https://media.base44.com/files/public/old.audio";
  assert.equal((await auditStoryDiagramAudio(read("ukur-panjang"),{singleton:changed})).audioInventorySlots.closing.status,"matchingHashPending");
  assert.equal((await auditStoryDiagramAudio(read("ukur-panjang"),{singleton:mass})).verifiedAudioSlots,0);
 });
@@ -49,13 +49,21 @@ test("grouped validation rejects stale segments/windows; explicit voice rejectio
  const d=read("kenali-cecair"), manifest=records["kenali-cecair"], prefix="cuba-0-0";
  const baseline=await auditStoryDiagramAudio(d,{grouped:manifest});assert.equal(baseline.audioInventory.groupedSlots,52);
  const changed=structuredClone(manifest);changed[prefix].segments[0]+="!";
- const stale=await auditStoryDiagramAudio(d,{grouped:changed});assert.equal(stale.audioInventory.groupedSlots,48);
- assert.equal(stale.audioInventory.unmatchedSlots,4);
+ const stale=await auditStoryDiagramAudio(d,{grouped:changed});assert.equal(stale.audioInventory.groupedSlots,47);
+ assert.equal(stale.audioInventory.unmatchedSlots,5);
  const shifted=structuredClone(manifest);shifted[prefix].windows[1][0]+=.1;
- assert.equal((await auditStoryDiagramAudio(d,{grouped:shifted})).audioInventory.groupedSlots,48);
+ assert.equal((await auditStoryDiagramAudio(d,{grouped:shifted} )).audioInventory.groupedSlots,47);
  const held=structuredClone(manifest);held[prefix].review="voice-rejected";
  const result=await auditStoryDiagramAudio(d,{grouped:held});
- assert.deepEqual(values(result),[0,42,48,0,4,12]);
+ assert.deepEqual(values(result),[0,42,47,0,5,12]);
  assert.equal(result.audioVoiceReview,"not_verified");
  assert.ok(result.audioPending.length>0);
+});
+
+test("a directly matched slot with the same grouped text counts in only one category",async ()=>{
+ const d=read("kenali-cecair"), a=d.ledger.find(r=>r.id==="cuba-0").audio["cuba-0-0-pilihan-0"];
+ a.clip=records["kenali-cecair"]["cuba-0-0"].url;
+ const result=await auditStoryDiagramAudio(d,{grouped:records["kenali-cecair"]});
+ assert.deepEqual(values(result),[0,43,51,0,0,13]);
+ assert.equal(result.audioInventory.total,94);
 });
