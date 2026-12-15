@@ -1,0 +1,926 @@
+{
+  "scope": "Isolated actual Studio draft renderer; no pupil or live state. No additional readiness granted.",
+  "source": "3fe7c02a76262fa53a819a9bf00f09cf4c94dd27",
+  "browser": "158.0.8127.0",
+  "suiteSha256": "2068f0208f7293ef95a9eebce34a803c56530d16f42f41673bbcb962c5541be2",
+  "entrySha256": "7c36dc66335ae1ae1521f24ed26d712b6b8e2019c18b3a1471d90638c8749b77",
+  "rawReportSha256": "cf195a60f30a690e9e99b9d94f96a5875f4ad0c6a33cf45f16e77d263b6765e8",
+  "missions": [
+    {
+      "m": 1,
+      "pass": true,
+      "native": false,
+      "core": 5,
+      "bonus": 5,
+      "checkpoints": [
+        {
+          "stage": "Misi",
+          "i": 1,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Teroka",
+          "i": 1,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Teroka",
+          "i": 2,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Teroka",
+          "i": 3,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Teroka",
+          "i": 4,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Cuba",
+          "i": 1,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Cuba",
+          "i": 2,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Ingat",
+          "i": 1,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Ingat",
+          "i": 2,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Ingat",
+          "i": 3,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Ingat",
+          "i": 4,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Pengukuhan",
+          "i": 1,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Pengukuhan",
+          "i": 2,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Pengukuhan",
+          "i": 3,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Pengukuhan",
+          "i": 4,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Pengukuhan",
+          "i": 5,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Misi Berjaya",
+          "i": 1,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Bonus",
+          "i": 1,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Bonus",
+          "i": 2,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Bonus",
+          "i": 3,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Bonus",
+          "i": 4,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Bonus",
+          "i": 5,
+          "width": 320,
+          "scrollWidth": 320
+        }
+      ],
+      "screens": [
+        {
+          "name": "teroka-1",
+          "sha256": "d0a8fbee72aa97dbccae9f494aebf43f050bc845a3216f3cb3c8f1c05e5be8bf"
+        },
+        {
+          "name": "ending-fallback",
+          "sha256": "dcc10e003cebb5d969151acace78c8e053f4d3ad01a81162c1811a3f464e705e"
+        }
+      ]
+    },
+    {
+      "m": 2,
+      "pass": true,
+      "native": false,
+      "core": 5,
+      "bonus": 5,
+      "checkpoints": [
+        {
+          "stage": "Misi",
+          "i": 1,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Teroka",
+          "i": 1,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Teroka",
+          "i": 2,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Teroka",
+          "i": 3,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Teroka",
+          "i": 4,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Cuba",
+          "i": 1,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Cuba",
+          "i": 2,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Ingat",
+          "i": 1,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Ingat",
+          "i": 2,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Ingat",
+          "i": 3,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Ingat",
+          "i": 4,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Pengukuhan",
+          "i": 1,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Pengukuhan",
+          "i": 2,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Pengukuhan",
+          "i": 3,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Pengukuhan",
+          "i": 4,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Pengukuhan",
+          "i": 5,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Misi Berjaya",
+          "i": 1,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Bonus",
+          "i": 1,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Bonus",
+          "i": 2,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Bonus",
+          "i": 3,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Bonus",
+          "i": 4,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Bonus",
+          "i": 5,
+          "width": 320,
+          "scrollWidth": 320
+        }
+      ],
+      "screens": [
+        {
+          "name": "teroka-1",
+          "sha256": "30de545a0fd08a3e1cd2bb22850813cc2dc4ade020fb23172a33d9526979c30b"
+        },
+        {
+          "name": "ending-fallback",
+          "sha256": "8fcc3633a1f8f59f43b68c50a4ed7724bfc3bf94fa5a2d3a31a00c3cb6e79d7a"
+        }
+      ]
+    },
+    {
+      "m": 3,
+      "pass": true,
+      "native": false,
+      "core": 5,
+      "bonus": 5,
+      "checkpoints": [
+        {
+          "stage": "Misi",
+          "i": 1,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Teroka",
+          "i": 1,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Teroka",
+          "i": 2,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Teroka",
+          "i": 3,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Teroka",
+          "i": 4,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Cuba",
+          "i": 1,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Cuba",
+          "i": 2,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Ingat",
+          "i": 1,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Ingat",
+          "i": 2,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Ingat",
+          "i": 3,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Ingat",
+          "i": 4,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Pengukuhan",
+          "i": 1,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Pengukuhan",
+          "i": 2,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Pengukuhan",
+          "i": 3,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Pengukuhan",
+          "i": 4,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Pengukuhan",
+          "i": 5,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Misi Berjaya",
+          "i": 1,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Bonus",
+          "i": 1,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Bonus",
+          "i": 2,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Bonus",
+          "i": 3,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Bonus",
+          "i": 4,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Bonus",
+          "i": 5,
+          "width": 320,
+          "scrollWidth": 320
+        }
+      ],
+      "screens": [
+        {
+          "name": "teroka-1",
+          "sha256": "53ce723d214527c1323e873dd7f86b17ed468e942a51587fef19c8d4a33758df"
+        },
+        {
+          "name": "ending-fallback",
+          "sha256": "015694621d24eecb107a60c9b9555fdb637c95e3b3309c624eadc3225d06ceb4"
+        }
+      ]
+    },
+    {
+      "m": 5,
+      "pass": true,
+      "native": false,
+      "core": 5,
+      "bonus": 5,
+      "checkpoints": [
+        {
+          "stage": "Misi",
+          "i": 1,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Teroka",
+          "i": 1,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Teroka",
+          "i": 2,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Teroka",
+          "i": 3,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Teroka",
+          "i": 4,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Cuba",
+          "i": 1,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Cuba",
+          "i": 2,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Ingat",
+          "i": 1,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Ingat",
+          "i": 2,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Ingat",
+          "i": 3,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Ingat",
+          "i": 4,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Pengukuhan",
+          "i": 1,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Pengukuhan",
+          "i": 2,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Pengukuhan",
+          "i": 3,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Pengukuhan",
+          "i": 4,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Pengukuhan",
+          "i": 5,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Misi Berjaya",
+          "i": 1,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Bonus",
+          "i": 1,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Bonus",
+          "i": 2,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Bonus",
+          "i": 3,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Bonus",
+          "i": 4,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Bonus",
+          "i": 5,
+          "width": 320,
+          "scrollWidth": 320
+        }
+      ],
+      "screens": [
+        {
+          "name": "teroka-1",
+          "sha256": "aa6c0d112465bedc176dd15bcc2939a301c5d343451848733609393f6a390912"
+        },
+        {
+          "name": "ending-fallback",
+          "sha256": "775951b31858e112aecda1ec7d7099df1505aa8a7b802bb62aded69f7454238f"
+        }
+      ]
+    },
+    {
+      "m": 6,
+      "pass": true,
+      "native": false,
+      "core": 5,
+      "bonus": 5,
+      "checkpoints": [
+        {
+          "stage": "Misi",
+          "i": 1,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Teroka",
+          "i": 1,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Teroka",
+          "i": 2,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Teroka",
+          "i": 3,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Teroka",
+          "i": 4,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Cuba",
+          "i": 1,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Cuba",
+          "i": 2,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Ingat",
+          "i": 1,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Ingat",
+          "i": 2,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Ingat",
+          "i": 3,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Ingat",
+          "i": 4,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Pengukuhan",
+          "i": 1,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Pengukuhan",
+          "i": 2,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Pengukuhan",
+          "i": 3,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Pengukuhan",
+          "i": 4,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Pengukuhan",
+          "i": 5,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Misi Berjaya",
+          "i": 1,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Bonus",
+          "i": 1,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Bonus",
+          "i": 2,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Bonus",
+          "i": 3,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Bonus",
+          "i": 4,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Bonus",
+          "i": 5,
+          "width": 320,
+          "scrollWidth": 320
+        }
+      ],
+      "screens": [
+        {
+          "name": "teroka-1",
+          "sha256": "c155a1f66d6c3d918243fdb7d489c157299b4e053ff4e39d54b910cee45d89b8"
+        },
+        {
+          "name": "teroka-2",
+          "sha256": "cf4f55b738c6d0effd3e0f020bbb85d06582d790db61af95d8be294405a4fc2e"
+        },
+        {
+          "name": "ending-fallback",
+          "sha256": "ae38b4b26d527aa083bfaf780afeae7c83e01d83b60b10da49fe1ca1a6bba78e"
+        }
+      ]
+    },
+    {
+      "m": 7,
+      "pass": true,
+      "native": false,
+      "core": 5,
+      "bonus": 5,
+      "checkpoints": [
+        {
+          "stage": "Misi",
+          "i": 1,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Teroka",
+          "i": 1,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Teroka",
+          "i": 2,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Teroka",
+          "i": 3,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Teroka",
+          "i": 4,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Cuba",
+          "i": 1,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Cuba",
+          "i": 2,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Cuba",
+          "i": 3,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Ingat",
+          "i": 1,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Ingat",
+          "i": 2,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Ingat",
+          "i": 3,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Ingat",
+          "i": 4,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Pengukuhan",
+          "i": 1,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Pengukuhan",
+          "i": 2,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Pengukuhan",
+          "i": 3,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Pengukuhan",
+          "i": 4,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Pengukuhan",
+          "i": 5,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Misi Berjaya",
+          "i": 1,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Bonus",
+          "i": 1,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Bonus",
+          "i": 2,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Bonus",
+          "i": 3,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Bonus",
+          "i": 4,
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "stage": "Bonus",
+          "i": 5,
+          "width": 320,
+          "scrollWidth": 320
+        }
+      ],
+      "screens": [
+        {
+          "name": "teroka-1",
+          "sha256": "1e661478c185e9d34389ee5692c8f2d53a38c3609ff47f71de3c4ac3e16ae995"
+        },
+        {
+          "name": "ending-fallback",
+          "sha256": "718c03caca7dc9da111349f7ef8fd3970da8ce528c1e0358f2af94b5c96d9974"
+        }
+      ]
+    }
+  ]
+}
