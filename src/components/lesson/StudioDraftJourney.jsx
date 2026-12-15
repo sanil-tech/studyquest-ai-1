@@ -220,7 +220,7 @@ export default function StudioDraftJourney({lesson,onExit,onPreviewComplete,live
  <>{diagram(flash.visual,{hideFocus:!revealed})}<p className="font-bold">{flash.front}</p>{revealed?<p role="status">{flash.back}</p>:action("Sentuh kad untuk semak",()=>reveal(true))}</>}
  {revealed&&action(memory===media.cards.length-1?"Pergi ke Pengukuhan":"Kad seterusnya",()=>{if(memory===media.cards.length-1){go(4);return;}setMemory(x=>x+1);reveal(false);})}</>:
  <><h3 className={title}>{page==="bonus"?"Bonus":"Pengukuhan"} · Soalan {index+1} / 5</h3>
- <p className="font-bold">{q.stem}</p>{diagram(q.visual,{hideFocus:true,hideRecordedCount})}
+ <p className="font-bold">{q.stem}</p>{media.massPreview&&qIndex===2&&<small className="block text-slate-600">Audio Leda pilihan Gambar A, B dan C perlu disemak.</small>}{diagram(q.visual,{hideFocus:true,hideRecordedCount})}
  <SpokenChoiceButtons key={qIndex+":"+replay} plan={quizPlan} continuousTake={quizTake} choices={q.options} label="Pilihan jawapan" selected={answer} locked={right||saving} active={answer===null&&!saving} onChoose={chooseAnswer} onRestart={resetQuestion} groupCue={goodCue} rate={.88} onCue={visualStatus}/>
  {answer!==null&&<p role="status">{(right?"Betul! "+feedback:"Cuba lagi. "+(q.retry||"Lihat rajah."))}</p>}
  {serverError&&<p role="alert">{serverError}</p>}{saving?<button type="button" disabled className={WANG_PRIMARY}>Sedang menyemak…</button>:right&&action(index<4?"Soalan seterusnya":page==="bonus"?"Selesai Bonus":"Selesai",nextQuestion)}</>}

@@ -5,13 +5,13 @@ export const MASS_GUIDE_COPY=Object.freeze({
  practice:"Berapa kiub sama berat dengan kantung merah? Tambah satu kiub pada piring kanan setiap kali. Berhenti apabila kedua-dua piring sama tinggi.",
  final:"Lihat kedua-dua piring. Adakah piring kantung dan piring kiub sudah sama tinggi?",
 });
-const muted=new Set(["teroka-0","teroka-1","teroka-2","cuba-0-0","cuba-0-0-cuba","cuba-0-5","cuba-1-2-pilihan-0","cuba-1-2-pilihan-1"]);
+const muted=new Set(["teroka-0","teroka-1","teroka-2","cuba-0-0","cuba-0-0-cuba","cuba-0-5","cuba-1-2-pilihan-0","cuba-1-2-pilihan-1","soalan-2-pilihan-0","soalan-2-pilihan-1","soalan-2-pilihan-2"]);
 export function prepareMassPreview(media,live=false){
  if(live||media?.kind!=="ukur-jisim")return media;
  const explore=media.explore.map((e,i)=>i<3?{...e,say:[MASS_GUIDE_COPY.setup,MASS_GUIDE_COPY.balance,MASS_GUIDE_COPY.compare][i]}:e);
  const practice=media.practice.map((e,i)=>i===0?{...e,prompt:MASS_GUIDE_COPY.practice,steps:e.steps.map((s,j)=>j===0?{...s,say:MASS_GUIDE_COPY.practice}:s.target==="Sudah seimbang"?{...s,say:MASS_GUIDE_COPY.final}:s)}:e);
  const clips=Object.fromEntries(Object.entries(media.clips||{}).filter(([slot])=>!muted.has(slot)));
- const choiceTakes=Object.fromEntries(Object.entries(media.choiceTakes||{}).filter(([slot])=>slot!=="cuba-1-2"&&slot!=="cuba-0-0"&&slot!=="cuba-0-5"));
+ const choiceTakes=Object.fromEntries(Object.entries(media.choiceTakes||{}).filter(([slot])=>slot!=="cuba-1-2"&&slot!=="cuba-0-0"&&slot!=="cuba-0-5"&&slot!=="soalan-2"));
  return {...media,explore,practice,clips,choiceTakes,massPreview:true};
 }
 export function equalMassState(count,target){

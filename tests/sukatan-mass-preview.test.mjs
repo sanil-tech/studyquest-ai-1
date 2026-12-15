@@ -40,7 +40,13 @@ test("semua 20 rajah subtopik menggunakan gaya baharu, tema live tidak ditukar",
  assert.equal([...prop.matchAll(/data-weight-count="(\d+)"/g)].map(x=>x[1]).join(","),"4,2");
  assert.equal((prop.match(/data-jisim-prop="box"/g)||[]).length,2);
  assert.match(render(file.core[3].visual),/data-weight-count/);
- assert.match(render(file.core[2].visual),/data-mass-scale="true"/);
+ const choices=render(file.core[2].visual);
+ assert.match(choices,/data-mass-scale="true"/);
+ assert.deepEqual([...choices.matchAll(/data-weight-count="(\d+)"/g)].map(x=>Number(x[1])),[4,5,6]);
+ assert.equal((choices.match(/data-jisim-prop="pouch"/g)||[]).length,3);
+ assert.doesNotMatch(choices,/Piring kiri|Piring kanan|data-balance-line/);
+ for(let i=0;i<3;i++)assert.equal(media.clips["soalan-2-pilihan-"+i],undefined);
+ assert.equal(media.clips["soalan-2-stem"],raw.clips["soalan-2-stem"]);
 });
 test("kiub bertambah satu demi satu; lima dan hanya lima mengimbangkan kantung merah",()=>{
  const v=file.cuba[0];
