@@ -42,10 +42,18 @@ export default function StudioDraftJourney({lesson,onExit,onPreviewComplete,live
  const feedback=live?checked?.feedback:q?.explanation;
  const task=media.practice[taskIndex], stepSpec=task.steps[step];
  const taskDone=step>=task.steps.length;
+ // Draf Kenali: the task-wide hint describes the later half-fill step.
+ // When retrying the empty-jug step, reuse its own narration verbatim.
+ const emptyJugRetry=!live&&media.kind==="kenali-cecair"&&taskIndex===0&&step===0;
+ const taskRetryText=emptyJugRetry?stepSpec?.say:stepSpec?.hint||task.hint;
+ const taskRetryCue=emptyJugRetry?"cuba-"+taskIndex+"-"+step:
+  stepSpec?.hint?"cuba-"+taskIndex+"-"+step+"-cuba":"cuba-"+taskIndex+"-cuba";
+ // Keep countable cups visible. The labelled total belongs to feedback.
+ const hideRecordedCount=!live&&media.kind==="sukat-cecair"&&qIndex===0&&!right;
  const flash=media.cards[memory];
  const pictureReveal=media.kind==="ukur-panjang"&&Boolean(flash.visual);
  const memoryAnswerId=React.useId();
- const cue=page==="bonus-intro"?"bonus-intro":page==="bonus-done"?"bonus-done":phase===5&&page==="core"?"closing":phase===0?"opening":phase===1?"teroka-"+example:phase===2?taskDone?"cuba-"+taskIndex+"-betul":taskWrong?(stepSpec?.hint?"cuba-"+taskIndex+"-"+step+"-cuba":"cuba-"+taskIndex+"-cuba"):"cuba-"+taskIndex+"-"+step:phase===3?"ingat-"+memory+(revealed?"-jawapan":"-teka"):answer===null?"soalan-"+qIndex+"-stem":right?"soalan-"+qIndex+"-betul":"soalan-"+qIndex+"-cuba";
+ const cue=page==="bonus-intro"?"bonus-intro":page==="bonus-done"?"bonus-done":phase===5&&page==="core"?"closing":phase===0?"opening":phase===1?"teroka-"+example:phase===2?taskDone?"cuba-"+taskIndex+"-betul":taskWrong?taskRetryCue:"cuba-"+taskIndex+"-"+step:phase===3?"ingat-"+memory+(revealed?"-jawapan":"-teka"):answer===null?"soalan-"+qIndex+"-stem":right?"soalan-"+qIndex+"-betul":"soalan-"+qIndex+"-cuba";
  const [clipDone,setClipDone]=useState("");
  const [builtUnits,setBuiltUnits]=useState({});
  const [visualAudio,setVisualAudio]=useState({});
@@ -173,7 +181,7 @@ export default function StudioDraftJourney({lesson,onExit,onPreviewComplete,live
  {!taskDone&&(taskPlan||taskTake?<SpokenChoiceButtons key={"task-"+taskIndex+"-"+step} plan={taskPlan} continuousTake={taskTake} choices={stepSpec.options} label="Pilihan tindakan" active={!taskWrong} locked={false} selected={null} onChoose={i=>doTask(stepSpec.options[i])} onRestart={repeatedMeasure?()=>setTaskWrong(false):undefined} retainAudioOnAction={repeatedMeasure} rate={.88} onCue={visualStatus}/>:
  <div role="group" aria-label="Pilihan tindakan" className="grid gap-2 sm:grid-cols-2" data-suku-actions={goodCue}>
  {stepSpec.options.map(o=><button type="button" key={o} className={WANG_BUTTON+" leading-snug"} onClick={()=>doTask(o)}><span aria-hidden="true">{sukatanIcon(o)}</span>{o}</button>)}</div>)}
- {taskWrong&&<p role="status">Cuba lagi. {stepSpec?.hint||task.hint}</p>}
+ {taskWrong&&<p role="status">Cuba lagi. {taskRetryText}</p>}
  {taskDone&&action(task===latestTask?"Pergi ke Ingat":"Cuba seterusnya",nextTask)}</>:
  phase===3?<><h3 className={title}>Kad Ingat {memory+1} / {media.cards.length}</h3>
  {pictureReveal?<><p className="font-bold">{flash.front}</p>
@@ -189,7 +197,7 @@ export default function StudioDraftJourney({lesson,onExit,onPreviewComplete,live
  <>{diagram(flash.visual,{hideFocus:!revealed})}<p className="font-bold">{flash.front}</p>{revealed?<p role="status">{flash.back}</p>:action("Sentuh kad untuk semak",()=>reveal(true))}</>}
  {revealed&&action(memory===media.cards.length-1?"Pergi ke Pengukuhan":"Kad seterusnya",()=>{if(memory===media.cards.length-1){go(4);return;}setMemory(x=>x+1);reveal(false);})}</>:
  <><h3 className={title}>{page==="bonus"?"Bonus":"Pengukuhan"} · Soalan {index+1} / 5</h3>
- <p className="font-bold">{q.stem}</p>{diagram(q.visual,{hideFocus:true})}
+ <p className="font-bold">{q.stem}</p>{diagram(q.visual,{hideFocus:true,hideRecordedCount})}
  <SpokenChoiceButtons key={qIndex+":"+replay} plan={quizPlan} continuousTake={quizTake} choices={q.options} label="Pilihan jawapan" selected={answer} locked={right||saving} active={answer===null&&!saving} onChoose={chooseAnswer} onRestart={resetQuestion} groupCue={goodCue} rate={.88} onCue={visualStatus}/>
  {answer!==null&&<p role="status">{(right?"Betul! "+feedback:"Cuba lagi. "+(q.retry||"Lihat rajah."))}</p>}
  {serverError&&<p role="alert">{serverError}</p>}{saving?<button type="button" disabled className={WANG_PRIMARY}>Sedang menyemak…</button>:right&&action(index<4?"Soalan seterusnya":page==="bonus"?"Selesai Bonus":"Selesai",nextQuestion)}</>}
