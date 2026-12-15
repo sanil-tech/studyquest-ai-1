@@ -25,3 +25,11 @@ test('Bina Model membezakan pemasangan berpandu dengan binaan bebas', () => {
   assert.equal(model.cuba.filter(q => q.tapOrder).length, 3);
   assert.equal(model.cuba[3].mode, 'creative-model-3d');
 });
+
+test('Selesaikan Cuba 1 tidak melukis hasil surihan sebelum maklum balas', () => {
+  const diagrams = JSON.parse(readFileSync(new URL('../../src/data/kssr/draf-visual-bab7.json', import.meta.url)));
+  const first = diagrams['selesaikan-bentuk'].cuba[0];
+  assert.equal(first.form, 'kubus');
+  assert.equal(first.result, 'segi-empat-sama');
+  assert.equal(first.showResult, 'on-feedback');
+});

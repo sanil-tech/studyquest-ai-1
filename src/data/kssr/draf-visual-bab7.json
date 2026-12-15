@@ -1894,7 +1894,8 @@
         "type": "shape-trace",
         "form": "kubus",
         "result": "segi-empat-sama",
-        "stage": "trace"
+        "stage": "trace",
+        "showResult": "on-feedback"
       },
       {
         "type": "shape-grid",

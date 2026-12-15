@@ -40,7 +40,7 @@ function Composite({spec,placed,targetChoices,onPick}){
 export default function BentukDiagram({spec,done=false,reviewed=false,placed=[],story=false,showRotation=false}){
  const [trace,setTrace]=useState(0),[showBase,setShowBase]=useState(false);
  if(!spec)return null;
- const reveal=spec.showResult!=="on-feedback"||reviewed;
+ const reveal=spec.showResult!=="on-feedback"||reviewed||done;
  const s=spec.type;
  if(s==="shape-grid")return <div className="space-y-2">{showRotation&&<button type="button" aria-pressed={showBase} onClick={()=>setShowBase(v=>!v)} className="rounded-lg border border-emerald-700 px-3 py-2 font-bold">Lihat dari sudut lain</button>}{spec.rows.map((row,i)=><div key={i} className={group}>{row.map((t,j)=><ShapeMark key={j} token={showRotation&&showBase?t+"@sisi-lain":t} label={spec.labels?.[j]??descriptor(t)} tone={j}/>)}</div>)}</div>;
  if(s==="shape-sequence")return <Sequence spec={spec} placed={placed}/>;
