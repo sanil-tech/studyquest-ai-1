@@ -14,7 +14,7 @@ function optionToken(task,o){
  const name=shapeToken(o)||task.visual?.form;
  return name&&markers[o]?name+"@"+markers[o]:name;
 }
-export default function BentukPractice({task,onFinish,clips={},groupedTakes={},taskIndex=0}){
+export default function BentukPractice({task,onFinish,clips={},groupedTakes={},taskIndex=0,tapObjects=false}){
  const [state,set]=useState(emptyBentukTask);
  const creative=isCreativeBentuk(task);
  const {enabled:voice}=useContext(WangVoice);
@@ -39,7 +39,7 @@ export default function BentukPractice({task,onFinish,clips={},groupedTakes={},t
  {!state.done&&!take&&!plan&&clips[stem]&&<WangNarration key={stem+":"+replay} slot={stem} clipUrl={clips[stem]} playbackRate={.88}
   onStatus={status=>{if(["ended","blocked","disabled"].includes(status))setCompletion(stem+":"+replay);else setCompletion("");}}/>}
  <p className="font-bold" role={state.wrong?"status":undefined}>{instruction}</p>
- <BentukDiagram spec={task.visual} done={state.done} placed={pieces}/>
+ {(!tapObjects||state.done)&&<BentukDiagram spec={task.visual} done={state.done} placed={pieces}/>}
  {creative?<div className="space-y-3">
   {!state.done&&state.held&&<p role="status">Dipilih: {state.held}</p>}
   <div role="group" aria-label="Ruang susunan" className="grid grid-cols-3 gap-2">{Array.from({length:task.completion.maxPlaced},(_,i)=>{
