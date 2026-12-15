@@ -65,13 +65,13 @@ export default function StudioDraftJourney({lesson,onExit}){
  }
  function nextTask(){if(!taskDone)return;if(taskIndex===media.practice.length-1)go(3);else {setTask(i=>i+1);setStep(0);setTaskWrong(false);}}
  const diagram=(spec,attrs)=> <DraftDiagram media={media} spec={spec} {...attrs}/>;
- const action=(label,onClick)=> <button type="button" className={WANG_PRIMARY} data-suku-next={goodCue} onClick={onClick}>{label}</button>;
+ const action=(label,onClick)=> <button type="button" className={WANG_PRIMARY+" min-w-0 max-w-full whitespace-normal break-words"} data-suku-next={goodCue} onClick={onClick}>{label}</button>;
  const opening=media.opening,closing=media.closing;
  const latestTask=media.practice[media.practice.length-1];
  const scene=media.storyArt?.[phase===5?"ending":"opening"];
  const flatBentuk=["kenali-bentuk-2d","ciri-bentuk-2d","pola-bentuk-2d","corak-bentuk-2d"].includes(media.kind);
  return <WangVoice.Provider value={{enabled:voice,mission:"studio-draft",clips:{}}}>
- <section className="mx-auto max-w-2xl space-y-4" aria-label={sectionName}>
+ <section className="mx-auto w-full min-w-0 max-w-2xl space-y-4 [overflow-wrap:anywhere]" aria-label={sectionName}>
  <header className="flex flex-wrap items-center justify-center gap-3"><h2 className={title}>{lesson.meta?.title||lesson.metadata?.title}</h2>
  <small className="rounded-lg bg-amber-100 px-2 py-1 font-semibold text-amber-950">Pratonton draf · Tidak menyimpan kemajuan</small>
  {partialAudio&&<small>Draf · audio Suku belum lengkap</small>}{noAudio?<small>Draf · audio Suku belum dijana</small>:<button type="button" aria-pressed={voice} className={WANG_BUTTON} onClick={()=>setVoice(x=>!x)}>Suara Suku: {voice?"Hidup":"Mati"}</button>}</header>
