@@ -1,0 +1,420 @@
+{
+  "kenali-panjang": {
+    "clips": {
+      "teroka-0": {
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9a3a5741a729eecebd713cced6dbc427_speech_6a446928.audio",
+        "duration": 10.56,
+        "wavSha256": "04648ab7f6010a5070a27d23f114ddd045ce404abd8dd7c999f47ca1b8f40200",
+        "voice": "Leda",
+        "text": "Kalau satu reben mula lebih depan, kita boleh tersalah pilih. Letak hujung kiri kedua-dua reben pada garisan mula yang sama. Sentuh Rapatkan reben.",
+        "model": "gemini_3_8_flash_tts",
+        "source": "exact-text-2026-12-16"
+      },
+      "teroka-1": {
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6b2391906cf402b68166b0543a9fe4b2_speech_0ce6854a.audio",
+        "duration": 12.28,
+        "wavSha256": "dd82f18acd67be3565b049ceb9864608c686de97edbde94d0ebcd8d2142b0dd6",
+        "voice": "Leda",
+        "text": "Mula pada garisan yang sama. Sekarang lihat hujung kanan. Hujung reben biru sampai lebih jauh, jadi reben biru lebih panjang. Tekan Lihat contoh seterusnya.",
+        "model": "gemini_3_8_flash_tts",
+        "source": "exact-text-2026-12-16"
+      },
+      "closing": {
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ec85a5d7df82b48105170e8eb3ca17cb_speech_57e71733.audio",
+        "duration": 13.08,
+        "wavSha256": "6876f6e064a92ee0ed92e1b1161e3c32da9465ed995d6c5fbf3f025e50a741a9",
+        "voice": "Leda",
+        "text": "“Reben biru muat pada papan!” kata Aina. Suku tersenyum. “Kita rapatkan hujung kiri kedua-dua reben. Hujung reben biru sampai lebih jauh. Sebab itulah reben biru lebih panjang.”",
+        "model": "gemini_3_8_flash_tts",
+        "source": "exact-text-2026-12-16"
+      },
+      "teroka-2": {
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3d859e46f94c9e8da1d89fc82e1a71e4_speech_6dbad0a5.audio",
+        "duration": 9.72,
+        "wavSha256": "50320508a08de03cd61d1bd69131a95fb7fbab1f521d1c799808f6439fb02d45",
+        "voice": "Leda",
+        "text": "Tapak dua pokok di atas tanah yang sama. Pokok kelapa lebih tinggi. Pokok pisang lebih rendah. Tekan Lihat contoh seterusnya.",
+        "model": "gemini_3_8_flash_tts",
+        "source": "kenali-panjang-calon-suara-konsisten"
+      }
+    },
+    "takes": {
+      "soalan-0": {
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4d84f5d1eec9d4b9bd89799a87a9cb9b_speech_63b8f246.audio",
+        "duration": 9.44,
+        "wavSha256": "ebf92bbb9e9ad168449a80b1cc968bafb28ec9d448d2b7072afc66de23b709f7",
+        "voice": "Leda",
+        "model": "gemini_3_8_flash_tts",
+        "segments": [
+          "Sentuh reben yang lebih panjang. Sentuh satu jawapan.",
+          "Reben biru.",
+          "Reben kuning.",
+          "Sama panjang."
+        ],
+        "speechInput": "Sentuh reben yang lebih panjang. Sentuh satu jawapan.\n\nReben biru.\n\nReben kuning.\n\nSama panjang.",
+        "windows": [
+          [
+            4.86,
+            5.5
+          ],
+          [
+            6.7,
+            7.34
+          ],
+          [
+            8.44,
+            9.1
+          ]
+        ],
+        "timing": "acoustic-boundaries-for-draft-review",
+        "withExistingIntro": false,
+        "introText": null
+      }
+    }
+  },
+  "ukur-panjang": {
+    "clips": {
+      "bonus-intro": {
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/489c63821ef597af6d9394b255c0d211_speech_25ff4984.audio",
+        "duration": 3.92,
+        "wavSha256": "c63d7f453f38dc5fc3672f35c32c2a3256519d494e0b5cb7cc2a26cdc0c937cb",
+        "voice": "Leda",
+        "text": "Nak cuba lagi? Jom jawab lima soalan bonus.",
+        "model": "gemini_2_5_flash_tts",
+        "source": "existing-ukur-panjang-pilihan-kayu-abc"
+      },
+      "teroka-1": {
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1ef19ee4dbef3420a52636740fb59ec6_speech_b7873574.audio",
+        "duration": 8.16,
+        "wavSha256": "3bd333f56f17b7818364bc27c77d02ee63afa14bc8d371f988d59d70566ec137",
+        "voice": "Leda",
+        "text": "Kuning empat klip. Biru lima klip. Jalur biru lebih panjang. Tekan Lihat contoh seterusnya.",
+        "model": "gemini_2_5_flash_tts",
+        "source": "existing-ukur-panjang-pilihan-kayu-abc"
+      },
+      "soalan-0-pilihan-1": {
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/35b4bf2307c73027ac4ed75474b7347e_studyquest-ukur-panjang-abc-take-soalan-0-part-2.wav",
+        "duration": 1.72,
+        "wavSha256": "9f53188fb72c5bef4ba63edee77e0662e2580471d5b5f3bbf248a2b594c8cb61",
+        "voice": "Leda",
+        "text": "lima klip.",
+        "model": "gemini_2_5_flash_tts",
+        "source": "existing-ukur-panjang-pilihan-kayu-abc"
+      },
+      "soalan-0-betul": {
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/468e2cb71ce1ac906020ea9a8d1d3b89_speech_cf35cfd2.audio",
+        "duration": 4.0,
+        "wavSha256": "c282e449f240460c5cdeec3927b36489ae70e43b2172058767faa722b8c02901",
+        "voice": "Leda",
+        "text": "Betul! Ada lima klip tanpa ruang atau tindih.",
+        "model": "gemini_2_5_flash_tts",
+        "source": "existing-ukur-panjang-pilihan-kayu-abc"
+      },
+      "soalan-6-stem": {
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3f9acbcfae22c4987c9a81f0802ed9ae_studyquest-ukur-panjang-abc-take-soalan-6-part-0.wav",
+        "duration": 5.99,
+        "wavSha256": "90606dc4a015d3bcc2074955eabc3fe27af2ebc0e23a075c6dfbc8c4d6f077d2",
+        "voice": "Leda",
+        "text": "Bolehkah terus banding lima klip kecil dengan empat klip besar? Sentuh satu jawapan.",
+        "model": "gemini_2_5_flash_tts",
+        "source": "existing-ukur-panjang-pilihan-kayu-abc"
+      },
+      "soalan-6-pilihan-0": {
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0a7db441e5523fea31efe9c8b08a3236_studyquest-ukur-panjang-abc-take-soalan-6-part-1.wav",
+        "duration": 2.175,
+        "wavSha256": "ad03516c57b4ce5927fafb75c9e8a55bb308161dc10b5f1f461e00183908bc41",
+        "voice": "Leda",
+        "text": "Ya, lima lebih besar.",
+        "model": "gemini_2_5_flash_tts",
+        "source": "existing-ukur-panjang-pilihan-kayu-abc"
+      },
+      "soalan-9-stem": {
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ed4f68aa74c53590493a1e4effed6bbd_studyquest-ukur-panjang-abc-take-soalan-9-part-0.wav",
+        "duration": 5.715,
+        "wavSha256": "b642597d70885e3d58aa61ba57510e6e756bccbcd181eec7ac0846ce49a7aa19",
+        "voice": "Leda",
+        "text": "Jarak jambatan lima batang aiskrim. Jalur mana tepat? Sentuh satu jawapan.",
+        "model": "gemini_2_5_flash_tts",
+        "source": "existing-ukur-panjang-pilihan-kayu-abc"
+      },
+      "soalan-9-pilihan-1": {
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9275e37121508cb86d35a25a5ce3f667_studyquest-ukur-panjang-abc-take-soalan-9-part-2.wav",
+        "duration": 2.1,
+        "wavSha256": "6ff3725e72fda480f930957fc4c38c3fb0a3c73d1023d5cc41920573d1d100fc",
+        "voice": "Leda",
+        "text": "B, lima batang.",
+        "model": "gemini_2_5_flash_tts",
+        "source": "existing-ukur-panjang-pilihan-kayu-abc"
+      },
+      "closing": {
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ff6f7ac12aece59e2121da740135ea35_speech_9c77ef99.audio",
+        "duration": 14.36,
+        "wavSha256": "056dfe71825c4ae7fe62ca6d47d93912f8476e84971d6f499505ce613512a3f3",
+        "voice": "Leda",
+        "text": "Syabas! Jalur biru panjangnya lima klip. Jalur kuning empat klip. Semua klip sama saiz. Jadi jalur biru lebih panjang. Kita pilih jalur biru untuk jambatan. Terima kasih kerana membantu Suku!",
+        "model": "gemini_2_5_flash_tts",
+        "source": "existing-ukur-panjang-pilihan-kayu-abc"
+      },
+      "soalan-5-stem": {
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f63741a0fc5bc45f15ebc98fdb14c960_studyquest-ukur-panjang-abc-calon-artikulasi-soalan-5-artikulasi-part-0.wav",
+        "duration": 10.775,
+        "wavSha256": "cc7014063283eed504a792c7ab88d1a7d5d28e15da660b47ebb0f341cea235aa",
+        "voice": "Leda",
+        "text": "Kayu A tujuh kiub, B empat kiub, C enam kiub. Mana paling panjang? Sentuh satu jawapan.",
+        "model": "gemini_2_5_flash_tts",
+        "source": "existing-ukur-panjang-pilihan-kayu-abc"
+      },
+      "soalan-5-pilihan-0": {
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/efba3616a95250c3753556c4ad76c6e3_studyquest-ukur-panjang-abc-calon-artikulasi-soalan-5-artikulasi-part-1.wav",
+        "duration": 1.8,
+        "wavSha256": "1cb8654ccbfbf3f90bfb292ef6c41e4285aa7fea1f01af478de76eb51be2d8fa",
+        "voice": "Leda",
+        "text": "Kayu A.",
+        "model": "gemini_2_5_flash_tts",
+        "source": "existing-ukur-panjang-pilihan-kayu-abc"
+      },
+      "soalan-5-pilihan-1": {
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6ce04e1ba85ca0af4b7045c4a3e173c7_studyquest-ukur-panjang-abc-calon-artikulasi-soalan-5-artikulasi-part-2.wav",
+        "duration": 1.905,
+        "wavSha256": "fb7a97014afc56923233bb0b56f85bada256b4c06e0ac34672498572fe13134a",
+        "voice": "Leda",
+        "text": "Kayu B.",
+        "model": "gemini_2_5_flash_tts",
+        "source": "existing-ukur-panjang-pilihan-kayu-abc"
+      },
+      "soalan-5-pilihan-2": {
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fab449816f1b8c7b9dedf87a52f4625e_studyquest-ukur-panjang-abc-calon-artikulasi-soalan-5-artikulasi-part-3.wav",
+        "duration": 1.76,
+        "wavSha256": "e66ba8eee9d74c4c832b91cf28e7241edbc04b732cf08cf15b9831fd07cc3d7c",
+        "voice": "Leda",
+        "text": "Kayu C.",
+        "model": "gemini_2_5_flash_tts",
+        "source": "existing-ukur-panjang-pilihan-kayu-abc"
+      },
+      "soalan-7-pilihan-0": {
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c38d080a6b6e2a496c73c3d6fa0b5db6_studyquest-ukur-panjang-abc-take-soalan-7-part-1.wav",
+        "duration": 1.435,
+        "wavSha256": "62015995d0568002f3959b4f68c8eee5b0715785dc936a8f43962ddfa00a737b",
+        "voice": "Leda",
+        "text": "Tindih klip.",
+        "model": "gemini_2_5_flash_tts",
+        "source": "existing-ukur-panjang-pilihan-kayu-abc"
+      },
+      "soalan-7-stem": {
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6ff36e56b8abdfd562ee6b4ce357695a_studyquest-ukur-panjang-abc-take-soalan-7-part-0.wav",
+        "duration": 5.175,
+        "wavSha256": "f71d5e72b14af0d5a2f2f3af75fba0483c4bf3dfe7209d1c90188ecbec3decc1",
+        "voice": "Leda",
+        "text": "Ada ruang di antara klip. Apa kamu buat? Sentuh satu jawapan.",
+        "model": "gemini_2_5_flash_tts",
+        "source": "existing-ukur-panjang-pilihan-kayu-abc"
+      },
+      "soalan-7-pilihan-1": {
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6f07ada66bc5f187aaaf399a36c971bc_studyquest-ukur-panjang-abc-take-soalan-7-part-2.wav",
+        "duration": 1.315,
+        "wavSha256": "b8a75b9f1927d92892e31e103005d5c0d5ab7c1538d462e2bf45410e1a0280cd",
+        "voice": "Leda",
+        "text": "Tambah ruang.",
+        "model": "gemini_2_5_flash_tts",
+        "source": "existing-ukur-panjang-pilihan-kayu-abc"
+      },
+      "soalan-7-pilihan-2": {
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b5d386e78c863fec74e41a116fed1cff_studyquest-ukur-panjang-abc-take-soalan-7-part-3.wav",
+        "duration": 1.275,
+        "wavSha256": "9dd41f68d6fd3bfca4ed995a10867aa30806c74f74ba0a0522054ac4c9dc8e15",
+        "voice": "Leda",
+        "text": "Rapatkan klip.",
+        "model": "gemini_2_5_flash_tts",
+        "source": "existing-ukur-panjang-pilihan-kayu-abc"
+      }
+    },
+    "takes": {},
+    "optionsOrder": {
+      "index": 5,
+      "options": [
+        "Kayu A",
+        "Kayu B",
+        "Kayu C"
+      ],
+      "stem": "Kayu A tujuh kiub, B empat kiub, C enam kiub. Mana paling panjang? Sentuh satu jawapan."
+    }
+  },
+  "kenali-jisim": {
+    "clips": {
+      "closing": {
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c1d0228e45e501c19dc64dacf9673e5d_speech_646a58da.audio",
+        "duration": 16.8,
+        "wavSha256": "bbcac27ee411f5a22e7034a060810b0f63da960e2f9eb4acfcbc46bfcce596bf",
+        "voice": "Leda",
+        "text": "Adam masukkan mangga ke dalam bakul. “Mengapa bukan betik?” tanya Aina. Suku tunjuk penimbang. “Piring betik turun. Piring mangga naik. Jadi, mangga lebih ringan.”",
+        "model": "gemini_3_8_flash_tts",
+        "source": "exact-text-2026-12-16"
+      },
+      "cuba-0-0-pilihan-0": {
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7cd578c7adb9482f2a6f03a08489c41c_speech_223dfda4.audio",
+        "duration": 1.16,
+        "wavSha256": "7d9211f7cc2da8db01bb0315a2c55ee8dee193bd308b455452d47e3162a788a2",
+        "voice": "Leda",
+        "text": "Betik.",
+        "model": "gemini_3_8_flash_tts",
+        "source": "baku-e-pepet",
+        "speechInput": "Bətik."
+      },
+      "cuba-0-1-pilihan-0": {
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7cd578c7adb9482f2a6f03a08489c41c_speech_223dfda4.audio",
+        "duration": 1.16,
+        "wavSha256": "7d9211f7cc2da8db01bb0315a2c55ee8dee193bd308b455452d47e3162a788a2",
+        "voice": "Leda",
+        "text": "Betik.",
+        "model": "gemini_3_8_flash_tts",
+        "source": "baku-e-pepet",
+        "speechInput": "Bətik."
+      },
+      "cuba-0-2-pilihan-1": {
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7cd578c7adb9482f2a6f03a08489c41c_speech_223dfda4.audio",
+        "duration": 1.16,
+        "wavSha256": "7d9211f7cc2da8db01bb0315a2c55ee8dee193bd308b455452d47e3162a788a2",
+        "voice": "Leda",
+        "text": "Betik.",
+        "model": "gemini_3_8_flash_tts",
+        "source": "baku-e-pepet",
+        "speechInput": "Bətik."
+      },
+      "soalan-2-pilihan-1": {
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7cd578c7adb9482f2a6f03a08489c41c_speech_223dfda4.audio",
+        "duration": 1.16,
+        "wavSha256": "7d9211f7cc2da8db01bb0315a2c55ee8dee193bd308b455452d47e3162a788a2",
+        "voice": "Leda",
+        "text": "Betik.",
+        "model": "gemini_3_8_flash_tts",
+        "source": "baku-e-pepet",
+        "speechInput": "Bətik."
+      }
+    },
+    "takes": {}
+  },
+  "ukur-jisim": {
+    "clips": {
+      "opening": {
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/13afcb863cba3b99e28bd5e874f9c7ef_speech_339da515.audio",
+        "duration": 33.4,
+        "wavSha256": "ac1780f64b4f9392350050928594eed67ed6f3b57e9f092afd180a9027b21a00",
+        "voice": "Leda",
+        "text": "Hai, apa khabar? Dah sedia untuk mulakan pengembaraan hari ini? Bunyi air sungai kedengaran dari denai. Di atas tikar, ada dua kantung. Hanya satu akan ikut mereka. “Jom sambung berjalan!” kata Aina. Adam memandang dua kantung. “Kita nak bawa yang lebih ringan. Yang mana satu?” Suku menunjuk penimbang. “Jangan teka dulu. Kiub ini boleh bantu kita cari jawapannya.” Timbang kedua-dua kantung dengan kiub yang sama jisim. Cari kantung yang lebih ringan.",
+        "model": "gemini_3_8_flash_tts",
+        "source": "exact-text-2026-12-16"
+      },
+      "teroka-0": {
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/58884a6476124186e018e6d27758e9ba_speech_567e99f6.audio",
+        "duration": 9.8,
+        "wavSha256": "a09d177cf5418a941f9a137a526a8e0e648246e2081f9f2ec65587fb904f8cb5",
+        "voice": "Leda",
+        "text": "Mula dengan dua piring kosong yang sama tinggi. Letak kantung merah di piring kiri. Piring kantung turun kerana kantung lebih berat daripada piring kosong.",
+        "model": "gemini_3_8_flash_tts",
+        "source": "exact-text-2026-12-16"
+      },
+      "teroka-1": {
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2741ef5949843ddb93634e3ce7b0d547_speech_ec96e0f9.audio",
+        "duration": 13.52,
+        "wavSha256": "667dfbe167ee47e3595c55ce70098111d97c3b29bfb9db7333de1c7270a4480c",
+        "voice": "Leda",
+        "text": "Berapa kiub sama berat dengan kantung merah? Tambah kiub yang sama jisim, satu demi satu, pada piring kanan. Apabila kedua-dua piring sama tinggi, berhenti dan kira kiub.",
+        "model": "gemini_3_8_flash_tts",
+        "source": "exact-text-2026-12-16"
+      },
+      "teroka-2": {
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c695b922518130817b8b3bcaee0fc191_speech_7589e7d3.audio",
+        "duration": 15.0,
+        "wavSha256": "0fa1f746e4e2e1b79e3e3b3c27b972bfa25f46eb5cfaf4aef86cda8a27240ce0",
+        "voice": "Leda",
+        "text": "Kantung merah seimbang dengan lima kiub. Kantung hijau seimbang dengan tiga kiub. Kita boleh catat dan banding bilangan kiub kerana setiap kiub sama jisim. Tiga kurang daripada lima, jadi kantung hijau lebih ringan.",
+        "model": "gemini_3_8_flash_tts",
+        "source": "exact-text-2026-12-16"
+      },
+      "cuba-0-0": {
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/da59235b25bcc2c8c52ba5d00ad296fd_speech_4650d1af.audio",
+        "duration": 9.32,
+        "wavSha256": "1395336e92fa06f2af7619266ccf18ac3d6bc52cc6b0b02c958b878de4f7d324",
+        "voice": "Leda",
+        "text": "Berapa kiub sama berat dengan kantung merah? Tambah satu kiub pada piring kanan setiap kali. Berhenti apabila kedua-dua piring sama tinggi.",
+        "model": "gemini_3_8_flash_tts",
+        "source": "exact-text-2026-12-16"
+      },
+      "cuba-0-5": {
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2d0437f6109be2e0b0d078d676b57b3a_speech_72821882.audio",
+        "duration": 6.0,
+        "wavSha256": "22d8455ccdf983c4864b5f3564e00a256a122b59c89235de76cf7dfbcb7f3805",
+        "voice": "Leda",
+        "text": "Lihat kedua-dua piring. Adakah piring kantung dan piring kiub sudah sama tinggi?",
+        "model": "gemini_3_8_flash_tts",
+        "source": "exact-text-2026-12-16"
+      },
+      "closing": {
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0dd957b660bb1cf671054c623eebea20_speech_8c4f5afb.audio",
+        "duration": 22.4,
+        "wavSha256": "d8907174a87e756c3e4f7f17fdccf77245fbb20d4a89f600eebc7bb40feeb636",
+        "voice": "Leda",
+        "text": "Adam meletakkan kantung hijau di dalam dulang. Kantung merah ditinggalkan di atas tikar. “Kantung hijau ikut kita!” seru Aina. Suku tersenyum. “Hijau seimbang dengan tiga kiub, merah dengan lima. Semua kiub sama berat, jadi hijau lebih ringan.” Adam mengangkat kantung hijau. “Jom! Denai menunggu kita.”",
+        "model": "gemini_3_8_flash_tts",
+        "source": "exact-text-2026-12-16"
+      }
+    },
+    "takes": {
+      "cuba-1-2": {
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/afd8c13cbe5ad2cc54d6daff043cb915_speech_3d775667.audio",
+        "duration": 2.88,
+        "wavSha256": "3867db2dea3707e7ff1638ff6cff250cf99dd56ba79f00d067d43ae6df18201d",
+        "voice": "Leda",
+        "model": "gemini_3_8_flash_tts",
+        "segments": [
+          "Paket A.",
+          "Paket B."
+        ],
+        "speechInput": "Paket, ei.\n\nPaket, bi.",
+        "windows": [
+          [
+            0.24,
+            1.04
+          ],
+          [
+            1.9,
+            2.56
+          ]
+        ],
+        "timing": "acoustic-boundaries-for-draft-review",
+        "withExistingIntro": true,
+        "introText": "Pilih paket yang lebih ringan."
+      },
+      "soalan-2": {
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f961781b667b80328cfd7cd645ffdc0e_speech_fa65bfa4.audio",
+        "duration": 4.96,
+        "wavSha256": "1d487262541cad8bf55e482a84c57b1d532c2947d08f60cbdef6c3f287ba7be8",
+        "voice": "Leda",
+        "model": "gemini_3_8_flash_tts",
+        "segments": [
+          "Gambar A.",
+          "Gambar B.",
+          "Gambar C."
+        ],
+        "speechInput": "Gambar A.\n\nGambar B.\n\nGambar C.",
+        "windows": [
+          [
+            0.22,
+            1.04
+          ],
+          [
+            2.18,
+            2.94
+          ],
+          [
+            3.88,
+            4.6
+          ]
+        ],
+        "timing": "acoustic-boundaries-for-draft-review",
+        "withExistingIntro": true,
+        "introText": "Bilakah kamu berhenti menambah kiub? Sentuh satu jawapan."
+      }
+    }
+  }
+}

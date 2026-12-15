@@ -1,3 +1,4 @@
+import {applyBab6StudioAudioCorrections} from "@/data/kssr/applyBab6StudioAudioCorrections.mjs";
 import {prepareMassPreview,prepareMassQuestions,equalMassState} from "@/lib/sukatanMassPreview.mjs";
 import { independentMeasureMove } from "@/lib/sukatanIndependentMeasure.mjs";
 import React,{useState} from "react";
@@ -28,7 +29,12 @@ function DraftDiagram({media,spec,...attrs}){
 export default function StudioDraftJourney({lesson,onExit,onPreviewComplete,live=false,rewardActions,onMap}){
  const parts=Object.fromEntries(lesson.blocks.map(b=>[b.block_type,b.content]));
  const rawMedia=parts.STORY_HOOK.suku_journey;
- const media=React.useMemo(()=>prepareMassPreview(rawMedia,live),[rawMedia,live]), all=prepareMassQuestions(media,parts.KNOWLEDGE_CHECK.questions);
+ const sourceQuestions=parts.KNOWLEDGE_CHECK.questions;
+ const corrected=React.useMemo(()=>{
+  const prepared=prepareMassPreview(rawMedia,live);
+  return applyBab6StudioAudioCorrections(prepared,prepareMassQuestions(prepared,sourceQuestions),{live});
+ },[rawMedia,sourceQuestions,live]);
+ const media=corrected.media,all=corrected.questions;
  const [voice,setVoice]=useState(true),[phase,setPhase]=useState(0),[furthest,setFurthest]=useState(0);
  const [example,setExample]=useState(0),[taskIndex,setTask]=useState(0),[step,setStep]=useState(0),[taskWrong,setTaskWrong]=useState(false);
  const [ribbonAligned,setRibbonAligned]=useState(false);
@@ -179,19 +185,19 @@ export default function StudioDraftJourney({lesson,onExit,onPreviewComplete,live
    <span className="block">{row.label}</span><span className="block text-base">{row.amount} {closingMeasures.unit}</span>
   </div>)}
  </div>}
- <p>{closing.text}</p>{!live&&(media.massPreview||closing.audioRevision==="prasemakan-sebab-penutup"&&!media.clips?.closing)&&<small className="block text-slate-600">Audio Leda cerita penutup belum lengkap.</small>}<MissionEndReward reward={live?settlement.core:previewMissionAward(media.kind)} preview={!live} onMap={live?onMap:undefined} hasClip={Boolean(media.clips?.closing)} voiceEnabled={voice} voiceStatus={narrated?"ended":"loading"} sound={false} onBonus={()=>setPage("bonus-intro")}/>
+ <p>{closing.text}</p>{!live&&!media.clips?.closing&&(media.massPreview||closing.audioRevision==="prasemakan-sebab-penutup")&&<small className="block text-slate-600">Audio Leda cerita penutup belum lengkap.</small>}<MissionEndReward reward={live?settlement.core:previewMissionAward(media.kind)} preview={!live} onMap={live?onMap:undefined} hasClip={Boolean(media.clips?.closing)} voiceEnabled={voice} voiceStatus={narrated?"ended":"loading"} sound={false} onBonus={()=>setPage("bonus-intro")}/>
  <div className="flex flex-wrap justify-center gap-2">{action("Cuba Bonus",()=>setPage("bonus-intro"))}{live&&onMap?<button type="button" className={WANG_BUTTON} onClick={onMap}>Kembali ke Peta</button>:onExit&&<button type="button" className={WANG_BUTTON} onClick={onExit}>Kembali ke Studio</button>}</div></>:
  phase===0?<><div className="flex items-center gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-left" data-suku-greeting>
  <img src={portrait} width="56" height="56" alt="" className="size-12 shrink-0 rounded-full object-cover sm:size-14"/><div><p className="text-sm font-bold">Suku Penyu</p><p className="font-semibold">{opening.greeting}</p></div></div>
  <h3 className={title}>Misi: {opening.title}</h3>{hero}
- <p>{opening.text}</p><p className="font-semibold">{opening.task}</p>{media.massPreview&&<small className="block text-slate-600">Audio Leda cerita pembukaan belum lengkap.</small>}{action("Mulakan Pengembaraan",()=>go(1))}</>:
+ <p>{opening.text}</p><p className="font-semibold">{opening.task}</p>{media.massPreview&&!media.clips?.opening&&<small className="block text-slate-600">Audio Leda cerita pembukaan belum lengkap.</small>}{action("Mulakan Pengembaraan",()=>go(1))}</>:
  phase===1?<><p className="text-sm font-bold">Teroka · {example+1} / {media.explore.length}</p><h3 className={title}>{media.explore[example].title}</h3>
  {ribbonStage?<RibbonTeachingDiagram spec={media.explore[example].visual} aligned={ribbonAligned}/>:diagram(media.explore[example].visual,{key:example+":"+replay,demoMoved,demoUnits,demoWeigh,demoWeight,showEmptyBaseline:fruitIllustration})}
  <p>{fruitIllustration&&fruitPlaced?"Betik di piring kiri. Mangga di piring kanan. Lihat piring mana yang turun.":media.explore[example].say}</p>
  {massSetup&&(!massObject?action("Letak kantung merah",()=>setMassObject(true)):<p role="status" className="font-bold">Piring kantung turun. Piring kiub masih kosong.</p>)}
  {massBalance&&<div className="space-y-2">{massDemoState.balanced?<p role="status" className="font-bold">Berhenti. Piring sama tinggi. Kantung merah sama berat dengan {massDemoState.count} kiub.</p>:<>{massDemoState.count>0&&<p role="status">{massDemoState.count} kiub. Piring kantung masih lebih rendah.</p>}{action("Tambah satu kiub",()=>setMassCubes(n=>Math.min(massTotal,n+1)))}</>}<button type="button" className={WANG_BUTTON} onClick={()=>setMassCubes(0)}>Ulang timbangan</button></div>}
  {media.massPreview&&example===2&&<SameSizeWeightEvidence/>}
- {media.massPreview&&example<3&&<small className="block text-slate-600">Audio Leda bagi penerangan baharu belum lengkap.</small>}
+ {media.massPreview&&example<3&&!media.clips?.[cue]&&<small className="block text-slate-600">Audio Leda bagi penerangan baharu belum lengkap.</small>}
  {fruitIllustration&&<>{fruitPlaced?<button type="button" className={WANG_BUTTON} onClick={()=>{setFruitPlaced(false);setReplay(r=>r+1);}}>Lihat penimbang kosong</button>:action("Letak kedua-dua buah",()=>setFruitPlaced(true))}</>}
  {ribbonStage==="align"&&(ribbonAligned?<p role="status">Kedua-dua hujung kiri kini pada garisan mula yang sama.</p>:action("Rapatkan reben",()=>setRibbonAligned(true)))}
  {ribbonStage==="compare"&&<p className="font-bold text-emerald-900">Mula sama. Banding hujung.</p>}
@@ -201,7 +207,7 @@ export default function StudioDraftJourney({lesson,onExit,onPreviewComplete,live
  phase===2?<><h3 className={title}>Cuba · {taskIndex+1} / {media.practice.length}</h3>
  <p className="font-bold">{taskDone?task.feedback:stepSpec.say}</p>
  {media.massPreview&&taskIndex===0&&step>0&&!taskDone&&<p>Tambah kiub pada piring kanan hingga kedua-dua piring sama tinggi. Kemudian, kira kiub.</p>}
- {media.massPreview&&!taskDone&&((taskIndex===1&&step===2)||(taskIndex===0&&(step===0||step===task.steps.length-1)))&&<small className="block text-slate-600">{taskIndex===1?"Audio Leda pilihan A dan B perlu disemak.":"Audio Leda bagi arahan baharu belum lengkap."}</small>}
+ {media.massPreview&&!taskDone&&((taskIndex===1&&step===2&&!media.choiceTakes?.["cuba-1-2"])||(taskIndex===0&&(step===0||step===task.steps.length-1)&&!media.clips?.[cue]))&&<small className="block text-slate-600">{taskIndex===1?"Audio Leda pilihan A dan B perlu disemak.":"Audio Leda bagi arahan baharu belum lengkap."}</small>}
  {diagram(task.visual,{phase:step,task,done:taskDone,onPick:taskDone?undefined:doTask,options:taskDone?[]:stepSpec.options,measureCounts})}
  {!taskDone&&(taskPlan||taskTake?<SpokenChoiceButtons key={"task-"+taskIndex+"-"+step+(emptyJugRetry?":"+replay:"")} plan={taskPlan} continuousTake={taskTake} choices={stepSpec.options} label="Pilihan tindakan" active={!taskWrong||emptyJugRetry} locked={false} selected={null} onChoose={i=>doTask(stepSpec.options[i])} onRestart={repeatedMeasure?()=>setTaskWrong(false):undefined} retainAudioOnAction={repeatedMeasure} rate={.88} onCue={visualStatus}/>:
  <div role="group" aria-label="Pilihan tindakan" className="grid gap-2 sm:grid-cols-2" data-suku-actions={goodCue}>
@@ -222,7 +228,7 @@ export default function StudioDraftJourney({lesson,onExit,onPreviewComplete,live
  <>{diagram(flash.visual,{hideFocus:!revealed})}<p className="font-bold">{flash.front}</p>{revealed?<p role="status">{flash.back}</p>:action("Sentuh kad untuk semak",()=>reveal(true))}</>}
  {revealed&&action(memory===media.cards.length-1?"Pergi ke Pengukuhan":"Kad seterusnya",()=>{if(memory===media.cards.length-1){go(4);return;}setMemory(x=>x+1);reveal(false);})}</>:
  <><h3 className={title}>{page==="bonus"?"Bonus":"Pengukuhan"} · Soalan {index+1} / 5</h3>
- <p className="font-bold">{q.stem}</p>{media.massPreview&&qIndex===2&&<small className="block text-slate-600">Audio Leda pilihan Gambar A, B dan C perlu disemak.</small>}{diagram(q.visual,{hideFocus:true,hideRecordedCount})}
+ <p className="font-bold">{q.stem}</p>{media.massPreview&&qIndex===2&&!media.choiceTakes?.["soalan-2"]&&<small className="block text-slate-600">Audio Leda pilihan Gambar A, B dan C perlu disemak.</small>}{diagram(q.visual,{hideFocus:true,hideRecordedCount})}
  <SpokenChoiceButtons key={qIndex+":"+replay} plan={quizPlan} continuousTake={quizTake} choices={q.options} label="Pilihan jawapan" selected={answer} locked={right||saving} active={answer===null&&!saving} onChoose={chooseAnswer} onRestart={resetQuestion} groupCue={goodCue} rate={.88} onCue={visualStatus}/>
  {answer!==null&&<p role="status">{(right?"Betul! "+feedback:"Cuba lagi. "+(q.retry||"Lihat rajah."))}</p>}
  {serverError&&<p role="alert">{serverError}</p>}{saving?<button type="button" disabled className={WANG_PRIMARY}>Sedang menyemak…</button>:right&&action(index<4?"Soalan seterusnya":page==="bonus"?"Selesai Bonus":"Selesai",nextQuestion)}</>}
