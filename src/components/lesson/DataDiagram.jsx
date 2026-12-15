@@ -86,7 +86,7 @@ const storyFruit=[
 const storyGroups=Object.fromEntries(baskets.map(({label,category})=>
  [label,storyFruit.filter(([,fruitCategory])=>fruitCategory===category).length]));
 function StoryFruit({fruit,category,x,y}) {
- return <g data-story-fruit={fruit} data-story-category={category} transform={`translate(${x} ${y}) scale(0.72)`}>
+ return <g data-story-fruit={fruit} data-story-category={category} transform={`translate(${x} ${y}) scale(0.66)`}>
  {category==="mangga"?<><path d="M-9 3C-12-5-4-11 4-9S12 1 6 7s-13 5-15-4Z" fill="#ffac2a" stroke="#9d420d"/><path d="M1-9Q6-15 11-12Q8-8 1-9Z" fill="#247349"/></>:<path d="M-10-3Q-3 5 7-3L9-8 12-6Q13 4 4 8Q-6 11-11 1Z" fill="#ffe15c" stroke="#906219" strokeWidth="1.4"/>}
  </g>;
 }
