@@ -192,7 +192,7 @@ export default function ReviewedStudioJourney({lesson,onFinish,rewardActions,onM
     <button type="button" className={WANG_BUTTON} onClick={()=>setLook(i=>i-1)}>Sebelumnya</button>
     {look<3?<button type="button" className={WANG_PRIMARY} data-suku-next={cue} onClick={()=>{setSeen(a=>[...new Set([...a,look])]);setLook(i=>i+1)}}>Waktu seterusnya</button>:
     <button type="button" className={WANG_PRIMARY} disabled={seen.length<3} data-suku-next={seen.length>=3?cue:undefined} onClick={go}>Pergi ke Cuba</button>}</div></>:
-   phase===2?<><h3 className={title}>Cuba: Tombol waktu</h3><KenaliWaktuDial value={dial} clips={media.clips} onChoose={index=>setDial(current=>selectTimeDial(current,index))} onAdvance={go}/></>:
+   phase===2?<><h3 className={title}>Cuba: Tombol waktu</h3><KenaliWaktuDial value={dial} preview={preview===true} clips={media.clips} onChoose={index=>setDial(current=>selectTimeDial(current,index))} onAdvance={go}/></>:
    phase===3&&oralOpen?<><h3 className={title}>Ceritakan gambar</h3>
     <img src={oral.image} width="1100" height="500" alt={KW_ORAL_ALT} data-story-panel className="mx-auto w-full rounded-xl"/>
     <p className="font-semibold">{oral.prompt}</p>

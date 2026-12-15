@@ -1,3 +1,4 @@
+import draftFeedback from "../data/kssr/kenaliWaktuDialDraftFeedback.json" with {type:"json"};
 import {KW_AUDIT_CLIPS,KW_SHORT_CUBA} from "./kenaliWaktuAudit.mjs";
 export const TIME_PERIODS=[
  {id:"pagi",frontCue:"Suku baru bangun tidur dan meregangkan tangan di atas katil.",title:"Pagi",hour:7,minute:0,cue:"Suku baru bangun tidur. Cahaya pagi masuk melalui tingkap rumahnya di tepi pantai."},
@@ -17,6 +18,13 @@ export const INITIAL_TIME_DIAL={chosen:null,ordered:0,pick:0};
 export function selectTimeDial(state,index){
  if(!Number.isInteger(index)||index<0||index>=TIME_PERIODS.length)return state;
  return {chosen:index,ordered:state.ordered+(index===state.ordered?1:0),pick:state.pick+1};
+}
+const ORDER_WORDS=["","Satu","Dua","Tiga"];
+export function kenaliWaktuDialDraftFeedback(state,{preview=false,periodAudioDone,records=draftFeedback}={}){
+ if(!preview||state?.chosen==null||!Number.isSafeInteger(state.pick)||periodAudioDone!==state.pick||!Number.isInteger(state.ordered)||state.ordered<1||state.ordered>TIME_PERIODS.length)return null;
+ const r=records[state.ordered], expected=state.ordered===TIME_PERIODS.length?"Syabas! Kamu sudah susun keempat-empat waktu.":ORDER_WORDS[state.ordered]+" daripada empat waktu. Sentuh "+TIME_PERIODS[state.ordered].title+".";
+ if(r?.input!==expected||r.voice!=="Leda"||r.model!=="gemini_3_8_flash_tts"||!/^https:\/\/media\.base44\.com\/files\/public\/6a3f271e41dc4ee0d0d5abdf\/[a-zA-Z0-9._-]+\.(audio|wav)$/.test(r.url)||!/^[a-f0-9]{64}$/.test(r.wavSha256))return null;
+ return {slot:"dial-draf-maklum-balas-"+state.ordered,url:r.url,text:expected};
 }
 export function panelIndexForImage(src){
  return TIME_PERIODS.findIndex(({id})=>src==="/kenali-waktu/"+id+".svg");

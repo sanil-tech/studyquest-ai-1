@@ -1,9 +1,9 @@
-import React,{useContext} from "react";
+import React,{useContext,useState} from "react";
 import {Check, MoonStar, Sun, Sunrise, Sunset} from "lucide-react";
 import {WangVoice,WangNarration} from "@/components/wang/WangNarration";
 import useKenaliWaktuCue from "@/components/lesson/useKenaliWaktuCue";
 import {WANG_PRIMARY} from "@/components/wang/wangButtons.mjs";
-import {TIME_DIAL_CLIPS,TIME_DIAL_INTRO,TIME_PERIODS,clockHandAngles} from "@/lib/kenaliWaktuDial.mjs";
+import {TIME_DIAL_CLIPS,TIME_DIAL_INTRO,TIME_PERIODS,clockHandAngles,kenaliWaktuDialDraftFeedback} from "@/lib/kenaliWaktuDial.mjs";
 
 const icons=[Sunrise,Sun,Sunset,MoonStar];
 const tones=["text-orange-800","text-amber-800","text-rose-800","text-indigo-800"];
@@ -36,17 +36,22 @@ function ClockFace({period,caption}){
  </svg>;
 }
 
-export default function KenaliWaktuDial({value,onChoose,onAdvance,clips={}}){
+export default function KenaliWaktuDial({value,onChoose,onAdvance,clips={},preview=false}){
  const {chosen,ordered,pick}=value;
  const active=TIME_PERIODS[chosen??0], complete=ordered===count;
  const next=TIME_PERIODS[ordered];
  const {enabled}=useContext(WangVoice);
- const slot=chosen===null?"cuba":"dial-"+active.id;
+ const [periodAudioDone,setPeriodAudioDone]=useState(null);
+ const periodSlot=chosen===null?"cuba":"dial-"+active.id;
+ const feedback=kenaliWaktuDialDraftFeedback(value,{preview,periodAudioDone});
+ const slot=feedback?.slot??periodSlot;
  const key=slot+":"+pick;
  const {cue,onStatus}=useKenaliWaktuCue(key,enabled);
  const clockLabel="Pukul "+(active.hour%12||12)+" "+active.title.toLowerCase();
  return <div className="space-y-3">
-  <WangNarration key={key} slot={slot} clipUrl={clips[slot]||TIME_DIAL_CLIPS[chosen===null?"intro":active.id]} onStatus={onStatus}/>
+  <WangNarration key={key} slot={slot} clipUrl={feedback?.url??(clips[periodSlot]||TIME_DIAL_CLIPS[chosen===null?"intro":active.id])} onStatus={status=>{
+   onStatus(status);if(preview&&!feedback&&status==="ended"&&chosen!==null)setPeriodAudioDone(pick);
+  }}/>
   <p>{TIME_DIAL_INTRO}</p>
   <KenaliWaktuScene index={chosen??0}/>
   <p className="text-lg font-black text-emerald-950" data-time-dial-value>{chosen===null?"Jadual Suku":active.title}</p>

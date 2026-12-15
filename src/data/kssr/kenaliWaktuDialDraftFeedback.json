@@ -1,0 +1,50 @@
+{
+  "1": {
+    "input": "Satu daripada empat waktu. Sentuh Tengah hari.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8ca24653e6630693560183d08dad4004_speech_c73e5209.audio",
+    "media_type": "audio/wav",
+    "usage": {
+      "credits": 0.17049999999999998
+    },
+    "duration": 3.76,
+    "wavSha256": "e81c25226d811b7fd42e59966fa87b3c327e995f57a612b138e31bfe24230386",
+    "model": "gemini_3_8_flash_tts",
+    "voice": "Leda"
+  },
+  "2": {
+    "input": "Dua daripada empat waktu. Sentuh Petang.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b87b18c3a15e87a38c90f8168e82d6dd_speech_a12e2e4b.audio",
+    "media_type": "audio/wav",
+    "usage": {
+      "credits": 0.17209999999999998
+    },
+    "duration": 3.8,
+    "wavSha256": "5c193a571505df3142433a1996c8e94f51a36e0e0dea6d4aa78bc27d8a49ebe4",
+    "model": "gemini_3_8_flash_tts",
+    "voice": "Leda"
+  },
+  "3": {
+    "input": "Tiga daripada empat waktu. Sentuh Malam.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/941e09bd2b513a1e3c6150726aa8f8c8_speech_60aa5b39.audio",
+    "media_type": "audio/wav",
+    "usage": {
+      "credits": 0.20990000000000003
+    },
+    "duration": 4.64,
+    "wavSha256": "9eb9eaa38b11a12167336382b2f910db6ed44939198a30215a4bc240bd26e3fc",
+    "model": "gemini_3_8_flash_tts",
+    "voice": "Leda"
+  },
+  "4": {
+    "input": "Syabas! Kamu sudah susun keempat-empat waktu.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d1fc79be07d0b32a8e2f6fd8d529908c_speech_ba34bcbc.audio",
+    "media_type": "audio/wav",
+    "usage": {
+      "credits": 0.1903
+    },
+    "duration": 4.2,
+    "wavSha256": "a960fbd8dc159f8c13083262518a3b94a7b362c6c23558193697075220e5cbf5",
+    "model": "gemini_3_8_flash_tts",
+    "voice": "Leda"
+  }
+}
