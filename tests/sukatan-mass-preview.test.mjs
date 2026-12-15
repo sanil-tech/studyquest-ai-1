@@ -68,6 +68,10 @@ test("kiub bertambah satu demi satu; lima dan hanya lima mengimbangkan kantung m
   assert.equal(svg.includes("data-balance-line"),i===5);
   assert.match(svg,i===5?/Kedua-dua piring sama tinggi/:/Piring kantung lebih rendah/);
  }
+ const three=render(v.visual,{task:v,phase:3});
+ const positions=[...three.matchAll(/transform="translate\(([0-9.]+) 85\) scale\(1\)" data-weight-unit=""/g)].map(m=>Number(m[1]));
+ assert.deepEqual(positions,[229.5,246.5,263.5],"tiga kiub berada dalam piring kanan dan tidak bertindih");
+ assert.doesNotMatch(three,/class="sq-sukatan-unit"[^>]*data-weight-unit|data-weight-unit=""[^>]*class="sq-sukatan-unit"/);
  assert.equal(equalMassState(6,5).count,5);
  const empty=render(file.teroka[0].visual,{demoWeight:{object:false,count:0}});
  assert.match(empty,/Dua piring kosong sama tinggi/);assert.doesNotMatch(empty,/data-jisim-prop="pouch"/);

@@ -68,7 +68,7 @@ function WeightUnits({count,unit="kiub",x=0,y=0,pitch=17,size=1,material="aqua"}
  const marble=unit==="guli";
  const color=material==="wood"?["#F6E0AC","#D6AC68","#A4743D","#5D462D"]:material==="metal"?["#D3E3EA","#859DAE","#506678","#324959"]:["#C3F0ED","#71C0C7","#408995","#275A64"];
  return <g data-weight-count={count} aria-hidden="true">{Array.from({length:count},(_,i)=>{
-  const a=x+i*pitch; return <g key={i} transform={`translate(${a} ${y}) scale(${size})`} className="sq-sukatan-unit">
+  const a=x+i*pitch; return <g key={i} transform={`translate(${a} ${y}) scale(${size})`} data-weight-unit="">
    <ellipse cx="8" cy="17" rx="7" ry="2.05" fill="#254D51" opacity=".15"/>
    {marble?<><circle cx="8" cy="9" r="7" fill={color[1]} stroke={color[3]} strokeWidth=".9"/><path d="M3 11Q7 16 12 9" stroke={color[2]} strokeWidth="2" fill="none" strokeLinecap="round"/><ellipse cx="6" cy="6" rx="2.5" ry="1.6" fill={color[0]}/></>:
    <g stroke={color[3]} strokeLinejoin="round" strokeWidth=".75"><path d="M1 6 5 2H16L12 6Z" fill={color[0]}/><path d="M1 6H12V16H1Z" fill={color[1]}/><path d="M12 6 16 2V12L12 16Z" fill={color[2]}/><path d="M2 7H11" stroke={color[0]} strokeWidth=".95"/></g>}
@@ -283,7 +283,7 @@ function Pan({spec,phase=-1,task,done,onPick,options=[],spokenChoice,cueInProgre
      {present&&!(i===1&&choiceCubes)&&<g className={practice||demoWeigh!=null?"sq-sukatan-unit":undefined}>{massProp(x,88,label)}</g>}
      {whole&&<rect className="sq-sukatan-hit-area" x={x-42} y="68" width="84" height="48" rx="9"/>}
     </g>
-    {(unitsMode||choiceCubes>0)&&i===1&&(weighing?<WeightUnits count={floorCount} unit={spec.unit} x={x-(floorCount*pitch)/2} y={83} size={Math.min(1,pitch/17)} pitch={pitch}/>:units(count||0,spec.unit,8,.53,x-54,86))}
+    {(unitsMode||choiceCubes>0)&&i===1&&(weighing?<WeightUnits count={floorCount} unit={spec.unit} x={x-(floorCount*pitch)/2} y={85} size={Math.min(1,pitch/17)} pitch={pitch}/>:units(count||0,spec.unit,8,.53,x-54,86))}
    </g>
    <text x={x} y="153" {...textProps}>{(showEmptyBaseline&&!present||teachingWeight&&!placed)?"Piring "+(i===0?"kiri":"kanan"):label}</text>
   </g>;
