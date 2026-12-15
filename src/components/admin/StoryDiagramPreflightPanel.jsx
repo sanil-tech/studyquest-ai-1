@@ -4,7 +4,7 @@ import {profileForDiagrams} from "@/lib/storyDiagramProfiles.mjs";
 import receipts from "@/data/kssr/storyDiagramRenderEvidence.json";
 import builds from "@/data/kssr/storyDiagramBuildEvidence.json";
 import audioManifest from "@/data/kssr/storyDiagramAudioEvidence.json";
-const raw=import.meta.glob(["/src/data/kssr/*.mjs","/src/lib/*.mjs","/src/components/lesson/*.{jsx,mjs,css}","/src/index.css","/tailwind.config.js","/vite.config.js"],{query:"?raw",import:"default"});
+const raw=import.meta.glob(["/src/data/kssr/draftStudioAdapter.mjs", "/src/lib/storyDiagramContracts.mjs", "/src/lib/storyDiagramPreflight.mjs", "/src/lib/storyDiagramProfiles.mjs", "/src/components/lesson/StudioDraftJourney.jsx", "/src/components/lesson/SpokenChoiceButtons.jsx", "/src/lib/spokenChoicePlan.mjs", "/src/index.css", "/src/components/lesson/KenaliWaktuDial.jsx", "/src/components/lesson/KenaliWaktuAssessmentVisual.jsx", "/src/components/lesson/Bentuk{Diagram,StoryHero}.jsx", "/src/components/lesson/Data{Diagram,StoryHero}.jsx", "/src/components/lesson/Sukatan{Diagram,StoryHero,BodyVisual}.jsx", "/src/components/lesson/Jisim3DProps.jsx", "/src/components/lesson/jisim3DAtlas.mjs", "/src/components/lesson/sukatanVisualCue.css", "/src/components/lesson/sukatanBodyArt.mjs", "/src/components/lesson/sukatanStoryDraftArt.mjs", "/src/data/kssr/bab6StoryPreflight.mjs", "/src/lib/sukatanMassPreview.mjs", "/src/lib/sukatanIndependentMeasure.mjs", "/tailwind.config.js", "/vite.config.js"],{query:"?raw",import:"default"});
 export default function StoryDiagramPreflightPanel({check,mission}){
  const [sig,setSig]=useState(null);
  useEffect(()=>{

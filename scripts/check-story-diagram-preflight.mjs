@@ -6,11 +6,30 @@ import {pathToFileURL} from "node:url";
 import {buildStudioDraftSpec} from "../src/data/kssr/draftStudioAdapter.mjs";
 import {prepareMassPreview,prepareMassQuestions} from "../src/lib/sukatanMassPreview.mjs";
 import {validateStoryDiagramPreflight,decideStoryDiagramReview,verifyExistingAudio,preflightVersion,isSHA256,stablePreflightJSON} from "../src/lib/storyDiagramPreflight.mjs";
+import {diagramProblem} from "../src/lib/storyDiagramContracts.mjs";
 import {preflightProfiles} from "../src/lib/storyDiagramProfiles.mjs";
 const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
 const json=p=>JSON.parse(read(p));
 const shelf="src/data/kssr/";
 const digest=data=>createHash("sha256").update(data).digest("hex");
+export function inspectStudioDiagrams(chapter,mission){
+ const drafts=json(shelf+"draf-studio-bab"+chapter+".json");
+ const shapePath=shelf+"draf-visual-bab7.json";
+ const shape=chapter===7&&existsSync(new URL("../"+shapePath,import.meta.url))?json(shapePath):null;
+ return drafts.filter(d=>!mission||d.id===mission).map(d=>{
+  const problems=[];let checked=0;
+  for(const stage of ["teroka","cuba","ingat","core","bonus"]){
+   for(const [i,item] of d[stage].entries()){
+    const visual=shape?.[d.id]?.[stage]?.[i]??item.visual;
+    if(!visual)continue;
+    checked++;
+    const problem=diagramProblem(visual);
+    if(problem)problems.push({card:stage+"-"+(i+1),problem});
+   }
+  }
+  return {mission:d.id,checked,problems,scope:"data sahaja; tiada penerimaan atau pengesahan pelayar"};
+ });
+}
 const receipts=json(shelf+"storyDiagramRenderEvidence.json");
 const audioManifest=json(shelf+"storyDiagramAudioEvidence.json");
 export function studioPreflightVersion(check,chapter=6) {
@@ -50,6 +69,11 @@ function checkedEvidence(rootPath,receipt){
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
  const opts=process.argv.slice(2), opt=k=>opts.find(x=>x.startsWith("--"+k+"="))?.slice(k.length+3);
  const chapter=Number(opt("chapter")??6), group=opts.includes("--group"), mission=opt("mission")??(chapter===6?"ukur-jisim":null);
+ if(opts.includes("--diagram-audit")){
+  if(!preflightProfiles[chapter])throw Error("Bab belum disokong.");
+  const inspected=inspectStudioDiagrams(chapter,opt("mission"));console.log(JSON.stringify(inspected,null,2));
+  if(!inspected.length||inspected.some(x=>!x.checked||x.problems.length))process.exitCode=1;
+ }else {
  const purpose=opts.includes("--author")?"author":opts.includes("--full")?"full":"visual";
  const todo=group&&preflightProfiles[chapter]?json(shelf+"draf-studio-bab"+chapter+".json").map(m=>m.id):[mission];
  if(group&&(opt("receipt")||opt("evidence-root")))throw Error("Bukti khusus satu misi memerlukan --mission, bukan --group.");
@@ -67,4 +91,5 @@ if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
  const output=opt("json");if(output)writeFileSync(output,JSON.stringify(group?bundle:bundle[0],null,2)+"\n");
  console.log(JSON.stringify(bundle.map(({chapter,mission,version,authoring,ledger,verifiedAudioSlots,audioPending,result})=>({chapter,mission,version,authoring,cards:ledger?.length,verifiedAudioSlots,audioPending:audioPending?.length,result})),null,2));
  if(bundle.some(x=>purpose==="author"?!x.authoring:!x.result.canReview))process.exitCode=1;
+ }
 }
