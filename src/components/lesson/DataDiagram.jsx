@@ -71,16 +71,49 @@ export default function DataDiagram({spec,task,onPick,selected=[],done=false,tal
  return <div className={panel} data-suku-actions={onPick?groupCue:undefined}>{body}</div>;
 }
 const stories={
- "bab8-kumpul-data":{name:"Pondok Kebun",title:"Buah di pondok",groups:{Mangga:6,Pisang:2},loose:["mangga","pisang","mangga","mangga","pisang","mangga","mangga","mangga"]},
+ "bab8-kumpul-data":{name:"Pondok Kebun",title:"Buah di pondok",fruitStory:true},
  "bab8-piktograf":{name:"Pondok Kebun",title:"Buah kegemaran",groups:{Epal:3,Pisang:2,Mangga:1},pictograph:true},
  "bab8-selesaikan":{name:"Hentian Sekolah",title:"Cara murid ke sekolah",groups:{"Bas sekolah":6,Basikal:2,"Jalan kaki":1}},
 };
+const baskets=[
+ {id:"basket-mangga",category:"mangga",label:"Mangga",x:8},
+ {id:"basket-pisang",category:"pisang",label:"Pisang",x:158},
+];
+const storyFruit=[
+ ["m01","mangga"],["p01","pisang"],["m02","mangga"],["m03","mangga"],
+ ["p02","pisang"],["m04","mangga"],["m05","mangga"],["m06","mangga"],
+];
+const storyGroups=Object.fromEntries(baskets.map(({label,category})=>
+ [label,storyFruit.filter(([,fruitCategory])=>fruitCategory===category).length]));
+function StoryFruit({fruit,category,x,y}) {
+ return <g data-story-fruit={fruit} data-story-category={category} transform={`translate(${x} ${y})`}>
+ {category==="mangga"?<><path d="M-9 3C-12-5-4-11 4-9S12 1 6 7s-13 5-15-4Z" fill="#ffac2a" stroke="#9d420d"/><path d="M1-9Q6-15 11-12Q8-8 1-9Z" fill="#247349"/></>:<path d="M-10-3Q-3 5 7-3L9-8 12-6Q13 4 4 8Q-6 11-11 1Z" fill="#ffe15c" stroke="#906219" strokeWidth="1.4"/>}
+ </g>;
+}
+function FruitStory({ending}) {
+ return <svg data-data-fruit-story width="100%" viewBox="0 0 300 140" role="img"
+   aria-label={ending?"Buah telah diasingkan ke dalam bakul Mangga dan bakul Pisang":"Buah di atas meja; bakul Mangga dan bakul Pisang masih kosong"}>
+  <rect width="300" height="140" rx="12" fill="#fcead0"/>
+  <rect y="29" width="300" height="111" rx="8" fill="#e8ba86"/>
+  {!ending&&<g data-story-loose>{storyFruit.map(([fruit,category],i)=><StoryFruit key={fruit} {...{fruit,category}} x={25+i*36} y={40+(i%2)*13}/>)}</g>}
+  {baskets.map(({id,category,label,x})=><g key={id} data-story-basket={id} transform={`translate(${x} 69)`}>
+   <path d="M0 0H134L124 62H10Z" stroke="#733e18" strokeWidth="2" fill="#f1cf9c"/>
+   <path d="M3 15H131M8 48H126" stroke="#ba804b" strokeWidth="1"/>
+   {ending&&storyFruit.filter(([,c])=>c===category).map(([fruit],i)=>
+    <StoryFruit key={fruit} {...{fruit,category}} x={22+18*i} y={22}/>)}
+   <rect x="29" y="38" width="76" height="21" rx="6" fill="#fff8e9" stroke="#733e18"/>
+   <text x="67" y="53" textAnchor="middle" fontSize="14" fontWeight="700" fill="#502910">{label}</text>
+  </g>)}
+ </svg>;
+}
+
 export function DataStoryFrame({mission,ending=false}){
  const d=stories[mission];if(!d)return null;
- const rows=ending?d.groups:Object.fromEntries(Object.keys(d.groups).map(x=>[x,0]));
+ const groups=d.fruitStory?storyGroups:d.groups;
+ const rows=ending?groups:Object.fromEntries(Object.keys(groups).map(x=>[x,0]));
  return <div data-story-panel className="mx-auto overflow-hidden rounded-2xl border border-amber-200 bg-gradient-to-b from-sky-100 via-white to-emerald-50 p-3">
  <p className="rounded-t-lg bg-amber-200 py-2 text-center font-black text-amber-950">{d.name}</p>
- {d.loose&&!ending&&<Objects items={d.loose}/>}
+ {d.fruitStory&&<FruitStory ending={ending}/>}
  {d.pictograph?<Pictograph spec={{title:d.title,key:"1 gambar murid = 1 orang",groups:rows}}/>:
  <Table spec={{title:d.title,groups:rows,revealCounts:ending}}/>}
  </div>;
