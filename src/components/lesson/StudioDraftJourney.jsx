@@ -6,7 +6,7 @@ import StudyQuestPreviewTrail from "@/components/StudyQuestPreviewTrail";
 import {WANG_BUTTON,WANG_PRIMARY} from "@/components/wang/wangButtons.mjs";
 import {WangVoice,WangNarration} from "@/components/wang/WangNarration";
 import portrait from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
-import SukatanDiagram,{RibbonTeachingDiagram,sukatanIcon} from "./SukatanDiagram";
+import SukatanDiagram,{RibbonTeachingDiagram,SameSizeWeightEvidence,sukatanIcon} from "./SukatanDiagram";
 import SukatanStoryHero from "./SukatanStoryHero";
 import {sukatanDraftArt} from "./sukatanStoryDraftArt.mjs";
 import SpokenChoiceButtons from "./SpokenChoiceButtons";
@@ -189,6 +189,7 @@ export default function StudioDraftJourney({lesson,onExit,onPreviewComplete,live
  <p>{fruitIllustration&&fruitPlaced?"Betik di piring kiri. Mangga di piring kanan. Lihat piring mana yang turun.":media.explore[example].say}</p>
  {massSetup&&(!massObject?action("Letak kantung merah",()=>setMassObject(true)):<p role="status" className="font-bold">Piring kantung turun. Piring kiub masih kosong.</p>)}
  {massBalance&&<div className="space-y-2">{massDemoState.balanced?<p role="status" className="font-bold">Berhenti. Piring sama tinggi. Kantung merah sama berat dengan {massDemoState.count} kiub.</p>:<>{massDemoState.count>0&&<p role="status">{massDemoState.count} kiub. Piring kantung masih lebih rendah.</p>}{action("Tambah satu kiub",()=>setMassCubes(n=>Math.min(massTotal,n+1)))}</>}<button type="button" className={WANG_BUTTON} onClick={()=>setMassCubes(0)}>Ulang timbangan</button></div>}
+ {media.massPreview&&example===2&&<SameSizeWeightEvidence/>}
  {media.massPreview&&example<3&&<small className="block text-slate-600">Audio Leda bagi penerangan baharu belum lengkap.</small>}
  {fruitIllustration&&<>{fruitPlaced?<button type="button" className={WANG_BUTTON} onClick={()=>{setFruitPlaced(false);setReplay(r=>r+1);}}>Lihat penimbang kosong</button>:action("Letak kedua-dua buah",()=>setFruitPlaced(true))}</>}
  {ribbonStage==="align"&&(ribbonAligned?<p role="status">Kedua-dua hujung kiri kini pada garisan mula yang sama.</p>:action("Rapatkan reben",()=>setRibbonAligned(true)))}

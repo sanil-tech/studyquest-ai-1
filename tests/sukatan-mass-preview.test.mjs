@@ -39,7 +39,11 @@ test("semua 20 rajah subtopik menggunakan gaya baharu, tema live tidak ditukar",
  const prop=render(file.cuba[1].visual,{phase:2,task:file.cuba[1]});
  assert.equal([...prop.matchAll(/data-weight-count="(\d+)"/g)].map(x=>x[1]).join(","),"4,2");
  assert.equal((prop.match(/data-jisim-prop="box"/g)||[]).length,2);
- assert.match(render(file.core[3].visual),/data-weight-count/);
+ const sets=render(file.core[3].visual);
+ assert.match(sets,/data-weight-count/);
+ assert.equal((sets.match(/data-mass-evidence="level-pans"/g)||[]).length,1);
+ assert.equal((sets.match(/data-mass-evidence="different-pans"/g)||[]).length,2);
+ assert.match(sets,/Kiub kayu dan kiub logam/);assert.match(sets,/Paras air berbeza/);
  const choices=render(file.core[2].visual);
  assert.match(choices,/data-mass-scale="true"/);
  assert.deepEqual([...choices.matchAll(/data-weight-count="(\d+)"/g)].map(x=>Number(x[1])),[4,5,6]);

@@ -75,12 +75,30 @@ function WeightUnits({count,unit="kiub",x=0,y=0,pitch=17,size=1,material="aqua"}
   </g>;
  })}</g>;
 }
-function WeightEquipment({label}){
+function WeightEquipment({label,wide=false}) {
  const bottles=label.startsWith("Botol"),different=label.includes("berlainan");
- return <svg viewBox="0 0 96 54" className="mx-auto h-16 w-full max-w-24" aria-hidden="true">
-  {bottles?[0,1].map(i=><g key={i} transform={`translate(${23+i*33} 6)`}><path d="M-4 3H4V13Q13 17 13 26V40H-13V26Q-13 17-4 13Z" fill={i?"#A7CCD5":"#D7EEEB"} stroke="#3A606B" strokeWidth="1.5"/><path d={i?"M-10 19Q0 17 10 19V38H-10Z":"M-10 32H10V38H-10Z"} fill="#5499B0" opacity=".8"/><path d="M-5 3H5" stroke="#264859" strokeWidth="4" strokeLinecap="round"/><path d="M-7 23V35" stroke="white" strokeWidth="2" strokeLinecap="round"/></g>):
-   [0,1,2].map(i=><WeightUnits key={i} count={1} x={9+28*i} y={17} size={1.35} material={different?(i===1?"wood":"metal"):"aqua"}/>)}
+ const xs=[29,103],ys=different?[47,65]:[56,56];
+ return <svg viewBox="0 0 132 112" className={wide?"mx-auto h-24 w-full max-w-40":"mx-auto h-20 w-full max-w-28"} aria-hidden="true" data-mass-evidence={different?"different-pans":"level-pans"}>
+  <ellipse cx="66" cy="104" rx="26" ry="3" fill="#284A4C" opacity=".12"/>
+  <path d="M66 55 55 99H77Z" fill="#8AC7B4" stroke="#266D64" strokeWidth="2"/>
+  <path d="M50 99H82" fill="none" stroke="#217A6F" strokeWidth="5" strokeLinecap="round"/>
+  <path d={`M29 ${ys[0]} L103 ${ys[1]}`} fill="none" stroke="#23866F" strokeWidth="6" strokeLinecap="round"/>
+  <circle cx="66" cy="56" r="5.5" fill="#FFD78C" stroke="#775323" strokeWidth="1.4"/>
+  {xs.map((x,i)=><g key={x} transform={`translate(${x} ${ys[i]})`}>
+   <path d="M0 2 -24 26M0 2 24 26" stroke="#73949B" strokeWidth="1.4"/>
+   <path d="M-24 26H24Q17 35 0 35Q-17 35-24 26Z" fill="#CFE2EA" stroke="#3D6071" strokeWidth="1.6"/>
+   <path d="M-17 28H17" stroke="#F7FDFF" strokeWidth="1.25"/>
+   {bottles?<g transform="translate(0 25)"><path d="M-3-25H3V-18Q9-15 9-10V0H-9V-10Q-9-15-3-18Z" fill="#E4F5F7" stroke="#416B73" strokeWidth="1.2"/><path d={i?"M-8-13H8V-1H-8Z":"M-8-5H8V-1H-8Z"} fill="#579FBD"/><path d="M-4-25H4" stroke="#356478" strokeWidth="3" strokeLinecap="round"/></g>:
+    <WeightUnits count={1} x={-10} y={6} size={1.2} material={different?(i?"metal":"wood"):"aqua"}/>}
+  </g>)}
  </svg>;
+}
+export function SameSizeWeightEvidence(){
+ return <aside className="mx-auto max-w-md rounded-xl border border-teal-200 bg-emerald-50 p-3">
+  <p className="font-bold">Sama saiz tak semestinya sama jisim.</p>
+  <WeightEquipment label="Kiub berlainan jisim" wide/>
+  <p>Kiub kayu dan kiub logam ini sama saiz. Piring kiub logam turun. Jadi kiub logam ini lebih berat.</p>
+ </aside>;
 }
 const showARealLength=spec=>spec.mode!=="distance"&&spec.mode!=="align"&&!spec.offsets?.some(Boolean);
 function Bars({spec,phase=-1,task,onPick,options=[],done=false,spokenChoice,cueInProgress,demoMoved,demoUnits,hideFocus,measureCounts,hideRecordedCount=false,visualTheme}){
@@ -384,7 +402,7 @@ export default function SukatanDiagram({spec,phase=-1,task,done=false,onPick,opt
  })}</div>;
  else if(mode==="body-compare")body=<BodyCompare spec={spec}/>;
  else if(mode==="lift"||mode==="equipment"||mode==="object")body=<div className="flex flex-wrap justify-center gap-2">{(spec.objects||spec.labels||[spec.name]).map(s=><div key={s} className="min-w-24 max-w-36 rounded-lg border bg-white p-2" data-suku-diagram-spoken={visualCue.spokenChoice===s||undefined}>
- {visualCue.visualTheme==="ukur-jisim"&&mode==="equipment"?<WeightEquipment label={s}/>:visualCue.visualTheme==="kenali-jisim"&&hasJisim3DProp(s)?
+ {visualCue.visualTheme==="ukur-jisim"&&mode==="equipment"?<><WeightEquipment label={s}/><span className="block text-xs text-slate-700">{s.startsWith("Botol")?"Paras air berbeza":s.includes("berlainan")?"Kiub kayu dan kiub logam":"Dua kiub sejenis"}</span></>:visualCue.visualTheme==="kenali-jisim"&&hasJisim3DProp(s)?
    <svg viewBox="0 0 80 64" className="mx-auto h-16 w-20" aria-hidden="true"><g className={visualCue.cueInProgress?"sq-sukatan-unit":undefined}><Jisim3DProp x={40} y={37} label={s} showContents={mode==="lift"&&spec.showContents===true}/></g></svg>:
    mode==="lift"?<svg viewBox="0 0 80 62" className="mx-auto h-16 w-20" aria-hidden="true"><g className={visualCue.cueInProgress?"sq-sukatan-unit":undefined}><FruitShape x={40} y={38} label={s}/></g></svg>:<span aria-hidden="true" className="block text-4xl">{sukatanIcon(s)}</span>}<span className={labelClass}>{s}</span>
  </div>)}</div>;
