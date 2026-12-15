@@ -580,7 +580,8 @@
     ],
     "closing": {
       "title": "Misi Berjaya!",
-      "text": "Syabas! Papan tanda sudah berhias dengan reben biru. Terima kasih kerana membantu Suku!",
+      "text": "“Reben biru muat pada papan!” kata Aina. Suku tersenyum. “Kita rapatkan hujung kiri kedua-dua reben. Hujung reben biru sampai lebih jauh. Sebab itulah reben biru lebih panjang.”",
+      "audioRevision": "prasemakan-sebab-penutup",
       "skill": "banding panjang, tinggi dan jarak.",
       "artPrompt": "Ilustrasi 3D laluan Pulau Sukatan Sabah; guna Suku Penyu rasmi sebagai pembimbing di sisi. Watak cerita Aina dan Adam, latar pondok, sudut pandang, prop, cahaya dan palet konsisten antara dua kad. Tiada teks tercetak. Jangan gunakan lukisan perspektif sebagai rajah pengukuran. Papan tanda kayu dan dua reben, biru dan kuning; mula: kedua-dua reben longgar di tepi papan, tanda belum dihias; akhir: reben biru yang sama dipasang pada papan, reben kuning masih di atas meja.",
       "action": "Kembali ke Peta"
@@ -1668,7 +1669,8 @@
     ],
     "closing": {
       "title": "Misi Berjaya!",
-      "text": "Syabas! Mangga sudah masuk ke dalam bakul kecil. Terima kasih kerana membantu Suku!",
+      "text": "Adam masukkan mangga ke dalam bakul. “Mengapa bukan betik?” tanya Aina. Suku tunjuk penimbang. “Piring betik turun. Piring mangga naik. Jadi, mangga lebih ringan.”",
+      "audioRevision": "prasemakan-sebab-penutup",
       "skill": "menyebut lebih berat, lebih ringan dan sama berat.",
       "artPrompt": "Ilustrasi 3D laluan Pulau Sukatan Sabah; guna Suku Penyu rasmi sebagai pembimbing di sisi. Watak cerita Aina dan Adam, latar pondok, sudut pandang, prop, cahaya dan palet konsisten antara dua kad. Tiada teks tercetak. Jangan gunakan lukisan perspektif sebagai rajah pengukuran. Bakul kecil, betik, mangga dan penimbang dua piring di pondok; mula: bakul kosong, buah di meja; akhir: mangga yang sama di bakul, betik masih di meja.",
       "action": "Kembali ke Peta"

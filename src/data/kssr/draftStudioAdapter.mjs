@@ -61,7 +61,8 @@ export function buildStudioDraftSpec(draft,{topicNumber,topic,skTitle,diagrams,c
   choiceTakes[prefix]={url:take.url,windows:take.windows,stemKey,intro};
  }
  const ribbonRevision=topicNumber===6&&m.id==="kenali-panjang"&&m.teroka[0]?.visual?.ribbonStage==="align"&&m.teroka[1]?.visual?.ribbonStage==="compare";
- const priorRibbonAudio=ribbonRevision?Object.fromEntries(Object.entries(scripts)
+ const closingRevision=topicNumber===6&&["kenali-panjang","kenali-jisim"].includes(m.id)&&closing.audioRevision==="prasemakan-sebab-penutup";
+ const priorRibbonAudio=(ribbonRevision||closingRevision)?Object.fromEntries(Object.entries(scripts)
   .filter(([key,text])=>clips[key]?.text===text&&studioAudioUrl(clips[key]?.url))
   .map(([key])=>[key,clips[key].url])):null;
  const pendingRibbonAudio=ribbonRevision?["teroka-0","teroka-1"].filter(key=>!priorRibbonAudio[key]):[];
