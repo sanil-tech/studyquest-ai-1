@@ -1566,7 +1566,7 @@ export default function AdminContentStudio() {
         </aside>
 
         {/* PANEL KANAN: Editor / Pratonton / Persediaan Jana Subtopik Matematik */}
-        <section className="lg:col-span-8 space-y-4">
+        <section className="min-w-0 lg:col-span-8 space-y-4">
           {studioMode === "library" && selectedSubtopic?.year === "Tahun 1" &&
             selectedSubtopic?.subtopic_name?.trim().toLowerCase() === "kenali sifar" && (
               <div className="rounded-xl border border-[#DEE3D8] bg-white px-4 py-3">
@@ -1689,7 +1689,7 @@ export default function AdminContentStudio() {
             <>
               {/* Bar Penukar Editor / Pratonton + Butang Jana Semula AI */}
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="inline-flex items-center gap-1 p-1 bg-[#EFF4F0] border border-[#DEE3D8] rounded-xl">
+                <div className="inline-flex max-w-full flex-wrap items-center gap-1 p-1 bg-[#EFF4F0] border border-[#DEE3D8] rounded-xl">
                   <button
                     type="button"
                     onClick={() => setWorkspaceView("editor")}
