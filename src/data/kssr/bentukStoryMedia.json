@@ -1,1 +1,32 @@
-{}
+{
+  "ciri-bentuk-3d": {
+    "pairUrl": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/558369b5a0e6f0f65ef8137d8d970df1_bab7-ciri-misi-pair.webp",
+    "panelAspect": 3.5536663124335814,
+    "opening": {
+      "alt": "Adam dan Suku melihat enam model bentuk di meja pameran."
+    },
+    "ending": {
+      "alt": "Adam menunjukkan permukaan rata pada kubus. Suku menunjukkan permukaan melengkung pada bola."
+    }
+  },
+  "pola-bentuk-3d": {
+    "pairUrl": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/01349b098cd73af67c63949a26d85e1e_bab7-pola-misi-pair.webp",
+    "panelAspect": 2,
+    "opening": {
+      "alt": "Aina melihat barisan enam tapak. Tapak ketiga masih kosong."
+    },
+    "ending": {
+      "alt": "Enam tapak terisi. Kubus biru melengkapkan susunan di tempat ketiga."
+    }
+  },
+  "bina-bentuk-3d": {
+    "pairUrl": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/536f295b883101b75d250d2fa571fed6_bab7-bina-misi-pair.webp",
+    "panelAspect": 2,
+    "opening": {
+      "alt": "Aina dan Suku melihat badan kuboid dan bumbung piramid yang masih berasingan."
+    },
+    "ending": {
+      "alt": "Aina dan Suku melihat model pondok siap. Bumbung piramid terletak di atas badan kuboid."
+    }
+  }
+}
