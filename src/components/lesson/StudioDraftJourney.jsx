@@ -89,11 +89,11 @@ export default function StudioDraftJourney({lesson,onExit}){
  <h3 className={title}>Misi: {opening.title}</h3>{scene?.url?<img src={scene.url} alt={scene.alt||""} className="mx-auto aspect-[2/1] w-full rounded-xl object-cover" data-story-panel/>:isBentuk?<BentukStory flat={flatBentuk}/>:<small>Ilustrasi misi belum dipasang.</small>}
  <p>{opening.text}</p><p className="font-semibold">{opening.task}</p>{action("Mulakan Pengembaraan",()=>go(1))}</>:
  phase===1?<><p className="text-sm font-bold">Teroka · {example+1} / {media.explore.length}</p><h3 className={title}>{media.explore[example].title}</h3>
- <div data-suku-object-speaking={isBentuk&&voice&&clipPlaying===cue?"true":undefined} className="rounded-xl">{diagram(media.explore[example].visual)}</div><p>{media.explore[example].say}</p>
+ <div data-suku-object-speaking={isBentuk&&voice&&clipPlaying===cue?"true":undefined} className="rounded-xl">{diagram(media.explore[example].visual,{showRotation:media.kind==="kenali-bentuk-3d"&&example===0})}</div><p>{media.explore[example].say}</p>
  <div className="flex flex-wrap justify-center gap-2">{example>0&&<button type="button" className={WANG_BUTTON} onClick={()=>setExample(i=>i-1)}>Contoh sebelumnya</button>}
  {example<media.explore.length-1?action("Lihat contoh seterusnya",()=>setExample(i=>i+1)):action("Pergi ke Cuba",()=>go(2))}</div></>:
  phase===2?<><h3 className={title}>Cuba · {taskIndex+1} / {media.practice.length}</h3>
- {isBentuk?<BentukPractice key={taskIndex} task={task} taskIndex={taskIndex} clips={media.clips} groupedTakes={media.groupedTakes} onFinish={()=>setStep(task.steps.length)}/>:<><p className="font-bold">{taskDone?task.feedback:stepSpec.say}</p>{diagram(task.visual,{phase:step,task,done:taskDone})}
+ {isBentuk?<BentukPractice key={taskIndex} task={task} taskIndex={taskIndex} tapObjects={media.kind==="kenali-bentuk-3d"} clips={media.clips} groupedTakes={media.groupedTakes} onFinish={()=>setStep(task.steps.length)}/>:<><p className="font-bold">{taskDone?task.feedback:stepSpec.say}</p>{diagram(task.visual,{phase:step,task,done:taskDone})}
  {!taskDone&&(taskPlan?<SpokenChoiceButtons key={"task-"+taskIndex+"-"+step} plan={taskPlan} choices={stepSpec.options} label="Pilihan tindakan" active locked={false} selected={null} onChoose={i=>doTask(stepSpec.options[i])} rate={.88}/>:
  <div role="group" aria-label="Pilihan tindakan" className="grid gap-2 sm:grid-cols-2" data-suku-actions={goodCue}>
  {stepSpec.options.map(o=><button type="button" key={o} className={WANG_BUTTON+" leading-snug"} onClick={()=>doTask(o)}>{o}</button>)}</div>)}
