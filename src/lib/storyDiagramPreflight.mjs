@@ -58,12 +58,13 @@ function measuredAnswer(rule,diagram){
 }
 export function validateStoryDiagramPreflight(media,questions){
  if(!media?.preflight)return {enabled:false,authoring:false,errors:["Spesifikasi preflight belum dikaitkan."]};
- const p=media.preflight;
+ const p=media.preflight, props=p.props??{};
  const errors=[];
  const need=(condition,msg)=>{if(!condition)errors.push(msg);};
  for(const k of ["skill","why","misconception","setting","motive","pupilAction","success","camera","rendererVersion"])need(useText(p[k]),"Spesifikasi: "+k);
- need(useText(p.curriculum?.reference)&&p.curriculum?.status==="verified"&&Array.isArray(p.curriculum?.pages)&&p.curriculum.pages.length>0&&p.curriculum?.sp?.length>0&&p.curriculum.sp.every(v=>media.spCodes.includes(v)),"Rujukan kurikulum / SP belum disahkan.");
+ need(useText(p.curriculum?.reference)&&p.curriculum?.status==="verified"&&Array.isArray(p.curriculum?.pages)&&p.curriculum.pages.length>0&&p.curriculum?.sp?.length>0&&p.curriculum.sp.every(v=>(media.spCodes??[]).includes(v)),"Rujukan kurikulum / SP belum disahkan.");
  need(knownArt(p.art?.opening)&&knownArt(p.art?.ending)&&p.art.opening.assetId!==p.art.ending.assetId&&p.art.ending.reference===p.art.opening.assetId,"Ilustrasi penutup mesti merujuk pembukaan yang sama.");
+ need(Array.isArray(p.renderCases)&&p.renderCases.length>=7&&unique(p.renderCases),"Set keadaan ujian pemapar belum lengkap.");
  need(Array.isArray(questions)&&questions.length===10&&questions.slice(0,5).every(q=>q.round==="core")&&questions.slice(5).every(q=>q.round==="practice"),"Bank 5 Pengukuhan + 5 Bonus tidak lengkap.");
  if(!p.art?.opening||!p.art?.ending||!Array.isArray(questions))return {enabled:true,authoring:false,errors};
  const ledger=storyDiagramLedger(media,questions);
@@ -74,8 +75,8 @@ export function validateStoryDiagramPreflight(media,questions){
   need(s&&["initial","during","end","reveal","wrong","reset"].every(k=>useText(s[k])),r.id+": lejar keadaan belum lengkap.");
   if(r.diagram?.kind==="balance"||["pan-choices","equipment"].includes(r.diagram?.mode)){
    const d=r.diagram;
-   if(d.mode==="units")need(d.objectId&&p.props[d.objectId]&&Number.isInteger(d.total)&&d.total>0&&d.placed>=0&&d.placed<=d.total,r.id+": objek atau kedudukan timbang tidak sah.");
-   if(Array.isArray(d.rows))need(d.rows.every(v=>p.props[v.objectId]&&Number.isInteger(v.amount)&&v.amount>0)&&unique(d.rows.map(v=>v.objectId)),r.id+": rekod memerlukan ID objek berbeza dan bilangan positif.");
+   if(d.mode==="units")need(d.objectId&&props[d.objectId]&&Number.isInteger(d.total)&&d.total>0&&d.placed>=0&&d.placed<=d.total,r.id+": objek atau kedudukan timbang tidak sah.");
+   if(Array.isArray(d.rows))need(d.rows.every(v=>props[v.objectId]&&Number.isInteger(v.amount)&&v.amount>0)&&unique(d.rows.map(v=>v.objectId)),r.id+": rekod memerlukan ID objek berbeza dan bilangan positif.");
   }
   if(r.steps)need(r.steps.every(s=>unique(s.options)&&s.options.includes(s.target)),r.id+": pilihan Cuba tidak sah.");
   if(r.diagram?.mode==="units"&&r.steps)need(r.steps.filter(x=>x.target==="Tambah satu kiub").length===r.diagram.total&&r.steps.at(-1)?.target==="Sudah seimbang",r.id+": hanya boleh berhenti selepas jumlah kiub yang betul.");

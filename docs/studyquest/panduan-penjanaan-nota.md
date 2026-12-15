@@ -48,3 +48,10 @@ Sediakan cerita pembuka dan penutup yang berhubung, spesifikasi ilustrasi yang t
 Gunakan kad peta bergambar dan satu tindakan utama; bab panjang memperlihatkan maksimum tiga misi pada satu masa tanpa menyembunyikan laluan ke misi lain.
 Senaraikan perkara yang perlu disemak. Jangan jana Leda sebelum skrip diluluskan, jangan ubah rekod murid dan jangan terbit.
 ```
+
+
+### Gate wajib sebelum aset dan semakan pemilik
+
+Gunakan **Prasemakan Cerita dan Rajah** dalam Studio untuk draf yang telah dipasang gate. Jalankan `node scripts/check-story-diagram-preflight.mjs --author` sebelum menjana atau menyunting aset rintis. Jika rujukan, SP, motif cerita, ID objek, keadaan kad atau jawapan daripada data belum sah, baiki draf dahulu; jangan gunakan variasi AI untuk menggantikan spesifikasi yang sudah dikunci.
+
+Sebelum menanda **Sedia Disemak**, jalankan `node scripts/check-story-diagram-preflight.mjs` dengan resit pelayar sebenar untuk sidik jari semasa. Semak anchor/koordinat selepas animasi, keadaan salah/ulang/dedah, imej gantian, kedua-dua mod gerakan asli serta 320/390 dan tablet/desktop. `--full` turut mensyaratkan audio lengkap. Jangan isi resit daripada ujian sumber atau override CSS sahaja. Simpan resit di pemetaan bukti Studio yang sedia dipaut dan catat pengecualian dalam audit draf. **Sedia Disemak tidak bermaksud Lulus atau terbit.** Standard visual dan audio terperinci kekal dalam [standard-fokus-visual-audio.md](standard-fokus-visual-audio.md).

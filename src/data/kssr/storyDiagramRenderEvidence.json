@@ -1,1 +1,72 @@
-{}
+{
+  "ukur-jisim": {
+    "version": "63be9910f964daa65beb7779cac1c5d681b0f24bd916bd92596738877bb85739",
+    "draftSource": "5ad464988dc2c170bf4a4575badb9ad6a3c2047a",
+    "bundleArchiveHash": "b5c4449551fb64d41a3988afff40da1bb24d27528001a0943ae3570530a6bb86",
+    "artifact": "docs/studyquest/audit-draf-bab6.md#prasemakan-rintis-timbang-dan-banding-jisim-objek",
+    "suiteHash": "794811c371b32ec4da91d2babd04a9bf62a9e25085ada83ad644325e6bc204be",
+    "engine": "browser",
+    "screens": [
+      {
+        "width": 320,
+        "contentWidth": 305,
+        "pass": true,
+        "scope": "timbang 0/5; saiz dan jisim"
+      },
+      {
+        "width": 390,
+        "contentWidth": 375,
+        "pass": true,
+        "scope": "satu misi penuh, 5 teras + 5 Bonus"
+      },
+      {
+        "width": 768,
+        "contentWidth": 753,
+        "pass": true,
+        "scope": "timbang 0/5; saiz dan jisim"
+      },
+      {
+        "width": 1024,
+        "contentWidth": 1009,
+        "pass": true,
+        "scope": "timbang 0/5; saiz dan jisim"
+      }
+    ],
+    "motion": {
+      "normal": true,
+      "reduced": false,
+      "cssOverride": true
+    },
+    "actualGeometry": true,
+    "cases": {
+      "story-pair": {
+        "pass": true,
+        "note": "Kedua-dua gambar termuat; akhir menyebut 3 berbanding 5."
+      },
+      "balance-anchor": {
+        "pass": true,
+        "note": "0→5, kiraan/bounds kanan berasingan; 390 px: x 9,24,38,53,67, y dalam 3 px dari bibir."
+      },
+      "retry-and-reset": {
+        "pass": true,
+        "note": "Reset 5→0 dan jawapan Sudah seimbang terlalu awal ditolak."
+      },
+      "compare-record": {
+        "pass": true,
+        "note": "Percubaan B awal salah dan kedua-dua rekod tersembunyi; A muncul dahulu, B selepas ditimbang."
+      },
+      "no-early-reveal": {
+        "pass": true,
+        "note": "Teroka tidak boleh lompat sebelum seimbang; Paket A/B kosong sebelum tindakan; tiga rajah core 3 tunjuk 4/5/6."
+      },
+      "quiz-and-bonus": {
+        "pass": true,
+        "note": "5/5 Pengukuhan dan 5/5 Bonus hingga penutup."
+      },
+      "asset-fallback": {
+        "pass": true,
+        "note": "Imej luaran disekat dalam persekitaran ujian setempat; SVG ganti, kapsyen dan Teroka masih boleh digunakan."
+      }
+    }
+  }
+}

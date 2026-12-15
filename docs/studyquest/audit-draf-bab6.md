@@ -20,3 +20,22 @@ Buku Teks Matematik Tahun 1 SK Jilid 2 (DBP/KPM), m.s. 46–59: [salinan PSS SKB
 - Adapter `draftStudioAdapter.mjs` boleh digunakan untuk Bab 7 dan 8. Format `studio-suku-draft-v1` khusus semakan, bukan format keluaran. Tambahkan renderer jenis rajah bab berkenaan sebelum menyatakan lulus semakan murid.
 - Skrip audio tersedia sebagai peta slot termasuk urutan pilihan, tetapi klip sebenar belum dijana/diuji. Jangan muatkan suara pelajar atau aktifan pembekal berbayar. Semak bacaan jengkal, depa, setengah, suku dan isi padu, serta sorotan pilihan ketika audio sepadan dimainkan.
 - Draf tidak menyimpan kemajuan, tidak memberi ganjaran sebenar dan disekat daripada penerbitan. Lulus ujian automatik tidak bermaksud lulus ujian murid sebenar. Sebelum keluaran: aset awal/akhir yang sama, klip lengkap dan andaian ilustrasi disahkan, profil penyimpanan kemajuan/ganjaran khas disahkan pelayan, semak telefon/tablet/desktop, kemudian terbit dan uji satu persatu pada Murid QA T1 (bukan Morry).
+
+
+## Prasemakan rintis Timbang dan Banding Jisim Objek
+
+**15 Disember 2026 · status teknikal: Draf.** Tiada keputusan penerimaan baharu. Catatan pengguna sahaja disahkan; jangan mentafsirkan sebagai kelulusan rajah, audio atau penerbitan. Calon beku dan laman Production tidak diubah. Pratonton peribadi sebelumnya kekal pada versi yang pengguna sudah semak.
+
+Prasemakan mengeluarkan satu lejar daripada draf Studio dan skrip yang benar-benar dirender: **23 kad, 20 rajah**. Timbangan 0→5, jawapan daripada data, identiti objek, kesinambungan dua gambar, dan audio lapuk diperiksa sebelum semakan untuk PO. Sidik jari SHA-256 meliputi kandungan, kod pemapar, atlas dan CSS. Menukar salah satu memerlukan resit ujian baharu. 37 ujian automatik lulus; CLI autoriti dan panel membaca skema yang sama. Tiada kredit digunakan.
+
+| Risiko berulang | Hasil regresi rintis |
+| --- | --- |
+| Kiub di penjuru / bertindih | Pelayar sebenar 390 px: apabila 5 kiub, kedudukan kiri relatif pada piring x=9/24/38/53/67 px; hujung bawah sekitar 3 px daripada bibir, semua berada dalam julat piring. Periksa 1–5 secara berasingan, serta 0 selepas ulang. |
+| Salah objek seperti piring → pir | ID kantung dan kiub tidak diputuskan daripada teks label. Soalan Gambar A–C menunjukkan 4/5/6 kiub; tiada buah terselit. |
+| Jawapan terbocor sebelum tindakan | Paket B di awal tidak mendedahkan rekod; A muncul selepas A ditimbang, B selepas B ditimbang. Cuba 1 menolak “Sudah seimbang” sebelum 5 kiub. |
+| Saiz disalah anggap sebagai jisim | Piring menunjukkan dua kiub sama saiz daripada bahan berbeza; sama jisim hanya apabila neraca mendatar. Fokus ujian 320/390/768/1024 px tanpa limpahan pada keadaan diuji. |
+| Cerita tak bersambung / imej gagal | Kedua-dua gambar termuat di laluan biasa; 5/5 Pengukuhan dan 5/5 Bonus. Dengan sekatan imej pada halaman ujian, ilustrasi gantian dan kapsyen misi muncul, dan Teroka boleh dibuka. |
+| Perubahan ayat tetapi suara lama dimainkan | 12 slot tiada klip semasa; 96 pautan lama belum disahkan hash failnya. Pilihan yang ditahan tidak dimainkan. Tiada dakwaan semua rakaman gagal sebutan. |
+| Gerakan / viewport | 390 px: keseluruhan misi. 320, 768 dan 1024 px: keadaan contoh timbang 0–5 dan perbandingan. Mod biasa dan ujian override tanpa animasi lulus. Tetapan sistem `prefers-reduced-motion: reduce` **belum** disahkan; override tidak menggantikannya. Ujian ini menggunakan pemapar pratonton, bukan peranti fizikal atau akaun murid. |
+
+Tangkapan skrin rintis sebenar ditunjukkan dalam kad aktiviti pelayar semasa ujian; resit berangka disimpan bersama versi. Langkah seterusnya: uji keutamaan reduced-motion asli sebelum menukar status, kemudian gunakan gate pada kumpulan Bab 6. Selepas itu teruskan pemeriksaan berkelompok Bab 5/7/8, bukan lulus secara automatik. Cawangan dan aset diluluskan lama dipelihara.
