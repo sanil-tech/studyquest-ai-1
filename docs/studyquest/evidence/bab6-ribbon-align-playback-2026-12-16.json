@@ -1,0 +1,23 @@
+{
+  "scope": "Isolated actual renderer; no learner or Base44 publish",
+  "assetSha256": "1d221ca17b003d6c324b2d2049d49e7ba15fb9dbfc83218d4171be259b8b053f",
+  "bundleSha256": "7f8259db9879760f6fac2044bf8971d2865328abe2061abc3f6b5d11455cec19",
+  "result": [
+    {
+      "muted": true,
+      "width": 390,
+      "absentBeforeTap": true,
+      "shownAfterTap": true,
+      "playingAndEnded": false,
+      "resetOnReturn": true
+    },
+    {
+      "muted": false,
+      "width": 390,
+      "absentBeforeTap": true,
+      "shownAfterTap": true,
+      "playingAndEnded": true,
+      "resetOnReturn": true
+    }
+  ]
+}
