@@ -1,0 +1,112 @@
+{
+  "scope": "Papan kekunci, pemapar draf terpencil",
+  "source": "3fe7c02a76262fa53a819a9bf00f09cf4c94dd27",
+  "entry": "7c36dc66335ae1ae1521f24ed26d712b6b8e2019c18b3a1471d90638c8749b77",
+  "suite": "335c2c878356421f62cbd028f278680dc538582acaa2ca2254226c452ec62176",
+  "cases": [
+    {
+      "width": 320,
+      "mode": "reduce",
+      "checks": [
+        {
+          "text": "Letak kantung merah",
+          "painted": "Letak kantung merah",
+          "focusVisible": true,
+          "outline": "solid",
+          "width": 3,
+          "shadow": "none",
+          "inView": true
+        },
+        {
+          "text": "Tambah satu kiub",
+          "painted": "Tambah satu kiub",
+          "focusVisible": true,
+          "outline": "solid",
+          "width": 3,
+          "shadow": "none",
+          "inView": true
+        }
+      ],
+      "cubeCount": 1,
+      "screenSha256": "0447219ea1e0fd372e3ea020e141345a7e914774f80816e21164c82573dccf85"
+    },
+    {
+      "width": 320,
+      "mode": "no-preference",
+      "checks": [
+        {
+          "text": "Letak kantung merah",
+          "painted": "Letak kantung merah",
+          "focusVisible": true,
+          "outline": "solid",
+          "width": 2,
+          "shadow": "none",
+          "inView": true
+        },
+        {
+          "text": "Tambah satu kiub",
+          "painted": "Tambah satu kiub",
+          "focusVisible": true,
+          "outline": "solid",
+          "width": 2,
+          "shadow": "none",
+          "inView": true
+        }
+      ],
+      "cubeCount": 1,
+      "screenSha256": "5fa0c5583f2658cb5a4e885ae2609f6d3ce98946f81a867d1df7955e156d8844"
+    },
+    {
+      "width": 390,
+      "mode": "reduce",
+      "checks": [
+        {
+          "text": "Letak kantung merah",
+          "painted": "Letak kantung merah",
+          "focusVisible": true,
+          "outline": "solid",
+          "width": 3,
+          "shadow": "none",
+          "inView": true
+        },
+        {
+          "text": "Tambah satu kiub",
+          "painted": "Tambah satu kiub",
+          "focusVisible": true,
+          "outline": "solid",
+          "width": 3,
+          "shadow": "none",
+          "inView": true
+        }
+      ],
+      "cubeCount": 1,
+      "screenSha256": "f7fa242d946a451652fced34c9412b51b126744063718f60e6672336a817e1db"
+    },
+    {
+      "width": 390,
+      "mode": "no-preference",
+      "checks": [
+        {
+          "text": "Letak kantung merah",
+          "painted": "Letak kantung merah",
+          "focusVisible": true,
+          "outline": "solid",
+          "width": 2,
+          "shadow": "none",
+          "inView": true
+        },
+        {
+          "text": "Tambah satu kiub",
+          "painted": "Tambah satu kiub",
+          "focusVisible": true,
+          "outline": "solid",
+          "width": 2,
+          "shadow": "none",
+          "inView": true
+        }
+      ],
+      "cubeCount": 1,
+      "screenSha256": "a2e4992ee994b4ce922c7d4f4ef1f714e1d3e812ee1370cdfbce7ae04db8cbd2"
+    }
+  ]
+}
