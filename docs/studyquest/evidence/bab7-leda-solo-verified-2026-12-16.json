@@ -3,11 +3,11 @@
   "model": "gemini_3_8_flash_tts",
   "scope": "Draft; original approved singles and grouped takes unchanged. Exact authored text + successful download + PCM fingerprint; not listening review.",
   "summary": {
-    "captured": 44,
-    "checked": 44,
-    "appliedSlots": 44,
-    "addedThisRun": 32,
-    "credits": 22.7578,
+    "captured": 52,
+    "checked": 52,
+    "appliedSlots": 52,
+    "addedThisRun": 8,
+    "credits": 26.150599999999994,
     "pendingFailures": {}
   },
   "verified": {
@@ -713,6 +713,134 @@
         "duration": 11.52,
         "peak": 32768,
         "wavSha256": "0885fa9d16c4e6f6158b78eb0feca1e2004b14317e6fd89db860ec7782274076"
+      }
+    },
+    "44": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c3e2f1cad92e2066123f601e871f44f5_speech_10ad40d0.audio",
+      "text": "Sentuh kepingan, kemudian sentuh ruang yang sepadan. Jika tersilap, cuba lagi. Tekan Lihat contoh seterusnya.",
+      "bindings": [
+        [
+          "corak-bentuk-2d",
+          "teroka-1"
+        ]
+      ],
+      "credits": 0.42069999999999996,
+      "pcm": {
+        "duration": 9.28,
+        "peak": 32768,
+        "wavSha256": "1d8891d160bafdd7fb020a460ab7b9d897356a1645f01f58b09bc6ebfddd7db2"
+      }
+    },
+    "45": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8480a7a1f929c53e92ad0012a6ee0ce5_speech_e8c993ec.audio",
+      "text": "Pola mengulang kumpulan yang sama. Corak boleh disusun menjadi gambar seperti kapal ini. Kamu boleh cipta corak sendiri. Tekan Pergi ke Cuba.",
+      "bindings": [
+        [
+          "corak-bentuk-2d",
+          "teroka-2"
+        ]
+      ],
+      "credits": 0.4972,
+      "pcm": {
+        "duration": 10.96,
+        "peak": 32768,
+        "wavSha256": "0fc4ad6471729fc3eef51f3e3a57ad9b9b1fddd043bf4f57a4d2cbe855314ff1"
+      }
+    },
+    "46": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8a12d939c9e3e29931508adadae2811a_speech_bededc49.audio",
+      "text": "Adam cari blok yang ada satu bucu dan satu permukaan rata. Suku uji piramid dahulu. Bukan, ada lima bucu. Sekarang uji kon. Kon ada satu bucu dan satu permukaan rata. Tekan Lihat contoh seterusnya.",
+      "bindings": [
+        [
+          "selesaikan-bentuk",
+          "teroka-0"
+        ]
+      ],
+      "credits": 0.8391,
+      "pcm": {
+        "duration": 18.52,
+        "peak": 32768,
+        "wavSha256": "2c02e900551a87e5ff54fe421dc120e0d682027945c1b4b2bfc55c01e20c3394"
+      }
+    },
+    "47": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/eaf145a89cdc51ffbf3e5e744c89a3d9_speech_14cd7649.audio",
+      "text": "Aina susun segi tiga, bulatan. Suku ulang kumpulan itu. Kira kad dari kiri hingga tempat kelapan. Bentuknya bulatan. Tekan Lihat contoh seterusnya.",
+      "bindings": [
+        [
+          "selesaikan-bentuk",
+          "teroka-1"
+        ]
+      ],
+      "credits": 0.636,
+      "pcm": {
+        "duration": 14.04,
+        "peak": 32768,
+        "wavSha256": "487d3e446ec221f35bf3747c7aa3f07fed21438b0339a222cab287756182264b"
+      }
+    },
+    "48": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a5bb3dbc51f83ad358a7f4cda2582823_speech_3458d325.audio",
+      "text": "Adam mahu tujuh sisi lurus. Dua kad empat sisi jadi lapan, terlalu banyak. Cuba satu kad empat sisi dan satu kad tiga sisi. Empat tambah tiga jadi tujuh. Tekan Pergi ke Cuba.",
+      "bindings": [
+        [
+          "selesaikan-bentuk",
+          "teroka-2"
+        ]
+      ],
+      "credits": 0.5918,
+      "pcm": {
+        "duration": 13.04,
+        "peak": 32768,
+        "wavSha256": "b77c9fad5c300a88d538136d7d8f0ee52df90afe2eb2c30046551a6e79a35b13"
+      }
+    },
+    "49": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/200583101af5c12edd766766c1338f7d_speech_2d909be4.audio",
+      "text": "Bentuk dadu? Sentuh kad untuk semak.",
+      "bindings": [
+        [
+          "kenali-bentuk-3d",
+          "ingat-0-teka"
+        ]
+      ],
+      "credits": 0.14320000000000002,
+      "pcm": {
+        "duration": 3.16,
+        "peak": 32768,
+        "wavSha256": "b8f9483c2f0f16cb56c57ed83ba60b71a6b24cf68f5a5129fe0296841baa256d"
+      }
+    },
+    "50": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8aded597470a2ef39fe668d87be8a45d_speech_8b159e2e.audio",
+      "text": "Kubus. Tekan Kad seterusnya.",
+      "bindings": [
+        [
+          "kenali-bentuk-3d",
+          "ingat-0-jawapan"
+        ]
+      ],
+      "credits": 0.1286,
+      "pcm": {
+        "duration": 2.84,
+        "peak": 32768,
+        "wavSha256": "953b54ecd69cce425274451804767f8df4aa3533281f07e738a59a569014adc7"
+      }
+    },
+    "51": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/eebaddcad51dc64fe11f4a225c9c27bc_speech_9f204213.audio",
+      "text": "Bentuk kotak kasut? Sentuh kad untuk semak.",
+      "bindings": [
+        [
+          "kenali-bentuk-3d",
+          "ingat-1-teka"
+        ]
+      ],
+      "credits": 0.13620000000000002,
+      "pcm": {
+        "duration": 3,
+        "peak": 32768,
+        "wavSha256": "9e92436b3f3dc0c71f3bb9911f81b2b7f656883afbb2765af602d0edd5764d8c"
       }
     }
   }
