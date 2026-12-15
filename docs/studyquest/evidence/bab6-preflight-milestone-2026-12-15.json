@@ -1,14 +1,14 @@
 {
   "validationScope": "Isolated actual Studio draft renderer. No signed-in admin/pupil. No live records.",
-  "source": "bbbdf93f2e2d4f63e916b76aadb973d219081061",
+  "source": "3fe7c02a76262fa53a819a9bf00f09cf4c94dd27",
   "browserVersion": "158.0.8127.0",
   "testedBuild": {
-    "hash": "cb5437b77d0ad92aaa5dca73c5560cd1fd0680362544c0ec3fce935f0af35c65",
+    "hash": "7b2d6dc02b3dab135b50705eaec997893f5b07c34d60d3836ff016380cb49382",
     "files": {
       "site/badges-HKNOPZ3S.mp3": "41b48a918298df998bd809303277953b2025a490e0eeb593fc115a4325d975c9",
-      "site/draft-commit.txt": "93cd9f54c9f2efe7b84af98dab28016d5b8d8b74172605306c38ee090632c3da",
+      "site/draft-commit.txt": "3f66ec0a7e6ccd082e79b8f141de3002824f271f5fa301ef30295d4fb439d955",
       "site/fixture.css": "8ddd0f927d266649e31234cb3c31f3dfdfb5ccc06598fa4e61ea2f05721c6c30",
-      "site/fixture.js": "1488d9b5d296b4b35207af5fedbd950071f78f65ec3cedfe12ffd93f948d985b",
+      "site/fixture.js": "7c36dc66335ae1ae1521f24ed26d712b6b8e2019c18b3a1471d90638c8749b77",
       "site/hint-7SWM3XGE.mp3": "2b0bdc2a75c62ad25ec098d34a62061b49975beecb54955fc98bba86556200f0",
       "site/index.html": "84afdb605e9c215ffb00c202ba0407eda698f37bf07993a804bfbad6c6c1b758",
       "site/langkah-pertama-DNO4BQAT.webp": "2aa8f9c9b0cd23d35fa94aa8dfa0cac4e5ce3bc7e5841938f2ee5826245e02d8",
@@ -46,7 +46,7 @@
     }
   },
   "pilot": {
-    "version": "40b85b6a18f5c234df98254a18cad5ff8ecfe1d8c439b6fda0bb7a6addd00ce6",
+    "version": "2bdcfe26c1e372a405a1e212152a709eeb5b38b752ea8d43eb06a86559eb55f7",
     "assets": {
       "kantung-denai-mula": {
         "url": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/547faedccfe74eaa577f30d649254db2_generated_01c43e93.jpg",
@@ -78,7 +78,7 @@
         "mediaMatches": false,
         "cssOverride": false,
         "screenshot": "evidence/390-no-preference-balance-5.png",
-        "screenshotSha256": "7b8603bb40afac897ffb05082a73995f6054730cf24a671d56fb3321be6ebed1"
+        "screenshotSha256": "55d5941557a7426d53b3d36abda4c7c8beebba569a0c3b81b11e7c9b3ff6d4ca"
       },
       {
         "width": 768,
@@ -88,7 +88,7 @@
         "mediaMatches": false,
         "cssOverride": false,
         "screenshot": "evidence/768-no-preference-balance-5.png",
-        "screenshotSha256": "5c8d322d1df86ef08f3710d4fdd615a45dd9584399ab8c349cee5adb3ce639cf"
+        "screenshotSha256": "434202c74a15a85f7be8e9371f0ae56c0f2adb09b7382006443a9ffd181aee34"
       },
       {
         "width": 1024,
@@ -98,7 +98,7 @@
         "mediaMatches": false,
         "cssOverride": false,
         "screenshot": "evidence/1024-no-preference-balance-5.png",
-        "screenshotSha256": "9d4c1b9afc4a84fdb5d813f7a4abbfb7bb20004213615e0b110d9245db2e59fb"
+        "screenshotSha256": "1065a4d82a756cd3b0e729e1c44ac489f36db97fd26790b9c3f9ad2a0d9289f0"
       },
       {
         "width": 320,
@@ -145,37 +145,37 @@
       "story-pair": {
         "pass": true,
         "evidence": "evidence/journey-4.json",
-        "evidenceSha256": "8a0134f794eeb5de57cdea22368a93c03fe1cafea7a7280cb29c0cdbd55d27f3"
+        "evidenceSha256": "13f77a9d97baafc64d32c6ba861fdd43d9c692c18610692d501731e1a7d7e9e4"
       },
       "balance-anchor": {
         "pass": true,
         "evidence": "evidence/native-motion.json",
-        "evidenceSha256": "0aab01743fbd33f2a067cee6243e291b90c5f2f331dca2054e818584b6617961"
+        "evidenceSha256": "a40025c1bdee6522de1cf87c0087a5f22535f7a94bc58b68528fc70473b73966"
       },
       "retry-and-reset": {
         "pass": true,
         "evidence": "evidence/native-motion.json",
-        "evidenceSha256": "0aab01743fbd33f2a067cee6243e291b90c5f2f331dca2054e818584b6617961"
+        "evidenceSha256": "a40025c1bdee6522de1cf87c0087a5f22535f7a94bc58b68528fc70473b73966"
       },
       "compare-record": {
         "pass": true,
         "evidence": "evidence/compare-record.json",
-        "evidenceSha256": "86ecce44a47d3adff6a3626d6de6bf1578fd9673eb7fe39de8d414f6293151eb"
+        "evidenceSha256": "1a80b244f57b420a3217ac345647920c5c3a3bc6fc1a4bc15726f7b13bb70c60"
       },
       "no-early-reveal": {
         "pass": true,
         "evidence": "evidence/compare-record.json",
-        "evidenceSha256": "86ecce44a47d3adff6a3626d6de6bf1578fd9673eb7fe39de8d414f6293151eb"
+        "evidenceSha256": "1a80b244f57b420a3217ac345647920c5c3a3bc6fc1a4bc15726f7b13bb70c60"
       },
       "quiz-and-bonus": {
         "pass": true,
         "evidence": "evidence/journey-4.json",
-        "evidenceSha256": "8a0134f794eeb5de57cdea22368a93c03fe1cafea7a7280cb29c0cdbd55d27f3"
+        "evidenceSha256": "13f77a9d97baafc64d32c6ba861fdd43d9c692c18610692d501731e1a7d7e9e4"
       },
       "asset-fallback": {
         "pass": true,
         "evidence": "evidence/journey-4-fallback.json",
-        "evidenceSha256": "b194b3c71c56bf70797625ad6ff01419218fbda8f39cc1fa22e2aee2876c1950"
+        "evidenceSha256": "4b7e0148cd87fe2e0de0f5a69c76a72f4e3c47cc2c59db2ed6da5265696d6bab"
       }
     },
     "positions": [
@@ -188,7 +188,7 @@
             "cubes": []
           },
           {
-            "panDelta": -17.72,
+            "panDelta": -17.68,
             "cubes": [
               {
                 "x": 32.46,
@@ -199,7 +199,7 @@
             ]
           },
           {
-            "panDelta": -13.33,
+            "panDelta": -13.16,
             "cubes": [
               {
                 "x": 26.26,
@@ -216,7 +216,7 @@
             ]
           },
           {
-            "panDelta": -8.95,
+            "panDelta": -8.92,
             "cubes": [
               {
                 "x": 20.06,
@@ -239,7 +239,7 @@
             ]
           },
           {
-            "panDelta": -4.57,
+            "panDelta": -4.53,
             "cubes": [
               {
                 "x": 13.86,
@@ -268,7 +268,7 @@
             ]
           },
           {
-            "panDelta": -0.2,
+            "panDelta": -0.16,
             "cubes": [
               {
                 "x": 7.66,
@@ -470,7 +470,7 @@
             "cubes": []
           },
           {
-            "panDelta": -32.51,
+            "panDelta": -32.74,
             "cubes": [
               {
                 "x": 57.85,
@@ -481,7 +481,7 @@
             ]
           },
           {
-            "panDelta": -23.78,
+            "panDelta": -23.79,
             "cubes": [
               {
                 "x": 46.8,
@@ -502,19 +502,19 @@
             "cubes": [
               {
                 "x": 35.75,
-                "y": 3.97,
+                "y": 3.96,
                 "width": 19.5,
                 "inside": true
               },
               {
                 "x": 57.85,
-                "y": 3.97,
+                "y": 3.96,
                 "width": 19.5,
                 "inside": true
               },
               {
                 "x": 79.95,
-                "y": 3.97,
+                "y": 3.96,
                 "width": 19.5,
                 "inside": true
               }
@@ -598,7 +598,7 @@
           "retryPassed": true
         },
         "reset": {
-          "panDelta": -37.12,
+          "panDelta": -37.31,
           "cubes": []
         }
       },
@@ -611,7 +611,7 @@
             "cubes": []
           },
           {
-            "panDelta": -31.58,
+            "panDelta": -31.5,
             "cubes": [
               {
                 "x": 57.85,
@@ -626,13 +626,13 @@
             "cubes": [
               {
                 "x": 46.8,
-                "y": 3.96,
+                "y": 3.97,
                 "width": 19.5,
                 "inside": true
               },
               {
                 "x": 68.9,
-                "y": 3.96,
+                "y": 3.97,
                 "width": 19.5,
                 "inside": true
               }
@@ -666,25 +666,25 @@
             "cubes": [
               {
                 "x": 24.7,
-                "y": 3.97,
+                "y": 3.96,
                 "width": 19.5,
                 "inside": true
               },
               {
                 "x": 46.8,
-                "y": 3.97,
+                "y": 3.96,
                 "width": 19.5,
                 "inside": true
               },
               {
                 "x": 68.9,
-                "y": 3.97,
+                "y": 3.96,
                 "width": 19.5,
                 "inside": true
               },
               {
                 "x": 91,
-                "y": 3.97,
+                "y": 3.96,
                 "width": 19.5,
                 "inside": true
               }
@@ -695,31 +695,31 @@
             "cubes": [
               {
                 "x": 13.65,
-                "y": 3.97,
+                "y": 3.96,
                 "width": 19.5,
                 "inside": true
               },
               {
                 "x": 35.75,
-                "y": 3.97,
+                "y": 3.96,
                 "width": 19.5,
                 "inside": true
               },
               {
                 "x": 57.85,
-                "y": 3.97,
+                "y": 3.96,
                 "width": 19.5,
                 "inside": true
               },
               {
                 "x": 79.95,
-                "y": 3.97,
+                "y": 3.96,
                 "width": 19.5,
                 "inside": true
               },
               {
                 "x": 102.05,
-                "y": 3.97,
+                "y": 3.96,
                 "width": 19.5,
                 "inside": true
               }
@@ -1439,9 +1439,10 @@
         {
           "name": "ending-fallback",
           "path": "evidence/bab6-1-ending-fallback.png",
-          "sha256": "ee0e357f90a255231bf44fdaddbfdffeccec3faea8dbd799d15922a481a11b3e"
+          "sha256": "124b855191aaff7d50e60de51cbf6954c94a196f7e4a8db0b954dd4c627edfb3"
         }
-      ]
+      ],
+      "closing": "\nTeroka\nCuba\nIngat\nPengukuhan\nMisi Berjaya!\nSuku Penyu\nReben biru sudah menghias papan tanda.\n\n“Reben biru muat pada papan!” kata Aina. Suku tersenyum. “Kita rapatkan hujung kiri kedua-dua reben. Hujung reben biru sampai lebih jauh. Sebab itulah reben biru lebih panjang.”\n\nAudio Leda cerita penutup belum lengkap.\nLihat sambutan\nCuba Bonus"
     },
     {
       "m": 2,
@@ -1551,14 +1552,15 @@
         {
           "name": "teroka-1",
           "path": "evidence/bab6-2-teroka-1.png",
-          "sha256": "5ba6ffe1a45d364c984c2b331d94cc74c230d2628b1cb581c4dfcfb47c33dcb5"
+          "sha256": "cc5b61f0e6570bc652bc187ae9491bce3f9c9b3db44d93daae23249536d346a0"
         },
         {
           "name": "ending-fallback",
           "path": "evidence/bab6-2-ending-fallback.png",
           "sha256": "525fb4e0d4a283be4afe71afa5c62a86cd1e49abacd484ed8116c058e0e74df7"
         }
-      ]
+      ],
+      "closing": "ngat\nPengukuhan\nMisi Berjaya!\nSuku Penyu\nJalur biru sudah menjadi jambatan mainan.\nJalur biru\n5 klip\nJalur kuning\n4 klip\n\nSyabas! Jalur biru panjangnya lima klip. Jalur kuning empat klip. Semua klip sama saiz. Jadi jalur biru lebih panjang. Kita pilih jalur biru untuk jambatan. Terima kasih kerana membantu Suku!\n\nLihat sambutan\nCuba Bonus"
     },
     {
       "m": 3,
@@ -1673,9 +1675,10 @@
         {
           "name": "ending-fallback",
           "path": "evidence/bab6-3-ending-fallback.png",
-          "sha256": "6b27089b5f5be42bb6e36696341902049c38687d5a70b584acae2dc657a66e0a"
+          "sha256": "71e167385b5033404850f912c6ed75fbabc12058567b54d3279d1a80ad20d3cc"
         }
-      ]
+      ],
+      "closing": "!\n\n5 / 5\nMisi\nTeroka\nCuba\nIngat\nPengukuhan\nMisi Berjaya!\nSuku Penyu\nMangga sudah dimasukkan ke dalam bakul.\n\nAdam masukkan mangga ke dalam bakul. “Mengapa bukan betik?” tanya Aina. Suku tunjuk penimbang. “Piring betik turun. Piring mangga naik. Jadi, mangga lebih ringan.”\n\nAudio Leda cerita penutup belum lengkap.\nLihat sambutan\nCuba Bonus"
     },
     {
       "m": 5,
@@ -1792,7 +1795,8 @@
           "path": "evidence/bab6-5-ending-fallback.png",
           "sha256": "bee176cfe1287a2c2c3518e99a5da29e2b83d3a44a22e39e9aea55fef0020dd3"
         }
-      ]
+      ],
+      "closing": "a Suku: Mati\n\nJejak Suku\n\nMisi selesai!\n\n5 / 5\nMisi\nTeroka\nCuba\nIngat\nPengukuhan\nMisi Berjaya!\nJag A kini berisi setengah.\nJag A: setengah\nJag B: suku\nJag C: setengah\nJag D: penuh\n\nSyabas! Jag A sudah berisi setengah. Parasnya kini sama dengan Jag C kerana kedua-dua jag seiras. Terima kasih kerana membantu Suku!\n\nLihat sambutan\nCuba Bonus"
     },
     {
       "m": 6,
@@ -1914,7 +1918,8 @@
           "path": "evidence/bab6-6-ending-fallback.png",
           "sha256": "ff6f03866dd56d47cec67a528f41f83b8c15eac8673ce64f770914f0de9ca69a"
         }
-      ]
+      ],
+      "closing": "\n\n5 / 5\nMisi\nTeroka\nCuba\nIngat\nPengukuhan\nMisi Berjaya!\nBekas yang sama dan pokok sudah disiram.\nBekas A: 4 cawan\nBekas B: 6 cawan\n\nSyabas! Bekas B ada lebih banyak air. Enam cawan lebih daripada empat cawan. Kedua-duanya disukat dengan cawan yang sama. Pokok pun sudah disiram. Terima kasih kerana membantu Suku!\n\nLihat sambutan\nCuba Bonus"
     },
     {
       "m": 7,
@@ -2035,7 +2040,8 @@
           "path": "evidence/bab6-7-ending-fallback.png",
           "sha256": "3bfe5aa4eea9d130c416e152cece9604f2cc333378e28e1cd2a0871e7b8ee0f6"
         }
-      ]
+      ],
+      "closing": "uba\nIngat\nPengukuhan\nMisi Berjaya!\nTali sudah dipasang. Beg ringan sudah dipilih. Pokok sudah disiram.\nTali A: 5 klip\nBeg D: 3 kiub\nJag B: 4 cawan\n\nSyabas! Tali A muat kerana panjangnya lima klip. Beg D lebih ringan kerana timbangannya tiga kiub. Jag B cukup tepat, empat cawan. Terima kasih kerana membantu Suku!\n\nLihat sambutan\nCuba Bonus"
     }
   ],
   "compare": [

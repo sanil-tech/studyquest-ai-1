@@ -1,11 +1,11 @@
 {
   "ukur-jisim": {
-    "version": "40b85b6a18f5c234df98254a18cad5ff8ecfe1d8c439b6fda0bb7a6addd00ce6",
+    "version": "2bdcfe26c1e372a405a1e212152a709eeb5b38b752ea8d43eb06a86559eb55f7",
     "engine": "browser",
     "browserVersion": "158.0.8127.0",
-    "draftSource": "bbbdf93f2e2d4f63e916b76aadb973d219081061",
+    "draftSource": "3fe7c02a76262fa53a819a9bf00f09cf4c94dd27",
     "artifact": "docs/studyquest/evidence/bab6-preflight-milestone-2026-12-15.json",
-    "buildHash": "cb5437b77d0ad92aaa5dca73c5560cd1fd0680362544c0ec3fce935f0af35c65",
+    "buildHash": "7b2d6dc02b3dab135b50705eaec997893f5b07c34d60d3836ff016380cb49382",
     "buildFiles": [
       "site/badges-HKNOPZ3S.mp3",
       "site/draft-commit.txt",
@@ -73,7 +73,7 @@
         "mediaMatches": false,
         "cssOverride": false,
         "screenshot": "evidence/390-no-preference-balance-5.png",
-        "screenshotSha256": "7b8603bb40afac897ffb05082a73995f6054730cf24a671d56fb3321be6ebed1"
+        "screenshotSha256": "55d5941557a7426d53b3d36abda4c7c8beebba569a0c3b81b11e7c9b3ff6d4ca"
       },
       {
         "width": 768,
@@ -83,7 +83,7 @@
         "mediaMatches": false,
         "cssOverride": false,
         "screenshot": "evidence/768-no-preference-balance-5.png",
-        "screenshotSha256": "5c8d322d1df86ef08f3710d4fdd615a45dd9584399ab8c349cee5adb3ce639cf"
+        "screenshotSha256": "434202c74a15a85f7be8e9371f0ae56c0f2adb09b7382006443a9ffd181aee34"
       },
       {
         "width": 1024,
@@ -93,7 +93,7 @@
         "mediaMatches": false,
         "cssOverride": false,
         "screenshot": "evidence/1024-no-preference-balance-5.png",
-        "screenshotSha256": "9d4c1b9afc4a84fdb5d813f7a4abbfb7bb20004213615e0b110d9245db2e59fb"
+        "screenshotSha256": "1065a4d82a756cd3b0e729e1c44ac489f36db97fd26790b9c3f9ad2a0d9289f0"
       },
       {
         "width": 320,
@@ -140,37 +140,37 @@
       "story-pair": {
         "pass": true,
         "evidence": "evidence/journey-4.json",
-        "evidenceSha256": "8a0134f794eeb5de57cdea22368a93c03fe1cafea7a7280cb29c0cdbd55d27f3"
+        "evidenceSha256": "13f77a9d97baafc64d32c6ba861fdd43d9c692c18610692d501731e1a7d7e9e4"
       },
       "balance-anchor": {
         "pass": true,
         "evidence": "evidence/native-motion.json",
-        "evidenceSha256": "0aab01743fbd33f2a067cee6243e291b90c5f2f331dca2054e818584b6617961"
+        "evidenceSha256": "a40025c1bdee6522de1cf87c0087a5f22535f7a94bc58b68528fc70473b73966"
       },
       "retry-and-reset": {
         "pass": true,
         "evidence": "evidence/native-motion.json",
-        "evidenceSha256": "0aab01743fbd33f2a067cee6243e291b90c5f2f331dca2054e818584b6617961"
+        "evidenceSha256": "a40025c1bdee6522de1cf87c0087a5f22535f7a94bc58b68528fc70473b73966"
       },
       "compare-record": {
         "pass": true,
         "evidence": "evidence/compare-record.json",
-        "evidenceSha256": "86ecce44a47d3adff6a3626d6de6bf1578fd9673eb7fe39de8d414f6293151eb"
+        "evidenceSha256": "1a80b244f57b420a3217ac345647920c5c3a3bc6fc1a4bc15726f7b13bb70c60"
       },
       "no-early-reveal": {
         "pass": true,
         "evidence": "evidence/compare-record.json",
-        "evidenceSha256": "86ecce44a47d3adff6a3626d6de6bf1578fd9673eb7fe39de8d414f6293151eb"
+        "evidenceSha256": "1a80b244f57b420a3217ac345647920c5c3a3bc6fc1a4bc15726f7b13bb70c60"
       },
       "quiz-and-bonus": {
         "pass": true,
         "evidence": "evidence/journey-4.json",
-        "evidenceSha256": "8a0134f794eeb5de57cdea22368a93c03fe1cafea7a7280cb29c0cdbd55d27f3"
+        "evidenceSha256": "13f77a9d97baafc64d32c6ba861fdd43d9c692c18610692d501731e1a7d7e9e4"
       },
       "asset-fallback": {
         "pass": true,
         "evidence": "evidence/journey-4-fallback.json",
-        "evidenceSha256": "b194b3c71c56bf70797625ad6ff01419218fbda8f39cc1fa22e2aee2876c1950"
+        "evidenceSha256": "4b7e0148cd87fe2e0de0f5a69c76a72f4e3c47cc2c59db2ed6da5265696d6bab"
       }
     },
     "geometry": [
@@ -192,7 +192,7 @@
         "unique": 1,
         "inBounds": 1,
         "maxOffsetPx": 2.22,
-        "panDelta": -17.72
+        "panDelta": -17.68
       },
       {
         "width": 320,
@@ -202,7 +202,7 @@
         "unique": 2,
         "inBounds": 2,
         "maxOffsetPx": 2.22,
-        "panDelta": -13.33
+        "panDelta": -13.16
       },
       {
         "width": 320,
@@ -212,7 +212,7 @@
         "unique": 3,
         "inBounds": 3,
         "maxOffsetPx": 2.22,
-        "panDelta": -8.95
+        "panDelta": -8.92
       },
       {
         "width": 320,
@@ -222,7 +222,7 @@
         "unique": 4,
         "inBounds": 4,
         "maxOffsetPx": 2.22,
-        "panDelta": -4.57
+        "panDelta": -4.53
       },
       {
         "width": 320,
@@ -232,7 +232,7 @@
         "unique": 5,
         "inBounds": 5,
         "maxOffsetPx": 2.22,
-        "panDelta": -0.2
+        "panDelta": -0.16
       },
       {
         "width": 390,
@@ -312,7 +312,7 @@
         "unique": 1,
         "inBounds": 1,
         "maxOffsetPx": 3.96,
-        "panDelta": -32.51
+        "panDelta": -32.74
       },
       {
         "width": 768,
@@ -322,7 +322,7 @@
         "unique": 2,
         "inBounds": 2,
         "maxOffsetPx": 3.96,
-        "panDelta": -23.78
+        "panDelta": -23.79
       },
       {
         "width": 768,
@@ -331,7 +331,7 @@
         "observed": 3,
         "unique": 3,
         "inBounds": 3,
-        "maxOffsetPx": 3.97,
+        "maxOffsetPx": 3.96,
         "panDelta": -15.95
       },
       {
@@ -372,7 +372,7 @@
         "unique": 1,
         "inBounds": 1,
         "maxOffsetPx": 3.96,
-        "panDelta": -31.58
+        "panDelta": -31.5
       },
       {
         "width": 1024,
@@ -381,7 +381,7 @@
         "observed": 2,
         "unique": 2,
         "inBounds": 2,
-        "maxOffsetPx": 3.96,
+        "maxOffsetPx": 3.97,
         "panDelta": -23.75
       },
       {
@@ -401,7 +401,7 @@
         "observed": 4,
         "unique": 4,
         "inBounds": 4,
-        "maxOffsetPx": 3.97,
+        "maxOffsetPx": 3.96,
         "panDelta": -8.15
       },
       {
@@ -411,7 +411,7 @@
         "observed": 5,
         "unique": 5,
         "inBounds": 5,
-        "maxOffsetPx": 3.97,
+        "maxOffsetPx": 3.96,
         "panDelta": -0.35
       },
       {
