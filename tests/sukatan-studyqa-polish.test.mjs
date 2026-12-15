@@ -1,0 +1,30 @@
+import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
+import test from "node:test";
+import React from "react";
+import {renderToStaticMarkup} from "react-dom/server";
+import {transform} from "esbuild";
+const f=p=>readFile(new URL("../"+p,import.meta.url),"utf8");
+test("Sukat core #1 keeps the three countable cup symbols but hides its total until success",async()=>{
+ const d=(await f("src/components/lesson/SukatanDiagram.jsx")).replace('from "react"','from '+JSON.stringify(import.meta.resolve("react"))).replace(/^import "\.\/sukatanVisualCue\.css";$/m,"").replace(/^import \{ BodyCompare, BodyMeasurePhoto \}.*$/m,"const BodyCompare=()=>null,BodyMeasurePhoto=()=>null;");
+ const {code}=await transform(d,{loader:"jsx",format:"esm"});
+ const {default:Diagram}=await import("data:text/javascript;base64,"+Buffer.from(code).toString("base64"));
+ const spec={kind:"volume",mode:"record",rows:[{label:"Jag",amount:3}],unit:"cawan"};
+ const display=hideRecordedCount=>renderToStaticMarkup(React.createElement(Diagram,{spec,hideRecordedCount}));
+ const before=display(true),after=display(false);
+ assert.equal((before.match(/class="sq-sukatan-unit"/g)||[]).length,3);
+ assert.doesNotMatch(before,/>3 cawan</);
+ assert.match(after,/>3 cawan</);
+ const journey=await f("src/components/lesson/StudioDraftJourney.jsx");
+ assert.match(journey,/const hideRecordedCount=!live&&media.kind==="sukat-cecair"&&qIndex===0&&!right/);
+});
+test("Empty-jug retry uses its own existing audio and instruction; the next step retains its half-fill hint",async()=>{
+ const journey=await f("src/components/lesson/StudioDraftJourney.jsx");
+ assert.match(journey,/emptyJugRetry=!live&&media.kind==="kenali-cecair"&&taskIndex===0&&step===0/);
+ assert.match(journey,/emptyJugRetry\?stepSpec\?\.say:stepSpec\?\.hint\|\|task.hint/);
+ assert.match(journey,/emptyJugRetry\?"cuba-"\+taskIndex\+"-"\+step/);
+ const data=JSON.parse(await f("src/data/kssr/draf-studio-bab6.json"));
+ const [first,second]=data.find(x=>x.id==="kenali-cecair").cuba[0].steps;
+ assert.equal(first.say,"Sentuh gambar jag yang kosong.");
+ assert.match(second.hint,/Setengah/);
+});
