@@ -1,0 +1,38 @@
+{
+  "pola-bentuk-3d": [
+    "Kubus, silinder, kubus, silinder, kosong. Bentuk apakah yang seterusnya?",
+    "Kon, kon, sfera, kon, kon, kosong. Pilih bentuk yang hilang.",
+    "Sfera, kuboid, sfera, kosong. Pilih bentuk yang hilang.",
+    "Kubus, kon, silinder, kubus, kosong, silinder. Apakah yang hilang?",
+    "Yang manakah mengulang kuboid, sfera?",
+    "Apakah kumpulan terpendek yang berulang: kon, silinder, silinder, kon, silinder, silinder?",
+    "Sfera, kosong, kubus, sfera, sfera, kubus. Pilih bentuk yang hilang.",
+    "Kuboid, kon, sfera, kuboid, kon, sfera. Pilih dua bentuk seterusnya.",
+    "Baris mana yang tidak mengikuti pola kubus, kon?",
+    "Kon, silinder, sfera, kosong, silinder, sfera. Pilih bentuk yang hilang."
+  ],
+  "pola-bentuk-2d": [
+    "Bulatan, segi tiga, bulatan, segi tiga, kosong. Pilih bentuk seterusnya.",
+    "Segi empat sama, segi empat sama, bulatan, segi empat sama, segi empat sama, kosong. Pilih bentuk yang hilang.",
+    "Segi tiga, bulatan, segi empat tepat, segi tiga, kosong, segi empat tepat. Pilih bentuk yang hilang.",
+    "Pola manakah mengulang segi tiga dan segi empat sama?",
+    "Segi empat tepat, bulatan, segi empat tepat, kosong. Pilih bentuk yang hilang.",
+    "Apakah kumpulan terpendek yang berulang dari kiri: bulatan, bulatan, segi tiga, bulatan, bulatan, segi tiga?",
+    "Segi empat sama, kosong, bulatan, segi empat sama, segi tiga, bulatan. Pilih bentuk di ruang kosong.",
+    "Bulatan, segi tiga, segi empat sama, bulatan, segi tiga, segi empat sama. Pilih dua bentuk seterusnya.",
+    "Pilih baris yang merosakkan pola segi tiga, bulatan.",
+    "Pola menggunakan bulatan, segi tiga, bulatan, segi tiga. Jika semua kad ditukar kepada warna biru, adakah pola bentuk masih sama?"
+  ],
+  "selesaikan-bentuk": [
+    "Apakah bentuk rata yang terhasil jika Aina menyurih tapak silinder?",
+    "Adam cari blok yang ada satu bucu dan satu permukaan rata. Blok mana?",
+    "Aina susun pola ini. Apakah bentuk di tempat kelapan?",
+    "Adam perlukan kepingan rata dengan tiga bucu untuk layar poster. Pilih kepingan.",
+    "Adam mahu dua kad dengan jumlah tujuh sisi lurus. Pilih satu pasangan yang sesuai.",
+    "Aina surih satu muka kubus. Apakah bentuk pada kertas?",
+    "Aina mahu memilih kad yang tidak mempunyai sisi lurus untuk roda poster. Bentuk apa sesuai?",
+    "Pola hiasan ialah bulatan, segi empat sama, segi tiga. Pilih dua bentuk pertama untuk kumpulan baharu.",
+    "Apakah bentuk kepala dan badan robot dalam gambar?",
+    "Kad A berbentuk bulatan. Kad B berbentuk segi tiga. Kad manakah sesuai untuk satu tanda dengan tiga sisi lurus?"
+  ]
+}
