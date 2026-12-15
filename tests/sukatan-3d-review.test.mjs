@@ -40,3 +40,18 @@ test("reben mula teranjak, guna satu garisan dan kekal panjang apabila digerakka
  assert.doesNotMatch(before,/data-ribbon-end/);
  assert.equal((finish.match(/data-ribbon-end=/g)||[]).length,2);
 });
+
+test("Teroka 2: piring kosong mendatar dahulu, kemudian dua buah dan lengan jelas",()=>{
+  const spec=missions.find(x=>x.id==="kenali-jisim").teroka[1].visual;
+  const drawDemo=demoWeigh=>view(Diagram,{spec,visualTheme:"kenali-jisim",showEmptyBaseline:true,demoWeigh});
+  const empty=drawDemo(0), filled=drawDemo(2);
+  assert.match(empty,/Penimbang kosong\. Kedua-dua piring sama tinggi\./);
+  assert.match(empty,/Piring kiri.*Piring kanan/);
+  assert.doesNotMatch(empty,/data-jisim-prop=/);
+  assert.equal((empty.match(/translateY\(0px\)/g)||[]).length,2);
+  assert.match(filled,/Piring betik turun\. Piring mangga naik\./);
+  assert.match(filled,/data-jisim-prop="papaya".*data-jisim-prop="mango"/);
+  assert.match(filled,/translateY\(15px\).*translateY\(-15px\)/);
+  assert.match(filled,/gradientUnits="userSpaceOnUse"/);
+  assert.equal((filled.match(/clip-path="url\(#jisim[^"]+-cell\)"/g)||[]).length,2);
+});
