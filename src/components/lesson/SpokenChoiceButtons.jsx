@@ -22,7 +22,7 @@ export default function SpokenChoiceButtons({plan,choices,label,selected,locked,
    onStatus={status=>setNow(state=>spokenChoiceState(state,{step:now.step,status},plan.length))} reportPauses/>}
   <div role="group" aria-label={label} className="mx-auto grid w-full grid-cols-1 gap-2 sm:grid-cols-2"
    data-suku-actions={locked?undefined:plan&&enabled?(active&&now.status==="ended"?"ready":undefined):groupCue}>
-   {choices.map((choice,i)=><button type="button" key={i} className={WANG_BUTTON+" w-full leading-snug"}
+   {choices.map((choice,i)=><button type="button" key={i} className={WANG_BUTTON+" w-full min-w-0 max-w-full whitespace-normal break-words leading-snug"}
     aria-pressed={selected===i} disabled={locked} data-suku-option-speaking={talking===i?"true":undefined}
     onClick={()=>{setNow(initial);onChoose(i);}}>{renderChoice?renderChoice(choice,i):choice}</button>)}
   </div>
