@@ -1,6 +1,8 @@
 import React from "react";
 import "./sukatanVisualCue.css";
 import { BodyCompare, BodyMeasurePhoto } from "./SukatanBodyVisual";
+import { PanjangBar3D, PanjangScene3D } from "./Panjang3DProps";
+import { Jisim3DProp, hasJisim3DProp } from "./Jisim3DProps";
 
 const COLORS={biru:"#2563eb",kuning:"#cb8100",jingga:"#ea580c",ungu:"#7e22ce",hijau:"#15803d",merah:"#dc2626"};
 const color=(label,i)=>Object.keys(COLORS).find(c=>label?.toLowerCase().includes(c)) ? COLORS[Object.keys(COLORS).find(c=>label.toLowerCase().includes(c))] : ["#0369a1","#a16207","#15803d","#7e22ce"][i%4];
@@ -63,7 +65,8 @@ function units(n,unit,_max=8,size=1,x=0,y=0){
  });
 }
 const showARealLength=spec=>spec.mode!=="distance"&&spec.mode!=="align"&&!spec.offsets?.some(Boolean);
-function Bars({spec,phase=-1,task,onPick,options=[],done=false,spokenChoice,cueInProgress,demoMoved,demoUnits,hideFocus,measureCounts,hideRecordedCount=false}){
+function Bars({spec,phase=-1,task,onPick,options=[],done=false,spokenChoice,cueInProgress,demoMoved,demoUnits,hideFocus,measureCounts,hideRecordedCount=false,visualTheme}){
+ const depth=visualTheme==="kenali-panjang";
  const def=React.useId().replaceAll(":","");
  const rows=spec.rows||[];
  const unitScale=r=>spec.mode==="body-compare"?r.unitSize/20:spec.mode==="different-units"?r.unitSize/16:1;
@@ -95,19 +98,19 @@ function Bars({spec,phase=-1,task,onPick,options=[],done=false,spokenChoice,cueI
   return <div key={r.label} className={`sq-sukatan-measure rounded-xl border border-[#D8E5DF] bg-white p-2 ${boundary(focus&&focus===r.label.toLowerCase())}`} data-suku-diagram-spoken={named||undefined}>
    <p className={labelClass}>{spec.mode==="distance"&&spec.origin?spec.origin+" → ":""}{r.label}</p>
    <svg viewBox={`0 0 ${width} 68`} className="mx-auto block w-full" role={ownHit||slotHits?"group":"img"} aria-label={r.label}>
-    <defs><linearGradient id={def+"-r"+i} x1="0%" x2="0%" y1="0%" y2="100%"><stop stopColor="#fff"/><stop offset=".48" stopColor={rcol}/><stop offset="1" stopColor={rcol} stopOpacity=".78"/></linearGradient></defs>
+    <defs><linearGradient id={def+"-r"+i} x1="0%" x2="0%" y1="0%" y2="100%"><stop stopColor="#fff"/><stop offset=".48" stopColor={rcol}/><stop offset="1" stopColor={rcol} stopOpacity=".78"/></linearGradient><linearGradient id={def+"-trail"+i} x2="0%" y2="100%"><stop stopColor="#fff0ce"/><stop offset="1" stopColor="#c99452"/></linearGradient></defs>
     <path d={`M${left} 51 H${Math.min(width-12,left+total+shift)}`} stroke="#EDF3F0" strokeWidth="3" strokeLinecap="round" />
     <path d={`M${left} 5 V60`} stroke={focusStart?"#a16207":"#64748b"} strokeWidth={focusStart?3:2} strokeDasharray="4 3" data-suku-focus={focusStart&&cueInProgress||undefined}/>
     {measureCounts&&phase===i&&show<r.amount&&<path d={`M${left+show*32+2} 36 h28 v17 h-28z`} fill="none" stroke="#879D91" strokeWidth="1.5" strokeDasharray="3 3"/>}
     {spec.mode==="distance"?<g {...hit} className={ownHit?"sq-sukatan-hit":undefined}>
-      <path d={`M${left} 37 H${end}`} stroke="#e7d8ac" strokeWidth="15" strokeLinecap="round"/>
+      <path d={`M${left} 37 H${end}`} stroke={depth?`url(#${def}-trail${i})`:"#e7d8ac"} strokeWidth="15" strokeLinecap="round"/>
       <path d={`M${left} 37 H${end}`} stroke={rcol} strokeWidth="3" strokeDasharray="5 5"/>
       {cueInProgress&&!hideFocus&&!task&&<path className="sq-sukatan-distance-guide" pathLength="100" d={`M${left} 37 H${end}`} stroke={rcol} strokeWidth="4" strokeLinecap="round" fill="none"/>}
-      <g transform={`translate(${left} 35)`} data-suku-focus={cueInProgress&&focusStart||undefined}><path d="M-16 -3 L0 -18 L16 -3 Z" fill="#a43b19" stroke="#7c2d12" strokeWidth="2"/><path d="M-12 -3 H12 V11 H-12 Z" fill="#fde68a" stroke="#92400e" strokeWidth="2"/><path d="M-3 11 V2 H3 V11" fill="#78350f"/></g>
-      {/bakul/i.test(r.label)?<g transform={`translate(${end} 35)`}><path d="M-9 0 Q0 -16 9 0" fill="none" stroke="#92400e" strokeWidth="3"/><path d="M-15 0 H15 L11 13 H-11 Z" fill="#eab96d" stroke="#78350f" strokeWidth="2"/><path d="M-9 3 l2 8 M0 2 v10 M9 3 l-2 8" stroke="#a16207" strokeWidth="1.5"/></g>:<text x={end} y="37" fontSize="23" textAnchor="middle">{sukatanIcon(r.label)||"●"}</text>}
+      {depth?<g data-suku-focus={cueInProgress&&focusStart||undefined}><PanjangScene3D kind={/bangku/i.test(spec.origin||"")?"bangku":"pondok"} x={left} bottom={44} height={35} maxWidth={43}/></g>:<g transform={`translate(${left} 35)`} data-suku-focus={cueInProgress&&focusStart||undefined}><path d="M-16 -3 L0 -18 L16 -3 Z" fill="#a43b19" stroke="#7c2d12" strokeWidth="2"/><path d="M-12 -3 H12 V11 H-12 Z" fill="#fde68a" stroke="#92400e" strokeWidth="2"/><path d="M-3 11 V2 H3 V11" fill="#78350f"/></g>}
+      {depth?<PanjangScene3D kind={/pintu/i.test(r.label)?"pintu":"bakul"} x={end} bottom={44} height={34} maxWidth={41}/>: /bakul/i.test(r.label)?<g transform={`translate(${end} 35)`}><path d="M-9 0 Q0 -16 9 0" fill="none" stroke="#92400e" strokeWidth="3"/><path d="M-15 0 H15 L11 13 H-11 Z" fill="#eab96d" stroke="#78350f" strokeWidth="2"/><path d="M-9 3 l2 8 M0 2 v10 M9 3 l-2 8" stroke="#a16207" strokeWidth="1.5"/></g>:<text x={end} y="37" fontSize="23" textAnchor="middle">{sukatanIcon(r.label)||"●"}</text>}
       {ownHit&&<rect className="sq-sukatan-hit-area" x={end-28} y="4" width="56" height="58" rx="9"/>}
     </g>:<g className={ownHit?"sq-sukatan-shift sq-sukatan-hit":"sq-sukatan-shift"} style={{transform:`translateX(${shift}px)`}} {...hit}>
-       {movingBody?<><path d={`M${left} 13 H${end} l-6 ${h/2} 6 ${h/2} H${left} Z`} fill={`url(#${def}-r${i})`} stroke={rcol} strokeWidth="1.5"/><path d={`M${left+4} 17 H${end-8}`} stroke="#fff" strokeOpacity=".72" strokeDasharray="2 3"/></>:
+       {depth&&!displayed?<PanjangBar3D x={left} y={13} length={total} height={h} label={r.label} tint={rcol}/>:movingBody?<><path d={`M${left} 13 H${end} l-6 ${h/2} 6 ${h/2} H${left} Z`} fill={`url(#${def}-r${i})`} stroke={rcol} strokeWidth="1.5"/><path d={`M${left+4} 17 H${end-8}`} stroke="#fff" strokeOpacity=".72" strokeDasharray="2 3"/></>:
        /pensel/i.test(r.label)?<><path d={`M${left} 13 H${end-15} L${end} ${13+h/2} L${end-15} ${13+h} H${left} Z`} fill="#efbd4c" stroke="#6b4a20" strokeWidth="1.3"/><path d={`M${end-15} 13 L${end} ${13+h/2} L${end-15} ${13+h} Z`} fill="#f4d7a8"/><path d={`M${end-5} ${13+h*.33} L${end} ${13+h/2} L${end-5} ${13+h*.67} Z`} fill="#26323b"/><rect x={left} y="13" width="14" height={h} fill="#e68a96"/></>:
        /penyepit/i.test(r.label)?<><rect x={left} y="13" rx="3" width={total} height={h} fill="#dfb077" stroke="#734323" strokeWidth="1.5"/><path d={`M${left+3} ${13+h/2} H${end-5} M${left+total*.45} 13 V${13+h}`} stroke="#734323" strokeWidth="1.4"/></>:
        /kayu/i.test(r.label)?<><rect x={left} y="13" rx="3" width={total} height={h} fill="#ce9a62" stroke="#734323" strokeWidth="1.5"/><path d={`M${left+6} 17 H${end-6} M${left+16} ${13+h-4} H${end-12}`} stroke="#93603a" strokeWidth="1" strokeLinecap="round"/></>:
@@ -136,7 +139,6 @@ function Bars({spec,phase=-1,task,onPick,options=[],done=false,spokenChoice,cueI
  })}</div>;
 }
 export function RibbonTeachingDiagram({spec,aligned}){
- const uid=React.useId();
  const compare=spec.ribbonStage==="compare";
  const start=49, scale=38, lanes=[54,116];
  return <figure className={chart} aria-label={compare?"Kedua-dua reben bermula pada garisan yang sama. Banding hujung kanan.":aligned?"Kedua-dua reben kini bermula pada satu garisan.":"Reben belum bermula pada garisan yang sama."}>
@@ -150,11 +152,9 @@ export function RibbonTeachingDiagram({spec,aligned}){
     const end=start+len;
     const ink=i===0?"#1d4ed8":"#a16207";
     return <g key={r.label}>
-     <defs><linearGradient id={uid+"-"+i} x2="0%" y2="100%"><stop stopColor={i===0?"#72a4ff":"#ffdc66"}/><stop offset="1" stopColor={i===0?"#2563eb":"#d18d10"}/></linearGradient></defs>
      <text x={start+10} y={y-7} fontSize="13" fontWeight="700" fill={ink}>{r.label}</text>
      <g className="sq-sukatan-shift" data-ribbon-piece={i+1} data-ribbon-length={len} data-ribbon-shift={shift} style={{transform:"translateX("+shift+"px)"}}>
-      <path d={`M${start} ${y} H${end} l-7 10 7 10 H${start} Z`} fill={`url(#${uid}-${i})`} stroke={ink} strokeWidth="1.2"/>
-      <path d={`M${start+4} ${y+4} H${end-9}`} stroke="#fff" strokeOpacity=".7" strokeDasharray="2 3"/>
+      <PanjangBar3D x={start} y={y} length={len} height={20} label={r.label} tint={i===0?"#2563eb":"#d18d10"}/>
       {aligned&&!compare&&<circle cx={start} cy={y+10} r="4" fill="#fff" stroke="#166534" strokeWidth="2"/>}
       {compare&&<g data-ribbon-end={i+1}><path d={`M${end} ${y-3} v28`} stroke={ink} strokeWidth="2.8"/><circle cx={end} cy={y+25} r="4.2" fill={ink}/></g>}
      </g>
@@ -163,14 +163,16 @@ export function RibbonTeachingDiagram({spec,aligned}){
   </svg>
  </figure>;
 }
-function Heights({spec,spokenChoice,cueInProgress,hideFocus}){
+function Heights({spec,spokenChoice,cueInProgress,hideFocus,visualTheme}){
+ const depth=visualTheme==="kenali-panjang";
  const named=label=>spokenChoice&&label.toLowerCase().split(" ").at(-1)===spokenChoice.toLowerCase().split(" ").at(-1);
  const focus=hideFocus?"":spec.focus;
  return <svg viewBox="0 0 340 156" className="mx-auto block max-h-48 w-full" role="img" aria-label="Kedua-dua objek bermula pada tanah yang sama">
- <path d="M15 111 H325 V136 H15 Z" fill="#ebddb4"/>
+ <path d="M15 111 H325 V136 H15 Z" fill={depth?"#f4e9cb":"#ebddb4"}/>
+ {depth&&<path d="M15 115H325v8H15z" fill="#c19456" opacity=".12"/>}
  <path d="M15 111 H325" stroke="#5b3a19" strokeWidth="3" data-suku-focus={cueInProgress&&!hideFocus||undefined}/>
  {spec.rows.map(({label,amount},i)=>{const x=(i+1)*340/(spec.rows.length+1),y=111-amount*11,tropical=/kelapa|pisang/i.test(label),pisang=/pisang/i.test(label);return <g key={label} data-suku-focus={named(label)||undefined} className={named(label)?"sq-sukatan-named":undefined}>
- {tropical?<><path d={`M${x-6} 111 Q${x+2} ${(y+111)/2} ${x-2} ${y+7} H${x+4} Q${x+6} ${(y+111)/2} ${x+7} 111 Z`} fill={pisang?"#88a33c":"#b8854e"} stroke="#6b512b" strokeWidth="1.5"/>
+ {depth?(tropical?<PanjangScene3D kind={pisang?"pisang":"kelapa"} x={x} bottom={111} height={111-y} maxWidth={78}/>:<g transform={`translate(${x+12} ${y}) rotate(90)`}><PanjangBar3D x={0} y={0} length={111-y} height={24} label={label} tint={color(label,i)}/></g>):tropical?<><path d={`M${x-6} 111 Q${x+2} ${(y+111)/2} ${x-2} ${y+7} H${x+4} Q${x+6} ${(y+111)/2} ${x+7} 111 Z`} fill={pisang?"#88a33c":"#b8854e"} stroke="#6b512b" strokeWidth="1.5"/>
  <path d={pisang?`M${x} ${y+16} q-23 -1 -34 -15 q24 -3 34 12 q9 -17 35 -11 q-10 15 -35 14 Z`:`M${x} ${y+9} Q${x-20} ${y-1} ${x-35} ${y+16} Q${x-15} ${y+7} ${x} ${y+13} Q${x+16} ${y+4} ${x+33} ${y+18} Q${x+23} ${y-1} ${x} ${y+9} Z`} fill={pisang?"#4c8e2e":"#287351"} stroke="#20543a" strokeWidth="1.5"/>
  <path d={`M${x} 111 H${x+42} M${x+42} 109 V${y+1} H${x+16}`} fill="none" stroke="#64748b" strokeWidth="1.5" strokeDasharray="4 3"/></>:
  <path d={`M${x} 111 V${y}`} stroke={color(label,i)} strokeWidth="12" strokeLinecap="round"/>}
@@ -197,7 +199,9 @@ function FruitShape({x,y,label}) {
  }
  return <text x={x} y={y+8} fontSize="25" textAnchor="middle">{sukatanIcon(label)||"◉"}</text>
 }
-function Pan({spec,phase=-1,task,done,onPick,options=[],spokenChoice,cueInProgress,hideFocus,demoWeigh,demoWeight}){
+function Pan({spec,phase=-1,task,done,onPick,options=[],spokenChoice,cueInProgress,hideFocus,demoWeigh,demoWeight,visualTheme}){
+ const rich=visualTheme==="kenali-jisim";
+ const massProp=(x,y,label)=>rich&&hasJisim3DProp(label)?<Jisim3DProp x={x} y={y} label={label}/>:<FruitShape x={x} y={y} label={label}/>;
  const defs=React.useId().replaceAll(":","")+"-scale";
  const unitsMode=spec.mode==="units";
  const count=task?.interaction==="add-weight"?Math.min(phase,spec.total):demoWeight?.count??spec.placed;
@@ -216,12 +220,13 @@ function Pan({spec,phase=-1,task,done,onPick,options=[],spokenChoice,cueInProgre
  <svg viewBox="0 0 340 160" className="mx-auto block max-h-52 w-full" role={choices.some(choose)&&place>=2?"group":"img"} aria-label="Penimbang dua piring">
  <defs>
   <linearGradient id={defs+"-body"}><stop stopColor="#40877F"/><stop offset=".52" stopColor="#A1D1C0"/><stop offset="1" stopColor="#2D635E"/></linearGradient>
+  {rich&&<linearGradient id={defs+"-arm"} x2="0%" y2="100%"><stop stopColor="#6fc8ac"/><stop offset=".45" stopColor="#258f79"/><stop offset="1" stopColor="#125e56"/></linearGradient>}
   <linearGradient id={defs+"-dish"} x1="0%" y1="0%" x2="0%" y2="100%"><stop stopColor="#EFF7F8"/><stop offset=".42" stopColor="#C6DAE2"/><stop offset="1" stopColor="#8DAAB7"/></linearGradient>
  </defs>
  <ellipse cx="170" cy="138" rx="51" ry="5" fill="#203A40" opacity=".09"/>
  <path d="M170 67 L147 131 H193 Z" fill={`url(#${defs}-body)`} stroke="#164e63" strokeWidth="2.5"/>
  <rect x="133" y="130" width="74" height="8" rx="4" fill="#25776e"/>
- <path className="sq-sukatan-pivot" d="M85 68 H255" style={{transform:`rotate(${tilt*10}deg)`}} stroke="#0f766e" strokeWidth="8" strokeLinecap="round"/>
+ <path className="sq-sukatan-pivot" d="M85 68 H255" style={{transform:`rotate(${tilt*10}deg)`}} stroke={rich?`url(#${defs}-arm)`:"#0f766e"} strokeWidth={rich?10:8} strokeLinecap="round"/>
  <circle cx="170" cy="68" r="9" fill="#fbc779" stroke="#634526" strokeWidth="2"/>
  {[{x:xL,y:yL,label:left,present:unitsMode?placed:place>=1},{x:xR,y:yR,label:right,present:place>=2&&!unitsMode}].map(({x,y,label,present},i)=>{
   const whole=Boolean(choose(label)&&place>=2);
@@ -233,7 +238,7 @@ function Pan({spec,phase=-1,task,done,onPick,options=[],spokenChoice,cueInProgre
     <g {...direct} className={whole?"sq-sukatan-hit":undefined} data-suku-focus={lit||undefined}>
      <path d={`M${x-52} 101 H${x+52} Q${x+38} 114 ${x} 114 Q${x-38} 114 ${x-52} 101 Z`} fill={`url(#${defs}-dish)`} stroke={lit?"#a16207":"#334155"} strokeWidth={lit?3:2}/>
      <path d={`M${x-43} 105 H${x+43}`} fill="none" stroke="#F9FEFF" strokeWidth="1.3" opacity=".9"/>
-     {present&&<g className={practice||demoWeigh!=null?"sq-sukatan-unit":undefined}><FruitShape x={x} y={88} label={label}/></g>}
+     {present&&<g className={practice||demoWeigh!=null?"sq-sukatan-unit":undefined}>{massProp(x,88,label)}</g>}
      {whole&&<rect className="sq-sukatan-hit-area" x={x-42} y="68" width="84" height="48" rx="9"/>}
     </g>
     {unitsMode&&i===1&&units(count||0,spec.unit,8,.53,x-54,86)}
@@ -250,7 +255,7 @@ function Pan({spec,phase=-1,task,done,onPick,options=[],spokenChoice,cueInProgre
  {choices.filter((label,i)=>i>=place&&choose(label)).map(label=>{
   const lit=named(spokenChoice,label)||cueInProgress&&focus===label;
   return <button type="button" key={label} className="min-h-12 min-w-20 rounded-xl border border-teal-200 bg-white px-2 font-bold focus-visible:ring-2" data-suku-diagram-spoken={lit||undefined} aria-label={"Pada rajah: "+label} onClick={()=>onPick(label)}>
-   <svg viewBox="0 0 70 49" className="mx-auto h-10 w-14" aria-hidden="true"><FruitShape x={35} y={25} label={label}/></svg>{label}
+   <svg viewBox="0 0 70 49" className="mx-auto h-10 w-14" aria-hidden="true">{massProp(35,25,label)}</svg>{label}
   </button>;
  })}
  </div>}
@@ -352,7 +357,9 @@ export default function SukatanDiagram({spec,phase=-1,task,done=false,onPick,opt
  })}</div>;
  else if(mode==="body-compare")body=<BodyCompare spec={spec}/>;
  else if(mode==="lift"||mode==="equipment"||mode==="object")body=<div className="flex flex-wrap justify-center gap-2">{(spec.objects||spec.labels||[spec.name]).map(s=><div key={s} className="min-w-24 max-w-36 rounded-lg border bg-white p-2" data-suku-diagram-spoken={visualCue.spokenChoice===s||undefined}>
- {mode==="lift"?<svg viewBox="0 0 80 62" className="mx-auto h-16 w-20" aria-hidden="true"><g className={visualCue.cueInProgress?"sq-sukatan-unit":undefined}><FruitShape x={40} y={38} label={s}/></g></svg>:<span aria-hidden="true" className="block text-4xl">{sukatanIcon(s)}</span>}<span className={labelClass}>{s}</span>
+ {visualCue.visualTheme==="kenali-jisim"&&hasJisim3DProp(s)?
+   <svg viewBox="0 0 80 64" className="mx-auto h-16 w-20" aria-hidden="true"><g className={visualCue.cueInProgress?"sq-sukatan-unit":undefined}><Jisim3DProp x={40} y={37} label={s} showContents={mode==="lift"&&spec.showContents===true}/></g></svg>:
+   mode==="lift"?<svg viewBox="0 0 80 62" className="mx-auto h-16 w-20" aria-hidden="true"><g className={visualCue.cueInProgress?"sq-sukatan-unit":undefined}><FruitShape x={40} y={38} label={s}/></g></svg>:<span aria-hidden="true" className="block text-4xl">{sukatanIcon(s)}</span>}<span className={labelClass}>{s}</span>
  </div>)}</div>;
  else if(mode==="compare-difference")body=<svg viewBox={`0 0 ${spec.total*32+15} 38`} className="mx-auto h-14 w-full" aria-hidden="true">{units(spec.total,spec.unit,8,1,5,1)}{Array.from({length:spec.removed},(_,i)=>{const x=(spec.total-i-1)*32+10;return <path key={i} d={`M${x} 6 l20 21 M${x+20} 6 l-20 21`} stroke="#b91c1c" strokeWidth="3"/>})}</svg>;
  else if(spec.kind==="balance"&&["record","different-units"].includes(mode))body=<MassRecord {...visualCue} {...{spec,phase,task,done,options,onPick}}/>;

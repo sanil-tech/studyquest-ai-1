@@ -140,7 +140,7 @@ export default function StudioDraftJourney({lesson,onExit,onPreviewComplete,live
  const measureCounts=task.interaction==="measure-build-compare"?
   task.visual.rows.map((r,i)=>step>i?r.amount:step===i?builtUnits[taskIndex+":"+i]??0:0):undefined;
  const demoMoved=demo&&(!voice||!media.clips?.[cue]||visualAudio.key===cue&&(["blocked","ended"].includes(visualAudio.status)||visualAudio.seconds>=1.9));
- const diagram=(spec,attrs)=> <DraftDiagram media={media} spec={spec} spokenChoice={spokenChoice} cueInProgress={cueInProgress} bodyCue={bodyCue} {...attrs}/>;
+ const diagram=(spec,attrs)=> <DraftDiagram media={media} spec={spec} visualTheme={!live?media.kind:undefined} spokenChoice={spokenChoice} cueInProgress={cueInProgress} bodyCue={bodyCue} {...attrs}/>;
  const action=(label,onClick)=> <button type="button" className={WANG_PRIMARY} data-suku-next={goodCue} onClick={onClick}>{label}</button>;
  const opening=media.opening,closing=media.closing;
  const closingMeasures=media.kind==="ukur-panjang"?media.explore[1]?.visual:null;
