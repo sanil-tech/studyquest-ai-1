@@ -35,6 +35,9 @@ import { useToast } from "@/components/ui/use-toast";
 import BrandMark from "@/components/BrandMark";
 import InteractiveLessonEditor from "@/components/admin/InteractiveLessonEditor";
 import LessonShellRenderer from "@/components/lesson/LessonShellRenderer";
+import {prepareMassPreview,prepareMassQuestions} from "@/lib/sukatanMassPreview.mjs";
+import {validateStoryDiagramPreflight} from "@/lib/storyDiagramPreflight.mjs";
+import StoryDiagramPreflightPanel from "@/components/admin/StoryDiagramPreflightPanel";
 import {isStudioDraftJourney} from "@/data/kssr/draftStudioAdapter.mjs";
 import sukatanLeda from "@/data/kssr/sukatanLedaClips.json";
 import {buildVerifiedStudioAuthorPayload} from "@/lib/studioVerifiedAuthor.mjs";
@@ -299,6 +302,14 @@ export default function AdminContentStudio() {
   // Jana kandungan AI khusus untuk satu subtopik Pustaka KSSR Matematik
   const handleGenerateForSubtopic = async (st, targetTpOverride = libraryTargetTp) => {
     if (!st || generatingKey) return;
+    const curated=studioMedia(st.curated_lesson);
+    if(curated?.preflight){
+      const preview=prepareMassPreview(curated);
+      const bank=st.curated_lesson.blocks.find(b=>b.block_type==="KNOWLEDGE_CHECK")?.content.questions;
+      const sign=validateStoryDiagramPreflight(preview,prepareMassQuestions(preview,bank??[]));
+      toast({title:"Gunakan spesifikasi misi rintis yang dikunci",description:sign.authoring?"Sunting draf Studio sedia ada dan jalankan prasemakan. Variasi AI tidak menggantikan rintis.":sign.errors[0],variant:"destructive"});
+      return;
+    }
     setSelectedSubtopicKey(st.key);
     setGeneratingKey(st.key);
 
@@ -829,6 +840,10 @@ export default function AdminContentStudio() {
     if (!activeLesson) return;
     if (isStudioDraftJourney(activeLesson)) {
       const media=studioMedia(activeLesson);
+      if(media?.preflight){
+        toast({title:"Rintis pratonton tidak diterbitkan",description:"Sedia Disemak bukan kelulusan PO atau pelepasan produksi. Calon beku tidak disentuh.",variant:"destructive"});
+        return;
+      }
       const candidate=buildVerifiedStudioAuthorPayload(activeLesson,sukatanLeda[media?.kind]);
       if(!candidate||auditedStudio.current!==activeLesson){
         toast({title:"Draf belum sedia diterbitkan",description:"Lengkapkan klip Leda yang sepadan dan tamatkan prakajian Pengukuhan serta Bonus bagi versi ini.",variant:"destructive"});
@@ -1071,6 +1086,13 @@ export default function AdminContentStudio() {
     }
   };
 
+  const activeStoryCheck=useMemo(()=>{
+    const media=studioMedia(activeLesson);
+    if(!media?.preflight)return null;
+    const draft=prepareMassPreview(media);
+    const bank=activeLesson.blocks.find(b=>b.block_type==="KNOWLEDGE_CHECK")?.content.questions??[];
+    return {mission:media.kind,check:validateStoryDiagramPreflight(draft,prepareMassQuestions(draft,bank))};
+  },[activeLesson]);
   const activeMeta = activeLesson?.meta || activeLesson?.metadata || {};
   const activePubKey =
     activeLesson?.subtopic_key ||
@@ -1751,6 +1773,7 @@ export default function AdminContentStudio() {
                 </div>
               </div>
 
+              {activeStoryCheck&&<StoryDiagramPreflightPanel mission={activeStoryCheck.mission} check={activeStoryCheck.check}/>}
               {/* Amaran jika AI jatuh ke mod luar talian */}
               {activeLesson?.is_fallback && (
                 <div className="p-4 bg-amber-50 border border-amber-200 rounded-xl flex items-start gap-3 text-xs text-amber-900">
