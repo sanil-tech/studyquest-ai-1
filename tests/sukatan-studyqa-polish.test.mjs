@@ -3,11 +3,10 @@ import {readFile} from "node:fs/promises";
 import test from "node:test";
 import React from "react";
 import {renderToStaticMarkup} from "react-dom/server";
-import {transform} from "esbuild";
+import {build} from "esbuild";
 const f=p=>readFile(new URL("../"+p,import.meta.url),"utf8");
 test("Sukat core #1 keeps the three countable cup symbols but hides its total until success",async()=>{
- const d=(await f("src/components/lesson/SukatanDiagram.jsx")).replace('from "react"','from '+JSON.stringify(import.meta.resolve("react"))).replace(/^import "\.\/sukatanVisualCue\.css";$/m,"").replace(/^import \{ BodyCompare, BodyMeasurePhoto \}.*$/m,"const BodyCompare=()=>null,BodyMeasurePhoto=()=>null;");
- const {code}=await transform(d,{loader:"jsx",format:"esm"});
+ const {outputFiles:[{text:code}]}=await build({entryPoints:["src/components/lesson/SukatanDiagram.jsx"],bundle:true,write:false,format:"esm",platform:"node",loader:{".css":"empty",".jpg":"empty",".webp":"empty",".png":"empty",".svg":"empty"},plugins:[{name:"native-react",setup(b){b.onResolve({filter:/^react$/},()=>({path:import.meta.resolve("react"),external:true}));}}]});
  const {default:Diagram}=await import("data:text/javascript;base64,"+Buffer.from(code).toString("base64"));
  const spec={kind:"volume",mode:"record",rows:[{label:"Jag",amount:3}],unit:"cawan"};
  const display=hideRecordedCount=>renderToStaticMarkup(React.createElement(Diagram,{spec,hideRecordedCount}));

@@ -1,2 +1,2 @@
-// Optional storybook cut-outs. Measurement positions never depend on the raster.
-export const panjang3DAtlas=null;
+// Approved draft art atlas; widths and origins are determined by the lesson geometry.
+export const panjang3DAtlas={"url":"https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/4846f4156dc9331c8defd5c1ff749eb0_panjang3d.webp","width":1536,"height":1024,"boxes":{"kelapa":[73,18,398,480],"pisang":[524,17,490,480],"bakul":[1098,59,368,415],"pondok":[20,537,476,464],"bangku":[546,645,447,332],"pintu":[1136,538,290,456]}};

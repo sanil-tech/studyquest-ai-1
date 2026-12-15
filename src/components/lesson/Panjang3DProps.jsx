@@ -56,12 +56,14 @@ function SolidSceneFallback({kind,x,bottom,height,width}){
 }
 
 export function PanjangScene3D({kind,x,bottom,height,maxWidth=96}){
+ const alpha=useId()+"-panjang-alpha";
  const atlas=panjang3DAtlas, box=atlas?.boxes?.[kind];
  if(!box)return <SolidSceneFallback kind={kind} x={x} bottom={bottom} height={height}
    width={Math.min(maxWidth,height*(kind==="bakul"||kind==="pondok"||kind==="bangku"?1.15:.88))}/>;
  const [u,v,w,h]=box,width=Math.min(maxWidth,height*w/h);
  return <svg x={x-width/2} y={bottom-height} width={width} height={height} viewBox={[u,v,w,h].join(" ")}
    preserveAspectRatio="none" overflow="hidden" aria-hidden="true" data-panjang-prop={kind}>
-   <image href={atlas.url} width={atlas.width} height={atlas.height}/>
+   <defs><filter id={alpha} x="0%" y="0%" width="100%" height="100%" colorInterpolationFilters="sRGB"><feComponentTransfer><feFuncA type="linear" slope="2.0" intercept="-.75"/></feComponentTransfer></filter></defs>
+   <image href={atlas.url} width={atlas.width} height={atlas.height} filter={`url(#${alpha})`}/>
  </svg>;
 }
