@@ -1,10 +1,32 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { buildStudioDraftSpec } from '../src/data/kssr/draftStudioAdapter.mjs';
+import { validateStoryDiagramPreflight, decideStoryDiagramReview } from '../src/lib/storyDiagramPreflight.mjs';
 import { bodyUnitArt } from '../src/components/lesson/sukatanBodyArt.mjs';
 import { independentMeasureMove } from '../src/lib/sukatanIndependentMeasure.mjs';
 const all=JSON.parse(readFileSync(new URL('../src/data/kssr/draf-studio-bab6.json',import.meta.url)));
 const lesson=all.find(d=>d.id==='ukur-panjang');
+const clips=JSON.parse(readFileSync(new URL("../src/data/kssr/sukatanLedaClips.json",import.meta.url)))["ukur-panjang"];
+const evidence=JSON.parse(readFileSync(new URL("../docs/studyquest/evidence/ukur-panjang-audio-regression-2026-12-15.json",import.meta.url)));
+const specFor = clips=>buildStudioDraftSpec(lesson,{topicNumber:6,topic:"Panjang, Jisim dan Isi Padu Cecair",skTitle:"Unit Bukan Piawai",diagrams:"sukatan-v1",clips});
+const spec=specFor(clips), media=spec.story.sukuJourney;
+const sha=text=>createHash("sha256").update(text).digest("hex");
+function exactClip(slot,text){
+ const active=clips[slot], audited=evidence.slots[slot];
+ assert.equal(active.text,text,slot);
+ assert.equal(media.scripts[slot],text,slot);
+ assert.equal(media.clips[slot],active.url,slot);
+ assert.equal(audited.url,active.url,slot);
+ assert.equal(audited.scriptSha256,sha(text),slot);
+ assert.match(audited.clipSha256,/^[a-f0-9]{64}$/,slot);
+ assert.equal(audited.pcm,"PCM16 mono 24000 Hz",slot);
+ assert.ok(audited.duration>0&&audited.bytes>44,slot);
+ assert.equal(audited.model,active.model,slot);
+ assert.equal(audited.voice,active.voice,slot);
+}
+
 
 test("three realistic examples preserve the ends of both points on each crop",()=>{
  assert.deepEqual(Object.keys(bodyUnitArt),['jengkal','langkah','depa']);
@@ -43,7 +65,6 @@ test("independent practice requires 4 and 6 manual placements before accepting f
 
 test("all four memory diagrams in Ukur Panjang are tappable and the audio instructs pupils to touch the picture",()=>{
  const ui=readFileSync(new URL("../src/components/lesson/StudioDraftJourney.jsx",import.meta.url),"utf8");
- const clips=JSON.parse(readFileSync(new URL("../src/data/kssr/sukatanLedaClips.json",import.meta.url)))["ukur-panjang"];
  assert.match(ui,/pictureReveal=media.kind==="ukur-panjang"&&Boolean\(flash.visual\)/);
  assert.match(ui,/aria-label=\{revealed\?"Sembunyikan jawapan":"Sentuh gambar untuk semak"\}/);
  assert.match(ui,/aria-expanded=\{revealed\}/);
@@ -51,9 +72,17 @@ test("all four memory diagrams in Ukur Panjang are tappable and the audio instru
  assert.equal(lesson.ingat.length,4);
  for(const [i,c] of lesson.ingat.entries()){
   assert.ok(c.visual);
-  assert.equal(clips["ingat-"+i+"-teka"].text,c.front+" Sentuh gambar untuk semak.");
+  exactClip("ingat-"+i+"-teka",c.front+" Sentuh gambar untuk semak.");
  }
- assert.equal(Object.values(clips).filter(a=>a.pronunciation_input?.includes("i-ma")).length,9);
+ assert.equal(evidence.memorySlots.length,4);
+ assert.equal(evidence.retiredCorrectionSlots.length,9);
+ for(const slot of evidence.retiredCorrectionSlots){
+  exactClip(slot,clips[slot].text);
+  assert.equal(evidence.slots[slot].differentFromArchivedCorrection,true);
+  assert.equal(evidence.slots[slot].pronunciationInputStatus,"not-recorded");
+  assert.equal(evidence.slots[slot].listeningStatus,"not-reviewed");
+ }
+ assert.equal(evidence.voiceApproval,false);
 });
 
 test("Misi Berjaya menjawab mengapa jalur biru dipilih, using the same units as Teroka",()=>{
@@ -62,7 +91,12 @@ test("Misi Berjaya menjawab mengapa jalur biru dipilih, using the same units as 
  assert.deepEqual(Object.fromEntries(proof.rows.map(r=>[r.label,r.amount])),{"Jalur kuning":4,"Jalur biru":5});
  assert.match(lesson.closing.text,/Jalur biru panjangnya lima klip\. Jalur kuning empat klip\. Semua klip sama saiz\. Jadi jalur biru lebih panjang\./);
  assert.match(lesson.closing.text,/Kita pilih jalur biru untuk jambatan/);
- const clips=JSON.parse(readFileSync(new URL("../src/data/kssr/sukatanLedaClips.json",import.meta.url)))["ukur-panjang"];
- assert.equal(clips.closing.text,lesson.closing.text);
- assert.match(clips.closing.pronunciation_input,/li-ma/);
+ exactClip("closing",lesson.closing.text);
+ assert.ok(evidence.retiredCorrectionSlots.includes("closing"));
+ const stale=specFor({...clips,closing:{...clips.closing,text:"Jalur biru panjangnya empat klip."}});
+ assert.equal(stale.story.sukuJourney.clips.closing,undefined);
+ const check=validateStoryDiagramPreflight(media,spec.questions);
+ assert.equal(check.authoring,true,JSON.stringify(check.errors));
+ assert.ok(check.audioPending.some(a=>a.slot==="closing"&&a.reason==="Hash fail belum disahkan"));
+ assert.equal(decideStoryDiagramReview({...check,audioPending:[],audioVoiceReview:"not_verified"},{scope:"full"}).canReview,false);
 });
