@@ -33,7 +33,7 @@ export default function BentukDiagram({spec,done=false,reviewed=false,placed=[],
  if(!spec)return null;
  const reveal=spec.showResult!=="on-feedback"||reviewed;
  const s=spec.type;
- if(s==="shape-grid")return <div className="space-y-2">{showRotation&&<button type="button" aria-pressed={showBase} onClick={()=>setShowBase(v=>!v)} className="rounded-lg border border-emerald-700 px-3 py-2 font-bold">Lihat dari sudut lain</button>}{spec.rows.map((row,i)=><div key={i} className={group}>{row.map((t,j)=><ShapeMark key={j} token={showRotation&&showBase?t+"@pusing":t} label={spec.labels?.[j]??descriptor(t)} tone={j}/>)}</div>)}</div>;
+ if(s==="shape-grid")return <div className="space-y-2">{showRotation&&<button type="button" aria-pressed={showBase} onClick={()=>setShowBase(v=>!v)} className="rounded-lg border border-emerald-700 px-3 py-2 font-bold">Lihat dari sudut lain</button>}{spec.rows.map((row,i)=><div key={i} className={group}>{row.map((t,j)=><ShapeMark key={j} token={showRotation&&showBase?t+"@sisi-lain":t} label={spec.labels?.[j]??descriptor(t)} tone={j}/>)}</div>)}</div>;
  if(s==="shape-sequence")return <Sequence spec={spec} placed={placed}/>;
  if(s==="shape-pairs")return <div className={group}>{spec.pairs.map((pair,i)=><div key={i} className="flex items-center rounded-lg border bg-white p-1" aria-label={"Pasangan "+(i+1)}>{afterLabels(pair,reveal)}</div>)}</div>;
  if(s==="shape-zones"){
