@@ -1,0 +1,1311 @@
+{
+  "runtime": "isolated learner-renderer bundle; no learner records or connections to Production",
+  "engine": "158.0.8127.0",
+  "reviewChecks": [
+    {
+      "width": 320,
+      "mode": "no-preference",
+      "native": {
+        "match": false,
+        "opposite": true,
+        "innerWidth": 320,
+        "scrollWidth": 320,
+        "path": "/index.html"
+      },
+      "states": [
+        {
+          "panDelta": -21.88,
+          "cubes": []
+        },
+        {
+          "panDelta": -17.72,
+          "cubes": [
+            {
+              "x": 32.46,
+              "y": 2.22,
+              "width": 10.94,
+              "inside": true
+            }
+          ]
+        },
+        {
+          "panDelta": -13.33,
+          "cubes": [
+            {
+              "x": 26.26,
+              "y": 2.22,
+              "width": 10.94,
+              "inside": true
+            },
+            {
+              "x": 38.66,
+              "y": 2.22,
+              "width": 10.94,
+              "inside": true
+            }
+          ]
+        },
+        {
+          "panDelta": -8.95,
+          "cubes": [
+            {
+              "x": 20.06,
+              "y": 2.22,
+              "width": 10.94,
+              "inside": true
+            },
+            {
+              "x": 32.46,
+              "y": 2.22,
+              "width": 10.94,
+              "inside": true
+            },
+            {
+              "x": 44.86,
+              "y": 2.22,
+              "width": 10.94,
+              "inside": true
+            }
+          ]
+        },
+        {
+          "panDelta": -4.57,
+          "cubes": [
+            {
+              "x": 13.86,
+              "y": 2.22,
+              "width": 10.94,
+              "inside": true
+            },
+            {
+              "x": 26.26,
+              "y": 2.22,
+              "width": 10.94,
+              "inside": true
+            },
+            {
+              "x": 38.66,
+              "y": 2.22,
+              "width": 10.94,
+              "inside": true
+            },
+            {
+              "x": 51.06,
+              "y": 2.22,
+              "width": 10.94,
+              "inside": true
+            }
+          ]
+        },
+        {
+          "panDelta": -0.2,
+          "cubes": [
+            {
+              "x": 7.66,
+              "y": 2.22,
+              "width": 10.94,
+              "inside": true
+            },
+            {
+              "x": 20.06,
+              "y": 2.22,
+              "width": 10.94,
+              "inside": true
+            },
+            {
+              "x": 32.46,
+              "y": 2.22,
+              "width": 10.94,
+              "inside": true
+            },
+            {
+              "x": 44.86,
+              "y": 2.22,
+              "width": 10.94,
+              "inside": true
+            },
+            {
+              "x": 57.26,
+              "y": 2.22,
+              "width": 10.94,
+              "inside": true
+            }
+          ]
+        }
+      ],
+      "reset": {
+        "panDelta": -20.83,
+        "cubes": []
+      },
+      "wrongAttempt": {
+        "before": {
+          "panDelta": -21.88,
+          "cubes": []
+        },
+        "after": {
+          "panDelta": -21.88,
+          "cubes": []
+        },
+        "blocked": true,
+        "retryPassed": true
+      },
+      "images": {
+        "balance-5": {
+          "path": "/tmp/sq-preflight-current/evidence/font-confirmed/320-no-preference-balance-5.png",
+          "sha256": "799deba88ab0e28d9398d4a5a61e4fc3932fe2c2c928371ee1a5b94f401291b3"
+        },
+        "early-wrong": {
+          "path": "/tmp/sq-preflight-current/evidence/font-confirmed/320-no-preference-early-wrong.png",
+          "sha256": "d64fc2f07ad3ec125afa2c6d757b8c8a977ac3c586ebb7bb82d784ed311ac67a"
+        },
+        "cuba-solved": {
+          "path": "/tmp/sq-preflight-current/evidence/font-confirmed/320-no-preference-cuba-solved.png",
+          "sha256": "b846076331850679dee32144c458c15813fa6c14debdd3cbd106036095f9bba0"
+        }
+      }
+    },
+    {
+      "width": 390,
+      "mode": "no-preference",
+      "native": {
+        "match": false,
+        "opposite": true,
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "path": "/index.html"
+      },
+      "states": [
+        {
+          "panDelta": -28.06,
+          "cubes": []
+        },
+        {
+          "panDelta": -22.69,
+          "cubes": [
+            {
+              "x": 41.62,
+              "y": 2.85,
+              "width": 14.03,
+              "inside": true
+            }
+          ]
+        },
+        {
+          "panDelta": -17.09,
+          "cubes": [
+            {
+              "x": 33.67,
+              "y": 2.85,
+              "width": 14.03,
+              "inside": true
+            },
+            {
+              "x": 49.57,
+              "y": 2.85,
+              "width": 14.03,
+              "inside": true
+            }
+          ]
+        },
+        {
+          "panDelta": -11.47,
+          "cubes": [
+            {
+              "x": 25.72,
+              "y": 2.85,
+              "width": 14.03,
+              "inside": true
+            },
+            {
+              "x": 41.62,
+              "y": 2.85,
+              "width": 14.03,
+              "inside": true
+            },
+            {
+              "x": 57.52,
+              "y": 2.85,
+              "width": 14.03,
+              "inside": true
+            }
+          ]
+        },
+        {
+          "panDelta": -5.86,
+          "cubes": [
+            {
+              "x": 17.77,
+              "y": 2.85,
+              "width": 14.03,
+              "inside": true
+            },
+            {
+              "x": 33.67,
+              "y": 2.85,
+              "width": 14.03,
+              "inside": true
+            },
+            {
+              "x": 49.57,
+              "y": 2.85,
+              "width": 14.03,
+              "inside": true
+            },
+            {
+              "x": 65.47,
+              "y": 2.85,
+              "width": 14.03,
+              "inside": true
+            }
+          ]
+        },
+        {
+          "panDelta": -0.25,
+          "cubes": [
+            {
+              "x": 9.82,
+              "y": 2.85,
+              "width": 14.03,
+              "inside": true
+            },
+            {
+              "x": 25.72,
+              "y": 2.85,
+              "width": 14.03,
+              "inside": true
+            },
+            {
+              "x": 41.62,
+              "y": 2.85,
+              "width": 14.03,
+              "inside": true
+            },
+            {
+              "x": 57.52,
+              "y": 2.85,
+              "width": 14.03,
+              "inside": true
+            },
+            {
+              "x": 73.42,
+              "y": 2.85,
+              "width": 14.03,
+              "inside": true
+            }
+          ]
+        }
+      ],
+      "reset": {
+        "panDelta": -26.84,
+        "cubes": []
+      },
+      "wrongAttempt": {
+        "before": {
+          "panDelta": -28.06,
+          "cubes": []
+        },
+        "after": {
+          "panDelta": -28.06,
+          "cubes": []
+        },
+        "blocked": true,
+        "retryPassed": true
+      },
+      "images": {
+        "balance-5": {
+          "path": "/tmp/sq-preflight-current/evidence/font-confirmed/390-no-preference-balance-5.png",
+          "sha256": "55d5941557a7426d53b3d36abda4c7c8beebba569a0c3b81b11e7c9b3ff6d4ca"
+        },
+        "early-wrong": {
+          "path": "/tmp/sq-preflight-current/evidence/font-confirmed/390-no-preference-early-wrong.png",
+          "sha256": "757734d98e1d5c2c74a1b04124edf08cff9dc91ce73c206c94ca7682685dbfd1"
+        },
+        "cuba-solved": {
+          "path": "/tmp/sq-preflight-current/evidence/font-confirmed/390-no-preference-cuba-solved.png",
+          "sha256": "50617735e9eeae80384f52af474928e76c84d7084bc87f8c37da31bd8fb3d1b6"
+        }
+      }
+    },
+    {
+      "width": 768,
+      "mode": "no-preference",
+      "native": {
+        "match": false,
+        "opposite": true,
+        "innerWidth": 768,
+        "scrollWidth": 768,
+        "path": "/index.html"
+      },
+      "states": [
+        {
+          "panDelta": -39,
+          "cubes": []
+        },
+        {
+          "panDelta": -31.54,
+          "cubes": [
+            {
+              "x": 57.85,
+              "y": 3.97,
+              "width": 19.5,
+              "inside": true
+            }
+          ]
+        },
+        {
+          "panDelta": -23.75,
+          "cubes": [
+            {
+              "x": 46.8,
+              "y": 3.97,
+              "width": 19.5,
+              "inside": true
+            },
+            {
+              "x": 68.9,
+              "y": 3.97,
+              "width": 19.5,
+              "inside": true
+            }
+          ]
+        },
+        {
+          "panDelta": -15.95,
+          "cubes": [
+            {
+              "x": 35.75,
+              "y": 3.97,
+              "width": 19.5,
+              "inside": true
+            },
+            {
+              "x": 57.85,
+              "y": 3.97,
+              "width": 19.5,
+              "inside": true
+            },
+            {
+              "x": 79.95,
+              "y": 3.97,
+              "width": 19.5,
+              "inside": true
+            }
+          ]
+        },
+        {
+          "panDelta": -8.15,
+          "cubes": [
+            {
+              "x": 24.7,
+              "y": 3.96,
+              "width": 19.5,
+              "inside": true
+            },
+            {
+              "x": 46.8,
+              "y": 3.96,
+              "width": 19.5,
+              "inside": true
+            },
+            {
+              "x": 68.9,
+              "y": 3.96,
+              "width": 19.5,
+              "inside": true
+            },
+            {
+              "x": 91,
+              "y": 3.96,
+              "width": 19.5,
+              "inside": true
+            }
+          ]
+        },
+        {
+          "panDelta": -0.35,
+          "cubes": [
+            {
+              "x": 13.65,
+              "y": 3.97,
+              "width": 19.5,
+              "inside": true
+            },
+            {
+              "x": 35.75,
+              "y": 3.97,
+              "width": 19.5,
+              "inside": true
+            },
+            {
+              "x": 57.85,
+              "y": 3.97,
+              "width": 19.5,
+              "inside": true
+            },
+            {
+              "x": 79.95,
+              "y": 3.97,
+              "width": 19.5,
+              "inside": true
+            },
+            {
+              "x": 102.05,
+              "y": 3.97,
+              "width": 19.5,
+              "inside": true
+            }
+          ]
+        }
+      ],
+      "reset": {
+        "panDelta": -37.31,
+        "cubes": []
+      },
+      "wrongAttempt": {
+        "before": {
+          "panDelta": -39,
+          "cubes": []
+        },
+        "after": {
+          "panDelta": -39,
+          "cubes": []
+        },
+        "blocked": true,
+        "retryPassed": true
+      },
+      "images": {
+        "balance-5": {
+          "path": "/tmp/sq-preflight-current/evidence/font-confirmed/768-no-preference-balance-5.png",
+          "sha256": "434202c74a15a85f7be8e9371f0ae56c0f2adb09b7382006443a9ffd181aee34"
+        },
+        "early-wrong": {
+          "path": "/tmp/sq-preflight-current/evidence/font-confirmed/768-no-preference-early-wrong.png",
+          "sha256": "d73bcb7038e5f967ce1832be2c4abbd80a2f253585e731741dd7d344167c9a21"
+        },
+        "cuba-solved": {
+          "path": "/tmp/sq-preflight-current/evidence/font-confirmed/768-no-preference-cuba-solved.png",
+          "sha256": "33a2563d44bcb66161f0f7911b6d4bfe226c1543f2d53ffd5ad2f76baaae5f01"
+        }
+      }
+    },
+    {
+      "width": 1024,
+      "mode": "no-preference",
+      "native": {
+        "match": false,
+        "opposite": true,
+        "innerWidth": 1024,
+        "scrollWidth": 1024,
+        "path": "/index.html"
+      },
+      "states": [
+        {
+          "panDelta": -39,
+          "cubes": []
+        },
+        {
+          "panDelta": -31.54,
+          "cubes": [
+            {
+              "x": 57.85,
+              "y": 3.96,
+              "width": 19.5,
+              "inside": true
+            }
+          ]
+        },
+        {
+          "panDelta": -23.75,
+          "cubes": [
+            {
+              "x": 46.8,
+              "y": 3.97,
+              "width": 19.5,
+              "inside": true
+            },
+            {
+              "x": 68.9,
+              "y": 3.97,
+              "width": 19.5,
+              "inside": true
+            }
+          ]
+        },
+        {
+          "panDelta": -15.95,
+          "cubes": [
+            {
+              "x": 35.75,
+              "y": 3.97,
+              "width": 19.5,
+              "inside": true
+            },
+            {
+              "x": 57.85,
+              "y": 3.97,
+              "width": 19.5,
+              "inside": true
+            },
+            {
+              "x": 79.95,
+              "y": 3.97,
+              "width": 19.5,
+              "inside": true
+            }
+          ]
+        },
+        {
+          "panDelta": -8.15,
+          "cubes": [
+            {
+              "x": 24.7,
+              "y": 3.96,
+              "width": 19.5,
+              "inside": true
+            },
+            {
+              "x": 46.8,
+              "y": 3.96,
+              "width": 19.5,
+              "inside": true
+            },
+            {
+              "x": 68.9,
+              "y": 3.96,
+              "width": 19.5,
+              "inside": true
+            },
+            {
+              "x": 91,
+              "y": 3.96,
+              "width": 19.5,
+              "inside": true
+            }
+          ]
+        },
+        {
+          "panDelta": -0.35,
+          "cubes": [
+            {
+              "x": 13.65,
+              "y": 3.96,
+              "width": 19.5,
+              "inside": true
+            },
+            {
+              "x": 35.75,
+              "y": 3.96,
+              "width": 19.5,
+              "inside": true
+            },
+            {
+              "x": 57.85,
+              "y": 3.96,
+              "width": 19.5,
+              "inside": true
+            },
+            {
+              "x": 79.95,
+              "y": 3.96,
+              "width": 19.5,
+              "inside": true
+            },
+            {
+              "x": 102.05,
+              "y": 3.96,
+              "width": 19.5,
+              "inside": true
+            }
+          ]
+        }
+      ],
+      "reset": {
+        "panDelta": -37.31,
+        "cubes": []
+      },
+      "wrongAttempt": {
+        "before": {
+          "panDelta": -39,
+          "cubes": []
+        },
+        "after": {
+          "panDelta": -39,
+          "cubes": []
+        },
+        "blocked": true,
+        "retryPassed": true
+      },
+      "images": {
+        "balance-5": {
+          "path": "/tmp/sq-preflight-current/evidence/font-confirmed/1024-no-preference-balance-5.png",
+          "sha256": "9d4c1b9afc4a84fdb5d813f7a4abbfb7bb20004213615e0b110d9245db2e59fb"
+        },
+        "early-wrong": {
+          "path": "/tmp/sq-preflight-current/evidence/font-confirmed/1024-no-preference-early-wrong.png",
+          "sha256": "fbaabccc7d052b8a1f29c24a11cb7cbe59154bc2470466e56479f95ca0ba490d"
+        },
+        "cuba-solved": {
+          "path": "/tmp/sq-preflight-current/evidence/font-confirmed/1024-no-preference-cuba-solved.png",
+          "sha256": "6e9dd969e1c523e5d92d64919d79c10957853748b48ea622202c9ea20f3bb1ad"
+        }
+      }
+    },
+    {
+      "width": 320,
+      "mode": "reduce",
+      "native": {
+        "match": true,
+        "opposite": false,
+        "innerWidth": 320,
+        "scrollWidth": 320,
+        "path": "/index.html"
+      },
+      "states": [
+        {
+          "panDelta": -21.88,
+          "cubes": []
+        },
+        {
+          "panDelta": -17.51,
+          "cubes": [
+            {
+              "x": 32.46,
+              "y": 2.22,
+              "width": 10.94,
+              "inside": true
+            }
+          ]
+        },
+        {
+          "panDelta": -13.13,
+          "cubes": [
+            {
+              "x": 26.26,
+              "y": 2.22,
+              "width": 10.94,
+              "inside": true
+            },
+            {
+              "x": 38.66,
+              "y": 2.22,
+              "width": 10.94,
+              "inside": true
+            }
+          ]
+        },
+        {
+          "panDelta": -8.75,
+          "cubes": [
+            {
+              "x": 20.06,
+              "y": 2.22,
+              "width": 10.94,
+              "inside": true
+            },
+            {
+              "x": 32.46,
+              "y": 2.22,
+              "width": 10.94,
+              "inside": true
+            },
+            {
+              "x": 44.86,
+              "y": 2.22,
+              "width": 10.94,
+              "inside": true
+            }
+          ]
+        },
+        {
+          "panDelta": -4.38,
+          "cubes": [
+            {
+              "x": 13.86,
+              "y": 2.22,
+              "width": 10.94,
+              "inside": true
+            },
+            {
+              "x": 26.26,
+              "y": 2.22,
+              "width": 10.94,
+              "inside": true
+            },
+            {
+              "x": 38.66,
+              "y": 2.22,
+              "width": 10.94,
+              "inside": true
+            },
+            {
+              "x": 51.06,
+              "y": 2.22,
+              "width": 10.94,
+              "inside": true
+            }
+          ]
+        },
+        {
+          "panDelta": 0,
+          "cubes": [
+            {
+              "x": 7.66,
+              "y": 2.22,
+              "width": 10.94,
+              "inside": true
+            },
+            {
+              "x": 20.06,
+              "y": 2.22,
+              "width": 10.94,
+              "inside": true
+            },
+            {
+              "x": 32.46,
+              "y": 2.22,
+              "width": 10.94,
+              "inside": true
+            },
+            {
+              "x": 44.86,
+              "y": 2.22,
+              "width": 10.94,
+              "inside": true
+            },
+            {
+              "x": 57.26,
+              "y": 2.22,
+              "width": 10.94,
+              "inside": true
+            }
+          ]
+        }
+      ],
+      "reset": {
+        "panDelta": -21.88,
+        "cubes": []
+      },
+      "wrongAttempt": {
+        "before": {
+          "panDelta": -21.88,
+          "cubes": []
+        },
+        "after": {
+          "panDelta": -21.88,
+          "cubes": []
+        },
+        "blocked": true,
+        "retryPassed": true
+      },
+      "images": {
+        "balance-5": {
+          "path": "/tmp/sq-preflight-current/evidence/font-confirmed/320-reduce-balance-5.png",
+          "sha256": "ec350ca1749a6817f920c1d49d5624499ba9fd4acf8b77af40929260e0b73e0d"
+        },
+        "early-wrong": {
+          "path": "/tmp/sq-preflight-current/evidence/font-confirmed/320-reduce-early-wrong.png",
+          "sha256": "e0213b9ed2e8447d1082d8f34f3fbc185a000ced0b6f61b0911baa8ccbbb46da"
+        },
+        "cuba-solved": {
+          "path": "/tmp/sq-preflight-current/evidence/font-confirmed/320-reduce-cuba-solved.png",
+          "sha256": "e23f7c3f72787ae3b2e5f0fc22bccb7418e36a219d8c5a497f817ede3e004fda"
+        }
+      }
+    },
+    {
+      "width": 390,
+      "mode": "reduce",
+      "native": {
+        "match": true,
+        "opposite": false,
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "path": "/index.html"
+      },
+      "states": [
+        {
+          "panDelta": -28.06,
+          "cubes": []
+        },
+        {
+          "panDelta": -22.45,
+          "cubes": [
+            {
+              "x": 41.62,
+              "y": 2.85,
+              "width": 14.03,
+              "inside": true
+            }
+          ]
+        },
+        {
+          "panDelta": -16.83,
+          "cubes": [
+            {
+              "x": 33.67,
+              "y": 2.85,
+              "width": 14.03,
+              "inside": true
+            },
+            {
+              "x": 49.57,
+              "y": 2.85,
+              "width": 14.03,
+              "inside": true
+            }
+          ]
+        },
+        {
+          "panDelta": -11.22,
+          "cubes": [
+            {
+              "x": 25.72,
+              "y": 2.85,
+              "width": 14.03,
+              "inside": true
+            },
+            {
+              "x": 41.62,
+              "y": 2.85,
+              "width": 14.03,
+              "inside": true
+            },
+            {
+              "x": 57.52,
+              "y": 2.85,
+              "width": 14.03,
+              "inside": true
+            }
+          ]
+        },
+        {
+          "panDelta": -5.61,
+          "cubes": [
+            {
+              "x": 17.77,
+              "y": 2.85,
+              "width": 14.03,
+              "inside": true
+            },
+            {
+              "x": 33.67,
+              "y": 2.85,
+              "width": 14.03,
+              "inside": true
+            },
+            {
+              "x": 49.57,
+              "y": 2.85,
+              "width": 14.03,
+              "inside": true
+            },
+            {
+              "x": 65.47,
+              "y": 2.85,
+              "width": 14.03,
+              "inside": true
+            }
+          ]
+        },
+        {
+          "panDelta": 0,
+          "cubes": [
+            {
+              "x": 9.82,
+              "y": 2.85,
+              "width": 14.03,
+              "inside": true
+            },
+            {
+              "x": 25.72,
+              "y": 2.85,
+              "width": 14.03,
+              "inside": true
+            },
+            {
+              "x": 41.62,
+              "y": 2.85,
+              "width": 14.03,
+              "inside": true
+            },
+            {
+              "x": 57.52,
+              "y": 2.85,
+              "width": 14.03,
+              "inside": true
+            },
+            {
+              "x": 73.42,
+              "y": 2.85,
+              "width": 14.03,
+              "inside": true
+            }
+          ]
+        }
+      ],
+      "reset": {
+        "panDelta": -28.06,
+        "cubes": []
+      },
+      "wrongAttempt": {
+        "before": {
+          "panDelta": -28.06,
+          "cubes": []
+        },
+        "after": {
+          "panDelta": -28.06,
+          "cubes": []
+        },
+        "blocked": true,
+        "retryPassed": true
+      },
+      "images": {
+        "balance-5": {
+          "path": "/tmp/sq-preflight-current/evidence/font-confirmed/390-reduce-balance-5.png",
+          "sha256": "ef540a25a2728cd5c4cf8a777868617c7b1ae5f2469f11dee568572b09b178b2"
+        },
+        "early-wrong": {
+          "path": "/tmp/sq-preflight-current/evidence/font-confirmed/390-reduce-early-wrong.png",
+          "sha256": "273c691305d6e066b22a4cc1dcc214b4ef69bc353ac05cf2b360cfcb9584936a"
+        },
+        "cuba-solved": {
+          "path": "/tmp/sq-preflight-current/evidence/font-confirmed/390-reduce-cuba-solved.png",
+          "sha256": "d54f3b33142bb95012de3dfd283e21968aa9eebd54d040533be6b40bb329abcb"
+        }
+      }
+    },
+    {
+      "width": 768,
+      "mode": "reduce",
+      "native": {
+        "match": true,
+        "opposite": false,
+        "innerWidth": 768,
+        "scrollWidth": 768,
+        "path": "/index.html"
+      },
+      "states": [
+        {
+          "panDelta": -39,
+          "cubes": []
+        },
+        {
+          "panDelta": -31.2,
+          "cubes": [
+            {
+              "x": 57.85,
+              "y": 3.96,
+              "width": 19.5,
+              "inside": true
+            }
+          ]
+        },
+        {
+          "panDelta": -23.4,
+          "cubes": [
+            {
+              "x": 46.8,
+              "y": 3.96,
+              "width": 19.5,
+              "inside": true
+            },
+            {
+              "x": 68.9,
+              "y": 3.96,
+              "width": 19.5,
+              "inside": true
+            }
+          ]
+        },
+        {
+          "panDelta": -15.6,
+          "cubes": [
+            {
+              "x": 35.75,
+              "y": 3.96,
+              "width": 19.5,
+              "inside": true
+            },
+            {
+              "x": 57.85,
+              "y": 3.96,
+              "width": 19.5,
+              "inside": true
+            },
+            {
+              "x": 79.95,
+              "y": 3.96,
+              "width": 19.5,
+              "inside": true
+            }
+          ]
+        },
+        {
+          "panDelta": -7.8,
+          "cubes": [
+            {
+              "x": 24.7,
+              "y": 3.96,
+              "width": 19.5,
+              "inside": true
+            },
+            {
+              "x": 46.8,
+              "y": 3.96,
+              "width": 19.5,
+              "inside": true
+            },
+            {
+              "x": 68.9,
+              "y": 3.96,
+              "width": 19.5,
+              "inside": true
+            },
+            {
+              "x": 91,
+              "y": 3.96,
+              "width": 19.5,
+              "inside": true
+            }
+          ]
+        },
+        {
+          "panDelta": 0,
+          "cubes": [
+            {
+              "x": 13.65,
+              "y": 3.97,
+              "width": 19.5,
+              "inside": true
+            },
+            {
+              "x": 35.75,
+              "y": 3.97,
+              "width": 19.5,
+              "inside": true
+            },
+            {
+              "x": 57.85,
+              "y": 3.97,
+              "width": 19.5,
+              "inside": true
+            },
+            {
+              "x": 79.95,
+              "y": 3.97,
+              "width": 19.5,
+              "inside": true
+            },
+            {
+              "x": 102.05,
+              "y": 3.97,
+              "width": 19.5,
+              "inside": true
+            }
+          ]
+        }
+      ],
+      "reset": {
+        "panDelta": -39,
+        "cubes": []
+      },
+      "wrongAttempt": {
+        "before": {
+          "panDelta": -39,
+          "cubes": []
+        },
+        "after": {
+          "panDelta": -39,
+          "cubes": []
+        },
+        "blocked": true,
+        "retryPassed": true
+      },
+      "images": {
+        "balance-5": {
+          "path": "/tmp/sq-preflight-current/evidence/font-confirmed/768-reduce-balance-5.png",
+          "sha256": "3a4deaf4e877b75ebfca82739ea07dfec3e423b96e52925687f4da95c017f440"
+        },
+        "early-wrong": {
+          "path": "/tmp/sq-preflight-current/evidence/font-confirmed/768-reduce-early-wrong.png",
+          "sha256": "3fb17bb17372e5c4e60f9c06025e0c3c743beb1f62985e1a61c0544090b994aa"
+        },
+        "cuba-solved": {
+          "path": "/tmp/sq-preflight-current/evidence/font-confirmed/768-reduce-cuba-solved.png",
+          "sha256": "e338d6df5f890b92bfbbf863986f24c922de516a0cb3e8c24210a5fe418e877a"
+        }
+      }
+    },
+    {
+      "width": 1024,
+      "mode": "reduce",
+      "native": {
+        "match": true,
+        "opposite": false,
+        "innerWidth": 1024,
+        "scrollWidth": 1024,
+        "path": "/index.html"
+      },
+      "states": [
+        {
+          "panDelta": -39,
+          "cubes": []
+        },
+        {
+          "panDelta": -31.2,
+          "cubes": [
+            {
+              "x": 57.85,
+              "y": 3.96,
+              "width": 19.5,
+              "inside": true
+            }
+          ]
+        },
+        {
+          "panDelta": -23.4,
+          "cubes": [
+            {
+              "x": 46.8,
+              "y": 3.96,
+              "width": 19.5,
+              "inside": true
+            },
+            {
+              "x": 68.9,
+              "y": 3.96,
+              "width": 19.5,
+              "inside": true
+            }
+          ]
+        },
+        {
+          "panDelta": -15.6,
+          "cubes": [
+            {
+              "x": 35.75,
+              "y": 3.96,
+              "width": 19.5,
+              "inside": true
+            },
+            {
+              "x": 57.85,
+              "y": 3.96,
+              "width": 19.5,
+              "inside": true
+            },
+            {
+              "x": 79.95,
+              "y": 3.96,
+              "width": 19.5,
+              "inside": true
+            }
+          ]
+        },
+        {
+          "panDelta": -7.8,
+          "cubes": [
+            {
+              "x": 24.7,
+              "y": 3.96,
+              "width": 19.5,
+              "inside": true
+            },
+            {
+              "x": 46.8,
+              "y": 3.96,
+              "width": 19.5,
+              "inside": true
+            },
+            {
+              "x": 68.9,
+              "y": 3.96,
+              "width": 19.5,
+              "inside": true
+            },
+            {
+              "x": 91,
+              "y": 3.96,
+              "width": 19.5,
+              "inside": true
+            }
+          ]
+        },
+        {
+          "panDelta": 0,
+          "cubes": [
+            {
+              "x": 13.65,
+              "y": 3.97,
+              "width": 19.5,
+              "inside": true
+            },
+            {
+              "x": 35.75,
+              "y": 3.97,
+              "width": 19.5,
+              "inside": true
+            },
+            {
+              "x": 57.85,
+              "y": 3.97,
+              "width": 19.5,
+              "inside": true
+            },
+            {
+              "x": 79.95,
+              "y": 3.97,
+              "width": 19.5,
+              "inside": true
+            },
+            {
+              "x": 102.05,
+              "y": 3.97,
+              "width": 19.5,
+              "inside": true
+            }
+          ]
+        }
+      ],
+      "reset": {
+        "panDelta": -39,
+        "cubes": []
+      },
+      "wrongAttempt": {
+        "before": {
+          "panDelta": -39,
+          "cubes": []
+        },
+        "after": {
+          "panDelta": -39,
+          "cubes": []
+        },
+        "blocked": true,
+        "retryPassed": true
+      },
+      "images": {
+        "balance-5": {
+          "path": "/tmp/sq-preflight-current/evidence/font-confirmed/1024-reduce-balance-5.png",
+          "sha256": "676abdd41153b391e2466ba1cb41cb6fca115ca7b618a12928c6242cf3175a56"
+        },
+        "early-wrong": {
+          "path": "/tmp/sq-preflight-current/evidence/font-confirmed/1024-reduce-early-wrong.png",
+          "sha256": "4c0642dff7cd7f87fb96602f047bd2817a6a3137eab8e7fdbbbed513fcf3a7b5"
+        },
+        "cuba-solved": {
+          "path": "/tmp/sq-preflight-current/evidence/font-confirmed/1024-reduce-cuba-solved.png",
+          "sha256": "b6c14e41e4a7011826f82a867fdf632edc2f7590229729c76c224e492839a8ac"
+        }
+      }
+    }
+  ],
+  "sha256": {
+    "index.html": "84afdb605e9c215ffb00c202ba0407eda698f37bf07993a804bfbad6c6c1b758",
+    "fixture.js": "7c36dc66335ae1ae1521f24ed26d712b6b8e2019c18b3a1471d90638c8749b77",
+    "fixture.css": "8ddd0f927d266649e31234cb3c31f3dfdfb5ccc06598fa4e61ea2f05721c6c30",
+    "main.css": "c35f30ca96f9b19facbf692e28a66fb89269434ae62118e628a2002d876a9318",
+    "draft-commit.txt": "3f66ec0a7e6ccd082e79b8f141de3002824f271f5fa301ef30295d4fb439d955"
+  },
+  "suiteHash": "0b74d72aa50a54fb1727cb3447840d27fbd215c67ee920f42896b99a227b4bb7",
+  "draftRevision": "3fe7c02a76262fa53a819a9bf00f09cf4c94dd27"
+}

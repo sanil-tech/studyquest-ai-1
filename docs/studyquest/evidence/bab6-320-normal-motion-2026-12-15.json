@@ -1,10 +1,10 @@
 {
-  "scope": "Isolated actual Studio draft renderer; no pupil or live state. No additional readiness granted.",
+  "scope": "Isolated actual Studio draft renderer; platform fonts verified; no pupil or live state. No additional readiness granted.",
   "source": "3fe7c02a76262fa53a819a9bf00f09cf4c94dd27",
   "browser": "158.0.8127.0",
   "suiteSha256": "2068f0208f7293ef95a9eebce34a803c56530d16f42f41673bbcb962c5541be2",
   "entrySha256": "7c36dc66335ae1ae1521f24ed26d712b6b8e2019c18b3a1471d90638c8749b77",
-  "rawReportSha256": "cf195a60f30a690e9e99b9d94f96a5875f4ad0c6a33cf45f16e77d263b6765e8",
+  "rawReportSha256": "f23011066865075545c94d50f7b26962796f65f5a3295c4ea0a157b8813beaff",
   "missions": [
     {
       "m": 1,
@@ -149,11 +149,11 @@
       "screens": [
         {
           "name": "teroka-1",
-          "sha256": "d0a8fbee72aa97dbccae9f494aebf43f050bc845a3216f3cb3c8f1c05e5be8bf"
+          "sha256": "df9835249d43860c6e687546817c1005b135e9f7e3580a6635253b1ec9f04ed0"
         },
         {
           "name": "ending-fallback",
-          "sha256": "dcc10e003cebb5d969151acace78c8e053f4d3ad01a81162c1811a3f464e705e"
+          "sha256": "4a1fce5dbe08dc6257651a8454fef55f3d7c6f34c108291da7df3f8e0bb6d79c"
         }
       ]
     },
@@ -300,11 +300,11 @@
       "screens": [
         {
           "name": "teroka-1",
-          "sha256": "30de545a0fd08a3e1cd2bb22850813cc2dc4ade020fb23172a33d9526979c30b"
+          "sha256": "eebf530ddbb16c9b56c3cc5e7e4732ebea821428c611f634c3218e590a31a21b"
         },
         {
           "name": "ending-fallback",
-          "sha256": "8fcc3633a1f8f59f43b68c50a4ed7724bfc3bf94fa5a2d3a31a00c3cb6e79d7a"
+          "sha256": "c7761f5ba49a5c10fef55bcf609f0772fb3f2626dabb8df6a241dabb8b89df52"
         }
       ]
     },
@@ -451,11 +451,11 @@
       "screens": [
         {
           "name": "teroka-1",
-          "sha256": "53ce723d214527c1323e873dd7f86b17ed468e942a51587fef19c8d4a33758df"
+          "sha256": "f5cc5d69f0d1906a003de0580bf58e7e65ac05ef4bd8bbe6239587a34eca15d5"
         },
         {
           "name": "ending-fallback",
-          "sha256": "015694621d24eecb107a60c9b9555fdb637c95e3b3309c624eadc3225d06ceb4"
+          "sha256": "ed20c900ba3505dcc54c01a65bb5f300e261219e7a8e45d8252cd02f044a867b"
         }
       ]
     },
@@ -602,11 +602,11 @@
       "screens": [
         {
           "name": "teroka-1",
-          "sha256": "aa6c0d112465bedc176dd15bcc2939a301c5d343451848733609393f6a390912"
+          "sha256": "e6e8d5d24f811aa689edc02031e4366643f392eef22eb6134f0128306b95dc62"
         },
         {
           "name": "ending-fallback",
-          "sha256": "775951b31858e112aecda1ec7d7099df1505aa8a7b802bb62aded69f7454238f"
+          "sha256": "42de061e773aefdf967aaea5cc1fcc143f929b26ad71f61c8fa7f668cc26e072"
         }
       ]
     },
@@ -753,15 +753,15 @@
       "screens": [
         {
           "name": "teroka-1",
-          "sha256": "c155a1f66d6c3d918243fdb7d489c157299b4e053ff4e39d54b910cee45d89b8"
+          "sha256": "d1743c609e108e4a3625d8ea9345b47d80e0a85a6f878aab7388e61b61897052"
         },
         {
           "name": "teroka-2",
-          "sha256": "cf4f55b738c6d0effd3e0f020bbb85d06582d790db61af95d8be294405a4fc2e"
+          "sha256": "007462128789cc185e51103ea1bc4865513c4b85315173cbac33320d7a1b903a"
         },
         {
           "name": "ending-fallback",
-          "sha256": "ae38b4b26d527aa083bfaf780afeae7c83e01d83b60b10da49fe1ca1a6bba78e"
+          "sha256": "d74ae25b56bccdeda7d4066e13f2bb4ec5442f7dd7abfbc449aaf73682592299"
         }
       ]
     },
@@ -914,11 +914,11 @@
       "screens": [
         {
           "name": "teroka-1",
-          "sha256": "1e661478c185e9d34389ee5692c8f2d53a38c3609ff47f71de3c4ac3e16ae995"
+          "sha256": "bd62dfef56fd463877b647c9e93e673d91a61ca8ded85736bf8a18e8d80481c3"
         },
         {
           "name": "ending-fallback",
-          "sha256": "718c03caca7dc9da111349f7ef8fd3970da8ce528c1e0358f2af94b5c96d9974"
+          "sha256": "62ce3c2451e51e5bf6cca120bc7b9cc8858713eba736b39046d483bd083ca93e"
         }
       ]
     }
