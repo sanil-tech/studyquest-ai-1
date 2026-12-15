@@ -36,7 +36,7 @@ export function storyDiagramLedger(m,questions){
 const unique=a=>Array.isArray(a)&&new Set(a).size===a.length;
 export const isSHA256=x=>typeof x==="string"&&/^[a-f0-9]{64}$/.test(x);
 const knownArt=x=>x&&useText(x.assetId)&&useText(x.state)&&useText(x.reference)&&(x.assetState==="planned"?useText(x.prompt):useText(x.url));
-export function validateStoryDiagramPreflight(media,questions,{deriveAnswer=deriveDiagramAnswer}={}){
+export function validateStoryDiagramPreflight(media,questions,{deriveAnswer=deriveDiagramAnswer,inspectDiagram=diagramProblem}={}){
  if(!media?.preflight)return {enabled:false,authoring:false,errors:["Spesifikasi preflight belum dikaitkan."]};
  const p=media.preflight, props=p.props??{};
  const errors=[];
@@ -55,7 +55,7 @@ export function validateStoryDiagramPreflight(media,questions,{deriveAnswer=deri
   const s=r.state;
   need(s&&["initial","during","end","reveal","wrong","reset"].every(k=>useText(s[k])),r.id+": lejar keadaan belum lengkap.");
   if(r.diagram&&!["Misi","Misi Berjaya"].includes(r.phase)){
-   const problem=diagramProblem(r.diagram);need(!problem,r.id+": "+problem);
+   const problem=inspectDiagram(r.diagram,r);need(!problem,r.id+": "+problem);
   }
   if(media.kind==="ukur-jisim"&&(r.diagram?.kind==="balance"||["pan-choices","equipment"].includes(r.diagram?.mode))){
    const d=r.diagram;

@@ -51,10 +51,20 @@ const textMap=[
  ],
 ];
 const missionRule={"bab8-kumpul-data":1,"bab8-piktograf":2,"bab8-selesaikan":3};
+function inspectDataDiagram(v){
+ // A set may contain repeated labels (three mangoes are three positions, not one item).
+ // If objects are explicitly lettered, every item needs a distinct stable letter.
+ if(v?.kind!=="objects")return diagramProblem(v);
+ const values=v.objects;
+ if(!Array.isArray(values)||values.length<1||values.length>40||!values.every(x=>typeof x==="string"&&x.trim()))return "Set objek data tidak sah.";
+ const tagged=values.filter(x=>x.includes(":"));
+ if(tagged.length&&(!values.every(x=>/^[A-Z]: [^:]+$/.test(x))||new Set(values.map(x=>x[0])).size!==values.length))return "ID label objek berulang atau tidak lengkap.";
+ return null;
+}
 const genericQuestion=(rule,d,row)=>{
  const r=textMap[rule?.bank]?.[rule?.index];
  if(!r||row.copy!==r.exact||r.show===false&&displayed({visual:d},d))return null;
- if(d&&(diagramProblem(d)!==null||d.kind==='pictograph'&&d.hideCounts!==true&&r.show===false))return null;
+ if(d&&(inspectDataDiagram(d)!==null||d.kind==='pictograph'&&d.hideCounts!==true&&r.show===false))return null;
  try{const answer=r.op(d);return (typeof answer==='string'&&answer.length||Number.isSafeInteger(answer)&&answer>=0)?String(answer):null;}catch{return null;}
 };
 const card=(initial,during,end,extra={})=>({initial,during,end,action:during,reveal:"Dedah hasil selepas langkah disahkan; jangan tandakan jawapan lebih awal.",wrong:"Kekalkan keadaan asal dan beri petunjuk tanpa mendedahkan jawapan.",reset:"Buka semula langkah untuk memulakan keadaan asal.",...extra});
@@ -73,6 +83,6 @@ export function checkDataStoryPreflight(draft,{clips={},takes={}}={}){
  curriculum:{reference:"Buku Teks Matematik Tahun 1 SK KSSR Semakan 2017, Jilid 2, Bab Data",pages:d.pages,sp:draft.sp,status:"verified"},
  art:{opening:{assetId:key,assetState:"planned",state:d.before,prompt:media.opening.artPrompt,reference:"lejar-cerita-Data"},ending:{assetId:draft.id+":ending",assetState:"planned",state:d.after,prompt:media.closing.artPrompt,reference:key}},
  props:{storyLocation:d.setting},cards:rows,renderCases:["story-pair","diagram-counts","wrong-retry","reset","no-early-reveal","quiz-and-bonus","asset-fallback"],audioEvidence:clips};
- return validateStoryDiagramPreflight(media,build.questions,{deriveAnswer:genericQuestion});
+ return validateStoryDiagramPreflight(media,build.questions,{deriveAnswer:genericQuestion,inspectDiagram:inspectDataDiagram});
 }
 
