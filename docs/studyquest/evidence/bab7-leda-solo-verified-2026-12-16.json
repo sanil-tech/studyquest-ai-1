@@ -3,11 +3,11 @@
   "model": "gemini_3_8_flash_tts",
   "scope": "Draft; original approved singles and grouped takes unchanged. Exact authored text + successful download + PCM fingerprint; not listening review.",
   "summary": {
-    "captured": 12,
-    "checked": 12,
-    "appliedSlots": 12,
-    "addedThisRun": 12,
-    "credits": 7.096499999999999,
+    "captured": 44,
+    "checked": 44,
+    "appliedSlots": 44,
+    "addedThisRun": 32,
+    "credits": 22.7578,
     "pendingFailures": {}
   },
   "verified": {
@@ -201,6 +201,518 @@
         "duration": 15.44,
         "peak": 32768,
         "wavSha256": "df111933b57ca5715aba8f8dfa0d5c99d98de20058e30ae3ea61c4143db1067b"
+      }
+    },
+    "12": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0dba5b2e5d8db3b4b5dc2aefc8e2b166_speech_f989b9e0.audio",
+      "text": "Syabas! Klip yang kosong telah diisi. Bendera kad kembali membentuk pola yang sama. Terima kasih kerana belajar dengan Suku!",
+      "bindings": [
+        [
+          "pola-bentuk-2d",
+          "closing"
+        ]
+      ],
+      "credits": 0.4229,
+      "pcm": {
+        "duration": 9.32,
+        "peak": 32768,
+        "wavSha256": "0d6aa867106bbf43666a275e1f7fd0568f6d8dcda442ad4135202c04a644b3c0"
+      }
+    },
+    "13": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/82458f9c11e0170ba0c19ed05b07ad77_speech_69af8f0d.audio",
+      "text": "Hai, apa khabar? Dah sedia untuk mulakan pengembaraan hari ini? Suku menunjukkan poster kapal daripada kad bentuk rata. Adam mahu mencipta poster untuk hiasan pondok. Padankan kepingan dengan pelan dan cipta corak sendiri. Tekan Mulakan Pengembaraan.",
+      "bindings": [
+        [
+          "corak-bentuk-2d",
+          "opening"
+        ]
+      ],
+      "credits": 0.7973999999999999,
+      "pcm": {
+        "duration": 17.56,
+        "peak": 32768,
+        "wavSha256": "7ba3ed68ddd881ed90d4b85ea3c78d922f9593fe01052967a8f021449466a2e7"
+      }
+    },
+    "14": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/eb9476a24f678e1a331a2d40ba34ab24_speech_793b9296.audio",
+      "text": "Syabas! Aina dan Adam siap menampal poster kapal. Lihat layar segi tiga, badan segi empat tepat dan tiga tingkap bulat. Terima kasih kerana belajar dengan Suku!",
+      "bindings": [
+        [
+          "corak-bentuk-2d",
+          "closing"
+        ]
+      ],
+      "credits": 0.5752,
+      "pcm": {
+        "duration": 12.68,
+        "peak": 32768,
+        "wavSha256": "ff16e4a3235c33d0af7426918880f362713ae7c51062419667a9998d7d2749ed"
+      }
+    },
+    "15": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a602e3a56eb733786b2dc2e4fbe338d0_speech_a43a1fa2.audio",
+      "text": "Hai, apa khabar? Dah sedia untuk mulakan pengembaraan hari ini? Pondok Bentuk hampir dibuka. Papan tanda, laluan dan model masih perlu disemak oleh Aina, Adam dan Suku. Gunakan apa yang kamu tahu untuk bantu membuka pameran. Tekan Mulakan Pengembaraan.",
+      "bindings": [
+        [
+          "selesaikan-bentuk",
+          "opening"
+        ]
+      ],
+      "credits": 0.8352999999999999,
+      "pcm": {
+        "duration": 18.4,
+        "peak": 32768,
+        "wavSha256": "70ab49981c736fcdd53cbf19da3d43120722a789c82fdf655d193b023c10e61c"
+      }
+    },
+    "16": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/94391c459ba75004427d3a2bbd371f28_speech_78eef000.audio",
+      "text": "Syabas! Semua model, papan tanda dan pola laluan sudah disemak. Pintu pondok dibuka. Terima kasih kerana belajar dengan Suku!",
+      "bindings": [
+        [
+          "selesaikan-bentuk",
+          "closing"
+        ]
+      ],
+      "credits": 0.41579999999999995,
+      "pcm": {
+        "duration": 9.16,
+        "peak": 32768,
+        "wavSha256": "0ea0ceae0891aab1a4b6e2fee7c8232bae6b57fa93f4d77d0d648db808413235"
+      }
+    },
+    "17": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/57d229ab52f4c3e9c9016c38e3e49cfd_speech_e639b4b3.audio",
+      "text": "Lihat Suku pusing dadu dan kotak kasut. Dadu berbentuk kubus. Kotak kasut berbentuk kuboid. Tekan Lihat contoh seterusnya.",
+      "bindings": [
+        [
+          "kenali-bentuk-3d",
+          "teroka-0"
+        ]
+      ],
+      "credits": 0.46430000000000005,
+      "pcm": {
+        "duration": 10.24,
+        "peak": 32768,
+        "wavSha256": "7b0a467f5d8d5a769754739907fd1631d9fa01d5097190a1a19c836b5b2be8f8"
+      }
+    },
+    "18": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ba3baab2702e02d6f8dda19d4b2a62b2_speech_d95c3998.audio",
+      "text": "Tin berbentuk silinder. Topi pesta ini berbentuk kon. Tekan Lihat contoh seterusnya.",
+      "bindings": [
+        [
+          "kenali-bentuk-3d",
+          "teroka-1"
+        ]
+      ],
+      "credits": 0.3084,
+      "pcm": {
+        "duration": 6.8,
+        "peak": 32768,
+        "wavSha256": "1a1921bf36b9d8836f7656cd342c59f0e26139d3eaaa0f742437f22920925716"
+      }
+    },
+    "19": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ab1a1b421abd354bc38f8c28f80f76d2_speech_057390e0.audio",
+      "text": "Bola berbentuk sfera. Ini piramid. Lihat tapaknya: segi empat sama. Tekan Pergi ke Cuba.",
+      "bindings": [
+        [
+          "kenali-bentuk-3d",
+          "teroka-2"
+        ]
+      ],
+      "credits": 0.3913,
+      "pcm": {
+        "duration": 8.64,
+        "peak": 32768,
+        "wavSha256": "13dd8b329fdc22fe4eb2ec381ae3f67f666499ab4dee0e5c151536b0c26733c1"
+      }
+    },
+    "20": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/37d190b50bf942a4bda161da2ccaebce_speech_675d6e0b.audio",
+      "text": "Bahagian leper pada kubus ialah permukaan rata. Bahagian di sekeliling bola melengkung. Tekan Lihat contoh seterusnya.",
+      "bindings": [
+        [
+          "ciri-bentuk-3d",
+          "teroka-0"
+        ]
+      ],
+      "credits": 0.4066,
+      "pcm": {
+        "duration": 8.96,
+        "peak": 32768,
+        "wavSha256": "c6b6b2dbce0216c11a0b026994e07719d4ad643ccff58ba04505d173ccce1cf2"
+      }
+    },
+    "21": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a25068750d4635cbe21a30bfd4e7ab56_speech_cd422fbc.audio",
+      "text": "Jejak garisan tempat dua permukaan rata kubus bertemu. Inilah sisi kubus. Tekan Lihat contoh seterusnya.",
+      "bindings": [
+        [
+          "ciri-bentuk-3d",
+          "teroka-1"
+        ]
+      ],
+      "credits": 0.35400000000000004,
+      "pcm": {
+        "duration": 7.8,
+        "peak": 32768,
+        "wavSha256": "de4dba14f41aa0b41f61d8de547bbd6996de102be954cd2bfafc6b035e48440a"
+      }
+    },
+    "22": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/246c40996c7cf89ebfa224710d216519_speech_3549e590.audio",
+      "text": "Lihat titik di penjuru kubus. Itu bucu. Kon juga ada satu bucu. Tekan Lihat contoh seterusnya.",
+      "bindings": [
+        [
+          "ciri-bentuk-3d",
+          "teroka-2"
+        ]
+      ],
+      "credits": 0.38610000000000005,
+      "pcm": {
+        "duration": 8.52,
+        "peak": 32768,
+        "wavSha256": "79235549505ce5ff043804ef261fe1fed6e7e850f18cca59b95f5b688dcd372b"
+      }
+    },
+    "23": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5553e829805ed4c6c8a4aae30181364f_speech_d71e6761.audio",
+      "text": "Lihat atas dan bawah silinder. Kedua-duanya rata. Bahagian di sekeliling silinder melengkung. Tekan Lihat contoh seterusnya.",
+      "bindings": [
+        [
+          "ciri-bentuk-3d",
+          "teroka-3"
+        ]
+      ],
+      "credits": 0.42110000000000003,
+      "pcm": {
+        "duration": 9.28,
+        "peak": 32768,
+        "wavSha256": "381577fe79d57f581e2d298a3f7cc95b2f4b7fbd1bb9c4ef9a21a167e5c6b90c"
+      }
+    },
+    "24": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c11ff070ca8507223f40d471b2378f86_speech_48878a5e.audio",
+      "text": "Kubus dan kuboid masing-masing ada enam permukaan rata, dua belas sisi lurus dan lapan bucu. Semua permukaan kubus sama besar. Tekan Lihat contoh seterusnya.",
+      "bindings": [
+        [
+          "ciri-bentuk-3d",
+          "teroka-4"
+        ]
+      ],
+      "credits": 0.5733,
+      "pcm": {
+        "duration": 12.64,
+        "peak": 32768,
+        "wavSha256": "6708f775deeb1675c49cfc22ce91c9b04f69d904bbd3b63f1fb0cd8d693f9b3e"
+      }
+    },
+    "25": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b61634fef726c2bc7bc5215215a34ca1_speech_dfdc8be8.audio",
+      "text": "Piramid ini ada lima permukaan rata: satu tapak dan empat permukaan segi tiga. Ada lapan sisi lurus dan lima bucu. Tekan Lihat contoh seterusnya.",
+      "bindings": [
+        [
+          "ciri-bentuk-3d",
+          "teroka-5"
+        ]
+      ],
+      "credits": 0.6198,
+      "pcm": {
+        "duration": 13.68,
+        "peak": 32768,
+        "wavSha256": "2aa75ad16aaa38638c645cbcb06fd3e6ff3d67ed3691afaff5b8549cfd47764a"
+      }
+    },
+    "26": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4b2628d397da7c2ecb1a5842b585086d_speech_0756bb6b.audio",
+      "text": "Kon ada satu tapak rata dan bahagian melengkung serta satu bucu. Silinder ada dua tapak rata dan bahagian melengkung. Sfera hanya ada permukaan melengkung. Tekan Pergi ke Cuba.",
+      "bindings": [
+        [
+          "ciri-bentuk-3d",
+          "teroka-6"
+        ]
+      ],
+      "credits": 0.5414,
+      "pcm": {
+        "duration": 11.92,
+        "peak": 32768,
+        "wavSha256": "ea2e64015dd3010901dc7aeeeec40a06e1a8430c2da781d4ce32bd89bda3888a"
+      }
+    },
+    "27": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/aa5bef2641bab8228eeb9d8586a619b8_speech_1bdfbcc1.audio",
+      "text": "Lihat kubus, silinder. Kemudian kubus, silinder lagi. Dua bentuk ini berulang. Tekan Lihat contoh seterusnya.",
+      "bindings": [
+        [
+          "pola-bentuk-3d",
+          "teroka-0"
+        ]
+      ],
+      "credits": 0.48729999999999996,
+      "pcm": {
+        "duration": 10.76,
+        "peak": 32768,
+        "wavSha256": "2dbf3185658a36c20227a4718220b5e06fdf58b7d40c4ee2ec0dc93e657947f9"
+      }
+    },
+    "28": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/87981810035bf56edbd5df55b50a98c0_speech_fa386ebc.audio",
+      "text": "Kon, kon, sfera. Ulang: kon, kon, sfera. Yang sama boleh muncul lebih daripada sekali dalam satu kumpulan. Tekan Lihat contoh seterusnya.",
+      "bindings": [
+        [
+          "pola-bentuk-3d",
+          "teroka-1"
+        ]
+      ],
+      "credits": 0.5889,
+      "pcm": {
+        "duration": 13,
+        "peak": 32768,
+        "wavSha256": "54bcecd3d1690871bc116901abbbfa542735bc707c6fcb52d68154e53c7faef5"
+      }
+    },
+    "29": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b31f7e20b32c2dd5cae309139d2f2928_speech_9801021d.audio",
+      "text": "Sebut nama bentuk dari kiri. Cari tempat yang sama dalam kumpulan sebelumnya. Tekan Pergi ke Cuba.",
+      "bindings": [
+        [
+          "pola-bentuk-3d",
+          "teroka-2"
+        ]
+      ],
+      "credits": 0.34659999999999996,
+      "pcm": {
+        "duration": 7.64,
+        "peak": 32768,
+        "wavSha256": "5de8972fd3bc729091b075cbfc62d8937d991f44b88605c1d6f72d9b22aeb173"
+      }
+    },
+    "30": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b6c7e3182945b7975cf1e1c762f34a06_speech_9d5e83eb.audio",
+      "text": "Badan pondok dalam pelan ini ialah kuboid. Bumbungnya ialah piramid tapak segi empat sama. Tekan Lihat contoh seterusnya.",
+      "bindings": [
+        [
+          "bina-bentuk-3d",
+          "teroka-0"
+        ]
+      ],
+      "credits": 0.37789999999999996,
+      "pcm": {
+        "duration": 8.32,
+        "peak": 32768,
+        "wavSha256": "f5013dd0e00a5099e239296a4d5797d8fdedbc1e5d3a6d327051c4d3b80c6e15"
+      }
+    },
+    "31": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2ab4f4a6e720b78390110f9b95fc4a24_speech_adfacdd3.audio",
+      "text": "Untuk ikut pelan, sentuh blok badan dahulu, kemudian blok bumbung. Bentuk yang betul akan masuk ke tempatnya. Bila bina model sendiri, sentuh blok, kemudian sentuh tempat kosong. Tekan Lihat contoh seterusnya.",
+      "bindings": [
+        [
+          "bina-bentuk-3d",
+          "teroka-1"
+        ]
+      ],
+      "credits": 0.6486000000000001,
+      "pcm": {
+        "duration": 14.28,
+        "peak": 32768,
+        "wavSha256": "c0c364d5da32044639bc4ca735ca6c35c132d09766cc741822f4501cab0972b1"
+      }
+    },
+    "32": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/dc763de99afe4c735cd127cb666efefb_speech_40c4c4ee.audio",
+      "text": "Ini model Suku. Suku pilih dua blok. Satu di bawah dan satu di atas. Kamu boleh bina model lain di Cuba. Tekan Pergi ke Cuba.",
+      "bindings": [
+        [
+          "bina-bentuk-3d",
+          "teroka-2"
+        ]
+      ],
+      "credits": 0.5454,
+      "pcm": {
+        "duration": 12.04,
+        "peak": 32768,
+        "wavSha256": "cc8b0de53fec18d46bcf282678572f6a13c0fd0983e68bd78dfb07852ec76b28"
+      }
+    },
+    "33": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b77483b46fab9b9fa759aadb827d75f4_speech_c3fbb25b.audio",
+      "text": "Lihat Suku surih tepi satu permukaan rata pada blok. Surihan muka kubus ialah segi empat sama. Surihan tapak tin ialah bulatan. Tekan Lihat contoh seterusnya.",
+      "bindings": [
+        [
+          "kenali-bentuk-2d",
+          "teroka-0"
+        ]
+      ],
+      "credits": 0.6255000000000001,
+      "pcm": {
+        "duration": 13.8,
+        "peak": 32768,
+        "wavSha256": "68e81fd7b248f6d6e91bfde9c15385bdfdd12c569e86967b11eb48af4f9d64ce"
+      }
+    },
+    "34": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c88a2ed47ccdd7b848026b08f07f95ba_speech_ead08edf.audio",
+      "text": "Ini kad bulatan. Ini kad segi tiga. Kad ini rata. Bentuknya tidak tebal seperti blok. Tekan Lihat contoh seterusnya.",
+      "bindings": [
+        [
+          "kenali-bentuk-2d",
+          "teroka-1"
+        ]
+      ],
+      "credits": 0.46049999999999996,
+      "pcm": {
+        "duration": 10.16,
+        "peak": 32768,
+        "wavSha256": "42e28d4963761bab46bc1fbda986035c16a606b517db5c5157993f027f15b7d1"
+      }
+    },
+    "35": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6ac534a620da158079fd54c07209d5c2_speech_bab04fa5.audio",
+      "text": "Lihat tanda petak. Ini segi empat sama, semua sisinya sama panjang. Papan tanda ini segi empat tepat yang memanjang. Tekan Lihat contoh seterusnya.",
+      "bindings": [
+        [
+          "kenali-bentuk-2d",
+          "teroka-2"
+        ]
+      ],
+      "credits": 0.5316000000000001,
+      "pcm": {
+        "duration": 11.72,
+        "peak": 32768,
+        "wavSha256": "e426437dfc38b0200c2b08299ee88ed851dee95d5aeb7c3c1276cc88309459a1"
+      }
+    },
+    "36": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/872da70cf65523082de5fe2414d402ef_speech_2c951ef7.audio",
+      "text": "Pusing kad segi tiga. Ia masih segi tiga. Bilangan sisinya tidak berubah. Tekan Pergi ke Cuba.",
+      "bindings": [
+        [
+          "kenali-bentuk-2d",
+          "teroka-3"
+        ]
+      ],
+      "credits": 0.3591,
+      "pcm": {
+        "duration": 7.92,
+        "peak": 32768,
+        "wavSha256": "a11e775c03e4c4c1cccb29cb39492cd42e5456d3bf96534790bdbde18798ecfd"
+      }
+    },
+    "37": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e085c0032f74c8a0e806bda2e6a9c94d_speech_f3a66ffe.audio",
+      "text": "Sisi segi tiga ini lurus. Bulatan pula ada satu sisi melengkung. Tekan Lihat contoh seterusnya.",
+      "bindings": [
+        [
+          "ciri-bentuk-2d",
+          "teroka-0"
+        ]
+      ],
+      "credits": 0.3375,
+      "pcm": {
+        "duration": 7.44,
+        "peak": 32768,
+        "wavSha256": "3791359a680f2fafe5dea9a7c7f7fb8cf823ea69c21a80c870c5bdf3e248ca6b"
+      }
+    },
+    "38": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/dc83b28e6322da1dac97af6571b4a099_speech_fbb67031.audio",
+      "text": "Sentuh tempat dua sisi lurus segi tiga bertemu. Itulah bucu. Kira tiga bucu satu demi satu. Tekan Lihat contoh seterusnya.",
+      "bindings": [
+        [
+          "ciri-bentuk-2d",
+          "teroka-1"
+        ]
+      ],
+      "credits": 0.49850000000000005,
+      "pcm": {
+        "duration": 11,
+        "peak": 32768,
+        "wavSha256": "781220f56082779aa61f5dec420afe68de8ec11806272de1b1a7bbdfbc36f6fa"
+      }
+    },
+    "39": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5f47697f0ddc48beaa2ad0073dc272ac_speech_da6c48fe.audio",
+      "text": "Kira satu demi satu. Segi empat sama dan segi empat tepat masing-masing ada empat sisi lurus dan empat bucu. Tekan Pergi ke Cuba.",
+      "bindings": [
+        [
+          "ciri-bentuk-2d",
+          "teroka-2"
+        ]
+      ],
+      "credits": 0.48789999999999994,
+      "pcm": {
+        "duration": 10.76,
+        "peak": 32768,
+        "wavSha256": "f6e83f5569a252a569c5ea841ff395fa0dfe7dc7d1d4e177fba8ccd3a8f2d41f"
+      }
+    },
+    "40": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c021017b3eef855d729164c59b364dcb_speech_ba7f0d02.audio",
+      "text": "Bulatan, segi tiga. Bulatan, segi tiga. Bentuknya berulang dalam kumpulan dua. Tekan Lihat contoh seterusnya.",
+      "bindings": [
+        [
+          "pola-bentuk-2d",
+          "teroka-0"
+        ]
+      ],
+      "credits": 0.49269999999999997,
+      "pcm": {
+        "duration": 10.88,
+        "peak": 32768,
+        "wavSha256": "851df98c66cfb7a4a0761046de974c8863a2dafa70b77d478d3f28d2cbc99f63"
+      }
+    },
+    "41": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/babb4d3db8e8bbdbcff6b78a662b887f_speech_390c6313.audio",
+      "text": "Lihat tempat kosong. Cari bentuk di tempat yang sama dalam kumpulan sebelumnya. Tekan Lihat contoh seterusnya.",
+      "bindings": [
+        [
+          "pola-bentuk-2d",
+          "teroka-1"
+        ]
+      ],
+      "credits": 0.40449999999999997,
+      "pcm": {
+        "duration": 8.92,
+        "peak": 32768,
+        "wavSha256": "2179186eed8221a57c1367729d1816142e83fe83f45b9c355cc9b0a0dfbbbcec"
+      }
+    },
+    "42": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c9fc7a2243deb105ddec25ffe2460046_speech_fb006ecd.audio",
+      "text": "Lihat Suku susun satu kumpulan. Sekarang Suku ulang kumpulan itu dalam susunan yang sama. Tekan Pergi ke Cuba.",
+      "bindings": [
+        [
+          "pola-bentuk-2d",
+          "teroka-2"
+        ]
+      ],
+      "credits": 0.4333,
+      "pcm": {
+        "duration": 9.56,
+        "peak": 32767,
+        "wavSha256": "81589a9eacf65cbbf6838fae8cc2b4e6a00eeec42c76959c4fe0c9b714524c36"
+      }
+    },
+    "43": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3777448bf0148290ade9ecfda74c5999_speech_921c0073.audio",
+      "text": "Bahagian layar dibuat daripada segi tiga. Badan kapal ini menggunakan segi empat tepat. Cari bulatan untuk tingkap. Tekan Lihat contoh seterusnya.",
+      "bindings": [
+        [
+          "corak-bentuk-2d",
+          "teroka-0"
+        ]
+      ],
+      "credits": 0.5226000000000001,
+      "pcm": {
+        "duration": 11.52,
+        "peak": 32768,
+        "wavSha256": "0885fa9d16c4e6f6158b78eb0feca1e2004b14317e6fd89db860ec7782274076"
       }
     }
   }
