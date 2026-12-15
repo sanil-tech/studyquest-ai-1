@@ -28,5 +28,55 @@
     "ending": {
       "alt": "Aina dan Suku melihat model pondok siap. Bumbung piramid terletak di atas badan kuboid."
     }
+  },
+  "kenali-bentuk-2d": {
+    "pairUrl": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/37bba88efa875d6a200f1d417420bd59_bab7-kenali2d-misi-pair.webp",
+    "panelAspect": 2,
+    "opening": {
+      "alt": "Adam dan Aina melihat empat kepingan bentuk yang belum dipasang."
+    },
+    "ending": {
+      "alt": "Empat kepingan bentuk sudah dipasang pada papan yang sama."
+    }
+  },
+  "ciri-bentuk-2d": {
+    "pairUrl": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/e7e67db68836d1945b766b6887fef745_bab7-ciri2d-misi-pair.webp",
+    "panelAspect": 2,
+    "opening": {
+      "alt": "Aina dan Suku melihat papan bentuk dan gulung pita."
+    },
+    "ending": {
+      "alt": "Segi tiga sudah digariskan. Aina menunjukkan satu bucu."
+    }
+  },
+  "pola-bentuk-2d": {
+    "pairUrl": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/c67ef89c003b21e4b46752635a294750_bab7-pola2d-misi-pair.webp",
+    "panelAspect": 2,
+    "opening": {
+      "alt": "Adam dan Aina melihat enam klip. Klip ketiga masih kosong."
+    },
+    "ending": {
+      "alt": "Bulatan berwarna karang di klip ketiga melengkapkan pola bulatan dan segi tiga."
+    }
+  },
+  "corak-bentuk-2d": {
+    "pairUrl": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/7b5afefb7550c1c57b0cadc6f2836ac2_bab7-corak2d-misi-pair.webp",
+    "panelAspect": 2,
+    "opening": {
+      "alt": "Adam dan Aina melihat segi tiga, segi empat tepat dan tiga bulatan yang belum disusun."
+    },
+    "ending": {
+      "alt": "Pada papan yang sama, kepingan tadi membentuk sebuah kapal."
+    }
+  },
+  "selesaikan-bentuk": {
+    "pairUrl": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/aa4d3895f99d564df4a585b921b37dfb_bab7-selesai2d-misi-pair.webp",
+    "panelAspect": 2,
+    "opening": {
+      "alt": "Adam dan Aina melihat pintu pameran tertutup, dengan papan bentuk rata dan meja model di sisi."
+    },
+    "ending": {
+      "alt": "Pintu pameran dibuka. Papan bentuk rata dan meja model masih di tempat yang sama."
+    }
   }
 }
