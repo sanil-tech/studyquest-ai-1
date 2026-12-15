@@ -46,3 +46,10 @@ Gunakan piawaian ini untuk setiap soalan pilihan jawapan Tahun 1, termasuk pilih
 - Pratonton mula dengan piring kosong sama tinggi. Sentuh **Letak kedua-dua buah** untuk meletakkan betik di kiri dan mangga di kanan; penerangan pada skrin mengikuti keadaan rajah. Langkah **Lihat penimbang kosong** membolehkan ulang perbandingan tanpa audio.
 - Lengan penimbang mesti sentiasa kelihatan dan menyambungkan tali kedua-dua piring; gradien SVG menggunakan koordinat mutlak. Setiap potongan atlas mesti diklip kepada selnya supaya serpihan buah lain tidak masuk ke piring.
 - Skrip dan fail audio tidak diganti; keputusan PO masih menunggu. Production dan rekod murid tidak diubah.
+
+
+### Semakan PO — Timbang dan Banding Jisim Objek, kapsyen Misi
+
+- **Audio belum lengkap — Perlu Pembaikan.** Kapsyen bergambar «Pilih kantung» belum termasuk dalam skrip Leda bagi slot pembukaan. Klip pembukaan sedia ada hanya membaca sapaan, cerita utama dan arahan. Tiada rakaman berpadanan ditemui dalam katalog projek.
+- **Baris yang perlu dibaca:** “Di tepi denai, dua kantung belum dipilih. Kiub dan penimbang sudah tersedia.” Letakkan selepas sapaan dan sebelum “Adam membawa kantung merah dan hijau…”. Kekalkan satu rentak, suara dan sebutan BM Malaysia seperti templat Kenali Sifar; semak «denai», «kantung», «kiub», dan «penimbang».
+- Jana atau padankan hanya klip prarakaman yang diluluskan; uji sebutan serta main semula. Jangan tandakan Lulus atau ganti audio asal sebelum semakan Product Owner. Tiada penjanaan baharu atau perubahan Production.
