@@ -49,7 +49,13 @@ export default function BentukDiagram({spec,done=false,reviewed=false,placed=[],
 }
 const storyLabels=["dadu","tin","bola","topi-pesta","kuboid","piramid-persegi"];
 const flatStory=["bulatan","segi-tiga","segi-empat-sama","segi-empat-tepat"];
-export function BentukStory({completed=false,flat=false}){
+const BENTUK_3D_STORY_ART="https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/001efb6f22cd3f2ff3cd1ac2f747591d_bab7-bentuk-3d-pondok-pembukaan-penutup.png";
+export function BentukStory({completed=false,flat=false,missionId}){
+ if(missionId==="kenali-bentuk-3d")return <figure className="m-0 overflow-hidden rounded-xl border border-emerald-200 bg-teal-50">
+   <div className="relative overflow-hidden" style={{aspectRatio:"1672 / 470"}}>
+    <img src={BENTUK_3D_STORY_ART} alt={completed?"Dadu, kotak kasut, tin, topi pesta, bola dan piramid tersusun pada dulang yang sama.":"Di Pondok Bentuk, enam objek berada di atas meja dan semua dulang masih kosong."} className="absolute left-0 top-0 w-full max-w-none" style={{transform:completed?"translateY(-50%)":undefined}} data-story-panel/>
+   </div>
+ </figure>;
  const tokens=flat?flatStory:storyLabels;
  return <figure aria-label={"Pondok Bentuk. "+(completed?"Semua bentuk telah disusun.":"Papan pameran masih kosong.")} className="m-0 overflow-hidden rounded-xl border border-emerald-200 bg-teal-50">
  <svg viewBox="0 0 440 112" aria-hidden="true" className="w-full bg-teal-100"><path d="M0 101Q92 73 184 99t256-4v17H0z" fill="#90d6a1"/><path d="M0 87Q132 61 219 87t221-8v33H0z" fill="#b1e0b8"/><path d="M108 57l111-44 111 44z" fill="#c27648" stroke="#603b41" strokeWidth="3"/><path d="M124 57h190v47H124z" fill="#e5c186" stroke="#603b41" strokeWidth="3"/><path d="M166 64h104v39H166z" fill="#fdf4d9" stroke="#8f6150" strokeWidth="3"/><circle cx="385" cy="26" r="14" fill="#ffe087"/></svg>
