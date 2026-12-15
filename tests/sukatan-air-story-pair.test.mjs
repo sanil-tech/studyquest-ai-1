@@ -11,8 +11,8 @@ test("Air untuk pokok uses only the approved draft hero paths; alternate mission
  const open=sukatanDraftArt("sukat-cecair",false,false), done=sukatanDraftArt("sukat-cecair",true,false);
  assert.equal(sukatanDraftArt("sukat-cecair",false,true),undefined);
  assert.equal(sukatanDraftArt("sukat-cecair",true,true),undefined);
- assert.equal(sukatanDraftArt("kenali-cecair",true,false),undefined);
- assert.equal(sukatanDraftArt("selesaikan-sukatan",true,false),undefined);
+ assert.equal(sukatanDraftArt("kenali-cecair",true,true),undefined);
+ assert.equal(sukatanDraftArt("selesaikan-sukatan",true,true),undefined);
  for(const [asset,expected] of [
   [open,"aea20f69fd835b658689fcb9b1d970568036ac1d056b284b4d8398c5b3575551"],
   [done,"e7e1f3064d5b0971a216a9a539d458a5befc1754a3a719b854590019e101cd98"]
