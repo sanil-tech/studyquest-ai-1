@@ -4,10 +4,9 @@ import { createRequire } from "node:module";
 import { test } from "node:test";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { transformSync } from "esbuild";
+import { buildSync } from "esbuild";
 
-const source = readFileSync(new URL("../src/components/lesson/Jisim3DProps.jsx", import.meta.url),"utf8");
-const {code} = transformSync(source,{loader:"jsx",format:"cjs"});
+const {outputFiles:[{text:code}]}=buildSync({entryPoints:["src/components/lesson/Jisim3DProps.jsx"],bundle:true,write:false,format:"cjs",platform:"node",external:["react"]});
 const extracted = { exports:{} };
 new Function("module","exports","require",code)(extracted,extracted.exports,createRequire(import.meta.url));
 const {Jisim3DProp,hasJisim3DProp} = extracted.exports;
