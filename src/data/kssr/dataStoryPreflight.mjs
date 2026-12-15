@@ -70,7 +70,9 @@ const genericQuestion=(rule,d,row)=>{
 const card=(initial,during,end,extra={})=>({initial,during,end,action:during,reveal:"Dedah hasil selepas langkah disahkan; jangan tandakan jawapan lebih awal.",wrong:"Kekalkan keadaan asal dan beri petunjuk tanpa mendedahkan jawapan.",reset:"Buka semula langkah untuk memulakan keadaan asal.",...extra});
 export function checkDataStoryPreflight(draft,{clips={},takes={}}={}){
  const d=story[draft?.id];if(!d)return {enabled:false,authoring:false,errors:["Misi Data tidak disokong."]};
- const build=buildDataStudioSpec(draft,clips,takes), media=build.story.sukuJourney;
+ let build;
+ try { build=buildDataStudioSpec(draft,clips,takes); } catch (error) { return {enabled:true,authoring:false,errors:["Skema Studio: "+error.message]}; }
+ const media=build.story.sukuJourney;
  const key=draft.id+":opening", rows={
   sapaan:card("Draf belum dibuka","Dengar atau baca sapaan","Misi dibuka"),
   misi:card(d.before,media.opening.task,"Murid kenal tujuan; hasil belum diisi"),

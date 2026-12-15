@@ -17,7 +17,7 @@ test("all three Data drafts use the existing authoring template, derive all 30 a
  }
 });
 test("narrative or chart edits require an independent derivation; do not trust the answer key",()=>{
- const collection=copy(0);collection.core[1].answer="4";
+ const collection=copy(0);collection.core[1].answer=collection.core[1].choices.find(k=>k!==collection.core[1].answer);
  assert.ok(checkDataStoryPreflight(collection).errors.some(e=>e.startsWith("teras-2: jawapan")));
  const symbols=copy(1);symbols.core[1].visual.groups.Pisang=3;
  assert.ok(checkDataStoryPreflight(symbols).errors.some(e=>e.startsWith("teras-2: jawapan")));
@@ -25,6 +25,8 @@ test("narrative or chart edits require an independent derivation; do not trust t
  assert.ok(checkDataStoryPreflight(story).errors.some(e=>e.startsWith("bonus-4: jawapan")));
 });
 test("decode repeated unlabelled items, but reject colliding explicit IDs and early numeric disclosure",()=>{
+ const malformed=copy(0);malformed.core[0].answer="Pilihan yang tidak wujud";
+ assert.equal(checkDataStoryPreflight(malformed).authoring,false);
  const dup=copy(0);dup.core[0].visual.objects=["A: botol","A: tin","C: botol"];
  assert.ok(checkDataStoryPreflight(dup).errors.some(e=>e.includes("ID label")));
  const tally=copy(0);tally.core[4].visual.revealCounts=true;
