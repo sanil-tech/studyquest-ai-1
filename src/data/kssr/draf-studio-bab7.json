@@ -610,7 +610,7 @@
     ],
     "closing": {
       "title": "Misi Berjaya",
-      "text": "Syabas! Adam menunjukkan permukaan rata dan bucu pada kubus. Suku menunjukkan permukaan melengkung pada bola. Terima kasih kerana belajar dengan Suku!",
+      "text": "Syabas! Adam menunjukkan permukaan rata pada kubus. Suku menunjukkan permukaan melengkung pada bola. Terima kasih kerana belajar dengan Suku!",
       "skill": "Membezakan permukaan rata, permukaan melengkung, sisi dan bucu pada bentuk tiga dimensi.",
       "artPrompt": "Pondok Bentuk yang sama; meja kayu dengan kubus, kuboid, piramid bertapak segi empat sama, kon, silinder dan sfera; Suku pembimbing di sisi. Kekalkan susunan dan warna objek untuk penutup. Pada penutup, muka rata kubus disorot sebagai kawasan, satu sisi sebagai garisan, dan satu bucu sebagai titik."
     }
@@ -624,7 +624,7 @@
     "objective": "Mengenal unit yang berulang dan melengkapkan pola objek tiga dimensi.",
     "opening": {
       "title": "Laluan ke Pondok Bentuk",
-      "text": "Adam menyusun blok di tepi laluan. Sebahagian blok belum diletakkan dan corak perlu berulang.",
+      "text": "Aina menyusun blok di tepi laluan. Tapak ketiga masih kosong.",
       "task": "Sentuh blok yang melengkapkan ruang kosong.",
       "artPrompt": "Ilustrasi cerita 3D realistik mesra murid Tahun 1 Malaysia, cahaya lembut, pulau tropika Sabah, format 2:1; objek utama mudah dilihat tanpa teks AI. Laluan taman dengan blok sebenar, jelas terpisah; dua barisan contoh tanpa ruang palsu.",
       "greeting": "Hai, apa khabar? Dah sedia untuk mulakan pengembaraan hari ini?"
@@ -886,7 +886,7 @@
     ],
     "closing": {
       "title": "Misi Berjaya",
-      "text": "Syabas! Barisan blok kini lengkap. Adam menjemput Suku berjalan menuju pondok. Terima kasih kerana belajar dengan Suku!",
+      "text": "Syabas! Barisan blok kini lengkap. Aina meletakkan kubus biru pada tapak ketiga. Terima kasih kerana belajar dengan Suku!",
       "skill": "Mengenal unit yang berulang dan melengkapkan pola objek tiga dimensi.",
       "artPrompt": "Babak penutup menyambung gambar pembukaan, watak dan rupa objek kekal, format 2:1, tanpa teks AI. Laluan taman dengan blok sebenar, jelas terpisah; dua barisan contoh tanpa ruang palsu. Perubahan selepas misi: Barisan blok kini lengkap. Adam menjemput Suku berjalan menuju pondok."
     }
@@ -900,7 +900,7 @@
     "objective": "Menggabungkan bentuk tiga dimensi mengikut pelan dan menghasilkan model baharu.",
     "opening": {
       "title": "Bengkel Pulau Bentuk",
-      "text": "Aina mahu membina pondok kecil untuk Suku. Di atas meja ada blok untuk badan, bumbung dan tiang.",
+      "text": "Aina mahu membina pondok kecil untuk Suku. Di atas meja ada blok untuk badan dan bumbung.",
       "task": "Pilih blok dan bina pondok kecil.",
       "artPrompt": "Ilustrasi cerita 3D realistik mesra murid Tahun 1 Malaysia, cahaya lembut, pulau tropika Sabah, format 2:1; objek utama mudah dilihat tanpa teks AI. Bengkel cerah; batu blok kuboid, kubus, silinder, kon dan piramid jelas di tepi ruang kerja.",
       "greeting": "Hai, apa khabar? Dah sedia untuk mulakan pengembaraan hari ini?"
