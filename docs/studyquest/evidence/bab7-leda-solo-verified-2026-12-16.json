@@ -1,0 +1,207 @@
+{
+  "voice": "Leda",
+  "model": "gemini_3_8_flash_tts",
+  "scope": "Draft; original approved singles and grouped takes unchanged. Exact authored text + successful download + PCM fingerprint; not listening review.",
+  "summary": {
+    "captured": 12,
+    "checked": 12,
+    "appliedSlots": 12,
+    "addedThisRun": 12,
+    "credits": 7.096499999999999,
+    "pendingFailures": {}
+  },
+  "verified": {
+    "0": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6ba7137e61a3655f7d24737351c09dca_speech_fdc3453b.audio",
+      "text": "Syabas! Suku, Aina dan Adam meletakkan enam objek pada dulang pameran yang betul. Terima kasih kerana belajar dengan Suku!",
+      "bindings": [
+        [
+          "kenali-bentuk-3d",
+          "closing"
+        ]
+      ],
+      "credits": 0.40850000000000003,
+      "pcm": {
+        "duration": 9,
+        "peak": 32768,
+        "wavSha256": "08b8972ede6b685f4356b2a79d124dd3abd7f644486ebac144eca2c4ff15ec32"
+      }
+    },
+    "1": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fbde7474ec6c7748d2cec954eaf9589c_speech_9b4cc699.audio",
+      "text": "Hai, apa khabar? Dah sedia untuk mulakan pengembaraan hari ini? Suku susun enam bentuk di meja Pameran Bentuk. Adam mahu tahu bahagian setiap bentuk. Cari dan tunjuk permukaan, sisi dan bucu. Tekan Mulakan Pengembaraan.",
+      "bindings": [
+        [
+          "ciri-bentuk-3d",
+          "opening"
+        ]
+      ],
+      "credits": 0.7191,
+      "pcm": {
+        "duration": 15.84,
+        "peak": 32768,
+        "wavSha256": "cb92b08caee00f2e71f020c1c34b6be540a739db532a6bc14b972d4cf897b608"
+      }
+    },
+    "2": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/64797ae1e796398687d19264a3f82342_speech_937ad608.audio",
+      "text": "Syabas! Adam menunjukkan permukaan rata pada kubus. Suku menunjukkan permukaan melengkung pada bola. Terima kasih kerana belajar dengan Suku!",
+      "bindings": [
+        [
+          "ciri-bentuk-3d",
+          "closing"
+        ]
+      ],
+      "credits": 0.47740000000000005,
+      "pcm": {
+        "duration": 10.52,
+        "peak": 32768,
+        "wavSha256": "7a8f9362a374177b5d231770f63f24f6db6325d9dff288c04f5a099993b84ad2"
+      }
+    },
+    "3": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/dbc91ba842d5016c157c3b2368d46048_speech_ca913bf8.audio",
+      "text": "Hai, apa khabar? Dah sedia untuk mulakan pengembaraan hari ini? Aina menyusun blok di tepi laluan. Tapak ketiga masih kosong. Sentuh blok yang melengkapkan ruang kosong. Tekan Mulakan Pengembaraan.",
+      "bindings": [
+        [
+          "pola-bentuk-3d",
+          "opening"
+        ]
+      ],
+      "credits": 0.6771,
+      "pcm": {
+        "duration": 14.92,
+        "peak": 32768,
+        "wavSha256": "cece4b313387cbb140f24c11232783a453db20aae745cd6e4b56fad5194f9f85"
+      }
+    },
+    "4": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d1227c88d62c099ddded6950a103be82_speech_f0c41115.audio",
+      "text": "Syabas! Barisan blok kini lengkap. Aina meletakkan kubus biru pada tapak ketiga. Terima kasih kerana belajar dengan Suku!",
+      "bindings": [
+        [
+          "pola-bentuk-3d",
+          "closing"
+        ]
+      ],
+      "credits": 0.40850000000000003,
+      "pcm": {
+        "duration": 9,
+        "peak": 32768,
+        "wavSha256": "04d052141b3dab70128d16875bad81231e53896b2d735cee2aac392d4db8d332"
+      }
+    },
+    "5": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/bc298f4d42acaea3e0783fd298a99704_speech_6a56c20b.audio",
+      "text": "Hai, apa khabar? Dah sedia untuk mulakan pengembaraan hari ini? Aina mahu membina pondok kecil untuk Suku. Di atas meja ada blok untuk badan dan bumbung. Pilih blok dan bina pondok kecil. Tekan Mulakan Pengembaraan.",
+      "bindings": [
+        [
+          "bina-bentuk-3d",
+          "opening"
+        ]
+      ],
+      "credits": 0.791,
+      "pcm": {
+        "duration": 17.44,
+        "peak": 32768,
+        "wavSha256": "03798819fa80013334e4f6a63318cbc7bba29d2474784b6f55aa9a8683a82565"
+      }
+    },
+    "6": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7c48f2ddb5a3894b49feda2c70039b4d_speech_1117b5f5.audio",
+      "text": "Syabas! Suku melihat pondok siap: badan kuboid dan bumbung piramid bertapak segi empat sama. Terima kasih kerana belajar dengan Suku!",
+      "bindings": [
+        [
+          "bina-bentuk-3d",
+          "closing"
+        ]
+      ],
+      "credits": 0.488,
+      "pcm": {
+        "duration": 10.76,
+        "peak": 32768,
+        "wavSha256": "c4a49e0a91314cfa670292f4ddac872706436fc55e227b4c03ce0719736821b8"
+      }
+    },
+    "7": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/15bc898e4ff25baca9b55ce7a5731049_speech_f523597a.audio",
+      "text": "Hai, apa khabar? Dah sedia untuk mulakan pengembaraan hari ini? Adam membawa kepingan kad untuk papan tanda Pulau Bentuk. Suku mahu menyusunnya supaya Aina mudah memilih. Padankan setiap kepingan dengan nama bentuknya. Tekan Mulakan Pengembaraan.",
+      "bindings": [
+        [
+          "kenali-bentuk-2d",
+          "opening"
+        ]
+      ],
+      "credits": 0.8153,
+      "pcm": {
+        "duration": 17.96,
+        "peak": 32768,
+        "wavSha256": "3f8840a6c428755baaf75eda38537dca17ea353e30a23f4bc90bb50443c6a2b3"
+      }
+    },
+    "8": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2a914a7d94987a3182a92cbeced19c75_speech_bff0478b.audio",
+      "text": "Syabas! Adam dan Aina sudah menyusun empat kepingan pada papan tanda. Terima kasih kerana belajar dengan Suku!",
+      "bindings": [
+        [
+          "kenali-bentuk-2d",
+          "closing"
+        ]
+      ],
+      "credits": 0.3667,
+      "pcm": {
+        "duration": 8.08,
+        "peak": 32768,
+        "wavSha256": "5a7af3e63b3af767bc91aa77dbdd5931e33271926979124aa933a0a61ea813e5"
+      }
+    },
+    "9": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/21d0e36fdded617c70176e9d008b4b3e_speech_5617dfba.audio",
+      "text": "Hai, apa khabar? Dah sedia untuk mulakan pengembaraan hari ini? Warna papan tanda sudah siap. Suku mahu Aina menjejak garisan tepi sebelum melekatkan pita. Sentuh atau jejak bahagian yang disebut Suku. Tekan Mulakan Pengembaraan.",
+      "bindings": [
+        [
+          "ciri-bentuk-2d",
+          "opening"
+        ]
+      ],
+      "credits": 0.7806000000000001,
+      "pcm": {
+        "duration": 17.2,
+        "peak": 32768,
+        "wavSha256": "69f08b9297f1486daf1c188a9012d22885c26daf7efac19dbec1251e5de7b0f9"
+      }
+    },
+    "10": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/479b255155c9f700d1ce8331885b64c2_speech_05b4d280.audio",
+      "text": "Syabas! Aina siap menjejak pita di tepi kad dan menunjuk satu bucu segi tiga kepada Suku. Terima kasih kerana belajar dengan Suku!",
+      "bindings": [
+        [
+          "ciri-bentuk-2d",
+          "closing"
+        ]
+      ],
+      "credits": 0.4627,
+      "pcm": {
+        "duration": 10.2,
+        "peak": 32768,
+        "wavSha256": "6ec0749bd61d65f9f9c5c4063a300848452d1d56c7fe9cdc60cd33c605a9adf8"
+      }
+    },
+    "11": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6a14027e2383e5982139fb5520754bbf_speech_ce20a6e8.audio",
+      "text": "Hai, apa khabar? Dah sedia untuk mulakan pengembaraan hari ini? Aina menggantung kad di pintu pameran. Kad di salah satu tempat tercabut ditiup angin. Cari kumpulan bentuk yang berulang dan isi ruang kosong. Tekan Mulakan Pengembaraan.",
+      "bindings": [
+        [
+          "pola-bentuk-2d",
+          "opening"
+        ]
+      ],
+      "credits": 0.7016,
+      "pcm": {
+        "duration": 15.44,
+        "peak": 32768,
+        "wavSha256": "df111933b57ca5715aba8f8dfa0d5c99d98de20058e30ae3ea61c4143db1067b"
+      }
+    }
+  }
+}

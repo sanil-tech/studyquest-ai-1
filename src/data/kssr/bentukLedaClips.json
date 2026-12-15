@@ -3,6 +3,66 @@
     "opening": {
       "text": "Hai, apa khabar? Dah sedia untuk mulakan pengembaraan hari ini? Aina dan Adam membawa enam objek ke Pondok Bentuk. Kad nama mereka tercampur. Padankan setiap objek dengan nama bentuknya. Tekan Mulakan Pengembaraan.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/61583c87f0538314f74c012a6e2f3cd4_speech_cda3a745.audio"
+    },
+    "closing": {
+      "text": "Syabas! Suku, Aina dan Adam meletakkan enam objek pada dulang pameran yang betul. Terima kasih kerana belajar dengan Suku!",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6ba7137e61a3655f7d24737351c09dca_speech_fdc3453b.audio"
+    }
+  },
+  "ciri-bentuk-3d": {
+    "opening": {
+      "text": "Hai, apa khabar? Dah sedia untuk mulakan pengembaraan hari ini? Suku susun enam bentuk di meja Pameran Bentuk. Adam mahu tahu bahagian setiap bentuk. Cari dan tunjuk permukaan, sisi dan bucu. Tekan Mulakan Pengembaraan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fbde7474ec6c7748d2cec954eaf9589c_speech_9b4cc699.audio"
+    },
+    "closing": {
+      "text": "Syabas! Adam menunjukkan permukaan rata pada kubus. Suku menunjukkan permukaan melengkung pada bola. Terima kasih kerana belajar dengan Suku!",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/64797ae1e796398687d19264a3f82342_speech_937ad608.audio"
+    }
+  },
+  "pola-bentuk-3d": {
+    "opening": {
+      "text": "Hai, apa khabar? Dah sedia untuk mulakan pengembaraan hari ini? Aina menyusun blok di tepi laluan. Tapak ketiga masih kosong. Sentuh blok yang melengkapkan ruang kosong. Tekan Mulakan Pengembaraan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/dbc91ba842d5016c157c3b2368d46048_speech_ca913bf8.audio"
+    },
+    "closing": {
+      "text": "Syabas! Barisan blok kini lengkap. Aina meletakkan kubus biru pada tapak ketiga. Terima kasih kerana belajar dengan Suku!",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d1227c88d62c099ddded6950a103be82_speech_f0c41115.audio"
+    }
+  },
+  "bina-bentuk-3d": {
+    "opening": {
+      "text": "Hai, apa khabar? Dah sedia untuk mulakan pengembaraan hari ini? Aina mahu membina pondok kecil untuk Suku. Di atas meja ada blok untuk badan dan bumbung. Pilih blok dan bina pondok kecil. Tekan Mulakan Pengembaraan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/bc298f4d42acaea3e0783fd298a99704_speech_6a56c20b.audio"
+    },
+    "closing": {
+      "text": "Syabas! Suku melihat pondok siap: badan kuboid dan bumbung piramid bertapak segi empat sama. Terima kasih kerana belajar dengan Suku!",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7c48f2ddb5a3894b49feda2c70039b4d_speech_1117b5f5.audio"
+    }
+  },
+  "kenali-bentuk-2d": {
+    "opening": {
+      "text": "Hai, apa khabar? Dah sedia untuk mulakan pengembaraan hari ini? Adam membawa kepingan kad untuk papan tanda Pulau Bentuk. Suku mahu menyusunnya supaya Aina mudah memilih. Padankan setiap kepingan dengan nama bentuknya. Tekan Mulakan Pengembaraan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/15bc898e4ff25baca9b55ce7a5731049_speech_f523597a.audio"
+    },
+    "closing": {
+      "text": "Syabas! Adam dan Aina sudah menyusun empat kepingan pada papan tanda. Terima kasih kerana belajar dengan Suku!",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2a914a7d94987a3182a92cbeced19c75_speech_bff0478b.audio"
+    }
+  },
+  "ciri-bentuk-2d": {
+    "opening": {
+      "text": "Hai, apa khabar? Dah sedia untuk mulakan pengembaraan hari ini? Warna papan tanda sudah siap. Suku mahu Aina menjejak garisan tepi sebelum melekatkan pita. Sentuh atau jejak bahagian yang disebut Suku. Tekan Mulakan Pengembaraan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/21d0e36fdded617c70176e9d008b4b3e_speech_5617dfba.audio"
+    },
+    "closing": {
+      "text": "Syabas! Aina siap menjejak pita di tepi kad dan menunjuk satu bucu segi tiga kepada Suku. Terima kasih kerana belajar dengan Suku!",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/479b255155c9f700d1ce8331885b64c2_speech_05b4d280.audio"
+    }
+  },
+  "pola-bentuk-2d": {
+    "opening": {
+      "text": "Hai, apa khabar? Dah sedia untuk mulakan pengembaraan hari ini? Aina menggantung kad di pintu pameran. Kad di salah satu tempat tercabut ditiup angin. Cari kumpulan bentuk yang berulang dan isi ruang kosong. Tekan Mulakan Pengembaraan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6a14027e2383e5982139fb5520754bbf_speech_ce20a6e8.audio"
     }
   }
 }
