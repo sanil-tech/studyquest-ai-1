@@ -107,11 +107,16 @@ function FruitStory({ending}) {
  </svg>;
 }
 
-export function DataStoryFrame({mission,ending=false}){
+export function DataStoryFrame({mission,ending=false,scene}){
+ const [failed,setFailed]=React.useState(null);
  const d=stories[mission];if(!d)return null;
  const groups=d.fruitStory?storyGroups:d.groups;
  const rows=ending?groups:Object.fromEntries(Object.keys(groups).map(x=>[x,0]));
- return <div data-story-panel className="mx-auto overflow-hidden rounded-2xl border border-amber-200 bg-gradient-to-b from-sky-100 via-white to-emerald-50 p-3">
+ const showArt=Boolean(scene?.url&&failed!==scene.url);
+ return <div data-story-panel data-data-story-phase={ending?"akhir":"mula"} data-data-story-mode={showArt?"3d":"fallback"} className="mx-auto overflow-hidden rounded-2xl border border-amber-200 bg-gradient-to-b from-sky-100 via-white to-emerald-50 p-3">
+ {showArt&&<img key={scene.url} data-data-story-illustration src={scene.url} alt={scene.alt} width={scene.width} height={scene.height}
+   className="mb-3 block h-auto w-full rounded-lg" onError={()=>setFailed(scene.url)}/>}
+ {scene?.url&&!showArt&&<small role="status" className="mb-2 block text-slate-700">Ilustrasi tidak dapat dimuat. Rajah masih boleh dibaca.</small>}
  <p className="rounded-t-lg bg-amber-200 py-2 text-center font-black text-amber-950">{d.name}</p>
  {d.fruitStory&&<FruitStory ending={ending}/>}
  {d.pictograph?<Pictograph spec={{title:d.title,key:"1 gambar murid = 1 orang",groups:rows}}/>:
