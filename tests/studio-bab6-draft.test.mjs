@@ -20,7 +20,13 @@ for(const [i,d] of drafts.entries()){
   assert.equal(c.questions.filter(x=>x.round==="core").length,5);
   assert.equal(c.questions.filter(x=>x.round==="practice").length,5);
   assert.match(j.scripts.opening,/^Hai, apa khabar/);
-  assert.match(j.scripts.closing,/Syabas!.+Terima kasih/);
+  if(d.id==="kenali-panjang"){
+   assert.match(j.scripts.closing,/reben biru muat.*hujung kiri kedua-dua reben.*lebih jauh.*reben biru lebih panjang/i);
+  }else if(d.id==="kenali-jisim"){
+   assert.match(j.scripts.closing,/mangga ke dalam bakul.*piring betik turun.*piring mangga naik.*mangga lebih ringan/i);
+  }else{
+   assert.match(j.scripts.closing,/Syabas!.+Terima kasih/);
+  }
   assert.equal(j.closing.action,"Kembali ke Peta");
   assert.equal(j.opening.artPrompt,j.closing.artPrompt);
   assert.equal(j.scripts.opening.includes("{{"),false);
@@ -194,9 +200,24 @@ test("Kenali Panjang teaches one origin, then compares ends without applying old
  const spec=buildStudioDraftSpec(d,{...t,clips:old});
  const media=spec.story.sukuJourney;
  assert.deepEqual(media.pendingRibbonAudio,["teroka-0","teroka-1"]);
- assert.equal(Object.keys(media.clips).length,92);
+ assert.equal(media.clips.closing,undefined);
+ assert.ok(old.closing?.url);
+ assert.notEqual(media.scripts.closing,old.closing.text);
+ assert.deepEqual(Object.keys(media.clips).sort(),Object.keys(old).filter(key=>media.scripts[key]===old[key]?.text&&old[key]?.url).sort());
  assert.equal(media.clips["teroka-2"],old["teroka-2"].url);
  assert.equal(media.clips.opening,old.opening.url);
  assert.match(media.scripts["teroka-0"],/Sentuh Rapatkan reben\.$/);
  assert.equal(media.releaseReady,false);
+});
+
+test("Kenali Jisim menyimpan klip sepadan tetapi menahan penutup sebelum pembaikan narasi",()=>{
+ const d=drafts.find(x=>x.id==="kenali-jisim");
+ const old=JSON.parse(fs.readFileSync(new URL("../src/data/kssr/sukatanLedaClips.json",import.meta.url)))[d.id];
+ const {story:{sukuJourney:media}}=buildStudioDraftSpec(d,{...t,clips:old});
+ assert.ok(old.closing?.url);
+ assert.notEqual(media.scripts.closing,old.closing.text);
+ assert.equal(media.clips.closing,undefined);
+ assert.ok(Object.keys(media.clips).length>0);
+ assert.equal(media.clips.opening,old.opening.url);
+ assert.deepEqual(Object.keys(media.clips).sort(),Object.keys(old).filter(key=>media.scripts[key]===old[key]?.text&&old[key]?.url).sort());
 });
