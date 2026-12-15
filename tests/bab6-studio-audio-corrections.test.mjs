@@ -71,3 +71,25 @@ test("the reben feedback has its own exact Leda clip, separate from the alignmen
  const stale=structuredClone(pack);stale["kenali-panjang"].clips[k].text="Skrip lain.";
  assert.equal(useCorrections(b.media,b.questions,{manifest:stale}).media.clips[k],undefined);
 });
+test("nine exact interactive clips fill the previously silent affordances and do not enter live payloads",async()=>{
+ const {BAB6_INTERACTION_SCRIPTS,bab6InteractionCue,bab6CubeStatus}=await import("../src/data/kssr/bab6InteractionAudio.mjs");
+ let count=0;
+ for(const [kind,scripts] of Object.entries(BAB6_INTERACTION_SCRIPTS)){
+  const before=get(kind), draft=run(kind).media, live=useCorrections(before.media,before.questions,{live:true}).media;
+  for(const [slot,text] of Object.entries(scripts)){
+   count++;assert.equal(draft.scripts[slot],text);assert.equal(draft.clips[slot],pack[kind].clips[slot].url);assert.equal(live.clips[slot],undefined);
+   assert.equal(pack[kind].clips[slot].text,text);
+  }
+ }
+ assert.equal(count,9);
+ assert.equal(bab6InteractionCue(),null);
+ assert.equal(bab6InteractionCue({ribbonStage:"compare"}),null);
+ assert.equal(bab6InteractionCue({ribbonStage:"compare",ribbonRecapReady:true}),"teroka-reben-rumusan");
+ assert.equal(bab6InteractionCue({fruitIllustration:true}),null);
+ assert.equal(bab6InteractionCue({fruitIllustration:true,fruitPlaced:true}),"teroka-buah-diletak");
+ assert.equal(bab6InteractionCue({massSetup:true,massObject:true}),"teroka-kantung-diletak");
+ assert.equal(bab6InteractionCue({massBalance:true,count:0,target:5}),null);
+ assert.deepEqual([1,2,3,4,5].map(n=>bab6InteractionCue({massBalance:true,count:n,target:5})),["teroka-kiub-1","teroka-kiub-2","teroka-kiub-3","teroka-kiub-4","teroka-kiub-seimbang-5"]);
+ assert.equal(bab6InteractionCue({massBalance:true,count:4,target:4}),null);
+ assert.match(bab6CubeStatus(5,5),/sama berat dengan 5 kiub/);
+});
