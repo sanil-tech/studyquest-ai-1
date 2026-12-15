@@ -18,9 +18,14 @@ test('all 3 misi build playable Studio specs without publish permission',()=>{
  }
 });
 test('tally shows four upright and one cross for five but hides counts in practice',()=>{
- const task=data[0].cuba[1];const html=render(DataDiagram,{spec:task.visual,task,selected:task.tapOrder.slice(0,5),done:true});
+ const task=data[0].cuba[1];
+ const progress=render(DataDiagram,{spec:task.visual,task,selected:task.tapOrder.slice(0,4),done:false});
+ assert.match(progress,/Belum diisi/);
+ assert.doesNotMatch(progress,/data-gundal-lima/);
+ const html=render(DataDiagram,{spec:task.visual,task,selected:task.tapOrder.slice(0,5),done:true});
  assert.equal((html.match(/data-gundal-lima/g)||[]).length,1);
- assert.match(html,/Belum diisi/);
+ assert.doesNotMatch(html,/Belum diisi/);
+ assert.match(html,/>5<\/td>/);
  assert.match(html,/empat garis tegak dan satu garis silang/);
 });
 test('pictograph preserves zero and shows equal unit icons',()=>{
