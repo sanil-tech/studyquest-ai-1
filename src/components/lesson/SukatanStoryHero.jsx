@@ -215,7 +215,7 @@ export default function SukatanStoryHero({kind,ending=false,draftChoices,scene})
    </div>
   </div>}
   <figcaption className="border-t border-amber-200 px-3 py-2 text-sm font-bold text-emerald-950 sm:text-base">{caption}
-   {kind==="sukat-cecair"&&scene?.labels&&<ul aria-label={ending?"Sukatan dengan cawan yang sama":"Kenali dua bekas"} className="mt-2 grid grid-cols-2 gap-2">{scene.labels.map(label=><li key={label} className="min-w-0 rounded-lg border border-emerald-200 bg-white px-2 py-1.5">{label}</li>)}</ul>}
+   {(kind==="sukat-cecair"||kind==="kenali-cecair")&&scene?.labels&&<ul aria-label={scene.labelHeading??(ending?"Sukatan dengan cawan yang sama":"Kenali dua bekas")} className="mt-2 grid grid-cols-2 gap-2">{scene.labels.map(label=><li key={label} className="min-w-0 rounded-lg border border-emerald-200 bg-white px-2 py-1.5">{label}</li>)}</ul>}
    {choices&&<ul aria-label="Pilihan dalam Cuba" className="mt-2 flex flex-wrap justify-center gap-1.5">{choices.map(({object,measure})=><li key={object} className="rounded-md border border-emerald-200 bg-white px-2 py-1">{object}: {measure}</li>)}</ul>}
   </figcaption>
  </figure>;
