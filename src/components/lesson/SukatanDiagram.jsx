@@ -64,6 +64,24 @@ function units(n,unit,_max=8,size=1,x=0,y=0){
   </g>;
  });
 }
+function WeightUnits({count,unit="kiub",x=0,y=0,pitch=17,size=1,material="aqua"}){
+ const marble=unit==="guli";
+ const color=material==="wood"?["#F6E0AC","#D6AC68","#A4743D","#5D462D"]:material==="metal"?["#D3E3EA","#859DAE","#506678","#324959"]:["#C3F0ED","#71C0C7","#408995","#275A64"];
+ return <g data-weight-count={count} aria-hidden="true">{Array.from({length:count},(_,i)=>{
+  const a=x+i*pitch; return <g key={i} transform={`translate(${a} ${y}) scale(${size})`} className="sq-sukatan-unit">
+   <ellipse cx="8" cy="17" rx="7" ry="2.05" fill="#254D51" opacity=".15"/>
+   {marble?<><circle cx="8" cy="9" r="7" fill={color[1]} stroke={color[3]} strokeWidth=".9"/><path d="M3 11Q7 16 12 9" stroke={color[2]} strokeWidth="2" fill="none" strokeLinecap="round"/><ellipse cx="6" cy="6" rx="2.5" ry="1.6" fill={color[0]}/></>:
+   <g stroke={color[3]} strokeLinejoin="round" strokeWidth=".75"><path d="M1 6 5 2H16L12 6Z" fill={color[0]}/><path d="M1 6H12V16H1Z" fill={color[1]}/><path d="M12 6 16 2V12L12 16Z" fill={color[2]}/><path d="M2 7H11" stroke={color[0]} strokeWidth=".95"/></g>}
+  </g>;
+ })}</g>;
+}
+function WeightEquipment({label}){
+ const bottles=label.startsWith("Botol"),different=label.includes("berlainan");
+ return <svg viewBox="0 0 96 54" className="mx-auto h-16 w-full max-w-24" aria-hidden="true">
+  {bottles?[0,1].map(i=><g key={i} transform={`translate(${23+i*33} 6)`}><path d="M-4 3H4V13Q13 17 13 26V40H-13V26Q-13 17-4 13Z" fill={i?"#A7CCD5":"#D7EEEB"} stroke="#3A606B" strokeWidth="1.5"/><path d={i?"M-10 19Q0 17 10 19V38H-10Z":"M-10 32H10V38H-10Z"} fill="#5499B0" opacity=".8"/><path d="M-5 3H5" stroke="#264859" strokeWidth="4" strokeLinecap="round"/><path d="M-7 23V35" stroke="white" strokeWidth="2" strokeLinecap="round"/></g>):
+   [0,1,2].map(i=><WeightUnits key={i} count={1} x={9+28*i} y={17} size={1.35} material={different?(i===1?"wood":"metal"):"aqua"}/>)}
+ </svg>;
+}
 const showARealLength=spec=>spec.mode!=="distance"&&spec.mode!=="align"&&!spec.offsets?.some(Boolean);
 function Bars({spec,phase=-1,task,onPick,options=[],done=false,spokenChoice,cueInProgress,demoMoved,demoUnits,hideFocus,measureCounts,hideRecordedCount=false,visualTheme}){
  const depth=visualTheme==="kenali-panjang";
@@ -200,7 +218,8 @@ function FruitShape({x,y,label}) {
  return <text x={x} y={y+8} fontSize="25" textAnchor="middle">{sukatanIcon(label)||"◉"}</text>
 }
 function Pan({spec,phase=-1,task,done,onPick,options=[],spokenChoice,cueInProgress,hideFocus,demoWeigh,demoWeight,visualTheme,showEmptyBaseline=false}){
- const rich=visualTheme==="kenali-jisim";
+ const rich=visualTheme==="kenali-jisim"||visualTheme==="ukur-jisim";
+ const weighing=visualTheme==="ukur-jisim";
  const massProp=(x,y,label)=>rich&&hasJisim3DProp(label)?<Jisim3DProp x={x} y={y} label={label}/>:<FruitShape x={x} y={y} label={label}/>;
  const defs=React.useId().replaceAll(":","")+"-scale";
  const unitsMode=spec.mode==="units";
@@ -211,13 +230,16 @@ function Pan({spec,phase=-1,task,done,onPick,options=[],spokenChoice,cueInProgre
  const left=unitsMode?spec.object:spec.left,right=unitsMode?spec.unit:spec.right;
  const tilt=unitsMode?(placed?Math.min(0,(count||0)/Math.max(1,spec.total)-1):0):place>=2?(demoWeigh!=null?-1:spec.tilt||0):place===1?-1:0;
  const xL=85,xR=255, yL=68-tilt*15,yR=68+tilt*15;
+ const floorCount=unitsMode?count||0:0;
+ const pitch=floorCount>5?Math.min(16,96/floorCount):17;
+ const teachingWeight=weighing&&unitsMode&&Boolean(demoWeight||task?.interaction==="add-weight");
  const focus=!hideFocus?task?.steps?.[phase]?.focus:"";
  const choose=label=>practice&&!done&&options.includes(label)&&onPick;
  const keyAction=(e,label)=>{if([" ","Enter"].includes(e.key)){e.preventDefault();onPick?.(label);}};
  const choices=[left,right];
  const named=(word,label)=>Boolean(word&&(word.toLowerCase()===label.toLowerCase()||word.toLowerCase().startsWith(label.toLowerCase()+" ")));
- return <div className="space-y-2">
- <svg viewBox="0 0 340 160" className="mx-auto block max-h-52 w-full" role={choices.some(choose)&&place>=2?"group":"img"} aria-label={showEmptyBaseline?(place===0?"Penimbang kosong. Kedua-dua piring sama tinggi.":"Piring betik turun. Piring mangga naik."):"Penimbang dua piring"}>
+ return <div className="space-y-2" data-mass-scale={weighing||undefined}>
+ <svg viewBox="0 0 340 160" className="mx-auto block max-h-52 w-full" role={choices.some(choose)&&place>=2?"group":"img"} aria-label={showEmptyBaseline?(place===0?"Penimbang kosong. Kedua-dua piring sama tinggi.":"Piring betik turun. Piring mangga naik."):(teachingWeight?(placed?`${spec.object} dan ${floorCount} ${spec.unit}. ${tilt===0?"Kedua-dua piring sama tinggi.":"Piring kantung lebih rendah."}`:"Dua piring kosong sama tinggi."):"Penimbang dua piring")}>
  <defs>
   <linearGradient id={defs+"-body"}><stop stopColor="#40877F"/><stop offset=".52" stopColor="#A1D1C0"/><stop offset="1" stopColor="#2D635E"/></linearGradient>
   {rich&&<linearGradient id={defs+"-arm"} gradientUnits="userSpaceOnUse" x1="0" y1="63" x2="0" y2="73"><stop stopColor="#6fc8ac"/><stop offset=".45" stopColor="#258f79"/><stop offset="1" stopColor="#125e56"/></linearGradient>}
@@ -227,6 +249,7 @@ function Pan({spec,phase=-1,task,done,onPick,options=[],spokenChoice,cueInProgre
  <path d="M170 67 L147 131 H193 Z" fill={`url(#${defs}-body)`} stroke="#164e63" strokeWidth="2.5"/>
  <rect x="133" y="130" width="74" height="8" rx="4" fill="#25776e"/>
  <path className="sq-sukatan-pivot" d="M85 68 H255" style={{transform:`rotate(${tilt*10}deg)`}} stroke={rich?`url(#${defs}-arm) #0f766e`:"#0f766e"} strokeWidth={rich?10:8} strokeLinecap="round"/>
+ {teachingWeight&&tilt===0&&<path d="M31 101H309" stroke="#267264" strokeWidth="1.5" strokeDasharray="4 4" opacity=".7" data-balance-line/>}
  <circle cx="170" cy="68" r="9" fill="#fbc779" stroke="#634526" strokeWidth="2"/>
  {[{x:xL,y:yL,label:left,present:unitsMode?placed:place>=1},{x:xR,y:yR,label:right,present:place>=2&&!unitsMode}].map(({x,y,label,present},i)=>{
   const whole=Boolean(choose(label)&&place>=2);
@@ -241,13 +264,13 @@ function Pan({spec,phase=-1,task,done,onPick,options=[],spokenChoice,cueInProgre
      {present&&<g className={practice||demoWeigh!=null?"sq-sukatan-unit":undefined}>{massProp(x,88,label)}</g>}
      {whole&&<rect className="sq-sukatan-hit-area" x={x-42} y="68" width="84" height="48" rx="9"/>}
     </g>
-    {unitsMode&&i===1&&units(count||0,spec.unit,8,.53,x-54,86)}
+    {unitsMode&&i===1&&(weighing?<WeightUnits count={floorCount} unit={spec.unit} x={x-(floorCount*pitch)/2} y={83} size={Math.min(1,pitch/17)} pitch={pitch}/>:units(count||0,spec.unit,8,.53,x-54,86))}
    </g>
-   <text x={x} y="153" {...textProps}>{showEmptyBaseline&&!present?"Piring "+(i===0?"kiri":"kanan"):label}</text>
+   <text x={x} y="153" {...textProps}>{(showEmptyBaseline&&!present||teachingWeight&&!placed)?"Piring "+(i===0?"kiri":"kanan"):label}</text>
   </g>;
  })}
  </svg>
- {unitsMode&&!done&&onPick&&options.includes("Tambah satu kiub")&&<button type="button" aria-label="Pada rajah: Tambah satu kiub"
+ {unitsMode&&!done&&onPick&&options.includes("Tambah satu kiub")&&(!weighing||floorCount<spec.total)&&<button type="button" aria-label="Pada rajah: Tambah satu kiub"
   className="mx-auto flex min-h-12 items-center gap-2 rounded-xl border border-teal-200 bg-white px-3 font-bold focus-visible:ring-2"
   data-suku-diagram-spoken={spokenChoice==="Tambah satu kiub"||cueInProgress&&focus==="piring kiub"||undefined}
   onClick={()=>onPick("Tambah satu kiub")}><svg viewBox="0 0 28 27" className="size-8" aria-hidden="true">{units(1,"kiub",1,.72,2,3)}</svg>Tambah kiub</button>}
@@ -315,7 +338,8 @@ function Liquids({spec,task,phase=-1,done,onPick,options,spokenChoice,cueInProgr
   </div>];
  })}</div>;
 }
-function MassRecord({spec,done,task,phase,options,onPick,spokenChoice,cueInProgress}){
+function MassRecord({spec,done,task,phase,options,onPick,spokenChoice,cueInProgress,visualTheme}){
+ const weighing=visualTheme==="ukur-jisim";
  const comparable=spec.mode!=="different-units";
  const unit=spec.unit||"kiub";
  const steps=task?.steps;
@@ -326,13 +350,15 @@ function MassRecord({spec,done,task,phase,options,onPick,spokenChoice,cueInProgr
   const measured=task?.interaction==="measure-compare"?done||phase>i:true;
   const named=spokenChoice&&(spokenChoice.toLowerCase()===row.label.toLowerCase()||spokenChoice.startsWith(row.label+", ")||spokenChoice===pick);
   const count=measured?row.amount:0;
-  const body=<><svg viewBox="0 0 72 48" className="h-11 w-16 shrink-0" aria-hidden="true"><FruitShape x={36} y={28} label={/^[ABC]$/.test(row.label)?"Paket "+row.label:row.label}/></svg>
+  const objectLabel=/^[ABC]$/.test(row.label)?"Paket "+row.label:row.label;
+  const material=comparable?"aqua":i?"wood":"metal";
+  const body=<>{(comparable||!weighing)&&<svg viewBox="0 0 72 48" className="h-11 w-16 shrink-0" aria-hidden="true">{weighing&&hasJisim3DProp(objectLabel)?<Jisim3DProp x={36} y={28} label={objectLabel}/>:<FruitShape x={36} y={28} label={objectLabel}/>}</svg>}
     <span className="text-left"><span className="block font-bold">{row.label}</span>
      {measured&&comparable&&<span className="block text-sm">{row.amount} {unit}</span>}</span>
     {count>0&&<svg aria-hidden="true" viewBox={`0 0 ${count*17+3} 25`} className="ml-auto max-w-[48%] shrink h-8 w-36">
-     {comparable?units(count,unit,8,.52,1,4):Array.from({length:count},(_,j)=><rect key={j} x={1+j*17} y="5" width="14" height="14" rx="2" fill={i?"#b8d9f0":"#be8b5c"} stroke="#334155" strokeWidth="1.5"/>)}
+     {weighing?<WeightUnits count={count} unit={unit} x={1} y={3} material={material}/>:comparable?units(count,unit,8,.52,1,4):Array.from({length:count},(_,j)=><rect key={j} x={1+j*17} y="5" width="14" height="14" rx="2" fill={i?"#b8d9f0":"#be8b5c"} stroke="#334155" strokeWidth="1.5"/>)}
     </svg>}</>;
-  const props={className:"flex min-h-12 w-full items-center gap-2 rounded-xl border border-teal-200 bg-white px-2 text-slate-900 focus-visible:ring-2", "data-suku-diagram-spoken":Boolean(named||focus===row.label)||undefined};
+  const props={className:"flex min-h-12 w-full items-center gap-2 rounded-xl border border-teal-200 bg-white px-2 text-slate-900 focus-visible:ring-2", "data-suku-diagram-spoken":Boolean(named||focus===row.label)||undefined,"data-weighed-row":weighing?(measured?"shown":"pending"):undefined};
   return pick&&onPick?<button type="button" key={row.label} {...props} aria-label={"Pada rajah: "+pick} onClick={()=>onPick(pick)}>{body}</button>:<div key={row.label} {...props}>{body}</div>;
  })}
  </div>;
@@ -345,7 +371,7 @@ export default function SukatanDiagram({spec,phase=-1,task,done=false,onPick,opt
  if(mode==="height")body=<Heights spec={spec} {...visualCue}/>;
  else if(mode==="levels"||mode==="different-shapes"||mode==="pour")body=<Liquids {...visualCue} {...{spec,phase,task,done,options,onPick:interactive?onPick:null}}/>;
  else if(mode==="two-pans"||(mode==="units"&&spec.kind==="balance"))body=<Pan {...visualCue} {...{spec,phase,task,done,onPick,options}}/>;
- else if(mode==="pan-choices")body=<div className="grid gap-1 sm:grid-cols-3">{spec.tilts.map((tilt,i)=><div key={tilt} className="rounded-lg border bg-white p-2" data-suku-diagram-spoken={visualCue.spokenChoice===("Gambar "+["A","B","C"][i])||undefined}><span className={labelClass}>Gambar {["A","B","C"][i]}</span><Pan spec={{mode:"two-pans",left:"Piring kiri",right:"Piring kanan",tilt,showObjects:true}}/></div>)}</div>;
+ else if(mode==="pan-choices")body=<div className="grid gap-1 sm:grid-cols-3">{spec.tilts.map((tilt,i)=><div key={tilt} className="rounded-lg border bg-white p-2" data-suku-diagram-spoken={visualCue.spokenChoice===("Gambar "+["A","B","C"][i])||undefined}><span className={labelClass}>Gambar {["A","B","C"][i]}</span><Pan visualTheme={visualCue.visualTheme==="ukur-jisim"?"ukur-jisim":undefined} spec={{mode:"two-pans",left:"Piring kiri",right:"Piring kanan",tilt,showObjects:true}}/></div>)}</div>;
  else if(mode==="choices")body=<div className="grid gap-2 sm:grid-cols-3">{spec.variants.map((s,i)=><div key={s} className="rounded-lg border bg-white p-2" data-suku-diagram-spoken={visualCue.spokenChoice===("Gambar "+["A","B","C"][i])||undefined}><span className={labelClass}>Gambar {["A","B","C"][i]}</span><svg viewBox="0 0 135 26" className="h-8 w-full" aria-hidden="true">{units(1,"klip",8,1,15,3)}{units(1,"klip",8,1,s==="rapat"?47:s==="ruang"?65:38,3)}</svg></div>)}</div>;
  else if(mode==="body")body=<div className="sq-body-grid">{spec.symbols.map((s,i)=>{
   const active=visualCue.bodyCue===s;
@@ -357,7 +383,7 @@ export default function SukatanDiagram({spec,phase=-1,task,done=false,onPick,opt
  })}</div>;
  else if(mode==="body-compare")body=<BodyCompare spec={spec}/>;
  else if(mode==="lift"||mode==="equipment"||mode==="object")body=<div className="flex flex-wrap justify-center gap-2">{(spec.objects||spec.labels||[spec.name]).map(s=><div key={s} className="min-w-24 max-w-36 rounded-lg border bg-white p-2" data-suku-diagram-spoken={visualCue.spokenChoice===s||undefined}>
- {visualCue.visualTheme==="kenali-jisim"&&hasJisim3DProp(s)?
+ {visualCue.visualTheme==="ukur-jisim"&&mode==="equipment"?<WeightEquipment label={s}/>:visualCue.visualTheme==="kenali-jisim"&&hasJisim3DProp(s)?
    <svg viewBox="0 0 80 64" className="mx-auto h-16 w-20" aria-hidden="true"><g className={visualCue.cueInProgress?"sq-sukatan-unit":undefined}><Jisim3DProp x={40} y={37} label={s} showContents={mode==="lift"&&spec.showContents===true}/></g></svg>:
    mode==="lift"?<svg viewBox="0 0 80 62" className="mx-auto h-16 w-20" aria-hidden="true"><g className={visualCue.cueInProgress?"sq-sukatan-unit":undefined}><FruitShape x={40} y={38} label={s}/></g></svg>:<span aria-hidden="true" className="block text-4xl">{sukatanIcon(s)}</span>}<span className={labelClass}>{s}</span>
  </div>)}</div>;
@@ -365,5 +391,5 @@ export default function SukatanDiagram({spec,phase=-1,task,done=false,onPick,opt
  else if(spec.kind==="balance"&&["record","different-units"].includes(mode))body=<MassRecord {...visualCue} {...{spec,phase,task,done,options,onPick}}/>;
  else if(spec.rows)body=<Bars {...visualCue} {...{spec,phase,task,done,options,onPick:interactive?onPick:null}}/>;
  if(!body)return null;
- return <figure className={chart} aria-label="Rajah sukatan">{body}</figure>;
+ return <figure className={chart} aria-label="Rajah sukatan" data-mass-visual={visualCue.visualTheme==="ukur-jisim"?mode:undefined}>{body}</figure>;
 }
