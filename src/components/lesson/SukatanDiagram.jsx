@@ -238,7 +238,7 @@ function FruitShape({x,y,label}) {
 function Pan({spec,phase=-1,task,done,onPick,options=[],spokenChoice,cueInProgress,hideFocus,demoWeigh,demoWeight,visualTheme,showEmptyBaseline=false}){
  const rich=visualTheme==="kenali-jisim"||visualTheme==="ukur-jisim";
  const weighing=visualTheme==="ukur-jisim";
- const massProp=(x,y,label)=>rich&&hasJisim3DProp(label)?<Jisim3DProp x={x} y={y} label={label}/>:<FruitShape x={x} y={y} label={label}/>;
+ const massProp=(x,y,label,illustration)=>illustration!==undefined?(illustration&&hasJisim3DProp(illustration)?<Jisim3DProp x={x} y={y} label={illustration}/>:null):rich&&hasJisim3DProp(label)?<Jisim3DProp x={x} y={y} label={label}/>:<FruitShape x={x} y={y} label={label}/>;
  const defs=React.useId().replaceAll(":","")+"-scale";
  const unitsMode=spec.mode==="units";
  const count=task?.interaction==="add-weight"?Math.min(phase,spec.total):demoWeight?.count??spec.placed;
@@ -280,7 +280,7 @@ function Pan({spec,phase=-1,task,done,onPick,options=[],spokenChoice,cueInProgre
     <g {...direct} className={whole?"sq-sukatan-hit":undefined} data-suku-focus={lit||undefined}>
      <path d={`M${x-52} 101 H${x+52} Q${x+38} 114 ${x} 114 Q${x-38} 114 ${x-52} 101 Z`} fill={`url(#${defs}-dish)`} stroke={lit?"#a16207":"#334155"} strokeWidth={lit?3:2}/>
      <path d={`M${x-43} 105 H${x+43}`} fill="none" stroke="#F9FEFF" strokeWidth="1.3" opacity=".9"/>
-     {present&&!(i===1&&choiceCubes)&&<g className={practice||demoWeigh!=null?"sq-sukatan-unit":undefined}>{massProp(x,88,label)}</g>}
+     {present&&!(i===1&&choiceCubes)&&<g className={practice||demoWeigh!=null?"sq-sukatan-unit":undefined}>{massProp(x,88,label,unitsMode?spec.illustration:i===0?spec.leftIllustration:spec.rightIllustration)}</g>}
      {whole&&<rect className="sq-sukatan-hit-area" x={x-42} y="68" width="84" height="48" rx="9"/>}
     </g>
     {(unitsMode||choiceCubes>0)&&i===1&&(weighing?<WeightUnits count={floorCount} unit={spec.unit} x={x-(floorCount*pitch)/2} y={85} size={Math.min(1,pitch/17)} pitch={pitch}/>:units(count||0,spec.unit,8,.53,x-54,86))}
@@ -369,8 +369,8 @@ function MassRecord({spec,done,task,phase,options,onPick,spokenChoice,cueInProgr
   const measured=task?.interaction==="measure-compare"?done||phase>i:true;
   const named=spokenChoice&&(spokenChoice.toLowerCase()===row.label.toLowerCase()||spokenChoice.startsWith(row.label+", ")||spokenChoice===pick);
   const count=measured?row.amount:0;
-  const objectLabel=/^[ABC]$/.test(row.label)?"Paket "+row.label:row.label;
-  const material=comparable?"aqua":i?"wood":"metal";
+  const objectLabel=row.illustration??(/^[ABC]$/.test(row.label)?"Paket "+row.label:row.label);
+  const material=comparable?"aqua":row.materialId??(i?"wood":"metal");
   const body=<>{(comparable||!weighing)&&<svg viewBox="0 0 72 48" className="h-11 w-16 shrink-0" aria-hidden="true">{weighing&&hasJisim3DProp(objectLabel)?<Jisim3DProp x={36} y={28} label={objectLabel}/>:<FruitShape x={36} y={28} label={objectLabel}/>}</svg>}
     <span className="text-left"><span className="block font-bold">{row.label}</span>
      {measured&&comparable&&<span className="block text-sm">{row.amount} {unit}</span>}</span>
@@ -390,7 +390,7 @@ export default function SukatanDiagram({spec,phase=-1,task,done=false,onPick,opt
  if(mode==="height")body=<Heights spec={spec} {...visualCue}/>;
  else if(mode==="levels"||mode==="different-shapes"||mode==="pour")body=<Liquids {...visualCue} {...{spec,phase,task,done,options,onPick:interactive?onPick:null}}/>;
  else if(mode==="two-pans"||(mode==="units"&&spec.kind==="balance"))body=<Pan {...visualCue} {...{spec,phase,task,done,onPick,options}}/>;
- else if(mode==="pan-choices")body=<div className="grid gap-1 sm:grid-cols-3">{spec.tilts.map((tilt,i)=><div key={tilt} className="rounded-lg border bg-white p-2" data-suku-diagram-spoken={visualCue.spokenChoice===("Gambar "+["A","B","C"][i])||undefined}><span className={labelClass}>Gambar {["A","B","C"][i]}</span><Pan visualTheme={visualCue.visualTheme==="ukur-jisim"?"ukur-jisim":undefined} spec={visualCue.visualTheme==="ukur-jisim"?{mode:"two-pans",left:"Kantung merah",right:"Kiub",choiceCubes:5+tilt,tilt,showObjects:true}:{mode:"two-pans",left:"Piring kiri",right:"Piring kanan",tilt,showObjects:true}}/></div>)}</div>;
+ else if(mode==="pan-choices")body=<div className="grid gap-1 sm:grid-cols-3">{spec.tilts.map((tilt,i)=><div key={tilt} className="rounded-lg border bg-white p-2" data-suku-diagram-spoken={visualCue.spokenChoice===("Gambar "+["A","B","C"][i])||undefined}><span className={labelClass}>Gambar {["A","B","C"][i]}</span><Pan visualTheme={visualCue.visualTheme==="ukur-jisim"?"ukur-jisim":undefined} spec={visualCue.visualTheme==="ukur-jisim"?{mode:"two-pans",left:"Kantung merah",right:"Kiub",leftIllustration:spec.leftIllustration,rightIllustration:spec.rightIllustration,choiceCubes:5+tilt,tilt,showObjects:true}:{mode:"two-pans",left:"Piring kiri",right:"Piring kanan",tilt,showObjects:true}}/></div>)}</div>;
  else if(mode==="choices")body=<div className="grid gap-2 sm:grid-cols-3">{spec.variants.map((s,i)=><div key={s} className="rounded-lg border bg-white p-2" data-suku-diagram-spoken={visualCue.spokenChoice===("Gambar "+["A","B","C"][i])||undefined}><span className={labelClass}>Gambar {["A","B","C"][i]}</span><svg viewBox="0 0 135 26" className="h-8 w-full" aria-hidden="true">{units(1,"klip",8,1,15,3)}{units(1,"klip",8,1,s==="rapat"?47:s==="ruang"?65:38,3)}</svg></div>)}</div>;
  else if(mode==="body")body=<div className="sq-body-grid">{spec.symbols.map((s,i)=>{
   const active=visualCue.bodyCue===s;

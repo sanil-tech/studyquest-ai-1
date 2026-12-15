@@ -64,7 +64,8 @@ export function buildStudioDraftSpec(draft,{topicNumber,topic,skTitle,diagrams,c
   .filter(([key,text])=>clips[key]?.text===text&&studioAudioUrl(clips[key]?.url))
   .map(([key])=>[key,clips[key].url])):null;
  const pendingRibbonAudio=ribbonRevision?["teroka-0","teroka-1"].filter(key=>!priorRibbonAudio[key]):[];
- const journey={format:STUDIO_DRAFT_JOURNEY,kind:m.id,diagrams,releaseReady:false,opening,closing,reference:m.reference,
+ const preflight=m.preflight?{...m.preflight,audioEvidence:clips}:null;
+ const journey={...(preflight?{preflight}:{}),format:STUDIO_DRAFT_JOURNEY,kind:m.id,diagrams,releaseReady:false,opening,closing,reference:m.reference,
   spCodes:m.sp,explore:m.teroka,practice,cards:m.ingat,clips:studioClipsFromAssets(scripts,clips)||priorRibbonAudio||previewClips,...(pendingRibbonAudio.length?{pendingRibbonAudio}:{}),...(Object.keys(choiceTakes).length?{choiceTakes}:{}),scripts};
  return {id,topicNumber,topic,subtopic:m.title,skCode:m.sp[0].split(".").slice(0,2).join("."),skTitle,spCode:m.sp[0],spTitle:m.objective,title:m.title,tpLevel:topicNumber===6&&m.id==="selesaikan-sukatan"?"TP4":"TP2",
   story:{text:required(opening.text,"misi "+id),dialogue:opening.greeting||draftGreeting,helpContinuation:opening.task,sukuJourney:journey},

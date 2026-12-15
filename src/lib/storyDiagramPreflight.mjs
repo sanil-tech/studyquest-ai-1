@@ -49,7 +49,7 @@ function measuredAnswer(rule,diagram){
   case "level-pan": {const a=diagram.tilts??[];return a.filter(t=>t===0).length===1?"Gambar "+String.fromCharCode(65+a.indexOf(0)):null;}
   case "equal-mass-equipment":return diagram.equipment?.find(x=>x.sameMass===true)?.label??null;
   case "equal-record":return vals.length===2&&vals[0]===vals[1]&&diagram.unit==="kiub"?"Sama berat":null;
-  case "different-units":return diagram.mode==="different-units"&&new Set(rows.map(x=>x.materialId)).size===2?"Tidak":null;
+  case "different-units":return diagram.mode==="different-units"&&new Set(rows.map(x=>x.materialId)).size===2?"Belum, timbang dengan kiub sama jisim":null;
   case "add-until-equal": return count<target?"Tambah satu kiub":null;
   case "delta": return vals.length===2?Math.abs(vals[0]-vals[1])+" "+diagram.unit:null;
   case "exact":{const amount=rule.amount;const r=rows.find(x=>x.amount===amount);return r&&uniqueAmount(amount)?r.label+", "+amount+" "+diagram.unit:null;}
@@ -62,7 +62,7 @@ export function validateStoryDiagramPreflight(media,questions){
  const errors=[];
  const need=(condition,msg)=>{if(!condition)errors.push(msg);};
  for(const k of ["skill","why","misconception","setting","motive","pupilAction","success","camera","rendererVersion"])need(useText(p[k]),"Spesifikasi: "+k);
- need(useText(p.curriculum?.reference)&&p.curriculum?.status==="verified"&&Array.isArray(p.curriculum?.pages)&&p.curriculum.pages.length>0&&p.curriculum?.sp?.every(v=>media.spCodes.includes(v)),"Rujukan kurikulum / SP belum disahkan.");
+ need(useText(p.curriculum?.reference)&&p.curriculum?.status==="verified"&&Array.isArray(p.curriculum?.pages)&&p.curriculum.pages.length>0&&p.curriculum?.sp?.length>0&&p.curriculum.sp.every(v=>media.spCodes.includes(v)),"Rujukan kurikulum / SP belum disahkan.");
  need(knownArt(p.art?.opening)&&knownArt(p.art?.ending)&&p.art.opening.assetId!==p.art.ending.assetId&&p.art.ending.reference===p.art.opening.assetId,"Ilustrasi penutup mesti merujuk pembukaan yang sama.");
  need(Array.isArray(questions)&&questions.length===10&&questions.slice(0,5).every(q=>q.round==="core")&&questions.slice(5).every(q=>q.round==="practice"),"Bank 5 Pengukuhan + 5 Bonus tidak lengkap.");
  if(!p.art?.opening||!p.art?.ending||!Array.isArray(questions))return {enabled:true,authoring:false,errors};

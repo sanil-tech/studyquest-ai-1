@@ -1,4 +1,4 @@
-import {prepareMassPreview,equalMassState} from "@/lib/sukatanMassPreview.mjs";
+import {prepareMassPreview,prepareMassQuestions,equalMassState} from "@/lib/sukatanMassPreview.mjs";
 import { independentMeasureMove } from "@/lib/sukatanIndependentMeasure.mjs";
 import React,{useState} from "react";
 import confetti from "canvas-confetti";
@@ -28,7 +28,7 @@ function DraftDiagram({media,spec,...attrs}){
 export default function StudioDraftJourney({lesson,onExit,onPreviewComplete,live=false,rewardActions,onMap}){
  const parts=Object.fromEntries(lesson.blocks.map(b=>[b.block_type,b.content]));
  const rawMedia=parts.STORY_HOOK.suku_journey;
- const media=React.useMemo(()=>prepareMassPreview(rawMedia,live),[rawMedia,live]), all=parts.KNOWLEDGE_CHECK.questions;
+ const media=React.useMemo(()=>prepareMassPreview(rawMedia,live),[rawMedia,live]), all=prepareMassQuestions(media,parts.KNOWLEDGE_CHECK.questions);
  const [voice,setVoice]=useState(true),[phase,setPhase]=useState(0),[furthest,setFurthest]=useState(0);
  const [example,setExample]=useState(0),[taskIndex,setTask]=useState(0),[step,setStep]=useState(0),[taskWrong,setTaskWrong]=useState(false);
  const [ribbonAligned,setRibbonAligned]=useState(false);
@@ -157,7 +157,8 @@ export default function StudioDraftJourney({lesson,onExit,onPreviewComplete,live
 
  const latestTask=media.practice[media.practice.length-1];
  const ending=phase===5;
- const scene=sukatanDraftArt(media.kind,ending,live)??media.storyArt?.[ending?"ending":"opening"];
+ const art=media.massPreview?media.preflight?.art?.[ending?"ending":"opening"]:null;
+ const scene=art?{url:art.url,alt:art.state}:sukatanDraftArt(media.kind,ending,live)??media.storyArt?.[ending?"ending":"opening"];
  const hero=media.diagrams==="sukatan-v1"?<SukatanStoryHero kind={media.kind} ending={ending} draftChoices={!live?closing.visualChoices:undefined} scene={scene} captionOverride={media.massPreview?(ending?closing.caption:opening.caption):undefined}/>:
   scene?.url?<img src={scene.url} alt={scene.alt||""} className="mx-auto aspect-[2/1] w-full rounded-xl object-cover" data-story-panel/>:
   <small>{ending?"Ilustrasi akhir belum dipasang.":"Ilustrasi misi belum dipasang."}</small>;
