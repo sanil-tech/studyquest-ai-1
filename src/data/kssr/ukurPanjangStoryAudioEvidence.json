@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "chapter": 6,
+  "mission": "ukur-panjang",
+  "sourceCommit": "7875ac2d1519f773067960b5c5f3ea0bf4291186",
+  "scope": "Exact text and matching URL; downloaded RIFF/PCM bytes. Archive pronunciation hints only apply to the retired URLs.",
+  "evidence": "docs/studyquest/evidence/ukur-panjang-audio-regression-2026-12-15.json",
+  "verification": {
+    "voiceAccentListening": "not_verified",
+    "modelRegionProvenance": "not_verified",
+    "policyEligibility": "not_verified",
+    "verifiedSlots": 13
+  },
+  "slots": {
+    "closing": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ff6f7ac12aece59e2121da740135ea35_speech_9c77ef99.audio",
+      "scriptSha256": "77b0888fca2f076fa1db681b50e2cbeebcd3f4f69b9962419b3285e771efe1f8",
+      "clipSha256": "056dfe71825c4ae7fe62ca6d47d93912f8476e84971d6f499505ce613512a3f3",
+      "byteSize": 697040,
+      "durationSeconds": 14.36
+    },
+    "bonus-intro": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/489c63821ef597af6d9394b255c0d211_speech_25ff4984.audio",
+      "scriptSha256": "a49178444ce1cb428ccdb1826f1a95b9390b8d2a7d97819bdf9623dd04b97972",
+      "clipSha256": "c63d7f453f38dc5fc3672f35c32c2a3256519d494e0b5cb7cc2a26cdc0c937cb",
+      "byteSize": 195920,
+      "durationSeconds": 3.92
+    },
+    "teroka-1": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1ef19ee4dbef3420a52636740fb59ec6_speech_b7873574.audio",
+      "scriptSha256": "e6734ee8e440d996518e9f8e8cead8a70ea4c4911debc5d96d1a54b058f88538",
+      "clipSha256": "3bd333f56f17b7818364bc27c77d02ee63afa14bc8d371f988d59d70566ec137",
+      "byteSize": 399440,
+      "durationSeconds": 8.16
+    },
+    "soalan-0-pilihan-1": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ee6e3a6175a08e425838bfe8c65eadfb_speech_1de92616.audio",
+      "scriptSha256": "33ab13199d99822686cbfe0269668d3de08179711c11a9ba057c54f71978d097",
+      "clipSha256": "f00cd8f971f6d10caae9e49380772265c96098f93b838d5433923f67d2202115",
+      "byteSize": 74960,
+      "durationSeconds": 1.4
+    },
+    "soalan-0-betul": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/468e2cb71ce1ac906020ea9a8d1d3b89_speech_cf35cfd2.audio",
+      "scriptSha256": "0cd4b2422ac4cbcc3075dfbe7ab6a88ca26cb2d3c60d8a8fc690042c7a833e4e",
+      "clipSha256": "c282e449f240460c5cdeec3927b36489ae70e43b2172058767faa722b8c02901",
+      "byteSize": 199760,
+      "durationSeconds": 4.0
+    },
+    "soalan-6-stem": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8e096e8e809f822cb73c08cbee251800_speech_28af6277.audio",
+      "scriptSha256": "29490b5f3d2b22df5174efd999fdf0f8662a9f104a46f967a4766881ee76efdd",
+      "clipSha256": "68ee8be65d0a185f55ce12361ff1cf52997aa6439c7d839352d9810b153a8846",
+      "byteSize": 338000,
+      "durationSeconds": 6.88
+    },
+    "soalan-6-pilihan-0": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fae224ef00b5069d2bba99838bb01892_speech_0c540b4b.audio",
+      "scriptSha256": "e35a93bd272a4997c0827ec029e543f777fa59dd32af0f90047a3068f8a09a10",
+      "clipSha256": "1f4fe4a3c1e0a6b5dbe966bc7c20c57ad630151d926544c57fed3d2aeaf433f3",
+      "byteSize": 113360,
+      "durationSeconds": 2.2
+    },
+    "soalan-9-stem": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6e8e41d8c2f3c1df2074b0a178ed17c8_speech_d107c4cd.audio",
+      "scriptSha256": "1316edc1680c724a9ae323c6bbed62c073e21dad3011a90ec3b47287ea66bc60",
+      "clipSha256": "47e7fe2221f972aaa11981ed42f0457bb27321e4a97ba9f5007202bcfbe7ddcf",
+      "byteSize": 309200,
+      "durationSeconds": 6.28
+    },
+    "soalan-9-pilihan-1": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/03c6d705be576f061303e5fac8c29506_speech_f075567e.audio",
+      "scriptSha256": "8813fbdd3c6d26a5fe9796154d78394112eb8d91e67b1a321267c77c6309674e",
+      "clipSha256": "caef38495adb10cc145fbc01320f71d7c5e93cd380ebdb03717ae1845d647aa0",
+      "byteSize": 134480,
+      "durationSeconds": 2.64
+    },
+    "ingat-0-teka": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9ea407241d2c95ecbb897bf541b27463_speech_37e18976.audio",
+      "scriptSha256": "8edd0f463c91cf70124248e616b8e1b8686ec4b11967977a58640a600a2d9d21",
+      "clipSha256": "2878cc870f7276743b571389ce53e4940f6aaebe0e18ca511b38a5d5004769ab",
+      "byteSize": 203600,
+      "durationSeconds": 4.08
+    },
+    "ingat-1-teka": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1e7e3cc89790c82bd1226d4ddd093b41_speech_6c063ab9.audio",
+      "scriptSha256": "f7fb46edc3d77cb5bbbd24acf178887ecf63b8231a76cb41e4f0dad5242a60fe",
+      "clipSha256": "acc4a2eede6c4685a1eed2ff46f22e88f27359738d92a2b760ca8eadbbe12b35",
+      "byteSize": 186320,
+      "durationSeconds": 3.72
+    },
+    "ingat-2-teka": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6eae6281e311ac1456bb007fc9176100_speech_228d1dcb.audio",
+      "scriptSha256": "f2d91620dc806b79446fbf10a8b92efd698e5ed7f947adb31fbd3be6428f4de7",
+      "clipSha256": "5432fb4fc9ccb5ba3b6183bc733fd5229b6d974dfa74e0322ae4a71e2888d362",
+      "byteSize": 270800,
+      "durationSeconds": 5.48
+    },
+    "ingat-3-teka": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c5e955c4ae851c6f18d50fbe5d5dc949_speech_1ae6b24d.audio",
+      "scriptSha256": "ac6ce7f35ba8cd899b2e6e8783f9485df951972687d46fac4c93246d087dcf4a",
+      "clipSha256": "3e6633aa53d34b7075d0b37dc6fb5d68fe8537d2bdf8fdb82d9058496811e37d",
+      "byteSize": 276560,
+      "durationSeconds": 5.6
+    }
+  }
+}

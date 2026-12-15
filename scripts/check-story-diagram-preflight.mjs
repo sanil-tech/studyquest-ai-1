@@ -5,7 +5,8 @@ import {resolve,sep} from "node:path";
 import {pathToFileURL} from "node:url";
 import {buildStudioDraftSpec} from "../src/data/kssr/draftStudioAdapter.mjs";
 import {prepareMassPreview,prepareMassQuestions} from "../src/lib/sukatanMassPreview.mjs";
-import {validateStoryDiagramPreflight,decideStoryDiagramReview,verifyExistingAudio,preflightVersion,isSHA256,stablePreflightJSON} from "../src/lib/storyDiagramPreflight.mjs";
+import {validateStoryDiagramPreflight,decideStoryDiagramReview,preflightVersion,isSHA256,stablePreflightJSON} from "../src/lib/storyDiagramPreflight.mjs";
+import {auditStoryDiagramAudio} from "../src/lib/storyDiagramAudioInventory.mjs";
 import {diagramProblem} from "../src/lib/storyDiagramContracts.mjs";
 import {preflightProfiles} from "../src/lib/storyDiagramProfiles.mjs";
 const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
@@ -33,6 +34,8 @@ export function inspectStudioDiagrams(chapter,mission){
 const receipts=json(shelf+"storyDiagramRenderEvidence.json");
 const builds=json(shelf+"storyDiagramBuildEvidence.json");
 const audioManifest=json(shelf+"storyDiagramAudioEvidence.json");
+const ukurPanjangAudio=json(shelf+"ukurPanjangStoryAudioEvidence.json");
+const bab6AudioGroups=json(shelf+"bab6Leda38DraftTakes.json");
 export function studioPreflightVersion(check,chapter=6) {
  const prof=preflightProfiles[chapter];
  if(!check.packet||!prof||prof.renderer.some(p=>!existsSync(new URL("../"+p,import.meta.url))))return null;
@@ -81,7 +84,7 @@ if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
  const bundle=[];
  for(const id of todo){
   let check=readStudioPreflight({chapter,mission:id});
-  check=await verifyExistingAudio(check,audioManifest);
+  check=await auditStoryDiagramAudio(check,{singleton:id==="ukur-panjang"?ukurPanjangAudio:audioManifest,grouped:chapter===6?bab6AudioGroups[id]:undefined});
   const version=await studioPreflightVersion(check,chapter);
   const receiptPath=opt("receipt");
   const receipt=receiptPath?JSON.parse(readFileSync(receiptPath,"utf8")):receipts[chapter+"/"+id]??receipts[id];
@@ -90,7 +93,7 @@ if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
   bundle.push({chapter,mission:id,...check,version,result,buildEvidence});
  }
  const output=opt("json");if(output)writeFileSync(output,JSON.stringify(group?bundle:bundle[0],null,2)+"\n");
- console.log(JSON.stringify(bundle.map(({chapter,mission,version,authoring,ledger,verifiedAudioSlots,audioPending,result})=>({chapter,mission,version,authoring,cards:ledger?.length,verifiedAudioSlots,audioPending:audioPending?.length,result})),null,2));
+ console.log(JSON.stringify(bundle.map(({chapter,mission,version,authoring,ledger,verifiedAudioSlots,audioPending,audioInventory,result})=>({chapter,mission,version,authoring,cards:ledger?.length,verifiedAudioSlots,audioPending:audioPending?.length,audioInventory,result})),null,2));
  if(bundle.some(x=>purpose==="author"?!x.authoring:!x.result.canReview))process.exitCode=1;
  }
 }
