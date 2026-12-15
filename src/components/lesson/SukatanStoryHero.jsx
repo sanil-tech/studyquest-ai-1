@@ -188,7 +188,7 @@ export default function SukatanStoryHero({kind,ending=false,draftChoices,scene})
  const choices=kind==="selesaikan-sukatan"&&ending&&draftChoices?.length===3?draftChoices:null;
  return <figure className="mx-auto w-full max-w-2xl overflow-hidden rounded-2xl border border-amber-300 bg-[#fff8e7] shadow-sm" data-sukatan-story={kind} data-sukatan-story-phase={ending?"akhir":"mula"}>
   {illustration&&illustration.url!==failedUrl ?
-  <img key={illustration.url} data-story-panel src={illustration.url} alt={illustration.alt||""} width="1376" height="768"
+  <img key={illustration.url} data-story-panel src={illustration.url} alt={illustration.alt||""} width={illustration.width??1376} height={illustration.height??768}
    className="block h-auto w-full" onError={()=>setFailedUrl(illustration.url)}/> :
   <div className="relative isolate aspect-[2/1] overflow-hidden" data-sukatan-story-layout>
    <svg viewBox="0 0 576 288" className="absolute inset-0 block h-full w-full" aria-hidden="true">
@@ -215,6 +215,7 @@ export default function SukatanStoryHero({kind,ending=false,draftChoices,scene})
    </div>
   </div>}
   <figcaption className="border-t border-amber-200 px-3 py-2 text-sm font-bold text-emerald-950 sm:text-base">{caption}
+   {kind==="sukat-cecair"&&scene?.labels&&<ul aria-label={ending?"Sukatan dengan cawan yang sama":"Kenali dua bekas"} className="mt-2 grid grid-cols-2 gap-2">{scene.labels.map(label=><li key={label} className="min-w-0 rounded-lg border border-emerald-200 bg-white px-2 py-1.5">{label}</li>)}</ul>}
    {choices&&<ul aria-label="Pilihan dalam Cuba" className="mt-2 flex flex-wrap justify-center gap-1.5">{choices.map(({object,measure})=><li key={object} className="rounded-md border border-emerald-200 bg-white px-2 py-1">{object}: {measure}</li>)}</ul>}
   </figcaption>
  </figure>;
