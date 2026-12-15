@@ -149,5 +149,24 @@
       "voice": "Leda",
       "model": "gemini_3_8_flash_tts"
     }
-  ]
+  ],
+  "browser": {
+    "scope": "isolated StudioDraftJourney using same draf adapter and nine hash-checked production-format WAV files; no pupil/launch",
+    "viewport": 390,
+    "result": [
+      "teroka-reben-rumusan",
+      "teroka-buah-diletak",
+      "teroka-kantung-diletak",
+      "teroka-kiub-1",
+      "teroka-kiub-2",
+      "teroka-kiub-3",
+      "teroka-kiub-4",
+      "teroka-kiub-seimbang-5",
+      "cuba-kiub-petunjuk-tambahan"
+    ],
+    "bundleSha256": "74329eb9d66098ffcbc93d4501fd224e99cef4d4bb1c89d0c87fc8ad9cfde01f",
+    "mutedAndResetPassed": true,
+    "allSingleNarrationNodes": true
+  },
+  "codeAndAssetsRevision": "f54bc781"
 }
