@@ -13,7 +13,7 @@ const placement={
 const afterLabels=(parts,after)=>parts.map((token,index)=><ShapeMark key={index} token={token} label={descriptor(token)} tone={index}/>);
 function Sequence({spec,placed}){
  let k=0;const tokens=spec.tokens.map(x=>x??placed[k++]??null);
- return <div className={group} aria-label="Barisan dari kiri ke kanan">{tokens.map((x,i)=><div className="flex w-[57px] shrink-0 flex-col items-center" key={i}>{spec.numbered&&<small className="font-semibold">{i+1}</small>}<ShapeMark label={descriptor(x)} token={x} tone={x?Object.keys(names).indexOf(base(x))%6:0} width={55}/></div>)}</div>;
+ return <div className="grid min-w-0 grid-cols-[repeat(auto-fit,minmax(min(46px,100%),1fr))] gap-2 rounded-xl border border-slate-200 bg-slate-50 p-2" aria-label="Barisan dari kiri ke kanan">{tokens.map((x,i)=><div className="flex min-w-0 flex-col items-center justify-end" key={i}>{spec.numbered&&<small className="font-semibold">{i+1}</small>}<ShapeMark label={descriptor(x)} token={x} tone={x?Object.keys(names).indexOf(base(x))%6:0} width={55}/></div>)}</div>;
 }
 function Trace({form,result,reveal}){
  return <div className={group} aria-label="Surihan dari model ke atas kertas"><ShapeMark token={form} label={descriptor(form)}/><span aria-hidden="true">→</span><div className="rounded border border-slate-300 bg-white p-3"><ShapeMark token={reveal?result:null} label={reveal?descriptor(result):"Kertas untuk surihan"}/></div></div>;
@@ -87,5 +87,6 @@ function BentukMissionStory({missionId,completed,flat}){
  return <figure aria-label={alt??"Pondok Bentuk"} className="m-0 overflow-hidden rounded-xl border border-emerald-200 bg-teal-50">
  <svg viewBox="0 0 440 112" aria-hidden="true" className="w-full bg-teal-100"><path d="M0 101Q92 73 184 99t256-4v17H0z" fill="#90d6a1"/><path d="M0 87Q132 61 219 87t221-8v33H0z" fill="#b1e0b8"/><path d="M108 57l111-44 111 44z" fill="#c27648" stroke="#603b41" strokeWidth="3"/><path d="M124 57h190v47H124z" fill="#e5c186" stroke="#603b41" strokeWidth="3"/><path d="M166 64h104v39H166z" fill="#fdf4d9" stroke="#8f6150" strokeWidth="3"/><circle cx="385" cy="26" r="14" fill="#ffe087"/></svg>
  {completed&&missionId==="bina-bentuk-3d"?<Composite spec={{name:"pondok",parts:["kuboid@badan","piramid-persegi@bumbung"]}} placed={[]}/>:completed&&missionId==="corak-bentuk-2d"?<Composite spec={{name:"poster-kapal",parts:["segi-tiga@layar","segi-empat-tepat@badan","bulatan@tingkap-kiri","bulatan@tingkap-tengah","bulatan@tingkap-kanan"]}} placed={[]}/>:<div className="flex min-w-0 flex-wrap justify-center gap-1 bg-amber-50 px-2 py-1">{tokens.map((t,i)=><ShapeMark key={i} token={t} tone={i} width={44}/>)}</div>}
+ {!completed&&missionId==="kenali-bentuk-2d"&&<div className="flex flex-wrap justify-center bg-emerald-50 p-1" aria-label="Empat kepingan kad belum disusun">{flatStory.map((t,i)=><ShapeMark key={t} token={t} tone={i} width={40}/>)}</div>}
  </figure>;
 }
