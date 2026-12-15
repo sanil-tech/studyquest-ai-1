@@ -62,3 +62,12 @@ test("a stale script, invalid timing or spoofed URL cannot replace audio",()=>{
  const y=useCorrections(x.media,x.questions,{manifest:fake});
  assert.equal(y.media.clips.opening,undefined);assert.equal(y.media.clips.closing,undefined);assert.equal(y.media.choiceTakes["soalan-2"],undefined);
 });
+test("the reben feedback has its own exact Leda clip, separate from the alignment instruction",()=>{
+ const b=get("kenali-panjang"), a=run("kenali-panjang"), k="teroka-reben-rapat-disahkan";
+ assert.equal(a.media.scripts[k],"Kedua-dua hujung kiri kini pada garisan mula yang sama.");
+ assert.equal(a.media.clips[k],pack["kenali-panjang"].clips[k].url);
+ assert.notEqual(a.media.clips[k],a.media.clips["teroka-0"]);
+ assert.equal(useCorrections(b.media,b.questions,{live:true}).media.clips[k],undefined);
+ const stale=structuredClone(pack);stale["kenali-panjang"].clips[k].text="Skrip lain.";
+ assert.equal(useCorrections(b.media,b.questions,{manifest:stale}).media.clips[k],undefined);
+});
