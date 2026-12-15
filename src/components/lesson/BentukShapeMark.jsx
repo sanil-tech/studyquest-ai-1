@@ -35,7 +35,7 @@ export function ShapeMark({token,tone=0,label,showCue=true,width=74}){
  {showCue&&tag?.startsWith("tapak-")&&cylinder&&<ellipse cx="37" cy={tag==="tapak-atas"?20:56} rx="20" ry="8" fill={tag==="tapak-atas"?"#f59bc1":"none"} stroke="#b31354" strokeWidth="3" strokeDasharray={tag==="tapak-bawah"?"4 2":undefined}/>}
  {showCue&&tag==="lengkung"&&cylinder&&<path d="M17 26v25q21 15 40 0V26q-21 14-40 0" fill="#f59bc1" fillOpacity=".7" stroke="#b31354" strokeWidth="2"/>}
  {showCue&&tag==="tapak"&&pyramid&&<path d="M9 54l39 12 17-17-37-10Z" fill="#f59bc1" fillOpacity=".8" stroke="#b31354" strokeWidth="2"/>}
- {showCue&&tag==="lengkung"&&<path d="M37 11a26 26 0 0 1 26 26" fill="none" stroke="#ed2870" strokeWidth="4" strokeLinecap="round"/>}
+ {showCue&&tag==="lengkung"&&(sphere||kind==="bulatan")&&<path d="M37 11a26 26 0 0 1 26 26" fill="none" stroke="#ed2870" strokeWidth="4" strokeLinecap="round"/>}
  </g>}
  </svg>;
 }
