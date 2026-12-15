@@ -135,6 +135,34 @@ function Bars({spec,phase=-1,task,onPick,options=[],done=false,spokenChoice,cueI
   </div>;
  })}</div>;
 }
+export function RibbonTeachingDiagram({spec,aligned}){
+ const uid=React.useId();
+ const compare=spec.ribbonStage==="compare";
+ const start=49, scale=38, lanes=[54,116];
+ return <figure className={chart} aria-label={compare?"Kedua-dua reben bermula pada garisan yang sama. Banding hujung kanan.":aligned?"Kedua-dua reben kini bermula pada satu garisan.":"Reben belum bermula pada garisan yang sama."}>
+  <svg viewBox="0 0 358 162" className="mx-auto block w-full" aria-hidden="true" data-ribbon-aligned={aligned||compare?"yes":"no"}>
+   <rect x="8" y="8" width="342" height="146" rx="13" fill="#fff" stroke="#d8e5df"/>
+   <text x={start+2} y="23" textAnchor="start" fontSize="12" fontWeight="700" fill="#14532d">Garisan mula</text>
+   <line data-ribbon-origin="shared" x1={start} x2={start} y1="28" y2="145" stroke={compare?"#607369":"#166534"} strokeWidth={compare?2.2:3.5} strokeDasharray="5 3" />
+   {spec.rows.map((r,i)=>{
+    const y=lanes[i],len=r.amount*scale;
+    const shift=compare||aligned?0:(spec.offsets?.[i]||0)*scale;
+    const end=start+len;
+    const ink=i===0?"#1d4ed8":"#a16207";
+    return <g key={r.label}>
+     <defs><linearGradient id={uid+"-"+i} x2="0%" y2="100%"><stop stopColor={i===0?"#72a4ff":"#ffdc66"}/><stop offset="1" stopColor={i===0?"#2563eb":"#d18d10"}/></linearGradient></defs>
+     <text x={start+10} y={y-7} fontSize="13" fontWeight="700" fill={ink}>{r.label}</text>
+     <g className="sq-sukatan-shift" data-ribbon-piece={i+1} data-ribbon-length={len} data-ribbon-shift={shift} style={{transform:"translateX("+shift+"px)"}}>
+      <path d={`M${start} ${y} H${end} l-7 10 7 10 H${start} Z`} fill={`url(#${uid}-${i})`} stroke={ink} strokeWidth="1.2"/>
+      <path d={`M${start+4} ${y+4} H${end-9}`} stroke="#fff" strokeOpacity=".7" strokeDasharray="2 3"/>
+      {aligned&&!compare&&<circle cx={start} cy={y+10} r="4" fill="#fff" stroke="#166534" strokeWidth="2"/>}
+      {compare&&<g data-ribbon-end={i+1}><path d={`M${end} ${y-3} v28`} stroke={ink} strokeWidth="2.8"/><circle cx={end} cy={y+25} r="4.2" fill={ink}/></g>}
+     </g>
+    </g>;
+   })}
+  </svg>
+ </figure>;
+}
 function Heights({spec,spokenChoice,cueInProgress,hideFocus}){
  const named=label=>spokenChoice&&label.toLowerCase().split(" ").at(-1)===spokenChoice.toLowerCase().split(" ").at(-1);
  const focus=hideFocus?"":spec.focus;

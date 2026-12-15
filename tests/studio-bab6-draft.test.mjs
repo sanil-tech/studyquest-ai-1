@@ -180,3 +180,23 @@ test("Kumpulan pilihan draf mesti sah pada turutan dan masa; arahan pilot kekal 
  assert.equal(get({...take,windows:[[.1,.9],[1,2],[2.2,4]]}).choiceTakes,undefined);
  assert.equal(get(take,{}).choiceTakes,undefined);
 });
+
+test("Kenali Panjang teaches one origin, then compares ends without applying old narration",()=>{
+ const d=drafts[0], [first,next]=d.teroka;
+ assert.equal(first.visual.ribbonStage,"align");
+ assert.equal(next.visual.ribbonStage,"compare");
+ assert.deepEqual(first.visual.rows,next.visual.rows);
+ assert.ok(first.visual.rows[1].amount+first.visual.offsets[1]>first.visual.rows[0].amount+first.visual.offsets[0]);
+ assert.ok(first.visual.rows[1].amount<first.visual.rows[0].amount);
+ assert.match(first.say,/tersalah pilih.*garisan mula yang sama/);
+ assert.match(next.say,/hujung kanan.*lebih jauh.*lebih panjang/);
+ const old=JSON.parse(fs.readFileSync(new URL("../src/data/kssr/sukatanLedaClips.json",import.meta.url)))[d.id];
+ const spec=buildStudioDraftSpec(d,{...t,clips:old});
+ const media=spec.story.sukuJourney;
+ assert.deepEqual(media.pendingRibbonAudio,["teroka-0","teroka-1"]);
+ assert.equal(Object.keys(media.clips).length,92);
+ assert.equal(media.clips["teroka-2"],old["teroka-2"].url);
+ assert.equal(media.clips.opening,old.opening.url);
+ assert.match(media.scripts["teroka-0"],/Sentuh Rapatkan reben\.$/);
+ assert.equal(media.releaseReady,false);
+});

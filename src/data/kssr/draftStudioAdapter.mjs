@@ -29,7 +29,7 @@ export function buildStudioDraftSpec(draft,{topicNumber,topic,skTitle,diagrams,c
   closing:closing.text,
   "bonus-intro":"Nak cuba lagi? Jom jawab lima soalan bonus.",
   "bonus-done":"Syabas! Semua soalan bonus selesai.",
-  ...Object.fromEntries(m.teroka.map((s,i)=>["teroka-"+i,[s.say,...Array.isArray(s.visual?.spoken)?s.visual.spoken:[], "Tekan "+(i+1===m.teroka.length?"Pergi ke Cuba.":"Lihat contoh seterusnya.")].join(" ")])),
+  ...Object.fromEntries(m.teroka.map((s,i)=>["teroka-"+i,[s.say,...Array.isArray(s.visual?.spoken)?s.visual.spoken:[], s.visual?.ribbonStage==="align"?"Sentuh Rapatkan reben.":"Tekan "+(i+1===m.teroka.length?"Pergi ke Cuba.":"Lihat contoh seterusnya.")].join(" ")])),
   ...Object.fromEntries(practice.flatMap((c,i)=>[...c.steps.flatMap((x,j)=>[["cuba-"+i+"-"+j,x.say],...(x.hint?[["cuba-"+i+"-"+j+"-cuba",x.hint]]:[]),...x.options.map((o,k)=>["cuba-"+i+"-"+j+"-pilihan-"+k,o+"."])]),
    ["cuba-"+i+"-cuba",c.hint],["cuba-"+i+"-betul",c.feedback+" Tekan "+(i+1===practice.length?"Pergi ke Ingat.":"Cuba seterusnya.")]])),
   ...Object.fromEntries(m.ingat.flatMap((c,i)=>[["ingat-"+i+"-teka",c.front+(m.id==="ukur-panjang"&&c.visual?" Sentuh gambar untuk semak.":" Sentuh kad untuk semak.")],["ingat-"+i+"-jawapan",c.back+" Tekan "+(i+1===m.ingat.length?"Pergi ke Pengukuhan.":"Kad seterusnya.")]])),
@@ -59,8 +59,13 @@ export function buildStudioDraftSpec(draft,{topicNumber,topic,skTitle,diagrams,c
       w[0]>=0&&w[1]>w[0]&&w[1]<=take.duration_seconds&&(!i||take.windows[i-1][1]<=w[0])))continue;
   choiceTakes[prefix]={url:take.url,windows:take.windows,stemKey,intro};
  }
+ const ribbonRevision=topicNumber===6&&m.id==="kenali-panjang"&&m.teroka[0]?.visual?.ribbonStage==="align"&&m.teroka[1]?.visual?.ribbonStage==="compare";
+ const priorRibbonAudio=ribbonRevision?Object.fromEntries(Object.entries(scripts)
+  .filter(([key,text])=>clips[key]?.text===text&&studioAudioUrl(clips[key]?.url))
+  .map(([key])=>[key,clips[key].url])):null;
+ const pendingRibbonAudio=ribbonRevision?["teroka-0","teroka-1"].filter(key=>!priorRibbonAudio[key]):[];
  const journey={format:STUDIO_DRAFT_JOURNEY,kind:m.id,diagrams,releaseReady:false,opening,closing,reference:m.reference,
-  spCodes:m.sp,explore:m.teroka,practice,cards:m.ingat,clips:studioClipsFromAssets(scripts,clips)||previewClips,...(Object.keys(choiceTakes).length?{choiceTakes}:{}),scripts};
+  spCodes:m.sp,explore:m.teroka,practice,cards:m.ingat,clips:studioClipsFromAssets(scripts,clips)||priorRibbonAudio||previewClips,...(pendingRibbonAudio.length?{pendingRibbonAudio}:{}),...(Object.keys(choiceTakes).length?{choiceTakes}:{}),scripts};
  return {id,topicNumber,topic,subtopic:m.title,skCode:m.sp[0].split(".").slice(0,2).join("."),skTitle,spCode:m.sp[0],spTitle:m.objective,title:m.title,tpLevel:topicNumber===6&&m.id==="selesaikan-sukatan"?"TP4":"TP2",
   story:{text:required(opening.text,"misi "+id),dialogue:opening.greeting||draftGreeting,helpContinuation:opening.task,sukuJourney:journey},
   iCanStatement:m.objective,

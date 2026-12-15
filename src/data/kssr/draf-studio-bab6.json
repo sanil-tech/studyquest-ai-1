@@ -17,11 +17,12 @@
     "teroka": [
       {
         "title": "Banding panjang",
-        "say": "Lihat dua reben. Suku rapatkan hujung kiri pada garisan yang sama.",
+        "say": "Kalau satu reben mula lebih depan, kita boleh tersalah pilih. Letak hujung kiri kedua-dua reben pada garisan mula yang sama.",
         "visual": {
           "kind": "length",
-          "caption": "Lihat dua reben. Suku rapatkan hujung kiri pada garisan yang sama.",
+          "caption": "Kalau satu reben mula lebih depan, kita boleh tersalah pilih. Letak hujung kiri kedua-dua reben pada garisan mula yang sama.",
           "mode": "align",
+          "ribbonStage": "align",
           "rows": [
             {
               "label": "Reben biru",
@@ -42,11 +43,12 @@
       },
       {
         "title": "Panjang atau pendek?",
-        "say": "Lihat hujung kanan. Reben biru lebih panjang. Reben kuning lebih pendek.",
+        "say": "Mula pada garisan yang sama. Sekarang lihat hujung kanan. Hujung reben biru sampai lebih jauh, jadi reben biru lebih panjang.",
         "visual": {
           "kind": "length",
-          "caption": "Lihat hujung kanan. Reben biru lebih panjang. Reben kuning lebih pendek.",
+          "caption": "Mula pada garisan yang sama. Sekarang lihat hujung kanan. Hujung reben biru sampai lebih jauh, jadi reben biru lebih panjang.",
           "mode": "align",
+          "ribbonStage": "compare",
           "rows": [
             {
               "label": "Reben biru",

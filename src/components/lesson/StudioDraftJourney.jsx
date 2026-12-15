@@ -5,7 +5,7 @@ import StudyQuestPreviewTrail from "@/components/StudyQuestPreviewTrail";
 import {WANG_BUTTON,WANG_PRIMARY} from "@/components/wang/wangButtons.mjs";
 import {WangVoice,WangNarration} from "@/components/wang/WangNarration";
 import portrait from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
-import SukatanDiagram,{sukatanIcon} from "./SukatanDiagram";
+import SukatanDiagram,{RibbonTeachingDiagram,sukatanIcon} from "./SukatanDiagram";
 import SukatanStoryHero from "./SukatanStoryHero";
 import {sukatanDraftArt} from "./sukatanStoryDraftArt.mjs";
 import SpokenChoiceButtons from "./SpokenChoiceButtons";
@@ -29,12 +29,15 @@ export default function StudioDraftJourney({lesson,onExit,onPreviewComplete,live
  const media=parts.STORY_HOOK.suku_journey, all=parts.KNOWLEDGE_CHECK.questions;
  const [voice,setVoice]=useState(true),[phase,setPhase]=useState(0),[furthest,setFurthest]=useState(0);
  const [example,setExample]=useState(0),[taskIndex,setTask]=useState(0),[step,setStep]=useState(0),[taskWrong,setTaskWrong]=useState(false);
+ const [ribbonAligned,setRibbonAligned]=useState(false);
+ const ribbonStage=!live&&phase===1&&media.kind==="kenali-panjang"?media.explore[example]?.visual?.ribbonStage:null;
+ const selectExample=i=>{setRibbonAligned(false);setExample(i);};
  const [memory,setMemory]=useState(0),[revealed,reveal]=useState(false);
  const [settlement,setSettlement]=useState({core:null,bonus:null});
  const [saving,setSaving]=useState(false),[serverError,setError]=useState(""),[checked,setChecked]=useState(null);
  const actionBusy=React.useRef(false), selections=React.useRef({});
  const [page,setPage]=useState("core"),[index,setQuestion]=useState(0),[answer,setAnswer]=useState(null),[replay,setReplay]=useState(0);
- const go=n=>{setPhase(n);setFurthest(f=>Math.max(f,n));};
+ const go=n=>{setRibbonAligned(false);setPhase(n);setFurthest(f=>Math.max(f,n));};
  const pickPhase=n=>{if(page==="core"&&phase<5&&n<=furthest)go(n);};
  const qIndex=page==="bonus"?index+5:index;
  const q=all[qIndex];
@@ -173,9 +176,13 @@ export default function StudioDraftJourney({lesson,onExit,onPreviewComplete,live
  <h3 className={title}>Misi: {opening.title}</h3>{hero}
  <p>{opening.text}</p><p className="font-semibold">{opening.task}</p>{action("Mulakan Pengembaraan",()=>go(1))}</>:
  phase===1?<><p className="text-sm font-bold">Teroka · {example+1} / {media.explore.length}</p><h3 className={title}>{media.explore[example].title}</h3>
- {diagram(media.explore[example].visual,{key:example+":"+replay,demoMoved,demoUnits,demoWeigh,demoWeight})}<p>{media.explore[example].say}</p>
- <div className="flex flex-wrap justify-center gap-2">{example>0&&<button type="button" className={WANG_BUTTON} onClick={()=>setExample(i=>i-1)}>Contoh sebelumnya</button>}
- {example<media.explore.length-1?action("Lihat contoh seterusnya",()=>setExample(i=>i+1)):action("Pergi ke Cuba",()=>go(2))}</div></>:
+ {ribbonStage?<RibbonTeachingDiagram spec={media.explore[example].visual} aligned={ribbonAligned}/>:diagram(media.explore[example].visual,{key:example+":"+replay,demoMoved,demoUnits,demoWeigh,demoWeight})}
+ <p>{media.explore[example].say}</p>
+ {ribbonStage==="align"&&(ribbonAligned?<p role="status">Kedua-dua hujung kiri kini pada garisan mula yang sama.</p>:action("Rapatkan reben",()=>setRibbonAligned(true)))}
+ {ribbonStage==="compare"&&<p className="font-bold text-emerald-900">Mula sama. Banding hujung.</p>}
+ {ribbonStage&&media.pendingRibbonAudio?.includes(cue)&&<small className="block text-slate-600">Audio contoh ini belum dikemas kini.</small>}
+ <div className="flex flex-wrap justify-center gap-2">{example>0&&<button type="button" className={WANG_BUTTON} onClick={()=>selectExample(example-1)}>Contoh sebelumnya</button>}
+ {ribbonStage==="align"&&!ribbonAligned?null:example<media.explore.length-1?action("Lihat contoh seterusnya",()=>selectExample(example+1)):action("Pergi ke Cuba",()=>go(2))}</div></>:
  phase===2?<><h3 className={title}>Cuba · {taskIndex+1} / {media.practice.length}</h3>
  <p className="font-bold">{taskDone?task.feedback:stepSpec.say}</p>{diagram(task.visual,{phase:step,task,done:taskDone,onPick:taskDone?undefined:doTask,options:taskDone?[]:stepSpec.options,measureCounts})}
  {!taskDone&&(taskPlan||taskTake?<SpokenChoiceButtons key={"task-"+taskIndex+"-"+step+(emptyJugRetry?":"+replay:"")} plan={taskPlan} continuousTake={taskTake} choices={stepSpec.options} label="Pilihan tindakan" active={!taskWrong||emptyJugRetry} locked={false} selected={null} onChoose={i=>doTask(stepSpec.options[i])} onRestart={repeatedMeasure?()=>setTaskWrong(false):undefined} retainAudioOnAction={repeatedMeasure} rate={.88} onCue={visualStatus}/>:
