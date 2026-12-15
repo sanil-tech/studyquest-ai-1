@@ -1,35 +1,70 @@
 #!/usr/bin/env node
-import {readFileSync,writeFileSync} from "node:fs";
+import {existsSync,readFileSync,realpathSync,writeFileSync} from "node:fs";
+import {createHash} from "node:crypto";
+import {resolve,sep} from "node:path";
+import {pathToFileURL} from "node:url";
 import {buildStudioDraftSpec} from "../src/data/kssr/draftStudioAdapter.mjs";
 import {prepareMassPreview,prepareMassQuestions} from "../src/lib/sukatanMassPreview.mjs";
-import {validateStoryDiagramPreflight,decideStoryDiagramReview,preflightVersion} from "../src/lib/storyDiagramPreflight.mjs";
+import {validateStoryDiagramPreflight,decideStoryDiagramReview,verifyExistingAudio,preflightVersion,isSHA256,stablePreflightJSON} from "../src/lib/storyDiagramPreflight.mjs";
+import {preflightProfiles} from "../src/lib/storyDiagramProfiles.mjs";
 const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
 const json=p=>JSON.parse(read(p));
-const rendererFiles=[
- "src/data/kssr/draftStudioAdapter.mjs","src/components/lesson/StudioDraftJourney.jsx",
- "src/components/lesson/SukatanDiagram.jsx","src/components/lesson/SukatanStoryHero.jsx",
- "src/components/lesson/Jisim3DProps.jsx","src/components/lesson/jisim3DAtlas.mjs",
- "src/components/lesson/sukatanVisualCue.css","src/lib/sukatanMassPreview.mjs"
-];
-export const studioPreflightVersion=check=>check.packet?preflightVersion({content:check.packet,rendererSources:rendererFiles.map(read)}):null;
-export function readStudioPreflight({chapter=6,mission="ukur-jisim"}={}){
- const d=json("src/data/kssr/draf-studio-bab"+chapter+".json").find(m=>m.id===mission);
- if(!d?.preflight)throw Error("Spesifikasi preflight belum dikaitkan: "+mission);
- const clips=chapter===6?json("src/data/kssr/sukatanLedaClips.json")[mission]:{};
- const s=buildStudioDraftSpec(d,{topicNumber:chapter,topic:"Panjang, Jisim dan Isi Padu Cecair",skTitle:"Unit Bukan Piawai",diagrams:"sukatan-v1",clips});
- const media=prepareMassPreview(s.story.sukuJourney);
- return validateStoryDiagramPreflight(media,prepareMassQuestions(media,s.questions));
+const shelf="src/data/kssr/";
+const digest=data=>createHash("sha256").update(data).digest("hex");
+const receipts=json(shelf+"storyDiagramRenderEvidence.json");
+const audioManifest=json(shelf+"storyDiagramAudioEvidence.json");
+export function studioPreflightVersion(check,chapter=6) {
+ const prof=preflightProfiles[chapter];
+ if(!check.packet||!prof||prof.renderer.some(p=>!existsSync(new URL("../"+p,import.meta.url))))return null;
+ return preflightVersion({content:check.packet,rendererSources:prof.renderer.map(read)});
 }
-if(process.argv[1]&&new URL("file://"+process.argv[1]).href===import.meta.url){
- const opts=process.argv.slice(2);
- const check=readStudioPreflight();
- const version=await studioPreflightVersion(check);
- const receiptPath=opts.find(x=>x.startsWith("--receipt="));
- const receipt=receiptPath?JSON.parse(readFileSync(receiptPath.slice(10),"utf8")):json("src/data/kssr/storyDiagramRenderEvidence.json")["ukur-jisim"];
+const reject=msg=>({enabled:false,authoring:false,errors:[msg]});
+export function readStudioPreflight({chapter=6,mission="ukur-jisim"}={}){
+ const ctx=preflightProfiles[chapter];
+ if(!ctx)return reject("Bab belum disokong: "+chapter);
+ const d=json(shelf+"draf-studio-bab"+chapter+".json").find(m=>m.id===mission);
+ if(!d)return reject("Subtopik tiada dalam Bab "+chapter+": "+mission);
+ if(chapter!==6&&!d.preflight)return reject("Kontrak Studio belum dipadankan pada cawangan bab ini: "+mission);
+ const clips=chapter===6?json(shelf+"sukatanLedaClips.json")[mission]:{};
+ const draftPreviewAssets=chapter===6?json(shelf+"bab6Leda38DraftClips.json")[mission]:{};
+ const draftPreviewTakes=chapter===6?json(shelf+"bab6Leda38DraftTakes.json")[mission]:{};
+ const s=buildStudioDraftSpec(d,{topicNumber:chapter,...ctx,clips,draftPreviewAssets,draftPreviewTakes});
+ const journey=prepareMassPreview(s.story.sukuJourney);
+ return validateStoryDiagramPreflight(journey,prepareMassQuestions(journey,s.questions));
+}
+function checkedEvidence(rootPath,receipt){
+ if(!rootPath||!receipt)return null;
+ const root=realpathSync(rootPath);
+ const bytesOf=file=>{
+  if(typeof file!=="string"||!file||file.includes("\\")||file.split("/").includes(".."))throw Error("Laluan bukti tidak sah.");
+  const absolute=realpathSync(resolve(root,file));if(!absolute.startsWith(root+sep))throw Error("Bukti di luar folder ujian.");
+  return readFileSync(absolute);
+ };
+ const entries=receipt.buildFiles;if(!Array.isArray(entries)||!entries.length||entries.length>512||new Set(entries).size!==entries.length||!entries.some(x=>x.endsWith(".js")))throw Error("Senarai fail binaan tidak sah.");
+ const hash=file=>digest(bytesOf(file));
+ const check=(file,expected)=>{if(!isSHA256(expected)||hash(file)!==expected)throw Error("Hash bukti tidak sepadan: "+file);};
+ for(const s of receipt.screens??[]){const b=bytesOf(s.screenshot);if(b.readUInt32BE(0)!==0x89504e47||b.readUInt32BE(16)!==s.width)throw Error("Bukti imej bukan tangkapan PNG pada lebar yang dinyatakan.");check(s.screenshot,s.screenshotSha256);}
+ for(const c of Object.values(receipt.cases??{}))check(c.evidence,c.evidenceSha256);
+ return {buildHash:digest(stablePreflightJSON(Object.fromEntries([...entries].sort().map(x=>[x,hash(x)])))),suiteHash:hash(receipt.suite),assets:Object.fromEntries(Object.entries(receipt.assets??{}).map(([id,a])=>[id,hash(a.file)]))};
+}
+if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
+ const opts=process.argv.slice(2), opt=k=>opts.find(x=>x.startsWith("--"+k+"="))?.slice(k.length+3);
+ const chapter=Number(opt("chapter")??6), group=opts.includes("--group"), mission=opt("mission")??(chapter===6?"ukur-jisim":null);
  const purpose=opts.includes("--author")?"author":opts.includes("--full")?"full":"visual";
- const result=decideStoryDiagramReview(check,{version,receipt,scope:purpose});
- const bundle={...check,version,result};
- const output=opts.find(x=>x.startsWith("--json="));if(output)writeFileSync(output.slice(7),JSON.stringify(bundle,null,2)+"\n");
- console.log(JSON.stringify({version,authoring:check.authoring,cards:check.ledger?.length,audioPending:check.audioPending?.length,result},null,2));
- if(purpose==="author"?!check.authoring:!result.canReview)process.exitCode=1;
+ const todo=group&&preflightProfiles[chapter]?json(shelf+"draf-studio-bab"+chapter+".json").map(m=>m.id):[mission];
+ if(group&&(opt("receipt")||opt("evidence-root")))throw Error("Bukti khusus satu misi memerlukan --mission, bukan --group.");
+ const bundle=[];
+ for(const id of todo){
+  let check=readStudioPreflight({chapter,mission:id});
+  check=await verifyExistingAudio(check,audioManifest);
+  const version=await studioPreflightVersion(check,chapter);
+  const receiptPath=opt("receipt");
+  const receipt=receiptPath?JSON.parse(readFileSync(receiptPath,"utf8")):receipts[chapter+"/"+id]??receipts[id];
+  const buildEvidence=checkedEvidence(opt("evidence-root"),receipt);
+  const result=decideStoryDiagramReview(check,{version,receipt,scope:purpose,buildEvidence});
+  bundle.push({chapter,mission:id,...check,version,result,buildEvidence});
+ }
+ const output=opt("json");if(output)writeFileSync(output,JSON.stringify(group?bundle:bundle[0],null,2)+"\n");
+ console.log(JSON.stringify(bundle.map(({chapter,mission,version,authoring,ledger,verifiedAudioSlots,audioPending,result})=>({chapter,mission,version,authoring,cards:ledger?.length,verifiedAudioSlots,audioPending:audioPending?.length,result})),null,2));
+ if(bundle.some(x=>purpose==="author"?!x.authoring:!x.result.canReview))process.exitCode=1;
 }
