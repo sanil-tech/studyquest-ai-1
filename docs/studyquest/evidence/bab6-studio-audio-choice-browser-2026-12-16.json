@@ -1,0 +1,30 @@
+{
+  "scope": "isolated real draft renderer; audio started via browser, no app account",
+  "engine": "Chromium",
+  "entrySha256": "c52c226ab2bbba17cb40b34b00c7e35ab0b83e752d586f30fda5bbe2cddb1195",
+  "done": [
+    {
+      "mission": "ukur-jisim",
+      "slot": "cuba-1-2",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/afd8c13cbe5ad2cc54d6daff043cb915_speech_3d775667.audio",
+      "wavSha256": "3867db2dea3707e7ff1638ff6cff250cf99dd56ba79f00d067d43ae6df18201d",
+      "width": 390,
+      "highlights": [
+        "Paket A",
+        "Paket B"
+      ]
+    },
+    {
+      "mission": "ukur-jisim",
+      "slot": "soalan-2",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f961781b667b80328cfd7cd645ffdc0e_speech_fa65bfa4.audio",
+      "wavSha256": "1d487262541cad8bf55e482a84c57b1d532c2947d08f60cbdef6c3f287ba7be8",
+      "width": 390,
+      "highlights": [
+        "Gambar A",
+        "Gambar B",
+        "Gambar C"
+      ]
+    }
+  ]
+}
