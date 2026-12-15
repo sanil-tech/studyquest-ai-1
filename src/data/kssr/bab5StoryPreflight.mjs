@@ -3,6 +3,8 @@ import {KENALI_WAKTU_DRAFT} from "./kenaliWaktuDraft.mjs";
 import {KENALI_JAM_DRAFT} from "./kenaliJamDraft.mjs";
 import {SEBUT_WAKTU_DRAFT} from "./sebutTulisWaktuDraft.mjs";
 import {KALENDAR_DRAFT,SOLVE_TIME_DRAFT,moveCalendarCursor} from "./bab5KalendarDraf.mjs";
+import {INITIAL_TIME_DIAL,TIME_PERIODS,selectTimeDial} from "../../lib/kenaliWaktuDial.mjs";
+import {KW_DAY_TEXT,KW_NIGHT_COMPARE,KW_ORAL_PROMPT,KW_ORAL_RESPONSE,KW_ORAL_IMAGE,KW_ROUTINE_INTRO} from "../../lib/kenaliWaktuAudit.mjs";
 import {validateStoryDiagramPreflight} from "../../lib/storyDiagramPreflight.mjs";
 export const bab5Drafts=Object.freeze([KENALI_WAKTU_DRAFT,KENALI_JAM_DRAFT,SEBUT_WAKTU_DRAFT,KALENDAR_DRAFT,SOLVE_TIME_DRAFT]);
 const modes=["kenali-waktu","kenali-jam-dan-masa","sebut-dan-tulis-waktu","hari-minggu-bulan","selesaikan-masa"];
@@ -171,7 +173,10 @@ const goal=[
 const state=(initial,during,end,extra={})=>({initial,during,end,action:during,reveal:"Hasil hanya selepas tindakan yang tepat.",wrong:"Pilihan salah tidak menyelesaikan langkah.",reset:"Kembali kepada keadaan mula.",...extra});
 const row=(id,phase,copy,diagram,audio,st,more={})=>({id,phase,copy,diagram,action:st.action,audio,state:st,...more});
 function taskValidity(j,t,i){
- if(j===0)return t.id===t.category&&["pagi","tengah-hari","petang","malam"].includes(t.id);
+ if(j===0){
+  const all=[0,1,2,3].reduce(selectTimeDial,INITIAL_TIME_DIAL);
+  return t.periodIds.join(",")==="pagi,tengah-hari,petang,malam"&&all.ordered===4&&selectTimeDial(INITIAL_TIME_DIAL,2).ordered===0;
+ }
  if(j===1)return i<2?t.hand===["short","long"][i]:i===2?t.minute===1:t.quarters===[2,1,3][i-3];
  if(j===2){
   const geometry=bab5ClockGeometry(t.time);if(!geometry||!t.hours?.includes(t.time.hour))return false;
@@ -190,7 +195,9 @@ export function checkBab5StoryPreflight(draft,index=bab5Drafts.indexOf(draft)){
  if(!m||m.kind&&m.kind!==modes[j]||j===0&&draft.spCode!=="5.1.1")return {enabled:true,authoring:false,errors:["Media Studio tidak sepadan dengan misi."]};
  const [skill,why,misconception,initial,end,pages,sp]=goal[j];
  const customTour=m.calendarPresentation?.scenes;
- const explore=customTour??m.explore??[], tasks=draft.practice?.seed_data?.items??[], memory=draft.takeaway?.flashcards??[], questions=draft.questions??[];
+ const explore=j===0?[{title:"Siang dan Malam",parts:[KW_DAY_TEXT,KW_NIGHT_COMPARE]},...(m.explore??[])]:customTour??m.explore??[];
+ const tasks=j===0?[{prompt:"Sentuh Pagi. Kemudian, pilih waktu seterusnya hingga Malam.",periodIds:TIME_PERIODS.map(x=>x.id),feedback:"Pagi, tengah hari, petang dan malam dipilih mengikut urutan."}]:draft.practice?.seed_data?.items??[];
+ const memory=draft.takeaway?.flashcards??[], questions=draft.questions??[];
  const urlA=m.storyArt?.opening?.url??draft.story.imageUrl, urlB=m.storyArt?.ending?.url??m.closingArt;
  const id=modes[j], opening=id+":opening";
  const cards={};
@@ -215,14 +222,15 @@ export function checkBab5StoryPreflight(draft,index=bab5Drafts.indexOf(draft)){
   buildRow("cuba-"+i,"Cuba",t.prompt??t.label,v,Object.keys(m.scripts??{}).filter(k=>k==="cuba-"+i||k.startsWith("cuba-"+i+"-")||k==="cuba-betul-"+i||k==="cuba-cuba-"+i),state("Jawapan belum disemak",t.prompt??"Susun kad",t.feedback??"Kad ditempatkan tanpa ulang catat"),{task:t});
  });
  memory.forEach((r,i)=>buildRow("ingat-"+i,"Ingat",{front:r.front??r.term,back:r.definition},r.visual??(r.time?{kind:"clock",reading:r.time}:null),["ingat-teka-"+i,"ingat-"+i],state("Belakang kad tersembunyi","Sentuh kad untuk semak","Paparkan penerangan",{reveal:"Belakang kad tidak didedah sebelum sentuhan."})));
+ if(j===0)buildRow("ingat-lisan","Ingat",{prompt:KW_ORAL_PROMPT,response:KW_ORAL_RESPONSE,image:KW_ORAL_IMAGE,routine:KW_ROUTINE_INTRO},null,[],state("Jawapan contoh belum dibuka","Ceritakan gambar dan pilih satu rutin harian","Contoh petang dan soal rutin sesuai waktu",{reveal:"Contoh jawapan muncul selepas Semak jawapan; galakkan jawapan murid berbeza."}));
  questions.forEach((q,i)=>{
   const key=(i<5?"teras-":"bonus-")+(i%5+1),visual=bankVisual(q,j),opts=q.options??[];
   const keys=Object.keys(m.scripts??{}).filter(k=>k.startsWith("soalan-"+i+"-")||k==="betul-"+i||k==="cuba-soalan-"+i);
   buildRow(key,i<5?"Pengukuhan":"Bonus",q.stem,visual,keys,state("Pilihan belum ditanda","Pilih satu jawapan","Tunjuk penerangan selepas betul",{rule:{mode:j,index:i}}),{options:opts,answer:opts[q.correct_index],retry:q.retry});
  });
  buildRow("misi-berjaya","Misi Berjaya",draft.celebrationMessage,null,["closing","bonus-intro","bonus-done"],state("5 Pengukuhan selesai","Semak hasil cerita dan buka Bonus",end));
- if((j===3&&(!customTour||customTour.map(x=>x.id).join(",")!=="hari,relatif,bulan"))||explore.length!==(j===3?3:4)||memory.length!==4||tasks.length!==(j===1?6:4))errors.push("Bilangan atau urutan hentian sebenar berubah.");
- if(j===0&&(!unique(tasks.map(t=>t.id))||!/tengah hari/.test(draft.celebrationMessage??"")))errors.push("Urutan waktu atau hasil misi makan belum disahkan.");
+ if((j===3&&(!customTour||customTour.map(x=>x.id).join(",")!=="hari,relatif,bulan"))||explore.length!==(j===3?3:j===0?5:4)||memory.length!==4||tasks.length!==(j===1?6:j===0?1:4))errors.push("Bilangan atau urutan hentian sebenar berubah.");
+ if(j===0&&(!unique((draft.practice?.seed_data?.items??[]).map(t=>t.id))||!/tengah hari/.test(draft.celebrationMessage??"")))errors.push("Urutan waktu atau hasil misi makan belum disahkan.");
  if(j===4&&JSON.stringify(m.missionCards?.map(x=>x[0]))!==JSON.stringify(["Waktu","Hari","Bulan"]))errors.push("Kad jemputan tidak konsisten.");
  if(!clipUrl(urlA)||!clipUrl(urlB)||urlA===urlB&&j!==4)errors.push("Pasangan aset asal tidak sepadan.");
  const normalized={kind:id,spCodes:sp,clipHashes:{},preflight:{scope:"bab5-studio-draft",skill,why,misconception,setting:"Meja/pondok Suku dan lokasi cerita asal",motive:draft.story.text,pupilAction:draft.story.helpContinuation,success:end,camera:"Lokasi dan aset cerita sedia diterima; gunakan rajah masa berasingan.",
