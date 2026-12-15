@@ -51,7 +51,8 @@ test("prop hiasan tidak mengambil alih klik, label, atau posisi pan; gradien uni
  assert.equal((stacked.match(/aria-hidden="true"/g)||[]).length,2);
  const ids=[...stacked.matchAll(/<linearGradient id="([^"]+)"/g)].map(m=>m[1]);
  assert.equal(new Set(ids).size,2);
- assert.doesNotMatch(stacked,/<(?:text|title|image)\b|href=|Betik|Mangga|lebih berat|lebih ringan|sama berat/);
+ assert.doesNotMatch(stacked,/<(?:text|title)\b|Betik|Mangga|lebih berat|lebih ringan|sama berat/);
+ assert.equal((stacked.match(/<image\b/g)||[]).length,2);
 });
 
 test("atlas buah digunakan pada label BM tanpa mengubah skop sentuhan",()=>{
