@@ -100,7 +100,7 @@ function FruitStory({ending}) {
    <path d="M0 0H134L124 62H10Z" stroke="#733e18" strokeWidth="2" fill="#f1cf9c"/>
    <path d="M3 15H131M8 48H126" stroke="#ba804b" strokeWidth="1"/>
    {ending&&storyFruit.filter(([,c])=>c===category).map(([fruit],i)=>
-    <StoryFruit key={fruit} {...{fruit,category}} x={22+18*i} y={22}/>)}
+    <StoryFruit key={fruit} {...{fruit,category}} x={22+(category==="pisang"?24:18)*i} y={22}/>)}
    <rect x="29" y="38" width="76" height="21" rx="6" fill="#fff8e9" stroke="#733e18"/>
    <text x="67" y="53" textAnchor="middle" fontSize="14" fontWeight="700" fill="#502910">{label}</text>
   </g>)}
