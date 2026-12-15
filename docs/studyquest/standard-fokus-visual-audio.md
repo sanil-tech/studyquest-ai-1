@@ -39,3 +39,10 @@ Gunakan piawaian ini untuk setiap soalan pilihan jawapan Tahun 1, termasuk pilih
 - **Jisim:** gunakan cangkerang kotak yang sama besar untuk kotak kosong dan kotak berisi. Buku hanya kelihatan pada contoh yang memang menunjukkan isi. Pada penimbang, bandingkan aras piring, bukan saiz gambar buah atau beg. Kekalkan sudut condong, turutan letak objek, ruang sentuh dan jawapan asal. Semua ilustrasi hiasan tidak boleh menghalang klik, papan kekunci atau bacaan skrin.
 - Gunakan imej 3D bagi objek yang perlu dikenal, bersama bentuk 3D berbayang yang dijana oleh kod bagi objek yang perlu mengekalkan ukuran atau bentuk seiras. Jika aset gagal dimuatkan, paparkan rajah gantian yang mengekalkan perbandingan, label dan interaksi.
 - **Audio semakan pemilik:** “betik” menggunakan e pepet berdasarkan DBP. Dalam Kenali Jisim Objek, fail pilihan “Betik.” sama digunakan pada tiga langkah Cuba 1 dan Pengukuhan Soalan 3; klip tersebut belum diluluskan. Semak sebutan itu sahaja dahulu, termasuk sebutan dalam konteks, sebelum menukar fail yang lain. Tiada audio dijana atau diubah dalam pembaikan visual ini.
+
+
+### Semakan PO — Kenali Jisim, Teroka 2
+
+- Pratonton mula dengan piring kosong sama tinggi. Sentuh **Letak kedua-dua buah** untuk meletakkan betik di kiri dan mangga di kanan; penerangan pada skrin mengikuti keadaan rajah. Langkah **Lihat penimbang kosong** membolehkan ulang perbandingan tanpa audio.
+- Lengan penimbang mesti sentiasa kelihatan dan menyambungkan tali kedua-dua piring; gradien SVG menggunakan koordinat mutlak. Setiap potongan atlas mesti diklip kepada selnya supaya serpihan buah lain tidak masuk ke piring.
+- Skrip dan fail audio tidak diganti; keputusan PO masih menunggu. Production dan rekod murid tidak diubah.

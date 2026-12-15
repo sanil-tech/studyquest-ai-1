@@ -199,7 +199,7 @@ function FruitShape({x,y,label}) {
  }
  return <text x={x} y={y+8} fontSize="25" textAnchor="middle">{sukatanIcon(label)||"◉"}</text>
 }
-function Pan({spec,phase=-1,task,done,onPick,options=[],spokenChoice,cueInProgress,hideFocus,demoWeigh,demoWeight,visualTheme}){
+function Pan({spec,phase=-1,task,done,onPick,options=[],spokenChoice,cueInProgress,hideFocus,demoWeigh,demoWeight,visualTheme,showEmptyBaseline=false}){
  const rich=visualTheme==="kenali-jisim";
  const massProp=(x,y,label)=>rich&&hasJisim3DProp(label)?<Jisim3DProp x={x} y={y} label={label}/>:<FruitShape x={x} y={y} label={label}/>;
  const defs=React.useId().replaceAll(":","")+"-scale";
@@ -217,16 +217,16 @@ function Pan({spec,phase=-1,task,done,onPick,options=[],spokenChoice,cueInProgre
  const choices=[left,right];
  const named=(word,label)=>Boolean(word&&(word.toLowerCase()===label.toLowerCase()||word.toLowerCase().startsWith(label.toLowerCase()+" ")));
  return <div className="space-y-2">
- <svg viewBox="0 0 340 160" className="mx-auto block max-h-52 w-full" role={choices.some(choose)&&place>=2?"group":"img"} aria-label="Penimbang dua piring">
+ <svg viewBox="0 0 340 160" className="mx-auto block max-h-52 w-full" role={choices.some(choose)&&place>=2?"group":"img"} aria-label={showEmptyBaseline?(place===0?"Penimbang kosong. Kedua-dua piring sama tinggi.":"Piring betik turun. Piring mangga naik."):"Penimbang dua piring"}>
  <defs>
   <linearGradient id={defs+"-body"}><stop stopColor="#40877F"/><stop offset=".52" stopColor="#A1D1C0"/><stop offset="1" stopColor="#2D635E"/></linearGradient>
-  {rich&&<linearGradient id={defs+"-arm"} x2="0%" y2="100%"><stop stopColor="#6fc8ac"/><stop offset=".45" stopColor="#258f79"/><stop offset="1" stopColor="#125e56"/></linearGradient>}
+  {rich&&<linearGradient id={defs+"-arm"} gradientUnits="userSpaceOnUse" x1="0" y1="63" x2="0" y2="73"><stop stopColor="#6fc8ac"/><stop offset=".45" stopColor="#258f79"/><stop offset="1" stopColor="#125e56"/></linearGradient>}
   <linearGradient id={defs+"-dish"} x1="0%" y1="0%" x2="0%" y2="100%"><stop stopColor="#EFF7F8"/><stop offset=".42" stopColor="#C6DAE2"/><stop offset="1" stopColor="#8DAAB7"/></linearGradient>
  </defs>
  <ellipse cx="170" cy="138" rx="51" ry="5" fill="#203A40" opacity=".09"/>
  <path d="M170 67 L147 131 H193 Z" fill={`url(#${defs}-body)`} stroke="#164e63" strokeWidth="2.5"/>
  <rect x="133" y="130" width="74" height="8" rx="4" fill="#25776e"/>
- <path className="sq-sukatan-pivot" d="M85 68 H255" style={{transform:`rotate(${tilt*10}deg)`}} stroke={rich?`url(#${defs}-arm)`:"#0f766e"} strokeWidth={rich?10:8} strokeLinecap="round"/>
+ <path className="sq-sukatan-pivot" d="M85 68 H255" style={{transform:`rotate(${tilt*10}deg)`}} stroke={rich?`url(#${defs}-arm) #0f766e`:"#0f766e"} strokeWidth={rich?10:8} strokeLinecap="round"/>
  <circle cx="170" cy="68" r="9" fill="#fbc779" stroke="#634526" strokeWidth="2"/>
  {[{x:xL,y:yL,label:left,present:unitsMode?placed:place>=1},{x:xR,y:yR,label:right,present:place>=2&&!unitsMode}].map(({x,y,label,present},i)=>{
   const whole=Boolean(choose(label)&&place>=2);
@@ -243,7 +243,7 @@ function Pan({spec,phase=-1,task,done,onPick,options=[],spokenChoice,cueInProgre
     </g>
     {unitsMode&&i===1&&units(count||0,spec.unit,8,.53,x-54,86)}
    </g>
-   <text x={x} y="153" {...textProps}>{label}</text>
+   <text x={x} y="153" {...textProps}>{showEmptyBaseline&&!present?"Piring "+(i===0?"kiri":"kanan"):label}</text>
   </g>;
  })}
  </svg>

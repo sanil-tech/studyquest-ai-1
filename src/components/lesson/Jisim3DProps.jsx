@@ -179,7 +179,8 @@ export function Jisim3DProp({x=0,y=0,label,showContents=false}) {
       <ellipse cy="12" rx={kind==="stone"?14:26} ry="2.5" fill="#314538" opacity=".16"/>{!ready&&shape}
       {bounds&&<svg x={-rasterWidth/2} y={12-rasterHeight} width={rasterWidth} height={rasterHeight} viewBox={[u,v,w,h].join(" ")} preserveAspectRatio="xMidYMax meet" opacity={ready?1:0} overflow="hidden">
         <defs><filter id={gradientId+"-alpha"} x="0%" y="0%" width="100%" height="100%" colorInterpolationFilters="sRGB"><feComponentTransfer><feFuncA type="linear" slope="1.35" intercept="-.28"/></feComponentTransfer></filter></defs>
-        <image key={kind} href={jisim3DAtlas.url} width={jisim3DAtlas.width} height={jisim3DAtlas.height} filter={`url(#${gradientId}-alpha)`}
+        <clipPath id={gradientId+"-cell"}><rect x={u} y={v} width={w} height={h}/></clipPath>
+        <image key={kind} clipPath={`url(#${gradientId}-cell)`} href={jisim3DAtlas.url} width={jisim3DAtlas.width} height={jisim3DAtlas.height} filter={`url(#${gradientId}-alpha)`}
           onLoad={()=>setLoaded(kind)} onError={()=>setLoaded(null)}/>
       </svg>}
     </g>

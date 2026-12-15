@@ -30,14 +30,16 @@ export default function StudioDraftJourney({lesson,onExit,onPreviewComplete,live
  const [voice,setVoice]=useState(true),[phase,setPhase]=useState(0),[furthest,setFurthest]=useState(0);
  const [example,setExample]=useState(0),[taskIndex,setTask]=useState(0),[step,setStep]=useState(0),[taskWrong,setTaskWrong]=useState(false);
  const [ribbonAligned,setRibbonAligned]=useState(false);
+ const [fruitPlaced,setFruitPlaced]=useState(false);
+ const fruitIllustration=!live&&phase===1&&media.kind==="kenali-jisim"&&example===1;
  const ribbonStage=!live&&phase===1&&media.kind==="kenali-panjang"?media.explore[example]?.visual?.ribbonStage:null;
- const selectExample=i=>{setRibbonAligned(false);setExample(i);};
+ const selectExample=i=>{setRibbonAligned(false);setFruitPlaced(false);setExample(i);};
  const [memory,setMemory]=useState(0),[revealed,reveal]=useState(false);
  const [settlement,setSettlement]=useState({core:null,bonus:null});
  const [saving,setSaving]=useState(false),[serverError,setError]=useState(""),[checked,setChecked]=useState(null);
  const actionBusy=React.useRef(false), selections=React.useRef({});
  const [page,setPage]=useState("core"),[index,setQuestion]=useState(0),[answer,setAnswer]=useState(null),[replay,setReplay]=useState(0);
- const go=n=>{setRibbonAligned(false);setPhase(n);setFurthest(f=>Math.max(f,n));};
+ const go=n=>{setRibbonAligned(false);setFruitPlaced(false);setPhase(n);setFurthest(f=>Math.max(f,n));};
  const pickPhase=n=>{if(page==="core"&&phase<5&&n<=furthest)go(n);};
  const qIndex=page==="bonus"?index+5:index;
  const q=all[qIndex];
@@ -123,9 +125,9 @@ export default function StudioDraftJourney({lesson,onExit,onPreviewComplete,live
  const spokenChoice=speaking&&prefix&&visualAudio.key?.startsWith(prefix+"-pilihan-")?optionList?.[visualAudio.option]:null;
  const cueInProgress=speaking&&visualAudio.key===cue;
  const demo=phase===1&&media.explore[example]?.visual?.mode==="align"&&Boolean(media.explore[example].visual.offsets);
- const weighDemo=phase===1&&media.kind==="kenali-jisim"&&example===1;
+ const weighDemo=live&&phase===1&&media.kind==="kenali-jisim"&&example===1;
  const weighTime=visualAudio.key===cue?visualAudio.seconds:0;
- const demoWeigh=weighDemo&&voice&&media.clips?.[cue]?(visualAudio.key===cue&&visualAudio.status==="ended"?2:weighTime>=8.2?2:weighTime>=7?1:0):undefined;
+ const demoWeigh=fruitIllustration?(fruitPlaced?2:0):weighDemo&&voice&&media.clips?.[cue]?(visualAudio.key===cue&&visualAudio.status==="ended"?2:weighTime>=8.2?2:weighTime>=7?1:0):undefined;
  const weightDemo=phase===1&&media.kind==="ukur-jisim"&&example===0;
  const wt=visualAudio.key===cue?visualAudio.seconds:0;
  const weightEnd=visualAudio.key===cue&&visualAudio.status==="ended";
@@ -176,8 +178,9 @@ export default function StudioDraftJourney({lesson,onExit,onPreviewComplete,live
  <h3 className={title}>Misi: {opening.title}</h3>{hero}
  <p>{opening.text}</p><p className="font-semibold">{opening.task}</p>{action("Mulakan Pengembaraan",()=>go(1))}</>:
  phase===1?<><p className="text-sm font-bold">Teroka · {example+1} / {media.explore.length}</p><h3 className={title}>{media.explore[example].title}</h3>
- {ribbonStage?<RibbonTeachingDiagram spec={media.explore[example].visual} aligned={ribbonAligned}/>:diagram(media.explore[example].visual,{key:example+":"+replay,demoMoved,demoUnits,demoWeigh,demoWeight})}
- <p>{media.explore[example].say}</p>
+ {ribbonStage?<RibbonTeachingDiagram spec={media.explore[example].visual} aligned={ribbonAligned}/>:diagram(media.explore[example].visual,{key:example+":"+replay,demoMoved,demoUnits,demoWeigh,demoWeight,showEmptyBaseline:fruitIllustration})}
+ <p>{fruitIllustration&&fruitPlaced?"Betik di piring kiri. Mangga di piring kanan. Lihat piring mana yang turun.":media.explore[example].say}</p>
+ {fruitIllustration&&<>{fruitPlaced?<button type="button" className={WANG_BUTTON} onClick={()=>{setFruitPlaced(false);setReplay(r=>r+1);}}>Lihat penimbang kosong</button>:action("Letak kedua-dua buah",()=>setFruitPlaced(true))}</>}
  {ribbonStage==="align"&&(ribbonAligned?<p role="status">Kedua-dua hujung kiri kini pada garisan mula yang sama.</p>:action("Rapatkan reben",()=>setRibbonAligned(true)))}
  {ribbonStage==="compare"&&<p className="font-bold text-emerald-900">Mula sama. Banding hujung.</p>}
  {ribbonStage&&media.pendingRibbonAudio?.includes(cue)&&<small className="block text-slate-600">Audio contoh ini belum dikemas kini.</small>}
