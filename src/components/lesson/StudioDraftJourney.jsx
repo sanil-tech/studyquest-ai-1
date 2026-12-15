@@ -1,4 +1,4 @@
-import {applyBab6StudioAudioCorrections} from "@/data/kssr/applyBab6StudioAudioCorrections.mjs";
+import {applyBab6StudioAudioCorrections,RIBBON_ALIGNED_CUE,RIBBON_ALIGNED_SCRIPT} from "@/data/kssr/applyBab6StudioAudioCorrections.mjs";
 import {prepareMassPreview,prepareMassQuestions,equalMassState} from "@/lib/sukatanMassPreview.mjs";
 import { independentMeasureMove } from "@/lib/sukatanIndependentMeasure.mjs";
 import React,{useState} from "react";
@@ -67,7 +67,7 @@ export default function StudioDraftJourney({lesson,onExit,onPreviewComplete,live
  const flash=media.cards[memory];
  const pictureReveal=media.kind==="ukur-panjang"&&Boolean(flash.visual);
  const memoryAnswerId=React.useId();
- const cue=page==="bonus-intro"?"bonus-intro":page==="bonus-done"?"bonus-done":phase===5&&page==="core"?"closing":phase===0?"opening":phase===1?"teroka-"+example:phase===2?taskDone?"cuba-"+taskIndex+"-betul":taskWrong?taskRetryCue:"cuba-"+taskIndex+"-"+step:phase===3?"ingat-"+memory+(revealed?"-jawapan":"-teka"):answer===null?"soalan-"+qIndex+"-stem":right?"soalan-"+qIndex+"-betul":"soalan-"+qIndex+"-cuba";
+ const cue=page==="bonus-intro"?"bonus-intro":page==="bonus-done"?"bonus-done":phase===5&&page==="core"?"closing":phase===0?"opening":phase===1?(ribbonStage==="align"&&ribbonAligned&&media.clips?.[RIBBON_ALIGNED_CUE]?RIBBON_ALIGNED_CUE:"teroka-"+example):phase===2?taskDone?"cuba-"+taskIndex+"-betul":taskWrong?taskRetryCue:"cuba-"+taskIndex+"-"+step:phase===3?"ingat-"+memory+(revealed?"-jawapan":"-teka"):answer===null?"soalan-"+qIndex+"-stem":right?"soalan-"+qIndex+"-betul":"soalan-"+qIndex+"-cuba";
  const [clipDone,setClipDone]=useState("");
  const [builtUnits,setBuiltUnits]=useState({});
  const [visualAudio,setVisualAudio]=useState({});
@@ -199,7 +199,7 @@ export default function StudioDraftJourney({lesson,onExit,onPreviewComplete,live
  {media.massPreview&&example===2&&<SameSizeWeightEvidence/>}
  {media.massPreview&&example<3&&!media.clips?.[cue]&&<small className="block text-slate-600">Audio Leda bagi penerangan baharu belum lengkap.</small>}
  {fruitIllustration&&<>{fruitPlaced?<button type="button" className={WANG_BUTTON} onClick={()=>{setFruitPlaced(false);setReplay(r=>r+1);}}>Lihat penimbang kosong</button>:action("Letak kedua-dua buah",()=>setFruitPlaced(true))}</>}
- {ribbonStage==="align"&&(ribbonAligned?<p role="status">Kedua-dua hujung kiri kini pada garisan mula yang sama.</p>:action("Rapatkan reben",()=>setRibbonAligned(true)))}
+ {ribbonStage==="align"&&(ribbonAligned?<p role="status">{RIBBON_ALIGNED_SCRIPT}</p>:action("Rapatkan reben",()=>setRibbonAligned(true)))}
  {ribbonStage==="compare"&&<p className="font-bold text-emerald-900">Mula sama. Banding hujung.</p>}
  {ribbonStage&&media.pendingRibbonAudio?.includes(cue)&&<small className="block text-slate-600">Audio contoh ini belum dikemas kini.</small>}
  <div className="flex flex-wrap justify-center gap-2">{example>0&&<button type="button" className={WANG_BUTTON} onClick={()=>selectExample(example-1)}>Contoh sebelumnya</button>}

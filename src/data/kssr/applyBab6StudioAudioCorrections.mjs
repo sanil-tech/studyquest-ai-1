@@ -4,10 +4,13 @@ const base="https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/";
 const urlOK=u=>typeof u==="string"&&u.startsWith(base)&&/^[a-zA-Z0-9_.-]+\.(?:wav|audio)$/.test(u.slice(base.length));
 const shaOK=s=>typeof s==="string"&&/^[a-f0-9]{64}$/.test(s);
 const artOK=x=>x&&x.voice==="Leda"&&["gemini_3_8_flash_tts","gemini_2_5_flash_tts"].includes(x.model)&&urlOK(x.url)&&shaOK(x.wavSha256)&&Number.isFinite(x.duration)&&x.duration>.25;
+export const RIBBON_ALIGNED_CUE = "teroka-reben-rapat-disahkan";
+export const RIBBON_ALIGNED_SCRIPT = "Kedua-dua hujung kiri kini pada garisan mula yang sama.";
 export function applyBab6StudioAudioCorrections(media,questions,{live=false,manifest=corrections}={}){
  const m=!live&&media?.format==="studio-suku-draft-v1"&&media.diagrams==="sukatan-v1"&&media.releaseReady!==true?manifest[media.kind]:null;
  if(!m||!media.scripts)return {media,questions};
  const scripts={...media.scripts},clips={...media.clips},takes={...media.choiceTakes}, applied=[];
+ if(media.kind==="kenali-panjang"&&media.explore?.some(x=>x.visual?.ribbonStage==="align"))scripts[RIBBON_ALIGNED_CUE]=RIBBON_ALIGNED_SCRIPT;
  let bank=questions;
  const order=m.optionsOrder;
  if(order&&media.kind==="ukur-panjang"){

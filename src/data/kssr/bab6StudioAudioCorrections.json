@@ -36,6 +36,15 @@
         "text": "Tapak dua pokok di atas tanah yang sama. Pokok kelapa lebih tinggi. Pokok pisang lebih rendah. Tekan Lihat contoh seterusnya.",
         "model": "gemini_3_8_flash_tts",
         "source": "kenali-panjang-calon-suara-konsisten"
+      },
+      "teroka-reben-rapat-disahkan": {
+        "text": "Kedua-dua hujung kiri kini pada garisan mula yang sama.",
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4740961b186ceb9ccedaaf803c1d7cc9_speech_e5143108.audio",
+        "voice": "Leda",
+        "model": "gemini_3_8_flash_tts",
+        "wavSha256": "1d221ca17b003d6c324b2d2049d49e7ba15fb9dbfc83218d4171be259b8b053f",
+        "duration": 3.8,
+        "credits": 0.1725
       }
     },
     "takes": {
