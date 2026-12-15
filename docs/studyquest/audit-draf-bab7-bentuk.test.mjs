@@ -81,3 +81,19 @@ test('penerimaan dua pasangan 7 sisi dan songsangan', () => {
   assert.equal(draft[8].cuba[2].sequence[7], null);
   assert.equal(draft[8].cuba[2].sequence[5], draft[8].cuba[2].answer);
 });
+
+test('metadata ilustrasi kekal sepadan dengan pasangan cerita dan kaedah interaksi', () => {
+  const byId = id => draft.find(x => x.id === id);
+  const pola = byId('pola-bentuk-3d');
+  assert.match(pola.opening.artPrompt, /enam tapak.*kubus biru, silinder jingga, tapak kosong.*Hanya tapak ketiga kosong/);
+  assert.match(pola.closing.artPrompt, /Aina telah mengisi tapak ketiga dengan kubus biru/);
+  const model = byId('bina-bentuk-3d');
+  assert.match(model.opening.artPrompt, /badan kuboid.*bumbung piramid.*masih berasingan/);
+  assert.match(model.closing.artPrompt, /bumbung berada di atas badan/);
+  assert.match(model.teroka[1].visual.label, /berpandu.*automatik.*Binaan bebas.*sentuhan blok, kemudian slot kosong/);
+  const corak = byId('corak-bentuk-2d');
+  assert.match(corak.opening.artPrompt, /lima kepingan rata.*tiga bulatan untuk tingkap/);
+  assert.match(corak.closing.artPrompt, /papan yang sama.*tepat tiga tingkap bulat/);
+  assert.match(byId('ciri-bentuk-3d').closing.artPrompt, /Adam.*permukaan rata pada kubus.*Suku.*permukaan melengkung pada bola/);
+  assert.match(byId('kenali-bentuk-2d').closing.artPrompt, /Adam dan Aina.*empat kepingan/);
+});

@@ -66,3 +66,24 @@ test("sorotan ikut indeks ketika mula dan tamat, bukan pilihan betul",()=>{
  const c=spokenChoiceState(b,{step:1,status:"playing"},4);
  assert.deepEqual(c,{step:1,status:"playing"});
 });
+
+test("slot narasi yang diperbetul tidak boleh memainkan teks sebelum semakan",()=>{
+ const records=json("bentukLedaClips.json"), takes=json("bentukGroupedTakes.json");
+ const changed={
+  "ciri-bentuk-3d":{closing:"Adam menunjukkan permukaan rata dan bucu pada kubus."},
+  "pola-bentuk-3d":{opening:"Adam menyusun blok di tepi laluan.",closing:"Adam menjemput Suku berjalan menuju pondok."},
+  "bina-bentuk-3d":{opening:"Di atas meja ada blok untuk badan, bumbung dan tiang.","teroka-1":"Sentuh blok, kemudian sentuh tempatnya."},
+  "corak-bentuk-2d":{closing:"Aina dan Adam menggantung corak mereka di sebelah poster contoh."},
+ };
+ for (const [id,slots] of Object.entries(changed)){
+  const mission=missions.find(m=>m.id===id), originals=records[id]??{};
+  const current=buildBentukStudioSpec(mission,visual[id],originals,takes[id]).story.sukuJourney;
+  const stale=Object.fromEntries(Object.entries(slots).map(([k,text])=>[k,{text,url:fixtureUrl}]));
+  const guarded=buildBentukStudioSpec(mission,visual[id],{...originals,...stale},takes[id]).story.sukuJourney;
+  for(const k of Object.keys(slots)){
+   if(current.clips[k])assert.equal(originals[k].text,current.scripts[k]);
+   assert.equal(guarded.clips[k],undefined,k);
+   assert.ok(!Object.keys(guarded.groupedTakes).some(p=>k===p||k===p+"-stem"||k.startsWith(p+"-pilihan-")),k);
+  }
+ }
+});
