@@ -1,0 +1,795 @@
+{
+  "scope": "Bab 7 draft renderer, no SDK, no account, original media only in Pola asset mode, no audio playback",
+  "source_commit": "8a4285c90a73199cf3d1c085622dd20bcf567078",
+  "browser": "Chromium 158.0.8127.0",
+  "not_approval": true,
+  "artifact_hashes": {
+    "fixture.jsx": "23bb8169ae0c52eb7961753868e5d757e9ebdb3e879693e212ff62f6df8e3fa6",
+    "probe.cjs": "1596522cf8244117195abc441093da139ef33eb3a8e69c6a106da033a41817a5",
+    "site/fixture.js": "21e9a777f7ae48cd1fc9545b90b4a4a65ed8ac01dfae6493e6028ecfa8c6c813",
+    "site/main.css": "5b52d457d2b0463b54c0f91eae2737e89cacaddddaf97063b700340026325044",
+    "contact.jpg": "4d9fd8c6f7d11d54ee9f283658e96ef66b7dd030b5e9c7b6b99ed439350c31e7"
+  },
+  "coverage": {
+    "focused_full_walks": 24,
+    "all_missions_full_walks_390": 9,
+    "polas_original_art_walks_390": 2,
+    "source_tests_passed": 78,
+    "audio_exact_legacy_clips": 1,
+    "audio_grouped_takes": 157,
+    "audio_slots_covered_by_manifest": 651,
+    "audio_slots_total": 1058,
+    "bounds_method": "Computed actual slot and SVG bounding rectangles, document + article scroll widths; all CSS unchanged; matchMedia true/false using chromium native emulation",
+    "visual_confirmation": "Human inspection of actual 390px contact sheet: six numbered-equivalent positions; only position three changes within the pattern. 3D cube/cylinder; 2D circle/triangle."
+  },
+  "results": {
+    "focused": [
+      {
+        "id": "pola-bentuk-3d",
+        "width": 320,
+        "media": false,
+        "filter": true,
+        "hasTrace": false,
+        "geometry": [
+          [
+            "Blok dengan muka-muka persegi",
+            "Model dengan dua hujung bulat dan rata",
+            "Ruang kosong",
+            "Model dengan dua hujung bulat dan rata",
+            "Blok dengan muka-muka persegi",
+            "Model dengan dua hujung bulat dan rata"
+          ],
+          [
+            "Blok dengan muka-muka persegi",
+            "Model dengan dua hujung bulat dan rata",
+            "Blok dengan muka-muka persegi",
+            "Model dengan dua hujung bulat dan rata",
+            "Blok dengan muka-muka persegi",
+            "Model dengan dua hujung bulat dan rata"
+          ]
+        ],
+        "actualPair": null,
+        "count": 21,
+        "core": 5,
+        "bonus": 5
+      },
+      {
+        "id": "pola-bentuk-3d",
+        "width": 320,
+        "media": true,
+        "filter": true,
+        "hasTrace": false,
+        "geometry": [
+          [
+            "Blok dengan muka-muka persegi",
+            "Model dengan dua hujung bulat dan rata",
+            "Ruang kosong",
+            "Model dengan dua hujung bulat dan rata",
+            "Blok dengan muka-muka persegi",
+            "Model dengan dua hujung bulat dan rata"
+          ],
+          [
+            "Blok dengan muka-muka persegi",
+            "Model dengan dua hujung bulat dan rata",
+            "Blok dengan muka-muka persegi",
+            "Model dengan dua hujung bulat dan rata",
+            "Blok dengan muka-muka persegi",
+            "Model dengan dua hujung bulat dan rata"
+          ]
+        ],
+        "actualPair": null,
+        "count": 21,
+        "core": 5,
+        "bonus": 5
+      },
+      {
+        "id": "pola-bentuk-3d",
+        "width": 390,
+        "media": false,
+        "filter": true,
+        "hasTrace": false,
+        "geometry": [
+          [
+            "Blok dengan muka-muka persegi",
+            "Model dengan dua hujung bulat dan rata",
+            "Ruang kosong",
+            "Model dengan dua hujung bulat dan rata",
+            "Blok dengan muka-muka persegi",
+            "Model dengan dua hujung bulat dan rata"
+          ],
+          [
+            "Blok dengan muka-muka persegi",
+            "Model dengan dua hujung bulat dan rata",
+            "Blok dengan muka-muka persegi",
+            "Model dengan dua hujung bulat dan rata",
+            "Blok dengan muka-muka persegi",
+            "Model dengan dua hujung bulat dan rata"
+          ]
+        ],
+        "actualPair": null,
+        "count": 21,
+        "core": 5,
+        "bonus": 5
+      },
+      {
+        "id": "pola-bentuk-3d",
+        "width": 390,
+        "media": true,
+        "filter": true,
+        "hasTrace": false,
+        "geometry": [
+          [
+            "Blok dengan muka-muka persegi",
+            "Model dengan dua hujung bulat dan rata",
+            "Ruang kosong",
+            "Model dengan dua hujung bulat dan rata",
+            "Blok dengan muka-muka persegi",
+            "Model dengan dua hujung bulat dan rata"
+          ],
+          [
+            "Blok dengan muka-muka persegi",
+            "Model dengan dua hujung bulat dan rata",
+            "Blok dengan muka-muka persegi",
+            "Model dengan dua hujung bulat dan rata",
+            "Blok dengan muka-muka persegi",
+            "Model dengan dua hujung bulat dan rata"
+          ]
+        ],
+        "actualPair": null,
+        "count": 21,
+        "core": 5,
+        "bonus": 5
+      },
+      {
+        "id": "pola-bentuk-3d",
+        "width": 768,
+        "media": false,
+        "filter": true,
+        "hasTrace": false,
+        "geometry": [
+          [
+            "Blok dengan muka-muka persegi",
+            "Model dengan dua hujung bulat dan rata",
+            "Ruang kosong",
+            "Model dengan dua hujung bulat dan rata",
+            "Blok dengan muka-muka persegi",
+            "Model dengan dua hujung bulat dan rata"
+          ],
+          [
+            "Blok dengan muka-muka persegi",
+            "Model dengan dua hujung bulat dan rata",
+            "Blok dengan muka-muka persegi",
+            "Model dengan dua hujung bulat dan rata",
+            "Blok dengan muka-muka persegi",
+            "Model dengan dua hujung bulat dan rata"
+          ]
+        ],
+        "actualPair": null,
+        "count": 21,
+        "core": 5,
+        "bonus": 5
+      },
+      {
+        "id": "pola-bentuk-3d",
+        "width": 768,
+        "media": true,
+        "filter": true,
+        "hasTrace": false,
+        "geometry": [
+          [
+            "Blok dengan muka-muka persegi",
+            "Model dengan dua hujung bulat dan rata",
+            "Ruang kosong",
+            "Model dengan dua hujung bulat dan rata",
+            "Blok dengan muka-muka persegi",
+            "Model dengan dua hujung bulat dan rata"
+          ],
+          [
+            "Blok dengan muka-muka persegi",
+            "Model dengan dua hujung bulat dan rata",
+            "Blok dengan muka-muka persegi",
+            "Model dengan dua hujung bulat dan rata",
+            "Blok dengan muka-muka persegi",
+            "Model dengan dua hujung bulat dan rata"
+          ]
+        ],
+        "actualPair": null,
+        "count": 21,
+        "core": 5,
+        "bonus": 5
+      },
+      {
+        "id": "pola-bentuk-3d",
+        "width": 1024,
+        "media": false,
+        "filter": true,
+        "hasTrace": false,
+        "geometry": [
+          [
+            "Blok dengan muka-muka persegi",
+            "Model dengan dua hujung bulat dan rata",
+            "Ruang kosong",
+            "Model dengan dua hujung bulat dan rata",
+            "Blok dengan muka-muka persegi",
+            "Model dengan dua hujung bulat dan rata"
+          ],
+          [
+            "Blok dengan muka-muka persegi",
+            "Model dengan dua hujung bulat dan rata",
+            "Blok dengan muka-muka persegi",
+            "Model dengan dua hujung bulat dan rata",
+            "Blok dengan muka-muka persegi",
+            "Model dengan dua hujung bulat dan rata"
+          ]
+        ],
+        "actualPair": null,
+        "count": 21,
+        "core": 5,
+        "bonus": 5
+      },
+      {
+        "id": "pola-bentuk-3d",
+        "width": 1024,
+        "media": true,
+        "filter": true,
+        "hasTrace": false,
+        "geometry": [
+          [
+            "Blok dengan muka-muka persegi",
+            "Model dengan dua hujung bulat dan rata",
+            "Ruang kosong",
+            "Model dengan dua hujung bulat dan rata",
+            "Blok dengan muka-muka persegi",
+            "Model dengan dua hujung bulat dan rata"
+          ],
+          [
+            "Blok dengan muka-muka persegi",
+            "Model dengan dua hujung bulat dan rata",
+            "Blok dengan muka-muka persegi",
+            "Model dengan dua hujung bulat dan rata",
+            "Blok dengan muka-muka persegi",
+            "Model dengan dua hujung bulat dan rata"
+          ]
+        ],
+        "actualPair": null,
+        "count": 21,
+        "core": 5,
+        "bonus": 5
+      },
+      {
+        "id": "pola-bentuk-2d",
+        "width": 320,
+        "media": false,
+        "filter": true,
+        "hasTrace": false,
+        "geometry": [
+          [
+            "Kad bulat",
+            "Kad tiga sisi",
+            "Ruang kosong",
+            "Kad tiga sisi",
+            "Kad bulat",
+            "Kad tiga sisi"
+          ],
+          [
+            "Kad bulat",
+            "Kad tiga sisi",
+            "Kad bulat",
+            "Kad tiga sisi",
+            "Kad bulat",
+            "Kad tiga sisi"
+          ]
+        ],
+        "actualPair": null,
+        "count": 21,
+        "core": 5,
+        "bonus": 5
+      },
+      {
+        "id": "pola-bentuk-2d",
+        "width": 320,
+        "media": true,
+        "filter": true,
+        "hasTrace": false,
+        "geometry": [
+          [
+            "Kad bulat",
+            "Kad tiga sisi",
+            "Ruang kosong",
+            "Kad tiga sisi",
+            "Kad bulat",
+            "Kad tiga sisi"
+          ],
+          [
+            "Kad bulat",
+            "Kad tiga sisi",
+            "Kad bulat",
+            "Kad tiga sisi",
+            "Kad bulat",
+            "Kad tiga sisi"
+          ]
+        ],
+        "actualPair": null,
+        "count": 21,
+        "core": 5,
+        "bonus": 5
+      },
+      {
+        "id": "pola-bentuk-2d",
+        "width": 390,
+        "media": false,
+        "filter": true,
+        "hasTrace": false,
+        "geometry": [
+          [
+            "Kad bulat",
+            "Kad tiga sisi",
+            "Ruang kosong",
+            "Kad tiga sisi",
+            "Kad bulat",
+            "Kad tiga sisi"
+          ],
+          [
+            "Kad bulat",
+            "Kad tiga sisi",
+            "Kad bulat",
+            "Kad tiga sisi",
+            "Kad bulat",
+            "Kad tiga sisi"
+          ]
+        ],
+        "actualPair": null,
+        "count": 21,
+        "core": 5,
+        "bonus": 5
+      },
+      {
+        "id": "pola-bentuk-2d",
+        "width": 390,
+        "media": true,
+        "filter": true,
+        "hasTrace": false,
+        "geometry": [
+          [
+            "Kad bulat",
+            "Kad tiga sisi",
+            "Ruang kosong",
+            "Kad tiga sisi",
+            "Kad bulat",
+            "Kad tiga sisi"
+          ],
+          [
+            "Kad bulat",
+            "Kad tiga sisi",
+            "Kad bulat",
+            "Kad tiga sisi",
+            "Kad bulat",
+            "Kad tiga sisi"
+          ]
+        ],
+        "actualPair": null,
+        "count": 21,
+        "core": 5,
+        "bonus": 5
+      },
+      {
+        "id": "pola-bentuk-2d",
+        "width": 768,
+        "media": false,
+        "filter": true,
+        "hasTrace": false,
+        "geometry": [
+          [
+            "Kad bulat",
+            "Kad tiga sisi",
+            "Ruang kosong",
+            "Kad tiga sisi",
+            "Kad bulat",
+            "Kad tiga sisi"
+          ],
+          [
+            "Kad bulat",
+            "Kad tiga sisi",
+            "Kad bulat",
+            "Kad tiga sisi",
+            "Kad bulat",
+            "Kad tiga sisi"
+          ]
+        ],
+        "actualPair": null,
+        "count": 21,
+        "core": 5,
+        "bonus": 5
+      },
+      {
+        "id": "pola-bentuk-2d",
+        "width": 768,
+        "media": true,
+        "filter": true,
+        "hasTrace": false,
+        "geometry": [
+          [
+            "Kad bulat",
+            "Kad tiga sisi",
+            "Ruang kosong",
+            "Kad tiga sisi",
+            "Kad bulat",
+            "Kad tiga sisi"
+          ],
+          [
+            "Kad bulat",
+            "Kad tiga sisi",
+            "Kad bulat",
+            "Kad tiga sisi",
+            "Kad bulat",
+            "Kad tiga sisi"
+          ]
+        ],
+        "actualPair": null,
+        "count": 21,
+        "core": 5,
+        "bonus": 5
+      },
+      {
+        "id": "pola-bentuk-2d",
+        "width": 1024,
+        "media": false,
+        "filter": true,
+        "hasTrace": false,
+        "geometry": [
+          [
+            "Kad bulat",
+            "Kad tiga sisi",
+            "Ruang kosong",
+            "Kad tiga sisi",
+            "Kad bulat",
+            "Kad tiga sisi"
+          ],
+          [
+            "Kad bulat",
+            "Kad tiga sisi",
+            "Kad bulat",
+            "Kad tiga sisi",
+            "Kad bulat",
+            "Kad tiga sisi"
+          ]
+        ],
+        "actualPair": null,
+        "count": 21,
+        "core": 5,
+        "bonus": 5
+      },
+      {
+        "id": "pola-bentuk-2d",
+        "width": 1024,
+        "media": true,
+        "filter": true,
+        "hasTrace": false,
+        "geometry": [
+          [
+            "Kad bulat",
+            "Kad tiga sisi",
+            "Ruang kosong",
+            "Kad tiga sisi",
+            "Kad bulat",
+            "Kad tiga sisi"
+          ],
+          [
+            "Kad bulat",
+            "Kad tiga sisi",
+            "Kad bulat",
+            "Kad tiga sisi",
+            "Kad bulat",
+            "Kad tiga sisi"
+          ]
+        ],
+        "actualPair": null,
+        "count": 21,
+        "core": 5,
+        "bonus": 5
+      },
+      {
+        "id": "selesaikan-bentuk",
+        "width": 320,
+        "media": false,
+        "filter": true,
+        "hasTrace": true,
+        "geometry": [],
+        "actualPair": null,
+        "count": 22,
+        "core": 5,
+        "bonus": 5
+      },
+      {
+        "id": "selesaikan-bentuk",
+        "width": 320,
+        "media": true,
+        "filter": true,
+        "hasTrace": true,
+        "geometry": [],
+        "actualPair": null,
+        "count": 22,
+        "core": 5,
+        "bonus": 5
+      },
+      {
+        "id": "selesaikan-bentuk",
+        "width": 390,
+        "media": false,
+        "filter": true,
+        "hasTrace": true,
+        "geometry": [],
+        "actualPair": null,
+        "count": 22,
+        "core": 5,
+        "bonus": 5
+      },
+      {
+        "id": "selesaikan-bentuk",
+        "width": 390,
+        "media": true,
+        "filter": true,
+        "hasTrace": true,
+        "geometry": [],
+        "actualPair": null,
+        "count": 22,
+        "core": 5,
+        "bonus": 5
+      },
+      {
+        "id": "selesaikan-bentuk",
+        "width": 768,
+        "media": false,
+        "filter": true,
+        "hasTrace": true,
+        "geometry": [],
+        "actualPair": null,
+        "count": 22,
+        "core": 5,
+        "bonus": 5
+      },
+      {
+        "id": "selesaikan-bentuk",
+        "width": 768,
+        "media": true,
+        "filter": true,
+        "hasTrace": true,
+        "geometry": [],
+        "actualPair": null,
+        "count": 22,
+        "core": 5,
+        "bonus": 5
+      },
+      {
+        "id": "selesaikan-bentuk",
+        "width": 1024,
+        "media": false,
+        "filter": true,
+        "hasTrace": true,
+        "geometry": [],
+        "actualPair": null,
+        "count": 22,
+        "core": 5,
+        "bonus": 5
+      },
+      {
+        "id": "selesaikan-bentuk",
+        "width": 1024,
+        "media": true,
+        "filter": true,
+        "hasTrace": true,
+        "geometry": [],
+        "actualPair": null,
+        "count": 22,
+        "core": 5,
+        "bonus": 5
+      }
+    ],
+    "asset": [
+      {
+        "id": "pola-bentuk-3d",
+        "width": 390,
+        "media": false,
+        "filter": false,
+        "hasTrace": false,
+        "geometry": [],
+        "actualPair": [
+          {
+            "url": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/01349b098cd73af67c63949a26d85e1e_bab7-pola-misi-pair.webp",
+            "width": 1254,
+            "crop": "none"
+          },
+          {
+            "url": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/01349b098cd73af67c63949a26d85e1e_bab7-pola-misi-pair.webp",
+            "width": 1254,
+            "crop": "matrix(1, 0, 0, 1, 0, -169)"
+          }
+        ],
+        "count": 21,
+        "core": 5,
+        "bonus": 5
+      },
+      {
+        "id": "pola-bentuk-2d",
+        "width": 390,
+        "media": false,
+        "filter": false,
+        "hasTrace": false,
+        "geometry": [],
+        "actualPair": [
+          {
+            "url": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/c67ef89c003b21e4b46752635a294750_bab7-pola2d-misi-pair.webp",
+            "width": 1254,
+            "crop": "none"
+          },
+          {
+            "url": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/c67ef89c003b21e4b46752635a294750_bab7-pola2d-misi-pair.webp",
+            "width": 1254,
+            "crop": "matrix(1, 0, 0, 1, 0, -169)"
+          }
+        ],
+        "count": 21,
+        "core": 5,
+        "bonus": 5
+      }
+    ],
+    "all": [
+      {
+        "id": "kenali-bentuk-3d",
+        "width": 390,
+        "media": false,
+        "filter": true,
+        "hasTrace": false,
+        "geometry": [],
+        "actualPair": null,
+        "count": 24,
+        "core": 5,
+        "bonus": 5
+      },
+      {
+        "id": "ciri-bentuk-3d",
+        "width": 390,
+        "media": false,
+        "filter": true,
+        "hasTrace": false,
+        "geometry": [],
+        "actualPair": null,
+        "count": 30,
+        "core": 5,
+        "bonus": 5
+      },
+      {
+        "id": "pola-bentuk-3d",
+        "width": 390,
+        "media": false,
+        "filter": true,
+        "hasTrace": false,
+        "geometry": [
+          [
+            "Blok dengan muka-muka persegi",
+            "Model dengan dua hujung bulat dan rata",
+            "Ruang kosong",
+            "Model dengan dua hujung bulat dan rata",
+            "Blok dengan muka-muka persegi",
+            "Model dengan dua hujung bulat dan rata"
+          ],
+          [
+            "Blok dengan muka-muka persegi",
+            "Model dengan dua hujung bulat dan rata",
+            "Blok dengan muka-muka persegi",
+            "Model dengan dua hujung bulat dan rata",
+            "Blok dengan muka-muka persegi",
+            "Model dengan dua hujung bulat dan rata"
+          ]
+        ],
+        "actualPair": null,
+        "count": 21,
+        "core": 5,
+        "bonus": 5
+      },
+      {
+        "id": "bina-bentuk-3d",
+        "width": 390,
+        "media": false,
+        "filter": true,
+        "hasTrace": false,
+        "geometry": [],
+        "actualPair": null,
+        "count": 22,
+        "core": 5,
+        "bonus": 5
+      },
+      {
+        "id": "kenali-bentuk-2d",
+        "width": 390,
+        "media": false,
+        "filter": true,
+        "hasTrace": false,
+        "geometry": [],
+        "actualPair": null,
+        "count": 24,
+        "core": 5,
+        "bonus": 5
+      },
+      {
+        "id": "ciri-bentuk-2d",
+        "width": 390,
+        "media": false,
+        "filter": true,
+        "hasTrace": false,
+        "geometry": [],
+        "actualPair": null,
+        "count": 23,
+        "core": 5,
+        "bonus": 5
+      },
+      {
+        "id": "pola-bentuk-2d",
+        "width": 390,
+        "media": false,
+        "filter": true,
+        "hasTrace": false,
+        "geometry": [
+          [
+            "Kad bulat",
+            "Kad tiga sisi",
+            "Ruang kosong",
+            "Kad tiga sisi",
+            "Kad bulat",
+            "Kad tiga sisi"
+          ],
+          [
+            "Kad bulat",
+            "Kad tiga sisi",
+            "Kad bulat",
+            "Kad tiga sisi",
+            "Kad bulat",
+            "Kad tiga sisi"
+          ]
+        ],
+        "actualPair": null,
+        "count": 21,
+        "core": 5,
+        "bonus": 5
+      },
+      {
+        "id": "corak-bentuk-2d",
+        "width": 390,
+        "media": false,
+        "filter": true,
+        "hasTrace": false,
+        "geometry": [],
+        "actualPair": null,
+        "count": 22,
+        "core": 5,
+        "bonus": 5
+      },
+      {
+        "id": "selesaikan-bentuk",
+        "width": 390,
+        "media": false,
+        "filter": true,
+        "hasTrace": true,
+        "geometry": [],
+        "actualPair": null,
+        "count": 22,
+        "core": 5,
+        "bonus": 5
+      }
+    ]
+  },
+  "screenshot_hashes": {
+    "pola-bentuk-2d-akhir-320-reduced.png": "cbe4cce072c5e40c032ea1a5d704d88b570320720ffa3ff45c1d2ae64bc9b90a",
+    "pola-bentuk-2d-akhir-390-art.png": "0c841f4bf9a27d21cf19b84e1dc2af306ef6e020962ac6150204dcaa86426745",
+    "pola-bentuk-2d-art-ending.png": "c838126837f8bc59b5942370e960615a38bf680cf45e016d712c401724eeacb8",
+    "pola-bentuk-2d-art-opening.png": "081b847ed8649184cb54d923fe2253c3999b9e545b19f075ca0f6880fff93287",
+    "pola-bentuk-2d-buka-320-reduced.png": "0331fb04e2b59d16291d11573a0124af3fde05fa42f1f2b051689458ec988a5b",
+    "pola-bentuk-3d-akhir-320-reduced.png": "e0e2705895277f53ab6c187879361af1f998b943b308c4b223e815ec454414f7",
+    "pola-bentuk-3d-akhir-390-art.png": "6c9fe72ba13a76793cdc1483f33a34033530724cb7742280d849bfbfec23b545",
+    "pola-bentuk-3d-art-ending.png": "5f46e8ece286847482a9897e3b05590ddbf09d709cc41ea2e912323171daf6cb",
+    "pola-bentuk-3d-art-opening.png": "efacea2bc33da457bf83cccd3148ca771db4f5b5439315e4146f4d223f22d68b",
+    "pola-bentuk-3d-buka-320-reduced.png": "87725de00eb4938bddea8bdeeca67769df19f3544a980feb6f6350236d4dba87",
+    "surih-betul-320-reduced.png": "d9d6e189ed03de6d24438461114687e8bb8a60d20c28493d828c75f99bd22c34",
+    "surih-salah-320-reduced.png": "e9a9d3419fd8d631f062024034ffbc6b3a575265618339e95b4a4f47f1460a9f"
+  }
+}

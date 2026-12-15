@@ -27,3 +27,12 @@ Rujukan: [Buku Teks Matematik Tahun 1 SK KSSR, Jilid 2](https://fliphtml5.com/bf
 - `creative-model-3d` dan `creative-pattern-2d`: murid pilih bentuk → sentuh slot kosong → papar bentuk. Sekurang-kurangnya `minPlaced` sebelum lengkap; had `maxPlaced`; tiada jawapan tunggal.
 - `accepted-pairs`: terima tepat pasangan dalam `completion.acceptedPairs`; semak songsangan jika `orderIndependent`. `sequence` memberi kad/baris sebenar dengan ruang kosong `null`.
 - Gerbang penerbitan: hubungkan Studio → rekod draf tersimpan → rajah/kad sebenar + audio yang dibenarkan → pratonton murid/5 pengukuhan + 5 bonus → terbit → uji Murid QA T1, semak tanda Selesai dan ganjaran pada peta. Belum terbit dan belum diuji dalam akaun murid.
+
+## Bukti paparan draf · 15 Disember 2026
+
+- Commit diuji: 8a4285c90a73199cf3d1c085622dd20bcf567078. **78/78 ujian kod lulus.** Pelayar Chromium 158 menggunakan pemapar Studio dalam binaan ujian tempatan (SDK dan audio dimatikan). Tiada log masuk Studio, rekod murid atau perubahan Production.
+- Sembilan misi lengkap pada 390 px; semua melalui Teroka, Cuba, Ingat, 5/5 Pengukuhan dan 5/5 Bonus. Untuk Pola Bentuk 3D, Pola Bentuk 2D dan Selesaikan, ulang pada 320/390/768/1024 px dengan dua tetapan pelayar sebenar: gerakan biasa dan prefers-reduced-motion: reduce. Padanan media disahkan menggunakan matchMedia, bukan CSS tambahan. Tiada limpahan dokumen/kad pada laluan diuji.
+- Kedua-dua Pola: imej asal berjaya dimuat dan kedua-dua panel diperiksa pada 390 px; enam tapak atau klip konsisten. Hanya ruang ketiga berubah dalam pola: kubus biru untuk 3D dan bulatan karang untuk 2D. Apabila imej diblok, rajah SVG sebenar mengekalkan slot 1–6, hanya slot ketiga bertukar kosong → terisi, dan sempadan SVG dalam slot diperiksa.
+- Selesaikan, Cuba 1: kertas kekal kosong pada paparan awal dan selepas jawapan salah (Bulatan). Bentuk segi empat sama hanya muncul selepas pilihan betul. Tiada perubahan kepada ilustrasi atau kandungan dalam semakan ini.
+- Audit manifest audio: 157 rakaman berkumpulan dan 1 klip individu sepadan, meliputi 651 daripada 1,058 slot skrip mengikut pemetaan Studio; 407 slot belum diliputi oleh manifest. Bukan pengesahan sebutan atau hash fail audio. Status keseluruhan kekal **Draf**; tiada penerimaan Product Owner baharu.
+- [Bukti ujian paparan](evidence/bab7-bentuk-render-2026-12-15.json): matriks sebenar, SHA binaan dan tangkapan paparan, tanpa identiti murid.
