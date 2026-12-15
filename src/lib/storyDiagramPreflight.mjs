@@ -99,7 +99,8 @@ export function decideStoryDiagramReview(source,{version,receipt,scope="visual"}
  const sections=source.packet.spec.renderCases??[];
  const requiredSizes=[320,390,768,1024];
  const rel=receipt?.screens;
- if(!/^[a-f0-9]{64}$/.test(version??"")||receipt?.version!==version||!receipt?.artifact||!receipt?.suiteHash||receipt.engine!=="browser"||!receipt?.cases||!Array.isArray(rel))
+ const digest=x=>/^[a-f0-9]{64}$/.test(x??"");
+ if(!/^[a-f0-9]{64}$/.test(version??"")||receipt?.version!==version||!useText(receipt?.artifact)||!digest(receipt?.suiteHash)||receipt.engine!=="browser"||!receipt?.cases||!Array.isArray(rel))
   errors.push("Bukti pelayar untuk versi ini belum lengkap.");
  else{
   for(const key of sections)if(!receipt.cases[key]?.pass)errors.push("Keadaan belum disahkan: "+key);

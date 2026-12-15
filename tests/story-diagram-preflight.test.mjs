@@ -1,10 +1,10 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
 import {preflightVersion,decideStoryDiagramReview,validateStoryDiagramPreflight} from "../src/lib/storyDiagramPreflight.mjs";
-import {readStudioPreflight} from "../scripts/check-story-diagram-preflight.mjs";
+import {readStudioPreflight,studioPreflightVersion} from "../scripts/check-story-diagram-preflight.mjs";
 
-const check=readStudioPreflight();const version=await preflightVersion(check.packet);
-const receipt={version,artifact:"fixture-test",suiteHash:"fixture-test",engine:"browser",screens:[320,390,768,1024].map(width=>({width,pass:true})),cases:Object.fromEntries(check.packet.spec.renderCases.map(id=>[id,{pass:true}])),motion:{normal:true,reduced:true},actualGeometry:true};
+const check=readStudioPreflight();const version=await studioPreflightVersion(check);
+const receipt={version,artifact:"fixture-test",suiteHash:"a".repeat(64),engine:"browser",screens:[320,390,768,1024].map(width=>({width,pass:true})),cases:Object.fromEntries(check.packet.spec.renderCases.map(id=>[id,{pass:true}])),motion:{normal:true,reduced:true},actualGeometry:true};
 test("rintis berasaskan kurikulum mempunyai 23 kad, jawapan berpunca daripada rajah dan skop PO sahaja",()=>{
  assert.deepEqual(check.errors,[]);
  assert.equal(check.ledger.length,23);
@@ -25,7 +25,8 @@ test("ujian sumber sahaja, saiz hilang, gerakan dikurangkan hilang, dan hash lap
 });
 test("hash berubah jika kapsyen, ambang timbang atau logik aset dipinda",async()=>{
  const p=structuredClone(check.packet);p.ledger.find(r=>r.id==="misi").copy.caption+=" Perubahan";
- assert.notEqual(await preflightVersion(p),version);
+ assert.notEqual(await preflightVersion(p),await preflightVersion(check.packet));
+ assert.notEqual(await preflightVersion({content:p,rendererSources:["svg-a"]}),await preflightVersion({content:p,rendererSources:["svg-b"]}));
 });
 test("soalan salah, aset penutup tidak berpasangan dan kiub terapung tersenarai sebagai regresi",()=>{
  assert.ok(check.packet.spec.renderCases.includes("balance-anchor"));

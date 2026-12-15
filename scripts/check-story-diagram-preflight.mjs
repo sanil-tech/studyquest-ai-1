@@ -3,7 +3,15 @@ import {readFileSync,writeFileSync} from "node:fs";
 import {buildStudioDraftSpec} from "../src/data/kssr/draftStudioAdapter.mjs";
 import {prepareMassPreview,prepareMassQuestions} from "../src/lib/sukatanMassPreview.mjs";
 import {validateStoryDiagramPreflight,decideStoryDiagramReview,preflightVersion} from "../src/lib/storyDiagramPreflight.mjs";
-const json=p=>JSON.parse(readFileSync(new URL("../"+p,import.meta.url),"utf8"));
+const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
+const json=p=>JSON.parse(read(p));
+const rendererFiles=[
+ "src/data/kssr/draftStudioAdapter.mjs","src/components/lesson/StudioDraftJourney.jsx",
+ "src/components/lesson/SukatanDiagram.jsx","src/components/lesson/SukatanStoryHero.jsx",
+ "src/components/lesson/Jisim3DProps.jsx","src/components/lesson/jisim3DAtlas.mjs",
+ "src/components/lesson/sukatanVisualCue.css","src/lib/sukatanMassPreview.mjs"
+];
+export const studioPreflightVersion=check=>check.packet?preflightVersion({content:check.packet,rendererSources:rendererFiles.map(read)}):null;
 export function readStudioPreflight({chapter=6,mission="ukur-jisim"}={}){
  const d=json("src/data/kssr/draf-studio-bab"+chapter+".json").find(m=>m.id===mission);
  if(!d?.preflight)throw Error("Spesifikasi preflight belum dikaitkan: "+mission);
@@ -15,7 +23,7 @@ export function readStudioPreflight({chapter=6,mission="ukur-jisim"}={}){
 if(process.argv[1]&&new URL("file://"+process.argv[1]).href===import.meta.url){
  const opts=process.argv.slice(2);
  const check=readStudioPreflight();
- const version=check.packet?await preflightVersion(check.packet):null;
+ const version=await studioPreflightVersion(check);
  const receiptPath=opts.find(x=>x.startsWith("--receipt="));
  const receipt=receiptPath?JSON.parse(readFileSync(receiptPath.slice(10),"utf8")):json("src/data/kssr/storyDiagramRenderEvidence.json")["ukur-jisim"];
  const purpose=opts.includes("--author")?"author":opts.includes("--full")?"full":"visual";

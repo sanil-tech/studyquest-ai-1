@@ -1,12 +1,21 @@
 import React,{useEffect,useState} from "react";
 import {preflightVersion,decideStoryDiagramReview} from "@/lib/storyDiagramPreflight.mjs";
 import receipts from "@/data/kssr/storyDiagramRenderEvidence.json";
+import studioDraftAdapter from "@/data/kssr/draftStudioAdapter.mjs?raw";
+import studioJourney from "@/components/lesson/StudioDraftJourney.jsx?raw";
+import sukatanDiagram from "@/components/lesson/SukatanDiagram.jsx?raw";
+import storyHero from "@/components/lesson/SukatanStoryHero.jsx?raw";
+import props3D from "@/components/lesson/Jisim3DProps.jsx?raw";
+import atlas from "@/components/lesson/jisim3DAtlas.mjs?raw";
+import diagramCue from "@/components/lesson/sukatanVisualCue.css?raw";
+import massCopy from "@/lib/sukatanMassPreview.mjs?raw";
+const rendererSources=[studioDraftAdapter,studioJourney,sukatanDiagram,storyHero,props3D,atlas,diagramCue,massCopy];
 
 export default function StoryDiagramPreflightPanel({check,mission}){
  const [sig,setSig]=useState(null);
  useEffect(()=>{
   let active=true;
-  if (check?.packet) preflightVersion(check.packet).then(version=>{if(active)setSig({packet:check.packet,version});}).catch(()=>{if(active)setSig(null);});
+  if (check?.packet) preflightVersion({content:check.packet,rendererSources}).then(version=>{if(active)setSig({packet:check.packet,version});}).catch(()=>{if(active)setSig(null);});
   return ()=>{active=false;};
  },[check?.packet]);
  if(!check?.enabled)return null;
