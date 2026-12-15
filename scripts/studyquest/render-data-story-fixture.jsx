@@ -1,0 +1,11 @@
+import React from "react";
+import {createRoot} from "react-dom/client";
+import Journey from "@/components/lesson/StudioDraftJourney";
+import data from "@/data/kssr/draf-studio-bab8.json";
+import clips from "@/data/kssr/dataLedaClips.json";
+import takes from "@/data/kssr/dataGroupedTakes.json";
+import {buildDataStudioSpec} from "@/data/kssr/dataStudioSpec.mjs";
+const draft=data.find(m=>m.id===new URLSearchParams(location.search).get("misi"));
+const spec=buildDataStudioSpec(draft,clips[draft.id],takes[draft.id]);
+const lesson={meta:{title:draft.title},blocks:[{block_type:"STORY_HOOK",content:{suku_journey:spec.story.sukuJourney}},{block_type:"KNOWLEDGE_CHECK",content:{questions:spec.questions}}]};
+createRoot(document.getElementById("lesson")).render(<main className="mx-auto max-w-2xl p-2"><Journey lesson={lesson}/></main>);
