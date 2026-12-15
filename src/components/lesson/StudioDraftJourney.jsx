@@ -158,7 +158,7 @@ export default function StudioDraftJourney({lesson,onExit,onPreviewComplete,live
  const latestTask=media.practice[media.practice.length-1];
  const ending=phase===5;
  const scene=sukatanDraftArt(media.kind,ending,live)??media.storyArt?.[ending?"ending":"opening"];
- const hero=media.diagrams==="sukatan-v1"?<SukatanStoryHero kind={media.kind} ending={ending} draftChoices={!live?closing.visualChoices:undefined} scene={scene}/>:
+ const hero=media.diagrams==="sukatan-v1"?<SukatanStoryHero kind={media.kind} ending={ending} draftChoices={!live?closing.visualChoices:undefined} scene={scene} captionOverride={media.massPreview?(ending?closing.caption:opening.caption):undefined}/>:
   scene?.url?<img src={scene.url} alt={scene.alt||""} className="mx-auto aspect-[2/1] w-full rounded-xl object-cover" data-story-panel/>:
   <small>{ending?"Ilustrasi akhir belum dipasang.":"Ilustrasi misi belum dipasang."}</small>;
  return <WangVoice.Provider value={{enabled:voice,mission:"studio-draft",clips:{}}}>
@@ -178,12 +178,12 @@ export default function StudioDraftJourney({lesson,onExit,onPreviewComplete,live
    <span className="block">{row.label}</span><span className="block text-base">{row.amount} {closingMeasures.unit}</span>
   </div>)}
  </div>}
- <p>{closing.text}</p>{media.massPreview&&<p className="font-bold">Kantung hijau lebih ringan. Ia seimbang dengan 3 kiub, manakala kantung merah seimbang dengan 5 kiub yang sama jisim.</p>}<MissionEndReward reward={live?settlement.core:previewMissionAward(media.kind)} preview={!live} onMap={live?onMap:undefined} hasClip={Boolean(media.clips?.closing)} voiceEnabled={voice} voiceStatus={narrated?"ended":"loading"} sound={false} onBonus={()=>setPage("bonus-intro")}/>
+ <p>{closing.text}</p>{media.massPreview&&<small className="block text-slate-600">Audio Leda cerita penutup belum lengkap.</small>}<MissionEndReward reward={live?settlement.core:previewMissionAward(media.kind)} preview={!live} onMap={live?onMap:undefined} hasClip={Boolean(media.clips?.closing)} voiceEnabled={voice} voiceStatus={narrated?"ended":"loading"} sound={false} onBonus={()=>setPage("bonus-intro")}/>
  <div className="flex flex-wrap justify-center gap-2">{action("Cuba Bonus",()=>setPage("bonus-intro"))}{live&&onMap?<button type="button" className={WANG_BUTTON} onClick={onMap}>Kembali ke Peta</button>:onExit&&<button type="button" className={WANG_BUTTON} onClick={onExit}>Kembali ke Studio</button>}</div></>:
  phase===0?<><div className="flex items-center gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-left" data-suku-greeting>
  <img src={portrait} width="56" height="56" alt="" className="size-12 shrink-0 rounded-full object-cover sm:size-14"/><div><p className="text-sm font-bold">Suku Penyu</p><p className="font-semibold">{opening.greeting}</p></div></div>
  <h3 className={title}>Misi: {opening.title}</h3>{hero}
- <p>{opening.text}</p><p className="font-semibold">{opening.task}</p>{action("Mulakan Pengembaraan",()=>go(1))}</>:
+ <p>{opening.text}</p><p className="font-semibold">{opening.task}</p>{media.massPreview&&<small className="block text-slate-600">Audio Leda cerita pembukaan belum lengkap.</small>}{action("Mulakan Pengembaraan",()=>go(1))}</>:
  phase===1?<><p className="text-sm font-bold">Teroka · {example+1} / {media.explore.length}</p><h3 className={title}>{media.explore[example].title}</h3>
  {ribbonStage?<RibbonTeachingDiagram spec={media.explore[example].visual} aligned={ribbonAligned}/>:diagram(media.explore[example].visual,{key:example+":"+replay,demoMoved,demoUnits,demoWeigh,demoWeight,showEmptyBaseline:fruitIllustration})}
  <p>{fruitIllustration&&fruitPlaced?"Betik di piring kiri. Mangga di piring kanan. Lihat piring mana yang turun.":media.explore[example].say}</p>

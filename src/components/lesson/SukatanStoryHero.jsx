@@ -179,12 +179,12 @@ function PropsScene({kind,ending}){
  return null;
 }
 
-export default function SukatanStoryHero({kind,ending=false,draftChoices,scene}){
+export default function SukatanStoryHero({kind,ending=false,draftChoices,scene,captionOverride}){
  const [failedUrl,setFailedUrl]=React.useState(null);
  const illustration=scene?.url ? scene : (kind==="kenali-panjang"?REBEN_STORY_ART:kind==="ukur-panjang"?JAMBATAN_STORY_ART:kind==="kenali-jisim"?BAKUL_STORY_ART:kind==="ukur-jisim"?KANTUNG_STORY_ART:null)?.[ending?"ending":"opening"];
  const copy=SUKATAN_STORY[kind];
  if(!copy)return null;
- const caption=ending?copy.ending:copy.opening;
+ const caption=captionOverride??(ending?copy.ending:copy.opening);
  const choices=kind==="selesaikan-sukatan"&&ending&&draftChoices?.length===3?draftChoices:null;
  return <figure className="mx-auto w-full max-w-2xl overflow-hidden rounded-2xl border border-amber-300 bg-[#fff8e7] shadow-sm" data-sukatan-story={kind} data-sukatan-story-phase={ending?"akhir":"mula"}>
   {illustration&&illustration.url!==failedUrl ?
