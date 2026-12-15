@@ -1,8 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
+import {createHash} from "node:crypto";
+import {preflightProfiles} from "../src/lib/storyDiagramProfiles.mjs";
 import {auditStoryDiagramAudio} from "../src/lib/storyDiagramAudioInventory.mjs";
-import {decideStoryDiagramReview} from "../src/lib/storyDiagramPreflight.mjs";
+import {decideStoryDiagramReview,preflightVersion} from "../src/lib/storyDiagramPreflight.mjs";
 import {readStudioPreflight,studioPreflightVersion} from "../scripts/check-story-diagram-preflight.mjs";
 const json=p=>JSON.parse(readFileSync(new URL("../"+p,import.meta.url),"utf8"));
 const data=p=>json("src/data/kssr/"+p+".json");
@@ -11,7 +13,10 @@ const receipts=data("storyDiagramRenderEvidence"), build=data("storyDiagramBuild
 const read=mission=>readStudioPreflight({chapter:6,mission});
 const categories=["verifiedSingletons","matchingHashPending","groupedSlots","unmatchedSlots","voiceHeldSlots","groupedRecordings"];
 const values=(x,keys=categories)=>keys.map(k=>x.audioInventory[k]);
-test("all 723 slots reconcile once, and all seven visual receipts still match",async ()=>{
+test("all 723 baseline slots reconcile, and seven historical visual receipts cannot be reused for the new renderer",async ()=>{
+ const historical=readFileSync(new URL("../docs/studyquest/evidence/bab6-studio-renderer-visual-baseline.jsx.txt",import.meta.url),"utf8");
+ assert.equal(createHash("sha256").update(historical).digest("hex"),"8201d9b0a074568f4f10a76ffac80b623a69d6ac91038a4c056c106e88dceb9f");
+ const baselineSources=preflightProfiles[6].renderer.map(p=>p==="src/components/lesson/StudioDraftJourney.jsx"?historical:readFileSync(new URL("../"+p,import.meta.url),"utf8"));
  const expected={
   "kenali-panjang":[0,91,0,3,0,0],"ukur-panjang":[13,96,0,0,0,0],
   "kenali-jisim":[0,102,0,1,0,0],"ukur-jisim":[96,0,0,12,0,0],
@@ -27,7 +32,10 @@ test("all 723 slots reconcile once, and all seven visual receipts still match",a
   assert.equal(result.audioInventory.groupVoiceFlags,mission==="kenali-cecair"?2:0,mission);
   const key=Object.hasOwn(receipts,"6/"+mission)?"6/"+mission:mission;
   const p={version:await studioPreflightVersion(check),receipt:receipts[key],buildEvidence:build[key]};
-  assert.equal(decideStoryDiagramReview(result,{...p,scope:"visual"}).canReview,true,mission);
+  const baseline=await preflightVersion({content:check.packet,rendererSources:baselineSources});
+  assert.equal(decideStoryDiagramReview(result,{...p,version:baseline,scope:"visual"}).canReview,true,mission);
+  assert.notEqual(p.version,baseline,mission);
+  assert.equal(decideStoryDiagramReview(result,{...p,scope:"visual"}).canReview,false,mission);
   assert.equal(decideStoryDiagramReview(result,{...p,scope:"full"}).canReview,false,mission);
   values(result).forEach((x,i)=>{total[i]+=x;});
  }
