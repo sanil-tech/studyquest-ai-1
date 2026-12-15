@@ -916,10 +916,10 @@
       },
       {
         "title": "Sentuh dan pasang",
-        "say": "Sentuh blok, kemudian sentuh tempatnya. Letak badan dahulu, kemudian bumbung.",
+        "say": "Untuk ikut pelan, sentuh blok badan dahulu, kemudian blok bumbung. Bentuk yang betul akan masuk ke tempatnya. Bila bina model sendiri, sentuh blok, kemudian sentuh tempat kosong.",
         "visual": {
           "kind": "diagram-brief",
-          "label": "Papan pasang sentuh blok dan slot; jangan gabungkan semasa demo sebelum langkah disebut"
+          "label": "Papan model berpandu meletakkan blok yang betul secara automatik. Binaan bebas menggunakan sentuhan blok, kemudian slot kosong."
         }
       },
       {

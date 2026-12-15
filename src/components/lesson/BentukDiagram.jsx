@@ -1,6 +1,7 @@
 import React,{useState} from "react";
 import ShapeMark from "./BentukShapeMark";
 import storyMedia from "@/data/kssr/bentukStoryMedia.json";
+import { bentukStoryPattern } from "@/data/kssr/bentukStoryPattern.mjs";
 const names={kubus:"Blok dengan muka-muka persegi",kuboid:"Blok memanjang",kon:"Model dengan tapak bulat dan hujung tirus",silinder:"Model dengan dua hujung bulat dan rata",sfera:"Model bulat seperti bola","piramid-persegi":"Model dengan tapak persegi dan puncak runcing",bulatan:"Kad bulat", "segi-tiga":"Kad tiga sisi","segi-empat-sama":"Kad empat sisi sama panjang","segi-empat-tepat":"Kad memanjang empat sisi",dadu:"Dadu",tin:"Tin",bola:"Bola","kotak-kasut":"Kotak kasut",kapur:"Kapur","topi-pesta":"Topi pesta",manik:"Manik","kotak-pensel":"Kotak pensel"};
 const base=x=>x?.split("@")[0];
 const descriptor=x=>!x?"Ruang kosong":names[base(x)]??"Kepingan atau blok";
@@ -13,7 +14,7 @@ const placement={
 const afterLabels=(parts,after)=>parts.map((token,index)=><ShapeMark key={index} token={token} label={descriptor(token)} tone={index}/>);
 function Sequence({spec,placed}){
  let k=0;const tokens=spec.tokens.map(x=>x??placed[k++]??null);
- return <div className="grid min-w-0 grid-cols-[repeat(auto-fit,minmax(min(46px,100%),1fr))] gap-2 rounded-xl border border-slate-200 bg-slate-50 p-2" aria-label="Barisan dari kiri ke kanan">{tokens.map((x,i)=><div className="flex min-w-0 flex-col items-center justify-end" key={i}>{spec.numbered&&<small className="font-semibold">{i+1}</small>}<ShapeMark label={descriptor(x)} token={x} tone={x?Object.keys(names).indexOf(base(x))%6:0} width={55}/></div>)}</div>;
+ return <div className="grid min-w-0 grid-cols-[repeat(auto-fit,minmax(min(46px,100%),1fr))] gap-2 rounded-xl border border-slate-200 bg-slate-50 p-2" aria-label="Barisan dari kiri ke kanan">{tokens.map((x,i)=><div className="flex min-w-0 flex-col items-center justify-end" key={i}>{spec.numbered&&<small className="font-semibold">{i+1}</small>}<ShapeMark label={descriptor(x)} token={x} tone={spec.tones?.[base(x)]??(x?Object.keys(names).indexOf(base(x))%6:0)} width={55}/></div>)}</div>;
 }
 function Trace({form,result,reveal}){
  return <div className={group} aria-label="Surihan dari model ke atas kertas"><ShapeMark token={form} label={descriptor(form)}/><span aria-hidden="true">→</span><div className="rounded border border-slate-300 bg-white p-3"><ShapeMark token={reveal?result:null} label={reveal?descriptor(result):"Kertas untuk surihan"}/></div></div>;
@@ -68,11 +69,9 @@ export function BentukStory({completed=false,flat=false,missionId}){
 }
 const stories={
  "ciri-bentuk-3d":[["kubus","kuboid","piramid-persegi","kon","silinder","sfera"],["kubus@muka-atas","kuboid","piramid-persegi","kon","silinder","sfera"],"Enam model di meja pameran","Enam model di meja; permukaan atas kubus disorot"],
- "pola-bentuk-3d":[["kubus","kon","kubus",null,"kubus",null],["kubus","kon","kubus","kon","kubus","kon"],"Laluan blok dengan dua ruang kosong","Laluan lengkap: kubus selang-seli dengan kon"],
  "bina-bentuk-3d":[["kuboid","piramid-persegi"],["kuboid","piramid-persegi"],"Blok badan dan bumbung belum dipasang","Bumbung piramid di atas badan kuboid"],
  "kenali-bentuk-2d":[[null,null,null,null],flatStory,"Empat ruang kosong pada papan tanda","Empat kad bentuk rata memenuhi papan tanda"],
  "ciri-bentuk-2d":[["segi-tiga","segi-empat-sama","segi-empat-tepat","bulatan"],["segi-tiga@bucu-atas","segi-empat-sama@sisi-atas","segi-empat-tepat","bulatan@lengkung"],"Kad untuk dijejak","Sisi lurus, bucu dan sisi melengkung ditandakan pada kad"],
- "pola-bentuk-2d":[["segi-tiga","bulatan","segi-tiga",null],["segi-tiga","bulatan","segi-tiga","bulatan"],"Deretan kad di pintu dengan satu ruang kosong","Deretan kad lengkap: segi tiga dan bulatan berulang"],
  "corak-bentuk-2d":[["segi-tiga","segi-empat-tepat","bulatan","bulatan","bulatan"],["segi-tiga","segi-empat-tepat","bulatan","bulatan","bulatan"],"Kepingan poster kapal belum ditampal","Poster kapal dengan layar segi tiga, badan segi empat tepat dan tiga tingkap bulat"],
  "selesaikan-bentuk":[["kon","silinder",null,"segi-tiga","segi-empat-sama"],["kon","silinder","bulatan","segi-tiga","segi-empat-sama"],"Model dan kad belum selesai diperiksa","Model, surihan bulat dan kad selesai diperiksa"]
 };
@@ -90,10 +89,11 @@ function BentukMissionStory({missionId,completed,flat}){
   <img src={item?.url??media.pairUrl} onError={()=>setFailed(true)} alt={alt??""} className={pair?"absolute left-0 top-0 w-full max-w-none":"absolute inset-0 size-full object-contain"} style={pair&&completed?{transform:"translateY(-50%)"}:undefined} data-story-panel/>
   </div></figure>;
  }
+ const pattern=bentukStoryPattern(missionId,completed);
  const tokens=known?.[completed?1:0]??(flat?flatStory:storyLabels);
  return <figure aria-label={alt??"Pondok Bentuk"} className="m-0 overflow-hidden rounded-xl border border-emerald-200 bg-teal-50">
  <svg viewBox="0 0 440 112" aria-hidden="true" className="w-full bg-teal-100"><path d="M0 101Q92 73 184 99t256-4v17H0z" fill="#90d6a1"/><path d="M0 87Q132 61 219 87t221-8v33H0z" fill="#b1e0b8"/><path d="M108 57l111-44 111 44z" fill="#c27648" stroke="#603b41" strokeWidth="3"/><path d="M124 57h190v47H124z" fill="#e5c186" stroke="#603b41" strokeWidth="3"/><path d="M166 64h104v39H166z" fill="#fdf4d9" stroke="#8f6150" strokeWidth="3"/><circle cx="385" cy="26" r="14" fill="#ffe087"/></svg>
- {completed&&missionId==="bina-bentuk-3d"?<Composite spec={{name:"pondok",parts:["kuboid@badan","piramid-persegi@bumbung"]}} placed={[]}/>:completed&&missionId==="corak-bentuk-2d"?<Composite spec={{name:"poster-kapal",parts:["segi-tiga@layar","segi-empat-tepat@badan","bulatan@tingkap-kiri","bulatan@tingkap-tengah","bulatan@tingkap-kanan"]}} placed={[]}/>:<div className="flex min-w-0 flex-wrap justify-center gap-1 bg-amber-50 px-2 py-1">{tokens.map((t,i)=><ShapeMark key={i} token={t} tone={i} width={44}/>)}</div>}
+ {pattern?<Sequence spec={pattern} placed={[]}/>:completed&&missionId==="bina-bentuk-3d"?<Composite spec={{name:"pondok",parts:["kuboid@badan","piramid-persegi@bumbung"]}} placed={[]}/>:completed&&missionId==="corak-bentuk-2d"?<Composite spec={{name:"poster-kapal",parts:["segi-tiga@layar","segi-empat-tepat@badan","bulatan@tingkap-kiri","bulatan@tingkap-tengah","bulatan@tingkap-kanan"]}} placed={[]}/>:<div className="flex min-w-0 flex-wrap justify-center gap-1 bg-amber-50 px-2 py-1">{tokens.map((t,i)=><ShapeMark key={i} token={t} tone={i} width={44}/>)}</div>}
  {!completed&&missionId==="kenali-bentuk-2d"&&<div className="flex flex-wrap justify-center bg-emerald-50 p-1" aria-label="Empat kepingan kad belum disusun">{flatStory.map((t,i)=><ShapeMark key={t} token={t} tone={i} width={40}/>)}</div>}
  </figure>;
 }
