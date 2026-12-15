@@ -63,7 +63,7 @@ function units(n,unit,_max=8,size=1,x=0,y=0){
  });
 }
 const showARealLength=spec=>spec.mode!=="distance"&&spec.mode!=="align"&&!spec.offsets?.some(Boolean);
-function Bars({spec,phase=-1,task,onPick,options=[],done=false,spokenChoice,cueInProgress,demoMoved,demoUnits,hideFocus,measureCounts}){
+function Bars({spec,phase=-1,task,onPick,options=[],done=false,spokenChoice,cueInProgress,demoMoved,demoUnits,hideFocus,measureCounts,hideRecordedCount=false}){
  const def=React.useId().replaceAll(":","");
  const rows=spec.rows||[];
  const unitScale=r=>spec.mode==="body-compare"?r.unitSize/20:spec.mode==="different-units"?r.unitSize/16:1;
@@ -131,7 +131,7 @@ function Bars({spec,phase=-1,task,onPick,options=[],done=false,spokenChoice,cueI
        {ownHit&&<rect className="sq-sukatan-hit-area" x={left-(tapChoice===visualChoice?0:28)} y="1" width={tapChoice===visualChoice?Math.max(56,total):56} height="60" rx="9"/>}
     </g>}
    </svg>
-   {showUnits&&show>0&&(spec.mode==="record"||spec.mode==="match"||spec.mode==="add")&&<span className={labelClass}>{show} {spec.unit}</span>}
+   {!hideRecordedCount&&showUnits&&show>0&&(spec.mode==="record"||spec.mode==="match"||spec.mode==="add")&&<span className={labelClass}>{show} {spec.unit}</span>}
   </div>;
  })}</div>;
 }
