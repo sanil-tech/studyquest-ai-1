@@ -13,6 +13,19 @@ const propsByLabel = {
   "beg b": ["bag", "plum"],
   "beg besar": ["bag", "plum", 1],
   "beg kecil": ["bag", "plum", .70],
+  "kantung merah": ["pouch", "coral"],
+  "kantung hijau": ["pouch", "leaf"],
+  "kantung a": ["pouch", "coral"],
+  "kantung b": ["pouch", "leaf"],
+  kantung: ["pouch", "coral"],
+  "paket a": ["box", "kraft"],
+  "paket b": ["box", "kraft"],
+  "paket c": ["box", "kraft"],
+  "buku a": ["book", "coral"],
+  "buku b": ["book", "ocean"],
+  "buku c": ["book", "leaf"],
+  epal: ["apple", "coral"],
+  oren: ["orange", "mango"],
   betik: ["papaya", "papaya"],
   mangga: ["mango", "mango"],
   jambu: ["guava", "guava"],
@@ -96,6 +109,23 @@ function Fruit({kind, tone, paint}) {
   </g>;
 }
 
+function Pouch({tone,paint}) {
+  const [light,,dark,seam]=tone;
+  return <g stroke={seam} strokeWidth="1.1" strokeLinejoin="round">
+    <path d="M-9-17-13-24Q0-30 12-24L8-17C10-12 20-4 20 3Q20 12 2 12-18 13-20 5-22-2-10-16Z" fill={paint}/>
+    <path d="M4-16Q20-2 17 7 15 11 7 11 12 6 11 1Z" fill={dark} stroke="none" opacity=".7"/>
+    <path d="M-12 5Q-15 0-8-8M-8-21Q-4-23 3-23" fill="none" stroke={light} strokeWidth="1.3" strokeLinecap="round"/>
+    <path d="M-9-17Q0-14 9-17M0-16Q-2-9-8-10M1-16Q6-14 7-9" fill="none" stroke="#FFE0A9" strokeWidth="2.2" strokeLinecap="round"/>
+  </g>;
+}
+function RoundFruit({kind,tone,paint}) {
+  return <g strokeLinejoin="round">
+    <path d={kind==="apple"?"M0-23C-16-30-23-17-20-5-17 9-10 12-3 10 8 15 17 8 20-4 22-16 14-29 0-23Z":"M0-24C-11-24-20-16-20-6S-12 12 0 12 20 3 20-6 12-24 0-24Z"} fill={paint} stroke={tone[3]} strokeWidth="1"/>
+    <path d="M0-23q0-6 4-8" fill="none" stroke="#6E5937" strokeWidth="2"/>
+    <path d="M4-27q4-5 13-3-3 7-13 3" fill="#518D5F" stroke="#376343"/>
+    <path d="M-12-11q2-6 6-7" fill="none" stroke={tone[0]} strokeWidth="2.3" strokeLinecap="round" opacity=".85"/>
+  </g>;
+}
 function Book({tone, paint}) {
   return <g strokeLinejoin="round" strokeWidth="1">
     <path d="M-21-14H9l13-8H-8Z" fill={paint} stroke={tone[3]}/>
@@ -153,6 +183,8 @@ export function Jisim3DProp({x=0,y=0,label,showContents=false}) {
   if(kind==="box")shape=<Box {...{tone,paint}} open={canOpen} contents={containsBooks}/>;
   else if(kind==="bag")shape=<Bag {...{tone,paint}}/>;
   else if(fruitGeometry[kind])shape=<Fruit {...{kind,tone,paint}}/>;
+  else if(kind==="pouch")shape=<Pouch {...{tone,paint}}/>;
+  else if(kind==="apple"||kind==="orange")shape=<RoundFruit {...{kind,tone,paint}}/>;
   else if(kind==="book")shape=<Book {...{tone,paint}}/>;
   else if(kind==="doll")shape=<Doll {...{tone,paint}}/>;
   else if(kind==="stone")shape=<g stroke={tone[3]} strokeLinejoin="round">
