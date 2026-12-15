@@ -63,7 +63,7 @@ export default function StudioDraftJourney({lesson,onExit,onPreviewComplete,live
  const repeatedMeasure=phase===2&&!taskDone&&task.interaction==="measure-build-compare"&&step<task.visual.rows.length;
  const taskPlan=phase===2&&!taskDone&&(!taskWrong||repeatedMeasure)?spokenChoicePlan(media.clips,"cuba-"+taskIndex+"-"+step,stepSpec.options,"cuba-"+taskIndex+"-"+step):null;
  const quizPlan=(phase===4||page==="bonus")&&answer===null?spokenChoicePlan(media.clips,"soalan-"+qIndex,q.options):null;
- const taskTake=!live&&phase===2&&!taskDone&&!taskWrong?media.choiceTakes?.["cuba-"+taskIndex+"-"+step]:null;
+ const taskTake=!live&&phase===2&&!taskDone&&(!taskWrong||emptyJugRetry)?media.choiceTakes?.["cuba-"+taskIndex+"-"+step]:null;
  const quizTake=!live&&(phase===4||page==="bonus")&&answer===null?media.choiceTakes?.["soalan-"+qIndex]:null;
  const noAudio=Object.keys(media.clips||{}).length===0;
  const goodCue=narrated?"ready":undefined;
@@ -178,7 +178,7 @@ export default function StudioDraftJourney({lesson,onExit,onPreviewComplete,live
  {example<media.explore.length-1?action("Lihat contoh seterusnya",()=>setExample(i=>i+1)):action("Pergi ke Cuba",()=>go(2))}</div></>:
  phase===2?<><h3 className={title}>Cuba · {taskIndex+1} / {media.practice.length}</h3>
  <p className="font-bold">{taskDone?task.feedback:stepSpec.say}</p>{diagram(task.visual,{phase:step,task,done:taskDone,onPick:taskDone?undefined:doTask,options:taskDone?[]:stepSpec.options,measureCounts})}
- {!taskDone&&(taskPlan||taskTake?<SpokenChoiceButtons key={"task-"+taskIndex+"-"+step} plan={taskPlan} continuousTake={taskTake} choices={stepSpec.options} label="Pilihan tindakan" active={!taskWrong} locked={false} selected={null} onChoose={i=>doTask(stepSpec.options[i])} onRestart={repeatedMeasure?()=>setTaskWrong(false):undefined} retainAudioOnAction={repeatedMeasure} rate={.88} onCue={visualStatus}/>:
+ {!taskDone&&(taskPlan||taskTake?<SpokenChoiceButtons key={"task-"+taskIndex+"-"+step+(emptyJugRetry?":"+replay:"")} plan={taskPlan} continuousTake={taskTake} choices={stepSpec.options} label="Pilihan tindakan" active={!taskWrong||emptyJugRetry} locked={false} selected={null} onChoose={i=>doTask(stepSpec.options[i])} onRestart={repeatedMeasure?()=>setTaskWrong(false):undefined} retainAudioOnAction={repeatedMeasure} rate={.88} onCue={visualStatus}/>:
  <div role="group" aria-label="Pilihan tindakan" className="grid gap-2 sm:grid-cols-2" data-suku-actions={goodCue}>
  {stepSpec.options.map(o=><button type="button" key={o} className={WANG_BUTTON+" leading-snug"} onClick={()=>doTask(o)}><span aria-hidden="true">{sukatanIcon(o)}</span>{o}</button>)}</div>)}
  {taskWrong&&<p role="status">Cuba lagi. {taskRetryText}</p>}
