@@ -86,8 +86,8 @@ function readClock(v,spoken){
  if(!bab5ClockGeometry(v))return null;
  return "pukul "+(spoken?WORDS[v.hour]:v.hour)+suffix[v.minute];
 }
-function stripSeries(items){
- if(!Array.isArray(items)||!items.length||items.filter(x=>x==="?").length>1)return null;
+function stripSeries(items,maxBlank=1){
+ if(!Array.isArray(items)||!items.length||items.filter(x=>x==="?").length>maxBlank)return null;
  const seq=[DAYS,MONTHS].find(s=>items.every(x=>x==="?"||s.includes(x)));
  if(!seq||items.length>seq.length)return null;
  const ai=items.findIndex(x=>x!=="?");if(ai<0)return null;
@@ -101,7 +101,7 @@ function timetable(items){
 function inspect(x,row){
  if(!x)return null;
  if(x.kind==="strip"){
-  if(!stripSeries(x.items)||(!Array.isArray(x.labels)||x.labels.length&&!([x.items.length].includes(x.labels.length)))||x.labels.some((s,i)=>/^\d+$/.test(s)&&MONTHS.includes(x.items[i])&&MONTHS.indexOf(x.items[i])+1!==Number(s)))return "Jalur hari/bulan tidak sepadan.";
+  if(!stripSeries(x.items,row?.phase==="Ingat"?2:1)||(!Array.isArray(x.labels)||x.labels.length&&!([x.items.length].includes(x.labels.length)))||x.labels.some((s,i)=>/^\d+$/.test(s)&&MONTHS.includes(x.items[i])&&MONTHS.indexOf(x.items[i])+1!==Number(s)))return "Jalur hari/bulan tidak sepadan.";
   return null;
  }
  if(x.kind==="timetable")return timetable(x.items)?null:"Jadual atau kunci baris tidak sah.";
@@ -129,7 +129,7 @@ function derive(rule,visual,row){
   if(i<4)return v?.tiles?.length===1&&v.tiles[0]===i?PERIODS[i]:null;
   if(i===4)return v?.tiles?.join(",")==="4,5"?"Gambar "+"AB"[[4,5].indexOf(5)]:null;
   if(v)return null;
-  return [PERIODS[0]+" dan "+PERIODS[1],PERIODS[1],"Bangun tidur",PERIODS[3],PERIODS.map((w,n)=>n?w.toLowerCase():w).join(", ")][i-5];
+  return [PERIODS[0]+" dan "+PERIODS[1].toLowerCase(),PERIODS[1],"Bangun tidur",PERIODS[3],PERIODS.map((w,n)=>n?w.toLowerCase():w).join(", ")][i-5];
  }
  if(j===1){
   if(v?.kind!=="jam-clock")return null;
