@@ -1683,6 +1683,395 @@
   },
   {
     "id": "ukur-jisim",
+    "preflight": {
+      "id": "ukur-jisim",
+      "scope": "po-preview-successor",
+      "curriculum": {
+        "status": "verified",
+        "reference": "https://anyflip.com/jxgvj/alxq/basic/51-96",
+        "pages": [
+          52,
+          53
+        ],
+        "sp": [
+          "6.1.2",
+          "6.1.3"
+        ]
+      },
+      "skill": "Timbang dengan kiub sama jisim, kira bila seimbang, dan banding bilangan.",
+      "why": "Kedua-dua piring sama tinggi apabila sama berat. Dengan kiub sama jisim, bilangan boleh dikira dan dibandingkan secara adil.",
+      "misconception": "Objek sama saiz tidak semestinya sama jisim; kedudukan piring ialah bukti.",
+      "setting": "Tikar di tepi denai berhampiran sungai; Aina, Adam, Suku.",
+      "motive": "Pilih satu kantung yang lebih ringan supaya mudah disambung perjalanan.",
+      "pupilAction": "Letak kantung merah di kiri dan tambah kiub sama jisim di kanan satu demi satu.",
+      "success": "5 kiub seimbang dengan merah, 3 kiub seimbang dengan hijau; hijau dipilih/diletakkan di dulang.",
+      "camera": "Sudut depan konsisten untuk gambar; rajah ortografik tidak menentukan jisim melalui saiz atau perspektif.",
+      "rendererVersion": "sukatan-piring-bounds-v2",
+      "props": {
+        "red": "Kantung merah",
+        "green": "Kantung hijau",
+        "bag-blue": "Beg biru",
+        "red-a": "Kantung A",
+        "green-b": "Kantung B",
+        "bag-a": "Beg A",
+        "bag-b": "Beg B",
+        "pack-a": "Paket A",
+        "pack-b": "Paket B",
+        "pack-c": "Paket C",
+        "book-a": "Buku A",
+        "book-b": "Buku B",
+        "book-c": "Buku C",
+        "apple": "Epal",
+        "pear": "Pir",
+        "orange": "Oren",
+        "cube": "Kiub",
+        "metal-cube": "Kiub",
+        "wood-cube": "Kiub",
+        "pouch": "Kantung",
+        "pan-left": null,
+        "pan-right": null
+      },
+      "cards": {
+        "sapaan": {
+          "initial": "Suku menyapa di denai",
+          "during": "Murid mendengar sapaan",
+          "end": "Misi dibuka",
+          "reveal": "Jangan dedahkan kantung pilihan",
+          "wrong": "Tiada skor",
+          "reset": "Buka semula Misi",
+          "objects": [],
+          "action": null
+        },
+        "misi": {
+          "initial": "Dua kantung di atas tikar; dulang kosong",
+          "during": "Adam bertanya yang mana ringan",
+          "end": "Tugas timbang dengan kiub sama jisim",
+          "reveal": "Pilihan kantung tidak disebut",
+          "wrong": "Tiada pilihan yang disemak",
+          "reset": "Mulakan semula misi",
+          "objects": [],
+          "action": null
+        },
+        "teroka-0": {
+          "initial": "Dua piring kosong mendatar",
+          "during": "Letak kantung merah pada piring kiri",
+          "end": "Kiri turun; kanan kosong",
+          "reveal": "Tiada jumlah kiub sebelum menimbang",
+          "wrong": "Butang seterusnya belum muncul sebelum kantung diletakkan",
+          "reset": "Kembali ke Misi / masuk semula",
+          "objects": [
+            "red"
+          ],
+          "action": "Letak kantung merah pada piring kiri"
+        },
+        "teroka-1": {
+          "initial": "Kantung kiri, 0 kiub di kanan",
+          "during": "Tambah berperingkat 1, 2, 3, 4; kiri masih rendah",
+          "end": "5 kiub di piring kanan; sama tinggi",
+          "reveal": "Jangan tunjuk hasil sebelum 5 kiub",
+          "wrong": "Tidak boleh terus ke contoh 3 sebelum seimbang",
+          "reset": "Ulang timbangan kembali kepada 0 kiub",
+          "objects": [
+            "red"
+          ],
+          "action": "Tambah berperingkat 1, 2, 3, 4; kiri masih rendah"
+        },
+        "teroka-2": {
+          "initial": "Dua rekod menggunakan kiub sama jisim",
+          "during": "Banding 5 dengan 3; neraca membezakan dua kiub sama saiz tetapi berlainan bahan",
+          "end": "Kantung hijau lebih ringan",
+          "reveal": "Hasil didedahkan di kad perbandingan selepas timbangan",
+          "wrong": "Bukan berdasarkan rupa kantung",
+          "reset": "Lihat semula contoh perbandingan",
+          "objects": [
+            "red",
+            "green"
+          ],
+          "action": "Banding 5 dengan 3; neraca membezakan dua kiub sama saiz tetapi berlainan bahan"
+        },
+        "teroka-3": {
+          "initial": "Tiga buku dan guli",
+          "during": "Kira 4, 2, 6 guli",
+          "end": "Buku C paling berat",
+          "reveal": "Hasil dalam kad demo, bukan soalan",
+          "wrong": "Jangan jadikan saiz buku sebagai petunjuk",
+          "reset": "Buka semula kad",
+          "objects": [
+            "book-a",
+            "book-b",
+            "book-c"
+          ],
+          "action": "Kira 4, 2, 6 guli"
+        },
+        "cuba-0": {
+          "initial": "Kantung kiri, 0 kiub kanan",
+          "during": "Tambah satu-satu di piring kanan",
+          "end": "Pilih Sudah seimbang hanya selepas 5",
+          "reveal": "Tiada langkah seimbang sebelum 5",
+          "wrong": "Pilihan awal salah; hint tambah pada piring lebih ringan; kiraan kekal",
+          "reset": "Kembali ke Cuba melalui permulaan sesi",
+          "objects": [
+            "red"
+          ],
+          "action": null
+        },
+        "cuba-1": {
+          "initial": "Dua paket; rekod kosong",
+          "during": "Timbang A, kemudian B; hanya rekod yang siap muncul",
+          "end": "4 lawan 2 kiub; pilih Paket B",
+          "reveal": "Jangan dedahkan pilihan sebelum ditimbang",
+          "wrong": "Pilih A → hint banding bilangan; rekod kekal",
+          "reset": "Kembali melalui permulaan sesi",
+          "objects": [
+            "pack-a",
+            "pack-b"
+          ],
+          "action": null
+        },
+        "ingat-0": {
+          "initial": "Paparkan neraca; jawapan teks ditutup",
+          "during": "Sentuh kad",
+          "end": "Berhenti apabila piring sama tinggi",
+          "reveal": "Teks selepas sentuh",
+          "wrong": "Tiada penalti",
+          "reset": "Muat semula untuk mula semula",
+          "objects": [
+            "red"
+          ],
+          "action": null
+        },
+        "ingat-1": {
+          "initial": "Rekod dua kantung; jawapan ditutup",
+          "during": "Sentuh kad",
+          "end": "Kiub yang sama jisim",
+          "reveal": "Teks selepas sentuh",
+          "wrong": "Tiada penalti",
+          "reset": "Muat semula untuk mula semula",
+          "objects": [
+            "red",
+            "green"
+          ],
+          "action": null
+        },
+        "ingat-2": {
+          "initial": "Banding 3 dan 5 kiub",
+          "during": "Sentuh kad",
+          "end": "3 kiub lebih ringan jika unit sama jisim",
+          "reveal": "Teks selepas sentuh",
+          "wrong": "Tiada penalti",
+          "reset": "Muat semula untuk mula semula",
+          "objects": [
+            "red",
+            "green"
+          ],
+          "action": null
+        },
+        "ingat-3": {
+          "initial": "Rekod dua kantung; jawapan ditutup",
+          "during": "Sentuh kad",
+          "end": "Unit sama membolehkan perbandingan adil",
+          "reveal": "Teks selepas sentuh",
+          "wrong": "Tiada penalti",
+          "reset": "Muat semula untuk mula semula",
+          "objects": [
+            "red",
+            "green"
+          ],
+          "action": null
+        },
+        "teras-1": {
+          "initial": "Beg biru seimbang dengan kiub dalam piring kanan",
+          "during": "Kira objek sebenar",
+          "end": "4 kiub",
+          "reveal": "Tiada angka jawapan automatik",
+          "wrong": "Pilihan salah → hint, cuba lagi",
+          "reset": "Ulang soalan",
+          "objects": [
+            "bag-blue"
+          ],
+          "action": null,
+          "rule": {
+            "kind": "placed-count"
+          }
+        },
+        "teras-2": {
+          "initial": "Dua rekod timbangan",
+          "during": "Banding bilangan",
+          "end": "Kantung B",
+          "reveal": "Maklum balas selepas pilihan",
+          "wrong": "Berlawanan → hint bilangan",
+          "reset": "Ulang soalan",
+          "objects": [
+            "red-a",
+            "green-b"
+          ],
+          "action": null,
+          "rule": {
+            "kind": "least"
+          }
+        },
+        "teras-3": {
+          "initial": "Gambar A–C: 4, 5, 6 kiub; kedua-dua objek bukan buah",
+          "during": "Pilih neraca mendatar",
+          "end": "Gambar B",
+          "reveal": "Tiada panduan garis sehingga jawab",
+          "wrong": "Gambar A/C → hint periksa aras piring",
+          "reset": "Ulang soalan",
+          "objects": [
+            "red",
+            "cube"
+          ],
+          "action": null,
+          "rule": {
+            "kind": "level-pan"
+          }
+        },
+        "teras-4": {
+          "initial": "Dua set kiub sama saiz, set botol berlainan paras",
+          "during": "Banding sama tinggi berbanding condong",
+          "end": "Kiub sama jisim",
+          "reveal": "Sebab selepas jawapan",
+          "wrong": "Pilihan salah → hint semak unit",
+          "reset": "Ulang soalan",
+          "objects": [],
+          "action": null,
+          "rule": {
+            "kind": "equal-mass-equipment"
+          }
+        },
+        "teras-5": {
+          "initial": "Beg A/B masing-masing 4 kiub",
+          "during": "Banding jumlah dan unit",
+          "end": "Sama berat",
+          "reveal": "Sebab selepas jawapan",
+          "wrong": "Pilihan salah → hint kira semula",
+          "reset": "Ulang soalan",
+          "objects": [
+            "bag-a",
+            "bag-b"
+          ],
+          "action": null,
+          "rule": {
+            "kind": "equal-record"
+          }
+        },
+        "bonus-1": {
+          "initial": "Rekod epal, pir dan oren",
+          "during": "Pilih bilangan unit terbesar",
+          "end": "Oren",
+          "reveal": "Sebab selepas jawapan",
+          "wrong": "Pilihan salah → hint bilangan",
+          "reset": "Ulang soalan",
+          "objects": [
+            "apple",
+            "pear",
+            "orange"
+          ],
+          "action": null,
+          "rule": {
+            "kind": "greatest"
+          }
+        },
+        "bonus-2": {
+          "initial": "Kiub sama saiz daripada dua bahan berlainan",
+          "during": "Tentukan sama ada bilangan boleh dibanding terus",
+          "end": "Belum, timbang dengan kiub sama jisim",
+          "reveal": "Sebab selepas jawapan",
+          "wrong": "Pilihan salah → hint unit",
+          "reset": "Ulang soalan",
+          "objects": [
+            "metal-cube",
+            "wood-cube"
+          ],
+          "action": null,
+          "rule": {
+            "kind": "different-units"
+          }
+        },
+        "bonus-3": {
+          "initial": "Kantung kiri lebih rendah daripada 2 kiub",
+          "during": "Tentukan tindakan seterusnya",
+          "end": "Tambah satu kiub",
+          "reveal": "Sebab selepas jawapan",
+          "wrong": "Pilihan salah → hint tambah di piring lebih ringan",
+          "reset": "Ulang soalan",
+          "objects": [
+            "pouch"
+          ],
+          "action": null,
+          "rule": {
+            "kind": "add-until-equal"
+          }
+        },
+        "bonus-4": {
+          "initial": "Paket A 7 kiub, B 4 kiub",
+          "during": "Cari beza unit yang sama",
+          "end": "3 kiub",
+          "reveal": "Sebab selepas jawapan",
+          "wrong": "Pilihan salah → hint perbezaan",
+          "reset": "Ulang soalan",
+          "objects": [
+            "pack-a",
+            "pack-b"
+          ],
+          "action": null,
+          "rule": {
+            "kind": "delta"
+          }
+        },
+        "bonus-5": {
+          "initial": "Tiga rekod A–C, 5–7 kiub",
+          "during": "Cari rekod 6 kiub",
+          "end": "B, 6 kiub",
+          "reveal": "Sebab selepas jawapan",
+          "wrong": "Pilihan salah → hint rekod seimbang 6",
+          "reset": "Ulang soalan",
+          "objects": [
+            "pack-a",
+            "pack-b",
+            "pack-c"
+          ],
+          "action": null,
+          "rule": {
+            "kind": "exact",
+            "amount": 6
+          }
+        },
+        "misi-berjaya": {
+          "initial": "Kantung hijau dipilih selepas timbangan",
+          "during": "Adam memasukkan kantung hijau ke dulang",
+          "end": "Kantung hijau dibawa selepas perbandingan 3 lawan 5",
+          "reveal": "Penutup hanya selepas Pengukuhan",
+          "wrong": "Tiada skrin tamat sebelum semua betul",
+          "reset": "Cuba Bonus atau kembali",
+          "objects": [],
+          "action": null
+        }
+      },
+      "art": {
+        "opening": {
+          "assetId": "kantung-denai-mula",
+          "url": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/547faedccfe74eaa577f30d649254db2_generated_01c43e93.jpg",
+          "state": "Dua kantung di atas tikar, dulang kosong.",
+          "reference": "existing-approved-kantung-story-pair"
+        },
+        "ending": {
+          "assetId": "kantung-denai-akhir",
+          "url": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/230c8bc82060442f191ab2c645c5c21c_generated_8cefb41c.jpg",
+          "state": "Hijau di dalam dulang, merah masih di tikar.",
+          "reference": "kantung-denai-mula"
+        }
+      },
+      "renderCases": [
+        "story-pair",
+        "balance-anchor",
+        "retry-and-reset",
+        "compare-record",
+        "no-early-reveal",
+        "quiz-and-bonus",
+        "asset-fallback"
+      ]
+    },
     "title": "Timbang dan Banding Jisim Objek",
     "sp": [
       "6.1.2",
