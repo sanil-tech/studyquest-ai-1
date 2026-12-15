@@ -53,3 +53,11 @@ test("prop hiasan tidak mengambil alih klik, label, atau posisi pan; gradien uni
  assert.equal(new Set(ids).size,2);
  assert.doesNotMatch(stacked,/<(?:text|title|image)\b|href=|Betik|Mangga|lebih berat|lebih ringan|sama berat/);
 });
+
+test("atlas buah digunakan pada label BM tanpa mengubah skop sentuhan",()=>{
+ for(const label of ["Betik","Mangga","Jambu","Pir","Patung","Batu kecil"]){
+  const svg=draw(tag(label));
+  assert.match(svg,/https:\/\/media\.base44\.com\/images\/public\//,label);
+  assert.match(svg,/pointer-events="none"/,label);
+ }
+});
