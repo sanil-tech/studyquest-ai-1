@@ -23,6 +23,10 @@ test("Empty-jug retry uses its own existing audio and instruction; the next step
  assert.match(journey,/emptyJugRetry=!live&&media.kind==="kenali-cecair"&&taskIndex===0&&step===0/);
  assert.match(journey,/emptyJugRetry\?stepSpec\?\.say:stepSpec\?\.hint\|\|task.hint/);
  assert.match(journey,/emptyJugRetry\?"cuba-"\+taskIndex\+"-"\+step/);
+ assert.match(journey,/!taskDone&&\(!taskWrong\|\|emptyJugRetry\)\?media.choiceTakes/);
+ assert.match(journey,/active=\{!taskWrong\|\|emptyJugRetry\}/);
+ const takes=JSON.parse(await f("src/data/kssr/bab6Leda38DraftTakes.json"));
+ assert.ok(takes["kenali-cecair"]["cuba-0-0"].url);
  const data=JSON.parse(await f("src/data/kssr/draf-studio-bab6.json"));
  const [first,second]=data.find(x=>x.id==="kenali-cecair").cuba[0].steps;
  assert.equal(first.say,"Sentuh gambar jag yang kosong.");
