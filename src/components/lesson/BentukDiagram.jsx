@@ -1,5 +1,6 @@
 import React,{useState} from "react";
-import ShapeMark,{shapeToken} from "./BentukShapeMark";
+import ShapeMark from "./BentukShapeMark";
+import storyMedia from "@/data/kssr/bentukStoryMedia.json";
 const names={kubus:"Blok dengan muka-muka persegi",kuboid:"Blok memanjang",kon:"Model dengan tapak bulat dan hujung tirus",silinder:"Model dengan dua hujung bulat dan rata",sfera:"Model bulat seperti bola","piramid-persegi":"Model dengan tapak persegi dan puncak runcing",bulatan:"Kad bulat", "segi-tiga":"Kad tiga sisi","segi-empat-sama":"Kad empat sisi sama panjang","segi-empat-tepat":"Kad memanjang empat sisi",dadu:"Dadu",tin:"Tin",bola:"Bola","kotak-kasut":"Kotak kasut",kapur:"Kapur","topi-pesta":"Topi pesta",manik:"Manik","kotak-pensel":"Kotak pensel"};
 const base=x=>x?.split("@")[0];
 const descriptor=x=>!x?"Ruang kosong":names[base(x)]??"Kepingan atau blok";
@@ -56,10 +57,35 @@ export function BentukStory({completed=false,flat=false,missionId}){
     <img src={BENTUK_3D_STORY_ART} alt={completed?"Dadu, kotak kasut, tin, topi pesta, bola dan piramid tersusun pada dulang yang sama.":"Di Pondok Bentuk, enam objek berada di atas meja dan semua dulang masih kosong."} className="absolute left-0 top-0 w-full max-w-none" style={{transform:completed?"translateY(-50%)":undefined}} data-story-panel/>
    </div>
  </figure>;
- const tokens=flat?flatStory:storyLabels;
- return <figure aria-label={"Pondok Bentuk. "+(completed?"Semua bentuk telah disusun.":"Papan pameran masih kosong.")} className="m-0 overflow-hidden rounded-xl border border-emerald-200 bg-teal-50">
+ return <BentukMissionStory key={missionId+":"+completed} missionId={missionId} completed={completed} flat={flat}/>;
+}
+const stories={
+ "ciri-bentuk-3d":[["kubus","kuboid","piramid-persegi","kon","silinder","sfera"],["kubus@muka-atas","kuboid","piramid-persegi","kon","silinder","sfera"],"Enam model di meja pameran","Enam model di meja; permukaan atas kubus disorot"],
+ "pola-bentuk-3d":[["kubus","kon","kubus",null,"kubus",null],["kubus","kon","kubus","kon","kubus","kon"],"Laluan blok dengan dua ruang kosong","Laluan lengkap: kubus selang-seli dengan kon"],
+ "bina-bentuk-3d":[["kuboid","piramid-persegi"],["kuboid","piramid-persegi"],"Blok badan dan bumbung belum dipasang","Bumbung piramid di atas badan kuboid"],
+ "kenali-bentuk-2d":[[null,null,null,null],flatStory,"Empat ruang kosong pada papan tanda","Empat kad bentuk rata memenuhi papan tanda"],
+ "ciri-bentuk-2d":[["segi-tiga","segi-empat-sama","segi-empat-tepat","bulatan"],["segi-tiga@bucu-atas","segi-empat-sama@sisi-atas","segi-empat-tepat","bulatan@lengkung"],"Kad untuk dijejak","Sisi lurus, bucu dan sisi melengkung ditandakan pada kad"],
+ "pola-bentuk-2d":[["segi-tiga","bulatan","segi-tiga",null],["segi-tiga","bulatan","segi-tiga","bulatan"],"Deretan kad di pintu dengan satu ruang kosong","Deretan kad lengkap: segi tiga dan bulatan berulang"],
+ "corak-bentuk-2d":[["segi-tiga","segi-empat-tepat","bulatan","bulatan","bulatan"],["segi-tiga","segi-empat-tepat","bulatan","bulatan","bulatan"],"Kepingan poster kapal belum ditampal","Poster kapal dengan layar segi tiga, badan segi empat tepat dan tiga tingkap bulat"],
+ "selesaikan-bentuk":[["kon","silinder",null,"segi-tiga","segi-empat-sama"],["kon","silinder","bulatan","segi-tiga","segi-empat-sama"],"Model dan kad belum selesai diperiksa","Model, surihan bulat dan kad selesai diperiksa"]
+};
+function BentukMissionStory({missionId,completed,flat}){
+ const [failed,setFailed]=useState(false);
+ const known=stories[missionId];
+ const media=storyMedia[missionId];
+ const phase=completed?"ending":"opening";
+ const item=media?.[phase];
+ const alt=item?.alt??known?.[completed?3:2];
+ if(!failed&&(item?.url||media?.pairUrl)){
+  const pair=Boolean(!item?.url&&media.pairUrl);
+  return <figure className="m-0 overflow-hidden rounded-xl border border-emerald-200 bg-teal-50">
+  <div className="relative overflow-hidden" style={{aspectRatio:media.panelAspect??"2 / 1"}}>
+  <img src={item?.url??media.pairUrl} onError={()=>setFailed(true)} alt={alt??""} className={pair?"absolute left-0 top-0 w-full max-w-none":"absolute inset-0 size-full object-contain"} style={pair&&completed?{transform:"translateY(-50%)"}:undefined} data-story-panel/>
+  </div></figure>;
+ }
+ const tokens=known?.[completed?1:0]??(flat?flatStory:storyLabels);
+ return <figure aria-label={alt??"Pondok Bentuk"} className="m-0 overflow-hidden rounded-xl border border-emerald-200 bg-teal-50">
  <svg viewBox="0 0 440 112" aria-hidden="true" className="w-full bg-teal-100"><path d="M0 101Q92 73 184 99t256-4v17H0z" fill="#90d6a1"/><path d="M0 87Q132 61 219 87t221-8v33H0z" fill="#b1e0b8"/><path d="M108 57l111-44 111 44z" fill="#c27648" stroke="#603b41" strokeWidth="3"/><path d="M124 57h190v47H124z" fill="#e5c186" stroke="#603b41" strokeWidth="3"/><path d="M166 64h104v39H166z" fill="#fdf4d9" stroke="#8f6150" strokeWidth="3"/><circle cx="385" cy="26" r="14" fill="#ffe087"/></svg>
- <div className="flex justify-center gap-1 bg-amber-50 px-2 py-1">{tokens.map((t,i)=><ShapeMark key={t} token={completed?t:null} tone={i} width={44}/>)}</div>
- {!completed&&<div className="flex justify-center gap-1 bg-emerald-50 px-2 py-1">{tokens.map((t,i)=><ShapeMark key={t} token={t} tone={i} width={36}/>)}</div>}
+ {completed&&missionId==="bina-bentuk-3d"?<Composite spec={{name:"pondok",parts:["kuboid@badan","piramid-persegi@bumbung"]}} placed={[]}/>:completed&&missionId==="corak-bentuk-2d"?<Composite spec={{name:"poster-kapal",parts:["segi-tiga@layar","segi-empat-tepat@badan","bulatan@tingkap-kiri","bulatan@tingkap-tengah","bulatan@tingkap-kanan"]}} placed={[]}/>:<div className="flex min-w-0 flex-wrap justify-center gap-1 bg-amber-50 px-2 py-1">{tokens.map((t,i)=><ShapeMark key={i} token={t} tone={i} width={44}/>)}</div>}
  </figure>;
 }
