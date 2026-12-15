@@ -1,4 +1,5 @@
 import React, { useId } from "react";
+import {jisim3DAtlas} from "./jisim3DAtlas.mjs";
 
 const propsByLabel = {
   "kotak berisi buku": ["box", "kraft"],
@@ -141,6 +142,7 @@ function Equipment({kind, tone, paint}) {
 
 export function Jisim3DProp({x=0,y=0,label,showContents=false}) {
   const gradientId = "jisim" + useId().replace(/[^\w-]/g,"");
+  const [loaded,setLoaded]=React.useState(null);
   if(!hasJisim3DProp(label))return null;
   const [kind, colour, size=1]=lookup(label);
   const tone=palette[colour];
@@ -164,12 +166,22 @@ export function Jisim3DProp({x=0,y=0,label,showContents=false}) {
     {[[-18,-2],[-12,4],[-6,-4],[1,1],[9,-4],[12,5],[20,-10],[-8,-13],[5,-13]].map(([a,b],i)=><ellipse key={i} cx={a} cy={b} rx={i%2?1.6:1.25} ry="1" fill={tone[3]} opacity=".45" stroke="none"/>)}
   </g>;
   else shape=<Equipment {...{kind,tone,paint}}/>;
-  return <g transform={`translate(${x} ${y})`} data-jisim-prop={kind} aria-hidden="true" pointerEvents="none">
+  const bounds=jisim3DAtlas.boxes[kind];
+  const [u,v,w,h]=bounds||[0,0,1,1];
+  const rasterWidth=kind==="stone"?29:kind==="patung"?43:48;
+  const rasterHeight=Math.min(kind==="patung"?35:31,rasterWidth*h/w);
+  const ready=Boolean(bounds&&loaded===kind);
+  return <g transform={`translate(${x} ${y})`} data-jisim-prop={kind} data-jisim-raster={ready?"ready":undefined} aria-hidden="true" pointerEvents="none">
     <defs><linearGradient id={gradientId} x1="0%" y1="0%" x2="88%" y2="100%">
       <stop stopColor={tone[0]}/><stop offset=".54" stopColor={tone[1]}/><stop offset="1" stopColor={tone[2]}/>
     </linearGradient></defs>
     <g transform={size===1 ? undefined : `translate(0 ${12*(1-size)}) scale(${size})`}>
-      <ellipse cy="12" rx={kind==="stone"?14:26} ry="2.5" fill="#314538" opacity=".16"/>{shape}
+      <ellipse cy="12" rx={kind==="stone"?14:26} ry="2.5" fill="#314538" opacity=".16"/>{!ready&&shape}
+      {bounds&&<svg x={-rasterWidth/2} y={12-rasterHeight} width={rasterWidth} height={rasterHeight} viewBox={[u,v,w,h].join(" ")} preserveAspectRatio="xMidYMax meet" opacity={ready?1:0} overflow="hidden">
+        <defs><filter id={gradientId+"-alpha"} x="0%" y="0%" width="100%" height="100%" colorInterpolationFilters="sRGB"><feComponentTransfer><feFuncA type="linear" slope="1.35" intercept="-.28"/></feComponentTransfer></filter></defs>
+        <image key={kind} href={jisim3DAtlas.url} width={jisim3DAtlas.width} height={jisim3DAtlas.height} filter={`url(#${gradientId}-alpha)`}
+          onLoad={()=>setLoaded(kind)} onError={()=>setLoaded(null)}/>
+      </svg>}
     </g>
   </g>;
 }
