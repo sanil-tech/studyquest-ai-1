@@ -27,6 +27,13 @@ function Composite({spec,placed,targetChoices,onPick}){
   return {token:pending&&placed[fill]?placed[fill++]:token,x,y};
  });
  if(!points.length)return null;
+ if(spec.name==="poster-kapal"&&points.length===5&&spec.parts.every(t=>!t?.includes("@slot-"))){
+  return <div className={group}><svg viewBox="0 0 220 145" role="img" aria-label="Poster kapal dengan layar segi tiga, badan segi empat tepat dan tiga tingkap bulat" className="w-full max-w-[220px]">
+   <path d="M101 14L148 85H62Z" fill="#f9aa66" stroke="#17384c" strokeWidth="3"/>
+   <rect x="29" y="86" width="162" height="41" rx="1" fill="#69d5c3" stroke="#17384c" strokeWidth="3"/>
+   {[69,110,151].map(x=><circle key={x} cx={x} cy="106" r="10" fill="#fff6d7" stroke="#17384c" strokeWidth="3"/>)}
+  </svg></div>;
+ }
  return <div className="mx-auto grid max-w-xs grid-cols-3 grid-rows-3 justify-items-center rounded-xl border border-slate-200 bg-slate-50 p-2" aria-label={"Pelan "+spec.name.replaceAll("-"," ")}>{points.map(({token,x,y},i)=><div key={i} className="grid place-items-center" style={{gridColumn:x+1,gridRow:y+1}}><ShapeMark token={token} label={descriptor(token)} tone={i} width={58}/></div>)}</div>;
 }
 export default function BentukDiagram({spec,done=false,reviewed=false,placed=[],story=false,showRotation=false}){
