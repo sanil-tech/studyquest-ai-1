@@ -1,0 +1,56 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import { test } from "node:test";
+import React from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { transformSync } from "esbuild";
+
+const source = readFileSync(new URL("../src/components/lesson/Jisim3DProps.jsx", import.meta.url),"utf8");
+const {code} = transformSync(source,{loader:"jsx",format:"cjs"});
+const extracted = { exports:{} };
+new Function("module","exports","require",code)(extracted,extracted.exports,createRequire(import.meta.url));
+const {Jisim3DProp,hasJisim3DProp} = extracted.exports;
+const tag=(label, extra={})=>React.createElement(Jisim3DProp,{label,...extra});
+const draw=(...props)=>renderToStaticMarkup(React.createElement("svg",null,...props));
+
+test("semua prop rajah Kenali Jisim dipetakan, label piring kosong bukan objek",()=>{
+ const drafts=JSON.parse(readFileSync(new URL("../src/data/kssr/draf-studio-bab6.json",import.meta.url),"utf8"));
+ const m=drafts.find(x=>x.id==="kenali-jisim");
+ assert.ok(m);
+ const labels=new Set(Object.values(m).filter(Array.isArray).flatMap(items=>items.flatMap(entry=>{
+  const v=entry.visual;
+  return v?.objects??v?.labels??(v?.left?[v.left,v.right]:[]);
+ })));
+ assert.ok(labels.has("Kotak berisi buku"));
+ assert.ok(labels.has("Penimbang dua piring"));
+ for(const label of labels){
+  if(["Kiri","Kanan"].includes(label))assert.equal(hasJisim3DProp(label),false);
+  else{
+   assert.equal(hasJisim3DProp(label),true,label);
+   assert.match(draw(tag(label)),/data-jisim-prop=/);
+  }
+ }
+ assert.equal(hasJisim3DProp("toString"),false);
+});
+
+test("kedua-dua kotak mempunyai siluet dan saiz sama; buku hanya muncul apabila diizinkan",()=>{
+ const filled=draw(tag("Kotak berisi buku",{showContents:true}));
+ const empty=draw(tag("Kotak kosong",{showContents:true}));
+ const shellPaths=(svg)=>[...svg.replace(/<g data-jisim-visible-contents="books".*?<\/g>/,"").matchAll(/<path d="([^"]+)"/g)].map(m=>m[1]);
+ assert.deepEqual(shellPaths(filled),shellPaths(empty));
+ assert.match(filled,/data-jisim-visible-contents="books"/);
+ assert.doesNotMatch(empty,/data-jisim-visible-contents=/);
+ assert.doesNotMatch(draw(tag("Kotak berisi buku")),/data-jisim-visible-contents=/);
+ assert.doesNotMatch(draw(tag("Kotak merah",{showContents:true})),/data-jisim-visible-contents=/);
+});
+
+test("prop hiasan tidak mengambil alih klik, label, atau posisi pan; gradien unik",()=>{
+ const stacked=draw(tag("Betik",{x:85,y:88}),tag("Mangga",{x:255,y:88}));
+ assert.match(stacked,/translate\(85 88\).*translate\(255 88\)/);
+ assert.equal((stacked.match(/pointer-events="none"/g)||[]).length,2);
+ assert.equal((stacked.match(/aria-hidden="true"/g)||[]).length,2);
+ const ids=[...stacked.matchAll(/<linearGradient id="([^"]+)"/g)].map(m=>m[1]);
+ assert.equal(new Set(ids).size,2);
+ assert.doesNotMatch(stacked,/<(?:text|title|image)\b|href=|Betik|Mangga|lebih berat|lebih ringan|sama berat/);
+});
