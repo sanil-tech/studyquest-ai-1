@@ -195,7 +195,7 @@ export default function StudioDraftJourney({lesson,onExit,onPreviewComplete,live
  {ribbonStage==="compare"&&<p className="font-bold text-emerald-900">Mula sama. Banding hujung.</p>}
  {ribbonStage&&media.pendingRibbonAudio?.includes(cue)&&<small className="block text-slate-600">Audio contoh ini belum dikemas kini.</small>}
  <div className="flex flex-wrap justify-center gap-2">{example>0&&<button type="button" className={WANG_BUTTON} onClick={()=>selectExample(example-1)}>Contoh sebelumnya</button>}
- {ribbonStage==="align"&&!ribbonAligned?null:example<media.explore.length-1?action("Lihat contoh seterusnya",()=>selectExample(example+1)):action("Pergi ke Cuba",()=>go(2))}</div></>:
+ {(ribbonStage==="align"&&!ribbonAligned)||(massSetup&&!massObject)||(massBalance&&!massDemoState.balanced)?null:example<media.explore.length-1?action("Lihat contoh seterusnya",()=>selectExample(example+1)):action("Pergi ke Cuba",()=>go(2))}</div></>:
  phase===2?<><h3 className={title}>Cuba · {taskIndex+1} / {media.practice.length}</h3>
  <p className="font-bold">{taskDone?task.feedback:stepSpec.say}</p>
  {media.massPreview&&taskIndex===0&&step>0&&!taskDone&&<p>Tambah kiub pada piring kanan hingga kedua-dua piring sama tinggi. Kemudian, kira kiub.</p>}
