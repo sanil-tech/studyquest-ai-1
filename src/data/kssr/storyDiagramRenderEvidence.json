@@ -655,5 +655,2508 @@
         "panDelta": 0
       }
     ]
+  },
+  "6/kenali-panjang": {
+    "version": "995e247c7f167955477a9f5d6281b91d2d44a0c9c4258e9aab46a005b171c8e1",
+    "artifact": "chromium-isolated-studio-draft-successor:3fe7c02a76262fa53a819a9bf00f09cf4c94dd27",
+    "engine": "browser",
+    "suite": "browser/successor.mjs",
+    "suiteHash": "7cdb4b4634d1eddf92252571d2f4f29506a0b9b28d491da12c7294e431c02d09",
+    "buildHash": "b558db5096460e91fb084eadb098e9ffe76d713ca12936266817eabb03ad345a",
+    "buildFiles": [
+      "art/2bfcec3a6b439d81411b20cacbbe8ae3_generated_4b83df61.jpg",
+      "art/d4dccc42aa561908cc6041eaa641ee7b_generated_08c40c6e.jpg",
+      "site/badges-HKNOPZ3S.mp3",
+      "site/build-files.sha",
+      "site/draft-commit.txt",
+      "site/fixture.css",
+      "site/fixture.js",
+      "site/hint-7SWM3XGE.mp3",
+      "site/index.html",
+      "site/langkah-pertama-DNO4BQAT.webp",
+      "site/lesson-PPA7KDAI.mp3",
+      "site/main.css",
+      "site/round-GZAKOSQP.mp3",
+      "site/rpg_mascot_lexis_fox_1796126329001-ZMFRVBR6.jpg",
+      "site/rpg_mascot_numerix_owl_1796126330314-BL4BVLQS.jpg",
+      "site/rpg_mascot_rimau_tiger_1796126331413-BE25N5YO.jpg",
+      "site/rpg_mascot_shelldon_turtle_1796126331012-P7CFU55O.jpg",
+      "site/rpg_mascot_skyler_eagle_1796126330859-SEWCAHQW.jpg",
+      "site/rpg_mascot_sparky_mouse_1796126330030-ZFLCVST2.jpg",
+      "site/story-LQZ5GSO4.mp3",
+      "site/studyquest-draft/sukatan/air-di-pondok-rehat-misi-berjaya.webp",
+      "site/studyquest-draft/sukatan/air-di-pondok-rehat-misi.webp",
+      "site/studyquest-draft/sukatan/air-untuk-pokok-misi-berjaya.webp",
+      "site/studyquest-draft/sukatan/air-untuk-pokok-misi.webp",
+      "site/studyquest-draft/sukatan/siapkan-pondok-misi-berjaya.webp",
+      "site/studyquest-draft/sukatan/siapkan-pondok-misi.webp",
+      "site/studyquest-numerix-menetas-F426KWR6.wav",
+      "site/studyquest-sambutan-ceria-S3I2JSBW.mp3",
+      "site/studyquest-syiling-ting-D5WHYM5S.wav",
+      "site/sukatan-depa-realistik-COMQOMDT.jpg",
+      "site/sukatan-jengkal-realistik-K67F3SMI.jpg",
+      "site/sukatan-langkah-realistik-GPO35VXC.jpg",
+      "site/suku_penyu_mascot_1785919182374-GWZ2BXJO.jpg",
+      "site/wallet-QV3LT2BJ.mp3",
+      "site/welcome-RDJCBTZ7.mp3"
+    ],
+    "screens": [
+      {
+        "width": 320,
+        "observedWidth": 320,
+        "scrollWidth": 320,
+        "motion": "normal",
+        "mediaMatches": false,
+        "cssOverride": false,
+        "screenshot": "evidence/successor-320-no-preference-real/bab6-1-akhir.png",
+        "screenshotSha256": "a6b4c267858e3e366720eb99103c795f650138e3d703ec08f6baae5a4abced6d"
+      },
+      {
+        "width": 320,
+        "observedWidth": 320,
+        "scrollWidth": 320,
+        "motion": "reduce",
+        "mediaMatches": true,
+        "cssOverride": false,
+        "screenshot": "evidence/successor-320-reduce-real/bab6-1-akhir.png",
+        "screenshotSha256": "5731d17f6bc048dcfdf42505533c5032c3df1144f59eac1363c37a1aa4d92202"
+      },
+      {
+        "width": 390,
+        "observedWidth": 390,
+        "scrollWidth": 390,
+        "motion": "normal",
+        "mediaMatches": false,
+        "cssOverride": false,
+        "screenshot": "evidence/successor-390-no-preference-real/bab6-1-akhir.png",
+        "screenshotSha256": "f20273aa4952af02a9839685b81d6ff711d13d0d5b31e8e00a4ac1b0f8ea4f2f"
+      },
+      {
+        "width": 390,
+        "observedWidth": 390,
+        "scrollWidth": 390,
+        "motion": "reduce",
+        "mediaMatches": true,
+        "cssOverride": false,
+        "screenshot": "evidence/successor-390-reduce-real/bab6-1-akhir.png",
+        "screenshotSha256": "d148712d51c1dcef073f862794d9960aebb00858cd292d486d1ebd05dd88b6c2"
+      },
+      {
+        "width": 768,
+        "observedWidth": 768,
+        "scrollWidth": 768,
+        "motion": "normal",
+        "mediaMatches": false,
+        "cssOverride": false,
+        "screenshot": "evidence/successor-768-no-preference-real/bab6-1-akhir.png",
+        "screenshotSha256": "2d48da1005acba0a851a93b49abd6a825fbea4fb1b3ccd251d9b2c085726d17f"
+      },
+      {
+        "width": 768,
+        "observedWidth": 768,
+        "scrollWidth": 768,
+        "motion": "reduce",
+        "mediaMatches": true,
+        "cssOverride": false,
+        "screenshot": "evidence/successor-768-reduce-real/bab6-1-akhir.png",
+        "screenshotSha256": "7ffb424e692ddfa130e8abe285060443e68009813cca087f987a6b2e38f94bbb"
+      },
+      {
+        "width": 1024,
+        "observedWidth": 1024,
+        "scrollWidth": 1024,
+        "motion": "normal",
+        "mediaMatches": false,
+        "cssOverride": false,
+        "screenshot": "evidence/successor-1024-no-preference-real/bab6-1-akhir.png",
+        "screenshotSha256": "4fa439427d16ee2ab7949134f9186818cc8ce7b368461d09bfa5c7a42d6bca9f"
+      },
+      {
+        "width": 1024,
+        "observedWidth": 1024,
+        "scrollWidth": 1024,
+        "motion": "reduce",
+        "mediaMatches": true,
+        "cssOverride": false,
+        "screenshot": "evidence/successor-1024-reduce-real/bab6-1-akhir.png",
+        "screenshotSha256": "d1810d61b98b6ace41dd6b0d15e13030bbc7d7b3d3f9ad34b56e8bfe219ef2de"
+      }
+    ],
+    "geometry": [
+      {
+        "name": "two-ribbons-share-one-origin",
+        "width": 320,
+        "mode": "reduce",
+        "expected": 2,
+        "observed": 2,
+        "inBounds": 2,
+        "unique": 2,
+        "maxOffsetPx": 0
+      },
+      {
+        "name": "two-ribbons-share-one-origin",
+        "width": 320,
+        "mode": "no-preference",
+        "expected": 2,
+        "observed": 2,
+        "inBounds": 2,
+        "unique": 2,
+        "maxOffsetPx": 0
+      },
+      {
+        "name": "two-ribbons-share-one-origin",
+        "width": 390,
+        "mode": "reduce",
+        "expected": 2,
+        "observed": 2,
+        "inBounds": 2,
+        "unique": 2,
+        "maxOffsetPx": 0
+      },
+      {
+        "name": "two-ribbons-share-one-origin",
+        "width": 390,
+        "mode": "no-preference",
+        "expected": 2,
+        "observed": 2,
+        "inBounds": 2,
+        "unique": 2,
+        "maxOffsetPx": 0
+      },
+      {
+        "name": "two-ribbons-share-one-origin",
+        "width": 768,
+        "mode": "reduce",
+        "expected": 2,
+        "observed": 2,
+        "inBounds": 2,
+        "unique": 2,
+        "maxOffsetPx": 0
+      },
+      {
+        "name": "two-ribbons-share-one-origin",
+        "width": 768,
+        "mode": "no-preference",
+        "expected": 2,
+        "observed": 2,
+        "inBounds": 2,
+        "unique": 2,
+        "maxOffsetPx": 0
+      },
+      {
+        "name": "two-ribbons-share-one-origin",
+        "width": 1024,
+        "mode": "reduce",
+        "expected": 2,
+        "observed": 2,
+        "inBounds": 2,
+        "unique": 2,
+        "maxOffsetPx": 0
+      },
+      {
+        "name": "two-ribbons-share-one-origin",
+        "width": 1024,
+        "mode": "no-preference",
+        "expected": 2,
+        "observed": 2,
+        "inBounds": 2,
+        "unique": 2,
+        "maxOffsetPx": 0
+      }
+    ],
+    "cases": {
+      "story-pair": {
+        "pass": true,
+        "evidence": "evidence/kenali-panjang-successor-case.json",
+        "evidenceSha256": "a769088e0ff30d4b62fa9c410b2cc8f5435cb11cfc7ded6b7c39dcffe84bd116"
+      },
+      "diagram-counts": {
+        "pass": true,
+        "evidence": "evidence/kenali-panjang-successor-case.json",
+        "evidenceSha256": "a769088e0ff30d4b62fa9c410b2cc8f5435cb11cfc7ded6b7c39dcffe84bd116"
+      },
+      "wrong-retry": {
+        "pass": true,
+        "evidence": "evidence/kenali-panjang-successor-case.json",
+        "evidenceSha256": "a769088e0ff30d4b62fa9c410b2cc8f5435cb11cfc7ded6b7c39dcffe84bd116"
+      },
+      "reset": {
+        "pass": true,
+        "evidence": "evidence/kenali-panjang-successor-case.json",
+        "evidenceSha256": "a769088e0ff30d4b62fa9c410b2cc8f5435cb11cfc7ded6b7c39dcffe84bd116"
+      },
+      "no-early-reveal": {
+        "pass": true,
+        "evidence": "evidence/kenali-panjang-successor-case.json",
+        "evidenceSha256": "a769088e0ff30d4b62fa9c410b2cc8f5435cb11cfc7ded6b7c39dcffe84bd116"
+      },
+      "quiz-and-bonus": {
+        "pass": true,
+        "evidence": "evidence/kenali-panjang-successor-case.json",
+        "evidenceSha256": "a769088e0ff30d4b62fa9c410b2cc8f5435cb11cfc7ded6b7c39dcffe84bd116"
+      },
+      "asset-fallback": {
+        "pass": true,
+        "evidence": "evidence/kenali-panjang-successor-case.json",
+        "evidenceSha256": "a769088e0ff30d4b62fa9c410b2cc8f5435cb11cfc7ded6b7c39dcffe84bd116"
+      }
+    },
+    "assets": {
+      "kenali-panjang:opening": {
+        "url": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/d4dccc42aa561908cc6041eaa641ee7b_generated_08c40c6e.jpg",
+        "file": "art/d4dccc42aa561908cc6041eaa641ee7b_generated_08c40c6e.jpg",
+        "sha256": "9122c8d9ff1c2515e6eea1a2d401a1403d7401c853a2f6b0d8e256472ac49b5e"
+      },
+      "kenali-panjang:ending": {
+        "url": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/2bfcec3a6b439d81411b20cacbbe8ae3_generated_4b83df61.jpg",
+        "file": "art/2bfcec3a6b439d81411b20cacbbe8ae3_generated_4b83df61.jpg",
+        "sha256": "9ea008731734de6bc1040a622349996a6e3d1c6ad6a054340158da40b56bca62"
+      }
+    }
+  },
+  "6/ukur-panjang": {
+    "version": "e58771d4e51b97a25c7d3695d73c8e18b450351bc208c97f83ac178aae55a410",
+    "artifact": "chromium-isolated-studio-draft-successor:3fe7c02a76262fa53a819a9bf00f09cf4c94dd27",
+    "engine": "browser",
+    "suite": "browser/successor.mjs",
+    "suiteHash": "7cdb4b4634d1eddf92252571d2f4f29506a0b9b28d491da12c7294e431c02d09",
+    "buildHash": "a32cb127bb5c50a48d43aae045fccc354e5bde44cf8e1dcf5c84d1a08a3789e5",
+    "buildFiles": [
+      "art/472b03b35be7412be828eea309802fa2_generated_bdf7443d.jpg",
+      "art/d71182fd82b1f37edc42abbeaacd0785_generated_f2afbf6a.jpg",
+      "site/badges-HKNOPZ3S.mp3",
+      "site/build-files.sha",
+      "site/draft-commit.txt",
+      "site/fixture.css",
+      "site/fixture.js",
+      "site/hint-7SWM3XGE.mp3",
+      "site/index.html",
+      "site/langkah-pertama-DNO4BQAT.webp",
+      "site/lesson-PPA7KDAI.mp3",
+      "site/main.css",
+      "site/round-GZAKOSQP.mp3",
+      "site/rpg_mascot_lexis_fox_1796126329001-ZMFRVBR6.jpg",
+      "site/rpg_mascot_numerix_owl_1796126330314-BL4BVLQS.jpg",
+      "site/rpg_mascot_rimau_tiger_1796126331413-BE25N5YO.jpg",
+      "site/rpg_mascot_shelldon_turtle_1796126331012-P7CFU55O.jpg",
+      "site/rpg_mascot_skyler_eagle_1796126330859-SEWCAHQW.jpg",
+      "site/rpg_mascot_sparky_mouse_1796126330030-ZFLCVST2.jpg",
+      "site/story-LQZ5GSO4.mp3",
+      "site/studyquest-draft/sukatan/air-di-pondok-rehat-misi-berjaya.webp",
+      "site/studyquest-draft/sukatan/air-di-pondok-rehat-misi.webp",
+      "site/studyquest-draft/sukatan/air-untuk-pokok-misi-berjaya.webp",
+      "site/studyquest-draft/sukatan/air-untuk-pokok-misi.webp",
+      "site/studyquest-draft/sukatan/siapkan-pondok-misi-berjaya.webp",
+      "site/studyquest-draft/sukatan/siapkan-pondok-misi.webp",
+      "site/studyquest-numerix-menetas-F426KWR6.wav",
+      "site/studyquest-sambutan-ceria-S3I2JSBW.mp3",
+      "site/studyquest-syiling-ting-D5WHYM5S.wav",
+      "site/sukatan-depa-realistik-COMQOMDT.jpg",
+      "site/sukatan-jengkal-realistik-K67F3SMI.jpg",
+      "site/sukatan-langkah-realistik-GPO35VXC.jpg",
+      "site/suku_penyu_mascot_1785919182374-GWZ2BXJO.jpg",
+      "site/wallet-QV3LT2BJ.mp3",
+      "site/welcome-RDJCBTZ7.mp3"
+    ],
+    "screens": [
+      {
+        "width": 320,
+        "observedWidth": 320,
+        "scrollWidth": 320,
+        "motion": "normal",
+        "mediaMatches": false,
+        "cssOverride": false,
+        "screenshot": "evidence/successor-320-no-preference-real/bab6-2-akhir.png",
+        "screenshotSha256": "a8192e1ed2623554b7778e7856659185f7f4888d08115e1ff9818226b895978c"
+      },
+      {
+        "width": 320,
+        "observedWidth": 320,
+        "scrollWidth": 320,
+        "motion": "reduce",
+        "mediaMatches": true,
+        "cssOverride": false,
+        "screenshot": "evidence/successor-320-reduce-real/bab6-2-akhir.png",
+        "screenshotSha256": "fb0b93ab252f5855d766d5780756736a677a22ab231652655a57a65d841d9cb9"
+      },
+      {
+        "width": 390,
+        "observedWidth": 390,
+        "scrollWidth": 390,
+        "motion": "normal",
+        "mediaMatches": false,
+        "cssOverride": false,
+        "screenshot": "evidence/successor-390-no-preference-real/bab6-2-akhir.png",
+        "screenshotSha256": "1af3e6909c7adf7d86e6d9096cf8b72beac9ee82f3bba5ebf0a39b6b48d1c6f4"
+      },
+      {
+        "width": 390,
+        "observedWidth": 390,
+        "scrollWidth": 390,
+        "motion": "reduce",
+        "mediaMatches": true,
+        "cssOverride": false,
+        "screenshot": "evidence/successor-390-reduce-real/bab6-2-akhir.png",
+        "screenshotSha256": "4fe984c972aa3b3210eff489793fb94c41107c5d28f8ddc14c093b30b9094031"
+      },
+      {
+        "width": 768,
+        "observedWidth": 768,
+        "scrollWidth": 768,
+        "motion": "normal",
+        "mediaMatches": false,
+        "cssOverride": false,
+        "screenshot": "evidence/successor-768-no-preference-real/bab6-2-akhir.png",
+        "screenshotSha256": "3255af80dc6f98a15e5dba99e1e967c329e2d4f39596c9b01b9dc87def7333ba"
+      },
+      {
+        "width": 768,
+        "observedWidth": 768,
+        "scrollWidth": 768,
+        "motion": "reduce",
+        "mediaMatches": true,
+        "cssOverride": false,
+        "screenshot": "evidence/successor-768-reduce-real/bab6-2-akhir.png",
+        "screenshotSha256": "34f5a6857e96677d22e68e5f007918a74879a6b0fdd967ade80aaa0132214263"
+      },
+      {
+        "width": 1024,
+        "observedWidth": 1024,
+        "scrollWidth": 1024,
+        "motion": "normal",
+        "mediaMatches": false,
+        "cssOverride": false,
+        "screenshot": "evidence/successor-1024-no-preference-real/bab6-2-akhir.png",
+        "screenshotSha256": "81d00296ce4472974f1d2880e91c0590d9f32e3ed008ffde82b833c4ee48201e"
+      },
+      {
+        "width": 1024,
+        "observedWidth": 1024,
+        "scrollWidth": 1024,
+        "motion": "reduce",
+        "mediaMatches": true,
+        "cssOverride": false,
+        "screenshot": "evidence/successor-1024-reduce-real/bab6-2-akhir.png",
+        "screenshotSha256": "1540ae42145aa8e5bc51e34a093814d4fb57bb0d01d88b6522ff7caa0d5609ff"
+      }
+    ],
+    "geometry": [
+      {
+        "name": "four-clips-same-width-and-no-overlap",
+        "width": 320,
+        "mode": "reduce",
+        "expected": 4,
+        "observed": 4,
+        "inBounds": 4,
+        "unique": 4,
+        "maxOffsetPx": 0.00000762939453125
+      },
+      {
+        "name": "four-clips-same-width-and-no-overlap",
+        "width": 320,
+        "mode": "no-preference",
+        "expected": 4,
+        "observed": 4,
+        "inBounds": 4,
+        "unique": 4,
+        "maxOffsetPx": 0.00000762939453125
+      },
+      {
+        "name": "four-clips-same-width-and-no-overlap",
+        "width": 390,
+        "mode": "reduce",
+        "expected": 4,
+        "observed": 4,
+        "inBounds": 4,
+        "unique": 4,
+        "maxOffsetPx": 0.0000152587890625
+      },
+      {
+        "name": "four-clips-same-width-and-no-overlap",
+        "width": 390,
+        "mode": "no-preference",
+        "expected": 4,
+        "observed": 4,
+        "inBounds": 4,
+        "unique": 4,
+        "maxOffsetPx": 0.0000152587890625
+      },
+      {
+        "name": "four-clips-same-width-and-no-overlap",
+        "width": 768,
+        "mode": "reduce",
+        "expected": 4,
+        "observed": 4,
+        "inBounds": 4,
+        "unique": 4,
+        "maxOffsetPx": 0.000030517578125
+      },
+      {
+        "name": "four-clips-same-width-and-no-overlap",
+        "width": 768,
+        "mode": "no-preference",
+        "expected": 4,
+        "observed": 4,
+        "inBounds": 4,
+        "unique": 4,
+        "maxOffsetPx": 0.000030517578125
+      },
+      {
+        "name": "four-clips-same-width-and-no-overlap",
+        "width": 1024,
+        "mode": "reduce",
+        "expected": 4,
+        "observed": 4,
+        "inBounds": 4,
+        "unique": 4,
+        "maxOffsetPx": 0.00006103515625
+      },
+      {
+        "name": "four-clips-same-width-and-no-overlap",
+        "width": 1024,
+        "mode": "no-preference",
+        "expected": 4,
+        "observed": 4,
+        "inBounds": 4,
+        "unique": 4,
+        "maxOffsetPx": 0.00006103515625
+      }
+    ],
+    "cases": {
+      "story-pair": {
+        "pass": true,
+        "evidence": "evidence/ukur-panjang-successor-case.json",
+        "evidenceSha256": "49b364966c6f4a3eb2570897ae8d021b330243e1b4416532bc78c20cdf90ce99"
+      },
+      "diagram-counts": {
+        "pass": true,
+        "evidence": "evidence/ukur-panjang-successor-case.json",
+        "evidenceSha256": "49b364966c6f4a3eb2570897ae8d021b330243e1b4416532bc78c20cdf90ce99"
+      },
+      "wrong-retry": {
+        "pass": true,
+        "evidence": "evidence/ukur-panjang-successor-case.json",
+        "evidenceSha256": "49b364966c6f4a3eb2570897ae8d021b330243e1b4416532bc78c20cdf90ce99"
+      },
+      "reset": {
+        "pass": true,
+        "evidence": "evidence/ukur-panjang-successor-case.json",
+        "evidenceSha256": "49b364966c6f4a3eb2570897ae8d021b330243e1b4416532bc78c20cdf90ce99"
+      },
+      "no-early-reveal": {
+        "pass": true,
+        "evidence": "evidence/ukur-panjang-successor-case.json",
+        "evidenceSha256": "49b364966c6f4a3eb2570897ae8d021b330243e1b4416532bc78c20cdf90ce99"
+      },
+      "quiz-and-bonus": {
+        "pass": true,
+        "evidence": "evidence/ukur-panjang-successor-case.json",
+        "evidenceSha256": "49b364966c6f4a3eb2570897ae8d021b330243e1b4416532bc78c20cdf90ce99"
+      },
+      "asset-fallback": {
+        "pass": true,
+        "evidence": "evidence/ukur-panjang-successor-case.json",
+        "evidenceSha256": "49b364966c6f4a3eb2570897ae8d021b330243e1b4416532bc78c20cdf90ce99"
+      }
+    },
+    "assets": {
+      "ukur-panjang:opening": {
+        "url": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/d71182fd82b1f37edc42abbeaacd0785_generated_f2afbf6a.jpg",
+        "file": "art/d71182fd82b1f37edc42abbeaacd0785_generated_f2afbf6a.jpg",
+        "sha256": "0142b9d01a0910cd5f9c50f512129e87c7a0bd81f0b3b774e085b8695d4d6b4b"
+      },
+      "ukur-panjang:ending": {
+        "url": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/472b03b35be7412be828eea309802fa2_generated_bdf7443d.jpg",
+        "file": "art/472b03b35be7412be828eea309802fa2_generated_bdf7443d.jpg",
+        "sha256": "adade2d4725aaff746e009c36dd1121f9d9d3ea9f39763f49b548197d4f1e58a"
+      }
+    }
+  },
+  "6/kenali-jisim": {
+    "version": "a94602f63a761f5f88ddff2a9d9b95d5e923b030cc9a1ae8488d78bb935ddee0",
+    "artifact": "chromium-isolated-studio-draft-successor:3fe7c02a76262fa53a819a9bf00f09cf4c94dd27",
+    "engine": "browser",
+    "suite": "browser/successor.mjs",
+    "suiteHash": "7cdb4b4634d1eddf92252571d2f4f29506a0b9b28d491da12c7294e431c02d09",
+    "buildHash": "ed24b71b4af883575c3c89faada0868d777ed6c8206450f45bc24172ca8fd32f",
+    "buildFiles": [
+      "art/090842a996bf36453f547e6073509617_generated_b1b7471b.jpg",
+      "art/45cf7a91e7ead1bf7277f9a63203a1e1_jisim3d.webp",
+      "art/acdeade70b8e4b8f57257e52e6750737_generated_c9724509.jpg",
+      "site/badges-HKNOPZ3S.mp3",
+      "site/build-files.sha",
+      "site/draft-commit.txt",
+      "site/fixture.css",
+      "site/fixture.js",
+      "site/hint-7SWM3XGE.mp3",
+      "site/index.html",
+      "site/langkah-pertama-DNO4BQAT.webp",
+      "site/lesson-PPA7KDAI.mp3",
+      "site/main.css",
+      "site/round-GZAKOSQP.mp3",
+      "site/rpg_mascot_lexis_fox_1796126329001-ZMFRVBR6.jpg",
+      "site/rpg_mascot_numerix_owl_1796126330314-BL4BVLQS.jpg",
+      "site/rpg_mascot_rimau_tiger_1796126331413-BE25N5YO.jpg",
+      "site/rpg_mascot_shelldon_turtle_1796126331012-P7CFU55O.jpg",
+      "site/rpg_mascot_skyler_eagle_1796126330859-SEWCAHQW.jpg",
+      "site/rpg_mascot_sparky_mouse_1796126330030-ZFLCVST2.jpg",
+      "site/story-LQZ5GSO4.mp3",
+      "site/studyquest-draft/sukatan/air-di-pondok-rehat-misi-berjaya.webp",
+      "site/studyquest-draft/sukatan/air-di-pondok-rehat-misi.webp",
+      "site/studyquest-draft/sukatan/air-untuk-pokok-misi-berjaya.webp",
+      "site/studyquest-draft/sukatan/air-untuk-pokok-misi.webp",
+      "site/studyquest-draft/sukatan/siapkan-pondok-misi-berjaya.webp",
+      "site/studyquest-draft/sukatan/siapkan-pondok-misi.webp",
+      "site/studyquest-numerix-menetas-F426KWR6.wav",
+      "site/studyquest-sambutan-ceria-S3I2JSBW.mp3",
+      "site/studyquest-syiling-ting-D5WHYM5S.wav",
+      "site/sukatan-depa-realistik-COMQOMDT.jpg",
+      "site/sukatan-jengkal-realistik-K67F3SMI.jpg",
+      "site/sukatan-langkah-realistik-GPO35VXC.jpg",
+      "site/suku_penyu_mascot_1785919182374-GWZ2BXJO.jpg",
+      "site/wallet-QV3LT2BJ.mp3",
+      "site/welcome-RDJCBTZ7.mp3"
+    ],
+    "screens": [
+      {
+        "width": 320,
+        "observedWidth": 320,
+        "scrollWidth": 320,
+        "motion": "normal",
+        "mediaMatches": false,
+        "cssOverride": false,
+        "screenshot": "evidence/successor-320-no-preference-real/bab6-3-akhir.png",
+        "screenshotSha256": "411d5755ceec88de37139e004e7fc1f481a0e7836127d3533a4f2669321654b4"
+      },
+      {
+        "width": 320,
+        "observedWidth": 320,
+        "scrollWidth": 320,
+        "motion": "reduce",
+        "mediaMatches": true,
+        "cssOverride": false,
+        "screenshot": "evidence/successor-320-reduce-real/bab6-3-akhir.png",
+        "screenshotSha256": "4bb847458c7f7e4db2374d5fc5c61aa2bc2aa9eefff754cb3c3171cb62f0efea"
+      },
+      {
+        "width": 390,
+        "observedWidth": 390,
+        "scrollWidth": 390,
+        "motion": "normal",
+        "mediaMatches": false,
+        "cssOverride": false,
+        "screenshot": "evidence/successor-390-no-preference-real/bab6-3-akhir.png",
+        "screenshotSha256": "3a362cde7f3b19ae62da2639fa3dc9fd0ef03ec13a1fb171db88d016a933a87f"
+      },
+      {
+        "width": 390,
+        "observedWidth": 390,
+        "scrollWidth": 390,
+        "motion": "reduce",
+        "mediaMatches": true,
+        "cssOverride": false,
+        "screenshot": "evidence/successor-390-reduce-real/bab6-3-akhir.png",
+        "screenshotSha256": "70f7c3c2b76d0cf753e5a4f3ce8f409aa197e0dd124fbafc2bd906f633763a6a"
+      },
+      {
+        "width": 768,
+        "observedWidth": 768,
+        "scrollWidth": 768,
+        "motion": "normal",
+        "mediaMatches": false,
+        "cssOverride": false,
+        "screenshot": "evidence/successor-768-no-preference-real/bab6-3-akhir.png",
+        "screenshotSha256": "5778eba7edbbafb93ca53f99a62726cd0055798377050b32806b351eb630c7fd"
+      },
+      {
+        "width": 768,
+        "observedWidth": 768,
+        "scrollWidth": 768,
+        "motion": "reduce",
+        "mediaMatches": true,
+        "cssOverride": false,
+        "screenshot": "evidence/successor-768-reduce-real/bab6-3-akhir.png",
+        "screenshotSha256": "112edf47c77b8f1f5014e5ac761d3440222f9231865a2c4b8364100f8f2d45b6"
+      },
+      {
+        "width": 1024,
+        "observedWidth": 1024,
+        "scrollWidth": 1024,
+        "motion": "normal",
+        "mediaMatches": false,
+        "cssOverride": false,
+        "screenshot": "evidence/successor-1024-no-preference-real/bab6-3-akhir.png",
+        "screenshotSha256": "93ab671f4530148189234b20efd9c5a85fe0b136f307bb143f9c0f4d2ed152bd"
+      },
+      {
+        "width": 1024,
+        "observedWidth": 1024,
+        "scrollWidth": 1024,
+        "motion": "reduce",
+        "mediaMatches": true,
+        "cssOverride": false,
+        "screenshot": "evidence/successor-1024-reduce-real/bab6-3-akhir.png",
+        "screenshotSha256": "ec72a729edc3238cd4e78560f905084c0ab4387204394236176bca237dd976c0"
+      }
+    ],
+    "geometry": [
+      {
+        "name": "pan-empty-load-reset",
+        "expected": 2,
+        "observed": 2,
+        "unique": 2,
+        "inBounds": 2,
+        "maxOffsetPx": 0,
+        "empty": [
+          {
+            "rim": 539.5594482421875,
+            "objects": []
+          },
+          {
+            "rim": 539.5594482421875,
+            "objects": []
+          }
+        ],
+        "loaded": [
+          {
+            "rim": 550.5003662109375,
+            "objects": [
+              {
+                "raster": "ready",
+                "w": 35.01093750000001,
+                "h": 22.611230468750023,
+                "centerInPan": true,
+                "gap": 0.7293701171875,
+                "inFigure": true
+              }
+            ]
+          },
+          {
+            "rim": 528.6185302734375,
+            "objects": [
+              {
+                "raster": "ready",
+                "w": 35.01093750000001,
+                "h": 22.611230468750023,
+                "centerInPan": true,
+                "gap": 0.7293701171875,
+                "inFigure": true
+              }
+            ]
+          }
+        ],
+        "reset": [
+          {
+            "rim": 539.5594482421875,
+            "objects": []
+          },
+          {
+            "rim": 539.5594482421875,
+            "objects": []
+          }
+        ],
+        "width": 320,
+        "mode": "reduce"
+      },
+      {
+        "name": "pan-empty-load-reset",
+        "expected": 2,
+        "observed": 2,
+        "unique": 2,
+        "inBounds": 2,
+        "maxOffsetPx": 0,
+        "empty": [
+          {
+            "rim": 529.1637573242188,
+            "objects": []
+          },
+          {
+            "rim": 529.1637573242188,
+            "objects": []
+          }
+        ],
+        "loaded": [
+          {
+            "rim": 543.1925659179688,
+            "objects": [
+              {
+                "raster": "ready",
+                "w": 44.89218749999999,
+                "h": 28.992871093750068,
+                "centerInPan": true,
+                "gap": 0.93524169921875,
+                "inFigure": true
+              }
+            ]
+          },
+          {
+            "rim": 515.1349487304688,
+            "objects": [
+              {
+                "raster": "ready",
+                "w": 44.89218749999998,
+                "h": 28.99287109375001,
+                "centerInPan": true,
+                "gap": 0.93524169921875,
+                "inFigure": true
+              }
+            ]
+          }
+        ],
+        "reset": [
+          {
+            "rim": 529.1637573242188,
+            "objects": []
+          },
+          {
+            "rim": 529.1637573242188,
+            "objects": []
+          }
+        ],
+        "width": 390,
+        "mode": "no-preference"
+      },
+      {
+        "name": "pan-empty-load-reset",
+        "expected": 2,
+        "observed": 2,
+        "unique": 2,
+        "inBounds": 2,
+        "maxOffsetPx": 0,
+        "empty": [
+          {
+            "rim": 490.45623779296875,
+            "objects": []
+          },
+          {
+            "rim": 490.45623779296875,
+            "objects": []
+          }
+        ],
+        "loaded": [
+          {
+            "rim": 509.95623779296875,
+            "objects": [
+              {
+                "raster": "ready",
+                "w": 62.39999999999998,
+                "h": 40.30000000000001,
+                "centerInPan": true,
+                "gap": 1.29998779296875,
+                "inFigure": true
+              }
+            ]
+          },
+          {
+            "rim": 470.95623779296875,
+            "objects": [
+              {
+                "raster": "ready",
+                "w": 62.400000000000034,
+                "h": 40.30000000000001,
+                "centerInPan": true,
+                "gap": 1.29998779296875,
+                "inFigure": true
+              }
+            ]
+          }
+        ],
+        "reset": [
+          {
+            "rim": 490.45623779296875,
+            "objects": []
+          },
+          {
+            "rim": 490.45623779296875,
+            "objects": []
+          }
+        ],
+        "width": 768,
+        "mode": "reduce"
+      },
+      {
+        "name": "pan-empty-load-reset",
+        "expected": 2,
+        "observed": 2,
+        "unique": 2,
+        "inBounds": 2,
+        "maxOffsetPx": 0,
+        "empty": [
+          {
+            "rim": 491.73748779296875,
+            "objects": []
+          },
+          {
+            "rim": 491.73748779296875,
+            "objects": []
+          }
+        ],
+        "loaded": [
+          {
+            "rim": 511.03460693359375,
+            "objects": [
+              {
+                "raster": "ready",
+                "w": 62.39999999999998,
+                "h": 40.30000000000001,
+                "centerInPan": true,
+                "gap": 1.3000025749206543,
+                "inFigure": true
+              }
+            ]
+          },
+          {
+            "rim": 472.4403991699219,
+            "objects": [
+              {
+                "raster": "ready",
+                "w": 62.40000000000009,
+                "h": 40.30000000000001,
+                "centerInPan": true,
+                "gap": 1.3000035285949707,
+                "inFigure": true
+              }
+            ]
+          }
+        ],
+        "reset": [
+          {
+            "rim": 491.73748779296875,
+            "objects": []
+          },
+          {
+            "rim": 491.73748779296875,
+            "objects": []
+          }
+        ],
+        "width": 1024,
+        "mode": "no-preference"
+      }
+    ],
+    "cases": {
+      "story-pair": {
+        "pass": true,
+        "evidence": "evidence/kenali-jisim-successor-case.json",
+        "evidenceSha256": "a43be5898d588d409fcd44fd9b37d0d5fd268c40e29fe39c5627a908c06ce458"
+      },
+      "diagram-counts": {
+        "pass": true,
+        "evidence": "evidence/kenali-jisim-successor-case.json",
+        "evidenceSha256": "a43be5898d588d409fcd44fd9b37d0d5fd268c40e29fe39c5627a908c06ce458"
+      },
+      "wrong-retry": {
+        "pass": true,
+        "evidence": "evidence/kenali-jisim-successor-case.json",
+        "evidenceSha256": "a43be5898d588d409fcd44fd9b37d0d5fd268c40e29fe39c5627a908c06ce458"
+      },
+      "reset": {
+        "pass": true,
+        "evidence": "evidence/kenali-jisim-successor-case.json",
+        "evidenceSha256": "a43be5898d588d409fcd44fd9b37d0d5fd268c40e29fe39c5627a908c06ce458"
+      },
+      "no-early-reveal": {
+        "pass": true,
+        "evidence": "evidence/kenali-jisim-successor-case.json",
+        "evidenceSha256": "a43be5898d588d409fcd44fd9b37d0d5fd268c40e29fe39c5627a908c06ce458"
+      },
+      "quiz-and-bonus": {
+        "pass": true,
+        "evidence": "evidence/kenali-jisim-successor-case.json",
+        "evidenceSha256": "a43be5898d588d409fcd44fd9b37d0d5fd268c40e29fe39c5627a908c06ce458"
+      },
+      "asset-fallback": {
+        "pass": true,
+        "evidence": "evidence/kenali-jisim-successor-case.json",
+        "evidenceSha256": "a43be5898d588d409fcd44fd9b37d0d5fd268c40e29fe39c5627a908c06ce458"
+      }
+    },
+    "assets": {
+      "kenali-jisim:opening": {
+        "url": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/acdeade70b8e4b8f57257e52e6750737_generated_c9724509.jpg",
+        "file": "art/acdeade70b8e4b8f57257e52e6750737_generated_c9724509.jpg",
+        "sha256": "8ba650e2ce0c8b51ca31c356e6b7a967de10173a6e552e536f61e03cc7e4d7eb"
+      },
+      "kenali-jisim:ending": {
+        "url": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/090842a996bf36453f547e6073509617_generated_b1b7471b.jpg",
+        "file": "art/090842a996bf36453f547e6073509617_generated_b1b7471b.jpg",
+        "sha256": "dcc655b8f7382445f17b33639d76858a5d42f130eebe2f506131f683712b0f3e"
+      }
+    }
+  },
+  "6/kenali-cecair": {
+    "version": "b0e3292089f226d7f3700fa26678f626b724b31f42e3d044ce9c94a10a02e375",
+    "artifact": "chromium-isolated-studio-draft-successor:3fe7c02a76262fa53a819a9bf00f09cf4c94dd27",
+    "engine": "browser",
+    "suite": "browser/successor.mjs",
+    "suiteHash": "7cdb4b4634d1eddf92252571d2f4f29506a0b9b28d491da12c7294e431c02d09",
+    "buildHash": "ed9df8d3ca6ccbcbefb788ff967b20642b189937440ae01dc22bf9a899f46bdf",
+    "buildFiles": [
+      "site/badges-HKNOPZ3S.mp3",
+      "site/build-files.sha",
+      "site/draft-commit.txt",
+      "site/fixture.css",
+      "site/fixture.js",
+      "site/hint-7SWM3XGE.mp3",
+      "site/index.html",
+      "site/langkah-pertama-DNO4BQAT.webp",
+      "site/lesson-PPA7KDAI.mp3",
+      "site/main.css",
+      "site/round-GZAKOSQP.mp3",
+      "site/rpg_mascot_lexis_fox_1796126329001-ZMFRVBR6.jpg",
+      "site/rpg_mascot_numerix_owl_1796126330314-BL4BVLQS.jpg",
+      "site/rpg_mascot_rimau_tiger_1796126331413-BE25N5YO.jpg",
+      "site/rpg_mascot_shelldon_turtle_1796126331012-P7CFU55O.jpg",
+      "site/rpg_mascot_skyler_eagle_1796126330859-SEWCAHQW.jpg",
+      "site/rpg_mascot_sparky_mouse_1796126330030-ZFLCVST2.jpg",
+      "site/story-LQZ5GSO4.mp3",
+      "site/studyquest-draft/sukatan/air-di-pondok-rehat-misi-berjaya.webp",
+      "site/studyquest-draft/sukatan/air-di-pondok-rehat-misi.webp",
+      "site/studyquest-draft/sukatan/air-untuk-pokok-misi-berjaya.webp",
+      "site/studyquest-draft/sukatan/air-untuk-pokok-misi.webp",
+      "site/studyquest-draft/sukatan/siapkan-pondok-misi-berjaya.webp",
+      "site/studyquest-draft/sukatan/siapkan-pondok-misi.webp",
+      "site/studyquest-numerix-menetas-F426KWR6.wav",
+      "site/studyquest-sambutan-ceria-S3I2JSBW.mp3",
+      "site/studyquest-syiling-ting-D5WHYM5S.wav",
+      "site/sukatan-depa-realistik-COMQOMDT.jpg",
+      "site/sukatan-jengkal-realistik-K67F3SMI.jpg",
+      "site/sukatan-langkah-realistik-GPO35VXC.jpg",
+      "site/suku_penyu_mascot_1785919182374-GWZ2BXJO.jpg",
+      "site/wallet-QV3LT2BJ.mp3",
+      "site/welcome-RDJCBTZ7.mp3"
+    ],
+    "screens": [
+      {
+        "width": 320,
+        "observedWidth": 320,
+        "scrollWidth": 320,
+        "motion": "normal",
+        "mediaMatches": false,
+        "cssOverride": false,
+        "screenshot": "evidence/successor-320-no-preference-real/bab6-5-akhir.png",
+        "screenshotSha256": "2cedf93d9518f632b656525512ae81601f82a2070211dcc5592d5bc25132b6d9"
+      },
+      {
+        "width": 320,
+        "observedWidth": 320,
+        "scrollWidth": 320,
+        "motion": "reduce",
+        "mediaMatches": true,
+        "cssOverride": false,
+        "screenshot": "evidence/successor-320-reduce-real/bab6-5-akhir.png",
+        "screenshotSha256": "04aea0ca13bff496e4dd9455c183ff554bd5e6be2f7767de881d24f8442a087e"
+      },
+      {
+        "width": 390,
+        "observedWidth": 390,
+        "scrollWidth": 390,
+        "motion": "normal",
+        "mediaMatches": false,
+        "cssOverride": false,
+        "screenshot": "evidence/successor-390-no-preference-real/bab6-5-akhir.png",
+        "screenshotSha256": "eb1b775ad20f112316bdba2ccae27fa44e15f9fca46b0255e874087f92e8f95f"
+      },
+      {
+        "width": 390,
+        "observedWidth": 390,
+        "scrollWidth": 390,
+        "motion": "reduce",
+        "mediaMatches": true,
+        "cssOverride": false,
+        "screenshot": "evidence/successor-390-reduce-real/bab6-5-akhir.png",
+        "screenshotSha256": "bee176cfe1287a2c2c3518e99a5da29e2b83d3a44a22e39e9aea55fef0020dd3"
+      },
+      {
+        "width": 768,
+        "observedWidth": 768,
+        "scrollWidth": 768,
+        "motion": "normal",
+        "mediaMatches": false,
+        "cssOverride": false,
+        "screenshot": "evidence/successor-768-no-preference-real/bab6-5-akhir.png",
+        "screenshotSha256": "383481bcac957179053c066de76470a7ddfe739ef09025375bd8b66e659151ba"
+      },
+      {
+        "width": 768,
+        "observedWidth": 768,
+        "scrollWidth": 768,
+        "motion": "reduce",
+        "mediaMatches": true,
+        "cssOverride": false,
+        "screenshot": "evidence/successor-768-reduce-real/bab6-5-akhir.png",
+        "screenshotSha256": "15caed2fdf27e3f4a808b192d18fd5f19b0a57b53b62798cae91da4becf1e8eb"
+      },
+      {
+        "width": 1024,
+        "observedWidth": 1024,
+        "scrollWidth": 1024,
+        "motion": "normal",
+        "mediaMatches": false,
+        "cssOverride": false,
+        "screenshot": "evidence/successor-1024-no-preference-real/bab6-5-akhir.png",
+        "screenshotSha256": "5ac838524a120fb5f2fe3195693542339cb040448e87d8c5bc849613887c1c98"
+      },
+      {
+        "width": 1024,
+        "observedWidth": 1024,
+        "scrollWidth": 1024,
+        "motion": "reduce",
+        "mediaMatches": true,
+        "cssOverride": false,
+        "screenshot": "evidence/successor-1024-reduce-real/bab6-5-akhir.png",
+        "screenshotSha256": "022e964d8163a8c0a491232895ef32566eb19c3254991358dab5c3f89e09b9e7"
+      }
+    ],
+    "geometry": [
+      {
+        "name": "quarter-levels",
+        "width": 320,
+        "mode": "reduce",
+        "expected": 4,
+        "observed": 4,
+        "inBounds": 4,
+        "unique": 4,
+        "maxOffsetPx": 0.00006103515625
+      },
+      {
+        "name": "quarter-levels",
+        "width": 320,
+        "mode": "no-preference",
+        "expected": 4,
+        "observed": 4,
+        "inBounds": 4,
+        "unique": 4,
+        "maxOffsetPx": 0.00006103515625
+      },
+      {
+        "name": "quarter-levels",
+        "width": 390,
+        "mode": "reduce",
+        "expected": 4,
+        "observed": 4,
+        "inBounds": 4,
+        "unique": 4,
+        "maxOffsetPx": 0.00006103515625
+      },
+      {
+        "name": "quarter-levels",
+        "width": 390,
+        "mode": "no-preference",
+        "expected": 4,
+        "observed": 4,
+        "inBounds": 4,
+        "unique": 4,
+        "maxOffsetPx": 0.00006103515625
+      },
+      {
+        "name": "quarter-levels",
+        "width": 768,
+        "mode": "reduce",
+        "expected": 4,
+        "observed": 4,
+        "inBounds": 4,
+        "unique": 4,
+        "maxOffsetPx": 0.000030517578125
+      },
+      {
+        "name": "quarter-levels",
+        "width": 768,
+        "mode": "no-preference",
+        "expected": 4,
+        "observed": 4,
+        "inBounds": 4,
+        "unique": 4,
+        "maxOffsetPx": 0.000030517578125
+      },
+      {
+        "name": "quarter-levels",
+        "width": 1024,
+        "mode": "reduce",
+        "expected": 4,
+        "observed": 4,
+        "inBounds": 4,
+        "unique": 4,
+        "maxOffsetPx": 0.000030517578125
+      },
+      {
+        "name": "quarter-levels",
+        "width": 1024,
+        "mode": "no-preference",
+        "expected": 4,
+        "observed": 4,
+        "inBounds": 4,
+        "unique": 4,
+        "maxOffsetPx": 0.000030517578125
+      },
+      {
+        "name": "quarter-levels",
+        "width": 390,
+        "mode": "reduce",
+        "expected": 4,
+        "observed": 4,
+        "inBounds": 4,
+        "unique": 4,
+        "maxOffsetPx": 0.00006103515625
+      }
+    ],
+    "cases": {
+      "story-pair": {
+        "pass": true,
+        "evidence": "evidence/kenali-cecair-successor-case.json",
+        "evidenceSha256": "10699396cd85b608b67dd40c33b9e1b29bf5da5cb8c0cb96adb60febf1c0ccab"
+      },
+      "diagram-counts": {
+        "pass": true,
+        "evidence": "evidence/kenali-cecair-successor-case.json",
+        "evidenceSha256": "10699396cd85b608b67dd40c33b9e1b29bf5da5cb8c0cb96adb60febf1c0ccab"
+      },
+      "wrong-retry": {
+        "pass": true,
+        "evidence": "evidence/kenali-cecair-successor-case.json",
+        "evidenceSha256": "10699396cd85b608b67dd40c33b9e1b29bf5da5cb8c0cb96adb60febf1c0ccab"
+      },
+      "reset": {
+        "pass": true,
+        "evidence": "evidence/kenali-cecair-successor-case.json",
+        "evidenceSha256": "10699396cd85b608b67dd40c33b9e1b29bf5da5cb8c0cb96adb60febf1c0ccab"
+      },
+      "no-early-reveal": {
+        "pass": true,
+        "evidence": "evidence/kenali-cecair-successor-case.json",
+        "evidenceSha256": "10699396cd85b608b67dd40c33b9e1b29bf5da5cb8c0cb96adb60febf1c0ccab"
+      },
+      "quiz-and-bonus": {
+        "pass": true,
+        "evidence": "evidence/kenali-cecair-successor-case.json",
+        "evidenceSha256": "10699396cd85b608b67dd40c33b9e1b29bf5da5cb8c0cb96adb60febf1c0ccab"
+      },
+      "asset-fallback": {
+        "pass": true,
+        "evidence": "evidence/kenali-cecair-successor-case.json",
+        "evidenceSha256": "10699396cd85b608b67dd40c33b9e1b29bf5da5cb8c0cb96adb60febf1c0ccab"
+      }
+    },
+    "assets": {
+      "kenali-cecair:opening": {
+        "url": "/studyquest-draft/sukatan/air-di-pondok-rehat-misi.webp",
+        "file": "site/studyquest-draft/sukatan/air-di-pondok-rehat-misi.webp",
+        "sha256": "2ef3d4b99210365d2cd5a03854d9ec47763a86e260cec35043f7bcd1bd963ad2"
+      },
+      "kenali-cecair:ending": {
+        "url": "/studyquest-draft/sukatan/air-di-pondok-rehat-misi-berjaya.webp",
+        "file": "site/studyquest-draft/sukatan/air-di-pondok-rehat-misi-berjaya.webp",
+        "sha256": "49f42444f3c67fbef09c240614d401d4ca8e09c1bf5431b6d3e4c06b2d79cda2"
+      }
+    }
+  },
+  "6/sukat-cecair": {
+    "version": "128731c554e942f8ba0e1c447bc819c678a77a0ef203b18975cd4017dba9f6dc",
+    "artifact": "chromium-isolated-studio-draft-successor:3fe7c02a76262fa53a819a9bf00f09cf4c94dd27",
+    "engine": "browser",
+    "suite": "browser/successor.mjs",
+    "suiteHash": "7cdb4b4634d1eddf92252571d2f4f29506a0b9b28d491da12c7294e431c02d09",
+    "buildHash": "ed9df8d3ca6ccbcbefb788ff967b20642b189937440ae01dc22bf9a899f46bdf",
+    "buildFiles": [
+      "site/badges-HKNOPZ3S.mp3",
+      "site/build-files.sha",
+      "site/draft-commit.txt",
+      "site/fixture.css",
+      "site/fixture.js",
+      "site/hint-7SWM3XGE.mp3",
+      "site/index.html",
+      "site/langkah-pertama-DNO4BQAT.webp",
+      "site/lesson-PPA7KDAI.mp3",
+      "site/main.css",
+      "site/round-GZAKOSQP.mp3",
+      "site/rpg_mascot_lexis_fox_1796126329001-ZMFRVBR6.jpg",
+      "site/rpg_mascot_numerix_owl_1796126330314-BL4BVLQS.jpg",
+      "site/rpg_mascot_rimau_tiger_1796126331413-BE25N5YO.jpg",
+      "site/rpg_mascot_shelldon_turtle_1796126331012-P7CFU55O.jpg",
+      "site/rpg_mascot_skyler_eagle_1796126330859-SEWCAHQW.jpg",
+      "site/rpg_mascot_sparky_mouse_1796126330030-ZFLCVST2.jpg",
+      "site/story-LQZ5GSO4.mp3",
+      "site/studyquest-draft/sukatan/air-di-pondok-rehat-misi-berjaya.webp",
+      "site/studyquest-draft/sukatan/air-di-pondok-rehat-misi.webp",
+      "site/studyquest-draft/sukatan/air-untuk-pokok-misi-berjaya.webp",
+      "site/studyquest-draft/sukatan/air-untuk-pokok-misi.webp",
+      "site/studyquest-draft/sukatan/siapkan-pondok-misi-berjaya.webp",
+      "site/studyquest-draft/sukatan/siapkan-pondok-misi.webp",
+      "site/studyquest-numerix-menetas-F426KWR6.wav",
+      "site/studyquest-sambutan-ceria-S3I2JSBW.mp3",
+      "site/studyquest-syiling-ting-D5WHYM5S.wav",
+      "site/sukatan-depa-realistik-COMQOMDT.jpg",
+      "site/sukatan-jengkal-realistik-K67F3SMI.jpg",
+      "site/sukatan-langkah-realistik-GPO35VXC.jpg",
+      "site/suku_penyu_mascot_1785919182374-GWZ2BXJO.jpg",
+      "site/wallet-QV3LT2BJ.mp3",
+      "site/welcome-RDJCBTZ7.mp3"
+    ],
+    "screens": [
+      {
+        "width": 320,
+        "observedWidth": 320,
+        "scrollWidth": 320,
+        "motion": "normal",
+        "mediaMatches": false,
+        "cssOverride": false,
+        "screenshot": "evidence/successor-320-no-preference-real/bab6-6-akhir.png",
+        "screenshotSha256": "308bcad6daffd33239d5c1747946bc9c816a8a686a9fde6e0cb070b1afb31fe9"
+      },
+      {
+        "width": 320,
+        "observedWidth": 320,
+        "scrollWidth": 320,
+        "motion": "reduce",
+        "mediaMatches": true,
+        "cssOverride": false,
+        "screenshot": "evidence/successor-320-reduce-real/bab6-6-akhir.png",
+        "screenshotSha256": "3fde985c299002c5933a91bd1978c98127d3fd0925c67633698ce38c227f4cf2"
+      },
+      {
+        "width": 390,
+        "observedWidth": 390,
+        "scrollWidth": 390,
+        "motion": "normal",
+        "mediaMatches": false,
+        "cssOverride": false,
+        "screenshot": "evidence/successor-390-no-preference-real/bab6-6-akhir.png",
+        "screenshotSha256": "99f8eb243e0dd12f4fe8feb8c3e3ee5d134a7c41fae95aadd1c552ba7d817058"
+      },
+      {
+        "width": 390,
+        "observedWidth": 390,
+        "scrollWidth": 390,
+        "motion": "reduce",
+        "mediaMatches": true,
+        "cssOverride": false,
+        "screenshot": "evidence/successor-390-reduce-real/bab6-6-akhir.png",
+        "screenshotSha256": "ff6f03866dd56d47cec67a528f41f83b8c15eac8673ce64f770914f0de9ca69a"
+      },
+      {
+        "width": 768,
+        "observedWidth": 768,
+        "scrollWidth": 768,
+        "motion": "normal",
+        "mediaMatches": false,
+        "cssOverride": false,
+        "screenshot": "evidence/successor-768-no-preference-real/bab6-6-akhir.png",
+        "screenshotSha256": "b259c87207969f1218805f56a658a29602012ca179a8a73e6794f1dcebb0e6e0"
+      },
+      {
+        "width": 768,
+        "observedWidth": 768,
+        "scrollWidth": 768,
+        "motion": "reduce",
+        "mediaMatches": true,
+        "cssOverride": false,
+        "screenshot": "evidence/successor-768-reduce-real/bab6-6-akhir.png",
+        "screenshotSha256": "ed235fd4b5f84e271ae7e82ec0a9174467a2150d847e730fdb253c1da91f2a25"
+      },
+      {
+        "width": 1024,
+        "observedWidth": 1024,
+        "scrollWidth": 1024,
+        "motion": "normal",
+        "mediaMatches": false,
+        "cssOverride": false,
+        "screenshot": "evidence/successor-1024-no-preference-real/bab6-6-akhir.png",
+        "screenshotSha256": "2c6deaa5846042d60777c73d6fa50d802391c4b1790220c5165364be4621036f"
+      },
+      {
+        "width": 1024,
+        "observedWidth": 1024,
+        "scrollWidth": 1024,
+        "motion": "reduce",
+        "mediaMatches": true,
+        "cssOverride": false,
+        "screenshot": "evidence/successor-1024-reduce-real/bab6-6-akhir.png",
+        "screenshotSha256": "6ee76419cd3085bfe10b3c29b9de89c6977f37ca5b8fc29c4e052a111b6a8d01"
+      }
+    ],
+    "geometry": [
+      {
+        "name": "same-pour-volume",
+        "width": 320,
+        "mode": "reduce",
+        "expected": 2,
+        "observed": 2,
+        "inBounds": 2,
+        "unique": 2,
+        "maxOffsetPx": 0
+      },
+      {
+        "name": "same-pour-volume",
+        "width": 320,
+        "mode": "no-preference",
+        "expected": 2,
+        "observed": 2,
+        "inBounds": 2,
+        "unique": 2,
+        "maxOffsetPx": 0
+      },
+      {
+        "name": "same-pour-volume",
+        "width": 390,
+        "mode": "reduce",
+        "expected": 2,
+        "observed": 2,
+        "inBounds": 2,
+        "unique": 2,
+        "maxOffsetPx": 0
+      },
+      {
+        "name": "same-pour-volume",
+        "width": 390,
+        "mode": "no-preference",
+        "expected": 2,
+        "observed": 2,
+        "inBounds": 2,
+        "unique": 2,
+        "maxOffsetPx": 0
+      },
+      {
+        "name": "same-pour-volume",
+        "width": 768,
+        "mode": "reduce",
+        "expected": 2,
+        "observed": 2,
+        "inBounds": 2,
+        "unique": 2,
+        "maxOffsetPx": 0
+      },
+      {
+        "name": "same-pour-volume",
+        "width": 768,
+        "mode": "no-preference",
+        "expected": 2,
+        "observed": 2,
+        "inBounds": 2,
+        "unique": 2,
+        "maxOffsetPx": 0
+      },
+      {
+        "name": "same-pour-volume",
+        "width": 1024,
+        "mode": "reduce",
+        "expected": 2,
+        "observed": 2,
+        "inBounds": 2,
+        "unique": 2,
+        "maxOffsetPx": 0
+      },
+      {
+        "name": "same-pour-volume",
+        "width": 1024,
+        "mode": "no-preference",
+        "expected": 2,
+        "observed": 2,
+        "inBounds": 2,
+        "unique": 2,
+        "maxOffsetPx": 0
+      },
+      {
+        "name": "same-pour-volume",
+        "width": 390,
+        "mode": "reduce",
+        "expected": 2,
+        "observed": 2,
+        "inBounds": 2,
+        "unique": 2,
+        "maxOffsetPx": 0
+      }
+    ],
+    "cases": {
+      "story-pair": {
+        "pass": true,
+        "evidence": "evidence/sukat-cecair-successor-case.json",
+        "evidenceSha256": "8d28e21d0ac10a67bed286197c59e77d856b43007c4ce0bc34864e8f374ba781"
+      },
+      "diagram-counts": {
+        "pass": true,
+        "evidence": "evidence/sukat-cecair-successor-case.json",
+        "evidenceSha256": "8d28e21d0ac10a67bed286197c59e77d856b43007c4ce0bc34864e8f374ba781"
+      },
+      "wrong-retry": {
+        "pass": true,
+        "evidence": "evidence/sukat-cecair-successor-case.json",
+        "evidenceSha256": "8d28e21d0ac10a67bed286197c59e77d856b43007c4ce0bc34864e8f374ba781"
+      },
+      "reset": {
+        "pass": true,
+        "evidence": "evidence/sukat-cecair-successor-case.json",
+        "evidenceSha256": "8d28e21d0ac10a67bed286197c59e77d856b43007c4ce0bc34864e8f374ba781"
+      },
+      "no-early-reveal": {
+        "pass": true,
+        "evidence": "evidence/sukat-cecair-successor-case.json",
+        "evidenceSha256": "8d28e21d0ac10a67bed286197c59e77d856b43007c4ce0bc34864e8f374ba781"
+      },
+      "quiz-and-bonus": {
+        "pass": true,
+        "evidence": "evidence/sukat-cecair-successor-case.json",
+        "evidenceSha256": "8d28e21d0ac10a67bed286197c59e77d856b43007c4ce0bc34864e8f374ba781"
+      },
+      "asset-fallback": {
+        "pass": true,
+        "evidence": "evidence/sukat-cecair-successor-case.json",
+        "evidenceSha256": "8d28e21d0ac10a67bed286197c59e77d856b43007c4ce0bc34864e8f374ba781"
+      }
+    },
+    "assets": {
+      "sukat-cecair:opening": {
+        "url": "/studyquest-draft/sukatan/air-untuk-pokok-misi.webp",
+        "file": "site/studyquest-draft/sukatan/air-untuk-pokok-misi.webp",
+        "sha256": "aea20f69fd835b658689fcb9b1d970568036ac1d056b284b4d8398c5b3575551"
+      },
+      "sukat-cecair:ending": {
+        "url": "/studyquest-draft/sukatan/air-untuk-pokok-misi-berjaya.webp",
+        "file": "site/studyquest-draft/sukatan/air-untuk-pokok-misi-berjaya.webp",
+        "sha256": "e7e1f3064d5b0971a216a9a539d458a5befc1754a3a719b854590019e101cd98"
+      }
+    }
+  },
+  "6/selesaikan-sukatan": {
+    "version": "bf5177b61a2d99eec2fc07926ab2f023d8ae73b17c324349a46c1faaf2a8e783",
+    "artifact": "chromium-isolated-studio-draft-successor:3fe7c02a76262fa53a819a9bf00f09cf4c94dd27",
+    "engine": "browser",
+    "suite": "browser/successor.mjs",
+    "suiteHash": "7cdb4b4634d1eddf92252571d2f4f29506a0b9b28d491da12c7294e431c02d09",
+    "buildHash": "ed9df8d3ca6ccbcbefb788ff967b20642b189937440ae01dc22bf9a899f46bdf",
+    "buildFiles": [
+      "site/badges-HKNOPZ3S.mp3",
+      "site/build-files.sha",
+      "site/draft-commit.txt",
+      "site/fixture.css",
+      "site/fixture.js",
+      "site/hint-7SWM3XGE.mp3",
+      "site/index.html",
+      "site/langkah-pertama-DNO4BQAT.webp",
+      "site/lesson-PPA7KDAI.mp3",
+      "site/main.css",
+      "site/round-GZAKOSQP.mp3",
+      "site/rpg_mascot_lexis_fox_1796126329001-ZMFRVBR6.jpg",
+      "site/rpg_mascot_numerix_owl_1796126330314-BL4BVLQS.jpg",
+      "site/rpg_mascot_rimau_tiger_1796126331413-BE25N5YO.jpg",
+      "site/rpg_mascot_shelldon_turtle_1796126331012-P7CFU55O.jpg",
+      "site/rpg_mascot_skyler_eagle_1796126330859-SEWCAHQW.jpg",
+      "site/rpg_mascot_sparky_mouse_1796126330030-ZFLCVST2.jpg",
+      "site/story-LQZ5GSO4.mp3",
+      "site/studyquest-draft/sukatan/air-di-pondok-rehat-misi-berjaya.webp",
+      "site/studyquest-draft/sukatan/air-di-pondok-rehat-misi.webp",
+      "site/studyquest-draft/sukatan/air-untuk-pokok-misi-berjaya.webp",
+      "site/studyquest-draft/sukatan/air-untuk-pokok-misi.webp",
+      "site/studyquest-draft/sukatan/siapkan-pondok-misi-berjaya.webp",
+      "site/studyquest-draft/sukatan/siapkan-pondok-misi.webp",
+      "site/studyquest-numerix-menetas-F426KWR6.wav",
+      "site/studyquest-sambutan-ceria-S3I2JSBW.mp3",
+      "site/studyquest-syiling-ting-D5WHYM5S.wav",
+      "site/sukatan-depa-realistik-COMQOMDT.jpg",
+      "site/sukatan-jengkal-realistik-K67F3SMI.jpg",
+      "site/sukatan-langkah-realistik-GPO35VXC.jpg",
+      "site/suku_penyu_mascot_1785919182374-GWZ2BXJO.jpg",
+      "site/wallet-QV3LT2BJ.mp3",
+      "site/welcome-RDJCBTZ7.mp3"
+    ],
+    "screens": [
+      {
+        "width": 320,
+        "observedWidth": 320,
+        "scrollWidth": 320,
+        "motion": "normal",
+        "mediaMatches": false,
+        "cssOverride": false,
+        "screenshot": "evidence/successor-320-no-preference-real/bab6-7-akhir.png",
+        "screenshotSha256": "b93c01c05d16f3b49c570c8ea7f04b130fb48f5c87f57bc7a7e62e6e56de9a23"
+      },
+      {
+        "width": 320,
+        "observedWidth": 320,
+        "scrollWidth": 320,
+        "motion": "reduce",
+        "mediaMatches": true,
+        "cssOverride": false,
+        "screenshot": "evidence/successor-320-reduce-real/bab6-7-akhir.png",
+        "screenshotSha256": "fa8ba89953d63bb4de4511da0ba1a25bbbd3b6c5c33aa1354c8fc666382ee808"
+      },
+      {
+        "width": 390,
+        "observedWidth": 390,
+        "scrollWidth": 390,
+        "motion": "normal",
+        "mediaMatches": false,
+        "cssOverride": false,
+        "screenshot": "evidence/successor-390-no-preference-real/bab6-7-akhir.png",
+        "screenshotSha256": "dfd64c1073c87801e1e1c63a5055f01fbc240c0bb89e2119b8afed3ac6adb205"
+      },
+      {
+        "width": 390,
+        "observedWidth": 390,
+        "scrollWidth": 390,
+        "motion": "reduce",
+        "mediaMatches": true,
+        "cssOverride": false,
+        "screenshot": "evidence/successor-390-reduce-real/bab6-7-akhir.png",
+        "screenshotSha256": "3bfe5aa4eea9d130c416e152cece9604f2cc333378e28e1cd2a0871e7b8ee0f6"
+      },
+      {
+        "width": 768,
+        "observedWidth": 768,
+        "scrollWidth": 768,
+        "motion": "normal",
+        "mediaMatches": false,
+        "cssOverride": false,
+        "screenshot": "evidence/successor-768-no-preference-real/bab6-7-akhir.png",
+        "screenshotSha256": "416a7469b936c9fc92de584d88a8be953a498d5835d588d5955eceb859a4058d"
+      },
+      {
+        "width": 768,
+        "observedWidth": 768,
+        "scrollWidth": 768,
+        "motion": "reduce",
+        "mediaMatches": true,
+        "cssOverride": false,
+        "screenshot": "evidence/successor-768-reduce-real/bab6-7-akhir.png",
+        "screenshotSha256": "b928547a5979c314905158f8e4eb759f22b5efbe532f0c851cfb733dfa581045"
+      },
+      {
+        "width": 1024,
+        "observedWidth": 1024,
+        "scrollWidth": 1024,
+        "motion": "normal",
+        "mediaMatches": false,
+        "cssOverride": false,
+        "screenshot": "evidence/successor-1024-no-preference-real/bab6-7-akhir.png",
+        "screenshotSha256": "1bee2bf5900d9851bd94dab4ee33deef67453ddc7ecb449a824ad39dba44cdbd"
+      },
+      {
+        "width": 1024,
+        "observedWidth": 1024,
+        "scrollWidth": 1024,
+        "motion": "reduce",
+        "mediaMatches": true,
+        "cssOverride": false,
+        "screenshot": "evidence/successor-1024-reduce-real/bab6-7-akhir.png",
+        "screenshotSha256": "81048c156cc393c0728fa6ec4c5fd17c9b1c18357b3ff19b74d4ff4dc4838d77"
+      }
+    ],
+    "geometry": [
+      {
+        "name": "same-unit-match-and-volume-difference",
+        "expected": 24,
+        "observed": 24,
+        "unique": 24,
+        "inBounds": 24,
+        "maxOffsetPx": 0,
+        "counts": {
+          "Jarak dua tiang": [
+            {
+              "left": 69.69671630859375,
+              "right": 93.29547119140625,
+              "top": 523.619873046875,
+              "w": 23.5987548828125,
+              "h": 9.65045166015625,
+              "inBounds": true
+            },
+            {
+              "left": 95.07171630859375,
+              "right": 118.67046356201172,
+              "top": 523.619873046875,
+              "w": 23.59874725341797,
+              "h": 9.65045166015625,
+              "inBounds": true
+            },
+            {
+              "left": 120.44672393798828,
+              "right": 144.04547119140625,
+              "top": 523.619873046875,
+              "w": 23.59874725341797,
+              "h": 9.65045166015625,
+              "inBounds": true
+            },
+            {
+              "left": 145.82171630859375,
+              "right": 169.42047119140625,
+              "top": 523.619873046875,
+              "w": 23.5987548828125,
+              "h": 9.65045166015625,
+              "inBounds": true
+            },
+            {
+              "left": 171.19671630859375,
+              "right": 194.79547119140625,
+              "top": 523.619873046875,
+              "w": 23.5987548828125,
+              "h": 9.65045166015625,
+              "inBounds": true
+            },
+            {
+              "left": 196.57171630859375,
+              "right": 220.17047119140625,
+              "top": 523.619873046875,
+              "w": 23.5987548828125,
+              "h": 9.65045166015625,
+              "inBounds": true
+            }
+          ],
+          "Tali A": [
+            {
+              "left": 69.69671630859375,
+              "right": 93.29547119140625,
+              "top": 651.541748046875,
+              "w": 23.5987548828125,
+              "h": 9.65045166015625,
+              "inBounds": true
+            },
+            {
+              "left": 95.07171630859375,
+              "right": 118.67046356201172,
+              "top": 651.541748046875,
+              "w": 23.59874725341797,
+              "h": 9.65045166015625,
+              "inBounds": true
+            },
+            {
+              "left": 120.44672393798828,
+              "right": 144.04547119140625,
+              "top": 651.541748046875,
+              "w": 23.59874725341797,
+              "h": 9.65045166015625,
+              "inBounds": true
+            },
+            {
+              "left": 145.82171630859375,
+              "right": 169.42047119140625,
+              "top": 651.541748046875,
+              "w": 23.5987548828125,
+              "h": 9.65045166015625,
+              "inBounds": true
+            },
+            {
+              "left": 171.19671630859375,
+              "right": 194.79547119140625,
+              "top": 651.541748046875,
+              "w": 23.5987548828125,
+              "h": 9.65045166015625,
+              "inBounds": true
+            }
+          ],
+          "Tali B": [
+            {
+              "left": 69.69671630859375,
+              "right": 93.29547119140625,
+              "top": 779.463623046875,
+              "w": 23.5987548828125,
+              "h": 9.65045166015625,
+              "inBounds": true
+            },
+            {
+              "left": 95.07171630859375,
+              "right": 118.67046356201172,
+              "top": 779.463623046875,
+              "w": 23.59874725341797,
+              "h": 9.65045166015625,
+              "inBounds": true
+            },
+            {
+              "left": 120.44672393798828,
+              "right": 144.04547119140625,
+              "top": 779.463623046875,
+              "w": 23.59874725341797,
+              "h": 9.65045166015625,
+              "inBounds": true
+            },
+            {
+              "left": 145.82171630859375,
+              "right": 169.42047119140625,
+              "top": 779.463623046875,
+              "w": 23.5987548828125,
+              "h": 9.65045166015625,
+              "inBounds": true
+            },
+            {
+              "left": 171.19671630859375,
+              "right": 194.79547119140625,
+              "top": 779.463623046875,
+              "w": 23.5987548828125,
+              "h": 9.65045166015625,
+              "inBounds": true
+            },
+            {
+              "left": 196.57171630859375,
+              "right": 220.17047119140625,
+              "top": 779.463623046875,
+              "w": 23.5987548828125,
+              "h": 9.65045166015625,
+              "inBounds": true
+            }
+          ],
+          "Tali C": [
+            {
+              "left": 69.69671630859375,
+              "right": 93.29547119140625,
+              "top": 907.385498046875,
+              "w": 23.5987548828125,
+              "h": 9.65045166015625,
+              "inBounds": true
+            },
+            {
+              "left": 95.07171630859375,
+              "right": 118.67046356201172,
+              "top": 907.385498046875,
+              "w": 23.59874725341797,
+              "h": 9.65045166015625,
+              "inBounds": true
+            },
+            {
+              "left": 120.44672393798828,
+              "right": 144.04547119140625,
+              "top": 907.385498046875,
+              "w": 23.59874725341797,
+              "h": 9.65045166015625,
+              "inBounds": true
+            },
+            {
+              "left": 145.82171630859375,
+              "right": 169.42047119140625,
+              "top": 907.385498046875,
+              "w": 23.5987548828125,
+              "h": 9.65045166015625,
+              "inBounds": true
+            },
+            {
+              "left": 171.19671630859375,
+              "right": 194.79547119140625,
+              "top": 907.385498046875,
+              "w": 23.5987548828125,
+              "h": 9.65045166015625,
+              "inBounds": true
+            },
+            {
+              "left": 196.57171630859375,
+              "right": 220.17047119140625,
+              "top": 907.385498046875,
+              "w": 23.5987548828125,
+              "h": 9.65045166015625,
+              "inBounds": true
+            },
+            {
+              "left": 221.94671630859375,
+              "right": 245.54547119140625,
+              "top": 907.385498046875,
+              "w": 23.5987548828125,
+              "h": 9.65045166015625,
+              "inBounds": true
+            }
+          ]
+        },
+        "cap": {
+          "cups": 6,
+          "strikes": 2,
+          "remaining": 4
+        },
+        "width": 320,
+        "mode": "reduce"
+      },
+      {
+        "name": "same-unit-match-and-volume-difference",
+        "expected": 24,
+        "observed": 24,
+        "unique": 24,
+        "inBounds": 24,
+        "maxOffsetPx": 0,
+        "counts": {
+          "Jarak dua tiang": [
+            {
+              "left": 77.19490814208984,
+              "right": 107.98063659667969,
+              "top": 494.35772705078125,
+              "w": 30.785728454589844,
+              "h": 12.5894775390625,
+              "inBounds": true
+            },
+            {
+              "left": 110.2978515625,
+              "right": 141.08358764648438,
+              "top": 494.35772705078125,
+              "w": 30.785736083984375,
+              "h": 12.5894775390625,
+              "inBounds": true
+            },
+            {
+              "left": 143.40078735351562,
+              "right": 174.1865234375,
+              "top": 494.35772705078125,
+              "w": 30.785736083984375,
+              "h": 12.5894775390625,
+              "inBounds": true
+            },
+            {
+              "left": 176.5037384033203,
+              "right": 207.2894744873047,
+              "top": 494.35772705078125,
+              "w": 30.785736083984375,
+              "h": 12.5894775390625,
+              "inBounds": true
+            },
+            {
+              "left": 209.60667419433594,
+              "right": 240.3924102783203,
+              "top": 494.35772705078125,
+              "w": 30.785736083984375,
+              "h": 12.5894775390625,
+              "inBounds": true
+            },
+            {
+              "left": 242.70960998535156,
+              "right": 273.495361328125,
+              "top": 494.35772705078125,
+              "w": 30.785751342773438,
+              "h": 12.5894775390625,
+              "inBounds": true
+            }
+          ],
+          "Tali A": [
+            {
+              "left": 77.19490814208984,
+              "right": 107.98063659667969,
+              "top": 639.1031494140625,
+              "w": 30.785728454589844,
+              "h": 12.5894775390625,
+              "inBounds": true
+            },
+            {
+              "left": 110.2978515625,
+              "right": 141.08358764648438,
+              "top": 639.1031494140625,
+              "w": 30.785736083984375,
+              "h": 12.5894775390625,
+              "inBounds": true
+            },
+            {
+              "left": 143.40078735351562,
+              "right": 174.1865234375,
+              "top": 639.1031494140625,
+              "w": 30.785736083984375,
+              "h": 12.5894775390625,
+              "inBounds": true
+            },
+            {
+              "left": 176.5037384033203,
+              "right": 207.2894744873047,
+              "top": 639.1031494140625,
+              "w": 30.785736083984375,
+              "h": 12.5894775390625,
+              "inBounds": true
+            },
+            {
+              "left": 209.60667419433594,
+              "right": 240.3924102783203,
+              "top": 639.1031494140625,
+              "w": 30.785736083984375,
+              "h": 12.5894775390625,
+              "inBounds": true
+            }
+          ],
+          "Tali B": [
+            {
+              "left": 77.19490814208984,
+              "right": 107.98063659667969,
+              "top": 783.4468994140625,
+              "w": 30.785728454589844,
+              "h": 12.5894775390625,
+              "inBounds": true
+            },
+            {
+              "left": 110.2978515625,
+              "right": 141.08358764648438,
+              "top": 783.4468994140625,
+              "w": 30.785736083984375,
+              "h": 12.5894775390625,
+              "inBounds": true
+            },
+            {
+              "left": 143.40078735351562,
+              "right": 174.1865234375,
+              "top": 783.4468994140625,
+              "w": 30.785736083984375,
+              "h": 12.5894775390625,
+              "inBounds": true
+            },
+            {
+              "left": 176.5037384033203,
+              "right": 207.2894744873047,
+              "top": 783.4468994140625,
+              "w": 30.785736083984375,
+              "h": 12.5894775390625,
+              "inBounds": true
+            },
+            {
+              "left": 209.60667419433594,
+              "right": 240.3924102783203,
+              "top": 783.4468994140625,
+              "w": 30.785736083984375,
+              "h": 12.5894775390625,
+              "inBounds": true
+            },
+            {
+              "left": 242.70960998535156,
+              "right": 273.495361328125,
+              "top": 783.4468994140625,
+              "w": 30.785751342773438,
+              "h": 12.5894775390625,
+              "inBounds": true
+            }
+          ],
+          "Tali C": [
+            {
+              "left": 77.19490814208984,
+              "right": 107.98063659667969,
+              "top": 927.7906494140625,
+              "w": 30.785728454589844,
+              "h": 12.5894775390625,
+              "inBounds": true
+            },
+            {
+              "left": 110.2978515625,
+              "right": 141.08358764648438,
+              "top": 927.7906494140625,
+              "w": 30.785736083984375,
+              "h": 12.5894775390625,
+              "inBounds": true
+            },
+            {
+              "left": 143.40078735351562,
+              "right": 174.1865234375,
+              "top": 927.7906494140625,
+              "w": 30.785736083984375,
+              "h": 12.5894775390625,
+              "inBounds": true
+            },
+            {
+              "left": 176.5037384033203,
+              "right": 207.2894744873047,
+              "top": 927.7906494140625,
+              "w": 30.785736083984375,
+              "h": 12.5894775390625,
+              "inBounds": true
+            },
+            {
+              "left": 209.60667419433594,
+              "right": 240.3924102783203,
+              "top": 927.7906494140625,
+              "w": 30.785736083984375,
+              "h": 12.5894775390625,
+              "inBounds": true
+            },
+            {
+              "left": 242.70960998535156,
+              "right": 273.495361328125,
+              "top": 927.7906494140625,
+              "w": 30.785751342773438,
+              "h": 12.5894775390625,
+              "inBounds": true
+            },
+            {
+              "left": 275.81256103515625,
+              "right": 306.5982971191406,
+              "top": 927.7906494140625,
+              "w": 30.785736083984375,
+              "h": 12.5894775390625,
+              "inBounds": true
+            }
+          ]
+        },
+        "cap": {
+          "cups": 6,
+          "strikes": 2,
+          "remaining": 4
+        },
+        "width": 390,
+        "mode": "no-preference"
+      },
+      {
+        "name": "same-unit-match-and-volume-difference",
+        "expected": 24,
+        "observed": 24,
+        "unique": 24,
+        "inBounds": 24,
+        "maxOffsetPx": 0,
+        "counts": {
+          "Jarak dua tiang": [
+            {
+              "left": 203.36727905273438,
+              "right": 250.57159423828125,
+              "top": 445.6230773925781,
+              "w": 47.204315185546875,
+              "h": 19.303680419921875,
+              "inBounds": true
+            },
+            {
+              "left": 254.12461853027344,
+              "right": 301.3289794921875,
+              "top": 445.6230773925781,
+              "w": 47.20436096191406,
+              "h": 19.303680419921875,
+              "inBounds": true
+            },
+            {
+              "left": 304.8819580078125,
+              "right": 352.0863037109375,
+              "top": 445.6230773925781,
+              "w": 47.204345703125,
+              "h": 19.303680419921875,
+              "inBounds": true
+            },
+            {
+              "left": 355.63934326171875,
+              "right": 402.84368896484375,
+              "top": 445.6230773925781,
+              "w": 47.204345703125,
+              "h": 19.303680419921875,
+              "inBounds": true
+            },
+            {
+              "left": 406.39666748046875,
+              "right": 453.60101318359375,
+              "top": 445.6230773925781,
+              "w": 47.204345703125,
+              "h": 19.303680419921875,
+              "inBounds": true
+            },
+            {
+              "left": 457.1540222167969,
+              "right": 504.3583679199219,
+              "top": 445.6230773925781,
+              "w": 47.204345703125,
+              "h": 19.303680419921875,
+              "inBounds": true
+            }
+          ],
+          "Tali A": [
+            {
+              "left": 203.36727905273438,
+              "right": 250.57159423828125,
+              "top": 627.4824829101562,
+              "w": 47.204315185546875,
+              "h": 19.30364990234375,
+              "inBounds": true
+            },
+            {
+              "left": 254.12461853027344,
+              "right": 301.3289794921875,
+              "top": 627.4824829101562,
+              "w": 47.20436096191406,
+              "h": 19.30364990234375,
+              "inBounds": true
+            },
+            {
+              "left": 304.8819580078125,
+              "right": 352.0863037109375,
+              "top": 627.4824829101562,
+              "w": 47.204345703125,
+              "h": 19.30364990234375,
+              "inBounds": true
+            },
+            {
+              "left": 355.63934326171875,
+              "right": 402.84368896484375,
+              "top": 627.4824829101562,
+              "w": 47.204345703125,
+              "h": 19.30364990234375,
+              "inBounds": true
+            },
+            {
+              "left": 406.39666748046875,
+              "right": 453.60101318359375,
+              "top": 627.4824829101562,
+              "w": 47.204345703125,
+              "h": 19.30364990234375,
+              "inBounds": true
+            }
+          ],
+          "Tali B": [
+            {
+              "left": 203.36727905273438,
+              "right": 250.57159423828125,
+              "top": 809.3418579101562,
+              "w": 47.204315185546875,
+              "h": 19.30364990234375,
+              "inBounds": true
+            },
+            {
+              "left": 254.12461853027344,
+              "right": 301.3289794921875,
+              "top": 809.3418579101562,
+              "w": 47.20436096191406,
+              "h": 19.30364990234375,
+              "inBounds": true
+            },
+            {
+              "left": 304.8819580078125,
+              "right": 352.0863037109375,
+              "top": 809.3418579101562,
+              "w": 47.204345703125,
+              "h": 19.30364990234375,
+              "inBounds": true
+            },
+            {
+              "left": 355.63934326171875,
+              "right": 402.84368896484375,
+              "top": 809.3418579101562,
+              "w": 47.204345703125,
+              "h": 19.30364990234375,
+              "inBounds": true
+            },
+            {
+              "left": 406.39666748046875,
+              "right": 453.60101318359375,
+              "top": 809.3418579101562,
+              "w": 47.204345703125,
+              "h": 19.30364990234375,
+              "inBounds": true
+            },
+            {
+              "left": 457.1540222167969,
+              "right": 504.3583679199219,
+              "top": 809.3418579101562,
+              "w": 47.204345703125,
+              "h": 19.30364990234375,
+              "inBounds": true
+            }
+          ],
+          "Tali C": [
+            {
+              "left": 203.36727905273438,
+              "right": 250.57159423828125,
+              "top": 991.2012329101562,
+              "w": 47.204315185546875,
+              "h": 19.30364990234375,
+              "inBounds": true
+            },
+            {
+              "left": 254.12461853027344,
+              "right": 301.3289794921875,
+              "top": 991.2012329101562,
+              "w": 47.20436096191406,
+              "h": 19.30364990234375,
+              "inBounds": true
+            },
+            {
+              "left": 304.8819580078125,
+              "right": 352.0863037109375,
+              "top": 991.2012329101562,
+              "w": 47.204345703125,
+              "h": 19.30364990234375,
+              "inBounds": true
+            },
+            {
+              "left": 355.63934326171875,
+              "right": 402.84368896484375,
+              "top": 991.2012329101562,
+              "w": 47.204345703125,
+              "h": 19.30364990234375,
+              "inBounds": true
+            },
+            {
+              "left": 406.39666748046875,
+              "right": 453.60101318359375,
+              "top": 991.2012329101562,
+              "w": 47.204345703125,
+              "h": 19.30364990234375,
+              "inBounds": true
+            },
+            {
+              "left": 457.1540222167969,
+              "right": 504.3583679199219,
+              "top": 991.2012329101562,
+              "w": 47.204345703125,
+              "h": 19.30364990234375,
+              "inBounds": true
+            },
+            {
+              "left": 507.911376953125,
+              "right": 555.11572265625,
+              "top": 991.2012329101562,
+              "w": 47.204345703125,
+              "h": 19.30364990234375,
+              "inBounds": true
+            }
+          ]
+        },
+        "cap": {
+          "cups": 6,
+          "strikes": 2,
+          "remaining": 4
+        },
+        "width": 768,
+        "mode": "reduce"
+      },
+      {
+        "name": "same-unit-match-and-volume-difference",
+        "expected": 24,
+        "observed": 24,
+        "unique": 24,
+        "inBounds": 24,
+        "maxOffsetPx": 0,
+        "counts": {
+          "Jarak dua tiang": [
+            {
+              "left": 331.3672790527344,
+              "right": 378.57159423828125,
+              "top": 436.443115234375,
+              "w": 47.204315185546875,
+              "h": 19.30364990234375,
+              "inBounds": true
+            },
+            {
+              "left": 382.1246337890625,
+              "right": 429.3289794921875,
+              "top": 436.443115234375,
+              "w": 47.204345703125,
+              "h": 19.30364990234375,
+              "inBounds": true
+            },
+            {
+              "left": 432.8819580078125,
+              "right": 480.0863037109375,
+              "top": 436.443115234375,
+              "w": 47.204345703125,
+              "h": 19.30364990234375,
+              "inBounds": true
+            },
+            {
+              "left": 483.63934326171875,
+              "right": 530.8436889648438,
+              "top": 436.443115234375,
+              "w": 47.204345703125,
+              "h": 19.30364990234375,
+              "inBounds": true
+            },
+            {
+              "left": 534.3966674804688,
+              "right": 581.6010131835938,
+              "top": 436.443115234375,
+              "w": 47.204345703125,
+              "h": 19.30364990234375,
+              "inBounds": true
+            },
+            {
+              "left": 585.154052734375,
+              "right": 632.3583984375,
+              "top": 436.443115234375,
+              "w": 47.204345703125,
+              "h": 19.30364990234375,
+              "inBounds": true
+            }
+          ],
+          "Tali A": [
+            {
+              "left": 331.3672790527344,
+              "right": 378.57159423828125,
+              "top": 618.302490234375,
+              "w": 47.204315185546875,
+              "h": 19.30364990234375,
+              "inBounds": true
+            },
+            {
+              "left": 382.1246337890625,
+              "right": 429.3289794921875,
+              "top": 618.302490234375,
+              "w": 47.204345703125,
+              "h": 19.30364990234375,
+              "inBounds": true
+            },
+            {
+              "left": 432.8819580078125,
+              "right": 480.0863037109375,
+              "top": 618.302490234375,
+              "w": 47.204345703125,
+              "h": 19.30364990234375,
+              "inBounds": true
+            },
+            {
+              "left": 483.63934326171875,
+              "right": 530.8436889648438,
+              "top": 618.302490234375,
+              "w": 47.204345703125,
+              "h": 19.30364990234375,
+              "inBounds": true
+            },
+            {
+              "left": 534.3966674804688,
+              "right": 581.6010131835938,
+              "top": 618.302490234375,
+              "w": 47.204345703125,
+              "h": 19.30364990234375,
+              "inBounds": true
+            }
+          ],
+          "Tali B": [
+            {
+              "left": 331.3672790527344,
+              "right": 378.57159423828125,
+              "top": 800.7777099609375,
+              "w": 47.204315185546875,
+              "h": 19.30364990234375,
+              "inBounds": true
+            },
+            {
+              "left": 382.1246337890625,
+              "right": 429.3289794921875,
+              "top": 800.7777099609375,
+              "w": 47.204345703125,
+              "h": 19.30364990234375,
+              "inBounds": true
+            },
+            {
+              "left": 432.8819580078125,
+              "right": 480.0863037109375,
+              "top": 800.7777099609375,
+              "w": 47.204345703125,
+              "h": 19.30364990234375,
+              "inBounds": true
+            },
+            {
+              "left": 483.63934326171875,
+              "right": 530.8436889648438,
+              "top": 800.7777099609375,
+              "w": 47.204345703125,
+              "h": 19.30364990234375,
+              "inBounds": true
+            },
+            {
+              "left": 534.3966674804688,
+              "right": 581.6010131835938,
+              "top": 800.7777099609375,
+              "w": 47.204345703125,
+              "h": 19.30364990234375,
+              "inBounds": true
+            },
+            {
+              "left": 585.154052734375,
+              "right": 632.3583984375,
+              "top": 800.7777099609375,
+              "w": 47.204345703125,
+              "h": 19.30364990234375,
+              "inBounds": true
+            }
+          ],
+          "Tali C": [
+            {
+              "left": 331.3672790527344,
+              "right": 378.57159423828125,
+              "top": 982.6370849609375,
+              "w": 47.204315185546875,
+              "h": 19.30364990234375,
+              "inBounds": true
+            },
+            {
+              "left": 382.1246337890625,
+              "right": 429.3289794921875,
+              "top": 982.6370849609375,
+              "w": 47.204345703125,
+              "h": 19.30364990234375,
+              "inBounds": true
+            },
+            {
+              "left": 432.8819580078125,
+              "right": 480.0863037109375,
+              "top": 982.6370849609375,
+              "w": 47.204345703125,
+              "h": 19.30364990234375,
+              "inBounds": true
+            },
+            {
+              "left": 483.63934326171875,
+              "right": 530.8436889648438,
+              "top": 982.6370849609375,
+              "w": 47.204345703125,
+              "h": 19.30364990234375,
+              "inBounds": true
+            },
+            {
+              "left": 534.3966674804688,
+              "right": 581.6010131835938,
+              "top": 982.6370849609375,
+              "w": 47.204345703125,
+              "h": 19.30364990234375,
+              "inBounds": true
+            },
+            {
+              "left": 585.154052734375,
+              "right": 632.3583984375,
+              "top": 982.6370849609375,
+              "w": 47.204345703125,
+              "h": 19.30364990234375,
+              "inBounds": true
+            },
+            {
+              "left": 635.911376953125,
+              "right": 683.11572265625,
+              "top": 982.6370849609375,
+              "w": 47.204345703125,
+              "h": 19.30364990234375,
+              "inBounds": true
+            }
+          ]
+        },
+        "cap": {
+          "cups": 6,
+          "strikes": 2,
+          "remaining": 4
+        },
+        "width": 1024,
+        "mode": "no-preference"
+      }
+    ],
+    "cases": {
+      "story-pair": {
+        "pass": true,
+        "evidence": "evidence/selesaikan-sukatan-successor-case.json",
+        "evidenceSha256": "3335245d72bfe684954e94746dddee217ddbbae5f2dcf7aff8994fc266e45b02"
+      },
+      "diagram-counts": {
+        "pass": true,
+        "evidence": "evidence/selesaikan-sukatan-successor-case.json",
+        "evidenceSha256": "3335245d72bfe684954e94746dddee217ddbbae5f2dcf7aff8994fc266e45b02"
+      },
+      "wrong-retry": {
+        "pass": true,
+        "evidence": "evidence/selesaikan-sukatan-successor-case.json",
+        "evidenceSha256": "3335245d72bfe684954e94746dddee217ddbbae5f2dcf7aff8994fc266e45b02"
+      },
+      "reset": {
+        "pass": true,
+        "evidence": "evidence/selesaikan-sukatan-successor-case.json",
+        "evidenceSha256": "3335245d72bfe684954e94746dddee217ddbbae5f2dcf7aff8994fc266e45b02"
+      },
+      "no-early-reveal": {
+        "pass": true,
+        "evidence": "evidence/selesaikan-sukatan-successor-case.json",
+        "evidenceSha256": "3335245d72bfe684954e94746dddee217ddbbae5f2dcf7aff8994fc266e45b02"
+      },
+      "quiz-and-bonus": {
+        "pass": true,
+        "evidence": "evidence/selesaikan-sukatan-successor-case.json",
+        "evidenceSha256": "3335245d72bfe684954e94746dddee217ddbbae5f2dcf7aff8994fc266e45b02"
+      },
+      "asset-fallback": {
+        "pass": true,
+        "evidence": "evidence/selesaikan-sukatan-successor-case.json",
+        "evidenceSha256": "3335245d72bfe684954e94746dddee217ddbbae5f2dcf7aff8994fc266e45b02"
+      }
+    },
+    "assets": {
+      "selesaikan-sukatan:opening": {
+        "url": "/studyquest-draft/sukatan/siapkan-pondok-misi.webp",
+        "file": "site/studyquest-draft/sukatan/siapkan-pondok-misi.webp",
+        "sha256": "8a17df025d4c90d7f6a141fe8ba62768978d1138f5864e020f42d955272b827a"
+      },
+      "selesaikan-sukatan:ending": {
+        "url": "/studyquest-draft/sukatan/siapkan-pondok-misi-berjaya.webp",
+        "file": "site/studyquest-draft/sukatan/siapkan-pondok-misi-berjaya.webp",
+        "sha256": "e28a9a4f3955bbeb623b5fe714ce6ae3e77377ef4f3d95c44ace49fd24cf8263"
+      }
+    }
   }
 }

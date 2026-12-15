@@ -1,0 +1,385 @@
+{
+  "mission": "kenali-jisim",
+  "version": "a94602f63a761f5f88ddff2a9d9b95d5e923b030cc9a1ae8488d78bb935ddee0",
+  "source": "3fe7c02a76262fa53a819a9bf00f09cf4c94dd27",
+  "buildEntrySha256": "7c36dc66335ae1ae1521f24ed26d712b6b8e2019c18b3a1471d90638c8749b77",
+  "storyAssets": {
+    "kenali-jisim:opening": {
+      "url": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/acdeade70b8e4b8f57257e52e6750737_generated_c9724509.jpg",
+      "file": "art/acdeade70b8e4b8f57257e52e6750737_generated_c9724509.jpg",
+      "sha256": "8ba650e2ce0c8b51ca31c356e6b7a967de10173a6e552e536f61e03cc7e4d7eb"
+    },
+    "kenali-jisim:ending": {
+      "url": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/090842a996bf36453f547e6073509617_generated_b1b7471b.jpg",
+      "file": "art/090842a996bf36453f547e6073509617_generated_b1b7471b.jpg",
+      "sha256": "dcc655b8f7382445f17b33639d76858a5d42f130eebe2f506131f683712b0f3e"
+    }
+  },
+  "geometrySource": [
+    "evidence/successor-geometry/extra.json"
+  ],
+  "geometrySourceSha256": "0bf42187653e81a1d3f36988fee2d08938d6610f4b26957ffe833cfbd4475a16",
+  "geometry": [
+    {
+      "name": "pan-empty-load-reset",
+      "expected": 2,
+      "observed": 2,
+      "unique": 2,
+      "inBounds": 2,
+      "maxOffsetPx": 0,
+      "empty": [
+        {
+          "rim": 539.5594482421875,
+          "objects": []
+        },
+        {
+          "rim": 539.5594482421875,
+          "objects": []
+        }
+      ],
+      "loaded": [
+        {
+          "rim": 550.5003662109375,
+          "objects": [
+            {
+              "raster": "ready",
+              "w": 35.01093750000001,
+              "h": 22.611230468750023,
+              "centerInPan": true,
+              "gap": 0.7293701171875,
+              "inFigure": true
+            }
+          ]
+        },
+        {
+          "rim": 528.6185302734375,
+          "objects": [
+            {
+              "raster": "ready",
+              "w": 35.01093750000001,
+              "h": 22.611230468750023,
+              "centerInPan": true,
+              "gap": 0.7293701171875,
+              "inFigure": true
+            }
+          ]
+        }
+      ],
+      "reset": [
+        {
+          "rim": 539.5594482421875,
+          "objects": []
+        },
+        {
+          "rim": 539.5594482421875,
+          "objects": []
+        }
+      ],
+      "width": 320,
+      "mode": "reduce"
+    },
+    {
+      "name": "pan-empty-load-reset",
+      "expected": 2,
+      "observed": 2,
+      "unique": 2,
+      "inBounds": 2,
+      "maxOffsetPx": 0,
+      "empty": [
+        {
+          "rim": 529.1637573242188,
+          "objects": []
+        },
+        {
+          "rim": 529.1637573242188,
+          "objects": []
+        }
+      ],
+      "loaded": [
+        {
+          "rim": 543.1925659179688,
+          "objects": [
+            {
+              "raster": "ready",
+              "w": 44.89218749999999,
+              "h": 28.992871093750068,
+              "centerInPan": true,
+              "gap": 0.93524169921875,
+              "inFigure": true
+            }
+          ]
+        },
+        {
+          "rim": 515.1349487304688,
+          "objects": [
+            {
+              "raster": "ready",
+              "w": 44.89218749999998,
+              "h": 28.99287109375001,
+              "centerInPan": true,
+              "gap": 0.93524169921875,
+              "inFigure": true
+            }
+          ]
+        }
+      ],
+      "reset": [
+        {
+          "rim": 529.1637573242188,
+          "objects": []
+        },
+        {
+          "rim": 529.1637573242188,
+          "objects": []
+        }
+      ],
+      "width": 390,
+      "mode": "no-preference"
+    },
+    {
+      "name": "pan-empty-load-reset",
+      "expected": 2,
+      "observed": 2,
+      "unique": 2,
+      "inBounds": 2,
+      "maxOffsetPx": 0,
+      "empty": [
+        {
+          "rim": 490.45623779296875,
+          "objects": []
+        },
+        {
+          "rim": 490.45623779296875,
+          "objects": []
+        }
+      ],
+      "loaded": [
+        {
+          "rim": 509.95623779296875,
+          "objects": [
+            {
+              "raster": "ready",
+              "w": 62.39999999999998,
+              "h": 40.30000000000001,
+              "centerInPan": true,
+              "gap": 1.29998779296875,
+              "inFigure": true
+            }
+          ]
+        },
+        {
+          "rim": 470.95623779296875,
+          "objects": [
+            {
+              "raster": "ready",
+              "w": 62.400000000000034,
+              "h": 40.30000000000001,
+              "centerInPan": true,
+              "gap": 1.29998779296875,
+              "inFigure": true
+            }
+          ]
+        }
+      ],
+      "reset": [
+        {
+          "rim": 490.45623779296875,
+          "objects": []
+        },
+        {
+          "rim": 490.45623779296875,
+          "objects": []
+        }
+      ],
+      "width": 768,
+      "mode": "reduce"
+    },
+    {
+      "name": "pan-empty-load-reset",
+      "expected": 2,
+      "observed": 2,
+      "unique": 2,
+      "inBounds": 2,
+      "maxOffsetPx": 0,
+      "empty": [
+        {
+          "rim": 491.73748779296875,
+          "objects": []
+        },
+        {
+          "rim": 491.73748779296875,
+          "objects": []
+        }
+      ],
+      "loaded": [
+        {
+          "rim": 511.03460693359375,
+          "objects": [
+            {
+              "raster": "ready",
+              "w": 62.39999999999998,
+              "h": 40.30000000000001,
+              "centerInPan": true,
+              "gap": 1.3000025749206543,
+              "inFigure": true
+            }
+          ]
+        },
+        {
+          "rim": 472.4403991699219,
+          "objects": [
+            {
+              "raster": "ready",
+              "w": 62.40000000000009,
+              "h": 40.30000000000001,
+              "centerInPan": true,
+              "gap": 1.3000035285949707,
+              "inFigure": true
+            }
+          ]
+        }
+      ],
+      "reset": [
+        {
+          "rim": 491.73748779296875,
+          "objects": []
+        },
+        {
+          "rim": 491.73748779296875,
+          "objects": []
+        }
+      ],
+      "width": 1024,
+      "mode": "no-preference"
+    }
+  ],
+  "observations": [
+    {
+      "width": 320,
+      "mode": "no-preference",
+      "variant": "real",
+      "checkpointCount": 22,
+      "core": 5,
+      "bonus": 5,
+      "wrongRetry": true,
+      "reset": true,
+      "recap": null,
+      "sourceReport": "evidence/successor-320-no-preference-real/group-1-2-3-5-6-7.json",
+      "sourceReportSha256": "9ea01578b854539631d1504cd10bcf5159899b372a8f6a3aed4e8dfbee624b40",
+      "screenshotSha256": "411d5755ceec88de37139e004e7fc1f481a0e7836127d3533a4f2669321654b4"
+    },
+    {
+      "width": 320,
+      "mode": "reduce",
+      "variant": "real",
+      "checkpointCount": 22,
+      "core": 5,
+      "bonus": 5,
+      "wrongRetry": true,
+      "reset": true,
+      "recap": null,
+      "sourceReport": "evidence/successor-320-reduce-real/group-1-2-3-5-6-7.json",
+      "sourceReportSha256": "e36d8ef5bda5f07ba3ef187afd1ac9ffdb05cb4274adb7ce83f6e258b06e2a34",
+      "screenshotSha256": "4bb847458c7f7e4db2374d5fc5c61aa2bc2aa9eefff754cb3c3171cb62f0efea"
+    },
+    {
+      "width": 390,
+      "mode": "no-preference",
+      "variant": "real",
+      "checkpointCount": 22,
+      "core": 5,
+      "bonus": 5,
+      "wrongRetry": true,
+      "reset": true,
+      "recap": null,
+      "sourceReport": "evidence/successor-390-no-preference-real/group-1-2-3-5-6-7.json",
+      "sourceReportSha256": "0722c37abc57795dfd430df003fad60ef01c22b22191f46b73cbdcdd7322227d",
+      "screenshotSha256": "3a362cde7f3b19ae62da2639fa3dc9fd0ef03ec13a1fb171db88d016a933a87f"
+    },
+    {
+      "width": 390,
+      "mode": "reduce",
+      "variant": "real",
+      "checkpointCount": 22,
+      "core": 5,
+      "bonus": 5,
+      "wrongRetry": true,
+      "reset": true,
+      "recap": null,
+      "sourceReport": "evidence/successor-390-reduce-real/group-1-2-3-5-6-7.json",
+      "sourceReportSha256": "9a76f640ab1916714fb86d05bdfc3ae28545ad850b77319916f1f64407a54bf7",
+      "screenshotSha256": "70f7c3c2b76d0cf753e5a4f3ce8f409aa197e0dd124fbafc2bd906f633763a6a"
+    },
+    {
+      "width": 768,
+      "mode": "no-preference",
+      "variant": "real",
+      "checkpointCount": 22,
+      "core": 5,
+      "bonus": 5,
+      "wrongRetry": true,
+      "reset": true,
+      "recap": null,
+      "sourceReport": "evidence/successor-768-no-preference-real/group-1-2-3-5-6-7.json",
+      "sourceReportSha256": "3dc1b97f8f5bef5b466797d0a9fb9d22f9dfa0006295bd455925f726770a9e8c",
+      "screenshotSha256": "5778eba7edbbafb93ca53f99a62726cd0055798377050b32806b351eb630c7fd"
+    },
+    {
+      "width": 768,
+      "mode": "reduce",
+      "variant": "real",
+      "checkpointCount": 22,
+      "core": 5,
+      "bonus": 5,
+      "wrongRetry": true,
+      "reset": true,
+      "recap": null,
+      "sourceReport": "evidence/successor-768-reduce-real/group-1-2-3-5-6-7.json",
+      "sourceReportSha256": "0a75818d892c06ae26fcd0b0cb68e41d932c4a6fd6372886cd5385325bfac576",
+      "screenshotSha256": "112edf47c77b8f1f5014e5ac761d3440222f9231865a2c4b8364100f8f2d45b6"
+    },
+    {
+      "width": 1024,
+      "mode": "no-preference",
+      "variant": "real",
+      "checkpointCount": 22,
+      "core": 5,
+      "bonus": 5,
+      "wrongRetry": true,
+      "reset": true,
+      "recap": null,
+      "sourceReport": "evidence/successor-1024-no-preference-real/group-1-2-3-5-6-7.json",
+      "sourceReportSha256": "a02207e78a1276126e2cc73adcb1e6f7add140e6ff1d97103409899d4bd0dfa2",
+      "screenshotSha256": "93ab671f4530148189234b20efd9c5a85fe0b136f307bb143f9c0f4d2ed152bd"
+    },
+    {
+      "width": 1024,
+      "mode": "reduce",
+      "variant": "real",
+      "checkpointCount": 22,
+      "core": 5,
+      "bonus": 5,
+      "wrongRetry": true,
+      "reset": true,
+      "recap": null,
+      "sourceReport": "evidence/successor-1024-reduce-real/group-1-2-3-5-6-7.json",
+      "sourceReportSha256": "2ab8372882151a8f3107dbc5f5ba2a23a822cbe77ece166fbaa5cffa318c3218",
+      "screenshotSha256": "ec72a729edc3238cd4e78560f905084c0ab4387204394236176bca237dd976c0"
+    },
+    {
+      "width": 390,
+      "mode": "reduce",
+      "variant": "fallback",
+      "checkpointCount": 22,
+      "core": 5,
+      "bonus": 5,
+      "wrongRetry": true,
+      "reset": true,
+      "recap": null,
+      "sourceReport": "evidence/successor-390-reduce-fallback/group-1-2-3-5-6-7.json",
+      "sourceReportSha256": "98aa674f079f136524736cedb036266d494b374511f580c81b6e300933a659cb",
+      "screenshotSha256": "71e167385b5033404850f912c6ed75fbabc12058567b54d3279d1a80ad20d3cc"
+    }
+  ],
+  "limits": "Matching Chrome draft renderer only. No owner approval, audio listening, publication, or authenticated learner."
+}

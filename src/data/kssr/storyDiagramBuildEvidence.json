@@ -7,5 +7,59 @@
       "kantung-denai-akhir": "0e09479c8089f476f7140dedbfe45e48a117589ac5c62ad33e431e7332bb2716"
     },
     "source": "3fe7c02a76262fa53a819a9bf00f09cf4c94dd27"
+  },
+  "6/kenali-panjang": {
+    "buildHash": "b558db5096460e91fb084eadb098e9ffe76d713ca12936266817eabb03ad345a",
+    "suiteHash": "7cdb4b4634d1eddf92252571d2f4f29506a0b9b28d491da12c7294e431c02d09",
+    "assets": {
+      "kenali-panjang:opening": "9122c8d9ff1c2515e6eea1a2d401a1403d7401c853a2f6b0d8e256472ac49b5e",
+      "kenali-panjang:ending": "9ea008731734de6bc1040a622349996a6e3d1c6ad6a054340158da40b56bca62"
+    },
+    "source": "3fe7c02a76262fa53a819a9bf00f09cf4c94dd27"
+  },
+  "6/ukur-panjang": {
+    "buildHash": "a32cb127bb5c50a48d43aae045fccc354e5bde44cf8e1dcf5c84d1a08a3789e5",
+    "suiteHash": "7cdb4b4634d1eddf92252571d2f4f29506a0b9b28d491da12c7294e431c02d09",
+    "assets": {
+      "ukur-panjang:opening": "0142b9d01a0910cd5f9c50f512129e87c7a0bd81f0b3b774e085b8695d4d6b4b",
+      "ukur-panjang:ending": "adade2d4725aaff746e009c36dd1121f9d9d3ea9f39763f49b548197d4f1e58a"
+    },
+    "source": "3fe7c02a76262fa53a819a9bf00f09cf4c94dd27"
+  },
+  "6/kenali-jisim": {
+    "buildHash": "ed24b71b4af883575c3c89faada0868d777ed6c8206450f45bc24172ca8fd32f",
+    "suiteHash": "7cdb4b4634d1eddf92252571d2f4f29506a0b9b28d491da12c7294e431c02d09",
+    "assets": {
+      "kenali-jisim:opening": "8ba650e2ce0c8b51ca31c356e6b7a967de10173a6e552e536f61e03cc7e4d7eb",
+      "kenali-jisim:ending": "dcc655b8f7382445f17b33639d76858a5d42f130eebe2f506131f683712b0f3e"
+    },
+    "source": "3fe7c02a76262fa53a819a9bf00f09cf4c94dd27"
+  },
+  "6/kenali-cecair": {
+    "buildHash": "ed9df8d3ca6ccbcbefb788ff967b20642b189937440ae01dc22bf9a899f46bdf",
+    "suiteHash": "7cdb4b4634d1eddf92252571d2f4f29506a0b9b28d491da12c7294e431c02d09",
+    "assets": {
+      "kenali-cecair:opening": "2ef3d4b99210365d2cd5a03854d9ec47763a86e260cec35043f7bcd1bd963ad2",
+      "kenali-cecair:ending": "49f42444f3c67fbef09c240614d401d4ca8e09c1bf5431b6d3e4c06b2d79cda2"
+    },
+    "source": "3fe7c02a76262fa53a819a9bf00f09cf4c94dd27"
+  },
+  "6/sukat-cecair": {
+    "buildHash": "ed9df8d3ca6ccbcbefb788ff967b20642b189937440ae01dc22bf9a899f46bdf",
+    "suiteHash": "7cdb4b4634d1eddf92252571d2f4f29506a0b9b28d491da12c7294e431c02d09",
+    "assets": {
+      "sukat-cecair:opening": "aea20f69fd835b658689fcb9b1d970568036ac1d056b284b4d8398c5b3575551",
+      "sukat-cecair:ending": "e7e1f3064d5b0971a216a9a539d458a5befc1754a3a719b854590019e101cd98"
+    },
+    "source": "3fe7c02a76262fa53a819a9bf00f09cf4c94dd27"
+  },
+  "6/selesaikan-sukatan": {
+    "buildHash": "ed9df8d3ca6ccbcbefb788ff967b20642b189937440ae01dc22bf9a899f46bdf",
+    "suiteHash": "7cdb4b4634d1eddf92252571d2f4f29506a0b9b28d491da12c7294e431c02d09",
+    "assets": {
+      "selesaikan-sukatan:opening": "8a17df025d4c90d7f6a141fe8ba62768978d1138f5864e020f42d955272b827a",
+      "selesaikan-sukatan:ending": "e28a9a4f3955bbeb623b5fe714ce6ae3e77377ef4f3d95c44ace49fd24cf8263"
+    },
+    "source": "3fe7c02a76262fa53a819a9bf00f09cf4c94dd27"
   }
 }
