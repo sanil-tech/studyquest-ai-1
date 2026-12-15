@@ -1,0 +1,2129 @@
+{
+  "validationScope": "Isolated actual Studio draft renderer. No signed-in admin/pupil. No live records.",
+  "source": "bbbdf93f2e2d4f63e916b76aadb973d219081061",
+  "browserVersion": "158.0.8127.0",
+  "testedBuild": {
+    "hash": "cb5437b77d0ad92aaa5dca73c5560cd1fd0680362544c0ec3fce935f0af35c65",
+    "files": {
+      "site/badges-HKNOPZ3S.mp3": "41b48a918298df998bd809303277953b2025a490e0eeb593fc115a4325d975c9",
+      "site/draft-commit.txt": "93cd9f54c9f2efe7b84af98dab28016d5b8d8b74172605306c38ee090632c3da",
+      "site/fixture.css": "8ddd0f927d266649e31234cb3c31f3dfdfb5ccc06598fa4e61ea2f05721c6c30",
+      "site/fixture.js": "1488d9b5d296b4b35207af5fedbd950071f78f65ec3cedfe12ffd93f948d985b",
+      "site/hint-7SWM3XGE.mp3": "2b0bdc2a75c62ad25ec098d34a62061b49975beecb54955fc98bba86556200f0",
+      "site/index.html": "84afdb605e9c215ffb00c202ba0407eda698f37bf07993a804bfbad6c6c1b758",
+      "site/langkah-pertama-DNO4BQAT.webp": "2aa8f9c9b0cd23d35fa94aa8dfa0cac4e5ce3bc7e5841938f2ee5826245e02d8",
+      "site/lesson-PPA7KDAI.mp3": "2a3133ebb38b9a50698ce0178f7bf08dc2443063bfa39b677207a068cc3528e7",
+      "site/main.css": "c35f30ca96f9b19facbf692e28a66fb89269434ae62118e628a2002d876a9318",
+      "site/round-GZAKOSQP.mp3": "49430502dde6b8c88793d52a389637e3085a4a0a404982672e6d23b2f3468e04",
+      "site/rpg_mascot_lexis_fox_1796126329001-ZMFRVBR6.jpg": "aa63f6c7c36a49de640a2ea1076493b6935b3fe0495821b98e27f1f474c14426",
+      "site/rpg_mascot_numerix_owl_1796126330314-BL4BVLQS.jpg": "72fb35bfe8c95d38c644a0047af312d5c95bbab48ec747505196f64a33360a2d",
+      "site/rpg_mascot_rimau_tiger_1796126331413-BE25N5YO.jpg": "0e23c37e81d51abc52bacc29ceda378437350e8773b3ecacad5db2ac8c43a35a",
+      "site/rpg_mascot_shelldon_turtle_1796126331012-P7CFU55O.jpg": "f5eef84598a3befbba072d462d6451af1f0e5934f4a19b79cb737b918e293483",
+      "site/rpg_mascot_skyler_eagle_1796126330859-SEWCAHQW.jpg": "5824ec5d68c8df0ab89a41f47c3dce595903c5e09fab3779ba5d1501e27dfc7d",
+      "site/rpg_mascot_sparky_mouse_1796126330030-ZFLCVST2.jpg": "b95e102241778e5b21fa7561ad8fabe082f8bde3a1edc5c58171fe764b59ff31",
+      "site/story-LQZ5GSO4.mp3": "4f9ea192778afa97bc79d1a7598d60ef938e5e82e89f0bba4a0cbfb53e2f6b09",
+      "site/studyquest-draft/sukatan/air-di-pondok-rehat-misi-berjaya.webp": "49f42444f3c67fbef09c240614d401d4ca8e09c1bf5431b6d3e4c06b2d79cda2",
+      "site/studyquest-draft/sukatan/air-di-pondok-rehat-misi.webp": "2ef3d4b99210365d2cd5a03854d9ec47763a86e260cec35043f7bcd1bd963ad2",
+      "site/studyquest-draft/sukatan/air-untuk-pokok-misi-berjaya.webp": "e7e1f3064d5b0971a216a9a539d458a5befc1754a3a719b854590019e101cd98",
+      "site/studyquest-draft/sukatan/air-untuk-pokok-misi.webp": "aea20f69fd835b658689fcb9b1d970568036ac1d056b284b4d8398c5b3575551",
+      "site/studyquest-draft/sukatan/siapkan-pondok-misi-berjaya.webp": "e28a9a4f3955bbeb623b5fe714ce6ae3e77377ef4f3d95c44ace49fd24cf8263",
+      "site/studyquest-draft/sukatan/siapkan-pondok-misi.webp": "8a17df025d4c90d7f6a141fe8ba62768978d1138f5864e020f42d955272b827a",
+      "site/studyquest-numerix-menetas-F426KWR6.wav": "2e2b1f181800f32a52df4a9938e2b95f938bb66e27c778051b868eb250d13899",
+      "site/studyquest-sambutan-ceria-S3I2JSBW.mp3": "29ed21110c7d92447f67fbb2079f8dec7e887cea83229c8f2e161cf933e92813",
+      "site/studyquest-syiling-ting-D5WHYM5S.wav": "4fdba08c1a88b6bf21ed58ad8303afdd3b019848a79b02002c47446bdd2514b0",
+      "site/sukatan-depa-realistik-COMQOMDT.jpg": "2ee2fca7f84636c296b0a15dffdab63e052fa77d92405982da44ef391d84b91a",
+      "site/sukatan-jengkal-realistik-K67F3SMI.jpg": "b09788d19fa5b262c5bba0e7035cf6083a8b3bfde65c74883ab0a8eaeb7cee77",
+      "site/sukatan-langkah-realistik-GPO35VXC.jpg": "92dce68feff8d5b26f24fa8ed250aef6b97615bbcede6971bc2e36f816f681ea",
+      "site/suku_penyu_mascot_1785919182374-GWZ2BXJO.jpg": "f201bd301942403b1eb3f3fa4db73c20fcf8be0f803a7c93652d3b7c88b2cb29",
+      "site/wallet-QV3LT2BJ.mp3": "ab2e0e99bca6042d4ff73789738684526807f82c7af9e6e0b450537f9c2b494f",
+      "site/welcome-RDJCBTZ7.mp3": "fe8102b867371df82242a3c5bf41c635cc6da71831585b407ddff02b322710c7"
+    },
+    "suites": {
+      "probe": "b614d4b1d87e1c14b287835bdeb923893729263df5646dadd039baa55ef5e44d",
+      "journey": "49cd532bc7897c239edcf879d1f2a96297543e8569fc8daa6f53d1f2c59fd5dc",
+      "compare": "d4f0d94e52beb8382d7ee71169377ca00eeffc8005a9837c9cf302f2a1421be2",
+      "group": "916eb4bc5ad4c201c2706384198eff21325d4d78f5971b2d642194d17524bde0"
+    }
+  },
+  "pilot": {
+    "version": "40b85b6a18f5c234df98254a18cad5ff8ecfe1d8c439b6fda0bb7a6addd00ce6",
+    "assets": {
+      "kantung-denai-mula": {
+        "url": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/547faedccfe74eaa577f30d649254db2_generated_01c43e93.jpg",
+        "sha256": "2dfcd33fc960a92abdb23d5a082e8ad9b1b1a2816c1bcf012364fa42fa413939",
+        "file": "art/547faedccfe74eaa577f30d649254db2_generated_01c43e93.jpg"
+      },
+      "kantung-denai-akhir": {
+        "url": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/230c8bc82060442f191ab2c645c5c21c_generated_8cefb41c.jpg",
+        "sha256": "0e09479c8089f476f7140dedbfe45e48a117589ac5c62ad33e431e7332bb2716",
+        "file": "art/230c8bc82060442f191ab2c645c5c21c_generated_8cefb41c.jpg"
+      }
+    },
+    "screens": [
+      {
+        "width": 320,
+        "observedWidth": 320,
+        "scrollWidth": 320,
+        "motion": "normal",
+        "mediaMatches": false,
+        "cssOverride": false,
+        "screenshot": "evidence/320-no-preference-balance-5.png",
+        "screenshotSha256": "799deba88ab0e28d9398d4a5a61e4fc3932fe2c2c928371ee1a5b94f401291b3"
+      },
+      {
+        "width": 390,
+        "observedWidth": 390,
+        "scrollWidth": 390,
+        "motion": "normal",
+        "mediaMatches": false,
+        "cssOverride": false,
+        "screenshot": "evidence/390-no-preference-balance-5.png",
+        "screenshotSha256": "7b8603bb40afac897ffb05082a73995f6054730cf24a671d56fb3321be6ebed1"
+      },
+      {
+        "width": 768,
+        "observedWidth": 768,
+        "scrollWidth": 768,
+        "motion": "normal",
+        "mediaMatches": false,
+        "cssOverride": false,
+        "screenshot": "evidence/768-no-preference-balance-5.png",
+        "screenshotSha256": "5c8d322d1df86ef08f3710d4fdd615a45dd9584399ab8c349cee5adb3ce639cf"
+      },
+      {
+        "width": 1024,
+        "observedWidth": 1024,
+        "scrollWidth": 1024,
+        "motion": "normal",
+        "mediaMatches": false,
+        "cssOverride": false,
+        "screenshot": "evidence/1024-no-preference-balance-5.png",
+        "screenshotSha256": "9d4c1b9afc4a84fdb5d813f7a4abbfb7bb20004213615e0b110d9245db2e59fb"
+      },
+      {
+        "width": 320,
+        "observedWidth": 320,
+        "scrollWidth": 320,
+        "motion": "reduce",
+        "mediaMatches": true,
+        "cssOverride": false,
+        "screenshot": "evidence/320-reduce-balance-5.png",
+        "screenshotSha256": "ec350ca1749a6817f920c1d49d5624499ba9fd4acf8b77af40929260e0b73e0d"
+      },
+      {
+        "width": 390,
+        "observedWidth": 390,
+        "scrollWidth": 390,
+        "motion": "reduce",
+        "mediaMatches": true,
+        "cssOverride": false,
+        "screenshot": "evidence/390-reduce-balance-5.png",
+        "screenshotSha256": "ef540a25a2728cd5c4cf8a777868617c7b1ae5f2469f11dee568572b09b178b2"
+      },
+      {
+        "width": 768,
+        "observedWidth": 768,
+        "scrollWidth": 768,
+        "motion": "reduce",
+        "mediaMatches": true,
+        "cssOverride": false,
+        "screenshot": "evidence/768-reduce-balance-5.png",
+        "screenshotSha256": "3a4deaf4e877b75ebfca82739ea07dfec3e423b96e52925687f4da95c017f440"
+      },
+      {
+        "width": 1024,
+        "observedWidth": 1024,
+        "scrollWidth": 1024,
+        "motion": "reduce",
+        "mediaMatches": true,
+        "cssOverride": false,
+        "screenshot": "evidence/1024-reduce-balance-5.png",
+        "screenshotSha256": "676abdd41153b391e2466ba1cb41cb6fca115ca7b618a12928c6242cf3175a56"
+      }
+    ],
+    "cases": {
+      "story-pair": {
+        "pass": true,
+        "evidence": "evidence/journey-4.json",
+        "evidenceSha256": "8a0134f794eeb5de57cdea22368a93c03fe1cafea7a7280cb29c0cdbd55d27f3"
+      },
+      "balance-anchor": {
+        "pass": true,
+        "evidence": "evidence/native-motion.json",
+        "evidenceSha256": "0aab01743fbd33f2a067cee6243e291b90c5f2f331dca2054e818584b6617961"
+      },
+      "retry-and-reset": {
+        "pass": true,
+        "evidence": "evidence/native-motion.json",
+        "evidenceSha256": "0aab01743fbd33f2a067cee6243e291b90c5f2f331dca2054e818584b6617961"
+      },
+      "compare-record": {
+        "pass": true,
+        "evidence": "evidence/compare-record.json",
+        "evidenceSha256": "86ecce44a47d3adff6a3626d6de6bf1578fd9673eb7fe39de8d414f6293151eb"
+      },
+      "no-early-reveal": {
+        "pass": true,
+        "evidence": "evidence/compare-record.json",
+        "evidenceSha256": "86ecce44a47d3adff6a3626d6de6bf1578fd9673eb7fe39de8d414f6293151eb"
+      },
+      "quiz-and-bonus": {
+        "pass": true,
+        "evidence": "evidence/journey-4.json",
+        "evidenceSha256": "8a0134f794eeb5de57cdea22368a93c03fe1cafea7a7280cb29c0cdbd55d27f3"
+      },
+      "asset-fallback": {
+        "pass": true,
+        "evidence": "evidence/journey-4-fallback.json",
+        "evidenceSha256": "b194b3c71c56bf70797625ad6ff01419218fbda8f39cc1fa22e2aee2876c1950"
+      }
+    },
+    "positions": [
+      {
+        "width": 320,
+        "mode": "no-preference",
+        "states": [
+          {
+            "panDelta": -21.88,
+            "cubes": []
+          },
+          {
+            "panDelta": -17.72,
+            "cubes": [
+              {
+                "x": 32.46,
+                "y": 2.22,
+                "width": 10.94,
+                "inside": true
+              }
+            ]
+          },
+          {
+            "panDelta": -13.33,
+            "cubes": [
+              {
+                "x": 26.26,
+                "y": 2.22,
+                "width": 10.94,
+                "inside": true
+              },
+              {
+                "x": 38.66,
+                "y": 2.22,
+                "width": 10.94,
+                "inside": true
+              }
+            ]
+          },
+          {
+            "panDelta": -8.95,
+            "cubes": [
+              {
+                "x": 20.06,
+                "y": 2.22,
+                "width": 10.94,
+                "inside": true
+              },
+              {
+                "x": 32.46,
+                "y": 2.22,
+                "width": 10.94,
+                "inside": true
+              },
+              {
+                "x": 44.86,
+                "y": 2.22,
+                "width": 10.94,
+                "inside": true
+              }
+            ]
+          },
+          {
+            "panDelta": -4.57,
+            "cubes": [
+              {
+                "x": 13.86,
+                "y": 2.22,
+                "width": 10.94,
+                "inside": true
+              },
+              {
+                "x": 26.26,
+                "y": 2.22,
+                "width": 10.94,
+                "inside": true
+              },
+              {
+                "x": 38.66,
+                "y": 2.22,
+                "width": 10.94,
+                "inside": true
+              },
+              {
+                "x": 51.06,
+                "y": 2.22,
+                "width": 10.94,
+                "inside": true
+              }
+            ]
+          },
+          {
+            "panDelta": -0.2,
+            "cubes": [
+              {
+                "x": 7.66,
+                "y": 2.22,
+                "width": 10.94,
+                "inside": true
+              },
+              {
+                "x": 20.06,
+                "y": 2.22,
+                "width": 10.94,
+                "inside": true
+              },
+              {
+                "x": 32.46,
+                "y": 2.22,
+                "width": 10.94,
+                "inside": true
+              },
+              {
+                "x": 44.86,
+                "y": 2.22,
+                "width": 10.94,
+                "inside": true
+              },
+              {
+                "x": 57.26,
+                "y": 2.22,
+                "width": 10.94,
+                "inside": true
+              }
+            ]
+          }
+        ],
+        "wrongAttempt": {
+          "before": {
+            "panDelta": -21.88,
+            "cubes": []
+          },
+          "after": {
+            "panDelta": -21.88,
+            "cubes": []
+          },
+          "blocked": true,
+          "retryPassed": true
+        },
+        "reset": {
+          "panDelta": -20.83,
+          "cubes": []
+        }
+      },
+      {
+        "width": 390,
+        "mode": "no-preference",
+        "states": [
+          {
+            "panDelta": -28.06,
+            "cubes": []
+          },
+          {
+            "panDelta": -22.72,
+            "cubes": [
+              {
+                "x": 41.62,
+                "y": 2.85,
+                "width": 14.03,
+                "inside": true
+              }
+            ]
+          },
+          {
+            "panDelta": -17.09,
+            "cubes": [
+              {
+                "x": 33.67,
+                "y": 2.85,
+                "width": 14.03,
+                "inside": true
+              },
+              {
+                "x": 49.57,
+                "y": 2.85,
+                "width": 14.03,
+                "inside": true
+              }
+            ]
+          },
+          {
+            "panDelta": -11.47,
+            "cubes": [
+              {
+                "x": 25.72,
+                "y": 2.85,
+                "width": 14.03,
+                "inside": true
+              },
+              {
+                "x": 41.62,
+                "y": 2.85,
+                "width": 14.03,
+                "inside": true
+              },
+              {
+                "x": 57.52,
+                "y": 2.85,
+                "width": 14.03,
+                "inside": true
+              }
+            ]
+          },
+          {
+            "panDelta": -5.86,
+            "cubes": [
+              {
+                "x": 17.77,
+                "y": 2.85,
+                "width": 14.03,
+                "inside": true
+              },
+              {
+                "x": 33.67,
+                "y": 2.85,
+                "width": 14.03,
+                "inside": true
+              },
+              {
+                "x": 49.57,
+                "y": 2.85,
+                "width": 14.03,
+                "inside": true
+              },
+              {
+                "x": 65.47,
+                "y": 2.85,
+                "width": 14.03,
+                "inside": true
+              }
+            ]
+          },
+          {
+            "panDelta": -0.25,
+            "cubes": [
+              {
+                "x": 9.82,
+                "y": 2.85,
+                "width": 14.03,
+                "inside": true
+              },
+              {
+                "x": 25.72,
+                "y": 2.85,
+                "width": 14.03,
+                "inside": true
+              },
+              {
+                "x": 41.62,
+                "y": 2.85,
+                "width": 14.03,
+                "inside": true
+              },
+              {
+                "x": 57.52,
+                "y": 2.85,
+                "width": 14.03,
+                "inside": true
+              },
+              {
+                "x": 73.42,
+                "y": 2.85,
+                "width": 14.03,
+                "inside": true
+              }
+            ]
+          }
+        ],
+        "wrongAttempt": {
+          "before": {
+            "panDelta": -28.06,
+            "cubes": []
+          },
+          "after": {
+            "panDelta": -28.06,
+            "cubes": []
+          },
+          "blocked": true,
+          "retryPassed": true
+        },
+        "reset": {
+          "panDelta": -26.84,
+          "cubes": []
+        }
+      },
+      {
+        "width": 768,
+        "mode": "no-preference",
+        "states": [
+          {
+            "panDelta": -39,
+            "cubes": []
+          },
+          {
+            "panDelta": -32.51,
+            "cubes": [
+              {
+                "x": 57.85,
+                "y": 3.96,
+                "width": 19.5,
+                "inside": true
+              }
+            ]
+          },
+          {
+            "panDelta": -23.78,
+            "cubes": [
+              {
+                "x": 46.8,
+                "y": 3.96,
+                "width": 19.5,
+                "inside": true
+              },
+              {
+                "x": 68.9,
+                "y": 3.96,
+                "width": 19.5,
+                "inside": true
+              }
+            ]
+          },
+          {
+            "panDelta": -15.95,
+            "cubes": [
+              {
+                "x": 35.75,
+                "y": 3.97,
+                "width": 19.5,
+                "inside": true
+              },
+              {
+                "x": 57.85,
+                "y": 3.97,
+                "width": 19.5,
+                "inside": true
+              },
+              {
+                "x": 79.95,
+                "y": 3.97,
+                "width": 19.5,
+                "inside": true
+              }
+            ]
+          },
+          {
+            "panDelta": -8.15,
+            "cubes": [
+              {
+                "x": 24.7,
+                "y": 3.97,
+                "width": 19.5,
+                "inside": true
+              },
+              {
+                "x": 46.8,
+                "y": 3.97,
+                "width": 19.5,
+                "inside": true
+              },
+              {
+                "x": 68.9,
+                "y": 3.97,
+                "width": 19.5,
+                "inside": true
+              },
+              {
+                "x": 91,
+                "y": 3.97,
+                "width": 19.5,
+                "inside": true
+              }
+            ]
+          },
+          {
+            "panDelta": -0.35,
+            "cubes": [
+              {
+                "x": 13.65,
+                "y": 3.96,
+                "width": 19.5,
+                "inside": true
+              },
+              {
+                "x": 35.75,
+                "y": 3.96,
+                "width": 19.5,
+                "inside": true
+              },
+              {
+                "x": 57.85,
+                "y": 3.96,
+                "width": 19.5,
+                "inside": true
+              },
+              {
+                "x": 79.95,
+                "y": 3.96,
+                "width": 19.5,
+                "inside": true
+              },
+              {
+                "x": 102.05,
+                "y": 3.96,
+                "width": 19.5,
+                "inside": true
+              }
+            ]
+          }
+        ],
+        "wrongAttempt": {
+          "before": {
+            "panDelta": -39,
+            "cubes": []
+          },
+          "after": {
+            "panDelta": -39,
+            "cubes": []
+          },
+          "blocked": true,
+          "retryPassed": true
+        },
+        "reset": {
+          "panDelta": -37.12,
+          "cubes": []
+        }
+      },
+      {
+        "width": 1024,
+        "mode": "no-preference",
+        "states": [
+          {
+            "panDelta": -39,
+            "cubes": []
+          },
+          {
+            "panDelta": -31.58,
+            "cubes": [
+              {
+                "x": 57.85,
+                "y": 3.96,
+                "width": 19.5,
+                "inside": true
+              }
+            ]
+          },
+          {
+            "panDelta": -23.75,
+            "cubes": [
+              {
+                "x": 46.8,
+                "y": 3.96,
+                "width": 19.5,
+                "inside": true
+              },
+              {
+                "x": 68.9,
+                "y": 3.96,
+                "width": 19.5,
+                "inside": true
+              }
+            ]
+          },
+          {
+            "panDelta": -15.95,
+            "cubes": [
+              {
+                "x": 35.75,
+                "y": 3.96,
+                "width": 19.5,
+                "inside": true
+              },
+              {
+                "x": 57.85,
+                "y": 3.96,
+                "width": 19.5,
+                "inside": true
+              },
+              {
+                "x": 79.95,
+                "y": 3.96,
+                "width": 19.5,
+                "inside": true
+              }
+            ]
+          },
+          {
+            "panDelta": -8.15,
+            "cubes": [
+              {
+                "x": 24.7,
+                "y": 3.97,
+                "width": 19.5,
+                "inside": true
+              },
+              {
+                "x": 46.8,
+                "y": 3.97,
+                "width": 19.5,
+                "inside": true
+              },
+              {
+                "x": 68.9,
+                "y": 3.97,
+                "width": 19.5,
+                "inside": true
+              },
+              {
+                "x": 91,
+                "y": 3.97,
+                "width": 19.5,
+                "inside": true
+              }
+            ]
+          },
+          {
+            "panDelta": -0.35,
+            "cubes": [
+              {
+                "x": 13.65,
+                "y": 3.97,
+                "width": 19.5,
+                "inside": true
+              },
+              {
+                "x": 35.75,
+                "y": 3.97,
+                "width": 19.5,
+                "inside": true
+              },
+              {
+                "x": 57.85,
+                "y": 3.97,
+                "width": 19.5,
+                "inside": true
+              },
+              {
+                "x": 79.95,
+                "y": 3.97,
+                "width": 19.5,
+                "inside": true
+              },
+              {
+                "x": 102.05,
+                "y": 3.97,
+                "width": 19.5,
+                "inside": true
+              }
+            ]
+          }
+        ],
+        "wrongAttempt": {
+          "before": {
+            "panDelta": -39,
+            "cubes": []
+          },
+          "after": {
+            "panDelta": -39,
+            "cubes": []
+          },
+          "blocked": true,
+          "retryPassed": true
+        },
+        "reset": {
+          "panDelta": -37.31,
+          "cubes": []
+        }
+      },
+      {
+        "width": 320,
+        "mode": "reduce",
+        "states": [
+          {
+            "panDelta": -21.88,
+            "cubes": []
+          },
+          {
+            "panDelta": -17.51,
+            "cubes": [
+              {
+                "x": 32.46,
+                "y": 2.22,
+                "width": 10.94,
+                "inside": true
+              }
+            ]
+          },
+          {
+            "panDelta": -13.13,
+            "cubes": [
+              {
+                "x": 26.26,
+                "y": 2.22,
+                "width": 10.94,
+                "inside": true
+              },
+              {
+                "x": 38.66,
+                "y": 2.22,
+                "width": 10.94,
+                "inside": true
+              }
+            ]
+          },
+          {
+            "panDelta": -8.75,
+            "cubes": [
+              {
+                "x": 20.06,
+                "y": 2.22,
+                "width": 10.94,
+                "inside": true
+              },
+              {
+                "x": 32.46,
+                "y": 2.22,
+                "width": 10.94,
+                "inside": true
+              },
+              {
+                "x": 44.86,
+                "y": 2.22,
+                "width": 10.94,
+                "inside": true
+              }
+            ]
+          },
+          {
+            "panDelta": -4.38,
+            "cubes": [
+              {
+                "x": 13.86,
+                "y": 2.22,
+                "width": 10.94,
+                "inside": true
+              },
+              {
+                "x": 26.26,
+                "y": 2.22,
+                "width": 10.94,
+                "inside": true
+              },
+              {
+                "x": 38.66,
+                "y": 2.22,
+                "width": 10.94,
+                "inside": true
+              },
+              {
+                "x": 51.06,
+                "y": 2.22,
+                "width": 10.94,
+                "inside": true
+              }
+            ]
+          },
+          {
+            "panDelta": 0,
+            "cubes": [
+              {
+                "x": 7.66,
+                "y": 2.22,
+                "width": 10.94,
+                "inside": true
+              },
+              {
+                "x": 20.06,
+                "y": 2.22,
+                "width": 10.94,
+                "inside": true
+              },
+              {
+                "x": 32.46,
+                "y": 2.22,
+                "width": 10.94,
+                "inside": true
+              },
+              {
+                "x": 44.86,
+                "y": 2.22,
+                "width": 10.94,
+                "inside": true
+              },
+              {
+                "x": 57.26,
+                "y": 2.22,
+                "width": 10.94,
+                "inside": true
+              }
+            ]
+          }
+        ],
+        "wrongAttempt": {
+          "before": {
+            "panDelta": -21.88,
+            "cubes": []
+          },
+          "after": {
+            "panDelta": -21.88,
+            "cubes": []
+          },
+          "blocked": true,
+          "retryPassed": true
+        },
+        "reset": {
+          "panDelta": -21.88,
+          "cubes": []
+        }
+      },
+      {
+        "width": 390,
+        "mode": "reduce",
+        "states": [
+          {
+            "panDelta": -28.06,
+            "cubes": []
+          },
+          {
+            "panDelta": -22.45,
+            "cubes": [
+              {
+                "x": 41.62,
+                "y": 2.85,
+                "width": 14.03,
+                "inside": true
+              }
+            ]
+          },
+          {
+            "panDelta": -16.83,
+            "cubes": [
+              {
+                "x": 33.67,
+                "y": 2.85,
+                "width": 14.03,
+                "inside": true
+              },
+              {
+                "x": 49.57,
+                "y": 2.85,
+                "width": 14.03,
+                "inside": true
+              }
+            ]
+          },
+          {
+            "panDelta": -11.22,
+            "cubes": [
+              {
+                "x": 25.72,
+                "y": 2.85,
+                "width": 14.03,
+                "inside": true
+              },
+              {
+                "x": 41.62,
+                "y": 2.85,
+                "width": 14.03,
+                "inside": true
+              },
+              {
+                "x": 57.52,
+                "y": 2.85,
+                "width": 14.03,
+                "inside": true
+              }
+            ]
+          },
+          {
+            "panDelta": -5.61,
+            "cubes": [
+              {
+                "x": 17.77,
+                "y": 2.85,
+                "width": 14.03,
+                "inside": true
+              },
+              {
+                "x": 33.67,
+                "y": 2.85,
+                "width": 14.03,
+                "inside": true
+              },
+              {
+                "x": 49.57,
+                "y": 2.85,
+                "width": 14.03,
+                "inside": true
+              },
+              {
+                "x": 65.47,
+                "y": 2.85,
+                "width": 14.03,
+                "inside": true
+              }
+            ]
+          },
+          {
+            "panDelta": 0,
+            "cubes": [
+              {
+                "x": 9.82,
+                "y": 2.85,
+                "width": 14.03,
+                "inside": true
+              },
+              {
+                "x": 25.72,
+                "y": 2.85,
+                "width": 14.03,
+                "inside": true
+              },
+              {
+                "x": 41.62,
+                "y": 2.85,
+                "width": 14.03,
+                "inside": true
+              },
+              {
+                "x": 57.52,
+                "y": 2.85,
+                "width": 14.03,
+                "inside": true
+              },
+              {
+                "x": 73.42,
+                "y": 2.85,
+                "width": 14.03,
+                "inside": true
+              }
+            ]
+          }
+        ],
+        "wrongAttempt": {
+          "before": {
+            "panDelta": -28.06,
+            "cubes": []
+          },
+          "after": {
+            "panDelta": -28.06,
+            "cubes": []
+          },
+          "blocked": true,
+          "retryPassed": true
+        },
+        "reset": {
+          "panDelta": -28.06,
+          "cubes": []
+        }
+      },
+      {
+        "width": 768,
+        "mode": "reduce",
+        "states": [
+          {
+            "panDelta": -39,
+            "cubes": []
+          },
+          {
+            "panDelta": -31.2,
+            "cubes": [
+              {
+                "x": 57.85,
+                "y": 3.96,
+                "width": 19.5,
+                "inside": true
+              }
+            ]
+          },
+          {
+            "panDelta": -23.4,
+            "cubes": [
+              {
+                "x": 46.8,
+                "y": 3.96,
+                "width": 19.5,
+                "inside": true
+              },
+              {
+                "x": 68.9,
+                "y": 3.96,
+                "width": 19.5,
+                "inside": true
+              }
+            ]
+          },
+          {
+            "panDelta": -15.6,
+            "cubes": [
+              {
+                "x": 35.75,
+                "y": 3.96,
+                "width": 19.5,
+                "inside": true
+              },
+              {
+                "x": 57.85,
+                "y": 3.96,
+                "width": 19.5,
+                "inside": true
+              },
+              {
+                "x": 79.95,
+                "y": 3.96,
+                "width": 19.5,
+                "inside": true
+              }
+            ]
+          },
+          {
+            "panDelta": -7.8,
+            "cubes": [
+              {
+                "x": 24.7,
+                "y": 3.96,
+                "width": 19.5,
+                "inside": true
+              },
+              {
+                "x": 46.8,
+                "y": 3.96,
+                "width": 19.5,
+                "inside": true
+              },
+              {
+                "x": 68.9,
+                "y": 3.96,
+                "width": 19.5,
+                "inside": true
+              },
+              {
+                "x": 91,
+                "y": 3.96,
+                "width": 19.5,
+                "inside": true
+              }
+            ]
+          },
+          {
+            "panDelta": 0,
+            "cubes": [
+              {
+                "x": 13.65,
+                "y": 3.97,
+                "width": 19.5,
+                "inside": true
+              },
+              {
+                "x": 35.75,
+                "y": 3.97,
+                "width": 19.5,
+                "inside": true
+              },
+              {
+                "x": 57.85,
+                "y": 3.97,
+                "width": 19.5,
+                "inside": true
+              },
+              {
+                "x": 79.95,
+                "y": 3.97,
+                "width": 19.5,
+                "inside": true
+              },
+              {
+                "x": 102.05,
+                "y": 3.97,
+                "width": 19.5,
+                "inside": true
+              }
+            ]
+          }
+        ],
+        "wrongAttempt": {
+          "before": {
+            "panDelta": -39,
+            "cubes": []
+          },
+          "after": {
+            "panDelta": -39,
+            "cubes": []
+          },
+          "blocked": true,
+          "retryPassed": true
+        },
+        "reset": {
+          "panDelta": -39,
+          "cubes": []
+        }
+      },
+      {
+        "width": 1024,
+        "mode": "reduce",
+        "states": [
+          {
+            "panDelta": -39,
+            "cubes": []
+          },
+          {
+            "panDelta": -31.2,
+            "cubes": [
+              {
+                "x": 57.85,
+                "y": 3.96,
+                "width": 19.5,
+                "inside": true
+              }
+            ]
+          },
+          {
+            "panDelta": -23.4,
+            "cubes": [
+              {
+                "x": 46.8,
+                "y": 3.96,
+                "width": 19.5,
+                "inside": true
+              },
+              {
+                "x": 68.9,
+                "y": 3.96,
+                "width": 19.5,
+                "inside": true
+              }
+            ]
+          },
+          {
+            "panDelta": -15.6,
+            "cubes": [
+              {
+                "x": 35.75,
+                "y": 3.96,
+                "width": 19.5,
+                "inside": true
+              },
+              {
+                "x": 57.85,
+                "y": 3.96,
+                "width": 19.5,
+                "inside": true
+              },
+              {
+                "x": 79.95,
+                "y": 3.96,
+                "width": 19.5,
+                "inside": true
+              }
+            ]
+          },
+          {
+            "panDelta": -7.8,
+            "cubes": [
+              {
+                "x": 24.7,
+                "y": 3.96,
+                "width": 19.5,
+                "inside": true
+              },
+              {
+                "x": 46.8,
+                "y": 3.96,
+                "width": 19.5,
+                "inside": true
+              },
+              {
+                "x": 68.9,
+                "y": 3.96,
+                "width": 19.5,
+                "inside": true
+              },
+              {
+                "x": 91,
+                "y": 3.96,
+                "width": 19.5,
+                "inside": true
+              }
+            ]
+          },
+          {
+            "panDelta": 0,
+            "cubes": [
+              {
+                "x": 13.65,
+                "y": 3.97,
+                "width": 19.5,
+                "inside": true
+              },
+              {
+                "x": 35.75,
+                "y": 3.97,
+                "width": 19.5,
+                "inside": true
+              },
+              {
+                "x": 57.85,
+                "y": 3.97,
+                "width": 19.5,
+                "inside": true
+              },
+              {
+                "x": 79.95,
+                "y": 3.97,
+                "width": 19.5,
+                "inside": true
+              },
+              {
+                "x": 102.05,
+                "y": 3.97,
+                "width": 19.5,
+                "inside": true
+              }
+            ]
+          }
+        ],
+        "wrongAttempt": {
+          "before": {
+            "panDelta": -39,
+            "cubes": []
+          },
+          "after": {
+            "panDelta": -39,
+            "cubes": []
+          },
+          "blocked": true,
+          "retryPassed": true
+        },
+        "reset": {
+          "panDelta": -39,
+          "cubes": []
+        }
+      }
+    ],
+    "opening": {
+      "src": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/547faedccfe74eaa577f30d649254db2_generated_01c43e93.jpg",
+      "width": 1376,
+      "height": 768
+    },
+    "ending": {
+      "src": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/230c8bc82060442f191ab2c645c5c21c_generated_8cefb41c.jpg",
+      "width": 1376,
+      "height": 768
+    },
+    "fallbackOpening": {
+      "fallback": true
+    },
+    "fallbackEnding": {
+      "fallback": true
+    }
+  },
+  "group": [
+    {
+      "m": 1,
+      "cards": [
+        [
+          "Misi",
+          1
+        ],
+        [
+          "Teroka",
+          1
+        ],
+        [
+          "Teroka",
+          2
+        ],
+        [
+          "Teroka",
+          3
+        ],
+        [
+          "Teroka",
+          4
+        ],
+        [
+          "Cuba",
+          1
+        ],
+        [
+          "Cuba",
+          2
+        ],
+        [
+          "Ingat",
+          1
+        ],
+        [
+          "Ingat",
+          2
+        ],
+        [
+          "Ingat",
+          3
+        ],
+        [
+          "Ingat",
+          4
+        ],
+        [
+          "Pengukuhan",
+          1
+        ],
+        [
+          "Pengukuhan",
+          2
+        ],
+        [
+          "Pengukuhan",
+          3
+        ],
+        [
+          "Pengukuhan",
+          4
+        ],
+        [
+          "Pengukuhan",
+          5
+        ],
+        [
+          "Misi Berjaya",
+          1
+        ],
+        [
+          "Bonus",
+          1
+        ],
+        [
+          "Bonus",
+          2
+        ],
+        [
+          "Bonus",
+          3
+        ],
+        [
+          "Bonus",
+          4
+        ],
+        [
+          "Bonus",
+          5
+        ]
+      ],
+      "questions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "screens": [
+        {
+          "name": "teroka-1",
+          "path": "evidence/bab6-1-teroka-1.png",
+          "sha256": "143a87413c84e673c07c3bfc8f9caffdb33da5b4280e3092f9e5ba4c4900d9ac"
+        },
+        {
+          "name": "ending-fallback",
+          "path": "evidence/bab6-1-ending-fallback.png",
+          "sha256": "ee0e357f90a255231bf44fdaddbfdffeccec3faea8dbd799d15922a481a11b3e"
+        }
+      ]
+    },
+    {
+      "m": 2,
+      "cards": [
+        [
+          "Misi",
+          1
+        ],
+        [
+          "Teroka",
+          1
+        ],
+        [
+          "Teroka",
+          2
+        ],
+        [
+          "Teroka",
+          3
+        ],
+        [
+          "Teroka",
+          4
+        ],
+        [
+          "Cuba",
+          1
+        ],
+        [
+          "Cuba",
+          2
+        ],
+        [
+          "Ingat",
+          1
+        ],
+        [
+          "Ingat",
+          2
+        ],
+        [
+          "Ingat",
+          3
+        ],
+        [
+          "Ingat",
+          4
+        ],
+        [
+          "Pengukuhan",
+          1
+        ],
+        [
+          "Pengukuhan",
+          2
+        ],
+        [
+          "Pengukuhan",
+          3
+        ],
+        [
+          "Pengukuhan",
+          4
+        ],
+        [
+          "Pengukuhan",
+          5
+        ],
+        [
+          "Misi Berjaya",
+          1
+        ],
+        [
+          "Bonus",
+          1
+        ],
+        [
+          "Bonus",
+          2
+        ],
+        [
+          "Bonus",
+          3
+        ],
+        [
+          "Bonus",
+          4
+        ],
+        [
+          "Bonus",
+          5
+        ]
+      ],
+      "questions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "screens": [
+        {
+          "name": "teroka-1",
+          "path": "evidence/bab6-2-teroka-1.png",
+          "sha256": "5ba6ffe1a45d364c984c2b331d94cc74c230d2628b1cb581c4dfcfb47c33dcb5"
+        },
+        {
+          "name": "ending-fallback",
+          "path": "evidence/bab6-2-ending-fallback.png",
+          "sha256": "525fb4e0d4a283be4afe71afa5c62a86cd1e49abacd484ed8116c058e0e74df7"
+        }
+      ]
+    },
+    {
+      "m": 3,
+      "cards": [
+        [
+          "Misi",
+          1
+        ],
+        [
+          "Teroka",
+          1
+        ],
+        [
+          "Teroka",
+          2
+        ],
+        [
+          "Teroka",
+          3
+        ],
+        [
+          "Teroka",
+          4
+        ],
+        [
+          "Cuba",
+          1
+        ],
+        [
+          "Cuba",
+          2
+        ],
+        [
+          "Ingat",
+          1
+        ],
+        [
+          "Ingat",
+          2
+        ],
+        [
+          "Ingat",
+          3
+        ],
+        [
+          "Ingat",
+          4
+        ],
+        [
+          "Pengukuhan",
+          1
+        ],
+        [
+          "Pengukuhan",
+          2
+        ],
+        [
+          "Pengukuhan",
+          3
+        ],
+        [
+          "Pengukuhan",
+          4
+        ],
+        [
+          "Pengukuhan",
+          5
+        ],
+        [
+          "Misi Berjaya",
+          1
+        ],
+        [
+          "Bonus",
+          1
+        ],
+        [
+          "Bonus",
+          2
+        ],
+        [
+          "Bonus",
+          3
+        ],
+        [
+          "Bonus",
+          4
+        ],
+        [
+          "Bonus",
+          5
+        ]
+      ],
+      "questions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "screens": [
+        {
+          "name": "teroka-1",
+          "path": "evidence/bab6-3-teroka-1.png",
+          "sha256": "f353f82c7c698fe8006094302bf690a59874edf1562ef2ed37b3bfac336c024e"
+        },
+        {
+          "name": "ending-fallback",
+          "path": "evidence/bab6-3-ending-fallback.png",
+          "sha256": "6b27089b5f5be42bb6e36696341902049c38687d5a70b584acae2dc657a66e0a"
+        }
+      ]
+    },
+    {
+      "m": 5,
+      "cards": [
+        [
+          "Misi",
+          1
+        ],
+        [
+          "Teroka",
+          1
+        ],
+        [
+          "Teroka",
+          2
+        ],
+        [
+          "Teroka",
+          3
+        ],
+        [
+          "Teroka",
+          4
+        ],
+        [
+          "Cuba",
+          1
+        ],
+        [
+          "Cuba",
+          2
+        ],
+        [
+          "Ingat",
+          1
+        ],
+        [
+          "Ingat",
+          2
+        ],
+        [
+          "Ingat",
+          3
+        ],
+        [
+          "Ingat",
+          4
+        ],
+        [
+          "Pengukuhan",
+          1
+        ],
+        [
+          "Pengukuhan",
+          2
+        ],
+        [
+          "Pengukuhan",
+          3
+        ],
+        [
+          "Pengukuhan",
+          4
+        ],
+        [
+          "Pengukuhan",
+          5
+        ],
+        [
+          "Misi Berjaya",
+          1
+        ],
+        [
+          "Bonus",
+          1
+        ],
+        [
+          "Bonus",
+          2
+        ],
+        [
+          "Bonus",
+          3
+        ],
+        [
+          "Bonus",
+          4
+        ],
+        [
+          "Bonus",
+          5
+        ]
+      ],
+      "questions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "screens": [
+        {
+          "name": "teroka-1",
+          "path": "evidence/bab6-5-teroka-1.png",
+          "sha256": "1f4ae02e04e46428b8a683458c8e253b16e2385b43ba56e729feb577e1daaac7"
+        },
+        {
+          "name": "ending-fallback",
+          "path": "evidence/bab6-5-ending-fallback.png",
+          "sha256": "bee176cfe1287a2c2c3518e99a5da29e2b83d3a44a22e39e9aea55fef0020dd3"
+        }
+      ]
+    },
+    {
+      "m": 6,
+      "cards": [
+        [
+          "Misi",
+          1
+        ],
+        [
+          "Teroka",
+          1
+        ],
+        [
+          "Teroka",
+          2
+        ],
+        [
+          "Teroka",
+          3
+        ],
+        [
+          "Teroka",
+          4
+        ],
+        [
+          "Cuba",
+          1
+        ],
+        [
+          "Cuba",
+          2
+        ],
+        [
+          "Ingat",
+          1
+        ],
+        [
+          "Ingat",
+          2
+        ],
+        [
+          "Ingat",
+          3
+        ],
+        [
+          "Ingat",
+          4
+        ],
+        [
+          "Pengukuhan",
+          1
+        ],
+        [
+          "Pengukuhan",
+          2
+        ],
+        [
+          "Pengukuhan",
+          3
+        ],
+        [
+          "Pengukuhan",
+          4
+        ],
+        [
+          "Pengukuhan",
+          5
+        ],
+        [
+          "Misi Berjaya",
+          1
+        ],
+        [
+          "Bonus",
+          1
+        ],
+        [
+          "Bonus",
+          2
+        ],
+        [
+          "Bonus",
+          3
+        ],
+        [
+          "Bonus",
+          4
+        ],
+        [
+          "Bonus",
+          5
+        ]
+      ],
+      "questions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "screens": [
+        {
+          "name": "teroka-1",
+          "path": "evidence/bab6-6-teroka-1.png",
+          "sha256": "f0581f1c5616a335b7466c1644105b63dfd2570ee759c9880db5b1e853ec25b9"
+        },
+        {
+          "name": "teroka-2",
+          "path": "evidence/bab6-6-teroka-2.png",
+          "sha256": "306babdf9aec6ab60db0536140208862266ddc67e57e26f97a387c9919e4c032"
+        },
+        {
+          "name": "ending-fallback",
+          "path": "evidence/bab6-6-ending-fallback.png",
+          "sha256": "ff6f03866dd56d47cec67a528f41f83b8c15eac8673ce64f770914f0de9ca69a"
+        }
+      ]
+    },
+    {
+      "m": 7,
+      "cards": [
+        [
+          "Misi",
+          1
+        ],
+        [
+          "Teroka",
+          1
+        ],
+        [
+          "Teroka",
+          2
+        ],
+        [
+          "Teroka",
+          3
+        ],
+        [
+          "Teroka",
+          4
+        ],
+        [
+          "Cuba",
+          1
+        ],
+        [
+          "Cuba",
+          2
+        ],
+        [
+          "Cuba",
+          3
+        ],
+        [
+          "Ingat",
+          1
+        ],
+        [
+          "Ingat",
+          2
+        ],
+        [
+          "Ingat",
+          3
+        ],
+        [
+          "Ingat",
+          4
+        ],
+        [
+          "Pengukuhan",
+          1
+        ],
+        [
+          "Pengukuhan",
+          2
+        ],
+        [
+          "Pengukuhan",
+          3
+        ],
+        [
+          "Pengukuhan",
+          4
+        ],
+        [
+          "Pengukuhan",
+          5
+        ],
+        [
+          "Misi Berjaya",
+          1
+        ],
+        [
+          "Bonus",
+          1
+        ],
+        [
+          "Bonus",
+          2
+        ],
+        [
+          "Bonus",
+          3
+        ],
+        [
+          "Bonus",
+          4
+        ],
+        [
+          "Bonus",
+          5
+        ]
+      ],
+      "questions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "screens": [
+        {
+          "name": "teroka-1",
+          "path": "evidence/bab6-7-teroka-1.png",
+          "sha256": "4a4f447aaafc391128d0cc7dc704017aa3e704a6043c62515a46d5867562ce60"
+        },
+        {
+          "name": "ending-fallback",
+          "path": "evidence/bab6-7-ending-fallback.png",
+          "sha256": "3bfe5aa4eea9d130c416e152cece9604f2cc333378e28e1cd2a0871e7b8ee0f6"
+        }
+      ]
+    }
+  ],
+  "compare": [
+    {
+      "step": "start",
+      "rows": [
+        {
+          "state": "pending",
+          "text": "Paket A"
+        },
+        {
+          "state": "pending",
+          "text": "Paket B"
+        }
+      ],
+      "screen": {
+        "path": "evidence/compare-record-start.png",
+        "sha256": "ac7cedb9e72a8e57f598f37e56590266d470eb0cea683fa5bf66ad53394c0214"
+      }
+    },
+    {
+      "step": "wrong-b",
+      "rows": [
+        {
+          "state": "pending",
+          "text": "Paket A"
+        },
+        {
+          "state": "pending",
+          "text": "Paket B"
+        }
+      ],
+      "screen": {
+        "path": "evidence/compare-record-wrong-b.png",
+        "sha256": "69eedfc20bbfcaa23bce8d67937906a41ad1a9a65db2cb801fd5d433acdca1cd"
+      }
+    },
+    {
+      "step": "one",
+      "rows": [
+        {
+          "state": "shown",
+          "text": "Paket A\n4 kiub"
+        },
+        {
+          "state": "pending",
+          "text": "Paket B"
+        }
+      ],
+      "screen": {
+        "path": "evidence/compare-record-one.png",
+        "sha256": "bad90fb4725ca5289b4f7f2cbbcda1f97e06cfbaacc8b035f4f74c68805e9299"
+      }
+    },
+    {
+      "step": "two",
+      "rows": [
+        {
+          "state": "shown",
+          "text": "Paket A\n4 kiub"
+        },
+        {
+          "state": "shown",
+          "text": "Paket B\n2 kiub"
+        }
+      ],
+      "screen": {
+        "path": "evidence/compare-record-two.png",
+        "sha256": "ddeda9df0ae2ce4d312571a90e47fed8bd6a30a064d2fa91176c8c06d8463ff3"
+      }
+    },
+    {
+      "step": "correct",
+      "rows": [
+        {
+          "state": "shown",
+          "text": "Paket A\n4 kiub"
+        },
+        {
+          "state": "shown",
+          "text": "Paket B\n2 kiub"
+        }
+      ],
+      "screen": {
+        "path": "evidence/compare-record-correct.png",
+        "sha256": "32c25a5cce028842c2c2f7bf9bffaa96a1c1e3dcec32eab87d6a4702ec722176"
+      }
+    }
+  ],
+  "limits": "Group is complete at 390px, additional viewport/motion case coverage not complete for all group cards. Audio playback, pronunciation, PO and production rollout not certified."
+}

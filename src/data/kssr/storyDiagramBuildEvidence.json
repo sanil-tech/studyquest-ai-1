@@ -1,1 +1,11 @@
-{}
+{
+  "ukur-jisim": {
+    "buildHash": "cb5437b77d0ad92aaa5dca73c5560cd1fd0680362544c0ec3fce935f0af35c65",
+    "suiteHash": "b614d4b1d87e1c14b287835bdeb923893729263df5646dadd039baa55ef5e44d",
+    "assets": {
+      "kantung-denai-mula": "2dfcd33fc960a92abdb23d5a082e8ad9b1b1a2816c1bcf012364fa42fa413939",
+      "kantung-denai-akhir": "0e09479c8089f476f7140dedbfe45e48a117589ac5c62ad33e431e7332bb2716"
+    },
+    "source": "bbbdf93f2e2d4f63e916b76aadb973d219081061"
+  }
+}

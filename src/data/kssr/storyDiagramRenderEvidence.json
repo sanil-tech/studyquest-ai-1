@@ -1,72 +1,659 @@
 {
   "ukur-jisim": {
-    "version": "63be9910f964daa65beb7779cac1c5d681b0f24bd916bd92596738877bb85739",
-    "draftSource": "5ad464988dc2c170bf4a4575badb9ad6a3c2047a",
-    "bundleArchiveHash": "b5c4449551fb64d41a3988afff40da1bb24d27528001a0943ae3570530a6bb86",
-    "artifact": "docs/studyquest/audit-draf-bab6.md#prasemakan-rintis-timbang-dan-banding-jisim-objek",
-    "suiteHash": "794811c371b32ec4da91d2babd04a9bf62a9e25085ada83ad644325e6bc204be",
+    "version": "40b85b6a18f5c234df98254a18cad5ff8ecfe1d8c439b6fda0bb7a6addd00ce6",
     "engine": "browser",
+    "browserVersion": "158.0.8127.0",
+    "draftSource": "bbbdf93f2e2d4f63e916b76aadb973d219081061",
+    "artifact": "docs/studyquest/evidence/bab6-preflight-milestone-2026-12-15.json",
+    "buildHash": "cb5437b77d0ad92aaa5dca73c5560cd1fd0680362544c0ec3fce935f0af35c65",
+    "buildFiles": [
+      "site/badges-HKNOPZ3S.mp3",
+      "site/draft-commit.txt",
+      "site/fixture.css",
+      "site/fixture.js",
+      "site/hint-7SWM3XGE.mp3",
+      "site/index.html",
+      "site/langkah-pertama-DNO4BQAT.webp",
+      "site/lesson-PPA7KDAI.mp3",
+      "site/main.css",
+      "site/round-GZAKOSQP.mp3",
+      "site/rpg_mascot_lexis_fox_1796126329001-ZMFRVBR6.jpg",
+      "site/rpg_mascot_numerix_owl_1796126330314-BL4BVLQS.jpg",
+      "site/rpg_mascot_rimau_tiger_1796126331413-BE25N5YO.jpg",
+      "site/rpg_mascot_shelldon_turtle_1796126331012-P7CFU55O.jpg",
+      "site/rpg_mascot_skyler_eagle_1796126330859-SEWCAHQW.jpg",
+      "site/rpg_mascot_sparky_mouse_1796126330030-ZFLCVST2.jpg",
+      "site/story-LQZ5GSO4.mp3",
+      "site/studyquest-draft/sukatan/air-di-pondok-rehat-misi-berjaya.webp",
+      "site/studyquest-draft/sukatan/air-di-pondok-rehat-misi.webp",
+      "site/studyquest-draft/sukatan/air-untuk-pokok-misi-berjaya.webp",
+      "site/studyquest-draft/sukatan/air-untuk-pokok-misi.webp",
+      "site/studyquest-draft/sukatan/siapkan-pondok-misi-berjaya.webp",
+      "site/studyquest-draft/sukatan/siapkan-pondok-misi.webp",
+      "site/studyquest-numerix-menetas-F426KWR6.wav",
+      "site/studyquest-sambutan-ceria-S3I2JSBW.mp3",
+      "site/studyquest-syiling-ting-D5WHYM5S.wav",
+      "site/sukatan-depa-realistik-COMQOMDT.jpg",
+      "site/sukatan-jengkal-realistik-K67F3SMI.jpg",
+      "site/sukatan-langkah-realistik-GPO35VXC.jpg",
+      "site/suku_penyu_mascot_1785919182374-GWZ2BXJO.jpg",
+      "site/wallet-QV3LT2BJ.mp3",
+      "site/welcome-RDJCBTZ7.mp3"
+    ],
+    "suite": "browser/probe.mjs",
+    "suiteHash": "b614d4b1d87e1c14b287835bdeb923893729263df5646dadd039baa55ef5e44d",
+    "assets": {
+      "kantung-denai-mula": {
+        "url": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/547faedccfe74eaa577f30d649254db2_generated_01c43e93.jpg",
+        "sha256": "2dfcd33fc960a92abdb23d5a082e8ad9b1b1a2816c1bcf012364fa42fa413939",
+        "file": "art/547faedccfe74eaa577f30d649254db2_generated_01c43e93.jpg"
+      },
+      "kantung-denai-akhir": {
+        "url": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/230c8bc82060442f191ab2c645c5c21c_generated_8cefb41c.jpg",
+        "sha256": "0e09479c8089f476f7140dedbfe45e48a117589ac5c62ad33e431e7332bb2716",
+        "file": "art/230c8bc82060442f191ab2c645c5c21c_generated_8cefb41c.jpg"
+      }
+    },
     "screens": [
       {
         "width": 320,
-        "contentWidth": 305,
-        "pass": true,
-        "scope": "timbang 0/5; saiz dan jisim"
+        "observedWidth": 320,
+        "scrollWidth": 320,
+        "motion": "normal",
+        "mediaMatches": false,
+        "cssOverride": false,
+        "screenshot": "evidence/320-no-preference-balance-5.png",
+        "screenshotSha256": "799deba88ab0e28d9398d4a5a61e4fc3932fe2c2c928371ee1a5b94f401291b3"
       },
       {
         "width": 390,
-        "contentWidth": 375,
-        "pass": true,
-        "scope": "satu misi penuh, 5 teras + 5 Bonus"
+        "observedWidth": 390,
+        "scrollWidth": 390,
+        "motion": "normal",
+        "mediaMatches": false,
+        "cssOverride": false,
+        "screenshot": "evidence/390-no-preference-balance-5.png",
+        "screenshotSha256": "7b8603bb40afac897ffb05082a73995f6054730cf24a671d56fb3321be6ebed1"
       },
       {
         "width": 768,
-        "contentWidth": 753,
-        "pass": true,
-        "scope": "timbang 0/5; saiz dan jisim"
+        "observedWidth": 768,
+        "scrollWidth": 768,
+        "motion": "normal",
+        "mediaMatches": false,
+        "cssOverride": false,
+        "screenshot": "evidence/768-no-preference-balance-5.png",
+        "screenshotSha256": "5c8d322d1df86ef08f3710d4fdd615a45dd9584399ab8c349cee5adb3ce639cf"
       },
       {
         "width": 1024,
-        "contentWidth": 1009,
-        "pass": true,
-        "scope": "timbang 0/5; saiz dan jisim"
+        "observedWidth": 1024,
+        "scrollWidth": 1024,
+        "motion": "normal",
+        "mediaMatches": false,
+        "cssOverride": false,
+        "screenshot": "evidence/1024-no-preference-balance-5.png",
+        "screenshotSha256": "9d4c1b9afc4a84fdb5d813f7a4abbfb7bb20004213615e0b110d9245db2e59fb"
+      },
+      {
+        "width": 320,
+        "observedWidth": 320,
+        "scrollWidth": 320,
+        "motion": "reduce",
+        "mediaMatches": true,
+        "cssOverride": false,
+        "screenshot": "evidence/320-reduce-balance-5.png",
+        "screenshotSha256": "ec350ca1749a6817f920c1d49d5624499ba9fd4acf8b77af40929260e0b73e0d"
+      },
+      {
+        "width": 390,
+        "observedWidth": 390,
+        "scrollWidth": 390,
+        "motion": "reduce",
+        "mediaMatches": true,
+        "cssOverride": false,
+        "screenshot": "evidence/390-reduce-balance-5.png",
+        "screenshotSha256": "ef540a25a2728cd5c4cf8a777868617c7b1ae5f2469f11dee568572b09b178b2"
+      },
+      {
+        "width": 768,
+        "observedWidth": 768,
+        "scrollWidth": 768,
+        "motion": "reduce",
+        "mediaMatches": true,
+        "cssOverride": false,
+        "screenshot": "evidence/768-reduce-balance-5.png",
+        "screenshotSha256": "3a4deaf4e877b75ebfca82739ea07dfec3e423b96e52925687f4da95c017f440"
+      },
+      {
+        "width": 1024,
+        "observedWidth": 1024,
+        "scrollWidth": 1024,
+        "motion": "reduce",
+        "mediaMatches": true,
+        "cssOverride": false,
+        "screenshot": "evidence/1024-reduce-balance-5.png",
+        "screenshotSha256": "676abdd41153b391e2466ba1cb41cb6fca115ca7b618a12928c6242cf3175a56"
       }
     ],
-    "motion": {
-      "normal": true,
-      "reduced": false,
-      "cssOverride": true
-    },
-    "actualGeometry": true,
     "cases": {
       "story-pair": {
         "pass": true,
-        "note": "Kedua-dua gambar termuat; akhir menyebut 3 berbanding 5."
+        "evidence": "evidence/journey-4.json",
+        "evidenceSha256": "8a0134f794eeb5de57cdea22368a93c03fe1cafea7a7280cb29c0cdbd55d27f3"
       },
       "balance-anchor": {
         "pass": true,
-        "note": "0→5, kiraan/bounds kanan berasingan; 390 px: x 9,24,38,53,67, y dalam 3 px dari bibir."
+        "evidence": "evidence/native-motion.json",
+        "evidenceSha256": "0aab01743fbd33f2a067cee6243e291b90c5f2f331dca2054e818584b6617961"
       },
       "retry-and-reset": {
         "pass": true,
-        "note": "Reset 5→0 dan jawapan Sudah seimbang terlalu awal ditolak."
+        "evidence": "evidence/native-motion.json",
+        "evidenceSha256": "0aab01743fbd33f2a067cee6243e291b90c5f2f331dca2054e818584b6617961"
       },
       "compare-record": {
         "pass": true,
-        "note": "Percubaan B awal salah dan kedua-dua rekod tersembunyi; A muncul dahulu, B selepas ditimbang."
+        "evidence": "evidence/compare-record.json",
+        "evidenceSha256": "86ecce44a47d3adff6a3626d6de6bf1578fd9673eb7fe39de8d414f6293151eb"
       },
       "no-early-reveal": {
         "pass": true,
-        "note": "Teroka tidak boleh lompat sebelum seimbang; Paket A/B kosong sebelum tindakan; tiga rajah core 3 tunjuk 4/5/6."
+        "evidence": "evidence/compare-record.json",
+        "evidenceSha256": "86ecce44a47d3adff6a3626d6de6bf1578fd9673eb7fe39de8d414f6293151eb"
       },
       "quiz-and-bonus": {
         "pass": true,
-        "note": "5/5 Pengukuhan dan 5/5 Bonus hingga penutup."
+        "evidence": "evidence/journey-4.json",
+        "evidenceSha256": "8a0134f794eeb5de57cdea22368a93c03fe1cafea7a7280cb29c0cdbd55d27f3"
       },
       "asset-fallback": {
         "pass": true,
-        "note": "Imej luaran disekat dalam persekitaran ujian setempat; SVG ganti, kapsyen dan Teroka masih boleh digunakan."
+        "evidence": "evidence/journey-4-fallback.json",
+        "evidenceSha256": "b194b3c71c56bf70797625ad6ff01419218fbda8f39cc1fa22e2aee2876c1950"
       }
-    }
+    },
+    "geometry": [
+      {
+        "width": 320,
+        "motion": "no-preference",
+        "expected": 0,
+        "observed": 0,
+        "unique": 0,
+        "inBounds": 0,
+        "maxOffsetPx": 0,
+        "panDelta": -21.88
+      },
+      {
+        "width": 320,
+        "motion": "no-preference",
+        "expected": 1,
+        "observed": 1,
+        "unique": 1,
+        "inBounds": 1,
+        "maxOffsetPx": 2.22,
+        "panDelta": -17.72
+      },
+      {
+        "width": 320,
+        "motion": "no-preference",
+        "expected": 2,
+        "observed": 2,
+        "unique": 2,
+        "inBounds": 2,
+        "maxOffsetPx": 2.22,
+        "panDelta": -13.33
+      },
+      {
+        "width": 320,
+        "motion": "no-preference",
+        "expected": 3,
+        "observed": 3,
+        "unique": 3,
+        "inBounds": 3,
+        "maxOffsetPx": 2.22,
+        "panDelta": -8.95
+      },
+      {
+        "width": 320,
+        "motion": "no-preference",
+        "expected": 4,
+        "observed": 4,
+        "unique": 4,
+        "inBounds": 4,
+        "maxOffsetPx": 2.22,
+        "panDelta": -4.57
+      },
+      {
+        "width": 320,
+        "motion": "no-preference",
+        "expected": 5,
+        "observed": 5,
+        "unique": 5,
+        "inBounds": 5,
+        "maxOffsetPx": 2.22,
+        "panDelta": -0.2
+      },
+      {
+        "width": 390,
+        "motion": "no-preference",
+        "expected": 0,
+        "observed": 0,
+        "unique": 0,
+        "inBounds": 0,
+        "maxOffsetPx": 0,
+        "panDelta": -28.06
+      },
+      {
+        "width": 390,
+        "motion": "no-preference",
+        "expected": 1,
+        "observed": 1,
+        "unique": 1,
+        "inBounds": 1,
+        "maxOffsetPx": 2.85,
+        "panDelta": -22.72
+      },
+      {
+        "width": 390,
+        "motion": "no-preference",
+        "expected": 2,
+        "observed": 2,
+        "unique": 2,
+        "inBounds": 2,
+        "maxOffsetPx": 2.85,
+        "panDelta": -17.09
+      },
+      {
+        "width": 390,
+        "motion": "no-preference",
+        "expected": 3,
+        "observed": 3,
+        "unique": 3,
+        "inBounds": 3,
+        "maxOffsetPx": 2.85,
+        "panDelta": -11.47
+      },
+      {
+        "width": 390,
+        "motion": "no-preference",
+        "expected": 4,
+        "observed": 4,
+        "unique": 4,
+        "inBounds": 4,
+        "maxOffsetPx": 2.85,
+        "panDelta": -5.86
+      },
+      {
+        "width": 390,
+        "motion": "no-preference",
+        "expected": 5,
+        "observed": 5,
+        "unique": 5,
+        "inBounds": 5,
+        "maxOffsetPx": 2.85,
+        "panDelta": -0.25
+      },
+      {
+        "width": 768,
+        "motion": "no-preference",
+        "expected": 0,
+        "observed": 0,
+        "unique": 0,
+        "inBounds": 0,
+        "maxOffsetPx": 0,
+        "panDelta": -39
+      },
+      {
+        "width": 768,
+        "motion": "no-preference",
+        "expected": 1,
+        "observed": 1,
+        "unique": 1,
+        "inBounds": 1,
+        "maxOffsetPx": 3.96,
+        "panDelta": -32.51
+      },
+      {
+        "width": 768,
+        "motion": "no-preference",
+        "expected": 2,
+        "observed": 2,
+        "unique": 2,
+        "inBounds": 2,
+        "maxOffsetPx": 3.96,
+        "panDelta": -23.78
+      },
+      {
+        "width": 768,
+        "motion": "no-preference",
+        "expected": 3,
+        "observed": 3,
+        "unique": 3,
+        "inBounds": 3,
+        "maxOffsetPx": 3.97,
+        "panDelta": -15.95
+      },
+      {
+        "width": 768,
+        "motion": "no-preference",
+        "expected": 4,
+        "observed": 4,
+        "unique": 4,
+        "inBounds": 4,
+        "maxOffsetPx": 3.97,
+        "panDelta": -8.15
+      },
+      {
+        "width": 768,
+        "motion": "no-preference",
+        "expected": 5,
+        "observed": 5,
+        "unique": 5,
+        "inBounds": 5,
+        "maxOffsetPx": 3.96,
+        "panDelta": -0.35
+      },
+      {
+        "width": 1024,
+        "motion": "no-preference",
+        "expected": 0,
+        "observed": 0,
+        "unique": 0,
+        "inBounds": 0,
+        "maxOffsetPx": 0,
+        "panDelta": -39
+      },
+      {
+        "width": 1024,
+        "motion": "no-preference",
+        "expected": 1,
+        "observed": 1,
+        "unique": 1,
+        "inBounds": 1,
+        "maxOffsetPx": 3.96,
+        "panDelta": -31.58
+      },
+      {
+        "width": 1024,
+        "motion": "no-preference",
+        "expected": 2,
+        "observed": 2,
+        "unique": 2,
+        "inBounds": 2,
+        "maxOffsetPx": 3.96,
+        "panDelta": -23.75
+      },
+      {
+        "width": 1024,
+        "motion": "no-preference",
+        "expected": 3,
+        "observed": 3,
+        "unique": 3,
+        "inBounds": 3,
+        "maxOffsetPx": 3.96,
+        "panDelta": -15.95
+      },
+      {
+        "width": 1024,
+        "motion": "no-preference",
+        "expected": 4,
+        "observed": 4,
+        "unique": 4,
+        "inBounds": 4,
+        "maxOffsetPx": 3.97,
+        "panDelta": -8.15
+      },
+      {
+        "width": 1024,
+        "motion": "no-preference",
+        "expected": 5,
+        "observed": 5,
+        "unique": 5,
+        "inBounds": 5,
+        "maxOffsetPx": 3.97,
+        "panDelta": -0.35
+      },
+      {
+        "width": 320,
+        "motion": "reduce",
+        "expected": 0,
+        "observed": 0,
+        "unique": 0,
+        "inBounds": 0,
+        "maxOffsetPx": 0,
+        "panDelta": -21.88
+      },
+      {
+        "width": 320,
+        "motion": "reduce",
+        "expected": 1,
+        "observed": 1,
+        "unique": 1,
+        "inBounds": 1,
+        "maxOffsetPx": 2.22,
+        "panDelta": -17.51
+      },
+      {
+        "width": 320,
+        "motion": "reduce",
+        "expected": 2,
+        "observed": 2,
+        "unique": 2,
+        "inBounds": 2,
+        "maxOffsetPx": 2.22,
+        "panDelta": -13.13
+      },
+      {
+        "width": 320,
+        "motion": "reduce",
+        "expected": 3,
+        "observed": 3,
+        "unique": 3,
+        "inBounds": 3,
+        "maxOffsetPx": 2.22,
+        "panDelta": -8.75
+      },
+      {
+        "width": 320,
+        "motion": "reduce",
+        "expected": 4,
+        "observed": 4,
+        "unique": 4,
+        "inBounds": 4,
+        "maxOffsetPx": 2.22,
+        "panDelta": -4.38
+      },
+      {
+        "width": 320,
+        "motion": "reduce",
+        "expected": 5,
+        "observed": 5,
+        "unique": 5,
+        "inBounds": 5,
+        "maxOffsetPx": 2.22,
+        "panDelta": 0
+      },
+      {
+        "width": 390,
+        "motion": "reduce",
+        "expected": 0,
+        "observed": 0,
+        "unique": 0,
+        "inBounds": 0,
+        "maxOffsetPx": 0,
+        "panDelta": -28.06
+      },
+      {
+        "width": 390,
+        "motion": "reduce",
+        "expected": 1,
+        "observed": 1,
+        "unique": 1,
+        "inBounds": 1,
+        "maxOffsetPx": 2.85,
+        "panDelta": -22.45
+      },
+      {
+        "width": 390,
+        "motion": "reduce",
+        "expected": 2,
+        "observed": 2,
+        "unique": 2,
+        "inBounds": 2,
+        "maxOffsetPx": 2.85,
+        "panDelta": -16.83
+      },
+      {
+        "width": 390,
+        "motion": "reduce",
+        "expected": 3,
+        "observed": 3,
+        "unique": 3,
+        "inBounds": 3,
+        "maxOffsetPx": 2.85,
+        "panDelta": -11.22
+      },
+      {
+        "width": 390,
+        "motion": "reduce",
+        "expected": 4,
+        "observed": 4,
+        "unique": 4,
+        "inBounds": 4,
+        "maxOffsetPx": 2.85,
+        "panDelta": -5.61
+      },
+      {
+        "width": 390,
+        "motion": "reduce",
+        "expected": 5,
+        "observed": 5,
+        "unique": 5,
+        "inBounds": 5,
+        "maxOffsetPx": 2.85,
+        "panDelta": 0
+      },
+      {
+        "width": 768,
+        "motion": "reduce",
+        "expected": 0,
+        "observed": 0,
+        "unique": 0,
+        "inBounds": 0,
+        "maxOffsetPx": 0,
+        "panDelta": -39
+      },
+      {
+        "width": 768,
+        "motion": "reduce",
+        "expected": 1,
+        "observed": 1,
+        "unique": 1,
+        "inBounds": 1,
+        "maxOffsetPx": 3.96,
+        "panDelta": -31.2
+      },
+      {
+        "width": 768,
+        "motion": "reduce",
+        "expected": 2,
+        "observed": 2,
+        "unique": 2,
+        "inBounds": 2,
+        "maxOffsetPx": 3.96,
+        "panDelta": -23.4
+      },
+      {
+        "width": 768,
+        "motion": "reduce",
+        "expected": 3,
+        "observed": 3,
+        "unique": 3,
+        "inBounds": 3,
+        "maxOffsetPx": 3.96,
+        "panDelta": -15.6
+      },
+      {
+        "width": 768,
+        "motion": "reduce",
+        "expected": 4,
+        "observed": 4,
+        "unique": 4,
+        "inBounds": 4,
+        "maxOffsetPx": 3.96,
+        "panDelta": -7.8
+      },
+      {
+        "width": 768,
+        "motion": "reduce",
+        "expected": 5,
+        "observed": 5,
+        "unique": 5,
+        "inBounds": 5,
+        "maxOffsetPx": 3.97,
+        "panDelta": 0
+      },
+      {
+        "width": 1024,
+        "motion": "reduce",
+        "expected": 0,
+        "observed": 0,
+        "unique": 0,
+        "inBounds": 0,
+        "maxOffsetPx": 0,
+        "panDelta": -39
+      },
+      {
+        "width": 1024,
+        "motion": "reduce",
+        "expected": 1,
+        "observed": 1,
+        "unique": 1,
+        "inBounds": 1,
+        "maxOffsetPx": 3.96,
+        "panDelta": -31.2
+      },
+      {
+        "width": 1024,
+        "motion": "reduce",
+        "expected": 2,
+        "observed": 2,
+        "unique": 2,
+        "inBounds": 2,
+        "maxOffsetPx": 3.96,
+        "panDelta": -23.4
+      },
+      {
+        "width": 1024,
+        "motion": "reduce",
+        "expected": 3,
+        "observed": 3,
+        "unique": 3,
+        "inBounds": 3,
+        "maxOffsetPx": 3.96,
+        "panDelta": -15.6
+      },
+      {
+        "width": 1024,
+        "motion": "reduce",
+        "expected": 4,
+        "observed": 4,
+        "unique": 4,
+        "inBounds": 4,
+        "maxOffsetPx": 3.96,
+        "panDelta": -7.8
+      },
+      {
+        "width": 1024,
+        "motion": "reduce",
+        "expected": 5,
+        "observed": 5,
+        "unique": 5,
+        "inBounds": 5,
+        "maxOffsetPx": 3.97,
+        "panDelta": 0
+      }
+    ]
   }
 }

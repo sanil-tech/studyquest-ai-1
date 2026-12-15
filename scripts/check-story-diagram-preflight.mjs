@@ -31,6 +31,7 @@ export function inspectStudioDiagrams(chapter,mission){
  });
 }
 const receipts=json(shelf+"storyDiagramRenderEvidence.json");
+const builds=json(shelf+"storyDiagramBuildEvidence.json");
 const audioManifest=json(shelf+"storyDiagramAudioEvidence.json");
 export function studioPreflightVersion(check,chapter=6) {
  const prof=preflightProfiles[chapter];
@@ -84,7 +85,7 @@ if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
   const version=await studioPreflightVersion(check,chapter);
   const receiptPath=opt("receipt");
   const receipt=receiptPath?JSON.parse(readFileSync(receiptPath,"utf8")):receipts[chapter+"/"+id]??receipts[id];
-  const buildEvidence=checkedEvidence(opt("evidence-root"),receipt);
+  const buildEvidence=opt("evidence-root")?checkedEvidence(opt("evidence-root"),receipt):builds[chapter+"/"+id]??builds[id];
   const result=decideStoryDiagramReview(check,{version,receipt,scope:purpose,buildEvidence});
   bundle.push({chapter,mission:id,...check,version,result,buildEvidence});
  }
