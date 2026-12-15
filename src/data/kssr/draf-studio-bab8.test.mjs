@@ -42,3 +42,23 @@ test('Selesaikan has both textbook approaches and no swapped graph arithmetic',(
  assert.equal(Number(solve.core[2].answer),solve.core[2].visual.groups['Layang-layang']-solve.core[2].visual.groups.Gasing);
  assert.equal(solve.core[3].visual.revealCounts,false);
 });
+test('Kumpul Data shows the count after Cuba completion only', async () => {
+ const {dataTallyCountVisible: visible} = await import('./dataTallyVisibility.mjs');
+ for(const task of data.cuba.slice(1)){
+  assert.equal(task.visual.revealCounts,false);
+  assert.equal(visible(task.visual),false);
+  assert.equal(visible(task.visual,false),false);
+  assert.equal(visible(task.visual,true),true);
+ }
+ assert.equal(visible(data.core[4].visual,true),false);
+ assert.equal(visible(data.teroka[3].visual,false),true);
+});
+
+test('Selesaikan Misi heading matches the school transport story and does not enter the opening audio', async () => {
+ const {buildDataStudioSpec} = await import('./dataStudioSpec.mjs');
+ assert.equal(solve.opening.title,'Cara Kita Datang ke Sekolah');
+ const opening = buildDataStudioSpec(solve).story.sukuJourney.scripts.opening;
+ assert.ok(opening.includes(solve.opening.text));
+ assert.ok(opening.includes(solve.opening.task));
+ assert.ok(!opening.includes(solve.opening.title));
+});

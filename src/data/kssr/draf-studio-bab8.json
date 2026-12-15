@@ -142,6 +142,7 @@
             "Bola": 5
           },
           "revealCounts": false,
+          "revealCountsOnDone": true,
           "five": "four-vertical-one-diagonal",
           "columns": [
             "Kumpulan",
@@ -172,6 +173,7 @@
             "Kucing": 3
           },
           "revealCounts": false,
+          "revealCountsOnDone": true,
           "five": "four-vertical-one-diagonal",
           "columns": [
             "Kumpulan",
@@ -1006,7 +1008,7 @@
     ],
     "objective": "Menyelesaikan masalah harian mudah dengan membaca, membandingkan dan menggabungkan maklumat pada piktograf.",
     "opening": {
-      "title": "Hari Permainan di Padang",
+      "title": "Cara Kita Datang ke Sekolah",
       "text": "Aina dan Adam mengumpul maklumat tentang cara rakan datang ke sekolah. Suku ada kad gambar dan jadual kosong.",
       "task": "Jom isi jadual. Cari cara yang digunakan oleh paling ramai murid.",
       "artPrompt": "Pondok hentian sekolah di Sabah, Aina dan Adam dekat papan jadual kosong dengan tiga baris Bas sekolah, Basikal, Jalan kaki. Suku membimbing di sisi. Sudut, jadual dan label kekal pada penutup. Tiada bas atau basikal tambahan yang boleh disangka sebahagian data.",

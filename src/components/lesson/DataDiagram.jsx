@@ -1,4 +1,5 @@
 import React from "react";
+import { dataTallyCountVisible } from "../../data/kssr/dataTallyVisibility.mjs";
 const panel="mx-auto max-w-xl space-y-3 rounded-2xl border border-sky-200 bg-sky-50 p-3";
 const touch="min-h-11 min-w-11 rounded-lg border border-sky-300 bg-white p-2 focus-visible:outline focus-visible:outline-4 focus-visible:outline-sky-700";
 const icons={"mangga":"🥭","pisang":"🍌","epal":"🍎","bola":"⚽","gasing":"🪀","layang-layang":"🪁","bas sekolah":"🚌","basikal":"🚲","jalan kaki":"👣","murid":"👤","botol":"🧴","tin":"🥫","pensel":"✏️","pemadam":"▰","cawan":"🥛","daun hijau":"🍃","daun kuning":"🍂","kucing":"🐈","ikan":"🐟"};
@@ -19,11 +20,11 @@ function Tally({n}){
  {c===5&&<path data-gundal-lima d={`M${x+4} 23l40 -18`}/>}
  </g>;})}</svg>;
 }
-function Table({spec,override}){
+function Table({spec,override,done=false}){
  return <div className="overflow-x-auto"><table className="mx-auto w-full table-fixed border-collapse rounded-xl bg-white text-left text-sm">
  <caption className="mb-2 text-center font-extrabold">{spec.title}</caption>
  <thead><tr>{["Kumpulan","Gundal","Bilangan"].map(x=><th key={x} scope="col" className="border border-sky-100 px-1 py-2 text-center">{x}</th>)}</tr></thead>
- <tbody>{Object.entries(override||spec.groups).map(([label,n])=><tr key={label}><th scope="row" className="break-words border border-sky-100 p-2">{label}</th><td className="border border-sky-100 p-1"><Tally n={n}/></td><td className="border border-sky-100 p-1 text-center font-bold">{spec.revealCounts?String(n):<span aria-label="Belum diisi">—</span>}</td></tr>)}</tbody></table></div>;
+ <tbody>{Object.entries(override||spec.groups).map(([label,n])=><tr key={label}><th scope="row" className="break-words border border-sky-100 p-2">{label}</th><td className="border border-sky-100 p-1"><Tally n={n}/></td><td className="border border-sky-100 p-1 text-center font-bold">{dataTallyCountVisible(spec,done)?String(n):<span aria-label="Belum diisi">—</span>}</td></tr>)}</tbody></table></div>;
 }
 function Pictograph({spec,onPick,task,selected=[],done,talking}){
  const assemble=spec.kind==="assemble-pictograph", unitControls=Boolean(onPick&&task&&!assemble);
@@ -63,7 +64,7 @@ export default function DataDiagram({spec,task,onPick,selected=[],done=false,tal
   })}</div></>;
  }
  else if(spec.kind==="tally")body=<Table spec={{title:spec.category,groups:{[spec.category]:spec.total},revealCounts:false}}/>;
- else if(spec.kind==="tally-table")body=<>{progressive&&<Objects items={task.items} onPick={onPick} selected={selected} talking={talking}/>}<Table spec={spec} override={progressive?{[Object.keys(spec.groups)[0]]:selected.length}:null}/></>;
+ else if(spec.kind==="tally-table")body=<>{progressive&&<Objects items={task.items} onPick={onPick} selected={selected} talking={talking}/>}<Table spec={spec} done={done} override={progressive?{[Object.keys(spec.groups)[0]]:selected.length}:null}/></>;
  else if(spec.kind==="pictograph"||spec.kind==="assemble-pictograph")body=<Pictograph {...{spec,onPick,task,selected,done,talking}}/>;
  else if(spec.kind==="one-to-one")body=<Pair spec={spec}/>;
  if(!body)return null;
