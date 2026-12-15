@@ -7,6 +7,7 @@ import {WangVoice,WangNarration} from "@/components/wang/WangNarration";
 import portrait from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
 import SukatanDiagram,{sukatanIcon} from "./SukatanDiagram";
 import SukatanStoryHero from "./SukatanStoryHero";
+import {sukatanDraftArt} from "./sukatanStoryDraftArt.mjs";
 import SpokenChoiceButtons from "./SpokenChoiceButtons";
 import MissionEndReward from "./MissionEndReward";
 import SubtopicRewardNotice from "./SubtopicRewardNotice";
@@ -136,7 +137,7 @@ export default function StudioDraftJourney({lesson,onExit,onPreviewComplete,live
 
  const latestTask=media.practice[media.practice.length-1];
  const ending=phase===5;
- const scene=media.storyArt?.[ending?"ending":"opening"];
+ const scene=sukatanDraftArt(media.kind,ending,live)??media.storyArt?.[ending?"ending":"opening"];
  const hero=media.diagrams==="sukatan-v1"?<SukatanStoryHero kind={media.kind} ending={ending} draftChoices={!live?closing.visualChoices:undefined} scene={scene}/>:
   scene?.url?<img src={scene.url} alt={scene.alt||""} className="mx-auto aspect-[2/1] w-full rounded-xl object-cover" data-story-panel/>:
   <small>{ending?"Ilustrasi akhir belum dipasang.":"Ilustrasi misi belum dipasang."}</small>;
