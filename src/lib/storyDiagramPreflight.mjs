@@ -71,7 +71,7 @@ export function validateStoryDiagramPreflight(media,questions){
     if(r.action==="align")need(r.diagram.offsets?.length===2&&r.steps.length===3,r.id+": jawapan tidak boleh muncul sebelum pangkal rapat.");
    }
   }
-  if(r.diagram?.mode==="units"&&r.steps)need(r.steps.filter(x=>x.target==="Tambah satu kiub").length===r.diagram.total&&r.steps.at(-1)?.target==="Sudah seimbang",r.id+": hanya boleh berhenti selepas jumlah kiub yang betul.");
+  if(r.diagram?.kind==="balance"&&r.diagram?.mode==="units"&&r.steps)need(r.steps.filter(x=>x.target==="Tambah satu kiub").length===r.diagram.total&&r.steps.at(-1)?.target==="Sudah seimbang",r.id+": hanya boleh berhenti selepas jumlah kiub yang betul.");
   if(r.options)need(unique(r.options)&&useText(r.answer)&&deriveDiagramAnswer(s?.rule,r.diagram)===r.answer,r.id+": jawapan tidak terbit daripada data rajah.");
   for(const [id,a] of Object.entries(r.audio)){
    need(useText(a.script),r.id+": skrip hilang: "+id);
