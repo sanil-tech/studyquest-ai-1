@@ -29,7 +29,7 @@ export default function StoryDiagramPreflightPanel({check,mission}){
   <h2 className="font-bold text-emerald-950">Prasemakan Cerita dan Rajah</h2>
   <p><strong>{verdict.status}</strong> · {check.ledger?.length??0} kad · Draf sahaja</p>
   <p>Spesifikasi: {check.authoring?"sah untuk penyediaan aset":"perlu pembaikan sebelum aset"}.</p>
-  {audio&&<p>Audio: {audio.verifiedSingletons} slot rakaman individu disahkan hash; {audio.matchingHashPending} sepadan, hash belum diperiksa; {audio.groupedSlots} slot dalam {audio.groupedRecordings} rakaman induk; {audio.unmatchedSlots} belum ada padanan{audio.voiceHeldSlots?"; "+audio.voiceHeldSlots+" ditahan untuk semakan suara":""}. Semakan sebutan berasingan.</p>}
+  {audio&&<p>Audio: {audio.verifiedSingletons} slot rakaman individu disahkan hash; {audio.matchingHashPending} sepadan, hash belum diperiksa; {audio.groupedSlots} slot dalam {audio.groupedRecordings} rakaman induk; {audio.unmatchedSlots} belum ada padanan{audio.voiceHeldSlots?"; "+audio.voiceHeldSlots+" ditahan untuk semakan suara":""}. {audio.groupVoiceFlags?" "+audio.groupVoiceFlags+" rakaman induk mempunyai catatan untuk disemak.":""} Semakan sebutan berasingan.</p>}
   {version&&<p>Versi kandungan: <code>{version.slice(0,12)}</code></p>}
   {verdict.errors.length>0&&<ul className="list-disc pl-6">{verdict.errors.map((e,i)=><li key={i}>{e}</li>)}</ul>}
   <details><summary className="cursor-pointer">Lihat lejar keadaan kad</summary>

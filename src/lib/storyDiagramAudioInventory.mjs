@@ -45,7 +45,7 @@ export async function auditStoryDiagramAudio(source,{singleton,grouped}={}){
   const activeReceipt=singleton?.mission===source.packet.mission?singleton.slots?.[k]:null;
   const voiceHeld=manuallyHeld(activeReceipt?.voiceReview)||manuallyHeld(group?.review);
   // Exclusive categories: never count a group if a singleton is already playable.
-  let status=voiceHeld?"voiceHeldSlots":a.clip?pending.has(k)?"matchingHashPending":"verifiedSingletons":group?"groupedSlots":"unmatchedSlots";
+  const status=voiceHeld?"voiceHeldSlots":a.clip?pending.has(k)?"matchingHashPending":"verifiedSingletons":group?"groupedSlots":"unmatchedSlots";
   if(status==="groupedSlots"&&group){countedGroups.add(group.url);if(group.review!=="technical-timing-validated")flaggedGroups.add(group.url);}
   counts[status]++;
   slots[k]={status,...(group?{take:prefix,review:group.review??"not-recorded"}:{})};
@@ -53,5 +53,5 @@ export async function auditStoryDiagramAudio(source,{singleton,grouped}={}){
  counts.groupedRecordings=countedGroups.size;
  counts.groupVoiceFlags=flaggedGroups.size;
  // Leave the shared release gate unchanged; grouped coverage is not proof of voice acceptance.
- return {...verified,verifiedAudioSlots:verified.verifiedAudioSlots??0,audioInventory:{...counts,total:ledger.size},audioInventorySlots:slots};
+ return {...verified,verifiedAudioSlots:verified.verifiedAudioSlots??0,audioInventory:{...counts,total:ledger.size},audioInventorySlots:slots,...(counts.voiceHeldSlots?{audioVoiceReview:"not_verified"}:{})};
 }
