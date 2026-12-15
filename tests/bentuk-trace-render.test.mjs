@@ -13,9 +13,9 @@ test("actual BentukDiagram markup does not reveal the traced circle until Cuba s
   entryPoints:[root+"/src/components/lesson/BentukDiagram.jsx"],bundle:true,write:false,platform:"node",format:"cjs",
   absWorkingDir:root,alias:{"@":root+"/src"},external:["react","react-dom"]
  });
- const exports={};
- new Function("require","module","exports",outputFiles[0].text)(createRequire(import.meta.url),{exports},exports);
- const component=exports.default;
+ const module={exports:{}};
+ new Function("require","module","exports",outputFiles[0].text)(createRequire(import.meta.url),module,module.exports);
+ const component=module.exports.default;
  const view=done=>renderToStaticMarkup(React.createElement(component,{spec,done}));
  const blank=view(false), resolved=view(true);
  assert.match(blank,/Kertas untuk surihan/);
