@@ -1,4 +1,5 @@
 import {validateDataTakes} from "../../lib/dataGroupedTake.mjs";
+import storyArt from "./dataStoryArt.json" with { type: "json" };
 import {buildStudioDraftSpec} from './draftStudioAdapter.mjs';
 const numbers=["sifar","satu","dua","tiga","empat","lima","enam","tujuh","lapan","sembilan","sepuluh"];
 const ordinal=["","pertama","kedua","ketiga","keempat","kelima","keenam","ketujuh","kelapan","kesembilan","kesepuluh"];
@@ -15,6 +16,9 @@ export function buildDataStudioSpec(draft,clips={},takes={}){
  const prompts=nextTask[draft.id]||[];
  const spec=buildStudioDraftSpec({...draft,cuba:draft.cuba.map((t,i)=>({...t,steps:t.tapOrder.map((target,j)=>({say:j===0?t.prompt:prompts[i]?.(j)||t.prompt,target,options:t.items}))}))},{...DATA_STUDIO_OPTIONS,clips});
  const journey=spec.story.sukuJourney;
+ // Story plates are confined to the existing Data Studio draft adapter.
+ const pair=storyArt[draft.id];
+ if(pair?.opening?.url&&pair?.ending?.url)journey.storyArt={opening:pair.opening,ending:pair.ending};
  // Preserve a single source of truth: the final, display-matched authored text is the manifest key.
  for(const [slot,text] of Object.entries(journey.scripts)){
   const next=slot.includes("-pilihan-")?spokenOption(text.replace(/\.$/,""))+".":spellNumbers(text);

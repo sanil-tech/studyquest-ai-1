@@ -83,7 +83,8 @@ export function checkDataStoryPreflight(draft,{clips={},takes={}}={}){
  rows["misi-berjaya"]=card("Lima Pengukuhan betul","Baca keputusan yang sepadan dengan tugas",d.after);
  media.preflight={scope:"data-authoring-only",skill:draft.objective||media.closing.skill,why:d.why,misconception:d.misconception,setting:d.setting,motive:media.opening.text,pupilAction:media.opening.task,success:d.after,camera:"Lokasi, watak dan kamera sama antara dua gambar; bilangan dan jadual kekal daripada pemapar deterministik.",rendererVersion:"data-v1",
  curriculum:{reference:"Buku Teks Matematik Tahun 1 SK KSSR Semakan 2017, Jilid 2, Bab Data",pages:d.pages,sp:draft.sp,status:"verified"},
- art:{opening:{assetId:key,assetState:"planned",state:d.before,prompt:media.opening.artPrompt,reference:"lejar-cerita-Data"},ending:{assetId:draft.id+":ending",assetState:"planned",state:d.after,prompt:media.closing.artPrompt,reference:key}},
+ art:{opening:{assetId:key,assetState:media.storyArt?.opening?"actual":"planned",state:d.before,prompt:media.opening.artPrompt,reference:media.storyArt?.opening?.reference??"lejar-cerita-Data",url:media.storyArt?.opening?.url},
+      ending:{assetId:draft.id+":ending",assetState:media.storyArt?.ending?"actual":"planned",state:d.after,prompt:media.closing.artPrompt,reference:key,url:media.storyArt?.ending?.url}},
  props:{storyLocation:d.setting},cards:rows,renderCases:["story-pair","diagram-counts","wrong-retry","reset","no-early-reveal","quiz-and-bonus","asset-fallback"],audioEvidence:clips};
  return validateStoryDiagramPreflight(media,build.questions,{deriveAnswer:genericQuestion,inspectDiagram:inspectDataDiagram});
 }
