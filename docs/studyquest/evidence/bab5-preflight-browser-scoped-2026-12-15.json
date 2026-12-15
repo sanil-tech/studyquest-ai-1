@@ -1,0 +1,517 @@
+{
+  "type": "scoped-observation-not-final-receipt",
+  "source": "2984111f1678e8e212329da196a712a8cf740485",
+  "browser": "158.0.8127.0",
+  "suiteSha": "e5cfdae6841ab202c4ab68be2a1460eea0c808517fe62662fd5350d4074031eb",
+  "bundleSha": "dc0e8118003fe9fba2655b97c6c6c8c0448b7d1d7e6aca23a9ee19af2d407bed",
+  "cssSha": "5185667754ecd9db27590b2d1af37732b74f1370e66e9b6fae2822182560db9b",
+  "authorVersions": [
+    [
+      "kenali-waktu",
+      "c54c114b8e6512e221d52bbeec59b510865850fdf5e5555b67ccc3a3b66e1867"
+    ],
+    [
+      "kenali-jam-dan-masa",
+      "8b6bede6049d92c97dcc3a6fe367bad0a41ded8e53caf91ce7e4b3b44ebfc985"
+    ],
+    [
+      "sebut-dan-tulis-waktu",
+      "50b53c37bcffd2c1b877d0bf4ce799bec0ee1d232d76d0c53eef470441927d60"
+    ],
+    [
+      "hari-minggu-bulan",
+      "ad292ebd88e85bc85adfd71ddff3d2da6d1a6363709f03bfe8e16a7c13e6eb6c"
+    ],
+    [
+      "selesaikan-masa",
+      "d1ae17009bf04cf5e1dc74dabf70ff6823d6a749116162c6faaa8cbbf0d82cc0"
+    ]
+  ],
+  "runs": [
+    {
+      "mission": "kenali-waktu",
+      "width": 320,
+      "mode": "reduce",
+      "status": "passes-scoped",
+      "pageErrors": [],
+      "artSha": "a0f1ba16c45536de6f9462f1bfc102594e7735b4e9a9651db9ae21ccba6d78f7",
+      "initial": {
+        "width": 320,
+        "scrollWidth": 320,
+        "articleWidth": 304,
+        "articleScroll": 302,
+        "preference": true,
+        "hasFont": true
+      },
+      "next": {
+        "width": 320,
+        "scrollWidth": 320,
+        "articleWidth": 304,
+        "articleScroll": 302,
+        "preference": true,
+        "hasFont": true
+      }
+    },
+    {
+      "mission": "kenali-waktu",
+      "width": 390,
+      "mode": "no-preference",
+      "status": "passes-scoped",
+      "pageErrors": [],
+      "artSha": "a0f1ba16c45536de6f9462f1bfc102594e7735b4e9a9651db9ae21ccba6d78f7",
+      "initial": {
+        "width": 390,
+        "scrollWidth": 390,
+        "articleWidth": 374,
+        "articleScroll": 372,
+        "preference": false,
+        "hasFont": true
+      },
+      "next": {
+        "width": 390,
+        "scrollWidth": 390,
+        "articleWidth": 374,
+        "articleScroll": 372,
+        "preference": false,
+        "hasFont": true
+      },
+      "imageSha": "7826bd13f2eaf892138a46c277166774a692ba6aa7f29d1a504f90d78ff50a57"
+    },
+    {
+      "mission": "kenali-waktu",
+      "width": 768,
+      "mode": "reduce",
+      "status": "passes-scoped",
+      "pageErrors": [],
+      "artSha": "a0f1ba16c45536de6f9462f1bfc102594e7735b4e9a9651db9ae21ccba6d78f7",
+      "initial": {
+        "width": 768,
+        "scrollWidth": 768,
+        "articleWidth": 672,
+        "articleScroll": 670,
+        "preference": true,
+        "hasFont": true
+      },
+      "next": {
+        "width": 768,
+        "scrollWidth": 768,
+        "articleWidth": 672,
+        "articleScroll": 670,
+        "preference": true,
+        "hasFont": true
+      }
+    },
+    {
+      "mission": "kenali-waktu",
+      "width": 1024,
+      "mode": "no-preference",
+      "status": "passes-scoped",
+      "pageErrors": [],
+      "artSha": "a0f1ba16c45536de6f9462f1bfc102594e7735b4e9a9651db9ae21ccba6d78f7",
+      "initial": {
+        "width": 1024,
+        "scrollWidth": 1024,
+        "articleWidth": 672,
+        "articleScroll": 670,
+        "preference": false,
+        "hasFont": true
+      },
+      "next": {
+        "width": 1024,
+        "scrollWidth": 1024,
+        "articleWidth": 672,
+        "articleScroll": 670,
+        "preference": false,
+        "hasFont": true
+      }
+    },
+    {
+      "mission": "kenali-jam-dan-masa",
+      "width": 320,
+      "mode": "reduce",
+      "status": "passes-scoped",
+      "pageErrors": [],
+      "artSha": "3ecf01d5cf5735b62d5170109cc8a455d545bd001915120962db6b7ca2a582cd",
+      "initial": {
+        "width": 320,
+        "scrollWidth": 320,
+        "articleWidth": 304,
+        "articleScroll": 302,
+        "preference": true,
+        "hasFont": true
+      },
+      "next": {
+        "width": 320,
+        "scrollWidth": 320,
+        "articleWidth": 304,
+        "articleScroll": 302,
+        "preference": true,
+        "hasFont": true
+      }
+    },
+    {
+      "mission": "kenali-jam-dan-masa",
+      "width": 390,
+      "mode": "no-preference",
+      "status": "passes-scoped",
+      "pageErrors": [],
+      "artSha": "3ecf01d5cf5735b62d5170109cc8a455d545bd001915120962db6b7ca2a582cd",
+      "initial": {
+        "width": 390,
+        "scrollWidth": 390,
+        "articleWidth": 374,
+        "articleScroll": 372,
+        "preference": false,
+        "hasFont": true
+      },
+      "next": {
+        "width": 390,
+        "scrollWidth": 390,
+        "articleWidth": 374,
+        "articleScroll": 372,
+        "preference": false,
+        "hasFont": true
+      },
+      "imageSha": "089e8d2824c8c6eb3d460e4626b294dcd9580d59ca268e0305f65442c3c9306c"
+    },
+    {
+      "mission": "kenali-jam-dan-masa",
+      "width": 768,
+      "mode": "reduce",
+      "status": "passes-scoped",
+      "pageErrors": [],
+      "artSha": "3ecf01d5cf5735b62d5170109cc8a455d545bd001915120962db6b7ca2a582cd",
+      "initial": {
+        "width": 768,
+        "scrollWidth": 768,
+        "articleWidth": 672,
+        "articleScroll": 670,
+        "preference": true,
+        "hasFont": true
+      },
+      "next": {
+        "width": 768,
+        "scrollWidth": 768,
+        "articleWidth": 672,
+        "articleScroll": 670,
+        "preference": true,
+        "hasFont": true
+      }
+    },
+    {
+      "mission": "kenali-jam-dan-masa",
+      "width": 1024,
+      "mode": "no-preference",
+      "status": "passes-scoped",
+      "pageErrors": [],
+      "artSha": "3ecf01d5cf5735b62d5170109cc8a455d545bd001915120962db6b7ca2a582cd",
+      "initial": {
+        "width": 1024,
+        "scrollWidth": 1024,
+        "articleWidth": 672,
+        "articleScroll": 670,
+        "preference": false,
+        "hasFont": true
+      },
+      "next": {
+        "width": 1024,
+        "scrollWidth": 1024,
+        "articleWidth": 672,
+        "articleScroll": 670,
+        "preference": false,
+        "hasFont": true
+      }
+    },
+    {
+      "mission": "sebut-dan-tulis-waktu",
+      "width": 320,
+      "mode": "reduce",
+      "status": "passes-scoped",
+      "pageErrors": [],
+      "artSha": "3ecf01d5cf5735b62d5170109cc8a455d545bd001915120962db6b7ca2a582cd",
+      "initial": {
+        "width": 320,
+        "scrollWidth": 320,
+        "articleWidth": 304,
+        "articleScroll": 302,
+        "preference": true,
+        "hasFont": true
+      },
+      "next": {
+        "width": 320,
+        "scrollWidth": 320,
+        "articleWidth": 304,
+        "articleScroll": 302,
+        "preference": true,
+        "hasFont": true
+      }
+    },
+    {
+      "mission": "sebut-dan-tulis-waktu",
+      "width": 390,
+      "mode": "no-preference",
+      "status": "passes-scoped",
+      "pageErrors": [],
+      "artSha": "3ecf01d5cf5735b62d5170109cc8a455d545bd001915120962db6b7ca2a582cd",
+      "initial": {
+        "width": 390,
+        "scrollWidth": 390,
+        "articleWidth": 374,
+        "articleScroll": 372,
+        "preference": false,
+        "hasFont": true
+      },
+      "next": {
+        "width": 390,
+        "scrollWidth": 390,
+        "articleWidth": 374,
+        "articleScroll": 372,
+        "preference": false,
+        "hasFont": true
+      },
+      "imageSha": "8ef87d0bd5a9df0a7798f9d85fff36b69e2d9d02fe36d57f5189d54e4e7742a4"
+    },
+    {
+      "mission": "sebut-dan-tulis-waktu",
+      "width": 768,
+      "mode": "reduce",
+      "status": "passes-scoped",
+      "pageErrors": [],
+      "artSha": "3ecf01d5cf5735b62d5170109cc8a455d545bd001915120962db6b7ca2a582cd",
+      "initial": {
+        "width": 768,
+        "scrollWidth": 768,
+        "articleWidth": 672,
+        "articleScroll": 670,
+        "preference": true,
+        "hasFont": true
+      },
+      "next": {
+        "width": 768,
+        "scrollWidth": 768,
+        "articleWidth": 672,
+        "articleScroll": 670,
+        "preference": true,
+        "hasFont": true
+      }
+    },
+    {
+      "mission": "sebut-dan-tulis-waktu",
+      "width": 1024,
+      "mode": "no-preference",
+      "status": "passes-scoped",
+      "pageErrors": [],
+      "artSha": "3ecf01d5cf5735b62d5170109cc8a455d545bd001915120962db6b7ca2a582cd",
+      "initial": {
+        "width": 1024,
+        "scrollWidth": 1024,
+        "articleWidth": 672,
+        "articleScroll": 670,
+        "preference": false,
+        "hasFont": true
+      },
+      "next": {
+        "width": 1024,
+        "scrollWidth": 1024,
+        "articleWidth": 672,
+        "articleScroll": 670,
+        "preference": false,
+        "hasFont": true
+      }
+    },
+    {
+      "mission": "hari-minggu-bulan",
+      "width": 320,
+      "mode": "reduce",
+      "status": "passes-scoped",
+      "pageErrors": [],
+      "artSha": "21eb0258b7500dcb6f57670106a3637477c221587e5054e674791a57e0a765b1",
+      "initial": {
+        "width": 320,
+        "scrollWidth": 320,
+        "articleWidth": 304,
+        "articleScroll": 302,
+        "preference": true,
+        "hasFont": true
+      },
+      "next": {
+        "width": 320,
+        "scrollWidth": 320,
+        "articleWidth": 304,
+        "articleScroll": 302,
+        "preference": true,
+        "hasFont": true
+      }
+    },
+    {
+      "mission": "hari-minggu-bulan",
+      "width": 390,
+      "mode": "no-preference",
+      "status": "passes-scoped",
+      "pageErrors": [],
+      "artSha": "21eb0258b7500dcb6f57670106a3637477c221587e5054e674791a57e0a765b1",
+      "initial": {
+        "width": 390,
+        "scrollWidth": 390,
+        "articleWidth": 374,
+        "articleScroll": 372,
+        "preference": false,
+        "hasFont": true
+      },
+      "next": {
+        "width": 390,
+        "scrollWidth": 390,
+        "articleWidth": 374,
+        "articleScroll": 372,
+        "preference": false,
+        "hasFont": true
+      },
+      "imageSha": "8a3848249f2d13f7a06173e09ad3f60b3fb28a088dd7864d87ce88b23aec8b07"
+    },
+    {
+      "mission": "hari-minggu-bulan",
+      "width": 768,
+      "mode": "reduce",
+      "status": "passes-scoped",
+      "pageErrors": [],
+      "artSha": "21eb0258b7500dcb6f57670106a3637477c221587e5054e674791a57e0a765b1",
+      "initial": {
+        "width": 768,
+        "scrollWidth": 768,
+        "articleWidth": 672,
+        "articleScroll": 670,
+        "preference": true,
+        "hasFont": true
+      },
+      "next": {
+        "width": 768,
+        "scrollWidth": 768,
+        "articleWidth": 672,
+        "articleScroll": 670,
+        "preference": true,
+        "hasFont": true
+      }
+    },
+    {
+      "mission": "hari-minggu-bulan",
+      "width": 1024,
+      "mode": "no-preference",
+      "status": "passes-scoped",
+      "pageErrors": [],
+      "artSha": "21eb0258b7500dcb6f57670106a3637477c221587e5054e674791a57e0a765b1",
+      "initial": {
+        "width": 1024,
+        "scrollWidth": 1024,
+        "articleWidth": 672,
+        "articleScroll": 670,
+        "preference": false,
+        "hasFont": true
+      },
+      "next": {
+        "width": 1024,
+        "scrollWidth": 1024,
+        "articleWidth": 672,
+        "articleScroll": 670,
+        "preference": false,
+        "hasFont": true
+      }
+    },
+    {
+      "mission": "selesaikan-masa",
+      "width": 320,
+      "mode": "reduce",
+      "status": "passes-scoped",
+      "pageErrors": [],
+      "artSha": "f356a6548ad37720cdcc098ba27b8b5187b2486a8ff6425dd5f04a37d03a06e7",
+      "initial": {
+        "width": 320,
+        "scrollWidth": 320,
+        "articleWidth": 304,
+        "articleScroll": 302,
+        "preference": true,
+        "hasFont": true
+      },
+      "next": {
+        "width": 320,
+        "scrollWidth": 320,
+        "articleWidth": 304,
+        "articleScroll": 302,
+        "preference": true,
+        "hasFont": true
+      }
+    },
+    {
+      "mission": "selesaikan-masa",
+      "width": 390,
+      "mode": "no-preference",
+      "status": "passes-scoped",
+      "pageErrors": [],
+      "artSha": "f356a6548ad37720cdcc098ba27b8b5187b2486a8ff6425dd5f04a37d03a06e7",
+      "initial": {
+        "width": 390,
+        "scrollWidth": 390,
+        "articleWidth": 374,
+        "articleScroll": 372,
+        "preference": false,
+        "hasFont": true
+      },
+      "next": {
+        "width": 390,
+        "scrollWidth": 390,
+        "articleWidth": 374,
+        "articleScroll": 372,
+        "preference": false,
+        "hasFont": true
+      },
+      "imageSha": "875ddcde655c8f1e1afb218d4192ccde58d64c82858fe5d1e5449148b45c80c8"
+    },
+    {
+      "mission": "selesaikan-masa",
+      "width": 768,
+      "mode": "reduce",
+      "status": "passes-scoped",
+      "pageErrors": [],
+      "artSha": "f356a6548ad37720cdcc098ba27b8b5187b2486a8ff6425dd5f04a37d03a06e7",
+      "initial": {
+        "width": 768,
+        "scrollWidth": 768,
+        "articleWidth": 672,
+        "articleScroll": 670,
+        "preference": true,
+        "hasFont": true
+      },
+      "next": {
+        "width": 768,
+        "scrollWidth": 768,
+        "articleWidth": 672,
+        "articleScroll": 670,
+        "preference": true,
+        "hasFont": true
+      }
+    },
+    {
+      "mission": "selesaikan-masa",
+      "width": 1024,
+      "mode": "no-preference",
+      "status": "passes-scoped",
+      "pageErrors": [],
+      "artSha": "f356a6548ad37720cdcc098ba27b8b5187b2486a8ff6425dd5f04a37d03a06e7",
+      "initial": {
+        "width": 1024,
+        "scrollWidth": 1024,
+        "articleWidth": 672,
+        "articleScroll": 670,
+        "preference": false,
+        "hasFont": true
+      },
+      "next": {
+        "width": 1024,
+        "scrollWidth": 1024,
+        "articleWidth": 672,
+        "articleScroll": 670,
+        "preference": false,
+        "hasFont": true
+      }
+    }
+  ]
+}
