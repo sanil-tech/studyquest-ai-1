@@ -29,6 +29,7 @@ function periodResult(tokens,p){
 const join=t=>t.map(label).join(", ");
 const normalizedPair=o=>o.split(",").map(slug);
 function inspectVisual(v){
+ if(v?.type==="shape-grid")return list(v.rows)&&v.rows.length>0&&v.rows.length<=20&&v.rows.every(r=>list(r)&&r.length>0&&r.length<=20&&r.every(shape))?null:"Baris bentuk tidak disokong.";
  if(v?.type==="shape-choice-bank")return v.source==="choices"?null:"Bank rajah tidak mengikut pilihan.";
  if(v?.type==="shape-composition")return typeof v.name==="string"&&list(v.parts)&&(v.parts.length>0||/^kanvas-[23]d$/.test(v.name))&&v.parts.every(x=>x===null||shape(x))?null:"Komposisi tidak sah.";
  if(v?.type==="shape-zones"&&list(v.targets)&&v.targets.length===0)return shape(v.form)?null:"Bentuk zon tidak sah.";

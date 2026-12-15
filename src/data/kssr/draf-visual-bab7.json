@@ -989,7 +989,8 @@
         "type": "shape-trace",
         "form": "silinder",
         "result": "bulatan",
-        "stage": "trace"
+        "stage": "trace",
+      "showResult": "on-feedback"
       },
       {
         "type": "shape-grid",

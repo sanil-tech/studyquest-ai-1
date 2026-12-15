@@ -7,8 +7,8 @@ const read=n=>JSON.parse(readFileSync(new URL("../src/data/kssr/"+n+".json",impo
 const [ds,vs,arts,stems,clips,takes]=["draf-studio-bab7","draf-visual-bab7","bentukStoryMedia","bentukPreflightQuestionStems","bentukLedaClips","bentukGroupedTakes"].map(read);
 const clone=id=>structuredClone([ds.find(d=>d.id===id),vs[id],arts[id],stems[id],clips[id],takes[id]]);
 const id3="pola-bentuk-3d", id2="pola-bentuk-2d", end="selesaikan-bentuk";
-test("three authoring pilots read the actual Studio drafts and 30 independent answers",()=>{
- for(const id of [id3,id2,end]){
+test("all nine authoring misi read the actual Studio drafts and 90 independent answers",()=>{
+ for(const id of Object.keys(bentukProfiles)){
   const args=clone(id), c=checkBentukStoryPreflight(...args);
   assert.equal(c.authoring,true,JSON.stringify(c.errors));
   assert.equal(c.ledger.filter(r=>r.options).length,10);
@@ -16,8 +16,8 @@ test("three authoring pilots read the actual Studio drafts and 30 independent an
   assert.equal(a.opening.url,a.ending.url);assert.equal(a.opening.panel,"top");assert.equal(a.ending.panel,"bottom");
   assert.equal(decideStoryDiagramReview(c,{scope:"visual"}).canReview,false);
  }
- assert.equal(Object.keys(bentukProfiles).length,3);
- assert.equal(checkBentukStoryPreflight(...clone("ciri-bentuk-3d")).authoring,false);
+ assert.equal(Object.keys(bentukProfiles).length,9);
+ assert.equal(checkBentukStoryPreflight({id:"unknown"}).authoring,false);
 });
 test("answer and ordered slots fail closed if the art/state disagrees",()=>{
  const a=clone(id3);a[0].core[0].answer="Kon";
@@ -30,6 +30,8 @@ test("answer and ordered slots fail closed if the art/state disagrees",()=>{
 test("trace rejects early reveal, accepts valid seven-sided pairs in both orders, and rejects a locked order",()=>{
  const a=clone(end);a[1].core[0].stage="done";
  assert.ok(checkBentukStoryPreflight(...a).errors.some(e=>e.startsWith("teras-1:")));
+ const noFeedback=clone("kenali-bentuk-2d");delete noFeedback[1].cuba[0].showResult;
+ assert.ok(checkBentukStoryPreflight(...noFeedback).errors.some(e=>e.startsWith("cuba-0:")));
  const b=clone(end);b[0].cuba[3].completion.orderIndependent=false;
  assert.ok(checkBentukStoryPreflight(...b).errors.some(e=>e.startsWith("cuba-3: pilihan")));
  const c=clone(end);c[0].cuba[3].completion.acceptedPairs[0]=["Segi empat tepat","Segi empat sama"];
