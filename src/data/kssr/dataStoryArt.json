@@ -1,1 +1,74 @@
-{}
+{
+  "bab8-kumpul-data": {
+    "opening": {
+      "url": "/studyquest-draft/data/buah-misi.webp",
+      "alt": "Aina, Adam dan Suku Penyu bersedia mengasingkan buah di meja pondok.",
+      "width": 920,
+      "height": 460,
+      "sha256": "8e6ceda6640683aa79c5a80d200ebf19dd2ffad9ffee1ceeb57aa53a5d05f6ac",
+      "reference": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/acdeade70b8e4b8f57257e52e6750737_generated_c9724509.jpg",
+      "promptVersion": "studyquest-data-paired-3d-v1",
+      "provenance": "OpenAI image generation, draft only",
+      "review": "pending-owner"
+    },
+    "ending": {
+      "url": "/studyquest-draft/data/buah-berjaya.webp",
+      "alt": "Aina dan Adam tersenyum melihat hasil kerja di meja. Suku Penyu mengangkat ibu jari.",
+      "width": 920,
+      "height": 460,
+      "sha256": "d671ad411cb385313f8bb0c665435c39da3e71d39396a99100c9514e0cad5721",
+      "reference": "/studyquest-draft/data/buah-misi.webp",
+      "promptVersion": "studyquest-data-paired-3d-v1",
+      "provenance": "OpenAI image generation, draft only",
+      "review": "pending-owner"
+    }
+  },
+  "bab8-piktograf": {
+    "opening": {
+      "url": "/studyquest-draft/data/piktograf-misi.webp",
+      "alt": "Suku Penyu menunjukkan papan kayu di pondok kepada Aina dan Adam.",
+      "width": 920,
+      "height": 460,
+      "sha256": "d592e031c257bd855d4f30f73aa33c81d802811dc49f8cd4469af746ec54d79f",
+      "reference": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/acdeade70b8e4b8f57257e52e6750737_generated_c9724509.jpg",
+      "promptVersion": "studyquest-data-paired-3d-v1",
+      "provenance": "OpenAI image generation, draft only",
+      "review": "pending-owner"
+    },
+    "ending": {
+      "url": "/studyquest-draft/data/piktograf-berjaya.webp",
+      "alt": "Adam dan Suku Penyu menunjukkan hasil kerja pada papan yang sama.",
+      "width": 920,
+      "height": 460,
+      "sha256": "616d3b660f915c17920cff4258b2e28ff4454e9b5372cb8b31c753c96aa324a1",
+      "reference": "/studyquest-draft/data/piktograf-misi.webp",
+      "promptVersion": "studyquest-data-paired-3d-v1",
+      "provenance": "OpenAI image generation, draft only",
+      "review": "pending-owner"
+    }
+  },
+  "bab8-selesaikan": {
+    "opening": {
+      "url": "/studyquest-draft/data/sekolah-misi.webp",
+      "alt": "Aina, Adam dan Suku Penyu bersedia mencatat di hentian sekolah.",
+      "width": 920,
+      "height": 460,
+      "sha256": "8317ea3a133ff87dfb0acba7500071c93c984c79c5fee082481828056e562dbe",
+      "reference": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/acdeade70b8e4b8f57257e52e6750737_generated_c9724509.jpg",
+      "promptVersion": "studyquest-data-paired-3d-v1",
+      "provenance": "OpenAI image generation, draft only",
+      "review": "pending-owner"
+    },
+    "ending": {
+      "url": "/studyquest-draft/data/sekolah-berjaya.webp",
+      "alt": "Aina menunjukkan hasil catatan di hentian sekolah yang sama. Suku Penyu mengangguk.",
+      "width": 920,
+      "height": 460,
+      "sha256": "9d5859532d38f27dba36173d124de84b69e2f2058da79c63a9c1fcfdb8011e34",
+      "reference": "/studyquest-draft/data/sekolah-misi.webp",
+      "promptVersion": "studyquest-data-paired-3d-v1",
+      "provenance": "OpenAI image generation, draft only",
+      "review": "pending-owner"
+    }
+  }
+}

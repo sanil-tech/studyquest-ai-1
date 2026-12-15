@@ -6,13 +6,13 @@ import {decideStoryDiagramReview,preflightVersion} from "../src/lib/storyDiagram
 const read=n=>JSON.parse(readFileSync(new URL("../src/data/kssr/"+n+".json",import.meta.url),"utf8"));
 const drafts=read("draf-studio-bab8"), copy=i=>structuredClone(drafts[i]);
 const clips=read("dataLedaClips"), takes=read("dataGroupedTakes");
-test("all three Data drafts use the existing authoring template, derive all 30 answers, and never pass planned art as actual",()=>{
+test("all three Data drafts use the existing authoring template, derive all 30 answers, and require a valid build receipt even with actual art",()=>{
  for(const m of drafts){
   const result=checkDataStoryPreflight(m,{clips:clips[m.id],takes:takes[m.id]});
   assert.equal(result.authoring,true,JSON.stringify(result.errors));
   assert.deepEqual(result.ledger.filter(x=>x.options).map(x=>x.answer),[...m.core,...m.bonus].map(q=>q.answer));
   assert.equal(result.ledger.length,m.teroka.length===5?24:23);
-  assert.equal(result.assetsReady,false);
+  assert.equal(result.assetsReady,true);
   assert.equal(decideStoryDiagramReview(result,{scope:"visual"}).canReview,false);
  }
 });
