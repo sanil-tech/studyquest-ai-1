@@ -1,4 +1,28 @@
 {
+  "kenali-bentuk-3d": [
+    "Dadu berbentuk apa?",
+    "Apakah bentuk kotak kasut ini?",
+    "Tin ini berbentuk apa?",
+    "Apakah bentuk bola ini?",
+    "Lihat tapaknya. Apakah nama bentuk ini?",
+    "Apakah bentuk topi pesta ini?",
+    "Bentuk apakah model batang kapur ini?",
+    "Apakah bentuk manik bulat tanpa lubang ini?",
+    "Dadu ini dipusing. Apakah bentuknya sekarang?",
+    "Hadiah manakah berbentuk kuboid seperti kotak kasut?"
+  ],
+  "ciri-bentuk-3d": [
+    "Apakah nama bahagian leper yang disorot pada kubus?",
+    "Apakah nama garisan tempat dua permukaan rata kubus bertemu?",
+    "Apakah bahagian yang disorot pada hujung kon?",
+    "Bentuk manakah hanya mempunyai permukaan melengkung?",
+    "Berapa permukaan rata pada silinder?",
+    "Bahagian manakah pada silinder yang melengkung?",
+    "Berapa bucu pada kubus ini?",
+    "Berapa sisi lurus pada piramid ini?",
+    "Bahagian manakah pada kon yang rata?",
+    "Kubus manakah yang menandakan bucu, bukan sisi?"
+  ],
   "pola-bentuk-3d": [
     "Kubus, silinder, kubus, silinder, kosong. Bentuk apakah yang seterusnya?",
     "Kon, kon, sfera, kon, kon, kosong. Pilih bentuk yang hilang.",
@@ -11,6 +35,42 @@
     "Baris mana yang tidak mengikuti pola kubus, kon?",
     "Kon, silinder, sfera, kosong, silinder, sfera. Pilih bentuk yang hilang."
   ],
+  "bina-bentuk-3d": [
+    "Pilih blok untuk badan pondok yang memanjang.",
+    "Pilih bumbung untuk pondok dalam pelan ini.",
+    "Menara ini terdiri daripada silinder di bawah dan kon di atas. Yang manakah pelannya?",
+    "Robot dalam gambar menggunakan bentuk apa untuk kepalanya?",
+    "Bahagian manakah yang menunjukkan dua silinder yang sama?",
+    "Pilih gandingan untuk model aiskrim dalam gambar.",
+    "Yang manakah menggunakan dua bentuk berlainan?",
+    "Aina hanya mahu menukar bumbung piramid kepada kon. Bahagian apa kekal?",
+    "Yang manakah sesuai untuk dasar rata menara dalam gambar?",
+    "Apa yang ditambah kepada kuboid untuk mendapat model dalam gambar?"
+  ],
+  "kenali-bentuk-2d": [
+    "Apakah nama bentuk kad yang bulat dan rata ini?",
+    "Apakah nama bentuk yang mempunyai tiga sisi lurus?",
+    "Apakah nama bentuk kad ini?",
+    "Pilih papan tanda segi empat tepat yang memanjang.",
+    "Apakah nama bentuk ini selepas dipusing?",
+    "Jejak dasar tin pada kertas. Apakah bentuk garisan itu?",
+    "Surih satu muka dadu. Apakah bentuk yang terhasil?",
+    "Antara kepingan ini, yang manakah bentuknya sama walaupun saiznya berbeza?",
+    "Pilih nama bagi papan pintu yang memanjang ini.",
+    "Aina mahu dua bentuk yang masing-masing mempunyai empat sisi. Pilih pasangan yang betul."
+  ],
+  "ciri-bentuk-2d": [
+    "Apakah nama bahagian yang ditanda titik pada segi tiga?",
+    "Apakah jenis garisan tepi bulatan?",
+    "Berapa sisi lurus ada pada segi tiga?",
+    "Berapa bucu ada pada segi empat sama?",
+    "Bentuk manakah tidak mempunyai bucu?",
+    "Berapa sisi lurus ada pada bulatan?",
+    "Aina memusing kad segi empat tepat. Berapa bucunya sekarang?",
+    "Pilih persamaan bagi dua kad ini: segi empat sama dan segi empat tepat yang memanjang.",
+    "Adam menanda satu sisi, bukan satu bucu. Pilih tanda yang sepadan.",
+    "Aina jejak tepi kad dan menemui tiga bucu. Apakah bentuk kad itu?"
+  ],
   "pola-bentuk-2d": [
     "Bulatan, segi tiga, bulatan, segi tiga, kosong. Pilih bentuk seterusnya.",
     "Segi empat sama, segi empat sama, bulatan, segi empat sama, segi empat sama, kosong. Pilih bentuk yang hilang.",
@@ -22,6 +82,18 @@
     "Bulatan, segi tiga, segi empat sama, bulatan, segi tiga, segi empat sama. Pilih dua bentuk seterusnya.",
     "Pilih baris yang merosakkan pola segi tiga, bulatan.",
     "Pola menggunakan bulatan, segi tiga, bulatan, segi tiga. Jika semua kad ditukar kepada warna biru, adakah pola bentuk masih sama?"
+  ],
+  "corak-bentuk-2d": [
+    "Apakah bentuk kepingan layar dalam poster?",
+    "Pilih bentuk untuk ruang tingkap bulat.",
+    "Apakah bentuk kepingan kepala robot?",
+    "Berapa kepingan bulatan digunakan sebagai tingkap pada poster kapal?",
+    "Aina mahu menampal kad pada ruang memanjang berbucu empat ini. Pilih bentuknya.",
+    "Adam mewarnakan semula layar segi tiga daripada kuning kepada merah. Apakah bentuknya sekarang?",
+    "Poster A ada dua bulatan dan satu segi tiga. Apakah yang perlu ditambah supaya ada tiga bulatan?",
+    "Kepingan manakah tidak digunakan dalam poster kapal ini?",
+    "Apakah dua kepingan yang boleh mengisi dua ruang yang berlainan ini?",
+    "Aina mahu dua poster berbeza daripada kepingan yang sama. Apakah yang boleh dibuat?"
   ],
   "selesaikan-bentuk": [
     "Apakah bentuk rata yang terhasil jika Aina menyurih tapak silinder?",

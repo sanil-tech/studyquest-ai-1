@@ -1,5 +1,5 @@
 import {buildBentukStudioSpec} from "./bentukStudioSpec.mjs";
-import {bentukTaskReducer,emptyBentukTask} from "./bentukTask.mjs";
+import {bentukTaskReducer,emptyBentukTask,isCreativeBentuk} from "./bentukTask.mjs";
 import {diagramProblem} from "../../lib/storyDiagramContracts.mjs";
 import {validateStoryDiagramPreflight} from "../../lib/storyDiagramPreflight.mjs";
 export const bentukProfiles={
@@ -30,13 +30,14 @@ const join=t=>t.map(label).join(", ");
 const normalizedPair=o=>o.split(",").map(slug);
 function inspectVisual(v){
  if(v?.type==="shape-choice-bank")return v.source==="choices"?null:"Bank rajah tidak mengikut pilihan.";
- if(v?.type==="shape-composition")return typeof v.name==="string"&&list(v.parts)&&v.parts.length>0&&v.parts.every(x=>x===null||shape(x))?null:"Komposisi tidak sah.";
+ if(v?.type==="shape-composition")return typeof v.name==="string"&&list(v.parts)&&(v.parts.length>0||/^kanvas-[23]d$/.test(v.name))&&v.parts.every(x=>x===null||shape(x))?null:"Komposisi tidak sah.";
  if(v?.type==="shape-zones"&&list(v.targets)&&v.targets.length===0)return shape(v.form)?null:"Bentuk zon tidak sah.";
  return diagramProblem(v);
 }
 function derive(rule, v,r){
  if(!rule?.stem||r.copy!==rule.stem||!v||v.showResult!=="on-feedback"||v.result!=null&&v.type!=="shape-trace"||inspectVisual(v))return null;
  const k=rule.kind, grid=v.rows?.flat()??[], t=v.tokens??[];
+ if(typeof k==="string"&&k.startsWith("extra:"))return mapOption(r,extraRules[rule.id]?.[Number(k.slice(6))]?.(v));
  if(Number.isInteger(k)||k==="hole3"||k==="next3"||k==="firstTwo"){
   const x=periodResult(t,Number.isInteger(k)?k:3);
   const pieces=k==="firstTwo"?x?.unit.slice(0,2):x?.missing;if(!pieces?.length)return null;
@@ -86,8 +87,23 @@ function verifyTask(task,i,profile,id){
   }
   return task.visual.parts.every(x=>x===null);
  }
+ if(isCreativeBentuk(task)){
+  if(task.visual.parts.length!==0||!/^kanvas-[23]d$/.test(task.visual.name)||task.completion.minPlaced!==2||!Number.isInteger(task.completion.maxPlaced)||task.completion.maxPlaced<2)return false;
+  const initial=emptyBentukTask(), act=(s,type,value)=>bentukTaskReducer(task,s,{type,value});
+  if(act(initial,"finish").done||act(initial,"place",0)!==initial)return false;
+  for(const [i,x] of task.items.entries()){
+   const held=act(initial,"pick",x);
+   const placed=act(held,"place",0);
+   const second=act(placed,"pick",task.items[(i+1)%task.items.length]);
+   if(placed.placed[0]!==x||act(placed,"finish").done||act(second,"place",0)!==second||act(second,"place",task.completion.maxPlaced)!==second)return false;
+   const finished=act(act(second,"place",1),"finish");
+   if(!finished.done||Object.keys(act(placed,"remove",0).placed).length||act(finished,"reset").done)return false;
+  }
+  return true;
+ }
  let expected;
- if(profile.cuba){
+ if(semanticChoices[id])expected=semanticChoices[id][i]?.map(slug);
+ else if(profile.cuba){
   const k=profile.cuba[i];
   expected=k==="makeAB"?task.visual.tokens.every(t=>t===null)&&["bulatan","segi-empat-sama","bulatan","segi-empat-sama"]:periodResult(task.visual.tokens,k)?.missing;
  } else if(i===0)expected=task.visual.showResult==="on-feedback"&&trace[task.visual.form]===task.visual.result&&[task.visual.result];
@@ -97,19 +113,56 @@ function verifyTask(task,i,profile,id){
  let s=emptyBentukTask();
  for(const [i,value] of task.tapOrder.entries()){
   const wrong=task.items.find(x=>x!==value);
-  if(wrong!==undefined){const r=pick(s,wrong);if(!r.wrong||r.done||r.picked.length!==s.picked.length)return false;}
+  if(wrong!==undefined){const r=pick(s,wrong);if(!task.tapMode&&(!r.wrong||r.done||r.picked.length!==s.picked.length))return false;}
   s=pick(s,value);if(s.picked.length!==i+1||s.wrong)return false;
  }
  const reset=bentukTaskReducer(task,s,{type:"reset"});
  return s.done&&reset.picked.length===0&&!reset.done;
 }
 const state=(initial,during,end,extra={})=>({initial,during,end,reveal:"Paparkan hasil hanya selepas tindakan yang sah.",wrong:"Pilihan salah tidak menambah bentuk atau membuka hasil.",reset:"Mula semula daripada keadaan asal kad.",...extra});
+const extraProfiles={
+ "kenali-bentuk-3d":{pages:[62,63],before:"Enam objek di atas meja, dulang kosong.",end:"Enam objek disusun pada dulang asal.",setting:"Pondok Bentuk",misconception:"Nama bentuk berubah apabila objek dipusing.",why:"Cari muka atau lengkung yang sepadan dengan bentuk, bukan warna atau kedudukan objek."},
+ "ciri-bentuk-3d":{pages:[64,65],before:"Enam model di meja pameran.",end:"Enam model kekal, permukaan rata kubus dan permukaan melengkung bola ditunjukkan.",setting:"Meja pameran model 3D",misconception:"Titik, garisan dan kawasan permukaan disangka sama.",why:"Kenal bahagian leper, pertemuan permukaan, dan penjuru; putar jika bahagian terlindung."},
+ "bina-bentuk-3d":{pages:[67],before:"Badan dan bumbung model berasingan.",end:"Bumbung piramid terpasang pada badan kuboid.",setting:"Meja model pondok",misconception:"Bentuk boleh diletak di mana-mana dalam pelan berpandu.",why:"Bina model dengan memilih bentuk yang muat pada bahagian pelan, kemudian bina rekaan bebas."},
+ "kenali-bentuk-2d":{pages:[68],before:"Empat kad di tepi papan tanda dengan ruang kosong.",end:"Empat kad memenuhi ruang papan tanda asal.",setting:"Pondok dengan papan tanda",misconception:"Kad dipusing atau dikecilkan, lalu namanya dianggap berubah.",why:"Bentuk rata dapat dikenal melalui sisi dan surihan muka; putaran dan saiz tidak menukar jenis bentuk."},
+ "ciri-bentuk-2d":{pages:[69],before:"Kad rata belum dijejak.",end:"Sisi, bucu dan lengkung ditandakan pada kad asal.",setting:"Meja surihan kad",misconception:"Bulatan dikira mempunyai bucu atau sisi lurus.",why:"Bucu ialah titik pertemuan sisi lurus; bulatan ada sisi melengkung dan tiada bucu."},
+ "corak-bentuk-2d":{pages:[71],before:"Kepingan poster kapal masih berasingan.",end:"Layar dan badan poster dipasang dengan tiga tingkap bulat.",setting:"Meja poster kapal",misconception:"Tiga tingkap atau kedudukan kepingan boleh berubah apabila memadankan poster.",why:"Gabung bentuk yang muat pada bingkai, kemudian cipta susun atur baharu dengan kepingan yang sama."}
+};
+for(const [id,p] of Object.entries(extraProfiles))bentukProfiles[id]={...p,specs:Array.from({length:10},(_,i)=>"extra:"+i)};
+const first=v=>base(v.rows?.flat()?.[0]);
+const all=v=>v.rows?.flat().map(base)??[];
+const part=(v,z)=>base(v.parts?.find(x=>x?.endsWith("@"+z)));
+const modelNames={dadu:"Kubus","kotak-kasut":"Kuboid","kotak-pensel":"Kuboid",tin:"Silinder",bola:"Sfera","topi-pesta":"Kon",kapur:"Silinder",manik:"Sfera","piramid-persegi":"Piramid tapak segi empat sama"};
+const face={"segi-tiga":3,"segi-empat-sama":4,"segi-empat-tepat":4,bulatan:0,kubus:8,kon:1};
+const asLabel=x=>x?(modelNames[x]??label(x)):null;
+const t0=v=>v.targets?.[0]??"";
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const extraRules={
+ "kenali-bentuk-3d":[...Array(4).fill(v=>modelNames[first(v)]),v=>t0(v)==="tapak"?modelNames[v.form]:null,...Array(3).fill(v=>modelNames[first(v)]),v=>new Set(all(v)).size===1?modelNames[first(v)]:null,v=>all(v).filter(x=>modelNames[x]==="Kuboid").join()==="kotak-pensel"?"Kotak pensel panjang":null],
+ "ciri-bentuk-3d":[v=>t0(v).startsWith("muka-")?"Permukaan rata":null,v=>t0(v).startsWith("sisi-")?"Sisi":null,v=>t0(v).startsWith("bucu-")?"Bucu":null,v=>all(v).includes("sfera")?"Sfera":null,v=>v.form==="silinder"&&t0(v)==="putar"?"2":null,v=>v.form==="silinder"&&!v.targets?.length?"Bahagian di sekeliling":null,v=>v.form==="kubus"?String(face.kubus):null,v=>v.form==="piramid-persegi"&&t0(v)==="putar"?String(4+4):null,v=>v.form==="kon"&&t0(v)==="putar-tapak"?"Tapak bulat":null,v=>v.rows?.flat().filter(x=>x.includes("@bucu-")).length===1?"Kubus dengan satu titik di penjuru":null],
+ "bina-bentuk-3d":[v=>asLabel(part(v,"slot-badan")),v=>asLabel(part(v,"slot-bumbung")),v=>v.type==="shape-choice-bank"?"Silinder di bawah, kon di atas":null,v=>asLabel(part(v,"kepala")),v=>part(v,"kaki-kiri")==="silinder"&&part(v,"kaki-kanan")==="silinder"?"Dua kaki robot":null,v=>part(v,"atas")==="sfera"&&part(v,"bawah-terbalik")==="kon"?"Sfera dan kon":null,v=>v.pairs?.filter(p=>base(p[0])!==base(p[1])).map(p=>p.map(base).map(asLabel).join(" dan ")).join()??null,v=>part(v,"badan")==="kuboid"&&part(v,"ganti")==="kon"?"Badan kuboid":null,v=>all(v).includes("kuboid")?"Kuboid dengan permukaan rata di bawah":null,v=>String(v.parts.filter(p=>base(p)==="silinder").length)+" silinder"],
+ "kenali-bentuk-2d":[...Array(3).fill(v=>asLabel(first(v))),v=>all(v).includes("segi-empat-tepat")?"Papan memanjang":null,v=>asLabel(first(v)),v=>trace[v.form]===v.result?asLabel(v.result):null,v=>trace[v.form]===v.result?asLabel(v.result):null,v=>v.pairs.some(p=>p.every(x=>base(x)==="bulatan")&&p[0]!==p[1])?"Dua bulatan, satu besar dan satu kecil":null,v=>asLabel(first(v)),v=>v.pairs.some(p=>p.every(x=>dimensions[base(x)]===4))?"Segi empat sama dan segi empat tepat yang memanjang":null],
+ "ciri-bentuk-2d":[v=>t0(v).startsWith("bucu-")?"Bucu":null,v=>t0(v).startsWith("lengkung")?"Lengkung":null,v=>String(dimensions[v.form]),v=>String(face[v.form]),v=>all(v).find(x=>face[x]===0)?asLabel("bulatan"):null,v=>String(dimensions[v.form]),v=>new Set(all(v)).size===1?String(face[first(v)]):null,v=>all(v).every(x=>dimensions[x]===4)?"Kedua-duanya ada empat sisi lurus":null,v=>v.rows.flat().filter(x=>x.includes("@sisi-")).length===1?"Satu sisi penuh berwarna":null,v=>asLabel(all(v).find(x=>face[x]===3))],
+ "corak-bentuk-2d":[v=>asLabel(part(v,"layar")),v=>asLabel(part(v,"slot-tingkap")),v=>asLabel(part(v,"kepala")),v=>String(v.parts.filter(x=>x?.startsWith("bulatan@tingkap-")).length),v=>asLabel(part(v,"slot-badan")),v=>new Set(all(v)).size===1?asLabel(first(v)):null,v=>3-all(v).filter(x=>x==="bulatan").length===1?"Satu bulatan":null,v=>v.parts.length===5&&!v.parts.some(x=>base(x)==="segi-empat-sama")?"Segi empat sama":null,v=>[part(v,"slot-layar"),part(v,"slot-tingkap")].every(Boolean)?[asLabel(part(v,"slot-layar")),label(part(v,"slot-tingkap"))].join(" dan "):null,v=>new Set(all(v)).size===4?"Susun semula kepingan":null],
+};
+const semanticChoices={
+ "kenali-bentuk-3d":[["Dadu"],["Kotak kasut"],["Topi pesta berbentuk kon","Tin lurus"],["Bola","Piramid bertapak segi empat sama"]],
+ "ciri-bentuk-3d":[["Muka atas"],["Bahagian sekeliling silinder"],["Sisi depan","Bucu depan"],["Permukaan atas","Permukaan bawah"]],
+ "bina-bentuk-3d":[["Kuboid bertapak persegi","Piramid tapak segi empat sama"],["Kuboid panjang","Kubus"],["Kon","Sfera"]],
+ "kenali-bentuk-2d":[["Bulatan"],["Segi tiga besar","Segi tiga kecil"],["Segi empat tepat","Segi empat sama"],["Segi tiga"]],
+ "ciri-bentuk-2d":[["Lengkung bulatan"],["Bucu atas","Bucu kiri bawah","Bucu kanan bawah"],["Sisi atas","Sisi kanan","Sisi bawah","Sisi kiri"],["Garisan bawah","Titik atas"]],
+ "corak-bentuk-2d":[["Segi tiga","Segi empat tepat"],["Bulatan"],["Bulatan tengah","Kelopak atas","Kelopak kanan","Kelopak bawah","Kelopak kiri"]]
+};
+const pilot3dArt={pairUrl:"https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/001efb6f22cd3f2ff3cd1ac2f747591d_bab7-bentuk-3d-pondok-pembukaan-penutup.png",panelAspect:1672/470,opening:{alt:"Enam objek di meja; enam dulang kosong."},ending:{alt:"Enam objek pada dulang asal."}};
+
+
 export function checkBentukStoryPreflight(draft,visual,art,questionStems,records={},masters={}){
  const p=bentukProfiles[draft?.id]; if(!p)return {enabled:false,authoring:false,errors:["Kontrak bebas bagi misi ini belum dipasang."]};
  let spec;
  try{spec=buildBentukStudioSpec(draft,visual,records,masters);}catch(e){return {enabled:true,authoring:false,errors:["Skema Studio: "+e.message]};}
  const j=spec.story.sukuJourney, d=draft.id, key=d+":opening";
- if(!art?.pairUrl||art.panelAspect!==2||!art.opening?.alt||!art.ending?.alt)return {enabled:true,authoring:false,errors:["Asal panel Misi belum sah."]};
+ art=art??(d==="kenali-bentuk-3d"?pilot3dArt:null);
+ if(!art?.pairUrl||!(Number.isFinite(art.panelAspect)&&art.panelAspect>0)||!art.opening?.alt||!art.ending?.alt)return {enabled:true,authoring:false,errors:["Asal panel Misi belum sah."]};
  const cards={sapaan:state("Draf belum bermula","Dengar atau baca sapaan","Misi dibuka"),misi:state(p.before,j.opening.task,"Tujuan difahami; hasil belum ditunjukkan")};
  j.explore.forEach((x,i)=>cards["teroka-"+i]=state("Mulakan rajah demonstrasi",x.say,"Lihat ciri yang ditunjukkan"));
  j.practice.forEach((x,i)=>cards["cuba-"+i]=state("Kad kosong / tiada pilihan",x.prompt,x.feedback));
@@ -118,7 +171,7 @@ export function checkBentukStoryPreflight(draft,visual,art,questionStems,records
  cards["misi-berjaya"]=state("Lima Pengukuhan selesai","Semak kesan sebenar misi",p.end);
  j.preflight={scope:"bentuk-authoring-only",skill:draft.objective,why:p.why,misconception:p.misconception,setting:p.setting,motive:j.opening.text,pupilAction:j.opening.task,success:p.end,camera:"Kekalkan watak, sudut, saiz dan meja; panel bersiri atas/bawah pada fail yang sama.",rendererVersion:"bentuk-v1",
  curriculum:{reference:"Buku Teks Matematik Tahun 1 SK KSSR Semakan 2017 Jilid 2; DSKP m.s. 58",pages:p.pages,sp:draft.sp,status:"verified"},
- art:{opening:{assetId:key,url:art.pairUrl,panel:"top",reference:"pasangan-Bab7-Studio",state:p.before},ending:{assetId:d+":ending",url:art.pairUrl,panel:"bottom",reference:key,state:p.end}},
+ art:{opening:{assetId:key,url:art.pairUrl,panel:"top",panelAspect:art.panelAspect,reference:"pasangan-Bab7-Studio",state:p.before},ending:{assetId:d+":ending",url:art.pairUrl,panel:"bottom",panelAspect:art.panelAspect,reference:key,state:p.end}},
  props:{setting:p.setting},renderCases:["story-pair","diagram-counts","wrong-retry","reset","no-early-reveal","quiz-and-bonus","asset-fallback"],cards,audioEvidence:records};
  const result=validateStoryDiagramPreflight(j,spec.questions,{deriveAnswer:derive,inspectDiagram:inspectVisual,inspectSteps:(row)=>{const i=Number(row.id.slice(5));const task=j.practice[i];return Boolean(task&&verifyTask(task,i,p,d));}});
  return result;
