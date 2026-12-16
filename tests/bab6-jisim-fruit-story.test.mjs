@@ -34,3 +34,21 @@ test("live, released and changed-source drafts do not receive the overlay; asses
  }
  assert.equal(applyBab6StudioAudioCorrections(old,s.questions,{live:true}).media,old);
 });
+
+test("guided second placement hides the completed red box or papaya, and reads only the remaining object",async()=>{
+ const {prepareJisimPlacementPreview,jisimPlacementAudio}=await import("../src/data/kssr/bab6JisimFruitStory.mjs");
+ const before=applyBab6StudioAudioCorrections(old,s.questions).media;
+ const now=prepareJisimPlacementPreview(before);
+ for(const [i,first,next] of [[0,"Betik","Mangga"],[1,"Kotak merah","Kotak hijau"]]){
+  const prefix="cuba-"+i+"-1";
+  assert.deepEqual(now.practice[i].steps[0].options,[first,next]);
+  assert.deepEqual(now.practice[i].steps[1].options,[next]);
+  assert.deepEqual(now.practice[i].steps[2],before.practice[i].steps[2]);
+  assert.equal(now.scripts[prefix+"-pilihan-0"],next+".");
+  assert.equal(now.scripts[prefix+"-pilihan-1"],undefined);
+  const plan=jisimPlacementAudio(now,i,1,now.practice[i].steps[1]);
+  assert.equal(plan.length,2);assert.equal(plan[1].url,before.clips[prefix+"-pilihan-1"]);
+  assert.notEqual(plan[1].url,before.clips[prefix+"-pilihan-0"]);
+ }
+ assert.strictEqual(prepareJisimPlacementPreview(before,true),before);
+});
