@@ -20,7 +20,7 @@ export function WangNarration({slot,waitForArt=false,onStatus,clipUrl,playbackRa
   starts.forEach(e=>node.addEventListener(e,start));stops.forEach(e=>node.addEventListener(e,stop));
   start();return ()=>{stop();starts.forEach(e=>node.removeEventListener(e,start));stops.forEach(e=>node.removeEventListener(e,stop));};
  },[url,slot,hasFrame]);
-\n useEffect(()=>{
+ useEffect(()=>{
   setBlocked(false);
   const node=ref.current;
   if(!url||!node){notify.current?.("disabled");return;}
