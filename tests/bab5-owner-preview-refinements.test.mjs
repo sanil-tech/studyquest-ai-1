@@ -43,3 +43,23 @@ test("distinct scenarios preserve clock answers and keep only matching audio in 
   assert.deepEqual(spokenOptionsOnlyPlan(media.clips,prefix,q.options).map(x=>x.option),[0,1,2]);
  }
 });
+test("three verified Leda files fill only exact draf slots; stale evidence remains pending",()=>{
+ const original=parts(SOLVE_TIME_DRAFT);
+ const media=applyBab5OwnerPreview(original,true).STORY_HOOK.suku_journey;
+ const old=original.STORY_HOOK.suku_journey;
+ assert.deepEqual(media.previewPendingNarration,[]);
+ assert.equal(media.releaseState,"review-only");
+ assert.deepEqual(Object.keys(media.clips).sort(),Object.keys(media.scripts).sort());
+ assert.equal(Object.keys(media.clips).length,108);
+ assert.deepEqual(Object.keys(media.clips).filter(k=>media.clips[k]!==old.clips[k]).sort(),Object.keys(recordings).sort());
+ for(const [key, rec] of Object.entries(recordings)){
+  assert.equal(rec.script,media.scripts[key]);
+  assert.equal(rec.url,media.clips[key]);
+  assert.match(rec.sha256,/^[a-f0-9]{64}$/);
+ }
+ assert.deepEqual(spokenChoicePlan(media.clips,"soalan-0",original.KNOWLEDGE_CHECK.questions[0].options).map(x=>x.option),[null,0,1,2]);
+ const stale={...recordings,"soalan-0-stem":{...recordings["soalan-0-stem"],script:"Skrip lama."}};
+ const blocked=applyBab5OwnerPreview(original,true,stale).STORY_HOOK.suku_journey;
+ assert.deepEqual(blocked.previewPendingNarration,["soalan-0-stem"]);
+ assert.equal(blocked.clips["soalan-0-stem"],undefined);
+});
