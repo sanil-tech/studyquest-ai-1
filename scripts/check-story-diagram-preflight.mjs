@@ -3,6 +3,7 @@ import {existsSync,readFileSync,realpathSync,writeFileSync} from "node:fs";
 import {createHash} from "node:crypto";
 import {resolve,sep} from "node:path";
 import {pathToFileURL} from "node:url";
+import {validateEffectiveBab6Preflight} from "../src/data/kssr/bab6EffectivePreflight.mjs";
 import {buildStudioDraftSpec} from "../src/data/kssr/draftStudioAdapter.mjs";
 import {prepareMassPreview,prepareMassQuestions} from "../src/lib/sukatanMassPreview.mjs";
 import {validateStoryDiagramPreflight,decideStoryDiagramReview,preflightVersion,isSHA256,stablePreflightJSON} from "../src/lib/storyDiagramPreflight.mjs";
@@ -52,6 +53,7 @@ export function readStudioPreflight({chapter=6,mission="ukur-jisim"}={}){
  const draftPreviewAssets=chapter===6?json(shelf+"bab6Leda38DraftClips.json")[mission]:{};
  const draftPreviewTakes=chapter===6?json(shelf+"bab6Leda38DraftTakes.json")[mission]:{};
  const s=buildStudioDraftSpec(d,{topicNumber:chapter,...ctx,clips,draftPreviewAssets,draftPreviewTakes});
+ if(chapter===6)return validateEffectiveBab6Preflight(s.story.sukuJourney,s.questions);
  const journey=prepareMassPreview(s.story.sukuJourney);
  return validateStoryDiagramPreflight(journey,prepareMassQuestions(journey,s.questions));
 }
@@ -93,7 +95,7 @@ if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
   bundle.push({chapter,mission:id,...check,version,result,buildEvidence});
  }
  const output=opt("json");if(output)writeFileSync(output,JSON.stringify(group?bundle:bundle[0],null,2)+"\n");
- console.log(JSON.stringify(bundle.map(({chapter,mission,version,authoring,ledger,verifiedAudioSlots,audioPending,audioInventory,result})=>({chapter,mission,version,authoring,cards:ledger?.length,verifiedAudioSlots,audioPending:audioPending?.length,audioInventory,result})),null,2));
+ console.log(JSON.stringify(bundle.map(({chapter,mission,version,authoring,ledger,verifiedAudioSlots,audioPending,audioInventory,runtimeAudioInventory,result})=>({chapter,mission,version,authoring,cards:ledger?.length,verifiedAudioSlots,audioPending:audioPending?.length,audioInventory,runtimeAudioInventory,result})),null,2));
  if(bundle.some(x=>purpose==="author"?!x.authoring:!x.result.canReview))process.exitCode=1;
  }
 }

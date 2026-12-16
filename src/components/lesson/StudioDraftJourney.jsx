@@ -1,12 +1,13 @@
 import {cubaPraiseFor} from "@/data/kssr/studioCubaPraise.mjs";
 import cubaPraiseAssets from "@/data/kssr/bab6CubaPraiseAssets.json";
-import {prepareJisimPlacementPreview,jisimPlacementAudio,JISIM_FRUIT_STORY,JISIM_BOX_RESULT_CUE} from "@/data/kssr/bab6JisimFruitStory.mjs";
-import {prepareRibbonPracticePreview,ribbonPracticeActionAudio} from "@/data/kssr/bab6RibbonPracticePreview.mjs";
+import {jisimPlacementAudio,JISIM_FRUIT_STORY,JISIM_BOX_RESULT_CUE} from "@/data/kssr/bab6JisimFruitStory.mjs";
+import {ribbonPracticeActionAudio} from "@/data/kssr/bab6RibbonPracticePreview.mjs";
 import {MASS_RECORD_TEACHER,massRecordManual,massRecordClipMatches,massRecordDiagramMatches,massRecordTeacherBeat,massRecordTeacherState} from "@/data/kssr/bab6MassRecordTeacherCue.mjs";
 import {ribbonTeacherClipMatches,ribbonTeacherBeat,ribbonTextDepth,ribbonVisualFocus} from "@/data/kssr/bab6RibbonTeacherCue.mjs";
 import {BAB6_INTERACTION_SCRIPTS,RIBBON_RECAP_CUE,FRUIT_PLACED_CUE,BAG_PLACED_CUE,MASS_REMINDER_CUE,bab6CubeStatus,bab6InteractionCue} from "@/data/kssr/bab6InteractionAudio.mjs";
-import {applyBab6StudioAudioCorrections,RIBBON_ALIGNED_CUE,RIBBON_ALIGNED_SCRIPT} from "@/data/kssr/applyBab6StudioAudioCorrections.mjs";
-import {prepareMassPreview,prepareMassQuestions,equalMassState} from "@/lib/sukatanMassPreview.mjs";
+import {RIBBON_ALIGNED_CUE,RIBBON_ALIGNED_SCRIPT} from "@/data/kssr/applyBab6StudioAudioCorrections.mjs";
+import {equalMassState} from "@/lib/sukatanMassPreview.mjs";
+import {effectiveBab6Preview} from "@/data/kssr/bab6EffectivePreview.mjs";
 import { independentMeasureMove } from "@/lib/sukatanIndependentMeasure.mjs";
 import React,{useState} from "react";
 import confetti from "canvas-confetti";
@@ -37,11 +38,7 @@ export default function StudioDraftJourney({lesson,onExit,onPreviewComplete,live
  const parts=Object.fromEntries(lesson.blocks.map(b=>[b.block_type,b.content]));
  const rawMedia=parts.STORY_HOOK.suku_journey;
  const sourceQuestions=parts.KNOWLEDGE_CHECK.questions;
- const corrected=React.useMemo(()=>{
-  const prepared=prepareMassPreview(rawMedia,live);
-  const audio=applyBab6StudioAudioCorrections(prepared,prepareMassQuestions(prepared,sourceQuestions),{live});
-  return {...audio,media:prepareJisimPlacementPreview(prepareRibbonPracticePreview(audio.media,live),live)};
- },[rawMedia,sourceQuestions,live]);
+ const corrected=React.useMemo(()=>effectiveBab6Preview(rawMedia,sourceQuestions,{live}),[rawMedia,sourceQuestions,live]);
  const media=corrected.media,all=corrected.questions;
  const [voice,setVoice]=useState(true),[phase,setPhase]=useState(0),[furthest,setFurthest]=useState(0);
  const [example,setExample]=useState(0),[taskIndex,setTask]=useState(0),[step,setStep]=useState(0),[taskWrong,setTaskWrong]=useState(false);

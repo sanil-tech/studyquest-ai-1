@@ -24,6 +24,7 @@ const contracts={
  "choices:choices":d=>list(d.variants)&&uniq(d.variants)&&d.variants.every(v=>["rapat","ruang","tindih"].includes(v)),
  "choices:equipment":d=>list(d.labels)&&uniq(d.labels)&&d.labels.every(txt),
  "choices:pan-choices":d=>list(d.tilts,3,3)&&d.tilts.every(t=>[-1,0,1].includes(t))&&uniq(d.tilts),
+ "balance:object":d=>list(d.objects,2,2)&&d.objects[0]==="Betik"&&d.objects[1]==="Mangga"&&Number.isInteger(d.step)&&d.step===1,
  "balance:lift":d=>list(d.objects,2,2)&&uniq(d.objects)&&d.objects.every(txt)&&[0,1].includes(d.tall)&&typeof d.showContents==="boolean",
  "balance:two-pans":d=>txt(d.left)&&txt(d.right)&&d.left!==d.right&&[-1,0,1].includes(d.tilt)&&typeof d.showObjects==="boolean",
  "balance:units":d=>amount(d)&&d.unit==="kiub"&&txt(d.object),

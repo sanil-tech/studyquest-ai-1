@@ -35,6 +35,7 @@ import { useToast } from "@/components/ui/use-toast";
 import BrandMark from "@/components/BrandMark";
 import InteractiveLessonEditor from "@/components/admin/InteractiveLessonEditor";
 import LessonShellRenderer from "@/components/lesson/LessonShellRenderer";
+import {validateEffectiveBab6Preflight} from "@/data/kssr/bab6EffectivePreflight.mjs";
 import {prepareMassPreview,prepareMassQuestions} from "@/lib/sukatanMassPreview.mjs";
 import {validateStoryDiagramPreflight} from "@/lib/storyDiagramPreflight.mjs";
 import StoryDiagramPreflightPanel from "@/components/admin/StoryDiagramPreflightPanel";
@@ -306,7 +307,7 @@ export default function AdminContentStudio() {
     if(curated?.preflight){
       const preview=prepareMassPreview(curated);
       const bank=st.curated_lesson.blocks.find(b=>b.block_type==="KNOWLEDGE_CHECK")?.content.questions;
-      const sign=validateStoryDiagramPreflight(preview,prepareMassQuestions(preview,bank??[]));
+      const sign=curated.diagrams==="sukatan-v1"?validateEffectiveBab6Preflight(curated,bank??[]):validateStoryDiagramPreflight(preview,prepareMassQuestions(preview,bank??[]));
       toast({title:"Gunakan spesifikasi misi rintis yang dikunci",description:sign.authoring?"Sunting draf Studio sedia ada dan jalankan prasemakan. Variasi AI tidak menggantikan rintis.":sign.errors[0],variant:"destructive"});
       return;
     }
@@ -1091,7 +1092,7 @@ export default function AdminContentStudio() {
     if(!media?.preflight)return null;
     const draft=prepareMassPreview(media);
     const bank=activeLesson.blocks.find(b=>b.block_type==="KNOWLEDGE_CHECK")?.content.questions??[];
-    return {mission:media.kind,check:validateStoryDiagramPreflight(draft,prepareMassQuestions(draft,bank))};
+    return {mission:media.kind,check:media.diagrams==="sukatan-v1"?validateEffectiveBab6Preflight(media,bank):validateStoryDiagramPreflight(draft,prepareMassQuestions(draft,bank))};
   },[activeLesson]);
   const activeMeta = activeLesson?.meta || activeLesson?.metadata || {};
   const activePubKey =

@@ -24,10 +24,19 @@ const bank={
  "sukat-cecair":[...split("single-count greatest volume-tool full equal-volume delta volume-different-unit least-letter pour-more"),{kind:"volume-exact",amount:5}],
  "selesaikan-sukatan":[...split("fit least remaining sum least delta equal-record total-volume-match"),{kind:"length-different-unit",remedy:true},{kind:"tools-match"}],
 };
+const text=(initial,during,end)=>({initial,during,end});
+export const kenaliJisimCurrentCards=Object.freeze({
+ "teroka-0":text("Betik dan mangga di meja pondok.","Tanya buah mana lebih ringan; saiz sahaja tidak mencukupi.","Kenalkan penimbang tanpa memilih buah."),
+ "teroka-1":text("Dua piring kosong sama tinggi.","Letakkan betik di kiri dan mangga di kanan.","Kedua-dua buah berada pada penimbang; perhatikan kedudukan piring tanpa menyebut jawapan."),
+ "teroka-2":text("Betik dan mangga sudah ditimbang.","Bandingkan piring turun dan naik; jelaskan maksud berat dan ringan.","Murid simpan jawapan pilihan buah hingga Cuba."),
+ "teroka-3":text("Kotak merah dan hijau diletak satu pada setiap piring.","Sentuh Semak kedudukan piring selepas memerhati.","Selepas semakan, dua piring sama tinggi menunjukkan dua kotak sama berat."),
+ "cuba-0":text("Dua piring kosong; betik dan mangga belum diletak.","Letakkan betik kemudian mangga; selepas satu buah diletak, jangan ulang pilihannya pada langkah penempatan berikutnya.","Selepas pilihan betul sahaja, nyatakan mangga lebih ringan."),
+ "cuba-1":text("Dua piring kosong; kotak merah dan hijau belum diletak.","Letakkan kotak merah kemudian hijau; kotak merah kekal pada piring tetapi tidak ditawar semula.","Piring sama tinggi, dua kotak sama berat."),
+});
 const explore={
  "kenali-panjang":[["Pangkal tidak sebaris","Sentuh Rapatkan reben","Kedua-dua pangkal pada garisan yang sama"],["Pangkal sebaris","Lihat hujung kanan","Hujung reben biru sampai lebih jauh"],["Pokok di aras tanah yang sama","Lihat puncak kedua-dua pokok","Kelapa lebih tinggi"],["Pondok sebagai titik asal","Banding dua laluan","Bakul A lebih dekat"]],
  "ukur-panjang":[["Jalur kosong","Susun klip sama saiz dari kiri","Empat klip menutup jalur"],["Dua jalur","Banding selepas klip disusun","4 klip dan 5 klip"],["Tiga kaedah tubuh","Teroka jejak jengkal, langkah dan depa","Tiga rentang dikenal pasti"],["Meja yang sama","Banding saiz jengkal","5 kecil × 20 dan 4 besar × 25 meliputi panjang yang sama"]],
- "kenali-jisim":[["Kotak sama besar","Perhatikan isi","Kotak berisi buku lebih berat"],["Dua piring kosong","Banding aras sebelum letak buah","Piring kosong sama tinggi"],["Betik dan mangga diletak","Perhatikan piring turun","Betik lebih berat"],["Dua beg pada piring","Perhatikan aras sama","Beg sama berat"]],
+ "kenali-jisim":[0,1,2,3].map(i=>Object.values(kenaliJisimCurrentCards["teroka-"+i])),
  "kenali-cecair":[["Empat bekas seiras","Baca paras setiap bekas","Paras kosong, suku, setengah dan penuh dikenal pasti"],["Jag B ialah satu daripada empat aras","Perhatikan satu bahagian","Jag B berisi suku"],["Jag C ialah dua daripada empat aras","Perhatikan dua bahagian","Jag C berisi setengah"],["Jag D pada tanda penuh","Banding empat jag seiras","Jag D paling banyak dan Jag B paling sedikit antara jag berisi"]],
  "sukat-cecair":[["Bekas A dan jag terima kosong","Isi satu cawan dan tuang","Satu daripada empat cawan direkod"],["Bekas B dan jag terima kosong","Isi cawan sama hingga tanda sama","Satu daripada enam cawan direkod"],["Dua bekas disukat","Banding 4 dengan 6 cawan","Bekas B lebih banyak"],["Tiga kumpulan susu","Banding 3, 4, 2 cawan","Coklat paling banyak, susu segar paling sedikit"]],
  "selesaikan-sukatan":[["Dua tiang dan tiga tali","Banding ukuran jarak dengan tali","Tali B sepadan contoh enam klip"],["Dua beg","Banding kiraan kiub sama jisim","Beg A lebih ringan untuk contoh ini"],["Tiga jag","Banding cawan dengan keperluan","Jag C tepat tiga cawan dalam contoh"],["Enam cawan","Ambil dua","Baki empat cawan"]],
@@ -35,7 +44,7 @@ const explore={
 const practice={
  "kenali-panjang":[["Reben belum sebaris","Sentuh dua hujung kiri, kemudian jawab","Hanya banding selepas pangkal dijajarkan"],["Pilih dengan satu asal pondok","Banding laluan, bukan kedudukan gambar","Bakul A lebih jauh"]],
  "ukur-panjang":[["Tiada klip","Letak klip 1–4 mengikut turutan","Jalur kuning ditutup tepat empat klip"],["Kedua-dua jalur kosong","Tambah unit satu demi satu; sahkan setiap hujung","4 klip dan 6 klip; jalur hijau lebih panjang"]],
- "kenali-jisim":[["Piring kosong","Letak betik dan mangga","Mangga lebih ringan selepas dua buah ditimbang"],["Piring kosong","Letak dua kotak","Piring aras; dua kotak sama berat"]],
+ "kenali-jisim":[0,1].map(i=>Object.values(kenaliJisimCurrentCards["cuba-"+i])),
  "kenali-cecair":[["Jag A kosong","Sentuh Jag A, kemudian tanda setengah","Jag A mencapai tanda setengah"],["Bekas pada paras lain","Pilih bekas pada paras diminta","Botol C memenuhi paras diminta"]],
  "sukat-cecair":[["Bekas A berisi, jag terima kosong","Tuang 4 cawan, sahkan kosong","Bekas A kosong selepas cawan keempat"],["Rekod dua jag belum ditunjukkan","Sukat jag merah dan jag kuning sebelum banding","Jag merah 5, jag kuning 3; merah lebih banyak"]],
  "selesaikan-sukatan":[["Belum ukur dua tiang","Ukur; rekod 5 klip; pilih tali","Tali A muat"],["Rekod dua beg belum ditunjukkan","Timbang beg C dan D dahulu","Beg D lebih ringan"],["Tiga jag","Padankan dengan empat cawan tepat","Jag B mencukupi"]],
