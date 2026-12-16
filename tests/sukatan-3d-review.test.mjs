@@ -49,7 +49,8 @@ test("Teroka 2: piring kosong mendatar dahulu, kemudian dua buah dan lengan jela
   assert.match(empty,/Piring kiri.*Piring kanan/);
   assert.doesNotMatch(empty,/data-jisim-prop=/);
   assert.equal((empty.match(/translateY\(0px\)/g)||[]).length,2);
-  assert.match(filled,/Piring betik turun\. Piring mangga naik\./);
+  assert.match(filled,/Dua buah di atas penimbang\. Perhatikan kedudukan kedua-dua piring\./);
+  assert.doesNotMatch(filled,/Piring betik turun|Piring mangga naik/);
   assert.match(filled,/data-jisim-prop="papaya".*data-jisim-prop="mango"/);
   assert.match(filled,/translateY\(15px\).*translateY\(-15px\)/);
   assert.match(filled,/gradientUnits="userSpaceOnUse"/);
