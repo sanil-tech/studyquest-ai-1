@@ -6,7 +6,8 @@ import {CalendarExplore,CalendarPractice,CalendarMemory,CalendarStory,CalendarVi
 import {calendarContinuousTake} from "@/lib/calendarAuditTiming.mjs";
 import {BAB5_MEDIA_COMPLETE,bab5ReleaseForKind} from "../../../base44/shared/bab5Release.mjs";
 import SpokenChoiceButtons from "./SpokenChoiceButtons";
-import {spokenChoicePlan} from "@/lib/spokenChoicePlan.mjs";
+import {spokenChoicePlan,spokenOptionsOnlyPlan} from "@/lib/spokenChoicePlan.mjs";
+import {applyBab5OwnerPreview} from "@/lib/bab5OwnerPreview.mjs";
 import React,{useEffect,useRef,useState} from "react";
 import confetti from "canvas-confetti";
 import cheerClip from "@/assets/audio/kenali-sifar-kids-yeah.mp3";
@@ -33,7 +34,7 @@ const card="mx-auto max-w-2xl rounded-2xl border border-emerald-200 bg-white p-4
 const title="text-xl font-black text-emerald-950 sm:text-2xl";
 
 export default function ReviewedStudioJourney({lesson,onFinish,rewardActions,onMap,preview}){
- const parts=Object.fromEntries(lesson.blocks.map(b=>[b.block_type,b.content]));
+ const parts=applyBab5OwnerPreview(Object.fromEntries(lesson.blocks.map(b=>[b.block_type,b.content])),preview);
  const story=parts.STORY_HOOK, media=story.suku_journey;
  const jam=media.kind===JAM_MISSION;
  const readTime=media.kind===READ_TIME;
@@ -72,7 +73,9 @@ export default function ReviewedStudioJourney({lesson,onFinish,rewardActions,onM
  const qScene=panelIndexForImage(q?.custom_image_url);
  const right=q&&answer===q.correct_index;
  const transferTake=!clockLesson&&q?kenaliWaktuTransferTake(q,media.transferTakes?.["soalan-"+bankIndex]):null;
- const selectionPlan=q?spokenChoicePlan(media.clips,"soalan-"+bankIndex,q.options):null;
+ const bankPrefix="soalan-"+bankIndex;
+ const pendingStem=media.previewPendingNarration?.includes(bankPrefix+"-stem");
+ const selectionPlan=q?(pendingStem?spokenOptionsOnlyPlan(media.clips,bankPrefix,q.options):spokenChoicePlan(media.clips,bankPrefix,q.options)):null;
  const phase=trail.stop;
  const last=entries.length-1;
  const compare=media.siangMalam||[KW_DAY_TEXT,KW_NIGHT_COMPARE];
@@ -225,9 +228,9 @@ export default function ReviewedStudioJourney({lesson,onFinish,rewardActions,onM
     {memory<recap.length-1?<button className={WANG_PRIMARY} disabled={!canContinueMemory} data-suku-next={canContinueMemory?cue:undefined} onClick={()=>{setMemory(i=>i+1);setShown(false)}}>Kad seterusnya</button>:
     <button type="button" className={WANG_PRIMARY} disabled={remembered.length!==recap.length} data-suku-next={remembered.length===recap.length?cue:undefined} onClick={()=>{setOralChecked(false);setRoutineIntroReady(false);setRoutine({id:null,pick:0});setOralOpen(true)}}>Ceritakan gambar</button>}</>:
    q?<><h3 className={title}>{page==="bonus"?"Bonus":"Pengukuhan"} · Soalan {qIndex+1} / {entries.length}</h3>
-     <p className="font-bold">{q.stem}</p>{calendar?<CalendarVisual model={q.visual}/>:clockLesson&&q.clock_view?<JamClock {...q.clock_view} focus={readTime&&answer!==null&&!right?"long":undefined}/>:q.assessed_visual?.kind==="kenali-waktu-transfer-v1"?<KenaliWaktuAssessmentVisual tiles={q.assessed_visual.tiles}/>:qScene>=0?<KenaliWaktuScene index={qScene}/>:q.custom_image_url&&<img className="mx-auto w-full max-w-xs rounded-xl" src={q.custom_image_url} alt="Rajah berdasarkan petunjuk dalam soalan"/>}
-     {(selectionPlan||transferTake)?<SpokenChoiceButtons key={page+":"+bankIndex+":"+voice} plan={selectionPlan} continuousTake={transferTake||calendarContinuousTake(media.calendarPresentation,media.scripts,"soalan-"+bankIndex)} choices={q.options}
-       label="Pilihan jawapan" selected={answer} locked={right} active={answer===null} onChoose={choose}
+     <p className="font-bold">{q.stem}</p>{pendingStem&&<p className="text-sm text-emerald-900">Audio soalan belum tersedia dalam draf.</p>}{calendar?<CalendarVisual model={q.visual}/>:clockLesson&&q.clock_view?<JamClock {...q.clock_view} focus={readTime&&answer!==null&&!right?"long":undefined}/>:q.assessed_visual?.kind==="kenali-waktu-transfer-v1"?<KenaliWaktuAssessmentVisual tiles={q.assessed_visual.tiles}/>:qScene>=0?<KenaliWaktuScene index={qScene}/>:q.custom_image_url&&<img className="mx-auto w-full max-w-xs rounded-xl" src={q.custom_image_url} alt="Rajah berdasarkan petunjuk dalam soalan"/>}
+     {(selectionPlan||transferTake)?<SpokenChoiceButtons key={page+":"+bankIndex+":"+voice} plan={selectionPlan} continuousTake={pendingStem?undefined:transferTake||calendarContinuousTake(media.calendarPresentation,media.scripts,bankPrefix)} choices={q.options}
+       label="Pilihan jawapan" replayLabel={pendingStem?"Dengar pilihan semula":undefined} selected={answer} locked={right} active={answer===null} onChoose={choose}
        onRestart={()=>setAnswer(null)} rate={JAM_NARRATION_RATE}/>:
        <div className="grid gap-2 sm:grid-cols-2" role="group" aria-label="Pilihan jawapan" data-suku-actions={!right?cue:undefined}>{q.options.map((v,i)=><button className={WANG_BUTTON+" w-full"} key={v} aria-pressed={answer===i} disabled={right} onClick={()=>choose(i)}>{v}</button>)}</div>}
      <p role="status" className="min-h-8">{answer===null?"Sentuh satu jawapan.":right?"Betul! "+q.explanation:calendar?"Cuba lagi. "+q.retry:readTime?READ_RETRY:jam?JAM_AUDIO_SCRIPTS.retry:"Cuba lagi. Lihat gambar atau baca petunjuk dalam soalan. Kamu boleh cuba lagi."}</p>
