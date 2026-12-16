@@ -1,0 +1,41 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {buildBentukStudioSpec} from "../src/data/kssr/bentukStudioSpec.mjs";
+import {guidedMission,triangleVertices,triangleZones,guidedVisualLedger,recordGuidedAttempt} from "../src/data/kssr/bentukGuidedPilot.mjs";
+import {bentukFocusPlans} from "../src/data/kssr/bentukFocus.mjs";
+const read=name=>JSON.parse(readFileSync(new URL("../src/data/kssr/"+name+".json",import.meta.url)));
+test("pilot preserves ten questions, rotated marked premise, visual-option parity and exact Leda",()=>{
+ const draft=read("draf-studio-bab7").find(d=>d.id===guidedMission);
+ const v=read("draf-visual-bab7")[guidedMission];
+ const spec=buildBentukStudioSpec(draft,v,read("bentukLedaClips")[guidedMission],read("bentukGroupedTakes")[guidedMission]);
+ assert.equal(spec.questions.length,10);
+ const first=spec.questions[0];
+ assert.equal(first.options[first.correct_index],"Bucu");
+ assert.equal(first.visual.rotation,31);
+ assert.equal(first.visual.markPremise,true);
+ assert.deepEqual(first.visual.targets,["bucu-atas"]);
+ assert.deepEqual(new Set(v.core[4].rows.flat()),new Set(["segi-tiga","bulatan","segi-empat-tepat"]));
+ const j=spec.story.sukuJourney;
+ assert(j.clips["cuba-1-cuba"]);
+ assert(j.clips["cuba-1-betul"]);
+ assert.equal(j.groupedTakes["cuba-1-0"].parts[0],"Sentuh semua bucu segi tiga ini.");
+ assert(j.clips["teroka-1"].endsWith("/"+bentukFocusPlans[guidedMission+":teroka-1"].clip));
+});
+test("cue purpose and reveal stages are specified and geometry is shared",()=>{
+ assert.deepEqual(guidedVisualLedger.map(v=>v.type),["FOKUS","PERUBAHAN","FAKTA"]);
+ assert(guidedVisualLedger.every(v=>v.target&&v.initial&&v.final&&v.purpose&&v.manual&&v.reveal));
+ assert.deepEqual(triangleZones.filter(z=>z.choice).map(({x,y})=>[x,y]),triangleVertices);
+ assert.equal(new Set(triangleZones.map(z=>z.id)).size,7);
+});
+test("separate unassisted transfer from assisted retries and from practice",()=>{
+ const trace=[];
+ const add=(stage,correct,complete)=>{const r=recordGuidedAttempt(trace,stage,correct,complete);trace.push(r);return r};
+ assert.equal(add("practice",false,false).hintUsed,false);
+ assert.equal(add("practice",true,false).hintUsed,true);
+ assert.equal(add("practice",true,true).ordinal,3);
+ assert.equal(add("transfer",false,false).hintUsed,false);
+ const retry=add("transfer",true,true);
+ assert(retry.hintUsed);assert.equal(retry.ordinal,2);assert(retry.complete);
+ assert.equal(Object.keys(retry).length,6);
+});
