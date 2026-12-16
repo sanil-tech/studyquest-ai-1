@@ -3,11 +3,11 @@
   "model": "gemini_3_8_flash_tts",
   "scope": "Draft; original approved singles and grouped takes unchanged. Exact authored text + successful download + PCM fingerprint; not listening review.",
   "summary": {
-    "captured": 362,
-    "checked": 362,
-    "appliedSlots": 386,
-    "addedThisRun": 72,
-    "credits": 97.84100000000004,
+    "captured": 383,
+    "checked": 383,
+    "appliedSlots": 407,
+    "addedThisRun": 21,
+    "credits": 102.69450000000003,
     "pendingFailures": {}
   },
   "verified": {
@@ -5897,6 +5897,342 @@
         "duration": 4.2,
         "peak": 32768,
         "wavSha256": "f7cfcd414cc5a3730161b0fdde4ca48e1d24c7ce47f016f420a8ceb2dfac7713"
+      }
+    },
+    "362": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e5e57971f0fa0d53950b20688514cd80_speech_727b3aed.audio",
+      "text": "Betul! Jawapannya susun semula kepingan. Kekalkan kepingan, tetapi ubah kedudukannya.",
+      "bindings": [
+        [
+          "corak-bentuk-2d",
+          "soalan-9-betul"
+        ]
+      ],
+      "credits": 0.33540000000000003,
+      "pcm": {
+        "duration": 7.4,
+        "peak": 32768,
+        "wavSha256": "b58a8dd0dc3f63eeaa3f408a88a6996d2394bd19f9458b4b9334d4a47f79fe77"
+      }
+    },
+    "363": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/273b1a72ef2f9703eac78ad5fe5f31a2_speech_71754dd9.audio",
+      "text": "Cuba lagi. Lihat bentuk garisan tepi tapak.",
+      "bindings": [
+        [
+          "selesaikan-bentuk",
+          "soalan-0-cuba"
+        ]
+      ],
+      "credits": 0.1524,
+      "pcm": {
+        "duration": 3.36,
+        "peak": 32768,
+        "wavSha256": "b7ab273c455a7209eba41f6fc9f1a86708c08b25181ce82bc0b42f3162016465"
+      }
+    },
+    "364": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fcffba61cb3169e2415f6caab91ac1ca_speech_7cd3188e.audio",
+      "text": "Betul! Jawapannya bulatan. Lihat bentuk garisan tepi tapak.",
+      "bindings": [
+        [
+          "selesaikan-bentuk",
+          "soalan-0-betul"
+        ]
+      ],
+      "credits": 0.2339,
+      "pcm": {
+        "duration": 5.16,
+        "peak": 32768,
+        "wavSha256": "81a5b0175fba04171c2fbba6af92bc43756f55532f6e34de0279e9b6bc47c79b"
+      }
+    },
+    "365": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d5daf75811cac412fd9e6a0404d739d9_speech_f4bba34b.audio",
+      "text": "Cuba lagi. Semak kedua-dua ciri.",
+      "bindings": [
+        [
+          "selesaikan-bentuk",
+          "soalan-1-cuba"
+        ]
+      ],
+      "credits": 0.13949999999999999,
+      "pcm": {
+        "duration": 3.08,
+        "peak": 32768,
+        "wavSha256": "33f08e08c4f8d7a3704ac8ce010e7624193e802831e85ba478042e6745da3ef0"
+      }
+    },
+    "366": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/45dcd8f52db7d78448869cd6d4ae29c5_speech_bf9e3900.audio",
+      "text": "Betul! Kon ada satu bucu dan satu permukaan rata.",
+      "bindings": [
+        [
+          "selesaikan-bentuk",
+          "soalan-1-betul"
+        ]
+      ],
+      "credits": 0.17779999999999999,
+      "pcm": {
+        "duration": 3.92,
+        "peak": 32768,
+        "wavSha256": "1574e87267cb14bad0b331df73b9fdabf8963602d3e40746ca90d80d81a96cce"
+      }
+    },
+    "367": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/280c980a93500137df80bfe120f27ac1_speech_ca2874c2.audio",
+      "text": "Cuba lagi. Baca kumpulan dari kiri. Ulang dan kira hingga lapan.",
+      "bindings": [
+        [
+          "selesaikan-bentuk",
+          "soalan-2-cuba"
+        ]
+      ],
+      "credits": 0.27899999999999997,
+      "pcm": {
+        "duration": 6.16,
+        "peak": 32768,
+        "wavSha256": "7abcb0c146b6f02b24ef0487108194889f0e4fe932a4ad1e3bf85015d0348a2b"
+      }
+    },
+    "368": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0ca282c6260ed7c328b45b9196282b68_speech_58494b65.audio",
+      "text": "Betul! Segi empat sama muncul di tempat dua, empat, enam dan lapan.",
+      "bindings": [
+        [
+          "selesaikan-bentuk",
+          "soalan-2-betul"
+        ]
+      ],
+      "credits": 0.2953,
+      "pcm": {
+        "duration": 6.52,
+        "peak": 32768,
+        "wavSha256": "5ad341969e5553888e423078982aabaf643534704018a615e1e42e8dd8b5d192"
+      }
+    },
+    "369": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/04da52bb3fa9f2e805b9bfc75b4f9a80_speech_6e9e8cee.audio",
+      "text": "Cuba lagi. Kira penjuru setiap kepingan.",
+      "bindings": [
+        [
+          "selesaikan-bentuk",
+          "soalan-3-cuba"
+        ]
+      ],
+      "credits": 0.16849999999999998,
+      "pcm": {
+        "duration": 3.72,
+        "peak": 32768,
+        "wavSha256": "1de7694a126ce4291cc1345af811a7d4e5818c20ac3f19e8c28811ff424017ce"
+      }
+    },
+    "370": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1ebd48a04f9710b0a3fc9f8dad237f02_speech_7c54419c.audio",
+      "text": "Betul! Jawapannya segi tiga. Kira penjuru setiap kepingan.",
+      "bindings": [
+        [
+          "selesaikan-bentuk",
+          "soalan-3-betul"
+        ]
+      ],
+      "credits": 0.21219999999999997,
+      "pcm": {
+        "duration": 4.68,
+        "peak": 32768,
+        "wavSha256": "cb792806dc047ad40b6c3ae3a38fbe8ad6f39353bcd33bbd0401806e05731cfe"
+      }
+    },
+    "371": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e19b068e317c99ef9609863eb0ed88d4_speech_cfa66b25.audio",
+      "text": "Cuba lagi. Kira sisi pada setiap kad dahulu.",
+      "bindings": [
+        [
+          "selesaikan-bentuk",
+          "soalan-4-cuba"
+        ]
+      ],
+      "credits": 0.165,
+      "pcm": {
+        "duration": 3.64,
+        "peak": 32768,
+        "wavSha256": "d9357e3c152f82ff45d2d1509881344b465abff38565b8e7b0d8c69e8a231ee0"
+      }
+    },
+    "372": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/16135cf3aa0c47ebb70a3fd947220e6e_speech_79ba9729.audio",
+      "text": "Betul! Tiga tambah empat jadi tujuh sisi lurus.",
+      "bindings": [
+        [
+          "selesaikan-bentuk",
+          "soalan-4-betul"
+        ]
+      ],
+      "credits": 0.19569999999999999,
+      "pcm": {
+        "duration": 4.32,
+        "peak": 32768,
+        "wavSha256": "105a8897ad5bdd1286b8b4fec8a45bc897fa1ec1004cdafff1cdebd34d8fd09c"
+      }
+    },
+    "373": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2cba3b561b968587208d9b7016aa097c_speech_3c8a529e.audio",
+      "text": "Cuba lagi. Jejak empat sisi sama panjang pada muka itu.",
+      "bindings": [
+        [
+          "selesaikan-bentuk",
+          "soalan-5-cuba"
+        ]
+      ],
+      "credits": 0.22469999999999998,
+      "pcm": {
+        "duration": 4.96,
+        "peak": 32768,
+        "wavSha256": "ec4f7c9546c94e0f6843195b5fb579726aa1b1d27b3c8e02e933017698968c6c"
+      }
+    },
+    "374": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/eace0a1d0e117646442be43af3c2c2fb_speech_8d4e5905.audio",
+      "text": "Betul! Jawapannya segi empat sama. Jejak empat sisi sama panjang pada muka itu.",
+      "bindings": [
+        [
+          "selesaikan-bentuk",
+          "soalan-5-betul"
+        ]
+      ],
+      "credits": 0.292,
+      "pcm": {
+        "duration": 6.44,
+        "peak": 32768,
+        "wavSha256": "48aba866bb73096a937616ee4640138605b317ac3237ae578d905640060f5d34"
+      }
+    },
+    "375": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d5d46da341dcc4511ea6e68b5e647b73_speech_cfa726ab.audio",
+      "text": "Cuba lagi. Cari bentuk yang tepinya hanya melengkung.",
+      "bindings": [
+        [
+          "selesaikan-bentuk",
+          "soalan-6-cuba"
+        ]
+      ],
+      "credits": 0.19770000000000001,
+      "pcm": {
+        "duration": 4.36,
+        "peak": 32768,
+        "wavSha256": "474a7d7454163048a10eedd268e89e3f3e35bccc2da20c26f78c57367e49980f"
+      }
+    },
+    "376": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ab29d3959e8780a49c66a39305e68341_speech_7bbf726c.audio",
+      "text": "Betul! Jawapannya bulatan. Cari bentuk yang tepinya hanya melengkung.",
+      "bindings": [
+        [
+          "selesaikan-bentuk",
+          "soalan-6-betul"
+        ]
+      ],
+      "credits": 0.24849999999999997,
+      "pcm": {
+        "duration": 5.48,
+        "peak": 32768,
+        "wavSha256": "1113d2c5fe0ab20766047965022b9f8faab24ab0a1411efab11f9194753f1e68"
+      }
+    },
+    "377": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/dbc1c5b76f39ab37c7d8671e99da5011_speech_d9b80e8c.audio",
+      "text": "Cuba lagi. Setiap kumpulan bermula seperti kumpulan di kiri.",
+      "bindings": [
+        [
+          "selesaikan-bentuk",
+          "soalan-7-cuba"
+        ]
+      ],
+      "credits": 0.22490000000000002,
+      "pcm": {
+        "duration": 4.96,
+        "peak": 32768,
+        "wavSha256": "ba5e811a857bacc05b0ce7588ca819539a926186572f7b1b0b58fafff220763a"
+      }
+    },
+    "378": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/85d1f37315fe2aadba31454d73d339e9_speech_d6467651.audio",
+      "text": "Betul! Jawapannya bulatan dan segi empat sama. Setiap kumpulan bermula seperti kumpulan di kiri.",
+      "bindings": [
+        [
+          "selesaikan-bentuk",
+          "soalan-7-betul"
+        ]
+      ],
+      "credits": 0.32130000000000003,
+      "pcm": {
+        "duration": 7.08,
+        "peak": 32768,
+        "wavSha256": "a2df78e3761e60cb9e44cd7941ad43a778f4b8d8c825329bebd872fc1c6807ea"
+      }
+    },
+    "379": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6333179d0f438e7faa43b710a8df84c8_speech_0cb65cc5.audio",
+      "text": "Cuba lagi. Lihat kepala dahulu, kemudian badan.",
+      "bindings": [
+        [
+          "selesaikan-bentuk",
+          "soalan-8-cuba"
+        ]
+      ],
+      "credits": 0.1741,
+      "pcm": {
+        "duration": 3.84,
+        "peak": 32394,
+        "wavSha256": "adc4e8081da0116662c402bb9a4db5a96df391d117f5c1e37d3719571869d949"
+      }
+    },
+    "380": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/bb95d9912c8ec66e43193d3094e768f3_speech_22421d3c.audio",
+      "text": "Betul! Jawapannya kubus dan kuboid. Lihat kepala dahulu, kemudian badan.",
+      "bindings": [
+        [
+          "selesaikan-bentuk",
+          "soalan-8-betul"
+        ]
+      ],
+      "credits": 0.299,
+      "pcm": {
+        "duration": 6.6,
+        "peak": 32768,
+        "wavSha256": "ed17ff712e1a55c24d2b0a14ef0c668b5693bc9b8624fb61c5cb8ec3f83df350"
+      }
+    },
+    "381": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5ddf8b959646bcd26096f4f33ec5aef0_speech_6d12c60b.audio",
+      "text": "Cuba lagi. Semak bilangan sisi lurus pada kedua-dua kad.",
+      "bindings": [
+        [
+          "selesaikan-bentuk",
+          "soalan-9-cuba"
+        ]
+      ],
+      "credits": 0.196,
+      "pcm": {
+        "duration": 4.32,
+        "peak": 32768,
+        "wavSha256": "927051defa070f5897cb810e8d6283ece50ae7ef76f2bde2acc11597a76ab137"
+      }
+    },
+    "382": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/cb99c2f4032bb9c2409d841343880227_speech_6c70d117.audio",
+      "text": "Betul! Jawapannya kad b. Semak bilangan sisi lurus pada kedua-dua kad.",
+      "bindings": [
+        [
+          "selesaikan-bentuk",
+          "soalan-9-betul"
+        ]
+      ],
+      "credits": 0.3206,
+      "pcm": {
+        "duration": 7.08,
+        "peak": 32768,
+        "wavSha256": "ee8ce9493556469ca556119f5157430c168231406258bf558dfc8792aed81906"
       }
     }
   }
