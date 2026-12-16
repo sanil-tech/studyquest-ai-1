@@ -3,11 +3,11 @@
   "model": "gemini_3_8_flash_tts",
   "scope": "Draft; original approved singles and grouped takes unchanged. Exact authored text + successful download + PCM fingerprint; not listening review.",
   "summary": {
-    "captured": 194,
-    "checked": 194,
-    "appliedSlots": 217,
-    "addedThisRun": 38,
-    "credits": 57.786699999999996,
+    "captured": 254,
+    "checked": 254,
+    "appliedSlots": 278,
+    "addedThisRun": 61,
+    "credits": 71.64529999999999,
     "pendingFailures": {}
   },
   "verified": {
@@ -3205,6 +3205,970 @@
         "duration": 4.56,
         "peak": 32768,
         "wavSha256": "d0b228f945500bdaa8c1c4d1f87ffcc4ae274bd2aa58c6d4ea2b5e151675b47e"
+      }
+    },
+    "194": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3ce17902399ade2451b4a23e69781245_speech_a16f2486.audio",
+      "text": "Cuba lagi. Sentuh kad. Kemudian, sentuh tempat kosong pada poster.",
+      "bindings": [
+        [
+          "corak-bentuk-2d",
+          "cuba-3-cuba"
+        ]
+      ],
+      "credits": 0.2503,
+      "pcm": {
+        "duration": 5.52,
+        "peak": 32768,
+        "wavSha256": "236bcb6bd5b1bb61fb61585b81f1e2e2dff3c4a122d0ceaaaea391dbd23b1f78"
+      }
+    },
+    "195": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5e2c50a2f41f82ca5ffa122e0330d596_speech_239a7113.audio",
+      "text": "Syabas! Ceritakan bentuk yang kamu pilih. Tekan Pergi ke Ingat.",
+      "bindings": [
+        [
+          "corak-bentuk-2d",
+          "cuba-3-betul"
+        ]
+      ],
+      "credits": 0.27719999999999995,
+      "pcm": {
+        "duration": 6.12,
+        "peak": 32768,
+        "wavSha256": "6feb393265e0094d3b96db4b2d2275b92712366e089c301082c39cb867502b30"
+      }
+    },
+    "196": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b4ba41b303d3ef55b1d3446908643f3f_speech_2a410934.audio",
+      "text": "Cuba lagi. Ikut garisan di sekeliling satu muka sahaja.",
+      "bindings": [
+        [
+          "selesaikan-bentuk",
+          "cuba-0-cuba"
+        ]
+      ],
+      "credits": 0.22829999999999998,
+      "pcm": {
+        "duration": 5.04,
+        "peak": 32768,
+        "wavSha256": "179d07f7b4a7eac4a3eb6d33f78c42d3ff3215df69c4571876953fb57c1553d0"
+      }
+    },
+    "197": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fe46af04ba4f91a00d67794bac5bdabf_speech_be00aa58.audio",
+      "text": "Surihan satu muka kubus berbentuk segi empat sama. Tekan Cuba seterusnya.",
+      "bindings": [
+        [
+          "selesaikan-bentuk",
+          "cuba-0-betul"
+        ]
+      ],
+      "credits": 0.26130000000000003,
+      "pcm": {
+        "duration": 5.76,
+        "peak": 32768,
+        "wavSha256": "2279cc44f7f3b763ff09417b391b67fdd0d4312eb4d972042355a42fd0c7fa6e"
+      }
+    },
+    "198": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/210fd5c360112406a56db10655b57ce3_speech_af3f9009.audio",
+      "text": "Cuba lagi. Semak kedua-dua ciri. Bandingkan bucu dan muka rata.",
+      "bindings": [
+        [
+          "selesaikan-bentuk",
+          "cuba-1-cuba"
+        ]
+      ],
+      "credits": 0.24119999999999997,
+      "pcm": {
+        "duration": 5.32,
+        "peak": 32768,
+        "wavSha256": "d8ca852d4dc658d2a35b73dd14f50a2e1071739552aaa39f5b69999616123535"
+      }
+    },
+    "199": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/583580710a9b0e517e1fcd455140fa55_speech_e384b897.audio",
+      "text": "Kon ada satu bucu dan satu permukaan rata. Tekan Cuba seterusnya.",
+      "bindings": [
+        [
+          "selesaikan-bentuk",
+          "cuba-1-betul"
+        ]
+      ],
+      "credits": 0.26639999999999997,
+      "pcm": {
+        "duration": 5.88,
+        "peak": 32768,
+        "wavSha256": "f7cad8e19e774b90bd6921442a018ed11cb1fa6f8b36b09dbd1b943fb9289af4"
+      }
+    },
+    "200": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ecce09e49da0d54a397e8276e692c495_speech_8e9255c8.audio",
+      "text": "Cuba lagi. Ulang kumpulan dua. Kemudian, kira dari kiri.",
+      "bindings": [
+        [
+          "selesaikan-bentuk",
+          "cuba-2-cuba"
+        ]
+      ],
+      "credits": 0.2176,
+      "pcm": {
+        "duration": 4.8,
+        "peak": 32768,
+        "wavSha256": "9c6d02215d9aed5a7c6a46c4c06100279953da4a184d6899629377c83550c671"
+      }
+    },
+    "201": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b1b9fd82e4b7b19800e348880eb9c60a_speech_4adc4b3e.audio",
+      "text": "Tempat kelapan ialah segi tiga. Tekan Cuba seterusnya.",
+      "bindings": [
+        [
+          "selesaikan-bentuk",
+          "cuba-2-betul"
+        ]
+      ],
+      "credits": 0.21749999999999997,
+      "pcm": {
+        "duration": 4.8,
+        "peak": 32768,
+        "wavSha256": "60c4b9f1156494f4e42691c93e03d3b2d2b6adeaef8b24fae052671f66eb5d00"
+      }
+    },
+    "202": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5339f84984ed33c72c705a1f09f608e6_speech_2a714896.audio",
+      "text": "Cuba lagi. Cari satu kad empat sisi dan satu kad tiga sisi.",
+      "bindings": [
+        [
+          "selesaikan-bentuk",
+          "cuba-3-cuba"
+        ]
+      ],
+      "credits": 0.2591,
+      "pcm": {
+        "duration": 5.72,
+        "peak": 32768,
+        "wavSha256": "b60eeeffc1b368bc60cc9f0d1de17690c3ff254ace68adc1e4e459f72949912c"
+      }
+    },
+    "203": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4ce59d5ac43b87846ca5e0303c79e0cb_speech_0bbac5db.audio",
+      "text": "Betul. Empat sisi tambah tiga sisi jadi tujuh sisi. Tekan Pergi ke Ingat.",
+      "bindings": [
+        [
+          "selesaikan-bentuk",
+          "cuba-3-betul"
+        ]
+      ],
+      "credits": 0.3585,
+      "pcm": {
+        "duration": 7.92,
+        "peak": 32768,
+        "wavSha256": "71699b02dbaf6f2260f217b9a892cdc208e9d82a01d2e43ec343ed342d0b4084"
+      }
+    },
+    "204": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c0e85cccf0bb8bf98278b5a9ca95af3e_speech_089e878f.audio",
+      "text": "Cuba lagi. Lihat muka dadu yang berbentuk segi empat sama.",
+      "bindings": [
+        [
+          "kenali-bentuk-3d",
+          "soalan-0-cuba"
+        ]
+      ],
+      "credits": 0.21219999999999997,
+      "pcm": {
+        "duration": 4.68,
+        "peak": 32768,
+        "wavSha256": "0f8a69b15768b10905f5b26a51b71588282a83c9b47d59ee8ed10fe22a14288c"
+      }
+    },
+    "205": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/65393d151c0dd0a0bdce9d2e56502ce0_speech_324b69f3.audio",
+      "text": "Betul! Bentuk keseluruhan dadu ialah kubus.",
+      "bindings": [
+        [
+          "kenali-bentuk-3d",
+          "soalan-0-betul"
+        ]
+      ],
+      "credits": 0.183,
+      "pcm": {
+        "duration": 4.04,
+        "peak": 32768,
+        "wavSha256": "0d061a72abb584cae7027dbfaec7fc28e3d8caec06586fda3972da8d4e33b81f"
+      }
+    },
+    "206": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/de2ed1b5da700ae02a96abadeff3cce8_speech_5a915d5d.audio",
+      "text": "Cuba lagi. Lihat kotak yang memanjang.",
+      "bindings": [
+        [
+          "kenali-bentuk-3d",
+          "soalan-1-cuba"
+        ]
+      ],
+      "credits": 0.1667,
+      "pcm": {
+        "duration": 3.68,
+        "peak": 32768,
+        "wavSha256": "70aa85c8b6ab452487b3894b1361e5b1a94dc89c7f2d638c2127967637a539f5"
+      }
+    },
+    "207": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c2113605953b308334ffdb099a060f3d_speech_0dacbf57.audio",
+      "text": "Betul! Kotak ini berbentuk kuboid. Ia memanjang dan mempunyai permukaan rata.",
+      "bindings": [
+        [
+          "kenali-bentuk-3d",
+          "soalan-1-betul"
+        ]
+      ],
+      "credits": 0.2848,
+      "pcm": {
+        "duration": 6.28,
+        "peak": 32767,
+        "wavSha256": "1dff5bcf20a3fe303d194aa2065efb7a608d5dc38ebb2210428020fe39d09e99"
+      }
+    },
+    "208": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9fe066348b4263e79eb38550224104e8_speech_6b849a2a.audio",
+      "text": "Cuba lagi. Perhatikan bentuk tin dan kedua-dua hujungnya.",
+      "bindings": [
+        [
+          "kenali-bentuk-3d",
+          "soalan-2-cuba"
+        ]
+      ],
+      "credits": 0.1888,
+      "pcm": {
+        "duration": 4.16,
+        "peak": 32768,
+        "wavSha256": "e0a0e63baf2c0e044cbd4bb2c605905e41ce44b0f883e625b8ccd5fe793050fd"
+      }
+    },
+    "209": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3a0dc59e06c31413390b6ec8790eebe9_speech_0f071358.audio",
+      "text": "Betul! Silinder mempunyai dua hujung rata berbentuk bulatan.",
+      "bindings": [
+        [
+          "kenali-bentuk-3d",
+          "soalan-2-betul"
+        ]
+      ],
+      "credits": 0.2429,
+      "pcm": {
+        "duration": 5.36,
+        "peak": 32768,
+        "wavSha256": "910aea970ce7c7db6c7a3f71ea6194b985db4f52971b57c84c7da69c3c52cc97"
+      }
+    },
+    "210": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6094f502ec527cb75b5ea68a63ab6d74_speech_d1a59834.audio",
+      "text": "Cuba lagi. Lihat bentuk bola dari semua arah.",
+      "bindings": [
+        [
+          "kenali-bentuk-3d",
+          "soalan-3-cuba"
+        ]
+      ],
+      "credits": 0.1669,
+      "pcm": {
+        "duration": 3.68,
+        "peak": 31458,
+        "wavSha256": "8ffa32af73ada1e18a79bf65b1afb464c84bbb91aa70b424d58a46e82fbe559e"
+      }
+    },
+    "211": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/89b6f3fdb7b67936e481fb3abdcf04f8_speech_34743edd.audio",
+      "text": "Betul! Sfera membulat dari semua arah, seperti bola.",
+      "bindings": [
+        [
+          "kenali-bentuk-3d",
+          "soalan-3-betul"
+        ]
+      ],
+      "credits": 0.21749999999999997,
+      "pcm": {
+        "duration": 4.8,
+        "peak": 32768,
+        "wavSha256": "94a612b2338b49ef3c46c32d010d1002c251dc7f4d56af2eebec69536468c252"
+      }
+    },
+    "212": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f2cf961b44e528e13a1248baaba6dbab_speech_5d122b82.audio",
+      "text": "Cuba lagi. Perhatikan tapak dan muka tepinya.",
+      "bindings": [
+        [
+          "kenali-bentuk-3d",
+          "soalan-4-cuba"
+        ]
+      ],
+      "credits": 0.1651,
+      "pcm": {
+        "duration": 3.64,
+        "peak": 32768,
+        "wavSha256": "1ea84c9f44982dafb735738628855c7503bd4915bc62dd45d9ccc8b7be933944"
+      }
+    },
+    "213": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d13d0a8e797940c298e1aa86cad77604_speech_392636d6.audio",
+      "text": "Betul! Piramid ini mempunyai empat permukaan segi tiga yang bertemu di puncak dan satu tapak segi empat sama.",
+      "bindings": [
+        [
+          "kenali-bentuk-3d",
+          "soalan-4-betul"
+        ]
+      ],
+      "credits": 0.3775,
+      "pcm": {
+        "duration": 8.32,
+        "peak": 32768,
+        "wavSha256": "09b71baa51a317cf6578ede8d994540bc5bddaf791de53478ba8490af49925b5"
+      }
+    },
+    "214": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d5de1550c0c0613711d04220a674597f_speech_339c621f.audio",
+      "text": "Cuba lagi. Lihat hujung yang tirus dan tapak bulat.",
+      "bindings": [
+        [
+          "kenali-bentuk-3d",
+          "soalan-5-cuba"
+        ]
+      ],
+      "credits": 0.1742,
+      "pcm": {
+        "duration": 3.84,
+        "peak": 32768,
+        "wavSha256": "af10572679b60bf240415adfa0620ede2dd4ea35bec1db406627eae78e7f15ad"
+      }
+    },
+    "215": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e4a97ae9a06c03ddffae103238bcb69e_speech_13e314f6.audio",
+      "text": "Betul! Kon menjadi semakin tirus hingga ke satu bucu.",
+      "bindings": [
+        [
+          "kenali-bentuk-3d",
+          "soalan-5-betul"
+        ]
+      ],
+      "credits": 0.20309999999999997,
+      "pcm": {
+        "duration": 4.48,
+        "peak": 32768,
+        "wavSha256": "77754538c70b677ae811ca12c5eb0ea0d54f38bca8c073288cd627d962f3e6f3"
+      }
+    },
+    "216": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0cefbd2e03644083aee5c308da09c79d_speech_65775a8e.audio",
+      "text": "Cuba lagi. Lihat kedua-dua hujung batang.",
+      "bindings": [
+        [
+          "kenali-bentuk-3d",
+          "soalan-6-cuba"
+        ]
+      ],
+      "credits": 0.15589999999999998,
+      "pcm": {
+        "duration": 3.44,
+        "peak": 32768,
+        "wavSha256": "7c99e7dffdcc0f99d36c8fa6d390c5647bf80f85ffeb7c1053a653b2d2fb923d"
+      }
+    },
+    "217": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3b31f352a6e46ac4337726732e5b3792_speech_bb32cf38.audio",
+      "text": "Betul! Batang kapur model ini mempunyai dua hujung rata berbentuk bulatan.",
+      "bindings": [
+        [
+          "kenali-bentuk-3d",
+          "soalan-6-betul"
+        ]
+      ],
+      "credits": 0.28290000000000004,
+      "pcm": {
+        "duration": 6.24,
+        "peak": 32768,
+        "wavSha256": "c5f65c15d52320d21d3cb56768485a2c87016ce83c4d1069e3991d0a10a09760"
+      }
+    },
+    "218": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f6b71d73b74038e748f8dfaac87826f7_speech_87f92c43.audio",
+      "text": "Cuba lagi. Fikir sama ada objek itu mempunyai ruang atau hanya gambar rata.",
+      "bindings": [
+        [
+          "kenali-bentuk-3d",
+          "soalan-7-cuba"
+        ]
+      ],
+      "credits": 0.2811,
+      "pcm": {
+        "duration": 6.2,
+        "peak": 32768,
+        "wavSha256": "996f75a73da3f593dd03ef5ed0ef7f263618e2cd3249aff8a2133c2e0b19c708"
+      }
+    },
+    "219": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a7d3cfe4c91142f8117c46afba890cae_speech_a0bff5b9.audio",
+      "text": "Betul! Manik memenuhi ruang. Ia sfera, bukan bulatan rata.",
+      "bindings": [
+        [
+          "kenali-bentuk-3d",
+          "soalan-7-betul"
+        ]
+      ],
+      "credits": 0.2752,
+      "pcm": {
+        "duration": 6.08,
+        "peak": 32768,
+        "wavSha256": "96ccfea61748ea0c168e7bdcca092f3bc1ca70741c2bd9577f2cbbbb10e68408"
+      }
+    },
+    "220": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/514b6b16201c9f715de75032ed5581c6_speech_81262793.audio",
+      "text": "Cuba lagi. Lihat sama ada bentuk muka berubah apabila dipusing.",
+      "bindings": [
+        [
+          "kenali-bentuk-3d",
+          "soalan-8-cuba"
+        ]
+      ],
+      "credits": 0.1926,
+      "pcm": {
+        "duration": 4.24,
+        "peak": 32768,
+        "wavSha256": "78a394c28a7a910b53a93606602a30f31ded81208bccc5e78213f31cf00878b7"
+      }
+    },
+    "221": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b39b3bf0652704d9a4a97d45c7ac31e4_speech_c6646d05.audio",
+      "text": "Betul! Apabila dadu dipusing, semua muka dadu kekal segi empat sama.",
+      "bindings": [
+        [
+          "kenali-bentuk-3d",
+          "soalan-8-betul"
+        ]
+      ],
+      "credits": 0.26649999999999996,
+      "pcm": {
+        "duration": 5.88,
+        "peak": 32768,
+        "wavSha256": "f252c466a9db204c7e3f8d5f396575327a627274a4c1da1880cbafcb12d5e1b5"
+      }
+    },
+    "222": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9b975dc6e64f4e6d6e03a818986d1b20_speech_b2a29e6e.audio",
+      "text": "Cuba lagi. Cari objek memanjang dengan permukaan rata seperti kotak kasut.",
+      "bindings": [
+        [
+          "kenali-bentuk-3d",
+          "soalan-9-cuba"
+        ]
+      ],
+      "credits": 0.2631,
+      "pcm": {
+        "duration": 5.8,
+        "peak": 32768,
+        "wavSha256": "80277d1010dc7b5dd6ac95bc820776556492eea18d643b4205e9eeb7b3ab5521"
+      }
+    },
+    "223": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/189b4b364768a8f17f75a299ea295bae_speech_1f909ba6.audio",
+      "text": "Betul! Kotak pensel panjang menyerupai kotak kasut: kedua-duanya berbentuk kuboid.",
+      "bindings": [
+        [
+          "kenali-bentuk-3d",
+          "soalan-9-betul"
+        ]
+      ],
+      "credits": 0.27230000000000004,
+      "pcm": {
+        "duration": 6,
+        "peak": 32768,
+        "wavSha256": "3a37edfc0c90ef37a90d1c3944663f6a790a5a255db0ccfedf69d1fb8e04849d"
+      }
+    },
+    "224": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d4977b88de6c16bd17b1749e0ecc4ad3_speech_8418df5b.audio",
+      "text": "Cuba lagi. Lihat sama ada kawasan yang ditunjuk luas atau hanya satu garisan.",
+      "bindings": [
+        [
+          "ciri-bentuk-3d",
+          "soalan-0-cuba"
+        ]
+      ],
+      "credits": 0.3136,
+      "pcm": {
+        "duration": 6.92,
+        "peak": 32768,
+        "wavSha256": "6726d01c9e91e41911507b6b032fa69f195aaebd2109c2115e4f149d7e57e502"
+      }
+    },
+    "225": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e4eaa8947688a34c9e77131cddb28385_speech_19f277a3.audio",
+      "text": "Betul! Sorotan menutupi kawasan leper, bukan garisan atau titik.",
+      "bindings": [
+        [
+          "ciri-bentuk-3d",
+          "soalan-0-betul"
+        ]
+      ],
+      "credits": 0.23399999999999996,
+      "pcm": {
+        "duration": 5.16,
+        "peak": 32768,
+        "wavSha256": "185476edb59b98e01cf358d2d821eea5f01ece6bde8c4e14c917594a5dd14758"
+      }
+    },
+    "226": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4cf5cd43512157d9d2d4d94f33dfc718_speech_553d00d6.audio",
+      "text": "Cuba lagi. Jejak garisan dengan jari.",
+      "bindings": [
+        [
+          "ciri-bentuk-3d",
+          "soalan-1-cuba"
+        ]
+      ],
+      "credits": 0.1522,
+      "pcm": {
+        "duration": 3.36,
+        "peak": 32768,
+        "wavSha256": "135149d2bf4b1b32b1f8e17f580c42979b1624d42fe199b1a6c300dc76dfb2d8"
+      }
+    },
+    "227": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/89dab2640e7a2b9fb5bdf4c631aa6472_speech_3b21d180.audio",
+      "text": "Betul! Sisi ialah garisan tempat dua permukaan rata kubus bertemu.",
+      "bindings": [
+        [
+          "ciri-bentuk-3d",
+          "soalan-1-betul"
+        ]
+      ],
+      "credits": 0.2575,
+      "pcm": {
+        "duration": 5.68,
+        "peak": 32768,
+        "wavSha256": "6fadc49c7874d84df69a62dc17a5608200c71cf7313f9bbf78875298cc99eb71"
+      }
+    },
+    "228": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/cf0f8f1b5d2bb5a9d80a8998d4f2a099_speech_ceb7da3b.audio",
+      "text": "Cuba lagi. Lihat bahagian paling runcing.",
+      "bindings": [
+        [
+          "ciri-bentuk-3d",
+          "soalan-2-cuba"
+        ]
+      ],
+      "credits": 0.1487,
+      "pcm": {
+        "duration": 3.28,
+        "peak": 32768,
+        "wavSha256": "656d7b5e544c3b8c363820ade55515a429c3320b3df116598f955f04f4a131d5"
+      }
+    },
+    "229": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ae76c46d42542246978fe7d5d9448a50_speech_617ee7ac.audio",
+      "text": "Betul! Hujung runcing kon ialah bucunya.",
+      "bindings": [
+        [
+          "ciri-bentuk-3d",
+          "soalan-2-betul"
+        ]
+      ],
+      "credits": 0.1757,
+      "pcm": {
+        "duration": 3.88,
+        "peak": 32768,
+        "wavSha256": "64f0a61e35faa1df8696ae353301b391cdcd5dc04fa40003c0c7e60cd6095802"
+      }
+    },
+    "230": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a50cbddc92068fb66e6dcc15adf5b6cc_speech_e6a4212c.audio",
+      "text": "Cuba lagi. Cari bentuk yang tiada bahagian leper.",
+      "bindings": [
+        [
+          "ciri-bentuk-3d",
+          "soalan-3-cuba"
+        ]
+      ],
+      "credits": 0.19039999999999999,
+      "pcm": {
+        "duration": 4.2,
+        "peak": 32768,
+        "wavSha256": "fff97409b5403c5045f11d7899e65617242a4b2acf0e897f8bb44d2840d090b4"
+      }
+    },
+    "231": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4ab36fda1d99a3975369146ddc241b02_speech_a6cc320a.audio",
+      "text": "Betul! Sfera melengkung di seluruh bahagian luar; tiada bahagian leper.",
+      "bindings": [
+        [
+          "ciri-bentuk-3d",
+          "soalan-3-betul"
+        ]
+      ],
+      "credits": 0.2486,
+      "pcm": {
+        "duration": 5.48,
+        "peak": 32768,
+        "wavSha256": "4f6484b04e4821d33b090929db32c4b6808bc17c72500007d24f65344527c588"
+      }
+    },
+    "232": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1e79037f54e59a670fb68424d2c6e3a6_speech_20dd75b4.audio",
+      "text": "Cuba lagi. Kira bahagian atas dan bawah.",
+      "bindings": [
+        [
+          "ciri-bentuk-3d",
+          "soalan-4-cuba"
+        ]
+      ],
+      "credits": 0.1469,
+      "pcm": {
+        "duration": 3.24,
+        "peak": 32768,
+        "wavSha256": "0fb13f0e06cf217d1e061ceb637cedeaa2ca946543c03a0c4562129ee3dff8a5"
+      }
+    },
+    "233": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/68997e25a67dfe5dd7ed9de8f6746539_speech_d562cf52.audio",
+      "text": "Betul! Dua permukaan rata silinder ialah atas dan bawah.",
+      "bindings": [
+        [
+          "ciri-bentuk-3d",
+          "soalan-4-betul"
+        ]
+      ],
+      "credits": 0.23739999999999997,
+      "pcm": {
+        "duration": 5.24,
+        "peak": 32768,
+        "wavSha256": "1fc109da70c729e9b00690bc6e26734ed3bdb7cd3f4547b652d0e9a8453d6519"
+      }
+    },
+    "234": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f7bd6e9cc88f7a143a37a32336bbc3af_speech_6916d097.audio",
+      "text": "Cuba lagi. Bezakan kawasan leper dengan kawasan yang membulat.",
+      "bindings": [
+        [
+          "ciri-bentuk-3d",
+          "soalan-5-cuba"
+        ]
+      ],
+      "credits": 0.2087,
+      "pcm": {
+        "duration": 4.6,
+        "peak": 32768,
+        "wavSha256": "80da0e1e558462ed54b163ffad8a94204eae3341a88b17c5a814e812a829b3be"
+      }
+    },
+    "235": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4c82e336e50818011bc2d64ca7db9aad_speech_d9005880.audio",
+      "text": "Betul! Permukaan silinder di sekelilingnya membulat.",
+      "bindings": [
+        [
+          "ciri-bentuk-3d",
+          "soalan-5-betul"
+        ]
+      ],
+      "credits": 0.14550000000000002,
+      "pcm": {
+        "duration": 3.2,
+        "peak": 32768,
+        "wavSha256": "25fa137e00a4de2db08299e53b1c2efe82ad8527a22758549bef754c97416d81"
+      }
+    },
+    "236": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e0187b243385db380ec292f70f5653f7_speech_c92696ce.audio",
+      "text": "Cuba lagi. Kira empat di atas dan empat di bawah.",
+      "bindings": [
+        [
+          "ciri-bentuk-3d",
+          "soalan-6-cuba"
+        ]
+      ],
+      "credits": 0.16519999999999999,
+      "pcm": {
+        "duration": 3.64,
+        "peak": 32768,
+        "wavSha256": "b5d5be7c55cfe36c802881b58c83f4ed6da28b170a569c1a794a4397a03a78cf"
+      }
+    },
+    "237": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4ef879845d8f1517b5bc032820bb793f_speech_a62e831e.audio",
+      "text": "Betul! Empat bucu di atas dan empat di bawah menjadikan lapan.",
+      "bindings": [
+        [
+          "ciri-bentuk-3d",
+          "soalan-6-betul"
+        ]
+      ],
+      "credits": 0.23570000000000002,
+      "pcm": {
+        "duration": 5.2,
+        "peak": 32768,
+        "wavSha256": "2cca507633f23a8c2d4bb8d10f2b7f4f31821d7a7b503f7de683cd82b9884338"
+      }
+    },
+    "238": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/bc8724e571d6c92cbdca7bdd5ddc7111_speech_72204439.audio",
+      "text": "Cuba lagi. Kira empat sisi di tapak. Kemudian, kira sisi menuju puncak.",
+      "bindings": [
+        [
+          "ciri-bentuk-3d",
+          "soalan-7-cuba"
+        ]
+      ],
+      "credits": 0.2792,
+      "pcm": {
+        "duration": 6.16,
+        "peak": 32768,
+        "wavSha256": "492425181b3187431479a1c4fb990af4e5bae6bb3fca15250aeaece7b2c56dc4"
+      }
+    },
+    "239": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fdf65dfd1dee888d7db4f0ad05b424aa_speech_b19615b0.audio",
+      "text": "Betul! Empat tambah empat jadi lapan sisi lurus.",
+      "bindings": [
+        [
+          "ciri-bentuk-3d",
+          "soalan-7-betul"
+        ]
+      ],
+      "credits": 0.2065,
+      "pcm": {
+        "duration": 4.56,
+        "peak": 32768,
+        "wavSha256": "357f6431f1ae96731c345f0b6f4945a8ae734a735f37ea9cff455eea947b241b"
+      }
+    },
+    "240": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3f9ea519d7de1cff14fca60c4ddda44d_speech_01677aff.audio",
+      "text": "Cuba lagi. Lihat kawasan yang boleh diletakkan rata di meja.",
+      "bindings": [
+        [
+          "ciri-bentuk-3d",
+          "soalan-8-cuba"
+        ]
+      ],
+      "credits": 0.1889,
+      "pcm": {
+        "duration": 4.16,
+        "peak": 32768,
+        "wavSha256": "9b1881b179b70696a6594bb527e3378d20508b9ca709721d75974b7c45968792"
+      }
+    },
+    "241": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7da76e73d91f1b6e9857dfbdf2595fbc_speech_858e55be.audio",
+      "text": "Betul! Tapak yang boleh menyentuh meja dengan rata ialah tapak bulat kon.",
+      "bindings": [
+        [
+          "ciri-bentuk-3d",
+          "soalan-8-betul"
+        ]
+      ],
+      "credits": 0.2883,
+      "pcm": {
+        "duration": 6.36,
+        "peak": 32768,
+        "wavSha256": "a7d96ed3618395c0ac79a6fd8b57caab04ea6225f05caae71b8a99dddb0af036"
+      }
+    },
+    "242": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d60c97cb7f22894d59fed5db3e45852d_speech_acf613c8.audio",
+      "text": "Cuba lagi. Cari tanda yang hanya menunjukkan satu titik.",
+      "bindings": [
+        [
+          "ciri-bentuk-3d",
+          "soalan-9-cuba"
+        ]
+      ],
+      "credits": 0.214,
+      "pcm": {
+        "duration": 4.72,
+        "peak": 32768,
+        "wavSha256": "2ddb49c81da1cc04709614ccbc42e825247c3d31e9dfe646c3eda39b5bf0aa54"
+      }
+    },
+    "243": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7971b211883cf91240cd5194b79235e4_speech_f35c82fe.audio",
+      "text": "Betul! Satu titik di penjuru menanda satu bucu.",
+      "bindings": [
+        [
+          "ciri-bentuk-3d",
+          "soalan-9-betul"
+        ]
+      ],
+      "credits": 0.20110000000000003,
+      "pcm": {
+        "duration": 4.44,
+        "peak": 32768,
+        "wavSha256": "2bb2a43500bf9703859780ad1316b170c61ef4d42826df69cabdbc8ed1b34224"
+      }
+    },
+    "244": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/55d3a0e7e070fba867556414fb4db194_speech_0b6a6f82.audio",
+      "text": "Cuba lagi. Cari bentuk pertama apabila kumpulan bermula semula.",
+      "bindings": [
+        [
+          "pola-bentuk-3d",
+          "soalan-0-cuba"
+        ]
+      ],
+      "credits": 0.20339999999999997,
+      "pcm": {
+        "duration": 4.48,
+        "peak": 32768,
+        "wavSha256": "66843bcd1182defce5e0f38c29e09c2ffc5ab30faf49f595e226ec85b38d0644"
+      }
+    },
+    "245": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/bc238c19997ed467d92aef8b0edc920e_speech_be8309c9.audio",
+      "text": "Betul! Jawapannya kubus. Cari bentuk pertama apabila kumpulan bermula semula.",
+      "bindings": [
+        [
+          "pola-bentuk-3d",
+          "soalan-0-betul"
+        ]
+      ],
+      "credits": 0.27759999999999996,
+      "pcm": {
+        "duration": 6.12,
+        "peak": 32768,
+        "wavSha256": "d3e746e9a00d46add3030c77bf329a7e3b6228da253f239479ba7c692233dc28"
+      }
+    },
+    "246": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/78737c33917673e199ab5915295695d2_speech_4fc47fde.audio",
+      "text": "Cuba lagi. Lihat bentuk ketiga dalam kumpulan pertama.",
+      "bindings": [
+        [
+          "pola-bentuk-3d",
+          "soalan-1-cuba"
+        ],
+        [
+          "pola-bentuk-2d",
+          "soalan-1-cuba"
+        ]
+      ],
+      "credits": 0.1869,
+      "pcm": {
+        "duration": 4.12,
+        "peak": 32768,
+        "wavSha256": "77d0b10f13ffc6080172793d235e66a20483869f043598ad6a296c83ac94db9c"
+      }
+    },
+    "247": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ffa9b1017bf5b26ea3a209bd9a0b1e8d_speech_667e2521.audio",
+      "text": "Betul! Jawapannya sfera. Lihat bentuk ketiga dalam kumpulan pertama.",
+      "bindings": [
+        [
+          "pola-bentuk-3d",
+          "soalan-1-betul"
+        ]
+      ],
+      "credits": 0.2557,
+      "pcm": {
+        "duration": 5.64,
+        "peak": 32768,
+        "wavSha256": "b3479365be6b828919484376473c4318d2c77b40cc781eae3b9a2cb23436a490"
+      }
+    },
+    "248": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7e58b0cc6a43be25b5b03d7af75900ef_speech_dd3fa778.audio",
+      "text": "Cuba lagi. Padankan dua tempat terakhir dengan dua tempat pertama.",
+      "bindings": [
+        [
+          "pola-bentuk-3d",
+          "soalan-2-cuba"
+        ]
+      ],
+      "credits": 0.21249999999999997,
+      "pcm": {
+        "duration": 4.68,
+        "peak": 32768,
+        "wavSha256": "ebe80ca861d508d98b27d313522acd64b2cf4f879b6bdb598d9af843dea62a7e"
+      }
+    },
+    "249": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d858cc5d17ff63ac7239a83399b5336f_speech_de5afa25.audio",
+      "text": "Betul! Jawapannya kuboid. Padankan dua tempat terakhir dengan dua tempat pertama.",
+      "bindings": [
+        [
+          "pola-bentuk-3d",
+          "soalan-2-betul"
+        ]
+      ],
+      "credits": 0.2777,
+      "pcm": {
+        "duration": 6.12,
+        "peak": 32768,
+        "wavSha256": "fc0448ef3688b28433264023e878eb51c9af3147930bff191ccfc4244e0a8a29"
+      }
+    },
+    "250": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b18914b4d54e589ef158f3c520e47c7d_speech_87be7df1.audio",
+      "text": "Cuba lagi. Lihat bentuk kedua dalam kumpulan pertama.",
+      "bindings": [
+        [
+          "pola-bentuk-3d",
+          "soalan-3-cuba"
+        ]
+      ],
+      "credits": 0.1707,
+      "pcm": {
+        "duration": 3.76,
+        "peak": 32768,
+        "wavSha256": "7edc11c9782e308285c4ba5d54d8958c3533d6c10981e204a65304643f852443"
+      }
+    },
+    "251": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e5174675ba44d6f10ab4756f295450df_speech_a675a246.audio",
+      "text": "Betul! Jawapannya kon. Lihat bentuk kedua dalam kumpulan pertama.",
+      "bindings": [
+        [
+          "pola-bentuk-3d",
+          "soalan-3-betul"
+        ]
+      ],
+      "credits": 0.25379999999999997,
+      "pcm": {
+        "duration": 5.6,
+        "peak": 32768,
+        "wavSha256": "d6c8f3710be7050eeeee2ab961e1ec34fbda77498a533c24cc02d8bdb4daa7f3"
+      }
+    },
+    "252": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b53eebca0d2bf64c4841dbb85426e7e4_speech_90df175e.audio",
+      "text": "Cuba lagi. Semak bentuk pertama dan kedua setiap kumpulan.",
+      "bindings": [
+        [
+          "pola-bentuk-3d",
+          "soalan-4-cuba"
+        ]
+      ],
+      "credits": 0.2248,
+      "pcm": {
+        "duration": 4.96,
+        "peak": 32768,
+        "wavSha256": "b284a819e7f5ccc421bcfa95f152119555e675a732185a7775637d7b7cb1fef3"
+      }
+    },
+    "253": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7e19fb428f0568f8b0b03c2c390cb97a_speech_2b30f7b9.audio",
+      "text": "Betul! Jawapannya kuboid, sfera, kuboid, sfera. Semak bentuk pertama dan kedua setiap kumpulan.",
+      "bindings": [
+        [
+          "pola-bentuk-3d",
+          "soalan-4-betul"
+        ]
+      ],
+      "credits": 0.4077,
+      "pcm": {
+        "duration": 9,
+        "peak": 32768,
+        "wavSha256": "d8f6ba5da90d823c5040faafced97994eb11909c1deff8a0fa9337df963f9847"
       }
     }
   }
