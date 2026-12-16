@@ -1,1 +1,29 @@
-{}
+{
+  "0": {
+    "text": "Wah, pandainya!",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/757a35eee64deb2837b932b09434de31_speech_99b6be07.audio",
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "credits": 0.1282,
+    "duration": 2.84,
+    "wavSha256": "3cbc92de158e851c19436669bf5c25f6d96b15fad4aa5f26bb0547c01a97e648"
+  },
+  "1": {
+    "text": "Wah, bijaknya!",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/00da1f26590f2e14504897caca651baa_speech_da7664a8.audio",
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "credits": 0.10840000000000001,
+    "duration": 2.4,
+    "wavSha256": "e473d650e8d995c5ee072f64d737a607ef4bc84705d750b890f86467bc069016"
+  },
+  "2": {
+    "text": "Betul!",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e47c138e3382e2569b0486f71e809334_speech_ff21552e.audio",
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "credits": 0.055900000000000005,
+    "duration": 1.24,
+    "wavSha256": "ebe8b509d8e3f5f880a569241419d984faf968ad261cd8bcd796744c0369c9b1"
+  }
+}

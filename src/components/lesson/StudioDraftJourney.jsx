@@ -270,8 +270,8 @@ export default function StudioDraftJourney({lesson,onExit,onPreviewComplete,live
  <div className="flex flex-wrap justify-center gap-2">{example>0&&<button type="button" className={WANG_BUTTON} onClick={()=>selectExample(example-1)}>Contoh sebelumnya</button>}
  {(ribbonStage==="align"&&!ribbonAligned)||(massSetup&&!massObject)||(massBalance&&!massDemoState.balanced)?null:example<media.explore.length-1?action("Lihat contoh seterusnya",()=>selectExample(example+1)):action("Pergi ke Cuba",()=>go(2))}</div></>:
  phase===2?<><h3 className={title}>Cuba · {taskIndex+1} / {media.practice.length}</h3>
- <p className="font-bold">{taskDone?task.feedback:stepSpec.say}</p>
  {praise&&<p role="status" data-cuba-praise className="mx-auto w-fit rounded-xl border border-emerald-300 bg-emerald-50 px-3 py-2 font-bold text-emerald-950">{praise.text}</p>}
+ <p className="font-bold">{taskDone?task.feedback:stepSpec.say}</p>
  {media.massPreview&&taskIndex===0&&step>0&&!taskDone&&<p>{BAB6_INTERACTION_SCRIPTS["ukur-jisim"][MASS_REMINDER_CUE]}</p>}
  {media.massPreview&&!taskDone&&((taskIndex===1&&step===2&&!media.choiceTakes?.["cuba-1-2"])||(taskIndex===0&&(step===0||step===task.steps.length-1)&&!media.clips?.[cue]))&&<small className="block text-slate-600">{taskIndex===1?"Audio Leda pilihan A dan B perlu disemak.":"Audio Leda bagi arahan baharu belum lengkap."}</small>}
  {diagram(task.visual,{phase:step,task,done:taskDone,onPick:taskDone?undefined:doTask,options:taskDone?[]:stepSpec.options,measureCounts})}
