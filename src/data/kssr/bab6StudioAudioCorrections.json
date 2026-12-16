@@ -309,53 +309,74 @@
         "speechInput": "Bətik."
       },
       "teroka-buah-diletak": {
-        "text": "Betik di piring kiri. Mangga di piring kanan. Lihat piring mana yang turun.",
-        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d6799e26632872a791ba4d66de3a8d7d_speech_170da26a.audio",
-        "wavSha256": "28be04c26857a8de4b571e5f028d33d80264d64bd1600522064c95a69ddd295f",
-        "duration": 5.8,
-        "credits": 0.2631,
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/34f224c5a279000bbe1f6ff4c650ffc5_speech_cf399d43.audio",
+        "text": "Kedua-dua buah sudah di atas penimbang. Perhatikan kedudukan kedua-dua piring.",
         "voice": "Leda",
-        "model": "gemini_3_8_flash_tts"
+        "model": "gemini_3_8_flash_tts",
+        "wavSha256": "c51848ed86bb58873bbdececb331e34b48115c1aa620c89355535b21347a3aa9",
+        "duration": 5.32,
+        "credits": 0.24159999999999998,
+        "source": "exact-coherent-fruit-story-2026-12-16"
       },
       "teroka-0": {
-        "text": "Alamak, dua kotak ini sama saiz! Kotak merah ada mangga. Kotak hijau kosong. Kotak berisi mangga lebih berat. Jadi, saiz sama tak semestinya sama berat. Jom timbang betik dan mangga untuk misi kita. Tekan Lihat contoh seterusnya.",
-        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2d72b24bb87a24ccdb15052a33bf0e19_speech_25a86e4e.audio",
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a4106d652974fbbc5e5c2faffc036076_speech_21d4797e.audio",
+        "text": "Di meja pondok ada betik dan mangga. Buah mana lebih ringan untuk bakul kecil? Saiz sahaja tak cukup untuk kita tahu. Jom guna penimbang. Tekan Lihat contoh seterusnya.",
         "voice": "Leda",
         "model": "gemini_3_8_flash_tts",
-        "credits": 0.7932,
-        "duration": 17.48,
-        "wavSha256": "68f35568f85060a11380b20251c694264ae18a7b84ba2504b069b20fdea9d7a8",
-        "source": "cerita-buah-tahun1-2026-12-16"
+        "wavSha256": "9084b8ce81bde8bed28372c7a0af850a014deef975aaa71f2262884042f53bc1",
+        "duration": 11.8,
+        "credits": 0.5357999999999999,
+        "source": "exact-coherent-fruit-story-2026-12-16"
       },
       "teroka-3": {
-        "text": "Aina isi kotak hijau tadi dengan buah. Sekarang kedua-dua kotak ada di atas penimbang. Lihat, kedua-dua piring sama tinggi! Ini bermaksud dua kotak itu sama berat. Tekan Pergi ke Cuba.",
-        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b3912902c5fc59d3c05ad48681e77f04_speech_e58d3ed9.audio",
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a4606fc54778c2add5d1dd6112b38b00_speech_e4fe1acf.audio",
+        "text": "Di pondok juga ada dua kotak, merah dan hijau. Suku letak satu kotak pada setiap piring. Cuba perhatikan kedudukan kedua-dua piring. Tekan Semak kedudukan piring.",
         "voice": "Leda",
         "model": "gemini_3_8_flash_tts",
-        "credits": 0.6137,
-        "duration": 13.52,
-        "wavSha256": "ad5a44a909d78ffd1feb6348c64546e32c6265ecd74540e57c5abdacb5d553f3",
-        "source": "cerita-buah-tahun1-2026-12-16"
+        "wavSha256": "56ad5d32a229e044709dc16475a12a96800150363604261661de3d28506d3bb9",
+        "duration": 12.12,
+        "credits": 0.5499999999999999,
+        "source": "exact-coherent-fruit-story-2026-12-16"
       },
       "ingat-3-teka": {
-        "text": "Dua kotak sama saiz. Adakah beratnya mesti sama? Sentuh kad untuk semak.",
-        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/cac922c99de93e05607ee7630c0f4dc5_speech_8f919a2c.audio",
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a77bf7faccd6d8d1f7293116ceb0bef3_speech_e4f42a27.audio",
+        "text": "Bolehkah kita tahu buah yang lebih berat hanya dengan melihat saiz? Sentuh kad untuk semak.",
         "voice": "Leda",
         "model": "gemini_3_8_flash_tts",
-        "credits": 0.2666,
-        "duration": 5.88,
-        "wavSha256": "ca1bc221fb27d0f1cca10570797a5e9614412edc35d01c2e5868a96597c72f36",
-        "source": "cerita-buah-tahun1-2026-12-16"
+        "wavSha256": "a13d7375a35682f1989d83f19d93f2d74a27a5a67df78b0231ca339e1e711345",
+        "duration": 6.28,
+        "credits": 0.2852,
+        "source": "exact-coherent-fruit-story-2026-12-16"
       },
       "ingat-3-jawapan": {
-        "text": "Tidak semestinya. Kotak berisi mangga lebih berat daripada kotak kosong. Tekan Pergi ke Pengukuhan.",
-        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b29c726a312a514f9843dab802f695e9_speech_15f0eba7.audio",
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5b9a420c0598a4b1d4f55adf191a0f51_speech_c9201d86.audio",
+        "text": "Tidak. Gunakan penimbang. Bandingkan kedudukan kedua-dua piring. Tekan Pergi ke Pengukuhan.",
         "voice": "Leda",
         "model": "gemini_3_8_flash_tts",
-        "credits": 0.3142,
-        "duration": 6.92,
-        "wavSha256": "3ffa0d94089046d0e8346966fe39c6e29bb357071d9cc781ef8f993e867e03f6",
-        "source": "cerita-buah-tahun1-2026-12-16"
+        "wavSha256": "206b78db71f9ed804dbc26a8985d94aaccfd3901e3e68648db290a54924b7150",
+        "duration": 7.28,
+        "credits": 0.3302,
+        "source": "exact-coherent-fruit-story-2026-12-16"
+      },
+      "teroka-2": {
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/26dc1852fa2418bde74b695d3780a4a1_speech_18fadef3.audio",
+        "text": "Dalam rajah ini, satu piring turun dan satu lagi naik. Objek pada piring yang turun lebih berat. Objek pada piring yang naik lebih ringan. Nanti kamu cuba sendiri dengan betik dan mangga. Tekan Lihat contoh seterusnya.",
+        "voice": "Leda",
+        "model": "gemini_3_8_flash_tts",
+        "wavSha256": "1e707588f0a252c52916010fb23d5494152c15d58e76f8b18263ccc66f9c7ff2",
+        "duration": 15.96,
+        "credits": 0.7244999999999999,
+        "source": "exact-coherent-fruit-story-2026-12-16"
+      },
+      "teroka-kotak-pemerhatian": {
+        "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f51884e1cd161dfa3800b72993ec6c8c_speech_9183f99f.audio",
+        "text": "Lihat, kedua-dua piring sama tinggi. Jika piring sama tinggi, kedua-dua objek sama berat. Sekarang giliran kamu. Tekan Pergi ke Cuba.",
+        "voice": "Leda",
+        "model": "gemini_3_8_flash_tts",
+        "wavSha256": "a7cc648718247ff43d2457f706e5dc6c162d0715cb02a8064ae2268a5f4a757f",
+        "duration": 10.24,
+        "credits": 0.4646,
+        "source": "exact-coherent-fruit-story-2026-12-16"
       }
     },
     "takes": {}
