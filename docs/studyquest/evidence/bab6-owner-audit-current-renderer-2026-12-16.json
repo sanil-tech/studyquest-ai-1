@@ -90,7 +90,6 @@
     "src/data/kssr/bab6StoryPreflight.mjs": "0fee08e37a9b0914d3db20ec0b73cde20b2f3aeb48ff19999555aa78c20065b9",
     "src/data/kssr/draftStudioAdapter.mjs": "be458e1f73e1135b4bcae7a9408e7c06a68a48f2b594cabbcfde7b01944b621b"
   },
-  "runnerSha256": "a121613eb226ff6bde7d456077601e7893cbcaac62fe155498eb1f53a2cae921",
   "fixtureSourceSha256": "17ec96632d79364e38e2bfb8083ad1840aa8c763eae73831bff1102f635acb00",
   "representativeAudioRunnerSha256": "a60c26f2a8b32662f5b222845acd77498da13b244c544f1f250fc17de21cb5e5",
   "questionCheck": "7 misi × 5 Pengukuhan + 5 Bonus. Tiada pilihan serupa dalam semakan inventori Unicode; jawapan dan aset pengarang tidak diubah.",
@@ -677,7 +676,9 @@
     }
   },
   "limits": [
-    "Tiada kelulusan Product Owner atau tuntutan ujian murid sebenar. Klinik sebutan audio semua 731 slot masih perlu. Laluan 17 direndahkan/normal tetapi senyap demi ujian interaksi; audio wakil diuji berasingan dengan WAV lama. Kesaksian baharu ini bebas daripada sijil formel pelepasan dan tidak menandakan Lulus.",
+    "Tiada kelulusan Product Owner atau tuntutan ujian murid sebenar. Sebutan bagi 731 slot belum diperiksa melalui pendengaran menyeluruh. 17 laluan penuh diuji tanpa bunyi; tiga ujian main balik dengan WAV sedia ada dibuat berasingan. Bukti ini bukan kelulusan rasmi untuk terbit.",
     "Tiada aset 3D, kandungan penilaian, klip atau belanja yang diubah dalam pusingan ini. Satu ujian lama sahaja dikemas kini mengikut penjaga retry khusus jag kosong dan cueUrl."
-  ]
+  ],
+  "fallbackRunnerSha256": "a121613eb226ff6bde7d456077601e7893cbcaac62fe155498eb1f53a2cae921",
+  "allSevenRunnerSha256": "ea46015cb98721deedaf64d1e3c3e90c86ee1c996d40b92efd0a88acdf124c99"
 }

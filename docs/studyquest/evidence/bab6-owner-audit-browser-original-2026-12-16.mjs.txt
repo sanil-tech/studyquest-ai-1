@@ -1,0 +1,124 @@
+import {chromium} from 'playwright-core';import sp from '@sparticuz/chromium';import fs from 'node:fs';import assert from 'node:assert/strict';import crypto from 'node:crypto';
+const root='/tmp/sq-bab6-owner-audit/browser',drafts=JSON.parse(fs.readFileSync('/app/src/data/kssr/draf-studio-bab6.json'));
+const sha=f=>crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
+const b=await chromium.launch({args:[...sp.args,'--autoplay-policy=no-user-gesture-required'],executablePath:await sp.executablePath()});
+const report=[];const failures=[];
+const knownAnswer=/mangga lebih ringan|betik lebih berat|piring betik turun|piring mangga naik/iu;
+try{
+ for(const v of drafts) for(const [width,reducedMotion] of [[320,'reduce'],[390,'no-preference']]){
+  const id=v.id,p=await b.newPage({viewport:{width,height:900},reducedMotion});let phase='opening';
+  p.setDefaultTimeout(4000);const errors=[];p.on('pageerror',e=>errors.push(e.message));
+  try{
+  await p.route('**/*',async r=>{
+   const u=new URL(r.request().url());
+   if(u.hostname==='127.0.0.1'&&fs.existsSync(root+'/site'+u.pathname))return r.fulfill({path:root+'/site'+u.pathname});
+   const asset='/app/public'+u.pathname;if(u.hostname==='127.0.0.1'&&fs.existsSync(asset))return r.fulfill({path:asset});
+   // Normal-motion pass attempts the exact public Studio art, without editing/uploading.
+   if(reducedMotion==='no-preference'&&u.protocol==='https:'&&u.hostname==='media.base44.com'&&u.pathname.startsWith('/images/public/6a3f271e41dc4ee0d0d5abdf/')){
+    try{const response=await r.fetch({timeout:3500});if(response.ok())return r.fulfill({response});}catch{}
+   }
+   return r.abort();
+  });
+  const text=s=>p.getByText(s,{exact:typeof s==='string'}).first().waitFor({state:'attached'});
+  const button=n=>p.getByRole('button',{name:n,exact:true}).last(), tap=n=>button(n).click();
+  const actionGroup=()=>p.getByRole('group',{name:'Pilihan tindakan',exact:true});
+  const ansGroup=()=>p.getByRole('group',{name:'Pilihan jawapan',exact:true});
+  const clickIn=(g,n)=>g.getByRole('button',{name:n,exact:true}).first().click();
+  const bodyText=()=>p.locator('article').first().textContent();
+  const story=async(which)=>{
+   const area=p.locator('[data-sukatan-story-phase="'+which+'"]');
+   await area.waitFor({state:'attached'});
+   return area.evaluate(n=>({fallback:!!n.querySelector('[data-sukatan-story-layout]'),asset:n.querySelector(':scope > img')?.getAttribute('src')||null,loaded:!!n.querySelector(':scope > img')?.naturalWidth,caption:n.querySelector('figcaption')?.textContent.trim()}));
+  };
+  await p.goto('http://127.0.0.1:8876/index.html?misi='+id);
+  await text('Misi: '+v.opening.title);await tap('Suara Suku: Hidup');
+  await p.waitForFunction(()=>{const r=document.querySelector('[data-sukatan-story-phase="mula"]');return r&&!!(r.querySelector('[data-sukatan-story-layout]')||r.querySelector(':scope > img')?.naturalWidth);});
+  const opening=await story('mula');
+  await tap('Mulakan Pengembaraan');phase='Teroka';
+  for(let k=0;k<4;k++){
+   await text('Teroka · '+(k+1)+' / 4');
+   if(id==='kenali-panjang'&&k===0){await tap('Rapatkan reben');await text('Kedua-dua hujung kiri kini pada garisan mula yang sama.');}
+   if(id==='kenali-panjang'&&k===1){
+    await tap('Tunjuk garisan mula');assert.equal(await p.locator('[data-ribbon-pointer="start"]').count(),1);
+    await tap('Tunjuk kedua-dua hujung kanan');assert.equal(await p.locator('[data-ribbon-pointer]').count(),2);
+    await tap('Tunjuk reben yang lebih panjang');assert.equal(await p.locator('[data-ribbon-pointer="Reben biru"]').count(),1);
+    await tap('Ulang langkah tunjuk');assert.equal(await p.locator('[data-ribbon-pointer]').count(),0);
+   }
+   if(id==='kenali-jisim'){
+    if(k===1){await tap('Letak kedua-dua buah');assert.equal(await p.locator('[data-piring] [data-jisim-prop]').count(),2);}
+    if(k===2){assert.equal(await p.locator('[data-piring="kiri"] [data-jisim-prop="papaya"]').count(),1);assert.equal(await p.locator('[data-piring="kanan"] [data-jisim-prop="mango"]').count(),1);}
+    if(k===3){assert.equal(await button('Pergi ke Cuba').count(),0);await tap('Semak kedudukan piring');}
+    assert.doesNotMatch(await bodyText(),knownAnswer);
+   }
+   if(id==='ukur-jisim'&&k===0)await tap('Letak kantung merah');
+   if(id==='ukur-jisim'&&k===1)for(let n=0;n<5;n++)await tap('Tambah satu kiub');
+   if(id==='ukur-jisim'&&k===2){
+    for(const o of ['Tunjuk rekod kantung merah','Tunjuk rekod kantung hijau','Banding kiub yang sama jisim','Tunjuk kantung yang lebih ringan'])await tap(o);
+    assert.equal(await p.locator('[data-mass-teacher-sentence]').count(),4);
+    await tap('Ulang langkah timbang');assert.equal(await p.locator('[data-mass-teacher-sentence]').count(),0);
+   }
+   await tap(k===3?'Pergi ke Cuba':'Lihat contoh seterusnya');
+  }
+  let wrongCuba=false;const removed=[];
+  phase='Cuba';
+  for(const [i,t] of v.cuba.entries()){
+   for(const [j,st] of t.steps.entries()){
+    phase='Cuba '+i+'-'+j;
+    const group=actionGroup();
+    const names=await group.getByRole('button').allTextContents();
+    const trimmed=names.map(s=>s.trim());
+    assert.equal(new Set(trimmed.map(s=>s.normalize('NFKC').toLowerCase())).size,trimmed.length);
+    const expectedRemoved=id==='kenali-panjang'&&i===0&&j===1?'Hujung kiri reben biru':
+      id==='kenali-jisim'&&j===1?(i===0?'Betik':'Kotak merah'):null;
+    if(expectedRemoved){
+     assert.equal(await group.getByRole('button',{name:expectedRemoved,exact:true}).count(),0);
+     assert.equal(await p.getByRole('button',{name:'Pada rajah: '+expectedRemoved,exact:true}).count(),0);
+     removed.push(expectedRemoved);
+    }
+    if(!wrongCuba&&!expectedRemoved&&st.options.length>1&&t.interaction!=='measure-build-compare'){
+     const before=st.options.find(x=>x!==st.target);
+     await clickIn(group,before);await text(/^Cuba lagi\./);assert.equal(await p.locator('[data-cuba-praise]').count(),0);wrongCuba=true;
+    }
+    if(t.interaction==='measure-build-compare'&&j<t.visual.rows.length){
+     await clickIn(group,'Sudah penuh');await text(/^Cuba lagi\./);assert.equal(await p.locator('[data-cuba-praise]').count(),0);
+     for(let n=0;n<t.visual.rows[j].amount;n++)await clickIn(group,'Tambah satu klip');
+    }
+    if(id==='kenali-jisim'&&i===0&&j===2){
+     await clickIn(group,'Betik');await text(/^Cuba lagi\./);assert.doesNotMatch(await bodyText(),knownAnswer);
+    }
+    await clickIn(group,st.target);
+   }
+   await text(t.feedback);await p.locator('[data-cuba-praise]').waitFor({state:'attached'});
+   await tap(i===v.cuba.length-1?'Pergi ke Ingat':'Cuba seterusnya');
+  }
+  phase='Ingat';
+  for(const [i,f] of v.ingat.entries()){
+   const label=id==='ukur-panjang'?'Sentuh gambar untuk semak':'Sentuh kad untuk semak';
+   const exact=id==='kenali-jisim'&&i===3?['Bolehkah kita tahu buah yang lebih berat hanya dengan melihat saiz?','Tidak. Gunakan penimbang. Bandingkan kedudukan kedua-dua piring.']:[f.front,f.back];
+   await text(exact[0]);await tap(label);await text(exact[1]);
+   await tap(i===v.ingat.length-1?'Pergi ke Pengukuhan':'Kad seterusnya');
+  }
+  phase='Pengukuhan';
+  for(const [i,q] of v.core.entries()){
+   if(i===0){await clickIn(ansGroup(),q.choices.find(x=>x!==q.answer));await text(/^Cuba lagi\./);}
+   await clickIn(ansGroup(),q.answer);await tap(i===4?'Selesai':'Soalan seterusnya');
+  }
+  phase='Misi Berjaya';
+  await p.waitForFunction(()=>{const r=document.querySelector('[data-sukatan-story-phase="akhir"]');return r&&!!(r.querySelector('[data-sukatan-story-layout]')||r.querySelector(':scope > img')?.naturalWidth);});
+  const ending=await story('akhir');assert.notEqual(opening.caption,ending.caption);
+  if(id==='selesaikan-sukatan')for(const val of ['Tali A: 5 klip','Beg D: 3 kiub','Jag B: 4 cawan'])await text(val);
+  phase='Bonus';await tap('Cuba Bonus');await tap('Mula Bonus');
+  for(const [i,q] of v.bonus.entries()){
+   await clickIn(ansGroup(),q.answer);await tap(i===4?'Selesai Bonus':'Soalan seterusnya');
+  }
+  await text('Syabas! Bonus selesai.');
+  const measure=await p.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,reduce:matchMedia('(prefers-reduced-motion: reduce)').matches}));
+  assert.equal(measure.width,width);assert.ok(measure.scroll<=width,JSON.stringify(measure));assert.equal(measure.reduce,reducedMotion==='reduce');
+  assert.deepEqual(errors,[]);
+  const row={id,width,reducedMotion,full5plus5:true,wrongCuba,wrongCore:true,choiceRemoved:removed,correctPraise:true,opening,ending,measure};
+  report.push(row);
+  }catch(e){failures.push({id,width,phase,error:e.message.slice(0,500),screen:(await p.locator('body').innerText().catch(()=>'' )).slice(-650)});}finally{await p.close();}
+ }
+ console.log(JSON.stringify({scope:'Isolated Chromium draft with fixture; no real pupil or publish. Full journey muted for deterministic interactions; audio coverage tested separately.',bundleSha256:sha(root+'/site/fixture.js'),report,failures}));
+ if(failures.length)process.exitCode=1;
+}finally{await b.close();}
