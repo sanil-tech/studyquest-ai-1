@@ -5,7 +5,7 @@ import {bentukTaskReducer,emptyBentukTask} from "@/data/kssr/bentukTask.mjs";
 import DataTakeNarrator from "./DataTakeNarrator";
 import BentukDiagram from "./BentukDiagram";
 
-export default function BentukGuidedPractice({task,taskIndex,onFinish,onAttempt,clips,groupedTakes,done}){
+export default function BentukGuidedPractice({task,taskIndex,onFinish,onEvidence,clips,groupedTakes,done}){
  const [state,set]=useState(emptyBentukTask);
  const ref=useRef(state);
  const [replay,bump]=useState(0);
@@ -20,7 +20,7 @@ export default function BentukGuidedPractice({task,taskIndex,onFinish,onAttempt,
   if(before.done||before.picked.includes(z.choice))return;
   const next=z.choice?bentukTaskReducer(task,before,{type:"pick",value:z.choice}):{...before,wrong:true};
   if(next===before)return;
-  ref.current=next;set(next);onAttempt(!next.wrong,next.done);
+  ref.current=next;set(next);onEvidence({activity:"practice",type:"tap",valid:!next.wrong,complete:next.done});
   if(next.done)onFinish(); else if(next.wrong)bump(x=>x+1);
  }
  const complete=state.done||done;
@@ -30,7 +30,7 @@ export default function BentukGuidedPractice({task,taskIndex,onFinish,onAttempt,
     clip?<><WangNarration key={clip+":"+replay} slot={key+"-pilot"} clipUrl={clip} playbackRate={.88}/>
       {voice&&<button type="button" className={WANG_BUTTON} onClick={()=>bump(x=>x+1)}>Dengar {hint?"petunjuk":"arahan"} semula</button>}</>:null)}
   <BentukDiagram spec={task.visual} touch={{picked:done&&!state.done?task.tapOrder:state.picked,onPick:choose,done:complete}}/>
-  {!complete&&(state.picked.length>0||hint)&&<button type="button" className={WANG_BUTTON} onClick={()=>{const fresh=emptyBentukTask();ref.current=fresh;set(fresh);bump(v=>v+1);}}>Ulang kad ini</button>}
+  {!complete&&(state.picked.length>0||hint)&&<button type="button" className={WANG_BUTTON} onClick={()=>{const fresh=emptyBentukTask();ref.current=fresh;set(fresh);onEvidence({activity:"practice",type:"reset",reason:"restart-card"});bump(v=>v+1);}}>Ulang kad ini</button>}
   {complete&&<p>Dua sisi bertemu pada setiap bucu.</p>}
  </div>;
 }
