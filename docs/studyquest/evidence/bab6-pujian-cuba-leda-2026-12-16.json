@@ -1,0 +1,18 @@
+{
+  "scope": "Chromium actual Studio draf component",
+  "width": 390,
+  "bundleSha256": "2300e224966629bba8162284af41662415e8f275e216023c86a6e1fc4443e3a4",
+  "praise": {
+    "notAfterWrong": true,
+    "voiceBeforeExistingFeedback": true,
+    "variedAcrossTasks": true,
+    "mutedText": true,
+    "clearsAfterNext": true
+  },
+  "notes": "One short praise after the final correct step of a guided task. Existing reasoning follows the praise, no overlay for incorrect steps, no obstruction for muted audio. Only Bab 6 draft renderer. Automatic tests cover all seven subtopics; Chromium sampled Kenali Jisim.",
+  "technicalTests": 32,
+  "viteBuild": "passed",
+  "voice": "Leda 3.8",
+  "prepaidCredits": 0.2925,
+  "production": false
+}
