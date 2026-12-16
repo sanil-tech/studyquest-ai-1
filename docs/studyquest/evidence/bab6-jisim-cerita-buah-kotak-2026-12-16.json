@@ -1,0 +1,32 @@
+{
+  "scope": "Chromium actual Studio draf component",
+  "width": 390,
+  "guidedPlacement": {
+    "fruitNoDuplicate": true,
+    "boxNoDuplicate": true,
+    "replayNoRed": true,
+    "placedVisible": true,
+    "finalUnchanged": true
+  },
+  "flow": [
+    "Misi buah",
+    "Dua kotak dengan satu berisi mangga",
+    "Letak betik dan mangga",
+    "Piring naik/turun",
+    "Dua kotak sama berat",
+    "Cuba timbang buah"
+  ],
+  "exactNewAssetsStarted": [
+    "teroka-0",
+    "teroka-3"
+  ],
+  "closureAndQuiz": "verified unchanged in source; not replayed here",
+  "bundleSha256": "fd56079079f7fbc828fa247812ac5427ea52a58c58d56b47c92ce7ee8e3a536c",
+  "lesson": "Kenali Jisim Objek",
+  "tests": 35,
+  "draftOnly": true,
+  "generated": 4,
+  "prepaidCredits": 1.9877,
+  "voices": "Leda 3.8, four current exact authored script matches (two Teroka starts directly played in Chromium, two Ingat files checked for PCM plus text binding). No pronunciation acceptance inferred.",
+  "teachingDecision": "Keep the fruit mission; same-size red mango box and empty green box introduce unseen weight. Balance the same named boxes before Cuba. Prevent repeating the already placed item (betik or red box) in second placement, preserve placed item visually and both final comparisons."
+}
