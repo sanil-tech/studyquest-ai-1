@@ -4,7 +4,8 @@ import {WangVoice,WangNarration} from "@/components/wang/WangNarration";
 import {WANG_BUTTON,WANG_PRIMARY} from "@/components/wang/wangButtons.mjs";
 import SpokenChoiceButtons from "./SpokenChoiceButtons";
 import useKenaliWaktuCue from "./useKenaliWaktuCue";
-import {spokenChoicePlan} from "@/lib/spokenChoicePlan.mjs";
+import {spokenChoicePlan,spokenOptionsOnlyPlan} from "@/lib/spokenChoicePlan.mjs";
+import {calendarPracticeDay} from "@/lib/bab5OwnerPreview.mjs";
 import {calendarTrailVoice} from "@/lib/calendarTrailVoice.mjs";
 import {JamClock} from "./KenaliJamPanels";
 import {CALENDAR,DAYS,MONTHS,TIME_PROBLEMS,moveCalendarCursor} from "@/data/kssr/bab5KalendarDraf.mjs";
@@ -145,7 +146,7 @@ function CalendarExploreLegacy({media,onNext}){
  function next(){if(!last)setBeat(beat+1);else if(all)onNext();else {setIndex(index+1);setBeat(0);}}
  function back(){if(beat>0)setBeat(beat-1);else if(index>0){setBeat(media.explore[index-1].beats.length-1);setIndex(index-1);}}
  return <><h3 className={title}>{demo.title}</h3><ExploreBeat key={slot} item={item} slot={slot} clips={media.clips} trail={media.kind===CALENDAR&&item.visual.kind==="strip"?(index===2?"bulan":"hari"):undefined}>
- {cue=><><p className="text-sm font-bold">Contoh {index+1} daripada {media.explore.length}</p>
+ {cue=><>{media.previewPendingNarration?.includes(slot)&&<p className="text-sm text-emerald-900">Audio arahan belum tersedia dalam draf.</p>}<p className="text-sm font-bold">Contoh {index+1} daripada {media.explore.length}</p>
  <div className="flex flex-wrap justify-center gap-2">{(index>0||beat>0)&&<button className={WANG_BUTTON} onClick={back}>Sebelumnya</button>}
  <button className={WANG_PRIMARY} data-suku-next={cue} onClick={next}>{label}</button></div></>}
  </ExploreBeat></>;
@@ -175,7 +176,7 @@ function useCalendarVoice(clips,slot,attempt=0,afterStatus){
 export function CalendarPractice({media,tasks,onNext}){
  const [i,setI]=useState(0);
  const Item=tasks[i].steps?MovingPracticeItem:PracticeItem;
- return <Item key={i} index={i} task={tasks[i]} last={i===tasks.length-1} clips={media.clips} presentation={media.calendarPresentation} scripts={media.scripts} next={()=>i===tasks.length-1?onNext():setI(i+1)}/>;
+ return <Item key={i} index={i} task={tasks[i]} last={i===tasks.length-1} clips={media.clips} presentation={media.calendarPresentation} scripts={media.scripts} pendingNarration={media.previewPendingNarration} next={()=>i===tasks.length-1?onNext():setI(i+1)}/>;
 }
 function MovingPracticeItem({index,task,clips,last,next}){
  const [cursor,setCursor]=useState(0),[wrong,setWrong]=useState(false),[attempt,setAttempt]=useState(0);
@@ -192,20 +193,22 @@ function MovingPracticeItem({index,task,clips,last,next}){
  return <><h3 className={title}>Cuba {index+1}</h3>{audio}<p className="font-bold">{task.prompt}</p>
   <div className="grid grid-cols-3 gap-2" role="group" aria-label="Gerakkan penanda dari hari ini ke lusa">
    {task.visual.items.map((day,i)=><button key={day} className={WANG_BUTTON+" min-h-16 flex-col "+(i===cursor?focusStyle:"")} aria-pressed={i===cursor} disabled={complete} onClick={()=>touch(i)}>
-    <span>{task.visual.labels[i]}</span><span>{day}</span>
+    <span>{task.visual.labels[i]}</span>{calendarPracticeDay(task,i,cursor)??<span aria-hidden="true">?</span>}
    </button>)}
   </div><p role="status">{complete?task.feedback:wrong?"Cuba lagi. Gerak satu petak sahaja dahulu.":task.steps[cursor]}</p>
   {complete&&<button className={WANG_PRIMARY} data-suku-next={cue} onClick={next}>{last?"Pergi ke Ingat":"Cuba seterusnya"}</button>}
  </>;
 }
-function PracticeItem({index,task,clips,presentation,scripts,last,next}){
+function PracticeItem({index,task,clips,presentation,scripts,pendingNarration,last,next}){
  const [choice,setChoice]=useState(null),[attempt,setAttempt]=useState(0);
  const right=choice===task.correct,retry=choice!==null&&!right,stem="cuba-"+index;
- const plan=spokenChoicePlan(clips,stem,task.options);
+ const pendingStem=pendingNarration?.includes(stem+"-stem");
+ const plan=pendingStem?spokenOptionsOnlyPlan(clips,stem,task.options):spokenChoicePlan(clips,stem,task.options);
  const {audio,cue}=useCalendarVoice(clips,right?"cuba-betul-"+index:retry?"cuba-cuba-"+index:plan?null:stem+"-stem",attempt);
  const choose=i=>{setChoice(i);setAttempt(a=>a+1);};
  return <><h3 className={title}>Cuba {index+1}</h3>{audio}<p className="font-bold">{task.prompt}</p><CalendarVisual model={task.visual}/>
- {plan?<SpokenChoiceButtons plan={plan} choices={task.options} label="Pilihan jawapan" selected={choice} locked={right} active={choice===null} onChoose={choose} onRestart={()=>setChoice(null)} rate={.88} continuousTake={calendarContinuousTake(presentation,scripts,stem)}/>:
+ {pendingStem&&<p className="text-sm text-emerald-900">Audio soalan belum tersedia dalam draf.</p>}
+ {plan?<SpokenChoiceButtons plan={plan} choices={task.options} label="Pilihan jawapan" replayLabel={pendingStem?"Dengar pilihan semula":undefined} selected={choice} locked={right} active={choice===null} onChoose={choose} onRestart={()=>setChoice(null)} rate={.88} continuousTake={pendingStem?undefined:calendarContinuousTake(presentation,scripts,stem)}/>:
  <div className="grid gap-2" role="group" aria-label="Pilihan jawapan">{task.options.map((v,i)=><button key={v} aria-pressed={choice===i} className={WANG_BUTTON} disabled={right} onClick={()=>choose(i)}>{v}</button>)}</div>}
  <p role="status">{right?"Bagus! "+task.feedback:retry?"Cuba lagi. "+task.hint:"Sentuh satu jawapan."}</p>
  {right&&<button className={WANG_PRIMARY} data-suku-next={cue} onClick={next}>{last?"Pergi ke Ingat":"Cuba seterusnya"}</button>}</>;
