@@ -4,7 +4,7 @@ import ownerLeda from "../data/kssr/bab5OwnerPreviewLeda.json" with {type:"json"
 const solveChanges = [
  ["teroka-0-0", "Aina mengisi bekas air. Apakah waktu pada jam?", "Aina menyiram bunga. Apakah waktu pada jam?"],
  ["cuba-1-stem", "Pukul berapa Adam memilih buku cerita?", "Bilakah Adam membaca buku?"],
- ["soalan-0-stem", "Pukul berapa Aina menyiram pokok di sekolah?", "Bilakah Aina menyiram bunga?"],
+ ["soalan-0-stem", "Pukul berapa Aina siram pokok di sekolah?", "Bilakah Aina menyiram bunga?"],
 ];
 export function applyBab5OwnerPreview(parts, preview, recordings=ownerLeda) {
  const story=parts.STORY_HOOK, media=story?.suku_journey;
