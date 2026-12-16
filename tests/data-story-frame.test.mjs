@@ -5,7 +5,7 @@ import { build } from "esbuild";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 const require=createRequire(import.meta.url);
-const {outputFiles}=await build({entryPoints:["src/components/lesson/DataDiagram.jsx"],bundle:true,platform:"node",format:"cjs",external:["react"],write:false});
+const {outputFiles}=await build({entryPoints:["src/components/lesson/DataDiagram.jsx"],bundle:true,platform:"node",format:"cjs",external:["react"],loader:{".css":"empty"},write:false});
 const mod={exports:{}};
 new Function("module","exports","require",outputFiles[0].text)(mod,mod.exports,require);
 function story(ending, mission="bab8-kumpul-data"){
