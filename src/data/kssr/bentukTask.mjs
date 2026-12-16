@@ -3,6 +3,16 @@ export const isCreativeBentuk=t=>t.mode==="creative-model-3d"||t.mode==="creativ
 const compare=(a,b)=>a.length===b.length&&a.every((v,i)=>v===b[i]);
 const sameBag=(a,b)=>compare([...a].sort(),[...b].sort());
 export const validBentukPair=(task,picked)=>task.completion.acceptedPairs.some(pair=>task.completion.orderIndependent?sameBag(pair,picked):compare(pair,picked));
+// Keep completed unique choices off the next step; recipes and free creation can reuse shapes.
+export function bentukChoiceIndices(task,state){
+ return task.items.flatMap((item,i)=>{
+  if(isCreativeBentuk(task)||!state.picked.includes(item))return [i];
+  if(task.mode==="accepted-pairs")return [];
+  return (task.tapOrder??[]).filter(x=>x===item).length>state.picked.filter(x=>x===item).length?[i]:[];
+ });
+}
+const approvedPraise=/^(Bagus|Syabas|Betul|Wah)[!. ,]/i;
+export const bentukCorrectFeedback=text=>approvedPraise.test(text??"")?text:"Betul! "+text;
 export function bentukTaskReducer(task,state,action){
  if(state.done&&action.type!=="reset")return state;
  if(action.type==="reset")return emptyBentukTask();
