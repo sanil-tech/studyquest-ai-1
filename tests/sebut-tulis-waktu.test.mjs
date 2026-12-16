@@ -53,3 +53,19 @@ test("Skrip audio membezakan cara sebut daripada cara tulis dan meliputi tindaka
  assert.match(READ_SCRIPTS["teroka-1-2"],/Sebut: pukul empat setengah. Tulis perkataan pukul, kemudian angka empat dan perkataan setengah/);
  assert.match(READ_SCRIPTS["teroka-0-2"],/Tulis perkataan pukul, kemudian angka dua\./);
 });
+
+test("Pratonton: fokus mengikut klip Leda tepat dan tidak mendahului rakaman aktif",async()=>{
+ const {readDemoHandCue}=await import("../src/data/kssr/sebutTulisWaktuDraft.mjs");
+ for(const [index,d] of READ_DEMOS.entries())for(const [beat,row] of d.beats.entries()){
+  const slot="teroka-"+index+"-"+beat;
+  const binding={index,beat,enabled:true,clip:READ_CLIPS[slot],script:READ_SCRIPTS[slot]};
+  const steady={focus:row.target??undefined,animate:false};
+  const neutral={focus:undefined,animate:false};
+  assert.deepEqual(readDemoHandCue({...binding,status:"loading"}),neutral);
+  assert.deepEqual(readDemoHandCue({...binding,status:"playing"}),row.target?{focus:row.target,animate:true}:neutral);
+  for(const status of ["ended","blocked","disabled"])assert.deepEqual(readDemoHandCue({...binding,status}),steady);
+  assert.deepEqual(readDemoHandCue({...binding,enabled:false,status:"playing"}),steady);
+  assert.deepEqual(readDemoHandCue({...binding,status:"playing",script:"Naskhah lama"}),steady);
+  assert.deepEqual(readDemoHandCue({...binding,status:"playing",clip:"https://example.com/old.wav"}),steady);
+ }
+});

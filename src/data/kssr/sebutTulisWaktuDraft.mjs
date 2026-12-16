@@ -81,6 +81,15 @@ export const READ_SCRIPTS={
  ...Object.fromEntries(READ_CARDS.flatMap((c,i)=>[["ingat-teka-"+i,c.front],["ingat-"+i,aloud(c.definition)+" Sebut "+c.spoken+". "+sayHowToWrite(c.time)+" Tekan "+(i===READ_CARDS.length-1?"Pergi ke Pengukuhan":"Kad seterusnya")+"."]])),
  ...Object.fromEntries(READ_QUESTIONS.flatMap((q,i)=>[["soalan-"+i+"-stem",q.stem+" Sentuh satu jawapan."],["betul-"+i,"Betul! Sebut "+sayTime(q.clock_view.reading)+". "+sayHowToWrite(q.clock_view.reading)],...q.options.map((x,j)=>["soalan-"+i+"-pilihan-"+j,aloud(x)+"."])]))
 };
+// Each existing Leda beat opens by naming the relevant hand. Do not apply this
+// cue to a substitute receipt, another part of the lesson, or a held audio clip.
+export function readDemoHandCue({index,beat,enabled,status,clip,script}){
+ const row=READ_DEMOS[index]?.beats[beat], slot="teroka-"+index+"-"+beat;
+ if(!row?.target)return {focus:undefined,animate:false};
+ const matched=Boolean(clip&&clip===READ_CLIPS[slot]&&script===READ_SCRIPTS[slot]);
+ if(!enabled||!matched||["blocked","disabled","ended"].includes(status))return {focus:row.target,animate:false};
+ return status==="playing"?{focus:row.target,animate:true}:{focus:undefined,animate:false};
+}
 export const SEBUT_WAKTU_DRAFT={
  id:"kssr-m1-t5-sebut-dan-tulis-waktu",topicNumber:5,topic:"Masa dan Waktu",subtopic:"Sebut dan Tulis Waktu",
  skCode:"5.2",skTitle:"Muka Jam",spCode:"5.2.3",spTitle:"Menyebut dan menulis waktu.",title:"Sebut dan Tulis Waktu",tpLevel:"TP2",

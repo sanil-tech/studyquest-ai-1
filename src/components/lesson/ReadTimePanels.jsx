@@ -1,6 +1,6 @@
 import React,{useContext,useState} from "react";
 import {Clock3,Eye,Hand,PencilLine} from "lucide-react";
-import {READ_CARDS,READ_DEMOS,READ_TASKS,READING_NEXT,READ_WRITE_BUTTON,readingNextLabel,taskHint,taskFeedback,taskNext,writeTime} from "@/data/kssr/sebutTulisWaktuDraft.mjs";
+import {READ_CARDS,READ_DEMOS,READ_TASKS,READING_NEXT,READ_WRITE_BUTTON,readingNextLabel,readDemoHandCue,taskHint,taskFeedback,taskNext,writeTime} from "@/data/kssr/sebutTulisWaktuDraft.mjs";
 import {WangVoice,WangNarration} from "@/components/wang/WangNarration";
 import {WANG_BUTTON,WANG_PRIMARY} from "@/components/wang/wangButtons.mjs";
 import useKenaliWaktuCue from "./useKenaliWaktuCue";
@@ -36,14 +36,16 @@ function useReadingVoice(clips,slot){
  const {cue,status,onStatus}=useKenaliWaktuCue(clips[slot]?slot:null,enabled);
  return {cue,status,audio:clips[slot]&&<WangNarration key={slot} slot={slot} clipUrl={clips[slot]} playbackRate={rate} onStatus={onStatus}/>};
 }
-export function ReadExplore({index,onNext,onBack,clips}){
+export function ReadExplore({index,onNext,onBack,clips,scripts,preview=false}){
+ const {enabled}=useContext(WangVoice);
  const [beat,setBeat]=useState(0);
  const demo=READ_DEMOS[index],row=demo.beats[beat];
  const slot="teroka-"+index+"-"+beat;
  const {audio,cue,status}=useReadingVoice(clips,slot);
+ const handCue=preview?readDemoHandCue({index,beat,enabled,status,clip:clips[slot],script:scripts?.[slot]}):null;
  const label=beat===0?READING_NEXT:beat===1?READ_WRITE_BUTTON:readingNextLabel(index);
  return <><h3 className={title}>{demo.title}</h3>{audio}
-  <JamClock reading={demo.time} labels focus={row.target} animateCue={!clips[slot]||status==="playing"||status==="blocked"}/>
+  <JamClock reading={demo.time} labels focus={handCue?handCue.focus:row.target} animateCue={handCue?handCue.animate:!clips[slot]||status==="playing"||status==="blocked"}/>
   <ActionHint icon={row.written?PencilLine:Eye}>{row.copy}</ActionHint>
   {row.written&&<p className="mx-auto w-fit rounded-xl bg-emerald-50 px-5 py-2 text-xl font-extrabold">Tulis: {row.written}</p>}
   <p className="text-sm font-bold">Contoh {index+1} daripada {READ_DEMOS.length}</p>

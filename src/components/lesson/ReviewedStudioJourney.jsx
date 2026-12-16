@@ -165,7 +165,7 @@ export default function ReviewedStudioJourney({lesson,onFinish,rewardActions,onM
    calendar&&phase===2?<CalendarPractice media={media} tasks={parts.INTERACTIVE_PRACTICE.seed_data.items} onNext={go}/>:
    calendar&&phase===3?<CalendarMemory media={media} index={memory} item={recap[memory]} last={memory===recap.length-1} shown={shown} revealed={canContinueMemory} onReveal={reveal}
      onNext={()=>{if(!canContinueMemory)return;if(memory===recap.length-1)go();else{setMemory(i=>i+1);setShown(false);}}}/>:
-   readTime&&phase===1?<ReadExplore key={look} index={Math.max(0,look)} clips={media.clips}
+   readTime&&phase===1?<ReadExplore key={look} index={Math.max(0,look)} clips={media.clips} scripts={media.scripts} preview={preview===true}
      onBack={()=>setLook(i=>Math.max(0,i-1))} onNext={()=>Math.max(0,look)===3?go():setLook(i=>Math.max(0,i)+1)}/>:
    readTime&&phase===2?<ReadPractice clips={media.clips} onNext={go}/>:
    readTime&&phase===3?<ReadMemory index={memory} shown={shown} revealed={canContinueMemory} clips={media.clips} onReveal={reveal}
