@@ -1,3 +1,5 @@
+import {cubaPraiseFor} from "@/data/kssr/studioCubaPraise.mjs";
+import cubaPraiseAssets from "@/data/kssr/bab6CubaPraiseAssets.json";
 import {prepareJisimPlacementPreview,jisimPlacementAudio} from "@/data/kssr/bab6JisimFruitStory.mjs";
 import {prepareRibbonPracticePreview,ribbonPracticeActionAudio} from "@/data/kssr/bab6RibbonPracticePreview.mjs";
 import {MASS_RECORD_TEACHER,massRecordManual,massRecordClipMatches,massRecordDiagramMatches,massRecordTeacherBeat,massRecordTeacherState} from "@/data/kssr/bab6MassRecordTeacherCue.mjs";
@@ -43,6 +45,7 @@ export default function StudioDraftJourney({lesson,onExit,onPreviewComplete,live
  const media=corrected.media,all=corrected.questions;
  const [voice,setVoice]=useState(true),[phase,setPhase]=useState(0),[furthest,setFurthest]=useState(0);
  const [example,setExample]=useState(0),[taskIndex,setTask]=useState(0),[step,setStep]=useState(0),[taskWrong,setTaskWrong]=useState(false);
+ const [wonTask,setWonTask]=useState(null),[praisePlayed,setPraisePlayed]=useState(false);
  const [ribbonAligned,setRibbonAligned]=useState(false);
  const [ribbonBeat,setRibbonBeat]=useState("idle"),[ribbonManualStep,setRibbonManualStep]=useState(0);
  const [massRecordBeat,setMassRecordBeat]=useState("idle"),[massManualStep,setMassManualStep]=useState(0);
@@ -59,7 +62,7 @@ export default function StudioDraftJourney({lesson,onExit,onPreviewComplete,live
  const [saving,setSaving]=useState(false),[serverError,setError]=useState(""),[checked,setChecked]=useState(null);
  const actionBusy=React.useRef(false), selections=React.useRef({});
  const [page,setPage]=useState("core"),[index,setQuestion]=useState(0),[answer,setAnswer]=useState(null),[replay,setReplay]=useState(0);
- const go=n=>{resetRibbonTeacher();resetMassTeacher();setPracticeReminderDone(false);setRibbonAligned(false);setFruitPlaced(false);setMassObject(false);setMassCubes(0);setPhase(n);setFurthest(f=>Math.max(f,n));};
+ const go=n=>{setWonTask(null);setPraisePlayed(false);resetRibbonTeacher();resetMassTeacher();setPracticeReminderDone(false);setRibbonAligned(false);setFruitPlaced(false);setMassObject(false);setMassCubes(0);setPhase(n);setFurthest(f=>Math.max(f,n));};
  const pickPhase=n=>{if(page==="core"&&phase<5&&n<=furthest)go(n);};
  const qIndex=page==="bonus"?index+5:index;
  const q=all[qIndex];
@@ -87,7 +90,11 @@ export default function StudioDraftJourney({lesson,onExit,onPreviewComplete,live
  const routedTeroka=alignCue??extraTeroka;
  // Play the first hands-on reminder before the original instruction/picks, not over them.
  const practiceReminder=!live&&voice&&media.massPreview&&phase===2&&taskIndex===0&&step===1&&!taskDone&&!taskWrong&&!practiceReminderDone&&Boolean(media.clips?.[MASS_REMINDER_CUE]);
- const cue=page==="bonus-intro"?"bonus-intro":page==="bonus-done"?"bonus-done":phase===5&&page==="core"?"closing":phase===0?"opening":phase===1?(routedTeroka&&media.clips?.[routedTeroka]?routedTeroka:"teroka-"+example):phase===2?practiceReminder?MASS_REMINDER_CUE:taskDone?"cuba-"+taskIndex+"-betul":taskWrong?taskRetryCue:"cuba-"+taskIndex+"-"+step:phase===3?"ingat-"+memory+(revealed?"-jawapan":"-teka"):answer===null?"soalan-"+qIndex+"-stem":right?"soalan-"+qIndex+"-betul":"soalan-"+qIndex+"-cuba";
+ const standardCue=page==="bonus-intro"?"bonus-intro":page==="bonus-done"?"bonus-done":phase===5&&page==="core"?"closing":phase===0?"opening":phase===1?(routedTeroka&&media.clips?.[routedTeroka]?routedTeroka:"teroka-"+example):phase===2?practiceReminder?MASS_REMINDER_CUE:taskDone?"cuba-"+taskIndex+"-betul":taskWrong?taskRetryCue:"cuba-"+taskIndex+"-"+step:phase===3?"ingat-"+memory+(revealed?"-jawapan":"-teka"):answer===null?"soalan-"+qIndex+"-stem":right?"soalan-"+qIndex+"-betul":"soalan-"+qIndex+"-cuba";
+ const praise=cubaPraiseFor(media,{live,phase,taskIndex,done:taskDone,wonTask,assets:cubaPraiseAssets});
+ const playsPracticePraise=Boolean(praise?.url&&voice&&!praisePlayed);
+ const cue=playsPracticePraise?praise.key:standardCue;
+ const cueUrl=playsPracticePraise?praise.url:media.clips?.[cue];
  const [clipDone,setClipDone]=useState("");
  const [builtUnits,setBuiltUnits]=useState({});
  const [visualAudio,setVisualAudio]=useState({});
@@ -115,8 +122,8 @@ export default function StudioDraftJourney({lesson,onExit,onPreviewComplete,live
  const massTeacher=massRecordTeacherState(massRenderedBeat);
  const massTeacherFocus=massRecordFallback||visualAudio.key===massRecordSlot&&visualAudio.status==="playing"?massTeacher.focus:[];
  const replayMass=()=>{resetMassTeacher();setReplay(r=>r+1);};
- const toggleVoice=()=>{if(ribbonCompare)replayRibbon();if(showMassTeacher)replayMass();setVoice(x=>!x);};
- const narrated=clipDone===cue||!media.clips?.[cue]||!voice;
+ const toggleVoice=()=>{if(praise&&!praisePlayed)setPraisePlayed(true);if(ribbonCompare)replayRibbon();if(showMassTeacher)replayMass();setVoice(x=>!x);};
+ const narrated=clipDone===cue||!cueUrl||!voice;
  const repeatedMeasure=phase===2&&!taskDone&&task.interaction==="measure-build-compare"&&step<task.visual.rows.length;
  const taskPlan=!practiceReminder&&phase===2&&!taskDone&&(!taskWrong||repeatedMeasure)?
   ribbonPracticeActionAudio(media,taskIndex,step,stepSpec)??jisimPlacementAudio(media,taskIndex,step,stepSpec)??spokenChoicePlan(media.clips,"cuba-"+taskIndex+"-"+step,stepSpec.options,"cuba-"+taskIndex+"-"+step):null;
@@ -169,9 +176,11 @@ export default function StudioDraftJourney({lesson,onExit,onPreviewComplete,live
    }
   }
   if(option!==stepSpec.target){setTaskWrong(true);setReplay(r=>r+1);return;}
-  setTaskWrong(false);setStep(s=>s+1);
+  setTaskWrong(false);
+  if(!live&&step===task.steps.length-1){setWonTask(taskIndex);setPraisePlayed(!voice);}
+  setStep(s=>s+1);
  }
- function nextTask(){if(!taskDone)return;if(taskIndex===media.practice.length-1)go(3);else {setTask(i=>i+1);setStep(0);setTaskWrong(false);}}
+ function nextTask(){if(!taskDone)return;setWonTask(null);setPraisePlayed(false);if(taskIndex===media.practice.length-1)go(3);else {setTask(i=>i+1);setStep(0);setTaskWrong(false);}}
  const speaking=voice&&visualAudio.status==="playing";
  const prefix=phase===2?"cuba-"+taskIndex+"-"+step:phase===4||page==="bonus"?"soalan-"+qIndex:null;
  const optionList=phase===2&&!taskDone?stepSpec.options:q?.options;
@@ -216,12 +225,13 @@ export default function StudioDraftJourney({lesson,onExit,onPreviewComplete,live
  {noAudio?<small>Draf · audio Suku belum dijana</small>:<button type="button" aria-pressed={voice} className={WANG_BUTTON} onClick={toggleVoice}>Suara Suku: {voice?"Hidup":"Mati"}</button>}</header>
  {page==="core"&&<StudyQuestPreviewTrail stage={Math.min(phase,4)} furthest={Math.min(furthest,4)} done={phase===5} onSelect={pickPhase}/>}
  <article className={card}>
- {!quizPlan&&!quizTake&&!taskTake&&(!taskPlan||repeatedMeasure&&taskWrong)&&media.clips?.[cue]&&<WangNarration key={cue+":"+replay} slot={cue} clipUrl={media.clips[cue]} playbackRate={.88} waitForArt={cue==="opening"||cue==="closing"}
+ {!quizPlan&&!quizTake&&!taskTake&&(!taskPlan||repeatedMeasure&&taskWrong)&&cueUrl&&<WangNarration key={cue+":"+replay} slot={cue} clipUrl={cueUrl} playbackRate={.88} waitForArt={cue==="opening"||cue==="closing"}
   onFrame={ribbonFrame?t=>setRibbonBeat(ribbonTeacherBeat(t)):massRecordFrame?t=>setMassRecordBeat(massRecordTeacherBeat(t)):undefined} reportPauses={ribbonFrame||massRecordFrame}
   onTime={demo||firstClipDemo||weighDemo||weightDemo||bodyDemo?seconds=>visualTime(cue,seconds):undefined} onStatus={x=>{visualStatus(cue,x);if(["ended","blocked","disabled"].includes(x))setClipDone(cue);else setClipDone("");
    if(x==="ended"&&ribbonStage==="compare"&&cue==="teroka-"+example&&media.clips?.[RIBBON_RECAP_CUE])setRibbonRecapReady(true);
    if(x==="ended"&&massRecordFrame)setMassRecordBeat("ended");
-   if(x==="ended"&&cue===MASS_REMINDER_CUE)setPracticeReminderDone(true);}}/>}
+   if(x==="ended"&&cue===MASS_REMINDER_CUE)setPracticeReminderDone(true);
+   if(playsPracticePraise&&["ended","blocked","disabled"].includes(x))setPraisePlayed(true);}}/>}
  {page==="bonus-intro"?<><h3 className={title}>Latihan Bonus</h3><p>Nak cuba lagi? Jom jawab lima soalan bonus.</p>{action("Mula Bonus",startBonus)}</>:
  page==="bonus-done"?<><h3 className={title}>Syabas! Bonus selesai.</h3>{live?<SubtopicRewardNotice reward={settlement.bonus}/>:<p>Pratonton · +5 syiling contoh</p>}{action("Kembali ke Misi Berjaya",()=>setPage("core"))}</>:
  phase===5&&page==="core"?<><h3 className={title}>Misi Berjaya!</h3>{hero}
@@ -261,6 +271,7 @@ export default function StudioDraftJourney({lesson,onExit,onPreviewComplete,live
  {(ribbonStage==="align"&&!ribbonAligned)||(massSetup&&!massObject)||(massBalance&&!massDemoState.balanced)?null:example<media.explore.length-1?action("Lihat contoh seterusnya",()=>selectExample(example+1)):action("Pergi ke Cuba",()=>go(2))}</div></>:
  phase===2?<><h3 className={title}>Cuba · {taskIndex+1} / {media.practice.length}</h3>
  <p className="font-bold">{taskDone?task.feedback:stepSpec.say}</p>
+ {praise&&<p role="status" data-cuba-praise className="mx-auto w-fit rounded-xl border border-emerald-300 bg-emerald-50 px-3 py-2 font-bold text-emerald-950">{praise.text}</p>}
  {media.massPreview&&taskIndex===0&&step>0&&!taskDone&&<p>{BAB6_INTERACTION_SCRIPTS["ukur-jisim"][MASS_REMINDER_CUE]}</p>}
  {media.massPreview&&!taskDone&&((taskIndex===1&&step===2&&!media.choiceTakes?.["cuba-1-2"])||(taskIndex===0&&(step===0||step===task.steps.length-1)&&!media.clips?.[cue]))&&<small className="block text-slate-600">{taskIndex===1?"Audio Leda pilihan A dan B perlu disemak.":"Audio Leda bagi arahan baharu belum lengkap."}</small>}
  {diagram(task.visual,{phase:step,task,done:taskDone,onPick:taskDone?undefined:doTask,options:taskDone?[]:stepSpec.options,measureCounts})}
