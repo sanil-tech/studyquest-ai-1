@@ -4,6 +4,8 @@ import {jisim3DAtlas} from "./jisim3DAtlas.mjs";
 const propsByLabel = {
   "kotak berisi buku": ["box", "kraft"],
   "kotak kosong": ["box", "kraft"],
+  "kotak merah berisi mangga": ["box", "coral"],
+  "kotak hijau kosong": ["box", "leaf"],
   "kotak merah": ["box", "coral"],
   "kotak hijau": ["box", "leaf"],
   "kotak biru": ["box", "ocean"],
@@ -67,13 +69,21 @@ function BookStack() {
   </g>;
 }
 
-function Box({tone, paint, open, contents}) {
+function Box({tone, paint, open, contents, mangoes}) {
   const [light, base, dark, seam] = tone;
   // Both teaching boxes reference this same perspective silhouette, independent of their contents.
   return <g data-jisim-box-shell="same-perspective" strokeLinejoin="round" strokeWidth="1">
     <path d="M-24-13 -12-21H24L13-13Z" fill={light} stroke={seam}/>
     <path d="M-20-13 -10-19H21L12-13Z" fill={open ? seam : light}/>
     {open && contents && <BookStack/>}
+    {open && mangoes && <g data-jisim-visible-contents="mango">
+      <path d="M-18-15q-5-10 4-12 8-3 11 4t-3 8Z" fill="#ffc045" stroke="#9c5319"/>
+      <path d="M-12-27q2-6 7-6-1 5-6 7Z" fill="#287a42"/>
+      <path d="M-4-15q-7-8-2-13 7-6 14 1t1 12Z" fill="#fcae32" stroke="#9c5319"/>
+      <path d="M1-31q2-5 7-5-1 4-6 7Z" fill="#2b814b"/>
+      <path d="M8-14q-4-8 2-11 8-3 10 5 0 5-6 6Z" fill="#ffd270" stroke="#9c5319"/>
+      <path d="M12-26q4-6 8-4-2 4-7 5Z" fill="#38854a"/>
+    </g>}
     <path d="M-24-13H13V10H-24Z" fill={paint} stroke={seam}/>
     <path d="M13-13 24-21V2L13 10Z" fill={dark} stroke={seam}/>
     <path d="M-23-12H12M-23-11V8" fill="none" stroke={light} opacity=".8"/>
@@ -177,10 +187,12 @@ export function Jisim3DProp({x=0,y=0,label,showContents=false}) {
   const [kind, colour, size=1]=lookup(label);
   const tone=palette[colour];
   const paint=`url(#${gradientId})`;
-  const canOpen=showContents===true&&colour==="kraft";
-  const containsBooks=canOpen&&String(label).trim().toLowerCase()==="kotak berisi buku";
+  const labelKey=String(label).trim().toLowerCase();
+  const lessonFruitBox=labelKey==="kotak merah berisi mangga"||labelKey==="kotak hijau kosong";
+  const canOpen=showContents===true&&(colour==="kraft"||lessonFruitBox);
+  const containsBooks=canOpen&&labelKey==="kotak berisi buku";
   let shape;
-  if(kind==="box")shape=<Box {...{tone,paint}} open={canOpen} contents={containsBooks}/>;
+  if(kind==="box")shape=<Box {...{tone,paint}} open={canOpen} contents={containsBooks} mangoes={canOpen&&labelKey==="kotak merah berisi mangga"}/>;
   else if(kind==="bag")shape=<Bag {...{tone,paint}}/>;
   else if(fruitGeometry[kind])shape=<Fruit {...{kind,tone,paint}}/>;
   else if(kind==="pouch")shape=<Pouch {...{tone,paint}}/>;
@@ -198,7 +210,7 @@ export function Jisim3DProp({x=0,y=0,label,showContents=false}) {
     {[[-18,-2],[-12,4],[-6,-4],[1,1],[9,-4],[12,5],[20,-10],[-8,-13],[5,-13]].map(([a,b],i)=><ellipse key={i} cx={a} cy={b} rx={i%2?1.6:1.25} ry="1" fill={tone[3]} opacity=".45" stroke="none"/>)}
   </g>;
   else shape=<Equipment {...{kind,tone,paint}}/>;
-  const bounds=jisim3DAtlas.boxes[kind];
+  const bounds=lessonFruitBox?null:jisim3DAtlas.boxes[kind];
   const [u,v,w,h]=bounds||[0,0,1,1];
   const rasterWidth=kind==="stone"?29:kind==="patung"?43:48;
   const rasterHeight=Math.min(kind==="patung"?35:31,rasterWidth*h/w);

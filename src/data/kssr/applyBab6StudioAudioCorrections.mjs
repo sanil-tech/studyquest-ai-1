@@ -1,4 +1,5 @@
 // Draft audition only. Never changes a saved release payload or live learner.
+import {prepareJisimFruitStudy} from "./bab6JisimFruitStory.mjs";
 import {BAB6_INTERACTION_SCRIPTS} from "./bab6InteractionAudio.mjs";
 import corrections from "./bab6StudioAudioCorrections.json" with {type:"json"};
 const base="https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/";
@@ -10,6 +11,7 @@ export const RIBBON_ALIGNED_SCRIPT = "Kedua-dua hujung kiri kini pada garisan mu
 export function applyBab6StudioAudioCorrections(media,questions,{live=false,manifest=corrections}={}){
  const m=!live&&media?.format==="studio-suku-draft-v1"&&media.diagrams==="sukatan-v1"&&media.releaseReady!==true?manifest[media.kind]:null;
  if(!m||!media.scripts)return {media,questions};
+ media=prepareJisimFruitStudy(media,{live});
  const scripts={...media.scripts,...BAB6_INTERACTION_SCRIPTS[media.kind]},clips={...media.clips},takes={...media.choiceTakes}, applied=[];
  if(media.kind==="kenali-panjang"&&media.explore?.some(x=>x.visual?.ribbonStage==="align"))scripts[RIBBON_ALIGNED_CUE]=RIBBON_ALIGNED_SCRIPT;
  let bank=questions;
