@@ -16,7 +16,12 @@ const values=(x,keys=categories)=>keys.map(k=>x.audioInventory[k]);
 test("all 723 baseline slots reconcile, and seven historical visual receipts cannot be reused for the new renderer",async ()=>{
  const historical=readFileSync(new URL("../docs/studyquest/evidence/bab6-studio-renderer-visual-baseline.jsx.txt",import.meta.url),"utf8");
  assert.equal(createHash("sha256").update(historical).digest("hex"),"8201d9b0a074568f4f10a76ffac80b623a69d6ac91038a4c056c106e88dceb9f");
- const baselineSources=preflightProfiles[6].renderer.map(p=>p==="src/components/lesson/StudioDraftJourney.jsx"?historical:readFileSync(new URL("../"+p,import.meta.url),"utf8"));
+ const archivedBySource={"src/components/lesson/StudioDraftJourney.jsx":historical};
+ archivedBySource["src/components/lesson/SukatanDiagram.jsx"]=readFileSync(new URL("../docs/studyquest/evidence/bab6-sukatan-diagram-visual-baseline.jsx.txt",import.meta.url),"utf8");
+ assert.equal(createHash("sha256").update(archivedBySource["src/components/lesson/SukatanDiagram.jsx"]).digest("hex"),"8b31c8b8c2f3faf216e442aec6cfcd9d52a4bd240c090aa1fb79f4eaf76fd7f3");
+ archivedBySource["src/components/lesson/sukatanVisualCue.css"]=readFileSync(new URL("../docs/studyquest/evidence/bab6-sukatan-cue-visual-baseline.css.txt",import.meta.url),"utf8");
+ assert.equal(createHash("sha256").update(archivedBySource["src/components/lesson/sukatanVisualCue.css"]).digest("hex"),"9319d7e6d09c03d089dd8e5a441e3583f5a9e7449b007e3e27e8a76b2e481cb9");
+ const baselineSources=preflightProfiles[6].renderer.map(p=>archivedBySource[p]??readFileSync(new URL("../"+p,import.meta.url),"utf8"));
  const expected={
   "kenali-panjang":[0,91,0,3,0,0],"ukur-panjang":[13,96,0,0,0,0],
   "kenali-jisim":[0,102,0,1,0,0],"ukur-jisim":[96,0,0,12,0,0],
