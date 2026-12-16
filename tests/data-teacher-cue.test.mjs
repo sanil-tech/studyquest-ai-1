@@ -1,7 +1,7 @@
 import {readFileSync} from "node:fs";
 import assert from "node:assert/strict";
 import test from "node:test";
-import {buildDataStudioSpec} from "../src/data/kssr/dataStudioSpec.mjs";
+import {buildDataStudioSpec,dataPracticeFeedback} from "../src/data/kssr/dataStudioSpec.mjs";
 import {dataTeacherPlan,dataTeacherBeat} from "../src/data/kssr/dataTeacherCue.mjs";
 const read=n=>JSON.parse(readFileSync(new URL("../src/data/kssr/"+n+".json",import.meta.url)));
 const clips=read("dataLedaClips"),takes=read("dataGroupedTakes");
@@ -26,3 +26,14 @@ test("look at the actual title once; later navigation prompt must not highlight 
  for(const [sec,focus] of [[0,null],[4.8,null],[5.04,"title"],[7.21,"title"],[8.14,null]])assert.equal(dataTeacherBeat(p,sec).focus,focus);
 });
 
+
+test("only completed Data practice gains missing visual praise, retaining authored audio",()=>{
+ for(const [id,index] of [["bab8-piktograf",2],["bab8-selesaikan",1]]){
+  const journey=media[id], task=journey.practice[index], slot="cuba-"+index+"-betul";
+  assert.equal(dataPracticeFeedback(journey,task,false),null);
+  assert.equal(dataPracticeFeedback(journey,task,true),"Betul! "+task.feedback);
+  assert.ok(journey.scripts[slot].startsWith(task.feedback));
+  assert.equal(journey.clips[slot],clips[id][slot].url);
+  assert.equal(dataPracticeFeedback(journey,journey.practice[0],true),journey.practice[0].feedback);
+ }
+});

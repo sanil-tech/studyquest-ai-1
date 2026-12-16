@@ -11,6 +11,17 @@ const nextTask={
  "bab8-piktograf":[()=> "Sentuh petak kosong selepas petak yang sudah diisi.",null,()=> "Sentuh satu lagi baris yang sama banyak."],
  "bab8-selesaikan":[null,n=>n===3?"Sekarang, sentuh gambar gasing pertama.":"Sentuh gambar seterusnya dari kiri."]
 };
+// Text-only praise for legacy success takes that already contain the exact explanation.
+// Never change the authored text used to verify an existing recording.
+export function dataPracticeFeedback(media, task, completed){
+ if(!completed)return null;
+ const feedback=task?.feedback;
+ if(media?.diagrams!=="data-v1"||typeof feedback!=="string"||
+    ![["bab8-piktograf","Merah dan biru masing-masing dipilih oleh tiga orang."],
+      ["bab8-selesaikan","Lima murid semuanya."]]
+       .some(([mission,text])=>mission===media.kind&&text===feedback))return feedback;
+ return "Betul! "+feedback;
+}
 export const DATA_STUDIO_OPTIONS={topicNumber:8,topic:"Data",skTitle:"Pengurusan Data",diagrams:"data-v1"};
 export function buildDataStudioSpec(draft,clips={},takes={}){
  const prompts=nextTask[draft.id]||[];

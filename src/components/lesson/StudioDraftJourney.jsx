@@ -7,6 +7,7 @@ import portrait from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
 import DataDiagram,{DataStoryFrame,dataIcon} from "./DataDiagram";
 import DataTakeNarrator from "./DataTakeNarrator";
 import DataTerokaTeacher from "./DataTerokaTeacher";
+import {dataPracticeFeedback} from "@/data/kssr/dataStudioSpec.mjs";
 import {dataTeacherPlan} from "@/data/kssr/dataTeacherCue.mjs";
 import DataPracticeNarrator from "./DataPracticeNarrator";
 import SpokenChoiceButtons from "./SpokenChoiceButtons";
@@ -92,7 +93,7 @@ export default function StudioDraftJourney({lesson,onExit}){
  <div className="flex flex-wrap justify-center gap-2">{example>0&&<button type="button" className={WANG_BUTTON} onClick={()=>setExample(i=>i-1)}>Contoh sebelumnya</button>}
  {example<media.explore.length-1?action("Lihat contoh seterusnya",()=>setExample(i=>i+1)):action("Pergi ke Cuba",()=>go(2))}</div></>:
  phase===2?<><h3 className={title}>Cuba · {taskIndex+1} / {media.practice.length}</h3>
- <p className="font-bold">{taskDone?task.feedback:stepSpec.say}</p>{direct&&!taskDone&&taskTake?<DataTakeNarrator key={"data-direct-"+taskIndex+"-"+step+":"+replay} take={taskTake} skipping={stepSpec.options.map((x,i)=>selected.includes(x)?i:-1).filter(i=>i>=0)}>
+ <p className="font-bold" role={taskDone?"status":undefined}>{taskDone?dataPracticeFeedback(media,task,taskDone):stepSpec.say}</p>{direct&&!taskDone&&taskTake?<DataTakeNarrator key={"data-direct-"+taskIndex+"-"+step+":"+replay} take={taskTake} skipping={stepSpec.options.map((x,i)=>selected.includes(x)?i:-1).filter(i=>i>=0)}>
  {({talking,groupCue})=>diagram(task.visual,{phase:step,task,selected,talking:talking===null?undefined:stepSpec.options[talking],groupCue,onPick:doTask})}</DataTakeNarrator>:direct&&!taskDone?<DataPracticeNarrator key={"data-task-"+taskIndex+"-"+step+":"+replay} plan={taskPlan} options={stepSpec.options} selected={selected}>
  {({talking,groupCue})=>diagram(task.visual,{phase:step,task,selected,talking,groupCue:taskWrong?undefined:groupCue,onPick:doTask})}</DataPracticeNarrator>:
  diagram(task.visual,{phase:step,task,done:taskDone,selected})}
