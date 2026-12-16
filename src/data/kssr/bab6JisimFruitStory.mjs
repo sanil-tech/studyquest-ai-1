@@ -2,7 +2,7 @@
 export const JISIM_FRUIT_STORY=Object.freeze({
   "intro": "Di meja pondok ada betik dan mangga. Buah mana lebih ringan untuk bakul kecil? Saiz sahaja tak cukup untuk kita tahu. Jom guna penimbang.",
   "placed": "Kedua-dua buah sudah di atas penimbang. Perhatikan kedudukan kedua-dua piring.",
-  "principle": "Dalam rajah ini, satu piring turun dan satu lagi naik. Objek pada piring yang turun lebih berat. Objek pada piring yang naik lebih ringan. Nanti kamu cuba sendiri dengan betik dan mangga.",
+  "principle": "Lihat betik dan mangga pada penimbang tadi. Bandingkan kedudukan kedua-dua piring. Buah pada piring yang turun lebih berat. Buah pada piring yang naik lebih ringan. Buah mana patut masuk ke dalam bakul kecil? Simpan jawapan kamu untuk Cuba.",
   "equal": "Di pondok juga ada dua kotak, merah dan hijau. Suku letak satu kotak pada setiap piring. Cuba perhatikan kedudukan kedua-dua piring.",
   "equalReveal": "Lihat, kedua-dua piring sama tinggi. Jika piring sama tinggi, kedua-dua objek sama berat. Sekarang giliran kamu.",
   "memoryFront": "Bolehkah kita tahu buah yang lebih berat hanya dengan melihat saiz?",
@@ -27,7 +27,7 @@ export function prepareJisimFruitStudy(media,{live=false}={}){
    media.explore[2].visual?.left!=="Betik"||media.explore[2].visual?.right!=="Mangga"||
    media.explore[3].visual?.left!=="Beg merah"||media.explore[3].visual?.right!=="Beg biru")return media;
  const fruit={kind:"balance",mode:"object",objects:["Betik","Mangga"],caption:story.intro,step:1};
- const position={...media.explore[2].visual,left:"Objek A",right:"Objek B",caption:story.principle,neutralMass:true};
+ const position={...media.explore[2].visual,caption:story.principle};
  const balanced={...media.explore[3].visual,left:"Kotak merah",right:"Kotak hijau",caption:story.equal};
  const explore=media.explore.map((e,i)=>i===0?{...e,title:"Buah mana lebih ringan?",say:story.intro,visual:fruit}:
   i===2?{...e,title:"Apa maksud piring turun dan naik?",say:story.principle,visual:position}:

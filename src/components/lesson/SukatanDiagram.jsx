@@ -255,10 +255,7 @@ function FruitShape({x,y,label}) {
 function Pan({spec,phase=-1,task,done,onPick,options=[],spokenChoice,cueInProgress,hideFocus,demoWeigh,demoWeight,visualTheme,showEmptyBaseline=false,showEqualPanLine=false}){
  const rich=visualTheme==="kenali-jisim"||visualTheme==="ukur-jisim";
  const weighing=visualTheme==="ukur-jisim";
- const massProp=(x,y,label,illustration)=>spec.neutralMass?<g transform={`translate(${x} ${y})`}>
-  <rect x="-16" y="-23" width="32" height="30" rx="5" fill="#e2e8f0" stroke="#334155" strokeWidth="2"/>
-  <text x="0" y="-3" textAnchor="middle" fontSize="13" fontWeight="700" fill="#1e293b">{label.endsWith("A")?"A":"B"}</text>
- </g>:illustration!==undefined?(illustration&&hasJisim3DProp(illustration)?<Jisim3DProp x={x} y={y} label={illustration}/>:null):rich&&hasJisim3DProp(label)?<Jisim3DProp x={x} y={y} label={label}/>:<FruitShape x={x} y={y} label={label}/>;
+ const massProp=(x,y,label,illustration)=>illustration!==undefined?(illustration&&hasJisim3DProp(illustration)?<Jisim3DProp x={x} y={y} label={illustration}/>:null):rich&&hasJisim3DProp(label)?<Jisim3DProp x={x} y={y} label={label}/>:<FruitShape x={x} y={y} label={label}/>;
  const defs=React.useId().replaceAll(":","")+"-scale";
  const unitsMode=spec.mode==="units";
  const count=task?.interaction==="add-weight"?Math.min(phase,spec.total):demoWeight?.count??spec.placed;

@@ -17,9 +17,10 @@ test("coherent fruit mission defers the named result until pupil success and kee
  assert.match(now.explore[0].say,/Buah mana lebih ringan.*Saiz sahaja tak cukup/iu);
  assert.deepEqual(now.explore[0].visual.objects,["Betik","Mangga"]);
  assert.strictEqual(now.explore[1],old.explore[1]);
- assert.match(now.explore[2].say,/piring yang turun lebih berat.*piring yang naik lebih ringan/iu);
- assert.deepEqual([now.explore[2].visual.left,now.explore[2].visual.right],["Objek A","Objek B"]);
- assert.equal(now.explore[2].visual.neutralMass,true);
+ assert.match(now.explore[2].say,/Lihat betik dan mangga.*piring yang turun lebih berat.*piring yang naik lebih ringan/iu);
+ assert.deepEqual([now.explore[2].visual.left,now.explore[2].visual.right],["Betik","Mangga"]);
+ assert.equal(now.explore[2].visual.showObjects,true);
+ assert.equal(now.explore[2].visual.tilt,old.explore[2].visual.tilt);
  assert.equal(now.explore[3].visual.left,now.practice[1].visual.left);
  assert.equal(now.explore[3].visual.right,now.practice[1].visual.right);
  assert.equal(now.explore[3].visual.tilt,0);
