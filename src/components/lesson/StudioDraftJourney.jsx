@@ -1,4 +1,4 @@
-import {prepareRibbonPracticePreview} from "@/data/kssr/bab6RibbonPracticePreview.mjs";
+import {prepareRibbonPracticePreview,ribbonPracticeActionAudio} from "@/data/kssr/bab6RibbonPracticePreview.mjs";
 import {MASS_RECORD_TEACHER,massRecordManual,massRecordClipMatches,massRecordDiagramMatches,massRecordTeacherBeat,massRecordTeacherState} from "@/data/kssr/bab6MassRecordTeacherCue.mjs";
 import {ribbonTeacherClipMatches,ribbonTeacherBeat,ribbonTextDepth,ribbonVisualFocus} from "@/data/kssr/bab6RibbonTeacherCue.mjs";
 import {BAB6_INTERACTION_SCRIPTS,RIBBON_RECAP_CUE,FRUIT_PLACED_CUE,BAG_PLACED_CUE,MASS_REMINDER_CUE,bab6CubeStatus,bab6InteractionCue} from "@/data/kssr/bab6InteractionAudio.mjs";
@@ -117,7 +117,8 @@ export default function StudioDraftJourney({lesson,onExit,onPreviewComplete,live
  const toggleVoice=()=>{if(ribbonCompare)replayRibbon();if(showMassTeacher)replayMass();setVoice(x=>!x);};
  const narrated=clipDone===cue||!media.clips?.[cue]||!voice;
  const repeatedMeasure=phase===2&&!taskDone&&task.interaction==="measure-build-compare"&&step<task.visual.rows.length;
- const taskPlan=!practiceReminder&&phase===2&&!taskDone&&(!taskWrong||repeatedMeasure)?spokenChoicePlan(media.clips,"cuba-"+taskIndex+"-"+step,stepSpec.options,"cuba-"+taskIndex+"-"+step,{allowSingle:stepSpec.guidedSingleAction===true}):null;
+ const taskPlan=!practiceReminder&&phase===2&&!taskDone&&(!taskWrong||repeatedMeasure)?
+  ribbonPracticeActionAudio(media,taskIndex,step,stepSpec)??spokenChoicePlan(media.clips,"cuba-"+taskIndex+"-"+step,stepSpec.options,"cuba-"+taskIndex+"-"+step):null;
  const quizPlan=(phase===4||page==="bonus")&&answer===null?spokenChoicePlan(media.clips,"soalan-"+qIndex,q.options):null;
  const taskTake=!practiceReminder&&!live&&phase===2&&!taskDone&&(!taskWrong||emptyJugRetry)?media.choiceTakes?.["cuba-"+taskIndex+"-"+step]:null;
  const quizTake=!live&&(phase===4||page==="bonus")&&answer===null?media.choiceTakes?.["soalan-"+qIndex]:null;

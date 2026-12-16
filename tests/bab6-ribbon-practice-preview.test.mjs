@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import {buildStudioDraftSpec} from "../src/data/kssr/draftStudioAdapter.mjs";
-import {prepareRibbonPracticePreview} from "../src/data/kssr/bab6RibbonPracticePreview.mjs";
+import {prepareRibbonPracticePreview,ribbonPracticeActionAudio} from "../src/data/kssr/bab6RibbonPracticePreview.mjs";
 import {spokenChoicePlan} from "../src/lib/spokenChoicePlan.mjs";
 const data=n=>JSON.parse(fs.readFileSync(new URL("../src/data/kssr/"+n+".json",import.meta.url)));
 const id="kenali-panjang", d=data("draf-studio-bab6").find(x=>x.id===id), clips=data("sukatanLedaClips")[id];
@@ -21,7 +21,7 @@ test("after the first alignment, only the remaining yellow end is actionable/spo
  assert.equal(a.scripts["cuba-0-1-pilihan-1"],undefined);
  assert.equal(a.clips["cuba-0-1-pilihan-0"],media.clips["cuba-0-1-pilihan-1"]);
  assert.equal(a.scripts["cuba-0-1-pilihan-0"],"Hujung kiri reben kuning.");
- const plan=spokenChoicePlan(a.clips,"cuba-0-1",steps[1].options,"cuba-0-1",{allowSingle:steps[1].guidedSingleAction});
+ const plan=ribbonPracticeActionAudio(a,0,1,steps[1]);
  assert.deepEqual(plan.map(x=>x.url),[clips["cuba-0-1"].url,clips["cuba-0-1-pilihan-1"].url]);
  assert.equal(spokenChoicePlan(a.clips,"cuba-0-1",steps[1].options,"cuba-0-1"),null);
 });

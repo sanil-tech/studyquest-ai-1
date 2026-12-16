@@ -23,3 +23,12 @@ export function prepareRibbonPracticePreview(media,live=false){
  const steps=a.steps.map((step,i)=>i===1?{...step,options:[YELLOW],guidedSingleAction:true}:step);
  return {...media,scripts,clips,choiceTakes,practice:media.practice.map((task,i)=>i===0?{...task,steps}:task)};
 }
+
+// Opt-in only for this guided draft action. Normal options keep their minimum
+// of two, and assessments never use this plan.
+export function ribbonPracticeActionAudio(media,taskIndex,step,spec){
+ if(media?.kind!=="kenali-panjang"||taskIndex!==0||step!==1||spec?.guidedSingleAction!==true||
+  spec.target!==YELLOW||spec.options?.length!==1||spec.options[0]!==YELLOW||
+  media.scripts?.[soloYellow]!==YELLOW+"."||!studioAudioUrl(media.clips?.[prefix])||!studioAudioUrl(media.clips?.[soloYellow]))return null;
+ return [{key:prefix,option:null,url:media.clips[prefix]},{key:soloYellow,option:0,url:media.clips[soloYellow]}];
+}
