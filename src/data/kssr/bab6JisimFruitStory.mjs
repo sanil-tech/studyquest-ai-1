@@ -26,3 +26,30 @@ export function prepareJisimFruitStudy(media,{live=false}={}){
  const clips=Object.fromEntries(Object.entries(media.clips??{}).filter(([key])=>!Object.hasOwn(JISIM_FRUIT_SCRIPTS,key)));
  return {...media,explore,cards,scripts:{...media.scripts,...JISIM_FRUIT_SCRIPTS},clips,fruitStoryDraft:true};
 }
+
+const weighMoves=[["Betik","Mangga"],["Kotak merah","Kotak hijau"]];
+const appMedia=url=>typeof url==="string"&&/^https:\/\/media\.base44\.com\/files\/public\/6a3f271e41dc4ee0d0d5abdf\/[\w.-]+\.(?:wav|audio)$/.test(url);
+export function prepareJisimPlacementPreview(media,live=false){
+ if(live||media?.kind!=="kenali-jisim"||media?.format!=="studio-suku-draft-v1"||media?.diagrams!=="sukatan-v1"||media.releaseReady!==false||!media.scripts)return media;
+ const clips={...media.clips},scripts={...media.scripts},choiceTakes={...media.choiceTakes};
+ let changed=false;
+ const practice=(media.practice??[]).map((task,i)=>{
+  const pair=weighMoves[i],s=task.steps?.[1];if(!pair||task.interaction!=="weigh"||task.visual?.mode!=="two-pans")return task;
+  const [placed,next]=pair,prefix="cuba-"+i+"-1",obsolete=prefix+"-pilihan-0",remaining=prefix+"-pilihan-1";
+  if(task.steps[0]?.target!==placed||task.visual.left!==placed||task.visual.right!==next||s?.target!==next||
+   s.options?.length!==2||s.options[0]!==placed||s.options[1]!==next||scripts[remaining]!==next+".")return task;
+  scripts[obsolete]=scripts[remaining];delete scripts[remaining];
+  if(appMedia(clips[remaining]))clips[obsolete]=clips[remaining];else delete clips[obsolete];
+  delete clips[remaining];delete choiceTakes[prefix];
+  changed=true;
+  return {...task,steps:task.steps.map((x,j)=>j===1?{...x,options:[next],guidedJisimPlacement:true}:x)};
+ });
+ return changed?{...media,practice,clips,scripts,choiceTakes}:media;
+}
+export function jisimPlacementAudio(media,task,step,spec){
+ const expected=weighMoves[task]?.[1],prefix="cuba-"+task+"-1",option=prefix+"-pilihan-0";
+ if(media?.kind!=="kenali-jisim"||step!==1||spec?.guidedJisimPlacement!==true||!expected||
+  spec.options?.length!==1||spec.options[0]!==expected||spec.target!==expected||media.scripts?.[option]!==expected+"."||
+  !appMedia(media.clips?.[prefix])||!appMedia(media.clips?.[option]))return null;
+ return [{key:prefix,option:null,url:media.clips[prefix]},{key:option,option:0,url:media.clips[option]}];
+}
