@@ -1,0 +1,147 @@
+{
+  "date": "2026-12-16",
+  "scope": "Kenali Jisim Objek, Base44 Studio branch draf only. No pupil records or publish.",
+  "supersedesForCurrentDraft": "bab6-jisim-cerita-buah-kotak-2026-12-16.json; prior receipt remains historical only.",
+  "story": [
+    "Misi: pilih buah lebih ringan untuk bakul di pondok, belum beri jawapan.",
+    "Teroka 1: banding saiz fizikal hanya sebagai persoalan; betik dan mangga, tiada kotak.",
+    "Teroka 2: periksa penimbang kosong, letak kedua-dua buah dan perhatikan kedudukan piring tanpa menyebut hasil.",
+    "Teroka 3: ajar piring turun/naik pada contoh neutral objek A/B, bukan hasil timbang buah.",
+    "Teroka 4: dua kotak dari pondok; garis bukti dan prinsip ditunjukkan selepas Semak kedudukan piring.",
+    "Cuba: nasihat neutral selepas salah, pujian sedia ada dan jawapan bernama hanya selepas murid memilih dengan betul.",
+    "Ingat 4: saiz sahaja tidak menentukan jisim; ulang buah dan penimbang, tiada contoh terputus. Misi Berjaya/aset dan bank penilaian dikekalkan."
+  ],
+  "voice": "Leda 3.8, PCM16 mono 24kHz, semua aset baharu dimulakan di Chromium; bukan penerimaan sebutan.",
+  "estimateCredits": 2.8499,
+  "actualCredits": 3.1319,
+  "firstAudio": {
+    "viewport": 390,
+    "clip": "teroka-0",
+    "playbackStartedAndAdvanced": true,
+    "matchingWavSha256": "9084b8ce81bde8bed28372c7a0af850a014deef975aaa71f2262884042f53bc1",
+    "title": "Buah mana lebih ringan?",
+    "bundleSha256": "9e82f8062d8f116828297379126770e58082200eacb6176301d342c621d551ae"
+  },
+  "browser": {
+    "scope": "Chromium actual Studio draf only, not live",
+    "width": 390,
+    "fullJourney": [
+      "Misi",
+      "Teroka 1–4",
+      "Cuba 1–2",
+      "Ingat 1–4",
+      "Pengukuhan 5",
+      "Misi Berjaya",
+      "Bonus 5"
+    ],
+    "changedClipsHeard": [
+      "teroka-0",
+      "teroka-buah-diletak",
+      "teroka-2",
+      "teroka-3",
+      "teroka-kotak-pemerhatian",
+      "ingat-3-teka",
+      "ingat-3-jawapan"
+    ],
+    "noNamedAnswerInTextAriaOrMappedAudioBeforeCorrect": true,
+    "noStaleAudioRequested": true,
+    "wrongThenCorrect": true,
+    "praiseBeforeReason": true,
+    "boxObservationGated": true,
+    "penutupUntouched": true,
+    "bundleSha256": "9e82f8062d8f116828297379126770e58082200eacb6176301d342c621d551ae"
+  },
+  "files": [
+    {
+      "slot": "teroka-0",
+      "text": "Di meja pondok ada betik dan mangga. Buah mana lebih ringan untuk bakul kecil? Saiz sahaja tak cukup untuk kita tahu. Jom guna penimbang. Tekan Lihat contoh seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a4106d652974fbbc5e5c2faffc036076_speech_21d4797e.audio",
+      "credits": 0.5357999999999999,
+      "estimatedCredits": 0.5088,
+      "wavSha256": "9084b8ce81bde8bed28372c7a0af850a014deef975aaa71f2262884042f53bc1",
+      "duration": 11.8,
+      "rms": 6310.38,
+      "fullScalePercent": 0.0113,
+      "voice": "Leda",
+      "model": "gemini_3_8_flash_tts"
+    },
+    {
+      "slot": "teroka-buah-diletak",
+      "text": "Kedua-dua buah sudah di atas penimbang. Perhatikan kedudukan kedua-dua piring.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/34f224c5a279000bbe1f6ff4c650ffc5_speech_cf399d43.audio",
+      "credits": 0.24159999999999998,
+      "estimatedCredits": 0.2362,
+      "wavSha256": "c51848ed86bb58873bbdececb331e34b48115c1aa620c89355535b21347a3aa9",
+      "duration": 5.32,
+      "rms": 7337.48,
+      "fullScalePercent": 0.00627,
+      "voice": "Leda",
+      "model": "gemini_3_8_flash_tts"
+    },
+    {
+      "slot": "teroka-2",
+      "text": "Dalam rajah ini, satu piring turun dan satu lagi naik. Objek pada piring yang turun lebih berat. Objek pada piring yang naik lebih ringan. Nanti kamu cuba sendiri dengan betik dan mangga. Tekan Lihat contoh seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/26dc1852fa2418bde74b695d3780a4a1_speech_18fadef3.audio",
+      "credits": 0.7244999999999999,
+      "estimatedCredits": 0.6603,
+      "wavSha256": "1e707588f0a252c52916010fb23d5494152c15d58e76f8b18263ccc66f9c7ff2",
+      "duration": 15.96,
+      "rms": 5784.19,
+      "fullScalePercent": 0.01227,
+      "voice": "Leda",
+      "model": "gemini_3_8_flash_tts"
+    },
+    {
+      "slot": "teroka-3",
+      "text": "Di pondok juga ada dua kotak, merah dan hijau. Suku letak satu kotak pada setiap piring. Cuba perhatikan kedudukan kedua-dua piring. Tekan Semak kedudukan piring.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a4606fc54778c2add5d1dd6112b38b00_speech_e4fe1acf.audio",
+      "credits": 0.5499999999999999,
+      "estimatedCredits": 0.4906,
+      "wavSha256": "56ad5d32a229e044709dc16475a12a96800150363604261661de3d28506d3bb9",
+      "duration": 12.12,
+      "rms": 6635.59,
+      "fullScalePercent": 0.04675,
+      "voice": "Leda",
+      "model": "gemini_3_8_flash_tts"
+    },
+    {
+      "slot": "teroka-kotak-pemerhatian",
+      "text": "Lihat, kedua-dua piring sama tinggi. Jika piring sama tinggi, kedua-dua objek sama berat. Sekarang giliran kamu. Tekan Pergi ke Cuba.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f51884e1cd161dfa3800b72993ec6c8c_speech_9183f99f.audio",
+      "credits": 0.4646,
+      "estimatedCredits": 0.40280000000000005,
+      "wavSha256": "a7cc648718247ff43d2457f706e5dc6c162d0715cb02a8064ae2268a5f4a757f",
+      "duration": 10.24,
+      "rms": 6247.6,
+      "fullScalePercent": 0.03743,
+      "voice": "Leda",
+      "model": "gemini_3_8_flash_tts"
+    },
+    {
+      "slot": "ingat-3-teka",
+      "text": "Bolehkah kita tahu buah yang lebih berat hanya dengan melihat saiz? Sentuh kad untuk semak.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a77bf7faccd6d8d1f7293116ceb0bef3_speech_e4f42a27.audio",
+      "credits": 0.2852,
+      "estimatedCredits": 0.27559999999999996,
+      "wavSha256": "a13d7375a35682f1989d83f19d93f2d74a27a5a67df78b0231ca339e1e711345",
+      "duration": 6.28,
+      "rms": 6797.85,
+      "fullScalePercent": 0.0146,
+      "voice": "Leda",
+      "model": "gemini_3_8_flash_tts"
+    },
+    {
+      "slot": "ingat-3-jawapan",
+      "text": "Tidak. Gunakan penimbang. Bandingkan kedudukan kedua-dua piring. Tekan Pergi ke Pengukuhan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5b9a420c0598a4b1d4f55adf191a0f51_speech_c9201d86.audio",
+      "credits": 0.3302,
+      "estimatedCredits": 0.27559999999999996,
+      "wavSha256": "206b78db71f9ed804dbc26a8985d94aaccfd3901e3e68648db290a54924b7150",
+      "duration": 7.28,
+      "rms": 7038.4,
+      "fullScalePercent": 0.00229,
+      "voice": "Leda",
+      "model": "gemini_3_8_flash_tts"
+    }
+  ]
+}
