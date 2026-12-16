@@ -21,6 +21,8 @@ test("all 723 baseline slots reconcile, and seven historical visual receipts can
  assert.equal(createHash("sha256").update(archivedBySource["src/components/lesson/SukatanDiagram.jsx"]).digest("hex"),"8b31c8b8c2f3faf216e442aec6cfcd9d52a4bd240c090aa1fb79f4eaf76fd7f3");
  archivedBySource["src/components/lesson/sukatanVisualCue.css"]=readFileSync(new URL("../docs/studyquest/evidence/bab6-sukatan-cue-visual-baseline.css.txt",import.meta.url),"utf8");
  assert.equal(createHash("sha256").update(archivedBySource["src/components/lesson/sukatanVisualCue.css"]).digest("hex"),"9319d7e6d09c03d089dd8e5a441e3583f5a9e7449b007e3e27e8a76b2e481cb9");
+ archivedBySource["src/components/lesson/Jisim3DProps.jsx"]=readFileSync(new URL("../docs/studyquest/evidence/bab6-jisim-3d-props-visual-baseline.jsx.txt",import.meta.url),"utf8");
+ assert.equal(createHash("sha256").update(archivedBySource["src/components/lesson/Jisim3DProps.jsx"]).digest("hex"),"6cb993ee14bad402de76287bd67270e2583b556876f12d581b5c84db4b2b39ee");
  const baselineSources=preflightProfiles[6].renderer.map(p=>archivedBySource[p]??readFileSync(new URL("../"+p,import.meta.url),"utf8"));
  const expected={
   "kenali-panjang":[0,91,0,3,0,0],"ukur-panjang":[13,96,0,0,0,0],
