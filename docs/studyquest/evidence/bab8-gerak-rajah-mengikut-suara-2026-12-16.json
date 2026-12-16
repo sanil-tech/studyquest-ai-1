@@ -1,0 +1,55 @@
+{
+  "scope": "isolated actual draft component; not live",
+  "bundleSha256": "dd24271fcd451d39ad86f454602bfd6216995d9d4f91c202c70a2af623cfd4a5",
+  "result": [
+    {
+      "id": "bab8-kumpul-data",
+      "width": 390,
+      "foci": [
+        {
+          "f": "four",
+          "t": 0.173344,
+          "animation": "sq-data-guide-arrive"
+        },
+        {
+          "f": "diagonal",
+          "t": 3.149717,
+          "animation": "sq-data-guide-draw"
+        },
+        {
+          "f": "five",
+          "t": 5.421988,
+          "animation": "sq-data-guide-arrive"
+        }
+      ],
+      "replayReset": true
+    },
+    {
+      "id": "bab8-piktograf",
+      "width": 320,
+      "reducedMotion": true,
+      "foci": [
+        {
+          "f": "title",
+          "t": 5.031244,
+          "animation": "none"
+        }
+      ]
+    },
+    {
+      "id": "bab8-kumpul-data",
+      "width": 320,
+      "muted": true,
+      "manualReset": true
+    }
+  ],
+  "method": "Exact unchanged authored URL + script + visual identity; existing PCM WAV hash, offline Malay ASR plus acoustic boundaries, actual play clock",
+  "sha256": {
+    "kumpulData": "5e74c1e5912e2796e5dfffb0f3bc5d13940cc9ca544c25eb2a1f785ac2970c76",
+    "piktograf": "c30e4da4caa7932993b42079a699361a223486d7bb74d783379c48cfb9cab4ff"
+  },
+  "tests": 18,
+  "viteBuild": "passed",
+  "production": false,
+  "unapplied": "Other Bab 8 examples including Selesaikan are not covered by this change. Source code visual fingerprint is updated; prior formal visual approval cannot be carried forward from old renderer."
+}
