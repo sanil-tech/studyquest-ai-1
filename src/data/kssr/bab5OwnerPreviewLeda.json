@@ -36,21 +36,21 @@
     "http_content_type": "application/octet-stream"
   },
   "soalan-0-stem": {
-    "script": "Pukul berapa Aina menyiram pokok di sekolah? Sentuh satu jawapan.",
-    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d32e864f925169be494e413a12a8799e_speech_9eca8146.audio",
+    "script": "Pukul berapa Aina siram pokok di sekolah? Sentuh satu jawapan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/002e116c5647b2b1598384ae57868ed9_speech_d51928a2.audio",
     "model": "gemini_3_8_flash_tts",
     "voice": "Leda",
-    "credits": 0.22499999999999998,
+    "credits": 0.22669999999999998,
     "format": "PCM16 mono 24000 Hz",
-    "sha256": "91879e79082a4325ef8cff142093e83d3b8c847ee1da840835cd42dc16f9d8e4",
-    "seconds": 4.96,
-    "bytes": 245840,
-    "voice_activity_seconds": 3.66,
-    "first_voiced_s": 0.2,
-    "last_voiced_s": 4.72,
-    "rms_dbfs": -12.6,
+    "sha256": "72fa403b4d263dc3c044ee7a8e33b9eeae0ccaa944146774cabad2f56e6754dc",
+    "seconds": 5,
+    "bytes": 247760,
+    "voice_activity_seconds": 3.56,
+    "first_voiced_s": 0.26,
+    "last_voiced_s": 4.84,
+    "rms_dbfs": -14.3,
     "peak": 32768,
-    "saturated_percent": 0.122,
+    "saturated_percent": 0.04,
     "http_content_type": "application/octet-stream"
   }
 }
