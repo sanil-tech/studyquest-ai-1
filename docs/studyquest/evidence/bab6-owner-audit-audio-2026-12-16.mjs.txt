@@ -1,0 +1,65 @@
+import {chromium} from 'playwright-core';import sp from '@sparticuz/chromium';import fs from 'node:fs';import assert from 'node:assert/strict';import crypto from 'node:crypto';
+const root='/tmp/sq-bab6-owner-audit/browser',m=JSON.parse(fs.readFileSync(root+'/audio-map.json')),wav=JSON.parse(fs.readFileSync(root+'/audio-sha.json'));
+const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
+const b=await chromium.launch({args:[...sp.args,'--autoplay-policy=no-user-gesture-required'],executablePath:await sp.executablePath()});
+const result=[];
+try{
+ for(const id of ['ukur-panjang','kenali-cecair','kenali-panjang']){
+  const p=await b.newPage({viewport:{width:390,height:900},reducedMotion:'reduce'});
+  p.setDefaultTimeout(6500);
+  await p.addInitScript(()=>{window.started=[];document.addEventListener('playing',e=>{if(e.target.tagName==='AUDIO')window.started.push(e.target.currentSrc);},true);});
+  await p.route('**/*',async r=>{
+   const u=new URL(r.request().url());if(wav[u.href]){
+    const bytes=fs.readFileSync(root+'/'+sha(u.href)+'.wav');assert.equal(sha(bytes),wav[u.href].sha256);
+    return r.fulfill({body:bytes,contentType:'audio/wav'});
+   }
+   if(u.hostname==='127.0.0.1'&&fs.existsSync(root+'/site'+u.pathname))return r.fulfill({path:root+'/site'+u.pathname});
+   return r.abort();
+  });
+  const tap=n=>p.getByRole('button',{name:n,exact:true}).last().click();
+  const act=n=>p.getByRole('group',{name:'Pilihan tindakan',exact:true}).getByRole('button',{name:n,exact:true}).click();
+  const heard=(url,repeat=1)=>p.waitForFunction(([url,repeat])=>window.started.filter(x=>x===url).length>=repeat,[url,repeat],{timeout:13000});
+  const checkText=t=>p.getByText(t,{exact:typeof t==='string'}).first().waitFor({state:'attached'});
+  await p.goto('http://127.0.0.1:8876/index.html?misi='+id);
+  await tap('Suara Suku: Hidup');await tap('Mulakan Pengembaraan');
+  if(id==='kenali-panjang')await tap('Rapatkan reben');
+  for(let i=0;i<3;i++)await tap('Lihat contoh seterusnya');
+  await tap('Pergi ke Cuba');
+  if(id==='ukur-panjang'){
+   for(let i=1;i<=4;i++)await act('Tempat '+i);
+   await tap('Cuba seterusnya');
+   await tap('Suara Suku: Mati');
+   const a=m[id].clips['cuba-1-0'];assert.ok(a);
+   const before=await heard(a);
+   await p.locator('audio[data-suku-voice]').evaluate(x=>{x.setAttribute('data-audit-instance','current');});
+   await act('Tambah satu klip');
+   assert.equal(await p.locator('audio[data-audit-instance="current"][src="'+a+'"]').count(),1,'ordinary tap must retain the existing player');
+   assert.equal(await p.locator('[data-cuba-praise]').count(),0);
+   await act('Sudah penuh');await checkText(/^Cuba lagi\./);
+   assert.equal(await p.locator('audio[data-audit-instance="current"]').count(),0,'retry must replace normal narration');
+   await tap('Dengar soalan dan pilihan semula');await heard(a,2);
+   for(let i=0;i<3;i++)await act('Tambah satu klip');await act('Sudah penuh');
+   await checkText('Sekarang ukur jalur hijau dengan cara yang sama.');
+   result.push({id,continuousPlayerOnTap:true,retryThenExplicitReplay:true,advancedOnlyWhenFourClips:true,expectedWav:wav[a]});
+  }else if(id==='kenali-cecair'){
+   await tap('Suara Suku: Mati');
+   const a=m[id].takes['cuba-0-0']?.intro||m[id].takes['cuba-0-0']?.url||m[id].clips['cuba-0-0'];assert.ok(a);
+   await heard(a);await act('Jag B');await checkText('Cuba lagi. Sentuh gambar jag yang kosong.');
+   await heard(a,2);
+   assert.equal(await p.locator('[data-cuba-praise]').count(),0);
+   await act('Jag A');await checkText('Pilih butang Tanda setengah untuk isi Jag A.');
+   result.push({id,wrongAudioRestartsExactEmptyJugStep:true,noPraiseOnWrong:true,nextHalfFillOnlyAfterRight:true,expectedWav:wav[a]});
+  }else{
+   await act('Hujung kiri reben biru');
+   const second=()=>p.getByRole('group',{name:'Pilihan tindakan',exact:true});
+   assert.equal(await second().getByRole('button',{name:'Hujung kiri reben biru',exact:true}).count(),0);
+   await tap('Suara Suku: Mati');
+   const a=m[id].clips['cuba-0-1'],yellow=m[id].clips['cuba-0-1-pilihan-0'];
+   await heard(a);await heard(yellow);await tap('Dengar soalan dan pilihan semula');await heard(yellow,2);
+   const played=await p.evaluate(()=>window.started);assert.deepEqual(played,[a,yellow,a,yellow]);
+   result.push({id,secondChoiceAudioExactlyOneYellow:true,explicitReplayNoBlue:true,expectedWav:wav[yellow]});
+  }
+  await p.close();
+ }
+ console.log(JSON.stringify({scope:'Chromium native playback/choice behavior, fetched existing PCM16 WAVs hash-checked; pronunciation not assessed',result}));
+}finally{await b.close();}

@@ -1,0 +1,683 @@
+{
+  "dateLocal": "2026-12-16",
+  "scope": "Bab 6 draf Studio sahaja. Pemapar semasa dalam Chromium terasing; tiada akaun murid sebenar, rekod atau tindakan penerbitan.",
+  "sourceCommit": "db6f79140ea03b41c3eae2b26713f47205f7bfec",
+  "fixtureBundleSha256": "a7054db02b5c0f3550e479a8c060239857bf8a88370c1b8fa3fc09af6dff24fb",
+  "testedRendererInputs": {
+    "src/data/kssr/studioCubaPraise.mjs": "3bd1d06f12c710accc3cd1177184b5bb87a1693b0e7124ab0f70f4d94354381e",
+    "src/data/kssr/bab6CubaPraiseAssets.json": "8981ab66441e662bd8f15e38ec63127f68e59540e903665026b60bbe0370add4",
+    "src/data/kssr/bab6JisimFruitStory.mjs": "b843be404a208e3f3aec2003d17e483eb968040e00aa7814aed4ce1e9bf514a4",
+    "base44/shared/studioVerifiedContracts.mjs": "8e74ee74b2a193140d8715ad75415555a1638e6c697907575881d6ab120e036d",
+    "src/data/kssr/bab6RibbonPracticePreview.mjs": "58fde342518553c3eca4594715663301f207695b73fed017e387aca5b0e281a1",
+    "src/lib/diagramTeacherTimeline.mjs": "2972b58a2f875883ea5b4938dac923e2c9572c6a30549b693c67d789bcb812bf",
+    "src/data/kssr/bab6MassRecordTeacherCue.mjs": "45f9c2adc6d587afa6c62179e931724f89829188e1960e437c6e2217763b8a23",
+    "src/data/kssr/bab6RibbonTeacherCue.mjs": "5971a329ba17daa995da98ce507127301b8ffee45b5fe82f3c7d410aa8b1c6ad",
+    "src/data/kssr/bab6InteractionAudio.mjs": "786cf84eaf15144aa658f2a32333aff06cab8a728817fbc5d2fdab52d967d86f",
+    "src/data/kssr/bab6StudioAudioCorrections.json": "d4ab003e4753c96dbc9ce9b3667fbe5e304c5b3f2c14b0073789b857972fc1f7",
+    "src/data/kssr/applyBab6StudioAudioCorrections.mjs": "daebb57d0308c9da8124443409865928765ecae58623b4434762b1cec5811491",
+    "src/lib/sukatanMassPreview.mjs": "e3bf50e2ddea686e144d1e4f25cb64cf7ddb4e06206b20bc1318ee4a5af269c4",
+    "src/lib/sukatanIndependentMeasure.mjs": "3b9f7fcb2f946c3f917d985434a9eb32fb03885dd4b41ce02e8e9c3e36b97147",
+    "src/data/kssr/tambahTolakTahun1.mjs": "c44c6b52b01173cb0d04cb1a170745cc9e1b1d48e4f0fa14071af06e50174385",
+    "src/components/studyQuestPreviewCards.css": "6f5d584e14353ef64869f4d92f194b0429302259a1328cbb3fbf79582f334b4e",
+    "src/components/StudyQuestPreviewTrail.jsx": "b99f537385f20d1053eb6924df666168dadcbd47520fe22082c8b58a082f2380",
+    "src/components/wang/wangButtons.mjs": "a701c94ac5c78d942c92c3c80bf6972ad74478b6fc95b4ea6c9060c19b6ce006",
+    "src/components/wang/WangNarration.jsx": "7ce654e1ea0d087eeea602bdf9d29bd834e6b67c51eedb20689f332acc316f8a",
+    "src/assets/images/suku_penyu_mascot_1785919182374.jpg": "f201bd301942403b1eb3f3fa4db73c20fcf8be0f803a7c93652d3b7c88b2cb29",
+    "src/components/lesson/sukatanVisualCue.css": "7f586e8469cbff2d99c166d233a810b861ef12d83478986c4430480993a6cc0c",
+    "src/assets/images/sukatan-jengkal-realistik.jpg": "b09788d19fa5b262c5bba0e7035cf6083a8b3bfde65c74883ab0a8eaeb7cee77",
+    "src/assets/images/sukatan-langkah-realistik.jpg": "92dce68feff8d5b26f24fa8ed250aef6b97615bbcede6971bc2e36f816f681ea",
+    "src/assets/images/sukatan-depa-realistik.jpg": "2ee2fca7f84636c296b0a15dffdab63e052fa77d92405982da44ef391d84b91a",
+    "src/components/lesson/sukatanBodyArt.mjs": "48bd915700ca9c4135e144f2b32693018d3e2be7b6395e3b1b90fede2c0ccdd6",
+    "src/components/lesson/SukatanBodyVisual.jsx": "d869024333580203b67073613724314920e23dfed77b73ab52ec7b30bccf0f75",
+    "src/components/lesson/panjang3DAtlas.mjs": "7df4a7102b7a6ed625ca365430f658ab47d9a879dfd87ac23724930324938d0a",
+    "src/components/lesson/Panjang3DProps.jsx": "3f6d1fe4af54b7602dadbe76290a1d32270eb57111bd71fafcfbca21fa850952",
+    "src/components/lesson/jisim3DAtlas.mjs": "54202a14b039c34e8000f7cf983fc7a7ac3f77ddef7c829252eb6b9a3d81deb7",
+    "src/components/lesson/Jisim3DProps.jsx": "58bc6747881169a571b548e8c386973bd1b2e2bb0e6f4e0023fe4daf098a5467",
+    "src/components/lesson/SukatanDiagram.jsx": "af3db35a1610b34ecd4ce9418e581cfefa7f81605235078b6e486546d7667e8d",
+    "src/components/lesson/SukatanStoryHero.jsx": "c652f06641b48accc660be145cd5fad2bee53d4d90b929deb970a54efaad5b3e",
+    "src/components/lesson/sukatanStoryDraftArt.mjs": "1857bf2b7d1afafdee785c56db96a48377f8574c7fc9f1f0fd2feee55d9d4a1c",
+    "src/data/kssr/bab5ChoiceMasterIndex.json": "e87d4b8cdfd41e2c9e92d2a8f7d362cd4a168dbe56370ce62fac0cae28ba162b",
+    "src/lib/spokenChoicePlan.mjs": "984008312be83278dff556dc0e8b856960e845535065f3b69ed985fc66aaf91e",
+    "src/components/lesson/spokenChoiceButtons.css": "f007cf8567560090cd837f22f8294b862ab3af590dbe5b55be2f2c4f3dfe4b86",
+    "src/components/lesson/SpokenChoiceButtons.jsx": "93d5c1c6894da7d928ad35d09b9728ea1142bd5a97c16f1213c0b1f67cc35d8d",
+    "src/components/lesson/missionCelebrationDialog.css": "931c8e35f64233e2a9770e14cdb8295dab767b6d085b1e860e7b952c006b3ad5",
+    "src/components/lesson/MissionCelebrationDialog.jsx": "56509584f8b979ac72cf7c4a6d822f6bb49291db487f624b6d9773edf708658f",
+    "src/assets/badges/langkah-pertama.webp": "2aa8f9c9b0cd23d35fa94aa8dfa0cac4e5ce3bc7e5841938f2ee5826245e02d8",
+    "base44/shared/firstMissionBadge.mjs": "3be1d0b0addfbc382a24b45d4560df8b92ceae70605ed9f0bf4c643814ac2fc2",
+    "src/components/student/BadgeArtwork.jsx": "4228645e7e6b5fba50f734b0e8cae99ce6e83cc84cbed599c0fc093eca297b7c",
+    "src/lib/utils.js": "e7e769f4fcab93428ab278d8d1da5914cfdef778e9a7ea9eaa46ddd53ccaa1e3",
+    "src/components/ui/dialog.jsx": "50a7cc4ae5ce0f2527662ed9742d35b8c4933d1629a2740b26890793aee00742",
+    "src/lib/sukuActionTarget.mjs": "27e32a0b78974826911fe92994a485da21b22057f02812212cd7417f34686339",
+    "src/components/ui/use-toast.jsx": "6331baa9a1c00e304335c888086031c31939c318ee5870cac8c733242248fc7a",
+    "src/lib/app-params.js": "d0c8c149528b705355dbc842096b6662df4610eba1f356285fee74211fc580d3",
+    "src/api/base44Client.js": "03f84ad2f44b5c84bb87b7bb7810c373721c8131d562e5960d635d6d5374ca5f",
+    "src/lib/malaySpeechFormatter.js": "ffcffe8c4a2c6acccfab38c662fa32bf57adbb8d800657de1c07c0eedd6ca151",
+    "src/lib/sukuPenyuAudioManifest.js": "380c6b3fc119155995a0aa3ec2b355215532dcf379d9798973f0775c43effbab",
+    "src/lib/teacherVoice.js": "13b70f0992758ac9cc8ba2a138bb8e1d910d7a24cb8222867ed0b2b157a0ace3",
+    "src/lib/skylerPilot.mjs": "c18ca3e5f607b475ae592a2d6057c67dd9a2a394ab6b32f367afcab5d5ca86d8",
+    "src/assets/images/rpg_mascot_skyler_eagle_1796126330859.jpg": "5824ec5d68c8df0ab89a41f47c3dce595903c5e09fab3779ba5d1501e27dfc7d",
+    "src/assets/audio/skyler/welcome.mp3": "fe8102b867371df82242a3c5bf41c635cc6da71831585b407ddff02b322710c7",
+    "src/assets/audio/skyler/hint.mp3": "2b0bdc2a75c62ad25ec098d34a62061b49975beecb54955fc98bba86556200f0",
+    "src/assets/audio/skyler/story.mp3": "4f9ea192778afa97bc79d1a7598d60ef938e5e82e89f0bba4a0cbfb53e2f6b09",
+    "src/assets/audio/skyler/round.mp3": "49430502dde6b8c88793d52a389637e3085a4a0a404982672e6d23b2f3468e04",
+    "src/assets/audio/skyler/lesson.mp3": "2a3133ebb38b9a50698ce0178f7bf08dc2443063bfa39b677207a068cc3528e7",
+    "src/assets/audio/skyler/wallet.mp3": "ab2e0e99bca6042d4ff73789738684526807f82c7af9e6e0b450537f9c2b494f",
+    "src/assets/audio/skyler/badges.mp3": "41b48a918298df998bd809303277953b2025a490e0eeb593fc115a4325d975c9",
+    "src/components/student/SkylerStoryCard.jsx": "dc5f8d06dce945eeea94adde642afdc5d6db5a34f22b5f3bf1989cb43241115c",
+    "src/assets/images/rpg_mascot_numerix_owl_1796126330314.jpg": "72fb35bfe8c95d38c644a0047af312d5c95bbab48ec747505196f64a33360a2d",
+    "src/assets/images/rpg_mascot_lexis_fox_1796126329001.jpg": "aa63f6c7c36a49de640a2ea1076493b6935b3fe0495821b98e27f1f474c14426",
+    "src/assets/images/rpg_mascot_sparky_mouse_1796126330030.jpg": "b95e102241778e5b21fa7561ad8fabe082f8bde3a1edc5c58171fe764b59ff31",
+    "src/assets/images/rpg_mascot_shelldon_turtle_1796126331012.jpg": "f5eef84598a3befbba072d462d6451af1f0e5934f4a19b79cb737b918e293483",
+    "src/assets/images/rpg_mascot_rimau_tiger_1796126331413.jpg": "0e23c37e81d51abc52bacc29ceda378437350e8773b3ecacad5db2ac8c43a35a",
+    "src/lib/avatarSystem.js": "37c38c027dcb1f34d07d435e8bc8afb83c40a5ed9175d283d34860607e6dcc20",
+    "src/lib/subtopicRewardPresentation.mjs": "f664455568fd6cf520719059114c041617e476f5601a41aaf178828e7c74763f",
+    "src/lib/sukuMissionCopy.mjs": "f477c368672e1d762d181eab16be4888c47cdee893f2758712009320881b628c",
+    "src/lib/subtopicRewardSound.mjs": "9665c4ad8e5282c30a06492b4b2b36664b5d91f48b6928ccb231f86fe71cd705",
+    "src/assets/audio/studyquest-syiling-ting.wav": "4fdba08c1a88b6bf21ed58ad8303afdd3b019848a79b02002c47446bdd2514b0",
+    "src/assets/audio/studyquest-sambutan-ceria.mp3": "29ed21110c7d92447f67fbb2079f8dec7e887cea83229c8f2e161cf933e92813",
+    "src/assets/audio/studyquest-numerix-menetas.wav": "2e2b1f181800f32a52df4a9938e2b95f938bb66e27c778051b868eb250d13899",
+    "src/lib/achievements.js": "d0bc66f0c044781bd9fdbdca30a77881b505f4fdc38c7c7beeebc21bec69e823",
+    "src/lib/studentRewardArt.mjs": "4a646a2bafeb11c294ebc654ac4302404cc749861257db8fbbecd3c3c4deb752",
+    "src/components/lesson/subtopicRewardNotice.css": "9fc4e6863e7d62edcb2ff1f591d9aedafdb0a7f70cd8392530e49b3295c8b6db",
+    "src/components/lesson/SubtopicRewardNotice.jsx": "36311b727fb5336f4cc38b78f7e90c2ed2cb259a1df4e6e10621be3456ec95a7",
+    "src/lib/missionClosingFlow.mjs": "d458f5b2cc20adf2caf5fb1c7f66f18f8779af17e155b67c350d54ce16c117a3",
+    "src/components/lesson/MissionEndReward.jsx": "479b128222fb8be4bab505987cf993ebbd256336cef013c870a3d8eb5b9f0233",
+    "src/components/lesson/StudioDraftJourney.jsx": "85fd0484ff87038e8130e00d4b761f0c7dc695796627da449779eca6c36fda62",
+    "src/data/kssr/draf-studio-bab6.json": "0bb39171bad4b155102f0d5f064abab9268b63795ffe6c57b10de5f7938acd47",
+    "src/data/kssr/sukatanLedaClips.json": "dd333b3226a9d994dcd8ba2c2776c489196e19889d875783d765b69a33839851",
+    "src/data/kssr/bab6Leda38DraftClips.json": "b3707dcdb64b374f27925b4b738ed826145f98d709d9da23c576524b46461801",
+    "src/data/kssr/bab6Leda38DraftTakes.json": "e3ba45b9c2a30c9d6225a10a697a7ccc12c73dac4b20697e2a6723e20afdeb50",
+    "src/data/kssr/bab6StoryPreflight.mjs": "0fee08e37a9b0914d3db20ec0b73cde20b2f3aeb48ff19999555aa78c20065b9",
+    "src/data/kssr/draftStudioAdapter.mjs": "be458e1f73e1135b4bcae7a9408e7c06a68a48f2b594cabbcfde7b01944b621b"
+  },
+  "runnerSha256": "a121613eb226ff6bde7d456077601e7893cbcaac62fe155498eb1f53a2cae921",
+  "fixtureSourceSha256": "17ec96632d79364e38e2bfb8083ad1840aa8c763eae73831bff1102f635acb00",
+  "representativeAudioRunnerSha256": "a60c26f2a8b32662f5b222845acd77498da13b244c544f1f250fc17de21cb5e5",
+  "questionCheck": "7 misi × 5 Pengukuhan + 5 Bonus. Tiada pilihan serupa dalam semakan inventori Unicode; jawapan dan aset pengarang tidak diubah.",
+  "results": {
+    "automated": {
+      "passed": 77,
+      "failed": 0,
+      "build": "Vite exit 0"
+    },
+    "browser": {
+      "scope": "Isolated Chromium draft with fixture; no real pupil or publish. Full journey muted for deterministic interactions; audio coverage tested separately.",
+      "bundleSha256": "a7054db02b5c0f3550e479a8c060239857bf8a88370c1b8fa3fc09af6dff24fb",
+      "report": [
+        {
+          "id": "kenali-panjang",
+          "width": 320,
+          "reducedMotion": "reduce",
+          "full5plus5": true,
+          "wrongCuba": true,
+          "wrongCore": true,
+          "choiceRemoved": [
+            "Hujung kiri reben biru"
+          ],
+          "correctPraise": true,
+          "opening": {
+            "fallback": true,
+            "asset": null,
+            "loaded": false,
+            "caption": "Papan tanda kosong. Dua reben ada di atas meja."
+          },
+          "ending": {
+            "fallback": true,
+            "asset": null,
+            "loaded": false,
+            "caption": "Reben biru sudah menghias papan tanda."
+          },
+          "measure": {
+            "width": 320,
+            "scroll": 320,
+            "reduce": true
+          }
+        },
+        {
+          "id": "kenali-panjang",
+          "width": 390,
+          "reducedMotion": "no-preference",
+          "full5plus5": true,
+          "wrongCuba": true,
+          "wrongCore": true,
+          "choiceRemoved": [
+            "Hujung kiri reben biru"
+          ],
+          "correctPraise": true,
+          "opening": {
+            "fallback": false,
+            "asset": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/d4dccc42aa561908cc6041eaa641ee7b_generated_08c40c6e.jpg",
+            "loaded": true,
+            "caption": "Papan tanda kosong. Dua reben ada di atas meja."
+          },
+          "ending": {
+            "fallback": false,
+            "asset": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/2bfcec3a6b439d81411b20cacbbe8ae3_generated_4b83df61.jpg",
+            "loaded": true,
+            "caption": "Reben biru sudah menghias papan tanda."
+          },
+          "measure": {
+            "width": 390,
+            "scroll": 390,
+            "reduce": false
+          }
+        },
+        {
+          "id": "ukur-panjang",
+          "width": 320,
+          "reducedMotion": "reduce",
+          "full5plus5": true,
+          "wrongCuba": true,
+          "wrongCore": true,
+          "choiceRemoved": [],
+          "correctPraise": true,
+          "opening": {
+            "fallback": true,
+            "asset": null,
+            "loaded": false,
+            "caption": "Jalur kuning dan biru belum dipasang pada jambatan."
+          },
+          "ending": {
+            "fallback": true,
+            "asset": null,
+            "loaded": false,
+            "caption": "Jalur biru sudah menjadi jambatan mainan."
+          },
+          "measure": {
+            "width": 320,
+            "scroll": 320,
+            "reduce": true
+          }
+        },
+        {
+          "id": "ukur-panjang",
+          "width": 390,
+          "reducedMotion": "no-preference",
+          "full5plus5": true,
+          "wrongCuba": true,
+          "wrongCore": true,
+          "choiceRemoved": [],
+          "correctPraise": true,
+          "opening": {
+            "fallback": false,
+            "asset": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/d71182fd82b1f37edc42abbeaacd0785_generated_f2afbf6a.jpg",
+            "loaded": true,
+            "caption": "Jalur kuning dan biru belum dipasang pada jambatan."
+          },
+          "ending": {
+            "fallback": false,
+            "asset": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/472b03b35be7412be828eea309802fa2_generated_bdf7443d.jpg",
+            "loaded": true,
+            "caption": "Jalur biru sudah menjadi jambatan mainan."
+          },
+          "measure": {
+            "width": 390,
+            "scroll": 390,
+            "reduce": false
+          }
+        },
+        {
+          "id": "kenali-jisim",
+          "width": 320,
+          "reducedMotion": "reduce",
+          "full5plus5": true,
+          "wrongCuba": true,
+          "wrongCore": true,
+          "choiceRemoved": [
+            "Betik",
+            "Kotak merah"
+          ],
+          "correctPraise": true,
+          "opening": {
+            "fallback": true,
+            "asset": null,
+            "loaded": false,
+            "caption": "Betik dan mangga ada di sebelah bakul kosong."
+          },
+          "ending": {
+            "fallback": true,
+            "asset": null,
+            "loaded": false,
+            "caption": "Mangga sudah dimasukkan ke dalam bakul."
+          },
+          "measure": {
+            "width": 320,
+            "scroll": 320,
+            "reduce": true
+          }
+        },
+        {
+          "id": "kenali-jisim",
+          "width": 390,
+          "reducedMotion": "no-preference",
+          "full5plus5": true,
+          "wrongCuba": true,
+          "wrongCore": true,
+          "choiceRemoved": [
+            "Betik",
+            "Kotak merah"
+          ],
+          "correctPraise": true,
+          "opening": {
+            "fallback": false,
+            "asset": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/acdeade70b8e4b8f57257e52e6750737_generated_c9724509.jpg",
+            "loaded": true,
+            "caption": "Betik dan mangga ada di sebelah bakul kosong."
+          },
+          "ending": {
+            "fallback": false,
+            "asset": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/090842a996bf36453f547e6073509617_generated_b1b7471b.jpg",
+            "loaded": true,
+            "caption": "Mangga sudah dimasukkan ke dalam bakul."
+          },
+          "measure": {
+            "width": 390,
+            "scroll": 390,
+            "reduce": false
+          }
+        },
+        {
+          "id": "ukur-jisim",
+          "width": 320,
+          "reducedMotion": "reduce",
+          "full5plus5": true,
+          "wrongCuba": true,
+          "wrongCore": true,
+          "choiceRemoved": [],
+          "correctPraise": true,
+          "opening": {
+            "fallback": true,
+            "asset": null,
+            "loaded": false,
+            "caption": "Bunyi air sungai kedengaran dari denai. Di atas tikar, ada dua kantung. Hanya satu akan ikut mereka."
+          },
+          "ending": {
+            "fallback": true,
+            "asset": null,
+            "loaded": false,
+            "caption": "Adam meletakkan kantung hijau di dalam dulang. Kantung merah ditinggalkan di atas tikar."
+          },
+          "measure": {
+            "width": 320,
+            "scroll": 320,
+            "reduce": true
+          }
+        },
+        {
+          "id": "ukur-jisim",
+          "width": 390,
+          "reducedMotion": "no-preference",
+          "full5plus5": true,
+          "wrongCuba": true,
+          "wrongCore": true,
+          "choiceRemoved": [],
+          "correctPraise": true,
+          "opening": {
+            "fallback": false,
+            "asset": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/547faedccfe74eaa577f30d649254db2_generated_01c43e93.jpg",
+            "loaded": true,
+            "caption": "Bunyi air sungai kedengaran dari denai. Di atas tikar, ada dua kantung. Hanya satu akan ikut mereka."
+          },
+          "ending": {
+            "fallback": false,
+            "asset": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/230c8bc82060442f191ab2c645c5c21c_generated_8cefb41c.jpg",
+            "loaded": true,
+            "caption": "Adam meletakkan kantung hijau di dalam dulang. Kantung merah ditinggalkan di atas tikar."
+          },
+          "measure": {
+            "width": 390,
+            "scroll": 390,
+            "reduce": false
+          }
+        },
+        {
+          "id": "kenali-cecair",
+          "width": 320,
+          "reducedMotion": "reduce",
+          "full5plus5": true,
+          "wrongCuba": true,
+          "wrongCore": true,
+          "choiceRemoved": [],
+          "correctPraise": true,
+          "opening": {
+            "fallback": false,
+            "asset": "/studyquest-draft/sukatan/air-di-pondok-rehat-misi.webp",
+            "loaded": true,
+            "caption": "Empat jag serupa di atas meja. Jag A masih kosong.Jag A: kosongJag B: sukuJag C: setengahJag D: penuh"
+          },
+          "ending": {
+            "fallback": false,
+            "asset": "/studyquest-draft/sukatan/air-di-pondok-rehat-misi-berjaya.webp",
+            "loaded": true,
+            "caption": "Jag A kini berisi setengah.Jag A: setengahJag B: sukuJag C: setengahJag D: penuh"
+          },
+          "measure": {
+            "width": 320,
+            "scroll": 320,
+            "reduce": true
+          }
+        },
+        {
+          "id": "kenali-cecair",
+          "width": 390,
+          "reducedMotion": "no-preference",
+          "full5plus5": true,
+          "wrongCuba": true,
+          "wrongCore": true,
+          "choiceRemoved": [],
+          "correctPraise": true,
+          "opening": {
+            "fallback": false,
+            "asset": "/studyquest-draft/sukatan/air-di-pondok-rehat-misi.webp",
+            "loaded": true,
+            "caption": "Empat jag serupa di atas meja. Jag A masih kosong.Jag A: kosongJag B: sukuJag C: setengahJag D: penuh"
+          },
+          "ending": {
+            "fallback": false,
+            "asset": "/studyquest-draft/sukatan/air-di-pondok-rehat-misi-berjaya.webp",
+            "loaded": true,
+            "caption": "Jag A kini berisi setengah.Jag A: setengahJag B: sukuJag C: setengahJag D: penuh"
+          },
+          "measure": {
+            "width": 390,
+            "scroll": 390,
+            "reduce": false
+          }
+        },
+        {
+          "id": "sukat-cecair",
+          "width": 320,
+          "reducedMotion": "reduce",
+          "full5plus5": true,
+          "wrongCuba": true,
+          "wrongCore": true,
+          "choiceRemoved": [],
+          "correctPraise": true,
+          "opening": {
+            "fallback": false,
+            "asset": "/studyquest-draft/sukatan/air-untuk-pokok-misi.webp",
+            "loaded": true,
+            "caption": "Bekas A, bekas B dan satu cawan. Pokok belum disiram.Bekas A: tinggi dan sempitBekas B: rendah dan lebar"
+          },
+          "ending": {
+            "fallback": false,
+            "asset": "/studyquest-draft/sukatan/air-untuk-pokok-misi-berjaya.webp",
+            "loaded": true,
+            "caption": "Bekas yang sama dan pokok sudah disiram.Bekas A: 4 cawanBekas B: 6 cawan"
+          },
+          "measure": {
+            "width": 320,
+            "scroll": 320,
+            "reduce": true
+          }
+        },
+        {
+          "id": "sukat-cecair",
+          "width": 390,
+          "reducedMotion": "no-preference",
+          "full5plus5": true,
+          "wrongCuba": true,
+          "wrongCore": true,
+          "choiceRemoved": [],
+          "correctPraise": true,
+          "opening": {
+            "fallback": false,
+            "asset": "/studyquest-draft/sukatan/air-untuk-pokok-misi.webp",
+            "loaded": true,
+            "caption": "Bekas A, bekas B dan satu cawan. Pokok belum disiram.Bekas A: tinggi dan sempitBekas B: rendah dan lebar"
+          },
+          "ending": {
+            "fallback": false,
+            "asset": "/studyquest-draft/sukatan/air-untuk-pokok-misi-berjaya.webp",
+            "loaded": true,
+            "caption": "Bekas yang sama dan pokok sudah disiram.Bekas A: 4 cawanBekas B: 6 cawan"
+          },
+          "measure": {
+            "width": 390,
+            "scroll": 390,
+            "reduce": false
+          }
+        },
+        {
+          "id": "selesaikan-sukatan",
+          "width": 320,
+          "reducedMotion": "reduce",
+          "full5plus5": true,
+          "wrongCuba": true,
+          "wrongCore": true,
+          "choiceRemoved": [],
+          "correctPraise": true,
+          "opening": {
+            "fallback": false,
+            "asset": "/studyquest-draft/sukatan/siapkan-pondok-misi.webp",
+            "loaded": true,
+            "caption": "Tali, beg dan jag air tersedia untuk menyiapkan pondok."
+          },
+          "ending": {
+            "fallback": false,
+            "asset": "/studyquest-draft/sukatan/siapkan-pondok-misi-berjaya.webp",
+            "loaded": true,
+            "caption": "Tali sudah dipasang. Beg ringan sudah dipilih. Pokok sudah disiram.Tali A: 5 klipBeg D: 3 kiubJag B: 4 cawan"
+          },
+          "measure": {
+            "width": 320,
+            "scroll": 320,
+            "reduce": true
+          }
+        },
+        {
+          "id": "selesaikan-sukatan",
+          "width": 390,
+          "reducedMotion": "no-preference",
+          "full5plus5": true,
+          "wrongCuba": true,
+          "wrongCore": true,
+          "choiceRemoved": [],
+          "correctPraise": true,
+          "opening": {
+            "fallback": false,
+            "asset": "/studyquest-draft/sukatan/siapkan-pondok-misi.webp",
+            "loaded": true,
+            "caption": "Tali, beg dan jag air tersedia untuk menyiapkan pondok."
+          },
+          "ending": {
+            "fallback": false,
+            "asset": "/studyquest-draft/sukatan/siapkan-pondok-misi-berjaya.webp",
+            "loaded": true,
+            "caption": "Tali sudah dipasang. Beg ringan sudah dipilih. Pokok sudah disiram.Tali A: 5 klipBeg D: 3 kiubJag B: 4 cawan"
+          },
+          "measure": {
+            "width": 390,
+            "scroll": 390,
+            "reduce": false
+          }
+        }
+      ],
+      "failures": []
+    },
+    "forcedLocalStoryFallback": {
+      "scope": "Isolated Chromium draft with fixture; no real pupil or publish. Full journey muted for deterministic interactions; audio coverage tested separately.",
+      "bundleSha256": "a7054db02b5c0f3550e479a8c060239857bf8a88370c1b8fa3fc09af6dff24fb",
+      "report": [
+        {
+          "id": "kenali-cecair",
+          "width": 320,
+          "reducedMotion": "reduce",
+          "full5plus5": true,
+          "wrongCuba": true,
+          "wrongCore": true,
+          "choiceRemoved": [],
+          "correctPraise": true,
+          "opening": {
+            "fallback": true,
+            "asset": null,
+            "loaded": false,
+            "caption": "Empat jag serupa di atas meja. Jag A masih kosong.Jag A: kosongJag B: sukuJag C: setengahJag D: penuh"
+          },
+          "ending": {
+            "fallback": true,
+            "asset": null,
+            "loaded": false,
+            "caption": "Jag A kini berisi setengah.Jag A: setengahJag B: sukuJag C: setengahJag D: penuh"
+          },
+          "measure": {
+            "width": 320,
+            "scroll": 320,
+            "reduce": true
+          }
+        },
+        {
+          "id": "sukat-cecair",
+          "width": 320,
+          "reducedMotion": "reduce",
+          "full5plus5": true,
+          "wrongCuba": true,
+          "wrongCore": true,
+          "choiceRemoved": [],
+          "correctPraise": true,
+          "opening": {
+            "fallback": true,
+            "asset": null,
+            "loaded": false,
+            "caption": "Bekas A, bekas B dan satu cawan. Pokok belum disiram.Bekas A: tinggi dan sempitBekas B: rendah dan lebar"
+          },
+          "ending": {
+            "fallback": true,
+            "asset": null,
+            "loaded": false,
+            "caption": "Bekas yang sama dan pokok sudah disiram.Bekas A: 4 cawanBekas B: 6 cawan"
+          },
+          "measure": {
+            "width": 320,
+            "scroll": 320,
+            "reduce": true
+          }
+        },
+        {
+          "id": "selesaikan-sukatan",
+          "width": 320,
+          "reducedMotion": "reduce",
+          "full5plus5": true,
+          "wrongCuba": true,
+          "wrongCore": true,
+          "choiceRemoved": [],
+          "correctPraise": true,
+          "opening": {
+            "fallback": true,
+            "asset": null,
+            "loaded": false,
+            "caption": "Tali, beg dan jag air tersedia untuk menyiapkan pondok."
+          },
+          "ending": {
+            "fallback": true,
+            "asset": null,
+            "loaded": false,
+            "caption": "Tali sudah dipasang. Beg ringan sudah dipilih. Pokok sudah disiram.Tali A: 5 klipBeg D: 3 kiubJag B: 4 cawan"
+          },
+          "measure": {
+            "width": 320,
+            "scroll": 320,
+            "reduce": true
+          }
+        }
+      ],
+      "failures": []
+    },
+    "representativeAudio": {
+      "scope": "Chromium native playback/choice behavior, fetched existing PCM16 WAVs hash-checked; pronunciation not assessed",
+      "result": [
+        {
+          "id": "ukur-panjang",
+          "continuousPlayerOnTap": true,
+          "retryThenExplicitReplay": true,
+          "advancedOnlyWhenFourClips": true,
+          "expectedWav": {
+            "sha256": "1ffb1dcf2d40a66ee23fbc6418a2b0afc860396c06baf1e5517bd34f17e89a6e",
+            "seconds": 10.64
+          }
+        },
+        {
+          "id": "kenali-cecair",
+          "wrongAudioRestartsExactEmptyJugStep": true,
+          "noPraiseOnWrong": true,
+          "nextHalfFillOnlyAfterRight": true,
+          "expectedWav": {
+            "sha256": "aca35e9d2fb50dcdc323e7cdf4e9c09c09a004297e34f1e9922a64c3706fac16",
+            "seconds": 10.4
+          }
+        },
+        {
+          "id": "kenali-panjang",
+          "secondChoiceAudioExactlyOneYellow": true,
+          "explicitReplayNoBlue": true,
+          "expectedWav": {
+            "sha256": "e290f6a6a1886edab96227d4105522ab49db748fa386d73fc51597afd2e47d39",
+            "seconds": 2.2
+          }
+        }
+      ]
+    },
+    "urlsAndPcmSha256": {
+      "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c4777dc84a9a777e11ba8d1e6006dca6_speech_ffca99b9.audio": {
+        "sha256": "4767b55bc796f4eb2152a8a4dc002f000fbe4da77b3faa2dd558c5e89a0b91a4",
+        "seconds": 1.2
+      },
+      "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f6b9199606ea39a050ff596ae243ecdd_speech_fe70aaa5.audio": {
+        "sha256": "1ffb1dcf2d40a66ee23fbc6418a2b0afc860396c06baf1e5517bd34f17e89a6e",
+        "seconds": 10.64
+      },
+      "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9b93dcf51901d51f48bc548fa65f51af_speech_e8a23232.audio": {
+        "sha256": "b1f0b9c434cb96dec6f1ba05777d16048e5be26d807011bbcd6c9e9707e27746",
+        "seconds": 2.72
+      },
+      "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5d06540e06a05cee8b44fa040c9867a7_speech_f26a776c.audio": {
+        "sha256": "e290f6a6a1886edab96227d4105522ab49db748fa386d73fc51597afd2e47d39",
+        "seconds": 2.2
+      },
+      "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/bd957a9563165a61b87d571677a85f4e_speech_af30df53.audio": {
+        "sha256": "5c437870e683f971b4ee6215eb5c8b995f9684f474271b62258e4256ccfb9a0a",
+        "seconds": 8.2
+      },
+      "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f19f0a14a51625ecdc2e43e560a1d76c_speech_5a6070b8.audio": {
+        "sha256": "6c95c8a557838bb17aefd62d264dd8aad498dd0c0795f806476ac6fc9439884f",
+        "seconds": 1.48
+      },
+      "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a89de669d6ec8c3ddcfedf0aef126eba_speech_5d673191.audio": {
+        "sha256": "2ae61b1d346fa8fbee57f5025ef9b63d8609f028b0542caddf4de64035a77063",
+        "seconds": 4.24
+      },
+      "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b1f9462e29796803c56cf8eb0862de45_speech_2bdb16f5.audio": {
+        "sha256": "0e86553b8e57e9df824aab5b1abcd46e1dd5a38d04281a0731bc0f8497683264",
+        "seconds": 3.6
+      },
+      "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/be85f7a0dab60dabd9b8fbfa1f29eb69_speech_d28ac92a.audio": {
+        "sha256": "0561de8dca4d8bb5f71ad8e7946c4e0c684918cc65e76ab7a0b31606f3384ee3",
+        "seconds": 3.2
+      },
+      "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d8c47eb44faeccf8151c96a6b264ac94_speech_359bcb78.audio": {
+        "sha256": "aca35e9d2fb50dcdc323e7cdf4e9c09c09a004297e34f1e9922a64c3706fac16",
+        "seconds": 10.4
+      },
+      "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d0fa8c375bc16f4235460cda028f3cce_speech_1b214c7c.audio": {
+        "sha256": "a3d246122d9c3f8fa19e89f4ac75c887b07a3cf9c018396bad3619d136673f21",
+        "seconds": 3.16
+      },
+      "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/61155f6e7e74850a9e992ced1efff798_speech_50b50242.audio": {
+        "sha256": "2474e0b4b6e2c13f9bad2df859d58f0385a3520472432d9472795c330be60164",
+        "seconds": 5.16
+      },
+      "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6b2391906cf402b68166b0543a9fe4b2_speech_0ce6854a.audio": {
+        "sha256": "dd82f18acd67be3565b049ceb9864608c686de97edbde94d0ebcd8d2142b0dd6",
+        "seconds": 12.28
+      },
+      "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/61184cf0d83660c628aaee816bb9463d_speech_25a0819c.audio": {
+        "sha256": "aa338b23de4f141ea5b9cf521618c61feaa798351b1882acfe15cb74718d3baa",
+        "seconds": 3.76
+      }
+    }
+  },
+  "limits": [
+    "Tiada kelulusan Product Owner atau tuntutan ujian murid sebenar. Klinik sebutan audio semua 731 slot masih perlu. Laluan 17 direndahkan/normal tetapi senyap demi ujian interaksi; audio wakil diuji berasingan dengan WAV lama. Kesaksian baharu ini bebas daripada sijil formel pelepasan dan tidak menandakan Lulus.",
+    "Tiada aset 3D, kandungan penilaian, klip atau belanja yang diubah dalam pusingan ini. Satu ujian lama sahaja dikemas kini mengikut penjaga retry khusus jag kosong dan cueUrl."
+  ]
+}

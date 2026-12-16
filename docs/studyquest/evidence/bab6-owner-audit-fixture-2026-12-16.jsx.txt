@@ -1,0 +1,12 @@
+import React from 'react';
+import {createRoot} from 'react-dom/client';
+import Journey from '@/components/lesson/StudioDraftJourney';
+import drafts from '@/data/kssr/draf-studio-bab6.json';
+import clips from '@/data/kssr/sukatanLedaClips.json';
+import recent from '@/data/kssr/bab6Leda38DraftClips.json';
+import takes from '@/data/kssr/bab6Leda38DraftTakes.json';
+import {buildStudioDraftSpec} from '@/data/kssr/draftStudioAdapter.mjs';
+const d=drafts.find(x=>x.id===new URLSearchParams(location.search).get('misi'));
+const s=buildStudioDraftSpec(d,{topicNumber:6,topic:'Panjang, Jisim dan Isi Padu Cecair',skTitle:'Unit Bukan Piawai',diagrams:'sukatan-v1',clips:clips[d.id]||{},draftPreviewAssets:recent[d.id]||{},draftPreviewTakes:takes[d.id]||{}});
+const lesson={meta:{title:d.title},blocks:[{block_type:'STORY_HOOK',content:{suku_journey:s.story.sukuJourney}},{block_type:'KNOWLEDGE_CHECK',content:{questions:s.questions}}]};
+createRoot(document.getElementById('lesson')).render(<main className="mx-auto max-w-2xl p-2"><Journey lesson={lesson}/></main>);
