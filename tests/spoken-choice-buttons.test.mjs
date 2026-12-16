@@ -33,6 +33,11 @@ test("repeated clip placement retains the narration player, while explicit repla
  assert.match(button,/function replayChoices\(\)\{[\s\S]*?setNow\(initial\);[\s\S]*?setReplay/);
  assert.match(journey,/repeatedMeasure=.*measure-build-compare.*step<task\.visual\.rows\.length/);
  assert.match(journey,/!taskWrong\|\|repeatedMeasure/);
- assert.match(journey,/active=\{!taskWrong\}[^\n]+retainAudioOnAction=\{repeatedMeasure\}/);
- assert.match(journey,/\(!taskPlan\|\|repeatedMeasure&&taskWrong\)&&media\.clips/);
+ // Only the empty-jug step is allowed to keep choice playback during a retry.
+ assert.match(journey,/const emptyJugRetry=!live&&media\.kind==="kenali-cecair"&&taskIndex===0&&step===0/);
+ assert.match(journey,/active=\{!taskWrong\|\|emptyJugRetry\}[^\n]+retainAudioOnAction=\{repeatedMeasure\}/);
+ // The current resolver uses cueUrl so practice praise and standard narration
+ // share a single player, including the separate repeated-measure retry cue.
+ assert.match(journey,/\(!taskPlan\|\|repeatedMeasure&&taskWrong\)&&cueUrl&&<WangNarration/);
+ assert.match(journey,/const cueUrl=playsPracticePraise\?praise\.url:media\.clips\?\.\[cue\]/);
 });
