@@ -1,11 +1,26 @@
 import React,{createContext,useContext,useEffect,useRef,useState} from "react";
 export const WangVoice=createContext({enabled:false,mission:"",clips:{}});
-export function WangNarration({slot,waitForArt=false,onStatus,clipUrl,playbackRate=1,reportPauses=false}){
+export function WangNarration({slot,waitForArt=false,onStatus,clipUrl,playbackRate=1,reportPauses=false,onFrame}){
  const {enabled,mission,clips}=useContext(WangVoice);
  const url=enabled?(clipUrl||clips[mission+"--"+slot]):null;
  const ref=useRef(null),notify=useRef(onStatus),[blocked,setBlocked]=useState(false);
- notify.current=onStatus;
+ const frameCallback=useRef(onFrame), hasFrame=typeof onFrame==="function";
+ notify.current=onStatus;frameCallback.current=onFrame;
+ // Opt in only for diagrams that need word-level timing; other narration stays unchanged.
  useEffect(()=>{
+  const node=ref.current;
+  if(!url||!node||!hasFrame)return;
+  let frame=0;
+  const stop=()=>{if(frame){cancelAnimationFrame(frame);frame=0;}};
+  const tick=()=>{frame=0;if(node.paused||node.seeking||node.ended||node.readyState<3)return;
+   frameCallback.current?.(node.currentTime);frame=requestAnimationFrame(tick);
+  };
+  const start=()=>{if(!frame&&!node.paused&&!node.seeking&&!node.ended)frame=requestAnimationFrame(tick);};
+  const starts=["playing","seeked"], stops=["pause","seeking","waiting","ended","error"];
+  starts.forEach(e=>node.addEventListener(e,start));stops.forEach(e=>node.addEventListener(e,stop));
+  start();return ()=>{stop();starts.forEach(e=>node.removeEventListener(e,start));stops.forEach(e=>node.removeEventListener(e,stop));};
+ },[url,slot,hasFrame]);
+\n useEffect(()=>{
   setBlocked(false);
   const node=ref.current;
   if(!url||!node){notify.current?.("disabled");return;}

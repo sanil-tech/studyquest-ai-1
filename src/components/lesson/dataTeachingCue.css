@@ -1,0 +1,7 @@
+@keyframes sq-data-guide-draw {from {stroke-dashoffset:1} to {stroke-dashoffset:0}}
+@keyframes sq-data-guide-arrive {from {opacity:.62} to {opacity:1}}
+@media (prefers-reduced-motion:no-preference) {
+ .sq-data-guide:not([data-data-teacher-manual="true"]) [data-data-teacher-focus] {animation:sq-data-guide-arrive .22s ease-out 1}
+ .sq-data-guide:not([data-data-teacher-manual="true"]) [data-data-teacher-focus="diagonal"][data-gundal-lima] {stroke-dasharray:1;animation:sq-data-guide-draw .33s ease-out 1 both}
+}
+
