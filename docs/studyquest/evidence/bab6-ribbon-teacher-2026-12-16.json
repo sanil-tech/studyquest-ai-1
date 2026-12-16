@@ -1,0 +1,141 @@
+{
+  "date": "2026-12-16",
+  "scope": "Kenali Panjang Objek → Teroka perbandingan reben, draf sahaja. Fail asal tidak diubah; tiada kredit dan tiada penerbitan.",
+  "method": "PCM16 mono 24kHz pada fail yang sepadan SHA-256; RMS 10 ms dan semakan tetingkap dengan Whisper Tiny multilingual secara lokal (ASR bukan ujian loghat manusia). Masa ialah semasa sumber WAV dimainkan, pada kadar pratonton 0.88.",
+  "acousticObservations": {
+    "firstVoiceRiseSeconds": 0.26,
+    "window223to312": "Sekarang.",
+    "window312to445": "Mengandungi lihat hujung kanan, transkripsi kecil tidak tepat sepenuhnya.",
+    "wordLihatAudibleRiseSeconds": 3.16,
+    "thirdSentenceVoicedRiseSeconds": 4.97,
+    "explanationFadeSeconds": 9.52
+  },
+  "authoredCueWindows": {
+    "garisanMula": [
+      0.26,
+      1.96
+    ],
+    "duaHujung": [
+      3.16,
+      4.44
+    ],
+    "hujungBiru": [
+      4.97,
+      9.52
+    ]
+  },
+  "visual": "Garis mula, dua penunjuk neutral serentak, kemudian hujung biru sahaja. Kapsyen jawapan ditahan hingga penerangan. Mod gerakan dikurangkan kekal bergaris tanpa animasi.",
+  "checks": {
+    "unitAndRegressionPass": 50,
+    "viteBuild": "exit 0",
+    "audioManifestChanged": false
+  },
+  "browser": {
+    "wavSha256": "dd82f18acd67be3565b049ceb9864608c686de97edbde94d0ebcd8d2142b0dd6",
+    "bundleSha256": "612f8fe139ccd37cb25dcdf416485b9f45aaf1bbf3c0903de331c21d7c360be8",
+    "engine": "Chromium",
+    "scope": "Actual draf component plus trusted fixture; no student account or Production",
+    "runs": [
+      {
+        "width": 390,
+        "motion": "no-preference",
+        "measured": [
+          {
+            "focus": "start",
+            "depth": 1,
+            "time": 0.272435,
+            "pointers": [
+              "start"
+            ],
+            "animations": [
+              "sq-ribbon-teacher-arrive"
+            ],
+            "fits": true
+          },
+          {
+            "focus": "ends",
+            "depth": 2,
+            "time": 3.172789,
+            "pointers": [
+              "Reben biru",
+              "Reben kuning"
+            ],
+            "animations": [
+              "sq-ribbon-teacher-arrive",
+              "sq-ribbon-teacher-arrive"
+            ],
+            "fits": true
+          },
+          {
+            "focus": "blue",
+            "depth": 3,
+            "time": 4.978444,
+            "pointers": [
+              "Reben biru"
+            ],
+            "animations": [
+              "sq-ribbon-teacher-arrive"
+            ],
+            "fits": true
+          }
+        ],
+        "replayPass": true
+      },
+      {
+        "width": 320,
+        "motion": "reduce",
+        "measured": [
+          {
+            "focus": "start",
+            "depth": 1,
+            "time": 0.283141,
+            "pointers": [
+              "start"
+            ],
+            "animations": [
+              "none"
+            ],
+            "fits": true
+          },
+          {
+            "focus": "ends",
+            "depth": 2,
+            "time": 3.170396,
+            "pointers": [
+              "Reben biru",
+              "Reben kuning"
+            ],
+            "animations": [
+              "none",
+              "none"
+            ],
+            "fits": true
+          },
+          {
+            "focus": "blue",
+            "depth": 3,
+            "time": 4.974596,
+            "pointers": [
+              "Reben biru"
+            ],
+            "animations": [
+              "none"
+            ],
+            "fits": true
+          }
+        ],
+        "replayPass": true
+      },
+      {
+        "muted": true,
+        "audioBlocked": false,
+        "fallbackAndResetPass": true
+      },
+      {
+        "muted": false,
+        "audioBlocked": true,
+        "fallbackAndResetPass": true
+      }
+    ]
+  }
+}
