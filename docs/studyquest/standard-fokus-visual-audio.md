@@ -10,6 +10,24 @@
 - Contoh Kenali Jam dan Masa: nombor 1–12, kemudian jarum pendek (jarum jam), kemudian jarum panjang (jarum minit). Sorotan berdenyut pada jarum tanpa memusingkannya ketika memperkenalkan nama. Dalam demonstrasi tempoh, barulah gerakkan jarum minit.
 - Dalam draf tanpa audio, fokus ikut langkah yang dipilih; jangan guna pemasa yang meneka sebutan. Apabila klip dimasukkan, sahkan fokus bermula pada main sebenar, hilang apabila klip tamat, dan tidak tersangkut bila murid melangkau. Jika audio disekat, tunjuk garisan tumpuan tetap. Sahkan pada telefon dan dalam tetapan kurang gerakan. Dalam soalan penilaian, jangan sorot objek yang merupakan jawapan sebelum murid menjawab.
 
+## Standard wajib: Suku tunjuk seperti guru di hadapan murid
+
+Arahan pemilik, 16 Disember 2026. Gunakan untuk setiap rajah pengajaran StudyQuest, termasuk rajah sedia ada apabila disemak semula. Animasi mesti menerangkan konsep atau membawa tindakan murid, bukan hiasan. Rajah penilaian boleh kekal statik jika gerakan boleh membocorkan jawapan.
+
+| Arahan / tujuan | Apa yang murid patut nampak |
+|---|---|
+| **Lihat / perhatikan** | Bingkai atau penunjuk pada titik, jarum, baris atau bahagian sebenar ketika disebut, bukan satu kad. |
+| **Bandingkan** | Tunjuk rujukan yang sama dahulu, kemudian dua bahagian sepadan dengan sorotan neutral. Sorot bukti keputusan hanya semasa sebab diterangkan, atau selepas jawapan disahkan. |
+| **Kira / padankan** | Tunjuk unit atau pasangan satu demi satu, dalam turutan suara atau tindakan. Jumlah tidak muncul sebelum kiraan atau pengesahan yang sepatutnya. |
+| **Sentuh / gerakkan / tambah** | Tunjuk sasaran atau kawasan sentuh yang relevan; tindakan murid mengubah kedudukan/keadaan secara nyata. Jangan ulang pilihan yang telah selesai. Jangan tunjuk pilihan betul secara eksklusif dalam latihan bebas. |
+| **Terangkan perubahan / maklum balas** | Gerakkan hanya bahagian yang berubah, kemudian hentikan pada keadaan akhir yang boleh murid perhatikan. Kedudukan, skala, bilangan dan kriteria jawapan kekal tepat. |
+
+**Pautan kepada audio:** rekod ID kad dan sasaran, teks tepat, URL atau SHA WAV, dan sempadan frasa pada jam fail sebenar. Pemasa selepas halaman dibuka dilarang. Jika skrip atau fail berubah, gugurkan penanda lama sehingga diuji semula. Kekalkan klip yang sudah baik. Kosongkan fokus ketika tamat, tukar kad, bisu atau ulang. Dalam tetapan kurang gerakan, guna garis tetap atau perubahan keadaan serta-merta. Jika audio tiada atau disekat, beri arahan ringkas dan langkah manual dengan bukti yang sama.
+
+**Garis lulus draf:** sebelum tanda Sedia Disemak, lihat urutan bermula → tindakan → hasil pada 320/390 dan skrin lebih lebar, termasuk tetapan kurang gerakan asli, bisu/disekat, ulang dan salah→betul (jika relevan). Uji bahawa fokus mula pada frasa yang betul, tidak tersangkut, tidak menutup label, dan jawapan tidak muncul awal. Bezakan resit pelayar draf daripada pendengaran pemilik, ujian murid dan kelulusan terbit. Rajah terbitan kekal sehingga versi baharu diluluskan.
+
+**Contoh rujukan:** Kenali Panjang Objek → Teroka. Sorot garisan mula ketika disebut, kedua-dua hujung kanan pada “lihat hujung kanan”, kemudian hujung biru ketika sebab dijelaskan. Rujuk bukti main balik pelayar `docs/studyquest/evidence/` bagi contoh ini. Gunakan prinsip itu, bukan bentuk animasi reben, untuk rajah lain.
+
 ## Pilihan jawapan
 - Baca soalan dahulu. Apabila pilihan disebut, gunakan zum kecil dan bingkai neutral pada pilihan itu sahaja. Jangan guna warna betul/salah, menggerakkan fokus papan kekunci atau menukar kedudukan pilihan.
 - Pautkan giliran pada klip sebutan masing-masing dan ikut urutan paparan. Sentuhan untuk menjawab menghentikan bacaan pilihan terus, kemudian maklum balas dibaca berasingan.

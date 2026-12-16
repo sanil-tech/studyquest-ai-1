@@ -374,16 +374,17 @@ function Liquids({spec,task,phase=-1,done,onPick,options,spokenChoice,cueInProgr
   </div>];
  })}</div>;
 }
-function MassRecord({spec,done,task,phase,options,onPick,spokenChoice,cueInProgress,visualTheme}){
+function MassRecord({spec,done,task,phase,options,onPick,spokenChoice,cueInProgress,visualTheme,recordTeacher}){
  const weighing=visualTheme==="ukur-jisim";
  const comparable=spec.mode!=="different-units";
  const unit=spec.unit||"kiub";
  const steps=task?.steps;
  const focus=cueInProgress?steps?.[phase]?.focus:null;
- return <div className="space-y-2" aria-label="Rekod timbangan">
+ return <div className="space-y-2" aria-label="Rekod timbangan" data-mass-teacher-beat={recordTeacher?.beat}>
  {spec.rows.map((row,i)=>{
   const pick=options?.find(v=>[row.label,"Timbang "+row.label].some(x=>x.toLowerCase()===v.toLowerCase()));
-  const measured=task?.interaction==="measure-compare"?done||phase>i:true;
+  const measured=recordTeacher?i<recordTeacher.count:task?.interaction==="measure-compare"?done||phase>i:true;
+  const teaching=recordTeacher?.focus?.includes(i);
   const named=spokenChoice&&(spokenChoice.toLowerCase()===row.label.toLowerCase()||spokenChoice.startsWith(row.label+", ")||spokenChoice===pick);
   const count=measured?row.amount:0;
   const objectLabel=row.illustration??(/^[ABC]$/.test(row.label)?"Paket "+row.label:row.label);
@@ -391,10 +392,13 @@ function MassRecord({spec,done,task,phase,options,onPick,spokenChoice,cueInProgr
   const body=<>{(comparable||!weighing)&&<svg viewBox="0 0 72 48" className="h-11 w-16 shrink-0" aria-hidden="true">{weighing&&hasJisim3DProp(objectLabel)?<Jisim3DProp x={36} y={28} label={objectLabel}/>:<FruitShape x={36} y={28} label={objectLabel}/>}</svg>}
     <span className="text-left"><span className="block font-bold">{row.label}</span>
      {measured&&comparable&&<span className="block text-sm">{row.amount} {unit}</span>}</span>
+    {teaching&&<svg key={recordTeacher.beat} className="sq-ribbon-teacher-point h-4 w-4 shrink-0" data-mass-teacher-pointer={row.label} viewBox="0 0 20 20" aria-hidden="true">
+     <path d="M16 10H4m5-5-5 5 5 5" fill="none" stroke="#14532d" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round"/>
+    </svg>}
     {count>0&&<svg aria-hidden="true" viewBox={`0 0 ${count*17+3} 25`} className="ml-auto max-w-[48%] shrink h-8 w-36">
      {weighing?<WeightUnits count={count} unit={unit} x={1} y={3} material={material}/>:comparable?units(count,unit,8,.52,1,4):Array.from({length:count},(_,j)=><rect key={j} x={1+j*17} y="5" width="14" height="14" rx="2" fill={i?"#b8d9f0":"#be8b5c"} stroke="#334155" strokeWidth="1.5"/>)}
     </svg>}</>;
-  const props={className:"flex min-h-12 w-full items-center gap-2 rounded-xl border border-teal-200 bg-white px-2 text-slate-900 focus-visible:ring-2", "data-suku-diagram-spoken":Boolean(named||focus===row.label)||undefined,"data-weighed-row":weighing?(measured?"shown":"pending"):undefined};
+  const props={className:"flex min-h-12 w-full items-center gap-2 rounded-xl border border-teal-200 bg-white px-2 text-slate-900 focus-visible:ring-2", "data-suku-diagram-spoken":Boolean(named||focus===row.label)||undefined,"data-weighed-row":weighing?(measured?"shown":"pending"):undefined,"data-mass-teacher-row":recordTeacher?row.label:undefined,"data-mass-teacher-focused":teaching||undefined};
   return pick&&onPick?<button type="button" key={row.label} {...props} aria-label={"Pada rajah: "+pick} onClick={()=>onPick(pick)}>{body}</button>:<div key={row.label} {...props}>{body}</div>;
  })}
  </div>;

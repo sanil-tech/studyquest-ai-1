@@ -33,3 +33,6 @@
  .sq-ribbon-teacher-point{animation:sq-ribbon-teacher-arrive 220ms ease-out both}
 }
 @keyframes sq-ribbon-teacher-arrive{from{opacity:.22;transform:translateY(-3px)}to{opacity:1;transform:translateY(0)}}
+
+/* A spoken row keeps a steady, non-colour-only outline and arrow after the short entry cue. */
+.sq-sukatan [data-mass-teacher-focused="true"]{outline:2px solid #14532d;outline-offset:1px}
